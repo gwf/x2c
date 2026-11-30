@@ -43,6 +43,31 @@ typedef cui_ctx *Ui;
 /** Names CUI's `cui_app *`: one window, its event loop, and its `Ui`. */
 typedef cui_app *App;
 
+// Keep the window entry points in the package's public entry header.
+App App.open(cui_app_desc desc);
+bool App.frame(App app);
+App App.close(App app);
+
+typedef struct AppExitRequest {
+  uint64_t id;
+  Symbol kind;
+} AppExitRequest;
+
+typedef struct AppExitSupport {
+  bool window_close, application_quit, unsaved_notification;
+} AppExitSupport;
+
+class AppExit struct {
+  App app;
+  void *attachment;
+  uint64_t sequence;
+  AppExitRequest decision;
+} *;
+
+protocol Cleanup(AppExit);
+
+void AppExit.cleanup(AppExit exit) { exit.close(); }
+
 /** Draws frames into pixels with the software renderer, with no window. */
 typedef struct Offscreen *Offscreen;
 
@@ -117,41 +142,8 @@ cui_canvas_result Ui.canvas_input(Ui ui, String id, cui_size width, cui_size hei
 
 // windows
 
-/** Opens a window. Raises `<init-fail>` when CUI cannot create it. */
-App App.open(cui_app_desc desc) {
-  App app = cui_app_create(&desc);
-  if (!app)
-    raise %(init-fail (library "cui") (operation "cui_app_create")
-            (reason "CUI did not create a window"));
-  return app;
-}
-
-/** Opens a window from `name: value` rows of `cui_app_desc`, as in
-    `App.open(title: "Mail", width: 420, height: 600)`. */
-macro Expression $App.open(Entry @options) =>
-  App.open($x2cui_record(%("cui_app_desc"), $options));
-
-/** Presents the last frame, waits for input or animation, and begins the
-    next frame. Returns false once the window has closed. The window's
-    title bar takes the background color of the current theme.
-*/
-bool App.frame(App app) {
-  Ui ui = cui_app_ui(app);
-  cui_color color = cui_color_of(ui, CUI_COLOR_BACKGROUND);
-  x2cui_title_bar(
-    cui_app_native_window(app), cui_get_theme_mode(ui) == CUI_THEME_DARK,
-    (unsigned) color.r << 16 | color.g << 8 | color.b);
-  return cui_app_frame(app);
-}
-
 /** Returns the window's borrowed `Ui`, valid until the window closes. */
 inline Ui App.ui(App app) => cui_app_ui(app);
-
-/** Closes the window; idempotent on NULL, and returns NULL. */
-App App.close(App app) {
-  if (app) cui_app_destroy(app);
-  return NULL;
-}
 
 /** Maximizes, minimizes, or restores the native window. */
 inline void App.maximize(App app) => cui_app_maximize(app);
@@ -1532,3 +1524,5 @@ macro Unit(Name $method, Literal @pairs) {
 
 // A UI held as a List is a unit of its own, linked only when used.
 #include "x2cui-view.x"
+
+#include "x2cui-exit.x"
