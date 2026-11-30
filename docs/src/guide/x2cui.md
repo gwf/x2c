@@ -453,6 +453,30 @@ controls retain their input path; this API does not add general widget event
 bubbling or IME composition. `ui.draw_text_slanted` exposes styled drawing for
 custom components without access to CUI's private vertex storage.
 
+## Deferred close and quit
+
+An optional `AppExit` class keeps one application's frame loop running while
+its host decides whether to close. Construct it after `App.open` and release
+it before the App. Use `request(<close>)` or `request(<quit>)` for host commands.
+`pending(&request)` reads the request's symbol and token without consuming it.
+Respond to that token with `<accept>` or `<cancel>`. Repeated requests coalesce,
+and quit supersedes a pending close with a fresh token. Stale responses return
+false.
+
+The macOS implementation forwards the existing native delegate and intercepts
+ordinary close and AppKit quit. It supports one window per process with
+CUI-owned delegates. A browser supports the same in-application decisions and
+`set_unsaved(bool)` for its standard unload notification. The browser controls
+that notification and does not permit an asynchronous custom save dialog on
+unload. Other native platforms and Node cannot attach AppExit in this version.
+
+The host owns document state, the decision dialog, and saving. It can keep a
+request pending across asynchronous saves and use `Ui.request_wakeup` while
+completion is pending. Existing applications keep their lifecycle behavior
+unless they attach AppExit. Raw CUI quit still ends the loop immediately.
+The [package example](https://github.com/gwf/x2c/blob/main/packages/x2cui/README.md#deferred-close-and-quit)
+shows construction, request handling, cleanup, and support reporting.
+
 ## The native API
 
 Importing the package also makes CUI's C API available under its own

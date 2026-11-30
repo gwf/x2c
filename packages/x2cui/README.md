@@ -738,3 +738,67 @@ and `app.follow_system_theme(follow)`. Their platform behavior follows CUI.
 
 These additions do not provide custom-editor IME composition.
 md-edit input reconciliation remains application-owned.
+
+## Deferred close and quit
+
+`AppExit` lets one window keep drawing while its host decides whether to close.
+The host uses `<close>` and `<quit>` requests and responds with `<accept>` or
+`<cancel>`. Repeated requests coalesce. Quit replaces a pending close with a
+new token. A response to an old token returns false.
+
+```c
+import "x2cui" with App, Ui, AppExit, AppExitRequest;
+
+int main(void) {
+  App app = auto App.open(title: "Document", width: 640, height: 480);
+  AppExit exit = auto AppExit.new(app);
+  while (app.frame()) {
+    Ui ui = app.ui();
+    if (ui.button("Close")) exit.request(<close>);
+    AppExitRequest request;
+    if (exit.pending(&request)) {
+      ui.text("Close the document?");
+      if (ui.button("Keep editing")) exit.respond(request.id, <cancel>);
+      if (ui.button("Close document")) exit.respond(request.id, <accept>);
+    }
+  }
+  return 0;
+}
+```
+
+Attach before the first frame on the UI thread. The attachment must end before
+its App. The declarations above clean up in that order. Use declaration `auto`
+when explicitly closing and clearing a mutable handle within its scope.
+`AppExit.free` also releases the attachment. `app.set_title(text)` updates the
+title through the existing CUI operation.
+
+On macOS, a forwarding delegate intercepts the window's close action and AppKit
+quit before CUI stops the frame loop. It retains the previous delegate and
+restores a delegate slot only while it still owns that slot. Lost ownership
+raises `<bad-state>` during the next frame or AppExit operation. Close AppExit
+to detach before destroying the window, including through raw CUI destruction. An attached app refuses a second
+`App.open`. The supported host has one window and CUI owning both delegates.
+A foreign termination policy or multiple windows needs a separate integration.
+The equality/ownership checks cannot authenticate an arbitrary delegate's origin.
+
+In a browser, application requests use the same tokens and responses.
+`exit.set_unsaved(true)` installs a browser unload notification, and false
+removes it. Detaching removes the notification. The browser controls the
+confirmation and may require prior user interaction. Accepting an application
+request ends its frame loop. It does not promise to close the browser tab.
+Node and other native platforms report unsupported attachment for this version.
+
+`app.exit_support()` reports native-close, native-quit, and browser-unload
+support for this App, including while its attachment is active. Unsupported construction raises `<init-fail>`.
+Callers that omit AppExit retain the existing lifecycle. Raw `cui_app_quit`
+remains immediate. Forced termination and system shutdown have no deferred-save
+guarantee.
+
+The host owns Save/Discard/Cancel and any asynchronous save. Keep the request
+pending until Save succeeds or Discard is approved. If editing continued after
+submission, resolve the remaining edits before accepting. While storage is
+pending, existing `ui.request_wakeup(seconds)` can schedule completion checks.
+
+On macOS, `make check-exit` runs optional hidden-window checks for request
+state, real AppKit close/quit, idle wakeup, cleanup, and delegate ownership.
+It needs a WindowServer connection and does not take desktop focus.

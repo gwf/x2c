@@ -4,6 +4,13 @@ include ../package.mk
 
 CUI_INCLUDE := $(CUI_PREFIX)/include
 
+ifeq ($(shell uname -s),Darwin)
+PACKAGE_NATIVE += builds/x2cui-exit-cocoa.o
+$(PACKAGE_ARCHIVE) $(PACKAGE_MODULE): builds/x2cui-exit-cocoa.o
+builds/x2cui-exit-cocoa.o: src/x2cui-exit-cocoa.m src/x2cui-exit-platform.h | builds
+	$(CC) $(CFLAGS) -O2 -fobjc-arc -c $< -o $@
+endif
+
 # --c-include-dir is a C-compiler flag. x2c's own collection needs -I to read
 # CUI's headers, which declare every type the package's methods take.
 PACKAGE_X_FLAGS += -I $(CUI_INCLUDE)
@@ -136,7 +143,7 @@ builds/web/%.rsp: examples/%.x \
 	$(X2C) build --kind static-library --cc $(WASM_CC) --ar emar -Os \
 	  --output builds/web/libx2cui.a --build-dir builds/web/package \
 	  --c-include-dir src --c-include-dir examples --c-include-dir $(WASM_CUI)/include \
-	  $(filter %.c,$(PACKAGE_GENERATED)) $(PACKAGE_NATIVE)
+	  $(filter %.c,$(PACKAGE_GENERATED)) $(filter %.c,$(PACKAGE_NATIVE))
 	mkdir -p builds/web/$*/obj
 	$(X2C) build -c --cc $(WASM_CC) --meta-cc cc -Os \
 	  --build-dir builds/web/$* --x-include-dir src \
@@ -164,3 +171,44 @@ builds/web/%.js: builds/web/%.rsp $(WASM_RUNTIME) Makefile
 builds/web/%-node.cjs: builds/web/%.rsp $(WASM_RUNTIME) Makefile
 	$(WASM_CC) -Os @$< -o $@ $(WASM_LINK) $(WASM_JSPI) -sENVIRONMENT=node \
 	  -sNODERAWFS=1
+
+# Native hidden-window checks are optional and need a WindowServer connection.
+ifeq ($(shell uname -s),Darwin)
+.PHONY: check-exit
+check-exit: builds/check-exit
+	./builds/check-exit
+
+builds/exit-cocoa.o: tests/exit-cocoa.m | builds $(DEPENDENCY_PREREQUISITE)
+	$(CC) $(CFLAGS) -O2 -fobjc-arc -I $(CUI_INCLUDE) -c $< -o $@
+
+builds/check-exit: tests/exit.x builds/exit-cocoa.o $(PACKAGE_CONSUMER_DEPS) | builds
+	$(X2C) build --output $@ --build-dir builds/check-exit-build \
+	  $(PACKAGE_X_FLAGS) $(PACKAGE_C_FLAGS) $< builds/exit-cocoa.o
+endif
+
+.PHONY: web-exit
+web-exit: builds/web/check-exit.js builds/web/check-exit.html
+
+builds/web/check-exit.rsp: tests/exit-browser.x tests/exit-browser.c $(PACKAGE_CONSUMER_DEPS) \
+    $(WASM_MANIFEST) tools/wasm-cc | builds/web
+	$(WASM_DEPS) prepare $(WASM_MANIFEST)
+	$(X2C) build --kind static-library --cc $(WASM_CC) --ar emar -Os \
+	  --output builds/web/libx2cui.a --build-dir builds/web/package \
+	  --c-include-dir src --c-include-dir $(WASM_CUI)/include \
+	  $(filter %.c,$(PACKAGE_GENERATED)) $(filter %.c,$(PACKAGE_NATIVE))
+	$(X2C) build --kind static-library --cc $(WASM_CC) --ar emar --meta-cc cc -Os \
+	  --output builds/web/check-exit.a --build-dir builds/web/check-exit-build \
+	  --package-dir .. -I $(WASM_CUI)/include --c-include-dir $(WASM_CUI)/include \
+	  tests/exit-browser.x tests/exit-browser.c
+	@printf '%s\n' builds/web/check-exit.a builds/web/libx2cui.a \
+	  -Wl,--whole-archive $(WASM_RUNTIME) -Wl,--no-whole-archive \
+	  $(WASM_CUI)/lib/libcui.a > $@
+
+builds/web/check-exit.js: builds/web/check-exit.rsp $(WASM_RUNTIME) Makefile
+	$(WASM_CC) -Os @$< -o $@ $(WASM_LINK) $(WASM_JSPI) \
+	  -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=web \
+	  -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2 -sGL_ENABLE_GET_PROC_ADDRESS=1 \
+	  '-sEXPORTED_FUNCTIONS=["_main","_exit_browser_unsaved","_exit_browser_request","_exit_browser_pending","_exit_browser_answer"]'
+
+builds/web/check-exit.html: tests/exit-browser.html | builds/web
+	cp $< $@

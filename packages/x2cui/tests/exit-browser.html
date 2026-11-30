@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>AppExit fixture</title>
+<canvas id="canvas" tabindex="0"></canvas>
+<script type="module">
+import create from './check-exit.js';
+window.exitModule = {canvas:document.querySelector('canvas')};
+await create(window.exitModule);
+</script>
