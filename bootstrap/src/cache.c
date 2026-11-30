@@ -37,11 +37,11 @@ typedef struct HeaderCache{
 }
 HeaderCache;
 
-static List _240, _238, _237, _235, _232, _230, _229, _227, _226, _223, _217, _216, _212, _211, _207, _206, _200, _198, _197, _195, _194, _192, _190, _189, _187, _184, _183, _182, _180, _179, _176, _173, _171, _165, _163, _162, _160, _159, _158, _153, _152, _150, _149, _139, _134, _133, _132, _130, _129, _127, _126, _121, _118, _117, _115, _111, _110, _108, _107, _104, _103, _101, _100, _95, _94, _92, _91, _90, _89, _88, _86, _85, _82, _81, _80, _79, _77, _76, _74, _73, _69, _68, _58, _57, _56, _53, _50, _48, _45, _44, _43, _41, _40, _36, _35, _24, _13, _12, _11, _9, _8, _7, _2;
+static List _232, _230, _229, _227, _224, _222, _221, _219, _218, _215, _209, _208, _204, _203, _199, _198, _195, _191, _189, _188, _186, _185, _183, _181, _180, _178, _175, _174, _173, _171, _170, _167, _164, _162, _153, _152, _150, _149, _139, _134, _133, _132, _130, _129, _127, _126, _121, _118, _117, _115, _111, _110, _108, _107, _104, _103, _101, _100, _95, _94, _92, _91, _90, _89, _88, _86, _85, _82, _81, _80, _79, _77, _76, _74, _73, _69, _68, _58, _57, _56, _53, _50, _48, _45, _44, _43, _41, _40, _36, _35, _24, _13, _12, _11, _9, _8, _7, _2;
 
-static String _221, _220, _219, _214, _209, _204, _203, _202, _201, _174, _169, _168, _167, _145, _124, _96, _63, _62, _59, _51, _30, _18, _5;
+static String _213, _212, _211, _206, _201, _196, _194, _193, _192, _165, _160, _159, _158, _145, _124, _96, _63, _62, _59, _51, _30, _18, _5;
 
-static Var _239, _236, _234, _233, _231, _228, _225, _224, _222, _218, _215, _213, _210, _208, _205, _199, _196, _193, _191, _188, _186, _185, _181, _178, _177, _175, _172, _170, _166, _164, _161, _157, _156, _155, _154, _151, _148, _147, _146, _144, _143, _142, _141, _140, _138, _137, _136, _135, _131, _128, _125, _123, _122, _120, _119, _116, _114, _113, _112, _109, _106, _105, _102, _99, _98, _97, _93, _87, _84, _83, _78, _75, _72, _71, _70, _67, _66, _65, _64, _61, _60, _55, _54, _52, _49, _47, _46, _42, _39, _38, _37, _34, _33, _32, _31, _29, _28, _27, _26, _25, _23, _22, _21, _20, _19, _17, _16, _15, _14, _10, _6, _4, _3, _1, _0;
+static Var _231, _228, _226, _225, _223, _220, _217, _216, _214, _210, _207, _205, _202, _200, _197, _190, _187, _184, _182, _179, _177, _176, _172, _169, _168, _166, _163, _161, _157, _156, _155, _154, _151, _148, _147, _146, _144, _143, _142, _141, _140, _138, _137, _136, _135, _131, _128, _125, _123, _122, _120, _119, _116, _114, _113, _112, _109, _106, _105, _102, _99, _98, _97, _93, _87, _84, _83, _78, _75, _72, _71, _70, _67, _66, _65, _64, _61, _60, _55, _54, _52, _49, _47, _46, _42, _39, _38, _37, _34, _33, _32, _31, _29, _28, _27, _26, _25, _23, _22, _21, _20, _19, _17, _16, _15, _14, _10, _6, _4, _3, _1, _0;
 
 static int _init_guard_ = 0;
 
@@ -80,6 +80,8 @@ static List _array_slot(Compiler c, List target, List path, List * tests);
 static List _array_input(Compiler c, List code, List header, List source, List applicable, int unconditional);
 
 static List _initializer_rhs(List decltype, List binding, List mods, List type, List value);
+
+static List _composite_value(Type type, List value);
 
 static List _cache_batches(Compiler c, Array statements, Array declarations, String prefix);
 
@@ -133,7 +135,7 @@ static Func _x2c_gensym_func_handle_0;
 
 
 
-_x2c_gensym_initializer_choice_9578BA41_0((_x2c_gensym_func_handle_0 = x2c_func_shared(_x2c_gensym_func_adapt_0, _240)))
+_x2c_gensym_initializer_choice_9578BA41_0((_x2c_gensym_func_handle_0 = x2c_func_shared(_x2c_gensym_func_adapt_0, _232)))
 typedef struct _x2c_gensym_defer_env_1{
   const void * _x2c_gensym_defer_capture_1;
 }
@@ -308,91 +310,83 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _153 = cons(_32, _152);
   _154 = List_var(_153);
   _155 = Symbol_var(1309427914);
-  _156 = Symbol_var(272600);
-  _157 = List_var(NULL);
-  _158 = cons(_157, NULL);
-  _159 = cons(_157, _158);
-  _160 = cons(_29, _159);
-  _161 = List_var(_160);
+  _156 = List_var(NULL);
+  _157 = Symbol_var(199912);
+  _158 = String_new("initialize");
+  _159 = String_new("cache_initialize");
+  _160 = String_new("__attribute__((noinline, cold))");
+  _161 = String_var(_160);
   _162 = cons(_161, NULL);
-  _163 = cons(_26, _162);
-  _164 = List_var(_163);
-  _165 = cons(_164, NULL);
-  _166 = Symbol_var(199912);
-  _167 = String_new("initialize");
-  _168 = String_new("cache_initialize");
-  _169 = String_new("__attribute__((noinline, cold))");
-  _170 = String_var(_169);
-  _171 = cons(_170, NULL);
+  _163 = List_var(_162);
+  _164 = cons(_163, _57);
+  _165 = String_new("Func");
+  _166 = String_var(_165);
+  _167 = cons(_166, NULL);
+  _168 = List_var(_167);
+  _169 = Symbol_var(62007368);
+  _170 = cons(_169, NULL);
+  _171 = cons(_61, _170);
   _172 = List_var(_171);
-  _173 = cons(_172, _57);
-  _174 = String_new("Func");
-  _175 = String_var(_174);
-  _176 = cons(_175, NULL);
-  _177 = List_var(_176);
-  _178 = Symbol_var(62007368);
-  _179 = cons(_178, NULL);
-  _180 = cons(_61, _179);
-  _181 = List_var(_180);
-  _182 = cons(_181, NULL);
-  _183 = cons(_177, _182);
-  _184 = cons(_0, _183);
-  _185 = Symbol_var(437126);
-  _186 = List_var(_56);
-  _187 = cons(_186, NULL);
-  _188 = List_var(_187);
-  _189 = cons(_188, NULL);
-  _190 = cons(_185, _189);
-  _191 = List_var(_190);
-  _192 = cons(_191, _56);
-  _193 = List_var(_192);
-  _194 = cons(_186, _48);
-  _195 = cons(_0, _194);
-  _196 = List_var(_195);
-  _197 = cons(_196, NULL);
-  _198 = cons(_136, _197);
-  _199 = List_var(_198);
-  _200 = cons(_199, NULL);
-  _201 = String_new("initializer: ");
-  _202 = String_new("file-static x2c initializer dependency cycle");
-  _203 = String_new("_");
-  _204 = String_new("List");
-  _205 = String_var(_204);
-  _206 = cons(_205, NULL);
-  _207 = cons(_23, _206);
-  _208 = List_var(_207);
-  _209 = String_new("String");
-  _210 = String_var(_209);
-  _211 = cons(_210, NULL);
-  _212 = cons(_23, _211);
-  _213 = List_var(_212);
-  _214 = String_new("Var");
-  _215 = String_var(_214);
-  _216 = cons(_215, NULL);
-  _217 = cons(_23, _216);
-  _218 = List_var(_217);
-  _219 = String_new("List_try_own");
-  _220 = String_new("String_try_own");
-  _221 = String_new("cons");
-  _222 = String_var(_221);
-  _223 = cons(_222, NULL);
-  _224 = List_var(_206);
-  _225 = List_var(_216);
-  _226 = cons(_224, NULL);
-  _227 = cons(_225, _226);
+  _173 = cons(_172, NULL);
+  _174 = cons(_168, _173);
+  _175 = cons(_0, _174);
+  _176 = Symbol_var(437126);
+  _177 = List_var(_56);
+  _178 = cons(_177, NULL);
+  _179 = List_var(_178);
+  _180 = cons(_179, NULL);
+  _181 = cons(_176, _180);
+  _182 = List_var(_181);
+  _183 = cons(_182, _56);
+  _184 = List_var(_183);
+  _185 = cons(_177, _48);
+  _186 = cons(_0, _185);
+  _187 = List_var(_186);
+  _188 = cons(_187, NULL);
+  _189 = cons(_136, _188);
+  _190 = List_var(_189);
+  _191 = cons(_190, NULL);
+  _192 = String_new("initializer: ");
+  _193 = String_new("file-static x2c initializer dependency cycle");
+  _194 = String_new("_");
+  _195 = cons(_156, NULL);
+  _196 = String_new("List");
+  _197 = String_var(_196);
+  _198 = cons(_197, NULL);
+  _199 = cons(_23, _198);
+  _200 = List_var(_199);
+  _201 = String_new("String");
+  _202 = String_var(_201);
+  _203 = cons(_202, NULL);
+  _204 = cons(_23, _203);
+  _205 = List_var(_204);
+  _206 = String_new("Var");
+  _207 = String_var(_206);
+  _208 = cons(_207, NULL);
+  _209 = cons(_23, _208);
+  _210 = List_var(_209);
+  _211 = String_new("List_try_own");
+  _212 = String_new("String_try_own");
+  _213 = String_new("cons");
+  _214 = String_var(_213);
+  _215 = cons(_214, NULL);
+  _216 = List_var(_198);
+  _217 = List_var(_208);
+  _218 = cons(_216, NULL);
+  _219 = cons(_217, _218);
+  _220 = List_var(_219);
+  _221 = cons(_220, _198);
+  _222 = cons(_176, _221);
+  _223 = List_var(_222);
+  _224 = cons(_223, NULL);
+  _225 = List_var(_224);
+  _226 = List_var(_203);
+  _227 = cons(_217, NULL);
   _228 = List_var(_227);
-  _229 = cons(_228, _206);
-  _230 = cons(_185, _229);
+  _229 = cons(_228, NULL);
+  _230 = cons(_176, _229);
   _231 = List_var(_230);
-  _232 = cons(_231, NULL);
-  _233 = List_var(_232);
-  _234 = List_var(_211);
-  _235 = cons(_225, NULL);
-  _236 = List_var(_235);
-  _237 = cons(_236, NULL);
-  _238 = cons(_185, _237);
-  _239 = List_var(_238);
-  _240 = cons(_239, _216);
+  _232 = cons(_231, _208);
   _x2c_gensym_static_initialize_0();
 }
 
@@ -483,7 +477,7 @@ List Compiler_zero_initializer(Compiler c, List value){
                       type = x2c_match_value_0;
                       Var body;
                       body = x2c_match_value_1;
-                      zero = _initializer_rhs(Var_list_payload(type), NULL, NULL, Var_list_payload(type), Var_list_payload(body));
+                      zero = _composite_value(Var_type(type), Var_list_payload(body));
                     }
                     break;}} default: break;
                   }
@@ -1049,8 +1043,8 @@ static List _array_assignment(Compiler c, List slot, Type type, List value, List
     }
 
   }
-  Type resolved = Sym_resolve_key(c -> sym, type);  if(List_truth(inner) && Type_is_array(resolved)) return _array_block(c, slot, resolved, Var_cdr(List_cadr(inner)));  if(List_truth(inner)) rhs = _initializer_rhs(Type_list(type), NULL, NULL, Type_list(type), inner);  if(List_truth(condition)){
-    List zero = _initializer_rhs(Type_list(type), NULL, NULL, Type_list(type), _118);  rhs =({
+  Type resolved = Sym_resolve_key(c -> sym, type);  if(List_truth(inner) && Type_is_array(resolved)) return _array_block(c, slot, resolved, Var_cdr(List_cadr(inner)));  if(List_truth(inner)) rhs = _composite_value(type, inner);  if(List_truth(condition)){
+    List zero = _composite_value(type, _118);  rhs =({
       Var _x2c_gensym_literal_part_29 = List_var(type);  Var _x2c_gensym_literal_part_30 = List_var(cons(_119, cons(_135, cons(List_var(({
         Var _x2c_gensym_literal_part_26 = Macro_inserted(List_var(condition), 1, 1);  Var _x2c_gensym_literal_part_27 = Macro_inserted(List_var(rhs), 1, 1);  Var _x2c_gensym_literal_part_28 = Macro_inserted(List_var(zero), 1, 1);  cons(_136, cons(_x2c_gensym_literal_part_26, cons(_x2c_gensym_literal_part_27, cons(_x2c_gensym_literal_part_28, NULL))));
       }
@@ -1100,7 +1094,7 @@ static List _array_input(Compiler c, List code, List header, List source, List a
     Var _x2c_gensym_literal_part_41 = List_var(type);  Var _x2c_gensym_literal_part_42 = List_car(input);  cons(_0, cons(_x2c_gensym_literal_part_41, cons(_x2c_gensym_literal_part_42, NULL)));
   }
   );  code = List_search_replace(code, List_var(cons(_146, cons(List_var(formal), NULL))), List_var(local));  List initial = source;  if(! unconditional){
-    List zero = _initializer_rhs(Type_list(type), NULL, NULL, Type_list(type), _118);  initial =({
+    List zero = _composite_value(type, _118);  initial =({
       Var _x2c_gensym_literal_part_43 = List_var(type);  Var _x2c_gensym_literal_part_44 = List_var(cons(_27, cons(_147, cons(List_var(applicable), cons(List_var(source), cons(List_var(zero), NULL))))));  cons(_0, cons(_x2c_gensym_literal_part_43, cons(_x2c_gensym_literal_part_44, NULL)));
     }
     );
@@ -1135,19 +1129,26 @@ List decl_ast =({
   Var _x2c_gensym_literal_part_51 = List_var(decltype);  Var _x2c_gensym_literal_part_52 = List_var(cons(_26, cons(List_var(bound), NULL)));  cons(_22, cons(_x2c_gensym_literal_part_51, cons(_x2c_gensym_literal_part_52, NULL)));
 }
 );
-Type cast_type = List_type_from_ast(decl_ast);
-if(List_truth(Type_list(cast_type))) cast_type = Type_canonicalize(cast_type);
-List decl = cons(_156, cons(List_var(cast_type), _165));
-List literal = cons(_0, cons(_157, cons(List_var(value), NULL))), rhs_value = cons(_166, cons(List_var(decl), cons(List_var(literal), NULL)));
-return cons(_0, cons(List_var(cast_type), cons(List_var(rhs_value), NULL)));
+return _composite_value(List_type_from_ast(decl_ast), value);
+}
+
+static List _composite_value(Type type, List value){
+  if(List_truth(Type_list(type))) type = Type_canonicalize(type);
+  return({
+    Var _x2c_gensym_literal_part_55 = List_var(type);  Var _x2c_gensym_literal_part_56 = List_var(({
+      Var _x2c_gensym_literal_part_53 = List_var(type);  Var _x2c_gensym_literal_part_54 = List_var(cons(_0, cons(_156, cons(List_var(value), NULL))));  cons(_157, cons(_x2c_gensym_literal_part_53, cons(_x2c_gensym_literal_part_54, NULL)));
+    }
+    ));  cons(_0, cons(_x2c_gensym_literal_part_55, cons(_x2c_gensym_literal_part_56, NULL)));
+  }
+  );
 }
 
 static List _cache_batches(Compiler c, Array statements, Array declarations, String prefix){
   int limit = 512, count = Array_len(statements);
   if(count <= limit) return Array_list_free(statements);
   Array calls = Array_new();
-  String stem = String_truth(prefix) ? String_join(NULL, cons(String_var(prefix), cons(String_var(_167), NULL))) : _168;
-  List type = _173;
+  String stem = String_truth(prefix) ? String_join(NULL, cons(String_var(prefix), cons(String_var(_158), NULL))) : _159;
+  List type = _164;
   for(int first = 0;  first < count;  first += limit){
     Array batch = Array_new();
     for(int i = first;  i < count && i < first + limit;  i ++) Array_push(batch, Array_getindex(statements, i));
@@ -1214,7 +1215,7 @@ static List _func_reads(List code, List binding, List reads){
   {
     List _x2c_gensym_match_expr_14 = code;
     switch(_x2c_gensym_match_expr_14 ? _x2c_gensym_match_expr_14 -> car.u64 : 0){
-      case 9224497936761996324ULL :{List _x2c_gensym_match_at_48, _x2c_gensym_match_at_49, _x2c_gensym_match_at_50, _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55; Var x2c_match_value_0; if(_x2c_gensym_match_expr_14 && _x2c_gensym_match_expr_14 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_48 = _x2c_gensym_match_expr_14 ->cdr) &&(Var_is(_x2c_gensym_match_at_48 -> car, 806120) &&(_x2c_gensym_match_at_49 = Var_list_payload(_x2c_gensym_match_at_48 -> car), 1)) && _x2c_gensym_match_at_49 && Var_equal(_x2c_gensym_match_at_49 -> car, Var_list_payload(_184 -> cdr -> car) -> car) && !(_x2c_gensym_match_at_50 = _x2c_gensym_match_at_49 ->cdr) &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_at_48 ->cdr) &&(Var_is(_x2c_gensym_match_at_51 -> car, 806120) &&(_x2c_gensym_match_at_52 = Var_list_payload(_x2c_gensym_match_at_51 -> car), 1)) && _x2c_gensym_match_at_52 && _x2c_gensym_match_at_52 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_53 = _x2c_gensym_match_at_52 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_53 ->car, 1) && !(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_53 ->cdr) && !(_x2c_gensym_match_at_55 = _x2c_gensym_match_at_51 ->cdr)){{
+      case 9224497936761996324ULL :{List _x2c_gensym_match_at_48, _x2c_gensym_match_at_49, _x2c_gensym_match_at_50, _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55; Var x2c_match_value_0; if(_x2c_gensym_match_expr_14 && _x2c_gensym_match_expr_14 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_48 = _x2c_gensym_match_expr_14 ->cdr) &&(Var_is(_x2c_gensym_match_at_48 -> car, 806120) &&(_x2c_gensym_match_at_49 = Var_list_payload(_x2c_gensym_match_at_48 -> car), 1)) && _x2c_gensym_match_at_49 && Var_equal(_x2c_gensym_match_at_49 -> car, Var_list_payload(_175 -> cdr -> car) -> car) && !(_x2c_gensym_match_at_50 = _x2c_gensym_match_at_49 ->cdr) &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_at_48 ->cdr) &&(Var_is(_x2c_gensym_match_at_51 -> car, 806120) &&(_x2c_gensym_match_at_52 = Var_list_payload(_x2c_gensym_match_at_51 -> car), 1)) && _x2c_gensym_match_at_52 && _x2c_gensym_match_at_52 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_53 = _x2c_gensym_match_at_52 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_53 ->car, 1) && !(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_53 ->cdr) && !(_x2c_gensym_match_at_55 = _x2c_gensym_match_at_51 ->cdr)){{
         Var read;  read = x2c_match_value_0;  return x2c_var_equal_lane(read, List_var(binding)) ? reads : List_append(reads, cons(read, NULL));
       }
       break;}} default: break;
@@ -1383,8 +1384,8 @@ static void _add_calls(StaticQueue * q, Array definitions, Symbol area){
 }
 
 static List _helper_call(Compiler c, List helper){
-  List callee = cons(_0, cons(_193, cons(List_var(cons(_61, cons(List_var(helper), NULL))), NULL)));
-  return Var_list_payload(List_cadr(Compiler_rebuild_statement(c, Macro_needs_shell(List_var(callee)) ? cons(_19, cons(_20, cons(List_var(cons(_21, cons(List_var(cons(_137, cons(List_var(cons(_0, cons(_122, cons(List_var(cons(_119, cons(List_var(cons(_31, cons(_105, cons(_106, cons(List_var(callee), NULL))))), _200))), NULL)))), NULL))), NULL))), NULL))) : cons(_19, cons(_21, cons(List_var(cons(_137, cons(List_var(cons(_0, cons(_122, cons(List_var(cons(_119, cons(Macro_inserted(List_var(callee), 1, 1), _200))), NULL)))), NULL))), NULL))))));
+  List callee = cons(_0, cons(_184, cons(List_var(cons(_61, cons(List_var(helper), NULL))), NULL)));
+  return Var_list_payload(List_cadr(Compiler_rebuild_statement(c, Macro_needs_shell(List_var(callee)) ? cons(_19, cons(_20, cons(List_var(cons(_21, cons(List_var(cons(_137, cons(List_var(cons(_0, cons(_122, cons(List_var(cons(_119, cons(List_var(cons(_31, cons(_105, cons(_106, cons(List_var(callee), NULL))))), _191))), NULL)))), NULL))), NULL))), NULL))) : cons(_19, cons(_21, cons(List_var(cons(_137, cons(List_var(cons(_0, cons(_122, cons(List_var(cons(_119, cons(Macro_inserted(List_var(callee), 1, 1), _191))), NULL)))), NULL))), NULL))))));
 }
 
 String Ast_binding_spelling(List);
@@ -1407,7 +1408,7 @@ static void _report_cycle(StaticQueue * q){
         if(! x2c_var_equal_lane(Map_getindex((* q).state, List_var(binding)), Symbol_var(1532451113870))) continue;
         if(! List_truth(first)) first = binding;
         String name = Ast_binding_spelling(binding);
-        if(String_truth(name)) Array_push(notes, String_var(String_join(NULL, cons(String_var(_201), cons(String_var(name), NULL)))));
+        if(String_truth(name)) Array_push(notes, String_var(String_join(NULL, cons(String_var(_192), cons(String_var(name), NULL)))));
       }
 
     }
@@ -1419,7 +1420,7 @@ static void _report_cycle(StaticQueue * q){
     Token tokens = c -> tokenizer -> tokens;
     token = tokens + Var_integer(token_index);
   }
-  Compiler_report_error(c, 6363658, _202, token, Array_list_free(notes));
+  Compiler_report_error(c, 6363658, _193, token, Array_list_free(notes));
 }
 
 static Map _cache_bindings(Compiler c, Array ids, String prefix){
@@ -1433,7 +1434,7 @@ static Map _cache_bindings(Compiler c, Array ids, String prefix){
     while(Array_try_next(_x2c_gensym_macro_object_27, &(_x2c_gensym_macro_cursor_28), &(_x2c_gensym_macro_cursor_output_26))){
       id = Var_int(Var_convert_at(_x2c_gensym_macro_cursor_output_26, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../src/cache.x",.function = "_cache_bindings",.line = 666}; & _x2c_gensym_error_site_4; })));
       {
-        String name = String_truth(prefix) ? String_join(NULL, cons(String_var(prefix), cons(String_var(int_str(slot)), NULL))) : String_join(NULL, cons(String_var(_203), cons(String_var(int_str(slot)), NULL)));
+        String name = String_truth(prefix) ? String_join(NULL, cons(String_var(prefix), cons(String_var(int_str(slot)), NULL))) : String_join(NULL, cons(String_var(_194), cons(String_var(int_str(slot)), NULL)));
         Map_setindex(bindings, int_var(id), List_var(Sym_reference(c -> sym, cons(String_var(name), NULL), NULL)));
         slot ++;
       }
@@ -1455,7 +1456,7 @@ static List _slot_declarations(Compiler c, Array ids, Map bindings){
       id = Var_int(Var_convert_at(_x2c_gensym_macro_cursor_output_27, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../src/cache.x",.function = "_slot_declarations",.line = 678}; & _x2c_gensym_error_site_5; })));
       {
         List binding = Var_list_payload(Map_getindex(bindings, int_var(id)));
-        List bound = cons(_29, cons(List_var(binding), _158));
+        List bound = cons(_29, cons(List_var(binding), _195));
         {
           Var _x2c_gensym_match_var_2 = Array_getindex(c -> id_keys, id);
           int _x2c_gensym_match_none_2 = ! Var_is(_x2c_gensym_match_var_2, 806120);
@@ -1475,9 +1476,9 @@ static List _slot_declarations(Compiler c, Array ids, Map bindings){
 
   }
   Array declarations = Array_new();
-  if(List_truth(lists)) Array_push(declarations, List_var(cons(_22, cons(_208, cons(List_var(cons(_26, lists)), NULL)))));
-  if(List_truth(strings)) Array_push(declarations, List_var(cons(_22, cons(_213, cons(List_var(cons(_26, strings)), NULL)))));
-  if(List_truth(vars)) Array_push(declarations, List_var(cons(_22, cons(_218, cons(List_var(cons(_26, vars)), NULL)))));
+  if(List_truth(lists)) Array_push(declarations, List_var(cons(_22, cons(_200, cons(List_var(cons(_26, lists)), NULL)))));
+  if(List_truth(strings)) Array_push(declarations, List_var(cons(_22, cons(_205, cons(List_var(cons(_26, strings)), NULL)))));
+  if(List_truth(vars)) Array_push(declarations, List_var(cons(_22, cons(_210, cons(List_var(cons(_26, vars)), NULL)))));
   return Array_list_free(declarations);
 }
 
@@ -1490,17 +1491,17 @@ static List _cache_initializer(Compiler c, int id, Map bindings, int header){
       case 9224497938079828878ULL : if(! _x2c_gensym_match_none_3){List _x2c_gensym_match_at_60, _x2c_gensym_match_at_61; Var x2c_match_value_0; if(_x2c_gensym_match_expr_17 && _x2c_gensym_match_expr_17 ->car.u64 == 9224497938079828878ULL &&(_x2c_gensym_match_at_60 = _x2c_gensym_match_expr_17 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_60 ->car, 1) && !(_x2c_gensym_match_at_61 = _x2c_gensym_match_at_60 ->cdr)){{
         Var value;
         value = x2c_match_value_0;
-        return _cache_assignment(c, id, Var_list_payload(value), _211, bindings, header);
+        return _cache_assignment(c, id, Var_list_payload(value), _203, bindings, header);
       }
       break;}} case 9224497936761663588ULL : if(! _x2c_gensym_match_none_3){List _x2c_gensym_match_at_60, _x2c_gensym_match_at_61; Var x2c_match_value_0; if(_x2c_gensym_match_expr_17 && _x2c_gensym_match_expr_17 ->car.u64 == 9224497936761663588ULL &&(_x2c_gensym_match_at_60 = _x2c_gensym_match_expr_17 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_60 ->car, 1) && !(_x2c_gensym_match_at_61 = _x2c_gensym_match_at_60 ->cdr)){{
         Var value;
         value = x2c_match_value_0;
-        return _cache_assignment(c, id, Var_list_payload(value), _216, bindings, header);
+        return _cache_assignment(c, id, Var_list_payload(value), _208, bindings, header);
       }
       break;}} default: if(! _x2c_gensym_match_none_3){Var x2c_match_value_0; if((x2c_match_value_0 = List_var(_x2c_gensym_match_expr_17), 1) &&(_x2c_gensym_match_expr_17 && _x2c_gensym_match_expr_17 ->car.u64 == 9224497936761846694ULL)){{
         Var value;
         value = x2c_match_value_0;
-        return _cache_assignment(c, id, Var_list_payload(value), _206, bindings, header);
+        return _cache_assignment(c, id, Var_list_payload(value), _198, bindings, header);
       }
       break;}}
     }
@@ -1513,29 +1514,29 @@ static List _cache_assignment(Compiler c, int id, List value, List type, Map bin
   List binding = Var_list_payload(Map_getindex(bindings, int_var(id)));
   List rhs = Compiler_convert_expression(c, _cache_value(c, value, header ? bindings : NULL), List_type(type));
   List assignment = _assignment(binding, type, rhs);
-  if(! c -> permanent_literals || List_equal(type, _216)) return assignment;
-  String own = List_equal(type, _206) ? _219 : _220;
+  if(! c -> permanent_literals || List_equal(type, _208)) return assignment;
+  String own = List_equal(type, _198) ? _211 : _212;
   return({
-    Var _x2c_gensym_literal_part_57 = List_var(assignment);  Var _x2c_gensym_literal_part_58 = List_var(cons(_137, cons(List_var(cons(_0, cons(_3, cons(List_var(({
-      Var _x2c_gensym_literal_part_55 = String_var(own);  Var _x2c_gensym_literal_part_56 = List_var(cons(_136, cons(List_var(({
-        Var _x2c_gensym_literal_part_53 = List_var(type);  Var _x2c_gensym_literal_part_54 = List_var(cons(_61, cons(List_var(binding), NULL)));  cons(_0, cons(_x2c_gensym_literal_part_53, cons(_x2c_gensym_literal_part_54, NULL)));
+    Var _x2c_gensym_literal_part_61 = List_var(assignment);  Var _x2c_gensym_literal_part_62 = List_var(cons(_137, cons(List_var(cons(_0, cons(_3, cons(List_var(({
+      Var _x2c_gensym_literal_part_59 = String_var(own);  Var _x2c_gensym_literal_part_60 = List_var(cons(_136, cons(List_var(({
+        Var _x2c_gensym_literal_part_57 = List_var(type);  Var _x2c_gensym_literal_part_58 = List_var(cons(_61, cons(List_var(binding), NULL)));  cons(_0, cons(_x2c_gensym_literal_part_57, cons(_x2c_gensym_literal_part_58, NULL)));
       }
-      )), NULL)));  cons(_119, cons(_x2c_gensym_literal_part_55, cons(_x2c_gensym_literal_part_56, NULL)));
+      )), NULL)));  cons(_119, cons(_x2c_gensym_literal_part_59, cons(_x2c_gensym_literal_part_60, NULL)));
     }
-    )), NULL)))), NULL)));  cons(_97, cons(_x2c_gensym_literal_part_57, cons(_x2c_gensym_literal_part_58, NULL)));
+    )), NULL)))), NULL)));  cons(_97, cons(_x2c_gensym_literal_part_61, cons(_x2c_gensym_literal_part_62, NULL)));
   }
   );
 }
 
 static List _assignment(List binding, List type, List rhs){
   return cons(_137, cons(List_var(({
-    Var _x2c_gensym_literal_part_62 = List_var(type);  Var _x2c_gensym_literal_part_63 = List_var(({
-      Var _x2c_gensym_literal_part_61 = List_var(({
-        Var _x2c_gensym_literal_part_59 = List_var(type);  Var _x2c_gensym_literal_part_60 = List_var(cons(_61, cons(List_var(binding), NULL)));  cons(_0, cons(_x2c_gensym_literal_part_59, cons(_x2c_gensym_literal_part_60, NULL)));
+    Var _x2c_gensym_literal_part_66 = List_var(type);  Var _x2c_gensym_literal_part_67 = List_var(({
+      Var _x2c_gensym_literal_part_65 = List_var(({
+        Var _x2c_gensym_literal_part_63 = List_var(type);  Var _x2c_gensym_literal_part_64 = List_var(cons(_61, cons(List_var(binding), NULL)));  cons(_0, cons(_x2c_gensym_literal_part_63, cons(_x2c_gensym_literal_part_64, NULL)));
       }
-      ));  cons(_27, cons(_28, cons(_x2c_gensym_literal_part_61, cons(List_var(rhs), NULL))));
+      ));  cons(_27, cons(_28, cons(_x2c_gensym_literal_part_65, cons(List_var(rhs), NULL))));
     }
-    ));  cons(_0, cons(_x2c_gensym_literal_part_62, cons(_x2c_gensym_literal_part_63, NULL)));
+    ));  cons(_0, cons(_x2c_gensym_literal_part_66, cons(_x2c_gensym_literal_part_67, NULL)));
   }
   )), NULL));
 }
@@ -1553,9 +1554,9 @@ static List _cache_value(Compiler c, List expr, Map bindings){
         {
           List head = _cache_value(c, Var_list_payload(captured_head), bindings);
           List tail = _cache_value(c, Var_list_payload(captured_tail), bindings);
-          List cons_binding = Sym_reference(c -> sym, _223, NULL);
-          return cons(_0, cons(_224, cons(List_var(({
-            Var _x2c_gensym_literal_part_64 = List_var(cons(_0, cons(_233, cons(List_var(cons(_61, cons(List_var(cons_binding), NULL))), NULL))));  Var _x2c_gensym_literal_part_65 = List_var(cons(_136, cons(List_var(head), cons(List_var(tail), NULL))));  cons(_119, cons(_x2c_gensym_literal_part_64, cons(_x2c_gensym_literal_part_65, NULL)));
+          List cons_binding = Sym_reference(c -> sym, _215, NULL);
+          return cons(_0, cons(_216, cons(List_var(({
+            Var _x2c_gensym_literal_part_68 = List_var(cons(_0, cons(_225, cons(List_var(cons(_61, cons(List_var(cons_binding), NULL))), NULL))));  Var _x2c_gensym_literal_part_69 = List_var(cons(_136, cons(List_var(head), cons(List_var(tail), NULL))));  cons(_119, cons(_x2c_gensym_literal_part_68, cons(_x2c_gensym_literal_part_69, NULL)));
           }
           )), NULL)));
         }
@@ -1574,9 +1575,9 @@ static List _cache_value(Compiler c, List expr, Map bindings){
           {
             List _x2c_gensym_match_expr_19 = val;
             switch(_x2c_gensym_match_expr_19 ? _x2c_gensym_match_expr_19 -> car.u64 : 0){
-              case 9224497938079828878ULL :{List _x2c_gensym_match_at_65, _x2c_gensym_match_at_66; if(_x2c_gensym_match_expr_19 && _x2c_gensym_match_expr_19 ->car.u64 == 9224497938079828878ULL &&(_x2c_gensym_match_at_65 = _x2c_gensym_match_expr_19 ->cdr) && !(_x2c_gensym_match_at_66 = _x2c_gensym_match_at_65 ->cdr)){return cons(_0, cons(_234, cons(List_var(reference), NULL)));
-              break;}} case 9224497936761663588ULL :{List _x2c_gensym_match_at_65, _x2c_gensym_match_at_66; if(_x2c_gensym_match_expr_19 && _x2c_gensym_match_expr_19 ->car.u64 == 9224497936761663588ULL &&(_x2c_gensym_match_at_65 = _x2c_gensym_match_expr_19 ->cdr) && !(_x2c_gensym_match_at_66 = _x2c_gensym_match_at_65 ->cdr)){return cons(_0, cons(_225, cons(List_var(reference), NULL)));
-              break;}} case 9224497936761846694ULL :{if(_x2c_gensym_match_expr_19 && _x2c_gensym_match_expr_19 ->car.u64 == 9224497936761846694ULL){return cons(_0, cons(_224, cons(List_var(reference), NULL)));
+              case 9224497938079828878ULL :{List _x2c_gensym_match_at_65, _x2c_gensym_match_at_66; if(_x2c_gensym_match_expr_19 && _x2c_gensym_match_expr_19 ->car.u64 == 9224497938079828878ULL &&(_x2c_gensym_match_at_65 = _x2c_gensym_match_expr_19 ->cdr) && !(_x2c_gensym_match_at_66 = _x2c_gensym_match_at_65 ->cdr)){return cons(_0, cons(_226, cons(List_var(reference), NULL)));
+              break;}} case 9224497936761663588ULL :{List _x2c_gensym_match_at_65, _x2c_gensym_match_at_66; if(_x2c_gensym_match_expr_19 && _x2c_gensym_match_expr_19 ->car.u64 == 9224497936761663588ULL &&(_x2c_gensym_match_at_65 = _x2c_gensym_match_expr_19 ->cdr) && !(_x2c_gensym_match_at_66 = _x2c_gensym_match_at_65 ->cdr)){return cons(_0, cons(_217, cons(List_var(reference), NULL)));
+              break;}} case 9224497936761846694ULL :{if(_x2c_gensym_match_expr_19 && _x2c_gensym_match_expr_19 ->car.u64 == 9224497936761846694ULL){return cons(_0, cons(_216, cons(List_var(reference), NULL)));
               break;}} default: break;
             }
 

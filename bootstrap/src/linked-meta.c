@@ -17271,7 +17271,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_27(void
   _14122 = cons(_223, _14121);
   _14123 = String_new("src/cache.x");
   _14124 = String_var(_14123);
-  _14125 = String_new("c90fe974");
+  _14125 = String_new("b443ea45");
   _14126 = String_var(_14125);
   _14127 = String_new("cwd:./logger.x");
   _14128 = String_var(_14127);
