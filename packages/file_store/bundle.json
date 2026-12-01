@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "file_store",
+  "sources": ["src"],
+  "distribution": {
+    "copies": [
+      {
+        "from": "{package}/builds/libfile_store_support.a",
+        "to": "native/lib/libfile_store_support.a"
+      }
+    ],
+    "native_args": ["{package}/native/lib/libfile_store_support.a"]
+  }
+}

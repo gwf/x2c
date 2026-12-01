@@ -20,6 +20,11 @@ Without installation, add `--package-dir packages` to the build command.
 The [note example](examples/note.x) creates, reads, replaces, and detects a
 stale save. It uses a temporary directory and removes its files on exit.
 
+The public `libfile_store.a` contains the x2c surface. Its C backend is a
+separate `libfile_store_support.a` native dependency. The native response file
+supplies that dependency to application links and compile-time helpers.
+Bundles place it under `native/lib` and use a relocatable `{package}` path.
+
 ```c
 import "file_store" with FileStore, FileStoreOptions, FileOp, FileResult, FileVersion;
 ```
@@ -128,9 +133,19 @@ python3 -m http.server 4418 --bind 127.0.0.1 --directory packages/file_store/bui
 
 Open `http://127.0.0.1:4418/test-file-store.html` in a Memory64/JSPI browser.
 The fixture uses temporary namespaces and removes them after testing.
-`make -C packages/file_store web` builds the browser archive only.
-The WebAssembly archive replaces the native archive at browser link time;
-use `tools/wasm-cc`, the browser runtime, and the link recipe in the Makefile.
+`make -C packages/file_store web` builds both browser archives. At final
+browser link time, use `builds/web/libfile_store.a` followed by
+`builds/web/libfile_store_support.a`, the browser runtime, and the link recipe
+in the Makefile. Keep the native response file and its host support archive
+for compile-time helpers, including during WebAssembly translation. Do not
+replace that response file with WebAssembly paths. When staging an installed
+browser build, copy both browser archives into `wasm/lib` alongside the
+installed native package.
+
+The optional `tests/helper-link.x` fixture imports both `file_store` and
+`x2cui`. Build it against an installed package set to check native helper
+dependencies; compile it with the browser toolchain and link both browser
+archives to check the target split. It opens no window or files.
 
 Native checks cover binary and empty contents, limits, conflicts, input
 snapshots, Scope lifetimes, cleanup, symlinks, hard links, and permissions.
