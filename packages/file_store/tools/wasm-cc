@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "${WASM_CC:-emcc}" -fsigned-char -m64 -sSUPPORT_LONGJMP=emscripten "$@"

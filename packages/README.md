@@ -1,7 +1,7 @@
 # x2c packages
 
-These optional packages make C libraries available through x2c types and
-methods while preserving access to their native APIs. Choose a package for
+These optional packages provide libraries and shared application capabilities
+through x2c types and methods. C library packages preserve their native APIs. Choose a package for
 its examples, then follow its README to install it or to prepare its
 dependencies and run it from this checkout.
 
@@ -9,7 +9,7 @@ Releases publish prebuilt bundles for PCRE2, yyjson, libcurl, termbox2,
 libuv, and BLIS on macOS (arm64, x86_64) and Linux (arm64, x86_64), and for
 torch on macOS arm64 and Linux x86_64. Autodiff and the
 [greet](../examples/packages/greet/) example are published as source
-packages. SQLite, raylib, and x2cui have no release bundle; build them from
+packages. SQLite, raylib, x2cui, and file_store have no release bundle; build them from
 this checkout. [The package index](https://x2c-lang.dev/packages/index.txt) lists
 each release's archives, and `x2c install <name>` installs one.
 
@@ -25,6 +25,7 @@ each release's archives, and `x2c install <name>` installs one.
 | [libuv](libuv/README.md) | Event loops, processes, files, and networking |
 | [raylib](raylib/README.md) | Images, charts, and optional desktop windows |
 | [torch](torch/README.md) | Tensors, autograd, modules, optimizers, checkpoints, and TorchScript over libtorch |
+| [file_store](file_store/README.md) | Named byte files with conditional native and IndexedDB saves; built from a checkout |
 | [x2cui](x2cui/README.md) | Windows and drawn UI components over CUI; built from a checkout on macOS and Linux |
 
 torch links libtorch dynamically, so its programs are not self-contained;

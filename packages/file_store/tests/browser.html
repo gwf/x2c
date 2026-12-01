@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>file_store public API checks</title>
+<pre id="output"></pre>
+<script type="module">
+import create from './test-file-store.js';
+const output = document.getElementById('output');
+window.testModule = {
+  print: text => { output.textContent += text + '\n'; },
+  printErr: text => { output.textContent += text + '\n'; }
+};
+try {
+  await create(window.testModule);
+  await Promise.all(window.fileStoreRemovals || []);
+  window.fileStoreFinished = true;
+} catch (error) {
+  window.fileStoreError = String(error);
+  output.textContent += String(error);
+}
+</script>
