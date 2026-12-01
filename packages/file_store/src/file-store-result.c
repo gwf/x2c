@@ -46,13 +46,23 @@ FILE_STORE_EXPORT bool file_store_result_add_name(file_store_result *result, con
         return false;
     }
     char *copy = strdup(name);
-    char **names = copy ? realloc(result->names, (result->count + 1) * sizeof(*names)) : NULL;
-    if (!names) {
-        free(copy);
+    if (!copy) {
         file_store_result_set(result, "alloc-fail", "Could not allocate a directory entry.");
         return false;
     }
-    result->names = names;
+    if (result->count == result->name_capacity) {
+        size_t maximum = SIZE_MAX / sizeof(char *);
+        size_t capacity = result->name_capacity ? result->name_capacity : 16;
+        capacity = capacity > maximum / 2 ? maximum : capacity * 2;
+        char **names = realloc(result->names, capacity * sizeof(*names));
+        if (!names) {
+            free(copy);
+            file_store_result_set(result, "alloc-fail", "Could not grow the directory listing.");
+            return false;
+        }
+        result->names = names;
+        result->name_capacity = capacity;
+    }
     result->names[result->count++] = copy;
     return true;
 }

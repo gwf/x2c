@@ -152,7 +152,9 @@ EM_JS(void, file_store_browser_request, (file_store_result *result, const char *
                     listing.onsuccess = () => {
                         try {
                             for (const entry of listing.result) {
-                                if (typeof entry !== 'string' || !entry.isWellFormed()) {
+                                if (typeof entry !== 'string' || !entry.isWellFormed() ||
+                                    !entry || entry === '.' || entry === '..' || entry.includes(String.fromCharCode(0)) ||
+                                    entry.includes('/') || entry.includes(String.fromCharCode(92))) {
                                     outcome = 'invalid';
                                     diagnostic = 'The database contains an invalid file name.';
                                     return;

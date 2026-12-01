@@ -643,3 +643,24 @@ directory to both `-L` and `--rpath`, under `{package}`. Keep native archives
 in dependency order after the wrapper archive. Options that replace the
 consumer's output, command, or tools are not package metadata, and neither
 are optimization, debug, or `-Xcc` options.
+
+
+## Shared native and browser files
+
+The optional [file_store package](../../../packages/file_store/README.md)
+provides named byte files and conditional saves through the same interface
+on native POSIX systems and browser IndexedDB. It is built from a checkout.
+`FileStore`, `FileOp`, and `FileVersion` are classes with explicit Cleanup
+ownership. Native operations complete synchronously; browser operations
+capture inputs and publish asynchronous completion on the application thread.
+
+`create` requires an absent name. `replace` compares a version from a previous
+read or save. Native saves serialize through directory locks, which protect
+cooperating package users. Browser saves compare and write in one IndexedDB
+transaction. A successful commit reports durability separately. Applications
+retain the submitted snapshot and decide how to present conflicts or failures.
+
+The package does not change `File`, `Path`, or Emscripten MEMFS. Applications
+own file dialogs and event-loop scheduling; file_store has no CUI dependency.
+Its README specifies borrowed result lifetimes, filename restrictions,
+platform metadata behavior, unsupported cases, and installation commands.

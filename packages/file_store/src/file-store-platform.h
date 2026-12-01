@@ -16,6 +16,7 @@ typedef struct file_store_result {
     bool synced;
     void *user;
     void (*complete)(void *);
+    size_t name_capacity;
 } file_store_result;
 
 void file_store_result_set(file_store_result *result, const char *status, const char *message);
