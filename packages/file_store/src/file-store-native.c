@@ -129,6 +129,12 @@ struct file_store_transaction *file_store_directory_begin(struct file_store_dire
             if (!strcmp(result->status, "not-found")) file_store_result_set(result, "conflict", "The file was removed.");
             goto failed;
         }
+#ifdef __APPLE__
+        if (transaction->original.st_flags & (UF_IMMUTABLE | UF_APPEND | SF_IMMUTABLE | SF_APPEND)) {
+            file_store_result_set(result, "denied", "The file flags prevent atomic replacement.");
+            goto failed;
+        }
+#endif
         if ((uintmax_t)transaction->original.st_size != expected_length) {
             file_store_result_set(result, "conflict", "The file size changed.");
             goto failed;
@@ -185,20 +191,6 @@ void file_store_transaction_commit(struct file_store_transaction *transaction,
 
 void file_store_transaction_close(struct file_store_transaction *transaction) {
     if (!transaction) return;
-#ifdef __APPLE__
-    if (transaction->staging[0]) {
-        int fd = transaction->temporary;
-        if (fd < 0) fd = openat(transaction->directory, transaction->staging,
-                                O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
-        if (fd >= 0) {
-            struct stat info;
-            u_int blocking = UF_IMMUTABLE | UF_APPEND | SF_IMMUTABLE | SF_APPEND;
-            if (!fstat(fd, &info) && (info.st_flags & blocking))
-                fchflags(fd, info.st_flags & ~blocking);
-            if (transaction->temporary < 0) close(fd);
-        }
-    }
-#endif
     if (transaction->temporary >= 0) close(transaction->temporary);
     if (transaction->staging[0]) unlinkat(transaction->directory, transaction->staging, 0);
     if (transaction->source >= 0) close(transaction->source);
