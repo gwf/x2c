@@ -70,8 +70,9 @@ next frame. file_store creates no UI wake timer or worker thread.
 Names are single nonempty UTF-8 filename components, excluding `.` and `..`,
 NUL, slash, and backslash. Browser names are case-sensitive. Native name
 comparison follows the filesystem, but versions bind to the exact submitted
-name. Open another store for a different directory. Unsupported directory
-entries make a native listing unsupported rather than silently hiding them.
+name. Open another store for a different directory. Unsupported filenames
+among supported regular files make a native listing unsupported rather than
+silently hiding those files.
 
 ## Commit guarantees
 
