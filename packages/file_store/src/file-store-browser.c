@@ -69,8 +69,8 @@ EM_JS(void, file_store_browser_request, (file_store_result *result, const char *
         diagnostic = 'Could not allocate a storage result.';
         transaction.abort();
     };
-    const validRecord = value => value && typeof value.version === 'bigint' &&
-        value.version > 0n && value.bytes instanceof ArrayBuffer;
+    const validRecord = value => value && typeof value.version === 'string' &&
+        /^[0-9a-f]{32}$/.test(value.version) && value.bytes instanceof ArrayBuffer;
 
     try {
         if (typeof window === 'undefined' || typeof indexedDB === 'undefined') {
@@ -85,6 +85,11 @@ EM_JS(void, file_store_browser_request, (file_store_result *result, const char *
         const count = Number(length);
         const readLimit = Number(limit);
         const writing = action === 'create' || action === 'replace';
+        const randomSource = writing ? globalThis.crypto : null;
+        if (writing && typeof randomSource?.getRandomValues !== 'function') {
+            finish('unavail', 'Secure random file versions are unavailable.');
+            return;
+        }
         const payload = writing ? HEAPU8.slice(Number(bytes), Number(bytes) + count).buffer : null;
         if (!['open', 'list', 'read', 'create', 'replace'].includes(action)) {
             finish('invalid', 'Unknown browser storage operation.');
@@ -187,7 +192,7 @@ EM_JS(void, file_store_browser_request, (file_store_result *result, const char *
                                 return;
                             }
                             const destination = _file_store_result_allocate(result, BigInt(current.bytes.byteLength));
-                            if (!destination || !copyText(current.version.toString(), pointer =>
+                            if (!destination || !copyText(current.version, pointer =>
                                     _file_store_result_token(result, pointer))) {
                                 abortAllocation();
                                 return;
@@ -195,12 +200,13 @@ EM_JS(void, file_store_browser_request, (file_store_result *result, const char *
                             HEAPU8.set(new Uint8Array(current.bytes), Number(destination));
                             return;
                         }
-                        if (action === 'replace' && current.version !== BigInt(expectedVersion)) {
+                        if (action === 'replace' && current.version !== expectedVersion) {
                             outcome = 'conflict';
                             return;
                         }
-                        const version = cursor ? current.version + 1n : 1n;
-                        if (!copyText(version.toString(), pointer => _file_store_result_token(result, pointer))) {
+                        const random = randomSource.getRandomValues(new Uint8Array(16));
+                        const version = Array.from(random, byte => byte.toString(16).padStart(2, '0')).join("");
+                        if (!copyText(version, pointer => _file_store_result_token(result, pointer))) {
                             abortAllocation();
                             return;
                         }
