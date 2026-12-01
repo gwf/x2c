@@ -10,6 +10,9 @@ void *exit_test_application_delegate(void);
 const char *exit_test_title(void *window);
 void exit_test_replace_delegate(void *window);
 void exit_test_forward_move(void *window);
+void exit_test_auxiliary(bool create);
+void *exit_test_second_window(bool borderless);
+void exit_test_destroy_window(void *app);
 
 static void symbols_and_tokens(AppExit guard) {
   AppExitRequest first, repeat, quit;
@@ -107,6 +110,27 @@ static void lost_delegate(void) {
   assert(exit_test_delegate(window) == replacement);
 }
 
+static void auxiliary_and_second_window(void) {
+  App app = auto App.open(width: 320, height: 200, hidden: true, renderer: software);
+  exit_test_auxiliary(true);
+  defer exit_test_auxiliary(false);
+  assert(app.exit_support().window_close);
+  auto AppExit guard = AppExit.new(app);
+  AppExitRequest request;
+  assert(!guard.pending(&request));
+  for (int borderless = 0; borderless < 2; borderless++) {
+    void *second = exit_test_second_window(borderless != 0);
+    assert(second);
+    assert(!app.exit_support().window_close);
+    bool caught = false;
+    try guard.pending(&request);
+    catch %(bad-state *detail): caught = true;
+    exit_test_destroy_window(second);
+    assert(caught);
+    assert(!guard.pending(&request));
+  }
+}
+
 static void without_attachment(void) {
   App app = auto App.open(width: 320, height: 200, hidden: true, renderer: software);
   exit_test_close(cui_app_native_window(app));
@@ -120,6 +144,7 @@ int main(void) {
   assert(caught);
   native_requests();
   lost_delegate();
+  auxiliary_and_second_window();
   without_attachment();
   puts("AppExit native checks passed");
   return 0;

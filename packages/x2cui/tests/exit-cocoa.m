@@ -37,3 +37,27 @@ void exit_test_schedule_quit(void *app) {
     }];
 }
 void exit_test_cancel_watchdog(void) { [watchdog invalidate]; watchdog = nil; }
+
+@interface ExitAuxiliaryWindow : NSWindow <NSWindowDelegate>
+@end
+@implementation ExitAuxiliaryWindow
+@end
+
+static ExitAuxiliaryWindow *auxiliary;
+
+void exit_test_auxiliary(bool create) {
+    if (!create) { [auxiliary close]; auxiliary = nil; return; }
+    auxiliary = [[ExitAuxiliaryWindow alloc] initWithContentRect:NSMakeRect(0, 0, 10, 10)
+        styleMask:NSWindowStyleMaskBorderless backing:NSBackingStoreBuffered defer:NO];
+    auxiliary.releasedWhenClosed = NO;
+    auxiliary.delegate = auxiliary;
+}
+
+void *exit_test_second_window(bool borderless) {
+    cui_app *app = cui_app_create(&(cui_app_desc){ .hidden = true,
+        .renderer = CUI_RENDERER_SOFTWARE });
+    if (borderless)
+        [(__bridge NSWindow *)cui_app_native_window(app) setStyleMask:NSWindowStyleMaskBorderless];
+    return app;
+}
+void exit_test_destroy_window(void *app) { cui_app_destroy(app); }

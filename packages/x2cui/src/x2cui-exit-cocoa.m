@@ -32,8 +32,9 @@ static __weak X2CUIAppExit *attached;
 @end
 
 static bool single_window(NSWindow *window) {
+    // AppKit auxiliary windows can delegate to themselves.
     for (NSWindow *other in NSApp.windows)
-        if (other != window && other.delegate) return false;
+        if (other != window && other.delegate && (id)other.delegate != (id)other) return false;
     return true;
 }
 
