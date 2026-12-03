@@ -2,6 +2,9 @@
 import "x2cui" with App, Ui, AppExit, AppExitRequest, AppExitSupport;
 #include <assert.h>
 
+bool exit_test_title_hidden(void *window);
+unsigned long exit_test_style(void *window);
+double exit_test_titlebar_height(void *window);
 void exit_test_close(void *window);
 void exit_test_schedule_quit(void *app);
 void exit_test_cancel_watchdog(void);
@@ -72,6 +75,19 @@ static void native_requests(void) {
   assert(caught);
   app.set_title("Exit fixture");
   assert(!strcmp(exit_test_title(window), "Exit fixture"));
+  void *guard_delegate = exit_test_delegate(window);
+  void *quit_delegate = exit_test_application_delegate();
+  unsigned long style = exit_test_style(window);
+  double titlebar_height = exit_test_titlebar_height(window);
+  assert(!exit_test_title_hidden(window));
+  assert(app.set_title_visible(false) && exit_test_title_hidden(window));
+  assert(!strcmp(exit_test_title(window), "Exit fixture"));
+  assert(exit_test_style(window) == style);
+  assert(exit_test_titlebar_height(window) == titlebar_height);
+  assert(exit_test_delegate(window) == guard_delegate);
+  assert(exit_test_application_delegate() == quit_delegate);
+  assert(app.set_title_visible(true) && !exit_test_title_hidden(window));
+  assert(app.set_title_visible(false) && exit_test_title_hidden(window));
   exit_test_forward_move(window);
   exit_test_close(window);
   AppExitRequest close, repeat;

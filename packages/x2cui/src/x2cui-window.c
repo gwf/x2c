@@ -19,6 +19,7 @@
 typedef id (*send_text)(id, SEL, const char *);
 typedef id (*send_object)(id, SEL, id);
 typedef id (*send_flag)(id, SEL, BOOL);
+typedef void (*send_integer)(id, SEL, long);
 typedef id (*send_color)(id, SEL, double, double, double, double);
 
 /* `rgb` is the background as 0xRRGGBB. */
@@ -50,12 +51,25 @@ void x2cui_title_bar(void *window, bool dark, unsigned rgb) {
     (id) window, sel_registerName("setBackgroundColor:"), color);
 }
 
+bool x2cui_set_title_visible(void *window, bool visible) {
+  if (!window) return false;
+  ((send_integer) objc_msgSend)(
+    (id) window, sel_registerName("setTitleVisibility:"), visible ? 0L : 1L);
+  return true;
+}
+
 #else
 
 void x2cui_title_bar(void *window, bool dark, unsigned rgb) {
   (void) window;
   (void) dark;
   (void) rgb;
+}
+
+bool x2cui_set_title_visible(void *window, bool visible) {
+  (void) window;
+  (void) visible;
+  return false;
 }
 
 #endif

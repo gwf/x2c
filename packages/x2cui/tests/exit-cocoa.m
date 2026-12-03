@@ -3,6 +3,17 @@
 
 static id replacement;
 
+bool exit_test_title_hidden(void *window) {
+    return [(__bridge NSWindow *)window titleVisibility] == NSWindowTitleHidden;
+}
+unsigned long exit_test_style(void *window) {
+    return [(__bridge NSWindow *)window styleMask];
+}
+double exit_test_titlebar_height(void *window) {
+    NSWindow *w = (__bridge NSWindow *)window;
+    return w.frame.size.height - [w contentRectForFrameRect:w.frame].size.height;
+}
+
 void exit_test_close(void *window) { [(__bridge NSWindow *)window performClose:nil]; }
 void *exit_test_delegate(void *window) {
     return (__bridge void *)[(__bridge NSWindow *)window delegate];

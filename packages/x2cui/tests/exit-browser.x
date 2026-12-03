@@ -25,6 +25,9 @@ int exit_browser_answer(int accept) {
 
 int main(void) {
   App app = auto App.open(title: "AppExit fixture", width: 320, height: 200);
+  assert(!app.set_title_visible(false));
+  app.ui().set_tooltips_enabled(false);
+  assert(app.ui().hover_hint() == "");
   AppExitSupport support = app.exit_support();
   assert(!support.window_close && !support.application_quit && support.unsaved_notification);
   AppExit guard = auto AppExit.new(app);
