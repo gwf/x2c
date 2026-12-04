@@ -12,5 +12,6 @@
 
 /* Defined in x2cui-window.c; `App.frame` calls it. */
 void x2cui_title_bar(void *window, bool dark, unsigned rgb);
+bool x2cui_set_title_visible(void *window, bool visible);
 
 #endif

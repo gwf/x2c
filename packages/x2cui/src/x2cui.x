@@ -163,6 +163,11 @@ inline void App.set_position(App app, int x, int y) =>
 inline void App.follow_system_theme(App app, bool follow) =>
   cui_app_follow_system_theme(app, follow);
 
+/** Shows or hides only native title text, preserving window controls and
+    metadata. Returns false when the platform does not support this option. */
+inline bool App.set_title_visible(App app, bool visible) =>
+  x2cui_set_title_visible(cui_app_native_window(app), visible);
+
 // off-screen frames
 
 static struct Offscreen {
@@ -834,6 +839,7 @@ expand %(
   cui_popover_open cui_popover_close cui_popover_toggle cui_popover_is_open
   cui_menu_begin cui_menu_end cui_context_menu_begin cui_context_menu_end
   cui_menu_item_ex cui_menu_separator cui_menu_label cui_tooltip
+  cui_set_tooltips_enabled cui_hover_hint
   cui_dialog_begin cui_dialog_end cui_dialog_footer_begin
   cui_dialog_footer_end cui_sheet_begin cui_sheet_end
   cui_toast_action_clicked cui_toast_ex cui_toast_dismiss cui_alert_ex

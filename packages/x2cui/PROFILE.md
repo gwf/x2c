@@ -21,6 +21,13 @@ and press states that CUI uses to highlight a table row.
 Every profile also applies `patches/slanted-text.patch`. It preserves the
 baseline-sheared drawing operation `cui_draw_text_slanted` for custom text.
 
+Every profile also applies `patches/hover-help.patch`. The additive
+`cui_set_tooltips_enabled` switch suppresses standard and passive tooltip
+bubbles immediately. `cui_hover_hint` exposes hovered help independently of
+display. The existing lazy tooltip state gains one 256-byte text buffer plus
+anchor, layer, frame, and flag fields; no per-widget allocation is added.
+Defaults, tooltip timing, and appearance remain unchanged.
+
 The browser profile applies `patches/web-opengl-es.patch`; see
 [Browser](#browser).
 

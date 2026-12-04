@@ -23,6 +23,10 @@
     {
       "path": "patches/slanted-text.patch",
       "sha256": "522c709ae7f1164a603bebd95d859560d3ae2205b0d2bf13621176d0370a40e3"
+    },
+    {
+      "path": "patches/hover-help.patch",
+      "sha256": "fa1e59c576cdce3f415b9b2982f60491997872a35498f8d4525eeb0830471e0a"
     }
   ],
   "steps": [
@@ -42,6 +46,15 @@
         "-p1",
         "-i",
         "{package}/patches/web-opengl-es.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
+        "{package}/patches/hover-help.patch"
       ]
     },
     {

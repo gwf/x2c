@@ -318,6 +318,23 @@ static void promote(void) {
 }
 ```
 
+## Window titles and footer help
+
+On macOS, `app.set_title_visible(false)` hides title text while keeping native
+window controls, dragging, resizing, and title metadata. It returns true there
+and false on unsupported platforms, including WebAssembly. The standard
+native titlebar height remains unchanged. Existing applications keep their
+default title display.
+
+To show toolbar help in a footer, call `ui.set_tooltips_enabled(false)` and
+render `ui.hover_hint()` in a reserved status area. The display switch is
+idempotent and suppresses both standard and passive tooltip bubbles. Help is
+immediate and clears when the pointer leaves or starts an interaction. The
+query can precede late widgets: previous-frame help remains valid only while
+its anchor stays hovered. Newly captured help and disappearance of previously
+queried help request a bounded follow-up frame, then return to idle.
+The default display and tooltip timing remain unchanged for other applications.
+
 ## Drawing without a window
 
 `Offscreen` draws frames with CUI's software renderer into pixels and

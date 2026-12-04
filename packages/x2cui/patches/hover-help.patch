@@ -1,0 +1,100 @@
+--- a/include/cui/cui.h
++++ b/include/cui/cui.h
+@@ -850,6 +850,13 @@
+ /* Tooltip for the previous component. The first hover waits for the delay,
+  * measured in elapsed time even when the app sleeps between frames. */
+ CUI_API void cui_tooltip(cui_ctx *ui, const char *text);
++/** Enable tooltip bubbles (default true). Disabling hides an existing bubble
++ * immediately; hover help remains available independently of display. */
++CUI_API void cui_set_tooltips_enabled(cui_ctx *ui, bool enabled);
++/** Immediate help for the currently hovered anchor, or "" during interaction
++ * or after departure. May use the previous frame when queried before widgets.
++ * The borrowed string is valid until the next tooltip capture or destruction. */
++CUI_API const char *cui_hover_hint(cui_ctx *ui);
+ 
+ /* ------------------------------------------------------------------------ */
+ /* Dialogs, sheets, toasts, alerts                                          */
+--- a/src/cui_overlay.c
++++ b/src/cui_overlay.c
+@@ -444,8 +444,48 @@
+ /* Tooltip                                                                  */
+ /* ------------------------------------------------------------------------ */
+ 
+-typedef struct { char text[256]; cui_id anchor, shown; cui_spring t, ox, oy; double last_shown; bool visible, passive; } cui__tooltip_state;
++typedef struct {
++    char text[256], hint[256];
++    cui_id anchor, shown, hint_anchor, hint_layer;
++    cui_spring t, ox, oy;
++    double last_shown;
++    uint64_t hint_frame, query_frame;
++    bool visible, passive, disabled, hint_passive;
++} cui__tooltip_state;
+ static cui__tooltip_state *cui__tooltip_get(cui_ctx *ui) { return cui_state(ui, 0x7001717u, sizeof(cui__tooltip_state)); }
++
++void cui_set_tooltips_enabled(cui_ctx *ui, bool enabled) {
++    cui__tooltip_state *tt = cui__tooltip_get(ui);
++    if (tt->disabled == !enabled) return;
++    tt->disabled = !enabled;
++    tt->visible = false;
++    tt->t = tt->ox = tt->oy = (cui_spring){0};
++    tt->shown = 0;
++    ui->tooltip_id = 0;
++    cui_request_redraw(ui);
++}
++
++const char *cui_hover_hint(cui_ctx *ui) {
++    cui__tooltip_state *tt = cui__tooltip_get(ui);
++    tt->query_frame = ui->frame;
++    if (!tt->hint_anchor || ui->frame - tt->hint_frame > 1 || !ui->mouse_inside || ui->active || ui->mdown[0] || ui->mdown[1] || ui->mdown[2]) return "";
++    if (!tt->hint_passive) return ui->hot == tt->hint_anchor ? tt->hint : "";
++    if (ui->hot_layer != tt->hint_layer || !cui__has_prev_rect(ui, tt->hint_anchor)) return "";
++    return cui__rect_contains(cui__prev_rect(ui, tt->hint_anchor), ui->mx, ui->my) ? tt->hint : "";
++}
++
++static void cui__hover_hint(cui_ctx *ui, cui__tooltip_state *tt,
++                            cui_id anchor, const char *text, bool passive) {
++    if (!ui->mouse_inside || ui->mdown[0] || ui->mdown[1] || ui->mdown[2]) return;
++    if (passive && tt->hint_frame == ui->frame && !tt->hint_passive) return;
++    bool changed = tt->hint_anchor != anchor || strncmp(tt->hint, text, sizeof tt->hint - 1) != 0;
++    snprintf(tt->hint, sizeof tt->hint, "%s", text);
++    tt->hint_anchor = anchor;
++    tt->hint_layer = ui->current_layer;
++    tt->hint_frame = ui->frame;
++    tt->hint_passive = passive;
++    if (changed && tt->query_frame == ui->frame) cui_request_redraw(ui);
++}
+ 
+ /** Hover starts cold until a tooltip has actually appeared. */
+ void cui_tooltip(cui_ctx *ui, const char *text) {
+@@ -454,6 +495,8 @@
+     cui__tooltip_state *tt = cui__tooltip_get(ui);
+     bool hovered = ui->hot == anchor && ui->active == 0 && !ui->mdown[0];
+     if (hovered) {
++        cui__hover_hint(ui, tt, anchor, text, false);
++        if (tt->disabled) return;
+         if (ui->tooltip_id != anchor) {
+             ui->tooltip_id = anchor;
+             ui->hover_start = ui->time;
+@@ -478,10 +521,12 @@
+ void cui__tooltip_passive(cui_ctx *ui, cui_id anchor, const char *text) {
+     cui__tooltip_state *tt = cui__tooltip_get(ui);
+     if (tt->visible && !tt->passive) return;
+     if (ui->active != 0) return;
+     /* callers test the pointer against a plain rect; a menu, popover or dialog
+      * open above that rect owns the pointer, so its label stays quiet */
+     if (ui->hot_layer != ui->current_layer) return;
++    cui__hover_hint(ui, tt, anchor, text, true);
++    if (tt->disabled) return;
+     if (ui->tooltip_id != anchor) { ui->tooltip_id = anchor; ui->hover_start = ui->time; }
+     bool warm = tt->last_shown > 0 && ui->time - tt->last_shown < 0.4;
+     float delay = warm ? 0.0f : 0.7f;
+@@ -497,6 +542,9 @@
+ 
+ static void cui__tooltip_render(cui_ctx *ui) {
+     cui__tooltip_state *tt = cui__tooltip_get(ui);
++    if (tt->query_frame == ui->frame && tt->hint[0] && tt->hint_frame + 1 == ui->frame)
++        cui_request_redraw(ui);
++    if (tt->disabled) return;
+     bool show = tt->visible && (tt->passive || ui->hot == tt->anchor);
+     cui__spring(ui, &tt->t, show ? 1.0f : 0.0f, show ? 0.2f : 0.12f, 0.0f);
+     if (show) tt->last_shown = ui->time;

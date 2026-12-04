@@ -802,3 +802,33 @@ pending, existing `ui.request_wakeup(seconds)` can schedule completion checks.
 On macOS, `make check-exit` runs optional hidden-window checks for request
 state, real AppKit close/quit, idle wakeup, cleanup, and delegate ownership.
 It needs a WindowServer connection and does not take desktop focus.
+
+## Window titles and hover help
+
+`app.set_title_visible(false)` hides only title text on macOS. The window
+retains its title metadata, standard titlebar height, traffic lights, dragging,
+and resizing. The method returns true on macOS and false without changing the
+window on unsupported platforms, including WebAssembly. Existing title display
+is unchanged until the application calls the method. AppExit remains attached.
+
+`ui.set_tooltips_enabled(false)` immediately suppresses all CUI tooltip
+bubbles, including passive hints on truncated labels and built-in component
+help. The switch is idempotent and defaults to true. It does not affect other
+popover or dialog components.
+
+`ui.hover_hint()` returns a String containing immediate hovered help, or an
+empty String after departure or during mouse interaction. The query works
+independently of tooltip display and delay. An application can use the result
+in a reserved footer area. Capture follows ordinary tooltip calls, including
+`tooltip:` options. Active widget help takes priority over passive label help.
+If a footer precedes a late widget, the query can use the previous completed
+frame while the same anchor remains hovered. Changed help captured after the
+query requests one further frame. If previously queried help disappears, frame
+completion requests one further frame to clear it, then becomes idle.
+CUI's raw returned pointer is borrowed until
+another tooltip capture or context destruction; the x2cui method converts it
+to a String through the ordinary C string return convention.
+
+The optional public-API probe is `tests/hover-help.c`. Link it with the prepared
+CUI archive for native or WebAssembly checks. `make check-exit` also checks
+native title visibility without changing title metadata or AppExit delegates.

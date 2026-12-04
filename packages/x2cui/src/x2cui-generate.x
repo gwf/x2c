@@ -116,6 +116,7 @@ meta static List _parameter_names = %(
   ("cui_context_menu_begin" "id") ("cui_context_menu_end")
   ("cui_menu_item_ex" "label" "opts") ("cui_menu_separator")
   ("cui_menu_label" "text") ("cui_tooltip" "text")
+  ("cui_set_tooltips_enabled" "enabled") ("cui_hover_hint")
   ("cui_dialog_begin" "title" "open" "opts") ("cui_dialog_end")
   ("cui_dialog_footer_begin") ("cui_dialog_footer_end")
   ("cui_sheet_begin" "title" "open" "opts") ("cui_sheet_end")
