@@ -6,13 +6,14 @@
 #include <string.h>
 
 static cui_id button;
+static const char *button_help = "Perform action";
 static const char *long_label = "A long truncated label whose complete text is hover help";
 
 static void widgets(cui_ctx *ui) {
     cui_column_begin(ui, &(cui_box){ .pad = 10, .gap = 12 });
     cui_button_ex(ui, "Action", NULL);
     button = cui_last_id(ui);
-    cui_tooltip(ui, "Perform action");
+    if (button_help) cui_tooltip(ui, button_help);
     cui_text_ex(ui, long_label, &(cui_text_opts){ .nowrap = true, .width = CUI_PX(70) });
     cui_box_end(ui);
 }
@@ -27,6 +28,35 @@ static void hover(cui_ctx *ui, cui_id id) {
     cui_rect r = cui_get_rect(ui, id);
     assert(r.w > 0 && r.h > 0);
     cui_input_mouse_move(ui, r.x + r.w / 2, r.y + r.h / 2);
+}
+
+/* Read the same footer before or after widgets, as embedding applications do. */
+static void footer_frame(cui_ctx *ui, bool early, char *shown) {
+    cui_begin_frame(ui, 0.1f);
+    if (early) snprintf(shown, 256, "%s", cui_hover_hint(ui));
+    widgets(ui);
+    if (!early) snprintf(shown, 256, "%s", cui_hover_hint(ui));
+    cui_end_frame(ui);
+}
+
+static void removed_help(cui_ctx *ui, bool early, const char *replacement) {
+    char shown[256];
+    button_help = "Perform action";
+    for (int i = 0; i < 10; i++) footer_frame(ui, early, shown);
+    assert(!strcmp(shown, "Perform action"));
+    assert(!cui_needs_redraw(ui));
+    button_help = replacement;
+    footer_frame(ui, early, shown);
+    if (early || !replacement) assert(!strcmp(shown, "Perform action"));
+    else assert(!*shown);
+    if (early || !replacement) assert(cui_needs_redraw(ui));
+    int followups = 0;
+    while (cui_needs_redraw(ui) && followups++ < 6) footer_frame(ui, early, shown);
+    if (early || !replacement) assert(followups > 0);
+    assert(followups < 6 && !*shown);
+    assert(!cui_needs_redraw(ui) && cui_next_wakeup(ui) < 0);
+    footer_frame(ui, early, shown);
+    assert(!*shown && !cui_needs_redraw(ui) && cui_next_wakeup(ui) < 0);
 }
 
 int main(void) {
@@ -93,8 +123,13 @@ int main(void) {
     hover(ui, button);
     for (int i = 0; i < 8; i++) frame(ui, 0.1f);
     assert(cui_get_draw_data(ui)->vertex_count > cold_vertices);
+    cui_set_tooltips_enabled(ui, false);
+    removed_help(ui, true, NULL);
+    removed_help(ui, false, NULL);
+    removed_help(ui, true, "");
+    removed_help(ui, false, "");
     cui_destroy(ui);
     cui_sw_destroy(renderer);
-    puts("hover help: default bubbles, immediate hide, active/passive hints, late redraw, departure passed");
+    puts("hover help: default bubbles, immediate hide, active/passive hints, late redraw, removal/empty expiry, idle, departure passed");
     return 0;
 }

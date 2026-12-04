@@ -88,10 +88,12 @@
      if (ui->tooltip_id != anchor) { ui->tooltip_id = anchor; ui->hover_start = ui->time; }
      bool warm = tt->last_shown > 0 && ui->time - tt->last_shown < 0.4;
      float delay = warm ? 0.0f : 0.7f;
-@@ -497,6 +542,7 @@
+@@ -497,6 +542,9 @@
  
  static void cui__tooltip_render(cui_ctx *ui) {
      cui__tooltip_state *tt = cui__tooltip_get(ui);
++    if (tt->query_frame == ui->frame && tt->hint[0] && tt->hint_frame + 1 == ui->frame)
++        cui_request_redraw(ui);
 +    if (tt->disabled) return;
      bool show = tt->visible && (tt->passive || ui->hot == tt->anchor);
      cui__spring(ui, &tt->t, show ? 1.0f : 0.0f, show ? 0.2f : 0.12f, 0.0f);

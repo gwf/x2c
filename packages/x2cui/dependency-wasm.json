@@ -26,7 +26,7 @@
     },
     {
       "path": "patches/hover-help.patch",
-      "sha256": "f49502ed9ac73f7d13b0e7c89a5cf2cef18f6b8731545925d64bc48bdd2d6f49"
+      "sha256": "fa1e59c576cdce3f415b9b2982f60491997872a35498f8d4525eeb0830471e0a"
     }
   ],
   "steps": [

@@ -331,7 +331,8 @@ render `ui.hover_hint()` in a reserved status area. The display switch is
 idempotent and suppresses both standard and passive tooltip bubbles. Help is
 immediate and clears when the pointer leaves or starts an interaction. The
 query can precede late widgets: previous-frame help remains valid only while
-its anchor stays hovered, and a newly captured hint requests one further frame.
+its anchor stays hovered. Newly captured help and disappearance of previously
+queried help request a bounded follow-up frame, then return to idle.
 The default display and tooltip timing remain unchanged for other applications.
 
 ## Drawing without a window

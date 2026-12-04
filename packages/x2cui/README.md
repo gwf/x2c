@@ -823,7 +823,9 @@ in a reserved footer area. Capture follows ordinary tooltip calls, including
 `tooltip:` options. Active widget help takes priority over passive label help.
 If a footer precedes a late widget, the query can use the previous completed
 frame while the same anchor remains hovered. Changed help captured after the
-query requests one further frame. CUI's raw returned pointer is borrowed until
+query requests one further frame. If previously queried help disappears, frame
+completion requests one further frame to clear it, then becomes idle.
+CUI's raw returned pointer is borrowed until
 another tooltip capture or context destruction; the x2cui method converts it
 to a String through the ordinary C string return convention.
 
