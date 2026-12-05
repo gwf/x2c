@@ -4,13 +4,13 @@ After [installation and PATH setup](../guide/installation.md), run the
 compiler as `x2c`. Every invocation begins with a command, and `x2c help`
 lists every command the compiler has. An installed compiler has `translate`,
 `build`, `run`, `new`, `script`, `env`, `install`, `remove`, `list`, `help`,
-`lsp`, `package`, `test`, and `update`. The driver runs some of them through
+`bind`, `lsp`, `package`, `test`, and `update`. The driver runs some of them through
 [external commands](#commands): `build`, `run`, and `script` through
 `x2c-build`, `new` through `x2c-new`, `install`, `remove`, `list`, and
 `package` through `x2c-package`, `lsp` through `x2c-lsp`, and `test` through
 `x2c-test`; `update` runs through `x2c-update`. A checkout can also build the
 experimental commands
-`bind`, `graph`, `lint`, and `repl`, which an install does not include.
+`graph`, `lint`, and `repl`, which an install does not include.
 
 This chapter has these sections:
 
@@ -857,8 +857,7 @@ program's `--help`. Built-in commands retain response-file expansion.
 ### x2c bind
 
 `x2c bind` writes the mechanical part of a new package from a C header.
-The command is experimental and available in checkout builds; `make install`
-does not install it. Run `x2c help bind` for its options. It names a handle
+Run `x2c help bind` for its options. The command names a handle
 type for each opaque struct pointer that a function takes first, forwards
 those functions as inline methods, and adopts `Cleanup` for a release paired
 with an acquisition, such as `close` with `open`. Functions without a handle

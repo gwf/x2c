@@ -4,8 +4,8 @@ ifndef DEPENDENCY_PREFIX_VAR
 $(error package Makefile must set DEPENDENCY_PREFIX_VAR)
 endif
 
-DEPENDENCY_SUPPORT := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
-DEPS_TOOL ?= python3 $(DEPENDENCY_SUPPORT)tools/deps.py
+DEPENDENCY_SUPPORT := $(or $(PACKAGE_SUPPORT),$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
+DEPS_TOOL ?= python3 "$(DEPENDENCY_SUPPORT)tools/deps.py"
 ifndef DEPENDENCY_MANIFEST
 DEPENDENCY_MANIFEST := $(shell $(DEPS_TOOL) manifest .)
 endif

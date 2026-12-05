@@ -1,6 +1,6 @@
 # x2c bind
 
-This experimental command writes the mechanical part of a new package from a
+This command writes the mechanical part of a new package from a
 C header: the header shim, one handle type for each opaque pointer type,
 inline methods that forward the C functions taking a handle first, and
 `Cleanup` adoptions for paired releases. The author then writes the ordinary
@@ -60,7 +60,8 @@ The package uses the standard layout in
   `/* x2c bind: begin generated raw tier */` and
   `/* x2c bind: end generated raw tier */`, followed by a place for the
   ordinary surface.
-- `Makefile` sets `PACKAGE`, includes `../package.mk`, and sets
+- `Makefile` sets `PACKAGE`, uses the shared package recipe from the checkout or
+  installed prefix, and sets
   `PACKAGE_C_FLAGS` and `PACKAGE_LINK` from `-I` and `-l`.
 - `README.md` lists what was generated and what remains to be written.
 

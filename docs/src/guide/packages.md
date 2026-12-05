@@ -53,8 +53,9 @@ second package may publish its own `Greeting` in the same program.
 
 ## Building one
 
-These recipes need a source checkout. `packages/package.mk` holds the
-recipe. A package directly under `packages/`, such as `packages/yyjson`,
+An installed compiler includes the shared recipe in `etc/package.mk`.
+The Makefile that `x2c bind` generates locates this recipe with
+`x2c env home`. In a checkout, `packages/package.mk` holds the recipe. A package directly under `packages/`, such as `packages/yyjson`,
 needs a two-line Makefile:
 
 ```make
@@ -102,6 +103,46 @@ and one more Makefile line, `DEPENDENCY_PREFIX_VAR := GREET_PREFIX`, naming
 the variable that overrides the cache prefix; `make prepare` then fetches and
 builds the dependency into a shared cache outside the checkout and leaves a
 `deps` symlink in the package directory.
+
+### Generating a package from an installed C header
+
+A package author can start in an empty directory with x2c on `PATH`.
+This example uses the SQLite library supplied by the host. On macOS, use
+the SDK header. On Linux, use the header from the SQLite development package.
+
+```sh
+header="$(xcrun --show-sdk-path)/usr/include/sqlite3.h"  # macOS
+# header=/usr/include/sqlite3.h                         # Linux
+x2c bind --package sqlitesdk --header "$header" -l sqlite3
+cd packages/sqlitesdk
+```
+
+The generated entry unit provides `Sqlite3` and `Sqlite3Stmt` methods.
+To distribute it, record the library that the consumer must link. Save
+this as `bundle.json` beside the generated Makefile:
+
+```json
+{
+  "schema": 1,
+  "name": "sqlitesdk",
+  "sources": ["src"],
+  "distribution": {"native_args": ["-lsqlite3"]}
+}
+```
+
+Run `make bundle DEPENDENCY_MANIFEST=bundle.json`. Give the consumer
+`builds/bundle/sqlitesdk-native.tar.gz`. On a matching host with the
+same x2c version and SQLite development library, the consumer runs:
+
+```sh
+x2c install ./sqlitesdk-native.tar.gz
+```
+
+The project can now use `import "sqlitesdk" with Sqlite3, Sqlite3Stmt;`.
+Its build links SQLite through the installed package's response file.
+To distribute a specific SQLite version with the binding, use a
+[pinned native bundle](#movable-native-bundles) containing that version's
+header and archive.
 
 ## Using one
 

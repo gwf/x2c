@@ -137,6 +137,6 @@ export const sheet: Section[] = [
     ["p.field  p->field", "`.` works through a pointer."],
     ["String.new(cstr)", "To `String`; out as `char *`."],
     ["x2c build -I dir -O2 a.x", "Flags pass to `cc`."],
-    ["x2c bind --package p --header p.h", "Experimental, checkout only: a starting wrapper."],
+    ["x2c bind --package p --header p.h", "Generate a starting wrapper from a C header."],
   ] },
 ];

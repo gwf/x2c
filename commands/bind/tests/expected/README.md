@@ -9,7 +9,7 @@ is complete; its ordinary x2c surface is not written yet.
   macro constant in the header stays available under its C name.
 - `src/feed.x`, between the `x2c bind` markers, names 2 handle types, forwards
   9 functions as methods on them, and adopts `Cleanup` for 2.
-- `Makefile` builds the package with `../package.mk`.
+- `Makefile` builds the package with the shared x2c package recipe.
 
 | C type | x2c handle | Methods | Release |
 | --- | --- | --- | --- |
