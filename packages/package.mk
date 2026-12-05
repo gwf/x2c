@@ -35,7 +35,11 @@ X2C ?= $(ROOT)/builds/0/x2c
 # a long continued recipe line, so an embedded 64-character digest can
 # reach the shell corrupted and fail a package that is in fact correct.
 CHECK_SHA256 = shasum -a 256 -c --quiet --strict
+ifndef PACKAGE_SUPPORT
 PACKAGE_SUPPORT := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
+endif
+# GNU make splits prerequisites and include filenames at unescaped spaces.
+package_path = $(subst $(subst ,, ),\ ,$(1))
 
 # Translation flags; PACKAGE_C_FLAGS and PACKAGE_LINK are set per package.
 PACKAGE_ROOT ?= ..
@@ -91,7 +95,7 @@ ifeq ($(wildcard dependency.json),)
 prepare:
 	@:
 else
-include $(PACKAGE_SUPPORT)dependency.mk
+include $(call package_path,$(PACKAGE_SUPPORT)dependency.mk)
 
 $(PACKAGE_TRANSLATED) $(PACKAGE_ARCHIVE) $(PACKAGE_RESPONSE): \
   $(DEPENDENCY_MANIFEST)
@@ -138,7 +142,7 @@ PACKAGE_TRANSLATE = { touch builds/$*.translated.tmp && \
   mv builds/$*.translated.tmp builds/$*.translated; }
 
 $(PACKAGE_TRANSLATED): builds/%.translated: src/%.x $(PACKAGE_TRANSLATION) \
-  $(PACKAGE_COMPILER) | builds $(DEPENDENCY_PREREQUISITE)
+  $(call package_path,$(PACKAGE_COMPILER)) | builds $(DEPENDENCY_PREREQUISITE)
 	$(PACKAGE_TRANSLATE)
 
 # Only a deleted output translates again.

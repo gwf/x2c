@@ -84,6 +84,8 @@ static void copy_support(Path destination) {
     ("src/components" ("*.x") ("src/components"))
     ("builds/0/lib" ("*.h") ("include/x2c"))
     ("etc" ("*.xlisp" "*.x") ("etc"))
+    ("packages" ("package.mk" "dependency.mk") ("etc"))
+    ("packages/tools" ("bundle" "deps.py") ("etc/tools"))
     ("LICENSES" ("*.txt") ("licenses"))
     ("." ("LICENSE" "NOTICE") ("licenses")));
   /* The task backend's vendored coroutine header is private to the
