@@ -148,7 +148,7 @@ typedef struct Compiler {
   List return_type, include_dirs;
   /* File paths map to content hashes or 1 when text is not embedded.
      Include-search candidates map to absence or their resolved identity. */
-  Map deps;
+  Map deps, collected_deps;
   List aggregate_type, macro_stack, Sym sym;
   /* The last binding identity issued before the outermost active expansion
      began; a later identity was introduced by that expansion. */

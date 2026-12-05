@@ -5,8 +5,29 @@
 #include "test-macros.x"
 #include "channel.x"
 #include "typed-array.x"
+#include "typed-map.x"
 #include <sched.h>
 #include <stdatomic.h>
+
+class ChannelOwnedItem struct {
+  String label;
+  Array items;
+} *;
+
+static void ChannelOwnedItem.init(
+  ChannelOwnedItem self, String label, Array items) {
+  self.label = label;
+  self.items = items;
+}
+
+static ChannelOwnedItem ChannelOwnedItem.export_context(
+  ChannelOwnedItem self, Context source) {
+  if (!self || !source.owns(self)) return self;
+  self.label = source.export_nested(self.label);
+  self.items = source.export_nested(self.items);
+  source.move_allocation(self);
+  return self;
+}
 
 static void channel_constructor_forms_and_boxing(void) {
   $test.scoped();
@@ -634,24 +655,335 @@ static void channel_owned_failure_restores_contents_parent(void) {
   }
 }
 
-static void channel_owned_typed_array_uses_explicit_group(void) {
+static void channel_owned_typed_array_and_detached_handoff(void) {
   $test.scoped();
-  Channel channel = auto Channel.new(1);
+  Channel channel = auto Channel.new(2);
   Scope source = Scope.child();
   Scope.push(&source);
   ArrayInt part = ArrayInt.new();
   part.push(11);
-  Scope transport = Scope.new();
-  part.move_to(&transport);
   Scope.pop();
   channel.send_owned(part);
   source.destroy();
   ArrayInt received = channel.receive();
+  EXPECT_PTR_EQ(Scope.owner(received), *Scope.top());
   for (int i = 0; i < 256; ++i) received.push(i);
   EXPECT_INT_EQ(received.len(), 257);
   EXPECT_INT_EQ(received[0], 11);
   EXPECT_INT_EQ(received[256], 255);
   received.free();
+
+  /* Non-exporter allocations keep the explicit detached-scope contract. */
+  atomic_store(&channel_payload_drops, 0);
+  Scope transport = Scope.new();
+  int *raw = Scope.malloc_finalized_in(
+    &transport, sizeof(int), _channel_drop_payload);
+  *raw = 41;
+  channel.send_owned(raw);
+  Var received_raw = channel.receive();
+  int *out = received_raw.pointer();
+  EXPECT_INT_EQ(*out, 41);
+  EXPECT_PTR_EQ(Scope.owner(out), transport);
+  EXPECT_PTR_EQ(transport.parent(), *Scope.top());
+  transport.destroy();
+  EXPECT_INT_EQ(atomic_load(&channel_payload_drops), 1);
+
+  /* Closed send restores the explicit subtree's original parent. */
+  Channel closed = auto Channel.new(1);
+  closed.close();
+  Scope parent = Scope.child();
+  Scope group = Scope.new();
+  group.transfer(parent);
+  int *kept = Scope.malloc_in(&group, sizeof(int));
+  *kept = 55;
+  int rejected = 0;
+  try closed.send_owned(kept);
+  catch %(bad-state (operation "Channel.send") (closed 1)): rejected = 1;
+  EXPECT_TRUE(rejected);
+  EXPECT_PTR_EQ(group.parent(), parent);
+  EXPECT_INT_EQ(*kept, 55);
+  parent.destroy();
+}
+
+static void channel_owned_block_bytes_and_buffer(void) {
+  $test.scoped();
+  atomic_store(&channel_payload_drops, 0);
+  Channel channel = auto Channel.new(4);
+  Scope source = Scope.child();
+  Scope.push(&source);
+  Block block = Block.new(sizeof(int));
+  int first = 17;
+  block.push(&first);
+  Scope block_contents = block;
+  Scope.malloc_finalized_in(
+    &block_contents, sizeof(int), _channel_drop_payload);
+  Bytes bytes = Bytes.new(sizeof(int));
+  int second = 23;
+  bytes = bytes.push(&second);
+  Buffer buf = Buffer.new();
+  buf.write("hello");
+  buf.push();
+  Scope.pop();
+
+  channel.send_owned(block);
+  channel.send_owned(bytes);
+  channel.send_owned(buf);
+  source.destroy();
+  EXPECT_INT_EQ(atomic_load(&channel_payload_drops), 0);
+
+  Block recv_block = channel.receive();
+  EXPECT_PTR_EQ(Scope.owner(recv_block), *Scope.top());
+  for (int i = 0; i < 64; ++i) recv_block.push(&i);
+  EXPECT_INT_EQ(recv_block.len(), 65);
+  EXPECT_INT_EQ(((int *) recv_block.bytes)[0], 17);
+  recv_block.free();
+  EXPECT_INT_EQ(atomic_load(&channel_payload_drops), 1);
+
+  Bytes recv_bytes = channel.receive();
+  EXPECT_PTR_EQ(Scope.owner(recv_bytes.block()), *Scope.top());
+  for (int i = 0; i < 64; ++i) recv_bytes = recv_bytes.push(&i);
+  EXPECT_INT_EQ(recv_bytes.len(), 65);
+  EXPECT_INT_EQ(((int *) recv_bytes)[0], 23);
+  EXPECT_INT_EQ(((int *) recv_bytes)[64], 63);
+  recv_bytes.free();
+
+  Buffer recv_buf = channel.receive();
+  EXPECT_PTR_EQ(Scope.owner(recv_buf), *Scope.top());
+  recv_buf.write(" world");
+  EXPECT_STR_EQ(recv_buf.str(), "hello world");
+  EXPECT_INT_EQ((int) recv_buf.tabstop(), 5);
+  recv_buf.free();
+
+  /* Abandoned queued Bytes and Buffer reclaim cleanly on Channel.free. */
+  Channel abandoned = Channel.new(2);
+  Bytes dropped_bytes = Bytes.new(sizeof(int));
+  dropped_bytes = dropped_bytes.push(&second);
+  Buffer dropped_buf = Buffer.new();
+  dropped_buf.write("queued");
+  abandoned.send_owned(dropped_bytes);
+  abandoned.send_owned(dropped_buf);
+  abandoned.free();
+
+  int null_rejected = 0;
+  try channel.send_owned(Bytes.var(NULL));
+  catch %(bad-arg (operation "Channel.send_owned")): null_rejected = 1;
+  EXPECT_TRUE(null_rejected);
+}
+
+static void channel_owned_buffer_rollback_restores_parents(void) {
+  $test.scoped();
+  Channel closed = auto Channel.new(1);
+  closed.close();
+  size_t scopes_before = Scope.stats().live_scopes;
+  for (int detached = 0; detached < 2; ++detached) {
+    Buffer buf = Buffer.new();
+    buf.write("keep");
+    buf.push();
+    Scope original = Scope.owner(buf);
+    Scope content_scope = buf.content;
+    Scope indents_scope = buf.indents;
+    Scope content_parent = detached ? NULL : Scope.child();
+    Scope indents_parent = detached ? NULL : Scope.child();
+    content_scope.transfer(content_parent);
+    indents_scope.transfer(indents_parent);
+    int rejected = 0;
+    try closed.send_owned(buf);
+    catch %(bad-state (operation "Channel.send") (closed 1)): rejected = 1;
+    EXPECT_TRUE(rejected);
+    EXPECT_PTR_EQ(Scope.owner(buf), original);
+    EXPECT_PTR_EQ(content_scope.parent(), content_parent);
+    EXPECT_PTR_EQ(indents_scope.parent(), indents_parent);
+    EXPECT_STR_EQ(buf.str(), "keep");
+    buf.free();
+    if (content_parent) content_parent.destroy();
+    if (indents_parent) indents_parent.destroy();
+  }
+  EXPECT_INT_EQ(Scope.stats().live_scopes, scopes_before);
+}
+
+static void channel_owned_typed_containers_and_custom_class(void) {
+  $test.scoped();
+  Channel channel = auto Channel.new(8);
+
+  /* Shared-pool O(1) handoff across typed arrays and maps. */
+  Scope source = Scope.child();
+  Scope.push(&source);
+  ArrayString strings = ArrayString.new();
+  strings.push("alpha");
+  strings.push("beta");
+  MapIntInt ints = MapIntInt.new();
+  ints[3] = 30;
+  MapStringString map_ss = MapStringString.new();
+  map_ss["k1"] = "v1";
+  MapStringInt map_si = MapStringInt.new();
+  map_si["hits"] = 7;
+  Scope.pop();
+
+  channel.send_owned(strings);
+  channel.send_owned(ints);
+  channel.send_owned(map_ss);
+  channel.send_owned(map_si);
+  source.destroy();
+
+  ArrayString recv_strings = channel.receive();
+  MapIntInt recv_ints = channel.receive();
+  MapStringString recv_ss = channel.receive();
+  MapStringInt recv_si = channel.receive();
+  EXPECT_PTR_EQ(Scope.owner(recv_strings), *Scope.top());
+  EXPECT_PTR_EQ(Scope.owner(recv_ints), *Scope.top());
+  EXPECT_PTR_EQ(Scope.owner(recv_ss), *Scope.top());
+  EXPECT_PTR_EQ(Scope.owner(recv_si), *Scope.top());
+  EXPECT_STR_EQ(recv_strings[0], "alpha");
+  EXPECT_STR_EQ(recv_strings[1], "beta");
+  EXPECT_INT_EQ(recv_ints[3], 30);
+  EXPECT_STR_EQ(recv_ss["k1"], "v1");
+  EXPECT_INT_EQ(recv_si["hits"], 7);
+  recv_strings.push("gamma");
+  recv_ints[4] = 40;
+  recv_ss["k2"] = "v2";
+  recv_si["hits"] += 1;
+  EXPECT_STR_EQ(recv_strings[2], "gamma");
+  EXPECT_INT_EQ(recv_ints[4], 40);
+  EXPECT_STR_EQ(recv_ss["k2"], "v2");
+  EXPECT_INT_EQ(recv_si["hits"], 8);
+  recv_strings.free();
+  recv_ints.cleanup();
+  recv_ss.cleanup();
+  recv_si.cleanup();
+
+  /* Isolated Context recanonicalizes private strings into the root pool. */
+  Context isolated = Context.open_isolated_named("channel iso");
+  ArrayString iso_as = ArrayString.new();
+  iso_as.push(String.new("iso-array-str"));
+  MapStringString iso_ss = MapStringString.new();
+  iso_ss[String.new("iso-ss-k")] = String.new("iso-ss-v");
+  MapStringInt iso_si = MapStringInt.new();
+  iso_si[String.new("iso-si-k")] = 99;
+  Array nested = [String.new("iso-item-elem")];
+  ChannelOwnedItem item = ChannelOwnedItem.new(
+    String.new("iso-item-label"), nested);
+  channel.send_owned(iso_as);
+  channel.send_owned(iso_ss);
+  channel.send_owned(iso_si);
+  channel.send_owned(item);
+  isolated.close();
+
+  ArrayString got_as = channel.receive();
+  MapStringString got_ss = channel.receive();
+  MapStringInt got_si = channel.receive();
+  ChannelOwnedItem got_item = channel.receive();
+  EXPECT_TRUE(Pool.is_permanent(got_as[0]));
+  EXPECT_STR_EQ(got_as[0], "iso-array-str");
+  EXPECT_TRUE(Pool.is_permanent(got_ss["iso-ss-k"]));
+  EXPECT_STR_EQ(got_ss["iso-ss-k"], "iso-ss-v");
+  EXPECT_INT_EQ(got_si["iso-si-k"], 99);
+  EXPECT_TRUE(Pool.is_permanent(got_item.label));
+  EXPECT_STR_EQ(got_item.label, "iso-item-label");
+  EXPECT_PTR_EQ(Scope.owner(got_item), *Scope.top());
+  EXPECT_PTR_EQ(Scope.owner(got_item.items), *Scope.top());
+  EXPECT_STR_EQ(got_item.items[0].string(), "iso-item-elem");
+  got_item.items.push(2);
+  EXPECT_INT_EQ(got_item.items.len(), 2);
+  got_as.free();
+  got_ss.cleanup();
+  got_si.cleanup();
+}
+
+static Var _channel_owned_stopped_typed_sender(
+  const void *bytes, size_t size) {
+  (void) size;
+  Channel channel = *(Channel const *) bytes;
+  ArrayInt part = ArrayInt.new();
+  part.push(77);
+  Scope original = Scope.owner(part);
+  atomic_store(&channel_probe_ready, 1);
+  int restored = 0;
+  try channel.send_owned(part);
+  catch %(bad-state (operation "Thread.stop") (cancelled 1)):
+    restored = Scope.owner(part) == original && part[0] == 77;
+  return restored;
+}
+
+static void channel_owned_exporter_rollback(void) {
+  $test.scoped();
+  Channel closed = auto Channel.new(1);
+  closed.close();
+  Channel typed = auto Channel.new(<i32>, 1);
+
+  /* Closed and type-mismatch rollback restore owner without leaking scopes. */
+  size_t scopes_before = Scope.stats().live_scopes;
+  ArrayInt ints = ArrayInt.new();
+  ints.push(13);
+  Scope original_ints = Scope.owner(ints);
+  int rejected = 0;
+  try closed.send_owned(ints);
+  catch %(bad-state (operation "Channel.send") (closed 1)): rejected++;
+  EXPECT_PTR_EQ(Scope.owner(ints), original_ints);
+  EXPECT_INT_EQ(ints[0], 13);
+  try typed.send_owned(ints);
+  catch %(bad-types *): rejected++;
+  EXPECT_PTR_EQ(Scope.owner(ints), original_ints);
+  ints.free();
+
+  MapStringInt msi = MapStringInt.new();
+  msi["keep"] = 5;
+  Scope original_msi = Scope.owner(msi);
+  try closed.send_owned(msi);
+  catch %(bad-state (operation "Channel.send") (closed 1)): rejected++;
+  EXPECT_PTR_EQ(Scope.owner(msi), original_msi);
+  EXPECT_INT_EQ(msi["keep"], 5);
+  msi.cleanup();
+
+  ChannelOwnedItem item = ChannelOwnedItem.new("lbl", [9]);
+  Scope original_item = Scope.owner(item);
+  try closed.send_owned(item);
+  catch %(bad-state (operation "Channel.send") (closed 1)): rejected++;
+  EXPECT_PTR_EQ(Scope.owner(item), original_item);
+  EXPECT_PTR_EQ(Scope.owner(item.items), original_item);
+  EXPECT_INT_EQ(item.items[0].int(), 9);
+  item.items.free();
+  xfree(item);
+
+  /* Failing custom exporter releases transport scope cleanly. */
+  ContextProbe probe = xmalloc(sizeof(struct ContextProbe));
+  probe.value = 1;
+  probe.exports = 1;
+  probe.fail_at = 1;
+  try closed.send_owned(Var.new(<ctxprobe>, probe));
+  catch %(thread-exp *): rejected++;
+  xfree(probe);
+
+  EXPECT_INT_EQ(rejected, 5);
+  EXPECT_INT_EQ(Scope.stats().live_scopes, scopes_before);
+
+  /* Stopped worker restores typed-array owner on bounded and rendezvous. */
+  for (int capacity = 0; capacity < 2; ++capacity) {
+    Channel ch = auto Channel.new(capacity);
+    if (capacity) ch.send(109);
+    atomic_store(&channel_probe_ready, 0);
+    Thread sender = Thread.start_raw(
+      _channel_owned_stopped_typed_sender, &ch, sizeof(ch));
+    while (!atomic_load(&channel_probe_ready)) sched_yield();
+    sender.stop();
+    EXPECT_INT_EQ(sender.join().integer(), 1);
+    sender.free();
+    ch.close();
+    if (capacity) EXPECT_INT_EQ(ch.receive().integer(), 109);
+    EXPECT_TRUE(ch.receive() is void);
+  }
+}
+
+static void channel_owned_auto_null_handoff_pattern(void) {
+  $test.scoped();
+  Channel channel = auto Channel.new(1);
+  {
+    auto Map p = {value: 321};
+    channel.send_owned(p);
+    p = NULL;
+  }
+  Map received = channel.receive();
+  EXPECT_INT_EQ(received[<value>].int(), 321);
+  received.cleanup();
 }
 
 static void channel_owned_receive_releases_transport_scope(void) {
@@ -663,10 +995,66 @@ static void channel_owned_receive_releases_transport_scope(void) {
     channel.send_owned(map);
     Map received_map = channel.receive();
     received_map.cleanup();
+
     Array array = [i];
     channel.send_owned(array);
     Array received_array = channel.receive();
     received_array.free();
+
+    Block block = Block.new(sizeof(int));
+    block.push(&i);
+    channel.send_owned(block);
+    Block received_block = channel.receive();
+    received_block.free();
+
+    Bytes bytes = Bytes.new(sizeof(int));
+    bytes = bytes.push(&i);
+    channel.send_owned(bytes);
+    Bytes received_bytes = channel.receive();
+    received_bytes.free();
+
+    Buffer buf = Buffer.new();
+    buf.write("x");
+    channel.send_owned(buf);
+    Buffer received_buf = channel.receive();
+    received_buf.free();
+
+    ArrayInt ints = ArrayInt.new();
+    ints.push(i);
+    channel.send_owned(ints);
+    ArrayInt received_ints = channel.receive();
+    received_ints.free();
+
+    ArrayString strs = ArrayString.new();
+    strs.push("s");
+    channel.send_owned(strs);
+    ArrayString received_strs = channel.receive();
+    received_strs.free();
+
+    MapIntInt mii = MapIntInt.new();
+    mii[i] = i;
+    channel.send_owned(mii);
+    MapIntInt received_mii = channel.receive();
+    received_mii.cleanup();
+
+    MapStringString mss = MapStringString.new();
+    mss["k"] = "v";
+    channel.send_owned(mss);
+    MapStringString received_mss = channel.receive();
+    received_mss.cleanup();
+
+    MapStringInt msi = MapStringInt.new();
+    msi["k"] = i;
+    channel.send_owned(msi);
+    MapStringInt received_msi = channel.receive();
+    received_msi.cleanup();
+
+    ChannelOwnedItem item = ChannelOwnedItem.new("n", [i]);
+    channel.send_owned(item);
+    ChannelOwnedItem received_item = channel.receive();
+    received_item.items.free();
+    xfree(received_item);
+
     EXPECT_INT_EQ(Scope.stats().live_scopes, scopes);
   }
 }
@@ -776,7 +1164,12 @@ void channel_suite(void) {
   $test.run(channel_owned_plain_array_moves_and_grows);
   $test.run(channel_owned_nested_contents_move_with_record);
   $test.run(channel_owned_failure_restores_contents_parent);
-  $test.run(channel_owned_typed_array_uses_explicit_group);
+  $test.run(channel_owned_typed_array_and_detached_handoff);
+  $test.run(channel_owned_block_bytes_and_buffer);
+  $test.run(channel_owned_buffer_rollback_restores_parents);
+  $test.run(channel_owned_typed_containers_and_custom_class);
+  $test.run(channel_owned_exporter_rollback);
+  $test.run(channel_owned_auto_null_handoff_pattern);
   $test.run(channel_owned_receive_joins_receiver_scope);
   $test.run(channel_owned_closed_send_restores_parent);
   $test.run(channel_owned_type_failure_keeps_sender_ownership);

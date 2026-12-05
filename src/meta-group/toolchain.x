@@ -31,6 +31,15 @@ String Compiler.meta_cc_identity(String cc) {
   return hash ? %"$path $hash" : cc;
 }
 
+/** Formats the C compiler stderr `errors` from building a group in
+    `directory`, naming `directory` when the message does not already do so.
+*/
+String Compiler.meta_cc_failure(String errors, String directory) {
+  String failure = _cc_error(errors);
+  return !directory || directory in failure ? failure
+    : %"$failure; the group's C is in $directory";
+}
+
 /** Runs `arguments`, a C compiler command building the group C in
     `directory`, and returns NULL, or else its first error, which names
     `directory` when a group's C is the cause.
@@ -38,9 +47,7 @@ String Compiler.meta_cc_identity(String cc) {
 String Compiler.meta_cc_run(List arguments, String directory) {
   String printed = NULL, errors = NULL;
   if (!tool_capture(arguments, printed, errors)) return NULL;
-  String failure = _cc_error(errors);
-  return !directory || directory in failure ? failure
-    : %"$failure; the group's C is in $directory";
+  return Compiler.meta_cc_failure(errors, directory);
 }
 
 // meta group toolchain

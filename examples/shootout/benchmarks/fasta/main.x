@@ -39,7 +39,8 @@ static void _repeat(int count) {
     int end = start + 60 < count ? start + 60 : count;
     for (int i = start; i < end; i++)
       line.write_char(alu[i % alu.len()]);
-    puts(line.str());
+    line.newline();
+    Stdout.write_buffer(line);
   }
 }
 
@@ -57,7 +58,8 @@ static void _random(String letters, Array probabilities, int count) {
       while (random >= choice.cumulative) choice = choices[++index];
       line.write_char(choice.letter);
     }
-    puts(line.str());
+    line.newline();
+    Stdout.write_buffer(line);
   }
 }
 

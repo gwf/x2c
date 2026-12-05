@@ -523,6 +523,227 @@ static void file_identity_is_handle_based(void) {
 }
 
 
+static void file_write_buffer_and_readline_buffer(void) {
+  $test.scoped();
+  Buffer out = auto Buffer.new();
+  Buffer empty = auto Buffer.new();
+  out.write("  alpha\n   tail");
+
+  EXPECT_FALSE(File.write_buffer(NULL, out));
+  EXPECT_FALSE(File.write_buffer(NULL, empty));
+  EXPECT_FALSE(File.write_buffer(NULL, NULL));
+
+  File file = tmpfile();
+  if (!EXPECT_NOT_NULL(file)) return;
+  defer file.close();
+
+  PoolStats pool_before = Pool.current().stats();
+  EXPECT_TRUE(file.write_buffer(NULL));
+  EXPECT_TRUE(file.write_buffer(empty));
+  EXPECT_TRUE(file.write_buffer(out));
+  rewind(file);
+
+  Buffer line = auto Buffer.new();
+  line.write("stale").push();
+  EXPECT_TRUE(File.readline_buffer(NULL, line) == <error>);
+  EXPECT_TRUE(file.readline_buffer(NULL) == <error>);
+  EXPECT_INT_EQ(line.len(), 5);
+
+  EXPECT_TRUE(file.readline_buffer(line) == <data>);
+  EXPECT_INT_EQ(line.len(), 8);
+  EXPECT_TRUE(memcmp(line.content.bytes, "  alpha\n", 8) == 0);
+  EXPECT_INT_EQ(line.pos, 0);
+  EXPECT_INT_EQ(line._indent, 0);
+  EXPECT_INT_EQ(line.tabstop(), 0);
+
+  EXPECT_TRUE(file.readline_buffer(line) == <data>);
+  EXPECT_INT_EQ(line.len(), 7);
+  EXPECT_TRUE(memcmp(line.content.bytes, "   tail", 7) == 0);
+  EXPECT_INT_EQ(line.pos, 7);
+  EXPECT_INT_EQ(line._indent, 3);
+
+  EXPECT_TRUE(file.readline_buffer(line) == <eof>);
+  EXPECT_INT_EQ(line.len(), 0);
+  EXPECT_INT_EQ(line.pos, 0);
+  EXPECT_INT_EQ(line._indent, 0);
+  EXPECT_INT_EQ(
+    Pool.current().stats().allocation_calls, pool_before.allocation_calls);
+
+  File closed = tmpfile();
+  if (!EXPECT_NOT_NULL(closed)) return;
+  defer closed.close();
+  closed.setbuf(NULL);
+  EXPECT_INT_EQ(close(closed.fileno()), 0);
+  int caught = 0;
+  try closed.write_buffer(out);
+  catch %(io-fail *detail): {
+    caught++;
+    _expect_file_io_error(detail, <write>, EBADF);
+  }
+  EXPECT_INT_EQ(caught, 1);
+}
+
+static void file_readline_buffer_and_into_chunk_boundaries(void) {
+  $test.scoped();
+  int lengths[] = {1023, 1024, 1025, 2048, 2500};
+  char bytes[2500];
+  Buffer buf = auto Buffer.new();
+  Block raw = auto Block.new(sizeof(char));
+  PoolStats pool_before = Pool.current().stats();
+
+  for (int i = 0; i < 5; i++) {
+    int length = lengths[i];
+    for (int newline = 0; newline <= 1; newline++) {
+      memset(bytes, 'k', length);
+      if (newline) bytes[length - 1] = '\n';
+      else { bytes[0] = ' '; bytes[1] = ' '; }
+      File file = tmpfile();
+      if (!EXPECT_NOT_NULL(file)) return;
+      defer file.close();
+      fwrite(bytes, 1, length, file);
+
+      rewind(file);
+      EXPECT_TRUE(file.readline_buffer(buf) == <data>);
+      EXPECT_INT_EQ(buf.len(), length);
+      EXPECT_TRUE(memcmp(buf.content.bytes, bytes, length) == 0);
+      EXPECT_INT_EQ(buf.pos, newline ? 0 : length);
+      EXPECT_INT_EQ(buf._indent, newline ? 0 : 2);
+      EXPECT_TRUE(file.readline_buffer(buf) == <eof>);
+
+      rewind(file);
+      EXPECT_TRUE(file.readline_into(raw) == <data>);
+      EXPECT_INT_EQ(raw.length, length);
+      EXPECT_TRUE(memcmp(raw.bytes, bytes, length) == 0);
+      EXPECT_TRUE(file.readline_into(raw) == <eof>);
+    }
+  }
+  EXPECT_INT_EQ(
+    Pool.current().stats().allocation_calls, pool_before.allocation_calls);
+}
+
+static void file_readline_buffer_unlocks_on_nul_and_io_fail(void) {
+  $test.scoped();
+  Buffer line = auto Buffer.new();
+
+  File nul_file = tmpfile();
+  if (!EXPECT_NOT_NULL(nul_file)) return;
+  defer nul_file.close();
+  char payload[1200];
+  memset(payload, 'a', sizeof(payload));
+  payload[1100] = '\0';
+  payload[1199] = '\n';
+  fwrite(payload, 1, sizeof(payload), nul_file);
+  rewind(nul_file);
+
+  int caught = 0;
+  try nul_file.readline_buffer(line);
+  catch %(bad-arg (operation "File.readline_buffer")
+          (reason "embedded NUL")): caught++;
+  EXPECT_INT_EQ(caught, 1);
+  EXPECT_INT_EQ(line.len(), 0);
+  EXPECT_INT_EQ(line.pos, 0);
+  EXPECT_INT_EQ(line._indent, 0);
+
+  FileLockProbe nul_probe = { .file = nul_file };
+  pthread_t thread;
+  int created = pthread_create(&thread, NULL, _file_lock_probe, &nul_probe);
+  EXPECT_INT_EQ(created, 0);
+  if (!created) EXPECT_INT_EQ(pthread_join(thread, NULL), 0);
+  EXPECT_TRUE(nul_probe.acquired);
+
+  File bad_file = tmpfile();
+  if (!EXPECT_NOT_NULL(bad_file)) return;
+  defer bad_file.close();
+  EXPECT_INT_EQ(close(bad_file.fileno()), 0);
+  try bad_file.readline_buffer(line);
+  catch %(io-fail *detail): {
+    caught++;
+    _expect_file_read_error(detail);
+  }
+  EXPECT_INT_EQ(caught, 2);
+
+  FileLockProbe io_probe = { .file = bad_file };
+  created = pthread_create(&thread, NULL, _file_lock_probe, &io_probe);
+  EXPECT_INT_EQ(created, 0);
+  if (!created) EXPECT_INT_EQ(pthread_join(thread, NULL), 0);
+  EXPECT_TRUE(io_probe.acquired);
+}
+
+static void file_foreach_buffer_reuses_and_cleans_up(void) {
+  $test.scoped();
+  File file = tmpfile();
+  if (!EXPECT_NOT_NULL(file)) return;
+  defer file.close();
+  char wide[1300];
+  memset(wide, 'w', sizeof(wide));
+  wide[sizeof(wide) - 1] = '\n';
+  fputs("first\n", file);
+  fwrite(wide, 1, sizeof(wide), file);
+  fputs("last", file);
+  rewind(file);
+
+  ScopeStats scope_before = Scope.stats();
+  PoolStats pool_before = Pool.current().stats();
+  Buffer reused = NULL;
+  int count = 0;
+  foreach (Buffer line in file) {
+    if (!reused) reused = line;
+    else EXPECT_PTR_EQ(line, reused);
+    if (count == 0) {
+      EXPECT_INT_EQ(line.len(), 6);
+      EXPECT_TRUE(memcmp(line.content.bytes, "first\n", 6) == 0);
+    }
+    else if (count == 1) {
+      EXPECT_INT_EQ(line.len(), sizeof(wide));
+      EXPECT_TRUE(memcmp(line.content.bytes, wide, sizeof(wide)) == 0);
+    }
+    else if (count == 2) {
+      EXPECT_INT_EQ(line.len(), 4);
+      EXPECT_TRUE(memcmp(line.content.bytes, "last", 4) == 0);
+    }
+    count++;
+  }
+  EXPECT_INT_EQ(count, 3);
+  EXPECT_INT_EQ(Scope.stats().live_allocations, scope_before.live_allocations);
+  EXPECT_INT_EQ(
+    Pool.current().stats().allocation_calls, pool_before.allocation_calls);
+
+  int empty = 0;
+  foreach (Buffer line in (File) NULL) empty++;
+  EXPECT_INT_EQ(empty, 0);
+  EXPECT_INT_EQ(Scope.stats().live_allocations, scope_before.live_allocations);
+
+  File nul_file = tmpfile();
+  if (!EXPECT_NOT_NULL(nul_file)) return;
+  defer nul_file.close();
+  char bad[] = {'x', '\0', 'y', '\n'};
+  fwrite(bad, 1, sizeof(bad), nul_file);
+  rewind(nul_file);
+  int caught = 0, cursor = 0;
+  Buffer held = NULL;
+  ScopeStats before_nul = Scope.stats();
+  try while (Buffer.try_next(nul_file, cursor, held)) { }
+  catch %(bad-arg *): caught++;
+  EXPECT_INT_EQ(caught, 1);
+  EXPECT_NULL(held);
+  EXPECT_INT_EQ(cursor, -1);
+  EXPECT_TRUE(Scope.stats().free_calls > before_nul.free_calls);
+
+  File broken = tmpfile();
+  if (!EXPECT_NOT_NULL(broken)) return;
+  defer broken.close();
+  EXPECT_INT_EQ(close(broken.fileno()), 0);
+  cursor = 0;
+  held = NULL;
+  ScopeStats before_io = Scope.stats();
+  try while (Buffer.try_next(broken, cursor, held)) { }
+  catch %(io-fail *): caught++;
+  EXPECT_INT_EQ(caught, 2);
+  EXPECT_NULL(held);
+  EXPECT_INT_EQ(cursor, -1);
+  EXPECT_TRUE(Scope.stats().free_calls > before_io.free_calls);
+}
+
 void file_suite(void) {
   $test.run(file_native_words_and_scan);
   $test.run(file_buffering_modes);
@@ -548,4 +769,8 @@ void file_suite(void) {
   $test.run(file_iterator_releases_line_on_transfer);
   $test.run(file_var_dispatches_existing_methods);
   $test.run(file_identity_is_handle_based);
+  $test.run(file_write_buffer_and_readline_buffer);
+  $test.run(file_readline_buffer_and_into_chunk_boundaries);
+  $test.run(file_readline_buffer_unlocks_on_nul_and_io_fail);
+  $test.run(file_foreach_buffer_reuses_and_cleans_up);
 }

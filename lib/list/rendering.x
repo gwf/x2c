@@ -112,7 +112,7 @@ static int _fits(Render &r, List elem) {
   Render flat = {line, r.mode};
   _flat_items(flat, elem);
   if (r.out.pos + line.content.length > _WIDTH) return 0;
-  r.out.write_len(line.content.bytes, line.content.length);
+  r.out.write_buffer(line);
   return 1;
 }
 

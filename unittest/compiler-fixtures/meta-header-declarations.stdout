@@ -1,0 +1,10 @@
+enum HdrColor (enum "HdrColor")
+enumerator HDR_BLUE (enum "HdrColor")
+enumerator HDR_RED (enum "HdrColor")
+function hdr_sum ((func (("HdrPoint") ("HdrId"))) int) (("p" ("HdrPoint")) ("bias" ("HdrId")))
+struct HdrPoint (struct "HdrPoint")
+typedef HdrId (int)
+typedef HdrPoint (struct "HdrPoint")
+variable hdr_total (int)
+missing=null
+partial=null

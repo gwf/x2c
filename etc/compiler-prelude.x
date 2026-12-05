@@ -81,3 +81,7 @@ macro Decorator $expand(Expr $rows) =>
   macro Decorator(Macro $generator) => $_x2c_expand_rows($generator, $rows);
 
 keyword expand $expand;
+
+meta Symbol _x2c_var_tag(List);
+
+macro Expression $var.tag(Type $t) => $_x2c_var_tag($t);

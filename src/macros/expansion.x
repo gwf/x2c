@@ -396,6 +396,7 @@ module void _file_scope_locals(List rows, Map locals) {
   foreach (Var row in rows) match (row) {
     case %((!or at src) ? ?inner): _file_scope_locals($(inner), locals);
     case %(api-source ? ? ?inner): _file_scope_locals($(inner), locals);
+    case %(meta-declare ?inner): _file_scope_locals($(inner), locals);
     case %(seq *inner): _file_scope_locals(inner, locals);
     case %(macro-invoke ((!quote !quote) ?(List definition))
            ?(List input) ?):

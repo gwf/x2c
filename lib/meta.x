@@ -124,6 +124,14 @@ meta List Code.native_signature(Code value);
 */
 meta Code Code.parameter(Code function, String name);
 
+/** Returns the `(NAME TYPE)` parameter rows of the function `function`
+    defines, declares, or names: function or prototype syntax, a captured
+    identifier or binding, an `x2c_ident`, or a function name `String`.
+    Unnamed parameters and `...` use `""` as their name. A `(void)`
+    parameter list or non-function returns NULL.
+*/
+meta List Code.named_parameters(Var function);
+
 /** Returns the statements in the body of `function`. */
 meta List Code.body(Code function);
 
@@ -397,6 +405,15 @@ meta int x2c_invocation_column(void);
     cannot be read.
 */
 meta String x2c_embed_text(Var path);
+
+/** Returns the collected declarations of any included file whose path ends
+    with `header_suffix` (on a `/` path boundary or exact match), in
+    deterministic order as `(KIND NAME TYPE)` rows where `KIND` is
+    `<function>`, `<typedef>`, `<struct>`, `<union>`, `<enum>`,
+    `<enumerator>`, or `<variable>`. Returns NULL when no matching file
+    was collected.
+*/
+meta List x2c_header_declarations(String header_suffix);
 
 /* ancestry and placement
 

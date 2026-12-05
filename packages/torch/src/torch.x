@@ -119,8 +119,10 @@ static void _torch_failed(String operation) {
 /* Each handle record owns one libtorch handle. `drop` releases it once,
    so the Scope finalizer and an early `free` share it; `wrap` adopts the
    handle a raw call returned, raising `<bad-state>` for NULL. */
-static macro Unit $torch.handle(Type $T, Type $native, Name $free, Literal $tag,
-                         Name $drop, Name $wrap, Name $unbox) {
+static macro Unit $torch.handle(
+  Type $T, Type $native, Name $free, Literal $tag,
+  Name $drop, Name $wrap, Name $unbox
+) {
   static void $drop(void *ptr) {
     $T handle = ptr;
     if (handle.native) $free(handle.native);
@@ -146,7 +148,7 @@ static macro Unit $torch.handle(Type $T, Type $native, Name $free, Literal $tag,
 
   Var $T.var($T handle) => Var.new($tag, handle);
   $T Var.$unbox(Var value) => ($T) value.pointer();
-  protocol Var($T);
+  protocol Var($T) tag $tag;
 }
 
 $torch.handle(Tensor, xt_tensor, xt_tensor_free, <torch--ten>,

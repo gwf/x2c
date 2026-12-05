@@ -499,6 +499,7 @@ static List _unit_private_rows(Compiler c, Map globs) {
       if (c.canonical_path(path) == unit) continue;
       rows.push(_unit_private_row(globs, $(name)));
       rows.push(_unit_private_row(globs, %(self $name)));
+      rows.push(_unit_private_row(globs, %("source-node" (arg-names $name))));
     }
   return rows.list_free();
 }

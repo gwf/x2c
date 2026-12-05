@@ -11,7 +11,11 @@
 #pragma once
 
 #include "common.x"
+#include "buffer.x"
 #include "cleanup.x"
+#include "context.x"
+#include "dispatch.x"
+#include "pool/pool.x"
 #include "thread.x"
 #include "iter.x"
 #include "protocols.x"
@@ -50,6 +54,10 @@ static typedef struct ChannelWait {
 static typedef struct ChannelWaits {
   ChannelWait first, last;
 } ChannelWaits;
+
+static typedef struct ContainerParents {
+  Scope first, first_parent, second, second_parent;
+} ContainerParents;
 
 static struct Channel {
   Scope lifetime;
@@ -133,19 +141,21 @@ Scope Channel.scope(Channel channel) {
 */
 void Channel.send(Channel c, Var value) => _send(c, value, 0);
 
-/** Hands off an exclusively owned payload. Ordinary Map and Array records,
-    buffers, and existing owned contents move into a transport Scope created
-    only for this send. Custom or typed roots require a preexisting exclusive
-    inactive subtree containing their full physical storage. The detached
-    scope is recovered through the root's allocation header while queued.
-    Failed sends restore the container allocation owner and contents parent,
-    or the custom subtree parent, before raising. Acceptance transfers access
-    and cleanup responsibility. This cannot disarm initializer auto or defer;
-    the caller must not leave such cleanup armed after acceptance. A subtree
-    must not be handed off twice. Canonical Strings/Lists and independent
-    referenced objects are not implicitly adopted. Pointer provenance and
-    ownership graphs remain caller responsibilities.
-    Raises: the send causes, or `<bad-arg>` for a null/nonpointer payload.
+/** Hands off an exclusively owned payload. Built-in `Map`, `Array`, `Block`,
+    `Bytes`, and `Buffer` records, buffers, and existing owned contents move
+    into a transport `Scope` created for this send. Values whose descriptor
+    registers `export_context` (including typed arrays, typed maps, and custom
+    classes) export into a fresh transport `Scope` and recanonicalize private
+    pool values into the process root. Other custom roots require a preexisting
+    exclusive inactive subtree containing their full physical storage. The
+    detached scope is recovered through the root's allocation header while
+    queued. Failed sends restore original ownership before raising. Acceptance
+    transfers access and cleanup responsibility. This cannot disarm initializer
+    `auto` or `defer`; clear managed locals after acceptance. A subtree must
+    not be handed off twice. Canonical Strings/Lists and independent referenced
+    objects are not implicitly adopted for built-in container moves.
+    Raises: the send causes, export causes for registered exporters, or
+    `<bad-arg>` for a null/nonpointer payload.
 */
 void Channel.send_owned(Channel c, Var value) => _send(c, value, 1);
 
@@ -190,14 +200,16 @@ Channel Var.channel(Var value) {
 */
 Iter Channel.iter(Channel c, Iter dest) => dest.init(c, _next, void);
 
-/** Receives one accepted Var. Ordinary payloads stay borrowed. Owned Map and
-    Array storage moves into the receiver's private active Scope, releasing
-    the empty transport Scope. Prepared custom subtrees join that private
-    owner. Receiver failure cleanup reclaims received storage normally.
-    Returns void only after close and draining; null remains ordinary data.
-    A committed delivery succeeds despite a later stop request.
-    Raises: `<bad-arg>` for NULL, `<alloc-fail>` preparing receiver storage, or
-    `<bad-state>` for cooperative stop.
+/** Receives one accepted Var. Ordinary payloads stay borrowed. Owned built-in
+    container storage and values with a registered `export_context` move into
+    the receiver's private active `Scope`, releasing the empty transport
+    `Scope`. Prepared custom subtrees join that private owner. Receiver failure
+    cleanup reclaims received storage normally. Returns `void` only after close
+    and draining; null remains ordinary data. A committed delivery succeeds
+    despite a later stop request.
+    Raises: `<bad-arg>` for NULL, `<alloc-fail>` preparing receiver storage,
+    export causes for registered exporters, or `<bad-state>` for cooperative
+    stop.
 */
 Var Channel.receive(Channel channel) {
   if (!channel) raise %(bad-arg (operation "Channel.receive"));
@@ -211,10 +223,15 @@ Var Channel.receive(Channel channel) {
   if (message) { value = message.value; owned = message.owned; }
   if (message) free(message);
   if (owned) {
-    Scope transport = Scope.owner(value.pointer());
+    Scope transport = Scope.owner(_owned_allocation(value));
     if (_container(value)) {
       _move_container(value, destination);
       transport.destroy();
+    }
+    else if (Var.has_export_context(value)) {
+      defer transport.destroy();
+      value = Context.export_into(
+        transport, NULL, destination, Pool.current(), value);
     }
     else transport.transfer(*destination);
   }
@@ -230,7 +247,8 @@ static void _drop(void *bytes) {
   channel.closed = 1;
   while (message) {
     ChannelMessage next = message.next;
-    if (message.owned) Scope.owner(message.value.pointer()).destroy();
+    if (message.owned)
+      Scope.owner(_owned_allocation(message.value)).destroy();
     free(message);
     message = next;
   }
@@ -260,7 +278,7 @@ static void _send(Channel channel, Var value, int owned) {
   if (value is void) raise %(void-op (operation "Channel.send"));
   if (channel.type != <var> && value.tag() != channel.type)
     raise %(bad-types (operation "Channel.send"));
-  if (owned && !value.pointer())
+  if (owned && !_owned_allocation(value))
     raise %(bad-arg (operation "Channel.send_owned"));
 
   ChannelMessage message = NULL;
@@ -276,27 +294,50 @@ static void _send(Channel channel, Var value, int owned) {
 }
 
 static int _send_owned(Channel channel, ChannelMessage message, Var value) {
-  int container = _container(value), owned = 1, status = 0;
-  Scope owner = Scope.owner(value.pointer());
-  Scope previous = container ? owner : owner.parent(), payload = NULL;
-  Scope contents = container ? _container_contents(value) : NULL;
-  Scope contents_parent = contents ? contents.parent() : NULL;
-  if (container) {
-    payload = Scope.new();
-    _move_container(value, &payload);
-  }
-  else { payload = owner; payload.transfer(NULL); }
-  defer if (status != 1) {
-    if (container) {
-      _move_container(value, &previous);
-      if (contents) contents.transfer(contents_parent);
-      payload.destroy();
-    }
+  int container = _container(value);
+  int exporter = !container && Var.has_export_context(value);
+  int owned = 1, status = 0, moved = 0;
+  Scope owner = Scope.owner(_owned_allocation(value));
+  Scope previous = (container || exporter) ? owner : owner.parent();
+  Scope payload = NULL;
+  ContainerParents parents = container ? _container_parents(value)
+                                       : (ContainerParents) {0};
+  defer if (status != 1 && payload) {
+    if (container) _restore_container(value, payload, previous, parents);
+    else if (exporter) _restore_exported(value, payload, previous, moved);
     else payload.transfer(previous);
   }
+  if (container) { payload = Scope.new(); _move_container(value, &payload); }
+  else if (exporter) {
+    payload = Scope.new();
+    Pool current = Pool.current(), root = Pool.root();
+    Pool private_pool = current != root ? current : NULL;
+    value = Context.export_into(owner, private_pool, &payload, root, value);
+    if (message) message.value = value;
+    moved = 1;
+  }
+  else { payload = owner; payload.transfer(NULL); }
   status = channel.capacity ? _buffer_send(channel, message)
                             : _rendezvous(channel, 1, value, owned);
   return status;
+}
+
+static void _restore_container(
+  Var value, Scope payload, Scope previous, ContainerParents parents) {
+  _move_container(value, &previous);
+  if (parents.first) parents.first.transfer(parents.first_parent);
+  if (parents.second) parents.second.transfer(parents.second_parent);
+  payload.destroy();
+}
+
+static void _restore_exported(
+  Var value, Scope payload, Scope previous, int moved) {
+  if (!moved) { payload.destroy(); return; }
+  try {
+    Context.export_into(payload, NULL, &previous, Pool.root(), value);
+    payload.destroy();
+  }
+  catch %(? *): payload.transfer(previous);
 }
 
 // queue commitment and private sleeping
@@ -490,17 +531,34 @@ static ChannelMessage _message(Var value, int owned) {
   return message;
 }
 
-/* Container movement is physical: it does not visit keys, elements, or
-   referenced objects. Custom roots already carry an exclusive subtree. */
-static int _container(Var value) => value is <array> || value is <map>;
+static void *_owned_allocation(Var value) =>
+  value is <bytes> ? (void *) value.bytes_payload().block() : value.pointer();
 
-static Scope _container_contents(Var value) {
+/* Container movement is physical: it does not visit keys, elements, or
+   referenced objects. Registered exporters move through Context.export_into;
+   other custom roots already carry an exclusive subtree. */
+static int _container(Var value) =>
+  value is <array> || value is <map> ||
+  value is <block> || value is <bytes> || value is <buffer>;
+
+static ContainerParents _container_parents(Var value) {
+  ContainerParents parents = {0};
   if (value is <map>) {
     Map map = value;
-    return map.scope;
+    parents.first = map.scope;
   }
-  Block array = value.pointer();
-  return array.lifetime;
+  else if (value is <buffer>) {
+    Buffer buf = value.buffer_payload();
+    parents.first = buf.content ? buf.content.lifetime : NULL;
+    parents.second = buf.indents ? buf.indents.lifetime : NULL;
+  }
+  else {
+    Block block = _owned_allocation(value);
+    parents.first = block.lifetime;
+  }
+  if (parents.first) parents.first_parent = parents.first.parent();
+  if (parents.second) parents.second_parent = parents.second.parent();
+  return parents;
 }
 
 static void _move_container(Var value, Scope *destination) {
@@ -508,9 +566,13 @@ static void _move_container(Var value, Scope *destination) {
     Map map = value;
     map.move_to(destination);
   }
+  else if (value is <buffer>) {
+    Buffer buf = value.buffer_payload();
+    buf.move_to(destination);
+  }
   else {
-    Block array = value.pointer();
-    array.move_to(destination);
+    Block block = _owned_allocation(value);
+    block.move_to(destination);
   }
 }
 

@@ -65,6 +65,42 @@ void MapSubInt.increment(MapSubInt map, Substr word) {
   if (!inserted) ++*count;
 }
 
+/** Returns the number of entries, or zero for a null map. */
+unsigned MapSubInt.len(MapSubInt map) => map ? map.used : 0;
+
+/** Returns the count selected by bracket indexing.
+    Raises: `<bad-arg>` for a null map or absent key.
+*/
+int MapSubInt.getindex(MapSubInt map, Substr key) => map.get(key);
+
+/** Returns the count for `key`.
+    Prefer `try_get` or `getdefault` when absence is an ordinary outcome.
+    Raises: `<bad-arg>` for a null map or absent key.
+*/
+int MapSubInt.get(MapSubInt map, Substr key) {
+  int out;
+  if (map.try_get(key, out)) return out;
+  raise %(bad-arg (operation "MapSubInt"));
+}
+
+/** Returns the count for `key`, or `defval` without inserting it.
+    A null map is treated as an empty one.
+*/
+int MapSubInt.getdefault(MapSubInt map, Substr key, int defval) {
+  int out;
+  return map.try_get(key, out) ? out : defval;
+}
+
+/** Writes the count for `key` to `out` and returns one when present.
+    A null map, null `out`, or absent key returns zero without writing.
+*/
+int MapSubInt.try_get(MapSubInt map, Substr key, int &?out) =>
+  map.try_get_entry(&key, out);
+
+/** Returns one when `key` is present, or zero for a null map. */
+int MapSubInt.contains(MapSubInt map, Substr key) =>
+  map && map.find_index(&key) >= 0;
+
 /** Copies counts to a Map with canonical String keys in the active pool. */
 Map MapSubInt.strings(MapSubInt map) {
   Map result = {};
@@ -94,6 +130,13 @@ static void _valid(int *value) { (void) value; }
 static Var _box_key(Substr word) => word.str();
 
 static Var _box_value(int count) => count;
+
+/* Adapts a boxed Var key for protocol Var's getindex and contains thunks
+   by borrowing its String payload for the lookup without copying. */
+static Substr Var.substr(Var value) {
+  String text = value.string();
+  return (Substr) {text, 0, text.len()};
+}
 
 /* Source pointers may change during export, but contents and hashes do not.
    Reuse the table; consecutive views of one text share its export. */

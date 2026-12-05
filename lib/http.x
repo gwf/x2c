@@ -192,9 +192,9 @@ static void _write(
   foreach (Var (name, value) in res.headers)
     head.printf("%s: %s\r\n", name, value);
   head.write("\r\n");
-  output.write_all(head.content.bytes, head.len());
+  output.write_buffer(head);
   if (!head_only && res.code != 204 && res.code != 304)
-    output.write_all(res.body.content.bytes, res.body.len());
+    output.write_buffer(res.body);
   if (output.flush()) File.path_error("HttpResponse.write", NULL, errno);
 }
 

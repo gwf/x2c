@@ -417,6 +417,8 @@ module List _install_declarator(
   if (binding && !exact) _bind_identity(c, context, binding, declaration);
   if (binding)
     _method_facts(c, binding, method, self_signature, preserved_self);
+  if (binding && !context && c.sym.at_file_scope())
+    _record_parameter_names(c, binding, mods);
   if (binding && method && c.token && !declared_type.is_static()) {
     String path = Compiler.portable_path(Path.absolute(c.filename));
     String owner = c.package_spelling(method.car());
@@ -529,6 +531,35 @@ static void _parameter_facts(Compiler c, Var binding, List parameter) {
     c.set_fact(%(reference-param $binding), 1);
   if (type.is_optional_reference())
     c.set_fact(%(optional-reference-param $binding), 1);
+}
+
+/* Records parameter spellings for a file-scope function when at least one
+   parameter is named, preserving earlier names if a later prototype omits
+   them. */
+static void _record_parameter_names(Compiler c, List binding, List mods) {
+  List rest = mods;
+  while (rest && rest.car() is <list> && rest.car().list().car() is <string>)
+    rest = rest.cdr();
+  if (rest ~= %((fnmod (params *items)) *)) {
+    if (items ~= %((param (void) (bind () ())))) return;
+    Array names = [];
+    int any = 0;
+    foreach (List item in items) {
+      String spelling = "";
+      if (item ~= %(param ? (bind ?identity *))) {
+        Var source = c.semantic_binding_facts()[%(source-spelling $identity)];
+        String found = source is <string> ? source
+                     : Ast.binding_spelling(identity);
+        if (found) spelling = found, any = 1;
+      }
+      names.push(spelling);
+    }
+    if (!any) return;
+    String fn = Ast.binding_spelling(binding);
+    if (fn)
+      c.sym.set(
+        %("source-node" (arg-names $fn)), %(arg-names @(names.list_free())));
+  }
 }
 
 /* Accept one of two forms of dotted identifiers: TYPE.IDENTIFIER or

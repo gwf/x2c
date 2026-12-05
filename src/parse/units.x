@@ -446,6 +446,11 @@ static List _import_members(Compiler c, String name) {
    and publishes its prose; an ordinary function prototype keeps its name
    callable at run time. */
 static List _declared(Compiler c, List decl, Token meta, Token first) {
+  if (c.macro_holes && meta) {
+    if (!decl.type_from_ast().is_function())
+      _reject_expanded_meta(c, decl, meta);
+    return %(meta-declare $decl);
+  }
   _record_meta_hash(c, decl, first, 0);
   if (meta && decl.type_from_ast().is_function())
     c.install_native_meta_function(decl, meta);

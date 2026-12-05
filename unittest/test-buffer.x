@@ -33,6 +33,8 @@ static void buffer_null_mutations_raise(void) {
   catch %(bad-arg (operation "Buffer.write") *): caught++;
   try buf.write_len(NULL, 0);
   catch %(bad-arg (operation "Buffer.write_len") *): caught++;
+  try buf.write_buffer(NULL);
+  catch %(bad-arg (operation "Buffer.write_buffer") *): caught++;
   try buf.printf("%d", 1);
   catch %(bad-arg (operation "Buffer.printf") *): caught++;
   try buf.write_char('x');
@@ -53,7 +55,7 @@ static void buffer_null_mutations_raise(void) {
   catch %(bad-arg (operation "Buffer.pop") *): caught++;
   try buf.tabstop();
   catch %(bad-arg (operation "Buffer.tabstop") *): caught++;
-  EXPECT_INT_EQ(caught, 12);
+  EXPECT_INT_EQ(caught, 13);
   EXPECT_INT_EQ(buf.len(), 0);
   EXPECT_NULL(buf.str());
   buf.free();
@@ -240,6 +242,60 @@ static void buffer_str_rejects_a_length_a_string_cannot_hold(void) {
   EXPECT_INT_EQ(caught, 1);
 }
 
+static void buffer_write_buffer_and_self_alias(void) {
+  $test.scoped();
+  Buffer dst = auto Buffer.new(), src = auto Buffer.new();
+  Buffer empty = auto Buffer.new();
+  dst.write("ab");
+  src.write("\n  cd");
+
+  PoolStats pool_before = Pool.current().stats();
+  dst.write_buffer(NULL).write_buffer(empty).write_buffer(src);
+  EXPECT_INT_EQ(dst.len(), 7);
+  EXPECT_INT_EQ(dst.pos, 4);
+  EXPECT_INT_EQ(dst._indent, 2);
+  EXPECT_INT_EQ(
+    Pool.current().stats().allocation_calls, pool_before.allocation_calls);
+  EXPECT_STR_EQ(dst.str(), "ab\n  cd");
+
+  size_t capacity = dst.content.capacity();
+  while (dst.content.capacity() == capacity) dst.write_buffer(dst);
+  EXPECT_TRUE(dst.content.capacity() > capacity);
+  EXPECT_STR_EQ(dst.str(), "ab\n  cdab\n  cd");
+  EXPECT_INT_EQ(dst.pos, 4);
+  EXPECT_INT_EQ(dst._indent, 2);
+
+  Buffer spaces = auto Buffer.new();
+  spaces.write("  ");
+  spaces.write_buffer(spaces);
+  EXPECT_INT_EQ(spaces.pos, 4);
+  EXPECT_INT_EQ(spaces._indent, 4);
+  EXPECT_STR_EQ(spaces.str(), "    ");
+}
+
+static void buffer_startswith_rules(void) {
+  $test.scoped();
+  Buffer empty = auto Buffer.new(), buf = auto Buffer.new();
+  buf.write(">THREE Homo sapiens\n");
+
+  PoolStats pool_before = Pool.current().stats();
+  EXPECT_TRUE(((Buffer) NULL).startswith(NULL));
+  EXPECT_TRUE(((Buffer) NULL).startswith(""));
+  EXPECT_FALSE(((Buffer) NULL).startswith(">"));
+  EXPECT_TRUE(empty.startswith(NULL));
+  EXPECT_TRUE(empty.startswith(""));
+  EXPECT_FALSE(empty.startswith(">"));
+  EXPECT_TRUE(buf.startswith(NULL));
+  EXPECT_TRUE(buf.startswith(""));
+  EXPECT_TRUE(buf.startswith(">"));
+  EXPECT_TRUE(buf.startswith(">THREE"));
+  EXPECT_TRUE(buf.startswith(">THREE Homo sapiens\n"));
+  EXPECT_FALSE(buf.startswith(">THREE Homo sapiens\nx"));
+  EXPECT_FALSE(buf.startswith(">TWO"));
+  EXPECT_INT_EQ(
+    Pool.current().stats().allocation_calls, pool_before.allocation_calls);
+}
+
 void buffer_suite(void) {
   $test.run(buffer_optional_padding);
   $test.run(buffer_null_mutations_raise);
@@ -254,4 +310,6 @@ void buffer_suite(void) {
   $test.run(buffer_status_get);
   $test.run(buffer_reports_contract_failures);
   $test.run(buffer_str_rejects_a_length_a_string_cannot_hold);
+  $test.run(buffer_write_buffer_and_self_alias);
+  $test.run(buffer_startswith_rules);
 }

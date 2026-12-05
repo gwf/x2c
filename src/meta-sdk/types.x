@@ -97,6 +97,33 @@ List Type.parameters(Type type) {
   return type.match_replace(%((func ?params) *), <?params>);
 }
 
+/** Implements `Code.named_parameters`, declared in `lib/meta.x`. */
+List Code.named_parameters(Var function) {
+  _require_expansion("Code.named_parameters");
+  Var value = _unwrap_syntax(function);
+  if (value is <list>) {
+    Var ast_rows = _ast_named_parameters(value);
+    if (ast_rows is not void) return ast_rows;
+  }
+  String name = _function_spelling(value);
+  if (!name) return NULL;
+  Type fn_type = NULL;
+  List binding = active.expander.sym.lookup($(name), fn_type);
+  if (!fn_type.is_function()) return NULL;
+  String key = binding ? Ast.binding_spelling(binding) : name;
+  List stored =
+    active.expander.sym.get_exact(%("source-node" (arg-names $key)));
+  List names = NULL;
+  if (stored ~= %(arg-names *items)) names = items;
+  return _zip_named_parameters(Type.parameters(fn_type), names);
+}
+
+/** Implements `x2c_header_declarations`, declared in `lib/meta.x`. */
+List x2c_header_declarations(String header_suffix) {
+  _require_expansion("x2c_header_declarations");
+  return active.expander.header_declarations(header_suffix);
+}
+
 /** Implements `Type.return_type`, declared in `lib/meta.x`. */
 Type Type.return_type(Type t) => _x2c_type_unqualified(t.declared().apply());
 
@@ -230,4 +257,76 @@ static List _enum_member(List member) {
 static int _symbol_words(List type) {
   foreach (Var word in type) if (word is not <symbol>) return 0;
   return type != NULL;
+}
+
+static Var _unwrap_syntax(Var value) {
+  while (value is <list>) {
+    match (value.list()) {
+      case %((!or at src) ? ?inner): value = inner;
+      default: return value;
+    }
+  }
+  return value;
+}
+
+/* Extracts `(NAME TYPE)` rows directly from a function or prototype AST,
+   or returns `void` when `syntax` is not one. */
+static Var _ast_named_parameters(List syntax) {
+  List rtype = NULL, declarator = NULL, mods = NULL;
+  match (syntax) {
+    case %(function ?r (!set ?d (bind ? ?m)) ?):
+      rtype = r, declarator = d, mods = m;
+    case %(declare ?r (bindings (!set ?d (bind ? ?m)))):
+      rtype = r, declarator = d, mods = m;
+    default: return void;
+  }
+  while (mods && mods.car() is <list> && mods.car().list().car() is <string>)
+    mods = mods.cdr();
+  if (mods ~= %((fnmod (params *items)) *)) {
+    Type fn_type = %(declare $rtype (bindings $declarator)).type_from_ast();
+    Array names = [];
+    foreach (List item in items) {
+      String spelling = "";
+      if (item ~= %(param ? (bind ?identity *))) {
+        Map facts = active.expander.semantic_binding_facts();
+        Var source = facts[%(source-spelling $identity)];
+        String found = source is <string> ? source
+                     : Ast.binding_spelling(identity);
+        if (found) spelling = found;
+      }
+      names.push(spelling);
+    }
+    return _zip_named_parameters(Type.parameters(fn_type), names.list_free());
+  }
+  return void;
+}
+
+static String _function_spelling(Var value) {
+  if (value is <string>) return value;
+  if (value is not <list>) return NULL;
+  List node = value;
+  match (node) case %(expr ? (!set ?content (? *))): node = content;
+  match (node) {
+    case %(ident (!set ?captured (*))): node = captured;
+    case %(bind (!set ?captured (*)) ?): node = captured;
+  }
+  match (node) {
+    case %("x2c.ident" ?(String spelling)): return spelling;
+    case %(?(String spelling)): return spelling;
+  }
+  return Ast.binding_spelling(node);
+}
+
+static List _zip_named_parameters(List params, List names) {
+  if (!params || params == %((void))) return NULL;
+  Array rows = [];
+  foreach (Var param in params) {
+    String name = "";
+    if (names) {
+      if (names.car() is <string>) name = names.car();
+      names = names.cdr();
+    }
+    rows.push($(name, param));
+  }
+  return rows.list_free();
 }

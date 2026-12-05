@@ -1150,7 +1150,268 @@ static void thread_explicit_output_survives_exit_and_failure(void) {
   EXPECT_INT_EQ(atomic_load(&thread_output_drops), 2);
 }
 
+static Var _thread_exported_nested_graph(Var input) {
+  int base = input.int();
+  Scope.malloc_finalized(8, _thread_drop_temporary);
+  Map root = {};
+  root[<base>] = base;
+  root[<wide>] = Var.box_long(0x123456789L + base);
+  root[<text>] = String.printf("exported-worker-%d", base);
+  Array items = [root, String.printf("item-%d", base)];
+  root[<items>] = items;
+  root[<self>] = root;
+
+  Block block = Block.new(sizeof(int));
+  block.push(&base);
+  Bytes bytes = Bytes.new(sizeof(int));
+  bytes = bytes.push(&base);
+  Buffer buf = Buffer.new();
+  buf.printf("buf-%d", base);
+  ArrayInt ints = ArrayInt.new();
+  ints.push(base);
+  ArrayString strs = ArrayString.new();
+  strs.push(String.printf("as-%d", base));
+  MapStringInt counts = MapStringInt.new();
+  counts[String.printf("k-%d", base)] = base * 2;
+  MapStringString labels = MapStringString.new();
+  labels["tag"] = String.printf("v-%d", base);
+
+  ContextProbe probe = xmalloc(sizeof(struct ContextProbe));
+  probe.value = [String.printf("probe-%d", base)];
+  probe.exports = 0;
+  probe.fail_at = 0;
+
+  root[<block>] = block;
+  root[<bytes>] = bytes;
+  root[<buf>] = buf;
+  root[<ints>] = ints;
+  root[<strs>] = strs;
+  root[<counts>] = counts;
+  root[<labels>] = labels;
+  root[<probe>] = Var.new(<ctxprobe>, probe);
+  return root;
+}
+
+static Var _thread_exported_raw_worker(const void *input, size_t size) {
+  if (size != sizeof(int)) raise %(bad-arg (operation "raw exported"));
+  return _thread_exported_nested_graph(*(const int *) input);
+}
+
+static void thread_start_exported_transfers_nested_graphs(void) {
+  $test.scoped();
+  atomic_store(&thread_temporary_drops, 0);
+  Thread worker = Thread.start_exported(_thread_exported_nested_graph, 15);
+  Map result = worker.join();
+  worker.free();
+  EXPECT_INT_EQ(atomic_load(&thread_temporary_drops), 1);
+  EXPECT_PTR_EQ(Scope.owner(result), *Scope.top());
+  EXPECT_INT_EQ(result[<base>].int(), 15);
+  EXPECT_INT_EQ(result[<wide>].long_value(), 0x123456789L + 15);
+  EXPECT_STR_EQ(result[<text>].string(), "exported-worker-15");
+  EXPECT_TRUE(result[<self>].map() === result);
+  Array items = result[<items>];
+  EXPECT_PTR_EQ(Scope.owner(items), *Scope.top());
+  EXPECT_TRUE(items[0].map() === result);
+  EXPECT_STR_EQ(items[1].string(), "item-15");
+  Block block = result[<block>];
+  Bytes bytes = result[<bytes>];
+  Buffer buf = result[<buf>];
+  ArrayInt ints = result[<ints>];
+  ArrayString strs = result[<strs>];
+  MapStringInt counts = result[<counts>];
+  MapStringString labels = result[<labels>];
+  ContextProbe probe = result[<probe>];
+  EXPECT_INT_EQ(((int *) block.bytes)[0], 15);
+  EXPECT_INT_EQ(((int *) bytes)[0], 15);
+  EXPECT_STR_EQ(buf.str(), "buf-15");
+  EXPECT_INT_EQ(ints[0], 15);
+  EXPECT_STR_EQ(strs[0], "as-15");
+  EXPECT_INT_EQ(counts["k-15"], 30);
+  EXPECT_STR_EQ(labels["tag"], "v-15");
+  EXPECT_STR_EQ(probe.value.array()[0].string(), "probe-15");
+  EXPECT_INT_EQ(probe.exports, 2);
+
+  /* Exported containers keep growing under the caller's Scope. */
+  ints.push(99);
+  counts["extra"] = 7;
+  buf.write("-more");
+  EXPECT_INT_EQ(ints[1], 99);
+  EXPECT_INT_EQ(counts["extra"], 7);
+  EXPECT_STR_EQ(buf.str(), "buf-15-more");
+
+  /* Thread.start_raw_exported and Thread.finish_any work the same way. */
+  int raw_arg = 27;
+  Array pending = [Thread.start_raw_exported(
+    _thread_exported_raw_worker, &raw_arg, sizeof(raw_arg))];
+  Map raw_result = Thread.finish_any(pending);
+  EXPECT_INT_EQ(pending.len(), 0);
+  EXPECT_INT_EQ(raw_result[<base>].int(), 27);
+  EXPECT_STR_EQ(raw_result[<buf>].buffer().str(), "buf-27");
+  EXPECT_INT_EQ(atomic_load(&thread_temporary_drops), 2);
+}
+
+static Var _thread_exported_isolated_worker(Var input) {
+  int id = input.int();
+  Context inner = Context.open_isolated_named("worker inner isolated");
+  String scratch = String.printf("scratch-only-%d", id);
+  (void) scratch;
+  ArrayString strings = ArrayString.new();
+  strings.push(String.printf("iso-worker-s-%d", id));
+  MapStringString mss = MapStringString.new();
+  mss[String.printf("iso-k-%d", id)] = String.printf("iso-v-%d", id);
+  Map result = {
+    strings: strings, map: mss, label: String.printf("lbl-%d", id)
+  };
+  result = inner.export(result);
+  inner.close();
+  return result;
+}
+
+static void thread_start_exported_handles_isolated_pools(void) {
+  $test.scoped();
+  Context caller = Context.open_isolated_named("exported join target");
+  Thread worker = Thread.start_exported(_thread_exported_isolated_worker, 8);
+  Map result = worker.join();
+  worker.free();
+  EXPECT_PTR_EQ(Scope.owner(result), *Scope.top());
+  ArrayString strings = result[<strings>];
+  MapStringString mss = result[<map>];
+  String label = result[<label>];
+  EXPECT_STR_EQ(strings[0], "iso-worker-s-8");
+  EXPECT_STR_EQ(mss["iso-k-8"], "iso-v-8");
+  EXPECT_STR_EQ(label, "lbl-8");
+  EXPECT_TRUE(Pool.is_permanent(label));
+  EXPECT_TRUE(Pool.is_permanent(strings[0]));
+  caller.close();
+  EXPECT_STR_EQ(label, "lbl-8");
+}
+
+static Var _thread_exported_bad_type_worker(Var input) {
+  (void) input;
+  Scope.malloc_finalized(8, _thread_drop_temporary);
+  int *raw = xmalloc(sizeof(int));
+  *raw = 5;
+  return raw;
+}
+
+static Var _thread_exported_failing_probe_worker(Var input) {
+  int fail_at = input.int();
+  ContextProbe probe = xmalloc(sizeof(struct ContextProbe));
+  probe.value = [1, 2];
+  probe.exports = 0;
+  probe.fail_at = fail_at;
+  return Var.new(<ctxprobe>, probe);
+}
+
+static void _thread_exported_bad_type_round(void) {
+  $test.scoped();
+  atomic_store(&thread_temporary_drops, 0);
+  Thread worker = Thread.start_exported(_thread_exported_bad_type_worker, 0);
+  int caught = 0;
+  try worker.join();
+  catch %(join-fail (errors ?errors)): {
+    List entry = errors.list().car();
+    caught = entry.assoc(<code>) == <bad-types>;
+  }
+  worker.free();
+  EXPECT_TRUE(caught);
+  EXPECT_INT_EQ(atomic_load(&thread_temporary_drops), 1);
+}
+
+static void _thread_exported_join_fail_round(void) {
+  $test.scoped();
+  /* fail_at=1 succeeds on worker export (0->1) and fails on join export! */
+  Thread worker = Thread.start_exported(
+    _thread_exported_failing_probe_worker, 1);
+  int caught = 0;
+  try worker.join();
+  catch %(thread-exp *): caught = 1;
+  worker.free();
+  EXPECT_TRUE(caught);
+}
+
+static void thread_start_exported_errors_leak_zero_scopes(void) {
+  _thread_exported_bad_type_round();
+  ScopeStats before = Scope.stats();
+  _thread_exported_bad_type_round();
+  ScopeStats after = Scope.stats();
+  EXPECT_INT_EQ(after.live_scopes, before.live_scopes);
+  EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
+
+  _thread_exported_join_fail_round();
+  before = Scope.stats();
+  _thread_exported_join_fail_round();
+  after = Scope.stats();
+  EXPECT_INT_EQ(after.live_scopes, before.live_scopes);
+  EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
+}
+
+static Var _thread_exported_discardable_worker(Var input) {
+  (void) input;
+  Map m = {key: [1, 2, 3]};
+  Scope contents = m;
+  Scope.malloc_finalized_in(&contents, 8, _thread_drop_output);
+  return m;
+}
+
+static void _thread_exported_discard_round(void) {
+  atomic_store(&thread_output_drops, 0);
+  Array pending = auto [
+    Thread.start_exported(_thread_exported_discardable_worker, 1),
+    Thread.start_exported(_thread_exported_discardable_worker, 2)
+  ];
+  Thread.finish_all(pending);
+  EXPECT_INT_EQ(pending.len(), 0);
+  EXPECT_INT_EQ(atomic_load(&thread_output_drops), 2);
+}
+
+static void thread_start_exported_discard_and_edges(void) {
+  /* Discarded exported results are reclaimed immediately with zero leaks. */
+  _thread_exported_discard_round();
+  ScopeStats before = Scope.stats();
+  _thread_exported_discard_round();
+  ScopeStats after = Scope.stats();
+  EXPECT_INT_EQ(after.live_scopes, before.live_scopes);
+  EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
+
+  /* Unwinding finish_all reclaims both exported and failed workers cleanly. */
+  $test.scoped();
+  atomic_store(&thread_output_drops, 0);
+  Array pending = [
+    Thread.start_exported(_thread_exported_discardable_worker, 1),
+    Thread.start_exported(_thread_exported_bad_type_worker, 0)
+  ];
+  int caught = 0;
+  try {
+    defer Thread.finish_all(pending);
+    raise %(bad-arg (primary 88));
+  }
+  catch %(bad-arg (primary ?value)): caught = value.int();
+  EXPECT_INT_EQ(caught, 88);
+  EXPECT_INT_EQ(pending.len(), 0);
+  EXPECT_INT_EQ(atomic_load(&thread_output_drops), 1);
+
+  /* Void, scalar, and null-callback contracts. */
+  Thread void_worker = Thread.start_exported(_thread_value_identity, void);
+  EXPECT_TRUE(void_worker.join() is void);
+  void_worker.free();
+  Thread scalar_worker = Thread.start_exported(_thread_value_identity, 42);
+  EXPECT_INT_EQ(scalar_worker.join().int(), 42);
+  scalar_worker.free();
+
+  String raised = NULL;
+  $record_raise(raised, Thread.start_exported(NULL, 1));
+  $record_raise(raised, Thread.start_raw_exported(NULL, NULL, 0));
+  EXPECT_STR_EQ(
+    raised,
+    "bad-arg Thread.start_exported; bad-arg Thread.start_raw_exported; ");
+}
+
 void thread_start_suite(void) {
+  $test.run(thread_start_exported_transfers_nested_graphs);
+  $test.run(thread_start_exported_handles_isolated_pools);
+  $test.run(thread_start_exported_errors_leak_zero_scopes);
+  $test.run(thread_start_exported_discard_and_edges);
   $test.run(thread_explicit_output_survives_exit_and_failure);
   $test.run(thread_start_copies_bits_and_borrows_strings);
   $test.run(thread_start_borrows_map_with_explicit_output_owner);

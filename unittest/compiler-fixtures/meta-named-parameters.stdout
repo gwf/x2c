@@ -1,0 +1,16 @@
+inproc c_add: (("lhs" (int)) ("rhs" (int)))
+inproc c_mixed: (("" (int)) ("scale" (double)))
+inproc c_unnamed: (("" (int)) ("" (* const char)))
+inproc c_empty: null
+inproc c_variadic: (("fmt" (* const char)) ("" (...)))
+inproc c_defined: (("count" (int)) ("weight" (double)))
+inproc x_scale: (("base" (double)) ("factor" (int)))
+helper c_add: (("lhs" (int)) ("rhs" (int)))
+helper c_mixed: (("" (int)) ("scale" (double)))
+helper c_unnamed: (("" (int)) ("" (* const char)))
+helper c_empty: null
+helper c_variadic: (("fmt" (* const char)) ("" (...)))
+helper c_defined: (("count" (int)) ("weight" (double)))
+helper x_scale: (("base" (double)) ("factor" (int)))
+helper missing: null
+decorated: (("count" (int)) ("label" ("String")))

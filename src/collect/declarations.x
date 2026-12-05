@@ -74,6 +74,31 @@ void Compiler.runtime_function_declarations(Compiler c, Map available) {
     if (part is <string>) _add_function_declarations(c, part, available);
 }
 
+/** Returns the collected declarations of any included file reached by `c`
+    whose canonical path matches `suffix` (exact path or `/` suffix boundary),
+    as deterministically sorted `(KIND NAME TYPE)` rows. Returns NULL when no
+    matching file was collected.
+*/
+List Compiler.header_declarations(Compiler c, String suffix) {
+  if (!suffix || !suffix.len()) return NULL;
+  Map deps = c.collected_deps ? c.collected_deps : c.deps;
+  if (!deps) return NULL;
+  Array matched = [];
+  foreach ((String path, Var hash) in deps) {
+    if (hash is <string> && String.startswith(hash, "search:")) continue;
+    if (_path_matches_suffix(path, suffix) && _entry(c, path))
+      matched.push(path);
+  }
+  if (!matched.len()) return NULL;
+  matched.sort();
+  Map rows = {};
+  foreach (String path in matched) _collect_header_rows(c, path, rows);
+  Array ordered = [];
+  foreach (Var row in rows) ordered.push(row);
+  ordered.sort();
+  return ordered.list_free();
+}
+
 /** Returns the one-part names that the source at home-relative `path`
     declares itself, without its includes, as this process collected it.
     A source this process has not collected declares no names.
@@ -124,6 +149,8 @@ Map Compiler.callable_symbols(Compiler c, List names) {
         if (name in names || %(typedef $name) in view.symbols)
           selected[key] = value;
       case %(self ?name): if (name in names) selected[key] = value;
+      case %("source-node" (arg-names ?name)):
+        if (name in names) selected[key] = value;
       case %(?name "layout-attribute"):
         if (%(typedef $name) in view.symbols) selected[key] = value;
     }
@@ -360,7 +387,7 @@ static void _publish_inline_dependencies(
         owner.map()[key] == additions[key]) dropped.push(key);
   }
   foreach (List key in dropped) additions.del(key);
-  _cache_dependencies(entry[3], c.deps);
+  if (c.interface_provider) _cache_dependencies(entry[3], c.deps);
   if (!additions.len()) return;
   Map retained = _cache_copy(additions);
   _retain_rows($(retained));
@@ -456,7 +483,8 @@ module void _select_public(FileWalk &w) {
     if (_private_row(w.statics, key, family)) continue;
     selected[key] = value;
     if (family) needed[family] = 1;
-    if (value is <list>) _needed_types(value, rows, needed);
+    if (value is <list> && !(value ~= %(arg-names *)))
+      _needed_types(value, rows, needed);
   }
   _select_type_families(rows, w.statics, needed, selected);
   foreach (Var part in w.parts) {
@@ -471,6 +499,8 @@ module void _select_public(FileWalk &w) {
 static int _private_row(Map statics, List key, List family) {
   if (family && family in statics) return 1;
   if (key ~= %(self ?name)) return %(function $name) in statics;
+  if (key ~= %("source-node" (arg-names ?name)))
+    return %(function $name) in statics;
   return key in statics;
 }
 
@@ -487,6 +517,7 @@ module void _publish_unit_statics(Map statics, Map overlay, String path) {
     if ($(key) ~= %((function ?(String name)))) {
       overlay.del($(name));
       overlay.del(%(self $name));
+      overlay.del(%("source-node" (arg-names $name)));
       overlay[$("unit-static", name)] = owner;
     }
 }
@@ -618,4 +649,51 @@ module List _sorted_names(Map definitions) {
   foreach (String name in definitions.keys()) names.push(name);
   names.sort();
   return names.list_free();
+}
+
+static int _path_matches_suffix(String path, String suffix) {
+  if (path == suffix) return 1;
+  if (!path.endswith(suffix)) return 0;
+  if (suffix[0] == '/') return 1;
+  int before = path.len() - suffix.len() - 1;
+  return before >= 0 && path[before] == '/';
+}
+
+static void _collect_header_rows(Compiler c, String path, Map rows) {
+  List entry = _entry(c, path);
+  if (!entry) return;
+  Map gathered = {};
+  foreach (Var part in entry.car())
+    if (part is <map>) gathered.merge(part);
+  foreach (Var (key, value) in gathered) {
+    if (key is not <list> || value is not <list>) continue;
+    List k = key, v = value;
+    match (k) {
+      case %(typedef ?(String name)):
+        rows[$(<typedef>, name)] = $(<typedef>, name, v);
+      case %((!or ?kind struct union enum) ?(String name)):
+        rows[$(kind, name)] = $(kind, name, k);
+      case %(?(String name)): {
+        if (v ~= %(typedef ?)) break;
+        if (v.type().is_function())
+          rows[$(<function>, name)] = $(<function>, name, v);
+        else if (_is_enumerator(gathered, name, v))
+          rows[$(<enumerator>, name)] = $(<enumerator>, name, v);
+        else rows[$(<variable>, name)] = $(<variable>, name, v);
+      }
+    }
+  }
+}
+
+static int _is_enumerator(Map gathered, String name, List type) {
+  if (!type.type().is_enum()) return 0;
+  Var stored = gathered[%(@type "enumerators")];
+  if (stored is not <list>) return 0;
+  List members = stored.list().last();
+  foreach (List member in members)
+    match (member) {
+      case %(op = (?item) ?): if (item == name) return 1;
+      case %(?item): if (item == name) return 1;
+    }
+  return 0;
 }

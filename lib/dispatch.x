@@ -498,6 +498,15 @@ int Var.try_dispatch_unary(Var value, Symbol member, Var &?result) {
   return 1;
 }
 
+/** Reports whether `value`'s registered descriptor provides a `Context`
+    exporter. Built-in value families handled directly by `Context` return
+    zero.
+*/
+int Var.has_export_context(Var value) {
+  VarDescriptor *descriptor = _descriptor(value);
+  return descriptor != NULL && descriptor.methods.export_context != NULL;
+}
+
 /** Calls the registered `Context` exporter for `value` when one exists.
     Returns nonzero when the descriptor registers an exporter, and writes its
     result to `out`. `Context` handles built-in value families directly.

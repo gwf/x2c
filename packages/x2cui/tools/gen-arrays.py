@@ -12,11 +12,9 @@ and its count, as CUI declares them; a call site passes a C array and
 changing the pinned CUI version and review the difference. Variadic
 functions get no form.
 
-It also writes CUI's parameter names for the methods `expand` defines,
-in src/x2cui-generate.x, and the table of the methods in src/x2cui.x, generated here or
-written by hand, that may have a method form, and the table in
-src/x2cui-options.x of the parameters that name an icon. A row names a method and
-the positions of its arrays whose count follows them, so the form
+It also writes the table of methods in src/x2cui.x that may have a method
+form, and the table in src/x2cui-options.x of parameters that name an icon.
+A method row identifies the arrays whose count follows them, so the form
 supplies each count: `ui.tab_bar("tabs", tabs, selected, variant: pill)`.
 """
 import re
@@ -337,18 +335,6 @@ def main():
   replace("src/x2cui.x", "forms",
           [table + "\nmacro Unit(Name $method, Literal @pairs) {\n"
            "  @x2cui_form($method, $pairs)\n}"])
-  expanded = set(re.search(r"^expand %\((.*?)\)$", hand,
-                           flags=re.M | re.S).group(1).split())
-  # A parameter with no plain name, such as a callback, keeps `pI`.
-  params = [f'("{name}"' + "".join(
-                ' "%s"' % (re.match(r".*?(\w+)$", q).group(1)
-                           if re.match(r".*?\w+$", q) and "(" not in q
-                           else f"p{i}")
-                for i, q in enumerate(qs[1:], 1)) + ")"
-            for result, name, qs in prototypes(header) if name in expanded]
-  replace("src/x2cui-generate.x", "parameter names",
-          [wrap("meta static List _parameter_names = %(", params, ");", "  ")
-           .replace(", ", " ").replace(",\n", "\n")])
   replace("src/x2cui.x", "named enums",
           [named(header, enum, prefix) for enum, prefix in NAMED])
   rows = [wrap("", [f"$x2cui.record({r});" for r in records(header)], "",

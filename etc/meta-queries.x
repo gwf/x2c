@@ -13,6 +13,8 @@ List Code.native_signature(Code value) =>
   _ask("Code_native_signature", $(value));
 Code Code.parameter(Code function, String name) =>
   _ask("Code_parameter", $(function, name));
+List Code.named_parameters(Var function) =>
+  _ask("Code_named_parameters", $(function));
 List Code.body(Code function) => _ask("Code_body", $(function));
 List Code.arguments(Code parameters) => _ask("Code_arguments", $(parameters));
 int Code.exits(Code statement) => _ask("Code_exits", $(statement));
@@ -66,6 +68,8 @@ List x2c_binding_for(Var key, String role) =>
 String x2c_invocation_file(void) => _ask("x2c_invocation_file", $());
 int x2c_invocation_line(void) => _ask("x2c_invocation_line", $());
 int x2c_invocation_column(void) => _ask("x2c_invocation_column", $());
+List x2c_header_declarations(String header_suffix) =>
+  _ask("x2c_header_declarations", $(header_suffix));
 Code x2c_enclosing(Symbol what) => _ask("x2c_enclosing", $(what));
 void x2c_place(List where, Code code) { _ask("x2c_place", $(where, code)); }
 void x2c_diagnostic_error_at(

@@ -58,6 +58,7 @@ Map Compiler.collect_symbols(Compiler c, Map globs) {
     foreach (String name in _entry(c, canonical).caddr()) {
       globs.del($(name));
       globs.del(%(self $name));
+      globs.del(%("source-node" (arg-names $name)));
       c.fn_defs.del(name);
     }
   visited[canonical] = 1;
@@ -655,6 +656,7 @@ static void _prepare(FileWalk &w, Compiler shadow, String segment) {
   shadow.interface_provider = w.c.interface_provider;
   shadow.builtin_defs = w.c.builtin_defs;
   shadow.open_linkage = w.linkage;
+  shadow.collected_deps = w.c.deps;
   shadow.take_unit_state(w.c);
   shadow.cpp = w.start;
   shadow.scan_source(segment);
