@@ -1,0 +1,18 @@
+../demo/campaign-customer/sdk.log
+SQLite 3.54.0, answer 42
+
+../demo/campaign-customer/pinned.log
+SQLite 3.53.4, answer 42
+
+x2cui/x2cui-check.log
+233 scenes drawn to builds/shots, 0 empty
+233 components, 233 scenes, 0 unmatched
+
+x2cui/x2cui-check.log, package unit suites
+Summary: 4 passed, 0 failed, 0 skipped, 4 total (31 assertions)
+Summary: 2 passed, 0 failed, 0 skipped, 2 total (9 assertions)
+Summary: 3 passed, 0 failed, 0 skipped, 3 total (11 assertions)
+Summary: 2 passed, 0 failed, 0 skipped, 2 total (15 assertions)
+Summary: 1 passed, 0 failed, 0 skipped, 1 total (10 assertions)
+Summary: 6 passed, 0 failed, 0 skipped, 6 total (22 assertions)
+Summary: 28 passed, 0 failed, 0 skipped, 28 total (112 assertions)

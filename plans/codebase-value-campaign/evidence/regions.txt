@@ -1,0 +1,105 @@
+region-continuation/checked-view/closed-graph.log
+(certify (status proved) (roots "Bytes_cleanup")
+ (inputs "work/region/lib/block.x")
+ (obligations
+  (checked (target "lib/block.x" "Bytes_cleanup")
+   (view-free "Bytes_block") (view-owner "bytes" "lifetime")))
+ (assumptions
+  (declared "Scope_destroy" (with (destroy) (scope-end "Scope_destroy")))
+  (declared "Scope_free" (with (free scope) (base-free "Scope_free"))))
+ (violations) (obstacles))
+
+region-continuation/checked-view/closed-provider.log
+original 0 outputs 3 OK
+no-backing 1 outputs 0 OK
+no-owner 1 outputs 0 OK
+early-return 1 outputs 0 OK
+missing-null 1 outputs 0 OK
+callback-return 1 outputs 0 OK
+reversed 1 outputs 0 OK
+extra-release 1 outputs 0 OK
+other-owner 1 outputs 0 OK
+wrong-base 1 outputs 0 OK
+wrong-inverse 1 outputs 0 OK
+wrong-header 1 outputs 0 OK
+short-extent 1 outputs 0 OK
+uninitialized-child 1 outputs 0 OK
+wrong-resize 1 outputs 0 OK
+
+region-continuation/checked-view/closed-package.log
+Compiler SHA-256 040af255d4fcbe0938bbb0fb624318c311c9f2fa2e3ded3ce2fb89f65edda91e
+provider-cold: exit 0
+combined-cold: exit 0
+consumer-replay: exit 0
+parallel-forward: exit 0
+parallel-reversed: exit 0
+stale-cold: exit 1
+stale-replay: exit 1
+stale-parallel: exit 1
+stale-reversed: exit 1
+forged-cold: exit 1
+forged-replay: exit 1
+forged-parallel: exit 1
+forged-reversed: exit 1
+replay-positive-control: exit 0
+forced-cold-control: exit 1
+invalid-visible-provider: exit 1
+provider-assumption: exit 0
+native-link: exit 0
+native-consumer: exit 0
+
+region-continuation/checked-view/closed-unit.log
+Summary: 45 passed, 0 failed, 0 skipped, 45 total (361 assertions)
+
+region-continuation/checked-view/fixtures/closed-outcomes.txt
+0 region-buffer-views
+0 region-checked-views
+0 region-conversions
+0 region-copy-escapes
+0 region-element-readers
+0 region-escapes
+0 region-local-escapes
+0 region-mixed-ownership
+0 region-move-to
+0 region-number-values
+0 region-outer-fresh
+0 region-pointer-fields
+0 region-pooled-ownership
+0 region-producers
+0 region-raw-stores
+0 region-reference-parameters
+0 region-release-guards
+1 region-returned-arguments
+0 region-safe
+0 region-scope-free
+0 region-scope-move-container
+0 region-visible-release
+0 region-wide-boxing
+
+region-continuation/checked-view/resize-wrapper/result.txt
+view-grow-uninspected wrapper and cleanup rejected before emission
+view-grow-preserving live before 67, live after 67, frees 3, reallocations 1
+owner-grow-uninspected wrapper and cleanup rejected before emission
+owner-grow-preserving live before 67, live after 67, frees 3, reallocations 1
+
+region-continuation/checked-view/allocation-accounting.log
+frees: 2; live before: 69; live after: 69; neighbor: 42
+
+region-continuation/checked-view/finalizer-swap.log
+neighbor now owns original backing: 1
+allocations balanced after both cleanups: 1
+
+view-grow-uninspected/normal.log
+client.x:5:3: unproved: 'resize_view' does not preserve child-finalizer effects
+    Scope.malloc_finalized_in(&owner.lifetime, 1, drop);
+    ^^^^^
+  note: a current view requires its live owner, backing and projection
+
+client.x:12:3: unproved: 'Bytes_cleanup' requires a current view
+    v.cleanup();
+    ^
+  note: a current view requires its live owner, backing and projection
+
+client.x:3:1: unproved: 'resize_view' has an unproved (view-grow "Bytes_block") contract
+  static Bytes resize_view(Bytes v) {
+  ^^^^^^

@@ -1,0 +1,46 @@
+program	policy	sample	output	poll interposer
+fairness	idle	0	channel transfers before ready socket was accepted: 200 of 200	poll calls=2 zero_timeout=0 blocking=2
+fairness	idle	1	channel transfers before ready socket was accepted: 200 of 200	poll calls=2 zero_timeout=0 blocking=2
+fairness	idle	2	channel transfers before ready socket was accepted: 200 of 200	poll calls=2 zero_timeout=0 blocking=2
+fairness	fifo	0	channel transfers before ready socket was accepted: 1 of 200	poll calls=3 zero_timeout=2 blocking=1
+fairness	fifo	1	channel transfers before ready socket was accepted: 1 of 200	poll calls=3 zero_timeout=2 blocking=1
+fairness	fifo	2	channel transfers before ready socket was accepted: 1 of 200	poll calls=3 zero_timeout=2 blocking=1
+fairness	limit	0	channel transfers before ready socket was accepted: 31 of 200	poll calls=3 zero_timeout=2 blocking=1
+fairness	limit	1	channel transfers before ready socket was accepted: 31 of 200	poll calls=3 zero_timeout=2 blocking=1
+fairness	limit	2	channel transfers before ready socket was accepted: 31 of 200	poll calls=3 zero_timeout=2 blocking=1
+pending	idle	0	channel transfers before ready socket was accepted: 20000 of 20000	poll calls=2 zero_timeout=0 blocking=2
+pending	idle	1	channel transfers before ready socket was accepted: 20000 of 20000	poll calls=2 zero_timeout=0 blocking=2
+pending	idle	2	channel transfers before ready socket was accepted: 20000 of 20000	poll calls=2 zero_timeout=0 blocking=2
+pending	fifo	0	channel transfers before ready socket was accepted: 20000 of 20000	poll calls=20002 zero_timeout=20001 blocking=1
+pending	fifo	1	channel transfers before ready socket was accepted: 20000 of 20000	poll calls=20002 zero_timeout=20001 blocking=1
+pending	fifo	2	channel transfers before ready socket was accepted: 20000 of 20000	poll calls=20002 zero_timeout=20001 blocking=1
+pending	limit	0	channel transfers before ready socket was accepted: 20000 of 20000	poll calls=628 zero_timeout=626 blocking=2
+pending	limit	1	channel transfers before ready socket was accepted: 20000 of 20000	poll calls=628 zero_timeout=626 blocking=2
+pending	limit	2	channel transfers before ready socket was accepted: 20000 of 20000	poll calls=628 zero_timeout=626 blocking=2
+pure	idle	0	received 20000	poll calls=0 zero_timeout=0 blocking=0
+pure	idle	1	received 20000	poll calls=0 zero_timeout=0 blocking=0
+pure	idle	2	received 20000	poll calls=0 zero_timeout=0 blocking=0
+pure	fifo	0	received 20000	poll calls=0 zero_timeout=0 blocking=0
+pure	fifo	1	received 20000	poll calls=0 zero_timeout=0 blocking=0
+pure	fifo	2	received 20000	poll calls=0 zero_timeout=0 blocking=0
+pure	limit	0	received 20000	poll calls=0 zero_timeout=0 blocking=0
+pure	limit	1	received 20000	poll calls=0 zero_timeout=0 blocking=0
+pure	limit	2	received 20000	poll calls=0 zero_timeout=0 blocking=0
+loopback	idle	0	GET /health	waiting for request / poll calls=2 zero_timeout=0 blocking=2
+loopback	idle	1	GET /health	waiting for request / poll calls=2 zero_timeout=0 blocking=2
+loopback	idle	2	GET /health	waiting for request / poll calls=2 zero_timeout=0 blocking=2
+loopback	fifo	0	GET /health	waiting for request / poll calls=3 zero_timeout=1 blocking=2
+loopback	fifo	1	GET /health	waiting for request / poll calls=3 zero_timeout=1 blocking=2
+loopback	fifo	2	GET /health	waiting for request / poll calls=3 zero_timeout=1 blocking=2
+loopback	limit	0	GET /health	waiting for request / poll calls=3 zero_timeout=1 blocking=2
+loopback	limit	1	GET /health	waiting for request / poll calls=3 zero_timeout=1 blocking=2
+loopback	limit	2	GET /health	waiting for request / poll calls=3 zero_timeout=1 blocking=2
+repeated-stop	idle	0	stopped 40 accepts; open descriptors below 256 before=3 after=3	poll calls=20 zero_timeout=0 blocking=20
+repeated-stop	idle	1	stopped 40 accepts; open descriptors below 256 before=3 after=3	poll calls=20 zero_timeout=0 blocking=20
+repeated-stop	idle	2	stopped 40 accepts; open descriptors below 256 before=3 after=3	poll calls=20 zero_timeout=0 blocking=20
+repeated-stop	fifo	0	stopped 40 accepts; open descriptors below 256 before=3 after=3	poll calls=40 zero_timeout=20 blocking=20
+repeated-stop	fifo	1	stopped 40 accepts; open descriptors below 256 before=3 after=3	poll calls=40 zero_timeout=20 blocking=20
+repeated-stop	fifo	2	stopped 40 accepts; open descriptors below 256 before=3 after=3	poll calls=41 zero_timeout=20 blocking=21
+repeated-stop	limit	0	stopped 40 accepts; open descriptors below 256 before=3 after=3	poll calls=40 zero_timeout=20 blocking=20
+repeated-stop	limit	1	stopped 40 accepts; open descriptors below 256 before=3 after=3	poll calls=40 zero_timeout=20 blocking=20
+repeated-stop	limit	2	stopped 40 accepts; open descriptors below 256 before=3 after=3	poll calls=40 zero_timeout=20 blocking=20

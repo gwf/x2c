@@ -1,0 +1,11 @@
+--- a/examples/programs/literate-lisp.x
++++ b/examples/programs/literate-lisp.x
+@@ -662,7 +662,7 @@
+    so its definitions are available to the importing program.                             one shared environment
+ */
+ static Var _eval_text(Interp &self, String source) {
+-  Scope storage = auto Scope.new();                                              // Destroy Scope on block exit.
++  Scope storage = auto Scope.new_arena();                                              // Destroy Scope on block exit.
+   Reader reader = Reader.scan(source, 0, &storage);                              // Pass the token Scope by address.
+   Var form, result = %();                                                        // Empty List implicitly boxes as Var.
+   while ((form = reader.read()) is not void)                                     // Receiver call; distinct void value.

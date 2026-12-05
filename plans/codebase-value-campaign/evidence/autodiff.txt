@@ -1,0 +1,20 @@
+compiler-extension/autodiff.stdout
+dual      f=-7.521408 df/dx=19.956408
+forward   df/dx=19.956408 df/dy=2.522972
+reverse   f=-7.521408 df/dx=19.956408 df/dy=2.522972
+
+compiler-extension/autodiff-fit.stdout
+loss 4702.386283
+d/drate     -15650.816  finite difference -15650.816
+d/dcapacity -118.848  finite difference -118.848
+step 50  loss   2.373136  rate 0.9140  capacity 49.1688
+step 100  loss   0.014606  rate 0.9016  capacity 49.9274
+step 150  loss   0.000256  rate 0.9007  capacity 49.9874
+step 200  loss   0.000165  rate 0.9006  capacity 49.9922
+observed(4) 21.3779  model(4) 21.4076
+
+compiler-extension/energy-gradient.stdout
+energy -6.399698  d/dx -3.317359  d/dy -7.389056
+
+compiler-extension/pr7-autodiff-tests.log
+Summary: 16 passed, 0 failed, 0 skipped, 16 total (94 assertions)

@@ -1,0 +1,18 @@
+commands/query-result.json
+{"coverage":["bound macro-expanded syntax","direct calls and recorded references; indirect targets unresolved","no later transforms, C bodies, or general alias analysis"],"limit":100,"offset":0,"results":[{"binding":"(binding 13846 \"product\")","column":1,"declaration":"(declare (static int) (bindings (bind (binding 13846 \"product\") ((fnmod (params (param (int) (bind (binding 13844 \"x\") ())) (param (int) (bind (binding 13845 \"y\") ()))))))))","declared_type":"((func ((int) (int))) static int)","definition":1,"distance":0,"domain":"example","emitted_name":"product","file":"handoff/commands/project/main.x","id":"example::handoff/commands/project/main.x::function::product","kind":"function","line":1,"name":"product","offset":0,"origin":"source","owner":"example::handoff/commands/project/main.x","resolved_type":"((func ((int) (int))) int)","source_spelling":"product","unit":"handoff/commands/project/main.x","visibility":"static"},{"binding":"(binding 13847 \"main\")","column":1,"declaration":"(declare (int) (bindings (bind (binding 13847 \"main\") ((fnmod (params (param (void) (bind () ()))))))))","declared_type":"((func ((void))) int)","definition":1,"distance":1,"domain":"example","emitted_name":"main","file":"handoff/commands/project/main.x","id":"example::handoff/commands/project/main.x::function::main","kind":"function","line":2,"name":"main","offset":43,"origin":"source","owner":"example::handoff/commands/project/main.x","resolved_type":"((func ((void))) int)","source_spelling":"main","unit":"handoff/commands/project/main.x","via":{"column":18,"domain":"example","file":"handoff/commands/project/main.x","from":"example::handoff/commands/project/main.x::function::main","indirect":0,"kind":"calls","line":2,"origin":"source","resolved":1,"target_name":"product","to":"example::handoff/commands/project/main.x::function::product","unit":"handoff/commands/project/main.x"},"visibility":"public"}],"snapshot":"28d057ccc32cbb8e","total":2,"truncated":false}
+
+commands/lint.log
+--- spacing.x
++++ spacing.x
+@@ -1,1 +1,1 @@
+-int product(int x,int y) { return x*y ; }
++int product(int x, int y) { return x*y; }
+spacing.x: 1 lines to format
+1 lines to format
+
+commands/repl-library.log
+started fresh session; cleared all prompt and library state
+=> int 42
+
+lsp-sync/lsp-installed-client.log
+Installed x2c lsp advertised incremental synchronization. Two UTF-16 edits changed the unsaved header from double to long. Closing the overlay restored int from disk.
