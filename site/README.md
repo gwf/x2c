@@ -159,6 +159,16 @@ index. The former `/playground/?example=...` interface redirects to those
 routes; `/playground/programs/` still holds the default WebAssembly programs.
 Threaded program files are installed under `/workers/threaded/`.
 
+The gallery and tour pages also show the C source and header emitted by
+`builds/0/x2c`. Build the compiler before starting Astro. Astro translates
+the examples on startup and at build time. The first build prepares the
+pinned CUI and raylib dependencies through their package Makefiles.
+The generator honors the packages' `CUI_PREFIX` and `RAYLIB_PREFIX` overrides
+and verifies the selected headers. Later builds reuse the
+files under `builds/site/translated/` while the compiler and translation
+inputs match. Run `node site/scripts/translate-examples.mjs` after editing
+an example during a development session.
+
 Complete programs use `src/content/examples/*.md` metadata and the shared
 article layout. The two Start here tours use the same topic layout as Love,
 Power, and Magic. Each lesson is a source-owned gallery entry with

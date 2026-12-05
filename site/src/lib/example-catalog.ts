@@ -31,7 +31,6 @@ const galleryEntries = gallery.flatMap((entry) => {
   const path = entry.example ? `examples/${entry.example}.x` : entry.source;
   if (!path?.endsWith(".x")) return [];
   const slide = slides.find((item) => item.file?.endsWith(`/${entry.slide}`))!;
-  if (slide.frontmatter.section === "packages") return [];
   const id = galleryExampleId(entry)
     ?? `${slide.frontmatter.section}/${slide.frontmatter.slug}`;
   const flagFile = path.slice(0, -2) + ".flags";
@@ -83,7 +82,7 @@ export const tourSections = {
   essentials: "x2c essentials",
   language: "Language walkthrough",
 };
-export const exampleSections = ["love", "power", "magic", "programs"];
+export const exampleSections = ["love", "power", "magic", "packages", "programs"];
 
 // All entry points use the same complete-example destination.
 export const exampleRoute = (entry: typeof exampleEntries[number]) => entry.article

@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
 import { siteBase, siteUrl } from "./site-config.mjs";
 import {
@@ -42,7 +43,16 @@ const docsDevProxy = docsDevOrigin
     }
   : undefined;
 
+const translateExamples = () => {
+  const script = fileURLToPath(new URL("./scripts/translate-examples.mjs", import.meta.url));
+  execFileSync(process.execPath, [script], { stdio: "inherit" });
+};
+
 export default defineConfig({
+  integrations: [{
+    name: "x2c-generated-examples",
+    hooks: { "astro:build:start": translateExamples, "astro:server:setup": translateExamples },
+  }],
   site: siteUrl,
   base: siteBase,
   output: "static",
