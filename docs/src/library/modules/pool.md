@@ -149,6 +149,7 @@ Source: `lib/pool/storage.x`
 | [`Pool.release`](#Pool.release) | Destroys one pool and returns its parent, or returns NULL for NULL input. |
 | [`Pool.retain`](#Pool.retain) | Returns an unnamed child of `inner`, without making it thread-active. |
 | [`Pool.retain_named`](#Pool.retain_named) | Returns a new named child of `inner` without making it thread-active. |
+| [`Pool.root`](#Pool.root) | Returns the borrowed process-wide canonical-value root pool. |
 
 ### Functions
 
@@ -205,6 +206,17 @@ partial child resources and leaves `inner` unchanged; native mutex
 initialization failure aborts.
 
 Source: `lib/pool/interning.x`
+
+<a id="Pool.root"></a>
+#### Pool.root
+
+`Pool Pool.root(void)`
+
+Returns the borrowed process-wide canonical-value root pool.
+The root is initialized lazily on first use, so the result is never NULL.
+The pool is borrowed: do not release it with `Pool.release`.
+
+Source: `lib/pool/threads.x`
 
 ## Runtime-internal callables
 

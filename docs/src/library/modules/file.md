@@ -19,6 +19,7 @@ Guide: [Commands and Files](../../guide/scripting.md)
 
 | Function | Summary |
 | --- | --- |
+| [`Buffer.try_next`](#Buffer.try_next) | Yields each line of `file` into a reused `Buffer` without interning. |
 | [`File.cleanup`](#File.cleanup) | Ends the owned lifetime when a managed local leaves its block. |
 | [`File.close`](#File.close) | Calls C's `fclose` on the `File`. |
 | [`File.copy_to`](#File.copy_to) | Copies the remaining bytes from `source` to `output`. |
@@ -32,12 +33,34 @@ Guide: [Commands and Files](../../guide/scripting.md)
 | [`File.printf`](#File.printf) | Formats values into `file`. |
 | [`File.puts`](#File.puts) | Writes a NUL-terminated C string. |
 | [`File.read_into`](#File.read_into) | Reads the remaining stream bytes into caller-owned storage. |
+| [`File.readline_buffer`](#File.readline_buffer) | Reads one line into caller-owned `Buffer` storage without interning. |
 | [`File.readline_into`](#File.readline_into) | Reads one raw line into caller-owned byte storage. |
 | [`File.rewind`](#File.rewind) | Calls C's `rewind` on the `File`. |
 | [`File.seek`](#File.seek) | Calls C's `fseek` on the `File`. |
 | [`File.tell`](#File.tell) | Calls C's `ftell` on the `File`. |
 | [`File.write_all`](#File.write_all) | Writes every requested byte unless the stream reports failure. |
+| [`File.write_buffer`](#File.write_buffer) | Writes the bytes stored in `buf` unless the stream reports failure. |
 | [`String.open`](#String.open) | Opens the filesystem path named by `s`. |
+
+### `Buffer`
+
+<a id="Buffer.try_next"></a>
+#### Buffer.try_next
+
+`int Buffer.try_next(File file, int &cursor, Buffer &out)`
+
+Yields each line of `file` into a reused `Buffer` without interning.
+Start the caller-owned `cursor` at zero. The first pull allocates one
+`Scope`-owned `Buffer` and stores it in `out`; later pulls reuse that
+`Buffer` via `File.readline_buffer`, overwriting previous line bytes.
+Clean EOF or a raised read failure frees the `Buffer` and sets `out` to
+NULL; abandoning the loop early leaves it until its owning `Scope` closes.
+`foreach (Buffer line in file)` selects this cursor.
+
+**Raises:** the same causes as `File.readline_buffer`, or `<alloc-fail>`
+when allocating the line `Buffer`.
+
+Source: `lib/file.x`
 
 ### `File`
 
@@ -190,6 +213,23 @@ unchanged; a read failure transfers instead, leaving its partial bytes in
 
 Source: `lib/file.x`
 
+<a id="File.readline_buffer"></a>
+#### File.readline_buffer
+
+`FileReadStatus File.readline_buffer(File f, Buffer dest)`
+
+Reads one line into caller-owned `Buffer` storage without interning.
+Valid inputs clear `dest`, then include the newline when one is read.
+Returns `<data>` when bytes were read or `<eof>` at clean EOF. Null
+inputs report `<error>` without raising and leave a nonnull `dest`
+unchanged; a read failure transfers instead, leaving its partial bytes
+in `dest`.
+
+**Raises:** `<bad-arg>` on an embedded NUL, `<io-fail>` on a stream read
+error, or `<size-limit>` or `<alloc-fail>` when `dest` cannot grow.
+
+Source: `lib/file.x`
+
 <a id="File.readline_into"></a>
 #### File.readline_into
 
@@ -246,6 +286,19 @@ leave a prefix already written.
 
 **Raises:** `<io-fail>` on a short or failed write, which does not return
 here.
+
+Source: `lib/file.x`
+
+<a id="File.write_buffer"></a>
+#### File.write_buffer
+
+`int File.write_buffer(File file, Buffer buf)`
+
+Writes the bytes stored in `buf` unless the stream reports failure.
+A null stream returns zero without raising. A null or empty `buf` writes
+nothing and returns nonzero. A transfer may leave a prefix already written.
+
+**Raises:** `<io-fail>` on a short or failed write.
 
 Source: `lib/file.x`
 

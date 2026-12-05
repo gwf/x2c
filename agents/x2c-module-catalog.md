@@ -360,11 +360,12 @@ Public functions:
 `Compiler.initial_macros`, `SourceView.resolve_include`,
 `Compiler.include_typedef_names`, `Compiler.include_type_dependencies`,
 `Compiler.include_function_declarations`,
-`Compiler.runtime_function_declarations`, `Compiler.collected_names`,
-`Compiler.publishes_typedef`, `Compiler.publishes_type_family`,
-`Compiler.callable_symbols`, `Compiler.publish_inline_types`,
-`Compiler.record_generated_symbol`, `Compiler.record_conformance_rows`,
-`Compiler.declared_adoptions`, `Compiler.linked_meta_definitions_current`,
+`Compiler.runtime_function_declarations`, `Compiler.header_declarations`,
+`Compiler.collected_names`, `Compiler.publishes_typedef`,
+`Compiler.publishes_type_family`, `Compiler.callable_symbols`,
+`Compiler.publish_inline_types`, `Compiler.record_generated_symbol`,
+`Compiler.record_conformance_rows`, `Compiler.declared_adoptions`,
+`Compiler.linked_meta_definitions_current`,
 `Compiler.linked_meta_provider_current`, `Compiler.complete_meta_hashes`,
 `Compiler.meta_provider_hashes`, `Compiler.add_linked_meta_provider_hashes`,
 `Compiler.name_meta_provider_bindings`, `Compiler.collect_package`,
@@ -664,14 +665,15 @@ a unit's meta group, emitted as C.
 Public functions:
 
 `Compiler.use_meta_toolchain`, `Compiler.meta_cc`, `Compiler.meta_cc_identity`,
-`Compiler.meta_cc_run`, `Compiler.stage_meta_in_process`,
-`Compiler.groups_meta`, `Compiler.meta_calls_wait`,
-`Compiler.group_meta_function`, `Compiler.finish_meta_functions`,
-`Compiler.meta_reaches_compile_time`, `Compiler.public_native_function`,
-`Compiler.refuse_record_meta_call`, `Compiler.meta_call_missing`,
-`Compiler.refuse_meta_call`, `Compiler.meta_diagnostic_line`,
-`Compiler.use_meta_build_directory`, `Compiler.write_meta_build`,
-`Compiler.bind_meta_group`, `Compiler.emit_session_function`
+`Compiler.meta_cc_failure`, `Compiler.meta_cc_run`,
+`Compiler.stage_meta_in_process`, `Compiler.groups_meta`,
+`Compiler.meta_calls_wait`, `Compiler.group_meta_function`,
+`Compiler.finish_meta_functions`, `Compiler.meta_reaches_compile_time`,
+`Compiler.public_native_function`, `Compiler.refuse_record_meta_call`,
+`Compiler.meta_call_missing`, `Compiler.refuse_meta_call`,
+`Compiler.meta_diagnostic_line`, `Compiler.use_meta_build_directory`,
+`Compiler.write_meta_build`, `Compiler.bind_meta_group`,
+`Compiler.emit_session_function`
 
 ### [src/meta-native/meta-native.x](../src/meta-native/meta-native.x)
 
@@ -713,19 +715,19 @@ Public functions:
 `MetaContext.reject`, `Type.is_named`, `Type.numeric`, `Type.is_text`,
 `Type.aggregate`, `Type.marked_fields`, `Type.resolve_member`,
 `Type.protocol_member`, `Type.getter`, `Type.update_helper`, `Type.element`,
-`Type.parameters`, `Type.return_type`, `Type.reverse_name`, `Type.layout`,
-`Type.is_value`, `Type.tag_name`, `Type.members`,
-`MetaContext.type_description`, `Type.resolve`, `Type.fields`, `Code.value`,
-`Code.call_in_order`, `Code.lowered`, `Code.bound`, `Code.func_parameters`,
-`Code.exits`, `Code.convert`, `Code.format`, `Code.is_static_pattern`,
-`Code.pattern_value`, `Code.promoted`, `Code.declared_bindings`,
-`MetaContext.function_reference`, `x2c_ident`, `x2c_binding_fresh`,
-`x2c_binding_for`, `MetaContext.fresh_binding`, `Code.body`, `Code.arguments`,
-`Code.parameter`, `Code.name`, `Code.binding_spelling`,
-`Code.native_signature`, `Code.type`, `x2c_enclosing`, `x2c_place`,
-`_x2c_complete_iterator`, `Code.register_rewrite`,
-`Code.register_after_initialization`, `x2c_embed_text`,
-`MetaContext.source_description`, `Code.source_text`,
+`Type.parameters`, `Code.named_parameters`, `x2c_header_declarations`,
+`Type.return_type`, `Type.reverse_name`, `Type.layout`, `Type.is_value`,
+`Type.tag_name`, `Type.members`, `MetaContext.type_description`,
+`Type.resolve`, `Type.fields`, `Code.value`, `Code.call_in_order`,
+`Code.lowered`, `Code.bound`, `Code.func_parameters`, `Code.exits`,
+`Code.convert`, `Code.format`, `Code.is_static_pattern`, `Code.pattern_value`,
+`Code.promoted`, `Code.declared_bindings`, `MetaContext.function_reference`,
+`x2c_ident`, `x2c_binding_fresh`, `x2c_binding_for`,
+`MetaContext.fresh_binding`, `Code.body`, `Code.arguments`, `Code.parameter`,
+`Code.name`, `Code.binding_spelling`, `Code.native_signature`, `Code.type`,
+`x2c_enclosing`, `x2c_place`, `_x2c_complete_iterator`,
+`Code.register_rewrite`, `Code.register_after_initialization`,
+`x2c_embed_text`, `MetaContext.source_description`, `Code.source_text`,
 `x2c_meta_definition_hashes`, `Compiler.add_sdk_targets`,
 `MetaContext.literal_list`
 
@@ -890,12 +892,12 @@ growable text buffer with indentation support.
 Public functions:
 
 `Buffer.cleanup`, `Buffer.write`, `Buffer.printf`, `Buffer.write_len`,
-`Buffer.unwrite`, `Buffer.pad`, `Buffer.newline_indent`, `Buffer.newline`,
-`Buffer.write_char`, `Buffer.indent`, `Buffer.write_repeat`, `Buffer.push`,
-`Buffer.pop`, `Buffer.tabstop`, `Buffer.getindex`, `Buffer.get`,
-`Buffer.try_get`, `Buffer.len`, `Buffer.str`, `Buffer.str_free`, `Buffer.repr`,
-`Buffer.truth`, `Buffer.new`, `Buffer.reserve`, `Buffer.clear`,
-`Buffer.move_to`, `Buffer.free`
+`Buffer.write_buffer`, `Buffer.unwrite`, `Buffer.pad`, `Buffer.newline_indent`,
+`Buffer.newline`, `Buffer.write_char`, `Buffer.indent`, `Buffer.write_repeat`,
+`Buffer.push`, `Buffer.pop`, `Buffer.tabstop`, `Buffer.getindex`, `Buffer.get`,
+`Buffer.try_get`, `Buffer.len`, `Buffer.startswith`, `Buffer.str`,
+`Buffer.str_free`, `Buffer.repr`, `Buffer.truth`, `Buffer.new`,
+`Buffer.reserve`, `Buffer.clear`, `Buffer.move_to`, `Buffer.free`
 
 ### [lib/channel.x](../lib/channel.x)
 
@@ -983,7 +985,8 @@ bounded runtime state and value export.
 
 Public functions:
 
-`Context.export`, `Context.export_scope`, `Context.export_nested`,
+`Context.export`, `Context.export_scope`, `Context.export_into`,
+`Context.scope`, `Context.pool`, `Context.export_nested`,
 `Context.export_destination`, `Context.move_allocation`, `Context.move_block`,
 `Context.owns`, `Context.move_scope`, `Context.open`, `Context.open_named`,
 `Context.open_isolated`, `Context.open_isolated_named`, `Context.current`,
@@ -1004,7 +1007,8 @@ values as Lisp reader text.
 
 Public functions:
 
-`Buffer.write_datum_frame`, `Buffer.write_datum`, `String.read_datum_frame`,
+`Buffer.write_datum_frame`, `Buffer.write_datum_frame_with`,
+`Buffer.write_datum`, `String.read_datum_frame`, `Buffer.read_datum_frame`,
 `String.read_datum`, `Var.independent_data_problem`
 
 ### [lib/derive.x](../lib/derive.x)
@@ -1046,7 +1050,7 @@ Public functions:
 `Var.enumerate`, `Var.iter`, `Var.fallback_iter`, `Var.contains`,
 `Var.getindex`, `Var.setindex`, `Var.updateindex`, `Var.postfixindex`,
 `Var.dispatch_truth`, `Var.try_dispatch_binary`, `Var.try_dispatch_unary`,
-`Var.try_export_context`, `x2c_register_type`,
+`Var.has_export_context`, `Var.try_export_context`, `x2c_register_type`,
 `x2c_register_builtin_descriptor`, `x2c_register_descriptor`,
 `x2c_try_register_descriptor`, `x2c_register_tagged_descriptor`,
 `x2c_try_register_tagged_descriptor`, `x2c_descriptor_thread_start_begin`,
@@ -1110,13 +1114,14 @@ Public functions:
 Public functions:
 
 `File.cleanup`, `File.readline`, `File.readblock`, `File.string_close`,
-`File.read_into`, `File.write_all`, `File.copy_to`, `File.iter`,
-`File.readline_into`, `File.gets`, `File.putc`, `File.puts`, `File.putw`,
-`File.getw`, `File.setlinebuf`, `File.ungetc`, `File.read`, `File.write`,
-`File.setbuffer`, `File.printf`, `File.scanf`, `File.hash`, `File.equal`,
-`File.repr`, `File.str`, `File.string`, `File.stat`, `File.write_repr`,
-`String.open`, `File.open`, `File.fdopen`, `File.popen`, `File.reopen`,
-`File.path_error`, `File.initialize`
+`File.read_into`, `File.write_all`, `File.write_buffer`, `File.copy_to`,
+`File.iter`, `Buffer.try_next`, `File.readline_into`, `File.readline_buffer`,
+`File.gets`, `File.putc`, `File.puts`, `File.putw`, `File.getw`,
+`File.setlinebuf`, `File.ungetc`, `File.read`, `File.write`, `File.setbuffer`,
+`File.printf`, `File.scanf`, `File.hash`, `File.equal`, `File.repr`,
+`File.str`, `File.string`, `File.stat`, `File.write_repr`, `String.open`,
+`File.open`, `File.fdopen`, `File.popen`, `File.reopen`, `File.path_error`,
+`File.initialize`
 
 ### [lib/http.x](../lib/http.x)
 
@@ -1368,7 +1373,9 @@ Public functions:
 `MapSubInt.scope`, `MapSubInt.move_to`, `MapSubInt.var`, `Var.mapsubint`,
 `MapSubInt.iter`, `MapSubInt.keys`, `MapSubInt.enumerate`, `MapSubInt.cleanup`,
 `MapSubInt.new`, `MapSubInt.new_capacity`, `MapSubInt.increment`,
-`MapSubInt.strings`, `MapSubInt.try_next`
+`MapSubInt.len`, `MapSubInt.getindex`, `MapSubInt.get`, `MapSubInt.getdefault`,
+`MapSubInt.try_get`, `MapSubInt.contains`, `MapSubInt.strings`,
+`MapSubInt.try_next`
 
 ### [lib/substring.x](../lib/substring.x)
 
@@ -1439,10 +1446,11 @@ native workers with explicit result lifetimes.
 
 Public functions:
 
-`Thread.start_raw`, `Thread.start`, `Thread.run`, `Thread.finish_any`,
-`Thread.wait_any`, `Iter.parallel_map`, `Iter.parallel_map_in`,
-`ParallelMap.foldl`, `x2c_thread_stopping`, `x2c_thread_wait`,
-`x2c_thread_wait_owner`, `x2c_thread_wait_stopped`, `x2c_thread_channel_enter`,
+`Thread.start_raw`, `Thread.start_raw_exported`, `Thread.start`,
+`Thread.start_exported`, `Thread.run`, `Thread.finish_any`, `Thread.wait_any`,
+`Iter.parallel_map`, `Iter.parallel_map_in`, `ParallelMap.foldl`,
+`x2c_thread_stopping`, `x2c_thread_wait`, `x2c_thread_wait_owner`,
+`x2c_thread_wait_stopped`, `x2c_thread_channel_enter`,
 `x2c_thread_channel_leave`, `x2c_thread_cancel`, `Thread.stop`,
 `x2c_thread_wait_lock`, `x2c_thread_wait_unlock`, `Thread.finish_all`,
 `Thread.join`, `Thread.free`
@@ -1888,7 +1896,8 @@ Public functions:
 `Pool.malloc`, `Pool.free`, `Pool.promote`, `Pool.own`, `Pool.stats`,
 `Pool.thread_start`, `x2c_pool_exchange`, `Pool.thread_initialize`,
 `Pool.shutdown`, `Pool.open`, `Pool.open_named`, `Pool.close`, `Pool.detach`,
-`Pool.current`, `Pool.initialize`, `Pool.is_permanent`, `Pool.epoch`
+`Pool.current`, `Pool.root`, `Pool.initialize`, `Pool.is_permanent`,
+`Pool.epoch`
 
 ### [lib/scope/scope.x](../lib/scope/scope.x)
 

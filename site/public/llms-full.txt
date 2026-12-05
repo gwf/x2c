@@ -1864,10 +1864,11 @@ as `package name 'V' is already bound` or `package name 'V' collides with a
 declared name`. A declaration shadows a `with` name as it shadows an alias.
 
 Names derived from a package type carry the prefix as well. A `Var(T)`
-participant's tag is `<geo__vec>`, and its converters are `geo__Vec_var` and
-`geo__Var_vec`. A package's own sources write all of these bare and let the
-compiler add the prefix. Only a `Symbol` literal, a global interned identity,
-is written out in full.
+participant's converters are `geo__Vec_var` and `geo__Var_vec`, and its
+default `Var` tag is the compact `Symbol` for the lowercase prefixed name.
+`$var.tag(Vec)` yields that tag. A package's own sources write all of these
+bare and let the compiler add the prefix. Only a `Symbol`
+literal, a global interned identity, is written out in full.
 
 A package may publish a method on a type it does not define, such as
 `Var.json`, or on a type its own vendored header defines. Imported methods
@@ -2532,10 +2533,17 @@ protocol Var(ArrayString) tag <arraystr>;
 ```
 
 The tag must be a Symbol literal, cannot be built in, and must be unique
-across the process. The compiler records the full lowercase participant name
-and rejects a second type with the same tag. `tag` and `as` are mutually
-exclusive: use `tag` for a distinct runtime class and `as` for a typed view of
-an existing representation.
+across the process. The compiler records the full participant name and rejects
+a second type with the same tag. `tag` and `as` are mutually exclusive: use
+`tag` for a distinct runtime class and `as` for a typed view of an existing
+representation.
+
+Without an explicit tag or representation, the compiler uses the compact
+Symbol for the lowercase participant name. Two names can produce the same
+Symbol. Give one adoption an explicit tag when its default is already in
+use. The built-in `$var.tag(T)` returns the selected Symbol, including an
+explicit tag or the tag of an adopted representation. A converter can use
+`Var.new($var.tag(T), value)` to box with that same tag.
 
 Associated declarations precede members. A declaration binder that shadows a
 visible type receives a warning; use the bodyless form to adopt that type.
@@ -4237,6 +4245,7 @@ Code.binding_spelling(syntax)
 Code.name(function)
 Code.native_signature(function)
 Code.parameter(function, name)
+Code.named_parameters(function)
 Code.body(function)
 Code.arguments(parameters)
 Type.fields(type)
@@ -4254,6 +4263,7 @@ Type.reverse_name(base, participant)
 x2c_ident(spelling)
 x2c_binding_fresh(role)
 x2c_binding_for(key, role)
+x2c_header_declarations(header_suffix)
 x2c_embed_text(path)
 x2c_invocation_file()
 x2c_invocation_line()
@@ -4335,8 +4345,20 @@ and `body` returns the block-item sequence for an explicit `@` splice. Use
 definition defines or an expression names, in the form `Func.new` takes, such
 as `((func ("Var")) "Var")`.
 `Code.arguments` accepts either a `(params ...)` node or a `List` of
-parameter nodes and returns their bound identifier expressions. These
-operations do not construct or mutate functions.
+parameter nodes and returns their bound identifier expressions.
+`Code.named_parameters` accepts function or prototype syntax, a captured
+identifier or binding, an `x2c_ident`, or a function name `String`, and
+returns `((NAME TYPE) ...)` pairs for each parameter in source order. Unnamed
+parameters and `...` use `""` as their name; a `(void)` parameter list or
+unknown/non-function target returns `nil`. These operations do not construct
+or mutate functions.
+
+`x2c_header_declarations` returns the collected declarations from included
+files whose path matches `header_suffix` (either the full path or after a `/`
+segment boundary), in deterministic `(KIND NAME TYPE)` order where `KIND` is
+one of `<function>`, `<typedef>`, `<struct>`, `<union>`, `<enum>`,
+`<enumerator>`, or `<variable>`. It returns `nil` when no matching header was
+collected.
 
 `Type.resolve_member` performs ordinary member lookup for a `Type` and
 identifier `String`, as `.` does. It returns `(field ACCESS TYPE)` for a
@@ -4517,12 +4539,14 @@ code can use any type visible to the compiler.
 A bodyless `meta` prototype declares a native function that the compiler
 itself links, such as `meta double sin(double);`. Compile-time code then
 calls the compiler's copy. The declared signature must match that function
-exactly. A function the compiler does not link can come from a loaded
-[native module](https://x2c-lang.dev/docs/guide/meta-functions.html#native-modules). A prototype for
-a function that neither supplies is accepted, and compile-time code that
-calls it is diagnosed. `meta native` before a function definition declares
-that function native in the same way, and its body is compiled only for the
-program. See
+exactly. A `macro Unit` expansion may emit bodyless `meta` prototypes at file
+scope, which register the same way in ordinary collection, interfaces, direct
+`$` calls, and project `meta` helpers. A function the compiler does not link
+can come from a loaded [native module](https://x2c-lang.dev/docs/guide/meta-functions.html#native-modules).
+A prototype for a function that neither supplies is accepted, and compile-time
+code that calls it is diagnosed. `meta native` before a function definition
+declares that function native in the same way, and its body is compiled only
+for the program. See
 [native C functions](https://x2c-lang.dev/docs/guide/meta-functions.html#native-c-functions).
 
 A `meta` protocol adoption, such as `meta protocol Iter(List);`, adopts the
@@ -6888,7 +6912,7 @@ callbacks, or `Context` regions.
 
 Possible frame escapes through raw pointer stores with unknown destination
 lifetimes are reported only by `x2c graph certify`, an experimental
-checkout command, and as meta-function errors.
+graph subcommand, and as meta-function errors.
 Ordinary translation still checks returned addresses, static stores, known
 retaining storage, and already ended regions, including through helpers.
 
@@ -6900,13 +6924,12 @@ After [installation and PATH setup](https://x2c-lang.dev/docs/guide/installation
 compiler as `x2c`. Every invocation begins with a command, and `x2c help`
 lists every command the compiler has. An installed compiler has `translate`,
 `build`, `run`, `new`, `script`, `env`, `install`, `remove`, `list`, `help`,
-`lsp`, `package`, `test`, and `update`. The driver runs some of them through
+`bind`, `graph`, `lint`, `lsp`, `package`, `repl`, `test`, and `update`.
+The driver runs some of them through
 [external commands](https://x2c-lang.dev/docs/reference/cli.html#commands): `build`, `run`, and `script` through
 `x2c-build`, `new` through `x2c-new`, `install`, `remove`, `list`, and
 `package` through `x2c-package`, `lsp` through `x2c-lsp`, and `test` through
-`x2c-test`; `update` runs through `x2c-update`. A checkout can also build the
-experimental commands
-`bind`, `graph`, `lint`, and `repl`, which an install does not include.
+`x2c-test`; `update` runs through `x2c-update`.
 
 This chapter has these sections:
 
@@ -7753,14 +7776,15 @@ program's `--help`. Built-in commands retain response-file expansion.
 ### x2c bind
 
 `x2c bind` writes the mechanical part of a new package from a C header.
-The command is experimental and available in checkout builds; `make install`
-does not install it. Run `x2c help bind` for its options. It names a handle
+Run `x2c help bind` for its options. The command names a handle
 type for each opaque struct pointer that a function takes first, forwards
 those functions as inline methods, and adopts `Cleanup` for a release paired
 with an acquisition, such as `close` with `open`. Functions without a handle
 receiver remain C calls through the header. A later run replaces only the
-marked generated region of the package's entry unit. Generated parameters
-are positional, because collection records parameter types without names.
+marked generated region of the package's entry unit. The receiver uses its
+handle initial. Other parameters use the names collected from the C header
+when available. Unnamed parameters and conflicting names use their position,
+such as `arg1`.
 The command does not write the ordinary x2c surface, Error conversion,
 dependency pins, or license files; see
 [Wrapping a C Library](https://x2c-lang.dev/docs/guide/wrapping-c-libraries.html) for that work.
@@ -7768,15 +7792,13 @@ dependency pins, or license files; see
 ### x2c graph
 
 `x2c graph` inspects x2c source graphs: it saves and queries snapshots of a
-build, or analyzes source files directly. It is experimental and available in
-checkout builds; an install does not include it. Run `x2c help graph` for its
+build, or analyzes source files directly. Run `x2c help graph` for its
 subcommands.
 
 ### x2c lint
 
-`x2c lint` checks x2c source style and idioms. It is experimental and
-available in checkout builds; `make install` and release payloads do not
-install it. Run `x2c help lint` for its rules and rule-selection options.
+`x2c lint` checks x2c source style and idioms. Run `x2c help lint` for
+its rules and rule-selection options.
 
 `x2c lint` reports an unreadable input's path and system error on standard
 error and exits `1`, while checking the other readable inputs. This also

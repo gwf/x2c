@@ -193,11 +193,14 @@ for source readers but are not supported as user API.
 | --- | --- |
 | [`x2c_context_exchange`](#x2c_context_exchange) | Exchanges the installed execution's current Context without opening or closing either chain. |
 | [`Context.export_destination`](#Context.export_destination) | Returns the borrowed `Scope` slot that receives exports from `c`. |
+| [`Context.export_into`](#Context.export_into) | Exports `value` from `source_scope` and optional `pool` into `dest_scope` and `dest_pool`. |
 | [`Context.export_nested`](#Context.export_nested) | Recursively exports one nested value through an active or sealed `Context`. |
 | [`Context.export_scope`](#Context.export_scope) | Exports a sealed worker result `Scope` into the current `Scope` and pool. |
 | [`Context.initialize`](#Context.initialize) | Registers `Context` cleanup before workers can start. |
 | [`Context.move_block`](#Context.move_block) | Schedules Block storage and nullable owned contents for an exporter. |
 | [`Context.move_scope`](#Context.move_scope) | Schedules custom-exporter storage while preserving explicit adoption. |
+| [`Context.pool`](#Context.pool) | Returns the borrowed private canonical-value pool owned by `c`, or NULL when `c` is NULL or shares its parent's pool. |
+| [`Context.scope`](#Context.scope) | Returns the borrowed storage `Scope` owned by `c`, or NULL for NULL. |
 
 ### Functions
 
@@ -221,6 +224,30 @@ Returns the borrowed `Scope` slot that receives exports from `c`.
 The slot remains valid only while the `Context`'s destination state lives.
 
 **Raises:** `<bad-arg>` for NULL.
+
+Source: `lib/context.x`
+
+<a id="Context.export_into"></a>
+#### Context.export_into
+
+`Var Context.export_into(Scope source_scope, Pool pool, Scope *dest_scope, Pool dest_pool, Var value)`
+
+Exports `value` from `source_scope` and optional `pool` into `dest_scope`
+and `dest_pool`.
+Built-in movable families preserve identity. A custom exact-descriptor
+exporter defines its returned value, including identity. Private canonical
+built-ins may change when `pool` is nonnull, so callers must use the
+returned value; inherited or borrowed built-ins are unchanged. The source
+`Scope` and `pool` remain caller-owned through the call.
+
+Built-in `Array` and `Map` export restores the container's source ownership
+if recursive export fails, but nested exports already completed are not
+rolled back.
+
+**Raises:** `<bad-arg>` for a null `dest_scope` or a nonnull `pool` with a
+null `dest_pool`, `<bad-types>` for an unsupported value without a
+registered exporter, or a cause from nested allocation, hashing, equality,
+or custom export.
 
 Source: `lib/context.x`
 
@@ -302,6 +329,25 @@ Root export reparents outermost requested scopes after recursive export.
 Exporters call this for grouped storage, never from channel transport.
 
 **Raises:** allocation and table-growth causes while recording the move.
+
+Source: `lib/context.x`
+
+<a id="Context.pool"></a>
+#### Context.pool
+
+`Pool Context.pool(Context c)`
+
+Returns the borrowed private canonical-value pool owned by `c`, or NULL
+when `c` is NULL or shares its parent's pool.
+
+Source: `lib/context.x`
+
+<a id="Context.scope"></a>
+#### Context.scope
+
+`Scope Context.scope(Context c)`
+
+Returns the borrowed storage `Scope` owned by `c`, or NULL for NULL.
 
 Source: `lib/context.x`
 

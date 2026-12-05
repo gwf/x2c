@@ -517,6 +517,7 @@ for source readers but are not supported as user API.
 | [`x2c_descriptor_thread_start_begin`](#x2c_descriptor_thread_start_begin) | Locks descriptor registration while a native worker starts. |
 | [`x2c_descriptor_thread_start_end`](#x2c_descriptor_thread_start_end) | Ends a native worker start and unlocks descriptor registration. |
 | [`x2c_render_path_exchange`](#x2c_render_path_exchange) | Exchanges the borrowed rendering path at an execution boundary. |
+| [`Var.has_export_context`](#Var.has_export_context) | Reports whether `value`'s registered descriptor provides a `Context` exporter. |
 | [`Var.try_export_context`](#Var.try_export_context) | Calls the registered `Context` exporter for `value` when one exists. |
 
 ### Functions
@@ -558,6 +559,17 @@ Exchanges the borrowed rendering path at an execution boundary.
 Source: `lib/dispatch.x`
 
 ### `Var`
+
+<a id="Var.has_export_context"></a>
+#### Var.has_export_context
+
+`int Var.has_export_context(Var value)`
+
+Reports whether `value`'s registered descriptor provides a `Context`
+exporter. Built-in value families handled directly by `Context` return
+zero.
+
+Source: `lib/dispatch.x`
 
 <a id="Var.try_export_context"></a>
 #### Var.try_export_context

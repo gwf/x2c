@@ -19,10 +19,12 @@ Native workers with explicit result lifetimes.
 | [`Thread.finish_all`](#Thread.finish_all) | Joins and frees every worker in `pending`, discarding returned results. |
 | [`Thread.finish_any`](#Thread.finish_any) | Waits for one worker, joins it, frees its handle, and returns its result. |
 | [`Thread.free`](#Thread.free) | Frees a `Thread` handle after its consuming join has completed. |
-| [`Thread.join`](#Thread.join) | Joins a worker and returns its result bits without ownership changes. |
+| [`Thread.join`](#Thread.join) | Joins a worker and returns its result. |
 | [`Thread.run`](#Thread.run) | Runs zero-argument jobs concurrently and waits for all of them. |
 | [`Thread.start`](#Thread.start) | Starts one Var-to-Var worker. |
+| [`Thread.start_exported`](#Thread.start_exported) | Starts one Var-to-Var worker whose return value is exported out of its callback `Context` before worker cleanup, and into the joiner's active `Scope` on `Thread.join` or `Thread.finish_any`. |
 | [`Thread.start_raw`](#Thread.start_raw) | Starts one worker and returns its heap-owned handle. |
+| [`Thread.start_raw_exported`](#Thread.start_raw_exported) | Starts one worker whose return value is exported out of its callback `Context` before worker cleanup, and into the joiner's active `Scope` on `Thread.join` or `Thread.finish_any`. |
 | [`Thread.stop`](#Thread.stop) | Requests cooperative stopping without closing any Channel. |
 | [`Thread.wait_any`](#Thread.wait_any) | Waits for a finished worker, removes its handle from `pending`, and returns it. |
 
@@ -153,16 +155,20 @@ Source: `lib/thread.x`
 
 `Var Thread.join(Thread t)`
 
-Joins a worker and returns its result bits without ownership changes.
-The callback must have preserved any referenced output before exiting.
+Joins a worker and returns its result.
+For `Thread.start` and `Thread.start_raw`, result bits are returned without
+ownership changes and the callback must have preserved referenced output
+before exiting. For `Thread.start_exported` and
+`Thread.start_raw_exported`, exported storage moves into the caller's
+active `Scope`.
 Native join failure leaves the handle joinable. Concurrent or repeated
 joins are rejected. Once native join succeeds, the handle is consumed,
 including when a captured worker Error is raised. Free it after the join
 returns or after catching that Error. Void results remain void.
 
 **Raises:** bad-arg for NULL, bad-state for an active or completed join,
-io-fail for native join failure, error-export causes, or join-fail
-containing the captured worker errors.
+io-fail for native join failure, export causes, or join-fail containing
+the captured worker errors.
 
 Source: `lib/thread.x`
 
@@ -210,6 +216,23 @@ Thread.start_raw accepts copied byte-buffer input instead.
 
 Source: `lib/thread.x`
 
+<a id="Thread.start_exported"></a>
+#### Thread.start_exported
+
+`Thread Thread.start_exported(ThreadValueFn function, Var value)`
+
+Starts one Var-to-Var worker whose return value is exported out of its
+callback `Context` before worker cleanup, and into the joiner's active
+`Scope` on `Thread.join` or `Thread.finish_any`.
+Input borrowing and callback rules follow `Thread.start`. Mutable result
+graphs, built-in containers, packed containers, wide boxed numbers, and
+custom classes with `export_context` survive worker exit automatically;
+unsupported values surface as `<join-fail>` at join.
+
+**Raises:** `<bad-arg>` for a null callback, or `Thread.start_raw` causes.
+
+Source: `lib/thread.x`
+
 <a id="Thread.start_raw"></a>
 #### Thread.start_raw
 
@@ -233,6 +256,23 @@ registration.
 `<alloc-fail>` when the handle or shutdown hook cannot be allocated, or
 `<io-fail>` when `pthread_create` fails. Failure during native once
 initialization or mutex setup aborts the process.
+
+Source: `lib/thread.x`
+
+<a id="Thread.start_raw_exported"></a>
+#### Thread.start_raw_exported
+
+`Thread Thread.start_raw_exported(ThreadFn function, const void *input, size_t input_size)`
+
+Starts one worker whose return value is exported out of its callback
+`Context` before worker cleanup, and into the joiner's active `Scope` on
+`Thread.join` or `Thread.finish_any`.
+Input bytes are copied as in `Thread.start_raw`. Export runs on the worker
+thread before unexported temporaries are reclaimed; `<bad-types>` or
+allocation failure during export surfaces as `<join-fail>` at join.
+`void` returns `void`. Discarded joins reclaim the exported result.
+
+**Raises:** the same causes as `Thread.start_raw`.
 
 Source: `lib/thread.x`
 

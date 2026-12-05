@@ -21,10 +21,12 @@ Growable text buffer with indentation support.
 | [`Buffer.pop`](#Buffer.pop) | Pops one indentation depth from `buf`'s stack when present. |
 | [`Buffer.printf`](#Buffer.printf) | Appends formatted text to `buf`. |
 | [`Buffer.push`](#Buffer.push) | Pushes the current column as a later indentation depth. |
+| [`Buffer.startswith`](#Buffer.startswith) | Reports whether `buf` starts with the NUL-terminated bytes of `prefix`. |
 | [`Buffer.str`](#Buffer.str) | Returns a canonical copy of `buf`'s text without consuming the `Buffer`. |
 | [`Buffer.truth`](#Buffer.truth) | Returns nonzero when `b` contains at least one byte. |
 | [`Buffer.try_get`](#Buffer.try_get) | Writes the byte at normalized `index` to `out` when it exists. |
 | [`Buffer.write`](#Buffer.write) | Appends NUL-terminated `text` to `buf`. |
+| [`Buffer.write_buffer`](#Buffer.write_buffer) | Appends all bytes from `src` to `buf`. |
 
 ### `Buffer`
 
@@ -115,6 +117,16 @@ leaves the stack unchanged.
 
 Source: `lib/buffer.x`
 
+<a id="Buffer.startswith"></a>
+#### Buffer.startswith
+
+`int Buffer.startswith(Buffer buf, const char *prefix)`
+
+Reports whether `buf` starts with the NUL-terminated bytes of `prefix`.
+A null or empty `prefix` matches every `Buffer`, including NULL and empty.
+
+Source: `lib/buffer.x`
+
 <a id="Buffer.str"></a>
 #### Buffer.str
 
@@ -157,6 +169,21 @@ Source: `lib/buffer.x`
 Appends NUL-terminated `text` to `buf`.
 
 **Raises:** the same causes as `Buffer.write_len`.
+
+Source: `lib/buffer.x`
+
+<a id="Buffer.write_buffer"></a>
+#### Buffer.write_buffer
+
+`meta native Self Buffer.write_buffer(Self buf, Buffer src)`
+
+Appends all bytes from `src` to `buf`.
+`src` may alias `buf`, including across growth. A null or empty `src` is a
+no-op.
+
+**Raises:** `<bad-arg>` for a null `buf`, or `<size-limit>` or
+`<alloc-fail>` when `buf` cannot grow. Failures leave text and line state
+unchanged.
 
 Source: `lib/buffer.x`
 

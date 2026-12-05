@@ -93,15 +93,17 @@ Source: `lib/channel.x`
 
 `Var Channel.receive(Channel channel)`
 
-Receives one accepted Var. Ordinary payloads stay borrowed. Owned Map and
-Array storage moves into the receiver's private active Scope, releasing
-the empty transport Scope. Prepared custom subtrees join that private
-owner. Receiver failure cleanup reclaims received storage normally.
-Returns void only after close and draining; null remains ordinary data.
-A committed delivery succeeds despite a later stop request.
+Receives one accepted Var. Ordinary payloads stay borrowed. Owned built-in
+container storage and values with a registered `export_context` move into
+the receiver's private active `Scope`, releasing the empty transport
+`Scope`. Prepared custom subtrees join that private owner. Receiver failure
+cleanup reclaims received storage normally. Returns `void` only after close
+and draining; null remains ordinary data. A committed delivery succeeds
+despite a later stop request.
 
-**Raises:** `<bad-arg>` for NULL, `<alloc-fail>` preparing receiver storage, or
-`<bad-state>` for cooperative stop.
+**Raises:** `<bad-arg>` for NULL, `<alloc-fail>` preparing receiver storage,
+export causes for registered exporters, or `<bad-state>` for cooperative
+stop.
 
 Source: `lib/channel.x`
 
@@ -138,20 +140,22 @@ Source: `lib/channel.x`
 
 `void Channel.send_owned(Channel c, Var value)`
 
-Hands off an exclusively owned payload. Ordinary Map and Array records,
-buffers, and existing owned contents move into a transport Scope created
-only for this send. Custom or typed roots require a preexisting exclusive
-inactive subtree containing their full physical storage. The detached
-scope is recovered through the root's allocation header while queued.
-Failed sends restore the container allocation owner and contents parent,
-or the custom subtree parent, before raising. Acceptance transfers access
-and cleanup responsibility. This cannot disarm initializer auto or defer;
-the caller must not leave such cleanup armed after acceptance. A subtree
-must not be handed off twice. Canonical Strings/Lists and independent
-referenced objects are not implicitly adopted. Pointer provenance and
-ownership graphs remain caller responsibilities.
+Hands off an exclusively owned payload. Built-in `Map`, `Array`, `Block`,
+`Bytes`, and `Buffer` records, buffers, and existing owned contents move
+into a transport `Scope` created for this send. Values whose descriptor
+registers `export_context` (including typed arrays, typed maps, and custom
+classes) export into a fresh transport `Scope` and recanonicalize private
+pool values into the process root. Other custom roots require a preexisting
+exclusive inactive subtree containing their full physical storage. The
+detached scope is recovered through the root's allocation header while
+queued. Failed sends restore original ownership before raising. Acceptance
+transfers access and cleanup responsibility. This cannot disarm initializer
+`auto` or `defer`; clear managed locals after acceptance. A subtree must
+not be handed off twice. Canonical Strings/Lists and independent referenced
+objects are not implicitly adopted for built-in container moves.
 
-**Raises:** the send causes, or `<bad-arg>` for a null/nonpointer payload.
+**Raises:** the send causes, export causes for registered exporters, or
+`<bad-arg>` for a null/nonpointer payload.
 
 Source: `lib/channel.x`
 

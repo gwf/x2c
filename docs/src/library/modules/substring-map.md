@@ -14,14 +14,20 @@ Include it with `#include "substring-map.x"`.
 | Function | Summary |
 | --- | --- |
 | [`MapSubInt.cleanup`](#MapSubInt.cleanup) | Releases the record and its backing Blocks, borrowing stored values. |
+| [`MapSubInt.contains`](#MapSubInt.contains) | Returns one when `key` is present, or zero for a null map. |
 | [`MapSubInt.enumerate`](#MapSubInt.enumerate) | Initializes `dest` to yield canonical `(key value)` `List`s in bucket order. |
+| [`MapSubInt.get`](#MapSubInt.get) | Returns the count for `key`. |
+| [`MapSubInt.getdefault`](#MapSubInt.getdefault) | Returns the count for `key`, or `defval` without inserting it. |
+| [`MapSubInt.getindex`](#MapSubInt.getindex) | Returns the count selected by bracket indexing. |
 | [`MapSubInt.increment`](#MapSubInt.increment) | Adds one occurrence without copying or interning the word's bytes. |
 | [`MapSubInt.iter`](#MapSubInt.iter) | Initializes `dest` as a single-pass iterator over boxed values. |
 | [`MapSubInt.keys`](#MapSubInt.keys) | Initializes `dest` as a single-pass iterator over keys in bucket order. |
+| [`MapSubInt.len`](#MapSubInt.len) | Returns the number of entries, or zero for a null map. |
 | [`MapSubInt.move_to`](#MapSubInt.move_to) | Moves the record, backing Blocks, and nullable owned contents together. |
 | [`MapSubInt.new`](#MapSubInt.new) | Creates an empty count table in the current Scope. |
 | [`MapSubInt.scope`](#MapSubInt.scope) | Acquires the Map's scope for explicitly owned contents. |
 | [`MapSubInt.strings`](#MapSubInt.strings) | Copies counts to a Map with canonical String keys in the active pool. |
+| [`MapSubInt.try_get`](#MapSubInt.try_get) | Writes the count for `key` to `out` and returns one when present. |
 | [`MapSubInt.try_next`](#MapSubInt.try_next) | Yields each unique view and its count without allocating. |
 | [`MapSubInt.var`](#MapSubInt.var) | Boxes `map` with its registered typed-map tag without copying it. |
 | [`Var.mapsubint`](#Var.mapsubint) | Returns the typed-map pointer carried by `value`. |
@@ -34,6 +40,15 @@ Include it with `#include "substring-map.x"`.
 `void MapSubInt.cleanup(MapSubInt map)`
 
 Releases the record and its backing Blocks, borrowing stored values.
+
+Source: `lib/substring-map.x`
+
+<a id="MapSubInt.contains"></a>
+#### MapSubInt.contains
+
+`int MapSubInt.contains(MapSubInt map, Substr key)`
+
+Returns one when `key` is present, or zero for a null map.
 
 Source: `lib/substring-map.x`
 
@@ -59,6 +74,39 @@ allocates its long key as a `Var` in the current `Scope`. The yielded
 For `MapSubInt`, materializing the key may raise any cause from
 `Substring.str`. For `MapLongDouble`, boxing the key may raise
 `<alloc-fail>` or `<bad-enc>`. Shared causes do not return from the pull.
+
+Source: `lib/substring-map.x`
+
+<a id="MapSubInt.get"></a>
+#### MapSubInt.get
+
+`int MapSubInt.get(MapSubInt map, Substr key)`
+
+Returns the count for `key`.
+Prefer `try_get` or `getdefault` when absence is an ordinary outcome.
+
+**Raises:** `<bad-arg>` for a null map or absent key.
+
+Source: `lib/substring-map.x`
+
+<a id="MapSubInt.getdefault"></a>
+#### MapSubInt.getdefault
+
+`int MapSubInt.getdefault(MapSubInt map, Substr key, int defval)`
+
+Returns the count for `key`, or `defval` without inserting it.
+A null map is treated as an empty one.
+
+Source: `lib/substring-map.x`
+
+<a id="MapSubInt.getindex"></a>
+#### MapSubInt.getindex
+
+`int MapSubInt.getindex(MapSubInt map, Substr key)`
+
+Returns the count selected by bracket indexing.
+
+**Raises:** `<bad-arg>` for a null map or absent key.
 
 Source: `lib/substring-map.x`
 
@@ -108,6 +156,15 @@ while boxing a key.
 
 Source: `lib/substring-map.x`
 
+<a id="MapSubInt.len"></a>
+#### MapSubInt.len
+
+`unsigned MapSubInt.len(MapSubInt map)`
+
+Returns the number of entries, or zero for a null map.
+
+Source: `lib/substring-map.x`
+
 <a id="MapSubInt.move_to"></a>
 #### MapSubInt.move_to
 
@@ -151,6 +208,16 @@ Source: `lib/substring-map.x`
 `Map MapSubInt.strings(MapSubInt map)`
 
 Copies counts to a Map with canonical String keys in the active pool.
+
+Source: `lib/substring-map.x`
+
+<a id="MapSubInt.try_get"></a>
+#### MapSubInt.try_get
+
+`int MapSubInt.try_get(MapSubInt map, Substr key, int &?out)`
+
+Writes the count for `key` to `out` and returns one when present.
+A null map, null `out`, or absent key returns zero without writing.
 
 Source: `lib/substring-map.x`
 
