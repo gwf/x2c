@@ -56,7 +56,8 @@ lib/common.x|internal|X2CErrorSite,X2CStatic
 lib/context.x|advanced|Context.move_allocation,Context.owns
 lib/context.x|internal|Context.move_scope,Context.move_block
 lib/context.x|internal|Context.export_destination,Context.initialize
-lib/context.x|internal|Context.export_nested,Context.export_scope
+lib/context.x|internal|Context.export_into,Context.export_nested,Context.export_scope
+lib/context.x|internal|Context.pool,Context.scope
 lib/dispatch.x|advanced|RenderPath.enter,RenderPath.leave
 lib/dispatch.x|advanced|Var.as_string,Var.write_repr
 lib/dispatch.x|advanced|Var.hash
@@ -67,7 +68,7 @@ lib/dispatch.x|advanced|x2c_register_descriptor,x2c_register_type
 lib/dispatch.x|advanced|x2c_register_tagged_descriptor
 lib/dispatch.x|advanced|x2c_try_register_descriptor
 lib/dispatch.x|advanced|x2c_try_register_tagged_descriptor
-lib/dispatch.x|internal|Var.try_export_context
+lib/dispatch.x|internal|Var.has_export_context,Var.try_export_context
 lib/dispatch.x|internal|x2c_descriptor_registration_frozen
 lib/dispatch.x|internal|x2c_descriptor_thread_start_begin
 lib/dispatch.x|internal|x2c_descriptor_thread_start_end
@@ -194,7 +195,7 @@ lib/match/match.x|internal|MatchPlan.try_match_replace,MatchPlan.try_search
 lib/match/match.x|internal|MatchCaptureBuffer,MatchCaptureLayout
 lib/match/match.x|internal|MatchCaptureSite,MatchKey
 lib/mutex.x|internal|Mutex.recursive_initialize,Mutex.recursive_lock,Mutex.recursive_unlock
-lib/pool/pool.x|advanced|Pool.retain,Pool.retain_named,Pool.release
+lib/pool/pool.x|advanced|Pool.retain,Pool.retain_named,Pool.release,Pool.root
 lib/pool/pool.x|advanced|x2c_pool_lookup_string
 lib/pool/pool.x|internal|Pool.free,Pool.promote,Pool.own
 lib/pool/pool.x|internal|Pool.initialize,Pool.thread_initialize,Pool.shutdown

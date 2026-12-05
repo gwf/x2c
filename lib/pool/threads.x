@@ -115,6 +115,15 @@ Pool Pool.current(void) {
   return value_thread.current;
 }
 
+/** Returns the borrowed process-wide canonical-value root pool.
+    The root is initialized lazily on first use, so the result is never NULL.
+    The pool is borrowed: do not release it with `Pool.release`.
+*/
+Pool Pool.root(void) {
+  if (!value_root) Pool.initialize();
+  return value_root;
+}
+
 /** Creates the process-wide canonical-value root and makes it active here.
     `x2c_initialize` calls this once; a repeat call does nothing.
     Raises: `<alloc-fail>` if the root cannot be constructed. Native mutex

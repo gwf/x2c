@@ -87,12 +87,14 @@ static typedef struct ParallelRun { Array ready; int stopping; } *ParallelRun;
 
 static struct Thread {
   pthread_t native, ThreadFn function, size_t input_size, Scope error_scope;
+  Scope result_scope;
   Pool error_pool;
   Var result;
   Var errors;
   void *policy;
   Symbol state;
   int finished;
+  int export_result;
   ParallelRun parallel;
   int assigned;
   int stop_requested;
@@ -156,7 +158,21 @@ macro Expression $thread.run.jobs(Expr $jobs) => Thread.run($jobs);
 */
 Thread Thread.start_raw(
   ThreadFn function, const void *input, size_t input_size) {
-  return _start(function, input, input_size, NULL);
+  return _start(function, input, input_size, NULL, 0);
+}
+
+/** Starts one worker whose return value is exported out of its callback
+    `Context` before worker cleanup, and into the joiner's active `Scope` on
+    `Thread.join` or `Thread.finish_any`.
+    Input bytes are copied as in `Thread.start_raw`. Export runs on the worker
+    thread before unexported temporaries are reclaimed; `<bad-types>` or
+    allocation failure during export surfaces as `<join-fail>` at join.
+    `void` returns `void`. Discarded joins reclaim the exported result.
+    Raises: the same causes as `Thread.start_raw`.
+*/
+Thread Thread.start_raw_exported(
+  ThreadFn function, const void *input, size_t input_size) {
+  return _start(function, input, input_size, NULL, 1);
 }
 
 /** Starts one Var-to-Var worker. Input and result bits are copied without
@@ -170,7 +186,20 @@ Thread Thread.start_raw(
     Raises: bad-arg for a null callback, or Thread.start_raw causes.
 */
 Thread Thread.start(ThreadValueFn function, Var value) {
-  return _start_value(function, value, NULL, NULL);
+  return _start_value(function, value, NULL, NULL, 0);
+}
+
+/** Starts one Var-to-Var worker whose return value is exported out of its
+    callback `Context` before worker cleanup, and into the joiner's active
+    `Scope` on `Thread.join` or `Thread.finish_any`.
+    Input borrowing and callback rules follow `Thread.start`. Mutable result
+    graphs, built-in containers, packed containers, wide boxed numbers, and
+    custom classes with `export_context` survive worker exit automatically;
+    unsupported values surface as `<join-fail>` at join.
+    Raises: `<bad-arg>` for a null callback, or `Thread.start_raw` causes.
+*/
+Thread Thread.start_exported(ThreadValueFn function, Var value) {
+  return _start_value(function, value, NULL, NULL, 1);
 }
 
 // synchronous callable batches
@@ -199,7 +228,7 @@ void Thread.run(Array jobs, Func completed) {
   defer _batch_stop(pending);
   foreach (Func job in jobs) {
     _batch_check_stop();
-    pending.push(_start(_batch_call, &job, sizeof(job), NULL));
+    pending.push(_start(_batch_call, &job, sizeof(job), NULL, 0));
   }
   while (pending.len()) {
     Var result = Thread.finish_any(pending);
@@ -323,12 +352,12 @@ Var ParallelMap.foldl(ParallelMap map, Var seed, Func accumulate) {
   int seeded = seed is not void;
   while (workers.len() < map.workers && map.source.try_next(input)) {
     _batch_check_stop();
-    workers.push(_start_value(map.function, input, run, map.pool));
+    workers.push(_start_value(map.function, input, run, map.pool, 0));
   }
   int active = workers.len();
   while (active) {
     Thread worker = _parallel_wait(run);
-    Var item = _read_result(worker);
+    Var item = _read_result(worker, 0);
     active--;
     if (item is void) raise %(void-op (operation "ParallelMap.foldl"));
     if (seeded) acc = accumulate.apply_values(acc, item);
@@ -463,7 +492,7 @@ void Thread.finish_all(Array pending) {
     try {
       if (!worker ||
           __atomic_load_n(&worker.state, __ATOMIC_SEQ_CST) != <joined>)
-        worker.join();
+        _join(worker, 1);
     }
     catch %(?code *detail):
       failures = cons(Error.snapshot($(code, @detail)), failures);
@@ -485,34 +514,21 @@ void Thread.finish_all(Array pending) {
   raise %(join-fail (errors $(failures.reverse())));
 }
 
-/** Joins a worker and returns its result bits without ownership changes.
-    The callback must have preserved any referenced output before exiting.
+/** Joins a worker and returns its result.
+    For `Thread.start` and `Thread.start_raw`, result bits are returned without
+    ownership changes and the callback must have preserved referenced output
+    before exiting. For `Thread.start_exported` and
+    `Thread.start_raw_exported`, exported storage moves into the caller's
+    active `Scope`.
     Native join failure leaves the handle joinable. Concurrent or repeated
     joins are rejected. Once native join succeeds, the handle is consumed,
     including when a captured worker Error is raised. Free it after the join
     returns or after catching that Error. Void results remain void.
     Raises: bad-arg for NULL, bad-state for an active or completed join,
-    io-fail for native join failure, error-export causes, or join-fail
-    containing the captured worker errors.
+    io-fail for native join failure, export causes, or join-fail containing
+    the captured worker errors.
 */
-Var Thread.join(Thread t) {
-  if (!t) raise %(bad-arg (operation "Thread.join"));
-  Symbol expected = <running>;
-  if (!__atomic_compare_exchange_n(
-    &t.state, &expected, <joining>, 0,
-    __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST)) {
-    raise %(bad-state (operation "Thread.join"));
-  }
-  int error = pthread_join(t.native, NULL);
-  if (error) {
-    __atomic_store_n(&t.state, <running>, __ATOMIC_SEQ_CST);
-    x2c_io_fail("pthread_join", error);
-  }
-
-  __atomic_fetch_sub(&thread_live_count, 1, __ATOMIC_SEQ_CST);
-  defer _finish_join(t);
-  return _read_result(t);
-}
+Var Thread.join(Thread t) => _join(t, 0);
 
 /** Frees a `Thread` handle after its consuming join has completed.
     NULL does nothing.
@@ -529,11 +545,14 @@ void Thread.free(Thread t) {
 
 static Thread _start(
   ThreadFn function, const void *input, size_t input_size,
-  ParallelRun parallel) {
+  ParallelRun parallel, int export_result) {
+  String operation = export_result ? "Thread.start_raw_exported"
+                                   : "Thread.start_raw";
   if (!function || (input_size && !input))
-    raise %(bad-arg (operation "Thread.start_raw"));
-  Thread thread = _new_handle(function, input, input_size);
+    raise %(bad-arg (operation $operation));
+  Thread thread = _new_handle(function, input, input_size, operation);
   thread.parallel = parallel;
+  thread.export_result = export_result;
   int started = 0;
   defer if (!started) {
     Error.policy_release(thread.policy);
@@ -556,15 +575,15 @@ static Thread _start(
 /* The handle holds the copied input after its own fields, and this thread's
    `Error` policy until the worker adopts it. */
 static Thread _new_handle(
-  ThreadFn function, const void *input, size_t input_size) {
+  ThreadFn function, const void *input, size_t input_size, String operation) {
   size_t input_offset = _input_offset();
   if (input_size > SIZE_MAX - input_offset)
-    raise %(size-limit (operation "Thread.start_raw"));
+    raise %(size-limit (operation $operation));
   void *policy = Error.policy_capture();
   Thread thread = calloc(1, input_offset + input_size);
   if (!thread) {
     Error.policy_release(policy);
-    raise %(alloc-fail (operation "Thread.start_raw"));
+    raise %(alloc-fail (operation $operation));
   }
   thread.policy = policy;
   thread.function = function;
@@ -651,7 +670,7 @@ static int _work(Thread thread) {
     ErrorHandler observer = Error.push(_capture_errors, thread);
     defer Error.pop(observer);
     auto Context work = Context.open_named("Thread callback");
-    again = _call(thread);
+    again = _call(thread, work);
   }
   catch %(join-fail *): _worker_failed(thread, mark);
   catch %(alloc-fail *): _worker_failed(thread, mark);
@@ -662,11 +681,18 @@ static int _work(Thread thread) {
   return again;
 }
 
-static int _call(Thread thread) {
+static int _call(Thread thread, Context work) {
   ErrorHandler logger_handler = Error.push(Logger.error_handler, void);
   defer Error.pop(logger_handler);
   const void *input = thread.input_size ? _input(thread) : NULL;
   thread.result = thread.function(input, thread.input_size);
+  if (thread.export_result && thread.result is not void) {
+    Scope source_scope = work;
+    Pool source_pool = work;
+    thread.result = Context.export_into(
+      source_scope, source_pool, &thread.result_scope, Pool.current(),
+      thread.result);
+  }
   return thread.parallel ? _parallel_park(thread) : 0;
 }
 
@@ -707,6 +733,10 @@ static void _worker_failed(Thread thread, int mark) {
   if (thread.errors is void)
     thread.errors = Error.since_in(
       mark, &thread.error_scope, thread.error_pool);
+  if (thread.result_scope) {
+    Scope.destroy(thread.result_scope);
+    thread.result_scope = NULL;
+  }
   thread.result = void;
 }
 
@@ -736,10 +766,13 @@ static void _completion_check(int error) =>
   x2c_native_check(error, "Thread: completion synchronization failed");
 
 static Thread _start_value(
-  ThreadValueFn function, Var value, ParallelRun parallel, Pool pool) {
-  if (!function) raise %(bad-arg (operation "Thread.start"));
+  ThreadValueFn function, Var value, ParallelRun parallel, Pool pool,
+  int export_result) {
+  String operation = export_result ? "Thread.start_exported"
+                                   : "Thread.start";
+  if (!function) raise %(bad-arg (operation $operation));
   struct ThreadValueInput input = { function, value, pool };
-  return _start(_call_value, &input, sizeof(input), parallel);
+  return _start(_call_value, &input, sizeof(input), parallel, export_result);
 }
 
 static Var _call_value(const void *input, size_t size) {
@@ -762,23 +795,47 @@ static int _wait_any(Array pending) {
   return -1;
 }
 
+static Var _join(Thread t, int discard) {
+  if (!t) raise %(bad-arg (operation "Thread.join"));
+  Symbol expected = <running>;
+  if (!__atomic_compare_exchange_n(
+    &t.state, &expected, <joining>, 0,
+    __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST)) {
+    raise %(bad-state (operation "Thread.join"));
+  }
+  int error = pthread_join(t.native, NULL);
+  if (error) {
+    __atomic_store_n(&t.state, <running>, __ATOMIC_SEQ_CST);
+    x2c_io_fail("pthread_join", error);
+  }
+
+  __atomic_fetch_sub(&thread_live_count, 1, __ATOMIC_SEQ_CST);
+  defer _finish_join(t);
+  return _read_result(t, discard);
+}
+
 /* Export consumes the capture, so a later cleanup join of the same worker
    reports no second failure. */
-static Var _read_result(Thread t) {
+static Var _read_result(Thread t, int discard) {
   if (t.errors is not void) {
     Var errors = Context.export_scope(t.error_scope, t.error_pool, t.errors);
     t.errors = void;
     raise %(join-fail (errors $errors));
   }
+  if (discard) return void;
+  if (t.result_scope)
+    return Context.export_scope(t.result_scope, NULL, t.result);
   return t.result;
 }
 
-/* Join releases only the separately captured Error storage. Successful
-   result ownership remains exactly where the developer placed it. */
+/* Join releases captured Error storage and any exported result Scope.
+   Non-exported result ownership remains where the developer placed it. */
 static void _finish_join(Thread thread) {
   thread.error_pool = NULL;
   if (thread.error_scope) Scope.destroy(thread.error_scope);
   thread.error_scope = NULL;
+  if (thread.result_scope) Scope.destroy(thread.result_scope);
+  thread.result_scope = NULL;
   thread.result = void;
   thread.errors = void;
   __atomic_store_n(&thread.state, <joined>, __ATOMIC_SEQ_CST);

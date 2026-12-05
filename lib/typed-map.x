@@ -342,6 +342,7 @@ static void _bad_op(Symbol op) {
 
 static MapStringString _prepare_string_export(
   MapStringString map, Context source) {
+  if (!source.pool()) return NULL;
   /* Recanonicalization can change key hashes or collapse equal keys, so stage
      a complete destination table before export swaps the backing arrays. */
   MapStringString staged = MapStringString.new_capacity(map.capacity);
@@ -357,6 +358,7 @@ static MapStringString _prepare_string_export(
 
 static MapStringInt _prepare_string_int_export(
   MapStringInt map, Context source) {
+  if (!source.pool()) return NULL;
   MapStringInt staged = MapStringInt.new_capacity(map.capacity);
   MapStringInt result = NULL;
   defer if (result == NULL) staged.free_table();

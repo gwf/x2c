@@ -264,6 +264,7 @@ void x2c_static_commit(X2CStatic *guard);
 void x2c_static_abort(void *guard);
 
 Pool Pool.current(void);
+Pool Pool.root(void);
 void Pool.initialize(void);
 void Pool.thread_initialize(void);
 void Pool.shutdown(void);

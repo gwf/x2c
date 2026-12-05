@@ -90,15 +90,47 @@ meta native Var Context.export(Context c, Var value) {
     exporter, or a cause from nested allocation, hashing, equality, or custom
     export.
 */
-Var Context.export_scope(Scope source_scope, Pool pool, Var value) {
+Var Context.export_scope(Scope source_scope, Pool pool, Var value) =>
+  Context.export_into(source_scope, pool, Scope.top(), Pool.current(), value);
+
+/** Exports `value` from `source_scope` and optional `pool` into `dest_scope`
+    and `dest_pool`.
+    Built-in movable families preserve identity. A custom exact-descriptor
+    exporter defines its returned value, including identity. Private canonical
+    built-ins may change when `pool` is nonnull, so callers must use the
+    returned value; inherited or borrowed built-ins are unchanged. The source
+    `Scope` and `pool` remain caller-owned through the call.
+
+    Built-in `Array` and `Map` export restores the container's source ownership
+    if recursive export fails, but nested exports already completed are not
+    rolled back.
+
+    Raises: `<bad-arg>` for a null `dest_scope` or a nonnull `pool` with a
+    null `dest_pool`, `<bad-types>` for an unsupported value without a
+    registered exporter, or a cause from nested allocation, hashing, equality,
+    or custom export.
+*/
+Var Context.export_into(
+  Scope source_scope, Pool pool, Scope *dest_scope, Pool dest_pool,
+  Var value) {
+  if (!dest_scope || (pool && !dest_pool))
+    raise %(bad-arg (operation "Context.export_into"));
   struct Context source = {
     .scope = source_scope,
     .pool = pool,
-    .destination_scope = Scope.top(),
-    .destination_pool = Pool.current()
+    .destination_scope = dest_scope,
+    .destination_pool = dest_pool
   };
   return _export_root(&source, value);
 }
+
+/** Returns the borrowed storage `Scope` owned by `c`, or NULL for NULL. */
+Scope Context.scope(Context c) => c ? c.scope : NULL;
+
+/** Returns the borrowed private canonical-value pool owned by `c`, or NULL
+    when `c` is NULL or shares its parent's pool.
+*/
+Pool Context.pool(Context c) => c ? c.pool : NULL;
 
 /* custom exporters
 
