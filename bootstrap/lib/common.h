@@ -178,6 +178,8 @@ void x2c_static_abort(void * guard);
 
 Pool Pool_current(void);
 
+Pool Pool_root(void);
+
 void Pool_initialize(void);
 
 void Pool_thread_initialize(void);

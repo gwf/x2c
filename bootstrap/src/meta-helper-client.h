@@ -24,7 +24,8 @@ typedef struct MetaHelper{
   Scope scope;
   pid_t pid, owner;
   int to, from, table, reset, status;
-  Buffer input;
+  Buffer input, output, scratch;
+  size_t input_pos;
 }
 * MetaHelper;
 

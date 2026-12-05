@@ -94,6 +94,8 @@ Pool Pool_detach(void);
 
 Pool Pool_current(void);
 
+Pool Pool_root(void);
+
 void Pool_initialize(void);
 
 int Pool_is_permanent(Var value);

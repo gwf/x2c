@@ -6,7 +6,6 @@
 #define __GUARD_0x0E6DB390__
 
 #include "x2c.h"
-#include "private-keywords.h"
 #include "frontend.h"
 #include "meta-project.h"
 #include "toolchain.h"
@@ -15,8 +14,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <limits.h>
+#include <poll.h>
 #include <signal.h>
+#include <sys/wait.h>
 #include <unistd.h>
 #include "report.h"
 #include "collect/collect.h"

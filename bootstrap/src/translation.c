@@ -3,7 +3,6 @@
 #define __GUARD_0x0E6DB390__
 #include "x2c.h"
 
-#include "private-keywords.h"
 #include "frontend.h"
 #include "meta-project.h"
 #include "toolchain.h"
@@ -12,8 +11,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <limits.h>
+#include <poll.h>
 #include <signal.h>
+#include <sys/wait.h>
 #include <unistd.h>
 #include "report.h"
 #include "collect/collect.h"
@@ -50,14 +52,28 @@ static void _print_commands(Translation * t);
 
 static void _preprocessor_errors(String text);
 
+typedef struct WorkerSlot{
+  long pid;
+  int req_fd, rep_fd, unit;
+  File capture;
+  off_t stderr_pos;
+}
+WorkerSlot;
+
+typedef struct WorkerReply{
+  int unit, status;
+}
+WorkerReply;
+
 typedef struct Workers{
   Translation * t;
-  Array slices;
-  long * pids;
-  int * carried;
-  File * captures;
+  Array inputs;
+  WorkerSlot * slots;
+  struct pollfd * fds;
+  int * poll_slots;
   Block * output;
-  int live, started, shown, failed, done;
+  char * completed;
+  int capacity, live, next, shown, failed, done;
 }
 Workers;
 
@@ -71,9 +87,13 @@ static Map _package_names(Translation * t, List roots);
 
 static List _imported_packages(SourceView sources, String path);
 
-static Array _slices(List inputs, int total, int count);
+static int _run_workers(Translation * t, Array inputs);
 
-static int _run_workers(Translation * t, Array slices);
+static void _init_workers(Translation * t, Array inputs, int jobs);
+
+static void _poll_workers(Workers * w, void(* sigpipe_handler)(int));
+
+static int _free_workers(Workers * w);
 
 struct sigaction;
 
@@ -81,29 +101,51 @@ static void _forward_stop_signal(int number, struct sigaction * previous);
 
 static void _forward_stop(int number);
 
-static void _start(Workers * w);
+static int _open_cloexec_pipe(int fds[2]);
+
+static int _open_slot_io(int req[2], int rep[2], File * capture);
+
+static int _spawn_slot(Workers * w, int slot_index, void(* sigpipe_handler)(int));
+
+static void _close_other_slots(Workers * w, int count);
 
 static long _fork_worker(void);
 
-static void _work(Translation * t, List slice);
+static void _worker_loop(Translation * t, Array inputs, int req_fd, int rep_fd);
 
 _Noreturn static void _exit_worker(int status);
 
-static void _reap(Workers * w);
+static int _write_exact(int fd, const void * buf, size_t size);
+
+static int _read_exact(int fd, void * buf, size_t size);
+
+static int _build_poll_fds(Workers * w);
+
+static void _dispatch_next(Workers * w, int slot_index, void(* sigpipe_handler)(int));
+
+static void _collect_reply(Workers * w, int slot_index, void(* sigpipe_handler)(int));
+
+static void _abort_slot(Workers * w, int slot_index, void(* sigpipe_handler)(int));
+
+static void _stop_slot(Workers * w, int slot_index);
+
+static int _reap_slot(Workers * w, int slot_index);
+
+static void _close_slot_io(WorkerSlot * slot);
+
+static Block _read_capture(WorkerSlot * slot);
+
+static void _finish_unit(Workers * w, int index, int status, Block output);
 
 static sigset_t _block_stop_signals(void);
 
-static int _wait_worker(long * pids, int count, int * status);
-
 static void _show(Workers * w);
-
-static int _carries(Workers * w, int index);
 
 static void _translate_serial(Translation * t);
 
-static void _translate(Translation * t, String input);
+static int _translate(Translation * t, String input);
 
-static void _translate_unit(Frontend frontend, String filename, String output_dir);
+static int _translate_unit(Frontend frontend, String filename, String output_dir);
 
 static int _inspect_collected(ParsedUnit * unit, Symbol dump);
 
@@ -111,9 +153,7 @@ static int _inspect_parsed(ParsedUnit * unit, String filename, Symbol dump);
 
 static void _print_conformance(Compiler c, String filename, Map globals);
 
-static List _transform_ast(Compiler c, List ast);
-
-_Noreturn static void _fail(Compiler c);
+static int _fail(Compiler c);
 
 static void _report_diagnostics(Compiler c);
 
@@ -420,11 +460,44 @@ static void _preprocessor_errors(String text){
 
 static int _translate_parallel(Translation * t){
   _preload_modules(&((* t)));
-  int count = Map_truth((* t).unit_dirs) ?(* t).total :(* t).request -> jobs;
-  Array slices = _slices((* t).request -> inputs, (* t).total, count);
-  int failed = _run_workers(&((* t)), slices);
-  Array_free(slices);
-  return failed;
+  Array inputs = Array_new();
+  const Array _x2c_gensym_macro_acquired_1 = inputs;
+  {
+    _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
+      0
+    }
+    ;
+    _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_1 =(const void *) & _x2c_gensym_macro_acquired_1;
+    X2CCleanup _x2c_gensym_defer_record_1 ={
+      .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
+    }
+    ;
+    x2c_cleanup_push(& _x2c_gensym_defer_record_1);
+    {
+      {
+        String input;
+        List _x2c_gensym_macro_object_7 =(* t).request -> inputs;
+        List _x2c_gensym_macro_cursor_7 = _x2c_gensym_macro_object_7;
+        Var _x2c_gensym_macro_cursor_output_7;
+        while(List_try_next(_x2c_gensym_macro_object_7, &(_x2c_gensym_macro_cursor_7), &(_x2c_gensym_macro_cursor_output_7))){
+          input = Var_as_string(_x2c_gensym_macro_cursor_output_7);
+          Array_push(inputs, String_var(input));
+        }
+
+      }
+      {
+        int _x2c_gensym_return_value_0 = _run_workers(&((* t)), inputs);
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+          return _x2c_gensym_return_value_0;
+        }
+
+      }
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+  }
+
 }
 
 int Compiler_links_extension(String);
@@ -438,13 +511,13 @@ static void _preload_modules(Translation * t){
   if(! List_truth(roots)) return;
   {
     String name;
-    Iter _x2c_gensym_macro_iterator_7 = Map_keys(_package_names(&((* t)), roots), &(struct Iter){
+    Iter _x2c_gensym_macro_iterator_8 = Map_keys(_package_names(&((* t)), roots), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_7;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_7, &(_x2c_gensym_macro_item_7))){
-      name = Var_as_string(_x2c_gensym_macro_item_7);
+    Var _x2c_gensym_macro_item_8;
+    while(Iter_try_next(_x2c_gensym_macro_iterator_8, &(_x2c_gensym_macro_item_8))){
+      name = Var_as_string(_x2c_gensym_macro_item_8);
       {
         String root = NULL;
         if(! String_truth(SourceView_package_entry((* t).request -> sources, roots, name, &(root))) || Compiler_links_extension(name)) continue;
@@ -466,19 +539,19 @@ static Map _package_names(Translation * t, List roots){
   Map names = Map_new();
   {
     String input;
-    List _x2c_gensym_macro_object_10 =(* t).request -> inputs;
-    List _x2c_gensym_macro_cursor_10 = _x2c_gensym_macro_object_10;
-    Var _x2c_gensym_macro_cursor_output_9;
-    while(List_try_next(_x2c_gensym_macro_object_10, &(_x2c_gensym_macro_cursor_10), &(_x2c_gensym_macro_cursor_output_9))){
-      input = Var_as_string(_x2c_gensym_macro_cursor_output_9);
+    List _x2c_gensym_macro_object_11 =(* t).request -> inputs;
+    List _x2c_gensym_macro_cursor_11 = _x2c_gensym_macro_object_11;
+    Var _x2c_gensym_macro_cursor_output_10;
+    while(List_try_next(_x2c_gensym_macro_object_11, &(_x2c_gensym_macro_cursor_11), &(_x2c_gensym_macro_cursor_output_10))){
+      input = Var_as_string(_x2c_gensym_macro_cursor_output_10);
       {
         {
           String name;
-          List _x2c_gensym_macro_object_8 = _imported_packages((* t).request -> sources, input);
-          List _x2c_gensym_macro_cursor_8 = _x2c_gensym_macro_object_8;
-          Var _x2c_gensym_macro_cursor_output_7;
-          while(List_try_next(_x2c_gensym_macro_object_8, &(_x2c_gensym_macro_cursor_8), &(_x2c_gensym_macro_cursor_output_7))){
-            name = Var_as_string(_x2c_gensym_macro_cursor_output_7);
+          List _x2c_gensym_macro_object_9 = _imported_packages((* t).request -> sources, input);
+          List _x2c_gensym_macro_cursor_9 = _x2c_gensym_macro_object_9;
+          Var _x2c_gensym_macro_cursor_output_8;
+          while(List_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_9), &(_x2c_gensym_macro_cursor_output_8))){
+            name = Var_as_string(_x2c_gensym_macro_cursor_output_8);
             Map_setindex(names, String_var(name), int_var(1));
           }
 
@@ -491,11 +564,11 @@ static Map _package_names(Translation * t, List roots){
         if(! SourceView_read(NULL, depfile, &(text))) continue;
         {
           String dependency;
-          List _x2c_gensym_macro_object_9 = translation_depfile_parse(text);
-          List _x2c_gensym_macro_cursor_9 = _x2c_gensym_macro_object_9;
-          Var _x2c_gensym_macro_cursor_output_8;
-          while(List_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_9), &(_x2c_gensym_macro_cursor_output_8))){
-            dependency = Var_as_string(_x2c_gensym_macro_cursor_output_8);
+          List _x2c_gensym_macro_object_10 = translation_depfile_parse(text);
+          List _x2c_gensym_macro_cursor_10 = _x2c_gensym_macro_object_10;
+          Var _x2c_gensym_macro_cursor_output_9;
+          while(List_try_next(_x2c_gensym_macro_object_10, &(_x2c_gensym_macro_cursor_10), &(_x2c_gensym_macro_cursor_output_9))){
+            dependency = Var_as_string(_x2c_gensym_macro_cursor_output_9);
             {
               String package = Compiler_package_directory(roots, dependency);
               if(String_truth(package)) Map_setindex(names, String_var(Path_basename(package)), int_var(1));
@@ -527,43 +600,64 @@ static List _imported_packages(SourceView sources, String path){
   return Array_list_free(names);
 }
 
-static Array _slices(List inputs, int total, int count){
-  if(count > total) count = total;
-  if(count < 1) count = 1;
-  int size =(total + count - 1) / count;
-  Array slices = Array_new();
-  List at = inputs;
-  while(List_truth(at)){
-    Array slice = Array_new();
-    for(int n = 0;  n < size && List_truth(at);  n ++, at = List_cdr(at)) Array_push(slice, List_car(at));
-    Array_push(slices, List_var(Array_list_free(slice)));
-  }
-  return slices;
-}
-
-static int _run_workers(Translation * t, Array slices){
-  int jobs =(* t).request -> jobs, count = Array_len(slices);
-  if(jobs > count) jobs = count;
+static int _run_workers(Translation * t, Array inputs){
+  int jobs =(* t).request -> jobs;
+  if(jobs >(* t).total) jobs =(* t).total;
   if((* t).request -> verbose) fprintf(stderr, "x2c: translate with %d workers over %d files\n", jobs, (* t).total);
-  _workers =(Workers){
-    .t = &(* t), .slices = slices, .pids = xcalloc(jobs, sizeof(long)), .carried = xcalloc(jobs, sizeof(int)), .captures = xcalloc(jobs, sizeof(File)), .output = xcalloc(count, sizeof(Block))
-  }
-  ;
+  _init_workers(&((* t)), inputs, jobs);
+  void(* previous_sigpipe)(int) = signal(SIGPIPE, SIG_IGN);
   struct sigaction term, interrupt;
   _forward_stop_signal(SIGTERM, & term);
   _forward_stop_signal(SIGINT, & interrupt);
-  while(_workers.started < count || _workers.live){
-    if(_workers.started < count && _workers.live < jobs) _start(&(_workers));
-    else _reap(&(_workers));
-    _show(&(_workers));
-  }
+  _poll_workers(&(_workers), previous_sigpipe);
+  for(int s = 0;  s < jobs;  s ++) if(_workers.slots[s].pid > 0) _stop_slot(&(_workers), s);
+  _show(&(_workers));
   sigaction(SIGTERM, & term, NULL);
   sigaction(SIGINT, & interrupt, NULL);
-  xfree(_workers.output);
-  xfree(_workers.captures);
-  xfree(_workers.carried);
-  xfree(_workers.pids);
-  return _workers.failed;
+  signal(SIGPIPE, previous_sigpipe);
+  return _free_workers(&(_workers));
+}
+
+static void _init_workers(Translation * t, Array inputs, int jobs){
+  _workers =(Workers){
+    .t = &(* t), .inputs = inputs, .slots = xcalloc(jobs, sizeof(WorkerSlot)), .fds = xcalloc(jobs, sizeof(struct pollfd)), .poll_slots = xcalloc(jobs, sizeof(int)), .output = xcalloc((* t).total, sizeof(Block)), .completed = xcalloc((* t).total, sizeof(char)), .capacity = jobs
+  }
+  ;
+  for(int s = 0;  s < jobs;  s ++) _workers.slots[s] =(WorkerSlot){
+    .req_fd = - 1, .rep_fd = - 1, .unit = - 1
+  }
+  ;
+}
+
+static void _poll_workers(Workers * w, void(* sigpipe_handler)(int)){
+  for(int s = 0;  s <(* w).capacity;  s ++){
+    if(! _spawn_slot(&((* w)), s, sigpipe_handler)){
+      Diagnostics_driver_report("could not start a translation worker", NULL);
+      break;
+    }
+    _dispatch_next(&((* w)), s, sigpipe_handler);
+  }
+  if(!(* w).live)(* w).failed +=(* w).t -> total -(* w).done;
+  while((* w).done <(* w).t -> total &&(* w).live > 0){
+    int nfds = _build_poll_fds(&((* w)));
+    if(! nfds) break;
+    int ready = poll((* w).fds, (nfds_t) nfds, - 1);
+    if(ready < 0 && errno == EINTR) continue;
+    if(ready <= 0) break;
+    for(int i = 0;  i < nfds;  i ++) if((* w).fds[i].revents &(POLLIN | POLLHUP | POLLERR | POLLNVAL)) _collect_reply(&((* w)), (* w).poll_slots[i], sigpipe_handler);
+    _show(&((* w)));
+  }
+
+}
+
+static int _free_workers(Workers * w){
+  for(int i = 0;  i <(* w).t -> total;  i ++) if(Block_truth((* w).output[i])) Block_free((* w).output[i]);
+  xfree((* w).completed);
+  xfree((* w).output);
+  xfree((* w).poll_slots);
+  xfree((* w).fds);
+  xfree((* w).slots);
+  return(* w).failed;
 }
 
 static void _forward_stop_signal(int number, struct sigaction * previous){
@@ -576,35 +670,85 @@ static void _forward_stop_signal(int number, struct sigaction * previous){
 }
 
 static void _forward_stop(int number){
-  for(int slot = 0;  slot < _workers.live;  slot ++) kill((pid_t) _workers.pids[slot], number);
+  for(int slot = 0;  slot < _workers.capacity;  slot ++) if(_workers.slots[slot].pid > 0) kill((pid_t) _workers.slots[slot].pid, number);
   signal(number, SIG_DFL);
   kill(getpid(), number);
 }
 
-static void _start(Workers * w){
-  int index =(* w).started ++;
-  List slice = Var_list_payload(Array_getindex((* w).slices, index));
-  if((* w).t -> progress)(* w).t -> progress((* w).t -> context, Var_as_string(List_car(slice)), 0);
-  File capture = tmpfile();
+static int _open_cloexec_pipe(int fds[2]){
+  if(pipe(fds)) return 0;
+  fcntl(fds[0], F_SETFD, FD_CLOEXEC);
+  fcntl(fds[1], F_SETFD, FD_CLOEXEC);
+  return 1;
+}
+
+static int _open_slot_io(int req[2], int rep[2], File * capture){
+  if(! _open_cloexec_pipe(req)) return 0;
+  if(! _open_cloexec_pipe(rep)){
+    close(req[0]);
+    close(req[1]);
+    return 0;
+  }
+  (* capture) = tmpfile();
+  if(!(* capture)){
+    close(req[0]);
+    close(req[1]);
+    close(rep[0]);
+    close(rep[1]);
+    return 0;
+  }
+  fcntl(File_fileno((* capture)), F_SETFD, FD_CLOEXEC);
+  return 1;
+}
+
+static int _spawn_slot(Workers * w, int slot_index, void(* sigpipe_handler)(int)){
+  int req[2] ={
+    - 1, - 1
+  }
+  , rep[2] ={
+    - 1, - 1
+  }
+  ;
+  File capture = NULL;
+  if(! _open_slot_io(req, rep, &(capture))) return 0;
   sigset_t unblocked = _block_stop_signals();
-  long pid = capture ? _fork_worker() : - 1;
+  long pid = _fork_worker();
   if(! pid){
-    (* w).live = 0;
+    int count =(* w).capacity;
+    (* w).capacity = 0;
+    signal(SIGPIPE, sigpipe_handler);
     sigprocmask(SIG_SETMASK, & unblocked, NULL);
+    _close_other_slots(&((* w)), count);
+    close(req[1]);
+    close(rep[0]);
     dup2(File_fileno(capture), STDERR_FILENO);
-    _work(&((*(* w).t)), slice);
+    File_close(capture);
+    _worker_loop(&((*(* w).t)), (* w).inputs, req[0], rep[1]);
   }
   if(pid > 0){
-    (* w).carried[(* w).live] = index;
-    (* w).captures[(* w).live] = capture;
-    (* w).pids[(* w).live] = pid;
+    (* w).slots[slot_index] =(WorkerSlot){
+      .pid = pid, .req_fd = req[1], .rep_fd = rep[0], .unit = - 1, .capture = capture, .stderr_pos = 0
+    }
+    ;
     (* w).live ++;
   }
   sigprocmask(SIG_SETMASK, & unblocked, NULL);
-  if(pid > 0) return;
-  if(capture) File_close(capture);
-  Diagnostics_driver_report("could not start a translation worker", NULL);
-  (* w).failed ++;
+  close(req[0]);
+  close(rep[1]);
+  if(pid > 0) return 1;
+  close(req[1]);
+  close(rep[0]);
+  File_close(capture);
+  return 0;
+}
+
+static void _close_other_slots(Workers * w, int count){
+  for(int i = 0;  i < count;  i ++){
+    if((* w).slots[i].req_fd >= 0) close((* w).slots[i].req_fd);
+    if((* w).slots[i].rep_fd >= 0) close((* w).slots[i].rep_fd);
+    if((* w).slots[i].capture) File_close((* w).slots[i].capture);
+  }
+
 }
 
 static long _fork_worker(void){
@@ -615,19 +759,21 @@ static long _fork_worker(void){
 
 void Compiler_stop_meta_helper(void);
 
-static void _work(Translation * t, List slice){
-  {
-    String input;
-    List _x2c_gensym_macro_object_11 = slice;
-    List _x2c_gensym_macro_cursor_11 = _x2c_gensym_macro_object_11;
-    Var _x2c_gensym_macro_cursor_output_10;
-    while(List_try_next(_x2c_gensym_macro_object_11, &(_x2c_gensym_macro_cursor_11), &(_x2c_gensym_macro_cursor_output_10))){
-      input = Var_as_string(_x2c_gensym_macro_cursor_output_10);
-      _translate(&((* t)), input);
+static void _worker_loop(Translation * t, Array inputs, int req_fd, int rep_fd){
+  int index = - 1;
+  while(_read_exact(req_fd, & index, sizeof index) && index >= 0){
+    int status = _translate(&((* t)), Var_as_string(Array_getindex(inputs, index)));
+    fflush(stdout);
+    fflush(stderr);
+    WorkerReply reply ={
+      .unit = index, .status = status
     }
-
+    ;
+    if(! _write_exact(rep_fd, & reply, sizeof reply)) break;
   }
   Compiler_stop_meta_helper();
+  close(req_fd);
+  close(rep_fd);
   _exit_worker(0);
 }
 
@@ -636,41 +782,138 @@ _Noreturn static void _exit_worker(int status){
   _exit(status);
 }
 
-static void _reap(Workers * w){
-  int status, slot = _wait_worker((* w).pids, (* w).live, &(status));
-  if(status)(* w).failed ++;
-  int index =(* w).carried[slot];
-  List slice = Var_list_payload(Array_getindex((* w).slices, index));
-  File capture =(* w).captures[slot];
-  {
-    _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
-      0
+static int _write_exact(int fd, const void * buf, size_t size){
+  const char * p = buf;
+  while(size){
+    ssize_t n = write(fd, p, size);
+    if(n < 0 && errno == EINTR) continue;
+    if(n <= 0) return 0;
+    p += n;
+    size -=(size_t) n;
+  }
+  return 1;
+}
+
+static int _read_exact(int fd, void * buf, size_t size){
+  char * p = buf;
+  while(size){
+    ssize_t n = read(fd, p, size);
+    if(n < 0 && errno == EINTR) continue;
+    if(n <= 0) return 0;
+    p += n;
+    size -=(size_t) n;
+  }
+  return 1;
+}
+
+static int _build_poll_fds(Workers * w){
+  int nfds = 0;
+  for(int s = 0;  s <(* w).capacity;  s ++) if((* w).slots[s].unit >= 0 &&(* w).slots[s].rep_fd >= 0){
+    (* w).fds[nfds] =(struct pollfd){
+      .fd =(* w).slots[s].rep_fd, .events = POLLIN
     }
     ;
-    _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_1 =(const void *) & capture;
-    X2CCleanup _x2c_gensym_defer_record_1 ={
-      .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
+    (* w).poll_slots[nfds] = s;
+    nfds ++;
+  }
+  return nfds;
+}
+
+static void _dispatch_next(Workers * w, int slot_index, void(* sigpipe_handler)(int)){
+  int index =(* w).next ++;
+  if((* w).t -> progress)(* w).t -> progress((* w).t -> context, Var_as_string(Array_getindex((* w).inputs, index)), 0);
+  (* w).slots[slot_index].unit = index;
+  if(! _write_exact((* w).slots[slot_index].req_fd, & index, sizeof index)) _abort_slot(&((* w)), slot_index, sigpipe_handler);
+}
+
+static void _collect_reply(Workers * w, int slot_index, void(* sigpipe_handler)(int)){
+  WorkerSlot * slot = &(* w).slots[slot_index];
+  WorkerReply reply;
+  if(! _read_exact(slot -> rep_fd, & reply, sizeof reply)){
+    _abort_slot(&((* w)), slot_index, sigpipe_handler);
+    return;
+  }
+  Block output = _read_capture(&(* slot));
+  slot -> unit = - 1;
+  _finish_unit(&((* w)), reply.unit, reply.status, output);
+  if((* w).next <(* w).t -> total) _dispatch_next(&((* w)), slot_index, sigpipe_handler);
+  else _stop_slot(&((* w)), slot_index);
+}
+
+static void _abort_slot(Workers * w, int slot_index, void(* sigpipe_handler)(int)){
+  WorkerSlot * slot = &(* w).slots[slot_index];
+  int index = slot -> unit, status = _reap_slot(&((* w)), slot_index);
+  Block output = _read_capture(&(* slot));
+  _close_slot_io(&(* slot));
+  _finish_unit(&((* w)), index, status ? status : 1, output);
+  if((* w).next <(* w).t -> total){
+    if(_spawn_slot(&((* w)), slot_index, sigpipe_handler)) _dispatch_next(&((* w)), slot_index, sigpipe_handler);
+    else if(!(* w).live){
+      Diagnostics_driver_report("could not start a translation worker", NULL);
+      (* w).failed +=(* w).t -> total -(* w).done;
     }
-    ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_1);
-    {
-      File_rewind(capture);
-      Block output = Block_new(sizeof(char));
-      File_read_into(capture, output);
-      (* w).output[index] = output;
-      if((* w).t -> progress && ! status)(* w).t -> progress((* w).t -> context, Var_as_string(List_car(slice)), 1);
-      (* w).done += List_len(slice);
-      sigset_t unblocked = _block_stop_signals();
-      (* w).live --;
-      (* w).pids[slot] =(* w).pids[(* w).live];
-      (* w).carried[slot] =(* w).carried[(* w).live];
-      (* w).captures[slot] =(* w).captures[(* w).live];
-      sigprocmask(SIG_SETMASK, & unblocked, NULL);
-      if(!(* w).t -> progress) report_progress(45220543335690, (* w).done, (* w).t -> total, NULL);
-    }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+
   }
 
+}
+
+static void _stop_slot(Workers * w, int slot_index){
+  WorkerSlot * slot = &(* w).slots[slot_index];
+  int stop = - 1;
+  if(slot -> req_fd >= 0)(void) _write_exact(slot -> req_fd, & stop, sizeof stop);
+  _close_slot_io(&(* slot));
+  (void) _reap_slot(&((* w)), slot_index);
+}
+
+int Job_decode_wait_status(int, int *);
+
+static int _reap_slot(Workers * w, int slot_index){
+  WorkerSlot * slot = &(* w).slots[slot_index];
+  long pid = slot -> pid;
+  if(pid <= 0) return 0;
+  int raw = 0, sig = 0;
+  pid_t waited;
+  do waited = waitpid((pid_t) pid, & raw, 0);
+  while(waited < 0 && errno == EINTR);
+  ;
+  sigset_t unblocked = _block_stop_signals();
+  slot -> pid = 0;
+  (* w).live --;
+  sigprocmask(SIG_SETMASK, & unblocked, NULL);
+  return waited < 0 ? 1 : Job_decode_wait_status(raw, &(sig));
+}
+
+static void _close_slot_io(WorkerSlot * slot){
+  if((* slot).req_fd >= 0) close((* slot).req_fd);
+  if((* slot).rep_fd >= 0) close((* slot).rep_fd);
+  if((* slot).capture) File_close((* slot).capture);
+  (* slot).req_fd =(* slot).rep_fd =(* slot).unit = - 1;
+  (* slot).capture = NULL;
+  (* slot).stderr_pos = 0;
+}
+
+static Block _read_capture(WorkerSlot * slot){
+  Block output = Block_new(sizeof(char));
+  if(!(* slot).capture) return output;
+  int fd = File_fileno((* slot).capture);
+  char chunk[8192];
+  for(; ; ){
+    ssize_t n = pread(fd, chunk, sizeof chunk, (* slot).stderr_pos);
+    if(n < 0 && errno == EINTR) continue;
+    if(n <= 0) break;
+    Block_append(output, chunk, (size_t) n);
+    (* slot).stderr_pos += n;
+  }
+  return output;
+}
+
+static void _finish_unit(Workers * w, int index, int status, Block output){
+  if(status)(* w).failed ++;
+  (* w).output[index] = output;
+  (* w).completed[index] = 1;
+  (* w).done ++;
+  if((* w).t -> progress && ! status)(* w).t -> progress((* w).t -> context, Var_as_string(Array_getindex((* w).inputs, index)), 1);
+  if(!(* w).t -> progress) report_progress(45220543335690, (* w).done, (* w).t -> total, NULL);
 }
 
 static sigset_t _block_stop_signals(void){
@@ -682,25 +925,9 @@ static sigset_t _block_stop_signals(void){
   return previous;
 }
 
-int Job_decode_wait_status(int, int *);
-
-static int _wait_worker(long * pids, int count, int * status){
-  while(1){
-    for(int i = 0;  i < count;  i ++){
-      int raw, signal;
-      pid_t done = waitpid((pid_t) pids[i], & raw, WNOHANG);
-      if(! done ||(done < 0 && errno == EINTR)) continue;
-      (* status) = done < 0 ? - 1 : Job_decode_wait_status(raw, &(signal));
-      return i;
-    }
-    usleep(1000);
-  }
-
-}
-
 static void _show(Workers * w){
-  while((* w).shown <(* w).started && ! _carries(&((* w)), (* w).shown)){
-    Block output =(* w).output[(* w).shown ++];
+  while((* w).shown <(* w).t -> total &&(* w).completed[(* w).shown]){
+    Block output =(* w).output[(* w).shown];
     {
       _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_2 ={
         0
@@ -713,11 +940,9 @@ static void _show(Workers * w){
       ;
       x2c_cleanup_push(& _x2c_gensym_defer_record_2);
       {
-        if(output == NULL){
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
-          continue;
-        }
-        if(! output -> length){
+        (* w).output[(* w).shown] = NULL;
+        (* w).shown ++;
+        if(output == NULL || ! output -> length){
           x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
           continue;
         }
@@ -729,11 +954,6 @@ static void _show(Workers * w){
 
   }
 
-}
-
-static int _carries(Workers * w, int index){
-  for(int slot = 0;  slot <(* w).live;  slot ++) if((* w).carried[slot] == index) return 1;
-  return 0;
 }
 
 static void _translate_serial(Translation * t){
@@ -748,7 +968,7 @@ static void _translate_serial(Translation * t){
       {
         if((* t).progress)(* t).progress((* t).context, input, 0);
         else report_progress(45220543335690, done, (* t).total, input);
-        _translate(&((* t)), input);
+        if(_translate(&((* t)), input)) exit(1);
         done ++;
         if((* t).progress)(* t).progress((* t).context, input, 1);
         else report_progress(45220543335690, done, (* t).total, input);
@@ -760,15 +980,19 @@ static void _translate_serial(Translation * t){
 
 }
 
-static void _translate(Translation * t, String input){
-  _translate_unit((* t).frontend, input, _output_dir(&((* t)), input));
+static int _translate(Translation * t, String input){
+  return _translate_unit((* t).frontend, input, _output_dir(&((* t)), input));
 }
 
 void Compiler_dump_tokens(Compiler);
 
+List Compiler_transform(Compiler, List);
+
+int Compiler_error_count(Compiler);
+
 List Compiler_diagnostics(Compiler);
 
-static void _translate_unit(Frontend frontend, String filename, String output_dir){
+static int _translate_unit(Frontend frontend, String filename, String output_dir){
   CliRequest request = frontend -> request;
   Symbol dump = request -> dump;
   ParsedUnit unit;
@@ -786,38 +1010,162 @@ static void _translate_unit(Frontend frontend, String filename, String output_di
     x2c_cleanup_push(& _x2c_gensym_defer_record_3);
     {
       Compiler c = unit.compiler;
-      if(! started) _fail(c);
+      if(! started){
+        int _x2c_gensym_return_value_1 = _fail(c);
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+          return _x2c_gensym_return_value_1;
+        }
+
+      }
       Compiler_own_diagnostics(c);
       c -> dump_expansions = dump == 405722918124454;
       int collected = ParsedUnit_collect(&(unit), frontend);
       _report_diagnostics(c);
-      if(! collected) exit(1);
+      if(! collected){
+        int _x2c_gensym_return_value_2 = 1;
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+          return _x2c_gensym_return_value_2;
+        }
+
+      }
       if(dump == 1374366630){
         Compiler_dump_tokens(c);
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-          return;
+          int _x2c_gensym_return_value_3 = 0;
+          {
+            x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+            return _x2c_gensym_return_value_3;
+          }
+
         }
 
       }
       if(_inspect_collected(&(unit), dump)){
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-        return;
+        int _x2c_gensym_return_value_4 = 0;
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+          return _x2c_gensym_return_value_4;
+        }
+
       }
-      if(! ParsedUnit_parse(&(unit))) _fail(c);
+      if(! ParsedUnit_parse(&(unit))){
+        int _x2c_gensym_return_value_5 = _fail(c);
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+          return _x2c_gensym_return_value_5;
+        }
+
+      }
       c -> recovery_depth = 0;
       if(_inspect_parsed(&(unit), filename, dump)){
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-        return;
+        int _x2c_gensym_return_value_6 = 0;
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+          return _x2c_gensym_return_value_6;
+        }
+
       }
-      List ast = _transform_ast(c, Compiler_generate_protocol_adapters(c, unit.ast));
-      if(_inspect_transformed(c, ast, dump)){
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-        return;
+      List volatile ast = NULL;
+      {
+        ExceptionFrame _x2c_gensym_exception_frame_1;
+        static MatchCaptureSite _x2c_gensym_macro_arms_1[1];
+        Var _x2c_gensym_macro_patterns_1[1];
+        static ErrorCatchSite _x2c_gensym_macro_site_1 ={
+          _x2c_gensym_macro_arms_1, -1, 1, ERROR_CATCH_PENDING, - 1
+        }
+        ;
+        if(x2c_error_catch_site_pending(& _x2c_gensym_macro_site_1)){
+          _x2c_gensym_macro_patterns_1[0] = List_var(cons(Symbol_var(28682226919752), cons(Symbol_var(54), NULL)));
+        }
+        volatile ErrorHandler _x2c_gensym_error_handler_1 = x2c_error_catch_site_push(& _x2c_gensym_exception_frame_1, & _x2c_gensym_macro_site_1, _x2c_gensym_macro_patterns_1);
+        x2c_exception_push(& _x2c_gensym_exception_frame_1);
+        if(! sigsetjmp(_x2c_gensym_exception_frame_1.env, 0)){
+          ast = Compiler_transform(c, Compiler_generate_protocol_adapters(c, unit.ast));
+          if(Compiler_error_count(c)){
+            int _x2c_gensym_return_value_7 = _fail(c);
+            {
+              x2c_error_catch_close(_x2c_gensym_error_handler_1);
+              _x2c_gensym_error_handler_1 = NULL;
+              x2c_exception_leave(& _x2c_gensym_exception_frame_1);
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+              return _x2c_gensym_return_value_7;
+            }
+
+          }
+          if(_inspect_transformed(c, ast, dump)){
+            int _x2c_gensym_return_value_8 = 0;
+            {
+              x2c_error_catch_close(_x2c_gensym_error_handler_1);
+              _x2c_gensym_error_handler_1 = NULL;
+              x2c_exception_leave(& _x2c_gensym_exception_frame_1);
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+              return _x2c_gensym_return_value_8;
+            }
+
+          }
+          Compiler_generate_code(c, ast, output_dir);
+        }
+        else{
+          x2c_exception_landed(& _x2c_gensym_exception_frame_1);
+          if(x2c_exception_is_error_target(& _x2c_gensym_exception_frame_1)){
+            int _x2c_gensym_macro_selected_1 = x2c_error_catch_selected(_x2c_gensym_error_handler_1);
+            x2c_error_catch_detach(_x2c_gensym_error_handler_1);
+            x2c_exception_mark_handled(& _x2c_gensym_exception_frame_1);
+            if(_x2c_gensym_macro_selected_1 == 0){
+              {
+                int _x2c_gensym_return_value_9 = _fail(c);
+                {
+                  x2c_error_catch_close(_x2c_gensym_error_handler_1);
+                  _x2c_gensym_error_handler_1 = NULL;
+                  x2c_exception_leave(& _x2c_gensym_exception_frame_1);
+                  x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+                  return _x2c_gensym_return_value_9;
+                }
+
+              }
+
+            }
+            __builtin_unreachable();
+          }
+          else{
+            x2c_error_catch_close(_x2c_gensym_error_handler_1);
+            _x2c_gensym_error_handler_1 = NULL;
+            x2c_exception_leave(& _x2c_gensym_exception_frame_1);
+            __builtin_unreachable();
+          }
+
+        }
+        x2c_error_catch_close(_x2c_gensym_error_handler_1);
+        _x2c_gensym_error_handler_1 = NULL;
+        x2c_exception_leave(& _x2c_gensym_exception_frame_1);
       }
-      Compiler_generate_code(c, ast, output_dir);
-      if(! Compiler_write_depfile(c, request, filename, output_dir)) exit(1);
-      if(request -> fatal_warnings && List_truth(Compiler_diagnostics(c))) exit(1);
+      if(Compiler_error_count(c)){
+        int _x2c_gensym_return_value_10 = _fail(c);
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+          return _x2c_gensym_return_value_10;
+        }
+
+      }
+      if(! Compiler_write_depfile(c, request, filename, output_dir)){
+        int _x2c_gensym_return_value_11 = 1;
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+          return _x2c_gensym_return_value_11;
+        }
+
+      }
+      {
+        int _x2c_gensym_return_value_12 = request -> fatal_warnings && List_truth(Compiler_diagnostics(c)) ? 1 : 0;
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+          return _x2c_gensym_return_value_12;
+        }
+
+      }
+
     }
     x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
   }
@@ -869,19 +1217,9 @@ static void _print_conformance(Compiler c, String filename, Map globals){
   Compiler_dump_conformance(c, globals);
 }
 
-List Compiler_transform(Compiler, List);
-
-int Compiler_error_count(Compiler);
-
-static List _transform_ast(Compiler c, List ast){
-  ast = Compiler_transform(c, ast);
-  if(Compiler_error_count(c)) _fail(c);
-  return ast;
-}
-
-_Noreturn static void _fail(Compiler c){
+static int _fail(Compiler c){
   _report_diagnostics(c);
-  exit(1);
+  return 1;
 }
 
 void Compiler_print_diagnostic(Compiler, List);
@@ -956,7 +1294,7 @@ static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0){
 
 static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1){
   _x2c_gensym_defer_env_1 * _x2c_gensym_defer_data_1 =(_x2c_gensym_defer_env_1 *) _x2c_gensym_defer_opaque_1;
-  File_cleanup((*(File *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1));
+  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1));
 }
 
 static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2){

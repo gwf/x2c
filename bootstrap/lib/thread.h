@@ -56,7 +56,11 @@ void x2c_task_channel_notify(X2CChannelMonitor * monitor);
 
 Thread Thread_start_raw(ThreadFn function, const void * input, size_t input_size);
 
+Thread Thread_start_raw_exported(ThreadFn function, const void * input, size_t input_size);
+
 Thread Thread_start(ThreadValueFn function, Var value);
+
+Thread Thread_start_exported(ThreadValueFn function, Var value);
 
 void Thread_run(Array jobs, Func completed);
 

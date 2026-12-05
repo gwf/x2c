@@ -163,10 +163,28 @@ Buffer Buffer_write_len(Buffer buf, const char * text, size_t length){
   return buf;
 }
 
+int Buffer_truth(Buffer b);
+
+Buffer Buffer_write_buffer(Buffer buf, Buffer src){
+  if(buf == NULL){
+    static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/buffer.x",.function = "Buffer_write_buffer",.line = 112,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_8, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_buffer")), NULL))));
+    __builtin_unreachable();
+  }
+  if(! Buffer_truth(src)) return buf;
+  const char * text = src -> content -> bytes;
+  size_t length = src -> content -> length;
+  _LineState next = _state_after(buf, text, length);
+  Block_append(buf -> content, text, length);
+  buf -> pos = next.pos;
+  buf -> _indent = next.indent;
+  return buf;
+}
+
 Buffer Buffer_unwrite(Buffer buf, size_t count){
   if(buf == NULL){
-    static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/buffer.x",.function = "Buffer_unwrite",.line = 107,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_8, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.unwrite")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/buffer.x",.function = "Buffer_unwrite",.line = 127,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_9, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.unwrite")), NULL))));
     __builtin_unreachable();
   }
   if(count > buf -> content -> length) count = buf -> content -> length;
@@ -179,8 +197,8 @@ Buffer Buffer_write_repeat(Buffer buf, char value, size_t count);
 
 Buffer Buffer_pad(Buffer buf){
   if(buf == NULL){
-    static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/buffer.x",.function = "Buffer_pad",.line = 118,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_9, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.pad")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/buffer.x",.function = "Buffer_pad",.line = 138,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_10, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.pad")), NULL))));
     __builtin_unreachable();
   }
   return Buffer_write_repeat(buf, ' ', buf -> padding);
@@ -212,14 +230,14 @@ Buffer Buffer_indent(Buffer buf){
 
 Buffer Buffer_write_repeat(Buffer buf, char value, size_t count){
   if(buf == NULL){
-    static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/buffer.x",.function = "Buffer_write_repeat",.line = 146,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_10, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_repeat")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/buffer.x",.function = "Buffer_write_repeat",.line = 166,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_11, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_repeat")), NULL))));
     __builtin_unreachable();
   }
   if(! count) return buf;
   if(! value){
-    static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/buffer.x",.function = "Buffer_write_repeat",.line = 148,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_11, 4372499598, 2, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_repeat")), NULL))), Symbol_var(46228810), int_var(0));
+    static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/buffer.x",.function = "Buffer_write_repeat",.line = 168,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_12, 4372499598, 2, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_repeat")), NULL))), Symbol_var(46228810), int_var(0));
     __builtin_unreachable();
   }
   Block_append_fill(buf -> content, & value, count);
@@ -229,8 +247,8 @@ Buffer Buffer_write_repeat(Buffer buf, char value, size_t count){
 
 Buffer Buffer_push(Buffer buf){
   if(buf == NULL){
-    static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/buffer.x",.function = "Buffer_push",.line = 159,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_12, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.push")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/buffer.x",.function = "Buffer_push",.line = 179,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_13, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.push")), NULL))));
     __builtin_unreachable();
   }
   Block_append(buf -> indents, & buf -> pos, 1);
@@ -239,8 +257,8 @@ Buffer Buffer_push(Buffer buf){
 
 Buffer Buffer_pop(Buffer buf){
   if(buf == NULL){
-    static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/buffer.x",.function = "Buffer_pop",.line = 166,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_13, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.pop")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../lib/buffer.x",.function = "Buffer_pop",.line = 186,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_14, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.pop")), NULL))));
     __builtin_unreachable();
   }
   Block_try_pop(buf -> indents, NULL);
@@ -249,8 +267,8 @@ Buffer Buffer_pop(Buffer buf){
 
 size_t Buffer_tabstop(Buffer buf){
   if(buf == NULL){
-    static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../lib/buffer.x",.function = "Buffer_tabstop",.line = 173,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_14, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.tabstop")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/buffer.x",.function = "Buffer_tabstop",.line = 193,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_15, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.tabstop")), NULL))));
     __builtin_unreachable();
   }
   if(! Block_truth(buf -> indents)) return 0;
@@ -271,8 +289,6 @@ char Buffer_get(Buffer buf, ptrdiff_t index){
   return Buffer_try_get(buf, index, &(out)) ? out : '\0';
 }
 
-int Buffer_truth(Buffer b);
-
 int Buffer_try_get(Buffer buf, ptrdiff_t index, char * out){
   if(! Buffer_truth(buf)) return 0;
   if(! out) return 0;
@@ -291,6 +307,13 @@ size_t Buffer_len(Buffer buf){
   return Buffer_truth(buf) ? buf -> content -> length : 0;
 }
 
+int Buffer_startswith(Buffer buf, const char * prefix){
+  if(! prefix || ! * prefix) return 1;
+  size_t count = strlen(prefix);
+  if(! Buffer_truth(buf) || buf -> content -> length < count) return 0;
+  return memcmp(buf -> content -> bytes, prefix, count) == 0;
+}
+
 String Buffer_str(Buffer buf){
   if(! Buffer_truth(buf)) return NULL;
   if(buf -> content -> length > INT_MAX - 1){
@@ -300,8 +323,8 @@ String Buffer_str(Buffer buf){
       Var _x2c_gensym_literal_part_0 = String_var(String_join(NULL, cons(String_var(String_new("Buffer.str")), NULL)));
       Var _x2c_gensym_literal_part_1 = Var_box_ulong(length);
       {
-        static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/buffer.x",.function = "Buffer_str",.line = 224,.runtime = 1};
-        x2c_error_raise_n(& _x2c_gensym_error_site_15, 1358596898646632, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_0, Symbol_var(1265290), _x2c_gensym_literal_part_1, Symbol_var(25782888), int_var(limit));
+        static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/buffer.x",.function = "Buffer_str",.line = 254,.runtime = 1};
+        x2c_error_raise_n(& _x2c_gensym_error_site_16, 1358596898646632, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_0, Symbol_var(1265290), _x2c_gensym_literal_part_1, Symbol_var(25782888), int_var(limit));
         __builtin_unreachable();
       }
 
@@ -360,8 +383,8 @@ Buffer Buffer_new(List padding){
     Var _x2c_gensym_literal_part_2 = String_var(String_join(NULL, cons(String_var(String_new("Buffer.new")), NULL)));
     Var _x2c_gensym_literal_part_3 = int_var(List_len(padding));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/buffer.x",.function = "Buffer_new",.line = 261,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_16, 4477439593778, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_2, Symbol_var(28035345754), int_var(1), Symbol_var(74754136), _x2c_gensym_literal_part_3);
+      static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/buffer.x",.function = "Buffer_new",.line = 291,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_17, 4477439593778, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_2, Symbol_var(28035345754), int_var(1), Symbol_var(74754136), _x2c_gensym_literal_part_3);
       __builtin_unreachable();
     }
 
@@ -377,8 +400,8 @@ Buffer Buffer_new(List padding){
 
 Buffer Buffer_reserve(Buffer buf, size_t minimum){
   if(buf == NULL){
-    static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/buffer.x",.function = "Buffer_reserve",.line = 281,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_17, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.reserve")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/buffer.x",.function = "Buffer_reserve",.line = 311,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_18, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.reserve")), NULL))));
     __builtin_unreachable();
   }
   Block_reserve(buf -> content, minimum);
@@ -387,8 +410,8 @@ Buffer Buffer_reserve(Buffer buf, size_t minimum){
 
 Buffer Buffer_clear(Buffer buf){
   if(buf == NULL){
-    static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/buffer.x",.function = "Buffer_clear",.line = 288,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_18, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.clear")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../lib/buffer.x",.function = "Buffer_clear",.line = 318,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_19, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.clear")), NULL))));
     __builtin_unreachable();
   }
   Block_clear(buf -> content);
@@ -413,13 +436,13 @@ void Buffer_free(Buffer buf){
 
 static Buffer _write_char(Buffer buf, char value){
   if(buf == NULL){
-    static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../lib/buffer.x",.function = "_write_char",.line = 320,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_19, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_char")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/buffer.x",.function = "_write_char",.line = 350,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_20, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_char")), NULL))));
     __builtin_unreachable();
   }
   if(! value){
-    static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/buffer.x",.function = "_write_char",.line = 322,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_20, 4372499598, 2, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_char")), NULL))), Symbol_var(46228810), int_var(0));
+    static const X2CErrorSite _x2c_gensym_error_site_21 = {.file = "../../lib/buffer.x",.function = "_write_char",.line = 352,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_21, 4372499598, 2, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_char")), NULL))), Symbol_var(46228810), int_var(0));
     __builtin_unreachable();
   }
   Block_append(buf -> content, & value, 1);

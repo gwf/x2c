@@ -109,9 +109,15 @@ static Var _box_key(Substr word);
 
 static Var _box_value(int count);
 
+static Substr Var_substr(Var value);
+
 static MapSubInt _prepare_export(MapSubInt map, Context source);
 
 static inline Iter _x2c_gensym_proto_mapsubint_iter_0(Var a0, Iter a1);
+
+static inline int _x2c_gensym_proto_mapsubint_contains_0(Var a0, Var a1);
+
+static inline Var _x2c_gensym_proto_mapsubint_getindex_0(Var a0, Var a1);
 
 static inline Var _x2c_gensym_proto_mapsubint_export_context_0(Var a0, Context a1);
 
@@ -174,7 +180,7 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   if(_init_guard_) return;
   _init_guard_ = 1;
   _x2c_gensym_protocol_methods_0 =(VarMethods){
-    .iter = _x2c_gensym_proto_mapsubint_iter_0, .export_context = _x2c_gensym_proto_mapsubint_export_context_0
+    .iter = _x2c_gensym_proto_mapsubint_iter_0, .contains = _x2c_gensym_proto_mapsubint_contains_0, .getindex = _x2c_gensym_proto_mapsubint_getindex_0, .export_context = _x2c_gensym_proto_mapsubint_export_context_0
   }
   ;
   x2c_register_tagged_descriptor(28691700796328, String_new("MapSubInt"), _x2c_gensym_protocol_methods_0);
@@ -836,6 +842,42 @@ void MapSubInt_increment(MapSubInt map, Substr word){
   if(! inserted) ++ * count;
 }
 
+unsigned MapSubInt_len(MapSubInt map){
+  return map ? map -> used : 0;
+}
+
+int MapSubInt_get(MapSubInt map, Substr key);
+
+int MapSubInt_getindex(MapSubInt map, Substr key){
+  return MapSubInt_get(map, key);
+}
+
+int MapSubInt_try_get(MapSubInt map, Substr key, int * out);
+
+int MapSubInt_get(MapSubInt map, Substr key){
+  int out;
+  if(MapSubInt_try_get(map, key, &(out))) return out;
+  {
+    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/substring-map.x",.function = "MapSubInt_get",.line = 83,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_5, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("MapSubInt")), NULL))));
+    __builtin_unreachable();
+  }
+
+}
+
+int MapSubInt_getdefault(MapSubInt map, Substr key, int defval){
+  int out;
+  return MapSubInt_try_get(map, key, &(out)) ? out : defval;
+}
+
+int MapSubInt_try_get(MapSubInt map, Substr key, int * out){
+  return MapSubInt_try_get_entry(map, & key, out);
+}
+
+int MapSubInt_contains(MapSubInt map, Substr key){
+  return map && MapSubInt_find_index(map, & key) >= 0;
+}
+
 Map MapSubInt_strings(MapSubInt map){
   Map result = Map_new();
   unsigned cursor = 0;
@@ -874,6 +916,18 @@ static Var _box_value(int count){
   return int_var(count);
 }
 
+String Var_string(Var);
+
+int String_len(String);
+
+static Substr Var_substr(Var value){
+  String text = Var_string(value);
+  return(Substr){
+    text, 0, String_len(text)
+  }
+  ;
+}
+
 int String_equal(String, String);
 
 String Var_as_string(Var);
@@ -896,6 +950,14 @@ static MapSubInt _prepare_export(MapSubInt map, Context source){
 
 static inline Iter _x2c_gensym_proto_mapsubint_iter_0(Var a0, Iter a1){
   return MapSubInt_iter(Var_mapsubint(a0), a1);
+}
+
+static inline int _x2c_gensym_proto_mapsubint_contains_0(Var a0, Var a1){
+  return MapSubInt_contains(Var_mapsubint(a0), Var_substr(a1));
+}
+
+static inline Var _x2c_gensym_proto_mapsubint_getindex_0(Var a0, Var a1){
+  return int_var(MapSubInt_getindex(Var_mapsubint(a0), Var_substr(a1)));
 }
 
 static inline Var _x2c_gensym_proto_mapsubint_export_context_0(Var a0, Context a1){

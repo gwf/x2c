@@ -106,7 +106,7 @@ static inline char ArrayChar_updateindex(ArrayChar _x2c_gensym_macro_array_42, i
       Var _x2c_gensym_literal_part_5 = Symbol_var(_x2c_gensym_macro_op_14);
       Var _x2c_gensym_literal_part_6 = Var_box_long_long(_x2c_gensym_macro_count_0);
       {
-        static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 107,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 108,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_0, 4477476686248, 3, Symbol_var(992), _x2c_gensym_literal_part_5, Symbol_var(7318440), _x2c_gensym_literal_part_6, Symbol_var(48833808), int_var(_x2c_gensym_macro_bits_0));
         __builtin_unreachable();
       }
@@ -132,7 +132,7 @@ static inline char ArrayChar_updateindex(ArrayChar _x2c_gensym_macro_array_42, i
     case 189 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_42 ^ _x2c_gensym_macro_b_42;
     break;
     case 95 : case 75 : if(! _x2c_gensym_macro_b_42){
-      static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 107,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 108,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_1, 295748381854, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_15));
       __builtin_unreachable();
     }
@@ -151,7 +151,7 @@ static inline char ArrayChar_updateindex(ArrayChar _x2c_gensym_macro_array_42, i
     if(! _x2c_gensym_macro_unsigned_value_0 && _x2c_gensym_macro_b_42 &&(_x2c_gensym_macro_a_42 &(1ull <<(_x2c_gensym_macro_bits_1 - 1)))) _x2c_gensym_macro_raw_0 |= _x2c_gensym_macro_mask_1 <<(_x2c_gensym_macro_bits_1 - _x2c_gensym_macro_b_42);
     break;
     default:{
-      static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 107,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 108,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_2, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_15));
       __builtin_unreachable();
     }
@@ -172,7 +172,7 @@ static inline char ArrayChar_postfixindex(ArrayChar _x2c_gensym_macro_array_43, 
   }
   );
   else{
-    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_postfixindex",.line = 107,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_postfixindex",.line = 108,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_3, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_1));
     __builtin_unreachable();
   }
@@ -280,7 +280,7 @@ static inline short ArrayShort_updateindex(ArrayShort _x2c_gensym_macro_array_91
       Var _x2c_gensym_literal_part_7 = Symbol_var(_x2c_gensym_macro_op_16);
       Var _x2c_gensym_literal_part_8 = Var_box_long_long(_x2c_gensym_macro_count_1);
       {
-        static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 116,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 117,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_4, 4477476686248, 3, Symbol_var(992), _x2c_gensym_literal_part_7, Symbol_var(7318440), _x2c_gensym_literal_part_8, Symbol_var(48833808), int_var(_x2c_gensym_macro_bits_2));
         __builtin_unreachable();
       }
@@ -306,7 +306,7 @@ static inline short ArrayShort_updateindex(ArrayShort _x2c_gensym_macro_array_91
     case 189 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_43 ^ _x2c_gensym_macro_b_43;
     break;
     case 95 : case 75 : if(! _x2c_gensym_macro_b_43){
-      static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 116,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 117,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_5, 295748381854, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_17));
       __builtin_unreachable();
     }
@@ -325,7 +325,7 @@ static inline short ArrayShort_updateindex(ArrayShort _x2c_gensym_macro_array_91
     if(! _x2c_gensym_macro_unsigned_value_1 && _x2c_gensym_macro_b_43 &&(_x2c_gensym_macro_a_43 &(1ull <<(_x2c_gensym_macro_bits_3 - 1)))) _x2c_gensym_macro_raw_1 |= _x2c_gensym_macro_mask_3 <<(_x2c_gensym_macro_bits_3 - _x2c_gensym_macro_b_43);
     break;
     default:{
-      static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 116,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 117,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_6, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_17));
       __builtin_unreachable();
     }
@@ -346,7 +346,7 @@ static inline short ArrayShort_postfixindex(ArrayShort _x2c_gensym_macro_array_9
   }
   );
   else{
-    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_postfixindex",.line = 116,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_postfixindex",.line = 117,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_7, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_3));
     __builtin_unreachable();
   }
@@ -450,7 +450,7 @@ static inline int ArrayInt_updateindex(ArrayInt _x2c_gensym_macro_array_140, int
       Var _x2c_gensym_literal_part_9 = Symbol_var(_x2c_gensym_macro_op_18);
       Var _x2c_gensym_literal_part_10 = Var_box_long_long(_x2c_gensym_macro_count_2);
       {
-        static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 125,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 126,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_8, 4477476686248, 3, Symbol_var(992), _x2c_gensym_literal_part_9, Symbol_var(7318440), _x2c_gensym_literal_part_10, Symbol_var(48833808), int_var(_x2c_gensym_macro_bits_4));
         __builtin_unreachable();
       }
@@ -476,7 +476,7 @@ static inline int ArrayInt_updateindex(ArrayInt _x2c_gensym_macro_array_140, int
     case 189 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_44 ^ _x2c_gensym_macro_b_44;
     break;
     case 95 : case 75 : if(! _x2c_gensym_macro_b_44){
-      static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 125,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 126,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_9, 295748381854, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_19));
       __builtin_unreachable();
     }
@@ -495,7 +495,7 @@ static inline int ArrayInt_updateindex(ArrayInt _x2c_gensym_macro_array_140, int
     if(! _x2c_gensym_macro_unsigned_value_2 && _x2c_gensym_macro_b_44 &&(_x2c_gensym_macro_a_44 &(1ull <<(_x2c_gensym_macro_bits_5 - 1)))) _x2c_gensym_macro_raw_2 |= _x2c_gensym_macro_mask_5 <<(_x2c_gensym_macro_bits_5 - _x2c_gensym_macro_b_44);
     break;
     default:{
-      static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 125,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 126,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_10, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_19));
       __builtin_unreachable();
     }
@@ -516,7 +516,7 @@ static inline int ArrayInt_postfixindex(ArrayInt _x2c_gensym_macro_array_141, in
   }
   );
   else{
-    static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_postfixindex",.line = 125,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_postfixindex",.line = 126,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_11, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_5));
     __builtin_unreachable();
   }
@@ -620,7 +620,7 @@ static inline long ArrayLong_updateindex(ArrayLong _x2c_gensym_macro_array_189, 
       Var _x2c_gensym_literal_part_11 = Symbol_var(_x2c_gensym_macro_op_20);
       Var _x2c_gensym_literal_part_12 = Var_box_long_long(_x2c_gensym_macro_count_3);
       {
-        static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 134,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 135,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_12, 4477476686248, 3, Symbol_var(992), _x2c_gensym_literal_part_11, Symbol_var(7318440), _x2c_gensym_literal_part_12, Symbol_var(48833808), int_var(_x2c_gensym_macro_bits_6));
         __builtin_unreachable();
       }
@@ -646,7 +646,7 @@ static inline long ArrayLong_updateindex(ArrayLong _x2c_gensym_macro_array_189, 
     case 189 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_45 ^ _x2c_gensym_macro_b_45;
     break;
     case 95 : case 75 : if(! _x2c_gensym_macro_b_45){
-      static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 134,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 135,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_13, 295748381854, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_21));
       __builtin_unreachable();
     }
@@ -665,7 +665,7 @@ static inline long ArrayLong_updateindex(ArrayLong _x2c_gensym_macro_array_189, 
     if(! _x2c_gensym_macro_unsigned_value_3 && _x2c_gensym_macro_b_45 &&(_x2c_gensym_macro_a_45 &(1ull <<(_x2c_gensym_macro_bits_7 - 1)))) _x2c_gensym_macro_raw_3 |= _x2c_gensym_macro_mask_7 <<(_x2c_gensym_macro_bits_7 - _x2c_gensym_macro_b_45);
     break;
     default:{
-      static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 134,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 135,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_14, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_21));
       __builtin_unreachable();
     }
@@ -686,7 +686,7 @@ static inline long ArrayLong_postfixindex(ArrayLong _x2c_gensym_macro_array_190,
   }
   );
   else{
-    static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_postfixindex",.line = 134,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_postfixindex",.line = 135,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_15, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_7));
     __builtin_unreachable();
   }
@@ -788,14 +788,14 @@ static inline float ArrayFloat_updateindex(ArrayFloat _x2c_gensym_macro_array_23
     case 54 : return _x2c_gensym_macro_slot_4[0] *= _x2c_gensym_macro_rhs_11;
     case 95 : return _x2c_gensym_macro_slot_4[0] /= _x2c_gensym_macro_rhs_11;
     case 75 : case 77 : case 249 : case 189 : case 15481 : case 15997 :{
-      static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_updateindex",.line = 143,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_updateindex",.line = 144,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_16, 4477479911782, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_22));
       __builtin_unreachable();
     }
 
   }
   {
-    static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_updateindex",.line = 143,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_updateindex",.line = 144,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_17, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_22));
     __builtin_unreachable();
   }
@@ -813,7 +813,7 @@ static inline float ArrayFloat_postfixindex(ArrayFloat _x2c_gensym_macro_array_2
   }
   );
   else{
-    static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_postfixindex",.line = 143,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_postfixindex",.line = 144,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_18, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_9));
     __builtin_unreachable();
   }
@@ -915,14 +915,14 @@ static inline double ArrayDbl_updateindex(ArrayDbl _x2c_gensym_macro_array_287, 
     case 54 : return _x2c_gensym_macro_slot_5[0] *= _x2c_gensym_macro_rhs_12;
     case 95 : return _x2c_gensym_macro_slot_5[0] /= _x2c_gensym_macro_rhs_12;
     case 75 : case 77 : case 249 : case 189 : case 15481 : case 15997 :{
-      static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_updateindex",.line = 152,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_updateindex",.line = 153,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_19, 4477479911782, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_23));
       __builtin_unreachable();
     }
 
   }
   {
-    static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_updateindex",.line = 152,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_updateindex",.line = 153,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_20, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_23));
     __builtin_unreachable();
   }
@@ -940,7 +940,7 @@ static inline double ArrayDbl_postfixindex(ArrayDbl _x2c_gensym_macro_array_288,
   }
   );
   else{
-    static const X2CErrorSite _x2c_gensym_error_site_21 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_postfixindex",.line = 152,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_21 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_postfixindex",.line = 153,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_21, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_11));
     __builtin_unreachable();
   }
@@ -1039,7 +1039,7 @@ static inline String ArrayString_updateindex(ArrayString _x2c_gensym_macro_array
   String * _x2c_gensym_macro_slot_6 =((String *) _x2c_gensym_macro_array_336 -> bytes) + _x2c_gensym_macro_index_95;
   Symbol _x2c_gensym_macro_op_24 = _x2c_gensym_macro_op_12;
   if(_x2c_gensym_macro_op_24 != 56){
-    static const X2CErrorSite _x2c_gensym_error_site_22 = {.file = "../../lib/typed-array.x",.function = "ArrayString_updateindex",.line = 161,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_22 = {.file = "../../lib/typed-array.x",.function = "ArrayString_updateindex",.line = 162,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_22, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_24));
     __builtin_unreachable();
   }
@@ -1051,7 +1051,7 @@ static _Noreturn inline String ArrayString_postfixindex(ArrayString _x2c_gensym_
   (void) _x2c_gensym_macro_array_337;
   (void) _x2c_gensym_macro_index_96;
   {
-    static const X2CErrorSite _x2c_gensym_error_site_23 = {.file = "../../lib/typed-array.x",.function = "ArrayString_postfixindex",.line = 161,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_23 = {.file = "../../lib/typed-array.x",.function = "ArrayString_postfixindex",.line = 162,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_23, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_13));
     __builtin_unreachable();
   }

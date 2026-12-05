@@ -6,7 +6,11 @@
 #define __GUARD_0xF74C1343__
 
 #include "common.h"
+#include "buffer.h"
 #include "cleanup.h"
+#include "context.h"
+#include "dispatch.h"
+#include "pool/pool.h"
 #include "thread.h"
 #include "iter.h"
 #include "protocols.h"

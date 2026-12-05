@@ -761,14 +761,19 @@ String Compiler_meta_cc_identity(String cc){
   return String_truth(hash) ? String_join(NULL, cons(String_var(path), cons(String_var(_1), cons(String_var(hash), NULL)))) : cc;
 }
 
+String Compiler_meta_cc_failure(String errors, String directory){
+  if(! _init_guard_) _file_init_();
+  String failure = f9_toolchain____cc_error(errors);
+  return ! String_truth(directory) || String_contains(failure, directory) ? failure : String_join(NULL, cons(String_var(failure), cons(String_var(_2), cons(String_var(directory), NULL))));
+}
+
 int tool_capture(List, String *, String *);
 
 String Compiler_meta_cc_run(List arguments, String directory){
   if(! _init_guard_) _file_init_();
   String printed = NULL, errors = NULL;
   if(! tool_capture(arguments, &(printed), &(errors))) return NULL;
-  String failure = f9_toolchain____cc_error(errors);
-  return ! String_truth(directory) || String_contains(failure, directory) ? failure : String_join(NULL, cons(String_var(failure), cons(String_var(_2), cons(String_var(directory), NULL))));
+  return Compiler_meta_cc_failure(errors, directory);
 }
 
 int Path_is_file(Path);

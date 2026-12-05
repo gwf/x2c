@@ -73,12 +73,14 @@ struct Thread{
   ThreadFn function;
   size_t input_size;
   Scope error_scope;
+  Scope result_scope;
   Pool error_pool;
   Var result;
   Var errors;
   void * policy;
   Symbol state;
   int finished;
+  int export_result;
   ParallelRun parallel;
   int assigned;
   int stop_requested;
@@ -112,11 +114,11 @@ static int thread_live_count;
 
 static pthread_mutex_t thread_completion_mutex;
 
-static List _242, _240, _239, _238, _236, _235, _233, _232, _228, _226, _225, _224, _223, _222, _221, _220, _219, _218, _217, _216, _215, _214, _213, _212, _211, _210, _208, _205, _202, _199, _198, _194, _193, _191, _190, _189, _188, _187, _185, _184, _180, _179, _175, _172, _171, _167, _166, _160, _159, _155, _154, _152, _151, _149, _147, _146, _145, _144, _143, _141, _140, _139, _137, _136, _135, _133, _130, _129, _127, _126, _125, _123, _122, _121, _119, _118, _116, _115, _113, _112, _111, _109, _108, _106, _105, _98, _94, _93, _91, _90, _88, _87, _86, _85, _84, _82, _81, _77, _76, _73, _70, _69, _68, _66, _65, _62, _55, _52, _49, _48, _46, _44, _43, _42, _41, _39, _38, _34, _33, _30, _29, _23, _22, _18, _17, _13, _12, _8, _7;
+static List _246, _244, _243, _242, _240, _239, _237, _236, _232, _230, _229, _228, _227, _226, _225, _224, _223, _222, _221, _220, _219, _218, _217, _216, _215, _214, _212, _209, _206, _203, _202, _198, _197, _195, _194, _193, _192, _191, _189, _188, _184, _183, _179, _176, _175, _171, _170, _164, _163, _159, _158, _156, _155, _153, _151, _150, _149, _148, _147, _145, _144, _143, _141, _140, _139, _137, _134, _133, _131, _130, _129, _127, _126, _125, _123, _122, _120, _119, _117, _116, _115, _113, _112, _110, _109, _102, _98, _97, _95, _94, _92, _91, _90, _89, _88, _86, _85, _81, _80, _77, _74, _73, _72, _70, _69, _66, _59, _56, _53, _52, _50, _48, _47, _46, _45, _43, _42, _38, _37, _34, _33, _27, _26, _22, _21, _17, _16, _12, _11;
 
-static String _230, _196, _164, _103, _3, _2, _1, _0;
+static String _234, _200, _168, _107, _7, _6, _5, _4, _3, _2, _1, _0;
 
-static Var _241, _237, _234, _231, _229, _227, _209, _207, _206, _204, _203, _201, _200, _197, _195, _192, _186, _183, _182, _181, _178, _177, _176, _174, _173, _170, _169, _168, _165, _163, _162, _161, _158, _157, _156, _153, _150, _148, _142, _138, _134, _132, _131, _128, _124, _120, _117, _114, _110, _107, _104, _102, _101, _100, _99, _97, _96, _95, _92, _89, _83, _80, _79, _78, _75, _74, _72, _71, _67, _64, _63, _61, _60, _59, _58, _57, _56, _54, _53, _51, _50, _47, _45, _40, _37, _36, _35, _32, _31, _28, _27, _26, _25, _24, _21, _20, _19, _16, _15, _14, _11, _10, _9, _6, _5, _4;
+static Var _245, _241, _238, _235, _233, _231, _213, _211, _210, _208, _207, _205, _204, _201, _199, _196, _190, _187, _186, _185, _182, _181, _180, _178, _177, _174, _173, _172, _169, _167, _166, _165, _162, _161, _160, _157, _154, _152, _146, _142, _138, _136, _135, _132, _128, _124, _121, _118, _114, _111, _108, _106, _105, _104, _103, _101, _100, _99, _96, _93, _87, _84, _83, _82, _79, _78, _76, _75, _71, _68, _67, _65, _64, _63, _62, _61, _60, _58, _57, _55, _54, _51, _49, _44, _41, _40, _39, _36, _35, _32, _31, _30, _29, _28, _25, _24, _23, _20, _19, _18, _15, _14, _13, _10, _9, _8;
 
 static int _init_guard_ = 0;
 
@@ -136,9 +138,9 @@ static pthread_once_t thread_shutdown_once;
 _x2c_gensym_initializer_choice_251C437E_2((thread_shutdown_once =(pthread_once_t) PTHREAD_ONCE_INIT))
 static const size_t _STACK_BYTES = 8u << 20;
 
-static Thread _start(ThreadFn function, const void * input, size_t input_size, ParallelRun parallel);
+static Thread _start(ThreadFn function, const void * input, size_t input_size, ParallelRun parallel, int export_result);
 
-static Thread _new_handle(ThreadFn function, const void * input, size_t input_size);
+static Thread _new_handle(ThreadFn function, const void * input, size_t input_size, String operation);
 
 static void _register_shutdown(void);
 
@@ -154,7 +156,7 @@ static void _parallel_run(Thread thread);
 
 static int _work(Thread thread);
 
-static int _call(Thread thread);
+static int _call(Thread thread, Context work);
 
 static void * _input(Thread thread);
 
@@ -168,13 +170,15 @@ static int _parallel_park(Thread thread);
 
 static void _completion_check(int error);
 
-static Thread _start_value(ThreadValueFn function, Var value, ParallelRun parallel, Pool pool);
+static Thread _start_value(ThreadValueFn function, Var value, ParallelRun parallel, Pool pool, int export_result);
 
 static Var _call_value(const void * input, size_t size);
 
 static int _wait_any(Array pending);
 
-static Var _read_result(Thread t);
+static Var _join(Thread t, int discard);
+
+static Var _read_result(Thread t, int discard);
 
 static void _finish_join(Thread thread);
 
@@ -226,13 +230,13 @@ static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3);
 
 typedef struct _x2c_gensym_defer_env_4{
   const void * _x2c_gensym_defer_capture_6;
+  const void * _x2c_gensym_defer_capture_7;
 }
 _x2c_gensym_defer_env_4;
 
 static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4);
 
 typedef struct _x2c_gensym_defer_env_5{
-  const void * _x2c_gensym_defer_capture_7;
   const void * _x2c_gensym_defer_capture_8;
 }
 _x2c_gensym_defer_env_5;
@@ -310,249 +314,253 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   x2c_initialize_protocols();
   if(_init_guard_) return;
   _init_guard_ = 1;
-  _0 = String_new("pthread_join");
-  _1 = String_new("pthread_create");
-  _2 = String_new("Iter.parallel_map_in");
-  _3 = String_new("Iter.parallel_map");
-  _4 = Symbol_var(895740748108);
-  _5 = Symbol_var(920394);
-  _6 = Atom_intern(String_new("thread.run.jobs"));
-  _7 = cons(_6, NULL);
-  _8 = cons(_5, _7);
-  _9 = List_var(_8);
-  _10 = Symbol_var(740232);
-  _11 = Symbol_var(405758822009820);
-  _12 = cons(_11, NULL);
-  _13 = cons(_10, _12);
-  _14 = List_var(_13);
-  _15 = Symbol_var(1345468776);
-  _16 = Symbol_var(0);
-  _17 = cons(_16, NULL);
-  _18 = cons(_15, _17);
-  _19 = List_var(_18);
-  _20 = Symbol_var(43055000864);
-  _21 = List_var(NULL);
-  _22 = cons(_21, NULL);
-  _23 = cons(_20, _22);
-  _24 = List_var(_23);
-  _25 = Symbol_var(1129338912386214);
-  _26 = Atom_intern(String_new("macro-param"));
-  _27 = Symbol_var(154018148);
-  _28 = Symbol_var(61503654);
-  _29 = cons(_28, NULL);
-  _30 = cons(_27, _29);
-  _31 = List_var(_30);
-  _32 = Symbol_var(377892);
+  _0 = String_new("Thread.start_raw_exported");
+  _1 = String_new("Thread.start_raw");
+  _2 = String_new("pthread_create");
+  _3 = String_new("Thread.start_exported");
+  _4 = String_new("Thread.start");
+  _5 = String_new("pthread_join");
+  _6 = String_new("Iter.parallel_map_in");
+  _7 = String_new("Iter.parallel_map");
+  _8 = Symbol_var(895740748108);
+  _9 = Symbol_var(920394);
+  _10 = Atom_intern(String_new("thread.run.jobs"));
+  _11 = cons(_10, NULL);
+  _12 = cons(_9, _11);
+  _13 = List_var(_12);
+  _14 = Symbol_var(740232);
+  _15 = Symbol_var(405758822009820);
+  _16 = cons(_15, NULL);
+  _17 = cons(_14, _16);
+  _18 = List_var(_17);
+  _19 = Symbol_var(1345468776);
+  _20 = Symbol_var(0);
+  _21 = cons(_20, NULL);
+  _22 = cons(_19, _21);
+  _23 = List_var(_22);
+  _24 = Symbol_var(43055000864);
+  _25 = List_var(NULL);
+  _26 = cons(_25, NULL);
+  _27 = cons(_24, _26);
+  _28 = List_var(_27);
+  _29 = Symbol_var(1129338912386214);
+  _30 = Atom_intern(String_new("macro-param"));
+  _31 = Symbol_var(154018148);
+  _32 = Symbol_var(61503654);
   _33 = cons(_32, NULL);
-  _34 = cons(_10, _33);
+  _34 = cons(_31, _33);
   _35 = List_var(_34);
-  _36 = Symbol_var(1317592723658);
-  _37 = int_var(0);
-  _38 = cons(_37, NULL);
-  _39 = cons(_36, _38);
-  _40 = List_var(_39);
-  _41 = cons(_40, NULL);
-  _42 = cons(_35, _41);
-  _43 = cons(_31, _42);
-  _44 = cons(_26, _43);
-  _45 = List_var(_44);
-  _46 = cons(_45, NULL);
-  _47 = List_var(_46);
-  _48 = cons(_47, NULL);
-  _49 = cons(_25, _48);
-  _50 = List_var(_49);
-  _51 = Symbol_var(13774032);
-  _52 = cons(_51, _22);
-  _53 = List_var(_52);
-  _54 = Symbol_var(209423012198);
-  _55 = cons(_54, _22);
-  _56 = List_var(_55);
-  _57 = Symbol_var(34470112412);
-  _58 = Symbol_var(102886);
-  _59 = Symbol_var(6544469130);
-  _60 = Symbol_var(1969032);
-  _61 = Symbol_var(1307939018);
-  _62 = cons(_61, _29);
-  _63 = List_var(_62);
-  _64 = Symbol_var(58);
-  _65 = cons(_64, NULL);
-  _66 = cons(_61, _65);
+  _36 = Symbol_var(377892);
+  _37 = cons(_36, NULL);
+  _38 = cons(_14, _37);
+  _39 = List_var(_38);
+  _40 = Symbol_var(1317592723658);
+  _41 = int_var(0);
+  _42 = cons(_41, NULL);
+  _43 = cons(_40, _42);
+  _44 = List_var(_43);
+  _45 = cons(_44, NULL);
+  _46 = cons(_39, _45);
+  _47 = cons(_35, _46);
+  _48 = cons(_30, _47);
+  _49 = List_var(_48);
+  _50 = cons(_49, NULL);
+  _51 = List_var(_50);
+  _52 = cons(_51, NULL);
+  _53 = cons(_29, _52);
+  _54 = List_var(_53);
+  _55 = Symbol_var(13774032);
+  _56 = cons(_55, _26);
+  _57 = List_var(_56);
+  _58 = Symbol_var(209423012198);
+  _59 = cons(_58, _26);
+  _60 = List_var(_59);
+  _61 = Symbol_var(34470112412);
+  _62 = Symbol_var(102886);
+  _63 = Symbol_var(6544469130);
+  _64 = Symbol_var(1969032);
+  _65 = Symbol_var(1307939018);
+  _66 = cons(_65, _33);
   _67 = List_var(_66);
-  _68 = cons(_67, NULL);
-  _69 = cons(_63, _68);
-  _70 = cons(_60, _69);
+  _68 = Symbol_var(58);
+  _69 = cons(_68, NULL);
+  _70 = cons(_65, _69);
   _71 = List_var(_70);
-  _72 = Symbol_var(46228810);
-  _73 = cons(_72, _65);
-  _74 = List_var(_73);
-  _75 = Atom_intern(String_new("?__macro_expression_jobs"));
-  _76 = cons(_75, NULL);
-  _77 = cons(_11, _76);
+  _72 = cons(_71, NULL);
+  _73 = cons(_67, _72);
+  _74 = cons(_64, _73);
+  _75 = List_var(_74);
+  _76 = Symbol_var(46228810);
+  _77 = cons(_76, _69);
   _78 = List_var(_77);
-  _79 = Symbol_var(1309427914);
-  _80 = Symbol_var(54);
-  _81 = cons(_80, NULL);
-  _82 = cons(_79, _81);
-  _83 = List_var(_82);
-  _84 = cons(_83, NULL);
-  _85 = cons(_78, _84);
-  _86 = cons(_74, _85);
-  _87 = cons(_71, _86);
-  _88 = cons(_59, _87);
-  _89 = List_var(_88);
-  _90 = cons(_89, NULL);
-  _91 = cons(_58, _90);
-  _92 = List_var(_91);
-  _93 = cons(_92, NULL);
-  _94 = cons(_57, _93);
-  _95 = List_var(_94);
-  _96 = Symbol_var(1386033712394);
-  _97 = Symbol_var(917238582723620);
-  _98 = cons(_97, NULL);
+  _79 = Atom_intern(String_new("?__macro_expression_jobs"));
+  _80 = cons(_79, NULL);
+  _81 = cons(_15, _80);
+  _82 = List_var(_81);
+  _83 = Symbol_var(1309427914);
+  _84 = Symbol_var(54);
+  _85 = cons(_84, NULL);
+  _86 = cons(_83, _85);
+  _87 = List_var(_86);
+  _88 = cons(_87, NULL);
+  _89 = cons(_82, _88);
+  _90 = cons(_78, _89);
+  _91 = cons(_75, _90);
+  _92 = cons(_63, _91);
+  _93 = List_var(_92);
+  _94 = cons(_93, NULL);
+  _95 = cons(_62, _94);
+  _96 = List_var(_95);
+  _97 = cons(_96, NULL);
+  _98 = cons(_61, _97);
   _99 = List_var(_98);
-  _100 = Symbol_var(199448);
-  _101 = Symbol_var(19147688);
-  _102 = Atom_intern(String_new("binding-name"));
-  _103 = String_new("Thread_run");
-  _104 = String_var(_103);
-  _105 = cons(_104, NULL);
-  _106 = cons(_102, _105);
-  _107 = List_var(_106);
-  _108 = cons(_107, NULL);
-  _109 = cons(_101, _108);
-  _110 = List_var(_109);
-  _111 = cons(_110, NULL);
-  _112 = cons(_99, _111);
-  _113 = cons(_32, _112);
+  _100 = Symbol_var(1386033712394);
+  _101 = Symbol_var(917238582723620);
+  _102 = cons(_101, NULL);
+  _103 = List_var(_102);
+  _104 = Symbol_var(199448);
+  _105 = Symbol_var(19147688);
+  _106 = Atom_intern(String_new("binding-name"));
+  _107 = String_new("Thread_run");
+  _108 = String_var(_107);
+  _109 = cons(_108, NULL);
+  _110 = cons(_106, _109);
+  _111 = List_var(_110);
+  _112 = cons(_111, NULL);
+  _113 = cons(_105, _112);
   _114 = List_var(_113);
-  _115 = cons(_99, _76);
-  _116 = cons(_32, _115);
-  _117 = List_var(_116);
-  _118 = cons(_117, NULL);
-  _119 = cons(_58, _118);
-  _120 = List_var(_119);
-  _121 = cons(_120, NULL);
-  _122 = cons(_114, _121);
-  _123 = cons(_100, _122);
+  _115 = cons(_114, NULL);
+  _116 = cons(_103, _115);
+  _117 = cons(_36, _116);
+  _118 = List_var(_117);
+  _119 = cons(_103, _80);
+  _120 = cons(_36, _119);
+  _121 = List_var(_120);
+  _122 = cons(_121, NULL);
+  _123 = cons(_62, _122);
   _124 = List_var(_123);
   _125 = cons(_124, NULL);
-  _126 = cons(_99, _125);
-  _127 = cons(_32, _126);
+  _126 = cons(_118, _125);
+  _127 = cons(_104, _126);
   _128 = List_var(_127);
   _129 = cons(_128, NULL);
-  _130 = cons(_96, _129);
-  _131 = List_var(_130);
-  _132 = Symbol_var(38995839752);
-  _133 = cons(_58, _76);
-  _134 = List_var(_133);
-  _135 = cons(_134, NULL);
-  _136 = cons(_114, _135);
-  _137 = cons(_100, _136);
+  _130 = cons(_103, _129);
+  _131 = cons(_36, _130);
+  _132 = List_var(_131);
+  _133 = cons(_132, NULL);
+  _134 = cons(_100, _133);
+  _135 = List_var(_134);
+  _136 = Symbol_var(38995839752);
+  _137 = cons(_62, _80);
   _138 = List_var(_137);
   _139 = cons(_138, NULL);
-  _140 = cons(_99, _139);
-  _141 = cons(_32, _140);
+  _140 = cons(_118, _139);
+  _141 = cons(_104, _140);
   _142 = List_var(_141);
-  _143 = cons(_64, _65);
-  _144 = cons(_64, _143);
-  _145 = cons(_75, _144);
-  _146 = cons(_64, _145);
-  _147 = cons(_64, _146);
-  _148 = List_var(_147);
-  _149 = cons(_148, NULL);
-  _150 = List_var(_149);
-  _151 = cons(_150, NULL);
-  _152 = cons(_142, _151);
-  _153 = List_var(_152);
-  _154 = cons(_153, NULL);
-  _155 = cons(_132, _154);
-  _156 = List_var(_155);
-  _157 = Symbol_var(796748);
-  _158 = int_var(1);
-  _159 = cons(_158, NULL);
-  _160 = cons(_157, _159);
-  _161 = List_var(_160);
-  _162 = Symbol_var(1044986460);
-  _163 = Symbol_var(412426);
-  _164 = String_new("../../lib/thread.x");
-  _165 = String_var(_164);
-  _166 = cons(_165, NULL);
-  _167 = cons(_163, _166);
-  _168 = List_var(_167);
-  _169 = Symbol_var(805770);
-  _170 = int_var(135);
-  _171 = cons(_170, NULL);
-  _172 = cons(_169, _171);
-  _173 = List_var(_172);
-  _174 = Symbol_var(233614172);
-  _175 = cons(_174, _159);
-  _176 = List_var(_175);
-  _177 = Symbol_var(816725264);
-  _178 = int_var(5);
-  _179 = cons(_178, NULL);
-  _180 = cons(_177, _179);
-  _181 = List_var(_180);
-  _182 = Symbol_var(1133019155420);
-  _183 = int_var(4342);
-  _184 = cons(_183, NULL);
-  _185 = cons(_182, _184);
-  _186 = List_var(_185);
-  _187 = cons(_186, NULL);
-  _188 = cons(_181, _187);
-  _189 = cons(_176, _188);
-  _190 = cons(_173, _189);
-  _191 = cons(_168, _190);
-  _192 = List_var(_191);
-  _193 = cons(_192, NULL);
-  _194 = cons(_162, _193);
-  _195 = List_var(_194);
-  _196 = String_new("lib/thread.x");
-  _197 = String_var(_196);
-  _198 = cons(_197, NULL);
-  _199 = cons(_163, _198);
-  _200 = List_var(_199);
-  _201 = Symbol_var(5723955804);
-  _202 = cons(_201, _38);
-  _203 = List_var(_202);
-  _204 = Symbol_var(26155096);
-  _205 = cons(_204, _38);
-  _206 = List_var(_205);
-  _207 = Symbol_var(1317118534);
-  _208 = cons(_207, _38);
-  _209 = List_var(_208);
-  _210 = cons(_209, NULL);
-  _211 = cons(_206, _210);
-  _212 = cons(_203, _211);
-  _213 = cons(_200, _212);
-  _214 = cons(_195, _213);
-  _215 = cons(_161, _214);
-  _216 = cons(_156, _215);
-  _217 = cons(_131, _216);
-  _218 = cons(_95, _217);
-  _219 = cons(_56, _218);
-  _220 = cons(_53, _219);
-  _221 = cons(_50, _220);
-  _222 = cons(_24, _221);
-  _223 = cons(_19, _222);
-  _224 = cons(_14, _223);
-  _225 = cons(_9, _224);
-  _226 = cons(_4, _225);
-  _227 = Symbol_var(1473096);
-  _228 = cons(_227, NULL);
-  _229 = List_var(_228);
-  _230 = String_new("NULL");
-  _231 = String_var(_230);
+  _143 = cons(_142, NULL);
+  _144 = cons(_103, _143);
+  _145 = cons(_36, _144);
+  _146 = List_var(_145);
+  _147 = cons(_68, _69);
+  _148 = cons(_68, _147);
+  _149 = cons(_79, _148);
+  _150 = cons(_68, _149);
+  _151 = cons(_68, _150);
+  _152 = List_var(_151);
+  _153 = cons(_152, NULL);
+  _154 = List_var(_153);
+  _155 = cons(_154, NULL);
+  _156 = cons(_146, _155);
+  _157 = List_var(_156);
+  _158 = cons(_157, NULL);
+  _159 = cons(_136, _158);
+  _160 = List_var(_159);
+  _161 = Symbol_var(796748);
+  _162 = int_var(1);
+  _163 = cons(_162, NULL);
+  _164 = cons(_161, _163);
+  _165 = List_var(_164);
+  _166 = Symbol_var(1044986460);
+  _167 = Symbol_var(412426);
+  _168 = String_new("../../lib/thread.x");
+  _169 = String_var(_168);
+  _170 = cons(_169, NULL);
+  _171 = cons(_167, _170);
+  _172 = List_var(_171);
+  _173 = Symbol_var(805770);
+  _174 = int_var(137);
+  _175 = cons(_174, NULL);
+  _176 = cons(_173, _175);
+  _177 = List_var(_176);
+  _178 = Symbol_var(233614172);
+  _179 = cons(_178, _163);
+  _180 = List_var(_179);
+  _181 = Symbol_var(816725264);
+  _182 = int_var(5);
+  _183 = cons(_182, NULL);
+  _184 = cons(_181, _183);
+  _185 = List_var(_184);
+  _186 = Symbol_var(1133019155420);
+  _187 = int_var(4385);
+  _188 = cons(_187, NULL);
+  _189 = cons(_186, _188);
+  _190 = List_var(_189);
+  _191 = cons(_190, NULL);
+  _192 = cons(_185, _191);
+  _193 = cons(_180, _192);
+  _194 = cons(_177, _193);
+  _195 = cons(_172, _194);
+  _196 = List_var(_195);
+  _197 = cons(_196, NULL);
+  _198 = cons(_166, _197);
+  _199 = List_var(_198);
+  _200 = String_new("lib/thread.x");
+  _201 = String_var(_200);
+  _202 = cons(_201, NULL);
+  _203 = cons(_167, _202);
+  _204 = List_var(_203);
+  _205 = Symbol_var(5723955804);
+  _206 = cons(_205, _42);
+  _207 = List_var(_206);
+  _208 = Symbol_var(26155096);
+  _209 = cons(_208, _42);
+  _210 = List_var(_209);
+  _211 = Symbol_var(1317118534);
+  _212 = cons(_211, _42);
+  _213 = List_var(_212);
+  _214 = cons(_213, NULL);
+  _215 = cons(_210, _214);
+  _216 = cons(_207, _215);
+  _217 = cons(_204, _216);
+  _218 = cons(_199, _217);
+  _219 = cons(_165, _218);
+  _220 = cons(_160, _219);
+  _221 = cons(_135, _220);
+  _222 = cons(_99, _221);
+  _223 = cons(_60, _222);
+  _224 = cons(_57, _223);
+  _225 = cons(_54, _224);
+  _226 = cons(_28, _225);
+  _227 = cons(_23, _226);
+  _228 = cons(_18, _227);
+  _229 = cons(_13, _228);
+  _230 = cons(_8, _229);
+  _231 = Symbol_var(1473096);
   _232 = cons(_231, NULL);
-  _233 = cons(_102, _232);
-  _234 = List_var(_233);
-  _235 = cons(_234, NULL);
-  _236 = cons(_101, _235);
-  _237 = List_var(_236);
-  _238 = cons(_237, NULL);
-  _239 = cons(_99, _238);
-  _240 = cons(_32, _239);
+  _233 = List_var(_232);
+  _234 = String_new("NULL");
+  _235 = String_var(_234);
+  _236 = cons(_235, NULL);
+  _237 = cons(_106, _236);
+  _238 = List_var(_237);
+  _239 = cons(_238, NULL);
+  _240 = cons(_105, _239);
   _241 = List_var(_240);
   _242 = cons(_241, NULL);
+  _243 = cons(_103, _242);
+  _244 = cons(_36, _243);
+  _245 = List_var(_244);
+  _246 = cons(_245, NULL);
   _x2c_gensym_static_initialize_0();
   _x2c_gensym_static_initialize_1();
   _x2c_gensym_static_initialize_2();
@@ -560,12 +568,22 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
 
 Thread Thread_start_raw(ThreadFn function, const void * input, size_t input_size){
   if(! _init_guard_) _file_init_();
-  return _start(function, input, input_size, NULL);
+  return _start(function, input, input_size, NULL, 0);
+}
+
+Thread Thread_start_raw_exported(ThreadFn function, const void * input, size_t input_size){
+  if(! _init_guard_) _file_init_();
+  return _start(function, input, input_size, NULL, 1);
 }
 
 Thread Thread_start(ThreadValueFn function, Var value){
   if(! _init_guard_) _file_init_();
-  return _start_value(function, value, NULL, NULL);
+  return _start_value(function, value, NULL, NULL, 0);
+}
+
+Thread Thread_start_exported(ThreadValueFn function, Var value){
+  if(! _init_guard_) _file_init_();
+  return _start_value(function, value, NULL, NULL, 1);
 }
 
 Array Array_new(void);
@@ -616,7 +634,7 @@ void Thread_run(Array jobs, Func completed){
               job = Var_func(_x2c_gensym_macro_cursor_output_0);
               {
                 _batch_check_stop();
-                Array_push(pending, Var_new(1360144456, _start(_batch_call, & job, sizeof(job), NULL)));
+                Array_push(pending, Var_new(1360144456, _start(_batch_call, & job, sizeof(job), NULL, 0)));
               }
 
             }
@@ -700,12 +718,12 @@ Thread Thread_wait_any(Array pending){
       thread = Var_pointer(_x2c_gensym_macro_cursor_output_1);
       {
         if(! thread){
-          static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/thread.x",.function = "Thread_wait_any",.line = 253,.runtime = 1};
+          static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/thread.x",.function = "Thread_wait_any",.line = 282,.runtime = 1};
           x2c_error_raise_n(& _x2c_gensym_error_site_0, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.wait_any")), NULL))));
           __builtin_unreachable();
         }
         if(__atomic_load_n(& thread -> state, __ATOMIC_SEQ_CST) != 40094288782){
-          static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/thread.x",.function = "Thread_wait_any",.line = 255,.runtime = 1};
+          static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/thread.x",.function = "Thread_wait_any",.line = 284,.runtime = 1};
           x2c_error_raise_n(& _x2c_gensym_error_site_1, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.wait_any")), NULL))));
           __builtin_unreachable();
         }
@@ -730,7 +748,7 @@ ParallelMap Iter_parallel_map(Iter i, ThreadValueFn function, int workers){
 ParallelMap Iter_parallel_map_in(Iter i, Pool pool, ThreadValueFn function, int workers){
   if(! _init_guard_) _file_init_();
   if(! pool){
-    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/thread.x",.function = "Iter_parallel_map_in",.line = 287,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/thread.x",.function = "Iter_parallel_map_in",.line = 316,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_2, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Iter.parallel_map_in")), NULL))));
     __builtin_unreachable();
   }
@@ -767,15 +785,15 @@ Var ParallelMap_foldl(ParallelMap map, Var seed, Func accumulate){
       int seeded = ! Var_is_void(seed);
       while(Array_len(workers) < map -> workers && Iter_try_next(map -> source, &(input))){
         _batch_check_stop();
-        Array_push(workers, Var_new(1360144456, _start_value(map -> function, input, run, map -> pool)));
+        Array_push(workers, Var_new(1360144456, _start_value(map -> function, input, run, map -> pool, 0)));
       }
       int active = Array_len(workers);
       while(active){
         Thread worker = _parallel_wait(run);
-        Var item = _read_result(worker);
+        Var item = _read_result(worker, 0);
         active --;
         if(Var_is_void(item)){
-          static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/thread.x",.function = "ParallelMap_foldl",.line = 333,.runtime = 1};
+          static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/thread.x",.function = "ParallelMap_foldl",.line = 362,.runtime = 1};
           x2c_error_raise_n(& _x2c_gensym_error_site_3, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("ParallelMap.foldl")), NULL))));
           __builtin_unreachable();
         }
@@ -851,7 +869,7 @@ int x2c_thread_channel_leave(Thread owner, X2CChannelMonitor * monitor){
 _Noreturn void x2c_thread_cancel(void){
   if(! _init_guard_) _file_init_();
   {
-    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/thread.x",.function = "x2c_thread_cancel",.line = 407,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/thread.x",.function = "x2c_thread_cancel",.line = 436,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_4, 4477477457162, 2, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.stop")), NULL))), Symbol_var(6696066638152), int_var(1));
     __builtin_unreachable();
   }
@@ -861,7 +879,7 @@ _Noreturn void x2c_thread_cancel(void){
 void Thread_stop(Thread t){
   if(! _init_guard_) _file_init_();
   if(! t){
-    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/thread.x",.function = "Thread_stop",.line = 417,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/thread.x",.function = "Thread_stop",.line = 446,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_5, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.stop")), NULL))));
     __builtin_unreachable();
   }
@@ -912,7 +930,7 @@ void Thread_finish_all(Array pending){
       volatile ErrorHandler _x2c_gensym_error_handler_0 = x2c_error_catch_site_push(& _x2c_gensym_exception_frame_0, & _x2c_gensym_macro_site_0, _x2c_gensym_macro_patterns_0);
       x2c_exception_push(& _x2c_gensym_exception_frame_0);
       if(! sigsetjmp(_x2c_gensym_exception_frame_0.env, 0)){
-        if(! worker || __atomic_load_n(& worker -> state, __ATOMIC_SEQ_CST) != 703164744) Thread_join(worker);
+        if(! worker || __atomic_load_n(& worker -> state, __ATOMIC_SEQ_CST) != 703164744) _join(worker, 1);
       }
       else{
         x2c_exception_landed(& _x2c_gensym_exception_frame_0);
@@ -953,7 +971,7 @@ void Thread_finish_all(Array pending){
     return;
   }
   {
-    static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/thread.x",.function = "Thread_finish_all",.line = 485,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/thread.x",.function = "Thread_finish_all",.line = 514,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_6, 23041356991064, 1, Symbol_var(374504614), List_var(List_reverse(failures)));
     __builtin_unreachable();
   }
@@ -962,40 +980,55 @@ void Thread_finish_all(Array pending){
 
 Var Thread_join(Thread t){
   if(! _init_guard_) _file_init_();
-  if(! t){
-    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/thread.x",.function = "Thread_join",.line = 499,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_7, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.join")), NULL))));
+  return _join(t, 0);
+}
+
+void Thread_free(Thread t){
+  if(! _init_guard_) _file_init_();
+  if(! t) return;
+  if(__atomic_load_n(& t -> state, __ATOMIC_SEQ_CST) != 703164744){
+    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/thread.x",.function = "Thread_free",.line = 540,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_7, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.free")), NULL))));
     __builtin_unreachable();
   }
-  Symbol expected = 40094288782;
-  if(! __atomic_compare_exchange_n(& t -> state, & expected, 22501280654, 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST)){
-    {
-      static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/thread.x",.function = "Thread_join",.line = 504,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_8, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.join")), NULL))));
-      __builtin_unreachable();
-    }
+  free(t);
+}
 
+static Thread _start(ThreadFn function, const void * input, size_t input_size, ParallelRun parallel, int export_result){
+  String operation = export_result ? _0 : _1;
+  if(! function ||(input_size && ! input)){
+    static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/thread.x",.function = "_start",.line = 552,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_8, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
+    __builtin_unreachable();
   }
-  int error = pthread_join(t -> native, NULL);
-  if(error){
-    __atomic_store_n(& t -> state, 40094288782, __ATOMIC_SEQ_CST);
-    x2c_io_fail(String_var(_0), error);
-  }
-  __atomic_fetch_sub(& thread_live_count, 1, __ATOMIC_SEQ_CST);
+  Thread thread = _new_handle(function, input, input_size, operation);
+  thread -> parallel = parallel;
+  thread -> export_result = export_result;
+  int started = 0;
   {
     _x2c_gensym_defer_env_4 _x2c_gensym_macro_environment_4 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_6 =(const void *) & t;
+    _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_6 =(const void *) & started;
+    _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_7 =(const void *) & thread;
     X2CCleanup _x2c_gensym_defer_record_4 ={
       .fn = _x2c_gensym_defer_cleanup_4, .env = & _x2c_gensym_macro_environment_4
     }
     ;
     x2c_cleanup_push(& _x2c_gensym_defer_record_4);
     {
+      x2c_native_check(pthread_once(& thread_shutdown_once, _register_shutdown), "Thread: could not register shutdown");
+      __atomic_fetch_add(& thread_live_count, 1, __ATOMIC_SEQ_CST);
+      Pool_thread_start();
+      int error = _create_native(thread);
+      if(error){
+        __atomic_fetch_sub(& thread_live_count, 1, __ATOMIC_SEQ_CST);
+        x2c_io_fail(String_var(_2), error);
+      }
+      started = 1;
       {
-        Var _x2c_gensym_return_value_2 = _read_result(t);
+        Thread _x2c_gensym_return_value_2 = thread;
         {
           x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
           return _x2c_gensym_return_value_2;
@@ -1009,68 +1042,11 @@ Var Thread_join(Thread t){
 
 }
 
-void Thread_free(Thread t){
-  if(! _init_guard_) _file_init_();
-  if(! t) return;
-  if(__atomic_load_n(& t -> state, __ATOMIC_SEQ_CST) != 703164744){
-    static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/thread.x",.function = "Thread_free",.line = 524,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_9, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.free")), NULL))));
-    __builtin_unreachable();
-  }
-  free(t);
-}
-
-static Thread _start(ThreadFn function, const void * input, size_t input_size, ParallelRun parallel){
-  if(! function ||(input_size && ! input)){
-    static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/thread.x",.function = "_start",.line = 534,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_10, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.start_raw")), NULL))));
-    __builtin_unreachable();
-  }
-  Thread thread = _new_handle(function, input, input_size);
-  thread -> parallel = parallel;
-  int started = 0;
-  {
-    _x2c_gensym_defer_env_5 _x2c_gensym_macro_environment_5 ={
-      0
-    }
-    ;
-    _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_7 =(const void *) & started;
-    _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_8 =(const void *) & thread;
-    X2CCleanup _x2c_gensym_defer_record_5 ={
-      .fn = _x2c_gensym_defer_cleanup_5, .env = & _x2c_gensym_macro_environment_5
-    }
-    ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_5);
-    {
-      x2c_native_check(pthread_once(& thread_shutdown_once, _register_shutdown), "Thread: could not register shutdown");
-      __atomic_fetch_add(& thread_live_count, 1, __ATOMIC_SEQ_CST);
-      Pool_thread_start();
-      int error = _create_native(thread);
-      if(error){
-        __atomic_fetch_sub(& thread_live_count, 1, __ATOMIC_SEQ_CST);
-        x2c_io_fail(String_var(_1), error);
-      }
-      started = 1;
-      {
-        Thread _x2c_gensym_return_value_3 = thread;
-        {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
-          return _x2c_gensym_return_value_3;
-        }
-
-      }
-
-    }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
-  }
-
-}
-
-static Thread _new_handle(ThreadFn function, const void * input, size_t input_size){
+static Thread _new_handle(ThreadFn function, const void * input, size_t input_size, String operation){
   size_t input_offset = _input_offset();
   if(input_size > SIZE_MAX - input_offset){
-    static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/thread.x",.function = "_new_handle",.line = 562,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_11, 1358596898646632, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.start_raw")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/thread.x",.function = "_new_handle",.line = 581,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_9, 1358596898646632, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }
   void * policy = Error_policy_capture();
@@ -1078,8 +1054,8 @@ static Thread _new_handle(ThreadFn function, const void * input, size_t input_si
   if(! thread){
     Error_policy_release(policy);
     {
-      static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/thread.x",.function = "_new_handle",.line = 567,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_12, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.start_raw")), NULL))));
+      static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/thread.x",.function = "_new_handle",.line = 586,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_10, 97614135954008, 1, Symbol_var(34096809266140), String_var(operation));
       __builtin_unreachable();
     }
 
@@ -1170,37 +1146,37 @@ static int _work(Thread thread){
     if(! sigsetjmp(_x2c_gensym_exception_frame_1.env, 0)){
       ErrorHandler observer = Error_push(_capture_errors, Var_new(1360144456, thread));
       {
-        _x2c_gensym_defer_env_6 _x2c_gensym_macro_environment_7 ={
+        _x2c_gensym_defer_env_5 _x2c_gensym_macro_environment_6 ={
           0
         }
         ;
-        _x2c_gensym_macro_environment_7._x2c_gensym_defer_capture_9 =(const void *) & observer;
-        X2CCleanup _x2c_gensym_defer_record_6 ={
-          .fn = _x2c_gensym_defer_cleanup_6, .env = & _x2c_gensym_macro_environment_7
+        _x2c_gensym_macro_environment_6._x2c_gensym_defer_capture_8 =(const void *) & observer;
+        X2CCleanup _x2c_gensym_defer_record_5 ={
+          .fn = _x2c_gensym_defer_cleanup_5, .env = & _x2c_gensym_macro_environment_6
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_6);
+        x2c_cleanup_push(& _x2c_gensym_defer_record_5);
         {
           Context work = Context_open_named("Thread callback");
           {
-            _x2c_gensym_defer_env_7 _x2c_gensym_macro_environment_6 ={
+            _x2c_gensym_defer_env_6 _x2c_gensym_macro_environment_5 ={
               0
             }
             ;
-            _x2c_gensym_macro_environment_6._x2c_gensym_defer_capture_10 =(const void *) & work;
-            X2CCleanup _x2c_gensym_defer_record_7 ={
-              .fn = _x2c_gensym_defer_cleanup_7, .env = & _x2c_gensym_macro_environment_6
+            _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_9 =(const void *) & work;
+            X2CCleanup _x2c_gensym_defer_record_6 ={
+              .fn = _x2c_gensym_defer_cleanup_6, .env = & _x2c_gensym_macro_environment_5
             }
             ;
-            x2c_cleanup_push(& _x2c_gensym_defer_record_7);
+            x2c_cleanup_push(& _x2c_gensym_defer_record_6);
             {
-              again = _call(thread);
+              again = _call(thread, work);
             }
-            x2c_cleanup_leave(& _x2c_gensym_defer_record_7);
+            x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
           }
 
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
+        x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
       }
 
     }
@@ -1237,33 +1213,38 @@ static int _work(Thread thread){
   return again;
 }
 
-static int _call(Thread thread){
+static int _call(Thread thread, Context work){
   ErrorHandler logger_handler = Error_push(Logger_error_handler, ((void) 0, Void));
   {
-    _x2c_gensym_defer_env_8 _x2c_gensym_macro_environment_8 ={
+    _x2c_gensym_defer_env_7 _x2c_gensym_macro_environment_7 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_8._x2c_gensym_defer_capture_11 =(const void *) & logger_handler;
-    X2CCleanup _x2c_gensym_defer_record_8 ={
-      .fn = _x2c_gensym_defer_cleanup_8, .env = & _x2c_gensym_macro_environment_8
+    _x2c_gensym_macro_environment_7._x2c_gensym_defer_capture_10 =(const void *) & logger_handler;
+    X2CCleanup _x2c_gensym_defer_record_7 ={
+      .fn = _x2c_gensym_defer_cleanup_7, .env = & _x2c_gensym_macro_environment_7
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_8);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_7);
     {
       const void * input = thread -> input_size ? _input(thread) : NULL;
       thread -> result = thread -> function(input, thread -> input_size);
+      if(thread -> export_result && ! Var_is_void(thread -> result)){
+        Scope source_scope = Context_scope(work);
+        Pool source_pool = Context_pool(work);
+        thread -> result = Context_export_into(source_scope, source_pool, & thread -> result_scope, Pool_current(), thread -> result);
+      }
       {
-        int _x2c_gensym_return_value_4 = thread -> parallel ? _parallel_park(thread) : 0;
+        int _x2c_gensym_return_value_3 = thread -> parallel ? _parallel_park(thread) : 0;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_8);
-          return _x2c_gensym_return_value_4;
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_7);
+          return _x2c_gensym_return_value_3;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_8);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_7);
   }
 
 }
@@ -1286,8 +1267,8 @@ static Symbol _capture_errors(List errors, Var data){
   if(Error_policy_get(code) != 2260136) return 285842436424;
   thread -> errors = Error_snapshot_in(List_var(errors), & thread -> error_scope, thread -> error_pool);
   {
-    static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/thread.x",.function = "_capture_errors",.line = 700,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_13, 23041356991064, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread callback")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/thread.x",.function = "_capture_errors",.line = 726,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_11, 23041356991064, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread callback")), NULL))));
     __builtin_unreachable();
   }
 
@@ -1295,6 +1276,10 @@ static Symbol _capture_errors(List errors, Var data){
 
 static void _worker_failed(Thread thread, int mark){
   if(Var_is_void(thread -> errors)) thread -> errors = List_var(Error_since_in(mark, & thread -> error_scope, thread -> error_pool));
+  if(thread -> result_scope){
+    Scope_destroy(thread -> result_scope);
+    thread -> result_scope = NULL;
+  }
   thread -> result =((void) 0, Void);
 }
 
@@ -1319,17 +1304,18 @@ static void _completion_check(int error){
   x2c_native_check(error, "Thread: completion synchronization failed");
 }
 
-static Thread _start_value(ThreadValueFn function, Var value, ParallelRun parallel, Pool pool){
+static Thread _start_value(ThreadValueFn function, Var value, ParallelRun parallel, Pool pool, int export_result){
+  String operation = export_result ? _3 : _4;
   if(! function){
-    static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../lib/thread.x",.function = "_start_value",.line = 740,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_14, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.start")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/thread.x",.function = "_start_value",.line = 773,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_12, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }
   struct ThreadValueInput input ={
     function, value, pool
   }
   ;
-  return _start(_call_value, & input, sizeof(input), parallel);
+  return _start(_call_value, & input, sizeof(input), parallel, export_result);
 }
 
 static Var _call_value(const void * input, size_t size){
@@ -1338,28 +1324,28 @@ static Var _call_value(const void * input, size_t size){
   if(! call -> pool) return call -> function(call -> value);
   Pool previous = x2c_pool_exchange(call -> pool);
   {
-    _x2c_gensym_defer_env_9 _x2c_gensym_macro_environment_9 ={
+    _x2c_gensym_defer_env_8 _x2c_gensym_macro_environment_8 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_9._x2c_gensym_defer_capture_12 =(const void *) & previous;
-    X2CCleanup _x2c_gensym_defer_record_9 ={
-      .fn = _x2c_gensym_defer_cleanup_9, .env = & _x2c_gensym_macro_environment_9
+    _x2c_gensym_macro_environment_8._x2c_gensym_defer_capture_11 =(const void *) & previous;
+    X2CCleanup _x2c_gensym_defer_record_8 ={
+      .fn = _x2c_gensym_defer_cleanup_8, .env = & _x2c_gensym_macro_environment_8
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_9);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_8);
     {
       {
-        Var _x2c_gensym_return_value_5 = call -> function(call -> value);
+        Var _x2c_gensym_return_value_4 = call -> function(call -> value);
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_9);
-          return _x2c_gensym_return_value_5;
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_8);
+          return _x2c_gensym_return_value_4;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_9);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_8);
   }
 
 }
@@ -1375,17 +1361,67 @@ static int _wait_any(Array pending){
   return - 1;
 }
 
-static Var _read_result(Thread t){
+static Var _join(Thread t, int discard){
+  if(! t){
+    static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/thread.x",.function = "_join",.line = 799,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_13, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.join")), NULL))));
+    __builtin_unreachable();
+  }
+  Symbol expected = 40094288782;
+  if(! __atomic_compare_exchange_n(& t -> state, & expected, 22501280654, 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST)){
+    {
+      static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../lib/thread.x",.function = "_join",.line = 804,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_14, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.join")), NULL))));
+      __builtin_unreachable();
+    }
+
+  }
+  int error = pthread_join(t -> native, NULL);
+  if(error){
+    __atomic_store_n(& t -> state, 40094288782, __ATOMIC_SEQ_CST);
+    x2c_io_fail(String_var(_5), error);
+  }
+  __atomic_fetch_sub(& thread_live_count, 1, __ATOMIC_SEQ_CST);
+  {
+    _x2c_gensym_defer_env_9 _x2c_gensym_macro_environment_9 ={
+      0
+    }
+    ;
+    _x2c_gensym_macro_environment_9._x2c_gensym_defer_capture_12 =(const void *) & t;
+    X2CCleanup _x2c_gensym_defer_record_9 ={
+      .fn = _x2c_gensym_defer_cleanup_9, .env = & _x2c_gensym_macro_environment_9
+    }
+    ;
+    x2c_cleanup_push(& _x2c_gensym_defer_record_9);
+    {
+      {
+        Var _x2c_gensym_return_value_5 = _read_result(t, discard);
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_9);
+          return _x2c_gensym_return_value_5;
+        }
+
+      }
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_9);
+  }
+
+}
+
+static Var _read_result(Thread t, int discard){
   if(! Var_is_void(t -> errors)){
     Var errors = Context_export_scope(t -> error_scope, t -> error_pool, t -> errors);
     t -> errors =((void) 0, Void);
     {
-      static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/thread.x",.function = "_read_result",.line = 771,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/thread.x",.function = "_read_result",.line = 823,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_15, 23041356991064, 1, Symbol_var(374504614), errors);
       __builtin_unreachable();
     }
 
   }
+  if(discard) return((void) 0, Void);
+  if(t -> result_scope) return Context_export_scope(t -> result_scope, NULL, t -> result);
   return t -> result;
 }
 
@@ -1393,6 +1429,8 @@ static void _finish_join(Thread thread){
   thread -> error_pool = NULL;
   if(thread -> error_scope) Scope_destroy(thread -> error_scope);
   thread -> error_scope = NULL;
+  if(thread -> result_scope) Scope_destroy(thread -> result_scope);
+  thread -> result_scope = NULL;
   thread -> result =((void) 0, Void);
   thread -> errors =((void) 0, Void);
   __atomic_store_n(& thread -> state, 703164744, __ATOMIC_SEQ_CST);
@@ -1453,9 +1491,9 @@ static void _batch_check_stop(void){
 
 static ParallelMap _parallel_map(Iter i, Pool pool, ThreadValueFn function, int workers){
   if(! function || workers <= 0){
-    String operation = pool ? _2 : _3;
+    String operation = pool ? _6 : _7;
     {
-      static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/thread.x",.function = "_parallel_map",.line = 810,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/thread.x",.function = "_parallel_map",.line = 867,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_16, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
       __builtin_unreachable();
     }
@@ -1596,11 +1634,11 @@ static Code _batch_without_callback(Code code){
       .values = _x2c_gensym_match_values_0, .capacity = 1
     }
     ;
-    {static MacroCaseSite _x2c_gensym_macro_site_2; if(Macro_case_capture_at(& _x2c_gensym_macro_site_2, _x2c_gensym_match_expr_0, _226, _29, & _x2c_gensym_match_capture_0)){Var x2c_match_value_0 =(_x2c_gensym_match_values_0[0]);
+    {static MacroCaseSite _x2c_gensym_macro_site_2; if(Macro_case_capture_at(& _x2c_gensym_macro_site_2, _x2c_gensym_match_expr_0, _230, _33, & _x2c_gensym_match_capture_0)){Var x2c_match_value_0 =(_x2c_gensym_match_values_0[0]);
     {
       Var jobs;
       jobs = x2c_match_value_0;
-      return cons(_32, cons(_229, cons(List_var(cons(_100, cons(_114, cons(List_var(cons(_58, cons(Macro_inserted(jobs, 1, 1), _242))), NULL)))), NULL)));
+      return cons(_36, cons(_233, cons(List_var(cons(_104, cons(_118, cons(List_var(cons(_62, cons(Macro_inserted(jobs, 1, 1), _246))), NULL)))), NULL)));
     }
     }}
   }
@@ -1635,36 +1673,36 @@ static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
 
 static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4){
   _x2c_gensym_defer_env_4 * _x2c_gensym_defer_data_4 =(_x2c_gensym_defer_env_4 *) _x2c_gensym_defer_opaque_4;
-  _finish_join((*(Thread *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_6));
-}
-
-static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5){
-  _x2c_gensym_defer_env_5 * _x2c_gensym_defer_data_5 =(_x2c_gensym_defer_env_5 *) _x2c_gensym_defer_opaque_5;
-  if(!(*(int *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_7)){
-    Error_policy_release((*(Thread *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_8) -> policy);
-    free((*(Thread *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_8));
+  if(!(*(int *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_6)){
+    Error_policy_release((*(Thread *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_7) -> policy);
+    free((*(Thread *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_7));
   }
 
 }
 
+static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5){
+  _x2c_gensym_defer_env_5 * _x2c_gensym_defer_data_5 =(_x2c_gensym_defer_env_5 *) _x2c_gensym_defer_opaque_5;
+  Error_pop((*(ErrorHandler *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_8));
+}
+
 static void _x2c_gensym_defer_cleanup_6(void * _x2c_gensym_defer_opaque_6){
   _x2c_gensym_defer_env_6 * _x2c_gensym_defer_data_6 =(_x2c_gensym_defer_env_6 *) _x2c_gensym_defer_opaque_6;
-  Error_pop((*(ErrorHandler *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_9));
+  Context_cleanup((*(Context *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_9));
 }
 
 static void _x2c_gensym_defer_cleanup_7(void * _x2c_gensym_defer_opaque_7){
   _x2c_gensym_defer_env_7 * _x2c_gensym_defer_data_7 =(_x2c_gensym_defer_env_7 *) _x2c_gensym_defer_opaque_7;
-  Context_cleanup((*(Context *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_10));
+  Error_pop((*(ErrorHandler *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_10));
 }
 
 static void _x2c_gensym_defer_cleanup_8(void * _x2c_gensym_defer_opaque_8){
   _x2c_gensym_defer_env_8 * _x2c_gensym_defer_data_8 =(_x2c_gensym_defer_env_8 *) _x2c_gensym_defer_opaque_8;
-  Error_pop((*(ErrorHandler *) _x2c_gensym_defer_data_8->_x2c_gensym_defer_capture_11));
+  x2c_pool_exchange((*(Pool *) _x2c_gensym_defer_data_8->_x2c_gensym_defer_capture_11));
 }
 
 static void _x2c_gensym_defer_cleanup_9(void * _x2c_gensym_defer_opaque_9){
   _x2c_gensym_defer_env_9 * _x2c_gensym_defer_data_9 =(_x2c_gensym_defer_env_9 *) _x2c_gensym_defer_opaque_9;
-  x2c_pool_exchange((*(Pool *) _x2c_gensym_defer_data_9->_x2c_gensym_defer_capture_12));
+  _finish_join((*(Thread *) _x2c_gensym_defer_data_9->_x2c_gensym_defer_capture_12));
 }
 
 static void _x2c_gensym_defer_cleanup_10(void * _x2c_gensym_defer_opaque_10){

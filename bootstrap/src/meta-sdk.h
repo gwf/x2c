@@ -66,6 +66,10 @@ Type Type_element(Type t);
 
 List Type_parameters(Type type);
 
+List Code_named_parameters(Var function);
+
+List x2c_header_declarations(String header_suffix);
+
 Type Type_return_type(Type t);
 
 String Type_reverse_name(String base, String participant);

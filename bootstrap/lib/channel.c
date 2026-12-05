@@ -2,7 +2,11 @@
 
 #define __GUARD_0xF74C1343__
 #include "common.h"
+#include "buffer.h"
 #include "cleanup.h"
+#include "context.h"
+#include "dispatch.h"
+#include "pool/pool.h"
 #include "thread.h"
 #include "iter.h"
 #include "protocols.h"
@@ -34,6 +38,11 @@ typedef struct ChannelWaits{
 }
 ChannelWaits;
 
+typedef struct ContainerParents{
+  Scope first, first_parent, second, second_parent;
+}
+ContainerParents;
+
 struct Channel{
   Scope lifetime;
   Symbol type;
@@ -64,6 +73,10 @@ static size_t _capacity(Var value);
 static void _send(Channel channel, Var value, int owned);
 
 static int _send_owned(Channel channel, ChannelMessage message, Var value);
+
+static void _restore_container(Var value, Scope payload, Scope previous, ContainerParents parents);
+
+static void _restore_exported(Var value, Scope payload, Scope previous, int moved);
 
 static void _lock(pthread_mutex_t * mutex);
 
@@ -99,9 +112,11 @@ static int _wait_for_commit(Channel channel, int sending, Thread * owner, Channe
 
 static ChannelMessage _message(Var value, int owned);
 
+static void * _owned_allocation(Var value);
+
 static int _container(Var value);
 
-static Scope _container_contents(Var value);
+static ContainerParents _container_parents(Var value);
 
 static void _move_container(Var value, Scope * destination);
 
@@ -125,28 +140,32 @@ static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0);
 
 typedef struct _x2c_gensym_defer_env_1{
   const void * _x2c_gensym_defer_capture_2;
-  const void * _x2c_gensym_defer_capture_3;
 }
 _x2c_gensym_defer_env_1;
 
 static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1);
 
 typedef struct _x2c_gensym_defer_env_2{
+  const void * _x2c_gensym_defer_capture_3;
   const void * _x2c_gensym_defer_capture_4;
+}
+_x2c_gensym_defer_env_2;
+
+static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2);
+
+typedef struct _x2c_gensym_defer_env_3{
   const void * _x2c_gensym_defer_capture_5;
   const void * _x2c_gensym_defer_capture_6;
   const void * _x2c_gensym_defer_capture_7;
   const void * _x2c_gensym_defer_capture_8;
   const void * _x2c_gensym_defer_capture_9;
   const void * _x2c_gensym_defer_capture_10;
+  const void * _x2c_gensym_defer_capture_11;
+  const void * _x2c_gensym_defer_capture_12;
 }
-_x2c_gensym_defer_env_2;
+_x2c_gensym_defer_env_3;
 
-static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2);
-
-int x2c_register_builtin_descriptor(Symbol, VarMethods);
-
-void x2c_register_descriptor(String, VarMethods);
+static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3);
 
 #include "exception.h"
 
@@ -260,7 +279,7 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _95 = cons(_91, _94);
   _96 = List_var(_95);
   _97 = Symbol_var(805770);
-  _98 = int_var(64);
+  _98 = int_var(72);
   _99 = cons(_98, NULL);
   _100 = cons(_97, _99);
   _101 = List_var(_100);
@@ -273,7 +292,7 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _108 = cons(_105, _107);
   _109 = List_var(_108);
   _110 = Symbol_var(1133019155420);
-  _111 = int_var(1803);
+  _111 = int_var(2003);
   _112 = cons(_111, NULL);
   _113 = cons(_110, _112);
   _114 = List_var(_113);
@@ -468,11 +487,11 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _303 = cons(_302, NULL);
   _304 = cons(_79, _303);
   _305 = List_var(_304);
-  _306 = int_var(65);
+  _306 = int_var(73);
   _307 = cons(_306, NULL);
   _308 = cons(_97, _307);
   _309 = List_var(_308);
-  _310 = int_var(1859);
+  _310 = int_var(2059);
   _311 = cons(_310, NULL);
   _312 = cons(_110, _311);
   _313 = List_var(_312);
@@ -551,7 +570,7 @@ Channel Channel_new(Var type, Var capacity){
     Var _x2c_gensym_literal_part_0 = String_var(String_join(NULL, cons(String_var(String_new("Channel.new")), NULL)));
     Var _x2c_gensym_literal_part_1 = String_var(String_join(NULL, cons(String_var(String_new("unknown element tag")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/channel.x",.function = "Channel_new",.line = 94,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/channel.x",.function = "Channel_new",.line = 102,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_0, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_0, Symbol_var(1218550748), _x2c_gensym_literal_part_1);
       __builtin_unreachable();
     }
@@ -602,7 +621,7 @@ Channel Channel_new(Var type, Var capacity){
 
 Scope Channel_scope(Channel channel){
   if(! channel){
-    static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/channel.x",.function = "Channel_scope",.line = 121,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/channel.x",.function = "Channel_scope",.line = 129,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_1, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.scope")), NULL))));
     __builtin_unreachable();
   }
@@ -641,7 +660,7 @@ Var Channel_var(Channel channel){
 
 Channel Var_channel(Var value){
   if(! Var_is(value, 6982365528)){
-    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/channel.x",.function = "Var_channel",.line = 183,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/channel.x",.function = "Var_channel",.line = 193,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_2, 4477479911782, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Var.channel")), NULL))));
     __builtin_unreachable();
   }
@@ -662,7 +681,7 @@ void Scope_transfer(Scope, Scope);
 
 Var Channel_receive(Channel channel){
   if(! channel){
-    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/channel.x",.function = "Channel_receive",.line = 203,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/channel.x",.function = "Channel_receive",.line = 215,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_3, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.receive")), NULL))));
     __builtin_unreachable();
   }
@@ -678,10 +697,29 @@ Var Channel_receive(Channel channel){
   }
   if(message) free(message);
   if(owned){
-    Scope transport = Scope_owner(Var_pointer(value));
+    Scope transport = Scope_owner(_owned_allocation(value));
     if(_container(value)){
       _move_container(value, destination);
       Scope_destroy(transport);
+    }
+    else if(Var_has_export_context(value)){
+      {
+        _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
+          0
+        }
+        ;
+        _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_2 =(const void *) & transport;
+        X2CCleanup _x2c_gensym_defer_record_1 ={
+          .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
+        }
+        ;
+        x2c_cleanup_push(& _x2c_gensym_defer_record_1);
+        {
+          value = Context_export_into(transport, NULL, destination, Pool_current(), value);
+        }
+        x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+      }
+
     }
     else Scope_transfer(transport, * destination);
   }
@@ -697,7 +735,7 @@ static void _drop(void * bytes){
   channel -> closed = 1;
   while(message){
     ChannelMessage next = message -> next;
-    if(message -> owned) Scope_destroy(Scope_owner(Var_pointer(message -> value)));
+    if(message -> owned) Scope_destroy(Scope_owner(_owned_allocation(message -> value)));
     free(message);
     message = next;
   }
@@ -778,7 +816,7 @@ static size_t _capacity(Var value){
     Var _x2c_gensym_literal_part_2 = String_var(String_join(NULL, cons(String_var(String_new("Channel.new")), NULL)));
     Var _x2c_gensym_literal_part_3 = String_var(String_join(NULL, cons(String_var(String_new("negative or non-integer capacity")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/channel.x",.function = "_capacity",.line = 254,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/channel.x",.function = "_capacity",.line = 272,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_4, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_2, Symbol_var(1218550748), _x2c_gensym_literal_part_3);
       __builtin_unreachable();
     }
@@ -791,51 +829,51 @@ Symbol Var_tag(Var);
 
 static void _send(Channel channel, Var value, int owned){
   if(! channel){
-    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/channel.x",.function = "_send",.line = 259,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/channel.x",.function = "_send",.line = 277,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_5, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))));
     __builtin_unreachable();
   }
   if(Var_is_void(value)){
-    static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/channel.x",.function = "_send",.line = 260,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/channel.x",.function = "_send",.line = 278,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_6, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))));
     __builtin_unreachable();
   }
   if(channel -> type != 45156 && Var_tag(value) != channel -> type){
-    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/channel.x",.function = "_send",.line = 262,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/channel.x",.function = "_send",.line = 280,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_7, 4477479911782, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))));
     __builtin_unreachable();
   }
-  if(owned && ! Var_pointer(value)){
-    static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/channel.x",.function = "_send",.line = 264,.runtime = 1};
+  if(owned && ! _owned_allocation(value)){
+    static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/channel.x",.function = "_send",.line = 282,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_8, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send_owned")), NULL))));
     __builtin_unreachable();
   }
   ChannelMessage message = NULL;
   int status = 0;
   {
-    _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
+    _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_2 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_2 =(const void *) & message;
-    _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_3 =(const void *) & status;
-    X2CCleanup _x2c_gensym_defer_record_1 ={
-      .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
+    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_3 =(const void *) & message;
+    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_4 =(const void *) & status;
+    X2CCleanup _x2c_gensym_defer_record_2 ={
+      .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_2
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_1);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_2);
     {
       if(channel -> capacity) message = _message(value, owned);
       status = owned ? _send_owned(channel, message, value) : channel -> capacity ? _buffer_send(channel, message) : _rendezvous(channel, 1, &(value), &(owned));
       if(status < 0) x2c_thread_cancel();
       if(! status){
-        static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/channel.x",.function = "_send",.line = 275,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/channel.x",.function = "_send",.line = 293,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_9, 4477477457162, 2, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))), Symbol_var(227514696), int_var(1));
         __builtin_unreachable();
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
   }
 
 }
@@ -843,49 +881,119 @@ static void _send(Channel channel, Var value, int owned){
 Scope Scope_parent(Scope);
 
 static int _send_owned(Channel channel, ChannelMessage message, Var value){
-  int container = _container(value), owned = 1, status = 0;
-  Scope owner = Scope_owner(Var_pointer(value));
-  Scope previous = container ? owner : Scope_parent(owner), payload = NULL;
-  Scope contents = container ? _container_contents(value) : NULL;
-  Scope contents_parent = contents ? Scope_parent(contents) : NULL;
-  if(container){
-    payload = Scope_new();
-    _move_container(value, & payload);
+  int container = _container(value);
+  int exporter = ! container && Var_has_export_context(value);
+  int owned = 1, status = 0, moved = 0;
+  Scope owner = Scope_owner(_owned_allocation(value));
+  Scope previous =(container || exporter) ? owner : Scope_parent(owner);
+  Scope payload = NULL;
+  ContainerParents parents = container ? _container_parents(value) :(ContainerParents){
+    0
   }
-  else{
-    payload = owner;
-    Scope_transfer(payload, NULL);
-  }
+  ;
   {
-    _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_2 ={
+    _x2c_gensym_defer_env_3 _x2c_gensym_macro_environment_3 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_4 =(const void *) & status;
-    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_5 =(const void *) & container;
-    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_6 =(const void *) & value;
-    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_7 =(const void *) & previous;
-    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_8 =(const void *) & contents;
-    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_9 =(const void *) & contents_parent;
-    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_10 =(const void *) & payload;
-    X2CCleanup _x2c_gensym_defer_record_2 ={
-      .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_2
+    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_5 =(const void *) & status;
+    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_6 =(const void *) & payload;
+    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_7 =(const void *) & container;
+    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_8 =(const void *) & value;
+    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_9 =(const void *) & previous;
+    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_10 =(const void *) & parents;
+    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_11 =(const void *) & exporter;
+    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_12 =(const void *) & moved;
+    X2CCleanup _x2c_gensym_defer_record_3 ={
+      .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_3
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_2);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_3);
     {
+      if(container){
+        payload = Scope_new();
+        _move_container(value, & payload);
+      }
+      else if(exporter){
+        payload = Scope_new();
+        Pool current = Pool_current(), root = Pool_root();
+        Pool private_pool = current != root ? current : NULL;
+        value = Context_export_into(owner, private_pool, & payload, root, value);
+        if(message) message -> value = value;
+        moved = 1;
+      }
+      else{
+        payload = owner;
+        Scope_transfer(payload, NULL);
+      }
       status = channel -> capacity ? _buffer_send(channel, message) : _rendezvous(channel, 1, &(value), &(owned));
       {
         int _x2c_gensym_return_value_1 = status;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
           return _x2c_gensym_return_value_1;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+  }
+
+}
+
+static void _restore_container(Var value, Scope payload, Scope previous, ContainerParents parents){
+  _move_container(value, & previous);
+  if(parents.first) Scope_transfer(parents.first, parents.first_parent);
+  if(parents.second) Scope_transfer(parents.second, parents.second_parent);
+  Scope_destroy(payload);
+}
+
+static void _restore_exported(Var value, Scope payload, Scope previous, int moved){
+  x2c_exception_escaped = & previous;
+  if(! moved){
+    Scope_destroy(payload);
+    return;
+  }
+  {
+    ExceptionFrame _x2c_gensym_exception_frame_1;
+    static MatchCaptureSite _x2c_gensym_macro_arms_1[1];
+    Var _x2c_gensym_macro_patterns_1[1];
+    static ErrorCatchSite _x2c_gensym_macro_site_1 ={
+      _x2c_gensym_macro_arms_1, -1, 1, ERROR_CATCH_PENDING, - 1
+    }
+    ;
+    if(x2c_error_catch_site_pending(& _x2c_gensym_macro_site_1)){
+      _x2c_gensym_macro_patterns_1[0] = List_var(cons(Symbol_var(58), cons(Symbol_var(54), NULL)));
+    }
+    volatile ErrorHandler _x2c_gensym_error_handler_1 = x2c_error_catch_site_push(& _x2c_gensym_exception_frame_1, & _x2c_gensym_macro_site_1, _x2c_gensym_macro_patterns_1);
+    x2c_exception_push(& _x2c_gensym_exception_frame_1);
+    if(! sigsetjmp(_x2c_gensym_exception_frame_1.env, 0)){
+      Context_export_into(payload, NULL, & previous, Pool_root(), value);
+      Scope_destroy(payload);
+    }
+    else{
+      x2c_exception_landed(& _x2c_gensym_exception_frame_1);
+      if(x2c_exception_is_error_target(& _x2c_gensym_exception_frame_1)){
+        int _x2c_gensym_macro_selected_1 = x2c_error_catch_selected(_x2c_gensym_error_handler_1);
+        x2c_error_catch_detach(_x2c_gensym_error_handler_1);
+        x2c_exception_mark_handled(& _x2c_gensym_exception_frame_1);
+        if(_x2c_gensym_macro_selected_1 == 0){
+          Scope_transfer(payload, previous);
+        }
+
+      }
+      else{
+        x2c_error_catch_close(_x2c_gensym_error_handler_1);
+        _x2c_gensym_error_handler_1 = NULL;
+        x2c_exception_leave(& _x2c_gensym_exception_frame_1);
+        __builtin_unreachable();
+      }
+
+    }
+    x2c_error_catch_close(_x2c_gensym_error_handler_1);
+    _x2c_gensym_error_handler_1 = NULL;
+    x2c_exception_leave(& _x2c_gensym_exception_frame_1);
   }
 
 }
@@ -1082,7 +1190,7 @@ static int _wait_for_commit(Channel channel, int sending, Thread * owner, Channe
 static ChannelMessage _message(Var value, int owned){
   ChannelMessage message = malloc(sizeof(struct ChannelMessage));
   if(! message){
-    static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/channel.x",.function = "_message",.line = 488,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/channel.x",.function = "_message",.line = 529,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_10, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))));
     __builtin_unreachable();
   }
@@ -1093,17 +1201,37 @@ static ChannelMessage _message(Var value, int owned){
   return message;
 }
 
-static int _container(Var value){
-  return Var_is(value, 3313778) || Var_is(value, 26720);
+static Block Bytes_block(Bytes);
+
+static void * _owned_allocation(Var value){
+  return Var_is_row(value, 8, 7, 3) ?(void *) Bytes_block(Var_bytes_payload(value)) : Var_pointer(value);
 }
 
-static Scope _container_contents(Var value){
+static int _container(Var value){
+  return Var_is(value, 3313778) || Var_is(value, 26720) || Var_is_row(value, 8, 7, 1) || Var_is_row(value, 8, 7, 3) || Var_is_row(value, 8, 7, 2);
+}
+
+static ContainerParents _container_parents(Var value){
+  ContainerParents parents ={
+    0
+  }
+  ;
   if(Var_is(value, 26720)){
     Map map = Var_map_payload(value);
-    return map -> scope;
+    parents.first = map -> scope;
   }
-  Block array = Var_pointer(value);
-  return array -> lifetime;
+  else if(Var_is_row(value, 8, 7, 2)){
+    Buffer buf = Var_buffer_payload(value);
+    parents.first = Block_truth(buf -> content) ? buf -> content -> lifetime : NULL;
+    parents.second = Block_truth(buf -> indents) ? buf -> indents -> lifetime : NULL;
+  }
+  else{
+    Block block = _owned_allocation(value);
+    parents.first = block -> lifetime;
+  }
+  if(parents.first) parents.first_parent = Scope_parent(parents.first);
+  if(parents.second) parents.second_parent = Scope_parent(parents.second);
+  return parents;
 }
 
 void Map_move_to(Map, Scope *);
@@ -1115,9 +1243,13 @@ static void _move_container(Var value, Scope * destination){
     Map map = Var_map_payload(value);
     Map_move_to(map, destination);
   }
+  else if(Var_is_row(value, 8, 7, 2)){
+    Buffer buf = Var_buffer_payload(value);
+    Buffer_move_to(buf, destination);
+  }
   else{
-    Block array = Var_pointer(value);
-    Block_move_to(array, destination);
+    Block block = _owned_allocation(value);
+    Block_move_to(block, destination);
   }
 
 }
@@ -1140,7 +1272,7 @@ static Code _new_empty(Code code){
       0
     }
     ;
-    {static MacroCaseSite _x2c_gensym_macro_site_1; if(Macro_case_capture_at(& _x2c_gensym_macro_site_1, _x2c_gensym_match_expr_0, _156, NULL, & _x2c_gensym_match_capture_0)){{
+    {static MacroCaseSite _x2c_gensym_macro_site_2; if(Macro_case_capture_at(& _x2c_gensym_macro_site_2, _x2c_gensym_match_expr_0, _156, NULL, & _x2c_gensym_match_capture_0)){{
       return _201;
     }
     }}
@@ -1158,7 +1290,7 @@ static Code _new_one(Code code){
       .values = _x2c_gensym_match_values_1, .capacity = 1
     }
     ;
-    {static MacroCaseSite _x2c_gensym_macro_site_2; if(Macro_case_capture_at(& _x2c_gensym_macro_site_2, _x2c_gensym_match_expr_1, _335, _209, & _x2c_gensym_match_capture_1)){Var x2c_match_value_0 =(_x2c_gensym_match_values_1[0]);
+    {static MacroCaseSite _x2c_gensym_macro_site_3; if(Macro_case_capture_at(& _x2c_gensym_macro_site_3, _x2c_gensym_match_expr_1, _335, _209, & _x2c_gensym_match_capture_1)){Var x2c_match_value_0 =(_x2c_gensym_match_values_1[0]);
     {
       Var value;
       value = x2c_match_value_0;
@@ -1180,18 +1312,20 @@ static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0){
 
 static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1){
   _x2c_gensym_defer_env_1 * _x2c_gensym_defer_data_1 =(_x2c_gensym_defer_env_1 *) _x2c_gensym_defer_opaque_1;
-  if((*(ChannelMessage *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_2) &&(*(int *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_3) != 1) free((*(ChannelMessage *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_2));
+  Scope_destroy((*(Scope *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_2));
 }
 
 static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2){
   _x2c_gensym_defer_env_2 * _x2c_gensym_defer_data_2 =(_x2c_gensym_defer_env_2 *) _x2c_gensym_defer_opaque_2;
-  if((*(int *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_4) != 1){
-    if((*(int *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_5)){
-      _move_container((*(Var *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_6), &(*(Scope *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_7));
-      if((*(Scope *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_8)) Scope_transfer((*(Scope *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_8), (*(Scope *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_9));
-      Scope_destroy((*(Scope *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_10));
-    }
-    else Scope_transfer((*(Scope *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_10), (*(Scope *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_7));
+  if((*(ChannelMessage *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_3) &&(*(int *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_4) != 1) free((*(ChannelMessage *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_3));
+}
+
+static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
+  _x2c_gensym_defer_env_3 * _x2c_gensym_defer_data_3 =(_x2c_gensym_defer_env_3 *) _x2c_gensym_defer_opaque_3;
+  if((*(int *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_5) != 1 &&(*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_6)){
+    if((*(int *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_7)) _restore_container((*(Var *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_8), (*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_6), (*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_9), (*(ContainerParents *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_10));
+    else if((*(int *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_11)) _restore_exported((*(Var *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_8), (*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_6), (*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_9), (*(int *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_12));
+    else Scope_transfer((*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_6), (*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_9));
   }
 
 }

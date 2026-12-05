@@ -44,6 +44,18 @@ MapSubInt MapSubInt_new_capacity(unsigned capacity);
 
 void MapSubInt_increment(MapSubInt map, Substr word);
 
+unsigned MapSubInt_len(MapSubInt map);
+
+int MapSubInt_getindex(MapSubInt map, Substr key);
+
+int MapSubInt_get(MapSubInt map, Substr key);
+
+int MapSubInt_getdefault(MapSubInt map, Substr key, int defval);
+
+int MapSubInt_try_get(MapSubInt map, Substr key, int * out);
+
+int MapSubInt_contains(MapSubInt map, Substr key);
+
 Map MapSubInt_strings(MapSubInt map);
 
 int MapSubInt_try_next(MapSubInt map, unsigned * cursor, Substr * word, int * count);

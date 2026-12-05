@@ -102,9 +102,12 @@ String File_readblock(File file, long size);
 String File_string_close(File file);
 FileReadStatus File_read_into(File f, Block dest);
 int File_write_all(File file, const void * ptr, size_t size);
+int File_write_buffer(File file, Buffer buf);
 int File_copy_to(File source, File output, size_t * copied);
 Iter File_iter(File file, Iter dest);
+int Buffer_try_next(File file, int * cursor, Buffer * out);
 FileReadStatus File_readline_into(File f, Block dest);
+FileReadStatus File_readline_buffer(File f, Buffer dest);
 static inline char * File_gets(File f, char * str, int size){
   return fgets(str, size, f);
 }

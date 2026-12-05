@@ -160,7 +160,9 @@ static inline int File_stat(File file, struct stat * buf){
 static String _text(const void * bytes, size_t length);
 static int _string_allocation(size_t length);
 static void _validate_text(const void * bytes, size_t length);
-static inline void _block_putc(Block block, unsigned char value);
+static int _read_raw_line(File f, Block dest, int * error);
+static int _read_text_line(File f, Buffer dest, int * error, int * nul);
+static void _sync_line_state(Buffer dest);
 static String _finish_text(String text, size_t length);
 static void _check_read(File file);
 static String _regular_text(File file, size_t requested);
@@ -191,25 +193,35 @@ typedef struct _x2c_gensym_defer_env_3{
 _x2c_gensym_defer_env_3;
 static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3);
 typedef struct _x2c_gensym_defer_env_4{
-  const void * _x2c_gensym_defer_capture_4;
+  const void * _x2c_gensym_defer_capture_4;  const void * _x2c_gensym_defer_capture_5;  const void * _x2c_gensym_defer_capture_6;  const void * _x2c_gensym_defer_capture_7;
 }
 _x2c_gensym_defer_env_4;
 static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4);
 typedef struct _x2c_gensym_defer_env_5{
-  const void * _x2c_gensym_defer_capture_5;
+  const void * _x2c_gensym_defer_capture_8;
 }
 _x2c_gensym_defer_env_5;
 static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5);
 typedef struct _x2c_gensym_defer_env_6{
-  const void * _x2c_gensym_defer_capture_6;  const void * _x2c_gensym_defer_capture_7;
+  const void * _x2c_gensym_defer_capture_9;
 }
 _x2c_gensym_defer_env_6;
 static void _x2c_gensym_defer_cleanup_6(void * _x2c_gensym_defer_opaque_6);
 typedef struct _x2c_gensym_defer_env_7{
-  const void * _x2c_gensym_defer_capture_8;  const void * _x2c_gensym_defer_capture_9;  const void * _x2c_gensym_defer_capture_10;
+  const void * _x2c_gensym_defer_capture_10;
 }
 _x2c_gensym_defer_env_7;
 static void _x2c_gensym_defer_cleanup_7(void * _x2c_gensym_defer_opaque_7);
+typedef struct _x2c_gensym_defer_env_8{
+  const void * _x2c_gensym_defer_capture_11;  const void * _x2c_gensym_defer_capture_12;
+}
+_x2c_gensym_defer_env_8;
+static void _x2c_gensym_defer_cleanup_8(void * _x2c_gensym_defer_opaque_8);
+typedef struct _x2c_gensym_defer_env_9{
+  const void * _x2c_gensym_defer_capture_13;  const void * _x2c_gensym_defer_capture_14;  const void * _x2c_gensym_defer_capture_15;
+}
+_x2c_gensym_defer_env_9;
+static void _x2c_gensym_defer_cleanup_9(void * _x2c_gensym_defer_opaque_9);
 void File_initialize(void);
 void File_cleanup(File _x2c_gensym_macro_value_0){
   if(! _init_guard_) File_initialize();  File_close(_x2c_gensym_macro_value_0);
@@ -302,6 +314,10 @@ int File_write_all(File file, const void * ptr, size_t size){
   if(! _init_guard_) File_initialize();  if(! file ||(! ptr && size)) return 0;  _write_bytes(file, ptr, size, NULL);  return 1;
 }
 
+int File_write_buffer(File file, Buffer buf){
+  if(! _init_guard_) File_initialize();  if(! file) return 0;  if(! Buffer_truth(buf)) return 1;  return File_write_all(file, buf -> content -> bytes, buf -> content -> length);
+}
+
 int File_copy_to(File source, File output, size_t * copied){
   if(! _init_guard_) File_initialize();  if(copied)(* copied) = 0;  if(! source || ! output) return 0;  unsigned char bytes[BUFSIZ];  size_t count;  while((count = fread(bytes, 1, sizeof(bytes), source)) > 0) _write_bytes(output, bytes, count, copied);  _check_read(source);  return 1;
 }
@@ -334,26 +350,53 @@ Iter File_iter(File file, Iter dest){
 
 }
 
-FileReadStatus File_readline_into(File f, Block dest){
-  if(! _init_guard_) File_initialize();  if(! f || dest == NULL || dest -> width != sizeof(char)) return 11703268;  Block_clear(dest);  int failed, error; {
-    flockfile(f); {
-      _x2c_gensym_defer_env_4 _x2c_gensym_macro_environment_4 ={
-        0
-      }
-      ;  _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_4 =(const void *) & f;  X2CCleanup _x2c_gensym_defer_record_4 ={
-        .fn = _x2c_gensym_defer_cleanup_4, .env = & _x2c_gensym_macro_environment_4
-      }
-      ;  x2c_cleanup_push(& _x2c_gensym_defer_record_4); {
-        int c;  while((c = getc_unlocked(f)) != EOF){
-          _block_putc(dest, (unsigned char) c);  if(c == '\n') break;
+FileReadStatus File_readline_buffer(File f, Buffer dest);
+int Buffer_try_next(File file, int * cursor, Buffer * out){
+  if(! _init_guard_) File_initialize();  if((* cursor) < 0) return 0;  if(! file){
+    if((* cursor) > 0 &&(* out) != NULL) Buffer_free((* out)); (* out) = NULL; (* cursor) = - 1;  return 0;
+  }
+  int fresh = !(* cursor);  if(! fresh &&(* out) == NULL) return 0;  Buffer line = fresh ? Buffer_new(NULL) :(* out);  int keep = 0; {
+    _x2c_gensym_defer_env_4 _x2c_gensym_macro_environment_4 ={
+      0
+    }
+    ;  _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_4 =(const void *) & keep;  _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_5 =(const void *) & line;  _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_6 =(const void *) & out;  _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_7 =(const void *) & cursor;  X2CCleanup _x2c_gensym_defer_record_4 ={
+      .fn = _x2c_gensym_defer_cleanup_4, .env = & _x2c_gensym_macro_environment_4
+    }
+    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_4); {
+      if(fresh) Buffer_reserve(line, BUFSIZ);  if(File_readline_buffer(file, line) != 265474){
+        int _x2c_gensym_return_value_4 = 0; {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_4);  return _x2c_gensym_return_value_4;
         }
-        failed = ferror(f);  error = failed ? errno : 0;
+
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
+      (* out) = line; (* cursor) = 1;  keep = 1; {
+        int _x2c_gensym_return_value_5 = 1; {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_4);  return _x2c_gensym_return_value_5;
+        }
+
+      }
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
+  }
+
+}
+
+FileReadStatus File_readline_into(File f, Block dest){
+  if(! _init_guard_) File_initialize();  if(! f || dest == NULL || dest -> width != sizeof(char)) return 11703268;  Block_clear(dest);  int error = 0;  if(_read_raw_line(f, dest, &(error))) x2c_io_fail(Symbol_var(1189960), error);  return dest -> length ? 265474 : 11212;
+}
+
+FileReadStatus File_readline_buffer(File f, Buffer dest){
+  if(! _init_guard_) File_initialize();  if(! f || dest == NULL) return 11703268;  Buffer_clear(dest);  int error = 0, nul = 0;  int failed = _read_text_line(f, dest, &(error), &(nul));  if(nul){
+    Buffer_clear(dest); {
+      Var _x2c_gensym_literal_part_1 = String_var(String_join(NULL, cons(String_var(String_new("File.readline_buffer")), NULL)));  Var _x2c_gensym_literal_part_2 = String_var(String_join(NULL, cons(String_var(String_new("embedded NUL")), NULL))); {
+        static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/file.x",.function = "File_readline_buffer",.line = 288,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_1, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_1, Symbol_var(1218550748), _x2c_gensym_literal_part_2);  __builtin_unreachable();
+      }
+
     }
 
   }
-  if(failed) x2c_io_fail(Symbol_var(1189960), error);  return dest -> length ? 265474 : 11212;
+  _sync_line_state(dest);  if(failed) x2c_io_fail(Symbol_var(1189960), error);  return dest -> content -> length ? 265474 : 11212;
 }
 
 int File_printf(File file, const char * format, ...){
@@ -392,13 +435,13 @@ String File_string(File file){
     _x2c_gensym_defer_env_5 _x2c_gensym_macro_environment_5 ={
       0
     }
-    ;  _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_5 =(const void *) & _x2c_gensym_macro_acquired_1;  X2CCleanup _x2c_gensym_defer_record_5 ={
+    ;  _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_8 =(const void *) & _x2c_gensym_macro_acquired_1;  X2CCleanup _x2c_gensym_defer_record_5 ={
       .fn = _x2c_gensym_defer_cleanup_5, .env = & _x2c_gensym_macro_environment_5
     }
     ;  x2c_cleanup_push(& _x2c_gensym_defer_record_5); {
       _append_rest(content, file); {
-        String _x2c_gensym_return_value_4 = _text(content -> bytes, content -> length); {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_5);  return _x2c_gensym_return_value_4;
+        String _x2c_gensym_return_value_6 = _text(content -> bytes, content -> length); {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_5);  return _x2c_gensym_return_value_6;
         }
 
       }
@@ -424,7 +467,7 @@ File File_open(const char * path, const char * mode){
 
 File File_fdopen(int fildes, const char * mode){
   if(! _init_guard_) File_initialize();  if(! mode){
-    static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/file.x",.function = "File_fdopen",.line = 395,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_1, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(412057948));  __builtin_unreachable();
+    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/file.x",.function = "File_fdopen",.line = 452,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_2, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(412057948));  __builtin_unreachable();
   }
   File file = fdopen(fildes, mode);  if(file) return file;  int error = errno;  x2c_io_fail(Symbol_var(412057948), error);
 }
@@ -432,24 +475,24 @@ File File_fdopen(int fildes, const char * mode){
 _Noreturn void File_path_error(Var operation, String path, int error);
 File File_popen(const char * cmd, const char * mode){
   if(! _init_guard_) File_initialize();  if(! cmd || ! mode){
-    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/file.x",.function = "File_popen",.line = 410,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_2, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(34570588));  __builtin_unreachable();
+    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/file.x",.function = "File_popen",.line = 467,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_3, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(34570588));  __builtin_unreachable();
   }
   File file = popen(cmd, mode);  if(file) return file;  int error = errno;  File_path_error(Symbol_var(34570588), String_new(cmd), error);
 }
 
 File File_reopen(File file, const char * path, const char * mode){
   if(! _init_guard_) File_initialize();  if(! file || ! path || ! mode){
-    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/file.x",.function = "File_reopen",.line = 425,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_3, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(1219461468));  __builtin_unreachable();
+    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/file.x",.function = "File_reopen",.line = 482,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_4, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(1219461468));  __builtin_unreachable();
   }
   File opened = freopen(path, mode, file);  if(opened) return opened;  int error = errno;  File_path_error(Symbol_var(1219461468), String_new(path), error);
 }
 
 _Noreturn void File_path_error(Var operation, String path, int error){
   if(! _init_guard_) File_initialize();  if(error == ENOENT){
-    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/file.x",.function = "File_path_error",.line = 439,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_4, 31862161386376, 3, Symbol_var(34096809266140), operation, Symbol_var(1051920), String_var(path), Symbol_var(11703198), int_var(error));  __builtin_unreachable();
+    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/file.x",.function = "File_path_error",.line = 496,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_5, 31862161386376, 3, Symbol_var(34096809266140), operation, Symbol_var(1051920), String_var(path), Symbol_var(11703198), int_var(error));  __builtin_unreachable();
   }
   {
-    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/file.x",.function = "File_path_error",.line = 440,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_5, 20399393368, 3, Symbol_var(34096809266140), operation, Symbol_var(1051920), String_var(path), Symbol_var(11703198), int_var(error));  __builtin_unreachable();
+    static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/file.x",.function = "File_path_error",.line = 497,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_6, 20399393368, 3, Symbol_var(34096809266140), operation, Symbol_var(1051920), String_var(path), Symbol_var(11703198), int_var(error));  __builtin_unreachable();
   }
 
 }
@@ -464,26 +507,97 @@ static String _text(const void * bytes, size_t length){
 
 static int _string_allocation(size_t length){
   if(length >= INT_MAX){
-    static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/file.x",.function = "_string_allocation",.line = 460,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_6, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(length));  __builtin_unreachable();
+    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/file.x",.function = "_string_allocation",.line = 517,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_7, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(length));  __builtin_unreachable();
   }
   return(int) length + 1;
 }
 
 static void _validate_text(const void * bytes, size_t length){
   if(! length) return;  if(memchr(bytes, '\0', length)){
-    Var _x2c_gensym_literal_part_1 = String_var(String_join(NULL, cons(String_var(String_new("File.text")), NULL)));  Var _x2c_gensym_literal_part_2 = String_var(String_join(NULL, cons(String_var(String_new("embedded NUL")), NULL))); {
-      static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/file.x",.function = "_validate_text",.line = 468,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_7, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_1, Symbol_var(1218550748), _x2c_gensym_literal_part_2);  __builtin_unreachable();
+    Var _x2c_gensym_literal_part_3 = String_var(String_join(NULL, cons(String_var(String_new("File.text")), NULL)));  Var _x2c_gensym_literal_part_4 = String_var(String_join(NULL, cons(String_var(String_new("embedded NUL")), NULL))); {
+      static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/file.x",.function = "_validate_text",.line = 525,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_8, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_3, Symbol_var(1218550748), _x2c_gensym_literal_part_4);  __builtin_unreachable();
     }
 
   }
 
 }
 
-static inline void _block_putc(Block block, unsigned char value){
-  if(block -> length == SIZE_MAX){
-    static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/file.x",.function = "_block_putc",.line = 472,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_8, 1358596898646632, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("File.block")), NULL))));  __builtin_unreachable();
+static int _read_raw_line(File f, Block dest, int * error){
+  flockfile(f); {
+    _x2c_gensym_defer_env_6 _x2c_gensym_macro_environment_6 ={
+      0
+    }
+    ;  _x2c_gensym_macro_environment_6._x2c_gensym_defer_capture_9 =(const void *) & f;  X2CCleanup _x2c_gensym_defer_record_6 ={
+      .fn = _x2c_gensym_defer_cleanup_6, .env = & _x2c_gensym_macro_environment_6
+    }
+    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_6); {
+      unsigned char chunk[1024];  size_t count = 0;  int c;  while((c = getc_unlocked(f)) != EOF){
+        chunk[count ++] =(unsigned char) c;  if(c == '\n'){
+          Block_append(dest, chunk, count);  count = 0;  break;
+        }
+        if(count == sizeof(chunk)){
+          Block_append(dest, chunk, count);  count = 0;
+        }
+
+      }
+      if(count) Block_append(dest, chunk, count);  int failed = ferror(f); (* error) = failed ? errno : 0; {
+        int _x2c_gensym_return_value_7 = failed; {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_6);  return _x2c_gensym_return_value_7;
+        }
+
+      }
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
   }
-  size_t expected = block -> length + 1;  if(block -> length == block -> cap) Block_reserve(block, expected); ((unsigned char *) block -> bytes)[block -> length] = value;  block -> length = expected;
+
+}
+
+static int _read_text_line(File f, Buffer dest, int * error, int * nul){
+  flockfile(f); {
+    _x2c_gensym_defer_env_7 _x2c_gensym_macro_environment_7 ={
+      0
+    }
+    ;  _x2c_gensym_macro_environment_7._x2c_gensym_defer_capture_10 =(const void *) & f;  X2CCleanup _x2c_gensym_defer_record_7 ={
+      .fn = _x2c_gensym_defer_cleanup_7, .env = & _x2c_gensym_macro_environment_7
+    }
+    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_7); {
+      char chunk[1024];  size_t count = 0;  int c;  while((c = getc_unlocked(f)) != EOF){
+        if(! c){
+          (* nul) = 1; {
+            int _x2c_gensym_return_value_8 = 0; {
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_7);  return _x2c_gensym_return_value_8;
+            }
+
+          }
+
+        }
+        chunk[count ++] =(char) c;  if(c == '\n'){
+          Block_append(dest -> content, chunk, count);  count = 0;  break;
+        }
+        if(count == sizeof(chunk)){
+          Block_append(dest -> content, chunk, count);  count = 0;
+        }
+
+      }
+      if(count) Block_append(dest -> content, chunk, count);  int failed = ferror(f); (* error) = failed ? errno : 0; {
+        int _x2c_gensym_return_value_9 = failed; {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_7);  return _x2c_gensym_return_value_9;
+        }
+
+      }
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_7);
+  }
+
+}
+
+static void _sync_line_state(Buffer dest){
+  size_t length = dest -> content -> length;  const char * bytes = dest -> content -> bytes;  if(! length || bytes[length - 1] == '\n'){
+    dest -> pos = dest -> _indent = 0;  return;
+  }
+  size_t spaces = 0;  while(spaces < length && bytes[spaces] == ' ') spaces ++;  dest -> pos = length;  dest -> _indent = spaces;
 }
 
 static String _finish_text(String text, size_t length){
@@ -496,34 +610,34 @@ static void _check_read(File file){
 
 static String _regular_text(File file, size_t requested){
   int allocation = _string_allocation(requested);  String first = String_malloc(allocation);  Block content = NULL; {
-    _x2c_gensym_defer_env_6 _x2c_gensym_macro_environment_6 ={
+    _x2c_gensym_defer_env_8 _x2c_gensym_macro_environment_8 ={
       0
     }
-    ;  _x2c_gensym_macro_environment_6._x2c_gensym_defer_capture_6 =(const void *) & first;  _x2c_gensym_macro_environment_6._x2c_gensym_defer_capture_7 =(const void *) & content;  X2CCleanup _x2c_gensym_defer_record_6 ={
-      .fn = _x2c_gensym_defer_cleanup_6, .env = & _x2c_gensym_macro_environment_6
+    ;  _x2c_gensym_macro_environment_8._x2c_gensym_defer_capture_11 =(const void *) & first;  _x2c_gensym_macro_environment_8._x2c_gensym_defer_capture_12 =(const void *) & content;  X2CCleanup _x2c_gensym_defer_record_8 ={
+      .fn = _x2c_gensym_defer_cleanup_8, .env = & _x2c_gensym_macro_environment_8
     }
-    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_6); {
+    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_8); {
       size_t count = fread(first, 1, requested, file);  _check_read(file);  int next = count < requested ? EOF : _probe(file);  if(next == EOF){
         String text = _finish_text(first, count);  first = NULL; {
-          String _x2c_gensym_return_value_5 = text; {
-            x2c_cleanup_leave(& _x2c_gensym_defer_record_6);  return _x2c_gensym_return_value_5;
+          String _x2c_gensym_return_value_10 = text; {
+            x2c_cleanup_leave(& _x2c_gensym_defer_record_8);  return _x2c_gensym_return_value_10;
           }
 
         }
 
       }
       content = Block_new(sizeof(char));  if(count >= INT_MAX - 1){
-        static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/file.x",.function = "_regular_text",.line = 512,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_9, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(count));  __builtin_unreachable();
+        static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/file.x",.function = "_regular_text",.line = 626,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_9, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(count));  __builtin_unreachable();
       }
-      _append_text(content, first, count);  String_free(first);  first = NULL;  _block_putc(content, (unsigned char) next);  _append_rest(content, file); {
-        String _x2c_gensym_return_value_6 = _text(content -> bytes, content -> length); {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_6);  return _x2c_gensym_return_value_6;
+      _append_text(content, first, count);  String_free(first);  first = NULL;  unsigned char byte =(unsigned char) next;  Block_append(content, & byte, 1);  _append_rest(content, file); {
+        String _x2c_gensym_return_value_11 = _text(content -> bytes, content -> length); {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_8);  return _x2c_gensym_return_value_11;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_8);
   }
 
 }
@@ -539,7 +653,7 @@ static void _append_rest(Block content, File file){
 static void _append_text(Block content, const void * bytes, size_t count){
   if(count >= INT_MAX - content -> length){
     size_t size = content -> length + count; {
-      static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/file.x",.function = "_append_text",.line = 537,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_10, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(size));  __builtin_unreachable();
+      static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/file.x",.function = "_append_text",.line = 652,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_10, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(size));  __builtin_unreachable();
     }
 
   }
@@ -576,35 +690,35 @@ static void _write_bytes(File file, const void * ptr, size_t size, size_t * writ
 
 static int _next_line(Iter iter, Var * out){
   File file = Var_file_payload(iter -> obj);  Block line = Var_block_payload(iter -> state);  if(line == NULL) return 0;  int keep = 0; {
-    _x2c_gensym_defer_env_7 _x2c_gensym_macro_environment_7 ={
+    _x2c_gensym_defer_env_9 _x2c_gensym_macro_environment_9 ={
       0
     }
-    ;  _x2c_gensym_macro_environment_7._x2c_gensym_defer_capture_8 =(const void *) & keep;  _x2c_gensym_macro_environment_7._x2c_gensym_defer_capture_9 =(const void *) & line;  _x2c_gensym_macro_environment_7._x2c_gensym_defer_capture_10 =(const void *) & iter;  X2CCleanup _x2c_gensym_defer_record_7 ={
-      .fn = _x2c_gensym_defer_cleanup_7, .env = & _x2c_gensym_macro_environment_7
+    ;  _x2c_gensym_macro_environment_9._x2c_gensym_defer_capture_13 =(const void *) & keep;  _x2c_gensym_macro_environment_9._x2c_gensym_defer_capture_14 =(const void *) & line;  _x2c_gensym_macro_environment_9._x2c_gensym_defer_capture_15 =(const void *) & iter;  X2CCleanup _x2c_gensym_defer_record_9 ={
+      .fn = _x2c_gensym_defer_cleanup_9, .env = & _x2c_gensym_macro_environment_9
     }
-    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_7); {
+    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_9); {
       FileReadStatus status = File_readline_into(file, line);  if(status != 265474){
-        int _x2c_gensym_return_value_7 = 0; {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_7);  return _x2c_gensym_return_value_7;
+        int _x2c_gensym_return_value_12 = 0; {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_9);  return _x2c_gensym_return_value_12;
         }
 
       }
       * out = String_var(_text(line -> bytes, line -> length));  keep = 1; {
-        int _x2c_gensym_return_value_8 = 1; {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_7);  return _x2c_gensym_return_value_8;
+        int _x2c_gensym_return_value_13 = 1; {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_9);  return _x2c_gensym_return_value_13;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_7);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_9);
   }
 
 }
 
 static File _open_path(const char * path, const char * mode, Symbol op){
   if(! path || ! mode){
-    static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/file.x",.function = "_open_path",.line = 577,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_11, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(op));  __builtin_unreachable();
+    static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/file.x",.function = "_open_path",.line = 692,.runtime = 1};  x2c_error_raise_n(& _x2c_gensym_error_site_11, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(op));  __builtin_unreachable();
   }
   File file = fopen(path, mode);  if(file) return file;  int error = errno;  File_path_error(Symbol_var(op), String_new(path), error);
 }
@@ -626,23 +740,34 @@ static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
 }
 
 static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4){
-  _x2c_gensym_defer_env_4 * _x2c_gensym_defer_data_4 =(_x2c_gensym_defer_env_4 *) _x2c_gensym_defer_opaque_4;  funlockfile((*(File *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_4));
-}
-
-static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5){
-  _x2c_gensym_defer_env_5 * _x2c_gensym_defer_data_5 =(_x2c_gensym_defer_env_5 *) _x2c_gensym_defer_opaque_5;  Block_cleanup((*(const Block *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_5));
-}
-
-static void _x2c_gensym_defer_cleanup_6(void * _x2c_gensym_defer_opaque_6){
-  _x2c_gensym_defer_env_6 * _x2c_gensym_defer_data_6 =(_x2c_gensym_defer_env_6 *) _x2c_gensym_defer_opaque_6; {
-    if((*(String *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_6) != NULL) String_free((*(String *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_6));  if((*(Block *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_7) != NULL) Block_free((*(Block *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_7));
+  _x2c_gensym_defer_env_4 * _x2c_gensym_defer_data_4 =(_x2c_gensym_defer_env_4 *) _x2c_gensym_defer_opaque_4;  if(!(*(int *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_4)){
+    Buffer_free((*(Buffer *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_5)); (*(*(Buffer * *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_6)) = NULL; (*(*(int * *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_7)) = - 1;
   }
 
 }
 
+static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5){
+  _x2c_gensym_defer_env_5 * _x2c_gensym_defer_data_5 =(_x2c_gensym_defer_env_5 *) _x2c_gensym_defer_opaque_5;  Block_cleanup((*(const Block *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_8));
+}
+
+static void _x2c_gensym_defer_cleanup_6(void * _x2c_gensym_defer_opaque_6){
+  _x2c_gensym_defer_env_6 * _x2c_gensym_defer_data_6 =(_x2c_gensym_defer_env_6 *) _x2c_gensym_defer_opaque_6;  funlockfile((*(File *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_9));
+}
+
 static void _x2c_gensym_defer_cleanup_7(void * _x2c_gensym_defer_opaque_7){
-  _x2c_gensym_defer_env_7 * _x2c_gensym_defer_data_7 =(_x2c_gensym_defer_env_7 *) _x2c_gensym_defer_opaque_7;  if(!(*(int *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_8)){
-    Block_free((*(Block *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_9)); (*(Iter *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_10) -> state =((void) 0, Void);
+  _x2c_gensym_defer_env_7 * _x2c_gensym_defer_data_7 =(_x2c_gensym_defer_env_7 *) _x2c_gensym_defer_opaque_7;  funlockfile((*(File *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_10));
+}
+
+static void _x2c_gensym_defer_cleanup_8(void * _x2c_gensym_defer_opaque_8){
+  _x2c_gensym_defer_env_8 * _x2c_gensym_defer_data_8 =(_x2c_gensym_defer_env_8 *) _x2c_gensym_defer_opaque_8; {
+    if((*(String *) _x2c_gensym_defer_data_8->_x2c_gensym_defer_capture_11) != NULL) String_free((*(String *) _x2c_gensym_defer_data_8->_x2c_gensym_defer_capture_11));  if((*(Block *) _x2c_gensym_defer_data_8->_x2c_gensym_defer_capture_12) != NULL) Block_free((*(Block *) _x2c_gensym_defer_data_8->_x2c_gensym_defer_capture_12));
+  }
+
+}
+
+static void _x2c_gensym_defer_cleanup_9(void * _x2c_gensym_defer_opaque_9){
+  _x2c_gensym_defer_env_9 * _x2c_gensym_defer_data_9 =(_x2c_gensym_defer_env_9 *) _x2c_gensym_defer_opaque_9;  if(!(*(int *) _x2c_gensym_defer_data_9->_x2c_gensym_defer_capture_13)){
+    Block_free((*(Block *) _x2c_gensym_defer_data_9->_x2c_gensym_defer_capture_14)); (*(Iter *) _x2c_gensym_defer_data_9->_x2c_gensym_defer_capture_15) -> state =((void) 0, Void);
   }
 
 }

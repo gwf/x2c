@@ -127,13 +127,35 @@ Var Context_export(Context c, Var value){
   return _export_root(c, value);
 }
 
+Var Context_export_into(Scope source_scope, Pool pool, Scope * dest_scope, Pool dest_pool, Var value);
+
 Var Context_export_scope(Scope source_scope, Pool pool, Var value){
   if(! _init_guard_) Context_initialize();
+  return Context_export_into(source_scope, pool, Scope_top(), Pool_current(), value);
+}
+
+Var Context_export_into(Scope source_scope, Pool pool, Scope * dest_scope, Pool dest_pool, Var value){
+  if(! _init_guard_) Context_initialize();
+  if(! dest_scope ||(pool && ! dest_pool)){
+    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/context.x",.function = "Context_export_into",.line = 117,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_2, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.export_into")), NULL))));
+    __builtin_unreachable();
+  }
   struct Context source ={
-    .scope = source_scope, .pool = pool, .destination_scope = Scope_top(), .destination_pool = Pool_current()
+    .scope = source_scope, .pool = pool, .destination_scope = dest_scope, .destination_pool = dest_pool
   }
   ;
   return _export_root(& source, value);
+}
+
+Scope Context_scope(Context c){
+  if(! _init_guard_) Context_initialize();
+  return c ? c -> scope : NULL;
+}
+
+Pool Context_pool(Context c){
+  if(! _init_guard_) Context_initialize();
+  return c ? c -> pool : NULL;
 }
 
 Var Context_export_nested(Context c, Var value){
@@ -144,8 +166,8 @@ Var Context_export_nested(Context c, Var value){
 Scope * Context_export_destination(Context c){
   if(! _init_guard_) Context_initialize();
   if(! c){
-    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/context.x",.function = "Context_export_destination",.line = 132,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_2, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.export_destination")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/context.x",.function = "Context_export_destination",.line = 164,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_3, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.export_destination")), NULL))));
     __builtin_unreachable();
   }
   return c -> destination_scope;
@@ -170,8 +192,8 @@ void Context_move_block(Context c, Block block){
 int Context_owns(Context context, void * allocation){
   if(! _init_guard_) Context_initialize();
   if(! context){
-    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/context.x",.function = "Context_owns",.line = 170,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_3, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.owns")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/context.x",.function = "Context_owns",.line = 202,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_4, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.owns")), NULL))));
     __builtin_unreachable();
   }
   return allocation && !(context -> exported != NULL && Map_contains(context -> exported, Var_new(3683441, allocation))) && _owns_scope(context, Scope_owner(allocation));
@@ -232,8 +254,8 @@ void Context_close(Context c){
   if(! _init_guard_) Context_initialize();
   if(! c) return;
   if(current_context != c){
-    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/context.x",.function = "Context_close",.line = 258,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_4, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.close")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/context.x",.function = "Context_close",.line = 290,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_5, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.close")), NULL))));
     __builtin_unreachable();
   }
   MatchCache_context_close(c -> match_state);
@@ -353,8 +375,8 @@ static Var _export_value(Context c, Var v){
   {
     Var _x2c_gensym_literal_part_0 = String_var(String_join(NULL, cons(String_var(String_new("Context.export")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/context.x",.function = "_export_value",.line = 339,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_5, 4477479911782, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_0, Symbol_var(41038), Symbol_var(tag));
+      static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/context.x",.function = "_export_value",.line = 371,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_6, 4477479911782, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_0, Symbol_var(41038), Symbol_var(tag));
       __builtin_unreachable();
     }
 

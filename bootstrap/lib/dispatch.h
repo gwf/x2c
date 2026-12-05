@@ -98,6 +98,8 @@ int Var_try_dispatch_binary(Var lhs, Symbol member, Var rhs, Var * result);
 
 int Var_try_dispatch_unary(Var value, Symbol member, Var * result);
 
+int Var_has_export_context(Var value);
+
 int Var_try_export_context(Var value, Context source, Var * out);
 
 void x2c_register_type(String name);

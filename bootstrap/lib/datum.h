@@ -7,13 +7,20 @@
 
 #include "x2c.h"
 #include "datum-reader.h"
+#include <limits.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 int Buffer_write_datum_frame(Buffer out, Var value);
+
+int Buffer_write_datum_frame_with(Buffer out, Buffer body, Var value);
 
 int Buffer_write_datum(Buffer out, Var value, int tagged);
 
 int String_read_datum_frame(String input, size_t * used, Var * value);
+
+int Buffer_read_datum_frame(Buffer input, size_t * pos, Var * value);
 
 int String_read_datum(String text, unsigned * cursor, Var * out);
 

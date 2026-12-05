@@ -27,6 +27,8 @@ String Compiler_meta_cc(String * include_dir);
 
 String Compiler_meta_cc_identity(String cc);
 
+String Compiler_meta_cc_failure(String errors, String directory);
+
 String Compiler_meta_cc_run(List arguments, String directory);
 
 void Compiler_stage_meta_in_process(void);

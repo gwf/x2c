@@ -26,6 +26,12 @@ Var Context_export(Context c, Var value);
 
 Var Context_export_scope(Scope source_scope, Pool pool, Var value);
 
+Var Context_export_into(Scope source_scope, Pool pool, Scope * dest_scope, Pool dest_pool, Var value);
+
+Scope Context_scope(Context c);
+
+Pool Context_pool(Context c);
+
 Var Context_export_nested(Context c, Var value);
 
 Scope * Context_export_destination(Context c);

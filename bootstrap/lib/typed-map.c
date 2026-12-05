@@ -5063,9 +5063,12 @@ _Noreturn static void _bad_op(Symbol op){
 
 }
 
+Pool Context_pool(Context);
+
 Var Context_export_nested(Context, Var);
 
 static MapStringString _prepare_string_export(MapStringString map, Context source){
+  if(! Context_pool(source)) return NULL;
   MapStringString staged = MapStringString_new_capacity(map -> capacity);
   MapStringString result = NULL;
   {
@@ -5118,6 +5121,7 @@ static MapStringString _prepare_string_export(MapStringString map, Context sourc
 }
 
 static MapStringInt _prepare_string_int_export(MapStringInt map, Context source){
+  if(! Context_pool(source)) return NULL;
   MapStringInt staged = MapStringInt_new_capacity(map -> capacity);
   MapStringInt result = NULL;
   {

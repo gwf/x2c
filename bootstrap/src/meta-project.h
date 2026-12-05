@@ -13,6 +13,7 @@
 #include "meta-helper-client.h"
 #include "utils.h"
 #include "toolchain.h"
+#include <string.h>
 #include <unistd.h>
 void Frontend_prepare_meta(Frontend f, List inputs);
 

@@ -1368,7 +1368,7 @@ size_t Buffer_len(Buffer);
 
 int Map_try_next(Map, unsigned *, Var *, Var *);
 
-int File_write_all(File, const void *, size_t);
+int File_write_buffer(File, Buffer);
 
 void File_path_error(Var, String, int);
 
@@ -1404,8 +1404,8 @@ static void _write(HttpResponse res, File output, int keep_alive, int head_only)
 
       }
       Buffer_write(head, "\r\n");
-      File_write_all(output, head -> content -> bytes, Buffer_len(head));
-      if(! head_only && res -> code != 204 && res -> code != 304) File_write_all(output, res -> body -> content -> bytes, Buffer_len(res -> body));
+      File_write_buffer(output, head);
+      if(! head_only && res -> code != 204 && res -> code != 304) File_write_buffer(output, res -> body);
       if(File_flush(output)) File_path_error(String_var(_32), NULL, errno);
     }
     x2c_cleanup_leave(& _x2c_gensym_defer_record_13);

@@ -65,6 +65,8 @@ List Code_native_signature(Code value);
 
 Code Code_parameter(Code function, String name);
 
+List Code_named_parameters(Var function);
+
 List Code_body(Code function);
 
 List Code_arguments(Code parameters);
@@ -146,6 +148,8 @@ int x2c_invocation_line(void);
 int x2c_invocation_column(void);
 
 String x2c_embed_text(Var path);
+
+List x2c_header_declarations(String header_suffix);
 
 Code x2c_enclosing(Symbol what);
 

@@ -1719,7 +1719,7 @@ static int f9_rendering____fits(f9_rendering___Render * r, List elem){
         }
 
       }
-      Buffer_write_len((* r).out, line -> content -> bytes, line -> content -> length);
+      Buffer_write_buffer((* r).out, line);
       {
         int _x2c_gensym_return_value_25 = 1;
         {

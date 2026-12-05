@@ -26,6 +26,8 @@ Buffer Buffer_printf(Buffer buf, const char * format, ...);
 
 Buffer Buffer_write_len(Buffer buf, const char * text, size_t length);
 
+Buffer Buffer_write_buffer(Buffer buf, Buffer src);
+
 Buffer Buffer_unwrite(Buffer buf, size_t count);
 
 Buffer Buffer_pad(Buffer buf);
@@ -53,6 +55,8 @@ char Buffer_get(Buffer buf, ptrdiff_t index);
 int Buffer_try_get(Buffer buf, ptrdiff_t index, char * out);
 
 size_t Buffer_len(Buffer buf);
+
+int Buffer_startswith(Buffer buf, const char * prefix);
 
 String Buffer_str(Buffer buf);
 

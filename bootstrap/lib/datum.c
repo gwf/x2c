@@ -3,17 +3,22 @@
 #define __GUARD_0x2D33392F__
 #include "x2c.h"
 #include "datum-reader.h"
+#include <limits.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-static List _47, _46, _45, _44, _43, _42, _41, _40, _39, _38, _16, _14, _9, _8, _6;
+#include <string.h>
+static List _45, _44, _43, _42, _41, _40, _39, _38, _37, _36, _14, _12, _7, _6, _4;
 
-static String _59, _58, _57, _56, _55, _54, _53, _52, _51, _50, _49, _48, _36, _34, _32, _30, _28, _26, _24, _22, _20, _18, _17, _12, _11, _10, _4, _2, _1, _0;
+static String _57, _56, _55, _54, _53, _52, _51, _50, _49, _48, _47, _46, _34, _32, _30, _28, _26, _24, _22, _20, _18, _16, _15, _10, _9, _8, _2, _0;
 
-static Var _37, _35, _33, _31, _29, _27, _25, _23, _21, _19, _15, _13, _7, _5, _3;
+static Var _35, _33, _31, _29, _27, _25, _23, _21, _19, _17, _13, _11, _5, _3, _1;
 
 static int _init_guard_ = 0;
 
 __attribute__((constructor, noinline, cold)) static void _file_init_(void);
+
+static int _read_frame_bytes(const char * bytes, size_t size, size_t * used, Var * value);
 
 static int _write_list(Buffer out, List list, int tagged);
 
@@ -61,83 +66,73 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   x2c_initialize_protocols();
   if(_init_guard_) return;
   _init_guard_ = 1;
-  _0 = String_new("\n");
-  _1 = String_new("\n");
-  _2 = String_new("compile-time result is a compiler address");
+  _0 = String_new("compile-time result is a compiler address");
+  _1 = String_var(_0);
+  _2 = String_new("return data built from the pointed-to values instead");
   _3 = String_var(_2);
-  _4 = String_new("return data built from the pointed-to values instead");
-  _5 = String_var(_4);
+  _4 = cons(_3, NULL);
+  _5 = List_var(_4);
   _6 = cons(_5, NULL);
-  _7 = List_var(_6);
-  _8 = cons(_7, NULL);
-  _9 = cons(_3, _8);
-  _10 = String_new("compile-time result contains itself");
-  _11 = String_new("compile-time result holds one collection twice");
-  _12 = String_new("each Array and Map in a result is built separately");
-  _13 = String_var(_12);
+  _7 = cons(_1, _6);
+  _8 = String_new("compile-time result contains itself");
+  _9 = String_new("compile-time result holds one collection twice");
+  _10 = String_new("each Array and Map in a result is built separately");
+  _11 = String_var(_10);
+  _12 = cons(_11, NULL);
+  _13 = List_var(_12);
   _14 = cons(_13, NULL);
-  _15 = List_var(_14);
-  _16 = cons(_15, NULL);
-  _17 = String_new("x2c.");
-  _18 = String_new("x2c.void");
+  _15 = String_new("x2c.");
+  _16 = String_new("x2c.void");
+  _17 = String_var(_16);
+  _18 = String_new("x2c.null");
   _19 = String_var(_18);
-  _20 = String_new("x2c.null");
+  _20 = String_new("x2c.symbol0");
   _21 = String_var(_20);
-  _22 = String_new("x2c.symbol0");
+  _22 = String_new("x2c.atom");
   _23 = String_var(_22);
-  _24 = String_new("x2c.atom");
+  _24 = String_new("x2c.symbol");
   _25 = String_var(_24);
-  _26 = String_new("x2c.symbol");
+  _26 = String_new("x2c.number");
   _27 = String_var(_26);
-  _28 = String_new("x2c.number");
+  _28 = String_new("x2c.array");
   _29 = String_var(_28);
-  _30 = String_new("x2c.array");
+  _30 = String_new("x2c.map");
   _31 = String_var(_30);
-  _32 = String_new("x2c.map");
+  _32 = String_new("x2c.token");
   _33 = String_var(_32);
-  _34 = String_new("x2c.token");
+  _34 = String_new("x2c.quote");
   _35 = String_var(_34);
-  _36 = String_new("x2c.quote");
-  _37 = String_var(_36);
-  _38 = cons(_37, NULL);
-  _39 = cons(_35, _38);
-  _40 = cons(_33, _39);
-  _41 = cons(_31, _40);
-  _42 = cons(_29, _41);
-  _43 = cons(_27, _42);
-  _44 = cons(_25, _43);
-  _45 = cons(_23, _44);
-  _46 = cons(_21, _45);
-  _47 = cons(_19, _46);
-  _48 = String_new("f");
-  _49 = String_new("ldouble");
-  _50 = String_new("u");
-  _51 = String_new("x2c.void");
-  _52 = String_new("x2c.null");
-  _53 = String_new("x2c.symbol0");
-  _54 = String_new("x2c.atom");
-  _55 = String_new("x2c.symbol");
-  _56 = String_new("x2c.number");
-  _57 = String_new("x2c.token");
-  _58 = String_new("x2c.quote");
-  _59 = String_new("x2c.array");
+  _36 = cons(_35, NULL);
+  _37 = cons(_33, _36);
+  _38 = cons(_31, _37);
+  _39 = cons(_29, _38);
+  _40 = cons(_27, _39);
+  _41 = cons(_25, _40);
+  _42 = cons(_23, _41);
+  _43 = cons(_21, _42);
+  _44 = cons(_19, _43);
+  _45 = cons(_17, _44);
+  _46 = String_new("f");
+  _47 = String_new("ldouble");
+  _48 = String_new("u");
+  _49 = String_new("x2c.void");
+  _50 = String_new("x2c.null");
+  _51 = String_new("x2c.symbol0");
+  _52 = String_new("x2c.atom");
+  _53 = String_new("x2c.symbol");
+  _54 = String_new("x2c.number");
+  _55 = String_new("x2c.token");
+  _56 = String_new("x2c.quote");
+  _57 = String_new("x2c.array");
 }
 
 Buffer Buffer_new(List);
 
 void x2c_cleanup_push(X2CCleanup *);
 
-int Buffer_write_datum(Buffer out, Var value, int tagged);
+int Buffer_write_datum_frame_with(Buffer out, Buffer body, Var value);
 
 void x2c_cleanup_leave(X2CCleanup *);
-
-Buffer Buffer_write(Buffer, const char *);
-
-size_t Buffer_len(Buffer);
-
-String Buffer_str(Buffer);
-
-String String_join(String, List);
 
 int Buffer_write_datum_frame(Buffer out, Var value){
   if(! _init_guard_) _file_init_();
@@ -155,23 +150,11 @@ int Buffer_write_datum_frame(Buffer out, Var value){
     ;
     x2c_cleanup_push(& _x2c_gensym_defer_record_0);
     {
-      if(! Buffer_write_datum(body, value, 1)){
-        int _x2c_gensym_return_value_0 = 0;
+      {
+        int _x2c_gensym_return_value_0 = Buffer_write_datum_frame_with(out, body, value);
         {
           x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
           return _x2c_gensym_return_value_0;
-        }
-
-      }
-      Buffer_write(out, ({
-        Var _x2c_gensym_literal_part_0 = String_var(Var_str(Var_box_ulong(Buffer_len(body))));  Var _x2c_gensym_literal_part_1 = String_var(Buffer_str(body));  String_join(NULL, cons(_x2c_gensym_literal_part_0, cons(String_var(_0), cons(_x2c_gensym_literal_part_1, NULL))));
-      }
-      ));
-      {
-        int _x2c_gensym_return_value_1 = 1;
-        {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
-          return _x2c_gensym_return_value_1;
         }
 
       }
@@ -182,11 +165,32 @@ int Buffer_write_datum_frame(Buffer out, Var value){
 
 }
 
+Buffer Buffer_clear(Buffer);
+
+int Buffer_write_datum(Buffer out, Var value, int tagged);
+
+Buffer Buffer_printf(Buffer, const char *, ...);
+
+size_t Buffer_len(Buffer);
+
+Buffer Buffer_write_len(Buffer, const char *, size_t);
+
+int Buffer_write_datum_frame_with(Buffer out, Buffer body, Var value){
+  if(! _init_guard_) _file_init_();
+  Buffer_clear(body);
+  if(! Buffer_write_datum(body, value, 1)) return 0;
+  Buffer_printf(out, "%zu\n", Buffer_len(body));
+  Buffer_write_len(out, body -> content -> bytes, Buffer_len(body));
+  return 1;
+}
+
 static int Var_is_row(Var, unsigned, unsigned long, unsigned long);
 
 static List Var_list_payload(Var);
 
 int Var_is_null(Var);
+
+Buffer Buffer_write(Buffer, const char *);
 
 int Var_is_void(Var);
 
@@ -201,8 +205,6 @@ String Var_repr(Var);
 int Var_is_floating(Var);
 
 int Var_is_integer(Var);
-
-Buffer Buffer_printf(Buffer, const char *, ...);
 
 long Var_integer(Var);
 
@@ -230,36 +232,38 @@ int Buffer_write_datum(Buffer out, Var value, int tagged){
   return 1;
 }
 
-int String_find(String, String);
+static int String_truth(String);
 
 int String_len(String);
 
-String String_new_len(const char *, int);
-
-int String_read_datum(String text, unsigned * cursor, Var * out);
-
-static Var Symbol_var(Symbol);
-
-#include "error.h"
-
-
-
-
 int String_read_datum_frame(String input, size_t * used, Var * value){
   if(! _init_guard_) _file_init_();
-  int newline = String_find(input, _1);
-  if(newline <= 0) return 0;
-  size_t length = strtoul(input, NULL, 10);
-  if(String_len(input) < newline + 1 + length) return 0;
-  String frame = String_new_len(input + newline + 1, length);
-  unsigned cursor = 0;
-  (* value) =((void) 0, Void);
-  if(! String_read_datum(frame, &(cursor), &((* value)))){
-    static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/datum.x",.function = "String_read_datum_frame",.line = 73,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_0, 28682226919752, 1, Symbol_var(13765450), String_var(frame));
-    __builtin_unreachable();
+  return String_truth(input) ? _read_frame_bytes(input, String_len(input), &((* used)), &((* value))) : 0;
+}
+
+int Buffer_truth(Buffer);
+
+static void Block_truncate(Block, size_t);
+
+int Buffer_read_datum_frame(Buffer input, size_t * pos, Var * value){
+  if(! _init_guard_) _file_init_();
+  if(! Buffer_truth(input) ||(* pos) >= Buffer_len(input)) return 0;
+  const char * bytes =(const char *) input -> content -> bytes +(* pos);
+  size_t used = 0;
+  if(! _read_frame_bytes(bytes, Buffer_len(input) -(* pos), &(used), &((* value)))) return 0;
+  (* pos) += used;
+  if((* pos) >= Buffer_len(input)){
+    Buffer_clear(input);
+    (* pos) = 0;
   }
-  (* used) = newline + 1 + length;
+  else if((* pos) >= 65536){
+    size_t rest = Buffer_len(input) -(* pos);
+    char * base =(char *) input -> content -> bytes;
+    memmove(base, base +(* pos), rest);
+    Block_truncate(input -> content, rest);
+    input -> pos = input -> _indent = 0;
+    (* pos) = 0;
+  }
   return 1;
 }
 
@@ -287,15 +291,61 @@ static int List_truth(List);
 
 List Var_independent_data_problem(Var value, Map marks){
   if(! _init_guard_) _file_init_();
-  if(Var_is_pointer(value) && value.u64) return _9;
+  if(Var_is_pointer(value) && value.u64) return _7;
   if(Var_is_row(value, 9, 7, 4)) return _items_problem(value, marks);
   if(! Var_is(value, 3313778) && ! Var_is(value, 26720)) return NULL;
   ulong address =(ulong) value.u64;
-  if(Map_contains(marks, ulong_var(address))) return cons(String_var(x2c_var_equal_lane(Map_getindex(marks, ulong_var(address)), int_var(1)) ? _10 : _11), _16);
+  if(Map_contains(marks, ulong_var(address))) return cons(String_var(x2c_var_equal_lane(Map_getindex(marks, ulong_var(address)), int_var(1)) ? _8 : _9), _14);
   Map_setindex(marks, ulong_var(address), int_var(1));
   List problem = _items_problem(value, marks);
   if(! List_truth(problem)) Map_setindex(marks, ulong_var(address), int_var(2));
   return problem;
+}
+
+static Var Symbol_var(Symbol);
+
+String String_new_len(const char *, int);
+
+#include "error.h"
+
+
+
+
+static int _read_frame_bytes(const char * bytes, size_t size, size_t * used, Var * value){
+  const char * newline = memchr(bytes, '\n', size);
+  if(! newline || newline == bytes) return 0;
+  size_t header =(size_t)(newline - bytes), length = 0;
+  for(size_t i = 0;  i < header;  i ++){
+    char ch = bytes[i];
+    if(ch < '0' || ch > '9'){
+      static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/datum.x",.function = "_read_frame_bytes",.line = 152,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_0, 28682226919752, 1, Symbol_var(13765450), String_var(String_new_len(bytes, (int) header)));
+      __builtin_unreachable();
+    }
+    size_t digit =(size_t)(ch - '0');
+    if(length >(SIZE_MAX - digit) / 10){
+      static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/datum.x",.function = "_read_frame_bytes",.line = 155,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_1, 28682226919752, 1, Symbol_var(13765450), String_var(String_new_len(bytes, (int) header)));
+      __builtin_unreachable();
+    }
+    length = length * 10 + digit;
+  }
+  if(size - header - 1 < length) return 0;
+  if(length > INT_MAX - 1){
+    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/datum.x",.function = "_read_frame_bytes",.line = 160,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_2, 28682226919752, 1, Symbol_var(13765450), String_var(String_new_len(bytes, (int) header)));
+    __builtin_unreachable();
+  }
+  String frame = String_new_len(newline + 1, (int) length);
+  unsigned cursor = 0;
+  (* value) =((void) 0, Void);
+  if(! String_read_datum(frame, &(cursor), &((* value)))){
+    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/datum.x",.function = "_read_frame_bytes",.line = 164,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_3, 28682226919752, 1, Symbol_var(13765450), String_var(frame));
+    __builtin_unreachable();
+  }
+  (* used) = header + 1 + length;
+  return 1;
 }
 
 static List List_cdr(List);
@@ -381,10 +431,10 @@ static int _tag_headed(List list){
   Var head = List_car(list);
   if(! Var_is_atom(head)) return 0;
   String text = Var_str(head);
-  if(! String_startswith(text, cons(String_var(_17), NULL))) return 0;
+  if(! String_startswith(text, cons(String_var(_15), NULL))) return 0;
   {
     String tag;
-    List _x2c_gensym_macro_object_2 = _47;
+    List _x2c_gensym_macro_object_2 = _45;
     List _x2c_gensym_macro_cursor_2 = _x2c_gensym_macro_object_2;
     Var _x2c_gensym_macro_cursor_output_3;
     while(List_try_next(_x2c_gensym_macro_object_2, &(_x2c_gensym_macro_cursor_2), &(_x2c_gensym_macro_cursor_output_3))){
@@ -506,11 +556,11 @@ Var Var_convert(Var, Symbol);
 
 static Var _decode_number(String tag, String text){
   Symbol target = Symbol_new(tag);
-  if(String_startswith(tag, cons(String_var(_48), NULL)) || String_equal(tag, _49)){
+  if(String_startswith(tag, cons(String_var(_46), NULL)) || String_equal(tag, _47)){
     long double value = strtold(text, NULL);
     return Var_convert(Var_box_long_double(value), target);
   }
-  if(String_startswith(tag, cons(String_var(_50), NULL))){
+  if(String_startswith(tag, cons(String_var(_48), NULL))){
     unsigned long long value = strtoull(text, NULL, 10);
     return Var_convert(Var_box_ulong_long(value), target);
   }
@@ -578,15 +628,15 @@ static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0){
 }
 
 static int _x2c_gensym_string_switch_0(String s){
-  if(String_equal(s, _51)) return 1;
-  if(String_equal(s, _52)) return 2;
-  if(String_equal(s, _53)) return 3;
-  if(String_equal(s, _54)) return 4;
-  if(String_equal(s, _55)) return 5;
-  if(String_equal(s, _56)) return 6;
-  if(String_equal(s, _57)) return 7;
-  if(String_equal(s, _58)) return 8;
-  if(String_equal(s, _59)) return 9;
+  if(String_equal(s, _49)) return 1;
+  if(String_equal(s, _50)) return 2;
+  if(String_equal(s, _51)) return 3;
+  if(String_equal(s, _52)) return 4;
+  if(String_equal(s, _53)) return 5;
+  if(String_equal(s, _54)) return 6;
+  if(String_equal(s, _55)) return 7;
+  if(String_equal(s, _56)) return 8;
+  if(String_equal(s, _57)) return 9;
   return 0;
 }
 

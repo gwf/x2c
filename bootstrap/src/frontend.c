@@ -39,11 +39,11 @@ ParsedUnit;
 #include "utils.h"
 static const SymbolSet cpp_dumps =(SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\033\126\160\042\037\016\242\101\001\000\000\000\001\002\040\034\037\266\112\000\000\000\246\053\353\321\017\341\000\000\132\236\343\303\126\011\000\000";
 
-static List _51, _50, _46, _45, _43, _41, _23, _22, _4;
+static List _54, _53, _49, _48, _46, _44, _23, _22, _4;
 
-static String _48, _39, _37, _36, _35, _34, _33, _32, _31, _30, _29, _28, _27, _26, _25, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _2, _1, _0;
+static String _51, _42, _40, _39, _38, _37, _36, _35, _34, _33, _32, _31, _30, _29, _28, _25, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _2, _1, _0;
 
-static Var _49, _47, _44, _42, _40, _38, _24, _21, _20, _3;
+static Var _52, _50, _47, _45, _43, _41, _27, _26, _24, _21, _20, _3;
 
 static int _init_guard_ = 0;
 
@@ -116,7 +116,7 @@ static Func _x2c_gensym_func_handle_0;
 
 
 
-_x2c_gensym_initializer_choice_1A2A7247_0((_x2c_gensym_func_handle_0 = x2c_func_shared(_x2c_gensym_func_adapt_0, _51)))
+_x2c_gensym_initializer_choice_1A2A7247_0((_x2c_gensym_func_handle_0 = x2c_func_shared(_x2c_gensym_func_adapt_0, _54)))
 typedef struct _x2c_gensym_defer_env_1{
   const void * _x2c_gensym_defer_capture_3;
   const void * _x2c_gensym_defer_capture_4;
@@ -162,33 +162,36 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _22 = cons(_21, NULL);
   _23 = cons(_20, _22);
   _24 = Symbol_var(1256204);
-  _25 = String_new("indented units use the default symbol collection");
-  _26 = String_new("the host preprocessor does not keep the indentation, so");
-  _27 = String_new("--cpp-symbols, --live-symbols, and the --dump-cpp modes cannot read");
-  _28 = String_new("an indented unit");
-  _29 = String_new("script units use the default symbol collection");
-  _30 = String_new("the host preprocessor reads the #! line as C, so --cpp-symbols,");
-  _31 = String_new("--live-symbols, and the --dump-cpp modes cannot read a script");
-  _32 = String_new("module units use the default symbol collection");
-  _33 = String_new("the host preprocessor reads a module block as C, so");
-  _34 = String_new("--cpp-symbols, --live-symbols, and the --dump-cpp modes cannot read a");
-  _35 = String_new("module");
-  _36 = String_new("#");
-  _37 = String_new("<");
-  _38 = Symbol_var(437126);
-  _39 = String_new("String");
-  _40 = String_var(_39);
-  _41 = cons(_40, NULL);
-  _42 = List_var(_41);
-  _43 = cons(_42, NULL);
-  _44 = List_var(_43);
-  _45 = cons(_44, NULL);
-  _46 = cons(_38, _45);
+  _25 = String_new("source-node");
+  _26 = String_var(_25);
+  _27 = Symbol_var(3453116049766);
+  _28 = String_new("indented units use the default symbol collection");
+  _29 = String_new("the host preprocessor does not keep the indentation, so");
+  _30 = String_new("--cpp-symbols, --live-symbols, and the --dump-cpp modes cannot read");
+  _31 = String_new("an indented unit");
+  _32 = String_new("script units use the default symbol collection");
+  _33 = String_new("the host preprocessor reads the #! line as C, so --cpp-symbols,");
+  _34 = String_new("--live-symbols, and the --dump-cpp modes cannot read a script");
+  _35 = String_new("module units use the default symbol collection");
+  _36 = String_new("the host preprocessor reads a module block as C, so");
+  _37 = String_new("--cpp-symbols, --live-symbols, and the --dump-cpp modes cannot read a");
+  _38 = String_new("module");
+  _39 = String_new("#");
+  _40 = String_new("<");
+  _41 = Symbol_var(437126);
+  _42 = String_new("String");
+  _43 = String_var(_42);
+  _44 = cons(_43, NULL);
+  _45 = List_var(_44);
+  _46 = cons(_45, NULL);
   _47 = List_var(_46);
-  _48 = String_new("Var");
-  _49 = String_var(_48);
-  _50 = cons(_49, NULL);
-  _51 = cons(_47, _50);
+  _48 = cons(_47, NULL);
+  _49 = cons(_41, _48);
+  _50 = List_var(_49);
+  _51 = String_new("Var");
+  _52 = String_var(_51);
+  _53 = cons(_52, NULL);
+  _54 = cons(_50, _53);
   _x2c_gensym_static_initialize_0();
 }
 
@@ -983,6 +986,7 @@ static List _unit_private_rows(Compiler c, Map globs){
             if(String_equal(Compiler_canonical_path(c, path), unit)) continue;
             Array_push(rows, List_var(_unit_private_row(globs, cons(name, NULL))));
             Array_push(rows, List_var(_unit_private_row(globs, cons(_24, cons(name, NULL)))));
+            Array_push(rows, List_var(_unit_private_row(globs, cons(_26, cons(List_var(cons(_27, cons(name, NULL))), NULL)))));
           }
 
         }
@@ -1053,9 +1057,9 @@ static void _enter_package(Frontend frontend, Compiler c){
 }
 
 static void _check_cpp_unit(Compiler c){
-  if(c -> layout) Compiler_report_error(c, 306819428, _25, _first_directive(c), cons(String_var(_26), cons(String_var(_27), cons(String_var(_28), NULL))));
-  if(c -> script) Compiler_report_error(c, 306819428, _29, _first_directive(c), cons(String_var(_30), cons(String_var(_31), NULL)));
-  if(c -> unit_source) Compiler_report_error(c, 306819428, _32, _first_directive(c), cons(String_var(_33), cons(String_var(_34), cons(String_var(_35), NULL))));
+  if(c -> layout) Compiler_report_error(c, 306819428, _28, _first_directive(c), cons(String_var(_29), cons(String_var(_30), cons(String_var(_31), NULL))));
+  if(c -> script) Compiler_report_error(c, 306819428, _32, _first_directive(c), cons(String_var(_33), cons(String_var(_34), NULL)));
+  if(c -> unit_source) Compiler_report_error(c, 306819428, _35, _first_directive(c), cons(String_var(_36), cons(String_var(_37), cons(String_var(_38), NULL))));
 }
 
 static Compiler _run_cpp(Frontend frontend, ParsedUnit * unit){
@@ -1102,13 +1106,13 @@ static String _take_line_markers(Compiler cpp, String text){
       line = Var_as_string(_x2c_gensym_macro_cursor_output_6);
       {
         int number = 0;
-        String file = String_startswith(line, cons(String_var(_36), NULL)) ? Compiler_preproc_marker_file(line, &(number)) :(String) NULL;
+        String file = String_startswith(line, cons(String_var(_39), NULL)) ? Compiler_preproc_marker_file(line, &(number)) :(String) NULL;
         if(! String_truth(file)){
           Array_push(kept, String_var(line));
           position += String_len(line) + 1;
           text_line ++;
         }
-        else if(! String_startswith(file, cons(String_var(_37), NULL))) Array_push(markers, List_var(cons(int_var(position), cons(int_var(text_line), cons(String_var(file), cons(int_var(number), NULL))))));
+        else if(! String_startswith(file, cons(String_var(_40), NULL))) Array_push(markers, List_var(cons(int_var(position), cons(int_var(text_line), cons(String_var(file), cons(int_var(number), NULL))))));
       }
 
     }

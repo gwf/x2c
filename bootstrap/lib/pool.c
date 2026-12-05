@@ -2347,6 +2347,12 @@ Pool Pool_current(void){
   return f7_threads___value_thread.current;
 }
 
+Pool Pool_root(void){
+  if(! _init_guard_) Pool_initialize();
+  if(! value_root) Pool_initialize();
+  return value_root;
+}
+
 void Pool_initialize(void){
   if(_init_guard_) return;
   _init_guard_ = 1;

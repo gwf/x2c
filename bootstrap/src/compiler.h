@@ -82,7 +82,7 @@ typedef struct Compiler{
   Array line_markers;
   ModuleSource unit_source;
   List return_type, include_dirs;
-  Map deps;
+  Map deps, collected_deps;
   List aggregate_type, macro_stack;
   Sym sym;
   int expansion_floor;
