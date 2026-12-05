@@ -13,7 +13,8 @@ example `["build", "--target", "app"]`. An empty list selects the discovered
 project or the current source. Only `build` and `translate` configurations are
 supported. The server supplies compiler frontend diagnostics, definitions,
 hover, completion, symbols, references, and rename.
-It accepts full-document changes and keeps unsaved source overlays.
+It applies UTF-16 range edits and full-document replacements in order to the
+unsaved source overlay.
 Native CPP symbol modes cannot analyze unsaved source text.
 
 Unsupported analysis commands, unsaved CPP input, and documents without a

@@ -4,7 +4,7 @@ import sys
 import subprocess
 import tempfile
 
-from client import Client
+from client import Client, position
 
 
 root = Path(sys.argv[1]).resolve()
@@ -63,13 +63,37 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-protocol-") as temporary:
     try:
         client.opened(source, source.read_text())
         assert client.diagnostics() == []
-        client.opened(header, "double value(void);\n", "c")
+        header_text = "/*\U0001f642*/double value(void);\r\nint spare(void);\r\n"
+        client.opened(header, header_text, "c")
         assert client.diagnostics() == []
         assert "double value(void);" in client.hover(source, 1, 25)["contents"]["value"]
-        client.send("textDocument/didChange", {"textDocument": {
-            "uri": header.as_uri(), "version": 2}, "contentChanges": [
-                {"text": "int broken(;\n"}]})
-        diagnostics = client.diagnostics()
+
+        def change_header(version, changes):
+            client.send("textDocument/didChange", {"textDocument": {
+                "uri": header.as_uri(), "version": version}, "contentChanges": changes})
+            return client.diagnostics()
+
+        def edit(start, end, text):
+            return {"range": {"start": start, "end": end}, "text": text}
+
+        # The second range starts in the first replacement and crosses CRLF.
+        inserted = "/*\U0001f642*/int spare(void);\r\n"
+        modified = inserted + header_text
+        assert change_header(2, [
+            edit(position(header_text, "/*"), position(header_text, "/*"), inserted),
+            edit(position(modified, "int spare"), position(modified, " value"), "long")
+        ]) == []
+        assert "long value(void);" in client.hover(source, 1, 25)["contents"]["value"]
+
+        replacement = "/*\U0001f642*/int value(void);\n"
+        assert change_header(3, [
+            {"text": replacement},
+            edit(position(replacement, "int"), position(replacement, " value"), "float")
+        ]) == []
+        assert "float value(void);" in client.hover(source, 1, 25)["contents"]["value"]
+        assert header.read_text() == "int value(void);\n"
+        assert client.capabilities["textDocumentSync"]["change"] == 2
+        diagnostics = change_header(4, [{"text": "int broken(;\n"}])
         assert any(row["code"] == "parse" and row.get("relatedInformation", [{}])[0]
                    .get("location", {}).get("uri") == header.as_uri() for row in diagnostics), diagnostics
     finally:

@@ -188,7 +188,7 @@ static void _initialize(Server &server, Var id, Map params) {
   server.initialized = 1;
   _reply(
     server, id, {capabilities: {
-      textDocumentSync: {openClose: Json.bool(1), change: 1,
+      textDocumentSync: {openClose: Json.bool(1), change: 2,
                          save: {includeText: Json.bool(1)}},
       definitionProvider: Json.bool(1), hoverProvider: Json.bool(1),
       completionProvider: {triggerCharacters: [".", ">", "$"]},
@@ -221,10 +221,31 @@ static void _change(Server &server, Map params) {
   if (!path) return;
   Array changes = params.getdefault("contentChanges", []);
   if (!changes.len()) return;
-  Map change = changes[-1], document = params["textDocument"];
+  Map document = params["textDocument"];
+  String text = _changed_text(server.workspace, path, changes);
+  text = server.workspace.retain(text);
   _affected(server, path);
-  server.workspace.change(path, change.getdefault("text", ""), 1);
+  server.workspace.change(path, text, 1);
   _pending(server, path, document.getdefault("version", NULL));
+}
+
+/* Each range addresses the text left by the preceding change. Retain only
+   the final document when the intermediate strings leave scope. */
+static String _changed_text(LspWorkspace workspace, String path, Array changes) {
+  auto Context edits = Context.open_isolated_named("language server edits");
+  Map first = changes[0];
+  String text = "range" in first ? workspace.document(path) : "";
+  foreach (Map change, changes) {
+    String replacement = change.getdefault("text", "");
+    if ("range" in change) {
+      Map range = change["range"];
+      int start = lsp_offset(text, range["start"]);
+      int end = lsp_offset(text, range["end"]);
+      text = text[:start] + replacement + text[end:];
+    }
+    else text = replacement;
+  }
+  return edits.export(text);
 }
 
 static void _save(Server &server, Map params) {
