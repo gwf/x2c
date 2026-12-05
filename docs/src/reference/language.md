@@ -513,9 +513,9 @@ declared name`. A declaration shadows a `with` name as it shadows an alias.
 
 Names derived from a package type carry the prefix as well. A `Var(T)`
 participant's converters are `geo__Vec_var` and `geo__Var_vec`, and its
-default `Var` tag is a deterministic collision-free `Symbol` computed from the
-prefixed name; `$var.tag(Vec)` yields that tag. A package's own sources write
-all of these bare and let the compiler add the prefix. Only a `Symbol`
+default `Var` tag is the compact `Symbol` for the lowercase prefixed name.
+`$var.tag(Vec)` yields that tag. A package's own sources write all of these
+bare and let the compiler add the prefix. Only a `Symbol`
 literal, a global interned identity, is written out in full.
 
 A package may publish a method on a type it does not define, such as
@@ -1186,17 +1186,12 @@ a second type with the same tag. `tag` and `as` are mutually exclusive: use
 `tag` for a distinct runtime class and `as` for a typed view of an existing
 representation.
 
-Without `tag` or `as`, a `Var(T)` participant uses its lowercase type name as
-its `Symbol` tag when that name round-trips losslessly through a compact
-`Symbol` (at most ten lowercase alphanumeric or symbol characters). When the
-lowercase type name cannot round-trip losslessly (for example, names longer
-than ten characters or package-prefixed `pkg__Type` names), the compiler
-registers the descriptor with a deterministic collision-free hashed `Symbol`
-derived from the full lowercase type name. The built-in expression macro
-`$var.tag(T)` evaluates to the exact `Symbol` tag that `protocol Var(T)`
-registers (including built-in, explicit `tag`, `as`, short inferred, and
-hashed tags), so boxing code can write `Var.new($var.tag(T), value)` without
-hard-coding a tag spelling.
+Without an explicit tag or representation, the compiler uses the compact
+Symbol for the lowercase participant name. Two names can produce the same
+Symbol. Give one adoption an explicit tag when its default is already in
+use. The built-in `$var.tag(T)` returns the selected Symbol, including an
+explicit tag or the tag of an adopted representation. A converter can use
+`Var.new($var.tag(T), value)` to box with that same tag.
 
 Associated declarations precede members. A declaration binder that shadows a
 visible type receives a warning; use the bodyless form to adopt that type.

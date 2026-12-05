@@ -368,13 +368,7 @@ static List _callback_adapt(List target, List source) =>
 
 static Symbol _var_tag_expand(Type type) {
   Compiler c = Compiler.expanding();
-  Type target = type.canonicalize();
-  Symbol tag = c.sym.var_tag_for_type(target, NULL);
-  if (!tag && target.is_bare_typedef_name()) {
-    Type declared = c.sym.get(target);
-    if (declared && declared.is_typedef())
-      tag = Type.default_var_tag(c.unprefixed(target.car().str()));
-  }
+  Symbol tag = c.sym.var_tag_for_type(type, NULL);
   if (!tag)
     x2c_diagnostic_fail(%"type $(type.spelling()) has no Var tag");
   return tag;

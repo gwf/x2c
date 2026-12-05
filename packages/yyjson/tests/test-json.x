@@ -329,6 +329,7 @@ static void json_boolean_and_value_vars_stay_distinct(void) {
   Var view = document.root();
   Var flag = json.Json.bool(1);
 
+  EXPECT_TRUE(flag is <yyjson--bo>);
   EXPECT_TRUE(json.Json.is_bool(flag));
   EXPECT_FALSE(json.Json.is_bool(view));
   EXPECT_STR_EQ(flag.str(), "true");

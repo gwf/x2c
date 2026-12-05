@@ -107,26 +107,6 @@ int Type.var_tag_row(
   return 1;
 }
 
-/** Returns the default `Var` tag for a custom type named `name`.
-    A lowercase spelling that round-trips losslessly through a compact
-    `Symbol` uses that `Symbol`; any longer or folded spelling (such as a
-    package-prefixed `pkg__Type`) gets a deterministic hashed `Symbol`.
-*/
-Symbol Type.default_var_tag(String name) {
-  if (!name) return 0;
-  String lowered = name.lower();
-  Symbol exact = 0;
-  if (Symbol.try_new(lowered, exact)) return exact;
-  unsigned hash = lowered.hash();
-  const char *alphabet = "abcdefghijklmnopqrstuvwxyz*+?!-";
-  char encoded[9] = { 'v' };
-  for (int i = 1; i < 8; i++) {
-    encoded[i] = alphabet[hash % 31];
-    hash /= 31;
-  }
-  return Symbol.new(encoded);
-}
-
 /** Registers one named type's unit-local `Var` tag and exact forward
     converter. The first row for a canonical `Type` wins. A `NULL` type,
     name, or converter, or no active unit, leaves the table unchanged.
@@ -136,7 +116,7 @@ void Type.register_var_tag(Type t, String name, String converter) {
   Type key = t.canonicalize();
   Var row = declared_typetags[key];
   if (row is void)
-    declared_typetags[key] = $(Type.default_var_tag(name), converter);
+    declared_typetags[key] = $(name.lower().symbol(), converter);
 }
 
 /** Replaces a registered type's inferred `Var` tag with `tag`, or with the

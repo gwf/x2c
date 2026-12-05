@@ -1,21 +1,51 @@
 /*  var-tag-collision.x -- two type names that encode to one Var tag
 
     A compact Symbol holds ten characters, so both names below become
-    <tagcollisi> when registered directly with x2c_register_descriptor.
-    Registering the second descriptor under a tag another name already owns
-    is reported and aborts.
+    <tagcollisi>. Registering the second descriptor under a tag another
+    type already owns is reported and aborts before main runs.
  */
 
 #include "x2c.x"
 
-static String _str_one(Var value) { (void) value; return %"one"; }
-static String _str_two(Var value) { (void) value; return %"two"; }
+typedef struct TagCollisionOne {
+  int value;
+} *TagCollisionOne;
+
+typedef struct TagCollisionTwo {
+  void *first;
+  int value;
+} *TagCollisionTwo;
+
+Var TagCollisionOne.var(TagCollisionOne value) {
+  return Var.new(Symbol.new("tagcollisionone"), value);
+}
+
+Var TagCollisionTwo.var(TagCollisionTwo value) {
+  return Var.new(Symbol.new("tagcollisiontwo"), value);
+}
+
+TagCollisionOne Var.tagcollisionone(Var value) {
+  return (TagCollisionOne) value.pointer();
+}
+
+TagCollisionTwo Var.tagcollisiontwo(Var value) {
+  return (TagCollisionTwo) value.pointer();
+}
+
+protocol Var(TagCollisionOne);
+protocol Var(TagCollisionTwo);
+
+String TagCollisionOne.str(TagCollisionOne value) {
+  (void) value;
+  return %"one";
+}
+
+String TagCollisionTwo.str(TagCollisionTwo value) {
+  (void) value;
+  return %"two";
+}
 
 int main(void) {
-  VarMethods first = { .str = _str_one };
-  VarMethods second = { .str = _str_two };
-  x2c_register_descriptor(String.new("tagcollisionone"), first);
-  x2c_register_descriptor(String.new("tagcollisiontwo"), second);
   printf("reached main\n");
   return 0;
 }

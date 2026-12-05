@@ -347,12 +347,7 @@ static List _descriptor(ProtocolAdapters &a) {
   if (!_has_descriptor(a)) return NULL;
   Symbol tag = _tag_value(_adoption_tag(a.adoption));
   String name = a.c.unprefixed(a.participant.car().str());
-  if (!tag) {
-    String lowered = name.lower();
-    Symbol exact = 0;
-    if (Symbol.try_new(lowered, exact)) name = lowered;
-    else tag = Type.default_var_tag(name);
-  }
+  if (!tag) name = name.lower();
   List methods =
     a.c.sym.introduce(a.c.fresh_name("protocol_methods"));
   Symbol area = a.central_initializer ? <protocol> : <prepare>;
