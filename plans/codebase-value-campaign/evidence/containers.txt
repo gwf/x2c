@@ -1,0 +1,22 @@
+typed-container/pr9-focused.log
+Summary: 47 passed, 0 failed, 0 skipped, 47 total (745 assertions)
+
+typed-container/pr9-reading.log
+ok records_round_trip_through_sqlite
+1 passed, 0 failed, 0 skipped
+
+typed-container/after/fann-8.txt
+1616
+Pfannkuchen(8) = 22
+
+typed-container/after/fann-9.txt
+8629
+Pfannkuchen(9) = 30
+
+before/public-api.txt 308 signatures and 7 typedefs, SHA-256 72ab7b42eb8f61d79fb4fa195bb288ec4608c8f03dc1c407dd018b4fd91b9725
+
+after/public-api.txt 308 signatures and 7 typedefs, SHA-256 72ab7b42eb8f61d79fb4fa195bb288ec4608c8f03dc1c407dd018b4fd91b9725
+
+before/external-symbols.txt 259 rows, SHA-256 7b7e232a6fcf3cac9f16fdc7a4656b743adc40ec473ff82cb00320e0fdd0758e
+
+after/external-symbols.txt 259 rows, SHA-256 7b7e232a6fcf3cac9f16fdc7a4656b743adc40ec473ff82cb00320e0fdd0758e

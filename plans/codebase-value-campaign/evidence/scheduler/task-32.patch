@@ -1,0 +1,53 @@
+--- a/lib/task.x
++++ b/lib/task.x
+@@ -58,7 +58,7 @@
+   Pool pool;
+   X2CChannelMonitor monitor;
+   TaskFdWait *fd_waiters;
+-  TaskJob poll_tail;
++  int dispatches_left;
+   struct pollfd *pollfds;
+   int wake_pipe[2];
+ };
+@@ -301,7 +301,7 @@
+ #ifndef __EMSCRIPTEN__
+     if (run.fd_waiters) {
+       _poll_io(run, 1);
+-      run.poll_tail = run.last;
++      run.dispatches_left = 32;
+     }
+     else
+ #endif
+@@ -315,15 +315,17 @@
+     _native_check(pthread_mutex_lock(&run.monitor.mutex));
+   }
+ #ifndef __EMSCRIPTEN__
+-  /* Give every runnable job one turn between readiness samples. A busy
+-     Channel cannot starve a socket, and a Channel-only batch never polls. */
+-  if (run.fd_waiters && !run.poll_tail) {
+-    _poll_io(run, 0);
+-    run.poll_tail = run.last;
++  /* Sample after 32 runnable dispatches while descriptors wait. The idle
++     path polls immediately, and a Channel-only batch never polls. */
++  if (run.fd_waiters) {
++    if (!run.dispatches_left) {
++      _poll_io(run, 0);
++      run.dispatches_left = 32;
++    }
++    run.dispatches_left--;
+   }
+ #endif
+   TaskJob job = run.first;
+-  if (job == run.poll_tail) run.poll_tail = NULL;
+   run.first = job.next;
+   if (!run.first) run.last = NULL;
+   job.queued = 0;
+@@ -352,7 +354,7 @@
+   TaskFdWait **at = &run.fd_waiters;
+   while (*at != &wait) at = &(*at).next;
+   *at = wait.next;
+-  if (!run.fd_waiters) run.poll_tail = NULL;
++  if (!run.fd_waiters) run.dispatches_left = 0;
+   if (x2c_task_stopping(job)) { errno = ECANCELED; return -1; }
+   if (wait.error) { errno = wait.error; return -1; }
+   return wait.result;

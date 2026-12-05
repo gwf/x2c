@@ -1,0 +1,5 @@
+[target.customer]
+sources = ["main.x"]
+
+[target.sdk]
+sources = ["sdk-main.x"]

@@ -1,0 +1,9 @@
+tag-correction/named.log
+PackageValue1 42 tag=package query=package is=1
+Votnvsca 42 tag=votnvsca query=votnvsca is=1
+
+tag-correction/import-result.log
+left value 42 pkgvalone, right value 42 sharedtag
+
+tag-correction/yyjson-result.log
+published=1 package=1 tag=yyjson--bo

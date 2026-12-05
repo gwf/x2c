@@ -1,0 +1,19 @@
+builder/focused-final.log
+Selected, edited, saved and reopened the preview button.
+
+builder/rendered-sha256.txt
+ff39ad562e3bcc174be1b266c0df76ac5eba50a7c83cbbf78b13b54a4cc65bbe  handoff/builder/before.png
+66c2fa6b0ebccb20226c1911b0d3886943f77fff86b65f482a964eabecbee28d  handoff/builder/reopened.png
+
+builder/example.ui
+(column ((pad 8)) (button ((on-click bump)) "Post now"))
+
+preview/preview-browser.log
+66 gallery sources, 132 generated files matched byte-for-byte. Desktop C/H switching, side-by-side, and mobile single-pane verified.
+
+preview/verify-prefix.log
+Depfile names verified substitute include for cui
+Depfile names verified substitute include for raylib
+Mismatched substitute raylib.h rejected by verify-pins, exit 1
+Restored substitute header passes pins and reuses preview.
+Return to package-prepared prefixes rebuilt three affected gallery entries.

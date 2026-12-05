@@ -1,0 +1,282 @@
+[
+  {
+    "workload": "scope",
+    "pair": 0,
+    "variant": "arena",
+    "ns_per_op": {
+      "malloc-free": 18.247,
+      "retain-release": 24.05,
+      "push-malloc-free-pop": 21.86,
+      "malloc-in-free": 19.099,
+      "pool-malloc-free": 8.372,
+      "list-cons-miss": 54.66
+    }
+  },
+  {
+    "workload": "scope",
+    "pair": 0,
+    "variant": "build-before",
+    "ns_per_op": {
+      "malloc-free": 17.21,
+      "retain-release": 21.151,
+      "push-malloc-free-pop": 20.314,
+      "malloc-in-free": 15.219,
+      "pool-malloc-free": 9.478,
+      "list-cons-miss": 58.635
+    }
+  },
+  {
+    "workload": "scope",
+    "pair": 1,
+    "variant": "build-before",
+    "ns_per_op": {
+      "malloc-free": 19.374,
+      "retain-release": 20.789,
+      "push-malloc-free-pop": 21.105,
+      "malloc-in-free": 15.723,
+      "pool-malloc-free": 8.108,
+      "list-cons-miss": 52.58
+    }
+  },
+  {
+    "workload": "scope",
+    "pair": 1,
+    "variant": "arena",
+    "ns_per_op": {
+      "malloc-free": 19.071,
+      "retain-release": 23.625,
+      "push-malloc-free-pop": 23.578,
+      "malloc-in-free": 18.034,
+      "pool-malloc-free": 9.156,
+      "list-cons-miss": 53.51
+    }
+  },
+  {
+    "workload": "scope",
+    "pair": 2,
+    "variant": "arena",
+    "ns_per_op": {
+      "malloc-free": 19.037,
+      "retain-release": 23.909,
+      "push-malloc-free-pop": 23.065,
+      "malloc-in-free": 18.297,
+      "pool-malloc-free": 9.057,
+      "list-cons-miss": 53.295
+    }
+  },
+  {
+    "workload": "scope",
+    "pair": 2,
+    "variant": "build-before",
+    "ns_per_op": {
+      "malloc-free": 18.987,
+      "retain-release": 23.288,
+      "push-malloc-free-pop": 20.79,
+      "malloc-in-free": 18.07,
+      "pool-malloc-free": 9.398,
+      "list-cons-miss": 55.265
+    }
+  },
+  {
+    "workload": "scope",
+    "pair": 3,
+    "variant": "build-before",
+    "ns_per_op": {
+      "malloc-free": 20.702,
+      "retain-release": 21.794,
+      "push-malloc-free-pop": 23.146,
+      "malloc-in-free": 17.308,
+      "pool-malloc-free": 8.613,
+      "list-cons-miss": 53.33
+    }
+  },
+  {
+    "workload": "scope",
+    "pair": 3,
+    "variant": "arena",
+    "ns_per_op": {
+      "malloc-free": 22.455,
+      "retain-release": 25.309,
+      "push-malloc-free-pop": 26.888,
+      "malloc-in-free": 20.077,
+      "pool-malloc-free": 9.073,
+      "list-cons-miss": 53.2
+    }
+  },
+  {
+    "workload": "scope",
+    "pair": 4,
+    "variant": "arena",
+    "ns_per_op": {
+      "malloc-free": 18.942,
+      "retain-release": 24.42,
+      "push-malloc-free-pop": 23.95,
+      "malloc-in-free": 18.057,
+      "pool-malloc-free": 9.224,
+      "list-cons-miss": 52.66
+    }
+  },
+  {
+    "workload": "scope",
+    "pair": 4,
+    "variant": "build-before",
+    "ns_per_op": {
+      "malloc-free": 18.909,
+      "retain-release": 22.008,
+      "push-malloc-free-pop": 22.348,
+      "malloc-in-free": 18.297,
+      "pool-malloc-free": 9.311,
+      "list-cons-miss": 53.055
+    }
+  },
+  {
+    "workload": "scope",
+    "pair": 5,
+    "variant": "build-before",
+    "ns_per_op": {
+      "malloc-free": 18.442,
+      "retain-release": 21.8,
+      "push-malloc-free-pop": 20.862,
+      "malloc-in-free": 15.747,
+      "pool-malloc-free": 8.779,
+      "list-cons-miss": 52.29
+    }
+  },
+  {
+    "workload": "scope",
+    "pair": 5,
+    "variant": "arena",
+    "ns_per_op": {
+      "malloc-free": 18.667,
+      "retain-release": 25.318,
+      "push-malloc-free-pop": 24.433,
+      "malloc-in-free": 17.899,
+      "pool-malloc-free": 9.167,
+      "list-cons-miss": 54.775
+    }
+  },
+  {
+    "workload": "scope",
+    "pair": 6,
+    "variant": "arena",
+    "ns_per_op": {
+      "malloc-free": 19.336,
+      "retain-release": 22.036,
+      "push-malloc-free-pop": 23.08,
+      "malloc-in-free": 17.378,
+      "pool-malloc-free": 9.426,
+      "list-cons-miss": 53.22
+    }
+  },
+  {
+    "workload": "scope",
+    "pair": 6,
+    "variant": "build-before",
+    "ns_per_op": {
+      "malloc-free": 18.034,
+      "retain-release": 23.416,
+      "push-malloc-free-pop": 20.691,
+      "malloc-in-free": 15.831,
+      "pool-malloc-free": 9.013,
+      "list-cons-miss": 53.575
+    }
+  },
+  {
+    "workload": "lisp",
+    "pair": 0,
+    "variant": "trial",
+    "wall_seconds": 2.704254083,
+    "peak_rss_bytes": 41992192
+  },
+  {
+    "workload": "lisp",
+    "pair": 0,
+    "variant": "arena",
+    "wall_seconds": 2.721068042,
+    "peak_rss_bytes": 41959424
+  },
+  {
+    "workload": "lisp",
+    "pair": 1,
+    "variant": "arena",
+    "wall_seconds": 2.734093333,
+    "peak_rss_bytes": 41893888
+  },
+  {
+    "workload": "lisp",
+    "pair": 1,
+    "variant": "trial",
+    "wall_seconds": 2.738875375,
+    "peak_rss_bytes": 41992192
+  },
+  {
+    "workload": "lisp",
+    "pair": 2,
+    "variant": "trial",
+    "wall_seconds": 2.696955709,
+    "peak_rss_bytes": 41992192
+  },
+  {
+    "workload": "lisp",
+    "pair": 2,
+    "variant": "arena",
+    "wall_seconds": 2.720148,
+    "peak_rss_bytes": 41959424
+  },
+  {
+    "workload": "lisp",
+    "pair": 3,
+    "variant": "arena",
+    "wall_seconds": 2.677022875,
+    "peak_rss_bytes": 41861120
+  },
+  {
+    "workload": "lisp",
+    "pair": 3,
+    "variant": "trial",
+    "wall_seconds": 2.69939725,
+    "peak_rss_bytes": 41943040
+  },
+  {
+    "workload": "lisp",
+    "pair": 4,
+    "variant": "trial",
+    "wall_seconds": 2.678991542,
+    "peak_rss_bytes": 41959424
+  },
+  {
+    "workload": "lisp",
+    "pair": 4,
+    "variant": "arena",
+    "wall_seconds": 2.694145291,
+    "peak_rss_bytes": 41975808
+  },
+  {
+    "workload": "lisp",
+    "pair": 5,
+    "variant": "arena",
+    "wall_seconds": 2.6847255,
+    "peak_rss_bytes": 41926656
+  },
+  {
+    "workload": "lisp",
+    "pair": 5,
+    "variant": "trial",
+    "wall_seconds": 2.689592041,
+    "peak_rss_bytes": 41910272
+  },
+  {
+    "workload": "lisp",
+    "pair": 6,
+    "variant": "trial",
+    "wall_seconds": 2.680789375,
+    "peak_rss_bytes": 41959424
+  },
+  {
+    "workload": "lisp",
+    "pair": 6,
+    "variant": "arena",
+    "wall_seconds": 2.714643417,
+    "peak_rss_bytes": 41926656
+  }
+]

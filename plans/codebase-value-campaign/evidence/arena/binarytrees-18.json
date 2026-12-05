@@ -1,0 +1,72 @@
+[
+  {
+    "pair": 0,
+    "variant": "arena",
+    "ms": 94.525417
+  },
+  {
+    "pair": 0,
+    "variant": "build-before",
+    "ms": 357.982375
+  },
+  {
+    "pair": 1,
+    "variant": "build-before",
+    "ms": 372.513292
+  },
+  {
+    "pair": 1,
+    "variant": "arena",
+    "ms": 90.438667
+  },
+  {
+    "pair": 2,
+    "variant": "arena",
+    "ms": 94.883167
+  },
+  {
+    "pair": 2,
+    "variant": "build-before",
+    "ms": 372.900375
+  },
+  {
+    "pair": 3,
+    "variant": "build-before",
+    "ms": 366.916
+  },
+  {
+    "pair": 3,
+    "variant": "arena",
+    "ms": 94.801917
+  },
+  {
+    "pair": 4,
+    "variant": "arena",
+    "ms": 92.882875
+  },
+  {
+    "pair": 4,
+    "variant": "build-before",
+    "ms": 325.125375
+  },
+  {
+    "pair": 5,
+    "variant": "build-before",
+    "ms": 360.661875
+  },
+  {
+    "pair": 5,
+    "variant": "arena",
+    "ms": 89.417042
+  },
+  {
+    "pair": 6,
+    "variant": "arena",
+    "ms": 90.200708
+  },
+  {
+    "pair": 6,
+    "variant": "build-before",
+    "ms": 419.659625
+  }
+]

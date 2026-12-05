@@ -1,0 +1,20 @@
+build-speed/timings.txt
+warmup before 8.99089275
+warmup after 6.076220375
+1 before 8.9752205
+1 after 6.256419167
+2 after 6.231457416
+2 before 9.226827791
+3 before 9.224109458
+3 after 5.984443666
+4 after 6.061484791
+4 before 8.937473291
+
+first-wave/focused.log
+Summary: 185 passed, 0 failed, 0 skipped, 185 total (6415 assertions)
+
+first-wave/cache.log
+header cache probes passed
+
+first-wave/meta.log
+meta helper probes passed
