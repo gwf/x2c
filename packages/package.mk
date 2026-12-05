@@ -91,7 +91,7 @@ bundle: build
 	  --compiler "$(X2C)" --manifest "$(DEPENDENCY_MANIFEST)" \
 	  --prefix "$(PACKAGE_PREFIX)" --output "$(BUNDLE_DIR)"
 
-ifeq ($(wildcard dependency.json),)
+ifeq ($(wildcard dependency.json dependency-*.json),)
 prepare:
 	@:
 else
@@ -107,7 +107,7 @@ PACKAGE_PREFIX := $($(DEPENDENCY_PREFIX_VAR))
 prepare: deps
 
 deps:
-	@ln -sfn $(PACKAGE_PREFIX) $@
+	@ln -sfn "$(PACKAGE_PREFIX)" "$@"
 
 # Nothing links against the dependency until its pinned public headers
 # (headers-<os>.sha256 or headers.sha256) and license texts are verified.
@@ -118,8 +118,8 @@ $(PACKAGE_ARCHIVE): | verify-pins
 
 verify-pins: $(DEPENDENCY_PREREQUISITE)
 ifneq ($(PACKAGE_HEADER_PINS),)
-	@cd $(PACKAGE_PREFIX)/include && \
-	  $(CHECK_SHA256) $(CURDIR)/$(PACKAGE_HEADER_PINS)
+	@cd "$(PACKAGE_PREFIX)/include" && \
+	  $(CHECK_SHA256) "$(CURDIR)/$(PACKAGE_HEADER_PINS)"
 endif
 ifneq ($(wildcard licenses.sha256),)
 	@$(CHECK_SHA256) licenses.sha256
@@ -152,11 +152,17 @@ builds/%.c builds/%.h: builds/%.translated
 # A consumer resolves the package through both files, so the archive carries
 # the response file as a prerequisite; otherwise `make run` on a clean
 # builds/ fails with "package is not built".
+# With package pins the driver reads imports from x2c units to supply the
+# generated headers and native compile flags of those packages.
+PACKAGE_ARCHIVE_INPUTS = $(PACKAGE_GENERATED)
+ifneq ($(wildcard x2c.toml),)
+PACKAGE_ARCHIVE_INPUTS = $(PACKAGE_X_FLAGS) $(PACKAGE_SOURCES)
+endif
 $(PACKAGE_ARCHIVE): $(PACKAGE_GENERATED) $(PACKAGE_NATIVE) \
   $(PACKAGE_RESPONSE) package-build-force \
   | $(DEPENDENCY_PREREQUISITE) $(PACKAGE_MODULE)
 	"$(X2C)" build --kind static-library --output $@ --build-dir builds/cc \
-	  $(PACKAGE_C_FLAGS) $(PACKAGE_GENERATED) $(PACKAGE_NATIVE)
+	  $(PACKAGE_C_FLAGS) $(PACKAGE_ARCHIVE_INPUTS) $(PACKAGE_NATIVE)
 
 # The interfaces translation wrote record each of the package's own native
 # `meta` prototypes; without one there is no module to build.
@@ -170,8 +176,9 @@ $(PACKAGE_MODULE): $(PACKAGE_GENERATED) package-build-force \
 	else rm -f $@; fi
 
 # One argument per line, the response-file form the compiler reads.
-$(PACKAGE_RESPONSE): package-build-force | builds
-	@printf '%s\n' $(PACKAGE_LINK) >$@.tmp
+$(PACKAGE_RESPONSE): package-build-force | builds $(DEPENDENCY_PREREQUISITE)
+	@printf '%s\n' $(subst $(CURDIR)/,{package}/,$(PACKAGE_LINK)) \
+	  $(if $(PACKAGE_PREFIX),--c-include-dir "$(PACKAGE_PREFIX)/include") >$@.tmp
 	@cmp -s $@.tmp $@ || mv $@.tmp $@
 	@rm -f $@.tmp
 

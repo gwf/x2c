@@ -105,7 +105,7 @@ foreach (String pattern, %("*.h" "*.xi" "*.module"))
 String archive = %"lib$name.a";
 copy(package.join("builds").join(archive), stage.join("builds").join(archive));
 foreach (String pattern,
-         %("README*" "LICENSE*" "NOTICE*" "PROFILE*" "dependency*.json"))
+         %("README*" "LICENSE*" "NOTICE*" "PROFILE*" "dependency*.json" "x2c.toml"))
   foreach (Path source, Path.glob(package.join(pattern)))
     copy(source, stage.join(source.basename()));
 foreach (Map item, distribution.getdefault("copies", [])) {

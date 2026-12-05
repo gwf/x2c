@@ -41,7 +41,6 @@ module void _parse_manifest(Project p) {
     else _field(m, line);
   }
   if (m.key) _error(p, m.start, "unterminated array");
-  if (!p.targets) _error(p, 0, "manifest defines no targets");
 }
 
 /* A copy of the line that the parser may write into, without its comment

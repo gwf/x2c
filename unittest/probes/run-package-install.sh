@@ -430,6 +430,9 @@ PYTHON
 "$x2c" run -q "$BUILD/mixed-client.x" || fail "manifest-backed bundle consumer"
 "$x2c" remove -q mixed
 
+sh "$ROOT/commands/package/tests/native.sh" "$x2c" "$BUILD/native-source"
+sh "$ROOT/commands/package/tests/transitive.sh" "$x2c" "$BUILD/transitive"
+
 # A project manifest pins packages, and `x2c build` installs what the home
 # does not already hold, then records the resolution in x2c.lock.
 mkdir -p "$BUILD/project/src"

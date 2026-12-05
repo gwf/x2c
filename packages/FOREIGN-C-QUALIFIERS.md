@@ -25,7 +25,10 @@ renamed pointer types, copied records, casts, or forwarding functions to work
 around a qualifier; they obscure the upstream API.
 
 x2c checks the declarations it reads: those in headers found on an `-I` or
-`--x-include-dir` path. A package's native headers usually reach only the C
+`--x-include-dir` path. A package can publish `--x-include-dir` in its
+`builds/<name>.native.rsp` so x2c reads the package's public native
+declarations on import. Use `{package}` for a path inside the package.
+Headers published only for native compilation reach the C
 compiler, through `--c-include-dir`. x2c does not check a call into such a
 header; the C compiler does, and it warns when an initialization or
 assignment discards a qualifier.

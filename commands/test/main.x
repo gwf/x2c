@@ -11,7 +11,7 @@ String x2c_embedded_identity(void);
 static typedef struct Run {
   Path root;
   CliRequest project;
-  List program_args;
+  List program_args, archives;
   int jobs, filtered;
   int files_passed, files_failed, tests_passed, tests_failed;
 } Run;
@@ -67,12 +67,17 @@ static Run _configure(Map options) {
   String manifest = project.project_manifest();
   Path root =
     manifest ? Path.dirname(Path.absolute(manifest)) : Path.absolute(".");
+  List archives = NULL;
   if (manifest) {
+    project.kind = <executable>;
+    project.kind_explicit = 1;
     project.manifest = manifest;
     // The selected target follows all its dependencies.
     for (ProjectBuild node = ProjectBuild.plan(project); node;
          node = node.next)
       project = node.request;
+    archives = project.inputs.filter(%!(String input) => input.endswith(".a"));
+    if (archives) _build_libraries(project);
   }
   Array args = [];
   foreach (String filter in options["filter"].list()) {
@@ -81,9 +86,17 @@ static Run _configure(Map options) {
   }
   if (options["list"].integer()) args.push("--list");
   if (options["quiet"].integer()) args.push("--quiet");
-  return (Run) {.root = root, .project = project,
+  return (Run) {.root = root, .project = project, .archives = archives,
     .program_args = args.list(), .jobs = count,
     .filtered = !!options["filter"].list()};
+}
+
+static void _build_libraries(CliRequest project) {
+  List args = $("--driver-arguments", "test-prerequisites", "-q",
+    "--manifest-path", project.manifest, "--target", project.label);
+  if (project.profile) args = args.append($("--profile", project.profile));
+  int status = Compiler.run_command("build", args);
+  if (status) exit(status);
 }
 
 /* Says where discovery looked and what it selects. */
@@ -217,7 +230,7 @@ static Job _start(Run run, Path file) {
     command.push("-Xcc");
     command.push(arg);
   }
-  foreach (String arg in run.project.ld_args) {
+  foreach (String arg in run.archives.append(run.project.ld_args)) {
     command.push("-Xlinker");
     command.push(arg);
   }

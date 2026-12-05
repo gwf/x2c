@@ -141,13 +141,13 @@ static HelpPage help_pages[] = {
 
       Install one package under <home>/packages. The package is a local
       directory, a local .tar.gz, a URL with --sha256, or a name resolved
-      through the package index. A bundle installs as built; a pure-x2c
+      through the package index. A bundle installs as built; a
       source package is built by this compiler."),
     "Read additional arguments from a response file", NULL,
     $dedent(%"
       A bundle records the x2c version that built it and is refused for
-      another version unless --force. A source package with native
-      dependencies is refused; install its bundle instead.") },
+      another version unless --force. A source package with dependency.json builds
+      its pinned native dependencies through the shared cache.") },
   { <remove>,
     $dedent(%"
       Usage:

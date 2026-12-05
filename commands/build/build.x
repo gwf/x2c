@@ -8,7 +8,7 @@
 */
 
 #pragma once
-#include "cli/cli.x"
+#include "project/project.x"
 #include "deps.x"
 #include "toolchain.x"
 #include "compiler/compiler.x"
@@ -26,6 +26,7 @@ typedef struct Build {
   CliRequest request, Toolchain toolchain;
   String work_dir, gen_root, obj_root, dep_root, state_root, output;
   int temporary, Array c_sources, gen_dirs, native_inputs, objects, units;
+  Array packages;
   String compile_directory, Array compile_commands;
   unsigned long started_at;
   double started_wall;
@@ -181,7 +182,7 @@ Build CliRequest.prepare(CliRequest request) {
   Build b = xcalloc(1, sizeof(struct Build));
   *b = (struct Build) {
     .request = request, .c_sources = [], .gen_dirs = [], .units = [],
-    .native_inputs = [], .objects = []};
+    .native_inputs = [], .objects = [], .packages = []};
   _add_inputs(b);
   if (request.compile_only) _check_compile_only(b);
   if (!request.state_seed) request.state_seed = "direct";
@@ -414,13 +415,13 @@ void Build.add_generated(Build b, String input, String directory) {
   b.c_sources.push(source);
   b.units.push(input);
   if (!(directory in b.gen_dirs)) b.gen_dirs.push(directory);
-  _link_packages(b, input, directory);
+  _collect_packages(b, input, directory);
 }
 
 /* Imported packages reach the build through the unit's recorded
    dependencies. Only an import pulls a package file into a consumer, and
    the record is present even when the translation result was reused. */
-static void _link_packages(Build b, String input, String directory) {
+static void _collect_packages(Build b, String input, String directory) {
   List roots = b.request.package_roots();
   if (!roots) return;
   String self = Path.absolute(input);
@@ -432,8 +433,9 @@ static void _link_packages(Build b, String input, String directory) {
         dependency == input)
       continue;
     String package = Compiler.package_directory(roots, dependency);
-    if (package && !_package_built_here(b, roots, package))
-      _link_package(b, package);
+    if (!package || package in b.packages || _package_built_here(b, roots, package))
+      continue;
+    b.packages.push(package);
   }
 }
 
@@ -449,11 +451,25 @@ static int _package_built_here(Build b, List roots, String package) {
   return 0;
 }
 
+/* Depfiles sort paths alphabetically. The linker needs a package before
+   any imported library that supplies its unresolved symbols. */
+static List _package_order(Array packages) {
+  if (packages.len() < 2) return packages.list();
+  Map roots = {};
+  foreach (Path path in packages) roots[path.basename()] = path;
+  return ProjectBuild.link_order(packages.list(), %!(Path path) => {
+    List pins = ProjectBuild.package_pins(path);
+    Array imported = [];
+    for (List rest = pins; rest; rest = rest.cdr().cdr())
+      if (rest.car() in roots) imported.push(roots[rest.car()]);
+    return imported.list_free();
+  });
+}
+
 /* A package's generated headers and native compile options reach every
    consumer, and a program also links its archive and link inputs. */
 static void _link_package(Build b, String package) {
   String builds = %"$package/builds";
-  if (builds in b.gen_dirs) return;
   b.gen_dirs.push(builds);
   // A package may publish a vendored foreign header from its src.
   b.gen_dirs.push(%"$package/src");
@@ -565,6 +581,7 @@ static void _write_entry(Path entry, List units, String exports) {
     fails the build and preserves intermediates.
 */
 int Build.finish(Build b) {
+  foreach (String package in _package_order(b.packages)) _link_package(b, package);
   _place_unit_headers(b);
   if (_compile_sources(b)) return 1;
   if (b.request.compile_only) return 0;
@@ -1181,6 +1198,10 @@ static List _script_files(Build b) {
     foreach (String path, _depfile_inputs(%"$(b.dep_root)/$(_key(source)).d"))
       files.push(path);
   foreach (Var path, b.native_inputs) files.push(path);
+  foreach (Path package in b.packages) {
+    Path manifest = package.join("x2c.toml");
+    if (manifest.is_file()) files.push(manifest);
+  }
   foreach (String arg, b.toolchain.ld_args)
     if (Path.is_file(arg)) files.push(Path.absolute(arg));
   files.push(b.toolchain.runtime_lib);
@@ -1192,6 +1213,7 @@ static List _script_files(Build b) {
    the directory of each prerequisite, where quoted includes look first. */
 static List _script_directories(Build b, List prerequisites) {
   Array directories = [];
+  foreach (Path package in b.packages) directories.push(package);
   foreach (Var directory, b.request.include_dirs) directories.push(directory);
   directories.push(b.toolchain.include_dir);
   _add_option_dirs(directories, b.toolchain.cc_args);

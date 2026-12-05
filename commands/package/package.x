@@ -10,7 +10,7 @@
 
 #pragma once
 #include "system-macros.x"
-#include "cli/cli.x"
+#include "project/project.x"
 #include "compiler/compiler.x"
 
 /* Options owned by the package command, independent of a build request. */
@@ -60,9 +60,6 @@ static macro Stmt $report.install.bundle_archive_missing(Expr $name) =>
 
 static macro Stmt $report.install.entry_missing(Expr $spec, Expr $name) =>
   _error(%"$($spec) has no src/$($name).x or src/$($name).xp entry unit");
-
-static macro Stmt $report.install.dependencies_missing(Expr $name) =>
-  _error(%"$($name) needs native dependencies; install its bundle");
 
 static macro Stmt $report.install.index_missing(Expr $location) =>
   _error(%"no package index at $($location)");
@@ -145,6 +142,7 @@ static String _work_directory(String packages) {
   Path work = %"$packages/.install.%ld".printf((long) getpid());
   work.make_dirs();
   _staging = work;
+  atexit(_release_packages);
   return work;
 }
 
@@ -184,41 +182,26 @@ static typedef struct Install {
   String packages, work;
 } Install;
 
+/* One traversal under the home lock. Each fetched pin has its own work
+   directory so its parent can stay staged while its children are built. */
+static typedef struct Resolution {
+  List locked, Map selected, Array rows;
+} Resolution;
+
 /** Installs the package named by the request's one operand and returns 0.
     The operand is a local directory, a local `.tar.gz`, a URL with
     `--sha256`, or a name resolved through the package index. A bundle is
-    verified against this compiler's version unless `--force`; a pure-x2c
-    source package is built by this compiler. Failures exit with status 2.
+    verified against this compiler's version unless `--force`; the compiler
+    builds source packages with their pinned dependencies. Failures exit with status 2.
 */
 int PackageOptions.install(PackageOptions request) {
   Install i = _locked_install(request, request.inputs.car());
   defer _release_packages();
   i.sha256 = request.sha256;
   _locate(i);
-  _install_package(i);
+  Resolution pins = {.selected = {}, .rows = []};
+  _install_package(i, pins, NULL);
   return 0;
-}
-
-/** Returns the row that records `name` at `version`, installing the package
-    under the x2c home first unless one already records that version.
-    `locked` is the lockfile row to reproduce, so a package a lockfile pins
-    comes from the archive that lockfile recorded; NULL resolves the index
-    instead. The row has the `install_rows` shape, and an already satisfied
-    dependency reaches no network. Failures exit with status 2.
-*/
-List PackageOptions.require_package(
-  PackageOptions request, String name, String version, List locked) {
-  Install i = _locked_install(request, name);
-  defer _release_packages();
-  List row = locked ? locked : _index_row(request, name, i.work);
-  String resolved = row[1];
-  if (resolved != version)
-    $report.install.version_pinned(name, resolved, version);
-  if (_installed_version(%"$(i.packages)/$name") != version) {
-    _resolve(i, row);
-    _install_package(i);
-  }
-  return row;
 }
 
 /* An install of `spec` that holds the packages lock and owns a fresh
@@ -253,12 +236,16 @@ static void _resolve(Install &i, List row) {
 }
 
 /* Stages, builds, and publishes one package. */
-static void _install_package(Install &i) {
+static void _install_package(Install &i, Resolution &pins, List parents) {
   String package = _unpacked(i), name = Path.basename(package);
   if (!name.is_identifier()) $report.install.name_invalid(name);
+  if (i.version && name != i.spec)
+    _error(%"archive for $(i.spec) contains package $name");
   String staged = %"$(i.work)/$name";
   try Path.copy_tree(package, staged);
   catch %(io-fail *detail): _host_error(detail);
+  _require_pins(
+    i, pins, ProjectBuild.package_pins(staged), cons(name, parents));
   if (Path.exists(%"$staged/BUNDLE.json"))
     _check_bundle(i.request, staged, name);
   else {
@@ -334,16 +321,22 @@ static void _build_source(String package, String name, String spec) {
   String src = %"$package/src", x2c = Compiler.driver_executable();
   if (!x2c) _error("matching compiler is unavailable; reinstall x2c");
   List units = _source_units(src, name, spec);
-  _refuse_native(package, name);
   Path builds = _empty_builds(package);
+  if (_native_manifest(package)) {
+    _build_native(package, x2c);
+    return;
+  }
   List paths =
     $("--x-include-dir", src, "--package-dir", Path.dirname(package));
   _run(%($x2c "translate" "--out-dir" $builds @paths @units), "translate");
+  // Building the x2c units lets the driver collect native options for imports.
+  List inputs = Path.is_file(%"$package/x2c.toml") ?
+    paths.append(units) : _files_with(builds, ".c");
   _run(
     $(
       x2c, "build", "--kind", TargetKind.of(<static-lib>).spelling, "--output",
       %"$builds/lib$name.a", "--build-dir", %"$builds/cc",
-      @(_files_with(builds, ".c")), @(_files_with(src, ".c"))),
+      @inputs, @(_files_with(src, ".c"))),
     "build");
   if (_native_meta(builds, name))
     _run(
@@ -365,12 +358,21 @@ static List _source_units(String src, String name, String spec) {
   return units;
 }
 
-/* A package that needs native dependencies installs only as a bundle. */
-static void _refuse_native(String package, String name) {
-  foreach (String manifest, _files_with(package, ".json"))
-    if (manifest.endswith("dependency.json") ||
-        Path.stem(manifest).startswith("dependency-"))
-      $report.install.dependencies_missing(name);
+static int _native_manifest(Path package) =>
+  package.join("dependency.json").is_file() ||
+  Path.glob(package.join("dependency-*.json")) != NULL;
+
+/* Source Makefiles include ../package.mk. Stage that include beside the
+   package and resolve its support files in the compiler's installation. */
+static void _build_native(Path package, String x2c) {
+  Path support = Path.join(Compiler.home_dir(), "etc");
+  if (!support.join("package.mk").is_file()) support = Compiler.home_packages();
+  Path recipe = package.dirname().join("package.mk");
+  try recipe.symlink_to(support.join("package.mk"));
+  catch %(io-fail *detail): _host_error(detail);
+  _run(
+    $("make", "-s", "-C", package, %"X2C=$x2c", %"PACKAGE_SUPPORT=$support/",
+      "build"), "native package build");
 }
 
 /* Only what this compiler builds belongs in the installed package, so a
@@ -392,11 +394,6 @@ static int _native_meta(String builds, String name) {
 }
 
 // installed packages
-
-/* Returns the version an installed package records, or NULL when no package
-   of that name is installed or it records no version. Reaches no network. */
-static String install_version(String name) =>
-  _installed_version(%"$(_home_packages("install"))/$name");
 
 static String _installed_version(String package) {
   String kind = _installed_kind(package);
@@ -589,15 +586,55 @@ int PackageOptions.ensure(PackageOptions request) {
     return 0;
   }
   List locked = _read_lock(request.lock);
-  if (_lock_satisfies(request.inputs, locked)) return 0;
-  Array rows = [];
-  for (List rest = request.inputs; rest; rest = rest.cdr().cdr()) {
-    String name = rest.car(), version = rest.cadr();
-    List row = _locked_row(locked, name, version);
-    rows.push(request.require_package(name, version, row));
-  }
-  _write_lock(request.lock, rows.list_free());
+  Install i = {.request = request, .packages = _home_packages("install")};
+  defer _release_packages();
+  Resolution pins = {.locked = locked, .selected = {}, .rows = []};
+  _require_pins(i, pins, request.inputs, NULL);
+  List rows = pins.rows.list_free();
+  if (!List.equal(rows, locked)) _write_lock(request.lock, rows);
   return 0;
+}
+
+static void _require_pins(
+  Install &i, Resolution &pins, List inputs, List parents) {
+  for (List rest = inputs; rest; rest = rest.cdr().cdr())
+    _require_pin(i, pins, rest.car(), rest.cadr(), parents);
+}
+
+static void _require_pin(
+  Install &parent, Resolution &pins, String name, String version,
+  List parents) {
+  if (name in parents) _error(%"package dependency cycle reaches '$name'");
+  if (name in pins.selected) {
+    String selected = pins.selected[name];
+    if (selected != version)
+      _error(%"conflicting versions for $name: $selected and $version");
+    return;
+  }
+  pins.selected[name] = version;
+  Install i = {.request = parent.request, .spec = name,
+    .packages = parent.packages};
+  Path installed = %"$(i.packages)/$name";
+  List row = _locked_row(pins.locked, name, version);
+  int present = _installed_version(installed) == version;
+  if (!row || !present) {
+    if (!_staging) _work_directory(_locked_packages("install", i.request.quiet));
+    i.work = %"$(_staging)/.pins/$(pins.selected.len())";
+    Path.make_dirs(i.work);
+    present = _installed_version(installed) == version;
+  }
+  if (!row) row = _index_row(i.request, name, i.work);
+  String resolved = row[1];
+  if (resolved != version)
+    $report.install.version_pinned(name, resolved, version);
+  pins.rows.push(row);
+  if (present)
+    _require_pins(
+      i, pins, ProjectBuild.package_pins(installed), cons(name, parents));
+  else {
+    _resolve(i, row);
+    _install_package(i, pins, parents);
+  }
 }
 
 /* The lockfile's rows, or NULL when it is absent. */
@@ -606,18 +643,6 @@ static List _read_lock(String path) {
   try text = Path.read_text(path);
   catch %(not-found *): return NULL;
   return install_rows(text);
-}
-
-/* Every dependency is locked at its pinned version and already installed at
-   that version, so the build needs no index and no network. */
-static int _lock_satisfies(List inputs, List rows) {
-  if (!rows) return 0;
-  for (List rest = inputs; rest; rest = rest.cdr().cdr()) {
-    String name = rest.car(), version = rest.cadr();
-    if (!_locked_row(rows, name, version)) return 0;
-    if (install_version(name) != version) return 0;
-  }
-  return 1;
 }
 
 /* The lockfile row that pins `entry` at its version, or NULL when the

@@ -20,7 +20,9 @@ int main(int argc, char **argv) {
   auto Array arguments = CliRequest.command_arguments(argc, argv);
   if (!arguments) arguments = CliRequest.read_arguments(argc, argv);
   String operation = arguments.len() ? arguments[0] : NULL;
-  if (operation != "build" && operation != "run" && operation != "script")
+  int prerequisites = operation == "test-prerequisites";
+  if (prerequisites) arguments[0] = "build";
+  else if (operation != "build" && operation != "run" && operation != "script")
     Diagnostics.driver_error("expected build, run, or script");
   CliRequest request = CliRequest.parse_arguments(arguments);
   if (!Compiler.driver_executable())
@@ -46,7 +48,8 @@ int main(int argc, char **argv) {
   Compiler.configure_logging(request.debugging);
   Frontend.load_support(request);
   Context command = Context.open_isolated_named("compiler command");
-  int status = build_request(request, cached);
+  int status = prerequisites ? build_prerequisites(request) :
+    build_request(request, cached);
   command.close();
   if (cached && !status) status = request.run_script();
   return status;

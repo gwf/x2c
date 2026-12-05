@@ -253,6 +253,26 @@ def _extract_zip(archive: Path, raw: Path) -> None:
         target.chmod(mode)
 
 
+def _extract_tar(bundle: tarfile.TarFile, root: Path) -> None:
+  """Extract data members on Python versions without tarfile.data_filter."""
+  for member in bundle:
+    target = _member_destination(root, member.name)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if member.isdir():
+      target.mkdir(exist_ok=True)
+    elif member.isfile():
+      with bundle.extractfile(member) as data, target.open("wb") as output:
+        shutil.copyfileobj(data, output)
+      target.chmod(0o755 if member.mode & 0o100 else 0o644)
+    elif member.issym():
+      _link_destination(root, member)
+      target.symlink_to(member.linkname)
+    elif member.islnk():
+      os.link(_link_destination(root, member), target)
+    else:
+      raise DependencyError(f"unsupported archive member: {member.name}")
+
+
 def _extract(archive: Path, source: dict, destination: Path) -> None:
   raw = destination.parent / f".{source['name']}-extract"
   raw.mkdir(parents=True)
@@ -265,7 +285,10 @@ def _extract(archive: Path, source: dict, destination: Path) -> None:
           _member_destination(raw, member.name)
           if member.issym() or member.islnk():
             _link_destination(raw, member)
-        bundle.extractall(raw, filter="data")
+        if hasattr(tarfile, "data_filter"):
+          bundle.extractall(raw, filter="data")
+        else:
+          _extract_tar(bundle, raw)
     root = raw / source["root"]
     if not root.is_dir():
       raise DependencyError(

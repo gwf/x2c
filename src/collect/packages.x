@@ -3,6 +3,8 @@
     Copyright (c) 2026 Gary William Flake.
 */
 
+#include "cli/cli.x"
+
 // package imports
 
 /* One package's public surface while it is gathered: the package's name
@@ -35,6 +37,12 @@ void Compiler.collect_package(Compiler c, String name, Token token) {
   package.interface_provider = 1;
   package.package = name;
   package.filename = entry;
+  String response = %"$root/builds/$name.native.rsp";
+  if (c.sources.exists(response)) {
+    CliRequest native = CliRequest.package_options(response, root);
+    package.include_dirs = package.include_dirs.append(native.include_dirs);
+    c.add_translation_dependency(response);
+  }
   _walk_package(c, package, entry, token);
   c.fn_defs.merge(package.fn_defs);
   Surface s = {

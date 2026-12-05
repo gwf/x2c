@@ -145,7 +145,8 @@ module CliOption cli_options[] = {
     "-I", "<dir>", "Add a shared x2c/C include directory", 0,
     .package_native = 1 },
   { <x-include>, %<translate build run script>, <source>,
-    "--x-include-dir", "<dir>", "Add an x2c-only include directory", 0 },
+    "--x-include-dir", "<dir>", "Add an x2c-only include directory", 0,
+    .package_native = 1 },
   { <c-include>, %<build run script>, <source>,
     "--c-include-dir", "<dir>", "Add a C-only ordinary include directory", 0,
     .package_native = 1 },
@@ -307,7 +308,7 @@ CliRequest CliRequest.parse_arguments(Array args) {
     archive/library/framework inputs, run-time library search directories,
     and the `-Wl,` and `-Xlinker` linker pass-throughs are admitted.
     `cc_args` and `ld_args` serve native actions; no source-preprocessing
-    options are returned.
+    defines are returned. Explicit x2c include paths enter `include_dirs`.
 */
 CliRequest CliRequest.package_options(String path, String package) {
   Array words = auto [];
@@ -319,7 +320,7 @@ CliRequest CliRequest.package_options(String path, String package) {
     .request = request, .args = words, .include_dirs = [],
     .cpp_args = [], .cc_args = [], .ld_args = []};
   for (int i = 0; i < words.len(); i++) _native(p, i);
-  p.include_dirs.free();
+  request.include_dirs = p.include_dirs.list_free();
   p.cpp_args.free();
   request.cc_args = p.cc_args.list_free();
   request.ld_args = p.ld_args.list_free();
@@ -672,5 +673,6 @@ static void _native(Parse &p, int &i) {
   Given given = _take_option(p.args, i, p.request.command);
   if (!given.option || !given.option.package_native)
     $fail.cli_native_unsupported(arg);
-  _apply(p, given);
+  if (given.option.id == <include>) _push_pair(p.cc_args, "-I", given.value);
+  else _apply(p, given);
 }

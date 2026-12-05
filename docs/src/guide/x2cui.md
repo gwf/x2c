@@ -64,19 +64,16 @@ package and the program:
 
 ```sh
 make -C packages/x2cui build
-./x2c build --package-dir packages \
-  -I packages/x2cui/deps/include --output hello hello.x
+./x2c build --package-dir packages --output hello hello.x
 ./hello
 ```
 
 The first `make` downloads, verifies, and builds CUI in the shared
 dependency cache. The driver links `builds/libx2cui.a` with CUI and the
-system frameworks. The `-I` option gives CUI's headers to x2c's own
-collection and to the C compiler.
+system frameworks. The package response file supplies CUI's header paths.
 Linux also needs the X11 development headers; the package's `PROFILE.md`
 names them. `make -C packages/x2cui bundle` builds a movable bundle, as
-[Packages](packages.md#movable-native-bundles) describes; a program that
-uses it passes `--x-include-dir` with the bundle's `native/include`.
+[Packages](packages.md#movable-native-bundles) describes. Its response file resolves the headers inside the bundle.
 
 Do not wrap a frame in an `auto` region. A frame is where a program
 changes its state, for example when a click adds a task. A region would

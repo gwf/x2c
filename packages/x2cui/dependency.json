@@ -132,6 +132,7 @@
       }
     ],
     "native_args": [
+      "--x-include-dir", "{package}/native/include",
       "--c-include-dir",
       "{package}/native/include",
       "{package}/native/lib/libcui.a",

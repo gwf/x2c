@@ -521,14 +521,23 @@ A bundle, the output of `make bundle` below, installs as built. Its
 `BUNDLE.json` records the x2c version that built it. Another compiler
 version rejects the bundle unless `--force` is given, because a bundle has no
 stable ABI across releases.
-A source package is a `<name>/src/<name>.x` tree with no `dependency*.json`.
-The compiler translates it in package mode and archives it, the same two
-commands `packages/package.mk` runs, and records the origin and digest in
+A source package has a `<name>/src/<name>.x` or `.xp` entry. The installer
+builds the archive in staging and records its origin and available digest in
 `SOURCE.json`. A directory or archive carries no version of its own, so
 installing one over an installed package keeps the version that package
 recorded and a first install records none, which `x2c list` shows as `-`.
-A source package with native dependencies is refused; publish its bundle
-instead.
+For a package with `dependency.json`, installation runs the package
+Makefile's `build` target with the matching compiler and shared package
+recipe. Outside Git, set `X2C_DEPS_DIR` to a persistent dependency cache:
+
+```sh
+export X2C_DEPS_DIR="$HOME/.cache/x2c-dependencies"
+x2c install ./sqlite
+```
+
+The recipe verifies the pinned upstream archive and prepares its headers and
+libraries. Keep the cache available while using the installed source package.
+Use a native bundle to distribute the selected headers and libraries together.
 
 Installed packages are not owned by the compiler's install inventory, so a
 compiler upgrade keeps them and `x2c remove` is the way to delete one. A
@@ -554,7 +563,10 @@ pcre2 = "10.48"
 
 `x2c build` and `x2c run` install anything missing through the index before
 planning the build, then write `x2c.lock` beside the manifest recording what
-they resolved. Commit that file. A later build whose lockfile is already
+they resolved. A package can declare its own `[dependencies]` in an
+`x2c.toml` next to its `src` directory. The installer follows these pins
+before building that package. The project lockfile holds one row per package.
+Dependency cycles and conflicting versions stop resolution. Commit that file. A later build whose lockfile is already
 satisfied by the installed packages reads no index, so it works offline, and
 one that has to reinstall a package takes it from the archive the lockfile
 recorded, so every build uses the same archives.
@@ -601,7 +613,8 @@ breaks the program.
 
 Every package carries `builds/<name>.native.rsp`. The compiler reads its
 quoted native arguments, expands the literal `{package}` to the resolved
-package directory, and applies C include/define options during native
+package directory, uses explicit `--x-include-dir` paths to read the
+imported package's public declarations, and applies C options during native
 compilation and ordered archives/system options during final linking.
 Arguments remain individual argv values even when an expanded path contains
 spaces. They are not shell commands and `@` does not expand another response
@@ -620,13 +633,9 @@ other x2c package imports alongside them under the registered package root.
 Libcurl bundles include its pinned OpenSSL static inputs in link order. Host
 libcurl uses the host's system certificate bundle.
 
-Raylib also requires its native type declarations during x2c source discovery.
-Use the source include option for its bundled headers:
-
-```sh
-x2c build --package-dir native-packages \
-  --x-include-dir native-packages/raylib/native/include chart.x --output chart
-```
+Raylib publishes the path to its native type declarations in its response
+file. A consumer can build with `x2c build --package-dir native-packages
+chart.x --output chart`.
 
 The default raylib bundle uses the headless profile. To produce its macOS
 desktop-window profile, select its dependency manifest explicitly:
@@ -676,7 +685,7 @@ Makefile uses the first manifest present among
 where `<os>` is `darwin` or `linux` and `<arch>` is the machine name, such as
 `arm64` or `x86_64`.
 
-Accepted options are native include directories (`-I`, `--c-include-dir`,
+Accepted options are x2c header directories (`--x-include-dir`), native include directories (`-I`, `--c-include-dir`,
 `--c-system-dir`), `-D`, `-U`, `-L`, `-l`, `--rpath`, the linker
 pass-throughs `-Wl,` and `-Xlinker`, archive inputs, `-pthread`, and
 `-framework <name>`. A bundle of shared libraries passes its library
