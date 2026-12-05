@@ -26,6 +26,7 @@
 #include "meta-helper-client.x"
 #include "utils.x"
 #include "toolchain.x"
+#include <string.h>
 #include <unistd.h>
 
 // preparing the helper
@@ -38,7 +39,7 @@ static typedef struct Helper {
   Frontend frontend, Array owners, Map packages;
   Toolchain toolchain, String include, identity, directory;
   List flags, Array modules;
-  Map deps, before;
+  Map deps, before, prev_deps, before_c, before_h;
   Array groups, built, failures, objects, int changed, uncovered;
 } Helper;
 
@@ -95,6 +96,7 @@ static MetaHelper _build_meta(Frontend f, List inputs) {
   h.include = include;
   h.flags = _group_flags(f.request, h.packages);
   _package_native(h);
+  _resolve_search_libs(h);
   h.modules = _modules(f.request, h.packages);
   h.identity = _identify(h, stamp, compiler);
   h.directory = _directory(root, h.identity, h.owners);
@@ -109,50 +111,26 @@ static List _manifest(Helper &h) {
   int lock = Path.lock_file(%"$(h.directory)/lock", 1);
   defer close(lock);
   List manifest = _current(h.directory);
-  if (!manifest) return _build(h);
-  return _search_link(h.toolchain.ld_args) ? _relink(h, manifest) : manifest;
-}
-
-/* Like script publication, named library selections cannot reuse an output
-   whose selected native files are absent from the dependency fingerprint. */
-static int _search_link(List arguments) {
-  foreach (String argument in arguments)
-    foreach (String part in argument.split(","))
-      if (part.startswith("-l")) return 1;
-  return 0;
-}
-
-/* Links the groups of the current `manifest` again, which no library a
-   search selects can change, and returns the manifest it writes. */
-static List _relink(Helper &h, List manifest) {
-  Map failed = {};
-  foreach (List row in manifest.assoc(<failures>)) {
-    failed[row.car()] = 1;
-    h.failures.push(row);
-  }
-  foreach (int index in manifest.assoc(<groups>)) {
-    h.groups.push(index);
-    if (index in failed) continue;
-    h.built.push(index);
-    h.objects.push(%"$(_base(h, index)).o");
-  }
-  foreach (List row in manifest.assoc(<deps>)) h.deps[row.car()] = 1;
-  h.changed = 1;
-  return _write_manifest(h, _link(h, h.owners.len() + 1));
+  return manifest ? manifest : _build(h);
 }
 
 // building the helper
 
-/* Parses each owner into the group of its table, compiles the groups, and
-   links the helper, keeping what an earlier build left when it is
-   unchanged. The parses collect included files with placeholders for
-   their meta calls, so translation collects those files again. Returns
-   the manifest the build writes. */
+/* Parses each owner into the group of its table, compiles dirty groups
+   (in parallel when requested), and links the helper, keeping what an
+   earlier build left when it is unchanged. The parses collect included
+   files with placeholders for their meta calls, so translation collects
+   those files again. Returns the manifest the build writes. */
 static List _build(Helper &h) {
   int count = h.owners.len() + 1;
+  h.prev_deps = _manifest_deps(h.directory);
+  h.before_c = {};
+  h.before_h = {};
   for (int index = 0; index < count; index++) {
     String base = _base(h, index);
     h.before[index] = _digest(%"$base.o");
+    h.before_c[index] = _digest(%"$base.c");
+    h.before_h[index] = _digest(_header(h, index));
     _clear(base);
   }
   foreach (String path in %(@(h.owners) @(h.modules) @(_loop_sources())))
@@ -161,11 +139,7 @@ static List _build(Helper &h) {
   int index = 1;
   foreach (String owner in h.owners) _parse(h, owner, index++);
   Compiler.use_meta_build_directory(NULL, NULL);
-  index = 1;
-  foreach (String owner in h.owners) {
-    _record(h, index, _compile(h, index, owner));
-    index++;
-  }
+  _compile_groups(h, count);
   Compiler.forget_provisional_entries();
   return _write_manifest(h, _link(h, count));
 }
@@ -373,6 +347,77 @@ static void _package_native(Helper &h) {
   }
 }
 
+/* Resolves `-l` selections against explicit `-L` directories and
+   `LIBRARY_PATH` in host linker order, recording absent earlier candidates
+   and resolved files in `h.deps`. System `-l` flags absent from those
+   directories are left unresolved so unchanged builds skip relinking. */
+static void _resolve_search_libs(Helper &h) {
+  if (!h.toolchain.ld_args) return;
+  Array tokens = auto _linker_tokens(h.toolchain.ld_args);
+  Array dirs = auto _library_dirs(tokens);
+  if (!dirs.len()) return;
+  for (int i = 0; i < tokens.len(); i++) {
+    String token = tokens[i], name = NULL;
+    if (token == "-l" && i + 1 < tokens.len()) name = tokens[++i];
+    else if (token.startswith("-l") && token.len() > 2) name = token[2:];
+    if (name) _record_library_candidates(h, dirs, name);
+  }
+}
+
+/* Flattens `-Wl,...` and `-Xlinker` pass-throughs into linker tokens. */
+static Array _linker_tokens(List arguments) {
+  Array tokens = [];
+  for (List rest = arguments; rest; rest = rest.cdr()) {
+    String arg = rest.car();
+    if (arg == "-Xlinker") {
+      if (rest.cdr()) {
+        rest = rest.cdr();
+        tokens.push(rest.car());
+      }
+    }
+    else if (arg.startswith("-Wl,"))
+      foreach (String part in arg[4:].split(",")) tokens.push(part);
+    else tokens.push(arg);
+  }
+  return tokens;
+}
+
+static Array _library_dirs(Array tokens) {
+  Array dirs = [];
+  for (int i = 0; i < tokens.len(); i++) {
+    String token = tokens[i];
+    if (token == "-L" && i + 1 < tokens.len())
+      dirs.push(Path.absolute(tokens[++i]));
+    else if (token.startswith("-L") && token.len() > 2)
+      dirs.push(Path.absolute(token[2:]));
+  }
+  String extra = Env.get("LIBRARY_PATH");
+  if (extra)
+    foreach (String dir in extra.split(":"))
+      if (dir.len()) dirs.push(Path.absolute(dir));
+  return dirs;
+}
+
+static void _record_library_candidates(Helper &h, Array dirs, String name) {
+  List candidates = _library_filenames(name);
+  if (!candidates) return;
+  foreach (String dir in dirs)
+    foreach (String file in candidates) {
+      String path = dir == "/" ? %"$dir$file" : %"$dir/$file";
+      h.deps[path] = 1;
+      if (Path.is_file(path)) return;
+    }
+}
+
+static List _library_filenames(String name) {
+  if (name.startswith(":")) return name.len() > 1 ? $(name[1:]) : NULL;
+#ifdef __APPLE__
+  return $(%"lib$name.dylib", %"lib$name.a");
+#else
+  return $(%"lib$name.so", %"lib$name.a");
+#endif
+}
+
 /* `cc_args` without the flags that select a target architecture, ABI, or
    system root, since the helper runs on the host. */
 static List _host_args(List cc_args) {
@@ -433,9 +478,10 @@ static String _directory(
   return %"$root/meta/project-$(String.sha256("\n".join(key)))";
 }
 
-/* Removes what a parse and compile left of the group at `base`. */
+/* Removes per-parse outputs for `base`, keeping `.d` and `.o` so unchanged
+   groups skip recompilation. */
 static void _clear(String base) {
-  foreach (String suffix in %(".c" ".d" ".deps" ".failure")) {
+  foreach (String suffix in %(".c" ".deps" ".failure")) {
     String file = %"$base$suffix";
     if (Path.exists(file)) Path.remove_file(file);
   }
@@ -487,24 +533,141 @@ static void _parse_source(
   foreach ((String read, Var _) in unit.compiler.deps) h.deps[read] = 1;
 }
 
-/* Compiles the group a parse left for table `index`, adding the headers it
-   read to `deps`. A quoted include resolves from the directory of `unit`.
-   A compile that stops at a missing header writes no depfile, so no digest
-   would notice the header's arrival. Returns NULL when its object is built,
-   or else why not. */
-static String _compile(Helper &h, int index, String unit) {
+/* One in-flight group C compilation. */
+static typedef struct GroupJob { int index; Job job; } GroupJob;
+
+/* Compiles every dirty group (concurrently up to `jobs` when more than one
+   is dirty) and records all groups in deterministic `1..N` order. */
+static void _compile_groups(Helper &h, int count) {
+  Map results = {};
+  Array dirty = auto [];
+  for (int index = 1; index < count; index++) {
+    String base = _base(h, index);
+    if (!Path.is_file(%"$base.deps")) continue;
+    if (Path.is_file(%"$base.failure")) {
+      results[index] = Path.read_text(%"$base.failure");
+      continue;
+    }
+    if (_group_clean(h, index)) {
+      _add_depfile(%"$base.d", h.deps);
+      continue;
+    }
+    dirty.push(index);
+  }
+  int jobs = h.frontend.request.jobs;
+  if (jobs > 1 && dirty.len() > 1) _compile_parallel(h, dirty, jobs, results);
+  else
+    foreach (int index in dirty) {
+      String failure = _compile(h, index, h.owners[index - 1]);
+      if (failure) results[index] = failure;
+    }
+  for (int index = 1; index < count; index++) {
+    Var failure;
+    _record(h, index, results.try_get(index, failure) ? failure : NULL);
+  }
+}
+
+/* Whether group `index`'s emitted `.c`/`.h` and all `.d` prerequisites match
+   the previous manifest so its existing `.o` can be reused. */
+static int _group_clean(Helper &h, int index) {
   String base = _base(h, index);
-  if (!Path.is_file(%"$base.deps")) return "the unit has no group";
-  if (Path.is_file(%"$base.failure")) return Path.read_text(%"$base.failure");
+  if (!h.prev_deps.len() || !Path.is_file(%"$base.o") ||
+      !Path.is_file(%"$base.d")) return 0;
+  Var prev_c, prev_h;
+  String cur_c = _digest(%"$base.c"), cur_h = _digest(_header(h, index));
+  if (!cur_c || cur_c == "search:absent" ||
+      !h.before_c.try_get(index, prev_c) || cur_c != prev_c ||
+      !h.before_h.try_get(index, prev_h) || cur_h != prev_h) return 0;
+  List deps = translation_depfile_parse(Path.read_text(%"$base.d"));
+  if (!deps) return 0;
+  foreach (String dependency in deps) {
+    String path = Path.absolute(dependency);
+    Var recorded;
+    if (!h.prev_deps.try_get(path, recorded) || _digest(path) != recorded)
+      return 0;
+  }
+  return 1;
+}
+
+static List _compile_command(Helper &h, int index, String unit) {
+  String base = _base(h, index);
   Toolchain t = h.toolchain;
-  List command =
-    $(
-      t.cc, @(_cc_flags()), "-iquote", h.directory, "-iquote",
-      Path.dirname(unit), "-iquote", h.include, @(h.flags), "-MD", "-MF",
-      %"$base.d", "-c", %"$base.c", "-o", %"$base.o");
-  String failure = Compiler.meta_cc_run(command, h.directory);
-  if (failure && !Path.is_file(%"$base.d")) h.uncovered = 1;
-  _add_depfile(%"$base.d", h.deps);
+  return $(
+    t.cc, @(_cc_flags()), "-iquote", h.directory, "-iquote",
+    Path.dirname(unit), "-iquote", h.include, @(h.flags), "-MD", "-MF",
+    %"$base.d", "-c", %"$base.c", "-o", %"$base.o");
+}
+
+/* Compiles dirty group `index` serially. Removing any stale `.d` before
+   running `cc` ensures a missing-header failure marks `h.uncovered`. */
+static String _compile(Helper &h, int index, String unit) {
+  String depfile = %"$(_base(h, index)).d";
+  if (Path.exists(depfile)) Path.remove_file(depfile);
+  String failure = Compiler.meta_cc_run(
+    _compile_command(h, index, unit), h.directory);
+  return _finish_compile(h, index, failure);
+}
+
+/* Compiles dirty groups concurrently up to `jobs` using `Job.wait_any`. */
+static void _compile_parallel(
+  Helper &h, Array dirty, int jobs, Map results) {
+  Array active = auto [];
+  GroupJob *slots = xcalloc(jobs, sizeof(GroupJob));
+  defer {
+    foreach (Job job in active) job.cleanup();
+    xfree(slots);
+  }
+  int next = 0, live = 0;
+  while (next < dirty.len() || live) {
+    while (next < dirty.len() && live < jobs) {
+      int index = dirty[next++];
+      String failure = NULL;
+      Job job = _start_compile(h, index, h.owners[index - 1], failure);
+      if (!job) {
+        results[index] = _finish_compile(h, index, failure);
+        continue;
+      }
+      slots[live++] = (GroupJob) {.index = index, .job = job};
+      active.push(job);
+    }
+    if (!live) break;
+    Job finished = Job.wait_any(active);
+    int slot = _find_slot(slots, live, finished);
+    int index = slots[slot].index;
+    slots[slot] = slots[--live];
+    String failure = finished.status()
+      ? Compiler.meta_cc_failure(finished.errors_text, h.directory) : NULL;
+    failure = _finish_compile(h, index, failure);
+    if (failure) results[index] = failure;
+  }
+}
+
+static Job _start_compile(
+  Helper &h, int index, String unit, String &failure) {
+  String depfile = %"$(_base(h, index)).d";
+  if (Path.exists(depfile)) Path.remove_file(depfile);
+  List command = _compile_command(h, index, unit);
+  Job job = command.job().options(stdout: <capture>, stderr: <capture>);
+  try return job.start();
+  catch %((!or not-found io-fail) *detail): {
+    long error = detail.assoc(<"errno">);
+    String reason = %"x2c: error: cannot run '$(command.car())': $(
+      String.new(strerror((int) error)))";
+    failure = Compiler.meta_cc_failure(reason, h.directory);
+    return NULL;
+  }
+}
+
+static int _find_slot(GroupJob *slots, int count, Job target) {
+  for (int i = 0; i < count; i++)
+    if (slots[i].job == target) return i;
+  return 0;
+}
+
+static String _finish_compile(Helper &h, int index, String failure) {
+  String depfile = %"$(_base(h, index)).d";
+  if (failure && !Path.is_file(depfile)) h.uncovered = 1;
+  _add_depfile(depfile, h.deps);
   return failure;
 }
 
@@ -534,6 +697,10 @@ static void _record(Helper &h, int index, String failure) {
 /* The path of table `index`'s group files, without their suffixes. */
 static String _base(Helper &h, int index) =>
   %"$(h.directory)/group-$index";
+
+/* The path of table `index`'s generated C header. */
+static String _header(Helper &h, int index) =>
+  %"$(h.directory)/meta_group_$index.h";
 
 // linking
 
@@ -651,21 +818,23 @@ static String _tables(Array built, int count) {
   return out;
 }
 
-/* Native modules use their host's runtime, including units the helper
-   itself never calls, so the link matches the compiler's whole-runtime
-   link. It also compiles the table, which includes the runtime headers. */
+/* Native modules and extension archives use their host's runtime, including
+   units the helper itself never calls, so those links force-load the whole
+   runtime archive. Ordinary helpers link only referenced runtime members. */
 static List _link_arguments(
   Helper &h, String output, String tables, String support) {
   Toolchain t = h.toolchain;
-#ifdef __APPLE__
-  t.ld_args = t.ld_args.append($(%"-Wl,-force_load,$(t.runtime_lib)"));
-#else
-  t.ld_args = t.ld_args.append(
-    %("-Wl,--export-dynamic,--whole-archive" $(t.runtime_lib)
-      "-Wl,--no-whole-archive"));
-#endif
-  List inputs = $(@(h.objects.list()), tables, support);
   String archive = Compiler.extension_archive();
+  if (h.modules.len() > 0 || archive) {
+#ifdef __APPLE__
+    t.ld_args = t.ld_args.append($(%"-Wl,-force_load,$(t.runtime_lib)"));
+#else
+    t.ld_args = t.ld_args.append(
+      %("-Wl,--export-dynamic,--whole-archive" $(t.runtime_lib)
+        "-Wl,--no-whole-archive"));
+#endif
+  }
+  List inputs = $(@(h.objects.list()), tables, support);
   if (archive) inputs = inputs.append($(archive));
   ToolAction link = t.link_action(output, inputs);
   return $(@(link.arguments), @(_cc_flags()), "-iquote", h.include);
@@ -702,10 +871,8 @@ static List _digests(Map paths) {
   return rows.sort();
 }
 
-/* The manifest a previous build left in `directory` when every file it
-   read is unchanged and those files decide its outcome, or NULL. An
-   unchanged failing build fails the same way, so its manifest is reused. */
-static List _current(String directory) {
+/* Parses the manifest in `directory`, or returns NULL when absent or bad. */
+static List _read_manifest(String directory) {
   String path = %"$directory/manifest";
   if (!Path.is_file(path)) return NULL;
   String text = Path.read_text(path);
@@ -713,9 +880,27 @@ static List _current(String directory) {
   Var datum = void;
   try text.read_datum(cursor, datum);
   catch %((!or incomplete malformed) *): return NULL;
-  if (datum is not <list>) return NULL;
-  List manifest = datum;
-  if (!manifest.assoc(<covered>)) return NULL;
+  return datum is <list> ? datum : NULL;
+}
+
+/* The dependency map recorded in `directory`'s previous manifest, or empty. */
+static Map _manifest_deps(String directory) {
+  Map deps = {};
+  List manifest = _read_manifest(directory);
+  if (!manifest) return deps;
+  foreach (List row in manifest.assoc(<deps>)) {
+    (String file, String digest) = row;
+    deps[file] = digest;
+  }
+  return deps;
+}
+
+/* The manifest a previous build left in `directory` when every file it
+   read is unchanged and those files decide its outcome, or NULL. An
+   unchanged failing build fails the same way, so its manifest is reused. */
+static List _current(String directory) {
+  List manifest = _read_manifest(directory);
+  if (!manifest || !manifest.assoc(<covered>)) return NULL;
   foreach (List row in manifest.assoc(<deps>)) {
     (String file, String digest) = row;
     if (_digest(file) != digest) return NULL;

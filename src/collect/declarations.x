@@ -360,7 +360,7 @@ static void _publish_inline_dependencies(
         owner.map()[key] == additions[key]) dropped.push(key);
   }
   foreach (List key in dropped) additions.del(key);
-  _cache_dependencies(entry[3], c.deps);
+  if (c.interface_provider) _cache_dependencies(entry[3], c.deps);
   if (!additions.len()) return;
   Map retained = _cache_copy(additions);
   _retain_rows($(retained));

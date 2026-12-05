@@ -51,7 +51,8 @@ typedef struct MetaHelper {
   Scope scope;
   pid_t pid, owner;
   int to, from, table, reset, status;
-  Buffer input;
+  Buffer input, output, scratch;
+  size_t input_pos;
 } *MetaHelper;
 
 static MetaHelper primary = NULL, active = NULL;
@@ -110,6 +111,8 @@ MetaHelper MetaHelper.new(String path, Map failures, Map units) {
     helper.failures = failures ? failures.copy() : NULL;
     helper.units = units ? units.copy() : NULL;
     helper.input = Buffer.new();
+    helper.output = Buffer.new();
+    helper.scratch = Buffer.new();
   }
   return helper;
 }
@@ -163,6 +166,8 @@ static Var _call_helper(
     _check(call);
     c.refuse_record_meta_call(name, site);
     _set_deadline(call);
+    void (*previous_sigpipe)(int) = signal(SIGPIPE, SIG_IGN);
+    defer signal(SIGPIPE, previous_sigpipe);
     if (!_start()) _refuse(call, "the compile-time helper did not start");
     _send(call, arguments);
     for (;;) {
@@ -313,6 +318,7 @@ static int _start(void) {
   active.to = requests[1];
   active.from = replies[0];
   if (active.input) active.input.clear();
+  active.input_pos = 0;
   active.reset = 1;
   return 1;
 }
@@ -358,15 +364,8 @@ static int _read_reply(double deadline, Var &reply) {
 
 /* Moves the first frame of the reply bytes read so far into `reply`, or
    returns 0 while they hold no complete frame. */
-static int _take_frame(Var &reply) {
-  String input = active.input;
-  size_t used = 0;
-  if (!input.read_datum_frame(used, reply)) return 0;
-  String rest = input[used:];
-  active.input.clear();
-  if (rest) active.input.write(rest);
-  return 1;
-}
+static int _take_frame(Var &reply) =>
+  active.input.read_datum_frame(active.input_pos, reply);
 
 /* Waits for more reply bytes until `deadline`, or for as long as it takes
    when it is 0, and reads them. Returns 1 to look for a frame again, 0
@@ -389,7 +388,7 @@ static int _read_input(double deadline) {
   ssize_t n = read(active.from, bytes, sizeof bytes);
   if (n < 0 && errno == EINTR) return 1;
   if (n <= 0) return 0;
-  active.input.write(String.new_len(bytes, n));
+  active.input.write_len(bytes, (size_t) n);
   return 1;
 }
 
@@ -406,16 +405,20 @@ static void _overdue(Call &c) {
 }
 
 /* Ends the helper this process started, if any, and clears its state: requests
-   that it quit, or sends `signal` to its process group, and reaps it. A
+   that it quit, or sends `sig` to its process group, and reaps it. A
    process group lasts, under its id, while any process in it runs, so killing
    the helper's group after the reap ends only what the helper started and left
    running, such as a job whose body crashed. Returns the helper's wait
    status. */
-static int _stop(int signal) {
+static int _stop(int sig) {
   int status = 0;
   if (_running()) {
-    if (signal) killpg(active.pid, signal);
-    else _write_frame(%(quit), 0);
+    if (sig) killpg(active.pid, sig);
+    else {
+      void (*previous)(int) = signal(SIGPIPE, SIG_IGN);
+      _write_frame(%(quit), 0);
+      signal(SIGPIPE, previous);
+    }
     close(active.to);
     close(active.from);
     if (active.status < 0) waitpid(active.pid, &active.status, 0);
@@ -426,6 +429,7 @@ static int _stop(int signal) {
   active.status = -1;
   active.to = active.from = -1;
   if (active.input) active.input.clear();
+  active.input_pos = 0;
   return status;
 }
 
@@ -435,14 +439,13 @@ static int _running(void) =>
   active && active.pid > 0 && active.owner == getpid();
 
 /* Sends one frame, returning 1, 0 when the helper has gone, or -1 when
-   `deadline` passes. A helper that has exited must not end the compiler
-   with SIGPIPE; a helper not reading must not block its deadline. */
+   `deadline` passes. Callers ignore SIGPIPE around the call or shutdown;
+   a helper not reading must not block its deadline. */
 static int _write_frame(List message, double deadline) {
-  Buffer out = auto Buffer.new();
-  if (!out.write_datum_frame(message)) return 0;
-  String frame = %"$out";
-  void (*previous)(int) = signal(SIGPIPE, SIG_IGN);
-  size_t done = 0, size = frame.len();
+  active.output.clear();
+  if (!active.output.write_datum_frame_with(active.scratch, message)) return 0;
+  const char *bytes = active.output.content.bytes;
+  size_t done = 0, size = active.output.len();
   int status = 1;
   while (done < size) {
     int wait = 100;
@@ -451,7 +454,7 @@ static int _write_frame(List message, double deadline) {
       if (left <= 0) { status = -1; break; }
       if (left < 0.1) wait = (int) (left * 1000) + 1;
     }
-    ssize_t n = write(active.to, (char *) frame + done, size - done);
+    ssize_t n = write(active.to, bytes + done, size - done);
     if (n > 0) { done += n; continue; }
     if (n < 0 && errno == EINTR) continue;
     if (n < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
@@ -467,7 +470,6 @@ static int _write_frame(List message, double deadline) {
     status = 0;
     break;
   }
-  signal(SIGPIPE, previous);
   return status;
 }
 
@@ -510,7 +512,8 @@ static void _close(MetaHelper helper) {
     helper.scope = NULL;
     helper.path = NULL;
     helper.failures = helper.units = NULL;
-    helper.input = NULL;
+    helper.input = helper.output = helper.scratch = NULL;
+    helper.input_pos = 0;
   }
 }
 

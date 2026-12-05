@@ -56,11 +56,13 @@
 Map x2c_meta_helper_table(int index);
 int x2c_meta_helper_count(void);
 
-/* The replies' stream, the request bytes read so far, and the call's
-   notices, which its replies carry before its result. */
+/* The replies' stream, the request bytes read so far, the reusable reply
+   buffer, the call's notices, and the per-call read-only query cache. */
 static FILE *helper_out = NULL;
-static Buffer helper_input = NULL;
+static Buffer helper_input = NULL, helper_body = NULL;
+static size_t helper_input_pos = 0;
 static Array helper_notices = NULL;
+static Map helper_query_cache = NULL;
 
 /* The handle of each native module loaded, by path, which `main` makes,
    and the Scope of what a module's constructors allocate. A module's code
@@ -220,45 +222,74 @@ String x2c_embed_text(Var path) {
 
 /* The next request frame on descriptor `in`, reading into `input`, or
    void at the end of `in`. */
-static Var _request(int in, Buffer input) {
+static Var _request(int in, Buffer input, size_t &pos) {
   for (;;) {
-    String text = input;
-    size_t used = 0;
     Var request = void;
-    if (text.read_datum_frame(used, request)) {
-      String rest = text[used:];
-      input.clear();
-      if (rest) input.write(rest);
-      return request;
-    }
+    if (input.read_datum_frame(pos, request)) return request;
     char bytes[65536];
     ssize_t n = read(in, bytes, sizeof bytes);
     if (n < 0 && errno == EINTR) continue;
     if (n <= 0) return void;
-    input.write(String.new_len(bytes, n));
+    input.write_len(bytes, (size_t) n);
   }
 }
 
 /* Writes one reply frame, or returns 0 for a message with no datum. */
 static int _reply(List message) {
-  Buffer out = Buffer.new();
-  if (!out.write_datum_frame(message)) return 0;
-  String frame = %"$out";
-  fwrite((char *) frame, 1, frame.len(), helper_out);
+  helper_body.clear();
+  if (!helper_body.write_datum(message, 1)) return 0;
+  fprintf(helper_out, "%zu\n", helper_body.len());
+  fwrite(helper_body.content.bytes, 1, helper_body.len(), helper_out);
   fflush(helper_out);
   return 1;
 }
 
+/* Queries that mutate compiler state or allocate fresh per-call bindings
+   must not reuse or preserve earlier read-only answers. */
+static int _mutates_compiler(String operation) =>
+  operation == "x2c_place" || operation == "Code_register_rewrite" ||
+  operation == "Code_register_after_initialization" ||
+  operation == "x2c_binding_fresh" || operation == "x2c_binding_for" ||
+  operation == "x2c_diagnostic_error_at" ||
+  operation == "Code_call_in_order";
+
+static void _clear_query_cache(void) {
+  if (!helper_query_cache || !helper_query_cache.len()) return;
+  Array keys = auto [];
+  foreach (Var key in helper_query_cache.keys()) keys.push(key);
+  foreach (Var key in keys) helper_query_cache.del(key);
+}
+
 /* The compiler's answer to its own `operation` applied to `arguments`. A
-   call the compiler makes while it answers is served first. */
+   call the compiler makes while it answers is served first. Pure read-only
+   queries memoize within one call. */
 static Var _ask(String operation, List arguments) {
+  int mutates = _mutates_compiler(operation);
+  List key = NULL;
+  if (helper_query_cache) {
+    if (mutates) _clear_query_cache();
+    else {
+      key = $(operation, arguments);
+      Var cached;
+      if (helper_query_cache.try_get(key, cached)) return cached;
+    }
+  }
   if (!_reply(%(query $operation $arguments)))
     _fail(
       %"$operation requires arguments the compiler can read",
       %"value: $(arguments.repr())");
+  int nested = 0;
   for (;;) {
-    Var request = _request(3, helper_input);
-    match (request) case %(answer ?answer): return answer;
+    Var request = _request(3, helper_input, helper_input_pos);
+    match (request) case %(answer ?answer): {
+      if (helper_query_cache) {
+        if (nested) _clear_query_cache();
+        else if (!mutates && answer is not <array> && answer is not <map>)
+          helper_query_cache[key] = answer;
+      }
+      return answer;
+    }
+    nested = 1;
     _serve(request);
   }
 }
@@ -286,7 +317,9 @@ static void _serve(Var request) {
 
 static void _call(Map table, String name, List arguments) {
   Var target;
-  with (helper_notices = []) {
+  auto Array notices = [];
+  auto Map cache = {};
+  with (helper_notices = notices, helper_query_cache = cache) {
     if (!table || !table.try_get(name, target)) _reply(%(missing));
     else _apply(target, name, arguments);
   }
@@ -403,11 +436,12 @@ int main(void) {
   pthread_create(&watcher, NULL, _watch, (void *) (long) getppid());
   helper_modules = {};
   helper_input = Buffer.new();
+  helper_body = Buffer.new();
   helper_tables = {};
   for (int i = 0; i < x2c_meta_helper_count(); i++) {
     Map table = x2c_meta_helper_table(i);
     if (table) helper_tables[i] = table;
   }
   _reset();
-  for (;;) _serve(_request(3, helper_input));
+  for (;;) _serve(_request(3, helper_input, helper_input_pos));
 }

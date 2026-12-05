@@ -14,8 +14,11 @@
 #include "x2c.x"
 #include "datum-reader.x"
 
+#include <limits.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 // frames
 
@@ -24,8 +27,16 @@
    returns 0 for a value the grammar cannot spell. */
 int Buffer.write_datum_frame(Buffer out, Var value) {
   Buffer body = auto Buffer.new();
+  return out.write_datum_frame_with(body, value);
+}
+
+/* Writes `value` to `out` as one frame using reusable scratch `body`.
+   Returns 1, or writes nothing and returns 0 when `value` cannot spell. */
+int Buffer.write_datum_frame_with(Buffer out, Buffer body, Var value) {
+  body.clear();
   if (!body.write_datum(value, 1)) return 0;
-  out.write(%"$(body.len())\n$body");
+  out.printf("%zu\n", body.len());
+  out.write_len(body.content.bytes, body.len());
   return 1;
 }
 
@@ -62,16 +73,33 @@ int Buffer.write_datum(Buffer out, Var value, int tagged) {
 
    Raises: `<incomplete>` or `<malformed>` for a frame that is not one
    datum. */
-int String.read_datum_frame(String input, size_t &used, Var &value) {
-  int newline = input.find("\n");
-  if (newline <= 0) return 0;
-  size_t length = strtoul(input, NULL, 10);
-  if (input.len() < newline + 1 + length) return 0;
-  String frame = String.new_len(input + newline + 1, length);
-  unsigned cursor = 0;
-  value = void;
-  if (!frame.read_datum(cursor, value)) raise %(malformed (frame $frame));
-  used = newline + 1 + length;
+int String.read_datum_frame(String input, size_t &used, Var &value) =>
+  input ? _read_frame_bytes(input, input.len(), used, value) : 0;
+
+/* Reads one frame at `pos` in `input` into `value` and advances `pos` past
+   it, compacting `input` when empty or once `pos` reaches 65536. Returns 0
+   while `input` holds no complete frame.
+
+   Raises: `<incomplete>` or `<malformed>` for a frame that is not one
+   datum. */
+int Buffer.read_datum_frame(Buffer input, size_t &pos, Var &value) {
+  if (!input || pos >= input.len()) return 0;
+  const char *bytes = (const char *) input.content.bytes + pos;
+  size_t used = 0;
+  if (!_read_frame_bytes(bytes, input.len() - pos, used, value)) return 0;
+  pos += used;
+  if (pos >= input.len()) {
+    input.clear();
+    pos = 0;
+  }
+  else if (pos >= 65536) {
+    size_t rest = input.len() - pos;
+    memmove(
+      input.content.bytes, (const char *) input.content.bytes + pos, rest);
+    input.content.truncate(rest);
+    input.pos = input._indent = 0;
+    pos = 0;
+  }
   return 1;
 }
 
@@ -111,6 +139,31 @@ List Var.independent_data_problem(Var value, Map marks) {
   List problem = _items_problem(value, marks);
   if (!problem) marks[address] = 2;
   return problem;
+}
+
+static int _read_frame_bytes(
+  const char *bytes, size_t size, size_t &used, Var &value) {
+  const char *newline = memchr(bytes, '\n', size);
+  if (!newline || newline == bytes) return 0;
+  size_t header = (size_t) (newline - bytes), length = 0;
+  for (size_t i = 0; i < header; i++) {
+    char ch = bytes[i];
+    if (ch < '0' || ch > '9')
+      raise %(malformed (frame $(String.new_len(bytes, (int) header))));
+    size_t digit = (size_t) (ch - '0');
+    if (length > (SIZE_MAX - digit) / 10)
+      raise %(malformed (frame $(String.new_len(bytes, (int) header))));
+    length = length * 10 + digit;
+  }
+  if (size - header - 1 < length) return 0;
+  if (length > INT_MAX - 1)
+    raise %(malformed (frame $(String.new_len(bytes, (int) header))));
+  String frame = String.new_len(newline + 1, (int) length);
+  unsigned cursor = 0;
+  value = void;
+  if (!frame.read_datum(cursor, value)) raise %(malformed (frame $frame));
+  used = header + 1 + length;
+  return 1;
 }
 
 static int _write_list(Buffer out, List list, int tagged) {
