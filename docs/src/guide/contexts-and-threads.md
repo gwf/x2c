@@ -147,6 +147,39 @@ after all their users have finished, including when a worker fails. A transfer
 moves the Map's record, buffers, and explicitly owned contents; it does not
 follow references or adopt inserted members.
 
+When a worker builds a mutable result graph that should move directly into the
+joiner's active `Scope`, use `Thread.start_exported` (or
+`Thread.start_raw_exported` for copied byte-buffer input):
+
+```x2c
+static Var make_graph(Var input) {
+  Map result = {answer: (int) input * 2};
+  result[<items>] = [1, 2, 3];
+  return result;
+}
+
+int main(void) {
+  Thread worker = Thread.start_exported(make_graph, 21);
+  Map result = worker.join();
+  worker.free();
+  printf("%d %zu\n", result[<answer>].int(), result[<items>].array().len());
+  return 0;
+}
+```
+
+```text
+42 3
+```
+
+`Thread.start_exported` exports the worker's non-`void` return value out of
+its callback `Context` before worker cleanup reclaims unexported temporaries.
+On `Thread.join` or `Thread.finish_any`, the exported graph moves into the
+caller's active `Scope` and the transport scope is destroyed. Unsupported
+values (such as raw pointers or native handles without `export_context`) raise
+`<bad-types>` on the worker, which surfaces as `<join-fail>` at join.
+Discarding an exported worker with `Thread.finish_all` reclaims the exported
+result without leaking scopes or allocations.
+
 `Thread.start_raw` copies the input structure's bytes. It does not copy
 anything reached through pointers in that structure. A pointer, `String`,
 `List`, `Map`, or other handle therefore refers to the same parent object in

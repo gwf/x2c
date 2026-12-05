@@ -80,52 +80,61 @@ readers without transferring it and prevent writes until those readers
 finish. Send acceptance is not evidence that any borrower has finished
 using the object.
 
-Use `send_owned` when a worker produces a `Map` whose storage must survive
-worker exit. Ordinary `Map` and `Array` values start with records and buffers
-in their current allocation owner and no owned-content scope. The send creates
-a transport `Scope` only for that handoff and moves the record, buffers, and
-any owned contents into it:
+Use `send_owned` when a worker produces storage that must survive worker exit.
+Built-in `Map`, `Array`, `Block`, `Bytes`, and `Buffer` values start with
+records and buffers in their current allocation owner and no owned-content
+scope. The send creates a transport `Scope` only for that handoff and moves
+the record, buffers, and any owned contents into it:
 
 <!-- ignore: illustrative worker fragment with caller-supplied Channel and Map -->
 ```x2c,ignore
-Map part = word_count(filename);
-results.send_owned(part);
+auto Map p = word_count(filename);
+results.send_owned(p);
+p = NULL;
 ```
 
-This is physical storage movement, not traversal of keys, elements, or
+Values whose descriptor registers `export_context` (including all seven
+packed `Array` families in `typed-array.x`, all four packed `Map` families in
+`typed-map.x`, and custom `class` types that implement `export_context`) also
+transfer automatically through a fresh transport `Scope`. On the shared process
+pool, `ArrayString`, `MapStringString`, and `MapStringInt` move in O(1); from
+an isolated `Context` or nested pool, private canonical strings are
+recanonicalized into the process root pool during the send.
+
+Built-in container movement is physical, not a traversal of keys, elements, or
 referenced objects. The transport scope stays detached while queued. Do not
 move a payload into `channel.scope()` yourself; that scope is not a shared
 destination for senders.
 
-On failed send, ordinary container records, buffers, and owned contents return
-to their original allocation owner. An owned-content scope also regains
-its exact original parent, including a deliberately separate or detached owner.
-The empty transport `Scope` is destroyed before the error is raised. Failures
-before preparation leave ownership unchanged.
+On failed send, built-in container records, buffers, and owned contents return
+to their original allocation owner, and every owned-content scope (`Map.scope`,
+`Block.lifetime`, and both `Buffer` block lifetimes) regains its exact original
+parent, including a separate or detached owner. Exported values return to their
+original owner and destroy the empty transport `Scope` before the error is
+raised. Failures before preparation leave ownership unchanged.
 
 On successful acceptance, the sender relinquishes access and cleanup. A subtree
-must not be sent twice. Do not leave a separate initializer `auto` or deferred
-cleanup armed for it; sending cannot disarm cleanup that is already armed.
-Unrelated aliases do not disappear when ownership changes.
+must not be sent twice. Clear a declaration-`auto` local (`p = NULL;`) after
+acceptance so block exit skips cleanup; sending cannot disarm initializer
+`auto` or `defer` that is already armed. Unrelated aliases do not disappear
+when ownership changes.
 
-Receipt moves ordinary `Map` or `Array` storage into the receiver's active
-`Scope` and destroys the empty transport `Scope` before returning. The
-receiver may clean up the container directly or move its complete storage to
-another owner. If the receiver fails, cleanup of its active `Scope` reclaims
-the received storage.
+Receipt moves built-in container storage and registered-exporter graphs into
+the receiver's active `Scope` and destroys the empty transport `Scope` before
+returning. The receiver may clean up the container directly or move its
+complete storage to another owner. If the receiver fails, cleanup of its active
+`Scope` reclaims the received storage.
 
-The automatic path handles ordinary `Map` and `Array` tags. A typed container
-or other custom value needs a scope that the caller prepares: a scope that
-nothing else uses, that is not active, and that holds all of the value's
-storage. For example, prepare a packed `ArrayInt` with `move_to`:
+Custom allocations and raw pointers without `export_context` still use a scope
+that the caller prepares: a scope that nothing else uses, that is not active,
+and that holds all of the value's storage:
 
-<!-- ignore: illustrative fragment with optional typed-array.x and a Channel -->
+<!-- ignore: illustrative fragment with raw Scope allocation and a Channel -->
 ```x2c,ignore
-ArrayInt values = ArrayInt.new();
-values.push(17);
 Scope transport = Scope.new();
-values.move_to(&transport);
-results.send_owned(values);
+int *payload = Scope.malloc_in(&transport, sizeof(int));
+*payload = 17;
+results.send_owned(payload);
 ```
 
 Until acceptance the caller owns this prepared scope. Failure restores its

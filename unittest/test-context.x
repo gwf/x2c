@@ -477,7 +477,59 @@ static void grouped_numeric_export_keeps_cleanup_counter_and_owner(void) {
   EXPECT_INT_EQ(map[1000], 1000);
 }
 
+static void context_export_into_and_shared_pool_fast_path(void) {
+  $test.scoped();
+  /* Null dest_scope and private pool with null dest_pool raise bad-arg. */
+  int bad = 0;
+  try Context.export_into(NULL, NULL, NULL, NULL, 1);
+  catch %(bad-arg (operation "Context.export_into")): bad++;
+  Pool temp_pool = Pool.open();
+  defer Pool.close();
+  Scope dest = NULL;
+  try Context.export_into(NULL, temp_pool, &dest, NULL, 1);
+  catch %(bad-arg (operation "Context.export_into")): bad++;
+  EXPECT_INT_EQ(bad, 2);
+
+  /* Shared-pool export keeps backing storage pointers for String families. */
+  Context work = Context.open_named("non-isolated");
+  EXPECT_NOT_NULL(work.scope());
+  EXPECT_NULL(work.pool());
+  ArrayString strings = ArrayString.new();
+  strings.push("one");
+  strings.push("two");
+  Bytes original_arr = strings.bytes;
+  MapStringString mss = MapStringString.new();
+  mss["a"] = "b";
+  Bytes original_mss = mss.hashes;
+  MapStringInt msi = MapStringInt.new();
+  msi["n"] = 42;
+  Bytes original_msi = msi.hashes;
+  EXPECT_TRUE(Var.has_export_context(strings));
+  EXPECT_TRUE(Var.has_export_context(mss));
+  EXPECT_TRUE(Var.has_export_context(msi));
+  EXPECT_FALSE(Var.has_export_context([1]));
+  EXPECT_FALSE(Var.has_export_context(42));
+
+  Scope target = NULL;
+  strings = Context.export_into(work, work, &target, Pool.root(), strings);
+  mss = Context.export_into(work, work, &target, Pool.root(), mss);
+  msi = Context.export_into(work, work, &target, Pool.root(), msi);
+  work.close();
+
+  EXPECT_PTR_EQ(strings.bytes, original_arr);
+  EXPECT_PTR_EQ(mss.hashes, original_mss);
+  EXPECT_PTR_EQ(msi.hashes, original_msi);
+  EXPECT_PTR_EQ(Scope.owner(strings), target);
+  EXPECT_PTR_EQ(Scope.owner(mss), target);
+  EXPECT_PTR_EQ(Scope.owner(msi), target);
+  EXPECT_STR_EQ(strings[0], "one");
+  EXPECT_STR_EQ(mss["a"], "b");
+  EXPECT_INT_EQ(msi["n"], 42);
+  target.destroy();
+}
+
 void context_suite(void) {
+  $test.run(context_export_into_and_shared_pool_fast_path);
   $test.run(grouped_export_preserves_tombstones);
   $test.run(grouped_numeric_export_keeps_cleanup_counter_and_owner);
 

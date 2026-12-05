@@ -69,13 +69,23 @@ ar rcs native/libother.a native/other.o
   fail "changed native archive failed: $(cat package-meta.log)"
 grep -q 'return 91;' out/package-meta.c || fail "native archive kept stale helper"
 
-# Search-name libraries follow the ordinary build's conservative relink rule.
-# Replacing a selected archive must not keep yesterday's compiled value.
+# Search-name libraries resolve against explicit `-L` directories and
+# `LIBRARY_PATH`: warm runs keep the helper binary inode unchanged (even with
+# unresolved system `-lm`), while rebuilding `libother.a` or adding an earlier
+# `-L` candidate invalidates and relinks it.
+mkdir -p native-override
 printf '%s\n' '-Dfixture_native_value=fixture_link_value' \
-  "-L$BUILD/native" '-lother' >"$native_response"
+  "-L$BUILD/native-override" "-L$BUILD/native" '-lother' '-lm' \
+  >"$native_response"
 "$X2C" translate --package-dir packages --out-dir out package-meta.x >package-meta.log 2>&1 ||
   fail "search-name native link failed: $(cat package-meta.log)"
 grep -q 'return 91;' out/package-meta.c || fail "search-name native meta result"
+before_search=$(ls -i "$X2C_CACHE_DIR"/meta/project-*/helper | sort | tr '\n' ' ')
+"$X2C" translate --package-dir packages --out-dir out package-meta.x >package-meta.log 2>&1 ||
+  fail "warm search-name native link failed: $(cat package-meta.log)"
+after_warm=$(ls -i "$X2C_CACHE_DIR"/meta/project-*/helper | sort | tr '\n' ' ')
+[ "$after_warm" = "$before_search" ] ||
+  fail "warm -L/-l helper relinked unnecessarily: $before_search -> $after_warm"
 cat >native/other.c <<'EOF'
 int fixture_link_value(void) { return 113; }
 EOF
@@ -84,6 +94,18 @@ ar rcs native/libother.a native/other.o
 "$X2C" translate --package-dir packages --out-dir out package-meta.x >package-meta.log 2>&1 ||
   fail "changed search-name archive failed: $(cat package-meta.log)"
 grep -q 'return 113;' out/package-meta.c || fail "search-name archive kept stale helper"
+after_rebuild=$(ls -i "$X2C_CACHE_DIR"/meta/project-*/helper | sort | tr '\n' ' ')
+[ "$after_rebuild" != "$before_search" ] ||
+  fail "rebuilt libother.a did not invalidate helper"
+cat >native-override/override.c <<'EOF'
+int fixture_link_value(void) { return 131; }
+EOF
+cc -c native-override/override.c -o native-override/override.o
+ar rcs native-override/libother.a native-override/override.o
+"$X2C" translate --package-dir packages --out-dir out package-meta.x >package-meta.log 2>&1 ||
+  fail "override search-name archive failed: $(cat package-meta.log)"
+grep -q 'return 131;' out/package-meta.c ||
+  fail "earlier -L candidate did not invalidate absent search fact"
 
 cat > calls.x <<'EOF'
 #include <stdlib.h>

@@ -102,14 +102,25 @@ without transferring, cloning, or recursively exporting storage. A parent can
 send one `Map` to several workers, keep it alive, and refrain from writing
 until their reads finish.
 
-`Channel.send_owned` explicitly groups a private container's record, buffers,
-and owned contents for transfer. A failed send restores its original owner.
-After acceptance, the payload belongs to the `Channel` until a receiver takes
-it. On receipt, ordinary `Map` and `Array` storage moves into the receiver's
-active `Scope`. A typed container or custom value sent with a scope the
-caller prepared keeps that scope, which becomes a child of the receiver's
-active `Scope`. Abandoned payloads are destroyed after all `Channel` users
-finish. See [Channels](channels.md) for the transport contract.
+`Channel.send_owned` transfers a private value's storage into a detached
+transport `Scope`. Built-in `Map`, `Array`, `Block`, `Bytes`, and `Buffer`
+containers move their record, buffers, and owned contents directly. Values with
+a registered `export_context` (including packed arrays, packed maps, and custom
+`class` exporters) export into a fresh transport `Scope`. A failed send
+restores the original owner. After acceptance, clear a declaration-`auto` local
+(`auto Map p = {}; ch.send_owned(p); p = NULL;`) so block cleanup does not free
+transferred storage. On receipt, built-in containers and exported values move
+into the receiver's active `Scope` and release the empty transport `Scope`.
+Custom non-exporter allocations sent with a caller-prepared scope keep that
+scope as a child of the receiver's active `Scope`. Abandoned payloads are
+destroyed after all `Channel` users finish. See [Channels](channels.md) for the
+transport contract.
+
+For one-shot workers that return a mutable graph without an explicit output
+`Scope`, `Thread.start_exported` and `Thread.start_raw_exported` export the
+callback's return value before worker cleanup and move it into the joiner's
+active `Scope` on join. See [Contexts and
+Threads](contexts-and-threads.md#pass-shared-values-to-a-worker).
 
 The developer coordinates reads, writes, and destruction, including allocation
 and ownership links. `Scope` operations do not lock those links. A thread must

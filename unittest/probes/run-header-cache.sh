@@ -1489,4 +1489,78 @@ for jobs in 1 2; do
   done
 done
 
+# Main-unit full-parse dependencies of non-inline functions must not leak into
+# the unit's cached interface entry or any consumer's depfile, even when the
+# unit also publishes a public inline function whose body promotes a static
+# type. Verify byte-identical consumer depfiles across cold, warm, parallel
+# translate, and `x2c build -j4` persistent workers.
+inline_dep="$BUILD/inline-dep-parity"
+mkdir -p "$inline_dep/src" "$inline_dep/cold" "$inline_dep/batch" \
+  "$inline_dep/warm" "$inline_dep/par"
+printf 'non-inline payload\n' >"$inline_dep/src/body-only.txt"
+cat >"$inline_dep/src/provider.x" <<'EOF'
+#pragma once
+#include "x2c.x"
+static typedef struct ProviderPrivate { int value; } ProviderPrivate;
+inline int provider_inline(int x) {
+  ProviderPrivate p = {x + 1};
+  return p.value;
+}
+String provider_body(void) => $x2c_embed_text("body-only.txt");
+EOF
+cat >"$inline_dep/src/consumer.x" <<'EOF'
+#include "provider.x"
+int consumer_value(int x) => provider_inline(x);
+EOF
+for extra in c1 c2 c3 c4; do
+  printf '#include "provider.x"\nint %s_value(int x) => provider_inline(x);\n' \
+    "$extra" >"$inline_dep/src/$extra.x"
+done
+cat >"$inline_dep/src/main.x" <<'EOF'
+#include "provider.x"
+int consumer_value(int x);
+int main(void) => consumer_value(2) == 3 && provider_body().len() > 0 ? 0 : 1;
+EOF
+norm_dep() { sed 's/^[^:]*:/target:/' "$1"; }
+(cd "$inline_dep" && "$X2C" translate -q --out-dir cold src/consumer.x)
+! grep -Fq 'body-only.txt' "$inline_dep/cold/consumer.d" ||
+  fail "cold consumer depfile unexpectedly recorded non-inline embed"
+norm_dep "$inline_dep/cold/consumer.d" >"$inline_dep/cold.norm"
+(cd "$inline_dep" && "$X2C" translate -q -j1 --out-dir batch \
+  src/provider.x src/consumer.x)
+grep -Fq 'body-only.txt' "$inline_dep/batch/provider.d" ||
+  fail "provider depfile missed its own non-inline embed"
+! grep -Fq 'body-only.txt' "$inline_dep/batch/provider.xi" ||
+  fail "provider interface recorded a main-unit non-inline embed"
+norm_dep "$inline_dep/batch/consumer.d" >"$inline_dep/batch.norm"
+cmp -s "$inline_dep/cold.norm" "$inline_dep/batch.norm" ||
+  fail "serial batch consumer depfile diverged from cold translate"
+(cd "$inline_dep" && "$X2C" translate -q --out-dir warm src/provider.x &&
+  "$X2C" translate -q --out-dir warm src/consumer.x)
+norm_dep "$inline_dep/warm/consumer.d" >"$inline_dep/warm.norm"
+cmp -s "$inline_dep/cold.norm" "$inline_dep/warm.norm" ||
+  fail "warm interface consumer depfile diverged from cold translate"
+(cd "$inline_dep" && "$X2C" translate -q -j4 --out-dir par \
+  src/provider.x src/consumer.x src/c1.x src/c2.x src/c3.x src/c4.x)
+norm_dep "$inline_dep/par/consumer.d" >"$inline_dep/par.norm"
+cmp -s "$inline_dep/cold.norm" "$inline_dep/par.norm" ||
+  fail "parallel translate consumer depfile diverged from cold translate"
+(cd "$inline_dep" && "$X2C" build -q -j1 -c --build-dir bd-cold \
+  -Xcc -iquote -Xcc warm src/consumer.x)
+(cd "$inline_dep" && "$X2C" build -q -j4 --build-dir bd-par \
+  --output app src/provider.x src/consumer.x \
+  src/c1.x src/c2.x src/c3.x src/c4.x src/main.x)
+"$inline_dep/app" || fail "inline-dep-parity program failed"
+cold_bd=$(find "$inline_dep/bd-cold" -name consumer.d | head -1)
+par_bd=$(find "$inline_dep/bd-par" -name consumer.d | head -1)
+[[ -n $cold_bd && -n $par_bd ]] || fail "build depfiles missing"
+! grep -Fq 'body-only.txt' "$par_bd" ||
+  fail "x2c build -j4 consumer depfile inherited non-inline embed"
+norm_dep "$cold_bd" >"$inline_dep/cold-bd.norm"
+norm_dep "$par_bd" >"$inline_dep/par-bd.norm"
+cmp -s "$inline_dep/cold.norm" "$inline_dep/cold-bd.norm" ||
+  fail "cold build consumer depfile diverged from cold translate"
+cmp -s "$inline_dep/cold-bd.norm" "$inline_dep/par-bd.norm" ||
+  fail "x2c build -j4 consumer depfile diverged from cold build"
+
 echo "header cache probes passed"
