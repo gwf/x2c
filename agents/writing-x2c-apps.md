@@ -183,11 +183,10 @@ options, ownership, and build profiles.
   protocol, or macro surprises you, reduce the case and inspect the
   translation. Use `--dump-conformance` to inspect protocol participants.
   Fix source or the build configuration where it owns the problem.
-- In a checkout, [lint][lint] points out mechanical idiom violations and
+- [Lint][lint] points out mechanical idiom violations and
   review candidates. [Graph][graph] can trace callers and dependencies
   before an owner changes. The [REPL][repl] can explore library values and
-  methods. These commands are experimental checkout tools built by
-  `make commands`. Read findings against source and verify any change
+  methods. Read findings against source and verify any change
   through the app. Leave generated C to the compiler.
 
 ## Consider these optimizations only on a measured hot path

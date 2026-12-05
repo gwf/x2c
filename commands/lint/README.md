@@ -10,8 +10,8 @@ and lines, and proves a member's fixes through its entry's translation. The
 census in `tests/run.sh` lints the entries that `tools/sources.sh` lists, so
 it covers their members.
 
-The command is experimental. It builds in a checkout with `make commands`;
-`make install` and release payloads do not install it.
+Run `x2c help lint` for the installed command. In a checkout, build it
+with `make commands`.
 
 ## Function reading order
 

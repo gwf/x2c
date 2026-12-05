@@ -5560,6 +5560,6 @@ callbacks, or `Context` regions.
 
 Possible frame escapes through raw pointer stores with unknown destination
 lifetimes are reported only by `x2c graph certify`, an experimental
-checkout command, and as meta-function errors.
+graph subcommand, and as meta-function errors.
 Ordinary translation still checks returned addresses, static stores, known
 retaining storage, and already ended regions, including through helpers.

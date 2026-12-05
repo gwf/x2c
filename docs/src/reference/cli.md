@@ -4,13 +4,12 @@ After [installation and PATH setup](../guide/installation.md), run the
 compiler as `x2c`. Every invocation begins with a command, and `x2c help`
 lists every command the compiler has. An installed compiler has `translate`,
 `build`, `run`, `new`, `script`, `env`, `install`, `remove`, `list`, `help`,
-`bind`, `lsp`, `package`, `test`, and `update`. The driver runs some of them through
+`bind`, `graph`, `lint`, `lsp`, `package`, `repl`, `test`, and `update`.
+The driver runs some of them through
 [external commands](#commands): `build`, `run`, and `script` through
 `x2c-build`, `new` through `x2c-new`, `install`, `remove`, `list`, and
 `package` through `x2c-package`, `lsp` through `x2c-lsp`, and `test` through
-`x2c-test`; `update` runs through `x2c-update`. A checkout can also build the
-experimental commands
-`graph`, `lint`, and `repl`, which an install does not include.
+`x2c-test`; `update` runs through `x2c-update`.
 
 This chapter has these sections:
 
@@ -873,15 +872,13 @@ dependency pins, or license files; see
 ### x2c graph
 
 `x2c graph` inspects x2c source graphs: it saves and queries snapshots of a
-build, or analyzes source files directly. It is experimental and available in
-checkout builds; an install does not include it. Run `x2c help graph` for its
+build, or analyzes source files directly. Run `x2c help graph` for its
 subcommands.
 
 ### x2c lint
 
-`x2c lint` checks x2c source style and idioms. It is experimental and
-available in checkout builds; `make install` and release payloads do not
-install it. Run `x2c help lint` for its rules and rule-selection options.
+`x2c lint` checks x2c source style and idioms. Run `x2c help lint` for
+its rules and rule-selection options.
 
 `x2c lint` reports an unreadable input's path and system error on standard
 error and exits `1`, while checking the other readable inputs. This also

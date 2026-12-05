@@ -82,7 +82,7 @@ make commands
 
 `make build-safe` builds the compiler as `./x2c`. `make commands` builds the
 external commands it runs, such as `x2c new`, `x2c test`, `x2c lint`,
-`x2c lsp`, and `x2c repl` (`lint` and `repl` build only in a checkout).
+`x2c lsp`, and `x2c repl`.
 The checkout is then a complete x2c home. Use `./x2c` there; run
 `make build-install` before putting its `bin/` on `PATH`. The
 [developer workflow](#developer-workflow) explains using it in place.

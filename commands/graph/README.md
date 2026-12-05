@@ -1,7 +1,6 @@
 # x2c source graph
 
-This experimental command uses the current stage-0 x2c compiler as a
-library. From the repository root, run `make commands` to build it at
+`x2c graph` uses the matching x2c compiler as a library. From the repository root, run `make commands` to build it at
 `builds/0/libexec/x2c-graph`. Run `make commands-check` for its smoke tests.
 `x2c graph SUB` and `builds/0/libexec/x2c-graph SUB` run the same command.
 

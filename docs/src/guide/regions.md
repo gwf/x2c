@@ -89,7 +89,7 @@ The store may register a temporary borrow that cleanup removes before
 return. The pass does not prove that cleanup; the code must satisfy its C
 lifetime contract. Returned addresses, static stores, known retaining
 operations such as `Array.push`, and already ended regions keep their
-checks. `x2c graph certify`, an experimental checkout command, keeps the
+checks. `x2c graph certify`, an experimental graph subcommand, keeps the
 possible-escape finding, and meta functions keep the error.
 
 The check covers lexical regions and the storage it tracks. It does not
@@ -120,9 +120,8 @@ without warnings is not proven memory safe.
 
 ## Optional lifetime proof
 
-The lifetime proof is experimental and runs only from a source checkout:
-`make install` and release payloads do not install `x2c-graph`. Build it in
-the checkout with `make commands`.
+The lifetime proof is experimental. Installed compilers provide it through
+`x2c graph certify`.
 
 `x2c graph certify` checks selected entry points and the functions they can
 call across the supplied source units. It applies the same region ownership

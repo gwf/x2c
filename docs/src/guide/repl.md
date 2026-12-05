@@ -1,9 +1,7 @@
 # Library Playground
 
-The library playground is experimental and runs only from a source checkout:
-neither `make install` nor a release payload installs it. From the root of a
-checkout, run `make commands`. Every command in this chapter uses the
-checkout's `./x2c`.
+Use the installed compiler to start the playground. In a source checkout,
+run `make commands` and use `./x2c` in place of `x2c`.
 
 `x2c repl` starts the playground, a persistent command-line session for
 experimenting with C and x2c libraries. Load a source file, discover its
@@ -16,11 +14,11 @@ struct values, aliases, and C callbacks retain their ordinary meaning. The
 terminal client stays alive when the worker exits or crashes.
 
 ```sh
-./x2c repl
-./x2c repl --help
-./x2c repl points.c
-./x2c repl -I include build/libpoints.a include/points.h
-./x2c repl --manifest-path x2c.toml --target core
+x2c repl
+x2c repl --help
+x2c repl points.c
+x2c repl -I include build/libpoints.a include/points.h
+x2c repl --manifest-path x2c.toml --target core
 ```
 
 Native include, define, compiler, linker, package-directory, and explicit
@@ -81,7 +79,7 @@ files in separate sessions when their private names overlap.
 For a complete program, run the N-body demo from the checkout root:
 
 ```sh
-./x2c repl < commands/repl/examples/nbody.repl
+x2c repl < commands/repl/examples/nbody.repl
 ```
 
 The input script loads the unchanged C benchmark, discovers its functions,
@@ -107,7 +105,7 @@ header that selects the API and start a session:
 
 ```sh
 printf '#include <sqlite3.h>\n' > sqlite-api.h
-./x2c repl -l sqlite3 sqlite-api.h
+x2c repl -l sqlite3 sqlite-api.h
 ```
 
 The SQLite declarations come from the included header. Use `--all` to browse
