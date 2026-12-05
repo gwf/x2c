@@ -177,7 +177,9 @@ Symbol Compiler.macro_invocation_collection(Compiler c) {
   if (!definition.assoc(<local>).int()) return <required>;
   List template = definition.assoc(<template>), bindings;
   Var matched;
-  if (template.try_search(%(!or (protocol *) (adopt *)), matched, bindings))
+  if (template.try_search(
+        %(!or (protocol *) (adopt *) (meta-protocol *) (meta-declare *)),
+        matched, bindings))
     return <required>;
   return <tried>;
 }

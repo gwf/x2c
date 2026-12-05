@@ -1,0 +1,4 @@
+distinct_long=1 distinct_pkg=1
+short_exact=1 builtin_str=1 builtin_int=1
+is=1 1 1 1 1
+str=longval:7 longtrue pkgval:9 pkgfalse short:3

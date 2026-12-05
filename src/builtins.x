@@ -67,6 +67,7 @@ Map Compiler.builtin_targets(void) {
   $builtin.row(rows, "_x2c_class_expand", _class_expand);
   $builtin.row(rows, "_x2c_foreign_alias", _foreign_alias);
   $builtin.row(rows, "_x2c_callback_adapt", _callback_adapt);
+  $builtin.row(rows, "_x2c_var_tag", _var_tag_expand);
   $builtin.row(rows, "_x2c_func_call_arguments", _x2c_func_call_arguments);
   $builtin.row(rows, "Ast_defer_captures", Ast.defer_captures);
   $builtin.row(rows, "class.initializer", _class_initializer);
@@ -364,6 +365,20 @@ static List _foreign_alias(List declaration, List native) =>
 
 static List _callback_adapt(List target, List source) =>
   %(expr () (tadapt $target $source));
+
+static Symbol _var_tag_expand(Type type) {
+  Compiler c = Compiler.expanding();
+  Type target = type.canonicalize();
+  Symbol tag = c.sym.var_tag_for_type(target, NULL);
+  if (!tag && target.is_bare_typedef_name()) {
+    Type declared = c.sym.get(target);
+    if (declared && declared.is_typedef())
+      tag = Type.default_var_tag(c.unprefixed(target.car().str()));
+  }
+  if (!tag)
+    x2c_diagnostic_fail(%"type $(type.spelling()) has no Var tag");
+  return tag;
+}
 
 /* class declarations
 

@@ -31,13 +31,13 @@ static struct Prepared {
 };
 
 /** Boxes a borrowed database wrapper without extending its lifetime. */
-Var Database.var(Database database) => Var.new(<sqlite--da>, database);
+Var Database.var(Database database) => Var.new($var.tag(Database), database);
 
 /** Reads a database wrapper from its registered Var representation. */
 Database Var.database(Var value) => (Database)value.pointer();
 
 /** Boxes a borrowed statement wrapper without extending its lifetime. */
-Var Prepared.var(Prepared statement) => Var.new(<sqlite--pr>, statement);
+Var Prepared.var(Prepared statement) => Var.new($var.tag(Prepared), statement);
 
 /** Reads a statement wrapper from its registered Var representation. */
 Prepared Var.prepared(Var value) => (Prepared)value.pointer();

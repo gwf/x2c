@@ -6,6 +6,6 @@
 #include "x2c.h"
 #include "geo.h"
 int package_type_is(Var value){
-  return Var_is(value, 492847477062);
+  return Var_is(value, 1558238926340);
 }
 

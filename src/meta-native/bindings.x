@@ -54,8 +54,9 @@ void Compiler.record_native_meta_effect(
   if (type.is_static()) return;
   String name = _native_meta_name(c, declaration, marker);
   if (%(function $name) in c.sym.file_statics()) return;
+  int pos = marker ? marker.pos : 0;
   c.sym.set(
-    %("source-node" (declaration $path $(marker.pos))),
+    %("source-node" (declaration $path $pos $name)),
     %(native-meta $name $(c.func_signature(type))));
 }
 
@@ -382,7 +383,7 @@ static int _native_owned(Compiler c, List type) {
 /* Whether the symbol row under `key` was declared in one of the absolute
    source `paths`. */
 static int _declared_in(Var key, List paths) {
-  if (key ~= %("source-node" (declaration ?(String path) ?)))
+  if (key ~= %("source-node" (declaration ?(String path) *)))
     return Compiler.absolute_home_path(path) in paths;
   return 0;
 }

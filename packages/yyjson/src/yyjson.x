@@ -105,12 +105,7 @@ static struct Boolean _json_false = { 0 };
 static struct Boolean _json_true = { 1 };
 static struct JsonNull _json_null = { 0 };
 
-/* A package type's Var tag is derived from its prefixed spelling, so the
-   package names its own tags with the prefix it compiles under. A compact
-   Symbol holds ten characters and `yyjson__` spends eight, so two boxed
-   types must differ in the two that remain: this one is `Boolean`, not
-   `JsonBool`, which would tie with `JsonValue` at `yyjson__js`. */
-Var Boolean.var(Boolean value) => Var.new(<yyjson--bo>, value);
+Var Boolean.var(Boolean value) => Var.new($var.tag(Boolean), value);
 
 Boolean Var.boolean(Var value) => (Boolean) value.pointer();
 
@@ -129,10 +124,10 @@ int Boolean.equal(Boolean left, Boolean right) =>
 int Boolean.compare(Boolean left, Boolean right) =>
   left.truth() - right.truth();
 
-Var NullValue.var(NullValue value) => Var.new(<yyjson--nu>, value);
+Var NullValue.var(NullValue value) => Var.new($var.tag(NullValue), value);
 
 NullValue Var.nullvalue(Var value) =>
-  value is <yyjson--nu> ? (NullValue) value.pointer() : NULL;
+  value is NullValue ? (NullValue) value.pointer() : NULL;
 
 String NullValue.str(NullValue value) => "null";
 String NullValue.repr(NullValue value) => "null";
@@ -146,10 +141,10 @@ Var Json.bool(int value) {
   return boolean;
 }
 
-int Json.is_bool(Var value) => value is <yyjson--bo>;
+int Json.is_bool(Var value) => value is Boolean;
 
 int Json.boolean(Var value) {
-  if (value is not <yyjson--bo>) {
+  if (value is not Boolean) {
     Symbol tag = value.tag();
     raise %(bad-types (library "yyjson") (operation "boolean")
             (want "JSON boolean") (tag $tag));
@@ -308,7 +303,7 @@ static yyjson_mut_val *_json_to_value(
             (depth $depth));
   }
   if (value.is_null()) return yyjson_mut_null(document);
-  if (value is <yyjson--bo>)
+  if (value is Boolean)
     return yyjson_mut_bool(document, value.boolean().truth());
   if (value is <string>) {
     String string = value;
@@ -601,10 +596,10 @@ Var JsonDocument.to_x2c(JsonDocument document) {
   return root ? root.to_x2c() : void;
 }
 
-Var JsonValue.var(JsonValue value) => Var.new(<yyjson--js>, value);
+Var JsonValue.var(JsonValue value) => Var.new($var.tag(JsonValue), value);
 
 JsonValue Var.jsonvalue(Var value) =>
-  value is <yyjson--js> ? (JsonValue) value.pointer() : NULL;
+  value is JsonValue ? (JsonValue) value.pointer() : NULL;
 
 yyjson_val *JsonValue.native(JsonValue value) {
   _json_value_live(value, "native");
@@ -903,7 +898,7 @@ static Var _json_to_lisp(Var value) {
     NullValue null = &_json_null;
     return null;
   }
-  if (value is <yyjson--bo> && !value.boolean().truth()) return %();
+  if (value is Boolean && !value.boolean().truth()) return %();
   if (value is <array>) {
     Array result = [];
     foreach (Var child, value.array()) result.push(_json_to_lisp(child));
@@ -919,7 +914,7 @@ static Var _json_to_lisp(Var value) {
 }
 
 static Var _json_from_lisp(Var value) {
-  if (value is <yyjson--nu>) return Var.null();
+  if (value is NullValue) return Var.null();
   if (value.is_nil()) return Json.bool(0);
   if (value is <array>) {
     Array result = [];
@@ -972,7 +967,7 @@ static Var _lisp_json_pointer(Var value, String pointer) {
 
 $lisp.binding(json_lisp, "json-null?")
 static Var _lisp_json_null(Var value) {
-  if (value is <yyjson--nu>) return <true>;
+  if (value is NullValue) return <true>;
   return %();
 }
 

@@ -240,6 +240,8 @@ static List _bind_form(Compiler c, List input, Symbol context, int pending) {
     case %((!or ?tag declare decl typedef)
            ?base (bindings *declarators)):
       return _bind_declaration(c, tag, base, declarators, context);
+    case %(meta-declare ?decl) if (unit):
+      return _bind_meta_declare(c, decl);
     case %(dstrdecl ?base (targets *targets) ?source) if (block):
       return _bind_targets(c, base, targets, source);
     case %(dstrdecl (params *parameters) ?source) if (block):
@@ -640,4 +642,28 @@ static int _declares_binders(List body, List bindings) {
 static List _retain_catch_handle(List rebuilt, List handle) {
   Var marker = rebuilt.caddr().caddr();
   return rebuilt.search_replace(%(!quote $marker), handle);
+}
+
+/* Binds a `meta` prototype emitted by a `Unit` macro. Collection retains the
+   wrapper so full-parse replay installs the native binding in the unit. */
+static List _bind_meta_declare(Compiler c, Var decl) {
+  List bound;
+  with (c.module_declaration = 1) {
+    bound = c.bind_syntax(decl, <unit>, c.return_type);
+  }
+  Token marker = c.macro_stack ? c.macro_stack.last().list()[3] : NULL;
+  if (!marker) marker = c.token;
+  _apply_meta_declare(c, bound, marker);
+  return c.shallow ? %(meta-declare $bound) : bound;
+}
+
+static void _apply_meta_declare(Compiler c, List syntax, Token marker) {
+  if (syntax ~= %(seq *items)) {
+    foreach (List item in items) _apply_meta_declare(c, item, marker);
+    return;
+  }
+  if (c.shallow) c.record_native_meta_effect(syntax, marker);
+  else if (syntax.type_from_ast().is_function())
+    c.install_native_meta_function(syntax, marker);
+  else c.install_meta_declaration(syntax, marker);
 }

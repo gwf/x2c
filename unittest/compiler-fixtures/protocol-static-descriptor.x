@@ -5,7 +5,7 @@ typedef struct StaticDescriptor {
 } *StaticDescriptor;
 
 static Var StaticDescriptor.var(StaticDescriptor value) {
-  return Var.new(<staticdesc>, value);
+  return Var.new($var.tag(StaticDescriptor), value);
 }
 
 static StaticDescriptor Var.staticdescriptor(Var value) {

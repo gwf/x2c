@@ -192,7 +192,7 @@ static int _package_protocol_row(List key, Var value) {
   return row && row.car() in
     %(protocol adopt meta-protocol conformance declaration-source
       native-meta compile-time project-meta meta-hashes interface-types
-      native-object package-import);
+      native-object package-import arg-names);
 }
 
 // import replay

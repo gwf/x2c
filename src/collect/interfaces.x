@@ -121,8 +121,8 @@ Map Compiler.linked_prelude_records(Compiler c) {
       Map visited = {};
       visited[canonical] = 1;
       _walk_apart(walker, canonical, _runtime_text(walker, path), {}, visited);
-      String text = _record_text(
-        _stored_record(canonical, _process_cache()[canonical]));
+      List stored = _stored_record(canonical, _process_cache()[canonical]);
+      String text = _record_text(%(interface 8 @stored));
       if (text) records[Compiler.portable_path(canonical)] = text;
     }
   }
@@ -420,5 +420,6 @@ static List _linked_record(String canonical) {
   Var text;
   if (!linked_records.try_get(Compiler.portable_path(canonical), text))
     return NULL;
-  return _read_record(text);
+  if (_read_record(text) ~= %(interface 8 *stored)) return stored;
+  return NULL;
 }

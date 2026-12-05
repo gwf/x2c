@@ -31,12 +31,12 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
     .str = _x2c_gensym_proto_staticdescriptor_str_0
   }
   ;
-  if(! x2c_register_builtin_descriptor(1381098884181190, _x2c_gensym_protocol_methods_0)) x2c_register_descriptor(String_new("staticdescriptor"), _x2c_gensym_protocol_methods_0);
+  x2c_register_tagged_descriptor(1577491364484, String_new("StaticDescriptor"), _x2c_gensym_protocol_methods_0);
   _0 = String_new("private:");
 }
 
 static Var StaticDescriptor_var(StaticDescriptor value){
-  return Var_new(1381098884181190, value);
+  return Var_new(1577491364484, value);
 }
 
 static StaticDescriptor Var_staticdescriptor(Var value){

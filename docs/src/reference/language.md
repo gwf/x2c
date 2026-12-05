@@ -512,10 +512,11 @@ as `package name 'V' is already bound` or `package name 'V' collides with a
 declared name`. A declaration shadows a `with` name as it shadows an alias.
 
 Names derived from a package type carry the prefix as well. A `Var(T)`
-participant's tag is `<geo__vec>`, and its converters are `geo__Vec_var` and
-`geo__Var_vec`. A package's own sources write all of these bare and let the
-compiler add the prefix. Only a `Symbol` literal, a global interned identity,
-is written out in full.
+participant's converters are `geo__Vec_var` and `geo__Var_vec`, and its
+default `Var` tag is a deterministic collision-free `Symbol` computed from the
+prefixed name; `$var.tag(Vec)` yields that tag. A package's own sources write
+all of these bare and let the compiler add the prefix. Only a `Symbol`
+literal, a global interned identity, is written out in full.
 
 A package may publish a method on a type it does not define, such as
 `Var.json`, or on a type its own vendored header defines. Imported methods
@@ -1180,10 +1181,22 @@ protocol Var(ArrayString) tag <arraystr>;
 ```
 
 The tag must be a Symbol literal, cannot be built in, and must be unique
-across the process. The compiler records the full lowercase participant name
-and rejects a second type with the same tag. `tag` and `as` are mutually
-exclusive: use `tag` for a distinct runtime class and `as` for a typed view of
-an existing representation.
+across the process. The compiler records the full participant name and rejects
+a second type with the same tag. `tag` and `as` are mutually exclusive: use
+`tag` for a distinct runtime class and `as` for a typed view of an existing
+representation.
+
+Without `tag` or `as`, a `Var(T)` participant uses its lowercase type name as
+its `Symbol` tag when that name round-trips losslessly through a compact
+`Symbol` (at most ten lowercase alphanumeric or symbol characters). When the
+lowercase type name cannot round-trip losslessly (for example, names longer
+than ten characters or package-prefixed `pkg__Type` names), the compiler
+registers the descriptor with a deterministic collision-free hashed `Symbol`
+derived from the full lowercase type name. The built-in expression macro
+`$var.tag(T)` evaluates to the exact `Symbol` tag that `protocol Var(T)`
+registers (including built-in, explicit `tag`, `as`, short inferred, and
+hashed tags), so boxing code can write `Var.new($var.tag(T), value)` without
+hard-coding a tag spelling.
 
 Associated declarations precede members. A declaration binder that shadows a
 visible type receives a warning; use the bodyless form to adopt that type.
@@ -2885,6 +2898,7 @@ Code.binding_spelling(syntax)
 Code.name(function)
 Code.native_signature(function)
 Code.parameter(function, name)
+Code.named_parameters(function)
 Code.body(function)
 Code.arguments(parameters)
 Type.fields(type)
@@ -2902,6 +2916,7 @@ Type.reverse_name(base, participant)
 x2c_ident(spelling)
 x2c_binding_fresh(role)
 x2c_binding_for(key, role)
+x2c_header_declarations(header_suffix)
 x2c_embed_text(path)
 x2c_invocation_file()
 x2c_invocation_line()
@@ -2983,8 +2998,20 @@ and `body` returns the block-item sequence for an explicit `@` splice. Use
 definition defines or an expression names, in the form `Func.new` takes, such
 as `((func ("Var")) "Var")`.
 `Code.arguments` accepts either a `(params ...)` node or a `List` of
-parameter nodes and returns their bound identifier expressions. These
-operations do not construct or mutate functions.
+parameter nodes and returns their bound identifier expressions.
+`Code.named_parameters` accepts function or prototype syntax, a captured
+identifier or binding, an `x2c_ident`, or a function name `String`, and
+returns `((NAME TYPE) ...)` pairs for each parameter in source order. Unnamed
+parameters and `...` use `""` as their name; a `(void)` parameter list or
+unknown/non-function target returns `nil`. These operations do not construct
+or mutate functions.
+
+`x2c_header_declarations` returns the collected declarations from included
+files whose path matches `header_suffix` (either the full path or after a `/`
+segment boundary), in deterministic `(KIND NAME TYPE)` order where `KIND` is
+one of `<function>`, `<typedef>`, `<struct>`, `<union>`, `<enum>`,
+`<enumerator>`, or `<variable>`. It returns `nil` when no matching header was
+collected.
 
 `Type.resolve_member` performs ordinary member lookup for a `Type` and
 identifier `String`, as `.` does. It returns `(field ACCESS TYPE)` for a
@@ -3165,12 +3192,14 @@ code can use any type visible to the compiler.
 A bodyless `meta` prototype declares a native function that the compiler
 itself links, such as `meta double sin(double);`. Compile-time code then
 calls the compiler's copy. The declared signature must match that function
-exactly. A function the compiler does not link can come from a loaded
-[native module](../guide/meta-functions.md#native-modules). A prototype for
-a function that neither supplies is accepted, and compile-time code that
-calls it is diagnosed. `meta native` before a function definition declares
-that function native in the same way, and its body is compiled only for the
-program. See
+exactly. A `macro Unit` expansion may emit bodyless `meta` prototypes at file
+scope, which register the same way in ordinary collection, interfaces, direct
+`$` calls, and project `meta` helpers. A function the compiler does not link
+can come from a loaded [native module](../guide/meta-functions.md#native-modules).
+A prototype for a function that neither supplies is accepted, and compile-time
+code that calls it is diagnosed. `meta native` before a function definition
+declares that function native in the same way, and its body is compiled only
+for the program. See
 [native C functions](../guide/meta-functions.md#native-c-functions).
 
 A `meta` protocol adoption, such as `meta protocol Iter(List);`, adopts the
