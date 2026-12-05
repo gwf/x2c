@@ -102,6 +102,26 @@ meta native Self Buffer.write_len(Self buf, const char *text, size_t length) {
   return buf;
 }
 
+/** Appends all bytes from `src` to `buf`.
+    `src` may alias `buf`, including across growth. A null or empty `src` is a
+    no-op. Raises: `<bad-arg>` for a null `buf`, or `<size-limit>` or
+    `<alloc-fail>` when `buf` cannot grow. Failures leave text and line state
+    unchanged.
+*/
+meta native Self Buffer.write_buffer(Self buf, Buffer src) {
+  if (buf == NULL) raise %(bad-arg (operation "Buffer.write_buffer"));
+  if (!src) return buf;
+  const char *text = src.content.bytes;
+  size_t length = src.content.length;
+  /* Compute line state before append, which may relocate storage on alias,
+     and store it after, so a failed append changes nothing. */
+  _LineState next = _state_after(buf, text, length);
+  buf.content.append(text, length);
+  buf.pos = next.pos;
+  buf._indent = next.indent;
+  return buf;
+}
+
 /** Removes the final `count` bytes from `buf`. */
 meta native Self Buffer.unwrite(Self buf, size_t count) {
   if (buf == NULL) raise %(bad-arg (operation "Buffer.unwrite"));
@@ -210,6 +230,16 @@ int Buffer.try_get(Buffer buf, ptrdiff_t index, char &?out) {
 
 /** Returns the number of bytes currently stored in `buf`. */
 size_t Buffer.len(Buffer buf) => buf ? buf.content.length : 0;
+
+/** Reports whether `buf` starts with the NUL-terminated bytes of `prefix`.
+    A null or empty `prefix` matches every `Buffer`, including NULL and empty.
+*/
+int Buffer.startswith(Buffer buf, const char *prefix) {
+  if (!prefix || !*prefix) return 1;
+  size_t count = strlen(prefix);
+  if (!buf || buf.content.length < count) return 0;
+  return memcmp(buf.content.bytes, prefix, count) == 0;
+}
 
 /** Returns a canonical copy of `buf`'s text without consuming the `Buffer`.
     A null or empty `Buffer` returns the null `String`. A nonempty result

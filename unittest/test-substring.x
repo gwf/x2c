@@ -116,9 +116,100 @@ static void substring_string_map_updates_only_materialize_misses(void) {
   EXPECT_INT_EQ(caught, 1);
 }
 
+static void substring_map_lookup_parity(void) {
+  $test.scoped();
+  MapSubInt counts = auto MapSubInt.new();
+  MapSubInt missing = NULL;
+  String first = "__alpha__beta__alpha__", second = "beta alpha gamma";
+  Substr alpha1 = first.substring(2, 5);
+  Substr beta1 = first.substring(9, 4);
+  Substr alpha2 = second.substring(5, 5);
+  Substr gamma = second.substring(11, 5);
+  Substr empty1 = first.substring(0, 0);
+  Substr empty2 = Substring.new(NULL, 0, 0);
+
+  EXPECT_INT_EQ(counts.len(), 0);
+  EXPECT_INT_EQ(missing.len(), 0);
+  EXPECT_FALSE(counts.contains(alpha2));
+  EXPECT_FALSE(missing.contains(alpha2));
+  EXPECT_INT_EQ(counts.getdefault(alpha2, 99), 99);
+  EXPECT_INT_EQ(missing.getdefault(alpha2, -1), -1);
+
+  int out = 77;
+  EXPECT_FALSE(counts.try_get(alpha2, out));
+  EXPECT_INT_EQ(out, 77);
+  EXPECT_FALSE(missing.try_get(alpha2, out));
+  EXPECT_INT_EQ(out, 77);
+
+  int caught = 0;
+  try counts.get(alpha2);
+  catch %(bad-arg (operation "MapSubInt")): caught++;
+  try (void) counts[alpha2];
+  catch %(bad-arg (operation "MapSubInt")): caught++;
+  try missing.get(alpha2);
+  catch %(bad-arg (operation "MapSubInt")): caught++;
+  try (void) missing[alpha2];
+  catch %(bad-arg (operation "MapSubInt")): caught++;
+  EXPECT_INT_EQ(caught, 4);
+
+  counts.increment(alpha1);
+  counts.increment(beta1);
+  counts.increment(alpha1);
+  EXPECT_INT_EQ(counts.len(), 2);
+
+  PoolStats pool_before = Pool.current().stats();
+  ScopeStats scope_before = Scope.stats();
+  EXPECT_TRUE(counts.contains(alpha2));
+  EXPECT_TRUE(alpha2 in counts);
+  EXPECT_FALSE(counts.contains(gamma));
+  EXPECT_FALSE(gamma in counts);
+  EXPECT_TRUE(counts.try_get(alpha2, out));
+  EXPECT_INT_EQ(out, 2);
+  EXPECT_FALSE(counts.try_get(gamma, out));
+  EXPECT_INT_EQ(out, 2);
+  EXPECT_FALSE(counts.try_get(alpha2, *(int *) NULL));
+  EXPECT_INT_EQ(counts.get(alpha2), 2);
+  EXPECT_INT_EQ(counts[alpha2], 2);
+  EXPECT_INT_EQ(counts.getdefault(alpha2, 99), 2);
+  EXPECT_INT_EQ(counts.getdefault(gamma, 99), 99);
+  EXPECT_INT_EQ(counts.len(), 2);
+  EXPECT_INT_EQ(
+    Pool.current().stats().allocation_calls, pool_before.allocation_calls);
+  EXPECT_INT_EQ(
+    Scope.stats().allocation_calls, scope_before.allocation_calls);
+
+  try counts.get(gamma);
+  catch %(bad-arg (operation "MapSubInt")): caught++;
+  try (void) counts[gamma];
+  catch %(bad-arg (operation "MapSubInt")): caught++;
+  EXPECT_INT_EQ(caught, 6);
+
+  EXPECT_FALSE(counts.contains(empty1));
+  EXPECT_INT_EQ(counts.getdefault(empty2, -5), -5);
+  counts.increment(empty1);
+  counts.increment(empty2);
+  EXPECT_INT_EQ(counts.len(), 3);
+  EXPECT_TRUE(counts.contains(empty1));
+  EXPECT_TRUE(counts.contains(empty2));
+  EXPECT_INT_EQ(counts.get(empty1), 2);
+  EXPECT_INT_EQ(counts[empty2], 2);
+  EXPECT_INT_EQ(counts.getdefault(empty2, 0), 2);
+  EXPECT_TRUE(counts.try_get(empty1, out));
+  EXPECT_INT_EQ(out, 2);
+
+  Var boxed = counts;
+  EXPECT_TRUE("alpha" in boxed);
+  EXPECT_FALSE("gamma" in boxed);
+  EXPECT_INT_EQ(boxed["alpha"].int(), 2);
+  try (void) boxed[123];
+  catch %(no-convert *): caught++;
+  EXPECT_INT_EQ(caught, 7);
+}
+
 void substring_suite(void) {
   $test.run(substring_ranges_and_canonical_strings);
   $test.run(substring_foreach_borrows_without_allocating);
   $test.run(substring_map_exports_sources_and_grows);
   $test.run(substring_string_map_updates_only_materialize_misses);
+  $test.run(substring_map_lookup_parity);
 }

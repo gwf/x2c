@@ -324,7 +324,7 @@ static String _worker_snapshot(ReplProgram program, String retained) {
     exit(1);
   }
   File file = auto File.open(retained, "wb");
-  file.write_all(data.content.bytes, data.len());
+  file.write_buffer(data);
   return retained;
 }
 

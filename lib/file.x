@@ -164,6 +164,17 @@ int File.write_all(File file, const void *ptr, size_t size) {
   return 1;
 }
 
+/** Writes the bytes stored in `buf` unless the stream reports failure.
+    A null stream returns zero without raising. A null or empty `buf` writes
+    nothing and returns nonzero. A transfer may leave a prefix already written.
+    Raises: `<io-fail>` on a short or failed write.
+*/
+int File.write_buffer(File file, Buffer buf) {
+  if (!file) return 0;
+  if (!buf) return 1;
+  return file.write_all(buf.content.bytes, buf.content.length);
+}
+
 /** Copies the remaining bytes from `source` to `output`.
     A null stream returns zero without raising; every other outcome returns
     nonzero or transfers. When `copied` is nonnull it receives the number of
@@ -206,6 +217,41 @@ Iter File.iter(File file, Iter dest) {
   return dest;
 }
 
+/** Yields each line of `file` into a reused `Buffer` without interning.
+    Start the caller-owned `cursor` at zero. The first pull allocates one
+    `Scope`-owned `Buffer` and stores it in `out`; later pulls reuse that
+    `Buffer` via `File.readline_buffer`, overwriting previous line bytes.
+    Clean EOF or a raised read failure frees the `Buffer` and sets `out` to
+    NULL; abandoning the loop early leaves it until its owning `Scope` closes.
+    `foreach (Buffer line in file)` selects this cursor.
+    Raises: the same causes as `File.readline_buffer`, or `<alloc-fail>`
+    when allocating the line `Buffer`.
+*/
+int Buffer.try_next(File file, int &cursor, Buffer &out) {
+  if (cursor < 0) return 0;
+  if (!file) {
+    if (cursor > 0 && out != NULL) out.free();
+    out = NULL;
+    cursor = -1;
+    return 0;
+  }
+  int fresh = !cursor;
+  if (!fresh && out == NULL) return 0;
+  Buffer line = fresh ? Buffer.new() : out;
+  int keep = 0;
+  defer if (!keep) {
+    line.free();
+    out = NULL;
+    cursor = -1;
+  }
+  if (fresh) line.reserve(BUFSIZ);
+  if (file.readline_buffer(line) != <data>) return 0;
+  out = line;
+  cursor = 1;
+  keep = 1;
+  return 1;
+}
+
 /** Reads one raw line into caller-owned byte storage.
     Valid inputs clear `dest`, then include the newline when one is read.
     Returns `<data>` when bytes were read or `<eof>` at clean EOF.
@@ -218,22 +264,33 @@ Iter File.iter(File file, Iter dest) {
 FileReadStatus File.readline_into(File f, Block dest) {
   if (!f || dest == NULL || dest.width != sizeof(char)) return <error>;
   dest.clear();
-  int failed, error;
-  {
-    /* One logical line is one locked operation. The defer also unlocks before
-       a read or allocation cause transfers out of this function. */
-    flockfile(f);
-    defer funlockfile(f);
-    int c;
-    while ((c = getc_unlocked(f)) != EOF) {
-      _block_putc(dest, (unsigned char) c);
-      if (c == '\n') break;
-    }
-    failed = ferror(f);
-    error = failed ? errno : 0;
-  }
-  if (failed) x2c_io_fail(<read>, error);
+  int error = 0;
+  if (_read_raw_line(f, dest, error)) x2c_io_fail(<read>, error);
   return dest.length ? <data> : <eof>;
+}
+
+/** Reads one line into caller-owned `Buffer` storage without interning.
+    Valid inputs clear `dest`, then include the newline when one is read.
+    Returns `<data>` when bytes were read or `<eof>` at clean EOF. Null
+    inputs report `<error>` without raising and leave a nonnull `dest`
+    unchanged; a read failure transfers instead, leaving its partial bytes
+    in `dest`.
+    Raises: `<bad-arg>` on an embedded NUL, `<io-fail>` on a stream read
+    error, or `<size-limit>` or `<alloc-fail>` when `dest` cannot grow.
+*/
+FileReadStatus File.readline_buffer(File f, Buffer dest) {
+  if (!f || dest == NULL) return <error>;
+  dest.clear();
+  int error = 0, nul = 0;
+  int failed = _read_text_line(f, dest, error, nul);
+  if (nul) {
+    dest.clear();
+    raise %(bad-arg (operation "File.readline_buffer")
+            (reason "embedded NUL"));
+  }
+  _sync_line_state(dest);
+  if (failed) x2c_io_fail(<read>, error);
+  return dest.content.length ? <data> : <eof>;
 }
 
 // stdio wrappers
@@ -468,12 +525,69 @@ static void _validate_text(const void *bytes, size_t length) {
     raise %(bad-arg (operation "File.text") (reason "embedded NUL"));
 }
 
-static inline void _block_putc(Block block, unsigned char value) {
-  if (block.length == SIZE_MAX) raise %(size-limit (operation "File.block"));
-  size_t expected = block.length + 1;
-  if (block.length == block.cap) block.reserve(expected);
-  ((unsigned char *) block.bytes)[block.length] = value;
-  block.length = expected;
+/* One logical line is one locked operation. The defer unlocks before return or
+   any allocation cause transfers out. */
+static int _read_raw_line(File f, Block dest, int &error) {
+  flockfile(f);
+  defer funlockfile(f);
+  unsigned char chunk[1024];
+  size_t count = 0;
+  int c;
+  while ((c = getc_unlocked(f)) != EOF) {
+    chunk[count++] = (unsigned char) c;
+    if (c == '\n') {
+      dest.append(chunk, count);
+      count = 0;
+      break;
+    }
+    if (count == sizeof(chunk)) {
+      dest.append(chunk, count);
+      count = 0;
+    }
+  }
+  if (count) dest.append(chunk, count);
+  int failed = ferror(f);
+  error = failed ? errno : 0;
+  return failed;
+}
+
+static int _read_text_line(File f, Buffer dest, int &error, int &nul) {
+  flockfile(f);
+  defer funlockfile(f);
+  char chunk[1024];
+  size_t count = 0;
+  int c;
+  while ((c = getc_unlocked(f)) != EOF) {
+    if (!c) { nul = 1; return 0; }
+    chunk[count++] = (char) c;
+    if (c == '\n') {
+      dest.content.append(chunk, count);
+      count = 0;
+      break;
+    }
+    if (count == sizeof(chunk)) {
+      dest.content.append(chunk, count);
+      count = 0;
+    }
+  }
+  if (count) dest.content.append(chunk, count);
+  int failed = ferror(f);
+  error = failed ? errno : 0;
+  return failed;
+}
+
+/* dest holds at most one line with any newline only at its final byte. */
+static void _sync_line_state(Buffer dest) {
+  size_t length = dest.content.length;
+  const char *bytes = dest.content.bytes;
+  if (!length || bytes[length - 1] == '\n') {
+    dest.pos = dest._indent = 0;
+    return;
+  }
+  size_t spaces = 0;
+  while (spaces < length && bytes[spaces] == ' ') spaces++;
+  dest.pos = length;
+  dest._indent = spaces;
 }
 
 /* Validates and canonicalizes an owned text buffer. `intern_free` consumes
@@ -513,7 +627,8 @@ static String _regular_text(File file, size_t requested) {
   _append_text(content, first, count);
   first.free();
   first = NULL;
-  _block_putc(content, (unsigned char) next);
+  unsigned char byte = (unsigned char) next;
+  content.append(&byte, 1);
   _append_rest(content, file);
   return _text(content.bytes, content.length);
 }

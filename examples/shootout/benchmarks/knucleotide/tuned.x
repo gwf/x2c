@@ -45,7 +45,7 @@ static Var _run(Var input) {
   }
   else {
     Substr query = batch.key.substring(0, batch.width);
-    output.printf("%d\t%s\n", _lookup(counts, query), batch.key);
+    output.printf("%d\t%s\n", counts.getdefault(query, 0), batch.key);
   }
   batch.output = output;
   return void;
@@ -54,13 +54,14 @@ static Var _run(Var input) {
 static String _read(void) {
   Buffer sequence = auto Buffer.new();
   int found = 0;
-  foreach (String line in Stdin) {
+  foreach (Buffer line in Stdin) {
     if (!found) {
       if (line.startswith(">THREE")) found = 1;
     }
     else {
       if (line.startswith(">")) break;
-      sequence.write(line.strip());
+      while (line && (line[-1] == '\n' || line[-1] == '\r')) line.unwrite(1);
+      sequence.write_buffer(line);
     }
   }
   return sequence.str().upper();
@@ -71,16 +72,6 @@ static MapSubInt _count(String sequence, int width) {
   for (int i = 0; i + width <= sequence.len(); i++)
     counts.increment(sequence.substring(i, width));
   return counts;
-}
-
-/* MapSubInt exposes counts through iteration, without a lookup operation. */
-static int _lookup(MapSubInt counts, Substr query) {
-  unsigned cursor = 0;
-  Substr key;
-  int count;
-  while (counts.try_next(cursor, key, count))
-    if (key.equal(query)) return count;
-  return 0;
 }
 
 static void Batch.init(Batch batch) {}

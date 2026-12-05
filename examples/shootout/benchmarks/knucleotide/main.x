@@ -48,13 +48,14 @@ static Var _run(Var input) {
 static String _read(void) {
   Buffer sequence = auto Buffer.new();
   int found = 0;
-  foreach (String line in Stdin) {
+  foreach (Buffer line in Stdin) {
     if (!found) {
       if (line.startswith(">THREE")) found = 1;
     }
     else {
       if (line.startswith(">")) break;
-      sequence.write(line.strip());
+      while (line && (line[-1] == '\n' || line[-1] == '\r')) line.unwrite(1);
+      sequence.write_buffer(line);
     }
   }
   return sequence.str().upper();
@@ -63,10 +64,8 @@ static String _read(void) {
 static Map _count(String sequence, int width) {
   Map counts = {};
   int last = sequence.len() - width;
-  for (int i = 0; i <= last; i++) {
-    String key = sequence[i:i + width];
-    counts[key] = counts.getdefault(key, 0).int() + 1;
-  }
+  for (int i = 0; i <= last; i++)
+    counts[sequence[i:i + width]] += 1;
   return counts;
 }
 

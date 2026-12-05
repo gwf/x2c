@@ -4,15 +4,15 @@
 
 int main(void) {
   Buffer sequence = auto Buffer.new();
-  foreach (String line in Stdin) {
+  foreach (Buffer line in Stdin) {
     if (line.startswith(">")) {
       _write(sequence);
       sequence.clear();
-      Stdout.puts(line);
+      Stdout.write_buffer(line);
     }
     else {
-      String text = line.strip();
-      if (text) sequence.write(text);
+      while (line && (line[-1] == '\n' || line[-1] == '\r')) line.unwrite(1);
+      sequence.write_buffer(line);
     }
   }
   _write(sequence);
@@ -26,7 +26,8 @@ static void _write(Buffer sequence) {
     int count = end > 60 ? 60 : end;
     for (int i = 0; i < count; i++)
       line.write_char(_complement(sequence.get(--end)));
-    puts(line.str());
+    line.newline();
+    Stdout.write_buffer(line);
   }
 }
 
