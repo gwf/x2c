@@ -7847,8 +7847,9 @@ with an LSP client can start it; the VS Code extension starts it for you.
 Installed compilers include the language server. A checkout builds it with
 `make commands` for the matching `./x2c` compiler. Run `x2c lsp` from
 the workspace root to serve editors over stdio. The server uses LSP 3.17 with
-UTF-16 positions and full document synchronization. One process serves one
-workspace and keeps the compiler resident. It provides frontend diagnostics,
+UTF-16 positions and incremental document synchronization. It also accepts
+full-document replacements. One process serves one workspace and keeps the
+compiler resident. It provides frontend diagnostics,
 definition navigation, type hover, completion, symbols, references, and
 rename.
 It does not report errors left to the native C compiler, such as unresolved
