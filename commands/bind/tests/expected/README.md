@@ -8,13 +8,13 @@ is complete; its ordinary x2c surface is not written yet.
 - `src/feed-raw.h` includes the real `feed.h`. Every function, type, enum, and
   macro constant in the header stays available under its C name.
 - `src/feed.x`, between the `x2c bind` markers, names 2 handle types, forwards
-  9 functions as methods on them, and adopts `Cleanup` for 2.
+  10 functions as methods on them, and adopts `Cleanup` for 2.
 - `Makefile` builds the package with the shared x2c package recipe.
 
 | C type | x2c handle | Methods | Release |
 | --- | --- | --- | --- |
 | `feed_item` | `FeedItem` | 3 | `free` |
-| `feed_parser` | `FeedParser` | 6 | `close` |
+| `feed_parser` | `FeedParser` | 7 | `close` |
 
 A method passes its arguments to the C function unchanged. A `T *` argument or
 result whose `T` is a handle's C type is spelled with the handle type.
@@ -45,9 +45,7 @@ methods if they are not wanted.
    saved even when acquisition returned NULL.
 4. List the tasks a developer brings to this library, and write the
    ordinary x2c surface after the region: errors, Strings, collections,
-   and iteration. Generated parameters are positional (the receiver's
-   initial, `arg1`, ...) because collection records parameter types
-   without names.
+   and iteration.
 5. Write `tests/` and `examples/`, as described in [Wrapping a C
    Library][wrapping] in the x2c book.
 

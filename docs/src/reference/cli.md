@@ -862,8 +862,10 @@ type for each opaque struct pointer that a function takes first, forwards
 those functions as inline methods, and adopts `Cleanup` for a release paired
 with an acquisition, such as `close` with `open`. Functions without a handle
 receiver remain C calls through the header. A later run replaces only the
-marked generated region of the package's entry unit. Generated parameters
-are positional, because collection records parameter types without names.
+marked generated region of the package's entry unit. The receiver uses its
+handle initial. Other parameters use the names collected from the C header
+when available. Unnamed parameters and conflicting names use their position,
+such as `arg1`.
 The command does not write the ordinary x2c surface, Error conversion,
 dependency pins, or license files; see
 [Wrapping a C Library](../guide/wrapping-c-libraries.md) for that work.

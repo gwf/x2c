@@ -29,11 +29,8 @@ drop out without a list of names. Collection records each function's
 parameter and result types, typedefs with their targets, struct and union
 fields, and enums with their enumerators.
 
-Collection does not record three things the command would use:
+Collection omits two kinds of information:
 
-- Parameter names. Generated parameters are positional: the receiver is
-  named by its type's lower-case initial, as the code standard's NM-2
-  names a subject, and the others are `arg1`, `arg2`, and so on.
 - Macro constants. The host preprocessor expands them before collection.
   They stay available through the header, and the README stub says so.
 - Deprecation and availability attributes. Methods are therefore generated
@@ -92,7 +89,10 @@ Each rule is mechanical, so a later run produces the same text.
 3. Every non-`const` `T *` parameter or result whose `T` is a handle's C
    type is spelled with the handle type, so `sqlite3_db_handle` returns
    `Sqlite3` and `sqlite3_prepare_v2` fills a `Sqlite3Stmt *`. Other types
-   keep their C spelling, including function pointer parameters.
+   keep their C spelling, including function pointer parameters. The
+   receiver normally takes the handle initial. Other parameters retain
+   their C names. An unnamed parameter or an unusable name receives
+   `argN` for its position, with underscores appended to avoid collisions.
 4. A method is `inline`, so it reaches the generated header as a
    `static inline` function. A program compiles and links only the C
    functions it calls. That matters for SDK headers: the macOS SDK declares

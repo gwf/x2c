@@ -60,6 +60,12 @@ int feed_stats_read(const feed_parser *parser, feed_stats *stats) {
   return FEED_OK;
 }
 
+int feed_names(feed_parser *parser, int a, int b, int c, int d,
+               int e, int f, int g, feed_item **out) {
+  *out = NULL;
+  return parser ? a + 2*b + 3*c + 4*d + 5*e + 6*f + 7*g : 0;
+}
+
 int feed_log(feed_parser *parser, const char *format, ...) {
   (void)parser;
   (void)format;
