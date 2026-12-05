@@ -364,7 +364,7 @@ static void _resolve_search_libs(Helper &h) {
   }
 }
 
-/* Flattens `-Wl,...` and `-Xlinker` pass-throughs into linker tokens. */
+/* Expands both compiler-driver spellings for passing arguments to ld. */
 static Array _linker_tokens(List arguments) {
   Array tokens = [];
   for (List rest = arguments; rest; rest = rest.cdr()) {
@@ -698,7 +698,6 @@ static void _record(Helper &h, int index, String failure) {
 static String _base(Helper &h, int index) =>
   %"$(h.directory)/group-$index";
 
-/* The path of table `index`'s generated C header. */
 static String _header(Helper &h, int index) =>
   %"$(h.directory)/meta_group_$index.h";
 

@@ -94,8 +94,8 @@ int Buffer.read_datum_frame(Buffer input, size_t &pos, Var &value) {
   }
   else if (pos >= 65536) {
     size_t rest = input.len() - pos;
-    memmove(
-      input.content.bytes, (const char *) input.content.bytes + pos, rest);
+    char *base = (char *) input.content.bytes;
+    memmove(base, base + pos, rest);
     input.content.truncate(rest);
     input.pos = input._indent = 0;
     pos = 0;

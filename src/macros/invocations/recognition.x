@@ -178,8 +178,8 @@ Symbol Compiler.macro_invocation_collection(Compiler c) {
   List template = definition.assoc(<template>), bindings;
   Var matched;
   if (template.try_search(
-        %(!or (protocol *) (adopt *) (meta-protocol *) (meta-declare *)),
-        matched, bindings))
+    %(!or (protocol *) (adopt *) (meta-protocol *) (meta-declare *)),
+    matched, bindings))
     return <required>;
   return <tried>;
 }
