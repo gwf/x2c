@@ -1,7 +1,9 @@
 // Generate the C and header shown alongside each complete gallery program.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  accessSync, constants, existsSync, mkdirSync, readFileSync, statSync, writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -16,9 +18,21 @@ const inputs = new Map();
 function fileHash(file) {
   if (!inputs.has(file)) {
     const full = path.resolve(root, file);
-    inputs.set(file, existsSync(full) ? digest(readFileSync(full)) : null);
+    const stat = statSync(full, { throwIfNoEntry: false });
+    let value = null;
+    if (file.endsWith("/") && stat?.isDirectory()) value = stat.mtimeMs;
+    else if (stat?.isFile()) value = digest(readFileSync(full));
+    inputs.set(file, value);
   }
   return inputs.get(file);
+}
+
+// Match SourceView.exists for an include-search candidate.
+function readableFile(file) {
+  const full = path.resolve(root, file);
+  if (!statSync(full, { throwIfNoEntry: false })?.isFile()) return false;
+  try { accessSync(full, constants.R_OK); return true; }
+  catch { return false; }
 }
 
 // The compiler writes the included files and the paths it searched. A new
@@ -27,28 +41,36 @@ function fingerprint(stems, args) {
   const hash = createHash("sha256").update(compilerHash).update(JSON.stringify(args));
   for (const stem of stems) {
     if (!existsSync(stem + ".d")) return null;
-    const records = readFileSync(stem + ".d", "utf8").trimEnd().split("\n");
+    const records = readFileSync(stem + ".d", "utf8")
+      .replaceAll("\\\n", "").trimEnd().split("\n");
     for (const record of records) {
       const words = record.slice(record.indexOf(": ") + 2)
         .match(/(?:\\.|[^\s\\])+/g) ?? [];
       for (const word of words) {
         const file = word.replace(/\\(.)|\$\$/g, (_, escaped) => escaped ?? "$");
-        hash.update(JSON.stringify([file, fileHash(file)]));
+        const value = record.startsWith("# x2c-search:")
+          ? readableFile(file) : fileHash(file);
+        hash.update(JSON.stringify([file, value]));
       }
     }
   }
   return hash.digest("hex");
 }
 
+const checkedPackages = new Set();
+const prefixVariables = { x2cui: "CUI_PREFIX", raylib: "RAYLIB_PREFIX" };
+
 function packageIncludes(source) {
-  const pkg = source.split("/")[1];
-  if (!source.startsWith("packages/") || !["x2cui", "raylib"].includes(pkg))
-    return [];
+  const [area, pkg] = source.split("/");
+  if (area !== "packages" || !Object.hasOwn(prefixVariables, pkg)) return [];
   const dir = path.join("packages", pkg);
-  const include = path.join(dir, "deps/include");
-  if (!existsSync(path.join(root, include)))
-    execFileSync("make", ["-C", dir, "prepare"], { cwd: root, stdio: "inherit" });
-  return ["-I", include];
+  if (!checkedPackages.has(pkg)) {
+    execFileSync("make", ["-s", "-C", dir, "verify-pins"], { cwd: root, stdio: "inherit" });
+    checkedPackages.add(pkg);
+  }
+  // package.mk verifies an explicit prefix, or prepares deps from its manifest.
+  const prefix = process.env[prefixVariables[pkg]] || "deps";
+  return ["-I", path.resolve(root, dir, prefix, "include")];
 }
 
 let rebuilt = 0;
