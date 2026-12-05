@@ -130,9 +130,7 @@ String Survey.readme(Survey s, BindRequest request) {
        saved even when acquisition returned NULL.
     4. List the tasks a developer brings to this library, and write the
        ordinary x2c surface after the region: errors, Strings, collections,
-       and iteration. Generated parameters are positional (the receiver's
-       initial, `arg1`, ...) because collection records parameter types
-       without names.
+       and iteration.
     5. Write `tests/` and `examples/`, as described in [Wrapping a C
        Library][wrapping] in the x2c book.
 
@@ -175,34 +173,56 @@ static void _method_groups(Survey s, Buffer out) {
     }
     out.printf(
       "\n/** Calls `%s` on this handle. */\n%s\n", function,
-      _method(s, c_type, row[1], function, row[3]));
+      _method(s, c_type, row[1], function, row[3], row[4]));
   }
   if (s.methods) out.write("\n");
 }
 
 /* One inline forwarding method: the C declaration through the handle
-   types, with the receiver named by its type's initial and positional
-   names after it, and a body that passes them on.
+   types and a body that passes each named parameter to the C function.
    Inline methods reach the generated header, so a program compiles and
    links only the C functions it calls. */
 static String _method(
-  Survey s, String c_type, String method, String function, Type type) {
+  Survey s, String c_type, String method, String function, Type type,
+  List declared) {
   List parameters = NULL, result = NULL;
   Survey.signature(type, parameters, result);
   String handle = s.handles[c_type];
-  Array spelled = [], names = [];
-  foreach (List parameter in parameters) {
-    spelled.push(names ? s.through_handles(parameter) : $(handle));
-    names.push(names ? %"arg$(names.len())" : handle[:1].lower());
-  }
+  Array spelled = [];
+  foreach (List parameter in parameters)
+    spelled.push(spelled ? s.through_handles(parameter) : $(handle));
+  List names = _parameter_names(s, handle, function, spelled.len(), declared);
   Type method_type =
     cons(%(func $(spelled.list())), s.through_handles(result));
   String name = %"$(handle).$(method)";
   String declaration = %"inline $(s.declaration(method_type, name, names))";
-  String call = %"$(function)($(names.join(", ")))";
+  String call = %"$(function)($(", ".join(names)))";
   if (declaration.len() + call.len() + 5 <= 79)
     return %"$(declaration) => $(call);";
   return %"$(_wrap(declaration)) =>\n  $(_wrap(call));";
+}
+
+/* Keep the receiver initial and usable C names. Reserve later names before
+   filling an unnamed slot so a positional fallback cannot take one. */
+static List _parameter_names(
+  Survey s, String handle, String function, int count, List later) {
+  Map used = {};
+  used[function] = 1;
+  used["defer"] = 1;
+  foreach (String (_, type_name) in s.handles) used[type_name] = 1;
+  Array names = [];
+  for (int index = 0; index < count; index++) {
+    String name = later ? later.car().str() : "";
+    if (!index) name = handle[:1].lower();
+    if (later) later = later.cdr();
+    if (!name || name in used) {
+      name = %"arg$index";
+      while (name in used || name in later) name = %"$(name)_";
+    }
+    names.push(name);
+    used[name] = 1;
+  }
+  return names.list_free();
 }
 
 /* Wraps a declaration or call that exceeds 76 columns, leaving room for

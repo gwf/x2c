@@ -35,7 +35,7 @@ diff -u "$TESTS/expected/feed.x" "$WORK/default/packages/feed/src/feed.x"
 [ ! -e "$WORK/default/Makefile" ]
 
 bind_feed "$TOOL" >"$WORK/summary"
-grep -Fxq "x2c bind: $PACKAGE: 2 handles, 9 methods, 2 releases, \
+grep -Fxq "x2c bind: $PACKAGE: 2 handles, 10 methods, 2 releases, \
 2 raw functions, 1 not forwarded" "$WORK/summary"
 diff -u "$TESTS/expected/feed.x" "$PACKAGE/src/feed.x"
 diff -u "$TESTS/expected/feed-raw.h" "$PACKAGE/src/feed-raw.h"

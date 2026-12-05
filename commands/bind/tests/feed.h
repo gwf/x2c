@@ -24,6 +24,8 @@ int feed_count(const feed_parser *parser);
 int feed_next(feed_parser *parser, const char **title, size_t *len);
 int feed_scan(feed_parser *parser, feed_visitor visit, void *user);
 int feed_stats_read(const feed_parser *parser, feed_stats *stats);
+int feed_names(feed_parser *, int, int arg1, int f, int feed_names,
+               int defer, int match, int FeedItem, feed_item **out);
 int feed_log(feed_parser *parser, const char *format, ...);
 int feed_item_new(feed_parser *parser, int index, feed_item **out);
 const char *feed_item_title(feed_item *item);

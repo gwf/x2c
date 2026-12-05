@@ -43,20 +43,26 @@ inline void FeedParser.close(FeedParser f) => feed_close(f);
 inline int FeedParser.count(FeedParser f) => feed_count(f);
 
 /** Calls `feed_item_new` on this handle. */
-inline int FeedParser.item_new(FeedParser f, int arg1, FeedItem *arg2) =>
-  feed_item_new(f, arg1, arg2);
+inline int FeedParser.item_new(FeedParser f, int index, FeedItem *out) =>
+  feed_item_new(f, index, out);
+
+/** Calls `feed_names` on this handle. */
+inline int FeedParser.names(
+  FeedParser f, int arg1_, int arg1, int arg3, int arg4, int arg5,
+  int match, int arg7, FeedItem *out) =>
+  feed_names(f, arg1_, arg1, arg3, arg4, arg5, match, arg7, out);
 
 /** Calls `feed_next` on this handle. */
-inline int FeedParser.next(FeedParser f, const char **arg1, size_t *arg2) =>
-  feed_next(f, arg1, arg2);
+inline int FeedParser.next(FeedParser f, const char **title, size_t *len) =>
+  feed_next(f, title, len);
 
 /** Calls `feed_scan` on this handle. */
-inline int FeedParser.scan(FeedParser f, feed_visitor arg1, void *arg2) =>
-  feed_scan(f, arg1, arg2);
+inline int FeedParser.scan(FeedParser f, feed_visitor visit, void *user) =>
+  feed_scan(f, visit, user);
 
 /** Calls `feed_stats_read` on this handle. */
-inline int FeedParser.stats_read(FeedParser f, feed_stats *arg1) =>
-  feed_stats_read(f, arg1);
+inline int FeedParser.stats_read(FeedParser f, feed_stats *stats) =>
+  feed_stats_read(f, stats);
 
 /* x2c bind: end generated raw tier */
 

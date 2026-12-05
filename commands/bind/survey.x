@@ -14,7 +14,7 @@
 /** One header's declarations, classified for a package's raw tier.
     `handles` maps each opaque C typedef name to its x2c handle name, and
     `releases` maps a handle's C typedef name to its release method.
-    `methods` holds `(c-type method function type)` rows in output order.
+    `methods` holds `(c-type method function type parameter-names)` rows in output order.
     `raw` names functions without a handle receiver, and `skipped` holds
     `(function reason)` rows for functions a method cannot forward.
 */
@@ -165,7 +165,10 @@ static void _methods(Survey s, Map rows, Array functions) {
       if ($(c_type, method) in seen || method in reserved_methods)
         method = function;
       seen[$(c_type, method)] = 1;
-      methods.push($(c_type, method, function, type));
+      List names = NULL;
+      if (rows[%("source-node" (arg-names $function))] ~= %(arg-names *items))
+        names = items;
+      methods.push($(c_type, method, function, type, names));
     }
   }
   s.methods = methods.sort_by(%!(List row) => %"$(row[0]) $(row[1])");
