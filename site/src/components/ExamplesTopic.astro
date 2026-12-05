@@ -1,14 +1,13 @@
 ---
-import { Code } from "astro:components";
+import GeneratedSource from "./GeneratedSource.astro";
 import { exampleEntries, tourSections } from "../lib/example-catalog";
-import grammar from "../../../etc/vsc-extension/syntaxes/x2c.tmLanguage.json";
-import { x2cDarkTheme } from "../../shiki-x2c-theme.mjs";
 const { topic = "love" } = Astro.props;
 const cards = import.meta.glob<string>("../../assets/social/*.svg", { query: "?url", import: "default", eager: true });
 const entries = exampleEntries.filter(entry => entry.section === topic && topic !== "programs" && !entry.article);
 const titles = {
   ...tourSections,
   love: "Everyday values and operations.",
+  packages: "Package examples.",
   power: "Compose larger programs.",
   magic: "Extend the language.",
   programs: "Complete programs.",
@@ -17,6 +16,7 @@ const descriptions = {
   essentials: "Start with dynamic values and native types, then explore sharing, quoted data, classes, protocols, patterns, lifetime, and compile-time code.",
   language: "Start with Var and progress through collections, functions, types, operators, patterns, macros, and cooperating threads.",
   love: "Values, text, and collections. Read down the page or choose an example from the index.",
+  packages: "Use C libraries from x2c.",
   power: "Types, protocols, control flow, and concurrency, working together.",
   magic: "Operators, macros, and compile-time code that shape the language.",
   programs: "Longer examples bring the pieces together.",
@@ -52,7 +52,7 @@ const notes = await Promise.all(entries.map(async entry => {
   <header id={entry.id.replaceAll("/", "-")}>{entry.slide?.frontmatter.title && <p class="about-eyebrow">{entry.label}</p>}<h2>{entry.slide?.frontmatter.title ?? entry.label}</h2></header>
   <div class="reading-example-prose" data-about-body set:html={notes[i]} />
   <div class="reading-source-bar"><span>{entry.path}</span><a href={`#${entry.id.replaceAll("/", "-")}`} aria-label={`Link to ${entry.label}`}>link</a></div>
-  <div class="reading-source"><Code code={entry.source} lang={{...grammar, name:"x2c"}} theme={x2cDarkTheme} /></div>
+  <GeneratedSource path={entry.path} source={entry.source} />
   {entry.nativeReason ? <>
     <p class="reading-run">{entry.nativeReason}</p>
     <section class="reading-output reading-output-expected" aria-label="Program results">

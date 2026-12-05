@@ -1,0 +1,64 @@
+---
+import { codeToHtml } from "shiki";
+import { readFileSync } from "node:fs";
+import { basename, join } from "node:path";
+import grammar from "../../../etc/vsc-extension/syntaxes/x2c.tmLanguage.json";
+import { x2cDarkTheme } from "../../shiki-x2c-theme.mjs";
+
+interface Props { path: string; source: string }
+const { path, source } = Astro.props;
+const name = basename(path, ".x");
+const stem = join(import.meta.env.X2C_REPOSITORY_ROOT, "builds/site/translated",
+  path.slice(0, -2), name);
+const views = [
+  { extension: "x", label: "x2c", code: source },
+  { extension: "c", label: "Generated C", code: readFileSync(stem + ".c", "utf8") },
+  { extension: "h", label: "Generated H", code: readFileSync(stem + ".h", "utf8") },
+];
+const highlighted = await Promise.all(views.map(view => codeToHtml(view.code, {
+  lang: view.extension === "x" ? { ...grammar, name: "x2c" } : "c",
+  theme: x2cDarkTheme,
+})));
+---
+<div class="source-preview" data-source-preview={path}>
+  <fieldset aria-label={`Source view for ${path}`}>
+    {views.map(view => <label>
+      <input type="radio" name={path} value={view.extension} checked={view.extension === "x"} />
+      <span>{view.label}</span>
+    </label>)}
+    <label class="compare"><input type="checkbox" value="compare" /><span>Side by side</span></label>
+  </fieldset>
+  <div class="panes">
+    {views.map((view, index) => <figure class={`reading-source pane-${view.extension}`}>
+      <figcaption>{name}.{view.extension} &middot; {view.code.replace(/\n$/, "").split("\n").length} lines</figcaption>
+      <Fragment set:html={highlighted[index]} />
+    </figure>)}
+  </div>
+</div>
+<style>
+  fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0 0 8px; border: 0; }
+  label { position: relative; cursor: pointer; font: 12px/1.5 "JetBrains Mono", monospace; }
+  label span { display: block; padding: 5px 9px; }
+  input { position: absolute; opacity: 0; }
+  input:checked + span { background: var(--code); color: var(--paper); }
+  input:focus-visible + span { outline: 2px solid var(--red-text); outline-offset: 1px; }
+  .compare { display: none; margin-left: auto; }
+  figure { display: none; min-width: 0; margin: 0; }
+  .pane-c :global(pre), .pane-h :global(pre) { max-height: 70vh; overflow: auto; }
+  figcaption { padding: 7px 14px; color: var(--paper); font: 12px/1.5 "JetBrains Mono", monospace; }
+  .source-preview:has([value=x]:checked) .pane-x,
+  .source-preview:has([value=c]:checked) .pane-c,
+  .source-preview:has([value=h]:checked) .pane-h { display: block; }
+  @media (min-width: 900px) {
+    .source-preview { --sidebar-offset: 0px; }
+    :global(html.sidebar-visible) .source-preview { --sidebar-offset: var(--reading-sidebar-offset); }
+    .source-preview:has(.compare input:checked) {
+      width: calc(50% + min(50vw, 720px) - var(--sidebar-offset) / 2 - var(--reading-gutter));
+    }
+    .compare { display: inline-block; }
+    .source-preview:has(.compare input:checked) .pane-x :global(pre) { max-height: 70vh; overflow: auto; }
+    .source-preview:has(.compare input:checked) .panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+    .source-preview:has(.compare input:checked) .pane-x,
+    .source-preview:has(.compare input:checked):has([value=x]:checked) .pane-c { display: block; }
+  }
+</style>
