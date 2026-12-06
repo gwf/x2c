@@ -240,6 +240,32 @@ static List _target_inputs(Project p, ProjectTarget target, Symbol kind) {
   return sources.append(archives.list_free());
 }
 
+/** Returns the relocatable import record beside a package archive. */
+Path Path.package_import_file(Path package) =>
+  package.join(%"builds/$(package.basename()).packages");
+
+/** Resolves the imported libraries of each package under this request's
+    search roots and returns their directories in static link order. */
+List CliRequest.link_packages(CliRequest request, List packages) {
+  if (!packages) return NULL;
+  List roots = request.package_roots();
+  SourceView sources = request.sources;
+  return ProjectBuild.link_order(packages, %!(Path package) => {
+    Path record = package.package_import_file();
+    Array providers = [];
+    if (record.is_file())
+      foreach (String name in record.read_text().split_lines()) {
+        if (!name) continue;
+        String root = NULL;
+        if (!name.is_identifier() ||
+            !sources.package_entry(roots, name, root))
+          $fail.build_package_missing(name, record);
+        providers.push(root);
+      }
+    return providers.list_free();
+  });
+}
+
 /** Orders imported packages or target libraries before their providers.
     Reverse postorder preserves the declared order of independent siblings.
 */
@@ -253,9 +279,12 @@ List ProjectBuild.link_order(List roots, Func providers) {
 static void _order_libraries(
   List names, Func providers, Map seen, List &order) {
   foreach (String name in names.reverse()) {
+    if (seen[name] == 1)
+      Diagnostics.driver_error(%"library dependency cycle reaches '$name'");
     if (name in seen) continue;
     seen[name] = 1;
     _order_libraries(providers.apply_value(name), providers, seen, order);
+    seen[name] = 2;
     order = cons(name, order);
   }
 }

@@ -86,11 +86,13 @@ directory for you.
 The automatic `<home>/packages` search locates imports; source compilation
 uses explicit package directories.
 
-`make build` translates every `src/*.x` in package mode and produces:
+`make build` translates the `.x` and `.xp` units in `src/` in package mode.
+For `greet`, the outputs are:
 
 ```text
 builds/greet.h           the generated public header
 builds/libgreet.a        the archive a consumer links
+builds/greet.packages    names of imported packages, when present
 builds/greet.native.rsp  PACKAGE_LINK, one argument per line, empty when
                          none
 builds/greet.module      the compile-time part, only for a package that
@@ -629,6 +631,13 @@ SQLite's, and x2cui's, from a checkout.
 Pure and mixed C/x2c packages with no external native inputs need no dependency
 manifest; their bundle carries an empty native response file. Distribute any
 other x2c package imports alongside them under the registered package root.
+
+When a package's compiled units import another package, the archive build
+records its name in `builds/<name>.packages`. The file contains one name per
+line, in sorted order, and can be absent or empty for a package with no imports.
+A consumer links each imported archive before its providers, including imports
+used only by a private implementation unit. Declaring a package in
+`[dependencies]` installs and pins it. Only an import adds its archive to the link.
 
 Libcurl bundles include its pinned OpenSSL static inputs in link order. Host
 libcurl uses the host's system certificate bundle.

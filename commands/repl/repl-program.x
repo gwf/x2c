@@ -5,6 +5,7 @@
 #pragma once
 #include "system-macros.x"
 #include "repl-types.x"
+#include "meta-project.x"
 #include "collect/collect.x"
 #include "generate/generate.x"
 #include "emit/emit.x"
@@ -423,8 +424,11 @@ static void _program_macro(
    program. */
 static void _program_packages(ProgramBuild &b, ParsedUnit &unit) {
   ReplProgram program = b.program;
-  foreach (Var (name, raw), unit.compiler.package_roots) {
-    String root = unit.context.export(raw), response = %"$root/builds/$name.native.rsp";
+  Array roots = [];
+  foreach (Var (_, root), unit.compiler.package_roots) roots.push(root);
+  foreach (Path raw in b.frontend.request.link_packages(roots.list_free())) {
+    Path root = unit.context.export(raw);
+    String name = root.basename(), response = %"$root/builds/$name.native.rsp";
     if (root in b.packages) continue;
     b.packages[root] = 1;
     foreach (String directory, $(%"$root/builds", %"$root/src"))
@@ -660,6 +664,8 @@ static CliRequest _program_request(ProgramBuild &b, String &failure) {
   if (!command.manifest && !command.target && !command.profile) return command;
   struct CliRequest planning = *command;
   planning.inputs = NULL;
+  planning.kind = <module>;
+  planning.kind_explicit = 1;
   if (!planning.sources) planning.sources = SourceView.new();
   ProjectBuild plan = ProjectBuild.plan(&planning);
   Map products = {};
@@ -959,6 +965,8 @@ ReplProgram repl_program_build_selected(
     program.ld_args = request.ld_args;
     derived = request.inputs;
   }
+  List units = roots.append(derived).filter(%!(String path) => Path.is_x2c_source(path));
+  if (units) frontend.prepare_meta(units);
   _program_native_dependencies(program, request);
   if (requested)
     roots = _program_select_roots(frontend, roots, requested, failure);

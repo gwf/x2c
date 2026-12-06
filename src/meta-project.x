@@ -50,6 +50,7 @@ static typedef struct Helper {
    `packages` the root of each package imported. */
 static typedef struct Scan {
   CliRequest request, Compiler c, Array units, Map seen, packages;
+  List includes;
 } Scan;
 
 /** Builds the helper that runs the project `meta` functions `inputs`
@@ -178,6 +179,7 @@ static MetaHelper _use(Helper &h, List manifest) {
    Its path is canonical, as collection spells it. */
 static void _scan(Helper &h, List inputs) {
   Map owned = {};
+  h.frontend.package_includes = NULL;
   Compiler c = Compiler.new();
   c.sources = h.frontend.request.sources;
   c.include_dirs = h.frontend.include_dirs;
@@ -187,6 +189,12 @@ static void _scan(Helper &h, List inputs) {
       .request = h.frontend.request, .c = c, .units = [], .seen = {},
       .packages = h.packages};
     int meta = _file(s, path);
+    if (s.includes) {
+      if (!h.frontend.package_includes) h.frontend.package_includes = {};
+      h.frontend.package_includes[path] = s.includes;
+      foreach (String unit in s.units)
+        h.frontend.package_includes[unit] = s.includes;
+    }
     if (!meta) continue;
     if (meta & 1) _own(h, path, owned);
     foreach (String unit in s.units) _own(h, unit, owned);
@@ -244,8 +252,22 @@ static int _package(Scan &s, Tokenizer tokens) {
   String entry = name ? s.request.sources.package_entry(
     s.request.package_roots(), name, root) : NULL;
   if (!entry) return 0;
-  s.packages[root] = 1;
-  int meta = _file(s, entry);
+  if (!(root in s.packages)) {
+    String response = %"$root/builds/$name.native.rsp";
+    CliRequest native = Path.is_file(response) ?
+      CliRequest.package_options(response, root) : NULL;
+    s.packages[root] = (void *) native;
+  }
+  CliRequest native = s.packages[root].pointer();
+  if (native)
+    foreach (String dir in native.include_dirs)
+      if (!(dir in s.c.include_dirs) && !(dir in s.includes))
+        s.includes = s.includes.append($(dir));
+  int meta;
+  with (s.request.include_dirs = s.request.include_dirs.append(
+          native ? native.include_dirs : NULL)) {
+    meta = _file(s, entry);
+  }
   s.units.push(Path.resolved_absolute(entry));
   return !!meta;
 }
@@ -323,7 +345,7 @@ static int _compiler_owns(String path) {
 static List _group_flags(CliRequest request, Map packages) {
   List includes = request.include_dirs.map(%!(dir) => $("-I", dir)).flatten();
   List flags = %(@includes @(_host_args(request.cc_args)));
-  foreach ((String root, int _) in packages)
+  foreach ((String root, Var _) in packages)
     flags = $(@flags, "-iquote", %"$root/builds", "-iquote", %"$root/src");
   String archive = Compiler.extension_archive();
   if (archive)
@@ -334,11 +356,11 @@ static List _group_flags(CliRequest request, Map packages) {
 /* A provider compiled into the helper has the package's foreign native
    dependencies. Its own archive is not linked: the groups define its code. */
 static void _package_native(Helper &h) {
-  foreach ((String root, int _) in h.packages) {
+  foreach ((String root, Var options) in h.packages) {
+    CliRequest native = options.pointer();
+    if (!native) continue;
     String name = Path.basename(root);
     String response = %"$root/builds/$name.native.rsp";
-    if (!Path.is_file(response)) continue;
-    CliRequest native = CliRequest.package_options(response, root);
     h.flags = h.flags.append(_host_args(native.cc_args));
     h.toolchain.ld_args = h.toolchain.ld_args.append(native.ld_args);
     h.deps[response] = 1;
@@ -440,7 +462,7 @@ static List _host_args(List cc_args) {
 static Array _modules(CliRequest request, Map packages) {
   Array modules = request.native_modules.map(
     %!(String path) => Path.absolute(path));
-  foreach ((String root, int _) in packages) {
+  foreach ((String root, Var _) in packages) {
     String name = Path.basename(root);
     String module = %"$root/builds/$name.module";
     if (!Compiler.links_extension(name) && Path.is_file(module) &&
@@ -495,7 +517,7 @@ static void _clear(String base) {
 static void _parse(Helper &h, String path, int index) {
   Frontend f = h.frontend;
   with (f.request.package_dirs = f.request.package_dirs) {
-    foreach ((String root, int _) in h.packages)
+    foreach ((String root, Var _) in h.packages)
       f.request.package_dirs = f.request.package_dirs.append(
         $(Path.dirname(root)));
     _parse_source(h, f, path, index);

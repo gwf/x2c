@@ -29,6 +29,9 @@ typedef struct ProjectBuild {
 
 #include "buffer.x"
 
+macro Stmt $fail.build_package_missing(Expr $name, Expr $path) =>
+  Diagnostics.driver_error(%"package '$($name)' is not built: $($path)");
+
 // the manifest model
 
 /* A target or profile exists from its first mention. `declared` records

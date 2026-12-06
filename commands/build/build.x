@@ -59,9 +59,6 @@ static macro Stmt $fail.build_archive_nested(Expr $input) =>
 static macro Stmt $fail.build_runtime_missing(Expr $runtime) =>
   Diagnostics.driver_error(%"matching x2c runtime is unavailable: $($runtime)");
 
-static macro Stmt $fail.build_package_missing(Expr $name, Expr $path) =>
-  Diagnostics.driver_error(%"package '$($name)' is not built: $($path)");
-
 static macro Stmt $progress.build_database_written(Expr $path) =>
   report_line(<muted>, %"  Compilation database $($path)");
 
@@ -451,21 +448,6 @@ static int _package_built_here(Build b, List roots, String package) {
   return 0;
 }
 
-/* Depfiles sort paths alphabetically. The linker needs a package before
-   any imported library that supplies its unresolved symbols. */
-static List _package_order(Array packages) {
-  if (packages.len() < 2) return packages.list();
-  Map roots = {};
-  foreach (Path path in packages) roots[path.basename()] = path;
-  return ProjectBuild.link_order(packages.list(), %!(Path path) => {
-    List pins = ProjectBuild.package_pins(path);
-    Array imported = [];
-    for (List rest = pins; rest; rest = rest.cdr().cdr())
-      if (rest.car() in roots) imported.push(roots[rest.car()]);
-    return imported.list_free();
-  });
-}
-
 /* A package's generated headers and native compile options reach every
    consumer, and a program also links its archive and link inputs. */
 static void _link_package(Build b, String package) {
@@ -581,10 +563,37 @@ static void _write_entry(Path entry, List units, String exports) {
     fails the build and preserves intermediates.
 */
 int Build.finish(Build b) {
-  foreach (String package in _package_order(b.packages)) _link_package(b, package);
+  List packages = b.request.link_packages(b.packages);
+  foreach (String package in packages) _link_package(b, package);
   _place_unit_headers(b);
   if (_compile_sources(b)) return 1;
   if (b.request.compile_only) return 0;
+  int status = _finish_product(b);
+  if (!status && !b.request.dry_run && b.request.kind == <static-lib>)
+    _record_imports(b);
+  if (b.request.kind != <static-lib>) b.packages = packages;
+  return status;
+}
+
+/* The standard package archive publishes the imports of its compiled units.
+   A current archive also repairs an absent or stale import record. */
+static void _record_imports(Build b) {
+  Path output = Path.absolute(b.output);
+  Path root = Compiler.package_directory(b.request.package_dirs, output);
+  if (!root || output != %"$root/builds/lib$(root.basename()).a") return;
+  Array names = [];
+  foreach (Path package in b.packages) {
+    String name = package.basename();
+    if (!(name in names)) names.push(name);
+  }
+  Path record = root.package_import_file();
+  String text = names.len() ? %"$("\n".join(names.sort()))\n" : NULL;
+  if (!record.is_file() && !text) return;
+  if (!record.is_file() || record.read_text() != text)
+    Path.publish_files($(record, text));
+}
+
+static int _finish_product(Build b) {
   if (b.request.command == <run> && !b.output) b.output = %"$(b.work_dir)/run";
   List inputs = _final_inputs(b);
   ToolAction action = _final_action(b, b.output, inputs);
@@ -641,10 +650,12 @@ static String _unit_include(String line) {
    search, to `target` under `directory`. */
 static void _place_header(
   Map headers, List searched, String directory, String target) {
-  String source = %"$(target[:target.len() - 2]).x";
+  String stem = target[:target.len() - 2];
   foreach (String dir, searched) {
     Var header;
-    if (!headers.try_get(Path.join(dir, source).absolute(), header)) continue;
+    Path base = Path.join(dir, stem);
+    if (!headers.try_get(Path.absolute(%"$base.x"), header) &&
+        !headers.try_get(Path.absolute(%"$base.xp"), header)) continue;
     Path placed = Path.join(directory, target);
     placed.dirname().make_dirs();
     Path.copy_file(header, placed);
@@ -1199,8 +1210,9 @@ static List _script_files(Build b) {
       files.push(path);
   foreach (Var path, b.native_inputs) files.push(path);
   foreach (Path package in b.packages) {
-    Path manifest = package.join("x2c.toml");
-    if (manifest.is_file()) files.push(manifest);
+    Path imports = package.package_import_file();
+    if (imports.is_file()) files.push(imports);
+    files.push(%"$package/builds/$(package.basename()).native.rsp");
   }
   foreach (String arg, b.toolchain.ld_args)
     if (Path.is_file(arg)) files.push(Path.absolute(arg));

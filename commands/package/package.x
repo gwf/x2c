@@ -329,14 +329,11 @@ static void _build_source(String package, String name, String spec) {
   List paths =
     $("--x-include-dir", src, "--package-dir", Path.dirname(package));
   _run(%($x2c "translate" "--out-dir" $builds @paths @units), "translate");
-  // Building the x2c units lets the driver collect native options for imports.
-  List inputs = Path.is_file(%"$package/x2c.toml") ?
-    paths.append(units) : _files_with(builds, ".c");
   _run(
     $(
       x2c, "build", "--kind", TargetKind.of(<static-lib>).spelling, "--output",
       %"$builds/lib$name.a", "--build-dir", %"$builds/cc",
-      @inputs, @(_files_with(src, ".c"))),
+      @paths, @units, @(_files_with(src, ".c"))),
     "build");
   if (_native_meta(builds, name))
     _run(
@@ -368,11 +365,18 @@ static void _build_native(Path package, String x2c) {
   Path support = Path.join(Compiler.home_dir(), "etc");
   if (!support.join("package.mk").is_file()) support = Compiler.home_packages();
   Path recipe = package.dirname().join("package.mk");
-  try recipe.symlink_to(support.join("package.mk"));
+  try {
+    recipe.remove_file();
+    recipe.symlink_to(support.join("package.mk"));
+  }
   catch %(io-fail *detail): _host_error(detail);
   _run(
     $("make", "-s", "-C", package, %"X2C=$x2c", %"PACKAGE_SUPPORT=$support/",
       "build"), "native package build");
+  String name = package.basename();
+  foreach (String product in $(%"lib$name.a", %"$name.native.rsp"))
+    if (!Path.is_file(%"$package/builds/$product"))
+      _error(%"native package build did not produce builds/$product");
 }
 
 /* Only what this compiler builds belongs in the installed package, so a
@@ -585,23 +589,33 @@ int PackageOptions.ensure(PackageOptions request) {
     catch %(io-fail *detail): Diagnostics.host_error(detail);
     return 0;
   }
-  List locked = _read_lock(request.lock);
   Install i = {.request = request, .packages = _home_packages("install")};
   defer _release_packages();
-  Resolution pins = {.locked = locked, .selected = {}, .rows = []};
-  _require_pins(i, pins, request.inputs, NULL);
-  List rows = pins.rows.list_free();
-  if (!List.equal(rows, locked)) _write_lock(request.lock, rows);
-  return 0;
+  for (;;) {
+    Resolution pins = {
+      .locked = _read_lock(request.lock), .selected = {}, .rows = []};
+    if (_require_pins(i, pins, request.inputs, NULL)) {
+      List rows = pins.rows.list_free();
+      if (List.equal(rows, pins.locked)) return 0;
+      if (_packages_lock >= 0) {
+        _write_lock(request.lock, rows);
+        return 0;
+      }
+    }
+    // A satisfied read-only home needs no lock. Reread under the home lock
+    // before changing an installation or publishing different lock rows.
+    _locked_packages("install", request.quiet);
+  }
 }
 
-static void _require_pins(
+static int _require_pins(
   Install &i, Resolution &pins, List inputs, List parents) {
   for (List rest = inputs; rest; rest = rest.cdr().cdr())
-    _require_pin(i, pins, rest.car(), rest.cadr(), parents);
+    if (!_require_pin(i, pins, rest.car(), rest.cadr(), parents)) return 0;
+  return 1;
 }
 
-static void _require_pin(
+static int _require_pin(
   Install &parent, Resolution &pins, String name, String version,
   List parents) {
   if (name in parents) _error(%"package dependency cycle reaches '$name'");
@@ -609,7 +623,7 @@ static void _require_pin(
     String selected = pins.selected[name];
     if (selected != version)
       _error(%"conflicting versions for $name: $selected and $version");
-    return;
+    return 1;
   }
   pins.selected[name] = version;
   Install i = {.request = parent.request, .spec = name,
@@ -618,10 +632,10 @@ static void _require_pin(
   List row = _locked_row(pins.locked, name, version);
   int present = _installed_version(installed) == version;
   if (!row || !present) {
-    if (!_staging) _work_directory(_locked_packages("install", i.request.quiet));
+    if (_packages_lock < 0) return 0;
+    if (!_staging) _work_directory(i.packages);
     i.work = %"$(_staging)/.pins/$(pins.selected.len())";
     Path.make_dirs(i.work);
-    present = _installed_version(installed) == version;
   }
   if (!row) row = _index_row(i.request, name, i.work);
   String resolved = row[1];
@@ -629,12 +643,11 @@ static void _require_pin(
     $report.install.version_pinned(name, resolved, version);
   pins.rows.push(row);
   if (present)
-    _require_pins(
+    return _require_pins(
       i, pins, ProjectBuild.package_pins(installed), cons(name, parents));
-  else {
-    _resolve(i, row);
-    _install_package(i, pins, parents);
-  }
+  _resolve(i, row);
+  _install_package(i, pins, parents);
+  return 1;
 }
 
 /* The lockfile's rows, or NULL when it is absent. */
