@@ -1198,8 +1198,13 @@ static void channel_select_fairness_timeout_and_close(void) {
                              Channel.send_owned_case(b, payload)};
   int rejected = 0;
   try Channel.select(duplicate, 2, 0);
-  catch %(bad-arg *): rejected++;
+  catch %(bad-arg (operation "Channel.select")
+                  (reason "duplicate owned payload")): rejected++;
   EXPECT_INT_EQ(rejected, 1);
+  Var output = void;
+  EXPECT_TRUE(a.try_receive(output) == <empty>);
+  EXPECT_TRUE(b.try_receive(output) == <empty>);
+  EXPECT_INT_EQ(payload[<a>].int(), 1);
   b.close();
   EXPECT_INT_EQ(Channel.select(recv, 2, -1), 1);
   EXPECT_TRUE(recv[1].closed);
@@ -1291,28 +1296,40 @@ static void channel_owned_select_waits_for_receiver(void) {
   EXPECT_INT_EQ(observed, 73);
 }
 
-static void channel_reserved_export_failure_releases_receiver(void) {
-  $test.scoped();
+static void _retry_reserved_receiver(int selecting) {
   Channel ch = auto Channel.new();
-  int caught = 0, received = 0;
+  int caught = 0, accepted = 0, received = 0;
   Task.run([
     %!(void) using &received => {
-      ChannelCase arm = Channel.recv_case(ch);
-      if (Channel.select(&arm, 1, 1000) == 0) received = arm.value.int();
+      Var message = void;
+      if (selecting) {
+        ChannelCase arm = Channel.recv_case(ch);
+        if (Channel.select(&arm, 1, 1000) == 0) message = arm.value;
+      }
+      else message = ch.receive();
+      received = message is void ? 0 : message.int();
       return void;
     },
-    %!(void) using &caught => {
+    %!(void) using &caught, &accepted => {
       ContextProbe probe = Scope.malloc(sizeof(struct ContextProbe));
       *probe = (struct ContextProbe) { .value = 1, .exports = 1, .fail_at = 1 };
       Scope previous = Scope.owner(probe);
       try ch.try_send_owned(Var.new(<ctxprobe>, probe));
       catch %(thread-exp *): caught = Scope.owner(probe) == previous;
-      ch.send(83);
+      accepted = ch.try_send(83);
+      ch.close();
       return void;
     }
   ]);
   EXPECT_TRUE(caught);
+  EXPECT_TRUE(accepted);
   EXPECT_INT_EQ(received, 83);
+}
+
+static void channel_reserved_export_failure_releases_receiver(void) {
+  $test.scoped();
+  _retry_reserved_receiver(0);
+  _retry_reserved_receiver(1);
 }
 
 void channel_suite(void) {

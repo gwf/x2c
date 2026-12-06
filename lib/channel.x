@@ -397,6 +397,7 @@ static void _publish_reserved(
     else {
       ChannelWait peer = storage.peer;
       peer.reserved = 0;
+      _append_wait(c.receivers, peer);
       if (peer.select)
         __atomic_store_n(&peer.select.winner, -1, __ATOMIC_RELEASE);
     }
