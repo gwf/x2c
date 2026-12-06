@@ -771,7 +771,9 @@ x2c project manifests.
 Public functions:
 
 `ProjectBuild.valid_name`, `ProjectBuild.owning_target`, `ProjectBuild.plan`,
-`CliRequest.project_manifest`
+`ProjectBuild.package_pins`, `CliRequest.project_manifest`,
+`Path.package_import_file`, `CliRequest.link_packages`,
+`ProjectBuild.link_order`
 
 ### [src/protocol/protocol.x](../src/protocol/protocol.x)
 
