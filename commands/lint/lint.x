@@ -34,8 +34,8 @@ Rule
     non-space token, or -1. `layout` is set for a unit in the indentation
     syntax, where rules about braces, semicolons, and wrapped statements do
     not apply. `edits` holds the replacements that fixable findings
-    propose, as `(START END TEXT)` byte ranges of `text`, and `functions`
-    the authored functions the compiler parsed, as `(NAME START BODY END)`
+    propose, as `(START END TEXT CODE LINE MESSAGE)` with byte offsets into
+    `text`. `functions` holds the authored functions the compiler parsed, as `(NAME START BODY END)`
     raw token indexes mapped from the compiler's physical source spans
     for a unit in brace syntax. `allowances` maps a source line to its
     `(CODE MATCHED)` Array, updated when that finding is suppressed.
@@ -384,7 +384,7 @@ void Lint.fix(Lint l, String code, int line, String message, int from,
   if !l.add(code, line, message): return
   int start = l.tokens[from].pos
   int end = to < from ? start : l.tokens[to].pos + l.tokens[to].len
-  l.edits.push($(start, end, replacement))
+  l.edits.push($(start, end, replacement, code, line, message))
 
 /** Returns the text from the start of the token at `from` to the end of
     the token at `to`. */

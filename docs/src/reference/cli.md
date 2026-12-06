@@ -952,8 +952,8 @@ direct `translate` command with the needed include and package options.
 
 An editor that sends unsaved buffers gets diagnostics and locations from
 that text. Changes invalidate analyses of units that read the changed file.
-The compiler reparses whole units; the server does not incrementally parse
-or index the workspace in the background. Native CPP symbol modes cannot
+The compiler reparses whole units. Between messages the server indexes one
+pending target input at a time. Native CPP symbol modes cannot
 consume unsaved source text and report that limitation. Macro-generated
 syntax can lack a physical definition or identifier location.
 
@@ -975,8 +975,11 @@ vim.api.nvim_create_autocmd("FileType", { pattern = "x2c",
 
 Completion uses the compiler's grammar role and visible symbols. Document
 symbols list authored function and type definitions in the current file.
-Workspace symbols search only documents already analyzed; they do not start
-workspace indexing. References and rename analyze the selected target's
+Workspace symbols search the definitions indexed so far. The server publishes
+Hints for the language lint rules and the `member-arrow`, `contains-in`,
+`expression-body`, and `plain-string` idioms. A Quick Fix edits the current
+buffer when the original and proposed text produce byte-identical C and
+headers. Native CPP modes require disk sources and omit overlay fixes. References and rename analyze the selected target's
 inputs and build dependencies sequentially, using unsaved buffers. Without a
 manifest, they search
 only the current document. Rename requires a physical definition inside the

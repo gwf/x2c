@@ -31,6 +31,48 @@ Var lisp_cdr(Var value) {
   return value.cdr();
 }
 
+/** Returns the number of elements or string bytes in a Lisp collection. */
+Var lisp_len(Var value) {
+  switch (value.tag()) {
+    case <list>: return value.list().len();
+    case <array>: return value.array().len();
+    case <map>: return value.map().len();
+    case <string>: return value.string().len();
+  }
+  raise %(bad-types (operation "length") (actual $(value.tag())));
+}
+
+/** Tests membership with the collection's own key or element comparison. */
+Var lisp_contains(Var value, Var key) => _bool(value.contains(key));
+
+/** Tests whether a Lisp value is a native Array. */
+Var lisp_array(Var value) => _bool(value is <array>);
+
+/** Tests whether a Lisp value is a native Map. */
+Var lisp_map_p(Var value) => _bool(value is <map>);
+
+/** Returns the keys in the Map's traversal order. */
+List lisp_keys(Map values) {
+  struct Iter storage;
+  return values.keys(&storage);
+}
+
+/** Returns the values in the Map's traversal order. */
+List lisp_values(Map values) {
+  struct Iter storage;
+  return values.iter(&storage);
+}
+
+/** Reverses a List, a copy of an Array, or the bytes of a String. */
+Var lisp_reverse(Var value) {
+  switch (value.tag()) {
+    case <list>: return value.list().reverse();
+    case <array>: return value.array().copy().reverse();
+    case <string>: return value.string()[::-1];
+  }
+  raise %(bad-types (operation "reverse") (actual $(value.tag())));
+}
+
 /** Returns Lisp true when `a` and `b` are equal by `Var.equal`. */
 Var lisp_eq(Var a, Var b) => _bool(a.equal(b));
 

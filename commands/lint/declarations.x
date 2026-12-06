@@ -431,3 +431,10 @@ void Lint.declaration_rules(Lint l, Compiler c, List ast, List rows):
         l.functions.push($(name, start, body, end))
         if "subject-parameter-name" in l.selected:
           _subject(l, start, body, end)
+
+#include "idioms.x"
+
+/** Checks declaration and member idioms against the existing parse. */
+void Lint.check_parsed(Lint l, Compiler c, List ast, List rows):
+  l.declaration_rules(c, ast, rows)
+  l.member_arrows(c, ast)

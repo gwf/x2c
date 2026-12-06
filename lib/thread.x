@@ -55,11 +55,14 @@ typedef struct Thread *Thread;
 #include "string/string.x"
 
 #include <errno.h>
+#include <limits.h>
+#include <time.h>
 #include <stddef.h>
 #include <pthread.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 /** Links one borrowed parked task under its Channel monitor mutex.
     The task and record remain live until removal.
@@ -76,11 +79,14 @@ typedef struct X2CChannelMonitor {
   pthread_mutex_t mutex;
   pthread_cond_t condition;
   X2CTaskWait *tasks;
+  int wake_fd_plus_one;
 } X2CChannelMonitor;
 
 void *x2c_task_current(void);
 int x2c_task_stopping(void *task);
 void x2c_task_channel_sleep(X2CChannelMonitor *monitor, Thread *owner);
+void x2c_task_channel_sleep_until(
+  X2CChannelMonitor *monitor, Thread *owner, long long deadline);
 void x2c_task_channel_notify(X2CChannelMonitor *monitor);
 
 static typedef struct ParallelRun { Array ready; int stopping; } *ParallelRun;
@@ -404,6 +410,54 @@ Thread x2c_thread_wait_owner(void) => stop_mask ? NULL : running_thread;
 int x2c_thread_wait_stopped(Thread owner) =>
   owner && __atomic_load_n(&owner.stop_requested, __ATOMIC_ACQUIRE);
 
+/** Returns the monotonic nanosecond clock used by Task and Channel waits. */
+long long x2c_wait_now(void) {
+  struct timespec now;
+  clock_gettime(CLOCK_MONOTONIC, &now);
+  return now.tv_sec * 1000000000LL + now.tv_nsec;
+}
+
+/** Converts a relative millisecond timeout to a monotonic deadline. */
+long long x2c_wait_deadline(long long ms) {
+  if (ms < 0) return -1;
+  long long now = x2c_wait_now();
+  return ms > (LLONG_MAX - now) / 1000000 ? LLONG_MAX : now + ms * 1000000;
+}
+
+/** Initializes a condition for monotonic timed waits. */
+int x2c_wait_cond_init(pthread_cond_t *condition) {
+#ifdef __APPLE__
+  return pthread_cond_init(condition, NULL);
+#else
+  pthread_condattr_t attr;
+  int error = pthread_condattr_init(&attr);
+  if (error) return error;
+  error = pthread_condattr_setclock(&attr, CLOCK_MONOTONIC);
+  if (!error) error = pthread_cond_init(condition, &attr);
+  pthread_condattr_destroy(&attr);
+  return error;
+#endif
+}
+
+/** Waits with the monitor locked until notification or its deadline. */
+int x2c_wait_until(X2CChannelMonitor *monitor, long long deadline) {
+  if (deadline < 0)
+    return pthread_cond_wait(&monitor.condition, &monitor.mutex);
+#ifdef __APPLE__
+  deadline -= x2c_wait_now();
+  if (deadline <= 0) return 0;
+#endif
+  struct timespec until = {deadline / 1000000000LL, deadline % 1000000000LL};
+#ifdef __APPLE__
+  int result = pthread_cond_timedwait_relative_np(
+    &monitor.condition, &monitor.mutex, &until);
+#else
+  int result = pthread_cond_timedwait(
+    &monitor.condition, &monitor.mutex, &until);
+#endif
+  return result == ETIMEDOUT ? 0 : result;
+}
+
 /** Registers a Channel monitor for the current caller and returns its borrowed
     Thread token through owner. Returns false if stop already claimed it.
     The caller holds the monitor mutex. Its lifetime extends through successful
@@ -436,6 +490,14 @@ void x2c_thread_cancel(void) {
   raise %(bad-state (operation "Thread.stop") (cancelled 1));
 }
 
+/** Wakes a blocking descriptor poll while the scheduler monitor is locked. */
+void x2c_task_wake_poll(X2CChannelMonitor *monitor) {
+#ifndef __EMSCRIPTEN__
+  int fd = monitor.wake_fd_plus_one - 1;
+  while (write(fd, "w", 1) < 0 && errno == EINTR) {}
+#endif
+}
+
 /** Requests cooperative stopping without closing any Channel. The request
     persists and wakes a registered Channel or completion wait. Computation
     and arbitrary native I/O are not interrupted. Repeated requests are safe
@@ -452,6 +514,7 @@ void Thread.stop(Thread t) {
     __atomic_store_n(&t.stop_requested, 1, __ATOMIC_RELEASE);
     if (monitor) {
       _completion_check(pthread_cond_broadcast(&monitor.condition));
+      if (monitor.wake_fd_plus_one) x2c_task_wake_poll(monitor);
       _completion_check(pthread_mutex_unlock(&monitor.mutex));
     }
   }

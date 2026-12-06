@@ -86,6 +86,10 @@ class Client:
     def diagnostics(self):
         return self.wait("method", "textDocument/publishDiagnostics")["params"]["diagnostics"]
 
+    def compiler_diagnostics(self, *args):
+        return [row for row in self.diagnostics(*args)
+                if (row.get("source"), row.get("severity")) != ("x2c lint", 4)]
+
     def hover(self, source, line, character):
         return self.request("textDocument/hover", {
             "textDocument": {"uri": source.as_uri()},

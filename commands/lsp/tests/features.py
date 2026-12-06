@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 import tempfile
+import time
 
 from client import Client, position
 
@@ -40,9 +41,50 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-features-") as temporary:
     try:
         # Leave coloring to the editor's richer syntax grammar.
         assert "semanticTokensProvider" not in client.capabilities, client.capabilities
+        # Unopened target members become visible between protocol requests.
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            rows = client.request("workspace/symbol", {"query": "other"})["result"]
+            if any(row["location"]["uri"] == other.as_uri() for row in rows):
+                break
+            time.sleep(0.02)
+        else:
+            raise AssertionError("idle index omitted the unopened target member")
+
+        assert "quickfix" in client.capabilities["codeActionProvider"]["codeActionKinds"]
+        overlay = "int answer(void) { return 42; }\n"
+        client.opened(main, overlay)
+        hints = client.diagnostics()
+        assert [(d["code"], d["severity"]) for d in hints] == [("expression-body", 4)], hints
+        params = {"textDocument": {"uri": main.as_uri()},
+                  "context": {"diagnostics": hints}, "range": hints[0]["range"]}
+        fixes = client.request("textDocument/codeAction", params)["result"]
+        assert len(fixes) == 1 and fixes[0]["kind"] == "quickfix", fixes
+        edit, = fixes[0]["edit"]["changes"][main.as_uri()]
+        assert selected(overlay, edit["range"]) == " { return 42; }", edit
+        assert edit["newText"] == " => 42;" and main.read_text() == main_text
+        idioms = (root / "commands/lint/tests/src/idioms.x").read_text()
+        client.opened(main, idioms)
+        hints = client.diagnostics()
+        expected = {"member-arrow", "contains-in", "plain-string", "expression-body", "negated-is"}
+        assert {d["code"] for d in hints if d.get("source") == "x2c lint"} == expected, hints
+        params["range"] = {"start": {"line": 0, "character": 0},
+                           "end": {"line": len(idioms.splitlines()), "character": 0}}
+        params["context"] = {"diagnostics": hints}
+        fixes = client.request("textDocument/codeAction", params)["result"]
+        changes = [fix["edit"]["changes"][main.as_uri()][0] for fix in fixes]
+        # The build configuration emits #line directives. Collapsing the
+        # multiline function would change those bytes in the generated C.
+        assert sorted(edit["newText"] for edit in changes) == ['"hello"', '.', 's in m', 's in m'], changes
+        rejected = position(idioms, 'puts(%"unchanged:')["line"]
+        assert not any(edit["range"]["start"]["line"] == rejected for edit in changes), changes
+        assert main.read_text() == main_text
+        client.opened(main, "int broken(;")
+        assert any(d["code"] == "parse" for d in client.diagnostics())
+        assert client.request("textDocument/codeAction", params)["result"] == []
         for source, text in ((main, main_text), (other, other_text)):
             client.opened(source, text)
-            assert client.diagnostics() == []
+            assert client.compiler_diagnostics() == []
 
         items = query(client, "completion", main, main_text, "local_value; }", 3)["result"]
         item = next(item for item in items if item["label"] == "local_value")
@@ -82,7 +124,7 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-features-") as temporary:
 
         typed = "typedef int Count;\nCount size(void) { Count count = 1; return count; }\n"
         client.opened(main, typed)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         renamed = query(client, "rename", main, typed, "Count", 1,
             newName="Amount")["result"]["changes"]
         assert len(renamed[main.as_uri()]) == 3, renamed
@@ -93,7 +135,7 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-features-") as temporary:
                       "int repeated(void) { return 1; }\n"
                       "int use_repeated(void) { return repeated(); }\n")
         client.opened(main, prototypes)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         for include, count in ((False, 1), (True, 3)):
             references = query(client, "references", main, prototypes,
                                "repeated(); }", 1,
@@ -103,7 +145,7 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-features-") as temporary:
         named = ("class Pair struct { int field; };\n"
                  "int Pair.read(Pair value) { return 1; }\n")
         client.opened(main, named)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         symbols = client.request("textDocument/documentSymbol", {
             "textDocument": {"uri": main.as_uri()}})["result"]
         assert {row["name"] for row in symbols} == {"Pair", "Pair.read"}, symbols
@@ -114,7 +156,7 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-features-") as temporary:
                    "int read_members(CompletionProbe value,CompletionProbe *pointer) { "
                    "/*\U0001f642*/ return value.field_value + pointer->field_value; }\n")
         client.opened(main, members)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         for needle, inside in (("value.field_value", len("value.fi")),
                                ("pointer->field_value", len("pointer->fi"))):
             items = query(client, "completion", main, members, needle, inside)["result"]
@@ -129,7 +171,7 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-features-") as temporary:
                       "/*\U0001f642*/ int first(void) { int first = 1; return first; }\r\n"
                       "int second(void) { int first = 2; return first; }\r\n")
         client.opened(main, positioned)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         symbols = client.request("textDocument/documentSymbol", {
             "textDocument": {"uri": main.as_uri()}})["result"]
         assert [row["name"] for row in symbols] == ["Item", "first", "second"], symbols
@@ -142,7 +184,7 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-features-") as temporary:
         member.write_text("typedef int Member;\nint member_function(void) { return 1; }\n")
         module = 'typedef int Main;\nmodule { "member.x", }\n'
         client.opened(main, module)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         symbols = client.request("textDocument/documentSymbol", {
             "textDocument": {"uri": main.as_uri()}})["result"]
         assert [row["name"] for row in symbols] == ["Main"], symbols
@@ -166,7 +208,7 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-dependencies-") as temporary:
     client = Client(root, directory, [])
     try:
         client.opened(main, main_text)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         references = query(client, "references", main, main_text, "value()", 1,
                            context={"includeDeclaration": True})["result"]
         assert len(references) == 3, references
@@ -185,7 +227,7 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-type-scope-") as temporary:
     client = Client(root, directory, ["translate", str(main)])
     try:
         client.opened(main, main_text)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         response = query(client, "rename", main, main_text, "Counter", 1,
                          newName="Amount")
         assert response["error"]["code"] == -32803, response
@@ -209,14 +251,14 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-script-") as temporary:
     assert "int answer(void);" in hover["contents"]["value"], hover
     assert selected(script_text, hover["range"]) == "answer", hover
     client.opened(script, script_text)
-    assert client.diagnostics() == []
+    assert client.compiler_diagnostics() == []
     # A save without text keeps the script's own first line as the overlay;
     # compiler ranges still convert through the text the compiler read.
     hover = query(client, "hover", script, script_text, "answer")["result"]
     assert selected(script_text, hover["range"]) == "answer", hover
     client.send("textDocument/didSave",
                 {"textDocument": {"uri": script.as_uri()}})
-    assert client.diagnostics() == []
+    assert client.compiler_diagnostics() == []
     hover = query(client, "hover", script, script_text, "answer")["result"]
     assert selected(script_text, hover["range"]) == "answer", hover
     # One write queues the change before exit, so no idle point publishes it.

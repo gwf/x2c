@@ -10,6 +10,15 @@
 #include "feed-raw.h"
 #include "cleanup.x"
 
+// header constants
+const unsigned short FEED_CAST = ( ( unsigned short ) 3 );
+const unsigned long long FEED_DEFAULT = ( ( 1ULL << 37 ) | 3 );
+const unsigned long long FEED_MASK = ( 1ULL << 37 );
+const int FEED_OFFSET = ( 3 - - 4 );
+const double FEED_SCALE = ( - 1.25 );
+const char *const FEED_TITLE = "feed" " library";
+const int FEED_VERSION = 3;
+
 /** Names a native `feed_item` pointer as a method receiver.
     `auto` releases it with `free`.
 */
@@ -22,6 +31,11 @@ typedef feed_parser *FeedParser;
 
 $cleanup.by(FeedItem, free);
 $cleanup.by(FeedParser, close);
+
+#ifdef __GNUC__
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif
 
 // FeedItem: functions whose first argument is a `feed_item *`
 
@@ -56,6 +70,9 @@ inline int FeedParser.names(
 inline int FeedParser.next(FeedParser f, const char **title, size_t *len) =>
   feed_next(f, title, len);
 
+/** Calls `feed_old_count` on this handle. */
+inline int FeedParser.old_count(FeedParser f) => feed_old_count(f);
+
 /** Calls `feed_scan` on this handle. */
 inline int FeedParser.scan(FeedParser f, feed_visitor visit, void *user) =>
   feed_scan(f, visit, user);
@@ -63,6 +80,10 @@ inline int FeedParser.scan(FeedParser f, feed_visitor visit, void *user) =>
 /** Calls `feed_stats_read` on this handle. */
 inline int FeedParser.stats_read(FeedParser f, feed_stats *stats) =>
   feed_stats_read(f, stats);
+
+#ifdef __GNUC__
+#pragma GCC diagnostic pop
+#endif
 
 /* x2c bind: end generated raw tier */
 

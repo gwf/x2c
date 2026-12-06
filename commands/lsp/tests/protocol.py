@@ -19,13 +19,13 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-protocol-") as temporary:
             line = "int main(void) { /*\U0001f642*/ return value(); }"
             text = "int value(void);" + separator + line + separator
             client.opened(source, text)
-            assert client.diagnostics() == []
+            assert client.compiler_diagnostics() == []
             column = len(line[:line.index("value")].encode("utf-16-le")) // 2
             hover = client.hover(source, 1, column)
             assert "int value(void);" in hover["contents"]["value"], hover
             assert hover["range"]["start"] == {"line": 1, "character": column}, hover
         client.opened(source, "int broken(void) { return ; + }\n")
-        diagnostics = client.diagnostics()
+        diagnostics = client.compiler_diagnostics()
         assert any(row["code"] == "parse" for row in diagnostics), diagnostics
     finally:
         client.close()
@@ -33,14 +33,14 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-protocol-") as temporary:
     client = Client(root, directory, ["translate", "--live-symbols", str(source)])
     try:
         client.opened(source, disk)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         assert "int value(void);" in client.hover(source, 1, 25)["contents"]["value"]
         client.opened(source, disk + "/* unsaved */\n")
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         assert client.hover(source, 1, 25) is None
         client.send("textDocument/didSave", {
             "textDocument": {"uri": source.as_uri()}, "text": disk})
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         assert "int value(void);" in client.hover(source, 1, 25)["contents"]["value"]
     finally:
         client.close()
@@ -48,10 +48,10 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-protocol-") as temporary:
     client = Client(root, directory, ["translate", str(source)])
     try:
         client.opened(source, disk.replace("int value", "double value"))
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         assert "double value(void);" in client.hover(source, 1, 25)["contents"]["value"]
         client.send("textDocument/didClose", {"textDocument": {"uri": source.as_uri()}})
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         assert "int value(void);" in client.hover(source, 1, 25)["contents"]["value"]
     finally:
         client.close()
@@ -62,16 +62,16 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-protocol-") as temporary:
     client = Client(root, directory, ["translate", str(source)])
     try:
         client.opened(source, source.read_text())
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         header_text = "/*\U0001f642*/double value(void);\r\nint spare(void);\r\n"
         client.opened(header, header_text, "c")
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         assert "double value(void);" in client.hover(source, 1, 25)["contents"]["value"]
 
         def change_header(version, changes):
             client.send("textDocument/didChange", {"textDocument": {
                 "uri": header.as_uri(), "version": version}, "contentChanges": changes})
-            return client.diagnostics()
+            return client.compiler_diagnostics()
 
         def edit(start, end, text):
             return {"range": {"start": start, "end": end}, "text": text}
@@ -105,7 +105,7 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-protocol-") as temporary:
     try:
         client.opened(source, '#include "helper.x"\n'
             'int value(void) { return $twice(1); }\n')
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         assert "int value(void);" in client.hover(source, 1, 4)["contents"]["value"]
     finally:
         client.close()

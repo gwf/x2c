@@ -136,9 +136,8 @@ static int _parse(Lint *unit, int files, Frontend frontend, Map order_seen):
   for (int at = 0; at < files; at++):
     Lint l = unit[at]
     l.comment_rules(c, ast, rows)
-    l.declaration_rules(c, ast, rows)
+    l.check_parsed(c, ast, rows)
     l.lifetime_rules(c, ast)
-    l.member_arrows(c, ast)
     l.validation_rules(c, ast)
   lint_order_rules(unit, files, c, ast, rows, order_seen)
   for (int at = 0; at < files; at++):

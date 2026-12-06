@@ -125,19 +125,22 @@ rebuild-from-bootstrap:
 commands: build					## Build checkout external commands
 	@$(MAKE) --no-print-directory command-artifacts
 
+LSP_LINT_SOURCES := $(addprefix commands/lint/,lint.x tokens.x declarations.x idioms.x fix.x)
+
 .PHONY: command-artifacts
 command-artifacts:
 	@mkdir -p builds/0/libexec builds/0/commands
 	@cp commands/manifest.txt builds/0/libexec/commands.txt
 	@. commands/parallel.sh; \
 	  for name in $(filter-out build,$(COMMAND_NAMES)); do \
+	    shared=; [ "$$name" != lsp ] || shared="$(LSP_LINT_SOURCES)"; \
 	    parallel_start "x2c-$$name" $(STAGE0_X2C) build --plain \
 	      -j $(BUILD_JOBS) --build-dir "builds/0/commands/$$name-cc" \
 	      --output "builds/0/libexec/x2c-$$name" \
 	      --x-include-dir . --x-include-dir src \
 	      --c-include-dir builds/0/src \
 	      $(COMMAND_LINK_FLAGS) \
-	      commands/$$name/*.x builds/0/commands/identity.x \
+	      commands/$$name/*.x $$shared builds/0/commands/identity.x \
 	      builds/0/libx2c-dev.a; \
 	  done; \
 	  parallel_wait

@@ -1,4 +1,4 @@
-/*  net.x -- blocking TCP sockets backed by File streams
+/*  net.x -- TCP sockets backed by File streams and cooperative byte I/O
 
     Copyright (c) 2026 Gary William Flake.
 
@@ -10,6 +10,7 @@
 
 #pragma once
 #include "x2c.x"
+#include "time.x"
 #include <errno.h>
 #include <fcntl.h>
 #include <netdb.h>
@@ -86,7 +87,13 @@ Socket Listener.accept(Listener listener) {
 int _x2c_net_accept_fd(Listener listener) {
   struct pollfd wait = { .fd = listener.fd, .events = POLLIN };
   while (!_stopped(listener)) {
-    int ready = poll(&wait, 1, 50);
+    int ready;
+#ifndef __EMSCRIPTEN__
+    if (x2c_task_current()) ready = x2c_task_poll_fd(wait.fd, wait.events, 50);
+    else
+#endif
+      ready = poll(&wait, 1, 50);
+    if (ready < 0 && errno == ECANCELED) x2c_thread_cancel();
     if (ready < 0 && errno == EINTR) continue;
     if (ready < 0) x2c_io_fail("Listener.accept", errno);
     if (!ready || _stopped(listener)) continue;
@@ -154,6 +161,7 @@ Socket Socket.connect(String host, int port, int timeout_ms) {
     int fd = _connect(at, timeout_ms);
     if (fd >= 0) return Socket.adopt(fd);
     error = errno;
+    if (error == ECANCELED) x2c_thread_cancel();
   }
   x2c_io_fail("Socket.connect", error);
 }
@@ -187,8 +195,95 @@ Socket Socket.adopt(int fd) {
   return socket;
 }
 
+/** Reads up to capacity bytes, parking a native Task when data is pending.
+    A nonempty read returns zero at EOF. The buffering owner uses the byte
+    operations throughout the connection, including any duplicate descriptor.
+    Positive short reads are valid. Socket.set_timeout applies to this call.
+    Raises: bad-arg for NULL and io-fail for a host error or timeout. */
+size_t Socket.read_some(Socket socket, void *bytes, size_t capacity) =>
+  _transfer(socket, bytes, capacity, POLLIN);
+
+/** Writes up to size bytes, parking a native Task on backpressure. The
+    caller advances by the returned count after a partial write. Bytes reach
+    the socket directly. Socket.set_timeout applies to this call.
+    Raises: bad-arg for NULL and io-fail for a host error or timeout. */
+size_t Socket.write_some(Socket socket, const void *bytes, size_t size) =>
+  _transfer(socket, (void *)bytes, size, POLLOUT);
+
+static size_t _transfer(
+  Socket socket, void *bytes, size_t size, short events) {
+  int writing = events == POLLOUT;
+  String operation = writing ? "Socket.write_some" : "Socket.read_some";
+  if (!socket || (!bytes && size)) raise %(bad-arg (operation $operation));
+  if (!size) return 0;
+  void *task = x2c_task_current();
+  int flags = task ? MSG_DONTWAIT : 0;
+  long long deadline = 0;
+  for (;;) {
+    if (x2c_task_stopping(task) || x2c_thread_stopping()) x2c_thread_cancel();
+    ssize_t count = writing ? _send(socket.fd, bytes, size, flags) :
+                              recv(socket.fd, bytes, size, flags);
+    if (count >= 0) return count;
+    int error = errno;
+    if (error == EINTR) continue;
+    if (!task || (error != EAGAIN && error != EWOULDBLOCK))
+      x2c_io_fail(operation, error);
+    if (!deadline) deadline = _io_deadline(socket, writing, operation);
+    long long left = deadline < 0 ? -1 :
+      deadline - Time.monotonic().total_milliseconds();
+    if (deadline >= 0 && left <= 0) x2c_io_fail(operation, EAGAIN);
+    int ready = x2c_task_poll_fd(
+      socket.fd, events, left > INT_MAX ? INT_MAX : (int) left);
+    if (ready < 0 && errno == ECANCELED) x2c_thread_cancel();
+    if (ready < 0) x2c_io_fail(operation, errno);
+    if (!ready && left <= INT_MAX) x2c_io_fail(operation, EAGAIN);
+  }
+}
+
+/* Darwin may block a large per-call MSG_DONTWAIT send. Temporarily set the
+   descriptor flag for this syscall and restore it before any task can park. */
+static ssize_t _send(int fd, const void *bytes, size_t size, int flags) {
+  flags |= MSG_NOSIGNAL;
+#ifdef __APPLE__
+  if (flags & MSG_DONTWAIT) {
+    int previous = fcntl(fd, F_GETFL, 0);
+    if (previous < 0) return -1;
+    if (!(previous & O_NONBLOCK)) {
+      _set_status(fd, previous | O_NONBLOCK);
+      ssize_t count = send(fd, bytes, size, flags);
+      int error = errno;
+      _set_status(fd, previous);
+      errno = error;
+      return count;
+    }
+  }
+#endif
+  return send(fd, bytes, size, flags);
+}
+
+#ifdef __APPLE__
+static void _set_status(int fd, int flags) {
+  int result;
+  do result = fcntl(fd, F_SETFL, flags);
+  while (result < 0 && errno == EINTR);
+  if (result < 0) x2c_io_fail("Socket.write_some", errno);
+}
+#endif
+
+static long long _io_deadline(Socket socket, int writing, String operation) {
+  struct timeval span;
+  socklen_t size = sizeof(span);
+  int option = writing ? SO_SNDTIMEO : SO_RCVTIMEO;
+  if (getsockopt(socket.fd, SOL_SOCKET, option, &span, &size))
+    x2c_io_fail(operation, errno);
+  if (!span.tv_sec && !span.tv_usec) return -1;
+  return Time.monotonic().total_milliseconds() +
+    span.tv_sec * 1000LL + (span.tv_usec + 999) / 1000;
+}
+
 /** Sets receive and send timeouts in milliseconds. Zero disables timeouts.
-    A timed-out File operation raises `<io-fail>` with EAGAIN or EWOULDBLOCK.
+    A timed-out File or cooperative byte operation raises `<io-fail>` with
+    EAGAIN or EWOULDBLOCK.
     Raises: `<bad-arg>` for NULL or negative milliseconds, or `<io-fail>`. */
 void Socket.set_timeout(Socket s, int ms) {
   if (!s || ms < 0) raise %(bad-arg (operation "Socket.set_timeout"));
@@ -272,7 +367,14 @@ static int _connect(struct addrinfo *address, int timeout_ms) {
     if (errno != EINPROGRESS) return _failed(fd);
     struct pollfd wait = { .fd = fd, .events = POLLOUT };
     int ready;
-    do ready = poll(&wait, 1, timeout_ms ? timeout_ms : -1);
+    do {
+#ifndef __EMSCRIPTEN__
+      if (x2c_task_current())
+        ready = x2c_task_poll_fd(fd, POLLOUT, timeout_ms ? timeout_ms : -1);
+      else
+#endif
+        ready = poll(&wait, 1, timeout_ms ? timeout_ms : -1);
+    }
     while (ready < 0 && errno == EINTR);
     if (!ready) { errno = ETIMEDOUT; return _failed(fd); }
     if (ready < 0) return _failed(fd);

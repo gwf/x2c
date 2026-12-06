@@ -26,7 +26,8 @@ Lisp x2c_lisp_exchange(Lisp lisp) {
 }
 
 /** Binds `function` into the session `lisp` as `name` through a fresh
-    `Func` carrying the function's signature.
+    `Func` carrying the function's signature. A Lisp lambda passed to a
+    native `Func` parameter runs in the session that received it.
 */
 macro Stmt $lisp.bind(Expr $lisp, Expr $name, Expr $function) {
   Func callable = Func.new(

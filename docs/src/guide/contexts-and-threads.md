@@ -347,8 +347,12 @@ safe completion aborts rather than return with live borrowers.
 
 A [`Channel`](channels.md) passes `Var` values between threads or tasks.
 `Task.run(jobs, completed)` runs a batch of jobs, called tasks, on the calling
-native thread. When a task waits on a `Channel`, it is suspended so another
-task can run. Each task has its own native stack, so its pending `catch`
+native thread. A task waiting on a `Channel` lets another task run.
+On native targets, a pending `Listener.accept`, `Socket.connect`,
+`Socket.read_some` or `Socket.write_some` also suspends the waiting task.
+`Task.sleep(ms)` and `Time.sleep(duration)` park a task until its monotonic
+deadline. `Task.yield()` lets the next runnable job proceed.
+Each task has its own native stack, so its pending `catch`
 handlers and cleanup stay in place while it waits. Tasks do not provide CPU
 parallelism. A blocking native call or computation that never waits delays
 every job in the batch.
@@ -384,7 +388,7 @@ it can delay shutdown. `Task.run` does not support nested calls; a nested call
 raises `<bad-state>`.
 
 Tasks run on macOS and Linux on arm64 and x86_64. Each task uses
-an 8 MiB usable, demand-paged stack plus a guard page. Set
+a 256 KiB usable, demand-paged stack plus a guard page. Set
 `X2C_TASK_STACK_BYTES` before the call to select another capacity of at least
 32 KiB; capacity rounds up to the native page size. Smaller stacks can exhaust
 space sooner. `Regex` compiling and matching, `Json` reading and writing, the

@@ -2030,7 +2030,13 @@ static void lisp_callback_arguments_precede_session_checks(void) {
     EXPECT_INT_EQ(index.integer(), 0);
     caught++;
   }
-  EXPECT_INT_EQ(caught, 3);
+  Func map = _ev(lisp, "(bind \"List_map\" nil)");
+  try map.apply(2, args);
+  catch %(bad-types (sig ?) (index ?index) *): {
+    EXPECT_INT_EQ(index.integer(), 0);
+    caught++;
+  }
+  EXPECT_INT_EQ(caught, 4);
   lisp.set_global("retained-map", mapped);
   lisp.set_global("retained-scan", scanned);
   EXPECT_VAR_EQ(_ev(lisp, "(Iter.list retained-map)"), %(2 3 4).var());
@@ -2269,7 +2275,90 @@ static void lisp_tail_calls_stay_flat(void) {
 }
 
 
+static void lisp_polymorphic_collections(void) {
+  Lisp lisp = auto Lisp.new();
+  _ev(lisp, "(def a (List.array '(1 2 3)))");
+  _ev(lisp, "(def m (Json.parse \"{\\\"a\\\":2}\"))");
+  EXPECT_INT_EQ(_ev(lisp, "(len a)").integer(), 3);
+  EXPECT_INT_EQ(_ev(lisp, "(length m)").integer(), 1);
+  EXPECT_INT_EQ(_ev(lisp, "(get a 1)").integer(), 2);
+  EXPECT_INT_EQ(_ev(lisp, "(ref m \"a\")").integer(), 2);
+  EXPECT_VAR_EQ(_ev(lisp, "(keys m)"), %("a").var());
+  EXPECT_VAR_EQ(_ev(lisp, "(values m)"), %(2).var());
+  EXPECT_FALSE(_ev(lisp, "(contains? m \"a\")").is_nil());
+  EXPECT_FALSE(_ev(lisp, "(array? a)").is_nil());
+  EXPECT_FALSE(_ev(lisp, "(map? m)").is_nil());
+  EXPECT_TRUE(_ev(lisp, "(array? m)").is_nil());
+  EXPECT_VAR_EQ(_ev(lisp, "(Array.list (reverse a))"), %(3 2 1).var());
+  EXPECT_VAR_EQ(_ev(lisp, "(Array.list a)"), %(1 2 3).var());
+  EXPECT_STR_EQ(_ev(lisp, "(reverse \"abc\")").string(), "cba");
+  EXPECT_VAR_EQ(_ev(lisp, "(Array.list (map (lambda (x) (+ x 1)) a))"),
+                %(2 3 4).var());
+  EXPECT_VAR_EQ(_ev(lisp, "(Array.list (filter (lambda (x) (> x 1)) a))"),
+                %(2 3).var());
+  EXPECT_INT_EQ(_ev(lisp, "(foldl - 10 a)").integer(), 4);
+  EXPECT_INT_EQ(_ev(lisp, "(foldl + 4 m)").integer(), 6);
+  EXPECT_STR_EQ(_ev(lisp, "(map (lambda (byte) (+ byte 1)) \"abc\")").string(), "bcd");
+  EXPECT_STR_EQ(_ev(lisp, "(filter (lambda (byte) 0) \"abc\")").string(), "abc");
+  EXPECT_VAR_EQ(_ev(lisp, "(values (map (lambda (x) (+ x 1)) m))"), %(3).var());
+  EXPECT_INT_EQ(_ev(lisp, "(len (filter (lambda (x) nil) m))").integer(), 0);
+  EXPECT_INT_EQ(_raised_code(lisp, "(car a)"), <bad-types>);
+  EXPECT_INT_EQ(_raised_code(lisp, "(cdr m)"), <bad-types>);
+  EXPECT_INT_EQ(_raised_code(lisp, "(cons 4 a)"), <bad-types>);
+}
+
+static Func _keep_lisp_callback(Func callback) => callback;
+
+static void lisp_callable_parameter_accepts_a_lambda(void) {
+  Lisp first = auto Lisp.new(), second = auto Lisp.new();
+  first.bind("keep", _keep_lisp_callback);
+  Var callback = _ev(first, "(keep (lambda (a b c) (- a b c)))");
+  first.set_global("held", callback);
+  EXPECT_INT_EQ(_ev(first, "(held 8 2 1)").integer(), 5);
+  second.set_global("held", callback);
+  EXPECT_INT_EQ(_raised_code(second, "(held 8 2 1)"), <bad-state>);
+  EXPECT_INT_EQ(_raised_code(first, "(held 8 2)"), <bad-arity>);
+}
+
+static int owned_releases;
+static void _release_owned(void *unused) { (void)unused; owned_releases++; }
+
+static void lisp_owns_finalized_storage(void) {
+  Lisp lisp = Lisp.kernel();
+  owned_releases = 0;
+  auto {
+    lisp.own(Scope.malloc_finalized(1, _release_owned));
+    lisp.freeze();
+    int rejected = 0;
+    try lisp.own(Scope.malloc_finalized(1, _release_owned));
+    catch %(bad-state *_): rejected = 1;
+    EXPECT_INT_EQ(rejected, 1);
+  }
+  EXPECT_INT_EQ(owned_releases, 1);
+  lisp.destroy();
+  EXPECT_INT_EQ(owned_releases, 2);
+}
+
+static void lisp_optional_standard_library(void) {
+  Lisp lisp = auto Lisp.new();
+  EXPECT_STR_EQ(_ev(lisp, "(Url.str (Url.parse \"https://example.org/a\"))").string(),
+                "https://example.org/a");
+  EXPECT_INT_EQ((int)_ev(lisp,
+    "(Time.unix_seconds (Time.parse \"1970-01-01T00:00:07Z\"))").floating(), 7);
+  EXPECT_STR_EQ(_ev(lisp, "(String.hex_decode (String.hex_encode \"abc\"))").string(), "abc");
+  EXPECT_STR_EQ(_ev(lisp, "(String.base64_encode \"x\")").string(), "eA==");
+  EXPECT_STR_EQ(_ev(lisp, "(String.percent_decode \"a%20b\")").string(), "a b");
+  EXPECT_STR_EQ(_ev(lisp, "(Path.basename (Path.join \"/x\" \"y\"))").string(), "y");
+  EXPECT_INT_EQ(_ev(lisp, "(len (Random.uuid_v4))").integer(), 36);
+  EXPECT_STR_EQ(_ev(lisp, "(ref (Args.parse '(\"page\") '((name))) \"name\")").string(), "page");
+}
+
 void lisp_suite(void) {
+  $test.run(lisp_polymorphic_collections);
+  $test.run(lisp_callable_parameter_accepts_a_lambda);
+  $test.run(lisp_owns_finalized_storage);
+  $test.run(lisp_optional_standard_library);
+
   $test.run(lisp_remove_global_reveals_ancestor);
   $test.run(lisp_read_prefixes_without_session);
   $test.run(lisp_canonical_names_outlive_initial_context);

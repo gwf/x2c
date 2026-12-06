@@ -116,12 +116,12 @@ def probe(root, directory):
         client.opened(manifest, live_manifest, "toml")
         client.opened(header, '#include "../helper.x"\ndouble value(void);\n', "c")
         client.opened(source, source_text + "/* snapshot 0: " + "x" * (1024 * 1024) + " */\n")
-        diagnostics = client.diagnostics(source)
+        diagnostics = client.compiler_diagnostics(source)
         assert diagnostics == [], diagnostics
         client.opened(broken, "int broken(;\n")
-        assert any(row["code"] == "parse" for row in client.diagnostics(broken))
+        assert any(row["code"] == "parse" for row in client.compiler_diagnostics(broken))
         client.opened(orphan, orphan.read_text())
-        assert client.diagnostics(orphan) == []
+        assert client.compiler_diagnostics(orphan) == []
         assert "double value(void);" in client.query("hover", source)["contents"]["value"]
         definition = client.query("definition", source)
         assert definition["uri"] == header.as_uri(), definition
@@ -147,7 +147,8 @@ def probe(root, directory):
             text = source_text + f"/* snapshot {edit}: " + "x" * (1024 * 1024) + " */\n"
             analysis_start = time.monotonic()
             version = client.opened(source, text)
-            assert client.diagnostics(source, version) == []
+            diagnostics = client.compiler_diagnostics(source, version)
+            assert diagnostics == [], diagnostics
             edit_analysis.append(time.monotonic() - analysis_start)
             # This query also waits for a checkpoint that follows publication.
             start = time.monotonic()

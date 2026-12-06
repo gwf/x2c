@@ -971,17 +971,10 @@ static Var _lisp_json_null(Var value) {
   return %();
 }
 
-/*  A parsed array is an x2c Array and a parsed object is a Map, so Lisp's own
-    car, cdr, and length do not apply to them. These three read the pair
-    directly, and json-list crosses an array into the List that Lisp does
-    operate on.
-*/
-
+/* Package spellings retain their original input domains and error details. */
 $lisp.binding(json_lisp, "json-len")
 static int _lisp_json_len(Var value) {
-  if (value is Array) return value.array().len();
-  if (value is Map) return value.map().len();
-  if (value is String) return value.string().len();
+  if (value is Array || value is Map || value is String) return lisp_len(value);
   Symbol tag = value.tag();
   raise %(bad-types (library "yyjson") (operation "json-len") (tag $tag));
 }
@@ -992,9 +985,7 @@ static List _lisp_json_keys(Var value) {
     Symbol tag = value.tag();
     raise %(bad-types (library "yyjson") (operation "json-keys") (tag $tag));
   }
-  List keys = NULL;
-  foreach (Var (key, child), value.map()) keys = cons(key, keys);
-  return keys.reverse();
+  return lisp_keys(value.map());
 }
 
 $lisp.binding(json_lisp, "json-list")
@@ -1003,9 +994,7 @@ static List _lisp_json_list(Var value) {
     Symbol tag = value.tag();
     raise %(bad-types (library "yyjson") (operation "json-list") (tag $tag));
   }
-  List items = NULL;
-  foreach (Var item, value.array()) items = cons(item, items);
-  return items.reverse();
+  return value.array().list();
 }
 
 /*  Installs json-parse, json-stringify, json-pretty, json-read-file,

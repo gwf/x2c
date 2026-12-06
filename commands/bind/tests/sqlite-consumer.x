@@ -3,8 +3,11 @@
 import "sqlite3" with Sqlite3, Sqlite3Stmt;
 
 #include "sqlite3-raw.h"
+#include <string.h>
 
 int main(void) {
+  if (sqlite3__SQLITE_VERSION_NUMBER != SQLITE_VERSION_NUMBER ||
+      strcmp(sqlite3__SQLITE_VERSION, SQLITE_VERSION)) return 1;
   auto Sqlite3 db = NULL;
   if (sqlite3_open(":memory:", &db) != SQLITE_OK) return 1;
   auto Sqlite3Stmt statement = NULL;

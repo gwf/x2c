@@ -39,7 +39,7 @@ static typedef struct HttpRoute {
 */
 class Router { Array routes; } *;
 
-/** A blocking acceptor with a bounded Channel and joined worker Threads. */
+/** An HTTP acceptor with a bounded queue and Thread or Task workers. */
 class HttpServer {
   Router router;
   Listener listener;
@@ -49,6 +49,15 @@ class HttpServer {
   Logger logger;
   int workers, idle_ms, body_limit, owns_logger, running;
 } *;
+
+/* A connection owns its read-ahead across request Contexts. */
+static typedef struct HttpInput {
+  File file;
+  Socket socket;
+  unsigned char *bytes;
+  size_t offset, length;
+  int eof;
+} HttpInput;
 
 /** The receiverless owner of Http.fail. */
 typedef Symbol Http;
@@ -66,9 +75,14 @@ void Http.fail(int status, String reason) {
     `<io-fail>` when reading `input` fails.
 */
 HttpRequest HttpRequest.read(File input, int body_limit) {
+  HttpInput source = { .file = input };
+  return _request(&source, body_limit);
+}
+
+static HttpRequest _request(HttpInput *input, int body_limit) {
   String first = _line(input, 8192, 400);
   if (!first) {
-    if (feof(input)) return NULL;
+    if (input.eof) return NULL;
     Http.fail(400, "empty request line");
   }
   List parts = first.split(" ");
@@ -86,7 +100,7 @@ HttpRequest HttpRequest.read(File input, int body_limit) {
   for (;;) {
     String line = _line(input, 65536 - used, 431);
     if (!line) {
-      if (feof(input)) Http.fail(400, "incomplete headers");
+      if (input.eof) Http.fail(400, "incomplete headers");
       break;
     }
     used += line.len() + 2;
@@ -118,7 +132,7 @@ HttpRequest HttpRequest.read(File input, int body_limit) {
     }
   }
   if (length) {
-    try req.body = input.readblock(length);
+    try req.body = _body(input, length);
     catch %(bad-arg *): Http.fail(400, "body is not text");
   }
   if (req.body.len() != length) Http.fail(400, "incomplete body");
@@ -181,10 +195,11 @@ HttpResponse HttpResponse.bytes(HttpResponse res, Block bytes) {
 
 /** Writes a complete response and flushes once. */
 void HttpResponse.write(HttpResponse res, File output, int keep_alive) =>
-  _write(res, output, keep_alive, 0);
+  _write(res, output, NULL, keep_alive, 0);
 
 static void _write(
-  HttpResponse res, File output, int keep_alive, int head_only) {
+  HttpResponse res, File output, Socket socket, int keep_alive,
+  int omit_body) {
   Buffer head = auto Buffer.new();
   head.printf("HTTP/1.1 %d %s\r\n", res.code, _reason(res.code));
   res.headers["content-length"] = String.printf("%ld", (long) res.body.len());
@@ -192,10 +207,26 @@ static void _write(
   foreach (Var (name, value) in res.headers)
     head.printf("%s: %s\r\n", name, value);
   head.write("\r\n");
+  if (socket) {
+    _send_buffer(socket, head);
+    if (!omit_body && res.code != 204 && res.code != 304)
+      _send_buffer(socket, res.body);
+    return;
+  }
   output.write_buffer(head);
-  if (!head_only && res.code != 204 && res.code != 304)
+  if (!omit_body && res.code != 204 && res.code != 304)
     output.write_buffer(res.body);
   if (output.flush()) File.path_error("HttpResponse.write", NULL, errno);
+}
+
+static void _send_buffer(Socket socket, Buffer buffer) {
+  const char *bytes = buffer.content.bytes;
+  size_t left = buffer.len();
+  while (left) {
+    size_t count = socket.write_some(bytes, left);
+    bytes += count;
+    left -= count;
+  }
 }
 
 /** Creates a router with no routes. */
@@ -284,7 +315,9 @@ void Router.dispatch(Router router, HttpRequest req, HttpResponse res) {
 
     - `host`, the address to bind, defaults to `"::"`;
     - `port` defaults to 8080;
-    - `workers`, the number of worker threads, defaults to 8;
+    - `workers`, the number of workers, defaults to 8;
+    - `mode` defaults to `<threads>`. Select `<tasks>` to serve all workers
+      cooperatively on the acceptor thread;
     - `idle-ms`, each connection's socket timeout in milliseconds, defaults
       to 5000;
     - `body-limit`, the largest accepted request body in bytes, defaults
@@ -322,7 +355,10 @@ HttpServer HttpServer.new(Router router, Map @options) {
   defer if (!ready) s.listener.close();
   s.channel = Channel.new(<i32>, s.workers);
   defer if (!ready) s.channel.free();
-  s.threads = [];
+  Symbol mode = options.contains(<mode>) ? options[<mode>].symbol()
+                                         : <threads>;
+  if (mode == <threads>) s.threads = [];
+  else if (mode != <tasks>) raise %(bad-arg (operation "HttpServer.new"));
   ready = 1;
   return s;
 }
@@ -342,12 +378,22 @@ void HttpServer.serve(HttpServer s) {
   if (!s) raise %(bad-arg (operation "HttpServer.serve"));
   s.running = 1;
   defer { s.listener.close(); s.running = 0; }
-  defer {
-    s.channel.close();
-    Thread.finish_all(s.threads);
+  if ((void *) s.threads == NULL) {
+    Array jobs = auto Array.new();
+    jobs.push(%!(void) => { _accept_loop(s); return void; });
+    for (int i = 0; i < s.workers; i++)
+      jobs.push(%!(void) => { return _worker(Var.new(<p48>, s)); });
+    Task.run(jobs);
+    return;
   }
+  defer { s.channel.close(); Thread.finish_all(s.threads); }
   for (int i = 0; i < s.workers; i++)
     s.threads.push(Thread.start(_worker, Var.new(<p48>, s)));
+  _accept_loop(s);
+}
+
+static void _accept_loop(HttpServer s) {
+  defer s.channel.close();
   for (;;) {
     int fd = _x2c_net_accept_fd(s.listener);
     if (fd < 0) break;
@@ -389,27 +435,67 @@ void HttpServer.close(HttpServer s) {
   if (s.owns_logger) s.logger.free();
 }
 
-static String _line(File input, int limit, int status) {
+static String _line(HttpInput *input, int limit, int status) {
   if (limit < 2) Http.fail(status, "headers too large");
-  char bytes[65536];
+  char stack[4096], *bytes = stack;
+  auto Block spill = NULL;
   int size = 0;
-  flockfile(input);
-  defer funlockfile(input);
+  if (input.file) flockfile(input.file);
+  defer if (input.file) funlockfile(input.file);
   for (;;) {
-    int byte = getc_unlocked(input);
+    int byte = _byte(input);
     if (byte == EOF) {
-      input.readblock(0);
       if (size) Http.fail(400, "incomplete line");
       return NULL;
     }
     if (!byte) Http.fail(400, "NUL in header");
-    if (size >= limit || size >= (int) sizeof(bytes))
-      Http.fail(status, "line too large");
+    if (size >= limit) Http.fail(status, "line too large");
+    if (size == sizeof(stack)) {
+      spill = Block.new(1);
+      spill.reserve(limit);
+      bytes = spill.bytes;
+      memcpy(bytes, stack, size);
+    }
     bytes[size++] = byte;
     if (byte == '\n') break;
   }
   if (size < 2 || bytes[size - 2] != '\r') Http.fail(400, "CRLF required");
   return String.new_len(bytes, size - 2);
+}
+
+static int _byte(HttpInput *input) {
+  if (input.file) {
+    int byte = getc_unlocked(input.file);
+    if (byte == EOF) {
+      input.file.readblock(0);
+      input.eof = 1;
+    }
+    return byte;
+  }
+  if (input.offset == input.length) {
+    input.length = input.socket.read_some(input.bytes, 4096);
+    input.offset = 0;
+    if (!input.length) { input.eof = 1; return EOF; }
+  }
+  return input.bytes[input.offset++];
+}
+
+static String _body(HttpInput *input, size_t length) {
+  if (input.file) return input.file.readblock(length);
+  Block body = auto Block.new(1);
+  body.reserve(length);
+  size_t count = input.length - input.offset;
+  if (count > length) count = length;
+  memcpy(body.bytes, input.bytes + input.offset, count);
+  input.offset += count;
+  while (count < length) {
+    size_t read = input.socket.read_some(
+      (char *) body.bytes + count, length - count);
+    if (!read) break;
+    count += read;
+  }
+  if (memchr(body.bytes, 0, count)) Http.fail(400, "body is not text");
+  return String.new_len(body.bytes, count);
 }
 
 /* Decodes the path and query of `target`. Decoded URL text holds no CR or
@@ -532,13 +618,16 @@ static Var _worker(Var value) {
 }
 
 static void _connection(HttpServer s, Socket peer) {
+  unsigned char bytes[4096];
+  HttpInput input = { .file = (void *) s.threads ? peer.input : NULL,
+                      .socket = peer, .bytes = bytes };
   for (;;) {
     Context context = auto Context.open_isolated_named("request");
     HttpResponse res = HttpResponse.new();
     HttpRequest req = NULL;
     int keep = 0;
     try {
-      try req = HttpRequest.read(peer.input, s.body_limit);
+      try req = _request(&input, s.body_limit);
       catch %(io-fail *): return;
       if (!req) return;
       keep = req.keep_alive;
@@ -561,7 +650,9 @@ static void _connection(HttpServer s, Socket peer) {
       res = HttpResponse.new();
       res.status(500).json({"error": "internal server error"});
     }
-    _write(res, peer.output, keep, req && req.method == <head>);
+    _write(
+      res, peer.output, input.file ? NULL : peer, keep,
+      req && req.method == <head>);
     s.logger.info(
       <http>, %(status $(res.code)), %(path $(req ? req.path : NULL)));
     if (!keep || __atomic_load_n(&s.listener.stopped, __ATOMIC_ACQUIRE))

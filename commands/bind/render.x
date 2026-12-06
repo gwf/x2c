@@ -18,7 +18,7 @@
 typedef struct BindRequest {
   String package, header, shim;
   Path out_dir;
-  List include_dirs, libraries;
+  List include_dirs, libraries, struct_handles;
 } *BindRequest;
 
 /** Opens the generated region of a package entry unit. */
@@ -40,6 +40,9 @@ String Survey.region(Survey s, BindRequest request) {
     "),
     bind_begin, Path.basename(request.header), request.shim);
   if (s.releases) out.write("#include \"cleanup.x\"\n");
+  if (s.defines) out.write("\n// header constants\n");
+  foreach (List row in s.defines)
+    out.printf("%s %s = %s;\n", row[1], row[0], row[2]);
   _typedefs(s, out);
   _adoptions(s, out);
   _method_groups(s, out);
@@ -162,6 +165,10 @@ static void _adoptions(Survey s, Buffer out) {
 }
 
 static void _method_groups(Survey s, Buffer out) {
+  if (!s.methods) return;
+  out.write("\n#ifdef __GNUC__\n#pragma GCC diagnostic push\n"
+            "#pragma GCC diagnostic ignored \"-Wdeprecated-declarations\"\n"
+            "#endif\n");
   String group = NULL;
   foreach (List row in s.methods) {
     String c_type = row[0], function = row[2];
@@ -175,7 +182,7 @@ static void _method_groups(Survey s, Buffer out) {
       "\n/** Calls `%s` on this handle. */\n%s\n", function,
       _method(s, c_type, row[1], function, row[3], row[4]));
   }
-  if (s.methods) out.write("\n");
+  out.write("\n#ifdef __GNUC__\n#pragma GCC diagnostic pop\n#endif\n\n");
 }
 
 /* One inline forwarding method: the C declaration through the handle
@@ -314,14 +321,11 @@ static void _readme_inventory(Survey s, Buffer out) {
   _name_list(out, "Functions not forwarded", skipped);
   _name_list(out, "Enums", s.enums);
   String constants = String.printf(
-    "The header declares %d enumeration constants. Macro constants are "
-    "expanded before collection, so they are not counted. Both remain "
-    "available through the header. Collection does not record deprecation "
-    "or availability attributes. Methods are inline, so a program links "
-    "only the functions it calls, but the C compiler warns about a method "
-    "that forwards a deprecated function; delete such methods if they are "
-    "not wanted.\n",
-    s.constants);
+    "The header declares %d enumeration constants. The generated package "
+    "exports %d scalar or string macro constants from that header. "
+    "Deprecation warnings are suppressed inside the generated forwarding "
+    "methods. Direct native calls retain the compiler's diagnostics.\n",
+    s.constants, s.defines.len());
   _fill(out, "", constants);
 }
 

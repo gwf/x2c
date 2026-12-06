@@ -12,6 +12,7 @@
 #include "format.x"
 #include "generate/generate.x"
 #include "positions.x"
+#include "../lint/lint.x"
 
 /** Owns process configuration and overlays; one unit borrows their lifetime.
     Analysis Maps contain only exported values, never compiler bindings.
@@ -23,8 +24,12 @@ typedef struct LspWorkspace {
   ParsedUnit unit;
   String path, notice;
   Map analyses, notices;
-  int parsed;
+  Lint current_lint;
+  Array inputs;
+  int parsed, next_input;
 } *LspWorkspace;
+
+#include "actions.x"
 
 LspWorkspace LspWorkspace.new(Array arguments) {
   LspWorkspace w = xcalloc(1, sizeof(struct LspWorkspace));
@@ -52,6 +57,7 @@ void LspWorkspace.close_unit(LspWorkspace w) {
   w.unit.close();
   w.path = NULL;
   w.parsed = 0;
+  w.current_lint = NULL;
 }
 
 /** Discards every exported result that read the changed file. */
@@ -60,6 +66,8 @@ void LspWorkspace.invalidate(LspWorkspace w, String path) {
     Map analysis = w.analyses[w.path];
     if (path in analysis["reads"].map()) w.close_unit();
   }
+  w.next_input = 0;
+  if (path == w.request.project_manifest()) w.inputs = NULL;
   Array removed = [];
   foreach ((Var document, Map analysis) in w.analyses)
     if (path in analysis["reads"].map()) removed.push(document);
@@ -154,6 +162,10 @@ int LspWorkspace.analyze(LspWorkspace w, String path) {
   foreach (Var file in c.source_texts.keys()) reads[Path.absolute(file)] = 1;
   Map analysis = {"diagnostics": _lsp_diagnostics(w), "reads": reads,
                   "definitions": _lsp_definitions(w)};
+  if (w.parsed) {
+    w.current_lint = w.check_lint();
+    lsp_lint_hints(w.current_lint, analysis["diagnostics"]);
+  }
   analysis = w.unit.context.export(analysis);
   w.analyses[path] = analysis;
   return w.parsed;
@@ -352,4 +364,46 @@ static void _lsp_definition_ranges(LspWorkspace w, Array rows) {
       row[key] = {start: positions[range[0]], end: positions[range[1]]};
     }
   }
+}
+
+/** Returns the selected build inputs, or the direct query's own document. */
+Array LspWorkspace.project_inputs(LspWorkspace w, String path) {
+  if (!w.inputs) {
+    Array inputs = [];
+    Map seen = {};
+    String manifest = w.request.project_manifest();
+    if (manifest && w.request.command == <build> && !w.request.inputs) {
+      for (ProjectBuild node = ProjectBuild.plan(w.request); node;
+           node = node.next)
+        foreach (String input in node.request.inputs)
+          _add_input(inputs, seen, input);
+    }
+    else foreach (String input in w.request.inputs)
+      _add_input(inputs, seen, input);
+    w.inputs = w.retain(inputs);
+  }
+  if (path && !w.request.project_manifest()) return [path];
+  return w.inputs;
+}
+
+static void _add_input(Array inputs, Map seen, String input) {
+  if (!Path.is_x2c_source(input)) return;
+  String path = Path.absolute(input);
+  if (path in seen) return;
+  seen[path] = 1;
+  inputs.push(path);
+}
+
+/** Analyzes at most one pending project input before checking stdio again. */
+int LspWorkspace.index_next(LspWorkspace w) {
+  if (w.request.command != <build> && w.request.command != <translate>)
+    return 0;
+  Array inputs = w.project_inputs(NULL);
+  while (w.next_input < inputs.len()) {
+    String input = inputs[w.next_input++];
+    if (input in w.analyses) continue;
+    w.analyze(input);
+    return 1;
+  }
+  return 0;
 }

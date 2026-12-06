@@ -21,6 +21,8 @@ static List options_spec = %(
   (--header (value file) (help "Bind the C header <file>"))
   (--prefix (value prefix)
     (help "Method-name prefix to strip (default: shared)"))
+  (--struct-handle (value typedef) repeated
+    (help "Forward methods on this complete C struct typedef"))
   (-I (value dir) repeated
     (help "Search <dir> for headers the header includes"))
   (-l (value lib) repeated (help "Link consumers with library <lib>"))
@@ -63,6 +65,7 @@ static BindRequest _request(Map options) {
   if (!request.out_dir) request.out_dir = %"packages/$package";
   request.include_dirs = options["I"].list().map(
     %!(String dir) => Path.absolute(dir));
+  request.struct_handles = options["struct-handle"].list();
   request.libraries = options["l"].list();
   return request;
 }
@@ -76,6 +79,7 @@ static int _bind(BindRequest request, Path work, String prefix) {
   CliRequest collection = xcalloc(1, sizeof(struct CliRequest));
   collection.command = <translate>;
   collection.cpp_symbols = 1;
+  collection.cpp_args = %("-dD");
   collection.include_dirs = request.include_dirs;
   Frontend frontend = Frontend.new(collection);
   ParsedUnit base, header;
@@ -83,7 +87,9 @@ static int _bind(BindRequest request, Path work, String prefix) {
   defer base.close();
   if (!_collect(frontend, probe, header)) return 1;
   defer header.close();
-  return _write(Survey.new(base, header, prefix), request);
+  Survey s = Survey.new(
+    base, header, request.header, prefix, request.struct_handles);
+  return _write(s, request);
 }
 
 static int _collect(Frontend frontend, Path path, ParsedUnit &unit) {

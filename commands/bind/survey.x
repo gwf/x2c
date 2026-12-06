@@ -12,9 +12,10 @@
 #include "frontend.x"
 
 /** One header's declarations, classified for a package's raw tier.
-    `handles` maps each opaque C typedef name to its x2c handle name, and
+    `handles` maps each selected C typedef name to its x2c handle name, and
     `releases` maps a handle's C typedef name to its release method.
-    `methods` holds `(c-type method function type parameter-names)` rows in output order.
+    `methods` holds `(c-type method function type parameter-names)` rows.
+    `defines` holds `(name type expanded-spelling)` rows in name order.
     `raw` names functions without a handle receiver, and `skipped` holds
     `(function reason)` rows for functions a method cannot forward.
 */
@@ -22,7 +23,7 @@ typedef struct Survey {
   Compiler compiler;
   String prefix;
   Map handles, releases;
-  List methods, raw, skipped, enums;
+  List methods, raw, skipped, enums, defines;
   int constants;
 } *Survey;
 
@@ -41,15 +42,18 @@ static List reserved_methods =
 
 /** Surveys the rows `header` adds to `base`. `prefix` is the library prefix
     that method names lose; NULL selects the longest prefix ending in `_`
-    that the header's functions share.
+    that the header's functions share. Each `struct_handles` entry selects a
+    complete struct typedef for forwarding.
 */
-Survey Survey.new(ParsedUnit &base, ParsedUnit &header, String prefix) {
+Survey Survey.new(
+  ParsedUnit &base, ParsedUnit &header, Path path, String prefix,
+  List struct_handles) {
   Survey s = xcalloc(1, sizeof(struct Survey));
   s.compiler = header.compiler;
   Map rows = {};
   foreach (Var (key, value) in header.globals)
     if (!(key in base.globals)) rows[key] = value;
-  Map preprocessed = _identifiers(header.preprocessor_output);
+  Map preprocessed = _header_names(s, header.preprocessor, path);
   Array functions = [], enums = [];
   foreach (Var (key, value) in rows) {
     if (key ~= %(?name) && name is <string> && name in preprocessed &&
@@ -62,7 +66,7 @@ Survey Survey.new(ParsedUnit &base, ParsedUnit &header, String prefix) {
   functions.sort();
   s.enums = enums.sort();
   s.prefix = prefix ? prefix : _common_prefix(functions);
-  s.handles = _handles(rows, base.globals, functions);
+  s.handles = _handles(rows, base.globals, functions, struct_handles);
   _methods(s, rows, functions);
   s.releases = _releases(s, _acquisitions(s, rows, functions));
   return s;
@@ -109,18 +113,26 @@ List Survey.through_handles(Survey s, List type) {
 
 // handles
 
-/* Opaque struct typedefs that some function takes first, each named by
+/* Receiver typedefs, opaque or explicitly selected, each named by
    joining the capitalized words of its C name. */
-static Map _handles(Map rows, Map base, Array functions) {
+static Map _handles(Map rows, Map base, Array functions, List structs) {
   Map handles = {}, taken = {};
   foreach (String function in functions) {
     String c_type = _receiver(rows[$(function)]);
-    if (!c_type || c_type in handles || !_opaque(rows, c_type)) continue;
+    if (!c_type || c_type in handles) continue;
+    if (!_opaque(rows, c_type) && !(c_type in structs)) continue;
     String name = _camel(c_type);
     if ($(name) in base || $(name) in rows || name in taken)
       name = %"$(name)Handle";
     handles[c_type] = name;
     taken[name] = 1;
+  }
+  foreach (String c_type in structs) {
+    Var target = rows[%(typedef $c_type)];
+    if (!(target ~= %(struct ?)) || !(target.list() in rows) ||
+        !(c_type in handles))
+      Diagnostics.driver_error(
+        %"bind: '$c_type' must be a complete struct typedef with a receiver");
   }
   return handles;
 }
@@ -252,21 +264,71 @@ static Map _releases(Survey s, Map acquired) {
    also reads the header without evaluating its conditionals, so a function
    in a disabled branch, such as a header-only library's implementation,
    has a row but no identifier here. */
-static Map _identifiers(String text) {
+static Map _header_names(Survey s, Compiler cpp, Path path) {
+  Cpp active = Cpp.isolated({});
   Map words = {};
-  int start = -1, length = text.len();
-  for (int i = 0; i <= length; i++) {
-    int c = i < length ? text[i] : 0;
-    if (_x2c_ascii_word(c)) {
-      if (start < 0) start = i;
-    }
-    else if (start >= 0) {
-      words[text[start:i]] = 1;
-      start = -1;
-    }
+  for (Token token = cpp.tokenizer.tokens; token.type != <eof>; token++) {
+    if (token.is_word()) words[token.text] = 1;
+    else if (token.type == <preproc>)
+      cpp.cpp_directive(active, token, cpp.filename, NULL);
   }
+  s.defines = _defines(cpp, active, cpp.display_path(path));
   return words;
 }
+
+/* The host selected the active conditional arms. Use each header macro's
+   final definition after redefinitions and undefinitions. */
+static List _defines(Compiler cpp, Cpp active, String source) {
+  Compiler values = Compiler.new_shared(cpp);
+  defer cpp.close_child(values);
+  values.recovery_depth++;
+  Array defines = [];
+  foreach ((String name, Var definition) in active.changes({}))
+    if (definition ~= %(object ? ?body (?file ?))) {
+      if (file != source || !body) continue;
+      List row = _define(values, active, name);
+      if (row) defines.push(row);
+    }
+  return defines.sort();
+}
+
+/* Expand aliases through the compiler before classifying the expression. */
+static List _define(Compiler c, Cpp active, String name) {
+  try {
+    c.cpp = active;
+    c.tokenize(name);
+    Array words = [];
+    for (Token t = c.token; t.type != <eof>; t = Token.skip_trivia(t + 1)) {
+      if (!_scalar_token(t)) return NULL;
+      words.push(t.text);
+    }
+    if (!words) return NULL;
+    List expression = c.parse_conditional();
+    if (c.token.type != <eof>) return NULL;
+    String declaration = _constant_type(c, expression);
+    if (!declaration) return NULL;
+    return $(name, declaration, words.join(" "));
+  }
+  catch %(malformed *): return NULL;
+  return NULL;
+}
+
+static String _constant_type(Compiler c, List expression) {
+  Type result = expression.cadr();
+  if (result == %(* char))
+    return c.folded_constant(expression) is <string>
+      ? "const char *const" : NULL;
+  List node;
+  $ast.walk(expression, node)
+    if (node ~= %(expr ?type ?) && !((Type) type).is_number()) return NULL;
+  return "const " + " ".join(result);
+}
+
+static int _scalar_token(Token token) =>
+  token.type in %(lit-int lit-float lit-char lit-char* unsigned signed int
+                  char short long float double) ||
+  token.text in %("+" "-" "*" "/" "%" "|" "^" "&" "~" "!" "<<" ">>"
+                  "==" "!=" "<" ">" "<=" ">=" "&&" "||" "(" ")" "?" ":");
 
 /* The longest prefix ending in `_` that every function name shares. */
 static String _common_prefix(Array functions) {

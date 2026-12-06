@@ -67,7 +67,44 @@ static void lisp_persists_parameters_and_reports_errors(void) {
     "SELECT count(*) FROM item" '())))).integer(), 1);
 }
 
+static void lisp_session_owns_stateful_database(void) {
+  long long initial = sqlite3_memory_used();
+  Lisp lisp = Lisp.new();
+  SqliteLisp.install(lisp);
+  lisp.eval(%(def db (sqlite-open ":memory:")));
+  lisp.eval(%(sqlite-db-execute db "CREATE TABLE t(n)" nil));
+  lisp.eval(%(sqlite-transaction db
+    (lambda () (sqlite-db-execute db "INSERT INTO t VALUES (?)" '(7)))));
+  EXPECT_INT_EQ(lisp.eval(%(car (car (sqlite-db-query db
+    "SELECT n FROM t" nil)))).integer(), 7);
+  int failed = 0;
+  try lisp.eval(%(sqlite-transaction db
+    (lambda () (begin
+      (sqlite-db-execute db "INSERT INTO t VALUES (3)" nil)
+      (sqlite-db-execute db "INSERT INTO missing VALUES (3)" nil)))));
+  catch %(bad-state *_): failed = 1;
+  EXPECT_INT_EQ(failed, 1);
+  EXPECT_INT_EQ(lisp.eval(%(car (car (sqlite-db-query db
+    "SELECT count(*) FROM t" nil)))).integer(), 1);
+  lisp.eval(%(sqlite-close db));
+  lisp.eval(%(sqlite-close db));
+  failed = 0;
+  try lisp.eval(%(sqlite-db-query db "SELECT 1" nil));
+  catch %(bad-state *_): failed = 1;
+  EXPECT_INT_EQ(failed, 1);
+  lisp.eval(%(sqlite-open ":memory:"));
+  lisp.freeze();
+  failed = 0;
+  try lisp.eval(%(sqlite-open ":memory:"));
+  catch %(bad-state *_): failed = 1;
+  EXPECT_INT_EQ(failed, 1);
+  lisp.destroy();
+  EXPECT_INT_EQ(sqlite3_memory_used(), initial);
+}
+
 void sqlite_lisp_suite(void) {
+  $test.run(lisp_session_owns_stateful_database);
+
   $test.run(lisp_reads_rows_null_and_binary);
   $test.run(lisp_persists_parameters_and_reports_errors);
 }

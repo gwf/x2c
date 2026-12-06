@@ -2,6 +2,7 @@
 
 #include "task.x"
 #include "json.x"
+#include "time.x"
 #include "regex.x"
 #include "test-support.x"
 #include "test-macros.x"
@@ -663,7 +664,32 @@ static void task_small_stack_bounds_library_recursion(void) {
   EXPECT_INT_EQ(sequence_matched, 1);
 }
 
+static void task_monotonic_sleep_and_yield(void) {
+  $test.scoped();
+  Array steps = auto [];
+  Task.run([
+    %!(void) => {
+      steps.push(1);
+      Task.yield();
+      steps.push(3);
+      Time.sleep(Duration.milliseconds(10));
+      steps.push(5);
+      return void;
+    },
+    %!(void) => {
+      steps.push(2);
+      Task.sleep(1);
+      steps.push(4);
+      return void;
+    }
+  ]);
+  EXPECT_INT_EQ(steps.len(), 5);
+  for (int i = 0; i < steps.len(); i++) EXPECT_INT_EQ(steps[i].integer(), i + 1);
+}
+
 void task_suite(void) {
+  $test.run(task_monotonic_sleep_and_yield);
+
   $test.run(task_configured_stack_sizes_and_invalid_settings);
   $test.run(task_small_stack_bounds_library_recursion);
   $test.run(task_empty_batch_has_no_completion);
