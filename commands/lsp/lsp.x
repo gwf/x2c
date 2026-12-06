@@ -8,6 +8,7 @@
 #include "completion.x"
 #include "symbols.x"
 #include "references.x"
+#include "actions.x"
 #include "json.x"
 #include <poll.h>
 #include <errno.h>
@@ -42,7 +43,14 @@ int lsp_serve(int resume) {
   if (resume >= 0) _restore(server, resume);
   server.baseline = _retained_bytes();
   while (!server.exiting) {
-    if (!server.queued.len() && !server.eof) _receive(server);
+    if (!server.queued.len() && !server.eof) {
+      if (server.initialized && !server.shutdown && !_waiting() &&
+          server.workspace.index_next()) {
+        if (!_waiting()) _checkpoint(server);
+        continue;
+      }
+      _receive(server);
+    }
     while (!server.eof && _waiting()) _receive(server);
     if (server.queued.len()) {
       Map message = server.queued[0];
@@ -164,6 +172,7 @@ static void _dispatch(Server &server, Map message) {
     case "textDocument/didSave": _save(server, params); return;
     case "textDocument/didClose": _close(server, params); return;
     case "workspace/didChangeWatchedFiles": _watched(server, params); return;
+    case "textDocument/codeAction": _actions(server, id, params); return;
     case "textDocument/hover": _query(server, id, params, 0); return;
     case "textDocument/definition": _query(server, id, params, 1); return;
     case "textDocument/completion": _completion(server, id, params); return;
@@ -192,6 +201,7 @@ static void _initialize(Server &server, Var id, Map params) {
                          save: {includeText: Json.bool(1)}},
       definitionProvider: Json.bool(1), hoverProvider: Json.bool(1),
       completionProvider: {triggerCharacters: [".", ">", "$"]},
+      codeActionProvider: {codeActionKinds: ["quickfix"]},
       documentSymbolProvider: Json.bool(1),
       workspaceSymbolProvider: Json.bool(1),
       referencesProvider: Json.bool(1), renameProvider: Json.bool(1)},
@@ -296,6 +306,18 @@ static Cursor _cursor(Server &server, Map params, int analyze) {
     server.workspace.text(path), params.getdefault("position", {}).map())
     : 0;
   return (Cursor) {.path = path, .offset = offset};
+}
+
+static void _actions(Server &server, Var id, Map params) {
+  Map context = params["context"];
+  Array only = context.getdefault("only", []);
+  if (only.len() && !only.contains("quickfix")) {
+    _reply(server, id, []);
+    return;
+  }
+  String path = server.workspace.retain(_document(params));
+  Map range = server.workspace.retain(params["range"]);
+  _reply(server, id, server.workspace.actions(path, range));
 }
 
 static void _completion(Server &server, Var id, Map params) {

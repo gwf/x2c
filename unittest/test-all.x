@@ -38,6 +38,7 @@ void match_suite(void);
 void match_stmt_suite(void);
 void match_logic_suite(void);
 void match_binder_contract_suite(void);
+void ffi_suite(void);
 void file_suite(void);
 void exception_suite(void);
 void error_suite(void);
@@ -111,6 +112,7 @@ int main(int argc, char **argv) {
   $test.suite(match_stmt_suite);
   $test.suite(match_logic_suite);
   $test.suite(match_binder_contract_suite);
+  $test.suite(ffi_suite);
   $test.suite(file_suite);
   $test.suite(array_suite);
   $test.suite(typed_array_suite);

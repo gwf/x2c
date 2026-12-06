@@ -6,7 +6,9 @@
  */
 
 #include "curl-822.h"
-#include "cleanup.x"
+#include "ffi.x"
+
+$ffi.handle(CurlMulti, CURLM *, curl_multi_cleanup);
 
 typedef struct CurlEasy *CurlEasy;
 typedef struct CurlResponse *CurlResponse;
@@ -65,8 +67,7 @@ static typedef struct CurlStream {
   CurlStreamFn consume;
   Var data;
   size_t written;
-  Symbol cause;
-  List detail;
+  FfiBoundary boundary;
 } CurlStream;
 
 static struct CurlEasy {
@@ -190,22 +191,17 @@ static size_t _curl_spill(
 static size_t _curl_stream(
   char *data, size_t size, size_t count, void *context) {
   CurlStream *stream = context;
-  if (!stream || !stream.consume || stream.cause) return 0;
+  if (!stream || !stream.consume || stream.boundary.cause) return 0;
   if (size && count > SIZE_MAX / size) {
-    stream.cause = <size-limit>;
+    stream.boundary.cause = <size-limit>;
     return 0;
   }
   size_t length = size * count;
   if (!length) return 0;
-  try {
+  $ffi.callback(stream.boundary, 0, {
     Bytes chunk = auto Bytes.new(1).append(data, length);
     stream.consume(chunk, stream.data);
-  }
-  catch %(?cause *detail): {
-    stream.cause = cause;
-    stream.detail = Error.snapshot(detail);
-    return 0;
-  }
+  });
   stream.written += length;
   return length;
 }
@@ -560,6 +556,7 @@ static void _curl_transfer_begin(
   transfer.body.limit = easy.body_limit;
   transfer.headers.limit = 256 * 1024;
   transfer.sink.file = path ? File.open(path, "wb") : NULL;
+  if (consume) transfer.stream.boundary = FfiBoundary.begin();
   transfer.stream.consume = consume;
   transfer.stream.data = stream_data;
   for (struct curl_slist *node = easy.headers; node; node = node->next)
@@ -613,10 +610,7 @@ static CurlResponse _curl_transfer_finish(
       (transfer.sink.file && fflush(transfer.sink.file))) {
     $error.curl.download_write(path, easy.url);
   }
-  if (transfer.stream.cause) {
-    Symbol cause = transfer.stream.cause;
-    Error.raise(cause, transfer.stream.detail);
-  }
+  transfer.stream.boundary.reraise();
   if (result != CURLE_OK) _curl_raise(easy, operation, result);
 
   CurlResponse response = xcalloc(1, sizeof(struct CurlResponse));
@@ -784,7 +778,8 @@ CurlBatch CurlEasy.request_all(
 
   int width = maximum < batch.count ? maximum : batch.count;
   CurlSlot *slots = xcalloc(width, sizeof(CurlSlot));
-  CURLM *multi = curl_multi_init();
+  CurlMulti owner = auto CurlMulti.wrap(curl_multi_init());
+  CURLM *multi = owner.native();
   if (!multi)
     raise %(alloc-fail (library "libcurl") (operation "multi_init"));
   defer {
@@ -794,7 +789,6 @@ CurlBatch CurlEasy.request_all(
       _curl_transfer_close(slots[i].transfer);
       slots[i].easy.free();
     }
-    curl_multi_cleanup(multi);
   }
   for (int i = 0; i < width; i++) slots[i].easy = _curl_duplicate(easy);
 

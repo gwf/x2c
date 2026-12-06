@@ -382,7 +382,7 @@ static void _constant_output_runs(Lint l):
     run = 0
 
 /* `!(value is Type)`, which the language spells `value is not Type`. */
-static void _negated_is(Lint l):
+void Lint.language_tokens(Lint l):
   for (int at = 0; at + 1 < l.count; at++):
     if l.tokens[at].text != "!" || l.tokens[at + 1].type != <"(">: continue
     int close = l.partner[at + 1], depth = 0, is = 0, other = 0
@@ -403,7 +403,7 @@ void Lint.token_rules(Lint l):
   _lines(l)
   _operator_spacing(l)
   _prose_rules(l)
-  _negated_is(l)
+  l.language_tokens()
   if l.layout: return
   _wrapping(l)
   _braces(l)

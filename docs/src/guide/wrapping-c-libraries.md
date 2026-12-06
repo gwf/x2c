@@ -198,6 +198,14 @@ the region. Keep the explicit `free` method either way: it clears the native
 field, so after an early release the finalizer does nothing. See [attaching a
 finalizer](memory.md#attaching-a-finalizer).
 
+For a record that owns one native pointer, include `ffi.x` and write
+`$ffi.handle(FeedParser, feed_parser *, feed_close);`. Calling
+`FeedParser.wrap(pointer)` transfers ownership to the current scope.
+`handle.native()` borrows the pointer. Both `handle.close()` and
+`handle.free()` release it once. The scope finalizer covers any handle still
+open. Pass `1` as the fourth macro argument to enable boxing with
+`$var.tag(FeedParser)`.
+
 Adopt `Cleanup(T)` beside the type so initializer `auto` can release it.
 Without participation, the managed initializer adds no cleanup and the caller
 must arrange the release separately.
@@ -400,6 +408,13 @@ Expected absence is not a failure. No match, exhausted iteration, a missing
 key, and a timeout's "no event yet" all stay on the return value. `feed_next`
 returning 0 above ends the loop instead of raising, and `Regexp.match` returns
 an empty result instead of an error.
+
+For synchronous callbacks on the calling thread, create a `FfiBoundary`
+with `FfiBoundary.begin()` before the native call. Inside the callback,
+`$ffi.callback(boundary, failure_status, { ... });` saves the first error
+and returns the failure status to C. Call `boundary.reraise()` after the
+native operation returns. Keep the boundary and its calling context alive
+through both calls.
 
 An `Error` must never unwind through a C frame. When the library calls you
 back, `catch` at the boundary, record what has to survive, return a status the

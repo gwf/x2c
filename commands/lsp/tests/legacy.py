@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-legacy-") as temporary:
     client = Client(root, directory, ["translate", str(source)])
     try:
         client.opened(source, text)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         assert definition(client, source, text, "value++")["range"]["start"] == {
             "line": 2, "character": 8}
         assert definition(client, source, text, "value", True)["range"]["start"] == {
@@ -40,29 +40,29 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-legacy-") as temporary:
         client.opened(helper, macro, "c")
         client.opened(kept, included, "c")
         client.opened(source, text)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         found = definition(client, source, text, "supplied")
         assert found["uri"] == kept.as_uri(), found
         assert found["range"]["start"] == position(included, "supplied"), found
         same_file = macro + "$keep(int supplied);\n"
         client.opened(kept, same_file, "c")
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         found = definition(client, source, text, "supplied")
         assert found["range"]["start"] == position(same_file, "supplied"), found
         client.opened(kept, "\n\n" + same_file, "c")
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         found = definition(client, source, text, "supplied")
         assert found["range"]["start"]["line"] == 3, found
         assert not kept.exists(), "unsaved include was written to disk"
         dropped = ('macro Unit $drop(Decl $target) {}\n$drop(int erased);\n'
                    'int erased;\nint main(void) { return erased; }\n')
         client.opened(source, dropped)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         assert definition(client, source, dropped, "erased") is None
         client.opened(source, "int main(void) {")
-        assert client.diagnostics()
+        assert client.compiler_diagnostics()
         client.opened(source, "int main(void) { return 0; }\n")
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
     finally:
         client.close()
 
@@ -78,7 +78,7 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-legacy-") as temporary:
     try:
         client.opened(entry, "\nint answer(void);\n", "c")
         client.opened(source, text)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         found = definition(client, source, text, "answer")
         assert found["uri"] == entry.as_uri(), found
         assert found["range"]["start"] == {"line": 1, "character": 4}, found
@@ -93,11 +93,11 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-legacy-") as temporary:
     client = Client(root, directory, ["translate", str(source)])
     try:
         client.opened(source, text)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         client.opened(macro_file, "macro Expression $twice($value) => (", "c")
-        assert client.diagnostics()
+        assert client.compiler_diagnostics()
         client.opened(macro_file, macro, "c")
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         assert macro_file.read_text() == macro
     finally:
         client.close()
@@ -109,11 +109,11 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-legacy-") as temporary:
     client = Client(root, directory, ["translate", "--live-symbols", str(source)])
     try:
         client.opened(source, text)
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         client.opened(directory / "unrelated.x", "int unrelated;", "c")
         assert "int answer" in client.hover(source, 1, 25)["contents"]["value"]
         client.opened(header, "\nint answer;\n", "c")
-        assert client.diagnostics() == []
+        assert client.compiler_diagnostics() == []
         assert client.hover(source, 1, 25) is None
         assert header.read_text() == "int answer;\n"
     finally:

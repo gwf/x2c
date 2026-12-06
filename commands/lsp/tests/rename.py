@@ -63,7 +63,7 @@ def check_case(root, directory, texts, inputs, selections, manifest=True):
     try:
         for name in inputs:
             client.opened(directory / name, texts[name])
-            assert client.diagnostics() == []
+            assert client.compiler_diagnostics() == []
         for index, (name, needle, new_name, count) in enumerate(selections):
             response = client.request("textDocument/rename", {
                 "textDocument": {"uri": (directory / name).as_uri()},

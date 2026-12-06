@@ -76,20 +76,7 @@ static Map _reference_query(LspWorkspace w, String path, int offset) {
   List binding = row[3], source_key =
     w.unit.compiler.fact(%(src-key $binding));
   List key = source_key ? source_key.cadr() : NULL;
-  Array inputs = [];
-  String manifest = w.request.project_manifest();
-  if (manifest && w.request.command == <build> && !w.request.inputs) {
-    for (ProjectBuild node = ProjectBuild.plan(w.request); node;
-         node = node.next)
-      foreach (String input in node.request.inputs)
-        if (Path.is_x2c_source(input)) inputs.push(Path.absolute(input));
-  }
-  // lint: allow one-statement-braces ST-1: braces bind the else below
-  else if (manifest) {
-    foreach (String input in w.frontend.request.inputs)
-      if (Path.is_x2c_source(input)) inputs.push(Path.absolute(input));
-  }
-  else inputs.push(path);
+  Array inputs = w.project_inputs(path);
   Map query = {"target": $(target[0], target[1], target[2]),
     "declaration": _reference_location(w, target), "inputs": inputs,
     "selection": _reference_location(w, row),

@@ -32,7 +32,8 @@ selected target input during one request.
 
 Document symbols list authored function and type definitions physically in
 the requested file. Workspace symbols search cached definitions of documents
-already analyzed. References and rename match definitions across selected
+already analyzed. Between messages the server indexes one pending target input
+at a time. References and rename match definitions across selected
 target inputs and their build dependencies; without a manifest they search
 only the current document.
 Rename requires a physical definition inside the workspace. Syntax coloring
@@ -53,7 +54,10 @@ checkpoints; one analysis or input burst can exceed it.
 
 Protocol messages use `Content-Length` framing. Compiler output goes to stderr.
 `shutdown` returns a null result; `exit` terminates the process. EOF also exits.
-The command does not index the workspace in the background or run a C compiler.
+The server reports language lint rules and four fixable idioms as Hints.
+Request a Quick Fix for a hint to translate the original and edited overlays.
+An edit is available when both translations emit identical C and headers.
+Native CPP modes require disk sources and omit overlay fixes.
 
 Run `commands/lsp/tests/run.sh` after building the command for the framed
 protocol smoke test. `make commands-check` includes that test.
