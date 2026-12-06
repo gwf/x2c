@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/rewrite-closed-defer.x:3:1: macro: unsupported rewrite pattern
+  $rewrite(%(defer *))
+  ^
+  note: in expansion of 'rewrite' defined at lib/rewrite.x:<line>:<column>
+
