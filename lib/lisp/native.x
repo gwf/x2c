@@ -15,37 +15,7 @@ $lisp.native.declarations();
 $x2c.foreign.alias(lisp_native_targets)
 static Map _library_targets(void);
 static macro Expression $lisp.callback.target.map() => $_x2c_target_map(%(
-  (_list_map (as List_map))
-  (_list_filter (as List_filter))
-  (_list_any (as List_any))
-  (_list_all (as List_all))
-  (_list_map2 (as List_map2))
-  (_list_sort_by (as List_sort_by))
-  (_list_sort_with (as List_sort_with))
-  (_list_zip_with (as List_zip_with))
-  (_list_foldl (as List_foldl))
-  (_list_find (as List_find))
-  (_array_map (as Array_map))
-  (_array_map2 (as Array_map2))
-  (_array_sort_by (as Array_sort_by))
-  (_array_sort_with (as Array_sort_with))
-  (_array_foldl (as Array_foldl))
-  (_array_find (as Array_find))
-  (_string_map (as String_map))
-  (_string_filter (as String_filter))
-  // Iterator operations are declared `meta` in iter.x and adopted with
-  // `meta protocol` in protocols.x, which generates their `_into` targets.
-  // One that takes a callback binds here through its adapter.
   (_iter_init (as Iter_init))
-  (_iter_map_into (as Iter_map_into))
-  (_iter_filter_into (as Iter_filter_into))
-  (_iter_zip_with_into (as Iter_zip_with_into))
-  (_iter_map2_into (as Iter_map2_into))
-  (_iter_scan_into (as Iter_scan_into))
-  (_iter_any (as Iter_any))
-  (_iter_all (as Iter_all))
-  (_iter_foldl (as Iter_foldl))
-  (_iter_find (as Iter_find))
   (_predicate_list_filter (as Lisp_List_filter))
   (_predicate_list_any (as Lisp_List_any))
   (_predicate_list_all (as Lisp_List_all))
@@ -58,7 +28,64 @@ static macro Expression $lisp.callback.target.map() => $_x2c_target_map(%(
   (_predicate_iter_find (as Lisp_Iter_find))
 ));
 
-static Map callback_targets = $lisp.callback.target.map();
+static macro Expression $lisp.unary.targets() => $_x2c_target_map(%(
+  (List_map) (List_filter) (List_any)
+  (List_all) (List_sort_by) (List_find)
+  (Array_map) (Array_sort_by) (Array_find)
+  (String_map) (String_filter) (Iter_map (as Iter_map_into))
+  (Iter_filter (as Iter_filter_into)) (Iter_any) (Iter_all)
+  (Iter_find)
+));
+
+static macro Expression $lisp.binary.targets() => $_x2c_target_map(%(
+  (List_map2) (List_sort_with) (List_zip_with)
+  (List_foldl) (Array_map2) (Array_sort_with)
+  (Array_foldl) (Iter_zip_with (as Iter_zip_with_into))
+  (Iter_map2 (as Iter_map2_into))
+  (Iter_scan (as Iter_scan_into)) (Iter_foldl)
+));
+
+static Map callback_targets = _callback_targets();
+
+static Map _callback_targets(void) {
+  Map targets = $lisp.callback.target.map();
+  _fixed_targets(targets, $lisp.unary.targets(), 1);
+  _fixed_targets(targets, $lisp.binary.targets(), 2);
+  return targets;
+}
+
+/* A collection binding accepts the original Lisp callable and supplies a
+   fixed-arity Func to its native operation. Retained iterator callbacks
+   expose that signature and validate arguments from left to right. */
+static typedef struct FixedCallback {
+  Func target;
+  int slot, arity, count;
+} FixedCallback;
+
+static void _fixed_targets(Map targets, Map native, int arity) {
+  foreach ((String name, Func target) in native) {
+    List signature = target.signature();
+    List params = signature.car().list().cadr();
+    int slot = params.index(%("Func"));
+    FixedCallback call = { target, slot, arity, params.len() };
+    auto Array types = params.array();
+    types[slot] = %("Var");
+    List exposed = types;
+    targets[name] = Func.new_context(
+      _apply_fixed, %((func $exposed) @(signature.cdr())), &call, sizeof call);
+  }
+}
+
+static Var _apply_fixed(Func binding, const FuncArg *argv) {
+  const FixedCallback *call = binding.context();
+  FuncArg args[call->count];
+  memcpy(args, argv, sizeof args);
+  Var value = x2c_func_value_argument(binding, argv, call->slot, <var>);
+  Func callback = call->arity == 1 ? _unary_callback(value)
+                                   : _binary_callback(value);
+  args[call->slot] = FuncArg.value(callback);
+  return call->target.apply(call->count, args);
+}
 
 module Func _native_target(String name) {
   Var target;
@@ -68,60 +95,6 @@ module Func _native_target(String name) {
 }
 
 // callback targets
-
-static List _list_map(List values, Var callable) =>
-  values.map(_unary_callback(callable));
-
-static List _list_filter(List values, Var callable) =>
-  values.filter(_unary_callback(callable));
-
-static int _list_any(List values, Var callable) =>
-  values.any(_unary_callback(callable));
-
-static int _list_all(List values, Var callable) =>
-  values.all(_unary_callback(callable));
-
-static List _list_map2(List left, List right, Var callable) =>
-  left.map2(right, _binary_callback(callable));
-
-static List _list_sort_by(List values, Var callable) =>
-  values.sort_by(_unary_callback(callable));
-
-static List _list_sort_with(List values, Var callable) =>
-  values.sort_with(_binary_callback(callable));
-
-static List _list_zip_with(List left, List right, Var callable) =>
-  left.zip_with(right, _binary_callback(callable));
-
-static Var _list_foldl(List values, Var seed, Var callable) =>
-  values.foldl(seed, _binary_callback(callable));
-
-static Var _list_find(List values, Var callable) =>
-  values.find(_unary_callback(callable));
-
-static Array _array_map(Array values, Var callable) =>
-  values.map(_unary_callback(callable));
-
-static Array _array_map2(Array left, Array right, Var callable) =>
-  left.map2(right, _binary_callback(callable));
-
-static Array _array_sort_by(Array values, Var callable) =>
-  values.sort_by(_unary_callback(callable));
-
-static Array _array_sort_with(Array values, Var callable) =>
-  values.sort_with(_binary_callback(callable));
-
-static Var _array_foldl(Array values, Var seed, Var callable) =>
-  values.foldl(seed, _binary_callback(callable));
-
-static Var _array_find(Array values, Var callable) =>
-  values.find(_unary_callback(callable));
-
-static String _string_map(String value, Var callable) =>
-  value.map(_unary_callback(callable));
-
-static String _string_filter(String value, Var callable) =>
-  value.filter(_unary_callback(callable));
 
 /* A Lisp call gets fresh Iter storage from `C.iterator.call`. Only a
    callable argument needs this session's Func bridge. */
@@ -139,35 +112,6 @@ static Iter _iter_init(
 static int _iter_next(Iter iter, Var *out) =>
   iter.aux.apply_values(iter, Var.new(<var*>, out)).int();
 
-static Iter _iter_map_into(
-  Iter iter, Var callable, Iter destination) =>
-  iter.map(_unary_callback(callable), destination);
-
-static Iter _iter_filter_into(
-  Iter iter, Var callable, Iter destination) =>
-  iter.filter(_unary_callback(callable), destination);
-
-static Iter _iter_zip_with_into(
-  Iter left, Iter right, Var callable, Iter destination) =>
-  left.zip_with(right, _binary_callback(callable), destination);
-
-static Iter _iter_map2_into(
-  Iter left, Iter right, Var callable, Iter destination) =>
-  left.map2(right, _binary_callback(callable), destination);
-
-static Iter _iter_scan_into(
-  Iter iter, Var seed, Var callable, Iter destination) =>
-  iter.scan(seed, _binary_callback(callable), destination);
-
-static int _iter_any(Iter iter, Var callable) =>
-  iter.any(_unary_callback(callable));
-
-static int _iter_all(Iter iter, Var callable) =>
-  iter.all(_unary_callback(callable));
-
-static Var _iter_foldl(Iter iter, Var seed, Var callable) =>
-  iter.foldl(seed, _binary_callback(callable));
-
 static Func _binary_callback(Var callable) =>
   _binary_callback_for(callable, "Lisp callback");
 
@@ -179,9 +123,6 @@ static Func _binary_callback_for(Var callable, String operation) {
     return _apply_values(session, callable, $(left, right));
   };
 }
-
-static Var _iter_find(Iter iter, Var callable) =>
-  iter.find(_unary_callback(callable));
 
 static Func _unary_callback(Var callable) {
   void *owner = _callback_owner(callable, "Lisp callback");

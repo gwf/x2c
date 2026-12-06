@@ -71,6 +71,16 @@ static void _statement_live(Prepared statement, String operation) {
   _database_live(statement.database, operation);
 }
 
+static void _drop_database(void *ptr) {
+  Database database = ptr;
+  if (database.handle) sqlite3_close_v2(database.handle);
+}
+
+static void _drop_statement(void *ptr) {
+  Prepared statement = ptr;
+  statement.free();
+}
+
 /** Opens a Scope-owned connection using SQLite's native flags.
     Free prepared statements before closing their borrowed connection.
     The wrapper and native handle are not concurrently usable.
@@ -79,9 +89,10 @@ Database Database.open_with(String filename, int flags) {
   if (!filename)
     raise %(bad-arg (library "SQLite") (operation "sqlite3_open_v2")
             (reason "null filename"));
-  Database database = xcalloc(1, sizeof(struct Database));
+  Database database = Scope.malloc_finalized(sizeof(struct Database), _drop_database);
+  database.handle = NULL;
   int ready = 0;
-  defer if (!ready && database.handle) sqlite3_close_v2(database.handle);
+  defer if (!ready) xfree(database);
   int code = sqlite3_open_v2(filename, &database.handle, flags, NULL);
   _sqlite_check(database, "sqlite3_open_v2", code);
   _sqlite_check(database, "sqlite3_extended_result_codes",
@@ -144,10 +155,10 @@ sqlite3_int64 Database.last_insert_rowid(Database database) {
 */
 Prepared Database.prepare(Database database, String sql) {
   _database_live(database, "sqlite3_prepare_v2");
-  Prepared statement = xcalloc(1, sizeof(struct Prepared));
-  statement.database = database;
+  Prepared statement = Scope.malloc_finalized(sizeof(struct Prepared), _drop_statement);
+  *statement = (struct Prepared) { .database = database };
   int ready = 0;
-  defer if (!ready && statement.handle) sqlite3_finalize(statement.handle);
+  defer if (!ready) xfree(statement);
   const char *tail = NULL;
   _sqlite_check(database, "sqlite3_prepare_v2",
     sqlite3_prepare_v2(database.handle, sql ? sql : "", -1,
@@ -399,9 +410,30 @@ Var Database.transaction(Database database, Func callback) {
 }
 
 
+$lisp.binding(sqlite_lisp, "sqlite-open")
+static Database _lisp_open(String path) {
+  auto {
+    Database db = Database.open(path);
+    Lisp.active().own(db);
+    return db;
+  }
+}
+
+$lisp.binding(sqlite_lisp, "sqlite-close")
+static void _lisp_close(Database db) { db.close(); }
+
+$lisp.binding(sqlite_lisp, "sqlite-transaction")
+static Var _lisp_transaction(Database db, Func callback) =>
+  db.transaction(callback);
+
 $lisp.binding(sqlite_lisp, "sqlite-query")
 static List _lisp_sqlite_query(String path, String sql, List parameters) {
   Database db = auto Database.open(path);
+  return _lisp_db_query(db, sql, parameters);
+}
+
+$lisp.binding(sqlite_lisp, "sqlite-db-query")
+static List _lisp_db_query(Database db, String sql, List parameters) {
   Prepared statement = auto db.prepare(sql);
   statement.bind(@parameters);
   List rows = NULL;
@@ -413,6 +445,11 @@ $lisp.binding(sqlite_lisp, "sqlite-execute")
 static long long _lisp_sqlite_execute(
   String path, String sql, List parameters) {
   Database db = auto Database.open(path);
+  return _lisp_db_execute(db, sql, parameters);
+}
+
+$lisp.binding(sqlite_lisp, "sqlite-db-execute")
+static long long _lisp_db_execute(Database db, String sql, List parameters) {
   Prepared statement = auto db.prepare(sql);
   statement.bind(@parameters);
   statement.execute();
@@ -456,10 +493,9 @@ static List _lisp_sqlite_bytes_list(Var value) {
   return result.reverse();
 }
 
-/** Installs query, execute, NULL, and byte operations into `lisp`.
-    Queries return Lists of copied positional row Lists. Each call opens and
-    closes its own database connection; use a filename to retain changes
-    between calls. Returned Bytes belong to the active Scope.
+/** Installs the session-owned connection and transaction operations, filename
+    query and execute shortcuts, and NULL and byte conversions into `lisp`.
+    Queries return Lists of copied positional row Lists.
 */
 void SqliteLisp.install(Lisp lisp) {
   $lisp.install(lisp, sqlite_lisp);

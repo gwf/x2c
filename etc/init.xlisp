@@ -18,8 +18,15 @@
 (def string? (bind "lisp_string" nil))
 (def symbol? (bind "lisp_symbol" nil))
 (def procedure? (bind "lisp_procedure" nil))
-(def reverse (bind "List_reverse" nil))
-(def length (bind "List_len" nil))
+(def reverse (bind "lisp_reverse" nil))
+(def length (bind "lisp_len" nil))
+(def ref (bind "Var_getindex" nil))
+(def get ref)
+(def keys (bind "lisp_keys" nil))
+(def values (bind "lisp_values" nil))
+(def contains? (bind "lisp_contains" nil))
+(def array? (bind "lisp_array" nil))
+(def map? (bind "lisp_map_p" nil))
 (def _match (bind "List_match" nil))
 (def match-replace (bind "lisp_match_replace" nil))
 (def search (bind "List_search" nil))
@@ -151,28 +158,21 @@
 (def _binders (bind "lisp_binders" nil))
 (def _binder-lets (bind "lisp_binder_lets" nil))
 
-// These callbacks run before the Func runtime is installed. They read
-// through private names so a session that redefines car, cdr, or cons
-// keeps them working.
+// Keep the original binding names available to existing programs.
 (def List_car car)
 (def List_cdr cdr)
 (def Var_cons cons)
-(def List_reverse reverse)
-(defun _filter-onto (keep values kept)
-  (if (equal? values nil) (List_reverse kept)
-      (_filter-onto keep (List_cdr values)
-                    (if (equal? (keep (List_car values)) nil) kept
-                        (Var_cons (List_car values) kept)))))
-(defun filter (keep values) (_filter-onto keep values nil))
-(defun _map-onto (procedure values mapped)
-  (if (equal? values nil) (List_reverse mapped)
-      (_map-onto procedure (List_cdr values)
-                 (Var_cons (procedure (List_car values)) mapped))))
-(defun map (procedure values) (_map-onto procedure values nil))
+(def List_reverse (bind "List_reverse" nil))
+
+(def _map-items (bind "lisp_map_items" nil))
+(def _filter-items (bind "lisp_filter_items" nil))
+(def _fold-items (bind "lisp_fold_items" nil))
+(defun map (procedure values)
+  (if (equal? values nil) nil (_map-items procedure values)))
+(defun filter (procedure values)
+  (if (equal? values nil) nil (_filter-items procedure values)))
 (defun foldl (procedure initial values)
-  (if (equal? values nil) initial
-      (foldl procedure (procedure initial (List_car values))
-             (List_cdr values))))
+  (if (equal? values nil) initial (_fold-items procedure initial values)))
 (def reduce foldl)
 
 // File operations and recursive list algorithms
@@ -375,3 +375,21 @@
   Var.cadaar Var.cadadr Var.cadar Var.caddar Var.cadddr Var.cdaaar
   Var.cdaadr Var.cdaar Var.cdadar Var.cdaddr Var.cdadr Var.cdar Var.cddaar
   Var.cddadr Var.cddar Var.cdddar)
+
+
+// Optional standard library targets
+
+(_natives Json.parse Args.parse Random.uuid_v4
+  Url.parse Url.str Url.parse_query Url.format_query
+  Time.now Time.from_unix Time.parse Time.str Time.plus Time.since Time.compare
+  Time.unix_seconds Time.utc Time.local Time.format Time.format_local
+  Time.monotonic Time.sleep Duration.seconds Duration.total_seconds DateTime.str
+  String.base64_encode String.base64_decode String.base64_decode_bytes
+  String.hex_encode String.hex_decode String.hex_decode_bytes
+  String.percent_encode String.percent_decode
+  Path.extension Path.stem Path.basename Path.dirname Path.join Path.absolute
+  Path.is_file Path.is_dir Path.exists Path.is_executable Path.size
+  Path.modified_time Path.glob Path.glob_match Path.list_dir Path.make_dirs
+  Path.copy_file Path.move_to Path.remove_file Path.symlink_to Path.copy_tree
+  Path.remove_tree Path.read_text Path.write_text Path.temp_dir)
+(def Path.walk (C.iterator.call (bind "Path_walk_into" nil) 1))

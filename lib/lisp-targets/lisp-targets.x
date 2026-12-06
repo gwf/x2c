@@ -15,6 +15,12 @@
 #pragma once
 #include "x2c.x"
 
+#include "args.x"
+#include "encoding.x"
+#include "path.x"
+#include "random.x"
+#include "time.x"
+#include "url.x"
 #include "diff.x"
 #include "digest.x"
 #include "json.x"
@@ -34,6 +40,48 @@ module {
 static macro Expression $lisp.native.target.map() =>
   $_x2c_target_map($_x2c_native_rows(<lisp>, %(
   (Var_is_void)
+  (String_base64_encode)
+  (String_base64_decode)
+  (String_base64_decode_bytes)
+  (String_hex_encode)
+  (String_hex_decode)
+  (String_hex_decode_bytes)
+  (String_percent_encode)
+  (String_percent_decode)
+  (Path_is_file)
+  (Path_is_executable)
+  (Path_size)
+  (Path_modified_time)
+  (Path_glob)
+  (Path_exists)
+  (Path_glob_match)
+  (Path_remove_file)
+  (Path_move_to)
+  (Path_remove_tree)
+  (Path_copy_tree)
+  (Path_absolute)
+  (Path_list_dir)
+  (Path_make_dirs)
+  (Path_is_dir)
+  (Path_copy_file)
+  (Path_symlink_to)
+  (Path_read_text)
+  (Path_write_text)
+  (Path_temp_dir)
+  (Time_sleep)
+  (Time_unix_seconds)
+  (Time_compare)
+  (Time_str)
+  (Time_format)
+  (Time_format_local)
+  (DateTime_str)
+  (Url_str)
+  (Url_parse_query)
+  (Url_format_query)
+  (Args_parse)
+  (Duration_total_seconds)
+  (Uuid_v4 (as Random_uuid_v4))
+  (Path_walk (as Path_walk_into))
   (Func_apply)
   (Func_signature)
   (String_try_next)
@@ -66,6 +114,16 @@ static macro Expression $lisp.native.target.map() =>
   (lisp_match_replace)
   (List_search)
   (List_search_replace)
+  (lisp_len)
+  (lisp_keys)
+  (lisp_values)
+  (lisp_reverse)
+  (lisp_contains)
+  (lisp_array)
+  (lisp_map_p)
+  (lisp_map_items)
+  (lisp_filter_items)
+  (lisp_fold_items)
   (lisp_add)
   (Var_binary)
   (lisp_compare)
@@ -184,6 +242,16 @@ static macro Expression $lisp.native.target.map() =>
   (Symbol_str)
 ), %(
   // Adapters that replace generated direct targets come last to win.
+  (_time_now (as Time_now))
+  (_time_from_unix (as Time_from_unix))
+  (_time_plus (as Time_plus))
+  (_time_parse (as Time_parse))
+  (_time_since (as Time_since))
+  (_time_utc (as Time_utc))
+  (_time_local (as Time_local))
+  (_time_monotonic (as Time_monotonic))
+  (_duration_seconds (as Duration_seconds))
+  (_url_parse (as Url_parse))
   (_list_job (as List_job))
   (_job_start (as Job_start))
   (_buffer_write_len (as Buffer_write_len))
@@ -225,3 +293,15 @@ static Buffer _buffer_write_len(Buffer buf, const char *text, size_t length) {
     raise %(bad-arg (operation "Buffer.write_len"));
   return buf.write_len(text, length);
 }
+
+/* Box value records with their declared runtime tags at the Lisp boundary. */
+static Var _time_now(void) => Time.now();
+static Var _time_from_unix(double seconds) => Time.from_unix(seconds);
+static Var _time_plus(Time t, Duration d) => Time.plus(t, d);
+static Var _time_parse(String text) => Time.parse(text);
+static Var _time_since(Time t, Time earlier) => Time.since(t, earlier);
+static Var _time_utc(Time instant) => Time.utc(instant);
+static Var _time_local(Time instant) => Time.local(instant);
+static Var _time_monotonic(void) => Time.monotonic();
+static Var _duration_seconds(double seconds) => Duration.seconds(seconds);
+static Var _url_parse(String text) => Url.parse(text);

@@ -202,6 +202,20 @@ and `length` can inspect results. The byte helpers convert between Bytes and
 Lists of integers from 0 through 255. SQL NULL remains distinct from Lisp nil.
 See [inline-lisp.x](examples/inline-lisp.x).
 
+`sqlite-open` returns a connection owned by the session. Pass it to
+`sqlite-db-query` or `sqlite-db-execute` with the SQL and parameter List.
+`sqlite-transaction` accepts a zero-argument lambda. It commits on success
+and rolls back if the callback raises. `sqlite-close` releases the connection
+early and can be called repeatedly.
+
+```lisp
+(def db (sqlite-open ":memory:"))
+(sqlite-db-execute db "CREATE TABLE item(name TEXT)" nil)
+(sqlite-transaction db
+  (lambda () (sqlite-db-execute db "INSERT INTO item VALUES (?)" '("pen"))))
+(sqlite-db-query db "SELECT name FROM item" nil)
+```
+
 ## Native profile and distribution
 
 SQLite 3.53.4 is built from its pinned amalgamation with `SQLITE_THREADSAFE=1`

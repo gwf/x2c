@@ -151,6 +151,51 @@ Var lisp_string_append_all(List strings) {
   return text;
 }
 
+/* Map callbacks receive values and preserve their keys. String callbacks
+   receive bytes, as String.map and String.filter do. */
+Var lisp_map_items(Func callback, Var items) {
+  switch (items.tag()) {
+    case <list>: return items.list().map(callback);
+    case <array>: return items.array().map(callback);
+    case <string>: return items.string().map(callback);
+    case <map>: {
+      Map result = {};
+      foreach ((Var key, Var value) in items.map())
+        result[key] = callback.apply_value(value);
+      return result;
+    }
+  }
+  raise %(bad-types (operation "map") (actual $(items.tag())));
+}
+
+Var lisp_filter_items(Func callback, Var items) {
+  Func keep = %!(Var v) => lisp_truth(callback.apply_value(v));
+  switch (items.tag()) {
+    case <list>: return items.list().filter(keep);
+    case <string>: return items.string().filter(keep);
+    case <array>: {
+      Array result = [];
+      foreach (Var value in items.array())
+        if (keep.apply_value(value)) result.push(value);
+      return result;
+    }
+    case <map>: {
+      Map result = {};
+      foreach ((Var key, Var value) in items.map())
+        if (keep.apply_value(value)) result[key] = value;
+      return result;
+    }
+  }
+  raise %(bad-types (operation "filter") (actual $(items.tag())));
+}
+
+Var lisp_fold_items(Func callback, Var initial, Var items) {
+  if (!(items.tag() in %(list array map string)))
+    raise %(bad-types (operation "foldl") (actual $(items.tag())));
+  struct Iter storage;
+  return items.iter(&storage).foldl(initial, callback);
+}
+
 static int _nil(Var value) => value == %();
 
 static Var _append2(Var left, Var right) {

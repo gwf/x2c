@@ -169,6 +169,16 @@ void Lisp.set_global(Lisp l, String name, Var value) {
 /** Borrows the session executing the current native Lisp callback. */
 Lisp Lisp.active(void) => x2c_lisp_active;
 
+/** Transfers a live Scope allocation to the session. A finalized allocation
+    releases its resource when the session is destroyed.
+    Raises `<bad-state>` for a frozen session before transferring ownership.
+*/
+void Lisp.own(Lisp lisp, void *ptr) {
+  if (!lisp) $error.entry.null("Lisp.own");
+  if (lisp.frozen) $error.global.frozen("Lisp.own");
+  Scope.move(ptr, &lisp.scope);
+}
+
 /** Borrows the storage owner for callback state retained by this session. */
 Scope *Lisp.storage(Lisp lisp) => &lisp.scope;
 

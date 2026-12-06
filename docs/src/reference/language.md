@@ -5395,6 +5395,29 @@ Lisp conditions treat only `nil` (the empty List) and `void` as false. Every
 other value is true, including numeric zero and the empty string. Thus
 `(cond (0 "yes"))` returns `"yes"`; this differs from a C condition.
 
+`len` and `length` count elements in Lists, Arrays, and Maps, or bytes in
+Strings. `ref` and `get` use the collection's native index or key.
+`contains?` tests membership. `keys` and `values` return Lists in Map
+traversal order. `array?` and `map?` test the native value type.
+`car`, `cdr`, and the tail of `cons` require a List.
+
+`map` and `filter` preserve the input collection type. For Maps the
+callback receives each value and the result retains the corresponding
+keys. For Strings the callback receives each byte. `foldl` visits the
+elements in traversal order and calls the procedure with the accumulator
+first. `reverse` returns a reversed List, Array, or String.
+
+A native function with a `Func` parameter can take a Lisp lambda. The
+callback can run while its originating session is active. Invoking the
+callback in another session raises `<bad-state>`. A package can use
+`lisp.own(ptr)` to transfer a Scope allocation to the session. The
+allocation's finalizer runs when the session closes. A frozen session
+rejects the transfer with `<bad-state>`.
+
+The standard environment also binds `Json.parse`, the `Time`, `Url`,
+and `Path` operations, String encoding and decoding for base64, hex and
+percent escapes, `Random.uuid_v4`, and `Args.parse`.
+
 Evaluation raises `<call-stack>` if nested forms or calls exhaust its stack
 allowance, or if it uses up its call budget. Tail calls avoid growing the
 stack but still spend calls, so a loop can reach the budget too. Use

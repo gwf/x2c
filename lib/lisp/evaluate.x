@@ -228,7 +228,7 @@ static Var _apply(Lisp lisp, Var callable, List raw, LispEnv env) {
   defer if (argv != narrow) xfree(argv);
   unsigned argc = 0;
   foreach (Var arg in raw) argv[argc++] = FuncArg.value(_eval(lisp, arg, env));
-  return fn.apply(argc, argv);
+  return _native_args(lisp, fn, argc, argv);
 }
 
 /* Applies `callable` to evaluated `values`. A macro, or a special form other
@@ -530,7 +530,37 @@ static Var _call_native(Lisp lisp, Func fn, List values) {
   defer if (argv != narrow) xfree(argv);
   unsigned argc = 0;
   foreach (Var value in values) argv[argc++] = FuncArg.value(value);
-  return fn.apply(argc, argv);
+  return _native_args(lisp, fn, argc, argv);
+}
+
+/* A Func slot accepts an interpreted Lambda. Variadic native consumers
+   receive a session-bound rest adapter. Other slots keep their values. */
+static Var _native_args(Lisp lisp, Func fn, unsigned count, FuncArg *args) {
+  for (unsigned i = 0; i < count; i++) {
+    Var value = args[i].data.value;
+    if (value is not <lambda>) continue;
+    List parameters = fn.signature().car().list().cadr();
+    if (parameters[i] == %("Func"))
+      args[i] = FuncArg.value(_lisp_lambda_func(lisp, value));
+  }
+  return fn.apply(count, args);
+}
+
+static typedef struct LispCallback {
+  Lisp session;
+  Var callable;
+} LispCallback;
+
+static Func _lisp_lambda_func(Lisp lisp, Var value) {
+  LispCallback state = {lisp, value};
+  return Func.new_context(
+    _call_rest, %((func ((.... "List"))) "Var"), &state, sizeof state);
+}
+
+static Var _call_rest(Func fn, const FuncArg *args) {
+  const LispCallback *state = fn.context();
+  if (x2c_lisp_active != state->session) $error.callback.wrong("Lisp callback");
+  return _apply_values(state->session, state->callable, args[0].data.value);
 }
 
 static Var _special_quote(List args) {
