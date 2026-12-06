@@ -22,7 +22,7 @@
     },
     {
       "path": "patches/hover-help.patch",
-      "sha256": "fa1e59c576cdce3f415b9b2982f60491997872a35498f8d4525eeb0830471e0a"
+      "sha256": "5ada25415c433fe6474d454324442c9207a13c2cc11f633b421ab3179a63fb18"
     }
   ],
   "steps": [

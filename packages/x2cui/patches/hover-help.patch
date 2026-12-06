@@ -66,7 +66,7 @@
  
  /** Hover starts cold until a tooltip has actually appeared. */
  void cui_tooltip(cui_ctx *ui, const char *text) {
-@@ -454,6 +495,8 @@
+@@ -454,6 +494,8 @@
      cui__tooltip_state *tt = cui__tooltip_get(ui);
      bool hovered = ui->hot == anchor && ui->active == 0 && !ui->mdown[0];
      if (hovered) {
@@ -75,11 +75,7 @@
          if (ui->tooltip_id != anchor) {
              ui->tooltip_id = anchor;
              ui->hover_start = ui->time;
-@@ -478,10 +521,12 @@
- void cui__tooltip_passive(cui_ctx *ui, cui_id anchor, const char *text) {
-     cui__tooltip_state *tt = cui__tooltip_get(ui);
-     if (tt->visible && !tt->passive) return;
-     if (ui->active != 0) return;
+@@ -482,6 +524,8 @@
      /* callers test the pointer against a plain rect; a menu, popover or dialog
       * open above that rect owns the pointer, so its label stays quiet */
      if (ui->hot_layer != ui->current_layer) return;
@@ -88,7 +84,7 @@
      if (ui->tooltip_id != anchor) { ui->tooltip_id = anchor; ui->hover_start = ui->time; }
      bool warm = tt->last_shown > 0 && ui->time - tt->last_shown < 0.4;
      float delay = warm ? 0.0f : 0.7f;
-@@ -497,6 +542,9 @@
+@@ -497,6 +541,9 @@
  
  static void cui__tooltip_render(cui_ctx *ui) {
      cui__tooltip_state *tt = cui__tooltip_get(ui);
