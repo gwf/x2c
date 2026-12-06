@@ -82,6 +82,20 @@ typedef struct TextField {
 */
 typedef struct View *View;
 
+/** An immutable row of View.components, also readable as ordinary Lisp data. */
+typedef List ViewComponentInfo;
+inline String ViewComponentInfo.name(ViewComponentInfo row) => row[0];
+inline int ViewComponentInfo.block(ViewComponentInfo row) => row[1].int();
+inline List ViewComponentInfo.arguments(ViewComponentInfo row) => row[2];
+inline List ViewComponentInfo.options(ViewComponentInfo row) => row[3];
+inline int ViewComponentInfo.reports(ViewComponentInfo row) => row[4].int();
+
+/** A component argument or option described by name, kind and enum members. */
+typedef List ViewOptionInfo;
+inline String ViewOptionInfo.name(ViewOptionInfo row) => row[0];
+inline String ViewOptionInfo.kind(ViewOptionInfo row) => row[1];
+inline List ViewOptionInfo.members(ViewOptionInfo row) => row.cddr();
+
 /** Names the installer of the tree functions for a Lisp session. */
 typedef enum ViewLisp {
   VIEWLISP_NAMESPACE

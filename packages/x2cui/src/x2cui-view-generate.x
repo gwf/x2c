@@ -34,7 +34,7 @@
     thread that draws.
 */
 
-#include "x2cui-options.x"
+#include "x2cui-generate.x"
 
 // generated draw functions
 
@@ -42,7 +42,7 @@
    method names: `cui_button_ex` is `button`, `cui_row_begin` is `row`. */
 meta static List _view_functions = %(
   "cui_box_begin" "cui_row_begin" "cui_column_begin" "cui_card_begin"
-  "cui_scroll_begin" "cui_text_ex" "cui_heading" "cui_label" "cui_muted"
+  "cui_grid_begin" "cui_stack_begin" "cui_scroll_begin" "cui_text_ex" "cui_heading" "cui_label" "cui_muted"
   "cui_code" "cui_kbd" "cui_link" "cui_separator" "cui_spacer"
   "cui_button_ex" "cui_checkbox_ex" "cui_switch_ex" "cui_radio_ex"
   "cui_slider_ex" "cui_number_ex" "cui_input_ex" "cui_textarea_ex"
@@ -60,25 +60,44 @@ meta static String _view_component(String function) {
   return name.endswith("_begin") ? name[:name.len() - 6] : name;
 }
 
+/* How a tree gives a value of the C type `type`: "size", "color",
+   "text", "enum", "bool", or "number"; NULL for a type it cannot give. */
+meta static String _view_kind(Type type) {
+  if (type ~= %("cui_size")) return "size";
+  if (type ~= %("cui_color")) return "color";
+  if (Type.is_text(type)) return "text";
+  Type resolved = Type.resolve(type);
+  if (resolved ~= %(enum *)) return "enum";
+  if (_view_spelled(resolved, "(\"bool\")")) return "bool";
+  return Type.numeric(resolved) ? "number" : NULL;
+}
+
 /* The expression that converts the Var `value` to the C type `type`, or
    NULL for a type a tree cannot give. */
 meta static List _view_convert(Type type, List value) {
-  if (type ~= %("cui_size")) return $!( _view_size($value) );
-  if (type ~= %("cui_color")) return $!( _view_color($value) );
-  if (Type.is_text(type)) return $!( _view_string($value) );
-  Type resolved = Type.resolve(type);
-  if (resolved ~= %(enum *)) {
-    List members = Type.members(resolved);
-    int count = members.len();
-    List names = x2cui_member_names(members);
-    List constants = x2cui_member_constants(members);
-    return $!( ($type) _view_member(
-      $value, (const char *const[]){ @names }, (int[]){ @constants },
-      $count) );
-  }
-  if (_view_spelled(resolved, "(\"bool\")"))
-    return $!( _view_number($value) != 0 );
-  return Type.numeric(resolved) ? $!( ($type) _view_number($value) ) : NULL;
+  String kind = _view_kind(type);
+  if (!kind) return NULL;
+  if (kind == "size") return $!( _view_size($value) );
+  if (kind == "color") return $!( _view_color($value) );
+  if (kind == "text") return $!( _view_string($value) );
+  if (kind == "bool") return $!( _view_number($value) != 0 );
+  if (kind == "number") return $!( ($type) _view_number($value) );
+  List members = Type.members(Type.resolve(type));
+  int count = members.len();
+  List names = x2cui_member_names(members);
+  List constants = x2cui_member_constants(members);
+  return $!( ($type) _view_member(
+    $value, (const char *const[]){ @names }, (int[]){ @constants },
+    $count) );
+}
+
+/* One row of `x2cui_view_table` for a value named `name` of type `type`:
+   its name, its kind, and an enum's member names. */
+meta static List _view_described(String name, Type type) {
+  String kind = _view_kind(type);
+  if (kind != "enum") return %($name $kind);
+  List names = x2cui_member_names(Type.members(Type.resolve(type)));
+  return %($name $kind @names);
 }
 
 /* The function that sets one field of the option record `record` from a
@@ -107,6 +126,17 @@ meta static List _view_setter(String record) {
     } };
 }
 
+// Whether the option record `record` has an `id` field.
+meta static int _view_has_id(Type record) {
+  foreach (List field in Type.fields(record))
+    if (field.car() == "id") return 1;
+  return 0;
+}
+
+// Whether a call's result stands for an event: not void and not an id.
+meta static int _view_reports(Type result) =>
+  !_view_spelled(result, "(void)") && !_view_spelled(result, "(\"cui_id\")");
+
 /* The draw function of the component `function` names: it reads the
    node's arguments by the types of the C parameters, calls the function,
    and reports the event a result other than an id stands for. A block
@@ -124,6 +154,7 @@ meta static List _view_draw(String function) {
   List was = x2c_ident("was"), fired = x2c_ident("fired");
   Type view_type = %("ViewState"), ui_type = %("Ui");
   Array before = [], args = [], after = [];
+  List identity = NULL;
   args.push($!( $u ));
   int at = 2, count = types.len();
   for (int i = 1; i < count; i++) {
@@ -153,6 +184,9 @@ meta static List _view_draw(String function) {
       before.push($!{ $record $options = {}; });
       before.push($!{ _view_options($view, $node, $setter, &$options); });
       args.push($!( &$options ));
+      // A block is found again by the id its record carries.
+      if (_view_has_id(record))
+        identity = $!( _view_identify($view, $u, &($options).id) );
     }
     else if (type.len() > 1 && type[0] == <*> && !Type.is_text(type)) {
       Type value = Type.element(type);
@@ -171,14 +205,23 @@ meta static List _view_draw(String function) {
       at++;
     }
   }
-  List setup = before.list_free(), passed = args.list_free();
-  List kept = after.list_free();
   String name = _view_component(function);
   List draw = x2c_ident(%"_view_draw_$name");
   int block = function.endswith("_begin");
-  int reports = !_view_spelled(result, "(void)") &&
-                !_view_spelled(result, "(\"cui_id\")");
-  List call = reports
+  /* A component is reported with the id CUI gave it, which the view
+     finds by comparing the last id before and after the call. A block has
+     an id only through its record, and is reported before it opens; a
+     block whose record has none is reported with 0. */
+  if (!block) {
+    before.push($!{ _view_mark($view, $u); });
+    after.push($!{ _view_drawn_leaf($view, $u, $node); });
+  }
+  else if (identity)
+    before.push($!{ _view_drawn($view, $node, $identity); });
+  else before.push($!{ _view_drawn($view, $node, 0); });
+  List setup = before.list_free(), passed = args.list_free();
+  List kept = after.list_free();
+  List call = _view_reports(result)
     ? $!{ if ($target(@passed)) _view_fire($view, $node); }
     : $!{ $target(@passed); };
   if (!block)
@@ -189,11 +232,13 @@ meta static List _view_draw(String function) {
         @kept
       } };
   List end = x2c_ident(
-    name == "row" || name == "column" ? "cui_box_end" : %"cui_$(name)_end");
+    name in %("row" "column" "grid" "stack") ? "cui_box_end"
+                                           : %"cui_$(name)_end");
   return $!Unit{
     static void $draw($view_type $view, $ui_type $u, List $node) {
       @setup
       $call
+      @kept
       defer $end($u);
       _view_children($view, $u, $node, $at);
     } };
@@ -213,6 +258,62 @@ meta static List _view_records(void) {
   }
   return records.list_free();
 }
+
+/** Returns one row for each component a tree can name:
+    `(name block arguments options reports)`. `block` is 1 for a component
+    with children, and `reports` is 1 for a component without children
+    whose call reports an event, which runs its `on-click` or `on-change`
+    handler. Each argument and option is `(name kind member...)`, where
+    `kind` is "text", "number", "bool", "size", "color", or "enum" with
+    its member names; an argument can also be "items" for a List of
+    labels, "bound" for a number kept by a `bind` option, and "field" for
+    text kept by one.
+*/
+meta List x2cui_view_table(void) {
+  Array rows = [];
+  foreach (String function in _view_functions) {
+    List parameters = Code.named_parameters(function);
+    List types = Type.parameters(Code.type(x2c_ident(function)));
+    Array arguments = [], options = [];
+    int count = types.len();
+    for (int i = 1; i < count; i++) {
+      Type type = types[i];
+      Type next = i + 1 < count ? types[i + 1] : NULL;
+      String name = ((List) parameters[i])[0];
+      if (_view_spelled(type, "(* char)") && next &&
+          _view_spelled(next, "(\"size_t\")")) {
+        arguments.push(%($name "field"));
+        i++;
+      }
+      else if (_view_spelled(type, "(* const * const char)") && next &&
+               _view_spelled(next, "(int)")) {
+        arguments.push(%($name "items"));
+        i++;
+      }
+      else if (type.len() > 2 && type[0] == <*> && type[1] == <const> &&
+               x2cui_option_record(Type.element(type))) {
+        foreach (List field in Type.fields(Type.element(type))) {
+          String spelled = field.car();
+          if (spelled.startswith("_") || !_view_kind(field[1])) continue;
+          options.push(_view_described(spelled, field[1]));
+        }
+      }
+      else if (type.len() > 1 && type[0] == <*> && !Type.is_text(type))
+        arguments.push(%($name "bound"));
+      else arguments.push(_view_described(name, type));
+    }
+    int block = function.endswith("_begin");
+    Type result = Type.return_type(Code.type(x2c_ident(function)));
+    int reports = !block && _view_reports(result);
+    rows.push(%($(_view_component(function)) $block
+                $(arguments.list_free()) $(options.list_free()) $reports));
+  }
+  return rows.list_free();
+}
+
+/** Expands to the List `x2cui_view_table` returns. */
+macro Expression $x2cui.view.table() =>
+  $_x2c_literal_list($x2cui_view_table());
 
 /** Returns the setters, draw functions, component dispatch, and block
     lookup for the functions `_view_functions` lists.
