@@ -143,15 +143,17 @@ static void _place_bodies(Array out, Array bodies, List arms, int fewest) {
 
 // declared names
 
-/* Records source declarations by binding: every defined function's
-   prototype, also under its native spelling, static objects without their
-   initializers, and typedefs, also under their spellings. */
+/* Records each function definition or projected header prototype under its
+   binding and native spelling. Also keeps static object declarations and
+   typedefs needed by a forward declaration. */
 static void _source_declarations(Var value, Map statics) {
   if (value is not <list>) return;
   List node = value;
   match (node) {
     case %(function ?type (!set ?signature (bind ?binding ?)) ?):
       _set_function(statics, binding, _prototype(type, signature));
+    case %(declare ? (bind ?binding ((fnmod *) *))):
+      _set_function(statics, binding, node);
     case %(declare ?base (bindings *declarators)):
       if (base.list().type().is_static())
         foreach (List declarator in declarators)
