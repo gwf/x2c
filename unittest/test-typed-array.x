@@ -681,7 +681,60 @@ static void typed_array_update_faults_transfer(void) {
   EXPECT_TRUE(reals[0] == 1.5);
 }
 
+typedef struct PackedCoordinate { int x, y; } PackedCoordinate;
+$array.of(Coordinates, PackedCoordinate);
+$array.of(NativeCounts, unsigned);
+$array.of(TaggedCounts, int, tag: <tagcounts>);
+$array.of(BoxedCounts, unsigned, box: 1);
+
+static void generated_arrays_keep_native_elements(void) {
+  $test.scoped();
+  auto Coordinates points = Coordinates.new();
+  points.push((PackedCoordinate){2, 3});
+  points.at(0)->x = 5;
+  EXPECT_INT_EQ(points.data()[0].x, 5);
+  points[0] = (PackedCoordinate){7, 11};
+  PackedCoordinate result;
+  EXPECT_TRUE(points.try_get(-1, result));
+  EXPECT_INT_EQ(result.y, 11);
+  int seen = 0;
+  foreach (PackedCoordinate point in points) seen += point.x;
+  EXPECT_INT_EQ(seen, 7);
+
+  auto NativeCounts counts = NativeCounts.new();
+  counts.push(~0u);
+  counts[0] /= 2u;
+  EXPECT_TRUE(counts[0] == (~0u / 2u));
+  counts[0] = ~0u;
+  counts[0] >>= 31u;
+  EXPECT_TRUE(counts[0] == 1u);
+  EXPECT_TRUE(1u in counts);
+
+  auto TaggedCounts tagged = TaggedCounts.new();
+  tagged.push(3);
+  Var box = tagged;
+  EXPECT_TRUE(box is <tagcounts>);
+  EXPECT_INT_EQ(box[0].int(), 3);
+  auto TaggedCounts same = TaggedCounts.new();
+  same.push(3);
+  EXPECT_TRUE(tagged.equal(same));
+  Var alias = tagged, other = same;
+  EXPECT_TRUE(box.equal(alias) && box.hash() == alias.hash());
+  EXPECT_TRUE(!box.equal(other) && box.compare(other) != 0);
+  EXPECT_INT_EQ(box.compare(alias), 0);
+  Map by_handle = {};
+  by_handle[box] = 7;
+  tagged.push(4);
+  EXPECT_TRUE(alias in by_handle);
+  EXPECT_TRUE(!(other in by_handle));
+  auto BoxedCounts automatic = BoxedCounts.new();
+  box = automatic;
+  EXPECT_TRUE(box.tag() == $var.tag(BoxedCounts));
+  EXPECT_TRUE(box.tag() == <boxedcount>);
+}
+
 void typed_array_suite(void) {
+  $test.run(generated_arrays_keep_native_elements);
   $test.run(typed_array_keeps_array_unchanged);
   $test.run(typed_array_packs_array_literals);
   $test.run(typed_array_int_uses_packed_storage);

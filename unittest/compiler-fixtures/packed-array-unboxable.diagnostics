@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/packed-array-unboxable.x:2:1: macro: array.of: Sample cannot be boxed
+  $array.of(Samples, Sample, box: 1);
+  ^
+  note: in expansion of 'array.of' defined at lib/array/array.x:<line>:<column>
+

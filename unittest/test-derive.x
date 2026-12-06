@@ -166,7 +166,66 @@ static void derive_map_and_row_reject_wrong_value_types(void) {
   EXPECT_INT_EQ(caught, 9);
 }
 
+typedef struct DerivedReading {
+  String unit;
+  double value;
+} DerivedReading;
+typedef struct DerivedEnvelope { DerivedReading reading; Array data; } DerivedEnvelope;
+
+$derive(DerivedReading, <json>, <args>, <var>, <compare>, <export>,
+  defaults: {unit: "mm", value: 2.0});
+$derive(DerivedEnvelope, <json>);
+
+static void derived_defaults_and_streamed_json(void) {
+  $test.scoped();
+  DerivedReading empty = DerivedReading.from_map({});
+  EXPECT_STR_EQ(empty.unit, "mm");
+  EXPECT_TRUE(empty.value == 2.0);
+  DerivedReading supplied = DerivedReading.from_json(
+    "{\"unit\":\"cm\",\"value\":null}");
+  EXPECT_STR_EQ(supplied.unit, "cm");
+  EXPECT_TRUE(supplied.value == 2.0);
+  DerivedReading args = DerivedReading.from_args(%("--unit" ""));
+  EXPECT_STR_EQ(args.unit, "");
+  EXPECT_TRUE(args.value == 2.0);
+  DerivedEnvelope package = {supplied, [3, 4]};
+  auto Buffer out = Buffer.new();
+  package.write_json(out.write("record "));
+  EXPECT_STR_EQ(out.str(), "record " + ((Var) package.to_map()).json());
+  EXPECT_TRUE(empty.compare(supplied) > 0);
+  DerivedReading minus = {"mm", -0.0}, plus = {"mm", 0.0};
+  EXPECT_TRUE(minus.equal(plus));
+  EXPECT_TRUE(minus.hash() == plus.hash());
+  Map readings = {};
+  readings[minus] = 9;
+  EXPECT_INT_EQ(readings[plus].int(), 9);
+}
+
+static void derived_boxes_follow_export_destination(void) {
+  $test.scoped();
+  Context source = Context.open_isolated();
+  DerivedReading original = {String.new("child unit"), 3.0};
+  Var boxed = source.export(original);
+  source.close();
+  DerivedReading owned = boxed;
+  EXPECT_STR_EQ(owned.unit, "child unit");
+  EXPECT_TRUE(owned.value == 3.0);
+}
+
+static void derived_json_counts_the_enclosing_record(void) {
+  $test.scoped();
+  DerivedEnvelope value = {{"mm", 1.0}, [1]};
+  for (int i = 1; i < 512; i++) value.data = [value.data];
+  int caught = 0;
+  try value.json();
+  catch %(size-limit *): caught++;
+  EXPECT_INT_EQ(caught, 1);
+}
+
 void derive_suite(void) {
+  $test.run(derived_defaults_and_streamed_json);
+  $test.run(derived_boxes_follow_export_destination);
+  $test.run(derived_json_counts_the_enclosing_record);
   $test.run(derive_nested_records_round_trip);
   $test.run(derive_values_keep_their_types);
   $test.run(derive_json_releases_mapping_scratch);

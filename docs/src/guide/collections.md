@@ -1056,6 +1056,64 @@ returns `void`. `Array` has no status-bearing read. A write that cannot be
 performed raises `<bad-arg>`: `setindex` or `insert` at an out-of-range
 index, or `setindex`, `push`, `unshift`, or `insert` on a null `Array`.
 
+### Generate a packed array
+
+```x2c
+typedef struct Coordinate { int x, y; } Coordinate;
+$array.of(Coordinates, Coordinate);
+~int main(void) {
+auto Coordinates points = Coordinates.new();
+points.push((Coordinate){ 3, 4 });
+points.at(0)->x = 8;
+printf("%d %d\n", points.data()[0].x, points[0].y);
+~return 0;
+~}
+```
+
+```text
+8 4
+```
+
+`data()` returns the native element pointer. `at(i)` returns the address
+of an element. Both views borrow storage. A resize can invalidate them.
+Use a valid nonnegative index for `at(i)` and bracket indexing. `try_get`
+checks the index and accepts negative positions.
+
+A generated array uses its existing Block representation. It consumes no
+family tag by default and can still convert to a boxed Block. Request
+`box: 1` for a family tag and converters, or `tag: <name>` to select
+the tag. Boxing requires a conversion to Var for the element type.
+
+### Generate a native map or set
+
+```x2c
+$map.of(Scores, String, unsigned);
+$set.of(Names, String);
+~int main(void) {
+auto Scores scores = Scores.new();
+auto Names names = Names.new();
+names.insert("Ada");
+scores["Ada"] += 3u;
+printf("%u %d\n", scores["Ada"], "Ada" in names);
+~return 0;
+~}
+```
+
+```text
+3 1
+```
+
+A set stores each key once. `insert(key)` and `del(key)` report whether
+membership changed. `a.unite(b)` adds the members of `b` to `a`.
+`a.intersect(b)` and `a.difference(b)` return new sets.
+`a.is_subset(b)` checks whether every key in `a` also appears in `b`.
+Native record keys supply `hash` and `equal` methods.
+
+New map and set families support the same `box: 1` and `tag:` options
+as generated arrays. Two statically typed containers compare by content.
+Boxed containers from these new families compare and hash by identity, so
+a boxed handle remains a valid Map key when its contents change.
+
 ### Packed typed Arrays
 
 `typed-array.x` declares seven `Array`s whose elements use a concrete field

@@ -45,22 +45,30 @@ Request each kind once per type.
 | Kind | Generated methods |
 | --- | --- |
 | `<map>` | `Map Type.to_map(Type value)`, `Type Type.from_map(Map map)` |
-| `<json>` | `String Type.json(Type value)`, `Type Type.from_json(String text)` |
+| `<json>` | `Buffer Type.write_json(Type value, Buffer out)`, `String Type.json(Type value)`, `Type Type.from_json(String text)` |
 | `<equal>` | `int Type.equal(Type a, Type b)` |
 | `<repr>` | `String Type.repr(Type value)` |
 | `<args>` | `List Type.args_spec(void)`, `Type Type.from_args(List args)` |
 | `<row>` | `List Type.columns(void)`, `List Type.row(Type value)`, `Type Type.from_row(List row)` |
+| `<hash>` | `unsigned Type.hash(Type value)` |
+| `<compare>` | `int Type.compare(Type left, Type right)` |
+| `<var>` | `Type.var`, the reverse converter, and the `Var` adoption |
+| `<export>` | `Type Type.export_context(Type value, Context source)` |
 
 ## Maps, JSON, and equality
 
 `to_map` writes each field under its name. A nested struct becomes a nested
 Map. `from_map` reads every field, raising `<bad-arg>` with
-`(operation "from_map") (field NAME) (reason "missing")` for an absent key.
+`(operation "from_map") (field NAME) (reason "missing")` for an absent key without a default.
 Wrong value types raise the conversion's `<no-convert>` error.
 Extra Map keys are ignored.
 
-`json` writes the Map with `Var.json`; `from_json` reads an object with
-`Json.parse` and passes its Map to `from_map`. JSON writes Symbol fields as Strings and List fields as arrays. Parsing
+`write_json` appends compact JSON to a caller-owned Buffer. Field names
+appear in byte order. A nested record with a JSON derivation streams its
+fields directly. A nested record with a Map derivation supplies its Map.
+`json` returns the same bytes as a String. `from_json` reads an object with
+`Json.parse` and passes its Map to `from_map`. JSON writes Symbol fields as
+Strings and List fields as arrays. Parsing
 returns Strings and Arrays, so records with Symbol or List fields do not
 round-trip through these JSON methods. Use the Map methods to preserve
 those field types.
@@ -83,7 +91,7 @@ reports `derive: field 'raw' of Bad has pointer type int *`.
 ## Program arguments
 
 Argument fields must be numeric scalars, enums, String, or Symbol.
-Every field has a required `--field` option and a `(value "FIELD")`
+Each field without a default has a required `--field` option and a `(value "FIELD")`
 placeholder. Array, List, Map, and nested struct fields are rejected.
 
 ```x2c
@@ -166,3 +174,31 @@ alternative representations.
 ## Where to go next
 
 - [Testing Your Project](testing.md) writes and runs tests.
+
+## Defaults, comparison, and boxed records
+
+```x2c
+#include "derive.x"
+typedef struct Reading { String unit; double value; } Reading;
+$derive(Reading, <json>, <var>, <compare>, <export>,
+  defaults: {unit: "mm", value: 0.0});
+~int main(void) {
+Reading reading = Reading.from_json("{\"value\":3}");
+printf("%.0f %s\n", reading.value, reading.unit);
+~return 0;
+~}
+```
+
+```text
+3 mm
+```
+
+The default expression runs when the key is missing or its value is JSON
+`null`. Argument parsing also applies a default to an omitted option.
+An explicit empty string keeps its value. An unknown field in `defaults:`
+produces a compile-time diagnostic.
+
+`<compare>` compares fields in declaration order. `<var>` boxes a record
+copy and supplies `<equal>` and `<hash>` automatically. With `<export>`,
+`Context.export` exports the fields and allocates the resulting box in the
+destination scope.
