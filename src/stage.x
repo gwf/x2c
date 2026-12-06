@@ -237,18 +237,18 @@ static Var _pod_input(
 }
 
 static List _pod_bytes(Compiler c, Type type, String spelling, Token site) {
-  Buffer bytes = auto Buffer.new();
+  Block bytes = auto Block.new(1);
   if (!_string_bytes(bytes, spelling)) $fail.stage_argument_constant(c, site);
   int count = c.meta_pod_struct(type).cadr().integer();
-  if (bytes.len() > count)
+  if (bytes.length > count)
     c.report_error(<macro>, "string initializer exceeds the array bound", site);
   Array values = [];
   Type element = c.sym.resolve_key(type).cdr();
   int unsigned_chars =
     c.sym.resolve_key(element).scalar() === %(unsigned char);
-  const unsigned char *data = bytes.content.bytes;
+  const unsigned char *data = bytes.bytes;
   for (int i = 0; i < count; i++) {
-    unsigned char ch = i < (int) bytes.len() ? data[i] : 0;
+    unsigned char ch = i < (int) bytes.length ? data[i] : 0;
     values.push(unsigned_chars ? (Var) ch : (Var) (char) ch);
   }
   return values.list_free();
@@ -312,21 +312,22 @@ Var Compiler.folded_constant(Compiler c, Var node) {
 Var Compiler.literal_text_value(String spelling) {
   int len = spelling.len();
   if (len >= 2 && spelling[0] == '"') {
-    Buffer text = auto Buffer.new();
-    return _string_bytes(text, spelling) ? (Var) text.str() : void;
+    Block text = auto Block.new(1);
+    if (!_string_bytes(text, spelling)) return void;
+    return String.new_len(text.bytes, text.length);
   }
   if (len >= 3 && spelling[0] == '\'') {
     if (scan_c_character(spelling) != len) return void;
-    Buffer text = auto Buffer.new();
+    Block text = auto Block.new(1);
     _literal_piece(text, spelling + 1, len - 2);
-    String body = text;
-    return (char) (body.len() ? body[0] : 0);
+    const char *data = text.bytes;
+    return (char) (text.length ? data[0] : 0);
   }
   return void;
 }
 
 /* Adjacent C literals contribute every decoded byte, including NUL. */
-static int _string_bytes(Buffer text, String spelling) {
+static int _string_bytes(Block text, String spelling) {
   int length = spelling.len();
   for (int i = 0; i < length;) {
     if (spelling[i] != '"') return 0;
@@ -339,7 +340,7 @@ static int _string_bytes(Buffer text, String spelling) {
   return 1;
 }
 
-static void _literal_piece(Buffer text, char *at, int length) {
+static void _literal_piece(Block text, char *at, int length) {
   for (int i = 0; i < length;) {
     int value = (unsigned char) at[i], width = 1;
     int universal = at[i] == '\\' &&
@@ -347,8 +348,15 @@ static void _literal_piece(Buffer text, char *at, int length) {
     if (at[i] == '\\') width = scan_c_escape_value(at + i, value);
     i += width;
     if (value < 0) continue;
-    if (universal) text.write_code_point(value);
-    else text.write_char(value);
+    if (universal && value > 0x7f) {
+      Buffer encoded = auto Buffer.new();
+      encoded.write_code_point(value);
+      text.append(encoded.content.bytes, encoded.len());
+    }
+    else {
+      unsigned char byte = value;
+      text.push(&byte);
+    }
   }
 }
 
