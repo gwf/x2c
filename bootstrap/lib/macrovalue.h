@@ -63,7 +63,7 @@ static inline int Macro_case_own(Var content){
   return head && head != 377892;
 }
 
-int Macro_case_view(Var, List *);
+int Macro_case_view(Var value, List * cursor);
 
 static inline int Macro_case_enter(Var value, List * cursor){
   List node = Var_list_payload(value);

@@ -250,7 +250,7 @@ void MachineBuilder_init(MachineBuilder * b);
 
 void MachineBuilder_free(MachineBuilder * b);
 
-void MachineBuilder_drop(MachineBuilder *);
+void MachineBuilder_drop(MachineBuilder * b);
 
 static inline void MachineBuilder_cleanup(MachineBuilder b){
   MachineBuilder_drop(&(b));

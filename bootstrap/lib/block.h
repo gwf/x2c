@@ -25,7 +25,7 @@ void Bytes_cleanup(Bytes _x2c_gensym_macro_value_1);
 
 static inline Block Bytes_block(Bytes bytes);
 
-void Block_append_fill(Block, const void *, size_t);
+void Block_append_fill(Block b, const void * element, size_t count);
 
 static inline Bytes Bytes_append_fill(Bytes bytes, const void * element, size_t count){
   Block block = Bytes_block(bytes);
@@ -35,7 +35,7 @@ static inline Bytes Bytes_append_fill(Bytes bytes, const void * element, size_t 
 
 void Block_append_fill(Block b, const void * element, size_t count);
 
-void Block_append(Block, const void *, size_t);
+void Block_append(Block b, const void * source, size_t count);
 
 static inline void Block_push(Block block, const void * source){
   Block_append(block, source, 1);
@@ -55,7 +55,7 @@ static inline Bytes Bytes_append(Bytes bytes, const void * source, size_t count)
 
 void Block_append(Block b, const void * source, size_t count);
 
-void Block_reserve(Block, size_t);
+void Block_reserve(Block block, size_t minimum);
 
 static inline Bytes Bytes_reserve(Bytes bytes, size_t minimum){
   Block block = Bytes_block(bytes);
@@ -75,7 +75,7 @@ static inline size_t Block_capacity(Block b){
 
 int Block_truth(Block block);
 
-void x2c_block_bad_arg(Symbol);
+_Noreturn void x2c_block_bad_arg(Symbol action);
 
 static inline void Block_truncate(Block block, size_t length){
   if(block == NULL) x2c_block_bad_arg(1414483086602);

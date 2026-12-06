@@ -259,7 +259,7 @@ Symbol Compiler_expect(Compiler c, Symbol type);
 
 void Compiler_require_input(Compiler c);
 
-void Compiler_next(Compiler);
+void Compiler_next(Compiler c);
 
 static inline int Compiler_test(Compiler c, Symbol type){
   if(c -> token -> type != type) return 0;

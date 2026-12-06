@@ -81,11 +81,11 @@ int Var_is(Var, Symbol);
 
 static Var List_car(List);
 
-int Symbol_is_type_qualifier(Symbol);
+int Symbol_is_type_qualifier(Symbol sym);
 
 static Symbol Var_symbol(Var);
 
-int Symbol_is_storage_class(Symbol);
+int Symbol_is_storage_class(Symbol sym);
 
 static List List_cdr(List);
 

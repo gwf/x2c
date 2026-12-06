@@ -50,7 +50,7 @@ static inline FuncArg FuncArg_reference(const void * reference, List type){
 
 static inline FuncArg FuncArg_value(Var value);
 
-Var Func_apply(Func, unsigned, const FuncArg *);
+Var Func_apply(Func f, unsigned argc, const FuncArg * argv);
 
 static inline Var Func_apply_value(Func fn, Var value){
   FuncArg arguments[1] ={
