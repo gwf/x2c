@@ -18,7 +18,7 @@ PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir examples --c-include-dir 
 	-I $(CUI_INCLUDE)
 # CUI's window layer is X11 on Linux, as dependency.json builds it, and
 # Cocoa over OpenGL on macOS.
-PACKAGE_LINK := $(CUI_PREFIX)/lib/libcui.a
+PACKAGE_LINK := --x-include-dir $(CUI_INCLUDE) $(CUI_PREFIX)/lib/libcui.a
 ifeq ($(shell uname -s),Linux)
 PACKAGE_LINK += -lX11 -ldl -lm -lpthread
 else

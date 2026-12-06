@@ -38,6 +38,7 @@ CliRequest ProjectBuild.owning_target(CliRequest request, String source) {
 ProjectBuild ProjectBuild.plan(CliRequest request) {
   Project p = _open_project(request);
   _parse_manifest(p);
+  if (!p.targets) _error(p, 0, "manifest defines no targets");
   for (ProjectTarget target = p.targets; target; target = target.next)
     _validate_target(p, target);
   p.selected = _selected_target(p);
@@ -46,6 +47,18 @@ ProjectBuild ProjectBuild.plan(CliRequest request) {
   p.build_root = _build_root(p);
   _plan_target(p, p.selected);
   return p.head;
+}
+
+/** Reads exact package pins from a package's optional x2c.toml.
+    Each name is followed by its version, in declaration order.
+*/
+List ProjectBuild.package_pins(Path directory) {
+  Path path = directory.join("x2c.toml");
+  if (!path.is_file()) return NULL;
+  struct Project manifest = {
+    .path = path, .text = path.read_text(), .seen = {}};
+  _parse_manifest(&manifest);
+  return _package_pins(&manifest);
 }
 
 /** Returns the explicit or nearest readable project manifest, or NULL.
@@ -133,12 +146,18 @@ static void _resolve_dependencies(Project p) {
   }
   if (request.quiet) args.push("--quiet");
   args.push("--");
-  for (ProjectDependency entry = p.dependencies; entry; entry = entry.next) {
-    args.push(entry.name);
-    args.push(entry.version);
-  }
-  int status = Compiler.run_command("package", args);
+  List arguments = args.list_free().append(_package_pins(p));
+  int status = Compiler.run_command("package", arguments);
   if (status) exit(status);
+}
+
+static List _package_pins(Project p) {
+  Array pins = [];
+  for (ProjectDependency entry = p.dependencies; entry; entry = entry.next) {
+    pins.push(entry.name);
+    pins.push(entry.version);
+  }
+  return pins.list_free();
 }
 
 // build plans
@@ -207,19 +226,67 @@ static void _set_product(Project p, ProjectTarget target, CliRequest request) {
 
 /* A target's sources, then the archives of the libraries it links. */
 static List _target_inputs(Project p, ProjectTarget target, Symbol kind) {
-  if (kind == <static-lib> && target.dependencies)
-    _error_name(
-      p, 0, "static-library target cannot contain target dependencies",
-      target.name);
-  Array inputs = _target_sources(p, target);
-  foreach (String name in target.dependencies) {
-    ProjectTarget dependency = _target(p, name);
-    if (dependency.kind != <static-lib>)
-      _error_name(
-        p, 0, "dependency target is not a static library", dependency.name);
-    inputs.push(_target_output(p, dependency, dependency.kind));
+  foreach (String name in target.dependencies)
+    if (_target(p, name).kind != <static-lib>)
+      _error_name(p, 0, "dependency target is not a static library", name);
+  List sources = _target_sources(p, target).list_free();
+  if (kind == <static-lib> || !target.dependencies) return sources;
+  void *project = p;
+  List names = ProjectBuild.link_order(target.dependencies,
+    %!(String name) => _target((Project) project, name).dependencies);
+  Array archives = [];
+  foreach (String name in names)
+    archives.push(_target_output(p, _target(p, name), <static-lib>));
+  return sources.append(archives.list_free());
+}
+
+/** Returns the relocatable import record beside a package archive. */
+Path Path.package_import_file(Path package) =>
+  package.join(%"builds/$(package.basename()).packages");
+
+/** Resolves the imported libraries of each package under this request's
+    search roots and returns their directories in static link order. */
+List CliRequest.link_packages(CliRequest request, List packages) {
+  if (!packages) return NULL;
+  List roots = request.package_roots();
+  SourceView sources = request.sources;
+  return ProjectBuild.link_order(packages, %!(Path package) => {
+    Path record = package.package_import_file();
+    Array providers = [];
+    if (record.is_file())
+      foreach (String name in record.read_text().split_lines()) {
+        if (!name) continue;
+        String root = NULL;
+        if (!name.is_identifier() ||
+            !sources.package_entry(roots, name, root))
+          $fail.build_package_missing(name, record);
+        providers.push(root);
+      }
+    return providers.list_free();
+  });
+}
+
+/** Orders imported packages or target libraries before their providers.
+    Reverse postorder preserves the declared order of independent siblings.
+*/
+List ProjectBuild.link_order(List roots, Func providers) {
+  List order = NULL;
+  Map seen = {};
+  _order_libraries(roots, providers, seen, order);
+  return order;
+}
+
+static void _order_libraries(
+  List names, Func providers, Map seen, List &order) {
+  foreach (String name in names.reverse()) {
+    if (seen[name] == 1)
+      Diagnostics.driver_error(%"library dependency cycle reaches '$name'");
+    if (name in seen) continue;
+    seen[name] = 1;
+    _order_libraries(providers.apply_value(name), providers, seen, order);
+    seen[name] = 2;
+    order = cons(name, order);
   }
-  return inputs.list_free();
 }
 
 /* The modules a target's translation loads, each a meta-module target's

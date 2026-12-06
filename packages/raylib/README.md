@@ -39,9 +39,7 @@ program that imports it, such as the example above saved as `points.x`:
 
 ```sh
 make -C packages/raylib build
-./x2c build --package-dir packages \
-  --c-include-dir packages/raylib/deps/include \
-  -I packages/raylib/deps/include --output points points.x
+./x2c build --package-dir packages --output points points.x
 ./points
 ```
 
@@ -49,8 +47,8 @@ Platforms: source only. The memory-rendering profile builds on macOS and
 Linux; the optional desktop-window profile builds on macOS.
 
 The driver adds the package's `builds` and `src` directories and links
-`builds/libraylib.a`. The `-I` is what lets x2c's own collection read
-`raylib.h` and identify `Vector2` as a type.
+`builds/libraylib.a`. The package response file supplies the path to
+`raylib.h`, where x2c reads the declaration of `Vector2`.
 
 ## Images
 

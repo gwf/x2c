@@ -11,7 +11,7 @@ RAYLIB_LIBRARY := $(RAYLIB_PREFIX)/lib/libraylib.a
 PACKAGE_X_FLAGS += -I $(RAYLIB_INCLUDE)
 PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir $(RAYLIB_INCLUDE) \
 	-I $(RAYLIB_INCLUDE)
-PACKAGE_LINK := $(RAYLIB_LIBRARY) -l pthread
+PACKAGE_LINK := --x-include-dir $(RAYLIB_INCLUDE) $(RAYLIB_LIBRARY) -l pthread
 
 SHORT_PNG := builds/climate-trends.png
 SHEET_PNG := builds/texture-sheet.png

@@ -7,7 +7,7 @@
 # tools/deps.py selects dependency-<os>-<arch>.json, dependency-<os>.json,
 # or dependency.json for this host.
 #
-# Every src/*.x becomes builds/<unit>.h and builds/<unit>.c. The native
+# Each .x or .xp unit in src becomes builds/<unit>.h and builds/<unit>.c. The native
 # driver compiles those files and src/*.c into builds/lib$(PACKAGE).a,
 # retaining objects and dependency state under builds/cc.
 # builds/$(PACKAGE).native.rsp holds the native arguments a consumer needs
@@ -19,7 +19,7 @@
 # library's instantiation unit. The driver keeps distinct object paths for
 # native and generated files even when their basenames match.
 #
-# src/*.x translates in package mode, so its public names are $(PACKAGE)__*.
+# Package units translate in package mode, so their public names are $(PACKAGE)__*.
 # Tests and examples sit outside src and reach them through
 # `import "$(PACKAGE)"`, which also supplies their include path and archive.
 
@@ -49,11 +49,14 @@ PACKAGE_X_FLAGS ?= --x-include-dir src --package-dir $(PACKAGE_ROOT)
 # PACKAGE_TEST_COMMAND to the wrapper that runs one test program.
 PACKAGE_TEST_COMMAND ?=
 
-PACKAGE_SOURCES := $(wildcard src/*.x)
+PACKAGE_X := $(wildcard src/*.x)
+PACKAGE_XP := $(filter-out $(PACKAGE_X:.x=.xp),$(wildcard src/*.xp))
+PACKAGE_SOURCES := $(PACKAGE_X) $(PACKAGE_XP)
+PACKAGE_UNITS := $(patsubst src/%,builds/%,$(basename $(PACKAGE_SOURCES)))
 PACKAGE_NATIVE := $(wildcard src/*.c)
-PACKAGE_HEADERS := $(PACKAGE_SOURCES:src/%.x=builds/%.h)
-PACKAGE_GENERATED := $(PACKAGE_SOURCES:src/%.x=builds/%.c)
-PACKAGE_TRANSLATED := $(PACKAGE_SOURCES:src/%.x=builds/%.translated)
+PACKAGE_HEADERS := $(addsuffix .h,$(PACKAGE_UNITS))
+PACKAGE_GENERATED := $(addsuffix .c,$(PACKAGE_UNITS))
+PACKAGE_TRANSLATED := $(addsuffix .translated,$(PACKAGE_UNITS))
 PACKAGE_ARCHIVE := builds/lib$(PACKAGE).a
 PACKAGE_RESPONSE := builds/$(PACKAGE).native.rsp
 PACKAGE_MODULE := builds/$(PACKAGE).module
@@ -70,7 +73,7 @@ PACKAGE_TEST_PROGRAMS := $(PACKAGE_TESTS:tests/%.x=builds/%)
 
 # Keep the generated C beside its header instead of letting make treat it
 # as a deletable intermediate.
-.SECONDARY: $(PACKAGE_SOURCES:src/%.x=builds/%.c)
+.SECONDARY: $(addsuffix .c,$(PACKAGE_UNITS))
 
 all: test
 
@@ -91,7 +94,7 @@ bundle: build
 	  --compiler "$(X2C)" --manifest "$(DEPENDENCY_MANIFEST)" \
 	  --prefix "$(PACKAGE_PREFIX)" --output "$(BUNDLE_DIR)"
 
-ifeq ($(wildcard dependency.json),)
+ifeq ($(wildcard dependency.json dependency-*.json),)
 prepare:
 	@:
 else
@@ -107,7 +110,7 @@ PACKAGE_PREFIX := $($(DEPENDENCY_PREFIX_VAR))
 prepare: deps
 
 deps:
-	@ln -sfn $(PACKAGE_PREFIX) $@
+	@ln -sfn "$(PACKAGE_PREFIX)" "$@"
 
 # Nothing links against the dependency until its pinned public headers
 # (headers-<os>.sha256 or headers.sha256) and license texts are verified.
@@ -118,8 +121,8 @@ $(PACKAGE_ARCHIVE): | verify-pins
 
 verify-pins: $(DEPENDENCY_PREREQUISITE)
 ifneq ($(PACKAGE_HEADER_PINS),)
-	@cd $(PACKAGE_PREFIX)/include && \
-	  $(CHECK_SHA256) $(CURDIR)/$(PACKAGE_HEADER_PINS)
+	@cd "$(PACKAGE_PREFIX)/include" && \
+	  $(CHECK_SHA256) "$(CURDIR)/$(PACKAGE_HEADER_PINS)"
 endif
 ifneq ($(wildcard licenses.sha256),)
 	@$(CHECK_SHA256) licenses.sha256
@@ -138,10 +141,12 @@ $(PACKAGE_TRANSLATION): package-build-force | builds
 # translation is newer. builds/<unit>.d names the stamp as its target.
 PACKAGE_TRANSLATE = { touch builds/$*.translated.tmp && \
   "$(X2C)" translate --out-dir builds --dep-target builds/$*.translated \
-    $(PACKAGE_X_FLAGS) src/$*.x && \
+    $(PACKAGE_X_FLAGS) $(filter src/$*.x src/$*.xp,$(PACKAGE_SOURCES)) && \
   mv builds/$*.translated.tmp builds/$*.translated; }
 
-$(PACKAGE_TRANSLATED): builds/%.translated: src/%.x $(PACKAGE_TRANSLATION) \
+$(PACKAGE_X:src/%.x=builds/%.translated): builds/%.translated: src/%.x
+$(PACKAGE_XP:src/%.xp=builds/%.translated): builds/%.translated: src/%.xp
+$(PACKAGE_TRANSLATED): $(PACKAGE_TRANSLATION) \
   $(call package_path,$(PACKAGE_COMPILER)) | builds $(DEPENDENCY_PREREQUISITE)
 	$(PACKAGE_TRANSLATE)
 
@@ -156,22 +161,23 @@ $(PACKAGE_ARCHIVE): $(PACKAGE_GENERATED) $(PACKAGE_NATIVE) \
   $(PACKAGE_RESPONSE) package-build-force \
   | $(DEPENDENCY_PREREQUISITE) $(PACKAGE_MODULE)
 	"$(X2C)" build --kind static-library --output $@ --build-dir builds/cc \
-	  $(PACKAGE_C_FLAGS) $(PACKAGE_GENERATED) $(PACKAGE_NATIVE)
+	  $(PACKAGE_X_FLAGS) $(PACKAGE_C_FLAGS) $(PACKAGE_SOURCES) $(PACKAGE_NATIVE)
 
 # The interfaces translation wrote record each of the package's own native
 # `meta` prototypes; without one there is no module to build.
 $(PACKAGE_MODULE): $(PACKAGE_GENERATED) package-build-force \
   | $(DEPENDENCY_PREREQUISITE)
 	@if grep -qs 'native-meta "$(PACKAGE)__' \
-	    $(PACKAGE_SOURCES:src/%.x=builds/%.xi); then \
+	    $(addsuffix .xi,$(PACKAGE_UNITS)); then \
 	  "$(X2C)" build --kind meta-module --output $@ \
 	    --build-dir builds/module $(PACKAGE_X_FLAGS) $(PACKAGE_C_FLAGS) \
 	    $(PACKAGE_LINK) $(PACKAGE_SOURCES) $(PACKAGE_NATIVE); \
 	else rm -f $@; fi
 
 # One argument per line, the response-file form the compiler reads.
-$(PACKAGE_RESPONSE): package-build-force | builds
-	@printf '%s\n' $(PACKAGE_LINK) >$@.tmp
+$(PACKAGE_RESPONSE): package-build-force | builds $(DEPENDENCY_PREREQUISITE)
+	@printf '%s\n' $(subst $(CURDIR)/,{package}/,$(PACKAGE_LINK)) \
+	  $(if $(PACKAGE_PREFIX),--c-include-dir "$(PACKAGE_PREFIX)/include") >$@.tmp
 	@cmp -s $@.tmp $@ || mv $@.tmp $@
 	@rm -f $@.tmp
 
@@ -203,4 +209,4 @@ builds:
 clean:
 	rm -rf builds deps
 
--include $(PACKAGE_SOURCES:src/%.x=builds/%.d)
+-include $(addsuffix .d,$(PACKAGE_UNITS))

@@ -102,8 +102,7 @@ program that imports it, such as the example above saved as `hello.x`:
 
 ```sh
 make -C packages/x2cui build
-./x2c build --package-dir packages \
-  -I packages/x2cui/deps/include --output hello hello.x
+./x2c build --package-dir packages --output hello hello.x
 ./hello
 ```
 
@@ -112,8 +111,7 @@ browser; see [In a browser](#in-a-browser). Linux needs the X11
 development headers; see `PROFILE.md`.
 
 The driver adds the package's `builds` and `src` directories and links
-`builds/libx2cui.a` with CUI and the system frameworks. The `-I` lets x2c's
-own collection read CUI's headers.
+`builds/libx2cui.a` with CUI and the system frameworks. The package response file supplies CUI's header paths.
 
 ## Writing a component
 

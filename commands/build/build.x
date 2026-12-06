@@ -8,7 +8,7 @@
 */
 
 #pragma once
-#include "cli/cli.x"
+#include "project/project.x"
 #include "deps.x"
 #include "toolchain.x"
 #include "compiler/compiler.x"
@@ -26,6 +26,7 @@ typedef struct Build {
   CliRequest request, Toolchain toolchain;
   String work_dir, gen_root, obj_root, dep_root, state_root, output;
   int temporary, Array c_sources, gen_dirs, native_inputs, objects, units;
+  Array packages;
   String compile_directory, Array compile_commands;
   unsigned long started_at;
   double started_wall;
@@ -57,9 +58,6 @@ static macro Stmt $fail.build_archive_nested(Expr $input) =>
 
 static macro Stmt $fail.build_runtime_missing(Expr $runtime) =>
   Diagnostics.driver_error(%"matching x2c runtime is unavailable: $($runtime)");
-
-static macro Stmt $fail.build_package_missing(Expr $name, Expr $path) =>
-  Diagnostics.driver_error(%"package '$($name)' is not built: $($path)");
 
 static macro Stmt $progress.build_database_written(Expr $path) =>
   report_line(<muted>, %"  Compilation database $($path)");
@@ -181,7 +179,7 @@ Build CliRequest.prepare(CliRequest request) {
   Build b = xcalloc(1, sizeof(struct Build));
   *b = (struct Build) {
     .request = request, .c_sources = [], .gen_dirs = [], .units = [],
-    .native_inputs = [], .objects = []};
+    .native_inputs = [], .objects = [], .packages = []};
   _add_inputs(b);
   if (request.compile_only) _check_compile_only(b);
   if (!request.state_seed) request.state_seed = "direct";
@@ -414,13 +412,13 @@ void Build.add_generated(Build b, String input, String directory) {
   b.c_sources.push(source);
   b.units.push(input);
   if (!(directory in b.gen_dirs)) b.gen_dirs.push(directory);
-  _link_packages(b, input, directory);
+  _collect_packages(b, input, directory);
 }
 
 /* Imported packages reach the build through the unit's recorded
    dependencies. Only an import pulls a package file into a consumer, and
    the record is present even when the translation result was reused. */
-static void _link_packages(Build b, String input, String directory) {
+static void _collect_packages(Build b, String input, String directory) {
   List roots = b.request.package_roots();
   if (!roots) return;
   String self = Path.absolute(input);
@@ -432,8 +430,10 @@ static void _link_packages(Build b, String input, String directory) {
         dependency == input)
       continue;
     String package = Compiler.package_directory(roots, dependency);
-    if (package && !_package_built_here(b, roots, package))
-      _link_package(b, package);
+    if (!package || package in b.packages || _package_built_here(b, roots, package))
+      continue;
+    b.packages.push(package);
+    _package_headers(b, package);
   }
 }
 
@@ -449,14 +449,17 @@ static int _package_built_here(Build b, List roots, String package) {
   return 0;
 }
 
-/* A package's generated headers and native compile options reach every
-   consumer, and a program also links its archive and link inputs. */
+/* Keep the include search order at the first unit that imports the package. */
+static void _package_headers(Build b, String package) {
+  b.gen_dirs.push(%"$package/builds");
+  b.gen_dirs.push(%"$package/src");
+}
+
+/* A package's native compile options reach every consumer, and a program
+   also links its archive and link inputs. */
 static void _link_package(Build b, String package) {
   String builds = %"$package/builds";
-  if (builds in b.gen_dirs) return;
-  b.gen_dirs.push(builds);
-  // A package may publish a vendored foreign header from its src.
-  b.gen_dirs.push(%"$package/src");
+  if (!(package in b.packages)) _package_headers(b, package);
   String name = package.split("/").last();
   String response = %"$builds/$name.native.rsp";
   CliRequest native = NULL;
@@ -565,9 +568,37 @@ static void _write_entry(Path entry, List units, String exports) {
     fails the build and preserves intermediates.
 */
 int Build.finish(Build b) {
+  List packages = b.request.link_packages(b.packages);
+  foreach (String package in packages) _link_package(b, package);
   _place_unit_headers(b);
   if (_compile_sources(b)) return 1;
   if (b.request.compile_only) return 0;
+  int status = _finish_product(b);
+  if (!status && !b.request.dry_run && b.request.kind == <static-lib>)
+    _record_imports(b);
+  if (b.request.kind != <static-lib>) b.packages = packages;
+  return status;
+}
+
+/* The standard package archive publishes the imports of its compiled units.
+   A current archive also repairs an absent or stale import record. */
+static void _record_imports(Build b) {
+  Path output = Path.absolute(b.output);
+  Path root = Compiler.package_directory(b.request.package_dirs, output);
+  if (!root || output != %"$root/builds/lib$(root.basename()).a") return;
+  Array names = [];
+  foreach (Path package in b.packages) {
+    String name = package.basename();
+    if (!(name in names)) names.push(name);
+  }
+  Path record = root.package_import_file();
+  String text = names.len() ? %"$("\n".join(names.sort()))\n" : NULL;
+  if (!record.is_file() && !text) return;
+  if (!record.is_file() || record.read_text() != text)
+    Path.publish_files($(record, text));
+}
+
+static int _finish_product(Build b) {
   if (b.request.command == <run> && !b.output) b.output = %"$(b.work_dir)/run";
   List inputs = _final_inputs(b);
   ToolAction action = _final_action(b, b.output, inputs);
@@ -624,10 +655,12 @@ static String _unit_include(String line) {
    search, to `target` under `directory`. */
 static void _place_header(
   Map headers, List searched, String directory, String target) {
-  String source = %"$(target[:target.len() - 2]).x";
+  String stem = target[:target.len() - 2];
   foreach (String dir, searched) {
     Var header;
-    if (!headers.try_get(Path.join(dir, source).absolute(), header)) continue;
+    Path base = Path.join(dir, stem);
+    if (!headers.try_get(Path.absolute(%"$base.x"), header) &&
+        !headers.try_get(Path.absolute(%"$base.xp"), header)) continue;
     Path placed = Path.join(directory, target);
     placed.dirname().make_dirs();
     Path.copy_file(header, placed);
@@ -1181,6 +1214,11 @@ static List _script_files(Build b) {
     foreach (String path, _depfile_inputs(%"$(b.dep_root)/$(_key(source)).d"))
       files.push(path);
   foreach (Var path, b.native_inputs) files.push(path);
+  foreach (Path package in b.packages) {
+    Path imports = package.package_import_file();
+    if (imports.is_file()) files.push(imports);
+    files.push(%"$package/builds/$(package.basename()).native.rsp");
+  }
   foreach (String arg, b.toolchain.ld_args)
     if (Path.is_file(arg)) files.push(Path.absolute(arg));
   files.push(b.toolchain.runtime_lib);
@@ -1192,6 +1230,7 @@ static List _script_files(Build b) {
    the directory of each prerequisite, where quoted includes look first. */
 static List _script_directories(Build b, List prerequisites) {
   Array directories = [];
+  foreach (Path package in b.packages) directories.push(package);
   foreach (Var directory, b.request.include_dirs) directories.push(directory);
   directories.push(b.toolchain.include_dir);
   _add_option_dirs(directories, b.toolchain.cc_args);

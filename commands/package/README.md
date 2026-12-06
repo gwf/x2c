@@ -18,7 +18,8 @@ x2c-package ensure --lock /project/x2c.lock [--index INDEX] [--quiet] -- NAME VE
 ```
 
 The project reader supplies dependency pairs in declaration order. The command
-preserves locked archive choices, installs missing packages, and writes the
+follows the pins in each package's own manifest, builds missing packages
+after their dependencies, preserves locked archive choices, and writes the
 six-field lockfile. A satisfied lockfile needs no index or network.
 Zero pairs remove an obsolete lockfile. Exit status is the only response;
 diagnostics and receipts use standard error. This is an internal interface

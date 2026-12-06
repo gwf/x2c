@@ -23,6 +23,7 @@ typedef void (*FrontendErrorSink)(String text);
 typedef struct Frontend {
   CliRequest request;
   List include_dirs;
+  Map package_includes;  // import scan: source path -> published include directories
   Toolchain toolchain;
   FrontendErrorSink preprocessor_errors;
 } *Frontend;
@@ -232,9 +233,9 @@ int ParsedUnit.collect_native(ParsedUnit &unit, Frontend frontend) {
     c.preprocess_tokens();
     String definitions = NULL, errors = NULL, dependencies = NULL;
     native.cpp_args = native.cpp_args.append(%("-dD"));
+    List includes = _unit_includes(frontend, c.filename, frontend.request.include_dirs);
     int status = Toolchain.preprocess(
-      &native, c.filename, frontend.request.include_dirs, NULL,
-      definitions, errors, dependencies);
+      &native, c.filename, includes, NULL, definitions, errors, dependencies);
     if (status) $fail.frontend_cpp_failed(c, _first_directive(c), status);
     Compiler macros = Compiler.new_shared(c);
     defer c.close_child(macros);
@@ -382,7 +383,7 @@ static void _tokenize_input(
   if (text && text.startswith("#!"))
     text = _script(c, text, resolved ? String.new(source) : c.filename);
   c.text = text;
-  c.include_dirs = frontend.include_dirs;
+  c.include_dirs = _unit_includes(frontend, filename, frontend.include_dirs);
   c.unit_source = c.module_source(c.filename, text);
   if (c.unit_source) {
     text = c.unit_source.text;
@@ -391,6 +392,15 @@ static void _tokenize_input(
   unit.source_lines = _source_lines(text);
   c.scan_source(text);
   if (c.script) c.script.defines_main = c.defines_main();
+}
+
+/* Use one search list throughout a unit's collection and cache replay. */
+static List _unit_includes(Frontend frontend, String path, List configured) {
+  Var extra;
+  if (frontend.package_includes &&
+      frontend.package_includes.try_get(Path.absolute(path), extra))
+    return configured.append(extra);
+  return configured;
 }
 
 /* An absolute spelling of a home source resolves its directory as
@@ -553,7 +563,8 @@ static Compiler _run_cpp(Frontend frontend, ParsedUnit &unit) {
   String text = NULL, errors = NULL, dependency_text = NULL;
   String runtime = c.prelude ? %"$(x2c_get_root())/lib/x2c.x" : NULL;
   int status = frontend.toolchain.preprocess(
-    c.filename, frontend.request.include_dirs, runtime, text, errors,
+    c.filename, _unit_includes(frontend, c.filename, frontend.request.include_dirs),
+    runtime, text, errors,
     dependency_text);
   unit.preprocessor_output = text ? _take_line_markers(cpp, text) : NULL;
   unit.preprocessor_errors = errors;

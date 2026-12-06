@@ -38,8 +38,17 @@ static int _build_manifest(CliRequest request, Array commands) {
   if (request.compile_only)
     Diagnostics.driver_error(
       "--compile-only needs input operands, not a manifest");
-  ProjectBuild first = ProjectBuild.plan(request);
-  for (ProjectBuild node = first; node; node = node.next) {
+  return _build_plan(ProjectBuild.plan(request), commands, 1);
+}
+
+/* A standalone test links the selected target's prerequisites and supplies
+   its own main. Build the same plan up to the selected target. */
+int build_prerequisites(CliRequest request) =>
+  _build_plan(ProjectBuild.plan(request), NULL, 0);
+
+static int _build_plan(ProjectBuild first, Array commands, int selected) {
+  for (ProjectBuild node = first; node && (node.next || selected);
+       node = node.next) {
     int status = _build_target(node.request, commands, 0);
     if (status) return status;
   }

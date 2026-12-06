@@ -99,13 +99,13 @@ Path stage = work.join(name);
 stage.make_dirs();
 
 copy(package.join("src"), stage.join("src"));
-foreach (String pattern, %("*.h" "*.xi" "*.module"))
+foreach (String pattern, %("*.h" "*.xi" "*.module" "*.packages"))
   foreach (Path generated, Path.glob(package.join("builds").join(pattern)))
     copy(generated, stage.join("builds").join(generated.basename()));
 String archive = %"lib$name.a";
 copy(package.join("builds").join(archive), stage.join("builds").join(archive));
 foreach (String pattern,
-         %("README*" "LICENSE*" "NOTICE*" "PROFILE*" "dependency*.json"))
+         %("README*" "LICENSE*" "NOTICE*" "PROFILE*" "dependency*.json" "x2c.toml"))
   foreach (Path source, Path.glob(package.join(pattern)))
     copy(source, stage.join(source.basename()));
 foreach (Map item, distribution.getdefault("copies", [])) {

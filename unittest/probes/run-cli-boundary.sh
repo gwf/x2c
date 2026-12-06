@@ -1573,6 +1573,8 @@ assert 'DB_BYTES=\ufffd' in bytes_rows[0]['arguments']
 print('compilation database argv, cache, retention, failure, run: passed')
 PY_COMMANDS
 
+X2C="$X2C" sh "$ROOT/unittest/probes/run-project-libraries.sh"
+
 manifest="$BUILD/manifest"
 mkdir -p "$manifest/src" "$manifest/nested" "$manifest/include"
 printf 'int leaf_value(void) { return 8; }\n' >"$manifest/src/leaf.x"
