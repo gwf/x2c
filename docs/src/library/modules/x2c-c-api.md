@@ -14,6 +14,7 @@ prefix.
 | Function | Source | Signature |
 | --- | --- | --- |
 | [`x2c_block_bad_arg`](block.md#x2c_block_bad_arg) | `lib/block.x` | `void x2c_block_bad_arg(Symbol action)` |
+| [`x2c_block_check_move`](block.md#x2c_block_check_move) | `lib/block.x` | `void x2c_block_check_move(Block block, Scope *scope)` |
 | [`x2c_cleanup_leave`](exception.md#x2c_cleanup_leave) | `lib/exception.x` | `void x2c_cleanup_leave(X2CCleanup *record)` |
 | [`x2c_cleanup_push`](exception.md#x2c_cleanup_push) | `lib/exception.x` | `void x2c_cleanup_push(X2CCleanup *record)` |
 | [`x2c_context_exchange`](context.md#x2c_context_exchange) | `lib/context.x` | `Context x2c_context_exchange(Context context)` |
@@ -99,6 +100,7 @@ prefix.
 | [`x2c_register_tagged_descriptor`](dispatch.md#x2c_register_tagged_descriptor) | `lib/dispatch.x` | `void x2c_register_tagged_descriptor(Symbol tag, String name, VarMethods methods)` |
 | [`x2c_register_type`](dispatch.md#x2c_register_type) | `lib/dispatch.x` | `void x2c_register_type(String name)` |
 | [`x2c_render_path_exchange`](dispatch.md#x2c_render_path_exchange) | `lib/dispatch.x` | `RenderPath *x2c_render_path_exchange(RenderPath *path)` |
+| [`x2c_scope_check_move`](scope.md#x2c_scope_check_move) | `lib/scope/scope.x` | `void x2c_scope_check_move(void *ptr, Scope *slot)` |
 | [`x2c_scope_execution_free`](scope.md#x2c_scope_execution_free) | `lib/scope/scope.x` | `void x2c_scope_execution_free(void *saved)` |
 | [`x2c_scope_execution_new`](scope.md#x2c_scope_execution_new) | `lib/scope/scope.x` | `void *x2c_scope_execution_new(Scope borrowed)` |
 | [`x2c_scope_execution_swap`](scope.md#x2c_scope_execution_swap) | `lib/scope/scope.x` | `void x2c_scope_execution_swap(void *saved)` |
@@ -167,4 +169,4 @@ prefix.
 | [`x2c_wait_now`](thread.md#x2c_wait_now) | `lib/thread.x` | `long long x2c_wait_now(void)` |
 | [`x2c_wait_until`](thread.md#x2c_wait_until) | `lib/thread.x` | `int x2c_wait_until(X2CChannelMonitor *monitor, long long deadline)` |
 
-Total: 153 functions.
+Total: 155 functions.

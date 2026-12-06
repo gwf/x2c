@@ -753,6 +753,7 @@ for source readers but are not supported as user API.
 
 | Function | Summary |
 | --- | --- |
+| [`x2c_scope_check_move`](#x2c_scope_check_move) | Checks one allocation before a compound move can change ownership. |
 | [`x2c_scope_execution_free`](#x2c_scope_execution_free) | Releases saved execution bindings after restoring the caller's state. |
 | [`x2c_scope_execution_new`](#x2c_scope_execution_new) | Creates saved allocation bindings for an execution borrowing `borrowed`. |
 | [`x2c_scope_execution_swap`](#x2c_scope_execution_swap) | Exchanges saved and installed bindings at an execution boundary. |
@@ -762,6 +763,15 @@ for source readers but are not supported as user API.
 | [`Scope.shutdown_hook`](#Scope.shutdown_hook) | Registers `hook` to run during process-wide `Scope` shutdown. |
 
 ### Functions
+
+#### x2c_scope_check_move
+
+`void x2c_scope_check_move(void *ptr, Scope *slot)`
+
+Checks one allocation before a compound move can change ownership.
+Raises the same causes as the argument and arena checks in `Scope.move`.
+
+Source: `lib/scope/allocation.x`
 
 #### x2c_scope_execution_free
 
@@ -825,7 +835,8 @@ Source: `lib/scope/runtime.x`
 Moves one allocation immediately before another in its owner's list.
 Both pointers must name distinct live Scope allocations under exclusive
 access. This internal storage-replacement operation preserves payloads
-and finalizers without allocation, owner lookup, or scope creation.
+and finalizers. Ordinary list blocks relink without owner lookup.
+An arena block can stay with an anchor in the same scope.
 
 **Raises:** `<bad-state>` when moving an arena-allocated block to a different
 owner.
@@ -904,8 +915,9 @@ Source: `lib/scope/scope.x`
 
 A `Scope` owns a group of individually managed allocations. Callers use
 the active scope, target an explicit scope slot, or open and close a
-nested region. Any block can still be freed, resized, or relinked onto
-another scope without copying.
+nested region. Blocks support free and resize. Heap-backed blocks can
+also move between scopes without copying; slab-backed arena blocks
+remain with their owner.
 
 Public operations initialize the module on first use, so they are safe
 before the runtime calls `Scope.initialize`. Shutdown runs its hooks

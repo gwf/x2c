@@ -431,8 +431,9 @@ Moves the record, backing Blocks, and nullable owned contents together.
 Pointers and references remain unchanged. The destination slot acquires
 a scope if empty. NULL maps do nothing.
 
-**Raises:** `<bad-arg>` for a NULL destination slot, or `<alloc-fail>` while
-creating its scope. Those failures leave ownership unchanged.
+**Raises:** `<bad-arg>` for a NULL destination slot, `<bad-state>` if an
+arena allocation cannot change owners, or `<alloc-fail>` while creating
+the destination scope. These failures leave ownership unchanged.
 
 Source: `lib/map/map.x`
 
