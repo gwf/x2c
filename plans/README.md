@@ -49,14 +49,11 @@ File-scope and type-name method forms (`T.name(...)`) are merged into `dev`.
 
 ## Live UI and runtime loading
 
-Three linked plans from 2026-11-24.
-[x2cui Lisp surface](x2cui-lisp-surface.md) draws a UI held as a List and
-lets a Lisp session change it; Gary approved it that day and it is
-implemented in the package. [x2cui builder](x2cui-builder.md) edits that
-List by direct manipulation, with CUI's layout as the default, and
-[runtime native modules](runtime-native-modules.md) compiles and loads x2c
-in a running program. Those two are proposals, not approved or started;
-the third adds `dlopen` to the runtime.
+The [x2cui Lisp surface](x2cui-lisp-surface.md) draws a UI held as a List.
+The [builder](x2cui-builder.md) edits its flow layout directly, switches
+cards, and runs Lisp or native message handlers. Free placement remains
+future work. [Runtime native modules](runtime-native-modules.md) let a running
+host compile or load x2c functions. All three are implemented.
 
 ## Current work
 
@@ -69,7 +66,7 @@ retains its prior scope; completed and superseded work is recorded in history.
 | Remaining work | Current evidence and owner | Next bounded action |
 | --- | --- | --- |
 | List rendering recursion | [List rendering](../lib/list/rendering.x) has no recursive floor check. Regex matching was repaired in PR #650 after focused measurements; see the [release plan](public-release-readiness.md). | List rendering remains deferred; do not expand the accepted Regex repair. |
-| Optional structured lint findings | [Lint](../commands/lint/x2c-lint.x) still prints human text only; [Lint.print](../commands/lint/lint.x) has findings to reuse. | Complete the previously approved List-output option and thin compiler consumer; keep execution optional and lint experimental. |
+| Optional structured lint findings | [Lint](../commands/lint/x2c-lint.x) still prints human text only; [Lint.print](../commands/lint/lint.x) has findings to reuse. | Complete the previously approved List-output option and thin compiler consumer; keep execution optional for the shipped lint command. |
 
 ### Evidence questions
 

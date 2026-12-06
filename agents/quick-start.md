@@ -254,6 +254,18 @@ for a source installation, it reports the corresponding Make command.
 See the [installation guide](../docs/src/guide/installation.md) for both
 workflows, custom prefixes, and installation provenance.
 
+## Use the shipped commands
+
+Run `x2c help NAME` for a command's arguments. Use `x2c bind` to generate a
+package's raw C tier, `x2c graph` for source analysis, `x2c lint` for style
+findings, and `x2c repl` for interactive evaluation. From a checkout, build
+them with `make commands` and invoke them through `builds/0/x2c`.
+
+Use `--strict-regions` to make lifetime findings errors. Build a native
+module host with `--export-runtime`. Build a loadable image with
+`--kind module` and name its host with `--loader` on macOS.
+See the [CLI reference](../docs/src/reference/cli.md).
+
 ## Compile an example
 
 From the repository root, build an ordinary native executable with the driver.

@@ -200,6 +200,11 @@ work.push(4);
 index[<count>] = work.len();
 ```
 
+For transient text, `foreach (Buffer line in file)` reuses one buffer.
+`File.readline_buffer` fills a buffer you own. `File.write_buffer` writes
+its bytes and `Buffer.write_buffer` appends them without interning a String.
+See [streaming lines](scripting.md#stream-lines-without-interning).
+
 For a closed vocabulary of `Symbol`s that needs membership tests, a dense
 index, or ordered iteration, declare a `SymbolSet` literal once and let its
 perfect-hash `index` replace a hand-written switch; see

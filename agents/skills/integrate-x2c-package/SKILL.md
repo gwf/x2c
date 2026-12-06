@@ -33,6 +33,12 @@ real consumer does: Lisp must be able to inspect values returned to it.
 
 The package instructions own the examples and Lisp surface requirements.
 
+Generate the raw tier with `x2c bind`. For an owned native pointer or a
+synchronous callback, check whether `$ffi.handle` or `$ffi.callback` from
+`lib/ffi.x` fits. Exercise a consumer import to check transitive archive
+linkage through `.packages` and declare public lifetime effects with
+`$region.effect`. Follow the [package boundary guidance](../../../packages/AGENTS.md#imports-and-public-headers).
+
 Use `plan-x2c-change` for unresolved compiler, runtime, or language design.
 For an already decided package change, use `execute-x2c-plan` to complete the
 implementation and authorized delivery.

@@ -11,6 +11,7 @@ Pattern registration for compiler rewrites.
 
 Include it with `#include "rewrite.x"`.
 
-It defines the `$rewrite` decorator; [Rewriting a function
-definition](../../guide/generating-code.md#rewriting-a-function-definition)
-describes it.
+Use `$rewrite` for [statements and
+operators](../../guide/generating-code.md#rewriting-statements-and-operators)
+and [function
+definitions](../../guide/generating-code.md#rewriting-a-function-definition).

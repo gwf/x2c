@@ -38,11 +38,11 @@ class Tokenizer struct {
 #include <string.h>
 
 inline Token Var.token(Var x) => x.pointer();
-$region.effect(Var.token, %(summary 0 ((0 return))));
+$region.effect(Var.token, %(wrap));
 
 /* Wraps a borrowed Token pointer without extending its storage lifetime. */
 inline Var Token.var(Token x) => Var.new(<token>, x);
-$region.effect(Token.var, %(summary 0 ((0 return))));
+$region.effect(Token.var, %(wrap));
 
 /* This adoption stays local while its descriptor registers globally. */
 static protocol Var(Token);

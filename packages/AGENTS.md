@@ -7,11 +7,10 @@ tests, or a focused probe.
 
 ## Start from applications
 
-Gary approved all nine library packages on 2026-09-09: `pcre2/`, `yyjson/`,
-`sqlite/`, `libcurl/`, `termbox2/`, `blis/`, `libuv/`, `raylib/`, and `torch/`. The old
-experimental or awaiting-review designations are obsolete. Public descriptions
-should explain capabilities and concrete limitations, not expose internal
-review labels.
+The [package Makefile](Makefile) checks eleven library packages: `pcre2/`,
+`yyjson/`, `sqlite/`, `libcurl/`, `termbox2/`, `blis/`, `libuv/`, `raylib/`,
+`torch/`, `autodiff/`, and `x2cui/`. Describe each package's capabilities
+and limitations in its public documentation.
 
 Start with
 [parse-log.x](pcre2/examples/parse-log.x) for copied captures, indexing, and
@@ -68,6 +67,12 @@ A package's entry unit is `src/<name>.x`. Tests and examples are ordinary
 consumers: `import "<name>"` reaches public names as `<name>__*` and links the
 built archive.
 
+Use [`x2c bind`](../commands/bind/README.md) to generate the raw tier from a
+C header. Keep hand-written operations outside the generated region.
+The build records imports in `builds/<name>.packages` so consumers link
+each archive before its providers, including transitive imports from private
+units. See [package linkage](../docs/src/guide/packages.md#movable-native-bundles).
+
 Adopt a protocol only when the package defines the protocol or a participant.
 An ordinary `protocol Var(T)` adoption registers the tag derived from `T`.
 If a package alias defines `T.var(T)` but boxes as `List` or `Map`, declare
@@ -96,6 +101,12 @@ borrowed storage and invalidation, reused handles, status/absence, callbacks
 and their threads, global or thread-local state, binary data, and distinctions
 an x2c collection would erase. For each, state whether the x2c path copies,
 borrows, retains an owner, exposes raw access, or rejects conversion.
+
+Use `$ffi.handle` from `lib/ffi.x` for an owned native pointer and
+`$ffi.callback` for a synchronous C callback that must return an error
+status. Declare tracked allocation, release and retention at the public
+function with `$region.effect`. Imported units check against its published
+contract. See [cross-unit contracts](../docs/src/guide/regions.md).
 
 Choose existing x2c facilities according to their documented meaning:
 

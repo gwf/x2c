@@ -312,6 +312,18 @@ Symbol Channel.try_receive(Channel c, Var &out) {
 int Channel.select(ChannelCase *cases, int count, long long timeout_ms) =>
   _select(cases, count, timeout_ms, "Channel.select");
 
+$region.effect(Channel.new, %(alloc));
+$region.effect(Channel.free, %(free));
+$region.effect(Channel.close, %(summary 0 ()));
+$region.effect(Channel.var, %(wrap));
+$region.effect(Var.channel, %(wrap));
+$region.effect(Channel.iter, %(summary 0 ((0 (param 1)) (1 return))));
+$region.effect(Channel.scope, %(summary 0 ((0 return))));
+$region.effect(Channel.send, %(summary 0 ((1 (param 0)))));
+$region.effect(Channel.try_send, %(summary 0 ((1 (param 0)))));
+$region.effect(Channel.receive, %(summary 3 (((element 0) return))));
+$region.effect(Channel.try_receive, %(summary 0 (((element 0) (raw 1)))));
+
 static int _select(
   ChannelCase *cases, int count, long long timeout_ms, String operation) {
   if (!cases || count <= 0) raise %(bad-arg (operation "Channel.select"));

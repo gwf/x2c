@@ -87,7 +87,7 @@ lib/private-keywords.x|internal|Keyword aliases used by runtime implementation c
 lib/system-macros.x|optional|It defines the `$dedent`, `$assert`, and `$time` macros; [Include the rest of the set](../../guide/system-macros.md#include-the-rest-of-the-set) describes them.
 lib/var-adapters.x|internal|Pointer converter templates shared by runtime owners.
 lib/var-tags.x|internal|The `Var` tag ledger shared by runtime and compiler projections.
-lib/rewrite.x|optional|It defines the `$rewrite` decorator; [Rewriting a function definition](../../guide/generating-code.md#rewriting-a-function-definition) describes it.
+lib/rewrite.x|optional|Use `$rewrite` for [statements and operators](../../guide/generating-code.md#rewriting-statements-and-operators) and [function definitions](../../guide/generating-code.md#rewriting-a-function-definition).
 lib/net.x|optional|
 lib/http.x|optional|
 lib/derive.x|optional|It defines the `$derive` macro; [Deriving record mappings](../../guide/deriving-records.md) describes it.

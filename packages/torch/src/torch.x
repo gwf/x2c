@@ -149,6 +149,10 @@ static macro Unit $torch.handle(
   Var $T.var($T handle) => Var.new($tag, handle);
   $T Var.$unbox(Var value) => ($T) value.pointer();
   protocol Var($T) tag $tag;
+  $region.effect($T.free, %(summary 0 ()));
+  $region.effect($T.native, %(summary 0 ((0 return))));
+  $region.effect($T.var, %(wrap));
+  $region.effect(Var.$unbox, %(wrap));
 }
 
 $torch.handle(Tensor, xt_tensor, xt_tensor_free, <torch--ten>,
@@ -246,6 +250,7 @@ String Tensor.device(Tensor tensor) {
   if (!device) _torch_failed("device");
   return String.new(device);
 }
+$region.effect(Tensor.device, %(alloc pool));
 
 /** Copies `values`, a List of numbers or nested Lists of rows, into a new
     tensor of `shape` and `dtype`. An integer dtype collects the values as
@@ -265,62 +270,75 @@ Tensor Tensor.of(List values, List shape, int dtype) {
   _expect_filled(count, total);
   return _wrap(xt_from_doubles(data, sizes, rank, dtype), "of");
 }
+$region.effect(Tensor.of, %(alloc));
 
 /** Wraps one number as a zero-dimensional tensor. */
 Tensor Tensor.scalar(double value, int dtype) =>
   _wrap(xt_scalar(value, dtype), "scalar");
+$region.effect(Tensor.scalar, %(alloc));
 
 /** Wraps one integer as a zero-dimensional tensor without going through a
     double, so values beyond 2^53 stay exact. */
 Tensor Tensor.scalar_integer(long value, int dtype) =>
   _wrap(xt_scalar_int64(value, dtype), "scalar_integer");
+$region.effect(Tensor.scalar_integer, %(alloc));
 
 /** A float64 zero-dimensional tensor, so `2.0 * t` reads as on scalars. */
 Tensor double.tensor(double value) => Tensor.scalar(value, XT_FLOAT64);
+$region.effect(double.tensor, %(alloc));
 
 /** An int64 zero-dimensional tensor, so `2 * t` stays exact and libtorch
     promotes it to the other operand's dtype. */
 Tensor long.tensor(long value) => Tensor.scalar_integer(value, XT_INT64);
+$region.effect(long.tensor, %(alloc));
 
 /** The same for an ordinary int literal. */
 Tensor int.tensor(int value) => Tensor.scalar_integer(value, XT_INT64);
+$region.effect(int.tensor, %(alloc));
 
 Tensor Tensor.zeros(List shape, int dtype) {
   int rank;
   int64_t *sizes = _shape(shape, rank);
   return _wrap(xt_zeros(sizes, rank, dtype), "zeros");
 }
+$region.effect(Tensor.zeros, %(alloc));
 
 Tensor Tensor.ones(List shape, int dtype) {
   int rank;
   int64_t *sizes = _shape(shape, rank);
   return _wrap(xt_ones(sizes, rank, dtype), "ones");
 }
+$region.effect(Tensor.ones, %(alloc));
 
 Tensor Tensor.full(List shape, double value, int dtype) {
   int rank;
   int64_t *sizes = _shape(shape, rank);
   return _wrap(xt_full(sizes, rank, value, dtype), "full");
 }
+$region.effect(Tensor.full, %(alloc));
 
 Tensor Tensor.rand(List shape, int dtype) {
   int rank;
   int64_t *sizes = _shape(shape, rank);
   return _wrap(xt_rand(sizes, rank, dtype), "rand");
 }
+$region.effect(Tensor.rand, %(alloc));
 
 Tensor Tensor.randn(List shape, int dtype) {
   int rank;
   int64_t *sizes = _shape(shape, rank);
   return _wrap(xt_randn(sizes, rank, dtype), "randn");
 }
+$region.effect(Tensor.randn, %(alloc));
 
 Tensor Tensor.arange(double start, double end, double step, int dtype) =>
   _wrap(xt_arange(start, end, step, dtype), "arange");
+$region.effect(Tensor.arange, %(alloc));
 
 /** A random permutation of `0 .. n-1` as an int64 tensor, the index source
     for shuffling a dataset. */
 Tensor Torch.randperm(long n) => _wrap(xt_randperm(n), "randperm");
+$region.effect(Torch.randperm, %(alloc));
 
 /** Seeds libtorch's default generator for reproducible `rand`/`randn`. */
 void Torch.manual_seed(long seed) {
@@ -352,6 +370,7 @@ int Torch.num_interop_threads(void) {
 
 /** The pinned libtorch version string. */
 String Torch.version(void) => String.new(xt_version());
+$region.effect(Torch.version, %(alloc pool));
 
 /* Queries */
 
@@ -376,6 +395,7 @@ List Tensor.shape(Tensor t) {
   }
   return shape;
 }
+$region.effect(Tensor.shape, %(summary 3 ()));
 
 long Tensor.numel(Tensor t) {
   int64_t count;
@@ -416,6 +436,7 @@ Var Tensor.item(Tensor t) {
   _check(xt_item_double(t.native, &value), "item");
   return value;
 }
+$region.effect(Tensor.item, %(alloc));
 
 /** Every element, in row-major order, as an Array of Vars tagged by the
     tensor's dtype. */
@@ -433,9 +454,11 @@ Array Tensor.to_values(Tensor t) {
   for (int64_t i = 0; i < count; i++) values.push(out[i]);
   return values;
 }
+$region.effect(Tensor.to_values, %(alloc));
 
 /** libtorch's own printed form. */
 String Tensor.str(Tensor t) => _text(xt_str(t.native), "str");
+$region.effect(Tensor.str, %(alloc pool));
 
 /** Takes ownership of a handle a raw call just produced, so the result is
     released with the scope that created it. A NULL `native` means the call
@@ -443,6 +466,7 @@ String Tensor.str(Tensor t) => _text(xt_str(t.native), "str");
     bindings in torch-ops.x reach handles this way. */
 Tensor Tensor.adopt(xt_tensor native, String operation) =>
   _wrap(native, operation);
+$region.effect(Tensor.adopt, %(summary 1 ((0 result))));
 
 /** Raises `<bad-state>` naming `operation` when a raw call reported a
     nonzero status. */
@@ -452,54 +476,81 @@ void Torch.check(int status, String operation) { _check(status, operation); }
 
 Tensor Tensor.add(Tensor a, Tensor b) =>
   _wrap(xt_add(a.native, b.native), "add");
+$region.effect(Tensor.add, %(alloc));
 Tensor Tensor.sub(Tensor a, Tensor b) =>
   _wrap(xt_sub(a.native, b.native), "sub");
+$region.effect(Tensor.sub, %(alloc));
 Tensor Tensor.mul(Tensor a, Tensor b) =>
   _wrap(xt_mul(a.native, b.native), "mul");
+$region.effect(Tensor.mul, %(alloc));
 Tensor Tensor.div(Tensor a, Tensor b) =>
   _wrap(xt_div(a.native, b.native), "div");
+$region.effect(Tensor.div, %(alloc));
 Tensor Tensor.matmul(Tensor a, Tensor b) =>
   _wrap(xt_matmul(a.native, b.native), "matmul");
+$region.effect(Tensor.matmul, %(alloc));
 Tensor Tensor.neg(Tensor a) => _wrap(xt_neg(a.native), "neg");
+$region.effect(Tensor.neg, %(alloc));
 Tensor Tensor.pow(Tensor a, double exponent) =>
   _wrap(xt_pow(a.native, exponent), "pow");
+$region.effect(Tensor.pow, %(alloc));
 Tensor Tensor.abs(Tensor a) => _wrap(xt_abs(a.native), "abs");
+$region.effect(Tensor.abs, %(alloc));
 Tensor Tensor.exp(Tensor a) => _wrap(xt_exp(a.native), "exp");
+$region.effect(Tensor.exp, %(alloc));
 Tensor Tensor.log(Tensor a) => _wrap(xt_log(a.native), "log");
+$region.effect(Tensor.log, %(alloc));
 Tensor Tensor.sqrt(Tensor a) => _wrap(xt_sqrt(a.native), "sqrt");
+$region.effect(Tensor.sqrt, %(alloc));
 Tensor Tensor.tanh(Tensor a) => _wrap(xt_tanh(a.native), "tanh");
+$region.effect(Tensor.tanh, %(alloc));
 Tensor Tensor.sigmoid(Tensor a) => _wrap(xt_sigmoid(a.native), "sigmoid");
+$region.effect(Tensor.sigmoid, %(alloc));
 Tensor Tensor.relu(Tensor a) => _wrap(xt_relu(a.native), "relu");
+$region.effect(Tensor.relu, %(alloc));
 Tensor Tensor.sum(Tensor a) => _wrap(xt_sum(a.native), "sum");
+$region.effect(Tensor.sum, %(alloc));
 Tensor Tensor.mean(Tensor a) => _wrap(xt_mean(a.native), "mean");
+$region.effect(Tensor.mean, %(alloc));
 Tensor Tensor.max(Tensor a) => _wrap(xt_max_all(a.native), "max");
+$region.effect(Tensor.max, %(alloc));
 Tensor Tensor.min(Tensor a) => _wrap(xt_min_all(a.native), "min");
+$region.effect(Tensor.min, %(alloc));
 Tensor Tensor.sum_dim(Tensor a, int dim, int keepdim) =>
   _wrap(xt_sum_dim(a.native, dim, keepdim), "sum_dim");
+$region.effect(Tensor.sum_dim, %(alloc));
 Tensor Tensor.mean_dim(Tensor a, int dim, int keepdim) =>
   _wrap(xt_mean_dim(a.native, dim, keepdim), "mean_dim");
+$region.effect(Tensor.mean_dim, %(alloc));
 /** The index of the largest value along `dim`, as an int64 tensor. */
 Tensor Tensor.argmax(Tensor a, int dim, int keepdim) =>
   _wrap(xt_argmax(a.native, dim, keepdim), "argmax");
+$region.effect(Tensor.argmax, %(alloc));
 Tensor Tensor.softmax(Tensor a, int dim) =>
   _wrap(xt_softmax(a.native, dim), "softmax");
+$region.effect(Tensor.softmax, %(alloc));
 Tensor Tensor.log_softmax(Tensor a, int dim) =>
   _wrap(xt_log_softmax(a.native, dim), "log_softmax");
+$region.effect(Tensor.log_softmax, %(alloc));
 
 /* Losses */
 
 Tensor Tensor.mse_loss(Tensor input, Tensor target) =>
   _wrap(xt_mse_loss(input.native, target.native), "mse_loss");
+$region.effect(Tensor.mse_loss, %(alloc));
 /** Softmax cross entropy over `logits`; `targets` holds int64 class
     indexes, one per row. */
 Tensor Tensor.cross_entropy(Tensor logits, Tensor targets) =>
   _wrap(xt_cross_entropy(logits.native, targets.native), "cross_entropy");
+$region.effect(Tensor.cross_entropy, %(alloc));
 /** Negative log likelihood over already log-softmaxed values. */
 Tensor Tensor.nll_loss(Tensor log_probabilities, Tensor targets) =>
   _wrap(xt_nll_loss(log_probabilities.native, targets.native), "nll_loss");
+$region.effect(Tensor.nll_loss, %(alloc));
 Tensor Tensor.bce_with_logits(Tensor logits, Tensor targets) =>
   _wrap(xt_bce_with_logits(logits.native, targets.native),
         "bce_with_logits");
+$region.effect(Tensor.bce_with_logits, %(alloc));
 
 int Tensor.allclose(Tensor a, Tensor b, double rtol, double atol) {
   int close;
@@ -516,15 +567,21 @@ int Tensor.equal(Tensor a, Tensor b) {
 /* Comparison and selection; a comparison produces a bool tensor. */
 
 Tensor Tensor.eq(Tensor a, Tensor b) => _wrap(xt_eq(a.native, b.native), "eq");
+$region.effect(Tensor.eq, %(alloc));
 Tensor Tensor.gt(Tensor a, Tensor b) => _wrap(xt_gt(a.native, b.native), "gt");
+$region.effect(Tensor.gt, %(alloc));
 Tensor Tensor.lt(Tensor a, Tensor b) => _wrap(xt_lt(a.native, b.native), "lt");
+$region.effect(Tensor.lt, %(alloc));
 Tensor Tensor.to_bool(Tensor a) => _wrap(xt_to_bool(a.native), "to_bool");
+$region.effect(Tensor.to_bool, %(alloc));
 /** The elements where `mask` is true, flattened into one dimension. */
 Tensor Tensor.masked_select(Tensor a, Tensor mask) =>
   _wrap(xt_masked_select(a.native, mask.native), "masked_select");
+$region.effect(Tensor.masked_select, %(alloc));
 /** `a` where `condition` is true and `b` elsewhere. */
 Tensor Tensor.where(Tensor condition, Tensor a, Tensor b) =>
   _wrap(xt_where(condition.native, a.native, b.native), "where");
+$region.effect(Tensor.where, %(alloc));
 
 /* Shape and indexing. Transpose, squeeze, unsqueeze, select, slice, and
    narrow share storage. Reshape and flatten may copy when the layout requires
@@ -535,25 +592,35 @@ Tensor Tensor.reshape(Tensor a, List shape) {
   int64_t *sizes = _shape(shape, rank);
   return _wrap(xt_reshape(a.native, sizes, rank), "reshape");
 }
+$region.effect(Tensor.reshape, %(alloc));
 Tensor Tensor.transpose(Tensor a, int dim0, int dim1) =>
   _wrap(xt_transpose(a.native, dim0, dim1), "transpose");
+$region.effect(Tensor.transpose, %(alloc));
 /** The matrix transpose of a two-dimensional tensor. */
 Tensor Tensor.t(Tensor a) => a.transpose(0, 1);
+$region.effect(Tensor.t, %(alloc));
 Tensor Tensor.squeeze(Tensor a, int dim) =>
   _wrap(xt_squeeze(a.native, dim), "squeeze");
+$region.effect(Tensor.squeeze, %(alloc));
 Tensor Tensor.unsqueeze(Tensor a, int dim) =>
   _wrap(xt_unsqueeze(a.native, dim), "unsqueeze");
+$region.effect(Tensor.unsqueeze, %(alloc));
 Tensor Tensor.select(Tensor a, int dim, long index) =>
   _wrap(xt_select(a.native, dim, index), "select");
+$region.effect(Tensor.select, %(alloc));
 Tensor Tensor.slice(Tensor a, int dim, long start, long end, long step) =>
   _wrap(xt_slice(a.native, dim, start, end, step), "slice");
+$region.effect(Tensor.slice, %(alloc));
 /** `length` entries of `dim` starting at `start`. */
 Tensor Tensor.narrow(Tensor a, int dim, long start, long length) =>
   _wrap(xt_narrow(a.native, dim, start, length), "narrow");
+$region.effect(Tensor.narrow, %(alloc));
 Tensor Tensor.flatten(Tensor a, int start, int end) =>
   _wrap(xt_flatten(a.native, start, end), "flatten");
+$region.effect(Tensor.flatten, %(alloc));
 Tensor Tensor.index_select(Tensor a, int dim, Tensor indexes) =>
   _wrap(xt_index_select(a.native, dim, indexes.native), "index_select");
+$region.effect(Tensor.index_select, %(alloc));
 
 /** Joins `tensors` along an existing dimension. */
 Tensor Tensor.cat(List tensors, int dim) {
@@ -561,6 +628,7 @@ Tensor Tensor.cat(List tensors, int dim) {
   xt_tensor *handles = _handles(tensors, count);
   return _wrap(xt_cat(handles, count, dim), "cat");
 }
+$region.effect(Tensor.cat, %(alloc));
 
 /** Joins `tensors` along a new dimension `dim`. */
 Tensor Tensor.stack(List tensors, int dim) {
@@ -568,12 +636,16 @@ Tensor Tensor.stack(List tensors, int dim) {
   xt_tensor *handles = _handles(tensors, count);
   return _wrap(xt_stack(handles, count, dim), "stack");
 }
+$region.effect(Tensor.stack, %(alloc));
 
 Tensor Tensor.to_dtype(Tensor a, int dtype) =>
   _wrap(xt_to_dtype(a.native, dtype), "to_dtype");
+$region.effect(Tensor.to_dtype, %(alloc));
 Tensor Tensor.clone(Tensor a) => _wrap(xt_clone(a.native), "clone");
+$region.effect(Tensor.clone, %(alloc));
 Tensor Tensor.contiguous(Tensor a) =>
   _wrap(xt_contiguous(a.native), "contiguous");
+$region.effect(Tensor.contiguous, %(alloc));
 
 /** `t[key]` reads three ways: an integer selects along the first
     dimension as in PyTorch, a bool `Tensor` selects the masked elements,
@@ -592,16 +664,20 @@ Tensor Tensor.getindex(Tensor a, Var key) {
   long position = key;
   return a.select(0, position);
 }
+$region.effect(Tensor.getindex, %(summary 1 ((0 return))));
 
 /* Autograd */
 
 /** Marks `a` as a leaf that accumulates a gradient and returns it. */
 Tensor Tensor.requires_grad_(Tensor a, int on) =>
   _wrap(xt_requires_grad_(a.native, on), "requires_grad_");
+$region.effect(Tensor.requires_grad_, %(alloc));
 Tensor Tensor.detach(Tensor a) => _wrap(xt_detach(a.native), "detach");
+$region.effect(Tensor.detach, %(alloc));
 void Tensor.backward(Tensor a) { _check(xt_backward(a.native), "backward"); }
 /** The accumulated gradient; raises when none has been computed. */
 Tensor Tensor.grad(Tensor a) => _wrap(xt_grad(a.native), "grad");
+$region.effect(Tensor.grad, %(alloc));
 void Tensor.zero_grad(Tensor a) {
   _check(xt_zero_grad(a.native), "zero_grad");
 }
@@ -610,12 +686,14 @@ Tensor Tensor.add_(Tensor a, Tensor b, double alpha) {
   _check(xt_add_(a.native, b.native, alpha), "add_");
   return a;
 }
+$region.effect(Tensor.add_, %(summary 0 ((0 return))));
 /** Copies `src` into `a` in place, ignoring gradient recording, so a
     parameter can be overwritten from a checkpoint. */
 Tensor Tensor.copy_(Tensor a, Tensor src) {
   _check(xt_copy_(a.native, src.native), "copy_");
   return a;
 }
+$region.effect(Tensor.copy_, %(summary 0 ((0 return))));
 
 /** Disables gradient recording until the active scope is released. The
     idiom is a retained scope with `defer Scope.close()`, so the previous
@@ -650,6 +728,7 @@ int Torch.grad_enabled(void) {
     `a * b + c`, right after that operator has used it, so a chain of
     operators keeps only its inputs and its result alive. */
 void Tensor.discard(Tensor a) { _tensor_drop(a); }
+$region.effect(Tensor.discard, %(summary 0 ()));
 
 /* Modules.
 
@@ -662,19 +741,23 @@ void Tensor.discard(Tensor a) { _tensor_drop(a); }
 /** A fully connected layer with a bias, `y = x.matmul(w.t()) + b`. */
 Module Module.linear(long in_features, long out_features) =>
   _wrap_module(xt_linear_new(in_features, out_features, 1), "linear");
+$region.effect(Module.linear, %(alloc));
 
 /** A fully connected layer whose bias is optional. */
 Module Module.linear_bias(long in_features, long out_features, int bias) =>
   _wrap_module(xt_linear_new(in_features, out_features, bias),
                "linear_bias");
+$region.effect(Module.linear_bias, %(alloc));
 
 /** A root that owns named children; its forward is ordinary x2c code. */
 Module Module.composed(void) => _wrap_module(xt_composed_new(), "composed");
+$region.effect(Module.composed, %(alloc));
 
 /** A root that forwards its children in the order they were pushed, the
     same composition as PyTorch's `nn.Sequential`. */
 Module Module.sequential(void) =>
   _wrap_module(xt_sequential_new(), "sequential");
+$region.effect(Module.sequential, %(alloc));
 
 /** Appends `child` to a sequential root under its position as a name,
     "0", "1", and so on, as PyTorch names them, and returns it. */
@@ -684,6 +767,7 @@ Module Module.push(Module sequence, Module child) {
   long position = count;
   return sequence.register(%"$position", child);
 }
+$region.effect(Module.push, %(summary 0 ((1 return))));
 
 /** A 1-D convolution with unit stride, no padding, unit dilation, one
     group, and a bias. */
@@ -691,6 +775,7 @@ Module Module.conv1d(long in_channels, long out_channels, long kernel) =>
   _wrap_module(xt_conv1d_new(in_channels, out_channels, kernel, 1, 0, 1, 1,
                              1),
                "conv1d");
+$region.effect(Module.conv1d, %(alloc));
 
 /** A 1-D convolution with every option PyTorch's constructor takes. */
 Module Module.conv1d_with(long in_channels, long out_channels, long kernel,
@@ -699,6 +784,7 @@ Module Module.conv1d_with(long in_channels, long out_channels, long kernel,
   _wrap_module(xt_conv1d_new(in_channels, out_channels, kernel, stride,
                              padding, dilation, groups, bias),
                "conv1d_with");
+$region.effect(Module.conv1d_with, %(alloc));
 
 /** A 2-D convolution with unit stride, no padding, unit dilation, one
     group, and a bias. Input is `batch x channels x height x width`. */
@@ -706,6 +792,7 @@ Module Module.conv2d(long in_channels, long out_channels, long kernel) =>
   _wrap_module(xt_conv2d_new(in_channels, out_channels, kernel, 1, 0, 1, 1,
                              1),
                "conv2d");
+$region.effect(Module.conv2d, %(alloc));
 
 /** A 2-D convolution with every option PyTorch's constructor takes. */
 Module Module.conv2d_with(long in_channels, long out_channels, long kernel,
@@ -714,29 +801,34 @@ Module Module.conv2d_with(long in_channels, long out_channels, long kernel,
   _wrap_module(xt_conv2d_new(in_channels, out_channels, kernel, stride,
                              padding, dilation, groups, bias),
                "conv2d_with");
+$region.effect(Module.conv2d_with, %(alloc));
 
 /** Batch normalization over `features` channels of a 2-D or 3-D input,
     with PyTorch's defaults and running statistics. */
 Module Module.batch_norm1d(long features) =>
   _wrap_module(xt_batch_norm1d_new(features, 1e-5, 0.1, 1, 1),
                "batch_norm1d");
+$region.effect(Module.batch_norm1d, %(alloc));
 
 Module Module.batch_norm1d_with(long features, double eps, double momentum,
                                 int affine, int track_running_stats) =>
   _wrap_module(xt_batch_norm1d_new(features, eps, momentum, affine,
                                    track_running_stats),
                "batch_norm1d_with");
+$region.effect(Module.batch_norm1d_with, %(alloc));
 
 /** Batch normalization over `features` channels of an image batch. */
 Module Module.batch_norm2d(long features) =>
   _wrap_module(xt_batch_norm2d_new(features, 1e-5, 0.1, 1, 1),
                "batch_norm2d");
+$region.effect(Module.batch_norm2d, %(alloc));
 
 Module Module.batch_norm2d_with(long features, double eps, double momentum,
                                 int affine, int track_running_stats) =>
   _wrap_module(xt_batch_norm2d_new(features, eps, momentum, affine,
                                    track_running_stats),
                "batch_norm2d_with");
+$region.effect(Module.batch_norm2d_with, %(alloc));
 
 /** Layer normalization over the trailing dimensions `shape` names. */
 Module Module.layer_norm(List shape) {
@@ -745,6 +837,7 @@ Module Module.layer_norm(List shape) {
   return _wrap_module(xt_layer_norm_new(sizes, rank, 1e-5, 1),
                       "layer_norm");
 }
+$region.effect(Module.layer_norm, %(alloc));
 
 Module Module.layer_norm_with(List shape, double eps, int affine) {
   int rank;
@@ -752,16 +845,19 @@ Module Module.layer_norm_with(List shape, double eps, int affine) {
   return _wrap_module(xt_layer_norm_new(sizes, rank, eps, affine),
                       "layer_norm_with");
 }
+$region.effect(Module.layer_norm_with, %(alloc));
 
 /** Zeroes each element with probability `p` while training and is the
     identity in eval, as in PyTorch. */
 Module Module.dropout(double p) =>
   _wrap_module(xt_dropout_new(p), "dropout");
+$region.effect(Module.dropout, %(alloc));
 
 /** A lookup table of `num_embeddings` rows of `dim`; its input is an
     int64 tensor of row indexes. */
 Module Module.embedding(long num_embeddings, long dim) =>
   _wrap_module(xt_embedding_new(num_embeddings, dim), "embedding");
+$region.effect(Module.embedding, %(alloc));
 
 /** An LSTM. `batch_first` puts the batch before the time step, and
     `Module.forward_state` runs it. */
@@ -769,41 +865,52 @@ Module Module.lstm(long input_size, long hidden_size, long layers,
                    int batch_first) =>
   _wrap_module(xt_lstm_new(input_size, hidden_size, layers, batch_first),
                "lstm");
+$region.effect(Module.lstm, %(alloc));
 
 /** A GRU, run the same way as an LSTM but with one state tensor. */
 Module Module.gru(long input_size, long hidden_size, long layers,
                   int batch_first) =>
   _wrap_module(xt_gru_new(input_size, hidden_size, layers, batch_first),
                "gru");
+$region.effect(Module.gru, %(alloc));
 
 /** Max pooling over square windows of `kernel`, stride equal to the
     kernel and no padding, as in PyTorch. */
 Module Module.max_pool2d(long kernel) =>
   _wrap_module(xt_max_pool2d_new(kernel, kernel, 0), "max_pool2d");
+$region.effect(Module.max_pool2d, %(alloc));
 
 Module Module.max_pool2d_with(long kernel, long stride, long padding) =>
   _wrap_module(xt_max_pool2d_new(kernel, stride, padding),
                "max_pool2d_with");
+$region.effect(Module.max_pool2d_with, %(alloc));
 
 /** Average pooling over square windows of `kernel`. */
 Module Module.avg_pool2d(long kernel) =>
   _wrap_module(xt_avg_pool2d_new(kernel, kernel, 0), "avg_pool2d");
+$region.effect(Module.avg_pool2d, %(alloc));
 
 Module Module.avg_pool2d_with(long kernel, long stride, long padding) =>
   _wrap_module(xt_avg_pool2d_new(kernel, stride, padding),
                "avg_pool2d_with");
+$region.effect(Module.avg_pool2d_with, %(alloc));
 
 /** Flattens every dimension from the first onward, keeping the batch. */
 Module Module.flatten(void) =>
   _wrap_module(xt_flatten_new(1, -1), "flatten");
+$region.effect(Module.flatten, %(alloc));
 
 Module Module.flatten_with(long start_dim, long end_dim) =>
   _wrap_module(xt_flatten_new(start_dim, end_dim), "flatten_with");
+$region.effect(Module.flatten_with, %(alloc));
 
 /** The activations as modules, for a sequential model. */
 Module Module.relu(void) => _wrap_module(xt_relu_new(), "relu");
+$region.effect(Module.relu, %(alloc));
 Module Module.tanh(void) => _wrap_module(xt_tanh_new(), "tanh");
+$region.effect(Module.tanh, %(alloc));
 Module Module.sigmoid(void) => _wrap_module(xt_sigmoid_new(), "sigmoid");
+$region.effect(Module.sigmoid, %(alloc));
 
 /** Registers `child` under `name` and returns it, so a declaration reads
     `Module first = model.register("l1", Module.linear(4, 8));`. */
@@ -812,6 +919,7 @@ Module Module.register(Module parent, String name, Module child) {
          "register");
   return child;
 }
+$region.effect(Module.register, %(summary 0 ((2 return))));
 
 /** Registers `value` as a parameter of `parent` and returns it. */
 Tensor Module.register_parameter(Module parent, String name, Tensor value,
@@ -821,6 +929,7 @@ Tensor Module.register_parameter(Module parent, String name, Tensor value,
          "register_parameter");
   return value;
 }
+$region.effect(Module.register_parameter, %(summary 0 ((2 return))));
 
 /** Registers `value` as a buffer: saved and moved with the module, but not
     trained. */
@@ -829,16 +938,19 @@ Tensor Module.register_buffer(Module parent, String name, Tensor value) {
          "register_buffer");
   return value;
 }
+$region.effect(Module.register_buffer, %(summary 0 ((2 return))));
 
 /** A second handle onto the child registered under `name`; freeing it does
     not detach the child. */
 Module Module.child(Module parent, String name) =>
   _wrap_module(xt_module_child(parent.native, name), "child");
+$region.effect(Module.child, %(alloc));
 
 /** Runs a native forward, such as a Linear's. A composed module has no
     native forward and raises. */
 Tensor Module.forward(Module m, Tensor input) =>
   _wrap(xt_module_forward(m.native, input.native), "forward");
+$region.effect(Module.forward, %(alloc));
 
 /** Runs a recurrent layer and returns `(output hidden)` for a GRU or
     `(output hidden cell)` for an LSTM. `Module.forward` does not run
@@ -853,6 +965,7 @@ List Module.forward_state(Module m, Tensor input) {
   Tensor memory = _wrap(cell, "forward_state");
   return $(sequence, state, memory);
 }
+$region.effect(Module.forward_state, %(summary 3 ()));
 
 /** Every trainable parameter, including those of children, as a List of
     Tensor. */
@@ -866,6 +979,7 @@ List Module.parameters(Module m) {
   }
   return values;
 }
+$region.effect(Module.parameters, %(summary 3 ()));
 
 /** Every parameter as a `(name tensor)` pair, in libtorch's order. */
 List Module.named_parameters(Module m) {
@@ -881,6 +995,7 @@ List Module.named_parameters(Module m) {
   }
   return values;
 }
+$region.effect(Module.named_parameters, %(summary 3 ()));
 
 /** Every buffer, including those of children, as a List of Tensor. */
 List Module.buffers(Module m) {
@@ -893,6 +1008,7 @@ List Module.buffers(Module m) {
   }
   return values;
 }
+$region.effect(Module.buffers, %(summary 3 ()));
 
 /** Every buffer as a `(name tensor)` pair. */
 List Module.named_buffers(Module m) {
@@ -906,6 +1022,7 @@ List Module.named_buffers(Module m) {
   }
   return values;
 }
+$region.effect(Module.named_buffers, %(summary 3 ()));
 
 void Module.train(Module m) { _check(xt_module_train(m.native, 1), "train"); }
 void Module.eval(Module m) { _check(xt_module_train(m.native, 0), "eval"); }
@@ -961,15 +1078,18 @@ void Module.load_archive(Module m, String path) {
 
 Optimizer Optimizer.sgd(Module m, double lr) =>
   _wrap_optimizer(xt_sgd_new(m.native, lr, 0.0, 0.0, 0), "sgd");
+$region.effect(Optimizer.sgd, %(alloc));
 
 Optimizer Optimizer.sgd_momentum(Module m, double lr, double momentum,
                                  double weight_decay) =>
   _wrap_optimizer(xt_sgd_new(m.native, lr, momentum, weight_decay, 0),
                   "sgd_momentum");
+$region.effect(Optimizer.sgd_momentum, %(alloc));
 
 Optimizer Optimizer.adam(Module m, double lr) =>
   _wrap_optimizer(xt_adam_new(m.native, lr, 0.9, 0.999, 1e-8, 0.0, 0),
                   "adam");
+$region.effect(Optimizer.adam, %(alloc));
 
 Optimizer Optimizer.adam_with(Module m, double lr, double beta1,
                               double beta2, double eps, double weight_decay,
@@ -977,17 +1097,21 @@ Optimizer Optimizer.adam_with(Module m, double lr, double beta1,
   _wrap_optimizer(xt_adam_new(m.native, lr, beta1, beta2, eps, weight_decay,
                               amsgrad),
                   "adam_with");
+$region.effect(Optimizer.adam_with, %(alloc));
 
 Optimizer Optimizer.adamw(Module m, double lr) =>
   _wrap_optimizer(xt_adamw_new(m.native, lr, 0.9, 0.999, 1e-8, 0.01, 0),
                   "adamw");
+$region.effect(Optimizer.adamw, %(alloc));
 
 Optimizer Optimizer.rmsprop(Module m, double lr) =>
   _wrap_optimizer(xt_rmsprop_new(m.native, lr, 0.99, 1e-8, 0.0, 0.0),
                   "rmsprop");
+$region.effect(Optimizer.rmsprop, %(alloc));
 
 Optimizer Optimizer.adagrad(Module m, double lr) =>
   _wrap_optimizer(xt_adagrad_new(m.native, lr, 0.0), "adagrad");
+$region.effect(Optimizer.adagrad, %(alloc));
 
 /** An optimizer over loose parameter tensors rather than a module. `kind`
     is one of the XT_SGD .. XT_ADAGRAD constants. */
@@ -997,6 +1121,7 @@ Optimizer Optimizer.over(List tensors, int kind, double lr) {
   return _wrap_optimizer(xt_optim_new_from_tensors(kind, handles, count, lr),
                          "over");
 }
+$region.effect(Optimizer.over, %(alloc));
 
 void Optimizer.zero_grad(Optimizer o) {
   _check(xt_optim_zero_grad(o.native), "zero_grad");
@@ -1111,6 +1236,7 @@ Tensor Tensor.custom(Func forward, Func backward, List inputs) {
     return _wrap(result, "custom");
   }
 }
+$region.effect(Tensor.custom, %(summary 1 ((0 result) (1 result))));
 
 /** Differentiates a scalar on the invoking thread, including CPU and MPS
     custom callbacks. Restores autograd scheduling after success or failure.
@@ -1141,6 +1267,7 @@ List AutogradContext.saved_tensors(AutogradContext context) {
     result = cons(_wrap(xt_custom_saved(context, i), "saved_tensors"), result);
   return result;
 }
+$region.effect(AutogradContext.saved_tensors, %(summary 3 ()));
 
 /** Reports whether differentiation needs the selected input's gradient. */
 int AutogradContext.needs_input_grad(AutogradContext context, int index) {
@@ -1151,7 +1278,9 @@ int AutogradContext.needs_input_grad(AutogradContext context, int index) {
 
 Var AutogradContext.var(AutogradContext context) =>
   Var.new(<torch--ctx>, context);
+$region.effect(AutogradContext.var, %(wrap));
 AutogradContext Var.autogradcontext(Var value) => value.pointer();
+$region.effect(Var.autogradcontext, %(wrap));
 protocol Var(AutogradContext) tag <torch--ctx>;
 
 /* Learning-rate schedules; a Scheduler refers to its optimizer. */
@@ -1160,6 +1289,7 @@ protocol Var(AutogradContext) tag <torch--ctx>;
     `step`. */
 Scheduler Scheduler.step_lr(Optimizer o, int step_size, double gamma) =>
   _wrap_scheduler(xt_step_lr_new(o.native, step_size, gamma), "step_lr");
+$region.effect(Scheduler.step_lr, %(summary 1 ((0 result))));
 
 /** Multiplies the learning rate by `factor` once `patience` calls to
     `step_metric` pass without improvement. `mode_min` treats a smaller
@@ -1172,6 +1302,7 @@ Scheduler Scheduler.reduce_on_plateau(Optimizer o, int mode_min,
                                            patience, threshold, cooldown,
                                            min_lr),
                   "reduce_on_plateau");
+$region.effect(Scheduler.reduce_on_plateau, %(summary 1 ((0 result))));
 
 /* The schedules libtorch does not ship. Its C++ library has exactly
    StepLR and ReduceLROnPlateau, so these three are arithmetic over the
@@ -1224,6 +1355,7 @@ Scheduler Scheduler.cosine(Optimizer o, long t_max, double eta_min) {
   o.set_lr(_schedule_rate(s));
   return s;
 }
+$region.effect(Scheduler.cosine, %(summary 1 ((0 result))));
 
 /** Raises the rate linearly from `base_lr / warmup_steps` to `base_lr`
     over `warmup_steps` steps and holds it there. */
@@ -1234,6 +1366,7 @@ Scheduler Scheduler.linear_warmup(Optimizer o, long warmup_steps,
   o.set_lr(_schedule_rate(s));
   return s;
 }
+$region.effect(Scheduler.linear_warmup, %(summary 1 ((0 result))));
 
 /** Multiplies the rate by `gamma` once for each milestone step count
     reached, as PyTorch's MultiStepLR does. The List is held, not copied,
@@ -1245,6 +1378,7 @@ Scheduler Scheduler.multistep(Optimizer o, List milestones, double gamma) {
   o.set_lr(_schedule_rate(s));
   return s;
 }
+$region.effect(Scheduler.multistep, %(summary 1 ((0 result) (1 result))));
 
 /** Advances the schedule one step. */
 void Scheduler.step(Scheduler s) {
@@ -1304,6 +1438,7 @@ Map Checkpoint.load(String path) {
   }
   return values;
 }
+$region.effect(Checkpoint.load, %(alloc));
 
 /* Datasets.
 
@@ -1323,6 +1458,7 @@ List Torch.mnist(String root, int train) {
   Tensor y = _wrap(targets, "mnist");
   return $(x, y);
 }
+$region.effect(Torch.mnist, %(summary 3 ()));
 
 /* TorchScript.
 
@@ -1334,6 +1470,7 @@ List Torch.mnist(String root, int train) {
     that is not TorchScript raises `<bad-state>`. */
 JitModule JitModule.load(String path) =>
   _wrap_jit(xt_jit_load(path), "jit load");
+$region.effect(JitModule.load, %(alloc));
 
 /** Runs the module's forward over a List of Tensor and returns its
     results as a List of Tensor: one entry for a tensor result and one
@@ -1355,6 +1492,7 @@ List JitModule.forward(JitModule m, List inputs) {
   }
   return results;
 }
+$region.effect(JitModule.forward, %(summary 3 ()));
 
 void JitModule.train(JitModule m) {
   _check(xt_jit_train(m.native, 1), "jit train");

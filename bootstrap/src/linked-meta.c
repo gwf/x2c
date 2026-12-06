@@ -22677,7 +22677,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_37(void
   _19210 = cons(_427, _19209);
   _19211 = String_new("src/regions/analysis.x");
   _19212 = String_var(_19211);
-  _19213 = String_new("96ea11b3");
+  _19213 = String_new("d161998c");
   _19214 = String_var(_19213);
   _19215 = cons(_19214, NULL);
   _19216 = cons(_19212, _19215);
@@ -22707,7 +22707,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_37(void
   _19240 = List_var(_19239);
   _19241 = String_new("src/regions/runtime.x");
   _19242 = String_var(_19241);
-  _19243 = String_new("47e84ec5");
+  _19243 = String_new("8a79c20a");
   _19244 = String_var(_19243);
   _19245 = cons(_19244, NULL);
   _19246 = cons(_19242, _19245);
@@ -22722,14 +22722,14 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_37(void
   _19255 = List_var(_19254);
   _19256 = String_new("src/regions/values.x");
   _19257 = String_var(_19256);
-  _19258 = String_new("9ddf3fd9");
+  _19258 = String_new("8ad28223");
   _19259 = String_var(_19258);
   _19260 = cons(_19259, NULL);
   _19261 = cons(_19257, _19260);
   _19262 = List_var(_19261);
   _19263 = String_new("src/regions/walk.x");
   _19264 = String_var(_19263);
-  _19265 = String_new("d1797739");
+  _19265 = String_new("61d68fc3");
   _19266 = String_var(_19265);
   _19267 = cons(_19266, NULL);
   _19268 = cons(_19264, _19267);

@@ -138,6 +138,11 @@ literal contract datum:
 - `(open scope)`, `(open pool)`, `(open slot)`, `(close scope)`,
   `(close pool)`, `(close slot)`
 - `(move)`, `(exit)`
+- `(wrap)` for a representation conversion that returns argument 0 with
+  the same storage identity. Boxing or unboxing a handle this way makes no
+  allocation. Freeing the converted handle ends the original handle too.
+  A `(summary 0 ((0 return)))` contract permits a result to alias argument
+  0 without promising that identity.
 - `(summary OWNER SINKS)` where `OWNER` is a bit mask (`1` for Scope, `2` for
   Pool, `3` for both, `0` for neither) and `SINKS` is a list of `(INDEX TARGET)`
   or `((element INDEX) TARGET)` pairs with `TARGET` one of `return`, `result`,
@@ -155,7 +160,7 @@ pass verifies that its inferred summary stays within the declared contract
 it. For example, a body that stores argument 0 in a static exceeds
 `(summary 0 ())`.
 
-The compiler treats allocation, release, open, close, move and exit contracts
+The compiler treats allocation, release, open, close, move, exit, and wrapper contracts
 as programmer-supplied axioms. It uses these declarations at call sites.
 It checks the bodies of visible functions that declare summaries.
 Conflicting declarations are parse errors.

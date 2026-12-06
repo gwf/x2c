@@ -380,7 +380,7 @@ static int _scan_call_node(Walk &w, Var node) {
   (Var function, List arguments) = call;
   String callee = _direct_name(w.c, function);
   match (callee ? _effect(w, callee) : void) {
-    case %(exit): break;
+    case %(!or (wrap) (exit)): break;
     case %(free): _end(w, arguments.car(), NULL, <freed>);
     case %(free pool): _end(w, arguments.car(), NULL, <freed>);
     case %(free scope): _end(w, arguments.car(), "Scope.free", <freed>);

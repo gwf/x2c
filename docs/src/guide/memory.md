@@ -228,6 +228,35 @@ An unpromoted `List` dangles after `Pool.close`. Small amounts of data,
 and values needed for the rest of the process, can stay in the default
 pool.
 
+### Allocate short-lived objects together
+
+Use `Scope.open_arena()` with `defer Scope.close();` for many small
+allocations that die together. Small allocations without finalizers share
+slabs. Oversized and finalized allocations use the ordinary allocation list.
+Use `Scope.new_arena()` or `Scope.new_arena_named("batch")` for a detached
+arena. Destroy it when its work is done.
+
+Choose an ordinary Scope when individual allocations must move to another
+owner. Cross-scope `Scope.move` on a slab allocation raises `<bad-state>`.
+To hand off a whole inactive arena, use `Scope.transfer(arena, destination)`.
+Its allocations and child scopes keep their addresses. Use a Pool for
+canonical values such as Strings and Lists.
+
+```x2c
+~int main(void) {
+Scope.open_arena();
+defer Scope.close();
+int *counts = xcalloc(4, sizeof *counts);
+counts[2]++;
+printf("%d\n", counts[2]);
+~return 0;
+~}
+```
+
+```text
+1
+```
+
 ### Pools and Contexts
 
 A pool bracket frees only canonical values. A `Context` frees more: one
@@ -432,7 +461,7 @@ allocation, `Context.export`, `List.promote`, and returning a canonical value
 all follow the rule, because each gives the storage an owner that outlives
 the region.
 
-Translation warns when code breaks the rule. The warning includes the
+Ordinary translation warns when code breaks the rule. The warning includes the
 value's name and the way it leaves, and a note gives the line that opened
 the region. A value leaves when it is:
 
@@ -442,8 +471,8 @@ the region. A value leaves when it is:
 - stored into an object that belongs to another region;
 - held by a List cell, as in `cons(a, rest)` or `%($a)`, or captured by a
   closure that leaves;
-- handed to a function in the same unit, or to a runtime operation such as
-  `Array.push`, that stores it in one of those places.
+- handed to a function that stores it in one of those places, as shown by
+  a local body or a published `$region.effect` contract.
 
 The address of a local or parameter is reported the same way when it
 outlives the function. [The Region Model](regions.md) gives the limits of
@@ -453,8 +482,8 @@ Two more warnings come from the same check.
 `after-free` reports a local read after a call freed it, such as
 `Scope.free`, `Array.free`, or `cleanup`. `bad-free` reports `Scope.free` or
 `Scope.realloc` given a literal, a local's address, or other storage no
-`Scope` allocator returned. In a `meta` function, each of these findings is
-an error; see [Meta Functions](meta-functions.md).
+`Scope` allocator returned. Findings are errors in a `meta` function or
+under `--strict-regions`. See [The Region Model](regions.md).
 
 Code that follows the patterns in this chapter compiles without warnings:
 

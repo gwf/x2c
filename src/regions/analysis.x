@@ -228,6 +228,7 @@ static void _analyze(Walk &w, List function) {
    source selects stored values rather than the parameter handle. */
 module List _summary(Walk &w, String callee) {
   match (_effect(w, callee)) {
+    case %(wrap): return %(0 ((0 return)));
     case %(alloc pool): return %(2 ());
     case %(alloc *): return %(1 ());
     case %(summary ?owner ?sinks): return $(owner, sinks);

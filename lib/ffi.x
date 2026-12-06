@@ -79,8 +79,8 @@ macro Unit $ffi.box(Type $name, Name $unbox) {
   Var $name.var($name handle) => Var.new($var.tag($name), handle);
   $name Var.$unbox(Var value) => ($name) value.pointer();
   protocol Var($name);
-  $region.effect($name.var, %(summary 0 ((0 return))));
-  $region.effect(Var.$unbox, %(summary 0 ((0 return))));
+  $region.effect($name.var, %(wrap));
+  $region.effect(Var.$unbox, %(wrap));
 }
 
 meta List _ffi_handle_methods(

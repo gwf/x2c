@@ -284,12 +284,12 @@ int RegexCapture.end(RegexCapture capture) => capture[5].int();
 
 /** Reads a `RegexCapture` back out of a `Var`, as `foreach` does. */
 meta native RegexCapture Var.regexcapture(Var v) => (RegexCapture) v.list();
-$region.effect(Var.regexcapture, %(summary 0 ((0 return))));
+$region.effect(Var.regexcapture, %(wrap));
 
 /** Reads a `RegexMatch` back out of a `Var`, as `foreach` does. */
 meta native RegexMatch Var.regexmatch(Var value) => (RegexMatch) value.list();
-$region.effect(Var.regexmatch, %(summary 0 ((0 return))));
-$region.effect(Var.regex, %(summary 0 ((0 return))));
+$region.effect(Var.regexmatch, %(wrap));
+$region.effect(Var.regex, %(wrap));
 
 /* parsing
 

@@ -81,6 +81,7 @@ AppExit AppExit.new(App app) {
   active_exit = exit;
   return exit;
 }
+$region.effect(AppExit.new, %(summary 1 ((0 result) (0 static))));
 
 /** Reads the current request without consuming it. Returns false when none
     is pending. Raises <bad-state> if native delegate ownership was lost.
@@ -134,9 +135,11 @@ AppExit AppExit.close(AppExit exit) {
   xfree(exit);
   return NULL;
 }
+$region.effect(AppExit.close, %(free));
 
 /** Releases the attachment through the class release operation. */
 void AppExit.free(AppExit exit) { exit.close(); }
+$region.effect(AppExit.free, %(free));
 
 /** Updates the window title using the existing CUI operation. */
 void App.set_title(App app, String title) {

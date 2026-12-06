@@ -604,6 +604,20 @@ void Thread.free(Thread t) {
   free(t);
 }
 
+$region.effect(Thread.start_raw, %(summary 0 ((0 result) (0 unknown))));
+$region.effect(Thread.start_raw_exported,
+  %(summary 0 ((0 result) (0 unknown))));
+$region.effect(Thread.start, %(summary 0 ((0 result) (1 result))));
+$region.effect(Thread.start_exported, %(summary 0 ((0 result) (1 result))));
+$region.effect(Thread.free, %(free));
+$region.effect(Thread.wait_any, %(summary 0 (((element 0) return))));
+$region.effect(Thread.join, %(summary 3 ()));
+$region.effect(Thread.finish_any, %(summary 3 (((element 0) (param 0)))));
+$region.effect(Iter.parallel_map, %(summary 1 ((0 result) (1 result))));
+$region.effect(Iter.parallel_map_in,
+  %(summary 1 ((0 result) (1 result) (2 result))));
+$region.effect(ParallelMap.foldl, %(summary 3 ((1 return))));
+
 // starting workers
 
 static Thread _start(

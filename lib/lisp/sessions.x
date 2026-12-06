@@ -190,6 +190,17 @@ Scope *Lisp.automatic_storage(Lisp lisp) =>
 Scope *Lisp.result_storage(Lisp lisp) =>
   lisp.result_owner ? lisp.result_owner : &lisp.scope;
 
+$region.effect(Lisp.new, %(summary 0 ()));
+$region.effect(Lisp.kernel, %(summary 0 ()));
+$region.effect(Lisp.destroy, %(free));
+$region.effect(Lisp.adopt, %(summary 0 ((1 (param 0)))));
+$region.effect(Lisp.set_global,
+  %(summary 0 ((1 (param 0)) (2 (param 0)) (2 unknown))));
+$region.effect(Lisp.try_get, %(summary 0 (((element 0) (raw 2)))));
+$region.effect(Lisp.storage, %(summary 0 ((0 return))));
+$region.effect(Lisp.automatic_storage, %(summary 0 ((0 return))));
+$region.effect(Lisp.result_storage, %(summary 0 ((0 return))));
+
 static int _initialize(void) {
   if (pthread_once(&lisp_initialize_once, _initialize_once))
     x2c_fatal("Lisp: could not initialize canonical names");

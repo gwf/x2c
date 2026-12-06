@@ -1,0 +1,13 @@
+unittest/compiler-fixtures/region-generated-wrappers.x:12:3: warning: after-free: 'counts' is used after it was freed
+    return counts[0];
+    ^^^^^^
+
+unittest/compiler-fixtures/region-generated-wrappers.x:18:3: warning: after-free: 'handle' is used after it was freed
+    return handle.native();
+    ^^^^^^
+
+unittest/compiler-fixtures/region-generated-wrappers.x:24:5: warning: region: 'handle' can outlive the region it was allocated in when returned
+      return handle;
+      ^^^^^^
+  note: region opened at line 22
+

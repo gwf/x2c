@@ -13,7 +13,7 @@ static Map runtime = %{
 /** Reports whether `value` is a valid `$region.effect` contract datum. */
 int Compiler.valid_region_effect(Var value) {
   if (value in %((alloc) (alloc slot) (alloc pool) (alloc final)
-                 (alloc moved) (free)
+                 (alloc moved) (wrap) (free)
                  (free scope) (free pool) (close local) (open scope)
                  (open pool) (open slot) (close scope) (close pool)
                  (close slot) (move) (exit)))
@@ -63,26 +63,9 @@ Symbol Compiler.region_result(Compiler c, String name) {
   return 0;
 }
 
-/** The runtime's transparent representation conversions preserve the handle
-    itself. A return sink permits an alias of an argument. */
+/** Reports whether a call returns its first argument by handle identity. */
 int Compiler.region_wrapper(Compiler c, String name) =>
-  _lookup_effect(c, name) == %(summary 0 ((0 return))) && name in %(
-    "ArrayChar_block" "ArrayChar_var" "ArrayDbl_block" "ArrayDbl_var"
-    "ArrayFloat_block" "ArrayFloat_var" "ArrayInt_block" "ArrayInt_var"
-    "ArrayLong_block" "ArrayLong_var" "ArrayShort_block" "ArrayShort_var"
-    "ArrayString_block" "ArrayString_var" "Array_block" "Array_var"
-    "Block_array" "Block_var" "Buffer_var" "File_var" "Func_var" "Iter_var"
-    "Job_var" "List_var" "MapIntInt_var" "MapLongDouble_var"
-    "MapStringInt_var" "MapStringString_var" "MapSubInt_var" "Map_var"
-    "String_var" "Token_var" "Var_array" "Var_array_payload" "Var_arraychar"
-    "Var_arraydbl" "Var_arrayfloat" "Var_arrayint" "Var_arraylong"
-    "Var_arrayshort" "Var_arraystring" "Var_as_iter" "Var_block"
-    "Var_block_payload" "Var_buffer" "Var_buffer_payload"
-    "Var_bytes_payload" "Var_file" "Var_file_payload" "Var_iter_payload"
-    "Var_job" "Var_jsonbool" "Var_list" "Var_list_payload" "Var_map"
-    "Var_map_payload" "Var_mapintint" "Var_maplongdouble" "Var_mapstringint"
-    "Var_mapstringstring" "Var_mapsubint" "Var_regex" "Var_regexcapture"
-    "Var_regexmatch" "Var_string" "Var_token");
+  _lookup_effect(c, name) == %(wrap);
 
 /** Reports whether a declared contract or runtime row proves the lifetime
     effects of `name`.

@@ -615,8 +615,8 @@ macro Unit $map.typed.publish(
   protocol Iter($family);
   protocol Var($family) tag $tag;
 
-  $region.effect($family.var, %(summary 0 ((0 return))));
-  $region.effect(Var.$unbox, %(summary 0 ((0 return))));
+  $region.effect($family.var, %(wrap));
+  $region.effect(Var.$unbox, %(wrap));
   $region.effect($family.cleanup, %(free));
 }
 

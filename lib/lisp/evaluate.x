@@ -611,6 +611,7 @@ static Var _make_lambda(Lisp lisp, List args, LispEnv env, int macro) {
 module inline Var Lambda.var(Lambda value) {
   return Var.new(<lambda>, value);
 }
+$region.effect(Lambda.var, %(wrap));
 
 /* A captured local callable keeps its identity. Global, parameter and
    computed heads may change which operands evaluate, so their operands

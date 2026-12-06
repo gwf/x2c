@@ -493,8 +493,8 @@ static int _compare_var(Var a, Var b) => a.compare(b);
 
 $region.effect(Array.free, %(free));
 $region.effect(Array.cleanup, %(free));
-$region.effect(Array.block, %(summary 0 ((0 return))));
-$region.effect(Block.array, %(summary 0 ((0 return))));
+$region.effect(Array.block, %(wrap));
+$region.effect(Block.array, %(wrap));
 $region.effect(Array.map, %(alloc));
 $region.effect(Array.map2, %(alloc));
 $region.effect(Iter.array, %(alloc));

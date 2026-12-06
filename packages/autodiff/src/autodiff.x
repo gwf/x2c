@@ -2,10 +2,9 @@
 
     Copyright (c) 2026 Gary William Flake.
 
-    This optional module is included explicitly; it is not part of the
-    implicit prelude. `AdTape` records every arithmetic operation on its
-    `AdNode` values as a closure that propagates an adjoint back to the
-    operands, so a data-dependent computation that `$ad.reverse()` cannot
+    Import `"autodiff"` to use runtime tapes. Each arithmetic operation
+    records a closure that propagates an adjoint back to its operands,
+    so a data-dependent computation that `$ad.reverse()` cannot
     transform statically still yields a gradient. Values box through `Var`
     and each operation allocates a node, so the static decorators in
     `autodiff-macros.x` remain the fast path.
@@ -17,7 +16,7 @@
 #include "autodiff-macros.x"
 
 /** A recording of `AdNode` operations; see the struct below.
-    The [Automatic Differentiation guide](../../guide/autodiff.md) explains
+    The [Automatic Differentiation guide](../../../docs/src/guide/autodiff.md) explains
     runtime tapes and the compile-time alternatives.
 */
 typedef struct AdTape *AdTape;
@@ -42,11 +41,11 @@ struct AdTape {
 
 /** Boxes a node for `Var` participation. */
 meta native Var AdNode.var(AdNode node) => Var.new($var.tag(AdNode), node);
-$region.effect(AdNode.var, %(summary 0 ((0 return))));
+$region.effect(AdNode.var, %(wrap));
 
 /** Unboxes a node from a `Var` produced by `AdNode.var`. */
 meta native AdNode Var.adnode(Var value) => (AdNode) value.pointer();
-$region.effect(Var.adnode, %(summary 0 ((0 return))));
+$region.effect(Var.adnode, %(wrap));
 
 /** Creates an empty tape in the active `Scope`. */
 AdTape AdTape.new(void) {
@@ -54,6 +53,7 @@ AdTape AdTape.new(void) {
   tape.nodes = [];
   return tape;
 }
+$region.effect(AdTape.new, %(alloc));
 
 static AdNode _record(AdTape tape, double value, Func back) {
   AdNode node = xmalloc(sizeof(struct AdNode));
@@ -66,6 +66,7 @@ static AdNode _record(AdTape tape, double value, Func back) {
 /** Records an input or constant. Read `adjoint` after `AdTape.backward`. */
 AdNode AdTape.input(AdTape tape, double value) =>
   _record(tape, value, NULL);
+$region.effect(AdTape.input, %(summary 1 ((0 result))));
 
 static void _require_tape(AdTape tape, AdNode node) {
   if (node.tape != tape)
@@ -100,6 +101,7 @@ AdNode AdNode.add(AdNode a, AdNode b) {
   };
   return node;
 }
+$region.effect(AdNode.add, %(summary 1 ((0 result) (1 result))));
 
 /** Difference. */
 AdNode AdNode.sub(AdNode a, AdNode b) {
@@ -111,6 +113,7 @@ AdNode AdNode.sub(AdNode a, AdNode b) {
   };
   return node;
 }
+$region.effect(AdNode.sub, %(summary 1 ((0 result) (1 result))));
 
 /** Product. */
 AdNode AdNode.mul(AdNode a, AdNode b) {
@@ -122,6 +125,7 @@ AdNode AdNode.mul(AdNode a, AdNode b) {
   };
   return node;
 }
+$region.effect(AdNode.mul, %(summary 1 ((0 result) (1 result))));
 
 /** Quotient. */
 AdNode AdNode.div(AdNode a, AdNode b) {
@@ -133,6 +137,7 @@ AdNode AdNode.div(AdNode a, AdNode b) {
   };
   return node;
 }
+$region.effect(AdNode.div, %(summary 1 ((0 result) (1 result))));
 
 /** Negation. */
 AdNode AdNode.neg(AdNode a) {
@@ -140,6 +145,7 @@ AdNode AdNode.neg(AdNode a) {
   node.back = %!() => { a.adjoint -= node.adjoint; };
   return node;
 }
+$region.effect(AdNode.neg, %(summary 1 ((0 result))));
 
 /** Orders nodes by primal value, so `<` and `>` compare values. */
 int AdNode.compare(AdNode a, AdNode b) =>
@@ -153,29 +159,35 @@ static AdNode _unary(AdNode a, double value, double slope) {
 
 /** Sine. */
 AdNode AdNode.sin(AdNode a) => _unary(a, sin(a.value), cos(a.value));
+$region.effect(AdNode.sin, %(summary 1 ((0 result))));
 
 /** Cosine. */
 AdNode AdNode.cos(AdNode a) => _unary(a, cos(a.value), -sin(a.value));
+$region.effect(AdNode.cos, %(summary 1 ((0 result))));
 
 /** Exponential. */
 AdNode AdNode.exp(AdNode a) {
   double value = exp(a.value);
   return _unary(a, value, value);
 }
+$region.effect(AdNode.exp, %(summary 1 ((0 result))));
 
 /** Natural logarithm. */
 AdNode AdNode.log(AdNode a) => _unary(a, log(a.value), 1.0 / a.value);
+$region.effect(AdNode.log, %(summary 1 ((0 result))));
 
 /** Square root. */
 AdNode AdNode.sqrt(AdNode a) {
   double value = sqrt(a.value);
   return _unary(a, value, 0.5 / value);
 }
+$region.effect(AdNode.sqrt, %(summary 1 ((0 result))));
 
 /** Hyperbolic tangent. */
 AdNode AdNode.tanh(AdNode a) {
   double value = tanh(a.value);
   return _unary(a, value, 1.0 - value * value);
 }
+$region.effect(AdNode.tanh, %(summary 1 ((0 result))));
 
 protocol Var(AdNode);

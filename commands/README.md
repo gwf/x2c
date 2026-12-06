@@ -5,9 +5,10 @@ Each directory here is an ordinary x2c program that the driver runs as
 `name|maturity|summary`. `make commands` builds all of them into
 `builds/0/libexec`; an install includes only the `shipped` ones.
 
-Installed commands include [bind](bind/README.md), [graph](graph/README.md),
-[lint](lint/README.md), [lsp](lsp/README.md), [new](new/README.md),
-[package](package/README.md), and [repl](repl/README.md).
+The shipped commands are [bind](bind/README.md), [build](build/),
+[graph](graph/README.md), [lint](lint/README.md), [lsp](lsp/README.md),
+[new](new/README.md), [package](package/README.md), [repl](repl/README.md),
+[test](test/), and [update](update/).
 
 The [command-line reference](../docs/src/reference/cli.md#commands)
 describes what users see. Each command keeps its tests in `<name>/tests/`.

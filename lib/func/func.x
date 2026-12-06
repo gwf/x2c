@@ -401,7 +401,7 @@ void Func.move(Func function, Scope *slot) {
     lifetime.
 */
 Var Func.var(Func function) => Var.new(<func>, function);
-$region.effect(Func.var, %(summary 0 ((0 return))));
+$region.effect(Func.var, %(wrap));
 
 /** Returns the borrowed native callable carried by `v`.
     Raises: `<bad-types>` when the value is not a `Func`.
@@ -410,6 +410,7 @@ Func Var.func(Var v) {
   if (v is not <func>) $error.box.type(v.tag());
   return v.pointer();
 }
+$region.effect(Var.func, %(wrap));
 
 static void _check_splice(Func fn, unsigned index, int rest) {
   if (!fn) $error.apply.args();

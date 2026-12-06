@@ -306,7 +306,7 @@ module Fact _fact_of(Walk &w, Var expression, List &?named) {
   }
   List arguments = NULL;
   String callee = _callee_of(w.c, inner, arguments);
-  if (!callee || !w.c.region_wrapper(callee)) return NULL;
+  if (!callee || _effect(w, callee) != %(wrap)) return NULL;
   return _fact_of(w, arguments.car(), named);
 }
 

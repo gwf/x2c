@@ -487,6 +487,16 @@ void Logger.free(Logger logger) {
   xfree(logger);
 }
 
+$region.effect(log_set_global_logger, %(summary 0 ((0 static))));
+$region.effect(Logger.add_sink,
+  %(summary 0 (((element 0) return) (1 (param 0))
+               (2 (param 0)) (3 (param 0)))));
+$region.effect(Logger.add_memory_sink,
+  %(summary 0 (((element 0) return) (1 (param 0)) (0 result) (1 result))));
+$region.effect(Logger.add_stderr_sink, %(summary 0 (((element 0) return))));
+$region.effect(Logger.new, %(alloc));
+$region.effect(Logger.free, %(free));
+
 /** Removes and invalidates every sink from `logger`.
     Raises: `<bad-arg>` for NULL, or `<bad-state>` during active sink delivery.
 */
