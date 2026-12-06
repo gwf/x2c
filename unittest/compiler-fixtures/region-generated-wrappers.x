@@ -25,3 +25,9 @@ Var escaped_handle(void) {
   }
   return void;
 }
+
+Var other_tag(void) {
+  Var value = [1];
+  value.buffer_payload().free();
+  return value;
+}
