@@ -219,11 +219,17 @@ X2CModuleEntry x2c_image_entry(String path, String &failure) {
   failure = "native modules are unavailable on this platform";
   return NULL;
 #else
+  return _open_posix_image(path, failure);
+#endif
+}
+
+#if !defined(__EMSCRIPTEN__) && !defined(_WIN32) && !defined(__CYGWIN__)
+static X2CModuleEntry _open_posix_image(String path, String &failure) {
   /* Literal tables in the image outlive an isolated loading Context. */
   Pool prior = x2c_pool_exchange(Pool.root());
   defer x2c_pool_exchange(prior);
   void *image = dlopen(path, RTLD_NOW | RTLD_LOCAL);
   if (!image) { failure = String.new(dlerror()); return NULL; }
   return (X2CModuleEntry) dlsym(image, "x2c_module_targets");
-#endif
 }
+#endif
