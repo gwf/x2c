@@ -51,14 +51,12 @@ static int _lifetime_preserves_value(
   return source.is_pointer() && target.is_pointer();
 }
 
-/* The argument a runtime wrapper call passes through unchanged, or NULL
-   when `name` is not a wrapper. */
+/* A declared wrapper preserves the first argument's allocation identity. */
 static List _lifetime_wrapped(
   Compiler compiler, String name, List arguments) {
-  if (!name || !compiler.region_wrapper(name) || !arguments ||
-      arguments.len() < 2)
-    return NULL;
-  return arguments[1];
+  if (name && compiler.region_wrapper(name) && arguments.cdr())
+    return arguments[1];
+  return NULL;
 }
 
 static int _lifetime_candidate_type(Type type) {
