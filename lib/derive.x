@@ -106,7 +106,7 @@ meta Map _derive_defaults(Type type, List options) {
                     (expr ? (map *entries)))) {
       foreach (List row in entries)
         if (row ~= %(map-entry (expr ? (literal ? ?(String key) ?)) ?value)) {
-          if (!Type.fields(type).find(%!(List field) => field.car() == key))
+          if (Type.fields(type).assoc(key) is void)
             x2c_diagnostic_fail(%"derive: unknown default field '$key'");
           defaults[key] = value;
         }

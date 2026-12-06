@@ -1,10 +1,5 @@
-unittest/compiler-fixtures/derive-unknown-default.x:3:1: macro: meta call failed
+unittest/compiler-fixtures/derive-unknown-default.x:3:1: macro: derive: unknown default field 'y'
   $derive(Sample, <map>, defaults: {y: 1});
   ^
-  note: form: (_derive_gets ("Sample") (binding 96 "_x2c_gensym_macro_value_0") 
- (binding 98 "_x2c_gensym_macro_map_0") 
- ((map-entry (expr ("Symbol") (literal ("Symbol") "defaults" defaults)) 
-   (expr ("Map") 
-    (map (map-entry (expr ("Symbol") (literal ("Symbol") "y" y)) 
-          (expr (int) (literal (int) "1")))))))) error: (void-op (operation "Var.truth")) in expansion of 'derive.map' defined at lib/derive.x:<line>:<column>
+  note: in expansion of 'derive.map' defined at lib/derive.x:<line>:<column>
 
