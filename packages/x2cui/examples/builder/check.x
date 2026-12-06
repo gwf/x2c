@@ -308,12 +308,6 @@ module int check(String image) {
     "(button () \"Same!\")) (row ()))" &&
     b.where.depth == 2 && b.where.at[0] == 2 && b.where.at[1] == 3;
   printf("drag in: %s\n", written(b.tree));
-  b.file = image + ".drag.tree";
-  save(b);
-  Var dropped_tree = void;
-  Path dropped = b.file;
-  reparents = reparents && read_value(dropped.read_text(), dropped_tree) &&
-              written(dropped_tree) == written(b.tree);
   // A second drag puts it before the first button; a click moves nothing.
   for (int i = 0; i < 3; i++) frame(screen, b);
   cui_rect moved = drawn_at(b, ui, b.where);
@@ -321,6 +315,12 @@ module int check(String image) {
   drag(screen, b, moved, first.x + 4, first.y + first.h / 2, NULL);
   List row = b.tree[2];
   int reorders = ((List) row[2])[2] == "Same!" && b.where.at[1] == 2;
+  b.file = image + ".drag.tree";
+  save(b);
+  Var dropped_tree = void;
+  Path dropped = b.file;
+  reorders = reorders && read_value(dropped.read_text(), dropped_tree) &&
+              written(dropped_tree) == written(b.tree);
   int changes = b.undo.len();
   for (int i = 0; i < 3; i++) frame(screen, b);
   click(screen, b, drawn_at(b, ui, b.where));

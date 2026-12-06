@@ -451,9 +451,8 @@ void View.draw(View v, Ui ui) {
     id, so while a hook is installed the view supplies one: a box, row,
     column, or scroll area the tree gives no id gets one by its place in
     the frame, and a component such as text is drawn inside a box that
-    has one, from the frame after its first. A card, a component with no
-    arguments, and a component in its first frame are reported with id 0,
-    and a virtual `cards` node are reported with id 0. A block
+    has one, from the frame after its first. A virtual `cards` node and
+    components for which CUI supplied no id report 0. A block
     with no children is drawn 72 by 32 points while a hook is installed,
     so that it can be pointed at.
 */
@@ -516,17 +515,19 @@ String View.load(View v, String source) {
   ViewState view = (ViewState)v;
   unsigned cursor = 0, start = 0;
   Var form;
-  while (view.lisp.read(source, cursor, form) != <eof>) {
-    if (_view_document_tree(form)) {
-      String prefix = source[:start].strip();
-      String suffix = source[cursor:].strip();
-      String program = prefix && suffix ? prefix + "\n" + suffix
-                     : prefix ? prefix : suffix;
-      if (program) view.lisp.eval_string(program);
-      v.set(form);
-      return program;
+  auto (view.lisp.storage()) {
+    while (view.lisp.read(source, cursor, form) != <eof>) {
+      if (_view_document_tree(form)) {
+        String prefix = source[:start].strip();
+        String suffix = source[cursor:].strip();
+        String program = prefix && suffix ? prefix + "\n" + suffix
+                       : prefix ? prefix : suffix;
+        if (program) view.lisp.eval_string(program);
+        v.set(form);
+        return program;
+      }
+      start = cursor;
     }
-    start = cursor;
   }
   raise %(bad-arg (operation "View.load") (reason "expected a component tree"));
 }

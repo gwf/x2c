@@ -278,8 +278,9 @@ module void open_file(Builder &b, Ui ui, String file, String start,
   ViewLisp.install(b.lisp);
   b.file = file ? file : "builder.tree";
   Path saved = b.file;
-  String text = file && saved.exists() ? saved.read_text() : start;
-  if (!file && start_program) text = text + "\n" + start_program;
+  bool opening = file && saved.exists();
+  String text = opening ? saved.read_text() : start;
+  if (!opening && start_program) text = text + "\n" + start_program;
   b.view = View.new(b.lisp, "ui");
   b.program = b.view.load(text);
   b.tree = b.view.tree();
