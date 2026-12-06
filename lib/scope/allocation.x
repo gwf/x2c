@@ -223,7 +223,8 @@ Scope Scope.owner(void *ptr) {
   _require_running();
   if (!ptr) return NULL;
   uintptr_t word = _header_word(ptr);
-  if (__builtin_expect((word & (uintptr_t) 2) != 0, 0)) return (Scope) (word & ~(uintptr_t) 3);
+  if (__builtin_expect((word & (uintptr_t) 2) != 0, 0))
+    return (Scope) (word & ~(uintptr_t) 3);
   ScopeAlloc alloc = $scope.ptr_alloc(ptr);
   while (alloc && !$scope.is_tagged(alloc.prev)) alloc = alloc.prev;
   return alloc ? $scope.untag_pointer(alloc.prev) : NULL;
@@ -339,9 +340,9 @@ static void *_malloc_in(Scope *slot, size_t size, void (*drop)(void *)) {
   }
   if (!*slot) *slot = _new_scope(NULL);
   ScopeRecord record = (ScopeRecord) *slot;
-  if (__builtin_expect(record.arena != NULL, 0)) {
-    if (!drop && size <= ARENA_MAX_ALLOC) return _arena_alloc(record, size);
-  }
+  if (__builtin_expect(record.arena != NULL, 0) && !drop &&
+      size <= ARENA_MAX_ALLOC)
+    return _arena_alloc(record, size);
   void *ptr = _heap_alloc((*slot), size, drop);
   _record_allocation(size);
   return ptr;
