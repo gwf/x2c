@@ -14,13 +14,16 @@
 #pragma once
 
 #include "x2c.x"
+#include "array/array.x"
 #include "channel.x"
 #include "common.x"
 #include "compiler-meta.x"
 #include "derive.x"
+#include "ffi.x"
 #include "iter.x"
 #include "lisp-bindings.x"
 #include "list-selectors.x"
+#include "map/map.x"
 #include "native-scalar-types.x"
 #include "rewrite.x"
 #include "system-macros.x"
@@ -32,6 +35,105 @@
 #include "fields.x"
 #include "grammar.x"
 #include "operator-ledger.x"
+
+/* --- lib/array/array.x --------------------------------------------------- */
+
+Symbol _container_kind(Type element) {
+  if (element.is_named("String")) return <string>;
+  if (element.is_named("Var")) return <var>;
+  Type numeric = element.numeric();
+  if (numeric) {
+    if (numeric.car() == <float> || numeric.car() == <double>)
+      return <float>;
+    return <int>;
+  }
+  if (Type.resolve(element).car() == <*>) return <pointer>;
+  return <record>;
+}
+
+int _container_boxable(Type element) =>
+  Type.is_value(element) || Type.resolve_member(element, "var", 1);
+
+Code _container_binary(Type element, String operation, Code a, Code b) {
+  Symbol kind = _container_kind(element);
+  if (kind == <record> || kind == <var> || kind == <string>) {
+    List method = x2c_ident(operation);
+    if (kind != <record> || Type.resolve_member(element, operation, 1))
+      return $!( $a.$method($b) );
+    return NULL;
+  }
+  if (operation == "equal") return $!( $a == $b );
+  if (kind == <float>) return $!( Var.compare($a, $b) );
+  if (kind == <pointer>)
+    return $!( ((uintptr_t) $a > (uintptr_t) $b) -
+               ((uintptr_t) $a < (uintptr_t) $b) );
+  return $!( ($a > $b) - ($a < $b) );
+}
+
+Code _container_identity(String name, Symbol tag) {
+  List binding = x2c_ident(%"_box_identity_$(name)");
+  return $!Unit{
+    static int $binding = (x2c_register_tagged_descriptor(
+      $tag, $name, (VarMethods){
+        .equal = Var_fallback_equal, .hash = Var_fallback_hash,
+        .compare = Var_fallback_compare }), 1);
+  };
+}
+
+List _packed_array(String name, Type element, List options, int builtin) {
+  Type family = $(name);
+  Symbol kind = _container_kind(element);
+  Code box = _container_option(options, "box");
+  Code tag = _container_option(options, "tag");
+  int boxed = tag || (box && Code.value(box).truth());
+  if (boxed && !_container_boxable(element))
+    x2c_diagnostic_fail(%"array.of: $(element.spelling()) cannot be boxed");
+  List types = $(family, element), named = $(family, element, name);
+  Array methods = [];
+  if (!builtin)
+    methods.push(_container_call("array.packed.typedef", $(x2c_ident(name))));
+  methods.push(_container_call("array.packed.sequence", named));
+  int comparable =
+    kind != <record> || Type.resolve_member(element, "equal", 1);
+  if (comparable)
+    methods.push(_container_call("array.packed.search", named));
+  if (kind != <record> || Type.resolve_member(element, "compare", 1)) {
+    if (boxed)
+      methods.push(_container_call("array.packed.observe", types));
+    else
+      methods.push(_container_call("array.packed.ordering", types));
+  }
+  if (kind == <int>)
+    methods.push(_container_call("array.typed.update.integer", types));
+  if (kind == <float>)
+    methods.push(_container_call("array.typed.update.floating", types));
+  if (kind == <string>)
+    methods.push(_container_call("array.typed.update.string", $(family)));
+  if (!builtin)
+    methods.push(_container_call("array.packed.views", types));
+  if (boxed) {
+    List unbox = x2c_ident(name.lower());
+    List prepare = x2c_ident(%"_prepare_$(name)_export");
+    if (kind == <string> || kind == <var> || kind == <record>) {
+      List args = $(family, element, prepare, kind == <string>);
+      methods.push(_container_call("array.packed.prepared", args));
+    }
+    else
+      methods.push(_container_call("array.packed.movable", $(family, prepare)));
+    Symbol symbol = tag ? Code.value(tag) : name.lower().symbol();
+    List args = $(family, element, name, unbox, symbol, prepare);
+    methods.push(_container_call("array.packed.publish", args));
+    if (builtin)
+      methods.push(_container_call("array.packed.meta", $(family, unbox)));
+    else methods.push(_container_identity(name, symbol));
+  }
+  else {
+    methods.push(_container_call("array.packed.protocols", $(family)));
+    if (comparable)
+      methods.push(_container_call("array.packed.contains", $(family)));
+  }
+  return methods.list_free();
+}
 
 /* --- lib/channel.x ------------------------------------------------------- */
 
@@ -80,19 +182,26 @@ String _x2c_public_inline_role(String role) {
 /* --- lib/derive.x -------------------------------------------------------- */
 
 List _derive_methods(
-  Type type, List kinds, Macro map, Macro json, Macro equal, Macro repr,
-  Macro args, Macro row) {
+  Type type, List kinds, List options, Macro map, Macro json, Macro equal,
+  Macro repr, Macro args, Macro row, Macro hash, Macro compare, Macro box,
+  Macro export_value) {
   Array values = [];
   foreach (Code kind in kinds) values.push(Code.value(kind));
   kinds = values.list_free();
+  int keyed = <hash> in kinds || <var> in kinds;
   Array methods = [];
   if (<map> in kinds || <json> in kinds || <args> in kinds || <row> in kinds)
-    methods.push(map(type));
+    methods.push(map(type, options));
   if (<json> in kinds) methods.push(json(type));
-  if (<equal> in kinds) methods.push(equal(type));
+  if (<equal> in kinds || <var> in kinds) methods.push(equal(type, keyed));
   if (<repr> in kinds) methods.push(repr(type));
-  if (<args> in kinds) methods.push(args(type));
+  if (<args> in kinds) methods.push(args(type, options));
   if (<row> in kinds) methods.push(row(type));
+  if (keyed) methods.push(hash(type));
+  if (<compare> in kinds) methods.push(compare(type, keyed));
+  if (<export> in kinds) methods.push(export_value(type));
+  if (<var> in kinds)
+    methods.push(box(type, x2c_ident(type.car().str().lower())));
   return methods.list_free();
 }
 
@@ -163,29 +272,65 @@ List _derive_read(Type type, Symbol kind, List value) {
   }
 }
 
-List _derive_gets(Type type, List v, List m) {
+Map _derive_defaults(Type type, List options) {
+  Map defaults = {};
+  foreach (List option in options) {
+    if (option ~= %(map-entry (expr ? (literal ? "defaults" ?))
+                    (expr ? (map *entries)))) {
+      foreach (List row in entries)
+        if (row ~= %(map-entry (expr ? (literal ? ?(String key) ?)) ?value)) {
+          if (Type.fields(type).assoc(key) is void)
+            x2c_diagnostic_fail(%"derive: unknown default field '$key'");
+          defaults[key] = value;
+        }
+    }
+    else x2c_diagnostic_fail("derive: expected defaults: { field: value }");
+  }
+  return defaults;
+}
+
+List _derive_gets(Type type, List v, List m, List options) {
+  Map defaults = _derive_defaults(type, options);
   Array gets = [];
   foreach (List field in _derive_fields(type, <map>)) {
     String key = field.car();
     List name = x2c_ident(key);
-    gets.push(
-      $!{
-      if (!($key in $m))
-        raise %(bad-arg (operation "from_map")
-          (field $($(key))) (reason "missing"));
-    });
     List read = _derive_read(field.cadr(), field.caddr(), $!( $m[$key] ));
-    gets.push($!{ $v.$name = $read; });
+    if (key in defaults) {
+      List fallback = defaults[key];
+      gets.push(
+        $!{
+        if (!($key in $m) || $m[$key].is_null()) $v.$name = $fallback;
+        else $v.$name = $read;
+      });
+    }
+    else {
+      gets.push(
+        $!{
+        if (!($key in $m))
+          raise %(bad-arg (operation "from_map")
+                          (field $($(key))) (reason "missing"));
+      });
+      gets.push($!{ $v.$name = $read; });
+    }
   }
   return gets.list_free();
 }
 
-List _derive_equal(Type type, List a, List b) {
+int _derive_mutable(Type type) =>
+  type.is_named("Array") || type.is_named("Map");
+
+List _derive_equal(Type type, List a, List b, int keyed) {
   List equal = $!( 1 );
   foreach (List field in _derive_fields(type, <map>)) {
     List f = x2c_ident(field.car());
     List e;
-    switch ((Symbol) field.caddr()) {
+    Type member_type = field.cadr();
+    if (keyed && _derive_mutable(member_type))
+      e = $!( (void *) $a.$f == (void *) $b.$f );
+    else if (keyed && member_type.is_named("Var"))
+      e = $!( x2c_derive_key_equal($a.$f, $b.$f) );
+    else switch ((Symbol) field.caddr()) {
       case <struct>: case <string>: e = $!( $a.$f.equal($b.$f) ); break;
       case <value>: e = $!( ((Var) $a.$f).equal((Var) $b.$f) ); break;
       default: e = $!( $a.$f == $b.$f );
@@ -209,28 +354,46 @@ List _derive_repr(Type type, List a) {
   return $!( $open + ", ".join(%[@items]) + " }" );
 }
 
-List _derive_spec(Type type) {
+List _derive_spec(Type type, List options) {
+  Map defaults = _derive_defaults(type, options);
   Array rows = [];
   foreach (List field in _derive_fields(type, <args>)) {
     String option = "--" + field.car().str();
     String placeholder = field.car().str().upper();
-    rows.push($!( %($($(option)) (value $($(placeholder))) required) ));
+    if (field.car() in defaults)
+      rows.push(
+        $!( %($($(option)) (value $($(placeholder))) (default missing)) ));
+    else rows.push($!( %($($(option)) (value $($(placeholder))) required) ));
   }
   return _derive_list(rows.list_free());
 }
 
-List _derive_parse_args(Type type, List map) {
+List _derive_parse_args(Type type, List map, List options) {
+  Map defaults = _derive_defaults(type, options);
   Array statements = [];
   foreach (List field in _derive_fields(type, <args>)) {
     String key = field.car();
+    List convert = NULL;
     switch ((Symbol) field.caddr()) {
       case <scalar>:
-        statements.push($!{ $map[$key] = Json.parse($map[$key].str()); });
+        convert = $!{ $map[$key] = Json.parse($map[$key].str()); };
         break;
       case <symbol>:
-        statements.push($!{ $map[$key] = Symbol.parse($map[$key].str()); });
+        convert = $!{ $map[$key] = Symbol.parse($map[$key].str()); };
         break;
     }
+    if (key in defaults) {
+      if (convert) statements.push(
+        $!{
+        if ($map[$key] is <symbol>) $map.del($key);
+        else $convert
+      });
+      else statements.push(
+        $!{
+        if ($map[$key] is <symbol>) $map.del($key);
+      });
+    }
+    else if (convert) statements.push(convert);
   }
   return statements.list_free();
 }
@@ -260,6 +423,102 @@ List _derive_from_row(Type type, List value, List row) {
     statements.push($!{ $row = $row.cdr(); });
   }
   return statements.list_free();
+}
+
+List _derive_json_fields(Type type, List value, List out, int depth) {
+  Array fields = [];
+  foreach (List field in _derive_fields(type, <json>)) fields.push(field);
+  fields.sort_by(%!(List field) => field.car());
+  Array writes = [$!{ _x2c_json_begin_record($out, $depth); }];
+  int index = 0, nested_depth = depth + 1;
+  foreach (List field in fields) {
+    String key = field.car();
+    String prefix = (index++ ? "," : "") + "\"" + key + "\":";
+    writes.push($!{ $out.write($prefix); });
+    List name = x2c_ident(key), member = $!( $value.$name );
+    if (field.caddr() == <struct>) {
+      Type nested = field.cadr();
+      if (Type.resolve_member(nested, "write_json", 1)) {
+        foreach (List statement in _derive_json_fields(
+          nested, member, out, nested_depth)) writes.push(statement);
+        continue;
+      }
+      member = $!( $member.to_map() );
+    }
+    writes.push($!{ _x2c_json_write_at($out, $member, 0, $nested_depth); });
+  }
+  writes.push($!{ $out.write_char('}'); });
+  return writes.list_free();
+}
+
+List _derive_hash_fields(Type type, List value, List hash) {
+  Array statements = [];
+  foreach (List field in _derive_fields(type, <hash>)) {
+    List name = x2c_ident(field.car()), member = $!( $value.$name );
+    List part;
+    Type member_type = field.cadr();
+    if (_derive_mutable(member_type))
+      part = $!( x2c_hash_word((uintptr_t) $member) );
+    else if (field.caddr() == <struct>) part = $!( $member.hash() );
+    else if (member_type.is_named("Var"))
+      part = $!( $member.hash() );
+    else if (field.caddr() == <scalar>)
+      part = $!( $member == 0 ? 0u : ((Var) $member).hash() );
+    else part = $!( ((Var) $member).hash() );
+    statements.push($!{ $hash = x2c_hash_word($hash ^ $part); });
+  }
+  return statements.list_free();
+}
+
+List _derive_compare_fields(
+  Type type, List a, List b, List order, int keyed) {
+  Array statements = [];
+  foreach (List field in _derive_fields(type, <compare>)) {
+    List name = x2c_ident(field.car());
+    List left = $!( $a.$name ), right = $!( $b.$name );
+    Type member_type = field.cadr();
+    List cmp;
+    if (keyed && _derive_mutable(member_type))
+      cmp = $!( ((uintptr_t) $left > (uintptr_t) $right)
+                - ((uintptr_t) $left < (uintptr_t) $right) );
+    else if (keyed && member_type.is_named("Var"))
+      cmp = $!( x2c_derive_key_compare($left, $right) );
+    else if (field.caddr() == <struct>) cmp = $!( $left.compare($right) );
+    else if (member_type.numeric())
+      cmp = $!( $left == $right ? 0 : Var.compare($left, $right) );
+    else cmp = $!( Var.compare($left, $right) );
+    statements.push($!{ if (($order = $cmp)) return $order; });
+  }
+  return statements.list_free();
+}
+
+List _derive_export_fields(Type type, List value, List source) {
+  Array statements = [];
+  foreach (List field in _derive_fields(type, <export>)) {
+    List name = x2c_ident(field.car()), member = $!( $value.$name );
+    switch ((Symbol) field.caddr()) {
+      case <struct>:
+        statements.push($!{ $member = $member.export_context($source); });
+        break;
+      case <string>: case <value>:
+        statements.push($!{ $member = $source.export_nested($member); });
+        break;
+    }
+  }
+  return statements.list_free();
+}
+
+/* --- lib/ffi.x ----------------------------------------------------------- */
+
+List _ffi_methods(
+  String name, Type native, Code release, List boxing,
+  Macro methods, Macro box) {
+  List result = methods(
+    $(name), native, release, x2c_ident(%"_ffi_drop_$name"));
+  if (!boxing) return result;
+  if (boxing.len() != 1 || Code.value(boxing.car()) != 1)
+    x2c_diagnostic_fail("ffi.handle: optional boxing argument must be 1");
+  return $(result, box($(name), x2c_ident(name.lower())));
 }
 
 /* --- lib/lisp-bindings.x ------------------------------------------------- */
@@ -306,6 +565,145 @@ static List _selector_units(List middles, Macro car, Macro cdr) {
   if (middle in %("aa" "ad" "dd" "add")) return rest;
   String name = %"c$(middle)r";
   return $(middle.startswith("a") ? car(name) : cdr(name), @rest);
+}
+
+/* --- lib/map/map.x ------------------------------------------------------- */
+
+String _map_option(List options, String name) {
+  Code op = _container_option(options, name);
+  return op ? Code.binding_spelling(op) : NULL;
+}
+
+Code _map_hash(Type key, String custom, Code ptr) {
+  if (custom) { Code fn = x2c_ident(custom); return $!($fn($ptr[0])); }
+  if (key.is_named("String"))
+    return $!(({
+      unsigned hash = $ptr[0].hash();
+      hash ? hash : ~0u;
+    }));
+  if (key.is_named("Symbol")) return $!( x2c_hash_word((uintptr_t) $ptr[0]) );
+  if (key.is_named("Var") || key.is_named("List") ||
+      key.is_named("Array") || key.is_named("Map"))
+    return $!( ((Var) $ptr[0]).hash() );
+  Symbol kind = _container_kind(key);
+  if (kind == <int>)
+    return $!( x2c_hash_word(
+      sizeof($key) <= sizeof(unsigned) ? (unsigned) $ptr[0]
+                                       : (unsigned long) $ptr[0]) );
+  if (kind == <float>)
+    return $!( ((Var) ($ptr[0] == 0 ? 0.0 : (double) $ptr[0])).hash() );
+  if (Type.resolve_member(key, "hash", 1)) return $!( $ptr[0].hash() );
+  if (kind == <pointer>) return $!( x2c_hash_word((uintptr_t) $ptr[0]) );
+  x2c_diagnostic_fail(%"map/set key $(key.spelling()) needs hash");
+  return NULL;
+}
+
+Code _map_binary(
+  Type type, String custom, String method, Code a, Code b) {
+  if (custom) { Code fn = x2c_ident(custom); return $!($fn($a, $b)); }
+  if (type.is_named("String") && method == "equal") return $!( $a == $b );
+  if (type.is_named("List") || type.is_named("Array") ||
+      type.is_named("Map") || type.is_named("Var")) {
+    if (method == "equal") return $!( ((Var) $a).equal((Var) $b) );
+    return $!( Var.compare((Var) $a, (Var) $b) );
+  }
+  Code result = _container_binary(type, method, a, b);
+  if (!result)
+    x2c_diagnostic_fail(%"map/set $(type.spelling()) needs $(method)");
+  return result;
+}
+
+Code _map_equal_ptr(Type type, String custom, int key, Code a, Code b) {
+  if (key && !custom && type.is_named("Var"))
+    return $!(x2c_typed_map_equal_keys($a[0], $b[0]));
+  if (key && !custom && (type.is_named("Array") || type.is_named("Map")))
+    return $!((void *) $a[0] == (void *) $b[0]);
+  return _map_binary(type, custom, "equal", $!($a[0]), $!($b[0]));
+}
+
+Code _map_record_read(int cached, Code record, Code read) {
+  Code field = x2c_ident("cached_hash");
+  return cached ? $!($record.$field) : $!($read(&$record.key));
+}
+
+Code _map_record_save(int cached, Code record, Code hash) {
+  Code field = x2c_ident("cached_hash");
+  return cached ? $!($record.$field = $hash) : $!((void) $hash);
+}
+
+int _map_type_exports(Type type) =>
+  type.is_named("String") || type.is_named("List") || type.is_named("Map") ||
+  type.is_named("Array") || type.is_named("Var") ||
+  Type.resolve_member(type, "export_context", 2);
+
+int _map_exports_without_pool(Type type) =>
+  _map_type_exports(type) && !type.is_named("String");
+
+Code _map_export(Type type, Code value, Code source) {
+  if (!_map_type_exports(type)) return value;
+  if (type.is_named("String") || type.is_named("Var") ||
+      type.is_named("List") || type.is_named("Map") || type.is_named("Array"))
+    return $!( $source.export_nested($value) );
+  return $!( $value.export_context($source) );
+}
+
+List _map_family(
+  String name, Type key, Type value, List options, int set, int builtin) {
+  String group = set ? "set.family." : "map.family.";
+  Type family = $(name);
+  String entry = name + (set ? "Entry" : "Record");
+  Type storage = $(<struct>, name), row = $(<struct>, entry);
+  Code cache = _container_option(options, "cached_hash");
+  Code grow = _container_option(options, "grow_tail");
+  Code tag = _container_option(options, "tag");
+  Code box = _container_option(options, "box");
+  int boxed = tag || (box && Code.value(box).truth());
+  if (boxed && (!_container_boxable(key) || !_container_boxable(value)))
+    x2c_diagnostic_fail(%"map/set $(name) cannot box its element types");
+  int cached = cache ? Code.value(cache).truth()
+                     : _container_kind(key) == <record>;
+  int tail = grow && Code.value(grow).truth();
+  Array methods = [];
+  if (!builtin)
+    methods.push(_container_call("map.family.declare", $(x2c_ident(name))));
+  String row_name = cached ? "cached_record" : "record";
+  methods.push(
+    _container_call(group + row_name, $(x2c_ident(entry), key, value)));
+  Code unbox = _container_option(options, "unbox");
+  if (!unbox) unbox = x2c_ident(name.lower());
+  List core = $(
+    family, storage, key, value, row,
+    _map_option(options, "hash"), _map_option(options, "equal"),
+    _map_option(options, set ? "equal" : "value_equal"),
+    x2c_ident(set ? "key" : "val"), cached, tail,
+    name + ".reinsert", name + ".insert");
+  methods.push(_container_call("map.family.core", core));
+  methods.push(_container_call(group + "ops", $(family, key, value, name)));
+  if (!set) {
+    Symbol kind = _container_kind(value);
+    List args = $(family, key, value, name);
+    if (kind == <int>) methods.push(_container_call("table.int", args));
+    if (kind == <float>) methods.push(_container_call("table.float", args));
+    if (kind == <string>) methods.push(_container_call("table.string", args));
+    if (boxed) {
+      List compare = $(
+        family, key, value, row, _map_option(options, "compare_key"),
+        _map_option(options, "compare_value"));
+      methods.push(_container_call("map.family.observe", compare));
+    }
+  }
+  if (boxed) {
+    Symbol symbol = tag ? Code.value(tag) : name.lower().symbol();
+    List args = $(family, key, value, row, unbox, symbol);
+    if (set)
+      args = args.append($(_map_type_exports(key), key.is_named("String")));
+    methods.push(_container_call(group + "publish", args));
+    if (builtin)
+      methods.push(_container_call("map.family.conversions", $(family, unbox)));
+    else methods.push(_container_identity(name, symbol));
+  }
+  else methods.push(_container_call(group + "protocols", $(family)));
+  return methods.list_free();
 }
 
 /* --- lib/native-scalar-types.x ------------------------------------------- */
@@ -2386,6 +2784,20 @@ static Code _protocol_guarded(
   };
 }
 
+static Code _protocol_export_record(
+  Type participant, List name, List forward) {
+  List params = forward.car(), args = forward.caddr();
+  Code callee = forward.cadr(), source = x2c_ident("a1");
+  return $!Unit{
+    static inline Var $name(@params) {
+      $participant exported = $callee(@args);
+      Scope_push(Context_export_destination($source));
+      defer Scope_pop();
+      return exported;
+    }
+  };
+}
+
 static Code _protocol_prototype(List name, Type expected) {
   Array params = [];
   foreach (Type type in expected.car().list().cadr()) {
@@ -2459,9 +2871,13 @@ Code protocol_conformance(Code node) {
             List declared = %(static inline @result);
             List forwarded = _protocol_forward(
               erased, source, template, binder, reverse);
-            Code thunk = _protocol_renders(member, participant)
-              ? _protocol_guarded(member, name, result, forwarded)
-              : _protocol_function(declared, name, forwarded);
+            Code thunk;
+            if (member == "export_context" &&
+                Type.resolve(participant) ~= %((!or struct union) *))
+              thunk = _protocol_export_record(participant, name, forwarded);
+            else if (_protocol_renders(member, participant))
+              thunk = _protocol_guarded(member, name, result, forwarded);
+            else thunk = _protocol_function(declared, name, forwarded);
             x2c_place(%(unit-support), thunk);
             slots.push(%(dotinit ($member) (expr $erased (ident $name))));
           }
@@ -2777,6 +3193,11 @@ macro Stmt $linked.row(Expr $rows, Expr $name, Expr $function) {
     The Map borrows shared Func handles that live for the program. */
 Map linked_meta_targets(void) {
   Map rows = {};
+  $linked.row(rows, "_container_kind", _container_kind);
+  $linked.row(rows, "_container_boxable", _container_boxable);
+  $linked.row(rows, "_container_binary", _container_binary);
+  $linked.row(rows, "_container_identity", _container_identity);
+  $linked.row(rows, "_packed_array", _packed_array);
   $linked.row(rows, "_new_empty", _new_empty);
   $linked.row(rows, "_new_one", _new_one);
   $linked.row(rows, "_error_native_file", _error_native_file);
@@ -2791,7 +3212,9 @@ Map linked_meta_targets(void) {
   $linked.row(rows, "_derive_fields", _derive_fields);
   $linked.row(rows, "_derive_puts", _derive_puts);
   $linked.row(rows, "_derive_read", _derive_read);
+  $linked.row(rows, "_derive_defaults", _derive_defaults);
   $linked.row(rows, "_derive_gets", _derive_gets);
+  $linked.row(rows, "_derive_mutable", _derive_mutable);
   $linked.row(rows, "_derive_equal", _derive_equal);
   $linked.row(rows, "_derive_repr", _derive_repr);
   $linked.row(rows, "_derive_spec", _derive_spec);
@@ -2799,6 +3222,11 @@ Map linked_meta_targets(void) {
   $linked.row(rows, "_derive_columns", _derive_columns);
   $linked.row(rows, "_derive_row", _derive_row);
   $linked.row(rows, "_derive_from_row", _derive_from_row);
+  $linked.row(rows, "_derive_json_fields", _derive_json_fields);
+  $linked.row(rows, "_derive_hash_fields", _derive_hash_fields);
+  $linked.row(rows, "_derive_compare_fields", _derive_compare_fields);
+  $linked.row(rows, "_derive_export_fields", _derive_export_fields);
+  $linked.row(rows, "_ffi_methods", _ffi_methods);
   $linked.row(rows, "_lisp_binding_callable", _lisp_binding_callable);
   $linked.row(rows, "_lisp_native_declarations", _lisp_native_declarations);
   $linked.row(rows, "_selector_chain", _selector_chain);
@@ -2806,6 +3234,16 @@ Map linked_meta_targets(void) {
   $linked.row(rows, "_selector_middles", _selector_middles);
   $linked.row(rows, "_selector_double", _selector_double);
   $linked.row(rows, "_selector_units", _selector_units);
+  $linked.row(rows, "_map_option", _map_option);
+  $linked.row(rows, "_map_hash", _map_hash);
+  $linked.row(rows, "_map_binary", _map_binary);
+  $linked.row(rows, "_map_equal_ptr", _map_equal_ptr);
+  $linked.row(rows, "_map_record_read", _map_record_read);
+  $linked.row(rows, "_map_record_save", _map_record_save);
+  $linked.row(rows, "_map_type_exports", _map_type_exports);
+  $linked.row(rows, "_map_exports_without_pool", _map_exports_without_pool);
+  $linked.row(rows, "_map_export", _map_export);
+  $linked.row(rows, "_map_family", _map_family);
   $linked.row(rows, "_scalar_access_record", _scalar_access_record);
   $linked.row(rows, "register_rewrite", register_rewrite);
   $linked.row(rows, "_dedent_expand", _dedent_expand);
@@ -2957,6 +3395,7 @@ Map linked_meta_targets(void) {
   $linked.row(rows, "_protocol_function", _protocol_function);
   $linked.row(rows, "_protocol_renders", _protocol_renders);
   $linked.row(rows, "_protocol_guarded", _protocol_guarded);
+  $linked.row(rows, "_protocol_export_record", _protocol_export_record);
   $linked.row(rows, "_protocol_prototype", _protocol_prototype);
   $linked.row(rows, "_protocol_descriptor", _protocol_descriptor);
   $linked.row(rows, "protocol_conformance", protocol_conformance);
@@ -2982,6 +3421,8 @@ Map linked_meta_targets(void) {
   $linked.row(rows, "_try_landing", _try_landing);
   $linked.row(rows, "try_lowering", try_lowering);
   $linked.row(rows, "_operator_cases", _operator_cases);
+  $linked.row(rows, "_container_option", _container_option);
+  $linked.row(rows, "_container_call", _container_call);
   $linked.row(rows, "_x2c_operator_rows", _x2c_operator_rows);
   $linked.row(rows, "_x2c_operator_row", _x2c_operator_row);
   $linked.row(rows, "_derive_list", _derive_list);

@@ -319,6 +319,7 @@ for source readers but are not supported as user API.
 
 | Function | Summary |
 | --- | --- |
+| [`x2c_task_wake_poll`](#x2c_task_wake_poll) | Wakes a blocking descriptor poll while the scheduler monitor is locked. |
 | [`x2c_thread_cancel`](#x2c_thread_cancel) | Raises a non-resumable stop outcome after queue locks and wait records have been released. |
 | [`x2c_thread_channel_enter`](#x2c_thread_channel_enter) | Registers a Channel monitor for the current caller and returns its borrowed Thread token through owner. |
 | [`x2c_thread_channel_leave`](#x2c_thread_channel_leave) | Removes the caller's registered Channel monitor while its mutex is held. |
@@ -328,6 +329,18 @@ for source readers but are not supported as user API.
 | [`x2c_thread_wait_owner`](#x2c_thread_wait_owner) | Returns the current caller's borrowed Thread token, or NULL for an unmanaged or cleanup-masked caller. |
 | [`x2c_thread_wait_stopped`](#x2c_thread_wait_stopped) | Tests a live borrowed wait token atomically. |
 | [`x2c_thread_wait_unlock`](#x2c_thread_wait_unlock) | Unlocks the internal completion monitor. |
+| [`x2c_wait_cond_init`](#x2c_wait_cond_init) | Initializes a condition for monotonic timed waits. |
+| [`x2c_wait_deadline`](#x2c_wait_deadline) | Converts a relative millisecond timeout to a monotonic deadline. |
+| [`x2c_wait_now`](#x2c_wait_now) | Returns the monotonic nanosecond clock used by Task and Channel waits. |
+| [`x2c_wait_until`](#x2c_wait_until) | Waits with the monitor locked until notification or its deadline. |
+
+### x2c_task_wake_poll
+
+`void x2c_task_wake_poll(X2CChannelMonitor *monitor)`
+
+Wakes a blocking descriptor poll while the scheduler monitor is locked.
+
+Source: `lib/thread.x`
 
 ### x2c_thread_cancel
 
@@ -413,6 +426,38 @@ Unlocks the internal completion monitor.
 
 Source: `lib/thread.x`
 
+### x2c_wait_cond_init
+
+`int x2c_wait_cond_init(pthread_cond_t *condition)`
+
+Initializes a condition for monotonic timed waits.
+
+Source: `lib/thread.x`
+
+### x2c_wait_deadline
+
+`long long x2c_wait_deadline(long long ms)`
+
+Converts a relative millisecond timeout to a monotonic deadline.
+
+Source: `lib/thread.x`
+
+### x2c_wait_now
+
+`long long x2c_wait_now(void)`
+
+Returns the monotonic nanosecond clock used by Task and Channel waits.
+
+Source: `lib/thread.x`
+
+### x2c_wait_until
+
+`int x2c_wait_until(X2CChannelMonitor *monitor, long long deadline)`
+
+Waits with the monitor locked until notification or its deadline.
+
+Source: `lib/thread.x`
+
 ## Public types
 
 | Type | Kind | Summary |
@@ -485,7 +530,7 @@ user API.
 <a id="X2CChannelMonitor"></a>
 ### X2CChannelMonitor
 
-`typedef struct X2CChannelMonitor { pthread_mutex_t mutex; pthread_cond_t condition; X2CTaskWait *tasks; } X2CChannelMonitor`
+`typedef struct X2CChannelMonitor { pthread_mutex_t mutex; pthread_cond_t condition; X2CTaskWait *tasks; int wake_fd_plus_one; } X2CChannelMonitor`
 
 Shared Channel wait bridge. The Channel owns its mutex, native condition,
 and task wait list. A registered Thread borrows it until acknowledgement.

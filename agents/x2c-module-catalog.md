@@ -9,7 +9,7 @@ not claim that partial runtime contracts are complete; consult
 `agents/x2c-philosophy.md` for contract status.
 
 - Compiler modules: 63
-- Runtime modules: 78
+- Runtime modules: 79
 - Generated runtime aggregator: `lib/x2c.x` (`lib/Makefile` owns it)
 
 ## Compiler modules
@@ -909,7 +909,9 @@ Public functions:
 
 `Channel.cleanup`, `Channel.new`, `Channel.scope`, `Channel.send`,
 `Channel.send_owned`, `Channel.free`, `Channel.close`, `Channel.var`,
-`Var.channel`, `Channel.iter`, `Channel.receive`
+`Var.channel`, `Channel.iter`, `Channel.receive`, `Channel.recv_case`,
+`Channel.send_case`, `Channel.send_owned_case`, `Channel.try_send`,
+`Channel.try_send_owned`, `Channel.try_receive`, `Channel.select`
 
 ### [lib/cleanup.x](../lib/cleanup.x)
 
@@ -1019,7 +1021,7 @@ generate record mappings from declared fields.
 
 Public functions:
 
-`_derive_list`
+`x2c_derive_key_equal`, `x2c_derive_key_compare`, `_derive_list`
 
 ### [lib/diff.x](../lib/diff.x)
 
@@ -1109,6 +1111,14 @@ Public functions:
 `x2c_exception_is_error_target`, `x2c_exception_claim`,
 `x2c_exception_mark_handled`, `x2c_exception_leave`, `ExceptionFrame.unwind`
 
+### [lib/ffi.x](../lib/ffi.x)
+
+scoped native handles and synchronous C callback errors.
+
+Public functions:
+
+`FfiBoundary.begin`, `FfiBoundary.reraise`
+
 ### [lib/file.x](../lib/file.x)
 
 `File` I/O operations and stream handling.
@@ -1169,7 +1179,7 @@ Public functions:
 `JsonBool.var`, `JsonBool.repr`, `JsonBool.truth`, `JsonBool.export_context`,
 `Json.is_bool`, `Json.boolean`, `Json.parse`, `Json.read_file`, `Json.bool`,
 `Var.pretty_json`, `Json.write_file`, `Var.json`, `_x2c_json_write`,
-`Var.jsonbool`, `JsonBool.str`
+`_x2c_json_write_at`, `_x2c_json_begin_record`, `Var.jsonbool`, `JsonBool.str`
 
 ### [lib/lib.x](../lib/lib.x)
 
@@ -1251,14 +1261,15 @@ Public functions:
 
 ### [lib/net.x](../lib/net.x)
 
-blocking TCP sockets backed by File streams.
+TCP sockets backed by File streams and cooperative byte I/O.
 
 Public functions:
 
 `Listener.cleanup`, `Socket.cleanup`, `Listener.bind`, `Listener.accept`,
 `_x2c_net_accept_fd`, `Listener.port`, `Listener.write_repr`, `Listener.stop`,
-`Listener.close`, `Socket.connect`, `Socket.adopt`, `Socket.set_timeout`,
-`Socket.shutdown_write`, `Socket.peer`, `Socket.close`
+`Listener.close`, `Socket.connect`, `Socket.adopt`, `Socket.read_some`,
+`Socket.write_some`, `Socket.set_timeout`, `Socket.shutdown_write`,
+`Socket.peer`, `Socket.close`
 
 ### [lib/path.x](../lib/path.x)
 
@@ -1422,8 +1433,9 @@ cooperative Channel jobs on dedicated stacks.
 
 Public functions:
 
-`Task.run`, `x2c_task_current`, `x2c_task_stopping`, `x2c_task_channel_notify`,
-`x2c_task_channel_sleep`
+`Task.run`, `Task.sleep`, `Task.yield`, `x2c_task_sleep_ns`,
+`x2c_task_current`, `x2c_task_stopping`, `x2c_task_channel_notify`,
+`x2c_task_channel_sleep`, `x2c_task_channel_sleep_until`, `x2c_task_poll_fd`
 
 ### [lib/test.x](../lib/test.x)
 
@@ -1452,10 +1464,11 @@ Public functions:
 `Thread.start_exported`, `Thread.run`, `Thread.finish_any`, `Thread.wait_any`,
 `Iter.parallel_map`, `Iter.parallel_map_in`, `ParallelMap.foldl`,
 `x2c_thread_stopping`, `x2c_thread_wait`, `x2c_thread_wait_owner`,
-`x2c_thread_wait_stopped`, `x2c_thread_channel_enter`,
-`x2c_thread_channel_leave`, `x2c_thread_cancel`, `Thread.stop`,
-`x2c_thread_wait_lock`, `x2c_thread_wait_unlock`, `Thread.finish_all`,
-`Thread.join`, `Thread.free`
+`x2c_thread_wait_stopped`, `x2c_wait_now`, `x2c_wait_deadline`,
+`x2c_wait_cond_init`, `x2c_wait_until`, `x2c_thread_channel_enter`,
+`x2c_thread_channel_leave`, `x2c_thread_cancel`, `x2c_task_wake_poll`,
+`Thread.stop`, `x2c_thread_wait_lock`, `x2c_thread_wait_unlock`,
+`Thread.finish_all`, `Thread.join`, `Thread.free`
 
 ### [lib/time.x](../lib/time.x)
 
@@ -1517,80 +1530,80 @@ Public functions:
 `ArrayChar.try_take_last`, `ArrayChar.take_last`, `ArrayChar.shift`,
 `ArrayChar.unshift`, `ArrayChar.insert`, `ArrayChar.remove`, `ArrayChar.copy`,
 `ArrayChar.getslice`, `ArrayChar.setslice`, `ArrayChar.remslice`,
-`ArrayChar.splice`, `ArrayChar.index`, `ArrayChar.contains`, `ArrayChar.count`,
-`ArrayChar.find`, `ArrayChar.concat`, `ArrayChar.reverse`, `ArrayChar.equal`,
+`ArrayChar.splice`, `ArrayChar.concat`, `ArrayChar.reverse`,
 `ArrayChar.try_get`, `ArrayChar.getindex`, `ArrayChar.setindex`,
+`ArrayChar.index`, `ArrayChar.contains`, `ArrayChar.count`, `ArrayChar.equal`,
 `ArrayChar.compare`, `ArrayChar.write_repr`, `ArrayChar.write_str`,
-`ArrayChar.str`, `ArrayChar.repr`, `ArrayChar.array`, `ArrayChar.updateindex`,
-`ArrayChar.postfixindex`, `ArrayChar.var`, `ArrayChar.block`, `Var.arraychar`,
-`Array.arraychar`, `ArrayChar.iter`, `ArrayShort.new`, `ArrayShort.try_next`,
-`ArrayShort.push`, `ArrayShort.try_take_last`, `ArrayShort.take_last`,
-`ArrayShort.shift`, `ArrayShort.unshift`, `ArrayShort.insert`,
-`ArrayShort.remove`, `ArrayShort.copy`, `ArrayShort.getslice`,
-`ArrayShort.setslice`, `ArrayShort.remslice`, `ArrayShort.splice`,
-`ArrayShort.index`, `ArrayShort.contains`, `ArrayShort.count`,
-`ArrayShort.find`, `ArrayShort.concat`, `ArrayShort.reverse`,
-`ArrayShort.equal`, `ArrayShort.try_get`, `ArrayShort.getindex`,
-`ArrayShort.setindex`, `ArrayShort.compare`, `ArrayShort.write_repr`,
-`ArrayShort.write_str`, `ArrayShort.str`, `ArrayShort.repr`,
-`ArrayShort.array`, `ArrayShort.updateindex`, `ArrayShort.postfixindex`,
-`ArrayShort.var`, `ArrayShort.block`, `Var.arrayshort`, `Array.arrayshort`,
-`ArrayShort.iter`, `ArrayInt.new`, `ArrayInt.try_next`, `ArrayInt.push`,
-`ArrayInt.try_take_last`, `ArrayInt.take_last`, `ArrayInt.shift`,
-`ArrayInt.unshift`, `ArrayInt.insert`, `ArrayInt.remove`, `ArrayInt.copy`,
-`ArrayInt.getslice`, `ArrayInt.setslice`, `ArrayInt.remslice`,
-`ArrayInt.splice`, `ArrayInt.index`, `ArrayInt.contains`, `ArrayInt.count`,
-`ArrayInt.find`, `ArrayInt.concat`, `ArrayInt.reverse`, `ArrayInt.equal`,
-`ArrayInt.try_get`, `ArrayInt.getindex`, `ArrayInt.setindex`,
-`ArrayInt.compare`, `ArrayInt.write_repr`, `ArrayInt.write_str`,
-`ArrayInt.str`, `ArrayInt.repr`, `ArrayInt.array`, `ArrayInt.updateindex`,
-`ArrayInt.postfixindex`, `ArrayInt.var`, `ArrayInt.block`, `Var.arrayint`,
-`Array.arrayint`, `ArrayInt.iter`, `ArrayLong.new`, `ArrayLong.try_next`,
+`ArrayChar.str`, `ArrayChar.repr`, `ArrayChar.updateindex`,
+`ArrayChar.postfixindex`, `ArrayChar.array`, `ArrayChar.var`,
+`ArrayChar.block`, `Var.arraychar`, `Array.arraychar`, `ArrayChar.iter`,
+`ArrayChar.find`, `ArrayShort.new`, `ArrayShort.try_next`, `ArrayShort.push`,
+`ArrayShort.try_take_last`, `ArrayShort.take_last`, `ArrayShort.shift`,
+`ArrayShort.unshift`, `ArrayShort.insert`, `ArrayShort.remove`,
+`ArrayShort.copy`, `ArrayShort.getslice`, `ArrayShort.setslice`,
+`ArrayShort.remslice`, `ArrayShort.splice`, `ArrayShort.concat`,
+`ArrayShort.reverse`, `ArrayShort.try_get`, `ArrayShort.getindex`,
+`ArrayShort.setindex`, `ArrayShort.index`, `ArrayShort.contains`,
+`ArrayShort.count`, `ArrayShort.equal`, `ArrayShort.compare`,
+`ArrayShort.write_repr`, `ArrayShort.write_str`, `ArrayShort.str`,
+`ArrayShort.repr`, `ArrayShort.updateindex`, `ArrayShort.postfixindex`,
+`ArrayShort.array`, `ArrayShort.var`, `ArrayShort.block`, `Var.arrayshort`,
+`Array.arrayshort`, `ArrayShort.iter`, `ArrayShort.find`, `ArrayInt.new`,
+`ArrayInt.try_next`, `ArrayInt.push`, `ArrayInt.try_take_last`,
+`ArrayInt.take_last`, `ArrayInt.shift`, `ArrayInt.unshift`, `ArrayInt.insert`,
+`ArrayInt.remove`, `ArrayInt.copy`, `ArrayInt.getslice`, `ArrayInt.setslice`,
+`ArrayInt.remslice`, `ArrayInt.splice`, `ArrayInt.concat`, `ArrayInt.reverse`,
+`ArrayInt.try_get`, `ArrayInt.getindex`, `ArrayInt.setindex`, `ArrayInt.index`,
+`ArrayInt.contains`, `ArrayInt.count`, `ArrayInt.equal`, `ArrayInt.compare`,
+`ArrayInt.write_repr`, `ArrayInt.write_str`, `ArrayInt.str`, `ArrayInt.repr`,
+`ArrayInt.updateindex`, `ArrayInt.postfixindex`, `ArrayInt.array`,
+`ArrayInt.var`, `ArrayInt.block`, `Var.arrayint`, `Array.arrayint`,
+`ArrayInt.iter`, `ArrayInt.find`, `ArrayLong.new`, `ArrayLong.try_next`,
 `ArrayLong.push`, `ArrayLong.try_take_last`, `ArrayLong.take_last`,
 `ArrayLong.shift`, `ArrayLong.unshift`, `ArrayLong.insert`, `ArrayLong.remove`,
 `ArrayLong.copy`, `ArrayLong.getslice`, `ArrayLong.setslice`,
-`ArrayLong.remslice`, `ArrayLong.splice`, `ArrayLong.index`,
-`ArrayLong.contains`, `ArrayLong.count`, `ArrayLong.find`, `ArrayLong.concat`,
-`ArrayLong.reverse`, `ArrayLong.equal`, `ArrayLong.try_get`,
-`ArrayLong.getindex`, `ArrayLong.setindex`, `ArrayLong.compare`,
+`ArrayLong.remslice`, `ArrayLong.splice`, `ArrayLong.concat`,
+`ArrayLong.reverse`, `ArrayLong.try_get`, `ArrayLong.getindex`,
+`ArrayLong.setindex`, `ArrayLong.index`, `ArrayLong.contains`,
+`ArrayLong.count`, `ArrayLong.equal`, `ArrayLong.compare`,
 `ArrayLong.write_repr`, `ArrayLong.write_str`, `ArrayLong.str`,
-`ArrayLong.repr`, `ArrayLong.array`, `ArrayLong.updateindex`,
-`ArrayLong.postfixindex`, `ArrayLong.var`, `ArrayLong.block`, `Var.arraylong`,
-`Array.arraylong`, `ArrayLong.iter`, `ArrayFloat.new`, `ArrayFloat.try_next`,
-`ArrayFloat.push`, `ArrayFloat.try_take_last`, `ArrayFloat.take_last`,
-`ArrayFloat.shift`, `ArrayFloat.unshift`, `ArrayFloat.insert`,
-`ArrayFloat.remove`, `ArrayFloat.copy`, `ArrayFloat.getslice`,
-`ArrayFloat.setslice`, `ArrayFloat.remslice`, `ArrayFloat.splice`,
+`ArrayLong.repr`, `ArrayLong.updateindex`, `ArrayLong.postfixindex`,
+`ArrayLong.array`, `ArrayLong.var`, `ArrayLong.block`, `Var.arraylong`,
+`Array.arraylong`, `ArrayLong.iter`, `ArrayLong.find`, `ArrayFloat.new`,
+`ArrayFloat.try_next`, `ArrayFloat.push`, `ArrayFloat.try_take_last`,
+`ArrayFloat.take_last`, `ArrayFloat.shift`, `ArrayFloat.unshift`,
+`ArrayFloat.insert`, `ArrayFloat.remove`, `ArrayFloat.copy`,
+`ArrayFloat.getslice`, `ArrayFloat.setslice`, `ArrayFloat.remslice`,
+`ArrayFloat.splice`, `ArrayFloat.concat`, `ArrayFloat.reverse`,
+`ArrayFloat.try_get`, `ArrayFloat.getindex`, `ArrayFloat.setindex`,
 `ArrayFloat.index`, `ArrayFloat.contains`, `ArrayFloat.count`,
-`ArrayFloat.find`, `ArrayFloat.concat`, `ArrayFloat.reverse`,
-`ArrayFloat.equal`, `ArrayFloat.try_get`, `ArrayFloat.getindex`,
-`ArrayFloat.setindex`, `ArrayFloat.compare`, `ArrayFloat.write_repr`,
+`ArrayFloat.equal`, `ArrayFloat.compare`, `ArrayFloat.write_repr`,
 `ArrayFloat.write_str`, `ArrayFloat.str`, `ArrayFloat.repr`,
-`ArrayFloat.array`, `ArrayFloat.updateindex`, `ArrayFloat.postfixindex`,
+`ArrayFloat.updateindex`, `ArrayFloat.postfixindex`, `ArrayFloat.array`,
 `ArrayFloat.var`, `ArrayFloat.block`, `Var.arrayfloat`, `Array.arrayfloat`,
-`ArrayFloat.iter`, `ArrayDbl.new`, `ArrayDbl.try_next`, `ArrayDbl.push`,
-`ArrayDbl.try_take_last`, `ArrayDbl.take_last`, `ArrayDbl.shift`,
-`ArrayDbl.unshift`, `ArrayDbl.insert`, `ArrayDbl.remove`, `ArrayDbl.copy`,
-`ArrayDbl.getslice`, `ArrayDbl.setslice`, `ArrayDbl.remslice`,
-`ArrayDbl.splice`, `ArrayDbl.index`, `ArrayDbl.contains`, `ArrayDbl.count`,
-`ArrayDbl.find`, `ArrayDbl.concat`, `ArrayDbl.reverse`, `ArrayDbl.equal`,
-`ArrayDbl.try_get`, `ArrayDbl.getindex`, `ArrayDbl.setindex`,
-`ArrayDbl.compare`, `ArrayDbl.write_repr`, `ArrayDbl.write_str`,
-`ArrayDbl.str`, `ArrayDbl.repr`, `ArrayDbl.array`, `ArrayDbl.updateindex`,
-`ArrayDbl.postfixindex`, `ArrayDbl.var`, `ArrayDbl.block`, `Var.arraydbl`,
-`Array.arraydbl`, `ArrayDbl.iter`, `ArrayString.new`, `ArrayString.try_next`,
+`ArrayFloat.iter`, `ArrayFloat.find`, `ArrayDbl.new`, `ArrayDbl.try_next`,
+`ArrayDbl.push`, `ArrayDbl.try_take_last`, `ArrayDbl.take_last`,
+`ArrayDbl.shift`, `ArrayDbl.unshift`, `ArrayDbl.insert`, `ArrayDbl.remove`,
+`ArrayDbl.copy`, `ArrayDbl.getslice`, `ArrayDbl.setslice`, `ArrayDbl.remslice`,
+`ArrayDbl.splice`, `ArrayDbl.concat`, `ArrayDbl.reverse`, `ArrayDbl.try_get`,
+`ArrayDbl.getindex`, `ArrayDbl.setindex`, `ArrayDbl.index`,
+`ArrayDbl.contains`, `ArrayDbl.count`, `ArrayDbl.equal`, `ArrayDbl.compare`,
+`ArrayDbl.write_repr`, `ArrayDbl.write_str`, `ArrayDbl.str`, `ArrayDbl.repr`,
+`ArrayDbl.updateindex`, `ArrayDbl.postfixindex`, `ArrayDbl.array`,
+`ArrayDbl.var`, `ArrayDbl.block`, `Var.arraydbl`, `Array.arraydbl`,
+`ArrayDbl.iter`, `ArrayDbl.find`, `ArrayString.new`, `ArrayString.try_next`,
 `ArrayString.push`, `ArrayString.try_take_last`, `ArrayString.take_last`,
 `ArrayString.shift`, `ArrayString.unshift`, `ArrayString.insert`,
 `ArrayString.remove`, `ArrayString.copy`, `ArrayString.getslice`,
 `ArrayString.setslice`, `ArrayString.remslice`, `ArrayString.splice`,
-`ArrayString.index`, `ArrayString.contains`, `ArrayString.count`,
-`ArrayString.find`, `ArrayString.concat`, `ArrayString.reverse`,
-`ArrayString.equal`, `ArrayString.try_get`, `ArrayString.getindex`,
-`ArrayString.setindex`, `ArrayString.compare`, `ArrayString.write_repr`,
-`ArrayString.write_str`, `ArrayString.str`, `ArrayString.repr`,
-`ArrayString.array`, `ArrayString.updateindex`, `ArrayString.postfixindex`,
-`ArrayString.var`, `ArrayString.block`, `Var.arraystring`, `Array.arraystring`,
-`ArrayString.iter`
+`ArrayString.concat`, `ArrayString.reverse`, `ArrayString.try_get`,
+`ArrayString.getindex`, `ArrayString.setindex`, `ArrayString.index`,
+`ArrayString.contains`, `ArrayString.count`, `ArrayString.equal`,
+`ArrayString.compare`, `ArrayString.write_repr`, `ArrayString.write_str`,
+`ArrayString.str`, `ArrayString.repr`, `ArrayString.updateindex`,
+`ArrayString.postfixindex`, `ArrayString.array`, `ArrayString.var`,
+`ArrayString.block`, `Var.arraystring`, `Array.arraystring`,
+`ArrayString.iter`, `ArrayString.find`
 
 ### [lib/typed-list.x](../lib/typed-list.x)
 
@@ -1627,11 +1640,11 @@ Public functions:
 `MapIntInt.contains`, `MapIntInt.set`, `MapIntInt.setindex`,
 `MapIntInt.try_del`, `MapIntInt.del`, `MapIntInt.copy`, `MapIntInt.merge`,
 `MapIntInt.try_next`, `MapIntInt.truth`, `MapIntInt.equal`,
-`MapIntInt.updateindex`, `MapIntInt.postfixindex`, `Map.mapintint`,
-`MapIntInt.compare`, `MapIntInt.write_repr`, `MapIntInt.write_str`,
-`MapIntInt.str`, `MapIntInt.repr`, `MapIntInt.map`, `MapIntInt.var`,
-`Var.mapintint`, `MapIntInt.iter`, `MapIntInt.keys`, `MapIntInt.enumerate`,
-`MapIntInt.cleanup`, `MapLongDouble.scope`, `MapLongDouble.move_to`,
+`MapIntInt.updateindex`, `MapIntInt.postfixindex`, `MapIntInt.compare`,
+`MapIntInt.write_repr`, `MapIntInt.write_str`, `MapIntInt.str`,
+`MapIntInt.repr`, `MapIntInt.map`, `MapIntInt.var`, `Var.mapintint`,
+`MapIntInt.iter`, `MapIntInt.keys`, `MapIntInt.enumerate`, `MapIntInt.cleanup`,
+`Map.mapintint`, `MapLongDouble.scope`, `MapLongDouble.move_to`,
 `MapLongDouble.new_capacity`, `MapLongDouble.new`, `MapLongDouble.len`,
 `MapLongDouble.try_get`, `MapLongDouble.get`, `MapLongDouble.getindex`,
 `MapLongDouble.getdefault`, `MapLongDouble.setdefault`,
@@ -1639,37 +1652,37 @@ Public functions:
 `MapLongDouble.try_del`, `MapLongDouble.del`, `MapLongDouble.copy`,
 `MapLongDouble.merge`, `MapLongDouble.try_next`, `MapLongDouble.truth`,
 `MapLongDouble.equal`, `MapLongDouble.updateindex`,
-`MapLongDouble.postfixindex`, `Map.maplongdouble`, `MapLongDouble.compare`,
+`MapLongDouble.postfixindex`, `MapLongDouble.compare`,
 `MapLongDouble.write_repr`, `MapLongDouble.write_str`, `MapLongDouble.str`,
 `MapLongDouble.repr`, `MapLongDouble.map`, `MapLongDouble.var`,
 `Var.maplongdouble`, `MapLongDouble.iter`, `MapLongDouble.keys`,
-`MapLongDouble.enumerate`, `MapLongDouble.cleanup`, `MapStringString.scope`,
-`MapStringString.move_to`, `MapStringString.new_capacity`,
-`MapStringString.new`, `MapStringString.len`, `MapStringString.try_get`,
-`MapStringString.get`, `MapStringString.getindex`,
+`MapLongDouble.enumerate`, `MapLongDouble.cleanup`, `Map.maplongdouble`,
+`MapStringString.scope`, `MapStringString.move_to`,
+`MapStringString.new_capacity`, `MapStringString.new`, `MapStringString.len`,
+`MapStringString.try_get`, `MapStringString.get`, `MapStringString.getindex`,
 `MapStringString.getdefault`, `MapStringString.setdefault`,
 `MapStringString.contains`, `MapStringString.set`, `MapStringString.setindex`,
 `MapStringString.try_del`, `MapStringString.del`, `MapStringString.copy`,
 `MapStringString.merge`, `MapStringString.try_next`, `MapStringString.truth`,
 `MapStringString.equal`, `MapStringString.updateindex`,
-`MapStringString.postfixindex`, `Map.mapstringstring`,
-`MapStringString.compare`, `MapStringString.write_repr`,
-`MapStringString.write_str`, `MapStringString.str`, `MapStringString.repr`,
-`MapStringString.map`, `MapStringString.var`, `Var.mapstringstring`,
-`MapStringString.iter`, `MapStringString.keys`, `MapStringString.enumerate`,
-`MapStringString.cleanup`, `MapStringInt.scope`, `MapStringInt.move_to`,
+`MapStringString.postfixindex`, `MapStringString.compare`,
+`MapStringString.write_repr`, `MapStringString.write_str`,
+`MapStringString.str`, `MapStringString.repr`, `MapStringString.map`,
+`MapStringString.var`, `Var.mapstringstring`, `MapStringString.iter`,
+`MapStringString.keys`, `MapStringString.enumerate`, `MapStringString.cleanup`,
+`Map.mapstringstring`, `MapStringInt.scope`, `MapStringInt.move_to`,
 `MapStringInt.new_capacity`, `MapStringInt.new`, `MapStringInt.len`,
 `MapStringInt.try_get`, `MapStringInt.get`, `MapStringInt.getindex`,
 `MapStringInt.getdefault`, `MapStringInt.setdefault`, `MapStringInt.contains`,
 `MapStringInt.set`, `MapStringInt.setindex`, `MapStringInt.try_del`,
 `MapStringInt.del`, `MapStringInt.copy`, `MapStringInt.merge`,
 `MapStringInt.try_next`, `MapStringInt.truth`, `MapStringInt.equal`,
-`MapStringInt.updateindex`, `MapStringInt.postfixindex`, `Map.mapstringint`,
+`MapStringInt.updateindex`, `MapStringInt.postfixindex`,
 `MapStringInt.compare`, `MapStringInt.write_repr`, `MapStringInt.write_str`,
 `MapStringInt.str`, `MapStringInt.repr`, `MapStringInt.map`,
 `MapStringInt.var`, `Var.mapstringint`, `MapStringInt.iter`,
 `MapStringInt.keys`, `MapStringInt.enumerate`, `MapStringInt.cleanup`,
-`MapStringInt.add_substr`
+`Map.mapstringint`, `MapStringInt.add_substr`
 
 ### [lib/url.x](../lib/url.x)
 
@@ -1719,14 +1732,16 @@ Public functions:
 `Array.new`, `Array.try_next`, `Array.push`, `Array.try_take_last`,
 `Array.take_last`, `Array.shift`, `Array.unshift`, `Array.insert`,
 `Array.remove`, `Array.copy`, `Array.getslice`, `Array.setslice`,
-`Array.remslice`, `Array.splice`, `Array.index`, `Array.contains`,
-`Array.count`, `Array.find`, `Array.concat`, `Array.reverse`, `Array.equal`,
+`Array.remslice`, `Array.splice`, `Array.concat`, `Array.reverse`,
+`Array.index`, `Array.contains`, `Array.count`, `Array.equal`, `Array.find`,
 `Array.free`, `Array.compare`, `Array.write_repr`, `Array.write_str`,
 `Array.str`, `Array.repr`, `Array.iter`, `Array.getindex`, `Array.setindex`,
 `Array.block`, `Block.array`, `Array.update_n`, `Array.updateindex`,
 `Array.postfixindex`, `Array.map`, `Array.map2`, `Array.foldl`, `Array.sort`,
 `Array.sort_with`, `Array.resize`, `Array.sort_by`, `Array.heap_push`,
-`Array.heap_pop`, `Array.heapify`, `Array.join`, `Iter.array`, `Array.cleanup`
+`Array.heap_pop`, `Array.heapify`, `Array.join`, `Iter.array`, `Array.cleanup`,
+`x2c_packed_bad_index`, `x2c_packed_bad_operation`, `x2c_packed_size_limit`,
+`x2c_packed_bad_step`, `_container_option`, `_container_call`
 
 ### [lib/error/error.x](../lib/error/error.x)
 
@@ -1776,7 +1791,7 @@ Public functions:
 `lisp_caddr`, `lisp_cdaar`, `lisp_cdadr`, `lisp_cddar`, `lisp_cdddr`,
 `lisp_match`, `lisp_bound`, `lisp_assoc`, `lisp_cadr`, `lisp_search_replace`,
 `lisp_binders`, `lisp_binder`, `lisp_binder_lets`, `lisp_string_append_all`,
-`lisp_native_targets`
+`lisp_map_items`, `lisp_filter_items`, `lisp_fold_items`, `lisp_native_targets`
 
 ### [lib/lisp/lisp.x](../lib/lisp/lisp.x)
 
@@ -1788,13 +1803,15 @@ Public functions:
 `Lisp.apply`, `Lisp.read`, `Lisp.eval_string`, `Lisp.eval_file`,
 `lisp_source_function`, `Lisp.new`, `Lisp.kernel`, `Lisp.destroy`,
 `Lisp.adopt`, `Lisp.freeze`, `Lisp.try_get`, `Lisp.remove_global`, `Lisp.bind`,
-`Lisp.set_global`, `Lisp.active`, `Lisp.storage`, `Lisp.automatic_storage`,
-`Lisp.result_storage`, `lisp_truth`, `lisp_atom`, `lisp_car`, `lisp_cdr`,
-`lisp_eq`, `lisp_pair`, `lisp_list`, `lisp_number`, `lisp_string`,
-`lisp_symbol`, `lisp_procedure`, `lisp_type`, `lisp_plus`, `lisp_add`,
-`lisp_minus`, `lisp_times`, `lisp_divide`, `lisp_eq_chain`, `lisp_lt_chain`,
-`lisp_le_chain`, `lisp_gt_chain`, `lisp_ge_chain`, `lisp_compare`, `lisp_str`,
-`lisp_repr`, `lisp_string_append`, `lisp_substring`, `lisp_string_downcase`,
+`Lisp.set_global`, `Lisp.active`, `Lisp.own`, `Lisp.storage`,
+`Lisp.automatic_storage`, `Lisp.result_storage`, `lisp_truth`, `lisp_atom`,
+`lisp_car`, `lisp_cdr`, `lisp_len`, `lisp_contains`, `lisp_array`,
+`lisp_map_p`, `lisp_keys`, `lisp_values`, `lisp_reverse`, `lisp_eq`,
+`lisp_pair`, `lisp_list`, `lisp_number`, `lisp_string`, `lisp_symbol`,
+`lisp_procedure`, `lisp_type`, `lisp_plus`, `lisp_add`, `lisp_minus`,
+`lisp_times`, `lisp_divide`, `lisp_eq_chain`, `lisp_lt_chain`, `lisp_le_chain`,
+`lisp_gt_chain`, `lisp_ge_chain`, `lisp_compare`, `lisp_str`, `lisp_repr`,
+`lisp_string_append`, `lisp_substring`, `lisp_string_downcase`,
 `lisp_string_strip`, `lisp_string_lstrip`, `lisp_string_rstrip`,
 `lisp_match_replace`, `lisp_read_file`, `lisp_write_file`
 
@@ -1846,7 +1863,8 @@ Public functions:
 `Map.compare`, `Map.write_repr`, `Map.write_str`, `Map.str`, `Map.repr`,
 `Map.iter`, `Map.keys`, `Map.enumerate`, `Map.merge_with`, `Map.updateindex`,
 `Map.postfixindex`, `Map.get_hashed`, `Map.update_n`, `Map.export_to`,
-`Map.cleanup`
+`Map.cleanup`, `x2c_typed_map_equal_keys`, `x2c_typed_map_error`,
+`x2c_typed_map_bad_op`, `x2c_typed_map_capacity`
 
 ### [lib/match/match.x](../lib/match/match.x)
 

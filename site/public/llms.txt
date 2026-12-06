@@ -93,6 +93,7 @@ modify it. A program cannot call the compiler functions they list.
 - [Error](https://x2c-lang.dev/docs/library/modules/error.html)
 - [Error Unwinding](https://x2c-lang.dev/docs/library/modules/exception.html)
 - [File](https://x2c-lang.dev/docs/library/modules/file.html)
+- [Foreign Function Interop](https://x2c-lang.dev/docs/library/modules/ffi.html)
 - [Func](https://x2c-lang.dev/docs/library/modules/func.html)
 - [HTTP](https://x2c-lang.dev/docs/library/modules/http.html)
 - [Iter](https://x2c-lang.dev/docs/library/modules/iter.html)

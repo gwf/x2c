@@ -17,6 +17,8 @@ prefix.
 | [`x2c_cleanup_leave`](exception.md#x2c_cleanup_leave) | `lib/exception.x` | `void x2c_cleanup_leave(X2CCleanup *record)` |
 | [`x2c_cleanup_push`](exception.md#x2c_cleanup_push) | `lib/exception.x` | `void x2c_cleanup_push(X2CCleanup *record)` |
 | [`x2c_context_exchange`](context.md#x2c_context_exchange) | `lib/context.x` | `Context x2c_context_exchange(Context context)` |
+| [`x2c_derive_key_compare`](derive.md#x2c_derive_key_compare) | `lib/derive.x` | `int x2c_derive_key_compare(Var a, Var b)` |
+| [`x2c_derive_key_equal`](derive.md#x2c_derive_key_equal) | `lib/derive.x` | `int x2c_derive_key_equal(Var a, Var b)` |
 | [`x2c_descriptor_registration_frozen`](dispatch.md#x2c_descriptor_registration_frozen) | `lib/dispatch.x` | `int x2c_descriptor_registration_frozen(void)` |
 | [`x2c_descriptor_thread_start_begin`](dispatch.md#x2c_descriptor_thread_start_begin) | `lib/dispatch.x` | `void x2c_descriptor_thread_start_begin(void)` |
 | [`x2c_descriptor_thread_start_end`](dispatch.md#x2c_descriptor_thread_start_end) | `lib/dispatch.x` | `void x2c_descriptor_thread_start_end(int success)` |
@@ -84,6 +86,10 @@ prefix.
 | [`x2c_native_check`](common.md#x2c_native_check) | `lib/common.x` | `void x2c_native_check(int error, const char *failure)` |
 | [`x2c_normalize_index`](common.md#x2c_normalize_index) | `lib/common.x` | `int x2c_normalize_index(int index, int length)` |
 | [`x2c_normalize_slice`](common.md#x2c_normalize_slice) | `lib/common.x` | `int x2c_normalize_slice(int &start, int &stop, int step, int length)` |
+| [`x2c_packed_bad_index`](array.md#x2c_packed_bad_index) | `lib/array/array.x` | `void x2c_packed_bad_index(String owner, int index, size_t size)` |
+| [`x2c_packed_bad_operation`](array.md#x2c_packed_bad_operation) | `lib/array/array.x` | `void x2c_packed_bad_operation(String owner, Symbol operation)` |
+| [`x2c_packed_bad_step`](array.md#x2c_packed_bad_step) | `lib/array/array.x` | `void x2c_packed_bad_step(String owner, int step)` |
+| [`x2c_packed_size_limit`](array.md#x2c_packed_size_limit) | `lib/array/array.x` | `void x2c_packed_size_limit(String owner, size_t size)` |
 | [`x2c_pool_exchange`](pool.md#x2c_pool_exchange) | `lib/pool/pool.x` | `Pool x2c_pool_exchange(Pool pool)` |
 | [`x2c_pool_lookup_string`](pool.md#x2c_pool_lookup_string) | `lib/pool/pool.x` | `String x2c_pool_lookup_string(Pool inner, const char *bytes, int length, unsigned hash)` |
 | [`x2c_register_builtin_descriptor`](dispatch.md#x2c_register_builtin_descriptor) | `lib/dispatch.x` | `int x2c_register_builtin_descriptor(Symbol tag, VarMethods methods)` |
@@ -102,8 +108,12 @@ prefix.
 | [`x2c_string_unescape_bytes`](string.md#x2c_string_unescape_bytes) | `lib/string/string.x` | `String x2c_string_unescape_bytes(String str)` |
 | [`x2c_task_channel_notify`](task.md#x2c_task_channel_notify) | `lib/task.x` | `void x2c_task_channel_notify(X2CChannelMonitor *monitor)` |
 | [`x2c_task_channel_sleep`](task.md#x2c_task_channel_sleep) | `lib/task.x` | `void x2c_task_channel_sleep(X2CChannelMonitor *monitor, Thread *owner)` |
+| [`x2c_task_channel_sleep_until`](task.md#x2c_task_channel_sleep_until) | `lib/task.x` | `void x2c_task_channel_sleep_until(X2CChannelMonitor *monitor, Thread *owner, long long deadline)` |
 | [`x2c_task_current`](task.md#x2c_task_current) | `lib/task.x` | `void *x2c_task_current(void)` |
+| [`x2c_task_poll_fd`](task.md#x2c_task_poll_fd) | `lib/task.x` | `int x2c_task_poll_fd(int fd, short events, int timeout_ms)` |
+| [`x2c_task_sleep_ns`](task.md#x2c_task_sleep_ns) | `lib/task.x` | `void x2c_task_sleep_ns(long long delay)` |
 | [`x2c_task_stopping`](task.md#x2c_task_stopping) | `lib/task.x` | `int x2c_task_stopping(void *value)` |
+| [`x2c_task_wake_poll`](thread.md#x2c_task_wake_poll) | `lib/thread.x` | `void x2c_task_wake_poll(X2CChannelMonitor *monitor)` |
 | [`x2c_thread_cancel`](thread.md#x2c_thread_cancel) | `lib/thread.x` | `void x2c_thread_cancel(void)` |
 | [`x2c_thread_channel_enter`](thread.md#x2c_thread_channel_enter) | `lib/thread.x` | `int x2c_thread_channel_enter(X2CChannelMonitor *monitor, Thread &owner)` |
 | [`x2c_thread_channel_leave`](thread.md#x2c_thread_channel_leave) | `lib/thread.x` | `int x2c_thread_channel_leave(Thread owner, X2CChannelMonitor *monitor)` |
@@ -115,6 +125,10 @@ prefix.
 | [`x2c_thread_wait_unlock`](thread.md#x2c_thread_wait_unlock) | `lib/thread.x` | `void x2c_thread_wait_unlock(void)` |
 | [`x2c_try_register_descriptor`](dispatch.md#x2c_try_register_descriptor) | `lib/dispatch.x` | `int x2c_try_register_descriptor(String name, VarMethods methods)` |
 | [`x2c_try_register_tagged_descriptor`](dispatch.md#x2c_try_register_tagged_descriptor) | `lib/dispatch.x` | `int x2c_try_register_tagged_descriptor(Symbol tag, String name, VarMethods methods)` |
+| [`x2c_typed_map_bad_op`](map.md#x2c_typed_map_bad_op) | `lib/map/map.x` | `void x2c_typed_map_bad_op(Symbol op)` |
+| [`x2c_typed_map_capacity`](map.md#x2c_typed_map_capacity) | `lib/map/map.x` | `int x2c_typed_map_capacity(unsigned capacity)` |
+| [`x2c_typed_map_equal_keys`](map.md#x2c_typed_map_equal_keys) | `lib/map/map.x` | `int x2c_typed_map_equal_keys(Var a, Var b)` |
+| [`x2c_typed_map_error`](map.md#x2c_typed_map_error) | `lib/map/map.x` | `void x2c_typed_map_error(String owner)` |
 | [`x2c_var_add_lane`](common.md#x2c_var_add_lane) | `lib/common.x` | `inline Var x2c_var_add_lane(Var lhs, Var rhs)` |
 | [`x2c_var_custom_descriptor`](var.md#x2c_var_custom_descriptor) | `lib/var/var.x` | `VarDescriptor *x2c_var_custom_descriptor(Var value)` |
 | [`x2c_var_declare`](var.md#x2c_var_declare) | `lib/var/var.x` | `VarDescriptor *x2c_var_declare(Symbol tag)` |
@@ -146,5 +160,9 @@ prefix.
 | [`x2c_var_update_ulong`](var.md#x2c_var_update_ulong) | `lib/var/var.x` | `ulong x2c_var_update_ulong(volatile ulong *lhs, Symbol op, Var rhs)` |
 | [`x2c_var_update_ulong_long`](var.md#x2c_var_update_ulong_long) | `lib/var/var.x` | `unsigned long long x2c_var_update_ulong_long(volatile unsigned long long *lhs, Symbol op, Var rhs)` |
 | [`x2c_var_update_volatile`](var.md#x2c_var_update_volatile) | `lib/var/var.x` | `Var x2c_var_update_volatile(volatile Var &?lhs, Symbol op, Var rhs)` |
+| [`x2c_wait_cond_init`](thread.md#x2c_wait_cond_init) | `lib/thread.x` | `int x2c_wait_cond_init(pthread_cond_t *condition)` |
+| [`x2c_wait_deadline`](thread.md#x2c_wait_deadline) | `lib/thread.x` | `long long x2c_wait_deadline(long long ms)` |
+| [`x2c_wait_now`](thread.md#x2c_wait_now) | `lib/thread.x` | `long long x2c_wait_now(void)` |
+| [`x2c_wait_until`](thread.md#x2c_wait_until) | `lib/thread.x` | `int x2c_wait_until(X2CChannelMonitor *monitor, long long deadline)` |
 
-Total: 133 functions.
+Total: 151 functions.

@@ -7,7 +7,7 @@ Source: `lib/net.x`
 
 Guide: [Sockets and HTTP](../../guide/networking.md)
 
-Blocking TCP sockets backed by File streams.
+TCP sockets backed by File streams and cooperative byte I/O.
 
 Include it with `#include "net.x"`.
 
@@ -24,8 +24,10 @@ Include it with `#include "net.x"`.
 | [`Socket.close`](#Socket.close) | Closes both streams. |
 | [`Socket.connect`](#Socket.connect) | Connects to host, trying resolved addresses in order. |
 | [`Socket.peer`](#Socket.peer) | Returns numeric host:port text, with IPv6 in brackets. |
+| [`Socket.read_some`](#Socket.read_some) | Reads up to capacity bytes, parking a native Task when data is pending. |
 | [`Socket.set_timeout`](#Socket.set_timeout) | Sets receive and send timeouts in milliseconds. |
 | [`Socket.shutdown_write`](#Socket.shutdown_write) | Flushes output and sends EOF to the peer while retaining input. |
+| [`Socket.write_some`](#Socket.write_some) | Writes up to size bytes, parking a native Task on backpressure. |
 
 ### `Listener`
 
@@ -140,13 +142,28 @@ Returns numeric host:port text, with IPv6 in brackets.
 
 Source: `lib/net.x`
 
+<a id="Socket.read_some"></a>
+#### Socket.read_some
+
+`size_t Socket.read_some(Socket socket, void *bytes, size_t capacity)`
+
+Reads up to capacity bytes, parking a native Task when data is pending.
+A nonempty read returns zero at EOF. The buffering owner uses the byte
+operations throughout the connection, including any duplicate descriptor.
+Positive short reads are valid. Socket.set_timeout applies to this call.
+
+**Raises:** bad-arg for NULL and io-fail for a host error or timeout.
+
+Source: `lib/net.x`
+
 <a id="Socket.set_timeout"></a>
 #### Socket.set_timeout
 
 `void Socket.set_timeout(Socket s, int ms)`
 
 Sets receive and send timeouts in milliseconds. Zero disables timeouts.
-A timed-out File operation raises `<io-fail>` with EAGAIN or EWOULDBLOCK.
+A timed-out File or cooperative byte operation raises `<io-fail>` with
+EAGAIN or EWOULDBLOCK.
 
 **Raises:** `<bad-arg>` for NULL or negative milliseconds, or `<io-fail>`.
 
@@ -161,6 +178,19 @@ Flushes output and sends EOF to the peer while retaining input.
 
 **Raises:** `<bad-arg>` for NULL, or `<io-fail>` if flushing or shutdown
 fails.
+
+Source: `lib/net.x`
+
+<a id="Socket.write_some"></a>
+#### Socket.write_some
+
+`size_t Socket.write_some(Socket socket, const void *bytes, size_t size)`
+
+Writes up to size bytes, parking a native Task on backpressure. The
+caller advances by the returned count after a partial write. Bytes reach
+the socket directly. Socket.set_timeout applies to this call.
+
+**Raises:** bad-arg for NULL and io-fail for a host error or timeout.
 
 Source: `lib/net.x`
 

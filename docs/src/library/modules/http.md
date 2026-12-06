@@ -169,7 +169,9 @@ Keyword options use Symbol keys. Splice an existing Map with
 
 - `host`, the address to bind, defaults to `"::"`;
 - `port` defaults to 8080;
-- `workers`, the number of worker threads, defaults to 8;
+- `workers`, the number of workers, defaults to 8;
+- `mode` defaults to `<threads>`. Select `<tasks>` to serve all workers
+  cooperatively on the acceptor thread;
 - `idle-ms`, each connection's socket timeout in milliseconds, defaults
   to 5000;
 - `body-limit`, the largest accepted request body in bytes, defaults
@@ -335,7 +337,7 @@ Source: `lib/http.x`
 | [`Http`](#Http) | alias | The receiverless owner of Http.fail. |
 | [`HttpRequest`](#HttpRequest) | class | One request, allocated in the current request Context. |
 | [`HttpResponse`](#HttpResponse) | class | A buffered response. |
-| [`HttpServer`](#HttpServer) | class | A blocking acceptor with a bounded Channel and joined worker Threads. |
+| [`HttpServer`](#HttpServer) | class | An HTTP acceptor with a bounded queue and Thread or Task workers. |
 | [`Router`](#Router) | class | Routes are tried in registration order within each method. |
 
 <a id="Http"></a>
@@ -370,7 +372,7 @@ Source: `lib/http.x`
 
 `class HttpServer { Router router; Listener listener; Channel channel; Array threads; Thread acceptor; Logger logger; int workers, idle_ms, body_limit, owns_logger, running; } *`
 
-A blocking acceptor with a bounded Channel and joined worker Threads.
+An HTTP acceptor with a bounded queue and Thread or Task workers.
 
 Source: `lib/http.x`
 

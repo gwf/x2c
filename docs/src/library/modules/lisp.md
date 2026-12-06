@@ -11,13 +11,20 @@ The Lisp runtime: reader, session, and evaluator.
 
 | Function | Summary |
 | --- | --- |
+| [`lisp_array`](#lisp_array) | Tests whether a Lisp value is a native Array. |
 | [`lisp_car`](#lisp_car) | Returns the first element of `value`, or `void` when it is `nil`. |
 | [`lisp_cdr`](#lisp_cdr) | Returns the tail of `value`, or `nil` when it is `nil`. |
+| [`lisp_contains`](#lisp_contains) | Tests membership with the collection's own key or element comparison. |
+| [`lisp_keys`](#lisp_keys) | Returns the keys in the Map's traversal order. |
+| [`lisp_len`](#lisp_len) | Returns the number of elements or string bytes in a Lisp collection. |
+| [`lisp_map_p`](#lisp_map_p) | Tests whether a Lisp value is a native Map. |
 | [`lisp_match_replace`](#lisp_match_replace) | Returns the instantiated `template` when `input` matches `pat`. |
+| [`lisp_reverse`](#lisp_reverse) | Reverses a List, a copy of an Array, or the bytes of a String. |
 | [`lisp_string_lstrip`](#lisp_string_lstrip) | Trims leading bytes, accepting the same charset values as `strip`. |
 | [`lisp_string_rstrip`](#lisp_string_rstrip) | Trims trailing bytes, accepting the same charset values as `strip`. |
 | [`lisp_string_strip`](#lisp_string_strip) | Trims the bytes in `chars`, using whitespace when omitted or nil. |
 | [`lisp_truth`](#lisp_truth) | Returns Lisp true for every value except nil and `void`. |
+| [`lisp_values`](#lisp_values) | Returns the values in the Map's traversal order. |
 | [`Lisp.adopt`](#Lisp.adopt) | Makes `lisp` read `parent`'s definitions for names it does not bind. |
 | [`Lisp.apply`](#Lisp.apply) | Applies `callable` to already evaluated `values`. |
 | [`Lisp.bind`](#Lisp.bind) | Installs `function` as `name` and transfers its storage to `lisp`. |
@@ -28,10 +35,19 @@ The Lisp runtime: reader, session, and evaluator.
 | [`Lisp.freeze`](#Lisp.freeze) | Marks `lisp` complete, so nothing produced later may reach it. |
 | [`Lisp.kernel`](#Lisp.kernel) | Creates an isolated embedded `Lisp` session with only evaluator primitives. |
 | [`Lisp.new`](#Lisp.new) | Creates an isolated session with the standard Lisp environment loaded. |
+| [`Lisp.own`](#Lisp.own) | Transfers a live Scope allocation to the session. |
 | [`Lisp.set_interrupted`](#Lisp.set_interrupted) | Sets whether evaluation in `lisp` is interrupted. |
 | [`Lisp.try_get`](#Lisp.try_get) | Writes the global binding for `name` to `out` when present. |
 
 ### Functions
+
+#### lisp_array
+
+`Var lisp_array(Var value)`
+
+Tests whether a Lisp value is a native Array.
+
+Source: `lib/lisp/primitives.x`
 
 #### lisp_car
 
@@ -51,6 +67,38 @@ A nonlist operand raises `<bad-types>`.
 
 Source: `lib/lisp/primitives.x`
 
+#### lisp_contains
+
+`Var lisp_contains(Var value, Var key)`
+
+Tests membership with the collection's own key or element comparison.
+
+Source: `lib/lisp/primitives.x`
+
+#### lisp_keys
+
+`List lisp_keys(Map values)`
+
+Returns the keys in the Map's traversal order.
+
+Source: `lib/lisp/primitives.x`
+
+#### lisp_len
+
+`Var lisp_len(Var value)`
+
+Returns the number of elements or string bytes in a Lisp collection.
+
+Source: `lib/lisp/primitives.x`
+
+#### lisp_map_p
+
+`Var lisp_map_p(Var value)`
+
+Tests whether a Lisp value is a native Map.
+
+Source: `lib/lisp/primitives.x`
+
 #### lisp_match_replace
 
 `Var lisp_match_replace(List input, Var pat, Var template)`
@@ -59,6 +107,14 @@ Returns the instantiated `template` when `input` matches `pat`.
 `List.match_replace` returns a `List`, so a template that is a bare binder
 loses a scalar result. Lisp sees the replacement itself. A miss, malformed
 pattern, cache pressure, or machine error returns `input` unchanged.
+
+Source: `lib/lisp/primitives.x`
+
+#### lisp_reverse
+
+`Var lisp_reverse(Var value)`
+
+Reverses a List, a copy of an Array, or the bytes of a String.
 
 Source: `lib/lisp/primitives.x`
 
@@ -91,6 +147,14 @@ Source: `lib/lisp/primitives.x`
 `Var lisp_truth(Var value)`
 
 Returns Lisp true for every value except nil and `void`.
+
+Source: `lib/lisp/primitives.x`
+
+#### lisp_values
+
+`List lisp_values(Map values)`
+
+Returns the values in the Map's traversal order.
 
 Source: `lib/lisp/primitives.x`
 
@@ -272,6 +336,17 @@ The caller owns the result and must pass it to `Lisp.destroy`.
 If standard-source evaluation transfers, no handle is returned and the
 constructed session remains allocated.
 Raises any cause from `Lisp.kernel` or `Lisp.eval_string`.
+
+Source: `lib/lisp/sessions.x`
+
+<a id="Lisp.own"></a>
+#### Lisp.own
+
+`void Lisp.own(Lisp lisp, void *ptr)`
+
+Transfers a live Scope allocation to the session. A finalized allocation
+releases its resource when the session is destroyed.
+Raises `<bad-state>` for a frozen session before transferring ownership.
 
 Source: `lib/lisp/sessions.x`
 

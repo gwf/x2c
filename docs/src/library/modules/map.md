@@ -490,8 +490,46 @@ for source readers but are not supported as user API.
 
 | Function | Summary |
 | --- | --- |
+| [`x2c_typed_map_bad_op`](#x2c_typed_map_bad_op) | Raises `<bad-op>` for an unsupported compound update operator. |
+| [`x2c_typed_map_capacity`](#x2c_typed_map_capacity) | Reports whether `capacity` is a valid power-of-two map capacity. |
+| [`x2c_typed_map_equal_keys`](#x2c_typed_map_equal_keys) | Reports whether two `Var` keys compare equal under `Map` key rules. |
+| [`x2c_typed_map_error`](#x2c_typed_map_error) | Raises `<bad-arg>` for an invalid typed-map operation or null handle. |
 | [`Map.export_to`](#Map.export_to) | Exports every key and value and rebuilds the table under its record owner. |
 | [`Map.new_capacity`](#Map.new_capacity) | Returns a fresh empty map with exactly `capacity` buckets. |
+
+### Functions
+
+#### x2c_typed_map_bad_op
+
+`void x2c_typed_map_bad_op(Symbol op)`
+
+Raises `<bad-op>` for an unsupported compound update operator.
+
+Source: `lib/map/map.x`
+
+#### x2c_typed_map_capacity
+
+`int x2c_typed_map_capacity(unsigned capacity)`
+
+Reports whether `capacity` is a valid power-of-two map capacity.
+
+Source: `lib/map/map.x`
+
+#### x2c_typed_map_equal_keys
+
+`int x2c_typed_map_equal_keys(Var a, Var b)`
+
+Reports whether two `Var` keys compare equal under `Map` key rules.
+
+Source: `lib/map/map.x`
+
+#### x2c_typed_map_error
+
+`void x2c_typed_map_error(String owner)`
+
+Raises `<bad-arg>` for an invalid typed-map operation or null handle.
+
+Source: `lib/map/map.x`
 
 ### `Map`
 

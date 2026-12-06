@@ -751,7 +751,45 @@ for source readers but are not supported as user API.
 
 | Function | Summary |
 | --- | --- |
+| [`x2c_packed_bad_index`](#x2c_packed_bad_index) | Raises `<bad-arg>` for an out-of-range packed-array index. |
+| [`x2c_packed_bad_operation`](#x2c_packed_bad_operation) | Raises `<bad-arg>` for an invalid packed-array operation. |
+| [`x2c_packed_bad_step`](#x2c_packed_bad_step) | Raises `<bad-arg>` for a zero or invalid packed-array slice step. |
+| [`x2c_packed_size_limit`](#x2c_packed_size_limit) | Raises `<size-limit>` when a packed-array size exceeds bounds. |
 | [`Array.block`](#Array.block) | Returns the same object as a `Block` view; no copy or transfer occurs. |
+
+### Functions
+
+#### x2c_packed_bad_index
+
+`void x2c_packed_bad_index(String owner, int index, size_t size)`
+
+Raises `<bad-arg>` for an out-of-range packed-array index.
+
+Source: `lib/array/array.x`
+
+#### x2c_packed_bad_operation
+
+`void x2c_packed_bad_operation(String owner, Symbol operation)`
+
+Raises `<bad-arg>` for an invalid packed-array operation.
+
+Source: `lib/array/array.x`
+
+#### x2c_packed_bad_step
+
+`void x2c_packed_bad_step(String owner, int step)`
+
+Raises `<bad-arg>` for a zero or invalid packed-array slice step.
+
+Source: `lib/array/array.x`
+
+#### x2c_packed_size_limit
+
+`void x2c_packed_size_limit(String owner, size_t size)`
+
+Raises `<size-limit>` when a packed-array size exceeds bounds.
+
+Source: `lib/array/array.x`
 
 ### `Array`
 

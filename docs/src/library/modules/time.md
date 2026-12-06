@@ -39,7 +39,7 @@ Include it with `#include "time.x"`.
 | [`Time.parse`](#Time.parse) | Returns the instant an RFC 3339 timestamp names, such as `2026-10-28T14:05:09Z` or `2026-10-28 10:05:09.250-04:00`. |
 | [`Time.plus`](#Time.plus) | Returns the instant `d` after `t`; a negative `d` moves earlier. |
 | [`Time.since`](#Time.since) | Returns the Duration from `earlier` to `t`, negative when `earlier` is the later instant. |
-| [`Time.sleep`](#Time.sleep) | Suspends the calling thread for at least `d`, resuming after an interrupting signal until the whole span has passed. |
+| [`Time.sleep`](#Time.sleep) | Suspends the current task or calling thread for at least `d`. |
 | [`Time.str`](#Time.str) | Returns `t` as an RFC 3339 timestamp in UTC, such as `2026-10-28T14:05:09.25Z`. |
 | [`Time.unix_seconds`](#Time.unix_seconds) | Returns `t` in seconds since the Unix epoch, with its fraction. |
 | [`Time.utc`](#Time.utc) | Returns the UTC calendar fields of `t`. |
@@ -331,9 +331,9 @@ Source: `lib/time.x`
 
 `void Time.sleep(Duration d)`
 
-Suspends the calling thread for at least `d`, resuming after an
-interrupting signal until the whole span has passed. A Duration that is
-not positive returns at once.
+Suspends the current task or calling thread for at least `d`.
+Sleep resumes after a signal until the whole span has passed.
+A nonpositive Duration returns at once.
 
 Source: `lib/time.x`
 

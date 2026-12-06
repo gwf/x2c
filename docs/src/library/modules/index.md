@@ -38,6 +38,7 @@ In a signature, `Self` is the receiver's static type; see
 | [Error](error.md) | `lib/error/error.x` | Handler stack and accumulated errors. |
 | [Error Unwinding](exception.md) | `lib/exception.x` | The runtime behind `try`, `catch`, `finally`, and `defer`. Programs use those statements, which the guide chapter Errors and Cleanup describes, and do not call these functions. |
 | [File](file.md) | `lib/file.x` | `File` I/O operations and stream handling. |
+| [Foreign Function Interop](ffi.md) | `lib/ffi.x` | Scoped native handles and synchronous C callback errors. |
 | [Func](func.md) | `lib/func/func.x` | Generic native function binding. |
 | [HTTP](http.md) | `lib/http.x` | Blocking HTTP/1.1 routing and worker-pool service. |
 | [Iter](iter.md) | `lib/iter.x` | Single-pass pull iterators. |
@@ -62,7 +63,7 @@ In a signature, `Self` is the receiver's static type; see
 | [Scope](scope.md) | `lib/scope/scope.x` | Memory allocation scope management. |
 | [Scripting](scripting.md) | `lib/scripting.x` | The modules every script unit includes. |
 | [SHA-256 Digests](digest.md) | `lib/digest.x` | SHA-256 digests of Strings and streams. |
-| [Sockets](net.md) | `lib/net.x` | Blocking TCP sockets backed by File streams. |
+| [Sockets](net.md) | `lib/net.x` | TCP sockets backed by File streams and cooperative byte I/O. |
 | [String](string.md) | `lib/string/string.x` | Canonical byte strings and core text operations. |
 | [Substring](substring.md) | `lib/substring.x` | Borrowed immutable views of String bytes. |
 | [Substring Maps](substring-map.md) | `lib/substring-map.x` | Native counts of borrowed String views. |
@@ -90,6 +91,7 @@ prelude. Include one explicitly to use its declarations.
 - [Derive Macro](derive.md) - Generate record mappings from declared fields.
 - [Diff](diff.md) - Line differences between two texts.
 - [Encodings](encoding.md) - UTF-8 code points and base64, hex, and percent encodings.
+- [Foreign Function Interop](ffi.md) - Scoped native handles and synchronous C callback errors.
 - [HTTP](http.md) - Blocking HTTP/1.1 routing and worker-pool service.
 - [JSON](json.md) - JSON text to and from ordinary x2c values.
 - [List Selectors](list-selectors.md) - Optional compound `List` selectors.
@@ -101,7 +103,7 @@ prelude. Include one explicitly to use its declarations.
 - [Rewrite Decorator](rewrite.md) - Pattern registration for compiler rewrites.
 - [Scripting](scripting.md) - The modules every script unit includes.
 - [SHA-256 Digests](digest.md) - SHA-256 digests of Strings and streams.
-- [Sockets](net.md) - Blocking TCP sockets backed by File streams.
+- [Sockets](net.md) - TCP sockets backed by File streams and cooperative byte I/O.
 - [Substring](substring.md) - Borrowed immutable views of String bytes.
 - [Substring Maps](substring-map.md) - Native counts of borrowed String views.
 - [System Macros](system-macros.md) - Convenience macros for text, timing, and processes.

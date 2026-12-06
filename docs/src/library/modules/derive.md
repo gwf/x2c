@@ -13,3 +13,31 @@ Include it with `#include "derive.x"`.
 
 It defines the `$derive` macro; [Deriving record
 mappings](../../guide/deriving-records.md) describes it.
+
+## Runtime-internal callables
+
+These callables connect runtime translation units. They are documented
+for source readers but are not supported as user API.
+
+| Function | Summary |
+| --- | --- |
+| [`x2c_derive_key_compare`](#x2c_derive_key_compare) | Orders two derived-key `Var` values consistently with `x2c_derive_key_equal`. |
+| [`x2c_derive_key_equal`](#x2c_derive_key_equal) | Compares two derived-key `Var` values using handle identity for mutable handles and map key equality otherwise. |
+
+### x2c_derive_key_compare
+
+`int x2c_derive_key_compare(Var a, Var b)`
+
+Orders two derived-key `Var` values consistently with
+`x2c_derive_key_equal`.
+
+Source: `lib/derive.x`
+
+### x2c_derive_key_equal
+
+`int x2c_derive_key_equal(Var a, Var b)`
+
+Compares two derived-key `Var` values using handle identity for mutable
+handles and map key equality otherwise.
+
+Source: `lib/derive.x`

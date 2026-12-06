@@ -63,6 +63,7 @@
     - [Error](library/modules/error.md)
     - [Error Unwinding](library/modules/exception.md)
     - [File](library/modules/file.md)
+    - [Foreign Function Interop](library/modules/ffi.md)
     - [Func](library/modules/func.md)
     - [HTTP](library/modules/http.md)
     - [Iter](library/modules/iter.md)

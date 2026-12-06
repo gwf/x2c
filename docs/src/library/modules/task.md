@@ -14,6 +14,8 @@ Cooperative Channel jobs on dedicated stacks.
 | Function | Summary |
 | --- | --- |
 | [`Task.run`](#Task.run) | Runs zero-argument jobs cooperatively on the calling thread. |
+| [`Task.sleep`](#Task.sleep) | Suspends the current job for the specified milliseconds. |
+| [`Task.yield`](#Task.yield) | Gives the next runnable job a turn. |
 
 ### `Task`
 
@@ -23,8 +25,9 @@ Cooperative Channel jobs on dedicated stacks.
 `void Task.run(Array jobs, Func completed)`
 
 Runs zero-argument jobs cooperatively on the calling thread.
-Channel waits park a job. The optional completed callback receives each
-successful result after job cleanup, under restored caller state, and
+Channel waits and native Listener.accept park a job. The optional
+completed callback receives each successful result after job cleanup,
+under restored caller state, and
 must not wait for participant progress. Results retain ordinary owners.
 Jobs borrow the caller's active `Scope` and `Pool` until `Task.run`
 returns. Each job starts without a current `Context` and copies the
@@ -34,13 +37,34 @@ Every exit finishes all jobs; failure stops unfinished participants.
 Thread.stop on the owner requests cooperative batch cancellation.
 Cleanup bodies must not suspend. Blocking native calls block all jobs.
 X2C_TASK_STACK_BYTES selects usable capacity before the call; the default
-is 8 MiB, rounded up to a native page on native builds. No job migrates
+is 256 KiB, rounded up to a native page on native builds. No job migrates
 between threads.
 
 **Raises:** bad-state for nested execution or an unsupported
 target, bad-arg for invalid capacity/jobs, allocation/setup causes,
 join-fail for escaping job Errors, or completion-callback and owner-stop
 causes.
+
+Source: `lib/task.x`
+
+<a id="Task.sleep"></a>
+#### Task.sleep
+
+`void Task.sleep(long long ms)`
+
+Suspends the current job for the specified milliseconds. Outside a
+task this sleeps the calling thread. Nonpositive intervals return
+immediately.
+
+Source: `lib/task.x`
+
+<a id="Task.yield"></a>
+#### Task.yield
+
+`void Task.yield(void)`
+
+Gives the next runnable job a turn. Outside a batch this yields the
+calling thread to the native scheduler.
 
 Source: `lib/task.x`
 
@@ -53,7 +77,10 @@ for source readers but are not supported as user API.
 | --- | --- |
 | [`x2c_task_channel_notify`](#x2c_task_channel_notify) | Wakes parked task waiters while the Channel monitor is locked. |
 | [`x2c_task_channel_sleep`](#x2c_task_channel_sleep) | Parks the current task and returns with its Channel monitor locked. |
+| [`x2c_task_channel_sleep_until`](#x2c_task_channel_sleep_until) | Parks a Channel waiter until notification or a monotonic deadline. |
 | [`x2c_task_current`](#x2c_task_current) | Returns the current borrowed task token, or NULL on native execution. |
+| [`x2c_task_poll_fd`](#x2c_task_poll_fd) | Waits for descriptor readiness or timeout on the current task. |
+| [`x2c_task_sleep_ns`](#x2c_task_sleep_ns) | Sleeps for a positive nanosecond interval using the current scheduler. |
 | [`x2c_task_stopping`](#x2c_task_stopping) | Reads a task's queue-ordered cooperative stop request. |
 
 ### x2c_task_channel_notify
@@ -74,11 +101,36 @@ Unregister native Thread before parking, then register again on resume.
 
 Source: `lib/task.x`
 
+### x2c_task_channel_sleep_until
+
+`void x2c_task_channel_sleep_until(X2CChannelMonitor *monitor, Thread *owner, long long deadline)`
+
+Parks a Channel waiter until notification or a monotonic deadline.
+
+Source: `lib/task.x`
+
 ### x2c_task_current
 
 `void *x2c_task_current(void)`
 
 Returns the current borrowed task token, or NULL on native execution.
+
+Source: `lib/task.x`
+
+### x2c_task_poll_fd
+
+`int x2c_task_poll_fd(int fd, short events, int timeout_ms)`
+
+Waits for descriptor readiness or timeout on the current task.
+Returns -1 with ECANCELED when the job stops.
+
+Source: `lib/task.x`
+
+### x2c_task_sleep_ns
+
+`void x2c_task_sleep_ns(long long delay)`
+
+Sleeps for a positive nanosecond interval using the current scheduler.
 
 Source: `lib/task.x`
 
