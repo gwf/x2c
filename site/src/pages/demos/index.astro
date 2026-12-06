@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import { sitePath } from "../../../site-config.mjs";
+
+const demos = [
+  ["gallery", "Component gallery", "Try controls, instruments, drawing tools and voice displays."],
+  ["stress", "Drawing stress test", "Adjust the number of items and compare frame times as the scene redraws."],
+];
+---
+
+<BaseLayout title="Interactive demos | x2c" description="Run the x2cui component gallery and drawing stress test in your browser.">
+  <SiteHeader slot="header" />
+  <section class="demos">
+    <h1>Interactive demos</h1>
+    <p>Run x2cui in your browser with WebAssembly and WebGL 2.</p>
+    <div class="demo-grid">
+      {demos.map(([program, title, description]) => (
+        <article>
+          <a href={sitePath(`/demos/${program}/`)}>
+            <img src={sitePath(`/demos/${program}.png`)} alt="" />
+            <h2>{title} <span aria-hidden="true">&rarr;</span></h2>
+          </a>
+          <p>{description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .demos { max-width: 72rem; margin: auto; padding: clamp(2rem, 6vw, 5rem) 1.5rem; }
+  h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+  h1 { font-size: clamp(3rem, 7vw, 5.5rem); margin: 0; }
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem; margin-top: 3rem; }
+  img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #ece8df; }
+  a { color: inherit; }
+  h2 { font-size: 2rem; margin: .75rem 0 0; }
+  article p { margin: .5rem 0; line-height: 1.5; }
+</style>

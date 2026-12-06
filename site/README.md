@@ -60,17 +60,15 @@ files. A line with both code and a comment counts as code. The detailed
 `tools/repo-metrics.py --json` inventory instead reports physical lines,
 including comments and blanks, from tracked files.
 
-## Unlisted interface demos
+## Public interface demos
 
-`/secret/` links to the standalone `/secret/gallery/` and `/secret/stress/`
-demos. These stable routes have `noindex` metadata and no public navigation
-links. `site-config.mjs` excludes the entire subtree from the sitemap.
-They are not book content and therefore do not enter the book search index.
-Anyone with a URL can open or share it; there is no authentication.
+`/demos/` links to the component gallery and the frame timing stress test.
+Each public demo has a canonical URL and a sitemap entry. The former
+`/secret/` URLs redirect to their public equivalents and retain `noindex`.
 
 The normal `npm run build` builds x2c's WebAssembly runtime and the x2cui
 web targets, then installs their HTML, JavaScript, and WebAssembly beneath
-`dist/secret/` before the book and deployment metadata are finalized.
+`dist/demos/` before the book and deployment metadata are finalized.
 Emscripten 6.0.13, a native compiler, and Python 3 are required; Linux also
 needs X11 development headers for the package's native build step.
 Missing tools or failed demo builds fail the site build rather than omit
@@ -79,6 +77,8 @@ these tools; the resulting demos travel with the complete site artifact.
 
 For local verification, build and serve `dist` (or use `npm run preview`).
 The demos require Memory64, JavaScript Promise Integration, and WebGL 2.
+Browsers missing a required feature show the native off-screen rendering and
+the command to run the same program locally.
 The stress test suspends while its tab is hidden, retaining its state.
 Its FPS remains subject to browser/display pacing and CUI's frame limit.
 

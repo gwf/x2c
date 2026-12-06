@@ -3,9 +3,12 @@ import { spawnSync } from "node:child_process";
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
+import { absoluteSiteUrl } from "../site-config.mjs";
+import { indexedMetadata } from "./publication-metadata.mjs";
+
 const root = new URL("../../", import.meta.url);
 const web = new URL("packages/x2cui/builds/web/", root);
-const output = new URL("site/dist/secret/", root);
+const output = new URL("site/dist/demos/", root);
 
 function make(args) {
   const result = spawnSync("make", args, {
@@ -20,14 +23,18 @@ if (process.argv[2] === "compile") {
   make(["-C", "packages/x2cui", "web"]);
 } else if (process.argv[2] === "install") {
   const shell = await readFile(new URL("index.html", web), "utf8");
-  for (const [program, title] of [
-    ["gallery", "x2c component gallery"], ["stress", "x2c stress test"]
+  for (const [program, title, description] of [
+    ["gallery", "x2c component gallery", "Explore controls and instruments drawn by x2cui in WebGL 2."],
+    ["stress", "x2c stress test", "Change the drawing workload and measure frame timing in your browser."]
   ]) {
     const directory = new URL(`${program}/`, output);
     await mkdir(directory, { recursive: true });
     await writeFile(new URL("index.html", directory), shell
       .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
-      .replace("<body>", `<body data-program="${program}">`));
+      .replace('<meta name="robots" content="noindex">',
+        `<meta name="description" content="${description}">\n` +
+        indexedMetadata(title, description, absoluteSiteUrl(`/demos/${program}/`)))
+      .replace("<body>", `<body data-program="${program}" data-preview="../${program}.png">`));
     for (const suffix of ["js", "wasm"])
       await copyFile(new URL(`${program}.${suffix}`, web),
         new URL(`${program}.${suffix}`, directory));
