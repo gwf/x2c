@@ -905,3 +905,35 @@ static void _unzip_compact(UnzipShared *shared, int column) {
   shared.buffers[column].setslice(0, consumed, NULL);
   shared.heads[column] = 0;
 }
+
+$region.effect(Iter.new, %(alloc));
+$region.effect(Iter.next, %(summary 0 ()));
+$region.effect(Iter.count, %(summary 0 ()));
+$region.effect(Iter.sum, %(summary 0 ()));
+$region.effect(Iter.product, %(summary 0 ()));
+$region.effect(Iter.max, %(summary 0 ()));
+$region.effect(Iter.min, %(summary 0 ()));
+$region.effect(range, %(summary 0 ((3 return))));
+$region.effect(
+  Iter.map, %(summary 0 ((0 (param 2)) (1 (param 2)) (2 return))));
+$region.effect(
+  Iter.filter, %(summary 0 ((0 (param 2)) (1 (param 2)) (2 return))));
+$region.effect(
+  Iter.zip, %(summary 0 ((0 (param 2)) (1 (param 2)) (2 return))));
+$region.effect(
+  Iter.chain, %(summary 0 ((0 (param 2)) (1 (param 2)) (2 return))));
+$region.effect(
+  Iter.accumulate, %(summary 0 ((0 (param 2)) (1 (param 2)) (2 return))));
+$region.effect(Iter.enumerate, %(summary 0 ((0 (param 2)) (2 return))));
+$region.effect(Iter.repeat, %(summary 0 ((0 (param 2)) (2 return))));
+$region.effect(Iter.head, %(summary 0 ((0 (param 2)) (2 return))));
+$region.effect(Iter.unique, %(summary 1 ((0 (param 1)) (1 return))));
+$region.effect(
+  Iter.zip_with,
+  %(summary 0 ((0 (param 3)) (1 (param 3)) (2 (param 3)) (3 return))));
+$region.effect(
+  Iter.map2,
+  %(summary 0 ((0 (param 3)) (1 (param 3)) (2 (param 3)) (3 return))));
+$region.effect(
+  Iter.scan,
+  %(summary 0 ((0 (param 3)) (1 (param 3)) (2 (param 3)) (3 return))));

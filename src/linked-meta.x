@@ -510,15 +510,15 @@ List _derive_export_fields(Type type, List value, List source) {
 
 /* --- lib/ffi.x ----------------------------------------------------------- */
 
-List _ffi_methods(
-  String name, Type native, Code release, List boxing,
-  Macro methods, Macro box) {
-  List result = methods(
-    $(name), native, release, x2c_ident(%"_ffi_drop_$name"));
+List _ffi_handle_methods(
+  String name, Type native, Code release, List boxing) {
+  List args = $($(name), native, release, x2c_ident(%"_ffi_drop_$name"));
+  List result = $("x2c.template", "ffi.methods", args);
   if (!boxing) return result;
   if (boxing.len() != 1 || Code.value(boxing.car()) != 1)
     x2c_diagnostic_fail("ffi.handle: optional boxing argument must be 1");
-  return $(result, box($(name), x2c_ident(name.lower())));
+  List box = $($(name), x2c_ident(name.lower()));
+  return $(result, $("x2c.template", "ffi.box", box));
 }
 
 /* --- lib/lisp-bindings.x ------------------------------------------------- */
@@ -3272,7 +3272,7 @@ Map linked_meta_targets(void) {
   $linked.row(rows, "_derive_hash_fields", _derive_hash_fields);
   $linked.row(rows, "_derive_compare_fields", _derive_compare_fields);
   $linked.row(rows, "_derive_export_fields", _derive_export_fields);
-  $linked.row(rows, "_ffi_methods", _ffi_methods);
+  $linked.row(rows, "_ffi_handle_methods", _ffi_handle_methods);
   $linked.row(rows, "_lisp_binding_callable", _lisp_binding_callable);
   $linked.row(rows, "_lisp_native_declarations", _lisp_native_declarations);
   $linked.row(rows, "_selector_chain", _selector_chain);

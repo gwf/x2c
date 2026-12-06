@@ -1,0 +1,4 @@
+unittest/compiler-fixtures/region-strict-pragma.x:6:3: after-free: 'value' is used after it was freed
+    observe(value);
+    ^^^^^^^
+

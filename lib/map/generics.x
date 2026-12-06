@@ -108,6 +108,8 @@ macro Unit $map.ownership.family(Type $family) {
     Scope_move(map, destination);
     map.scope.transfer(*destination);
   }
+
+  $region.effect($family.move_to, %(move));
 }
 
 macro Unit $map.typed.operations(
@@ -303,6 +305,21 @@ macro Unit $map.typed.operations(
   int $map.equal($map a, $map b) {
     return a.equal_entries(b);
   }
+
+  $region.effect($map.new, %(alloc));
+  $region.effect($map.new_capacity, %(alloc));
+  $region.effect($map.copy, %(alloc));
+  $region.effect($map.len, %(summary 0 ()));
+  $region.effect($map.get, %(summary 0 (((element 0) return))));
+  $region.effect($map.getindex, %(summary 0 (((element 0) return))));
+  $region.effect($map.del, %(summary 0 (((element 0) return))));
+  $region.effect($map.set, %(summary 0 ((1 (param 0)) (2 (param 0)))));
+  $region.effect($map.setindex,
+    %(summary 0 ((2 return) (1 (param 0)) (2 (param 0)))));
+  $region.effect($map.setdefault,
+    %(summary 0 (((element 0) return) (2 return)
+                 (1 (param 0)) (2 (param 0)))));
+  $region.effect($map.merge, %(summary 1 ((0 return))));
 }
 
 /* Entry comparison, equality, and printing shared by every family. */
@@ -419,6 +436,9 @@ macro Unit $map.typed.observation(Type $map) {
     map.write_repr(out);
     return out.str_free();
   }
+
+  $region.effect($map.write_str, %(summary 0 ((1 return))));
+  $region.effect($map.write_repr, %(summary 0 ((1 return))));
 }
 
 // Var boxing and the three iterators for a generated map family.
@@ -517,6 +537,9 @@ macro Unit $map.typed.iterate(Type $map, Type $key, Type $value,
     return Iter_init(dest, map, _enumerate_next, 0);
   }
 
+  $region.effect($map.iter, %(summary 0 ((0 (param 1)) (1 return))));
+  $region.effect($map.keys, %(summary 0 ((0 (param 1)) (1 return))));
+  $region.effect($map.enumerate, %(summary 0 ((0 (param 1)) (1 return))));
 }
 
 macro Unit $map.export_table(Type $family, Name $prepare_export) {
@@ -589,6 +612,9 @@ macro Unit $map.typed.publish(
   protocol Iter($family);
   protocol Var($family) tag $tag;
 
+  $region.effect($family.var, %(summary 0 ((0 return))));
+  $region.effect(Var.$unbox, %(summary 0 ((0 return))));
+  $region.effect($family.cleanup, %(free));
 }
 
 macro Unit $map.typed.convert(Type $map, Name $unbox) {
@@ -613,6 +639,7 @@ macro Unit $map.typed.convert(Type $map, Name $unbox) {
     return packed;
   }
 
+  $region.effect(Map.$unbox, %(alloc));
 }
 
 macro Unit $map.typed.box(Type $map, Type $key, Type $value,
@@ -635,6 +662,7 @@ macro Unit $map.typed.box(Type $map, Type $key, Type $value,
     return boxed;
   }
 
+  $region.effect($map.map, %(alloc));
 }
 
 macro Unit $map.typed.observe(Type $family, Type $key, Type $value,

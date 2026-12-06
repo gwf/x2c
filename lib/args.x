@@ -112,6 +112,7 @@ Map Args.parse(List args, List spec) {
   }
   return complete = result;
 }
+$region.effect(Args.parse, %(alloc));
 
 /** Returns usage text for `spec` as `Args.parse` reads it: a synopsis
     for `program`, then each option, then each operand that has help, in

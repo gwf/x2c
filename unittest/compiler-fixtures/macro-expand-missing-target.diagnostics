@@ -1,5 +1,5 @@
 unittest/compiler-fixtures/macro-expand-missing-target.x:1:1: macro: decorator 'expand' requires a following target
   expand %(1 2)
   ^^^^^^
-  note: definition: etc/compiler-prelude.x:81:3
+  note: definition: etc/compiler-prelude.x:86:3
 

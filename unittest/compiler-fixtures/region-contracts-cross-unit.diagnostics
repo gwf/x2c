@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/region-contracts-cross-unit.x:5:5: warning: region: 'values' can outlive the region it was allocated in when stored into a static
+      store_values(values);
+      ^^^^^^^^^^^^
+  note: region opened at line 3
+

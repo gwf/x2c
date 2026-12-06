@@ -56,6 +56,7 @@ String Var.string(Var value) {
   if (value is not <string>) $error.payload.type(value.tag(), "String");
   return value.string_payload();
 }
+$region.effect(Var.string, %(summary 0 ((0 return))));
 
 static macro Unit $var.tag.exact(
   Type $type, Name $method, Name $payload, Literal $tag, Literal $name) {
@@ -68,6 +69,7 @@ static macro Unit $var.tag.exact(
     if (value is not $tag) $error.payload.type(value.tag(), $name);
     return value.$payload();
   }
+  $region.effect(Var.$method, %(summary 0 ((0 return))));
 }
 
 $var.tag.exact(Array, array, array_payload, <array>, "Array");

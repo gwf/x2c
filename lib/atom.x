@@ -219,3 +219,8 @@ static int _decodes_to(Symbol compact, String canonical, int length) {
   compact.decode(text);
   return (int) strlen(text) == length && !memcmp(text, canonical, length);
 }
+
+$region.effect(Atom.intern, %(alloc pool));
+$region.effect(Atom.promote, %(exit));
+$region.effect(Var.is_atom, %(summary 0 ()));
+$region.effect(Atom.write_repr, %(summary 0 ((1 return))));

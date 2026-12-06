@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/region-contract-invalid.x:2:1: parse: invalid region effect contract
+  $region.effect(count, %(unrecognized));
+  ^
+  note: effect: (unrecognized)
+

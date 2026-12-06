@@ -129,6 +129,7 @@ Block SymbolSet.encode(Array symbols) {
   xfree(h.table);
   return bytes;
 }
+$region.effect(SymbolSet.encode, %(alloc));
 
 static uint64_t _u64(SymbolSet set, size_t offset) {
   uint64_t value = 0;

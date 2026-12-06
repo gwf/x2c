@@ -178,3 +178,8 @@ module {
   "conversion.x",
   "operators.x",
 }
+
+$region.effect(Var.is_void, %(summary 0 ()));
+$region.effect(Var.is_nil, %(summary 0 ()));
+$region.effect(Var.clone_wide, %(alloc));
+$region.effect(Var.move_wide_to, %(move));

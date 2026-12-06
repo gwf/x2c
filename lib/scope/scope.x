@@ -144,3 +144,29 @@ meta native void xfree(void *ptr);
 */
 $x2c.foreign.alias(Scope.memdup)
 meta native void *xmemdup(const void *ptr, size_t size);
+
+$region.effect(Scope.malloc, %(alloc));
+$region.effect(Scope.calloc, %(alloc));
+$region.effect(Scope.memdup, %(alloc));
+$region.effect(Scope.malloc_finalized, %(alloc));
+$region.effect(xmalloc, %(alloc));
+$region.effect(xcalloc, %(alloc));
+$region.effect(xmemdup, %(alloc));
+$region.effect(Scope.realloc, %(alloc moved));
+$region.effect(xrealloc, %(alloc moved));
+$region.effect(Scope.malloc_in, %(alloc slot));
+$region.effect(Scope.calloc_in, %(alloc slot));
+$region.effect(Scope.memdup_in, %(alloc slot));
+$region.effect(Scope.malloc_finalized_in,
+               %(alloc slot));
+$region.effect(Scope.free, %(free scope));
+$region.effect(xfree, %(free scope));
+$region.effect(Scope.destroy, %(close local));
+$region.effect(Scope.cleanup, %(close local));
+$region.effect(Scope.open, %(open scope));
+$region.effect(Scope.close, %(close scope));
+$region.effect(Scope.push, %(open slot));
+$region.effect(Scope.pop, %(close slot));
+$region.effect(Scope.move, %(move));
+$region.effect(Scope.new, %(summary 0 ()));
+$region.effect(Scope.new_named, %(summary 0 ()));

@@ -30,6 +30,7 @@ typedef struct Buffer {
 } *Buffer;
 
 $cleanup.by(Buffer, free);
+$region.effect(Buffer.cleanup, %(free));
 
 #include "exception.x"
 #include "scope/scope.x"
@@ -342,6 +343,24 @@ void Buffer.free(Buffer buf) {
   buf.indents.free();
   xfree(buf);
 }
+
+$region.effect(Buffer.new, %(alloc));
+$region.effect(Buffer.free, %(free));
+$region.effect(Buffer.move_to, %(move));
+$region.effect(Buffer.reserve, %(summary 0 ((0 return))));
+$region.effect(Buffer.clear, %(summary 0 ((0 return))));
+$region.effect(Buffer.write_len, %(summary 0 ((0 return))));
+$region.effect(Buffer.write, %(summary 0 ((0 return))));
+$region.effect(Buffer.write_char, %(summary 0 ((0 return))));
+$region.effect(Buffer.write_repeat, %(summary 0 ((0 return))));
+$region.effect(Buffer.unwrite, %(summary 0 ((0 return))));
+$region.effect(Buffer.pad, %(summary 0 ((0 return))));
+$region.effect(Buffer.newline, %(summary 0 ((0 return))));
+$region.effect(Buffer.indent, %(summary 0 ((0 return))));
+$region.effect(Buffer.newline_indent, %(summary 0 ((0 return))));
+$region.effect(Buffer.push, %(summary 0 ((0 return))));
+$region.effect(Buffer.pop, %(summary 0 ((0 return))));
+$region.effect(Buffer.printf, %(summary 0 ((0 return))));
 
 // writing
 

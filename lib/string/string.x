@@ -76,3 +76,17 @@ module {
   "number.x",
   "cursors.x",
 }
+
+$region.effect(String.malloc, %(alloc pool));
+$region.effect(String.new_len, %(alloc pool));
+$region.effect(String.new_fill, %(alloc pool));
+$region.effect(String.printf, %(alloc pool));
+$region.effect(String.lower, %(summary 2 ((0 return))));
+$region.effect(String.upper, %(summary 2 ((0 return))));
+$region.effect(String.capitalize, %(summary 2 ((0 return))));
+$region.effect(String.strip, %(summary 2 ((0 return))));
+$region.effect(String.add, %(summary 2 ((0 return) (1 return))));
+$region.effect(String.promote, %(exit));
+$region.effect(String.lines, %(summary 1 ((0 result))));
+$region.effect(String.words, %(summary 1 ((0 result))));
+$region.effect(String.splits, %(summary 1 ((0 result) (1 result))));

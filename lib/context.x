@@ -529,3 +529,9 @@ static void _register_shutdown(void) {
 static void _shutdown(void) {
   while (current_context) current_context.close();
 }
+
+$region.effect(Context.open, %(summary 1 ()));
+$region.effect(Context.current, %(summary 0 ()));
+$region.effect(Context.close, %(free));
+$region.effect(Context.cleanup, %(free));
+$region.effect(Context.export, %(exit));

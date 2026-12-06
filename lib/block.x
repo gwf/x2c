@@ -37,6 +37,8 @@ typedef struct Block {
   Scope lifetime;
 } *Block;
 
+void Bytes.free(Bytes);
+
 $cleanup.by(Block, free);
 $cleanup.by(Bytes, free);
 
@@ -356,3 +358,10 @@ void x2c_block_bad_arg(Symbol action) {
     ? "Block.try_pop" : "Block." + action.str();
   raise %(bad-arg (operation $operation));
 }
+
+$region.effect(Block.cleanup, %(free));
+$region.effect(Bytes.cleanup, %(free));
+$region.effect(Block.new, %(alloc));
+$region.effect(Bytes.new, %(alloc));
+$region.effect(Bytes.free, %(free));
+$region.effect(Block.move_to, %(move));

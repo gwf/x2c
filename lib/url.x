@@ -109,6 +109,7 @@ Map Url.parse_query(String query) {
   }
   return fields;
 }
+$region.effect(Url.parse_query, %(alloc));
 
 /** Returns `fields` as a query string of `name=value` pairs joined by
     `&`, in byte order of the names, with names and values percent-encoded

@@ -117,6 +117,11 @@ List NativeModule.names(NativeModule n) {
   return names;
 }
 
+$region.effect(NativeModule.load, %(summary 1 ()));
+$region.effect(NativeModule.build, %(summary 1 ()));
+$region.effect(NativeModule.names, %(summary 2 ()));
+$region.effect(NativeModule.getindex, %(summary 0 (((element 0) return))));
+
 /* A repeated dlopen runs no constructors and needs no storage. */
 static void _retain(Scope storage) {
   if (!storage) return;
