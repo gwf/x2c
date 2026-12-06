@@ -24,7 +24,10 @@ Memory allocation scope management.
 | [`Scope.malloc_finalized`](#Scope.malloc_finalized) | Allocates `size` uninitialized bytes in the active scope with a finalizer. |
 | [`Scope.malloc_finalized_in`](#Scope.malloc_finalized_in) | Allocates `size` bytes with finalizer `drop` in the scope held by `s`. |
 | [`Scope.new`](#Scope.new) | Creates a detached, unnamed scope and returns it. |
+| [`Scope.new_arena`](#Scope.new_arena) | Creates a detached, unnamed bump-arena scope and returns it. |
+| [`Scope.new_arena_named`](#Scope.new_arena_named) | Creates a detached bump-arena scope carrying a copy of `name`. |
 | [`Scope.open`](#Scope.open) | Opens a new scope in the active slot and makes it the current one. |
+| [`Scope.open_arena`](#Scope.open_arena) | Opens a new bump-arena scope in the active slot and makes it current. |
 | [`Scope.parent`](#Scope.parent) | Returns this scope's lifetime parent, or NULL for a detached scope. |
 | [`Scope.pop`](#Scope.pop) | Restores the slot that was active before the matching `Scope.push`. |
 | [`Scope.push`](#Scope.push) | Makes the scope in `scope` active until a matching `Scope.pop`. |
@@ -213,6 +216,36 @@ initialization it terminates at the error floor.
 
 Source: `lib/scope/regions.x`
 
+<a id="Scope.new_arena"></a>
+#### Scope.new_arena
+
+`meta native Scope Scope.new_arena(void)`
+
+Creates a detached, unnamed bump-arena scope and returns it.
+Small unfinalized allocations bump from geometric slabs released on
+`Scope.destroy`; oversized and finalized allocations use the ordinary
+list. Individual arena allocations cannot move to another scope.
+
+**Raises:** `<alloc-fail>` when the scope cannot be allocated. Before `Error`
+initialization it terminates at the error floor.
+
+Source: `lib/scope/regions.x`
+
+<a id="Scope.new_arena_named"></a>
+#### Scope.new_arena_named
+
+`meta native Scope Scope.new_arena_named(const char *name)`
+
+Creates a detached bump-arena scope carrying a copy of `name`.
+The name behaves like `Scope.new_named` and appears in the exit-time leak
+report when accounting is enabled. A NULL `name` behaves like
+`Scope.new_arena`.
+
+**Raises:** `<alloc-fail>` when the scope or name copy cannot be allocated.
+Before `Error` initialization this failure terminates the process.
+
+Source: `lib/scope/regions.x`
+
 <a id="Scope.open"></a>
 #### Scope.open
 
@@ -247,6 +280,22 @@ puts(line);
 
 A scope wrapped around nothing but canonical values does nothing, since
 those values already outlive it, and adds a close that is easy to omit.
+
+**Raises:** `<alloc-fail>` when the scope or its region record cannot be
+allocated, or `<size-limit>` when that record cannot grow. Before `Error`
+initialization they terminate at the error floor.
+
+Source: `lib/scope/regions.x`
+
+<a id="Scope.open_arena"></a>
+#### Scope.open_arena
+
+`meta native void Scope.open_arena(void)`
+
+Opens a new bump-arena scope in the active slot and makes it current.
+Small unfinalized allocations bump from geometric slabs released on
+`Scope.close`; oversized and finalized allocations use the ordinary list.
+Individual arena allocations cannot move to another scope.
 
 **Raises:** `<alloc-fail>` when the scope or its region record cannot be
 allocated, or `<size-limit>` when that record cannot grow. Before `Error`
@@ -568,7 +617,8 @@ Scope.destroy(keep);
 You do not need this for a `String`, a `List`, or a `Symbol`. Canonical
 values already outlive the scope that was active when they were built.
 
-**Raises:** `<bad-arg>` when `slot` is NULL, or `<alloc-fail>` when a new
+**Raises:** `<bad-arg>` when `slot` is NULL, `<bad-state>` when moving an
+arena-allocated block to a different scope, or `<alloc-fail>` when a new
 destination scope cannot be allocated. These failures leave ownership
 unchanged. A NULL `ptr` does nothing. Before `Error` initialization they
 terminate at the error floor.
@@ -776,6 +826,9 @@ Moves one allocation immediately before another in its owner's list.
 Both pointers must name distinct live Scope allocations under exclusive
 access. This internal storage-replacement operation preserves payloads
 and finalizers without allocation, owner lookup, or scope creation.
+
+**Raises:** `<bad-state>` when moving an arena-allocated block to a different
+owner.
 
 Source: `lib/scope/allocation.x`
 
