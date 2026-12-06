@@ -78,7 +78,8 @@ static macro Unit $ffi.box(Type $name, Name $unbox) {
 }
 
 meta List _ffi_methods(
-  String name, Type native, Code release, List boxing, Macro methods, Macro box) {
+  String name, Type native, Code release, List boxing,
+  Macro methods, Macro box) {
   List result = methods(
     $(name), native, release, x2c_ident(%"_ffi_drop_$name"));
   if (!boxing) return result;
