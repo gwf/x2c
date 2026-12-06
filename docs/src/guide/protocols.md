@@ -313,6 +313,14 @@ No `Cartesian.polar` reverse conversion is required because this conformance
 generates only forward calls. A same-name incompatible `Polar.angle` would be
 a hard error at `protocol Cartesian(Polar);`.
 
+A default can also take `const T`, `const T *`, `T *`, `const T &`, or
+`T &`. For each indirect argument, the adapter converts the participant
+into a temporary base value. It passes a null pointer through unchanged.
+For a mutable pointer or reference, it converts the temporary back into the
+participant after the call returns normally. A mutable argument therefore
+requires both converters. If the base function raises an Error, the adapter
+skips write-back.
+
 ### Bytes: ordinary defaults and punctuation
 
 The runtime declares `protocol Block(Bytes);` with a `Bytes.block` forward

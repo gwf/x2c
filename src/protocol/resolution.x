@@ -281,6 +281,10 @@ module String _requirement_detail(Type base, Type participant, List failure) {
   String prefix = $reason.protocol_conformance_prefix(participant_repr, owner);
   if (adapter == <fallback> && direction == <nested>)
     return $reason.protocol_fallback_nested(prefix, member, position);
+  if (adapter == <fallback> && direction == <reverse> &&
+      position == <parameter>)
+    return %"$(prefix)member '$member' writes back a mutable T parameter, " +
+      %"so $owner needs '$base_repr.$lowered' or '$base_repr.as_$lowered'";
   if (adapter == <fallback> && direction == <reverse>)
     return $reason.protocol_fallback_reverse(
       prefix, member, owner, base_repr, lowered);
@@ -692,12 +696,14 @@ static List _conversion_requirement(
   Type result = template.cdr(), variable = $(a.binder);
   Symbol direction = fallback ? <forward> : <reverse>;
   foreach (Var parameter in parameters) {
-    if (parameter == variable) {
-      if (!(fallback ? a.forward : a.reverse))
-        return %($member $adapter $direction parameter);
-    }
-    else if (_contents(parameter, a.binder) & PROTOCOL_VARIABLE)
+    Symbol shape = _parameter_t_shape(parameter, a.binder);
+    if (shape == <none>) continue;
+    if (shape == <nested> || (!fallback && shape != <bare>))
       return %($member $adapter nested parameter);
+    if (!(fallback ? a.forward : a.reverse))
+      return %($member $adapter $direction parameter);
+    if ((shape == <mut-ptr> || shape == <mut-ref>) && !a.reverse)
+      return %($member $adapter reverse parameter);
   }
   direction = fallback ? <reverse> : <forward>;
   if (result == variable) {
@@ -707,6 +713,22 @@ static List _conversion_requirement(
   else if (_contents(result, a.binder) & PROTOCOL_VARIABLE)
     return %($member $adapter nested result);
   return NULL;
+}
+
+/* Fallback can convert one level of indirection through a local base value. */
+module Symbol _parameter_t_shape(Type type, String binder) {
+  if (!(_contents(type, binder) & PROTOCOL_VARIABLE)) return <none>;
+  if (!type.cdr()) return <bare>;
+  if (type.cdr() == $(binder)) {
+    if (type.car() == <const>) return <const>;
+    if (type.car() == <*>) return <mut-ptr>;
+    if (type.car() == <&>) return <mut-ref>;
+  }
+  if (type.cdr() == %(const $binder)) {
+    if (type.car() == <*>) return <const-ptr>;
+    if (type.car() == <&>) return <const-ref>;
+  }
+  return <nested>;
 }
 
 static int _contents(Var value, String variable) {

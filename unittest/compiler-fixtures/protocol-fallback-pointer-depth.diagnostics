@@ -1,0 +1,4 @@
+unittest/compiler-fixtures/protocol-fallback-pointer-depth.x:12:1: protocol: Box does not satisfy Meters(Box): member 'read' uses T inside a compound parameter type, which protocol fallback adapters do not support
+  protocol Meters(Box);
+  ^^^^^^^^
+

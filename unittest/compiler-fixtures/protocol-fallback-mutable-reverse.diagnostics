@@ -1,0 +1,4 @@
+unittest/compiler-fixtures/protocol-fallback-mutable-reverse.x:12:1: protocol: Box does not satisfy Meters(Box): member 'write' writes back a mutable T parameter, so Meters(Box) needs 'Meters.box' or 'Meters.as_box'
+  protocol Meters(Box);
+  ^^^^^^^^
+

@@ -213,7 +213,13 @@ static List _present(ProtocolAdapters &a, List row) {
   if (row ~= %(?(String member) ?(Symbol status) ?(String source)
                ?(Type expected) ? ?(Type template))) {
     List parts = NULL;
-    if (status == <base-dflt>) parts = _default_part(a, member, expected);
+    if (status == <base-dflt>) {
+      parts = _default_part(a, member, expected);
+      if (parts) {
+        List forms = _compound_parameters(template, a.binder);
+        if (forms) parts = $(parts.car().list().append($(forms)));
+      }
+    }
     else if (_has_descriptor(a)) {
       if (status == <no-member>)
         parts = _inherited_part(a, member, template);
@@ -222,6 +228,16 @@ static List _present(ProtocolAdapters &a, List row) {
         parts = parts.append($(_thunk(a, member, template)));
     }
     return $(member, status, source, expected, template, @parts);
+  }
+  return NULL;
+}
+
+/* Ordinary forwarding needs no copy slots or extra conformance data. */
+static List _compound_parameters(Type template, String binder) {
+  List params = template.car().list().cadr();
+  foreach (Type type in params) {
+    if (!type.cdr() || _parameter_t_shape(type, binder) == <none>) continue;
+    return params.map(%!(Type param) => _parameter_t_shape(param, binder));
   }
   return NULL;
 }
