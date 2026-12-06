@@ -39,6 +39,9 @@ and collections and iterators never carry it as a payload.
 | growing indexed sequence | [Array](modules/array.md) | mutable object identity |
 | growing keyed lookup | [Map](modules/map.md) | mutable object identity |
 | canonical byte text | [String](modules/string.md) | interned, NUL-terminated |
+| packed native elements | [`$array.of`](../guide/collections.md#generate-a-packed-array) | `data()` borrows the element storage |
+| typed lookup or membership | [`$map.of` and `$set.of`](../guide/collections.md#generate-a-native-map-or-set) | native record keys supply hash and equality |
+| count borrowed text slices | [MapSubInt](modules/substring-map.md) | keep source Strings alive while using the keys |
 | streaming traversal | [Iter](modules/iter.md) | caller-owned iterator storage |
 
 `List` and `String` values are canonical. `Array` and `Map` are distinct
@@ -76,6 +79,10 @@ foreach (String line in input)
   printf("%s", line);
 ~input.close();
 ```
+
+For non-interning line I/O, use `foreach (Buffer line in file)` or fill a
+caller-owned Buffer with `File.readline_buffer`. `File.write_buffer` writes
+its bytes. See [streaming lines](../guide/scripting.md#stream-lines-without-interning).
 
 Use `File.readline_into` and `File.read_into` for raw bytes with separate
 data, EOF, and error status. Use `File.write_all` and `File.copy_to` when a
@@ -130,6 +137,9 @@ through `defer`.
 
 Each `Scope.close` must match a `Scope.open` on the same active slot. See
 [scopes and lifetime](../guide/memory.md).
+
+For small, short-lived allocations that can be released together, use
+[`Scope.open_arena`](../guide/memory.md#allocate-short-lived-objects-together).
 
 ## Bound temporary work
 
@@ -237,6 +247,19 @@ file-static binding that lives for the program, so an operation that takes
 ownership of a `Func`, such as `Lisp.bind`, leaves it in place. Pointer
 conversions snapshot the pointer in a binding held by the current `Scope`.
 Call a C function directly when its name is known at compile time.
+
+## Own a C handle or call back into x2c
+
+Include [ffi.x](modules/ffi.md). `$ffi.handle` wraps an owned native pointer
+with cleanup. `$ffi.callback` catches errors in synchronous callbacks so
+the caller can raise them after control returns from C.
+
+## Load functions into a running program
+
+Include [native-module.x](modules/native-module.md) in a host built with
+`--export-runtime`. Use `NativeModule.build` for source or
+`NativeModule.load` for a compiled module, then look up public functions
+by name. See [Load native functions](../guide/native-modules.md).
 
 ## Log structured events
 

@@ -46,6 +46,8 @@ See [From C to x2c][from-c], the [package guide][packages], and the
 | Heterogeneous values or a dynamic boundary | `Var` |
 | Immutable sequence or structural sharing | `List` |
 | Mutable indexed sequence or lookup by key | `Array` or `Map`, respectively |
+| Known element or key types | Generate a native family with `$array.of`, `$map.of`, or `$set.of` |
+| Streaming text lines | `foreach (Buffer line in file)` and `File.write_buffer` avoid interning |
 | Repeated text assembly | `Buffer`, then convert to `String` |
 | Closed vocabulary or ordered dispatch table | `Symbol` or `SymbolSet` |
 | Interned names from an open vocabulary | `Atom` |
@@ -94,8 +96,12 @@ See [values][values], [collections][collections], and
   with their `move_to` operation when the destination owns them. Moving
   the outer allocation alone can leave backing storage behind. Apply the
   pool rules to canonical values created inside a temporary pool. Fix
-  ownership when a region warning finds an escape. A quiet compiler still
+  ownership when a region warning finds an escape. Use `--strict-regions`
+  to reject findings during translation. A quiet compiler still
   leaves raw pointers and foreign allocations to the app.
+- Use `Scope.open_arena` when many small allocations share one lifetime.
+  Choose an ordinary Scope when individual allocations must move.
+  Use `$ffi.handle` from `ffi.x` when a record owns one foreign pointer.
 - Use `try_get`, `try_next`, and other status-bearing operations when a
   value can also mean absence, exhaustion, or parse failure. Raise one
   structured Error for a failure that must travel to a handler. Catch it

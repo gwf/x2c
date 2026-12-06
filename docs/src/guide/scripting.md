@@ -230,6 +230,33 @@ Scope that owns it ends:
 ~}
 ```
 
+## Stream lines without interning
+
+Use a `Buffer` loop variable when each input line is temporary. The iterator
+reuses one buffer and keeps the newline if present. Write it to a File or
+copy its bytes into another Buffer before the next iteration.
+
+```x2c
+~File file = tmpfile();
+~defer file.close();
+~file.puts("first\nsecond\n");
+~file.rewind();
+Buffer result = auto Buffer.new();
+foreach (Buffer line in file)
+  result.write_buffer(line);
+Stdout.write_buffer(result);
+```
+
+```text
+first
+second
+```
+
+For explicit reads, `File.readline_buffer(file, dest)` clears and refills
+your buffer. It returns `<data>` even for a final line without a newline,
+then `<eof>` on the next read. Embedded NUL raises `<bad-arg>`. Use
+`File.readline_into` with a byte Block for binary input.
+
 ## Paths
 
 A `Path` is a `String` that holds a filesystem location. A literal or a

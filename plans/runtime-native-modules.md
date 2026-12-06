@@ -1,9 +1,9 @@
 # Runtime native modules: compile and load x2c in a running program
 
-> Status: proposed 2026-11-24. Not approved, not started. It is the third
-> of three linked plans, after [the x2cui Lisp surface](x2cui-lisp-surface.md)
-> and [the builder](x2cui-builder.md). It stands alone: nothing here needs
-> x2cui.
+> Status: Wave 3b landed. Hosts built with `--export-runtime` use
+> [lib/native-module.x](../lib/native-module.x) to build or load modules.
+> `--kind module` builds an image; `--loader` names its host for the macOS
+> linker. See [Load native functions](../docs/src/guide/native-modules.md).
 
 ## Result
 

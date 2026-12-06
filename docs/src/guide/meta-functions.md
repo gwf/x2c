@@ -618,7 +618,8 @@ address inside `box`.
 
 The check is the region check of ordinary code, and every finding it makes
 in a `meta` body is an error, including a value from a `Scope` region that
-outlives the region. In ordinary code the same findings are warnings; see
+outlives the region. In program code they are warnings unless strict region
+checking is enabled. See
 [The Region Model](regions.md). As in C, an address the check does not
 follow, such as one computed with pointer arithmetic, is undefined behavior
 once its storage ends.
@@ -957,6 +958,38 @@ semantics.
 A `meta` function can also take code as a `List` and return new code.
 [Generating Code](generating-code.md) covers macro helpers, source
 templates, quotations, and compiler queries.
+
+### Inspect declarations during expansion
+
+Include `meta.x` to inspect an included C header without parsing it again.
+`x2c_header_declarations("api.h")` returns collected `(KIND NAME TYPE)` rows
+from files matching that full path or path suffix at a directory boundary.
+For a function row, pass its name to `Code.named_parameters` to get
+`(NAME TYPE)` pairs in declaration order. An unnamed parameter or ellipsis
+has the empty name. A function with no parameters returns an empty list.
+You can also pass a captured function definition or prototype directly.
+See the [compiler operations](../reference/language.md#compile-time-calls-and-operations) for accepted inputs.
+
+```x2c
+#include "meta.x"
+
+static int twice(int number) => 2 * number;
+
+meta static String first_parameter(String name) {
+  List rows = Code.named_parameters(name);
+  (String parameter, Type type) = rows.car();
+  return parameter;
+}
+
+~int main(void) {
+printf("%s\n", $first_parameter("twice"));
+~return 0;
+~}
+```
+
+```text
+number
+```
 
 ## Sharing a `meta` function between units
 

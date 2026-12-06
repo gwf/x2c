@@ -8,6 +8,12 @@ Use it to find the code that implements a compiler operation. These
 internal interfaces can change in any release; programs use the
 [runtime library](../../library/modules/index.md) instead.
 
+During macro expansion, `Code.named_parameters` reads a function's
+parameter names and types. `x2c_header_declarations` lists declarations
+from an included header. See [Inspect declarations during expansion][decls].
+
+[decls]: ../../guide/meta-functions.md#inspect-declarations-during-expansion
+
 | Module | Description |
 | --- | --- |
 | [`src/adapter-memo.x`](https://github.com/gwf/x2c/blob/main/src/adapter-memo.x) | Memoized compiler adapter construction. |

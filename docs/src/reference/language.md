@@ -1361,12 +1361,13 @@ object participants need both directions.
 
 A forwarding protocol whose defaults use `T` only as a parameter may need
 only the forward conversion. A default returning `T` also needs the reverse
-conversion to turn its base result into the participant type. The adapter
-generator does not convert `T` inside compound parameter or result types, so
-those types are rejected. A missing or unsupported conversion produces an
-error at the adoption, naming the method that needs it. For an ordinary
-protocol, a member the participant implements needs no adapter, so its
-signature may use `T` inside a compound type, as in `int T_area(T *self)`.
+conversion to turn its base result into the participant type. A default may
+take `const T` by value. For `const T *`, `T *`, `const T &`, or `T &`, the
+adapter passes a temporary base value by pointer or reference. A null pointer
+passes through unchanged. Mutable arguments need the reverse converter for
+write-back after a normal return. Other compound uses of `T` in generated
+adapters are unsupported. A missing conversion produces an error at the
+adoption. Members the participant implements directly need no adapter.
 
 ### Operators
 
@@ -3253,10 +3254,12 @@ family, computed strings as C string literals, Symbols, identifiers and
 nonempty expression-code Lists. Arrays and Maps are reconstructed as fresh
 runtime collections, including nested collections; cycles and shared mutable
 collections are rejected. Callable values and compiler addresses cannot be
-materialized directly. A parameter or result with no Var form, such as a
-struct, a C `bool` or a pointer, cannot cross a dollar call. This boundary does
-not limit internal returns to `int`; see
-[results](../guide/meta-functions.md#results-compute-or-insert).
+materialized directly. A dollar call can pass or return a struct by value
+when its fields have compile-time data representations, including nested
+structs and fixed-size arrays. Raw pointers, unions and standalone C `bool`
+have no such dollar-call representation. See
+[C objects during compilation](../guide/meta-functions.md#c-objects-during-compilation)
+and [result insertion](../guide/meta-functions.md#results-compute-or-insert).
 
 Compile-time objects belong to the compiler. A file-scope variable that a
 `meta` body reads is the compiled group's own instance, initialized from the
@@ -4302,7 +4305,9 @@ concatenates.
 
 A program's rewrite rule for an operator is tried before the built-in dynamic
 operation; a rule whose pattern names a `Var` typedef such as `Money` receives
-only those operands.
+only those operands. Rules also match native prefix and postfix operators
+and assignments to variables or fields. See
+[Rewriting statements and operators](../guide/generating-code.md#rewriting-statements-and-operators).
 
 Direct runtime calls to `Var.binary` additionally accept comparisons and eager
 `&&`/`||`. The compiler does not use that eager logical path. It converts each
@@ -4920,7 +4925,9 @@ False tries the next arm; errors propagate normally. A successful guard runs
 the body once.
 
 A program's rewrite rule for `match` runs first; a rule for `switch` does not
-see the `switch` that `match` lowering writes.
+see the `switch` that `match` lowering writes. Statement rules also match
+`if`, `while`, `do`, `for`, `return`, blocks, and expression statements.
+A replacement may include the original statement, which is lowered once.
 
 ### Pattern conditions
 
@@ -5566,7 +5573,9 @@ the caret width.
 
 Three codes come from the region check described in
 [Scopes and Lifetime](../guide/memory.md#lifetime-warnings).
-Each is a warning: translation continues and the program still compiles.
+In ordinary program code these are warnings. Findings in a `meta` body are
+errors. Pass `--strict-regions` or put `#pragma x2c strict-regions` in a
+translation unit to make region findings there errors too.
 
 | Code | Reported for |
 | --- | --- |
@@ -5574,15 +5583,15 @@ Each is a warning: translation continues and the program still compiles.
 | `after-free` | A local is read after a call freed it, such as `Scope.free`, `Scope.realloc`, `Array.free`, `Array.list_free`, or a `cleanup`. |
 | `bad-free` | `Scope.free` or `Scope.realloc` is given a literal, a local's address, or other storage no Scope allocator returned. |
 
-The check analyzes regions lexically and summarizes each function within its
-own unit, so a unit gets the same warnings whatever else is translated with
-it. For calls into another unit, the check uses only a fixed table of runtime
-operations. It does not cover storage from plain `malloc` or a C library,
-raw pointer arithmetic, values reached through a field of a stack `struct`,
-callbacks, or `Context` regions.
+The compiler infers summaries from bodies in the current unit. For calls
+across units, it reads public `$region.effect` contracts from the callee's
+interface. A contract can describe allocation, release, or where arguments
+flow. A call to an unannotated external function has an empty summary.
+See [The Region Model](../guide/regions.md) for contract forms and limits.
 
-Possible frame escapes through raw pointer stores with unknown destination
-lifetimes are reported only by `x2c graph certify`, an experimental
-graph subcommand, and as meta-function errors.
-Ordinary translation still checks returned addresses, static stores, known
-retaining storage, and already ended regions, including through helpers.
+Ordinary translation checks returned addresses, static stores, known
+retaining operations, and tracked releases, including through helpers.
+Strict translation, meta-function checking, and `x2c graph certify` also
+check raw stores of frame addresses through pointers to parameters or
+unknown destinations. Raw pointer arithmetic, untracked native storage,
+and callbacks can hide lifetimes from the checker.

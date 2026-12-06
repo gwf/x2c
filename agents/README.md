@@ -90,6 +90,10 @@ Skills have one canonical copy in `agents/skills/`, exposed through
   and tags, bundle compatibility, and recovery.
 - [Development reference](x2c-development-guide.md) and
   [debugging](x2c-debugging-guide.md) - build details and compiler instruments.
+- [Shipped commands](../commands/README.md) include `x2c bind`, `x2c graph`,
+  `x2c lint`, and `x2c repl`. The [quick start](quick-start.md#use-the-shipped-commands)
+  covers their uses, `--strict-regions`, and building a native module and its
+  host with `--kind module` and `--export-runtime`.
 - [External commands](external-commands.md) - add or move a command within
   the shared build, identity, manifest, packaging, and smoke-test contract.
 - [Lowering with macros](lowering-with-macros.md) - how a compiler lowering

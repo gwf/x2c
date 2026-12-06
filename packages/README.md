@@ -169,13 +169,16 @@ runs every standard application for that package.
   interactive rows with `ui.each` and `ui.item`.
   [orders.x](x2cui/examples/orders.x): a sortable table of orders whose
   columns are a Map literal. [gallery.x](x2cui/examples/gallery.x): broad.
-  A port of CUI's own gallery of 26 pages, browsed in a window or drawn
-  off screen.
+  Browse 31 pages in a window or draw them off screen.
+  [builder/](x2cui/examples/builder/) edits a live View by direct
+  manipulation. [stress.x](x2cui/examples/stress.x) measures frame rate
+  while animating shapes or components.
 - [http-json-releases](../examples/packages/http-json-releases/http-json-releases.x):
   two packages in one program, importing libcurl and yyjson and linking both
   archives.
 
-termbox2, blis, libuv, raylib, and x2cui provide x2c interfaces but no Lisp
+x2cui supplies `ViewLisp.install` for drawing and editing a UI from Lisp.
+termbox2, blis, libuv, and raylib provide x2c interfaces but no Lisp
 bindings.
 Their objects represent native terminal state, matrices, event loops, and
 images. See each package's README for ownership rules and raw API access.

@@ -376,34 +376,43 @@ The collections:
 
 | Collection | Record |
 | --- | --- |
+| `Aspects` | `cui_aspect` |
 | `CalEvents` | `cui_cal_event` |
 | `Candles` | `cui_candle` |
+| `CanvasToggles` | `cui_canvas_toggle` |
+| `ChartAnnotations` | `cui_chart_annotation` |
 | `CheckSteps` | `cui_check_step` |
+| `Colors` | `cui_color` |
 | `CurveKeys` | `cui_curve_key` |
 | `DocTabs` | `cui_doc_tab` |
+| `DotSeries` | `cui_dot_series` |
 | `FeatureFlags` | `cui_feature_flag` |
 | `FlameSpans` | `cui_flame_span` |
 | `GanttTasks` | `cui_gantt_task` |
 | `GradientStops` | `cui_gradient_stop` |
 | `KvPairs` | `cui_kv_pair` |
+| `LiveUsers` | `cui_live_user` |
+| `MeterParts` | `cui_meter_part` |
 | `MonthEvents` | `cui_month_event` |
 | `PlanSteps` | `cui_plan_step` |
 | `PromptSuggestions` | `cui_prompt_suggestion` |
 | `QueryFields` | `cui_query_field` |
 | `QueryNodes` | `cui_query_node` |
 | `Reactions` | `cui_reaction` |
+| `ScatterSeries` | `cui_scatter_series` |
+| `SelectionActions` | `cui_selection_action` |
 | `Series` | `cui_series` |
 | `Sources` | `cui_source` |
 | `SpeedActions` | `cui_speed_action` |
 | `TimelineTracks` | `cui_timeline_track` |
 | `TocItems` | `cui_toc_item` |
 | `TourSteps` | `cui_tour_step` |
+| `TraceLinks` | `cui_trace_link` |
 | `TraceSpans` | `cui_trace_span` |
 | `TraceTracks` | `cui_trace_track` |
 | `TreeNodes` | `cui_tree_node` |
 | `Vec2s` | `cui_vec2` |
 | `VizItems` | `cui_viz_item` |
-| `ScatterSeries` | `cui_scatter_series` |
 
 A program declares a collection of its own record with two lines.
 `$x2cui.collection(People, Person)` declares the type `People` and

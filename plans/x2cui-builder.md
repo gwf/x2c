@@ -1,10 +1,10 @@
 # x2cui builder: edit a live UI by direct manipulation
 
-> Status: proposed 2026-11-24. Not approved, not started. It depends on
-> [the x2cui Lisp surface](x2cui-lisp-surface.md): the builder edits the
-> tree that plan defines and reads the component table that plan generates.
-> Gary set the layout direction on 2026-11-24: CUI's own layout is the
-> default; free placement is included only where it is low cost.
+> Status: Waves 3c and 4 landed. The [builder](../packages/x2cui/examples/builder/)
+> edits CUI flow layouts in a live View. `cards` selects a child, and handlers
+> send or forward messages with `ui-send` and `ui-pass`.
+> `builder-native --handlers` loads native handlers. The optional `free`
+> container remains future work.
 
 ## Result
 

@@ -743,6 +743,12 @@ static String _compiler_index(Array modules):
     internal interfaces can change in any release; programs use the
     [runtime library](../../library/modules/index.md) instead.
 
+    During macro expansion, `Code.named_parameters` reads a function's
+    parameter names and types. `x2c_header_declarations` lists declarations
+    from an included header. See [Inspect declarations during expansion][decls].
+
+    [decls]: ../../guide/meta-functions.md#inspect-declarations-during-expansion
+
     | Module | Description |
     | --- | --- |").printf(compiler_banner)]
   foreach Map module in modules:

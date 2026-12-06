@@ -389,8 +389,9 @@ to-do list, the mail list, the orders table, and every scene off screen:
   each of CUI's 232 component entries, and `--check` fails when a component in
   CUI's header has no scene.
 
-The gallery and the stress test also run in a browser, from the same x2c
-source. The browser build needs Emscripten and x2c's browser runtime:
+Run the gallery and stress test in your browser at the
+[public showcase](https://x2c-lang.dev/demos/). Both use the same x2c source
+as the native examples. The browser build needs Emscripten and x2c's browser runtime:
 
 ```sh
 make wasm-runtime                 # at the repository root, once
@@ -539,6 +540,29 @@ frame when the component reports its event. The package README lists the
 components and the functions `ViewLisp.install` binds.
 `packages/x2cui/examples/live.x` reads Lisp forms from the terminal while
 its window runs.
+
+### Messages and cards
+
+Use `(on-click (send save "draft"))` to send a message after the frame.
+The View checks the component, then its enclosing blocks, for an
+`(on save procedure)` handler. The nearest handler receives `"draft"`.
+Inside the handler, `(ui-pass)` continues delivery outward and
+`(ui-send 'done value)` queues a new message from the same node.
+Use `(cards ((show details)) ...)` to draw the child with `(id details)`.
+An event handler can select another child with `(go 'name)`.
+
+### Edit a live View
+
+The builder in `packages/x2cui/examples/builder/` edits the same Lisp tree
+that a View loads. Select a component on the canvas, drag to reorder it
+within the flow layout, or use the inspector to edit its options. Switch
+to Run mode to exercise its handlers. Save the document and load it in
+your application with `view.load(text)`.
+
+In `packages/x2cui`, run `make check-builder` to exercise the editor off
+screen. To use native handlers, build `make builds/builder-native`, then
+run `builds/builder-native --handlers handlers.x FILE`. Public functions
+in the loaded module are available by name to the document.
 
 ## Limits
 
