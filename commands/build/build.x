@@ -433,6 +433,7 @@ static void _collect_packages(Build b, String input, String directory) {
     if (!package || package in b.packages || _package_built_here(b, roots, package))
       continue;
     b.packages.push(package);
+    _package_headers(b, package);
   }
 }
 
@@ -448,13 +449,17 @@ static int _package_built_here(Build b, List roots, String package) {
   return 0;
 }
 
-/* A package's generated headers and native compile options reach every
-   consumer, and a program also links its archive and link inputs. */
+/* Keep the include search order at the first unit that imports the package. */
+static void _package_headers(Build b, String package) {
+  b.gen_dirs.push(%"$package/builds");
+  b.gen_dirs.push(%"$package/src");
+}
+
+/* A package's native compile options reach every consumer, and a program
+   also links its archive and link inputs. */
 static void _link_package(Build b, String package) {
   String builds = %"$package/builds";
-  b.gen_dirs.push(builds);
-  // A package may publish a vendored foreign header from its src.
-  b.gen_dirs.push(%"$package/src");
+  if (!(package in b.packages)) _package_headers(b, package);
   String name = package.split("/").last();
   String response = %"$builds/$name.native.rsp";
   CliRequest native = NULL;
