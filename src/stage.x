@@ -45,8 +45,9 @@ static macro Stmt $fail.stage_function_only(
 /** Evaluates a nested `$` call among a call's arguments. */
 static typedef Var (*MetaCall)(Compiler c, List expression, Token site);
 
-/* Returns the declared fields for a record that can cross the helper pipe.
-   Runtime handles use the existing datum representation at every depth. */
+/** Returns a staging layout for a struct or fixed-size array, or NULL
+    when its fields have no compile-time data representation.
+*/
 List Compiler.meta_pod_struct(Compiler c, Type type) {
   if (!type || c.sym.is_var_type(type)) return NULL;
   Type record = c.sym.resolve_key(type);
