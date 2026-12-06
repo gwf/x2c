@@ -746,6 +746,7 @@ static Compiler _begin_unit(Frontend frontend, ParsedUnit * unit, Context contex
   Compiler c =(* unit).compiler;
   c -> diagnostics -> limit = request -> max_errors;
   c -> source_map = request -> source_map;
+  c -> strict_regions = request -> strict_regions;
   c -> sources = request -> sources;
   c -> package_source_dirs = request -> package_dirs;
   c -> cpp_expansion = _expands_cpp(request);
@@ -889,7 +890,7 @@ static String _read_input(Compiler c){
 static String _unreadable(Compiler c, String filename, Symbol cause, List detail){
   String reason = Var_as_string(List_assoc(detail, Symbol_var(1218550748)));
   if(! String_truth(reason) && cause == 1358596898646632) reason = _14;
-  long error = Var_long_at(String_truth(reason) ? int_var(0) : List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/frontend.x",.function = "_unreadable",.line = 443}; & _x2c_gensym_error_site_0; }));
+  long error = Var_long_at(String_truth(reason) ? int_var(0) : List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/frontend.x",.function = "_unreadable",.line = 444}; & _x2c_gensym_error_site_0; }));
   if(! String_truth(reason)) reason = String_new(strerror((int) error));
   Compiler_report_error(c, 306819428, String_join(NULL, cons(String_var(_15), cons(String_var(filename), cons(String_var(_16), cons(String_var(reason), NULL))))), NULL, NULL);
 }

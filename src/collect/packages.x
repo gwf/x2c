@@ -158,6 +158,8 @@ static void _install(Surface &s) {
   foreach (List (key, value) in s.merged) {
     s.c.sym.set(key, value);
     s.c.copy_source_declaration(s.c.sym.current_symbols(), s.merged, key);
+    if (value ~= %(region-effect ?(String name) ?effect))
+      s.c.region_effects[name] = effect;
   }
 }
 
@@ -194,7 +196,7 @@ static int _package_protocol_row(List key, Var value) {
   return row && row.car() in
     %(protocol adopt meta-protocol conformance declaration-source
       native-meta compile-time project-meta meta-hashes interface-types
-      native-object package-import arg-names);
+      native-object package-import arg-names region-effect);
 }
 
 // import replay

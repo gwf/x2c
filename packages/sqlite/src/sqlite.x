@@ -13,6 +13,8 @@ protocol Iter(Prepared);
 
 $cleanup.by(Database, close);
 $cleanup.by(Prepared, free);
+$region.effect(Database.cleanup, %(summary 0 ()));
+$region.effect(Prepared.cleanup, %(summary 0 ()));
 
 
 #include <limits.h>
@@ -32,15 +34,19 @@ static struct Prepared {
 
 /** Boxes a borrowed database wrapper without extending its lifetime. */
 Var Database.var(Database database) => Var.new($var.tag(Database), database);
+$region.effect(Database.var, %(summary 0 ((0 return))));
 
 /** Reads a database wrapper from its registered Var representation. */
 Database Var.database(Var value) => (Database)value.pointer();
+$region.effect(Var.database, %(summary 0 ((0 return))));
 
 /** Boxes a borrowed statement wrapper without extending its lifetime. */
 Var Prepared.var(Prepared statement) => Var.new($var.tag(Prepared), statement);
+$region.effect(Prepared.var, %(summary 0 ((0 return))));
 
 /** Reads a statement wrapper from its registered Var representation. */
 Prepared Var.prepared(Var value) => (Prepared)value.pointer();
+$region.effect(Var.prepared, %(summary 0 ((0 return))));
 
 static void _sqlite_error(Database database, String operation, int code) {
   String message = String.new(database && database.handle
@@ -187,6 +193,11 @@ Prepared Prepared.free(Prepared statement) {
   }
   return NULL;
 }
+$region.effect(Database.open_with, %(alloc));
+$region.effect(Database.open, %(alloc));
+$region.effect(Database.close, %(summary 0 ()));
+$region.effect(Database.prepare, %(alloc));
+$region.effect(Prepared.free, %(summary 0 ()));
 
 /** Borrows the native statement until free; reset before wrapper reuse. */
 sqlite3_stmt *Prepared.native(Prepared statement) {

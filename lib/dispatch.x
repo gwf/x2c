@@ -172,6 +172,7 @@ Buffer Var.write_repr(Var v, Buffer out) {
     return _write_text(out, descriptor.methods.str(v));
   return v.fallback_write_repr(out);
 }
+$region.effect(Var.write_repr, %(summary 0 ((1 return))));
 
 /** Appends the non-dispatch representation of `Var` to a `Buffer`. */
 Buffer Var.fallback_write_repr(Var v, Buffer out) {
@@ -360,6 +361,7 @@ meta native Iter Var.iter(Var x, Iter dest) {
     return descriptor.methods.iter(x, dest);
   return x.fallback_iter(dest);
 }
+$region.effect(Var.iter, %(summary 0 ((0 (param 1)) (1 return))));
 
 /** Returns a non-dispatch iterator over `Var`.
     Raises: `<void-op>` for `void`. A null `dest` returns NULL without

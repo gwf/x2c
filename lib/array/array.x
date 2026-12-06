@@ -79,7 +79,7 @@ $array.typed.observe(Array, Var, _compare_var);
 $array.typed.iterate(Array, Var, array);
 
 static struct ArraySortEntry {
-  Var key, value;
+  Var key;
   size_t index;
 };
 
@@ -305,14 +305,25 @@ Self Array.sort_by(Self array, Func key) {
     xcalloc(count, sizeof(struct ArraySortEntry));
   defer xfree(entries);
   for (size_t index = 0; index < count; index++) {
-    Var value = array[index];
-    entries[index].key = key.apply_value(value);
-    entries[index].value = value;
+    entries[index].key = key.apply_value(array[index]);
     entries[index].index = index;
   }
   qsort(entries, count, sizeof(struct ArraySortEntry), _sort_key_compare);
-  for (size_t index = 0; index < count; index++)
-    array[index] = entries[index].value;
+  /* Each sorted index names the element to move into this position. Close
+     each permutation cycle in place, marking its positions as settled. */
+  for (size_t start = 0; start < count; start++) {
+    if (entries[start].index == start) continue;
+    Var saved = array[start];
+    size_t dest = start;
+    while (entries[dest].index != start) {
+      size_t from = entries[dest].index;
+      array[dest] = array[from];
+      entries[dest].index = dest;
+      dest = from;
+    }
+    array[dest] = saved;
+    entries[dest].index = dest;
+  }
   return array;
 }
 
@@ -479,6 +490,19 @@ static void _bad_step(String owner, int step) {
 }
 
 static int _compare_var(Var a, Var b) => a.compare(b);
+
+$region.effect(Array.free, %(free));
+$region.effect(Array.cleanup, %(free));
+$region.effect(Array.block, %(summary 0 ((0 return))));
+$region.effect(Block.array, %(summary 0 ((0 return))));
+$region.effect(Array.map, %(alloc));
+$region.effect(Array.map2, %(alloc));
+$region.effect(Iter.array, %(alloc));
+$region.effect(Array.update_n, %(summary 0 ((0 return))));
+$region.effect(Array.sort, %(summary 0 ((0 return))));
+$region.effect(Array.sort_with, %(summary 0 ((0 return))));
+$region.effect(
+  Array.sort_by, %(summary 0 ((0 return) ((element 0) (param 0)))));
 
 /** Raises `<bad-arg>` for an out-of-range packed-array index. */
 void x2c_packed_bad_index(String owner, int index, size_t size) {

@@ -607,6 +607,7 @@ inline Var    Iter.var(Iter x)           => Var.new(<iter>, x);
 macro Unit $scalar(Type $type, Expr $box, Expr @prefix) {
   /** Boxes a native `$type` value as `Var`. */
   inline Var $type.var($type x) => $box(@prefix, x);
+  $region.effect($type.var, %(summary 0 ()));
   /** Returns the display `String` of `$type`. */
   inline String $type.str($type x) => $box(@prefix, x).str();
   /** Returns the readable representation of `$type`. */
@@ -674,6 +675,7 @@ meta static Symbol _literal_tag(List tag) {
 
 static macro Unit $var.tag.unbox(Type $type, Name $method, Literal $tag) {
   $type Var.$method(Var);
+  $region.effect(Var.$method, %(summary 0 ((0 return))));
 
   /** Extracts the `$type` payload of `value`, or NULL for another tag. */
   inline $type Var.$method(Var value) {
@@ -1037,3 +1039,64 @@ File Stdin, Stdout, Stderr;
    - void: all bits 1 (0xFFFFFFFFFFFFFFFF), in-band "no value" sentinel */
 Var Void = (Var) { .u64 = VAR_VOID_BITS };
 List nil = NULL;
+
+$region.effect(Pool.open, %(open pool));
+$region.effect(Pool.open_named, %(open pool));
+$region.effect(Pool.close, %(close pool));
+$region.effect(Array.var, %(summary 0 ((0 return))));
+$region.effect(Block.var, %(summary 0 ((0 return))));
+$region.effect(Buffer.var, %(summary 0 ((0 return))));
+$region.effect(List.var, %(summary 0 ((0 return))));
+$region.effect(File.var, %(summary 0 ((0 return))));
+$region.effect(Map.var, %(summary 0 ((0 return))));
+$region.effect(String.var, %(summary 0 ((0 return))));
+$region.effect(Iter.var, %(summary 0 ((0 return))));
+$region.effect(Symbol.var, %(summary 0 ()));
+$region.effect(long.var, %(alloc));
+$region.effect(ulong.var, %(alloc));
+$region.effect(Var.box_long, %(alloc));
+$region.effect(Var.box_ulong, %(alloc));
+$region.effect(Var.box_long_long, %(alloc));
+$region.effect(Var.box_ulong_long, %(alloc));
+$region.effect(Var.box_long_double, %(alloc));
+$region.effect(Var.is_row, %(summary 0 ()));
+$region.effect(Var.int, %(summary 0 ()));
+$region.effect(Var.integer, %(summary 0 ()));
+$region.effect(Var.kind, %(summary 0 ()));
+$region.effect(Var.setindex,
+  %(summary 0 ((2 return) (1 (param 0)) (2 (param 0)))));
+$region.effect(Var.cons, %(summary 2 ((0 result) (1 result))));
+$region.effect(List.cons, %(summary 2 ((0 result) (1 result))));
+$region.effect(cons, %(summary 2 ((0 result) (1 result))));
+$region.effect(Var.write_str, %(summary 0 ((1 return))));
+$region.effect(Var.fallback_iter, %(summary 0 ((1 return))));
+$region.effect(Var.as_iter, %(summary 0 ((0 return))));
+$region.effect(Var.file, %(summary 0 ((0 return))));
+$region.effect(Var.block, %(summary 0 ((0 return))));
+$region.effect(String.new, %(alloc pool));
+$region.effect(String.join, %(alloc pool));
+$region.effect(String.equal, %(summary 0 ()));
+$region.effect(String.write_str, %(summary 0 ((1 return))));
+$region.effect(String.write_repr, %(summary 0 ((1 return))));
+$region.effect(String.iter, %(summary 0 ((0 (param 1)) (1 return))));
+$region.effect(Symbol.str, %(alloc pool));
+$region.effect(Symbol.write_str, %(summary 0 ((1 return))));
+$region.effect(Symbol.write_repr, %(summary 0 ((1 return))));
+$region.effect(Atom.write_str, %(summary 0 ((1 return))));
+$region.effect(Block.free, %(free));
+$region.effect(Array.getindex, %(summary 0 (((element 0) return))));
+$region.effect(Array.setindex, %(summary 0 ((2 return) (2 (param 0)))));
+$region.effect(Array.write_str, %(summary 0 ((1 return))));
+$region.effect(Array.write_repr, %(summary 0 ((1 return))));
+$region.effect(Array.iter, %(summary 0 ((0 (param 1)) (1 return))));
+$region.effect(List.write_str, %(summary 0 ((1 return))));
+$region.effect(List.write_repr, %(summary 0 ((1 return))));
+$region.effect(List.iter, %(summary 0 ((0 (param 1)) (1 return))));
+$region.effect(Map.getindex, %(summary 0 (((element 0) return))));
+$region.effect(Map.setindex,
+  %(summary 0 ((2 return) (1 (param 0)) (2 (param 0)))));
+$region.effect(Map.write_str, %(summary 0 ((1 return))));
+$region.effect(Map.write_repr, %(summary 0 ((1 return))));
+$region.effect(Map.iter, %(summary 0 ((0 (param 1)) (1 return))));
+$region.effect(Map.keys, %(summary 0 ((0 (param 1)) (1 return))));
+$region.effect(Map.enumerate, %(summary 0 ((0 (param 1)) (1 return))));

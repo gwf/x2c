@@ -29,7 +29,7 @@ module Region _birth(
   Walk &w, Var value, Type type, int &born, Region &other,
   Acquired &acquired) {
   List arguments = NULL;
-  String callee = _callee_of(value, arguments);
+  String callee = _callee_of(w.c, value, arguments);
   born = 1;
   other = NULL;
   acquired = NULL;
@@ -38,7 +38,7 @@ module Region _birth(
     case %(alloc pool): return _pooled(w, born);
     case %(alloc final) if (w.meta): return w.frame;
     case %(alloc *): return _active(w);
-    case %(pool): return _pooled(w, born);
+    case %(free pool): return _pooled(w, born);
   }
   match (_under_casts(value)) {
     /* A closure holds what it captures, so it lives no longer than they. A
@@ -122,7 +122,7 @@ module Fact _received(Walk &w, Var value, Type type, List &?named) {
    made. */
 static Fact _returned_argument(Walk &w, Var value, List &?named) {
   List arguments = NULL;
-  String callee = _callee_of(value, arguments);
+  String callee = _callee_of(w.c, value, arguments);
   List types = _parameter_types(value);
   match (_unwrap(value)) {
     case %(getindex ?base ?index): {
@@ -305,8 +305,8 @@ module Fact _fact_of(Walk &w, Var expression, List &?named) {
     }
   }
   List arguments = NULL;
-  String callee = _callee_of(inner, arguments);
-  if (!callee || _effect(w, callee) != %(wrap)) return NULL;
+  String callee = _callee_of(w.c, inner, arguments);
+  if (!callee || !w.c.region_wrapper(callee)) return NULL;
   return _fact_of(w, arguments.car(), named);
 }
 
@@ -451,12 +451,18 @@ module Var _address_of(Var value) {
    A conversion the resolver already inserted, such as the box of a wide
    number in a List literal, names its runtime function by spelling.
    `arguments` omits the marker an empty argument list parses to. */
-module String _callee_of(Var value, List &arguments) {
+module String _callee_of(Compiler c, Var value, List &arguments) {
   match (_source_call(_unwrap(value))) case %(?function ?rows): {
     arguments = rows;
-    if (function is <string>) return function;
-    return Ast.binding_spelling(_binding_of(function));
+    return _direct_name(c, function);
   }
+  return NULL;
+}
+
+module String _direct_name(Compiler c, Var function) {
+  if (function is <string>) return function;
+  match (function) case %(expr ?(List type) (ident ?binding))
+    if (type.type().is_function()): return c.emitted_binding_name(binding);
   return NULL;
 }
 
@@ -538,7 +544,7 @@ static int _boxes(Walk &w, Type type, Var value) {
   List arguments = NULL;
   List call = w.c.converter_call(
     value, given.canonicalize(), type.canonicalize());
-  return call && _effect(w, _callee_of(call, arguments)) == %(alloc);
+  return call && _effect(w, _callee_of(w.c, call, arguments)) == %(alloc);
 }
 
 /* A canonical type's values belong to their pool; a container type's

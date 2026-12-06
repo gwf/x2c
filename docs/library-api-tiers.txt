@@ -20,6 +20,7 @@ lib/block.x|advanced|Block.truncate,Block.truth,Block.try_pop,Bytes.append
 lib/block.x|advanced|Bytes.append_fill,Bytes.block
 lib/block.x|advanced|Bytes.new,Bytes.push,Bytes.reserve,Bytes.try_pop
 lib/block.x|advanced|Block.move_to
+lib/block.x|internal|x2c_block_check_move
 lib/buffer.x|advanced|Buffer.cleanup
 lib/buffer.x|advanced|Buffer.free,Buffer.indent,Buffer.newline
 lib/buffer.x|advanced|Buffer.newline_indent,Buffer.pad
@@ -217,7 +218,7 @@ lib/scope/scope.x|advanced|Scope_shutdown,Scope.stats
 lib/scope/scope.x|advanced|Scope.top
 lib/scope/scope.x|internal|Scope.initialize,Scope.shutdown_hook
 lib/scope/scope.x|advanced|Scope.owner
-lib/scope/scope.x|internal|Scope.move_before
+lib/scope/scope.x|internal|Scope.move_before,x2c_scope_check_move
 lib/scope/scope.x|internal|ScopeAlloc
 lib/substring-map.x|advanced|MapSubInt.new_capacity
 lib/thread.x|internal|x2c_thread_wait_lock,x2c_thread_wait_unlock

@@ -4964,11 +4964,17 @@ String Compiler_native_meta_module(Compiler c, String name, Type * type){
   return path;
 }
 
+void Compiler_install_region_effects(Compiler, Map);
+
 int Compiler_bind_native_meta(Compiler c, String name){
   if(! _init_guard_) _file_init_();
   if(_bind_project_meta(c, name)) return 1;
   Var signature, bound;
-  if(! Map_len(c -> native_meta)) Compiler_install_native_meta_effects(c, Sym_unit_symbols(c -> sym));
+  if(! Map_len(c -> native_meta)){
+    Map symbols = Sym_unit_symbols(c -> sym);
+    Compiler_install_region_effects(c, symbols);
+    Compiler_install_native_meta_effects(c, symbols);
+  }
   if(! Map_try_get(c -> native_meta, String_var(name), &(signature))) return 0;
   f8_bindings____bind_native_meta(c, name, Var_list_payload(signature), NULL);
   return Compiler_meta_binding(c, name, &(bound));
@@ -5346,10 +5352,10 @@ static List f8_bindings____native_parameter(Compiler c, Type parameter){
   return Type_list(Sym_normalize_declared_type(c -> sym, parameter));
 }
 
-int Compiler_has_region_row(String);
+int Compiler_has_region_row(Compiler, String);
 
 static void f8_bindings____certify_native_meta(Compiler c, String name, List signature, Token marker){
-  if(Compiler_has_region_row(name)) return;
+  if(Compiler_has_region_row(c, name)) return;
   List summary = f8_bindings____native_meta_summary(c, signature);
   if(List_truth(summary)){
     Map_setindex(c -> meta_regions, String_var(name), List_var(summary));

@@ -27,11 +27,15 @@ Init;
 
 void Compiler_generate_code(Compiler c, List ast, String dir);
 
+void Compiler_write_generated_code(Compiler c, List ast, String dir, Path staged);
+
 List Compiler_generate_code_text(Compiler c, List ast, String basename);
 
 List Compiler_place_source_prelude(Compiler c, List source, List declarations);
 
 String Compiler_header_guard(Compiler c);
+
+List Path_changed_files(List outputs);
 
 List Compiler_initializer_function(Compiler c, Type type, List name, List body);
 

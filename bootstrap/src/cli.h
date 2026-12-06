@@ -24,7 +24,7 @@ typedef struct CliRequest{
   int max_errors;
   int source_map, source_facts, live_symbols, cpp_symbols, cpp_expansion;
   int force, rebuild, clean, export_runtime;
-  int fatal_warnings, no_interfaces;
+  int fatal_warnings, no_interfaces, strict_regions;
   SourceView sources;
 }
 * CliRequest;

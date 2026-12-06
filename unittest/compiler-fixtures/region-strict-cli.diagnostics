@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/region-strict-cli.x:3:3: region: the address of 'local' can outlive the local storage it points into when stored through a parameter
+    *out = &local;
+    ^
+  note: local storage ends when the function returns
+

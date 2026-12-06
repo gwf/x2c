@@ -104,6 +104,15 @@ macro Unit $set.family.ops(
   /** Releases the set's owned table and storage. */
   void $family.cleanup($family set) { set.free_table(); }
   protocol Cleanup($family);
+
+  $region.effect($family.new, %(alloc));
+  $region.effect($family.new_capacity, %(alloc));
+  $region.effect($family.copy, %(alloc));
+  $region.effect($family.intersect, %(alloc));
+  $region.effect($family.difference, %(alloc));
+  $region.effect($family.len, %(summary 0 ()));
+  $region.effect($family.insert, %(summary 0 ((1 (param 0)))));
+  $region.effect($family.cleanup, %(free));
 }
 
 macro Unit $set.family.protocols(Type $family) {
@@ -171,4 +180,10 @@ macro Unit $set.family.publish(
   $map.export_table($family, _prepare_keys);
   protocol Iter($family);
   protocol Var($family) tag $tag;
+
+  $region.effect($family.var, %(summary 0 ((0 return))));
+  $region.effect(Var.$unbox, %(summary 0 ((0 return))));
+  $region.effect($family.iter, %(summary 0 ((0 (param 1)) (1 return))));
+  $region.effect($family.write_str, %(summary 0 ((1 return))));
+  $region.effect($family.write_repr, %(summary 0 ((1 return))));
 }

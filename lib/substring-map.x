@@ -155,3 +155,7 @@ static MapSubInt _prepare_export(MapSubInt map, Context source) {
   }
   return NULL;
 }
+
+$region.effect(MapSubInt.new, %(alloc));
+$region.effect(MapSubInt.new_capacity, %(alloc));
+$region.effect(MapSubInt.strings, %(alloc));

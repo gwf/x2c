@@ -2190,12 +2190,21 @@ static int _certify_open(
   return 0;
 }
 
-static List _certify_parse_units(Frontend frontend, Array inputs) {
+static List _certify_parse_units(
+  Frontend frontend, Array inputs, Map contracts) {
   Array units = [];
   foreach (String input, inputs) {
     ParsedUnit parsed;
     if (!_certify_open(frontend, input, parsed)) return NULL;
     Compiler compiler = parsed.compiler;
+    if (contracts)
+      foreach (String name, contracts.keys())
+        if (compiler.has_region_row(name)) {
+          Stderr.printf(
+            "invalid or duplicate native contract: %s\n", name);
+          parsed.close();
+          return NULL;
+        }
     String path = compiler.display_path(input);
     List functions = _analyze_unit(compiler, parsed.ast, path);
     int effect = 0, has_top = 0;
@@ -2224,30 +2233,6 @@ static List _certify_parse_units(Frontend frontend, Array inputs) {
   return units.list_free();
 }
 
-static int _certify_sink(Var value) {
-  if (value in %(<return> <result> <static> <unknown> <retained>)) return 1;
-  match (value) case %((!or param raw) ?(int index)): return index >= 0;
-  return 0;
-}
-
-static int _certify_effect(Var value) {
-  if (value in %((alloc) (alloc slot) (alloc pool) (alloc final)
-                 (alloc moved) (pool) (store) (wrap) (free)
-                 (free scope) (destroy) (open scope) (open pool)
-                 (open slot) (close scope) (close pool)
-                 (close slot) (move) (exit))) return 1;
-  match (value) case %(summary ?(int owner) ?(List sinks)): {
-    if (owner < 0 || owner > 3) return 0;
-    foreach (Var row, sinks) {
-      match (row) case %(?(int index) ?target)
-        if (index >= 0 && _certify_sink(target)): continue;
-      return 0;
-    }
-    return 1;
-  }
-  return 0;
-}
-
 Map certify_contracts(String path, int &valid) {
   Map contracts = {};
   valid = 1;
@@ -2261,8 +2246,8 @@ Map certify_contracts(String path, int &valid) {
   while ((status = tokenizer.read_lisp_form(
     source, 0, cursor, form)) == <value>) {
     match (form) case %(native ?(String name) ?effect)
-      if (_certify_effect(effect) && !contracts.contains(name) &&
-          !Compiler.has_region_row(name)): {
+      if (Compiler.valid_region_effect(effect) && !contracts.contains(name) &&
+          !Compiler.has_region_row(NULL, name)): {
         contracts[name] = effect;
         continue;
       }
@@ -2528,7 +2513,7 @@ static void _certify_scan(
       }
       else if (!resolved && _certify_printf_format(callee, arguments))
         scan.assumptions[callee] = %(summary 0 ());
-      else if (!resolved && (!callee || !Compiler.has_region_row(callee)))
+      else if (!resolved && (!callee || !scan.compiler.has_region_row(callee)))
         scan.obstacles.push(
           %(obstacle $caller $location
             "call has no project body or lifetime effect contract" $callee));
@@ -2540,7 +2525,7 @@ static void _certify_scan(
         scan.obstacles.push(
           %(obstacle $caller $location
             "Scope object destruction is outside the proof subset" $callee));
-      match (callee ? Compiler.region_effect(callee) : void) {
+      match (callee ? scan.compiler.region_effect(callee) : void) {
         case %(!or (free scope) (alloc moved)):
           scan.obstacles.push(
             %(obstacle $caller $location
@@ -2647,7 +2632,7 @@ static int _certify_coverage(
         scan.scope_counts = {};
         _certify_scan(scan, body, 0, 0, 0);
         foreach (String open, %("Scope_open" "Scope_push" "Pool_open"))
-          match (Compiler.region_effect(open))
+          match (compiler.region_effect(open))
             case %(open ?kind)
               if (scan.scope_counts.getdefault(%(open $kind), 0).int() !=
                   scan.scope_counts.getdefault(%(close $kind), 0).int()):
@@ -2676,7 +2661,7 @@ static int _certify_coverage(
 
 List certify_result(
   Frontend frontend, Array inputs, Array roots, Map contracts, int &status) {
-  List units = _certify_parse_units(frontend, inputs);
+  List units = _certify_parse_units(frontend, inputs, contracts);
   if (!units) { status = 2; return NULL; }
   List graph = _resolve_graph(units, NULL);
   Map nodes = {}, reached = {}, parent = {};

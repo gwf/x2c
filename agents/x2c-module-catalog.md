@@ -888,7 +888,7 @@ Public functions:
 `Block.reserve`, `Block.len`, `Block.capacity`, `Block.truth`,
 `Block.truncate`, `Block.clear`, `Bytes.try_pop`, `Bytes.block`, `Block.pop`,
 `Block.try_pop`, `Block.scope`, `Bytes.new`, `Block.new`, `Block.free`,
-`Block.move_to`, `x2c_block_bad_arg`
+`Block.move_to`, `x2c_block_check_move`, `x2c_block_bad_arg`
 
 ### [lib/buffer.x](../lib/buffer.x)
 
@@ -1941,14 +1941,15 @@ Public functions:
 `Scope.malloc`, `Scope.malloc_finalized`, `Scope.malloc_in`,
 `Scope.malloc_finalized_in`, `Scope.calloc`, `Scope.calloc_in`, `Scope.memdup`,
 `Scope.memdup_in`, `Scope.free`, `Scope.owner`, `Scope.move`,
-`Scope.move_before`, `Scope.realloc`, `Scope.push`, `Scope.pop`, `Scope.open`,
-`Scope.close`, `Scope.new`, `Scope.child`, `Scope.top`, `Scope.parent`,
-`Scope.transfer`, `Scope.contains`, `Scope.new_named`, `Scope.cleanup`,
-`Scope.destroy`, `x2c_scope_thread_release`, `x2c_scope_execution_new`,
-`x2c_scope_execution_swap`, `x2c_scope_execution_free`, `Scope.name`,
-`Scope.stats`, `Scope.initialize`, `Scope.accounting_enabled`,
-`Scope.shutdown_hook`, `Scope_shutdown`, `xmalloc`, `xcalloc`, `xrealloc`,
-`xfree`, `xmemdup`
+`x2c_scope_check_move`, `Scope.move_before`, `Scope.realloc`, `Scope.push`,
+`Scope.pop`, `Scope.open`, `Scope.open_arena`, `Scope.close`, `Scope.new`,
+`Scope.new_arena`, `Scope.child`, `Scope.top`, `Scope.parent`,
+`Scope.transfer`, `Scope.contains`, `Scope.new_named`, `Scope.new_arena_named`,
+`Scope.cleanup`, `Scope.destroy`, `x2c_scope_thread_release`,
+`x2c_scope_execution_new`, `x2c_scope_execution_swap`,
+`x2c_scope_execution_free`, `Scope.name`, `Scope.stats`, `Scope.initialize`,
+`Scope.accounting_enabled`, `Scope.shutdown_hook`, `Scope_shutdown`, `xmalloc`,
+`xcalloc`, `xrealloc`, `xfree`, `xmemdup`
 
 ### [lib/string/string.x](../lib/string/string.x)
 

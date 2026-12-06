@@ -64,6 +64,7 @@ protocol Iter(JsonArray);
 protocol Iter(JsonObject);
 
 $cleanup.by(JsonDocument, free);
+$region.effect(JsonDocument.cleanup, %(summary 0 ()));
 
 
 #include "meta.x"
@@ -600,6 +601,18 @@ Var JsonValue.var(JsonValue value) => Var.new($var.tag(JsonValue), value);
 
 JsonValue Var.jsonvalue(Var value) =>
   value is JsonValue ? (JsonValue) value.pointer() : NULL;
+
+$region.effect(Boolean.var, %(summary 0 ((0 return))));
+$region.effect(Var.boolean, %(summary 0 ((0 return))));
+$region.effect(NullValue.var, %(summary 0 ((0 return))));
+$region.effect(Var.nullvalue, %(summary 0 ((0 return))));
+$region.effect(JsonValue.var, %(summary 0 ((0 return))));
+$region.effect(Var.jsonvalue, %(summary 0 ((0 return))));
+$region.effect(JsonDocument.parse_opts, %(alloc));
+$region.effect(JsonDocument.parse, %(alloc));
+$region.effect(JsonDocument.read_file_opts, %(alloc));
+$region.effect(JsonDocument.read_file, %(alloc));
+$region.effect(JsonDocument.free, %(summary 0 ()));
 
 yyjson_val *JsonValue.native(JsonValue value) {
   _json_value_live(value, "native");

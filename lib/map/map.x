@@ -264,6 +264,10 @@ static Var _box_var(Var value) => value;
 
 static int _compare_var(Var a, Var b) => a.compare(b);
 
+$region.effect(Map.cleanup, %(free));
+$region.effect(Map.update_n, %(summary 0 ((0 return))));
+$region.effect(Map.merge_with, %(summary 1 ((0 return))));
+
 meta String _map_option(List options, String name) {
   Code op = _container_option(options, name);
   return op ? Code.binding_spelling(op) : NULL;
@@ -516,6 +520,8 @@ macro Unit $map.family.protocols(Type $family) {
   protocol Index($family);
   protocol Contains($family);
   protocol Container($family);
+
+  $region.effect($family.cleanup, %(free));
 }
 
 macro Unit $map.family.conversions(Type $family, Name $unbox) {

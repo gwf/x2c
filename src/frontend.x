@@ -345,6 +345,7 @@ static Compiler _begin_unit(
   Compiler c = unit.compiler;
   c.diagnostics.limit = request.max_errors;
   c.source_map = request.source_map;
+  c.strict_regions = request.strict_regions;
   c.sources = request.sources;
   c.package_source_dirs = request.package_dirs;
   c.cpp_expansion = _expands_cpp(request);

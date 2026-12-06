@@ -29,6 +29,7 @@ Output options:
       --save-temps[=<dir>]    Reuse kept intermediates (default: .x2c-build)
 
 Translation options:
+      --strict-regions        Enforce strict region lifetime checks as errors
   -I <dir>                    Add a shared x2c/C include directory
       --x-include-dir <dir>   Add an x2c-only include directory
       --c-include-dir <dir>   Add a C-only ordinary include directory

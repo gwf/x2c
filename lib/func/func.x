@@ -401,6 +401,7 @@ void Func.move(Func function, Scope *slot) {
     lifetime.
 */
 Var Func.var(Func function) => Var.new(<func>, function);
+$region.effect(Func.var, %(summary 0 ((0 return))));
 
 /** Returns the borrowed native callable carried by `v`.
     Raises: `<bad-types>` when the value is not a `Func`.

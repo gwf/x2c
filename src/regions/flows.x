@@ -157,9 +157,10 @@ static String _exit_reason(Flow &f, Fact target, Region region) {
         ? reason_local : NULL;
     default:
       /* A raw store records possible escape, not retention after return.
-         Audit and meta walks retain the conservative frame finding. */
+         Audit, meta, and strict walks check the frame escape. */
       if (f.sink == <raw> && region == f.w.frame &&
-          !f.w.audit && !f.w.meta && (!target || target.param >= 0))
+          !f.w.audit && !f.w.meta && !f.w.strict &&
+          (!target || target.param >= 0))
         return NULL;
       if (!target) return reason_pointer;
       if (target.param >= 0) return reason_parameter;
@@ -198,7 +199,7 @@ module String _subject(Walk &w, Var value, List named, Fact fact) {
   String name = %"'$(Ast.binding_spelling(named))'", Var own = w.facts[named];
   if (own is not void && own.pointer() == fact) return name;
   List arguments = NULL;
-  if (_callee_of(value, arguments)) return %"an address from $name";
+  if (_callee_of(w.c, value, arguments)) return %"an address from $name";
   if ((fact ? fact.place : NULL) ~= %(ident *))
     return %"the address of $name";
   return %"an address inside $name";

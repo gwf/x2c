@@ -34,6 +34,25 @@ protocol Cleanup(Context);
 
 #include <stdlib.h>
 
+/* The export memo holds storage identities. Reuse the grouped table without
+   invoking a value's registered hash or equality while transferring it. */
+static typedef Map ExportMemo;
+static typedef struct { Var key; } ExportEntry;
+static unsigned _identity_hash(Var *key) => x2c_hash_word(key->u64);
+static int _same_identity(Var *a, Var *b) => a->u64 == b->u64;
+static void _accept_key(Var *key) { (void) key; }
+$map.entry_slots(ExportMemo, ExportEntry, Var, Var, key, _key_at, _value_at,
+  _reinsert_error, _insert_error, "Context.export", "Context.export");
+$map.grouped.rehashed.records(
+  ExportEntry, _identity_hash, _record_hash, _remember_hash);
+$map.grouped.storage.family(
+  ExportMemo, struct Map, Var, Var, ExportEntry, _identity_hash,
+  _same_identity, _same_identity, _accept_key, _key_at, _value_at,
+  _reinsert_error, _insert_error, _record_hash, _remember_hash, 0, 0, 0);
+
+static int _record_export(Context c, Var key);
+static int _has_export(Context c, Var key);
+
 /* The Context record itself belongs to the parent's active Scope. Its nested
    Scope and optional canonical pool own work performed inside the Context;
    the destination Scope slot and pool are borrowed from the state captured
@@ -41,7 +60,7 @@ protocol Cleanup(Context);
 static struct Context {
   Context parent, Scope scope, *destination_scope, Pool pool;
   Pool destination_pool, void *error_state, *match_state;
-  Map exported;
+  ExportMemo exported;
 };
 
 static threaded Context current_context;
@@ -175,7 +194,7 @@ Scope *Context.export_destination(Context c) {
     Raises: allocation and table-growth causes while recording the move.
 */
 void Context.move_allocation(Context c, void *allocation) {
-  if (c.owns(allocation)) _export_memo(c).set(allocation, 1);
+  if (c.owns(allocation)) _record_export(c, allocation);
 }
 
 /** Schedules Block storage and nullable owned contents for an exporter.
@@ -185,7 +204,7 @@ void Context.move_allocation(Context c, void *allocation) {
 */
 void Context.move_block(Context c, Block block) {
   if (!c.owns(block)) return;
-  _export_memo(c).set(block, 1);
+  _record_export(c, block);
   c.move_scope(block.lifetime);
 }
 
@@ -201,7 +220,7 @@ void Context.move_block(Context c, Block block) {
 int Context.owns(Context context, void *allocation) {
   if (!context) raise %(bad-arg (operation "Context.owns"));
   return allocation &&
-    !(context.exported != NULL && context.exported.contains(allocation)) &&
+    !_has_export(context, allocation) &&
     _owns_scope(context, Scope.owner(allocation));
 }
 
@@ -211,7 +230,7 @@ int Context.owns(Context context, void *allocation) {
     Raises: allocation and table-growth causes while recording the move.
 */
 void Context.move_scope(Context c, Scope storage) {
-  if (_owns_scope(c, storage)) _export_memo(c).set(storage, 1);
+  if (_owns_scope(c, storage)) _record_export(c, storage);
 }
 
 // lifecycle
@@ -313,7 +332,7 @@ meta native void Context.close(Context c) {
 static Var _export_root(Context c, Var value) {
   if (c.exported != NULL) return _export_value(c, value);
   defer {
-    if (c.exported != NULL) c.exported.cleanup();
+    if (c.exported != NULL) c.exported.free_table();
     c.exported = NULL;
   }
   Var result = _export_value(c, value);
@@ -325,10 +344,12 @@ static void _commit_export(Context c) {
   if (c.exported == NULL) return;
   Scope *destination = c.destination_scope;
   if (!*destination) *destination = Scope.new();
-  foreach (Var (key, value) in c.exported) {
-    if (value.is_wide()) {
-      if (!_scheduled_owner(c, value.wide_owner()))
-        value.move_wide_to(destination);
+  unsigned cursor = 0;
+  Var key;
+  while (c.exported.try_next_entry(&cursor, &key, &key)) {
+    if (key.is_wide()) {
+      if (!_scheduled_owner(c, key.wide_owner()))
+        key.move_wide_to(destination);
     }
     else if (key is <block> || key is <buffer> || key is <p48>) {
       void *allocation = key.pointer();
@@ -338,7 +359,8 @@ static void _commit_export(Context c) {
       else Scope.move(allocation, destination);
     }
   }
-  foreach (Var key in c.exported.keys()) {
+  cursor = 0;
+  while (c.exported.try_next_entry(&cursor, &key, &key)) {
     if (key is not <scope>) continue;
     Scope storage = key;
     if (!_scheduled_owner(c, storage.parent()))
@@ -347,10 +369,10 @@ static void _commit_export(Context c) {
 }
 
 /* Scope keys mark complete storage moves. Container keys mark visits; raw
-   storage keys and wide-box bit identities record primitive move actions. */
+   storage keys and wide-box identities record primitive move actions. */
 static int _scheduled_owner(Context c, Scope scope) {
   for (; scope; scope = scope.parent())
-    if (c.exported.contains(scope)) return 1;
+    if (_has_export(c, scope)) return 1;
   return 0;
 }
 
@@ -415,25 +437,18 @@ static Var _export_callback(Var value, Context c) => _export_value(c, value);
 /* Moving a whole ownership subtree cannot mark only the visited container:
    its adopted descendants still need recursive canonical-value export. */
 static int _visited(Context c, Var value) {
-  _export_memo(c);
-  if (c.exported.contains(value)) return 1;
-  c.exported.set(value, 1);
-  return 0;
+  return !_record_export(c, value);
 }
 
 static Var _export_wide(Context c, Var v) {
   if (!_owns_scope(c, v.wide_owner())) return v;
-  Map memo = _export_memo(c);
-  Scope scratch = memo;
-  /* Numeric Map equality compares values, so use the encoded box identity
-     as the key and keep its temporary key box under the memo's own scope. */
-  auto (&scratch) memo.set(Var.box_ulong(v.u64), v);
+  _record_export(c, v);
   return v;
 }
 
 /* Each export helper receives the tag selected by _export_value. */
 static String _export_string(Context c, String value) {
-  if (!c.pool || !c.pool.owns(value)) return value;
+  if (!value || !c.pool || !c.pool.owns(value)) return value;
   return String.new_in(c.destination_pool, value, value.len());
 }
 
@@ -449,15 +464,20 @@ static Var _export_storage(Context c, Var v) {
   /* The Bytes arm establishes its tag before storage extraction. */
   void *allocation = v is <bytes> ? v.bytes_payload().block() : v.pointer();
   if (!c.owns(allocation)) return v;
-  if (v is <buffer>) _export_memo(c).set(v, 1);
+  if (v is <buffer>) _record_export(c, v);
   else c.move_block((Block) allocation);
   return v;
 }
 
-static Map _export_memo(Context c) {
-  if (c.exported == NULL) c.exported = Map.new();
-  return c.exported;
+static int _record_export(Context c, Var key) {
+  if (c.exported == NULL) c.exported = c.exported.new_table(2);
+  int inserted;
+  c.exported.get_or_insert(&key, &key, &inserted);
+  return inserted;
 }
+
+static int _has_export(Context c, Var key) =>
+  c.exported != NULL && c.exported.find_index(&key) >= 0;
 
 static int _owns_scope(Context context, Scope owner) {
   if (!context || !owner) return 0;
@@ -509,3 +529,9 @@ static void _register_shutdown(void) {
 static void _shutdown(void) {
   while (current_context) current_context.close();
 }
+
+$region.effect(Context.open, %(summary 1 ()));
+$region.effect(Context.current, %(summary 0 ()));
+$region.effect(Context.close, %(free));
+$region.effect(Context.cleanup, %(free));
+$region.effect(Context.export, %(exit));

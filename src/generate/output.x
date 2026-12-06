@@ -34,12 +34,26 @@ static macro Stmt $fail.generate_file_write(
     work to the compiler and is not idempotent. Failures are reported as
     `emit` diagnostics.
 */
-void Compiler.generate_code(Compiler c, List ast, String dir) {
+void Compiler.generate_code(Compiler c, List ast, String dir) =>
+  c.write_generated_code(ast, dir, NULL);
+
+/** Generates the unit for its final directory. A strict batch supplies a
+    separate staging directory until all its unit analyses succeed. */
+void Compiler.write_generated_code(
+  Compiler c, List ast, String dir, Path staged) {
   ast = _without_trivia(ast);
   String basename = %"$(dir.rstrip("/"))/$(Path.stem(c.filename))";
   List outputs = _generated_code(c, ast, basename);
   String interface = c.source_facts ? NULL : c.interface_text();
   if (interface) outputs = outputs.append(%("$basename.xi" $interface));
+  if (staged) {
+    auto Array pending = [];
+    for (List rest = outputs; rest; rest = rest.cddr()) {
+      pending.push(staged.join(Path.basename(rest.car())));
+      pending.push(rest.cadr());
+    }
+    outputs = pending;
+  }
   _publish_files(c, outputs);
 }
 
@@ -137,14 +151,14 @@ static Array _emit_source(
    times rebuilds nothing from a translation that changed nothing. */
 static void _publish_files(Compiler c, List outputs) {
   List failure = NULL;
-  try Path.publish_files(_changed_files(outputs));
+  try Path.publish_files(Path.changed_files(outputs));
   catch %((!or not-found io-fail) *detail): failure = Error.snapshot(detail);
   if (!failure) return;
   $fail.generate_file_write(c, c.token, failure);
 }
 
-/* The path and text pairs of `outputs` whose file does not hold the text. */
-static List _changed_files(List outputs) {
+/** Returns the path and text pairs whose files need replacement. */
+List Path.changed_files(List outputs) {
   Array changed = [];
   for (List rest = outputs; rest; rest = rest.cddr()) {
     String path = rest.car(), text = rest.cadr();

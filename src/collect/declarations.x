@@ -501,6 +501,8 @@ static int _private_row(Map statics, List key, List family) {
   if (key ~= %(self ?name)) return %(function $name) in statics;
   if (key ~= %("source-node" (arg-names ?name)))
     return %(function $name) in statics;
+  if (key ~= %("source-node" (region-effect ?name)))
+    return $(name) in statics || %(function $name) in statics;
   return key in statics;
 }
 

@@ -125,6 +125,28 @@ List Compiler.parse_basic_identifier(Compiler c) {
   return $(ident);
 }
 
+/** Parses a template method reference `$T.member` or `Type.$member` in
+    expression position, returning `(OWNER MEMBER)`, or NULL when the cursor
+    does not begin one.
+*/
+List Compiler.try_parse_template_method(Compiler c) {
+  if (!c.macro_holes) return NULL;
+  List hole = c.peek_macro_hole();
+  if (hole && hole.assoc(<kind>) == <type> && c.after_hole().type == <.>) {
+    List owner = c.try_parse_macro_slot(<type>);
+    return %(($owner) $(_method_member(c)));
+  }
+  Symbol owner_token = c.peek(0);
+  String owner_spelling = c.token.text;
+  Type owner_type = owner_spelling ? c.sym.get($(owner_spelling)) : NULL;
+  int literal_owner =
+    owner_token.is_builtin_type() || owner_token.is_type_modifier() ||
+    (owner_token == <ident> && owner_type.is_typedef());
+  if (!literal_owner || c.peek(1) != <.> || c.peek(2) != <$>) return NULL;
+  c.next();
+  return %(($owner_spelling) $(_method_member(c)));
+}
+
 // declarators and parameters
 
 module List _declarator(

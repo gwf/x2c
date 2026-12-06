@@ -129,7 +129,8 @@ Moves `block`, its backing allocation, and owned contents into `scope`.
 This preserves the `Block` and `Bytes` pointers and contents while changing
 which `Scope` ends their lifetime. `Context` export calls this method
 instead of assuming a `Block` is one allocation.
-For a nonnull `Block`, raises `<bad-arg>` for a null destination slot, or
+For a nonnull `Block`, raises `<bad-arg>` for a null destination slot,
+`<bad-state>` if an arena allocation cannot change owners, or
 `<alloc-fail>` when an empty slot cannot acquire a `Scope`. Failure leaves
 ownership unchanged.
 
@@ -324,12 +325,21 @@ for source readers but are not supported as user API.
 | Function | Summary |
 | --- | --- |
 | [`x2c_block_bad_arg`](#x2c_block_bad_arg) | Raises `<bad-arg>` for a null handle in an inline Block removal. |
+| [`x2c_block_check_move`](#x2c_block_check_move) | Checks both Block allocations before moving other storage with them. |
 
 ### x2c_block_bad_arg
 
 `void x2c_block_bad_arg(Symbol action)`
 
 Raises `<bad-arg>` for a null handle in an inline Block removal.
+
+Source: `lib/block.x`
+
+### x2c_block_check_move
+
+`void x2c_block_check_move(Block block, Scope *scope)`
+
+Checks both Block allocations before moving other storage with them.
 
 Source: `lib/block.x`
 

@@ -40,7 +40,7 @@ macro Stmt $ffi.callback(Expr $boundary, Expr $failure, Stmt $body) {
   }
 }
 
-static macro Unit $ffi.methods(
+macro Unit $ffi.methods(
   Type $name, Type $native, Expr $release, Name $drop) {
   void $name.close($name handle) {
     if (handle && handle.value) {
@@ -69,23 +69,29 @@ static macro Unit $ffi.methods(
   }
   void $name.cleanup($name handle) { handle.close(); }
   protocol Cleanup($name);
+  $region.effect($name.wrap, %(summary 1 ((0 result))));
+  $region.effect($name.close, %(summary 0 ()));
+  $region.effect($name.free, %(summary 0 ()));
+  $region.effect($name.cleanup, %(summary 0 ()));
 }
 
-static macro Unit $ffi.box(Type $name, Name $unbox) {
+macro Unit $ffi.box(Type $name, Name $unbox) {
   Var $name.var($name handle) => Var.new($var.tag($name), handle);
   $name Var.$unbox(Var value) => ($name) value.pointer();
   protocol Var($name);
+  $region.effect($name.var, %(summary 0 ((0 return))));
+  $region.effect(Var.$unbox, %(summary 0 ((0 return))));
 }
 
-meta List _ffi_methods(
-  String name, Type native, Code release, List boxing,
-  Macro methods, Macro box) {
-  List result = methods(
-    $(name), native, release, x2c_ident(%"_ffi_drop_$name"));
+meta List _ffi_handle_methods(
+  String name, Type native, Code release, List boxing) {
+  List args = $($(name), native, release, x2c_ident(%"_ffi_drop_$name"));
+  List result = $("x2c.template", "ffi.methods", args);
   if (!boxing) return result;
   if (boxing.len() != 1 || Code.value(boxing.car()) != 1)
     x2c_diagnostic_fail("ffi.handle: optional boxing argument must be 1");
-  return $(result, box($(name), x2c_ident(name.lower())));
+  List box = $($(name), x2c_ident(name.lower()));
+  return $(result, $("x2c.template", "ffi.box", box));
 }
 
 /** Wraps a native pointer in a scope-finalized record. The release function
@@ -94,5 +100,5 @@ meta List _ffi_methods(
 macro Unit $ffi.handle(
   Name $name, Type $native, Expr $release, Literal @boxing) {
   typedef struct $name { $native value; } *$name;
-  @_ffi_methods($name, $native, $release, $boxing, $ffi.methods, $ffi.box)
+  @_ffi_handle_methods($name, $native, $release, $boxing)
 }

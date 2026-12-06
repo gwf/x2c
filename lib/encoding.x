@@ -110,6 +110,7 @@ Buffer Buffer.write_code_point(Buffer out, int point) {
   bytes[0] = lead[length] | point;
   return out.write_len(bytes, length);
 }
+$region.effect(Buffer.write_code_point, %(summary 0 ((0 return))));
 
 /** Returns the `String` that encodes the one code point `point` in UTF-8.
     Raises: the causes of `Buffer.write_code_point`.
@@ -151,6 +152,7 @@ String String.base64_decode(String text) {
 */
 Block String.base64_decode_bytes(String text) =>
   _unbase64(_STANDARD, text, "String.base64_decode_bytes");
+$region.effect(String.base64_decode_bytes, %(alloc));
 
 /** Returns the bytes of `text` in the URL-safe base64 alphabet of RFC 4648
     section 5, which writes `-` and `_` for `+` and `/`, without padding.
@@ -181,6 +183,7 @@ String String.base64url_decode(String text) {
 */
 Block String.base64url_decode_bytes(String text) =>
   _unbase64(_URL, text, "String.base64url_decode_bytes");
+$region.effect(String.base64url_decode_bytes, %(alloc));
 
 // hexadecimal
 
@@ -216,6 +219,7 @@ String String.hex_decode(String text) {
 */
 Block String.hex_decode_bytes(String text) =>
   _unhex(text, "String.hex_decode_bytes");
+$region.effect(String.hex_decode_bytes, %(alloc));
 
 // percent-encoding
 

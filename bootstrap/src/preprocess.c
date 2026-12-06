@@ -15,11 +15,11 @@ typedef struct ArmScan{
 }
 ArmScan;
 
-static List _22, _21;
+static List _26, _25;
 
-static String _41, _40, _39, _38, _37, _36, _35, _34, _33, _32, _31, _30, _29, _28, _27, _26, _25, _24, _23, _19, _18, _17, _16, _15, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
+static String _45, _44, _43, _42, _41, _40, _39, _38, _37, _36, _35, _34, _33, _32, _31, _30, _29, _28, _27, _23, _22, _21, _20, _19, _18, _17, _16, _15, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
 
-static Var _20, _14;
+static Var _24, _14;
 
 static int _init_guard_ = 0;
 
@@ -99,29 +99,33 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _16 = String_new("el");
   _17 = String_new("endif");
   _18 = String_new("#");
-  _19 = String_new("#endif");
-  _20 = String_var(_19);
-  _21 = cons(_20, NULL);
-  _22 = cons(_14, _21);
-  _23 = String_new("defined ( <never> )");
-  _24 = String_new("defined <never>");
-  _25 = String_new("ifdef <never>");
-  _26 = String_new("if 0");
-  _27 = String_new("if ( 0 )");
-  _28 = String_new("if defined <never>");
-  _29 = String_new("if defined <never> && ");
-  _30 = String_new(" || ");
-  _31 = String_new("ifndef <never>");
-  _32 = String_new("if ! defined <never>");
-  _33 = String_new("<never>");
-  _34 = String_new(" ");
-  _35 = String_new("__attribute__");
-  _36 = String_new("_");
-  _37 = String_new("packed");
-  _38 = String_new("aligned");
-  _39 = String_new("mode");
-  _40 = String_new("vector_size");
-  _41 = String_new("__declspec");
+  _19 = String_new(" \t\r\n");
+  _20 = String_new("pragma");
+  _21 = String_new("x2c");
+  _22 = String_new("strict-regions");
+  _23 = String_new("#endif");
+  _24 = String_var(_23);
+  _25 = cons(_24, NULL);
+  _26 = cons(_14, _25);
+  _27 = String_new("defined ( <never> )");
+  _28 = String_new("defined <never>");
+  _29 = String_new("ifdef <never>");
+  _30 = String_new("if 0");
+  _31 = String_new("if ( 0 )");
+  _32 = String_new("if defined <never>");
+  _33 = String_new("if defined <never> && ");
+  _34 = String_new(" || ");
+  _35 = String_new("ifndef <never>");
+  _36 = String_new("if ! defined <never>");
+  _37 = String_new("<never>");
+  _38 = String_new(" ");
+  _39 = String_new("__attribute__");
+  _40 = String_new("_");
+  _41 = String_new("packed");
+  _42 = String_new("aligned");
+  _43 = String_new("mode");
+  _44 = String_new("vector_size");
+  _45 = String_new("__declspec");
 }
 
 int Compiler_never_defined(String name){
@@ -320,6 +324,19 @@ String Compiler_preproc_directive(String text){
   return String_strip(String_remove_prefix(String_strip(text, cons(String_var(_6), NULL)), _18), cons(String_var(_6), NULL));
 }
 
+int Compiler_is_strict_regions_pragma(String text){
+  if(! _init_guard_) _file_init_();
+  String body = String_strip(Compiler_preproc_directive(text), cons(String_var(_19), NULL));
+  if(! String_startswith(body, cons(String_var(_20), NULL))) return 0;
+  body = String_remove_prefix(body, _20);
+  if(! String_truth(body) || ! isspace((unsigned char) String_getindex(body, 0))) return 0;
+  body = String_strip(body, cons(String_var(_19), NULL));
+  if(! String_startswith(body, cons(String_var(_21), NULL))) return 0;
+  body = String_remove_prefix(body, _21);
+  if(! String_truth(body) || ! isspace((unsigned char) String_getindex(body, 0))) return 0;
+  return String_equal(String_strip(body, cons(String_var(_19), NULL)), _22);
+}
+
 List Compiler_preproc_within_arms(List arms, List items){
   if(! _init_guard_) _file_init_();
   Array out = Array_new();
@@ -356,7 +373,7 @@ List Compiler_preproc_within_arms(List arms, List items){
     }
 
   }
-  for(unsigned i = List_len(arms);  i;  i --) Array_push(out, List_var(_22));
+  for(unsigned i = List_len(arms);  i;  i --) Array_push(out, List_var(_26));
   return Array_list_free(out);
 }
 
@@ -365,6 +382,7 @@ static List _leading_preproc(Compiler c, int located){
   Token base = c -> tokenizer -> tokens, token = c -> token;
   while(-- token >= base){
     if(token -> type == 35579270086){
+      if(Compiler_is_strict_regions_pragma(token -> text)) continue;
       List directive = cons(_14, cons(String_var(token -> text), NULL));
       int angle = 0;
       if(located && String_truth(Compiler_preproc_include_target(token -> text, &(angle)))) directive = Compiler_anchor_origin(c, directive, token);
@@ -376,6 +394,7 @@ static List _leading_preproc(Compiler c, int located){
 }
 
 static void _directive(ArmScan * s, Token token, size_t i){
+  if(!(* s).hidden && Compiler_is_strict_regions_pragma(token -> text))(* s).c -> strict_regions = 1;
   if((* s).stack != NULL){
     _plain_directive(&((* s)), token, i);
     return;
@@ -416,21 +435,21 @@ static void _plain_directive(ArmScan * s, Token token, size_t i){
 
 static int _plain_open_state(String text){
   String line = _plain_directive_line(Compiler_preproc_directive(text));
-  line = String_replace(line, _23, _24, NULL);
-  if(String_equal(line, _25) || String_equal(line, _26) || String_equal(line, _27) || String_equal(line, _28) ||(String_startswith(line, cons(String_var(_29), NULL)) && !(String_contains(line, _30)))) return 2;
-  return String_equal(line, _31) || String_equal(line, _32);
+  line = String_replace(line, _27, _28, NULL);
+  if(String_equal(line, _29) || String_equal(line, _30) || String_equal(line, _31) || String_equal(line, _32) ||(String_startswith(line, cons(String_var(_33), NULL)) && !(String_contains(line, _34)))) return 2;
+  return String_equal(line, _35) || String_equal(line, _36);
 }
 
 static String _plain_directive_line(String directive){
   Token token = Token_skip_trivia(Compiler_scan_directive(directive));
   Array words = Array_new();
-  for(;  token -> type != 11212;  token = Token_skip_trivia(token + 1)) Array_push(words, Compiler_never_defined(token -> text) ? String_var(_33) : String_var(token -> text));
-  return String_join(_34, Array_list_free(words));
+  for(;  token -> type != 11212;  token = Token_skip_trivia(token + 1)) Array_push(words, Compiler_never_defined(token -> text) ? String_var(_37) : String_var(token -> text));
+  return String_join(_38, Array_list_free(words));
 }
 
 static size_t _code(ArmScan * s, Token token, size_t i){
   if((* s).hidden && token -> type != 40896714 && token -> type != 11703268) token -> type = 7477210024;
-  else if(token -> type == 19147688 && String_equal(token -> text, _35)) return _note_attribute(&((* s)), i);
+  else if(token -> type == 19147688 && String_equal(token -> text, _39)) return _note_attribute(&((* s)), i);
   else if(token -> type == 19147688 && Map_contains((* s).layout, String_var(token -> text))) _mark_layout(&((* s)), i, x2c_var_equal_lane(Map_getindex((* s).layout, String_var(token -> text)), int_var(2)));
   return i;
 }
@@ -468,8 +487,8 @@ static void _note_layout_macro(ArmScan * s, String content){
   for(;  token -> type != 11212;  token = Token_skip_trivia(token + 1)){
     if(token -> type != 19147688) continue;
     int level = 0;
-    if(String_equal(token -> text, _35)) level = _attribute_layout(token);
-    else if(Map_contains(layout, String_var(token -> text))) level = Var_int(Var_convert_at(Map_getindex(layout, String_var(token -> text)), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/preprocess.x",.function = "_note_layout_macro",.line = 362}; & _x2c_gensym_error_site_0; })));
+    if(String_equal(token -> text, _39)) level = _attribute_layout(token);
+    else if(Map_contains(layout, String_var(token -> text))) level = Var_int(Var_convert_at(Map_getindex(layout, String_var(token -> text)), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/preprocess.x",.function = "_note_layout_macro",.line = 380}; & _x2c_gensym_error_site_0; })));
     if(level > value) value = level;
   }
   if(value &&(!(Map_contains(layout, String_var(name -> text))) || x2c_var_order_lane(Map_getindex(layout, String_var(name -> text)), int_var(value)) < 0)) Map_setindex(layout, String_var(name -> text), int_var(value));
@@ -484,12 +503,12 @@ static int _attribute_layout(Token token){
   for(Token t = inner;  t < close;  t ++){
     depth += Symbol_group_step(t -> type);
     if(depth != 1 || t -> type != 19147688) continue;
-    String word = String_strip(t -> text, cons(String_var(_36), NULL));
-    if(String_equal(word, _37)){
+    String word = String_strip(t -> text, cons(String_var(_40), NULL));
+    if(String_equal(word, _41)){
       layout = 1;
       packed = 1;
     }
-    else if(String_equal(word, _38) || String_equal(word, _39) || String_equal(word, _40)) layout = 1;
+    else if(String_equal(word, _42) || String_equal(word, _43) || String_equal(word, _44)) layout = 1;
   }
   if(! layout) return 0;
   return packed ? 2 : 1;
@@ -564,7 +583,7 @@ static int _is_specifier(Symbol type){
 
 static int _is_annotation(Compiler c, String word){
   Var definition;
-  return String_equal(word, _35) || String_equal(word, _41) ||(Map_try_get(c -> object_macros, String_var(word), &(definition)) && x2c_var_equal_lane(definition, Symbol_var(102150700288988)));
+  return String_equal(word, _39) || String_equal(word, _45) ||(Map_try_get(c -> object_macros, String_var(word), &(definition)) && x2c_var_equal_lane(definition, Symbol_var(102150700288988)));
 }
 
 static int _prefix_rank(Var v){

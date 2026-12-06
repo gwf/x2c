@@ -308,6 +308,7 @@ inline int File.putc(File file, int c) => fputc(c, file);
     Returns a nonnegative value on success or EOF on failure.
 */
 inline int File.puts(File file, const char *s) => fputs(s, file);
+$region.effect(File.puts, %(summary 0 ()));
 
 /** Writes one native `int` and returns `w`, or EOF on a short write. */
 inline int File.putw(File file, int w) =>

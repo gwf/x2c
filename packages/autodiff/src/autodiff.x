@@ -42,9 +42,11 @@ struct AdTape {
 
 /** Boxes a node for `Var` participation. */
 meta native Var AdNode.var(AdNode node) => Var.new($var.tag(AdNode), node);
+$region.effect(AdNode.var, %(summary 0 ((0 return))));
 
 /** Unboxes a node from a `Var` produced by `AdNode.var`. */
 meta native AdNode Var.adnode(Var value) => (AdNode) value.pointer();
+$region.effect(Var.adnode, %(summary 0 ((0 return))));
 
 /** Creates an empty tape in the active `Scope`. */
 AdTape AdTape.new(void) {

@@ -4,8 +4,9 @@
 
     A `Scope` owns a group of individually managed allocations. Callers use
     the active scope, target an explicit scope slot, or open and close a
-    nested region. Any block can still be freed, resized, or relinked onto
-    another scope without copying.
+    nested region. Blocks support free and resize. Heap-backed blocks can
+    also move between scopes without copying; slab-backed arena blocks
+    remain with their owner.
 
     Public operations initialize the module on first use, so they are safe
     before the runtime calls `Scope.initialize`. Shutdown runs its hooks
@@ -73,11 +74,26 @@ module typedef struct ScopeName {
   Scope scope, char *name, struct ScopeName *next;
 } *ScopeName;
 
-/* Valid handles point to this first member. The immutable name membership
-   stays private, leaving the public Scope layout unchanged. */
+module typedef struct ScopeSlab {
+  struct ScopeSlab *next;
+  size_t capacity;
+} *ScopeSlab;
+
+_Static_assert(
+  sizeof(struct ScopeSlab) % _Alignof(max_align_t) == 0,
+  "Scope slab header must preserve payload alignment");
+
+module typedef struct ScopeArena {
+  ScopeSlab slabs;
+  char *cursor, *end;
+  size_t live_allocs, live_bytes;
+} *ScopeArena;
+
+/* An arena record owns the trailing ScopeArena in the same allocation. */
 module typedef struct ScopeRecord {
   struct Scope scope;
   ScopeName name;
+  ScopeArena arena;
 } *ScopeRecord;
 
 module typedef struct ScopeThreadState {
@@ -144,3 +160,29 @@ meta native void xfree(void *ptr);
 */
 $x2c.foreign.alias(Scope.memdup)
 meta native void *xmemdup(const void *ptr, size_t size);
+
+$region.effect(Scope.malloc, %(alloc));
+$region.effect(Scope.calloc, %(alloc));
+$region.effect(Scope.memdup, %(alloc));
+$region.effect(Scope.malloc_finalized, %(alloc));
+$region.effect(xmalloc, %(alloc));
+$region.effect(xcalloc, %(alloc));
+$region.effect(xmemdup, %(alloc));
+$region.effect(Scope.realloc, %(alloc moved));
+$region.effect(xrealloc, %(alloc moved));
+$region.effect(Scope.malloc_in, %(alloc slot));
+$region.effect(Scope.calloc_in, %(alloc slot));
+$region.effect(Scope.memdup_in, %(alloc slot));
+$region.effect(Scope.malloc_finalized_in,
+               %(alloc slot));
+$region.effect(Scope.free, %(free scope));
+$region.effect(xfree, %(free scope));
+$region.effect(Scope.destroy, %(close local));
+$region.effect(Scope.cleanup, %(close local));
+$region.effect(Scope.open, %(open scope));
+$region.effect(Scope.close, %(close scope));
+$region.effect(Scope.push, %(open slot));
+$region.effect(Scope.pop, %(close slot));
+$region.effect(Scope.move, %(move));
+$region.effect(Scope.new, %(summary 0 ()));
+$region.effect(Scope.new_named, %(summary 0 ()));

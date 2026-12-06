@@ -19,6 +19,7 @@ meta List _x2c_auto_expand(List);
 meta List _x2c_class_expand(List);
 meta List _x2c_foreign_alias(List, List);
 meta List _x2c_callback_adapt(List, List);
+meta List _x2c_region_effect(List, List);
 
 macro Decorator $scope(Stmt $body, Expr @destination) {
   @_x2c_scope_expand($body, $destination)
@@ -26,6 +27,10 @@ macro Decorator $scope(Stmt $body, Expr @destination) {
 
 macro Decorator $x2c.foreign.alias(Unit $declaration, Expr $native) {
   @_x2c_foreign_alias($declaration, $native)
+}
+
+macro Unit $region.effect(Expr $target, Expr $effect) {
+  @_x2c_region_effect($target, $effect)
 }
 
 macro Expression $x2c.callback.adapt(Expr $target, Expr $source) =>

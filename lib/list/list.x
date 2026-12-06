@@ -50,8 +50,7 @@ List List.cons_in(Pool pool, Var head, List tail) {
   Var existing = pool.lookup((List) &query);
   if (existing is not void) return existing;
   List cell = pool.malloc(sizeof(struct List));
-  cell.car = head;
-  cell.cdr = tail;
+  *cell = query;
   return pool.intern_new(cell, cell);
 }
 
@@ -81,3 +80,12 @@ module {
   "transformations.x",
   "rendering.x",
 }
+
+$region.effect(List.append, %(summary 2 ((0 return) (1 result) (1 return))));
+$region.effect(List.array, %(alloc));
+$region.effect(Array.list_free, %(free pool));
+$region.effect(Iter.list, %(alloc pool));
+$region.effect(List.len, %(summary 0 ()));
+$region.effect(List.car, %(summary 0 (((element 0) return))));
+$region.effect(List.cdr, %(summary 0 (((element 0) return))));
+$region.effect(List.promote, %(exit));

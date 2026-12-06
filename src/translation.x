@@ -68,7 +68,7 @@ static macro Stmt $progress.main_translated(
 // translation requests
 
 static typedef struct Translation {
-  CliRequest request, Frontend frontend, Map unit_dirs;
+  CliRequest request, Frontend frontend, Map unit_dirs, staged_dirs;
   void *context;
   void (*progress)(void *context, String input, int completed);
   int total;
@@ -96,14 +96,51 @@ int translate_request(
      parent collects the preludes once for all of them. */
   if (!t.frontend.load_prelude()) return 1;
   t.frontend.prepare_meta(request.inputs);
-  /* A dump writes one ordered stream to stdout, and inspection modes report
-     per unit, so those stay in this process. The rest may run in parallel. */
-  if (request.jobs > 1 && t.total > 1 && !request.inspects()) {
-    if (_translate_parallel(t)) return 1;
+  if (request.strict_regions && t.total > 1 && !request.inspects()) {
+    Path scratch = Path.temp_dir();
+    defer scratch.remove_tree();
+    t.staged_dirs = {};
+    int index = 0;
+    foreach (String input in request.inputs) {
+      Path dir = scratch.join(%"$(index++)");
+      dir.make_dirs();
+      t.staged_dirs[input] = dir;
+    }
+    if (_translate_inputs(t)) return 1;
+    _publish_strict_batch(t);
   }
-  else _translate_serial(t);
+  else if (_translate_inputs(t)) return 1;
   if (!progress && !request.inspects()) _report(t, started_at);
   return 0;
+}
+
+/* Inspection writes one ordered stream in the parent. Other requests can
+   distribute units over persistent workers. */
+static int _translate_inputs(Translation &t) {
+  if (t.request.jobs > 1 && t.total > 1 && !t.request.inspects())
+    return _translate_parallel(t);
+  return _translate_serial(t);
+}
+
+/* Every unit passed strict analysis. Use the same changed-file publication
+   as a single translation, with depfile targets in their final directory. */
+static void _publish_strict_batch(Translation &t) {
+  foreach (String input in t.request.inputs) {
+    String stem = Path.stem(input);
+    Path dir = t.staged_dirs[input];
+    Path target = _output_dir(t, input);
+    auto Array outputs = [];
+    foreach (String suffix in %("c" "h" "xi" "d")) {
+      String file = %"$stem.$suffix";
+      Path staged = dir.join(file);
+      if (!staged.is_file()) continue;
+      Path final = suffix == "d" && t.request.dep_file
+        ? t.request.dep_file : target.join(file);
+      outputs.push(final);
+      outputs.push(staged.read_text());
+    }
+    Path.publish_files(Path.changed_files(outputs));
+  }
 }
 
 /** Prints the translate command that writes `inputs` to `out_dir`, as
@@ -113,6 +150,7 @@ int translate_request(
 void translate_print_command(CliRequest request, String out_dir, List inputs) {
   Array args = auto ["--out-dir", out_dir];
   if (request.source_map) args.push("--source-map");
+  if (request.strict_regions) args.push("--strict-regions");
   if (request.cpp_expansion) args.push("--cpp");
   if (request.live_symbols) args.push("--live-symbols");
   if (request.cpp_symbols) args.push("--cpp-symbols");
@@ -625,20 +663,23 @@ static void _show(Workers &w) {
   }
 }
 
-static void _translate_serial(Translation &t) {
+static int _translate_serial(Translation &t) {
   int done = 0;
   foreach (String input in t.request.inputs) {
     if (t.progress) t.progress(t.context, input, 0);
     else report_progress(<translate>, done, t.total, input);
-    if (_translate(t, input)) exit(1);
+    if (_translate(t, input)) return 1;
     done++;
     if (t.progress) t.progress(t.context, input, 1);
     else report_progress(<translate>, done, t.total, input);
   }
+  return 0;
 }
 
 static int _translate(Translation &t, String input) =>
-  _translate_unit(t.frontend, input, _output_dir(t, input));
+  _translate_unit(
+    t.frontend, input, _output_dir(t, input),
+    t.staged_dirs ? t.staged_dirs[input].str() : NULL);
 
 // translating a unit
 
@@ -646,7 +687,7 @@ static int _translate(Translation &t, String input) =>
    and 1 on failure so persistent workers can continue to later units. An
    inspection prints its stage and returns 0. */
 static int _translate_unit(
-  Frontend frontend, String filename, String output_dir) {
+  Frontend frontend, String filename, String output_dir, Path staged) {
   CliRequest request = frontend.request;
   Symbol dump = request.dump;
   ParsedUnit unit;
@@ -672,11 +713,11 @@ static int _translate_unit(
     ast = c.transform(c.generate_protocol_adapters(unit.ast));
     if (c.error_count()) return _fail(c);
     if (_inspect_transformed(c, ast, dump)) return 0;
-    c.generate_code(ast, output_dir);
+    c.write_generated_code(ast, output_dir, staged);
   }
   catch %(malformed *): return _fail(c);
   if (c.error_count()) return _fail(c);
-  if (!c.write_depfile(request, filename, output_dir)) return 1;
+  if (!c.write_depfile(request, filename, output_dir, staged)) return 1;
   // A unit that reaches here has no errors, so any diagnostic is a warning.
   return request.fatal_warnings && c.diagnostics() ? 1 : 0;
 }

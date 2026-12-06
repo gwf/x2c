@@ -151,6 +151,9 @@ static typedef struct Failure { Symbol step, int error; } Failure;
     ```
 */
 meta native Job List.job(List command) => Job.new(command);
+$region.effect(List.job, %(alloc final));
+$region.effect(Job.var, %(summary 0 ((0 return))));
+$region.effect(Var.job, %(summary 0 ((0 return))));
 
 /** Adds each command after the last stage of `job`, reading that stage's
     output, and returns the job. Each command is a List; a pipeline adds
@@ -288,6 +291,7 @@ meta native Job Job.start(Job job) {
   if (!job.started) _start(job);
   return job;
 }
+$region.effect(Job.start, %(summary 0 ((0 return))));
 
 /** Terminates and reaps a job that is still running: `SIGTERM`, then
     `SIGKILL` to any stage still running a second later.

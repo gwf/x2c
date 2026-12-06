@@ -304,6 +304,29 @@ static macro Stmt $fail.parse_alias_function(
     <type>, "foreign alias native target is not a function",
     $site, %"type: $(Type.spelling($native_type))");
 
+static macro Stmt $fail.parse_region_effect_target(Expr $c, Expr $site) =>
+  $c.report_error(
+    <parse>, "region effect target must be a direct function identifier",
+    $site);
+
+static macro Stmt $fail.parse_region_effect_function(
+  Expr $c, Expr $site, Expr $target_type) =>
+  $c.report_error(
+    <type>, "region effect target is not a function",
+    $site, %"type: $(Type.spelling($target_type))");
+
+static macro Stmt $fail.parse_region_effect_invalid(
+  Expr $c, Expr $site, Expr $datum) =>
+  $c.report_error(
+    <parse>, "invalid region effect contract",
+    $site, %"effect: $(($datum is void) ? "non-literal" : $datum.repr())");
+
+static macro Stmt $fail.parse_region_effect_conflict(
+  Expr $c, Expr $site, Expr $name, Expr $prior, Expr $datum) =>
+  $c.report_error(
+    <parse>, %"conflicting region effect for '$($name)'",
+    $site, %"prior: $($prior.repr()), declared: $($datum.repr())");
+
 static macro Stmt $fail.parse_reference_placement(Expr $c, Expr $site) =>
   $c.report_error(
     <type>, "transparent references are only supported on parameters",

@@ -143,6 +143,12 @@ module void _record_free(size_t size) {
   _record_live_remove(size);
 }
 
+module void _record_arena_release(size_t count, size_t bytes) {
+  if (!scope_accounting) return;
+  atomic_fetch_add(&scope_free_calls, count);
+  if (bytes) _record_live_remove(bytes);
+}
+
 static void _record_request(size_t size) {
   atomic_fetch_add_explicit(
     &scope_requested_bytes, size, memory_order_relaxed);
@@ -185,10 +191,10 @@ module void _report_leaks(void) {
 }
 
 static size_t _allocation_count(Scope s) {
-  size_t count = 0;
-  for (ScopeAlloc alloc = s ? s.first : NULL; alloc;
-       alloc = alloc.next)
-    count++;
+  if (!s) return 0;
+  ScopeArena arena = ((ScopeRecord) s).arena;
+  size_t count = arena ? arena.live_allocs : 0;
+  for (ScopeAlloc alloc = s.first; alloc; alloc = alloc.next) count++;
   return count;
 }
 

@@ -534,6 +534,23 @@ macro Unit $array.sequence(Type $array, Type $element, Expr $zero,
   Self $array.reverse(Self array) {
     return array.reverse_elements();
   }
+
+  $region.effect($array.new, %(alloc));
+  $region.effect($array.copy, %(alloc));
+  $region.effect($array.getslice, %(alloc));
+  $region.effect($array.remslice, %(alloc));
+  $region.effect($array.splice, %(alloc));
+  $region.effect($array.concat, %(alloc));
+  $region.effect($array.push, %(summary 0 ((1 return) (1 (param 0)))));
+  $region.effect($array.unshift,
+    %(summary 0 ((1 return) (1 (param 0)) (1 unknown))));
+  $region.effect($array.insert,
+    %(summary 0 ((2 return) (2 (param 0)) (2 unknown))));
+  $region.effect($array.take_last, %(summary 0 (((element 0) return))));
+  $region.effect($array.shift, %(summary 0 (((element 0) return))));
+  $region.effect($array.remove, %(summary 0 (((element 0) return))));
+  $region.effect($array.setslice, %(summary 0 ((0 return))));
+  $region.effect($array.reverse, %(summary 0 ((0 return))));
 }
 
 macro Unit $array.search(Type $array, Type $element, Literal $owner,
@@ -701,6 +718,9 @@ macro Unit $array.typed.observe(
     array.write_repr(out);
     return out.str_free();
   }
+
+  $region.effect($family.write_str, %(summary 0 ((1 return))));
+  $region.effect($family.write_repr, %(summary 0 ((1 return))));
 }
 
 macro Unit $array.typed.iterate(Type $array, Type $element, Name $unbox) {
@@ -730,6 +750,7 @@ macro Unit $array.typed.iterate(Type $array, Type $element, Name $unbox) {
     return Iter_init(dest, array, _next, 0);
   }
 
+  $region.effect($array.iter, %(summary 0 ((0 (param 1)) (1 return))));
 }
 
 macro Unit $array.box(Type $family, Type $element, Literal $owner,
@@ -753,6 +774,7 @@ macro Unit $array.box(Type $family, Type $element, Literal $owner,
     return result = boxed;
   }
 
+  $region.effect($family.array, %(alloc));
 }
 
 macro Unit $array.typed.box(Type $family, Type $element, Literal $owner) {
@@ -831,6 +853,13 @@ macro Unit $array.typed.publish(Type $array, Type $element, Name $unbox,
   protocol Block($array);
   protocol Iter($array);
   protocol Var($array) tag $tag;
+
+  $region.effect($array.var, %(summary 0 ((0 return))));
+  $region.effect($array.block, %(summary 0 ((0 return))));
+  $region.effect(Var.$unbox, %(summary 0 ((0 return))));
+  $region.effect(Array.$unbox, %(alloc));
+  void $array.free($array);
+  $region.effect($array.free, %(free));
 }
 
 macro Unit $array.checked_reader(Type $array, Type $element, Literal $owner,
@@ -873,6 +902,9 @@ macro Unit $array.typed.index(Type $array, Type $element) {
   inline $element $array.setindex($array array, int index, $element value) {
     return (($element *) array.bytes)[index] = value;
   }
+
+  $region.effect($array.getindex, %(summary 0 (((element 0) return))));
+  $region.effect($array.setindex, %(summary 0 ((2 return) (2 (param 0)))));
 }
 
 macro Unit $array.typed.family(Type $family, Type $element, Literal $zero,
@@ -951,6 +983,10 @@ macro Unit $array.packed.protocols(Type $family) {
   protocol Block($family);
   protocol Container($family);
   protocol Index($family);
+
+  $region.effect($family.block, %(summary 0 ((0 return))));
+  void $family.free($family);
+  $region.effect($family.free, %(free));
 }
 
 macro Unit $array.packed.contains(Type $family) {

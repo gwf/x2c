@@ -64,7 +64,8 @@ Source: `lib/buffer.x`
 
 Moves `buf` and both owned `Block`s into `scope`, keeping their identities.
 Their lifetime then ends with the destination `Scope` unless freed earlier.
-For a nonnull `Buffer`, raises `<bad-arg>` for a null destination slot, or
+For a nonnull `Buffer`, raises `<bad-arg>` for a null destination slot,
+`<bad-state>` if an arena allocation cannot change owners, or
 `<alloc-fail>` when an empty slot cannot acquire a `Scope`. Failure leaves
 ownership unchanged.
 

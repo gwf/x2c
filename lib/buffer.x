@@ -30,6 +30,7 @@ typedef struct Buffer {
 } *Buffer;
 
 $cleanup.by(Buffer, free);
+$region.effect(Buffer.cleanup, %(free));
 
 #include "exception.x"
 #include "scope/scope.x"
@@ -324,12 +325,15 @@ meta native Self Buffer.clear(Self buf) {
 
 /** Moves `buf` and both owned `Block`s into `scope`, keeping their identities.
     Their lifetime then ends with the destination `Scope` unless freed earlier.
-    For a nonnull `Buffer`, raises `<bad-arg>` for a null destination slot, or
+    For a nonnull `Buffer`, raises `<bad-arg>` for a null destination slot,
+    `<bad-state>` if an arena allocation cannot change owners, or
     `<alloc-fail>` when an empty slot cannot acquire a `Scope`. Failure leaves
     ownership unchanged.
 */
 void Buffer.move_to(Buffer buf, Scope *scope) {
   if (buf == NULL) return;
+  x2c_scope_check_move(buf, scope);
+  x2c_block_check_move(buf.indents, scope);
   buf.content.move_to(scope);
   buf.indents.move_to(scope);
   Scope.move(buf, scope);
@@ -342,6 +346,24 @@ void Buffer.free(Buffer buf) {
   buf.indents.free();
   xfree(buf);
 }
+
+$region.effect(Buffer.new, %(alloc));
+$region.effect(Buffer.free, %(free));
+$region.effect(Buffer.move_to, %(move));
+$region.effect(Buffer.reserve, %(summary 0 ((0 return))));
+$region.effect(Buffer.clear, %(summary 0 ((0 return))));
+$region.effect(Buffer.write_len, %(summary 0 ((0 return))));
+$region.effect(Buffer.write, %(summary 0 ((0 return))));
+$region.effect(Buffer.write_char, %(summary 0 ((0 return))));
+$region.effect(Buffer.write_repeat, %(summary 0 ((0 return))));
+$region.effect(Buffer.unwrite, %(summary 0 ((0 return))));
+$region.effect(Buffer.pad, %(summary 0 ((0 return))));
+$region.effect(Buffer.newline, %(summary 0 ((0 return))));
+$region.effect(Buffer.indent, %(summary 0 ((0 return))));
+$region.effect(Buffer.newline_indent, %(summary 0 ((0 return))));
+$region.effect(Buffer.push, %(summary 0 ((0 return))));
+$region.effect(Buffer.pop, %(summary 0 ((0 return))));
+$region.effect(Buffer.printf, %(summary 0 ((0 return))));
 
 // writing
 

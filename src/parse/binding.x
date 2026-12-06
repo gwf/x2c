@@ -235,6 +235,8 @@ static List _bind_form(Compiler c, List input, Symbol context, int pending) {
       return _bind_assert(c, test, message);
     case %(falias ?decl ?native_syntax) if (unit):
       return _bind_alias(c, decl, native_syntax);
+    case %(region-effect ?target ?effect) if (unit):
+      return _bind_region_effect(c, target, effect);
     case %(!set ?expr (expr *)) if (context == <expression>):
       return _resolve(c, expr);
     case %((!or ?tag declare decl typedef)
