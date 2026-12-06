@@ -20,6 +20,8 @@ module List _unary(Resolve &r, Var operator, List operand) {
       lhs_type.car() != <&>) return lhs;
   if (lhs_type === %(<macro-expr>))
     return %(expr (<macro-expr>) (op $operator $lhs));
+  List rule = _unary_rule(r, operator, lhs, <op>);
+  if (rule) return rule;
   List lowered = operator == <->
     ? _protocol_operator_expression(r.c, operator, lhs, NULL) : NULL;
   if (lowered) return lowered;
@@ -56,10 +58,21 @@ module List _postfix(Resolve &r, Var operator, List operand) {
     $fail.expressions_optional_ref_unchecked(r.c, r.origin);
   if (operand_type === %(<macro-expr>))
     return %(expr (<macro-expr>) (postfix $operator $operand));
+  List rule = _unary_rule(r, operator, operand, <postfix>);
+  if (rule) return rule;
   if (r.c.sym.is_var_type(operand_type))
     _check_dynamic_target(r.c, operand, r.origin);
   if (_builtin_index_lvalue(r.c, operand)) operand_type = %("Var");
   return %(expr $operand_type (postfix $operator $operand));
+}
+
+static List _unary_rule(Resolve &r, Var operator, List operand, Symbol form) {
+  if (!r.c.user_node_rewrites || !(<unary> in r.c.user_node_rewrites) ||
+      r.c.sym.is_var_type(operand.cadr())) return NULL;
+  Var key = form == <postfix> ? %(postfix $operator) : operator;
+  if (!r.c.has_rewrites(<unary>, key)) return NULL;
+  List source = %(expr () ($form $operator $operand));
+  return r.c.rewrite(<unary>, key, source, <expression>, NULL, r.origin);
 }
 
 module List _conditional(
@@ -172,7 +185,18 @@ module List _binary_expression(
   if (lhs_type === %(<macro-expr>) ||
       rhs_type === %(<macro-expr>))
     return %(expr (<macro-expr>) (op $operator $lhs $rhs));
-  if (operator.is_assignment_op()) {
+  int assignment = operator.is_assignment_op();
+  int open = !assignment || (c.user_node_rewrites &&
+    <assignment> in c.user_node_rewrites &&
+    lhs.caddr().list().car() != <index>);
+  if (open &&
+      c.rewrite_rules && c.has_rewrites(<binary>, operator)) {
+    List source = %(expr () (op $operator $lhs $rhs));
+    List rewritten = c.rewrite(
+      <binary>, operator, source, <expression>, NULL, origin);
+    if (rewritten) return rewritten;
+  }
+  if (assignment) {
     if (operator != <=> &&
         (c.sym.is_var_type(lhs_type) || c.sym.is_var_type(rhs_type)))
       _check_dynamic_target(c, lhs, origin);
@@ -185,12 +209,6 @@ module List _binary_expression(
         !(c.meta_body && c.sym.is_named_value_type(type, "Func")))
       rhs = c.convert_expression(rhs, type);
     return %(expr $type (op $operator $lhs $rhs));
-  }
-  if (c.rewrite_rules && c.has_rewrites(<binary>, operator)) {
-    List source = %(expr () (op $operator $lhs $rhs));
-    List rewritten = c.rewrite(
-      <binary>, operator, source, <expression>, NULL, origin);
-    if (rewritten) return rewritten;
   }
   if (operator == <in>) {
     rhs = c.promote_string_literal(rhs);

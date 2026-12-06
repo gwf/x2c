@@ -100,32 +100,47 @@ int Compiler.public_native_function(
 
 // refusing a call
 
-/** Reports at `site` that the group function `name` cannot run at compile
-    time when its result is a struct or union, as determined from its type
-    alone.
-*/
+/** Rejects a record whose fields cannot cross the helper pipe. */
 void Compiler.refuse_record_meta_call(Compiler c, String name, Token site) {
-  String missing = c.meta_call_missing(name);
-  if (missing.startswith("a struct")) c.refuse_meta_call(name, site, missing);
+  String reason = _record_problem(c, _group_type(c, name));
+  if (reason) c.refuse_meta_call(name, site, reason);
 }
 
-/** Returns why the group function `name` has no compile-time entry, from
-    its type.
-*/
+/** Returns why the group function `name` has no compile-time entry. */
 String Compiler.meta_call_missing(Compiler c, String name) {
-  Type type = NULL;
-  foreach (List entry in c.meta_group)
-    match (entry) case %(function ? ?(String target) ?(Type own)):
-      if (target == name) type = own;
-  Type result = type ? type.apply() : NULL;
-  if (result && !c.sym.is_var_type(result)) result = c.sym.resolve_key(result);
-  if (result && result.is_aggregate())
-    return "a struct or union result has no compile-time value; return its "
-           "fields as a List or Map";
-  if (result && result.is_pointer())
+  Type type = _group_type(c, name);
+  String reason = _record_problem(c, type);
+  if (reason) return reason;
+  if (type && c.sym.resolve_key(type.apply()).is_pointer())
     return "an address result has no compile-time value; return data built "
            "from the pointed-to values";
   return "the function is not in the unit's staged group";
+}
+
+static Type _group_type(Compiler c, String name) {
+  foreach (List entry in c.meta_group)
+    match (entry) case %(function ? ?(String target) ?(Type own)):
+      if (target == name) return own;
+  return NULL;
+}
+
+module String _record_problem(Compiler c, Type type) {
+  if (!type) return NULL;
+  List params = type.car().list().cadr();
+  if (_unsupported_record(c, type.cdr()))
+    return "result is a union or contains a field without a "
+           "compile-time value";
+  foreach (Type param in params)
+    if (_unsupported_record(c, param))
+      return "parameter is a union or contains a field without a "
+             "compile-time value";
+  return NULL;
+}
+
+static int _unsupported_record(Compiler c, Type type) {
+  Type record = c.sym.resolve_key(type);
+  return record.is_aggregate() && !c.sym.is_var_type(type) &&
+    !c.meta_pod_struct(type);
 }
 
 /** Reports at `site` that the `meta` function `name` cannot run at compile

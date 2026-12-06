@@ -17,7 +17,7 @@ static keyword loop $private.loop;
 */
 List Compiler.initializer_rows(
   Compiler c, Type root, List items, List target) {
-  List scalar = _scalar_rows(c, root, items, target);
+  List scalar = target ? _scalar_rows(c, root, items, target) : NULL;
   if (scalar) return scalar;
   Array rows = [];
   List first_path = _first_path(c, root, NULL);
@@ -244,7 +244,13 @@ static int _next_index(
     : increment;
   List next = cons(%($owner index $index $type ()), parent);
   if (!dimension) { states.push(%($condition $next 1)); return 1; }
-  if (known_index && _literal_integer(dimension, count)) {
+  int known_count = _literal_integer(dimension, count);
+  if (!known_count && !target) {
+    Var value = c.meta_integer(dimension);
+    known_count = value.is_integer();
+    if (known_count) count = value.integer();
+  }
+  if (known_index && known_count) {
     if (at + 1 < count) { states.push(%($condition $next 1)); return 1; }
     return 0;
   }

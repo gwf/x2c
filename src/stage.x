@@ -45,6 +45,91 @@ static macro Stmt $fail.stage_function_only(
 /** Evaluates a nested `$` call among a call's arguments. */
 static typedef Var (*MetaCall)(Compiler c, List expression, Token site);
 
+/* Returns the declared fields for a record that can cross the helper pipe.
+   Runtime handles use the existing datum representation at every depth. */
+List Compiler.meta_pod_struct(Compiler c, Type type) {
+  if (!type || c.sym.is_var_type(type)) return NULL;
+  Type record = c.sym.resolve_key(type);
+  if (record.is_array()) {
+    Var count = c.meta_integer(record.car().list().cadr());
+    if (!count.is_integer() || count.integer() < 1 ||
+        !_pod_field(c, record.cdr()))
+      return NULL;
+    return %(elements $count $(record.cdr()));
+  }
+  if (!record || record.car() != <struct>) return NULL;
+  List fields = c.sym.field_order(record);
+  foreach (List row in fields.cdr())
+    if (!row.car() || !_pod_field(c, row.cadr())) return NULL;
+  return fields;
+}
+
+/** Enumerates a fixed array only when a staged value needs its elements. */
+List Compiler.meta_pod_members(List shape) {
+  if (shape.car() == <fields>) return shape.cdr();
+  Array members = [];
+  long count = shape.cadr().integer();
+  for (long i = 0; i < count; i++) members.push($(i, shape.caddr()));
+  return members.list_free();
+}
+
+static int _pod_field(Compiler c, Type type) =>
+  c.meta_pod_scalar(type) || _meta_handle(c, type) ||
+  c.meta_pod_struct(type);
+
+/** Returns the arithmetic type for an enum, bit-field or boolean. */
+Type Compiler.meta_pod_scalar(Compiler c, Type type) {
+  if (type.is_bitfield()) type = type.cdr();
+  if (c.sym.is_named_value_type(type, "Symbol")) return NULL;
+  Type scalar = c.sym.resolve_key(type);
+  if (scalar.is_enum()) return %(long long);
+  if (scalar === %("bool") || scalar === %("_Bool")) return %(int);
+  return c.sym.resolve_numeric_type(type);
+}
+
+/** Returns the value of a constant integral initializer or array extent. */
+Var Compiler.meta_integer(Compiler c, List expression) {
+  match (expression) {
+    case %(expr ? (ident (?name))):
+      return _enum_number(c, c.sym.lookup($(name), NULL));
+    case %(expr ? (ident ?binding)): return _enum_number(c, binding);
+    case %(expr ? $($grouped(?inner))): return c.meta_integer(inner);
+    case %(expr ? (op (!or ?operator - + ~) ?inner)): {
+      Var value = c.meta_integer(inner);
+      if (!value.is_integer()) return void;
+      if (operator == <->) return value.binary(<*>, -1);
+      if (operator == <~>) return value.binary(<^>, -1);
+      return value;
+    }
+    case %(expr ? (op ?operator ?left ?right)): {
+      Var a = c.meta_integer(left), b = c.meta_integer(right);
+      if (a.is_integer() && b.is_integer()) return a.binary(operator, b);
+      return void;
+    }
+    case %(?(String spelling)):
+      return Type.numeric_literal_value(%(int), spelling);
+  }
+  return expression ? c.folded_constant(expression) : void;
+}
+
+static Var _enum_number(Compiler c, List binding) {
+  match (c.fact(%(enum-value $binding))) {
+    case %(first): return 0;
+    case %(next ?previous): {
+      Var base = _enum_number(c, previous);
+      return base.is_integer() ? base.binary(<+>, 1) : void;
+    }
+    case %(value ?value): return c.meta_integer(value);
+  }
+  return void;
+}
+
+static String _meta_handle(Compiler c, Type type) {
+  foreach (String name in %("String" "Symbol" "List" "Array" "Map" "Var"))
+    if (c.sym.is_named_value_type(type, name)) return name;
+  return NULL;
+}
+
 // arguments of a `$` call
 
 /** Returns the value the argument expression `node` of a `$` call passes to
@@ -65,6 +150,12 @@ Var Compiler.meta_argument(
       return MetaContext.source_description(captured);
   }
   match (node) {
+    case %(expr ? (cast ? (expr ? (composite (commas *items)))))
+      if (c.meta_pod_struct(want)):
+        return _pod_argument(c, want, items, site, call);
+    case %(expr ? (composite (commas *items)))
+      if (c.meta_pod_struct(want)):
+        return _pod_argument(c, want, items, site, call);
     case %(expr ? (meta-cap ?captured)):
       value = _captured_value(c, captured, want);
     case %(expr ? $($grouped(?inner))):
@@ -97,6 +188,80 @@ Var Compiler.meta_argument(
   }
   if (value is void) value = _name_syntax(c, node, site);
   return _scalar_value(c, value, want);
+}
+
+/* The initializer cursor handles positional, designated and elided braces. */
+static List _pod_argument(
+  Compiler c, Type type, List items, Token site, MetaCall call) {
+  Var record = _pod_zero(c, type);
+  foreach (List row in c.initializer_rows(type, items, NULL)) {
+    List cases = row.cadr();
+    (List condition, List path, Type target, List input) = cases.car();
+    if (!target) $fail.stage_argument_constant(c, site);
+    Var member = _pod_input(c, input, target, site, call);
+    if (c.sym.is_var_type(target)) member = member is void ? %() : $(member);
+    record = _pod_replaced(c, record, path.reverse(), member);
+  }
+  return record;
+}
+
+static Var _pod_input(
+  Compiler c, List node, Type type, Token site, MetaCall call) {
+  match (node) {
+    case %(expr ("Var") (literal ? "void")): return void;
+    case %(expr ? (array *items)): {
+      Array array = [];
+      foreach (List item in items)
+        array.push(_pod_input(c, item, NULL, site, call));
+      return array;
+    }
+    case %(expr ? (map *entries)): {
+      Map map = {};
+      foreach (List entry in entries) {
+        Var key = _pod_input(c, entry.cadr(), NULL, site, call);
+        map[key] = _pod_input(c, entry.caddr(), NULL, site, call);
+      }
+      return map;
+    }
+    case %(expr ? (ident ?binding)): {
+      Var value = _enum_number(c, binding);
+      if (value.is_integer()) return value;
+    }
+  }
+  return c.meta_argument(node, type, site, call);
+}
+
+static Var _pod_zero(Compiler c, Type type) {
+  List fields = c.meta_pod_struct(type);
+  if (fields) {
+    Array values = fields.car() == <fields> ? ["x2c.record"] : [];
+    foreach (List field in Compiler.meta_pod_members(fields))
+      values.push(_pod_zero(c, field.cadr()));
+    return values.list_free();
+  }
+  if (c.sym.is_var_type(type)) return $(Var.null());
+  if (c.sym.is_named_value_type(type, "List")) return %();
+  if (c.sym.is_named_value_type(type, "Symbol")) return (Symbol) 0;
+  if (_meta_handle(c, type)) return Var.null();
+  return _scalar_value(c, 0, c.meta_pod_scalar(type));
+}
+
+static Var _pod_replaced(Compiler c, Var record, List path, Var member) {
+  if (!path) return member;
+  List frame = path.car();
+  Array values = record.list();
+  int index = 0;
+  if (frame.cadr() == <index>)
+    index = c.meta_integer(frame.caddr()).integer();
+  else {
+    index = 1;
+    foreach (List field in c.sym.field_order(frame.car()).cdr()) {
+      if (field.car() == frame.caddr()) break;
+      index++;
+    }
+  }
+  values[index] = _pod_replaced(c, values[index], path.cdr(), member);
+  return values.list_free();
 }
 
 // folded constants
@@ -171,6 +336,32 @@ static void _literal_piece(Buffer text, char *at, int length, int &ended) {
 */
 List Compiler.meta_value_expression(
   Compiler c, Type declared, Var value, Token site) {
+  List fields = value is <list> && declared
+    ? c.meta_pod_struct(declared) : NULL;
+  if (fields) {
+    int array = fields.car() == <elements>;
+    _refuse(c, value, site);
+    List members = array ? value.list() : value.list().cdr();
+    Array initial = [];
+    foreach (List field in Compiler.meta_pod_members(fields)) {
+      Type type = field.cadr();
+      Var member = members.car();
+      List code;
+      if (c.sym.is_var_type(type))
+        code = member.is_nil() ? $!Var{ void }
+          : c.meta_value_expression(type, member.list().car(), site);
+      else {
+        Type scalar = c.meta_pod_scalar(type);
+        if (c.sym.resolve_key(type).is_enum())
+          scalar = Macro.number_type(member);
+        code = member.is_null() ? $!int{ 0 }
+          : c.meta_value_expression(scalar ? scalar : type, member, site);
+      }
+      initial.push(array ? code : %(dotinit ($(field.car())) $code));
+      members = members.cdr();
+    }
+    return c.pod_literal(declared, initial.list_free());
+  }
   if (value is not <list>) _refuse(c, value, site);
   Type type = declared ? declared : Macro.number_type(value);
   if (value is <list> && c.sym.is_named_value_type(declared, "Macro")) {
@@ -194,6 +385,13 @@ List Compiler.meta_value_expression(
     return %(expr ("Symbol") (literal ("Symbol")
                   $(value.symbol().str()) $(value.symbol())));
   return NULL;
+}
+
+/** Makes a C99 compound literal from native field initializers. */
+List Compiler.pod_literal(Compiler c, Type type, List values) {
+  List initializer = %(expr () (composite (commas @values)));
+  return c.sym.resolve_key(type).is_array()
+    ? initializer : %(expr $type (cast $type $initializer));
 }
 
 // compile-time-only functions

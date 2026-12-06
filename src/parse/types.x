@@ -411,10 +411,9 @@ static List _publish_aggregate_type(
   }
   else {
     c.sym.set(%(@type "enumerators"), $(@type, members).type_from_ast());
-    if (!layout && _enum_fits_int(type, members)) {
+    if (!layout && _enum_fits_int(type, members))
       c.sym.set(%(@type "int-range"), %(int));
-      _record_enum_values(c, members);
-    }
+    _record_enum_values(c, members);
   }
   return $(tag, name, body);
 }

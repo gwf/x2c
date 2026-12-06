@@ -327,7 +327,8 @@ static List _entry(
   List resets = _resets(c, initials);
   List reset = c.initializer_function(
     %(void), c.sym.introduce(%"x2c_module_reset$suffix"), resets);
-  List table = _targets(c, _named(c, reset), functions);
+  Array adapters = [];
+  List table = _targets(c, _named(c, reset), functions, adapters);
   List stamp_binding = c.sym.introduce(%"x2c_module_stamp$suffix");
   String literal = %"\"$stamp\"";
   return %(
@@ -335,6 +336,7 @@ static List _entry(
       (bindings (op = (bind $stamp_binding ((dim)))
                      (expr (* char) (literal (* char) $literal)))))
     $reset
+    @(adapters.list_free())
     $(c.initializer_function(
       %("Map"), c.sym.introduce(%"x2c_module_targets$suffix"),
       %((return ("Map") $table)))));
@@ -419,7 +421,7 @@ static List _named(Compiler c, List reset) {
 
 /* The target table uses ordinary Func adapters, including native object
    parameters. Signatures without an adapter stay native-only. */
-static List _targets(Compiler c, List named, List functions) {
+static List _targets(Compiler c, List named, List functions, Array adapters) {
   Array entries = [];
   if (c.meta_build)
     entries.push(
@@ -427,12 +429,135 @@ static List _targets(Compiler c, List named, List functions) {
         $(c.cache_literal_list(functions))));
   foreach (List row in named) {
     (String name, List binding, Type type) = row;
-    List function = NULL;
-    try function = c.convert_expression(
-      %(expr $type (ident $binding)), %("Func"));
-    catch %(malformed *): continue;
+    if (_record_problem(c, type)) continue;
+    List function = _pod_target(c, binding, type, adapters);
+    if (!function) {
+      try function = c.convert_expression(
+        %(expr $type (ident $binding)), %("Func"));
+      catch %(malformed *): continue;
+    }
     entries.push(%(map-entry $($!String{ $name }) $function));
   }
   Macro shape = $map_value;
   return c.rebuild_expression(%("Map"), shape(entries.list_free()));
 }
+
+/* Only a POD signature needs a field-tree adapter. Keep its source signature
+   on the Func so ordinary call-site arity and native binding checks apply. */
+static List _pod_target(Compiler c, List binding, Type type, Array adapters) {
+  List params = type.car().list().cadr();
+  Type result = type.cdr();
+  int pod = !!c.meta_pod_struct(result);
+  foreach (Type param in params) if (c.meta_pod_struct(param)) pod = 1;
+  if (!pod) return NULL;
+  List name = c.sym.introduce(c.fresh_name("pod_call"));
+  List fn = c.sym.introduce(c.fresh_name("pod_function"));
+  List argv = c.sym.introduce(c.fresh_name("pod_args"));
+  List fn_value = %(expr ("Func") (ident $fn));
+  List argv_value = %(expr (* const "FuncArg") (ident $argv));
+  Array arguments = [], body = [];
+  foreach (Type param in params) {
+    if (param === %(void)) continue;
+    int index = arguments.len();
+    List value = $!Var{
+      x2c_func_value_argument($fn_value, $argv_value, $index, <var>) };
+    arguments.push(_pod_read(c, param, value));
+  }
+  List target = %(expr $type (ident $binding));
+  List call = %(expr $result (call $target (args @(arguments.list_free()))));
+  if (result === %(void)) {
+    body.push(%(stmnt $call));
+    body.push(%(return ("Var") $($!Var{ void })));
+  }
+  else {
+    List temp = c.sym.introduce(c.fresh_name("pod_result"));
+    body.push(c.rebuild_statement($!{ $result $temp = $call; }).cadr());
+    List value = %(expr $result (ident $temp));
+    body.push(%(return ("Var") $(_pod_write(c, result, value))));
+  }
+  List declarations = $(
+    Type.parameter_ast(%("Func"), fn),
+    Type.parameter_ast(%(* const "FuncArg"), argv));
+  List wrapper = c.wrapper_function(
+    %(static "Var"), name, declarations, body.list_free());
+  adapters.push(wrapper);
+  List signature = c.cache_literal_list(c.func_signature(type));
+  return $!Func{ Func_new_context($name, $signature, NULL, 0) };
+}
+
+static List _pod_read(Compiler c, Type type, List value) {
+  List fields = c.meta_pod_struct(type);
+  if (!fields) {
+    Type scalar = c.meta_pod_scalar(type);
+    if (c.sym.resolve_key(type).is_enum())
+      return %(expr $type (cast $type (expr (long)
+        (call "Var_integer" (args $value)))));
+    if (scalar) return c.convert_expression(value, scalar);
+    List converted = c.convert_expression(value, type);
+    if (!_nullable_field(c, type)) return converted;
+    List absent = %(expr (int) (call "Var_is_null" (args $value)));
+    List zero = %(expr $type (literal (int) "0"));
+    return %(expr $type (op ? $absent $zero $converted));
+  }
+  List tree = c.convert_expression(value, %("List"));
+  Array values = [];
+  int offset = fields.car() == <fields>;
+  foreach (List field in Compiler.meta_pod_members(fields)) {
+    int index = values.len() + offset;
+    List member = $!Var{ List_getindex($tree, $index) };
+    if (c.sym.is_var_type(field.cadr())) {
+      List cell = c.convert_expression(member, %("List"));
+      List head = %(expr ("Var") (call "List_car" (args $cell)));
+      member = %(expr ("Var") (op ? $cell $head $($!Var{ void })));
+    }
+    values.push(_pod_read(c, field.cadr(), member));
+  }
+  return c.pod_literal(type, values.list_free());
+}
+
+static List _pod_write(Compiler c, Type type, List value) {
+  List fields = c.meta_pod_struct(type);
+  if (!fields) {
+    Type scalar = c.meta_pod_scalar(type);
+    if (c.sym.resolve_key(type).is_enum()) {
+      List negative = %(expr (int) (op < $value $($!int{ 0 })));
+      Type wide = %(unsigned long long);
+      List positive = %(expr $wide (cast $wide $value));
+      List signed_value = %(expr $scalar (cast $scalar $value));
+      return %(expr ("Var") (op ? $negative
+        $(c.convert_expression(signed_value, %("Var")))
+        $(c.convert_expression(positive, %("Var")))));
+    }
+    if (scalar) value = %(expr $scalar (cast $scalar $value));
+    List converted = c.convert_expression(value, %("Var"));
+    if (!_nullable_field(c, type)) return converted;
+    List absent = %(expr ("Var") (call "Var_null" (args)));
+    List pointer = %(expr (* void) (cast (* void) $value));
+    return %(expr ("Var") (op ? $pointer $converted $absent));
+  }
+  List elements = %(nil);
+  foreach (List field in Compiler.meta_pod_members(fields).reverse()) {
+    List member = field.car().is_integer()
+      ? %(expr $(field.cadr()) (index $value $($!int{ $(field.car()) })))
+      : %(expr $(field.cadr()) (op . $value ($(field.car()))));
+    List encoded = _pod_write(c, field.cadr(), member);
+    if (c.sym.is_var_type(field.cadr())) {
+      List empty = %(expr (int) (call "Var_is_void" (args $member)));
+      List cell = %(expr ("List") (cons $encoded (nil)));
+      List nil = %(expr ("Var")
+        (call "List_var" (args (expr ("List") (nil)))));
+      encoded = %(expr ("Var") (op ? $empty $nil
+        $(c.convert_expression(cell, %("Var")))));
+    }
+    elements = %(expr ("List") (cons $encoded $elements));
+  }
+  if (fields.car() == <fields>) {
+    List tag = %(expr ("Var") $(c.cache_literal_var("x2c.record")));
+    elements = %(expr ("List") (cons $tag $elements));
+  }
+  return c.convert_expression(elements, %("Var"));
+}
+
+static int _nullable_field(Compiler c, Type type) =>
+  c.sym.is_string_type(type) || c.sym.is_array_type(type) ||
+  c.sym.is_map_type(type);

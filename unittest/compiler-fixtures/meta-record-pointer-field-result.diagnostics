@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/meta-record-pointer-field-result.x:5:25: macro: this function cannot run at compile time
+  int main(void) { return $sample().count; }
+                          ^
+  note: function: sample reason: result is a union or contains a field without a compile-time value
+

@@ -623,11 +623,25 @@ outlives the region. In ordinary code the same findings are warnings; see
 follow, such as one computed with pointer arithmetic, is undefined behavior
 once its storage ends.
 
-A struct, a C `bool`, or a pointer stays inside compile-time code: another
-meta function can take it, but a `$` call cannot pass one in or insert one
-into the program. Such a call reports `this function cannot run at compile
-time` with a reason that states the kind of value: a struct or union
-result, an address result, or a parameter or result with no Var form.
+A `$` call can pass and return a struct by value. Its named fields may
+contain numbers, enums, other such structs, fixed-size arrays, or the data
+types `String`, `Symbol`, `List`, `Array`, `Map` and `Var`. Array bounds must
+resolve during translation. Use `--cpp` to expand a C macro used as a bound.
+The helper transfers each field as data. Each execution builds its own
+mutable collections. A union or a field containing a raw pointer has no
+compile-time data representation.
+
+```x2c
+typedef struct Bounds { int first, last; } Bounds;
+meta static Bounds shift(Bounds b, int offset) {
+  return (Bounds){b.first + offset, b.last + offset};
+}
+static Bounds window = $shift((Bounds){.first = 2, .last = 8}, 3);
+~int main(void) {
+~  printf("%d %d\n", window.first, window.last);
+~  return 0;
+~}
+```
 
 ## Heap objects during compilation
 
@@ -882,7 +896,8 @@ compiler must construct code representing that value.
 | Boxed `Var` | Insertion follows the contained value. |
 | `{}` stored in a `Var` | A fresh empty Map, as in compiled code; inserted like any other Map. |
 | `Array` or `Map`, nested at any depth | Constructs fresh collections through the ordinary literal constructors. |
-| Struct value, C `bool` or pointer | Diagnosed; the value has no Var form. |
+| Struct with representable fields | Initializes the fields of a native value. |
+| Union, raw pointer or standalone C `bool` | Diagnosed at the call. |
 | `Func` | No direct materialization of the compiler's object. |
 
 An inserted Array or Map is a snapshot of the compile-time result. It becomes

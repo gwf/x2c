@@ -73,6 +73,10 @@ module Ast _step(Compiler c, Ast ast) {
 
 // Tag-only lowering does not retain the typed-pattern capture buffer.
 static Ast _step_tag(Compiler c, Ast ast, Symbol tag) {
+  if (c.user_node_rewrites && tag in c.user_node_rewrites) {
+    Ast rewritten = _statement_rewrite(c, ast, tag);
+    if (rewritten !== ast) return rewritten;
+  }
   Ast next = ast;
   switch (tag) {
     case <protocol>: case <adopt>: case <macrodef>: case <literal>:

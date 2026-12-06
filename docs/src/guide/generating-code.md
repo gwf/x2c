@@ -747,6 +747,19 @@ int main(void) {
 initializes, and the declaration checks that the expansion is its complete
 initializer before it binds that release.
 
+### Rewriting statements and operators
+
+A `$rewrite` rule can match an `if`, `while`, `do`, `for`, `return`, a
+block, or an expression statement. A replacement can include the source
+statement. The compiler lowers that source once. The cleanup pass owns
+`defer`.
+
+Operator rules can match assignments to variables and fields, native
+prefix operators, and native postfix operators. Match the operand type to
+restrict a rule to your own type. For example, a rule for `Level += int`
+can pass the address of the selected `Level` and the increment to a
+function that bounds the result.
+
 ### Rewriting a function definition
 
 `$rewrite` from `rewrite.x` registers

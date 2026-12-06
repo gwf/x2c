@@ -68,7 +68,7 @@ static void _reset_macros(Compiler c) {
   c.macros = {};
   c.kw_aliases = {};
   c.binding_rows = c.binding_sealed = NULL;
-  c.rewrite_rules = NULL;
+  c.rewrite_rules = c.user_node_rewrites = NULL;
   c.active_rewrites = NULL;
   c.prepared_rewrites = NULL;
   c.install_syntax_prelude();

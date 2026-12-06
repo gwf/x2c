@@ -33,7 +33,7 @@ Code Code.register_rewrite(Code function, List pattern, List holes) {
     case %(expr ?type (op ?position ?left ?right)): {
       kinds = _rule_operators(position);
       Symbol operator = kinds.car();
-      point = operator.is_assignment_op() ? 0 : <binary>;
+      point = <binary>;
       if (left ~= %(expr ? (index ? ?)) && operator.is_assignment_op())
         point = <access>;
       if (_rule_dynamic(type, $(left, right))) {
@@ -46,9 +46,13 @@ Code Code.register_rewrite(Code function, List pattern, List holes) {
     case %(expr ? (postfix ? (expr ? (index ? ?)))):
       { point = <access>; kinds = %(postfix); }
     case %(expr ?type ((!or ?form op postfix) ?position ?operand)):
-      if (_rule_dynamic(type, $(operand))) {
+      {
         point = <unary>;
-        kinds = _rule_dynamic_kinds(_rule_operators(position), form);
+        kinds = _rule_operators(position);
+        if (_rule_dynamic(type, $(operand)))
+          kinds = _rule_dynamic_kinds(kinds, form);
+        else if (form == <postfix>)
+          kinds = kinds.map(%!(Var op) => %(postfix $op));
       }
     case %(expr ? (call (expr ? (op ((!quote !quote) .)
             ((!quote !and) (expr ?type *)) ?)) ?)): {
@@ -62,12 +66,13 @@ Code Code.register_rewrite(Code function, List pattern, List holes) {
            ((!or ?head array map segments dstrasgn lambda) *)):
       { point = <literal>; kinds = $(head); }
     case %((!quote !or)
-           ((!or ?head switch try raise match match-if dstrdecl conform)
+           ((!or ?head switch try raise match match-if dstrdecl conform
+                        if while do for return block stmnt)
             *) *):
       { point = <node>; kinds = $(head); }
-    case %((!or ?head switch try raise match match-if dstrdecl conform) *):
+    case %((!or ?head switch try raise match match-if dstrdecl conform
+                        if while do for return block stmnt) *):
       { point = <node>; kinds = $(head); }
-    case %(stmnt (expr ? (dstrasgn *))): { point = <node>; kinds = %(stmnt); }
     case %(!or (api-source ? ? (function ?type *)) (function ?type *)):
       { point = <function>; kinds = $(_function_rule_key(type)); }
   }

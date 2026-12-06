@@ -96,7 +96,8 @@ static List _meta_result(
     declared = signature.cdr();
   if (declared === %(void))
     return %(expr (void) (cast (void) (expr (int) (literal (int) "0"))));
-  if (_code_result(c, value)) return c.lift_meta_expression(value, site);
+  if (_code_result(c, value) && !c.meta_pod_struct(declared))
+    return c.lift_meta_expression(value, site);
   List result = c.meta_value_expression(declared, value, site);
   return result ? result : c.lift_meta_expression(value, site);
 }

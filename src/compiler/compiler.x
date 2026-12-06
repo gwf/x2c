@@ -266,7 +266,7 @@ typedef struct Compiler {
   /* The rules active while a rule's meta function runs, that rule first;
      see `_written_support` in macros/rewrites.x. */
   List applying;
-  Map rewrite_rules;
+  Map rewrite_rules, user_node_rewrites;
   /* Each rewrite replacement lowered once in this unit, by its template and
      slot signature, and the slots its first lowering watches. */
   Map prepared_rewrites;

@@ -725,6 +725,22 @@ static int _unit_bound(Var syntax) {
    replacement binds, so independent translations can compose. User rules
    retain registration order ahead of builtin defaults. */
 module void _register_rewrite(Compiler c, RewriteRule rule) {
+  if (!rule.builtin) {
+    Symbol open = 0;
+    if (rule.point == <node> &&
+        rule.kind in %(if while do for return block stmnt))
+      open = rule.kind;
+    else if (rule.point == <unary> &&
+             (rule.kind is <symbol> || rule.kind ~= %(postfix ?)))
+      open = <unary>;
+    else if (rule.point == <binary> && rule.kind is <symbol> &&
+             rule.kind.symbol().is_assignment_op())
+      open = <assignment>;
+    if (open) {
+      if (!c.user_node_rewrites) c.user_node_rewrites = {};
+      c.user_node_rewrites[open] = 1;
+    }
+  }
   if (!c.rewrite_rules) c.rewrite_rules = {};
   Var stored;
   Map kinds;

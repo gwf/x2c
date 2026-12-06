@@ -62,6 +62,12 @@ List Compiler.initializer_native_types(Compiler c, Type type) {
 
 static List _convert_initializer(
   Compiler c, List value, Type type, List target, int &?native_used) {
+  if (target && !c.return_type &&
+      value ~= %(expr ?source
+        (cast ?source (!set ?braces (expr ? (composite *))))) &&
+      c.sym.normalize_declared_type(type.declared()) ==
+        c.sym.normalize_declared_type(source))
+    value = braces;
   if (value ~= %(expr ? (composite ?payload)))
     return _convert_composite(
       c, payload.cdr(), type.canonicalize(), target, NULL, native_used);
