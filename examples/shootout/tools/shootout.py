@@ -831,10 +831,10 @@ def rust_environment(toolchain: dict[str, Any]) -> dict[str, str]:
 def native_flags(benchmark: dict[str, Any]) -> tuple[list[str], list[str]]:
   if benchmark["name"] != "regexredux":
     return [], []
-  package = REPO / "packages/pcre2"
-  return [
-    "-I", str(package / "deps/include"),
-  ], shlex.split((package / "builds/pcre2.native.rsp").read_text())
+  config = str(REPO / "packages/pcre2/deps/bin/pcre2-config")
+  cppflags = command([config, "--cflags"]).stdout.decode()
+  ldflags = command([config, "--libs-posix"]).stdout.decode()
+  return shlex.split(cppflags), shlex.split(ldflags)
 
 
 def binary_path(name: str, implementation: str) -> Path:
