@@ -480,4 +480,3 @@ macro Unit $table.string(
   }
   $table.updates($family, $key, $value, $owner, "", 0, _update);
 }
-

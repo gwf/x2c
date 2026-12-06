@@ -538,13 +538,14 @@ meta Code _container_binary(Type element, String operation, Code a, Code b) {
 }
 
 /* New boxed families keep their mutable native contents out of Map identity. */
-meta void _container_identity(String name, Symbol tag) {
-  x2c_place(
-    %(unit-init statics), $!{
-      x2c_register_tagged_descriptor($tag, $name, (VarMethods){
+meta Code _container_identity(String name, Symbol tag) {
+  List binding = x2c_ident(%"_box_identity_$(name)");
+  return $!Unit{
+    static int $binding = (x2c_register_tagged_descriptor(
+      $tag, $name, (VarMethods){
         .equal = Var_fallback_equal, .hash = Var_fallback_hash,
-        .compare = Var_fallback_compare });
-    });
+        .compare = Var_fallback_compare }), 1);
+  };
 }
 
 meta List _packed_array(
@@ -581,7 +582,7 @@ meta List _packed_array(
     Symbol symbol = tag ? Code.value(tag) : name.lower().symbol();
     methods.push(publish(family, element, name, unbox, symbol, prepare));
     if (builtin) methods.push(conversions(family, unbox));
-    else _container_identity(name, symbol);
+    else methods.push(_container_identity(name, symbol));
   } else {
     methods.push(protocols(family));
     if (comparable) methods.push(contains(family));

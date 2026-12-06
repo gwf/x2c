@@ -286,7 +286,8 @@ meta Code _map_hash(Type key, String custom, Code ptr) {
     return $!( x2c_hash_word(sizeof($key) <= sizeof(unsigned)
                                ? (unsigned) $ptr[0]
                                : (unsigned long) $ptr[0]) );
-  if (kind == <float>) return $!( ((Var) (double) $ptr[0]).hash() );
+  if (kind == <float>)
+    return $!( ((Var) ($ptr[0] == 0 ? 0.0 : (double) $ptr[0])).hash() );
   if (Type.resolve_member(key, "hash", 1)) return $!( $ptr[0].hash() );
   if (kind == <pointer>) return $!( x2c_hash_word((uintptr_t) $ptr[0]) );
   x2c_diagnostic_fail(%"map/set key $(key.spelling()) needs hash");
@@ -386,7 +387,7 @@ meta List _map_family(
       _map_type_exports(key), key.is_named("String")));
     else methods.push(publish(family, key, value, row, unbox, symbol));
     if (builtin) methods.push(conversions(family, unbox));
-    else _container_identity(name, symbol);
+    else methods.push(_container_identity(name, symbol));
   }
   else methods.push(protocols(family));
   return methods.list_free();
