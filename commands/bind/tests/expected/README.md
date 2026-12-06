@@ -8,13 +8,13 @@ is complete; its ordinary x2c surface is not written yet.
 - `src/feed-raw.h` includes the real `feed.h`. Every function, type, enum, and
   macro constant in the header stays available under its C name.
 - `src/feed.x`, between the `x2c bind` markers, names 2 handle types, forwards
-  10 functions as methods on them, and adopts `Cleanup` for 2.
+  11 functions as methods on them, and adopts `Cleanup` for 2.
 - `Makefile` builds the package with the shared x2c package recipe.
 
 | C type | x2c handle | Methods | Release |
 | --- | --- | --- | --- |
 | `feed_item` | `FeedItem` | 3 | `free` |
-| `feed_parser` | `FeedParser` | 7 | `close` |
+| `feed_parser` | `FeedParser` | 8 | `close` |
 
 A method passes its arguments to the C function unchanged. A `T *` argument or
 result whose `T` is a handle's C type is spelled with the handle type.
@@ -22,19 +22,17 @@ Declaration `auto` releases a handle that a C function fills through an
 out-parameter, as in `auto Handle h = NULL;` followed by the call that receives
 `&h`.
 
-Functions without a handle receiver remain C calls (2): `feed_open`,
-`feed_strerror`.
+Functions without a handle receiver remain C calls (3): `feed_open`,
+`feed_stats_size`, `feed_strerror`.
 
 Functions not forwarded (1): `feed_log` (variadic).
 
 Enums (1): `feed_status`.
 
-The header declares 3 enumeration constants. Macro constants are expanded
-before collection, so they are not counted. Both remain available through the
-header. Collection does not record deprecation or availability attributes.
-Methods are inline, so a program links only the functions it calls, but the C
-compiler warns about a method that forwards a deprecated function; delete such
-methods if they are not wanted.
+The header declares 3 enumeration constants. The generated package exports 7
+scalar or string macro constants from that header. Deprecation warnings are
+suppressed inside the generated forwarding methods. Direct native calls retain
+the compiler's diagnostics.
 
 ## Still to write
 

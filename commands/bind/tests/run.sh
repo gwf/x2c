@@ -35,8 +35,8 @@ diff -u "$TESTS/expected/feed.x" "$WORK/default/packages/feed/src/feed.x"
 [ ! -e "$WORK/default/Makefile" ]
 
 bind_feed "$TOOL" >"$WORK/summary"
-grep -Fxq "x2c bind: $PACKAGE: 2 handles, 10 methods, 2 releases, \
-2 raw functions, 1 not forwarded" "$WORK/summary"
+grep -Fxq "x2c bind: $PACKAGE: 2 handles, 11 methods, 2 releases, \
+3 raw functions, 1 not forwarded" "$WORK/summary"
 diff -u "$TESTS/expected/feed.x" "$PACKAGE/src/feed.x"
 diff -u "$TESTS/expected/feed-raw.h" "$PACKAGE/src/feed-raw.h"
 diff -u "$TESTS/expected/README.md" "$PACKAGE/README.md"
@@ -46,10 +46,36 @@ sed "s|$TESTS|TESTS|g" "$PACKAGE/Makefile" |
 # The generated package builds with package.mk, and a consumer imports it.
 quietly "$WORK/package.log" make -C "$PACKAGE" build X2C="$X2C"
 quietly "$WORK/consumer.log" "$X2C" build --plain -q \
+  -Xcc -Werror=deprecated-declarations \
   --package-dir "$WORK/packages" --build-dir "$WORK/consumer-cc" \
   --output "$WORK/consumer" "$TESTS/consumer.x" "$TESTS/feed.c"
 "$WORK/consumer" >"$WORK/consumer.out"
 printf '3 items\nbeta, ok\n' | diff -u - "$WORK/consumer.out"
+
+# A direct native call after the generated header still diagnoses deprecation.
+cat >"$WORK/deprecated.x" <<'EOF'
+import "feed" with FeedParser;
+int main(void) => feed_old_count(NULL);
+EOF
+if "$X2C" build --package-dir "$WORK/packages" -Xcc -Werror=deprecated-declarations \
+    --output "$WORK/deprecated" "$WORK/deprecated.x" >"$WORK/deprecated.log" 2>&1; then
+  echo "direct deprecated call compiled with -Werror" >&2
+  exit 1
+fi
+grep -q 'feed_old_count.*deprecated' "$WORK/deprecated.log"
+
+# A complete record keeps its C layout and storage. Only the named typedef
+# gains a pointer alias and methods when the caller selects it.
+bind_feed "$TOOL" --struct-handle feed_stats >/dev/null
+quietly "$WORK/struct-package.log" make -C "$PACKAGE" build X2C="$X2C"
+quietly "$WORK/struct-consumer.log" "$X2C" build --plain -q \
+  --package-dir "$WORK/packages" --output "$WORK/struct-consumer" \
+  "$TESTS/struct-consumer.x" "$TESTS/feed.c"
+"$WORK/struct-consumer"
+bind_feed "$TOOL" >/dev/null
+status=0
+bind_feed "$TOOL" --struct-handle feed_parser 2>/dev/null || status=$?
+[ "$status" = 2 ]
 
 # A rerun replaces the region, keeps text after it, and keeps other files.
 printf 'int feed_extra(void) => 1;\n' >>"$PACKAGE/src/feed.x"

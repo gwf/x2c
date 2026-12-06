@@ -6,6 +6,19 @@
 #include <stddef.h>
 
 #define FEED_VERSION 3
+#define FEED_TITLE "feed" " library"
+#define FEED_MASK (1ULL << 37)
+#define FEED_DEFAULT (FEED_MASK | FEED_VERSION)
+#define FEED_SCALE (-1.25)
+#define FEED_OFFSET (FEED_VERSION - -4)
+#define FEED_CAST ((unsigned short)FEED_VERSION)
+#ifdef FEED_INTERNAL
+#define FEED_SECRET 1
+#endif
+#define FEED_REGISTER (*(unsigned *)0xFFFF)
+#define FEED_FN(value) ((value) + 1)
+#define FEED_UNDEFINED 99
+#undef FEED_UNDEFINED
 
 typedef struct feed_parser feed_parser;
 typedef struct feed_item feed_item;
@@ -23,6 +36,13 @@ void feed_close(feed_parser *parser);
 int feed_count(const feed_parser *parser);
 int feed_next(feed_parser *parser, const char **title, size_t *len);
 int feed_scan(feed_parser *parser, feed_visitor visit, void *user);
+static inline size_t feed_stats_size(const feed_stats *stats) {
+  return stats->bytes;
+}
+#if defined(__GNUC__)
+__attribute__((deprecated("use feed_count")))
+#endif
+int feed_old_count(feed_parser *parser);
 int feed_stats_read(const feed_parser *parser, feed_stats *stats);
 int feed_names(feed_parser *, int, int arg1, int f, int feed_names,
                int defer, int match, int FeedItem, feed_item **out);

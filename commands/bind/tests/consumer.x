@@ -3,8 +3,12 @@
 import "feed" with FeedParser, FeedItem;
 
 #include "feed-raw.h"
+#include <string.h>
 
 int main(void) {
+  if (feed__FEED_VERSION != 3 || feed__FEED_DEFAULT != ((1ULL << 37) | 3) ||
+      feed__FEED_CAST != 3 || feed__FEED_OFFSET != 7 || feed__FEED_SCALE != -1.25 ||
+      strcmp(feed__FEED_TITLE, "feed library")) return 1;
   String text = "alpha\nbeta\ngamma\n";
   FeedParser parser = auto feed_open(text, text.len());
   printf("%d items\n", parser.count());
