@@ -82,7 +82,7 @@ static List _promoted_fields(Compiler c, List fields) {
       foreach (List member in nested.cdr()) members.push(member);
     }
   }
-  return cons(<fields>, members.list());
+  return cons(<fields>, members);
 }
 
 /** Enumerates a fixed array only when a staged value needs its elements. */
