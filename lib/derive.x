@@ -15,16 +15,17 @@ meta List _derive_methods(
   Array values = [];
   foreach (Code kind in kinds) values.push(Code.value(kind));
   kinds = values.list_free();
+  int keyed = <hash> in kinds || <var> in kinds;
   Array methods = [];
   if (<map> in kinds || <json> in kinds || <args> in kinds || <row> in kinds)
     methods.push(map(type, options));
   if (<json> in kinds) methods.push(json(type));
-  if (<equal> in kinds || <var> in kinds) methods.push(equal(type));
+  if (<equal> in kinds || <var> in kinds) methods.push(equal(type, keyed));
   if (<repr> in kinds) methods.push(repr(type));
   if (<args> in kinds) methods.push(args(type, options));
   if (<row> in kinds) methods.push(row(type));
-  if (<hash> in kinds || <var> in kinds) methods.push(hash(type));
-  if (<compare> in kinds) methods.push(compare(type));
+  if (keyed) methods.push(hash(type));
+  if (<compare> in kinds) methods.push(compare(type, keyed));
   if (<export> in kinds) methods.push(export_value(type));
   if (<var> in kinds)
     methods.push(box(type, x2c_ident(type.car().str().lower())));
@@ -109,7 +110,8 @@ meta Map _derive_defaults(Type type, List options) {
             x2c_diagnostic_fail(%"derive: unknown default field '$key'");
           defaults[key] = value;
         }
-    } else x2c_diagnostic_fail("derive: expected defaults: { field: value }");
+    }
+    else x2c_diagnostic_fail("derive: expected defaults: { field: value }");
   }
   return defaults;
 }
@@ -128,7 +130,8 @@ meta List _derive_gets(Type type, List v, List m, List options) {
         if (!($key in $m) || $m[$key].is_null()) $v.$name = $fallback;
         else $v.$name = $read;
       });
-    } else {
+    }
+    else {
       gets.push(
         $!{
         if (!($key in $m))
@@ -141,12 +144,38 @@ meta List _derive_gets(Type type, List v, List m, List options) {
   return gets.list_free();
 }
 
-meta List _derive_equal(Type type, List a, List b) {
+/* A descriptor with no hash uses the Var encoding as its hash key. */
+static int _identity_key(Var value) {
+  if (value is <array> || value is <map>) return 1;
+  VarDescriptor *descriptor = x2c_var_custom_descriptor(value);
+  return descriptor && !descriptor.methods.hash;
+}
+
+int x2c_derive_key_equal(Var a, Var b) {
+  if (_identity_key(a)) return a.same(b);
+  return x2c_typed_map_equal_keys(a, b);
+}
+
+int x2c_derive_key_compare(Var a, Var b) {
+  if (x2c_derive_key_equal(a, b)) return 0;
+  return _identity_key(a) || _identity_key(b)
+    ? Var.fallback_compare(a, b) : Var.compare(a, b);
+}
+
+meta int _derive_mutable(Type type) =>
+  type.is_named("Array") || type.is_named("Map");
+
+meta List _derive_equal(Type type, List a, List b, int keyed) {
   List equal = $!( 1 );
   foreach (List field in _derive_fields(type, <map>)) {
     List f = x2c_ident(field.car());
     List e;
-    switch ((Symbol) field.caddr()) {
+    Type member_type = field.cadr();
+    if (keyed && _derive_mutable(member_type))
+      e = $!( (void *) $a.$f == (void *) $b.$f );
+    else if (keyed && member_type.is_named("Var"))
+      e = $!( x2c_derive_key_equal($a.$f, $b.$f) );
+    else switch ((Symbol) field.caddr()) {
       case <struct>: case <string>: e = $!( $a.$f.equal($b.$f) ); break;
       case <value>: e = $!( ((Var) $a.$f).equal((Var) $b.$f) ); break;
       default: e = $!( $a.$f == $b.$f );
@@ -184,7 +213,8 @@ meta List _derive_spec(Type type, List options) {
     String option = "--" + field.car().str();
     String placeholder = field.car().str().upper();
     if (field.car() in defaults)
-      rows.push($!( %($($(option)) (value $($(placeholder))) (default missing)) ));
+      rows.push(
+        $!( %($($(option)) (value $($(placeholder))) (default missing)) ));
     else rows.push($!( %($($(option)) (value $($(placeholder))) required) ));
   }
   return _derive_list(rows.list_free());
@@ -214,7 +244,8 @@ meta List _derive_parse_args(Type type, List map, List options) {
         $!{
         if ($map[$key] is <symbol>) $map.del($key);
       });
-    } else if (convert) statements.push(convert);
+    }
+    else if (convert) statements.push(convert);
   }
   return statements.list_free();
 }
@@ -301,9 +332,10 @@ static macro Unit $derive.json(Type $type) {
   }
 }
 
-static macro Unit $derive.equal(Type $type) {
+static macro Unit $derive.equal(Type $type, Literal $keyed) {
   using $a, $b;
-  int $type.equal($type $a, $type $b) => $_derive_equal($type, $a, $b);
+  int $type.equal($type $a, $type $b) =>
+    $_derive_equal($type, $a, $b, $keyed);
 }
 
 static macro Unit $derive.repr(Type $type) {
@@ -337,7 +369,12 @@ meta List _derive_hash_fields(Type type, List value, List hash) {
   foreach (List field in _derive_fields(type, <hash>)) {
     List name = x2c_ident(field.car()), member = $!( $value.$name );
     List part;
-    if (field.caddr() == <struct>) part = $!( $member.hash() );
+    Type member_type = field.cadr();
+    if (_derive_mutable(member_type))
+      part = $!( x2c_hash_word((uintptr_t) $member) );
+    else if (field.caddr() == <struct>) part = $!( $member.hash() );
+    else if (member_type.is_named("Var"))
+      part = $!( $member.hash() );
     else if (field.caddr() == <scalar>)
       part = $!( $member == 0 ? 0u : ((Var) $member).hash() );
     else part = $!( ((Var) $member).hash() );
@@ -346,13 +383,23 @@ meta List _derive_hash_fields(Type type, List value, List hash) {
   return statements.list_free();
 }
 
-meta List _derive_compare_fields(Type type, List a, List b, List order) {
+meta List _derive_compare_fields(
+  Type type, List a, List b, List order, int keyed) {
   Array statements = [];
   foreach (List field in _derive_fields(type, <compare>)) {
     List name = x2c_ident(field.car());
     List left = $!( $a.$name ), right = $!( $b.$name );
-    List cmp = field.caddr() == <struct>
-      ? $!( $left.compare($right) ) : $!( Var.compare($left, $right) );
+    Type member_type = field.cadr();
+    List cmp;
+    if (keyed && _derive_mutable(member_type))
+      cmp = $!( ((uintptr_t) $left > (uintptr_t) $right)
+                - ((uintptr_t) $left < (uintptr_t) $right) );
+    else if (keyed && member_type.is_named("Var"))
+      cmp = $!( x2c_derive_key_compare($left, $right) );
+    else if (field.caddr() == <struct>) cmp = $!( $left.compare($right) );
+    else if (member_type.numeric())
+      cmp = $!( $left == $right ? 0 : Var.compare($left, $right) );
+    else cmp = $!( Var.compare($left, $right) );
     statements.push($!{ if (($order = $cmp)) return $order; });
   }
   return statements.list_free();
@@ -383,11 +430,11 @@ static macro Unit $derive.hash(Type $type) {
   }
 }
 
-static macro Unit $derive.compare(Type $type) {
+static macro Unit $derive.compare(Type $type, Literal $keyed) {
   using $a, $b, $order;
   int $type.compare($type $a, $type $b) {
     int $order;
-    @_derive_compare_fields($type, $a, $b, $order)
+    @_derive_compare_fields($type, $a, $b, $order, $keyed)
     return 0;
   }
 }
@@ -411,9 +458,9 @@ static macro Unit $derive.box(Type $type, Name $unbox) {
     `<map>`, `<json>`, `<equal>`, `<repr>`, `<args>`, `<row>`, `<hash>`,
     `<compare>`, `<var>`, and `<export>`. JSON, arguments, and rows also
     generate the Map methods. The `defaults:` option supplies expressions
-    for missing fields. Var boxing generates equality and hashing. Derive nested
-    structs first. Pointers are rejected; arguments require scalar fields
-    and rows cannot contain nested structs.
+    for missing fields. Var boxing generates equality and hashing.
+    Derive nested structs first. Arguments require scalar fields. Rows cannot
+    contain nested structs. Pointer fields are rejected.
 */
 macro Unit $derive(Type $type, Literal @kinds, Entry @options) {
   @_derive_methods($type, $kinds, $options,

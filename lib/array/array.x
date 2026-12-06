@@ -537,7 +537,7 @@ meta Code _container_binary(Type element, String operation, Code a, Code b) {
   return $!( ($a > $b) - ($a < $b) );
 }
 
-/* New boxed families keep their mutable native contents out of Map identity. */
+/* A new boxed family uses handle identity for Map keys. */
 meta Code _container_identity(String name, Symbol tag) {
   List binding = x2c_ident(%"_box_identity_$(name)");
   return $!Unit{
@@ -550,20 +550,22 @@ meta Code _container_identity(String name, Symbol tag) {
 
 meta List _packed_array(
   String name, Type element, List options, int builtin,
-  Macro declare, Macro sequence, Macro search, Macro observe, Macro ordering, Macro prepared,
-  Macro movable, Macro publish, Macro conversions, Macro views,
+  Macro declare, Macro sequence, Macro search, Macro observe, Macro ordering,
+  Macro prepared, Macro movable, Macro publish, Macro conversions, Macro views,
   Macro protocols, Macro contains, Macro integer_update, Macro float_update,
   Macro string_update) {
   Type family = $(name);
   Symbol kind = _container_kind(element);
-  Code box = _container_option(options, "box"), tag = _container_option(options, "tag");
+  Code box = _container_option(options, "box");
+  Code tag = _container_option(options, "tag");
   int boxed = tag || (box && Code.value(box).truth());
   if (boxed && !_container_boxable(element))
     x2c_diagnostic_fail(%"array.of: $(element.spelling()) cannot be boxed");
   Array methods = [];
   if (!builtin) methods.push(declare(x2c_ident(name)));
   methods.push(sequence(family, element, name));
-  int comparable = kind != <record> || Type.resolve_member(element, "equal", 1);
+  int comparable =
+    kind != <record> || Type.resolve_member(element, "equal", 1);
   if (comparable) methods.push(search(family, element, name));
   if (kind != <record> || Type.resolve_member(element, "compare", 1)) {
     if (boxed) methods.push(observe(family, element));
@@ -583,7 +585,8 @@ meta List _packed_array(
     methods.push(publish(family, element, name, unbox, symbol, prepare));
     if (builtin) methods.push(conversions(family, unbox));
     else methods.push(_container_identity(name, symbol));
-  } else {
+  }
+  else {
     methods.push(protocols(family));
     if (comparable) methods.push(contains(family));
   }
@@ -614,16 +617,18 @@ static macro Unit $packed.ordering(Type $family, Type $element) {
 
 macro Unit $array.of(Name $name, Type $element, Entry @options) {
   @_packed_array($name, $element, $options, 0, $packed.typedef,
-    $packed.sequence, $packed.search, $packed.observe, $packed.ordering, $packed.prepared,
-    $packed.movable, $packed.publish, $packed.meta, $packed.views,
+    $packed.sequence, $packed.search, $packed.observe, $packed.ordering,
+    $packed.prepared, $packed.movable, $packed.publish, $packed.meta,
+    $packed.views,
     $packed.protocols, $packed.contains, $array.typed.update.integer,
     $array.typed.update.floating, $array.typed.update.string)
 }
 
 macro Unit $array.builtin(Name $name, Type $element, Entry @options) {
   @_packed_array($name, $element, $options, 1, $packed.typedef,
-    $packed.sequence, $packed.search, $packed.observe, $packed.ordering, $packed.prepared,
-    $packed.movable, $packed.publish, $packed.meta, $packed.views,
+    $packed.sequence, $packed.search, $packed.observe, $packed.ordering,
+    $packed.prepared, $packed.movable, $packed.publish, $packed.meta,
+    $packed.views,
     $packed.protocols, $packed.contains, $array.typed.update.integer,
     $array.typed.update.floating, $array.typed.update.string)
 }

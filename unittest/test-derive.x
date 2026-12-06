@@ -176,6 +176,35 @@ $derive(DerivedReading, <json>, <args>, <var>, <compare>, <export>,
   defaults: {unit: "mm", value: 2.0});
 $derive(DerivedEnvelope, <json>);
 
+typedef struct CollectionKey { Array items; Map values; Var discriminator; } CollectionKey;
+$derive(CollectionKey, <var>, <compare>);
+
+static void derived_record_keys_keep_container_identity(void) {
+  $test.scoped();
+  Array left = [7], right = [7];
+  Map one = {}, two = {}, keys = {};
+  CollectionKey a = {left, one, 7}, alias = {left, one, 7};
+  CollectionKey b = {right, two, 7};
+  keys[a] = "found";
+  left.push(25);
+  one[8] = "changed";
+  EXPECT_TRUE(a.equal(alias) && a.hash() == alias.hash());
+  EXPECT_TRUE(a.compare(alias) == 0 && a.compare(b) != 0);
+  EXPECT_TRUE(!a.equal(b));
+  EXPECT_STR_EQ(keys[alias].string(), "found");
+  EXPECT_TRUE(!(b in keys));
+  alias.discriminator = 7.0;
+  EXPECT_TRUE(!a.equal(alias) && a.compare(alias) != 0);
+  a.discriminator = left;
+  alias.discriminator = right;
+  EXPECT_TRUE(!a.equal(alias) && a.compare(alias) != 0);
+  alias.discriminator = left;
+  EXPECT_TRUE(a.equal(alias) && a.hash() == alias.hash());
+  CollectionKey empty = {NULL, NULL, 1};
+  keys[empty] = 4;
+  EXPECT_INT_EQ(keys[empty].int(), 4);
+}
+
 static void derived_defaults_and_streamed_json(void) {
   $test.scoped();
   DerivedReading empty = DerivedReading.from_map({});
@@ -224,6 +253,7 @@ static void derived_json_counts_the_enclosing_record(void) {
 
 void derive_suite(void) {
   $test.run(derived_defaults_and_streamed_json);
+  $test.run(derived_record_keys_keep_container_identity);
   $test.run(derived_boxes_follow_export_destination);
   $test.run(derived_json_counts_the_enclosing_record);
   $test.run(derive_nested_records_round_trip);

@@ -59,7 +59,6 @@ protocol Cleanup(Map);
    through them. */
 static struct MapRecord {  Var key, val; };
 
-
 $map.scaffold(
   Map, struct MapRecord, Var, Var,
   _record_key, _record_value, _reinsert_error, _insert_error,
@@ -283,9 +282,9 @@ meta Code _map_hash(Type key, String custom, Code ptr) {
     return $!( ((Var) $ptr[0]).hash() );
   Symbol kind = _container_kind(key);
   if (kind == <int>)
-    return $!( x2c_hash_word(sizeof($key) <= sizeof(unsigned)
-                               ? (unsigned) $ptr[0]
-                               : (unsigned long) $ptr[0]) );
+    return $!( x2c_hash_word(
+      sizeof($key) <= sizeof(unsigned) ? (unsigned) $ptr[0]
+                                       : (unsigned long) $ptr[0]) );
   if (kind == <float>)
     return $!( ((Var) ($ptr[0] == 0 ? 0.0 : (double) $ptr[0])).hash() );
   if (Type.resolve_member(key, "hash", 1)) return $!( $ptr[0].hash() );
@@ -366,25 +365,31 @@ meta List _map_family(
   methods.push(rows(x2c_ident(entry), key, value));
   Code unbox = _container_option(options, "unbox");
   if (!unbox) unbox = x2c_ident(name.lower());
-  methods.push(core(family, storage, key, value, row,
-    _map_option(options, "hash"), _map_option(options, "equal"),
-    _map_option(options, set ? "equal" : "value_equal"),
-    x2c_ident(set ? "key" : "val"), cached, tail,
-    name + ".reinsert", name + ".insert"));
+  methods.push(
+    core(
+      family, storage, key, value, row,
+      _map_option(options, "hash"), _map_option(options, "equal"),
+      _map_option(options, set ? "equal" : "value_equal"),
+      x2c_ident(set ? "key" : "val"), cached, tail,
+      name + ".reinsert", name + ".insert"));
   methods.push(ops(family, key, value, name));
   if (!set) {
     Symbol kind = _container_kind(value);
     if (kind == <int>) methods.push(numeric(family, key, value, name));
     if (kind == <float>) methods.push(floating(family, key, value, name));
     if (kind == <string>) methods.push(strings(family, key, value, name));
-    if (boxed) methods.push(observe(family, key, value, row,
-      _map_option(options, "compare_key"),
-      _map_option(options, "compare_value")));
+    if (boxed) methods.push(
+      observe(
+        family, key, value, row,
+        _map_option(options, "compare_key"),
+        _map_option(options, "compare_value")));
   }
   if (boxed) {
     Symbol symbol = tag ? Code.value(tag) : name.lower().symbol();
-    if (set) methods.push(publish(family, key, value, row, unbox, symbol,
-      _map_type_exports(key), key.is_named("String")));
+    if (set) methods.push(
+      publish(
+        family, key, value, row, unbox, symbol,
+        _map_type_exports(key), key.is_named("String")));
     else methods.push(publish(family, key, value, row, unbox, symbol));
     if (builtin) methods.push(conversions(family, unbox));
     else methods.push(_container_identity(name, symbol));

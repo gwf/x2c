@@ -286,7 +286,8 @@ macro Unit $array.core.search(Type $array, Type $element, Name $same) {
         a.length != b.length || a.width != b.width) return 0;
     $element *adata = ($element *) a.bytes;
     $element *bdata = ($element *) b.bytes;
-    for (size_t i = 0; i < a.length; i++) if (!$same(adata[i], bdata[i])) return 0;
+    for (size_t i = 0; i < a.length; i++)
+      if (!$same(adata[i], bdata[i])) return 0;
     return 1;
   }
 }
@@ -887,7 +888,10 @@ static macro Unit $packed.typedef(Name $name) { typedef Block $name; }
 static macro Unit $packed.sequence(Type $family, Type $element,
   Literal $owner
 ) {
-  static inline int _packed_never_void($element value) { (void) value; return 0; }
+  static inline int _packed_never_void($element value) {
+    (void) value;
+    return 0;
+  }
   $array.core.storage($family, $element);
   $array.sequence($family, $element, ($element){0}, $owner, 0,
     x2c_packed_bad_operation, x2c_packed_bad_index,

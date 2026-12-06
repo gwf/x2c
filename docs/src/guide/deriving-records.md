@@ -74,7 +74,8 @@ round-trip through these JSON methods. Use the Map methods to preserve
 those field types.
 
 `equal` compares numbers and Symbols with `==`, Strings with `String.equal`,
-and Array, List, and Map fields with `Var.equal`. A nested struct uses its
+and Array, List, and Map fields with `Var.equal` when derived alone.
+A nested struct uses its
 own `equal`. `repr` writes the type name, field names, and field values in
 declaration order. Nested structs use their own `repr`.
 
@@ -199,6 +200,11 @@ An explicit empty string keeps its value. An unknown field in `defaults:`
 produces a compile-time diagnostic.
 
 `<compare>` compares fields in declaration order. `<var>` boxes a record
-copy and supplies `<equal>` and `<hash>` automatically. With `<export>`,
+copy and supplies `<equal>` and `<hash>` automatically. Records with
+derived hashing compare Array and Map fields by handle identity. A record
+stays usable as a Map key when those containers change. A Var field uses
+its tag when comparing numeric keys, so `7` and `7.0` are distinct.
+Built-in mutable containers and custom handles that hash by identity also
+compare by identity in a Var field. With `<export>`,
 `Context.export` exports the fields and allocates the resulting box in the
 destination scope.
