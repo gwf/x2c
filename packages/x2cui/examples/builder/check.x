@@ -311,7 +311,8 @@ module int check(String image) {
   b.file = image + ".drag.tree";
   save(b);
   Var dropped_tree = void;
-  reparents = reparents && read_value(saved.read_text(), dropped_tree) &&
+  Path dropped = b.file;
+  reparents = reparents && read_value(dropped.read_text(), dropped_tree) &&
               written(dropped_tree) == written(b.tree);
   // A second drag puts it before the first button; a click moves nothing.
   for (int i = 0; i < 3; i++) frame(screen, b);

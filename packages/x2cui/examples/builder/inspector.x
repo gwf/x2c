@@ -218,9 +218,11 @@ static void size_row(Ui ui, Builder &b, Inspecting &in, String what,
   int unit = percent;
   bool changed = ui.segmented(%"unit-$what", %("Points" "Percent"), unit, size: sm);
   if (ui.prop_float(%"$what value", value, step: 1, suffix: unit ? "%" : "pt") ||
-      changed)
-    set_option(in, what, unit ? (Var)%(percent $value)
-                              : whole(value > 1 ? value : 1));
+      changed) {
+    Var measured = whole(value > 1 ? value : 1);
+    if (unit) measured = %(percent $((double) value));
+    set_option(in, what, measured);
+  }
 }
 
 /* The editor for one option of the node, by its kind. A value that is a

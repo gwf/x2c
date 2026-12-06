@@ -700,7 +700,7 @@ Ctrl Z redoes. Run mode makes the tree behave as it will in a program;
 the inspector's place lists each handler run, with its node and result,
 and a box evaluates Lisp in the session on Return.
 `builder FILE` edits a tree saved as one
-datum followed by optional Lisp definitions in the same file. A procedure the
+datum with optional Lisp definitions before or after it in the same file. A procedure the
 tree calls and the session lacks gets a definition that returns
 its own name. Run adds it and Save writes the file. An application passes
 the saved text to `view.load(text)`. The builder uses
@@ -708,7 +708,8 @@ CUI's layout: a component's place is its position among its siblings,
 and spacing comes from padding, gap, alignment, and sizes. It has no
 placement by coordinates, no copy and paste, and no dragging in the
 outline.
-`builder --check IMAGE.png` runs those operations off screen.
+`make check-builder` runs those operations off screen. Use
+`builder --check IMAGE.png` to name the output image.
 
 `examples/gallery.x` is the broader application (`make example`). It is
 a port of CUI's own gallery, `examples/gallery_ui.c` and

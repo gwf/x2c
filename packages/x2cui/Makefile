@@ -29,7 +29,7 @@ endif
 # Each example with files of its own keeps them in a directory beside it.
 PACKAGE_X_FLAGS += --x-include-dir examples
 
-.PHONY: run run-lisp run-interactive run-builder run-gallery run-stress \
+.PHONY: run run-lisp run-interactive run-builder check-builder run-gallery run-stress \
 	web web-check web-serve refused-literal
 
 check: test run run-lisp refused-literal
@@ -49,15 +49,13 @@ example: builds/gallery builds/mail builds/orders
 
 # The gated runs draw off screen and write PNGs. A window needs a
 # WindowServer connection, which no gate has.
-run: builds/todo builds/mail builds/orders builds/scenes builds/stress \
-		builds/builder
+run: builds/todo builds/mail builds/orders builds/scenes builds/stress
 	./builds/todo --shot builds/todo.png
 	./builds/mail --shot builds/mail.png
 	./builds/orders --shot builds/orders.png
 	./builds/stress --frames 30
 	./builds/scenes --shots builds/shots
 	./builds/scenes --check $(CUI_INCLUDE)/cui/cui.h
-	./builds/builder --check builds/builder.png
 
 # The window is a List a Lisp session holds; the gated run clicks it off
 # screen.
@@ -69,6 +67,9 @@ builds/builder: examples/builder/builder.x $(wildcard examples/builder/*.x) \
 		$(PACKAGE_CONSUMER_DEPS) | builds
 	"$(X2C)" build --output $@ --build-dir builds/builder-build \
 	  $(PACKAGE_X_FLAGS) $(PACKAGE_C_FLAGS) $<
+
+check-builder: builds/builder
+	./builds/builder --check builds/builder.png
 
 run-builder: builds/builder
 	./builds/builder

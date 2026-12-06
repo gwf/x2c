@@ -498,19 +498,37 @@ void View.on_message(View v, Var name, Var handler) {
   }
 }
 
-/** Reads a component tree followed by optional Lisp definitions from text.
+static bool _view_document_tree(Var form) {
+  if (form is not <list>) return false;
+  List node = form;
+  if (node.len() < 2 || !node[0].is_atom() || node[1] is not <list>)
+    return false;
+  if (node[0] == <cards>) return true;
+  String name = _view_name(node[0]);
+  foreach (ViewComponentInfo component in View.components())
+    if (component.name() == name) return true;
+  return false;
+}
+
+/** Reads a component tree and any Lisp definitions in the same source.
     Returns the definition text for editors and installs the tree in the view. */
 String View.load(View v, String source) {
   ViewState view = (ViewState)v;
-  Var tree = void;
-  unsigned cursor = 0;
-  if (view.lisp.read(source, cursor, tree) == <eof> || tree is not <list> ||
-      !tree.list().car().is_atom() || tree.list()[1] is not <list>)
-    raise %(bad-arg (operation "View.load") (reason "expected a component tree"));
-  String program = source[cursor:].strip();
-  if (program) view.lisp.eval_string(program);
-  v.set(tree);
-  return program;
+  unsigned cursor = 0, start = 0;
+  Var form;
+  while (view.lisp.read(source, cursor, form) != <eof>) {
+    if (_view_document_tree(form)) {
+      String prefix = source[:start].strip();
+      String suffix = source[cursor:].strip();
+      String program = prefix && suffix ? prefix + "\n" + suffix
+                     : prefix ? prefix : suffix;
+      if (program) view.lisp.eval_string(program);
+      v.set(form);
+      return program;
+    }
+    start = cursor;
+  }
+  raise %(bad-arg (operation "View.load") (reason "expected a component tree"));
 }
 
 // Lisp

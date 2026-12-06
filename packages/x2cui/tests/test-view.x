@@ -340,11 +340,12 @@ static void grid_and_stack_draw_and_go_changes_cards(void) {
   ViewLisp.install(lisp);
   View view = View.new(lisp, "ui");
   view.load(%"
+    (def seen 0)
     (grid ((columns 2) (pad 20)) (stack ()
       (cards () (button ((id first) (width 100)
                          (on-click (lambda () (go 'second)))) \"Next\")
                 (button ((id second) (width 100) (on-click reached)) \"Here\"))))
-    (def seen 0) (def reached (lambda () (def seen 1)))");
+    (def reached (lambda () (def seen 1)))");
   EXPECT_TRUE(lisp.eval_string("(ui-components)") == View.components());
   click(screen, view, 40, 36);
   click(screen, view, 40, 36);

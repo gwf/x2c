@@ -2,7 +2,7 @@
 
     The Events group wires a component to a message or a procedure and a
     block to the messages sent inside it. A procedure the session lacks
-    gets a stub in FILE.lisp; in run mode the log shows each handler run.
+    gets a stub in the saved document; in run mode the log shows each handler run.
 */
 
 // Whether the session has a global `name`.
@@ -40,7 +40,7 @@ module void add_stubs(Builder &b) {
     String stub = %"(def $name (lambda () '$name))\n";
     b.program = b.program + stub;
     b.lisp.eval_string(stub);
-    note(b, %"Added a stub for $name to $(b.file).lisp");
+    note(b, %"Added a stub for $name to $(b.file)");
   }
 }
 
@@ -84,7 +84,7 @@ static List procedures(Builder &b) {
         case %(def ?name (lambda *body)): names.push(written(name));
       }
   }
-  catch %(?cause *detail): b.status = "FILE.lisp does not read";
+  catch %(?cause *detail): b.status = "Cannot read the document definitions";
   return names.list_free();
 }
 
@@ -140,7 +140,7 @@ static void event_row(Ui ui, Builder &b, Inspecting &in, String what) {
       set_option(in, what, Atom.intern(value));
     locate(b, in, %"$what name", ui.last_rect());
     if (!defined(b, written(now)))
-      ui.muted(%"Run or Save adds a stub for $(written(now)) to FILE.lisp.");
+      ui.muted(%"Run or Save adds a stub for $(written(now)) to the document.");
   }
   else if (mode == 3) {
     if (typed(ui, b, shown, "form", now, value)) set_option(in, what, value);

@@ -26,9 +26,8 @@
       builder [FILE]             edit FILE, a tree written as one datum
       builder --check IMAGE.png  select, add, and run off screen
 
-    A file `FILE.lisp` beside FILE, when there is one, is evaluated first
-    and defines what the tree's handlers call. A procedure the tree calls
-    and the file lacks gets a stub there when the tree runs or is saved.
+    FILE contains the component tree and any definitions its handlers call.
+    Run or Save adds a stub for each procedure the document lacks.
 
     This file holds the shared types and the frame; the module block
     below splices the rest into one unit: notebook.x for the tree opened
@@ -185,7 +184,7 @@ typedef struct Builder {
   String offered_name[OFFERED];
   int offered_count, carry;
   bool carrying, placed;
-  /* The text of the tree's `FILE.lisp`, which Save writes; the run log;
+  /* The document's Lisp definitions, which Save writes; the run log;
      and the message box, whose Lisp the session evaluates. */
   String program;
   Array log;
