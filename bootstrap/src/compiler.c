@@ -123,6 +123,8 @@ typedef struct Compiler{
   Pending pending;
   int prelude;
   Map meta_comptime, meta_regions, meta_hashes, meta_calls;
+  Map region_effects, region_effect_origins;
+  int strict_regions;
   Map native_meta;
   Map project_meta;
   Array unit_nodes, meta_group;
@@ -864,7 +866,7 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _271 = String_var(_270);
   _272 = List_var(NULL);
   _273 = Symbol_var(106239471489226);
-  _274 = int_var(2348);
+  _274 = int_var(2356);
   _275 = String_new("");
   _276 = String_var(_275);
   _277 = Atom_intern(String_new("macro-param"));
@@ -1156,6 +1158,8 @@ static void f9_lifecycle____init_tables(Compiler c){
   c -> meta_regions = Map_new();
   c -> meta_hashes = Map_new();
   c -> meta_calls = Map_new();
+  c -> region_effects = Map_new();
+  c -> region_effect_origins = Map_new();
   c -> native_meta = Map_new();
   c -> project_meta = Map_new();
   c -> meta_group_bound = Map_new();
@@ -1188,6 +1192,7 @@ static void f9_lifecycle____share_unit(Compiler c, Compiler owner){
   c -> collection_native_files = owner -> collection_native_files;
   c -> command_macros = owner -> command_macros;
   c -> cpp_expansion = owner -> cpp_expansion;
+  c -> strict_regions = owner -> strict_regions;
 }
 
 static void f9_lifecycle____own_unit(Compiler c){
@@ -1558,6 +1563,8 @@ static List f13_parsing_parse____full_parse(Compiler c, Map globs, int generated
   return ast;
 }
 
+void Compiler_install_region_effects(Compiler, Map);
+
 void Compiler_install_native_meta_effects(Compiler, Map);
 
 Map Compiler_included_compile_time_effects(Compiler, Map);
@@ -1569,6 +1576,8 @@ static void f13_parsing_parse____reset_parse(Compiler c, Map globs, int generate
   c -> meta_group_bound = Map_new();
   c -> meta_comptime = Map_new();
   c -> meta_regions = Map_new();
+  c -> region_effects = Map_new();
+  c -> region_effect_origins = Map_new();
   c -> native_meta = Map_new();
   c -> project_meta = Map_new();
   c -> init_tokens = Map_new();
@@ -1581,6 +1590,7 @@ static void f13_parsing_parse____reset_parse(Compiler c, Map globs, int generate
   f13_parsing_parse____reset_macros(c);
   Compiler_resolve_protocols(c);
   if(generated) Compiler_install_generated_protocol_symbols(c);
+  Compiler_install_region_effects(c, globs);
   Compiler_install_native_meta_effects(c, globs);
   c -> included_effects = Compiler_included_compile_time_effects(c, globs);
 }

@@ -12,13 +12,17 @@
 #include "ast.h"
 #include "stage.h"
 #include "type.h"
-Symbol Compiler_region_result(String name);
+int Compiler_valid_region_effect(Var value);
 
-int Compiler_region_wrapper(String name);
+void Compiler_install_region_effects(Compiler c, Map globs);
 
-int Compiler_has_region_row(String name);
+Symbol Compiler_region_result(Compiler c, String name);
 
-Var Compiler_region_effect(String name);
+int Compiler_region_wrapper(Compiler c, String name);
+
+int Compiler_has_region_row(Compiler c, String name);
+
+Var Compiler_region_effect(Compiler c, String name);
 
 void Compiler_check_regions(Compiler c, List ast);
 

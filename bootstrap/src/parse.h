@@ -88,6 +88,8 @@ List Compiler_parse_optional_identifier(Compiler c);
 
 List Compiler_parse_basic_identifier(Compiler c);
 
+List Compiler_try_parse_template_method(Compiler c);
+
 Symbol Compiler_auto_region_form(Compiler c, Symbol position);
 
 List Compiler_parse_function_target(Compiler c);

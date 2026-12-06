@@ -214,9 +214,12 @@ static List _map_tail(Compiler c, Array items);
 
 static List f8_literals____map_literal(Compiler c, List reversed);
 
+int Compiler_error_count(Compiler);
+
 List Compiler_transform(Compiler c, List ast){
   if(! _init_guard_) _file_init_();
   Compiler_check_regions(c, ast);
+  if(c -> strict_regions && Compiler_error_count(c)) return ast;
   List newast = f9_traversal____sequence(c, ast, 0);
   Array generated = Array_new(), support = Pending_area(&(c -> pending), 42246110376);
   while(Array_truth(support)){
@@ -275,7 +278,7 @@ static Ast _step(Compiler c, Ast ast){
         origin = x2c_match_value_0;
         Var inner;
         inner = x2c_match_value_1;
-        return f9_traversal____at_node(c, ast, Var_int(Var_convert_at(origin, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/transform/traversal.x",.function = "_step",.line = 60}; & _x2c_gensym_error_site_0; }))), Var_list_payload(inner));
+        return f9_traversal____at_node(c, ast, Var_int(Var_convert_at(origin, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/transform/traversal.x",.function = "_step",.line = 61}; & _x2c_gensym_error_site_0; }))), Var_list_payload(inner));
       }
       break;}} case 9224498395122781148ULL :{List _x2c_gensym_match_at_0, _x2c_gensym_match_at_1, _x2c_gensym_match_at_2, _x2c_gensym_match_at_3, _x2c_gensym_match_at_4, _x2c_gensym_match_at_5, _x2c_gensym_match_at_6, _x2c_gensym_match_at_7; Var x2c_match_value_0, x2c_match_value_1, x2c_match_value_2, x2c_match_value_3; if(_x2c_gensym_match_expr_0 && _x2c_gensym_match_expr_0 ->car.u64 == 9224498395122781148ULL &&(_x2c_gensym_match_at_0 = _x2c_gensym_match_expr_0 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_0 ->car, 1) &&(_x2c_gensym_match_at_1 = _x2c_gensym_match_at_0 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_1 ->car, 1) &&((Var_is(_x2c_gensym_match_at_1 -> car, 806120) &&(_x2c_gensym_match_at_2 = Var_list_payload(_x2c_gensym_match_at_1 -> car), 1)) && _x2c_gensym_match_at_2 && _x2c_gensym_match_at_2 ->car.u64 == 9224497936761768840ULL &&(_x2c_gensym_match_at_3 = _x2c_gensym_match_at_2 ->cdr) &&(x2c_match_value_2 = _x2c_gensym_match_at_3 ->car, 1) &&(_x2c_gensym_match_at_4 = _x2c_gensym_match_at_3 ->cdr) && !(_x2c_gensym_match_at_5 = _x2c_gensym_match_at_4 ->cdr)) &&(_x2c_gensym_match_at_6 = _x2c_gensym_match_at_1 ->cdr) &&(x2c_match_value_3 = _x2c_gensym_match_at_6 ->car, 1) && !(_x2c_gensym_match_at_7 = _x2c_gensym_match_at_6 ->cdr)){{
         Var return_type;
@@ -477,7 +480,7 @@ static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1);
 
 static Ast f9_traversal____sequence_item(Compiler c, Ast value, int value_tail){
   List span = String_truth(c -> fn_name) ? NULL : Compiler_fact(c, List_var(cons(_9, cons(List_var(value), NULL))));
-  Token site = List_truth(span) ?(Token) c -> tokenizer -> tokens + Var_int(Var_convert_at(List_car(span), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../src/transform/traversal.x",.function = "f9_traversal____sequence_item",.line = 172}; & _x2c_gensym_error_site_1; }))) : c -> token;
+  Token site = List_truth(span) ?(Token) c -> tokenizer -> tokens + Var_int(Var_convert_at(List_car(span), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../src/transform/traversal.x",.function = "f9_traversal____sequence_item",.line = 173}; & _x2c_gensym_error_site_1; }))) : c -> token;
   {
     Token * _x2c_gensym_macro_address_0 = & c -> token;
     Token _x2c_gensym_macro_previous_0 = * _x2c_gensym_macro_address_0;

@@ -114,6 +114,8 @@ typedef struct Compiler{
   Pending pending;
   int prelude;
   Map meta_comptime, meta_regions, meta_hashes, meta_calls;
+  Map region_effects, region_effect_origins;
+  int strict_regions;
   Map native_meta;
   Map project_meta;
   Array unit_nodes, meta_group;

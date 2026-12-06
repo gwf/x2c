@@ -37,6 +37,8 @@ Symbol Compiler_preproc_conditional_kind(String text);
 
 String Compiler_preproc_directive(String text);
 
+int Compiler_is_strict_regions_pragma(String text);
+
 List Compiler_preproc_within_arms(List arms, List items);
 
 

@@ -31,18 +31,26 @@
 typedef struct Translation{
   CliRequest request;
   Frontend frontend;
-  Map unit_dirs;
+  Map unit_dirs, staged_dirs;
   void * context;
   void(* progress)(void * context, String input, int completed);
   int total;
 }
 Translation;
 
-static String _29, _28, _27, _26, _25, _24, _23, _22, _21, _20, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
+static List _12, _11, _10, _9;
+
+static String _44, _43, _42, _41, _40, _39, _38, _37, _36, _35, _34, _33, _32, _31, _30, _29, _28, _27, _26, _25, _24, _23, _22, _21, _20, _19, _18, _17, _16, _15, _14, _13, _7, _5, _3, _1, _0;
+
+static Var _8, _6, _4, _2;
 
 static int _init_guard_ = 0;
 
 __attribute__((constructor, noinline, cold)) static void _file_init_(void);
+
+static int _translate_inputs(Translation * t);
+
+static void _publish_strict_batch(Translation * t);
 
 static void _preflight(Translation * t);
 
@@ -141,11 +149,11 @@ static sigset_t _block_stop_signals(void);
 
 static void _show(Workers * w);
 
-static void _translate_serial(Translation * t);
+static int _translate_serial(Translation * t);
 
 static int _translate(Translation * t, String input);
 
-static int _translate_unit(Frontend frontend, String filename, String output_dir);
+static int _translate_unit(Frontend frontend, String filename, String output_dir, Path staged);
 
 static int _inspect_collected(ParsedUnit * unit, Symbol dump);
 
@@ -191,6 +199,20 @@ _x2c_gensym_defer_env_3;
 
 static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3);
 
+typedef struct _x2c_gensym_defer_env_4{
+  const void * _x2c_gensym_defer_capture_4;
+}
+_x2c_gensym_defer_env_4;
+
+static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4);
+
+typedef struct _x2c_gensym_defer_env_5{
+  const void * _x2c_gensym_defer_capture_5;
+}
+_x2c_gensym_defer_env_5;
+
+static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5);
+
 #include "exception.h"
 
 
@@ -201,36 +223,57 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   if(_init_guard_) return;
   _init_guard_ = 1;
   _0 = String_new(".");
-  _1 = String_new("--out-dir");
-  _2 = String_new("--source-map");
-  _3 = String_new("--cpp");
-  _4 = String_new("--live-symbols");
-  _5 = String_new("--cpp-symbols");
-  _6 = String_new("--no-cpp");
-  _7 = String_new("--x-include-dir");
-  _8 = String_new("--package-dir");
-  _9 = String_new("--native-module");
-  _10 = String_new("--meta-cc");
-  _11 = String_new("translation input is not an .x file: ");
-  _12 = String_new("\n      inputs produce the same output stem \'");
-  _13 = String_new("\'\n        first input: ");
-  _14 = String_new("\n        other input: ");
-  _15 = String_new("\n        output: ");
-  _16 = String_new("/");
-  _17 = String_new(".c");
-  _18 = String_new("output directory is not writable: ");
-  _19 = String_new("/builds/");
-  _20 = String_new(".module");
-  _21 = String_new(".d");
-  _22 = String_new("import");
-  _23 = String_new(".h");
-  _24 = String_new("file");
-  _25 = String_new("files");
-  _26 = String_new("Translated ");
-  _27 = String_new(" x2c ");
-  _28 = String_new(" to ");
-  _29 = String_new(" in ");
+  _1 = String_new("c");
+  _2 = String_var(_1);
+  _3 = String_new("h");
+  _4 = String_var(_3);
+  _5 = String_new("xi");
+  _6 = String_var(_5);
+  _7 = String_new("d");
+  _8 = String_var(_7);
+  _9 = cons(_8, NULL);
+  _10 = cons(_6, _9);
+  _11 = cons(_4, _10);
+  _12 = cons(_2, _11);
+  _13 = String_new(".");
+  _14 = String_new("d");
+  _15 = String_new("--out-dir");
+  _16 = String_new("--source-map");
+  _17 = String_new("--strict-regions");
+  _18 = String_new("--cpp");
+  _19 = String_new("--live-symbols");
+  _20 = String_new("--cpp-symbols");
+  _21 = String_new("--no-cpp");
+  _22 = String_new("--x-include-dir");
+  _23 = String_new("--package-dir");
+  _24 = String_new("--native-module");
+  _25 = String_new("--meta-cc");
+  _26 = String_new("translation input is not an .x file: ");
+  _27 = String_new("\n      inputs produce the same output stem \'");
+  _28 = String_new("\'\n        first input: ");
+  _29 = String_new("\n        other input: ");
+  _30 = String_new("\n        output: ");
+  _31 = String_new("/");
+  _32 = String_new(".c");
+  _33 = String_new("output directory is not writable: ");
+  _34 = String_new("/builds/");
+  _35 = String_new(".module");
+  _36 = String_new(".d");
+  _37 = String_new("import");
+  _38 = String_new(".h");
+  _39 = String_new("file");
+  _40 = String_new("files");
+  _41 = String_new("Translated ");
+  _42 = String_new(" x2c ");
+  _43 = String_new(" to ");
+  _44 = String_new(" in ");
 }
+
+Path Path_temp_dir(void);
+
+Path Path_join(Path, List);
+
+void Path_make_dirs(Path);
 
 int translate_request(CliRequest request, Map unit_dirs, void * context, void(* progress)(void * context, String input, int completed)){
   if(! _init_guard_) _file_init_();
@@ -247,44 +290,156 @@ int translate_request(CliRequest request, Map unit_dirs, void * context, void(* 
   t.frontend -> preprocessor_errors = _preprocessor_errors;
   if(! Frontend_load_prelude(t.frontend)) return 1;
   Frontend_prepare_meta(t.frontend, request -> inputs);
-  if(request -> jobs > 1 && t.total > 1 && ! CliRequest_inspects(request)){
-    if(_translate_parallel(&(t))) return 1;
+  if(request -> strict_regions && t.total > 1 && ! CliRequest_inspects(request)){
+    Path scratch = Path_temp_dir();
+    {
+      _x2c_gensym_defer_env_0 _x2c_gensym_macro_environment_0 ={
+        0
+      }
+      ;
+      _x2c_gensym_macro_environment_0._x2c_gensym_defer_capture_0 =(const void *) & scratch;
+      X2CCleanup _x2c_gensym_defer_record_0 ={
+        .fn = _x2c_gensym_defer_cleanup_0, .env = & _x2c_gensym_macro_environment_0
+      }
+      ;
+      x2c_cleanup_push(& _x2c_gensym_defer_record_0);
+      {
+        t.staged_dirs = Map_new();
+        int index = 0;
+        {
+          String input;
+          List _x2c_gensym_macro_object_0 = request -> inputs;
+          List _x2c_gensym_macro_cursor_0 = _x2c_gensym_macro_object_0;
+          Var _x2c_gensym_macro_cursor_output_0;
+          while(List_try_next(_x2c_gensym_macro_object_0, &(_x2c_gensym_macro_cursor_0), &(_x2c_gensym_macro_cursor_output_0))){
+            input = Var_as_string(_x2c_gensym_macro_cursor_output_0);
+            {
+              Path dir = Path_join(scratch, cons(String_var(String_join(NULL, cons(String_var(int_str(index ++)), NULL))), NULL));
+              Path_make_dirs(dir);
+              Map_setindex(t.staged_dirs, String_var(input), String_var(dir));
+            }
+
+          }
+
+        }
+        if(_translate_inputs(&(t))){
+          int _x2c_gensym_return_value_0 = 1;
+          {
+            x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
+            return _x2c_gensym_return_value_0;
+          }
+
+        }
+        _publish_strict_batch(&(t));
+      }
+      x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
+    }
+
   }
-  else _translate_serial(&(t));
+  else if(_translate_inputs(&(t))) return 1;
   if(! progress && ! CliRequest_inspects(request)) _report(&(t), started_at);
   return 0;
 }
 
+static int _translate_inputs(Translation * t){
+  if((* t).request -> jobs > 1 &&(* t).total > 1 && ! CliRequest_inspects((* t).request)) return _translate_parallel(&((* t)));
+  return _translate_serial(&((* t)));
+}
+
+String Path_stem(Path);
+
+int Path_is_file(Path);
+
+String Path_read_text(Path);
+
+static void _publish_strict_batch(Translation * t){
+  {
+    String input;
+    List _x2c_gensym_macro_object_2 =(* t).request -> inputs;
+    List _x2c_gensym_macro_cursor_2 = _x2c_gensym_macro_object_2;
+    Var _x2c_gensym_macro_cursor_output_2;
+    while(List_try_next(_x2c_gensym_macro_object_2, &(_x2c_gensym_macro_cursor_2), &(_x2c_gensym_macro_cursor_output_2))){
+      input = Var_as_string(_x2c_gensym_macro_cursor_output_2);
+      {
+        String stem = Path_stem(input);
+        Path dir = Var_as_string(Map_getindex((* t).staged_dirs, String_var(input)));
+        Path target = _output_dir(&((* t)), input);
+        Array outputs = Array_new();
+        {
+          _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
+            0
+          }
+          ;
+          _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_1 =(const void *) & outputs;
+          X2CCleanup _x2c_gensym_defer_record_1 ={
+            .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
+          }
+          ;
+          x2c_cleanup_push(& _x2c_gensym_defer_record_1);
+          {
+            {
+              String suffix;
+              List _x2c_gensym_macro_object_1 = _12;
+              List _x2c_gensym_macro_cursor_1 = _x2c_gensym_macro_object_1;
+              Var _x2c_gensym_macro_cursor_output_1;
+              while(List_try_next(_x2c_gensym_macro_object_1, &(_x2c_gensym_macro_cursor_1), &(_x2c_gensym_macro_cursor_output_1))){
+                suffix = Var_as_string(_x2c_gensym_macro_cursor_output_1);
+                {
+                  String file = String_join(NULL, cons(String_var(stem), cons(String_var(_13), cons(String_var(suffix), NULL))));
+                  Path staged = Path_join(dir, cons(String_var(file), NULL));
+                  if(! Path_is_file(staged)) continue;
+                  Path final = String_equal(suffix, _14) && String_truth((* t).request -> dep_file) ?(* t).request -> dep_file : Path_join(target, cons(String_var(file), NULL));
+                  Array_push(outputs, String_var(final));
+                  Array_push(outputs, String_var(Path_read_text(staged)));
+                }
+
+              }
+
+            }
+            Path_publish_files(Path_changed_files(Array_list(outputs)));
+          }
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+        }
+
+      }
+
+    }
+
+  }
+
+}
+
 void translate_print_command(CliRequest request, String out_dir, List inputs){
   if(! _init_guard_) _file_init_();
-  Array args = Array_update_n(Array_new(), 2, String_var(_1), String_var(out_dir));
+  Array args = Array_update_n(Array_new(), 2, String_var(_15), String_var(out_dir));
   const Array _x2c_gensym_macro_acquired_0 = args;
   {
-    _x2c_gensym_defer_env_0 _x2c_gensym_macro_environment_0 ={
+    _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_2 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_0._x2c_gensym_defer_capture_0 =(const void *) & _x2c_gensym_macro_acquired_0;
-    X2CCleanup _x2c_gensym_defer_record_0 ={
-      .fn = _x2c_gensym_defer_cleanup_0, .env = & _x2c_gensym_macro_environment_0
+    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_2 =(const void *) & _x2c_gensym_macro_acquired_0;
+    X2CCleanup _x2c_gensym_defer_record_2 ={
+      .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_2
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_0);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_2);
     {
-      if(request -> source_map) Array_push(args, String_var(_2));
-      if(request -> cpp_expansion) Array_push(args, String_var(_3));
-      if(request -> live_symbols) Array_push(args, String_var(_4));
-      if(request -> cpp_symbols) Array_push(args, String_var(_5));
-      if(request -> no_cpp) Array_push(args, String_var(_6));
+      if(request -> source_map) Array_push(args, String_var(_16));
+      if(request -> strict_regions) Array_push(args, String_var(_17));
+      if(request -> cpp_expansion) Array_push(args, String_var(_18));
+      if(request -> live_symbols) Array_push(args, String_var(_19));
+      if(request -> cpp_symbols) Array_push(args, String_var(_20));
+      if(request -> no_cpp) Array_push(args, String_var(_21));
       {
         String dir;
-        List _x2c_gensym_macro_object_0 = request -> include_dirs;
-        List _x2c_gensym_macro_cursor_0 = _x2c_gensym_macro_object_0;
-        Var _x2c_gensym_macro_cursor_output_0;
-        while(List_try_next(_x2c_gensym_macro_object_0, &(_x2c_gensym_macro_cursor_0), &(_x2c_gensym_macro_cursor_output_0))){
-          dir = Var_as_string(_x2c_gensym_macro_cursor_output_0);
+        List _x2c_gensym_macro_object_3 = request -> include_dirs;
+        List _x2c_gensym_macro_cursor_3 = _x2c_gensym_macro_object_3;
+        Var _x2c_gensym_macro_cursor_output_3;
+        while(List_try_next(_x2c_gensym_macro_object_3, &(_x2c_gensym_macro_cursor_3), &(_x2c_gensym_macro_cursor_output_3))){
+          dir = Var_as_string(_x2c_gensym_macro_cursor_output_3);
           {
-            Array_push(args, String_var(_7));
+            Array_push(args, String_var(_22));
             Array_push(args, String_var(dir));
           }
 
@@ -293,13 +448,13 @@ void translate_print_command(CliRequest request, String out_dir, List inputs){
       }
       {
         String dir;
-        List _x2c_gensym_macro_object_1 = request -> package_dirs;
-        List _x2c_gensym_macro_cursor_1 = _x2c_gensym_macro_object_1;
-        Var _x2c_gensym_macro_cursor_output_1;
-        while(List_try_next(_x2c_gensym_macro_object_1, &(_x2c_gensym_macro_cursor_1), &(_x2c_gensym_macro_cursor_output_1))){
-          dir = Var_as_string(_x2c_gensym_macro_cursor_output_1);
+        List _x2c_gensym_macro_object_4 = request -> package_dirs;
+        List _x2c_gensym_macro_cursor_4 = _x2c_gensym_macro_object_4;
+        Var _x2c_gensym_macro_cursor_output_4;
+        while(List_try_next(_x2c_gensym_macro_object_4, &(_x2c_gensym_macro_cursor_4), &(_x2c_gensym_macro_cursor_output_4))){
+          dir = Var_as_string(_x2c_gensym_macro_cursor_output_4);
           {
-            Array_push(args, String_var(_8));
+            Array_push(args, String_var(_23));
             Array_push(args, String_var(dir));
           }
 
@@ -308,24 +463,24 @@ void translate_print_command(CliRequest request, String out_dir, List inputs){
       }
       {
         String arg;
-        List _x2c_gensym_macro_object_2 = request -> cpp_args;
-        List _x2c_gensym_macro_cursor_2 = _x2c_gensym_macro_object_2;
-        Var _x2c_gensym_macro_cursor_output_2;
-        while(List_try_next(_x2c_gensym_macro_object_2, &(_x2c_gensym_macro_cursor_2), &(_x2c_gensym_macro_cursor_output_2))){
-          arg = Var_as_string(_x2c_gensym_macro_cursor_output_2);
+        List _x2c_gensym_macro_object_5 = request -> cpp_args;
+        List _x2c_gensym_macro_cursor_5 = _x2c_gensym_macro_object_5;
+        Var _x2c_gensym_macro_cursor_output_5;
+        while(List_try_next(_x2c_gensym_macro_object_5, &(_x2c_gensym_macro_cursor_5), &(_x2c_gensym_macro_cursor_output_5))){
+          arg = Var_as_string(_x2c_gensym_macro_cursor_output_5);
           Array_push(args, String_var(arg));
         }
 
       }
       {
         String path;
-        List _x2c_gensym_macro_object_3 = request -> native_modules;
-        List _x2c_gensym_macro_cursor_3 = _x2c_gensym_macro_object_3;
-        Var _x2c_gensym_macro_cursor_output_3;
-        while(List_try_next(_x2c_gensym_macro_object_3, &(_x2c_gensym_macro_cursor_3), &(_x2c_gensym_macro_cursor_output_3))){
-          path = Var_as_string(_x2c_gensym_macro_cursor_output_3);
+        List _x2c_gensym_macro_object_6 = request -> native_modules;
+        List _x2c_gensym_macro_cursor_6 = _x2c_gensym_macro_object_6;
+        Var _x2c_gensym_macro_cursor_output_6;
+        while(List_try_next(_x2c_gensym_macro_object_6, &(_x2c_gensym_macro_cursor_6), &(_x2c_gensym_macro_cursor_output_6))){
+          path = Var_as_string(_x2c_gensym_macro_cursor_output_6);
           {
-            Array_push(args, String_var(_9));
+            Array_push(args, String_var(_24));
             Array_push(args, String_var(path));
           }
 
@@ -333,28 +488,26 @@ void translate_print_command(CliRequest request, String out_dir, List inputs){
 
       }
       if(String_truth(request -> meta_cc)){
-        Array_push(args, String_var(_10));
+        Array_push(args, String_var(_25));
         Array_push(args, String_var(request -> meta_cc));
       }
       {
         String input;
-        List _x2c_gensym_macro_object_4 = inputs;
-        List _x2c_gensym_macro_cursor_4 = _x2c_gensym_macro_object_4;
-        Var _x2c_gensym_macro_cursor_output_4;
-        while(List_try_next(_x2c_gensym_macro_object_4, &(_x2c_gensym_macro_cursor_4), &(_x2c_gensym_macro_cursor_output_4))){
-          input = Var_as_string(_x2c_gensym_macro_cursor_output_4);
+        List _x2c_gensym_macro_object_7 = inputs;
+        List _x2c_gensym_macro_cursor_7 = _x2c_gensym_macro_object_7;
+        Var _x2c_gensym_macro_cursor_output_7;
+        while(List_try_next(_x2c_gensym_macro_object_7, &(_x2c_gensym_macro_cursor_7), &(_x2c_gensym_macro_cursor_output_7))){
+          input = Var_as_string(_x2c_gensym_macro_cursor_output_7);
           Array_push(args, String_var(input));
         }
 
       }
       ToolAction_start(ToolAction_new(45220543335690, Array_list(args), 0, 1));
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
   }
 
 }
-
-String Path_stem(Path);
 
 static void _preflight(Translation * t){
   CliRequest request =(* t).request;
@@ -362,18 +515,18 @@ static void _preflight(Translation * t){
   Map stems = shared ? Map_new() : NULL;
   {
     String input;
-    List _x2c_gensym_macro_object_5 = request -> inputs;
-    List _x2c_gensym_macro_cursor_5 = _x2c_gensym_macro_object_5;
-    Var _x2c_gensym_macro_cursor_output_5;
-    while(List_try_next(_x2c_gensym_macro_object_5, &(_x2c_gensym_macro_cursor_5), &(_x2c_gensym_macro_cursor_output_5))){
-      input = Var_as_string(_x2c_gensym_macro_cursor_output_5);
+    List _x2c_gensym_macro_object_8 = request -> inputs;
+    List _x2c_gensym_macro_cursor_8 = _x2c_gensym_macro_object_8;
+    Var _x2c_gensym_macro_cursor_output_8;
+    while(List_try_next(_x2c_gensym_macro_object_8, &(_x2c_gensym_macro_cursor_8), &(_x2c_gensym_macro_cursor_output_8))){
+      input = Var_as_string(_x2c_gensym_macro_cursor_output_8);
       {
         CliRequest_require_input(input);
-        if(! Path_is_x2c_source(input)) Diagnostics_driver_error(String_join(NULL, cons(String_var(_11), cons(String_var(input), NULL))));
+        if(! Path_is_x2c_source(input)) Diagnostics_driver_error(String_join(NULL, cons(String_var(_26), cons(String_var(input), NULL))));
         if(! shared) continue;
         String stem = Path_stem(input);
         if(Map_contains(stems, String_var(stem))) Diagnostics_driver_error(String_dedent(({
-          Var _x2c_gensym_literal_part_0 = String_var(stem);  Var _x2c_gensym_literal_part_1 = String_var(Var_str(Map_getindex(stems, String_var(stem))));  String_join(NULL, cons(String_var(_12), cons(_x2c_gensym_literal_part_0, cons(String_var(_13), cons(_x2c_gensym_literal_part_1, cons(String_var(_14), cons(String_var(input), cons(String_var(_15), cons(String_var(request -> out_dir), cons(String_var(_16), cons(String_var(stem), cons(String_var(_17), NULL))))))))))));
+          Var _x2c_gensym_literal_part_0 = String_var(stem);  Var _x2c_gensym_literal_part_1 = String_var(Var_str(Map_getindex(stems, String_var(stem))));  String_join(NULL, cons(String_var(_27), cons(_x2c_gensym_literal_part_0, cons(String_var(_28), cons(_x2c_gensym_literal_part_1, cons(String_var(_29), cons(String_var(input), cons(String_var(_30), cons(String_var(request -> out_dir), cons(String_var(_31), cons(String_var(stem), cons(String_var(_32), NULL))))))))))));
         }
         )));
         Map_setindex(stems, String_var(stem), String_var(input));
@@ -384,8 +537,6 @@ static void _preflight(Translation * t){
   }
   if(! CliRequest_inspects(request) && ! request -> dry_run) _make_out_dir(request -> out_dir);
 }
-
-void Path_make_dirs(Path);
 
 #include "error.h"
 
@@ -432,7 +583,7 @@ static void _make_out_dir(String out_dir){
     _x2c_gensym_error_handler_0 = NULL;
     x2c_exception_leave(& _x2c_gensym_exception_frame_0);
   }
-  if(access(out_dir, W_OK | X_OK)) Diagnostics_driver_error(String_join(NULL, cons(String_var(_18), cons(String_var(out_dir), NULL))));
+  if(access(out_dir, W_OK | X_OK)) Diagnostics_driver_error(String_join(NULL, cons(String_var(_33), cons(String_var(out_dir), NULL))));
 }
 
 static void _print_commands(Translation * t){
@@ -442,11 +593,11 @@ static void _print_commands(Translation * t){
   }
   {
     String input;
-    List _x2c_gensym_macro_object_6 =(* t).request -> inputs;
-    List _x2c_gensym_macro_cursor_6 = _x2c_gensym_macro_object_6;
-    Var _x2c_gensym_macro_cursor_output_6;
-    while(List_try_next(_x2c_gensym_macro_object_6, &(_x2c_gensym_macro_cursor_6), &(_x2c_gensym_macro_cursor_output_6))){
-      input = Var_as_string(_x2c_gensym_macro_cursor_output_6);
+    List _x2c_gensym_macro_object_9 =(* t).request -> inputs;
+    List _x2c_gensym_macro_cursor_9 = _x2c_gensym_macro_object_9;
+    Var _x2c_gensym_macro_cursor_output_9;
+    while(List_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_9), &(_x2c_gensym_macro_cursor_output_9))){
+      input = Var_as_string(_x2c_gensym_macro_cursor_output_9);
       translate_print_command((* t).request, Var_as_string(Map_getindex((* t).unit_dirs, String_var(input))), cons(String_var(input), NULL));
     }
 
@@ -463,46 +614,44 @@ static int _translate_parallel(Translation * t){
   Array inputs = Array_new();
   const Array _x2c_gensym_macro_acquired_1 = inputs;
   {
-    _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
+    _x2c_gensym_defer_env_3 _x2c_gensym_macro_environment_3 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_1 =(const void *) & _x2c_gensym_macro_acquired_1;
-    X2CCleanup _x2c_gensym_defer_record_1 ={
-      .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
+    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_3 =(const void *) & _x2c_gensym_macro_acquired_1;
+    X2CCleanup _x2c_gensym_defer_record_3 ={
+      .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_3
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_1);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_3);
     {
       {
         String input;
-        List _x2c_gensym_macro_object_7 =(* t).request -> inputs;
-        List _x2c_gensym_macro_cursor_7 = _x2c_gensym_macro_object_7;
-        Var _x2c_gensym_macro_cursor_output_7;
-        while(List_try_next(_x2c_gensym_macro_object_7, &(_x2c_gensym_macro_cursor_7), &(_x2c_gensym_macro_cursor_output_7))){
-          input = Var_as_string(_x2c_gensym_macro_cursor_output_7);
+        List _x2c_gensym_macro_object_10 =(* t).request -> inputs;
+        List _x2c_gensym_macro_cursor_10 = _x2c_gensym_macro_object_10;
+        Var _x2c_gensym_macro_cursor_output_10;
+        while(List_try_next(_x2c_gensym_macro_object_10, &(_x2c_gensym_macro_cursor_10), &(_x2c_gensym_macro_cursor_output_10))){
+          input = Var_as_string(_x2c_gensym_macro_cursor_output_10);
           Array_push(inputs, String_var(input));
         }
 
       }
       {
-        int _x2c_gensym_return_value_0 = _run_workers(&((* t)), inputs);
+        int _x2c_gensym_return_value_1 = _run_workers(&((* t)), inputs);
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
-          return _x2c_gensym_return_value_0;
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+          return _x2c_gensym_return_value_1;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
   }
 
 }
 
 int Compiler_links_extension(String);
-
-int Path_is_file(Path);
 
 void Compiler_preload_native_module(String);
 
@@ -511,17 +660,17 @@ static void _preload_modules(Translation * t){
   if(! List_truth(roots)) return;
   {
     String name;
-    Iter _x2c_gensym_macro_iterator_8 = Map_keys(_package_names(&((* t)), roots), &(struct Iter){
+    Iter _x2c_gensym_macro_iterator_11 = Map_keys(_package_names(&((* t)), roots), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_8;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_8, &(_x2c_gensym_macro_item_8))){
-      name = Var_as_string(_x2c_gensym_macro_item_8);
+    Var _x2c_gensym_macro_item_11;
+    while(Iter_try_next(_x2c_gensym_macro_iterator_11, &(_x2c_gensym_macro_item_11))){
+      name = Var_as_string(_x2c_gensym_macro_item_11);
       {
         String root = NULL;
         if(! String_truth(SourceView_package_entry((* t).request -> sources, roots, name, &(root))) || Compiler_links_extension(name)) continue;
-        String module = String_join(NULL, cons(String_var(root), cons(String_var(_19), cons(String_var(name), cons(String_var(_20), NULL)))));
+        String module = String_join(NULL, cons(String_var(root), cons(String_var(_34), cons(String_var(name), cons(String_var(_35), NULL)))));
         if(Path_is_file(module)) Compiler_preload_native_module(module);
       }
 
@@ -539,36 +688,36 @@ static Map _package_names(Translation * t, List roots){
   Map names = Map_new();
   {
     String input;
-    List _x2c_gensym_macro_object_11 =(* t).request -> inputs;
-    List _x2c_gensym_macro_cursor_11 = _x2c_gensym_macro_object_11;
-    Var _x2c_gensym_macro_cursor_output_10;
-    while(List_try_next(_x2c_gensym_macro_object_11, &(_x2c_gensym_macro_cursor_11), &(_x2c_gensym_macro_cursor_output_10))){
-      input = Var_as_string(_x2c_gensym_macro_cursor_output_10);
+    List _x2c_gensym_macro_object_14 =(* t).request -> inputs;
+    List _x2c_gensym_macro_cursor_14 = _x2c_gensym_macro_object_14;
+    Var _x2c_gensym_macro_cursor_output_13;
+    while(List_try_next(_x2c_gensym_macro_object_14, &(_x2c_gensym_macro_cursor_14), &(_x2c_gensym_macro_cursor_output_13))){
+      input = Var_as_string(_x2c_gensym_macro_cursor_output_13);
       {
         {
           String name;
-          List _x2c_gensym_macro_object_9 = _imported_packages((* t).request -> sources, input);
-          List _x2c_gensym_macro_cursor_9 = _x2c_gensym_macro_object_9;
-          Var _x2c_gensym_macro_cursor_output_8;
-          while(List_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_9), &(_x2c_gensym_macro_cursor_output_8))){
-            name = Var_as_string(_x2c_gensym_macro_cursor_output_8);
+          List _x2c_gensym_macro_object_12 = _imported_packages((* t).request -> sources, input);
+          List _x2c_gensym_macro_cursor_12 = _x2c_gensym_macro_object_12;
+          Var _x2c_gensym_macro_cursor_output_11;
+          while(List_try_next(_x2c_gensym_macro_object_12, &(_x2c_gensym_macro_cursor_12), &(_x2c_gensym_macro_cursor_output_11))){
+            name = Var_as_string(_x2c_gensym_macro_cursor_output_11);
             Map_setindex(names, String_var(name), int_var(1));
           }
 
         }
         String depfile =({
-          Var _x2c_gensym_literal_part_2 = String_var(_output_dir(&((* t)), input));  Var _x2c_gensym_literal_part_3 = String_var(Path_stem(input));  String_join(NULL, cons(_x2c_gensym_literal_part_2, cons(String_var(_16), cons(_x2c_gensym_literal_part_3, cons(String_var(_21), NULL)))));
+          Var _x2c_gensym_literal_part_2 = String_var(_output_dir(&((* t)), input));  Var _x2c_gensym_literal_part_3 = String_var(Path_stem(input));  String_join(NULL, cons(_x2c_gensym_literal_part_2, cons(String_var(_31), cons(_x2c_gensym_literal_part_3, cons(String_var(_36), NULL)))));
         }
         );
         String text = NULL;
         if(! SourceView_read(NULL, depfile, &(text))) continue;
         {
           String dependency;
-          List _x2c_gensym_macro_object_10 = translation_depfile_parse(text);
-          List _x2c_gensym_macro_cursor_10 = _x2c_gensym_macro_object_10;
-          Var _x2c_gensym_macro_cursor_output_9;
-          while(List_try_next(_x2c_gensym_macro_object_10, &(_x2c_gensym_macro_cursor_10), &(_x2c_gensym_macro_cursor_output_9))){
-            dependency = Var_as_string(_x2c_gensym_macro_cursor_output_9);
+          List _x2c_gensym_macro_object_13 = translation_depfile_parse(text);
+          List _x2c_gensym_macro_cursor_13 = _x2c_gensym_macro_object_13;
+          Var _x2c_gensym_macro_cursor_output_12;
+          while(List_try_next(_x2c_gensym_macro_object_13, &(_x2c_gensym_macro_cursor_13), &(_x2c_gensym_macro_cursor_output_12))){
+            dependency = Var_as_string(_x2c_gensym_macro_cursor_output_12);
             {
               String package = Compiler_package_directory(roots, dependency);
               if(String_truth(package)) Map_setindex(names, String_var(Path_basename(package)), int_var(1));
@@ -593,7 +742,7 @@ static List _imported_packages(SourceView sources, String path){
   Tokenizer_scan(tokens);
   Array names = Array_new();
   int depth = 0;
-  for(Token token = Compiler_next_file_scope(tokens, &(depth));  token -> type != 11212;  token = Compiler_next_file_scope(tokens, &(depth))) if(String_equal(token -> text, _22)){
+  for(Token token = Compiler_next_file_scope(tokens, &(depth));  token -> type != 11212;  token = Compiler_next_file_scope(tokens, &(depth))) if(String_equal(token -> text, _37)){
     token = Tokenizer_next(tokens);
     if(token -> type == 27051791223990) Array_push(names, String_var(String_getslice(token -> text, 1, x2c_slice_bound(- 1), 1)));
   }
@@ -929,46 +1078,46 @@ static void _show(Workers * w){
   while((* w).shown <(* w).t -> total &&(* w).completed[(* w).shown]){
     Block output =(* w).output[(* w).shown];
     {
-      _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_2 ={
+      _x2c_gensym_defer_env_4 _x2c_gensym_macro_environment_4 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_2 =(const void *) & output;
-      X2CCleanup _x2c_gensym_defer_record_2 ={
-        .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_2
+      _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_4 =(const void *) & output;
+      X2CCleanup _x2c_gensym_defer_record_4 ={
+        .fn = _x2c_gensym_defer_cleanup_4, .env = & _x2c_gensym_macro_environment_4
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_2);
+      x2c_cleanup_push(& _x2c_gensym_defer_record_4);
       {
         (* w).output[(* w).shown] = NULL;
         (* w).shown ++;
         if(output == NULL || ! output -> length){
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
           continue;
         }
         report_suspend();
         File_write_all(stderr, output -> bytes, output -> length);
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
+      x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
     }
 
   }
 
 }
 
-static void _translate_serial(Translation * t){
+static int _translate_serial(Translation * t){
   int done = 0;
   {
     String input;
-    List _x2c_gensym_macro_object_12 =(* t).request -> inputs;
-    List _x2c_gensym_macro_cursor_12 = _x2c_gensym_macro_object_12;
-    Var _x2c_gensym_macro_cursor_output_11;
-    while(List_try_next(_x2c_gensym_macro_object_12, &(_x2c_gensym_macro_cursor_12), &(_x2c_gensym_macro_cursor_output_11))){
-      input = Var_as_string(_x2c_gensym_macro_cursor_output_11);
+    List _x2c_gensym_macro_object_15 =(* t).request -> inputs;
+    List _x2c_gensym_macro_cursor_15 = _x2c_gensym_macro_object_15;
+    Var _x2c_gensym_macro_cursor_output_14;
+    while(List_try_next(_x2c_gensym_macro_object_15, &(_x2c_gensym_macro_cursor_15), &(_x2c_gensym_macro_cursor_output_14))){
+      input = Var_as_string(_x2c_gensym_macro_cursor_output_14);
       {
         if((* t).progress)(* t).progress((* t).context, input, 0);
         else report_progress(45220543335690, done, (* t).total, input);
-        if(_translate(&((* t)), input)) exit(1);
+        if(_translate(&((* t)), input)) return 1;
         done ++;
         if((* t).progress)(* t).progress((* t).context, input, 1);
         else report_progress(45220543335690, done, (* t).total, input);
@@ -977,11 +1126,11 @@ static void _translate_serial(Translation * t){
     }
 
   }
-
+  return 0;
 }
 
 static int _translate(Translation * t, String input){
-  return _translate_unit((* t).frontend, input, _output_dir(&((* t)), input));
+  return _translate_unit((* t).frontend, input, _output_dir(&((* t)), input), Map_truth((* t).staged_dirs) ? Var_str(Map_getindex((* t).staged_dirs, String_var(input))) :(String) NULL);
 }
 
 void Compiler_dump_tokens(Compiler);
@@ -992,29 +1141,29 @@ int Compiler_error_count(Compiler);
 
 List Compiler_diagnostics(Compiler);
 
-static int _translate_unit(Frontend frontend, String filename, String output_dir){
+static int _translate_unit(Frontend frontend, String filename, String output_dir, Path staged){
   CliRequest request = frontend -> request;
   Symbol dump = request -> dump;
   ParsedUnit unit;
   int started = Frontend_start(frontend, filename, &(unit));
   {
-    _x2c_gensym_defer_env_3 _x2c_gensym_macro_environment_3 ={
+    _x2c_gensym_defer_env_5 _x2c_gensym_macro_environment_5 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_3 =(const void *) & unit;
-    X2CCleanup _x2c_gensym_defer_record_3 ={
-      .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_3
+    _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_5 =(const void *) & unit;
+    X2CCleanup _x2c_gensym_defer_record_5 ={
+      .fn = _x2c_gensym_defer_cleanup_5, .env = & _x2c_gensym_macro_environment_5
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_3);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_5);
     {
       Compiler c = unit.compiler;
       if(! started){
-        int _x2c_gensym_return_value_1 = _fail(c);
+        int _x2c_gensym_return_value_2 = _fail(c);
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-          return _x2c_gensym_return_value_1;
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+          return _x2c_gensym_return_value_2;
         }
 
       }
@@ -1023,47 +1172,47 @@ static int _translate_unit(Frontend frontend, String filename, String output_dir
       int collected = ParsedUnit_collect(&(unit), frontend);
       _report_diagnostics(c);
       if(! collected){
-        int _x2c_gensym_return_value_2 = 1;
+        int _x2c_gensym_return_value_3 = 1;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-          return _x2c_gensym_return_value_2;
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+          return _x2c_gensym_return_value_3;
         }
 
       }
       if(dump == 1374366630){
         Compiler_dump_tokens(c);
         {
-          int _x2c_gensym_return_value_3 = 0;
+          int _x2c_gensym_return_value_4 = 0;
           {
-            x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-            return _x2c_gensym_return_value_3;
+            x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+            return _x2c_gensym_return_value_4;
           }
 
         }
 
       }
       if(_inspect_collected(&(unit), dump)){
-        int _x2c_gensym_return_value_4 = 0;
+        int _x2c_gensym_return_value_5 = 0;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-          return _x2c_gensym_return_value_4;
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+          return _x2c_gensym_return_value_5;
         }
 
       }
       if(! ParsedUnit_parse(&(unit))){
-        int _x2c_gensym_return_value_5 = _fail(c);
+        int _x2c_gensym_return_value_6 = _fail(c);
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-          return _x2c_gensym_return_value_5;
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+          return _x2c_gensym_return_value_6;
         }
 
       }
       c -> recovery_depth = 0;
       if(_inspect_parsed(&(unit), filename, dump)){
-        int _x2c_gensym_return_value_6 = 0;
+        int _x2c_gensym_return_value_7 = 0;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-          return _x2c_gensym_return_value_6;
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+          return _x2c_gensym_return_value_7;
         }
 
       }
@@ -1084,28 +1233,28 @@ static int _translate_unit(Frontend frontend, String filename, String output_dir
         if(! sigsetjmp(_x2c_gensym_exception_frame_1.env, 0)){
           ast = Compiler_transform(c, Compiler_generate_protocol_adapters(c, unit.ast));
           if(Compiler_error_count(c)){
-            int _x2c_gensym_return_value_7 = _fail(c);
+            int _x2c_gensym_return_value_8 = _fail(c);
             {
               x2c_error_catch_close(_x2c_gensym_error_handler_1);
               _x2c_gensym_error_handler_1 = NULL;
               x2c_exception_leave(& _x2c_gensym_exception_frame_1);
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-              return _x2c_gensym_return_value_7;
-            }
-
-          }
-          if(_inspect_transformed(c, ast, dump)){
-            int _x2c_gensym_return_value_8 = 0;
-            {
-              x2c_error_catch_close(_x2c_gensym_error_handler_1);
-              _x2c_gensym_error_handler_1 = NULL;
-              x2c_exception_leave(& _x2c_gensym_exception_frame_1);
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
               return _x2c_gensym_return_value_8;
             }
 
           }
-          Compiler_generate_code(c, ast, output_dir);
+          if(_inspect_transformed(c, ast, dump)){
+            int _x2c_gensym_return_value_9 = 0;
+            {
+              x2c_error_catch_close(_x2c_gensym_error_handler_1);
+              _x2c_gensym_error_handler_1 = NULL;
+              x2c_exception_leave(& _x2c_gensym_exception_frame_1);
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+              return _x2c_gensym_return_value_9;
+            }
+
+          }
+          Compiler_write_generated_code(c, ast, output_dir, staged);
         }
         else{
           x2c_exception_landed(& _x2c_gensym_exception_frame_1);
@@ -1115,13 +1264,13 @@ static int _translate_unit(Frontend frontend, String filename, String output_dir
             x2c_exception_mark_handled(& _x2c_gensym_exception_frame_1);
             if(_x2c_gensym_macro_selected_1 == 0){
               {
-                int _x2c_gensym_return_value_9 = _fail(c);
+                int _x2c_gensym_return_value_10 = _fail(c);
                 {
                   x2c_error_catch_close(_x2c_gensym_error_handler_1);
                   _x2c_gensym_error_handler_1 = NULL;
                   x2c_exception_leave(& _x2c_gensym_exception_frame_1);
-                  x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-                  return _x2c_gensym_return_value_9;
+                  x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+                  return _x2c_gensym_return_value_10;
                 }
 
               }
@@ -1142,32 +1291,32 @@ static int _translate_unit(Frontend frontend, String filename, String output_dir
         x2c_exception_leave(& _x2c_gensym_exception_frame_1);
       }
       if(Compiler_error_count(c)){
-        int _x2c_gensym_return_value_10 = _fail(c);
+        int _x2c_gensym_return_value_11 = _fail(c);
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-          return _x2c_gensym_return_value_10;
-        }
-
-      }
-      if(! Compiler_write_depfile(c, request, filename, output_dir)){
-        int _x2c_gensym_return_value_11 = 1;
-        {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
           return _x2c_gensym_return_value_11;
         }
 
       }
-      {
-        int _x2c_gensym_return_value_12 = request -> fatal_warnings && List_truth(Compiler_diagnostics(c)) ? 1 : 0;
+      if(! Compiler_write_depfile(c, request, filename, output_dir, staged)){
+        int _x2c_gensym_return_value_12 = 1;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
           return _x2c_gensym_return_value_12;
+        }
+
+      }
+      {
+        int _x2c_gensym_return_value_13 = request -> fatal_warnings && List_truth(Compiler_diagnostics(c)) ? 1 : 0;
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+          return _x2c_gensym_return_value_13;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
   }
 
 }
@@ -1230,11 +1379,11 @@ static void _report_diagnostics(Compiler c){
   if(List_truth(entries)) report_suspend();
   {
     List entry;
-    List _x2c_gensym_macro_object_13 = entries;
-    List _x2c_gensym_macro_cursor_13 = _x2c_gensym_macro_object_13;
-    Var _x2c_gensym_macro_cursor_output_12;
-    while(List_try_next(_x2c_gensym_macro_object_13, &(_x2c_gensym_macro_cursor_13), &(_x2c_gensym_macro_cursor_output_12))){
-      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_12);
+    List _x2c_gensym_macro_object_16 = entries;
+    List _x2c_gensym_macro_cursor_16 = _x2c_gensym_macro_object_16;
+    Var _x2c_gensym_macro_cursor_output_15;
+    while(List_try_next(_x2c_gensym_macro_object_16, &(_x2c_gensym_macro_cursor_16), &(_x2c_gensym_macro_cursor_output_15))){
+      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_15);
       Compiler_print_diagnostic(c, entry);
     }
 
@@ -1266,15 +1415,15 @@ static void _report(Translation * t, unsigned long started_at){
   unsigned long long bytes = 0;
   {
     String input;
-    List _x2c_gensym_macro_object_14 =(* t).request -> inputs;
-    List _x2c_gensym_macro_cursor_14 = _x2c_gensym_macro_object_14;
-    Var _x2c_gensym_macro_cursor_output_13;
-    while(List_try_next(_x2c_gensym_macro_object_14, &(_x2c_gensym_macro_cursor_14), &(_x2c_gensym_macro_cursor_output_13))){
-      input = Var_as_string(_x2c_gensym_macro_cursor_output_13);
+    List _x2c_gensym_macro_object_17 =(* t).request -> inputs;
+    List _x2c_gensym_macro_cursor_17 = _x2c_gensym_macro_object_17;
+    Var _x2c_gensym_macro_cursor_output_16;
+    while(List_try_next(_x2c_gensym_macro_object_17, &(_x2c_gensym_macro_cursor_17), &(_x2c_gensym_macro_cursor_output_16))){
+      input = Var_as_string(_x2c_gensym_macro_cursor_output_16);
       {
         String stem = Path_stem(input);
-        bytes += Path_regular_bytes(String_join(NULL, cons(String_var(out_dir), cons(String_var(_16), cons(String_var(stem), cons(String_var(_17), NULL))))));
-        bytes += Path_regular_bytes(String_join(NULL, cons(String_var(out_dir), cons(String_var(_16), cons(String_var(stem), cons(String_var(_23), NULL))))));
+        bytes += Path_regular_bytes(String_join(NULL, cons(String_var(out_dir), cons(String_var(_31), cons(String_var(stem), cons(String_var(_32), NULL))))));
+        bytes += Path_regular_bytes(String_join(NULL, cons(String_var(out_dir), cons(String_var(_31), cons(String_var(stem), cons(String_var(_38), NULL))))));
       }
 
     }
@@ -1282,28 +1431,40 @@ static void _report(Translation * t, unsigned long started_at){
   }
   String duration = report_duration(report_now_us() - started_at);
   int n =(* t).total;
-  String noun = n == 1 ? _24 : _25;
-  report_line(42217975014, String_join(NULL, cons(String_var(_26), cons(String_var(int_str(n)), cons(String_var(_27), cons(String_var(noun), cons(String_var(_28), cons(String_var(out_dir), cons(String_var(_29), cons(String_var(duration), NULL))))))))));
+  String noun = n == 1 ? _39 : _40;
+  report_line(42217975014, String_join(NULL, cons(String_var(_41), cons(String_var(int_str(n)), cons(String_var(_42), cons(String_var(noun), cons(String_var(_43), cons(String_var(out_dir), cons(String_var(_44), cons(String_var(duration), NULL))))))))));
   report_generated(n, bytes);
 }
 
+void Path_remove_tree(Path);
+
 static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0){
   _x2c_gensym_defer_env_0 * _x2c_gensym_defer_data_0 =(_x2c_gensym_defer_env_0 *) _x2c_gensym_defer_opaque_0;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_0->_x2c_gensym_defer_capture_0));
+  Path_remove_tree((*(Path *) _x2c_gensym_defer_data_0->_x2c_gensym_defer_capture_0));
 }
 
 static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1){
   _x2c_gensym_defer_env_1 * _x2c_gensym_defer_data_1 =(_x2c_gensym_defer_env_1 *) _x2c_gensym_defer_opaque_1;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1));
+  Array_cleanup((*(Array *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1));
 }
 
 static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2){
   _x2c_gensym_defer_env_2 * _x2c_gensym_defer_data_2 =(_x2c_gensym_defer_env_2 *) _x2c_gensym_defer_opaque_2;
-  Block_cleanup((*(Block *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_2));
+  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_2));
 }
 
 static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
   _x2c_gensym_defer_env_3 * _x2c_gensym_defer_data_3 =(_x2c_gensym_defer_env_3 *) _x2c_gensym_defer_opaque_3;
-  ParsedUnit_close(&((*(ParsedUnit *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_3)));
+  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_3));
+}
+
+static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4){
+  _x2c_gensym_defer_env_4 * _x2c_gensym_defer_data_4 =(_x2c_gensym_defer_env_4 *) _x2c_gensym_defer_opaque_4;
+  Block_cleanup((*(Block *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_4));
+}
+
+static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5){
+  _x2c_gensym_defer_env_5 * _x2c_gensym_defer_data_5 =(_x2c_gensym_defer_env_5 *) _x2c_gensym_defer_opaque_5;
+  ParsedUnit_close(&((*(ParsedUnit *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_5)));
 }
 

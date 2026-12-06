@@ -56,15 +56,17 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   x2c_initialize_protocols();
   if(_init_guard_) return;
   _init_guard_ = 1;
-  _0 = String_new("/");
+  _0 = String_new(".d");
   _1 = String_new("/");
-  _2 = String_new(".d");
+  _2 = String_new("/");
   _3 = String_new("cannot write dependency file: ");
   _4 = String_new("search:");
   _5 = String_new("cwd:");
   _6 = String_new(".c");
   _7 = String_new(".h");
 }
+
+Path Path_join(Path, List);
 
 String Path_stem(Path);
 
@@ -73,11 +75,11 @@ String Path_stem(Path);
 
 
 
-int Compiler_write_depfile(Compiler compiler, CliRequest request, String input, String output_dir){
+int Compiler_write_depfile(Compiler compiler, CliRequest request, String input, String output_dir, Path staged){
   if(! _init_guard_) _file_init_();
   if(request -> no_deps || CliRequest_inspects(request)) return 1;
-  String path = String_truth(request -> dep_file) ? request -> dep_file :({
-    Var _x2c_gensym_literal_part_0 = String_var(String_rstrip(output_dir, cons(String_var(_0), NULL)));  Var _x2c_gensym_literal_part_1 = String_var(Path_stem(input));  String_join(NULL, cons(_x2c_gensym_literal_part_0, cons(String_var(_1), cons(_x2c_gensym_literal_part_1, cons(String_var(_2), NULL)))));
+  String path = String_truth(staged) ? Path_join(staged, cons(String_var(String_join(NULL, cons(String_var(Path_stem(input)), cons(String_var(_0), NULL)))), NULL)) : String_truth(request -> dep_file) ? request -> dep_file :({
+    Var _x2c_gensym_literal_part_0 = String_var(String_rstrip(output_dir, cons(String_var(_1), NULL)));  Var _x2c_gensym_literal_part_1 = String_var(Path_stem(input));  String_join(NULL, cons(_x2c_gensym_literal_part_0, cons(String_var(_2), cons(_x2c_gensym_literal_part_1, cons(String_var(_0), NULL)))));
   }
   );
   long volatile error = 0;
@@ -118,7 +120,7 @@ int Compiler_write_depfile(Compiler compiler, CliRequest request, String input, 
         if(_x2c_gensym_macro_selected_0 == 0){
           List volatile failure;
           failure = Var_list_payload(x2c_error_catch_capture(_x2c_gensym_error_handler_0, 0));
-          error = Var_long_at(List_assoc(failure, Symbol_var(11703198)), ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/deps.x",.function = "Compiler_write_depfile",.line = 48}; & _x2c_gensym_error_site_0; }));
+          error = Var_long_at(List_assoc(failure, Symbol_var(11703198)), ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/deps.x",.function = "Compiler_write_depfile",.line = 50}; & _x2c_gensym_error_site_0; }));
         }
 
       }
@@ -299,7 +301,7 @@ static void _write_targets(Buffer out, CliRequest request, String input, String 
     return;
   }
   String base =({
-    Var _x2c_gensym_literal_part_2 = String_var(String_rstrip(output_dir, cons(String_var(_0), NULL)));  Var _x2c_gensym_literal_part_3 = String_var(Path_stem(input));  String_join(NULL, cons(_x2c_gensym_literal_part_2, cons(String_var(_1), cons(_x2c_gensym_literal_part_3, NULL))));
+    Var _x2c_gensym_literal_part_2 = String_var(String_rstrip(output_dir, cons(String_var(_1), NULL)));  Var _x2c_gensym_literal_part_3 = String_var(Path_stem(input));  String_join(NULL, cons(_x2c_gensym_literal_part_2, cons(String_var(_2), cons(_x2c_gensym_literal_part_3, NULL))));
   }
   );
   _write_word(out, String_join(NULL, cons(String_var(base), cons(String_var(_6), NULL))));
