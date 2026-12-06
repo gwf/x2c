@@ -204,7 +204,7 @@ Public functions:
 `Compiler.located_preproc`, `Compiler.note_preprocessor_macros`,
 `Compiler.note_object_macro`, `Compiler.preproc_track_arms`,
 `Compiler.preproc_conditional_kind`, `Compiler.preproc_directive`,
-`Compiler.preproc_within_arms`
+`Compiler.is_strict_regions_pragma`, `Compiler.preproc_within_arms`
 
 ### [src/report.x](../src/report.x)
 
@@ -585,11 +585,11 @@ the generated header and source of one unit.
 
 Public functions:
 
-`Compiler.generate_code`, `Compiler.generate_code_text`,
-`Compiler.place_source_prelude`, `Compiler.header_guard`,
-`Compiler.initializer_function`, `Init.enter`, `Compiler.run_once_body`,
-`Compiler.init_statements`, `Compiler.dump_definitions`,
-`Compiler.definition_rows`
+`Compiler.generate_code`, `Compiler.write_generated_code`,
+`Compiler.generate_code_text`, `Compiler.place_source_prelude`,
+`Compiler.header_guard`, `Path.changed_files`, `Compiler.initializer_function`,
+`Init.enter`, `Compiler.run_once_body`, `Compiler.init_statements`,
+`Compiler.dump_definitions`, `Compiler.definition_rows`
 
 ### [src/initializers/initializers.x](../src/initializers/initializers.x)
 
@@ -757,13 +757,14 @@ Public functions:
 `Compiler.bind_template_local`, `Compiler.bind_parameter`,
 `Compiler.parse_complex_identifier`, `Compiler.package_alias_spelling`,
 `Compiler.parse_optional_identifier`, `Compiler.parse_basic_identifier`,
-`Compiler.auto_region_form`, `Compiler.parse_function_target`,
-`Compiler.parse_function_definition`, `Ast.declared_return`,
-`Compiler.enclosing`, `Compiler.enter_function`, `Compiler.enter`,
-`Compiler.function_entry`, `Compiler.exit_function`, `Compiler.place_entry`,
-`Compiler.place_after`, `Compiler.close_placements`, `Compiler.leave_item`,
-`Compiler.finish_initializers`, `Compiler.bind_source_statement`,
-`Compiler.bind_syntax`, `Compiler.bind_catch_arm`, `Compiler.bind_match_arm`,
+`Compiler.try_parse_template_method`, `Compiler.auto_region_form`,
+`Compiler.parse_function_target`, `Compiler.parse_function_definition`,
+`Ast.declared_return`, `Compiler.enclosing`, `Compiler.enter_function`,
+`Compiler.enter`, `Compiler.function_entry`, `Compiler.exit_function`,
+`Compiler.place_entry`, `Compiler.place_after`, `Compiler.close_placements`,
+`Compiler.leave_item`, `Compiler.finish_initializers`,
+`Compiler.bind_source_statement`, `Compiler.bind_syntax`,
+`Compiler.bind_catch_arm`, `Compiler.bind_match_arm`,
 `Compiler.bind_callable_body`, `Compiler.source_clause`,
 `Compiler.bind_match_condition`
 
@@ -803,6 +804,7 @@ values that can outlive the region that allocated them.
 
 Public functions:
 
+`Compiler.valid_region_effect`, `Compiler.install_region_effects`,
 `Compiler.region_result`, `Compiler.region_wrapper`, `Compiler.has_region_row`,
 `Compiler.region_effect`, `Compiler.check_regions`,
 `Compiler.check_meta_regions`, `Compiler.audit_regions`
