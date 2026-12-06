@@ -1079,7 +1079,7 @@ void Logger_clear_sinks(Logger logger){
     x2c_cleanup_push(& _x2c_gensym_defer_record_17);
     {
       if(! logger){
-        static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/logger.x",.function = "Logger_clear_sinks",.line = 495,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/logger.x",.function = "Logger_clear_sinks",.line = 505,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_17, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Logger.clear_sinks")), NULL))));
         __builtin_unreachable();
       }
@@ -1109,7 +1109,7 @@ void Logger_flush(Logger logger){
     x2c_cleanup_push(& _x2c_gensym_defer_record_18);
     {
       if(! logger){
-        static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/logger.x",.function = "Logger_flush",.line = 513,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/logger.x",.function = "Logger_flush",.line = 523,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_18, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Logger.flush")), NULL))));
         __builtin_unreachable();
       }
@@ -1225,7 +1225,7 @@ static LogSink _new_sink(Logger logger, LogEmitter emit, LogFlusher flush, Var d
 
 static void _require_quiescent(Logger logger, String owner){
   if(logger -> emission_depth != 0){
-    static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../lib/logger.x",.function = "_require_quiescent",.line = 571,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../lib/logger.x",.function = "_require_quiescent",.line = 581,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_19, 4477477457162, 1, Symbol_var(34096809266140), String_var(owner));
     __builtin_unreachable();
   }

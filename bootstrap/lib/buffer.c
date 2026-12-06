@@ -438,12 +438,12 @@ void Buffer_free(Buffer buf){
 
 static Buffer _write_char(Buffer buf, char value){
   if(buf == NULL){
-    static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/buffer.x",.function = "_write_char",.line = 372,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/buffer.x",.function = "_write_char",.line = 373,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_20, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_char")), NULL))));
     __builtin_unreachable();
   }
   if(! value){
-    static const X2CErrorSite _x2c_gensym_error_site_21 = {.file = "../../lib/buffer.x",.function = "_write_char",.line = 374,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_21 = {.file = "../../lib/buffer.x",.function = "_write_char",.line = 375,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_21, 4372499598, 2, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_char")), NULL))), Symbol_var(46228810), int_var(0));
     __builtin_unreachable();
   }

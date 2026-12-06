@@ -2016,7 +2016,7 @@ static void f8_evaluate____free_form(f8_evaluate___FreeNames * f, Var form, List
   List items = Var_list_payload(form);
   if(! List_truth(items)) return;
   if(_x2c_stack_below((* f).lisp -> stack_floor)){
-    static const X2CErrorSite _x2c_gensym_error_site_24 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____free_form",.line = 628,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_24 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____free_form",.line = 629,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_24, 214157780846806, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("eval")), NULL))));
     __builtin_unreachable();
   }
@@ -2118,7 +2118,7 @@ static List f8_evaluate____value_list(const Var * values, int count){
     if(Var_is_void(values[i])){
       Var _x2c_gensym_literal_part_22 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
       {
-        static const X2CErrorSite _x2c_gensym_error_site_25 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____value_list",.line = 706,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_25 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____value_list",.line = 707,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_25, 48270474208, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_22, Symbol_var(19800432), int_var(i));
         __builtin_unreachable();
       }
@@ -2141,7 +2141,7 @@ static void f8_evaluate____bind_params(Scope * frame, Lambda lambda, List args, 
       if(! List_truth(List_cdr(p))){
         Var _x2c_gensym_literal_part_23 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
         {
-          static const X2CErrorSite _x2c_gensym_error_site_26 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 720,.runtime = 1};
+          static const X2CErrorSite _x2c_gensym_error_site_26 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 721,.runtime = 1};
           x2c_error_raise_n(& _x2c_gensym_error_site_26, 4372535886, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_23, Symbol_var(46228810), body);
           __builtin_unreachable();
         }
@@ -2153,7 +2153,7 @@ static void f8_evaluate____bind_params(Scope * frame, Lambda lambda, List args, 
     if(! List_truth(args)){
       Var _x2c_gensym_literal_part_24 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
       {
-        static const X2CErrorSite _x2c_gensym_error_site_27 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 724,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_27 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 725,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_27, 4477439593778, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_24, Symbol_var(46228810), body);
         __builtin_unreachable();
       }
@@ -2165,7 +2165,7 @@ static void f8_evaluate____bind_params(Scope * frame, Lambda lambda, List args, 
   if(List_truth(args)){
     Var _x2c_gensym_literal_part_25 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_28 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 728,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_28 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 729,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_28, 4477439593778, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_25, Symbol_var(46228810), body);
       __builtin_unreachable();
     }
@@ -2178,7 +2178,7 @@ static void f8_evaluate____bind_values(LispEnv local, Lambda lambda, const Var *
   if(count != List_len(lambda -> params)){
     Var _x2c_gensym_literal_part_26 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_29 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_values",.line = 734,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_29 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_values",.line = 735,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_29, 4477439593778, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_26, Symbol_var(46228810), lambda -> body);
       __builtin_unreachable();
     }
@@ -2209,7 +2209,7 @@ static int f8_evaluate____local_lookup(LispEnv env, Var name, Var * out){
 static void f8_evaluate____spend_call(Lisp lisp){
   if(lisp -> call_exhausted || ++ lisp -> call_steps > lisp -> call_step_max){
     if(lisp -> interrupted){
-      static const X2CErrorSite _x2c_gensym_error_site_30 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____spend_call",.line = 782,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_30 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____spend_call",.line = 783,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_30, 20796606164008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL))));
       __builtin_unreachable();
     }
@@ -2218,7 +2218,7 @@ static void f8_evaluate____spend_call(Lisp lisp){
       Var _x2c_gensym_literal_part_27 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
       Var _x2c_gensym_literal_part_28 = String_var(String_join(NULL, cons(String_var(String_new("steps")), NULL)));
       {
-        static const X2CErrorSite _x2c_gensym_error_site_31 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____spend_call",.line = 784,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_31 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____spend_call",.line = 785,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_31, 214157780846806, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_27, Symbol_var(1218550748), _x2c_gensym_literal_part_28);
         __builtin_unreachable();
       }
@@ -2233,7 +2233,7 @@ static void f8_evaluate____check_stack(Lisp lisp, Lambda lambda){
   if(_x2c_stack_below(lisp -> stack_floor)){
     Var _x2c_gensym_literal_part_29 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_32 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____check_stack",.line = 789,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_32 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____check_stack",.line = 790,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_32, 214157780846806, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_29, Symbol_var(46228810), lambda -> body);
       __builtin_unreachable();
     }
@@ -2259,7 +2259,7 @@ static void f8_evaluate____open_call_budget(Lisp lisp){
 static void f8_evaluate____arity(List args, int expected, String operation){
   int actual = List_len(args);
   if(actual != expected){
-    static const X2CErrorSite _x2c_gensym_error_site_33 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____arity",.line = 817,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_33 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____arity",.line = 818,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_33, 4477439593778, 3, Symbol_var(34096809266140), String_var(operation), Symbol_var(396221456712), int_var(expected), Symbol_var(74754136), int_var(actual));
     __builtin_unreachable();
   }
@@ -2272,7 +2272,7 @@ static void f8_evaluate____string_argument(Var value, String operation){
     Var _x2c_gensym_literal_part_31 = Symbol_var(Var_kind(value));
     Var _x2c_gensym_literal_part_32 = String_var(String_join(NULL, cons(String_var(String_new("String")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_34 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____string_argument",.line = 822,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_34 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____string_argument",.line = 823,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_34, 4477479911782, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_30, Symbol_var(74754136), _x2c_gensym_literal_part_31, Symbol_var(1510312), _x2c_gensym_literal_part_32);
       __builtin_unreachable();
     }
@@ -2287,7 +2287,7 @@ static List f8_evaluate____list_argument(Var values){
     Var _x2c_gensym_literal_part_34 = Symbol_var(Var_kind(values));
     Var _x2c_gensym_literal_part_35 = String_var(String_join(NULL, cons(String_var(String_new("List")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_35 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____list_argument",.line = 828,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_35 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____list_argument",.line = 829,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_35, 4477479911782, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_33, Symbol_var(74754136), _x2c_gensym_literal_part_34, Symbol_var(1510312), _x2c_gensym_literal_part_35);
       __builtin_unreachable();
     }
@@ -2301,7 +2301,7 @@ _Noreturn static void f8_evaluate____not_procedure(Var callable){
     Var _x2c_gensym_literal_part_36 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
     Var _x2c_gensym_literal_part_37 = Symbol_var(Var_kind(callable));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_36 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____not_procedure",.line = 833,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_36 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____not_procedure",.line = 834,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_36, 995692317464, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_36, Symbol_var(74754136), _x2c_gensym_literal_part_37);
       __builtin_unreachable();
     }
@@ -2312,7 +2312,7 @@ _Noreturn static void f8_evaluate____not_procedure(Var callable){
 
 _Noreturn static Var f8_evaluate____bad_session(String operation){
   {
-    static const X2CErrorSite _x2c_gensym_error_site_37 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bad_session",.line = 843,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_37 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bad_session",.line = 844,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_37, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }

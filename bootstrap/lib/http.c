@@ -2247,7 +2247,7 @@ static Var _worker(Var value){
     );
     Var _x2c_gensym_macro_item_4;
     while(Iter_try_next(_x2c_gensym_macro_iterator_4, &(_x2c_gensym_macro_item_4))){
-      fd = Var_int(Var_convert_at(_x2c_gensym_macro_item_4, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/http.x",.function = "_worker",.line = 610,.runtime = 1}; & _x2c_gensym_error_site_10; })));
+      fd = Var_int(Var_convert_at(_x2c_gensym_macro_item_4, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/http.x",.function = "_worker",.line = 625,.runtime = 1}; & _x2c_gensym_error_site_10; })));
       {
         Context connection = Context_open_isolated_named("connection");
         const Context _x2c_gensym_macro_acquired_4 = connection;

@@ -15122,7 +15122,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_22(void
   _11700 = cons(_11699, NULL);
   _11701 = cons(_11682, _11700);
   _11702 = cons(_427, _11701);
-  _11703 = String_new("347550b1");
+  _11703 = String_new("ce9bd40d");
   _11704 = String_var(_11703);
   _11705 = String_new("cwd:./block.x");
   _11706 = String_var(_11705);
@@ -15217,7 +15217,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_23(void
   _11792 = List_var(_11791);
   _11793 = String_new("lib/array/generics.x");
   _11794 = String_var(_11793);
-  _11795 = String_new("b8e17e79");
+  _11795 = String_new("c7b83128");
   _11796 = String_var(_11795);
   _11797 = cons(_11796, NULL);
   _11798 = cons(_11794, _11797);
@@ -15251,14 +15251,14 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_23(void
   _11826 = List_var(_11825);
   _11827 = String_new("lib/buffer.x");
   _11828 = String_var(_11827);
-  _11829 = String_new("4159be66");
+  _11829 = String_new("5be7b722");
   _11830 = String_var(_11829);
   _11831 = cons(_11830, NULL);
   _11832 = cons(_11828, _11831);
   _11833 = List_var(_11832);
   _11834 = String_new("lib/common.x");
   _11835 = String_var(_11834);
-  _11836 = String_new("358458c5");
+  _11836 = String_new("bbfb99d2");
   _11837 = String_var(_11836);
   _11838 = cons(_11837, NULL);
   _11839 = cons(_11835, _11838);
@@ -15279,7 +15279,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_23(void
   _11854 = List_var(_11853);
   _11855 = String_new("lib/func/func.x");
   _11856 = String_var(_11855);
-  _11857 = String_new("4e2ff63f");
+  _11857 = String_new("54814d1d");
   _11858 = String_var(_11857);
   _11859 = cons(_11858, NULL);
   _11860 = cons(_11856, _11859);
@@ -15536,7 +15536,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_23(void
   _12111 = cons(_12110, NULL);
   _12112 = cons(_11830, _12111);
   _12113 = cons(_427, _12112);
-  _12114 = String_new("f2f12d08");
+  _12114 = String_new("90939cdc");
   _12115 = String_var(_12114);
   _12116 = String_new("cwd:./pthread.h");
   _12117 = String_var(_12116);
@@ -15574,7 +15574,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_23(void
   _12149 = cons(_12148, NULL);
   _12150 = cons(_12146, _12149);
   _12151 = List_var(_12150);
-  _12152 = String_new("dc065e6e");
+  _12152 = String_new("67bd3873");
   _12153 = String_var(_12152);
   _12154 = cons(_12153, NULL);
   _12155 = cons(_1623, _12154);
@@ -15745,7 +15745,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_24(void
   _12317 = String_var(_12316);
   _12318 = String_new("lib/tokenizer.x");
   _12319 = String_var(_12318);
-  _12320 = String_new("000ab450");
+  _12320 = String_new("e3ff93f3");
   _12321 = String_var(_12320);
   _12322 = cons(_12321, NULL);
   _12323 = cons(_12319, _12322);
@@ -15792,7 +15792,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_24(void
   _12364 = List_var(_12363);
   _12365 = String_new("lib/json.x");
   _12366 = String_var(_12365);
-  _12367 = String_new("4edcbc12");
+  _12367 = String_new("bc39e2ea");
   _12368 = String_var(_12367);
   _12369 = cons(_12368, NULL);
   _12370 = cons(_12366, _12369);
@@ -15808,7 +15808,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_24(void
   _12380 = cons(_427, _12379);
   _12381 = String_new("lib/diff.x");
   _12382 = String_var(_12381);
-  _12383 = String_new("e76f83f5");
+  _12383 = String_new("5775edb0");
   _12384 = String_var(_12383);
   _12385 = cons(_12384, _11700);
   _12386 = cons(_427, _12385);
@@ -15846,7 +15846,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_24(void
   _12418 = cons(_427, _12417);
   _12419 = String_new("lib/file.x");
   _12420 = String_var(_12419);
-  _12421 = String_new("34cbc138");
+  _12421 = String_new("3f436df2");
   _12422 = String_var(_12421);
   _12423 = cons(_12422, NULL);
   _12424 = cons(_12420, _12423);
@@ -16163,7 +16163,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_24(void
   _12735 = cons(_427, _12734);
   _12736 = String_new("lib/ffi.x");
   _12737 = String_var(_12736);
-  _12738 = String_new("b43f66ac");
+  _12738 = String_new("95b3ae5f");
   _12739 = String_var(_12738);
   _12740 = cons(_12046, _12250);
   _12741 = List_var(_12740);
@@ -16348,7 +16348,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_25(void
   _12917 = cons(_427, _12916);
   _12918 = String_new("lib/var-adapters.x");
   _12919 = String_var(_12918);
-  _12920 = String_new("ebdd3c5f");
+  _12920 = String_new("4ef1b198");
   _12921 = String_var(_12920);
   _12922 = cons(_12921, NULL);
   _12923 = cons(_12919, _12922);
@@ -16499,7 +16499,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_25(void
   _13068 = List_var(_13067);
   _13069 = String_new("lib/lisp/evaluate.x");
   _13070 = String_var(_13069);
-  _13071 = String_new("1d6d813c");
+  _13071 = String_new("b09f3c8f");
   _13072 = String_var(_13071);
   _13073 = cons(_13072, NULL);
   _13074 = cons(_13070, _13073);
@@ -16540,7 +16540,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_25(void
   _13109 = List_var(_13108);
   _13110 = String_new("lib/lisp/sessions.x");
   _13111 = String_var(_13110);
-  _13112 = String_new("ad715517");
+  _13112 = String_new("7867b0b0");
   _13113 = String_var(_13112);
   _13114 = cons(_13113, NULL);
   _13115 = cons(_13111, _13114);
@@ -16788,7 +16788,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_26(void
   _13354 = cons(_427, _13353);
   _13355 = String_new("lib/logger.x");
   _13356 = String_var(_13355);
-  _13357 = String_new("d3411750");
+  _13357 = String_new("16ea0693");
   _13358 = String_var(_13357);
   _13359 = String_new("cwd:./assert.h");
   _13360 = String_var(_13359);
@@ -16981,7 +16981,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_26(void
   _13547 = List_var(_13546);
   _13548 = String_new("lib/map/generics.x");
   _13549 = String_var(_13548);
-  _13550 = String_new("b8f77c9d");
+  _13550 = String_new("932e7b4c");
   _13551 = String_var(_13550);
   _13552 = cons(_13551, NULL);
   _13553 = cons(_13549, _13552);
@@ -17018,7 +17018,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_26(void
   _13584 = List_var(_13583);
   _13585 = String_new("lib/map/set.x");
   _13586 = String_var(_13585);
-  _13587 = String_new("4f718f99");
+  _13587 = String_new("cf0446f3");
   _13588 = String_var(_13587);
   _13589 = cons(_13588, NULL);
   _13590 = cons(_13586, _13589);
@@ -17331,7 +17331,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_27(void
   _13894 = List_var(_13893);
   _13895 = String_new("lib/process.x");
   _13896 = String_var(_13895);
-  _13897 = String_new("a2e7d7c4");
+  _13897 = String_new("01525316");
   _13898 = String_var(_13897);
   _13899 = cons(_13898, NULL);
   _13900 = cons(_13896, _13899);
@@ -17610,7 +17610,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_27(void
   _14173 = cons(_427, _14172);
   _14174 = String_new("lib/regex.x");
   _14175 = String_var(_14174);
-  _14176 = String_new("ee2790c3");
+  _14176 = String_new("e0576a4a");
   _14177 = String_var(_14176);
   _14178 = cons(_14177, _12472);
   _14179 = cons(_427, _14178);
@@ -17790,7 +17790,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_28(void
   _14350 = List_var(_14349);
   _14351 = String_new("lib/string/cursors.x");
   _14352 = String_var(_14351);
-  _14353 = String_new("e7426c44");
+  _14353 = String_new("cb71aec5");
   _14354 = String_var(_14353);
   _14355 = cons(_14354, NULL);
   _14356 = cons(_14352, _14355);
@@ -18167,7 +18167,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_28(void
   _14727 = cons(_427, _14726);
   _14728 = String_new("lib/type.x");
   _14729 = String_var(_14728);
-  _14730 = String_new("4ee8828b");
+  _14730 = String_new("dc427d67");
   _14731 = String_var(_14730);
   _14732 = cons(_12635, _12325);
   _14733 = cons(_13136, _14732);
@@ -18263,7 +18263,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_28(void
   _14823 = List_var(_14822);
   _14824 = String_new("lib/var/conversion.x");
   _14825 = String_var(_14824);
-  _14826 = String_new("29ded9af");
+  _14826 = String_new("853c8f3b");
   _14827 = String_var(_14826);
   _14828 = cons(_14827, NULL);
   _14829 = cons(_14825, _14828);

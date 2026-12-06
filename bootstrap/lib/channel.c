@@ -893,7 +893,7 @@ int Channel_select(ChannelCase * cases, int count, long long timeout_ms){
 
 static int _select(ChannelCase * cases, int count, long long timeout_ms, String operation){
   if(! cases || count <= 0){
-    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/channel.x",.function = "_select",.line = 317,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/channel.x",.function = "_select",.line = 329,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_4, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.select")), NULL))));
     __builtin_unreachable();
   }
@@ -903,7 +903,7 @@ static int _select(ChannelCase * cases, int count, long long timeout_ms, String 
   ;
   SelectCase * arms = count == 1 ? & single : calloc(count, sizeof(SelectCase));
   if(! arms){
-    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/channel.x",.function = "_select",.line = 320,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/channel.x",.function = "_select",.line = 332,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_5, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.select")), NULL))));
     __builtin_unreachable();
   }
@@ -923,7 +923,7 @@ static int _select(ChannelCase * cases, int count, long long timeout_ms, String 
       Channel one = NULL;
       Channel * locks = count == 1 ? & one : calloc(count, sizeof(Channel));
       if(! locks){
-        static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/channel.x",.function = "_select",.line = 324,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/channel.x",.function = "_select",.line = 336,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_6, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.select")), NULL))));
         __builtin_unreachable();
       }
@@ -971,7 +971,7 @@ static int _select(ChannelCase * cases, int count, long long timeout_ms, String 
               if(winner >= 0 && cases[winner].closed && cases[winner].op != 38996888970){
                 winner = - 1;
                 {
-                  static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/channel.x",.function = "_select",.line = 345,.runtime = 1};
+                  static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/channel.x",.function = "_select",.line = 357,.runtime = 1};
                   x2c_error_raise_n(& _x2c_gensym_error_site_7, 4477477457162, 2, Symbol_var(34096809266140), String_var(operation), Symbol_var(227514696), int_var(1));
                   __builtin_unreachable();
                 }
@@ -1012,13 +1012,13 @@ static int _select_validate(ChannelCase * cases, int count, Channel * locks, Str
   for(int i = 0;  i < count;  i ++){
     ChannelCase * arm = & cases[i];
     if(! arm -> channel){
-      static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/channel.x",.function = "_select_validate",.line = 361,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/channel.x",.function = "_select_validate",.line = 373,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_8, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
       __builtin_unreachable();
     }
     if(arm -> op == 1256328 || arm -> op == 1348974031630664) _validate_send(arm -> channel, arm -> value, arm -> op == 1348974031630664, operation);
     else if(arm -> op != 38996888970){
-      static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/channel.x",.function = "_select_validate",.line = 365,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/channel.x",.function = "_select_validate",.line = 377,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_9, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.select")), NULL))));
       __builtin_unreachable();
     }
@@ -1027,7 +1027,7 @@ static int _select_validate(ChannelCase * cases, int count, Channel * locks, Str
         Var _x2c_gensym_literal_part_2 = String_var(operation);
         Var _x2c_gensym_literal_part_3 = String_var(String_join(NULL, cons(String_var(String_new("duplicate owned payload")), NULL)));
         {
-          static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/channel.x",.function = "_select_validate",.line = 370,.runtime = 1};
+          static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/channel.x",.function = "_select_validate",.line = 382,.runtime = 1};
           x2c_error_raise_n(& _x2c_gensym_error_site_10, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_2, Symbol_var(1218550748), _x2c_gensym_literal_part_3);
           __builtin_unreachable();
         }
@@ -1093,7 +1093,7 @@ static void _publish_reserved(ChannelCase * arm, SelectCase * storage, String op
       }
       _finish(c, owner);
       if(! published){
-        static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/channel.x",.function = "_publish_reserved",.line = 429,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/channel.x",.function = "_publish_reserved",.line = 441,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_11, 4477477457162, 2, Symbol_var(34096809266140), String_var(operation), Symbol_var(227514696), int_var(1));
         __builtin_unreachable();
       }
@@ -1385,7 +1385,7 @@ static size_t _capacity(Var value){
     Var _x2c_gensym_literal_part_4 = String_var(String_join(NULL, cons(String_var(String_new("Channel.new")), NULL)));
     Var _x2c_gensym_literal_part_5 = String_var(String_join(NULL, cons(String_var(String_new("negative or non-integer capacity")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/channel.x",.function = "_capacity",.line = 610,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/channel.x",.function = "_capacity",.line = 622,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_12, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_4, Symbol_var(1218550748), _x2c_gensym_literal_part_5);
       __builtin_unreachable();
     }
@@ -1415,7 +1415,7 @@ static void _send(Channel channel, Var value, int owned){
       status = owned ? _send_owned(channel, message, value) : channel -> capacity ? _buffer_send(channel, message) : _rendezvous(channel, 1, &(value), &(owned));
       if(status < 0) x2c_thread_cancel();
       if(! status){
-        static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/channel.x",.function = "_send",.line = 625,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/channel.x",.function = "_send",.line = 637,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_13, 4477477457162, 2, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))), Symbol_var(227514696), int_var(1));
         __builtin_unreachable();
       }
@@ -1430,24 +1430,24 @@ Symbol Var_tag(Var);
 
 static void _validate_send(Channel channel, Var value, int owned, String operation){
   if(! channel){
-    static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../lib/channel.x",.function = "_validate_send",.line = 630,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../lib/channel.x",.function = "_validate_send",.line = 642,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_14, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }
   if(Var_is_void(value)){
-    static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/channel.x",.function = "_validate_send",.line = 631,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/channel.x",.function = "_validate_send",.line = 643,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_15, 48270474208, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }
   if(channel -> type != 45156 && Var_tag(value) != channel -> type){
-    static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/channel.x",.function = "_validate_send",.line = 633,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/channel.x",.function = "_validate_send",.line = 645,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_16, 4477479911782, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }
   if(owned && ! _owned_allocation(value)){
     if(String_equal(operation, _6)) operation = _7;
     {
-      static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/channel.x",.function = "_validate_send",.line = 636,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/channel.x",.function = "_validate_send",.line = 648,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_17, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
       __builtin_unreachable();
     }
@@ -1811,7 +1811,7 @@ static int _wait_for_commit(Channel channel, int sending, Thread * owner, Channe
 static ChannelMessage _message(Var value, int owned){
   ChannelMessage message = malloc(sizeof(struct ChannelMessage));
   if(! message){
-    static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/channel.x",.function = "_message",.line = 925,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/channel.x",.function = "_message",.line = 937,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_18, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))));
     __builtin_unreachable();
   }
