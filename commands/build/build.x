@@ -11,7 +11,7 @@
 #include "project/project.x"
 #include "deps.x"
 #include "toolchain.x"
-#include "compiler/compiler.x"
+#include "frontend.x"
 
 /** Holds `Scope`-owned mutable state for one prepared native build target.
     `CliRequest.prepare` allocates the record in the current `Scope` and
@@ -130,10 +130,10 @@ static macro Expression $source.build.include(Expr $includes, Expr $source) =>
   %"$($includes)#include \"x2c-root$($source)\"\n";
 
 static macro Expression $source.build.entry(
-  Expr $includes, Expr $declared, Expr $exports) =>
+  Expr $includes, Expr $table, Expr $exports) =>
   %"#include \"compiler-meta.x\"
 $($includes)macro Expression \$module.targets() =>
-  \$_x2c_target_map(\$_x2c_declared_rows(%$($declared)));
+  $($table);
 $($exports)";
 
 // artifact paths
@@ -250,7 +250,7 @@ static void _select_tools(Build b) {
   b.toolchain = Toolchain.new(request);
   request.cc = b.toolchain.cc; request.ar = b.toolchain.ar;
   // A module's code is placed wherever the loader maps it.
-  if (request.kind == <module>)
+  if (request.kind == <module> || request.kind == <run-module>)
     b.toolchain.cc_args = %("-fPIC" @(b.toolchain.cc_args));
 }
 
@@ -482,6 +482,17 @@ static void _link_package(Build b, String package) {
 
 // entry units
 
+/** Records the compiler identity in an executable that exports the runtime. */
+CliRequest Build.host_entry(Build b) {
+  Path entry = %"$(b.work_dir)/module/x2c_host.x";
+  entry.dirname().make_dirs();
+  String identity = Compiler.identity(), driver = Compiler.driver_executable();
+  entry.write_text(
+    %"const char x2c_runtime_host_identity[] = $(identity.repr());\n" +
+    %"const char x2c_runtime_host_compiler[] = $(driver.repr());\n");
+  return _entry_request(b, $(entry));
+}
+
 /** Writes the entry unit of a native module and returns the request that
     translates it. The entry defines `x2c_module_targets`, which returns the
     targets of the native `meta` prototypes the module's x2c sources
@@ -493,7 +504,14 @@ CliRequest Build.module_entry(Build b) {
   if (!stamp)
     Diagnostics.driver_error("cannot read the running compiler to stamp");
   Path entry = %"$(b.work_dir)/module/x2c_module.x";
-  _write_entry(entry, b.units, $source.build.module(stamp));
+  List rows = NULL;
+  int runtime = b.request.kind == <run-module>, descriptors = 0;
+  if (runtime) rows = _runtime_rows(b, descriptors);
+  String exports = $source.build.module(stamp);
+  if (descriptors)
+    exports += "const char x2c_module_descriptors[] = "
+               "\"x2c-module-descriptors:1\";\n";
+  _write_entry(entry, b.units, exports, runtime, rows);
   return _entry_request(b, $(entry));
 }
 
@@ -511,7 +529,7 @@ CliRequest Build.extension_entries(Build b) {
     Path entry = %"$(b.work_dir)/extension/$name/x2c_extension_$name.x";
     _write_entry(
       entry, Path.glob(%"$root/src/*.x"),
-      $source.build.extension(name));
+      $source.build.extension(name), 0, NULL);
     entries.push(entry);
     packages[Path.absolute(entry)] = root;
   }
@@ -527,6 +545,47 @@ static CliRequest _entry_request(Build b, List entries) {
   return request;
 }
 
+/* Only a file initializer that calls a descriptor writer needs the
+   pre-thread registration window. Ordinary function bodies may use
+   already registered types, and static protocols register no descriptor. */
+static int _registers_descriptor(ParsedUnit &unit) {
+  Compiler c = unit.compiler;
+  c.generate_protocol_adapters(unit.ast);
+  Map referenced = {};
+  foreach (Symbol area in %(<prepare> <protocol> <statics>))
+    Ast.collect_binding_references(c.init_statements(area), referenced);
+  foreach (List item in unit.ast)
+    if (item ~= %(declare *)) Ast.collect_binding_references(item, referenced);
+  foreach (String name in %("x2c_register_type" "Var_register_object_tag"
+      "x2c_register_builtin_descriptor" "x2c_register_descriptor"
+      "x2c_try_register_descriptor" "x2c_register_tagged_descriptor"
+      "x2c_try_register_tagged_descriptor")) {
+    List binding = c.sym.resolve_global($(name), NULL);
+    if (binding && binding.cadr() in referenced) return 1;
+  }
+  return 0;
+}
+
+static List _runtime_rows(Build b, int &descriptors) {
+  Frontend frontend = Frontend.new(b.request);
+  Array rows = [];
+  foreach (String source in b.units) {
+    struct ParsedUnit unit = {0};
+    if (!frontend.open_reporting(source, unit))
+      Diagnostics.driver_error(%"cannot read module functions in $source");
+    defer unit.close();
+    if (!descriptors) descriptors = _registers_descriptor(unit);
+    foreach (List item in unit.ast) {
+      match (item) case %(function ? (bind ?binding ?) ?): {
+        String name = Ast.binding_spelling(binding);
+        if (unit.compiler.public_native_function(item, name))
+          rows.push(unit.context.export($(name)));
+      }
+    }
+  }
+  return rows.list_free();
+}
+
 /* Writes the entry unit `entry`, which includes each of `units`, defines
    `$module.targets()`, a Map from the name of each native `meta` prototype
    they declare to a `Func` that calls it, and ends with `exports`. Units
@@ -535,7 +594,8 @@ static CliRequest _entry_request(Build b, List entries) {
    entry, so distinct sources with one name stay distinct and each unit's
    generated header is placed inside the entry's own generated directory.
    No include directory reaches the root. */
-static void _write_entry(Path entry, List units, String exports) {
+static void _write_entry(
+  Path entry, List units, String exports, int runtime, List rows) {
   String includes = "", Array sources = [];
   foreach (String unit, units) {
     String source = Path.absolute(unit);
@@ -547,8 +607,10 @@ static void _write_entry(Path entry, List units, String exports) {
   try {
     entry.dirname().make_dirs();
     if (!Path.exists(link)) link.symlink_to("/");
-    entry.write_text(
-      $source.build.entry(includes, declared, exports));
+    String table = runtime
+      ? %"\$_x2c_target_map(%$(rows.repr()))"
+      : %"\$_x2c_target_map(\$_x2c_declared_rows(%$declared))";
+    entry.write_text($source.build.entry(includes, table, exports));
   }
   catch %(io-fail *detail): Diagnostics.host_error(detail);
 }
@@ -882,6 +944,15 @@ static ToolAction _final_action(Build b, String output, List inputs) {
   if (b.request.kind == <module>)
     return b.toolchain.module_action(
       output, inputs, Compiler.driver_executable());
+  if (b.request.kind == <run-module>) {
+#ifdef __APPLE__
+    if (!b.request.loader)
+      Diagnostics.driver_error("--kind module requires --loader <host-exe>");
+#endif
+    return b.toolchain.module_action(output, inputs, b.request.loader);
+  }
+  if (b.request.export_runtime)
+    return b.toolchain.runtime_host_action(output, inputs);
   return b.toolchain.link_action(output, inputs);
 }
 
@@ -949,7 +1020,8 @@ static int _publish(Build b, List inputs) {
    published file, so consumers can reuse their translations. */
 static int _replace(Build b, ToolAction action, String staged) {
   if (action.run()) return 1;
-  if (b.request.kind == <module> && _same_file_bytes(staged, b.output))
+  if ((b.request.kind == <module> || b.request.kind == <run-module>) &&
+      _same_file_bytes(staged, b.output))
     return -1;
   if (!rename(staged, b.output)) return 0;
   $report.build_replace_failed(b.output, strerror(errno));

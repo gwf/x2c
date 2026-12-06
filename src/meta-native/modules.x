@@ -242,32 +242,11 @@ static int _module_stamp(String path) {
   String expected = Compiler.module_stamp();
   if (!expected)
     $fail.meta_native_compiler_read(path);
-  File input = fopen(path, "rb");
-  if (!input)
+  int flags = 0, result = -1;
+  try result = x2c_image_stamp(path, expected, flags);
+  catch %(io-fail *):
     $fail.meta_native_module_read(path, String.new(strerror(errno)));
-  fseek(input, 0, SEEK_END);
-  long end = ftell(input);
-  rewind(input);
-  char *data = xmalloc(end > 0 ? (size_t) end : 1);
-  size_t size = end > 0 ? fread(data, 1, (size_t) end, input) : 0;
-  input.close();
-  int stamp = _stamp_in(data, size, expected);
-  xfree(data);
-  return stamp;
-}
-
-/* 1 when the bytes hold one stamp and it names the running compiler, 0
-   when it names another compiler or there is more than one, and -1 when
-   they hold none. */
-static int _stamp_in(char *data, size_t size, String expected) {
-  String marker = "x2c-module-stamp:";
-  int stamps = 0, current = 0, width = expected.len();
-  for (size_t i = 0; i + marker.len() <= size; i++)
-    if (!memcmp(data + i, marker, marker.len())) {
-      stamps++;
-      current = i + width <= size && !memcmp(data + i, expected, width);
-    }
-  return !stamps ? -1 : stamps == 1 && current;
+  return result;
 }
 
 /* Opens the module at absolute `path`, whose stamp was checked, and records
@@ -275,11 +254,10 @@ static int _stamp_in(char *data, size_t size, String expected) {
    module Scope, and it is never unloaded, because its Funcs borrow its
    code. */
 static void _open_native_module(String path) {
-  void *handle = NULL;
-  auto (&native_module_scope) handle = dlopen(path, RTLD_NOW | RTLD_LOCAL);
-  if (!handle)
-    $fail.meta_native_module_load(path, String.new(dlerror()));
-  Map (*entry)(void) = (Map (*)(void)) dlsym(handle, "x2c_module_targets");
+  String failure = NULL;
+  X2CModuleEntry entry = NULL;
+  auto (&native_module_scope) entry = x2c_image_entry(path, failure);
+  if (!entry && failure) $fail.meta_native_module_load(path, failure);
   if (!entry) $fail.meta_native_module_invalid(path);
   _add_native_module(path, entry);
 }

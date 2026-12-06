@@ -1,0 +1,49 @@
+# Load native functions
+
+Build a native application with `x2c build --export-runtime` to let
+loaded functions use its runtime. Include `native-module.x` in the host.
+For example, save this function in `math.x`.
+
+```x2c
+long square(long n) => n * n;
+```
+
+The host can compile the file and look up the public function by name.
+
+```x2c,ignore
+#include "native-module.x"
+
+int main(void) {
+  NativeModule module = NativeModule.build("math.x");
+  Func square = module["square"];
+  printf("%lld\n", square(7).integer());
+  return 0;
+}
+```
+
+`module.names()` lists the exported functions. Lookup returns NULL for an
+unknown name. To compile the module separately on macOS, pass the actual
+host to the linker.
+
+```sh
+x2c build --export-runtime -o host host.x
+x2c build --kind module --loader ./host -o math.so math.x
+```
+
+The complete example is in `examples/apps/native-functions/`. Build
+`host.x` with `--export-runtime` and run `./host math.x` to print 49.
+
+Pass the resulting path to `NativeModule.load`. The loader verifies the
+compiler stamp before opening the image. Functions run in the host process
+with its privileges and its Scope and Error conventions.
+
+`NativeModule.build` uses the configured x2c installation and C toolchain.
+It caches an image by the source file's contents, path, host and compiler
+stamp, under `X2C_CACHE_DIR` or the user's x2c cache. Changing that source
+creates another image. Each loaded image stays mapped for the lifetime of
+the process. A saved `Func` continues calling its original implementation.
+A subsequent lookup uses the module handle you supply.
+
+Load modules that register new descriptors before the first successful
+`Thread.start`. After that point, modules can still add functions that use
+existing types. Native modules require a supported POSIX dynamic loader.

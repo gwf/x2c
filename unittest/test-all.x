@@ -75,6 +75,7 @@ void index_slice_suite(void);
 void destructuring_suite(void);
 void ast_suite(void);
 void func_suite(void);
+void native_module_suite(void);
 void lisp_suite(void);
 void machine_suite(void);
 void match_plan_suite(void);
@@ -135,6 +136,7 @@ int main(int argc, char **argv) {
   $test.suite(protocols_suite);
   $test.suite(atomic_container_suite);
   $test.suite(func_suite);
+  $test.suite(native_module_suite);
   $test.suite(lisp_suite);
   $test.suite(var_suite);
   $test.suite(varops_suite);

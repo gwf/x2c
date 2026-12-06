@@ -9,7 +9,7 @@ OPTIONAL_SOURCES := net.x http.x args.x derive.x test.x datum.x datum-reader.x d
                     list-selectors.x meta.x type.x path.x process.x regex.x \
                     rewrite.x scripting.x substring.x substring-map.x \
                     typed-array.x typed-list.x typed-map.x \
-                    ffi.x var-ledger.x lisp-targets/lisp-targets.x compiler-meta.x \
+                    ffi.x native-module.x var-ledger.x lisp-targets/lisp-targets.x compiler-meta.x \
                     lisp-bindings.x \
                     cleanup.x error-macros.x error-private.x integer-ops.x \
                     native-scalar-types.x private-keywords.x system-macros.x \

@@ -28,6 +28,7 @@ lib/error/error.x|api|
 lib/error_init.x|internal|Type-owned initialization shim that preserves `Error`'s pre-initialization boundary.
 lib/exception.x|api|
 lib/ffi.x|optional|Create finalized native handles and capture errors inside synchronous C callbacks.
+lib/native-module.x|optional|Build and load native functions in a host that exports its runtime.
 lib/file.x|api|
 lib/func/func.x|api|
 lib/iter.x|api|

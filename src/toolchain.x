@@ -141,6 +141,19 @@ ToolAction Toolchain.link_action(Toolchain t, String output, List inputs) =>
   _action(
     t, <link>, t.cc, @inputs, @(t.ld_args), t.runtime_lib, "-lm", "-o", output);
 
+/** Links a NativeModule host with one exported copy of the whole runtime. */
+ToolAction Toolchain.runtime_host_action(
+  Toolchain t, String output, List inputs) {
+#ifdef __APPLE__
+  List runtime = $(%"-Wl,-force_load,$(t.runtime_lib)", "-Wl,-export_dynamic");
+#else
+  List runtime = $("-rdynamic", "-Wl,--whole-archive", t.runtime_lib,
+                   "-Wl,--no-whole-archive", "-ldl");
+#endif
+  return _action(
+    t, <link>, t.cc, @inputs, @(t.ld_args), @runtime, "-lm", "-o", output);
+}
+
 /** Builds but does not start the link of a native module. The module leaves
     the x2c runtime unresolved and uses the loading process's copy. macOS
     links a bundle against `loader`, so a runtime function that executable
