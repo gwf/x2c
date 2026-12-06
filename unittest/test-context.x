@@ -369,6 +369,46 @@ static void context_leaves_borrowed_packed_containers_untouched(void) {
   outer.close();
 }
 
+static void context_staged_arena_backing_preserves_handle_on_move(void) {
+  Scope arena = auto Scope.new_arena(), destination = auto Scope.new();
+  ArrayString values = ["value"];
+  values.block().move_to(&arena);
+  /* In-place export preserves the movable handle and installs backing
+     allocated by the typed array's normal staging operation. */
+  auto (&arena) {
+    Pool pool = Pool.current();
+    ArrayString result = Context.export_into(arena, pool, &arena, pool, values);
+    EXPECT_PTR_EQ(result, values);
+  }
+  void *backing = (unsigned char *) values.bytes - sizeof(Block);
+  int rejected = 0;
+  try values.block().move_to(&destination);
+  catch %(bad-state (operation "Scope.move")): rejected++;
+  EXPECT_INT_EQ(rejected, 1);
+  EXPECT_PTR_EQ(Scope.owner(values), arena);
+  EXPECT_PTR_EQ(Scope.owner(backing), arena);
+  EXPECT_STR_EQ(values[0], "value");
+  values.free();
+}
+
+static void context_staged_arena_map_preserves_both_tables_on_move(void) {
+  Scope arena = auto Scope.new_arena(), destination = auto Scope.new();
+  MapStringString table = NULL;
+  auto (&arena) table = MapStringString.new();
+  table.set("key", "value");
+  Pool pool = Pool.current();
+  MapStringString result = Context.export_into(arena, pool, &arena, pool, table);
+  EXPECT_PTR_EQ(result, table);
+  int rejected = 0;
+  try table.move_to(&destination);
+  catch %(bad-state (operation "Scope.move")): rejected++;
+  EXPECT_INT_EQ(rejected, 1);
+  EXPECT_PTR_EQ(Scope.owner(table), arena);
+  EXPECT_PTR_EQ(Scope.owner(table.hashes.block()), arena);
+  EXPECT_PTR_EQ(Scope.owner(table.entries.block()), arena);
+  EXPECT_STR_EQ(table.get("key"), "value");
+}
+
 static void context_string_array_staging_failure_preserves_storage(void) {
   Context outer = Context.open_isolated_named("ArrayString destination");
   Context inner = Context.open_isolated_named("ArrayString source");
@@ -546,6 +586,8 @@ void context_suite(void) {
   $test.run(context_exports_owned_storage);
   $test.run(context_exports_all_packed_containers);
   $test.run(context_leaves_borrowed_packed_containers_untouched);
+  $test.run(context_staged_arena_backing_preserves_handle_on_move);
+  $test.run(context_staged_arena_map_preserves_both_tables_on_move);
   $test.run(context_string_array_staging_failure_preserves_storage);
   $test.run(context_string_map_collapse_uses_later_bucket);
   $test.run(context_exports_void_unchanged);

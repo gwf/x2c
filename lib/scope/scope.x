@@ -4,8 +4,9 @@
 
     A `Scope` owns a group of individually managed allocations. Callers use
     the active scope, target an explicit scope slot, or open and close a
-    nested region. Any block can still be freed, resized, or relinked onto
-    another scope without copying.
+    nested region. Blocks support free and resize. Heap-backed blocks can
+    also move between scopes without copying; slab-backed arena blocks
+    remain with their owner.
 
     Public operations initialize the module on first use, so they are safe
     before the runtime calls `Scope.initialize`. Shutdown runs its hooks

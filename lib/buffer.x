@@ -324,12 +324,15 @@ meta native Self Buffer.clear(Self buf) {
 
 /** Moves `buf` and both owned `Block`s into `scope`, keeping their identities.
     Their lifetime then ends with the destination `Scope` unless freed earlier.
-    For a nonnull `Buffer`, raises `<bad-arg>` for a null destination slot, or
+    For a nonnull `Buffer`, raises `<bad-arg>` for a null destination slot,
+    `<bad-state>` if an arena allocation cannot change owners, or
     `<alloc-fail>` when an empty slot cannot acquire a `Scope`. Failure leaves
     ownership unchanged.
 */
 void Buffer.move_to(Buffer buf, Scope *scope) {
   if (buf == NULL) return;
+  x2c_scope_check_move(buf, scope);
+  x2c_block_check_move(buf.indents, scope);
   buf.content.move_to(scope);
   buf.indents.move_to(scope);
   Scope.move(buf, scope);

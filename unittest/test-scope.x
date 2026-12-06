@@ -937,6 +937,45 @@ static void scope_arena_move_and_move_before(void) {
   EXPECT_INT_EQ(after.live_requested_bytes, before.live_requested_bytes);
 }
 
+static void scope_arena_block_move_preserves_large_backing(void) {
+  Scope arena = auto Scope.new_arena(), destination = NULL;
+  Block block = NULL;
+  auto (&arena) block = Block.new(8192);
+  void *backing = (unsigned char *) block.bytes - sizeof(Block);
+  int rejected = 0;
+  try block.move_to(&destination);
+  catch %(bad-state (operation "Scope.move")): rejected++;
+  EXPECT_INT_EQ(rejected, 1);
+  EXPECT_NULL(destination);
+  EXPECT_PTR_EQ(Scope.owner(block), arena);
+  EXPECT_PTR_EQ(Scope.owner(backing), arena);
+  block.free();
+  destination.destroy();
+}
+
+static void scope_arena_buffer_move_checks_both_blocks(void) {
+  Scope arena = auto Scope.new_arena(), destination = auto Scope.new();
+  Buffer buffer = Buffer.new();
+  buffer.move_to(&arena);
+  Buffer donor = NULL;
+  auto (&arena) donor = Buffer.new();
+  /* Exchange two empty indent stacks owned by the same arena. */
+  Block previous = buffer.indents;
+  buffer.indents = donor.indents;
+  donor.indents = previous;
+  int rejected = 0;
+  try buffer.move_to(&destination);
+  catch %(bad-state (operation "Scope.move")): rejected++;
+  EXPECT_INT_EQ(rejected, 1);
+  EXPECT_PTR_EQ(Scope.owner(buffer), arena);
+  EXPECT_PTR_EQ(Scope.owner(buffer.content), arena);
+  EXPECT_PTR_EQ(Scope.owner(buffer.indents), arena);
+  EXPECT_PTR_EQ(
+    Scope.owner((unsigned char *) buffer.content.bytes - sizeof(Block)), arena);
+  donor.free();
+  buffer.free();
+}
+
 static void scope_arena_map_growth(void) {
   ScopeStats before = Scope.stats();
   Scope.open();
@@ -1044,6 +1083,8 @@ void scope_suite(void) {
   $test.run(scope_arena_finalizers_and_dying_scratch);
   $test.run(scope_arena_free_and_realloc);
   $test.run(scope_arena_move_and_move_before);
+  $test.run(scope_arena_block_move_preserves_large_backing);
+  $test.run(scope_arena_buffer_move_checks_both_blocks);
   $test.run(scope_arena_map_growth);
   $test.run(scope_arena_transfer_and_channel_send_owned);
 }

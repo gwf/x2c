@@ -258,15 +258,24 @@ void Block.free(Block b) {
     This preserves the `Block` and `Bytes` pointers and contents while changing
     which `Scope` ends their lifetime. `Context` export calls this method
     instead of assuming a `Block` is one allocation.
-    For a nonnull `Block`, raises `<bad-arg>` for a null destination slot, or
+    For a nonnull `Block`, raises `<bad-arg>` for a null destination slot,
+    `<bad-state>` if an arena allocation cannot change owners, or
     `<alloc-fail>` when an empty slot cannot acquire a `Scope`. Failure leaves
     ownership unchanged.
 */
 void Block.move_to(Block block, Scope *scope) {
   if (block == NULL) return;
+  x2c_scope_check_move(block, scope);
   Scope.move(_allocation(block), scope);
   Scope.move(block, scope);
   block.lifetime.transfer(*scope);
+}
+
+/** Checks both Block allocations before moving other storage with them. */
+void x2c_block_check_move(Block block, Scope *scope) {
+  if (block == NULL) return;
+  x2c_scope_check_move(block, scope);
+  x2c_scope_check_move(_allocation(block), scope);
 }
 
 /* storage layout

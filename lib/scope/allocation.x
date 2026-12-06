@@ -259,23 +259,25 @@ Scope Scope.owner(void *ptr) {
 */
 meta native void Scope.move(void *ptr, Scope *slot) {
   _require_running();
-  if (!ptr) return;
-  if (!slot) $scope.fail(<bad-arg>, "Scope.move");
-  uintptr_t word = _header_word(ptr);
-  if (__builtin_expect((word & (uintptr_t) 2) != 0, 0)) {
-    if (*slot == (Scope) (word & ~(uintptr_t) 3)) return;
-    $scope.fail(<bad-state>, "Scope.move");
-  }
+  if (!_needs_move(ptr, slot)) return;
   if (!*slot) *slot = _new_scope(NULL);
   ScopeAlloc alloc = $scope.ptr_alloc(ptr);
   _detach(alloc);
   _attach((*slot), alloc);
 }
 
+/** Checks one allocation before a compound move can change ownership.
+    Raises the same causes as the argument and arena checks in `Scope.move`.
+*/
+void x2c_scope_check_move(void *ptr, Scope *slot) {
+  (void) _needs_move(ptr, slot);
+}
+
 /** Moves one allocation immediately before another in its owner's list.
     Both pointers must name distinct live Scope allocations under exclusive
     access. This internal storage-replacement operation preserves payloads
-    and finalizers without allocation, owner lookup, or scope creation.
+    and finalizers. Ordinary list blocks relink without owner lookup.
+    An arena block can stay with an anchor in the same scope.
     Raises: `<bad-state>` when moving an arena-allocated block to a different
     owner.
 */
@@ -329,6 +331,17 @@ meta native void *Scope.realloc(void *ptr, size_t size) {
   _relink(replacement, prev, next);
   _record_resize(old_size, size);
   return $scope.alloc_ptr(replacement);
+}
+
+static int _needs_move(void *ptr, Scope *slot) {
+  if (!ptr) return 0;
+  if (!slot) $scope.fail(<bad-arg>, "Scope.move");
+  uintptr_t word = _header_word(ptr);
+  if (__builtin_expect((word & (uintptr_t) 2) != 0, 0)) {
+    if (*slot == (Scope) (word & ~(uintptr_t) 3)) return 0;
+    $scope.fail(<bad-state>, "Scope.move");
+  }
+  return 1;
 }
 
 static void *_malloc_in(Scope *slot, size_t size, void (*drop)(void *)) {
