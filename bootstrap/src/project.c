@@ -83,11 +83,11 @@ typedef struct f8_manifest___Manifest{
 }
 f8_manifest___Manifest;
 
-static List _92, _90, _89, _87, _85, _82, _80, _79, _77, _75, _70;
+static List _104, _102, _101, _99, _96, _85, _83, _82, _80, _78, _73, _72, _68, _67, _65, _63;
 
-static String _124, _123, _122, _121, _120, _119, _118, _117, _116, _115, _114, _113, _112, _111, _110, _109, _108, _107, _106, _105, _104, _103, _102, _101, _100, _99, _98, _97, _96, _95, _94, _93, _83, _73, _71, _68, _67, _66, _65, _64, _63, _62, _61, _60, _59, _58, _57, _56, _55, _54, _53, _52, _51, _50, _49, _48, _47, _46, _45, _44, _43, _42, _41, _40, _39, _38, _37, _36, _35, _34, _33, _32, _31, _30, _29, _28, _27, _26, _25, _24, _23, _22, _21, _20, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
+static String _138, _137, _136, _135, _134, _133, _132, _131, _130, _129, _128, _127, _126, _125, _124, _123, _122, _121, _120, _119, _118, _117, _116, _115, _114, _113, _112, _111, _110, _109, _108, _107, _106, _105, _97, _94, _93, _92, _91, _90, _89, _88, _87, _86, _76, _75, _74, _70, _61, _59, _58, _57, _56, _55, _54, _53, _52, _51, _50, _49, _48, _47, _46, _45, _44, _43, _42, _41, _40, _39, _38, _37, _36, _35, _34, _33, _32, _31, _30, _29, _28, _27, _26, _25, _24, _23, _22, _21, _20, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
 
-static Var _91, _88, _86, _84, _81, _78, _76, _74, _72, _69;
+static Var _103, _100, _98, _95, _84, _81, _79, _77, _71, _69, _66, _64, _62, _60;
 
 static int _init_guard_ = 0;
 
@@ -171,6 +171,8 @@ static void f8_planning____validate_target(Project p, ProjectTarget target);
 
 static void f8_planning____resolve_dependencies(Project p);
 
+static List f8_planning____package_pins(Project p);
+
 static void f8_planning____plan_target(Project p, ProjectTarget target);
 
 static List f8_planning____prerequisites(ProjectTarget target);
@@ -182,6 +184,8 @@ static CliRequest f8_planning____target_request(Project p, ProjectTarget target)
 static void f8_planning____set_product(Project p, ProjectTarget target, CliRequest request);
 
 static List f8_planning____target_inputs(Project p, ProjectTarget target, Symbol kind);
+
+static void f8_planning____order_libraries(List names, Func providers, Map seen, List * order);
 
 static List f8_planning____target_modules(Project p, ProjectTarget target);
 
@@ -223,89 +227,108 @@ static int _x2c_gensym_string_switch_1(String s);
 
 static int _x2c_gensym_string_switch_2(String s);
 
-static Var _x2c_gensym_lambda_0(Var library);
-
-static Var _x2c_gensym_func_adapt_0(Func _x2c_gensym_func_binding_0, const FuncArg * _x2c_gensym_func_argv_0);
-
-static Func _x2c_gensym_func_handle_0;
-
-_x2c_gensym_initializer_choice_0D185262_0((_x2c_gensym_func_handle_0 = x2c_func_shared(_x2c_gensym_func_adapt_0, _82)))
-static Var _x2c_gensym_lambda_1(String flag);
-
-static Var _x2c_gensym_func_adapt_1(Func _x2c_gensym_func_binding_1, const FuncArg * _x2c_gensym_func_argv_1);
-
-static Func _x2c_gensym_func_handle_1;
-
-_x2c_gensym_initializer_choice_0D185262_1((_x2c_gensym_func_handle_1 = x2c_func_shared(_x2c_gensym_func_adapt_1, _92)))
-static Var _x2c_gensym_lambda_2(Var value);
-
-static Var _x2c_gensym_func_adapt_2(Func _x2c_gensym_func_binding_2, const FuncArg * _x2c_gensym_func_argv_2);
-
-static Func _x2c_gensym_func_handle_2;
-
-_x2c_gensym_initializer_choice_0D185262_2((_x2c_gensym_func_handle_2 = x2c_func_shared(_x2c_gensym_func_adapt_2, _82)))
 typedef struct _x2c_gensym_lambda_context_0{
   Var c0;
 }
 _x2c_gensym_lambda_context_0;
 
-static Var _x2c_gensym_lambda_3(Var path, String option);
+static Var _x2c_gensym_lambda_0(String name, void * project);
 
-static Var _x2c_gensym_lambda_4(Func _x2c_gensym_lambda_closure_0, const FuncArg * _x2c_gensym_lambda_argv_0);
+static Var _x2c_gensym_lambda_1(Func _x2c_gensym_lambda_closure_0, const FuncArg * _x2c_gensym_lambda_argv_0);
 
 typedef struct _x2c_gensym_lambda_context_2{
   Var c0;
+  Var c1;
 }
 _x2c_gensym_lambda_context_2;
 
-static Var _x2c_gensym_lambda_5(String value, String root);
+static Var _x2c_gensym_lambda_2(Path package, SourceView sources, List roots);
 
-static Var _x2c_gensym_lambda_6(Func _x2c_gensym_lambda_closure_1, const FuncArg * _x2c_gensym_lambda_argv_1);
+static Var _x2c_gensym_lambda_3(Func _x2c_gensym_lambda_closure_1, const FuncArg * _x2c_gensym_lambda_argv_1);
+
+static Var _x2c_gensym_lambda_4(Var library);
+
+static Var _x2c_gensym_func_adapt_0(Func _x2c_gensym_func_binding_0, const FuncArg * _x2c_gensym_func_argv_0);
+
+static Func _x2c_gensym_func_handle_0;
+
+_x2c_gensym_initializer_choice_0D185262_0((_x2c_gensym_func_handle_0 = x2c_func_shared(_x2c_gensym_func_adapt_0, _104)))
+static Var _x2c_gensym_lambda_5(String flag);
+
+static Var _x2c_gensym_func_adapt_1(Func _x2c_gensym_func_binding_1, const FuncArg * _x2c_gensym_func_argv_1);
+
+static Func _x2c_gensym_func_handle_1;
+
+_x2c_gensym_initializer_choice_0D185262_1((_x2c_gensym_func_handle_1 = x2c_func_shared(_x2c_gensym_func_adapt_1, _73)))
+static Var _x2c_gensym_lambda_6(Var value);
+
+static Var _x2c_gensym_func_adapt_2(Func _x2c_gensym_func_binding_2, const FuncArg * _x2c_gensym_func_argv_2);
+
+static Func _x2c_gensym_func_handle_2;
+
+_x2c_gensym_initializer_choice_0D185262_2((_x2c_gensym_func_handle_2 = x2c_func_shared(_x2c_gensym_func_adapt_2, _104)))
+typedef struct _x2c_gensym_lambda_context_4{
+  Var c0;
+}
+_x2c_gensym_lambda_context_4;
+
+static Var _x2c_gensym_lambda_7(Var path, String option);
+
+static Var _x2c_gensym_lambda_8(Func _x2c_gensym_lambda_closure_2, const FuncArg * _x2c_gensym_lambda_argv_2);
+
+typedef struct _x2c_gensym_lambda_context_6{
+  Var c0;
+}
+_x2c_gensym_lambda_context_6;
+
+static Var _x2c_gensym_lambda_9(String value, String root);
+
+static Var _x2c_gensym_lambda_10(Func _x2c_gensym_lambda_closure_3, const FuncArg * _x2c_gensym_lambda_argv_3);
 
 __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   x2c_initialize_protocols();
   if(_init_guard_) return;
   _init_guard_ = 1;
   _0 = String_new("unterminated array");
-  _1 = String_new("manifest defines no targets");
-  _2 = String_new("malformed section header");
-  _3 = String_new("project");
-  _4 = String_new("dependencies");
-  _5 = String_new("duplicate project section");
-  _6 = String_new("duplicate dependencies section");
-  _7 = String_new("target.");
-  _8 = String_new(".profile.");
-  _9 = String_new("unknown manifest section");
-  _10 = String_new("duplicate target section");
-  _11 = String_new("duplicate profile section");
-  _12 = String_new("field appears before a section");
-  _13 = String_new("expected key = value");
-  _14 = String_new("invalid field name");
-  _15 = String_new(" ");
-  _16 = String_new("duplicate manifest field");
-  _17 = String_new("unknown project field");
-  _18 = String_new("kind");
-  _19 = String_new("output");
-  _20 = String_new("unknown target field");
-  _21 = String_new("unknown target kind");
-  _22 = String_new("unknown profile field");
-  _23 = String_new("unexpected text after string");
-  _24 = String_new("expected an array of quoted strings");
-  _25 = String_new("expected ',' or ']' in array");
-  _26 = String_new("unexpected text after array");
-  _27 = String_new("expected a quoted string");
-  _28 = String_new("unterminated quoted string");
-  _29 = String_new("unsupported string escape");
-  _30 = String_new("true");
-  _31 = String_new("false");
-  _32 = String_new("expected true or false");
-  _33 = String_new(" \'");
-  _34 = String_new("\'");
-  _35 = String_new(":%d");
-  _36 = String_new("manifest \'");
-  _37 = String_new(": ");
-  _38 = String_new(".");
-  _39 = String_new("x2c.toml");
+  _1 = String_new("malformed section header");
+  _2 = String_new("project");
+  _3 = String_new("dependencies");
+  _4 = String_new("duplicate project section");
+  _5 = String_new("duplicate dependencies section");
+  _6 = String_new("target.");
+  _7 = String_new(".profile.");
+  _8 = String_new("unknown manifest section");
+  _9 = String_new("duplicate target section");
+  _10 = String_new("duplicate profile section");
+  _11 = String_new("field appears before a section");
+  _12 = String_new("expected key = value");
+  _13 = String_new("invalid field name");
+  _14 = String_new(" ");
+  _15 = String_new("duplicate manifest field");
+  _16 = String_new("unknown project field");
+  _17 = String_new("kind");
+  _18 = String_new("output");
+  _19 = String_new("unknown target field");
+  _20 = String_new("unknown target kind");
+  _21 = String_new("unknown profile field");
+  _22 = String_new("unexpected text after string");
+  _23 = String_new("expected an array of quoted strings");
+  _24 = String_new("expected ',' or ']' in array");
+  _25 = String_new("unexpected text after array");
+  _26 = String_new("expected a quoted string");
+  _27 = String_new("unterminated quoted string");
+  _28 = String_new("unsupported string escape");
+  _29 = String_new("true");
+  _30 = String_new("false");
+  _31 = String_new("expected true or false");
+  _32 = String_new(" \'");
+  _33 = String_new("\'");
+  _34 = String_new(":%d");
+  _35 = String_new("manifest \'");
+  _36 = String_new(": ");
+  _37 = String_new("manifest defines no targets");
+  _38 = String_new("x2c.toml");
+  _39 = String_new(".");
   _40 = String_new("/");
   _41 = String_new("no explicit inputs and no x2c.toml found");
   _42 = String_new("cannot read manifest");
@@ -325,72 +348,86 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _56 = String_new("\ntarget=");
   _57 = String_new("\nprofile=");
   _58 = String_new("/.x2c/");
-  _59 = String_new("static-library target cannot contain target dependencies");
-  _60 = String_new("dependency target is not a static library");
-  _61 = String_new("native module target is not a meta-module");
-  _62 = String_new("/");
-  _63 = String_new("-I");
-  _64 = String_new("-L");
-  _65 = String_new("target has no profile");
-  _66 = String_new("-g");
-  _67 = String_new("-");
-  _68 = String_new("-g");
-  _69 = String_var(_68);
-  _70 = cons(_69, NULL);
-  _71 = String_new("C dependency option is driver-owned");
-  _72 = Symbol_var(437126);
-  _73 = String_new("Var");
-  _74 = String_var(_73);
-  _75 = cons(_74, NULL);
-  _76 = List_var(_75);
-  _77 = cons(_76, NULL);
-  _78 = List_var(_77);
-  _79 = cons(_78, NULL);
-  _80 = cons(_72, _79);
+  _59 = String_new("dependency target is not a static library");
+  _60 = Symbol_var(437126);
+  _61 = String_new("String");
+  _62 = String_var(_61);
+  _63 = cons(_62, NULL);
+  _64 = List_var(_63);
+  _65 = cons(_64, NULL);
+  _66 = List_var(_65);
+  _67 = cons(_66, NULL);
+  _68 = cons(_60, _67);
+  _69 = List_var(_68);
+  _70 = String_new("Var");
+  _71 = String_var(_70);
+  _72 = cons(_71, NULL);
+  _73 = cons(_69, _72);
+  _74 = String_new("builds/");
+  _75 = String_new(".packages");
+  _76 = String_new("Path");
+  _77 = String_var(_76);
+  _78 = cons(_77, NULL);
+  _79 = List_var(_78);
+  _80 = cons(_79, NULL);
   _81 = List_var(_80);
-  _82 = cons(_81, _75);
-  _83 = String_new("String");
-  _84 = String_var(_83);
-  _85 = cons(_84, NULL);
-  _86 = List_var(_85);
-  _87 = cons(_86, NULL);
-  _88 = List_var(_87);
-  _89 = cons(_88, NULL);
-  _90 = cons(_72, _89);
-  _91 = List_var(_90);
-  _92 = cons(_91, _75);
-  _93 = String_new("target has no sources");
-  _94 = String_new("source");
-  _95 = String_new("exclude");
-  _96 = String_new(".c");
-  _97 = String_new("manifest source is not .x or .c");
-  _98 = String_new("unmatched ");
-  _99 = String_new(" pattern");
-  _100 = String_new("\\");
-  _101 = String_new("\\\\");
-  _102 = String_new("*");
-  _103 = String_new("\\*");
-  _104 = String_new("?");
-  _105 = String_new("\\?");
-  _106 = String_new("[");
-  _107 = String_new("\\[");
-  _108 = String_new("name");
-  _109 = String_new("default-target");
-  _110 = String_new("build-dir");
-  _111 = String_new("sources");
-  _112 = String_new("native-modules");
-  _113 = String_new("include-dirs");
-  _114 = String_new("package-dirs");
-  _115 = String_new("defines");
-  _116 = String_new("c-flags");
-  _117 = String_new("library-dirs");
-  _118 = String_new("libraries");
-  _119 = String_new("link-flags");
-  _120 = String_new("optimization");
-  _121 = String_new("debug");
-  _122 = String_new("-l");
-  _123 = String_new("-O");
-  _124 = String_new("-D");
+  _82 = cons(_81, NULL);
+  _83 = cons(_60, _82);
+  _84 = List_var(_83);
+  _85 = cons(_84, _72);
+  _86 = String_new("library dependency cycle reaches \'");
+  _87 = String_new("native module target is not a meta-module");
+  _88 = String_new("/");
+  _89 = String_new("-I");
+  _90 = String_new("-L");
+  _91 = String_new("target has no profile");
+  _92 = String_new("-g");
+  _93 = String_new("-");
+  _94 = String_new("-g");
+  _95 = String_var(_94);
+  _96 = cons(_95, NULL);
+  _97 = String_new("C dependency option is driver-owned");
+  _98 = List_var(_72);
+  _99 = cons(_98, NULL);
+  _100 = List_var(_99);
+  _101 = cons(_100, NULL);
+  _102 = cons(_60, _101);
+  _103 = List_var(_102);
+  _104 = cons(_103, _72);
+  _105 = String_new("target has no sources");
+  _106 = String_new("source");
+  _107 = String_new("exclude");
+  _108 = String_new(".c");
+  _109 = String_new("manifest source is not .x or .c");
+  _110 = String_new("unmatched ");
+  _111 = String_new(" pattern");
+  _112 = String_new("\\");
+  _113 = String_new("\\\\");
+  _114 = String_new("*");
+  _115 = String_new("\\*");
+  _116 = String_new("?");
+  _117 = String_new("\\?");
+  _118 = String_new("[");
+  _119 = String_new("\\[");
+  _120 = String_new("name");
+  _121 = String_new("default-target");
+  _122 = String_new("build-dir");
+  _123 = String_new("sources");
+  _124 = String_new("native-modules");
+  _125 = String_new("include-dirs");
+  _126 = String_new("package-dirs");
+  _127 = String_new("defines");
+  _128 = String_new("c-flags");
+  _129 = String_new("library-dirs");
+  _130 = String_new("libraries");
+  _131 = String_new("link-flags");
+  _132 = String_new("optimization");
+  _133 = String_new("debug");
+  _134 = String_new("package \'");
+  _135 = String_new("\' is not built: ");
+  _136 = String_new("-l");
+  _137 = String_new("-O");
+  _138 = String_new("-D");
   _x2c_gensym_static_initialize_0();
   _x2c_gensym_static_initialize_1();
   _x2c_gensym_static_initialize_2();
@@ -442,7 +479,6 @@ static void _parse_manifest(Project p){
 
   }
   if(String_truth(m.key)) _error(p, m.start, _0);
-  if(! p -> targets) _error(p, 0, _1);
 }
 
 static char * f8_manifest____content(String text){
@@ -468,24 +504,24 @@ static void f8_manifest____strip_comment(char * line){
 
 static void f8_manifest____header(f8_manifest___Manifest * m, char * line){
   int length = strlen(line);
-  if(length < 3 || line[length - 1] != ']') _error((* m).project, (* m).line, _2);
+  if(length < 3 || line[length - 1] != ']') _error((* m).project, (* m).line, _1);
   line[length - 1] = 0;
   String name = String_new(line + 1);
-  if(String_equal(name, _3)) f8_manifest____enter_project(&((* m)));
-  else if(String_equal(name, _4)) f8_manifest____enter_dependencies(&((* m)));
+  if(String_equal(name, _2)) f8_manifest____enter_project(&((* m)));
+  else if(String_equal(name, _3)) f8_manifest____enter_dependencies(&((* m)));
   else f8_manifest____target_header(&((* m)), name);
 }
 
 static void f8_manifest____enter_project(f8_manifest___Manifest * m){
   Project p =(* m).project;
-  if(p -> declared) _error(p, (* m).line, _5);
+  if(p -> declared) _error(p, (* m).line, _4);
   p -> declared = 1;
   (* m).section = 35599821032;
 }
 
 static void f8_manifest____enter_dependencies(f8_manifest___Manifest * m){
   Project p =(* m).project;
-  if(p -> dependency_declared) _error(p, (* m).line, _6);
+  if(p -> dependency_declared) _error(p, (* m).line, _5);
   p -> dependency_declared = 1;
   p -> dependency_seen = Map_new();
   (* m).section = 273446;
@@ -493,13 +529,13 @@ static void f8_manifest____enter_dependencies(f8_manifest___Manifest * m){
 
 static void f8_manifest____target_header(f8_manifest___Manifest * m, String header){
   Project p =(* m).project;
-  String name = String_remove_prefix(header, _7), profile = NULL;
-  int split = String_find(name, _8);
+  String name = String_remove_prefix(header, _6), profile = NULL;
+  int split = String_find(name, _7);
   if(split >= 0){
     profile = String_getslice(name, x2c_slice_bound(split + 9), (-2147483647 - 1), 1);
     name = String_getslice(name, (-2147483647 - 1), x2c_slice_bound(split), 1);
   }
-  if(! String_startswith(header, cons(String_var(_7), NULL)) || ! ProjectBuild_valid_name(name) ||(split >= 0 && ! ProjectBuild_valid_name(profile))) _error(p, (* m).line, _9);
+  if(! String_startswith(header, cons(String_var(_6), NULL)) || ! ProjectBuild_valid_name(name) ||(split >= 0 && ! ProjectBuild_valid_name(profile))) _error(p, (* m).line, _8);
   ProjectTarget target = _target(p, name);
   if(! target) target = f8_manifest____new_target(p, name);
   if(split < 0) f8_manifest____enter_target(&((* m)), target);
@@ -507,7 +543,7 @@ static void f8_manifest____target_header(f8_manifest___Manifest * m, String head
 }
 
 static void f8_manifest____enter_target(f8_manifest___Manifest * m, ProjectTarget target){
-  if(target -> declared) _error_name((* m).project, (* m).line, _10, target -> name);
+  if(target -> declared) _error_name((* m).project, (* m).line, _9, target -> name);
   target -> declared = 1;
   (* m).section = 1345468776;
   (* m).target = target;
@@ -516,7 +552,7 @@ static void f8_manifest____enter_target(f8_manifest___Manifest * m, ProjectTarge
 static void f8_manifest____enter_profile(f8_manifest___Manifest * m, ProjectTarget target, String name){
   ProjectProfile profile = _profile(target, name);
   if(! profile) profile = f8_manifest____new_profile(target, name);
-  if(profile -> declared) _error_name((* m).project, (* m).line, _11, name);
+  if(profile -> declared) _error_name((* m).project, (* m).line, _10, name);
   profile -> declared = 1;
   (* m).section = 35599567626;
   (* m).profile = profile;
@@ -524,12 +560,12 @@ static void f8_manifest____enter_profile(f8_manifest___Manifest * m, ProjectTarg
 
 static void f8_manifest____field(f8_manifest___Manifest * m, char * line){
   Project p =(* m).project;
-  if((* m).section == 0) _error(p, (* m).line, _12);
+  if((* m).section == 0) _error(p, (* m).line, _11);
   char * equals = strchr(line, '=');
-  if(! equals) _error(p, (* m).line, _13);
+  if(! equals) _error(p, (* m).line, _12);
   * equals = 0;
   String key = String_new(f8_manifest____trim(line)), value = String_new(f8_manifest____trim(equals + 1));
-  if(! ProjectBuild_valid_name(key)) _error(p, (* m).line, _14);
+  if(! ProjectBuild_valid_name(key)) _error(p, (* m).line, _13);
   f8_manifest____claim(&((* m)), key);
   (* m).key = key;
   (* m).value = value;
@@ -547,7 +583,7 @@ static char * f8_manifest____trim(char * text){
 
 static void f8_manifest____extend(f8_manifest___Manifest * m, char * line){
   (* m).value =({
-    Var _x2c_gensym_literal_part_0 = String_var((* m).value);  Var _x2c_gensym_literal_part_1 = String_var(String_new(line));  String_join(NULL, cons(_x2c_gensym_literal_part_0, cons(String_var(_15), cons(_x2c_gensym_literal_part_1, NULL))));
+    Var _x2c_gensym_literal_part_0 = String_var((* m).value);  Var _x2c_gensym_literal_part_1 = String_var(String_new(line));  String_join(NULL, cons(_x2c_gensym_literal_part_0, cons(String_var(_14), cons(_x2c_gensym_literal_part_1, NULL))));
   }
   );
   f8_manifest____settle(&((* m)));
@@ -555,7 +591,7 @@ static void f8_manifest____extend(f8_manifest___Manifest * m, char * line){
 
 static void f8_manifest____claim(f8_manifest___Manifest * m, String key){
   Map keys = f8_manifest____keys(&((* m)));
-  if(Map_contains(keys, String_var(key))) _error((* m).project, (* m).line, _16);
+  if(Map_contains(keys, String_var(key))) _error((* m).project, (* m).line, _15);
   Map_setindex(keys, String_var(key), int_var(1));
 }
 
@@ -585,7 +621,7 @@ static void f8_manifest____set_project_field(Project p, int line, String key, St
     break;
     case 3 : p -> build_dir = f8_manifest____string_value(p, line, value);
     break;
-    default: _error_name(p, line, _17, key);
+    default: _error_name(p, line, _16, key);
   }
 
 }
@@ -604,9 +640,9 @@ static void f8_manifest____set_dependency(Project p, int line, String key, Strin
 static void f8_manifest____set_target_field(Project p, ProjectTarget target, int line, String key, String value){
   List * list = f8_manifest____target_list(target, key);
   if(list) * list = f8_manifest____string_array(p, line, value);
-  else if(String_equal(key, _18)) f8_manifest____set_kind(p, target, line, value);
-  else if(String_equal(key, _19)) target -> output = f8_manifest____string_value(p, line, value);
-  else _error_name(p, line, _20, key);
+  else if(String_equal(key, _17)) f8_manifest____set_kind(p, target, line, value);
+  else if(String_equal(key, _18)) target -> output = f8_manifest____string_value(p, line, value);
+  else _error_name(p, line, _19, key);
 }
 
 static List * f8_manifest____target_list(ProjectTarget target, String key){
@@ -630,7 +666,7 @@ static void f8_manifest____set_kind(Project p, ProjectTarget target, int line, S
   String kind = f8_manifest____string_value(p, line, value), refusal = NULL;
   target -> kind = TargetKind_named(kind, &(refusal));
   if(String_truth(refusal)) _error(p, line, refusal);
-  if(! target -> kind) _error_name(p, line, _21, kind);
+  if(! target -> kind) _error_name(p, line, _20, kind);
 }
 
 static void f8_manifest____set_profile_field(Project p, ProjectProfile profile, int line, String key, String value){
@@ -645,7 +681,7 @@ static void f8_manifest____set_profile_field(Project p, ProjectProfile profile, 
     break;
     case 5 : profile -> link_flags = f8_manifest____string_array(p, line, value);
     break;
-    default: _error_name(p, line, _22, key);
+    default: _error_name(p, line, _21, key);
   }
 
 }
@@ -653,35 +689,35 @@ static void f8_manifest____set_profile_field(Project p, ProjectProfile profile, 
 static String f8_manifest____string_value(Project p, int line, String value){
   char * at = value;
   String text = f8_manifest____parse_string(p, line, & at);
-  if(* f8_manifest____skip_space(at)) _error(p, line, _23);
+  if(* f8_manifest____skip_space(at)) _error(p, line, _22);
   return text;
 }
 
 static List f8_manifest____string_array(Project p, int line, String value){
   char * at = f8_manifest____skip_space(String_truth(value) ? value : "");
-  if(* at != '[') _error(p, line, _24);
+  if(* at != '[') _error(p, line, _23);
   at = f8_manifest____skip_space(at + 1);
   Array values = Array_new();
   while(* at != ']'){
     Array_push(values, String_var(f8_manifest____parse_string(p, line, & at)));
     at = f8_manifest____skip_space(at);
     if(* at == ',') at = f8_manifest____skip_space(at + 1);
-    else if(* at != ']') _error(p, line, _25);
+    else if(* at != ']') _error(p, line, _24);
   }
-  if(* f8_manifest____skip_space(at + 1)) _error(p, line, _26);
+  if(* f8_manifest____skip_space(at + 1)) _error(p, line, _25);
   return Array_list_free(values);
 }
 
 static String f8_manifest____parse_string(Project p, int line, char * * cursor){
   char * at = f8_manifest____skip_space(* cursor ? * cursor : "");
-  if(* at != '"') _error(p, line, _27);
+  if(* at != '"') _error(p, line, _26);
   Buffer out = Buffer_new(NULL);
   for(at ++;  * at && * at != '"';  at ++){
     char ch = * at;
     if(ch == '\\') ch = f8_manifest____escape(p, line, * ++ at);
     Buffer_write_char(out, ch);
   }
-  if(* at != '"') _error(p, line, _28);
+  if(* at != '"') _error(p, line, _27);
   * cursor = at + 1;
   return Buffer_str_free(out);
 }
@@ -690,13 +726,13 @@ static char f8_manifest____escape(Project p, int line, char ch){
   if(ch == '"' || ch == '\\') return ch;
   if(ch == 'n') return '\n';
   if(ch == 't') return '\t';
-  _error(p, line, _29);
+  _error(p, line, _28);
 }
 
 static int f8_manifest____bool_value(Project p, int line, String value){
-  if(String_truth(value) && String_equal(value, _30)) return 1;
-  if(String_truth(value) && String_equal(value, _31)) return 0;
-  _error(p, line, _32);
+  if(String_truth(value) && String_equal(value, _29)) return 1;
+  if(String_truth(value) && String_equal(value, _30)) return 0;
+  _error(p, line, _31);
 }
 
 static int f8_manifest____array_open(String value){
@@ -751,14 +787,14 @@ static ProjectProfile f8_manifest____new_profile(ProjectTarget target, String na
 }
 
 static void _error_name(Project p, int line, String message, String name){
-  _error(p, line, String_join(NULL, cons(String_var(message), cons(String_var(_33), cons(String_var(name), cons(String_var(_34), NULL))))));
+  _error(p, line, String_join(NULL, cons(String_var(message), cons(String_var(_32), cons(String_var(name), cons(String_var(_33), NULL))))));
 }
 
 void Diagnostics_driver_error(const char *);
 
 static _Noreturn void _error(Project p, int line, String message){
-  String at = line ? String_printf(_35, line) :(String) NULL;
-  if(p && String_truth(p -> path)) message = String_join(NULL, cons(String_var(_36), cons(String_var(p -> path), cons(String_var(_34), cons(String_var(at), cons(String_var(_37), cons(String_var(message), NULL)))))));
+  String at = line ? String_printf(_34, line) :(String) NULL;
+  if(p && String_truth(p -> path)) message = String_join(NULL, cons(String_var(_35), cons(String_var(p -> path), cons(String_var(_33), cons(String_var(at), cons(String_var(_36), cons(String_var(message), NULL)))))));
   Diagnostics_driver_error(message);
 }
 
@@ -801,6 +837,7 @@ ProjectBuild ProjectBuild_plan(CliRequest request){
   if(! _init_guard_) _file_init_();
   Project p = f8_planning____open_project(request);
   _parse_manifest(p);
+  if(! p -> targets) _error(p, 0, _37);
   for(ProjectTarget target = p -> targets;  target;  target = target -> next) f8_planning____validate_target(p, target);
   p -> selected = f8_planning____selected_target(p);
   f8_planning____resolve_dependencies(p);
@@ -809,17 +846,33 @@ ProjectBuild ProjectBuild_plan(CliRequest request){
   return p -> head;
 }
 
-Path Path_dirname(Path);
-
 Path Path_join(Path, List);
+
+int Path_is_file(Path);
+
+String Path_read_text(Path);
+
+List ProjectBuild_package_pins(Path directory){
+  if(! _init_guard_) _file_init_();
+  Path path = Path_join(directory, cons(String_var(_38), NULL));
+  if(! Path_is_file(path)) return NULL;
+  struct Project manifest ={
+    .path = path, .text = Path_read_text(path), .seen = Map_new()
+  }
+  ;
+  _parse_manifest(& manifest);
+  return f8_planning____package_pins(& manifest);
+}
+
+Path Path_dirname(Path);
 
 int SourceView_exists(SourceView, String);
 
 String CliRequest_project_manifest(CliRequest c){
   if(! _init_guard_) _file_init_();
   if(String_truth(c -> manifest)) return c -> manifest;
-  for(Path directory = Path_absolute(_38); ;  directory = Path_dirname(directory)){
-    String candidate = Path_join(directory, cons(String_var(_39), NULL));
+  for(Path directory = Path_absolute(_39); ;  directory = Path_dirname(directory)){
+    String candidate = Path_join(directory, cons(String_var(_38), NULL));
     if(SourceView_exists(c -> sources, candidate)) return candidate;
     if(String_equal(directory, _40)) return NULL;
   }
@@ -856,7 +909,7 @@ static ProjectTarget f8_planning____selected_target(Project p){
 
 static String f8_planning____build_root(Project p){
   String dir = p -> command -> build_dir;
-  if(String_truth(dir)) return Path_join(Path_absolute(_38), cons(String_var(dir), NULL));
+  if(String_truth(dir)) return Path_join(Path_absolute(_39), cons(String_var(dir), NULL));
   if(String_truth(p -> build_dir)) return Path_join(p -> root, cons(String_var(p -> build_dir), NULL));
   return String_join(NULL, cons(String_var(p -> root), cons(String_var(_46), NULL)));
 }
@@ -900,12 +953,18 @@ static void f8_planning____resolve_dependencies(Project p){
   }
   if(request -> quiet) Array_push(args, String_var(_53));
   Array_push(args, String_var(_54));
-  for(ProjectDependency entry = p -> dependencies;  entry;  entry = entry -> next){
-    Array_push(args, String_var(entry -> name));
-    Array_push(args, String_var(entry -> version));
-  }
-  int status = Compiler_run_command(_55, Array_list(args));
+  List arguments = List_append(Array_list_free(args), f8_planning____package_pins(p));
+  int status = Compiler_run_command(_55, arguments);
   if(status) exit(status);
+}
+
+static List f8_planning____package_pins(Project p){
+  Array pins = Array_new();
+  for(ProjectDependency entry = p -> dependencies;  entry;  entry = entry -> next){
+    Array_push(pins, String_var(entry -> name));
+    Array_push(pins, String_var(entry -> version));
+  }
+  return Array_list_free(pins);
 }
 
 static void f8_planning____plan_target(Project p, ProjectTarget target){
@@ -973,9 +1032,9 @@ static void f8_planning____set_product(Project p, ProjectTarget target, CliReque
   request -> save_temps = 0;
 }
 
+List ProjectBuild_link_order(List roots, Func providers);
+
 static List f8_planning____target_inputs(Project p, ProjectTarget target, Symbol kind){
-  if(kind == 1381098885964356 && List_truth(target -> dependencies)) _error_name(p, 0, _59, target -> name);
-  Array inputs = _target_sources(p, target);
   {
     String name;
     List _x2c_gensym_macro_object_5 = target -> dependencies;
@@ -983,30 +1042,101 @@ static List f8_planning____target_inputs(Project p, ProjectTarget target, Symbol
     Var _x2c_gensym_macro_cursor_output_5;
     while(List_try_next(_x2c_gensym_macro_object_5, &(_x2c_gensym_macro_cursor_5), &(_x2c_gensym_macro_cursor_output_5))){
       name = Var_as_string(_x2c_gensym_macro_cursor_output_5);
+      if(_target(p, name) -> kind != 1381098885964356) _error_name(p, 0, _59, name);
+    }
+
+  }
+  List sources = Array_list_free(_target_sources(p, target));
+  if(kind == 1381098885964356 || ! List_truth(target -> dependencies)) return sources;
+  void * project = p;
+  List names = ProjectBuild_link_order(target -> dependencies, ({
+    Var _x2c_gensym_lambda_capture_value_0 = Var_new(3683441, project);  struct _x2c_gensym_lambda_context_0 _x2c_gensym_lambda_context_1 ={
+      _x2c_gensym_lambda_capture_value_0
+    }
+    ;  Func_new_context(_x2c_gensym_lambda_1, _73, & _x2c_gensym_lambda_context_1, sizeof _x2c_gensym_lambda_context_1);
+  }
+  ));
+  Array archives = Array_new();
+  {
+    String name;
+    List _x2c_gensym_macro_object_6 = names;
+    List _x2c_gensym_macro_cursor_6 = _x2c_gensym_macro_object_6;
+    Var _x2c_gensym_macro_cursor_output_6;
+    while(List_try_next(_x2c_gensym_macro_object_6, &(_x2c_gensym_macro_cursor_6), &(_x2c_gensym_macro_cursor_output_6))){
+      name = Var_as_string(_x2c_gensym_macro_cursor_output_6);
+      Array_push(archives, String_var(f8_planning____target_output(p, _target(p, name), 1381098885964356)));
+    }
+
+  }
+  return List_append(sources, Array_list_free(archives));
+}
+
+Path Path_basename(Path);
+
+Path Path_package_import_file(Path package){
+  if(! _init_guard_) _file_init_();
+  return Path_join(package, cons(String_var(String_join(NULL, cons(String_var(_74), cons(String_var(Path_basename(package)), cons(String_var(_75), NULL))))), NULL));
+}
+
+Var SourceView_var(SourceView);
+
+List CliRequest_link_packages(CliRequest request, List packages){
+  if(! _init_guard_) _file_init_();
+  if(! List_truth(packages)) return NULL;
+  List roots = CliRequest_package_roots(request);
+  SourceView sources = request -> sources;
+  return ProjectBuild_link_order(packages, ({
+    Var _x2c_gensym_lambda_capture_value_1 = SourceView_var(sources);  Var _x2c_gensym_lambda_capture_value_2 = List_var(roots);  struct _x2c_gensym_lambda_context_2 _x2c_gensym_lambda_context_3 ={
+      _x2c_gensym_lambda_capture_value_1, _x2c_gensym_lambda_capture_value_2
+    }
+    ;  Func_new_context(_x2c_gensym_lambda_3, _85, & _x2c_gensym_lambda_context_3, sizeof _x2c_gensym_lambda_context_3);
+  }
+  ));
+}
+
+List ProjectBuild_link_order(List roots, Func providers){
+  if(! _init_guard_) _file_init_();
+  List order = NULL;
+  Map seen = Map_new();
+  f8_planning____order_libraries(roots, providers, seen, &(order));
+  return order;
+}
+
+static void f8_planning____order_libraries(List names, Func providers, Map seen, List * order){
+  {
+    String name;
+    List _x2c_gensym_macro_object_8 = List_reverse(names);
+    List _x2c_gensym_macro_cursor_8 = _x2c_gensym_macro_object_8;
+    Var _x2c_gensym_macro_cursor_output_8;
+    while(List_try_next(_x2c_gensym_macro_object_8, &(_x2c_gensym_macro_cursor_8), &(_x2c_gensym_macro_cursor_output_8))){
+      name = Var_as_string(_x2c_gensym_macro_cursor_output_8);
       {
-        ProjectTarget dependency = _target(p, name);
-        if(dependency -> kind != 1381098885964356) _error_name(p, 0, _60, dependency -> name);
-        Array_push(inputs, String_var(f8_planning____target_output(p, dependency, dependency -> kind)));
+        if(x2c_var_equal_lane(Map_getindex(seen, String_var(name)), int_var(1))) Diagnostics_driver_error(String_join(NULL, cons(String_var(_86), cons(String_var(name), cons(String_var(_33), NULL)))));
+        if(Map_contains(seen, String_var(name))) continue;
+        Map_setindex(seen, String_var(name), int_var(1));
+        f8_planning____order_libraries(Var_list_payload(Func_apply_value(providers, String_var(name))), providers, seen, &((* order)));
+        Map_setindex(seen, String_var(name), int_var(2));
+        (* order) = cons(String_var(name), (* order));
       }
 
     }
 
   }
-  return Array_list_free(inputs);
+
 }
 
 static List f8_planning____target_modules(Project p, ProjectTarget target){
   Array modules = Array_new();
   {
     String name;
-    List _x2c_gensym_macro_object_6 = target -> native_modules;
-    List _x2c_gensym_macro_cursor_6 = _x2c_gensym_macro_object_6;
-    Var _x2c_gensym_macro_cursor_output_6;
-    while(List_try_next(_x2c_gensym_macro_object_6, &(_x2c_gensym_macro_cursor_6), &(_x2c_gensym_macro_cursor_output_6))){
-      name = Var_as_string(_x2c_gensym_macro_cursor_output_6);
+    List _x2c_gensym_macro_object_9 = target -> native_modules;
+    List _x2c_gensym_macro_cursor_9 = _x2c_gensym_macro_object_9;
+    Var _x2c_gensym_macro_cursor_output_9;
+    while(List_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_9), &(_x2c_gensym_macro_cursor_output_9))){
+      name = Var_as_string(_x2c_gensym_macro_cursor_output_9);
       {
         ProjectTarget loaded = _target(p, name);
-        if(loaded -> kind != 904178442) _error_name(p, 0, _61, name);
+        if(loaded -> kind != 904178442) _error_name(p, 0, _87, name);
         Array_push(modules, String_var(f8_planning____target_output(p, loaded, 904178442)));
       }
 
@@ -1019,7 +1149,7 @@ static List f8_planning____target_modules(Project p, ProjectTarget target){
 static String f8_planning____target_output(Project p, ProjectTarget target, Symbol kind){
   if(String_truth(target -> output)) return Path_join(p -> root, cons(String_var(target -> output), NULL));
   return({
-    Var _x2c_gensym_literal_part_8 = String_var(p -> build_root);  Var _x2c_gensym_literal_part_9 = String_var(TargetKind_product(kind, target -> name));  String_join(NULL, cons(_x2c_gensym_literal_part_8, cons(String_var(_62), cons(_x2c_gensym_literal_part_9, NULL))));
+    Var _x2c_gensym_literal_part_8 = String_var(p -> build_root);  Var _x2c_gensym_literal_part_9 = String_var(TargetKind_product(kind, target -> name));  String_join(NULL, cons(_x2c_gensym_literal_part_8, cons(String_var(_88), cons(_x2c_gensym_literal_part_9, NULL))));
   }
   );
 }
@@ -1036,11 +1166,11 @@ static void f8_planning____set_flags(Project p, ProjectTarget target, CliRequest
   }
   request -> cpp_args = List_append(defines, List_append(profile_defines, command -> cpp_args));
   request -> cc_args =({
-    List _x2c_gensym_literal_part_10 = defines;  List _x2c_gensym_literal_part_11 = f8_planning____c_flags(p, target -> c_flags);  List _x2c_gensym_literal_part_12 = profile_defines;  List _x2c_gensym_literal_part_13 = compile;  List _x2c_gensym_literal_part_14 = command -> cc_args;  List _x2c_gensym_literal_part_15 = f8_planning____path_options(p -> root, target -> include_dirs, _63);  List_append(_x2c_gensym_literal_part_10, List_append(_x2c_gensym_literal_part_11, List_append(_x2c_gensym_literal_part_12, List_append(_x2c_gensym_literal_part_13, List_append(_x2c_gensym_literal_part_14, _x2c_gensym_literal_part_15)))));
+    List _x2c_gensym_literal_part_10 = defines;  List _x2c_gensym_literal_part_11 = f8_planning____c_flags(p, target -> c_flags);  List _x2c_gensym_literal_part_12 = profile_defines;  List _x2c_gensym_literal_part_13 = compile;  List _x2c_gensym_literal_part_14 = command -> cc_args;  List _x2c_gensym_literal_part_15 = f8_planning____path_options(p -> root, target -> include_dirs, _89);  List_append(_x2c_gensym_literal_part_10, List_append(_x2c_gensym_literal_part_11, List_append(_x2c_gensym_literal_part_12, List_append(_x2c_gensym_literal_part_13, List_append(_x2c_gensym_literal_part_14, _x2c_gensym_literal_part_15)))));
   }
   );
   request -> ld_args =({
-    List _x2c_gensym_literal_part_16 = f8_planning____path_options(p -> root, target -> library_dirs, _64);  List _x2c_gensym_literal_part_17 = List_map(target -> libraries, _x2c_gensym_func_handle_0);  List_append(_x2c_gensym_literal_part_16, List_append(_x2c_gensym_literal_part_17, List_append(target -> link_flags, List_append(link, command -> ld_args))));
+    List _x2c_gensym_literal_part_16 = f8_planning____path_options(p -> root, target -> library_dirs, _90);  List _x2c_gensym_literal_part_17 = List_map(target -> libraries, _x2c_gensym_func_handle_0);  List_append(_x2c_gensym_literal_part_16, List_append(_x2c_gensym_literal_part_17, List_append(target -> link_flags, List_append(link, command -> ld_args))));
   }
   );
 }
@@ -1054,16 +1184,16 @@ static ProjectProfile f8_planning____target_profile(Project p, ProjectTarget tar
 static ProjectProfile f8_planning____selected_profile(Project p, ProjectTarget target, String name){
   if(! String_truth(name)) return NULL;
   ProjectProfile profile = _profile(target, name);
-  if(! profile) _error_name(p, 0, _65, name);
+  if(! profile) _error_name(p, 0, _91, name);
   return profile;
 }
 
 static List f8_planning____profile_flags(Project p, ProjectProfile profile){
   List cc_args = p -> command -> cc_args;
   int optimized = List_any(cc_args, _x2c_gensym_func_handle_1);
-  int debug = profile -> debug && !(List_contains(cc_args, String_var(_66)));
+  int debug = profile -> debug && !(List_contains(cc_args, String_var(_92)));
   return({
-    List _x2c_gensym_literal_part_18 = f8_planning____c_flags(p, profile -> c_flags);  List _x2c_gensym_literal_part_19 = String_truth(profile -> optimization) && ! optimized ? cons(String_var(String_join(NULL, cons(String_var(_67), cons(String_var(profile -> optimization), NULL)))), NULL) : NULL;  List _x2c_gensym_literal_part_20 = debug ? _70 : NULL;  List_append(_x2c_gensym_literal_part_18, List_append(_x2c_gensym_literal_part_19, _x2c_gensym_literal_part_20));
+    List _x2c_gensym_literal_part_18 = f8_planning____c_flags(p, profile -> c_flags);  List _x2c_gensym_literal_part_19 = String_truth(profile -> optimization) && ! optimized ? cons(String_var(String_join(NULL, cons(String_var(_93), cons(String_var(profile -> optimization), NULL)))), NULL) : NULL;  List _x2c_gensym_literal_part_20 = debug ? _96 : NULL;  List_append(_x2c_gensym_literal_part_18, List_append(_x2c_gensym_literal_part_19, _x2c_gensym_literal_part_20));
   }
   );
 }
@@ -1071,12 +1201,12 @@ static List f8_planning____profile_flags(Project p, ProjectProfile profile){
 static List f8_planning____c_flags(Project p, List values){
   {
     String value;
-    List _x2c_gensym_macro_object_7 = values;
-    List _x2c_gensym_macro_cursor_7 = _x2c_gensym_macro_object_7;
-    Var _x2c_gensym_macro_cursor_output_7;
-    while(List_try_next(_x2c_gensym_macro_object_7, &(_x2c_gensym_macro_cursor_7), &(_x2c_gensym_macro_cursor_output_7))){
-      value = Var_as_string(_x2c_gensym_macro_cursor_output_7);
-      if(CliRequest_dependency_option(value)) _error_name(p, 0, _71, value);
+    List _x2c_gensym_macro_object_10 = values;
+    List _x2c_gensym_macro_cursor_10 = _x2c_gensym_macro_object_10;
+    Var _x2c_gensym_macro_cursor_output_10;
+    while(List_try_next(_x2c_gensym_macro_object_10, &(_x2c_gensym_macro_cursor_10), &(_x2c_gensym_macro_cursor_output_10))){
+      value = Var_as_string(_x2c_gensym_macro_cursor_output_10);
+      if(CliRequest_dependency_option(value)) _error_name(p, 0, _97, value);
     }
 
   }
@@ -1089,20 +1219,20 @@ static List f8_planning____defines(List values){
 
 static List f8_planning____path_options(String root, List values, String option){
   return List_flatten(List_map(f8_planning____paths(root, values), ({
-    Var _x2c_gensym_lambda_capture_value_0 = String_var(option);  struct _x2c_gensym_lambda_context_0 _x2c_gensym_lambda_context_1 ={
-      _x2c_gensym_lambda_capture_value_0
+    Var _x2c_gensym_lambda_capture_value_3 = String_var(option);  struct _x2c_gensym_lambda_context_4 _x2c_gensym_lambda_context_5 ={
+      _x2c_gensym_lambda_capture_value_3
     }
-    ;  Func_new_context(_x2c_gensym_lambda_4, _82, & _x2c_gensym_lambda_context_1, sizeof _x2c_gensym_lambda_context_1);
+    ;  Func_new_context(_x2c_gensym_lambda_8, _104, & _x2c_gensym_lambda_context_5, sizeof _x2c_gensym_lambda_context_5);
   }
   )));
 }
 
 static List f8_planning____paths(String root, List values){
   return List_map(values, ({
-    Var _x2c_gensym_lambda_capture_value_1 = String_var(root);  struct _x2c_gensym_lambda_context_2 _x2c_gensym_lambda_context_3 ={
-      _x2c_gensym_lambda_capture_value_1
+    Var _x2c_gensym_lambda_capture_value_4 = String_var(root);  struct _x2c_gensym_lambda_context_6 _x2c_gensym_lambda_context_7 ={
+      _x2c_gensym_lambda_capture_value_4
     }
-    ;  Func_new_context(_x2c_gensym_lambda_6, _92, & _x2c_gensym_lambda_context_3, sizeof _x2c_gensym_lambda_context_3);
+    ;  Func_new_context(_x2c_gensym_lambda_10, _73, & _x2c_gensym_lambda_context_7, sizeof _x2c_gensym_lambda_context_7);
   }
   ));
 }
@@ -1110,17 +1240,17 @@ static List f8_planning____paths(String root, List values){
 int Path_is_x2c_source(String);
 
 static Array _target_sources(Project p, ProjectTarget target){
-  if(! List_truth(target -> sources)) _error_name(p, 0, _93, target -> name);
-  Array sources = f7_sources____expand_patterns(p, target -> sources, _94);
-  Array excluded = f7_sources____expand_patterns(p, target -> exclude, _95);
+  if(! List_truth(target -> sources)) _error_name(p, 0, _105, target -> name);
+  Array sources = f7_sources____expand_patterns(p, target -> sources, _106);
+  Array excluded = f7_sources____expand_patterns(p, target -> exclude, _107);
   Array kept = Array_new();
   {
     String path;
-    Array _x2c_gensym_macro_object_8 = sources;
-    int _x2c_gensym_macro_cursor_8 = 0;
-    Var _x2c_gensym_macro_cursor_output_8;
-    while(Array_try_next(_x2c_gensym_macro_object_8, &(_x2c_gensym_macro_cursor_8), &(_x2c_gensym_macro_cursor_output_8))){
-      path = Var_as_string(_x2c_gensym_macro_cursor_output_8);
+    Array _x2c_gensym_macro_object_11 = sources;
+    int _x2c_gensym_macro_cursor_11 = 0;
+    Var _x2c_gensym_macro_cursor_output_11;
+    while(Array_try_next(_x2c_gensym_macro_object_11, &(_x2c_gensym_macro_cursor_11), &(_x2c_gensym_macro_cursor_output_11))){
+      path = Var_as_string(_x2c_gensym_macro_cursor_output_11);
       {
         if(!(Array_contains(excluded, String_var(path)))) Array_push(kept, String_var(path));
         else if(p -> command -> verbose) fprintf(stderr, "x2c: excluded %s from target %s\n", x2c_string_text(path), x2c_string_text(target -> name));
@@ -1134,12 +1264,12 @@ static Array _target_sources(Project p, ProjectTarget target){
   Array_sort(kept);
   {
     String path;
-    Array _x2c_gensym_macro_object_9 = kept;
-    int _x2c_gensym_macro_cursor_9 = 0;
-    Var _x2c_gensym_macro_cursor_output_9;
-    while(Array_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_9), &(_x2c_gensym_macro_cursor_output_9))){
-      path = Var_as_string(_x2c_gensym_macro_cursor_output_9);
-      if(!(Path_is_x2c_source(path) || String_endswith(path, cons(String_var(_96), NULL)))) _error_name(p, 0, _97, path);
+    Array _x2c_gensym_macro_object_12 = kept;
+    int _x2c_gensym_macro_cursor_12 = 0;
+    Var _x2c_gensym_macro_cursor_output_12;
+    while(Array_try_next(_x2c_gensym_macro_object_12, &(_x2c_gensym_macro_cursor_12), &(_x2c_gensym_macro_cursor_output_12))){
+      path = Var_as_string(_x2c_gensym_macro_cursor_output_12);
+      if(!(Path_is_x2c_source(path) || String_endswith(path, cons(String_var(_108), NULL)))) _error_name(p, 0, _109, path);
     }
 
   }
@@ -1150,20 +1280,20 @@ static Array f7_sources____expand_patterns(Project p, List patterns, String owne
   Array files = Array_new();
   {
     String pattern;
-    List _x2c_gensym_macro_object_11 = patterns;
-    List _x2c_gensym_macro_cursor_11 = _x2c_gensym_macro_object_11;
-    Var _x2c_gensym_macro_cursor_output_11;
-    while(List_try_next(_x2c_gensym_macro_object_11, &(_x2c_gensym_macro_cursor_11), &(_x2c_gensym_macro_cursor_output_11))){
-      pattern = Var_as_string(_x2c_gensym_macro_cursor_output_11);
+    List _x2c_gensym_macro_object_14 = patterns;
+    List _x2c_gensym_macro_cursor_14 = _x2c_gensym_macro_object_14;
+    Var _x2c_gensym_macro_cursor_output_14;
+    while(List_try_next(_x2c_gensym_macro_object_14, &(_x2c_gensym_macro_cursor_14), &(_x2c_gensym_macro_cursor_output_14))){
+      pattern = Var_as_string(_x2c_gensym_macro_cursor_output_14);
       {
         Array expanded = f7_sources____expand_pattern(p, pattern, owner);
         {
           String path;
-          Array _x2c_gensym_macro_object_10 = expanded;
-          int _x2c_gensym_macro_cursor_10 = 0;
-          Var _x2c_gensym_macro_cursor_output_10;
-          while(Array_try_next(_x2c_gensym_macro_object_10, &(_x2c_gensym_macro_cursor_10), &(_x2c_gensym_macro_cursor_output_10))){
-            path = Var_as_string(_x2c_gensym_macro_cursor_output_10);
+          Array _x2c_gensym_macro_object_13 = expanded;
+          int _x2c_gensym_macro_cursor_13 = 0;
+          Var _x2c_gensym_macro_cursor_output_13;
+          while(Array_try_next(_x2c_gensym_macro_object_13, &(_x2c_gensym_macro_cursor_13), &(_x2c_gensym_macro_cursor_output_13))){
+            path = Var_as_string(_x2c_gensym_macro_cursor_output_13);
             if(!(Array_contains(files, String_var(path)))) Array_push(files, String_var(path));
           }
 
@@ -1179,7 +1309,7 @@ static Array f7_sources____expand_patterns(Project p, List patterns, String owne
 
 static Array f7_sources____expand_pattern(Project p, String pattern, String owner){
   Array matches = f7_sources____has_glob(pattern) ? f7_sources____glob(p, pattern) : f7_sources____named_file(p, pattern);
-  if(! Array_len(matches)) _error_name(p, 0, String_join(NULL, cons(String_var(_98), cons(String_var(owner), cons(String_var(_99), NULL)))), pattern);
+  if(! Array_len(matches)) _error_name(p, 0, String_join(NULL, cons(String_var(_110), cons(String_var(owner), cons(String_var(_111), NULL)))), pattern);
   return Array_sort(matches);
 }
 
@@ -1192,7 +1322,7 @@ List Path_glob(Path);
 int Path_glob_match(Path, Path);
 
 static Array f7_sources____glob(Project p, String pattern){
-  String prefix = String_equal(p -> root, _40) ? _40 : String_join(NULL, cons(String_var(p -> root), cons(String_var(_62), NULL)));
+  String prefix = String_equal(p -> root, _40) ? _40 : String_join(NULL, cons(String_var(p -> root), cons(String_var(_88), NULL)));
   List found = Path_glob(Path_join(f7_sources____glob_literal(p -> root), cons(String_var(pattern), NULL)));
   if(p -> sources) found = List_append(found, Iter_list(Map_keys(p -> sources -> overlays, &(struct Iter){
     int_var(0)
@@ -1201,12 +1331,12 @@ static Array f7_sources____glob(Project p, String pattern){
   Array matches = Array_new();
   {
     String path;
-    List _x2c_gensym_macro_object_12 = found;
-    List _x2c_gensym_macro_cursor_12 = _x2c_gensym_macro_object_12;
-    Var _x2c_gensym_macro_cursor_output_12;
-    while(List_try_next(_x2c_gensym_macro_object_12, &(_x2c_gensym_macro_cursor_12), &(_x2c_gensym_macro_cursor_output_12))){
-      path = Var_as_string(_x2c_gensym_macro_cursor_output_12);
-      if(String_startswith(path, cons(String_var(prefix), NULL)) && Path_glob_match(pattern, String_remove_prefix(path, prefix)) && !(String_truth(p -> build_root) && String_startswith(path, cons(String_var(String_join(NULL, cons(String_var(p -> build_root), cons(String_var(_62), NULL)))), NULL))) && SourceView_exists(p -> sources, path) && !(Array_contains(matches, String_var(path)))) Array_push(matches, String_var(path));
+    List _x2c_gensym_macro_object_15 = found;
+    List _x2c_gensym_macro_cursor_15 = _x2c_gensym_macro_object_15;
+    Var _x2c_gensym_macro_cursor_output_15;
+    while(List_try_next(_x2c_gensym_macro_object_15, &(_x2c_gensym_macro_cursor_15), &(_x2c_gensym_macro_cursor_output_15))){
+      path = Var_as_string(_x2c_gensym_macro_cursor_output_15);
+      if(String_startswith(path, cons(String_var(prefix), NULL)) && Path_glob_match(pattern, String_remove_prefix(path, prefix)) && !(String_truth(p -> build_root) && String_startswith(path, cons(String_var(String_join(NULL, cons(String_var(p -> build_root), cons(String_var(_88), NULL)))), NULL))) && SourceView_exists(p -> sources, path) && !(Array_contains(matches, String_var(path)))) Array_push(matches, String_var(path));
     }
 
   }
@@ -1214,7 +1344,7 @@ static Array f7_sources____glob(Project p, String pattern){
 }
 
 static String f7_sources____glob_literal(String text){
-  return String_replace(String_replace(String_replace(String_replace(text, _100, _101, NULL), _102, _103, NULL), _104, _105, NULL), _106, _107, NULL);
+  return String_replace(String_replace(String_replace(String_replace(text, _112, _113, NULL), _114, _115, NULL), _116, _117, NULL), _118, _119, NULL);
 }
 
 static Array f7_sources____named_file(Project p, String pattern){
@@ -1225,89 +1355,134 @@ static Array f7_sources____named_file(Project p, String pattern){
 }
 
 static int _x2c_gensym_string_switch_0(String s){
-  if(String_equal(s, _108)) return 1;
-  if(String_equal(s, _109)) return 2;
-  if(String_equal(s, _110)) return 3;
+  if(String_equal(s, _120)) return 1;
+  if(String_equal(s, _121)) return 2;
+  if(String_equal(s, _122)) return 3;
   return 0;
 }
 
 static int _x2c_gensym_string_switch_1(String s){
-  if(String_equal(s, _111)) return 1;
-  if(String_equal(s, _95)) return 2;
-  if(String_equal(s, _4)) return 3;
-  if(String_equal(s, _112)) return 4;
-  if(String_equal(s, _113)) return 5;
-  if(String_equal(s, _114)) return 6;
-  if(String_equal(s, _115)) return 7;
-  if(String_equal(s, _116)) return 8;
-  if(String_equal(s, _117)) return 9;
-  if(String_equal(s, _118)) return 10;
-  if(String_equal(s, _119)) return 11;
+  if(String_equal(s, _123)) return 1;
+  if(String_equal(s, _107)) return 2;
+  if(String_equal(s, _3)) return 3;
+  if(String_equal(s, _124)) return 4;
+  if(String_equal(s, _125)) return 5;
+  if(String_equal(s, _126)) return 6;
+  if(String_equal(s, _127)) return 7;
+  if(String_equal(s, _128)) return 8;
+  if(String_equal(s, _129)) return 9;
+  if(String_equal(s, _130)) return 10;
+  if(String_equal(s, _131)) return 11;
   return 0;
 }
 
 static int _x2c_gensym_string_switch_2(String s){
-  if(String_equal(s, _120)) return 1;
-  if(String_equal(s, _121)) return 2;
-  if(String_equal(s, _115)) return 3;
-  if(String_equal(s, _116)) return 4;
-  if(String_equal(s, _119)) return 5;
+  if(String_equal(s, _132)) return 1;
+  if(String_equal(s, _133)) return 2;
+  if(String_equal(s, _127)) return 3;
+  if(String_equal(s, _128)) return 4;
+  if(String_equal(s, _131)) return 5;
   return 0;
 }
 
-static Var _x2c_gensym_lambda_0(Var library){
-  return String_var(String_join(NULL, cons(String_var(_122), cons(String_var(Var_str(library)), NULL))));
+static Var _x2c_gensym_lambda_0(String name, void * project){
+  return List_var(_target((Project) project, name) -> dependencies);
+  ;
+}
+
+static Var _x2c_gensym_lambda_1(Func _x2c_gensym_lambda_closure_0, const FuncArg * _x2c_gensym_lambda_argv_0){
+  String a0 = Var_as_string(x2c_func_value_argument(_x2c_gensym_lambda_closure_0, _x2c_gensym_lambda_argv_0, 0, 1318210446));
+  const struct _x2c_gensym_lambda_context_0 * record =(const struct _x2c_gensym_lambda_context_0 *) Func_context(_x2c_gensym_lambda_closure_0);
+  return _x2c_gensym_lambda_0(a0, Var_pointer(record -> c0));
+}
+
+String SourceView_package_entry(SourceView, List, String, String *);
+
+static Var _x2c_gensym_lambda_2(Path package, SourceView sources, List roots){
+  Path record = Path_package_import_file(package);
+  Array providers = Array_new();
+  if(Path_is_file(record)){
+    String name;
+    List _x2c_gensym_macro_object_7 = String_split_lines(Path_read_text(record), NULL);
+    List _x2c_gensym_macro_cursor_7 = _x2c_gensym_macro_object_7;
+    Var _x2c_gensym_macro_cursor_output_7;
+    while(List_try_next(_x2c_gensym_macro_object_7, &(_x2c_gensym_macro_cursor_7), &(_x2c_gensym_macro_cursor_output_7))){
+      name = Var_as_string(_x2c_gensym_macro_cursor_output_7);
+      {
+        if(! String_truth(name)) continue;
+        String root = NULL;
+        if(! String_is_identifier(name) || ! String_truth(SourceView_package_entry(sources, roots, name, &(root)))) Diagnostics_driver_error(String_join(NULL, cons(String_var(_134), cons(String_var(name), cons(String_var(_135), cons(String_var(record), NULL))))));
+        Array_push(providers, String_var(root));
+      }
+
+    }
+
+  }
+  return List_var(Array_list_free(providers));
+  return((void) 0, Void);
+}
+
+SourceView Var_sourceview(Var);
+
+static Var _x2c_gensym_lambda_3(Func _x2c_gensym_lambda_closure_1, const FuncArg * _x2c_gensym_lambda_argv_1){
+  Path a0 = Var_as_string(x2c_func_value_argument(_x2c_gensym_lambda_closure_1, _x2c_gensym_lambda_argv_1, 0, 1318210446));
+  const struct _x2c_gensym_lambda_context_2 * record =(const struct _x2c_gensym_lambda_context_2 *) Func_context(_x2c_gensym_lambda_closure_1);
+  return _x2c_gensym_lambda_2(a0, Var_sourceview(record -> c0), Var_list_payload(record -> c1));
+}
+
+static Var _x2c_gensym_lambda_4(Var library){
+  return String_var(String_join(NULL, cons(String_var(_136), cons(String_var(Var_str(library)), NULL))));
   ;
 }
 
 static Var _x2c_gensym_func_adapt_0(Func _x2c_gensym_func_binding_0, const FuncArg * _x2c_gensym_func_argv_0){
   Var a0 = x2c_func_value_argument(_x2c_gensym_func_binding_0, _x2c_gensym_func_argv_0, 0, 45156);
-  return _x2c_gensym_lambda_0(a0);
+  return _x2c_gensym_lambda_4(a0);
   ;
 }
 
-static Var _x2c_gensym_lambda_1(String flag){
-  return int_var(String_startswith(flag, cons(String_var(_123), NULL)));
+static Var _x2c_gensym_lambda_5(String flag){
+  return int_var(String_startswith(flag, cons(String_var(_137), NULL)));
   ;
 }
 
 static Var _x2c_gensym_func_adapt_1(Func _x2c_gensym_func_binding_1, const FuncArg * _x2c_gensym_func_argv_1){
   String a0 = Var_as_string(x2c_func_value_argument(_x2c_gensym_func_binding_1, _x2c_gensym_func_argv_1, 0, 1318210446));
-  return _x2c_gensym_lambda_1(a0);
+  return _x2c_gensym_lambda_5(a0);
   ;
 }
 
-static Var _x2c_gensym_lambda_2(Var value){
-  return String_var(String_join(NULL, cons(String_var(_124), cons(String_var(Var_str(value)), NULL))));
+static Var _x2c_gensym_lambda_6(Var value){
+  return String_var(String_join(NULL, cons(String_var(_138), cons(String_var(Var_str(value)), NULL))));
   ;
 }
 
 static Var _x2c_gensym_func_adapt_2(Func _x2c_gensym_func_binding_2, const FuncArg * _x2c_gensym_func_argv_2){
   Var a0 = x2c_func_value_argument(_x2c_gensym_func_binding_2, _x2c_gensym_func_argv_2, 0, 45156);
-  return _x2c_gensym_lambda_2(a0);
+  return _x2c_gensym_lambda_6(a0);
   ;
 }
 
-static Var _x2c_gensym_lambda_3(Var path, String option){
+static Var _x2c_gensym_lambda_7(Var path, String option){
   return List_var(cons(String_var(option), cons(path, NULL)));
   ;
 }
 
-static Var _x2c_gensym_lambda_4(Func _x2c_gensym_lambda_closure_0, const FuncArg * _x2c_gensym_lambda_argv_0){
-  Var a0 = x2c_func_value_argument(_x2c_gensym_lambda_closure_0, _x2c_gensym_lambda_argv_0, 0, 45156);
-  const struct _x2c_gensym_lambda_context_0 * record =(const struct _x2c_gensym_lambda_context_0 *) Func_context(_x2c_gensym_lambda_closure_0);
-  return _x2c_gensym_lambda_3(a0, Var_as_string(record -> c0));
+static Var _x2c_gensym_lambda_8(Func _x2c_gensym_lambda_closure_2, const FuncArg * _x2c_gensym_lambda_argv_2){
+  Var a0 = x2c_func_value_argument(_x2c_gensym_lambda_closure_2, _x2c_gensym_lambda_argv_2, 0, 45156);
+  const struct _x2c_gensym_lambda_context_4 * record =(const struct _x2c_gensym_lambda_context_4 *) Func_context(_x2c_gensym_lambda_closure_2);
+  return _x2c_gensym_lambda_7(a0, Var_as_string(record -> c0));
 }
 
-static Var _x2c_gensym_lambda_5(String value, String root){
+static Var _x2c_gensym_lambda_9(String value, String root){
   return String_var(Path_join(root, cons(String_var(value), NULL)));
   ;
 }
 
-static Var _x2c_gensym_lambda_6(Func _x2c_gensym_lambda_closure_1, const FuncArg * _x2c_gensym_lambda_argv_1){
-  String a0 = Var_as_string(x2c_func_value_argument(_x2c_gensym_lambda_closure_1, _x2c_gensym_lambda_argv_1, 0, 1318210446));
-  const struct _x2c_gensym_lambda_context_2 * record =(const struct _x2c_gensym_lambda_context_2 *) Func_context(_x2c_gensym_lambda_closure_1);
-  return _x2c_gensym_lambda_5(a0, Var_as_string(record -> c0));
+static Var _x2c_gensym_lambda_10(Func _x2c_gensym_lambda_closure_3, const FuncArg * _x2c_gensym_lambda_argv_3){
+  String a0 = Var_as_string(x2c_func_value_argument(_x2c_gensym_lambda_closure_3, _x2c_gensym_lambda_argv_3, 0, 1318210446));
+  const struct _x2c_gensym_lambda_context_6 * record =(const struct _x2c_gensym_lambda_context_6 *) Func_context(_x2c_gensym_lambda_closure_3);
+  return _x2c_gensym_lambda_9(a0, Var_as_string(record -> c0));
 }
 
 #undef _x2c_gensym_initializer_choice_0D185262_0_expanded

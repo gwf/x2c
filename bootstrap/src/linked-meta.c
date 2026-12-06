@@ -17770,14 +17770,14 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_28(void
   _14618 = List_var(_14617);
   _14619 = String_new("src/cli/help.x");
   _14620 = String_var(_14619);
-  _14621 = String_new("5f62689f");
+  _14621 = String_new("64d47ecd");
   _14622 = String_var(_14621);
   _14623 = cons(_14622, NULL);
   _14624 = cons(_14620, _14623);
   _14625 = List_var(_14624);
   _14626 = String_new("src/cli/parsing.x");
   _14627 = String_var(_14626);
-  _14628 = String_new("f528bd0d");
+  _14628 = String_new("59155ca1");
   _14629 = String_var(_14628);
   _14630 = cons(_14629, NULL);
   _14631 = cons(_14627, _14630);
@@ -17936,7 +17936,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_28(void
   _14784 = List_var(_14783);
   _14785 = String_new("src/collect/packages.x");
   _14786 = String_var(_14785);
-  _14787 = String_new("f0351a0b");
+  _14787 = String_new("94e50a6a");
   _14788 = String_var(_14787);
   _14789 = cons(_14788, NULL);
   _14790 = cons(_14786, _14789);

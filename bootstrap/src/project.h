@@ -25,7 +25,15 @@ CliRequest ProjectBuild_owning_target(CliRequest request, String source);
 
 ProjectBuild ProjectBuild_plan(CliRequest request);
 
+List ProjectBuild_package_pins(Path directory);
+
 String CliRequest_project_manifest(CliRequest c);
+
+Path Path_package_import_file(Path package);
+
+List CliRequest_link_packages(CliRequest request, List packages);
+
+List ProjectBuild_link_order(List roots, Func providers);
 
 
 #endif /* __GUARD_0xD6DDC402__ */

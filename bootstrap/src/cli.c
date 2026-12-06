@@ -323,7 +323,7 @@ static CliOption cli_options[] ={
     0, 0, 0, 0, 0, 0, 0, .package_native = 0
   }
   , {
-    0, 0, 0, 0, 0, 0, 0
+    0, 0, 0, 0, 0, 0, 0, .package_native = 0
   }
   , {
     0, 0, 0, 0, 0, 0, 0, .package_native = 0
@@ -563,7 +563,7 @@ _x2c_gensym_initializer_choice_6D011170_0((0 < sizeof(cli_options) / sizeof(cli_
   20273998090, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, _42, "<dir>", "Add a shared x2c/C include directory", 0, .package_native = 1
 }
 ), (36ULL < sizeof(cli_options) / sizeof(cli_options[36ULL])), (cli_options[36ULL] =(CliOption){
-  54927135910154, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, _43, "<dir>", "Add an x2c-only include directory", 0
+  54927135910154, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, _43, "<dir>", "Add an x2c-only include directory", 0, .package_native = 1
 }
 ), (37ULL < sizeof(cli_options) / sizeof(cli_options[37ULL])), (cli_options[37ULL] =(CliOption){
   8747647543562, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, _44, "<dir>", "Add a C-only ordinary include directory", 0, .package_native = 1
@@ -1124,8 +1124,8 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _147 = String_new("Every word after <file> is passed unchanged to the script, including\nwords that begin with - or @. A script whose first line is the shebang\n\'#!/usr/bin/env -S x2c script\' runs directly. The cache is X2C_CACHE_DIR,\nXDG_CACHE_HOME/x2c, or ~/.cache/x2c. Builds remove the entries of\nscripts that no longer exist.");
   _148 = String_new("Usage:\n  x2c env [options] [name]\n\nPrint the home, executable, command directory, identity, include\ndirectory, runtime archive, prelude interface and the runtime units\nit lacks interfaces for, package roots, host tools, and script cache\nthis compiler resolved, one \'name = value\' line each, or only one\nvalue.");
   _149 = String_new("The home is X2C_HOME when set; otherwise the nearest directory above\nthe executable, then above the current directory, holding include/\nand etc/compiler-prelude.x. Package roots join with \':\'.");
-  _150 = String_new("Usage:\n  x2c install [options] <package>\n\nInstall one package under <home>/packages. The package is a local\ndirectory, a local .tar.gz, a URL with --sha256, or a name resolved\nthrough the package index. A bundle installs as built; a pure-x2c\nsource package is built by this compiler.");
-  _151 = String_new("A bundle records the x2c version that built it and is refused for\nanother version unless --force. A source package with native\ndependencies is refused; install its bundle instead.");
+  _150 = String_new("Usage:\n  x2c install [options] <package>\n\nInstall one package under <home>/packages. The package is a local\ndirectory, a local .tar.gz, a URL with --sha256, or a name resolved\nthrough the package index. A bundle installs as built; a\nsource package is built by this compiler.");
+  _151 = String_new("A bundle records the x2c version that built it and is refused for\nanother version unless --force. A source package with dependency.json\nbuilds its pinned native dependencies through the shared cache.");
   _152 = String_new("Usage:\n  x2c remove [options] <name>\n\nRemove one installed package from <home>/packages.");
   _153 = String_new("Usage:\n  x2c list [options]\n\nList installed packages as \'name version kind\' lines.");
   _154 = String_new("Usage:\n  x2c help [command]\n\nShow top-level help or help for a command. External commands provide\ntheir own help through --help.");
@@ -1251,7 +1251,7 @@ CliRequest CliRequest_package_options(String path, String package){
       }
       ;
       for(int i = 0;  i < Array_len(words);  i ++) f7_parsing____native(&(p), &(i));
-      Array_free(p.include_dirs);
+      request -> include_dirs = Array_list_free(p.include_dirs);
       Array_free(p.cpp_args);
       request -> cc_args = Array_list_free(p.cc_args);
       request -> ld_args = Array_list_free(p.ld_args);
@@ -1583,7 +1583,8 @@ static void f7_parsing____native(f7_parsing___Parse * p, int * i){
   }
   f7_parsing___Given given = f7_parsing____take_option((* p).args, &((* i)), (* p).request -> command);
   if(! given.option || ! given.option -> package_native) Diagnostics_driver_error(String_join(NULL, cons(String_var(_131), cons(String_var(arg), cons(String_var(_87), NULL)))));
-  f7_parsing____apply(&((* p)), given);
+  if(given.option -> id == 20273998090) f7_parsing____push_pair((* p).cc_args, _42, given.value);
+  else f7_parsing____apply(&((* p)), given);
 }
 
 Array CliRequest_read_arguments(int argc, char * * argv){

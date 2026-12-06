@@ -14,6 +14,7 @@ typedef void(* FrontendErrorSink)(String text);
 typedef struct Frontend{
   CliRequest request;
   List include_dirs;
+  Map package_includes;
   Toolchain toolchain;
   FrontendErrorSink preprocessor_errors;
 }

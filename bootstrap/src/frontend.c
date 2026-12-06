@@ -15,6 +15,7 @@ typedef void(* FrontendErrorSink)(String text);
 typedef struct Frontend{
   CliRequest request;
   List include_dirs;
+  Map package_includes;
   Toolchain toolchain;
   FrontendErrorSink preprocessor_errors;
 }
@@ -62,6 +63,8 @@ static int _expands_cpp(CliRequest request);
 static void _tokenize_session(Frontend frontend, Compiler c, String source);
 
 static void _tokenize_input(Frontend frontend, ParsedUnit * unit, String filename);
+
+static List _unit_includes(Frontend frontend, String path, List configured);
 
 static String _input_name(Compiler c, String filename);
 
@@ -503,7 +506,8 @@ int ParsedUnit_collect_native(ParsedUnit * unit, Frontend frontend){
       x2c_exception_escaped = & errors;
       x2c_exception_escaped = & dependencies;
       native.cpp_args = List_append(native.cpp_args, _4);
-      int status = Toolchain_preprocess(& native, c -> filename, frontend -> request -> include_dirs, NULL, &(definitions), &(errors), &(dependencies));
+      List includes = _unit_includes(frontend, c -> filename, frontend -> request -> include_dirs);
+      int status = Toolchain_preprocess(& native, c -> filename, includes, NULL, &(definitions), &(errors), &(dependencies));
       if(status) Compiler_report_error(c, 306819428, _5, _first_directive(c), cons(String_var(_6), cons(String_var(String_join(NULL, cons(String_var(_7), cons(String_var(int_str(status)), NULL)))), NULL)));
       Compiler macros = Compiler_new_shared(c);
       {
@@ -780,7 +784,7 @@ static void _tokenize_input(Frontend frontend, ParsedUnit * unit, String filenam
   String text = _read_input(c);
   if(String_truth(text) && String_startswith(text, cons(String_var(_10), NULL))) text = _script(c, text, resolved ? String_new(source) : c -> filename);
   c -> text = text;
-  c -> include_dirs = frontend -> include_dirs;
+  c -> include_dirs = _unit_includes(frontend, filename, frontend -> include_dirs);
   c -> unit_source = Compiler_module_source(c, c -> filename, text);
   if(c -> unit_source){
     text = c -> unit_source -> text;
@@ -789,6 +793,12 @@ static void _tokenize_input(Frontend frontend, ParsedUnit * unit, String filenam
   (* unit).source_lines = _source_lines(text);
   Compiler_scan_source(c, text);
   if(c -> script) c -> script -> defines_main = Compiler_defines_main(c);
+}
+
+static List _unit_includes(Frontend frontend, String path, List configured){
+  Var extra;
+  if(Map_truth(frontend -> package_includes) && Map_try_get(frontend -> package_includes, String_var(Path_absolute(path)), &(extra))) return List_append(configured, Var_list_payload(extra));
+  return configured;
 }
 
 Path Path_dirname(Path);
@@ -879,7 +889,7 @@ static String _read_input(Compiler c){
 static String _unreadable(Compiler c, String filename, Symbol cause, List detail){
   String reason = Var_as_string(List_assoc(detail, Symbol_var(1218550748)));
   if(! String_truth(reason) && cause == 1358596898646632) reason = _14;
-  long error = Var_long_at(String_truth(reason) ? int_var(0) : List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/frontend.x",.function = "_unreadable",.line = 432}; & _x2c_gensym_error_site_0; }));
+  long error = Var_long_at(String_truth(reason) ? int_var(0) : List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/frontend.x",.function = "_unreadable",.line = 443}; & _x2c_gensym_error_site_0; }));
   if(! String_truth(reason)) reason = String_new(strerror((int) error));
   Compiler_report_error(c, 306819428, String_join(NULL, cons(String_var(_15), cons(String_var(filename), cons(String_var(_16), cons(String_var(reason), NULL))))), NULL, NULL);
 }
@@ -1068,7 +1078,8 @@ static Compiler _run_cpp(Frontend frontend, ParsedUnit * unit){
   cpp -> filename = c -> filename;
   String text = NULL, errors = NULL, dependency_text = NULL;
   String runtime = c -> prelude ? String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(_13), NULL))) :(String) NULL;
-  int status = Toolchain_preprocess(frontend -> toolchain, c -> filename, frontend -> request -> include_dirs, runtime, &(text), &(errors), &(dependency_text));
+  List includes = _unit_includes(frontend, c -> filename, frontend -> request -> include_dirs);
+  int status = Toolchain_preprocess(frontend -> toolchain, c -> filename, includes, runtime, &(text), &(errors), &(dependency_text));
   (* unit).preprocessor_output = String_truth(text) ? _take_line_markers(cpp, text) :(String) NULL;
   (* unit).preprocessor_errors = errors;
   if(String_truth(errors) && frontend -> preprocessor_errors) frontend -> preprocessor_errors(errors);
