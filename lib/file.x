@@ -518,7 +518,7 @@ $region.effect(File.readblock, %(alloc pool));
 $region.effect(File.repr, %(alloc pool));
 $region.effect(File.str, %(alloc pool));
 $region.effect(File.string, %(alloc pool));
-$region.effect(File.string_close, %(alloc pool));
+$region.effect(File.string_close, %(free pool));
 $region.effect(File.reopen, %(summary 0 ((0 return))));
 $region.effect(File.gets, %(summary 0 ((1 return))));
 $region.effect(File.write_repr, %(summary 0 ((1 return))));
