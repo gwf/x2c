@@ -1246,7 +1246,79 @@ static void channel_select_opposing_thread_and_task(void) {
   EXPECT_INT_EQ(received, 1000);
 }
 
+/* Two distinct roots can share the same transport. Only the chosen
+   alternative may detach it, even when the other queue comes first. */
+static void channel_select_reserves_before_moving(void) {
+  $test.scoped();
+  Scope transport = Scope.child();
+  int *a = Scope.malloc_in(&transport, sizeof(int));
+  int *b = Scope.malloc_in(&transport, sizeof(int));
+  Channel full = auto Channel.new(1), ready = auto Channel.new(1);
+  full.send(9);
+  ChannelCase cases[] = {Channel.send_owned_case(full, a),
+                         Channel.send_owned_case(ready, b)};
+  EXPECT_INT_EQ(Channel.select(cases, 2, 0), 1);
+  EXPECT_NULL(transport.parent());
+  EXPECT_PTR_EQ(ready.receive().pointer(), b);
+  EXPECT_PTR_EQ(transport.parent(), *Scope.top());
+  EXPECT_INT_EQ(full.receive().integer(), 9);
+}
+
+static void channel_owned_select_waits_for_receiver(void) {
+  $test.scoped();
+  Channel a = auto Channel.new(), b = auto Channel.new();
+  int chosen = -1, observed = 0;
+  Task.run([
+    %!(void) using &chosen => {
+      auto Map data = {value: 73};
+      auto Map other = {value: 41};
+      ChannelCase cases[] = {Channel.send_owned_case(a, other),
+                             Channel.send_owned_case(b, data)};
+      chosen = Channel.select(cases, 2, 1000);
+      if (chosen == 1) data = NULL;
+      return void;
+    },
+    %!(void) using &observed => {
+      ChannelCase accept = Channel.recv_case(b);
+      if (Channel.select(&accept, 1, 1000) >= 0) {
+        Map response = accept.value;
+        observed = response[<value>].int();
+      }
+      return void;
+    }
+  ]);
+  EXPECT_INT_EQ(chosen, 1);
+  EXPECT_INT_EQ(observed, 73);
+}
+
+static void channel_reserved_export_failure_releases_receiver(void) {
+  $test.scoped();
+  Channel ch = auto Channel.new();
+  int caught = 0, received = 0;
+  Task.run([
+    %!(void) using &received => {
+      ChannelCase arm = Channel.recv_case(ch);
+      if (Channel.select(&arm, 1, 1000) == 0) received = arm.value.int();
+      return void;
+    },
+    %!(void) using &caught => {
+      ContextProbe probe = Scope.malloc(sizeof(struct ContextProbe));
+      *probe = (struct ContextProbe) { .value = 1, .exports = 1, .fail_at = 1 };
+      Scope previous = Scope.owner(probe);
+      try ch.try_send_owned(Var.new(<ctxprobe>, probe));
+      catch %(thread-exp *): caught = Scope.owner(probe) == previous;
+      ch.send(83);
+      return void;
+    }
+  ]);
+  EXPECT_TRUE(caught);
+  EXPECT_INT_EQ(received, 83);
+}
+
 void channel_suite(void) {
+  $test.run(channel_reserved_export_failure_releases_receiver);
+  $test.run(channel_select_reserves_before_moving);
+  $test.run(channel_owned_select_waits_for_receiver);
   $test.run(channel_try_states_and_rollback);
   $test.run(channel_select_fairness_timeout_and_close);
   $test.run(channel_select_opposing_thread_and_task);

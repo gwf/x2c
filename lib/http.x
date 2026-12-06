@@ -198,7 +198,8 @@ void HttpResponse.write(HttpResponse res, File output, int keep_alive) =>
   _write(res, output, NULL, keep_alive, 0);
 
 static void _write(
-  HttpResponse res, File output, Socket socket, int keep_alive, int omit_body) {
+  HttpResponse res, File output, Socket socket, int keep_alive,
+  int omit_body) {
   Buffer head = auto Buffer.new();
   head.printf("HTTP/1.1 %d %s\r\n", res.code, _reason(res.code));
   res.headers["content-length"] = String.printf("%ld", (long) res.body.len());

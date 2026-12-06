@@ -313,7 +313,7 @@ static void net_cooperative_socket_read_and_half_close(void) {
     },
     %!(void) => {
       int offset = 0;
-      while (offset < 5) offset += client.write_some("hello" + offset, 5 - offset);
+      while (offset < 5) offset += client.write_some(&"hello"[offset], 5 - offset);
       client.shutdown_write();
       return void;
     }

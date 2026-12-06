@@ -154,8 +154,8 @@ Time Time.now(void) => Time.new(_read_clock(CLOCK_REALTIME));
 Duration Time.monotonic(void) => Duration.new(_read_clock(CLOCK_MONOTONIC));
 
 /** Suspends the current task or calling thread for at least `d`.
-    Sleep resumes after a signal until the whole span has passed. A Duration that is
-    not positive returns at once.
+    Sleep resumes after a signal until the whole span has passed.
+    A nonpositive Duration returns at once.
 */
 void Time.sleep(Duration d) {
   if (d.nanoseconds <= 0) return;

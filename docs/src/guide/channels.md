@@ -25,7 +25,9 @@ constructed by `Channel.recv_case`, `Channel.send_case` or
 `Channel.send_owned_case`. A successful call returns its array index. A
 receive stores the value and the closed flag in that case. A closed send
 raises `<bad-state>`. Each owned payload may appear in one owned case.
-When multiple cases are ready the starting index rotates.
+Distinct owned alternatives may use the same storage. The sender reserves a
+ready case before it moves that payload. When several cases are ready, the
+starting index rotates.
 
 Use zero milliseconds to poll, a positive duration for a monotonic timeout
 or a negative value to wait indefinitely. A timeout returns -1. Both native
