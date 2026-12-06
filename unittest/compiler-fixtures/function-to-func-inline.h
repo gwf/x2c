@@ -17,7 +17,7 @@ static inline Func inline_direct(void){
   );
 }
 
-Func _x2c_gensym_func_from_pointer_EB5855FF_0(long(*)(long, long));
+Func _x2c_gensym_func_from_pointer_EB5855FF_0(long(* _x2c_gensym_func_pointer_0)(long, long));
 
 static inline Func inline_pointer(InlineBinary pointer){
   return({
@@ -37,7 +37,7 @@ static inline Func inline_noncapturing(void){
 
 static Var long_var(long);
 
-Func _x2c_gensym_func_from_capture_e915dee0_0(Var);
+Func _x2c_gensym_func_from_capture_e915dee0_0(Var c0);
 
 static inline Func inline_capturing(long bias){
   return({
