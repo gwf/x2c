@@ -408,6 +408,7 @@ void View.set(View v, List tree) {
   ViewState view = (ViewState) v;
   view.lisp.set_global(view.global, tree);
 }
+$region.effect(View.set, %(summary 0 ((1 (param 0)))));
 
 /** Returns the tree the view draws, or NULL when the global is unset. */
 List View.tree(View v) {
@@ -415,6 +416,7 @@ List View.tree(View v) {
   Var tree = void;
   return view.lisp.try_get(view.global, tree) && tree is <list> ? tree : NULL;
 }
+$region.effect(View.tree, %(summary 0 (((element 0) return))));
 
 /** Draws the tree into the frame `ui` has open, then runs the handler of
     each component that reported its event, in the order drawn. A handler
@@ -462,6 +464,7 @@ void View.on_draw(
   view.hook = hook;
   view.hook_user = user;
 }
+$region.effect(View.on_draw, %(summary 0 ((1 (param 0)) (2 (param 0)))));
 
 /** Calls `tracer` with `user` after each handler runs: with the node
     whose handler ran, the event (`on-click` or `on-change`) or message
@@ -477,6 +480,7 @@ void View.trace(
   view.tracer = tracer;
   view.tracer_user = user;
 }
+$region.effect(View.trace, %(summary 0 ((1 (param 0)) (2 (param 0)))));
 
 /** Returns one row for each component a tree can name, as
     `(name block arguments options reports)`; `x2cui_view_table`
@@ -496,6 +500,7 @@ void View.on_message(View v, Var name, Var handler) {
     view.handlers[name] = handler;
   }
 }
+$region.effect(View.on_message, %(summary 0 ((1 (param 0)) (2 retained))));
 
 static bool _view_document_tree(Var form) {
   if (form is not <list>) return false;
@@ -531,6 +536,7 @@ String View.load(View v, String source) {
   }
   raise %(bad-arg (operation "View.load") (reason "expected a component tree"));
 }
+$region.effect(View.load, %(alloc pool));
 
 // Lisp
 

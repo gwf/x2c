@@ -136,14 +136,18 @@ inline Color Color.lerp(Color a, Color b, float amount);
 $x2c.foreign.alias(IsImageValid) inline bool Image.valid(Image image);
 
 $x2c.foreign.alias(UnloadImage) inline void Image.free(Image image);
+$region.effect(Image.free, %(free));
 
 $x2c.foreign.alias(ImageCopy) inline Image Image.copy(Image image);
+$region.effect(Image.copy, %(summary 0 ()));
 
 $x2c.foreign.alias(ImageFromImage)
 inline Image Image.crop_copy(Image image, Rectangle rectangle);
+$region.effect(Image.crop_copy, %(summary 0 ()));
 
 $x2c.foreign.alias(ImageFromChannel)
 inline Image Image.channel(Image image, int selected);
+$region.effect(Image.channel, %(summary 0 ()));
 
 $x2c.foreign.alias(ImageFormat)
 inline void Image.format(Image &image, int new_format);
@@ -297,42 +301,52 @@ void Image.draw_polygon_lines(
 
 /** Returns a `width` by `height` image filled with one color. */
 Image Image.new(int width, int height, Color color);
+$region.effect(Image.new, %(summary 0 ()));
 
 /** Returns a linear gradient image; `direction` is in degrees, 0 vertical. */
 Image Image.gradient_linear(
   int width, int height, int direction, Color start, Color end);
+$region.effect(Image.gradient_linear, %(summary 0 ()));
 
 /** Returns a radial gradient image from `inner` at the center to `outer`. */
 Image Image.gradient_radial(
   int width, int height, float density, Color inner, Color outer);
+$region.effect(Image.gradient_radial, %(summary 0 ()));
 
 /** Returns a square gradient image from `inner` at the center to `outer`. */
 Image Image.gradient_square(
   int width, int height, float density, Color inner, Color outer);
+$region.effect(Image.gradient_square, %(summary 0 ()));
 
 /** Returns a checkerboard of `checks_x` by `checks_y` alternating cells. */
 Image Image.checked(
   int width, int height, int checks_x, int checks_y, Color first,
   Color second);
+$region.effect(Image.checked, %(summary 0 ()));
 
 /** Returns white noise where `factor` is the fraction of white pixels. */
 Image Image.white_noise(int width, int height, float factor);
+$region.effect(Image.white_noise, %(summary 0 ()));
 
 /** Returns Perlin noise sampled at `offset_x`, `offset_y` with `scale`. */
 Image Image.perlin_noise(
   int width, int height, int offset_x, int offset_y, float scale);
+$region.effect(Image.perlin_noise, %(summary 0 ()));
 
 /** Returns a cellular-noise image whose cells are `tile_size` across. */
 Image Image.cellular(int width, int height, int tile_size);
+$region.effect(Image.cellular, %(summary 0 ()));
 
 /** Reads an image file from disk, raising `<io-fail>` when raylib cannot. */
 Image Image.load(String path);
+$region.effect(Image.load, %(summary 0 ()));
 
 /** Writes `image` to `path`, choosing the format from its extension. */
 void Image.export(Image image, String path);
 
 /** Copies `image`'s pixels into an owned RGBA buffer the caller frees. */
 ImagePixels Image.pixels(Image image);
+$region.effect(Image.pixels, %(alloc));
 
 /** Returns how many pixels `pixels` holds. */
 int ImagePixels.len(ImagePixels pixels);
@@ -351,9 +365,11 @@ Color ImagePixels.put(ImagePixels pixels, int x, int y, Color color);
 
 /** Returns a new RGBA image holding a copy of these pixels. */
 Image ImagePixels.image(ImagePixels pixels);
+$region.effect(ImagePixels.image, %(summary 0 ()));
 
 /** Releases the native pixel buffer; idempotent, and returns NULL. */
 ImagePixels ImagePixels.free(ImagePixels pixels);
+$region.effect(ImagePixels.free, %(summary 0 ()));
 
 /** Returns the width `text` occupies in the default font at `size`. */
 int RaylibText.width(String text, int size);
@@ -368,6 +384,7 @@ Vector2 RaylibText.size(String text, int size, float spacing);
 
 /** Opens the process's window, raising `<init-fail>` if it cannot. */
 RaylibWindow RaylibWindow.open(int width, int height, String title);
+$region.effect(RaylibWindow.open, %(summary 0 ()));
 
 /** Uploads `image` as the window's displayed texture, replacing any prior. */
 void RaylibWindow.upload(RaylibWindow window, Image image);
@@ -383,15 +400,20 @@ void RaylibWindow.target_fps(RaylibWindow window, int fps);
 
 /** Returns the borrowed uploaded texture, valid until upload or close. */
 Texture2D *RaylibWindow.native(RaylibWindow window);
+$region.effect(RaylibWindow.native, %(summary 0 ((0 return))));
 
 /** Closes the window and its texture; idempotent, and returns NULL. */
 RaylibWindow RaylibWindow.close(RaylibWindow window);
+$region.effect(RaylibWindow.close, %(summary 0 ()));
 
 protocol ImagePixelIndex(ImagePixels);
 
 $cleanup.by(ImagePixels, free);
+$region.effect(ImagePixels.cleanup, %(summary 0 ()));
 $cleanup.by(RaylibWindow, close);
+$region.effect(RaylibWindow.cleanup, %(summary 0 ()));
 $cleanup.by(Image, free);
+$region.effect(Image.cleanup, %(free));
 
 
 #include <stdio.h>

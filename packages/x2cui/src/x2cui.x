@@ -47,6 +47,7 @@ typedef cui_app *App;
 App App.open(cui_app_desc desc);
 bool App.frame(App app);
 App App.close(App app);
+$region.effect(App.close, %(free));
 
 typedef struct AppExitRequest {
   uint64_t id;
@@ -67,6 +68,7 @@ class AppExit struct {
 protocol Cleanup(AppExit);
 
 void AppExit.cleanup(AppExit exit) { exit.close(); }
+$region.effect(AppExit.cleanup, %(free));
 
 /** Draws frames into pixels with the software renderer, with no window. */
 typedef struct Offscreen *Offscreen;
@@ -106,7 +108,9 @@ typedef enum ViewLisp {
 #include "x2cui-containers.x"
 
 $cleanup.by(App, close);
+$region.effect(App.cleanup, %(free));
 $cleanup.by(Offscreen, close);
+$region.effect(Offscreen.cleanup, %(free));
 
 #include <stdlib.h>
 #include <string.h>
@@ -207,9 +211,11 @@ Offscreen Offscreen.open(int width, int height) {
   cui_set_viewport(screen.ui, width, height, 1);
   return screen;
 }
+$region.effect(Offscreen.open, %(summary 0 ()));
 
 /** Returns the surface's borrowed `Ui`, valid until the surface closes. */
 Ui Offscreen.ui(Offscreen o) => o.ui;
+$region.effect(Offscreen.ui, %(summary 0 ((0 return))));
 
 /** Begins a frame one sixtieth of a second after the last. */
 void Offscreen.begin(Offscreen o) {
@@ -252,6 +258,7 @@ Offscreen Offscreen.close(Offscreen o) {
   free(o);
   return NULL;
 }
+$region.effect(Offscreen.close, %(free));
 
 // text fields
 
@@ -262,9 +269,11 @@ TextField TextField.new(int capacity) {
   field.capacity = capacity;
   return field;
 }
+$region.effect(TextField.new, %(alloc));
 
 /** Returns the field's current text. */
 String TextField.text(TextField field) => String.new(field.buffer);
+$region.effect(TextField.text, %(alloc pool));
 
 /** Tests whether the field holds no text. */
 bool TextField.empty(TextField field) => !field.buffer[0];
