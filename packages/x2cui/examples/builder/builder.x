@@ -25,6 +25,7 @@
     Usage:
       builder [FILE]             edit FILE, a tree written as one datum
       builder --check IMAGE.png  select, add, and run off screen
+      builder-native --handlers SOURCE.x FILE  edit FILE with native handlers
 
     FILE contains the component tree and any definitions its handlers call.
     Run or Save adds a stub for each procedure the document lacks.
@@ -40,6 +41,7 @@ import "x2cui" with App, Offscreen, TextField, Ui, View, ViewLisp, ViewComponent
 
 #include "datum.x"
 #include "digest.x"
+#include "native-module.x"
 #include "path.x"
 #include <stdio.h>
 #include <string.h>
@@ -300,14 +302,29 @@ module void open_file(Builder &b, Ui ui, String file, String start,
   ui.set_input_hook(capture, &b);
 }
 
+module void load_handlers(Builder &b, Path source) {
+  NativeModule handlers = NativeModule.build(source);
+  foreach (String name in handlers.names())
+    b.lisp.bind(name, handlers[name]);
+}
+
 int main(int argc, char **argv) {
   if (argc == 3 && !strcmp(argv[1], "--check")) return check(argv[2]);
+  if (argc == 3 && !strcmp(argv[1], "--check-handlers"))
+    return check_handlers(argv[2]);
+  bool handlers = argc > 1 && !strcmp(argv[1], "--handlers");
+  if (handlers ? argc != 4 : argc > 2) {
+    fputs("usage: builder [FILE] | builder-native --handlers SOURCE.x FILE\n",
+          stderr);
+    return 2;
+  }
+  Path file = handlers ? argv[3] : argc > 1 ? argv[1] : NULL;
   static Builder b;
   // Wide enough that a window such as the notebook fits on the canvas.
   App app = auto App.open(title: "Builder", width: 1640, height: 980);
-  open_file(b, app.ui(), argc > 1 ? argv[1] : NULL, notebook,
-            notebook_program);
+  open_file(b, app.ui(), file, notebook, notebook_program);
   defer b.lisp.destroy();
+  if (handlers) load_handlers(b, String.new(argv[2]));
   while (app.frame()) draw(app.ui(), b);
   return 0;
 }

@@ -711,6 +711,13 @@ outline.
 `make check-builder` runs those operations off screen. Use
 `builder --check IMAGE.png` to name the output image.
 
+For native event handlers, run `make builds/builder-native` in the package
+directory. Start `builds/builder-native --handlers handlers.x FILE`.
+The builder compiles the supplied source with `NativeModule.build` and binds
+its public functions by name after loading the document's Lisp definitions.
+An `(on-click bump)` option then calls the native `bump` if the source
+defines it. Run `make check-builder-native` to click that button off screen.
+
 `examples/gallery.x` is the broader application (`make example`). It is
 a port of CUI's own gallery, `examples/gallery_ui.c` and
 `examples/gallery_more.c` in CUI's source, with each page in a file under
