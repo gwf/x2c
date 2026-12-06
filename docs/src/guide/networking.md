@@ -1,7 +1,7 @@
 # Sockets and HTTP
 
-Networking is optional. Include `net.x` for blocking TCP, or `http.x` for
-HTTP/1.1 routing and a server. Both modules ship with the runtime; neither
+Networking is optional. Include `net.x` for TCP streams and cooperative
+byte I/O, or `http.x` for HTTP/1.1 routing and a server. Both modules ship with the runtime; neither
 enters the implicit prelude or `scripting.x`. Use the libuv package when an
 application needs an event loop.
 
@@ -9,7 +9,7 @@ application needs an event loop.
 
 A `Socket` owns two `File` streams: `input` reads and `output` writes.
 The streams use separate descriptors because a C update stream cannot safely
-switch direction on a socket. Use ordinary `File` operations for byte I/O.
+switch direction on a socket. Use ordinary `File` operations for buffered I/O.
 Flush `output` when a peer must see buffered data.
 
 ```x2c
@@ -37,6 +37,26 @@ receive and send timeouts in milliseconds. A host I/O failure raises
 continue until the peer closes its write side. `Socket.close` releases both
 streams. `Socket` adopts `Cleanup`, so an `auto` local closes on scope exit.
 
+## Read and write bytes cooperatively
+
+Use `Socket.read_some(dst, capacity)` and `Socket.write_some(src, size)`
+when native tasks on one thread must keep running while a peer waits for
+data or for room to send. Pass caller-owned byte storage. Each operation
+returns the number of bytes transferred. Advance by that count after a
+short transfer. A nonempty read returns zero after the peer sends EOF.
+A zero-size operation returns zero. The socket's receive and send timeouts
+apply; a timeout raises `<io-fail>` with EAGAIN or EWOULDBLOCK.
+
+Choose one buffering owner for the connection, including any duplicated
+descriptor. Use these byte operations throughout a cooperative protocol.
+Using its File streams for payload bytes as well can strand read-ahead
+bytes or reorder buffered writes. The socket owns and closes both original
+File streams. `Socket.shutdown_write` still signals the end of a message
+stream. Keep the socket open for pending operations. The buffering owner
+has exclusive use of the connection's I/O and descriptor status flags.
+On macOS a cooperative write temporarily sets `O_NONBLOCK` for the native
+send call. It restores the flags before another task can run.
+
 ## Accept connections
 
 ```x2c
@@ -61,7 +81,9 @@ host supports it. Accepted connections use `TCP_NODELAY`.
 `Listener.stop` may run on another thread. The accept loop polls every 50 ms
 and returns null after a listener stop. A cooperative `Thread.stop` instead
 raises the thread cancellation cause. Close the listener only after its
-accepting thread has finished.
+accepting thread has finished. On native targets, a pending accept in
+`Task.run` lets other jobs in the batch run. Reads and writes on the
+accepted socket use ordinary blocking File streams.
 
 The first bind or connect ignores `SIGPIPE` process-wide. A write to a
 closed peer can then report an I/O error instead of terminating the process.
@@ -129,7 +151,11 @@ failed read ends the connection. Server options include `host` (default
 stderr at `<info>`.
 
 The acceptor sends descriptors through a bounded `Channel` to a fixed pool
-of Threads. The channel bounds queued connections; the kernel backlog holds
+of Threads by default. Pass `mode: <tasks>` to run the acceptor and
+all workers on one OS thread. In that mode each connection uses cooperative
+socket byte operations. Request handlers can use `Task.sleep` or wait on
+Channels while other requests run. In both modes the channel bounds queued
+connections; the kernel backlog holds
 additional arrivals. A keep-alive connection occupies one worker while it
 waits for another request. Size the pool for the expected persistent clients.
 

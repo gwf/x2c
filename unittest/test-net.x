@@ -77,7 +77,7 @@ static void net_listener_repr_preserves_fields_and_stop(void) {
   EXPECT_STR_EQ(Listener.repr(NULL), Listener.str(NULL));
 }
 
-typedef struct NetAccept { Listener listener; } NetAccept;
+typedef struct NetAccept { Listener listener; Channel ready; int *cleaned; } NetAccept;
 
 static Var _accept_worker(const void *input, size_t size) {
   (void) size;
@@ -221,7 +221,132 @@ static void net_descriptor_handoff(void) {
   EXPECT_INT_EQ(_x2c_net_accept_fd(listener), -1);
 }
 
+/* The listener parks first. Its sibling writes the complete request before
+   the accepted blocking stream reads it. The parent owns the listener. */
+static void net_task_accept_services_queued_client(void) {
+  $test.scoped();
+  Listener listener = auto Listener.bind("127.0.0.1", 0);
+  Channel reply = auto Channel.new(1), traffic = auto Channel.new();
+  int transfers = 0, before_accept = -1;
+  Task.run([
+    %!(void) using &before_accept, &transfers => {
+      Socket peer = auto listener.accept();
+      before_accept = transfers;
+      Block request = Block.new(sizeof(char));
+      peer.input.readline_into(request);
+      reply.send_owned(request);
+      return void;
+    },
+    %!(void) => {
+      Socket client = auto Socket.connect("127.0.0.1", listener.port(), 1000);
+      client.output.puts("GET /health\n");
+      client.output.flush();
+      for (int i = 0; i < 200; i++) traffic.send(1);
+      traffic.close();
+      return void;
+    },
+    %!(void) using &transfers => {
+      while (traffic.receive() is not void) transfers++;
+      return void;
+    }
+  ]);
+  EXPECT_INT_EQ(transfers, 200);
+  EXPECT_TRUE(before_accept >= 0 && before_accept < transfers);
+  Block request = reply.receive();
+  EXPECT_INT_EQ(request.length, sizeof("GET /health\n") - 1);
+  EXPECT_TRUE(!memcmp(request.bytes, "GET /health\n", request.length));
+  EXPECT_PTR_EQ(Scope.owner(request), *Scope.top());
+}
+
+static Var _task_accept_worker(const void *input, size_t size) {
+  (void)size;
+  const NetAccept *request = input;
+  Listener listener = request->listener;
+  Channel ready = request->ready;
+  int *cleaned = request->cleaned;
+  Task.run([
+    %!(void) => {
+      defer (*cleaned)++;
+      return listener.accept() == NULL;
+    },
+    %!(void) => { ready.send(<ready>); return void; }
+  ]);
+  return void;
+}
+
+static void net_task_owner_stop_cancels_accept(void) {
+  $test.scoped();
+  Listener listener = auto Listener.bind("127.0.0.1", 0);
+  Channel ready = auto Channel.new(2);
+  int cleaned = 0;
+  NetAccept request = {listener, ready, &cleaned};
+  Thread owner = Thread.start_raw(_task_accept_worker, &request, sizeof(request));
+  EXPECT_TRUE(ready.receive() == <ready>);
+  owner.stop();
+  int caught = 0;
+  try owner.join();
+  catch %(join-fail *): caught++;
+  owner.free();
+  EXPECT_INT_EQ(caught, 1);
+  EXPECT_INT_EQ(cleaned, 1);
+  EXPECT_TRUE(fcntl(listener.fd, F_GETFD) >= 0);
+}
+
+static void net_cooperative_socket_read_and_half_close(void) {
+  $test.scoped();
+  Listener listener = auto Listener.bind("127.0.0.1", 0);
+  Socket client = auto Socket.connect("127.0.0.1", listener.port(), 1000);
+  Socket peer = auto listener.accept();
+  int received = 0, eof = 0;
+  int flags = fcntl(client.fd, F_GETFL, 0);
+  Task.run([
+    %!(void) using &received, &eof => {
+      char buffer[3];
+      for (;;) {
+        size_t count = peer.read_some(buffer, sizeof(buffer));
+        if (!count) break;
+        for (int i = 0; i < count; i++)
+          if (buffer[i] != "hello"[received++]) raise %(invariant);
+      }
+      eof = 1;
+      return void;
+    },
+    %!(void) => {
+      int offset = 0;
+      while (offset < 5) offset += client.write_some("hello" + offset, 5 - offset);
+      client.shutdown_write();
+      return void;
+    }
+  ]);
+  EXPECT_INT_EQ(received, 5);
+  EXPECT_INT_EQ(eof, 1);
+  EXPECT_INT_EQ(fcntl(client.fd, F_GETFL, 0), flags);
+  EXPECT_TRUE(client.input.fileno() != client.output.fileno());
+}
+
+static void net_cooperative_socket_timeout(void) {
+  $test.scoped();
+  Listener listener = auto Listener.bind("127.0.0.1", 0);
+  Socket client = auto Socket.connect("127.0.0.1", listener.port(), 1000);
+  Socket peer = auto listener.accept();
+  peer.set_timeout(15);
+  int error = 0;
+  Task.run([%!(void) using &error => {
+    char byte;
+    try peer.read_some(&byte, 1);
+    catch %(io-fail *detail): error = detail.assoc(<errno>).integer();
+    return void;
+  }]);
+  EXPECT_TRUE(error == EAGAIN || error == EWOULDBLOCK);
+  EXPECT_INT_EQ(peer.read_some(NULL, 0), 0);
+  EXPECT_INT_EQ(client.write_some(NULL, 0), 0);
+}
+
 void net_suite(void) {
+  $test.run(net_cooperative_socket_read_and_half_close);
+  $test.run(net_cooperative_socket_timeout);
+  $test.run(net_task_accept_services_queued_client);
+  $test.run(net_task_owner_stop_cancels_accept);
   $test.run(net_listener_repr_preserves_fields_and_stop);
   $test.run(net_exchange_and_half_close);
   $test.run(net_timeout_reports_errno);

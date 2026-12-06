@@ -6,7 +6,12 @@
 #include "lisp/lisp.x"
 #include "dispatch.x"
 #include <errno.h>
+#include <sched.h>
 #include <limits.h>
+#include <fcntl.h>
+#include <poll.h>
+#include <time.h>
+#include <unistd.h>
 
 /** Namespace for cooperative job batches; no public task handles exist. */
 typedef struct Task *Task;
@@ -24,7 +29,8 @@ extern void x2c_task_stack_free(void *stack);
 static typedef struct TaskRun *TaskRun;
 static typedef struct TaskJob {
   TaskRun run;
-  struct TaskJob *next;
+  struct TaskJob *next, *timer_next;
+  long long deadline;
   Func function;
   Var result, errors;
   void *stack, *scope_state, *error_state, *exception_state, *match_state;
@@ -38,13 +44,27 @@ static typedef struct TaskJob {
   int stopped, parked, queued, finished;
 } *TaskJob;
 
+static typedef struct TaskFdWait {
+  struct TaskFdWait *next;
+  TaskJob job;
+  int fd, error, result;
+  short events;
+  long long deadline;
+} TaskFdWait;
+
 static struct TaskRun {
-  TaskJob jobs, first, last;
+  TaskJob jobs, first, last, timers;
   int count, prepared, finished, stopping, bound;
   size_t stack_size;
   Scope base, error_scope;
   Pool pool;
   X2CChannelMonitor monitor;
+#ifndef __EMSCRIPTEN__
+  TaskFdWait *fd_waiters;
+  int dispatches_left;
+  struct pollfd *pollfds;
+  int wake_pipe[2];
+#endif
 };
 
 static threaded TaskJob current_task;
@@ -53,8 +73,9 @@ static threaded int task_batch_active;
 macro Expression $task.run.jobs(Expr $jobs) => Task.run($jobs);
 
 /** Runs zero-argument jobs cooperatively on the calling thread.
-    Channel waits park a job. The optional completed callback receives each
-    successful result after job cleanup, under restored caller state, and
+    Channel waits and native Listener.accept park a job. The optional
+    completed callback receives each successful result after job cleanup,
+    under restored caller state, and
     must not wait for participant progress. Results retain ordinary owners.
     Jobs borrow the caller's active `Scope` and `Pool` until `Task.run`
     returns. Each job starts without a current `Context` and copies the
@@ -64,7 +85,7 @@ macro Expression $task.run.jobs(Expr $jobs) => Task.run($jobs);
     Thread.stop on the owner requests cooperative batch cancellation.
     Cleanup bodies must not suspend. Blocking native calls block all jobs.
     X2C_TASK_STACK_BYTES selects usable capacity before the call; the default
-    is 8 MiB, rounded up to a native page on native builds. No job migrates
+    is 256 KiB, rounded up to a native page on native builds. No job migrates
     between threads. Raises: bad-state for nested execution or an unsupported
     target, bad-arg for invalid capacity/jobs, allocation/setup causes,
     join-fail for escaping job Errors, or completion-callback and owner-stop
@@ -87,7 +108,7 @@ void Task.run(Array jobs, Func completed) {
     .bound = Error.bound(), .stack_size = _stack_size() };
   _native_check(pthread_mutex_init(&run.monitor.mutex, NULL));
   defer _native_check(pthread_mutex_destroy(&run.monitor.mutex));
-  _native_check(pthread_cond_init(&run.monitor.condition, NULL));
+  _native_check(x2c_wait_cond_init(&run.monitor.condition));
   defer _native_check(pthread_cond_destroy(&run.monitor.condition));
   defer _shutdown(&run);
   run.jobs = x2c_task_jobs_new(run.count * sizeof(struct TaskJob));
@@ -114,6 +135,50 @@ void Task.run(Array jobs, Func completed) {
   _check_stop();
 }
 
+/** Suspends the current job for the specified milliseconds. Outside a
+    task this sleeps the calling thread. Nonpositive intervals return
+    immediately. */
+void Task.sleep(long long ms) {
+  if (ms <= 0) return;
+  long long delay = ms > LLONG_MAX / 1000000 ? LLONG_MAX : ms * 1000000;
+  x2c_task_sleep_ns(delay);
+}
+
+/** Gives the next runnable job a turn. Outside a batch this yields the
+    calling thread to the native scheduler. */
+void Task.yield(void) {
+  TaskJob job = current_task;
+  if (!job) { sched_yield(); return; }
+  if (x2c_task_stopping(job)) x2c_thread_cancel();
+  _native_check(pthread_mutex_lock(&job.run.monitor.mutex));
+  job.parked = 1;
+  _enqueue(job);
+  _native_check(pthread_mutex_unlock(&job.run.monitor.mutex));
+  x2c_task_stack_yield(job.stack);
+  if (x2c_task_stopping(job)) x2c_thread_cancel();
+}
+
+/** Sleeps for a positive nanosecond interval using the current scheduler. */
+void x2c_task_sleep_ns(long long delay) {
+  TaskJob job = current_task;
+  if (!job) {
+    _check_stop();
+    struct timespec rest = { delay / 1000000000LL, delay % 1000000000LL };
+    while (nanosleep(&rest, &rest) && errno == EINTR) _check_stop();
+    _check_stop();
+    return;
+  }
+  if (x2c_task_stopping(job)) x2c_thread_cancel();
+  long long now = x2c_wait_now();
+  _native_check(pthread_mutex_lock(&job.run.monitor.mutex));
+  job.parked = 1;
+  _add_timer(job, delay > LLONG_MAX - now ? LLONG_MAX : now + delay);
+  _native_check(pthread_mutex_unlock(&job.run.monitor.mutex));
+  x2c_task_stack_yield(job.stack);
+  _remove_timer(job);
+  if (x2c_task_stopping(job)) x2c_thread_cancel();
+}
+
 // Channel bridge
 
 /** Returns the current borrowed task token, or NULL on native execution. */
@@ -134,18 +199,25 @@ void x2c_task_channel_notify(X2CChannelMonitor *monitor) {
 /** Parks the current task and returns with its Channel monitor locked.
     Channel's mutex protects this stack-local registration and stop/commit.
    Unregister native Thread before parking, then register again on resume. */
-void x2c_task_channel_sleep(X2CChannelMonitor *monitor, Thread *owner) {
+void x2c_task_channel_sleep(X2CChannelMonitor *monitor, Thread *owner) =>
+  x2c_task_channel_sleep_until(monitor, owner, -1);
+
+/** Parks a Channel waiter until notification or a monotonic deadline. */
+void x2c_task_channel_sleep_until(
+  X2CChannelMonitor *monitor, Thread *owner, long long deadline) {
   TaskJob job = current_task;
   X2CTaskWait wait = { .task = job, .next = monitor.tasks };
   monitor.tasks = &wait;
   job.waiting = monitor;
   _native_check(pthread_mutex_lock(&job.run.monitor.mutex));
   job.parked = 1;
+  if (deadline >= 0) _add_timer(job, deadline);
   _native_check(pthread_mutex_unlock(&job.run.monitor.mutex));
   int released = x2c_thread_channel_leave(*owner, monitor);
   _native_check(pthread_mutex_unlock(&monitor.mutex));
   _acknowledge(released);
   x2c_task_stack_yield(job.stack);
+  if (deadline >= 0) _remove_timer(job);
   _native_check(pthread_mutex_lock(&monitor.mutex));
   X2CTaskWait **at = &monitor.tasks;
   while (*at != &wait) at = &(*at).next;
@@ -242,7 +314,7 @@ static void _prepare(TaskRun run, TaskJob job, Func function) {
    65536 of headroom covers native page sizes up to 32 KiB. */
 static size_t _stack_size(void) {
   const char *setting = getenv("X2C_TASK_STACK_BYTES");
-  if (!setting) return 8u << 20;
+  if (!setting) return 256u << 10;
   char *end;
   errno = 0;
   unsigned long long size = strtoull(setting, &end, 10);
@@ -255,6 +327,12 @@ static size_t _stack_size(void) {
 static void _ready(TaskJob job) {
   TaskRun run = job.run;
   _native_check(pthread_mutex_lock(&run.monitor.mutex));
+  _enqueue(job);
+  _native_check(pthread_mutex_unlock(&run.monitor.mutex));
+}
+
+static void _enqueue(TaskJob job) {
+  TaskRun run = job.run;
   if (job.parked && !job.queued && !job.finished) {
     job.next = NULL;
     if (run.last) run.last.next = job;
@@ -262,21 +340,56 @@ static void _ready(TaskJob job) {
     run.last = job;
     job.queued = 1;
     _native_check(pthread_cond_signal(&run.monitor.condition));
+    if (run.monitor.wake_fd_plus_one) x2c_task_wake_poll(&run.monitor);
   }
-  _native_check(pthread_mutex_unlock(&run.monitor.mutex));
+}
+
+/* Only the scheduler thread modifies the ordered timer list. */
+static void _add_timer(TaskJob job, long long deadline) {
+  TaskJob *at = &job.run.timers;
+  while (*at && (*at).deadline <= deadline) at = &(*at).timer_next;
+  job.deadline = deadline;
+  job.timer_next = *at;
+  *at = job;
+}
+
+static void _remove_timer(TaskJob job) {
+  if (!job.deadline) return;
+  TaskJob *at = &job.run.timers;
+  while (*at != job) at = &(*at).timer_next;
+  *at = job.timer_next;
+  job.deadline = 0;
+}
+
+static void _wake_timers(TaskRun run) {
+  long long now = x2c_wait_now();
+  while (run.timers && run.timers.deadline <= now) {
+    TaskJob job = run.timers;
+    _remove_timer(job);
+    _enqueue(job);
+  }
 }
 
 static TaskJob _take(TaskRun run) {
   _native_check(pthread_mutex_lock(&run.monitor.mutex));
-  while (!run.first) {
+  for (;;) {
+    if (run.timers) _wake_timers(run);
+    if (run.first) break;
     Thread owner = NULL;
     if (!run.stopping &&
         !x2c_thread_channel_enter(&run.monitor, owner)) {
       _native_check(pthread_mutex_unlock(&run.monitor.mutex));
       x2c_thread_cancel();
     }
+#ifndef __EMSCRIPTEN__
+    if (run.fd_waiters) {
+      _poll_io(run, 1);
+      run.dispatches_left = 32;
+    }
+    else
+#endif
     _native_check(
-      pthread_cond_wait(&run.monitor.condition, &run.monitor.mutex));
+      x2c_wait_until(&run.monitor, run.timers ? run.timers.deadline : -1));
     int released = run.stopping ||
       x2c_thread_channel_leave(owner, &run.monitor);
     _native_check(pthread_mutex_unlock(&run.monitor.mutex));
@@ -284,6 +397,17 @@ static TaskJob _take(TaskRun run) {
     if (!run.stopping) _check_stop();
     _native_check(pthread_mutex_lock(&run.monitor.mutex));
   }
+#ifndef __EMSCRIPTEN__
+  /* Sample after 32 runnable dispatches while descriptors wait. The idle
+     path polls immediately, and a Channel-only batch never polls. */
+  if (run.fd_waiters) {
+    if (!run.dispatches_left) {
+      _poll_io(run, 0);
+      run.dispatches_left = 32;
+    }
+    run.dispatches_left--;
+  }
+#endif
   TaskJob job = run.first;
   run.first = job.next;
   if (!run.first) run.last = NULL;
@@ -292,6 +416,94 @@ static TaskJob _take(TaskRun run) {
   _native_check(pthread_mutex_unlock(&run.monitor.mutex));
   return job;
 }
+
+/** Waits for descriptor readiness or timeout on the current task.
+    Returns -1 with ECANCELED when the job stops. */
+int x2c_task_poll_fd(int fd, short events, int timeout_ms) {
+#ifdef __EMSCRIPTEN__
+  errno = ENOSYS;
+  return -1;
+#else
+  TaskJob job = current_task;
+  TaskRun run = job.run;
+  if (x2c_task_stopping(job)) { errno = ECANCELED; return -1; }
+  if (!run.pollfds && !_open_poll(run)) return -1;
+  TaskFdWait wait = { .job = job, .fd = fd, .events = events,
+    .deadline = timeout_ms < 0 ? -1 : _clock_ms() + timeout_ms };
+  wait.next = run.fd_waiters;
+  run.fd_waiters = &wait;
+  job.parked = 1;
+  x2c_task_stack_yield(job.stack);
+  TaskFdWait **at = &run.fd_waiters;
+  while (*at != &wait) at = &(*at).next;
+  *at = wait.next;
+  if (!run.fd_waiters) run.dispatches_left = 0;
+  if (x2c_task_stopping(job)) { errno = ECANCELED; return -1; }
+  if (wait.error) { errno = wait.error; return -1; }
+  return wait.result;
+#endif
+}
+
+#ifndef __EMSCRIPTEN__
+static int _open_poll(TaskRun run) {
+  if (pipe(run.wake_pipe)) return 0;
+  if (_pipe_flags(run.wake_pipe[0]) && _pipe_flags(run.wake_pipe[1]))
+    run.pollfds = calloc((size_t)run.count + 1, sizeof(struct pollfd));
+  if (run.pollfds) return 1;
+  int error = errno;
+  close(run.wake_pipe[0]);
+  close(run.wake_pipe[1]);
+  errno = error;
+  return 0;
+}
+
+static int _pipe_flags(int fd) =>
+  !fcntl(fd, F_SETFL, O_NONBLOCK) && !fcntl(fd, F_SETFD, FD_CLOEXEC);
+
+static long long _clock_ms(void) => x2c_wait_now() / 1000000;
+
+static void _poll_io(TaskRun run, int blocking) {
+  struct pollfd *fds = run.pollfds;
+  fds[0] = (struct pollfd) { .fd = run.wake_pipe[0], .events = POLLIN };
+  int count = 1, timeout = blocking ? -1 : 0;
+  if (blocking && run.timers) {
+    long long remaining = run.timers.deadline - x2c_wait_now();
+    long long ms = remaining > 0 ? 1 + (remaining - 1) / 1000000 : 0;
+    timeout = ms > INT_MAX ? INT_MAX : (int) ms;
+  }
+  long long now = _clock_ms();
+  for (TaskFdWait *w = run.fd_waiters; w; w = w.next) {
+    fds[count++] = (struct pollfd) {
+      .fd = w.job.queued ? -1 : w.fd, .events = w.events };
+    if (w.deadline < 0) continue;
+    int remaining = w.deadline > now ? (int)(w.deadline - now) : 0;
+    if (timeout < 0 || remaining < timeout) timeout = remaining;
+  }
+  if (blocking) run.monitor.wake_fd_plus_one = run.wake_pipe[1] + 1;
+  _native_check(pthread_mutex_unlock(&run.monitor.mutex));
+  int ready = poll(fds, count, timeout);
+  int error = ready < 0 ? errno : 0;
+  _native_check(pthread_mutex_lock(&run.monitor.mutex));
+  run.monitor.wake_fd_plus_one = 0;
+  if (error == EINTR) return;
+  if (fds[0].revents) {
+    char bytes[64];
+    while (read(fds[0].fd, bytes, sizeof(bytes)) > 0) {}
+  }
+  now = _clock_ms();
+  int i = 0;
+  for (TaskFdWait *w = run.fd_waiters; w; w = w.next) {
+    i++;
+    if (w.job.queued) continue;
+    w.result = fds[i].revents;
+    if (error || w.result || (w.deadline >= 0 && w.deadline <= now)) {
+      w.error = error;
+      _enqueue(w.job);
+    }
+  }
+}
+
+#endif
 
 static void _check_stop(void) {
   if (x2c_thread_stopping()) x2c_thread_cancel();
@@ -322,6 +534,13 @@ static void _shutdown(TaskRun run) {
     if (job.finished) { _release_stack(job); unfinished--; }
   }
   for (int i = 0; i < run.prepared; i++) _free(&run.jobs[i]);
+#ifndef __EMSCRIPTEN__
+  if (run.pollfds) {
+    close(run.wake_pipe[0]);
+    close(run.wake_pipe[1]);
+    free(run.pollfds);
+  }
+#endif
   x2c_task_jobs_free(run.jobs, run.count * sizeof(struct TaskJob));
   if (run.error_scope) run.error_scope.destroy();
 }

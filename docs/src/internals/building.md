@@ -208,7 +208,7 @@ resolves. If Emscripten has not called `onExit`, the loader must call
 `module._emscripten_force_exit(module.x2cMainResult)` and handle its
 `ExitStatus`. This runs exit hooks and preserves a nonzero return after
 resumed tasks. A task keeps its requested C stack plus 512 KiB of Asyncify
-storage; the caller has another 512 KiB. The default task stack is 8 MiB.
+storage; the caller has another 512 KiB. The default task stack is 256 KiB.
 These profiles are separate; combining tasks with pthreads needs its own
 verification.
 

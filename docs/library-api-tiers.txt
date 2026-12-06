@@ -302,7 +302,10 @@ lib/thread.x|internal|X2CTaskWait
 lib/task.x|internal|x2c_task_current
 lib/task.x|internal|x2c_task_stopping
 lib/task.x|internal|x2c_task_channel_sleep
-lib/task.x|internal|x2c_task_channel_notify
+lib/task.x|internal|x2c_task_channel_notify,x2c_task_channel_sleep_until
+lib/task.x|internal|x2c_task_poll_fd,x2c_task_sleep_ns
+lib/thread.x|internal|x2c_task_wake_poll,x2c_wait_cond_init,x2c_wait_until
+lib/thread.x|internal|x2c_wait_deadline,x2c_wait_now
 lib/scope/scope.x|internal|x2c_scope_thread_release
 lib/string/string.x|internal|x2c_string_unescape_bytes
 lib/block.x|internal|x2c_block_bad_arg

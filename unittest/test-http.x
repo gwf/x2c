@@ -355,7 +355,54 @@ static void http_null_server_contract(void) {
     "bad-arg HttpServer.start; bad-arg HttpServer.stop; ");
 }
 
+static void http_task_keep_alive_clients(void) {
+  $test.scoped();
+  Router routes = Router.new();
+  pthread_t serving_thread;
+  int calls = 0, same_thread = 1;
+  routes.post("/", %!(HttpRequest req, HttpResponse res)
+      using &serving_thread, &calls, &same_thread => {
+    if (!calls) serving_thread = pthread_self();
+    if (!pthread_equal(serving_thread, pthread_self())) same_thread = 0;
+    calls++;
+    res.text(req.body);
+  });
+  Logger logger = Logger.new(<error>);
+  defer logger.free();
+  HttpServer server = HttpServer.new(routes, mode: <tasks>, workers: 64,
+    host: "127.0.0.1", port: 0, logger: logger);
+  defer server.close();
+  server.start();
+  Socket clients[64] = {0};
+  defer for (int i = 0; i < 64; i++) if (clients[i]) clients[i].close();
+  for (int i = 0; i < 64; i++) {
+    clients[i] = Socket.connect("127.0.0.1", server.port(), 2000);
+    clients[i].set_timeout(3000);
+  }
+  String header = "x".repeat(6000);
+  for (int i = 0; i < 64; i++) {
+    File output = clients[i].output;
+    output.printf("POST / HTTP/1.1\r\nHost: x\r\nLong: %s\r\n", header);
+    output.puts("Content-Length: 5\r\n\r\nfirst");
+    output.puts("POST / HTTP/1.1\r\nHost: x\r\nConnection: close\r\n");
+    output.puts("Content-Length: 6\r\n\r\nsecond");
+    output.flush();
+  }
+  for (int i = 0; i < 64; i++) {
+    int code = 0;
+    EXPECT_STR_EQ(_response(clients[i], code), "first");
+    EXPECT_INT_EQ(code, 200);
+    EXPECT_STR_EQ(_response(clients[i], code), "second");
+    EXPECT_INT_EQ(code, 200);
+  }
+  server.stop();
+  EXPECT_INT_EQ(calls, 128);
+  EXPECT_TRUE(same_thread);
+}
+
 void http_suite(void) {
+  $test.run(http_task_keep_alive_clients);
+
   $test.run(http_parser);
   $test.run(http_parser_rejections);
   $test.run(http_nul_framing);

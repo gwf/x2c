@@ -9,6 +9,28 @@ alive while receivers use it. `send_owned` hands one container's storage to
 the receiver. The application is responsible for independent nested
 lifetimes, aliases, and coordinated mutable access.
 
+## Try a transfer or wait on several channels
+
+`try_send(value)` and `try_send_owned(value)` return one on acceptance and
+zero if the send would block. A failed ownership transfer leaves the value
+with the sender. Sending to a closed channel raises `<bad-state>`.
+
+`try_receive(out)` returns `<data>` and writes the accepted value, including
+null. It returns `<empty>` and leaves `out` untouched when the channel has
+no data yet. After close and drain it returns `<closed>` and sets `out` to
+`void`.
+
+`Channel.select(cases, count, timeout_ms)` waits for one of the alternatives
+constructed by `Channel.recv_case`, `Channel.send_case` or
+`Channel.send_owned_case`. A successful call returns its array index. A
+receive stores the value and the closed flag in that case. A closed send
+raises `<bad-state>`. Each owned payload may appear in one owned case.
+When multiple cases are ready the starting index rotates.
+
+Use zero milliseconds to poll, a positive duration for a monotonic timeout
+or a negative value to wait indefinitely. A timeout returns -1. Both native
+threads and cooperative tasks can select on the same channels.
+
 ## Send, close, and drain
 
 `send` blocks until the channel accepts a message. `receive` blocks until a

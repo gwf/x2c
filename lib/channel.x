@@ -34,6 +34,20 @@
 */
 typedef struct Channel *Channel;
 
+/** One send or receive alternative. A winning receive stores its value
+    and sets closed when the queue has drained. */
+typedef struct ChannelCase {
+  Symbol op;
+  Channel channel;
+  Var value;
+  int closed;
+} ChannelCase;
+
+static typedef struct SelectState {
+  X2CChannelMonitor monitor;
+  int winner, notified;
+} SelectState;
+
 static typedef struct ChannelMessage {
   Var value;
   struct ChannelMessage *next;
@@ -48,7 +62,9 @@ static typedef struct ChannelWait {
   Thread owner;
   void *task;
   struct ChannelWait *previous, *next;
-  int committed, owned, linked;
+  int committed, owned, linked, index;
+  SelectState *select;
+  struct ChannelWait *observer_next;
 } *ChannelWait;
 
 static typedef struct ChannelWaits {
@@ -59,12 +75,28 @@ static typedef struct ContainerParents {
   Scope first, first_parent, second, second_parent;
 } ContainerParents;
 
+static typedef struct OwnedTransfer {
+  Scope payload, previous;
+  ContainerParents parents;
+  Var value;
+  int container, exporter, moved;
+} OwnedTransfer;
+
+static typedef struct SelectCase {
+  struct ChannelWait wait;
+  ChannelMessage message;
+  OwnedTransfer transfer;
+} SelectCase;
+
+static threaded unsigned select_offset;
+
 static struct Channel {
   Scope lifetime;
   Symbol type;
   size_t capacity, count;
   ChannelMessage first, last;
   ChannelWaits senders, receivers;
+  ChannelWait observers;
   X2CChannelMonitor monitor;
   int initialized, closed;
 };
@@ -222,21 +254,266 @@ Var Channel.receive(Channel channel) {
                                 : _rendezvous(channel, 0, value, owned);
   if (message) { value = message.value; owned = message.owned; }
   if (message) free(message);
-  if (owned) {
-    Scope transport = Scope.owner(_owned_allocation(value));
-    if (_container(value)) {
-      _move_container(value, destination);
-      transport.destroy();
-    }
-    else if (Var.has_export_context(value)) {
-      defer transport.destroy();
-      value = Context.export_into(
-        transport, NULL, destination, Pool.current(), value);
-    }
-    else transport.transfer(*destination);
-  }
   if (status < 0) x2c_thread_cancel();
+  return owned ? _adopt(value, destination) : value;
+}
+
+static Var _adopt(Var value, Scope *destination) {
+  Scope transport = Scope.owner(_owned_allocation(value));
+  if (_container(value)) {
+    _move_container(value, destination);
+    transport.destroy();
+  }
+  else if (Var.has_export_context(value)) {
+    defer transport.destroy();
+    value = Context.export_into(
+      transport, NULL, destination, Pool.current(), value);
+  }
+  else transport.transfer(*destination);
   return value;
+}
+
+/** Constructs a receive alternative for Channel.select. */
+ChannelCase Channel.recv_case(Channel c) =>
+  (ChannelCase) { .op = <receive>, .channel = c, .value = void };
+
+/** Constructs a borrowed send alternative for Channel.select. */
+ChannelCase Channel.send_case(Channel c, Var value) =>
+  (ChannelCase) { .op = <send>, .channel = c, .value = value };
+
+/** Constructs an ownership-transfer alternative for Channel.select. */
+ChannelCase Channel.send_owned_case(Channel c, Var value) =>
+  (ChannelCase) { .op = <send-owned>, .channel = c, .value = value };
+
+/** Attempts a send immediately. Returns zero when the queue would block. */
+int Channel.try_send(Channel c, Var value) {
+  ChannelCase arm = Channel.send_case(c, value);
+  return _select(&arm, 1, 0, "Channel.try_send") == 0;
+}
+
+/** Attempts a transfer immediately. A zero result preserves ownership. */
+int Channel.try_send_owned(Channel c, Var value) {
+  ChannelCase arm = Channel.send_owned_case(c, value);
+  return _select(&arm, 1, 0, "Channel.try_send_owned") == 0;
+}
+
+/** Receives immediately. Returns data, empty or closed. An empty queue
+    leaves out unchanged. A closed and drained queue sets out to void. */
+Symbol Channel.try_receive(Channel c, Var &out) {
+  ChannelCase arm = Channel.recv_case(c);
+  if (_select(&arm, 1, 0, "Channel.try_receive") < 0) return <empty>;
+  out = arm.value;
+  return arm.closed ? <closed> : <data>;
+}
+
+/** Commits one ready case and returns its index. Zero timeout polls,
+    a positive timeout waits that many milliseconds on the monotonic clock,
+    and a negative timeout waits indefinitely. Timeout returns -1. */
+int Channel.select(ChannelCase *cases, int count, long long timeout_ms) =>
+  _select(cases, count, timeout_ms, "Channel.select");
+
+static int _select(
+  ChannelCase *cases, int count, long long timeout_ms, String operation) {
+  if (!cases || count <= 0) raise %(bad-arg (operation "Channel.select"));
+  struct SelectCase single = {0};
+  SelectCase *arms = count == 1 ? &single : calloc(count, sizeof(SelectCase));
+  if (!arms) raise %(alloc-fail (operation "Channel.select"));
+  defer if (count != 1) free(arms);
+  Channel one = NULL;
+  Channel *locks = count == 1 ? &one : calloc(count, sizeof(Channel));
+  if (!locks) raise %(alloc-fail (operation "Channel.select"));
+  defer if (count != 1) free(locks);
+  int distinct = _select_validate(cases, count, locks, operation);
+  int winner = -1;
+  defer _select_cleanup(arms, count, winner);
+  Scope *destination = Scope.top();
+  for (int i = 0; i < count; i++) {
+    ChannelCase *arm = &cases[i];
+    ChannelWait wait = &arms[i].wait;
+    wait.value = arm.value;
+    if (arm.op == <receive>) {
+      if (!*destination) *destination = Scope.new();
+      continue;
+    }
+    wait.owned = arm.op == <send-owned>;
+    if (wait.owned) {
+      _prepare_transfer(&arms[i].transfer, arm.value);
+      wait.value = arms[i].transfer.value;
+    }
+    if (arm.channel.capacity)
+      arms[i].message = _message(wait.value, wait.owned);
+  }
+  winner = _select_wait(cases, arms, count, locks, distinct, timeout_ms);
+  if (winner >= 0 && cases[winner].closed && cases[winner].op != <receive>) {
+    winner = -1;
+    raise %(bad-state (operation $operation) (closed 1));
+  }
+  if (winner >= 0 && cases[winner].op == <receive>) {
+    ChannelWait w = &arms[winner].wait;
+    cases[winner].value = w.owned ? _adopt(w.value, destination) : w.value;
+  }
+  return winner;
+}
+
+static int _select_validate(
+  ChannelCase *cases, int count, Channel *locks, String operation) {
+  int distinct = 0;
+  for (int i = 0; i < count; i++) {
+    ChannelCase *arm = &cases[i];
+    if (!arm.channel) raise %(bad-arg (operation $operation));
+    if (arm.op == <send> || arm.op == <send-owned>)
+      _validate_send(arm.channel, arm.value, arm.op == <send-owned>, operation);
+    else if (arm.op != <receive>) raise %(bad-arg (operation "Channel.select"));
+    if (arm.op == <send-owned>) {
+      for (int j = 0; j < i; j++)
+        if (cases[j].op == <send-owned> &&
+            _owned_allocation(cases[j].value) == _owned_allocation(arm.value))
+          raise %(bad-arg (operation $operation)
+                          (reason "duplicate owned payload"));
+    }
+    int pos = 0;
+    uintptr_t address = (uintptr_t) arm.channel;
+    while (pos < distinct && (uintptr_t) locks[pos] < address) pos++;
+    if (pos == distinct || locks[pos] != arm.channel) {
+      memmove(
+        &locks[pos + 1], &locks[pos], (distinct - pos) * sizeof(Channel));
+      locks[pos] = arm.channel;
+      distinct++;
+    }
+  }
+  return distinct;
+}
+
+static void _select_cleanup(SelectCase *arms, int count, int winner) {
+  for (int i = count; i-- > 0;) {
+    if (arms[i].message) free(arms[i].message);
+    if (i != winner) _undo_transfer(&arms[i].transfer);
+  }
+}
+
+static int _select_wait(
+  ChannelCase *cases, SelectCase *arms, int count,
+  Channel *locks, int distinct, long long timeout) {
+  long long deadline = timeout ? x2c_wait_deadline(timeout) : 0;
+  SelectState state = { .winner = -1 };
+  if (timeout) {
+    _native_check(pthread_mutex_init(&state.monitor.mutex, NULL));
+    _native_check(x2c_wait_cond_init(&state.monitor.condition));
+  }
+  defer if (timeout) {
+    _native_check(pthread_cond_destroy(&state.monitor.condition));
+    _native_check(pthread_mutex_destroy(&state.monitor.mutex));
+  }
+  int start = count == 1 ? 0 : select_offset++ % (unsigned) count;
+  int linked = 0;
+  void *task = x2c_task_current();
+  for (;;) {
+    for (int n = 0; n < distinct; n++) _lock(&locks[n].monitor.mutex);
+    Thread owner = NULL;
+    int entered = x2c_thread_channel_enter(&locks[0].monitor, owner);
+    int winner = -1, closed = 0, expired = 0;
+    if (linked) {
+      _select_unlink(cases, arms, count);
+      winner = __atomic_load_n(&state.winner, __ATOMIC_ACQUIRE);
+    }
+    int stopped = !entered || _stopped(owner, task);
+    if (winner < 0 && !stopped) {
+      int i = start;
+      for (int n = 0; n < count; n++) {
+        int status = _select_attempt(&cases[i], &arms[i]);
+        if (status != 2) { winner = i; closed = !status; break; }
+        if (++i == count) i = 0;
+      }
+    }
+    if (winner < 0 && !stopped) {
+      expired = deadline >= 0 && (!timeout || x2c_wait_now() >= deadline);
+      if (!expired) {
+        state.notified = 0;
+        _select_link(cases, arms, count, &state, owner, task);
+        linked = 1;
+      }
+    }
+    int released = !entered ||
+      x2c_thread_channel_leave(owner, &locks[0].monitor);
+    for (int n = distinct; n-- > 0;) _unlock(&locks[n].monitor.mutex);
+    if (!released) { x2c_thread_wait_lock(); x2c_thread_wait_unlock(); }
+    if (winner >= 0) {
+      cases[winner].closed = closed;
+      return winner;
+    }
+    if (stopped) x2c_thread_cancel();
+    if (expired) return -1;
+    _select_sleep(&state, task, deadline);
+  }
+}
+
+static int _select_attempt(ChannelCase *arm, SelectCase *storage) {
+  Channel channel = arm.channel;
+  ChannelWait wait = &storage.wait;
+  int sending = arm.op != <receive>;
+  if (!channel.capacity) {
+    int status = _attempt(channel, sending, wait.value, wait.owned);
+    if (!status && !sending) wait.value = void;
+    return status;
+  }
+  if (sending) {
+    if (channel.closed) return 0;
+    if (channel.count == channel.capacity) return 2;
+    _put(channel, storage.message);
+    storage.message = NULL;
+  }
+  else {
+    if (!channel.count) { wait.value = void; return channel.closed ? 0 : 2; }
+    storage.message = _get(channel);
+    wait.value = storage.message.value;
+    wait.owned = storage.message.owned;
+  }
+  return 1;
+}
+
+static void _select_link(
+  ChannelCase *cases, SelectCase *arms, int count,
+  SelectState *state, Thread owner, void *task) {
+  for (int i = 0; i < count; i++) {
+    Channel c = cases[i].channel;
+    ChannelWait w = &arms[i].wait;
+    w.owner = task ? NULL : owner;
+    w.task = task;
+    w.index = i;
+    w.select = state;
+    w.observer_next = c.observers;
+    c.observers = w;
+    if (c.capacity) continue;
+    if (cases[i].op == <receive>) _append_wait(c.receivers, w);
+    else _append_wait(c.senders, w);
+  }
+}
+
+static void _select_unlink(ChannelCase *cases, SelectCase *arms, int count) {
+  for (int i = 0; i < count; i++) {
+    Channel c = cases[i].channel;
+    ChannelWait w = &arms[i].wait;
+    ChannelWait *at = &c.observers;
+    while (*at != w) at = &(*at).observer_next;
+    *at = w.observer_next;
+    if (!w.linked) continue;
+    if (cases[i].op == <receive>) _remove_wait(c.receivers, w);
+    else _remove_wait(c.senders, w);
+  }
+}
+
+static void _select_sleep(SelectState *state, void *task, long long deadline) {
+  Thread owner = NULL;
+  X2CChannelMonitor *monitor = &state.monitor;
+  _lock(&monitor.mutex);
+  int entered = x2c_thread_channel_enter(monitor, owner);
+  if (entered && !state.notified && !_stopped(owner, task)) {
+    if (task) x2c_task_channel_sleep_until(monitor, &owner, deadline);
+    else _native_check(x2c_wait_until(monitor, deadline));
+  }
+  int released = !entered || x2c_thread_channel_leave(owner, monitor);
+  _unlock(&monitor.mutex);
+  if (!released) { x2c_thread_wait_lock(); x2c_thread_wait_unlock(); }
 }
 
 static void _drop(void *bytes) {
@@ -274,13 +551,7 @@ static size_t _capacity(Var value) {
 }
 
 static void _send(Channel channel, Var value, int owned) {
-  if (!channel) raise %(bad-arg (operation "Channel.send"));
-  if (value is void) raise %(void-op (operation "Channel.send"));
-  if (channel.type != <var> && value.tag() != channel.type)
-    raise %(bad-types (operation "Channel.send"));
-  if (owned && !_owned_allocation(value))
-    raise %(bad-arg (operation "Channel.send_owned"));
-
+  _validate_send(channel, value, owned, "Channel.send");
   ChannelMessage message = NULL;
   int status = 0;
   defer if (message && status != 1) free(message);
@@ -293,33 +564,59 @@ static void _send(Channel channel, Var value, int owned) {
   if (!status) raise %(bad-state (operation "Channel.send") (closed 1));
 }
 
+static void _validate_send(
+  Channel channel, Var value, int owned, String operation) {
+  if (!channel) raise %(bad-arg (operation $operation));
+  if (value is void) raise %(void-op (operation $operation));
+  if (channel.type != <var> && value.tag() != channel.type)
+    raise %(bad-types (operation $operation));
+  if (owned && !_owned_allocation(value)) {
+    if (operation == "Channel.send") operation = "Channel.send_owned";
+    raise %(bad-arg (operation $operation));
+  }
+}
+
 static int _send_owned(Channel channel, ChannelMessage message, Var value) {
-  int container = _container(value);
-  int exporter = !container && Var.has_export_context(value);
-  int owned = 1, status = 0, moved = 0;
-  Scope owner = Scope.owner(_owned_allocation(value));
-  Scope previous = (container || exporter) ? owner : owner.parent();
-  Scope payload = NULL;
-  ContainerParents parents = container ? _container_parents(value)
-                                       : (ContainerParents) {0};
-  defer if (status != 1 && payload) {
-    if (container) _restore_container(value, payload, previous, parents);
-    else if (exporter) _restore_exported(value, payload, previous, moved);
-    else payload.transfer(previous);
-  }
-  if (container) { payload = Scope.new(); _move_container(value, &payload); }
-  else if (exporter) {
-    payload = Scope.new();
-    Pool current = Pool.current(), root = Pool.root();
-    Pool private_pool = current != root ? current : NULL;
-    value = Context.export_into(owner, private_pool, &payload, root, value);
-    if (message) message.value = value;
-    moved = 1;
-  }
-  else { payload = owner; payload.transfer(NULL); }
+  OwnedTransfer transfer = {0};
+  int owned = 1, status = 0;
+  defer if (status != 1) _undo_transfer(&transfer);
+  _prepare_transfer(&transfer, value);
+  value = transfer.value;
+  if (message) message.value = value;
   status = channel.capacity ? _buffer_send(channel, message)
                             : _rendezvous(channel, 1, value, owned);
   return status;
+}
+
+static void _prepare_transfer(OwnedTransfer *t, Var value) {
+  t.value = value;
+  t.container = _container(value);
+  t.exporter = !t.container && Var.has_export_context(value);
+  Scope owner = Scope.owner(_owned_allocation(value));
+  if (t.container || t.exporter) t.previous = owner;
+  else t.previous = owner.parent();
+  if (t.container) {
+    t.parents = _container_parents(value);
+    t.payload = Scope.new();
+    _move_container(value, &t.payload);
+  }
+  else if (t.exporter) {
+    t.payload = Scope.new();
+    Pool current = Pool.current(), root = Pool.root();
+    t.value = Context.export_into(
+      owner, current != root ? current : NULL, &t.payload, root, value);
+    t.moved = 1;
+  }
+  else { owner.transfer(NULL); t.payload = owner; }
+}
+
+static void _undo_transfer(OwnedTransfer *t) {
+  if (!t.payload) return;
+  if (t.container)
+    _restore_container(t.value, t.payload, t.previous, t.parents);
+  else if (t.exporter)
+    _restore_exported(t.value, t.payload, t.previous, t.moved);
+  else t.payload.transfer(t.previous);
 }
 
 static void _restore_container(
@@ -369,6 +666,14 @@ static void _remove_wait(ChannelWaits &queue, ChannelWait wait) {
 }
 
 static void _notify(Channel channel) {
+  for (ChannelWait w = channel.observers; w; w = w.observer_next) {
+    SelectState *state = w.select;
+    _lock(&state.monitor.mutex);
+    state.notified = 1;
+    _native_check(pthread_cond_signal(&state.monitor.condition));
+    if (state.monitor.tasks) x2c_task_channel_notify(&state.monitor);
+    _unlock(&state.monitor.mutex);
+  }
   _native_check(pthread_cond_broadcast(&channel.monitor.condition));
   if (channel.monitor.tasks) x2c_task_channel_notify(&channel.monitor);
 }
@@ -398,16 +703,17 @@ static int _buffer_send(Channel channel, ChannelMessage message) {
     _sleep(channel, owner, task);
     if (_stopped(owner, task)) { _finish(channel, owner); return -1; }
   }
-  int status = 0;
-  if (!channel.closed) {
-    if (channel.last) channel.last.next = message;
-    else channel.first = message;
-    channel.last = message;
-    if (!channel.count++) _notify(channel);
-    status = 1;
-  }
+  int status = !channel.closed;
+  if (status) _put(channel, message);
   _finish(channel, owner);
   return status;
+}
+
+static void _put(Channel channel, ChannelMessage message) {
+  if (channel.last) channel.last.next = message;
+  else channel.first = message;
+  channel.last = message;
+  if (!channel.count++) _notify(channel);
 }
 
 static int _buffer_receive(Channel channel, ChannelMessage &message) {
@@ -418,16 +724,18 @@ static int _buffer_receive(Channel channel, ChannelMessage &message) {
     _sleep(channel, owner, task);
     if (_stopped(owner, task)) { _finish(channel, owner); return -1; }
   }
-  int status = 0;
-  if (channel.count) {
-    message = channel.first;
-    channel.first = message.next;
-    if (!channel.first) channel.last = NULL;
-    if (channel.count-- == channel.capacity) _notify(channel);
-    status = 1;
-  }
+  int status = channel.count > 0;
+  if (status) message = _get(channel);
   _finish(channel, owner);
   return status;
+}
+
+static ChannelMessage _get(Channel channel) {
+  ChannelMessage message = channel.first;
+  channel.first = message.next;
+  if (!channel.first) channel.last = NULL;
+  if (channel.count-- == channel.capacity) _notify(channel);
+  return message;
 }
 
 static int _commit_available(
@@ -451,17 +759,29 @@ static void _sleep(Channel channel, Thread &owner, void *task) {
     pthread_cond_wait(&channel.monitor.condition, &channel.monitor.mutex));
 }
 
-/* Remove one stopped head per queue acquisition, then return for a fresh
-   commitment check after releasing and reacquiring the mutex. */
+/* A selector registers one wait per case. Peers on different queues
+   serialize commitment with stop publication under its wake monitor. */
+static int _claim(ChannelWait peer) {
+  if (!peer.select) return !_stopped(peer.owner, peer.task);
+  SelectState *state = peer.select;
+  _lock(&state.monitor.mutex);
+  int expected = -1;
+  int claimed = !_stopped(peer.owner, peer.task) &&
+    __atomic_compare_exchange_n(
+      &state.winner, &expected, peer.index, 0,
+      __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE);
+  _unlock(&state.monitor.mutex);
+  return claimed;
+}
+
 static int _attempt(Channel channel, int sending, Var &value, int &owned) {
   ChannelWaits *other = sending ? &channel.receivers : &channel.senders;
   ChannelWait peer = channel.closed ? NULL : other.first;
-  if (!peer || !_stopped(peer.owner, peer.task))
-    return _commit_available(channel, sending, peer, value, owned);
-  _remove_wait(*other, peer);
-  _unlock(&channel.monitor.mutex);
-  _lock(&channel.monitor.mutex);
-  return 3;
+  while (peer && !_claim(peer)) {
+    _remove_wait(*other, peer);
+    peer = other.first;
+  }
+  return _commit_available(channel, sending, peer, value, owned);
 }
 
 static void _finish(Channel channel, Thread owner) {
@@ -480,10 +800,6 @@ static int _rendezvous(Channel channel, int sending, Var &value, int &owned) {
   void *task = NULL;
   if (!_begin(channel, owner, task)) return -1;
   int status = _attempt(channel, sending, value, owned);
-  while (status == 3) {
-    if (_stopped(owner, task)) { status = -1; break; }
-    status = _attempt(channel, sending, value, owned);
-  }
   if (status == 2)
     return _wait_pending(channel, sending, owner, task, value, owned);
   _finish(channel, owner);
@@ -512,7 +828,6 @@ static int _wait_for_commit(
     if (wait.committed) return 1;
     if (_stopped(owner, wait.task)) return -1;
     int status = _attempt(channel, sending, value, owned);
-    if (status == 3) continue;
     if (status != 2) return status;
     if (!wait.linked) {
       if (sending) _append_wait(channel.senders, wait);

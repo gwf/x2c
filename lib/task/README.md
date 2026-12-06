@@ -38,12 +38,12 @@ probes.
 ## Optional WebAssembly backend
 
 The `X2C_WASM_TASKS` build selects Emscripten fibers with Asyncify. The
-backend gives each job its requested C stack (8 MiB by default) and a separate
+backend gives each job its requested C stack (256 KiB by default) and a separate
 512 KiB continuation buffer. The calling thread also retains one 512 KiB
 continuation buffer. The runtime must compile and link with `-sASYNCIFY=1`.
 These buffers live in Wasm linear memory; Emscripten does not provide the
 native backend's inaccessible guard page.
-With the default 8 MiB C stack, a suspended 9,500-frame Node probe used
+With an explicit 8 MiB C stack, a suspended 9,500-frame Node probe used
 228,492 bytes of continuation storage. The 512 KiB buffer leaves 295,796
 bytes for that workload. Chromium reached its JavaScript call-stack limit
 before the same probe could suspend. Other call chains can require more.

@@ -1154,7 +1154,103 @@ static void channel_stop_broadcast_keeps_unrelated_receiver_live(void) {
   }
 }
 
+static void channel_try_states_and_rollback(void) {
+  $test.scoped();
+  Channel queue = auto Channel.new(1);
+  Var output = 77;
+  EXPECT_TRUE(queue.try_receive(output) == <empty>);
+  EXPECT_INT_EQ(output.integer(), 77);
+  EXPECT_TRUE(queue.try_send(1));
+  EXPECT_FALSE(queue.try_send(9));
+  auto Map payload = {item: 42};
+  Scope previous = Scope.owner(payload);
+  EXPECT_FALSE(queue.try_send_owned(payload));
+  EXPECT_PTR_EQ(Scope.owner(payload), previous);
+  EXPECT_INT_EQ(payload[<item>].integer(), 42);
+  EXPECT_TRUE(queue.try_receive(output) == <data>);
+  EXPECT_INT_EQ(output.integer(), 1);
+  EXPECT_TRUE(queue.try_send_owned(payload));
+  payload = NULL;
+  queue.close();
+  EXPECT_TRUE(queue.try_receive(output) == <data>);
+  Map received = output;
+  EXPECT_INT_EQ(received[<item>].integer(), 42);
+  EXPECT_TRUE(queue.try_receive(output) == <closed>);
+  EXPECT_TRUE(output is void);
+}
+
+static void channel_select_fairness_timeout_and_close(void) {
+  $test.scoped();
+  Channel a = auto Channel.new(1), b = auto Channel.new(1);
+  int hits[2] = {0};
+  ChannelCase send[] = {Channel.send_case(a, 3), Channel.send_case(b, 7)};
+  for (int i = 0; i < 40; i++) {
+    int winner = Channel.select(send, 2, 0);
+    hits[winner]++;
+    send[winner].channel.receive();
+  }
+  EXPECT_INT_EQ(hits[0], 20);
+  EXPECT_INT_EQ(hits[1], 20);
+  ChannelCase recv[] = {Channel.recv_case(a), Channel.recv_case(b)};
+  EXPECT_INT_EQ(Channel.select(recv, 2, 3), -1);
+  Map payload = {a: 1};
+  ChannelCase duplicate[] = {Channel.send_owned_case(a, payload),
+                             Channel.send_owned_case(b, payload)};
+  int rejected = 0;
+  try Channel.select(duplicate, 2, 0);
+  catch %(bad-arg *): rejected++;
+  EXPECT_INT_EQ(rejected, 1);
+  b.close();
+  EXPECT_INT_EQ(Channel.select(recv, 2, -1), 1);
+  EXPECT_TRUE(recv[1].closed);
+  EXPECT_TRUE(recv[1].value is void);
+  try Channel.select(&send[1], 1, 0);
+  catch %(bad-state *): rejected++;
+  EXPECT_INT_EQ(rejected, 2);
+}
+
+static Var _opposing_sender(Var value) {
+  List pair = value;
+  Channel a = pair[0], b = pair[1];
+  ChannelCase arms[] = {Channel.send_case(b, 1), Channel.send_case(a, 2)};
+  for (int i = 0; i < 1000; i++)
+    if (Channel.select(arms, 2, 2000) < 0) return i;
+  return 1000;
+}
+
+static void channel_select_opposing_thread_and_task(void) {
+  $test.scoped();
+  Channel a = auto Channel.new(), b = auto Channel.new();
+  Thread peer = Thread.start(_opposing_sender, $(a, b));
+  defer peer.free();
+  int received = 0, timed_out = 0;
+  Task.run([
+    %!(void) using &received => {
+      ChannelCase arms[] = {Channel.recv_case(a), Channel.recv_case(b)};
+      for (int i = 0; i < 1000; i++) {
+        int winner = Channel.select(arms, 2, 2000);
+        if (winner < 0 || arms[winner].value != 2 - winner) break;
+        received++;
+      }
+      return void;
+    },
+    %!(void) using &timed_out => {
+      Channel idle = auto Channel.new();
+      ChannelCase arm = Channel.recv_case(idle);
+      timed_out = Channel.select(&arm, 1, 5) == -1;
+      return void;
+    }
+  ]);
+  EXPECT_TRUE(timed_out);
+  EXPECT_INT_EQ(peer.join().integer(), 1000);
+  EXPECT_INT_EQ(received, 1000);
+}
+
 void channel_suite(void) {
+  $test.run(channel_try_states_and_rollback);
+  $test.run(channel_select_fairness_timeout_and_close);
+  $test.run(channel_select_opposing_thread_and_task);
+
   $test.run(channel_stop_broadcast_keeps_unrelated_receiver_live);
   $test.run(channel_registration_reuses_idle_and_preserves_stop);
   $test.run(channel_unmanaged_blocking_calls);
