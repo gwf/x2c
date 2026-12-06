@@ -1,5 +1,6 @@
 ( ProbeMapShortLong ) ==> ( typedef ProbeMapShortLong )
 ( ProbeMapShortLong_cleanup ) ==> (( func (( ProbeMapShortLong ))) void )
+( ProbeMapShortLong_clear_entries ) ==> (( func (( ProbeMapShortLong ))) void )
 ( ProbeMapShortLong_compare ) ==> (( func (( ProbeMapShortLong ) ( ProbeMapShortLong ))) int )
 ( ProbeMapShortLong_compare_entries ) ==> (( func (( ProbeMapShortLong ) ( ProbeMapShortLong ))) int )
 ( ProbeMapShortLong_contains ) ==> (( func (( ProbeMapShortLong ) ( short ))) int )

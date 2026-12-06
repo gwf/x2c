@@ -1,5 +1,5 @@
 unittest/compiler-fixtures/map-family-unhashable.x:2:1: macro: map/set key Key needs hash
   $map.of(Table, Key, int);
   ^
-  note: in expansion of 'table.core' defined at lib/map/map.x:<line>:<column>
+  note: in expansion of 'map.family.core' defined at lib/map/map.x:<line>:<column>
 

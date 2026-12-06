@@ -608,16 +608,15 @@ meta List _packed_array(String name, Type element, List options, int builtin) {
   if (boxed) {
     List unbox = x2c_ident(name.lower());
     List prepare = x2c_ident(%"_prepare_$(name)_export");
-    if (kind == <string> || kind == <var> || kind == <record>)
-      methods.push(_container_call(
-        "array.packed.prepared",
-        $(family, element, prepare, kind == <string>)));
+    if (kind == <string> || kind == <var> || kind == <record>) {
+      List args = $(family, element, prepare, kind == <string>);
+      methods.push(_container_call("array.packed.prepared", args));
+    }
     else
       methods.push(_container_call("array.packed.movable", $(family, prepare)));
     Symbol symbol = tag ? Code.value(tag) : name.lower().symbol();
-    methods.push(_container_call(
-      "array.packed.publish",
-      $(family, element, name, unbox, symbol, prepare)));
+    List args = $(family, element, name, unbox, symbol, prepare);
+    methods.push(_container_call("array.packed.publish", args));
     if (builtin)
       methods.push(_container_call("array.packed.meta", $(family, unbox)));
     else methods.push(_container_identity(name, symbol));

@@ -365,13 +365,13 @@ meta List _map_family(
     _container_call(group + row_name, $(x2c_ident(entry), key, value)));
   Code unbox = _container_option(options, "unbox");
   if (!unbox) unbox = x2c_ident(name.lower());
-  methods.push(
-    _container_call("map.family.core", $(
-      family, storage, key, value, row,
-      _map_option(options, "hash"), _map_option(options, "equal"),
-      _map_option(options, set ? "equal" : "value_equal"),
-      x2c_ident(set ? "key" : "val"), cached, tail,
-      name + ".reinsert", name + ".insert")));
+  List core = $(
+    family, storage, key, value, row,
+    _map_option(options, "hash"), _map_option(options, "equal"),
+    _map_option(options, set ? "equal" : "value_equal"),
+    x2c_ident(set ? "key" : "val"), cached, tail,
+    name + ".reinsert", name + ".insert");
+  methods.push(_container_call("map.family.core", core));
   methods.push(_container_call(group + "ops", $(family, key, value, name)));
   if (!set) {
     Symbol kind = _container_kind(value);
@@ -379,19 +379,19 @@ meta List _map_family(
     if (kind == <int>) methods.push(_container_call("table.int", args));
     if (kind == <float>) methods.push(_container_call("table.float", args));
     if (kind == <string>) methods.push(_container_call("table.string", args));
-    if (boxed) methods.push(
-      _container_call("map.family.observe", $(
-        family, key, value, row,
-        _map_option(options, "compare_key"),
-        _map_option(options, "compare_value"))));
+    if (boxed) {
+      List compare = $(
+        family, key, value, row, _map_option(options, "compare_key"),
+        _map_option(options, "compare_value"));
+      methods.push(_container_call("map.family.observe", compare));
+    }
   }
   if (boxed) {
     Symbol symbol = tag ? Code.value(tag) : name.lower().symbol();
     List args = $(family, key, value, row, unbox, symbol);
-    if (set) methods.push(
-      _container_call(group + "publish",
-        args.append($(_map_type_exports(key), key.is_named("String")))));
-    else methods.push(_container_call(group + "publish", args));
+    if (set)
+      args = args.append($(_map_type_exports(key), key.is_named("String")));
+    methods.push(_container_call(group + "publish", args));
     if (builtin)
       methods.push(_container_call("map.family.conversions", $(family, unbox)));
     else methods.push(_container_identity(name, symbol));
