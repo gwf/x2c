@@ -8,6 +8,8 @@ lib/array/array.x|advanced|Array.heap_pop,Array.heap_push,Array.heapify
 lib/array/array.x|advanced|Array.remslice,Array.update_n,Array.write_str
 lib/array/array.x|advanced|Array.write_repr
 lib/array/array.x|internal|Array.block
+lib/array/array.x|internal|x2c_packed_bad_index,x2c_packed_bad_operation
+lib/array/array.x|internal|x2c_packed_size_limit,x2c_packed_bad_step
 lib/atom.x|advanced|Atom.bare_spelling,Atom.promote,Atom.write_repr
 lib/atom.x|advanced|Atom.first,Atom.initialize,Atom.intern,Atom.str
 lib/block.x|advanced|Block.append,Block.append_fill,Block.capacity,Block.clear
@@ -58,6 +60,7 @@ lib/context.x|internal|Context.move_scope,Context.move_block
 lib/context.x|internal|Context.export_destination,Context.initialize
 lib/context.x|internal|Context.export_into,Context.export_nested,Context.export_scope
 lib/context.x|internal|Context.pool,Context.scope
+lib/derive.x|internal|x2c_derive_key_equal,x2c_derive_key_compare
 lib/dispatch.x|advanced|RenderPath.enter,RenderPath.leave
 lib/dispatch.x|advanced|Var.as_string,Var.write_repr
 lib/dispatch.x|advanced|Var.hash
@@ -166,6 +169,8 @@ lib/map/map.x|advanced|Map.cleanup,Map.compare,Map.get_hashed,Map.move_to
 lib/map/map.x|advanced|Map.scope,Map.update_n,Map.write_repr,Map.write_str
 lib/map/map.x|internal|Map.export_to
 lib/map/map.x|internal|Map.new_capacity
+lib/map/map.x|internal|x2c_typed_map_equal_keys,x2c_typed_map_error
+lib/map/map.x|internal|x2c_typed_map_bad_op,x2c_typed_map_capacity
 lib/match/match.x|internal|MatchCache.acquire,MatchCache.current
 lib/match/match.x|internal|MatchCache.dispose,MatchCache.flush_default
 lib/match/match.x|internal|MatchCache.new,MatchCache.search

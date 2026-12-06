@@ -151,11 +151,17 @@ static int _identity_key(Var value) {
   return descriptor && !descriptor.methods.hash;
 }
 
+/** Compares two derived-key `Var` values using handle identity for mutable
+    handles and map key equality otherwise.
+*/
 int x2c_derive_key_equal(Var a, Var b) {
   if (_identity_key(a)) return a.same(b);
   return x2c_typed_map_equal_keys(a, b);
 }
 
+/** Orders two derived-key `Var` values consistently with
+    `x2c_derive_key_equal`.
+*/
 int x2c_derive_key_compare(Var a, Var b) {
   if (x2c_derive_key_equal(a, b)) return 0;
   return _identity_key(a) || _identity_key(b)

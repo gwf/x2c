@@ -400,10 +400,16 @@ meta List _map_family(
   return methods.list_free();
 }
 
+/** Reports whether two `Var` keys compare equal under `Map` key rules. */
 int x2c_typed_map_equal_keys(Var a, Var b) => _key_equal(&a, &b);
 
+/** Raises `<bad-arg>` for an invalid typed-map operation or null handle. */
 void x2c_typed_map_error(String owner) { raise %(bad-arg (operation $owner)); }
+
+/** Raises `<bad-op>` for an unsupported compound update operator. */
 void x2c_typed_map_bad_op(Symbol op) { raise %(bad-op (op $op)); }
+
+/** Reports whether `capacity` is a valid power-of-two map capacity. */
 int x2c_typed_map_capacity(unsigned capacity) =>
   capacity >= 2 && !(capacity & (capacity - 1));
 

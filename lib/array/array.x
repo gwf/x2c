@@ -480,18 +480,22 @@ static void _bad_step(String owner, int step) {
 
 static int _compare_var(Var a, Var b) => a.compare(b);
 
+/** Raises `<bad-arg>` for an out-of-range packed-array index. */
 void x2c_packed_bad_index(String owner, int index, size_t size) {
   raise %(bad-arg (operation $owner) (index $index) (size $size));
 }
 
+/** Raises `<bad-arg>` for an invalid packed-array operation. */
 void x2c_packed_bad_operation(String owner, Symbol operation) {
   raise %(bad-arg (operation $owner) (action $operation));
 }
 
+/** Raises `<size-limit>` when a packed-array size exceeds bounds. */
 void x2c_packed_size_limit(String owner, size_t size) {
   raise %(size-limit (operation $owner) (size $size));
 }
 
+/** Raises `<bad-arg>` for a zero or invalid packed-array slice step. */
 void x2c_packed_bad_step(String owner, int step) {
   raise %(bad-arg (operation $owner) (step $step));
 }
