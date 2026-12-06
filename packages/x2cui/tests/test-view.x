@@ -2,6 +2,7 @@
     CUI's own input functions. */
 import "x2cui" with Offscreen, Ui, View, ViewLisp;
 #include "test-support.x"
+#include "datum.x"
 #include "../../../unittest/test-macros.x"
 
 static void frame(Offscreen screen, View view) {
@@ -151,6 +152,219 @@ static void options_convert_by_the_type_of_their_field(void) {
   EXPECT_TRUE(((List) lisp.eval_string("(ui-find ui 'absent)")).len() == 0);
 }
 
+static String text(Lisp lisp, String name) {
+  Var value = void;
+  EXPECT_TRUE(lisp.try_get(name, value));
+  return value;
+}
+
+static void a_message_goes_up_to_the_first_handler(void) {
+  Lisp lisp = auto Lisp.new();
+  Offscreen screen = auto Offscreen.open(320, 200);
+  lisp.eval_string("(def log \"\")");
+  lisp.eval_string(
+    "(def note (lambda (who what) (def log (ui-text log who what))))");
+  View view = start(lisp, %"
+    (def ui
+      '(column ((pad 20) (on save (lambda (what) (note \"outer:\" what))))
+         (row ((on save (lambda (what) (note \"inner:\" what))))
+           (button ((width 120) (on-click (send save \"a\"))) \"Save\"))))");
+  click(screen, view, 40, 36);
+  EXPECT_STR_EQ(text(lisp, "log"), "inner:a");
+}
+
+static void a_handler_passes_and_sends(void) {
+  Lisp lisp = auto Lisp.new();
+  Offscreen screen = auto Offscreen.open(320, 200);
+  lisp.eval_string("(def log \"\")");
+  lisp.eval_string("(def note (lambda (what) (def log (ui-text log what))))");
+  // A lambda has one body form; `then` evaluates two in order.
+  lisp.eval_string("(def then (lambda (first second) second))");
+  View view = start(lisp, %"
+    (def ui
+      '(column ((pad 20)
+                (on save (lambda ()
+                  (then (note \"outer \") (ui-send 'done 7))))
+                (on done (lambda (n) (note n))))
+         (row ((on save (lambda () (then (note \"inner \") (pass)))))
+           (button ((width 120) (on-click (send save))) \"Save\")
+           (button ((width 120) (on-click (send unheard))) \"Other\"))))");
+  click(screen, view, 40, 36);
+  EXPECT_STR_EQ(text(lisp, "log"), "inner outer 7");
+  // A message no node handles is dropped.
+  click(screen, view, 170, 36);
+  EXPECT_STR_EQ(text(lisp, "log"), "inner outer 7");
+  bool caught = false;
+  try lisp.eval_string("(pass)");
+  catch %(bad-state *detail): caught = true;
+  EXPECT_TRUE(caught);
+}
+
+// What the tracer saw: one line for each handler run.
+static Array traced;
+
+static String written(Var value) {
+  Buffer out = auto Buffer.new();
+  out.write_datum(value, 0);
+  return out;
+}
+
+static void trace(void *user, List node, Var event, Var result) {
+  (void) user;
+  String who = node ? written(node[0]) : "none";
+  String what = result.is_void() ? "void" : written(result);
+  traced.push(%"$who $(written(event)) $what");
+}
+
+static void the_tracer_sees_each_handler_run(void) {
+  Lisp lisp = auto Lisp.new();
+  Offscreen screen = auto Offscreen.open(320, 200);
+  lisp.eval_string("(def bump (lambda () 5))");
+  View view = start(lisp, %"
+    (def ui
+      '(column ((pad 20) (on save (lambda () 'kept)))
+         (row ()
+           (button ((width 120) (on-click (send save))) \"Save\")
+           (button ((width 120) (on-click bump)) \"Bump\"))
+         (row ()
+           (button ((width 120) (on-click (send unheard))) \"Other\"))))");
+  traced = [];
+  view.trace(trace, NULL);
+  click(screen, view, 40, 36);
+  click(screen, view, 170, 36);
+  frame(screen, view);
+  EXPECT_INT_EQ((int) traced.len(), 3);
+  EXPECT_STR_EQ((String) traced[0], "button on-click (send save)");
+  EXPECT_STR_EQ((String) traced[1], "column save kept");
+  EXPECT_STR_EQ((String) traced[2], "button on-click 5");
+}
+
+static void cards_draw_the_child_their_option_names(void) {
+  Lisp lisp = auto Lisp.new();
+  Offscreen screen = auto Offscreen.open(320, 200);
+  lisp.eval_string("(def page 'first)");
+  lisp.eval_string("(def seen \"\")");
+  View view = start(lisp, %"
+    (def ui
+      '(column ((pad 20))
+         (cards ((show (eval page)))
+           (button ((id first) (width 120)
+                    (on-click (lambda () (def page 'second)))) \"Next\")
+           (button ((id second) (width 120)
+                    (on-click (lambda () (def seen \"second\"))))
+                   \"Here\"))))");
+  click(screen, view, 40, 36);
+  EXPECT_STR_EQ(text(lisp, "seen"), "");
+  click(screen, view, 40, 36);
+  EXPECT_STR_EQ(text(lisp, "seen"), "second");
+  // The tree functions look inside cards as inside any block.
+  List second = lisp.eval_string("(ui-find ui 'second)");
+  EXPECT_STR_EQ((String) second[2], "Here");
+}
+
+typedef struct Seen { Ui ui; int nodes; cui_id button, row, text; } Seen;
+
+static void see(void *user, List node, List parent, cui_id id) {
+  Seen *seen = user;
+  seen.nodes++;
+  if (node[0] == <button>) EXPECT_TRUE(parent && parent[0] == <row>);
+  if (node[0] == <button>) seen.button = id;
+  if (node[0] == <row>) seen.row = id;
+  if (node[0] == <text>) seen.text = id;
+}
+
+static void a_watcher_learns_each_node_and_its_id(void) {
+  Lisp lisp = auto Lisp.new();
+  Offscreen screen = auto Offscreen.open(320, 200);
+  View view = start(lisp, %"
+    (def ui '(column ((pad 20)) (row () (text () \"a\")
+                                        (button ((width 120)) \"Add\"))))");
+  Seen seen = { .ui = screen.ui() };
+  view.on_draw(see, &seen);
+  frame(screen, view);
+  EXPECT_INT_EQ(seen.nodes, 4);
+  frame(screen, view);
+  cui_rect button = screen.ui().get_rect(seen.button);
+  EXPECT_INT_EQ((int) button.w, 120);
+  EXPECT_TRUE(button.x > 20 && button.y >= 20);
+  // A block is found by an id the view gives it while it is watched.
+  cui_rect row = screen.ui().get_rect(seen.row);
+  EXPECT_TRUE(row.w >= button.w && row.h >= button.h);
+  // Text has no id in CUI; the view draws it in a box that has one.
+  cui_rect text = screen.ui().get_rect(seen.text);
+  EXPECT_TRUE(text.w > 0 && text.x < button.x);
+  view.on_draw(NULL, NULL);
+  frame(screen, view);
+  EXPECT_INT_EQ(seen.nodes, 8);
+}
+
+static void a_watched_block_with_no_children_has_a_size(void) {
+  Lisp lisp = auto Lisp.new();
+  Offscreen screen = auto Offscreen.open(320, 200);
+  View view = start(lisp, "(def ui '(column ((pad 20)) (row ())))");
+  Seen seen = { .ui = screen.ui() };
+  view.on_draw(see, &seen);
+  frame(screen, view);
+  frame(screen, view);
+  cui_rect row = screen.ui().get_rect(seen.row);
+  EXPECT_TRUE(row.w >= 72);
+  EXPECT_INT_EQ((int) row.h, 32);
+}
+
+static void the_component_table_describes_each_component(void) {
+  List button = View.components().find(%!(List row) => row[0] == "button");
+  EXPECT_NOT_NULL(button);
+  EXPECT_INT_EQ((int) button[1], 0);
+  EXPECT_INT_EQ((int) button[4], 1);
+  EXPECT_STR_EQ(((List) button[2]).repr(), "((\"label\" \"text\"))");
+  List options = button[3];
+  List variant = options.find(%!(List row) => row[0] == "variant");
+  EXPECT_STR_EQ((String) variant[1], "enum");
+  EXPECT_TRUE("primary" in variant);
+  List width = options.find(%!(List row) => row[0] == "width");
+  EXPECT_STR_EQ((String) width[1], "size");
+  List row = View.components().find(%!(List row) => row[0] == "row");
+  EXPECT_INT_EQ((int) row[1], 1);
+  EXPECT_INT_EQ((int) row[4], 0);
+  List text = View.components().find(%!(List row) => row[0] == "text");
+  EXPECT_INT_EQ((int) text[4], 0);
+  List slider = View.components().find(%!(List row) => row[0] == "slider");
+  EXPECT_STR_EQ(((List) slider[2]).repr(),
+    "((\"label\" \"text\") (\"value\" \"bound\") "
+    "(\"min\" \"number\") (\"max\" \"number\"))");
+}
+
+static void grid_and_stack_draw_and_go_changes_cards(void) {
+  Lisp lisp = auto Lisp.new();
+  Offscreen screen = auto Offscreen.open(320, 200);
+  ViewLisp.install(lisp);
+  View view = View.new(lisp, "ui");
+  view.load(%"
+    (def seen 0)
+    (grid ((columns 2) (pad 20)) (stack ()
+      (cards () (button ((id first) (width 100)
+                         (on-click (lambda () (go 'second)))) \"Next\")
+                (button ((id second) (width 100) (on-click reached)) \"Here\"))))
+    (def reached (lambda () (def seen 1)))");
+  EXPECT_TRUE(lisp.eval_string("(ui-components)") == View.components());
+  click(screen, view, 40, 36);
+  click(screen, view, 40, 36);
+  EXPECT_INT_EQ((int)number(lisp, "seen"), 1);
+}
+
+static void view_handles_messages_after_its_root_passes(void) {
+  Lisp lisp = auto Lisp.new();
+  Offscreen screen = auto Offscreen.open(320, 200);
+  View view = start(lisp, %"
+    (def seen 0)
+    (def finish (lambda (value) (def seen value)))
+    (def ui '(column ((pad 20) (on save (lambda (value) (pass))))
+       (button ((on-click (send save 42))) \"Save\")))");
+  view.on_message(<save>, <finish>);
+  click(screen, view, 40, 36);
+  EXPECT_INT_EQ((int)number(lisp, "seen"), 42);
+}
+
 int main(void) {
   TestHarness_begin();
   $test.run(a_click_runs_the_handler_once);
@@ -159,5 +373,14 @@ int main(void) {
   $test.run(a_bound_input_edits_the_text_of_a_global);
   $test.run(a_misspelled_option_raises_and_closes_its_blocks);
   $test.run(options_convert_by_the_type_of_their_field);
+  $test.run(a_message_goes_up_to_the_first_handler);
+  $test.run(a_handler_passes_and_sends);
+  $test.run(the_tracer_sees_each_handler_run);
+  $test.run(cards_draw_the_child_their_option_names);
+  $test.run(a_watcher_learns_each_node_and_its_id);
+  $test.run(a_watched_block_with_no_children_has_a_size);
+  $test.run(the_component_table_describes_each_component);
+  $test.run(grid_and_stack_draw_and_go_changes_cards);
+  $test.run(view_handles_messages_after_its_root_passes);
   return TestHarness_finish();
 }

@@ -3,14 +3,14 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { finalizeDestination, robotsText } from "../release-destination.mjs";
+import { escapeAttribute, indexedMetadata } from "./publication-metadata.mjs";
 import { analyticsSnippet } from "../analytics-snippet.mjs";
 
 import {
   absoluteSiteUrl,
   htmlFileRoute,
   isIndexedHtmlFile,
-  sitePath,
-  socialImagePath
+  sitePath
 } from "../site-config.mjs";
 
 const scriptRoot = path.dirname(fileURLToPath(import.meta.url));
@@ -20,14 +20,6 @@ const docsRoot = path.join(repositoryRoot, "docs");
 const siteOutput = path.join(siteRoot, "dist");
 const bookOutput = path.join(siteOutput, "docs");
 const analytics = analyticsSnippet();
-
-function escapeAttribute(value) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
-}
 
 function escapeXml(value) {
   return escapeAttribute(value).replaceAll("'", "&apos;");
@@ -73,30 +65,6 @@ function insertIntoHead(html, metadata, relativeFile) {
     throw new Error(`${relativeFile}: missing closing head tag`);
   }
   return html.replace(/\s*<\/head>/i, `\n${metadata}\n    </head>`);
-}
-
-function indexedMetadata(title, description, canonical) {
-  const escapedTitle = escapeAttribute(title);
-  const escapedDescription = escapeAttribute(description);
-  const escapedCanonical = escapeAttribute(canonical);
-  const image = escapeAttribute(absoluteSiteUrl(socialImagePath));
-
-  return [
-    "        <!-- x2c publication metadata -->",
-    `        <link rel="canonical" href="${escapedCanonical}">`,
-    "        <meta property=\"og:type\" content=\"website\">",
-    `        <meta property="og:title" content="${escapedTitle}">`,
-    `        <meta property="og:description" content="${escapedDescription}">`,
-    `        <meta property="og:url" content="${escapedCanonical}">`,
-    `        <meta property="og:image" content="${image}">`,
-    "        <meta property=\"og:image:width\" content=\"1200\">",
-    "        <meta property=\"og:image:height\" content=\"630\">",
-    "        <meta name=\"twitter:card\" content=\"summary_large_image\">",
-    `        <meta name="twitter:title" content="${escapedTitle}">`,
-    "        <meta name=\"twitter:description\" " +
-      `content="${escapedDescription}">`,
-    `        <meta name="twitter:image" content="${image}">`
-  ].join("\n");
 }
 
 async function htmlFiles(root, relativeRoot = "") {

@@ -95,6 +95,7 @@ apps/notes/bench/inprocess-notes|probe|none||-|Optional local Thread.run and Tas
 apps/notes/bench/load|probe|none||-|Optional loopback benchmark client.
 apps/notes/bench/notes-database|probe|none||-|Shared database support for optional Notes benchmarks.
 apps/notes/bench/threaded-notes|probe|none||-|Optional Notes comparison with one database thread.
+apps/native-functions/host|optional|none||-|Build with --export-runtime and pass examples/apps/native-functions/math.x.
 apps/notes/notes|optional|none||-|SQLite-backed notes server; make -C examples/apps/notes check.
 
 love/two-kinds|showcase|run||expected/love-two-kinds.stdout|Gallery: canonical values versus objects with identity.

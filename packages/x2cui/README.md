@@ -577,6 +577,42 @@ children. A name is spelled with `-` or `_`.
   reports its event.
 - `(id name)` names a node. `(ui-replace tree id node)` returns the tree
   with that node replaced, and `(ui-find tree id)` returns the node.
+- `(cards ((show name)) child ...)` draws only the child whose `id` is
+  `name`, or the first child without the option.
+
+A handler written `(send name argument ...)` sends a message instead of
+calling a procedure. The component and then each block around it is
+offered the message, innermost first, and the first with an `(on name
+form)` option handles it: `form` is evaluated to a procedure and applied
+to the arguments. Inside a handler, `(ui-pass)` lets the message go on to
+the next block out, and `(ui-send name argument ...)` sends another
+message from the same node. Messages are delivered after the frame's
+tree is drawn, in the order sent, and one that no node handles is
+dropped. A host can register a final handler with `view.on_message(name, handler)`.
+In a handler, `(pass)` continues delivery and `(send 'name value ...)` queues
+another message. `(go 'name)` selects the named child of its enclosing
+`cards` block. A `grid` uses CUI's grid direction and `columns` option.
+A `stack` overlays its children in drawing order.
+
+```lisp
+(column ((on save (lambda (what) (def saved what))))
+  (row ()
+    (button ((on-click (send save "draft"))) "Save draft")))
+```
+
+A tool that edits a tree asks the view about it. `View.components()`
+returns one immutable `ViewComponentInfo` List for each component. Lisp can
+read the same rows with `(ui-components)`. Each row has the shape
+`(name block arguments options reports)`, with the kind of every
+argument and option and the members of every enum; `reports` is 1 for a
+component that runs an `on-click` or `on-change` handler.
+`view.trace(tracer, user)` calls `tracer(user, node, event, result)`
+after each handler runs, with the event or message name, and with a
+NULL node for a message no block handles. `view.on_draw(hook, user)` calls `hook(user, node, parent, id)` for each node
+as it is drawn; `ui.get_rect(id)` then returns the node's rectangle. CUI
+gives a box and plain text no id, so while a hook is installed the view
+gives each block one and draws each id-less component inside a box that
+has one.
 
 The components are `box`, `row`, `column`, `card`, `scroll`, `text`,
 `heading`, `label`, `muted`, `code`, `kbd`, `link`, `separator`,
@@ -613,6 +649,67 @@ columns, sorted by the header clicked. `mail --shot IMAGE.png` and
 `examples/live.x` draws a window from a List that a Lisp session holds,
 and reads Lisp forms from the terminal while the window runs. `make
 run-lisp` draws it off screen and clicks its button.
+
+`examples/builder/` edits a tree by pointing at it (`make run-builder`).
+Its entry, `builder.x`, splices the other files of the directory into one
+unit with a module block. Given no file, it opens a notes window laid out
+after md-edit (`notebook.x`), with a textarea in place of md-edit's own
+editor, so there is a finished layout to adjust.
+The window draws the tree between a palette and an inspector, with an
+outline of every node under the palette. In edit
+mode a click selects the component under the pointer and does not press
+it. The palette lists the components in groups (Layout, Text, Input,
+Display, Container) under a search field; a click adds a component after
+the selection or inside a selected block, Return in the search adds the
+first name found, and a drag from the palette puts a new component at
+the line shown. A new component shows text that says what it is, and a
+new block spaces its children 8 points apart. The toolbar selects the
+parent, moves the selection
+among its siblings, deletes it, undoes, redoes, and saves. The
+inspector groups the selection's options as Content, Events, Layout,
+Size, Style, and Behavior. Events gives a component's `on-click` or
+`on-change` as None, Send a message, or Call a procedure, each with its
+name; a new name is taken from the component's text. A block's Events
+lists the messages it handles, each with its handler's body as Lisp,
+and offers Handle for each message sent inside it that it does not
+handle yet. A block's Layout group sets its direction, gap,
+and padding, and where its children sit on a 3 by 3 grid, with space
+between them or stretched across. "In row" or "In column" shows the
+same controls for the block around the selection. Width and height are
+Auto, Fit, Fill, or Fixed in points or percent. Numbers are dragged or typed, and a set
+option has a button that returns it to the default. Only common and
+set options show until "All options" is on, which adds a search field.
+The edits made in one field while it keeps the keyboard or the pointer
+are one step of undo. Edit mode outlines every
+block and draws a block with no children 72 by 32 points. Dragging a
+component moves it to the line shown, in the block outlined: the block
+under the pointer, or the block around that one when the pointer is
+within 6 points of its edge. Dragging the square at the selection's
+corner sets a fixed width and height where the component has those
+options. A selected block shows a bar in the middle of each side's
+padding and in each gap between its children; dragging one sets `pad`
+(or the side's own `pad-top` and so on, when set) or `gap`, as one step
+of undo, and the toolbar shows the value. A click on a line of the outline selects its node, which is how
+a spacer or a block hidden by its children is reached. A right click on
+the tree or the outline opens a menu, and each of its commands has a
+key: wrap in a row (Shift R) or a column (Shift C), unwrap a block
+(Shift U), duplicate (Cmd or Ctrl D), move earlier or later (Alt Up,
+Alt Down), select the parent (Left) or first child (Right), and delete.
+Up and Down select the previous and next sibling, and Shift with Cmd or
+Ctrl Z redoes. Run mode makes the tree behave as it will in a program;
+the inspector's place lists each handler run, with its node and result,
+and a box evaluates Lisp in the session on Return.
+`builder FILE` edits a tree saved as one
+datum with optional Lisp definitions before or after it in the same file. A procedure the
+tree calls and the session lacks gets a definition that returns
+its own name. Run adds it and Save writes the file. An application passes
+the saved text to `view.load(text)`. The builder uses
+CUI's layout: a component's place is its position among its siblings,
+and spacing comes from padding, gap, alignment, and sizes. It has no
+placement by coordinates, no copy and paste, and no dragging in the
+outline.
+`make check-builder` runs those operations off screen. Use
+`builder --check IMAGE.png` to name the output image.
 
 `examples/gallery.x` is the broader application (`make example`). It is
 a port of CUI's own gallery, `examples/gallery_ui.c` and

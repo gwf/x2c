@@ -29,8 +29,8 @@ endif
 # Each example with files of its own keeps them in a directory beside it.
 PACKAGE_X_FLAGS += --x-include-dir examples
 
-.PHONY: run run-lisp run-interactive run-gallery run-stress web web-check \
-	web-serve refused-literal
+.PHONY: run run-lisp run-interactive run-builder check-builder run-gallery run-stress \
+	web web-check web-serve refused-literal
 
 check: test run run-lisp refused-literal
 
@@ -61,6 +61,18 @@ run: builds/todo builds/mail builds/orders builds/scenes builds/stress
 # screen.
 run-lisp: builds/live
 	./builds/live --shot builds/live.png
+
+# The builder is one unit whose entry splices the files beside it.
+builds/builder: examples/builder/builder.x $(wildcard examples/builder/*.x) \
+		$(PACKAGE_CONSUMER_DEPS) | builds
+	"$(X2C)" build --output $@ --build-dir builds/builder-build \
+	  $(PACKAGE_X_FLAGS) $(PACKAGE_C_FLAGS) $<
+
+check-builder: builds/builder
+	./builds/builder --check builds/builder.png
+
+run-builder: builds/builder
+	./builds/builder
 
 run-interactive: builds/todo
 	./builds/todo builds/todo.txt

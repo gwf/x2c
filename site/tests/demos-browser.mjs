@@ -1,0 +1,67 @@
+// Run against a complete site build served at the URL in argv[2].
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const site = new URL(process.argv[2]);
+const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
+try {
+  for (const program of ["gallery", "stress"]) {
+    const url = new URL(`demos/${program}/`, site).href;
+    const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
+    const wasm = page.waitForResponse(response => response.url().endsWith(`/${program}.wasm`));
+    await page.goto(url);
+    assert.equal((await wasm).status(), 200);
+    await page.locator("#notice").waitFor({ state: "hidden" });
+    const canvas = page.locator("#canvas");
+    // A screenshot of an empty or solid canvas compresses to a few KiB.
+    await canvas.click({ position: { x: 120, y: 100 } });
+    let bytes = 0;
+    for (let attempt = 0; attempt < 30 && bytes < 15000; attempt++)
+      bytes = (await canvas.screenshot()).length;
+    assert.ok(bytes >= 15000, `${program} canvas did not render a frame`);
+    await page.close();
+
+    for (const missing of ["WebGL 2", "JavaScript Promise Integration", "64-bit WebAssembly memory"]) {
+      const fallback = await browser.newPage();
+      const downloads = [];
+      fallback.on("request", request => {
+        if (/\.(js|wasm)$/.test(new URL(request.url()).pathname)) downloads.push(request.url());
+      });
+      await fallback.addInitScript(feature => {
+        if (feature === "WebGL 2") {
+          const getContext = HTMLCanvasElement.prototype.getContext;
+          HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+            return type === "webgl2" ? null : getContext.call(this, type, ...args);
+          };
+        } else if (feature === "JavaScript Promise Integration") {
+          Object.defineProperty(WebAssembly, "Suspending", { value: undefined });
+        } else {
+          Object.defineProperty(WebAssembly, "Memory", { value: class {
+            constructor() { throw new TypeError("Memory64 unavailable"); }
+          } });
+        }
+      }, missing);
+      await fallback.goto(url);
+      await fallback.locator("#fallback").waitFor({ state: "visible" });
+      assert.ok((await fallback.locator("#status").textContent()).includes(missing));
+      assert.equal(await fallback.locator("#command").textContent(), `make -C packages/x2cui run-${program}`);
+      assert.ok(await fallback.locator("#preview").evaluate(async img => {
+        await img.decode();
+        return img.naturalWidth > 500;
+      }));
+      assert.deepEqual(downloads, []);
+      await fallback.close();
+    }
+    console.log(`${program}: rendered ${bytes}-byte canvas and three off-screen fallbacks`);
+  }
+  const page = await browser.newPage();
+  for (const suffix of ["", "gallery/", "stress/"]) {
+    await page.goto(new URL(`secret/${suffix}`, site).href);
+    await page.waitForURL(new URL(`demos/${suffix}`, site).href);
+  }
+  await page.goto(new URL("examples/essentials/", site).href);
+  assert.ok(await page.getByText("Generated C", { exact: true }).count());
+  console.log("Three former URLs reach the public demos. Generated C preview present.");
+} finally {
+  await browser.close();
+}

@@ -88,9 +88,16 @@ static int _translate_target(CliRequest request, Build b) {
   if (!status && request.command == <script> && !request.dry_run)
     status = _translate_units(request, b, b.script_helpers());
   if (status || request.dry_run) return status;
-  if (request.kind != <module> && !request.extensions) return 0;
-  CliRequest entry =
-    request.kind == <module> ? b.module_entry() : b.extension_entries();
+  if (request.kind == <module> || request.kind == <run-module>) {
+    CliRequest entry = b.module_entry();
+    return _translate_units(entry, b, entry.inputs);
+  }
+  if (request.export_runtime) {
+    CliRequest host = b.host_entry();
+    status = _translate_units(host, b, host.inputs);
+  }
+  if (status || !request.extensions) return status;
+  CliRequest entry = b.extension_entries();
   return _translate_units(entry, b, entry.inputs);
 }
 

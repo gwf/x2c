@@ -9,6 +9,7 @@ static TargetKind target_kinds[] = {
   { <executable>, "executable",     "executable",     "",    ""    },
   { <static-lib>, "static-library", "static library", "lib", ".a"  },
   { <module>,     "meta-module",    "native module",  "",    ".so" },
+  { <run-module>, "module", "runtime module", "", ".so" },
   { 0 }
 };
 

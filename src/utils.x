@@ -21,6 +21,7 @@
 
 #include <errno.h>
 #include <fcntl.h>
+#include "native-module.x"
 #include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -131,9 +132,6 @@ String Compiler.bootstrap_runtime_dir(void) {
          Path.dirname(executable) == %"$root_path/bin"
        ? %"$root_path/bootstrap/lib" : NULL;
 }
-
-/** Returns the borrowed resolved executable path, or NULL when unavailable. */
-String x2c_get_executable(void) => executable_path;
 
 /** Returns `<home>/packages`, which may not exist, or NULL without a home. */
 String Compiler.home_packages(void) {
@@ -533,12 +531,8 @@ static void _default_search_path(void) {
 }
 
 static String _executable(const char *argv0) {
-  char buffer[PATH_MAX];
-  ssize_t length = readlink("/proc/self/exe", buffer, sizeof(buffer) - 1);
-  if (length >= 0) {
-    buffer[length] = 0;
-    return String.new(buffer);
-  }
+  String image = x2c_get_executable();
+  if (image) return image;
   String name = String.new(argv0);
   // A bare name came from PATH; only a path resolves against the cwd.
   if (name && !("/" in name)) name = Env.find_program(name);

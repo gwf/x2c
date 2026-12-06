@@ -20,7 +20,7 @@ typedef struct CliRequest {
   List cc_args, ld_args, native_modules, extensions;
   // Package roots for generated registration units during collection.
   Map collection_packages;
-  String out_dir, dep_file, dep_target, manifest;
+  String out_dir, dep_file, dep_target, manifest, loader;
   String target, profile, output, build_dir, label, state_seed;
   String cc, meta_cc, ar, compile_commands, sha256, index, Symbol kind;
   String diagnostics_file, Symbol color_mode;
@@ -31,7 +31,7 @@ typedef struct CliRequest {
   // The translation error limit; 0 reports every recoverable error.
   int max_errors;
   int source_map, source_facts, live_symbols, cpp_symbols, cpp_expansion;
-  int force, rebuild, clean;
+  int force, rebuild, clean, export_runtime;
   // Repository build controls: a warning fails its unit; no .xi is read.
   int fatal_warnings, no_interfaces;
   SourceView sources;

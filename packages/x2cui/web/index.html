@@ -9,19 +9,37 @@
   html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
   canvas { display: block; width: 100vw; height: 100vh; outline: none; }
   #notice { position: fixed; inset: 0; display: none; padding: 24px;
-            font: 16px/1.5 system-ui, sans-serif; background: #fff; }
+            font: 16px/1.5 system-ui, sans-serif; background: #fff; overflow: auto; }
+  #preview { max-width: min(100%, 60rem); max-height: 65vh; object-fit: contain; }
 </style>
 </head>
 <body>
 <canvas id="canvas" tabindex="0" aria-label="Interactive x2c demo"></canvas>
-<div id="notice" role="status">Loading demo...</div>
+<section id="notice">
+  <p id="status" role="status">Loading demo...</p>
+  <div id="fallback" hidden>
+    <img id="preview" hidden alt="">
+    <p>Run this demo from an x2c checkout</p>
+    <pre><code id="command"></code></pre>
+  </div>
+</section>
 <noscript>This demo needs JavaScript and WebAssembly.</noscript>
 <script type="module">
   const canvas = document.getElementById("canvas");
   const notice = document.getElementById("notice");
   notice.style.display = "block";
+  const program = document.body.dataset.program ||
+    (location.search === "?stress" ? "stress" : "gallery");
   function stop(text) {
-    notice.textContent = text;
+    document.getElementById("status").textContent = text;
+    document.getElementById("command").textContent = "make -C packages/x2cui run-" + program;
+    const preview = document.getElementById("preview");
+    if (document.body.dataset.preview) {
+      preview.src = document.body.dataset.preview;
+      preview.alt = "Off-screen rendering of the " + program + " demo";
+      preview.hidden = false;
+    }
+    document.getElementById("fallback").hidden = false;
     notice.style.display = "block";
   }
   // The program is 64-bit WebAssembly, and its frame loop waits for
@@ -40,10 +58,9 @@
     stop("This browser does not support 64-bit WebAssembly memory.");
   } else if (typeof WebAssembly.Suspending !== "function") {
     stop("This browser does not support JavaScript Promise Integration.");
+  } else if (!document.createElement("canvas").getContext("webgl2")) {
+    stop("This demo requires WebGL 2.");
   } else {
-    // index.html?stress opens the stress test in place of the gallery.
-    const program = document.body.dataset.program ||
-      (location.search === "?stress" ? "stress" : "gallery");
     try {
       const { default: start } = await import(`./${program}.js`);
       notice.style.display = "none";
