@@ -264,8 +264,9 @@ static int _package(Scan &s, Tokenizer tokens) {
       if (!(dir in s.c.include_dirs) && !(dir in s.includes))
         s.includes = s.includes.append($(dir));
   int meta;
-  with (s.request.include_dirs = s.request.include_dirs.append(
-          native ? native.include_dirs : NULL)) {
+  List dirs = s.request.include_dirs.append(
+    native ? native.include_dirs : NULL);
+  with (s.request.include_dirs = dirs) {
     meta = _file(s, entry);
   }
   s.units.push(Path.resolved_absolute(entry));

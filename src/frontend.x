@@ -23,7 +23,7 @@ typedef void (*FrontendErrorSink)(String text);
 typedef struct Frontend {
   CliRequest request;
   List include_dirs;
-  Map package_includes;  // import scan: source path -> published include directories
+  Map package_includes;  // source path -> published include dirs
   Toolchain toolchain;
   FrontendErrorSink preprocessor_errors;
 } *Frontend;
@@ -233,7 +233,8 @@ int ParsedUnit.collect_native(ParsedUnit &unit, Frontend frontend) {
     c.preprocess_tokens();
     String definitions = NULL, errors = NULL, dependencies = NULL;
     native.cpp_args = native.cpp_args.append(%("-dD"));
-    List includes = _unit_includes(frontend, c.filename, frontend.request.include_dirs);
+    List includes = _unit_includes(
+      frontend, c.filename, frontend.request.include_dirs);
     int status = Toolchain.preprocess(
       &native, c.filename, includes, NULL, definitions, errors, dependencies);
     if (status) $fail.frontend_cpp_failed(c, _first_directive(c), status);
@@ -562,10 +563,10 @@ static Compiler _run_cpp(Frontend frontend, ParsedUnit &unit) {
   cpp.filename = c.filename;
   String text = NULL, errors = NULL, dependency_text = NULL;
   String runtime = c.prelude ? %"$(x2c_get_root())/lib/x2c.x" : NULL;
+  List includes = _unit_includes(
+    frontend, c.filename, frontend.request.include_dirs);
   int status = frontend.toolchain.preprocess(
-    c.filename, _unit_includes(frontend, c.filename, frontend.request.include_dirs),
-    runtime, text, errors,
-    dependency_text);
+    c.filename, includes, runtime, text, errors, dependency_text);
   unit.preprocessor_output = text ? _take_line_markers(cpp, text) : NULL;
   unit.preprocessor_errors = errors;
   if (errors && frontend.preprocessor_errors)

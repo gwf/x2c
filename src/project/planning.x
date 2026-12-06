@@ -232,7 +232,8 @@ static List _target_inputs(Project p, ProjectTarget target, Symbol kind) {
   List sources = _target_sources(p, target).list_free();
   if (kind == <static-lib> || !target.dependencies) return sources;
   void *project = p;
-  List names = ProjectBuild.link_order(target.dependencies,
+  List names = ProjectBuild.link_order(
+    target.dependencies,
     %!(String name) => _target((Project) project, name).dependencies);
   Array archives = [];
   foreach (String name in names)
@@ -250,7 +251,8 @@ List CliRequest.link_packages(CliRequest request, List packages) {
   if (!packages) return NULL;
   List roots = request.package_roots();
   SourceView sources = request.sources;
-  return ProjectBuild.link_order(packages, %!(Path package) => {
+  return ProjectBuild.link_order(
+    packages, %!(Path package) => {
     Path record = package.package_import_file();
     Array providers = [];
     if (record.is_file())

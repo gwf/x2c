@@ -146,8 +146,8 @@ static HelpPage help_pages[] = {
     "Read additional arguments from a response file", NULL,
     $dedent(%"
       A bundle records the x2c version that built it and is refused for
-      another version unless --force. A source package with dependency.json builds
-      its pinned native dependencies through the shared cache.") },
+      another version unless --force. A source package with dependency.json
+      builds its pinned native dependencies through the shared cache.") },
   { <remove>,
     $dedent(%"
       Usage:
