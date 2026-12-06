@@ -39,6 +39,7 @@
 #define FNV_OFFSET_BASIS 0xcbf29ce484222325ULL
 #include <errno.h>
 #include <fcntl.h>
+#include "native-module.h"
 #include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -242,18 +243,11 @@ String x2c_get_root(void){
   return root_path;
 }
 
-String x2c_get_executable(void);
-
 String Compiler_bootstrap_runtime_dir(void){
   if(! _init_guard_) _file_init_();
   String executable = x2c_get_executable();
   if(! String_truth(executable) || ! String_truth(root_path)) return NULL;
   return String_equal(Path_basename(executable), _8) && String_equal(Path_dirname(executable), String_join(NULL, cons(String_var(root_path), cons(String_var(_9), NULL)))) ? String_join(NULL, cons(String_var(root_path), cons(String_var(_10), NULL))) :(String) NULL;
-}
-
-String x2c_get_executable(void){
-  if(! _init_guard_) _file_init_();
-  return executable_path;
 }
 
 String Compiler_home_dir(void);
@@ -650,7 +644,7 @@ void Diagnostics_host_error(List detail){
   if(! _init_guard_) _file_init_();
   Var subject = List_assoc(detail, Symbol_var(1051920));
   if(Var_is_void(subject)) subject = List_assoc(detail, Symbol_var(35599650906));
-  long error = Var_long_at(List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/utils.x",.function = "Diagnostics_host_error",.line = 445}; & _x2c_gensym_error_site_0; }));
+  long error = Var_long_at(List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/utils.x",.function = "Diagnostics_host_error",.line = 443}; & _x2c_gensym_error_site_0; }));
   String action = _host_action(String_join(NULL, cons(String_var(Var_str(List_assoc(detail, Symbol_var(34096809266140)))), NULL)));
   Diagnostics_driver_error(({
     Var _x2c_gensym_literal_part_4 = String_var(action);  Var _x2c_gensym_literal_part_5 = String_var(Var_str(subject));  Var _x2c_gensym_literal_part_6 = String_var(String_new(strerror(error)));  String_join(NULL, cons(String_var(_52), cons(_x2c_gensym_literal_part_4, cons(String_var(_53), cons(_x2c_gensym_literal_part_5, cons(String_var(_54), cons(_x2c_gensym_literal_part_6, NULL)))))));
@@ -775,12 +769,8 @@ static void _default_search_path(void){
 }
 
 static String _executable(const char * argv0){
-  char buffer[PATH_MAX];
-  ssize_t length = readlink("/proc/self/exe", buffer, sizeof(buffer) - 1);
-  if(length >= 0){
-    buffer[length] = 0;
-    return String_new(buffer);
-  }
+  String image = x2c_get_executable();
+  if(String_truth(image)) return image;
   String name = String_new(argv0);
   if(String_truth(name) && !(String_contains(name, _39))) name = Env_find_program(name);
   return Path_exists(name) ? Path_absolute(name) :(Path) NULL;

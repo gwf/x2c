@@ -134,7 +134,7 @@ typedef struct Compiler{
   int capture_unit;
   List active_rewrites;
   List applying;
-  Map rewrite_rules;
+  Map rewrite_rules, user_node_rewrites;
   Map prepared_rewrites;
   SlotWatch slot_watch;
   Token meta_statement;

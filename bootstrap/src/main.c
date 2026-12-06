@@ -258,6 +258,8 @@ static int _run_env(CliRequest request){
   return 0;
 }
 
+String x2c_get_executable(void);
+
 void Compiler_configure_interfaces(String, int);
 
 String Compiler_prelude_interface(void);

@@ -310,6 +310,10 @@ static Ast _step(Compiler c, Ast ast){
 }
 
 static Ast f9_traversal____step_tag(Compiler c, Ast ast, Symbol tag){
+  if(Map_truth(c -> user_node_rewrites) && Map_contains(c -> user_node_rewrites, Symbol_var(tag))){
+    Ast rewritten = f9_traversal____statement_rewrite(c, ast, tag);
+    if(rewritten != ast) return rewritten;
+  }
   Ast next = ast;
   switch(tag){
     case 1139215899608 : case 2391080 : case 895740748108 : case 26416091224 : return ast;
@@ -473,7 +477,7 @@ static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1);
 
 static Ast f9_traversal____sequence_item(Compiler c, Ast value, int value_tail){
   List span = String_truth(c -> fn_name) ? NULL : Compiler_fact(c, List_var(cons(_9, cons(List_var(value), NULL))));
-  Token site = List_truth(span) ?(Token) c -> tokenizer -> tokens + Var_int(Var_convert_at(List_car(span), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../src/transform/traversal.x",.function = "f9_traversal____sequence_item",.line = 168}; & _x2c_gensym_error_site_1; }))) : c -> token;
+  Token site = List_truth(span) ?(Token) c -> tokenizer -> tokens + Var_int(Var_convert_at(List_car(span), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../src/transform/traversal.x",.function = "f9_traversal____sequence_item",.line = 172}; & _x2c_gensym_error_site_1; }))) : c -> token;
   {
     Token * _x2c_gensym_macro_address_0 = & c -> token;
     Token _x2c_gensym_macro_previous_0 = * _x2c_gensym_macro_address_0;

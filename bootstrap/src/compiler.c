@@ -143,7 +143,7 @@ typedef struct Compiler{
   int capture_unit;
   List active_rewrites;
   List applying;
-  Map rewrite_rules;
+  Map rewrite_rules, user_node_rewrites;
   Map prepared_rewrites;
   SlotWatch slot_watch;
   Token meta_statement;
@@ -1589,7 +1589,7 @@ static void f13_parsing_parse____reset_macros(Compiler c){
   c -> macros = Map_new();
   c -> kw_aliases = Map_new();
   c -> binding_rows = c -> binding_sealed = NULL;
-  c -> rewrite_rules = NULL;
+  c -> rewrite_rules = c -> user_node_rewrites = NULL;
   c -> active_rewrites = NULL;
   c -> prepared_rewrites = NULL;
   Compiler_install_syntax_prelude(c);

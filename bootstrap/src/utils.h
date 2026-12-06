@@ -14,6 +14,7 @@
 #define FNV_OFFSET_BASIS 0xcbf29ce484222325ULL
 #include <errno.h>
 #include <fcntl.h>
+#include "native-module.h"
 #include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -33,8 +34,6 @@ void x2c_set_root(String root);
 String x2c_get_root(void);
 
 String Compiler_bootstrap_runtime_dir(void);
-
-String x2c_get_executable(void);
 
 String Compiler_home_packages(void);
 

@@ -1575,7 +1575,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_1(void)
   _586 = List_var(_585);
   _587 = cons(_507, _504);
   _588 = List_var(_587);
-  _589 = int_var(125563);
+  _589 = int_var(125553);
   _590 = cons(_589, NULL);
   _591 = cons(_512, _590);
   _592 = List_var(_591);
@@ -5757,11 +5757,8 @@ static List f5_types____publish_aggregate_type(Compiler c, Symbol tag, Var name,
   }
   else{
     Sym_set(c -> sym, List_append(type, _190), Type_list(List_type_from_ast(List_append(type, cons(List_var(members), NULL)))));
-    if(! layout && f5_types____enum_fits_int(type, members)){
-      Sym_set(c -> sym, List_append(type, _193), _195);
-      f5_types____record_enum_values(c, members);
-    }
-
+    if(! layout && f5_types____enum_fits_int(type, members)) Sym_set(c -> sym, List_append(type, _193), _195);
+    f5_types____record_enum_values(c, members);
   }
   return cons(Symbol_var(tag), cons(name, cons(List_var(body), NULL)));
 }
@@ -5776,10 +5773,10 @@ static int f5_types____attribute_since(Compiler c, Token first, Array marks){
   int before = 0, count = Array_len(marks);
   for(int high = count;  before < high; ){
     int middle =(before + high) / 2;
-    if(Var_long_at(Array_getindex(marks, middle), ({ static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../src/parse/types.x",.function = "f5_types____attribute_since",.line = 434}; & _x2c_gensym_error_site_6; })) < first - base) before = middle + 1;
+    if(Var_long_at(Array_getindex(marks, middle), ({ static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../src/parse/types.x",.function = "f5_types____attribute_since",.line = 433}; & _x2c_gensym_error_site_6; })) < first - base) before = middle + 1;
     else high = middle;
   }
-  return before % 2 ||(before < count && Var_long_at(Array_getindex(marks, before), ({ static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../src/parse/types.x",.function = "f5_types____attribute_since",.line = 437}; & _x2c_gensym_error_site_7; })) < c -> token - base);
+  return before % 2 ||(before < count && Var_long_at(Array_getindex(marks, before), ({ static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../src/parse/types.x",.function = "f5_types____attribute_since",.line = 436}; & _x2c_gensym_error_site_7; })) < c -> token - base);
 }
 
 static List f5_types____field_item(Compiler c, List context){

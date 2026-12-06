@@ -18,6 +18,8 @@ List Compiler_initializer_rows(Compiler c, Type root, List items, List target);
 
 List Compiler_initializer_slot(Compiler c, List target, List path);
 
+List Compiler_next_initializer_field(List fields);
+
 List Compiler_convert_initializer(Compiler c, List value, Type type, List target);
 
 List Compiler_convert_compound_literal(Compiler c, List value, Type type, Type native_type);

@@ -20,6 +20,14 @@
 #include <string.h>
 typedef Var(* MetaCall)(Compiler c, List expression, Token site);
 
+List Compiler_meta_pod_struct(Compiler c, Type type);
+
+List Compiler_meta_pod_members(List shape);
+
+Type Compiler_meta_pod_scalar(Compiler c, Type type);
+
+Var Compiler_meta_integer(Compiler c, List expression);
+
 Var Compiler_meta_argument(Compiler c, List node, Type want, Token site, MetaCall call);
 
 Var Compiler_folded_constant(Compiler c, Var node);
@@ -27,6 +35,8 @@ Var Compiler_folded_constant(Compiler c, Var node);
 Var Compiler_literal_text_value(String spelling);
 
 List Compiler_meta_value_expression(Compiler c, Type declared, Var value, Token site);
+
+List Compiler_pod_literal(Compiler c, Type type, List values);
 
 void Compiler_check_meta_call(Compiler c, List callee, Token origin);
 

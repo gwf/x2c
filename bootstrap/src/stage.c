@@ -17,17 +17,39 @@
 #include <string.h>
 typedef Var(* MetaCall)(Compiler c, List expression, Token site);
 
-static List _152, _150, _149, _148, _146, _145, _144, _142, _138, _137, _135, _134, _131, _130, _129, _127, _126, _125, _123, _122, _121, _119, _118, _116, _115, _114, _112, _111, _109, _108, _107, _105, _104, _102, _101, _100, _96, _95, _94, _92, _91, _90, _88, _87, _83, _82, _81, _79, _78, _76, _75, _74, _72, _71, _70, _68, _67, _66, _61, _60, _59, _57, _56, _54, _53, _52, _44, _31, _28, _25, _22, _19, _15, _11, _10, _9, _7, _6;
+static List _205, _203, _202, _201, _199, _198, _197, _195, _191, _190, _188, _186, _185, _184, _182, _181, _180, _178, _177, _176, _174, _173, _171, _170, _169, _167, _166, _164, _163, _162, _160, _159, _157, _156, _155, _152, _151, _150, _148, _147, _146, _144, _143, _139, _138, _137, _135, _134, _132, _131, _130, _128, _127, _126, _124, _123, _122, _117, _116, _115, _113, _112, _110, _109, _108, _100, _89, _88, _87, _86, _84, _79, _78, _77, _75, _74, _73, _69, _68, _67, _65, _64, _61, _60, _56, _55, _54, _52, _51, _50, _43, _42, _41, _39, _38, _31, _30, _29, _28, _27, _26, _12, _10, _7, _4, _3;
 
-static String _140, _98, _84, _50, _42, _41, _40, _39, _38, _37, _36, _35, _34, _29, _26, _23, _20, _17, _13, _12, _1, _0;
+static String _193, _153, _140, _106, _99, _98, _97, _96, _95, _82, _81, _71, _63, _62, _57, _48, _45, _44, _33, _32, _24, _22, _20, _18, _16, _14, _8, _5, _1;
 
-static Var _159, _158, _157, _156, _155, _154, _153, _151, _147, _143, _141, _139, _136, _133, _132, _128, _124, _120, _117, _113, _110, _106, _103, _99, _97, _93, _89, _86, _85, _80, _77, _73, _69, _65, _64, _63, _62, _58, _55, _51, _49, _48, _47, _46, _45, _43, _33, _32, _30, _27, _24, _21, _18, _16, _14, _8, _5, _4, _3, _2;
+static Var _212, _211, _210, _209, _208, _207, _206, _204, _200, _196, _194, _192, _189, _187, _183, _179, _175, _172, _168, _165, _161, _158, _154, _149, _145, _142, _141, _136, _133, _129, _125, _121, _120, _119, _118, _114, _111, _107, _105, _104, _103, _102, _101, _94, _93, _92, _91, _90, _85, _83, _80, _76, _72, _70, _66, _59, _58, _53, _49, _47, _46, _40, _37, _36, _35, _34, _25, _23, _21, _19, _17, _15, _13, _11, _9, _6, _2, _0;
 
 static int _init_guard_ = 0;
 
 __attribute__((constructor, noinline, cold)) static void _file_init_(void);
 
-static void _literal_piece(Buffer text, char * at, int length, int * ended);
+static List _promoted_fields(Compiler c, List fields);
+
+static int _pod_field(Compiler c, Type type);
+
+static Var _enum_number(Compiler c, List binding);
+
+static String _meta_handle(Compiler c, Type type);
+
+static List _pod_argument(Compiler c, Type type, List items, Token site, MetaCall call);
+
+static Var _pod_input(Compiler c, List node, Type type, Token site, MetaCall call);
+
+static List _pod_bytes(Compiler c, Type type, String spelling, Token site);
+
+static Var _pod_zero(Compiler c, Type type);
+
+static Var _pod_replaced(Compiler c, Var record, List path, Var member);
+
+static int _pod_position(List fields, Var name);
+
+static int _string_bytes(Block text, String spelling);
+
+static void _literal_piece(Block text, char * at, int length);
 
 static Var _captured_value(Compiler c, Var captured, Type want);
 
@@ -103,6 +125,27 @@ _x2c_gensym_defer_env_5;
 
 static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5);
 
+typedef struct _x2c_gensym_defer_env_6{
+  const void * _x2c_gensym_defer_capture_6;
+}
+_x2c_gensym_defer_env_6;
+
+static void _x2c_gensym_defer_cleanup_6(void * _x2c_gensym_defer_opaque_6);
+
+typedef struct _x2c_gensym_defer_env_7{
+  const void * _x2c_gensym_defer_capture_7;
+}
+_x2c_gensym_defer_env_7;
+
+static void _x2c_gensym_defer_cleanup_7(void * _x2c_gensym_defer_opaque_7);
+
+typedef struct _x2c_gensym_defer_env_8{
+  const void * _x2c_gensym_defer_capture_8;
+}
+_x2c_gensym_defer_env_8;
+
+static void _x2c_gensym_defer_cleanup_8(void * _x2c_gensym_defer_opaque_8);
+
 #include "exception.h"
 
 
@@ -112,171 +155,482 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   x2c_initialize_protocols();
   if(_init_guard_) return;
   _init_guard_ = 1;
-  _0 = String_new("TypeInfo");
-  _1 = String_new("Source");
-  _2 = Symbol_var(377892);
-  _3 = Symbol_var(58);
-  _4 = Atom_intern(String_new("macro-value"));
-  _5 = Atom_intern(String_new("?definition"));
-  _6 = cons(_5, NULL);
-  _7 = cons(_4, _6);
-  _8 = List_var(_7);
-  _9 = cons(_8, NULL);
-  _10 = cons(_3, _9);
-  _11 = cons(_2, _10);
-  _12 = String_new("Macro");
-  _13 = String_new("Macro");
-  _14 = String_var(_13);
-  _15 = cons(_14, NULL);
-  _16 = List_var(_15);
-  _17 = String_new("Var");
-  _18 = String_var(_17);
-  _19 = cons(_18, NULL);
+  _0 = Symbol_var(369730352422);
+  _1 = String_new("Symbol");
+  _2 = Symbol_var(818062);
+  _3 = cons(_2, NULL);
+  _4 = cons(_2, _3);
+  _5 = String_new("bool");
+  _6 = String_var(_5);
+  _7 = cons(_6, NULL);
+  _8 = String_new("_Bool");
+  _9 = String_var(_8);
+  _10 = cons(_9, NULL);
+  _11 = Symbol_var(19368);
+  _12 = cons(_11, NULL);
+  _13 = Symbol_var(384103199368522);
+  _14 = String_new("String");
+  _15 = String_var(_14);
+  _16 = String_new("Symbol");
+  _17 = String_var(_16);
+  _18 = String_new("List");
+  _19 = String_var(_18);
   _20 = String_new("Array");
   _21 = String_var(_20);
-  _22 = cons(_21, NULL);
-  _23 = String_new("Map");
-  _24 = String_var(_23);
-  _25 = cons(_24, NULL);
-  _26 = String_new("List");
-  _27 = String_var(_26);
-  _28 = cons(_27, NULL);
-  _29 = String_new("Symbol");
-  _30 = String_var(_29);
-  _31 = cons(_30, NULL);
-  _32 = List_var(_31);
-  _33 = Symbol_var(26416091224);
-  _34 = String_new("\'");
-  _35 = String_new("\' can only be called at compile time");
-  _36 = String_new("reason: it reaches a compiler operation, so no unit emits a");
-  _37 = String_new("definition for it; call it from a macro or another meta");
-  _38 = String_new("function");
-  _39 = String_new("List");
-  _40 = String_new("explicit meta call cannot be resolved");
-  _41 = String_new("an argument must be a constant, captured syntax, or a meta call");
-  _42 = String_new("String");
-  _43 = String_var(_42);
-  _44 = cons(_43, NULL);
-  _45 = List_var(_44);
-  _46 = Symbol_var(62436);
-  _47 = Symbol_var(199448);
-  _48 = Symbol_var(19147688);
-  _49 = Symbol_var(4928588686);
-  _50 = String_new("String_add");
-  _51 = String_var(_50);
-  _52 = cons(_51, NULL);
-  _53 = cons(_3, _52);
-  _54 = cons(_49, _53);
-  _55 = List_var(_54);
-  _56 = cons(_55, NULL);
-  _57 = cons(_48, _56);
-  _58 = List_var(_57);
-  _59 = cons(_58, NULL);
-  _60 = cons(_3, _59);
-  _61 = cons(_2, _60);
-  _62 = List_var(_61);
-  _63 = Symbol_var(102886);
-  _64 = Symbol_var(61614504);
-  _65 = Symbol_var(1984510504);
-  _66 = cons(_65, NULL);
-  _67 = cons(_64, _66);
-  _68 = cons(_63, _67);
-  _69 = List_var(_68);
-  _70 = cons(_69, NULL);
-  _71 = cons(_62, _70);
-  _72 = cons(_47, _71);
-  _73 = List_var(_72);
-  _74 = cons(_73, NULL);
-  _75 = cons(_3, _74);
-  _76 = cons(_2, _75);
-  _77 = List_var(_76);
-  _78 = cons(_77, _74);
-  _79 = cons(_46, _78);
-  _80 = List_var(_79);
-  _81 = cons(_80, NULL);
-  _82 = cons(_45, _81);
-  _83 = cons(_2, _82);
-  _84 = String_new("String_new");
-  _85 = String_var(_84);
-  _86 = Symbol_var(1965977956);
-  _87 = cons(_86, NULL);
-  _88 = cons(_63, _87);
-  _89 = List_var(_88);
-  _90 = cons(_89, NULL);
-  _91 = cons(_85, _90);
-  _92 = cons(_47, _91);
-  _93 = List_var(_92);
-  _94 = cons(_93, NULL);
-  _95 = cons(_45, _94);
-  _96 = cons(_2, _95);
-  _97 = List_var(_19);
-  _98 = String_new("int_var");
-  _99 = String_var(_98);
-  _100 = cons(_99, NULL);
-  _101 = cons(_3, _100);
-  _102 = cons(_49, _101);
-  _103 = List_var(_102);
-  _104 = cons(_103, NULL);
-  _105 = cons(_48, _104);
-  _106 = List_var(_105);
-  _107 = cons(_106, NULL);
-  _108 = cons(_3, _107);
-  _109 = cons(_2, _108);
-  _110 = List_var(_109);
-  _111 = cons(_110, _90);
-  _112 = cons(_47, _111);
-  _113 = List_var(_112);
-  _114 = cons(_113, NULL);
-  _115 = cons(_3, _114);
-  _116 = cons(_2, _115);
-  _117 = List_var(_116);
-  _118 = cons(_117, _114);
-  _119 = cons(_46, _118);
-  _120 = List_var(_119);
-  _121 = cons(_120, NULL);
-  _122 = cons(_97, _121);
-  _123 = cons(_2, _122);
-  _124 = Symbol_var(62139944);
-  _125 = cons(_124, NULL);
-  _126 = cons(_3, _125);
-  _127 = cons(_33, _126);
-  _128 = List_var(_127);
-  _129 = cons(_128, NULL);
-  _130 = cons(_45, _129);
-  _131 = cons(_2, _130);
-  _132 = Symbol_var(54);
-  _133 = Symbol_var(213092);
-  _134 = cons(_133, NULL);
-  _135 = cons(_132, _134);
+  _22 = String_new("Map");
+  _23 = String_var(_22);
+  _24 = String_new("Var");
+  _25 = String_var(_24);
+  _26 = cons(_25, NULL);
+  _27 = cons(_23, _26);
+  _28 = cons(_21, _27);
+  _29 = cons(_19, _28);
+  _30 = cons(_17, _29);
+  _31 = cons(_15, _30);
+  _32 = String_new("TypeInfo");
+  _33 = String_new("Source");
+  _34 = Symbol_var(377892);
+  _35 = Symbol_var(58);
+  _36 = Atom_intern(String_new("macro-value"));
+  _37 = Atom_intern(String_new("?definition"));
+  _38 = cons(_37, NULL);
+  _39 = cons(_36, _38);
+  _40 = List_var(_39);
+  _41 = cons(_40, NULL);
+  _42 = cons(_35, _41);
+  _43 = cons(_34, _42);
+  _44 = String_new("explicit meta call cannot be resolved");
+  _45 = String_new("an argument must be a constant, captured syntax, or a meta call");
+  _46 = List_var(_26);
+  _47 = Symbol_var(26416091224);
+  _48 = String_new("void");
+  _49 = String_var(_48);
+  _50 = cons(_49, NULL);
+  _51 = cons(_35, _50);
+  _52 = cons(_47, _51);
+  _53 = List_var(_52);
+  _54 = cons(_53, NULL);
+  _55 = cons(_46, _54);
+  _56 = cons(_34, _55);
+  _57 = String_new("string initializer exceeds the array bound");
+  _58 = Symbol_var(1474468213064);
+  _59 = Symbol_var(213092);
+  _60 = cons(_59, NULL);
+  _61 = cons(_58, _60);
+  _62 = String_new("x2c.record");
+  _63 = String_new("List");
+  _64 = cons(_46, _50);
+  _65 = cons(_47, _64);
+  _66 = List_var(_65);
+  _67 = cons(_66, NULL);
+  _68 = cons(_46, _67);
+  _69 = cons(_34, _68);
+  _70 = List_var(_12);
+  _71 = String_new("0");
+  _72 = String_var(_71);
+  _73 = cons(_72, NULL);
+  _74 = cons(_70, _73);
+  _75 = cons(_47, _74);
+  _76 = List_var(_75);
+  _77 = cons(_76, NULL);
+  _78 = cons(_70, _77);
+  _79 = cons(_34, _78);
+  _80 = Symbol_var(9639129704);
+  _81 = String_new("Macro");
+  _82 = String_new("Macro");
+  _83 = String_var(_82);
+  _84 = cons(_83, NULL);
+  _85 = List_var(_84);
+  _86 = cons(_21, NULL);
+  _87 = cons(_23, NULL);
+  _88 = cons(_19, NULL);
+  _89 = cons(_17, NULL);
+  _90 = List_var(_89);
+  _91 = List_var(NULL);
+  _92 = Symbol_var(7656885669130);
+  _93 = Symbol_var(233662566);
+  _94 = Symbol_var(199912);
+  _95 = String_new("\'");
+  _96 = String_new("\' can only be called at compile time");
+  _97 = String_new("reason: it reaches a compiler operation, so no unit emits a");
+  _98 = String_new("definition for it; call it from a macro or another meta");
+  _99 = String_new("function");
+  _100 = cons(_15, NULL);
+  _101 = List_var(_100);
+  _102 = Symbol_var(62436);
+  _103 = Symbol_var(199448);
+  _104 = Symbol_var(19147688);
+  _105 = Symbol_var(4928588686);
+  _106 = String_new("String_add");
+  _107 = String_var(_106);
+  _108 = cons(_107, NULL);
+  _109 = cons(_35, _108);
+  _110 = cons(_105, _109);
+  _111 = List_var(_110);
+  _112 = cons(_111, NULL);
+  _113 = cons(_104, _112);
+  _114 = List_var(_113);
+  _115 = cons(_114, NULL);
+  _116 = cons(_35, _115);
+  _117 = cons(_34, _116);
+  _118 = List_var(_117);
+  _119 = Symbol_var(102886);
+  _120 = Symbol_var(61614504);
+  _121 = Symbol_var(1984510504);
+  _122 = cons(_121, NULL);
+  _123 = cons(_120, _122);
+  _124 = cons(_119, _123);
+  _125 = List_var(_124);
+  _126 = cons(_125, NULL);
+  _127 = cons(_118, _126);
+  _128 = cons(_103, _127);
+  _129 = List_var(_128);
+  _130 = cons(_129, NULL);
+  _131 = cons(_35, _130);
+  _132 = cons(_34, _131);
+  _133 = List_var(_132);
+  _134 = cons(_133, _130);
+  _135 = cons(_102, _134);
   _136 = List_var(_135);
-  _137 = cons(_136, _129);
-  _138 = cons(_2, _137);
-  _139 = Symbol_var(1318210446);
-  _140 = String_new("Var_null");
+  _137 = cons(_136, NULL);
+  _138 = cons(_101, _137);
+  _139 = cons(_34, _138);
+  _140 = String_new("String_new");
   _141 = String_var(_140);
-  _142 = cons(_63, NULL);
-  _143 = List_var(_142);
-  _144 = cons(_143, NULL);
-  _145 = cons(_141, _144);
-  _146 = cons(_47, _145);
-  _147 = List_var(_146);
-  _148 = cons(_147, NULL);
-  _149 = cons(_97, _148);
-  _150 = cons(_2, _149);
-  _151 = Symbol_var(29272);
-  _152 = cons(_151, NULL);
-  _153 = List_var(_28);
-  _154 = Symbol_var(228262);
-  _155 = List_var(_22);
-  _156 = Symbol_var(3313778);
-  _157 = Symbol_var(28692473357490);
-  _158 = List_var(_25);
-  _159 = Symbol_var(26720);
+  _142 = Symbol_var(1965977956);
+  _143 = cons(_142, NULL);
+  _144 = cons(_119, _143);
+  _145 = List_var(_144);
+  _146 = cons(_145, NULL);
+  _147 = cons(_141, _146);
+  _148 = cons(_103, _147);
+  _149 = List_var(_148);
+  _150 = cons(_149, NULL);
+  _151 = cons(_101, _150);
+  _152 = cons(_34, _151);
+  _153 = String_new("int_var");
+  _154 = String_var(_153);
+  _155 = cons(_154, NULL);
+  _156 = cons(_35, _155);
+  _157 = cons(_105, _156);
+  _158 = List_var(_157);
+  _159 = cons(_158, NULL);
+  _160 = cons(_104, _159);
+  _161 = List_var(_160);
+  _162 = cons(_161, NULL);
+  _163 = cons(_35, _162);
+  _164 = cons(_34, _163);
+  _165 = List_var(_164);
+  _166 = cons(_165, _146);
+  _167 = cons(_103, _166);
+  _168 = List_var(_167);
+  _169 = cons(_168, NULL);
+  _170 = cons(_35, _169);
+  _171 = cons(_34, _170);
+  _172 = List_var(_171);
+  _173 = cons(_172, _169);
+  _174 = cons(_102, _173);
+  _175 = List_var(_174);
+  _176 = cons(_175, NULL);
+  _177 = cons(_46, _176);
+  _178 = cons(_34, _177);
+  _179 = Symbol_var(62139944);
+  _180 = cons(_179, NULL);
+  _181 = cons(_35, _180);
+  _182 = cons(_47, _181);
+  _183 = List_var(_182);
+  _184 = cons(_183, NULL);
+  _185 = cons(_101, _184);
+  _186 = cons(_34, _185);
+  _187 = Symbol_var(54);
+  _188 = cons(_187, _60);
+  _189 = List_var(_188);
+  _190 = cons(_189, _184);
+  _191 = cons(_34, _190);
+  _192 = Symbol_var(1318210446);
+  _193 = String_new("Var_null");
+  _194 = String_var(_193);
+  _195 = cons(_119, NULL);
+  _196 = List_var(_195);
+  _197 = cons(_196, NULL);
+  _198 = cons(_194, _197);
+  _199 = cons(_103, _198);
+  _200 = List_var(_199);
+  _201 = cons(_200, NULL);
+  _202 = cons(_46, _201);
+  _203 = cons(_34, _202);
+  _204 = Symbol_var(29272);
+  _205 = cons(_204, NULL);
+  _206 = List_var(_88);
+  _207 = Symbol_var(228262);
+  _208 = List_var(_86);
+  _209 = Symbol_var(3313778);
+  _210 = Symbol_var(28692473357490);
+  _211 = List_var(_87);
+  _212 = Symbol_var(26720);
 }
 
 static List Type_list(Type);
 
+int Sym_is_var_type(Sym, Type);
+
+Type Sym_resolve_key(Sym, Type);
+
+int Type_is_array(Type);
+
+Var Compiler_meta_integer(Compiler c, List expression);
+
+List Sym_field_order(Sym, Type);
+
+static Type Var_type(Var);
+
+List Compiler_meta_pod_struct(Compiler c, Type type){
+  if(! _init_guard_) _file_init_();
+  if(! List_truth(Type_list(type)) || Sym_is_var_type(c -> sym, type)) return NULL;
+  Type record = Sym_resolve_key(c -> sym, type);
+  if(Type_is_array(record)){
+    Var count = Compiler_meta_integer(c, Var_list_payload(List_cadr(Var_list(List_car(Type_list(record))))));
+    if(! Var_is_integer(count) || Var_integer(count) < 1 || ! _pod_field(c, List_cdr(record))) return NULL;
+    return({
+      Var _x2c_gensym_literal_part_0 = count;  Var _x2c_gensym_literal_part_1 = List_var(List_cdr(record));  cons(_0, cons(_x2c_gensym_literal_part_0, cons(_x2c_gensym_literal_part_1, NULL)));
+    }
+    );
+  }
+  if(! List_truth(Type_list(record)) || ! x2c_var_equal_lane(List_car(Type_list(record)), Symbol_var(1318234344))) return NULL;
+  List fields = Sym_field_order(c -> sym, record);
+  int unnamed = 0;
+  {
+    List row;
+    List _x2c_gensym_macro_object_0 = List_cdr(fields);
+    List _x2c_gensym_macro_cursor_0 = _x2c_gensym_macro_object_0;
+    Var _x2c_gensym_macro_cursor_output_0;
+    while(List_try_next(_x2c_gensym_macro_object_0, &(_x2c_gensym_macro_cursor_0), &(_x2c_gensym_macro_cursor_output_0))){
+      row = Var_list_payload(_x2c_gensym_macro_cursor_output_0);
+      {
+        if(! Var_truth(List_car(row))) unnamed = 1;
+        else if(! _pod_field(c, Var_type(List_cadr(row)))) return NULL;
+      }
+
+    }
+
+  }
+  return unnamed ? _promoted_fields(c, List_cdr(fields)) : fields;
+}
+
+List Compiler_next_initializer_field(List);
+
+static List _promoted_fields(Compiler c, List fields){
+  Array members = Array_new();
+  const Array _x2c_gensym_macro_acquired_0 = members;
+  {
+    _x2c_gensym_defer_env_0 _x2c_gensym_macro_environment_0 ={
+      0
+    }
+    ;
+    _x2c_gensym_macro_environment_0._x2c_gensym_defer_capture_0 =(const void *) & _x2c_gensym_macro_acquired_0;
+    X2CCleanup _x2c_gensym_defer_record_0 ={
+      .fn = _x2c_gensym_defer_cleanup_0, .env = & _x2c_gensym_macro_environment_0
+    }
+    ;
+    x2c_cleanup_push(& _x2c_gensym_defer_record_0);
+    {
+      while(List_truth((fields = Compiler_next_initializer_field(fields)))){
+        List row = Var_list_payload(List_car(fields));
+        fields = List_cdr(fields);
+        if(Var_truth(List_car(row))) Array_push(members, List_var(row));
+        else{
+          List nested = Compiler_meta_pod_struct(c, Var_type(List_cadr(row)));
+          if(! List_truth(nested) || ! x2c_var_equal_lane(List_car(nested), Symbol_var(421880102))){
+            List _x2c_gensym_return_value_0 = NULL;
+            {
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
+              return _x2c_gensym_return_value_0;
+            }
+
+          }
+          {
+            List member;
+            List _x2c_gensym_macro_object_1 = List_cdr(nested);
+            List _x2c_gensym_macro_cursor_1 = _x2c_gensym_macro_object_1;
+            Var _x2c_gensym_macro_cursor_output_1;
+            while(List_try_next(_x2c_gensym_macro_object_1, &(_x2c_gensym_macro_cursor_1), &(_x2c_gensym_macro_cursor_output_1))){
+              member = Var_list_payload(_x2c_gensym_macro_cursor_output_1);
+              Array_push(members, List_var(member));
+            }
+
+          }
+
+        }
+
+      }
+      {
+        List _x2c_gensym_return_value_1 = cons(Symbol_var(421880102), Array_list(members));
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
+          return _x2c_gensym_return_value_1;
+        }
+
+      }
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
+  }
+
+}
+
+List Compiler_meta_pod_members(List shape){
+  if(x2c_var_equal_lane(List_car(shape), Symbol_var(421880102))) return List_cdr(shape);
+  Array members = Array_new();
+  long count = Var_integer(List_cadr(shape));
+  for(long i = 0;  i < count;  i ++) Array_push(members, List_var(({
+    Var _x2c_gensym_literal_part_2 = long_var(i);  Var _x2c_gensym_literal_part_3 = List_caddr(shape);  cons(_x2c_gensym_literal_part_2, cons(_x2c_gensym_literal_part_3, NULL));
+  }
+  )));
+  return Array_list_free(members);
+}
+
+Type Compiler_meta_pod_scalar(Compiler c, Type type);
+
+static int _pod_field(Compiler c, Type type){
+  return List_truth(Type_list(Compiler_meta_pod_scalar(c, type))) || String_truth(_meta_handle(c, type)) || List_truth(Compiler_meta_pod_struct(c, type));
+}
+
+int Type_is_bitfield(Type);
+
 int Sym_is_named_value_type(Sym, Type, String);
+
+int Type_is_enum(Type);
+
+static Type List_type(List);
+
+Type Sym_resolve_numeric_type(Sym, Type);
+
+Type Compiler_meta_pod_scalar(Compiler c, Type type){
+  if(! _init_guard_) _file_init_();
+  if(Type_is_bitfield(type)) type = List_cdr(type);
+  if(Sym_is_named_value_type(c -> sym, type, _1)) return NULL;
+  Type scalar = Sym_resolve_key(c -> sym, type);
+  if(Type_is_enum(scalar)) return List_type(_4);
+  if(scalar == _7 || scalar == _10) return List_type(_12);
+  return Sym_resolve_numeric_type(c -> sym, type);
+}
+
+List Sym_lookup(Sym, List, Type *);
+
+Var Type_numeric_literal_value(Type, String);
+
+Var Compiler_folded_constant(Compiler c, Var node);
+
+Var Compiler_meta_integer(Compiler c, List expression){
+  if(! _init_guard_) _file_init_();
+  {
+    List _x2c_gensym_match_expr_0 = expression;
+    switch(_x2c_gensym_match_expr_0 ? _x2c_gensym_match_expr_0 -> car.u64 : 0){
+      case 9224497936761996324ULL :{List _x2c_gensym_match_at_0, _x2c_gensym_match_at_1, _x2c_gensym_match_at_2, _x2c_gensym_match_at_3, _x2c_gensym_match_at_4, _x2c_gensym_match_at_5, _x2c_gensym_match_at_6, _x2c_gensym_match_at_7; Var x2c_match_value_0; if(_x2c_gensym_match_expr_0 && _x2c_gensym_match_expr_0 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_0 = _x2c_gensym_match_expr_0 ->cdr) &&(_x2c_gensym_match_at_1 = _x2c_gensym_match_at_0 ->cdr) &&(Var_is(_x2c_gensym_match_at_1 -> car, 806120) &&(_x2c_gensym_match_at_2 = Var_list_payload(_x2c_gensym_match_at_1 -> car), 1)) && _x2c_gensym_match_at_2 && _x2c_gensym_match_at_2 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_3 = _x2c_gensym_match_at_2 ->cdr) &&(Var_is(_x2c_gensym_match_at_3 -> car, 806120) &&(_x2c_gensym_match_at_4 = Var_list_payload(_x2c_gensym_match_at_3 -> car), 1)) && _x2c_gensym_match_at_4 &&(x2c_match_value_0 = _x2c_gensym_match_at_4 ->car, 1) && !(_x2c_gensym_match_at_5 = _x2c_gensym_match_at_4 ->cdr) && !(_x2c_gensym_match_at_6 = _x2c_gensym_match_at_3 ->cdr) && !(_x2c_gensym_match_at_7 = _x2c_gensym_match_at_1 ->cdr)){{
+        Var name;
+        name = x2c_match_value_0;
+        return _enum_number(c, Sym_lookup(c -> sym, cons(name, NULL), NULL));
+      }
+      break;}}{List _x2c_gensym_match_at_0, _x2c_gensym_match_at_1, _x2c_gensym_match_at_2, _x2c_gensym_match_at_3, _x2c_gensym_match_at_4, _x2c_gensym_match_at_5; Var x2c_match_value_0; if(_x2c_gensym_match_expr_0 && _x2c_gensym_match_expr_0 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_0 = _x2c_gensym_match_expr_0 ->cdr) &&(_x2c_gensym_match_at_1 = _x2c_gensym_match_at_0 ->cdr) &&(Var_is(_x2c_gensym_match_at_1 -> car, 806120) &&(_x2c_gensym_match_at_2 = Var_list_payload(_x2c_gensym_match_at_1 -> car), 1)) && _x2c_gensym_match_at_2 && _x2c_gensym_match_at_2 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_3 = _x2c_gensym_match_at_2 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_3 ->car, 1) && !(_x2c_gensym_match_at_4 = _x2c_gensym_match_at_3 ->cdr) && !(_x2c_gensym_match_at_5 = _x2c_gensym_match_at_1 ->cdr)){{
+        Var binding;
+        binding = x2c_match_value_0;
+        return _enum_number(c, Var_list_payload(binding));
+      }
+      break;}}{List _x2c_gensym_match_at_0, _x2c_gensym_match_at_1, _x2c_gensym_match_at_2, _x2c_gensym_match_at_3, _x2c_gensym_match_at_4, _x2c_gensym_match_at_5, _x2c_gensym_match_at_6, _x2c_gensym_match_at_7, _x2c_gensym_match_at_8, _x2c_gensym_match_at_9, _x2c_gensym_match_at_10, _x2c_gensym_match_at_11, _x2c_gensym_match_at_12; Var x2c_match_value_0; if(_x2c_gensym_match_expr_0 && _x2c_gensym_match_expr_0 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_0 = _x2c_gensym_match_expr_0 ->cdr) &&(_x2c_gensym_match_at_1 = _x2c_gensym_match_at_0 ->cdr) &&((Var_is(_x2c_gensym_match_at_1 -> car, 806120) &&(_x2c_gensym_match_at_2 = Var_list_payload(_x2c_gensym_match_at_1 -> car), 1)) && _x2c_gensym_match_at_2 && _x2c_gensym_match_at_2 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_3 = _x2c_gensym_match_at_2 ->cdr) &&(_x2c_gensym_match_at_4 = _x2c_gensym_match_at_3 ->cdr) &&(Var_is(_x2c_gensym_match_at_4 -> car, 806120) &&(_x2c_gensym_match_at_5 = Var_list_payload(_x2c_gensym_match_at_4 -> car), 1)) && _x2c_gensym_match_at_5 && _x2c_gensym_match_at_5 ->car.u64 == 9224497937838648230ULL &&(_x2c_gensym_match_at_6 = _x2c_gensym_match_at_5 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_6 ->car, 1) && !(_x2c_gensym_match_at_7 = _x2c_gensym_match_at_6 ->cdr) && !(_x2c_gensym_match_at_8 = _x2c_gensym_match_at_4 ->cdr) ||(Var_is(_x2c_gensym_match_at_1 -> car, 806120) &&(_x2c_gensym_match_at_9 = Var_list_payload(_x2c_gensym_match_at_1 -> car), 1)) && _x2c_gensym_match_at_9 && _x2c_gensym_match_at_9 ->car.u64 == 9224497937838648230ULL &&(_x2c_gensym_match_at_10 = _x2c_gensym_match_at_9 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_10 ->car, 1) && !(_x2c_gensym_match_at_11 = _x2c_gensym_match_at_10 ->cdr)) && !(_x2c_gensym_match_at_12 = _x2c_gensym_match_at_1 ->cdr)){{
+        Var inner;
+        inner = x2c_match_value_0;
+        return Compiler_meta_integer(c, Var_list_payload(inner));
+      }
+      break;}}{List _x2c_gensym_match_at_0, _x2c_gensym_match_at_1, _x2c_gensym_match_at_2, _x2c_gensym_match_at_3, _x2c_gensym_match_at_4, _x2c_gensym_match_at_5, _x2c_gensym_match_at_6; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_0 && _x2c_gensym_match_expr_0 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_0 = _x2c_gensym_match_expr_0 ->cdr) &&(_x2c_gensym_match_at_1 = _x2c_gensym_match_at_0 ->cdr) &&(Var_is(_x2c_gensym_match_at_1 -> car, 806120) &&(_x2c_gensym_match_at_2 = Var_list_payload(_x2c_gensym_match_at_1 -> car), 1)) && _x2c_gensym_match_at_2 && _x2c_gensym_match_at_2 ->car.u64 == 9224497936761619424ULL &&(_x2c_gensym_match_at_3 = _x2c_gensym_match_at_2 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_3 ->car, 1) &&(_x2c_gensym_match_at_3 ->car.u64 == 9224497936761618494ULL || _x2c_gensym_match_at_3 ->car.u64 == 9224497936761618488ULL || _x2c_gensym_match_at_3 ->car.u64 == 9224497936761618685ULL) &&(_x2c_gensym_match_at_4 = _x2c_gensym_match_at_3 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_4 ->car, 1) && !(_x2c_gensym_match_at_5 = _x2c_gensym_match_at_4 ->cdr) && !(_x2c_gensym_match_at_6 = _x2c_gensym_match_at_1 ->cdr)){{
+        Var operator;
+        operator = x2c_match_value_0;
+        Var inner;
+        inner = x2c_match_value_1;
+        {
+          Var value = Compiler_meta_integer(c, Var_list_payload(inner));
+          if(! Var_is_integer(value)) return((void) 0, Void);
+          if(x2c_var_equal_lane(operator, Symbol_var(62))) return Var_binary(value, 54, int_var(- 1));
+          if(x2c_var_equal_lane(operator, Symbol_var(253))) return Var_binary(value, 189, int_var(- 1));
+          return value;
+        }
+
+      }
+      break;}}{List _x2c_gensym_match_at_0, _x2c_gensym_match_at_1, _x2c_gensym_match_at_2, _x2c_gensym_match_at_3, _x2c_gensym_match_at_4, _x2c_gensym_match_at_5, _x2c_gensym_match_at_6, _x2c_gensym_match_at_7; Var x2c_match_value_0, x2c_match_value_1, x2c_match_value_2; if(_x2c_gensym_match_expr_0 && _x2c_gensym_match_expr_0 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_0 = _x2c_gensym_match_expr_0 ->cdr) &&(_x2c_gensym_match_at_1 = _x2c_gensym_match_at_0 ->cdr) &&(Var_is(_x2c_gensym_match_at_1 -> car, 806120) &&(_x2c_gensym_match_at_2 = Var_list_payload(_x2c_gensym_match_at_1 -> car), 1)) && _x2c_gensym_match_at_2 && _x2c_gensym_match_at_2 ->car.u64 == 9224497936761619424ULL &&(_x2c_gensym_match_at_3 = _x2c_gensym_match_at_2 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_3 ->car, 1) &&(_x2c_gensym_match_at_4 = _x2c_gensym_match_at_3 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_4 ->car, 1) &&(_x2c_gensym_match_at_5 = _x2c_gensym_match_at_4 ->cdr) &&(x2c_match_value_2 = _x2c_gensym_match_at_5 ->car, 1) && !(_x2c_gensym_match_at_6 = _x2c_gensym_match_at_5 ->cdr) && !(_x2c_gensym_match_at_7 = _x2c_gensym_match_at_1 ->cdr)){{
+        Var operator;
+        operator = x2c_match_value_0;
+        Var left;
+        left = x2c_match_value_1;
+        Var right;
+        right = x2c_match_value_2;
+        {
+          Var a = Compiler_meta_integer(c, Var_list_payload(left)), b = Compiler_meta_integer(c, Var_list_payload(right));
+          if(Var_is_integer(a) && Var_is_integer(b)) return Var_binary(a, Var_symbol(operator), b);
+          return((void) 0, Void);
+        }
+
+      }
+      break;}} default:{List _x2c_gensym_match_at_0; Var x2c_match_value_0; if(_x2c_gensym_match_expr_0 &&(x2c_match_value_0 = _x2c_gensym_match_expr_0 ->car, 1) && Var_is(_x2c_gensym_match_expr_0 -> car, 1318210446) && !(_x2c_gensym_match_at_0 = _x2c_gensym_match_expr_0 ->cdr)){{
+        Var spelling;
+        spelling = x2c_match_value_0;
+        {
+          Var _x2c_gensym_match_value_0 = spelling;
+          {
+            String spelling = Var_as_string(_x2c_gensym_match_value_0);
+            return Type_numeric_literal_value(List_type(_12), spelling);
+          }
+
+        }
+
+      }
+      break;}}
+    }
+
+  }
+  return List_truth(expression) ? Compiler_folded_constant(c, List_var(expression)) :((void) 0, Void);
+}
+
+List Compiler_fact(Compiler, Var);
+
+static Var _enum_number(Compiler c, List binding){
+  {
+    List _x2c_gensym_match_expr_1 = Compiler_fact(c, List_var(cons(_13, cons(List_var(binding), NULL))));
+    switch(_x2c_gensym_match_expr_1 ? _x2c_gensym_match_expr_1 -> car.u64 : 0){
+      case 9224497936774829288ULL :{List _x2c_gensym_match_at_13; if(_x2c_gensym_match_expr_1 && _x2c_gensym_match_expr_1 ->car.u64 == 9224497936774829288ULL && !(_x2c_gensym_match_at_13 = _x2c_gensym_match_expr_1 ->cdr)){return int_var(0);
+      break;}} case 9224497936762547752ULL :{List _x2c_gensym_match_at_13, _x2c_gensym_match_at_14; Var x2c_match_value_0; if(_x2c_gensym_match_expr_1 && _x2c_gensym_match_expr_1 ->car.u64 == 9224497936762547752ULL &&(_x2c_gensym_match_at_13 = _x2c_gensym_match_expr_1 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_13 ->car, 1) && !(_x2c_gensym_match_at_14 = _x2c_gensym_match_at_13 ->cdr)){{
+        Var previous;
+        previous = x2c_match_value_0;
+        {
+          Var base = _enum_number(c, Var_list_payload(previous));
+          return Var_is_integer(base) ? Var_binary(base, 56, int_var(1)) :((void) 0, Void);
+        }
+
+      }
+      break;}} case 9224497936807847242ULL :{List _x2c_gensym_match_at_13, _x2c_gensym_match_at_14; Var x2c_match_value_0; if(_x2c_gensym_match_expr_1 && _x2c_gensym_match_expr_1 ->car.u64 == 9224497936807847242ULL &&(_x2c_gensym_match_at_13 = _x2c_gensym_match_expr_1 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_13 ->car, 1) && !(_x2c_gensym_match_at_14 = _x2c_gensym_match_at_13 ->cdr)){{
+        Var value;
+        value = x2c_match_value_0;
+        return Compiler_meta_integer(c, Var_list_payload(value));
+      }
+      break;}} default: break;
+    }
+
+  }
+  return((void) 0, Void);
+}
+
+static String _meta_handle(Compiler c, Type type){
+  {
+    String name;
+    List _x2c_gensym_macro_object_2 = _31;
+    List _x2c_gensym_macro_cursor_2 = _x2c_gensym_macro_object_2;
+    Var _x2c_gensym_macro_cursor_output_2;
+    while(List_try_next(_x2c_gensym_macro_object_2, &(_x2c_gensym_macro_cursor_2), &(_x2c_gensym_macro_cursor_output_2))){
+      name = Var_as_string(_x2c_gensym_macro_cursor_output_2);
+      if(Sym_is_named_value_type(c -> sym, type, name)) return name;
+    }
+
+  }
+  return NULL;
+}
 
 List MetaContext_type_description(Var);
 
@@ -284,31 +638,25 @@ List MetaContext_source_description(Var);
 
 List Compiler_capture_macro_value(Compiler, List);
 
-static Type Var_type(Var);
-
 Symbol Symbol_compound_assignment(Symbol);
 
 Symbol Compiler_operator_member(Symbol);
 
 Symbol Compiler_derived_member(Symbol);
 
-Type Sym_resolve_numeric_type(Sym, Type);
-
 Type Type_widest(Type, Type);
-
-Var Compiler_folded_constant(Compiler c, Var node);
 
 Var Compiler_meta_argument(Compiler c, List node, Type want, Token site, MetaCall call){
   if(! _init_guard_) _file_init_();
   Var value =((void) 0, Void);
   if(List_truth(Type_list(want))){
-    List _x2c_gensym_match_expr_0 = node;
-    {List _x2c_gensym_match_at_0, _x2c_gensym_match_at_1, _x2c_gensym_match_at_2, _x2c_gensym_match_at_3, _x2c_gensym_match_at_4, _x2c_gensym_match_at_5; Var x2c_match_value_0; if(_x2c_gensym_match_expr_0 && _x2c_gensym_match_expr_0 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_0 = _x2c_gensym_match_expr_0 ->cdr) &&(_x2c_gensym_match_at_1 = _x2c_gensym_match_at_0 ->cdr) &&(Var_is(_x2c_gensym_match_at_1 -> car, 806120) &&(_x2c_gensym_match_at_2 = Var_list_payload(_x2c_gensym_match_at_1 -> car), 1)) && _x2c_gensym_match_at_2 && _x2c_gensym_match_at_2 ->car.u64 == 9224498842198546528ULL &&(_x2c_gensym_match_at_3 = _x2c_gensym_match_at_2 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_3 ->car, 1) && !(_x2c_gensym_match_at_4 = _x2c_gensym_match_at_3 ->cdr) && !(_x2c_gensym_match_at_5 = _x2c_gensym_match_at_1 ->cdr)){
+    List _x2c_gensym_match_expr_2 = node;
+    {List _x2c_gensym_match_at_15, _x2c_gensym_match_at_16, _x2c_gensym_match_at_17, _x2c_gensym_match_at_18, _x2c_gensym_match_at_19, _x2c_gensym_match_at_20; Var x2c_match_value_0; if(_x2c_gensym_match_expr_2 && _x2c_gensym_match_expr_2 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_15 = _x2c_gensym_match_expr_2 ->cdr) &&(_x2c_gensym_match_at_16 = _x2c_gensym_match_at_15 ->cdr) &&(Var_is(_x2c_gensym_match_at_16 -> car, 806120) &&(_x2c_gensym_match_at_17 = Var_list_payload(_x2c_gensym_match_at_16 -> car), 1)) && _x2c_gensym_match_at_17 && _x2c_gensym_match_at_17 ->car.u64 == 9224498842198546528ULL &&(_x2c_gensym_match_at_18 = _x2c_gensym_match_at_17 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_18 ->car, 1) && !(_x2c_gensym_match_at_19 = _x2c_gensym_match_at_18 ->cdr) && !(_x2c_gensym_match_at_20 = _x2c_gensym_match_at_16 ->cdr)){
       Var captured;
       captured = x2c_match_value_0;
       {
-        if(Sym_is_named_value_type(c -> sym, want, _0)) return List_var(MetaContext_type_description(captured));
-        if(Sym_is_named_value_type(c -> sym, want, _1)) return List_var(MetaContext_source_description(captured));
+        if(Sym_is_named_value_type(c -> sym, want, _32)) return List_var(MetaContext_type_description(captured));
+        if(Sym_is_named_value_type(c -> sym, want, _33)) return List_var(MetaContext_source_description(captured));
       }
 
     }
@@ -317,28 +665,48 @@ Var Compiler_meta_argument(Compiler c, List node, Type want, Token site, MetaCal
 
 }
 {
-  List _x2c_gensym_match_expr_1 = node;
-  switch(_x2c_gensym_match_expr_1 ? _x2c_gensym_match_expr_1 -> car.u64 : 0){
-    case 9224497936761996324ULL :{List _x2c_gensym_match_at_6, _x2c_gensym_match_at_7, _x2c_gensym_match_at_8, _x2c_gensym_match_at_9, _x2c_gensym_match_at_10, _x2c_gensym_match_at_11; Var x2c_match_value_0; if(_x2c_gensym_match_expr_1 && _x2c_gensym_match_expr_1 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_6 = _x2c_gensym_match_expr_1 ->cdr) &&(_x2c_gensym_match_at_7 = _x2c_gensym_match_at_6 ->cdr) &&(Var_is(_x2c_gensym_match_at_7 -> car, 806120) &&(_x2c_gensym_match_at_8 = Var_list_payload(_x2c_gensym_match_at_7 -> car), 1)) && _x2c_gensym_match_at_8 && _x2c_gensym_match_at_8 ->car.u64 == 9224498842198546528ULL &&(_x2c_gensym_match_at_9 = _x2c_gensym_match_at_8 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_9 ->car, 1) && !(_x2c_gensym_match_at_10 = _x2c_gensym_match_at_9 ->cdr) && !(_x2c_gensym_match_at_11 = _x2c_gensym_match_at_7 ->cdr)){{
+  List _x2c_gensym_match_expr_3 = node;
+  switch(_x2c_gensym_match_expr_3 ? _x2c_gensym_match_expr_3 -> car.u64 : 0){
+    case 9224497936761996324ULL :{List _x2c_gensym_match_at_21, _x2c_gensym_match_at_22, _x2c_gensym_match_at_23, _x2c_gensym_match_at_24, _x2c_gensym_match_at_25, _x2c_gensym_match_at_26, _x2c_gensym_match_at_27, _x2c_gensym_match_at_28, _x2c_gensym_match_at_29, _x2c_gensym_match_at_30, _x2c_gensym_match_at_31, _x2c_gensym_match_at_32, _x2c_gensym_match_at_33, _x2c_gensym_match_at_34, _x2c_gensym_match_at_35, _x2c_gensym_match_at_36; List x2c_match_list_0; if(_x2c_gensym_match_expr_3 && _x2c_gensym_match_expr_3 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_21 = _x2c_gensym_match_expr_3 ->cdr) &&(_x2c_gensym_match_at_22 = _x2c_gensym_match_at_21 ->cdr) &&(Var_is(_x2c_gensym_match_at_22 -> car, 806120) &&(_x2c_gensym_match_at_23 = Var_list_payload(_x2c_gensym_match_at_22 -> car), 1)) && _x2c_gensym_match_at_23 && _x2c_gensym_match_at_23 ->car.u64 == 9224497936761818344ULL &&(_x2c_gensym_match_at_24 = _x2c_gensym_match_at_23 ->cdr) &&(_x2c_gensym_match_at_25 = _x2c_gensym_match_at_24 ->cdr) &&(Var_is(_x2c_gensym_match_at_25 -> car, 806120) &&(_x2c_gensym_match_at_26 = Var_list_payload(_x2c_gensym_match_at_25 -> car), 1)) && _x2c_gensym_match_at_26 && _x2c_gensym_match_at_26 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_27 = _x2c_gensym_match_at_26 ->cdr) &&(_x2c_gensym_match_at_28 = _x2c_gensym_match_at_27 ->cdr) &&(Var_is(_x2c_gensym_match_at_28 -> car, 806120) &&(_x2c_gensym_match_at_29 = Var_list_payload(_x2c_gensym_match_at_28 -> car), 1)) && _x2c_gensym_match_at_29 && _x2c_gensym_match_at_29 ->car.u64 == 9224505593647287562ULL &&(_x2c_gensym_match_at_30 = _x2c_gensym_match_at_29 ->cdr) &&(Var_is(_x2c_gensym_match_at_30 -> car, 806120) &&(_x2c_gensym_match_at_31 = Var_list_payload(_x2c_gensym_match_at_30 -> car), 1)) && _x2c_gensym_match_at_31 && _x2c_gensym_match_at_31 ->car.u64 == 9224497936995280998ULL &&(_x2c_gensym_match_at_32 = _x2c_gensym_match_at_31 ->cdr, 1) &&(x2c_match_list_0 = _x2c_gensym_match_at_32, 1) && !(_x2c_gensym_match_at_33 = _x2c_gensym_match_at_30 ->cdr) && !(_x2c_gensym_match_at_34 = _x2c_gensym_match_at_28 ->cdr) && !(_x2c_gensym_match_at_35 = _x2c_gensym_match_at_25 ->cdr) && !(_x2c_gensym_match_at_36 = _x2c_gensym_match_at_22 ->cdr)){
+      List items;
+      items = x2c_match_list_0;
+      if(List_truth(Compiler_meta_pod_struct(c, want))){
+        return List_var(_pod_argument(c, want, items, site, call));
+        break;
+      }
+
+    }
+    }{List _x2c_gensym_match_at_21, _x2c_gensym_match_at_22, _x2c_gensym_match_at_23, _x2c_gensym_match_at_24, _x2c_gensym_match_at_25, _x2c_gensym_match_at_26, _x2c_gensym_match_at_27, _x2c_gensym_match_at_28; List x2c_match_list_0; if(_x2c_gensym_match_expr_3 && _x2c_gensym_match_expr_3 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_21 = _x2c_gensym_match_expr_3 ->cdr) &&(_x2c_gensym_match_at_22 = _x2c_gensym_match_at_21 ->cdr) &&(Var_is(_x2c_gensym_match_at_22 -> car, 806120) &&(_x2c_gensym_match_at_23 = Var_list_payload(_x2c_gensym_match_at_22 -> car), 1)) && _x2c_gensym_match_at_23 && _x2c_gensym_match_at_23 ->car.u64 == 9224505593647287562ULL &&(_x2c_gensym_match_at_24 = _x2c_gensym_match_at_23 ->cdr) &&(Var_is(_x2c_gensym_match_at_24 -> car, 806120) &&(_x2c_gensym_match_at_25 = Var_list_payload(_x2c_gensym_match_at_24 -> car), 1)) && _x2c_gensym_match_at_25 && _x2c_gensym_match_at_25 ->car.u64 == 9224497936995280998ULL &&(_x2c_gensym_match_at_26 = _x2c_gensym_match_at_25 ->cdr, 1) &&(x2c_match_list_0 = _x2c_gensym_match_at_26, 1) && !(_x2c_gensym_match_at_27 = _x2c_gensym_match_at_24 ->cdr) && !(_x2c_gensym_match_at_28 = _x2c_gensym_match_at_22 ->cdr)){
+      List items;
+      items = x2c_match_list_0;
+      if(List_truth(Compiler_meta_pod_struct(c, want))){
+        return List_var(_pod_argument(c, want, items, site, call));
+        break;
+      }
+
+    }
+    }{List _x2c_gensym_match_at_21, _x2c_gensym_match_at_22, _x2c_gensym_match_at_23, _x2c_gensym_match_at_24, _x2c_gensym_match_at_25, _x2c_gensym_match_at_26; Var x2c_match_value_0; if(_x2c_gensym_match_expr_3 && _x2c_gensym_match_expr_3 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_21 = _x2c_gensym_match_expr_3 ->cdr) &&(_x2c_gensym_match_at_22 = _x2c_gensym_match_at_21 ->cdr) &&(Var_is(_x2c_gensym_match_at_22 -> car, 806120) &&(_x2c_gensym_match_at_23 = Var_list_payload(_x2c_gensym_match_at_22 -> car), 1)) && _x2c_gensym_match_at_23 && _x2c_gensym_match_at_23 ->car.u64 == 9224498842198546528ULL &&(_x2c_gensym_match_at_24 = _x2c_gensym_match_at_23 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_24 ->car, 1) && !(_x2c_gensym_match_at_25 = _x2c_gensym_match_at_24 ->cdr) && !(_x2c_gensym_match_at_26 = _x2c_gensym_match_at_22 ->cdr)){{
       Var captured;
       captured = x2c_match_value_0;
       value = _captured_value(c, captured, want);
     }
-    break;}}{List _x2c_gensym_match_at_6, _x2c_gensym_match_at_7, _x2c_gensym_match_at_8, _x2c_gensym_match_at_9, _x2c_gensym_match_at_10, _x2c_gensym_match_at_11, _x2c_gensym_match_at_12, _x2c_gensym_match_at_13, _x2c_gensym_match_at_14, _x2c_gensym_match_at_15, _x2c_gensym_match_at_16, _x2c_gensym_match_at_17, _x2c_gensym_match_at_18; Var x2c_match_value_0; if(_x2c_gensym_match_expr_1 && _x2c_gensym_match_expr_1 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_6 = _x2c_gensym_match_expr_1 ->cdr) &&(_x2c_gensym_match_at_7 = _x2c_gensym_match_at_6 ->cdr) &&((Var_is(_x2c_gensym_match_at_7 -> car, 806120) &&(_x2c_gensym_match_at_8 = Var_list_payload(_x2c_gensym_match_at_7 -> car), 1)) && _x2c_gensym_match_at_8 && _x2c_gensym_match_at_8 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_9 = _x2c_gensym_match_at_8 ->cdr) &&(_x2c_gensym_match_at_10 = _x2c_gensym_match_at_9 ->cdr) &&(Var_is(_x2c_gensym_match_at_10 -> car, 806120) &&(_x2c_gensym_match_at_11 = Var_list_payload(_x2c_gensym_match_at_10 -> car), 1)) && _x2c_gensym_match_at_11 && _x2c_gensym_match_at_11 ->car.u64 == 9224497937838648230ULL &&(_x2c_gensym_match_at_12 = _x2c_gensym_match_at_11 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_12 ->car, 1) && !(_x2c_gensym_match_at_13 = _x2c_gensym_match_at_12 ->cdr) && !(_x2c_gensym_match_at_14 = _x2c_gensym_match_at_10 ->cdr) ||(Var_is(_x2c_gensym_match_at_7 -> car, 806120) &&(_x2c_gensym_match_at_15 = Var_list_payload(_x2c_gensym_match_at_7 -> car), 1)) && _x2c_gensym_match_at_15 && _x2c_gensym_match_at_15 ->car.u64 == 9224497937838648230ULL &&(_x2c_gensym_match_at_16 = _x2c_gensym_match_at_15 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_16 ->car, 1) && !(_x2c_gensym_match_at_17 = _x2c_gensym_match_at_16 ->cdr)) && !(_x2c_gensym_match_at_18 = _x2c_gensym_match_at_7 ->cdr)){{
+    break;
+    }}{List _x2c_gensym_match_at_21, _x2c_gensym_match_at_22, _x2c_gensym_match_at_23, _x2c_gensym_match_at_24, _x2c_gensym_match_at_25, _x2c_gensym_match_at_26, _x2c_gensym_match_at_27, _x2c_gensym_match_at_28, _x2c_gensym_match_at_29, _x2c_gensym_match_at_30, _x2c_gensym_match_at_31, _x2c_gensym_match_at_32, _x2c_gensym_match_at_33; Var x2c_match_value_0; if(_x2c_gensym_match_expr_3 && _x2c_gensym_match_expr_3 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_21 = _x2c_gensym_match_expr_3 ->cdr) &&(_x2c_gensym_match_at_22 = _x2c_gensym_match_at_21 ->cdr) &&((Var_is(_x2c_gensym_match_at_22 -> car, 806120) &&(_x2c_gensym_match_at_23 = Var_list_payload(_x2c_gensym_match_at_22 -> car), 1)) && _x2c_gensym_match_at_23 && _x2c_gensym_match_at_23 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_24 = _x2c_gensym_match_at_23 ->cdr) &&(_x2c_gensym_match_at_25 = _x2c_gensym_match_at_24 ->cdr) &&(Var_is(_x2c_gensym_match_at_25 -> car, 806120) &&(_x2c_gensym_match_at_26 = Var_list_payload(_x2c_gensym_match_at_25 -> car), 1)) && _x2c_gensym_match_at_26 && _x2c_gensym_match_at_26 ->car.u64 == 9224497937838648230ULL &&(_x2c_gensym_match_at_27 = _x2c_gensym_match_at_26 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_27 ->car, 1) && !(_x2c_gensym_match_at_28 = _x2c_gensym_match_at_27 ->cdr) && !(_x2c_gensym_match_at_29 = _x2c_gensym_match_at_25 ->cdr) ||(Var_is(_x2c_gensym_match_at_22 -> car, 806120) &&(_x2c_gensym_match_at_30 = Var_list_payload(_x2c_gensym_match_at_22 -> car), 1)) && _x2c_gensym_match_at_30 && _x2c_gensym_match_at_30 ->car.u64 == 9224497937838648230ULL &&(_x2c_gensym_match_at_31 = _x2c_gensym_match_at_30 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_31 ->car, 1) && !(_x2c_gensym_match_at_32 = _x2c_gensym_match_at_31 ->cdr)) && !(_x2c_gensym_match_at_33 = _x2c_gensym_match_at_22 ->cdr)){{
       Var inner;
       inner = x2c_match_value_0;
       return Compiler_meta_argument(c, Var_list_payload(inner), want, site, call);
     }
-    break;}}{List _x2c_gensym_match_at_6, _x2c_gensym_match_at_7, _x2c_gensym_match_at_8, _x2c_gensym_match_at_9, _x2c_gensym_match_at_10, _x2c_gensym_match_at_11; Var x2c_match_value_0; if(_x2c_gensym_match_expr_1 && _x2c_gensym_match_expr_1 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_6 = _x2c_gensym_match_expr_1 ->cdr) &&(_x2c_gensym_match_at_7 = _x2c_gensym_match_at_6 ->cdr) &&(Var_is(_x2c_gensym_match_at_7 -> car, 806120) &&(_x2c_gensym_match_at_8 = Var_list_payload(_x2c_gensym_match_at_7 -> car), 1)) && _x2c_gensym_match_at_8 && Var_equal(_x2c_gensym_match_at_8 -> car, Var_list_payload(_11 -> cdr -> cdr -> car) -> car) &&(_x2c_gensym_match_at_9 = _x2c_gensym_match_at_8 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_9 ->car, 1) && !(_x2c_gensym_match_at_10 = _x2c_gensym_match_at_9 ->cdr) && !(_x2c_gensym_match_at_11 = _x2c_gensym_match_at_7 ->cdr)){{
+    break;
+    }}{List _x2c_gensym_match_at_21, _x2c_gensym_match_at_22, _x2c_gensym_match_at_23, _x2c_gensym_match_at_24, _x2c_gensym_match_at_25, _x2c_gensym_match_at_26; Var x2c_match_value_0; if(_x2c_gensym_match_expr_3 && _x2c_gensym_match_expr_3 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_21 = _x2c_gensym_match_expr_3 ->cdr) &&(_x2c_gensym_match_at_22 = _x2c_gensym_match_at_21 ->cdr) &&(Var_is(_x2c_gensym_match_at_22 -> car, 806120) &&(_x2c_gensym_match_at_23 = Var_list_payload(_x2c_gensym_match_at_22 -> car), 1)) && _x2c_gensym_match_at_23 && Var_equal(_x2c_gensym_match_at_23 -> car, Var_list_payload(_43 -> cdr -> cdr -> car) -> car) &&(_x2c_gensym_match_at_24 = _x2c_gensym_match_at_23 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_24 ->car, 1) && !(_x2c_gensym_match_at_25 = _x2c_gensym_match_at_24 ->cdr) && !(_x2c_gensym_match_at_26 = _x2c_gensym_match_at_22 ->cdr)){{
       Var definition;  definition = x2c_match_value_0;  return Compiler_meta_argument(c, Compiler_capture_macro_value(c, Var_list_payload(definition)), want, site, call);
     }
-    break;}}{List _x2c_gensym_match_at_6, _x2c_gensym_match_at_7, _x2c_gensym_match_at_8, _x2c_gensym_match_at_9; if(_x2c_gensym_match_expr_1 && _x2c_gensym_match_expr_1 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_6 = _x2c_gensym_match_expr_1 ->cdr) &&(_x2c_gensym_match_at_7 = _x2c_gensym_match_at_6 ->cdr) &&(Var_is(_x2c_gensym_match_at_7 -> car, 806120) &&(_x2c_gensym_match_at_8 = Var_list_payload(_x2c_gensym_match_at_7 -> car), 1)) && _x2c_gensym_match_at_8 && _x2c_gensym_match_at_8 ->car.u64 == 9224526910743317272ULL && !(_x2c_gensym_match_at_9 = _x2c_gensym_match_at_7 ->cdr)){value = call(c, node, site);  break;}}{List _x2c_gensym_match_at_6, _x2c_gensym_match_at_7, _x2c_gensym_match_at_8, _x2c_gensym_match_at_9, _x2c_gensym_match_at_10, _x2c_gensym_match_at_11, _x2c_gensym_match_at_12; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_1 && _x2c_gensym_match_expr_1 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_6 = _x2c_gensym_match_expr_1 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_6 ->car, 1) &&(_x2c_gensym_match_at_7 = _x2c_gensym_match_at_6 ->cdr) &&(Var_is(_x2c_gensym_match_at_7 -> car, 806120) &&(_x2c_gensym_match_at_8 = Var_list_payload(_x2c_gensym_match_at_7 -> car), 1)) && _x2c_gensym_match_at_8 && _x2c_gensym_match_at_8 ->car.u64 == 9224497936761619424ULL &&(_x2c_gensym_match_at_9 = _x2c_gensym_match_at_8 ->cdr) && _x2c_gensym_match_at_9 ->car.u64 == 9224497936761618494ULL &&(_x2c_gensym_match_at_10 = _x2c_gensym_match_at_9 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_10 ->car, 1) && !(_x2c_gensym_match_at_11 = _x2c_gensym_match_at_10 ->cdr) && !(_x2c_gensym_match_at_12 = _x2c_gensym_match_at_7 ->cdr)){{
+    break; }}{List _x2c_gensym_match_at_21, _x2c_gensym_match_at_22, _x2c_gensym_match_at_23, _x2c_gensym_match_at_24; if(_x2c_gensym_match_expr_3 && _x2c_gensym_match_expr_3 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_21 = _x2c_gensym_match_expr_3 ->cdr) &&(_x2c_gensym_match_at_22 = _x2c_gensym_match_at_21 ->cdr) &&(Var_is(_x2c_gensym_match_at_22 -> car, 806120) &&(_x2c_gensym_match_at_23 = Var_list_payload(_x2c_gensym_match_at_22 -> car), 1)) && _x2c_gensym_match_at_23 && _x2c_gensym_match_at_23 ->car.u64 == 9224526910743317272ULL && !(_x2c_gensym_match_at_24 = _x2c_gensym_match_at_22 ->cdr)){value = call(c, node, site);  break; }}{List _x2c_gensym_match_at_21, _x2c_gensym_match_at_22, _x2c_gensym_match_at_23, _x2c_gensym_match_at_24, _x2c_gensym_match_at_25, _x2c_gensym_match_at_26, _x2c_gensym_match_at_27; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_3 && _x2c_gensym_match_expr_3 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_21 = _x2c_gensym_match_expr_3 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_21 ->car, 1) &&(_x2c_gensym_match_at_22 = _x2c_gensym_match_at_21 ->cdr) &&(Var_is(_x2c_gensym_match_at_22 -> car, 806120) &&(_x2c_gensym_match_at_23 = Var_list_payload(_x2c_gensym_match_at_22 -> car), 1)) && _x2c_gensym_match_at_23 && _x2c_gensym_match_at_23 ->car.u64 == 9224497936761619424ULL &&(_x2c_gensym_match_at_24 = _x2c_gensym_match_at_23 ->cdr) && _x2c_gensym_match_at_24 ->car.u64 == 9224497936761618494ULL &&(_x2c_gensym_match_at_25 = _x2c_gensym_match_at_24 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_25 ->car, 1) && !(_x2c_gensym_match_at_26 = _x2c_gensym_match_at_25 ->cdr) && !(_x2c_gensym_match_at_27 = _x2c_gensym_match_at_22 ->cdr)){{
       Var type;  type = x2c_match_value_0;  Var operand;  operand = x2c_match_value_1;  value = Var_binary(Compiler_meta_argument(c, Var_list_payload(operand), Var_type(type), site, call), 54, int_var(- 1));
     }
-    break;}}{List _x2c_gensym_match_at_6, _x2c_gensym_match_at_7, _x2c_gensym_match_at_8, _x2c_gensym_match_at_9, _x2c_gensym_match_at_10, _x2c_gensym_match_at_11, _x2c_gensym_match_at_12, _x2c_gensym_match_at_13; Var x2c_match_value_0, x2c_match_value_1, x2c_match_value_2; if(_x2c_gensym_match_expr_1 && _x2c_gensym_match_expr_1 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_6 = _x2c_gensym_match_expr_1 ->cdr) &&(_x2c_gensym_match_at_7 = _x2c_gensym_match_at_6 ->cdr) &&(Var_is(_x2c_gensym_match_at_7 -> car, 806120) &&(_x2c_gensym_match_at_8 = Var_list_payload(_x2c_gensym_match_at_7 -> car), 1)) && _x2c_gensym_match_at_8 && _x2c_gensym_match_at_8 ->car.u64 == 9224497936761619424ULL &&(_x2c_gensym_match_at_9 = _x2c_gensym_match_at_8 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_9 ->car, 1) && Var_is(_x2c_gensym_match_at_9 -> car, 1328354264) &&(_x2c_gensym_match_at_10 = _x2c_gensym_match_at_9 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_10 ->car, 1) &&(_x2c_gensym_match_at_11 = _x2c_gensym_match_at_10 ->cdr) &&(x2c_match_value_2 = _x2c_gensym_match_at_11 ->car, 1) && !(_x2c_gensym_match_at_12 = _x2c_gensym_match_at_11 ->cdr) && !(_x2c_gensym_match_at_13 = _x2c_gensym_match_at_7 ->cdr)){{
+    break; }}{List _x2c_gensym_match_at_21, _x2c_gensym_match_at_22, _x2c_gensym_match_at_23, _x2c_gensym_match_at_24, _x2c_gensym_match_at_25, _x2c_gensym_match_at_26, _x2c_gensym_match_at_27, _x2c_gensym_match_at_28; Var x2c_match_value_0, x2c_match_value_1, x2c_match_value_2; if(_x2c_gensym_match_expr_3 && _x2c_gensym_match_expr_3 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_21 = _x2c_gensym_match_expr_3 ->cdr) &&(_x2c_gensym_match_at_22 = _x2c_gensym_match_at_21 ->cdr) &&(Var_is(_x2c_gensym_match_at_22 -> car, 806120) &&(_x2c_gensym_match_at_23 = Var_list_payload(_x2c_gensym_match_at_22 -> car), 1)) && _x2c_gensym_match_at_23 && _x2c_gensym_match_at_23 ->car.u64 == 9224497936761619424ULL &&(_x2c_gensym_match_at_24 = _x2c_gensym_match_at_23 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_24 ->car, 1) && Var_is(_x2c_gensym_match_at_24 -> car, 1328354264) &&(_x2c_gensym_match_at_25 = _x2c_gensym_match_at_24 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_25 ->car, 1) &&(_x2c_gensym_match_at_26 = _x2c_gensym_match_at_25 ->cdr) &&(x2c_match_value_2 = _x2c_gensym_match_at_26 ->car, 1) && !(_x2c_gensym_match_at_27 = _x2c_gensym_match_at_26 ->cdr) && !(_x2c_gensym_match_at_28 = _x2c_gensym_match_at_22 ->cdr)){{
       Var operator;  operator = x2c_match_value_0;  Var left;  left = x2c_match_value_1;  Var right;  right = x2c_match_value_2; {
-        Var _x2c_gensym_match_value_0 = operator; {
-          Symbol operator = Var_symbol(_x2c_gensym_match_value_0); {
+        Var _x2c_gensym_match_value_1 = operator; {
+          Symbol operator = Var_symbol(_x2c_gensym_match_value_1); {
             Symbol compound = Symbol_compound_assignment(operator);  if(compound || Compiler_operator_member(operator) || Compiler_derived_member(operator)){
               Type common = NULL;  if(! compound){
                 Type a = Sym_resolve_numeric_type(c -> sym, Var_type(List_cadr(Var_list(left))));  Type b = Sym_resolve_numeric_type(c -> sym, Var_type(List_cadr(Var_list(right))));  if(List_truth(Type_list(a)) && List_truth(Type_list(b))) common = Type_widest(a, b);
@@ -353,34 +721,184 @@ Var Compiler_meta_argument(Compiler c, List node, Type want, Token site, MetaCal
       }
 
     }
-    break;}} default:{value = Compiler_folded_constant(c, List_var(node));  break;}
+    break; }} default:{value = Compiler_folded_constant(c, List_var(node));  break;
   }
 
+}
 }
 if(Var_is_void(value)) value = List_var(_name_syntax(c, node, site));  return _scalar_value(c, value, want);
 }
 
+List Compiler_initializer_rows(Compiler, Type, List, List);
+void Compiler_report_error(Compiler, Symbol, String, Token, List);
+static List _pod_argument(Compiler c, Type type, List items, Token site, MetaCall call){
+  Var record = _pod_zero(c, type); {
+    List row;  List _x2c_gensym_macro_object_3 = Compiler_initializer_rows(c, type, items, NULL);  List _x2c_gensym_macro_cursor_3 = _x2c_gensym_macro_object_3;  Var _x2c_gensym_macro_cursor_output_3;  while(List_try_next(_x2c_gensym_macro_object_3, &(_x2c_gensym_macro_cursor_3), &(_x2c_gensym_macro_cursor_output_3))){
+      row = Var_list_payload(_x2c_gensym_macro_cursor_output_3); {
+        List cases = Var_list_payload(List_cadr(row));  List _x2c_gensym_destructure_0 = Var_list_payload(List_car(cases));  List condition = Var_list_payload(List_getindex(_x2c_gensym_destructure_0, 0));  List path = Var_list_payload(List_getindex(_x2c_gensym_destructure_0, 1));  Type target = Var_type(List_getindex(_x2c_gensym_destructure_0, 2));  List input = Var_list_payload(List_getindex(_x2c_gensym_destructure_0, 3));  if(! List_truth(Type_list(target))) Compiler_report_error(c, 27335838, _44, site, cons(String_var(_45), NULL));  Var member = _pod_input(c, input, target, site, call);  if(Sym_is_var_type(c -> sym, target)) member = List_var(Var_is_void(member) ? NULL : cons(member, NULL));  record = _pod_replaced(c, record, List_reverse(path), member);
+      }
+
+    }
+
+  }
+  return Var_list_payload(record);
+}
+
+int Type_is_char_pointer_like(Type);
+static Var _pod_input(Compiler c, List node, Type type, Token site, MetaCall call){
+  {
+    List _x2c_gensym_match_expr_4 = node;  switch(_x2c_gensym_match_expr_4 ? _x2c_gensym_match_expr_4 -> car.u64 : 0){
+      case 9224497936761996324ULL :{List _x2c_gensym_match_at_37, _x2c_gensym_match_at_38, _x2c_gensym_match_at_39, _x2c_gensym_match_at_40, _x2c_gensym_match_at_41, _x2c_gensym_match_at_42, _x2c_gensym_match_at_43; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_4 && _x2c_gensym_match_expr_4 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_37 = _x2c_gensym_match_expr_4 ->cdr) &&(_x2c_gensym_match_at_38 = _x2c_gensym_match_at_37 ->cdr) &&(Var_is(_x2c_gensym_match_at_38 -> car, 806120) &&(_x2c_gensym_match_at_39 = Var_list_payload(_x2c_gensym_match_at_38 -> car), 1)) && _x2c_gensym_match_at_39 && _x2c_gensym_match_at_39 ->car.u64 == 9224497963177709656ULL &&(_x2c_gensym_match_at_40 = _x2c_gensym_match_at_39 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_40 ->car, 1) &&(_x2c_gensym_match_at_41 = _x2c_gensym_match_at_40 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_41 ->car, 1) && Var_is(_x2c_gensym_match_at_41 -> car, 1318210446) && !(_x2c_gensym_match_at_42 = _x2c_gensym_match_at_41 ->cdr) && !(_x2c_gensym_match_at_43 = _x2c_gensym_match_at_38 ->cdr)){
+        Var literal;
+        literal = x2c_match_value_0;
+        Var spelling;
+        spelling = x2c_match_value_1;
+        {
+          Var _x2c_gensym_match_value_2 = spelling;
+          {
+            String spelling = Var_as_string(_x2c_gensym_match_value_2);
+            if(Type_is_char_pointer_like(Var_type(literal)) && Type_is_array(Sym_resolve_key(c -> sym, type))){
+              return List_var(_pod_bytes(c, type, spelling, site));
+              break;
+            }
+
+          }
+
+        }
+
+      }
+      }{List _x2c_gensym_match_at_37, _x2c_gensym_match_at_38, _x2c_gensym_match_at_39, _x2c_gensym_match_at_40, _x2c_gensym_match_at_41, _x2c_gensym_match_at_42, _x2c_gensym_match_at_43, _x2c_gensym_match_at_44, _x2c_gensym_match_at_45; if(_x2c_gensym_match_expr_4 && _x2c_gensym_match_expr_4 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_37 = _x2c_gensym_match_expr_4 ->cdr) &&(Var_is(_x2c_gensym_match_at_37 -> car, 806120) &&(_x2c_gensym_match_at_38 = Var_list_payload(_x2c_gensym_match_at_37 -> car), 1)) && _x2c_gensym_match_at_38 && Var_equal(_x2c_gensym_match_at_38 -> car, Var_list_payload(_56 -> cdr -> car) -> car) && !(_x2c_gensym_match_at_39 = _x2c_gensym_match_at_38 ->cdr) &&(_x2c_gensym_match_at_40 = _x2c_gensym_match_at_37 ->cdr) &&(Var_is(_x2c_gensym_match_at_40 -> car, 806120) &&(_x2c_gensym_match_at_41 = Var_list_payload(_x2c_gensym_match_at_40 -> car), 1)) && _x2c_gensym_match_at_41 && _x2c_gensym_match_at_41 ->car.u64 == 9224497963177709656ULL &&(_x2c_gensym_match_at_42 = _x2c_gensym_match_at_41 ->cdr) &&(_x2c_gensym_match_at_43 = _x2c_gensym_match_at_42 ->cdr) && Var_equal(_x2c_gensym_match_at_43 -> car, Var_list_payload(_56 -> cdr -> cdr -> car) -> cdr -> cdr -> car) && !(_x2c_gensym_match_at_44 = _x2c_gensym_match_at_43 ->cdr) && !(_x2c_gensym_match_at_45 = _x2c_gensym_match_at_40 ->cdr)){return((void) 0, Void);  break; }}{List _x2c_gensym_match_at_37, _x2c_gensym_match_at_38, _x2c_gensym_match_at_39, _x2c_gensym_match_at_40, _x2c_gensym_match_at_41; List x2c_match_list_0; if(_x2c_gensym_match_expr_4 && _x2c_gensym_match_expr_4 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_37 = _x2c_gensym_match_expr_4 ->cdr) &&(_x2c_gensym_match_at_38 = _x2c_gensym_match_at_37 ->cdr) &&(Var_is(_x2c_gensym_match_at_38 -> car, 806120) &&(_x2c_gensym_match_at_39 = Var_list_payload(_x2c_gensym_match_at_38 -> car), 1)) && _x2c_gensym_match_at_39 && _x2c_gensym_match_at_39 ->car.u64 == 9224497936764932210ULL &&(_x2c_gensym_match_at_40 = _x2c_gensym_match_at_39 ->cdr, 1) &&(x2c_match_list_0 = _x2c_gensym_match_at_40, 1) && !(_x2c_gensym_match_at_41 = _x2c_gensym_match_at_38 ->cdr)){{
+        List items;  items = x2c_match_list_0; {
+          Array array = Array_new(); {
+            List item;  List _x2c_gensym_macro_object_4 = items;  List _x2c_gensym_macro_cursor_4 = _x2c_gensym_macro_object_4;  Var _x2c_gensym_macro_cursor_output_4;  while(List_try_next(_x2c_gensym_macro_object_4, &(_x2c_gensym_macro_cursor_4), &(_x2c_gensym_macro_cursor_output_4))){
+              item = Var_list_payload(_x2c_gensym_macro_cursor_output_4);  Array_push(array, _pod_input(c, item, NULL, site, call));
+            }
+
+          }
+          return Array_var(array);
+        }
+
+      }
+      break; }}{List _x2c_gensym_match_at_37, _x2c_gensym_match_at_38, _x2c_gensym_match_at_39, _x2c_gensym_match_at_40, _x2c_gensym_match_at_41; List x2c_match_list_0; if(_x2c_gensym_match_expr_4 && _x2c_gensym_match_expr_4 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_37 = _x2c_gensym_match_expr_4 ->cdr) &&(_x2c_gensym_match_at_38 = _x2c_gensym_match_at_37 ->cdr) &&(Var_is(_x2c_gensym_match_at_38 -> car, 806120) &&(_x2c_gensym_match_at_39 = Var_list_payload(_x2c_gensym_match_at_38 -> car), 1)) && _x2c_gensym_match_at_39 && _x2c_gensym_match_at_39 ->car.u64 == 9224497936761645152ULL &&(_x2c_gensym_match_at_40 = _x2c_gensym_match_at_39 ->cdr, 1) &&(x2c_match_list_0 = _x2c_gensym_match_at_40, 1) && !(_x2c_gensym_match_at_41 = _x2c_gensym_match_at_38 ->cdr)){{
+        List entries;  entries = x2c_match_list_0; {
+          Map map = Map_new(); {
+            List entry;  List _x2c_gensym_macro_object_5 = entries;  List _x2c_gensym_macro_cursor_5 = _x2c_gensym_macro_object_5;  Var _x2c_gensym_macro_cursor_output_5;  while(List_try_next(_x2c_gensym_macro_object_5, &(_x2c_gensym_macro_cursor_5), &(_x2c_gensym_macro_cursor_output_5))){
+              entry = Var_list_payload(_x2c_gensym_macro_cursor_output_5); {
+                Var key = _pod_input(c, Var_list_payload(List_cadr(entry)), NULL, site, call);  Map_setindex(map, key, _pod_input(c, Var_list_payload(List_caddr(entry)), NULL, site, call));
+              }
+
+            }
+
+          }
+          return Map_var(map);
+        }
+
+      }
+      break; }}{List _x2c_gensym_match_at_37, _x2c_gensym_match_at_38, _x2c_gensym_match_at_39, _x2c_gensym_match_at_40, _x2c_gensym_match_at_41, _x2c_gensym_match_at_42; Var x2c_match_value_0; if(_x2c_gensym_match_expr_4 && _x2c_gensym_match_expr_4 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_37 = _x2c_gensym_match_expr_4 ->cdr) &&(_x2c_gensym_match_at_38 = _x2c_gensym_match_at_37 ->cdr) &&(Var_is(_x2c_gensym_match_at_38 -> car, 806120) &&(_x2c_gensym_match_at_39 = Var_list_payload(_x2c_gensym_match_at_38 -> car), 1)) && _x2c_gensym_match_at_39 && _x2c_gensym_match_at_39 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_40 = _x2c_gensym_match_at_39 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_40 ->car, 1) && !(_x2c_gensym_match_at_41 = _x2c_gensym_match_at_40 ->cdr) && !(_x2c_gensym_match_at_42 = _x2c_gensym_match_at_38 ->cdr)){{
+        Var binding;  binding = x2c_match_value_0; {
+          Var value = _enum_number(c, Var_list_payload(binding));  if(Var_is_integer(value)) return value;
+        }
+
+      }
+      break; }} default: break;
+    }
+
+  }
+  return Compiler_meta_argument(c, node, type, site, call);
+}
+
+Type Type_scalar(Type);
+static List _pod_bytes(Compiler c, Type type, String spelling, Token site){
+  Block bytes = Block_new(1);  const Block _x2c_gensym_macro_acquired_1 = bytes; {
+    _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
+      0
+    }
+    ;  _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_1 =(const void *) & _x2c_gensym_macro_acquired_1;  X2CCleanup _x2c_gensym_defer_record_1 ={
+      .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
+    }
+    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_1); {
+      if(! _string_bytes(bytes, spelling)) Compiler_report_error(c, 27335838, _44, site, cons(String_var(_45), NULL));  int count = Var_integer(List_cadr(Compiler_meta_pod_struct(c, type)));  if(bytes -> length > count) Compiler_report_error(c, 27335838, _57, site, NULL);  Array values = Array_new();  Type element = List_cdr(Sym_resolve_key(c -> sym, type));  int unsigned_chars = Type_scalar(Sym_resolve_key(c -> sym, element)) == _61;  const unsigned char * data = bytes -> bytes;  for(int i = 0;  i < count;  i ++){
+        unsigned char ch = i <(int) bytes -> length ? data[i] : 0;  Array_push(values, unsigned_chars ? Var_new(30065, ch) : char_var((char) ch));
+      }
+      {
+        List _x2c_gensym_return_value_2 = Array_list_free(values); {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_1);  return _x2c_gensym_return_value_2;
+        }
+
+      }
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+  }
+
+}
+
+static Var _pod_zero(Compiler c, Type type){
+  List fields = Compiler_meta_pod_struct(c, type);  if(List_truth(fields)){
+    Array values = x2c_var_equal_lane(List_car(fields), Symbol_var(421880102)) ? Array_update_n(Array_new(), 1, String_var(_62)) : Array_new(); {
+      List field;  List _x2c_gensym_macro_object_6 = Compiler_meta_pod_members(fields);  List _x2c_gensym_macro_cursor_6 = _x2c_gensym_macro_object_6;  Var _x2c_gensym_macro_cursor_output_6;  while(List_try_next(_x2c_gensym_macro_object_6, &(_x2c_gensym_macro_cursor_6), &(_x2c_gensym_macro_cursor_output_6))){
+        field = Var_list_payload(_x2c_gensym_macro_cursor_output_6);  Array_push(values, _pod_zero(c, Var_type(List_cadr(field))));
+      }
+
+    }
+    return List_var(Array_list_free(values));
+  }
+  if(Sym_is_var_type(c -> sym, type)) return List_var(cons(Var_null(), NULL));  if(Sym_is_named_value_type(c -> sym, type, _63)) return List_var(NULL);  if(Sym_is_named_value_type(c -> sym, type, _1)) return Symbol_var((Symbol) 0);  if(String_truth(_meta_handle(c, type))) return Var_null();  return _scalar_value(c, int_var(0), Compiler_meta_pod_scalar(c, type));
+}
+
+static Var _pod_replaced(Compiler c, Var record, List path, Var member){
+  if(! List_truth(path)) return member;  List frame = Var_list_payload(List_car(path));  Array values = List_array(Var_list(record));  int index = 0;  if(x2c_var_equal_lane(List_cadr(frame), Symbol_var(19800432))) index = Var_integer(Compiler_meta_integer(c, Var_list_payload(List_caddr(frame))));  else{
+    List fields = List_cdr(Compiler_meta_pod_struct(c, Var_type(List_car(frame))));  while(! Var_truth(List_caddr(frame))){
+      if(! List_truth(List_cdr(path))){
+        List group = List_cdr(Compiler_meta_pod_struct(c, Var_type(List_getindex(frame, 3))));  if(! List_truth(group)) return List_var(Array_list_free(values));  index = _pod_position(fields, List_car(Var_list(List_car(group)))); {
+          Var value;  List _x2c_gensym_macro_object_7 = List_cdr(Var_list(member));  List _x2c_gensym_macro_cursor_7 = _x2c_gensym_macro_object_7;  Var _x2c_gensym_macro_cursor_output_7;  while(List_try_next(_x2c_gensym_macro_object_7, &(_x2c_gensym_macro_cursor_7), &(_x2c_gensym_macro_cursor_output_7))){
+            value = _x2c_gensym_macro_cursor_output_7;  Array_setindex(values, index ++, value);
+          }
+
+        }
+        return List_var(Array_list_free(values));
+      }
+      path = List_cdr(path);  frame = Var_list_payload(List_car(path));
+    }
+    index = _pod_position(fields, List_caddr(frame));
+  }
+  Array_setindex(values, index, _pod_replaced(c, Array_getindex(values, index), List_cdr(path), member));  return List_var(Array_list_free(values));
+}
+
+static int _pod_position(List fields, Var name){
+  int index = 1; {
+    List field;  List _x2c_gensym_macro_object_8 = fields;  List _x2c_gensym_macro_cursor_8 = _x2c_gensym_macro_object_8;  Var _x2c_gensym_macro_cursor_output_8;  while(List_try_next(_x2c_gensym_macro_object_8, &(_x2c_gensym_macro_cursor_8), &(_x2c_gensym_macro_cursor_output_8))){
+      field = Var_list_payload(_x2c_gensym_macro_cursor_output_8); {
+        if(x2c_var_equal_lane(List_car(field), name)) break;  index ++;
+      }
+
+    }
+
+  }
+  return index;
+}
+
 Var Compiler_folded_constant(Compiler c, Var node){
   if(! _init_guard_) _file_init_(); {
-    Var _x2c_gensym_match_var_0 = node;  int _x2c_gensym_match_none_0 = ! Var_is(_x2c_gensym_match_var_0, 806120);  List _x2c_gensym_match_expr_2 = Var_list_payload(_x2c_gensym_match_var_0);  switch(_x2c_gensym_match_expr_2 ? _x2c_gensym_match_expr_2 -> car.u64 : 0){
-      case 9224497936767982090ULL : if(! _x2c_gensym_match_none_0){List _x2c_gensym_match_at_19, _x2c_gensym_match_at_20; Var x2c_match_value_0; if(_x2c_gensym_match_expr_2 && _x2c_gensym_match_expr_2 ->car.u64 == 9224497936767982090ULL &&(_x2c_gensym_match_at_19 = _x2c_gensym_match_expr_2 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_19 ->car, 1) && Var_is(_x2c_gensym_match_at_19 -> car, 3453797) && !(_x2c_gensym_match_at_20 = _x2c_gensym_match_at_19 ->cdr)){{
+    Var _x2c_gensym_match_var_0 = node;  int _x2c_gensym_match_none_0 = ! Var_is(_x2c_gensym_match_var_0, 806120);  List _x2c_gensym_match_expr_5 = Var_list_payload(_x2c_gensym_match_var_0);  switch(_x2c_gensym_match_expr_5 ? _x2c_gensym_match_expr_5 -> car.u64 : 0){
+      case 9224497936767982090ULL : if(! _x2c_gensym_match_none_0){List _x2c_gensym_match_at_46, _x2c_gensym_match_at_47; Var x2c_match_value_0; if(_x2c_gensym_match_expr_5 && _x2c_gensym_match_expr_5 ->car.u64 == 9224497936767982090ULL &&(_x2c_gensym_match_at_46 = _x2c_gensym_match_expr_5 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_46 ->car, 1) && Var_is(_x2c_gensym_match_at_46 -> car, 3453797) && !(_x2c_gensym_match_at_47 = _x2c_gensym_match_at_46 ->cdr)){{
         Var id;  id = x2c_match_value_0; {
-          Var _x2c_gensym_match_value_1 = id; {
-            int id = Var_int(Var_convert_at(_x2c_gensym_match_value_1, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/stage.x",.function = "Compiler_folded_constant",.line = 110}; & _x2c_gensym_error_site_0; })));
+          Var _x2c_gensym_match_value_3 = id; {
+            int id = Var_int(Var_convert_at(_x2c_gensym_match_value_3, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/stage.x",.function = "Compiler_folded_constant",.line = 338}; & _x2c_gensym_error_site_0; })));
             return _cached_constant(c, Var_list_payload(Array_getindex(c -> id_keys, id)));
           }
 
         }
 
       }
-      break;}} case 9224497936761846694ULL : if(! _x2c_gensym_match_none_0){List _x2c_gensym_match_at_19, _x2c_gensym_match_at_20, _x2c_gensym_match_at_21; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_2 && _x2c_gensym_match_expr_2 ->car.u64 == 9224497936761846694ULL &&(_x2c_gensym_match_at_19 = _x2c_gensym_match_expr_2 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_19 ->car, 1) &&(_x2c_gensym_match_at_20 = _x2c_gensym_match_at_19 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_20 ->car, 1) && !(_x2c_gensym_match_at_21 = _x2c_gensym_match_at_20 ->cdr)){{
+      break;}} case 9224497936761846694ULL : if(! _x2c_gensym_match_none_0){List _x2c_gensym_match_at_46, _x2c_gensym_match_at_47, _x2c_gensym_match_at_48; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_5 && _x2c_gensym_match_expr_5 ->car.u64 == 9224497936761846694ULL &&(_x2c_gensym_match_at_46 = _x2c_gensym_match_expr_5 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_46 ->car, 1) &&(_x2c_gensym_match_at_47 = _x2c_gensym_match_at_46 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_47 ->car, 1) && !(_x2c_gensym_match_at_48 = _x2c_gensym_match_at_47 ->cdr)){{
         Var head;
         head = x2c_match_value_0;
         Var tail;
         tail = x2c_match_value_1;
         return List_var(cons(Compiler_folded_constant(c, head), Var_list_payload(Compiler_folded_constant(c, tail))));
       }
-      break;}} case 9224497936761647704ULL : if(! _x2c_gensym_match_none_0){List _x2c_gensym_match_at_19; if(_x2c_gensym_match_expr_2 && _x2c_gensym_match_expr_2 ->car.u64 == 9224497936761647704ULL && !(_x2c_gensym_match_at_19 = _x2c_gensym_match_expr_2 ->cdr)){return List_var(NULL);
+      break;}} case 9224497936761647704ULL : if(! _x2c_gensym_match_none_0){List _x2c_gensym_match_at_46; if(_x2c_gensym_match_expr_5 && _x2c_gensym_match_expr_5 ->car.u64 == 9224497936761647704ULL && !(_x2c_gensym_match_at_46 = _x2c_gensym_match_expr_5 ->cdr)){return List_var(NULL);
       break;}} default: break;
     }
 
@@ -391,150 +909,211 @@ Var Compiler_folded_constant(Compiler c, Var node){
 Var Compiler_literal_text_value(String spelling){
   int len = String_len(spelling);
   if(len >= 2 && String_getindex(spelling, 0) == '"'){
-    Buffer text = Buffer_new(NULL);
-    const Buffer _x2c_gensym_macro_acquired_0 = text;
+    Block text = Block_new(1);
+    const Block _x2c_gensym_macro_acquired_2 = text;
     {
-      _x2c_gensym_defer_env_0 _x2c_gensym_macro_environment_0 ={
+      _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_2 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_0._x2c_gensym_defer_capture_0 =(const void *) & _x2c_gensym_macro_acquired_0;
-      X2CCleanup _x2c_gensym_defer_record_0 ={
-        .fn = _x2c_gensym_defer_cleanup_0, .env = & _x2c_gensym_macro_environment_0
+      _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_2 =(const void *) & _x2c_gensym_macro_acquired_2;
+      X2CCleanup _x2c_gensym_defer_record_2 ={
+        .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_2
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_0);
+      x2c_cleanup_push(& _x2c_gensym_defer_record_2);
       {
-        int ended = 0;
-        for(int i = 0;  i < len; ){
-          if(String_getindex(spelling, i) != '"'){
-            Var _x2c_gensym_return_value_0 =((void) 0, Void);
-            {
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
-              return _x2c_gensym_return_value_0;
-            }
-
+        if(! _string_bytes(text, spelling)){
+          Var _x2c_gensym_return_value_3 =((void) 0, Void);
+          {
+            x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
+            return _x2c_gensym_return_value_3;
           }
-          int size = scan_c_string(spelling + i);
-          if(size < 0){
-            Var _x2c_gensym_return_value_1 =((void) 0, Void);
-            {
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
-              return _x2c_gensym_return_value_1;
-            }
 
-          }
-          _literal_piece(text, spelling + i + 1, size - 2, &(ended));
-          i += size;
-          while(i < len && isspace((unsigned char) String_getindex(spelling, i))) i ++;
         }
         {
-          Var _x2c_gensym_return_value_2 = String_var(Buffer_str(text));
+          Var _x2c_gensym_return_value_4 = String_var(String_new_len(text -> bytes, text -> length));
           {
-            x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
-            return _x2c_gensym_return_value_2;
+            x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
+            return _x2c_gensym_return_value_4;
           }
 
         }
 
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
+      x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
     }
 
   }
   if(len >= 3 && String_getindex(spelling, 0) == '\''){
     if(scan_c_character(spelling) != len) return((void) 0, Void);
-    Buffer text = Buffer_new(NULL);
-    const Buffer _x2c_gensym_macro_acquired_1 = text;
+    Block text = Block_new(1);
+    const Block _x2c_gensym_macro_acquired_3 = text;
     {
-      _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
+      _x2c_gensym_defer_env_3 _x2c_gensym_macro_environment_3 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_1 =(const void *) & _x2c_gensym_macro_acquired_1;
-      X2CCleanup _x2c_gensym_defer_record_1 ={
-        .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
+      _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_3 =(const void *) & _x2c_gensym_macro_acquired_3;
+      X2CCleanup _x2c_gensym_defer_record_3 ={
+        .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_3
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_1);
+      x2c_cleanup_push(& _x2c_gensym_defer_record_3);
       {
-        int ended = 0;
-        _literal_piece(text, spelling + 1, len - 2, &(ended));
-        String body = Buffer_str(text);
+        _literal_piece(text, spelling + 1, len - 2);
+        const char * data = text -> bytes;
         {
-          Var _x2c_gensym_return_value_3 = char_var((char)(String_len(body) ? String_getindex(body, 0) : 0));
+          Var _x2c_gensym_return_value_5 = char_var((char)(text -> length ? data[0] : 0));
           {
-            x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
-            return _x2c_gensym_return_value_3;
+            x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+            return _x2c_gensym_return_value_5;
           }
 
         }
 
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+      x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
     }
 
   }
   return((void) 0, Void);
 }
 
-static void _literal_piece(Buffer text, char * at, int length, int * ended){
+static int _string_bytes(Block text, String spelling){
+  int length = String_len(spelling);
+  for(int i = 0;  i < length; ){
+    if(String_getindex(spelling, i) != '"') return 0;
+    int size = scan_c_string(spelling + i);
+    if(size < 0) return 0;
+    _literal_piece(text, spelling + i + 1, size - 2);
+    i += size;
+    while(i < length && isspace((unsigned char) String_getindex(spelling, i))) i ++;
+  }
+  return 1;
+}
+
+static void _literal_piece(Block text, char * at, int length){
   for(int i = 0;  i < length; ){
     int value =(unsigned char) at[i], width = 1;
     int universal = at[i] == '\\' &&(at[i + 1] == 'u' || at[i + 1] == 'U');
     if(at[i] == '\\') width = scan_c_escape_value(at + i, &(value));
     i += width;
-    if(! value)(* ended) = 1;
-    if((* ended) || value < 0) continue;
-    if(universal) Buffer_write_code_point(text, value);
-    else Buffer_write_char(text, value);
+    if(value < 0) continue;
+    if(universal && value > 0x7f){
+      Buffer encoded = Buffer_new(NULL);
+      const Buffer _x2c_gensym_macro_acquired_4 = encoded;
+      {
+        _x2c_gensym_defer_env_4 _x2c_gensym_macro_environment_4 ={
+          0
+        }
+        ;
+        _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_4 =(const void *) & _x2c_gensym_macro_acquired_4;
+        X2CCleanup _x2c_gensym_defer_record_4 ={
+          .fn = _x2c_gensym_defer_cleanup_4, .env = & _x2c_gensym_macro_environment_4
+        }
+        ;
+        x2c_cleanup_push(& _x2c_gensym_defer_record_4);
+        {
+          Buffer_write_code_point(encoded, value);
+          Block_append(text, encoded -> content -> bytes, Buffer_len(encoded));
+        }
+        x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
+      }
+
+    }
+    else{
+      unsigned char byte = value;
+      Block_push(text, & byte);
+    }
+
   }
 
 }
 
-static Type List_type(List);
+List Compiler_pod_literal(Compiler c, Type type, List values);
 
 List Compiler_macro_value_literal(Compiler, List);
-
-int Sym_is_var_type(Sym, Type);
 
 Symbol Sym_var_tag_for_type(Sym, Type, Type *);
 
 List Compiler_meta_value_expression(Compiler c, Type declared, Var value, Token site){
   if(! _init_guard_) _file_init_();
+  List fields = Var_is_row(value, 9, 7, 4) && List_truth(Type_list(declared)) ? Compiler_meta_pod_struct(c, declared) : NULL;
+  if(List_truth(fields)){
+    int array = x2c_var_equal_lane(List_car(fields), Symbol_var(369730352422));
+    _refuse(c, value, site);
+    List members = array ? Var_list(value) : List_cdr(Var_list(value));
+    Array initial = Array_new();
+    {
+      List field;
+      List _x2c_gensym_macro_object_9 = Compiler_meta_pod_members(fields);
+      List _x2c_gensym_macro_cursor_9 = _x2c_gensym_macro_object_9;
+      Var _x2c_gensym_macro_cursor_output_9;
+      while(List_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_9), &(_x2c_gensym_macro_cursor_output_9))){
+        field = Var_list_payload(_x2c_gensym_macro_cursor_output_9);
+        {
+          Type type = Var_type(List_cadr(field));
+          Var member = List_car(members);
+          List code;
+          if(Sym_is_var_type(c -> sym, type)) code = Var_is_nil(member) ? _69 : Compiler_meta_value_expression(c, type, List_car(Var_list(member)), site);
+          else{
+            Type scalar = Compiler_meta_pod_scalar(c, type);
+            if(Type_is_enum(Sym_resolve_key(c -> sym, type))) scalar = List_type(Macro_number_type(member));
+            code = Var_is_null(member) ? _79 : Compiler_meta_value_expression(c, List_truth(Type_list(scalar)) ? scalar : type, member, site);
+          }
+          Array_push(initial, List_var(array ? code :({
+            Var _x2c_gensym_literal_part_4 = List_var(cons(List_car(field), NULL));  cons(_80, cons(_x2c_gensym_literal_part_4, cons(List_var(code), NULL)));
+          }
+          )));
+          members = List_cdr(members);
+        }
+
+      }
+
+    }
+    return Compiler_pod_literal(c, declared, Array_list_free(initial));
+  }
   if(! Var_is_row(value, 9, 7, 4)) _refuse(c, value, site);
   Type type = List_truth(Type_list(declared)) ? declared : List_type(Macro_number_type(value));
-  if(Var_is_row(value, 9, 7, 4) && Sym_is_named_value_type(c -> sym, declared, _12)){
+  if(Var_is_row(value, 9, 7, 4) && Sym_is_named_value_type(c -> sym, declared, _81)){
     List expression = Compiler_macro_value_literal(c, Var_list_payload(value));
-    return cons(_2, cons(_16, cons(List_caddr(expression), NULL)));
+    return cons(_34, cons(_85, cons(List_caddr(expression), NULL)));
   }
-  if(Sym_is_var_type(c -> sym, type)) type = List_type(_19);
+  if(Sym_is_var_type(c -> sym, type)) type = List_type(_26);
   else Sym_var_tag_for_type(c -> sym, type, &(type));
-  if((Var_is_integer(value) || Var_is_floating(value)) && type != _19) return _number_literal(c, declared, type, value);
+  if((Var_is_integer(value) || Var_is_floating(value)) && type != _26) return _number_literal(c, declared, type, value);
   Type kind = NULL;
-  if(Var_is(value, 3313778)) kind = List_type(_22);
-  else if(Var_is(value, 26720)) kind = List_type(_25);
-  else if(Var_is_row(value, 9, 7, 4)) kind = List_type(_28);
-  if(List_truth(Type_list(declared)) ? type == _19 || type == kind : List_truth(Type_list(kind)) && kind != _28) return _data_literal(c, declared, value, site);
+  if(Var_is(value, 3313778)) kind = List_type(_86);
+  else if(Var_is(value, 26720)) kind = List_type(_87);
+  else if(Var_is_row(value, 9, 7, 4)) kind = List_type(_88);
+  if(List_truth(Type_list(declared)) ? type == _26 || type == kind : List_truth(Type_list(kind)) && kind != _88) return _data_literal(c, declared, value, site);
   if(Var_is_row(value, 11, 7, 1)) return _string_literal(c, declared, type, Var_as_string(value));
-  if(Var_is(value, 1328354264) &&(! List_truth(Type_list(declared)) || type == _31)) return cons(_2, cons(_32, cons(List_var(({
-    Var _x2c_gensym_literal_part_0 = String_var(Symbol_str(Var_symbol(value)));  Var _x2c_gensym_literal_part_1 = Symbol_var(Var_symbol(value));  cons(_33, cons(_32, cons(_x2c_gensym_literal_part_0, cons(_x2c_gensym_literal_part_1, NULL))));
+  if(Var_is(value, 1328354264) &&(! List_truth(Type_list(declared)) || type == _89)) return cons(_34, cons(_90, cons(List_var(({
+    Var _x2c_gensym_literal_part_5 = String_var(Symbol_str(Var_symbol(value)));  Var _x2c_gensym_literal_part_6 = Symbol_var(Var_symbol(value));  cons(_47, cons(_90, cons(_x2c_gensym_literal_part_5, cons(_x2c_gensym_literal_part_6, NULL))));
   }
   )), NULL)));
   return NULL;
 }
 
-void Compiler_report_error(Compiler, Symbol, String, Token, List);
+List Compiler_pod_literal(Compiler c, Type type, List values){
+  if(! _init_guard_) _file_init_();
+  List initializer = cons(_34, cons(_91, cons(List_var(cons(_92, cons(List_var(cons(_93, values)), NULL))), NULL)));
+  return Type_is_array(Sym_resolve_key(c -> sym, type)) ? initializer :({
+    Var _x2c_gensym_literal_part_7 = List_var(type);  Var _x2c_gensym_literal_part_8 = List_var(cons(_94, cons(List_var(type), cons(List_var(initializer), NULL))));  cons(_34, cons(_x2c_gensym_literal_part_7, cons(_x2c_gensym_literal_part_8, NULL)));
+  }
+  );
+}
 
 void Compiler_check_meta_call(Compiler c, List callee, Token origin){
   if(! _init_guard_) _file_init_();
   if(c -> meta_body || ! Map_len(c -> meta_comptime)) return;
   {
-    List _x2c_gensym_match_expr_3 = callee;
-    {List _x2c_gensym_match_at_22, _x2c_gensym_match_at_23, _x2c_gensym_match_at_24, _x2c_gensym_match_at_25, _x2c_gensym_match_at_26, _x2c_gensym_match_at_27, _x2c_gensym_match_at_28, _x2c_gensym_match_at_29, _x2c_gensym_match_at_30, _x2c_gensym_match_at_31; Var x2c_match_value_0; if(_x2c_gensym_match_expr_3 && _x2c_gensym_match_expr_3 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_22 = _x2c_gensym_match_expr_3 ->cdr) &&(_x2c_gensym_match_at_23 = _x2c_gensym_match_at_22 ->cdr) &&(Var_is(_x2c_gensym_match_at_23 -> car, 806120) &&(_x2c_gensym_match_at_24 = Var_list_payload(_x2c_gensym_match_at_23 -> car), 1)) && _x2c_gensym_match_at_24 && _x2c_gensym_match_at_24 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_25 = _x2c_gensym_match_at_24 ->cdr) &&(Var_is(_x2c_gensym_match_at_25 -> car, 806120) &&(_x2c_gensym_match_at_26 = Var_list_payload(_x2c_gensym_match_at_25 -> car), 1)) && _x2c_gensym_match_at_26 && _x2c_gensym_match_at_26 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_27 = _x2c_gensym_match_at_26 ->cdr) &&(_x2c_gensym_match_at_28 = _x2c_gensym_match_at_27 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_28 ->car, 1) && !(_x2c_gensym_match_at_29 = _x2c_gensym_match_at_28 ->cdr) && !(_x2c_gensym_match_at_30 = _x2c_gensym_match_at_25 ->cdr) && !(_x2c_gensym_match_at_31 = _x2c_gensym_match_at_23 ->cdr)){
+    List _x2c_gensym_match_expr_6 = callee;
+    {List _x2c_gensym_match_at_49, _x2c_gensym_match_at_50, _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55, _x2c_gensym_match_at_56, _x2c_gensym_match_at_57, _x2c_gensym_match_at_58; Var x2c_match_value_0; if(_x2c_gensym_match_expr_6 && _x2c_gensym_match_expr_6 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_49 = _x2c_gensym_match_expr_6 ->cdr) &&(_x2c_gensym_match_at_50 = _x2c_gensym_match_at_49 ->cdr) &&(Var_is(_x2c_gensym_match_at_50 -> car, 806120) &&(_x2c_gensym_match_at_51 = Var_list_payload(_x2c_gensym_match_at_50 -> car), 1)) && _x2c_gensym_match_at_51 && _x2c_gensym_match_at_51 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_52 = _x2c_gensym_match_at_51 ->cdr) &&(Var_is(_x2c_gensym_match_at_52 -> car, 806120) &&(_x2c_gensym_match_at_53 = Var_list_payload(_x2c_gensym_match_at_52 -> car), 1)) && _x2c_gensym_match_at_53 && _x2c_gensym_match_at_53 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_53 ->cdr) &&(_x2c_gensym_match_at_55 = _x2c_gensym_match_at_54 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_55 ->car, 1) && !(_x2c_gensym_match_at_56 = _x2c_gensym_match_at_55 ->cdr) && !(_x2c_gensym_match_at_57 = _x2c_gensym_match_at_52 ->cdr) && !(_x2c_gensym_match_at_58 = _x2c_gensym_match_at_50 ->cdr)){
       Var name;
       name = x2c_match_value_0;
-      if(Var_is_row(name, 11, 7, 1)) if(Map_contains(c -> meta_comptime, name)) Compiler_report_error(c, 27335838, String_join(NULL, cons(String_var(_34), cons(String_var(Var_str(name)), cons(String_var(_35), NULL)))), origin, cons(String_var(_36), cons(String_var(_37), cons(String_var(_38), NULL))));
+      if(Var_is_row(name, 11, 7, 1)) if(Map_contains(c -> meta_comptime, name)) Compiler_report_error(c, 27335838, String_join(NULL, cons(String_var(_95), cons(String_var(Var_str(name)), cons(String_var(_96), NULL)))), origin, cons(String_var(_97), cons(String_var(_98), cons(String_var(_99), NULL))));
     }
 
   }
@@ -544,13 +1123,13 @@ void Compiler_check_meta_call(Compiler c, List callee, Token origin){
 
 int Compiler_meta_is_comptime_only(Compiler c, List fn){
   {
-    List _x2c_gensym_match_expr_4 = fn;
-    {List _x2c_gensym_match_at_32, _x2c_gensym_match_at_33, _x2c_gensym_match_at_34, _x2c_gensym_match_at_35, _x2c_gensym_match_at_36, _x2c_gensym_match_at_37, _x2c_gensym_match_at_38, _x2c_gensym_match_at_39, _x2c_gensym_match_at_40, _x2c_gensym_match_at_41; Var x2c_match_value_0; if(_x2c_gensym_match_expr_4 && _x2c_gensym_match_expr_4 ->car.u64 == 9224498395122781148ULL &&(_x2c_gensym_match_at_32 = _x2c_gensym_match_expr_4 ->cdr) &&(_x2c_gensym_match_at_33 = _x2c_gensym_match_at_32 ->cdr) &&(Var_is(_x2c_gensym_match_at_33 -> car, 806120) &&(_x2c_gensym_match_at_34 = Var_list_payload(_x2c_gensym_match_at_33 -> car), 1)) && _x2c_gensym_match_at_34 && _x2c_gensym_match_at_34 ->car.u64 == 9224497936761768840ULL &&(_x2c_gensym_match_at_35 = _x2c_gensym_match_at_34 ->cdr) &&(Var_is(_x2c_gensym_match_at_35 -> car, 806120) &&(_x2c_gensym_match_at_36 = Var_list_payload(_x2c_gensym_match_at_35 -> car), 1)) && _x2c_gensym_match_at_36 && _x2c_gensym_match_at_36 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_37 = _x2c_gensym_match_at_36 ->cdr) &&(_x2c_gensym_match_at_38 = _x2c_gensym_match_at_37 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_38 ->car, 1) && Var_is(_x2c_gensym_match_at_38 -> car, 1318210446) && !(_x2c_gensym_match_at_39 = _x2c_gensym_match_at_38 ->cdr) &&(_x2c_gensym_match_at_40 = _x2c_gensym_match_at_33 ->cdr) && !(_x2c_gensym_match_at_41 = _x2c_gensym_match_at_40 ->cdr)){
+    List _x2c_gensym_match_expr_7 = fn;
+    {List _x2c_gensym_match_at_59, _x2c_gensym_match_at_60, _x2c_gensym_match_at_61, _x2c_gensym_match_at_62, _x2c_gensym_match_at_63, _x2c_gensym_match_at_64, _x2c_gensym_match_at_65, _x2c_gensym_match_at_66, _x2c_gensym_match_at_67, _x2c_gensym_match_at_68; Var x2c_match_value_0; if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224498395122781148ULL &&(_x2c_gensym_match_at_59 = _x2c_gensym_match_expr_7 ->cdr) &&(_x2c_gensym_match_at_60 = _x2c_gensym_match_at_59 ->cdr) &&(Var_is(_x2c_gensym_match_at_60 -> car, 806120) &&(_x2c_gensym_match_at_61 = Var_list_payload(_x2c_gensym_match_at_60 -> car), 1)) && _x2c_gensym_match_at_61 && _x2c_gensym_match_at_61 ->car.u64 == 9224497936761768840ULL &&(_x2c_gensym_match_at_62 = _x2c_gensym_match_at_61 ->cdr) &&(Var_is(_x2c_gensym_match_at_62 -> car, 806120) &&(_x2c_gensym_match_at_63 = Var_list_payload(_x2c_gensym_match_at_62 -> car), 1)) && _x2c_gensym_match_at_63 && _x2c_gensym_match_at_63 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_64 = _x2c_gensym_match_at_63 ->cdr) &&(_x2c_gensym_match_at_65 = _x2c_gensym_match_at_64 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_65 ->car, 1) && Var_is(_x2c_gensym_match_at_65 -> car, 1318210446) && !(_x2c_gensym_match_at_66 = _x2c_gensym_match_at_65 ->cdr) &&(_x2c_gensym_match_at_67 = _x2c_gensym_match_at_60 ->cdr) && !(_x2c_gensym_match_at_68 = _x2c_gensym_match_at_67 ->cdr)){
       Var name;
       name = x2c_match_value_0;
-      Var _x2c_gensym_match_value_2 = name;
+      Var _x2c_gensym_match_value_4 = name;
       {
-        String name = Var_as_string(_x2c_gensym_match_value_2);
+        String name = Var_as_string(_x2c_gensym_match_value_4);
         return Map_contains(c -> meta_comptime, String_var(name));
       }
 
@@ -563,7 +1142,7 @@ return 0;
 }
 
 static Var _captured_value(Compiler c, Var captured, Type want){
-  if(! List_truth(Type_list(want)) || Sym_is_var_type(c -> sym, want) || Sym_is_named_value_type(c -> sym, want, _39)) return captured;
+  if(! List_truth(Type_list(want)) || Sym_is_var_type(c -> sym, want) || Sym_is_named_value_type(c -> sym, want, _63)) return captured;
   Var literal = Var_is_row(captured, 9, 7, 4) ? _constant_leaf(c, Var_list_payload(captured)) :((void) 0, Void);
   if(Var_is_void(literal) || Var_is_row(literal, 9, 7, 4)) return captured;
   return literal;
@@ -571,15 +1150,15 @@ static Var _captured_value(Compiler c, Var captured, Type want){
 
 static List _name_syntax(Compiler c, List node, Token site){
   {
-    List _x2c_gensym_match_expr_5 = node;
-    {List _x2c_gensym_match_at_42, _x2c_gensym_match_at_43, _x2c_gensym_match_at_44, _x2c_gensym_match_at_45, _x2c_gensym_match_at_46, _x2c_gensym_match_at_47; if(_x2c_gensym_match_expr_5 && _x2c_gensym_match_expr_5 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_42 = _x2c_gensym_match_expr_5 ->cdr) &&(_x2c_gensym_match_at_43 = _x2c_gensym_match_at_42 ->cdr) &&(Var_is(_x2c_gensym_match_at_43 -> car, 806120) &&(_x2c_gensym_match_at_44 = Var_list_payload(_x2c_gensym_match_at_43 -> car), 1)) && _x2c_gensym_match_at_44 && _x2c_gensym_match_at_44 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_45 = _x2c_gensym_match_at_44 ->cdr) && !(_x2c_gensym_match_at_46 = _x2c_gensym_match_at_45 ->cdr) && !(_x2c_gensym_match_at_47 = _x2c_gensym_match_at_43 ->cdr)){
+    List _x2c_gensym_match_expr_8 = node;
+    {List _x2c_gensym_match_at_69, _x2c_gensym_match_at_70, _x2c_gensym_match_at_71, _x2c_gensym_match_at_72, _x2c_gensym_match_at_73, _x2c_gensym_match_at_74; if(_x2c_gensym_match_expr_8 && _x2c_gensym_match_expr_8 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_69 = _x2c_gensym_match_expr_8 ->cdr) &&(_x2c_gensym_match_at_70 = _x2c_gensym_match_at_69 ->cdr) &&(Var_is(_x2c_gensym_match_at_70 -> car, 806120) &&(_x2c_gensym_match_at_71 = Var_list_payload(_x2c_gensym_match_at_70 -> car), 1)) && _x2c_gensym_match_at_71 && _x2c_gensym_match_at_71 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_72 = _x2c_gensym_match_at_71 ->cdr) && !(_x2c_gensym_match_at_73 = _x2c_gensym_match_at_72 ->cdr) && !(_x2c_gensym_match_at_74 = _x2c_gensym_match_at_70 ->cdr)){
       return node;
     }
 
   }
 
 }
-Compiler_report_error(c, 27335838, _40, site, cons(String_var(_41), NULL));
+Compiler_report_error(c, 27335838, _44, site, cons(String_var(_45), NULL));
 }
 
 Symbol Type_scalar_tag(Type);
@@ -593,26 +1172,26 @@ static Var _scalar_value(Compiler c, Var value, Type want){
 
 static Var _cached_constant(Compiler c, List key){
   {
-    List _x2c_gensym_match_expr_6 = key;
-    switch(_x2c_gensym_match_expr_6 ? _x2c_gensym_match_expr_6 -> car.u64 : 0){
-      case 9224497936761846694ULL :{List _x2c_gensym_match_at_48, _x2c_gensym_match_at_49, _x2c_gensym_match_at_50; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_6 && _x2c_gensym_match_expr_6 ->car.u64 == 9224497936761846694ULL &&(_x2c_gensym_match_at_48 = _x2c_gensym_match_expr_6 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_48 ->car, 1) &&(_x2c_gensym_match_at_49 = _x2c_gensym_match_at_48 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_49 ->car, 1) && !(_x2c_gensym_match_at_50 = _x2c_gensym_match_at_49 ->cdr)){{
+    List _x2c_gensym_match_expr_9 = key;
+    switch(_x2c_gensym_match_expr_9 ? _x2c_gensym_match_expr_9 -> car.u64 : 0){
+      case 9224497936761846694ULL :{List _x2c_gensym_match_at_75, _x2c_gensym_match_at_76, _x2c_gensym_match_at_77; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_9 && _x2c_gensym_match_expr_9 ->car.u64 == 9224497936761846694ULL &&(_x2c_gensym_match_at_75 = _x2c_gensym_match_expr_9 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_75 ->car, 1) &&(_x2c_gensym_match_at_76 = _x2c_gensym_match_at_75 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_76 ->car, 1) && !(_x2c_gensym_match_at_77 = _x2c_gensym_match_at_76 ->cdr)){{
         Var head;
         head = x2c_match_value_0;
         Var tail;
         tail = x2c_match_value_1;
         return List_var(cons(Compiler_folded_constant(c, head), Var_list_payload(Compiler_folded_constant(c, tail))));
       }
-      break;}} case 9224497936761663588ULL :{List _x2c_gensym_match_at_48, _x2c_gensym_match_at_49; Var x2c_match_value_0; if(_x2c_gensym_match_expr_6 && _x2c_gensym_match_expr_6 ->car.u64 == 9224497936761663588ULL &&(_x2c_gensym_match_at_48 = _x2c_gensym_match_expr_6 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_48 ->car, 1) && !(_x2c_gensym_match_at_49 = _x2c_gensym_match_at_48 ->cdr)){{
+      break;}} case 9224497936761663588ULL :{List _x2c_gensym_match_at_75, _x2c_gensym_match_at_76; Var x2c_match_value_0; if(_x2c_gensym_match_expr_9 && _x2c_gensym_match_expr_9 ->car.u64 == 9224497936761663588ULL &&(_x2c_gensym_match_at_75 = _x2c_gensym_match_expr_9 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_75 ->car, 1) && !(_x2c_gensym_match_at_76 = _x2c_gensym_match_at_75 ->cdr)){{
         Var value;
         value = x2c_match_value_0;
         return _constant_leaf(c, Var_list_payload(value));
       }
-      break;}} case 9224497938079828878ULL :{List _x2c_gensym_match_at_48, _x2c_gensym_match_at_49; Var x2c_match_value_0; if(_x2c_gensym_match_expr_6 && _x2c_gensym_match_expr_6 ->car.u64 == 9224497938079828878ULL &&(_x2c_gensym_match_at_48 = _x2c_gensym_match_expr_6 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_48 ->car, 1) && !(_x2c_gensym_match_at_49 = _x2c_gensym_match_at_48 ->cdr)){{
+      break;}} case 9224497938079828878ULL :{List _x2c_gensym_match_at_75, _x2c_gensym_match_at_76; Var x2c_match_value_0; if(_x2c_gensym_match_expr_9 && _x2c_gensym_match_expr_9 ->car.u64 == 9224497938079828878ULL &&(_x2c_gensym_match_at_75 = _x2c_gensym_match_expr_9 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_75 ->car, 1) && !(_x2c_gensym_match_at_76 = _x2c_gensym_match_at_75 ->cdr)){{
         Var value;
         value = x2c_match_value_0;
         return _constant_leaf(c, Var_list_payload(value));
       }
-      break;}} case 9224497936761647704ULL :{List _x2c_gensym_match_at_48; if(_x2c_gensym_match_expr_6 && _x2c_gensym_match_expr_6 ->car.u64 == 9224497936761647704ULL && !(_x2c_gensym_match_at_48 = _x2c_gensym_match_expr_6 ->cdr)){return List_var(NULL);
+      break;}} case 9224497936761647704ULL :{List _x2c_gensym_match_at_75; if(_x2c_gensym_match_expr_9 && _x2c_gensym_match_expr_9 ->car.u64 == 9224497936761647704ULL && !(_x2c_gensym_match_at_75 = _x2c_gensym_match_expr_9 ->cdr)){return List_var(NULL);
       break;}} default: break;
     }
 
@@ -620,24 +1199,22 @@ static Var _cached_constant(Compiler c, List key){
   return List_var(key);
 }
 
-Var Type_numeric_literal_value(Type, String);
-
 static Var _constant_leaf(Compiler c, List expr){
   {
-    List _x2c_gensym_match_expr_7 = expr;
+    List _x2c_gensym_match_expr_10 = expr;
     Var _x2c_gensym_match_values_0[1];
     MatchCaptureBuffer _x2c_gensym_match_capture_0 ={
       .values = _x2c_gensym_match_values_0, .capacity = 1
     }
     ;
-    switch(_x2c_gensym_match_expr_7 ? _x2c_gensym_match_expr_7 -> car.u64 : 0){
-      case 9224497936761996324ULL :{List _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55, _x2c_gensym_match_at_56, _x2c_gensym_match_at_57, _x2c_gensym_match_at_58, _x2c_gensym_match_at_59, _x2c_gensym_match_at_60, _x2c_gensym_match_at_61, _x2c_gensym_match_at_62, _x2c_gensym_match_at_63; Var x2c_match_value_0; if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_expr_7 ->cdr) &&(_x2c_gensym_match_at_52 = _x2c_gensym_match_at_51 ->cdr) &&((Var_is(_x2c_gensym_match_at_52 -> car, 806120) &&(_x2c_gensym_match_at_53 = Var_list_payload(_x2c_gensym_match_at_52 -> car), 1)) && _x2c_gensym_match_at_53 && _x2c_gensym_match_at_53 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_53 ->cdr) &&(_x2c_gensym_match_at_55 = _x2c_gensym_match_at_54 ->cdr) &&(Var_is(_x2c_gensym_match_at_55 -> car, 806120) &&(_x2c_gensym_match_at_56 = Var_list_payload(_x2c_gensym_match_at_55 -> car), 1)) && _x2c_gensym_match_at_56 && _x2c_gensym_match_at_56 ->car.u64 == 9224497937838648230ULL &&(_x2c_gensym_match_at_57 = _x2c_gensym_match_at_56 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_57 ->car, 1) && !(_x2c_gensym_match_at_58 = _x2c_gensym_match_at_57 ->cdr) && !(_x2c_gensym_match_at_59 = _x2c_gensym_match_at_55 ->cdr) ||(Var_is(_x2c_gensym_match_at_52 -> car, 806120) &&(_x2c_gensym_match_at_60 = Var_list_payload(_x2c_gensym_match_at_52 -> car), 1)) && _x2c_gensym_match_at_60 && _x2c_gensym_match_at_60 ->car.u64 == 9224497937838648230ULL &&(_x2c_gensym_match_at_61 = _x2c_gensym_match_at_60 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_61 ->car, 1) && !(_x2c_gensym_match_at_62 = _x2c_gensym_match_at_61 ->cdr)) && !(_x2c_gensym_match_at_63 = _x2c_gensym_match_at_52 ->cdr)){{
+    switch(_x2c_gensym_match_expr_10 ? _x2c_gensym_match_expr_10 -> car.u64 : 0){
+      case 9224497936761996324ULL :{List _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83, _x2c_gensym_match_at_84, _x2c_gensym_match_at_85, _x2c_gensym_match_at_86, _x2c_gensym_match_at_87, _x2c_gensym_match_at_88, _x2c_gensym_match_at_89, _x2c_gensym_match_at_90; Var x2c_match_value_0; if(_x2c_gensym_match_expr_10 && _x2c_gensym_match_expr_10 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_expr_10 ->cdr) &&(_x2c_gensym_match_at_79 = _x2c_gensym_match_at_78 ->cdr) &&((Var_is(_x2c_gensym_match_at_79 -> car, 806120) &&(_x2c_gensym_match_at_80 = Var_list_payload(_x2c_gensym_match_at_79 -> car), 1)) && _x2c_gensym_match_at_80 && _x2c_gensym_match_at_80 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_80 ->cdr) &&(_x2c_gensym_match_at_82 = _x2c_gensym_match_at_81 ->cdr) &&(Var_is(_x2c_gensym_match_at_82 -> car, 806120) &&(_x2c_gensym_match_at_83 = Var_list_payload(_x2c_gensym_match_at_82 -> car), 1)) && _x2c_gensym_match_at_83 && _x2c_gensym_match_at_83 ->car.u64 == 9224497937838648230ULL &&(_x2c_gensym_match_at_84 = _x2c_gensym_match_at_83 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_84 ->car, 1) && !(_x2c_gensym_match_at_85 = _x2c_gensym_match_at_84 ->cdr) && !(_x2c_gensym_match_at_86 = _x2c_gensym_match_at_82 ->cdr) ||(Var_is(_x2c_gensym_match_at_79 -> car, 806120) &&(_x2c_gensym_match_at_87 = Var_list_payload(_x2c_gensym_match_at_79 -> car), 1)) && _x2c_gensym_match_at_87 && _x2c_gensym_match_at_87 ->car.u64 == 9224497937838648230ULL &&(_x2c_gensym_match_at_88 = _x2c_gensym_match_at_87 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_88 ->car, 1) && !(_x2c_gensym_match_at_89 = _x2c_gensym_match_at_88 ->cdr)) && !(_x2c_gensym_match_at_90 = _x2c_gensym_match_at_79 ->cdr)){{
         Var inner;
         inner = x2c_match_value_0;
         return _constant_leaf(c, Var_list_payload(inner));
       }
       break;
-      }}{List _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55, _x2c_gensym_match_at_56, _x2c_gensym_match_at_57; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_expr_7 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_51 ->car, 1) &&(_x2c_gensym_match_at_52 = _x2c_gensym_match_at_51 ->cdr) &&(Var_is(_x2c_gensym_match_at_52 -> car, 806120) &&(_x2c_gensym_match_at_53 = Var_list_payload(_x2c_gensym_match_at_52 -> car), 1)) && _x2c_gensym_match_at_53 && _x2c_gensym_match_at_53 ->car.u64 == 9224497936761818344ULL &&(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_53 ->cdr) &&(_x2c_gensym_match_at_55 = _x2c_gensym_match_at_54 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_55 ->car, 1) && !(_x2c_gensym_match_at_56 = _x2c_gensym_match_at_55 ->cdr) && !(_x2c_gensym_match_at_57 = _x2c_gensym_match_at_52 ->cdr)){{
+      }}{List _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83, _x2c_gensym_match_at_84; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_10 && _x2c_gensym_match_expr_10 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_expr_10 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_78 ->car, 1) &&(_x2c_gensym_match_at_79 = _x2c_gensym_match_at_78 ->cdr) &&(Var_is(_x2c_gensym_match_at_79 -> car, 806120) &&(_x2c_gensym_match_at_80 = Var_list_payload(_x2c_gensym_match_at_79 -> car), 1)) && _x2c_gensym_match_at_80 && _x2c_gensym_match_at_80 ->car.u64 == 9224497936761818344ULL &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_80 ->cdr) &&(_x2c_gensym_match_at_82 = _x2c_gensym_match_at_81 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_82 ->car, 1) && !(_x2c_gensym_match_at_83 = _x2c_gensym_match_at_82 ->cdr) && !(_x2c_gensym_match_at_84 = _x2c_gensym_match_at_79 ->cdr)){{
         Var type;
         type = x2c_match_value_0;
         Var inner;
@@ -645,50 +1222,50 @@ static Var _constant_leaf(Compiler c, List expr){
         return _cast_constant(c, Var_type(type), Var_list_payload(inner));
       }
       break;
-      }}{List _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55, _x2c_gensym_match_at_56; Var x2c_match_value_0; if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_expr_7 ->cdr) &&(_x2c_gensym_match_at_52 = _x2c_gensym_match_at_51 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_52 ->car, 1) &&((Var_is(_x2c_gensym_match_at_52 -> car, 806120) &&(_x2c_gensym_match_at_53 = Var_list_payload(_x2c_gensym_match_at_52 -> car), 1)) && _x2c_gensym_match_at_53 && _x2c_gensym_match_at_53 ->car.u64 == 9224497936767982090ULL &&(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_53 ->cdr) && !(_x2c_gensym_match_at_55 = _x2c_gensym_match_at_54 ->cdr)) && !(_x2c_gensym_match_at_56 = _x2c_gensym_match_at_52 ->cdr)){{
+      }}{List _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83; Var x2c_match_value_0; if(_x2c_gensym_match_expr_10 && _x2c_gensym_match_expr_10 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_expr_10 ->cdr) &&(_x2c_gensym_match_at_79 = _x2c_gensym_match_at_78 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_79 ->car, 1) &&((Var_is(_x2c_gensym_match_at_79 -> car, 806120) &&(_x2c_gensym_match_at_80 = Var_list_payload(_x2c_gensym_match_at_79 -> car), 1)) && _x2c_gensym_match_at_80 && _x2c_gensym_match_at_80 ->car.u64 == 9224497936767982090ULL &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_80 ->cdr) && !(_x2c_gensym_match_at_82 = _x2c_gensym_match_at_81 ->cdr)) && !(_x2c_gensym_match_at_83 = _x2c_gensym_match_at_79 ->cdr)){{
         Var node;
         node = x2c_match_value_0;
         return Compiler_folded_constant(c, node);
       }
       break;
-      }}{List _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55, _x2c_gensym_match_at_56, _x2c_gensym_match_at_57, _x2c_gensym_match_at_58, _x2c_gensym_match_at_59, _x2c_gensym_match_at_60; Var x2c_match_value_0; if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_expr_7 ->cdr) &&(_x2c_gensym_match_at_52 = _x2c_gensym_match_at_51 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_52 ->car, 1) &&((Var_is(_x2c_gensym_match_at_52 -> car, 806120) &&(_x2c_gensym_match_at_53 = Var_list_payload(_x2c_gensym_match_at_52 -> car), 1)) && _x2c_gensym_match_at_53 && _x2c_gensym_match_at_53 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_53 ->cdr) &&(_x2c_gensym_match_at_55 = _x2c_gensym_match_at_54 ->cdr) &&(Var_is(_x2c_gensym_match_at_55 -> car, 806120) &&(_x2c_gensym_match_at_56 = Var_list_payload(_x2c_gensym_match_at_55 -> car), 1)) && _x2c_gensym_match_at_56 && _x2c_gensym_match_at_56 ->car.u64 == 9224497936767982090ULL &&(_x2c_gensym_match_at_57 = _x2c_gensym_match_at_56 ->cdr) && !(_x2c_gensym_match_at_58 = _x2c_gensym_match_at_57 ->cdr) && !(_x2c_gensym_match_at_59 = _x2c_gensym_match_at_55 ->cdr)) && !(_x2c_gensym_match_at_60 = _x2c_gensym_match_at_52 ->cdr)){{
+      }}{List _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83, _x2c_gensym_match_at_84, _x2c_gensym_match_at_85, _x2c_gensym_match_at_86, _x2c_gensym_match_at_87; Var x2c_match_value_0; if(_x2c_gensym_match_expr_10 && _x2c_gensym_match_expr_10 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_expr_10 ->cdr) &&(_x2c_gensym_match_at_79 = _x2c_gensym_match_at_78 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_79 ->car, 1) &&((Var_is(_x2c_gensym_match_at_79 -> car, 806120) &&(_x2c_gensym_match_at_80 = Var_list_payload(_x2c_gensym_match_at_79 -> car), 1)) && _x2c_gensym_match_at_80 && _x2c_gensym_match_at_80 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_80 ->cdr) &&(_x2c_gensym_match_at_82 = _x2c_gensym_match_at_81 ->cdr) &&(Var_is(_x2c_gensym_match_at_82 -> car, 806120) &&(_x2c_gensym_match_at_83 = Var_list_payload(_x2c_gensym_match_at_82 -> car), 1)) && _x2c_gensym_match_at_83 && _x2c_gensym_match_at_83 ->car.u64 == 9224497936767982090ULL &&(_x2c_gensym_match_at_84 = _x2c_gensym_match_at_83 ->cdr) && !(_x2c_gensym_match_at_85 = _x2c_gensym_match_at_84 ->cdr) && !(_x2c_gensym_match_at_86 = _x2c_gensym_match_at_82 ->cdr)) && !(_x2c_gensym_match_at_87 = _x2c_gensym_match_at_79 ->cdr)){{
         Var node;
         node = x2c_match_value_0;
         return Compiler_folded_constant(c, node);
       }
       break;
-      }}{List _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55; if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_expr_7 ->cdr) &&(_x2c_gensym_match_at_52 = _x2c_gensym_match_at_51 ->cdr) &&(Var_is(_x2c_gensym_match_at_52 -> car, 806120) &&(_x2c_gensym_match_at_53 = Var_list_payload(_x2c_gensym_match_at_52 -> car), 1)) && _x2c_gensym_match_at_53 && _x2c_gensym_match_at_53 ->car.u64 == 9224497936761647704ULL && !(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_53 ->cdr) && !(_x2c_gensym_match_at_55 = _x2c_gensym_match_at_52 ->cdr)){return List_var(NULL);
+      }}{List _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82; if(_x2c_gensym_match_expr_10 && _x2c_gensym_match_expr_10 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_expr_10 ->cdr) &&(_x2c_gensym_match_at_79 = _x2c_gensym_match_at_78 ->cdr) &&(Var_is(_x2c_gensym_match_at_79 -> car, 806120) &&(_x2c_gensym_match_at_80 = Var_list_payload(_x2c_gensym_match_at_79 -> car), 1)) && _x2c_gensym_match_at_80 && _x2c_gensym_match_at_80 ->car.u64 == 9224497936761647704ULL && !(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_80 ->cdr) && !(_x2c_gensym_match_at_82 = _x2c_gensym_match_at_79 ->cdr)){return List_var(NULL);
       break;
-      }}{List _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55, _x2c_gensym_match_at_56, _x2c_gensym_match_at_57, _x2c_gensym_match_at_58, _x2c_gensym_match_at_59; if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_expr_7 ->cdr) &&(_x2c_gensym_match_at_52 = _x2c_gensym_match_at_51 ->cdr) &&(Var_is(_x2c_gensym_match_at_52 -> car, 806120) &&(_x2c_gensym_match_at_53 = Var_list_payload(_x2c_gensym_match_at_52 -> car), 1)) && _x2c_gensym_match_at_53 && _x2c_gensym_match_at_53 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_53 ->cdr) &&(_x2c_gensym_match_at_55 = _x2c_gensym_match_at_54 ->cdr) &&(Var_is(_x2c_gensym_match_at_55 -> car, 806120) &&(_x2c_gensym_match_at_56 = Var_list_payload(_x2c_gensym_match_at_55 -> car), 1)) && _x2c_gensym_match_at_56 && _x2c_gensym_match_at_56 ->car.u64 == 9224497936761647704ULL && !(_x2c_gensym_match_at_57 = _x2c_gensym_match_at_56 ->cdr) && !(_x2c_gensym_match_at_58 = _x2c_gensym_match_at_55 ->cdr) && !(_x2c_gensym_match_at_59 = _x2c_gensym_match_at_52 ->cdr)){return List_var(NULL);
+      }}{List _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83, _x2c_gensym_match_at_84, _x2c_gensym_match_at_85, _x2c_gensym_match_at_86; if(_x2c_gensym_match_expr_10 && _x2c_gensym_match_expr_10 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_expr_10 ->cdr) &&(_x2c_gensym_match_at_79 = _x2c_gensym_match_at_78 ->cdr) &&(Var_is(_x2c_gensym_match_at_79 -> car, 806120) &&(_x2c_gensym_match_at_80 = Var_list_payload(_x2c_gensym_match_at_79 -> car), 1)) && _x2c_gensym_match_at_80 && _x2c_gensym_match_at_80 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_80 ->cdr) &&(_x2c_gensym_match_at_82 = _x2c_gensym_match_at_81 ->cdr) &&(Var_is(_x2c_gensym_match_at_82 -> car, 806120) &&(_x2c_gensym_match_at_83 = Var_list_payload(_x2c_gensym_match_at_82 -> car), 1)) && _x2c_gensym_match_at_83 && _x2c_gensym_match_at_83 ->car.u64 == 9224497936761647704ULL && !(_x2c_gensym_match_at_84 = _x2c_gensym_match_at_83 ->cdr) && !(_x2c_gensym_match_at_85 = _x2c_gensym_match_at_82 ->cdr) && !(_x2c_gensym_match_at_86 = _x2c_gensym_match_at_79 ->cdr)){return List_var(NULL);
       break;
-      }}{List _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55, _x2c_gensym_match_at_56, _x2c_gensym_match_at_57, _x2c_gensym_match_at_58; Var x2c_match_value_0; if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_expr_7 ->cdr) &&(_x2c_gensym_match_at_52 = _x2c_gensym_match_at_51 ->cdr) &&(Var_is(_x2c_gensym_match_at_52 -> car, 806120) &&(_x2c_gensym_match_at_53 = Var_list_payload(_x2c_gensym_match_at_52 -> car), 1)) && _x2c_gensym_match_at_53 && _x2c_gensym_match_at_53 ->car.u64 == 9224497963177709656ULL &&(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_53 ->cdr) &&(_x2c_gensym_match_at_55 = _x2c_gensym_match_at_54 ->cdr) &&(_x2c_gensym_match_at_56 = _x2c_gensym_match_at_55 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_56 ->car, 1) && !(_x2c_gensym_match_at_57 = _x2c_gensym_match_at_56 ->cdr) && !(_x2c_gensym_match_at_58 = _x2c_gensym_match_at_52 ->cdr)){{
+      }}{List _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83, _x2c_gensym_match_at_84, _x2c_gensym_match_at_85; Var x2c_match_value_0; if(_x2c_gensym_match_expr_10 && _x2c_gensym_match_expr_10 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_expr_10 ->cdr) &&(_x2c_gensym_match_at_79 = _x2c_gensym_match_at_78 ->cdr) &&(Var_is(_x2c_gensym_match_at_79 -> car, 806120) &&(_x2c_gensym_match_at_80 = Var_list_payload(_x2c_gensym_match_at_79 -> car), 1)) && _x2c_gensym_match_at_80 && _x2c_gensym_match_at_80 ->car.u64 == 9224497963177709656ULL &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_80 ->cdr) &&(_x2c_gensym_match_at_82 = _x2c_gensym_match_at_81 ->cdr) &&(_x2c_gensym_match_at_83 = _x2c_gensym_match_at_82 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_83 ->car, 1) && !(_x2c_gensym_match_at_84 = _x2c_gensym_match_at_83 ->cdr) && !(_x2c_gensym_match_at_85 = _x2c_gensym_match_at_79 ->cdr)){{
         Var symbol;
         symbol = x2c_match_value_0;
         return symbol;
       }
       break;
-      }}{List _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55, _x2c_gensym_match_at_56, _x2c_gensym_match_at_57, _x2c_gensym_match_at_58, _x2c_gensym_match_at_59, _x2c_gensym_match_at_60, _x2c_gensym_match_at_61, _x2c_gensym_match_at_62, _x2c_gensym_match_at_63, _x2c_gensym_match_at_64, _x2c_gensym_match_at_65, _x2c_gensym_match_at_66, _x2c_gensym_match_at_67, _x2c_gensym_match_at_68, _x2c_gensym_match_at_69, _x2c_gensym_match_at_70, _x2c_gensym_match_at_71, _x2c_gensym_match_at_72, _x2c_gensym_match_at_73, _x2c_gensym_match_at_74, _x2c_gensym_match_at_75, _x2c_gensym_match_at_76, _x2c_gensym_match_at_77, _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83, _x2c_gensym_match_at_84, _x2c_gensym_match_at_85, _x2c_gensym_match_at_86, _x2c_gensym_match_at_87, _x2c_gensym_match_at_88, _x2c_gensym_match_at_89, _x2c_gensym_match_at_90, _x2c_gensym_match_at_91, _x2c_gensym_match_at_92, _x2c_gensym_match_at_93, _x2c_gensym_match_at_94, _x2c_gensym_match_at_95, _x2c_gensym_match_at_96, _x2c_gensym_match_at_97; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_expr_7 ->cdr) &&(Var_is(_x2c_gensym_match_at_51 -> car, 806120) &&(_x2c_gensym_match_at_52 = Var_list_payload(_x2c_gensym_match_at_51 -> car), 1)) && _x2c_gensym_match_at_52 && Var_equal(_x2c_gensym_match_at_52 -> car, Var_list_payload(_83 -> cdr -> car) -> car) && !(_x2c_gensym_match_at_53 = _x2c_gensym_match_at_52 ->cdr) &&(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_51 ->cdr) &&((Var_is(_x2c_gensym_match_at_54 -> car, 806120) &&(_x2c_gensym_match_at_55 = Var_list_payload(_x2c_gensym_match_at_54 -> car), 1)) && _x2c_gensym_match_at_55 && _x2c_gensym_match_at_55 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_56 = _x2c_gensym_match_at_55 ->cdr) &&(_x2c_gensym_match_at_57 = _x2c_gensym_match_at_56 ->cdr) &&(Var_is(_x2c_gensym_match_at_57 -> car, 806120) &&(_x2c_gensym_match_at_58 = Var_list_payload(_x2c_gensym_match_at_57 -> car), 1)) && _x2c_gensym_match_at_58 && _x2c_gensym_match_at_58 ->car.u64 == 9224497936761817880ULL &&(_x2c_gensym_match_at_59 = _x2c_gensym_match_at_58 ->cdr) &&(Var_is(_x2c_gensym_match_at_59 -> car, 806120) &&(_x2c_gensym_match_at_60 = Var_list_payload(_x2c_gensym_match_at_59 -> car), 1)) && _x2c_gensym_match_at_60 && _x2c_gensym_match_at_60 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_61 = _x2c_gensym_match_at_60 ->cdr) &&(_x2c_gensym_match_at_62 = _x2c_gensym_match_at_61 ->cdr) &&(Var_is(_x2c_gensym_match_at_62 -> car, 806120) &&(_x2c_gensym_match_at_63 = Var_list_payload(_x2c_gensym_match_at_62 -> car), 1)) && _x2c_gensym_match_at_63 && _x2c_gensym_match_at_63 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_64 = _x2c_gensym_match_at_63 ->cdr) &&(Var_is(_x2c_gensym_match_at_64 -> car, 806120) &&(_x2c_gensym_match_at_65 = Var_list_payload(_x2c_gensym_match_at_64 -> car), 1)) && _x2c_gensym_match_at_65 && _x2c_gensym_match_at_65 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_66 = _x2c_gensym_match_at_65 ->cdr) &&(_x2c_gensym_match_at_67 = _x2c_gensym_match_at_66 ->cdr) && Var_equal(_x2c_gensym_match_at_67 -> car, Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(_83 -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) && !(_x2c_gensym_match_at_68 = _x2c_gensym_match_at_67 ->cdr) && !(_x2c_gensym_match_at_69 = _x2c_gensym_match_at_64 ->cdr) && !(_x2c_gensym_match_at_70 = _x2c_gensym_match_at_62 ->cdr) &&(_x2c_gensym_match_at_71 = _x2c_gensym_match_at_59 ->cdr) &&(Var_is(_x2c_gensym_match_at_71 -> car, 806120) &&(_x2c_gensym_match_at_72 = Var_list_payload(_x2c_gensym_match_at_71 -> car), 1)) && _x2c_gensym_match_at_72 && _x2c_gensym_match_at_72 ->car.u64 == 9224497936761721318ULL &&(_x2c_gensym_match_at_73 = _x2c_gensym_match_at_72 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_73 ->car, 1) &&(_x2c_gensym_match_at_74 = _x2c_gensym_match_at_73 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_74 ->car, 1) && !(_x2c_gensym_match_at_75 = _x2c_gensym_match_at_74 ->cdr) && !(_x2c_gensym_match_at_76 = _x2c_gensym_match_at_71 ->cdr) && !(_x2c_gensym_match_at_77 = _x2c_gensym_match_at_57 ->cdr) ||(Var_is(_x2c_gensym_match_at_54 -> car, 806120) &&(_x2c_gensym_match_at_78 = Var_list_payload(_x2c_gensym_match_at_54 -> car), 1)) && _x2c_gensym_match_at_78 && _x2c_gensym_match_at_78 ->car.u64 == 9224497936761817880ULL &&(_x2c_gensym_match_at_79 = _x2c_gensym_match_at_78 ->cdr) &&(Var_is(_x2c_gensym_match_at_79 -> car, 806120) &&(_x2c_gensym_match_at_80 = Var_list_payload(_x2c_gensym_match_at_79 -> car), 1)) && _x2c_gensym_match_at_80 && _x2c_gensym_match_at_80 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_80 ->cdr) &&(_x2c_gensym_match_at_82 = _x2c_gensym_match_at_81 ->cdr) &&(Var_is(_x2c_gensym_match_at_82 -> car, 806120) &&(_x2c_gensym_match_at_83 = Var_list_payload(_x2c_gensym_match_at_82 -> car), 1)) && _x2c_gensym_match_at_83 && _x2c_gensym_match_at_83 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_84 = _x2c_gensym_match_at_83 ->cdr) &&(Var_is(_x2c_gensym_match_at_84 -> car, 806120) &&(_x2c_gensym_match_at_85 = Var_list_payload(_x2c_gensym_match_at_84 -> car), 1)) && _x2c_gensym_match_at_85 && _x2c_gensym_match_at_85 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_86 = _x2c_gensym_match_at_85 ->cdr) &&(_x2c_gensym_match_at_87 = _x2c_gensym_match_at_86 ->cdr) && Var_equal(_x2c_gensym_match_at_87 -> car, Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(_83 -> cdr -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) && !(_x2c_gensym_match_at_88 = _x2c_gensym_match_at_87 ->cdr) && !(_x2c_gensym_match_at_89 = _x2c_gensym_match_at_84 ->cdr) && !(_x2c_gensym_match_at_90 = _x2c_gensym_match_at_82 ->cdr) &&(_x2c_gensym_match_at_91 = _x2c_gensym_match_at_79 ->cdr) &&(Var_is(_x2c_gensym_match_at_91 -> car, 806120) &&(_x2c_gensym_match_at_92 = Var_list_payload(_x2c_gensym_match_at_91 -> car), 1)) && _x2c_gensym_match_at_92 && _x2c_gensym_match_at_92 ->car.u64 == 9224497936761721318ULL &&(_x2c_gensym_match_at_93 = _x2c_gensym_match_at_92 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_93 ->car, 1) &&(_x2c_gensym_match_at_94 = _x2c_gensym_match_at_93 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_94 ->car, 1) && !(_x2c_gensym_match_at_95 = _x2c_gensym_match_at_94 ->cdr) && !(_x2c_gensym_match_at_96 = _x2c_gensym_match_at_91 ->cdr)) && !(_x2c_gensym_match_at_97 = _x2c_gensym_match_at_54 ->cdr)){{
+      }}{List _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83, _x2c_gensym_match_at_84, _x2c_gensym_match_at_85, _x2c_gensym_match_at_86, _x2c_gensym_match_at_87, _x2c_gensym_match_at_88, _x2c_gensym_match_at_89, _x2c_gensym_match_at_90, _x2c_gensym_match_at_91, _x2c_gensym_match_at_92, _x2c_gensym_match_at_93, _x2c_gensym_match_at_94, _x2c_gensym_match_at_95, _x2c_gensym_match_at_96, _x2c_gensym_match_at_97, _x2c_gensym_match_at_98, _x2c_gensym_match_at_99, _x2c_gensym_match_at_100, _x2c_gensym_match_at_101, _x2c_gensym_match_at_102, _x2c_gensym_match_at_103, _x2c_gensym_match_at_104, _x2c_gensym_match_at_105, _x2c_gensym_match_at_106, _x2c_gensym_match_at_107, _x2c_gensym_match_at_108, _x2c_gensym_match_at_109, _x2c_gensym_match_at_110, _x2c_gensym_match_at_111, _x2c_gensym_match_at_112, _x2c_gensym_match_at_113, _x2c_gensym_match_at_114, _x2c_gensym_match_at_115, _x2c_gensym_match_at_116, _x2c_gensym_match_at_117, _x2c_gensym_match_at_118, _x2c_gensym_match_at_119, _x2c_gensym_match_at_120, _x2c_gensym_match_at_121, _x2c_gensym_match_at_122, _x2c_gensym_match_at_123, _x2c_gensym_match_at_124; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_10 && _x2c_gensym_match_expr_10 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_expr_10 ->cdr) &&(Var_is(_x2c_gensym_match_at_78 -> car, 806120) &&(_x2c_gensym_match_at_79 = Var_list_payload(_x2c_gensym_match_at_78 -> car), 1)) && _x2c_gensym_match_at_79 && Var_equal(_x2c_gensym_match_at_79 -> car, Var_list_payload(_139 -> cdr -> car) -> car) && !(_x2c_gensym_match_at_80 = _x2c_gensym_match_at_79 ->cdr) &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_78 ->cdr) &&((Var_is(_x2c_gensym_match_at_81 -> car, 806120) &&(_x2c_gensym_match_at_82 = Var_list_payload(_x2c_gensym_match_at_81 -> car), 1)) && _x2c_gensym_match_at_82 && _x2c_gensym_match_at_82 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_83 = _x2c_gensym_match_at_82 ->cdr) &&(_x2c_gensym_match_at_84 = _x2c_gensym_match_at_83 ->cdr) &&(Var_is(_x2c_gensym_match_at_84 -> car, 806120) &&(_x2c_gensym_match_at_85 = Var_list_payload(_x2c_gensym_match_at_84 -> car), 1)) && _x2c_gensym_match_at_85 && _x2c_gensym_match_at_85 ->car.u64 == 9224497936761817880ULL &&(_x2c_gensym_match_at_86 = _x2c_gensym_match_at_85 ->cdr) &&(Var_is(_x2c_gensym_match_at_86 -> car, 806120) &&(_x2c_gensym_match_at_87 = Var_list_payload(_x2c_gensym_match_at_86 -> car), 1)) && _x2c_gensym_match_at_87 && _x2c_gensym_match_at_87 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_88 = _x2c_gensym_match_at_87 ->cdr) &&(_x2c_gensym_match_at_89 = _x2c_gensym_match_at_88 ->cdr) &&(Var_is(_x2c_gensym_match_at_89 -> car, 806120) &&(_x2c_gensym_match_at_90 = Var_list_payload(_x2c_gensym_match_at_89 -> car), 1)) && _x2c_gensym_match_at_90 && _x2c_gensym_match_at_90 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_91 = _x2c_gensym_match_at_90 ->cdr) &&(Var_is(_x2c_gensym_match_at_91 -> car, 806120) &&(_x2c_gensym_match_at_92 = Var_list_payload(_x2c_gensym_match_at_91 -> car), 1)) && _x2c_gensym_match_at_92 && _x2c_gensym_match_at_92 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_93 = _x2c_gensym_match_at_92 ->cdr) &&(_x2c_gensym_match_at_94 = _x2c_gensym_match_at_93 ->cdr) && Var_equal(_x2c_gensym_match_at_94 -> car, Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(_139 -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) && !(_x2c_gensym_match_at_95 = _x2c_gensym_match_at_94 ->cdr) && !(_x2c_gensym_match_at_96 = _x2c_gensym_match_at_91 ->cdr) && !(_x2c_gensym_match_at_97 = _x2c_gensym_match_at_89 ->cdr) &&(_x2c_gensym_match_at_98 = _x2c_gensym_match_at_86 ->cdr) &&(Var_is(_x2c_gensym_match_at_98 -> car, 806120) &&(_x2c_gensym_match_at_99 = Var_list_payload(_x2c_gensym_match_at_98 -> car), 1)) && _x2c_gensym_match_at_99 && _x2c_gensym_match_at_99 ->car.u64 == 9224497936761721318ULL &&(_x2c_gensym_match_at_100 = _x2c_gensym_match_at_99 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_100 ->car, 1) &&(_x2c_gensym_match_at_101 = _x2c_gensym_match_at_100 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_101 ->car, 1) && !(_x2c_gensym_match_at_102 = _x2c_gensym_match_at_101 ->cdr) && !(_x2c_gensym_match_at_103 = _x2c_gensym_match_at_98 ->cdr) && !(_x2c_gensym_match_at_104 = _x2c_gensym_match_at_84 ->cdr) ||(Var_is(_x2c_gensym_match_at_81 -> car, 806120) &&(_x2c_gensym_match_at_105 = Var_list_payload(_x2c_gensym_match_at_81 -> car), 1)) && _x2c_gensym_match_at_105 && _x2c_gensym_match_at_105 ->car.u64 == 9224497936761817880ULL &&(_x2c_gensym_match_at_106 = _x2c_gensym_match_at_105 ->cdr) &&(Var_is(_x2c_gensym_match_at_106 -> car, 806120) &&(_x2c_gensym_match_at_107 = Var_list_payload(_x2c_gensym_match_at_106 -> car), 1)) && _x2c_gensym_match_at_107 && _x2c_gensym_match_at_107 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_108 = _x2c_gensym_match_at_107 ->cdr) &&(_x2c_gensym_match_at_109 = _x2c_gensym_match_at_108 ->cdr) &&(Var_is(_x2c_gensym_match_at_109 -> car, 806120) &&(_x2c_gensym_match_at_110 = Var_list_payload(_x2c_gensym_match_at_109 -> car), 1)) && _x2c_gensym_match_at_110 && _x2c_gensym_match_at_110 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_111 = _x2c_gensym_match_at_110 ->cdr) &&(Var_is(_x2c_gensym_match_at_111 -> car, 806120) &&(_x2c_gensym_match_at_112 = Var_list_payload(_x2c_gensym_match_at_111 -> car), 1)) && _x2c_gensym_match_at_112 && _x2c_gensym_match_at_112 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_113 = _x2c_gensym_match_at_112 ->cdr) &&(_x2c_gensym_match_at_114 = _x2c_gensym_match_at_113 ->cdr) && Var_equal(_x2c_gensym_match_at_114 -> car, Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(_139 -> cdr -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) && !(_x2c_gensym_match_at_115 = _x2c_gensym_match_at_114 ->cdr) && !(_x2c_gensym_match_at_116 = _x2c_gensym_match_at_111 ->cdr) && !(_x2c_gensym_match_at_117 = _x2c_gensym_match_at_109 ->cdr) &&(_x2c_gensym_match_at_118 = _x2c_gensym_match_at_106 ->cdr) &&(Var_is(_x2c_gensym_match_at_118 -> car, 806120) &&(_x2c_gensym_match_at_119 = Var_list_payload(_x2c_gensym_match_at_118 -> car), 1)) && _x2c_gensym_match_at_119 && _x2c_gensym_match_at_119 ->car.u64 == 9224497936761721318ULL &&(_x2c_gensym_match_at_120 = _x2c_gensym_match_at_119 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_120 ->car, 1) &&(_x2c_gensym_match_at_121 = _x2c_gensym_match_at_120 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_121 ->car, 1) && !(_x2c_gensym_match_at_122 = _x2c_gensym_match_at_121 ->cdr) && !(_x2c_gensym_match_at_123 = _x2c_gensym_match_at_118 ->cdr)) && !(_x2c_gensym_match_at_124 = _x2c_gensym_match_at_81 ->cdr)){{
         Var left;  left = x2c_match_value_0;  Var right;  right = x2c_match_value_1;  return _joined_constant(c, left, right);
       }
-      break; }}{List _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55, _x2c_gensym_match_at_56, _x2c_gensym_match_at_57, _x2c_gensym_match_at_58, _x2c_gensym_match_at_59, _x2c_gensym_match_at_60, _x2c_gensym_match_at_61, _x2c_gensym_match_at_62; Var x2c_match_value_0; if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_expr_7 ->cdr) &&(Var_is(_x2c_gensym_match_at_51 -> car, 806120) &&(_x2c_gensym_match_at_52 = Var_list_payload(_x2c_gensym_match_at_51 -> car), 1)) && _x2c_gensym_match_at_52 && Var_equal(_x2c_gensym_match_at_52 -> car, Var_list_payload(_96 -> cdr -> car) -> car) && !(_x2c_gensym_match_at_53 = _x2c_gensym_match_at_52 ->cdr) &&(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_51 ->cdr) &&(Var_is(_x2c_gensym_match_at_54 -> car, 806120) &&(_x2c_gensym_match_at_55 = Var_list_payload(_x2c_gensym_match_at_54 -> car), 1)) && _x2c_gensym_match_at_55 && _x2c_gensym_match_at_55 ->car.u64 == 9224497936761817880ULL &&(_x2c_gensym_match_at_56 = _x2c_gensym_match_at_55 ->cdr) && Var_equal(_x2c_gensym_match_at_56 -> car, Var_list_payload(_96 -> cdr -> cdr -> car) -> cdr -> car) &&(_x2c_gensym_match_at_57 = _x2c_gensym_match_at_56 ->cdr) &&(Var_is(_x2c_gensym_match_at_57 -> car, 806120) &&(_x2c_gensym_match_at_58 = Var_list_payload(_x2c_gensym_match_at_57 -> car), 1)) && _x2c_gensym_match_at_58 && _x2c_gensym_match_at_58 ->car.u64 == 9224497936761721318ULL &&(_x2c_gensym_match_at_59 = _x2c_gensym_match_at_58 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_59 ->car, 1) && !(_x2c_gensym_match_at_60 = _x2c_gensym_match_at_59 ->cdr) && !(_x2c_gensym_match_at_61 = _x2c_gensym_match_at_57 ->cdr) && !(_x2c_gensym_match_at_62 = _x2c_gensym_match_at_54 ->cdr)){{
+      break; }}{List _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83, _x2c_gensym_match_at_84, _x2c_gensym_match_at_85, _x2c_gensym_match_at_86, _x2c_gensym_match_at_87, _x2c_gensym_match_at_88, _x2c_gensym_match_at_89; Var x2c_match_value_0; if(_x2c_gensym_match_expr_10 && _x2c_gensym_match_expr_10 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_expr_10 ->cdr) &&(Var_is(_x2c_gensym_match_at_78 -> car, 806120) &&(_x2c_gensym_match_at_79 = Var_list_payload(_x2c_gensym_match_at_78 -> car), 1)) && _x2c_gensym_match_at_79 && Var_equal(_x2c_gensym_match_at_79 -> car, Var_list_payload(_152 -> cdr -> car) -> car) && !(_x2c_gensym_match_at_80 = _x2c_gensym_match_at_79 ->cdr) &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_78 ->cdr) &&(Var_is(_x2c_gensym_match_at_81 -> car, 806120) &&(_x2c_gensym_match_at_82 = Var_list_payload(_x2c_gensym_match_at_81 -> car), 1)) && _x2c_gensym_match_at_82 && _x2c_gensym_match_at_82 ->car.u64 == 9224497936761817880ULL &&(_x2c_gensym_match_at_83 = _x2c_gensym_match_at_82 ->cdr) && Var_equal(_x2c_gensym_match_at_83 -> car, Var_list_payload(_152 -> cdr -> cdr -> car) -> cdr -> car) &&(_x2c_gensym_match_at_84 = _x2c_gensym_match_at_83 ->cdr) &&(Var_is(_x2c_gensym_match_at_84 -> car, 806120) &&(_x2c_gensym_match_at_85 = Var_list_payload(_x2c_gensym_match_at_84 -> car), 1)) && _x2c_gensym_match_at_85 && _x2c_gensym_match_at_85 ->car.u64 == 9224497936761721318ULL &&(_x2c_gensym_match_at_86 = _x2c_gensym_match_at_85 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_86 ->car, 1) && !(_x2c_gensym_match_at_87 = _x2c_gensym_match_at_86 ->cdr) && !(_x2c_gensym_match_at_88 = _x2c_gensym_match_at_84 ->cdr) && !(_x2c_gensym_match_at_89 = _x2c_gensym_match_at_81 ->cdr)){{
         Var inner;  inner = x2c_match_value_0;  return _constant_leaf(c, Var_list_payload(inner));
       }
-      break; }}{List _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55, _x2c_gensym_match_at_56, _x2c_gensym_match_at_57, _x2c_gensym_match_at_58, _x2c_gensym_match_at_59, _x2c_gensym_match_at_60, _x2c_gensym_match_at_61, _x2c_gensym_match_at_62, _x2c_gensym_match_at_63, _x2c_gensym_match_at_64, _x2c_gensym_match_at_65, _x2c_gensym_match_at_66, _x2c_gensym_match_at_67, _x2c_gensym_match_at_68, _x2c_gensym_match_at_69, _x2c_gensym_match_at_70, _x2c_gensym_match_at_71, _x2c_gensym_match_at_72, _x2c_gensym_match_at_73, _x2c_gensym_match_at_74, _x2c_gensym_match_at_75, _x2c_gensym_match_at_76, _x2c_gensym_match_at_77, _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83, _x2c_gensym_match_at_84, _x2c_gensym_match_at_85, _x2c_gensym_match_at_86, _x2c_gensym_match_at_87, _x2c_gensym_match_at_88, _x2c_gensym_match_at_89, _x2c_gensym_match_at_90, _x2c_gensym_match_at_91, _x2c_gensym_match_at_92, _x2c_gensym_match_at_93, _x2c_gensym_match_at_94, _x2c_gensym_match_at_95; Var x2c_match_value_0; if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_expr_7 ->cdr) &&(Var_is(_x2c_gensym_match_at_51 -> car, 806120) &&(_x2c_gensym_match_at_52 = Var_list_payload(_x2c_gensym_match_at_51 -> car), 1)) && _x2c_gensym_match_at_52 && Var_equal(_x2c_gensym_match_at_52 -> car, Var_list_payload(_123 -> cdr -> car) -> car) && !(_x2c_gensym_match_at_53 = _x2c_gensym_match_at_52 ->cdr) &&(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_51 ->cdr) &&((Var_is(_x2c_gensym_match_at_54 -> car, 806120) &&(_x2c_gensym_match_at_55 = Var_list_payload(_x2c_gensym_match_at_54 -> car), 1)) && _x2c_gensym_match_at_55 && _x2c_gensym_match_at_55 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_56 = _x2c_gensym_match_at_55 ->cdr) &&(_x2c_gensym_match_at_57 = _x2c_gensym_match_at_56 ->cdr) &&(Var_is(_x2c_gensym_match_at_57 -> car, 806120) &&(_x2c_gensym_match_at_58 = Var_list_payload(_x2c_gensym_match_at_57 -> car), 1)) && _x2c_gensym_match_at_58 && _x2c_gensym_match_at_58 ->car.u64 == 9224497936761817880ULL &&(_x2c_gensym_match_at_59 = _x2c_gensym_match_at_58 ->cdr) &&(Var_is(_x2c_gensym_match_at_59 -> car, 806120) &&(_x2c_gensym_match_at_60 = Var_list_payload(_x2c_gensym_match_at_59 -> car), 1)) && _x2c_gensym_match_at_60 && _x2c_gensym_match_at_60 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_61 = _x2c_gensym_match_at_60 ->cdr) &&(_x2c_gensym_match_at_62 = _x2c_gensym_match_at_61 ->cdr) &&(Var_is(_x2c_gensym_match_at_62 -> car, 806120) &&(_x2c_gensym_match_at_63 = Var_list_payload(_x2c_gensym_match_at_62 -> car), 1)) && _x2c_gensym_match_at_63 && _x2c_gensym_match_at_63 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_64 = _x2c_gensym_match_at_63 ->cdr) &&(Var_is(_x2c_gensym_match_at_64 -> car, 806120) &&(_x2c_gensym_match_at_65 = Var_list_payload(_x2c_gensym_match_at_64 -> car), 1)) && _x2c_gensym_match_at_65 && _x2c_gensym_match_at_65 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_66 = _x2c_gensym_match_at_65 ->cdr) &&(_x2c_gensym_match_at_67 = _x2c_gensym_match_at_66 ->cdr) && Var_equal(_x2c_gensym_match_at_67 -> car, Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(_123 -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) && !(_x2c_gensym_match_at_68 = _x2c_gensym_match_at_67 ->cdr) && !(_x2c_gensym_match_at_69 = _x2c_gensym_match_at_64 ->cdr) && !(_x2c_gensym_match_at_70 = _x2c_gensym_match_at_62 ->cdr) &&(_x2c_gensym_match_at_71 = _x2c_gensym_match_at_59 ->cdr) &&(Var_is(_x2c_gensym_match_at_71 -> car, 806120) &&(_x2c_gensym_match_at_72 = Var_list_payload(_x2c_gensym_match_at_71 -> car), 1)) && _x2c_gensym_match_at_72 && _x2c_gensym_match_at_72 ->car.u64 == 9224497936761721318ULL &&(_x2c_gensym_match_at_73 = _x2c_gensym_match_at_72 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_73 ->car, 1) && !(_x2c_gensym_match_at_74 = _x2c_gensym_match_at_73 ->cdr) && !(_x2c_gensym_match_at_75 = _x2c_gensym_match_at_71 ->cdr) && !(_x2c_gensym_match_at_76 = _x2c_gensym_match_at_57 ->cdr) ||(Var_is(_x2c_gensym_match_at_54 -> car, 806120) &&(_x2c_gensym_match_at_77 = Var_list_payload(_x2c_gensym_match_at_54 -> car), 1)) && _x2c_gensym_match_at_77 && _x2c_gensym_match_at_77 ->car.u64 == 9224497936761817880ULL &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_at_77 ->cdr) &&(Var_is(_x2c_gensym_match_at_78 -> car, 806120) &&(_x2c_gensym_match_at_79 = Var_list_payload(_x2c_gensym_match_at_78 -> car), 1)) && _x2c_gensym_match_at_79 && _x2c_gensym_match_at_79 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_80 = _x2c_gensym_match_at_79 ->cdr) &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_80 ->cdr) &&(Var_is(_x2c_gensym_match_at_81 -> car, 806120) &&(_x2c_gensym_match_at_82 = Var_list_payload(_x2c_gensym_match_at_81 -> car), 1)) && _x2c_gensym_match_at_82 && _x2c_gensym_match_at_82 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_83 = _x2c_gensym_match_at_82 ->cdr) &&(Var_is(_x2c_gensym_match_at_83 -> car, 806120) &&(_x2c_gensym_match_at_84 = Var_list_payload(_x2c_gensym_match_at_83 -> car), 1)) && _x2c_gensym_match_at_84 && _x2c_gensym_match_at_84 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_85 = _x2c_gensym_match_at_84 ->cdr) &&(_x2c_gensym_match_at_86 = _x2c_gensym_match_at_85 ->cdr) && Var_equal(_x2c_gensym_match_at_86 -> car, Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(_123 -> cdr -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) && !(_x2c_gensym_match_at_87 = _x2c_gensym_match_at_86 ->cdr) && !(_x2c_gensym_match_at_88 = _x2c_gensym_match_at_83 ->cdr) && !(_x2c_gensym_match_at_89 = _x2c_gensym_match_at_81 ->cdr) &&(_x2c_gensym_match_at_90 = _x2c_gensym_match_at_78 ->cdr) &&(Var_is(_x2c_gensym_match_at_90 -> car, 806120) &&(_x2c_gensym_match_at_91 = Var_list_payload(_x2c_gensym_match_at_90 -> car), 1)) && _x2c_gensym_match_at_91 && _x2c_gensym_match_at_91 ->car.u64 == 9224497936761721318ULL &&(_x2c_gensym_match_at_92 = _x2c_gensym_match_at_91 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_92 ->car, 1) && !(_x2c_gensym_match_at_93 = _x2c_gensym_match_at_92 ->cdr) && !(_x2c_gensym_match_at_94 = _x2c_gensym_match_at_90 ->cdr)) && !(_x2c_gensym_match_at_95 = _x2c_gensym_match_at_54 ->cdr)){{
+      break; }}{List _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83, _x2c_gensym_match_at_84, _x2c_gensym_match_at_85, _x2c_gensym_match_at_86, _x2c_gensym_match_at_87, _x2c_gensym_match_at_88, _x2c_gensym_match_at_89, _x2c_gensym_match_at_90, _x2c_gensym_match_at_91, _x2c_gensym_match_at_92, _x2c_gensym_match_at_93, _x2c_gensym_match_at_94, _x2c_gensym_match_at_95, _x2c_gensym_match_at_96, _x2c_gensym_match_at_97, _x2c_gensym_match_at_98, _x2c_gensym_match_at_99, _x2c_gensym_match_at_100, _x2c_gensym_match_at_101, _x2c_gensym_match_at_102, _x2c_gensym_match_at_103, _x2c_gensym_match_at_104, _x2c_gensym_match_at_105, _x2c_gensym_match_at_106, _x2c_gensym_match_at_107, _x2c_gensym_match_at_108, _x2c_gensym_match_at_109, _x2c_gensym_match_at_110, _x2c_gensym_match_at_111, _x2c_gensym_match_at_112, _x2c_gensym_match_at_113, _x2c_gensym_match_at_114, _x2c_gensym_match_at_115, _x2c_gensym_match_at_116, _x2c_gensym_match_at_117, _x2c_gensym_match_at_118, _x2c_gensym_match_at_119, _x2c_gensym_match_at_120, _x2c_gensym_match_at_121, _x2c_gensym_match_at_122; Var x2c_match_value_0; if(_x2c_gensym_match_expr_10 && _x2c_gensym_match_expr_10 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_expr_10 ->cdr) &&(Var_is(_x2c_gensym_match_at_78 -> car, 806120) &&(_x2c_gensym_match_at_79 = Var_list_payload(_x2c_gensym_match_at_78 -> car), 1)) && _x2c_gensym_match_at_79 && Var_equal(_x2c_gensym_match_at_79 -> car, Var_list_payload(_178 -> cdr -> car) -> car) && !(_x2c_gensym_match_at_80 = _x2c_gensym_match_at_79 ->cdr) &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_78 ->cdr) &&((Var_is(_x2c_gensym_match_at_81 -> car, 806120) &&(_x2c_gensym_match_at_82 = Var_list_payload(_x2c_gensym_match_at_81 -> car), 1)) && _x2c_gensym_match_at_82 && _x2c_gensym_match_at_82 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_83 = _x2c_gensym_match_at_82 ->cdr) &&(_x2c_gensym_match_at_84 = _x2c_gensym_match_at_83 ->cdr) &&(Var_is(_x2c_gensym_match_at_84 -> car, 806120) &&(_x2c_gensym_match_at_85 = Var_list_payload(_x2c_gensym_match_at_84 -> car), 1)) && _x2c_gensym_match_at_85 && _x2c_gensym_match_at_85 ->car.u64 == 9224497936761817880ULL &&(_x2c_gensym_match_at_86 = _x2c_gensym_match_at_85 ->cdr) &&(Var_is(_x2c_gensym_match_at_86 -> car, 806120) &&(_x2c_gensym_match_at_87 = Var_list_payload(_x2c_gensym_match_at_86 -> car), 1)) && _x2c_gensym_match_at_87 && _x2c_gensym_match_at_87 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_88 = _x2c_gensym_match_at_87 ->cdr) &&(_x2c_gensym_match_at_89 = _x2c_gensym_match_at_88 ->cdr) &&(Var_is(_x2c_gensym_match_at_89 -> car, 806120) &&(_x2c_gensym_match_at_90 = Var_list_payload(_x2c_gensym_match_at_89 -> car), 1)) && _x2c_gensym_match_at_90 && _x2c_gensym_match_at_90 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_91 = _x2c_gensym_match_at_90 ->cdr) &&(Var_is(_x2c_gensym_match_at_91 -> car, 806120) &&(_x2c_gensym_match_at_92 = Var_list_payload(_x2c_gensym_match_at_91 -> car), 1)) && _x2c_gensym_match_at_92 && _x2c_gensym_match_at_92 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_93 = _x2c_gensym_match_at_92 ->cdr) &&(_x2c_gensym_match_at_94 = _x2c_gensym_match_at_93 ->cdr) && Var_equal(_x2c_gensym_match_at_94 -> car, Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(_178 -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) && !(_x2c_gensym_match_at_95 = _x2c_gensym_match_at_94 ->cdr) && !(_x2c_gensym_match_at_96 = _x2c_gensym_match_at_91 ->cdr) && !(_x2c_gensym_match_at_97 = _x2c_gensym_match_at_89 ->cdr) &&(_x2c_gensym_match_at_98 = _x2c_gensym_match_at_86 ->cdr) &&(Var_is(_x2c_gensym_match_at_98 -> car, 806120) &&(_x2c_gensym_match_at_99 = Var_list_payload(_x2c_gensym_match_at_98 -> car), 1)) && _x2c_gensym_match_at_99 && _x2c_gensym_match_at_99 ->car.u64 == 9224497936761721318ULL &&(_x2c_gensym_match_at_100 = _x2c_gensym_match_at_99 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_100 ->car, 1) && !(_x2c_gensym_match_at_101 = _x2c_gensym_match_at_100 ->cdr) && !(_x2c_gensym_match_at_102 = _x2c_gensym_match_at_98 ->cdr) && !(_x2c_gensym_match_at_103 = _x2c_gensym_match_at_84 ->cdr) ||(Var_is(_x2c_gensym_match_at_81 -> car, 806120) &&(_x2c_gensym_match_at_104 = Var_list_payload(_x2c_gensym_match_at_81 -> car), 1)) && _x2c_gensym_match_at_104 && _x2c_gensym_match_at_104 ->car.u64 == 9224497936761817880ULL &&(_x2c_gensym_match_at_105 = _x2c_gensym_match_at_104 ->cdr) &&(Var_is(_x2c_gensym_match_at_105 -> car, 806120) &&(_x2c_gensym_match_at_106 = Var_list_payload(_x2c_gensym_match_at_105 -> car), 1)) && _x2c_gensym_match_at_106 && _x2c_gensym_match_at_106 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_107 = _x2c_gensym_match_at_106 ->cdr) &&(_x2c_gensym_match_at_108 = _x2c_gensym_match_at_107 ->cdr) &&(Var_is(_x2c_gensym_match_at_108 -> car, 806120) &&(_x2c_gensym_match_at_109 = Var_list_payload(_x2c_gensym_match_at_108 -> car), 1)) && _x2c_gensym_match_at_109 && _x2c_gensym_match_at_109 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_110 = _x2c_gensym_match_at_109 ->cdr) &&(Var_is(_x2c_gensym_match_at_110 -> car, 806120) &&(_x2c_gensym_match_at_111 = Var_list_payload(_x2c_gensym_match_at_110 -> car), 1)) && _x2c_gensym_match_at_111 && _x2c_gensym_match_at_111 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_112 = _x2c_gensym_match_at_111 ->cdr) &&(_x2c_gensym_match_at_113 = _x2c_gensym_match_at_112 ->cdr) && Var_equal(_x2c_gensym_match_at_113 -> car, Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(_178 -> cdr -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) && !(_x2c_gensym_match_at_114 = _x2c_gensym_match_at_113 ->cdr) && !(_x2c_gensym_match_at_115 = _x2c_gensym_match_at_110 ->cdr) && !(_x2c_gensym_match_at_116 = _x2c_gensym_match_at_108 ->cdr) &&(_x2c_gensym_match_at_117 = _x2c_gensym_match_at_105 ->cdr) &&(Var_is(_x2c_gensym_match_at_117 -> car, 806120) &&(_x2c_gensym_match_at_118 = Var_list_payload(_x2c_gensym_match_at_117 -> car), 1)) && _x2c_gensym_match_at_118 && _x2c_gensym_match_at_118 ->car.u64 == 9224497936761721318ULL &&(_x2c_gensym_match_at_119 = _x2c_gensym_match_at_118 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_119 ->car, 1) && !(_x2c_gensym_match_at_120 = _x2c_gensym_match_at_119 ->cdr) && !(_x2c_gensym_match_at_121 = _x2c_gensym_match_at_117 ->cdr)) && !(_x2c_gensym_match_at_122 = _x2c_gensym_match_at_81 ->cdr)){{
         Var inner;  inner = x2c_match_value_0;  return _constant_leaf(c, Var_list_payload(inner));
       }
-      break; }}{List _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55, _x2c_gensym_match_at_56, _x2c_gensym_match_at_57, _x2c_gensym_match_at_58, _x2c_gensym_match_at_59; Var x2c_match_value_0; if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_expr_7 ->cdr) &&(Var_is(_x2c_gensym_match_at_51 -> car, 806120) &&(_x2c_gensym_match_at_52 = Var_list_payload(_x2c_gensym_match_at_51 -> car), 1)) && _x2c_gensym_match_at_52 && Var_equal(_x2c_gensym_match_at_52 -> car, Var_list_payload(_131 -> cdr -> car) -> car) && !(_x2c_gensym_match_at_53 = _x2c_gensym_match_at_52 ->cdr) &&(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_51 ->cdr) &&(Var_is(_x2c_gensym_match_at_54 -> car, 806120) &&(_x2c_gensym_match_at_55 = Var_list_payload(_x2c_gensym_match_at_54 -> car), 1)) && _x2c_gensym_match_at_55 && _x2c_gensym_match_at_55 ->car.u64 == 9224497963177709656ULL &&(_x2c_gensym_match_at_56 = _x2c_gensym_match_at_55 ->cdr) &&(_x2c_gensym_match_at_57 = _x2c_gensym_match_at_56 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_57 ->car, 1) && !(_x2c_gensym_match_at_58 = _x2c_gensym_match_at_57 ->cdr) && !(_x2c_gensym_match_at_59 = _x2c_gensym_match_at_54 ->cdr)){
+      break; }}{List _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83, _x2c_gensym_match_at_84, _x2c_gensym_match_at_85, _x2c_gensym_match_at_86; Var x2c_match_value_0; if(_x2c_gensym_match_expr_10 && _x2c_gensym_match_expr_10 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_expr_10 ->cdr) &&(Var_is(_x2c_gensym_match_at_78 -> car, 806120) &&(_x2c_gensym_match_at_79 = Var_list_payload(_x2c_gensym_match_at_78 -> car), 1)) && _x2c_gensym_match_at_79 && Var_equal(_x2c_gensym_match_at_79 -> car, Var_list_payload(_186 -> cdr -> car) -> car) && !(_x2c_gensym_match_at_80 = _x2c_gensym_match_at_79 ->cdr) &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_78 ->cdr) &&(Var_is(_x2c_gensym_match_at_81 -> car, 806120) &&(_x2c_gensym_match_at_82 = Var_list_payload(_x2c_gensym_match_at_81 -> car), 1)) && _x2c_gensym_match_at_82 && _x2c_gensym_match_at_82 ->car.u64 == 9224497963177709656ULL &&(_x2c_gensym_match_at_83 = _x2c_gensym_match_at_82 ->cdr) &&(_x2c_gensym_match_at_84 = _x2c_gensym_match_at_83 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_84 ->car, 1) && !(_x2c_gensym_match_at_85 = _x2c_gensym_match_at_84 ->cdr) && !(_x2c_gensym_match_at_86 = _x2c_gensym_match_at_81 ->cdr)){
         Var text;  text = x2c_match_value_0;  if(Var_is_row(text, 11, 7, 1)){
           return text;  break;
         }
 
       }
-      }{static MatchCaptureSite _x2c_gensym_match_site_0; if(x2c_match_site_try_capture(& _x2c_gensym_match_site_0, _x2c_gensym_match_expr_7, List_var(_138), & _x2c_gensym_match_capture_0)){Var x2c_match_value_0 =(_x2c_gensym_match_values_0[0]); {
+      }{static MatchCaptureSite _x2c_gensym_match_site_0; if(x2c_match_site_try_capture(& _x2c_gensym_match_site_0, _x2c_gensym_match_expr_10, List_var(_191), & _x2c_gensym_match_capture_0)){Var x2c_match_value_0 =(_x2c_gensym_match_values_0[0]); {
         Var text;  text = x2c_match_value_0;  if(Var_is_row(text, 11, 7, 1)){
           return Compiler_literal_text_value(Var_as_string(text));  break;
         }
 
       }
-      }}{List _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55, _x2c_gensym_match_at_56, _x2c_gensym_match_at_57; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_expr_7 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_51 ->car, 1) &&(_x2c_gensym_match_at_52 = _x2c_gensym_match_at_51 ->cdr) &&(Var_is(_x2c_gensym_match_at_52 -> car, 806120) &&(_x2c_gensym_match_at_53 = Var_list_payload(_x2c_gensym_match_at_52 -> car), 1)) && _x2c_gensym_match_at_53 && _x2c_gensym_match_at_53 ->car.u64 == 9224497963177709656ULL &&(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_53 ->cdr) &&(_x2c_gensym_match_at_55 = _x2c_gensym_match_at_54 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_55 ->car, 1) && !(_x2c_gensym_match_at_56 = _x2c_gensym_match_at_55 ->cdr) && !(_x2c_gensym_match_at_57 = _x2c_gensym_match_at_52 ->cdr)){
+      }}{List _x2c_gensym_match_at_78, _x2c_gensym_match_at_79, _x2c_gensym_match_at_80, _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83, _x2c_gensym_match_at_84; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_10 && _x2c_gensym_match_expr_10 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_expr_10 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_78 ->car, 1) &&(_x2c_gensym_match_at_79 = _x2c_gensym_match_at_78 ->cdr) &&(Var_is(_x2c_gensym_match_at_79 -> car, 806120) &&(_x2c_gensym_match_at_80 = Var_list_payload(_x2c_gensym_match_at_79 -> car), 1)) && _x2c_gensym_match_at_80 && _x2c_gensym_match_at_80 ->car.u64 == 9224497963177709656ULL &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_at_80 ->cdr) &&(_x2c_gensym_match_at_82 = _x2c_gensym_match_at_81 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_82 ->car, 1) && !(_x2c_gensym_match_at_83 = _x2c_gensym_match_at_82 ->cdr) && !(_x2c_gensym_match_at_84 = _x2c_gensym_match_at_79 ->cdr)){
         Var type;  type = x2c_match_value_0;  Var text;  text = x2c_match_value_1;  if(Var_is_row(text, 11, 7, 1)){
           return Type_numeric_literal_value((Var_type(type)), Var_as_string(text));  break;
         }
@@ -710,8 +1287,8 @@ static Var _joined_constant(Compiler c, Var left, Var right){
 }
 
 static List _string_literal(Compiler c, Type declared, Type type, String value){
-  if(! List_truth(Type_list(declared)) || type == _135) return cons(_2, cons(_136, cons(List_var(cons(_33, cons(_136, cons(String_var(Var_repr((String_var(value)))), NULL)))), NULL)));  if(type != _44) return NULL;  List literal = cons(_2, cons(_45, cons(List_var(cons(_33, cons(_45, cons(String_var(value), NULL)))), NULL)));  return({
-    Var _x2c_gensym_literal_part_2 = List_var(declared);  Var _x2c_gensym_literal_part_3 = List_var(Compiler_cache(c, cons(_139, cons(List_var(literal), NULL))));  cons(_2, cons(_x2c_gensym_literal_part_2, cons(_x2c_gensym_literal_part_3, NULL)));
+  if(! List_truth(Type_list(declared)) || type == _188) return cons(_34, cons(_189, cons(List_var(cons(_47, cons(_189, cons(String_var(Var_repr((String_var(value)))), NULL)))), NULL)));  if(type != _100) return NULL;  List literal = cons(_34, cons(_101, cons(List_var(cons(_47, cons(_101, cons(String_var(value), NULL)))), NULL)));  return({
+    Var _x2c_gensym_literal_part_9 = List_var(declared);  Var _x2c_gensym_literal_part_10 = List_var(Compiler_cache(c, cons(_192, cons(List_var(literal), NULL))));  cons(_34, cons(_x2c_gensym_literal_part_9, cons(_x2c_gensym_literal_part_10, NULL)));
   }
   );
 }
@@ -726,33 +1303,33 @@ static List _data_literal(Compiler c, Type declared, Var value, Token site){
 }
 
 static void _refuse(Compiler c, Var value, Token site){
-  Map marks = Map_new();  const Map _x2c_gensym_macro_acquired_2 = marks; {
-    _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_2 ={
+  Map marks = Map_new();  const Map _x2c_gensym_macro_acquired_5 = marks; {
+    _x2c_gensym_defer_env_5 _x2c_gensym_macro_environment_5 ={
       0
     }
-    ;  _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_2 =(const void *) & _x2c_gensym_macro_acquired_2;  X2CCleanup _x2c_gensym_defer_record_2 ={
-      .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_2
+    ;  _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_5 =(const void *) & _x2c_gensym_macro_acquired_5;  X2CCleanup _x2c_gensym_defer_record_5 ={
+      .fn = _x2c_gensym_defer_cleanup_5, .env = & _x2c_gensym_macro_environment_5
     }
-    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_2); {
+    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_5); {
       List problem = Var_independent_data_problem(value, marks);  if(List_truth(problem)) Compiler_report_error(c, 27335838, Var_as_string(List_car(problem)), site, Var_list_payload(List_cadr(problem)));
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
   }
 
 }
 
 static List _data_form(Compiler c, Var value){
-  if(Var_is_null(value)) return _150;  if(_immutable(value)){
-    if(Var_is_row(value, 9, 7, 4)) return Compiler_cache_literal_list(c, Var_list_payload(value));  return cons(_2, cons(_97, cons(List_var(Compiler_cache_literal_var(c, value)), NULL)));
+  if(Var_is_null(value)) return _203;  if(_immutable(value)){
+    if(Var_is_row(value, 9, 7, 4)) return Compiler_cache_literal_list(c, Var_list_payload(value));  return cons(_34, cons(_46, cons(List_var(Compiler_cache_literal_var(c, value)), NULL)));
   }
   if(Var_is_row(value, 9, 7, 4)) return _list_form(c, Var_list_payload(value));  if(Var_is(value, 3313778)) return _array_form(c, Var_array_payload(value));  if(! Var_is(value, 26720)) return NULL;  return _map_form(c, Var_map_payload(value));
 }
 
 static List _list_form(Compiler c, List value){
-  List tail = _152; {
-    Var item;  List _x2c_gensym_macro_object_0 = List_reverse(value);  List _x2c_gensym_macro_cursor_0 = _x2c_gensym_macro_object_0;  Var _x2c_gensym_macro_cursor_output_0;  while(List_try_next(_x2c_gensym_macro_object_0, &(_x2c_gensym_macro_cursor_0), &(_x2c_gensym_macro_cursor_output_0))){
-      item = _x2c_gensym_macro_cursor_output_0; {
-        List head = _data_form(c, item);  if(! List_truth(head)) return NULL;  tail = cons(_2, cons(_153, cons(List_var(cons(_154, cons(List_var(head), cons(List_var(tail), NULL)))), NULL)));
+  List tail = _205; {
+    Var item;  List _x2c_gensym_macro_object_10 = List_reverse(value);  List _x2c_gensym_macro_cursor_10 = _x2c_gensym_macro_object_10;  Var _x2c_gensym_macro_cursor_output_10;  while(List_try_next(_x2c_gensym_macro_object_10, &(_x2c_gensym_macro_cursor_10), &(_x2c_gensym_macro_cursor_output_10))){
+      item = _x2c_gensym_macro_cursor_output_10; {
+        List head = _data_form(c, item);  if(! List_truth(head)) return NULL;  tail = cons(_34, cons(_206, cons(List_var(cons(_207, cons(List_var(head), cons(List_var(tail), NULL)))), NULL)));
       }
 
     }
@@ -762,20 +1339,20 @@ static List _list_form(Compiler c, List value){
 }
 
 static List _array_form(Compiler c, Array value){
-  Array items = Array_new();  const Array _x2c_gensym_macro_acquired_3 = items; {
-    _x2c_gensym_defer_env_3 _x2c_gensym_macro_environment_3 ={
+  Array items = Array_new();  const Array _x2c_gensym_macro_acquired_6 = items; {
+    _x2c_gensym_defer_env_6 _x2c_gensym_macro_environment_6 ={
       0
     }
-    ;  _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_3 =(const void *) & _x2c_gensym_macro_acquired_3;  X2CCleanup _x2c_gensym_defer_record_3 ={
-      .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_3
+    ;  _x2c_gensym_macro_environment_6._x2c_gensym_defer_capture_6 =(const void *) & _x2c_gensym_macro_acquired_6;  X2CCleanup _x2c_gensym_defer_record_6 ={
+      .fn = _x2c_gensym_defer_cleanup_6, .env = & _x2c_gensym_macro_environment_6
     }
-    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_3); {
+    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_6); {
       {
-        Var item;  Array _x2c_gensym_macro_object_1 = value;  int _x2c_gensym_macro_cursor_1 = 0;  Var _x2c_gensym_macro_cursor_output_1;  while(Array_try_next(_x2c_gensym_macro_object_1, &(_x2c_gensym_macro_cursor_1), &(_x2c_gensym_macro_cursor_output_1))){
-          item = _x2c_gensym_macro_cursor_output_1; {
+        Var item;  Array _x2c_gensym_macro_object_11 = value;  int _x2c_gensym_macro_cursor_11 = 0;  Var _x2c_gensym_macro_cursor_output_11;  while(Array_try_next(_x2c_gensym_macro_object_11, &(_x2c_gensym_macro_cursor_11), &(_x2c_gensym_macro_cursor_output_11))){
+          item = _x2c_gensym_macro_cursor_output_11; {
             List code = _data_form(c, item);  if(! List_truth(code)){
-              List _x2c_gensym_return_value_4 = NULL; {
-                x2c_cleanup_leave(& _x2c_gensym_defer_record_3);  return _x2c_gensym_return_value_4;
+              List _x2c_gensym_return_value_6 = NULL; {
+                x2c_cleanup_leave(& _x2c_gensym_defer_record_6);  return _x2c_gensym_return_value_6;
               }
 
             }
@@ -786,69 +1363,69 @@ static List _array_form(Compiler c, Array value){
 
       }
       {
-        List _x2c_gensym_return_value_5 = cons(_2, cons(_155, cons(List_var(cons(_156, Array_list(items))), NULL))); {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);  return _x2c_gensym_return_value_5;
+        List _x2c_gensym_return_value_7 = cons(_34, cons(_208, cons(List_var(cons(_209, Array_list(items))), NULL))); {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_6);  return _x2c_gensym_return_value_7;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
   }
 
 }
 
 static List _map_form(Compiler c, Map map){
   Array keys = Array_new(); {
-    _x2c_gensym_defer_env_5 _x2c_gensym_macro_environment_5 ={
+    _x2c_gensym_defer_env_8 _x2c_gensym_macro_environment_8 ={
       0
     }
-    ;  _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_5 =(const void *) & keys;  X2CCleanup _x2c_gensym_defer_record_4 ={
-      .fn = _x2c_gensym_defer_cleanup_5, .env = & _x2c_gensym_macro_environment_5
+    ;  _x2c_gensym_macro_environment_8._x2c_gensym_defer_capture_8 =(const void *) & keys;  X2CCleanup _x2c_gensym_defer_record_7 ={
+      .fn = _x2c_gensym_defer_cleanup_8, .env = & _x2c_gensym_macro_environment_8
     }
-    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_4); {
+    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_7); {
       Array entries = Array_new(); {
-        _x2c_gensym_defer_env_4 _x2c_gensym_macro_environment_4 ={
+        _x2c_gensym_defer_env_7 _x2c_gensym_macro_environment_7 ={
           0
         }
-        ;  _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_4 =(const void *) & entries;  X2CCleanup _x2c_gensym_defer_record_5 ={
-          .fn = _x2c_gensym_defer_cleanup_4, .env = & _x2c_gensym_macro_environment_4
+        ;  _x2c_gensym_macro_environment_7._x2c_gensym_defer_capture_7 =(const void *) & entries;  X2CCleanup _x2c_gensym_defer_record_8 ={
+          .fn = _x2c_gensym_defer_cleanup_7, .env = & _x2c_gensym_macro_environment_7
         }
-        ;  x2c_cleanup_push(& _x2c_gensym_defer_record_5); {
+        ;  x2c_cleanup_push(& _x2c_gensym_defer_record_8); {
           {
-            Var key, item;  Map _x2c_gensym_macro_object_2 = map;  unsigned _x2c_gensym_macro_cursor_2 = 0;  Var _x2c_gensym_macro_cursor_output_2;  Var _x2c_gensym_macro_cursor_output_3;  while(Map_try_next(_x2c_gensym_macro_object_2, &(_x2c_gensym_macro_cursor_2), &(_x2c_gensym_macro_cursor_output_2), &(_x2c_gensym_macro_cursor_output_3))){
-              key = _x2c_gensym_macro_cursor_output_2;  item = _x2c_gensym_macro_cursor_output_3;  Array_push(keys, key);
+            Var key, item;  Map _x2c_gensym_macro_object_12 = map;  unsigned _x2c_gensym_macro_cursor_12 = 0;  Var _x2c_gensym_macro_cursor_output_12;  Var _x2c_gensym_macro_cursor_output_13;  while(Map_try_next(_x2c_gensym_macro_object_12, &(_x2c_gensym_macro_cursor_12), &(_x2c_gensym_macro_cursor_output_12), &(_x2c_gensym_macro_cursor_output_13))){
+              key = _x2c_gensym_macro_cursor_output_12;  item = _x2c_gensym_macro_cursor_output_13;  Array_push(keys, key);
             }
 
           }
           {
-            Var key;  Array _x2c_gensym_macro_object_3 = Array_sort(keys);  int _x2c_gensym_macro_cursor_3 = 0;  Var _x2c_gensym_macro_cursor_output_4;  while(Array_try_next(_x2c_gensym_macro_object_3, &(_x2c_gensym_macro_cursor_3), &(_x2c_gensym_macro_cursor_output_4))){
-              key = _x2c_gensym_macro_cursor_output_4; {
+            Var key;  Array _x2c_gensym_macro_object_13 = Array_sort(keys);  int _x2c_gensym_macro_cursor_13 = 0;  Var _x2c_gensym_macro_cursor_output_14;  while(Array_try_next(_x2c_gensym_macro_object_13, &(_x2c_gensym_macro_cursor_13), &(_x2c_gensym_macro_cursor_output_14))){
+              key = _x2c_gensym_macro_cursor_output_14; {
                 List key_code = _data_form(c, key);  List value_code = List_truth(key_code) ? _data_form(c, Map_getindex(map, key)) : NULL;  if(! List_truth(value_code)){
-                  List _x2c_gensym_return_value_6 = NULL; {
-                    x2c_cleanup_leave(& _x2c_gensym_defer_record_5);  x2c_cleanup_leave(& _x2c_gensym_defer_record_4);  return _x2c_gensym_return_value_6;
+                  List _x2c_gensym_return_value_8 = NULL; {
+                    x2c_cleanup_leave(& _x2c_gensym_defer_record_8);  x2c_cleanup_leave(& _x2c_gensym_defer_record_7);  return _x2c_gensym_return_value_8;
                   }
 
                 }
-                Array_push(entries, List_var(cons(_157, cons(List_var(key_code), cons(List_var(value_code), NULL)))));
+                Array_push(entries, List_var(cons(_210, cons(List_var(key_code), cons(List_var(value_code), NULL)))));
               }
 
             }
 
           }
           {
-            List _x2c_gensym_return_value_7 = cons(_2, cons(_158, cons(List_var(cons(_159, Array_list(entries))), NULL))); {
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_5);  x2c_cleanup_leave(& _x2c_gensym_defer_record_4);  return _x2c_gensym_return_value_7;
+            List _x2c_gensym_return_value_9 = cons(_34, cons(_211, cons(List_var(cons(_212, Array_list(entries))), NULL))); {
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_8);  x2c_cleanup_leave(& _x2c_gensym_defer_record_7);  return _x2c_gensym_return_value_9;
             }
 
           }
 
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+        x2c_cleanup_leave(& _x2c_gensym_defer_record_8);
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_7);
   }
 
 }
@@ -856,8 +1433,8 @@ static List _map_form(Compiler c, Map map){
 static int _immutable(Var value){
   if(Var_is_row(value, 9, 7, 4)){
     {
-      Var item;  List _x2c_gensym_macro_object_4 = Var_list(value);  List _x2c_gensym_macro_cursor_4 = _x2c_gensym_macro_object_4;  Var _x2c_gensym_macro_cursor_output_5;  while(List_try_next(_x2c_gensym_macro_object_4, &(_x2c_gensym_macro_cursor_4), &(_x2c_gensym_macro_cursor_output_5))){
-        item = _x2c_gensym_macro_cursor_output_5;  if(! _immutable(item)) return 0;
+      Var item;  List _x2c_gensym_macro_object_14 = Var_list(value);  List _x2c_gensym_macro_cursor_14 = _x2c_gensym_macro_object_14;  Var _x2c_gensym_macro_cursor_output_15;  while(List_try_next(_x2c_gensym_macro_object_14, &(_x2c_gensym_macro_cursor_14), &(_x2c_gensym_macro_cursor_output_15))){
+        item = _x2c_gensym_macro_cursor_output_15;  if(! _immutable(item)) return 0;
       }
 
     }
@@ -867,26 +1444,38 @@ static int _immutable(Var value){
 }
 
 static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0){
-  _x2c_gensym_defer_env_0 * _x2c_gensym_defer_data_0 =(_x2c_gensym_defer_env_0 *) _x2c_gensym_defer_opaque_0;  Buffer_cleanup((*(const Buffer *) _x2c_gensym_defer_data_0->_x2c_gensym_defer_capture_0));
+  _x2c_gensym_defer_env_0 * _x2c_gensym_defer_data_0 =(_x2c_gensym_defer_env_0 *) _x2c_gensym_defer_opaque_0;  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_0->_x2c_gensym_defer_capture_0));
 }
 
 static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1){
-  _x2c_gensym_defer_env_1 * _x2c_gensym_defer_data_1 =(_x2c_gensym_defer_env_1 *) _x2c_gensym_defer_opaque_1;  Buffer_cleanup((*(const Buffer *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1));
+  _x2c_gensym_defer_env_1 * _x2c_gensym_defer_data_1 =(_x2c_gensym_defer_env_1 *) _x2c_gensym_defer_opaque_1;  Block_cleanup((*(const Block *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1));
 }
 
 static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2){
-  _x2c_gensym_defer_env_2 * _x2c_gensym_defer_data_2 =(_x2c_gensym_defer_env_2 *) _x2c_gensym_defer_opaque_2;  Map_cleanup((*(const Map *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_2));
+  _x2c_gensym_defer_env_2 * _x2c_gensym_defer_data_2 =(_x2c_gensym_defer_env_2 *) _x2c_gensym_defer_opaque_2;  Block_cleanup((*(const Block *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_2));
 }
 
 static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
-  _x2c_gensym_defer_env_3 * _x2c_gensym_defer_data_3 =(_x2c_gensym_defer_env_3 *) _x2c_gensym_defer_opaque_3;  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_3));
+  _x2c_gensym_defer_env_3 * _x2c_gensym_defer_data_3 =(_x2c_gensym_defer_env_3 *) _x2c_gensym_defer_opaque_3;  Block_cleanup((*(const Block *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_3));
 }
 
 static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4){
-  _x2c_gensym_defer_env_4 * _x2c_gensym_defer_data_4 =(_x2c_gensym_defer_env_4 *) _x2c_gensym_defer_opaque_4;  Array_cleanup((*(Array *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_4));
+  _x2c_gensym_defer_env_4 * _x2c_gensym_defer_data_4 =(_x2c_gensym_defer_env_4 *) _x2c_gensym_defer_opaque_4;  Buffer_cleanup((*(const Buffer *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_4));
 }
 
 static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5){
-  _x2c_gensym_defer_env_5 * _x2c_gensym_defer_data_5 =(_x2c_gensym_defer_env_5 *) _x2c_gensym_defer_opaque_5;  Array_cleanup((*(Array *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_5));
+  _x2c_gensym_defer_env_5 * _x2c_gensym_defer_data_5 =(_x2c_gensym_defer_env_5 *) _x2c_gensym_defer_opaque_5;  Map_cleanup((*(const Map *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_5));
+}
+
+static void _x2c_gensym_defer_cleanup_6(void * _x2c_gensym_defer_opaque_6){
+  _x2c_gensym_defer_env_6 * _x2c_gensym_defer_data_6 =(_x2c_gensym_defer_env_6 *) _x2c_gensym_defer_opaque_6;  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_6));
+}
+
+static void _x2c_gensym_defer_cleanup_7(void * _x2c_gensym_defer_opaque_7){
+  _x2c_gensym_defer_env_7 * _x2c_gensym_defer_data_7 =(_x2c_gensym_defer_env_7 *) _x2c_gensym_defer_opaque_7;  Array_cleanup((*(Array *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_7));
+}
+
+static void _x2c_gensym_defer_cleanup_8(void * _x2c_gensym_defer_opaque_8){
+  _x2c_gensym_defer_env_8 * _x2c_gensym_defer_data_8 =(_x2c_gensym_defer_env_8 *) _x2c_gensym_defer_opaque_8;  Array_cleanup((*(Array *) _x2c_gensym_defer_data_8->_x2c_gensym_defer_capture_8));
 }
 

@@ -39,11 +39,11 @@ typedef struct ToolRun{
 #include <unistd.h>
 #include "report.h"
 #include "utils.h"
-static List _128, _126, _125, _123, _121, _117, _68, _65, _58, _57, _33, _30, _29, _28, _27, _26;
+static List _134, _132, _131, _129, _127, _123, _74, _71, _64, _63, _39, _36, _35, _34, _33, _32;
 
-static String _137, _136, _135, _134, _133, _132, _131, _130, _129, _119, _115, _113, _111, _109, _107, _105, _103, _101, _99, _97, _95, _93, _91, _89, _87, _85, _83, _81, _79, _77, _75, _73, _71, _70, _69, _66, _63, _62, _61, _60, _59, _55, _53, _51, _49, _48, _47, _46, _45, _44, _43, _42, _41, _40, _39, _38, _37, _36, _35, _34, _31, _24, _22, _20, _18, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
+static String _143, _142, _141, _140, _139, _138, _137, _136, _135, _125, _121, _119, _117, _115, _113, _111, _109, _107, _105, _103, _101, _99, _97, _95, _93, _91, _89, _87, _85, _83, _81, _79, _77, _76, _75, _72, _69, _68, _67, _66, _65, _61, _59, _57, _55, _54, _53, _52, _51, _50, _49, _48, _47, _46, _45, _44, _43, _42, _41, _40, _37, _30, _28, _26, _24, _22, _21, _20, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
 
-static Var _127, _124, _122, _120, _118, _116, _114, _112, _110, _108, _106, _104, _102, _100, _98, _96, _94, _92, _90, _88, _86, _84, _82, _80, _78, _76, _74, _72, _67, _64, _56, _54, _52, _50, _32, _25, _23, _21, _19, _17;
+static Var _133, _130, _128, _126, _124, _122, _120, _118, _116, _114, _112, _110, _108, _106, _104, _102, _100, _98, _96, _94, _92, _90, _88, _86, _84, _82, _80, _78, _73, _70, _62, _60, _58, _56, _38, _31, _29, _27, _25, _23;
 
 static int _init_guard_ = 0;
 
@@ -100,7 +100,7 @@ static Func _x2c_gensym_func_handle_0;
 
 
 
-_x2c_gensym_initializer_choice_242786A8_0((_x2c_gensym_func_handle_0 = x2c_func_shared(_x2c_gensym_func_adapt_0, _128)))
+_x2c_gensym_initializer_choice_242786A8_0((_x2c_gensym_func_handle_0 = x2c_func_shared(_x2c_gensym_func_adapt_0, _134)))
 typedef struct _x2c_gensym_lambda_context_0{
   Var c0;
 }
@@ -125,133 +125,139 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _8 = String_new("-E");
   _9 = String_new("rcs");
   _10 = String_new("-lm");
-  _11 = String_new(" failed with status ");
-  _12 = String_new("-fkeep-system-includes");
-  _13 = String_new("-ftrack-macro-expansion=0");
-  _14 = String_new("/cpp.d");
-  _15 = String_new("");
-  _16 = String_new("-E");
-  _17 = String_var(_16);
-  _18 = String_new("-v");
-  _19 = String_var(_18);
-  _20 = String_new("-x");
-  _21 = String_var(_20);
-  _22 = String_new("c");
+  _11 = String_new("-Wl,-force_load,");
+  _12 = String_new("-Wl,-export_dynamic");
+  _13 = String_new("-rdynamic");
+  _14 = String_new("-Wl,--whole-archive");
+  _15 = String_new("-Wl,--no-whole-archive");
+  _16 = String_new("-ldl");
+  _17 = String_new(" failed with status ");
+  _18 = String_new("-fkeep-system-includes");
+  _19 = String_new("-ftrack-macro-expansion=0");
+  _20 = String_new("/cpp.d");
+  _21 = String_new("");
+  _22 = String_new("-E");
   _23 = String_var(_22);
-  _24 = String_new("/dev/null");
+  _24 = String_new("-v");
   _25 = String_var(_24);
-  _26 = cons(_25, NULL);
-  _27 = cons(_23, _26);
-  _28 = cons(_21, _27);
-  _29 = cons(_19, _28);
-  _30 = cons(_17, _29);
-  _31 = String_new("-print-search-dirs");
-  _32 = String_var(_31);
-  _33 = cons(_32, NULL);
-  _34 = String_new("CC");
-  _35 = String_new("AR");
-  _36 = String_new("ar");
-  _37 = String_new("select an archiver with --ar, X2C_AR, or AR");
-  _38 = String_new("select a C compiler with --cc, X2C_CC, or CC");
-  _39 = String_new("X2C_");
-  _40 = String_new("/lib/x2c/toolchain");
-  _41 = String_new("=");
-  _42 = String_new(".");
-  _43 = String_new("/include/x2c");
-  _44 = String_new("/lib/libx2c.a");
-  _45 = String_new("/libx2c.a");
-  _46 = String_new("/builds/0/libx2c.a");
-  _47 = String_new("-fsigned-char");
-  _48 = String_new("-iquote");
-  _49 = String_new("-bundle");
-  _50 = String_var(_49);
-  _51 = String_new("-bundle_loader");
-  _52 = String_var(_51);
-  _53 = String_new("-shared");
-  _54 = String_var(_53);
-  _55 = String_new("-Wl,-Bsymbolic-functions");
+  _26 = String_new("-x");
+  _27 = String_var(_26);
+  _28 = String_new("c");
+  _29 = String_var(_28);
+  _30 = String_new("/dev/null");
+  _31 = String_var(_30);
+  _32 = cons(_31, NULL);
+  _33 = cons(_29, _32);
+  _34 = cons(_27, _33);
+  _35 = cons(_25, _34);
+  _36 = cons(_23, _35);
+  _37 = String_new("-print-search-dirs");
+  _38 = String_var(_37);
+  _39 = cons(_38, NULL);
+  _40 = String_new("CC");
+  _41 = String_new("AR");
+  _42 = String_new("ar");
+  _43 = String_new("select an archiver with --ar, X2C_AR, or AR");
+  _44 = String_new("select a C compiler with --cc, X2C_CC, or CC");
+  _45 = String_new("X2C_");
+  _46 = String_new("/lib/x2c/toolchain");
+  _47 = String_new("=");
+  _48 = String_new(".");
+  _49 = String_new("/include/x2c");
+  _50 = String_new("/lib/libx2c.a");
+  _51 = String_new("/libx2c.a");
+  _52 = String_new("/builds/0/libx2c.a");
+  _53 = String_new("-fsigned-char");
+  _54 = String_new("-iquote");
+  _55 = String_new("-bundle");
   _56 = String_var(_55);
-  _57 = cons(_56, NULL);
-  _58 = cons(_54, _57);
-  _59 = String_new("cannot run \'");
-  _60 = String_new("\': ");
-  _61 = String_new("x2c: error: ");
-  _62 = String_new("\n");
-  _63 = String_new("-fkeep-system-includes");
-  _64 = String_var(_63);
-  _65 = cons(_64, NULL);
-  _66 = String_new("-ftrack-macro-expansion=0");
-  _67 = String_var(_66);
-  _68 = cons(_67, NULL);
-  _69 = String_new("-I");
-  _70 = String_new("-idirafter");
-  _71 = String_new("-imacros");
-  _72 = String_var(_71);
-  _73 = String_new("-D__asm(x)=");
-  _74 = String_var(_73);
-  _75 = String_new("-D__asm__(x)=");
-  _76 = String_var(_75);
-  _77 = String_new("-D__attribute__(x)=");
+  _57 = String_new("-bundle_loader");
+  _58 = String_var(_57);
+  _59 = String_new("-shared");
+  _60 = String_var(_59);
+  _61 = String_new("-Wl,-Bsymbolic-functions");
+  _62 = String_var(_61);
+  _63 = cons(_62, NULL);
+  _64 = cons(_60, _63);
+  _65 = String_new("cannot run \'");
+  _66 = String_new("\': ");
+  _67 = String_new("x2c: error: ");
+  _68 = String_new("\n");
+  _69 = String_new("-fkeep-system-includes");
+  _70 = String_var(_69);
+  _71 = cons(_70, NULL);
+  _72 = String_new("-ftrack-macro-expansion=0");
+  _73 = String_var(_72);
+  _74 = cons(_73, NULL);
+  _75 = String_new("-I");
+  _76 = String_new("-idirafter");
+  _77 = String_new("-imacros");
   _78 = String_var(_77);
-  _79 = String_new("-D__format__(x)=");
+  _79 = String_new("-D__asm(x)=");
   _80 = String_var(_79);
-  _81 = String_new("-D__printf__(x)=");
+  _81 = String_new("-D__asm__(x)=");
   _82 = String_var(_81);
-  _83 = String_new("-D__inline__=");
+  _83 = String_new("-D__attribute__(x)=");
   _84 = String_var(_83);
-  _85 = String_new("-D__inline=");
+  _85 = String_new("-D__format__(x)=");
   _86 = String_var(_85);
-  _87 = String_new("-D_Nullable=");
+  _87 = String_new("-D__printf__(x)=");
   _88 = String_var(_87);
-  _89 = String_new("-D_Nonnull=");
+  _89 = String_new("-D__inline__=");
   _90 = String_var(_89);
-  _91 = String_new("-DX2CCPP");
+  _91 = String_new("-D__inline=");
   _92 = String_var(_91);
-  _93 = String_new("-D__restrict=");
+  _93 = String_new("-D_Nullable=");
   _94 = String_var(_93);
-  _95 = String_new("-D__extension__=");
+  _95 = String_new("-D_Nonnull=");
   _96 = String_var(_95);
-  _97 = String_new("-Wno-unicode");
+  _97 = String_new("-DX2CCPP");
   _98 = String_var(_97);
-  _99 = String_new("-Wno-invalid-pp-token");
+  _99 = String_new("-D__restrict=");
   _100 = String_var(_99);
-  _101 = String_new("-I");
+  _101 = String_new("-D__extension__=");
   _102 = String_var(_101);
-  _103 = String_new(".");
+  _103 = String_new("-Wno-unicode");
   _104 = String_var(_103);
-  _105 = String_new("-MMD");
+  _105 = String_new("-Wno-invalid-pp-token");
   _106 = String_var(_105);
-  _107 = String_new("-MF");
+  _107 = String_new("-I");
   _108 = String_var(_107);
-  _109 = String_new("-MT");
+  _109 = String_new(".");
   _110 = String_var(_109);
-  _111 = String_new("x2c-dependencies");
+  _111 = String_new("-MMD");
   _112 = String_var(_111);
-  _113 = String_new("-include");
+  _113 = String_new("-MF");
   _114 = String_var(_113);
-  _115 = String_new("-");
+  _115 = String_new("-MT");
   _116 = String_var(_115);
-  _117 = cons(_116, NULL);
-  _118 = Symbol_var(437126);
-  _119 = String_new("Var");
+  _117 = String_new("x2c-dependencies");
+  _118 = String_var(_117);
+  _119 = String_new("-include");
   _120 = String_var(_119);
-  _121 = cons(_120, NULL);
-  _122 = List_var(_121);
+  _121 = String_new("-");
+  _122 = String_var(_121);
   _123 = cons(_122, NULL);
-  _124 = List_var(_123);
-  _125 = cons(_124, NULL);
-  _126 = cons(_118, _125);
-  _127 = List_var(_126);
-  _128 = cons(_127, _121);
-  _129 = String_new("End of search list");
-  _130 = String_new("search starts here");
-  _131 = String_new(" ");
-  _132 = String_new(" (");
-  _133 = String_new("/include");
-  _134 = String_new("lib");
-  _135 = String_new("libraries: ");
-  _136 = String_new("=");
-  _137 = String_new(":");
+  _124 = Symbol_var(437126);
+  _125 = String_new("Var");
+  _126 = String_var(_125);
+  _127 = cons(_126, NULL);
+  _128 = List_var(_127);
+  _129 = cons(_128, NULL);
+  _130 = List_var(_129);
+  _131 = cons(_130, NULL);
+  _132 = cons(_124, _131);
+  _133 = List_var(_132);
+  _134 = cons(_133, _127);
+  _135 = String_new("End of search list");
+  _136 = String_new("search starts here");
+  _137 = String_new(" ");
+  _138 = String_new(" (");
+  _139 = String_new("/include");
+  _140 = String_new("lib");
+  _141 = String_new("libraries: ");
+  _142 = String_new("=");
+  _143 = String_new(":");
   _x2c_gensym_static_initialize_0();
 }
 
@@ -306,6 +312,16 @@ ToolAction Toolchain_archive_action(Toolchain t, String output, List objects){
 ToolAction Toolchain_link_action(Toolchain t, String output, List inputs){
   if(! _init_guard_) _file_init_();
   return _action(t, 805782, cons(String_var(t -> cc), List_append(inputs, List_append(t -> ld_args, cons(String_var(t -> runtime_lib), cons(String_var(_10), cons(String_var(_7), cons(String_var(output), NULL))))))));
+}
+
+ToolAction Toolchain_runtime_host_action(Toolchain t, String output, List inputs){
+  if(! _init_guard_) _file_init_();
+#ifdef __APPLE__
+  List runtime = cons(String_var(String_join(NULL, cons(String_var(_11), cons(String_var(t -> runtime_lib), NULL)))), cons(String_var(_12), NULL));
+#else
+  List runtime = cons(String_var(_13), cons(String_var(_14), cons(String_var(t -> runtime_lib), cons(String_var(_15), cons(String_var(_16), NULL)))));
+#endif
+  return _action(t, 805782, cons(String_var(t -> cc), List_append(inputs, List_append(t -> ld_args, List_append(runtime, cons(String_var(_10), cons(String_var(_7), cons(String_var(output), NULL))))))));
 }
 
 ToolAction Toolchain_module_action(Toolchain t, String output, List inputs, String loader){
@@ -368,7 +384,7 @@ int ToolRun_wait(ToolRun execution){
   if(String_truth(job -> output_text)) fputs(job -> output_text, stderr);
   if(String_truth(job -> errors_text)) fputs(job -> errors_text, stderr);
   if(status && action -> report) Diagnostics_driver_report(({
-    Var _x2c_gensym_literal_part_6 = String_var(Symbol_str(action -> phase));  String_join(NULL, cons(_x2c_gensym_literal_part_6, cons(String_var(_11), cons(String_var(int_str(status)), NULL))));
+    Var _x2c_gensym_literal_part_6 = String_var(Symbol_str(action -> phase));  String_join(NULL, cons(_x2c_gensym_literal_part_6, cons(String_var(_17), cons(String_var(int_str(status)), NULL))));
   }
   ), NULL);
   return status;
@@ -385,13 +401,13 @@ int Toolchain_preprocess(Toolchain t, const char * fname, List include_dirs, con
   (* errors) = NULL;
   (* dependencies) = NULL;
   if(! fname) return - 1;
-  if(! t -> keep_system_includes) t -> keep_system_includes = _accepts(t -> cc, _12);
-  if(! t -> inline_macro_expansions) t -> inline_macro_expansions = _accepts(t -> cc, _13);
+  if(! t -> keep_system_includes) t -> keep_system_includes = _accepts(t -> cc, _18);
+  if(! t -> inline_macro_expansions) t -> inline_macro_expansions = _accepts(t -> cc, _19);
   Path scratch = Path_temp_dir();
-  String depfile = String_join(NULL, cons(String_var(scratch), cons(String_var(_14), NULL)));
+  String depfile = String_join(NULL, cons(String_var(scratch), cons(String_var(_20), NULL)));
   List arguments = _cpp_arguments(t, include_dirs, String_new(imacros), depfile, String_new(fname));
   if(t -> verbose) _print_action(1165861522189542, arguments);
-  Job command = Job_options(_captured(arguments), Map_update_n(Map_new(), 1, Symbol_var(19826024), String_var(_15)));
+  Job command = Job_options(_captured(arguments), Map_update_n(Map_new(), 1, Symbol_var(19826024), String_var(_21)));
   int status = _capture(command, Var_as_string(List_car(arguments)), &((* output)), &((* errors)));
   {
     ExceptionFrame _x2c_gensym_exception_frame_0;
@@ -444,9 +460,9 @@ List Toolchain_search_directories(Toolchain t){
   Array directories = Array_new();
   List flags = t -> cc_args;
   String output = NULL, errors = NULL;
-  List search = cons(String_var(t -> cc), List_append(flags, _30));
+  List search = cons(String_var(t -> cc), List_append(flags, _36));
   if(! tool_capture(search, &(output), &(errors))) _add_include_directories(directories, errors);
-  List arguments = cons(String_var(t -> cc), List_append(flags, _33));
+  List arguments = cons(String_var(t -> cc), List_append(flags, _39));
   if(! tool_capture(arguments, &(output), &(errors))) _add_library_directories(directories, output);
   return Array_list_free(directories);
 }
@@ -458,23 +474,23 @@ int tool_capture(List arguments, String * output, String * errors){
 
 static Toolchain _toolchain(String cc, String ar){
   Toolchain t = xcalloc(1, sizeof(struct Toolchain));
-  t -> cc = _tool(cc, _34, _1);
-  t -> ar = _tool(ar, _35, _36);
+  t -> cc = _tool(cc, _40, _1);
+  t -> ar = _tool(ar, _41, _42);
   _layout(t);
   return t;
 }
 
 static String _tool_selection(Symbol phase){
   switch(phase){
-    case 3362278794 : return _37;
-    case 7477414666 : case 1165861522189542 : case 805782 : return _38;
+    case 3362278794 : return _43;
+    case 7477414666 : case 1165861522189542 : case 805782 : return _44;
   }
   return NULL;
 }
 
 static String _tool(String explicit, String name, String fallback){
   if(String_truth(explicit)) return explicit;
-  String value = Env_get(String_join(NULL, cons(String_var(_39), cons(String_var(name), NULL))));
+  String value = Env_get(String_join(NULL, cons(String_var(_45), cons(String_var(name), NULL))));
   if(! String_truth(value)) value = Env_get(name);
   if(! String_truth(value)) value = _recorded_tool(name);
   return String_truth(value) ? value : fallback;
@@ -497,7 +513,7 @@ static String _recorded_tool(String name){
     }
     volatile ErrorHandler _x2c_gensym_error_handler_1 = x2c_error_catch_site_push(& _x2c_gensym_exception_frame_1, & _x2c_gensym_macro_site_1, _x2c_gensym_macro_patterns_1);
     x2c_exception_push(& _x2c_gensym_exception_frame_1);
-    if(! sigsetjmp(_x2c_gensym_exception_frame_1.env, 0)) record = Path_read_text(String_join(NULL, cons(String_var(home), cons(String_var(_40), NULL))));
+    if(! sigsetjmp(_x2c_gensym_exception_frame_1.env, 0)) record = Path_read_text(String_join(NULL, cons(String_var(home), cons(String_var(_46), NULL))));
     else{
       x2c_exception_landed(& _x2c_gensym_exception_frame_1);
       if(x2c_exception_is_error_target(& _x2c_gensym_exception_frame_1)){
@@ -531,7 +547,7 @@ static String _recorded_tool(String name){
     Var _x2c_gensym_macro_cursor_output_0;
     while(List_try_next(_x2c_gensym_macro_object_0, &(_x2c_gensym_macro_cursor_0), &(_x2c_gensym_macro_cursor_output_0))){
       line = Var_as_string(_x2c_gensym_macro_cursor_output_0);
-      if(String_startswith(line, cons(String_var(String_join(NULL, cons(String_var(name), cons(String_var(_41), NULL)))), NULL))) return String_remove_prefix(line, String_join(NULL, cons(String_var(name), cons(String_var(_41), NULL))));
+      if(String_startswith(line, cons(String_var(String_join(NULL, cons(String_var(name), cons(String_var(_47), NULL)))), NULL))) return String_remove_prefix(line, String_join(NULL, cons(String_var(name), cons(String_var(_47), NULL))));
     }
 
   }
@@ -542,12 +558,12 @@ static void _layout(Toolchain t){
   String home = Compiler_home_dir(), stage = Compiler_stage_dir();
   String bootstrap = Compiler_bootstrap_runtime_dir();
   String executable = Compiler_driver_executable(), prefix = home;
-  if(! String_truth(prefix)) prefix = Path_dirname(String_truth(executable) ? Path_dirname(executable) : _42);
-  t -> include_dir = String_join(NULL, cons(String_var(prefix), cons(String_var(_43), NULL)));
-  t -> runtime_lib = String_join(NULL, cons(String_var(prefix), cons(String_var(_44), NULL)));
-  if(String_truth(stage)) t -> runtime_lib = String_join(NULL, cons(String_var(stage), cons(String_var(_45), NULL)));
-  else if(String_truth(bootstrap)) t -> runtime_lib = String_join(NULL, cons(String_var(bootstrap), cons(String_var(_45), NULL)));
-  else if(String_truth(home) && ! Path_is_file(t -> runtime_lib)) t -> runtime_lib = String_join(NULL, cons(String_var(home), cons(String_var(_46), NULL)));
+  if(! String_truth(prefix)) prefix = Path_dirname(String_truth(executable) ? Path_dirname(executable) : _48);
+  t -> include_dir = String_join(NULL, cons(String_var(prefix), cons(String_var(_49), NULL)));
+  t -> runtime_lib = String_join(NULL, cons(String_var(prefix), cons(String_var(_50), NULL)));
+  if(String_truth(stage)) t -> runtime_lib = String_join(NULL, cons(String_var(stage), cons(String_var(_51), NULL)));
+  else if(String_truth(bootstrap)) t -> runtime_lib = String_join(NULL, cons(String_var(bootstrap), cons(String_var(_51), NULL)));
+  else if(String_truth(home) && ! Path_is_file(t -> runtime_lib)) t -> runtime_lib = String_join(NULL, cons(String_var(home), cons(String_var(_52), NULL)));
 }
 
 static ToolAction _action(Toolchain t, Symbol phase, List arguments){
@@ -556,16 +572,16 @@ static ToolAction _action(Toolchain t, Symbol phase, List arguments){
 
 static List _compile_arguments(Toolchain t, List gen_dirs){
   return({
-    Var _x2c_gensym_literal_part_7 = String_var(t -> cc);  List _x2c_gensym_literal_part_8 = List_flatten(List_map(gen_dirs, _x2c_gensym_func_handle_0));  cons(_x2c_gensym_literal_part_7, cons(String_var(_47), List_append(_x2c_gensym_literal_part_8, cons(String_var(_48), cons(String_var(t -> include_dir), t -> cc_args)))));
+    Var _x2c_gensym_literal_part_7 = String_var(t -> cc);  List _x2c_gensym_literal_part_8 = List_flatten(List_map(gen_dirs, _x2c_gensym_func_handle_0));  cons(_x2c_gensym_literal_part_7, cons(String_var(_53), List_append(_x2c_gensym_literal_part_8, cons(String_var(_54), cons(String_var(t -> include_dir), t -> cc_args)))));
   }
   );
 }
 
 static List _module_shape(String loader){
 #ifdef __APPLE__
-  return cons(_50, cons(_52, cons(String_var(loader), NULL)));
+  return cons(_56, cons(_58, cons(String_var(loader), NULL)));
 #else
-  return _58;
+  return _64;
 #endif
 
 }
@@ -600,9 +616,9 @@ static Job _start_tool(Job command, String program, String * failure){
           List volatile detail;
           detail = Var_list_payload(x2c_error_catch_capture(_x2c_gensym_error_handler_2, 0));
           {
-            long error = Var_long_at(List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/toolchain.x",.function = "_start_tool",.line = 399}; & _x2c_gensym_error_site_0; }));
+            long error = Var_long_at(List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/toolchain.x",.function = "_start_tool",.line = 412}; & _x2c_gensym_error_site_0; }));
             (* failure) =({
-              Var _x2c_gensym_literal_part_9 = String_var(program);  Var _x2c_gensym_literal_part_10 = String_var(String_new(strerror((int) error)));  String_join(NULL, cons(String_var(_59), cons(_x2c_gensym_literal_part_9, cons(String_var(_60), cons(_x2c_gensym_literal_part_10, NULL)))));
+              Var _x2c_gensym_literal_part_9 = String_var(program);  Var _x2c_gensym_literal_part_10 = String_var(String_new(strerror((int) error)));  String_join(NULL, cons(String_var(_65), cons(_x2c_gensym_literal_part_9, cons(String_var(_66), cons(_x2c_gensym_literal_part_10, NULL)))));
             }
             );
           }
@@ -691,14 +707,14 @@ static int _shell_safe(String argument){
 
 static int _accepts(String cc, String option){
   String output = NULL, errors = NULL;
-  List probe = cons(String_var(cc), cons(_17, cons(_21, cons(_23, cons(String_var(option), _26)))));
+  List probe = cons(String_var(cc), cons(_23, cons(_27, cons(_29, cons(String_var(option), _32)))));
   return tool_capture(probe, &(output), &(errors)) == 0 ? 1 : - 1;
 }
 
 static int _capture(Job command, String program, String * output, String * errors){
   Job job = _start_tool(command, program, &((* errors)));
   if(! job){
-    (* errors) = String_join(NULL, cons(String_var(_61), cons(String_var((* errors)), cons(String_var(_62), NULL))));
+    (* errors) = String_join(NULL, cons(String_var(_67), cons(String_var((* errors)), cons(String_var(_68), NULL))));
     return 127;
   }
   int status = Job_status(job);
@@ -709,7 +725,7 @@ static int _capture(Job command, String program, String * output, String * error
 
 static List _cpp_arguments(Toolchain t, List include_dirs, String macros, String depfile, String source){
   return({
-    Var _x2c_gensym_literal_part_11 = String_var(t -> cc);  List _x2c_gensym_literal_part_12 = t -> keep_system_includes > 0 ? _65 : NULL;  List _x2c_gensym_literal_part_13 = t -> inline_macro_expansions > 0 ? _68 : NULL;  List _x2c_gensym_literal_part_14 = _includes(_69, Compiler_cpp_include_dirs());  List _x2c_gensym_literal_part_15 = _includes(_69, include_dirs);  List _x2c_gensym_literal_part_16 = _includes(_70, Compiler_default_include_dirs());  List _x2c_gensym_literal_part_17 = t -> cpp_args;  List _x2c_gensym_literal_part_18 = String_truth(macros) ? cons(_72, cons(String_var(macros), NULL)) : NULL;  cons(_x2c_gensym_literal_part_11, cons(_17, cons(_21, cons(_23, cons(_74, cons(_76, cons(_78, cons(_80, cons(_82, cons(_84, cons(_86, cons(_88, cons(_90, cons(_92, cons(_94, cons(_96, cons(_98, cons(_100, List_append(_x2c_gensym_literal_part_12, List_append(_x2c_gensym_literal_part_13, cons(_102, cons(_104, List_append(_x2c_gensym_literal_part_14, List_append(_x2c_gensym_literal_part_15, List_append(_x2c_gensym_literal_part_16, List_append(_x2c_gensym_literal_part_17, List_append(_x2c_gensym_literal_part_18, cons(_106, cons(_108, cons(String_var(depfile), cons(_110, cons(_112, cons(_114, cons(String_var(source), _117))))))))))))))))))))))))))))))))));
+    Var _x2c_gensym_literal_part_11 = String_var(t -> cc);  List _x2c_gensym_literal_part_12 = t -> keep_system_includes > 0 ? _71 : NULL;  List _x2c_gensym_literal_part_13 = t -> inline_macro_expansions > 0 ? _74 : NULL;  List _x2c_gensym_literal_part_14 = _includes(_75, Compiler_cpp_include_dirs());  List _x2c_gensym_literal_part_15 = _includes(_75, include_dirs);  List _x2c_gensym_literal_part_16 = _includes(_76, Compiler_default_include_dirs());  List _x2c_gensym_literal_part_17 = t -> cpp_args;  List _x2c_gensym_literal_part_18 = String_truth(macros) ? cons(_78, cons(String_var(macros), NULL)) : NULL;  cons(_x2c_gensym_literal_part_11, cons(_23, cons(_27, cons(_29, cons(_80, cons(_82, cons(_84, cons(_86, cons(_88, cons(_90, cons(_92, cons(_94, cons(_96, cons(_98, cons(_100, cons(_102, cons(_104, cons(_106, List_append(_x2c_gensym_literal_part_12, List_append(_x2c_gensym_literal_part_13, cons(_108, cons(_110, List_append(_x2c_gensym_literal_part_14, List_append(_x2c_gensym_literal_part_15, List_append(_x2c_gensym_literal_part_16, List_append(_x2c_gensym_literal_part_17, List_append(_x2c_gensym_literal_part_18, cons(_112, cons(_114, cons(String_var(depfile), cons(_116, cons(_118, cons(_120, cons(String_var(source), _123))))))))))))))))))))))))))))))))));
   }
   );
 }
@@ -719,7 +735,7 @@ static List _includes(String option, List directories){
     Var _x2c_gensym_lambda_capture_value_0 = String_var(option);  struct _x2c_gensym_lambda_context_0 _x2c_gensym_lambda_context_1 ={
       _x2c_gensym_lambda_capture_value_0
     }
-    ;  Func_new_context(_x2c_gensym_lambda_2, _128, & _x2c_gensym_lambda_context_1, sizeof _x2c_gensym_lambda_context_1);
+    ;  Func_new_context(_x2c_gensym_lambda_2, _134, & _x2c_gensym_lambda_context_1, sizeof _x2c_gensym_lambda_context_1);
   }
   )));
 }
@@ -734,8 +750,8 @@ static void _add_include_directories(Array directories, String listing){
     while(List_try_next(_x2c_gensym_macro_object_4, &(_x2c_gensym_macro_cursor_4), &(_x2c_gensym_macro_cursor_output_4))){
       line = Var_as_string(_x2c_gensym_macro_cursor_output_4);
       {
-        if(String_startswith(line, cons(String_var(_129), NULL))) return;
-        if(String_contains(line, _130)) listed = 1;
+        if(String_startswith(line, cons(String_var(_135), NULL))) return;
+        if(String_contains(line, _136)) listed = 1;
         else if(listed) _add_include_directory(directories, line);
       }
 
@@ -746,11 +762,11 @@ static void _add_include_directories(Array directories, String listing){
 }
 
 static void _add_include_directory(Array directories, String line){
-  String directory = String_strip(line, cons(String_var(_131), NULL));
-  int note = String_find(directory, _132);
+  String directory = String_strip(line, cons(String_var(_137), NULL));
+  int note = String_find(directory, _138);
   if(note >= 0) directory = String_getslice(directory, (-2147483647 - 1), x2c_slice_bound(note), 1);
   Array_push(directories, String_var(directory));
-  if(String_endswith(directory, cons(String_var(_133), NULL))) Array_push(directories, String_var(Path_join(Path_dirname(directory), cons(String_var(_134), NULL))));
+  if(String_endswith(directory, cons(String_var(_139), NULL))) Array_push(directories, String_var(Path_join(Path_dirname(directory), cons(String_var(_140), NULL))));
 }
 
 static void _add_library_directories(Array directories, String output){
@@ -762,11 +778,11 @@ static void _add_library_directories(Array directories, String output){
     while(List_try_next(_x2c_gensym_macro_object_6, &(_x2c_gensym_macro_cursor_6), &(_x2c_gensym_macro_cursor_output_6))){
       line = Var_as_string(_x2c_gensym_macro_cursor_output_6);
       {
-        if(! String_startswith(line, cons(String_var(_135), NULL))) continue;
-        String list = String_remove_prefix(String_remove_prefix(line, _135), _136);
+        if(! String_startswith(line, cons(String_var(_141), NULL))) continue;
+        String list = String_remove_prefix(String_remove_prefix(line, _141), _142);
         {
           String directory;
-          List _x2c_gensym_macro_object_5 = String_split(list, _137, NULL);
+          List _x2c_gensym_macro_object_5 = String_split(list, _143, NULL);
           List _x2c_gensym_macro_cursor_5 = _x2c_gensym_macro_object_5;
           Var _x2c_gensym_macro_cursor_output_5;
           while(List_try_next(_x2c_gensym_macro_object_5, &(_x2c_gensym_macro_cursor_5), &(_x2c_gensym_macro_cursor_output_5))){
@@ -785,7 +801,7 @@ static void _add_library_directories(Array directories, String output){
 }
 
 static Var _x2c_gensym_lambda_0(Var directory){
-  return List_var(cons(String_var(_48), cons(directory, NULL)));
+  return List_var(cons(String_var(_54), cons(directory, NULL)));
   ;
 }
 

@@ -44,11 +44,11 @@
 #include <unistd.h>
 static String meta_cc, meta_include_dir;
 
-static List _523, _522, _521, _520, _519, _518, _517, _516, _515, _514, _513, _512, _511, _510, _509, _508, _507, _505, _502, _499, _496, _495, _493, _492, _491, _490, _489, _487, _486, _482, _481, _477, _475, _474, _471, _470, _465, _462, _461, _459, _458, _456, _454, _453, _452, _451, _450, _449, _446, _445, _443, _442, _441, _439, _435, _434, _432, _431, _429, _428, _427, _425, _424, _423, _422, _420, _419, _416, _414, _413, _412, _410, _408, _402, _399, _396, _395, _393, _391, _390, _389, _388, _386, _385, _382, _381, _379, _378, _373, _370, _369, _365, _364, _361, _360, _356, _355, _354, _352, _351, _350, _349, _344, _340, _338, _336, _335, _333, _329, _325, _324, _323, _321, _320, _318, _317, _305, _304, _302, _301, _299, _293, _288, _287, _285, _283, _280, _279, _268, _265, _264, _263, _261, _260, _258, _257, _256, _254, _253, _252, _250, _249, _246, _245, _244, _242, _241, _240, _238, _237, _235, _234, _233, _225, _224, _219, _217, _215, _213, _212, _210, _209, _207, _206, _204, _203, _201, _200, _199, _197, _195, _194, _192, _191, _189, _188, _186, _182, _179, _177, _175, _174, _172, _171, _170, _168, _167, _165, _164, _163, _161, _160, _159, _153, _152, _151, _149, _148, _144, _143, _129, _127, _126, _124, _123, _121, _117, _108, _107, _106, _105, _104, _102, _101, _99, _98, _97, _96, _91, _90, _88, _87, _86, _85, _83, _82, _78, _77, _73, _72, _67, _66, _64, _63, _62, _61, _54, _53, _47, _46, _45, _31, _30;
+static List _673, _672, _671, _669, _668, _667, _665, _664, _662, _661, _658, _652, _651, _650, _648, _647, _646, _644, _641, _640, _633, _632, _631, _629, _628, _626, _625, _617, _615, _614, _612, _611, _610, _608, _607, _606, _602, _599, _598, _597, _595, _594, _592, _591, _587, _586, _585, _583, _582, _580, _579, _576, _573, _572, _570, _569, _567, _566, _565, _563, _562, _561, _558, _556, _555, _554, _552, _551, _550, _549, _544, _543, _542, _540, _539, _537, _536, _532, _531, _530, _523, _522, _521, _520, _519, _518, _517, _516, _515, _514, _513, _512, _511, _510, _509, _508, _507, _505, _502, _499, _496, _495, _493, _492, _491, _490, _489, _487, _486, _482, _481, _477, _475, _474, _471, _470, _465, _462, _461, _459, _458, _456, _454, _453, _452, _451, _450, _449, _446, _445, _443, _442, _441, _439, _435, _434, _432, _431, _429, _428, _427, _425, _424, _423, _422, _420, _419, _416, _414, _413, _412, _410, _408, _402, _399, _396, _395, _393, _391, _390, _389, _388, _386, _385, _382, _381, _379, _378, _373, _370, _369, _365, _364, _361, _360, _356, _355, _354, _352, _351, _350, _349, _344, _340, _338, _336, _335, _333, _329, _325, _324, _323, _321, _320, _318, _317, _305, _304, _302, _301, _299, _293, _288, _287, _285, _283, _280, _279, _268, _265, _264, _263, _261, _260, _258, _257, _256, _254, _253, _252, _250, _249, _246, _245, _244, _242, _241, _240, _238, _237, _235, _234, _233, _225, _224, _219, _217, _215, _213, _212, _210, _209, _207, _206, _204, _203, _201, _200, _199, _197, _195, _194, _192, _191, _189, _188, _186, _182, _179, _177, _175, _174, _172, _171, _170, _168, _167, _165, _164, _163, _161, _160, _159, _153, _152, _151, _149, _148, _144, _143, _129, _127, _126, _124, _123, _121, _117, _108, _107, _106, _105, _104, _102, _101, _99, _98, _97, _96, _91, _90, _88, _87, _86, _85, _83, _82, _78, _77, _73, _72, _67, _66, _64, _63, _62, _61, _54, _53, _47, _46, _45, _31, _30;
 
-static String _543, _542, _541, _540, _539, _538, _537, _536, _535, _534, _533, _532, _531, _530, _529, _528, _527, _526, _525, _524, _468, _346, _342, _327, _315, _311, _294, _291, _276, _275, _274, _266, _208, _184, _180, _138, _133, _119, _115, _113, _112, _111, _110, _109, _50, _49, _43, _40, _39, _38, _37, _36, _35, _34, _33, _32, _28, _26, _25, _23, _22, _21, _20, _19, _18, _17, _16, _15, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
+static String _694, _693, _692, _691, _690, _689, _688, _687, _686, _685, _684, _683, _682, _681, _680, _679, _678, _677, _676, _675, _674, _659, _655, _642, _635, _623, _621, _619, _604, _589, _577, _568, _559, _546, _534, _528, _526, _525, _524, _468, _346, _342, _327, _315, _311, _294, _291, _276, _275, _274, _266, _208, _184, _180, _138, _133, _119, _115, _113, _112, _111, _110, _109, _50, _49, _43, _40, _39, _38, _37, _36, _35, _34, _33, _32, _28, _26, _25, _23, _22, _21, _20, _19, _18, _17, _16, _15, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
 
-static Var _506, _504, _503, _501, _500, _498, _497, _494, _488, _485, _484, _483, _480, _479, _478, _476, _473, _472, _469, _467, _466, _464, _463, _460, _457, _455, _448, _447, _444, _440, _438, _437, _436, _433, _430, _426, _421, _418, _417, _415, _411, _409, _407, _406, _405, _404, _403, _401, _400, _398, _397, _394, _392, _387, _384, _383, _380, _377, _376, _375, _374, _372, _371, _368, _367, _366, _363, _362, _359, _358, _357, _353, _348, _347, _345, _343, _341, _339, _337, _334, _332, _331, _330, _328, _326, _322, _319, _316, _314, _313, _312, _310, _309, _308, _307, _306, _303, _300, _298, _297, _296, _295, _292, _290, _289, _286, _284, _282, _281, _278, _277, _273, _272, _271, _270, _269, _267, _262, _259, _255, _251, _248, _247, _243, _239, _236, _232, _231, _230, _229, _228, _227, _226, _223, _222, _221, _220, _218, _216, _214, _211, _205, _202, _198, _196, _193, _190, _187, _185, _183, _181, _178, _176, _173, _169, _166, _162, _158, _157, _156, _155, _154, _150, _147, _146, _145, _142, _141, _140, _139, _137, _136, _135, _134, _132, _131, _130, _128, _125, _122, _120, _118, _116, _114, _103, _100, _95, _94, _93, _92, _89, _84, _81, _80, _79, _76, _75, _74, _71, _70, _69, _68, _65, _60, _59, _58, _57, _56, _55, _52, _51, _48, _44, _42, _41, _29, _27, _24, _14, _13, _12;
+static Var _670, _666, _663, _660, _657, _656, _654, _653, _649, _645, _643, _639, _638, _637, _636, _634, _630, _627, _624, _622, _620, _618, _616, _613, _609, _605, _603, _601, _600, _596, _593, _590, _588, _584, _581, _578, _575, _574, _571, _564, _560, _557, _553, _548, _547, _545, _541, _538, _535, _533, _529, _527, _506, _504, _503, _501, _500, _498, _497, _494, _488, _485, _484, _483, _480, _479, _478, _476, _473, _472, _469, _467, _466, _464, _463, _460, _457, _455, _448, _447, _444, _440, _438, _437, _436, _433, _430, _426, _421, _418, _417, _415, _411, _409, _407, _406, _405, _404, _403, _401, _400, _398, _397, _394, _392, _387, _384, _383, _380, _377, _376, _375, _374, _372, _371, _368, _367, _366, _363, _362, _359, _358, _357, _353, _348, _347, _345, _343, _341, _339, _337, _334, _332, _331, _330, _328, _326, _322, _319, _316, _314, _313, _312, _310, _309, _308, _307, _306, _303, _300, _298, _297, _296, _295, _292, _290, _289, _286, _284, _282, _281, _278, _277, _273, _272, _271, _270, _269, _267, _262, _259, _255, _251, _248, _247, _243, _239, _236, _232, _231, _230, _229, _228, _227, _226, _223, _222, _221, _220, _218, _216, _214, _211, _205, _202, _198, _196, _193, _190, _187, _185, _183, _181, _178, _176, _173, _169, _166, _162, _158, _157, _156, _155, _154, _150, _147, _146, _145, _142, _141, _140, _139, _137, _136, _135, _134, _132, _131, _130, _128, _125, _122, _120, _118, _116, _114, _103, _100, _95, _94, _93, _92, _89, _84, _81, _80, _79, _76, _75, _74, _71, _70, _69, _68, _65, _60, _59, _58, _57, _56, _55, _52, _51, _48, _44, _42, _41, _29, _27, _24, _14, _13, _12;
 
 static int _init_guard_ = 0;
 
@@ -75,6 +75,12 @@ static String f9_toolchain____cc_error(String errors);
 static int f9_selection___meta_in_process;
 
 _x2c_gensym_initializer_choice_A2A5DA8E_3((f9_selection___meta_in_process = 0))
+static Type f9_selection____group_type(Compiler c, String name);
+
+static String _record_problem(Compiler c, Type type);
+
+static int f9_selection____unsupported_record(Compiler c, Type type);
+
 static void f9_selection____check_runtime_meta_calls(Compiler c, Var root);
 
 static Array _units(Compiler c, Array support);
@@ -145,7 +151,15 @@ static int f8_emission____braced(Var node);
 
 static List f8_emission____named(Compiler c, List reset);
 
-static List f8_emission____targets(Compiler c, List named, List functions);
+static List f8_emission____targets(Compiler c, List named, List functions, Array adapters);
+
+static List f8_emission____pod_target(Compiler c, List binding, Type type, Array adapters);
+
+static List f8_emission____pod_read(Compiler c, Type type, List value);
+
+static List f8_emission____pod_write(Compiler c, Type type, List value);
+
+static int f8_emission____nullable_field(Compiler c, Type type);
 
 static String f7_staging___meta_build_directory;
 
@@ -207,10 +221,10 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_0(void)
   _13 = Symbol_var(8932560010);
   _14 = Symbol_var(458361162716);
   _15 = String_new("main");
-  _16 = String_new("a struct");
-  _17 = String_new("a struct or union result has no compile-time value; return its " "fields as a List or Map");
-  _18 = String_new("an address result has no compile-time value; return data built " "from the pointed-to values");
-  _19 = String_new("the function is not in the unit's staged group");
+  _16 = String_new("an address result has no compile-time value; return data built " "from the pointed-to values");
+  _17 = String_new("the function is not in the unit's staged group");
+  _18 = String_new("result is a union or contains a field without a " "compile-time value");
+  _19 = String_new("parameter is a union or contains a field without a " "compile-time value");
   _20 = String_new("this function cannot run at compile time");
   _21 = String_new("function: ");
   _22 = String_new("reason: ");
@@ -718,26 +732,177 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_1(void)
   _521 = cons(_366, _520);
   _522 = cons(_362, _521);
   _523 = cons(_358, _522);
-  _524 = String_new("/group-");
-  _525 = String_new("meta_group_");
-  _526 = String_new(".deps");
-  _527 = String_new(".failure");
-  _528 = String_new("/");
-  _529 = String_new(".c");
-  _530 = String_new("native modules are unavailable");
-  _531 = String_new("group");
-  _532 = String_new("");
-  _533 = String_new("x2c_module_reset");
-  _534 = String_new("native modules need a cache directory and a known compiler");
-  _535 = String_new("\n");
-  _536 = String_new("/meta/");
-  _537 = String_new("/group.module");
-  _538 = String_new("%ld");
-  _539 = String_new(".");
-  _540 = String_new("-fsigned-char");
-  _541 = String_new("-fPIC");
-  _542 = String_new("-O0");
-  _543 = String_new("-iquote");
+  _524 = String_new("pod_call");
+  _525 = String_new("pod_function");
+  _526 = String_new("pod_args");
+  _527 = List_var(_268);
+  _528 = String_new("FuncArg");
+  _529 = String_var(_528);
+  _530 = cons(_529, NULL);
+  _531 = cons(_277, _530);
+  _532 = cons(_41, _531);
+  _533 = List_var(_532);
+  _534 = String_new("x2c_func_value_argument");
+  _535 = String_var(_534);
+  _536 = cons(_535, NULL);
+  _537 = cons(_314, _536);
+  _538 = List_var(_537);
+  _539 = cons(_538, NULL);
+  _540 = cons(_130, _539);
+  _541 = List_var(_540);
+  _542 = cons(_541, NULL);
+  _543 = cons(_300, _542);
+  _544 = cons(_131, _543);
+  _545 = List_var(_544);
+  _546 = String_new("<var>");
+  _547 = String_var(_546);
+  _548 = Symbol_var(45156);
+  _549 = cons(_548, NULL);
+  _550 = cons(_547, _549);
+  _551 = cons(_345, _550);
+  _552 = cons(_290, _551);
+  _553 = List_var(_552);
+  _554 = cons(_553, NULL);
+  _555 = cons(_345, _554);
+  _556 = cons(_131, _555);
+  _557 = List_var(_556);
+  _558 = cons(_557, NULL);
+  _559 = String_new("void");
+  _560 = String_var(_559);
+  _561 = cons(_560, NULL);
+  _562 = cons(_118, _561);
+  _563 = cons(_290, _562);
+  _564 = List_var(_563);
+  _565 = cons(_564, NULL);
+  _566 = cons(_118, _565);
+  _567 = cons(_131, _566);
+  _568 = String_new("pod_result");
+  _569 = cons(_59, NULL);
+  _570 = cons(_141, _569);
+  _571 = List_var(_570);
+  _572 = cons(_571, _151);
+  _573 = cons(_140, _572);
+  _574 = List_var(_573);
+  _575 = Symbol_var(1309427914);
+  _576 = cons(_504, _117);
+  _577 = String_new("Func_new_context");
+  _578 = String_var(_577);
+  _579 = cons(_578, NULL);
+  _580 = cons(_314, _579);
+  _581 = List_var(_580);
+  _582 = cons(_581, NULL);
+  _583 = cons(_130, _582);
+  _584 = List_var(_583);
+  _585 = cons(_584, NULL);
+  _586 = cons(_300, _585);
+  _587 = cons(_131, _586);
+  _588 = List_var(_587);
+  _589 = String_new("NULL");
+  _590 = String_var(_589);
+  _591 = cons(_590, NULL);
+  _592 = cons(_314, _591);
+  _593 = List_var(_592);
+  _594 = cons(_593, NULL);
+  _595 = cons(_130, _594);
+  _596 = List_var(_595);
+  _597 = cons(_596, NULL);
+  _598 = cons(_300, _597);
+  _599 = cons(_131, _598);
+  _600 = List_var(_599);
+  _601 = Symbol_var(19368);
+  _602 = cons(_601, NULL);
+  _603 = List_var(_602);
+  _604 = String_new("0");
+  _605 = String_var(_604);
+  _606 = cons(_605, NULL);
+  _607 = cons(_603, _606);
+  _608 = cons(_290, _607);
+  _609 = List_var(_608);
+  _610 = cons(_609, NULL);
+  _611 = cons(_603, _610);
+  _612 = cons(_131, _611);
+  _613 = List_var(_612);
+  _614 = cons(_613, NULL);
+  _615 = cons(_600, _614);
+  _616 = Symbol_var(818062);
+  _617 = cons(_616, NULL);
+  _618 = List_var(_617);
+  _619 = String_new("Var_integer");
+  _620 = String_var(_619);
+  _621 = String_new("Var_is_null");
+  _622 = String_var(_621);
+  _623 = String_new("List_getindex");
+  _624 = String_var(_623);
+  _625 = cons(_624, NULL);
+  _626 = cons(_314, _625);
+  _627 = List_var(_626);
+  _628 = cons(_627, NULL);
+  _629 = cons(_130, _628);
+  _630 = List_var(_629);
+  _631 = cons(_630, NULL);
+  _632 = cons(_300, _631);
+  _633 = cons(_131, _632);
+  _634 = List_var(_633);
+  _635 = String_new("List_car");
+  _636 = String_var(_635);
+  _637 = Symbol_var(9639129704);
+  _638 = Symbol_var(121);
+  _639 = Symbol_var(1474468213064);
+  _640 = cons(_616, _617);
+  _641 = cons(_639, _640);
+  _642 = String_new("Var_null");
+  _643 = String_var(_642);
+  _644 = cons(_221, NULL);
+  _645 = List_var(_644);
+  _646 = cons(_645, NULL);
+  _647 = cons(_643, _646);
+  _648 = cons(_222, _647);
+  _649 = List_var(_648);
+  _650 = cons(_649, NULL);
+  _651 = cons(_118, _650);
+  _652 = cons(_131, _651);
+  _653 = Symbol_var(19800432);
+  _654 = Symbol_var(93);
+  _655 = String_new("Var_is_void");
+  _656 = String_var(_655);
+  _657 = List_var(_219);
+  _658 = cons(_657, NULL);
+  _659 = String_new("List_var");
+  _660 = String_var(_659);
+  _661 = cons(_122, _658);
+  _662 = cons(_131, _661);
+  _663 = List_var(_662);
+  _664 = cons(_663, NULL);
+  _665 = cons(_221, _664);
+  _666 = List_var(_665);
+  _667 = cons(_666, NULL);
+  _668 = cons(_660, _667);
+  _669 = cons(_222, _668);
+  _670 = List_var(_669);
+  _671 = cons(_670, NULL);
+  _672 = cons(_118, _671);
+  _673 = cons(_131, _672);
+  _674 = String_new("x2c.record");
+  _675 = String_new("/group-");
+  _676 = String_new("meta_group_");
+  _677 = String_new(".deps");
+  _678 = String_new(".failure");
+  _679 = String_new("/");
+  _680 = String_new(".c");
+  _681 = String_new("native modules are unavailable");
+  _682 = String_new("group");
+  _683 = String_new("");
+  _684 = String_new("x2c_module_reset");
+  _685 = String_new("native modules need a cache directory and a known compiler");
+  _686 = String_new("\n");
+  _687 = String_new("/meta/");
+  _688 = String_new("/group.module");
+  _689 = String_new("%ld");
+  _690 = String_new(".");
+  _691 = String_new("-fsigned-char");
+  _692 = String_new("-fPIC");
+  _693 = String_new("-O0");
+  _694 = String_new("-iquote");
 }
 
 void Compiler_use_meta_toolchain(String cc, String include_dir){
@@ -1009,23 +1174,26 @@ int Compiler_public_native_function(Compiler c, List function, String name){
   )));
 }
 
-String Compiler_meta_call_missing(Compiler c, String name);
-
 void Compiler_refuse_meta_call(Compiler c, String name, Token site, String why);
 
 void Compiler_refuse_record_meta_call(Compiler c, String name, Token site){
   if(! _init_guard_) _file_init_();
-  String missing = Compiler_meta_call_missing(c, name);
-  if(String_startswith(missing, cons(String_var(_16), NULL))) Compiler_refuse_meta_call(c, name, site, missing);
+  String reason = _record_problem(c, f9_selection____group_type(c, name));
+  if(String_truth(reason)) Compiler_refuse_meta_call(c, name, site, reason);
 }
-
-int Sym_is_var_type(Sym, Type);
 
 Type Sym_resolve_key(Sym, Type);
 
 String Compiler_meta_call_missing(Compiler c, String name){
   if(! _init_guard_) _file_init_();
-  Type type = NULL;
+  Type type = f9_selection____group_type(c, name);
+  String reason = _record_problem(c, type);
+  if(String_truth(reason)) return reason;
+  if(List_truth(Type_list(type)) && Type_is_pointer(Sym_resolve_key(c -> sym, Type_apply(type)))) return _16;
+  return _17;
+}
+
+static Type f9_selection____group_type(Compiler c, String name){
   {
     List entry;
     Array _x2c_gensym_macro_object_5 = c -> meta_group;
@@ -1047,7 +1215,7 @@ String Compiler_meta_call_missing(Compiler c, String name){
               {
                 String target = Var_as_string(_x2c_gensym_match_value_3);
                 Type own = Var_type(_x2c_gensym_match_value_4);
-                if(String_equal(target, name)) type = own;
+                if(String_equal(target, name)) return own;
               }
 
             }
@@ -1061,11 +1229,34 @@ String Compiler_meta_call_missing(Compiler c, String name){
     }
 
   }
-  Type result = List_truth(Type_list(type)) ? Type_apply(type) : NULL;
-  if(List_truth(Type_list(result)) && ! Sym_is_var_type(c -> sym, result)) result = Sym_resolve_key(c -> sym, result);
-  if(List_truth(Type_list(result)) && Type_is_aggregate(result)) return _17;
-  if(List_truth(Type_list(result)) && Type_is_pointer(result)) return _18;
-  return _19;
+  return NULL;
+}
+
+static String _record_problem(Compiler c, Type type){
+  if(! List_truth(Type_list(type))) return NULL;
+  List params = Var_list_payload(List_cadr(Var_list(List_car(Type_list(type)))));
+  if(f9_selection____unsupported_record(c, List_cdr(type))) return _18;
+  {
+    Type param;
+    List _x2c_gensym_macro_object_6 = params;
+    List _x2c_gensym_macro_cursor_6 = _x2c_gensym_macro_object_6;
+    Var _x2c_gensym_macro_cursor_output_6;
+    while(List_try_next(_x2c_gensym_macro_object_6, &(_x2c_gensym_macro_cursor_6), &(_x2c_gensym_macro_cursor_output_6))){
+      param = Var_type(_x2c_gensym_macro_cursor_output_6);
+      if(f9_selection____unsupported_record(c, param)) return _19;
+    }
+
+  }
+  return NULL;
+}
+
+int Sym_is_var_type(Sym, Type);
+
+List Compiler_meta_pod_struct(Compiler, Type);
+
+static int f9_selection____unsupported_record(Compiler c, Type type){
+  Type record = Sym_resolve_key(c -> sym, type);
+  return Type_is_aggregate(record) && ! Sym_is_var_type(c -> sym, type) && ! List_truth(Compiler_meta_pod_struct(c, type));
 }
 
 void Compiler_report_error(Compiler, Symbol, String, Token, List);
@@ -1112,7 +1303,7 @@ static void f9_selection____check_runtime_meta_calls(Compiler c, Var root){
                 {
                   Var _x2c_gensym_match_value_5 = origin;
                   {
-                    int origin = Var_int(Var_convert_at(_x2c_gensym_match_value_5, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/meta-group/selection.x",.function = "f9_selection____check_runtime_meta_calls",.line = 146}; & _x2c_gensym_error_site_0; })));
+                    int origin = Var_int(Var_convert_at(_x2c_gensym_match_value_5, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/meta-group/selection.x",.function = "f9_selection____check_runtime_meta_calls",.line = 161}; & _x2c_gensym_error_site_0; })));
                     {
                       {
                         int * _x2c_gensym_macro_address_0 = & c -> origin;
@@ -1167,7 +1358,7 @@ static void f9_selection____check_runtime_meta_calls(Compiler c, Var root){
           }
 
         }
-        for(List _x2c_gensym_macro_cursor_6 = node;  List_truth(_x2c_gensym_macro_cursor_6);  _x2c_gensym_macro_cursor_6 = List_cdr(_x2c_gensym_macro_cursor_6)) if(Var_is_row(List_car(_x2c_gensym_macro_cursor_6), 9, 7, 4)) Array_push(_x2c_gensym_macro_pending_0, List_car(_x2c_gensym_macro_cursor_6));
+        for(List _x2c_gensym_macro_cursor_7 = node;  List_truth(_x2c_gensym_macro_cursor_7);  _x2c_gensym_macro_cursor_7 = List_cdr(_x2c_gensym_macro_cursor_7)) if(Var_is_row(List_car(_x2c_gensym_macro_cursor_7), 9, 7, 4)) Array_push(_x2c_gensym_macro_pending_0, List_car(_x2c_gensym_macro_cursor_7));
       }
 
     }
@@ -1182,11 +1373,11 @@ static Array _units(Compiler c, Array support){
   Map later = f9_selection____source_order(c, ordered, lib);
   {
     List item;
-    Array _x2c_gensym_macro_object_6 = support;
-    int _x2c_gensym_macro_cursor_7 = 0;
-    Var _x2c_gensym_macro_cursor_output_6;
-    while(Array_try_next(_x2c_gensym_macro_object_6, &(_x2c_gensym_macro_cursor_7), &(_x2c_gensym_macro_cursor_output_6))){
-      item = Var_list_payload(_x2c_gensym_macro_cursor_output_6);
+    Array _x2c_gensym_macro_object_7 = support;
+    int _x2c_gensym_macro_cursor_8 = 0;
+    Var _x2c_gensym_macro_cursor_output_7;
+    while(Array_try_next(_x2c_gensym_macro_object_7, &(_x2c_gensym_macro_cursor_8), &(_x2c_gensym_macro_cursor_output_7))){
+      item = Var_list_payload(_x2c_gensym_macro_cursor_output_7);
       {
         Map_setindex(later, Var_new(3683441, (void *) item), int_var(1));
         Array_push(ordered, List_var(item));
@@ -1209,11 +1400,11 @@ static Array f9_selection____runtime_includes(Compiler c, String lib){
   int groups = Array_len(ordered);
   {
     String header;
-    List _x2c_gensym_macro_object_7 = _31;
-    List _x2c_gensym_macro_cursor_8 = _x2c_gensym_macro_object_7;
-    Var _x2c_gensym_macro_cursor_output_7;
-    while(List_try_next(_x2c_gensym_macro_object_7, &(_x2c_gensym_macro_cursor_8), &(_x2c_gensym_macro_cursor_output_7))){
-      header = Var_as_string(_x2c_gensym_macro_cursor_output_7);
+    List _x2c_gensym_macro_object_8 = _31;
+    List _x2c_gensym_macro_cursor_9 = _x2c_gensym_macro_object_8;
+    Var _x2c_gensym_macro_cursor_output_8;
+    while(List_try_next(_x2c_gensym_macro_object_8, &(_x2c_gensym_macro_cursor_9), &(_x2c_gensym_macro_cursor_output_8))){
+      header = Var_as_string(_x2c_gensym_macro_cursor_output_8);
       Array_push(ordered, List_var(cons(_24, cons(String_var(String_join(NULL, cons(String_var(_32), cons(String_var(header), cons(String_var(_33), NULL))))), NULL))));
     }
 
@@ -1221,13 +1412,13 @@ static Array f9_selection____runtime_includes(Compiler c, String lib){
   {
     String path;
     Var hash;
-    Map _x2c_gensym_macro_object_8 = c -> deps;
-    unsigned _x2c_gensym_macro_cursor_9 = 0;
-    Var _x2c_gensym_macro_cursor_output_8;
+    Map _x2c_gensym_macro_object_9 = c -> deps;
+    unsigned _x2c_gensym_macro_cursor_10 = 0;
     Var _x2c_gensym_macro_cursor_output_9;
-    while(Map_try_next(_x2c_gensym_macro_object_8, &(_x2c_gensym_macro_cursor_9), &(_x2c_gensym_macro_cursor_output_8), &(_x2c_gensym_macro_cursor_output_9))){
-      path = Var_as_string(_x2c_gensym_macro_cursor_output_8);
-      hash = _x2c_gensym_macro_cursor_output_9;
+    Var _x2c_gensym_macro_cursor_output_10;
+    while(Map_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_10), &(_x2c_gensym_macro_cursor_output_9), &(_x2c_gensym_macro_cursor_output_10))){
+      path = Var_as_string(_x2c_gensym_macro_cursor_output_9);
+      hash = _x2c_gensym_macro_cursor_output_10;
       {
         if(Var_is_row(hash, 11, 7, 1) && String_startswith(Var_as_string(hash), cons(String_var(_34), NULL))) continue;
         if(String_equal(Compiler_canonical_path(c, path), Compiler_canonical_path(c, c -> filename))) continue;
@@ -1263,11 +1454,11 @@ static Map f9_selection____placeholders(Compiler c){
   Map placeholders = Map_new();
   {
     List entry;
-    Array _x2c_gensym_macro_object_9 = c -> meta_group;
-    int _x2c_gensym_macro_cursor_10 = 0;
-    Var _x2c_gensym_macro_cursor_output_10;
-    while(Array_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_10), &(_x2c_gensym_macro_cursor_output_10))){
-      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_10);
+    Array _x2c_gensym_macro_object_10 = c -> meta_group;
+    int _x2c_gensym_macro_cursor_11 = 0;
+    Var _x2c_gensym_macro_cursor_output_11;
+    while(Array_try_next(_x2c_gensym_macro_object_10, &(_x2c_gensym_macro_cursor_11), &(_x2c_gensym_macro_cursor_output_11))){
+      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_11);
       {
         List _x2c_gensym_match_expr_6 = entry;
         switch(_x2c_gensym_match_expr_6 ? _x2c_gensym_match_expr_6 -> car.u64 : 0){
@@ -1354,11 +1545,11 @@ static List f9_selection____uninitialized(List node, Map placeholders){
           Array bare = Array_new();
           {
             List binding;
-            List _x2c_gensym_macro_object_10 = bindings;
-            List _x2c_gensym_macro_cursor_11 = _x2c_gensym_macro_object_10;
-            Var _x2c_gensym_macro_cursor_output_11;
-            while(List_try_next(_x2c_gensym_macro_object_10, &(_x2c_gensym_macro_cursor_11), &(_x2c_gensym_macro_cursor_output_11))){
-              binding = Var_list_payload(_x2c_gensym_macro_cursor_output_11);
+            List _x2c_gensym_macro_object_11 = bindings;
+            List _x2c_gensym_macro_cursor_12 = _x2c_gensym_macro_object_11;
+            Var _x2c_gensym_macro_cursor_output_12;
+            while(List_try_next(_x2c_gensym_macro_object_11, &(_x2c_gensym_macro_cursor_12), &(_x2c_gensym_macro_cursor_output_12))){
+              binding = Var_list_payload(_x2c_gensym_macro_cursor_output_12);
               {
                 {
                   List _x2c_gensym_match_expr_9 = binding;
@@ -1398,11 +1589,11 @@ static int f9_selection____holds(Var node, Map placeholders){
   if(Map_contains(placeholders, Var_new(3683441, (void *) syntax))) return 1;
   {
     Var child;
-    List _x2c_gensym_macro_object_11 = syntax;
-    List _x2c_gensym_macro_cursor_12 = _x2c_gensym_macro_object_11;
-    Var _x2c_gensym_macro_cursor_output_12;
-    while(List_try_next(_x2c_gensym_macro_object_11, &(_x2c_gensym_macro_cursor_12), &(_x2c_gensym_macro_cursor_output_12))){
-      child = _x2c_gensym_macro_cursor_output_12;
+    List _x2c_gensym_macro_object_12 = syntax;
+    List _x2c_gensym_macro_cursor_13 = _x2c_gensym_macro_object_12;
+    Var _x2c_gensym_macro_cursor_output_13;
+    while(List_try_next(_x2c_gensym_macro_object_12, &(_x2c_gensym_macro_cursor_13), &(_x2c_gensym_macro_cursor_output_13))){
+      child = _x2c_gensym_macro_cursor_output_13;
       if(f9_selection____holds(child, placeholders)) return 1;
     }
 
@@ -1418,11 +1609,11 @@ static Map f9_selection____roots(Compiler c, Array ordered, Map later){
   String name;
   {
     List item;
-    Array _x2c_gensym_macro_object_12 = ordered;
-    int _x2c_gensym_macro_cursor_13 = 0;
-    Var _x2c_gensym_macro_cursor_output_13;
-    while(Array_try_next(_x2c_gensym_macro_object_12, &(_x2c_gensym_macro_cursor_13), &(_x2c_gensym_macro_cursor_output_13))){
-      item = Var_list_payload(_x2c_gensym_macro_cursor_output_13);
+    Array _x2c_gensym_macro_object_13 = ordered;
+    int _x2c_gensym_macro_cursor_14 = 0;
+    Var _x2c_gensym_macro_cursor_output_14;
+    while(Array_try_next(_x2c_gensym_macro_object_13, &(_x2c_gensym_macro_cursor_14), &(_x2c_gensym_macro_cursor_output_14))){
+      item = Var_list_payload(_x2c_gensym_macro_cursor_output_14);
       if(_function_identity(item, &(identity), &(name))){
         Map_setindex(present, identity, int_var(1));
         if(c -> meta_build && !(Map_contains(later, Var_new(3683441, (void *) item))) && Compiler_public_native_function(c, item, name)) Map_setindex(reached, identity, int_var(1));
@@ -1433,11 +1624,11 @@ static Map f9_selection____roots(Compiler c, Array ordered, Map later){
   }
   {
     List entry;
-    Array _x2c_gensym_macro_object_13 = c -> meta_group;
-    int _x2c_gensym_macro_cursor_14 = 0;
-    Var _x2c_gensym_macro_cursor_output_14;
-    while(Array_try_next(_x2c_gensym_macro_object_13, &(_x2c_gensym_macro_cursor_14), &(_x2c_gensym_macro_cursor_output_14))){
-      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_14);
+    Array _x2c_gensym_macro_object_14 = c -> meta_group;
+    int _x2c_gensym_macro_cursor_15 = 0;
+    Var _x2c_gensym_macro_cursor_output_15;
+    while(Array_try_next(_x2c_gensym_macro_object_14, &(_x2c_gensym_macro_cursor_15), &(_x2c_gensym_macro_cursor_output_15))){
+      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_15);
       {
         List _x2c_gensym_match_expr_10 = entry;
         switch(_x2c_gensym_match_expr_10 ? _x2c_gensym_match_expr_10 -> car.u64 : 0){
@@ -1461,11 +1652,11 @@ static Map f9_selection____roots(Compiler c, Array ordered, Map later){
   }
   {
     List item;
-    Array _x2c_gensym_macro_object_14 = ordered;
-    int _x2c_gensym_macro_cursor_15 = 0;
-    Var _x2c_gensym_macro_cursor_output_15;
-    while(Array_try_next(_x2c_gensym_macro_object_14, &(_x2c_gensym_macro_cursor_15), &(_x2c_gensym_macro_cursor_output_15))){
-      item = Var_list_payload(_x2c_gensym_macro_cursor_output_15);
+    Array _x2c_gensym_macro_object_15 = ordered;
+    int _x2c_gensym_macro_cursor_16 = 0;
+    Var _x2c_gensym_macro_cursor_output_16;
+    while(Array_try_next(_x2c_gensym_macro_object_15, &(_x2c_gensym_macro_cursor_16), &(_x2c_gensym_macro_cursor_output_16))){
+      item = Var_list_payload(_x2c_gensym_macro_cursor_output_16);
       if(! _function_identity(item, &(identity), &(name)) && ! f9_selection____optional(item, later)) Ast_collect_binding_references(List_var(item), reached);
     }
 
@@ -1482,11 +1673,11 @@ static void f9_selection____close(Array ordered, Map reached, Map later){
     grew = 0;
     {
       List item;
-      Array _x2c_gensym_macro_object_15 = ordered;
-      int _x2c_gensym_macro_cursor_16 = 0;
-      Var _x2c_gensym_macro_cursor_output_16;
-      while(Array_try_next(_x2c_gensym_macro_object_15, &(_x2c_gensym_macro_cursor_16), &(_x2c_gensym_macro_cursor_output_16))){
-        item = Var_list_payload(_x2c_gensym_macro_cursor_output_16);
+      Array _x2c_gensym_macro_object_16 = ordered;
+      int _x2c_gensym_macro_cursor_17 = 0;
+      Var _x2c_gensym_macro_cursor_output_17;
+      while(Array_try_next(_x2c_gensym_macro_object_16, &(_x2c_gensym_macro_cursor_17), &(_x2c_gensym_macro_cursor_output_17))){
+        item = Var_list_payload(_x2c_gensym_macro_cursor_output_17);
         {
           Var key = Var_new(3683441, (void *) item);
           if(Map_contains(expanded, key)) continue;
@@ -1510,11 +1701,11 @@ static Array f9_selection____reachable(Compiler c, Array ordered, Map reached, M
   String name;
   {
     List item;
-    Array _x2c_gensym_macro_object_16 = ordered;
-    int _x2c_gensym_macro_cursor_17 = 0;
-    Var _x2c_gensym_macro_cursor_output_17;
-    while(Array_try_next(_x2c_gensym_macro_object_16, &(_x2c_gensym_macro_cursor_17), &(_x2c_gensym_macro_cursor_output_17))){
-      item = Var_list_payload(_x2c_gensym_macro_cursor_output_17);
+    Array _x2c_gensym_macro_object_17 = ordered;
+    int _x2c_gensym_macro_cursor_18 = 0;
+    Var _x2c_gensym_macro_cursor_output_18;
+    while(Array_try_next(_x2c_gensym_macro_object_17, &(_x2c_gensym_macro_cursor_18), &(_x2c_gensym_macro_cursor_output_18))){
+      item = Var_list_payload(_x2c_gensym_macro_cursor_output_18);
       {
         if(f9_selection____optional(item, later) && ! f9_selection____declares_reached(item, reached)) continue;
         if(! _function_identity(item, &(identity), &(name)) ||(Map_contains(reached, identity) && ! String_equal(name, _15))) Array_push(units, List_var(item));
@@ -1578,11 +1769,11 @@ static int f9_selection____declares_reached(List item, Map reached){
         rows = x2c_match_list_0;
         {
           List row;
-          List _x2c_gensym_macro_object_17 = rows;
-          List _x2c_gensym_macro_cursor_18 = _x2c_gensym_macro_object_17;
-          Var _x2c_gensym_macro_cursor_output_18;
-          while(List_try_next(_x2c_gensym_macro_object_17, &(_x2c_gensym_macro_cursor_18), &(_x2c_gensym_macro_cursor_output_18))){
-            row = Var_list_payload(_x2c_gensym_macro_cursor_output_18);
+          List _x2c_gensym_macro_object_18 = rows;
+          List _x2c_gensym_macro_cursor_19 = _x2c_gensym_macro_object_18;
+          Var _x2c_gensym_macro_cursor_output_19;
+          while(List_try_next(_x2c_gensym_macro_object_18, &(_x2c_gensym_macro_cursor_19), &(_x2c_gensym_macro_cursor_output_19))){
+            row = Var_list_payload(_x2c_gensym_macro_cursor_output_19);
             {
               {
                 List _x2c_gensym_match_expr_14 = row;
@@ -1656,11 +1847,11 @@ static int _function_identity(List fn, Var * identity, String * name){
 static String _unbound(Compiler c){
   {
     List entry;
-    Array _x2c_gensym_macro_object_18 = c -> meta_group;
-    int _x2c_gensym_macro_cursor_19 = 0;
-    Var _x2c_gensym_macro_cursor_output_19;
-    while(Array_try_next(_x2c_gensym_macro_object_18, &(_x2c_gensym_macro_cursor_19), &(_x2c_gensym_macro_cursor_output_19))){
-      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_19);
+    Array _x2c_gensym_macro_object_19 = c -> meta_group;
+    int _x2c_gensym_macro_cursor_20 = 0;
+    Var _x2c_gensym_macro_cursor_output_20;
+    while(Array_try_next(_x2c_gensym_macro_object_19, &(_x2c_gensym_macro_cursor_20), &(_x2c_gensym_macro_cursor_output_20))){
+      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_20);
       {
         List _x2c_gensym_match_expr_17 = entry;
         switch(_x2c_gensym_match_expr_17 ? _x2c_gensym_match_expr_17 -> car.u64 : 0){
@@ -1712,11 +1903,11 @@ static String f9_selection____unbound_callee(Compiler c, Var node){
   }
   {
     Var child;
-    List _x2c_gensym_macro_object_19 = Var_list_payload(node);
-    List _x2c_gensym_macro_cursor_20 = _x2c_gensym_macro_object_19;
-    Var _x2c_gensym_macro_cursor_output_20;
-    while(List_try_next(_x2c_gensym_macro_object_19, &(_x2c_gensym_macro_cursor_20), &(_x2c_gensym_macro_cursor_output_20))){
-      child = _x2c_gensym_macro_cursor_output_20;
+    List _x2c_gensym_macro_object_20 = Var_list_payload(node);
+    List _x2c_gensym_macro_cursor_21 = _x2c_gensym_macro_object_20;
+    Var _x2c_gensym_macro_cursor_output_21;
+    while(List_try_next(_x2c_gensym_macro_object_20, &(_x2c_gensym_macro_cursor_21), &(_x2c_gensym_macro_cursor_output_21))){
+      child = _x2c_gensym_macro_cursor_output_21;
       {
         String name = f9_selection____unbound_callee(c, child);
         if(String_truth(name)) return name;
@@ -1833,13 +2024,13 @@ static void f8_emission____name_provider_bindings(Compiler c, String provider, A
   {
     String path;
     int table;
-    Map _x2c_gensym_macro_object_20 = meta_build_tables;
-    unsigned _x2c_gensym_macro_cursor_21 = 0;
-    Var _x2c_gensym_macro_cursor_output_21;
+    Map _x2c_gensym_macro_object_21 = meta_build_tables;
+    unsigned _x2c_gensym_macro_cursor_22 = 0;
     Var _x2c_gensym_macro_cursor_output_22;
-    while(Map_try_next(_x2c_gensym_macro_object_20, &(_x2c_gensym_macro_cursor_21), &(_x2c_gensym_macro_cursor_output_21), &(_x2c_gensym_macro_cursor_output_22))){
-      path = Var_as_string(_x2c_gensym_macro_cursor_output_21);
-      table = Var_int(Var_convert_at(_x2c_gensym_macro_cursor_output_22, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../src/meta-group/emission.x",.function = "f8_emission____name_provider_bindings",.line = 69}; & _x2c_gensym_error_site_1; })));
+    Var _x2c_gensym_macro_cursor_output_23;
+    while(Map_try_next(_x2c_gensym_macro_object_21, &(_x2c_gensym_macro_cursor_22), &(_x2c_gensym_macro_cursor_output_22), &(_x2c_gensym_macro_cursor_output_23))){
+      path = Var_as_string(_x2c_gensym_macro_cursor_output_22);
+      table = Var_int(Var_convert_at(_x2c_gensym_macro_cursor_output_23, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../src/meta-group/emission.x",.function = "f8_emission____name_provider_bindings",.line = 69}; & _x2c_gensym_error_site_1; })));
       if(! String_equal(path, provider) && Map_contains(dependencies, String_var(path))) Compiler_name_meta_provider_bindings(c, path, table);
     }
 
@@ -1848,11 +2039,11 @@ static void f8_emission____name_provider_bindings(Compiler c, String provider, A
   String name;
   {
     List item;
-    Array _x2c_gensym_macro_object_21 = units;
-    int _x2c_gensym_macro_cursor_22 = 0;
-    Var _x2c_gensym_macro_cursor_output_23;
-    while(Array_try_next(_x2c_gensym_macro_object_21, &(_x2c_gensym_macro_cursor_22), &(_x2c_gensym_macro_cursor_output_23))){
-      item = Var_list_payload(_x2c_gensym_macro_cursor_output_23);
+    Array _x2c_gensym_macro_object_22 = units;
+    int _x2c_gensym_macro_cursor_23 = 0;
+    Var _x2c_gensym_macro_cursor_output_24;
+    while(Array_try_next(_x2c_gensym_macro_object_22, &(_x2c_gensym_macro_cursor_23), &(_x2c_gensym_macro_cursor_output_24))){
+      item = Var_list_payload(_x2c_gensym_macro_cursor_output_24);
       if(_function_identity(item, &(identity), &(name)) && Compiler_public_native_function(c, item, name)){
         List binding = Var_list_payload(Var_cadr(List_caddr(item)));
         Compiler_set_fact(c, List_var(cons(_48, cons(List_var(binding), NULL))), String_var(String_join(NULL, cons(String_var(_49), cons(String_var(int_str(index)), cons(String_var(_50), cons(String_var(name), NULL)))))));
@@ -1881,8 +2072,8 @@ String Compiler_meta_diagnostic_line(List entry){
             Var _x2c_gensym_literal_part_10 = String_var(Var_str(file));  Var _x2c_gensym_literal_part_11 = String_var(Var_str(row));  Var _x2c_gensym_literal_part_12 = String_var(Var_str(column));  Var _x2c_gensym_literal_part_13 = String_var(Var_str(code));  String_join(NULL, cons(_x2c_gensym_literal_part_10, cons(String_var(_109), cons(_x2c_gensym_literal_part_11, cons(String_var(_109), cons(_x2c_gensym_literal_part_12, cons(String_var(_110), cons(_x2c_gensym_literal_part_13, cons(String_var(_110), cons(String_var(message), NULL))))))))));
           }
           ); {
-            Var note;  List _x2c_gensym_macro_object_22 = notes;  List _x2c_gensym_macro_cursor_23 = _x2c_gensym_macro_object_22;  Var _x2c_gensym_macro_cursor_output_24;  while(List_try_next(_x2c_gensym_macro_object_22, &(_x2c_gensym_macro_cursor_23), &(_x2c_gensym_macro_cursor_output_24))){
-              note = _x2c_gensym_macro_cursor_output_24;  if(Var_is_row(note, 11, 7, 1)) line =({
+            Var note;  List _x2c_gensym_macro_object_23 = notes;  List _x2c_gensym_macro_cursor_24 = _x2c_gensym_macro_object_23;  Var _x2c_gensym_macro_cursor_output_25;  while(List_try_next(_x2c_gensym_macro_object_23, &(_x2c_gensym_macro_cursor_24), &(_x2c_gensym_macro_cursor_output_25))){
+              note = _x2c_gensym_macro_cursor_output_25;  if(Var_is_row(note, 11, 7, 1)) line =({
                 Var _x2c_gensym_literal_part_14 = String_var(line);  Var _x2c_gensym_literal_part_15 = String_var(Var_str(note));  String_join(NULL, cons(_x2c_gensym_literal_part_14, cons(String_var(_111), cons(_x2c_gensym_literal_part_15, NULL))));
               }
               );
@@ -1917,8 +2108,8 @@ static List f8_emission____lower(Compiler c, Array units, String stamp, String s
     List start = Sym_introduce(c -> sym, _180);  Array_insert(units, after, List_cadr(Compiler_rebuild_statement(c, Var_equal(car(Var_list_payload(List_var(start))), _132) ? cons(_134, cons(_135, cons(List_var(cons(_136, cons(List_var(cons(_13, cons(_183, cons(List_var(cons(_12, cons(List_var(cons(_137, cons(List_var(cons(_139, cons(_154, cons(_155, cons(List_var(start), NULL))))), _199))), NULL))), NULL)))), NULL))), NULL))) : cons(_134, cons(_136, cons(List_var(cons(_13, cons(_183, cons(List_var(cons(_12, cons(List_var(cons(_137, cons(Macro_declared(List_var(start)), _199))), NULL))), NULL)))), NULL))))));  f8_emission____native_entries(c, units, start);
   }
   Map initials = f8_emission____initial_copies(c, units); {
-    List unit;  List _x2c_gensym_macro_object_23 = f8_emission____entry(c, stamp, initials, f8_emission____public_functions(c, units), suffix);  List _x2c_gensym_macro_cursor_24 = _x2c_gensym_macro_object_23;  Var _x2c_gensym_macro_cursor_output_25;  while(List_try_next(_x2c_gensym_macro_object_23, &(_x2c_gensym_macro_cursor_24), &(_x2c_gensym_macro_cursor_output_25))){
-      unit = Var_list_payload(_x2c_gensym_macro_cursor_output_25);  Array_push(units, List_var(unit));
+    List unit;  List _x2c_gensym_macro_object_24 = f8_emission____entry(c, stamp, initials, f8_emission____public_functions(c, units), suffix);  List _x2c_gensym_macro_cursor_25 = _x2c_gensym_macro_object_24;  Var _x2c_gensym_macro_cursor_output_26;  while(List_try_next(_x2c_gensym_macro_object_24, &(_x2c_gensym_macro_cursor_25), &(_x2c_gensym_macro_cursor_output_26))){
+      unit = Var_list_payload(_x2c_gensym_macro_cursor_output_26);  Array_push(units, List_var(unit));
     }
 
   }
@@ -1950,11 +2141,11 @@ static List f8_emission____template_calls(Compiler c, List node, List callee){
         List values = _219;
         {
           List argument;
-          List _x2c_gensym_macro_object_24 = List_reverse(arguments);
-          List _x2c_gensym_macro_cursor_25 = _x2c_gensym_macro_object_24;
-          Var _x2c_gensym_macro_cursor_output_26;
-          while(List_try_next(_x2c_gensym_macro_object_24, &(_x2c_gensym_macro_cursor_25), &(_x2c_gensym_macro_cursor_output_26))){
-            argument = Var_list_payload(_x2c_gensym_macro_cursor_output_26);
+          List _x2c_gensym_macro_object_25 = List_reverse(arguments);
+          List _x2c_gensym_macro_cursor_26 = _x2c_gensym_macro_object_25;
+          Var _x2c_gensym_macro_cursor_output_27;
+          while(List_try_next(_x2c_gensym_macro_object_25, &(_x2c_gensym_macro_cursor_26), &(_x2c_gensym_macro_cursor_output_27))){
+            argument = Var_list_payload(_x2c_gensym_macro_cursor_output_27);
             values = cons(_131, cons(_122, cons(List_var(({
               Var _x2c_gensym_literal_part_20 = List_var(Compiler_convert_expression(c, f8_emission____template_calls(c, argument, callee), List_type(_117)));  cons(_220, cons(_x2c_gensym_literal_part_20, cons(List_var(values), NULL)));
             }
@@ -1980,15 +2171,15 @@ static List f8_emission____template_calls(Compiler c, List node, List callee){
 List child;
 List _x2c_gensym_macro_original_0 = node;
 Array _x2c_gensym_macro_rewritten_0 = NULL;
-for(List _x2c_gensym_macro_cursor_26 = _x2c_gensym_macro_original_0;  List_truth(_x2c_gensym_macro_cursor_26);  _x2c_gensym_macro_cursor_26 = List_cdr(_x2c_gensym_macro_cursor_26)){
-  Var _x2c_gensym_macro_item_25 = List_car(_x2c_gensym_macro_cursor_26), _x2c_gensym_macro_value_0 = _x2c_gensym_macro_item_25;
-  if(Var_is_row(_x2c_gensym_macro_item_25, 9, 7, 4)){
-    child = Var_list_payload(_x2c_gensym_macro_item_25);
+for(List _x2c_gensym_macro_cursor_27 = _x2c_gensym_macro_original_0;  List_truth(_x2c_gensym_macro_cursor_27);  _x2c_gensym_macro_cursor_27 = List_cdr(_x2c_gensym_macro_cursor_27)){
+  Var _x2c_gensym_macro_item_26 = List_car(_x2c_gensym_macro_cursor_27), _x2c_gensym_macro_value_0 = _x2c_gensym_macro_item_26;
+  if(Var_is_row(_x2c_gensym_macro_item_26, 9, 7, 4)){
+    child = Var_list_payload(_x2c_gensym_macro_item_26);
     _x2c_gensym_macro_value_0 = List_var(f8_emission____template_calls(c, child, callee));
   }
-  if(!(void *) _x2c_gensym_macro_rewritten_0 && ! x2c_var_equal_lane(_x2c_gensym_macro_value_0, _x2c_gensym_macro_item_25)){
+  if(!(void *) _x2c_gensym_macro_rewritten_0 && ! x2c_var_equal_lane(_x2c_gensym_macro_value_0, _x2c_gensym_macro_item_26)){
     _x2c_gensym_macro_rewritten_0 = Array_new();
-    for(List _x2c_gensym_macro_prefix_0 = _x2c_gensym_macro_original_0;  ! List_equal(_x2c_gensym_macro_prefix_0, _x2c_gensym_macro_cursor_26);  _x2c_gensym_macro_prefix_0 = List_cdr(_x2c_gensym_macro_prefix_0)) Array_push(_x2c_gensym_macro_rewritten_0, List_car(_x2c_gensym_macro_prefix_0));
+    for(List _x2c_gensym_macro_prefix_0 = _x2c_gensym_macro_original_0;  ! List_equal(_x2c_gensym_macro_prefix_0, _x2c_gensym_macro_cursor_27);  _x2c_gensym_macro_prefix_0 = List_cdr(_x2c_gensym_macro_prefix_0)) Array_push(_x2c_gensym_macro_rewritten_0, List_car(_x2c_gensym_macro_prefix_0));
   }
   if((void *) _x2c_gensym_macro_rewritten_0) Array_push(_x2c_gensym_macro_rewritten_0, _x2c_gensym_macro_value_0);
 }
@@ -2032,12 +2223,12 @@ static List f8_emission____native_targets(Compiler c, List node, List lookup){
     }
 
   }
-  List child;  List _x2c_gensym_macro_original_1 = node;  Array _x2c_gensym_macro_rewritten_1 = NULL;  for(List _x2c_gensym_macro_cursor_27 = _x2c_gensym_macro_original_1;  List_truth(_x2c_gensym_macro_cursor_27);  _x2c_gensym_macro_cursor_27 = List_cdr(_x2c_gensym_macro_cursor_27)){
-    Var _x2c_gensym_macro_item_26 = List_car(_x2c_gensym_macro_cursor_27), _x2c_gensym_macro_value_1 = _x2c_gensym_macro_item_26;  if(Var_is_row(_x2c_gensym_macro_item_26, 9, 7, 4)){
-      child = Var_list_payload(_x2c_gensym_macro_item_26);  _x2c_gensym_macro_value_1 = List_var(f8_emission____native_targets(c, child, lookup));
+  List child;  List _x2c_gensym_macro_original_1 = node;  Array _x2c_gensym_macro_rewritten_1 = NULL;  for(List _x2c_gensym_macro_cursor_28 = _x2c_gensym_macro_original_1;  List_truth(_x2c_gensym_macro_cursor_28);  _x2c_gensym_macro_cursor_28 = List_cdr(_x2c_gensym_macro_cursor_28)){
+    Var _x2c_gensym_macro_item_27 = List_car(_x2c_gensym_macro_cursor_28), _x2c_gensym_macro_value_1 = _x2c_gensym_macro_item_27;  if(Var_is_row(_x2c_gensym_macro_item_27, 9, 7, 4)){
+      child = Var_list_payload(_x2c_gensym_macro_item_27);  _x2c_gensym_macro_value_1 = List_var(f8_emission____native_targets(c, child, lookup));
     }
-    if(!(void *) _x2c_gensym_macro_rewritten_1 && ! x2c_var_equal_lane(_x2c_gensym_macro_value_1, _x2c_gensym_macro_item_26)){
-      _x2c_gensym_macro_rewritten_1 = Array_new();  for(List _x2c_gensym_macro_prefix_1 = _x2c_gensym_macro_original_1;  ! List_equal(_x2c_gensym_macro_prefix_1, _x2c_gensym_macro_cursor_27);  _x2c_gensym_macro_prefix_1 = List_cdr(_x2c_gensym_macro_prefix_1)) Array_push(_x2c_gensym_macro_rewritten_1, List_car(_x2c_gensym_macro_prefix_1));
+    if(!(void *) _x2c_gensym_macro_rewritten_1 && ! x2c_var_equal_lane(_x2c_gensym_macro_value_1, _x2c_gensym_macro_item_27)){
+      _x2c_gensym_macro_rewritten_1 = Array_new();  for(List _x2c_gensym_macro_prefix_1 = _x2c_gensym_macro_original_1;  ! List_equal(_x2c_gensym_macro_prefix_1, _x2c_gensym_macro_cursor_28);  _x2c_gensym_macro_prefix_1 = List_cdr(_x2c_gensym_macro_prefix_1)) Array_push(_x2c_gensym_macro_rewritten_1, List_car(_x2c_gensym_macro_prefix_1));
     }
     if((void *) _x2c_gensym_macro_rewritten_1) Array_push(_x2c_gensym_macro_rewritten_1, _x2c_gensym_macro_value_1);
   }
@@ -2049,8 +2240,8 @@ List Compiler_func_signature(Compiler, Type);
 List Compiler_resolve_expression(Compiler, List, Token);
 static List f8_emission____native_call(Compiler c, List callee, String name, List arguments, List lookup){
   Type native = NULL;  if(!(Map_contains(c -> native_meta, String_var(name))) || ! String_truth(Compiler_native_meta_module(c, name, &(native)))) return NULL;  Array values = Array_new();  List declared_header = Var_list_payload(List_car(Compiler_func_signature(c, Var_type(List_cadr(callee)))));  List native_header = Var_list_payload(List_car(Type_list(native)));  List declared = Var_list_payload(List_cadr(declared_header));  List parameters = Var_list_payload(List_cadr(native_header)); {
-    List argument;  List _x2c_gensym_macro_object_25 = arguments;  List _x2c_gensym_macro_cursor_28 = _x2c_gensym_macro_object_25;  Var _x2c_gensym_macro_cursor_output_27;  while(List_try_next(_x2c_gensym_macro_object_25, &(_x2c_gensym_macro_cursor_28), &(_x2c_gensym_macro_cursor_output_27))){
-      argument = Var_list_payload(_x2c_gensym_macro_cursor_output_27); {
+    List argument;  List _x2c_gensym_macro_object_26 = arguments;  List _x2c_gensym_macro_cursor_29 = _x2c_gensym_macro_object_26;  Var _x2c_gensym_macro_cursor_output_28;  while(List_try_next(_x2c_gensym_macro_object_26, &(_x2c_gensym_macro_cursor_29), &(_x2c_gensym_macro_cursor_output_28))){
+      argument = Var_list_payload(_x2c_gensym_macro_cursor_output_28); {
         argument = f8_emission____native_targets(c, argument, lookup);  if(f8_emission____boxes_func(c, Var_list_payload(List_car(declared)), Var_list_payload(List_car(parameters)))) argument = Compiler_convert_expression(c, Compiler_convert_expression(c, argument, List_type(_268)), List_type(_117));  Array_push(values, List_var(argument));  declared = List_cdr(declared);  parameters = List_cdr(parameters);
       }
 
@@ -2084,8 +2275,8 @@ static List f8_emission____native_symbol(Compiler c, Type type, String name, Lis
 List Compiler_zero_initializer(Compiler, List);
 static Map f8_emission____initial_copies(Compiler c, Array units){
   Map copies = Map_new(); {
-    List entry;  Array _x2c_gensym_macro_object_26 = c -> meta_group;  int _x2c_gensym_macro_cursor_29 = 0;  Var _x2c_gensym_macro_cursor_output_28;  while(Array_try_next(_x2c_gensym_macro_object_26, &(_x2c_gensym_macro_cursor_29), &(_x2c_gensym_macro_cursor_output_28))){
-      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_28); {
+    List entry;  Array _x2c_gensym_macro_object_27 = c -> meta_group;  int _x2c_gensym_macro_cursor_30 = 0;  Var _x2c_gensym_macro_cursor_output_29;  while(Array_try_next(_x2c_gensym_macro_object_27, &(_x2c_gensym_macro_cursor_30), &(_x2c_gensym_macro_cursor_output_29))){
+      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_29); {
         List _x2c_gensym_match_expr_22 = entry;  switch(_x2c_gensym_match_expr_22 ? _x2c_gensym_match_expr_22 -> car.u64 : 0){
           case 9224497938078736966ULL :{List _x2c_gensym_match_at_105, _x2c_gensym_match_at_106, _x2c_gensym_match_at_107, _x2c_gensym_match_at_108, _x2c_gensym_match_at_109, _x2c_gensym_match_at_110, _x2c_gensym_match_at_111, _x2c_gensym_match_at_112, _x2c_gensym_match_at_113, _x2c_gensym_match_at_114, _x2c_gensym_match_at_115, _x2c_gensym_match_at_116, _x2c_gensym_match_at_117, _x2c_gensym_match_at_118, _x2c_gensym_match_at_119, _x2c_gensym_match_at_120, _x2c_gensym_match_at_121, _x2c_gensym_match_at_122; Var x2c_match_value_0, x2c_match_value_1, x2c_match_value_2, x2c_match_value_3, x2c_match_value_4, x2c_match_value_5; if(_x2c_gensym_match_expr_22 && _x2c_gensym_match_expr_22 ->car.u64 == 9224497938078736966ULL &&(_x2c_gensym_match_at_105 = _x2c_gensym_match_expr_22 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_105 ->car, 1) &&((Var_is(_x2c_gensym_match_at_105 -> car, 806120) &&(_x2c_gensym_match_at_106 = Var_list_payload(_x2c_gensym_match_at_105 -> car), 1)) && _x2c_gensym_match_at_106 && _x2c_gensym_match_at_106 ->car.u64 == 9224497945694178442ULL &&(_x2c_gensym_match_at_107 = _x2c_gensym_match_at_106 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_107 ->car, 1) &&(_x2c_gensym_match_at_108 = _x2c_gensym_match_at_107 ->cdr) &&(Var_is(_x2c_gensym_match_at_108 -> car, 806120) &&(_x2c_gensym_match_at_109 = Var_list_payload(_x2c_gensym_match_at_108 -> car), 1)) && _x2c_gensym_match_at_109 && _x2c_gensym_match_at_109 ->car.u64 == 9224498094476456422ULL &&(_x2c_gensym_match_at_110 = _x2c_gensym_match_at_109 ->cdr) &&(Var_is(_x2c_gensym_match_at_110 -> car, 806120) &&(_x2c_gensym_match_at_111 = Var_list_payload(_x2c_gensym_match_at_110 -> car), 1)) && _x2c_gensym_match_at_111 && _x2c_gensym_match_at_111 ->car.u64 == 9224497936761619424ULL &&(_x2c_gensym_match_at_112 = _x2c_gensym_match_at_111 ->cdr) && _x2c_gensym_match_at_112 ->car.u64 == 9224497936761618555ULL &&(_x2c_gensym_match_at_113 = _x2c_gensym_match_at_112 ->cdr) &&(x2c_match_value_2 = _x2c_gensym_match_at_113 ->car, 1) &&((Var_is(_x2c_gensym_match_at_113 -> car, 806120) &&(_x2c_gensym_match_at_114 = Var_list_payload(_x2c_gensym_match_at_113 -> car), 1)) && _x2c_gensym_match_at_114 && _x2c_gensym_match_at_114 ->car.u64 == 9224497936761768840ULL &&(_x2c_gensym_match_at_115 = _x2c_gensym_match_at_114 ->cdr) &&(x2c_match_value_3 = _x2c_gensym_match_at_115 ->car, 1) &&(_x2c_gensym_match_at_116 = _x2c_gensym_match_at_115 ->cdr) &&(x2c_match_value_4 = _x2c_gensym_match_at_116 ->car, 1) && !(_x2c_gensym_match_at_117 = _x2c_gensym_match_at_116 ->cdr)) &&(_x2c_gensym_match_at_118 = _x2c_gensym_match_at_113 ->cdr) &&(x2c_match_value_5 = _x2c_gensym_match_at_118 ->car, 1) && !(_x2c_gensym_match_at_119 = _x2c_gensym_match_at_118 ->cdr) && !(_x2c_gensym_match_at_120 = _x2c_gensym_match_at_110 ->cdr) && !(_x2c_gensym_match_at_121 = _x2c_gensym_match_at_108 ->cdr)) && !(_x2c_gensym_match_at_122 = _x2c_gensym_match_at_105 ->cdr)){{
             Var declaration;  declaration = x2c_match_value_0;  Var spec;  spec = x2c_match_value_1;  Var bound;  bound = x2c_match_value_2;  Var binding;  binding = x2c_match_value_3;  Var mods;  mods = x2c_match_value_4;  Var initializer;  initializer = x2c_match_value_5; {
@@ -2129,11 +2320,11 @@ static Map f8_emission____initial_copies(Compiler c, Array units){
 }
 
 static List f8_emission____entry(Compiler c, String stamp, Map initials, List functions, String suffix){
-  List resets = f8_emission____resets(c, initials);  List reset = Compiler_initializer_function(c, List_type(_182), Sym_introduce(c -> sym, String_join(NULL, cons(String_var(_275), cons(String_var(suffix), NULL)))), resets);  List table = f8_emission____targets(c, f8_emission____named(c, reset), functions);  List stamp_binding = Sym_introduce(c -> sym, String_join(NULL, cons(String_var(_276), cons(String_var(suffix), NULL))));  String literal = String_join(NULL, cons(String_var(_33), cons(String_var(stamp), cons(String_var(_33), NULL))));  return({
+  List resets = f8_emission____resets(c, initials);  List reset = Compiler_initializer_function(c, List_type(_182), Sym_introduce(c -> sym, String_join(NULL, cons(String_var(_275), cons(String_var(suffix), NULL)))), resets);  Array adapters = Array_new();  List table = f8_emission____targets(c, f8_emission____named(c, reset), functions, adapters);  List stamp_binding = Sym_introduce(c -> sym, String_join(NULL, cons(String_var(_276), cons(String_var(suffix), NULL))));  String literal = String_join(NULL, cons(String_var(_33), cons(String_var(stamp), cons(String_var(_33), NULL))));  return({
     Var _x2c_gensym_literal_part_46 = List_var(cons(_13, cons(_281, cons(List_var(cons(_12, cons(List_var(({
       Var _x2c_gensym_literal_part_44 = List_var(cons(_137, cons(List_var(stamp_binding), _287)));  Var _x2c_gensym_literal_part_45 = List_var(cons(_131, cons(_289, cons(List_var(cons(_290, cons(_289, cons(String_var(literal), NULL)))), NULL))));  cons(_272, cons(_273, cons(_x2c_gensym_literal_part_44, cons(_x2c_gensym_literal_part_45, NULL))));
     }
-    )), NULL))), NULL))));  Var _x2c_gensym_literal_part_47 = List_var(reset);  Var _x2c_gensym_literal_part_48 = List_var(Compiler_initializer_function(c, List_type(_293), Sym_introduce(c -> sym, String_join(NULL, cons(String_var(_294), cons(String_var(suffix), NULL)))), cons(List_var(cons(_295, cons(_296, cons(List_var(table), NULL)))), NULL)));  cons(_x2c_gensym_literal_part_46, cons(_x2c_gensym_literal_part_47, cons(_x2c_gensym_literal_part_48, NULL)));
+    )), NULL))), NULL))));  Var _x2c_gensym_literal_part_47 = List_var(reset);  List _x2c_gensym_literal_part_48 = Array_list_free(adapters);  Var _x2c_gensym_literal_part_49 = List_var(Compiler_initializer_function(c, List_type(_293), Sym_introduce(c -> sym, String_join(NULL, cons(String_var(_294), cons(String_var(suffix), NULL)))), cons(List_var(cons(_295, cons(_296, cons(List_var(table), NULL)))), NULL)));  cons(_x2c_gensym_literal_part_46, cons(_x2c_gensym_literal_part_47, List_append(_x2c_gensym_literal_part_48, cons(_x2c_gensym_literal_part_49, NULL))));
   }
   );
 }
@@ -2151,14 +2342,14 @@ static void f8_emission____native_entries(Compiler c, Array units, List start){
         {
           List argument = Macro_typed(_186, String_var(name));
           List enter = Var_list_payload(List_cadr(Compiler_rebuild_statement(c, Macro_needs_shell(List_var(start)) || Macro_needs_shell(List_var(argument)) ? cons(_134, cons(_135, cons(List_var(cons(_136, cons(List_var(cons(_297, cons(List_var(cons(_131, cons(_300, cons(List_var(({
-            Var _x2c_gensym_literal_part_49 = List_var(cons(_139, cons(_306, cons(_307, cons(List_var(start), NULL)))));  Var _x2c_gensym_literal_part_50 = List_var(cons(_221, cons(List_var(cons(_139, cons(_306, cons(_307, cons(List_var(argument), NULL))))), NULL)));  cons(_222, cons(_x2c_gensym_literal_part_49, cons(_x2c_gensym_literal_part_50, NULL)));
+            Var _x2c_gensym_literal_part_50 = List_var(cons(_139, cons(_306, cons(_307, cons(List_var(start), NULL)))));  Var _x2c_gensym_literal_part_51 = List_var(cons(_221, cons(List_var(cons(_139, cons(_306, cons(_307, cons(List_var(argument), NULL))))), NULL)));  cons(_222, cons(_x2c_gensym_literal_part_50, cons(_x2c_gensym_literal_part_51, NULL)));
           }
           )), NULL)))), NULL))), NULL))), NULL))) : cons(_134, cons(_136, cons(List_var(cons(_297, cons(List_var(cons(_131, cons(_300, cons(List_var(({
-            Var _x2c_gensym_literal_part_51 = Macro_inserted(List_var(start), 1, 1);  Var _x2c_gensym_literal_part_52 = List_var(cons(_221, cons(Macro_inserted(List_var(argument), 1, 1), NULL)));  cons(_222, cons(_x2c_gensym_literal_part_51, cons(_x2c_gensym_literal_part_52, NULL)));
+            Var _x2c_gensym_literal_part_52 = Macro_inserted(List_var(start), 1, 1);  Var _x2c_gensym_literal_part_53 = List_var(cons(_221, cons(Macro_inserted(List_var(argument), 1, 1), NULL)));  cons(_222, cons(_x2c_gensym_literal_part_52, cons(_x2c_gensym_literal_part_53, NULL)));
           }
           )), NULL)))), NULL))), NULL))))));
           Array_setindex(units, i, List_var(({
-            Var _x2c_gensym_literal_part_53 = type;  Var _x2c_gensym_literal_part_54 = declarator;  Var _x2c_gensym_literal_part_55 = List_var(cons(_308, cons(List_var(enter), body)));  cons(_14, cons(_x2c_gensym_literal_part_53, cons(_x2c_gensym_literal_part_54, cons(_x2c_gensym_literal_part_55, NULL))));
+            Var _x2c_gensym_literal_part_54 = type;  Var _x2c_gensym_literal_part_55 = declarator;  Var _x2c_gensym_literal_part_56 = List_var(cons(_308, cons(List_var(enter), body)));  cons(_14, cons(_x2c_gensym_literal_part_54, cons(_x2c_gensym_literal_part_55, cons(_x2c_gensym_literal_part_56, NULL))));
           }
           )));
         }
@@ -2178,11 +2369,11 @@ static List f8_emission____public_functions(Compiler c, Array units){
   String name;
   {
     List item;
-    Array _x2c_gensym_macro_object_27 = units;
-    int _x2c_gensym_macro_cursor_30 = 0;
-    Var _x2c_gensym_macro_cursor_output_29;
-    while(Array_try_next(_x2c_gensym_macro_object_27, &(_x2c_gensym_macro_cursor_30), &(_x2c_gensym_macro_cursor_output_29))){
-      item = Var_list_payload(_x2c_gensym_macro_cursor_output_29);
+    Array _x2c_gensym_macro_object_28 = units;
+    int _x2c_gensym_macro_cursor_31 = 0;
+    Var _x2c_gensym_macro_cursor_output_30;
+    while(Array_try_next(_x2c_gensym_macro_object_28, &(_x2c_gensym_macro_cursor_31), &(_x2c_gensym_macro_cursor_output_30))){
+      item = Var_list_payload(_x2c_gensym_macro_cursor_output_30);
       if(_function_identity(item, &(identity), &(name)) && Compiler_public_native_function(c, item, name)) Array_push(functions, String_var(name));
     }
 
@@ -2196,11 +2387,11 @@ static List f8_emission____resets(Compiler c, Map initials){
   Array resets = Array_new();
   {
     List entry;
-    Array _x2c_gensym_macro_object_28 = c -> meta_group;
-    int _x2c_gensym_macro_cursor_31 = 0;
-    Var _x2c_gensym_macro_cursor_output_30;
-    while(Array_try_next(_x2c_gensym_macro_object_28, &(_x2c_gensym_macro_cursor_31), &(_x2c_gensym_macro_cursor_output_30))){
-      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_30);
+    Array _x2c_gensym_macro_object_29 = c -> meta_group;
+    int _x2c_gensym_macro_cursor_32 = 0;
+    Var _x2c_gensym_macro_cursor_output_31;
+    while(Array_try_next(_x2c_gensym_macro_object_29, &(_x2c_gensym_macro_cursor_32), &(_x2c_gensym_macro_cursor_output_31))){
+      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_31);
       {
         List _x2c_gensym_match_expr_24 = entry;
         switch(_x2c_gensym_match_expr_24 ? _x2c_gensym_match_expr_24 -> car.u64 : 0){
@@ -2215,39 +2406,39 @@ static List f8_emission____resets(Compiler c, Map initials){
             initializer = x2c_match_value_3;
             {
               Type type = Type_declared(List_type_from_ast(({
-                Var _x2c_gensym_literal_part_56 = spec;  Var _x2c_gensym_literal_part_57 = List_var(cons(_12, cons(bound, NULL)));  cons(_13, cons(_x2c_gensym_literal_part_56, cons(_x2c_gensym_literal_part_57, NULL)));
+                Var _x2c_gensym_literal_part_57 = spec;  Var _x2c_gensym_literal_part_58 = List_var(cons(_12, cons(bound, NULL)));  cons(_13, cons(_x2c_gensym_literal_part_57, cons(_x2c_gensym_literal_part_58, NULL)));
               }
               )));
               if(List_contains(Type_list(type), Symbol_var(7304424))) continue;
               Var initial;
               if(Map_try_get(initials, binding, &(initial))) initializer = initial;
               List target =({
-                Var _x2c_gensym_literal_part_58 = List_var(type);  Var _x2c_gensym_literal_part_59 = List_var(cons(_130, cons(binding, NULL)));  cons(_131, cons(_x2c_gensym_literal_part_58, cons(_x2c_gensym_literal_part_59, NULL)));
+                Var _x2c_gensym_literal_part_59 = List_var(type);  Var _x2c_gensym_literal_part_60 = List_var(cons(_130, cons(binding, NULL)));  cons(_131, cons(_x2c_gensym_literal_part_59, cons(_x2c_gensym_literal_part_60, NULL)));
               }
               );
               if(Type_is_array(type)){
                 if(! f8_emission____braced(initializer)) initializer = List_var(cons(_131, cons(_269, cons(List_var(cons(_309, cons(List_var(cons(_310, cons(initializer, NULL))), NULL))), NULL))));
                 Type native = List_type(cons(_312, cons(List_var(cons(_313, cons(List_var(target), NULL))), NULL)));
                 initializer = List_var(({
-                  Var _x2c_gensym_literal_part_62 = List_var(type);  Var _x2c_gensym_literal_part_63 = List_var(({
-                    Var _x2c_gensym_literal_part_60 = List_var(native);  Var _x2c_gensym_literal_part_61 = List_var(Compiler_convert_initializer(c, Var_list_payload(initializer), type, target));  cons(_271, cons(_x2c_gensym_literal_part_60, cons(_x2c_gensym_literal_part_61, NULL)));
+                  Var _x2c_gensym_literal_part_63 = List_var(type);  Var _x2c_gensym_literal_part_64 = List_var(({
+                    Var _x2c_gensym_literal_part_61 = List_var(native);  Var _x2c_gensym_literal_part_62 = List_var(Compiler_convert_initializer(c, Var_list_payload(initializer), type, target));  cons(_271, cons(_x2c_gensym_literal_part_61, cons(_x2c_gensym_literal_part_62, NULL)));
                   }
-                  ));  cons(_131, cons(_x2c_gensym_literal_part_62, cons(_x2c_gensym_literal_part_63, NULL)));
+                  ));  cons(_131, cons(_x2c_gensym_literal_part_63, cons(_x2c_gensym_literal_part_64, NULL)));
                 }
                 ));
                 Array_push(resets, List_cadr(Compiler_rebuild_statement(c, Macro_needs_shell(List_var(target)) || Macro_needs_shell(initializer) ? cons(_134, cons(_135, cons(List_var(cons(_136, cons(List_var(cons(_297, cons(List_var(cons(_131, cons(_300, cons(List_var(cons(_222, cons(_326, cons(List_var(({
-                  Var _x2c_gensym_literal_part_64 = List_var(cons(_139, cons(_306, cons(_307, cons(List_var(target), NULL)))));  Var _x2c_gensym_literal_part_65 = List_var(cons(_139, cons(_306, cons(_307, cons(initializer, NULL)))));  Var _x2c_gensym_literal_part_66 = List_var(cons(_131, cons(_330, cons(List_var(cons(_331, cons(List_var(cons(_313, cons(List_var(cons(_139, cons(_306, cons(_307, cons(List_var(target), NULL))))), NULL))), NULL))), NULL))));  cons(_221, cons(_x2c_gensym_literal_part_64, cons(_x2c_gensym_literal_part_65, cons(_x2c_gensym_literal_part_66, NULL))));
+                  Var _x2c_gensym_literal_part_65 = List_var(cons(_139, cons(_306, cons(_307, cons(List_var(target), NULL)))));  Var _x2c_gensym_literal_part_66 = List_var(cons(_139, cons(_306, cons(_307, cons(initializer, NULL)))));  Var _x2c_gensym_literal_part_67 = List_var(cons(_131, cons(_330, cons(List_var(cons(_331, cons(List_var(cons(_313, cons(List_var(cons(_139, cons(_306, cons(_307, cons(List_var(target), NULL))))), NULL))), NULL))), NULL))));  cons(_221, cons(_x2c_gensym_literal_part_65, cons(_x2c_gensym_literal_part_66, cons(_x2c_gensym_literal_part_67, NULL))));
                 }
                 )), NULL)))), NULL)))), NULL))), NULL))), NULL))) : cons(_134, cons(_136, cons(List_var(cons(_297, cons(List_var(cons(_131, cons(_300, cons(List_var(cons(_222, cons(_326, cons(List_var(({
-                  Var _x2c_gensym_literal_part_67 = Macro_inserted(List_var(target), 1, 1);  Var _x2c_gensym_literal_part_68 = Macro_inserted(initializer, 1, 1);  Var _x2c_gensym_literal_part_69 = List_var(cons(_131, cons(_330, cons(List_var(cons(_331, cons(List_var(cons(_313, cons(Macro_inserted(List_var(target), 1, 1), NULL))), NULL))), NULL))));  cons(_221, cons(_x2c_gensym_literal_part_67, cons(_x2c_gensym_literal_part_68, cons(_x2c_gensym_literal_part_69, NULL))));
+                  Var _x2c_gensym_literal_part_68 = Macro_inserted(List_var(target), 1, 1);  Var _x2c_gensym_literal_part_69 = Macro_inserted(initializer, 1, 1);  Var _x2c_gensym_literal_part_70 = List_var(cons(_131, cons(_330, cons(List_var(cons(_331, cons(List_var(cons(_313, cons(Macro_inserted(List_var(target), 1, 1), NULL))), NULL))), NULL))));  cons(_221, cons(_x2c_gensym_literal_part_68, cons(_x2c_gensym_literal_part_69, cons(_x2c_gensym_literal_part_70, NULL))));
                 }
                 )), NULL)))), NULL)))), NULL))), NULL))))));
               }
               else Array_push(resets, List_cadr(Compiler_rebuild_statement(c, Macro_needs_shell(List_var(target)) || Macro_needs_shell(initializer) ? cons(_134, cons(_135, cons(List_var(cons(_136, cons(List_var(cons(_297, cons(List_var(cons(_131, cons(_300, cons(List_var(({
-                Var _x2c_gensym_literal_part_70 = List_var(cons(_139, cons(_306, cons(_307, cons(List_var(target), NULL)))));  Var _x2c_gensym_literal_part_71 = List_var(cons(_139, cons(_306, cons(_307, cons(initializer, NULL)))));  cons(_272, cons(_273, cons(_x2c_gensym_literal_part_70, cons(_x2c_gensym_literal_part_71, NULL))));
+                Var _x2c_gensym_literal_part_71 = List_var(cons(_139, cons(_306, cons(_307, cons(List_var(target), NULL)))));  Var _x2c_gensym_literal_part_72 = List_var(cons(_139, cons(_306, cons(_307, cons(initializer, NULL)))));  cons(_272, cons(_273, cons(_x2c_gensym_literal_part_71, cons(_x2c_gensym_literal_part_72, NULL))));
               }
               )), NULL)))), NULL))), NULL))), NULL))) : cons(_134, cons(_136, cons(List_var(cons(_297, cons(List_var(cons(_131, cons(_300, cons(List_var(({
-                Var _x2c_gensym_literal_part_72 = Macro_inserted(List_var(target), 1, 1);  Var _x2c_gensym_literal_part_73 = Macro_inserted(initializer, 1, 1);  cons(_272, cons(_273, cons(_x2c_gensym_literal_part_72, cons(_x2c_gensym_literal_part_73, NULL))));
+                Var _x2c_gensym_literal_part_73 = Macro_inserted(List_var(target), 1, 1);  Var _x2c_gensym_literal_part_74 = Macro_inserted(initializer, 1, 1);  cons(_272, cons(_273, cons(_x2c_gensym_literal_part_73, cons(_x2c_gensym_literal_part_74, NULL))));
               }
               )), NULL)))), NULL))), NULL))))));
             }
@@ -2269,11 +2460,11 @@ static int f8_emission____braced(Var node){
   if(x2c_var_equal_lane(List_car((Var_list_payload(node))), Symbol_var(7656885669130))) return 1;
   {
     Var part;
-    List _x2c_gensym_macro_object_29 = Var_list_payload(node);
-    List _x2c_gensym_macro_cursor_32 = _x2c_gensym_macro_object_29;
-    Var _x2c_gensym_macro_cursor_output_31;
-    while(List_try_next(_x2c_gensym_macro_object_29, &(_x2c_gensym_macro_cursor_32), &(_x2c_gensym_macro_cursor_output_31))){
-      part = _x2c_gensym_macro_cursor_output_31;
+    List _x2c_gensym_macro_object_30 = Var_list_payload(node);
+    List _x2c_gensym_macro_cursor_33 = _x2c_gensym_macro_object_30;
+    Var _x2c_gensym_macro_cursor_output_32;
+    while(List_try_next(_x2c_gensym_macro_object_30, &(_x2c_gensym_macro_cursor_33), &(_x2c_gensym_macro_cursor_output_32))){
+      part = _x2c_gensym_macro_cursor_output_32;
       if(f8_emission____braced(part)) return 1;
     }
 
@@ -2285,11 +2476,11 @@ static List f8_emission____named(Compiler c, List reset){
   List named = cons(List_var(cons(_332, cons(Var_cadr(List_caddr(reset)), _340))), NULL);
   {
     List entry;
-    Array _x2c_gensym_macro_object_30 = c -> meta_group;
-    int _x2c_gensym_macro_cursor_33 = 0;
-    Var _x2c_gensym_macro_cursor_output_32;
-    while(Array_try_next(_x2c_gensym_macro_object_30, &(_x2c_gensym_macro_cursor_33), &(_x2c_gensym_macro_cursor_output_32))){
-      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_32);
+    Array _x2c_gensym_macro_object_31 = c -> meta_group;
+    int _x2c_gensym_macro_cursor_34 = 0;
+    Var _x2c_gensym_macro_cursor_output_33;
+    while(Array_try_next(_x2c_gensym_macro_object_31, &(_x2c_gensym_macro_cursor_34), &(_x2c_gensym_macro_cursor_output_33))){
+      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_33);
       {
         List _x2c_gensym_match_expr_25 = entry;
         {List _x2c_gensym_match_at_145, _x2c_gensym_match_at_146, _x2c_gensym_match_at_147; Var x2c_match_value_0, x2c_match_value_1, x2c_match_value_2; if(_x2c_gensym_match_expr_25 && _x2c_gensym_match_expr_25 ->car.u64 == 9224498395122781148ULL &&(_x2c_gensym_match_at_145 = _x2c_gensym_match_expr_25 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_145 ->car, 1) &&(_x2c_gensym_match_at_146 = _x2c_gensym_match_at_145 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_146 ->car, 1) && Var_is(_x2c_gensym_match_at_146 -> car, 1318210446) &&(_x2c_gensym_match_at_147 = _x2c_gensym_match_at_146 ->cdr) &&(x2c_match_value_2 = _x2c_gensym_match_at_147 ->car, 1) && Var_is(_x2c_gensym_match_at_147 -> car, 806120)){
@@ -2305,7 +2496,7 @@ static List f8_emission____named(Compiler c, List reset){
             String name = Var_as_string(_x2c_gensym_match_value_15);
             Type type = Var_type(_x2c_gensym_match_value_16);
             named = List_append(named, cons(List_var(({
-              Var _x2c_gensym_literal_part_74 = String_var(name);  Var _x2c_gensym_literal_part_75 = Var_cadr(Var_caddr(fn));  cons(_x2c_gensym_literal_part_74, cons(_x2c_gensym_literal_part_75, cons(List_var(type), NULL)));
+              Var _x2c_gensym_literal_part_75 = String_var(name);  Var _x2c_gensym_literal_part_76 = Var_cadr(Var_caddr(fn));  cons(_x2c_gensym_literal_part_75, cons(_x2c_gensym_literal_part_76, cons(List_var(type), NULL)));
             }
             )), NULL));
           }
@@ -2322,73 +2513,77 @@ static List f8_emission____named(Compiler c, List reset){
 return named;
 }
 
-static List f8_emission____targets(Compiler c, List named, List functions){
+static List f8_emission____targets(Compiler c, List named, List functions, Array adapters){
   Array entries = Array_new();
   if(c -> meta_build) Array_push(entries, List_var(cons(_341, cons(_357, cons(List_var(Compiler_cache_literal_list(c, functions)), NULL)))));
   {
     List row;
-    List _x2c_gensym_macro_object_31 = named;
-    List _x2c_gensym_macro_cursor_34 = _x2c_gensym_macro_object_31;
-    Var _x2c_gensym_macro_cursor_output_33;
-    while(List_try_next(_x2c_gensym_macro_object_31, &(_x2c_gensym_macro_cursor_34), &(_x2c_gensym_macro_cursor_output_33))){
-      row = Var_list_payload(_x2c_gensym_macro_cursor_output_33);
+    List _x2c_gensym_macro_object_32 = named;
+    List _x2c_gensym_macro_cursor_35 = _x2c_gensym_macro_object_32;
+    Var _x2c_gensym_macro_cursor_output_34;
+    while(List_try_next(_x2c_gensym_macro_object_32, &(_x2c_gensym_macro_cursor_35), &(_x2c_gensym_macro_cursor_output_34))){
+      row = Var_list_payload(_x2c_gensym_macro_cursor_output_34);
       {
         List _x2c_gensym_destructure_0 = row;
         String name = Var_as_string(List_getindex(_x2c_gensym_destructure_0, 0));
         List binding = Var_list_payload(List_getindex(_x2c_gensym_destructure_0, 1));
         Type type = Var_type(List_getindex(_x2c_gensym_destructure_0, 2));
-        List volatile function = NULL;
-        {
-          ExceptionFrame _x2c_gensym_exception_frame_1;
-          static MatchCaptureSite _x2c_gensym_macro_arms_1[1];
-          Var _x2c_gensym_macro_patterns_1[1];
-          static ErrorCatchSite _x2c_gensym_macro_site_1 ={
-            _x2c_gensym_macro_arms_1, -1, 1, ERROR_CATCH_PENDING, - 1
-          }
-          ;
-          if(x2c_error_catch_site_pending(& _x2c_gensym_macro_site_1)){
-            _x2c_gensym_macro_patterns_1[0] = List_var(cons(Symbol_var(28682226919752), cons(Symbol_var(54), NULL)));
-          }
-          volatile ErrorHandler _x2c_gensym_error_handler_1 = x2c_error_catch_site_push(& _x2c_gensym_exception_frame_1, & _x2c_gensym_macro_site_1, _x2c_gensym_macro_patterns_1);
-          x2c_exception_push(& _x2c_gensym_exception_frame_1);
-          if(! sigsetjmp(_x2c_gensym_exception_frame_1.env, 0)) function = Compiler_convert_expression(c, ({
-            Var _x2c_gensym_literal_part_76 = List_var(type);  Var _x2c_gensym_literal_part_77 = List_var(cons(_130, cons(List_var(binding), NULL)));  cons(_131, cons(_x2c_gensym_literal_part_76, cons(_x2c_gensym_literal_part_77, NULL)));
-          }
-          ), List_type(_268));
-          else{
-            x2c_exception_landed(& _x2c_gensym_exception_frame_1);
-            if(x2c_exception_is_error_target(& _x2c_gensym_exception_frame_1)){
-              int _x2c_gensym_macro_selected_1 = x2c_error_catch_selected(_x2c_gensym_error_handler_1);
-              x2c_error_catch_detach(_x2c_gensym_error_handler_1);
-              x2c_exception_mark_handled(& _x2c_gensym_exception_frame_1);
-              if(_x2c_gensym_macro_selected_1 == 0){
-                {
+        if(String_truth(_record_problem(c, type))) continue;
+        List volatile function = f8_emission____pod_target(c, binding, type, adapters);
+        if(! List_truth(function)){
+          {
+            ExceptionFrame _x2c_gensym_exception_frame_1;
+            static MatchCaptureSite _x2c_gensym_macro_arms_1[1];
+            Var _x2c_gensym_macro_patterns_1[1];
+            static ErrorCatchSite _x2c_gensym_macro_site_1 ={
+              _x2c_gensym_macro_arms_1, -1, 1, ERROR_CATCH_PENDING, - 1
+            }
+            ;
+            if(x2c_error_catch_site_pending(& _x2c_gensym_macro_site_1)){
+              _x2c_gensym_macro_patterns_1[0] = List_var(cons(Symbol_var(28682226919752), cons(Symbol_var(54), NULL)));
+            }
+            volatile ErrorHandler _x2c_gensym_error_handler_1 = x2c_error_catch_site_push(& _x2c_gensym_exception_frame_1, & _x2c_gensym_macro_site_1, _x2c_gensym_macro_patterns_1);
+            x2c_exception_push(& _x2c_gensym_exception_frame_1);
+            if(! sigsetjmp(_x2c_gensym_exception_frame_1.env, 0)) function = Compiler_convert_expression(c, ({
+              Var _x2c_gensym_literal_part_77 = List_var(type);  Var _x2c_gensym_literal_part_78 = List_var(cons(_130, cons(List_var(binding), NULL)));  cons(_131, cons(_x2c_gensym_literal_part_77, cons(_x2c_gensym_literal_part_78, NULL)));
+            }
+            ), List_type(_268));
+            else{
+              x2c_exception_landed(& _x2c_gensym_exception_frame_1);
+              if(x2c_exception_is_error_target(& _x2c_gensym_exception_frame_1)){
+                int _x2c_gensym_macro_selected_1 = x2c_error_catch_selected(_x2c_gensym_error_handler_1);
+                x2c_error_catch_detach(_x2c_gensym_error_handler_1);
+                x2c_exception_mark_handled(& _x2c_gensym_exception_frame_1);
+                if(_x2c_gensym_macro_selected_1 == 0){
                   {
-                    x2c_error_catch_close(_x2c_gensym_error_handler_1);
-                    _x2c_gensym_error_handler_1 = NULL;
-                    x2c_exception_leave(& _x2c_gensym_exception_frame_1);
-                    continue;
+                    {
+                      x2c_error_catch_close(_x2c_gensym_error_handler_1);
+                      _x2c_gensym_error_handler_1 = NULL;
+                      x2c_exception_leave(& _x2c_gensym_exception_frame_1);
+                      continue;
+                    }
+
                   }
 
                 }
 
               }
+              else{
+                x2c_error_catch_close(_x2c_gensym_error_handler_1);
+                _x2c_gensym_error_handler_1 = NULL;
+                x2c_exception_leave(& _x2c_gensym_exception_frame_1);
+                __builtin_unreachable();
+              }
 
             }
-            else{
-              x2c_error_catch_close(_x2c_gensym_error_handler_1);
-              _x2c_gensym_error_handler_1 = NULL;
-              x2c_exception_leave(& _x2c_gensym_exception_frame_1);
-              __builtin_unreachable();
-            }
-
+            x2c_error_catch_close(_x2c_gensym_error_handler_1);
+            _x2c_gensym_error_handler_1 = NULL;
+            x2c_exception_leave(& _x2c_gensym_exception_frame_1);
           }
-          x2c_error_catch_close(_x2c_gensym_error_handler_1);
-          _x2c_gensym_error_handler_1 = NULL;
-          x2c_exception_leave(& _x2c_gensym_exception_frame_1);
+
         }
         Array_push(entries, List_var(({
-          Var _x2c_gensym_literal_part_78 = List_var(Macro_typed(_186, String_var(name)));  cons(_341, cons(_x2c_gensym_literal_part_78, cons(List_var(function), NULL)));
+          Var _x2c_gensym_literal_part_79 = List_var(Macro_typed(_186, String_var(name)));  cons(_341, cons(_x2c_gensym_literal_part_79, cons(List_var(function), NULL)));
         }
         )));
       }
@@ -2400,6 +2595,249 @@ static List f8_emission____targets(Compiler c, List named, List functions){
   return Compiler_rebuild_expression(c, List_type(_293), Macro_apply(shape, cons(List_var(Array_list_free(entries)), NULL)));
 }
 
+String type_name_error(List);
+
+List Type_parameter_ast(Type, List);
+
+List Compiler_wrapper_function(Compiler, Type, List, List, List);
+
+static List f8_emission____pod_target(Compiler c, List binding, Type type, Array adapters){
+  List params = Var_list_payload(List_cadr(Var_list(List_car(Type_list(type)))));
+  Type result = List_cdr(type);
+  int pod = ! ! List_truth(Compiler_meta_pod_struct(c, result));
+  {
+    Type param;
+    List _x2c_gensym_macro_object_33 = params;
+    List _x2c_gensym_macro_cursor_36 = _x2c_gensym_macro_object_33;
+    Var _x2c_gensym_macro_cursor_output_35;
+    while(List_try_next(_x2c_gensym_macro_object_33, &(_x2c_gensym_macro_cursor_36), &(_x2c_gensym_macro_cursor_output_35))){
+      param = Var_type(_x2c_gensym_macro_cursor_output_35);
+      if(List_truth(Compiler_meta_pod_struct(c, param))) pod = 1;
+    }
+
+  }
+  if(! pod) return NULL;
+  List name = Sym_introduce(c -> sym, Compiler_fresh_name(c, _524));
+  List fn = Sym_introduce(c -> sym, Compiler_fresh_name(c, _525));
+  List argv = Sym_introduce(c -> sym, Compiler_fresh_name(c, _526));
+  List fn_value = cons(_131, cons(_527, cons(List_var(cons(_130, cons(List_var(fn), NULL))), NULL)));
+  List argv_value = cons(_131, cons(_533, cons(List_var(cons(_130, cons(List_var(argv), NULL))), NULL)));
+  Array arguments = Array_new(), body = Array_new();
+  {
+    Type param;
+    List _x2c_gensym_macro_object_34 = params;
+    List _x2c_gensym_macro_cursor_37 = _x2c_gensym_macro_object_34;
+    Var _x2c_gensym_macro_cursor_output_36;
+    while(List_try_next(_x2c_gensym_macro_object_34, &(_x2c_gensym_macro_cursor_37), &(_x2c_gensym_macro_cursor_output_36))){
+      param = Var_type(_x2c_gensym_macro_cursor_output_36);
+      {
+        if(param == _182) continue;
+        int index = Array_len(arguments);
+        List value = cons(_131, cons(_118, cons(List_var(cons(_222, cons(_545, cons(List_var(({
+          Var _x2c_gensym_literal_part_80 = Macro_inserted(List_var(fn_value), 1, 1);  Var _x2c_gensym_literal_part_81 = Macro_inserted(List_var(argv_value), 1, 1);  Var _x2c_gensym_literal_part_82 = Macro_inserted(int_var(index), 1, 1);  cons(_221, cons(_x2c_gensym_literal_part_80, cons(_x2c_gensym_literal_part_81, cons(_x2c_gensym_literal_part_82, _558))));
+        }
+        )), NULL)))), NULL)));
+        Array_push(arguments, List_var(f8_emission____pod_read(c, param, value)));
+      }
+
+    }
+
+  }
+  List target =({
+    Var _x2c_gensym_literal_part_83 = List_var(type);  Var _x2c_gensym_literal_part_84 = List_var(cons(_130, cons(List_var(binding), NULL)));  cons(_131, cons(_x2c_gensym_literal_part_83, cons(_x2c_gensym_literal_part_84, NULL)));
+  }
+  );
+  List call =({
+    Var _x2c_gensym_literal_part_87 = List_var(result);  Var _x2c_gensym_literal_part_88 = List_var(({
+      Var _x2c_gensym_literal_part_85 = List_var(target);  Var _x2c_gensym_literal_part_86 = List_var(cons(_221, Array_list_free(arguments)));  cons(_222, cons(_x2c_gensym_literal_part_85, cons(_x2c_gensym_literal_part_86, NULL)));
+    }
+    ));  cons(_131, cons(_x2c_gensym_literal_part_87, cons(_x2c_gensym_literal_part_88, NULL)));
+  }
+  );
+  if(result == _182){
+    Array_push(body, List_var(cons(_297, cons(List_var(call), NULL))));
+    Array_push(body, List_var(cons(_295, cons(_118, cons(List_var(_567), NULL)))));
+  }
+  else{
+    List temp = Sym_introduce(c -> sym, Compiler_fresh_name(c, _568));
+    Array_push(body, List_cadr(Compiler_rebuild_statement(c, String_truth(type_name_error(Type_list(result))) || Var_equal(car(Var_list_payload(List_var(temp))), _132) || Macro_needs_shell(List_var(call)) ? cons(_134, cons(_135, cons(List_var(cons(_136, cons(List_var(({
+      Var _x2c_gensym_literal_part_91 = List_var(cons(List_var(cons(_139, cons(_574, cons(_575, cons(List_var(result), NULL))))), NULL));  Var _x2c_gensym_literal_part_92 = List_var(cons(_12, cons(List_var(({
+        Var _x2c_gensym_literal_part_89 = List_var(cons(_137, cons(List_var(cons(_139, cons(_154, cons(_155, cons(List_var(temp), NULL))))), _159)));  Var _x2c_gensym_literal_part_90 = List_var(cons(_139, cons(_306, cons(_307, cons(List_var(call), NULL)))));  cons(_272, cons(_273, cons(_x2c_gensym_literal_part_89, cons(_x2c_gensym_literal_part_90, NULL))));
+      }
+      )), NULL)));  cons(_13, cons(_x2c_gensym_literal_part_91, cons(_x2c_gensym_literal_part_92, NULL)));
+    }
+    )), NULL))), NULL))) : cons(_134, cons(_136, cons(List_var(Macro_declaration(List_type(Type_list(result)), cons(List_var(({
+      Var _x2c_gensym_literal_part_93 = List_var(cons(_137, cons(Macro_declared(List_var(temp)), _159)));  Var _x2c_gensym_literal_part_94 = Macro_inserted(List_var(call), 1, 1);  cons(_272, cons(_273, cons(_x2c_gensym_literal_part_93, cons(_x2c_gensym_literal_part_94, NULL))));
+    }
+    )), NULL))), NULL))))));
+    List value =({
+      Var _x2c_gensym_literal_part_95 = List_var(result);  Var _x2c_gensym_literal_part_96 = List_var(cons(_130, cons(List_var(temp), NULL)));  cons(_131, cons(_x2c_gensym_literal_part_95, cons(_x2c_gensym_literal_part_96, NULL)));
+    }
+    );
+    Array_push(body, List_var(cons(_295, cons(_118, cons(List_var(f8_emission____pod_write(c, result, value)), NULL)))));
+  }
+  List declarations =({
+    Var _x2c_gensym_literal_part_97 = List_var(Type_parameter_ast(List_type(_268), fn));  Var _x2c_gensym_literal_part_98 = List_var(Type_parameter_ast(List_type(_532), argv));  cons(_x2c_gensym_literal_part_97, cons(_x2c_gensym_literal_part_98, NULL));
+  }
+  );
+  List wrapper = Compiler_wrapper_function(c, List_type(_576), name, declarations, Array_list_free(body));
+  Array_push(adapters, List_var(wrapper));
+  List signature = Compiler_cache_literal_list(c, Compiler_func_signature(c, type));
+  return cons(_131, cons(_527, cons(List_var(cons(_222, cons(_588, cons(List_var(({
+    Var _x2c_gensym_literal_part_99 = Macro_inserted(List_var(name), 1, 1);  Var _x2c_gensym_literal_part_100 = Macro_inserted(List_var(signature), 1, 1);  cons(_221, cons(_x2c_gensym_literal_part_99, cons(_x2c_gensym_literal_part_100, _615)));
+  }
+  )), NULL)))), NULL)));
+}
+
+Type Compiler_meta_pod_scalar(Compiler, Type);
+
+List Compiler_meta_pod_members(List);
+
+List Compiler_pod_literal(Compiler, Type, List);
+
+static List f8_emission____pod_read(Compiler c, Type type, List value){
+  List fields = Compiler_meta_pod_struct(c, type);
+  if(! List_truth(fields)){
+    Type scalar = Compiler_meta_pod_scalar(c, type);
+    if(Type_is_enum(Sym_resolve_key(c -> sym, type))) return({
+      Var _x2c_gensym_literal_part_103 = List_var(type);  Var _x2c_gensym_literal_part_104 = List_var(({
+        Var _x2c_gensym_literal_part_101 = List_var(type);  Var _x2c_gensym_literal_part_102 = List_var(cons(_131, cons(_618, cons(List_var(cons(_222, cons(_620, cons(List_var(cons(_221, cons(List_var(value), NULL))), NULL)))), NULL))));  cons(_271, cons(_x2c_gensym_literal_part_101, cons(_x2c_gensym_literal_part_102, NULL)));
+      }
+      ));  cons(_131, cons(_x2c_gensym_literal_part_103, cons(_x2c_gensym_literal_part_104, NULL)));
+    }
+    );
+    if(List_truth(Type_list(scalar))) return Compiler_convert_expression(c, value, scalar);
+    List converted = Compiler_convert_expression(c, value, type);
+    if(! f8_emission____nullable_field(c, type)) return converted;
+    List absent = cons(_131, cons(_603, cons(List_var(cons(_222, cons(_622, cons(List_var(cons(_221, cons(List_var(value), NULL))), NULL)))), NULL)));
+    List zero = cons(_131, cons(List_var(type), _610));
+    return({
+      Var _x2c_gensym_literal_part_105 = List_var(type);  Var _x2c_gensym_literal_part_106 = List_var(cons(_272, cons(_228, cons(List_var(absent), cons(List_var(zero), cons(List_var(converted), NULL))))));  cons(_131, cons(_x2c_gensym_literal_part_105, cons(_x2c_gensym_literal_part_106, NULL)));
+    }
+    );
+  }
+  List tree = Compiler_convert_expression(c, value, List_type(_121));
+  Array values = Array_new();
+  int offset = x2c_var_equal_lane(List_car(fields), Symbol_var(421880102));
+  {
+    List field;
+    List _x2c_gensym_macro_object_35 = Compiler_meta_pod_members(fields);
+    List _x2c_gensym_macro_cursor_38 = _x2c_gensym_macro_object_35;
+    Var _x2c_gensym_macro_cursor_output_37;
+    while(List_try_next(_x2c_gensym_macro_object_35, &(_x2c_gensym_macro_cursor_38), &(_x2c_gensym_macro_cursor_output_37))){
+      field = Var_list_payload(_x2c_gensym_macro_cursor_output_37);
+      {
+        int index = Array_len(values) + offset;
+        List member = cons(_131, cons(_118, cons(List_var(cons(_222, cons(_634, cons(List_var(({
+          Var _x2c_gensym_literal_part_107 = Macro_inserted(List_var(tree), 1, 1);  Var _x2c_gensym_literal_part_108 = Macro_inserted(int_var(index), 1, 1);  cons(_221, cons(_x2c_gensym_literal_part_107, cons(_x2c_gensym_literal_part_108, NULL)));
+        }
+        )), NULL)))), NULL)));
+        if(Sym_is_var_type(c -> sym, Var_type(List_cadr(field)))){
+          List cell = Compiler_convert_expression(c, member, List_type(_121));
+          List head = cons(_131, cons(_118, cons(List_var(cons(_222, cons(_636, cons(List_var(cons(_221, cons(List_var(cell), NULL))), NULL)))), NULL)));
+          member = cons(_131, cons(_118, cons(List_var(cons(_272, cons(_228, cons(List_var(cell), cons(List_var(head), cons(List_var(_567), NULL)))))), NULL)));
+        }
+        List initial = f8_emission____pod_read(c, Var_type(List_cadr(field)), member);
+        Array_push(values, List_var(offset ?({
+          Var _x2c_gensym_literal_part_109 = List_var(cons(List_car(field), NULL));  cons(_637, cons(_x2c_gensym_literal_part_109, cons(List_var(initial), NULL)));
+        }
+        ) : initial));
+      }
+
+    }
+
+  }
+  return Compiler_pod_literal(c, type, Array_list_free(values));
+}
+
+static List f8_emission____pod_write(Compiler c, Type type, List value){
+  List fields = Compiler_meta_pod_struct(c, type);
+  if(! List_truth(fields)){
+    Type scalar = Compiler_meta_pod_scalar(c, type);
+    if(Type_is_enum(Sym_resolve_key(c -> sym, type))){
+      List negative = cons(_131, cons(_603, cons(List_var(cons(_272, cons(_638, cons(List_var(value), cons(List_var(_612), NULL))))), NULL)));
+      Type wide = List_type(_641);
+      List positive =({
+        Var _x2c_gensym_literal_part_110 = List_var(wide);  Var _x2c_gensym_literal_part_111 = List_var(cons(_271, cons(List_var(wide), cons(List_var(value), NULL))));  cons(_131, cons(_x2c_gensym_literal_part_110, cons(_x2c_gensym_literal_part_111, NULL)));
+      }
+      );
+      List signed_value =({
+        Var _x2c_gensym_literal_part_112 = List_var(scalar);  Var _x2c_gensym_literal_part_113 = List_var(cons(_271, cons(List_var(scalar), cons(List_var(value), NULL))));  cons(_131, cons(_x2c_gensym_literal_part_112, cons(_x2c_gensym_literal_part_113, NULL)));
+      }
+      );
+      return cons(_131, cons(_118, cons(List_var(({
+        Var _x2c_gensym_literal_part_114 = List_var(negative);  Var _x2c_gensym_literal_part_115 = List_var(Compiler_convert_expression(c, signed_value, List_type(_117)));  Var _x2c_gensym_literal_part_116 = List_var(Compiler_convert_expression(c, positive, List_type(_117)));  cons(_272, cons(_228, cons(_x2c_gensym_literal_part_114, cons(_x2c_gensym_literal_part_115, cons(_x2c_gensym_literal_part_116, NULL)))));
+      }
+      )), NULL)));
+    }
+    if(List_truth(Type_list(scalar))) value =({
+      Var _x2c_gensym_literal_part_117 = List_var(scalar);  Var _x2c_gensym_literal_part_118 = List_var(cons(_271, cons(List_var(scalar), cons(List_var(value), NULL))));  cons(_131, cons(_x2c_gensym_literal_part_117, cons(_x2c_gensym_literal_part_118, NULL)));
+    }
+    );
+    List converted = Compiler_convert_expression(c, value, List_type(_117));
+    if(! f8_emission____nullable_field(c, type)) return converted;
+    List absent = _652;
+    List pointer = cons(_131, cons(_270, cons(List_var(cons(_271, cons(_270, cons(List_var(value), NULL)))), NULL)));
+    return cons(_131, cons(_118, cons(List_var(cons(_272, cons(_228, cons(List_var(pointer), cons(List_var(converted), cons(List_var(absent), NULL)))))), NULL)));
+  }
+  List elements = _219;
+  {
+    List field;
+    List _x2c_gensym_macro_object_36 = List_reverse(Compiler_meta_pod_members(fields));
+    List _x2c_gensym_macro_cursor_39 = _x2c_gensym_macro_object_36;
+    Var _x2c_gensym_macro_cursor_output_38;
+    while(List_try_next(_x2c_gensym_macro_object_36, &(_x2c_gensym_macro_cursor_39), &(_x2c_gensym_macro_cursor_output_38))){
+      field = Var_list_payload(_x2c_gensym_macro_cursor_output_38);
+      {
+        List member = Var_is_integer(List_car(field)) ?({
+          Var _x2c_gensym_literal_part_121 = List_cadr(field);  Var _x2c_gensym_literal_part_122 = List_var(({
+            Var _x2c_gensym_literal_part_119 = List_var(value);  Var _x2c_gensym_literal_part_120 = List_var(({
+              Var _x2c_gensym_hole_1 = List_car(field);  Macro_typed(_602, _x2c_gensym_hole_1);
+            }
+            ));  cons(_653, cons(_x2c_gensym_literal_part_119, cons(_x2c_gensym_literal_part_120, NULL)));
+          }
+          ));  cons(_131, cons(_x2c_gensym_literal_part_121, cons(_x2c_gensym_literal_part_122, NULL)));
+        }
+        ) :({
+          Var _x2c_gensym_literal_part_125 = List_cadr(field);  Var _x2c_gensym_literal_part_126 = List_var(({
+            Var _x2c_gensym_literal_part_123 = List_var(value);  Var _x2c_gensym_literal_part_124 = List_var(cons(List_car(field), NULL));  cons(_272, cons(_654, cons(_x2c_gensym_literal_part_123, cons(_x2c_gensym_literal_part_124, NULL))));
+          }
+          ));  cons(_131, cons(_x2c_gensym_literal_part_125, cons(_x2c_gensym_literal_part_126, NULL)));
+        }
+        );
+        List encoded = f8_emission____pod_write(c, Var_type(List_cadr(field)), member);
+        if(Sym_is_var_type(c -> sym, Var_type(List_cadr(field)))){
+          List empty = cons(_131, cons(_603, cons(List_var(cons(_222, cons(_656, cons(List_var(cons(_221, cons(List_var(member), NULL))), NULL)))), NULL)));
+          List cell = cons(_131, cons(_122, cons(List_var(cons(_220, cons(List_var(encoded), _658))), NULL)));
+          List nil = _673;
+          encoded = cons(_131, cons(_118, cons(List_var(({
+            Var _x2c_gensym_literal_part_127 = List_var(empty);  Var _x2c_gensym_literal_part_128 = List_var(nil);  Var _x2c_gensym_literal_part_129 = List_var(Compiler_convert_expression(c, cell, List_type(_117)));  cons(_272, cons(_228, cons(_x2c_gensym_literal_part_127, cons(_x2c_gensym_literal_part_128, cons(_x2c_gensym_literal_part_129, NULL)))));
+          }
+          )), NULL)));
+        }
+        elements = cons(_131, cons(_122, cons(List_var(cons(_220, cons(List_var(encoded), cons(List_var(elements), NULL)))), NULL)));
+      }
+
+    }
+
+  }
+  if(x2c_var_equal_lane(List_car(fields), Symbol_var(421880102))){
+    List tag = cons(_131, cons(_118, cons(List_var(Compiler_cache_literal_var(c, String_var(_674))), NULL)));
+    elements = cons(_131, cons(_122, cons(List_var(cons(_220, cons(List_var(tag), cons(List_var(elements), NULL)))), NULL)));
+  }
+  return Compiler_convert_expression(c, elements, List_type(_117));
+}
+
+int Sym_is_string_type(Sym, Type);
+
+int Sym_is_array_type(Sym, Type);
+
+int Sym_is_map_type(Sym, Type);
+
+static int f8_emission____nullable_field(Compiler c, Type type){
+  return Sym_is_string_type(c -> sym, type) || Sym_is_array_type(c -> sym, type) || Sym_is_map_type(c -> sym, type);
+}
+
 void Compiler_use_meta_build_directory(String directory, Array owners){
   if(! _init_guard_) _file_init_();
   f7_staging___meta_build_directory = directory;
@@ -2407,11 +2845,11 @@ void Compiler_use_meta_build_directory(String directory, Array owners){
   int index = 1;
   {
     String owner;
-    Array _x2c_gensym_macro_object_32 = owners;
-    int _x2c_gensym_macro_cursor_35 = 0;
-    Var _x2c_gensym_macro_cursor_output_34;
-    while(Array_try_next(_x2c_gensym_macro_object_32, &(_x2c_gensym_macro_cursor_35), &(_x2c_gensym_macro_cursor_output_34))){
-      owner = Var_as_string(_x2c_gensym_macro_cursor_output_34);
+    Array _x2c_gensym_macro_object_37 = owners;
+    int _x2c_gensym_macro_cursor_40 = 0;
+    Var _x2c_gensym_macro_cursor_output_39;
+    while(Array_try_next(_x2c_gensym_macro_object_37, &(_x2c_gensym_macro_cursor_40), &(_x2c_gensym_macro_cursor_output_39))){
+      owner = Var_as_string(_x2c_gensym_macro_cursor_output_39);
       Map_setindex(meta_build_tables, String_var(owner), int_var(index ++));
     }
 
@@ -2425,27 +2863,27 @@ void Compiler_write_meta_build(Compiler c){
   if(! _init_guard_) _file_init_();
   int index = c -> meta_build - 1;
   if(! String_truth(f7_staging___meta_build_directory)) return;
-  String base = String_join(NULL, cons(String_var(f7_staging___meta_build_directory), cons(String_var(_524), cons(String_var(int_str(index)), NULL))));
+  String base = String_join(NULL, cons(String_var(f7_staging___meta_build_directory), cons(String_var(_675), cons(String_var(int_str(index)), NULL))));
   String failure = _unbound(c);
-  List code = String_truth(failure) ? NULL : _emit(c, Compiler_module_stamp(), String_join(NULL, cons(String_var(_525), cons(String_var(int_str(index)), NULL))), String_join(NULL, cons(String_var(_50), cons(String_var(int_str(index)), NULL))), &(failure));
+  List code = String_truth(failure) ? NULL : _emit(c, Compiler_module_stamp(), String_join(NULL, cons(String_var(_676), cons(String_var(int_str(index)), NULL))), String_join(NULL, cons(String_var(_50), cons(String_var(int_str(index)), NULL))), &(failure));
   Array sources = Array_new();
   {
     String path;
     Var _;
-    Map _x2c_gensym_macro_object_33 = c -> deps;
-    unsigned _x2c_gensym_macro_cursor_36 = 0;
-    Var _x2c_gensym_macro_cursor_output_35;
-    Var _x2c_gensym_macro_cursor_output_36;
-    while(Map_try_next(_x2c_gensym_macro_object_33, &(_x2c_gensym_macro_cursor_36), &(_x2c_gensym_macro_cursor_output_35), &(_x2c_gensym_macro_cursor_output_36))){
-      path = Var_as_string(_x2c_gensym_macro_cursor_output_35);
-      _ = _x2c_gensym_macro_cursor_output_36;
+    Map _x2c_gensym_macro_object_38 = c -> deps;
+    unsigned _x2c_gensym_macro_cursor_41 = 0;
+    Var _x2c_gensym_macro_cursor_output_40;
+    Var _x2c_gensym_macro_cursor_output_41;
+    while(Map_try_next(_x2c_gensym_macro_object_38, &(_x2c_gensym_macro_cursor_41), &(_x2c_gensym_macro_cursor_output_40), &(_x2c_gensym_macro_cursor_output_41))){
+      path = Var_as_string(_x2c_gensym_macro_cursor_output_40);
+      _ = _x2c_gensym_macro_cursor_output_41;
       Array_push(sources, String_var(path));
     }
 
   }
-  Path_write_text(String_join(NULL, cons(String_var(base), cons(String_var(_526), NULL))), String_join(_5, Array_list_free(sources)));
+  Path_write_text(String_join(NULL, cons(String_var(base), cons(String_var(_677), NULL))), String_join(_5, Array_list_free(sources)));
   if(! List_truth(code)){
-    Path_write_text(String_join(NULL, cons(String_var(base), cons(String_var(_527), NULL))), failure);
+    Path_write_text(String_join(NULL, cons(String_var(base), cons(String_var(_678), NULL))), failure);
     return;
   }
   List _x2c_gensym_destructure_1 = code;
@@ -2453,8 +2891,8 @@ void Compiler_write_meta_build(Compiler c){
   String header = Var_as_string(List_getindex(_x2c_gensym_destructure_1, 1));
   String cfile = Var_as_string(List_getindex(_x2c_gensym_destructure_1, 2));
   String source = Var_as_string(List_getindex(_x2c_gensym_destructure_1, 3));
-  Path_write_text(String_join(NULL, cons(String_var(f7_staging___meta_build_directory), cons(String_var(_528), cons(String_var(hfile), NULL)))), header);
-  Path_write_text(String_join(NULL, cons(String_var(base), cons(String_var(_529), NULL))), source);
+  Path_write_text(String_join(NULL, cons(String_var(f7_staging___meta_build_directory), cons(String_var(_679), cons(String_var(hfile), NULL)))), header);
+  Path_write_text(String_join(NULL, cons(String_var(base), cons(String_var(_680), NULL))), source);
 }
 
 void Compiler_bind_meta_group(Compiler c, String name, Token site){
@@ -2467,9 +2905,9 @@ void Compiler_bind_meta_group(Compiler c, String name, Token site){
 
 List Compiler_emit_session_function(Compiler c, List declarations, Func prepare, String * failure){
   if(! _init_guard_) _file_init_();
-  (* failure) = Compiler_groups_meta(c) ? NULL : _530;
+  (* failure) = Compiler_groups_meta(c) ? NULL : _681;
   if(String_truth((* failure))) return NULL;
-  return _emit_prepared(c, Compiler_module_stamp(), _531, _532, declarations, prepare, &((* failure)));
+  return _emit_prepared(c, Compiler_module_stamp(), _682, _683, declarations, prepare, &((* failure)));
 }
 
 String Compiler_load_native_module(String);
@@ -2483,7 +2921,7 @@ void MetaBindings_set(MetaBindings, String, Var);
 MetaBindings Compiler_bindings(Compiler);
 
 static String f7_staging____stage(Compiler c, String * failure){
-  (* failure) = Compiler_groups_meta(c) ? _unbound(c) : _530;
+  (* failure) = Compiler_groups_meta(c) ? _unbound(c) : _681;
   String module = String_truth((* failure)) ?(String) NULL : f7_staging____module(c, &((* failure)));
   if(! String_truth(module)) return NULL;
   module = Compiler_load_native_module(module);
@@ -2500,7 +2938,7 @@ static String f7_staging____stage(Compiler c, String * failure){
           ;
           x2c_cleanup_push(& _x2c_gensym_defer_record_2);
           {
-            Func_apply((Var_pointer(Map_getindex(targets, String_var(_533)))), 0, NULL);
+            Func_apply((Var_pointer(Map_getindex(targets, String_var(_684)))), 0, NULL);
           }
           x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
         }
@@ -2512,11 +2950,11 @@ static String f7_staging____stage(Compiler c, String * failure){
   }
   {
     List entry;
-    Array _x2c_gensym_macro_object_34 = c -> meta_group;
-    int _x2c_gensym_macro_cursor_37 = 0;
-    Var _x2c_gensym_macro_cursor_output_37;
-    while(Array_try_next(_x2c_gensym_macro_object_34, &(_x2c_gensym_macro_cursor_37), &(_x2c_gensym_macro_cursor_output_37))){
-      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_37);
+    Array _x2c_gensym_macro_object_39 = c -> meta_group;
+    int _x2c_gensym_macro_cursor_42 = 0;
+    Var _x2c_gensym_macro_cursor_output_42;
+    while(Array_try_next(_x2c_gensym_macro_object_39, &(_x2c_gensym_macro_cursor_42), &(_x2c_gensym_macro_cursor_output_42))){
+      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_42);
       {
         List _x2c_gensym_match_expr_26 = entry;
         {List _x2c_gensym_match_at_148, _x2c_gensym_match_at_149, _x2c_gensym_match_at_150; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_26 && _x2c_gensym_match_expr_26 ->car.u64 == 9224498395122781148ULL &&(_x2c_gensym_match_at_148 = _x2c_gensym_match_expr_26 ->cdr) &&(_x2c_gensym_match_at_149 = _x2c_gensym_match_at_148 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_149 ->car, 1) && Var_is(_x2c_gensym_match_at_149 -> car, 1318210446) &&(_x2c_gensym_match_at_150 = _x2c_gensym_match_at_149 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_150 ->car, 1) && Var_is(_x2c_gensym_match_at_150 -> car, 806120)){
@@ -2556,22 +2994,22 @@ String String_sha256(String);
 static String f7_staging____module(Compiler c, String * failure){
   String root = Compiler_cache_root(), stamp = Compiler_module_stamp();
   if(! String_truth(root) || ! String_truth(stamp)){
-    (* failure) = _534;
+    (* failure) = _685;
     return NULL;
   }
-  List code = _emit(c, stamp, _531, _532, &((* failure)));
+  List code = _emit(c, stamp, _682, _683, &((* failure)));
   if(! List_truth(code)) return NULL;
   List _x2c_gensym_destructure_2 = code;
   String hfile = Var_as_string(List_getindex(_x2c_gensym_destructure_2, 0));
   String header = Var_as_string(List_getindex(_x2c_gensym_destructure_2, 1));
   String cfile = Var_as_string(List_getindex(_x2c_gensym_destructure_2, 2));
   String source = Var_as_string(List_getindex(_x2c_gensym_destructure_2, 3));
-  String key = String_sha256(String_add(String_join(NULL, cons(String_var(header), cons(String_var(_535), cons(String_var(source), cons(String_var(_535), cons(String_var(stamp), cons(String_var(_535), NULL))))))), ({
-    Var _x2c_gensym_literal_part_79 = String_var(Compiler_meta_cc_identity(meta_cc));  String_join(NULL, cons(_x2c_gensym_literal_part_79, cons(String_var(_535), cons(String_var(meta_include_dir), NULL))));
+  String key = String_sha256(String_add(String_join(NULL, cons(String_var(header), cons(String_var(_686), cons(String_var(source), cons(String_var(_686), cons(String_var(stamp), cons(String_var(_686), NULL))))))), ({
+    Var _x2c_gensym_literal_part_130 = String_var(Compiler_meta_cc_identity(meta_cc));  String_join(NULL, cons(_x2c_gensym_literal_part_130, cons(String_var(_686), cons(String_var(meta_include_dir), NULL))));
   }
   )));
-  String directory = String_join(NULL, cons(String_var(root), cons(String_var(_536), cons(String_var(key), NULL))));
-  String module = String_join(NULL, cons(String_var(directory), cons(String_var(_537), NULL)));
+  String directory = String_join(NULL, cons(String_var(root), cons(String_var(_687), cons(String_var(key), NULL))));
+  String module = String_join(NULL, cons(String_var(directory), cons(String_var(_688), NULL)));
   if(Path_is_file(module)) return module;
   (* failure) = f7_staging____build_module(directory, module, code);
   return String_truth((* failure)) ?(String) NULL : module;
@@ -2583,6 +3021,8 @@ Toolchain Toolchain_for_meta(String);
 
 ToolAction Toolchain_module_action(Toolchain, String, List, String);
 
+String x2c_get_executable(void);
+
 void Path_move_to(Path, Path);
 
 static String f7_staging____build_module(String directory, String module, List code){
@@ -2592,15 +3032,15 @@ static String f7_staging____build_module(String directory, String module, List c
   String cfile = Var_as_string(List_getindex(_x2c_gensym_destructure_3, 2));
   String source = Var_as_string(List_getindex(_x2c_gensym_destructure_3, 3));
   String output =({
-    Var _x2c_gensym_literal_part_80 = String_var(module);  Var _x2c_gensym_literal_part_81 = String_var(String_printf(_538, (long) getpid()));  String_join(NULL, cons(_x2c_gensym_literal_part_80, cons(String_var(_539), cons(_x2c_gensym_literal_part_81, NULL))));
+    Var _x2c_gensym_literal_part_131 = String_var(module);  Var _x2c_gensym_literal_part_132 = String_var(String_printf(_689, (long) getpid()));  String_join(NULL, cons(_x2c_gensym_literal_part_131, cons(String_var(_690), cons(_x2c_gensym_literal_part_132, NULL))));
   }
   );
   Path_make_dirs(directory);
-  Path_write_text(String_join(NULL, cons(String_var(directory), cons(String_var(_528), cons(String_var(hfile), NULL)))), header);
-  Path_write_text(String_join(NULL, cons(String_var(directory), cons(String_var(_528), cons(String_var(cfile), NULL)))), source);
+  Path_write_text(String_join(NULL, cons(String_var(directory), cons(String_var(_679), cons(String_var(hfile), NULL)))), header);
+  Path_write_text(String_join(NULL, cons(String_var(directory), cons(String_var(_679), cons(String_var(cfile), NULL)))), source);
   Toolchain linker = Toolchain_for_meta(meta_cc);
   List arguments = Toolchain_module_action(linker, output, ({
-    Var _x2c_gensym_literal_part_82 = String_var(directory);  Var _x2c_gensym_literal_part_83 = String_var(meta_include_dir);  Var _x2c_gensym_literal_part_84 = String_var(String_join(NULL, cons(String_var(directory), cons(String_var(_528), cons(String_var(cfile), NULL)))));  cons(String_var(_540), cons(String_var(_541), cons(String_var(_542), cons(String_var(_543), cons(_x2c_gensym_literal_part_82, cons(String_var(_543), cons(_x2c_gensym_literal_part_83, cons(_x2c_gensym_literal_part_84, NULL))))))));
+    Var _x2c_gensym_literal_part_133 = String_var(directory);  Var _x2c_gensym_literal_part_134 = String_var(meta_include_dir);  Var _x2c_gensym_literal_part_135 = String_var(String_join(NULL, cons(String_var(directory), cons(String_var(_679), cons(String_var(cfile), NULL)))));  cons(String_var(_691), cons(String_var(_692), cons(String_var(_693), cons(String_var(_694), cons(_x2c_gensym_literal_part_133, cons(String_var(_694), cons(_x2c_gensym_literal_part_134, cons(_x2c_gensym_literal_part_135, NULL))))))));
   }
   ), x2c_get_executable()) -> arguments;
   String failure = Compiler_meta_cc_run(arguments, directory);

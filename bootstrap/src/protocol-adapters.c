@@ -4,17 +4,17 @@
 #include "x2c.h"
 
 #include "rewrite.h"
-static List _65, _64, _60, _59, _57, _56, _54, _46, _45, _44, _42, _41, _38, _37, _31, _30, _28, _27, _23, _22, _21, _19, _18, _14, _13;
+static List _106, _104, _103, _102, _100, _99, _95, _94, _93, _87, _85, _84, _78, _75, _74, _72, _71, _65, _64, _60, _59, _57, _56, _54, _46, _45, _44, _42, _41, _38, _37, _31, _30, _28, _27, _23, _22, _21, _19, _18, _14, _13;
 
-static String _50, _8, _6, _0;
+static String _82, _50, _8, _6, _0;
 
-static Var _69, _68, _67, _66, _63, _62, _61, _58, _55, _53, _52, _51, _49, _48, _47, _43, _40, _39, _36, _35, _34, _33, _32, _29, _26, _25, _24, _20, _17, _16, _15, _12, _11, _10, _9, _7, _5, _4, _3, _2, _1;
+static Var _105, _101, _98, _97, _96, _92, _91, _90, _89, _88, _86, _83, _81, _80, _79, _77, _76, _73, _70, _69, _68, _67, _66, _63, _62, _61, _58, _55, _53, _52, _51, _49, _48, _47, _43, _40, _39, _36, _35, _34, _33, _32, _29, _26, _25, _24, _20, _17, _16, _15, _12, _11, _10, _9, _7, _5, _4, _3, _2, _1;
 
 static int _init_guard_ = 0;
 
 __attribute__((constructor, noinline, cold)) static void _file_init_(void);
 
-static Code _protocol_function(List declared, List name, List forward);
+static Code _protocol_function(List declared, List name, List forward, Type result);
 
 __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   x2c_initialize_protocols();
@@ -25,7 +25,7 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _2 = List_var(NULL);
   _3 = Symbol_var(39266);
   _4 = Symbol_var(106239471489226);
-  _5 = int_var(45);
+  _5 = int_var(75);
   _6 = String_new("");
   _7 = String_var(_6);
   _8 = String_new("x2c.hole");
@@ -90,12 +90,50 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _67 = Symbol_var(199448);
   _68 = Symbol_var(1219800220);
   _69 = Symbol_var(458361162716);
+  _70 = int_var(79);
+  _71 = cons(_49, NULL);
+  _72 = cons(_11, _71);
+  _73 = List_var(_72);
+  _74 = cons(_73, _44);
+  _75 = cons(_10, _74);
+  _76 = List_var(_75);
+  _77 = Symbol_var(1473096);
+  _78 = cons(_77, NULL);
+  _79 = int_var(83);
+  _80 = Symbol_var(41184168);
+  _81 = Atom_intern(String_new("?__macro_local_0"));
+  _82 = String_new("answer");
+  _83 = String_var(_82);
+  _84 = cons(_83, _18);
+  _85 = cons(_81, _84);
+  _86 = List_var(_85);
+  _87 = cons(_86, NULL);
+  _88 = List_var(_87);
+  _89 = int_var(86);
+  _90 = Symbol_var(157714837990);
+  _91 = Symbol_var(992);
+  _92 = Symbol_var(123);
+  _93 = cons(_2, NULL);
+  _94 = cons(_81, _93);
+  _95 = cons(_48, _94);
+  _96 = List_var(_95);
+  _97 = Symbol_var(8932560010);
+  _98 = Symbol_var(19147688);
+  _99 = cons(_81, NULL);
+  _100 = cons(_98, _99);
+  _101 = List_var(_100);
+  _102 = cons(_101, NULL);
+  _103 = cons(_55, _102);
+  _104 = cons(_52, _103);
+  _105 = List_var(_104);
+  _106 = cons(_105, NULL);
 }
 
-static Code _protocol_function(List declared, List name, List forward){
+static Code _protocol_function(List declared, List name, List forward, Type result){
   List params = Var_list_payload(List_car(forward)), args = Var_list_payload(List_caddr(forward));
   Code callee = Var_list_payload(List_cadr(forward));
-  return cons(_1, cons(_2, cons(List_var(cons(_3, cons(List_var(cons(_4, cons(_5, cons(_7, cons(List_var(({
+  List copies = List_cdr(List_cddr(forward));
+  if(! List_truth(copies)) return cons(_1, cons(_2, cons(List_var(cons(_3, cons(List_var(cons(_4, cons(_5, cons(_7, cons(List_var(({
     Var _x2c_gensym_literal_part_6 = List_var(cons(List_var(cons(_9, cons(_24, cons(_25, cons(List_var(declared), NULL))))), NULL));  Var _x2c_gensym_literal_part_7 = List_var(({
       Var _x2c_gensym_literal_part_0 = List_var(cons(_9, cons(_32, cons(_33, cons(List_var(name), NULL)))));  Var _x2c_gensym_literal_part_1 = List_var(cons(List_var(cons(_34, cons(List_var(cons(_35, cons(List_var(cons(_9, cons(_47, cons(_25, cons(List_var(params), NULL))))), NULL))), NULL))), NULL));  cons(_48, cons(_x2c_gensym_literal_part_0, cons(_x2c_gensym_literal_part_1, NULL)));
     }
@@ -106,6 +144,52 @@ static Code _protocol_function(List declared, List name, List forward){
       )), NULL))));  cons(_68, cons(_x2c_gensym_literal_part_4, cons(_x2c_gensym_literal_part_5, NULL)));
     }
     )), NULL))), NULL)));  cons(_69, cons(_x2c_gensym_literal_part_6, cons(_x2c_gensym_literal_part_7, cons(_x2c_gensym_literal_part_8, NULL))));
+  }
+  )), NULL))))), NULL))), NULL)));
+  List before = Var_list_payload(List_car(copies)), after = Var_list_payload(List_cadr(copies));
+  if(! List_truth(after)) return cons(_1, cons(_2, cons(List_var(cons(_3, cons(List_var(cons(_4, cons(_70, cons(_7, cons(List_var(({
+    Var _x2c_gensym_literal_part_17 = List_var(cons(List_var(cons(_9, cons(_24, cons(_25, cons(List_var(declared), NULL))))), NULL));  Var _x2c_gensym_literal_part_18 = List_var(({
+      Var _x2c_gensym_literal_part_9 = List_var(cons(_9, cons(_32, cons(_33, cons(List_var(name), NULL)))));  Var _x2c_gensym_literal_part_10 = List_var(cons(List_var(cons(_34, cons(List_var(cons(_35, cons(List_var(cons(_9, cons(_47, cons(_25, cons(List_var(params), NULL))))), NULL))), NULL))), NULL));  cons(_48, cons(_x2c_gensym_literal_part_9, cons(_x2c_gensym_literal_part_10, NULL)));
+    }
+    ));  Var _x2c_gensym_literal_part_19 = List_var(({
+      Var _x2c_gensym_literal_part_15 = List_var(cons(_9, cons(_76, cons(_25, cons(List_var(before), NULL)))));  Var _x2c_gensym_literal_part_16 = List_var(cons(_51, cons(List_var(({
+        Var _x2c_gensym_literal_part_13 = List_var(cons(List_var(cons(_9, cons(_24, cons(_25, cons(List_var(declared), NULL))))), NULL));  Var _x2c_gensym_literal_part_14 = List_var(cons(_52, cons(_55, cons(List_var(({
+          Var _x2c_gensym_literal_part_11 = List_var(cons(_9, cons(_61, cons(_62, cons(List_var(callee), NULL)))));  Var _x2c_gensym_literal_part_12 = List_var(cons(_63, cons(List_var(cons(_9, cons(_66, cons(_25, cons(List_var(args), NULL))))), NULL)));  cons(_67, cons(_x2c_gensym_literal_part_11, cons(_x2c_gensym_literal_part_12, NULL)));
+        }
+        )), NULL))));  cons(_68, cons(_x2c_gensym_literal_part_13, cons(_x2c_gensym_literal_part_14, NULL)));
+      }
+      )), NULL)));  cons(_49, cons(_x2c_gensym_literal_part_15, cons(_x2c_gensym_literal_part_16, NULL)));
+    }
+    ));  cons(_69, cons(_x2c_gensym_literal_part_17, cons(_x2c_gensym_literal_part_18, cons(_x2c_gensym_literal_part_19, NULL))));
+  }
+  )), NULL))))), NULL))), NULL)));
+  if(List_equal(result, _78)) return cons(_1, cons(_2, cons(List_var(cons(_3, cons(List_var(cons(_4, cons(_79, cons(_7, cons(List_var(({
+    Var _x2c_gensym_literal_part_27 = List_var(cons(List_var(cons(_9, cons(_24, cons(_25, cons(List_var(declared), NULL))))), NULL));  Var _x2c_gensym_literal_part_28 = List_var(({
+      Var _x2c_gensym_literal_part_20 = List_var(cons(_9, cons(_32, cons(_33, cons(List_var(name), NULL)))));  Var _x2c_gensym_literal_part_21 = List_var(cons(List_var(cons(_34, cons(List_var(cons(_35, cons(List_var(cons(_9, cons(_47, cons(_25, cons(List_var(params), NULL))))), NULL))), NULL))), NULL));  cons(_48, cons(_x2c_gensym_literal_part_20, cons(_x2c_gensym_literal_part_21, NULL)));
+    }
+    ));  Var _x2c_gensym_literal_part_29 = List_var(({
+      Var _x2c_gensym_literal_part_24 = List_var(cons(_9, cons(_76, cons(_25, cons(List_var(before), NULL)))));  Var _x2c_gensym_literal_part_25 = List_var(cons(_51, cons(List_var(cons(_80, cons(List_var(cons(_52, cons(_55, cons(List_var(({
+        Var _x2c_gensym_literal_part_22 = List_var(cons(_9, cons(_61, cons(_62, cons(List_var(callee), NULL)))));  Var _x2c_gensym_literal_part_23 = List_var(cons(_63, cons(List_var(cons(_9, cons(_66, cons(_25, cons(List_var(args), NULL))))), NULL)));  cons(_67, cons(_x2c_gensym_literal_part_22, cons(_x2c_gensym_literal_part_23, NULL)));
+      }
+      )), NULL)))), NULL))), NULL)));  Var _x2c_gensym_literal_part_26 = List_var(cons(_9, cons(_76, cons(_25, cons(List_var(after), NULL)))));  cons(_49, cons(_x2c_gensym_literal_part_24, cons(_x2c_gensym_literal_part_25, cons(_x2c_gensym_literal_part_26, NULL))));
+    }
+    ));  cons(_69, cons(_x2c_gensym_literal_part_27, cons(_x2c_gensym_literal_part_28, cons(_x2c_gensym_literal_part_29, NULL))));
+  }
+  )), NULL))))), NULL))), NULL)));
+  return cons(_1, cons(_88, cons(List_var(cons(_3, cons(List_var(cons(_4, cons(_89, cons(_7, cons(List_var(({
+    Var _x2c_gensym_literal_part_40 = List_var(cons(List_var(cons(_9, cons(_24, cons(_25, cons(List_var(declared), NULL))))), NULL));  Var _x2c_gensym_literal_part_41 = List_var(({
+      Var _x2c_gensym_literal_part_30 = List_var(cons(_9, cons(_32, cons(_33, cons(List_var(name), NULL)))));  Var _x2c_gensym_literal_part_31 = List_var(cons(List_var(cons(_34, cons(List_var(cons(_35, cons(List_var(cons(_9, cons(_47, cons(_25, cons(List_var(params), NULL))))), NULL))), NULL))), NULL));  cons(_48, cons(_x2c_gensym_literal_part_30, cons(_x2c_gensym_literal_part_31, NULL)));
+    }
+    ));  Var _x2c_gensym_literal_part_42 = List_var(({
+      Var _x2c_gensym_literal_part_36 = List_var(cons(_9, cons(_76, cons(_25, cons(List_var(before), NULL)))));  Var _x2c_gensym_literal_part_37 = List_var(cons(_51, cons(List_var(({
+        Var _x2c_gensym_literal_part_34 = List_var(cons(List_var(cons(_9, cons(_24, cons(_25, cons(List_var(result), NULL))))), NULL));  Var _x2c_gensym_literal_part_35 = List_var(cons(_90, cons(List_var(cons(_91, cons(_92, cons(_96, cons(List_var(cons(_52, cons(_55, cons(List_var(({
+          Var _x2c_gensym_literal_part_32 = List_var(cons(_9, cons(_61, cons(_62, cons(List_var(callee), NULL)))));  Var _x2c_gensym_literal_part_33 = List_var(cons(_63, cons(List_var(cons(_9, cons(_66, cons(_25, cons(List_var(args), NULL))))), NULL)));  cons(_67, cons(_x2c_gensym_literal_part_32, cons(_x2c_gensym_literal_part_33, NULL)));
+        }
+        )), NULL)))), NULL))))), NULL)));  cons(_97, cons(_x2c_gensym_literal_part_34, cons(_x2c_gensym_literal_part_35, NULL)));
+      }
+      )), NULL)));  Var _x2c_gensym_literal_part_38 = List_var(cons(_9, cons(_76, cons(_25, cons(List_var(after), NULL)))));  Var _x2c_gensym_literal_part_39 = List_var(cons(_51, cons(List_var(cons(_68, cons(List_var(cons(List_var(cons(_9, cons(_24, cons(_25, cons(List_var(declared), NULL))))), NULL)), _106))), NULL)));  cons(_49, cons(_x2c_gensym_literal_part_36, cons(_x2c_gensym_literal_part_37, cons(_x2c_gensym_literal_part_38, cons(_x2c_gensym_literal_part_39, NULL)))));
+    }
+    ));  cons(_69, cons(_x2c_gensym_literal_part_40, cons(_x2c_gensym_literal_part_41, cons(_x2c_gensym_literal_part_42, NULL))));
   }
   )), NULL))))), NULL))), NULL)));
 }

@@ -428,6 +428,8 @@ static List _unary(Resolve * r, Var operator, List operand);
 
 static List _postfix(Resolve * r, Var operator, List operand);
 
+static List f9_operators____unary_rule(Resolve * r, Var operator, List operand, Symbol form);
+
 static List _conditional(Resolve * r, Var operator, List condition, List ontrue, List onfalse);
 
 static int f9_operators____conditional_null(List expression);
@@ -7114,7 +7116,7 @@ Symbol _x2c_indexed_builtin_helper(Compiler c, Type type){
 }
 
 static List _unary(Resolve * r, Var operator, List operand){
-  List lhs = Compiler_resolve_expression((* r).c, operand, (* r).origin);  Type lhs_type = Var_type(List_cadr(lhs));  if(Type_is_optional_reference(lhs_type) && ! x2c_var_equal_lane(operator, Symbol_var(60))) Compiler_report_error((* r).c, 1362954, _3039, (* r).origin, NULL);  if(x2c_var_equal_lane(operator, Symbol_var(54)) && x2c_var_equal_lane(Var_car(List_cadr(operand)), Symbol_var(77)) && ! x2c_var_equal_lane(List_car(Type_list(lhs_type)), Symbol_var(77))) return lhs;  if(lhs_type == _401) return cons(_41, cons(_660, cons(List_var(cons(_64, cons(operator, cons(List_var(lhs), NULL)))), NULL)));  List lowered = x2c_var_equal_lane(operator, Symbol_var(62)) ? f9_operators____protocol_operator_expression((* r).c, Var_symbol(operator), lhs, NULL) : NULL;  if(List_truth(lowered)) return lowered;  Type type = lhs_type;  switch(Var_symbol(operator)){
+  List lhs = Compiler_resolve_expression((* r).c, operand, (* r).origin);  Type lhs_type = Var_type(List_cadr(lhs));  if(Type_is_optional_reference(lhs_type) && ! x2c_var_equal_lane(operator, Symbol_var(60))) Compiler_report_error((* r).c, 1362954, _3039, (* r).origin, NULL);  if(x2c_var_equal_lane(operator, Symbol_var(54)) && x2c_var_equal_lane(Var_car(List_cadr(operand)), Symbol_var(77)) && ! x2c_var_equal_lane(List_car(Type_list(lhs_type)), Symbol_var(77))) return lhs;  if(lhs_type == _401) return cons(_41, cons(_660, cons(List_var(cons(_64, cons(operator, cons(List_var(lhs), NULL)))), NULL)));  List rule = f9_operators____unary_rule(&((* r)), operator, lhs, 992);  if(List_truth(rule)) return rule;  List lowered = x2c_var_equal_lane(operator, Symbol_var(62)) ? f9_operators____protocol_operator_expression((* r).c, Var_symbol(operator), lhs, NULL) : NULL;  if(List_truth(lowered)) return lowered;  Type type = lhs_type;  switch(Var_symbol(operator)){
     case 60 : type = List_type(_1250);  break;  case 54 :{
       Type pointee = Type_dereference(type);  type = List_truth(Type_list(pointee)) ? pointee : Type_dereference(Sym_resolve_key((* r).c -> sym, type));  break;
     }
@@ -7130,10 +7132,14 @@ static List _unary(Resolve * r, Var operator, List operand){
 }
 
 static List _postfix(Resolve * r, Var operator, List operand){
-  operand = Compiler_resolve_expression((* r).c, operand, (* r).origin);  Type operand_type = Var_type(List_cadr(operand));  if(Type_is_optional_reference(operand_type)) Compiler_report_error((* r).c, 1362954, _3039, (* r).origin, NULL);  if(operand_type == _401) return cons(_41, cons(_660, cons(List_var(cons(_688, cons(operator, cons(List_var(operand), NULL)))), NULL)));  if(Sym_is_var_type((* r).c -> sym, operand_type)) _check_dynamic_target((* r).c, operand, (* r).origin);  if(f9_operators____builtin_index_lvalue((* r).c, operand)) operand_type = List_type(_670);  return({
+  operand = Compiler_resolve_expression((* r).c, operand, (* r).origin);  Type operand_type = Var_type(List_cadr(operand));  if(Type_is_optional_reference(operand_type)) Compiler_report_error((* r).c, 1362954, _3039, (* r).origin, NULL);  if(operand_type == _401) return cons(_41, cons(_660, cons(List_var(cons(_688, cons(operator, cons(List_var(operand), NULL)))), NULL)));  List rule = f9_operators____unary_rule(&((* r)), operator, operand, 35407540848);  if(List_truth(rule)) return rule;  if(Sym_is_var_type((* r).c -> sym, operand_type)) _check_dynamic_target((* r).c, operand, (* r).origin);  if(f9_operators____builtin_index_lvalue((* r).c, operand)) operand_type = List_type(_670);  return({
     Var _x2c_gensym_literal_part_177 = List_var(operand_type);  Var _x2c_gensym_literal_part_178 = List_var(cons(_688, cons(operator, cons(List_var(operand), NULL))));  cons(_41, cons(_x2c_gensym_literal_part_177, cons(_x2c_gensym_literal_part_178, NULL)));
   }
   );
+}
+
+static List f9_operators____unary_rule(Resolve * r, Var operator, List operand, Symbol form){
+  if(! Map_truth((* r).c -> user_node_rewrites) || !(Map_contains((* r).c -> user_node_rewrites, Symbol_var(44960946))) || Sym_is_var_type((* r).c -> sym, Var_type(List_cadr(operand)))) return NULL;  Var key = form == 35407540848 ? List_var(cons(_688, cons(operator, NULL))) : operator;  if(! Compiler_has_rewrites((* r).c, 44960946, key)) return NULL;  List source = cons(_41, cons(_14, cons(List_var(cons(Symbol_var(form), cons(operator, cons(List_var(operand), NULL)))), NULL)));  return Compiler_rewrite((* r).c, 44960946, key, source, 405758822009820, NULL, (* r).origin);
 }
 
 static List _conditional(Resolve * r, Var operator, List condition, List ontrue, List onfalse){
@@ -7224,14 +7230,14 @@ static List f9_operators____resolve_when(Resolve * r, List condition, int holds,
 }
 
 static List _binary_expression(Compiler c, Symbol operator, List lhs, List rhs, Token origin){
-  Type lhs_type = Var_type(List_cadr(lhs)), rhs_type = Var_type(List_cadr(rhs));  if(lhs_type == _401 || rhs_type == _401) return cons(_41, cons(_660, cons(List_var(cons(_64, cons(Symbol_var(operator), cons(List_var(lhs), cons(List_var(rhs), NULL))))), NULL)));  if(Symbol_is_assignment_op(operator)){
+  Type lhs_type = Var_type(List_cadr(lhs)), rhs_type = Var_type(List_cadr(rhs));  if(lhs_type == _401 || rhs_type == _401) return cons(_41, cons(_660, cons(List_var(cons(_64, cons(Symbol_var(operator), cons(List_var(lhs), cons(List_var(rhs), NULL))))), NULL)));  int assignment = Symbol_is_assignment_op(operator);  int open = ! assignment ||(Map_truth(c -> user_node_rewrites) && Map_contains(c -> user_node_rewrites, Symbol_var(113475683429288)) && ! x2c_var_equal_lane(List_car(Var_list(List_caddr(lhs))), Symbol_var(19800432)));  if(open && Map_truth(c -> rewrite_rules) && Compiler_has_rewrites(c, 154012850, Symbol_var(operator))){
+    List source = cons(_41, cons(_14, cons(List_var(cons(_64, cons(Symbol_var(operator), cons(List_var(lhs), cons(List_var(rhs), NULL))))), NULL)));  List rewritten = Compiler_rewrite(c, 154012850, Symbol_var(operator), source, 405758822009820, NULL, origin);  if(List_truth(rewritten)) return rewritten;
+  }
+  if(assignment){
     if(operator != 123 &&(Sym_is_var_type(c -> sym, lhs_type) || Sym_is_var_type(c -> sym, rhs_type))) _check_dynamic_target(c, lhs, origin);  Type type = lhs_type;  int builtin_index = f9_operators____builtin_index_lvalue(c, lhs);  if(builtin_index) type = List_type(_670);  if(operator == 123 && !(c -> meta_body && Sym_is_named_value_type(c -> sym, type, _3041))) rhs = Compiler_convert_expression(c, rhs, type);  return({
       Var _x2c_gensym_literal_part_187 = List_var(type);  Var _x2c_gensym_literal_part_188 = List_var(cons(_64, cons(Symbol_var(operator), cons(List_var(lhs), cons(List_var(rhs), NULL)))));  cons(_41, cons(_x2c_gensym_literal_part_187, cons(_x2c_gensym_literal_part_188, NULL)));
     }
     );
-  }
-  if(Map_truth(c -> rewrite_rules) && Compiler_has_rewrites(c, 154012850, Symbol_var(operator))){
-    List source = cons(_41, cons(_14, cons(List_var(cons(_64, cons(Symbol_var(operator), cons(List_var(lhs), cons(List_var(rhs), NULL))))), NULL)));  List rewritten = Compiler_rewrite(c, 154012850, Symbol_var(operator), source, 405758822009820, NULL, origin);  if(List_truth(rewritten)) return rewritten;
   }
   if(operator == 604){
     rhs = Compiler_promote_string_literal(c, rhs);  rhs_type = Var_type(List_cadr(rhs));
