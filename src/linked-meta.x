@@ -2735,28 +2735,73 @@ Code printf_values(Code code) {
 /* --- src/components/protocol-adapters.x ---------------------------------- */
 
 static List _protocol_forward(
-  Type target, String source, Type template, String binder, String convert) {
+  Type target, String source, Type template, String binder, String convert,
+  Type base, String reverse, List shapes) {
   List templates = template.car().list().cadr();
   Array params = [], arguments = [];
+  Array before = shapes ? [] : NULL, after = shapes ? [] : NULL;
   int index = 0;
   foreach (Type type in target.car().list().cadr()) {
-    List name = x2c_ident(%"a$(index++)");
+    List name = x2c_ident(%"a$index");
     params.push($!Param{ $type $name });
-    Code argument = $!( $name );
-    if (templates.car() == $(binder))
-      argument = $!( $(x2c_ident(convert))($argument) );
+    Code arg = $!( $name );
+    Symbol shape = shapes ? shapes.car() : <none>;
+    if (templates.car() == $(binder) || shape == <const>)
+      arg = $!( $(x2c_ident(convert))($arg) );
+    else if (shape != <none>)
+      arg = _protocol_copy_argument(
+        base, shape, arg, x2c_ident(%"value$index"), convert, reverse,
+        before, after);
     if (type ~= %(.... ?container))
-      argument = %(expr ($container) (splice $argument));
-    arguments.push(argument);
+      arg = %(expr ($container) (splice $arg));
+    arguments.push(arg);
     templates = templates.cdr();
+    if (shapes) shapes = shapes.cdr();
+    index++;
   }
-  return $(params.list_free(), x2c_ident(source), arguments.list_free());
+  List result =
+    $(params.list_free(), x2c_ident(source), arguments.list_free());
+  if (before) return result.append($(before.list_free(), after.list_free()));
+  return result;
 }
 
-static Code _protocol_function(List declared, List name, List forward) {
+static Code _protocol_copy_argument(
+  Type base, Symbol shape, Code arg, List local, String convert,
+  String reverse, Array before, Array after) {
+  int reference = shape == <const-ref> || shape == <mut-ref>;
+  Code address = reference ? $!( &$arg ) : arg;
+  before.push($!{ $base $local; });
+  before.push($!{ if ($address) $local = $(x2c_ident(convert))(*$address); });
+  if (shape == <mut-ptr> || shape == <mut-ref>)
+    after.push($!{ if ($address) *$address = $(x2c_ident(reverse))($local); });
+  Code pointer = $!( $address ? &$local : NULL );
+  return reference ? $!( *$pointer ) : pointer;
+}
+
+static Code _protocol_function(
+  List declared, List name, List forward, Type result) {
   List params = forward.car(), args = forward.caddr();
   Code callee = forward.cadr();
-  return $!Unit{ $declared $name(@params) { return $callee(@args); } };
+  List copies = forward.cddr().cdr();
+  if (!copies)
+    return $!Unit{ $declared $name(@params) { return $callee(@args); } };
+  List before = copies.car(), after = copies.cadr();
+  if (!after)
+    return $!Unit{
+      $declared $name(@params) { @before return $callee(@args); }
+    };
+  if (result == %(void))
+    return $!Unit{
+      $declared $name(@params) { @before $callee(@args); @after }
+    };
+  return $!Unit{
+    $declared $name(@params) {
+      @before
+      $result answer = $callee(@args);
+      @after
+      return answer;
+    }
+  };
 }
 
 static int _protocol_renders(String member, Type participant) {
@@ -2844,21 +2889,22 @@ static void _protocol_descriptor(List descriptor, List slots) {
     descriptor registration of one conformance.
 */
 Code protocol_conformance(Code node) {
-  if (node ~= %(conform ? ?(Type participant) ?(String forward)
+  if (node ~= %(conform ?(Type base) ?(Type participant) ?(String forward)
       ?(String reverse) ?(String binder) ?descriptor (*rows))) {
     Array slots = [];
     foreach (List row in rows)
       if (row ~= %(?(String member) ? ?(String source) ?(Type expected)
           ?(Type template) *parts))
         foreach (List part in parts) match (part) {
-          case %(default ?(List name) ?(Symbol storage)): {
+          case %(default ?(List name) ?(Symbol storage) *extra): {
             List declared = storage == <static>
               ? %(static inline @(expected.cdr()))
               : expected.cdr();
             List forwarded = _protocol_forward(
-              expected, source, template, binder, forward);
+              expected, source, template, binder, forward, base, reverse,
+              extra ? extra.car() : NULL);
             Code adapter =
-              _protocol_function(declared, name, forwarded);
+              _protocol_function(declared, name, forwarded, expected.cdr());
             x2c_place(%(unit-support), adapter);
           }
           case %(inherited ?(List name) ?(Type owner_expected)): {
@@ -2870,14 +2916,14 @@ Code protocol_conformance(Code node) {
             Type result = erased.cdr();
             List declared = %(static inline @result);
             List forwarded = _protocol_forward(
-              erased, source, template, binder, reverse);
+              erased, source, template, binder, reverse, NULL, NULL, NULL);
             Code thunk;
             if (member == "export_context" &&
                 Type.resolve(participant) ~= %((!or struct union) *))
               thunk = _protocol_export_record(participant, name, forwarded);
             else if (_protocol_renders(member, participant))
               thunk = _protocol_guarded(member, name, result, forwarded);
-            else thunk = _protocol_function(declared, name, forwarded);
+            else thunk = _protocol_function(declared, name, forwarded, result);
             x2c_place(%(unit-support), thunk);
             slots.push(%(dotinit ($member) (expr $erased (ident $name))));
           }
@@ -3392,6 +3438,7 @@ Map linked_meta_targets(void) {
   $linked.row(rows, "_printf_library", _printf_library);
   $linked.row(rows, "printf_values", printf_values);
   $linked.row(rows, "_protocol_forward", _protocol_forward);
+  $linked.row(rows, "_protocol_copy_argument", _protocol_copy_argument);
   $linked.row(rows, "_protocol_function", _protocol_function);
   $linked.row(rows, "_protocol_renders", _protocol_renders);
   $linked.row(rows, "_protocol_guarded", _protocol_guarded);

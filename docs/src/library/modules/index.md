@@ -60,6 +60,7 @@ In a signature, `Self` is the receiver's static type; see
 | [Regex](regex.md) | `lib/regex.x` | Regular expressions over the bytes of a String. |
 | [Rewrite Decorator](rewrite.md) | `lib/rewrite.x` | Pattern registration for compiler rewrites. |
 | [Runtime Core](common.md) | `lib/common.x` | The `Var` encoding every runtime module shares. |
+| [Runtime Native Modules](native-module.md) | `lib/native-module.x` | Native functions loaded into an exported x2c runtime. |
 | [Scope](scope.md) | `lib/scope/scope.x` | Memory allocation scope management. |
 | [Scripting](scripting.md) | `lib/scripting.x` | The modules every script unit includes. |
 | [SHA-256 Digests](digest.md) | `lib/digest.x` | SHA-256 digests of Strings and streams. |
@@ -101,6 +102,7 @@ prelude. Include one explicitly to use its declarations.
 - [Random](random.md) - Pseudorandom numbers, system entropy, and UUIDs.
 - [Regex](regex.md) - Regular expressions over the bytes of a String.
 - [Rewrite Decorator](rewrite.md) - Pattern registration for compiler rewrites.
+- [Runtime Native Modules](native-module.md) - Native functions loaded into an exported x2c runtime.
 - [Scripting](scripting.md) - The modules every script unit includes.
 - [SHA-256 Digests](digest.md) - SHA-256 digests of Strings and streams.
 - [Sockets](net.md) - TCP sockets backed by File streams and cooperative byte I/O.

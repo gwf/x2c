@@ -9,7 +9,7 @@ not claim that partial runtime contracts are complete; consult
 `agents/x2c-philosophy.md` for contract status.
 
 - Compiler modules: 63
-- Runtime modules: 79
+- Runtime modules: 80
 - Generated runtime aggregator: `lib/x2c.x` (`lib/Makefile` owns it)
 
 ## Compiler modules
@@ -232,8 +232,10 @@ the values crossing between meta code and the program.
 
 Public functions:
 
-`Compiler.meta_argument`, `Compiler.folded_constant`,
-`Compiler.literal_text_value`, `Compiler.meta_value_expression`,
+`Compiler.meta_pod_struct`, `Compiler.meta_pod_members`,
+`Compiler.meta_pod_scalar`, `Compiler.meta_integer`, `Compiler.meta_argument`,
+`Compiler.folded_constant`, `Compiler.literal_text_value`,
+`Compiler.meta_value_expression`, `Compiler.pod_literal`,
 `Compiler.check_meta_call`, `Compiler.meta_is_comptime_only`
 
 ### [src/statements.x](../src/statements.x)
@@ -258,9 +260,10 @@ Public functions:
 `Toolchain.new`, `Toolchain.for_meta`, `Toolchain.meta_cc`,
 `ToolAction.as_program`, `Toolchain.compile_action`,
 `Toolchain.preprocess_action`, `Toolchain.archive_action`,
-`Toolchain.link_action`, `Toolchain.module_action`, `ToolAction.new`,
-`ToolAction.run`, `ToolAction.start`, `ToolRun.ready`, `ToolRun.wait`,
-`Toolchain.preprocess`, `Toolchain.search_directories`, `tool_capture`
+`Toolchain.link_action`, `Toolchain.runtime_host_action`,
+`Toolchain.module_action`, `ToolAction.new`, `ToolAction.run`,
+`ToolAction.start`, `ToolRun.ready`, `ToolRun.wait`, `Toolchain.preprocess`,
+`Toolchain.search_directories`, `tool_capture`
 
 ### [src/translation.x](../src/translation.x)
 
@@ -297,18 +300,18 @@ Public functions:
 
 `x2c_initialize_environment`, `x2c_initialize_command_environment`,
 `x2c_set_root`, `x2c_get_root`, `Compiler.bootstrap_runtime_dir`,
-`x2c_get_executable`, `Compiler.home_packages`, `Compiler.run_command`,
-`Compiler.command_path`, `Compiler.home_libexec`, `Compiler.stage_dir`,
-`Compiler.command_environment`, `Compiler.driver_executable`,
-`Compiler.home_dir`, `Compiler.default_include_dirs`,
-`Compiler.cpp_include_dirs`, `Env.find_program`, `Path.is_x2c_source`,
-`Path.is_layout_source`, `Compiler.package_directory`,
-`SourceView.package_entry`, `Compiler.is_package_source`,
-`Compiler.module_stamp`, `Compiler.identity`, `Path.content_identity`,
-`fnv_file`, `fnv_bytes`, `Path.identifier_hash`, `Path.lock_file`,
-`Path.publish_files`, `Compiler.configure_logging`, `Diagnostics.host_error`,
-`Diagnostics.driver_report`, `Diagnostics.driver_fail`,
-`Diagnostics.driver_error`, `Compiler.cache_root`, `Compiler.prune_cache`
+`Compiler.home_packages`, `Compiler.run_command`, `Compiler.command_path`,
+`Compiler.home_libexec`, `Compiler.stage_dir`, `Compiler.command_environment`,
+`Compiler.driver_executable`, `Compiler.home_dir`,
+`Compiler.default_include_dirs`, `Compiler.cpp_include_dirs`,
+`Env.find_program`, `Path.is_x2c_source`, `Path.is_layout_source`,
+`Compiler.package_directory`, `SourceView.package_entry`,
+`Compiler.is_package_source`, `Compiler.module_stamp`, `Compiler.identity`,
+`Path.content_identity`, `fnv_file`, `fnv_bytes`, `Path.identifier_hash`,
+`Path.lock_file`, `Path.publish_files`, `Compiler.configure_logging`,
+`Diagnostics.host_error`, `Diagnostics.driver_report`,
+`Diagnostics.driver_fail`, `Diagnostics.driver_error`, `Compiler.cache_root`,
+`Compiler.prune_cache`
 
 ### [src/callables/callables.x](../src/callables/callables.x)
 
@@ -595,8 +598,8 @@ brace initializer conversion.
 Public functions:
 
 `Compiler.initializer_rows`, `Compiler.initializer_slot`,
-`Compiler.convert_initializer`, `Compiler.convert_compound_literal`,
-`Compiler.initializer_native_types`
+`Compiler.next_initializer_field`, `Compiler.convert_initializer`,
+`Compiler.convert_compound_literal`, `Compiler.initializer_native_types`
 
 ### [src/literals/literals.x](../src/literals/literals.x)
 
@@ -1249,6 +1252,16 @@ Public functions:
 `Mutex.cleanup`, `Mutex.recursive_initialize`, `Mutex.recursive_lock`,
 `Mutex.recursive_unlock`, `Mutex.new`, `Mutex.lock`, `Mutex.try_lock`,
 `Mutex.unlock`, `Mutex.free`
+
+### [lib/native-module.x](../lib/native-module.x)
+
+native functions loaded into an exported x2c runtime.
+
+Public functions:
+
+`NativeModule.load`, `NativeModule.build`, `NativeModule.getindex`,
+`NativeModule.names`, `x2c_get_executable`, `x2c_image_stamp`,
+`x2c_image_entry`
 
 ### [lib/native-scalar-types.x](../lib/native-scalar-types.x)
 

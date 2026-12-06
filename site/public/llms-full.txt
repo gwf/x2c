@@ -7295,6 +7295,12 @@ x2c build --kind static-library \
   --output /tmp/libwidget.a src/widget.x src/helper.c
 ```
 
+Use `--export-runtime` to build an executable that can load native x2c
+functions. Build its modules with `--kind module`. On macOS, pass
+`--loader <host-exe>` to link against the actual host. See
+[Load native functions](https://x2c-lang.dev/docs/guide/native-modules.html) for the cache and
+reloading rules.
+
 `--kind meta-module` builds a native module, whose functions compile-time
 code can call. The module leaves the x2c runtime unresolved and uses the
 loading compiler's copy, which is the whole runtime, and it records that

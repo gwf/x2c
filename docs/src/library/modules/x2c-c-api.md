@@ -56,10 +56,12 @@ prefix.
 | [`x2c_func_splice_argument`](func.md#x2c_func_splice_argument) | `lib/func/func.x` | `FuncArg x2c_func_splice_argument(Func fn, unsigned index, List items)` |
 | [`x2c_func_unrepresentable_argument`](func.md#x2c_func_unrepresentable_argument) | `lib/func/func.x` | `FuncArg x2c_func_unrepresentable_argument(Func fn, unsigned i, List source)` |
 | [`x2c_func_value_argument`](func.md#x2c_func_value_argument) | `lib/func/func.x` | `Var x2c_func_value_argument(Func fn, const FuncArg *argv, unsigned i, Symbol want)` |
-| `x2c_get_executable` | `src/utils.x` | `String x2c_get_executable(void)` |
+| [`x2c_get_executable`](native-module.md#x2c_get_executable) | `lib/native-module.x` | `String x2c_get_executable(void)` |
 | `x2c_get_root` | `src/utils.x` | `String x2c_get_root(void)` |
 | [`x2c_hash_bytes`](common.md#x2c_hash_bytes) | `lib/common.x` | `inline unsigned x2c_hash_bytes(unsigned long seed, const void *data, size_t width)` |
 | [`x2c_hash_word`](common.md#x2c_hash_word) | `lib/common.x` | `inline unsigned x2c_hash_word(unsigned long word)` |
+| [`x2c_image_entry`](native-module.md#x2c_image_entry) | `lib/native-module.x` | `X2CModuleEntry x2c_image_entry(String path, String &failure)` |
+| [`x2c_image_stamp`](native-module.md#x2c_image_stamp) | `lib/native-module.x` | `int x2c_image_stamp(String path, String expected, int &descriptors)` |
 | [`x2c_initialize`](common.md#x2c_initialize) | `lib/common.x` | `void x2c_initialize(void)` |
 | `x2c_initialize_command_environment` | `src/utils.x` | `void x2c_initialize_command_environment(const char *argv0, String embedded_identity)` |
 | `x2c_initialize_environment` | `src/utils.x` | `void x2c_initialize_environment(const char *argv0)` |
@@ -165,4 +167,4 @@ prefix.
 | [`x2c_wait_now`](thread.md#x2c_wait_now) | `lib/thread.x` | `long long x2c_wait_now(void)` |
 | [`x2c_wait_until`](thread.md#x2c_wait_until) | `lib/thread.x` | `int x2c_wait_until(X2CChannelMonitor *monitor, long long deadline)` |
 
-Total: 151 functions.
+Total: 153 functions.
