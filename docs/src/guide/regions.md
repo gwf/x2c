@@ -43,8 +43,7 @@ exempt for the same reason. Moving into a caller's slot is the ordinary way
 to return mutable storage, and the pass stops tracking the value there.
 Moving into a `Scope` local of the same function ties the value to that
 local's storage. After `Scope.destroy`, the pass reports the value when it
-is returned or stored. It reports a plain read of it only in the optional
-audit.
+is returned or stored. It reports a plain read of it in strict translation and in the optional audit.
 
 A typed conversion copies. Assigning a `Block`, `Buffer`, or `Array` into a
 `String` or `List` declaration produces a new canonical value with its own
@@ -102,8 +101,8 @@ cover:
   out is not followed;
 - callbacks and function pointers, including entry points a Lisp binding
   calls;
-- calls into functions defined in other units, except the runtime
-  operations the pass handles; such a call is assumed to keep none of its
+- calls into functions defined in other units that do not declare a
+  `$region.effect` contract; such a call is assumed to keep none of its
   arguments and to return no tracked storage;
 - other aliases of storage that `Scope.free` or `Scope.realloc` ended; the
   pass ends only the local passed to the call, and it reports a free only
@@ -117,6 +116,72 @@ cover:
 
 Each of these can produce a dangling pointer with no warning. A program
 without warnings is not proven memory safe.
+
+## Cross-unit contracts (`$region.effect`)
+
+A function declaration may carry a lifetime contract with `$region.effect`:
+
+```x2c
+Array make_items(void);
+$region.effect(make_items, %(alloc));
+
+void keep_item(Array dst, Var item);
+$region.effect(keep_item, %(summary 0 ((1 (param 0)))));
+```
+
+The first argument names a declared function directly (such as `foo`,
+`Type.method`, or a template method inside a macro). The second argument is a
+literal contract datum:
+
+- `(alloc)`, `(alloc slot)`, `(alloc pool)`, `(alloc final)`, `(alloc moved)`
+- `(free)`, `(free scope)`, `(free pool)`, `(close local)`
+- `(open scope)`, `(open pool)`, `(open slot)`, `(close scope)`,
+  `(close pool)`, `(close slot)`
+- `(move)`, `(exit)`
+- `(summary OWNER SINKS)` where `OWNER` is a bit mask (`1` for Scope, `2` for
+  Pool, `3` for both, `0` for neither) and `SINKS` is a list of `(INDEX TARGET)`
+  or `((element INDEX) TARGET)` pairs with `TARGET` one of `return`, `result`,
+  `static`, `unknown`, `retained`, `(param INDEX)`, or `(raw INDEX)`.
+
+Non-static contracts are published in the unit's `.xi` interface and exported by
+packages imported with `import "pkg"`, so callers in other units check calls
+against the declared contract without reading the callee's body. Static
+contracts stay private to the defining unit. A contract also certifies a
+`meta native` function for use in `meta` bodies.
+
+When a function with a `(summary OWNER SINKS)` contract is defined, the region
+pass verifies that its inferred summary stays within the declared contract
+(`inferred <= declared`) and reports a `region` diagnostic when the body exceeds
+it. For example, a body that stores argument 0 in a static exceeds
+`(summary 0 ())`.
+
+The compiler treats allocation, release, open, close, move and exit contracts
+as programmer-supplied axioms. It uses these declarations at call sites.
+It checks the bodies of visible functions that declare summaries.
+Conflicting declarations are parse errors.
+
+## Strict region checking (`--strict-regions`)
+
+Pass `--strict-regions` to `x2c translate`, `x2c build`, `x2c run`, or
+`x2c script`, or place `#pragma x2c strict-regions` in a source unit, to
+enforce region safety strictly:
+
+- Region violations (`region`, `after-free`, `bad-free`, and contract mismatches) become hard errors that stop translation before writing `.c`,
+  `.h`, or `.xi` outputs.
+- The two conservative checks normally reserved for `meta` functions and
+  `x2c graph certify` are enabled: raw pointer stores of frame addresses into
+  unknown or parameter destinations, and plain reads of values whose region has
+  ended.
+- Calls to unannotated external C functions remain allowed and continue to
+  default to an empty summary.
+
+With the command-line flag, a region error in any input preserves all
+previous outputs and publishes no files from that invocation. A source
+pragma applies to the translation unit that contains it. A failure there
+preserves that unit's outputs, and other units can still produce files.
+
+The compiler strips `#pragma x2c strict-regions` from generated C and headers.
+Changing `--strict-regions` invalidates cached outputs in `x2c build`.
 
 ## Optional lifetime proof
 
@@ -170,19 +235,19 @@ A `meta` function is walked the same way when it is defined, against the
 summaries of the `meta` functions defined before it. A compile-time call
 frees its locals when it returns, so a finding in a `meta` body is an error
 and the definition is rejected; see
-[Meta Functions](meta-functions.md). A native function outside the runtime table
-described below takes a summary its signature implies; see
+[Meta Functions](meta-functions.md). A native function without a declared
+contract takes a summary its signature implies; see
 [Native modules](meta-functions.md#native-modules).
 
-Summaries stay inside the unit. For a call into another unit, the pass uses
-only a fixed table of runtime operations, such as a `Scope` allocator,
-`cons`, `Array.push`, `Scope.move`, and `Array.list_free`. Summaries are not
-written to the `.xi` interface. A dependent unit collects its includes before
-those units are transformed, and parallel workers do not share transformed
-units, so an interface summary would make a unit's warnings depend on input
-order, the job count, and interfaces left by an earlier translation. As a
-result, the pass reports no warning when a caller passes a region-born value
-to a function in another unit that stores its argument into a static.
+Inferred summaries stay inside the unit. A dependent unit collects its includes
+before those units are transformed, and parallel workers do not share
+transformed units, so inferred summaries are not written to `.xi` interfaces.
+For a call into another unit, the pass reads any `$region.effect` contract
+published in that unit's `.xi` interface (including the runtime library's own
+headers and imported packages), falling back to an empty summary for
+unannotated external functions. As a result, a cross-unit function that retains
+an argument or allocates tracked storage must declare a `$region.effect`
+contract for callers in other units to check it.
 
 <a id="where-the-design-sits"></a>
 
@@ -194,14 +259,14 @@ regions part of the type system of a C-like language and checked pointer
 lifetimes against them. From the ML Kit, x2c takes the idea that regions are
 the unit of deallocation; from Cyclone, the idea that a C program can be
 checked against them. The regions are the ones the author wrote with
-region `auto` and the `Scope.open` and `Scope.close` calls. The check adds
-nothing to the program text and produces only warnings, except in compile-time code.
+region `auto` and the `Scope.open` and `Scope.close` calls. The check produces diagnostics at translation time. Strict mode and
+compile-time code treat findings as errors.
 
 Rust and Swift put ownership and lifetime in the signature. Every call is
 checked locally against a declared contract, and a violation is an error.
-x2c has no lifetime annotations, so the check derives the same information,
-and derived facts are weaker than a declared contract. As a result, existing
-C-shaped code compiles unchanged, and ordinary code gets only warnings.
+x2c infers effects inside a unit and can check callers against explicit
+lifetime declarations across units. Ordinary translation reports lifetime
+warnings, and strict translation rejects a unit with a finding.
 
 Go's escape analysis and Infer use the most similar methods. Go computes
 per-function escape facts and uses them to choose between stack and heap

@@ -1089,6 +1089,12 @@ Eight codes are reported as warnings:
 and what they do not detect. [Scopes and Lifetime](../guide/memory.md) shows
 the patterns that avoid them.
 
+`--strict-regions` (accepted by `translate`, `build`, `run`, and `script`, and
+selectable per file with `#pragma x2c strict-regions`) promotes all region
+diagnostics to hard errors that stop translation before emitting `.c`, `.h`, or
+`.xi` files, and enables the conservative frame-store and ended-region read
+checks. Changing `--strict-regions` invalidates cached outputs in `x2c build`.
+
 `--diagnostics-file <file>` writes the same diagnostics to `<file>` as JSON
 Lines instead of standard error:
 

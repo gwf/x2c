@@ -220,6 +220,10 @@ typedef struct Compiler {
      share. Collection hashes this unit's bodies before they are parsed;
      `meta_calls` lists each parsed definition's referenced names. */
   Map meta_comptime, meta_regions, meta_hashes, meta_calls;
+  /* Declared `$region.effect` rows indexed by emitted C name, and each
+     unit-local declaration's recorded origin for contract diagnostics. */
+  Map region_effects, region_effect_origins;
+  int strict_regions;
   /* Native functions that included units advertise with `meta`, by name,
      holding each declared signature. A function binds into the macro
      session the first time compile-time code calls it. */

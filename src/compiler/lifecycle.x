@@ -122,8 +122,8 @@ static void _init_tables(Compiler c) {
   $set_fields(c, {}, key_ids, deps, macros, kw_aliases,
               object_macros, proto_cache, init_tokens,
               static_init_deps, fn_defs, meta_comptime, meta_regions,
-              meta_hashes, meta_calls, native_meta, project_meta,
-              meta_group_bound);
+              meta_hashes, meta_calls, region_effects, region_effect_origins,
+              native_meta, project_meta, meta_group_bound);
 }
 
 static void _share_unit(Compiler c, Compiler owner) {
@@ -136,7 +136,8 @@ static void _share_unit(Compiler c, Compiler owner) {
                source_definitions,
                source_declarations, source_texts, unit_script, include_dirs,
                meta_build, pending_inline_bodies,
-               collection_native_files, command_macros, cpp_expansion);
+               collection_native_files, command_macros, cpp_expansion,
+               strict_regions);
 }
 
 /* The first compiler of a unit creates the state its children share. */

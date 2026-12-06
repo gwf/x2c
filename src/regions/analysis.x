@@ -1,20 +1,33 @@
 /*  analysis.x -- function summaries and lifetime analysis */
 
+static macro Stmt $warn.region_contract_mismatch(
+  Expr $w, Expr $site, Expr $name, Expr $declared, Expr $inferred,
+  Expr $extra) =>
+  _warn(
+    $w, <region>, $site,
+    %"'$($name)' exceeds its declared region effect",
+    %"declared: $($declared.repr()), inferred: $($inferred.repr())",
+    @($extra));
+
 // entry points
 
 /** Warns about values that can outlive the region that allocated them.
     `ast` must be the bound and typed top-level unit, before transform
     lowering rewrites its `defer` and region forms. The call adds warnings to
-    `c` and does not change `ast`.
+    `c` and does not change `ast`. Under `strict_regions`, findings are
+    reported as errors instead of warnings.
 */
 void Compiler.check_regions(Compiler c, List ast) {
-  Walk w = {.c = c, .summaries = {}, .pending = [], .freed = []};
+  Walk w = {
+    .c = c, .summaries = {}, .pending = [], .freed = [],
+    .strict = c.strict_regions};
   _fixpoint(w, ast);
   int origin = c.origin;
   foreach (List warning in w.warnings) {
     (Symbol code, int at, String message, List notes) = warning;
     c.origin = at;
-    c.report_warning(code, message, NULL, @notes);
+    if (c.strict_regions) c.report_problem(code, message, NULL, @notes);
+    else c.report_warning(code, message, NULL, @notes);
   }
   c.origin = origin;
 }
@@ -65,7 +78,7 @@ static void _fixpoint(Walk &w, List ast) {
   w.frame = xcalloc(1, sizeof(struct Region));
   w.frame.kind = <frame>;
   Array functions = auto [];
-  _collect_functions(ast, functions);
+  _collect_functions(w.c, ast, functions);
   foreach (List function in functions)
     if (w.summaries[function.car()] is void)
       w.summaries[function.car()] = %(0 ());
@@ -95,30 +108,92 @@ static void _fixpoint(Walk &w, List ast) {
   w.warnings = [];
   foreach (Array warnings in found)
     foreach (List warning in warnings) w.warnings.push(warning);
+  _verify_contracts(w, functions);
 }
 
-/* One row per function: its C name, its parameter bindings in order, and
-   its body. */
-static void _collect_functions(Var node, Array found) {
+/* One row per function: its emitted C name, its parameter bindings in order,
+   its body, and its binding identity. */
+static void _collect_functions(Compiler c, Var node, Array found) {
   match (node) {
     case %(expr *): break;
-    case %(function ? (bind (binding ? ?name) ((fnmod (params *rows)) *))
+    case %(function ? (bind (!set ?binding (binding ? ?))
+                             ((fnmod (params *rows)) *))
                     ?body): {
+      String name = c.emitted_binding_name(binding);
       Array parameters = [];
       foreach (List row in rows)
         if (row ~= %(param ? (bind ?parameter ?)))
           parameters.push(parameter);
-      found.push($(name, parameters.list_free(), body));
+      found.push($(name, parameters.list_free(), body, binding));
     }
     case %(*children):
-      foreach (Var child in children) _collect_functions(child, found);
+      foreach (Var child in children) _collect_functions(c, child, found);
   }
+}
+
+/* Verifies that every defined function with a declared `(summary ...)`
+   contract satisfies `inferred <= declared`. */
+static void _verify_contracts(Walk &w, Array functions) {
+  foreach (List function in functions) {
+    (String name, List parameters, Var body, List binding) = function;
+    (void) parameters, (void) body;
+    Var declared = w.c.region_effects[name];
+    match (declared) case %(summary ?(int owner) ?(List sinks)): {
+      (int inferred_owner, List inferred_sinks) = w.summaries[name];
+      if (_contract_satisfied(inferred_owner, inferred_sinks, owner, sinks))
+        continue;
+      int site = _function_origin(w.c, binding);
+      Var contract_origin;
+      List extra = %();
+      if (w.c.region_effect_origins.try_get(name, contract_origin)) {
+        int at = contract_origin.int();
+        if (!site) site = at;
+        List location = at ? w.c.origin_location(at) : NULL;
+        if (location) {
+          String declared_at =
+            %"contract declared at line $(location.assoc(<line>).int())";
+          extra = $(declared_at);
+        }
+      }
+      w.function = name;
+      List inferred = %(summary $inferred_owner $inferred_sinks);
+      $warn.region_contract_mismatch(
+        w, site, name, declared, inferred, extra);
+    }
+  }
+}
+
+static int _contract_satisfied(
+  int inferred_owner, List inferred_sinks,
+  int declared_owner, List declared_sinks) =>
+  !(inferred_owner & ~declared_owner) &&
+  _sinks_within(inferred_sinks, declared_sinks);
+
+static int _sinks_within(List inferred, List declared) {
+  foreach (List row in inferred) {
+    if (row in declared) continue;
+    if (row ~= %(?src unknown) && $(src, <retained>) in declared) continue;
+    if (row ~= %(?src (raw ?idx)) && $(src, %(param $idx)) in declared)
+      continue;
+    return 0;
+  }
+  return 1;
+}
+
+static int _function_origin(Compiler c, List binding) {
+  List span = c.fact(%(definition-span $binding));
+  if (span && c.tokenizer) {
+    Token tokens = c.tokenizer.tokens;
+    return c.record_origin(tokens + span.car().int());
+  }
+  return 0;
 }
 
 /* Walk one body against the current summaries. The walk starts from the
    function's previous summary, so a summary only grows. */
 static void _analyze(Walk &w, List function) {
-  (String name, List parameters, Var body) = function;
+  (String name, List parameters, Var body, List binding) = function;
+  (void) binding;
   w.function = name;
   (int fresh, List sinks) = w.summaries[name];
   w.facts = {};
@@ -155,9 +230,6 @@ module List _summary(Walk &w, String callee) {
   match (_effect(w, callee)) {
     case %(alloc pool): return %(2 ());
     case %(alloc *): return %(1 ());
-    case %(pool): return %(2 ((0 result) (1 result)));
-    case %(element): return %(0 (((element 0) return)));
-    case %(store): return %(0 ((1 (param 0)) (2 (param 0))));
     case %(summary ?owner ?sinks): return $(owner, sinks);
   }
   _read(w, callee);

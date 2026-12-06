@@ -706,7 +706,7 @@ are optimization, debug, or `-Xcc` options.
 
 ## Shared native and browser files
 
-The optional [file_store package](../../../packages/file_store/README.md)
+The optional [file_store package](https://github.com/gwf/x2c/blob/main/packages/file_store/README.md)
 provides named byte files and conditional saves through the same interface
 on native POSIX systems and browser IndexedDB. It is built from a checkout.
 `FileStore`, `FileOp`, and `FileVersion` are classes with explicit Cleanup

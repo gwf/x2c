@@ -111,7 +111,7 @@ static void _revive(Walk &w) {
 
 static void _walk_expression(Walk &w, Var expression) {
   List arguments = NULL;
-  String callee = _callee_of(expression, arguments);
+  String callee = _callee_of(w.c, expression, arguments);
   if (callee && _region_call(w, callee, arguments)) return;
   if (_source_assignment(_unwrap(expression)) ~= %(?target ?value))
     _store(w, target, value);
@@ -124,14 +124,14 @@ static int _region_call(Walk &w, String callee, List arguments) {
   Fact fact = _fact_of(w, arguments.car(), NULL);
   match (_effect(w, callee)) {
     case %(open ?kind): _open_region(w, kind, _slot(w, arguments.car()));
+    case %(close local): if (fact && fact.depth == w.depth && fact.owner)
+      fact.owner.closed = 1;
     case %(close ?kind): {
       Region region = _innermost(w, kind);
       /* A close in a nested block runs on some paths, so the region stays
          open for the statements after that block. */
       if (region) region.closed = region.depth == w.depth;
     }
-    case %(destroy): if (fact && fact.depth == w.depth && fact.owner)
-      fact.owner.closed = 1;
     case %(move): {
       Fact slot = _slot(w, arguments.cadr());
       Region owner = (fact && fact.empty) || _empty(arguments.car())
@@ -160,11 +160,10 @@ static void _walk_defer(Walk &w, Var body) {
   List arguments = NULL;
   String callee = NULL;
   if (body ~= $expression_statement(?expression))
-    callee = _callee_of(expression, arguments);
+    callee = _callee_of(w.c, expression, arguments);
   Fact fact = _fact_of(w, arguments.car(), NULL);
   match (callee ? _effect(w, callee) : void) {
-    case %(close ?): return;
-    case %((!or free destroy) *)
+    case %(!or (free *) (close local))
       if (fact && fact.constant && fact.param < 0): {
       if (!fact.empty)
         _acquired(fact).cleanup = _open_region(w, <auto>, NULL);
@@ -174,7 +173,7 @@ static void _walk_defer(Walk &w, Var body) {
       fact.region = _open_region(w, <auto>, NULL);
       return;
     }
-    case %(destroy): {
+    case %(close local): {
       Region owner = _owner(w, fact);
       if (!owner || owner.kind != <local>) return;
       owner.kind = <auto>;
@@ -182,6 +181,7 @@ static void _walk_defer(Walk &w, Var body) {
       w.open = owner;
       return;
     }
+    case %(close ?): return;
   }
   if (_note_restored(w, body)) return;
   w.restored = w.restored.copy();
@@ -378,10 +378,11 @@ static int _scan_call_node(Walk &w, Var node) {
   List call = _source_call(node);
   if (!call) return 0;
   (Var function, List arguments) = call;
-  String callee = Ast.binding_spelling(_binding_of(function));
+  String callee = _direct_name(w.c, function);
   match (callee ? _effect(w, callee) : void) {
-    case %((!or exit wrap)): break;
+    case %(exit): break;
     case %(free): _end(w, arguments.car(), NULL, <freed>);
+    case %(free pool): _end(w, arguments.car(), NULL, <freed>);
     case %(free scope): _end(w, arguments.car(), "Scope.free", <freed>);
     case %(alloc moved):
       _end(w, arguments.car(), "Scope.realloc", <moved>);
@@ -470,8 +471,9 @@ static void _scan_ident(Walk &w, Var binding) {
   if (found is void) return;
   Fact fact = found;
   Region cleanup = _cleanup(fact.acquired);
-  if (w.audit && (_closed(fact.region) || _closed(fact.other) ||
-                  (cleanup && cleanup.closed))) {
+  if ((w.audit || w.strict) &&
+      (_closed(fact.region) || _closed(fact.other) ||
+       (cleanup && cleanup.closed))) {
     String name = Ast.binding_spelling(binding);
     $warn.region_read_ended(w, w.origin, name);
     return;

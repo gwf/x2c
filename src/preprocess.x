@@ -216,6 +216,21 @@ Symbol Compiler.preproc_conditional_kind(String text) {
 String Compiler.preproc_directive(String text) =>
   text.strip(" \t").remove_prefix("#").strip(" \t");
 
+/** Reports whether the preprocessor line `text` is
+    `#pragma x2c strict-regions`.
+*/
+int Compiler.is_strict_regions_pragma(String text) {
+  String body = Compiler.preproc_directive(text).strip(" \t\r\n");
+  if (!body.startswith("pragma")) return 0;
+  body = body.remove_prefix("pragma");
+  if (!body || !isspace((unsigned char) body[0])) return 0;
+  body = body.strip(" \t\r\n");
+  if (!body.startswith("x2c")) return 0;
+  body = body.remove_prefix("x2c");
+  if (!body || !isspace((unsigned char) body[0])) return 0;
+  return body.strip(" \t\r\n") == "strict-regions";
+}
+
 /** Returns `items` inside the conditional arms `arms` tracked by
     `Compiler.preproc_track_arms`: the directives that reopen each group,
     outermost first, then `items`, then one `#endif` per group.
@@ -234,6 +249,7 @@ static List _leading_preproc(Compiler c, int located) {
   Token base = c.tokenizer.tokens, token = c.token;
   while (--token >= base) {
     if (token.type == <preproc>) {
+      if (Compiler.is_strict_regions_pragma(token.text)) continue;
       List directive = %(preproc $(token.text));
       int angle = 0;
       if (located && Compiler.preproc_include_target(token.text, angle))
@@ -248,6 +264,8 @@ static List _leading_preproc(Compiler c, int located) {
 // conditional branch tracking
 
 static void _directive(ArmScan &s, Token token, size_t i) {
+  if (!s.hidden && Compiler.is_strict_regions_pragma(token.text))
+    s.c.strict_regions = 1;
   if (s.stack != NULL) {
     _plain_directive(s, token, i);
     return;

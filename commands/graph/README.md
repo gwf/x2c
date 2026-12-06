@@ -433,12 +433,13 @@ Calls and allocations inside a branch or loop are checked by the region
 walk. A conditional region opening or a close without an unconditional
 lexical `defer` remains an obstacle.
 
-The compiler's built-in region effect table supplies runtime operations.
+Runtime headers declare lifetime effects with `$region.effect`.
 The audit also keeps possible frame-escape findings for raw pointer stores
 whose destination lifetime is unknown. Ordinary translation leaves these
-stores to their C lifetime contract; meta functions still reject them.
+stores to their C lifetime contract. Strict translation and meta functions
+reject them.
 For other native calls, `--contracts FILE` reads Lisp data rows using the
-table's existing effect forms:
+same region effect forms as a header declaration:
 
 ```text
 (native "native_touch" (summary 0 ()))

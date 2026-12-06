@@ -98,8 +98,11 @@ String Compiler.native_meta_module(Compiler c, String name, Type &type) {
 int Compiler.bind_native_meta(Compiler c, String name) {
   if (_bind_project_meta(c, name)) return 1;
   Var signature, bound;
-  if (!c.native_meta.len())
-    c.install_native_meta_effects(c.sym.unit_symbols());
+  if (!c.native_meta.len()) {
+    Map symbols = c.sym.unit_symbols();
+    c.install_region_effects(symbols);
+    c.install_native_meta_effects(symbols);
+  }
   if (!c.native_meta.try_get(name, signature)) return 0;
   _bind_native_meta(c, name, signature, NULL);
   return c.meta_binding(name, bound);
@@ -322,7 +325,7 @@ static List _native_parameter(Compiler c, Type parameter) {
    `marker`; an advertisement read from an interface records nothing. */
 static void _certify_native_meta(
   Compiler c, String name, List signature, Token marker) {
-  if (Compiler.has_region_row(name)) return;
+  if (c.has_region_row(name)) return;
   List summary = _native_meta_summary(c, signature);
   if (summary) {
     c.meta_regions[name] = summary;

@@ -115,9 +115,14 @@ List Compiler.parse_call_splice(Compiler c) {
 List Compiler.parse_primary(Compiler c) {
   c.require_input();
   _x2c_complete_here(c, <expr>);
+  if (c.macro_holes) {
+    List method = c.try_parse_template_method();
+    if (method) return %(expr (<macro-expr>) (ident $method));
+  }
   List slot = c.try_parse_macro_slot(<expression>);
   if (slot) return slot;
   switch (c.peek(0)) {
+    case <void>:       return c.parse_atomic_literal();
     case <lit-char*>:  return _parse_c_string_literals(c);
     case <$>:
       if (c.peek(1) == <!>) return c.parse_macro_quotation();
@@ -139,6 +144,8 @@ List Compiler.parse_primary(Compiler c) {
     case <"%\"">:     return c.parse_string_literal();
     case <"%!">:      return c.parse_lambda_literal();
   }
+  if (c.peek(0).is_builtin_type() && c.peek(1) == <.>)
+    return c.parse_variable();
   return c.parse_atomic_literal();
 }
 

@@ -15,6 +15,7 @@ Output options:
       --no-phony-deps         Omit phony rules for included files
 
 Translation options:
+      --strict-regions        Enforce strict region lifetime checks as errors
   -I <dir>                    Add a shared x2c/C include directory
       --x-include-dir <dir>   Add an x2c-only include directory
       --package-dir <dir>     Add a directory of x2c packages

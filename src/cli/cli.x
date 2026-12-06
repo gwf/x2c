@@ -33,7 +33,7 @@ typedef struct CliRequest {
   int source_map, source_facts, live_symbols, cpp_symbols, cpp_expansion;
   int force, rebuild, clean, export_runtime;
   // Repository build controls: a warning fails its unit; no .xi is read.
-  int fatal_warnings, no_interfaces;
+  int fatal_warnings, no_interfaces, strict_regions;
   SourceView sources;
 } *CliRequest;
 

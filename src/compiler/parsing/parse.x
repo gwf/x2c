@@ -48,6 +48,8 @@ static void _reset_parse(Compiler c, Map globs, int generated) {
   c.meta_group_bound = {};
   c.meta_comptime = {};
   c.meta_regions = {};
+  c.region_effects = {};
+  c.region_effect_origins = {};
   c.native_meta = {};
   c.project_meta = {};
   c.init_tokens = {};
@@ -60,6 +62,7 @@ static void _reset_parse(Compiler c, Map globs, int generated) {
   _reset_macros(c);
   c.resolve_protocols();
   if (generated) c.install_generated_protocol_symbols();
+  c.install_region_effects(globs);
   c.install_native_meta_effects(globs);
   c.included_effects = c.included_compile_time_effects(globs);
 }

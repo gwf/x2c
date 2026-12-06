@@ -161,6 +161,13 @@ static List _identifier_binding(
     }
     case %((!is ? type string)):
       return c.sym.reference(name, type);
+    case %(((!or (!is ?owner type string)
+                 (!is ?owner type symbol)
+                 ((!is ?owner type string))))
+           ?(String member)): {
+      String owner_name = owner is <symbol> ? owner.symbol() : owner.str();
+      return _landed_name(c, %"$(owner_name)_$member", type);
+    }
   }
   return NULL;
 }

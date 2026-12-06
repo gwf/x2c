@@ -53,8 +53,9 @@ static int _lifetime_preserves_value(
 
 /* The argument a runtime wrapper call passes through unchanged, or NULL
    when `name` is not a wrapper. */
-static List _lifetime_wrapped(String name, List arguments) {
-  if (!name || !Compiler.region_wrapper(name) || !arguments ||
+static List _lifetime_wrapped(
+  Compiler compiler, String name, List arguments) {
+  if (!name || !compiler.region_wrapper(name) || !arguments ||
       arguments.len() < 2)
     return NULL;
   return arguments[1];
@@ -68,8 +69,8 @@ static int _lifetime_candidate_type(Type type) {
 
 /* The results this analysis follows: the caller's active Scope and the
    pool. A Scope an argument names is another owner. */
-static Symbol _lifetime_result_kind(String name) {
-  Symbol owner = Compiler.region_result(name);
+static Symbol _lifetime_result_kind(Compiler compiler, String name) {
+  Symbol owner = compiler.region_result(name);
   return owner == <scope> ? <scoped> : owner == <pool> ? <pooled> : 0;
 }
 
@@ -97,7 +98,7 @@ Symbol Lifetime.loop_allocation_kind(
              (ident (!set ?callee (binding ? ?))))
            (args *)): {
       String name = compiler.emitted_binding_name(callee);
-      Symbol kind = _lifetime_result_kind(name);
+      Symbol kind = _lifetime_result_kind(compiler, name);
       if (kind) {
         operation = name;
         return kind;
@@ -124,7 +125,7 @@ static Symbol _lifetime_region_allocation_kind(
   project_call_target(
     lifetime.compiler, lifetime.definitions, node, name, arguments);
   if (!name) return 0;
-  kind = _lifetime_result_kind(name);
+  kind = _lifetime_result_kind(lifetime.compiler, name);
   if (kind) operation = name;
   return kind;
 }
@@ -201,7 +202,7 @@ static List _lifetime_summary_fact(Lifetime &lifetime, Var value) {
   List target = project_call_target(
     lifetime.compiler, lifetime.definitions, node, name, arguments);
   if (!name) return %(other);
-  List wrapped = _lifetime_wrapped(name, arguments);
+  List wrapped = _lifetime_wrapped(lifetime.compiler, name, arguments);
   if (wrapped) return _lifetime_summary_fact(lifetime, wrapped);
   if (name == "Context_export") return %(other);
   return target && !List.equal(target, %(computed))
@@ -252,7 +253,7 @@ static int _lifetime_wrapped_allocation(Lifetime &lifetime, Var value) {
   String name;
   project_call_target(
     lifetime.compiler, lifetime.definitions, node, name, arguments);
-  List wrapped = _lifetime_wrapped(name, arguments);
+  List wrapped = _lifetime_wrapped(lifetime.compiler, name, arguments);
   return wrapped ? _lifetime_wrapped_allocation(lifetime, wrapped) : 0;
 }
 
@@ -267,14 +268,14 @@ static int _lifetime_export_result(Lifetime &lifetime, Var value) {
   project_call_target(
     lifetime.compiler, lifetime.definitions, node, name, arguments);
   if (!name) return 0;
-  List wrapped = _lifetime_wrapped(name, arguments);
+  List wrapped = _lifetime_wrapped(lifetime.compiler, name, arguments);
   if (wrapped) return _lifetime_export_result(lifetime, wrapped);
   if (name != "Context_export") return 0;
   lifetime.transfers++;
   return 1;
 }
 
-static int _lifetime_known_call(String name) {
+static int _lifetime_known_call(Compiler compiler, String name) {
   return name && (
     name == "Scope_open" || name == "Scope_close" ||
     name == "Scope_move" || name == "Context_open" ||
@@ -282,7 +283,7 @@ static int _lifetime_known_call(String name) {
     name == "Context_open_isolated" ||
     name == "Context_open_isolated_named" ||
     name == "Context_close" || name == "Context_export" ||
-    _lifetime_result_kind(name) || Compiler.region_wrapper(name)
+    _lifetime_result_kind(compiler, name) || compiler.region_wrapper(name)
   );
 }
 
@@ -322,7 +323,7 @@ static void _lifetime_replace_return_fact(
   String name;
   project_call_target(
     lifetime.compiler, lifetime.definitions, node, name, arguments);
-  List wrapped = _lifetime_wrapped(name, arguments);
+  List wrapped = _lifetime_wrapped(lifetime.compiler, name, arguments);
   if (wrapped) _lifetime_replace_return_fact(lifetime, wrapped, replacement);
 }
 
@@ -343,7 +344,7 @@ static void _lifetime_scan_calls(Lifetime &lifetime, Var value) {
   project_call_target(
     lifetime.compiler, lifetime.definitions, node, name, arguments);
   if (arguments) {
-    if (!_lifetime_known_call(name))
+    if (!_lifetime_known_call(lifetime.compiler, name))
       foreach (Var argument, cdr(arguments)) {
         int id = _lifetime_wrapped_allocation(lifetime, argument);
         List cause = %(
@@ -383,9 +384,9 @@ static int _lifetime_expression(Lifetime &lifetime, Var value) {
   String name;
   List target = project_call_target(
     lifetime.compiler, lifetime.definitions, value, name, arguments);
-  List wrapped = _lifetime_wrapped(name, arguments);
+  List wrapped = _lifetime_wrapped(lifetime.compiler, name, arguments);
   if (wrapped) return _lifetime_expression(lifetime, wrapped);
-  if (arguments && !_lifetime_known_call(name)) {
+  if (arguments && !_lifetime_known_call(lifetime.compiler, name)) {
     Type result_type = project_expression_type(value);
     int scope_region = _lifetime_region(lifetime, <scoped>);
     int pool_region = _lifetime_region(lifetime, <pooled>);

@@ -68,6 +68,7 @@ Map Compiler.builtin_targets(void) {
   $builtin.row(rows, "_x2c_foreign_alias", _foreign_alias);
   $builtin.row(rows, "_x2c_callback_adapt", _callback_adapt);
   $builtin.row(rows, "_x2c_var_tag", _var_tag_expand);
+  $builtin.row(rows, "_x2c_region_effect", _region_effect);
   $builtin.row(rows, "_x2c_func_call_arguments", _x2c_func_call_arguments);
   $builtin.row(rows, "Ast_defer_captures", Ast.defer_captures);
   $builtin.row(rows, "class.initializer", _class_initializer);
@@ -373,6 +374,8 @@ static Symbol _var_tag_expand(Type type) {
     x2c_diagnostic_fail(%"type $(type.spelling()) has no Var tag");
   return tag;
 }
+static List _region_effect(List target, List effect) =>
+  %((region-effect $target $effect));
 
 /* class declarations
 

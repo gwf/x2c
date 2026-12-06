@@ -35,9 +35,11 @@ static macro Stmt $report.deps_write(Expr $path, Expr $error) =>
     runtime `Error` handling instead of returning zero.
 */
 int Compiler.write_depfile(
-  Compiler compiler, CliRequest request, String input, String output_dir) {
+  Compiler compiler, CliRequest request, String input, String output_dir,
+  Path staged) {
   if (request.no_deps || request.inspects()) return 1;
-  String path = request.dep_file ? request.dep_file :
+  String path = staged ? staged.join(%"$(Path.stem(input)).d") :
+    request.dep_file ? request.dep_file :
     %"$(output_dir.rstrip("/"))/$(Path.stem(input)).d";
   long error = 0;
   try {

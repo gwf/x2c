@@ -14,7 +14,7 @@
     A function's summary is two facts: which owner supplies fresh returned
     storage, and where each parameter is sunk. The unit's functions reach a
     fixpoint over their summaries. A call into another unit has a summary
-    only through the runtime table, so warnings do not depend on which units
+    only through a declared effect, so warnings do not depend on which units
     were translated before it. A `meta` function is walked when it is
     defined, against the summaries of the `meta` functions before it, and a
     finding there is an error, because a compile-time call frees its locals
@@ -22,7 +22,7 @@
 
     The warnings name departures from the lexical pattern. A raw C store
     into unknown-lifetime storage does not establish frame retention after
-    return; only audit and meta walks report that possible escape. Pointer
+    return. Strict, audit and meta walks report that possible escape. Pointer
     arithmetic, callbacks, and storage the runtime did not allocate remain
     outside the model.
 */
@@ -98,7 +98,7 @@ module typedef struct Walk {
   Array warnings, pending, freed, stale;
   Region open, frame;
   String function;
-  int depth, origin, fresh, changed, meta, audit, current;
+  int depth, origin, fresh, changed, meta, audit, strict, current;
 } Walk;
 
 module {

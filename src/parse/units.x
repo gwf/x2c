@@ -840,3 +840,48 @@ module List _bind_alias(Compiler c, Var declaration, Var native) {
   List bound = c.bind_syntax(declaration, <unit>, c.return_type);
   return c.finish_foreign_alias(bound, native);
 }
+
+/* Resolves `$region.effect(target, effect)` at file scope, validates the
+   contract datum, stores it on the compiler, and publishes a cross-unit row
+   for non-static declarations. */
+module List _bind_region_effect(Compiler c, Var target, Var effect) {
+  Token site = c.macro_stack ? c.macro_stack.last().list()[3] : c.token;
+  if (!site) site = c.token;
+  List resolved = c.resolve_expression(Ast.source_unwrap(target), site);
+  String spelling = NULL, name = NULL;
+  match (resolved)
+    case %(expr (!set ?target_type (*))
+           (ident (!set ?binding (binding ? ?(String found))))): {
+      if (!target_type || !target_type.type().is_function())
+        $fail.parse_region_effect_function(c, site, target_type);
+      spelling = found;
+      name = c.emitted_binding_name(binding);
+    }
+  if (!name) $fail.parse_region_effect_target(c, site);
+  List effect_expr = c.resolve_expression(Ast.source_unwrap(effect), site);
+  Var datum = _region_effect_datum(c, effect_expr);
+  if (!Compiler.valid_region_effect(datum))
+    $fail.parse_region_effect_invalid(c, site, datum);
+  Var existing;
+  if (c.region_effects.try_get(name, existing) && existing != datum)
+    $fail.parse_region_effect_conflict(c, site, name, existing, datum);
+  c.region_effects[name] = datum;
+  if (!c.shallow) c.region_effect_origins[name] = c.record_origin(site);
+  int is_static = c.source_private > 0 ||
+                  $(spelling) in c.sym.file_statics() ||
+                  %(function $spelling) in c.sym.file_statics();
+  /* The owning unit replays a private declaration after collection.
+     Public contracts also arrive through its collected symbols. */
+  if (is_static && c.shallow) return %(region-effect $target $effect);
+  if (!is_static)
+    c.sym.set(
+      %("source-node" (region-effect $name)),
+      %(region-effect $name $datum));
+  return %(seq);
+}
+
+static Var _region_effect_datum(Compiler c, List expr) {
+  match (expr) case %(expr ("List") ?inner):
+    return c.folded_constant(inner);
+  return void;
+}

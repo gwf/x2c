@@ -15,6 +15,7 @@ List Compiler.transform(Compiler c, List ast) {
      `auto`, and the `defer` beside each region are still the forms the parser
      produced. */
   c.check_regions(ast);
+  if (c.strict_regions && c.error_count()) return ast;
   List newast = _sequence(c, ast, 0);
   // Merge and lower synthesized lambda siblings.
   Array generated = [], support = c.pending.area(<support>);
