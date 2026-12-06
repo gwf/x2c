@@ -408,7 +408,7 @@ void View.set(View v, List tree) {
   ViewState view = (ViewState) v;
   view.lisp.set_global(view.global, tree);
 }
-$region.effect(View.set, %(summary 0 ((1 (param 0)))));
+$region.effect(View.set, %(summary 0 ((1 retained))));
 
 /** Returns the tree the view draws, or NULL when the global is unset. */
 List View.tree(View v) {
