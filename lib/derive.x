@@ -9,19 +9,25 @@
 #include "args.x"
 
 meta List _derive_methods(
-  Type type, List kinds, Macro map, Macro json, Macro equal, Macro repr,
-  Macro args, Macro row) {
+  Type type, List kinds, List options, Macro map, Macro json, Macro equal,
+  Macro repr, Macro args, Macro row, Macro hash, Macro compare, Macro box,
+  Macro export_value) {
   Array values = [];
   foreach (Code kind in kinds) values.push(Code.value(kind));
   kinds = values.list_free();
   Array methods = [];
   if (<map> in kinds || <json> in kinds || <args> in kinds || <row> in kinds)
-    methods.push(map(type));
+    methods.push(map(type, options));
   if (<json> in kinds) methods.push(json(type));
-  if (<equal> in kinds) methods.push(equal(type));
+  if (<equal> in kinds || <var> in kinds) methods.push(equal(type));
   if (<repr> in kinds) methods.push(repr(type));
-  if (<args> in kinds) methods.push(args(type));
+  if (<args> in kinds) methods.push(args(type, options));
   if (<row> in kinds) methods.push(row(type));
+  if (<hash> in kinds || <var> in kinds) methods.push(hash(type));
+  if (<compare> in kinds) methods.push(compare(type));
+  if (<export> in kinds) methods.push(export_value(type));
+  if (<var> in kinds)
+    methods.push(box(type, x2c_ident(type.car().str().lower())));
   return methods.list_free();
 }
 
@@ -92,19 +98,43 @@ meta List _derive_read(Type type, Symbol kind, List value) {
   }
 }
 
-meta List _derive_gets(Type type, List v, List m) {
+meta Map _derive_defaults(Type type, List options) {
+  Map defaults = {};
+  foreach (List option in options) {
+    if (option ~= %(map-entry (expr ? (literal ? "defaults" ?))
+                    (expr ? (map *entries)))) {
+      foreach (List row in entries)
+        if (row ~= %(map-entry (expr ? (literal ? ?(String key) ?)) ?value)) {
+          if (!Type.fields(type).find(%!(List field) => field.car() == key))
+            x2c_diagnostic_fail(%"derive: unknown default field '$key'");
+          defaults[key] = value;
+        }
+    } else x2c_diagnostic_fail("derive: expected defaults: { field: value }");
+  }
+  return defaults;
+}
+
+meta List _derive_gets(Type type, List v, List m, List options) {
+  Map defaults = _derive_defaults(type, options);
   Array gets = [];
   foreach (List field in _derive_fields(type, <map>)) {
     String key = field.car();
     List name = x2c_ident(key);
-    gets.push(
-      $!{
-      if (!($key in $m))
-        raise %(bad-arg (operation "from_map")
-          (field $($(key))) (reason "missing"));
-    });
     List read = _derive_read(field.cadr(), field.caddr(), $!( $m[$key] ));
-    gets.push($!{ $v.$name = $read; });
+    if (key in defaults) {
+      List fallback = defaults[key];
+      gets.push($!{
+        if (!($key in $m) || $m[$key].is_null()) $v.$name = $fallback;
+        else $v.$name = $read;
+      });
+    } else {
+      gets.push($!{
+        if (!($key in $m))
+          raise %(bad-arg (operation "from_map")
+                          (field $($(key))) (reason "missing"));
+      });
+      gets.push($!{ $v.$name = $read; });
+    }
   }
   return gets.list_free();
 }
@@ -145,28 +175,42 @@ meta List _derive_list(List expressions) {
   return result;
 }
 
-meta List _derive_spec(Type type) {
+meta List _derive_spec(Type type, List options) {
+  Map defaults = _derive_defaults(type, options);
   Array rows = [];
   foreach (List field in _derive_fields(type, <args>)) {
     String option = "--" + field.car().str();
     String placeholder = field.car().str().upper();
-    rows.push($!( %($($(option)) (value $($(placeholder))) required) ));
+    if (field.car() in defaults)
+      rows.push($!( %($($(option)) (value $($(placeholder))) (default missing)) ));
+    else rows.push($!( %($($(option)) (value $($(placeholder))) required) ));
   }
   return _derive_list(rows.list_free());
 }
 
-meta List _derive_parse_args(Type type, List map) {
+meta List _derive_parse_args(Type type, List map, List options) {
+  Map defaults = _derive_defaults(type, options);
   Array statements = [];
   foreach (List field in _derive_fields(type, <args>)) {
     String key = field.car();
+    List convert = NULL;
     switch ((Symbol) field.caddr()) {
       case <scalar>:
-        statements.push($!{ $map[$key] = Json.parse($map[$key].str()); });
+        convert = $!{ $map[$key] = Json.parse($map[$key].str()); };
         break;
       case <symbol>:
-        statements.push($!{ $map[$key] = Symbol.parse($map[$key].str()); });
+        convert = $!{ $map[$key] = Symbol.parse($map[$key].str()); };
         break;
     }
+    if (key in defaults) {
+      if (convert) statements.push($!{
+        if ($map[$key] is <symbol>) $map.del($key);
+        else $convert
+      });
+      else statements.push($!{
+        if ($map[$key] is <symbol>) $map.del($key);
+      });
+    } else if (convert) statements.push(convert);
   }
   return statements.list_free();
 }
@@ -198,7 +242,7 @@ meta List _derive_from_row(Type type, List value, List row) {
   return statements.list_free();
 }
 
-static macro Unit $derive.map(Type $type) {
+static macro Unit $derive.map(Type $type, Entry @options) {
   using $value, $out, $map;
   Map $type.to_map($type $value) {
     Map $out = {};
@@ -207,15 +251,42 @@ static macro Unit $derive.map(Type $type) {
   }
   $type $type.from_map(Map $map) {
     $type $value = { 0 };
-    @_derive_gets($type, $value, $map)
+    @_derive_gets($type, $value, $map, $options)
     return $value;
   }
 }
 
+meta List _derive_json_fields(Type type, List value, List out) {
+  Array fields = [];
+  foreach (List field in _derive_fields(type, <map>)) fields.push(field);
+  fields.sort_by(%!(List field) => field.car());
+  Array writes = [];
+  foreach (List field in fields) {
+    String key = field.car();
+    String prefix = (writes.len() ? "," : "{") + "\"" + key + "\":";
+    writes.push($!{ $out.write($prefix); });
+    List name = x2c_ident(key), member = $!( $value.$name );
+    if (field.caddr() == <struct>) {
+      if (Type.resolve_member(field.cadr(), "write_json", 1)) {
+        writes.push($!{ $member.write_json($out); });
+        continue;
+      }
+      member = $!( $member.to_map() );
+    }
+    writes.push($!{ _x2c_json_write($out, $member, 0); });
+  }
+  if (!writes.len()) writes.push($!{ $out.write_char('{'); });
+  return writes.list_free();
+}
+
 static macro Unit $derive.json(Type $type) {
-  using $value, $text, $map;
+  using $value, $text, $map, $out;
+  Buffer $type.write_json($type $value, Buffer $out) {
+    @_derive_json_fields($type, $value, $out)
+    return $out.write_char('}');
+  }
   String $type.json($type $value) {
-    auto { return ((Var) $value.to_map()).json(); }
+    auto { return $value.write_json(Buffer.new()).str(); }
   }
   $type $type.from_json(String $text) {
     Map $map = Json.parse($text).map();
@@ -233,12 +304,12 @@ static macro Unit $derive.repr(Type $type) {
   String $type.repr($type $value) => $_derive_repr($type, $value);
 }
 
-static macro Unit $derive.args(Type $type) {
+static macro Unit $derive.args(Type $type, Entry @options) {
   using $args, $map;
-  List $type.args_spec(void) => $_derive_spec($type);
+  List $type.args_spec(void) => $_derive_spec($type, $options);
   $type $type.from_args(List $args) {
     Map $map = Args.parse($args, $_derive_args_spec($type));
-    @_derive_parse_args($type, $map)
+    @_derive_parse_args($type, $map, $options)
     return $_derive_construct($type, $map);
   }
 }
@@ -254,14 +325,90 @@ static macro Unit $derive.row(Type $type) {
   }
 }
 
+meta List _derive_hash_fields(Type type, List value, List hash) {
+  Array statements = [];
+  foreach (List field in _derive_fields(type, <hash>)) {
+    List name = x2c_ident(field.car()), member = $!( $value.$name );
+    List part;
+    if (field.caddr() == <struct>) part = $!( $member.hash() );
+    else if (field.caddr() == <scalar>)
+      part = $!( $member == 0 ? 0u : ((Var) $member).hash() );
+    else part = $!( ((Var) $member).hash() );
+    statements.push($!{ $hash = x2c_hash_word($hash ^ $part); });
+  }
+  return statements.list_free();
+}
+
+meta List _derive_compare_fields(Type type, List a, List b, List order) {
+  Array statements = [];
+  foreach (List field in _derive_fields(type, <compare>)) {
+    List name = x2c_ident(field.car());
+    List left = $!( $a.$name ), right = $!( $b.$name );
+    List cmp = field.caddr() == <struct>
+      ? $!( $left.compare($right) ) : $!( Var.compare($left, $right) );
+    statements.push($!{ if (($order = $cmp)) return $order; });
+  }
+  return statements.list_free();
+}
+
+meta List _derive_export_fields(Type type, List value, List source) {
+  Array statements = [];
+  foreach (List field in _derive_fields(type, <export>)) {
+    List name = x2c_ident(field.car()), member = $!( $value.$name );
+    switch ((Symbol) field.caddr()) {
+      case <struct>:
+        statements.push($!{ $member = $member.export_context($source); });
+        break;
+      case <string>: case <value>:
+        statements.push($!{ $member = $source.export_nested($member); });
+        break;
+    }
+  }
+  return statements.list_free();
+}
+
+static macro Unit $derive.hash(Type $type) {
+  using $value, $hash;
+  unsigned $type.hash($type $value) {
+    unsigned $hash = 1;
+    @_derive_hash_fields($type, $value, $hash)
+    return $hash;
+  }
+}
+
+static macro Unit $derive.compare(Type $type) {
+  using $a, $b, $order;
+  int $type.compare($type $a, $type $b) {
+    int $order;
+    @_derive_compare_fields($type, $a, $b, $order)
+    return 0;
+  }
+}
+
+static macro Unit $derive.export(Type $type) {
+  using $value, $source;
+  $type $type.export_context($type $value, Context $source) {
+    @_derive_export_fields($type, $value, $source)
+    return $value;
+  }
+}
+
+static macro Unit $derive.box(Type $type, Name $unbox) {
+  Var $type.var($type value) =>
+    Var.box_record($var.tag($type), &value, sizeof(value));
+  $type Var.$unbox(Var value) => *(($type *) value.pointer());
+  protocol Var($type);
+}
+
 /** Generates the requested record methods. Kinds are Symbol literals:
     `<map>`, `<json>`, `<equal>`, `<repr>`, `<args>`, and `<row>`.
     JSON, arguments, and rows also generate the Map methods. Derive nested
     structs first. Pointers are rejected; arguments require scalar fields
     and rows cannot contain nested structs.
 */
-macro Unit $derive(Type $type, Literal @kinds) {
-  @_derive_methods($type, $kinds,
+macro Unit $derive(Type $type, Literal @kinds, Entry @options) {
+  @_derive_methods($type, $kinds, $options,
     $derive.map, $derive.json, $derive.equal, $derive.repr,
-    $derive.args, $derive.row)
+    $derive.args, $derive.row, $derive.hash, $derive.compare,
+    $derive.box, $derive.export)
 }

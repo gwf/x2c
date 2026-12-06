@@ -111,7 +111,7 @@ macro Unit $array.typed.update.string(Type $array) {
    operations through ordinary method lookup. The `element` qualifier keeps
    each one apart from the public operation that checks and calls it. */
 
-macro Unit $array.core.family(Type $array, Type $element) {
+macro Unit $array.core.storage(Type $array, Type $element) {
   static int $array.shift_element($array array, $element *out) {
     if (!array.length) return 0;
     size_t n = array.length;
@@ -247,20 +247,6 @@ macro Unit $array.core.family(Type $array, Type $element) {
     return removed;
   }
 
-  static int $array.index_element($array array, $element value) {
-    $element *data = ($element *) array.bytes;
-    int n = (int) array.length;
-    for (int i = 0; i < n; i++) if (data[i] == value) return i;
-    return -1;
-  }
-
-  static int $array.count_element($array array, $element value) {
-    $element *data = ($element *) array.bytes;
-    int n = (int) array.length, total = 0;
-    for (int i = 0; i < n; i++) if (data[i] == value) total++;
-    return total;
-  }
-
   static $array $array.concat_elements($array a, $array b) {
     $array output = a.copy_elements();
     if (b && b.length) Block_append((Block) output, b.bytes, b.length);
@@ -277,6 +263,22 @@ macro Unit $array.core.family(Type $array, Type $element) {
     }
     return array;
   }
+}
+
+macro Unit $array.core.search(Type $array, Type $element, Name $same) {
+  static int $array.index_element($array array, $element value) {
+    $element *data = ($element *) array.bytes;
+    int n = (int) array.length;
+    for (int i = 0; i < n; i++) if ($same(data[i], value)) return i;
+    return -1;
+  }
+
+  static int $array.count_element($array array, $element value) {
+    $element *data = ($element *) array.bytes;
+    int n = (int) array.length, total = 0;
+    for (int i = 0; i < n; i++) if ($same(data[i], value)) total++;
+    return total;
+  }
 
   static int $array.equal_elements($array a, $array b) {
     if ((void *) a == (void *) b) return 1;
@@ -284,13 +286,20 @@ macro Unit $array.core.family(Type $array, Type $element) {
         a.length != b.length || a.width != b.width) return 0;
     $element *adata = ($element *) a.bytes;
     $element *bdata = ($element *) b.bytes;
-    for (size_t i = 0; i < a.length; i++) if (adata[i] != bdata[i]) return 0;
+    for (size_t i = 0; i < a.length; i++) if (!$same(adata[i], bdata[i])) return 0;
     return 1;
   }
 }
 
-macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
-  Literal $owner, Literal $boxed
+macro Unit $array.core.family(Type $family, Type $element) {
+  static inline int _packed_same($element a, $element b) => a == b;
+  $array.core.storage($family, $element);
+  $array.core.search($family, $element, _packed_same);
+}
+
+macro Unit $array.sequence(Type $array, Type $element, Expr $zero,
+  Literal $owner, Literal $boxed, Name $bad_operation, Name $bad_index,
+  Name $size_limit, Name $bad_step, Name $is_void
 ) {
   $array $array.new(void);
   int $array.try_next($array array, int &?cursor, $element &?out);
@@ -306,14 +315,8 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
   Self $array.setslice(Self, int, int, Self);
   Self $array.remslice(Self, int, int);
   Self $array.splice(Self, int, int, Self);
-  int $array.index($array, $element);
-  Var $array.find($array, Func);
-  Iter $array.iter($array, Iter);
-  int $array.contains($array, $element);
-  int $array.count($array, $element);
   Self $array.concat(Self, Self);
   Self $array.reverse(Self);
-  int $array.equal($array, $array);
 
   /** Returns a fresh empty array in the active allocation scope.
       Raises: `<alloc-fail>` when storage cannot be allocated.
@@ -334,7 +337,7 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
     if (array == NULL || cursor < 0 || array.length > INT_MAX ||
         cursor >= (int) array.length) {
       if ($boxed && array && cursor >= 0 && array.length > INT_MAX)
-        _size_limit($owner, array.length);
+        $size_limit($owner, array.length);
       return 0;
     }
     out = (($element *) array.bytes)[cursor];
@@ -348,10 +351,10 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
       storage cannot grow.
   */
   $element $array.push($array array, $element value) {
-    if (array == NULL) _bad_operation($owner, <push>);
-    if ($boxed && (Var) value is void)
+    if (array == NULL) $bad_operation($owner, <push>);
+    if ($is_void(value))
       raise %(void-op (operation "Array.push"));
-    if (array.length >= INT_MAX) _size_limit($owner, array.length);
+    if (array.length >= INT_MAX) $size_limit($owner, array.length);
     Block_append((Block) array, &value, 1);
     return value;
   }
@@ -369,11 +372,11 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
       Raises: `<bad-arg>` for a null array or an empty typed array.
   */
   $element $array.take_last($array array) {
-    if (array == NULL) _bad_operation($owner, <take-last>);
+    if (array == NULL) $bad_operation($owner, <take-last>);
     $element value = $zero;
     if (array.try_take_last(value)) return value;
     if ($boxed) return $zero;
-    _bad_operation($owner, <take-last>);
+    $bad_operation($owner, <take-last>);
   }
 
   /** Removes and returns the first element, shifting the remainder left.
@@ -383,12 +386,12 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
       `<size-limit>` when the length exceeds the integer index domain.
   */
   $element $array.shift($array array) {
-    if (array == NULL) _bad_operation($owner, <shift>);
-    if (array.length > INT_MAX) _size_limit($owner, array.length);
+    if (array == NULL) $bad_operation($owner, <shift>);
+    if (array.length > INT_MAX) $size_limit($owner, array.length);
     $element value = $zero;
     if (array.shift_element(&value)) return value;
     if ($boxed) return $zero;
-    _bad_operation($owner, <shift>);
+    $bad_operation($owner, <shift>);
   }
 
   /** Inserts `value` at the front and returns it, shifting elements right.
@@ -398,10 +401,10 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
       storage cannot grow.
   */
   $element $array.unshift($array array, $element value) {
-    if (array == NULL) _bad_operation($owner, <unshift>);
-    if ($boxed && (Var) value is void)
+    if (array == NULL) $bad_operation($owner, <unshift>);
+    if ($is_void(value))
       raise %(void-op (operation "Array.unshift"));
-    if (array.length >= INT_MAX) _size_limit($owner, array.length);
+    if (array.length >= INT_MAX) $size_limit($owner, array.length);
     array.insert_element(0, value);
     return value;
   }
@@ -414,12 +417,12 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
       limit, or `<alloc-fail>` when storage cannot grow.
   */
   $element $array.insert($array array, int index, $element value) {
-    if (array == NULL) _bad_index($owner, index, 0);
-    if ($boxed && (Var) value is void)
+    if (array == NULL) $bad_index($owner, index, 0);
+    if ($is_void(value))
       raise %(void-op (operation "Array.insert"));
-    if (array.length >= INT_MAX) _size_limit($owner, array.length);
+    if (array.length >= INT_MAX) $size_limit($owner, array.length);
     if (!array.insert_element(index, value))
-      _bad_index($owner, index, array.length);
+      $bad_index($owner, index, array.length);
     return value;
   }
 
@@ -429,11 +432,11 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
       `<size-limit>` when the length exceeds the integer index domain.
   */
   $element $array.remove($array array, int index) {
-    if (array == NULL) _bad_index($owner, index, 0);
-    if (array.length > INT_MAX) _size_limit($owner, array.length);
+    if (array == NULL) $bad_index($owner, index, 0);
+    if (array.length > INT_MAX) $size_limit($owner, array.length);
     $element value = $zero;
     if (!array.remove_element(index, &value))
-      _bad_index($owner, index, array.length);
+      $bad_index($owner, index, array.length);
     return value;
   }
 
@@ -445,7 +448,7 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
   */
   Self $array.copy(Self array) {
     if (array == NULL) return NULL;
-    if (array.length > INT_MAX) _size_limit($owner, array.length);
+    if (array.length > INT_MAX) $size_limit($owner, array.length);
     return array.copy_elements();
   }
 
@@ -461,8 +464,8 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
       the integer index domain, or `<alloc-fail>` on allocation failure.
   */
   Self $array.getslice(Self array, int start, int end, int step) {
-    if (array == NULL || !step) _bad_step($owner, step);
-    if (array.length > INT_MAX) _size_limit($owner, array.length);
+    if (array == NULL || !step) $bad_step($owner, step);
+    if (array.length > INT_MAX) $size_limit($owner, array.length);
     return array.slice_elements(start, end, step);
   }
 
@@ -476,10 +479,10 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
       unchanged.
   */
   Self $array.setslice(Self array, int start, int end, Self values) {
-    if (array == NULL) _bad_operation($owner, <setslice>);
-    if (array.length > INT_MAX) _size_limit($owner, array.length);
+    if (array == NULL) $bad_operation($owner, <setslice>);
+    if (array.length > INT_MAX) $size_limit($owner, array.length);
     if (values && values.length > INT_MAX)
-      _size_limit($owner, values.length);
+      $size_limit($owner, values.length);
     array.replace_elements(start, end, values);
     return array;
   }
@@ -491,8 +494,8 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
       index domain, or `<alloc-fail>` on allocation failure.
   */
   Self $array.remslice(Self array, int start, int end) {
-    if (array == NULL) _bad_operation($owner, <remslice>);
-    if (array.length > INT_MAX) _size_limit($owner, array.length);
+    if (array == NULL) $bad_operation($owner, <remslice>);
+    if (array.length > INT_MAX) $size_limit($owner, array.length);
     return array.cut_elements(start, end);
   }
 
@@ -503,12 +506,42 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
       index domain, or `<alloc-fail>` on allocation failure.
   */
   Self $array.splice(Self array, int index, int remove_count, Self values) {
-    if (array == NULL) _bad_operation($owner, <splice>);
-    if (array.length > INT_MAX) _size_limit($owner, array.length);
+    if (array == NULL) $bad_operation($owner, <splice>);
+    if (array.length > INT_MAX) $size_limit($owner, array.length);
     if (values && values.length > INT_MAX)
-      _size_limit($owner, values.length);
+      $size_limit($owner, values.length);
     return array.splice_elements(index, remove_count, values);
   }
+
+  /** Returns a fresh array holding `a` followed by `b`.
+      Neither input is modified. A null `a` returns NULL, while a null `b`
+      produces an independent copy of `a`.
+      Raises: `<size-limit>` or `<alloc-fail>` when the result cannot be
+      represented or allocated.
+  */
+  Self $array.concat(Self a, Self b) {
+    if (a == NULL) return NULL;
+    if (a.length > INT_MAX) $size_limit($owner, a.length);
+    if (b && b.length > INT_MAX - a.length)
+      $size_limit($owner, b.length);
+    return a.concat_elements(b);
+  }
+
+  /** Reverses `array` in place and returns that same array.
+      A null or one-element array is returned unchanged.
+  */
+  Self $array.reverse(Self array) {
+    return array.reverse_elements();
+  }
+}
+
+macro Unit $array.search(Type $array, Type $element, Literal $owner,
+  Name $size_limit
+) {
+  int $array.index($array, $element);
+  int $array.contains($array, $element);
+  int $array.count($array, $element);
+  int $array.equal($array, $array);
 
   /** Returns the first index whose element is `==` to `value`, or -1.
       On a boxed `Array`, `==` compares two numbers as their native values
@@ -520,7 +553,7 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
   */
   int $array.index($array array, $element value) {
     if (array == NULL) return -1;
-    if (array.length > INT_MAX) _size_limit($owner, array.length);
+    if (array.length > INT_MAX) $size_limit($owner, array.length);
     return array.index_element(value);
   }
 
@@ -541,9 +574,22 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
   */
   int $array.count($array array, $element value) {
     if (array == NULL) return 0;
-    if (array.length > INT_MAX) _size_limit($owner, array.length);
+    if (array.length > INT_MAX) $size_limit($owner, array.length);
     return array.count_element(value);
   }
+
+  /** Reports elementwise native equality.
+      Two null arrays compare equal; one null array or different lengths
+      compare unequal.
+  */
+  int $array.equal($array a, $array b) {
+    return a.equal_elements(b);
+  }
+}
+
+macro Unit $array.find(Type $array) {
+  Var $array.find($array, Func);
+  Iter $array.iter($array, Iter);
 
   /** Returns the first element accepted by `pred`'s ordinary `Var` truth,
       or `void` when absent. A null or empty array returns `void` without
@@ -558,38 +604,20 @@ macro Unit $array.typed.operations(Type $array, Type $element, Literal $zero,
     struct Iter storage;
     return array.iter(&storage).find(pred);
   }
-
-  /** Returns a fresh array holding `a` followed by `b`.
-      Neither input is modified. A null `a` returns NULL, while a null `b`
-      produces an independent copy of `a`.
-      Raises: `<size-limit>` or `<alloc-fail>` when the result cannot be
-      represented or allocated.
-  */
-  Self $array.concat(Self a, Self b) {
-    if (a == NULL) return NULL;
-    if (a.length > INT_MAX) _size_limit($owner, a.length);
-    if (b && b.length > INT_MAX - a.length)
-      _size_limit($owner, b.length);
-    return a.concat_elements(b);
-  }
-
-  /** Reverses `array` in place and returns that same array.
-      A null or one-element array is returned unchanged.
-  */
-  Self $array.reverse(Self array) {
-    return array.reverse_elements();
-  }
-
-  /** Reports elementwise native equality.
-      Two null arrays compare equal; one null array or different lengths
-      compare unequal.
-  */
-  int $array.equal($array a, $array b) {
-    return a.equal_elements(b);
-  }
 }
 
-macro Unit $array.core.observe(
+macro Unit $array.typed.operations(Type $family, Type $element, Literal $zero,
+  Literal $owner, Literal $boxed
+) {
+  static inline int _packed_is_void($element value) =>
+    $boxed && (Var) value is void;
+  $array.sequence($family, $element, $zero, $owner, $boxed,
+    _bad_operation, _bad_index, _size_limit, _bad_step, _packed_is_void);
+  $array.search($family, $element, $owner, _size_limit);
+  $array.find($family);
+}
+
+macro Unit $array.core.compare(
   Type $array, Type $element, Name $compare_element
 ) {
   static int $array.compare_elements($array a, $array b) {
@@ -607,9 +635,14 @@ macro Unit $array.core.observe(
     if (asz == bsz) return 0;
     return asz < bsz ? -1 : 1;
   }
+}
 
-  static Buffer $array.write_elements(
-    $array array, Buffer out, Symbol mode) {
+macro Unit $array.core.observe(
+  Type $family, Type $element, Name $compare_element
+) {
+  $array.core.compare($family, $element, $compare_element);
+  static Buffer $family.write_elements(
+    $family array, Buffer out, Symbol mode) {
     RenderPath path;
     if (!path.enter(array))
       return out.printf("<array: 0x%012lX>", (long) array);
@@ -698,7 +731,9 @@ macro Unit $array.typed.iterate(Type $array, Type $element, Name $unbox) {
 
 }
 
-macro Unit $array.typed.box(Type $family, Type $element, Literal $owner) {
+macro Unit $array.box(Type $family, Type $element, Literal $owner,
+  Name $size_limit
+) {
   Array $family.array($family);
   /** Returns a fresh ordinary Array containing boxed elements in source order.
       A null input returns NULL. The typed Array and its storage are unchanged.
@@ -706,7 +741,7 @@ macro Unit $array.typed.box(Type $family, Type $element, Literal $owner) {
   */
   Array $family.array($family array) {
     if (array == NULL) return NULL;
-    if (array.length > INT_MAX) _size_limit($owner, array.length);
+    if (array.length > INT_MAX) $size_limit($owner, array.length);
     Array boxed = [], result = NULL;
     defer if (result == NULL) Block_free((Block) boxed);
     $element *data = ($element *) array.bytes;
@@ -717,6 +752,10 @@ macro Unit $array.typed.box(Type $family, Type $element, Literal $owner) {
     return result = boxed;
   }
 
+}
+
+macro Unit $array.typed.box(Type $family, Type $element, Literal $owner) {
+  $array.box($family, $element, $owner, _size_limit);
 }
 
 macro Unit $array.typed.publish(Type $array, Type $element, Name $unbox,
@@ -793,8 +832,8 @@ macro Unit $array.typed.publish(Type $array, Type $element, Name $unbox,
   protocol Var($array) tag $tag;
 }
 
-macro Unit $array.typed.checked_reader(
-  Type $array, Type $element, Literal $owner
+macro Unit $array.checked_reader(Type $array, Type $element, Literal $owner,
+  Name $size_limit
 ) {
   /** Reads normalized `index` into `out` and reports whether it exists.
       Negative indices count from the end. A null array, null `out`, or
@@ -804,12 +843,18 @@ macro Unit $array.typed.checked_reader(
   int $array.try_get($array array, int index, $element &?out) {
     if (array == NULL) return 0;
     if (!out) return 0;
-    if (array.length > INT_MAX) _size_limit($owner, array.length);
+    if (array.length > INT_MAX) $size_limit($owner, array.length);
     index = x2c_normalize_index(index, (int) array.length);
     if (index < 0) return 0;
     out = (($element *) array.bytes)[index];
     return 1;
   }
+}
+
+macro Unit $array.typed.checked_reader(
+  Type $family, Type $element, Literal $owner
+) {
+  $array.checked_reader($family, $element, $owner, _size_limit);
 }
 
 macro Unit $array.typed.index(Type $array, Type $element) {
@@ -835,4 +880,75 @@ macro Unit $array.typed.family(Type $family, Type $element, Literal $zero,
   $array.typed.operations($family, $element, $zero, $owner, 0);
   $array.typed.checked_reader($family, $element, $owner);
   $array.typed.index($family, $element);
+}
+
+static macro Unit $packed.typedef(Name $name) { typedef Block $name; }
+
+static macro Unit $packed.sequence(Type $family, Type $element,
+  Literal $owner
+) {
+  static inline int _packed_never_void($element value) { (void) value; return 0; }
+  $array.core.storage($family, $element);
+  $array.sequence($family, $element, ($element){0}, $owner, 0,
+    x2c_packed_bad_operation, x2c_packed_bad_index,
+    x2c_packed_size_limit, x2c_packed_bad_step, _packed_never_void);
+  $array.checked_reader($family, $element, $owner, x2c_packed_size_limit);
+  $array.typed.index($family, $element);
+}
+
+static macro Unit $packed.prepared(Type $family, Type $element,
+  Name $prepare
+) {
+  static $family $prepare($family array, Context source) {
+    if (!source.pool()) return NULL;
+    $family staged = ($family) Block_new(sizeof($element)), result = NULL;
+    defer if (result == NULL) staged.free();
+    ((Block) staged).reserve(array.cap);
+    $element *data = array.bytes;
+    for (size_t i = 0; i < array.length; i++) {
+      $element item = source.export_nested(data[i]);
+      ((Block) staged).append(&item, 1);
+    }
+    return result = staged;
+  }
+}
+
+static macro Unit $packed.movable(Type $family, Name $prepare) {
+  static $family $prepare($family value, Context source) {
+    (void) value; (void) source;
+    return NULL;
+  }
+}
+
+static macro Unit $packed.publish(Type $family, Type $element, Literal $owner,
+  Name $unbox, Literal $tag, Name $prepare
+) {
+  $array.box($family, $element, $owner, x2c_packed_size_limit);
+  $array.typed.publish($family, $element, $unbox, $tag, $prepare);
+  $array.typed.iterate($family, $element, $unbox);
+  $array.find($family);
+}
+
+static macro Unit $packed.meta(Type $family, Name $unbox) {
+  meta Var $family.var($family);
+  meta $family Var.$unbox(Var);
+  meta $family Array.$unbox(Array);
+}
+
+static macro Unit $packed.views(Type $family, Type $element) {
+  inline $element *$family.data($family array) =>
+    array ? ($element *) array.bytes : NULL;
+  inline $element *$family.at($family array, int index) =>
+    (($element *) array.bytes) + index;
+}
+
+static macro Unit $packed.protocols(Type $family) {
+  inline Block $family.block($family array) => (Block) array;
+  protocol Block($family);
+  protocol Container($family);
+  protocol Index($family);
+}
+
+static macro Unit $packed.contains(Type $family) {
+  protocol Contains($family);
 }

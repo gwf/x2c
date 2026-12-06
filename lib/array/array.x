@@ -479,3 +479,139 @@ static void _bad_step(String owner, int step) {
 }
 
 static int _compare_var(Var a, Var b) => a.compare(b);
+
+void x2c_packed_bad_index(String owner, int index, size_t size) {
+  raise %(bad-arg (operation $owner) (index $index) (size $size));
+}
+
+void x2c_packed_bad_operation(String owner, Symbol operation) {
+  raise %(bad-arg (operation $owner) (action $operation));
+}
+
+void x2c_packed_size_limit(String owner, size_t size) {
+  raise %(size-limit (operation $owner) (size $size));
+}
+
+void x2c_packed_bad_step(String owner, int step) {
+  raise %(bad-arg (operation $owner) (step $step));
+}
+
+#include "meta.x"
+
+meta List _container_option(List options, String name) {
+  foreach (List row in options)
+    if (row ~= %(map-entry (expr ? (literal ? ?(String key) ?)) ?value) &&
+        key == name) return value;
+  return NULL;
+}
+
+meta Symbol _container_kind(Type element) {
+  if (element.is_named("String")) return <string>;
+  if (element.is_named("Var")) return <var>;
+  Type numeric = element.numeric();
+  if (numeric) {
+    if (numeric.car() == <float> || numeric.car() == <double>)
+      return <float>;
+    return <int>;
+  }
+  if (Type.resolve(element).car() == <*>) return <pointer>;
+  return <record>;
+}
+
+meta int _container_boxable(Type element) =>
+  Type.is_value(element) || Type.resolve_member(element, "var", 1);
+
+meta Code _container_binary(Type element, String operation, Code a, Code b) {
+  Symbol kind = _container_kind(element);
+  if (kind == <record> || kind == <var> || kind == <string>) {
+    List method = x2c_ident(operation);
+    if (kind != <record> || Type.resolve_member(element, operation, 1))
+      return $!( $a.$method($b) );
+    return NULL;
+  }
+  if (operation == "equal") return $!( $a == $b );
+  if (kind == <float>) return $!( Var.compare($a, $b) );
+  if (kind == <pointer>)
+    return $!( ((uintptr_t) $a > (uintptr_t) $b) -
+               ((uintptr_t) $a < (uintptr_t) $b) );
+  return $!( ($a > $b) - ($a < $b) );
+}
+
+meta List _packed_array(String name, Type element, List options, int builtin,
+  Macro declare, Macro sequence, Macro search, Macro observe, Macro ordering, Macro prepared,
+  Macro movable, Macro publish, Macro conversions, Macro views,
+  Macro protocols, Macro contains, Macro integer_update, Macro float_update,
+  Macro string_update
+) {
+  Type family = $(name);
+  Symbol kind = _container_kind(element);
+  Code box = _container_option(options, "box"), tag = _container_option(options, "tag");
+  int boxed = tag || (box && Code.value(box).truth());
+  if (boxed && !_container_boxable(element))
+    x2c_diagnostic_fail(%"array.of: $(element.spelling()) cannot be boxed");
+  Array methods = [];
+  if (!builtin) methods.push(declare(x2c_ident(name)));
+  methods.push(sequence(family, element, name));
+  int comparable = kind != <record> || Type.resolve_member(element, "equal", 1);
+  if (comparable) methods.push(search(family, element, name));
+  if (kind != <record> || Type.resolve_member(element, "compare", 1)) {
+    if (boxed) methods.push(observe(family, element));
+    else methods.push(ordering(family, element));
+  }
+  if (kind == <int>) methods.push(integer_update(family, element));
+  if (kind == <float>) methods.push(float_update(family, element));
+  if (kind == <string>) methods.push(string_update(family));
+  if (!builtin) methods.push(views(family, element));
+  if (boxed) {
+    List unbox = x2c_ident(name.lower());
+    List prepare = x2c_ident(%"_prepare_$(name)_export");
+    if (kind == <string> || kind == <var> || kind == <record>)
+      methods.push(prepared(family, element, prepare));
+    else methods.push(movable(family, prepare));
+    Symbol symbol = tag ? Code.value(tag) : Type.tag_name(name);
+    methods.push(publish(family, element, name, unbox, symbol, prepare));
+    if (builtin) methods.push(conversions(family, unbox));
+  } else {
+    methods.push(protocols(family));
+    if (comparable) methods.push(contains(family));
+  }
+  return methods.list_free();
+}
+
+static macro Unit $packed.search(Type $family, Type $element,
+  Literal $owner
+) {
+  static inline int _packed_same($element a, $element b) =>
+    $_container_binary($element, "equal", a, b);
+  $array.core.search($family, $element, _packed_same);
+  $array.search($family, $element, $owner, x2c_packed_size_limit);
+}
+
+static macro Unit $packed.observe(Type $family, Type $element) {
+  static inline int _packed_compare($element a, $element b) =>
+    $_container_binary($element, "compare", a, b);
+  $array.typed.observe($family, $element, _packed_compare);
+}
+
+static macro Unit $packed.ordering(Type $family, Type $element) {
+  static inline int _packed_compare($element a, $element b) =>
+    $_container_binary($element, "compare", a, b);
+  $array.core.compare($family, $element, _packed_compare);
+  int $family.compare($family a, $family b) => a.compare_elements(b);
+}
+
+macro Unit $array.of(Name $name, Type $element, Entry @options) {
+  @_packed_array($name, $element, $options, 0, $packed.typedef,
+    $packed.sequence, $packed.search, $packed.observe, $packed.ordering, $packed.prepared,
+    $packed.movable, $packed.publish, $packed.meta, $packed.views,
+    $packed.protocols, $packed.contains, $array.typed.update.integer,
+    $array.typed.update.floating, $array.typed.update.string)
+}
+
+macro Unit $array.builtin(Name $name, Type $element, Entry @options) {
+  @_packed_array($name, $element, $options, 1, $packed.typedef,
+    $packed.sequence, $packed.search, $packed.observe, $packed.ordering, $packed.prepared,
+    $packed.movable, $packed.publish, $packed.meta, $packed.views,
+    $packed.protocols, $packed.contains, $array.typed.update.integer,
+    $array.typed.update.floating, $array.typed.update.string)
+}

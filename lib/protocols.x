@@ -36,6 +36,21 @@ protocol Contains(T) {
   int T.contains(T, Needle);
 }
 
+protocol Index(T) {
+  associated Key = Var;
+  associated Value = Var;
+  Value T.getindex(T, Key);
+  Value T.setindex(T, Key, Value);
+  Value T.updateindex(T, Key, Symbol, Value);
+  Value T.postfixindex(T, Key, Symbol);
+}
+
+protocol Container(T) {
+  int T.truth(T);
+  int T.equal(T, T);
+  int T.compare(T, T);
+}
+
 /* Participation is explicit. The Var forward converters, Iter methods, and
    Block storage-view converters below are declared in common.x and resolve
    within this unit. Adoptions whose converters are defined elsewhere remain

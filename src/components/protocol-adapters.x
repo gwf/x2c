@@ -76,6 +76,22 @@ meta static Code _protocol_guarded(
   };
 }
 
+/* Export the fields while the source is active. The final conversion to Var
+   allocates a record copy, which must live in the destination scope. */
+meta static Code _protocol_export_record(
+  Type participant, List name, List forward) {
+  List params = forward.car(), args = forward.caddr();
+  Code callee = forward.cadr(), source = x2c_ident("a1");
+  return $!Unit{
+    static inline Var $name(@params) {
+      $participant exported = $callee(@args);
+      Scope_push(Context_export_destination($source));
+      defer Scope_pop();
+      return exported;
+    }
+  };
+}
+
 /* The prototype of `name` with the signature `expected`. */
 meta static Code _protocol_prototype(List name, Type expected) {
   Array params = [];
@@ -179,9 +195,13 @@ meta Code protocol_conformance(Code node) {
             List declared = %(static inline @result);
             List forwarded = _protocol_forward(
               erased, source, template, binder, reverse);
-            Code thunk = _protocol_renders(member, participant)
-              ? _protocol_guarded(member, name, result, forwarded)
-              : _protocol_function(declared, name, forwarded);
+            Code thunk;
+            if (member == "export_context" &&
+                Type.resolve(participant) ~= %((!or struct union) *))
+              thunk = _protocol_export_record(participant, name, forwarded);
+            else if (_protocol_renders(member, participant))
+              thunk = _protocol_guarded(member, name, result, forwarded);
+            else thunk = _protocol_function(declared, name, forwarded);
             x2c_place(%(unit-support), thunk);
             slots.push(%(dotinit ($member) (expr $erased (ident $name))));
           }

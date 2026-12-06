@@ -69,7 +69,7 @@ macro Unit $integer.raw(Name $name) {
   }
 }
 
-/*  Applies integer `$operator` to the signed `$type` element at `$slot`.
+/*  Applies integer `$operator` to the integer `$type` element at `$slot`.
     The operation runs at the C-promoted width, `int` or a wider `$type`,
     and the result converts back to `$type` as a native compound assignment
     does. A shift count outside the promoted width raises `<bad-shift>`.
@@ -82,13 +82,14 @@ macro Stmt $integer.update(
   int bits = sizeof($type) > sizeof(int) ? 64 : 32;
   unsigned long long mask = bits == 64 ? ~0ull : 0xFFFFFFFFull, raw;
   if ((op == <"<<"> || op == <">>">) &&
-      (rhs < 0 || (long long) rhs >= bits)) {
+      ((unsigned long long) rhs >= (unsigned) bits)) {
     long long count = rhs;
     raise %(bad-shift (op $op) (count $count) (width $bits));
   }
   $integer.step(
     raw, op, (unsigned long long) slot[0] & mask,
-    (unsigned long long) rhs & mask, bits, 0);
+    (unsigned long long) rhs & mask, bits,
+    sizeof($type) >= sizeof(int) && ($type) -1 > 0);
   return slot[0] = ($type) raw;
 }
 
