@@ -1,7 +1,7 @@
 /* The Computer Language Benchmarks Game: binary-trees.
-   Every node is an ordinary heap class with two child fields. Leaves allocate the
-   same Node as interior nodes. One ordinary Thread runs each depth batch;
-   worker-local Scope regions use the runtime allocator. */
+   Every node is an ordinary heap class with two child fields. Leaves allocate
+   the same Node as interior nodes. One ordinary Thread runs each depth batch;
+   worker-local arena Scope regions bump-allocate tree nodes. */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -12,11 +12,15 @@ class Batch { int depth; long iterations, check; Thread worker; } *;
 int main(int argc, char **argv) {
   int maximum = argc > 1 ? atoi(argv[1]) : 10;
   if (maximum < 6) maximum = 6;
-  auto {
+  {
+    Scope.open_arena();
+    defer Scope.close();
     Node stretch = _tree(maximum + 1);
     printf("stretch tree of depth %d\t check: %ld\n",
       maximum + 1, stretch.check());
   }
+  Scope.open_arena();
+  defer Scope.close();
   Node long_lived = _tree(maximum);
   Array batches = [];
   for (int depth = 4; depth <= maximum; depth += 2)
@@ -41,8 +45,11 @@ static void Batch.init(Batch batch, int depth, int maximum) {
 static Var _check_batch(Var input) {
   Batch batch = input;
   long check = 0;
-  for (long i = 0; i < batch.iterations; i++)
-    auto { check += _tree(batch.depth).check(); }
+  for (long i = 0; i < batch.iterations; i++) {
+    Scope.open_arena();
+    defer Scope.close();
+    check += _tree(batch.depth).check();
+  }
   batch.check = check;
   return void;
 }

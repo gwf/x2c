@@ -128,6 +128,31 @@ int main(int argc, char **argv) {
            stats.live_requested_bytes != 8;
   }
 
+  if (!strcmp(argv[1], "arena-clean")) {
+    Scope.open_arena();
+    void *a = xmalloc(32);
+    void *b = xmalloc(8192);
+    xfree(a);
+    (void) b;
+    Scope.close();
+    Scope_shutdown();
+    ScopeStats stats = Scope.stats();
+    return stats.live_scopes || stats.live_allocations ||
+           stats.live_requested_bytes;
+  }
+
+  if (!strcmp(argv[1], "arena-leak")) {
+    Scope leaked = Scope.new_arena_named("arena leak");
+    void *dropped = Scope.malloc_in(&leaked, 16);
+    Scope.malloc_in(&leaked, 24);
+    Scope.malloc_in(&leaked, 5000);
+    xfree(dropped);
+    Scope_shutdown();
+    ScopeStats stats = Scope.stats();
+    return stats.live_scopes != 1 || stats.live_allocations != 2 ||
+           stats.live_requested_bytes != 5024;
+  }
+
   if (!strcmp(argv[1], "repeat")) {
     Scope_shutdown();
     Scope_shutdown();

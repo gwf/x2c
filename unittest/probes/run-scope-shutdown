@@ -101,9 +101,14 @@ _stderr("reinitialize",
         "Scope: operation attempted after shutdown");
 
 _quiet(program, "clean");
+_quiet(program, "arena-clean");
 _stderr("leak", _passes(program, "leak", NULL).rstrip("\n"),
         "Scope leak detected:\n\tlive_scopes: 1\n\tlive_allocations: 1\n"
         "\tscope \"probe leak\": 1 allocations\n"
+        "\tlive_backing_allocations: 2");
+_stderr("arena-leak", _passes(program, "arena-leak", NULL).rstrip("\n"),
+        "Scope leak detected:\n\tlive_scopes: 1\n\tlive_allocations: 2\n"
+        "\tscope \"arena leak\": 2 allocations\n"
         "\tlive_backing_allocations: 2");
 foreach (String mode, %("repeat" "thread-state" "hooks" "overflow"))
   _quiet(program, mode);

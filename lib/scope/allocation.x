@@ -1,11 +1,23 @@
 /*  allocation.x -- scope allocation */
 
+#if defined(__SANITIZE_ADDRESS__)
+#include <sanitizer/asan_interface.h>
+#elif defined(__has_feature)
+#if __has_feature(address_sanitizer)
+#include <sanitizer/asan_interface.h>
+#endif
+#endif
+
+static const size_t ARENA_MIN_SLAB = 4096;
+static const size_t ARENA_MAX_SLAB = 65536;
+static const size_t ARENA_MAX_ALLOC = 4096;
+
 // block layout
 
-/* Native allocation alignment leaves the low pointer bit clear. At a list
-   head, `prev` stores the owning Scope with that bit set; every other `prev`
-   is the untagged preceding ScopeAlloc. Free, move, realloc, and owner lookup
-   all rely on relinking without losing this one in-band ownership marker. */
+/* Native allocation alignment leaves the low pointer bits clear. At a list
+   head, `prev` stores the owning Scope with bit 0 set; every other `prev` is
+   the untagged preceding ScopeAlloc. Arena allocations store a 16-byte header
+   with bit 1 set in its first word. */
 static macro Expression $scope.ptr_alloc(Expr $p) =>
   ((ScopeAlloc) ((char *) ($p) - sizeof(struct ScopeAlloc)));
 static macro Expression $scope.alloc_ptr(Expr $a) =>
@@ -16,6 +28,20 @@ static macro Expression $scope.untag_pointer(Expr $p) =>
   ((void *) ((uintptr_t) ($p) & ~((uintptr_t) 1)));
 static macro Expression $scope.is_tagged(Expr $p) =>
   ((uintptr_t) ($p) & (uintptr_t) 1);
+
+static typedef struct ScopeArenaHeader {
+  uintptr_t owner_tagged;
+  size_t requested_size;
+} ScopeArenaHeader;
+
+_Static_assert(
+  sizeof(ScopeArenaHeader) == sizeof(struct ScopeAlloc) &&
+  sizeof(ScopeArenaHeader) % _Alignof(max_align_t) == 0 &&
+  sizeof(uintptr_t) == sizeof(ScopeAlloc),
+  "Scope arena header must match ScopeAlloc layout and alignment");
+
+static macro Expression $scope.ptr_arena(Expr $p) =>
+  (((ScopeArenaHeader *) ($p)) - 1);
 
 /* Every allocation keeps its requested payload size and optional destructor
    before the public header. ScopeAlloc remains immediately before the payload
@@ -180,6 +206,10 @@ void *Scope.memdup_in(Scope *slot, const void *ptr, size_t size) {
 meta native void Scope.free(void *ptr) {
   _require_running();
   if (!ptr) return;
+  if (__builtin_expect(_is_arena(ptr), 0)) {
+    _arena_free(ptr);
+    return;
+  }
   _free($scope.ptr_alloc(ptr));
 }
 
@@ -192,6 +222,8 @@ meta native void Scope.free(void *ptr) {
 Scope Scope.owner(void *ptr) {
   _require_running();
   if (!ptr) return NULL;
+  uintptr_t word = _header_word(ptr);
+  if (__builtin_expect((word & (uintptr_t) 2) != 0, 0)) return (Scope) (word & ~(uintptr_t) 3);
   ScopeAlloc alloc = $scope.ptr_alloc(ptr);
   while (alloc && !$scope.is_tagged(alloc.prev)) alloc = alloc.prev;
   return alloc ? $scope.untag_pointer(alloc.prev) : NULL;
@@ -218,7 +250,8 @@ Scope Scope.owner(void *ptr) {
 
     You do not need this for a `String`, a `List`, or a `Symbol`. Canonical
     values already outlive the scope that was active when they were built.
-    Raises: `<bad-arg>` when `slot` is NULL, or `<alloc-fail>` when a new
+    Raises: `<bad-arg>` when `slot` is NULL, `<bad-state>` when moving an
+    arena-allocated block to a different scope, or `<alloc-fail>` when a new
     destination scope cannot be allocated. These failures leave ownership
     unchanged. A NULL `ptr` does nothing. Before `Error` initialization they
     terminate at the error floor.
@@ -227,6 +260,11 @@ meta native void Scope.move(void *ptr, Scope *slot) {
   _require_running();
   if (!ptr) return;
   if (!slot) $scope.fail(<bad-arg>, "Scope.move");
+  uintptr_t word = _header_word(ptr);
+  if (__builtin_expect((word & (uintptr_t) 2) != 0, 0)) {
+    if (*slot == (Scope) (word & ~(uintptr_t) 3)) return;
+    $scope.fail(<bad-state>, "Scope.move");
+  }
   if (!*slot) *slot = _new_scope(NULL);
   ScopeAlloc alloc = $scope.ptr_alloc(ptr);
   _detach(alloc);
@@ -237,9 +275,22 @@ meta native void Scope.move(void *ptr, Scope *slot) {
     Both pointers must name distinct live Scope allocations under exclusive
     access. This internal storage-replacement operation preserves payloads
     and finalizers without allocation, owner lookup, or scope creation.
+    Raises: `<bad-state>` when moving an arena-allocated block to a different
+    owner.
 */
 void Scope.move_before(void *ptr, void *anchor) {
+  uintptr_t word = _header_word(ptr);
+  if (__builtin_expect((word & (uintptr_t) 2) != 0, 0)) {
+    if ((Scope) (word & ~(uintptr_t) 3) == Scope.owner(anchor)) return;
+    $scope.fail(<bad-state>, "Scope.move_before");
+  }
   ScopeAlloc alloc = $scope.ptr_alloc(ptr);
+  uintptr_t anchor_word = _header_word(anchor);
+  if (anchor_word & (uintptr_t) 2) {
+    _detach(alloc);
+    _attach((Scope) (anchor_word & ~(uintptr_t) 3), alloc);
+    return;
+  }
   ScopeAlloc before = $scope.ptr_alloc(anchor);
   _detach(alloc);
   _relink(alloc, before.prev, before);
@@ -260,6 +311,7 @@ void Scope.move_before(void *ptr, void *anchor) {
 meta native void *Scope.realloc(void *ptr, size_t size) {
   _require_running();
   if (!ptr) return _malloc_in(_thread().active, size, NULL);
+  if (__builtin_expect(_is_arena(ptr), 0)) return _arena_realloc(ptr, size);
   if (!size) {
     _free($scope.ptr_alloc(ptr));
     return NULL;
@@ -286,14 +338,137 @@ static void *_malloc_in(Scope *slot, size_t size, void (*drop)(void *)) {
     _raw_fatal("allocation size overflow");
   }
   if (!*slot) *slot = _new_scope(NULL);
+  ScopeRecord record = (ScopeRecord) *slot;
+  if (__builtin_expect(record.arena != NULL, 0)) {
+    if (!drop && size <= ARENA_MAX_ALLOC) return _arena_alloc(record, size);
+  }
+  void *ptr = _heap_alloc((*slot), size, drop);
+  _record_allocation(size);
+  return ptr;
+}
+
+static void *_arena_alloc(ScopeRecord rec, size_t size) {
+  void *ptr = _arena_bump(rec, size);
+  if (scope_accounting) {
+    rec.arena.live_allocs++;
+    rec.arena.live_bytes += size;
+    _record_allocation(size);
+  }
+  return ptr;
+}
+
+static void *_arena_bump(ScopeRecord rec, size_t size) {
+  size_t payload = _arena_capacity(size);
+  size_t need = sizeof(ScopeArenaHeader) + payload;
+  if (!rec.arena.cursor ||
+      (size_t) (rec.arena.end - rec.arena.cursor) < need)
+    _arena_grow(rec.arena, need);
+  ScopeArenaHeader *hdr = (ScopeArenaHeader *) rec.arena.cursor;
+  rec.arena.cursor += need;
+  hdr.owner_tagged = (uintptr_t) &rec.scope | (uintptr_t) 2;
+  hdr.requested_size = size;
+  void *ptr = hdr + 1;
+  _asan_poison((char *) ptr + size, payload - size);
+  return ptr;
+}
+
+static size_t _arena_capacity(size_t size) {
+  size_t alignment = _Alignof(max_align_t);
+  return ((size ? size : 1) + alignment - 1) & ~(alignment - 1);
+}
+
+static void _arena_grow(ScopeArena arena, size_t need) {
+  size_t slab_size = arena.slabs ? arena.slabs.capacity * 2 : ARENA_MIN_SLAB;
+  if (slab_size > ARENA_MAX_SLAB) slab_size = ARENA_MAX_SLAB;
+  while (slab_size < sizeof(struct ScopeSlab) + need) slab_size *= 2;
+  ScopeSlab slab = _data_malloc(slab_size);
+  slab.next = arena.slabs;
+  slab.capacity = slab_size;
+  arena.slabs = slab;
+  arena.cursor = (char *) slab + sizeof(struct ScopeSlab);
+  arena.end = (char *) slab + slab_size;
+}
+
+static void *_heap_alloc(Scope scope, size_t size, void (*drop)(void *)) {
   ScopeMetadata *meta = _data_malloc(
     sizeof(ScopeMetadata) + sizeof(struct ScopeAlloc) + size);
   meta.requested_size = size;
   meta.drop = drop;
   ScopeAlloc alloc = (ScopeAlloc) (meta + 1);
-  _attach((*slot), alloc);
-  _record_allocation(size);
+  _attach(scope, alloc);
   return $scope.alloc_ptr(alloc);
+}
+
+static int _is_arena(void *ptr) => (_header_word(ptr) & (uintptr_t) 2) != 0;
+
+static uintptr_t _header_word(void *ptr) {
+  uintptr_t word;
+  memcpy(&word, (char *) ptr - sizeof(struct ScopeAlloc), sizeof(word));
+  return word;
+}
+
+static void _arena_free(void *ptr) {
+  ScopeArenaHeader *hdr = $scope.ptr_arena(ptr);
+  size_t size = hdr.requested_size;
+  if (scope_accounting) {
+    ScopeRecord rec = (ScopeRecord) (hdr.owner_tagged & ~(uintptr_t) 3);
+    rec.arena.live_allocs--;
+    rec.arena.live_bytes -= size;
+    _record_free(size);
+  }
+  _asan_poison(ptr, _arena_capacity(size));
+}
+
+static void *_arena_realloc(void *ptr, size_t size) {
+  if (!size) {
+    _arena_free(ptr);
+    return NULL;
+  }
+  ScopeArenaHeader *hdr = $scope.ptr_arena(ptr);
+  size_t old_size = hdr.requested_size;
+  Scope owner = (Scope) (hdr.owner_tagged & ~(uintptr_t) 3);
+  ScopeRecord rec = (ScopeRecord) owner;
+  if (size <= old_size) {
+    _asan_poison((char *) ptr + size, _arena_capacity(old_size) - size);
+    hdr.requested_size = size;
+    if (scope_accounting) {
+      rec.arena.live_bytes -= old_size - size;
+      _record_resize(old_size, size);
+    }
+    return ptr;
+  }
+  if (size > SIZE_MAX - sizeof(ScopeMetadata) - sizeof(struct ScopeAlloc))
+    $scope.fail(<size-limit>, "Scope.realloc");
+  int stays_arena = size <= ARENA_MAX_ALLOC;
+  void *replacement = stays_arena ? _arena_bump(rec, size)
+                                  : _heap_alloc(owner, size, NULL);
+  if (old_size) memcpy(replacement, ptr, old_size);
+  _asan_poison(ptr, _arena_capacity(old_size));
+  if (scope_accounting) {
+    if (stays_arena) rec.arena.live_bytes += size - old_size;
+    else {
+      rec.arena.live_allocs--;
+      rec.arena.live_bytes -= old_size;
+    }
+    _record_resize(old_size, size);
+  }
+  return replacement;
+}
+
+static void _asan_poison(void *ptr, size_t size) {
+#ifdef ASAN_POISON_MEMORY_REGION
+  ASAN_POISON_MEMORY_REGION(ptr, size);
+#else
+  (void) ptr; (void) size;
+#endif
+}
+
+module void _asan_unpoison(void *ptr, size_t size) {
+#ifdef ASAN_UNPOISON_MEMORY_REGION
+  ASAN_UNPOISON_MEMORY_REGION(ptr, size);
+#else
+  (void) ptr; (void) size;
+#endif
 }
 
 /* New blocks go first, so destruction reclaims the newest block first. */

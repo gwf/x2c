@@ -175,9 +175,15 @@ macro Unit $map.grouped.storage.family(
     $entry *entries = map.entries;
     unsigned old_capacity = map.capacity;
     unsigned *full_hashes = $side_hashes ? map.full_hashes() : NULL;
-    auto Bytes staged_hashes = map.new_controls(capacity);
-    auto Bytes staged_entries = Bytes_new(sizeof($entry));
-    staged_entries = staged_entries.append(0, capacity);
+    Scope owner = Scope_owner(map.hashes.block());
+    auto Bytes staged_hashes = NULL, staged_entries = NULL;
+    {
+      Scope_push(&owner);
+      defer Scope_pop();
+      staged_hashes = map.new_controls(capacity);
+      staged_entries = Bytes_new(sizeof($entry));
+      staged_entries = staged_entries.append(0, capacity);
+    }
     $storage expanded = *map;
     expanded.hashes = staged_hashes;
     expanded.entries = staged_entries;
@@ -191,7 +197,7 @@ macro Unit $map.grouped.storage.family(
           $side_hashes ? full_hashes[i] : $record_hash(&entries[i]),
           &entries[i]);
     if (_split_hashes(capacity))
-      staged_hashes.block().lifetime.transfer(Scope_owner(map.hashes.block()));
+      staged_hashes.block().lifetime.transfer(owner);
     Scope_move_before(staged_hashes.block(), map.hashes.block());
     Scope_move_before(
       (unsigned char *) staged_hashes - sizeof(Block),

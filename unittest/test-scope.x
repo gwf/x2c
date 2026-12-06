@@ -233,17 +233,21 @@ static void scope_named_direct_allocation(void) {
   if (zeroes) for (int i = 0; i < 4; i++) EXPECT_INT_EQ(zeroes[i], 0);
 
   ScopeStats during = Scope.stats();
-  EXPECT_INT_EQ(during.allocation_calls, before.allocation_calls + 2);
-  EXPECT_INT_EQ(during.live_scopes, before.live_scopes + 1);
-  EXPECT_INT_EQ(during.live_allocations, before.live_allocations + 2);
-  EXPECT_INT_EQ(
-    during.live_requested_bytes, before.live_requested_bytes + 21);
-  EXPECT_INT_EQ(during.requested_bytes, before.requested_bytes + 21);
+  if (Scope.accounting_enabled()) {
+    EXPECT_INT_EQ(during.allocation_calls, before.allocation_calls + 2);
+    EXPECT_INT_EQ(during.live_scopes, before.live_scopes + 1);
+    EXPECT_INT_EQ(during.live_allocations, before.live_allocations + 2);
+    EXPECT_INT_EQ(
+      during.live_requested_bytes, before.live_requested_bytes + 21);
+    EXPECT_INT_EQ(during.requested_bytes, before.requested_bytes + 21);
+  }
   named.destroy();
   ScopeStats after = Scope.stats();
-  EXPECT_INT_EQ(after.free_calls, before.free_calls + 2);
-  EXPECT_INT_EQ(after.scope_creations, before.scope_creations + 1);
-  EXPECT_INT_EQ(after.scope_destructions, before.scope_destructions + 1);
+  if (Scope.accounting_enabled()) {
+    EXPECT_INT_EQ(after.free_calls, before.free_calls + 2);
+    EXPECT_INT_EQ(after.scope_creations, before.scope_creations + 1);
+    EXPECT_INT_EQ(after.scope_destructions, before.scope_destructions + 1);
+  }
   EXPECT_INT_EQ(after.live_scopes, before.live_scopes);
   EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
   EXPECT_INT_EQ(after.live_requested_bytes, before.live_requested_bytes);
@@ -261,8 +265,9 @@ static void scope_allocator_edge_behavior(void) {
   EXPECT_NOT_NULL(from_null);
   EXPECT_NULL(xmemdup(NULL, 4));
   EXPECT_NULL(xmemdup("x", 0));
-  EXPECT_INT_EQ(
-    Scope.stats().live_requested_bytes, before.live_requested_bytes + 8);
+  if (Scope.accounting_enabled())
+    EXPECT_INT_EQ(
+      Scope.stats().live_requested_bytes, before.live_requested_bytes + 8);
   EXPECT_NULL(xrealloc(from_null, 0));
   xfree(zero);
   xfree(zeroed);
@@ -350,10 +355,12 @@ static void scope_nested_stats_restore(void) {
   Scope.open();
   xmalloc(16);
   ScopeStats nested = Scope.stats();
-  EXPECT_INT_EQ(nested.live_scopes, before.live_scopes + 2);
-  EXPECT_INT_EQ(nested.live_allocations, before.live_allocations + 1);
-  EXPECT_INT_EQ(
-    nested.live_requested_bytes, before.live_requested_bytes + 16);
+  if (Scope.accounting_enabled()) {
+    EXPECT_INT_EQ(nested.live_scopes, before.live_scopes + 2);
+    EXPECT_INT_EQ(nested.live_allocations, before.live_allocations + 1);
+    EXPECT_INT_EQ(
+      nested.live_requested_bytes, before.live_requested_bytes + 16);
+  }
   Scope.close();
   Scope.close();
   ScopeStats after = Scope.stats();
@@ -488,8 +495,10 @@ static void scope_move_between_scopes(void) {
   ScopeStats after = Scope.stats();
   EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
   EXPECT_INT_EQ(after.live_scopes, before.live_scopes);
-  EXPECT_INT_EQ(after.allocation_calls, before.allocation_calls + 3);
-  EXPECT_INT_EQ(after.free_calls, before.free_calls + 3);
+  if (Scope.accounting_enabled()) {
+    EXPECT_INT_EQ(after.allocation_calls, before.allocation_calls + 3);
+    EXPECT_INT_EQ(after.free_calls, before.free_calls + 3);
+  }
   EXPECT_TRUE(_scope_rejected(_move_without_slot));
 }
 
@@ -534,9 +543,11 @@ static void scope_destroy_detached_contract(void) {
   ScopeStats after = Scope.stats();
   EXPECT_INT_EQ(after.live_scopes, before.live_scopes);
   EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
-  EXPECT_INT_EQ(after.scope_creations, before.scope_creations + 2);
-  EXPECT_INT_EQ(after.scope_destructions, before.scope_destructions + 2);
-  EXPECT_INT_EQ(after.free_calls, before.free_calls + 2);
+  if (Scope.accounting_enabled()) {
+    EXPECT_INT_EQ(after.scope_creations, before.scope_creations + 2);
+    EXPECT_INT_EQ(after.scope_destructions, before.scope_destructions + 2);
+    EXPECT_INT_EQ(after.free_calls, before.free_calls + 2);
+  }
 
   EXPECT_TRUE(_scope_rejected(_destroy_active_root));
   EXPECT_TRUE(_scope_rejected(_destroy_active_pushed));
@@ -625,7 +636,8 @@ static void scope_finalizer_runs_once(void) {
   ScopeStats after = Scope.stats();
   EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
   EXPECT_INT_EQ(after.live_requested_bytes, before.live_requested_bytes);
-  EXPECT_INT_EQ(after.free_calls, before.free_calls + 3);
+  if (Scope.accounting_enabled())
+    EXPECT_INT_EQ(after.free_calls, before.free_calls + 3);
   EXPECT_TRUE(_scope_rejected(_finalize_without_drop));
 }
 
@@ -641,8 +653,9 @@ static void scope_finalizer_order_and_move(void) {
   Scope.move(b, &to);  // middle of the source list
   Scope.move(c, &to);  // head of the source list
   Scope.move(c, &to);  // self-move keeps the finalizer
-  EXPECT_INT_EQ(
-    Scope.stats().live_requested_bytes, before.live_requested_bytes + 32);
+  if (Scope.accounting_enabled())
+    EXPECT_INT_EQ(
+      Scope.stats().live_requested_bytes, before.live_requested_bytes + 32);
   from.destroy();
   EXPECT_INT_EQ(drop_count, 1);
   EXPECT_TRUE(drop_order[0] == a);
@@ -665,14 +678,16 @@ static void scope_finalizer_realloc_and_scratch(void) {
   xmalloc(8);
   fill(a, "grow");
   a = xrealloc(a, 4096);
-  EXPECT_INT_EQ(
-    Scope.stats().live_requested_bytes,
-    before.live_requested_bytes + 8 + 4096 + 8);
+  if (Scope.accounting_enabled())
+    EXPECT_INT_EQ(
+      Scope.stats().live_requested_bytes,
+      before.live_requested_bytes + 8 + 4096 + 8);
   EXPECT_STR_EQ(a, "grow");
   a = xrealloc(a, 8);
-  EXPECT_INT_EQ(
-    Scope.stats().live_requested_bytes,
-    before.live_requested_bytes + 24);
+  if (Scope.accounting_enabled())
+    EXPECT_INT_EQ(
+      Scope.stats().live_requested_bytes,
+      before.live_requested_bytes + 24);
   EXPECT_STR_EQ(a, "grow");
   Scope.close();
   EXPECT_INT_EQ(drop_count, 1);
@@ -687,9 +702,314 @@ static void scope_finalizer_realloc_and_scratch(void) {
   EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
   EXPECT_INT_EQ(after.live_requested_bytes, before.live_requested_bytes);
   EXPECT_INT_EQ(after.live_scopes, before.live_scopes);
-  EXPECT_INT_EQ(after.reallocation_calls, before.reallocation_calls + 2);
-  EXPECT_TRUE(
-    after.peak_live_requested_bytes >= before.live_requested_bytes + 4112);
+  if (Scope.accounting_enabled()) {
+    EXPECT_INT_EQ(after.reallocation_calls, before.reallocation_calls + 2);
+    EXPECT_TRUE(
+      after.peak_live_requested_bytes >= before.live_requested_bytes + 4112);
+  }
+}
+
+static const char *arena_live_probe;
+static int arena_live_seen;
+
+static void _arena_scratch_drop(void *ptr) {
+  if (arena_live_probe && !strcmp(arena_live_probe, "live-arena"))
+    arena_live_seen++;
+  char *scratch = Scope.malloc_in(&dying_scope, 64);
+  if (scratch) fill(scratch, "scratch");
+  drop_order[drop_count < 4 ? drop_count : 3] = ptr;
+  drop_count++;
+}
+
+static void scope_arena_alloc_calloc_memdup_and_zero(void) {
+  ScopeStats before = Scope.stats();
+  size_t align = _Alignof(max_align_t);
+  Scope.open_arena();
+  Scope active = *Scope.top();
+  char *buf = xmalloc(24);
+  int *zeroes = xcalloc(4, sizeof(int));
+  char *copy = xmemdup("arena", 6);
+  void *z1 = xmalloc(0), *z2 = xcalloc(0, 8), *z3 = xrealloc(NULL, 0);
+  EXPECT_NOT_NULL(buf);
+  EXPECT_NOT_NULL(zeroes);
+  EXPECT_NOT_NULL(copy);
+  EXPECT_NOT_NULL(z1);
+  EXPECT_NOT_NULL(z2);
+  EXPECT_NOT_NULL(z3);
+  EXPECT_TRUE(z1 != z2 && z1 != z3 && z2 != z3);
+  EXPECT_INT_EQ((uintptr_t) buf % align, 0);
+  EXPECT_INT_EQ((uintptr_t) z1 % align, 0);
+  EXPECT_INT_EQ((uintptr_t) z2 % align, 0);
+  EXPECT_PTR_EQ(Scope.owner(buf), active);
+  EXPECT_PTR_EQ(Scope.owner(zeroes), active);
+  EXPECT_PTR_EQ(Scope.owner(copy), active);
+  EXPECT_PTR_EQ(Scope.owner(z1), active);
+  for (int i = 0; i < 4; i++) EXPECT_INT_EQ(zeroes[i], 0);
+  EXPECT_STR_EQ(copy, "arena");
+  EXPECT_NULL(xmemdup(NULL, 4));
+  EXPECT_NULL(xmemdup("x", 0));
+  if (Scope.accounting_enabled()) {
+    ScopeStats during = Scope.stats();
+    EXPECT_INT_EQ(during.live_allocations, before.live_allocations + 6);
+    EXPECT_INT_EQ(
+      during.live_requested_bytes, before.live_requested_bytes + 46);
+  }
+  Scope.close();
+
+  Scope named = Scope.new_arena_named("arena-named");
+  Scope unnamed = Scope.new_arena();
+  EXPECT_STR_EQ(named.name(), "arena-named");
+  EXPECT_NULL(unnamed.name());
+  char *direct = Scope.memdup_in(&named, "direct", 7);
+  EXPECT_STR_EQ(direct, "direct");
+  EXPECT_PTR_EQ(Scope.owner(direct), named);
+  unnamed.destroy();
+  named.destroy();
+  ScopeStats after = Scope.stats();
+  EXPECT_INT_EQ(after.live_scopes, before.live_scopes);
+  EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
+  EXPECT_INT_EQ(after.live_requested_bytes, before.live_requested_bytes);
+}
+
+static void scope_arena_geometric_growth_and_oversized(void) {
+  ScopeStats before = Scope.stats();
+  Scope.open_arena();
+  Scope active = *Scope.top();
+  unsigned char *blocks[200];
+  for (int i = 0; i < 200; i++) {
+    blocks[i] = xmalloc(1000);
+    EXPECT_NOT_NULL(blocks[i]);
+    memset(blocks[i], i & 0xff, 1000);
+  }
+  for (int i = 0; i < 200; i++) {
+    EXPECT_PTR_EQ(Scope.owner(blocks[i]), active);
+    EXPECT_INT_EQ(blocks[i][0], i & 0xff);
+    EXPECT_INT_EQ(blocks[i][999], i & 0xff);
+  }
+  char *oversized = xmalloc(4097);
+  memset(oversized, 'L', 4096);
+  oversized[4096] = '\0';
+  EXPECT_PTR_EQ(Scope.owner(oversized), active);
+  Scope keep = Scope.new();
+  Scope.move(oversized, &keep);
+  Scope.close();
+  EXPECT_PTR_EQ(Scope.owner(oversized), keep);
+  EXPECT_INT_EQ(oversized[0], 'L');
+  EXPECT_INT_EQ(oversized[4095], 'L');
+  keep.destroy();
+
+  Scope.open_arena();
+  char *edge = xmalloc(4096);
+  memset(edge, 'E', 4096);
+  EXPECT_PTR_EQ(Scope.owner(edge), *Scope.top());
+  EXPECT_INT_EQ(edge[4095], 'E');
+  Scope.close();
+
+  ScopeStats after = Scope.stats();
+  EXPECT_INT_EQ(after.live_scopes, before.live_scopes);
+  EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
+  EXPECT_INT_EQ(after.live_requested_bytes, before.live_requested_bytes);
+}
+
+static void scope_arena_finalizers_and_dying_scratch(void) {
+  ScopeStats before = Scope.stats();
+  drop_count = 0;
+  arena_live_seen = 0;
+  dying_scope = Scope.new_arena_named("arena-finalize");
+  arena_live_probe = Scope.memdup_in(&dying_scope, "live-arena", 11);
+  char *f1 = Scope.malloc_finalized_in(&dying_scope, 16, _arena_scratch_drop);
+  char *f2 = Scope.malloc_finalized_in(&dying_scope, 16, _arena_scratch_drop);
+  EXPECT_PTR_EQ(Scope.owner(f1), dying_scope);
+  EXPECT_PTR_EQ(Scope.owner(f2), dying_scope);
+  dying_scope.destroy();
+  dying_scope = NULL;
+  arena_live_probe = NULL;
+
+  EXPECT_INT_EQ(drop_count, 2);
+  EXPECT_INT_EQ(arena_live_seen, 2);
+  EXPECT_PTR_EQ(drop_order[0], f2);
+  EXPECT_PTR_EQ(drop_order[1], f1);
+  ScopeStats after = Scope.stats();
+  EXPECT_INT_EQ(after.live_scopes, before.live_scopes);
+  EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
+  EXPECT_INT_EQ(after.live_requested_bytes, before.live_requested_bytes);
+  if (Scope.accounting_enabled()) {
+    EXPECT_INT_EQ(after.allocation_calls, before.allocation_calls + 5);
+    EXPECT_INT_EQ(after.free_calls, before.free_calls + 5);
+  }
+}
+
+static void scope_arena_free_and_realloc(void) {
+  ScopeStats before = Scope.stats();
+  Scope.open_arena();
+  Scope active = *Scope.top();
+  void *early = xmalloc(32), *zero = xmalloc(0);
+  xfree(early);
+  xfree(zero);
+  if (Scope.accounting_enabled()) {
+    ScopeStats freed = Scope.stats();
+    EXPECT_INT_EQ(freed.live_allocations, before.live_allocations);
+    EXPECT_INT_EQ(freed.live_requested_bytes, before.live_requested_bytes);
+  }
+
+  char *buf = xmalloc(64);
+  uintptr_t addr = (uintptr_t) buf;
+  fill(buf, "arena-grow");
+  char *shrunk = xrealloc(buf, 16);
+  EXPECT_INT_EQ((uintptr_t) shrunk, addr);
+  EXPECT_STR_EQ(shrunk, "arena-grow");
+  char *same = xrealloc(shrunk, 16);
+  EXPECT_INT_EQ((uintptr_t) same, addr);
+  char *grown = xrealloc(same, 256);
+  EXPECT_PTR_EQ(Scope.owner(grown), active);
+  EXPECT_STR_EQ(grown, "arena-grow");
+  char *spilled = xrealloc(grown, 8192);
+  EXPECT_PTR_EQ(Scope.owner(spilled), active);
+  EXPECT_STR_EQ(spilled, "arena-grow");
+  if (Scope.accounting_enabled()) {
+    ScopeStats during = Scope.stats();
+    EXPECT_INT_EQ(during.allocation_calls, before.allocation_calls + 3);
+    EXPECT_INT_EQ(during.free_calls, before.free_calls + 2);
+    EXPECT_INT_EQ(during.reallocation_calls, before.reallocation_calls + 4);
+    EXPECT_INT_EQ(during.live_allocations, before.live_allocations + 1);
+    EXPECT_INT_EQ(
+      during.live_requested_bytes, before.live_requested_bytes + 8192);
+  }
+
+  void *drop_zero = xmalloc(24);
+  EXPECT_NULL(xrealloc(drop_zero, 0));
+  Scope.close();
+
+  ScopeStats after = Scope.stats();
+  EXPECT_INT_EQ(after.live_scopes, before.live_scopes);
+  EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
+  EXPECT_INT_EQ(after.live_requested_bytes, before.live_requested_bytes);
+
+  Scope.open_arena();
+  void *overflow = xmalloc(16);
+  int caught = 0;
+  try (void) xrealloc(overflow, SIZE_MAX);
+  catch %(size-limit *): caught++;
+  EXPECT_INT_EQ(caught, 1);
+  Scope.close();
+}
+
+static void scope_arena_move_and_move_before(void) {
+  Scope arena = Scope.new_arena(), other = Scope.new(), empty = NULL;
+  char *a = Scope.memdup_in(&arena, "stay", 5);
+  char *b = Scope.memdup_in(&arena, "peer", 5);
+  char *h = Scope.memdup_in(&other, "heap", 5);
+
+  Scope.move(a, &arena);
+  EXPECT_PTR_EQ(Scope.owner(a), arena);
+  int bad_other = 0, bad_empty = 0, bad_before = 0;
+  try Scope.move(a, &other);
+  catch %(bad-state (operation "Scope.move")): bad_other++;
+  try Scope.move(a, &empty);
+  catch %(bad-state (operation "Scope.move")): bad_empty++;
+  EXPECT_INT_EQ(bad_other, 1);
+  EXPECT_INT_EQ(bad_empty, 1);
+  EXPECT_NULL(empty);
+  EXPECT_PTR_EQ(Scope.owner(a), arena);
+
+  Scope.move_before(a, b);
+  try Scope.move_before(a, h);
+  catch %(bad-state (operation "Scope.move_before")): bad_before++;
+  EXPECT_INT_EQ(bad_before, 1);
+  Scope.move_before(h, a);
+  EXPECT_PTR_EQ(Scope.owner(h), arena);
+  other.destroy();
+  EXPECT_STR_EQ(h, "heap");
+  EXPECT_STR_EQ(a, "stay");
+  arena.destroy();
+
+  ScopeStats before = Scope.stats();
+  Scope second = Scope.new_arena(), donor = Scope.new();
+  char *x = Scope.memdup_in(&second, "one", 4);
+  char *y = Scope.memdup_in(&donor, "two", 4);
+  Scope.move(x, &second);
+  Scope.move_before(y, x);
+  donor.destroy();
+  second.destroy();
+  ScopeStats after = Scope.stats();
+  EXPECT_INT_EQ(after.live_scopes, before.live_scopes);
+  EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
+  EXPECT_INT_EQ(after.live_requested_bytes, before.live_requested_bytes);
+}
+
+static void scope_arena_map_growth(void) {
+  ScopeStats before = Scope.stats();
+  Scope.open();
+  Map outer = {};
+  Scope.open_arena();
+  Map table = {};
+  for (int i = 0; i < 400; i++) {
+    table[i] = i * 3 + 1;
+    outer[i] = i * 5 + 2;
+  }
+  EXPECT_INT_EQ(table.len(), 400);
+  for (int i = 0; i < 400; i++) EXPECT_INT_EQ(table[i].int(), i * 3 + 1);
+  Scope.close();
+  EXPECT_INT_EQ(outer.len(), 400);
+  for (int i = 0; i < 400; i++) EXPECT_INT_EQ(outer[i].int(), i * 5 + 2);
+  Scope.close();
+  ScopeStats after = Scope.stats();
+  EXPECT_INT_EQ(after.live_scopes, before.live_scopes);
+  EXPECT_INT_EQ(after.live_allocations, before.live_allocations);
+  EXPECT_INT_EQ(after.live_requested_bytes, before.live_requested_bytes);
+}
+
+class ArenaPayload {
+  int value;
+  struct ArenaPayload *child;
+} *;
+
+static void ArenaPayload.init(
+  ArenaPayload node, int value, ArenaPayload child) {
+  node.value = value;
+  node.child = child;
+}
+
+static void scope_arena_transfer_and_channel_send_owned(void) {
+  ScopeStats before = Scope.stats();
+  Scope parent = Scope.new(), child = Scope.new_arena();
+  char *text = Scope.memdup_in(&child, "adopted", 8);
+  child.transfer(parent);
+  EXPECT_PTR_EQ(child.parent(), parent);
+  EXPECT_TRUE(parent.contains(child));
+  EXPECT_STR_EQ(text, "adopted");
+  parent.destroy();
+  ScopeStats after_transfer = Scope.stats();
+  EXPECT_INT_EQ(after_transfer.live_scopes, before.live_scopes);
+  EXPECT_INT_EQ(after_transfer.live_allocations, before.live_allocations);
+  EXPECT_INT_EQ(
+    after_transfer.live_requested_bytes, before.live_requested_bytes);
+
+  Channel channel = Channel.new(1);
+  for (int pass = 0; pass < 2; pass++) {
+    ScopeStats pass_before = Scope.stats();
+    Scope owner = Scope.new_arena();
+    Scope.push(&owner);
+    ArenaPayload leaf = ArenaPayload.new(7, NULL);
+    ArenaPayload root = ArenaPayload.new(42, leaf);
+    Scope.pop();
+    channel.send_owned(root);
+    ArenaPayload received = channel.receive();
+    EXPECT_INT_EQ(received.value, 42);
+    EXPECT_NOT_NULL(received.child);
+    EXPECT_INT_EQ(received.child.value, 7);
+    EXPECT_PTR_EQ(Scope.owner(received), owner);
+    EXPECT_PTR_EQ(Scope.owner(received.child), owner);
+    Scope.owner(received).destroy();
+    if (pass == 1) {
+      ScopeStats pass_after = Scope.stats();
+      EXPECT_INT_EQ(pass_after.live_scopes, pass_before.live_scopes);
+      EXPECT_INT_EQ(pass_after.live_allocations, pass_before.live_allocations);
+      EXPECT_INT_EQ(
+        pass_after.live_requested_bytes, pass_before.live_requested_bytes);
+    }
+  }
+  channel.free();
 }
 
 #include "test-macros.x"
@@ -719,4 +1039,11 @@ void scope_suite(void) {
   $test.run(scope_finalizer_runs_once);
   $test.run(scope_finalizer_order_and_move);
   $test.run(scope_finalizer_realloc_and_scratch);
+  $test.run(scope_arena_alloc_calloc_memdup_and_zero);
+  $test.run(scope_arena_geometric_growth_and_oversized);
+  $test.run(scope_arena_finalizers_and_dying_scratch);
+  $test.run(scope_arena_free_and_realloc);
+  $test.run(scope_arena_move_and_move_before);
+  $test.run(scope_arena_map_growth);
+  $test.run(scope_arena_transfer_and_channel_send_owned);
 }

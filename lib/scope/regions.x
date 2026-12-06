@@ -103,11 +103,20 @@ meta native void Scope.pop(void) {
 */
 meta native void Scope.open(void) {
   _require_running();
-  Scope scope = _new_scope(NULL);
-  ScopeThreadState state = _thread();
-  _record_retain(scope, state.active);
-  scope.down = *state.active;
-  *state.active = scope;
+  _open_scope(_new_scope(NULL));
+}
+
+/** Opens a new bump-arena scope in the active slot and makes it current.
+    Small unfinalized allocations bump from geometric slabs released on
+    `Scope.close`; oversized and finalized allocations use the ordinary list.
+    Individual arena allocations cannot move to another scope.
+    Raises: `<alloc-fail>` when the scope or its region record cannot be
+    allocated, or `<size-limit>` when that record cannot grow. Before `Error`
+    initialization they terminate at the error floor.
+*/
+meta native void Scope.open_arena(void) {
+  _require_running();
+  _open_scope(_new_arena_scope(NULL));
 }
 
 /** Destroys the scope in the active slot and frees everything it owns.
@@ -166,6 +175,18 @@ meta native void Scope.close(void) {
 meta native Scope Scope.new(void) {
   _require_running();
   return _new_scope(NULL);
+}
+
+/** Creates a detached, unnamed bump-arena scope and returns it.
+    Small unfinalized allocations bump from geometric slabs released on
+    `Scope.destroy`; oversized and finalized allocations use the ordinary
+    list. Individual arena allocations cannot move to another scope.
+    Raises: `<alloc-fail>` when the scope cannot be allocated. Before `Error`
+    initialization it terminates at the error floor.
+*/
+meta native Scope Scope.new_arena(void) {
+  _require_running();
+  return _new_arena_scope(NULL);
 }
 
 /** Creates a storage scope owned by the active allocation scope.
@@ -255,6 +276,18 @@ int Scope.contains(Scope scope, Scope candidate) {
 meta native Scope Scope.new_named(const char *name) {
   _require_running();
   return _new_scope(name);
+}
+
+/** Creates a detached bump-arena scope carrying a copy of `name`.
+    The name behaves like `Scope.new_named` and appears in the exit-time leak
+    report when accounting is enabled. A NULL `name` behaves like
+    `Scope.new_arena`.
+    Raises: `<alloc-fail>` when the scope or name copy cannot be allocated.
+    Before `Error` initialization this failure terminates the process.
+*/
+meta native Scope Scope.new_arena_named(const char *name) {
+  _require_running();
+  return _new_arena_scope(name);
 }
 
 /** Ends the owned lifetime when a managed local leaves its block. */
@@ -350,6 +383,13 @@ module ScopeThreadState _thread(void) {
   return state;
 }
 
+static void _open_scope(Scope scope) {
+  ScopeThreadState state = _thread();
+  _record_retain(scope, state.active);
+  scope.down = *state.active;
+  *state.active = scope;
+}
+
 static void _record_retain(Scope scope, Scope *slot) {
   ScopeThreadState state = _thread();
   state.retains = _raw_grow(
@@ -359,8 +399,21 @@ static void _record_retain(Scope scope, Scope *slot) {
     (ScopeRetain) { .scope = scope, .slot = slot };
 }
 
+static Scope _new_arena_scope(const char *name) {
+  ScopeRecord record = _new_record(
+    name, sizeof(struct ScopeRecord) + sizeof(struct ScopeArena));
+  record.arena = (ScopeArena) (record + 1);
+  *record.arena = (struct ScopeArena) {0};
+  return &record.scope;
+}
+
 module Scope _new_scope(const char *name) {
-  ScopeRecord record = _data_malloc(sizeof(struct ScopeRecord));
+  ScopeRecord record = _new_record(name, sizeof(struct ScopeRecord));
+  return &record.scope;
+}
+
+static ScopeRecord _new_record(const char *name, size_t size) {
+  ScopeRecord record = _data_malloc(size);
   *record = (struct ScopeRecord) {0};
   Scope scope = &record.scope;
   if (name) {
@@ -371,7 +424,7 @@ module Scope _new_scope(const char *name) {
     }
   }
   if (scope_accounting) atomic_fetch_add(&scope_creations, 1);
-  return scope;
+  return record;
 }
 
 static int _forget_retain(Scope scope, Scope *slot) {
@@ -386,7 +439,8 @@ static int _forget_retain(Scope scope, Scope *slot) {
 }
 
 /* Popping the head keeps the list valid while a finalizer runs, so scratch
-   it allocates into the dying scope is reclaimed by the same loop. */
+   it allocates into the dying scope is reclaimed by the same loop. Arena
+   slabs remain live until children and finalizers finish. */
 static void _destroy_chain(Scope scope) {
   while (scope) {
     Scope down = scope.down;
@@ -399,10 +453,24 @@ static void _destroy_chain(Scope scope) {
       else if (alloc) _release(alloc);
       else break;
     }
-    _unregister_name(((ScopeRecord) scope).name);
+    ScopeRecord record = (ScopeRecord) scope;
+    if (__builtin_expect(record.arena != NULL, 0)) _free_slabs(record.arena);
+    _unregister_name(record.name);
     if (scope_accounting) atomic_fetch_add(&scope_destructions, 1);
     free(scope);
     scope = down;
+  }
+}
+
+static void _free_slabs(ScopeArena arena) {
+  _record_arena_release(arena.live_allocs, arena.live_bytes);
+  for (ScopeSlab slab = arena.slabs; slab;) {
+    ScopeSlab next = slab.next;
+    _asan_unpoison(
+      (char *) slab + sizeof(struct ScopeSlab),
+      slab.capacity - sizeof(struct ScopeSlab));
+    free(slab);
+    slab = next;
   }
 }
 

@@ -73,11 +73,26 @@ module typedef struct ScopeName {
   Scope scope, char *name, struct ScopeName *next;
 } *ScopeName;
 
-/* Valid handles point to this first member. The immutable name membership
-   stays private, leaving the public Scope layout unchanged. */
+module typedef struct ScopeSlab {
+  struct ScopeSlab *next;
+  size_t capacity;
+} *ScopeSlab;
+
+_Static_assert(
+  sizeof(struct ScopeSlab) % _Alignof(max_align_t) == 0,
+  "Scope slab header must preserve payload alignment");
+
+module typedef struct ScopeArena {
+  ScopeSlab slabs;
+  char *cursor, *end;
+  size_t live_allocs, live_bytes;
+} *ScopeArena;
+
+/* An arena record owns the trailing ScopeArena in the same allocation. */
 module typedef struct ScopeRecord {
   struct Scope scope;
   ScopeName name;
+  ScopeArena arena;
 } *ScopeRecord;
 
 module typedef struct ScopeThreadState {
