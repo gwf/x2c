@@ -16,7 +16,7 @@ The host can compile the file and look up the public function by name.
 int main(void) {
   NativeModule module = NativeModule.build("math.x");
   Func square = module["square"];
-  printf("%lld\n", square(7).integer());
+  printf("%ld\n", square(7).integer());
   return 0;
 }
 ```
