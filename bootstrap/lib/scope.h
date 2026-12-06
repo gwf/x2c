@@ -57,6 +57,8 @@ Scope Scope_owner(void * ptr);
 
 void Scope_move(void * ptr, Scope * slot);
 
+void x2c_scope_check_move(void * ptr, Scope * slot);
+
 void Scope_move_before(void * ptr, void * anchor);
 
 void * Scope_realloc(void * ptr, size_t size);
@@ -67,9 +69,13 @@ void Scope_pop(void);
 
 void Scope_open(void);
 
+void Scope_open_arena(void);
+
 void Scope_close(void);
 
 Scope Scope_new(void);
+
+Scope Scope_new_arena(void);
 
 Scope Scope_child(void);
 
@@ -82,6 +88,8 @@ void Scope_transfer(Scope scope, Scope destination);
 int Scope_contains(Scope scope, Scope candidate);
 
 Scope Scope_new_named(const char * name);
+
+Scope Scope_new_arena_named(const char * name);
 
 void Scope_cleanup(Scope value);
 

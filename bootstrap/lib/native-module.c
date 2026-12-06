@@ -498,7 +498,7 @@ static String _host_stamp(void){
     Var _x2c_gensym_literal_part_11 = String_var(String_join(NULL, cons(String_var(String_new("NativeModule")), NULL)));
     Var _x2c_gensym_literal_part_12 = String_var(String_join(NULL, cons(String_var(String_new("build the host with --export-runtime")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/native-module.x",.function = "_host_stamp",.line = 158,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/native-module.x",.function = "_host_stamp",.line = 163,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_6, 4477477457162, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_11, Symbol_var(1218550748), _x2c_gensym_literal_part_12);
       __builtin_unreachable();
     }

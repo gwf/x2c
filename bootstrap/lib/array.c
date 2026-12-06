@@ -71,7 +71,7 @@ Iter Array_iter(Array, Iter);
 static int _x2c_gensym_macro__next_0(Iter _x2c_gensym_macro_iter_0, Var * _x2c_gensym_macro_out_11);
 
 struct ArraySortEntry{
-  Var key, value;
+  Var key;
   size_t index;
 }
 ;
@@ -903,13 +903,23 @@ Array Array_sort_by(Array array, Func key){
     x2c_cleanup_push(& _x2c_gensym_defer_record_6);
     {
       for(size_t index = 0;  index < count;  index ++){
-        Var value = Array_getindex(array, index);
-        entries[index].key = Func_apply_value(key, value);
-        entries[index].value = value;
+        entries[index].key = Func_apply_value(key, Array_getindex(array, index));
         entries[index].index = index;
       }
       qsort(entries, count, sizeof(struct ArraySortEntry), f5_array____sort_key_compare);
-      for(size_t index = 0;  index < count;  index ++) Array_setindex(array, index, entries[index].value);
+      for(size_t start = 0;  start < count;  start ++){
+        if(entries[start].index == start) continue;
+        Var saved = Array_getindex(array, start);
+        size_t dest = start;
+        while(entries[dest].index != start){
+          size_t from = entries[dest].index;
+          Array_setindex(array, dest, Array_getindex(array, from));
+          entries[dest].index = dest;
+          dest = from;
+        }
+        Array_setindex(array, dest, saved);
+        entries[dest].index = dest;
+      }
       {
         Array _x2c_gensym_return_value_4 = array;
         {
@@ -1006,7 +1016,7 @@ void Array_cleanup(Array value){
 _Noreturn static void f5_array____size_limit(String owner, size_t size){
   (void) owner;
   {
-    static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/array/array.x",.function = "f5_array____size_limit",.line = 420,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/array/array.x",.function = "f5_array____size_limit",.line = 431,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_13, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(size));
     __builtin_unreachable();
   }
@@ -1017,7 +1027,7 @@ static int f5_array____int_length(Array array){
   if(array -> length > INT_MAX){
     size_t size = array -> length;
     {
-      static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../lib/array/array.x",.function = "f5_array____int_length",.line = 426,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../lib/array/array.x",.function = "f5_array____int_length",.line = 437,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_14, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(size));
       __builtin_unreachable();
     }
@@ -1032,7 +1042,7 @@ static int f5_array____sort_compare(const void * ap, const void * bp){
 }
 
 static int f5_array____sort_order(Func compare, Var left, Var right){
-  return Var_int(Var_convert_at(Func_apply_values(compare, left, right), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/array/array.x",.function = "f5_array____sort_order",.line = 437,.runtime = 1}; & _x2c_gensym_error_site_15; })));
+  return Var_int(Var_convert_at(Func_apply_values(compare, left, right), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/array/array.x",.function = "f5_array____sort_order",.line = 448,.runtime = 1}; & _x2c_gensym_error_site_15; })));
 }
 
 static int f5_array____sort_key_compare(const void * ap, const void * bp){
@@ -1073,7 +1083,7 @@ _Noreturn static void f5_array____bad_operation(String owner, Symbol operation){
   {
     Var _x2c_gensym_literal_part_4 = String_var(String_join(NULL, cons(String_var(String_new("Array")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/array/array.x",.function = "f5_array____bad_operation",.line = 468,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/array/array.x",.function = "f5_array____bad_operation",.line = 479,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_16, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_4, Symbol_var(74730460), Symbol_var(operation));
       __builtin_unreachable();
     }
@@ -1089,7 +1099,7 @@ _Noreturn static void f5_array____bad_index(String owner, int index, size_t size
     Var _x2c_gensym_literal_part_6 = int_var(index);
     Var _x2c_gensym_literal_part_7 = Var_box_ulong(size);
     {
-      static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/array/array.x",.function = "f5_array____bad_index",.line = 473,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/array/array.x",.function = "f5_array____bad_index",.line = 484,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_17, 4372499598, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_5, Symbol_var(19800432), _x2c_gensym_literal_part_6, Symbol_var(1265290), _x2c_gensym_literal_part_7);
       __builtin_unreachable();
     }
@@ -1103,7 +1113,7 @@ _Noreturn static void f5_array____bad_step(String owner, int step){
   {
     Var _x2c_gensym_literal_part_8 = String_var(String_join(NULL, cons(String_var(String_new("Array.getslice")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/array/array.x",.function = "f5_array____bad_step",.line = 478,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/array/array.x",.function = "f5_array____bad_step",.line = 489,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_18, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_8, Symbol_var(1286496), int_var(step));
       __builtin_unreachable();
     }
@@ -1122,7 +1132,7 @@ _Noreturn void x2c_packed_bad_index(String owner, int index, size_t size){
     Var _x2c_gensym_literal_part_10 = int_var(index);
     Var _x2c_gensym_literal_part_11 = Var_box_ulong(size);
     {
-      static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../lib/array/array.x",.function = "x2c_packed_bad_index",.line = 485,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../lib/array/array.x",.function = "x2c_packed_bad_index",.line = 509,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_19, 4372499598, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_9, Symbol_var(19800432), _x2c_gensym_literal_part_10, Symbol_var(1265290), _x2c_gensym_literal_part_11);
       __builtin_unreachable();
     }
@@ -1133,7 +1143,7 @@ _Noreturn void x2c_packed_bad_index(String owner, int index, size_t size){
 
 _Noreturn void x2c_packed_bad_operation(String owner, Symbol operation){
   {
-    static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/array/array.x",.function = "x2c_packed_bad_operation",.line = 490,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/array/array.x",.function = "x2c_packed_bad_operation",.line = 514,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_20, 4372499598, 2, Symbol_var(34096809266140), String_var(owner), Symbol_var(74730460), Symbol_var(operation));
     __builtin_unreachable();
   }
@@ -1145,7 +1155,7 @@ _Noreturn void x2c_packed_size_limit(String owner, size_t size){
     Var _x2c_gensym_literal_part_12 = String_var(owner);
     Var _x2c_gensym_literal_part_13 = Var_box_ulong(size);
     {
-      static const X2CErrorSite _x2c_gensym_error_site_21 = {.file = "../../lib/array/array.x",.function = "x2c_packed_size_limit",.line = 495,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_21 = {.file = "../../lib/array/array.x",.function = "x2c_packed_size_limit",.line = 519,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_21, 1358596898646632, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_12, Symbol_var(1265290), _x2c_gensym_literal_part_13);
       __builtin_unreachable();
     }
@@ -1156,7 +1166,7 @@ _Noreturn void x2c_packed_size_limit(String owner, size_t size){
 
 _Noreturn void x2c_packed_bad_step(String owner, int step){
   {
-    static const X2CErrorSite _x2c_gensym_error_site_22 = {.file = "../../lib/array/array.x",.function = "x2c_packed_bad_step",.line = 500,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_22 = {.file = "../../lib/array/array.x",.function = "x2c_packed_bad_step",.line = 524,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_22, 4372499598, 2, Symbol_var(34096809266140), String_var(owner), Symbol_var(1286496), int_var(step));
     __builtin_unreachable();
   }

@@ -58,7 +58,7 @@ static inline unsigned f3_map____record_hash(struct MapRecord * _x2c_gensym_macr
 
 static inline void f3_map____remember_hash(struct MapRecord * _x2c_gensym_macro_record_1, unsigned _x2c_gensym_macro_hash_0);
 
-struct _x2c_gensym_macro__HashTrailer_28775328{
+struct _x2c_gensym_macro__HashTrailer_e064dac4{
   unsigned deleted;
   unsigned * hashes;
 }
@@ -143,19 +143,21 @@ _x2c_gensym_defer_env_0;
 
 static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0);
 
+static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1);
+
 typedef struct _x2c_gensym_defer_env_1{
   const void * _x2c_gensym_defer_capture_1;
 }
 _x2c_gensym_defer_env_1;
 
-static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1);
+static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2);
 
 typedef struct _x2c_gensym_defer_env_2{
   const void * _x2c_gensym_defer_capture_2;
 }
 _x2c_gensym_defer_env_2;
 
-static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2);
+static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3);
 
 typedef struct _x2c_gensym_defer_env_3{
   const void * _x2c_gensym_defer_capture_3;
@@ -163,7 +165,7 @@ typedef struct _x2c_gensym_defer_env_3{
 }
 _x2c_gensym_defer_env_3;
 
-static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3);
+static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4);
 
 typedef struct _x2c_gensym_defer_env_4{
   const void * _x2c_gensym_defer_capture_5;
@@ -172,35 +174,35 @@ typedef struct _x2c_gensym_defer_env_4{
 }
 _x2c_gensym_defer_env_4;
 
-static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4);
+static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5);
 
 typedef struct _x2c_gensym_defer_env_5{
   const void * _x2c_gensym_defer_capture_8;
 }
 _x2c_gensym_defer_env_5;
 
-static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5);
+static void _x2c_gensym_defer_cleanup_6(void * _x2c_gensym_defer_opaque_6);
 
 typedef struct _x2c_gensym_defer_env_6{
   const void * _x2c_gensym_defer_capture_9;
 }
 _x2c_gensym_defer_env_6;
 
-static void _x2c_gensym_defer_cleanup_6(void * _x2c_gensym_defer_opaque_6);
+static void _x2c_gensym_defer_cleanup_7(void * _x2c_gensym_defer_opaque_7);
 
 typedef struct _x2c_gensym_defer_env_7{
   const void * _x2c_gensym_defer_capture_10;
 }
 _x2c_gensym_defer_env_7;
 
-static void _x2c_gensym_defer_cleanup_7(void * _x2c_gensym_defer_opaque_7);
+static void _x2c_gensym_defer_cleanup_8(void * _x2c_gensym_defer_opaque_8);
 
 typedef struct _x2c_gensym_defer_env_8{
   const void * _x2c_gensym_defer_capture_11;
 }
 _x2c_gensym_defer_env_8;
 
-static void _x2c_gensym_defer_cleanup_8(void * _x2c_gensym_defer_opaque_8);
+static void _x2c_gensym_defer_cleanup_9(void * _x2c_gensym_defer_opaque_9);
 
 #include "exception.h"
 
@@ -313,7 +315,7 @@ static Bytes f3_map___Map_new_controls(Map _x2c_gensym_macro_unused_0, unsigned 
   (void) _x2c_gensym_macro_unused_0;
   unsigned _x2c_gensym_macro_count_0 = _x2c_gensym_macro__control_count_0(_x2c_gensym_macro_capacity_5);
   size_t _x2c_gensym_macro_bytes_0 =(size_t) _x2c_gensym_macro_count_0 + sizeof(unsigned);
-  if(_x2c_gensym_macro__split_hashes_0(_x2c_gensym_macro_capacity_5)) _x2c_gensym_macro_bytes_0 = _x2c_gensym_macro_count_0 + sizeof(struct _x2c_gensym_macro__HashTrailer_28775328);
+  if(_x2c_gensym_macro__split_hashes_0(_x2c_gensym_macro_capacity_5)) _x2c_gensym_macro_bytes_0 = _x2c_gensym_macro_count_0 + sizeof(struct _x2c_gensym_macro__HashTrailer_e064dac4);
   else if(1) _x2c_gensym_macro_bytes_0 +=(size_t) _x2c_gensym_macro_capacity_5 * sizeof(unsigned);
   Bytes _x2c_gensym_macro_controls_0 = Bytes_new(_x2c_gensym_macro_bytes_0);
   {
@@ -333,7 +335,7 @@ static Bytes f3_map___Map_new_controls(Map _x2c_gensym_macro_unused_0, unsigned 
       if(_x2c_gensym_macro__split_hashes_0(_x2c_gensym_macro_capacity_5)){
         Block _x2c_gensym_macro_block_0 = Bytes_block(_x2c_gensym_macro_controls_0);
         (void) Block_scope(_x2c_gensym_macro_block_0);
-        struct _x2c_gensym_macro__HashTrailer_28775328 * _x2c_gensym_macro_trailer_0 =(void *)((unsigned char *) _x2c_gensym_macro_controls_0 + _x2c_gensym_macro_count_0);
+        struct _x2c_gensym_macro__HashTrailer_e064dac4 * _x2c_gensym_macro_trailer_0 =(void *)((unsigned char *) _x2c_gensym_macro_controls_0 + _x2c_gensym_macro_count_0);
         _x2c_gensym_macro_trailer_0 -> hashes = Scope_calloc_in(& _x2c_gensym_macro_block_0 -> lifetime, _x2c_gensym_macro_capacity_5, sizeof(unsigned));
       }
       Bytes _x2c_gensym_macro_result_0 = _x2c_gensym_macro_controls_0;
@@ -354,7 +356,7 @@ static Bytes f3_map___Map_new_controls(Map _x2c_gensym_macro_unused_0, unsigned 
 }
 
 static inline unsigned * f3_map___Map_full_hashes(Map _x2c_gensym_macro_map_3){
-  if(_x2c_gensym_macro__split_hashes_0(_x2c_gensym_macro_map_3 -> capacity)) return((struct _x2c_gensym_macro__HashTrailer_28775328 *) _x2c_gensym_macro__deleted_0(_x2c_gensym_macro_map_3)) -> hashes;
+  if(_x2c_gensym_macro__split_hashes_0(_x2c_gensym_macro_map_3 -> capacity)) return((struct _x2c_gensym_macro__HashTrailer_e064dac4 *) _x2c_gensym_macro__deleted_0(_x2c_gensym_macro_map_3)) -> hashes;
   return _x2c_gensym_macro__deleted_0(_x2c_gensym_macro_map_3) + 1;
 }
 
@@ -440,7 +442,8 @@ static void _x2c_gensym_macro__rebuild_0(Map _x2c_gensym_macro_map_9, unsigned _
   struct MapRecord * _x2c_gensym_macro_entries_1 = _x2c_gensym_macro_map_9 -> entries;
   unsigned _x2c_gensym_macro_old_capacity_0 = _x2c_gensym_macro_map_9 -> capacity;
   unsigned * _x2c_gensym_macro_full_hashes_1 = 1 ? f3_map___Map_full_hashes(_x2c_gensym_macro_map_9) : NULL;
-  Bytes _x2c_gensym_macro_staged_hashes_0 = f3_map___Map_new_controls(_x2c_gensym_macro_map_9, _x2c_gensym_macro_capacity_7);
+  Scope _x2c_gensym_macro_owner_0 = Scope_owner(Bytes_block(_x2c_gensym_macro_map_9 -> hashes));
+  Bytes _x2c_gensym_macro_staged_hashes_0 = NULL;
   {
     _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_2 ={
       0
@@ -448,12 +451,12 @@ static void _x2c_gensym_macro__rebuild_0(Map _x2c_gensym_macro_map_9, unsigned _
     ;
     _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_2 =(const void *) & _x2c_gensym_macro_staged_hashes_0;
     X2CCleanup _x2c_gensym_defer_record_1 ={
-      .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_2
+      .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_2
     }
     ;
     x2c_cleanup_push(& _x2c_gensym_defer_record_1);
     {
-      Bytes _x2c_gensym_macro_staged_entries_0 = Bytes_new(sizeof(struct MapRecord));
+      Bytes _x2c_gensym_macro_staged_entries_0 = NULL;
       {
         _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
           0
@@ -461,12 +464,28 @@ static void _x2c_gensym_macro__rebuild_0(Map _x2c_gensym_macro_map_9, unsigned _
         ;
         _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_1 =(const void *) & _x2c_gensym_macro_staged_entries_0;
         X2CCleanup _x2c_gensym_defer_record_2 ={
-          .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
+          .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_1
         }
         ;
         x2c_cleanup_push(& _x2c_gensym_defer_record_2);
         {
-          _x2c_gensym_macro_staged_entries_0 = Bytes_append(_x2c_gensym_macro_staged_entries_0, 0, _x2c_gensym_macro_capacity_7);
+          {
+            Scope_push(& _x2c_gensym_macro_owner_0);
+            {
+              X2CCleanup _x2c_gensym_defer_record_3 ={
+                .fn = _x2c_gensym_defer_cleanup_1, .env = 0
+              }
+              ;
+              x2c_cleanup_push(& _x2c_gensym_defer_record_3);
+              {
+                _x2c_gensym_macro_staged_hashes_0 = f3_map___Map_new_controls(_x2c_gensym_macro_map_9, _x2c_gensym_macro_capacity_7);
+                _x2c_gensym_macro_staged_entries_0 = Bytes_new(sizeof(struct MapRecord));
+                _x2c_gensym_macro_staged_entries_0 = Bytes_append(_x2c_gensym_macro_staged_entries_0, 0, _x2c_gensym_macro_capacity_7);
+              }
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+            }
+
+          }
           struct Map _x2c_gensym_macro_expanded_0 = * _x2c_gensym_macro_map_9;
           _x2c_gensym_macro_expanded_0.hashes = _x2c_gensym_macro_staged_hashes_0;
           _x2c_gensym_macro_expanded_0.entries = _x2c_gensym_macro_staged_entries_0;
@@ -475,7 +494,7 @@ static void _x2c_gensym_macro__rebuild_0(Map _x2c_gensym_macro_map_9, unsigned _
           _x2c_gensym_macro_expanded_0.used = 0;
           Map _x2c_gensym_macro_replacement_0 =(Map) & _x2c_gensym_macro_expanded_0;
           for(unsigned _x2c_gensym_macro_i_0 = 0;  _x2c_gensym_macro_i_0 < _x2c_gensym_macro_old_capacity_0;  _x2c_gensym_macro_i_0 ++) if(_x2c_gensym_macro_controls_2[_x2c_gensym_macro_i_0] < 128) f3_map___Map_reinsert_unique(_x2c_gensym_macro_replacement_0, 1 ? _x2c_gensym_macro_full_hashes_1[_x2c_gensym_macro_i_0] : f3_map____record_hash(& _x2c_gensym_macro_entries_1[_x2c_gensym_macro_i_0]), & _x2c_gensym_macro_entries_1[_x2c_gensym_macro_i_0]);
-          if(_x2c_gensym_macro__split_hashes_0(_x2c_gensym_macro_capacity_7)) Scope_transfer(Bytes_block(_x2c_gensym_macro_staged_hashes_0) -> lifetime, Scope_owner(Bytes_block(_x2c_gensym_macro_map_9 -> hashes)));
+          if(_x2c_gensym_macro__split_hashes_0(_x2c_gensym_macro_capacity_7)) Scope_transfer(Bytes_block(_x2c_gensym_macro_staged_hashes_0) -> lifetime, _x2c_gensym_macro_owner_0);
           Scope_move_before(Bytes_block(_x2c_gensym_macro_staged_hashes_0), Bytes_block(_x2c_gensym_macro_map_9 -> hashes));
           Scope_move_before((unsigned char *) _x2c_gensym_macro_staged_hashes_0 - sizeof(Block), (unsigned char *) _x2c_gensym_macro_map_9 -> hashes - sizeof(Block));
           Scope_move_before(Bytes_block(_x2c_gensym_macro_staged_entries_0), Bytes_block(_x2c_gensym_macro_map_9 -> entries));
@@ -618,24 +637,24 @@ static Map f3_map___Map_copy_entries(Map _x2c_gensym_macro_map_16){
     ;
     _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_3 =(const void *) & _x2c_gensym_macro_result_1;
     _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_4 =(const void *) & _x2c_gensym_macro_copy_0;
-    X2CCleanup _x2c_gensym_defer_record_3 ={
-      .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_3
+    X2CCleanup _x2c_gensym_defer_record_4 ={
+      .fn = _x2c_gensym_defer_cleanup_4, .env = & _x2c_gensym_macro_environment_3
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_3);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_4);
     {
       _x2c_gensym_macro__insert_all_0(_x2c_gensym_macro_copy_0, _x2c_gensym_macro_map_16);
       {
         Map _x2c_gensym_return_value_1 = _x2c_gensym_macro_result_1 = _x2c_gensym_macro_copy_0;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
           return _x2c_gensym_return_value_1;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
   }
 
 }
@@ -656,24 +675,24 @@ static Map f3_map___Map_merge_entries(Map _x2c_gensym_macro_map_17, Map _x2c_gen
     _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_5 =(const void *) & _x2c_gensym_macro_created_0;
     _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_6 =(const void *) & _x2c_gensym_macro_result_2;
     _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_7 =(const void *) & _x2c_gensym_macro_map_17;
-    X2CCleanup _x2c_gensym_defer_record_4 ={
-      .fn = _x2c_gensym_defer_cleanup_4, .env = & _x2c_gensym_macro_environment_4
+    X2CCleanup _x2c_gensym_defer_record_5 ={
+      .fn = _x2c_gensym_defer_cleanup_5, .env = & _x2c_gensym_macro_environment_4
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_4);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_5);
     {
       _x2c_gensym_macro__insert_all_0(_x2c_gensym_macro_map_17, _x2c_gensym_macro_other_1);
       {
         Map _x2c_gensym_return_value_2 = _x2c_gensym_macro_result_2 = _x2c_gensym_macro_map_17;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
           return _x2c_gensym_return_value_2;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
   }
 
 }
@@ -711,6 +730,8 @@ Scope Map_scope(Map _x2c_gensym_macro_map_21){
 
 void Map_move_to(Map _x2c_gensym_macro_map_22, Scope * _x2c_gensym_macro_destination_0){
   if((void *) _x2c_gensym_macro_map_22 == 0) return;
+  x2c_scope_check_move(_x2c_gensym_macro_map_22, _x2c_gensym_macro_destination_0);
+  x2c_block_check_move(Bytes_block(_x2c_gensym_macro_map_22 -> entries), _x2c_gensym_macro_destination_0);
   Block_move_to(Bytes_block(_x2c_gensym_macro_map_22 -> hashes), _x2c_gensym_macro_destination_0);
   Block_move_to(Bytes_block(_x2c_gensym_macro_map_22 -> entries), _x2c_gensym_macro_destination_0);
   Scope_move(_x2c_gensym_macro_map_22, _x2c_gensym_macro_destination_0);
@@ -858,11 +879,11 @@ static int f3_map___Map_compare_entries(Map _x2c_gensym_macro_a_5, Map _x2c_gens
     }
     ;
     _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_8 =(const void *) & _x2c_gensym_macro_acquired_0;
-    X2CCleanup _x2c_gensym_defer_record_5 ={
-      .fn = _x2c_gensym_defer_cleanup_5, .env = & _x2c_gensym_macro_environment_5
+    X2CCleanup _x2c_gensym_defer_record_6 ={
+      .fn = _x2c_gensym_defer_cleanup_6, .env = & _x2c_gensym_macro_environment_5
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_5);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_6);
     {
       struct MapRecord * _x2c_gensym_macro_arecs_0 = Scope_malloc_in(& _x2c_gensym_macro_scratch_0, _x2c_gensym_macro_asz_0 * sizeof(struct MapRecord));
       struct MapRecord * _x2c_gensym_macro_brecs_0 = Scope_malloc_in(& _x2c_gensym_macro_scratch_0, _x2c_gensym_macro_bsz_0 * sizeof(struct MapRecord));
@@ -886,7 +907,7 @@ static int f3_map___Map_compare_entries(Map _x2c_gensym_macro_a_5, Map _x2c_gens
         if(_x2c_gensym_macro_comparison_1){
           int _x2c_gensym_return_value_3 = _x2c_gensym_macro_comparison_1;
           {
-            x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+            x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
             return _x2c_gensym_return_value_3;
           }
 
@@ -896,14 +917,14 @@ static int f3_map___Map_compare_entries(Map _x2c_gensym_macro_a_5, Map _x2c_gens
       {
         int _x2c_gensym_return_value_4 = 0;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
           return _x2c_gensym_return_value_4;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
   }
 
 }
@@ -919,11 +940,11 @@ static Buffer f3_map___Map_write_entries(Map _x2c_gensym_macro_map_43, Buffer _x
     }
     ;
     _x2c_gensym_macro_environment_6._x2c_gensym_defer_capture_9 =(const void *) & _x2c_gensym_macro_path_0;
-    X2CCleanup _x2c_gensym_defer_record_6 ={
-      .fn = _x2c_gensym_defer_cleanup_6, .env = & _x2c_gensym_macro_environment_6
+    X2CCleanup _x2c_gensym_defer_record_7 ={
+      .fn = _x2c_gensym_defer_cleanup_7, .env = & _x2c_gensym_macro_environment_6
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_6);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_7);
     {
       Buffer_write(_x2c_gensym_macro_out_9, "{ ");
       unsigned _x2c_gensym_macro_cursor_6 = 0;
@@ -948,14 +969,14 @@ static Buffer f3_map___Map_write_entries(Map _x2c_gensym_macro_map_43, Buffer _x
       {
         Buffer _x2c_gensym_return_value_5 = Buffer_write(_x2c_gensym_macro_out_9, " }");
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_7);
           return _x2c_gensym_return_value_5;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_7);
   }
 
 }
@@ -1149,11 +1170,11 @@ void Map_export_to(Map map, Context source, VarExportContextFn export_value, Sco
     }
     ;
     _x2c_gensym_macro_environment_8._x2c_gensym_defer_capture_11 =(const void *) & rebuilt_hashes;
-    X2CCleanup _x2c_gensym_defer_record_7 ={
-      .fn = _x2c_gensym_defer_cleanup_8, .env = & _x2c_gensym_macro_environment_8
+    X2CCleanup _x2c_gensym_defer_record_8 ={
+      .fn = _x2c_gensym_defer_cleanup_9, .env = & _x2c_gensym_macro_environment_8
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_7);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_8);
     {
       Bytes rebuilt_entries = Bytes_new(sizeof(struct MapRecord));
       {
@@ -1162,11 +1183,11 @@ void Map_export_to(Map map, Context source, VarExportContextFn export_value, Sco
         }
         ;
         _x2c_gensym_macro_environment_7._x2c_gensym_defer_capture_10 =(const void *) & rebuilt_entries;
-        X2CCleanup _x2c_gensym_defer_record_8 ={
-          .fn = _x2c_gensym_defer_cleanup_7, .env = & _x2c_gensym_macro_environment_7
+        X2CCleanup _x2c_gensym_defer_record_9 ={
+          .fn = _x2c_gensym_defer_cleanup_8, .env = & _x2c_gensym_macro_environment_7
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_8);
+        x2c_cleanup_push(& _x2c_gensym_defer_record_9);
         {
           rebuilt_entries = Bytes_append(rebuilt_entries, NULL, map -> capacity);
           struct Map exported = * map;
@@ -1203,11 +1224,11 @@ void Map_export_to(Map map, Context source, VarExportContextFn export_value, Sco
           Block_move_to(Bytes_block(map -> hashes), & owner);
           Block_move_to(Bytes_block(map -> entries), & owner);
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_8);
+        x2c_cleanup_leave(& _x2c_gensym_defer_record_9);
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_7);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_8);
   }
 
 }
@@ -1243,7 +1264,7 @@ int x2c_typed_map_equal_keys(Var a, Var b){
 
 _Noreturn void x2c_typed_map_error(String owner){
   {
-    static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/map/map.x",.function = "x2c_typed_map_error",.line = 408,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/map/map.x",.function = "x2c_typed_map_error",.line = 412,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_15, 4372499598, 1, Symbol_var(34096809266140), String_var(owner));
     __builtin_unreachable();
   }
@@ -1252,7 +1273,7 @@ _Noreturn void x2c_typed_map_error(String owner){
 
 _Noreturn void x2c_typed_map_bad_op(Symbol op){
   {
-    static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/map/map.x",.function = "x2c_typed_map_bad_op",.line = 411,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/map/map.x",.function = "x2c_typed_map_bad_op",.line = 415,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_16, 136641504, 1, Symbol_var(992), Symbol_var(op));
     __builtin_unreachable();
   }
@@ -1269,42 +1290,46 @@ static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0){
 }
 
 static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1){
-  _x2c_gensym_defer_env_1 * _x2c_gensym_defer_data_1 =(_x2c_gensym_defer_env_1 *) _x2c_gensym_defer_opaque_1;
-  Bytes_cleanup((*(Bytes *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1));
+  Scope_pop();
 }
 
 static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2){
-  _x2c_gensym_defer_env_2 * _x2c_gensym_defer_data_2 =(_x2c_gensym_defer_env_2 *) _x2c_gensym_defer_opaque_2;
-  Bytes_cleanup((*(Bytes *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_2));
+  _x2c_gensym_defer_env_1 * _x2c_gensym_defer_data_1 =(_x2c_gensym_defer_env_1 *) _x2c_gensym_defer_opaque_2;
+  Bytes_cleanup((*(Bytes *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1));
 }
 
 static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
-  _x2c_gensym_defer_env_3 * _x2c_gensym_defer_data_3 =(_x2c_gensym_defer_env_3 *) _x2c_gensym_defer_opaque_3;
-  if((void *)(*(Map *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_3) == 0) f3_map___Map_free_table((*(Map *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_4));
+  _x2c_gensym_defer_env_2 * _x2c_gensym_defer_data_2 =(_x2c_gensym_defer_env_2 *) _x2c_gensym_defer_opaque_3;
+  Bytes_cleanup((*(Bytes *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_2));
 }
 
 static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4){
-  _x2c_gensym_defer_env_4 * _x2c_gensym_defer_data_4 =(_x2c_gensym_defer_env_4 *) _x2c_gensym_defer_opaque_4;
-  if((*(int *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_5) && ! Map_truth((*(Map *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_6))) f3_map___Map_free_table((*(Map *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_7));
+  _x2c_gensym_defer_env_3 * _x2c_gensym_defer_data_3 =(_x2c_gensym_defer_env_3 *) _x2c_gensym_defer_opaque_4;
+  if((void *)(*(Map *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_3) == 0) f3_map___Map_free_table((*(Map *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_4));
 }
 
 static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5){
-  _x2c_gensym_defer_env_5 * _x2c_gensym_defer_data_5 =(_x2c_gensym_defer_env_5 *) _x2c_gensym_defer_opaque_5;
-  Scope_cleanup((*(const Scope *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_8));
+  _x2c_gensym_defer_env_4 * _x2c_gensym_defer_data_4 =(_x2c_gensym_defer_env_4 *) _x2c_gensym_defer_opaque_5;
+  if((*(int *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_5) && ! Map_truth((*(Map *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_6))) f3_map___Map_free_table((*(Map *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_7));
 }
 
 static void _x2c_gensym_defer_cleanup_6(void * _x2c_gensym_defer_opaque_6){
-  _x2c_gensym_defer_env_6 * _x2c_gensym_defer_data_6 =(_x2c_gensym_defer_env_6 *) _x2c_gensym_defer_opaque_6;
-  RenderPath_leave(&((*(RenderPath *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_9)));
+  _x2c_gensym_defer_env_5 * _x2c_gensym_defer_data_5 =(_x2c_gensym_defer_env_5 *) _x2c_gensym_defer_opaque_6;
+  Scope_cleanup((*(const Scope *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_8));
 }
 
 static void _x2c_gensym_defer_cleanup_7(void * _x2c_gensym_defer_opaque_7){
-  _x2c_gensym_defer_env_7 * _x2c_gensym_defer_data_7 =(_x2c_gensym_defer_env_7 *) _x2c_gensym_defer_opaque_7;
-  Bytes_cleanup((*(Bytes *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_10));
+  _x2c_gensym_defer_env_6 * _x2c_gensym_defer_data_6 =(_x2c_gensym_defer_env_6 *) _x2c_gensym_defer_opaque_7;
+  RenderPath_leave(&((*(RenderPath *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_9)));
 }
 
 static void _x2c_gensym_defer_cleanup_8(void * _x2c_gensym_defer_opaque_8){
-  _x2c_gensym_defer_env_8 * _x2c_gensym_defer_data_8 =(_x2c_gensym_defer_env_8 *) _x2c_gensym_defer_opaque_8;
+  _x2c_gensym_defer_env_7 * _x2c_gensym_defer_data_7 =(_x2c_gensym_defer_env_7 *) _x2c_gensym_defer_opaque_8;
+  Bytes_cleanup((*(Bytes *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_10));
+}
+
+static void _x2c_gensym_defer_cleanup_9(void * _x2c_gensym_defer_opaque_9){
+  _x2c_gensym_defer_env_8 * _x2c_gensym_defer_data_8 =(_x2c_gensym_defer_env_8 *) _x2c_gensym_defer_opaque_9;
   Bytes_cleanup((*(Bytes *) _x2c_gensym_defer_data_8->_x2c_gensym_defer_capture_11));
 }
 

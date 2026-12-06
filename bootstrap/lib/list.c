@@ -331,8 +331,7 @@ List List_cons_in(Pool pool, Var head, List tail){
   Var existing = Pool_lookup(pool, List_var((List) & query));
   if(! Var_is_void(existing)) return Var_list_payload(existing);
   List cell = Pool_malloc(pool, sizeof(struct List));
-  cell -> car = head;
-  cell -> cdr = tail;
+  * cell = query;
   return Var_list_payload(Pool_intern_new(pool, List_var(cell), cell));
 }
 

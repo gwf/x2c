@@ -19,6 +19,8 @@ typedef struct Block{
 }
 * Block;
 
+void Bytes_free(Bytes);
+
 void Block_cleanup(Block _x2c_gensym_macro_value_0);
 
 void Bytes_cleanup(Bytes _x2c_gensym_macro_value_1);
@@ -121,6 +123,8 @@ Block Block_new(size_t width);
 void Block_free(Block b);
 
 void Block_move_to(Block block, Scope * scope);
+
+void x2c_block_check_move(Block block, Scope * scope);
 
 _Noreturn void x2c_block_bad_arg(Symbol action);
 

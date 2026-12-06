@@ -1110,7 +1110,7 @@ _Noreturn static void _fail(Parser * p, String why){
     Var _x2c_gensym_literal_part_2 = String_var((* p).regex -> pattern);
     Var _x2c_gensym_literal_part_3 = int_var((* p).pos);
     {
-      static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/regex.x",.function = "_fail",.line = 614,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/regex.x",.function = "_fail",.line = 617,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_11, 28682226919752, 4, Symbol_var(34096809266140), _x2c_gensym_literal_part_0, Symbol_var(1218550748), _x2c_gensym_literal_part_1, Symbol_var(34470112412), _x2c_gensym_literal_part_2, Symbol_var(1019648360), _x2c_gensym_literal_part_3);
       __builtin_unreachable();
     }
@@ -1126,7 +1126,7 @@ _Noreturn static void _too_nested(Parser * p){
     Var _x2c_gensym_literal_part_6 = String_var(String_join(NULL, cons(String_var(String_new("a group nested more deeply than one pattern allows")), NULL)));
     Var _x2c_gensym_literal_part_7 = int_var((* p).depth);
     {
-      static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/regex.x",.function = "_too_nested",.line = 618,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/regex.x",.function = "_too_nested",.line = 621,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_12, 1358596898646632, 4, Symbol_var(34096809266140), _x2c_gensym_literal_part_4, Symbol_var(34470112412), _x2c_gensym_literal_part_5, Symbol_var(1218550748), _x2c_gensym_literal_part_6, Symbol_var(25782888), _x2c_gensym_literal_part_7);
       __builtin_unreachable();
     }
@@ -1362,7 +1362,7 @@ _Noreturn static void _too_deep(Matcher * m){
     Var _x2c_gensym_literal_part_10 = String_var(String_join(NULL, cons(String_var(String_new("a group repeated more times than one match allows")), NULL)));
     Var _x2c_gensym_literal_part_11 = int_var((* m).depth);
     {
-      static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/regex.x",.function = "_too_deep",.line = 831,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/regex.x",.function = "_too_deep",.line = 834,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_13, 1358596898646632, 4, Symbol_var(34096809266140), _x2c_gensym_literal_part_8, Symbol_var(34470112412), _x2c_gensym_literal_part_9, Symbol_var(1218550748), _x2c_gensym_literal_part_10, Symbol_var(25782888), _x2c_gensym_literal_part_11);
       __builtin_unreachable();
     }

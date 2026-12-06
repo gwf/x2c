@@ -916,7 +916,7 @@ String String_escape(String str){
   for(const char * at = str;  * at;  at ++){
     int width = f6_escape____escape_byte((unsigned char) * at, NULL);
     if(bytes > INT_MAX - width - 1){
-      static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/string/escape.x",.function = "String_escape",.line = 46,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/string/escape.x",.function = "String_escape",.line = 47,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_15, 1358596898646632, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.escape")), NULL))));
       __builtin_unreachable();
     }
@@ -988,7 +988,7 @@ String String_unescape(String str){
         int universal = String_getindex(str, i) == '\\' &&(String_getindex(str, i + 1) == 'u' || String_getindex(str, i + 1) == 'U');
         if(String_getindex(str, i) == '\\') width = scan_c_escape_value(str + i, &(value));
         if(width < 0){
-          static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/string/escape.x",.function = "String_unescape",.line = 126,.runtime = 1};
+          static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/string/escape.x",.function = "String_unescape",.line = 127,.runtime = 1};
           x2c_error_raise_n(& _x2c_gensym_error_site_16, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.unescape")), NULL))));
           __builtin_unreachable();
         }
@@ -1021,7 +1021,7 @@ String x2c_string_unescape_bytes(String str){
   if(f6_escape____unescape_into(string, str) < 0){
     String_free(string);
     {
-      static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/string/escape.x",.function = "x2c_string_unescape_bytes",.line = 143,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/string/escape.x",.function = "x2c_string_unescape_bytes",.line = 144,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_17, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.unescape")), NULL))));
       __builtin_unreachable();
     }

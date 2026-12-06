@@ -193,6 +193,8 @@ static inline ArrayChar Var_arraychar(Var _x2c_gensym_macro_value_15){
 
 static ArrayChar ArrayChar_export_context(ArrayChar _x2c_gensym_macro_array_45, Context _x2c_gensym_macro_source_2);
 
+void ArrayChar_free(ArrayChar);
+
 static int _x2c_gensym_macro__next_0(Iter _x2c_gensym_macro_iter_0, Var * _x2c_gensym_macro_out_12);
 
 static inline int _x2c_gensym_macro__packed_never_void_1(short _x2c_gensym_macro_value_16);
@@ -342,6 +344,8 @@ static inline ArrayShort Var_arrayshort(Var _x2c_gensym_macro_value_31){
 }
 
 static ArrayShort ArrayShort_export_context(ArrayShort _x2c_gensym_macro_array_94, Context _x2c_gensym_macro_source_5);
+
+void ArrayShort_free(ArrayShort);
 
 static int _x2c_gensym_macro__next_1(Iter _x2c_gensym_macro_iter_1, Var * _x2c_gensym_macro_out_25);
 
@@ -493,6 +497,8 @@ static inline ArrayInt Var_arrayint(Var _x2c_gensym_macro_value_47){
 
 static ArrayInt ArrayInt_export_context(ArrayInt _x2c_gensym_macro_array_143, Context _x2c_gensym_macro_source_8);
 
+void ArrayInt_free(ArrayInt);
+
 static int _x2c_gensym_macro__next_2(Iter _x2c_gensym_macro_iter_2, Var * _x2c_gensym_macro_out_38);
 
 static inline int _x2c_gensym_macro__packed_never_void_3(long _x2c_gensym_macro_value_48);
@@ -643,6 +649,8 @@ static inline ArrayLong Var_arraylong(Var _x2c_gensym_macro_value_63){
 
 static ArrayLong ArrayLong_export_context(ArrayLong _x2c_gensym_macro_array_192, Context _x2c_gensym_macro_source_11);
 
+void ArrayLong_free(ArrayLong);
+
 static int _x2c_gensym_macro__next_3(Iter _x2c_gensym_macro_iter_3, Var * _x2c_gensym_macro_out_51);
 
 static inline int _x2c_gensym_macro__packed_never_void_4(float _x2c_gensym_macro_value_64);
@@ -749,6 +757,8 @@ static inline ArrayFloat Var_arrayfloat(Var _x2c_gensym_macro_value_79){
 }
 
 static ArrayFloat ArrayFloat_export_context(ArrayFloat _x2c_gensym_macro_array_241, Context _x2c_gensym_macro_source_14);
+
+void ArrayFloat_free(ArrayFloat);
 
 static int _x2c_gensym_macro__next_4(Iter _x2c_gensym_macro_iter_4, Var * _x2c_gensym_macro_out_64);
 
@@ -857,6 +867,8 @@ static inline ArrayDbl Var_arraydbl(Var _x2c_gensym_macro_value_95){
 
 static ArrayDbl ArrayDbl_export_context(ArrayDbl _x2c_gensym_macro_array_290, Context _x2c_gensym_macro_source_17);
 
+void ArrayDbl_free(ArrayDbl);
+
 static int _x2c_gensym_macro__next_5(Iter _x2c_gensym_macro_iter_5, Var * _x2c_gensym_macro_out_77);
 
 static inline int _x2c_gensym_macro__packed_never_void_6(String _x2c_gensym_macro_value_96);
@@ -947,6 +959,8 @@ static inline ArrayString Var_arraystring(Var _x2c_gensym_macro_value_110){
 }
 
 static ArrayString ArrayString_export_context(ArrayString _x2c_gensym_macro_array_340, Context _x2c_gensym_macro_source_20);
+
+void ArrayString_free(ArrayString);
 
 static int _x2c_gensym_macro__next_6(Iter _x2c_gensym_macro_iter_6, Var * _x2c_gensym_macro_out_90);
 

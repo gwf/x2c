@@ -83,7 +83,7 @@ List _derive_compare_fields(Type type, List a, List b, List order, int keyed);
 
 List _derive_export_fields(Type type, List value, List source);
 
-List _ffi_methods(String name, Type native, Code release, List boxing, Macro methods, Macro box);
+List _ffi_handle_methods(String name, Type native, Code release, List boxing);
 
 List _lisp_binding_callable(Code function);
 

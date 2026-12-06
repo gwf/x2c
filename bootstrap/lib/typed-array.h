@@ -193,6 +193,8 @@ static inline ArrayChar Var_arraychar(Var _x2c_gensym_macro_value_15){
 
 ArrayChar Array_arraychar(Array _x2c_gensym_macro_values_4);
 
+void ArrayChar_free(ArrayChar);
+
 Iter ArrayChar_iter(ArrayChar _x2c_gensym_macro_array_47, Iter _x2c_gensym_macro_dest_0);
 
 Var ArrayChar_find(ArrayChar _x2c_gensym_macro_array_48, Func _x2c_gensym_macro_pred_0);
@@ -356,6 +358,8 @@ static inline ArrayShort Var_arrayshort(Var _x2c_gensym_macro_value_31){
 }
 
 ArrayShort Array_arrayshort(Array _x2c_gensym_macro_values_9);
+
+void ArrayShort_free(ArrayShort);
 
 Iter ArrayShort_iter(ArrayShort _x2c_gensym_macro_array_96, Iter _x2c_gensym_macro_dest_1);
 
@@ -521,6 +525,8 @@ static inline ArrayInt Var_arrayint(Var _x2c_gensym_macro_value_47){
 
 ArrayInt Array_arrayint(Array _x2c_gensym_macro_values_14);
 
+void ArrayInt_free(ArrayInt);
+
 Iter ArrayInt_iter(ArrayInt _x2c_gensym_macro_array_145, Iter _x2c_gensym_macro_dest_2);
 
 Var ArrayInt_find(ArrayInt _x2c_gensym_macro_array_146, Func _x2c_gensym_macro_pred_2);
@@ -685,6 +691,8 @@ static inline ArrayLong Var_arraylong(Var _x2c_gensym_macro_value_63){
 
 ArrayLong Array_arraylong(Array _x2c_gensym_macro_values_19);
 
+void ArrayLong_free(ArrayLong);
+
 Iter ArrayLong_iter(ArrayLong _x2c_gensym_macro_array_194, Iter _x2c_gensym_macro_dest_3);
 
 Var ArrayLong_find(ArrayLong _x2c_gensym_macro_array_195, Func _x2c_gensym_macro_pred_3);
@@ -805,6 +813,8 @@ static inline ArrayFloat Var_arrayfloat(Var _x2c_gensym_macro_value_79){
 }
 
 ArrayFloat Array_arrayfloat(Array _x2c_gensym_macro_values_24);
+
+void ArrayFloat_free(ArrayFloat);
 
 Iter ArrayFloat_iter(ArrayFloat _x2c_gensym_macro_array_243, Iter _x2c_gensym_macro_dest_4);
 
@@ -927,6 +937,8 @@ static inline ArrayDbl Var_arraydbl(Var _x2c_gensym_macro_value_95){
 
 ArrayDbl Array_arraydbl(Array _x2c_gensym_macro_values_29);
 
+void ArrayDbl_free(ArrayDbl);
+
 Iter ArrayDbl_iter(ArrayDbl _x2c_gensym_macro_array_292, Iter _x2c_gensym_macro_dest_5);
 
 Var ArrayDbl_find(ArrayDbl _x2c_gensym_macro_array_293, Func _x2c_gensym_macro_pred_5);
@@ -1031,6 +1043,8 @@ static inline ArrayString Var_arraystring(Var _x2c_gensym_macro_value_110){
 }
 
 ArrayString Array_arraystring(Array _x2c_gensym_macro_values_34);
+
+void ArrayString_free(ArrayString);
 
 Iter ArrayString_iter(ArrayString _x2c_gensym_macro_array_342, Iter _x2c_gensym_macro_dest_6);
 

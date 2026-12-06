@@ -49,11 +49,11 @@ Walk;
 
 static Map f7_runtime___runtime;
 
-static List _1266, _1265, _1247, _1245, _1244, _1243, _1242, _1241, _1240, _1239, _1238, _1237, _1236, _1235, _1234, _1233, _1231, _1230, _1228, _1227, _1226, _1225, _1224, _1222, _1221, _1218, _1217, _1214, _1213, _1211, _1210, _1208, _1206, _1205, _1204, _1202, _1201, _1199, _1197, _1196, _1194, _1193, _1191, _1190, _1188, _1187, _1184, _1183, _1181, _1180, _1178, _1177, _1176, _1175, _1173, _1172, _1169, _1168, _1166, _1164, _1163, _1161, _1159, _1158, _1156, _1155, _1152, _1151, _1149, _1148, _1147, _1146, _1145, _1144, _1143, _1142, _1141, _1140, _1139, _1138, _1137, _1135, _1134, _1132, _1131, _1130, _1129, _1128, _1126, _1125, _1122, _1121, _1118, _1117, _1115, _1114, _1112, _1110, _1109, _1108, _1106, _1105, _1103, _1102, _1100, _1096, _1095, _1093, _1092, _1090, _1089, _1088, _1087, _1085, _1084, _1081, _1080, _1078, _1076, _1075, _1074, _1072, _1071, _1069, _1068, _1065, _1064, _1044, _1043, _1040, _1039, _1038, _1037, _1034, _1033, _1032, _1029, _1028, _1027, _1026, _1025, _1017, _1015, _1014, _1013, _1012, _1010, _1009, _1008, _1006, _1005, _1004, _1002, _999, _998, _996, _995, _994, _987, _986, _984, _983, _982, _980, _979, _976, _975, _973, _972, _971, _969, _968, _964, _963, _961, _960, _959, _958, _957, _956, _955, _954, _953, _952, _951, _950, _949, _948, _947, _946, _945, _943, _941, _939, _936, _935, _933, _932, _931, _930, _929, _927, _926, _922, _921, _917, _914, _913, _909, _908, _902, _899, _898, _896, _895, _893, _892, _891, _889, _888, _887, _886, _884, _883, _882, _881, _879, _878, _877, _876, _875, _872, _871, _869, _868, _867, _865, _864, _863, _861, _859, _855, _851, _850, _848, _847, _846, _845, _843, _842, _841, _839, _838, _837, _836, _834, _833, _830, _828, _827, _826, _824, _822, _820, _819, _818, _817, _816, _814, _813, _810, _808, _807, _805, _803, _802, _801, _800, _799, _797, _796, _792, _791, _788, _785, _784, _783, _781, _779, _772, _770, _767, _766, _764, _763, _762, _760, _759, _758, _757, _755, _754, _751, _750, _748, _747, _744, _743, _742, _740, _739, _736, _735, _732, _731, _730, _729, _727, _726, _722, _721, _718, _717, _711, _710, _706, _705, _701, _700, _696, _695, _689, _688, _686, _685, _684, _683, _682, _681, _667, _666, _665, _664, _663, _662, _661, _660, _643, _642, _641, _640, _639, _635, _634, _633, _632, _631, _630, _629, _628, _627, _626, _625, _624, _623, _622, _621, _620, _619, _618, _617, _616, _615, _614, _613, _612, _611, _610, _609, _608, _607, _606, _605, _604, _603, _602, _601, _600, _599, _598, _597, _596, _595, _594, _593, _592, _591, _590, _589, _588, _587, _586, _585, _584, _583, _582, _581, _580, _579, _578, _577, _576, _575, _574, _573, _572, _571, _570, _472, _471, _470, _467, _466, _465, _464, _459, _458, _456, _455, _450, _449, _448, _447, _446, _445, _444, _443, _442, _441, _440, _439, _438, _437, _436, _435, _434, _414, _413, _412, _410, _409, _408, _406, _404, _402, _401, _399, _398, _396, _395, _391, _390, _389, _387, _381, _380, _379, _377, _376, _375, _373, _371, _369, _368, _366, _365, _363, _362, _361, _359, _357, _348, _347, _346, _344, _342, _341, _339, _338, _322, _321, _283, _282, _281, _278, _277, _274, _273, _272, _270, _267, _266, _234, _231, _228, _226, _223, _221, _219, _217, _213, _212, _207, _206, _194, _192, _176, _175, _174, _172, _171, _169, _164, _163, _153, _152, _151, _149, _147, _145, _109, _108, _107, _103, _102, _101, _99, _97, _96, _86, _85, _84, _82, _81, _79, _77, _76, _74, _73, _68, _67, _66, _64, _63, _61, _58, _57, _48, _47, _17, _16, _12, _11, _2;
+static List _893, _891, _872, _870, _869, _868, _867, _866, _865, _864, _863, _862, _861, _860, _859, _858, _856, _855, _853, _852, _851, _850, _849, _847, _846, _843, _842, _839, _838, _836, _835, _833, _831, _830, _829, _827, _826, _824, _822, _821, _819, _818, _816, _815, _813, _812, _809, _808, _806, _805, _803, _802, _801, _800, _798, _797, _794, _793, _791, _789, _788, _786, _784, _783, _781, _780, _777, _776, _774, _773, _772, _771, _770, _769, _768, _767, _766, _765, _764, _763, _762, _760, _759, _757, _756, _755, _754, _753, _751, _750, _747, _746, _743, _742, _740, _739, _737, _735, _734, _733, _731, _730, _728, _727, _725, _721, _720, _718, _717, _715, _714, _713, _712, _710, _709, _706, _705, _703, _701, _700, _699, _697, _696, _694, _693, _690, _689, _668, _667, _664, _663, _662, _661, _658, _657, _656, _653, _652, _651, _650, _649, _641, _639, _638, _637, _636, _634, _633, _632, _630, _629, _628, _626, _623, _622, _620, _619, _618, _611, _610, _608, _607, _606, _604, _603, _600, _599, _597, _596, _595, _593, _592, _588, _587, _585, _584, _583, _582, _581, _580, _579, _578, _577, _576, _575, _574, _573, _572, _571, _570, _569, _567, _565, _563, _560, _559, _557, _556, _555, _554, _553, _551, _550, _546, _545, _541, _538, _537, _533, _532, _526, _523, _522, _520, _519, _517, _516, _515, _513, _512, _511, _510, _508, _507, _506, _505, _503, _502, _501, _500, _499, _496, _495, _493, _492, _491, _489, _488, _487, _485, _483, _479, _475, _474, _472, _471, _470, _469, _467, _466, _465, _463, _462, _461, _460, _458, _457, _454, _452, _451, _450, _448, _446, _444, _443, _442, _441, _440, _438, _437, _434, _432, _431, _429, _427, _426, _425, _424, _423, _421, _420, _416, _415, _412, _409, _408, _407, _405, _403, _396, _394, _391, _390, _388, _387, _386, _384, _383, _382, _381, _379, _378, _375, _374, _371, _370, _367, _366, _365, _363, _362, _359, _358, _355, _354, _353, _352, _350, _349, _345, _344, _341, _340, _334, _333, _329, _328, _324, _323, _319, _318, _314, _313, _312, _311, _310, _305, _304, _303, _302, _301, _300, _299, _298, _297, _296, _295, _294, _293, _292, _291, _290, _289, _288, _287, _286, _285, _284, _283, _282, _281, _280, _279, _278, _277, _276, _275, _274, _273, _272, _271, _270, _269, _268, _267, _266, _265, _264, _263, _262, _261, _260, _259, _258, _257, _256, _255, _254, _253, _252, _251, _250, _249, _248, _247, _246, _245, _244, _243, _242, _241, _240, _107, _106, _105, _103, _101, _100, _98, _97, _96, _93, _92, _91, _90, _85, _84, _82, _81, _76, _75, _74, _73, _72, _71, _70, _69, _68, _67, _66, _65, _64, _63, _62, _61, _60, _58, _55, _52, _50, _48, _46, _44, _42, _39, _38, _34, _32, _31, _28, _25, _24, _21, _20, _17, _16, _13, _12, _9, _6, _5, _4;
 
-static String _1263, _1262, _1261, _1260, _1259, _1258, _1257, _1256, _1255, _1254, _1253, _1252, _1251, _1250, _1249, _1248, _1062, _1061, _1060, _1059, _1058, _1057, _1056, _1055, _1054, _1053, _1052, _1051, _1050, _1049, _1048, _1047, _1046, _1045, _992, _989, _988, _906, _691, _690, _679, _677, _675, _673, _671, _669, _658, _656, _654, _652, _650, _648, _646, _644, _563, _561, _559, _557, _555, _538, _536, _534, _532, _530, _528, _526, _519, _517, _515, _513, _511, _499, _497, _495, _493, _491, _489, _487, _485, _483, _481, _479, _477, _475, _473, _451, _416, _415, _397, _394, _393, _392, _386, _385, _384, _383, _382, _364, _355, _354, _353, _352, _351, _350, _349, _337, _336, _335, _334, _333, _332, _331, _330, _329, _328, _327, _326, _325, _324, _323, _320, _319, _318, _317, _316, _315, _314, _313, _312, _311, _310, _309, _308, _307, _306, _305, _304, _303, _302, _301, _300, _299, _298, _297, _296, _295, _294, _293, _292, _291, _290, _289, _288, _287, _286, _285, _284, _279, _276, _275, _269, _268, _264, _263, _262, _261, _260, _259, _258, _257, _256, _255, _254, _253, _252, _251, _250, _249, _248, _247, _246, _245, _244, _243, _242, _241, _240, _239, _238, _237, _236, _235, _232, _229, _227, _225, _224, _222, _220, _218, _215, _214, _209, _208, _204, _203, _202, _201, _200, _199, _198, _197, _196, _195, _193, _190, _189, _188, _187, _186, _185, _184, _183, _182, _181, _180, _179, _178, _177, _168, _167, _166, _165, _162, _161, _160, _159, _158, _157, _156, _155, _154, _143, _142, _141, _140, _139, _138, _137, _136, _135, _134, _133, _132, _131, _130, _129, _128, _127, _126, _125, _124, _123, _122, _121, _120, _119, _118, _117, _116, _115, _114, _113, _112, _111, _110, _105, _104, _94, _93, _92, _91, _90, _89, _88, _87, _71, _70, _69, _52, _51, _50, _49, _45, _44, _43, _42, _41, _40, _39, _38, _37, _36, _35, _34, _33, _32, _31, _30, _29, _28, _27, _26, _25, _24, _23, _22, _21, _20, _19, _18, _14, _13, _9, _8, _7, _6, _5, _4, _3, _0;
+static String _888, _887, _886, _885, _884, _883, _882, _881, _880, _879, _878, _877, _876, _875, _874, _873, _687, _686, _685, _684, _683, _682, _681, _680, _679, _678, _677, _676, _675, _674, _673, _672, _671, _670, _616, _613, _612, _530, _238, _236, _234, _232, _230, _228, _226, _224, _222, _220, _218, _216, _214, _212, _210, _208, _206, _204, _202, _200, _198, _196, _194, _192, _190, _188, _186, _184, _182, _180, _178, _176, _174, _172, _170, _168, _166, _164, _162, _160, _158, _156, _154, _152, _150, _148, _146, _144, _142, _140, _138, _136, _134, _132, _130, _128, _126, _124, _122, _120, _118, _116, _114, _112, _110, _108, _77, _7, _0;
 
-static Var _1264, _1246, _1232, _1229, _1223, _1220, _1219, _1216, _1215, _1212, _1209, _1207, _1203, _1200, _1198, _1195, _1192, _1189, _1186, _1185, _1182, _1179, _1174, _1171, _1170, _1167, _1165, _1162, _1160, _1157, _1154, _1153, _1150, _1136, _1133, _1127, _1124, _1123, _1120, _1119, _1116, _1113, _1111, _1107, _1104, _1101, _1099, _1098, _1097, _1094, _1091, _1086, _1083, _1082, _1079, _1077, _1073, _1070, _1067, _1066, _1063, _1042, _1041, _1036, _1035, _1031, _1030, _1024, _1023, _1022, _1021, _1020, _1019, _1018, _1016, _1011, _1007, _1003, _1001, _1000, _997, _993, _991, _990, _985, _981, _978, _977, _974, _970, _967, _966, _965, _962, _944, _942, _940, _938, _937, _934, _928, _925, _924, _923, _920, _919, _918, _916, _915, _912, _911, _910, _907, _905, _904, _903, _901, _900, _897, _894, _890, _885, _880, _874, _873, _870, _866, _862, _860, _858, _857, _856, _854, _853, _852, _849, _844, _840, _835, _832, _831, _829, _825, _823, _821, _815, _812, _811, _809, _806, _804, _798, _795, _794, _793, _790, _789, _787, _786, _782, _780, _778, _777, _776, _775, _774, _773, _771, _769, _768, _765, _761, _756, _753, _752, _749, _746, _745, _741, _738, _737, _734, _733, _728, _725, _724, _723, _720, _719, _716, _715, _714, _713, _712, _709, _708, _707, _704, _703, _702, _699, _698, _697, _694, _693, _692, _687, _680, _678, _676, _674, _672, _670, _668, _659, _657, _655, _653, _651, _649, _647, _645, _638, _637, _636, _569, _568, _567, _566, _565, _564, _562, _560, _558, _556, _554, _553, _552, _551, _550, _549, _548, _547, _546, _545, _544, _543, _542, _541, _540, _539, _537, _535, _533, _531, _529, _527, _525, _524, _523, _522, _521, _520, _518, _516, _514, _512, _510, _509, _508, _507, _506, _505, _504, _503, _502, _501, _500, _498, _496, _494, _492, _490, _488, _486, _484, _482, _480, _478, _476, _474, _469, _468, _463, _462, _461, _460, _457, _454, _453, _452, _433, _432, _431, _430, _429, _428, _427, _426, _425, _424, _423, _422, _421, _420, _419, _418, _417, _411, _407, _405, _403, _400, _388, _378, _374, _372, _370, _367, _360, _358, _356, _345, _343, _340, _280, _271, _265, _233, _230, _216, _211, _210, _205, _191, _173, _170, _150, _148, _146, _144, _106, _100, _98, _95, _83, _80, _78, _75, _72, _65, _62, _60, _59, _56, _55, _54, _53, _46, _15, _10, _1;
+static Var _892, _890, _889, _871, _857, _854, _848, _845, _844, _841, _840, _837, _834, _832, _828, _825, _823, _820, _817, _814, _811, _810, _807, _804, _799, _796, _795, _792, _790, _787, _785, _782, _779, _778, _775, _761, _758, _752, _749, _748, _745, _744, _741, _738, _736, _732, _729, _726, _724, _723, _722, _719, _716, _711, _708, _707, _704, _702, _698, _695, _692, _691, _688, _669, _666, _665, _660, _659, _655, _654, _648, _647, _646, _645, _644, _643, _642, _640, _635, _631, _627, _625, _624, _621, _617, _615, _614, _609, _605, _602, _601, _598, _594, _591, _590, _589, _586, _568, _566, _564, _562, _561, _558, _552, _549, _548, _547, _544, _543, _542, _540, _539, _536, _535, _534, _531, _529, _528, _527, _525, _524, _521, _518, _514, _509, _504, _498, _497, _494, _490, _486, _484, _482, _481, _480, _478, _477, _476, _473, _468, _464, _459, _456, _455, _453, _449, _447, _445, _439, _436, _435, _433, _430, _428, _422, _419, _418, _417, _414, _413, _411, _410, _406, _404, _402, _401, _400, _399, _398, _397, _395, _393, _392, _389, _385, _380, _377, _376, _373, _372, _369, _368, _364, _361, _360, _357, _356, _351, _348, _347, _346, _343, _342, _339, _338, _337, _336, _335, _332, _331, _330, _327, _326, _325, _322, _321, _320, _317, _316, _315, _309, _308, _307, _306, _239, _237, _235, _233, _231, _229, _227, _225, _223, _221, _219, _217, _215, _213, _211, _209, _207, _205, _203, _201, _199, _197, _195, _193, _191, _189, _187, _185, _183, _181, _179, _177, _175, _173, _171, _169, _167, _165, _163, _161, _159, _157, _155, _153, _151, _149, _147, _145, _143, _141, _139, _137, _135, _133, _131, _129, _127, _125, _123, _121, _119, _117, _115, _113, _111, _109, _104, _102, _99, _95, _94, _89, _88, _87, _86, _83, _80, _79, _78, _59, _57, _56, _54, _53, _51, _49, _47, _45, _43, _41, _40, _37, _36, _35, _33, _30, _29, _27, _26, _23, _22, _19, _18, _15, _14, _11, _10, _8, _3, _2, _1;
 
 static int _init_guard_ = 0;
 
@@ -63,25 +63,17 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_0(void)
 
 __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_1(void);
 
-__attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_2(void);
-
-static Map f7_runtime____typed_families(Map rows);
-
 #include "exception.h"
 
 
 
 
-_x2c_gensym_initializer_choice_D3EB232E_0((f7_runtime___runtime = f7_runtime____typed_families(Map_update_n(Map_new(), 245, String_var(_0), List_var(_2), String_var(_3), List_var(_2), String_var(_4), List_var(_2), String_var(_5), List_var(_2), String_var(_6), List_var(_2), String_var(_7), List_var(_2), String_var(_8), List_var(_2), String_var(_9), List_var(_12), String_var(_13), List_var(_12), String_var(_14), List_var(_17), String_var(_18), List_var(_17), String_var(_19), List_var(_17), String_var(_20), List_var(_17), String_var(_21), List_var(_17), String_var(_22), List_var(_17), String_var(_23), List_var(_2), String_var(_24), List_var(_2), String_var(_25), List_var(_2), String_var(_26), List_var(_2), String_var(_27), List_var(_2), String_var(_28), List_var(_2), String_var(_29), List_var(_2), String_var(_30), List_var(_2), String_var(_31), List_var(_2), String_var(_32), List_var(_2), String_var(_33), List_var(_2), String_var(_34), List_var(_2), String_var(_35), List_var(_2), String_var(_36), List_var(_2), String_var(_37), List_var(_2), String_var(_38), List_var(_2), String_var(_39), List_var(_2), String_var(_40), List_var(_2), String_var(_41), List_var(_2), String_var(_42), List_var(_2), String_var(_43), List_var(_2), String_var(_44), List_var(_2), String_var(_45), List_var(_48), String_var(_49), List_var(_48), String_var(_50), List_var(_48), String_var(_51), List_var(_48), String_var(_52), List_var(_68), String_var(_69), List_var(_68), String_var(_70), List_var(_68), String_var(_71), List_var(_86), String_var(_87), List_var(_86), String_var(_88), List_var(_86), String_var(_89), List_var(_86), String_var(_90), List_var(_86), String_var(_91), List_var(_86), String_var(_92), List_var(_86), String_var(_93), List_var(_86), String_var(_94), List_var(_103), String_var(_104), List_var(_103), String_var(_105), List_var(_109), String_var(_110), List_var(_109), String_var(_111), List_var(_109), String_var(_112), List_var(_109), String_var(_113), List_var(_109), String_var(_114), List_var(_109), String_var(_115), List_var(_109), String_var(_116), List_var(_109), String_var(_117), List_var(_109), String_var(_118), List_var(_17), String_var(_119), List_var(_17), String_var(_120), List_var(_17), String_var(_121), List_var(_109), String_var(_122), List_var(_109), String_var(_123), List_var(_17), String_var(_124), List_var(_109), String_var(_125), List_var(_109), String_var(_126), List_var(_109), String_var(_127), List_var(_109), String_var(_128), List_var(_109), String_var(_129), List_var(_109), String_var(_130), List_var(_109), String_var(_131), List_var(_109), String_var(_132), List_var(_2), String_var(_133), List_var(_2), String_var(_134), List_var(_2), String_var(_135), List_var(_2), String_var(_136), List_var(_2), String_var(_137), List_var(_2), String_var(_138), List_var(_2), String_var(_139), List_var(_2), String_var(_140), List_var(_103), String_var(_141), List_var(_103), String_var(_142), List_var(_103), String_var(_143), List_var(_153), String_var(_154), List_var(_153), String_var(_155), List_var(_153), String_var(_156), List_var(_153), String_var(_157), List_var(_153), String_var(_158), List_var(_153), String_var(_159), List_var(_153), String_var(_160), List_var(_103), String_var(_161), List_var(_103), String_var(_162), List_var(_164), String_var(_165), List_var(_164), String_var(_166), List_var(_164), String_var(_167), List_var(_164), String_var(_168), List_var(_176), String_var(_177), List_var(_109), String_var(_178), List_var(_109), String_var(_179), List_var(_109), String_var(_180), List_var(_103), String_var(_181), List_var(_103), String_var(_182), List_var(_103), String_var(_183), List_var(_103), String_var(_184), List_var(_103), String_var(_185), List_var(_103), String_var(_186), List_var(_103), String_var(_187), List_var(_103), String_var(_188), List_var(_103), String_var(_189), List_var(_103), String_var(_190), List_var(_192), String_var(_193), List_var(_194), String_var(_195), List_var(_192), String_var(_196), List_var(_192), String_var(_197), List_var(_192), String_var(_198), List_var(_192), String_var(_199), List_var(_192), String_var(_200), List_var(_192), String_var(_201), List_var(_192), String_var(_202), List_var(_192), String_var(_203), List_var(_192), String_var(_204), List_var(_207), String_var(_208), List_var(_207), String_var(_209), List_var(_213), String_var(_214), List_var(_213), String_var(_215), List_var(_217), String_var(_218), List_var(_219), String_var(_220), List_var(_221), String_var(_222), List_var(_223), String_var(_224), List_var(_221), String_var(_225), List_var(_226), String_var(_227), List_var(_228), String_var(_229), List_var(_231), String_var(_232), List_var(_234), String_var(_235), List_var(_231), String_var(_236), List_var(_231), String_var(_237), List_var(_231), String_var(_238), List_var(_231), String_var(_239), List_var(_234), String_var(_240), List_var(_234), String_var(_241), List_var(_234), String_var(_242), List_var(_103), String_var(_243), List_var(_103), String_var(_244), List_var(_103), String_var(_245), List_var(_103), String_var(_246), List_var(_103), String_var(_247), List_var(_103), String_var(_248), List_var(_103), String_var(_249), List_var(_103), String_var(_250), List_var(_103), String_var(_251), List_var(_103), String_var(_252), List_var(_103), String_var(_253), List_var(_103), String_var(_254), List_var(_103), String_var(_255), List_var(_103), String_var(_256), List_var(_103), String_var(_257), List_var(_103), String_var(_258), List_var(_103), String_var(_259), List_var(_103), String_var(_260), List_var(_103), String_var(_261), List_var(_103), String_var(_262), List_var(_103), String_var(_263), List_var(_103), String_var(_264), List_var(_267), String_var(_268), List_var(_103), String_var(_269), List_var(_274), String_var(_275), List_var(_274), String_var(_276), List_var(_278), String_var(_279), List_var(_283), String_var(_284), List_var(_283), String_var(_285), List_var(_283), String_var(_286), List_var(_283), String_var(_287), List_var(_283), String_var(_288), List_var(_283), String_var(_289), List_var(_283), String_var(_290), List_var(_283), String_var(_291), List_var(_283), String_var(_292), List_var(_283), String_var(_293), List_var(_283), String_var(_294), List_var(_283), String_var(_295), List_var(_283), String_var(_296), List_var(_283), String_var(_297), List_var(_283), String_var(_298), List_var(_103), String_var(_299), List_var(_103), String_var(_300), List_var(_103), String_var(_301), List_var(_103), String_var(_302), List_var(_103), String_var(_303), List_var(_103), String_var(_304), List_var(_103), String_var(_305), List_var(_103), String_var(_306), List_var(_103), String_var(_307), List_var(_103), String_var(_308), List_var(_103), String_var(_309), List_var(_103), String_var(_310), List_var(_103), String_var(_311), List_var(_103), String_var(_312), List_var(_103), String_var(_313), List_var(_103), String_var(_314), List_var(_103), String_var(_315), List_var(_103), String_var(_316), List_var(_103), String_var(_317), List_var(_103), String_var(_318), List_var(_103), String_var(_319), List_var(_103), String_var(_320), List_var(_322), String_var(_323), List_var(_322), String_var(_324), List_var(_109), String_var(_325), List_var(_109), String_var(_326), List_var(_109), String_var(_327), List_var(_109), String_var(_328), List_var(_2), String_var(_329), List_var(_2), String_var(_330), List_var(_17), String_var(_331), List_var(_109), String_var(_332), List_var(_109), String_var(_333), List_var(_109), String_var(_334), List_var(_109), String_var(_335), List_var(_109), String_var(_336), List_var(_109), String_var(_337), List_var(_348), String_var(_349), List_var(_348), String_var(_350), List_var(_348), String_var(_351), List_var(_348), String_var(_352), List_var(_348), String_var(_353), List_var(_348), String_var(_354), List_var(_348), String_var(_355), List_var(_363), String_var(_364), List_var(_381), String_var(_382), List_var(_381), String_var(_383), List_var(_381), String_var(_384), List_var(_381), String_var(_385), List_var(_381), String_var(_386), List_var(_391), String_var(_392), List_var(_391), String_var(_393), List_var(_391), String_var(_394), List_var(_396), String_var(_397), List_var(_414), String_var(_415), List_var(_414), String_var(_416), List_var(_414)))))
+_x2c_gensym_initializer_choice_D3EB232E_0((f7_runtime___runtime = Map_update_n(Map_new(), 2, String_var(_0), List_var(_6), String_var(_7), List_var(_6))))
 static Var _effect(Walk * w, String name);
 
 static Var f7_runtime____lookup_effect(Compiler c, String name);
 
 static int f7_runtime____valid_sink(Var value);
-
-static Map f7_runtime____typed_families(Map rows);
-
-static void f7_runtime____typed_family(Map rows, List names, String boxed, String typed);
 
 static Var Fact_var(Fact fact);
 
@@ -307,1289 +299,912 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _init_guard_ = 1;
   _x2c_gensym_cache_initialize_0();
   _x2c_gensym_cache_initialize_1();
-  _x2c_gensym_cache_initialize_2();
   _x2c_gensym_static_initialize_0();
 }
 
 __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_0(void){
-  _0 = String_new("Scope_malloc");
-  _1 = Symbol_var(2909126);
-  _2 = cons(_1, NULL);
-  _3 = String_new("Scope_calloc");
-  _4 = String_new("Scope_memdup");
-  _5 = String_new("Scope_malloc_finalized");
-  _6 = String_new("xmalloc");
-  _7 = String_new("xcalloc");
-  _8 = String_new("xmemdup");
-  _9 = String_new("xrealloc");
-  _10 = Symbol_var(28291400);
-  _11 = cons(_10, NULL);
-  _12 = cons(_1, _11);
-  _13 = String_new("Scope_realloc");
-  _14 = String_new("String_malloc");
+  _0 = String_new("puts");
+  _1 = Symbol_var(42239593650);
+  _2 = int_var(0);
+  _3 = List_var(NULL);
+  _4 = cons(_3, NULL);
+  _5 = cons(_2, _4);
+  _6 = cons(_1, _5);
+  _7 = String_new("assert");
+  _8 = Symbol_var(2909126);
+  _9 = cons(_8, NULL);
+  _10 = List_var(_9);
+  _11 = Symbol_var(1270760);
+  _12 = cons(_11, NULL);
+  _13 = cons(_8, _12);
+  _14 = List_var(_13);
   _15 = Symbol_var(1080280);
   _16 = cons(_15, NULL);
-  _17 = cons(_1, _16);
-  _18 = String_new("String_new");
-  _19 = String_new("String_new_len");
-  _20 = String_new("String_new_fill");
-  _21 = String_new("String_printf");
-  _22 = String_new("String_vprintf");
-  _23 = String_new("MapSubInt_strings");
-  _24 = String_new("Block_new");
-  _25 = String_new("Bytes_new");
-  _26 = String_new("Array_new");
-  _27 = String_new("Map_new");
-  _28 = String_new("Buffer_new");
-  _29 = String_new("Map_new_capacity");
-  _30 = String_new("Array_copy");
-  _31 = String_new("Array_concat");
-  _32 = String_new("Array_getslice");
-  _33 = String_new("Array_remslice");
-  _34 = String_new("Array_splice");
-  _35 = String_new("Array_map");
-  _36 = String_new("Array_map2");
-  _37 = String_new("Map_copy");
-  _38 = String_new("List_array");
-  _39 = String_new("SymbolSet_encode");
-  _40 = String_new("Url_parse_query");
-  _41 = String_new("Args_parse");
-  _42 = String_new("String_base64_decode_bytes");
-  _43 = String_new("String_base64url_decode_bytes");
-  _44 = String_new("String_hex_decode_bytes");
-  _45 = String_new("Scope_malloc_in");
-  _46 = Symbol_var(1270760);
-  _47 = cons(_46, NULL);
-  _48 = cons(_1, _47);
-  _49 = String_new("Scope_calloc_in");
-  _50 = String_new("Scope_memdup_in");
-  _51 = String_new("Scope_malloc_finalized_in");
-  _52 = String_new("cons");
-  _53 = Symbol_var(42239593650);
-  _54 = int_var(2);
-  _55 = int_var(0);
-  _56 = Symbol_var(1219734312);
-  _57 = cons(_56, NULL);
-  _58 = cons(_55, _57);
+  _17 = cons(_8, _16);
+  _18 = List_var(_17);
+  _19 = Symbol_var(13201496);
+  _20 = cons(_19, NULL);
+  _21 = cons(_8, _20);
+  _22 = List_var(_21);
+  _23 = Symbol_var(28291400);
+  _24 = cons(_23, NULL);
+  _25 = cons(_8, _24);
+  _26 = List_var(_25);
+  _27 = Symbol_var(430410);
+  _28 = cons(_27, NULL);
+  _29 = List_var(_28);
+  _30 = Symbol_var(40074250);
+  _31 = cons(_30, NULL);
+  _32 = cons(_27, _31);
+  _33 = List_var(_32);
+  _34 = cons(_27, _16);
+  _35 = List_var(_34);
+  _36 = Symbol_var(7109834);
+  _37 = Symbol_var(26155096);
+  _38 = cons(_37, NULL);
+  _39 = cons(_36, _38);
+  _40 = List_var(_39);
+  _41 = Symbol_var(1016156);
+  _42 = cons(_41, _31);
+  _43 = List_var(_42);
+  _44 = cons(_41, _16);
+  _45 = List_var(_44);
+  _46 = cons(_41, _12);
+  _47 = List_var(_46);
+  _48 = cons(_36, _31);
+  _49 = List_var(_48);
+  _50 = cons(_36, _16);
+  _51 = List_var(_50);
+  _52 = cons(_36, _12);
+  _53 = List_var(_52);
+  _54 = Symbol_var(884106);
+  _55 = cons(_54, NULL);
+  _56 = List_var(_55);
+  _57 = Symbol_var(377448);
+  _58 = cons(_57, NULL);
   _59 = List_var(_58);
-  _60 = int_var(1);
-  _61 = cons(_60, _57);
-  _62 = List_var(_61);
-  _63 = cons(_62, NULL);
-  _64 = cons(_59, _63);
-  _65 = List_var(_64);
-  _66 = cons(_65, NULL);
-  _67 = cons(_54, _66);
-  _68 = cons(_53, _67);
-  _69 = String_new("Var_cons");
-  _70 = String_new("List_cons");
-  _71 = String_new("Array_push");
-  _72 = Symbol_var(33656922);
-  _73 = cons(_55, NULL);
-  _74 = cons(_72, _73);
-  _75 = List_var(_74);
-  _76 = cons(_75, NULL);
-  _77 = cons(_60, _76);
-  _78 = List_var(_77);
-  _79 = cons(_54, _76);
-  _80 = List_var(_79);
+  _60 = cons(_59, NULL);
+  _61 = cons(_56, _60);
+  _62 = cons(_53, _61);
+  _63 = cons(_51, _62);
+  _64 = cons(_49, _63);
+  _65 = cons(_47, _64);
+  _66 = cons(_45, _65);
+  _67 = cons(_43, _66);
+  _68 = cons(_40, _67);
+  _69 = cons(_35, _68);
+  _70 = cons(_33, _69);
+  _71 = cons(_29, _70);
+  _72 = cons(_26, _71);
+  _73 = cons(_22, _72);
+  _74 = cons(_18, _73);
+  _75 = cons(_14, _74);
+  _76 = cons(_10, _75);
+  _77 = String_new("source-node");
+  _78 = String_var(_77);
+  _79 = Atom_intern(String_new("region-effect"));
+  _80 = Symbol_var(58);
   _81 = cons(_80, NULL);
-  _82 = cons(_78, _81);
+  _82 = cons(_79, _81);
   _83 = List_var(_82);
   _84 = cons(_83, NULL);
-  _85 = cons(_55, _84);
-  _86 = cons(_53, _85);
-  _87 = String_new("Array_insert");
-  _88 = String_new("Array_unshift");
-  _89 = String_new("Array_setindex");
-  _90 = String_new("Map_setindex");
-  _91 = String_new("Map_set");
-  _92 = String_new("Map_setdefault");
-  _93 = String_new("Var_setindex");
-  _94 = String_new("Var_map");
-  _95 = Symbol_var(1219800220);
+  _85 = cons(_78, _84);
+  _86 = Symbol_var(62054);
+  _87 = Symbol_var(61737802);
+  _88 = Symbol_var(1362954);
+  _89 = Symbol_var(1318210446);
+  _90 = cons(_89, NULL);
+  _91 = cons(_88, _90);
+  _92 = cons(_87, _91);
+  _93 = cons(_86, _92);
+  _94 = List_var(_93);
+  _95 = Symbol_var(62625556712);
   _96 = cons(_95, NULL);
-  _97 = cons(_55, _96);
-  _98 = List_var(_97);
-  _99 = cons(_98, NULL);
-  _100 = List_var(_99);
-  _101 = cons(_100, NULL);
-  _102 = cons(_55, _101);
-  _103 = cons(_53, _102);
-  _104 = String_new("Map_var");
-  _105 = String_new("Symbol_var");
-  _106 = List_var(NULL);
-  _107 = cons(_106, NULL);
-  _108 = cons(_55, _107);
-  _109 = cons(_53, _108);
-  _110 = String_new("Var_integer");
-  _111 = String_new("Var_is_row");
-  _112 = String_new("Var_kind");
-  _113 = String_new("Var_int");
-  _114 = String_new("Var_is_void");
-  _115 = String_new("Var_is_nil");
-  _116 = String_new("Var_is_atom");
-  _117 = String_new("Map_len");
-  _118 = String_new("List_append");
-  _119 = String_new("Atom_intern");
-  _120 = String_new("String_join");
-  _121 = String_new("List_len");
-  _122 = String_new("String_equal");
-  _123 = String_new("Symbol_str");
-  _124 = String_new("int_var");
-  _125 = String_new("uint_var");
-  _126 = String_new("char_var");
-  _127 = String_new("uchar_var");
-  _128 = String_new("short_var");
-  _129 = String_new("ushort_var");
-  _130 = String_new("float_var");
-  _131 = String_new("double_var");
-  _132 = String_new("long_var");
-  _133 = String_new("Var_box_long");
-  _134 = String_new("ulong_var");
-  _135 = String_new("Var_box_ulong");
-  _136 = String_new("Var_box_long_long");
-  _137 = String_new("Var_box_ulong_long");
-  _138 = String_new("Var_box_long_double");
-  _139 = String_new("Var_clone_wide");
-  _140 = String_new("Func_var");
-  _141 = String_new("List_car");
-  _142 = String_new("List_cdr");
-  _143 = String_new("Array_getindex");
-  _144 = Symbol_var(11554073512);
-  _145 = cons(_144, _73);
-  _146 = List_var(_145);
-  _147 = cons(_146, _96);
-  _148 = List_var(_147);
-  _149 = cons(_148, NULL);
-  _150 = List_var(_149);
-  _151 = cons(_150, NULL);
-  _152 = cons(_55, _151);
-  _153 = cons(_53, _152);
-  _154 = String_new("Array_shift");
-  _155 = String_new("Array_take_last");
-  _156 = String_new("Array_remove");
-  _157 = String_new("Map_getindex");
-  _158 = String_new("Map_get");
-  _159 = String_new("Map_del");
-  _160 = String_new("Array_block");
-  _161 = String_new("Block_array");
-  _162 = String_new("String_lower");
-  _163 = cons(_54, _101);
-  _164 = cons(_53, _163);
-  _165 = String_new("String_upper");
-  _166 = String_new("String_capitalize");
-  _167 = String_new("String_strip");
-  _168 = String_new("String_add");
-  _169 = cons(_60, _96);
-  _170 = List_var(_169);
-  _171 = cons(_170, NULL);
-  _172 = cons(_98, _171);
-  _173 = List_var(_172);
-  _174 = cons(_173, NULL);
-  _175 = cons(_54, _174);
-  _176 = cons(_53, _175);
-  _177 = String_new("puts");
-  _178 = String_new("File_puts");
-  _179 = String_new("assert");
-  _180 = String_new("Var_array");
-  _181 = String_new("Array_var");
-  _182 = String_new("Var_list");
-  _183 = String_new("List_var");
-  _184 = String_new("Var_string");
-  _185 = String_new("String_var");
-  _186 = String_new("Var_block");
-  _187 = String_new("Block_var");
-  _188 = String_new("Var_buffer");
-  _189 = String_new("Buffer_var");
-  _190 = String_new("Array_free");
-  _191 = Symbol_var(430410);
-  _192 = cons(_191, NULL);
-  _193 = String_new("Array_list_free");
-  _194 = cons(_191, _16);
-  _195 = String_new("Array_cleanup");
-  _196 = String_new("Map_cleanup");
-  _197 = String_new("Block_free");
-  _198 = String_new("Block_cleanup");
-  _199 = String_new("Bytes_cleanup");
-  _200 = String_new("Buffer_free");
-  _201 = String_new("Buffer_cleanup");
-  _202 = String_new("Context_close");
-  _203 = String_new("Context_cleanup");
-  _204 = String_new("Scope_free");
-  _205 = Symbol_var(40074250);
-  _206 = cons(_205, NULL);
-  _207 = cons(_191, _206);
-  _208 = String_new("xfree");
-  _209 = String_new("Scope_destroy");
-  _210 = Symbol_var(7109834);
-  _211 = Symbol_var(26155096);
-  _212 = cons(_211, NULL);
-  _213 = cons(_210, _212);
-  _214 = String_new("Scope_cleanup");
-  _215 = String_new("Scope_open");
-  _216 = Symbol_var(1016156);
-  _217 = cons(_216, _206);
-  _218 = String_new("Scope_close");
-  _219 = cons(_210, _206);
-  _220 = String_new("Pool_open");
-  _221 = cons(_216, _16);
-  _222 = String_new("Pool_close");
-  _223 = cons(_210, _16);
-  _224 = String_new("Pool_open_named");
-  _225 = String_new("Scope_push");
-  _226 = cons(_216, _47);
-  _227 = String_new("Scope_pop");
-  _228 = cons(_210, _47);
-  _229 = String_new("Scope_move");
-  _230 = Symbol_var(884106);
-  _231 = cons(_230, NULL);
-  _232 = String_new("Context_export");
-  _233 = Symbol_var(377448);
-  _234 = cons(_233, NULL);
-  _235 = String_new("Block_move_to");
-  _236 = String_new("Buffer_move_to");
-  _237 = String_new("Map_move_to");
-  _238 = String_new("Var_move_wide_to");
-  _239 = String_new("List_promote");
-  _240 = String_new("String_promote");
-  _241 = String_new("Atom_promote");
-  _242 = String_new("Var_as_iter");
-  _243 = String_new("Iter_var");
-  _244 = String_new("Var_array_payload");
-  _245 = String_new("Var_block_payload");
-  _246 = String_new("Var_buffer_payload");
-  _247 = String_new("Var_bytes_payload");
-  _248 = String_new("Var_file_payload");
-  _249 = String_new("Var_iter_payload");
-  _250 = String_new("Var_list_payload");
-  _251 = String_new("Var_map_payload");
-  _252 = String_new("Var_adnode");
-  _253 = String_new("AdNode_var");
-  _254 = String_new("Var_token");
-  _255 = String_new("Token_var");
-  _256 = String_new("Var_file");
-  _257 = String_new("File_var");
-  _258 = String_new("Var_job");
-  _259 = String_new("Job_var");
-  _260 = String_new("Var_jsonbool");
-  _261 = String_new("Var_regexcapture");
-  _262 = String_new("Var_regexmatch");
-  _263 = String_new("Var_regex");
-  _264 = String_new("List_job");
-  _265 = Symbol_var(13201496);
-  _266 = cons(_265, NULL);
-  _267 = cons(_1, _266);
-  _268 = String_new("Job_start");
-  _269 = String_new("String_lines");
-  _270 = cons(_59, NULL);
-  _271 = List_var(_270);
-  _272 = cons(_271, NULL);
-  _273 = cons(_60, _272);
-  _274 = cons(_53, _273);
-  _275 = String_new("String_words");
-  _276 = String_new("String_splits");
-  _277 = cons(_60, _66);
-  _278 = cons(_53, _277);
-  _279 = String_new("Var_fallback_iter");
-  _280 = List_var(_171);
-  _281 = cons(_280, NULL);
-  _282 = cons(_55, _281);
-  _283 = cons(_53, _282);
-  _284 = String_new("String_write_str");
-  _285 = String_new("String_write_repr");
-  _286 = String_new("List_write_str");
-  _287 = String_new("List_write_repr");
-  _288 = String_new("Var_write_str");
-  _289 = String_new("Var_write_repr");
-  _290 = String_new("Symbol_write_str");
-  _291 = String_new("Symbol_write_repr");
-  _292 = String_new("Atom_write_str");
-  _293 = String_new("Atom_write_repr");
-  _294 = String_new("Array_write_str");
-  _295 = String_new("Array_write_repr");
-  _296 = String_new("Map_write_str");
-  _297 = String_new("Map_write_repr");
-  _298 = String_new("Buffer_reserve");
-  _299 = String_new("Buffer_clear");
-  _300 = String_new("Buffer_write_len");
-  _301 = String_new("Buffer_write");
-  _302 = String_new("Buffer_write_char");
-  _303 = String_new("Buffer_write_code_point");
-  _304 = String_new("Buffer_write_repeat");
-  _305 = String_new("Buffer_unwrite");
-  _306 = String_new("Buffer_pad");
-  _307 = String_new("Buffer_newline");
-  _308 = String_new("Buffer_indent");
-  _309 = String_new("Buffer_newline_indent");
-  _310 = String_new("Buffer_push");
-  _311 = String_new("Buffer_pop");
-  _312 = String_new("Buffer_printf");
-  _313 = String_new("Array_update_n");
-  _314 = String_new("Array_reverse");
-  _315 = String_new("Array_setslice");
-  _316 = String_new("Array_sort");
-  _317 = String_new("Array_sort_with");
-  _318 = String_new("Array_sort_by");
-  _319 = String_new("Map_update_n");
-  _320 = String_new("Map_merge");
-  _321 = cons(_60, _101);
-  _322 = cons(_53, _321);
-  _323 = String_new("Map_merge_with");
-  _324 = String_new("Scope_new");
-  _325 = String_new("Scope_new_named");
-  _326 = String_new("Context_open");
-  _327 = String_new("Context_current");
-  _328 = String_new("Iter_new");
-  _329 = String_new("Iter_array");
-  _330 = String_new("Iter_list");
-  _331 = String_new("Iter_next");
-  _332 = String_new("Iter_count");
-  _333 = String_new("Iter_sum");
-  _334 = String_new("Iter_product");
-  _335 = String_new("Iter_max");
-  _336 = String_new("Iter_min");
-  _337 = String_new("Array_iter");
-  _338 = cons(_60, NULL);
-  _339 = cons(_72, _338);
-  _340 = List_var(_339);
-  _341 = cons(_340, NULL);
-  _342 = cons(_55, _341);
-  _343 = List_var(_342);
-  _344 = cons(_343, _171);
-  _345 = List_var(_344);
-  _346 = cons(_345, NULL);
-  _347 = cons(_55, _346);
-  _348 = cons(_53, _347);
-  _349 = String_new("List_iter");
-  _350 = String_new("Map_iter");
-  _351 = String_new("Map_keys");
-  _352 = String_new("Map_enumerate");
-  _353 = String_new("String_iter");
-  _354 = String_new("Var_iter");
-  _355 = String_new("range");
-  _356 = int_var(3);
-  _357 = cons(_356, _96);
-  _358 = List_var(_357);
-  _359 = cons(_358, NULL);
+  _97 = cons(_94, _96);
+  _98 = cons(_79, _97);
+  _99 = Symbol_var(1219800220);
+  _100 = cons(_99, NULL);
+  _101 = cons(_2, _100);
+  _102 = List_var(_101);
+  _103 = cons(_102, NULL);
+  _104 = List_var(_103);
+  _105 = cons(_104, NULL);
+  _106 = cons(_2, _105);
+  _107 = cons(_1, _106);
+  _108 = String_new("ArrayChar_block");
+  _109 = String_var(_108);
+  _110 = String_new("ArrayChar_var");
+  _111 = String_var(_110);
+  _112 = String_new("ArrayDbl_block");
+  _113 = String_var(_112);
+  _114 = String_new("ArrayDbl_var");
+  _115 = String_var(_114);
+  _116 = String_new("ArrayFloat_block");
+  _117 = String_var(_116);
+  _118 = String_new("ArrayFloat_var");
+  _119 = String_var(_118);
+  _120 = String_new("ArrayInt_block");
+  _121 = String_var(_120);
+  _122 = String_new("ArrayInt_var");
+  _123 = String_var(_122);
+  _124 = String_new("ArrayLong_block");
+  _125 = String_var(_124);
+  _126 = String_new("ArrayLong_var");
+  _127 = String_var(_126);
+  _128 = String_new("ArrayShort_block");
+  _129 = String_var(_128);
+  _130 = String_new("ArrayShort_var");
+  _131 = String_var(_130);
+  _132 = String_new("ArrayString_block");
+  _133 = String_var(_132);
+  _134 = String_new("ArrayString_var");
+  _135 = String_var(_134);
+  _136 = String_new("Array_block");
+  _137 = String_var(_136);
+  _138 = String_new("Array_var");
+  _139 = String_var(_138);
+  _140 = String_new("Block_array");
+  _141 = String_var(_140);
+  _142 = String_new("Block_var");
+  _143 = String_var(_142);
+  _144 = String_new("Buffer_var");
+  _145 = String_var(_144);
+  _146 = String_new("File_var");
+  _147 = String_var(_146);
+  _148 = String_new("Func_var");
+  _149 = String_var(_148);
+  _150 = String_new("Iter_var");
+  _151 = String_var(_150);
+  _152 = String_new("Job_var");
+  _153 = String_var(_152);
+  _154 = String_new("List_var");
+  _155 = String_var(_154);
+  _156 = String_new("MapIntInt_var");
+  _157 = String_var(_156);
+  _158 = String_new("MapLongDouble_var");
+  _159 = String_var(_158);
+  _160 = String_new("MapStringInt_var");
+  _161 = String_var(_160);
+  _162 = String_new("MapStringString_var");
+  _163 = String_var(_162);
+  _164 = String_new("MapSubInt_var");
+  _165 = String_var(_164);
+  _166 = String_new("Map_var");
+  _167 = String_var(_166);
+  _168 = String_new("String_var");
+  _169 = String_var(_168);
+  _170 = String_new("Token_var");
+  _171 = String_var(_170);
+  _172 = String_new("Var_array");
+  _173 = String_var(_172);
+  _174 = String_new("Var_array_payload");
+  _175 = String_var(_174);
+  _176 = String_new("Var_arraychar");
+  _177 = String_var(_176);
+  _178 = String_new("Var_arraydbl");
+  _179 = String_var(_178);
+  _180 = String_new("Var_arrayfloat");
+  _181 = String_var(_180);
+  _182 = String_new("Var_arrayint");
+  _183 = String_var(_182);
+  _184 = String_new("Var_arraylong");
+  _185 = String_var(_184);
+  _186 = String_new("Var_arrayshort");
+  _187 = String_var(_186);
+  _188 = String_new("Var_arraystring");
+  _189 = String_var(_188);
+  _190 = String_new("Var_as_iter");
+  _191 = String_var(_190);
+  _192 = String_new("Var_block");
+  _193 = String_var(_192);
+  _194 = String_new("Var_block_payload");
+  _195 = String_var(_194);
+  _196 = String_new("Var_buffer");
+  _197 = String_var(_196);
+  _198 = String_new("Var_buffer_payload");
+  _199 = String_var(_198);
+  _200 = String_new("Var_bytes_payload");
+  _201 = String_var(_200);
+  _202 = String_new("Var_file");
+  _203 = String_var(_202);
+  _204 = String_new("Var_file_payload");
+  _205 = String_var(_204);
+  _206 = String_new("Var_iter_payload");
+  _207 = String_var(_206);
+  _208 = String_new("Var_job");
+  _209 = String_var(_208);
+  _210 = String_new("Var_jsonbool");
+  _211 = String_var(_210);
+  _212 = String_new("Var_list");
+  _213 = String_var(_212);
+  _214 = String_new("Var_list_payload");
+  _215 = String_var(_214);
+  _216 = String_new("Var_map");
+  _217 = String_var(_216);
+  _218 = String_new("Var_map_payload");
+  _219 = String_var(_218);
+  _220 = String_new("Var_mapintint");
+  _221 = String_var(_220);
+  _222 = String_new("Var_maplongdouble");
+  _223 = String_var(_222);
+  _224 = String_new("Var_mapstringint");
+  _225 = String_var(_224);
+  _226 = String_new("Var_mapstringstring");
+  _227 = String_var(_226);
+  _228 = String_new("Var_mapsubint");
+  _229 = String_var(_228);
+  _230 = String_new("Var_regex");
+  _231 = String_var(_230);
+  _232 = String_new("Var_regexcapture");
+  _233 = String_var(_232);
+  _234 = String_new("Var_regexmatch");
+  _235 = String_var(_234);
+  _236 = String_new("Var_string");
+  _237 = String_var(_236);
+  _238 = String_new("Var_token");
+  _239 = String_var(_238);
+  _240 = cons(_239, NULL);
+  _241 = cons(_237, _240);
+  _242 = cons(_235, _241);
+  _243 = cons(_233, _242);
+  _244 = cons(_231, _243);
+  _245 = cons(_229, _244);
+  _246 = cons(_227, _245);
+  _247 = cons(_225, _246);
+  _248 = cons(_223, _247);
+  _249 = cons(_221, _248);
+  _250 = cons(_219, _249);
+  _251 = cons(_217, _250);
+  _252 = cons(_215, _251);
+  _253 = cons(_213, _252);
+  _254 = cons(_211, _253);
+  _255 = cons(_209, _254);
+  _256 = cons(_207, _255);
+  _257 = cons(_205, _256);
+  _258 = cons(_203, _257);
+  _259 = cons(_201, _258);
+  _260 = cons(_199, _259);
+  _261 = cons(_197, _260);
+  _262 = cons(_195, _261);
+  _263 = cons(_193, _262);
+  _264 = cons(_191, _263);
+  _265 = cons(_189, _264);
+  _266 = cons(_187, _265);
+  _267 = cons(_185, _266);
+  _268 = cons(_183, _267);
+  _269 = cons(_181, _268);
+  _270 = cons(_179, _269);
+  _271 = cons(_177, _270);
+  _272 = cons(_175, _271);
+  _273 = cons(_173, _272);
+  _274 = cons(_171, _273);
+  _275 = cons(_169, _274);
+  _276 = cons(_167, _275);
+  _277 = cons(_165, _276);
+  _278 = cons(_163, _277);
+  _279 = cons(_161, _278);
+  _280 = cons(_159, _279);
+  _281 = cons(_157, _280);
+  _282 = cons(_155, _281);
+  _283 = cons(_153, _282);
+  _284 = cons(_151, _283);
+  _285 = cons(_149, _284);
+  _286 = cons(_147, _285);
+  _287 = cons(_145, _286);
+  _288 = cons(_143, _287);
+  _289 = cons(_141, _288);
+  _290 = cons(_139, _289);
+  _291 = cons(_137, _290);
+  _292 = cons(_135, _291);
+  _293 = cons(_133, _292);
+  _294 = cons(_131, _293);
+  _295 = cons(_129, _294);
+  _296 = cons(_127, _295);
+  _297 = cons(_125, _296);
+  _298 = cons(_123, _297);
+  _299 = cons(_121, _298);
+  _300 = cons(_119, _299);
+  _301 = cons(_117, _300);
+  _302 = cons(_115, _301);
+  _303 = cons(_113, _302);
+  _304 = cons(_111, _303);
+  _305 = cons(_109, _304);
+  _306 = Symbol_var(1219734312);
+  _307 = Symbol_var(1317118534);
+  _308 = Symbol_var(46060699100);
+  _309 = Symbol_var(1249032892744);
+  _310 = cons(_309, NULL);
+  _311 = cons(_308, _310);
+  _312 = cons(_307, _311);
+  _313 = cons(_306, _312);
+  _314 = cons(_99, _313);
+  _315 = Symbol_var(895740748108);
+  _316 = Symbol_var(920394);
+  _317 = Atom_intern(String_new("lambda_captured"));
+  _318 = cons(_317, NULL);
+  _319 = cons(_316, _318);
+  _320 = List_var(_319);
+  _321 = Symbol_var(740232);
+  _322 = Symbol_var(405758822009820);
+  _323 = cons(_322, NULL);
+  _324 = cons(_321, _323);
+  _325 = List_var(_324);
+  _326 = Symbol_var(1345468776);
+  _327 = Symbol_var(0);
+  _328 = cons(_327, NULL);
+  _329 = cons(_326, _328);
+  _330 = List_var(_329);
+  _331 = Symbol_var(43055000864);
+  _332 = List_var(NULL);
+  _333 = cons(_332, NULL);
+  _334 = cons(_331, _333);
+  _335 = List_var(_334);
+  _336 = Symbol_var(1129338912386214);
+  _337 = Atom_intern(String_new("macro-param"));
+  _338 = Symbol_var(154018148);
+  _339 = Symbol_var(60979506);
+  _340 = cons(_339, NULL);
+  _341 = cons(_338, _340);
+  _342 = List_var(_341);
+  _343 = Symbol_var(377892);
+  _344 = cons(_343, NULL);
+  _345 = cons(_321, _344);
+  _346 = List_var(_345);
+  _347 = Symbol_var(1317592723658);
+  _348 = int_var(0);
+  _349 = cons(_348, NULL);
+  _350 = cons(_347, _349);
+  _351 = List_var(_350);
+  _352 = cons(_351, NULL);
+  _353 = cons(_346, _352);
+  _354 = cons(_342, _353);
+  _355 = cons(_337, _354);
+  _356 = List_var(_355);
+  _357 = Symbol_var(63981097423206);
+  _358 = cons(_357, NULL);
+  _359 = cons(_338, _358);
   _360 = List_var(_359);
-  _361 = cons(_360, NULL);
-  _362 = cons(_55, _361);
-  _363 = cons(_53, _362);
-  _364 = String_new("Iter_map");
-  _365 = cons(_54, NULL);
-  _366 = cons(_72, _365);
-  _367 = List_var(_366);
-  _368 = cons(_367, NULL);
-  _369 = cons(_55, _368);
-  _370 = List_var(_369);
-  _371 = cons(_60, _368);
+  _361 = Symbol_var(209423012198);
+  _362 = cons(_361, NULL);
+  _363 = cons(_321, _362);
+  _364 = List_var(_363);
+  _365 = cons(_364, _352);
+  _366 = cons(_360, _365);
+  _367 = cons(_337, _366);
+  _368 = List_var(_367);
+  _369 = Symbol_var(59059080038);
+  _370 = cons(_369, NULL);
+  _371 = cons(_338, _370);
   _372 = List_var(_371);
-  _373 = cons(_54, _96);
-  _374 = List_var(_373);
-  _375 = cons(_374, NULL);
-  _376 = cons(_372, _375);
-  _377 = cons(_370, _376);
-  _378 = List_var(_377);
-  _379 = cons(_378, NULL);
-  _380 = cons(_55, _379);
-  _381 = cons(_53, _380);
-  _382 = String_new("Iter_filter");
-  _383 = String_new("Iter_zip");
-  _384 = String_new("Iter_chain");
-  _385 = String_new("Iter_accumulate");
-  _386 = String_new("Iter_enumerate");
-  _387 = cons(_370, _375);
-  _388 = List_var(_387);
-  _389 = cons(_388, NULL);
-  _390 = cons(_55, _389);
-  _391 = cons(_53, _390);
-  _392 = String_new("Iter_repeat");
-  _393 = String_new("Iter_head");
-  _394 = String_new("Iter_unique");
-  _395 = cons(_60, _346);
-  _396 = cons(_53, _395);
-  _397 = String_new("Iter_zip_with");
-  _398 = cons(_356, NULL);
-  _399 = cons(_72, _398);
-  _400 = List_var(_399);
-  _401 = cons(_400, NULL);
-  _402 = cons(_55, _401);
-  _403 = List_var(_402);
-  _404 = cons(_60, _401);
-  _405 = List_var(_404);
-  _406 = cons(_54, _401);
-  _407 = List_var(_406);
-  _408 = cons(_407, _359);
-  _409 = cons(_405, _408);
-  _410 = cons(_403, _409);
-  _411 = List_var(_410);
-  _412 = cons(_411, NULL);
-  _413 = cons(_55, _412);
-  _414 = cons(_53, _413);
-  _415 = String_new("Iter_map2");
-  _416 = String_new("Iter_scan");
-  _417 = List_var(_2);
-  _418 = List_var(_48);
-  _419 = List_var(_17);
-  _420 = List_var(_267);
-  _421 = List_var(_12);
-  _422 = List_var(_192);
-  _423 = List_var(_207);
-  _424 = List_var(_194);
-  _425 = List_var(_213);
-  _426 = List_var(_217);
-  _427 = List_var(_221);
-  _428 = List_var(_226);
-  _429 = List_var(_219);
-  _430 = List_var(_223);
-  _431 = List_var(_228);
-  _432 = List_var(_231);
-  _433 = List_var(_234);
-  _434 = cons(_433, NULL);
-  _435 = cons(_432, _434);
-  _436 = cons(_431, _435);
-  _437 = cons(_430, _436);
-  _438 = cons(_429, _437);
-  _439 = cons(_428, _438);
-  _440 = cons(_427, _439);
-  _441 = cons(_426, _440);
-  _442 = cons(_425, _441);
-  _443 = cons(_424, _442);
-  _444 = cons(_423, _443);
-  _445 = cons(_422, _444);
-  _446 = cons(_421, _445);
-  _447 = cons(_420, _446);
-  _448 = cons(_419, _447);
-  _449 = cons(_418, _448);
-  _450 = cons(_417, _449);
-  _451 = String_new("source-node");
-  _452 = String_var(_451);
-  _453 = Atom_intern(String_new("region-effect"));
-  _454 = Symbol_var(58);
-  _455 = cons(_454, NULL);
-  _456 = cons(_453, _455);
-  _457 = List_var(_456);
-  _458 = cons(_457, NULL);
-  _459 = cons(_452, _458);
-  _460 = Symbol_var(62054);
-  _461 = Symbol_var(61737802);
-  _462 = Symbol_var(1362954);
-  _463 = Symbol_var(1318210446);
-  _464 = cons(_463, NULL);
-  _465 = cons(_462, _464);
-  _466 = cons(_461, _465);
-  _467 = cons(_460, _466);
+  _373 = Symbol_var(33656922);
+  _374 = cons(_373, NULL);
+  _375 = cons(_321, _374);
+  _376 = List_var(_375);
+  _377 = int_var(1);
+  _378 = cons(_377, NULL);
+  _379 = cons(_347, _378);
+  _380 = List_var(_379);
+  _381 = cons(_380, NULL);
+  _382 = cons(_376, _381);
+  _383 = cons(_372, _382);
+  _384 = cons(_337, _383);
+  _385 = List_var(_384);
+  _386 = cons(_385, NULL);
+  _387 = cons(_368, _386);
+  _388 = cons(_356, _387);
+  _389 = List_var(_388);
+  _390 = cons(_389, NULL);
+  _391 = cons(_336, _390);
+  _392 = List_var(_391);
+  _393 = Symbol_var(13774032);
+  _394 = cons(_393, _333);
+  _395 = List_var(_394);
+  _396 = cons(_361, _333);
+  _397 = List_var(_396);
+  _398 = Symbol_var(34470112412);
+  _399 = Symbol_var(102886);
+  _400 = Symbol_var(6544469130);
+  _401 = Symbol_var(1969032);
+  _402 = Symbol_var(1307939018);
+  _403 = cons(_402, _340);
+  _404 = List_var(_403);
+  _405 = cons(_402, _81);
+  _406 = List_var(_405);
+  _407 = cons(_406, NULL);
+  _408 = cons(_404, _407);
+  _409 = cons(_401, _408);
+  _410 = List_var(_409);
+  _411 = Symbol_var(46228810);
+  _412 = cons(_411, _81);
+  _413 = List_var(_412);
+  _414 = Atom_intern(String_new("?__macro_expression_body"));
+  _415 = cons(_414, NULL);
+  _416 = cons(_322, _415);
+  _417 = List_var(_416);
+  _418 = Symbol_var(1309427914);
+  _419 = Symbol_var(54);
+  _420 = cons(_419, NULL);
+  _421 = cons(_418, _420);
+  _422 = List_var(_421);
+  _423 = cons(_422, NULL);
+  _424 = cons(_417, _423);
+  _425 = cons(_413, _424);
+  _426 = cons(_410, _425);
+  _427 = cons(_400, _426);
+  _428 = List_var(_427);
+  _429 = cons(_402, _358);
+  _430 = List_var(_429);
+  _431 = cons(_430, _407);
+  _432 = cons(_401, _431);
+  _433 = List_var(_432);
+  _434 = cons(_322, _81);
+  _435 = List_var(_434);
+  _436 = Atom_intern(String_new("*__macro_splice_captures"));
+  _437 = cons(_436, NULL);
+  _438 = cons(_418, _437);
+  _439 = List_var(_438);
+  _440 = cons(_439, NULL);
+  _441 = cons(_435, _440);
+  _442 = cons(_413, _441);
+  _443 = cons(_433, _442);
+  _444 = cons(_400, _443);
+  _445 = List_var(_444);
+  _446 = cons(_402, _370);
+  _447 = List_var(_446);
+  _448 = cons(_402, _420);
+  _449 = List_var(_448);
+  _450 = cons(_449, NULL);
+  _451 = cons(_447, _450);
+  _452 = cons(_401, _451);
+  _453 = List_var(_452);
+  _454 = cons(_411, _420);
+  _455 = List_var(_454);
+  _456 = Atom_intern(String_new("*__macro_splice_params"));
+  _457 = cons(_456, NULL);
+  _458 = cons(_411, _457);
+  _459 = List_var(_458);
+  _460 = cons(_459, NULL);
+  _461 = cons(_455, _460);
+  _462 = cons(_455, _461);
+  _463 = cons(_401, _462);
+  _464 = List_var(_463);
+  _465 = cons(_464, NULL);
+  _466 = cons(_453, _465);
+  _467 = cons(_400, _466);
   _468 = List_var(_467);
-  _469 = Symbol_var(62625556712);
-  _470 = cons(_469, NULL);
-  _471 = cons(_468, _470);
-  _472 = cons(_453, _471);
-  _473 = String_new("ArrayChar_block");
-  _474 = String_var(_473);
-  _475 = String_new("ArrayChar_var");
-  _476 = String_var(_475);
-  _477 = String_new("ArrayDbl_block");
-  _478 = String_var(_477);
-  _479 = String_new("ArrayDbl_var");
-  _480 = String_var(_479);
-  _481 = String_new("ArrayFloat_block");
-  _482 = String_var(_481);
-  _483 = String_new("ArrayFloat_var");
-  _484 = String_var(_483);
-  _485 = String_new("ArrayInt_block");
-  _486 = String_var(_485);
-  _487 = String_new("ArrayInt_var");
-  _488 = String_var(_487);
-  _489 = String_new("ArrayLong_block");
-  _490 = String_var(_489);
-  _491 = String_new("ArrayLong_var");
-  _492 = String_var(_491);
-  _493 = String_new("ArrayShort_block");
-  _494 = String_var(_493);
-  _495 = String_new("ArrayShort_var");
-  _496 = String_var(_495);
-  _497 = String_new("ArrayString_block");
-  _498 = String_var(_497);
-  _499 = String_new("ArrayString_var");
-  _500 = String_var(_499);
-  _501 = String_var(_160);
-  _502 = String_var(_181);
-  _503 = String_var(_161);
-  _504 = String_var(_187);
-  _505 = String_var(_189);
-  _506 = String_var(_257);
-  _507 = String_var(_140);
-  _508 = String_var(_243);
-  _509 = String_var(_259);
-  _510 = String_var(_183);
-  _511 = String_new("MapIntInt_var");
+  _469 = cons(_468, NULL);
+  _470 = cons(_445, _469);
+  _471 = cons(_428, _470);
+  _472 = cons(_399, _471);
+  _473 = List_var(_472);
+  _474 = cons(_473, NULL);
+  _475 = cons(_398, _474);
+  _476 = List_var(_475);
+  _477 = Symbol_var(1386033712394);
+  _478 = Symbol_var(917238582723620);
+  _479 = cons(_478, NULL);
+  _480 = List_var(_479);
+  _481 = Symbol_var(808259842);
+  _482 = Symbol_var(1077021542);
+  _483 = cons(_482, _457);
+  _484 = List_var(_483);
+  _485 = cons(_361, _437);
+  _486 = List_var(_485);
+  _487 = cons(_486, _415);
+  _488 = cons(_484, _487);
+  _489 = cons(_481, _488);
+  _490 = List_var(_489);
+  _491 = cons(_490, NULL);
+  _492 = cons(_480, _491);
+  _493 = cons(_343, _492);
+  _494 = List_var(_493);
+  _495 = cons(_494, NULL);
+  _496 = cons(_477, _495);
+  _497 = List_var(_496);
+  _498 = Symbol_var(38995839752);
+  _499 = cons(_80, _81);
+  _500 = cons(_80, _499);
+  _501 = cons(_414, _500);
+  _502 = cons(_80, _501);
+  _503 = cons(_80, _502);
+  _504 = List_var(_503);
+  _505 = cons(_436, _499);
+  _506 = cons(_80, _505);
+  _507 = cons(_80, _506);
+  _508 = cons(_80, _507);
+  _509 = List_var(_508);
+  _510 = cons(_456, _499);
+  _511 = cons(_80, _510);
 }
 
 __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_1(void){
-  _512 = String_var(_511);
-  _513 = String_new("MapLongDouble_var");
-  _514 = String_var(_513);
-  _515 = String_new("MapStringInt_var");
-  _516 = String_var(_515);
-  _517 = String_new("MapStringString_var");
-  _518 = String_var(_517);
-  _519 = String_new("MapSubInt_var");
-  _520 = String_var(_519);
-  _521 = String_var(_104);
-  _522 = String_var(_185);
-  _523 = String_var(_255);
-  _524 = String_var(_180);
-  _525 = String_var(_244);
-  _526 = String_new("Var_arraychar");
-  _527 = String_var(_526);
-  _528 = String_new("Var_arraydbl");
-  _529 = String_var(_528);
-  _530 = String_new("Var_arrayfloat");
+  _512 = cons(_80, _511);
+  _513 = cons(_80, _512);
+  _514 = List_var(_513);
+  _515 = cons(_514, NULL);
+  _516 = cons(_509, _515);
+  _517 = cons(_504, _516);
+  _518 = List_var(_517);
+  _519 = cons(_518, NULL);
+  _520 = cons(_494, _519);
+  _521 = List_var(_520);
+  _522 = cons(_521, NULL);
+  _523 = cons(_498, _522);
+  _524 = List_var(_523);
+  _525 = Symbol_var(796748);
+  _526 = cons(_525, _378);
+  _527 = List_var(_526);
+  _528 = Symbol_var(1044986460);
+  _529 = Symbol_var(412426);
+  _530 = String_new("src/grammar.x");
   _531 = String_var(_530);
-  _532 = String_new("Var_arrayint");
-  _533 = String_var(_532);
-  _534 = String_new("Var_arraylong");
-  _535 = String_var(_534);
-  _536 = String_new("Var_arrayshort");
-  _537 = String_var(_536);
-  _538 = String_new("Var_arraystring");
-  _539 = String_var(_538);
-  _540 = String_var(_242);
-  _541 = String_var(_186);
-  _542 = String_var(_245);
-  _543 = String_var(_188);
-  _544 = String_var(_246);
-  _545 = String_var(_247);
-  _546 = String_var(_256);
-  _547 = String_var(_248);
-  _548 = String_var(_249);
-  _549 = String_var(_258);
-  _550 = String_var(_260);
-  _551 = String_var(_182);
-  _552 = String_var(_250);
-  _553 = String_var(_94);
-  _554 = String_var(_251);
-  _555 = String_new("Var_mapintint");
-  _556 = String_var(_555);
-  _557 = String_new("Var_maplongdouble");
-  _558 = String_var(_557);
-  _559 = String_new("Var_mapstringint");
-  _560 = String_var(_559);
-  _561 = String_new("Var_mapstringstring");
-  _562 = String_var(_561);
-  _563 = String_new("Var_mapsubint");
-  _564 = String_var(_563);
-  _565 = String_var(_263);
-  _566 = String_var(_261);
-  _567 = String_var(_262);
-  _568 = String_var(_184);
-  _569 = String_var(_254);
-  _570 = cons(_569, NULL);
-  _571 = cons(_568, _570);
-  _572 = cons(_567, _571);
-  _573 = cons(_566, _572);
-  _574 = cons(_565, _573);
-  _575 = cons(_564, _574);
-  _576 = cons(_562, _575);
-  _577 = cons(_560, _576);
-  _578 = cons(_558, _577);
-  _579 = cons(_556, _578);
-  _580 = cons(_554, _579);
-  _581 = cons(_553, _580);
-  _582 = cons(_552, _581);
-  _583 = cons(_551, _582);
-  _584 = cons(_550, _583);
-  _585 = cons(_549, _584);
-  _586 = cons(_548, _585);
-  _587 = cons(_547, _586);
-  _588 = cons(_546, _587);
-  _589 = cons(_545, _588);
-  _590 = cons(_544, _589);
-  _591 = cons(_543, _590);
-  _592 = cons(_542, _591);
-  _593 = cons(_541, _592);
-  _594 = cons(_540, _593);
-  _595 = cons(_539, _594);
-  _596 = cons(_537, _595);
-  _597 = cons(_535, _596);
-  _598 = cons(_533, _597);
-  _599 = cons(_531, _598);
-  _600 = cons(_529, _599);
-  _601 = cons(_527, _600);
-  _602 = cons(_525, _601);
-  _603 = cons(_524, _602);
-  _604 = cons(_523, _603);
-  _605 = cons(_522, _604);
-  _606 = cons(_521, _605);
-  _607 = cons(_520, _606);
-  _608 = cons(_518, _607);
-  _609 = cons(_516, _608);
-  _610 = cons(_514, _609);
-  _611 = cons(_512, _610);
-  _612 = cons(_510, _611);
-  _613 = cons(_509, _612);
-  _614 = cons(_508, _613);
-  _615 = cons(_507, _614);
-  _616 = cons(_506, _615);
-  _617 = cons(_505, _616);
-  _618 = cons(_504, _617);
-  _619 = cons(_503, _618);
-  _620 = cons(_502, _619);
-  _621 = cons(_501, _620);
-  _622 = cons(_500, _621);
-  _623 = cons(_498, _622);
-  _624 = cons(_496, _623);
-  _625 = cons(_494, _624);
-  _626 = cons(_492, _625);
-  _627 = cons(_490, _626);
-  _628 = cons(_488, _627);
-  _629 = cons(_486, _628);
-  _630 = cons(_484, _629);
-  _631 = cons(_482, _630);
-  _632 = cons(_480, _631);
-  _633 = cons(_478, _632);
-  _634 = cons(_476, _633);
-  _635 = cons(_474, _634);
-  _636 = Symbol_var(1317118534);
-  _637 = Symbol_var(46060699100);
-  _638 = Symbol_var(1249032892744);
-  _639 = cons(_638, NULL);
-  _640 = cons(_637, _639);
-  _641 = cons(_636, _640);
-  _642 = cons(_56, _641);
-  _643 = cons(_95, _642);
-  _644 = String_new("Array");
-  _645 = String_var(_644);
-  _646 = String_new("ArrayChar");
-  _647 = String_var(_646);
-  _648 = String_new("ArrayShort");
-  _649 = String_var(_648);
-  _650 = String_new("ArrayInt");
-  _651 = String_var(_650);
-  _652 = String_new("ArrayLong");
-  _653 = String_var(_652);
-  _654 = String_new("ArrayFloat");
-  _655 = String_var(_654);
-  _656 = String_new("ArrayDbl");
-  _657 = String_var(_656);
-  _658 = String_new("ArrayString");
-  _659 = String_var(_658);
-  _660 = cons(_659, NULL);
-  _661 = cons(_657, _660);
-  _662 = cons(_655, _661);
-  _663 = cons(_653, _662);
-  _664 = cons(_651, _663);
-  _665 = cons(_649, _664);
-  _666 = cons(_647, _665);
-  _667 = cons(_645, _666);
-  _668 = List_var(_667);
-  _669 = String_new("Map");
-  _670 = String_var(_669);
-  _671 = String_new("MapIntInt");
-  _672 = String_var(_671);
-  _673 = String_new("MapLongDouble");
-  _674 = String_var(_673);
-  _675 = String_new("MapStringString");
-  _676 = String_var(_675);
-  _677 = String_new("MapStringInt");
-  _678 = String_var(_677);
-  _679 = String_new("MapSubInt");
-  _680 = String_var(_679);
-  _681 = cons(_680, NULL);
-  _682 = cons(_678, _681);
-  _683 = cons(_676, _682);
-  _684 = cons(_674, _683);
-  _685 = cons(_672, _684);
-  _686 = cons(_670, _685);
-  _687 = List_var(_686);
-  _688 = cons(_687, NULL);
-  _689 = cons(_668, _688);
-  _690 = String_new("_");
-  _691 = String_new("Var_");
-  _692 = Symbol_var(895740748108);
-  _693 = Symbol_var(920394);
-  _694 = Atom_intern(String_new("lambda_captured"));
-  _695 = cons(_694, NULL);
-  _696 = cons(_693, _695);
-  _697 = List_var(_696);
-  _698 = Symbol_var(740232);
-  _699 = Symbol_var(405758822009820);
-  _700 = cons(_699, NULL);
-  _701 = cons(_698, _700);
+  _532 = cons(_531, NULL);
+  _533 = cons(_529, _532);
+  _534 = List_var(_533);
+  _535 = Symbol_var(805770);
+  _536 = int_var(116);
+  _537 = cons(_536, NULL);
+  _538 = cons(_535, _537);
+  _539 = List_var(_538);
+  _540 = Symbol_var(233614172);
+  _541 = cons(_540, _378);
+  _542 = List_var(_541);
+  _543 = Symbol_var(816725264);
+  _544 = int_var(5);
+  _545 = cons(_544, NULL);
+  _546 = cons(_543, _545);
+  _547 = List_var(_546);
+  _548 = Symbol_var(1133019155420);
+  _549 = int_var(3879);
+  _550 = cons(_549, NULL);
+  _551 = cons(_548, _550);
+  _552 = List_var(_551);
+  _553 = cons(_552, NULL);
+  _554 = cons(_547, _553);
+  _555 = cons(_542, _554);
+  _556 = cons(_539, _555);
+  _557 = cons(_534, _556);
+  _558 = List_var(_557);
+  _559 = cons(_558, NULL);
+  _560 = cons(_528, _559);
+  _561 = List_var(_560);
+  _562 = Symbol_var(5723955804);
+  _563 = cons(_562, _349);
+  _564 = List_var(_563);
+  _565 = cons(_37, _349);
+  _566 = List_var(_565);
+  _567 = cons(_307, _349);
+  _568 = List_var(_567);
+  _569 = cons(_568, NULL);
+  _570 = cons(_566, _569);
+  _571 = cons(_564, _570);
+  _572 = cons(_534, _571);
+  _573 = cons(_561, _572);
+  _574 = cons(_527, _573);
+  _575 = cons(_524, _574);
+  _576 = cons(_497, _575);
+  _577 = cons(_476, _576);
+  _578 = cons(_397, _577);
+  _579 = cons(_395, _578);
+  _580 = cons(_392, _579);
+  _581 = cons(_335, _580);
+  _582 = cons(_330, _581);
+  _583 = cons(_325, _582);
+  _584 = cons(_320, _583);
+  _585 = cons(_315, _584);
+  _586 = Symbol_var(59583050912102);
+  _587 = cons(_586, _370);
+  _588 = cons(_339, _587);
+  _589 = Symbol_var(62436);
+  _590 = Symbol_var(3313778);
+  _591 = Symbol_var(1832135526);
+  _592 = cons(_591, NULL);
+  _593 = cons(_590, _592);
+  _594 = List_var(_593);
+  _595 = cons(_594, NULL);
+  _596 = cons(_80, _595);
+  _597 = cons(_343, _596);
+  _598 = List_var(_597);
+  _599 = cons(_598, _595);
+  _600 = cons(_589, _599);
+  _601 = Symbol_var(26720);
+  _602 = Symbol_var(57834982);
+  _603 = cons(_602, NULL);
+  _604 = cons(_601, _603);
+  _605 = List_var(_604);
+  _606 = cons(_605, NULL);
+  _607 = cons(_80, _606);
+  _608 = cons(_343, _607);
+  _609 = List_var(_608);
+  _610 = cons(_609, _606);
+  _611 = cons(_589, _610);
+  _612 = String_new("_getslice");
+  _613 = String_new("getindex");
+  _614 = Symbol_var(19147688);
+  _615 = Symbol_var(4928588686);
+  _616 = String_new("NULL");
+  _617 = String_var(_616);
+  _618 = cons(_617, NULL);
+  _619 = cons(_80, _618);
+  _620 = cons(_615, _619);
+  _621 = List_var(_620);
+  _622 = cons(_621, NULL);
+  _623 = cons(_614, _622);
+  _624 = Symbol_var(199448);
+  _625 = Symbol_var(62481260874);
+  _626 = cons(_399, _603);
+  _627 = List_var(_626);
+  _628 = cons(_627, NULL);
+  _629 = cons(_625, _628);
+  _630 = cons(_624, _629);
+  _631 = List_var(_630);
+  _632 = cons(_631, NULL);
+  _633 = cons(_80, _632);
+  _634 = cons(_343, _633);
+  _635 = List_var(_634);
+  _636 = cons(_635, _632);
+  _637 = cons(_589, _636);
+  _638 = cons(_80, _4);
+  _639 = cons(_343, _638);
+  _640 = List_var(_639);
+  _641 = cons(_640, NULL);
+  _642 = Symbol_var(992);
+  _643 = Symbol_var(77);
+  _644 = Symbol_var(818062);
+  _645 = Symbol_var(44858254);
+  _646 = Symbol_var(25983886);
+  _647 = Symbol_var(1435270030);
+  _648 = Symbol_var(26071077642);
+  _649 = cons(_648, NULL);
+  _650 = cons(_647, _649);
+  _651 = cons(_646, _650);
+  _652 = cons(_645, _651);
+  _653 = cons(_644, _652);
+  _654 = Symbol_var(806120);
+  _655 = Symbol_var(1328354264);
+  _656 = cons(_655, NULL);
+  _657 = cons(_654, _656);
+  _658 = cons(_89, _657);
+  _659 = Symbol_var(5011670);
+  _660 = Symbol_var(178663780);
+  _661 = cons(_660, NULL);
+  _662 = cons(_659, _661);
+  _663 = cons(_590, _662);
+  _664 = cons(_601, _663);
+  _665 = Symbol_var(534624);
+  _666 = Symbol_var(36974);
+  _667 = cons(_666, NULL);
+  _668 = cons(_665, _667);
+  _669 = Symbol_var(11554073512);
+  _670 = String_new(" is used after the region that allocated it ended");
+  _671 = String_new(" can outlive the local storage it points into when ");
+  _672 = String_new("local storage ends when the function returns");
+  _673 = String_new(" can outlive the region it was allocated in when ");
+  _674 = String_new("returned");
+  _675 = String_new("stored into a static");
+  _676 = String_new("assigned to a local declared outside the region");
+  _677 = String_new("stored through an unknown pointer");
+  _678 = String_new("stored through a parameter");
+  _679 = String_new("stored into an object of another region");
+  _680 = String_new("stored into an object of an outer region");
+  _681 = String_new("region opened at line ");
+  _682 = String_new("a closure");
+  _683 = String_new("a fresh allocation");
+  _684 = String_new("\'");
+  _685 = String_new("an address from ");
+  _686 = String_new("the address of ");
+  _687 = String_new("an address inside ");
+  _688 = Symbol_var(286029680968);
+  _689 = cons(_688, NULL);
+  _690 = cons(_316, _689);
+  _691 = List_var(_690);
+  _692 = Symbol_var(168163805864282);
+  _693 = cons(_692, NULL);
+  _694 = cons(_321, _693);
+  _695 = List_var(_694);
+  _696 = cons(_659, NULL);
+  _697 = cons(_321, _696);
+  _698 = List_var(_697);
+  _699 = cons(_698, _352);
+  _700 = cons(_342, _699);
+  _701 = cons(_337, _700);
   _702 = List_var(_701);
-  _703 = Symbol_var(1345468776);
-  _704 = Symbol_var(0);
+  _703 = cons(_702, NULL);
+  _704 = List_var(_703);
   _705 = cons(_704, NULL);
-  _706 = cons(_703, _705);
+  _706 = cons(_336, _705);
   _707 = List_var(_706);
-  _708 = Symbol_var(43055000864);
-  _709 = List_var(NULL);
-  _710 = cons(_709, NULL);
-  _711 = cons(_708, _710);
-  _712 = List_var(_711);
-  _713 = Symbol_var(1129338912386214);
-  _714 = Atom_intern(String_new("macro-param"));
-  _715 = Symbol_var(154018148);
-  _716 = Symbol_var(60979506);
+  _708 = Atom_intern(String_new("?__macro_value_body"));
+  _709 = cons(_708, NULL);
+  _710 = cons(_411, _709);
+  _711 = List_var(_710);
+  _712 = cons(_435, _423);
+  _713 = cons(_711, _712);
+  _714 = cons(_410, _713);
+  _715 = cons(_400, _714);
+  _716 = List_var(_715);
   _717 = cons(_716, NULL);
-  _718 = cons(_715, _717);
+  _718 = cons(_399, _717);
   _719 = List_var(_718);
-  _720 = Symbol_var(377892);
-  _721 = cons(_720, NULL);
-  _722 = cons(_698, _721);
-  _723 = List_var(_722);
-  _724 = Symbol_var(1317592723658);
-  _725 = int_var(0);
-  _726 = cons(_725, NULL);
-  _727 = cons(_724, _726);
-  _728 = List_var(_727);
-  _729 = cons(_728, NULL);
-  _730 = cons(_723, _729);
-  _731 = cons(_719, _730);
-  _732 = cons(_714, _731);
-  _733 = List_var(_732);
-  _734 = Symbol_var(63981097423206);
-  _735 = cons(_734, NULL);
-  _736 = cons(_715, _735);
-  _737 = List_var(_736);
-  _738 = Symbol_var(209423012198);
+  _720 = cons(_719, NULL);
+  _721 = cons(_398, _720);
+  _722 = List_var(_721);
+  _723 = Symbol_var(39266);
+  _724 = Symbol_var(8728932);
+  _725 = cons(_724, _709);
+  _726 = List_var(_725);
+  _727 = cons(_726, NULL);
+  _728 = cons(_723, _727);
+  _729 = List_var(_728);
+  _730 = cons(_729, NULL);
+  _731 = cons(_477, _730);
+  _732 = List_var(_731);
+  _733 = cons(_80, _500);
+  _734 = cons(_708, _733);
+  _735 = cons(_80, _734);
+  _736 = List_var(_735);
+  _737 = cons(_736, NULL);
+  _738 = List_var(_737);
   _739 = cons(_738, NULL);
-  _740 = cons(_698, _739);
+  _740 = cons(_729, _739);
   _741 = List_var(_740);
-  _742 = cons(_741, _729);
-  _743 = cons(_737, _742);
-  _744 = cons(_714, _743);
-  _745 = List_var(_744);
-  _746 = Symbol_var(59059080038);
-  _747 = cons(_746, NULL);
-  _748 = cons(_715, _747);
-  _749 = List_var(_748);
-  _750 = cons(_72, NULL);
-  _751 = cons(_698, _750);
+  _742 = cons(_741, NULL);
+  _743 = cons(_498, _742);
+  _744 = List_var(_743);
+  _745 = int_var(69);
+  _746 = cons(_745, NULL);
+  _747 = cons(_535, _746);
+  _748 = List_var(_747);
+  _749 = int_var(2431);
+  _750 = cons(_749, NULL);
+  _751 = cons(_548, _750);
   _752 = List_var(_751);
-  _753 = int_var(1);
-  _754 = cons(_753, NULL);
-  _755 = cons(_724, _754);
-  _756 = List_var(_755);
-  _757 = cons(_756, NULL);
-  _758 = cons(_752, _757);
-  _759 = cons(_749, _758);
-  _760 = cons(_714, _759);
+  _753 = cons(_752, NULL);
+  _754 = cons(_547, _753);
+  _755 = cons(_542, _754);
+  _756 = cons(_748, _755);
+  _757 = cons(_534, _756);
+  _758 = List_var(_757);
+  _759 = cons(_758, NULL);
+  _760 = cons(_528, _759);
   _761 = List_var(_760);
-  _762 = cons(_761, NULL);
-  _763 = cons(_745, _762);
-  _764 = cons(_733, _763);
-  _765 = List_var(_764);
-  _766 = cons(_765, NULL);
-  _767 = cons(_713, _766);
-  _768 = List_var(_767);
-  _769 = Symbol_var(13774032);
-  _770 = cons(_769, _710);
-  _771 = List_var(_770);
-  _772 = cons(_738, _710);
-  _773 = List_var(_772);
-  _774 = Symbol_var(34470112412);
-  _775 = Symbol_var(102886);
-  _776 = Symbol_var(6544469130);
-  _777 = Symbol_var(1969032);
-  _778 = Symbol_var(1307939018);
-  _779 = cons(_778, _717);
-  _780 = List_var(_779);
-  _781 = cons(_778, _455);
+  _762 = cons(_761, _572);
+  _763 = cons(_527, _762);
+  _764 = cons(_744, _763);
+  _765 = cons(_732, _764);
+  _766 = cons(_722, _765);
+  _767 = cons(_397, _766);
+  _768 = cons(_395, _767);
+  _769 = cons(_707, _768);
+  _770 = cons(_335, _769);
+  _771 = cons(_330, _770);
+  _772 = cons(_695, _771);
+  _773 = cons(_691, _772);
+  _774 = cons(_315, _773);
+  _775 = Atom_intern(String_new("expression_statement"));
+  _776 = cons(_775, NULL);
+  _777 = cons(_316, _776);
+  _778 = List_var(_777);
+  _779 = Symbol_var(1992385866);
+  _780 = cons(_779, NULL);
+  _781 = cons(_338, _780);
   _782 = List_var(_781);
-  _783 = cons(_782, NULL);
-  _784 = cons(_780, _783);
-  _785 = cons(_777, _784);
-  _786 = List_var(_785);
-  _787 = Symbol_var(46228810);
-  _788 = cons(_787, _455);
-  _789 = List_var(_788);
-  _790 = Atom_intern(String_new("?__macro_expression_body"));
-  _791 = cons(_790, NULL);
-  _792 = cons(_699, _791);
-  _793 = List_var(_792);
-  _794 = Symbol_var(1309427914);
-  _795 = Symbol_var(54);
-  _796 = cons(_795, NULL);
-  _797 = cons(_794, _796);
-  _798 = List_var(_797);
-  _799 = cons(_798, NULL);
-  _800 = cons(_793, _799);
-  _801 = cons(_789, _800);
-  _802 = cons(_786, _801);
-  _803 = cons(_776, _802);
+  _783 = cons(_782, _353);
+  _784 = cons(_337, _783);
+  _785 = List_var(_784);
+  _786 = cons(_785, NULL);
+  _787 = List_var(_786);
+  _788 = cons(_787, NULL);
+  _789 = cons(_336, _788);
+  _790 = List_var(_789);
+  _791 = cons(_402, _780);
+  _792 = List_var(_791);
+  _793 = cons(_792, _407);
+  _794 = cons(_401, _793);
+  _795 = List_var(_794);
+  _796 = Atom_intern(String_new("?__macro_expression_value"));
+  _797 = cons(_796, NULL);
+  _798 = cons(_322, _797);
+  _799 = List_var(_798);
+  _800 = cons(_799, _423);
+  _801 = cons(_413, _800);
+  _802 = cons(_795, _801);
+  _803 = cons(_400, _802);
   _804 = List_var(_803);
-  _805 = cons(_778, _735);
-  _806 = List_var(_805);
-  _807 = cons(_806, _783);
-  _808 = cons(_777, _807);
-  _809 = List_var(_808);
-  _810 = cons(_699, _455);
-  _811 = List_var(_810);
-  _812 = Atom_intern(String_new("*__macro_splice_captures"));
-  _813 = cons(_812, NULL);
-  _814 = cons(_794, _813);
-  _815 = List_var(_814);
-  _816 = cons(_815, NULL);
-  _817 = cons(_811, _816);
-  _818 = cons(_789, _817);
-  _819 = cons(_809, _818);
-  _820 = cons(_776, _819);
-  _821 = List_var(_820);
-  _822 = cons(_778, _747);
+  _805 = cons(_804, NULL);
+  _806 = cons(_399, _805);
+  _807 = List_var(_806);
+  _808 = cons(_807, NULL);
+  _809 = cons(_398, _808);
+  _810 = List_var(_809);
+  _811 = Symbol_var(41184168);
+  _812 = cons(_480, _797);
+  _813 = cons(_343, _812);
+  _814 = List_var(_813);
+  _815 = cons(_814, NULL);
+  _816 = cons(_811, _815);
+  _817 = List_var(_816);
+  _818 = cons(_817, NULL);
+  _819 = cons(_723, _818);
+  _820 = List_var(_819);
+  _821 = cons(_820, NULL);
+  _822 = cons(_477, _821);
   _823 = List_var(_822);
-  _824 = cons(_778, _796);
+  _824 = cons(_811, _797);
   _825 = List_var(_824);
   _826 = cons(_825, NULL);
-  _827 = cons(_823, _826);
-  _828 = cons(_777, _827);
-  _829 = List_var(_828);
-  _830 = cons(_787, _796);
-  _831 = List_var(_830);
-  _832 = Atom_intern(String_new("*__macro_splice_params"));
+  _827 = cons(_723, _826);
+  _828 = List_var(_827);
+  _829 = cons(_796, _500);
+  _830 = cons(_80, _829);
+  _831 = cons(_80, _830);
+  _832 = List_var(_831);
   _833 = cons(_832, NULL);
-  _834 = cons(_787, _833);
-  _835 = List_var(_834);
-  _836 = cons(_835, NULL);
-  _837 = cons(_831, _836);
-  _838 = cons(_831, _837);
-  _839 = cons(_777, _838);
+  _834 = List_var(_833);
+  _835 = cons(_834, NULL);
+  _836 = cons(_828, _835);
+  _837 = List_var(_836);
+  _838 = cons(_837, NULL);
+  _839 = cons(_498, _838);
   _840 = List_var(_839);
-  _841 = cons(_840, NULL);
-  _842 = cons(_829, _841);
-  _843 = cons(_776, _842);
+  _841 = int_var(109);
+  _842 = cons(_841, NULL);
+  _843 = cons(_535, _842);
   _844 = List_var(_843);
-  _845 = cons(_844, NULL);
-  _846 = cons(_821, _845);
-  _847 = cons(_804, _846);
-  _848 = cons(_775, _847);
-  _849 = List_var(_848);
-  _850 = cons(_849, NULL);
-  _851 = cons(_774, _850);
-  _852 = List_var(_851);
-  _853 = Symbol_var(1386033712394);
-  _854 = Symbol_var(917238582723620);
+  _845 = int_var(3594);
+  _846 = cons(_845, NULL);
+  _847 = cons(_548, _846);
+  _848 = List_var(_847);
+  _849 = cons(_848, NULL);
+  _850 = cons(_547, _849);
+  _851 = cons(_542, _850);
+  _852 = cons(_844, _851);
+  _853 = cons(_534, _852);
+  _854 = List_var(_853);
   _855 = cons(_854, NULL);
-  _856 = List_var(_855);
-  _857 = Symbol_var(808259842);
-  _858 = Symbol_var(1077021542);
-  _859 = cons(_858, _833);
-  _860 = List_var(_859);
-  _861 = cons(_738, _813);
-  _862 = List_var(_861);
-  _863 = cons(_862, _791);
-  _864 = cons(_860, _863);
-  _865 = cons(_857, _864);
-  _866 = List_var(_865);
-  _867 = cons(_866, NULL);
-  _868 = cons(_856, _867);
-  _869 = cons(_720, _868);
-  _870 = List_var(_869);
-  _871 = cons(_870, NULL);
-  _872 = cons(_853, _871);
-  _873 = List_var(_872);
-  _874 = Symbol_var(38995839752);
-  _875 = cons(_454, _455);
-  _876 = cons(_454, _875);
-  _877 = cons(_790, _876);
-  _878 = cons(_454, _877);
-  _879 = cons(_454, _878);
-  _880 = List_var(_879);
-  _881 = cons(_812, _875);
-  _882 = cons(_454, _881);
-  _883 = cons(_454, _882);
-  _884 = cons(_454, _883);
-  _885 = List_var(_884);
-  _886 = cons(_832, _875);
-  _887 = cons(_454, _886);
-  _888 = cons(_454, _887);
-  _889 = cons(_454, _888);
-  _890 = List_var(_889);
-  _891 = cons(_890, NULL);
-  _892 = cons(_885, _891);
-  _893 = cons(_880, _892);
-  _894 = List_var(_893);
-  _895 = cons(_894, NULL);
-  _896 = cons(_870, _895);
-  _897 = List_var(_896);
-  _898 = cons(_897, NULL);
-  _899 = cons(_874, _898);
-  _900 = List_var(_899);
-  _901 = Symbol_var(796748);
-  _902 = cons(_901, _754);
-  _903 = List_var(_902);
-  _904 = Symbol_var(1044986460);
-  _905 = Symbol_var(412426);
-  _906 = String_new("src/grammar.x");
-  _907 = String_var(_906);
-  _908 = cons(_907, NULL);
-  _909 = cons(_905, _908);
-  _910 = List_var(_909);
-  _911 = Symbol_var(805770);
-  _912 = int_var(116);
-  _913 = cons(_912, NULL);
-  _914 = cons(_911, _913);
-  _915 = List_var(_914);
-  _916 = Symbol_var(233614172);
-  _917 = cons(_916, _754);
-  _918 = List_var(_917);
-  _919 = Symbol_var(816725264);
-  _920 = int_var(5);
-  _921 = cons(_920, NULL);
-  _922 = cons(_919, _921);
-  _923 = List_var(_922);
-  _924 = Symbol_var(1133019155420);
-  _925 = int_var(3879);
-  _926 = cons(_925, NULL);
-  _927 = cons(_924, _926);
-  _928 = List_var(_927);
-  _929 = cons(_928, NULL);
-  _930 = cons(_923, _929);
-  _931 = cons(_918, _930);
-  _932 = cons(_915, _931);
-  _933 = cons(_910, _932);
-  _934 = List_var(_933);
-  _935 = cons(_934, NULL);
-  _936 = cons(_904, _935);
-  _937 = List_var(_936);
-  _938 = Symbol_var(5723955804);
-  _939 = cons(_938, _726);
-  _940 = List_var(_939);
-  _941 = cons(_211, _726);
-  _942 = List_var(_941);
-  _943 = cons(_636, _726);
-  _944 = List_var(_943);
-  _945 = cons(_944, NULL);
-  _946 = cons(_942, _945);
-  _947 = cons(_940, _946);
-  _948 = cons(_910, _947);
-  _949 = cons(_937, _948);
-  _950 = cons(_903, _949);
-  _951 = cons(_900, _950);
-  _952 = cons(_873, _951);
-  _953 = cons(_852, _952);
-  _954 = cons(_773, _953);
-  _955 = cons(_771, _954);
-  _956 = cons(_768, _955);
-  _957 = cons(_712, _956);
-  _958 = cons(_707, _957);
-  _959 = cons(_702, _958);
-  _960 = cons(_697, _959);
-  _961 = cons(_692, _960);
-  _962 = Symbol_var(59583050912102);
-  _963 = cons(_962, _747);
-  _964 = cons(_716, _963);
-  _965 = Symbol_var(62436);
-  _966 = Symbol_var(3313778);
-  _967 = Symbol_var(1832135526);
-  _968 = cons(_967, NULL);
-  _969 = cons(_966, _968);
-  _970 = List_var(_969);
-  _971 = cons(_970, NULL);
-  _972 = cons(_454, _971);
-  _973 = cons(_720, _972);
-  _974 = List_var(_973);
-  _975 = cons(_974, _971);
-  _976 = cons(_965, _975);
-  _977 = Symbol_var(26720);
-  _978 = Symbol_var(57834982);
-  _979 = cons(_978, NULL);
-  _980 = cons(_977, _979);
-  _981 = List_var(_980);
-  _982 = cons(_981, NULL);
-  _983 = cons(_454, _982);
-  _984 = cons(_720, _983);
-  _985 = List_var(_984);
-  _986 = cons(_985, _982);
-  _987 = cons(_965, _986);
-  _988 = String_new("_getslice");
-  _989 = String_new("getindex");
-  _990 = Symbol_var(19147688);
-  _991 = Symbol_var(4928588686);
-  _992 = String_new("NULL");
-  _993 = String_var(_992);
-  _994 = cons(_993, NULL);
-  _995 = cons(_454, _994);
-  _996 = cons(_991, _995);
-  _997 = List_var(_996);
-  _998 = cons(_997, NULL);
-  _999 = cons(_990, _998);
-  _1000 = Symbol_var(199448);
-  _1001 = Symbol_var(62481260874);
-  _1002 = cons(_775, _979);
-  _1003 = List_var(_1002);
-  _1004 = cons(_1003, NULL);
-  _1005 = cons(_1001, _1004);
-  _1006 = cons(_1000, _1005);
-  _1007 = List_var(_1006);
-  _1008 = cons(_1007, NULL);
-  _1009 = cons(_454, _1008);
-  _1010 = cons(_720, _1009);
-  _1011 = List_var(_1010);
-  _1012 = cons(_1011, _1008);
-  _1013 = cons(_965, _1012);
-  _1014 = cons(_454, _107);
-  _1015 = cons(_720, _1014);
-  _1016 = List_var(_1015);
-  _1017 = cons(_1016, NULL);
-  _1018 = Symbol_var(992);
-  _1019 = Symbol_var(77);
-  _1020 = Symbol_var(818062);
-  _1021 = Symbol_var(44858254);
-  _1022 = Symbol_var(25983886);
-  _1023 = Symbol_var(1435270030);
-}
-
-__attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_2(void){
-  _1024 = Symbol_var(26071077642);
-  _1025 = cons(_1024, NULL);
-  _1026 = cons(_1023, _1025);
-  _1027 = cons(_1022, _1026);
-  _1028 = cons(_1021, _1027);
-  _1029 = cons(_1020, _1028);
-  _1030 = Symbol_var(806120);
-  _1031 = Symbol_var(1328354264);
-  _1032 = cons(_1031, NULL);
-  _1033 = cons(_1030, _1032);
-  _1034 = cons(_463, _1033);
-  _1035 = Symbol_var(5011670);
-  _1036 = Symbol_var(178663780);
-  _1037 = cons(_1036, NULL);
-  _1038 = cons(_1035, _1037);
-  _1039 = cons(_966, _1038);
-  _1040 = cons(_977, _1039);
-  _1041 = Symbol_var(534624);
-  _1042 = Symbol_var(36974);
-  _1043 = cons(_1042, NULL);
-  _1044 = cons(_1041, _1043);
-  _1045 = String_new(" is used after the region that allocated it ended");
-  _1046 = String_new(" can outlive the local storage it points into when ");
-  _1047 = String_new("local storage ends when the function returns");
-  _1048 = String_new(" can outlive the region it was allocated in when ");
-  _1049 = String_new("returned");
-  _1050 = String_new("stored into a static");
-  _1051 = String_new("assigned to a local declared outside the region");
-  _1052 = String_new("stored through an unknown pointer");
-  _1053 = String_new("stored through a parameter");
-  _1054 = String_new("stored into an object of another region");
-  _1055 = String_new("stored into an object of an outer region");
-  _1056 = String_new("region opened at line ");
-  _1057 = String_new("a closure");
-  _1058 = String_new("a fresh allocation");
-  _1059 = String_new("\'");
-  _1060 = String_new("an address from ");
-  _1061 = String_new("the address of ");
-  _1062 = String_new("an address inside ");
-  _1063 = Symbol_var(286029680968);
-  _1064 = cons(_1063, NULL);
-  _1065 = cons(_693, _1064);
-  _1066 = List_var(_1065);
-  _1067 = Symbol_var(168163805864282);
-  _1068 = cons(_1067, NULL);
-  _1069 = cons(_698, _1068);
-  _1070 = List_var(_1069);
-  _1071 = cons(_1035, NULL);
-  _1072 = cons(_698, _1071);
-  _1073 = List_var(_1072);
-  _1074 = cons(_1073, _729);
-  _1075 = cons(_719, _1074);
-  _1076 = cons(_714, _1075);
-  _1077 = List_var(_1076);
-  _1078 = cons(_1077, NULL);
-  _1079 = List_var(_1078);
-  _1080 = cons(_1079, NULL);
-  _1081 = cons(_713, _1080);
-  _1082 = List_var(_1081);
-  _1083 = Atom_intern(String_new("?__macro_value_body"));
-  _1084 = cons(_1083, NULL);
-  _1085 = cons(_787, _1084);
-  _1086 = List_var(_1085);
-  _1087 = cons(_811, _799);
-  _1088 = cons(_1086, _1087);
-  _1089 = cons(_786, _1088);
-  _1090 = cons(_776, _1089);
-  _1091 = List_var(_1090);
-  _1092 = cons(_1091, NULL);
-  _1093 = cons(_775, _1092);
-  _1094 = List_var(_1093);
-  _1095 = cons(_1094, NULL);
-  _1096 = cons(_774, _1095);
-  _1097 = List_var(_1096);
-  _1098 = Symbol_var(39266);
-  _1099 = Symbol_var(8728932);
-  _1100 = cons(_1099, _1084);
-  _1101 = List_var(_1100);
-  _1102 = cons(_1101, NULL);
-  _1103 = cons(_1098, _1102);
-  _1104 = List_var(_1103);
-  _1105 = cons(_1104, NULL);
-  _1106 = cons(_853, _1105);
-  _1107 = List_var(_1106);
-  _1108 = cons(_454, _876);
-  _1109 = cons(_1083, _1108);
-  _1110 = cons(_454, _1109);
-  _1111 = List_var(_1110);
-  _1112 = cons(_1111, NULL);
-  _1113 = List_var(_1112);
-  _1114 = cons(_1113, NULL);
-  _1115 = cons(_1104, _1114);
-  _1116 = List_var(_1115);
-  _1117 = cons(_1116, NULL);
-  _1118 = cons(_874, _1117);
-  _1119 = List_var(_1118);
-  _1120 = int_var(69);
-  _1121 = cons(_1120, NULL);
-  _1122 = cons(_911, _1121);
-  _1123 = List_var(_1122);
-  _1124 = int_var(2431);
-  _1125 = cons(_1124, NULL);
-  _1126 = cons(_924, _1125);
-  _1127 = List_var(_1126);
-  _1128 = cons(_1127, NULL);
-  _1129 = cons(_923, _1128);
-  _1130 = cons(_918, _1129);
-  _1131 = cons(_1123, _1130);
-  _1132 = cons(_910, _1131);
-  _1133 = List_var(_1132);
-  _1134 = cons(_1133, NULL);
-  _1135 = cons(_904, _1134);
-  _1136 = List_var(_1135);
-  _1137 = cons(_1136, _948);
-  _1138 = cons(_903, _1137);
-  _1139 = cons(_1119, _1138);
-  _1140 = cons(_1107, _1139);
-  _1141 = cons(_1097, _1140);
-  _1142 = cons(_773, _1141);
-  _1143 = cons(_771, _1142);
-  _1144 = cons(_1082, _1143);
-  _1145 = cons(_712, _1144);
-  _1146 = cons(_707, _1145);
-  _1147 = cons(_1070, _1146);
-  _1148 = cons(_1066, _1147);
-  _1149 = cons(_692, _1148);
-  _1150 = Atom_intern(String_new("expression_statement"));
-  _1151 = cons(_1150, NULL);
-  _1152 = cons(_693, _1151);
-  _1153 = List_var(_1152);
-  _1154 = Symbol_var(1992385866);
-  _1155 = cons(_1154, NULL);
-  _1156 = cons(_715, _1155);
-  _1157 = List_var(_1156);
-  _1158 = cons(_1157, _730);
-  _1159 = cons(_714, _1158);
-  _1160 = List_var(_1159);
-  _1161 = cons(_1160, NULL);
-  _1162 = List_var(_1161);
-  _1163 = cons(_1162, NULL);
-  _1164 = cons(_713, _1163);
-  _1165 = List_var(_1164);
-  _1166 = cons(_778, _1155);
-  _1167 = List_var(_1166);
-  _1168 = cons(_1167, _783);
-  _1169 = cons(_777, _1168);
-  _1170 = List_var(_1169);
-  _1171 = Atom_intern(String_new("?__macro_expression_value"));
-  _1172 = cons(_1171, NULL);
-  _1173 = cons(_699, _1172);
-  _1174 = List_var(_1173);
-  _1175 = cons(_1174, _799);
-  _1176 = cons(_789, _1175);
-  _1177 = cons(_1170, _1176);
-  _1178 = cons(_776, _1177);
-  _1179 = List_var(_1178);
-  _1180 = cons(_1179, NULL);
-  _1181 = cons(_775, _1180);
-  _1182 = List_var(_1181);
-  _1183 = cons(_1182, NULL);
-  _1184 = cons(_774, _1183);
-  _1185 = List_var(_1184);
-  _1186 = Symbol_var(41184168);
-  _1187 = cons(_856, _1172);
-  _1188 = cons(_720, _1187);
-  _1189 = List_var(_1188);
-  _1190 = cons(_1189, NULL);
-  _1191 = cons(_1186, _1190);
-  _1192 = List_var(_1191);
-  _1193 = cons(_1192, NULL);
-  _1194 = cons(_1098, _1193);
-  _1195 = List_var(_1194);
-  _1196 = cons(_1195, NULL);
-  _1197 = cons(_853, _1196);
-  _1198 = List_var(_1197);
-  _1199 = cons(_1186, _1172);
-  _1200 = List_var(_1199);
-  _1201 = cons(_1200, NULL);
-  _1202 = cons(_1098, _1201);
-  _1203 = List_var(_1202);
-  _1204 = cons(_1171, _876);
-  _1205 = cons(_454, _1204);
-  _1206 = cons(_454, _1205);
-  _1207 = List_var(_1206);
-  _1208 = cons(_1207, NULL);
-  _1209 = List_var(_1208);
-  _1210 = cons(_1209, NULL);
-  _1211 = cons(_1203, _1210);
-  _1212 = List_var(_1211);
-  _1213 = cons(_1212, NULL);
-  _1214 = cons(_874, _1213);
-  _1215 = List_var(_1214);
-  _1216 = int_var(109);
-  _1217 = cons(_1216, NULL);
-  _1218 = cons(_911, _1217);
-  _1219 = List_var(_1218);
-  _1220 = int_var(3594);
-  _1221 = cons(_1220, NULL);
-  _1222 = cons(_924, _1221);
-  _1223 = List_var(_1222);
-  _1224 = cons(_1223, NULL);
-  _1225 = cons(_923, _1224);
-  _1226 = cons(_918, _1225);
-  _1227 = cons(_1219, _1226);
-  _1228 = cons(_910, _1227);
-  _1229 = List_var(_1228);
-  _1230 = cons(_1229, NULL);
-  _1231 = cons(_904, _1230);
-  _1232 = List_var(_1231);
-  _1233 = cons(_1232, _948);
-  _1234 = cons(_903, _1233);
-  _1235 = cons(_1215, _1234);
-  _1236 = cons(_1198, _1235);
-  _1237 = cons(_1185, _1236);
-  _1238 = cons(_773, _1237);
-  _1239 = cons(_771, _1238);
-  _1240 = cons(_1165, _1239);
-  _1241 = cons(_712, _1240);
-  _1242 = cons(_707, _1241);
-  _1243 = cons(_1070, _1242);
-  _1244 = cons(_1153, _1243);
-  _1245 = cons(_692, _1244);
-  _1246 = Atom_intern(String_new("?expression"));
-  _1247 = cons(_1246, NULL);
-  _1248 = String_new("Scope_move");
-  _1249 = String_new("Scope.free");
-  _1250 = String_new("Scope.realloc");
-  _1251 = String_new("a literal");
-  _1252 = String_new(" is given ");
-  _1253 = String_new(", which no Scope allocator returned");
-  _1254 = String_new("only Scope.malloc, calloc, memdup, and realloc storage can be");
-  _1255 = String_new("freed or reallocated");
-  _1256 = String_new("\' is read after its owning region ended");
-  _1257 = String_new("Scope.realloc moved it");
-  _1258 = String_new("it was freed");
-  _1259 = String_new("\' is used after ");
-  _1260 = String_new("contract declared at line ");
-  _1261 = String_new("\' exceeds its declared region effect");
-  _1262 = String_new("declared: ");
-  _1263 = String_new(", inferred: ");
-  _1264 = Atom_intern(String_new("definition-span"));
-  _1265 = cons(_54, _107);
-  _1266 = cons(_60, _107);
+  _856 = cons(_528, _855);
+  _857 = List_var(_856);
+  _858 = cons(_857, _572);
+  _859 = cons(_527, _858);
+  _860 = cons(_840, _859);
+  _861 = cons(_823, _860);
+  _862 = cons(_810, _861);
+  _863 = cons(_397, _862);
+  _864 = cons(_395, _863);
+  _865 = cons(_790, _864);
+  _866 = cons(_335, _865);
+  _867 = cons(_330, _866);
+  _868 = cons(_695, _867);
+  _869 = cons(_778, _868);
+  _870 = cons(_315, _869);
+  _871 = Atom_intern(String_new("?expression"));
+  _872 = cons(_871, NULL);
+  _873 = String_new("Scope_move");
+  _874 = String_new("Scope.free");
+  _875 = String_new("Scope.realloc");
+  _876 = String_new("a literal");
+  _877 = String_new(" is given ");
+  _878 = String_new(", which no Scope allocator returned");
+  _879 = String_new("only Scope.malloc, calloc, memdup, and realloc storage can be");
+  _880 = String_new("freed or reallocated");
+  _881 = String_new("\' is read after its owning region ended");
+  _882 = String_new("Scope.realloc moved it");
+  _883 = String_new("it was freed");
+  _884 = String_new("\' is used after ");
+  _885 = String_new("contract declared at line ");
+  _886 = String_new("\' exceeds its declared region effect");
+  _887 = String_new("declared: ");
+  _888 = String_new(", inferred: ");
+  _889 = Atom_intern(String_new("definition-span"));
+  _890 = int_var(2);
+  _891 = cons(_890, _4);
+  _892 = int_var(1);
+  _893 = cons(_892, _4);
 }
 
 int Compiler_valid_region_effect(Var value){
   if(! _init_guard_) _file_init_();
-  if(List_contains(_450, value)) return 1;
+  if(List_contains(_76, value)) return 1;
   {
     Var _x2c_gensym_match_var_0 = value;
     int _x2c_gensym_match_none_0 = ! Var_is(_x2c_gensym_match_var_0, 806120);
@@ -1604,7 +1219,7 @@ int Compiler_valid_region_effect(Var value){
           Var _x2c_gensym_match_value_0 = owner;
           Var _x2c_gensym_match_value_1 = sinks;
           {
-            int owner = Var_int(Var_convert_at(_x2c_gensym_match_value_0, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/regions/runtime.x",.function = "Compiler_valid_region_effect",.line = 191}; & _x2c_gensym_error_site_0; })));
+            int owner = Var_int(Var_convert_at(_x2c_gensym_match_value_0, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/regions/runtime.x",.function = "Compiler_valid_region_effect",.line = 21}; & _x2c_gensym_error_site_0; })));
             List sinks = Var_list_payload(_x2c_gensym_match_value_1);
             {
               if(owner < 0 || owner > 3) return 0;
@@ -1629,7 +1244,7 @@ int Compiler_valid_region_effect(Var value){
                           {
                             Var _x2c_gensym_match_value_2 = index;
                             {
-                              int index = Var_int(Var_convert_at(_x2c_gensym_match_value_2, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../src/regions/runtime.x",.function = "Compiler_valid_region_effect",.line = 194}; & _x2c_gensym_error_site_1; })));
+                              int index = Var_int(Var_convert_at(_x2c_gensym_match_value_2, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../src/regions/runtime.x",.function = "Compiler_valid_region_effect",.line = 24}; & _x2c_gensym_error_site_1; })));
                               if(index >= 0 && f7_runtime____valid_sink(target)){
                                 continue;
                                 break;
@@ -1648,7 +1263,7 @@ int Compiler_valid_region_effect(Var value){
                           {
                             Var _x2c_gensym_match_value_3 = index;
                             {
-                              int index = Var_int(Var_convert_at(_x2c_gensym_match_value_3, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../src/regions/runtime.x",.function = "Compiler_valid_region_effect",.line = 194}; & _x2c_gensym_error_site_2; })));
+                              int index = Var_int(Var_convert_at(_x2c_gensym_match_value_3, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../src/regions/runtime.x",.function = "Compiler_valid_region_effect",.line = 24}; & _x2c_gensym_error_site_2; })));
                               if(index >= 0 && f7_runtime____valid_sink(target)){
                                 continue;
                                 break;
@@ -1703,12 +1318,12 @@ void Compiler_install_region_effects(Compiler c, Map globs){
         Var _x2c_gensym_match_var_2 = key;
         int _x2c_gensym_match_none_2 = ! Var_is(_x2c_gensym_match_var_2, 806120);
         List _x2c_gensym_match_expr_2 = Var_list_payload(_x2c_gensym_match_var_2);
-        if(! _x2c_gensym_match_none_2){List _x2c_gensym_match_at_8, _x2c_gensym_match_at_9, _x2c_gensym_match_at_10, _x2c_gensym_match_at_11, _x2c_gensym_match_at_12; if(_x2c_gensym_match_expr_2 && Var_equal(_x2c_gensym_match_expr_2 -> car, _459 -> car) &&(_x2c_gensym_match_at_8 = _x2c_gensym_match_expr_2 ->cdr) &&(Var_is(_x2c_gensym_match_at_8 -> car, 806120) &&(_x2c_gensym_match_at_9 = Var_list_payload(_x2c_gensym_match_at_8 -> car), 1)) && _x2c_gensym_match_at_9 && Var_equal(_x2c_gensym_match_at_9 -> car, Var_list_payload(_459 -> cdr -> car) -> car) &&(_x2c_gensym_match_at_10 = _x2c_gensym_match_at_9 ->cdr) && !(_x2c_gensym_match_at_11 = _x2c_gensym_match_at_10 ->cdr) && !(_x2c_gensym_match_at_12 = _x2c_gensym_match_at_8 ->cdr)){
+        if(! _x2c_gensym_match_none_2){List _x2c_gensym_match_at_8, _x2c_gensym_match_at_9, _x2c_gensym_match_at_10, _x2c_gensym_match_at_11, _x2c_gensym_match_at_12; if(_x2c_gensym_match_expr_2 && Var_equal(_x2c_gensym_match_expr_2 -> car, _85 -> car) &&(_x2c_gensym_match_at_8 = _x2c_gensym_match_expr_2 ->cdr) &&(Var_is(_x2c_gensym_match_at_8 -> car, 806120) &&(_x2c_gensym_match_at_9 = Var_list_payload(_x2c_gensym_match_at_8 -> car), 1)) && _x2c_gensym_match_at_9 && Var_equal(_x2c_gensym_match_at_9 -> car, Var_list_payload(_85 -> cdr -> car) -> car) &&(_x2c_gensym_match_at_10 = _x2c_gensym_match_at_9 ->cdr) && !(_x2c_gensym_match_at_11 = _x2c_gensym_match_at_10 ->cdr) && !(_x2c_gensym_match_at_12 = _x2c_gensym_match_at_8 ->cdr)){
           {
             Var _x2c_gensym_match_var_3 = value;
             int _x2c_gensym_match_none_3 = ! Var_is(_x2c_gensym_match_var_3, 806120);
             List _x2c_gensym_match_expr_3 = Var_list_payload(_x2c_gensym_match_var_3);
-            if(! _x2c_gensym_match_none_3){List _x2c_gensym_match_at_13, _x2c_gensym_match_at_14, _x2c_gensym_match_at_15; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_3 && Var_equal(_x2c_gensym_match_expr_3 -> car, _472 -> car) &&(_x2c_gensym_match_at_13 = _x2c_gensym_match_expr_3 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_13 ->car, 1) && Var_is(_x2c_gensym_match_at_13 -> car, 1318210446) &&(_x2c_gensym_match_at_14 = _x2c_gensym_match_at_13 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_14 ->car, 1) && !(_x2c_gensym_match_at_15 = _x2c_gensym_match_at_14 ->cdr)){
+            if(! _x2c_gensym_match_none_3){List _x2c_gensym_match_at_13, _x2c_gensym_match_at_14, _x2c_gensym_match_at_15; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_3 && Var_equal(_x2c_gensym_match_expr_3 -> car, _98 -> car) &&(_x2c_gensym_match_at_13 = _x2c_gensym_match_expr_3 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_13 ->car, 1) && Var_is(_x2c_gensym_match_at_13 -> car, 1318210446) &&(_x2c_gensym_match_at_14 = _x2c_gensym_match_at_13 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_14 ->car, 1) && !(_x2c_gensym_match_at_15 = _x2c_gensym_match_at_14 ->cdr)){
               Var name;
               name = x2c_match_value_0;
               Var effect;
@@ -1752,7 +1367,7 @@ Symbol Compiler_region_result(Compiler c, String name){
         {
           Var _x2c_gensym_match_value_5 = owner;
           {
-            int owner = Var_int(Var_convert_at(_x2c_gensym_match_value_5, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../src/regions/runtime.x",.function = "Compiler_region_result",.line = 222}; & _x2c_gensym_error_site_3; })));
+            int owner = Var_int(Var_convert_at(_x2c_gensym_match_value_5, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../src/regions/runtime.x",.function = "Compiler_region_result",.line = 52}; & _x2c_gensym_error_site_3; })));
             {
               if(owner & 1) return 40074250;
               if(owner & 2) return 1080280;
@@ -1773,7 +1388,7 @@ Symbol Compiler_region_result(Compiler c, String name){
 
 int Compiler_region_wrapper(Compiler c, String name){
   if(! _init_guard_) _file_init_();
-  return x2c_var_equal_lane(f7_runtime____lookup_effect(c, name), List_var(_103)) && List_contains(_635, String_var(name));
+  return x2c_var_equal_lane(f7_runtime____lookup_effect(c, name), List_var(_107)) && List_contains(_305, String_var(name));
 }
 
 int Compiler_has_region_row(Compiler c, String name){
@@ -1799,7 +1414,7 @@ static Var f7_runtime____lookup_effect(Compiler c, String name){
 }
 
 static int f7_runtime____valid_sink(Var value){
-  if(List_contains(_643, value)) return 1;
+  if(List_contains(_314, value)) return 1;
   {
     Var _x2c_gensym_match_var_5 = value;
     int _x2c_gensym_match_none_5 = ! Var_is(_x2c_gensym_match_var_5, 806120);
@@ -1811,7 +1426,7 @@ static int f7_runtime____valid_sink(Var value){
         {
           Var _x2c_gensym_match_value_6 = index;
           {
-            int index = Var_int(Var_convert_at(_x2c_gensym_match_value_6, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../src/regions/runtime.x",.function = "f7_runtime____valid_sink",.line = 287}; & _x2c_gensym_error_site_4; })));
+            int index = Var_int(Var_convert_at(_x2c_gensym_match_value_6, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../src/regions/runtime.x",.function = "f7_runtime____valid_sink",.line = 117}; & _x2c_gensym_error_site_4; })));
             return index >= 0;
           }
 
@@ -1823,57 +1438,6 @@ static int f7_runtime____valid_sink(Var value){
 
   }
   return 0;
-}
-
-static Map f7_runtime____typed_families(Map rows){
-  List names = Iter_list(Map_keys(rows, &(struct Iter){
-    int_var(0)
-  }
-  ));
-  {
-    List family;
-    List _x2c_gensym_macro_object_3 = _689;
-    List _x2c_gensym_macro_cursor_3 = _x2c_gensym_macro_object_3;
-    Var _x2c_gensym_macro_cursor_output_4;
-    while(List_try_next(_x2c_gensym_macro_object_3, &(_x2c_gensym_macro_cursor_3), &(_x2c_gensym_macro_cursor_output_4))){
-      family = Var_list_payload(_x2c_gensym_macro_cursor_output_4);
-      {
-        String typed;
-        List _x2c_gensym_macro_object_2 = List_cdr(family);
-        List _x2c_gensym_macro_cursor_2 = _x2c_gensym_macro_object_2;
-        Var _x2c_gensym_macro_cursor_output_3;
-        while(List_try_next(_x2c_gensym_macro_object_2, &(_x2c_gensym_macro_cursor_2), &(_x2c_gensym_macro_cursor_output_3))){
-          typed = Var_as_string(_x2c_gensym_macro_cursor_output_3);
-          f7_runtime____typed_family(rows, names, Var_as_string(List_car(family)), typed);
-        }
-
-      }
-
-    }
-
-  }
-  return rows;
-}
-
-static void f7_runtime____typed_family(Map rows, List names, String boxed, String typed){
-  String prefix = String_join(NULL, cons(String_var(boxed), cons(String_var(_690), NULL))), lower = String_lower(boxed);
-  {
-    String name;
-    List _x2c_gensym_macro_object_4 = names;
-    List _x2c_gensym_macro_cursor_4 = _x2c_gensym_macro_object_4;
-    Var _x2c_gensym_macro_cursor_output_5;
-    while(List_try_next(_x2c_gensym_macro_object_4, &(_x2c_gensym_macro_cursor_4), &(_x2c_gensym_macro_cursor_output_5))){
-      name = Var_as_string(_x2c_gensym_macro_cursor_output_5);
-      if(String_startswith(name, cons(String_var(prefix), NULL))) Map_setindex(rows, String_var(String_add(typed, String_getslice(name, x2c_slice_bound(String_len(boxed)), (-2147483647 - 1), 1))), Map_getindex(rows, String_var(name)));
-    }
-
-  }
-  Map_setindex(rows, String_var(String_join(NULL, cons(String_var(_691), cons(String_var(String_lower(typed)), NULL)))), Map_getindex(rows, String_var(String_join(NULL, cons(String_var(_691), cons(String_var(lower), NULL))))));
-  Map_setindex(rows, String_var(String_join(NULL, cons(String_var(typed), cons(String_var(_690), cons(String_var(lower), NULL))))), List_var(_2));
-  Map_setindex(rows, String_var(({
-    Var _x2c_gensym_literal_part_0 = String_var(boxed);  Var _x2c_gensym_literal_part_1 = String_var(String_lower(typed));  String_join(NULL, cons(_x2c_gensym_literal_part_0, cons(String_var(_690), cons(_x2c_gensym_literal_part_1, NULL))));
-  }
-  )), List_var(_2));
 }
 
 static Var Fact_var(Fact fact){
@@ -1932,7 +1496,7 @@ static Region _birth(Walk * w, Var value, Type type, int * born, Region * other,
     }
     ;
     switch(0){
-      default: if(! _x2c_gensym_match_none_7){List _x2c_gensym_match_at_22, _x2c_gensym_match_at_23, _x2c_gensym_match_at_24, _x2c_gensym_match_at_25, _x2c_gensym_match_at_26, _x2c_gensym_match_at_27, _x2c_gensym_match_at_28, _x2c_gensym_match_at_29, _x2c_gensym_match_at_30, _x2c_gensym_match_at_31, _x2c_gensym_match_at_32, _x2c_gensym_match_at_33; int _x2c_gensym_match_root_0 =(Macro_case_start(_x2c_gensym_match_expr_7, 377892, & _x2c_gensym_match_cursor_0)); if(_x2c_gensym_match_root_0 < 0) _x2c_gensym_match_root_0 = Macro_case_root(_x2c_gensym_match_expr_7, _961, _964, 0, & _x2c_gensym_match_cursor_0, & _x2c_gensym_match_capture_0); if(_x2c_gensym_match_root_0 == 1 || _x2c_gensym_match_root_0 == 2 &&(_x2c_gensym_match_cursor_0 && _x2c_gensym_match_cursor_0 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_22 = _x2c_gensym_match_cursor_0 ->cdr) &&(_x2c_gensym_match_at_23 = _x2c_gensym_match_at_22 ->cdr) && Macro_case_enter(_x2c_gensym_match_at_23 -> car, & _x2c_gensym_match_at_24) && _x2c_gensym_match_at_24 && _x2c_gensym_match_at_24 ->car.u64 == 9224497937569878274ULL &&(_x2c_gensym_match_at_25 = _x2c_gensym_match_at_24 ->cdr) && Macro_case_enter(_x2c_gensym_match_at_25 -> car, & _x2c_gensym_match_at_26) && _x2c_gensym_match_at_26 && _x2c_gensym_match_at_26 ->car.u64 == 9224497937838639974ULL &&(_x2c_gensym_match_at_27 = _x2c_gensym_match_at_26 ->cdr, 1) &&(_x2c_gensym_match_values_0[2] = List_var(_x2c_gensym_match_at_27), 1) &&(_x2c_gensym_match_at_28 = _x2c_gensym_match_at_25 ->cdr) && Macro_case_enter(_x2c_gensym_match_at_28 -> car, & _x2c_gensym_match_at_29) && _x2c_gensym_match_at_29 && _x2c_gensym_match_at_29 ->car.u64 == 9224498146184630630ULL &&(_x2c_gensym_match_at_30 = _x2c_gensym_match_at_29 ->cdr, 1) &&(_x2c_gensym_match_values_0[1] = List_var(_x2c_gensym_match_at_30), 1) &&(_x2c_gensym_match_at_31 = _x2c_gensym_match_at_28 ->cdr) &&(_x2c_gensym_match_values_0[0] = _x2c_gensym_match_at_31 ->car, 1) && !(_x2c_gensym_match_at_32 = _x2c_gensym_match_at_31 ->cdr) && !(_x2c_gensym_match_at_33 = _x2c_gensym_match_at_23 ->cdr))){Var x2c_match_value_0 =(_x2c_gensym_match_values_0[0]); List x2c_match_list_1 =(Var_list_payload(_x2c_gensym_match_values_0[1])); List x2c_match_list_2 =(Var_list_payload(_x2c_gensym_match_values_0[2]));{{
+      default: if(! _x2c_gensym_match_none_7){List _x2c_gensym_match_at_22, _x2c_gensym_match_at_23, _x2c_gensym_match_at_24, _x2c_gensym_match_at_25, _x2c_gensym_match_at_26, _x2c_gensym_match_at_27, _x2c_gensym_match_at_28, _x2c_gensym_match_at_29, _x2c_gensym_match_at_30, _x2c_gensym_match_at_31, _x2c_gensym_match_at_32, _x2c_gensym_match_at_33; int _x2c_gensym_match_root_0 =(Macro_case_start(_x2c_gensym_match_expr_7, 377892, & _x2c_gensym_match_cursor_0)); if(_x2c_gensym_match_root_0 < 0) _x2c_gensym_match_root_0 = Macro_case_root(_x2c_gensym_match_expr_7, _585, _588, 0, & _x2c_gensym_match_cursor_0, & _x2c_gensym_match_capture_0); if(_x2c_gensym_match_root_0 == 1 || _x2c_gensym_match_root_0 == 2 &&(_x2c_gensym_match_cursor_0 && _x2c_gensym_match_cursor_0 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_22 = _x2c_gensym_match_cursor_0 ->cdr) &&(_x2c_gensym_match_at_23 = _x2c_gensym_match_at_22 ->cdr) && Macro_case_enter(_x2c_gensym_match_at_23 -> car, & _x2c_gensym_match_at_24) && _x2c_gensym_match_at_24 && _x2c_gensym_match_at_24 ->car.u64 == 9224497937569878274ULL &&(_x2c_gensym_match_at_25 = _x2c_gensym_match_at_24 ->cdr) && Macro_case_enter(_x2c_gensym_match_at_25 -> car, & _x2c_gensym_match_at_26) && _x2c_gensym_match_at_26 && _x2c_gensym_match_at_26 ->car.u64 == 9224497937838639974ULL &&(_x2c_gensym_match_at_27 = _x2c_gensym_match_at_26 ->cdr, 1) &&(_x2c_gensym_match_values_0[2] = List_var(_x2c_gensym_match_at_27), 1) &&(_x2c_gensym_match_at_28 = _x2c_gensym_match_at_25 ->cdr) && Macro_case_enter(_x2c_gensym_match_at_28 -> car, & _x2c_gensym_match_at_29) && _x2c_gensym_match_at_29 && _x2c_gensym_match_at_29 ->car.u64 == 9224498146184630630ULL &&(_x2c_gensym_match_at_30 = _x2c_gensym_match_at_29 ->cdr, 1) &&(_x2c_gensym_match_values_0[1] = List_var(_x2c_gensym_match_at_30), 1) &&(_x2c_gensym_match_at_31 = _x2c_gensym_match_at_28 ->cdr) &&(_x2c_gensym_match_values_0[0] = _x2c_gensym_match_at_31 ->car, 1) && !(_x2c_gensym_match_at_32 = _x2c_gensym_match_at_31 ->cdr) && !(_x2c_gensym_match_at_33 = _x2c_gensym_match_at_23 ->cdr))){Var x2c_match_value_0 =(_x2c_gensym_match_values_0[0]); List x2c_match_list_1 =(Var_list_payload(_x2c_gensym_match_values_0[1])); List x2c_match_list_2 =(Var_list_payload(_x2c_gensym_match_values_0[2]));{{
         Var body;
         body = x2c_match_value_0;
         List captures;
@@ -1957,10 +1521,10 @@ static Region _birth(Walk * w, Var value, Type type, int * born, Region * other,
     switch(_x2c_gensym_match_expr_8 ? _x2c_gensym_match_expr_8 -> car.u64 : 0){
       case 9224497936761846694ULL : if(! _x2c_gensym_match_none_8){if(_x2c_gensym_match_expr_8 && _x2c_gensym_match_expr_8 ->car.u64 == 9224497936761846694ULL){return f6_values____pooled(&((* w)), &((* born)));
       break;
-      }} default: if(! _x2c_gensym_match_none_8){static MatchCaptureSite _x2c_gensym_match_site_0; if(x2c_match_site_try_capture(& _x2c_gensym_match_site_0, _x2c_gensym_match_expr_8, List_var(_976), & _x2c_gensym_match_capture_1)){List x2c_match_list_0 =(Var_list_payload(_x2c_gensym_match_values_1[0]));{{
+      }} default: if(! _x2c_gensym_match_none_8){static MatchCaptureSite _x2c_gensym_match_site_0; if(x2c_match_site_try_capture(& _x2c_gensym_match_site_0, _x2c_gensym_match_expr_8, List_var(_600), & _x2c_gensym_match_capture_1)){List x2c_match_list_0 =(Var_list_payload(_x2c_gensym_match_values_1[0]));{{
         List items;  items = x2c_match_list_0;  return f6_values____active(&((* w)));
       }
-      break; }}} if(! _x2c_gensym_match_none_8){static MatchCaptureSite _x2c_gensym_match_site_1; if(x2c_match_site_try_capture(& _x2c_gensym_match_site_1, _x2c_gensym_match_expr_8, List_var(_987), & _x2c_gensym_match_capture_1)){List x2c_match_list_0 =(Var_list_payload(_x2c_gensym_match_values_1[0]));{{
+      break; }}} if(! _x2c_gensym_match_none_8){static MatchCaptureSite _x2c_gensym_match_site_1; if(x2c_match_site_try_capture(& _x2c_gensym_match_site_1, _x2c_gensym_match_expr_8, List_var(_611), & _x2c_gensym_match_capture_1)){List x2c_match_list_0 =(Var_list_payload(_x2c_gensym_match_values_1[0]));{{
         List rows;  rows = x2c_match_list_0;  return f6_values____active(&((* w)));
       }
       break; }}} if(! _x2c_gensym_match_none_8){if(_x2c_gensym_match_expr_8 && _x2c_gensym_match_expr_8 ->car.u64 == 9224505593647287562ULL) if(_value_class(&((* w)), List_truth(Type_list(type)) ? type : List_type(_expression_type(value))) == 7659271582052){
@@ -1969,7 +1533,7 @@ static Region _birth(Walk * w, Var value, Type type, int * born, Region * other,
       } if(! _x2c_gensym_match_none_8){List _x2c_gensym_match_at_34, _x2c_gensym_match_at_35, _x2c_gensym_match_at_36, _x2c_gensym_match_at_37, _x2c_gensym_match_at_38, _x2c_gensym_match_at_39, _x2c_gensym_match_at_40; Var x2c_match_value_0; if(_x2c_gensym_match_expr_8 && _x2c_gensym_match_expr_8 ->car.u64 == 9224497936802269386ULL &&(_x2c_gensym_match_at_34 = _x2c_gensym_match_expr_8 ->cdr) &&(Var_is(_x2c_gensym_match_at_34 -> car, 806120) &&(_x2c_gensym_match_at_35 = Var_list_payload(_x2c_gensym_match_at_34 -> car), 1)) && _x2c_gensym_match_at_35 && _x2c_gensym_match_at_35 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_36 = _x2c_gensym_match_at_35 ->cdr) &&(Var_is(_x2c_gensym_match_at_36 -> car, 806120) &&(_x2c_gensym_match_at_37 = Var_list_payload(_x2c_gensym_match_at_36 -> car), 1)) && _x2c_gensym_match_at_37 &&(x2c_match_value_0 = _x2c_gensym_match_at_37 ->car, 1) && Var_is(_x2c_gensym_match_at_37 -> car, 1318210446) && !(_x2c_gensym_match_at_38 = _x2c_gensym_match_at_37 ->cdr) &&(_x2c_gensym_match_at_39 = _x2c_gensym_match_at_36 ->cdr) && !(_x2c_gensym_match_at_40 = _x2c_gensym_match_at_39 ->cdr)){{
         Var name;  name = x2c_match_value_0; {
           Var _x2c_gensym_match_value_7 = name; {
-            String name = Var_as_string(_x2c_gensym_match_value_7);  return f6_values____summary_birth(&((* w)), String_join(NULL, cons(String_var(name), cons(String_var(_988), NULL))), &((* born)), &((* other)));
+            String name = Var_as_string(_x2c_gensym_match_value_7);  return f6_values____summary_birth(&((* w)), String_join(NULL, cons(String_var(name), cons(String_var(_612), NULL))), &((* born)), &((* other)));
           }
 
         }
@@ -1995,8 +1559,8 @@ static Region f6_values____pooled(Walk * w, int * born){
 
 static Region f6_values____captured_birth(Walk * w, List captures, int * born, Region * other, Acquired * acquired){
   {
-    List capture;  List _x2c_gensym_macro_object_5 = captures;  List _x2c_gensym_macro_cursor_5 = _x2c_gensym_macro_object_5;  Var _x2c_gensym_macro_cursor_output_6;  while(List_try_next(_x2c_gensym_macro_object_5, &(_x2c_gensym_macro_cursor_5), &(_x2c_gensym_macro_cursor_output_6))){
-      capture = Var_list_payload(_x2c_gensym_macro_cursor_output_6); {
+    List capture;  List _x2c_gensym_macro_object_2 = captures;  List _x2c_gensym_macro_cursor_2 = _x2c_gensym_macro_object_2;  Var _x2c_gensym_macro_cursor_output_3;  while(List_try_next(_x2c_gensym_macro_object_2, &(_x2c_gensym_macro_cursor_2), &(_x2c_gensym_macro_cursor_output_3))){
+      capture = Var_list_payload(_x2c_gensym_macro_cursor_output_3); {
         List _x2c_gensym_match_expr_9 = capture;  switch(_x2c_gensym_match_expr_9 ? _x2c_gensym_match_expr_9 -> car.u64 : 0){
           case 9224497943306087562ULL :{List _x2c_gensym_match_at_41, _x2c_gensym_match_at_42, _x2c_gensym_match_at_43, _x2c_gensym_match_at_44; Var x2c_match_value_0; if(_x2c_gensym_match_expr_9 && _x2c_gensym_match_expr_9 ->car.u64 == 9224497943306087562ULL &&(_x2c_gensym_match_at_41 = _x2c_gensym_match_expr_9 ->cdr) &&(_x2c_gensym_match_at_42 = _x2c_gensym_match_at_41 ->cdr) &&(_x2c_gensym_match_at_43 = _x2c_gensym_match_at_42 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_43 ->car, 1) && !(_x2c_gensym_match_at_44 = _x2c_gensym_match_at_43 ->cdr)){{
             Var captured;  captured = x2c_match_value_0; {
@@ -2028,7 +1592,7 @@ static Fact f6_values____returned_argument(Walk * w, Var value, List * named){
     Var _x2c_gensym_match_var_9 = _unwrap(value);  int _x2c_gensym_match_none_9 = ! Var_is(_x2c_gensym_match_var_9, 806120);  List _x2c_gensym_match_expr_10 = Var_list_payload(_x2c_gensym_match_var_9);  switch(_x2c_gensym_match_expr_10 ? _x2c_gensym_match_expr_10 -> car.u64 : 0){
       case 9224498429897351536ULL : if(! _x2c_gensym_match_none_9){List _x2c_gensym_match_at_45, _x2c_gensym_match_at_46, _x2c_gensym_match_at_47; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_10 && _x2c_gensym_match_expr_10 ->car.u64 == 9224498429897351536ULL &&(_x2c_gensym_match_at_45 = _x2c_gensym_match_expr_10 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_45 ->car, 1) &&(_x2c_gensym_match_at_46 = _x2c_gensym_match_at_45 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_46 ->car, 1) && !(_x2c_gensym_match_at_47 = _x2c_gensym_match_at_46 ->cdr)){{
         Var base;  base = x2c_match_value_0;  Var index;  index = x2c_match_value_1; {
-          Type receiver = List_type(_expression_type(base));  List resolved = Compiler_resolve_protocol_member((* w).c, receiver, _989);  if(List_truth(resolved)){
+          Type receiver = List_type(_expression_type(base));  List resolved = Compiler_resolve_protocol_member((* w).c, receiver, _613);  if(List_truth(resolved)){
             callee = Ast_binding_spelling(Var_list_payload(List_car(resolved)));  arguments = cons(base, cons(index, NULL));  Type signature = Var_type(List_cadr(resolved));  types = Var_list_payload(List_cadr(Var_list(List_car(Type_list(signature)))));
           }
 
@@ -2040,11 +1604,11 @@ static Fact f6_values____returned_argument(Walk * w, Var value, List * named){
 
   }
   if(! String_truth(callee)) return NULL; {
-    List row;  Iter _x2c_gensym_macro_iterator_6 = Var_iter(List_cadr(_summary(&((* w)), callee)), &(struct Iter){
+    List row;  Iter _x2c_gensym_macro_iterator_3 = Var_iter(List_cadr(_summary(&((* w)), callee)), &(struct Iter){
       int_var(0)
     }
-    );  Var _x2c_gensym_macro_item_6;  while(Iter_try_next(_x2c_gensym_macro_iterator_6, &(_x2c_gensym_macro_item_6))){
-      row = Var_list_payload(_x2c_gensym_macro_item_6); {
+    );  Var _x2c_gensym_macro_item_3;  while(Iter_try_next(_x2c_gensym_macro_iterator_3, &(_x2c_gensym_macro_item_3))){
+      row = Var_list_payload(_x2c_gensym_macro_item_3); {
         List _x2c_gensym_destructure_0 = row;  Var source = List_getindex(_x2c_gensym_destructure_0, 0);  Var target = List_getindex(_x2c_gensym_destructure_0, 1);  int elements = 0, index = _argument_index(source, &(elements));  if(! x2c_var_equal_lane(target, Symbol_var(1219800220)) || index >= List_len(arguments)) continue;  Type type = NULL;  Var argument = _passed(types, arguments, index, &(type));  Fact fact = f6_values____boxes(&((* w)), type, argument) ? f6_values____box(&((* w))) : _fact_of(&((* w)), argument, named);  if(fact && elements) return _element_fact(&((* w)), fact);  if(fact &&(fact -> param >= 0 || fact -> born || fact -> region || fact -> other || _cleanup(fact -> acquired))) return fact;
       }
 
@@ -2315,7 +1879,7 @@ static int _empty(Var value){
     int _x2c_gensym_match_none_15 = ! Var_is(_x2c_gensym_match_var_15, 806120);
     List _x2c_gensym_match_expr_16 = Var_list_payload(_x2c_gensym_match_var_15);
     switch(_x2c_gensym_match_expr_16 ? _x2c_gensym_match_expr_16 -> car.u64 : 0){
-      case 9224497936780766120ULL : if(! _x2c_gensym_match_none_15){List _x2c_gensym_match_at_85, _x2c_gensym_match_at_86, _x2c_gensym_match_at_87, _x2c_gensym_match_at_88, _x2c_gensym_match_at_89, _x2c_gensym_match_at_90; if(_x2c_gensym_match_expr_16 && _x2c_gensym_match_expr_16 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_85 = _x2c_gensym_match_expr_16 ->cdr) &&(Var_is(_x2c_gensym_match_at_85 -> car, 806120) &&(_x2c_gensym_match_at_86 = Var_list_payload(_x2c_gensym_match_at_85 -> car), 1)) && _x2c_gensym_match_at_86 && _x2c_gensym_match_at_86 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_87 = _x2c_gensym_match_at_86 ->cdr) &&(_x2c_gensym_match_at_88 = _x2c_gensym_match_at_87 ->cdr) && Var_equal(_x2c_gensym_match_at_88 -> car, Var_list_payload(_999 -> cdr -> car) -> cdr -> cdr -> car) && !(_x2c_gensym_match_at_89 = _x2c_gensym_match_at_88 ->cdr) && !(_x2c_gensym_match_at_90 = _x2c_gensym_match_at_85 ->cdr)){return 1;  break;}} case 9224497963177709656ULL : if(! _x2c_gensym_match_none_15){List _x2c_gensym_match_at_85, _x2c_gensym_match_at_86, _x2c_gensym_match_at_87; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_16 && _x2c_gensym_match_expr_16 ->car.u64 == 9224497963177709656ULL &&(_x2c_gensym_match_at_85 = _x2c_gensym_match_expr_16 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_85 ->car, 1) &&(_x2c_gensym_match_at_86 = _x2c_gensym_match_at_85 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_86 ->car, 1) && !(_x2c_gensym_match_at_87 = _x2c_gensym_match_at_86 ->cdr)){{
+      case 9224497936780766120ULL : if(! _x2c_gensym_match_none_15){List _x2c_gensym_match_at_85, _x2c_gensym_match_at_86, _x2c_gensym_match_at_87, _x2c_gensym_match_at_88, _x2c_gensym_match_at_89, _x2c_gensym_match_at_90; if(_x2c_gensym_match_expr_16 && _x2c_gensym_match_expr_16 ->car.u64 == 9224497936780766120ULL &&(_x2c_gensym_match_at_85 = _x2c_gensym_match_expr_16 ->cdr) &&(Var_is(_x2c_gensym_match_at_85 -> car, 806120) &&(_x2c_gensym_match_at_86 = Var_list_payload(_x2c_gensym_match_at_85 -> car), 1)) && _x2c_gensym_match_at_86 && _x2c_gensym_match_at_86 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_87 = _x2c_gensym_match_at_86 ->cdr) &&(_x2c_gensym_match_at_88 = _x2c_gensym_match_at_87 ->cdr) && Var_equal(_x2c_gensym_match_at_88 -> car, Var_list_payload(_623 -> cdr -> car) -> cdr -> cdr -> car) && !(_x2c_gensym_match_at_89 = _x2c_gensym_match_at_88 ->cdr) && !(_x2c_gensym_match_at_90 = _x2c_gensym_match_at_85 ->cdr)){return 1;  break;}} case 9224497963177709656ULL : if(! _x2c_gensym_match_none_15){List _x2c_gensym_match_at_85, _x2c_gensym_match_at_86, _x2c_gensym_match_at_87; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_16 && _x2c_gensym_match_expr_16 ->car.u64 == 9224497963177709656ULL &&(_x2c_gensym_match_at_85 = _x2c_gensym_match_expr_16 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_85 ->car, 1) &&(_x2c_gensym_match_at_86 = _x2c_gensym_match_at_85 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_86 ->car, 1) && !(_x2c_gensym_match_at_87 = _x2c_gensym_match_at_86 ->cdr)){{
         Var ltype;  ltype = x2c_match_value_0;  Var text;  text = x2c_match_value_1; {
           Type type = Var_type(ltype);  unsigned long long number;  return Type_integer_literal_magnitude(type, Var_as_string(text), &(number)) && ! number;
         }
@@ -2519,10 +2083,10 @@ static List _source_call(Var value){
     }
     ;
     switch(0){
-      default: if(! _x2c_gensym_match_none_21){static MatchCaptureSite _x2c_gensym_match_site_2; if(x2c_match_site_try_capture(& _x2c_gensym_match_site_2, _x2c_gensym_match_expr_24, List_var(_1013), & _x2c_gensym_match_capture_2)){Var x2c_match_value_0 =(_x2c_gensym_match_values_2[0]); List x2c_match_list_1 =(Var_list_payload(_x2c_gensym_match_values_2[1]));{{
+      default: if(! _x2c_gensym_match_none_21){static MatchCaptureSite _x2c_gensym_match_site_2; if(x2c_match_site_try_capture(& _x2c_gensym_match_site_2, _x2c_gensym_match_expr_24, List_var(_637), & _x2c_gensym_match_capture_2)){Var x2c_match_value_0 =(_x2c_gensym_match_values_2[0]); List x2c_match_list_1 =(Var_list_payload(_x2c_gensym_match_values_2[1]));{{
         Var callee;  callee = x2c_match_value_0;  List rows;  rows = x2c_match_list_1; {
           {
-            List _x2c_gensym_match_expr_25 = rows; {List _x2c_gensym_match_at_137, _x2c_gensym_match_at_138, _x2c_gensym_match_at_139, _x2c_gensym_match_at_140, _x2c_gensym_match_at_141; if(_x2c_gensym_match_expr_25 &&(Var_is(_x2c_gensym_match_expr_25 -> car, 806120) &&(_x2c_gensym_match_at_137 = Var_list_payload(_x2c_gensym_match_expr_25 -> car), 1)) && _x2c_gensym_match_at_137 && _x2c_gensym_match_at_137 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_138 = _x2c_gensym_match_at_137 ->cdr) &&(_x2c_gensym_match_at_139 = _x2c_gensym_match_at_138 ->cdr) && Var_equal(_x2c_gensym_match_at_139 -> car, Var_list_payload(_1017 -> car) -> cdr -> cdr -> car) && !(_x2c_gensym_match_at_140 = _x2c_gensym_match_at_139 ->cdr) && !(_x2c_gensym_match_at_141 = _x2c_gensym_match_expr_25 ->cdr)){
+            List _x2c_gensym_match_expr_25 = rows; {List _x2c_gensym_match_at_137, _x2c_gensym_match_at_138, _x2c_gensym_match_at_139, _x2c_gensym_match_at_140, _x2c_gensym_match_at_141; if(_x2c_gensym_match_expr_25 &&(Var_is(_x2c_gensym_match_expr_25 -> car, 806120) &&(_x2c_gensym_match_at_137 = Var_list_payload(_x2c_gensym_match_expr_25 -> car), 1)) && _x2c_gensym_match_at_137 && _x2c_gensym_match_at_137 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_138 = _x2c_gensym_match_at_137 ->cdr) &&(_x2c_gensym_match_at_139 = _x2c_gensym_match_at_138 ->cdr) && Var_equal(_x2c_gensym_match_at_139 -> car, Var_list_payload(_641 -> car) -> cdr -> cdr -> car) && !(_x2c_gensym_match_at_140 = _x2c_gensym_match_at_139 ->cdr) && !(_x2c_gensym_match_at_141 = _x2c_gensym_match_expr_25 ->cdr)){
               rows = NULL;
             }
 
@@ -2561,7 +2125,7 @@ static Var _unwrap(Var value){
 
 static Var _passed(List types, List arguments, int index, Type * type){
   Var argument = List_getindex(arguments, index);  Var declared = List_getindex(types, index); (* type) = Var_type(declared);  if(! Type_is_reference((* type))) return argument;  Type given = List_type(_expression_type(argument));  if(Type_is_reference(given)) return argument;  Type object = List_type(cdr(Type_list((* type)))); (* type) = Type_reference(object);  return List_var(({
-    Var _x2c_gensym_literal_part_2 = List_var((* type));  Var _x2c_gensym_literal_part_3 = List_var(cons(_1018, cons(_1019, cons(argument, NULL))));  cons(_720, cons(_x2c_gensym_literal_part_2, cons(_x2c_gensym_literal_part_3, NULL)));
+    Var _x2c_gensym_literal_part_0 = List_var((* type));  Var _x2c_gensym_literal_part_1 = List_var(cons(_642, cons(_643, cons(argument, NULL))));  cons(_343, cons(_x2c_gensym_literal_part_0, cons(_x2c_gensym_literal_part_1, NULL)));
   }
   ));
 }
@@ -2574,11 +2138,11 @@ static int _copies(Walk * w, Type type, Var value){
 Symbol Sym_var_tag_for_type(Sym, Type, Type *);
 List Compiler_converter_call(Compiler, List, Type, Type);
 static int f6_values____boxes(Walk * w, Type type, Var value){
-  Type given = List_type(_expression_type(value));  if(Sym_is_var_type((* w).c -> sym, type)) return List_contains(_1029, Symbol_var(Sym_var_tag_for_type((* w).c -> sym, given, NULL)));  if(! List_truth(Type_list(type)) || ! List_truth(Type_list(given)) || List_equal(Type_list(given), Type_list(type)) || ! Type_is_typedef_name(given) || Sym_is_var_type((* w).c -> sym, given)) return 0;  List arguments = NULL;  List call = Compiler_converter_call((* w).c, Var_list_payload(value), Type_canonicalize(given), Type_canonicalize(type));  return List_truth(call) && x2c_var_equal_lane(_effect(&((* w)), _callee_of((* w).c, List_var(call), &(arguments))), List_var(_2));
+  Type given = List_type(_expression_type(value));  if(Sym_is_var_type((* w).c -> sym, type)) return List_contains(_653, Symbol_var(Sym_var_tag_for_type((* w).c -> sym, given, NULL)));  if(! List_truth(Type_list(type)) || ! List_truth(Type_list(given)) || List_equal(Type_list(given), Type_list(type)) || ! Type_is_typedef_name(given) || Sym_is_var_type((* w).c -> sym, given)) return 0;  List arguments = NULL;  List call = Compiler_converter_call((* w).c, Var_list_payload(value), Type_canonicalize(given), Type_canonicalize(type));  return List_truth(call) && x2c_var_equal_lane(_effect(&((* w)), _callee_of((* w).c, List_var(call), &(arguments))), List_var(_9));
 }
 
 static Symbol _value_class(Walk * w, Type type){
-  Symbol tag = Sym_var_tag_for_type((* w).c -> sym, type, NULL);  if(List_contains(_1034, Symbol_var(tag))) return 6696890603608;  return List_contains(_1040, Symbol_var(tag)) ? 7659271582052 : 0;
+  Symbol tag = Sym_var_tag_for_type((* w).c -> sym, type, NULL);  if(List_contains(_658, Symbol_var(tag))) return 6696890603608;  return List_contains(_664, Symbol_var(tag)) ? 7659271582052 : 0;
 }
 
 Type Sym_resolve_numeric_type(Sym, Type);
@@ -2626,11 +2190,11 @@ static int _flow_selected(Walk * w, Var value, Type type, Symbol sink, Fact targ
 }
 
 static void f5_flows____sink_parameter(Walk * w, Fact fact, Symbol sink, Fact target){
-  Var row = Symbol_var(sink);  if(List_contains(_1044, Symbol_var(sink))){
-    if(! target) row = Symbol_var(sink == 36974 ? 46060699100 : 1249032892744);  else if(target -> param >= 0) row = List_var(sink == 36974 ? cons(_1042, cons(int_var(target -> param), NULL)) : cons(_72, cons(int_var(target -> param), NULL)));  else if(target -> born) row = Symbol_var(1219734312);  else row = target -> region || target -> other ?((void) 0, Void) : Symbol_var(1219800220);
+  Var row = Symbol_var(sink);  if(List_contains(_668, Symbol_var(sink))){
+    if(! target) row = Symbol_var(sink == 36974 ? 46060699100 : 1249032892744);  else if(target -> param >= 0) row = List_var(sink == 36974 ? cons(_666, cons(int_var(target -> param), NULL)) : cons(_373, cons(int_var(target -> param), NULL)));  else if(target -> born) row = Symbol_var(1219734312);  else row = target -> region || target -> other ?((void) 0, Void) : Symbol_var(1219800220);
   }
   if(sink != 26155096 && ! Var_is_void(row)) Map_setindex((* w).sinks, List_var(({
-    Var _x2c_gensym_literal_part_4 = fact -> element ? List_var(cons(_144, cons(int_var(fact -> param), NULL))) : int_var(fact -> param);  cons(_x2c_gensym_literal_part_4, cons(row, NULL));
+    Var _x2c_gensym_literal_part_2 = fact -> element ? List_var(cons(_669, cons(int_var(fact -> param), NULL))) : int_var(fact -> param);  cons(_x2c_gensym_literal_part_2, cons(row, NULL));
   }
   )), int_var(1));
 }
@@ -2641,7 +2205,7 @@ static int f5_flows____owners(f5_flows___Flow * f, Fact target, Region region, R
     Region owner = choice ? other : region;
     int kind = born;
     if(born == 3) kind = choice ? 2 : 1;
-    if(owner && target && target -> born == 3 && List_contains(_1044, Symbol_var((* f).sink))){
+    if(owner && target && target -> born == 3 && List_contains(_668, Symbol_var((* f).sink))){
       struct Fact pooled = * target;
       pooled.region = target -> other;
       pooled.born = 2;
@@ -2664,7 +2228,7 @@ static int f5_flows____check(f5_flows___Flow * f, Fact target, Region region, in
   if(region -> closed){
     if(report){
       String subject = _subject(&((*(* f).w)), (* f).value, (* f).named, (* f).fact);
-      _warn(&((*(* f).w)), 1218923484, (* f).w -> origin, String_join(NULL, cons(String_var(subject), cons(String_var(_1045), NULL))), f5_flows____opened(&((*(* f).w)), region));
+      _warn(&((*(* f).w)), 1218923484, (* f).w -> origin, String_join(NULL, cons(String_var(subject), cons(String_var(_670), NULL))), f5_flows____opened(&((*(* f).w)), region));
     }
     return 1;
   }
@@ -2674,33 +2238,33 @@ static int f5_flows____check(f5_flows___Flow * f, Fact target, Region region, in
   if(report){
     String subject = _subject(&((*(* f).w)), (* f).value, (* f).named, (* f).fact);
     if(region ==(* f).w -> frame){
-      String _x2c_gensym_macro_message_0 = String_join(NULL, cons(String_var(subject), cons(String_var(_1046), cons(String_var(exit), NULL))));
-      _warn(&((*(* f).w)), 1218923484, (* f).w -> origin, _x2c_gensym_macro_message_0, cons(String_var(_1047), NULL));
+      String _x2c_gensym_macro_message_0 = String_join(NULL, cons(String_var(subject), cons(String_var(_671), cons(String_var(exit), NULL))));
+      _warn(&((*(* f).w)), 1218923484, (* f).w -> origin, _x2c_gensym_macro_message_0, cons(String_var(_672), NULL));
     }
-    else _warn(&((*(* f).w)), 1218923484, (* f).w -> origin, String_join(NULL, cons(String_var(subject), cons(String_var(_1048), cons(String_var(exit), NULL)))), f5_flows____opened(&((*(* f).w)), region));
+    else _warn(&((*(* f).w)), 1218923484, (* f).w -> origin, String_join(NULL, cons(String_var(subject), cons(String_var(_673), cons(String_var(exit), NULL)))), f5_flows____opened(&((*(* f).w)), region));
   }
   return 1;
 }
 
 static String f5_flows____exit_reason(f5_flows___Flow * f, Fact target, Region region){
   switch((* f).sink){
-    case 1219800220 : return _1049;
-    case 1317118534 : return _1050;
-    case 26155096 : return target -> depth < region -> depth ? _1051 : NULL;
+    case 1219800220 : return _674;
+    case 1317118534 : return _675;
+    case 26155096 : return target -> depth < region -> depth ? _676 : NULL;
     default: if((* f).sink == 36974 && region ==(* f).w -> frame && !(* f).w -> audit && !(* f).w -> meta && !(* f).w -> strict &&(! target || target -> param >= 0)) return NULL;
-    if(! target) return _1052;
-    if(target -> param >= 0) return _1053;
+    if(! target) return _677;
+    if(target -> param >= 0) return _678;
     if(target -> region == region) return NULL;
     if(_cleanup(target -> acquired) == region ||(target -> region && _cleanup(target -> region -> acquired) == region)) return NULL;
-    if(target -> region) return region ==(* f).w -> frame ? NULL : _1054;
-    return _1055;
+    if(target -> region) return region ==(* f).w -> frame ? NULL : _679;
+    return _680;
   }
 
 }
 
 static void _warn(Walk * w, Symbol code, int origin, String message, List notes){
   Array_push((* w).warnings, List_var((* w).audit ?({
-    Var _x2c_gensym_literal_part_5 = String_var((* w).function);  cons(_x2c_gensym_literal_part_5, cons(Symbol_var(code), cons(int_var(origin), cons(String_var(message), cons(List_var(notes), NULL)))));
+    Var _x2c_gensym_literal_part_3 = String_var((* w).function);  cons(_x2c_gensym_literal_part_3, cons(Symbol_var(code), cons(int_var(origin), cons(String_var(message), cons(List_var(notes), NULL)))));
   }
   ) : cons(Symbol_var(code), cons(int_var(origin), cons(String_var(message), cons(List_var(notes), NULL))))));
 }
@@ -2709,7 +2273,7 @@ List Compiler_origin_location(Compiler, int);
 
 static List f5_flows____opened(Walk * w, Region region){
   List location = Compiler_origin_location((* w).c, region -> origin);
-  return cons(String_var(String_join(NULL, cons(String_var(_1056), cons(String_var(int_str(Var_int(List_assoc(location, Symbol_var(805770))))), NULL)))), NULL);
+  return cons(String_var(String_join(NULL, cons(String_var(_681), cons(String_var(int_str(Var_int(List_assoc(location, Symbol_var(805770))))), NULL)))), NULL);
 }
 
 static String _subject(Walk * w, Var value, List named, Fact fact){
@@ -2718,27 +2282,27 @@ static String _subject(Walk * w, Var value, List named, Fact fact){
     int _x2c_gensym_match_none_25 = ! Var_is(_x2c_gensym_match_var_25, 806120);
     List _x2c_gensym_match_expr_29 = Var_list_payload(_x2c_gensym_match_var_25);
     if(! _x2c_gensym_match_none_25){List _x2c_gensym_match_at_153, _x2c_gensym_match_at_154, _x2c_gensym_match_at_155, _x2c_gensym_match_at_156; if(_x2c_gensym_match_expr_29 && _x2c_gensym_match_expr_29 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_153 = _x2c_gensym_match_expr_29 ->cdr) &&(_x2c_gensym_match_at_154 = _x2c_gensym_match_at_153 ->cdr) &&(Var_is(_x2c_gensym_match_at_154 -> car, 806120) &&(_x2c_gensym_match_at_155 = Var_list_payload(_x2c_gensym_match_at_154 -> car), 1)) && _x2c_gensym_match_at_155 && _x2c_gensym_match_at_155 ->car.u64 == 9224497937569878274ULL && !(_x2c_gensym_match_at_156 = _x2c_gensym_match_at_154 ->cdr)){
-      return _1057;
+      return _682;
     }
 
   }
 
 }
-if(! List_truth(named)) return _1058;
-String name = String_join(NULL, cons(String_var(_1059), cons(String_var(Ast_binding_spelling(named)), cons(String_var(_1059), NULL))));
+if(! List_truth(named)) return _683;
+String name = String_join(NULL, cons(String_var(_684), cons(String_var(Ast_binding_spelling(named)), cons(String_var(_684), NULL))));
 Var own = Map_getindex((* w).facts, List_var(named));
 if(! Var_is_void(own) && Var_pointer(own) == fact) return name;
 List arguments = NULL;
-if(String_truth(_callee_of((* w).c, value, &(arguments)))) return String_join(NULL, cons(String_var(_1060), cons(String_var(name), NULL)));
+if(String_truth(_callee_of((* w).c, value, &(arguments)))) return String_join(NULL, cons(String_var(_685), cons(String_var(name), NULL)));
 {
   List _x2c_gensym_match_expr_30 =(fact ? fact -> place : NULL);
   {if(_x2c_gensym_match_expr_30 && _x2c_gensym_match_expr_30 ->car.u64 == 9224497936780766120ULL){
-    return String_join(NULL, cons(String_var(_1061), cons(String_var(name), NULL)));
+    return String_join(NULL, cons(String_var(_686), cons(String_var(name), NULL)));
   }
 
 }
 }
-return String_join(NULL, cons(String_var(_1062), cons(String_var(name), NULL)));
+return String_join(NULL, cons(String_var(_687), cons(String_var(name), NULL)));
 }
 
 static void _walk(Walk * w, Var node){
@@ -2770,7 +2334,7 @@ static void _walk(Walk * w, Var node){
         statements = x2c_match_list_0;
         f4_walk____walk_sequence(&((* w)), statements);
       }
-      break;}} default: if(! _x2c_gensym_match_none_26){List _x2c_gensym_match_at_157, _x2c_gensym_match_at_158; int _x2c_gensym_match_root_1 =(Macro_case_start(_x2c_gensym_match_expr_31, 8728932, & _x2c_gensym_match_cursor_3)); if(_x2c_gensym_match_root_1 < 0) _x2c_gensym_match_root_1 = Macro_case_root(_x2c_gensym_match_expr_31, _1149, _717, 1, & _x2c_gensym_match_cursor_3, & _x2c_gensym_match_capture_3); if(_x2c_gensym_match_root_1 == 1 || _x2c_gensym_match_root_1 == 2 &&(_x2c_gensym_match_cursor_3 && _x2c_gensym_match_cursor_3 ->car.u64 == 9224497936770347364ULL &&(_x2c_gensym_match_at_157 = _x2c_gensym_match_cursor_3 ->cdr) &&(_x2c_gensym_match_values_3[0] = _x2c_gensym_match_at_157 ->car, 1) && !(_x2c_gensym_match_at_158 = _x2c_gensym_match_at_157 ->cdr))){Var x2c_match_value_0 =(_x2c_gensym_match_values_3[0]);{{
+      break;}} default: if(! _x2c_gensym_match_none_26){List _x2c_gensym_match_at_157, _x2c_gensym_match_at_158; int _x2c_gensym_match_root_1 =(Macro_case_start(_x2c_gensym_match_expr_31, 8728932, & _x2c_gensym_match_cursor_3)); if(_x2c_gensym_match_root_1 < 0) _x2c_gensym_match_root_1 = Macro_case_root(_x2c_gensym_match_expr_31, _774, _340, 1, & _x2c_gensym_match_cursor_3, & _x2c_gensym_match_capture_3); if(_x2c_gensym_match_root_1 == 1 || _x2c_gensym_match_root_1 == 2 &&(_x2c_gensym_match_cursor_3 && _x2c_gensym_match_cursor_3 ->car.u64 == 9224497936770347364ULL &&(_x2c_gensym_match_at_157 = _x2c_gensym_match_cursor_3 ->cdr) &&(_x2c_gensym_match_values_3[0] = _x2c_gensym_match_at_157 ->car, 1) && !(_x2c_gensym_match_at_158 = _x2c_gensym_match_at_157 ->cdr))){Var x2c_match_value_0 =(_x2c_gensym_match_values_3[0]);{{
         Var body;
         body = x2c_match_value_0;
         f4_walk____walk_defer(&((* w)), body);
@@ -2803,7 +2367,7 @@ static void _walk(Walk * w, Var node){
         f4_walk____walk_return(&((* w)), Var_type(type), result);
       }
       break;}} if(! _x2c_gensym_match_none_26){if(_x2c_gensym_match_expr_31 &&(_x2c_gensym_match_expr_31 ->car.u64 == 9224497936762109214ULL || _x2c_gensym_match_expr_31 ->car.u64 == 9224497936786854232ULL)){f4_walk____revive(&((* w)));
-      break;}} if(! _x2c_gensym_match_none_26){List _x2c_gensym_match_at_157, _x2c_gensym_match_at_158; int _x2c_gensym_match_root_2 =(Macro_case_start(_x2c_gensym_match_expr_31, 41184168, & _x2c_gensym_match_cursor_3)); if(_x2c_gensym_match_root_2 < 0) _x2c_gensym_match_root_2 = Macro_case_root(_x2c_gensym_match_expr_31, _1245, _1247, 1, & _x2c_gensym_match_cursor_3, & _x2c_gensym_match_capture_3); if(_x2c_gensym_match_root_2 == 1 || _x2c_gensym_match_root_2 == 2 &&(_x2c_gensym_match_cursor_3 && _x2c_gensym_match_cursor_3 ->car.u64 == 9224497936802802600ULL &&(_x2c_gensym_match_at_157 = _x2c_gensym_match_cursor_3 ->cdr) &&(_x2c_gensym_match_values_3[0] = _x2c_gensym_match_at_157 ->car, 1) && !(_x2c_gensym_match_at_158 = _x2c_gensym_match_at_157 ->cdr))){Var x2c_match_value_0 =(_x2c_gensym_match_values_3[0]);{{
+      break;}} if(! _x2c_gensym_match_none_26){List _x2c_gensym_match_at_157, _x2c_gensym_match_at_158; int _x2c_gensym_match_root_2 =(Macro_case_start(_x2c_gensym_match_expr_31, 41184168, & _x2c_gensym_match_cursor_3)); if(_x2c_gensym_match_root_2 < 0) _x2c_gensym_match_root_2 = Macro_case_root(_x2c_gensym_match_expr_31, _870, _872, 1, & _x2c_gensym_match_cursor_3, & _x2c_gensym_match_capture_3); if(_x2c_gensym_match_root_2 == 1 || _x2c_gensym_match_root_2 == 2 &&(_x2c_gensym_match_cursor_3 && _x2c_gensym_match_cursor_3 ->car.u64 == 9224497936802802600ULL &&(_x2c_gensym_match_at_157 = _x2c_gensym_match_cursor_3 ->cdr) &&(_x2c_gensym_match_values_3[0] = _x2c_gensym_match_at_157 ->car, 1) && !(_x2c_gensym_match_at_158 = _x2c_gensym_match_at_157 ->cdr))){Var x2c_match_value_0 =(_x2c_gensym_match_values_3[0]);{{
         Var expression;
         expression = x2c_match_value_0;
         f4_walk____walk_expression(&((* w)), expression);
@@ -2841,11 +2405,11 @@ static void f4_walk____walk_block(Walk * w, List statements){
   (* w).depth += 1;
   {
     List statement;
-    List _x2c_gensym_macro_object_7 = statements;
-    List _x2c_gensym_macro_cursor_7 = _x2c_gensym_macro_object_7;
-    Var _x2c_gensym_macro_cursor_output_7;
-    while(List_try_next(_x2c_gensym_macro_object_7, &(_x2c_gensym_macro_cursor_7), &(_x2c_gensym_macro_cursor_output_7))){
-      statement = Var_list_payload(_x2c_gensym_macro_cursor_output_7);
+    List _x2c_gensym_macro_object_4 = statements;
+    List _x2c_gensym_macro_cursor_4 = _x2c_gensym_macro_object_4;
+    Var _x2c_gensym_macro_cursor_output_4;
+    while(List_try_next(_x2c_gensym_macro_object_4, &(_x2c_gensym_macro_cursor_4), &(_x2c_gensym_macro_cursor_output_4))){
+      statement = Var_list_payload(_x2c_gensym_macro_cursor_output_4);
       _walk(&((* w)), List_var(statement));
     }
 
@@ -2859,11 +2423,11 @@ static void f4_walk____walk_block(Walk * w, List statements){
 static void f4_walk____walk_sequence(Walk * w, List statements){
   {
     List statement;
-    List _x2c_gensym_macro_object_8 = statements;
-    List _x2c_gensym_macro_cursor_8 = _x2c_gensym_macro_object_8;
-    Var _x2c_gensym_macro_cursor_output_8;
-    while(List_try_next(_x2c_gensym_macro_object_8, &(_x2c_gensym_macro_cursor_8), &(_x2c_gensym_macro_cursor_output_8))){
-      statement = Var_list_payload(_x2c_gensym_macro_cursor_output_8);
+    List _x2c_gensym_macro_object_5 = statements;
+    List _x2c_gensym_macro_cursor_5 = _x2c_gensym_macro_object_5;
+    Var _x2c_gensym_macro_cursor_output_5;
+    while(List_try_next(_x2c_gensym_macro_object_5, &(_x2c_gensym_macro_cursor_5), &(_x2c_gensym_macro_cursor_output_5))){
+      statement = Var_list_payload(_x2c_gensym_macro_cursor_output_5);
       _walk(&((* w)), List_var(statement));
     }
 
@@ -2876,11 +2440,11 @@ static void f4_walk____walk_conditional(Walk * w, List children){
   (* w).depth += 1;
   {
     Var child;
-    List _x2c_gensym_macro_object_9 = children;
-    List _x2c_gensym_macro_cursor_9 = _x2c_gensym_macro_object_9;
-    Var _x2c_gensym_macro_cursor_output_9;
-    while(List_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_9), &(_x2c_gensym_macro_cursor_output_9))){
-      child = _x2c_gensym_macro_cursor_output_9;
+    List _x2c_gensym_macro_object_6 = children;
+    List _x2c_gensym_macro_cursor_6 = _x2c_gensym_macro_object_6;
+    Var _x2c_gensym_macro_cursor_output_6;
+    while(List_try_next(_x2c_gensym_macro_object_6, &(_x2c_gensym_macro_cursor_6), &(_x2c_gensym_macro_cursor_output_6))){
+      child = _x2c_gensym_macro_cursor_output_6;
       _walk(&((* w)), child);
     }
 
@@ -2892,20 +2456,20 @@ static void f4_walk____walk_conditional(Walk * w, List children){
 static void f4_walk____walk_rows(Walk * w, List rows){
   {
     List row;
-    List _x2c_gensym_macro_object_11 = rows;
-    List _x2c_gensym_macro_cursor_11 = _x2c_gensym_macro_object_11;
-    Var _x2c_gensym_macro_cursor_output_11;
-    while(List_try_next(_x2c_gensym_macro_object_11, &(_x2c_gensym_macro_cursor_11), &(_x2c_gensym_macro_cursor_output_11))){
-      row = Var_list_payload(_x2c_gensym_macro_cursor_output_11);
+    List _x2c_gensym_macro_object_8 = rows;
+    List _x2c_gensym_macro_cursor_8 = _x2c_gensym_macro_object_8;
+    Var _x2c_gensym_macro_cursor_output_8;
+    while(List_try_next(_x2c_gensym_macro_object_8, &(_x2c_gensym_macro_cursor_8), &(_x2c_gensym_macro_cursor_output_8))){
+      row = Var_list_payload(_x2c_gensym_macro_cursor_output_8);
       {
         f4_walk____scan(&((* w)), List_car(row), 0);
         {
           List statement;
-          List _x2c_gensym_macro_object_10 = List_cdr(row);
-          List _x2c_gensym_macro_cursor_10 = _x2c_gensym_macro_object_10;
-          Var _x2c_gensym_macro_cursor_output_10;
-          while(List_try_next(_x2c_gensym_macro_object_10, &(_x2c_gensym_macro_cursor_10), &(_x2c_gensym_macro_cursor_output_10))){
-            statement = Var_list_payload(_x2c_gensym_macro_cursor_output_10);
+          List _x2c_gensym_macro_object_7 = List_cdr(row);
+          List _x2c_gensym_macro_cursor_7 = _x2c_gensym_macro_object_7;
+          Var _x2c_gensym_macro_cursor_output_7;
+          while(List_try_next(_x2c_gensym_macro_object_7, &(_x2c_gensym_macro_cursor_7), &(_x2c_gensym_macro_cursor_output_7))){
+            statement = Var_list_payload(_x2c_gensym_macro_cursor_output_7);
             _walk(&((* w)), List_var(statement));
           }
 
@@ -2934,12 +2498,12 @@ static void f4_walk____walk_return(Walk * w, Type type, Var result){
 static void f4_walk____revive(Walk * w){
   {
     Fact fact;
-    Map _x2c_gensym_macro_object_12 =(* w).facts;
-    unsigned _x2c_gensym_macro_cursor_12 = 0;
-    Var _x2c_gensym_macro_cursor_output_12;
-    Var _x2c_gensym_macro_cursor_output_13;
-    while(Map_try_next(_x2c_gensym_macro_object_12, &(_x2c_gensym_macro_cursor_12), &(_x2c_gensym_macro_cursor_output_12), &(_x2c_gensym_macro_cursor_output_13))){
-      fact = Var_fact(_x2c_gensym_macro_cursor_output_13);
+    Map _x2c_gensym_macro_object_9 =(* w).facts;
+    unsigned _x2c_gensym_macro_cursor_9 = 0;
+    Var _x2c_gensym_macro_cursor_output_9;
+    Var _x2c_gensym_macro_cursor_output_10;
+    while(Map_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_9), &(_x2c_gensym_macro_cursor_output_9), &(_x2c_gensym_macro_cursor_output_10))){
+      fact = Var_fact(_x2c_gensym_macro_cursor_output_10);
       fact -> dead = 0;
     }
 
@@ -3014,7 +2578,7 @@ static int f4_walk____region_call(Walk * w, String callee, List arguments){
 }
 
 static int f4_walk____moves_whole(Walk * w, String callee, Var value){
-  return ! String_equal(callee, _1248) || _value_class(&((* w)), List_type(_expression_type(value))) != 7659271582052;
+  return ! String_equal(callee, _873) || _value_class(&((* w)), List_type(_expression_type(value))) != 7659271582052;
 }
 
 static void f4_walk____walk_defer(Walk * w, Var body){
@@ -3030,7 +2594,7 @@ static void f4_walk____walk_defer(Walk * w, Var body){
       .values = _x2c_gensym_match_values_4, .capacity = 1
     }
     ;
-    if(! _x2c_gensym_match_none_28){List _x2c_gensym_match_at_167, _x2c_gensym_match_at_168; int _x2c_gensym_match_root_3 =(Macro_case_start(_x2c_gensym_match_expr_34, 41184168, & _x2c_gensym_match_cursor_4)); if(_x2c_gensym_match_root_3 < 0) _x2c_gensym_match_root_3 = Macro_case_root(_x2c_gensym_match_expr_34, _1245, _1247, 1, & _x2c_gensym_match_cursor_4, & _x2c_gensym_match_capture_4); if(_x2c_gensym_match_root_3 == 1 || _x2c_gensym_match_root_3 == 2 &&(_x2c_gensym_match_cursor_4 && _x2c_gensym_match_cursor_4 ->car.u64 == 9224497936802802600ULL &&(_x2c_gensym_match_at_167 = _x2c_gensym_match_cursor_4 ->cdr) &&(_x2c_gensym_match_values_4[0] = _x2c_gensym_match_at_167 ->car, 1) && !(_x2c_gensym_match_at_168 = _x2c_gensym_match_at_167 ->cdr))){Var x2c_match_value_0 =(_x2c_gensym_match_values_4[0]);
+    if(! _x2c_gensym_match_none_28){List _x2c_gensym_match_at_167, _x2c_gensym_match_at_168; int _x2c_gensym_match_root_3 =(Macro_case_start(_x2c_gensym_match_expr_34, 41184168, & _x2c_gensym_match_cursor_4)); if(_x2c_gensym_match_root_3 < 0) _x2c_gensym_match_root_3 = Macro_case_root(_x2c_gensym_match_expr_34, _870, _872, 1, & _x2c_gensym_match_cursor_4, & _x2c_gensym_match_capture_4); if(_x2c_gensym_match_root_3 == 1 || _x2c_gensym_match_root_3 == 2 &&(_x2c_gensym_match_cursor_4 && _x2c_gensym_match_cursor_4 ->car.u64 == 9224497936802802600ULL &&(_x2c_gensym_match_at_167 = _x2c_gensym_match_cursor_4 ->cdr) &&(_x2c_gensym_match_values_4[0] = _x2c_gensym_match_at_167 ->car, 1) && !(_x2c_gensym_match_at_168 = _x2c_gensym_match_at_167 ->cdr))){Var x2c_match_value_0 =(_x2c_gensym_match_values_4[0]);
     {
       Var expression;
       expression = x2c_match_value_0;
@@ -3091,7 +2655,7 @@ static int f4_walk____note_restored(Walk * w, Var body){
     }
     ;
     if(! _x2c_gensym_match_none_30){List _x2c_gensym_match_at_171, _x2c_gensym_match_at_172;
-    int _x2c_gensym_match_root_4 =(Macro_case_start(_x2c_gensym_match_expr_36, 41184168, & _x2c_gensym_match_cursor_5)); if(_x2c_gensym_match_root_4 < 0) _x2c_gensym_match_root_4 = Macro_case_root(_x2c_gensym_match_expr_36, _1245, _1247, 1, & _x2c_gensym_match_cursor_5, & _x2c_gensym_match_capture_5); if(_x2c_gensym_match_root_4 == 1 || _x2c_gensym_match_root_4 == 2 &&(_x2c_gensym_match_cursor_5 && _x2c_gensym_match_cursor_5 ->car.u64 == 9224497936802802600ULL &&(_x2c_gensym_match_at_171 = _x2c_gensym_match_cursor_5 ->cdr) &&(_x2c_gensym_match_values_5[0] = _x2c_gensym_match_at_171 ->car, 1) && !(_x2c_gensym_match_at_172 = _x2c_gensym_match_at_171 ->cdr))){Var x2c_match_value_0 =(_x2c_gensym_match_values_5[0]);
+    int _x2c_gensym_match_root_4 =(Macro_case_start(_x2c_gensym_match_expr_36, 41184168, & _x2c_gensym_match_cursor_5)); if(_x2c_gensym_match_root_4 < 0) _x2c_gensym_match_root_4 = Macro_case_root(_x2c_gensym_match_expr_36, _870, _872, 1, & _x2c_gensym_match_cursor_5, & _x2c_gensym_match_capture_5); if(_x2c_gensym_match_root_4 == 1 || _x2c_gensym_match_root_4 == 2 &&(_x2c_gensym_match_cursor_5 && _x2c_gensym_match_cursor_5 ->car.u64 == 9224497936802802600ULL &&(_x2c_gensym_match_at_171 = _x2c_gensym_match_cursor_5 ->cdr) &&(_x2c_gensym_match_values_5[0] = _x2c_gensym_match_at_171 ->car, 1) && !(_x2c_gensym_match_at_172 = _x2c_gensym_match_at_171 ->cdr))){Var x2c_match_value_0 =(_x2c_gensym_match_values_5[0]);
     {
       Var expression;
       expression = x2c_match_value_0;
@@ -3145,11 +2709,11 @@ static void f4_walk____note_deferred_stores(Walk * w, Var node){
     children = x2c_match_list_0;
     {
       Var child;
-      List _x2c_gensym_macro_object_13 = children;
-      List _x2c_gensym_macro_cursor_13 = _x2c_gensym_macro_object_13;
-      Var _x2c_gensym_macro_cursor_output_14;
-      while(List_try_next(_x2c_gensym_macro_object_13, &(_x2c_gensym_macro_cursor_13), &(_x2c_gensym_macro_cursor_output_14))){
-        child = _x2c_gensym_macro_cursor_output_14;
+      List _x2c_gensym_macro_object_10 = children;
+      List _x2c_gensym_macro_cursor_10 = _x2c_gensym_macro_object_10;
+      Var _x2c_gensym_macro_cursor_output_11;
+      while(List_try_next(_x2c_gensym_macro_object_10, &(_x2c_gensym_macro_cursor_10), &(_x2c_gensym_macro_cursor_output_11))){
+        child = _x2c_gensym_macro_cursor_output_11;
         f4_walk____note_deferred_stores(&((* w)), child);
       }
 
@@ -3319,11 +2883,11 @@ static void f4_walk____declare(Walk * w, Var specifiers, List bindings){
   if(Var_contains(specifiers, Symbol_var(1317118534)) || Var_contains(specifiers, Symbol_var(387198108))){
     {
       List item;
-      List _x2c_gensym_macro_object_14 = bindings;
-      List _x2c_gensym_macro_cursor_14 = _x2c_gensym_macro_object_14;
-      Var _x2c_gensym_macro_cursor_output_15;
-      while(List_try_next(_x2c_gensym_macro_object_14, &(_x2c_gensym_macro_cursor_14), &(_x2c_gensym_macro_cursor_output_15))){
-        item = Var_list_payload(_x2c_gensym_macro_cursor_output_15);
+      List _x2c_gensym_macro_object_11 = bindings;
+      List _x2c_gensym_macro_cursor_11 = _x2c_gensym_macro_object_11;
+      Var _x2c_gensym_macro_cursor_output_12;
+      while(List_try_next(_x2c_gensym_macro_object_11, &(_x2c_gensym_macro_cursor_11), &(_x2c_gensym_macro_cursor_output_12))){
+        item = Var_list_payload(_x2c_gensym_macro_cursor_output_12);
         {
           List _x2c_gensym_match_expr_42 = item;
           {List _x2c_gensym_match_at_183, _x2c_gensym_match_at_184, _x2c_gensym_match_at_185, _x2c_gensym_match_at_186, _x2c_gensym_match_at_187, _x2c_gensym_match_at_188, _x2c_gensym_match_at_189, _x2c_gensym_match_at_190; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_42 && _x2c_gensym_match_expr_42 ->car.u64 == 9224497936761619424ULL &&(_x2c_gensym_match_at_183 = _x2c_gensym_match_expr_42 ->cdr) && _x2c_gensym_match_at_183 ->car.u64 == 9224497936761618555ULL &&(_x2c_gensym_match_at_184 = _x2c_gensym_match_at_183 ->cdr) &&(Var_is(_x2c_gensym_match_at_184 -> car, 806120) &&(_x2c_gensym_match_at_185 = Var_list_payload(_x2c_gensym_match_at_184 -> car), 1)) && _x2c_gensym_match_at_185 && _x2c_gensym_match_at_185 ->car.u64 == 9224497936761768840ULL &&(_x2c_gensym_match_at_186 = _x2c_gensym_match_at_185 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_186 ->car, 1) &&(_x2c_gensym_match_at_187 = _x2c_gensym_match_at_186 ->cdr) && !(_x2c_gensym_match_at_188 = _x2c_gensym_match_at_187 ->cdr) &&(_x2c_gensym_match_at_189 = _x2c_gensym_match_at_184 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_189 ->car, 1) && !(_x2c_gensym_match_at_190 = _x2c_gensym_match_at_189 ->cdr)){
@@ -3333,7 +2897,7 @@ static void f4_walk____declare(Walk * w, Var specifiers, List bindings){
             value = x2c_match_value_1;
             {
               f4_walk____scan(&((* w)), value, 0);
-              _flow(&((* w)), value, Var_type(Map_getindex(types, List_var(cons(_462, cons(name, NULL))))), 1317118534, NULL);
+              _flow(&((* w)), value, Var_type(Map_getindex(types, List_var(cons(_88, cons(name, NULL))))), 1317118534, NULL);
             }
 
           }
@@ -3349,11 +2913,11 @@ static void f4_walk____declare(Walk * w, Var specifiers, List bindings){
 }
 {
   List item;
-  List _x2c_gensym_macro_object_15 = bindings;
-  List _x2c_gensym_macro_cursor_15 = _x2c_gensym_macro_object_15;
-  Var _x2c_gensym_macro_cursor_output_16;
-  while(List_try_next(_x2c_gensym_macro_object_15, &(_x2c_gensym_macro_cursor_15), &(_x2c_gensym_macro_cursor_output_16))){
-    item = Var_list_payload(_x2c_gensym_macro_cursor_output_16);
+  List _x2c_gensym_macro_object_12 = bindings;
+  List _x2c_gensym_macro_cursor_12 = _x2c_gensym_macro_object_12;
+  Var _x2c_gensym_macro_cursor_output_13;
+  while(List_try_next(_x2c_gensym_macro_object_12, &(_x2c_gensym_macro_cursor_12), &(_x2c_gensym_macro_cursor_output_13))){
+    item = Var_list_payload(_x2c_gensym_macro_cursor_output_13);
     {
       List _x2c_gensym_match_expr_43 = item;
       switch(_x2c_gensym_match_expr_43 ? _x2c_gensym_match_expr_43 -> car.u64 : 0){
@@ -3362,7 +2926,7 @@ static void f4_walk____declare(Walk * w, Var specifiers, List bindings){
           name = x2c_match_value_0;
           Var value;
           value = x2c_match_value_1;
-          f4_walk____declare_initialized(&((* w)), Var_list_payload(name), value, Var_type(Map_getindex(types, List_var(cons(_462, cons(name, NULL))))));
+          f4_walk____declare_initialized(&((* w)), Var_list_payload(name), value, Var_type(Map_getindex(types, List_var(cons(_88, cons(name, NULL))))));
         }
         break;}} case 9224497936761768840ULL :{List _x2c_gensym_match_at_191, _x2c_gensym_match_at_192, _x2c_gensym_match_at_193, _x2c_gensym_match_at_194, _x2c_gensym_match_at_195, _x2c_gensym_match_at_196, _x2c_gensym_match_at_197; Var x2c_match_value_0; if(_x2c_gensym_match_expr_43 && _x2c_gensym_match_expr_43 ->car.u64 == 9224497936761768840ULL &&(_x2c_gensym_match_at_191 = _x2c_gensym_match_expr_43 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_191 ->car, 1) &&((Var_is(_x2c_gensym_match_at_191 -> car, 806120) &&(_x2c_gensym_match_at_192 = Var_list_payload(_x2c_gensym_match_at_191 -> car), 1)) && _x2c_gensym_match_at_192 && _x2c_gensym_match_at_192 ->car.u64 == 9224497941690207118ULL &&(_x2c_gensym_match_at_193 = _x2c_gensym_match_at_192 ->cdr) &&(_x2c_gensym_match_at_194 = _x2c_gensym_match_at_193 ->cdr) && !(_x2c_gensym_match_at_195 = _x2c_gensym_match_at_194 ->cdr)) &&(_x2c_gensym_match_at_196 = _x2c_gensym_match_at_191 ->cdr) && !(_x2c_gensym_match_at_197 = _x2c_gensym_match_at_196 ->cdr)){{
           Var name;
@@ -3405,9 +2969,9 @@ static int f4_walk____scan_call_node(Walk * w, Var node){
       break;
       }} if(! _x2c_gensym_match_none_34){List _x2c_gensym_match_at_203, _x2c_gensym_match_at_204; if(_x2c_gensym_match_expr_44 && _x2c_gensym_match_expr_44 ->car.u64 == 9224497936762048842ULL &&(_x2c_gensym_match_at_203 = _x2c_gensym_match_expr_44 ->cdr) && _x2c_gensym_match_at_203 ->car.u64 == 9224497936762698712ULL && !(_x2c_gensym_match_at_204 = _x2c_gensym_match_at_203 ->cdr)){f4_walk____end(&((* w)), List_car(arguments), NULL, 13773128);
       break;
-      }} if(! _x2c_gensym_match_none_34){List _x2c_gensym_match_at_203, _x2c_gensym_match_at_204; if(_x2c_gensym_match_expr_44 && _x2c_gensym_match_expr_44 ->car.u64 == 9224497936762048842ULL &&(_x2c_gensym_match_at_203 = _x2c_gensym_match_expr_44 ->cdr) && _x2c_gensym_match_at_203 ->car.u64 == 9224497936801692682ULL && !(_x2c_gensym_match_at_204 = _x2c_gensym_match_at_203 ->cdr)){f4_walk____end(&((* w)), List_car(arguments), _1249, 13773128);
+      }} if(! _x2c_gensym_match_none_34){List _x2c_gensym_match_at_203, _x2c_gensym_match_at_204; if(_x2c_gensym_match_expr_44 && _x2c_gensym_match_expr_44 ->car.u64 == 9224497936762048842ULL &&(_x2c_gensym_match_at_203 = _x2c_gensym_match_expr_44 ->cdr) && _x2c_gensym_match_at_203 ->car.u64 == 9224497936801692682ULL && !(_x2c_gensym_match_at_204 = _x2c_gensym_match_at_203 ->cdr)){f4_walk____end(&((* w)), List_car(arguments), _874, 13773128);
       break;
-      }} case 9224497936764527558ULL : if(! _x2c_gensym_match_none_34){List _x2c_gensym_match_at_203, _x2c_gensym_match_at_204; if(_x2c_gensym_match_expr_44 && _x2c_gensym_match_expr_44 ->car.u64 == 9224497936764527558ULL &&(_x2c_gensym_match_at_203 = _x2c_gensym_match_expr_44 ->cdr) && _x2c_gensym_match_at_203 ->car.u64 == 9224497936789909832ULL && !(_x2c_gensym_match_at_204 = _x2c_gensym_match_at_203 ->cdr)){f4_walk____end(&((* w)), List_car(arguments), _1250, 28291400);
+      }} case 9224497936764527558ULL : if(! _x2c_gensym_match_none_34){List _x2c_gensym_match_at_203, _x2c_gensym_match_at_204; if(_x2c_gensym_match_expr_44 && _x2c_gensym_match_expr_44 ->car.u64 == 9224497936764527558ULL &&(_x2c_gensym_match_at_203 = _x2c_gensym_match_expr_44 ->cdr) && _x2c_gensym_match_at_203 ->car.u64 == 9224497936789909832ULL && !(_x2c_gensym_match_at_204 = _x2c_gensym_match_at_203 ->cdr)){f4_walk____end(&((* w)), List_car(arguments), _875, 28291400);
       break;
       }} default:{if(String_truth(callee)) f4_walk____scan_call(&((* w)), node, callee, arguments);
       break;
@@ -3438,8 +3002,8 @@ static void f4_walk____end(Walk * w, Var argument, String op, Symbol how){
 
 }
 if(String_truth(op) &&(literal ||(storage &&(storage -> region ==(* w).frame || storage -> born == 2)))){
-  String subject = literal ? _1251 : _subject(&((* w)), argument, named, storage);
-  _warn(&((* w)), 139920314698, (* w).origin, String_join(NULL, cons(String_var(op), cons(String_var(_1252), cons(String_var(subject), cons(String_var(_1253), NULL))))), cons(String_var(_1254), cons(String_var(_1255), NULL)));
+  String subject = literal ? _876 : _subject(&((* w)), argument, named, storage);
+  _warn(&((* w)), 139920314698, (* w).origin, String_join(NULL, cons(String_var(op), cons(String_var(_877), cons(String_var(subject), cons(String_var(_878), NULL))))), cons(String_var(_879), cons(String_var(_880), NULL)));
 }
 Fact fact = _fact_of(&((* w)), argument, NULL);
 if(! fact || fact -> depth !=(* w).depth) return;
@@ -3452,13 +3016,13 @@ static void f4_walk____scan_call(Walk * w, Var call, String callee, List argumen
   List types = _parameter_types(call);
   {
     List row;
-    Iter _x2c_gensym_macro_iterator_16 = Var_iter(List_cadr(_summary(&((* w)), callee)), &(struct Iter){
+    Iter _x2c_gensym_macro_iterator_13 = Var_iter(List_cadr(_summary(&((* w)), callee)), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_16;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_16, &(_x2c_gensym_macro_item_16))){
-      row = Var_list_payload(_x2c_gensym_macro_item_16);
+    Var _x2c_gensym_macro_item_13;
+    while(Iter_try_next(_x2c_gensym_macro_iterator_13, &(_x2c_gensym_macro_item_13))){
+      row = Var_list_payload(_x2c_gensym_macro_item_13);
       {
         List _x2c_gensym_destructure_3 = row;
         Var source = List_getindex(_x2c_gensym_destructure_3, 0);
@@ -3546,13 +3110,13 @@ static void f4_walk____scan_ident(Walk * w, Var binding){
   Region cleanup = _cleanup(fact -> acquired);
   if(((* w).audit ||(* w).strict) &&(_closed(fact -> region) || _closed(fact -> other) ||(cleanup && cleanup -> closed))){
     String name = Ast_binding_spelling(Var_list_payload(binding));
-    _warn(&((* w)), 1218923484, (* w).origin, String_join(NULL, cons(String_var(_1059), cons(String_var(name), cons(String_var(_1256), NULL)))), NULL);
+    _warn(&((* w)), 1218923484, (* w).origin, String_join(NULL, cons(String_var(_684), cons(String_var(name), cons(String_var(_881), NULL)))), NULL);
     return;
   }
   if(! fact -> dead) return;
   String name = Ast_binding_spelling(Var_list_payload(binding));
-  String ended = fact -> dead == 28291400 ? _1257 : _1258;
-  _warn(&((* w)), 84949284065610, (* w).origin, String_join(NULL, cons(String_var(_1059), cons(String_var(name), cons(String_var(_1259), cons(String_var(ended), NULL))))), NULL);
+  String ended = fact -> dead == 28291400 ? _882 : _883;
+  _warn(&((* w)), 84949284065610, (* w).origin, String_join(NULL, cons(String_var(_684), cons(String_var(name), cons(String_var(_884), cons(String_var(ended), NULL))))), NULL);
   fact -> dead = 0;
 }
 
@@ -3575,11 +3139,11 @@ static void f4_walk____scan_children(Walk * w, List children){
   int start = Array_len((* w).pending);
   {
     Var child;
-    List _x2c_gensym_macro_object_17 = children;
-    List _x2c_gensym_macro_cursor_17 = _x2c_gensym_macro_object_17;
-    Var _x2c_gensym_macro_cursor_output_17;
-    while(List_try_next(_x2c_gensym_macro_object_17, &(_x2c_gensym_macro_cursor_17), &(_x2c_gensym_macro_cursor_output_17))){
-      child = _x2c_gensym_macro_cursor_output_17;
+    List _x2c_gensym_macro_object_14 = children;
+    List _x2c_gensym_macro_cursor_14 = _x2c_gensym_macro_object_14;
+    Var _x2c_gensym_macro_cursor_output_14;
+    while(List_try_next(_x2c_gensym_macro_object_14, &(_x2c_gensym_macro_cursor_14), &(_x2c_gensym_macro_cursor_output_14))){
+      child = _x2c_gensym_macro_cursor_output_14;
       Array_push((* w).pending, child);
     }
 
@@ -3628,11 +3192,11 @@ void Compiler_check_regions(Compiler c, List ast){
   int origin = c -> origin;
   {
     List warning;
-    Array _x2c_gensym_macro_object_18 = w.warnings;
-    int _x2c_gensym_macro_cursor_18 = 0;
-    Var _x2c_gensym_macro_cursor_output_18;
-    while(Array_try_next(_x2c_gensym_macro_object_18, &(_x2c_gensym_macro_cursor_18), &(_x2c_gensym_macro_cursor_output_18))){
-      warning = Var_list_payload(_x2c_gensym_macro_cursor_output_18);
+    Array _x2c_gensym_macro_object_15 = w.warnings;
+    int _x2c_gensym_macro_cursor_15 = 0;
+    Var _x2c_gensym_macro_cursor_output_15;
+    while(Array_try_next(_x2c_gensym_macro_object_15, &(_x2c_gensym_macro_cursor_15), &(_x2c_gensym_macro_cursor_output_15))){
+      warning = Var_list_payload(_x2c_gensym_macro_cursor_output_15);
       {
         List _x2c_gensym_destructure_4 = warning;
         Symbol code = Var_symbol(List_getindex(_x2c_gensym_destructure_4, 0));
@@ -3663,7 +3227,7 @@ void Compiler_check_meta_regions(Compiler c, List fn){
       {
         String name = Var_as_string(_x2c_gensym_match_value_9);
         {
-          Map_setindex(c -> meta_regions, String_var(name), List_var(_108));
+          Map_setindex(c -> meta_regions, String_var(name), List_var(_5));
         }
 
       }
@@ -3721,11 +3285,11 @@ Map Compiler_audit_regions(Compiler c, List ast, Map seed, Map effects, Array fi
   f8_analysis____fixpoint(&(w), ast);
   {
     List finding;
-    Array _x2c_gensym_macro_object_19 = w.warnings;
-    int _x2c_gensym_macro_cursor_19 = 0;
-    Var _x2c_gensym_macro_cursor_output_19;
-    while(Array_try_next(_x2c_gensym_macro_object_19, &(_x2c_gensym_macro_cursor_19), &(_x2c_gensym_macro_cursor_output_19))){
-      finding = Var_list_payload(_x2c_gensym_macro_cursor_output_19);
+    Array _x2c_gensym_macro_object_16 = w.warnings;
+    int _x2c_gensym_macro_cursor_16 = 0;
+    Var _x2c_gensym_macro_cursor_output_16;
+    while(Array_try_next(_x2c_gensym_macro_object_16, &(_x2c_gensym_macro_cursor_16), &(_x2c_gensym_macro_cursor_output_16))){
+      finding = Var_list_payload(_x2c_gensym_macro_cursor_output_16);
       Array_push(findings, List_var(finding));
     }
 
@@ -3753,12 +3317,12 @@ static void f8_analysis____fixpoint(Walk * w, List ast){
       f8_analysis____collect_functions((* w).c, List_var(ast), functions);
       {
         List function;
-        Array _x2c_gensym_macro_object_20 = functions;
-        int _x2c_gensym_macro_cursor_20 = 0;
-        Var _x2c_gensym_macro_cursor_output_20;
-        while(Array_try_next(_x2c_gensym_macro_object_20, &(_x2c_gensym_macro_cursor_20), &(_x2c_gensym_macro_cursor_output_20))){
-          function = Var_list_payload(_x2c_gensym_macro_cursor_output_20);
-          if(Var_is_void(Map_getindex((* w).summaries, List_car(function)))) Map_setindex((* w).summaries, List_car(function), List_var(_108));
+        Array _x2c_gensym_macro_object_17 = functions;
+        int _x2c_gensym_macro_cursor_17 = 0;
+        Var _x2c_gensym_macro_cursor_output_17;
+        while(Array_try_next(_x2c_gensym_macro_object_17, &(_x2c_gensym_macro_cursor_17), &(_x2c_gensym_macro_cursor_output_17))){
+          function = Var_list_payload(_x2c_gensym_macro_cursor_output_17);
+          if(Var_is_void(Map_getindex((* w).summaries, List_car(function)))) Map_setindex((* w).summaries, List_car(function), List_var(_5));
         }
 
       }
@@ -3799,18 +3363,18 @@ static void f8_analysis____fixpoint(Walk * w, List ast){
           (* w).warnings = Array_new();
           {
             Array warnings;
-            Array _x2c_gensym_macro_object_22 = found;
-            int _x2c_gensym_macro_cursor_22 = 0;
-            Var _x2c_gensym_macro_cursor_output_22;
-            while(Array_try_next(_x2c_gensym_macro_object_22, &(_x2c_gensym_macro_cursor_22), &(_x2c_gensym_macro_cursor_output_22))){
-              warnings = Var_array_payload(_x2c_gensym_macro_cursor_output_22);
+            Array _x2c_gensym_macro_object_19 = found;
+            int _x2c_gensym_macro_cursor_19 = 0;
+            Var _x2c_gensym_macro_cursor_output_19;
+            while(Array_try_next(_x2c_gensym_macro_object_19, &(_x2c_gensym_macro_cursor_19), &(_x2c_gensym_macro_cursor_output_19))){
+              warnings = Var_array_payload(_x2c_gensym_macro_cursor_output_19);
               {
                 List warning;
-                Array _x2c_gensym_macro_object_21 = warnings;
-                int _x2c_gensym_macro_cursor_21 = 0;
-                Var _x2c_gensym_macro_cursor_output_21;
-                while(Array_try_next(_x2c_gensym_macro_object_21, &(_x2c_gensym_macro_cursor_21), &(_x2c_gensym_macro_cursor_output_21))){
-                  warning = Var_list_payload(_x2c_gensym_macro_cursor_output_21);
+                Array _x2c_gensym_macro_object_18 = warnings;
+                int _x2c_gensym_macro_cursor_18 = 0;
+                Var _x2c_gensym_macro_cursor_output_18;
+                while(Array_try_next(_x2c_gensym_macro_object_18, &(_x2c_gensym_macro_cursor_18), &(_x2c_gensym_macro_cursor_output_18))){
+                  warning = Var_list_payload(_x2c_gensym_macro_cursor_output_18);
                   Array_push((* w).warnings, List_var(warning));
                 }
 
@@ -3850,11 +3414,11 @@ static void f8_analysis____collect_functions(Compiler c, Var node, Array found){
           Array parameters = Array_new();
           {
             List row;
-            List _x2c_gensym_macro_object_23 = rows;
-            List _x2c_gensym_macro_cursor_23 = _x2c_gensym_macro_object_23;
-            Var _x2c_gensym_macro_cursor_output_23;
-            while(List_try_next(_x2c_gensym_macro_object_23, &(_x2c_gensym_macro_cursor_23), &(_x2c_gensym_macro_cursor_output_23))){
-              row = Var_list_payload(_x2c_gensym_macro_cursor_output_23);
+            List _x2c_gensym_macro_object_20 = rows;
+            List _x2c_gensym_macro_cursor_20 = _x2c_gensym_macro_object_20;
+            Var _x2c_gensym_macro_cursor_output_20;
+            while(List_try_next(_x2c_gensym_macro_object_20, &(_x2c_gensym_macro_cursor_20), &(_x2c_gensym_macro_cursor_output_20))){
+              row = Var_list_payload(_x2c_gensym_macro_cursor_output_20);
               {
                 List _x2c_gensym_match_expr_51 = row;
                 {List _x2c_gensym_match_at_242, _x2c_gensym_match_at_243, _x2c_gensym_match_at_244, _x2c_gensym_match_at_245, _x2c_gensym_match_at_246, _x2c_gensym_match_at_247, _x2c_gensym_match_at_248; Var x2c_match_value_0; if(_x2c_gensym_match_expr_51 && _x2c_gensym_match_expr_51 ->car.u64 == 9224497936795275354ULL &&(_x2c_gensym_match_at_242 = _x2c_gensym_match_expr_51 ->cdr) &&(_x2c_gensym_match_at_243 = _x2c_gensym_match_at_242 ->cdr) &&(Var_is(_x2c_gensym_match_at_243 -> car, 806120) &&(_x2c_gensym_match_at_244 = Var_list_payload(_x2c_gensym_match_at_243 -> car), 1)) && _x2c_gensym_match_at_244 && _x2c_gensym_match_at_244 ->car.u64 == 9224497936761768840ULL &&(_x2c_gensym_match_at_245 = _x2c_gensym_match_at_244 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_245 ->car, 1) &&(_x2c_gensym_match_at_246 = _x2c_gensym_match_at_245 ->cdr) && !(_x2c_gensym_match_at_247 = _x2c_gensym_match_at_246 ->cdr) && !(_x2c_gensym_match_at_248 = _x2c_gensym_match_at_243 ->cdr)){
@@ -3871,7 +3435,7 @@ static void f8_analysis____collect_functions(Compiler c, Var node, Array found){
 
         }
         Array_push(found, List_var(({
-          Var _x2c_gensym_literal_part_6 = String_var(name);  Var _x2c_gensym_literal_part_7 = List_var(Array_list_free(parameters));  cons(_x2c_gensym_literal_part_6, cons(_x2c_gensym_literal_part_7, cons(body, cons(binding, NULL))));
+          Var _x2c_gensym_literal_part_4 = String_var(name);  Var _x2c_gensym_literal_part_5 = List_var(Array_list_free(parameters));  cons(_x2c_gensym_literal_part_4, cons(_x2c_gensym_literal_part_5, cons(body, cons(binding, NULL))));
         }
         )));
       }
@@ -3883,11 +3447,11 @@ static void f8_analysis____collect_functions(Compiler c, Var node, Array found){
       children = x2c_match_list_0;
       {
         Var child;
-        List _x2c_gensym_macro_object_24 = children;
-        List _x2c_gensym_macro_cursor_24 = _x2c_gensym_macro_object_24;
-        Var _x2c_gensym_macro_cursor_output_24;
-        while(List_try_next(_x2c_gensym_macro_object_24, &(_x2c_gensym_macro_cursor_24), &(_x2c_gensym_macro_cursor_output_24))){
-          child = _x2c_gensym_macro_cursor_output_24;
+        List _x2c_gensym_macro_object_21 = children;
+        List _x2c_gensym_macro_cursor_21 = _x2c_gensym_macro_object_21;
+        Var _x2c_gensym_macro_cursor_output_21;
+        while(List_try_next(_x2c_gensym_macro_object_21, &(_x2c_gensym_macro_cursor_21), &(_x2c_gensym_macro_cursor_output_21))){
+          child = _x2c_gensym_macro_cursor_output_21;
           f8_analysis____collect_functions(c, child, found);
         }
 
@@ -3904,11 +3468,11 @@ static void f8_analysis____collect_functions(Compiler c, Var node, Array found){
 static void f8_analysis____verify_contracts(Walk * w, Array functions){
   {
     List function;
-    Array _x2c_gensym_macro_object_25 = functions;
-    int _x2c_gensym_macro_cursor_25 = 0;
-    Var _x2c_gensym_macro_cursor_output_25;
-    while(Array_try_next(_x2c_gensym_macro_object_25, &(_x2c_gensym_macro_cursor_25), &(_x2c_gensym_macro_cursor_output_25))){
-      function = Var_list_payload(_x2c_gensym_macro_cursor_output_25);
+    Array _x2c_gensym_macro_object_22 = functions;
+    int _x2c_gensym_macro_cursor_22 = 0;
+    Var _x2c_gensym_macro_cursor_output_22;
+    while(Array_try_next(_x2c_gensym_macro_object_22, &(_x2c_gensym_macro_cursor_22), &(_x2c_gensym_macro_cursor_output_22))){
+      function = Var_list_payload(_x2c_gensym_macro_cursor_output_22);
       {
         List _x2c_gensym_destructure_6 = function;
         String name = Var_as_string(List_getindex(_x2c_gensym_destructure_6, 0));
@@ -3946,18 +3510,18 @@ static void f8_analysis____verify_contracts(Walk * w, Array functions){
                       if(! site) site = at;
                       List location = at ? Compiler_origin_location((* w).c, at) : NULL;
                       if(List_truth(location)){
-                        String declared_at = String_join(NULL, cons(String_var(_1260), cons(String_var(int_str(Var_int(List_assoc(location, Symbol_var(805770))))), NULL)));
+                        String declared_at = String_join(NULL, cons(String_var(_885), cons(String_var(int_str(Var_int(List_assoc(location, Symbol_var(805770))))), NULL)));
                         extra = cons(String_var(declared_at), NULL);
                       }
 
                     }
                     (* w).function = name;
-                    List inferred = cons(_53, cons(int_var(inferred_owner), cons(List_var(inferred_sinks), NULL)));
-                    _warn(&((* w)), 1218923484, site, String_join(NULL, cons(String_var(_1059), cons(String_var(name), cons(String_var(_1261), NULL)))), ({
-                      Var _x2c_gensym_literal_part_10 = String_var(({
-                        Var _x2c_gensym_literal_part_8 = String_var(Var_repr(declared));  Var _x2c_gensym_literal_part_9 = String_var(List_repr(inferred));  String_join(NULL, cons(String_var(_1262), cons(_x2c_gensym_literal_part_8, cons(String_var(_1263), cons(_x2c_gensym_literal_part_9, NULL)))));
+                    List inferred = cons(_1, cons(int_var(inferred_owner), cons(List_var(inferred_sinks), NULL)));
+                    _warn(&((* w)), 1218923484, site, String_join(NULL, cons(String_var(_684), cons(String_var(name), cons(String_var(_886), NULL)))), ({
+                      Var _x2c_gensym_literal_part_8 = String_var(({
+                        Var _x2c_gensym_literal_part_6 = String_var(Var_repr(declared));  Var _x2c_gensym_literal_part_7 = String_var(List_repr(inferred));  String_join(NULL, cons(String_var(_887), cons(_x2c_gensym_literal_part_6, cons(String_var(_888), cons(_x2c_gensym_literal_part_7, NULL)))));
                       }
-                      ));  cons(_x2c_gensym_literal_part_10, extra);
+                      ));  cons(_x2c_gensym_literal_part_8, extra);
                     }
                     ));
                   }
@@ -3987,11 +3551,11 @@ static int f8_analysis____contract_satisfied(int inferred_owner, List inferred_s
 static int f8_analysis____sinks_within(List inferred, List declared){
   {
     List row;
-    List _x2c_gensym_macro_object_26 = inferred;
-    List _x2c_gensym_macro_cursor_26 = _x2c_gensym_macro_object_26;
-    Var _x2c_gensym_macro_cursor_output_26;
-    while(List_try_next(_x2c_gensym_macro_object_26, &(_x2c_gensym_macro_cursor_26), &(_x2c_gensym_macro_cursor_output_26))){
-      row = Var_list_payload(_x2c_gensym_macro_cursor_output_26);
+    List _x2c_gensym_macro_object_23 = inferred;
+    List _x2c_gensym_macro_cursor_23 = _x2c_gensym_macro_object_23;
+    Var _x2c_gensym_macro_cursor_output_23;
+    while(List_try_next(_x2c_gensym_macro_object_23, &(_x2c_gensym_macro_cursor_23), &(_x2c_gensym_macro_cursor_output_23))){
+      row = Var_list_payload(_x2c_gensym_macro_cursor_output_23);
       {
         if(List_contains(declared, List_var(row))) continue;
         {
@@ -4013,7 +3577,7 @@ static int f8_analysis____sinks_within(List inferred, List declared){
           Var idx;
           idx = x2c_match_value_1;
           if(List_contains(declared, List_var(({
-            Var _x2c_gensym_literal_part_11 = src;  Var _x2c_gensym_literal_part_12 = List_var(cons(_72, cons(idx, NULL)));  cons(_x2c_gensym_literal_part_11, cons(_x2c_gensym_literal_part_12, NULL));
+            Var _x2c_gensym_literal_part_9 = src;  Var _x2c_gensym_literal_part_10 = List_var(cons(_373, cons(idx, NULL)));  cons(_x2c_gensym_literal_part_9, cons(_x2c_gensym_literal_part_10, NULL));
           }
           )))) continue;
         }
@@ -4032,7 +3596,7 @@ return 1;
 List Compiler_fact(Compiler, Var);
 
 static int f8_analysis____function_origin(Compiler c, List binding){
-  List span = Compiler_fact(c, List_var(cons(_1264, cons(List_var(binding), NULL))));
+  List span = Compiler_fact(c, List_var(cons(_889, cons(List_var(binding), NULL))));
   if(List_truth(span) && c -> tokenizer){
     Token tokens = c -> tokenizer -> tokens;
     return Compiler_record_origin(c, tokens + Var_int(List_car(span)));
@@ -4059,11 +3623,11 @@ static void f8_analysis____analyze(Walk * w, List function){
   (* w).fresh = fresh;
   {
     List row;
-    List _x2c_gensym_macro_object_27 = sinks;
-    List _x2c_gensym_macro_cursor_27 = _x2c_gensym_macro_object_27;
-    Var _x2c_gensym_macro_cursor_output_27;
-    while(List_try_next(_x2c_gensym_macro_object_27, &(_x2c_gensym_macro_cursor_27), &(_x2c_gensym_macro_cursor_output_27))){
-      row = Var_list_payload(_x2c_gensym_macro_cursor_output_27);
+    List _x2c_gensym_macro_object_24 = sinks;
+    List _x2c_gensym_macro_cursor_24 = _x2c_gensym_macro_object_24;
+    Var _x2c_gensym_macro_cursor_output_24;
+    while(List_try_next(_x2c_gensym_macro_object_24, &(_x2c_gensym_macro_cursor_24), &(_x2c_gensym_macro_cursor_output_24))){
+      row = Var_list_payload(_x2c_gensym_macro_cursor_output_24);
       Map_setindex((* w).sinks, List_var(row), int_var(1));
     }
 
@@ -4071,11 +3635,11 @@ static void f8_analysis____analyze(Walk * w, List function){
   int index = 0;
   {
     List parameter;
-    List _x2c_gensym_macro_object_28 = parameters;
-    List _x2c_gensym_macro_cursor_28 = _x2c_gensym_macro_object_28;
-    Var _x2c_gensym_macro_cursor_output_28;
-    while(List_try_next(_x2c_gensym_macro_object_28, &(_x2c_gensym_macro_cursor_28), &(_x2c_gensym_macro_cursor_output_28))){
-      parameter = Var_list_payload(_x2c_gensym_macro_cursor_output_28);
+    List _x2c_gensym_macro_object_25 = parameters;
+    List _x2c_gensym_macro_cursor_25 = _x2c_gensym_macro_object_25;
+    Var _x2c_gensym_macro_cursor_output_25;
+    while(List_try_next(_x2c_gensym_macro_object_25, &(_x2c_gensym_macro_cursor_25), &(_x2c_gensym_macro_cursor_output_25))){
+      parameter = Var_list_payload(_x2c_gensym_macro_cursor_output_25);
       _new_fact(&((* w)), parameter, index ++);
     }
 
@@ -4084,19 +3648,19 @@ static void f8_analysis____analyze(Walk * w, List function){
   Array rows = Array_new();
   {
     List row;
-    Iter _x2c_gensym_macro_iterator_29 = Map_keys((* w).sinks, &(struct Iter){
+    Iter _x2c_gensym_macro_iterator_26 = Map_keys((* w).sinks, &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_29;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_29, &(_x2c_gensym_macro_item_29))){
-      row = Var_list_payload(_x2c_gensym_macro_item_29);
+    Var _x2c_gensym_macro_item_26;
+    while(Iter_try_next(_x2c_gensym_macro_iterator_26, &(_x2c_gensym_macro_item_26))){
+      row = Var_list_payload(_x2c_gensym_macro_item_26);
       Array_push(rows, List_var(row));
     }
 
   }
   List summary =({
-    Var _x2c_gensym_literal_part_13 = int_var((* w).fresh);  Var _x2c_gensym_literal_part_14 = List_var(Array_list_free(Array_sort(rows)));  cons(_x2c_gensym_literal_part_13, cons(_x2c_gensym_literal_part_14, NULL));
+    Var _x2c_gensym_literal_part_11 = int_var((* w).fresh);  Var _x2c_gensym_literal_part_12 = List_var(Array_list_free(Array_sort(rows)));  cons(_x2c_gensym_literal_part_11, cons(_x2c_gensym_literal_part_12, NULL));
   }
   ), previous = Var_list_payload(Map_getindex((* w).summaries, String_var(name)));
   if(List_equal(summary, previous)) return;
@@ -4105,13 +3669,13 @@ static void f8_analysis____analyze(Walk * w, List function){
   Var readers;
   if(Map_try_get((* w).readers, String_var(name), &(readers))){
     int reader;
-    Iter _x2c_gensym_macro_iterator_30 = Var_iter(readers, &(struct Iter){
+    Iter _x2c_gensym_macro_iterator_27 = Var_iter(readers, &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_30;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_30, &(_x2c_gensym_macro_item_30))){
-      reader = Var_int(Var_convert_at(_x2c_gensym_macro_item_30, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../src/regions/analysis.x",.function = "f8_analysis____analyze",.line = 218}; & _x2c_gensym_error_site_13; })));
+    Var _x2c_gensym_macro_item_27;
+    while(Iter_try_next(_x2c_gensym_macro_iterator_27, &(_x2c_gensym_macro_item_27))){
+      reader = Var_int(Var_convert_at(_x2c_gensym_macro_item_27, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../src/regions/analysis.x",.function = "f8_analysis____analyze",.line = 218}; & _x2c_gensym_error_site_13; })));
       Array_setindex((* w).stale, reader, int_var(1));
     }
 
@@ -4125,8 +3689,8 @@ static List _summary(Walk * w, String callee){
     int _x2c_gensym_match_none_41 = ! Var_is(_x2c_gensym_match_var_41, 806120);
     List _x2c_gensym_match_expr_55 = Var_list_payload(_x2c_gensym_match_var_41);
     switch(_x2c_gensym_match_expr_55 ? _x2c_gensym_match_expr_55 -> car.u64 : 0){
-      case 9224497936764527558ULL : if(! _x2c_gensym_match_none_41){List _x2c_gensym_match_at_259, _x2c_gensym_match_at_260; if(_x2c_gensym_match_expr_55 && _x2c_gensym_match_expr_55 ->car.u64 == 9224497936764527558ULL &&(_x2c_gensym_match_at_259 = _x2c_gensym_match_expr_55 ->cdr) && _x2c_gensym_match_at_259 ->car.u64 == 9224497936762698712ULL && !(_x2c_gensym_match_at_260 = _x2c_gensym_match_at_259 ->cdr)){return _1265;
-      break;}} if(! _x2c_gensym_match_none_41){if(_x2c_gensym_match_expr_55 && _x2c_gensym_match_expr_55 ->car.u64 == 9224497936764527558ULL){return _1266;
+      case 9224497936764527558ULL : if(! _x2c_gensym_match_none_41){List _x2c_gensym_match_at_259, _x2c_gensym_match_at_260; if(_x2c_gensym_match_expr_55 && _x2c_gensym_match_expr_55 ->car.u64 == 9224497936764527558ULL &&(_x2c_gensym_match_at_259 = _x2c_gensym_match_expr_55 ->cdr) && _x2c_gensym_match_at_259 ->car.u64 == 9224497936762698712ULL && !(_x2c_gensym_match_at_260 = _x2c_gensym_match_at_259 ->cdr)){return _891;
+      break;}} if(! _x2c_gensym_match_none_41){if(_x2c_gensym_match_expr_55 && _x2c_gensym_match_expr_55 ->car.u64 == 9224497936764527558ULL){return _893;
       break;}} case 9224497979001212082ULL : if(! _x2c_gensym_match_none_41){List _x2c_gensym_match_at_259, _x2c_gensym_match_at_260, _x2c_gensym_match_at_261; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_55 && _x2c_gensym_match_expr_55 ->car.u64 == 9224497979001212082ULL &&(_x2c_gensym_match_at_259 = _x2c_gensym_match_expr_55 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_259 ->car, 1) &&(_x2c_gensym_match_at_260 = _x2c_gensym_match_at_259 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_260 ->car, 1) && !(_x2c_gensym_match_at_261 = _x2c_gensym_match_at_260 ->cdr)){{
         Var owner;
         owner = x2c_match_value_0;
@@ -4140,7 +3704,7 @@ static List _summary(Walk * w, String callee){
   }
   f8_analysis____read(&((* w)), callee);
   Var local = Map_getindex((* w).summaries, String_var(callee));
-  return Var_list_payload(Var_is_void(local) ? List_var(_108) : local);
+  return Var_list_payload(Var_is_void(local) ? List_var(_5) : local);
 }
 
 static void f8_analysis____read(Walk * w, String callee){

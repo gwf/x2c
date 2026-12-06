@@ -15,6 +15,8 @@ typedef struct Block{
 }
 * Block;
 
+void Bytes_free(Bytes);
+
 static String _1, _0;
 
 static int _init_guard_ = 0;
@@ -136,8 +138,6 @@ void Block_cleanup(Block _x2c_gensym_macro_value_0){
   Block_free(_x2c_gensym_macro_value_0);
 }
 
-void Bytes_free(Bytes a0);
-
 void Bytes_cleanup(Bytes _x2c_gensym_macro_value_1){
   Bytes_free(_x2c_gensym_macro_value_1);
 }
@@ -149,13 +149,13 @@ void Bytes_cleanup(Bytes _x2c_gensym_macro_value_1){
 
 void Block_append_fill(Block b, const void * element, size_t count){
   if(b == NULL){
-    static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/block.x",.function = "Block_append_fill",.line = 71,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/block.x",.function = "Block_append_fill",.line = 73,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_0, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Block.append_fill")), NULL))));
     __builtin_unreachable();
   }
   if(! count) return;
   if(! element){
-    static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/block.x",.function = "Block_append_fill",.line = 73,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/block.x",.function = "Block_append_fill",.line = 75,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_1, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Block.append_fill")), NULL))));
     __builtin_unreachable();
   }
@@ -163,7 +163,7 @@ void Block_append_fill(Block b, const void * element, size_t count){
     Var _x2c_gensym_literal_part_0 = String_var(String_join(NULL, cons(String_var(String_new("Block.append_fill")), NULL)));
     Var _x2c_gensym_literal_part_1 = Var_box_ulong(count);
     {
-      static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/block.x",.function = "Block_append_fill",.line = 75,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/block.x",.function = "Block_append_fill",.line = 77,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_2, 1358596898646632, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_0, Symbol_var(7318440), _x2c_gensym_literal_part_1);
       __builtin_unreachable();
     }
@@ -172,7 +172,7 @@ void Block_append_fill(Block b, const void * element, size_t count){
   size_t length = b -> length, used = length * b -> width;
   size_t offset = _reserved_offset(b, element);
   if(offset != SIZE_MAX &&(offset > used || b -> width > used - offset)){
-    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/block.x",.function = "Block_append_fill",.line = 79,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/block.x",.function = "Block_append_fill",.line = 81,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_3, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Block.append_fill")), NULL))));
     __builtin_unreachable();
   }
@@ -184,7 +184,7 @@ void Block_append_fill(Block b, const void * element, size_t count){
 
 void Block_append(Block b, const void * source, size_t count){
   if(b == NULL){
-    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/block.x",.function = "Block_append",.line = 116,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/block.x",.function = "Block_append",.line = 118,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_4, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Block.append")), NULL))));
     __builtin_unreachable();
   }
@@ -195,7 +195,7 @@ void Block_append(Block b, const void * source, size_t count){
 
 void Block_reserve(Block block, size_t minimum){
   if(block == NULL){
-    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/block.x",.function = "Block_reserve",.line = 143,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/block.x",.function = "Block_reserve",.line = 145,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_5, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Block.reserve")), NULL))));
     __builtin_unreachable();
   }
@@ -209,7 +209,7 @@ void Block_reserve(Block block, size_t minimum){
       Var _x2c_gensym_literal_part_3 = Var_box_ulong(width);
       Var _x2c_gensym_literal_part_4 = Var_box_ulong(cap);
       {
-        static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/block.x",.function = "Block_reserve",.line = 149,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/block.x",.function = "Block_reserve",.line = 151,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_6, 1358596898646632, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_2, Symbol_var(48833808), _x2c_gensym_literal_part_3, Symbol_var(209381969202), _x2c_gensym_literal_part_4);
         __builtin_unreachable();
       }
@@ -242,7 +242,7 @@ Bytes Bytes_new(size_t width){
 
 Block Block_new(size_t width){
   if(! width){
-    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/block.x",.function = "Block_new",.line = 240,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/block.x",.function = "Block_new",.line = 242,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_7, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Block.new")), NULL))));
     __builtin_unreachable();
   }
@@ -256,7 +256,7 @@ Block Block_new(size_t width){
     Var _x2c_gensym_literal_part_5 = String_var(String_join(NULL, cons(String_var(String_new("Block.new")), NULL)));
     Var _x2c_gensym_literal_part_6 = Var_box_ulong(width);
     {
-      static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/block.x",.function = "Block_new",.line = 244,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/block.x",.function = "Block_new",.line = 246,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_8, 1358596898646632, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_5, Symbol_var(48833808), _x2c_gensym_literal_part_6);
       __builtin_unreachable();
     }
@@ -275,9 +275,16 @@ void Block_free(Block b){
 
 void Block_move_to(Block block, Scope * scope){
   if(block == NULL) return;
+  x2c_scope_check_move(block, scope);
   Scope_move(_allocation(block), scope);
   Scope_move(block, scope);
   Scope_transfer(block -> lifetime, * scope);
+}
+
+void x2c_block_check_move(Block block, Scope * scope){
+  if(block == NULL) return;
+  x2c_scope_check_move(block, scope);
+  x2c_scope_check_move(_allocation(block), scope);
 }
 
 static size_t _allocation_size(size_t width, size_t cap){
@@ -334,7 +341,7 @@ static void _append_growing(Block b, const void * source, size_t count){
       Var _x2c_gensym_literal_part_8 = Var_box_ulong(width);
       Var _x2c_gensym_literal_part_9 = Var_box_ulong(count);
       {
-        static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/block.x",.function = "_append_growing",.line = 337,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/block.x",.function = "_append_growing",.line = 348,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_9, 1358596898646632, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_7, Symbol_var(48833808), _x2c_gensym_literal_part_8, Symbol_var(7318440), _x2c_gensym_literal_part_9);
         __builtin_unreachable();
       }
@@ -347,7 +354,7 @@ static void _append_growing(Block b, const void * source, size_t count){
     Var _x2c_gensym_literal_part_10 = String_var(String_join(NULL, cons(String_var(String_new("Block.append")), NULL)));
     Var _x2c_gensym_literal_part_11 = Var_box_ulong(count);
     {
-      static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/block.x",.function = "_append_growing",.line = 342,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/block.x",.function = "_append_growing",.line = 353,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_10, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_10, Symbol_var(7318440), _x2c_gensym_literal_part_11);
       __builtin_unreachable();
     }
@@ -368,7 +375,7 @@ _Noreturn void x2c_block_bad_arg(Symbol action){
   if(! _init_guard_) _file_init_();
   String operation = action == 44212126688 ? _0 : String_add(_1, Symbol_str(action));
   {
-    static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/block.x",.function = "x2c_block_bad_arg",.line = 357,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/block.x",.function = "x2c_block_bad_arg",.line = 368,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_11, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }

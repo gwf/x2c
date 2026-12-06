@@ -1682,7 +1682,7 @@ Array Var_array(Var _x2c_gensym_macro_value_0){
     Var _x2c_gensym_literal_part_11 = Symbol_var(Var_tag(_x2c_gensym_macro_value_0));
     Var _x2c_gensym_literal_part_12 = String_var(String_new("Array"));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/var/conversion.x",.function = "Var_array",.line = 73,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/var/conversion.x",.function = "Var_array",.line = 75,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_15, 1020285550996648, 2, Symbol_var(1307939018), _x2c_gensym_literal_part_11, Symbol_var(1345468776), _x2c_gensym_literal_part_12);
       __builtin_unreachable();
     }
@@ -1696,7 +1696,7 @@ Block Var_block(Var _x2c_gensym_macro_value_1){
     Var _x2c_gensym_literal_part_13 = Symbol_var(Var_tag(_x2c_gensym_macro_value_1));
     Var _x2c_gensym_literal_part_14 = String_var(String_new("Block"));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/var/conversion.x",.function = "Var_block",.line = 74,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/var/conversion.x",.function = "Var_block",.line = 76,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_16, 1020285550996648, 2, Symbol_var(1307939018), _x2c_gensym_literal_part_13, Symbol_var(1345468776), _x2c_gensym_literal_part_14);
       __builtin_unreachable();
     }
@@ -1710,7 +1710,7 @@ Buffer Var_buffer(Var _x2c_gensym_macro_value_2){
     Var _x2c_gensym_literal_part_15 = Symbol_var(Var_tag(_x2c_gensym_macro_value_2));
     Var _x2c_gensym_literal_part_16 = String_var(String_new("Buffer"));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/var/conversion.x",.function = "Var_buffer",.line = 75,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/var/conversion.x",.function = "Var_buffer",.line = 77,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_17, 1020285550996648, 2, Symbol_var(1307939018), _x2c_gensym_literal_part_15, Symbol_var(1345468776), _x2c_gensym_literal_part_16);
       __builtin_unreachable();
     }
@@ -1724,7 +1724,7 @@ Bytes Var_bytes(Var _x2c_gensym_macro_value_3){
     Var _x2c_gensym_literal_part_17 = Symbol_var(Var_tag(_x2c_gensym_macro_value_3));
     Var _x2c_gensym_literal_part_18 = String_var(String_new("Bytes"));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/var/conversion.x",.function = "Var_bytes",.line = 76,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/var/conversion.x",.function = "Var_bytes",.line = 78,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_18, 1020285550996648, 2, Symbol_var(1307939018), _x2c_gensym_literal_part_17, Symbol_var(1345468776), _x2c_gensym_literal_part_18);
       __builtin_unreachable();
     }
@@ -1738,7 +1738,7 @@ File Var_file(Var _x2c_gensym_macro_value_4){
     Var _x2c_gensym_literal_part_19 = Symbol_var(Var_tag(_x2c_gensym_macro_value_4));
     Var _x2c_gensym_literal_part_20 = String_var(String_new("File"));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../lib/var/conversion.x",.function = "Var_file",.line = 77,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../lib/var/conversion.x",.function = "Var_file",.line = 79,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_19, 1020285550996648, 2, Symbol_var(1307939018), _x2c_gensym_literal_part_19, Symbol_var(1345468776), _x2c_gensym_literal_part_20);
       __builtin_unreachable();
     }
@@ -1752,7 +1752,7 @@ Iter Var_as_iter(Var _x2c_gensym_macro_value_5){
     Var _x2c_gensym_literal_part_21 = Symbol_var(Var_tag(_x2c_gensym_macro_value_5));
     Var _x2c_gensym_literal_part_22 = String_var(String_new("Iter"));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/var/conversion.x",.function = "Var_as_iter",.line = 78,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/var/conversion.x",.function = "Var_as_iter",.line = 80,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_20, 1020285550996648, 2, Symbol_var(1307939018), _x2c_gensym_literal_part_21, Symbol_var(1345468776), _x2c_gensym_literal_part_22);
       __builtin_unreachable();
     }
@@ -1766,7 +1766,7 @@ List Var_list(Var _x2c_gensym_macro_value_6){
     Var _x2c_gensym_literal_part_23 = Symbol_var(Var_tag(_x2c_gensym_macro_value_6));
     Var _x2c_gensym_literal_part_24 = String_var(String_new("List"));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_21 = {.file = "../../lib/var/conversion.x",.function = "Var_list",.line = 79,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_21 = {.file = "../../lib/var/conversion.x",.function = "Var_list",.line = 81,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_21, 1020285550996648, 2, Symbol_var(1307939018), _x2c_gensym_literal_part_23, Symbol_var(1345468776), _x2c_gensym_literal_part_24);
       __builtin_unreachable();
     }
@@ -1780,7 +1780,7 @@ Map Var_map(Var _x2c_gensym_macro_value_7){
     Var _x2c_gensym_literal_part_25 = Symbol_var(Var_tag(_x2c_gensym_macro_value_7));
     Var _x2c_gensym_literal_part_26 = String_var(String_new("Map"));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_22 = {.file = "../../lib/var/conversion.x",.function = "Var_map",.line = 80,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_22 = {.file = "../../lib/var/conversion.x",.function = "Var_map",.line = 82,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_22, 1020285550996648, 2, Symbol_var(1307939018), _x2c_gensym_literal_part_25, Symbol_var(1345468776), _x2c_gensym_literal_part_26);
       __builtin_unreachable();
     }
@@ -1804,7 +1804,7 @@ Var Var_convert_at(Var value, Symbol target, const X2CErrorSite * site){
   if(! _init_guard_) _file_init_();
   Symbol source_tag = f10_conversion____source_tag(value, target, site);
   if(! target || ! Var_known_tag(target) || target == 1473096 || target == 28764 || target == 2050956 || target == 1854348){
-    static const X2CErrorSite _x2c_gensym_error_site_23 = {.file = "../../lib/var/conversion.x",.function = "Var_convert_at",.line = 144,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_23 = {.file = "../../lib/var/conversion.x",.function = "Var_convert_at",.line = 146,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_23, 143279306979688, 1, Symbol_var(1345468776), Symbol_var(target));
     __builtin_unreachable();
   }
@@ -1822,28 +1822,28 @@ Var Var_convert_at(Var value, Symbol target, const X2CErrorSite * site){
 
 void Var_numeric_decode(Var value, X2CVarNumeric * out){
   if(! out){
-    static const X2CErrorSite _x2c_gensym_error_site_24 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 166,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_24 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 168,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_24, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Var.numeric_decode")), NULL))));
     __builtin_unreachable();
   }
   if(! Var_encoding_valid(value)){
     unsigned long bits = value.u64;
     {
-      static const X2CErrorSite _x2c_gensym_error_site_25 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 169,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_25 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 171,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_25, 4372507526, 1, Symbol_var(46228810), Var_box_ulong(bits));
       __builtin_unreachable();
     }
 
   }
   if(Var_is_void(value)){
-    static const X2CErrorSite _x2c_gensym_error_site_26 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 171,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_26 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 173,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_26, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Var.numeric_decode")), NULL))));
     __builtin_unreachable();
   }
   X2CVarNumericInfo info;
   Symbol tag = Var_tag(value);
   if(! Var_numeric_info(tag, &(info))){
-    static const X2CErrorSite _x2c_gensym_error_site_27 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 174,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_27 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 176,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_27, 4477479911782, 1, Symbol_var(1307939018), Symbol_var(tag));
     __builtin_unreachable();
   }
@@ -1889,7 +1889,7 @@ long long Var_signed_from_bits(unsigned long long raw, int bits);
 Var Var_integer_box(Symbol target, unsigned long long raw){
   X2CVarNumericInfo info;
   if(! Var_numeric_info(target, &(info)) || info.floating){
-    static const X2CErrorSite _x2c_gensym_error_site_28 = {.file = "../../lib/var/conversion.x",.function = "Var_integer_box",.line = 247,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_28 = {.file = "../../lib/var/conversion.x",.function = "Var_integer_box",.line = 249,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_28, 143279306979688, 1, Symbol_var(1345468776), Symbol_var(target));
     __builtin_unreachable();
   }
@@ -1910,7 +1910,7 @@ Var Var_integer_box(Symbol target, unsigned long long raw){
     case 1435270030 : return Var_box_ulong_long(raw);
   }
   {
-    static const X2CErrorSite _x2c_gensym_error_site_29 = {.file = "../../lib/var/conversion.x",.function = "Var_integer_box",.line = 264,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_29 = {.file = "../../lib/var/conversion.x",.function = "Var_integer_box",.line = 266,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_29, 143279306979688, 1, Symbol_var(1345468776), Symbol_var(target));
     __builtin_unreachable();
   }
@@ -1972,7 +1972,7 @@ static Symbol f10_conversion____source_tag(Var value, Symbol target, const X2CEr
   if(! Var_encoding_valid(value)){
     unsigned long bits = value.u64;
     {
-      static const X2CErrorSite _x2c_gensym_error_site_30 = {.file = "../../lib/var/conversion.x",.function = "f10_conversion____source_tag",.line = 351,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_30 = {.file = "../../lib/var/conversion.x",.function = "f10_conversion____source_tag",.line = 353,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_30, 4372507526, 1, Symbol_var(46228810), Var_box_ulong(bits));
       __builtin_unreachable();
     }
@@ -2043,7 +2043,7 @@ static unsigned long long f10_conversion____integer_bits(X2CVarNumeric * source,
 _Noreturn static void f10_conversion____out_of_range(X2CVarNumeric * source, Symbol target){
   Symbol source_tag =(* source).tag;
   {
-    static const X2CErrorSite _x2c_gensym_error_site_31 = {.file = "../../lib/var/conversion.x",.function = "f10_conversion____out_of_range",.line = 420,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_31 = {.file = "../../lib/var/conversion.x",.function = "f10_conversion____out_of_range",.line = 422,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_31, 245103016899018, 2, Symbol_var(1307939018), Symbol_var(source_tag), Symbol_var(1345468776), Symbol_var(target));
     __builtin_unreachable();
   }
@@ -2061,7 +2061,7 @@ static Var f10_conversion____convert_to_float(X2CVarNumeric * source, Symbol tar
     case 3356265 : return Var_box_f64(X2CVarNumeric_f64(&((* source))));
     case 26071077642 : return Var_box_long_double(X2CVarNumeric_ldouble(&((* source))));
     default:{
-      static const X2CErrorSite _x2c_gensym_error_site_32 = {.file = "../../lib/var/conversion.x",.function = "f10_conversion____convert_to_float",.line = 434,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_32 = {.file = "../../lib/var/conversion.x",.function = "f10_conversion____convert_to_float",.line = 436,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_32, 143279306979688, 1, Symbol_var(1345468776), Symbol_var(target));
       __builtin_unreachable();
     }
