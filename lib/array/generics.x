@@ -883,9 +883,9 @@ macro Unit $array.typed.family(Type $family, Type $element, Literal $zero,
   $array.typed.index($family, $element);
 }
 
-static macro Unit $packed.typedef(Name $name) { typedef Block $name; }
+macro Unit $array.packed.typedef(Name $name) { typedef Block $name; }
 
-static macro Unit $packed.sequence(Type $family, Type $element,
+macro Unit $array.packed.sequence(Type $family, Type $element,
   Literal $owner
 ) {
   static inline int _packed_never_void($element value) {
@@ -900,7 +900,7 @@ static macro Unit $packed.sequence(Type $family, Type $element,
   $array.typed.index($family, $element);
 }
 
-static macro Unit $packed.prepared(Type $family, Type $element,
+macro Unit $array.packed.prepared(Type $family, Type $element,
   Name $prepare, Literal $canonical_only
 ) {
   static $family $prepare($family array, Context source) {
@@ -917,14 +917,14 @@ static macro Unit $packed.prepared(Type $family, Type $element,
   }
 }
 
-static macro Unit $packed.movable(Type $family, Name $prepare) {
+macro Unit $array.packed.movable(Type $family, Name $prepare) {
   static $family $prepare($family value, Context source) {
     (void) value; (void) source;
     return NULL;
   }
 }
 
-static macro Unit $packed.publish(Type $family, Type $element, Literal $owner,
+macro Unit $array.packed.publish(Type $family, Type $element, Literal $owner,
   Name $unbox, Literal $tag, Name $prepare
 ) {
   $array.box($family, $element, $owner, x2c_packed_size_limit);
@@ -933,26 +933,26 @@ static macro Unit $packed.publish(Type $family, Type $element, Literal $owner,
   $array.find($family);
 }
 
-static macro Unit $packed.meta(Type $family, Name $unbox) {
+macro Unit $array.packed.meta(Type $family, Name $unbox) {
   meta Var $family.var($family);
   meta $family Var.$unbox(Var);
   meta $family Array.$unbox(Array);
 }
 
-static macro Unit $packed.views(Type $family, Type $element) {
+macro Unit $array.packed.views(Type $family, Type $element) {
   inline $element *$family.data($family array) =>
     array ? ($element *) array.bytes : NULL;
   inline $element *$family.at($family array, int index) =>
     (($element *) array.bytes) + index;
 }
 
-static macro Unit $packed.protocols(Type $family) {
+macro Unit $array.packed.protocols(Type $family) {
   inline Block $family.block($family array) => (Block) array;
   protocol Block($family);
   protocol Container($family);
   protocol Index($family);
 }
 
-static macro Unit $packed.contains(Type $family) {
+macro Unit $array.packed.contains(Type $family) {
   protocol Contains($family);
 }

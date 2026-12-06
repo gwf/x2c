@@ -342,10 +342,8 @@ meta Code _map_export(Type type, Code value, Code source) {
 }
 
 meta List _map_family(
-  String name, Type key, Type value, List options, int set, int builtin,
-  Macro declare, Macro record, Macro cached_record, Macro core, Macro ops,
-  Macro numeric, Macro floating, Macro strings, Macro publish,
-  Macro protocols, Macro observe, Macro conversions) {
+  String name, Type key, Type value, List options, int set, int builtin) {
+  String group = set ? "set.family." : "map.family.";
   Type family = $(name);
   String entry = name + (set ? "Entry" : "Record");
   Type storage = $(<struct>, name), row = $(<struct>, entry);
@@ -360,41 +358,45 @@ meta List _map_family(
                      : _container_kind(key) == <record>;
   int tail = grow && Code.value(grow).truth();
   Array methods = [];
-  if (!builtin) methods.push(declare(x2c_ident(name)));
-  Macro rows = cached ? cached_record : record;
-  methods.push(rows(x2c_ident(entry), key, value));
+  if (!builtin)
+    methods.push(_container_call("map.family.declare", $(x2c_ident(name))));
+  String row_name = cached ? "cached_record" : "record";
+  methods.push(
+    _container_call(group + row_name, $(x2c_ident(entry), key, value)));
   Code unbox = _container_option(options, "unbox");
   if (!unbox) unbox = x2c_ident(name.lower());
   methods.push(
-    core(
+    _container_call("map.family.core", $(
       family, storage, key, value, row,
       _map_option(options, "hash"), _map_option(options, "equal"),
       _map_option(options, set ? "equal" : "value_equal"),
       x2c_ident(set ? "key" : "val"), cached, tail,
-      name + ".reinsert", name + ".insert"));
-  methods.push(ops(family, key, value, name));
+      name + ".reinsert", name + ".insert")));
+  methods.push(_container_call(group + "ops", $(family, key, value, name)));
   if (!set) {
     Symbol kind = _container_kind(value);
-    if (kind == <int>) methods.push(numeric(family, key, value, name));
-    if (kind == <float>) methods.push(floating(family, key, value, name));
-    if (kind == <string>) methods.push(strings(family, key, value, name));
+    List args = $(family, key, value, name);
+    if (kind == <int>) methods.push(_container_call("table.int", args));
+    if (kind == <float>) methods.push(_container_call("table.float", args));
+    if (kind == <string>) methods.push(_container_call("table.string", args));
     if (boxed) methods.push(
-      observe(
+      _container_call("map.family.observe", $(
         family, key, value, row,
         _map_option(options, "compare_key"),
-        _map_option(options, "compare_value")));
+        _map_option(options, "compare_value"))));
   }
   if (boxed) {
     Symbol symbol = tag ? Code.value(tag) : name.lower().symbol();
+    List args = $(family, key, value, row, unbox, symbol);
     if (set) methods.push(
-      publish(
-        family, key, value, row, unbox, symbol,
-        _map_type_exports(key), key.is_named("String")));
-    else methods.push(publish(family, key, value, row, unbox, symbol));
-    if (builtin) methods.push(conversions(family, unbox));
+      _container_call(group + "publish",
+        args.append($(_map_type_exports(key), key.is_named("String")))));
+    else methods.push(_container_call(group + "publish", args));
+    if (builtin)
+      methods.push(_container_call("map.family.conversions", $(family, unbox)));
     else methods.push(_container_identity(name, symbol));
   }
-  else methods.push(protocols(family));
+  else methods.push(_container_call(group + "protocols", $(family)));
   return methods.list_free();
 }
 
@@ -405,22 +407,22 @@ void x2c_typed_map_bad_op(Symbol op) { raise %(bad-op (op $op)); }
 int x2c_typed_map_capacity(unsigned capacity) =>
   capacity >= 2 && !(capacity & (capacity - 1));
 
-static macro Unit $table.declare(Name $name) {
+macro Unit $map.family.declare(Name $name) {
   typedef struct $name {
     Scope scope, Bytes hashes, entries;
     unsigned used, capacity, mask;
   } *$name;
 }
 
-static macro Unit $table.record(Name $name, Type $key, Type $value) {
+macro Unit $map.family.record(Name $name, Type $key, Type $value) {
   struct $name { $key key; $value val; };
 }
 
-static macro Unit $table.cached_record(Name $name, Type $key, Type $value) {
+macro Unit $map.family.cached_record(Name $name, Type $key, Type $value) {
   struct $name { $key key; $value val; unsigned cached_hash; };
 }
 
-static macro Unit $table.core(
+macro Unit $map.family.core(
   Type $family, Type $storage, Type $key, Type $value, Type $entry,
   Literal $hash_key, Literal $key_eq, Literal $value_eq, Name $value_field,
   Literal $cached,
@@ -451,7 +453,7 @@ static macro Unit $table.core(
     _value_at(map, index);
 }
 
-static macro Unit $table.ops(
+macro Unit $map.family.ops(
   Type $family, Type $key, Type $value, Literal $owner) {
   static inline int _key_void($key *k) { (void) k; return 0; }
   static inline int _value_void($value *v) { (void) v; return 0; }
@@ -460,7 +462,7 @@ static macro Unit $table.ops(
     ($value){0}, $owner, 0, _key_void, _value_void);
 }
 
-static macro Unit $table.observe(
+macro Unit $map.family.observe(
   Type $family, Type $key, Type $value, Type $entry,
   Literal $key_cmp, Literal $value_cmp) {
   static Var _box_key($key k) => k;
@@ -475,7 +477,7 @@ static macro Unit $table.observe(
   $map.typed.observe($family, $key, $value, _box_key, _box_value);
 }
 
-static macro Unit $table.publish(
+macro Unit $map.family.publish(
   Type $family, Type $key, Type $value, Type $entry,
   Name $unbox, Literal $tag) {
   static Var _box_key($key k) => k;
@@ -501,7 +503,7 @@ static macro Unit $table.publish(
   $map.typed.convert($family, $unbox);
 }
 
-static macro Unit $table.protocols(Type $family) {
+macro Unit $map.family.protocols(Type $family) {
   void $family.cleanup($family map) { map.free_table(); }
   protocol Cleanup($family);
   protocol Index($family);
@@ -509,29 +511,20 @@ static macro Unit $table.protocols(Type $family) {
   protocol Container($family);
 }
 
-static macro Unit $table.conversions(Type $family, Name $unbox) {
+macro Unit $map.family.conversions(Type $family, Name $unbox) {
   meta Var $family.var($family);
   meta $family Var.$unbox(Var);
   meta $family Map.$unbox(Map);
 }
 
 macro Unit $map.of(Name $name, Type $key, Type $value, Entry @options) {
-  @_map_family($name, $key, $value, $options, 0, 0,
-    $table.declare, $table.record, $table.cached_record, $table.core,
-    $table.ops, $table.int, $table.float, $table.string, $table.publish,
-    $table.protocols, $table.observe, $table.conversions)
+  @_map_family($name, $key, $value, $options, 0, 0)
 }
 
 macro Unit $map.builtin(Name $name, Type $key, Type $value, Entry @options) {
-  @_map_family($name, $key, $value, $options, 0, 1,
-    $table.declare, $table.record, $table.cached_record, $table.core,
-    $table.ops, $table.int, $table.float, $table.string, $table.publish,
-    $table.protocols, $table.observe, $table.conversions)
+  @_map_family($name, $key, $value, $options, 0, 1)
 }
 
 macro Unit $set.of(Name $name, Type $key, Entry @options) {
-  @_map_family($name, $key, $key, $options, 1, 0,
-    $table.declare, $set.record, $set.cached_record, $table.core,
-    $set.ops, $table.int, $table.float, $table.string, $set.publish,
-    $set.protocols, $table.observe, $table.conversions)
+  @_map_family($name, $key, $key, $options, 1, 0)
 }

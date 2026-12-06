@@ -3,15 +3,15 @@
     Copyright (c) 2026 Gary William Flake.
 */
 
-static macro Unit $set.record(Name $name, Type $key, Type $unused) {
+macro Unit $set.family.record(Name $name, Type $key, Type $unused) {
   struct $name { $key key; };
 }
 
-static macro Unit $set.cached_record(Name $name, Type $key, Type $unused) {
+macro Unit $set.family.cached_record(Name $name, Type $key, Type $unused) {
   struct $name { $key key; unsigned cached_hash; };
 }
 
-static macro Unit $set.ops(
+macro Unit $set.family.ops(
   Type $family, Type $key, Type $unused, Literal $owner
 ) {
   /** Returns an empty set in the active Scope. */
@@ -106,12 +106,12 @@ static macro Unit $set.ops(
   protocol Cleanup($family);
 }
 
-static macro Unit $set.protocols(Type $family) {
+macro Unit $set.family.protocols(Type $family) {
   protocol Contains($family);
   protocol Container($family);
 }
 
-static macro Unit $set.publish(
+macro Unit $set.family.publish(
   Type $family, Type $key, Type $unused, Type $entry, Name $unbox,
   Literal $tag, Literal $exports, Literal $pool_only
 ) {

@@ -548,52 +548,7 @@ meta Code _container_identity(String name, Symbol tag) {
   };
 }
 
-meta List _packed_array(
-  String name, Type element, List options, int builtin,
-  Macro declare, Macro sequence, Macro search, Macro observe, Macro ordering,
-  Macro prepared, Macro movable, Macro publish, Macro conversions, Macro views,
-  Macro protocols, Macro contains, Macro integer_update, Macro float_update,
-  Macro string_update) {
-  Type family = $(name);
-  Symbol kind = _container_kind(element);
-  Code box = _container_option(options, "box");
-  Code tag = _container_option(options, "tag");
-  int boxed = tag || (box && Code.value(box).truth());
-  if (boxed && !_container_boxable(element))
-    x2c_diagnostic_fail(%"array.of: $(element.spelling()) cannot be boxed");
-  Array methods = [];
-  if (!builtin) methods.push(declare(x2c_ident(name)));
-  methods.push(sequence(family, element, name));
-  int comparable =
-    kind != <record> || Type.resolve_member(element, "equal", 1);
-  if (comparable) methods.push(search(family, element, name));
-  if (kind != <record> || Type.resolve_member(element, "compare", 1)) {
-    if (boxed) methods.push(observe(family, element));
-    else methods.push(ordering(family, element));
-  }
-  if (kind == <int>) methods.push(integer_update(family, element));
-  if (kind == <float>) methods.push(float_update(family, element));
-  if (kind == <string>) methods.push(string_update(family));
-  if (!builtin) methods.push(views(family, element));
-  if (boxed) {
-    List unbox = x2c_ident(name.lower());
-    List prepare = x2c_ident(%"_prepare_$(name)_export");
-    if (kind == <string> || kind == <var> || kind == <record>)
-      methods.push(prepared(family, element, prepare, kind == <string>));
-    else methods.push(movable(family, prepare));
-    Symbol symbol = tag ? Code.value(tag) : name.lower().symbol();
-    methods.push(publish(family, element, name, unbox, symbol, prepare));
-    if (builtin) methods.push(conversions(family, unbox));
-    else methods.push(_container_identity(name, symbol));
-  }
-  else {
-    methods.push(protocols(family));
-    if (comparable) methods.push(contains(family));
-  }
-  return methods.list_free();
-}
-
-static macro Unit $packed.search(Type $family, Type $element,
+macro Unit $array.packed.search(Type $family, Type $element,
   Literal $owner
 ) {
   static inline int _packed_same($element a, $element b) =>
@@ -602,33 +557,83 @@ static macro Unit $packed.search(Type $family, Type $element,
   $array.search($family, $element, $owner, x2c_packed_size_limit);
 }
 
-static macro Unit $packed.observe(Type $family, Type $element) {
+macro Unit $array.packed.observe(Type $family, Type $element) {
   static inline int _packed_compare($element a, $element b) =>
     $_container_binary($element, "compare", a, b);
   $array.typed.observe($family, $element, _packed_compare);
 }
 
-static macro Unit $packed.ordering(Type $family, Type $element) {
+macro Unit $array.packed.ordering(Type $family, Type $element) {
   static inline int _packed_compare($element a, $element b) =>
     $_container_binary($element, "compare", a, b);
   $array.core.compare($family, $element, _packed_compare);
   int $family.compare($family a, $family b) => a.compare_elements(b);
 }
 
+/* Keep a named template call compact in the public macro definition. */
+meta List _container_call(String name, List arguments) =>
+  $("x2c.template", name, arguments);
+
+meta List _packed_array(String name, Type element, List options, int builtin) {
+  Type family = $(name);
+  Symbol kind = _container_kind(element);
+  Code box = _container_option(options, "box");
+  Code tag = _container_option(options, "tag");
+  int boxed = tag || (box && Code.value(box).truth());
+  if (boxed && !_container_boxable(element))
+    x2c_diagnostic_fail(%"array.of: $(element.spelling()) cannot be boxed");
+  List types = $(family, element), named = $(family, element, name);
+  Array methods = [];
+  if (!builtin)
+    methods.push(_container_call("array.packed.typedef", $(x2c_ident(name))));
+  methods.push(_container_call("array.packed.sequence", named));
+  int comparable =
+    kind != <record> || Type.resolve_member(element, "equal", 1);
+  if (comparable)
+    methods.push(_container_call("array.packed.search", named));
+  if (kind != <record> || Type.resolve_member(element, "compare", 1)) {
+    if (boxed)
+      methods.push(_container_call("array.packed.observe", types));
+    else
+      methods.push(_container_call("array.packed.ordering", types));
+  }
+  if (kind == <int>)
+    methods.push(_container_call("array.typed.update.integer", types));
+  if (kind == <float>)
+    methods.push(_container_call("array.typed.update.floating", types));
+  if (kind == <string>)
+    methods.push(_container_call("array.typed.update.string", $(family)));
+  if (!builtin)
+    methods.push(_container_call("array.packed.views", types));
+  if (boxed) {
+    List unbox = x2c_ident(name.lower());
+    List prepare = x2c_ident(%"_prepare_$(name)_export");
+    if (kind == <string> || kind == <var> || kind == <record>)
+      methods.push(_container_call(
+        "array.packed.prepared",
+        $(family, element, prepare, kind == <string>)));
+    else
+      methods.push(_container_call("array.packed.movable", $(family, prepare)));
+    Symbol symbol = tag ? Code.value(tag) : name.lower().symbol();
+    methods.push(_container_call(
+      "array.packed.publish",
+      $(family, element, name, unbox, symbol, prepare)));
+    if (builtin)
+      methods.push(_container_call("array.packed.meta", $(family, unbox)));
+    else methods.push(_container_identity(name, symbol));
+  }
+  else {
+    methods.push(_container_call("array.packed.protocols", $(family)));
+    if (comparable)
+      methods.push(_container_call("array.packed.contains", $(family)));
+  }
+  return methods.list_free();
+}
+
 macro Unit $array.of(Name $name, Type $element, Entry @options) {
-  @_packed_array($name, $element, $options, 0, $packed.typedef,
-    $packed.sequence, $packed.search, $packed.observe, $packed.ordering,
-    $packed.prepared, $packed.movable, $packed.publish, $packed.meta,
-    $packed.views,
-    $packed.protocols, $packed.contains, $array.typed.update.integer,
-    $array.typed.update.floating, $array.typed.update.string)
+  @_packed_array($name, $element, $options, 0)
 }
 
 macro Unit $array.builtin(Name $name, Type $element, Entry @options) {
-  @_packed_array($name, $element, $options, 1, $packed.typedef,
-    $packed.sequence, $packed.search, $packed.observe, $packed.ordering,
-    $packed.prepared, $packed.movable, $packed.publish, $packed.meta,
-    $packed.views,
-    $packed.protocols, $packed.contains, $array.typed.update.integer,
-    $array.typed.update.floating, $array.typed.update.string)
+  @_packed_array($name, $element, $options, 1)
 }
