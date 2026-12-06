@@ -290,6 +290,7 @@ meta Code _map_hash(Type key, String custom, Code ptr) {
   if (Type.resolve_member(key, "hash", 1)) return $!( $ptr[0].hash() );
   if (kind == <pointer>) return $!( x2c_hash_word((uintptr_t) $ptr[0]) );
   x2c_diagnostic_fail(%"map/set key $(key.spelling()) needs hash");
+  return NULL;
 }
 
 meta Code _map_binary(
