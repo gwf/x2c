@@ -14,6 +14,8 @@ static int _init_guard_ = 0;
 
 __attribute__((constructor, noinline, cold)) static void _file_init_(void);
 
+static int _identity_key(Var value);
+
 static Var Symbol_var(Symbol);
 
 static Var String_var(String);
@@ -85,6 +87,34 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _54 = List_var(_53);
   _55 = Symbol_var(40381208);
   _56 = Symbol_var(102886);
+}
+
+int Var_is(Var, Symbol);
+
+VarDescriptor * x2c_var_custom_descriptor(Var);
+
+static int _identity_key(Var value){
+  if(Var_is(value, 3313778) || Var_is(value, 26720)) return 1;
+  VarDescriptor * descriptor = x2c_var_custom_descriptor(value);
+  return descriptor && ! descriptor -> methods.hash;
+}
+
+static int Var_same(Var, Var);
+
+int x2c_typed_map_equal_keys(Var, Var);
+
+int x2c_derive_key_equal(Var a, Var b){
+  if(_identity_key(a)) return Var_same(a, b);
+  return x2c_typed_map_equal_keys(a, b);
+}
+
+int Var_fallback_compare(Var, Var);
+
+int Var_compare(Var, Var);
+
+int x2c_derive_key_compare(Var a, Var b){
+  if(x2c_derive_key_equal(a, b)) return 0;
+  return _identity_key(a) || _identity_key(b) ? Var_fallback_compare(a, b) : Var_compare(a, b);
 }
 
 int List_len(List);

@@ -28,11 +28,14 @@ typedef struct Thread * Thread;
 #include "scope/scope.h"
 #include "string/string.h"
 #include <errno.h>
+#include <limits.h>
+#include <time.h>
 #include <stddef.h>
 #include <pthread.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 typedef struct X2CTaskWait{
   void * task;
   struct X2CTaskWait * next;
@@ -43,6 +46,7 @@ typedef struct X2CChannelMonitor{
   pthread_mutex_t mutex;
   pthread_cond_t condition;
   X2CTaskWait * tasks;
+  int wake_fd_plus_one;
 }
 X2CChannelMonitor;
 
@@ -51,6 +55,8 @@ void * x2c_task_current(void);
 int x2c_task_stopping(void * task);
 
 void x2c_task_channel_sleep(X2CChannelMonitor * monitor, Thread * owner);
+
+void x2c_task_channel_sleep_until(X2CChannelMonitor * monitor, Thread * owner, long long deadline);
 
 void x2c_task_channel_notify(X2CChannelMonitor * monitor);
 
@@ -82,11 +88,21 @@ Thread x2c_thread_wait_owner(void);
 
 int x2c_thread_wait_stopped(Thread owner);
 
+long long x2c_wait_now(void);
+
+long long x2c_wait_deadline(long long ms);
+
+int x2c_wait_cond_init(pthread_cond_t * condition);
+
+int x2c_wait_until(X2CChannelMonitor * monitor, long long deadline);
+
 int x2c_thread_channel_enter(X2CChannelMonitor * monitor, Thread * owner);
 
 int x2c_thread_channel_leave(Thread owner, X2CChannelMonitor * monitor);
 
 _Noreturn void x2c_thread_cancel(void);
+
+void x2c_task_wake_poll(X2CChannelMonitor * monitor);
 
 void Thread_stop(Thread t);
 

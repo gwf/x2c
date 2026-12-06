@@ -10,7 +10,12 @@
 #include "lisp/lisp.h"
 #include "dispatch.h"
 #include <errno.h>
+#include <sched.h>
 #include <limits.h>
+#include <fcntl.h>
+#include <poll.h>
+#include <time.h>
+#include <unistd.h>
 typedef struct Task * Task;
 
 extern int x2c_task_stack_supported(void);
@@ -31,6 +36,12 @@ extern void x2c_task_stack_free(void * stack);
 
 void Task_run(Array jobs, Func completed);
 
+void Task_sleep(long long ms);
+
+void Task_yield(void);
+
+void x2c_task_sleep_ns(long long delay);
+
 void * x2c_task_current(void);
 
 int x2c_task_stopping(void * value);
@@ -38,6 +49,10 @@ int x2c_task_stopping(void * value);
 void x2c_task_channel_notify(X2CChannelMonitor * monitor);
 
 void x2c_task_channel_sleep(X2CChannelMonitor * monitor, Thread * owner);
+
+void x2c_task_channel_sleep_until(X2CChannelMonitor * monitor, Thread * owner, long long deadline);
+
+int x2c_task_poll_fd(int fd, short events, int timeout_ms);
 
 
 #endif /* __GUARD_0x25043D19__ */

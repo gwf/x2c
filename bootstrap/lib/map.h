@@ -5,11 +5,15 @@
 #ifndef __GUARD_0x98BC7EE9__
 #define __GUARD_0x98BC7EE9__
 
-#include "error-macros.h"
 typedef struct Map * Map;
 
+#include "integer-ops.h"
+#include "error-macros.h"
 #include "common.h"
 #include "iter.h"
+#include "group-match.h"
+#include "meta.h"
+#include "integer-ops.h"
 typedef struct Map{
   Scope scope;
   Bytes hashes, entries;
@@ -27,61 +31,61 @@ typedef struct Map{
 #include "scope/scope.h"
 #include "block.h"
 #include "buffer.h"
-Scope Map_scope(Map _x2c_gensym_macro_map_20);
+Scope Map_scope(Map _x2c_gensym_macro_map_21);
 
-void Map_move_to(Map _x2c_gensym_macro_map_21, Scope * _x2c_gensym_macro_destination_0);
+void Map_move_to(Map _x2c_gensym_macro_map_22, Scope * _x2c_gensym_macro_destination_0);
 
 Map Map_new_capacity(unsigned _x2c_gensym_macro_capacity_11);
 
 Map Map_new(void);
 
-unsigned Map_len(Map _x2c_gensym_macro_map_27);
+unsigned Map_len(Map _x2c_gensym_macro_map_28);
 
-int Map_try_get(Map _x2c_gensym_macro_map_28, Var _x2c_gensym_macro_key_14, Var * _x2c_gensym_macro_out_4);
+int Map_try_get(Map _x2c_gensym_macro_map_29, Var _x2c_gensym_macro_key_14, Var * _x2c_gensym_macro_out_4);
 
-Var Map_get(Map _x2c_gensym_macro_map_29, Var _x2c_gensym_macro_key_15);
+Var Map_get(Map _x2c_gensym_macro_map_30, Var _x2c_gensym_macro_key_15);
 
-Var Map_getindex(Map _x2c_gensym_macro_map_30, Var _x2c_gensym_macro_key_16);
+Var Map_getindex(Map _x2c_gensym_macro_map_31, Var _x2c_gensym_macro_key_16);
 
-Var Map_getdefault(Map _x2c_gensym_macro_map_31, Var _x2c_gensym_macro_key_17, Var _x2c_gensym_macro_defval_0);
+Var Map_getdefault(Map _x2c_gensym_macro_map_32, Var _x2c_gensym_macro_key_17, Var _x2c_gensym_macro_defval_0);
 
-Var Map_setdefault(Map _x2c_gensym_macro_map_32, Var _x2c_gensym_macro_key_18, Var _x2c_gensym_macro_defval_1);
+Var Map_setdefault(Map _x2c_gensym_macro_map_33, Var _x2c_gensym_macro_key_18, Var _x2c_gensym_macro_defval_1);
 
-int Map_contains(Map _x2c_gensym_macro_map_33, Var _x2c_gensym_macro_key_19);
+int Map_contains(Map _x2c_gensym_macro_map_34, Var _x2c_gensym_macro_key_19);
 
-void Map_set(Map _x2c_gensym_macro_map_34, Var _x2c_gensym_macro_key_20, Var _x2c_gensym_macro_val_2);
+void Map_set(Map _x2c_gensym_macro_map_35, Var _x2c_gensym_macro_key_20, Var _x2c_gensym_macro_val_3);
 
-Var Map_setindex(Map _x2c_gensym_macro_map_35, Var _x2c_gensym_macro_key_21, Var _x2c_gensym_macro_val_3);
+Var Map_setindex(Map _x2c_gensym_macro_map_36, Var _x2c_gensym_macro_key_21, Var _x2c_gensym_macro_val_4);
 
-int Map_try_del(Map _x2c_gensym_macro_map_36, Var _x2c_gensym_macro_key_22, Var * _x2c_gensym_macro_out_7);
+int Map_try_del(Map _x2c_gensym_macro_map_37, Var _x2c_gensym_macro_key_22, Var * _x2c_gensym_macro_out_7);
 
-Var Map_del(Map _x2c_gensym_macro_map_37, Var _x2c_gensym_macro_key_23);
+Var Map_del(Map _x2c_gensym_macro_map_38, Var _x2c_gensym_macro_key_23);
 
-Map Map_copy(Map _x2c_gensym_macro_map_38);
+Map Map_copy(Map _x2c_gensym_macro_map_39);
 
-Map Map_merge(Map _x2c_gensym_macro_map_39, Map _x2c_gensym_macro_other_2);
+Map Map_merge(Map _x2c_gensym_macro_map_40, Map _x2c_gensym_macro_other_2);
 
-int Map_try_next(Map _x2c_gensym_macro_map_40, unsigned * _x2c_gensym_macro_cursor_4, Var * _x2c_gensym_macro_key_24, Var * _x2c_gensym_macro_val_4);
+int Map_try_next(Map _x2c_gensym_macro_map_41, unsigned * _x2c_gensym_macro_cursor_4, Var * _x2c_gensym_macro_key_24, Var * _x2c_gensym_macro_val_5);
 
-int Map_truth(Map _x2c_gensym_macro_map_41);
+int Map_truth(Map _x2c_gensym_macro_map_42);
 
 int Map_equal(Map _x2c_gensym_macro_a_3, Map _x2c_gensym_macro_b_3);
 
 int Map_compare(Map _x2c_gensym_macro_a_6, Map _x2c_gensym_macro_b_6);
 
-Buffer Map_write_repr(Map _x2c_gensym_macro_map_43, Buffer _x2c_gensym_macro_out_10);
+Buffer Map_write_repr(Map _x2c_gensym_macro_map_44, Buffer _x2c_gensym_macro_out_10);
 
-Buffer Map_write_str(Map _x2c_gensym_macro_map_44, Buffer _x2c_gensym_macro_out_11);
+Buffer Map_write_str(Map _x2c_gensym_macro_map_45, Buffer _x2c_gensym_macro_out_11);
 
-String Map_str(Map _x2c_gensym_macro_map_45);
+String Map_str(Map _x2c_gensym_macro_map_46);
 
-String Map_repr(Map _x2c_gensym_macro_map_46);
+String Map_repr(Map _x2c_gensym_macro_map_47);
 
-Iter Map_iter(Map _x2c_gensym_macro_map_48, Iter _x2c_gensym_macro_dest_0);
+Iter Map_iter(Map _x2c_gensym_macro_map_49, Iter _x2c_gensym_macro_dest_0);
 
-Iter Map_keys(Map _x2c_gensym_macro_map_49, Iter _x2c_gensym_macro_dest_1);
+Iter Map_keys(Map _x2c_gensym_macro_map_50, Iter _x2c_gensym_macro_dest_1);
 
-Iter Map_enumerate(Map _x2c_gensym_macro_map_50, Iter _x2c_gensym_macro_dest_2);
+Iter Map_enumerate(Map _x2c_gensym_macro_map_51, Iter _x2c_gensym_macro_dest_2);
 
 Map Map_merge_with(Map map, Map other, Func combine);
 
@@ -96,6 +100,14 @@ Map Map_update_n(Map map, unsigned pair_count, ...);
 void Map_export_to(Map map, Context source, VarExportContextFn export_value, Scope * scope);
 
 void Map_cleanup(Map value);
+
+int x2c_typed_map_equal_keys(Var a, Var b);
+
+_Noreturn void x2c_typed_map_error(String owner);
+
+_Noreturn void x2c_typed_map_bad_op(Symbol op);
+
+int x2c_typed_map_capacity(unsigned capacity);
 
 
 #endif /* __GUARD_0x98BC7EE9__ */

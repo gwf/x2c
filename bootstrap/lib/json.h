@@ -47,6 +47,10 @@ String Var_json(Var value);
 
 void _x2c_json_write(Buffer out, Var value, int pretty);
 
+void _x2c_json_write_at(Buffer out, Var value, int pretty, int depth);
+
+void _x2c_json_begin_record(Buffer out, int depth);
+
 JsonBool Var_jsonbool(Var value);
 
 String JsonBool_str(JsonBool value);

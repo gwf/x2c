@@ -6,13 +6,16 @@
 #define __GUARD_0xE223B818__
 
 #include "x2c.h"
+#include "array/array.h"
 #include "channel.h"
 #include "common.h"
 #include "compiler-meta.h"
 #include "derive.h"
+#include "ffi.h"
 #include "iter.h"
 #include "lisp-bindings.h"
 #include "list-selectors.h"
+#include "map/map.h"
 #include "native-scalar-types.h"
 #include "rewrite.h"
 #include "system-macros.h"
@@ -24,11 +27,21 @@
 #include "fields.h"
 #include "grammar.h"
 #include "operator-ledger.h"
+Symbol _container_kind(Type element);
+
+int _container_boxable(Type element);
+
+Code _container_binary(Type element, String operation, Code a, Code b);
+
+Code _container_identity(String name, Symbol tag);
+
+List _packed_array(String name, Type element, List options, int builtin);
+
 List _error_native_file(void);
 
 String _x2c_public_inline_role(String role);
 
-List _derive_methods(Type type, List kinds, Macro map, Macro json, Macro equal, Macro repr, Macro args, Macro row);
+List _derive_methods(Type type, List kinds, List options, Macro map, Macro json, Macro equal, Macro repr, Macro args, Macro row, Macro hash, Macro compare, Macro box, Macro export_value);
 
 List _derive_construct(Type type, List map);
 
@@ -42,15 +55,19 @@ List _derive_puts(Type type, List v, List out);
 
 List _derive_read(Type type, Symbol kind, List value);
 
-List _derive_gets(Type type, List v, List m);
+Map _derive_defaults(Type type, List options);
 
-List _derive_equal(Type type, List a, List b);
+List _derive_gets(Type type, List v, List m, List options);
+
+int _derive_mutable(Type type);
+
+List _derive_equal(Type type, List a, List b, int keyed);
 
 List _derive_repr(Type type, List a);
 
-List _derive_spec(Type type);
+List _derive_spec(Type type, List options);
 
-List _derive_parse_args(Type type, List map);
+List _derive_parse_args(Type type, List map, List options);
 
 List _derive_columns(Type type);
 
@@ -58,7 +75,37 @@ List _derive_row(Type type, List value);
 
 List _derive_from_row(Type type, List value, List row);
 
+List _derive_json_fields(Type type, List value, List out, int depth);
+
+List _derive_hash_fields(Type type, List value, List hash);
+
+List _derive_compare_fields(Type type, List a, List b, List order, int keyed);
+
+List _derive_export_fields(Type type, List value, List source);
+
+List _ffi_methods(String name, Type native, Code release, List boxing, Macro methods, Macro box);
+
 List _lisp_binding_callable(Code function);
+
+String _map_option(List options, String name);
+
+Code _map_hash(Type key, String custom, Code ptr);
+
+Code _map_binary(Type type, String custom, String method, Code a, Code b);
+
+Code _map_equal_ptr(Type type, String custom, int key, Code a, Code b);
+
+Code _map_record_read(int cached, Code record, Code read);
+
+Code _map_record_save(int cached, Code record, Code hash);
+
+int _map_type_exports(Type type);
+
+int _map_exports_without_pool(Type type);
+
+Code _map_export(Type type, Code value, Code source);
+
+List _map_family(String name, Type key, Type value, List options, int set, int builtin);
 
 List _scalar_access_record(Type type);
 

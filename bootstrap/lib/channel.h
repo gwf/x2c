@@ -21,6 +21,14 @@
 #include <string.h>
 typedef struct Channel * Channel;
 
+typedef struct ChannelCase{
+  Symbol op;
+  Channel channel;
+  Var value;
+  int closed;
+}
+ChannelCase;
+
 void Channel_cleanup(Channel _x2c_gensym_macro_value_0);
 
 Channel Channel_new(Var type, Var capacity);
@@ -42,6 +50,20 @@ Channel Var_channel(Var value);
 Iter Channel_iter(Channel c, Iter dest);
 
 Var Channel_receive(Channel channel);
+
+ChannelCase Channel_recv_case(Channel c);
+
+ChannelCase Channel_send_case(Channel c, Var value);
+
+ChannelCase Channel_send_owned_case(Channel c, Var value);
+
+int Channel_try_send(Channel c, Var value);
+
+int Channel_try_send_owned(Channel c, Var value);
+
+Symbol Channel_try_receive(Channel c, Var * out);
+
+int Channel_select(ChannelCase * cases, int count, long long timeout_ms);
 
 
 #endif /* __GUARD_0xF74C1343__ */

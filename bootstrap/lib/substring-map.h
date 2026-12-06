@@ -22,11 +22,11 @@ struct MapSubIntRecord{
 }
 ;
 
-Scope MapSubInt_scope(MapSubInt _x2c_gensym_macro_map_20);
+Scope MapSubInt_scope(MapSubInt _x2c_gensym_macro_map_21);
 
-void MapSubInt_move_to(MapSubInt _x2c_gensym_macro_map_21, Scope * _x2c_gensym_macro_destination_0);
+void MapSubInt_move_to(MapSubInt _x2c_gensym_macro_map_22, Scope * _x2c_gensym_macro_destination_0);
 
-Var MapSubInt_var(MapSubInt _x2c_gensym_macro_map_22);
+Var MapSubInt_var(MapSubInt _x2c_gensym_macro_map_23);
 
 MapSubInt Var_mapsubint(Var _x2c_gensym_macro_value_4);
 

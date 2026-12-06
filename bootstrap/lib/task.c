@@ -6,7 +6,12 @@
 #include "lisp/lisp.h"
 #include "dispatch.h"
 #include <errno.h>
+#include <sched.h>
 #include <limits.h>
+#include <fcntl.h>
+#include <poll.h>
+#include <time.h>
+#include <unistd.h>
 typedef struct Task * Task;
 
 extern int x2c_task_stack_supported(void);
@@ -29,7 +34,8 @@ typedef struct TaskRun * TaskRun;
 
 typedef struct TaskJob{
   TaskRun run;
-  struct TaskJob * next;
+  struct TaskJob * next, * timer_next;
+  long long deadline;
   Func function;
   Var result, errors;
   void * stack, * scope_state, * error_state, * exception_state, * match_state;
@@ -44,13 +50,26 @@ typedef struct TaskJob{
 }
 * TaskJob;
 
+typedef struct TaskFdWait{
+  struct TaskFdWait * next;
+  TaskJob job;
+  int fd, error, result;
+  short events;
+  long long deadline;
+}
+TaskFdWait;
+
 struct TaskRun{
-  TaskJob jobs, first, last;
+  TaskJob jobs, first, last, timers;
   int count, prepared, finished, stopping, bound;
   size_t stack_size;
   Scope base, error_scope;
   Pool pool;
   X2CChannelMonitor monitor;
+  TaskFdWait * fd_waiters;
+  int dispatches_left;
+  struct pollfd * pollfds;
+  int wake_pipe[2];
 }
 ;
 
@@ -84,8 +103,26 @@ static size_t _stack_size(void);
 
 static void _ready(TaskJob job);
 
+static void _enqueue(TaskJob job);
+
+static void _add_timer(TaskJob job, long long deadline);
+
+static void _remove_timer(TaskJob job);
+
+static void _wake_timers(TaskRun run);
+
 static TaskJob _take(TaskRun run);
 
+#ifndef __EMSCRIPTEN__
+static int _open_poll(TaskRun run);
+
+static int _pipe_flags(int fd);
+
+static long long _clock_ms(void);
+
+static void _poll_io(TaskRun run, int blocking);
+
+#endif
 static void _check_stop(void);
 
 static void _acknowledge(int released);
@@ -322,7 +359,7 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _163 = cons(_159, _162);
   _164 = List_var(_163);
   _165 = Symbol_var(805770);
-  _166 = int_var(53);
+  _166 = int_var(73);
   _167 = cons(_166, NULL);
   _168 = cons(_165, _167);
   _169 = List_var(_168);
@@ -335,7 +372,7 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _176 = cons(_173, _175);
   _177 = List_var(_176);
   _178 = Symbol_var(1133019155420);
-  _179 = int_var(1439);
+  _179 = int_var(1856);
   _180 = cons(_179, NULL);
   _181 = cons(_178, _180);
   _182 = List_var(_181);
@@ -409,6 +446,8 @@ Pool Pool_current(void);
 
 int Error_bound(void);
 
+int x2c_wait_cond_init(pthread_cond_t *);
+
 Func Var_func(Var);
 
 Var Array_getindex(Array, int);
@@ -431,7 +470,7 @@ void Task_run(Array jobs, Func completed){
     Var _x2c_gensym_literal_part_0 = String_var(String_join(NULL, cons(String_var(String_new("Task.run")), NULL)));
     Var _x2c_gensym_literal_part_1 = String_var(String_join(NULL, cons(String_var(String_new("native task backend unavailable")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/task.x",.function = "Task_run",.line = 75,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/task.x",.function = "Task_run",.line = 96,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_0, 4477477457162, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_0, Symbol_var(1218550748), _x2c_gensym_literal_part_1);
       __builtin_unreachable();
     }
@@ -441,7 +480,7 @@ void Task_run(Array jobs, Func completed){
     Var _x2c_gensym_literal_part_2 = String_var(String_join(NULL, cons(String_var(String_new("Task.run")), NULL)));
     Var _x2c_gensym_literal_part_3 = String_var(String_join(NULL, cons(String_var(String_new("nested task batches are unsupported")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/task.x",.function = "Task_run",.line = 78,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/task.x",.function = "Task_run",.line = 99,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_1, 4477477457162, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_2, Symbol_var(1218550748), _x2c_gensym_literal_part_3);
       __builtin_unreachable();
     }
@@ -475,7 +514,7 @@ void Task_run(Array jobs, Func completed){
         ;
         x2c_cleanup_push(& _x2c_gensym_defer_record_1);
         {
-          _native_check(pthread_cond_init(& run.monitor.condition, NULL));
+          _native_check(x2c_wait_cond_init(& run.monitor.condition));
           {
             _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
               0
@@ -502,7 +541,7 @@ void Task_run(Array jobs, Func completed){
                 {
                   run.jobs = x2c_task_jobs_new(run.count * sizeof(struct TaskJob));
                   if(! run.jobs){
-                    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/task.x",.function = "Task_run",.line = 94,.runtime = 1};
+                    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/task.x",.function = "Task_run",.line = 115,.runtime = 1};
                     x2c_error_raise_n(& _x2c_gensym_error_site_2, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Task.run")), NULL))));
                     __builtin_unreachable();
                   }
@@ -521,7 +560,7 @@ void Task_run(Array jobs, Func completed){
                     if(! Var_is_void(job -> errors)){
                       Var errors = Context_export_scope(run.error_scope, run.pool, job -> errors);
                       {
-                        static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/task.x",.function = "Task_run",.line = 109,.runtime = 1};
+                        static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/task.x",.function = "Task_run",.line = 130,.runtime = 1};
                         x2c_error_raise_n(& _x2c_gensym_error_site_3, 23041356991064, 1, Symbol_var(374504614), errors);
                         __builtin_unreachable();
                       }
@@ -549,6 +588,58 @@ void Task_run(Array jobs, Func completed){
 
 }
 
+void x2c_task_sleep_ns(long long delay);
+
+void Task_sleep(long long ms){
+  if(ms <= 0) return;
+  long long delay = ms > LLONG_MAX / 1000000 ? LLONG_MAX : ms * 1000000;
+  x2c_task_sleep_ns(delay);
+}
+
+int x2c_task_stopping(void * value);
+
+void x2c_thread_cancel(void);
+
+void Task_yield(void){
+  TaskJob job = current_task;
+  if(! job){
+    sched_yield();
+    return;
+  }
+  if(x2c_task_stopping(job)) x2c_thread_cancel();
+  _native_check(pthread_mutex_lock(& job -> run -> monitor.mutex));
+  job -> parked = 1;
+  _enqueue(job);
+  _native_check(pthread_mutex_unlock(& job -> run -> monitor.mutex));
+  x2c_task_stack_yield(job -> stack);
+  if(x2c_task_stopping(job)) x2c_thread_cancel();
+}
+
+long long x2c_wait_now(void);
+
+void x2c_task_sleep_ns(long long delay){
+  TaskJob job = current_task;
+  if(! job){
+    _check_stop();
+    struct timespec rest ={
+      delay / 1000000000LL, delay % 1000000000LL
+    }
+    ;
+    while(nanosleep(& rest, & rest) && errno == EINTR) _check_stop();
+    _check_stop();
+    return;
+  }
+  if(x2c_task_stopping(job)) x2c_thread_cancel();
+  long long now = x2c_wait_now();
+  _native_check(pthread_mutex_lock(& job -> run -> monitor.mutex));
+  job -> parked = 1;
+  _add_timer(job, delay > LLONG_MAX - now ? LLONG_MAX : now + delay);
+  _native_check(pthread_mutex_unlock(& job -> run -> monitor.mutex));
+  x2c_task_stack_yield(job -> stack);
+  _remove_timer(job);
+  if(x2c_task_stopping(job)) x2c_thread_cancel();
+}
+
 void * x2c_task_current(void){
   return current_task;
 }
@@ -562,11 +653,17 @@ void x2c_task_channel_notify(X2CChannelMonitor * monitor){
   for(X2CTaskWait * wait = monitor -> tasks;  wait;  wait = wait -> next) _ready(wait -> task);
 }
 
+void x2c_task_channel_sleep_until(X2CChannelMonitor * monitor, Thread * owner, long long deadline);
+
+void x2c_task_channel_sleep(X2CChannelMonitor * monitor, Thread * owner){
+  x2c_task_channel_sleep_until(monitor, owner, - 1);
+}
+
 int x2c_thread_channel_leave(Thread, X2CChannelMonitor *);
 
 int x2c_thread_channel_enter(X2CChannelMonitor *, Thread *);
 
-void x2c_task_channel_sleep(X2CChannelMonitor * monitor, Thread * owner){
+void x2c_task_channel_sleep_until(X2CChannelMonitor * monitor, Thread * owner, long long deadline){
   TaskJob job = current_task;
   X2CTaskWait wait ={
     .task = job, .next = monitor -> tasks
@@ -576,11 +673,13 @@ void x2c_task_channel_sleep(X2CChannelMonitor * monitor, Thread * owner){
   job -> waiting = monitor;
   _native_check(pthread_mutex_lock(& job -> run -> monitor.mutex));
   job -> parked = 1;
+  if(deadline >= 0) _add_timer(job, deadline);
   _native_check(pthread_mutex_unlock(& job -> run -> monitor.mutex));
   int released = x2c_thread_channel_leave(* owner, monitor);
   _native_check(pthread_mutex_unlock(& monitor -> mutex));
   _acknowledge(released);
   x2c_task_stack_yield(job -> stack);
+  if(deadline >= 0) _remove_timer(job);
   _native_check(pthread_mutex_lock(& monitor -> mutex));
   X2CTaskWait * * at = & monitor -> tasks;
   while(* at != & wait) at = &(* at) -> next;
@@ -606,8 +705,6 @@ void x2c_exception_push(ExceptionFrame *);
 ErrorHandler Error_push(ErrorHandlerFn, Var);
 
 Symbol Logger_error_handler(List, Var);
-
-void x2c_thread_cancel(void);
 
 Var Func_apply(Func, unsigned, const FuncArg *);
 
@@ -741,7 +838,7 @@ static Symbol _capture_errors(List errors, Var value){
   if(Error_policy_get(code) != 2260136) return 285842436424;
   job -> errors = Error_snapshot_in(List_var(errors), & job -> run -> error_scope, job -> run -> pool);
   {
-    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/task.x",.function = "_capture_errors",.line = 188,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/task.x",.function = "_capture_errors",.line = 260,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_4, 23041356991064, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Task callback")), NULL))));
     __builtin_unreachable();
   }
@@ -807,7 +904,7 @@ static void _prepare(TaskRun run, TaskJob job, Func function){
   job -> parked = 1;
   run -> prepared ++;
   if(! function){
-    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/task.x",.function = "_prepare",.line = 226,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/task.x",.function = "_prepare",.line = 298,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_5, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Task.run")), NULL))));
     __builtin_unreachable();
   }
@@ -822,7 +919,7 @@ static void _prepare(TaskRun run, TaskJob job, Func function){
     {
       Var _x2c_gensym_literal_part_4 = String_var(String_join(NULL, cons(String_var(String_new("Task stack")), NULL)));
       {
-        static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/task.x",.function = "_prepare",.line = 235,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/task.x",.function = "_prepare",.line = 307,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_6, 97614135954008, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_4, Symbol_var(11703198), int_var(error));
         __builtin_unreachable();
       }
@@ -835,12 +932,12 @@ static void _prepare(TaskRun run, TaskJob job, Func function){
 
 static size_t _stack_size(void){
   const char * setting = getenv("X2C_TASK_STACK_BYTES");
-  if(! setting) return 8u << 20;
+  if(! setting) return 256u << 10;
   char * end;
   errno = 0;
   unsigned long long size = strtoull(setting, & end, 10);
   if(! * setting || * setting == '-' || * end || errno || size < 32768 || size > SIZE_MAX - 65536){
-    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/task.x",.function = "_stack_size",.line = 251,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/task.x",.function = "_stack_size",.line = 323,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_7, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Task stack capacity")), NULL))));
     __builtin_unreachable();
   }
@@ -850,6 +947,14 @@ static size_t _stack_size(void){
 static void _ready(TaskJob job){
   TaskRun run = job -> run;
   _native_check(pthread_mutex_lock(& run -> monitor.mutex));
+  _enqueue(job);
+  _native_check(pthread_mutex_unlock(& run -> monitor.mutex));
+}
+
+void x2c_task_wake_poll(X2CChannelMonitor *);
+
+static void _enqueue(TaskJob job){
+  TaskRun run = job -> run;
   if(job -> parked && ! job -> queued && ! job -> finished){
     job -> next = NULL;
     if(run -> last) run -> last -> next = job;
@@ -857,25 +962,72 @@ static void _ready(TaskJob job){
     run -> last = job;
     job -> queued = 1;
     _native_check(pthread_cond_signal(& run -> monitor.condition));
+    if(run -> monitor.wake_fd_plus_one) x2c_task_wake_poll(& run -> monitor);
   }
-  _native_check(pthread_mutex_unlock(& run -> monitor.mutex));
+
 }
+
+static void _add_timer(TaskJob job, long long deadline){
+  TaskJob * at = & job -> run -> timers;
+  while(* at &&(* at) -> deadline <= deadline) at = &(* at) -> timer_next;
+  job -> deadline = deadline;
+  job -> timer_next = * at;
+  * at = job;
+}
+
+static void _remove_timer(TaskJob job){
+  if(! job -> deadline) return;
+  TaskJob * at = & job -> run -> timers;
+  while(* at != job) at = &(* at) -> timer_next;
+  * at = job -> timer_next;
+  job -> deadline = 0;
+}
+
+static void _wake_timers(TaskRun run){
+  long long now = x2c_wait_now();
+  while(run -> timers && run -> timers -> deadline <= now){
+    TaskJob job = run -> timers;
+    _remove_timer(job);
+    _enqueue(job);
+  }
+
+}
+
+int x2c_wait_until(X2CChannelMonitor *, long long);
 
 static TaskJob _take(TaskRun run){
   _native_check(pthread_mutex_lock(& run -> monitor.mutex));
-  while(! run -> first){
+  for(; ; ){
+    if(run -> timers) _wake_timers(run);
+    if(run -> first) break;
     Thread owner = NULL;
     if(! run -> stopping && ! x2c_thread_channel_enter(& run -> monitor, &(owner))){
       _native_check(pthread_mutex_unlock(& run -> monitor.mutex));
       x2c_thread_cancel();
     }
-    _native_check(pthread_cond_wait(& run -> monitor.condition, & run -> monitor.mutex));
+#ifndef __EMSCRIPTEN__
+    if(run -> fd_waiters){
+      _poll_io(run, 1);
+      run -> dispatches_left = 32;
+    }
+    else
+#endif
+    _native_check(x2c_wait_until(& run -> monitor, run -> timers ? run -> timers -> deadline : - 1));
     int released = run -> stopping || x2c_thread_channel_leave(owner, & run -> monitor);
     _native_check(pthread_mutex_unlock(& run -> monitor.mutex));
     _acknowledge(released);
     if(! run -> stopping) _check_stop();
     _native_check(pthread_mutex_lock(& run -> monitor.mutex));
   }
+#ifndef __EMSCRIPTEN__
+  if(run -> fd_waiters){
+    if(! run -> dispatches_left){
+      _poll_io(run, 0);
+      run -> dispatches_left = 32;
+    }
+    run -> dispatches_left --;
+  }
+#endif
   TaskJob job = run -> first;
   run -> first = job -> next;
   if(! run -> first) run -> last = NULL;
@@ -885,6 +1037,121 @@ static TaskJob _take(TaskRun run){
   return job;
 }
 
+int x2c_task_poll_fd(int fd, short events, int timeout_ms){
+#ifdef __EMSCRIPTEN__
+  errno = ENOSYS;
+  return - 1;
+#else
+  TaskJob job = current_task;
+  TaskRun run = job -> run;
+  if(x2c_task_stopping(job)){
+    errno = ECANCELED;
+    return - 1;
+  }
+  if(! run -> pollfds && ! _open_poll(run)) return - 1;
+  TaskFdWait wait ={
+    .job = job, .fd = fd, .events = events, .deadline = timeout_ms < 0 ? - 1 : _clock_ms() + timeout_ms
+  }
+  ;
+  wait.next = run -> fd_waiters;
+  run -> fd_waiters = & wait;
+  job -> parked = 1;
+  x2c_task_stack_yield(job -> stack);
+  TaskFdWait * * at = & run -> fd_waiters;
+  while(* at != & wait) at = &(* at) -> next;
+  * at = wait.next;
+  if(! run -> fd_waiters) run -> dispatches_left = 0;
+  if(x2c_task_stopping(job)){
+    errno = ECANCELED;
+    return - 1;
+  }
+  if(wait.error){
+    errno = wait.error;
+    return - 1;
+  }
+  return wait.result;
+#endif
+
+}
+
+#ifndef __EMSCRIPTEN__
+static int _open_poll(TaskRun run){
+  if(pipe(run -> wake_pipe)) return 0;
+  if(_pipe_flags(run -> wake_pipe[0]) && _pipe_flags(run -> wake_pipe[1])) run -> pollfds = calloc((size_t) run -> count + 1, sizeof(struct pollfd));
+  if(run -> pollfds) return 1;
+  int error = errno;
+  close(run -> wake_pipe[0]);
+  close(run -> wake_pipe[1]);
+  errno = error;
+  return 0;
+}
+
+#endif
+#ifndef __EMSCRIPTEN__
+static int _pipe_flags(int fd){
+  return ! fcntl(fd, F_SETFL, O_NONBLOCK) && ! fcntl(fd, F_SETFD, FD_CLOEXEC);
+}
+
+#endif
+#ifndef __EMSCRIPTEN__
+static long long _clock_ms(void){
+  return x2c_wait_now() / 1000000;
+}
+
+#endif
+#ifndef __EMSCRIPTEN__
+static void _poll_io(TaskRun run, int blocking){
+  struct pollfd * fds = run -> pollfds;
+  fds[0] =(struct pollfd){
+    .fd = run -> wake_pipe[0], .events = POLLIN
+  }
+  ;
+  int count = 1, timeout = blocking ? - 1 : 0;
+  if(blocking && run -> timers){
+    long long remaining = run -> timers -> deadline - x2c_wait_now();
+    long long ms = remaining > 0 ? 1 +(remaining - 1) / 1000000 : 0;
+    timeout = ms > INT_MAX ? INT_MAX :(int) ms;
+  }
+  long long now = _clock_ms();
+  for(TaskFdWait * w = run -> fd_waiters;  w;  w = w -> next){
+    fds[count ++] =(struct pollfd){
+      .fd = w -> job -> queued ? - 1 : w -> fd, .events = w -> events
+    }
+    ;
+    if(w -> deadline < 0) continue;
+    int remaining = w -> deadline > now ?(int)(w -> deadline - now) : 0;
+    if(timeout < 0 || remaining < timeout) timeout = remaining;
+  }
+  if(blocking) run -> monitor.wake_fd_plus_one = run -> wake_pipe[1] + 1;
+  _native_check(pthread_mutex_unlock(& run -> monitor.mutex));
+  int ready = poll(fds, count, timeout);
+  int error = ready < 0 ? errno : 0;
+  _native_check(pthread_mutex_lock(& run -> monitor.mutex));
+  run -> monitor.wake_fd_plus_one = 0;
+  if(error == EINTR) return;
+  if(fds[0].revents){
+    char bytes[64];
+    while(read(fds[0].fd, bytes, sizeof(bytes)) > 0){
+
+    }
+
+  }
+  now = _clock_ms();
+  int i = 0;
+  for(TaskFdWait * w = run -> fd_waiters;  w;  w = w -> next){
+    i ++;
+    if(w -> job -> queued) continue;
+    w -> result = fds[i].revents;
+    if(error || w -> result ||(w -> deadline >= 0 && w -> deadline <= now)){
+      w -> error = error;
+      _enqueue(w -> job);
+    }
+
+  }
+
+}
+
+#endif
 int x2c_thread_stopping(void);
 
 static void _check_stop(void){
@@ -926,6 +1193,13 @@ static void _shutdown(TaskRun run){
 
   }
   for(int i = 0;  i < run -> prepared;  i ++) _free(& run -> jobs[i]);
+#ifndef __EMSCRIPTEN__
+  if(run -> pollfds){
+    close(run -> wake_pipe[0]);
+    close(run -> wake_pipe[1]);
+    free(run -> pollfds);
+  }
+#endif
   x2c_task_jobs_free(run -> jobs, run -> count * sizeof(struct TaskJob));
   if(run -> error_scope) Scope_destroy(run -> error_scope);
 }

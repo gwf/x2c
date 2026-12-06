@@ -18,11 +18,11 @@ typedef struct HttpRequest{
 }
 * HttpRequest;
 
-static List _60, _59, _58, _57, _54, _53, _49, _48, _46, _45, _43, _39;
+static List _72, _70, _69, _67, _65, _60, _59, _58, _57, _54, _53, _49, _48, _46, _45, _43, _39;
 
-static String _111, _110, _109, _108, _105, _102, _101, _100, _99, _98, _97, _96, _95, _94, _93, _92, _91, _90, _89, _88, _87, _86, _85, _84, _83, _82, _81, _80, _79, _78, _77, _76, _75, _74, _73, _72, _71, _70, _69, _68, _67, _66, _65, _64, _63, _62, _61, _51, _41, _37, _35, _34, _33, _32, _31, _30, _29, _28, _27, _26, _25, _24, _23, _22, _21, _20, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
+static String _120, _119, _118, _117, _114, _111, _110, _109, _108, _107, _106, _105, _104, _103, _102, _101, _100, _99, _98, _97, _96, _95, _94, _93, _92, _91, _90, _89, _88, _87, _86, _85, _84, _83, _82, _81, _80, _79, _78, _77, _76, _75, _74, _73, _63, _62, _61, _51, _41, _37, _35, _34, _33, _32, _31, _30, _29, _28, _27, _26, _25, _24, _23, _22, _21, _20, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
 
-static Var _107, _106, _104, _103, _56, _55, _52, _50, _47, _44, _42, _40, _38, _36;
+static Var _116, _115, _113, _112, _71, _68, _66, _64, _56, _55, _52, _50, _47, _44, _42, _40, _38, _36;
 
 static int _init_guard_ = 0;
 
@@ -58,11 +58,30 @@ typedef struct HttpServer{
 }
 * HttpServer;
 
+typedef struct HttpInput{
+  File file;
+  Socket socket;
+  unsigned char * bytes;
+  size_t offset, length;
+  int eof;
+}
+HttpInput;
+
 typedef Symbol Http;
 
-static void _write(HttpResponse res, File output, int keep_alive, int head_only);
+static HttpRequest _request(HttpInput * input, int body_limit);
 
-static String _line(File input, int limit, int status);
+static void _write(HttpResponse res, File output, Socket socket, int keep_alive, int omit_body);
+
+static void _send_buffer(Socket socket, Buffer buffer);
+
+static void _accept_loop(HttpServer s);
+
+static String _line(HttpInput * input, int limit, int status);
+
+static int _byte(HttpInput * input);
+
+static String _body(HttpInput * input, size_t length);
 
 static void _decode_target(HttpRequest req, String target);
 
@@ -290,22 +309,40 @@ _x2c_gensym_defer_env_18;
 
 static void _x2c_gensym_defer_cleanup_18(void * _x2c_gensym_defer_opaque_18);
 
+typedef struct _x2c_gensym_lambda_context_2{
+  Var c0;
+}
+_x2c_gensym_lambda_context_2;
+
+static Var _x2c_gensym_lambda_2(HttpServer s);
+
+static Var _x2c_gensym_lambda_3(Func _x2c_gensym_lambda_closure_1, const FuncArg * _x2c_gensym_lambda_argv_1);
+
+typedef struct _x2c_gensym_lambda_context_4{
+  Var c0;
+}
+_x2c_gensym_lambda_context_4;
+
+static Var _x2c_gensym_lambda_4(HttpServer s);
+
+static Var _x2c_gensym_lambda_5(Func _x2c_gensym_lambda_closure_2, const FuncArg * _x2c_gensym_lambda_argv_2);
+
 typedef struct _x2c_gensym_defer_env_19{
   const void * _x2c_gensym_defer_capture_23;
-  const void * _x2c_gensym_defer_capture_24;
 }
 _x2c_gensym_defer_env_19;
 
 static void _x2c_gensym_defer_cleanup_19(void * _x2c_gensym_defer_opaque_19);
 
 typedef struct _x2c_gensym_defer_env_20{
-  const void * _x2c_gensym_defer_capture_25;
+  const void * _x2c_gensym_defer_capture_24;
 }
 _x2c_gensym_defer_env_20;
 
 static void _x2c_gensym_defer_cleanup_20(void * _x2c_gensym_defer_opaque_20);
 
 typedef struct _x2c_gensym_defer_env_21{
+  const void * _x2c_gensym_defer_capture_25;
   const void * _x2c_gensym_defer_capture_26;
 }
 _x2c_gensym_defer_env_21;
@@ -339,6 +376,34 @@ typedef struct _x2c_gensym_defer_env_25{
 _x2c_gensym_defer_env_25;
 
 static void _x2c_gensym_defer_cleanup_25(void * _x2c_gensym_defer_opaque_25);
+
+typedef struct _x2c_gensym_defer_env_26{
+  const void * _x2c_gensym_defer_capture_31;
+}
+_x2c_gensym_defer_env_26;
+
+static void _x2c_gensym_defer_cleanup_26(void * _x2c_gensym_defer_opaque_26);
+
+typedef struct _x2c_gensym_defer_env_27{
+  const void * _x2c_gensym_defer_capture_32;
+}
+_x2c_gensym_defer_env_27;
+
+static void _x2c_gensym_defer_cleanup_27(void * _x2c_gensym_defer_opaque_27);
+
+typedef struct _x2c_gensym_defer_env_28{
+  const void * _x2c_gensym_defer_capture_33;
+}
+_x2c_gensym_defer_env_28;
+
+static void _x2c_gensym_defer_cleanup_28(void * _x2c_gensym_defer_opaque_28);
+
+typedef struct _x2c_gensym_defer_env_29{
+  const void * _x2c_gensym_defer_capture_34;
+}
+_x2c_gensym_defer_env_29;
+
+static void _x2c_gensym_defer_cleanup_29(void * _x2c_gensym_defer_opaque_29);
 
 void x2c_register_tagged_descriptor(Symbol, String, VarMethods);
 
@@ -443,54 +508,63 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _61 = String_new("method not allowed");
   _62 = String_new("not found");
   _63 = String_new("::");
-  _64 = String_new("headers too large");
-  _65 = String_new("incomplete line");
-  _66 = String_new("NUL in header");
-  _67 = String_new("line too large");
-  _68 = String_new("CRLF required");
-  _69 = String_new("invalid percent escape in URL");
-  _70 = String_new("invalid URL byte");
-  _71 = String_new("?");
-  _72 = String_new("GET");
-  _73 = String_new("POST");
-  _74 = String_new("PUT");
-  _75 = String_new("DELETE");
-  _76 = String_new("HEAD");
-  _77 = String_new("OPTIONS");
-  _78 = String_new("PATCH");
-  _79 = String_new(".html");
-  _80 = String_new("text/html; charset=utf-8");
-  _81 = String_new(".css");
-  _82 = String_new("text/css");
-  _83 = String_new(".js");
-  _84 = String_new("text/javascript");
-  _85 = String_new(".json");
-  _86 = String_new(".txt");
-  _87 = String_new("text/plain");
-  _88 = String_new(".svg");
-  _89 = String_new("image/svg+xml");
-  _90 = String_new(".png");
-  _91 = String_new("image/png");
-  _92 = String_new(".jpg");
-  _93 = String_new("image/jpeg");
-  _94 = String_new(".gif");
-  _95 = String_new("image/gif");
-  _96 = String_new(".ico");
-  _97 = String_new("image/x-icon");
-  _98 = String_new("application/octet-stream");
-  _99 = String_new("Json.parse");
-  _100 = String_new("error");
-  _101 = String_new("malformed JSON");
-  _102 = String_new("malformed request");
-  _103 = Symbol_var(227594);
-  _104 = Symbol_var(280234584);
-  _105 = String_new("internal server error");
-  _106 = Symbol_var(1317119334);
-  _107 = Symbol_var(1051920);
-  _108 = String_new("rest");
-  _109 = String_new("..");
-  _110 = String_new("index.html");
-  _111 = String_new("Content-Type");
+  _64 = Symbol_var(1473096);
+  _65 = cons(_64, NULL);
+  _66 = List_var(_65);
+  _67 = cons(_66, NULL);
+  _68 = List_var(_67);
+  _69 = cons(_68, NULL);
+  _70 = cons(_36, _69);
+  _71 = List_var(_70);
+  _72 = cons(_71, _53);
+  _73 = String_new("headers too large");
+  _74 = String_new("incomplete line");
+  _75 = String_new("NUL in header");
+  _76 = String_new("line too large");
+  _77 = String_new("CRLF required");
+  _78 = String_new("invalid percent escape in URL");
+  _79 = String_new("invalid URL byte");
+  _80 = String_new("?");
+  _81 = String_new("GET");
+  _82 = String_new("POST");
+  _83 = String_new("PUT");
+  _84 = String_new("DELETE");
+  _85 = String_new("HEAD");
+  _86 = String_new("OPTIONS");
+  _87 = String_new("PATCH");
+  _88 = String_new(".html");
+  _89 = String_new("text/html; charset=utf-8");
+  _90 = String_new(".css");
+  _91 = String_new("text/css");
+  _92 = String_new(".js");
+  _93 = String_new("text/javascript");
+  _94 = String_new(".json");
+  _95 = String_new(".txt");
+  _96 = String_new("text/plain");
+  _97 = String_new(".svg");
+  _98 = String_new("image/svg+xml");
+  _99 = String_new(".png");
+  _100 = String_new("image/png");
+  _101 = String_new(".jpg");
+  _102 = String_new("image/jpeg");
+  _103 = String_new(".gif");
+  _104 = String_new("image/gif");
+  _105 = String_new(".ico");
+  _106 = String_new("image/x-icon");
+  _107 = String_new("application/octet-stream");
+  _108 = String_new("Json.parse");
+  _109 = String_new("error");
+  _110 = String_new("malformed JSON");
+  _111 = String_new("malformed request");
+  _112 = Symbol_var(227594);
+  _113 = Symbol_var(280234584);
+  _114 = String_new("internal server error");
+  _115 = Symbol_var(1317119334);
+  _116 = Symbol_var(1051920);
+  _117 = String_new("rest");
+  _118 = String_new("..");
+  _119 = String_new("index.html");
+  _120 = String_new("Content-Type");
 }
 
 HttpRequest HttpRequest_alloc(void);
@@ -1108,10 +1182,19 @@ String HttpServer_repr(HttpServer value){
 
 void Http_fail(int status, String reason){
   {
-    static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/http.x",.function = "Http_fail",.line = 60,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/http.x",.function = "Http_fail",.line = 69,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_0, 19010664401496, 2, Symbol_var(1317119334), int_var(status), Symbol_var(1218550748), String_var(reason));
   }
 
+}
+
+HttpRequest HttpRequest_read(File input, int body_limit){
+  if(! _init_guard_) _file_init_();
+  HttpInput source ={
+    .file = input
+  }
+  ;
+  return _request(& source, body_limit);
 }
 
 static int String_truth(String);
@@ -1160,8 +1243,6 @@ ErrorHandler x2c_error_catch_site_push(void *, ErrorCatchSite *, Var *);
 
 void x2c_exception_push(ExceptionFrame *);
 
-String File_readblock(File, long);
-
 void x2c_exception_landed(ExceptionFrame *);
 
 int x2c_exception_is_error_target(ExceptionFrame *);
@@ -1176,11 +1257,10 @@ void x2c_error_catch_close(ErrorHandler);
 
 void x2c_exception_leave(ExceptionFrame *);
 
-HttpRequest HttpRequest_read(File input, int body_limit){
-  if(! _init_guard_) _file_init_();
+static HttpRequest _request(HttpInput * input, int body_limit){
   String first = _line(input, 8192, 400);
   if(! String_truth(first)){
-    if(feof(input)) return NULL;
+    if(input -> eof) return NULL;
     Http_fail(400, _0);
   }
   List parts = String_split(first, _1, NULL);
@@ -1198,7 +1278,7 @@ HttpRequest HttpRequest_read(File input, int body_limit){
   for(; ; ){
     String line = _line(input, 65536 - used, 431);
     if(! String_truth(line)){
-      if(feof(input)) Http_fail(400, _8);
+      if(input -> eof) Http_fail(400, _8);
       break;
     }
     used += String_len(line) + 2;
@@ -1243,7 +1323,7 @@ HttpRequest HttpRequest_read(File input, int body_limit){
       }
       volatile ErrorHandler _x2c_gensym_error_handler_0 = x2c_error_catch_site_push(& _x2c_gensym_exception_frame_0, & _x2c_gensym_macro_site_0, _x2c_gensym_macro_patterns_0);
       x2c_exception_push(& _x2c_gensym_exception_frame_0);
-      if(! sigsetjmp(_x2c_gensym_exception_frame_0.env, 0)) req -> body = File_readblock(input, length);
+      if(! sigsetjmp(_x2c_gensym_exception_frame_0.env, 0)) req -> body = _body(input, length);
       else{
         x2c_exception_landed(& _x2c_gensym_exception_frame_0);
         if(x2c_exception_is_error_target(& _x2c_gensym_exception_frame_0)){
@@ -1297,7 +1377,7 @@ String String_join(String, List);
 HttpResponse HttpResponse_header(HttpResponse res, String name, String value){
   if(! _init_guard_) _file_init_();
   if(! _header_name(name) || String_find(value, _24) >= 0 || String_find(value, _25) >= 0){
-    static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/http.x",.function = "HttpResponse_header",.line = 152,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/http.x",.function = "HttpResponse_header",.line = 166,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_1, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpResponse.header")), NULL))));
     __builtin_unreachable();
   }
@@ -1359,7 +1439,7 @@ HttpResponse HttpResponse_bytes(HttpResponse res, Block bytes){
 
 void HttpResponse_write(HttpResponse res, File output, int keep_alive){
   if(! _init_guard_) _file_init_();
-  _write(res, output, keep_alive, 0);
+  _write(res, output, NULL, keep_alive, 0);
 }
 
 String String_printf(String, ...);
@@ -1372,7 +1452,7 @@ int File_write_buffer(File, Buffer);
 
 void File_path_error(Var, String, int);
 
-static void _write(HttpResponse res, File output, int keep_alive, int head_only){
+static void _write(HttpResponse res, File output, Socket socket, int keep_alive, int omit_body){
   Buffer head = Buffer_new(NULL);
   const Buffer _x2c_gensym_macro_acquired_0 = head;
   {
@@ -1404,11 +1484,31 @@ static void _write(HttpResponse res, File output, int keep_alive, int head_only)
 
       }
       Buffer_write(head, "\r\n");
+      if(socket){
+        _send_buffer(socket, head);
+        if(! omit_body && res -> code != 204 && res -> code != 304) _send_buffer(socket, res -> body);
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_13);
+          return;
+        }
+
+      }
       File_write_buffer(output, head);
-      if(! head_only && res -> code != 204 && res -> code != 304) File_write_buffer(output, res -> body);
+      if(! omit_body && res -> code != 204 && res -> code != 304) File_write_buffer(output, res -> body);
       if(File_flush(output)) File_path_error(String_var(_32), NULL, errno);
     }
     x2c_cleanup_leave(& _x2c_gensym_defer_record_13);
+  }
+
+}
+
+static void _send_buffer(Socket socket, Buffer buffer){
+  const char * bytes = buffer -> content -> bytes;
+  size_t left = Buffer_len(buffer);
+  while(left){
+    size_t count = Socket_write_some(socket, bytes, left);
+    bytes += count;
+    left -= count;
   }
 
 }
@@ -1522,6 +1622,8 @@ Logger Logger_new(Symbol);
 
 LogSink Logger_add_stderr_sink(Logger);
 
+static Symbol Var_symbol(Var);
+
 HttpServer HttpServer_new(Router router, Map options){
   if(! _init_guard_) _file_init_();
   HttpServer s = Scope_calloc(1, sizeof(struct HttpServer));
@@ -1544,7 +1646,7 @@ HttpServer HttpServer_new(Router router, Map options){
       s -> idle_ms = Map_contains(options, Symbol_var(19621346150)) ? Var_integer(Map_getindex(options, Symbol_var(19621346150))) : 5000;
       s -> body_limit = Map_contains(options, Symbol_var(174053508344424)) ? Var_integer(Map_getindex(options, Symbol_var(174053508344424))) : 1048576;
       if(s -> workers < 1 || s -> idle_ms < 1 || s -> body_limit < 0){
-        static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/http.x",.function = "HttpServer_new",.line = 311,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/http.x",.function = "HttpServer_new",.line = 344,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_2, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.new")), NULL))));
         __builtin_unreachable();
       }
@@ -1555,7 +1657,7 @@ HttpServer HttpServer_new(Router router, Map options){
         Logger_add_stderr_sink(s -> logger);
       }
       if(! s -> logger){
-        static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/http.x",.function = "HttpServer_new",.line = 318,.runtime = 1};
+        static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/http.x",.function = "HttpServer_new",.line = 351,.runtime = 1};
         x2c_error_raise_n(& _x2c_gensym_error_site_3, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.new")), NULL))));
         __builtin_unreachable();
       }
@@ -1589,7 +1691,13 @@ HttpServer HttpServer_new(Router router, Map options){
             ;
             x2c_cleanup_push(& _x2c_gensym_defer_record_16);
             {
-              s -> threads = Array_new();
+              Symbol mode = Map_contains(options, Symbol_var(882954)) ? Var_symbol(Map_getindex(options, Symbol_var(882954))) : 43524622630;
+              if(mode == 43524622630) s -> threads = Array_new();
+              else if(mode != 42048230){
+                static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/http.x",.function = "HttpServer_new",.line = 361,.runtime = 1};
+                x2c_error_raise_n(& _x2c_gensym_error_site_4, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.new")), NULL))));
+                __builtin_unreachable();
+              }
               ready = 1;
               {
                 HttpServer _x2c_gensym_return_value_13 = s;
@@ -1618,20 +1726,24 @@ HttpServer HttpServer_new(Router router, Map options){
 
 int HttpServer_port(HttpServer s){
   if(! s){
-    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/http.x",.function = "HttpServer_port",.line = 334,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_4, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.port")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/http.x",.function = "HttpServer_port",.line = 370,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_5, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.port")), NULL))));
     __builtin_unreachable();
   }
   return Listener_port(s -> listener);
 }
+
+Var Func_var(Func);
+
+void Task_run(Array, Func);
 
 Thread Thread_start(ThreadValueFn, Var);
 
 void HttpServer_serve(HttpServer s){
   if(! _init_guard_) _file_init_();
   if(! s){
-    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/http.x",.function = "HttpServer_serve",.line = 342,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_5, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.serve")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/http.x",.function = "HttpServer_serve",.line = 378,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_6, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.serve")), NULL))));
     __builtin_unreachable();
   }
   s -> running = 1;
@@ -1647,46 +1759,63 @@ void HttpServer_serve(HttpServer s){
     ;
     x2c_cleanup_push(& _x2c_gensym_defer_record_17);
     {
+      if((void *) s -> threads == NULL){
+        Array jobs = Array_new();
+        const Array _x2c_gensym_macro_acquired_2 = jobs;
+        {
+          _x2c_gensym_defer_env_19 _x2c_gensym_macro_environment_17 ={
+            0
+          }
+          ;
+          _x2c_gensym_macro_environment_17._x2c_gensym_defer_capture_23 =(const void *) & _x2c_gensym_macro_acquired_2;
+          X2CCleanup _x2c_gensym_defer_record_18 ={
+            .fn = _x2c_gensym_defer_cleanup_19, .env = & _x2c_gensym_macro_environment_17
+          }
+          ;
+          x2c_cleanup_push(& _x2c_gensym_defer_record_18);
+          {
+            Array_push(jobs, Func_var(({
+              Var _x2c_gensym_lambda_capture_value_1 = HttpServer_var(s);  struct _x2c_gensym_lambda_context_2 _x2c_gensym_lambda_context_3 ={
+                _x2c_gensym_lambda_capture_value_1
+              }
+              ;  Func_new_context(_x2c_gensym_lambda_3, _72, & _x2c_gensym_lambda_context_3, sizeof _x2c_gensym_lambda_context_3);
+            }
+            )));
+            for(int i = 0;  i < s -> workers;  i ++) Array_push(jobs, Func_var(({
+              Var _x2c_gensym_lambda_capture_value_2 = HttpServer_var(s);  struct _x2c_gensym_lambda_context_4 _x2c_gensym_lambda_context_5 ={
+                _x2c_gensym_lambda_capture_value_2
+              }
+              ;  Func_new_context(_x2c_gensym_lambda_5, _72, & _x2c_gensym_lambda_context_5, sizeof _x2c_gensym_lambda_context_5);
+            }
+            )));
+            Task_run(jobs, NULL);
+            {
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_18);
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_17);
+              return;
+            }
+
+          }
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_18);
+        }
+
+      }
       {
         _x2c_gensym_defer_env_17 _x2c_gensym_macro_environment_18 ={
           0
         }
         ;
         _x2c_gensym_macro_environment_18._x2c_gensym_defer_capture_21 =(const void *) & s;
-        X2CCleanup _x2c_gensym_defer_record_18 ={
+        X2CCleanup _x2c_gensym_defer_record_19 ={
           .fn = _x2c_gensym_defer_cleanup_17, .env = & _x2c_gensym_macro_environment_18
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_18);
+        x2c_cleanup_push(& _x2c_gensym_defer_record_19);
         {
           for(int i = 0;  i < s -> workers;  i ++) Array_push(s -> threads, Var_new(1360144456, Thread_start(_worker, Var_new(3683441, s))));
-          for(; ; ){
-            int fd = _x2c_net_accept_fd(s -> listener);
-            if(fd < 0) break;
-            int sent = 0;
-            {
-              _x2c_gensym_defer_env_19 _x2c_gensym_macro_environment_17 ={
-                0
-              }
-              ;
-              _x2c_gensym_macro_environment_17._x2c_gensym_defer_capture_23 =(const void *) & sent;
-              _x2c_gensym_macro_environment_17._x2c_gensym_defer_capture_24 =(const void *) & fd;
-              X2CCleanup _x2c_gensym_defer_record_19 ={
-                .fn = _x2c_gensym_defer_cleanup_19, .env = & _x2c_gensym_macro_environment_17
-              }
-              ;
-              x2c_cleanup_push(& _x2c_gensym_defer_record_19);
-              {
-                Channel_send(s -> channel, int_var(fd));
-                sent = 1;
-              }
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_19);
-            }
-
-          }
-
+          _accept_loop(s);
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_18);
+        x2c_cleanup_leave(& _x2c_gensym_defer_record_19);
       }
 
     }
@@ -1695,16 +1824,60 @@ void HttpServer_serve(HttpServer s){
 
 }
 
+static void _accept_loop(HttpServer s){
+  {
+    _x2c_gensym_defer_env_20 _x2c_gensym_macro_environment_21 ={
+      0
+    }
+    ;
+    _x2c_gensym_macro_environment_21._x2c_gensym_defer_capture_24 =(const void *) & s;
+    X2CCleanup _x2c_gensym_defer_record_20 ={
+      .fn = _x2c_gensym_defer_cleanup_20, .env = & _x2c_gensym_macro_environment_21
+    }
+    ;
+    x2c_cleanup_push(& _x2c_gensym_defer_record_20);
+    {
+      for(; ; ){
+        int fd = _x2c_net_accept_fd(s -> listener);
+        if(fd < 0) break;
+        int sent = 0;
+        {
+          _x2c_gensym_defer_env_21 _x2c_gensym_macro_environment_20 ={
+            0
+          }
+          ;
+          _x2c_gensym_macro_environment_20._x2c_gensym_defer_capture_25 =(const void *) & sent;
+          _x2c_gensym_macro_environment_20._x2c_gensym_defer_capture_26 =(const void *) & fd;
+          X2CCleanup _x2c_gensym_defer_record_21 ={
+            .fn = _x2c_gensym_defer_cleanup_21, .env = & _x2c_gensym_macro_environment_20
+          }
+          ;
+          x2c_cleanup_push(& _x2c_gensym_defer_record_21);
+          {
+            Channel_send(s -> channel, int_var(fd));
+            sent = 1;
+          }
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_21);
+        }
+
+      }
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_20);
+  }
+
+}
+
 void HttpServer_start(HttpServer s){
   if(! _init_guard_) _file_init_();
   if(! s){
-    static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/http.x",.function = "HttpServer_start",.line = 365,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_6, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.start")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/http.x",.function = "HttpServer_start",.line = 411,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_7, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.start")), NULL))));
     __builtin_unreachable();
   }
   if(s -> acceptor || s -> running){
-    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/http.x",.function = "HttpServer_start",.line = 367,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_7, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.start")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/http.x",.function = "HttpServer_start",.line = 413,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_8, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.start")), NULL))));
     __builtin_unreachable();
   }
   s -> acceptor = Thread_start(_accept, Var_new(3683441, s));
@@ -1714,8 +1887,8 @@ Var Thread_join(Thread);
 
 void HttpServer_stop(HttpServer s){
   if(! s){
-    static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/http.x",.function = "HttpServer_stop",.line = 375,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_8, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.stop")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/http.x",.function = "HttpServer_stop",.line = 421,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_9, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.stop")), NULL))));
     __builtin_unreachable();
   }
   Listener_stop(s -> listener);
@@ -1723,20 +1896,20 @@ void HttpServer_stop(HttpServer s){
     Thread thread = s -> acceptor;
     s -> acceptor = NULL;
     {
-      _x2c_gensym_defer_env_20 _x2c_gensym_macro_environment_20 ={
+      _x2c_gensym_defer_env_22 _x2c_gensym_macro_environment_22 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_20._x2c_gensym_defer_capture_25 =(const void *) & thread;
-      X2CCleanup _x2c_gensym_defer_record_20 ={
-        .fn = _x2c_gensym_defer_cleanup_20, .env = & _x2c_gensym_macro_environment_20
+      _x2c_gensym_macro_environment_22._x2c_gensym_defer_capture_27 =(const void *) & thread;
+      X2CCleanup _x2c_gensym_defer_record_22 ={
+        .fn = _x2c_gensym_defer_cleanup_22, .env = & _x2c_gensym_macro_environment_22
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_20);
+      x2c_cleanup_push(& _x2c_gensym_defer_record_22);
       {
         Thread_join(thread);
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_20);
+      x2c_cleanup_leave(& _x2c_gensym_defer_record_22);
     }
 
   }
@@ -1754,55 +1927,148 @@ void HttpServer_close(HttpServer s){
   if(s -> owns_logger) Logger_free(s -> logger);
 }
 
-static String _line(File input, int limit, int status){
-  if(limit < 2) Http_fail(status, _64);
-  char bytes[65536];
-  int size = 0;
-  flockfile(input);
+Block Block_new(size_t);
+
+void Block_reserve(Block, size_t);
+
+static String _line(HttpInput * input, int limit, int status){
+  if(limit < 2) Http_fail(status, _73);
+  char stack[4096], * bytes = stack;
+  Block spill = NULL;
   {
-    _x2c_gensym_defer_env_21 _x2c_gensym_macro_environment_21 ={
+    _x2c_gensym_defer_env_24 _x2c_gensym_macro_environment_24 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_21._x2c_gensym_defer_capture_26 =(const void *) & input;
-    X2CCleanup _x2c_gensym_defer_record_21 ={
-      .fn = _x2c_gensym_defer_cleanup_21, .env = & _x2c_gensym_macro_environment_21
+    _x2c_gensym_macro_environment_24._x2c_gensym_defer_capture_29 =(const void *) & spill;
+    X2CCleanup _x2c_gensym_defer_record_23 ={
+      .fn = _x2c_gensym_defer_cleanup_24, .env = & _x2c_gensym_macro_environment_24
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_21);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_23);
     {
-      for(; ; ){
-        int byte = getc_unlocked(input);
-        if(byte == EOF){
-          File_readblock(input, 0);
-          if(size) Http_fail(400, _65);
+      int size = 0;
+      if(input -> file) flockfile(input -> file);
+      {
+        _x2c_gensym_defer_env_23 _x2c_gensym_macro_environment_23 ={
+          0
+        }
+        ;
+        _x2c_gensym_macro_environment_23._x2c_gensym_defer_capture_28 =(const void *) & input;
+        X2CCleanup _x2c_gensym_defer_record_24 ={
+          .fn = _x2c_gensym_defer_cleanup_23, .env = & _x2c_gensym_macro_environment_23
+        }
+        ;
+        x2c_cleanup_push(& _x2c_gensym_defer_record_24);
+        {
+          for(; ; ){
+            int byte = _byte(input);
+            if(byte == EOF){
+              if(size) Http_fail(400, _74);
+              {
+                String _x2c_gensym_return_value_14 = NULL;
+                {
+                  x2c_cleanup_leave(& _x2c_gensym_defer_record_24);
+                  x2c_cleanup_leave(& _x2c_gensym_defer_record_23);
+                  return _x2c_gensym_return_value_14;
+                }
+
+              }
+
+            }
+            if(! byte) Http_fail(400, _75);
+            if(size >= limit) Http_fail(status, _76);
+            if(size == sizeof(stack)){
+              spill = Block_new(1);
+              Block_reserve(spill, limit);
+              bytes = spill -> bytes;
+              memcpy(bytes, stack, size);
+            }
+            bytes[size ++] = byte;
+            if(byte == '\n') break;
+          }
+          if(size < 2 || bytes[size - 2] != '\r') Http_fail(400, _77);
           {
-            String _x2c_gensym_return_value_14 = NULL;
+            String _x2c_gensym_return_value_15 = String_new_len(bytes, size - 2);
             {
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_21);
-              return _x2c_gensym_return_value_14;
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_24);
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_23);
+              return _x2c_gensym_return_value_15;
             }
 
           }
 
         }
-        if(! byte) Http_fail(400, _66);
-        if(size >= limit || size >=(int) sizeof(bytes)) Http_fail(status, _67);
-        bytes[size ++] = byte;
-        if(byte == '\n') break;
+        x2c_cleanup_leave(& _x2c_gensym_defer_record_24);
       }
-      if(size < 2 || bytes[size - 2] != '\r') Http_fail(400, _68);
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_23);
+  }
+
+}
+
+String File_readblock(File, long);
+
+static int _byte(HttpInput * input){
+  if(input -> file){
+    int byte = getc_unlocked(input -> file);
+    if(byte == EOF){
+      File_readblock(input -> file, 0);
+      input -> eof = 1;
+    }
+    return byte;
+  }
+  if(input -> offset == input -> length){
+    input -> length = Socket_read_some(input -> socket, input -> bytes, 4096);
+    input -> offset = 0;
+    if(! input -> length){
+      input -> eof = 1;
+      return EOF;
+    }
+
+  }
+  return input -> bytes[input -> offset ++];
+}
+
+static String _body(HttpInput * input, size_t length){
+  if(input -> file) return File_readblock(input -> file, length);
+  Block body = Block_new(1);
+  const Block _x2c_gensym_macro_acquired_3 = body;
+  {
+    _x2c_gensym_defer_env_25 _x2c_gensym_macro_environment_25 ={
+      0
+    }
+    ;
+    _x2c_gensym_macro_environment_25._x2c_gensym_defer_capture_30 =(const void *) & _x2c_gensym_macro_acquired_3;
+    X2CCleanup _x2c_gensym_defer_record_25 ={
+      .fn = _x2c_gensym_defer_cleanup_25, .env = & _x2c_gensym_macro_environment_25
+    }
+    ;
+    x2c_cleanup_push(& _x2c_gensym_defer_record_25);
+    {
+      Block_reserve(body, length);
+      size_t count = input -> length - input -> offset;
+      if(count > length) count = length;
+      memcpy(body -> bytes, input -> bytes + input -> offset, count);
+      input -> offset += count;
+      while(count < length){
+        size_t read = Socket_read_some(input -> socket, (char *) body -> bytes + count, length - count);
+        if(! read) break;
+        count += read;
+      }
+      if(memchr(body -> bytes, 0, count)) Http_fail(400, _21);
       {
-        String _x2c_gensym_return_value_15 = String_new_len(bytes, size - 2);
+        String _x2c_gensym_return_value_16 = String_new_len(body -> bytes, count);
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_21);
-          return _x2c_gensym_return_value_15;
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_25);
+          return _x2c_gensym_return_value_16;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_21);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_25);
   }
 
 }
@@ -1832,7 +2098,7 @@ static void _decode_target(HttpRequest req, String target){
         x2c_error_catch_detach(_x2c_gensym_error_handler_1);
         x2c_exception_mark_handled(& _x2c_gensym_exception_frame_1);
         if(_x2c_gensym_macro_selected_1 == 0){
-          Http_fail(400, _69);
+          Http_fail(400, _78);
         }
 
       }
@@ -1848,14 +2114,14 @@ static void _decode_target(HttpRequest req, String target){
     _x2c_gensym_error_handler_1 = NULL;
     x2c_exception_leave(& _x2c_gensym_exception_frame_1);
   }
-  if(strpbrk(decoded, "\r\n")) Http_fail(400, _70);
-  int question = String_find(target, _71);
+  if(strpbrk(decoded, "\r\n")) Http_fail(400, _79);
+  int question = String_find(target, _80);
   req -> path = String_percent_decode((question < 0 ? target : String_getslice(target, (-2147483647 - 1), x2c_slice_bound(question), 1)));
   req -> query = question < 0 ? Map_new() : Url_parse_query(String_getslice(target, x2c_slice_bound(question + 1), (-2147483647 - 1), 1));
 }
 
 static int _method(String method){
-  return String_equal(method, _72) || String_equal(method, _73) || String_equal(method, _74) || String_equal(method, _75) || String_equal(method, _76) || String_equal(method, _77) || String_equal(method, _78);
+  return String_equal(method, _81) || String_equal(method, _82) || String_equal(method, _83) || String_equal(method, _84) || String_equal(method, _85) || String_equal(method, _86) || String_equal(method, _87);
 }
 
 static int _keep_alive(String values, int keep){
@@ -1957,8 +2223,8 @@ static const char * _reason(int code){
 Map Map_update_n(Map, unsigned, ...);
 
 static String _mime(String ext){
-  Map types = Map_update_n(Map_new(), 10, String_var(_79), String_var(_80), String_var(_81), String_var(_82), String_var(_83), String_var(_84), String_var(_85), String_var(_28), String_var(_86), String_var(_87), String_var(_88), String_var(_89), String_var(_90), String_var(_91), String_var(_92), String_var(_93), String_var(_94), String_var(_95), String_var(_96), String_var(_97));
-  return Map_contains(types, String_var(ext)) ? Var_str(Map_getindex(types, String_var(ext))) : _98;
+  Map types = Map_update_n(Map_new(), 10, String_var(_88), String_var(_89), String_var(_90), String_var(_91), String_var(_92), String_var(_93), String_var(_94), String_var(_28), String_var(_95), String_var(_96), String_var(_97), String_var(_98), String_var(_99), String_var(_100), String_var(_101), String_var(_102), String_var(_103), String_var(_104), String_var(_105), String_var(_106));
+  return Map_contains(types, String_var(ext)) ? Var_str(Map_getindex(types, String_var(ext))) : _107;
 }
 
 static Var _accept(Var value){
@@ -1981,35 +2247,35 @@ static Var _worker(Var value){
     );
     Var _x2c_gensym_macro_item_4;
     while(Iter_try_next(_x2c_gensym_macro_iterator_4, &(_x2c_gensym_macro_item_4))){
-      fd = Var_int(Var_convert_at(_x2c_gensym_macro_item_4, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/http.x",.function = "_worker",.line = 524,.runtime = 1}; & _x2c_gensym_error_site_9; })));
+      fd = Var_int(Var_convert_at(_x2c_gensym_macro_item_4, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/http.x",.function = "_worker",.line = 610,.runtime = 1}; & _x2c_gensym_error_site_10; })));
       {
         Context connection = Context_open_isolated_named("connection");
-        const Context _x2c_gensym_macro_acquired_2 = connection;
+        const Context _x2c_gensym_macro_acquired_4 = connection;
         {
-          _x2c_gensym_defer_env_23 _x2c_gensym_macro_environment_23 ={
+          _x2c_gensym_defer_env_27 _x2c_gensym_macro_environment_27 ={
             0
           }
           ;
-          _x2c_gensym_macro_environment_23._x2c_gensym_defer_capture_28 =(const void *) & _x2c_gensym_macro_acquired_2;
-          X2CCleanup _x2c_gensym_defer_record_22 ={
-            .fn = _x2c_gensym_defer_cleanup_23, .env = & _x2c_gensym_macro_environment_23
+          _x2c_gensym_macro_environment_27._x2c_gensym_defer_capture_32 =(const void *) & _x2c_gensym_macro_acquired_4;
+          X2CCleanup _x2c_gensym_defer_record_26 ={
+            .fn = _x2c_gensym_defer_cleanup_27, .env = & _x2c_gensym_macro_environment_27
           }
           ;
-          x2c_cleanup_push(& _x2c_gensym_defer_record_22);
+          x2c_cleanup_push(& _x2c_gensym_defer_record_26);
           {
             Socket peer = Socket_adopt(fd);
-            const Socket _x2c_gensym_macro_acquired_3 = peer;
+            const Socket _x2c_gensym_macro_acquired_5 = peer;
             {
-              _x2c_gensym_defer_env_22 _x2c_gensym_macro_environment_22 ={
+              _x2c_gensym_defer_env_26 _x2c_gensym_macro_environment_26 ={
                 0
               }
               ;
-              _x2c_gensym_macro_environment_22._x2c_gensym_defer_capture_27 =(const void *) & _x2c_gensym_macro_acquired_3;
-              X2CCleanup _x2c_gensym_defer_record_23 ={
-                .fn = _x2c_gensym_defer_cleanup_22, .env = & _x2c_gensym_macro_environment_22
+              _x2c_gensym_macro_environment_26._x2c_gensym_defer_capture_31 =(const void *) & _x2c_gensym_macro_acquired_5;
+              X2CCleanup _x2c_gensym_defer_record_27 ={
+                .fn = _x2c_gensym_defer_cleanup_26, .env = & _x2c_gensym_macro_environment_26
               }
               ;
-              x2c_cleanup_push(& _x2c_gensym_defer_record_23);
+              x2c_cleanup_push(& _x2c_gensym_defer_record_27);
               {
                 Socket_set_timeout(peer, s -> idle_ms);
                 {
@@ -2057,11 +2323,11 @@ static Var _worker(Var value){
                 }
 
               }
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_23);
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_27);
             }
 
           }
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_22);
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_26);
         }
 
       }
@@ -2079,20 +2345,26 @@ void Logger_error(Logger, Symbol, List);
 void Logger_info(Logger, Symbol, List);
 
 static void _connection(HttpServer s, Socket peer){
+  unsigned char bytes[4096];
+  HttpInput input ={
+    .file =(void *) s -> threads ? peer -> input : NULL, .socket = peer, .bytes = bytes
+  }
+  ;
+  x2c_exception_escaped = & input;
   for(; ; ){
     Context context = Context_open_isolated_named("request");
-    const Context _x2c_gensym_macro_acquired_4 = context;
+    const Context _x2c_gensym_macro_acquired_6 = context;
     {
-      _x2c_gensym_defer_env_24 _x2c_gensym_macro_environment_24 ={
+      _x2c_gensym_defer_env_28 _x2c_gensym_macro_environment_28 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_24._x2c_gensym_defer_capture_29 =(const void *) & _x2c_gensym_macro_acquired_4;
-      X2CCleanup _x2c_gensym_defer_record_24 ={
-        .fn = _x2c_gensym_defer_cleanup_24, .env = & _x2c_gensym_macro_environment_24
+      _x2c_gensym_macro_environment_28._x2c_gensym_defer_capture_33 =(const void *) & _x2c_gensym_macro_acquired_6;
+      X2CCleanup _x2c_gensym_defer_record_28 ={
+        .fn = _x2c_gensym_defer_cleanup_28, .env = & _x2c_gensym_macro_environment_28
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_24);
+      x2c_cleanup_push(& _x2c_gensym_defer_record_28);
       {
         HttpResponse volatile res = HttpResponse_new();
         HttpRequest volatile req = NULL;
@@ -2107,7 +2379,7 @@ static void _connection(HttpServer s, Socket peer){
           ;
           if(x2c_error_catch_site_pending(& _x2c_gensym_macro_site_4)){
             _x2c_gensym_macro_patterns_4[0] = List_var(cons(Symbol_var(19010664401496), cons(List_var(cons(Symbol_var(1317119334), cons(Symbol_var(63594145126), NULL))), cons(List_var(cons(Symbol_var(1218550748), cons(Symbol_var(63495576540), NULL))), NULL))));
-            _x2c_gensym_macro_patterns_4[1] = List_var(cons(Symbol_var(28682226919752), cons(List_var(cons(Symbol_var(34096809266140), cons(String_var(_99), NULL))), cons(Symbol_var(54), NULL))));
+            _x2c_gensym_macro_patterns_4[1] = List_var(cons(Symbol_var(28682226919752), cons(List_var(cons(Symbol_var(34096809266140), cons(String_var(_108), NULL))), cons(Symbol_var(54), NULL))));
             _x2c_gensym_macro_patterns_4[2] = List_var(cons(Symbol_var(28682226919752), cons(Symbol_var(54), NULL)));
             _x2c_gensym_macro_patterns_4[3] = List_var(cons(Symbol_var(61045002), cons(Symbol_var(58262293080), NULL)));
           }
@@ -2127,7 +2399,7 @@ static void _connection(HttpServer s, Socket peer){
               }
               volatile ErrorHandler _x2c_gensym_error_handler_3 = x2c_error_catch_site_push(& _x2c_gensym_exception_frame_4, & _x2c_gensym_macro_site_3, _x2c_gensym_macro_patterns_3);
               x2c_exception_push(& _x2c_gensym_exception_frame_4);
-              if(! sigsetjmp(_x2c_gensym_exception_frame_4.env, 0)) req = HttpRequest_read(peer -> input, s -> body_limit);
+              if(! sigsetjmp(_x2c_gensym_exception_frame_4.env, 0)) req = _request(& input, s -> body_limit);
               else{
                 x2c_exception_landed(& _x2c_gensym_exception_frame_4);
                 if(x2c_exception_is_error_target(& _x2c_gensym_exception_frame_4)){
@@ -2142,7 +2414,7 @@ static void _connection(HttpServer s, Socket peer){
                       x2c_error_catch_close(_x2c_gensym_error_handler_4);
                       _x2c_gensym_error_handler_4 = NULL;
                       x2c_exception_leave(& _x2c_gensym_exception_frame_3);
-                      x2c_cleanup_leave(& _x2c_gensym_defer_record_24);
+                      x2c_cleanup_leave(& _x2c_gensym_defer_record_28);
                       return;
                     }
 
@@ -2165,7 +2437,7 @@ static void _connection(HttpServer s, Socket peer){
               x2c_error_catch_close(_x2c_gensym_error_handler_4);
               _x2c_gensym_error_handler_4 = NULL;
               x2c_exception_leave(& _x2c_gensym_exception_frame_3);
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_24);
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_28);
               return;
             }
             keep = req -> keep_alive;
@@ -2184,21 +2456,21 @@ static void _connection(HttpServer s, Socket peer){
                 reason = x2c_error_catch_capture(_x2c_gensym_error_handler_4, 1);
                 {
                   res = HttpResponse_new();
-                  HttpResponse_json(HttpResponse_status(res, Var_integer(status)), Map_var(Map_update_n(Map_new(), 1, String_var(_100), reason)));
+                  HttpResponse_json(HttpResponse_status(res, Var_integer(status)), Map_var(Map_update_n(Map_new(), 1, String_var(_109), reason)));
                 }
 
               }
               if(_x2c_gensym_macro_selected_4 == 1){
                 {
                   res = HttpResponse_new();
-                  HttpResponse_json(HttpResponse_status(res, 400), Map_var(Map_update_n(Map_new(), 1, String_var(_100), String_var(_101))));
+                  HttpResponse_json(HttpResponse_status(res, 400), Map_var(Map_update_n(Map_new(), 1, String_var(_109), String_var(_110))));
                 }
 
               }
               if(_x2c_gensym_macro_selected_4 == 2){
                 {
                   res = HttpResponse_new();
-                  HttpResponse_json(HttpResponse_status(res, 400), Map_var(Map_update_n(Map_new(), 1, String_var(_100), String_var(_102))));
+                  HttpResponse_json(HttpResponse_status(res, 400), Map_var(Map_update_n(Map_new(), 1, String_var(_109), String_var(_111))));
                 }
 
               }
@@ -2209,11 +2481,11 @@ static void _connection(HttpServer s, Socket peer){
                 detail = Var_list_payload(x2c_error_catch_capture(_x2c_gensym_error_handler_4, 1));
                 {
                   Logger_error(s -> logger, 566560, ({
-                    Var _x2c_gensym_literal_part_3 = List_var(cons(_103, cons(code, NULL)));  Var _x2c_gensym_literal_part_4 = List_var(cons(_104, cons(List_var(detail), NULL)));  cons(_x2c_gensym_literal_part_3, cons(_x2c_gensym_literal_part_4, NULL));
+                    Var _x2c_gensym_literal_part_3 = List_var(cons(_112, cons(code, NULL)));  Var _x2c_gensym_literal_part_4 = List_var(cons(_113, cons(List_var(detail), NULL)));  cons(_x2c_gensym_literal_part_3, cons(_x2c_gensym_literal_part_4, NULL));
                   }
                   ));
                   res = HttpResponse_new();
-                  HttpResponse_json(HttpResponse_status(res, 500), Map_var(Map_update_n(Map_new(), 1, String_var(_100), String_var(_105))));
+                  HttpResponse_json(HttpResponse_status(res, 500), Map_var(Map_update_n(Map_new(), 1, String_var(_109), String_var(_114))));
                 }
 
               }
@@ -2231,18 +2503,18 @@ static void _connection(HttpServer s, Socket peer){
           _x2c_gensym_error_handler_4 = NULL;
           x2c_exception_leave(& _x2c_gensym_exception_frame_3);
         }
-        _write(res, peer -> output, keep, req && req -> method == 534600);
+        _write(res, peer -> output, input.file ? NULL : peer, keep, req && req -> method == 534600);
         Logger_info(s -> logger, 566560, ({
-          Var _x2c_gensym_literal_part_5 = List_var(cons(_106, cons(int_var(res -> code), NULL)));  Var _x2c_gensym_literal_part_6 = List_var(cons(_107, cons(String_var(req ? req -> path :(String) NULL), NULL)));  cons(_x2c_gensym_literal_part_5, cons(_x2c_gensym_literal_part_6, NULL));
+          Var _x2c_gensym_literal_part_5 = List_var(cons(_115, cons(int_var(res -> code), NULL)));  Var _x2c_gensym_literal_part_6 = List_var(cons(_116, cons(String_var(req ? req -> path :(String) NULL), NULL)));  cons(_x2c_gensym_literal_part_5, cons(_x2c_gensym_literal_part_6, NULL));
         }
         ));
         if(! keep || __atomic_load_n(& s -> listener -> stopped, __ATOMIC_ACQUIRE)){
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_24);
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_28);
           return;
         }
 
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_24);
+      x2c_cleanup_leave(& _x2c_gensym_defer_record_28);
     }
 
   }
@@ -2432,7 +2704,7 @@ File File_open(const char *, const char *);
 FileReadStatus File_read_into(File, Block);
 
 static Var _x2c_gensym_lambda_0(HttpRequest req, HttpResponse res, Path directory){
-  String rest = Var_as_string(Map_getindex(req -> params, String_var(_108)));
+  String rest = Var_as_string(Map_getindex(req -> params, String_var(_117)));
   if(String_startswith(rest, cons(String_var(_33), NULL))) Http_fail(404, _62);
   {
     String segment;
@@ -2441,40 +2713,40 @@ static Var _x2c_gensym_lambda_0(HttpRequest req, HttpResponse res, Path director
     Var _x2c_gensym_macro_cursor_output_2;
     while(List_try_next(_x2c_gensym_macro_object_1, &(_x2c_gensym_macro_cursor_1), &(_x2c_gensym_macro_cursor_output_2))){
       segment = Var_as_string(_x2c_gensym_macro_cursor_output_2);
-      if(String_equal(segment, _109)) Http_fail(404, _62);
+      if(String_equal(segment, _118)) Http_fail(404, _62);
     }
 
   }
   Path path = Path_join(directory, cons(String_var(rest), NULL));
-  if(Path_is_dir(path)) path = Path_join(path, cons(String_var(_110), NULL));
+  if(Path_is_dir(path)) path = Path_join(path, cons(String_var(_119), NULL));
   if(! Path_is_file(path)) Http_fail(404, _62);
   File file = File_open(path, "rb");
   const File _x2c_gensym_macro_acquired_1 = file;
   {
-    _x2c_gensym_defer_env_25 _x2c_gensym_macro_environment_25 ={
+    _x2c_gensym_defer_env_29 _x2c_gensym_macro_environment_29 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_25._x2c_gensym_defer_capture_30 =(const void *) & _x2c_gensym_macro_acquired_1;
-    X2CCleanup _x2c_gensym_defer_record_25 ={
-      .fn = _x2c_gensym_defer_cleanup_25, .env = & _x2c_gensym_macro_environment_25
+    _x2c_gensym_macro_environment_29._x2c_gensym_defer_capture_34 =(const void *) & _x2c_gensym_macro_acquired_1;
+    X2CCleanup _x2c_gensym_defer_record_29 ={
+      .fn = _x2c_gensym_defer_cleanup_29, .env = & _x2c_gensym_macro_environment_29
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_25);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_29);
     {
       File_read_into(file, res -> body -> content);
-      HttpResponse_header(res, _111, _mime(Path_extension(path)));
+      HttpResponse_header(res, _120, _mime(Path_extension(path)));
       {
-        Var _x2c_gensym_return_value_16 =((void) 0, Void);
+        Var _x2c_gensym_return_value_17 =((void) 0, Void);
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_25);
-          return _x2c_gensym_return_value_16;
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_29);
+          return _x2c_gensym_return_value_17;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_25);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_29);
   }
 
 }
@@ -2523,44 +2795,89 @@ static void _x2c_gensym_defer_cleanup_18(void * _x2c_gensym_defer_opaque_18){
 
 }
 
-static void _x2c_gensym_defer_cleanup_19(void * _x2c_gensym_defer_opaque_19){
-  _x2c_gensym_defer_env_19 * _x2c_gensym_defer_data_19 =(_x2c_gensym_defer_env_19 *) _x2c_gensym_defer_opaque_19;
-  if(!(*(int *) _x2c_gensym_defer_data_19->_x2c_gensym_defer_capture_23)) close((*(int *) _x2c_gensym_defer_data_19->_x2c_gensym_defer_capture_24));
+static Var _x2c_gensym_lambda_2(HttpServer s){
+  _accept_loop(s);
+  return((void) 0, Void);
+  return((void) 0, Void);
 }
 
-void Thread_free(Thread);
+static Var _x2c_gensym_lambda_3(Func _x2c_gensym_lambda_closure_1, const FuncArg * _x2c_gensym_lambda_argv_1){
+  const struct _x2c_gensym_lambda_context_2 * record =(const struct _x2c_gensym_lambda_context_2 *) Func_context(_x2c_gensym_lambda_closure_1);
+  return _x2c_gensym_lambda_2(Var_httpserver(record -> c0));
+}
+
+static Var _x2c_gensym_lambda_4(HttpServer s){
+  return _worker(Var_new(3683441, s));
+  return((void) 0, Void);
+}
+
+static Var _x2c_gensym_lambda_5(Func _x2c_gensym_lambda_closure_2, const FuncArg * _x2c_gensym_lambda_argv_2){
+  const struct _x2c_gensym_lambda_context_4 * record =(const struct _x2c_gensym_lambda_context_4 *) Func_context(_x2c_gensym_lambda_closure_2);
+  return _x2c_gensym_lambda_4(Var_httpserver(record -> c0));
+}
+
+void Array_cleanup(Array);
+
+static void _x2c_gensym_defer_cleanup_19(void * _x2c_gensym_defer_opaque_19){
+  _x2c_gensym_defer_env_19 * _x2c_gensym_defer_data_19 =(_x2c_gensym_defer_env_19 *) _x2c_gensym_defer_opaque_19;
+  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_19->_x2c_gensym_defer_capture_23));
+}
 
 static void _x2c_gensym_defer_cleanup_20(void * _x2c_gensym_defer_opaque_20){
   _x2c_gensym_defer_env_20 * _x2c_gensym_defer_data_20 =(_x2c_gensym_defer_env_20 *) _x2c_gensym_defer_opaque_20;
-  Thread_free((*(Thread *) _x2c_gensym_defer_data_20->_x2c_gensym_defer_capture_25));
+  Channel_close((*(HttpServer *) _x2c_gensym_defer_data_20->_x2c_gensym_defer_capture_24) -> channel);
 }
 
 static void _x2c_gensym_defer_cleanup_21(void * _x2c_gensym_defer_opaque_21){
   _x2c_gensym_defer_env_21 * _x2c_gensym_defer_data_21 =(_x2c_gensym_defer_env_21 *) _x2c_gensym_defer_opaque_21;
-  funlockfile((*(File *) _x2c_gensym_defer_data_21->_x2c_gensym_defer_capture_26));
+  if(!(*(int *) _x2c_gensym_defer_data_21->_x2c_gensym_defer_capture_25)) close((*(int *) _x2c_gensym_defer_data_21->_x2c_gensym_defer_capture_26));
 }
+
+void Thread_free(Thread);
 
 static void _x2c_gensym_defer_cleanup_22(void * _x2c_gensym_defer_opaque_22){
   _x2c_gensym_defer_env_22 * _x2c_gensym_defer_data_22 =(_x2c_gensym_defer_env_22 *) _x2c_gensym_defer_opaque_22;
-  Socket_cleanup((*(const Socket *) _x2c_gensym_defer_data_22->_x2c_gensym_defer_capture_27));
+  Thread_free((*(Thread *) _x2c_gensym_defer_data_22->_x2c_gensym_defer_capture_27));
+}
+
+static void _x2c_gensym_defer_cleanup_23(void * _x2c_gensym_defer_opaque_23){
+  _x2c_gensym_defer_env_23 * _x2c_gensym_defer_data_23 =(_x2c_gensym_defer_env_23 *) _x2c_gensym_defer_opaque_23;
+  if((*(HttpInput * *) _x2c_gensym_defer_data_23->_x2c_gensym_defer_capture_28) -> file) funlockfile((*(HttpInput * *) _x2c_gensym_defer_data_23->_x2c_gensym_defer_capture_28) -> file);
+}
+
+void Block_cleanup(Block);
+
+static void _x2c_gensym_defer_cleanup_24(void * _x2c_gensym_defer_opaque_24){
+  _x2c_gensym_defer_env_24 * _x2c_gensym_defer_data_24 =(_x2c_gensym_defer_env_24 *) _x2c_gensym_defer_opaque_24;
+  Block_cleanup((*(Block *) _x2c_gensym_defer_data_24->_x2c_gensym_defer_capture_29));
+}
+
+static void _x2c_gensym_defer_cleanup_25(void * _x2c_gensym_defer_opaque_25){
+  _x2c_gensym_defer_env_25 * _x2c_gensym_defer_data_25 =(_x2c_gensym_defer_env_25 *) _x2c_gensym_defer_opaque_25;
+  Block_cleanup((*(const Block *) _x2c_gensym_defer_data_25->_x2c_gensym_defer_capture_30));
+}
+
+static void _x2c_gensym_defer_cleanup_26(void * _x2c_gensym_defer_opaque_26){
+  _x2c_gensym_defer_env_26 * _x2c_gensym_defer_data_26 =(_x2c_gensym_defer_env_26 *) _x2c_gensym_defer_opaque_26;
+  Socket_cleanup((*(const Socket *) _x2c_gensym_defer_data_26->_x2c_gensym_defer_capture_31));
 }
 
 void Context_cleanup(Context);
 
-static void _x2c_gensym_defer_cleanup_23(void * _x2c_gensym_defer_opaque_23){
-  _x2c_gensym_defer_env_23 * _x2c_gensym_defer_data_23 =(_x2c_gensym_defer_env_23 *) _x2c_gensym_defer_opaque_23;
-  Context_cleanup((*(const Context *) _x2c_gensym_defer_data_23->_x2c_gensym_defer_capture_28));
+static void _x2c_gensym_defer_cleanup_27(void * _x2c_gensym_defer_opaque_27){
+  _x2c_gensym_defer_env_27 * _x2c_gensym_defer_data_27 =(_x2c_gensym_defer_env_27 *) _x2c_gensym_defer_opaque_27;
+  Context_cleanup((*(const Context *) _x2c_gensym_defer_data_27->_x2c_gensym_defer_capture_32));
 }
 
-static void _x2c_gensym_defer_cleanup_24(void * _x2c_gensym_defer_opaque_24){
-  _x2c_gensym_defer_env_24 * _x2c_gensym_defer_data_24 =(_x2c_gensym_defer_env_24 *) _x2c_gensym_defer_opaque_24;
-  Context_cleanup((*(const Context *) _x2c_gensym_defer_data_24->_x2c_gensym_defer_capture_29));
+static void _x2c_gensym_defer_cleanup_28(void * _x2c_gensym_defer_opaque_28){
+  _x2c_gensym_defer_env_28 * _x2c_gensym_defer_data_28 =(_x2c_gensym_defer_env_28 *) _x2c_gensym_defer_opaque_28;
+  Context_cleanup((*(const Context *) _x2c_gensym_defer_data_28->_x2c_gensym_defer_capture_33));
 }
 
 void File_cleanup(File);
 
-static void _x2c_gensym_defer_cleanup_25(void * _x2c_gensym_defer_opaque_25){
-  _x2c_gensym_defer_env_25 * _x2c_gensym_defer_data_25 =(_x2c_gensym_defer_env_25 *) _x2c_gensym_defer_opaque_25;
-  File_cleanup((*(const File *) _x2c_gensym_defer_data_25->_x2c_gensym_defer_capture_30));
+static void _x2c_gensym_defer_cleanup_29(void * _x2c_gensym_defer_opaque_29){
+  _x2c_gensym_defer_env_29 * _x2c_gensym_defer_data_29 =(_x2c_gensym_defer_env_29 *) _x2c_gensym_defer_opaque_29;
+  File_cleanup((*(const File *) _x2c_gensym_defer_data_29->_x2c_gensym_defer_capture_34));
 }
 

@@ -23,71 +23,65 @@ typedef Block ArrayDbl;
 
 typedef Block ArrayString;
 
-Iter ArrayChar_iter(ArrayChar, Iter);
-
 ArrayChar ArrayChar_new(void);
 
-int ArrayChar_try_next(ArrayChar _x2c_gensym_macro_array_15, int * _x2c_gensym_macro_cursor_1, char * _x2c_gensym_macro_out_4);
+int ArrayChar_try_next(ArrayChar _x2c_gensym_macro_array_13, int * _x2c_gensym_macro_cursor_1, char * _x2c_gensym_macro_out_4);
 
-char ArrayChar_push(ArrayChar _x2c_gensym_macro_array_16, char _x2c_gensym_macro_value_3);
+char ArrayChar_push(ArrayChar _x2c_gensym_macro_array_14, char _x2c_gensym_macro_value_2);
 
-int ArrayChar_try_take_last(ArrayChar _x2c_gensym_macro_array_17, char * _x2c_gensym_macro_out_5);
+int ArrayChar_try_take_last(ArrayChar _x2c_gensym_macro_array_15, char * _x2c_gensym_macro_out_5);
 
-char ArrayChar_take_last(ArrayChar _x2c_gensym_macro_array_18);
+char ArrayChar_take_last(ArrayChar _x2c_gensym_macro_array_16);
 
-char ArrayChar_shift(ArrayChar _x2c_gensym_macro_array_19);
+char ArrayChar_shift(ArrayChar _x2c_gensym_macro_array_17);
 
-char ArrayChar_unshift(ArrayChar _x2c_gensym_macro_array_20, char _x2c_gensym_macro_value_6);
+char ArrayChar_unshift(ArrayChar _x2c_gensym_macro_array_18, char _x2c_gensym_macro_value_5);
 
-char ArrayChar_insert(ArrayChar _x2c_gensym_macro_array_21, int _x2c_gensym_macro_index_5, char _x2c_gensym_macro_value_7);
+char ArrayChar_insert(ArrayChar _x2c_gensym_macro_array_19, int _x2c_gensym_macro_index_5, char _x2c_gensym_macro_value_6);
 
-char ArrayChar_remove(ArrayChar _x2c_gensym_macro_array_22, int _x2c_gensym_macro_index_6);
+char ArrayChar_remove(ArrayChar _x2c_gensym_macro_array_20, int _x2c_gensym_macro_index_6);
 
-ArrayChar ArrayChar_copy(ArrayChar _x2c_gensym_macro_array_23);
+ArrayChar ArrayChar_copy(ArrayChar _x2c_gensym_macro_array_21);
 
-ArrayChar ArrayChar_getslice(ArrayChar _x2c_gensym_macro_array_24, int _x2c_gensym_macro_start_6, int _x2c_gensym_macro_end_5, int _x2c_gensym_macro_step_1);
+ArrayChar ArrayChar_getslice(ArrayChar _x2c_gensym_macro_array_22, int _x2c_gensym_macro_start_6, int _x2c_gensym_macro_end_5, int _x2c_gensym_macro_step_1);
 
-ArrayChar ArrayChar_setslice(ArrayChar _x2c_gensym_macro_array_25, int _x2c_gensym_macro_start_7, int _x2c_gensym_macro_end_6, ArrayChar _x2c_gensym_macro_values_2);
+ArrayChar ArrayChar_setslice(ArrayChar _x2c_gensym_macro_array_23, int _x2c_gensym_macro_start_7, int _x2c_gensym_macro_end_6, ArrayChar _x2c_gensym_macro_values_2);
 
-ArrayChar ArrayChar_remslice(ArrayChar _x2c_gensym_macro_array_26, int _x2c_gensym_macro_start_8, int _x2c_gensym_macro_end_7);
+ArrayChar ArrayChar_remslice(ArrayChar _x2c_gensym_macro_array_24, int _x2c_gensym_macro_start_8, int _x2c_gensym_macro_end_7);
 
-ArrayChar ArrayChar_splice(ArrayChar _x2c_gensym_macro_array_27, int _x2c_gensym_macro_index_7, int _x2c_gensym_macro_remove_count_1, ArrayChar _x2c_gensym_macro_values_3);
+ArrayChar ArrayChar_splice(ArrayChar _x2c_gensym_macro_array_25, int _x2c_gensym_macro_index_7, int _x2c_gensym_macro_remove_count_1, ArrayChar _x2c_gensym_macro_values_3);
 
-int ArrayChar_index(ArrayChar _x2c_gensym_macro_array_28, char _x2c_gensym_macro_value_9);
+ArrayChar ArrayChar_concat(ArrayChar _x2c_gensym_macro_a_1, ArrayChar _x2c_gensym_macro_b_1);
 
-int ArrayChar_contains(ArrayChar _x2c_gensym_macro_array_29, char _x2c_gensym_macro_value_10);
+ArrayChar ArrayChar_reverse(ArrayChar _x2c_gensym_macro_array_26);
 
-int ArrayChar_count(ArrayChar _x2c_gensym_macro_array_30, char _x2c_gensym_macro_value_11);
+int ArrayChar_try_get(ArrayChar _x2c_gensym_macro_array_27, int _x2c_gensym_macro_index_8, char * _x2c_gensym_macro_out_6);
 
-Var ArrayChar_find(ArrayChar _x2c_gensym_macro_array_31, Func _x2c_gensym_macro_pred_0);
-
-ArrayChar ArrayChar_concat(ArrayChar _x2c_gensym_macro_a_2, ArrayChar _x2c_gensym_macro_b_2);
-
-ArrayChar ArrayChar_reverse(ArrayChar _x2c_gensym_macro_array_32);
-
-int ArrayChar_equal(ArrayChar _x2c_gensym_macro_a_3, ArrayChar _x2c_gensym_macro_b_3);
-
-int ArrayChar_try_get(ArrayChar _x2c_gensym_macro_array_33, int _x2c_gensym_macro_index_8, char * _x2c_gensym_macro_out_6);
-
-static inline char ArrayChar_getindex(ArrayChar _x2c_gensym_macro_array_34, int _x2c_gensym_macro_index_9){
-  return((char *) _x2c_gensym_macro_array_34 -> bytes)[_x2c_gensym_macro_index_9];
+static inline char ArrayChar_getindex(ArrayChar _x2c_gensym_macro_array_28, int _x2c_gensym_macro_index_9){
+  return((char *) _x2c_gensym_macro_array_28 -> bytes)[_x2c_gensym_macro_index_9];
 }
 
-static inline char ArrayChar_setindex(ArrayChar _x2c_gensym_macro_array_35, int _x2c_gensym_macro_index_10, char _x2c_gensym_macro_value_12){
-  return((char *) _x2c_gensym_macro_array_35 -> bytes)[_x2c_gensym_macro_index_10] = _x2c_gensym_macro_value_12;
+static inline char ArrayChar_setindex(ArrayChar _x2c_gensym_macro_array_29, int _x2c_gensym_macro_index_10, char _x2c_gensym_macro_value_8){
+  return((char *) _x2c_gensym_macro_array_29 -> bytes)[_x2c_gensym_macro_index_10] = _x2c_gensym_macro_value_8;
 }
 
-int ArrayChar_compare(ArrayChar _x2c_gensym_macro_a_4, ArrayChar _x2c_gensym_macro_b_4);
+int ArrayChar_index(ArrayChar _x2c_gensym_macro_array_32, char _x2c_gensym_macro_value_11);
 
-Buffer ArrayChar_write_repr(ArrayChar _x2c_gensym_macro_array_36, Buffer _x2c_gensym_macro_out_7);
+int ArrayChar_contains(ArrayChar _x2c_gensym_macro_array_33, char _x2c_gensym_macro_value_12);
 
-Buffer ArrayChar_write_str(ArrayChar _x2c_gensym_macro_array_37, Buffer _x2c_gensym_macro_out_8);
+int ArrayChar_count(ArrayChar _x2c_gensym_macro_array_34, char _x2c_gensym_macro_value_13);
 
-String ArrayChar_str(ArrayChar _x2c_gensym_macro_array_38);
+int ArrayChar_equal(ArrayChar _x2c_gensym_macro_a_4, ArrayChar _x2c_gensym_macro_b_4);
 
-String ArrayChar_repr(ArrayChar _x2c_gensym_macro_array_39);
+int ArrayChar_compare(ArrayChar _x2c_gensym_macro_a_6, ArrayChar _x2c_gensym_macro_b_6);
 
-Array ArrayChar_array(ArrayChar _x2c_gensym_macro_array_41);
+Buffer ArrayChar_write_repr(ArrayChar _x2c_gensym_macro_array_35, Buffer _x2c_gensym_macro_out_7);
+
+Buffer ArrayChar_write_str(ArrayChar _x2c_gensym_macro_array_36, Buffer _x2c_gensym_macro_out_8);
+
+String ArrayChar_str(ArrayChar _x2c_gensym_macro_array_37);
+
+String ArrayChar_repr(ArrayChar _x2c_gensym_macro_array_38);
 
 static Var Symbol_var(Symbol);
 
@@ -95,19 +89,19 @@ static Var int_var(int);
 
 long long Var_signed_from_bits(unsigned long long, int);
 
-static inline char ArrayChar_updateindex(ArrayChar _x2c_gensym_macro_array_42, int _x2c_gensym_macro_index_11, Symbol _x2c_gensym_macro_op_0, char _x2c_gensym_macro_rhs_0){
-  char * _x2c_gensym_macro_slot_0 =((char *) _x2c_gensym_macro_array_42 -> bytes) + _x2c_gensym_macro_index_11, _x2c_gensym_macro_rhs_7 = _x2c_gensym_macro_rhs_0;
+static inline char ArrayChar_updateindex(ArrayChar _x2c_gensym_macro_array_40, int _x2c_gensym_macro_index_11, Symbol _x2c_gensym_macro_op_0, char _x2c_gensym_macro_rhs_0){
+  char * _x2c_gensym_macro_slot_0 =((char *) _x2c_gensym_macro_array_40 -> bytes) + _x2c_gensym_macro_index_11, _x2c_gensym_macro_rhs_7 = _x2c_gensym_macro_rhs_0;
   Symbol _x2c_gensym_macro_op_14 = _x2c_gensym_macro_op_0;
   int _x2c_gensym_macro_bits_0 = sizeof(char) > sizeof(int) ? 64 : 32;
   unsigned long long _x2c_gensym_macro_mask_0 = _x2c_gensym_macro_bits_0 == 64 ? ~ 0ull : 0xFFFFFFFFull, _x2c_gensym_macro_raw_0;
-  if((_x2c_gensym_macro_op_14 == 15481 || _x2c_gensym_macro_op_14 == 15997) &&(_x2c_gensym_macro_rhs_7 < 0 ||(long long) _x2c_gensym_macro_rhs_7 >= _x2c_gensym_macro_bits_0)){
+  if((_x2c_gensym_macro_op_14 == 15481 || _x2c_gensym_macro_op_14 == 15997) &&((unsigned long long) _x2c_gensym_macro_rhs_7 >=(unsigned) _x2c_gensym_macro_bits_0)){
     long long _x2c_gensym_macro_count_0 = _x2c_gensym_macro_rhs_7;
     {
-      Var _x2c_gensym_literal_part_5 = Symbol_var(_x2c_gensym_macro_op_14);
-      Var _x2c_gensym_literal_part_6 = Var_box_long_long(_x2c_gensym_macro_count_0);
+      Var _x2c_gensym_literal_part_0 = Symbol_var(_x2c_gensym_macro_op_14);
+      Var _x2c_gensym_literal_part_1 = Var_box_long_long(_x2c_gensym_macro_count_0);
       {
-        static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 108,.runtime = 1};
-        x2c_error_raise_n(& _x2c_gensym_error_site_0, 4477476686248, 3, Symbol_var(992), _x2c_gensym_literal_part_5, Symbol_var(7318440), _x2c_gensym_literal_part_6, Symbol_var(48833808), int_var(_x2c_gensym_macro_bits_0));
+        static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 62,.runtime = 1};
+        x2c_error_raise_n(& _x2c_gensym_error_site_0, 4477476686248, 3, Symbol_var(992), _x2c_gensym_literal_part_0, Symbol_var(7318440), _x2c_gensym_literal_part_1, Symbol_var(48833808), int_var(_x2c_gensym_macro_bits_0));
         __builtin_unreachable();
       }
 
@@ -115,43 +109,43 @@ static inline char ArrayChar_updateindex(ArrayChar _x2c_gensym_macro_array_42, i
 
   }
   Symbol _x2c_gensym_macro_op_15 = _x2c_gensym_macro_op_14;
-  unsigned long long _x2c_gensym_macro_a_42 =(unsigned long long) _x2c_gensym_macro_slot_0[0] & _x2c_gensym_macro_mask_0, _x2c_gensym_macro_b_42 =(unsigned long long) _x2c_gensym_macro_rhs_7 & _x2c_gensym_macro_mask_0;
-  int _x2c_gensym_macro_bits_1 = _x2c_gensym_macro_bits_0, _x2c_gensym_macro_unsigned_value_0 = 0;
+  unsigned long long _x2c_gensym_macro_a_56 =(unsigned long long) _x2c_gensym_macro_slot_0[0] & _x2c_gensym_macro_mask_0, _x2c_gensym_macro_b_56 =(unsigned long long) _x2c_gensym_macro_rhs_7 & _x2c_gensym_macro_mask_0;
+  int _x2c_gensym_macro_bits_1 = _x2c_gensym_macro_bits_0, _x2c_gensym_macro_unsigned_value_0 = sizeof(char) >= sizeof(int) &&(char) - 1 > 0;
   unsigned long long _x2c_gensym_macro_mask_1 = _x2c_gensym_macro_bits_1 < 64 ?(1ull << _x2c_gensym_macro_bits_1) - 1 : ~ 0ull;
   switch(_x2c_gensym_macro_op_15){
-    case 56 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_42 + _x2c_gensym_macro_b_42;
+    case 56 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_56 + _x2c_gensym_macro_b_56;
     break;
-    case 62 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_42 - _x2c_gensym_macro_b_42;
+    case 62 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_56 - _x2c_gensym_macro_b_56;
     break;
-    case 54 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_42 * _x2c_gensym_macro_b_42;
+    case 54 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_56 * _x2c_gensym_macro_b_56;
     break;
-    case 77 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_42 & _x2c_gensym_macro_b_42;
+    case 77 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_56 & _x2c_gensym_macro_b_56;
     break;
-    case 249 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_42 | _x2c_gensym_macro_b_42;
+    case 249 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_56 | _x2c_gensym_macro_b_56;
     break;
-    case 189 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_42 ^ _x2c_gensym_macro_b_42;
+    case 189 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_56 ^ _x2c_gensym_macro_b_56;
     break;
-    case 95 : case 75 : if(! _x2c_gensym_macro_b_42){
-      static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 108,.runtime = 1};
+    case 95 : case 75 : if(! _x2c_gensym_macro_b_56){
+      static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 62,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_1, 295748381854, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_15));
       __builtin_unreachable();
     }
-    if(_x2c_gensym_macro_unsigned_value_0) _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_op_15 == 95 ? _x2c_gensym_macro_a_42 / _x2c_gensym_macro_b_42 : _x2c_gensym_macro_a_42 % _x2c_gensym_macro_b_42;
+    if(_x2c_gensym_macro_unsigned_value_0) _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_op_15 == 95 ? _x2c_gensym_macro_a_56 / _x2c_gensym_macro_b_56 : _x2c_gensym_macro_a_56 % _x2c_gensym_macro_b_56;
     else{
-      long long _x2c_gensym_macro_signed_a_0 = Var_signed_from_bits(_x2c_gensym_macro_a_42, _x2c_gensym_macro_bits_1);
-      long long _x2c_gensym_macro_signed_b_0 = Var_signed_from_bits(_x2c_gensym_macro_b_42, _x2c_gensym_macro_bits_1);
+      long long _x2c_gensym_macro_signed_a_0 = Var_signed_from_bits(_x2c_gensym_macro_a_56, _x2c_gensym_macro_bits_1);
+      long long _x2c_gensym_macro_signed_b_0 = Var_signed_from_bits(_x2c_gensym_macro_b_56, _x2c_gensym_macro_bits_1);
       unsigned long long _x2c_gensym_macro_minimum_0 = 1ull <<(_x2c_gensym_macro_bits_1 - 1);
-      if(_x2c_gensym_macro_a_42 == _x2c_gensym_macro_minimum_0 && _x2c_gensym_macro_b_42 == _x2c_gensym_macro_mask_1) _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_op_15 == 95 ? _x2c_gensym_macro_minimum_0 : 0;
+      if(_x2c_gensym_macro_a_56 == _x2c_gensym_macro_minimum_0 && _x2c_gensym_macro_b_56 == _x2c_gensym_macro_mask_1) _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_op_15 == 95 ? _x2c_gensym_macro_minimum_0 : 0;
       else _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_op_15 == 95 ?(unsigned long long)(_x2c_gensym_macro_signed_a_0 / _x2c_gensym_macro_signed_b_0) :(unsigned long long)(_x2c_gensym_macro_signed_a_0 % _x2c_gensym_macro_signed_b_0);
     }
     break;
-    case 15481 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_42 << _x2c_gensym_macro_b_42;
+    case 15481 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_56 << _x2c_gensym_macro_b_56;
     break;
-    case 15997 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_42 >> _x2c_gensym_macro_b_42;
-    if(! _x2c_gensym_macro_unsigned_value_0 && _x2c_gensym_macro_b_42 &&(_x2c_gensym_macro_a_42 &(1ull <<(_x2c_gensym_macro_bits_1 - 1)))) _x2c_gensym_macro_raw_0 |= _x2c_gensym_macro_mask_1 <<(_x2c_gensym_macro_bits_1 - _x2c_gensym_macro_b_42);
+    case 15997 : _x2c_gensym_macro_raw_0 = _x2c_gensym_macro_a_56 >> _x2c_gensym_macro_b_56;
+    if(! _x2c_gensym_macro_unsigned_value_0 && _x2c_gensym_macro_b_56 &&(_x2c_gensym_macro_a_56 &(1ull <<(_x2c_gensym_macro_bits_1 - 1)))) _x2c_gensym_macro_raw_0 |= _x2c_gensym_macro_mask_1 <<(_x2c_gensym_macro_bits_1 - _x2c_gensym_macro_b_56);
     break;
     default:{
-      static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 108,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 62,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_2, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_15));
       __builtin_unreachable();
     }
@@ -161,127 +155,121 @@ static inline char ArrayChar_updateindex(ArrayChar _x2c_gensym_macro_array_42, i
   return _x2c_gensym_macro_slot_0[0] =(char) _x2c_gensym_macro_raw_0;
 }
 
-static inline char ArrayChar_postfixindex(ArrayChar _x2c_gensym_macro_array_43, int _x2c_gensym_macro_index_12, Symbol _x2c_gensym_macro_op_1){
-  char _x2c_gensym_macro_old_0 = ArrayChar_getindex(_x2c_gensym_macro_array_43, _x2c_gensym_macro_index_12);
+static inline char ArrayChar_postfixindex(ArrayChar _x2c_gensym_macro_array_41, int _x2c_gensym_macro_index_12, Symbol _x2c_gensym_macro_op_1){
+  char _x2c_gensym_macro_old_0 = ArrayChar_getindex(_x2c_gensym_macro_array_41, _x2c_gensym_macro_index_12);
   if(_x2c_gensym_macro_op_1 == 1848)({
-    ArrayChar _x2c_gensym_protocol_arg_0 = _x2c_gensym_macro_array_43;  int _x2c_gensym_protocol_arg_1 = _x2c_gensym_macro_index_12;  Symbol _x2c_gensym_protocol_arg_2 = 56;  int _x2c_gensym_protocol_arg_3 = 1;  ArrayChar_updateindex(_x2c_gensym_protocol_arg_0, _x2c_gensym_protocol_arg_1, _x2c_gensym_protocol_arg_2, _x2c_gensym_protocol_arg_3);
+    ArrayChar _x2c_gensym_protocol_arg_0 = _x2c_gensym_macro_array_41;  int _x2c_gensym_protocol_arg_1 = _x2c_gensym_macro_index_12;  Symbol _x2c_gensym_protocol_arg_2 = 56;  int _x2c_gensym_protocol_arg_3 = 1;  ArrayChar_updateindex(_x2c_gensym_protocol_arg_0, _x2c_gensym_protocol_arg_1, _x2c_gensym_protocol_arg_2, _x2c_gensym_protocol_arg_3);
   }
   );
   else if(_x2c_gensym_macro_op_1 == 2046)({
-    ArrayChar _x2c_gensym_protocol_arg_4 = _x2c_gensym_macro_array_43;  int _x2c_gensym_protocol_arg_5 = _x2c_gensym_macro_index_12;  Symbol _x2c_gensym_protocol_arg_6 = 62;  int _x2c_gensym_protocol_arg_7 = 1;  ArrayChar_updateindex(_x2c_gensym_protocol_arg_4, _x2c_gensym_protocol_arg_5, _x2c_gensym_protocol_arg_6, _x2c_gensym_protocol_arg_7);
+    ArrayChar _x2c_gensym_protocol_arg_4 = _x2c_gensym_macro_array_41;  int _x2c_gensym_protocol_arg_5 = _x2c_gensym_macro_index_12;  Symbol _x2c_gensym_protocol_arg_6 = 62;  int _x2c_gensym_protocol_arg_7 = 1;  ArrayChar_updateindex(_x2c_gensym_protocol_arg_4, _x2c_gensym_protocol_arg_5, _x2c_gensym_protocol_arg_6, _x2c_gensym_protocol_arg_7);
   }
   );
   else{
-    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_postfixindex",.line = 108,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_postfixindex",.line = 62,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_3, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_1));
     __builtin_unreachable();
   }
   return _x2c_gensym_macro_old_0;
 }
 
-Iter ArrayChar_iter(ArrayChar, Iter);
+Array ArrayChar_array(ArrayChar _x2c_gensym_macro_array_42);
 
 Var Var_new(Symbol, ...);
 
-static inline Var ArrayChar_var(ArrayChar _x2c_gensym_macro_array_44){
-  return Var_new(3474748293220, _x2c_gensym_macro_array_44);
+static inline Var ArrayChar_var(ArrayChar _x2c_gensym_macro_array_43){
+  return Var_new(3474748293220, _x2c_gensym_macro_array_43);
 }
 
-static inline Block ArrayChar_block(ArrayChar _x2c_gensym_macro_array_45){
-  return(Block) _x2c_gensym_macro_array_45;
+static inline Block ArrayChar_block(ArrayChar _x2c_gensym_macro_array_44){
+  return(Block) _x2c_gensym_macro_array_44;
 }
 
 void * Var_pointer(Var);
 
-static inline ArrayChar Var_arraychar(Var _x2c_gensym_macro_value_13){
-  return(ArrayChar) Var_pointer(_x2c_gensym_macro_value_13);
+static inline ArrayChar Var_arraychar(Var _x2c_gensym_macro_value_15){
+  return(ArrayChar) Var_pointer(_x2c_gensym_macro_value_15);
 }
 
 ArrayChar Array_arraychar(Array _x2c_gensym_macro_values_4);
 
-Iter ArrayChar_iter(ArrayChar, Iter);
+Iter ArrayChar_iter(ArrayChar _x2c_gensym_macro_array_47, Iter _x2c_gensym_macro_dest_0);
 
-Iter ArrayChar_iter(ArrayChar _x2c_gensym_macro_array_48, Iter _x2c_gensym_macro_dest_0);
-
-Iter ArrayShort_iter(ArrayShort, Iter);
+Var ArrayChar_find(ArrayChar _x2c_gensym_macro_array_48, Func _x2c_gensym_macro_pred_0);
 
 ArrayShort ArrayShort_new(void);
 
-int ArrayShort_try_next(ArrayShort _x2c_gensym_macro_array_64, int * _x2c_gensym_macro_cursor_3, short * _x2c_gensym_macro_out_17);
+int ArrayShort_try_next(ArrayShort _x2c_gensym_macro_array_62, int * _x2c_gensym_macro_cursor_3, short * _x2c_gensym_macro_out_17);
 
-short ArrayShort_push(ArrayShort _x2c_gensym_macro_array_65, short _x2c_gensym_macro_value_17);
+short ArrayShort_push(ArrayShort _x2c_gensym_macro_array_63, short _x2c_gensym_macro_value_18);
 
-int ArrayShort_try_take_last(ArrayShort _x2c_gensym_macro_array_66, short * _x2c_gensym_macro_out_18);
+int ArrayShort_try_take_last(ArrayShort _x2c_gensym_macro_array_64, short * _x2c_gensym_macro_out_18);
 
-short ArrayShort_take_last(ArrayShort _x2c_gensym_macro_array_67);
+short ArrayShort_take_last(ArrayShort _x2c_gensym_macro_array_65);
 
-short ArrayShort_shift(ArrayShort _x2c_gensym_macro_array_68);
+short ArrayShort_shift(ArrayShort _x2c_gensym_macro_array_66);
 
-short ArrayShort_unshift(ArrayShort _x2c_gensym_macro_array_69, short _x2c_gensym_macro_value_20);
+short ArrayShort_unshift(ArrayShort _x2c_gensym_macro_array_67, short _x2c_gensym_macro_value_21);
 
-short ArrayShort_insert(ArrayShort _x2c_gensym_macro_array_70, int _x2c_gensym_macro_index_19, short _x2c_gensym_macro_value_21);
+short ArrayShort_insert(ArrayShort _x2c_gensym_macro_array_68, int _x2c_gensym_macro_index_19, short _x2c_gensym_macro_value_22);
 
-short ArrayShort_remove(ArrayShort _x2c_gensym_macro_array_71, int _x2c_gensym_macro_index_20);
+short ArrayShort_remove(ArrayShort _x2c_gensym_macro_array_69, int _x2c_gensym_macro_index_20);
 
-ArrayShort ArrayShort_copy(ArrayShort _x2c_gensym_macro_array_72);
+ArrayShort ArrayShort_copy(ArrayShort _x2c_gensym_macro_array_70);
 
-ArrayShort ArrayShort_getslice(ArrayShort _x2c_gensym_macro_array_73, int _x2c_gensym_macro_start_15, int _x2c_gensym_macro_end_13, int _x2c_gensym_macro_step_3);
+ArrayShort ArrayShort_getslice(ArrayShort _x2c_gensym_macro_array_71, int _x2c_gensym_macro_start_15, int _x2c_gensym_macro_end_13, int _x2c_gensym_macro_step_3);
 
-ArrayShort ArrayShort_setslice(ArrayShort _x2c_gensym_macro_array_74, int _x2c_gensym_macro_start_16, int _x2c_gensym_macro_end_14, ArrayShort _x2c_gensym_macro_values_7);
+ArrayShort ArrayShort_setslice(ArrayShort _x2c_gensym_macro_array_72, int _x2c_gensym_macro_start_16, int _x2c_gensym_macro_end_14, ArrayShort _x2c_gensym_macro_values_7);
 
-ArrayShort ArrayShort_remslice(ArrayShort _x2c_gensym_macro_array_75, int _x2c_gensym_macro_start_17, int _x2c_gensym_macro_end_15);
+ArrayShort ArrayShort_remslice(ArrayShort _x2c_gensym_macro_array_73, int _x2c_gensym_macro_start_17, int _x2c_gensym_macro_end_15);
 
-ArrayShort ArrayShort_splice(ArrayShort _x2c_gensym_macro_array_76, int _x2c_gensym_macro_index_21, int _x2c_gensym_macro_remove_count_3, ArrayShort _x2c_gensym_macro_values_8);
+ArrayShort ArrayShort_splice(ArrayShort _x2c_gensym_macro_array_74, int _x2c_gensym_macro_index_21, int _x2c_gensym_macro_remove_count_3, ArrayShort _x2c_gensym_macro_values_8);
 
-int ArrayShort_index(ArrayShort _x2c_gensym_macro_array_77, short _x2c_gensym_macro_value_23);
+ArrayShort ArrayShort_concat(ArrayShort _x2c_gensym_macro_a_9, ArrayShort _x2c_gensym_macro_b_9);
 
-int ArrayShort_contains(ArrayShort _x2c_gensym_macro_array_78, short _x2c_gensym_macro_value_24);
+ArrayShort ArrayShort_reverse(ArrayShort _x2c_gensym_macro_array_75);
 
-int ArrayShort_count(ArrayShort _x2c_gensym_macro_array_79, short _x2c_gensym_macro_value_25);
+int ArrayShort_try_get(ArrayShort _x2c_gensym_macro_array_76, int _x2c_gensym_macro_index_22, short * _x2c_gensym_macro_out_19);
 
-Var ArrayShort_find(ArrayShort _x2c_gensym_macro_array_80, Func _x2c_gensym_macro_pred_1);
-
-ArrayShort ArrayShort_concat(ArrayShort _x2c_gensym_macro_a_8, ArrayShort _x2c_gensym_macro_b_8);
-
-ArrayShort ArrayShort_reverse(ArrayShort _x2c_gensym_macro_array_81);
-
-int ArrayShort_equal(ArrayShort _x2c_gensym_macro_a_9, ArrayShort _x2c_gensym_macro_b_9);
-
-int ArrayShort_try_get(ArrayShort _x2c_gensym_macro_array_82, int _x2c_gensym_macro_index_22, short * _x2c_gensym_macro_out_19);
-
-static inline short ArrayShort_getindex(ArrayShort _x2c_gensym_macro_array_83, int _x2c_gensym_macro_index_23){
-  return((short *) _x2c_gensym_macro_array_83 -> bytes)[_x2c_gensym_macro_index_23];
+static inline short ArrayShort_getindex(ArrayShort _x2c_gensym_macro_array_77, int _x2c_gensym_macro_index_23){
+  return((short *) _x2c_gensym_macro_array_77 -> bytes)[_x2c_gensym_macro_index_23];
 }
 
-static inline short ArrayShort_setindex(ArrayShort _x2c_gensym_macro_array_84, int _x2c_gensym_macro_index_24, short _x2c_gensym_macro_value_26){
-  return((short *) _x2c_gensym_macro_array_84 -> bytes)[_x2c_gensym_macro_index_24] = _x2c_gensym_macro_value_26;
+static inline short ArrayShort_setindex(ArrayShort _x2c_gensym_macro_array_78, int _x2c_gensym_macro_index_24, short _x2c_gensym_macro_value_24){
+  return((short *) _x2c_gensym_macro_array_78 -> bytes)[_x2c_gensym_macro_index_24] = _x2c_gensym_macro_value_24;
 }
 
-int ArrayShort_compare(ArrayShort _x2c_gensym_macro_a_10, ArrayShort _x2c_gensym_macro_b_10);
+int ArrayShort_index(ArrayShort _x2c_gensym_macro_array_81, short _x2c_gensym_macro_value_27);
 
-Buffer ArrayShort_write_repr(ArrayShort _x2c_gensym_macro_array_85, Buffer _x2c_gensym_macro_out_20);
+int ArrayShort_contains(ArrayShort _x2c_gensym_macro_array_82, short _x2c_gensym_macro_value_28);
 
-Buffer ArrayShort_write_str(ArrayShort _x2c_gensym_macro_array_86, Buffer _x2c_gensym_macro_out_21);
+int ArrayShort_count(ArrayShort _x2c_gensym_macro_array_83, short _x2c_gensym_macro_value_29);
 
-String ArrayShort_str(ArrayShort _x2c_gensym_macro_array_87);
+int ArrayShort_equal(ArrayShort _x2c_gensym_macro_a_12, ArrayShort _x2c_gensym_macro_b_12);
 
-String ArrayShort_repr(ArrayShort _x2c_gensym_macro_array_88);
+int ArrayShort_compare(ArrayShort _x2c_gensym_macro_a_14, ArrayShort _x2c_gensym_macro_b_14);
 
-Array ArrayShort_array(ArrayShort _x2c_gensym_macro_array_90);
+Buffer ArrayShort_write_repr(ArrayShort _x2c_gensym_macro_array_84, Buffer _x2c_gensym_macro_out_20);
 
-static inline short ArrayShort_updateindex(ArrayShort _x2c_gensym_macro_array_91, int _x2c_gensym_macro_index_25, Symbol _x2c_gensym_macro_op_2, short _x2c_gensym_macro_rhs_1){
-  short * _x2c_gensym_macro_slot_1 =((short *) _x2c_gensym_macro_array_91 -> bytes) + _x2c_gensym_macro_index_25, _x2c_gensym_macro_rhs_8 = _x2c_gensym_macro_rhs_1;
+Buffer ArrayShort_write_str(ArrayShort _x2c_gensym_macro_array_85, Buffer _x2c_gensym_macro_out_21);
+
+String ArrayShort_str(ArrayShort _x2c_gensym_macro_array_86);
+
+String ArrayShort_repr(ArrayShort _x2c_gensym_macro_array_87);
+
+static inline short ArrayShort_updateindex(ArrayShort _x2c_gensym_macro_array_89, int _x2c_gensym_macro_index_25, Symbol _x2c_gensym_macro_op_2, short _x2c_gensym_macro_rhs_1){
+  short * _x2c_gensym_macro_slot_1 =((short *) _x2c_gensym_macro_array_89 -> bytes) + _x2c_gensym_macro_index_25, _x2c_gensym_macro_rhs_8 = _x2c_gensym_macro_rhs_1;
   Symbol _x2c_gensym_macro_op_16 = _x2c_gensym_macro_op_2;
   int _x2c_gensym_macro_bits_2 = sizeof(short) > sizeof(int) ? 64 : 32;
   unsigned long long _x2c_gensym_macro_mask_2 = _x2c_gensym_macro_bits_2 == 64 ? ~ 0ull : 0xFFFFFFFFull, _x2c_gensym_macro_raw_1;
-  if((_x2c_gensym_macro_op_16 == 15481 || _x2c_gensym_macro_op_16 == 15997) &&(_x2c_gensym_macro_rhs_8 < 0 ||(long long) _x2c_gensym_macro_rhs_8 >= _x2c_gensym_macro_bits_2)){
+  if((_x2c_gensym_macro_op_16 == 15481 || _x2c_gensym_macro_op_16 == 15997) &&((unsigned long long) _x2c_gensym_macro_rhs_8 >=(unsigned) _x2c_gensym_macro_bits_2)){
     long long _x2c_gensym_macro_count_1 = _x2c_gensym_macro_rhs_8;
     {
-      Var _x2c_gensym_literal_part_7 = Symbol_var(_x2c_gensym_macro_op_16);
-      Var _x2c_gensym_literal_part_8 = Var_box_long_long(_x2c_gensym_macro_count_1);
+      Var _x2c_gensym_literal_part_2 = Symbol_var(_x2c_gensym_macro_op_16);
+      Var _x2c_gensym_literal_part_3 = Var_box_long_long(_x2c_gensym_macro_count_1);
       {
-        static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 117,.runtime = 1};
-        x2c_error_raise_n(& _x2c_gensym_error_site_4, 4477476686248, 3, Symbol_var(992), _x2c_gensym_literal_part_7, Symbol_var(7318440), _x2c_gensym_literal_part_8, Symbol_var(48833808), int_var(_x2c_gensym_macro_bits_2));
+        static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 63,.runtime = 1};
+        x2c_error_raise_n(& _x2c_gensym_error_site_4, 4477476686248, 3, Symbol_var(992), _x2c_gensym_literal_part_2, Symbol_var(7318440), _x2c_gensym_literal_part_3, Symbol_var(48833808), int_var(_x2c_gensym_macro_bits_2));
         __builtin_unreachable();
       }
 
@@ -289,43 +277,43 @@ static inline short ArrayShort_updateindex(ArrayShort _x2c_gensym_macro_array_91
 
   }
   Symbol _x2c_gensym_macro_op_17 = _x2c_gensym_macro_op_16;
-  unsigned long long _x2c_gensym_macro_a_43 =(unsigned long long) _x2c_gensym_macro_slot_1[0] & _x2c_gensym_macro_mask_2, _x2c_gensym_macro_b_43 =(unsigned long long) _x2c_gensym_macro_rhs_8 & _x2c_gensym_macro_mask_2;
-  int _x2c_gensym_macro_bits_3 = _x2c_gensym_macro_bits_2, _x2c_gensym_macro_unsigned_value_1 = 0;
+  unsigned long long _x2c_gensym_macro_a_57 =(unsigned long long) _x2c_gensym_macro_slot_1[0] & _x2c_gensym_macro_mask_2, _x2c_gensym_macro_b_57 =(unsigned long long) _x2c_gensym_macro_rhs_8 & _x2c_gensym_macro_mask_2;
+  int _x2c_gensym_macro_bits_3 = _x2c_gensym_macro_bits_2, _x2c_gensym_macro_unsigned_value_1 = sizeof(short) >= sizeof(int) &&(short) - 1 > 0;
   unsigned long long _x2c_gensym_macro_mask_3 = _x2c_gensym_macro_bits_3 < 64 ?(1ull << _x2c_gensym_macro_bits_3) - 1 : ~ 0ull;
   switch(_x2c_gensym_macro_op_17){
-    case 56 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_43 + _x2c_gensym_macro_b_43;
+    case 56 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_57 + _x2c_gensym_macro_b_57;
     break;
-    case 62 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_43 - _x2c_gensym_macro_b_43;
+    case 62 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_57 - _x2c_gensym_macro_b_57;
     break;
-    case 54 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_43 * _x2c_gensym_macro_b_43;
+    case 54 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_57 * _x2c_gensym_macro_b_57;
     break;
-    case 77 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_43 & _x2c_gensym_macro_b_43;
+    case 77 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_57 & _x2c_gensym_macro_b_57;
     break;
-    case 249 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_43 | _x2c_gensym_macro_b_43;
+    case 249 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_57 | _x2c_gensym_macro_b_57;
     break;
-    case 189 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_43 ^ _x2c_gensym_macro_b_43;
+    case 189 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_57 ^ _x2c_gensym_macro_b_57;
     break;
-    case 95 : case 75 : if(! _x2c_gensym_macro_b_43){
-      static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 117,.runtime = 1};
+    case 95 : case 75 : if(! _x2c_gensym_macro_b_57){
+      static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 63,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_5, 295748381854, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_17));
       __builtin_unreachable();
     }
-    if(_x2c_gensym_macro_unsigned_value_1) _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_op_17 == 95 ? _x2c_gensym_macro_a_43 / _x2c_gensym_macro_b_43 : _x2c_gensym_macro_a_43 % _x2c_gensym_macro_b_43;
+    if(_x2c_gensym_macro_unsigned_value_1) _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_op_17 == 95 ? _x2c_gensym_macro_a_57 / _x2c_gensym_macro_b_57 : _x2c_gensym_macro_a_57 % _x2c_gensym_macro_b_57;
     else{
-      long long _x2c_gensym_macro_signed_a_1 = Var_signed_from_bits(_x2c_gensym_macro_a_43, _x2c_gensym_macro_bits_3);
-      long long _x2c_gensym_macro_signed_b_1 = Var_signed_from_bits(_x2c_gensym_macro_b_43, _x2c_gensym_macro_bits_3);
+      long long _x2c_gensym_macro_signed_a_1 = Var_signed_from_bits(_x2c_gensym_macro_a_57, _x2c_gensym_macro_bits_3);
+      long long _x2c_gensym_macro_signed_b_1 = Var_signed_from_bits(_x2c_gensym_macro_b_57, _x2c_gensym_macro_bits_3);
       unsigned long long _x2c_gensym_macro_minimum_1 = 1ull <<(_x2c_gensym_macro_bits_3 - 1);
-      if(_x2c_gensym_macro_a_43 == _x2c_gensym_macro_minimum_1 && _x2c_gensym_macro_b_43 == _x2c_gensym_macro_mask_3) _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_op_17 == 95 ? _x2c_gensym_macro_minimum_1 : 0;
+      if(_x2c_gensym_macro_a_57 == _x2c_gensym_macro_minimum_1 && _x2c_gensym_macro_b_57 == _x2c_gensym_macro_mask_3) _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_op_17 == 95 ? _x2c_gensym_macro_minimum_1 : 0;
       else _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_op_17 == 95 ?(unsigned long long)(_x2c_gensym_macro_signed_a_1 / _x2c_gensym_macro_signed_b_1) :(unsigned long long)(_x2c_gensym_macro_signed_a_1 % _x2c_gensym_macro_signed_b_1);
     }
     break;
-    case 15481 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_43 << _x2c_gensym_macro_b_43;
+    case 15481 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_57 << _x2c_gensym_macro_b_57;
     break;
-    case 15997 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_43 >> _x2c_gensym_macro_b_43;
-    if(! _x2c_gensym_macro_unsigned_value_1 && _x2c_gensym_macro_b_43 &&(_x2c_gensym_macro_a_43 &(1ull <<(_x2c_gensym_macro_bits_3 - 1)))) _x2c_gensym_macro_raw_1 |= _x2c_gensym_macro_mask_3 <<(_x2c_gensym_macro_bits_3 - _x2c_gensym_macro_b_43);
+    case 15997 : _x2c_gensym_macro_raw_1 = _x2c_gensym_macro_a_57 >> _x2c_gensym_macro_b_57;
+    if(! _x2c_gensym_macro_unsigned_value_1 && _x2c_gensym_macro_b_57 &&(_x2c_gensym_macro_a_57 &(1ull <<(_x2c_gensym_macro_bits_3 - 1)))) _x2c_gensym_macro_raw_1 |= _x2c_gensym_macro_mask_3 <<(_x2c_gensym_macro_bits_3 - _x2c_gensym_macro_b_57);
     break;
     default:{
-      static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 117,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 63,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_6, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_17));
       __builtin_unreachable();
     }
@@ -335,123 +323,117 @@ static inline short ArrayShort_updateindex(ArrayShort _x2c_gensym_macro_array_91
   return _x2c_gensym_macro_slot_1[0] =(short) _x2c_gensym_macro_raw_1;
 }
 
-static inline short ArrayShort_postfixindex(ArrayShort _x2c_gensym_macro_array_92, int _x2c_gensym_macro_index_26, Symbol _x2c_gensym_macro_op_3){
-  short _x2c_gensym_macro_old_1 = ArrayShort_getindex(_x2c_gensym_macro_array_92, _x2c_gensym_macro_index_26);
+static inline short ArrayShort_postfixindex(ArrayShort _x2c_gensym_macro_array_90, int _x2c_gensym_macro_index_26, Symbol _x2c_gensym_macro_op_3){
+  short _x2c_gensym_macro_old_1 = ArrayShort_getindex(_x2c_gensym_macro_array_90, _x2c_gensym_macro_index_26);
   if(_x2c_gensym_macro_op_3 == 1848)({
-    ArrayShort _x2c_gensym_protocol_arg_8 = _x2c_gensym_macro_array_92;  int _x2c_gensym_protocol_arg_9 = _x2c_gensym_macro_index_26;  Symbol _x2c_gensym_protocol_arg_10 = 56;  int _x2c_gensym_protocol_arg_11 = 1;  ArrayShort_updateindex(_x2c_gensym_protocol_arg_8, _x2c_gensym_protocol_arg_9, _x2c_gensym_protocol_arg_10, _x2c_gensym_protocol_arg_11);
+    ArrayShort _x2c_gensym_protocol_arg_8 = _x2c_gensym_macro_array_90;  int _x2c_gensym_protocol_arg_9 = _x2c_gensym_macro_index_26;  Symbol _x2c_gensym_protocol_arg_10 = 56;  int _x2c_gensym_protocol_arg_11 = 1;  ArrayShort_updateindex(_x2c_gensym_protocol_arg_8, _x2c_gensym_protocol_arg_9, _x2c_gensym_protocol_arg_10, _x2c_gensym_protocol_arg_11);
   }
   );
   else if(_x2c_gensym_macro_op_3 == 2046)({
-    ArrayShort _x2c_gensym_protocol_arg_12 = _x2c_gensym_macro_array_92;  int _x2c_gensym_protocol_arg_13 = _x2c_gensym_macro_index_26;  Symbol _x2c_gensym_protocol_arg_14 = 62;  int _x2c_gensym_protocol_arg_15 = 1;  ArrayShort_updateindex(_x2c_gensym_protocol_arg_12, _x2c_gensym_protocol_arg_13, _x2c_gensym_protocol_arg_14, _x2c_gensym_protocol_arg_15);
+    ArrayShort _x2c_gensym_protocol_arg_12 = _x2c_gensym_macro_array_90;  int _x2c_gensym_protocol_arg_13 = _x2c_gensym_macro_index_26;  Symbol _x2c_gensym_protocol_arg_14 = 62;  int _x2c_gensym_protocol_arg_15 = 1;  ArrayShort_updateindex(_x2c_gensym_protocol_arg_12, _x2c_gensym_protocol_arg_13, _x2c_gensym_protocol_arg_14, _x2c_gensym_protocol_arg_15);
   }
   );
   else{
-    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_postfixindex",.line = 117,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_postfixindex",.line = 63,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_7, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_3));
     __builtin_unreachable();
   }
   return _x2c_gensym_macro_old_1;
 }
 
-Iter ArrayShort_iter(ArrayShort, Iter);
+Array ArrayShort_array(ArrayShort _x2c_gensym_macro_array_91);
 
-static inline Var ArrayShort_var(ArrayShort _x2c_gensym_macro_array_93){
-  return Var_new(111191978966184, _x2c_gensym_macro_array_93);
+static inline Var ArrayShort_var(ArrayShort _x2c_gensym_macro_array_92){
+  return Var_new(111191978966184, _x2c_gensym_macro_array_92);
 }
 
-static inline Block ArrayShort_block(ArrayShort _x2c_gensym_macro_array_94){
-  return(Block) _x2c_gensym_macro_array_94;
+static inline Block ArrayShort_block(ArrayShort _x2c_gensym_macro_array_93){
+  return(Block) _x2c_gensym_macro_array_93;
 }
 
-static inline ArrayShort Var_arrayshort(Var _x2c_gensym_macro_value_27){
-  return(ArrayShort) Var_pointer(_x2c_gensym_macro_value_27);
+static inline ArrayShort Var_arrayshort(Var _x2c_gensym_macro_value_31){
+  return(ArrayShort) Var_pointer(_x2c_gensym_macro_value_31);
 }
 
 ArrayShort Array_arrayshort(Array _x2c_gensym_macro_values_9);
 
-Iter ArrayShort_iter(ArrayShort, Iter);
+Iter ArrayShort_iter(ArrayShort _x2c_gensym_macro_array_96, Iter _x2c_gensym_macro_dest_1);
 
-Iter ArrayShort_iter(ArrayShort _x2c_gensym_macro_array_97, Iter _x2c_gensym_macro_dest_1);
-
-Iter ArrayInt_iter(ArrayInt, Iter);
+Var ArrayShort_find(ArrayShort _x2c_gensym_macro_array_97, Func _x2c_gensym_macro_pred_1);
 
 ArrayInt ArrayInt_new(void);
 
-int ArrayInt_try_next(ArrayInt _x2c_gensym_macro_array_113, int * _x2c_gensym_macro_cursor_5, int * _x2c_gensym_macro_out_30);
+int ArrayInt_try_next(ArrayInt _x2c_gensym_macro_array_111, int * _x2c_gensym_macro_cursor_5, int * _x2c_gensym_macro_out_30);
 
-int ArrayInt_push(ArrayInt _x2c_gensym_macro_array_114, int _x2c_gensym_macro_value_31);
+int ArrayInt_push(ArrayInt _x2c_gensym_macro_array_112, int _x2c_gensym_macro_value_34);
 
-int ArrayInt_try_take_last(ArrayInt _x2c_gensym_macro_array_115, int * _x2c_gensym_macro_out_31);
+int ArrayInt_try_take_last(ArrayInt _x2c_gensym_macro_array_113, int * _x2c_gensym_macro_out_31);
 
-int ArrayInt_take_last(ArrayInt _x2c_gensym_macro_array_116);
+int ArrayInt_take_last(ArrayInt _x2c_gensym_macro_array_114);
 
-int ArrayInt_shift(ArrayInt _x2c_gensym_macro_array_117);
+int ArrayInt_shift(ArrayInt _x2c_gensym_macro_array_115);
 
-int ArrayInt_unshift(ArrayInt _x2c_gensym_macro_array_118, int _x2c_gensym_macro_value_34);
+int ArrayInt_unshift(ArrayInt _x2c_gensym_macro_array_116, int _x2c_gensym_macro_value_37);
 
-int ArrayInt_insert(ArrayInt _x2c_gensym_macro_array_119, int _x2c_gensym_macro_index_33, int _x2c_gensym_macro_value_35);
+int ArrayInt_insert(ArrayInt _x2c_gensym_macro_array_117, int _x2c_gensym_macro_index_33, int _x2c_gensym_macro_value_38);
 
-int ArrayInt_remove(ArrayInt _x2c_gensym_macro_array_120, int _x2c_gensym_macro_index_34);
+int ArrayInt_remove(ArrayInt _x2c_gensym_macro_array_118, int _x2c_gensym_macro_index_34);
 
-ArrayInt ArrayInt_copy(ArrayInt _x2c_gensym_macro_array_121);
+ArrayInt ArrayInt_copy(ArrayInt _x2c_gensym_macro_array_119);
 
-ArrayInt ArrayInt_getslice(ArrayInt _x2c_gensym_macro_array_122, int _x2c_gensym_macro_start_24, int _x2c_gensym_macro_end_21, int _x2c_gensym_macro_step_5);
+ArrayInt ArrayInt_getslice(ArrayInt _x2c_gensym_macro_array_120, int _x2c_gensym_macro_start_24, int _x2c_gensym_macro_end_21, int _x2c_gensym_macro_step_5);
 
-ArrayInt ArrayInt_setslice(ArrayInt _x2c_gensym_macro_array_123, int _x2c_gensym_macro_start_25, int _x2c_gensym_macro_end_22, ArrayInt _x2c_gensym_macro_values_12);
+ArrayInt ArrayInt_setslice(ArrayInt _x2c_gensym_macro_array_121, int _x2c_gensym_macro_start_25, int _x2c_gensym_macro_end_22, ArrayInt _x2c_gensym_macro_values_12);
 
-ArrayInt ArrayInt_remslice(ArrayInt _x2c_gensym_macro_array_124, int _x2c_gensym_macro_start_26, int _x2c_gensym_macro_end_23);
+ArrayInt ArrayInt_remslice(ArrayInt _x2c_gensym_macro_array_122, int _x2c_gensym_macro_start_26, int _x2c_gensym_macro_end_23);
 
-ArrayInt ArrayInt_splice(ArrayInt _x2c_gensym_macro_array_125, int _x2c_gensym_macro_index_35, int _x2c_gensym_macro_remove_count_5, ArrayInt _x2c_gensym_macro_values_13);
+ArrayInt ArrayInt_splice(ArrayInt _x2c_gensym_macro_array_123, int _x2c_gensym_macro_index_35, int _x2c_gensym_macro_remove_count_5, ArrayInt _x2c_gensym_macro_values_13);
 
-int ArrayInt_index(ArrayInt _x2c_gensym_macro_array_126, int _x2c_gensym_macro_value_37);
+ArrayInt ArrayInt_concat(ArrayInt _x2c_gensym_macro_a_17, ArrayInt _x2c_gensym_macro_b_17);
 
-int ArrayInt_contains(ArrayInt _x2c_gensym_macro_array_127, int _x2c_gensym_macro_value_38);
+ArrayInt ArrayInt_reverse(ArrayInt _x2c_gensym_macro_array_124);
 
-int ArrayInt_count(ArrayInt _x2c_gensym_macro_array_128, int _x2c_gensym_macro_value_39);
+int ArrayInt_try_get(ArrayInt _x2c_gensym_macro_array_125, int _x2c_gensym_macro_index_36, int * _x2c_gensym_macro_out_32);
 
-Var ArrayInt_find(ArrayInt _x2c_gensym_macro_array_129, Func _x2c_gensym_macro_pred_2);
-
-ArrayInt ArrayInt_concat(ArrayInt _x2c_gensym_macro_a_14, ArrayInt _x2c_gensym_macro_b_14);
-
-ArrayInt ArrayInt_reverse(ArrayInt _x2c_gensym_macro_array_130);
-
-int ArrayInt_equal(ArrayInt _x2c_gensym_macro_a_15, ArrayInt _x2c_gensym_macro_b_15);
-
-int ArrayInt_try_get(ArrayInt _x2c_gensym_macro_array_131, int _x2c_gensym_macro_index_36, int * _x2c_gensym_macro_out_32);
-
-static inline int ArrayInt_getindex(ArrayInt _x2c_gensym_macro_array_132, int _x2c_gensym_macro_index_37){
-  return((int *) _x2c_gensym_macro_array_132 -> bytes)[_x2c_gensym_macro_index_37];
+static inline int ArrayInt_getindex(ArrayInt _x2c_gensym_macro_array_126, int _x2c_gensym_macro_index_37){
+  return((int *) _x2c_gensym_macro_array_126 -> bytes)[_x2c_gensym_macro_index_37];
 }
 
-static inline int ArrayInt_setindex(ArrayInt _x2c_gensym_macro_array_133, int _x2c_gensym_macro_index_38, int _x2c_gensym_macro_value_40){
-  return((int *) _x2c_gensym_macro_array_133 -> bytes)[_x2c_gensym_macro_index_38] = _x2c_gensym_macro_value_40;
+static inline int ArrayInt_setindex(ArrayInt _x2c_gensym_macro_array_127, int _x2c_gensym_macro_index_38, int _x2c_gensym_macro_value_40){
+  return((int *) _x2c_gensym_macro_array_127 -> bytes)[_x2c_gensym_macro_index_38] = _x2c_gensym_macro_value_40;
 }
 
-int ArrayInt_compare(ArrayInt _x2c_gensym_macro_a_16, ArrayInt _x2c_gensym_macro_b_16);
+int ArrayInt_index(ArrayInt _x2c_gensym_macro_array_130, int _x2c_gensym_macro_value_43);
 
-Buffer ArrayInt_write_repr(ArrayInt _x2c_gensym_macro_array_134, Buffer _x2c_gensym_macro_out_33);
+int ArrayInt_contains(ArrayInt _x2c_gensym_macro_array_131, int _x2c_gensym_macro_value_44);
 
-Buffer ArrayInt_write_str(ArrayInt _x2c_gensym_macro_array_135, Buffer _x2c_gensym_macro_out_34);
+int ArrayInt_count(ArrayInt _x2c_gensym_macro_array_132, int _x2c_gensym_macro_value_45);
 
-String ArrayInt_str(ArrayInt _x2c_gensym_macro_array_136);
+int ArrayInt_equal(ArrayInt _x2c_gensym_macro_a_20, ArrayInt _x2c_gensym_macro_b_20);
 
-String ArrayInt_repr(ArrayInt _x2c_gensym_macro_array_137);
+int ArrayInt_compare(ArrayInt _x2c_gensym_macro_a_22, ArrayInt _x2c_gensym_macro_b_22);
 
-Array ArrayInt_array(ArrayInt _x2c_gensym_macro_array_139);
+Buffer ArrayInt_write_repr(ArrayInt _x2c_gensym_macro_array_133, Buffer _x2c_gensym_macro_out_33);
 
-static inline int ArrayInt_updateindex(ArrayInt _x2c_gensym_macro_array_140, int _x2c_gensym_macro_index_39, Symbol _x2c_gensym_macro_op_4, int _x2c_gensym_macro_rhs_2){
-  int * _x2c_gensym_macro_slot_2 =((int *) _x2c_gensym_macro_array_140 -> bytes) + _x2c_gensym_macro_index_39, _x2c_gensym_macro_rhs_9 = _x2c_gensym_macro_rhs_2;
+Buffer ArrayInt_write_str(ArrayInt _x2c_gensym_macro_array_134, Buffer _x2c_gensym_macro_out_34);
+
+String ArrayInt_str(ArrayInt _x2c_gensym_macro_array_135);
+
+String ArrayInt_repr(ArrayInt _x2c_gensym_macro_array_136);
+
+static inline int ArrayInt_updateindex(ArrayInt _x2c_gensym_macro_array_138, int _x2c_gensym_macro_index_39, Symbol _x2c_gensym_macro_op_4, int _x2c_gensym_macro_rhs_2){
+  int * _x2c_gensym_macro_slot_2 =((int *) _x2c_gensym_macro_array_138 -> bytes) + _x2c_gensym_macro_index_39, _x2c_gensym_macro_rhs_9 = _x2c_gensym_macro_rhs_2;
   Symbol _x2c_gensym_macro_op_18 = _x2c_gensym_macro_op_4;
   int _x2c_gensym_macro_bits_4 = sizeof(int) > sizeof(int) ? 64 : 32;
   unsigned long long _x2c_gensym_macro_mask_4 = _x2c_gensym_macro_bits_4 == 64 ? ~ 0ull : 0xFFFFFFFFull, _x2c_gensym_macro_raw_2;
-  if((_x2c_gensym_macro_op_18 == 15481 || _x2c_gensym_macro_op_18 == 15997) &&(_x2c_gensym_macro_rhs_9 < 0 ||(long long) _x2c_gensym_macro_rhs_9 >= _x2c_gensym_macro_bits_4)){
+  if((_x2c_gensym_macro_op_18 == 15481 || _x2c_gensym_macro_op_18 == 15997) &&((unsigned long long) _x2c_gensym_macro_rhs_9 >=(unsigned) _x2c_gensym_macro_bits_4)){
     long long _x2c_gensym_macro_count_2 = _x2c_gensym_macro_rhs_9;
     {
-      Var _x2c_gensym_literal_part_9 = Symbol_var(_x2c_gensym_macro_op_18);
-      Var _x2c_gensym_literal_part_10 = Var_box_long_long(_x2c_gensym_macro_count_2);
+      Var _x2c_gensym_literal_part_4 = Symbol_var(_x2c_gensym_macro_op_18);
+      Var _x2c_gensym_literal_part_5 = Var_box_long_long(_x2c_gensym_macro_count_2);
       {
-        static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 126,.runtime = 1};
-        x2c_error_raise_n(& _x2c_gensym_error_site_8, 4477476686248, 3, Symbol_var(992), _x2c_gensym_literal_part_9, Symbol_var(7318440), _x2c_gensym_literal_part_10, Symbol_var(48833808), int_var(_x2c_gensym_macro_bits_4));
+        static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 64,.runtime = 1};
+        x2c_error_raise_n(& _x2c_gensym_error_site_8, 4477476686248, 3, Symbol_var(992), _x2c_gensym_literal_part_4, Symbol_var(7318440), _x2c_gensym_literal_part_5, Symbol_var(48833808), int_var(_x2c_gensym_macro_bits_4));
         __builtin_unreachable();
       }
 
@@ -459,43 +441,43 @@ static inline int ArrayInt_updateindex(ArrayInt _x2c_gensym_macro_array_140, int
 
   }
   Symbol _x2c_gensym_macro_op_19 = _x2c_gensym_macro_op_18;
-  unsigned long long _x2c_gensym_macro_a_44 =(unsigned long long) _x2c_gensym_macro_slot_2[0] & _x2c_gensym_macro_mask_4, _x2c_gensym_macro_b_44 =(unsigned long long) _x2c_gensym_macro_rhs_9 & _x2c_gensym_macro_mask_4;
-  int _x2c_gensym_macro_bits_5 = _x2c_gensym_macro_bits_4, _x2c_gensym_macro_unsigned_value_2 = 0;
+  unsigned long long _x2c_gensym_macro_a_58 =(unsigned long long) _x2c_gensym_macro_slot_2[0] & _x2c_gensym_macro_mask_4, _x2c_gensym_macro_b_58 =(unsigned long long) _x2c_gensym_macro_rhs_9 & _x2c_gensym_macro_mask_4;
+  int _x2c_gensym_macro_bits_5 = _x2c_gensym_macro_bits_4, _x2c_gensym_macro_unsigned_value_2 = sizeof(int) >= sizeof(int) &&(int) - 1 > 0;
   unsigned long long _x2c_gensym_macro_mask_5 = _x2c_gensym_macro_bits_5 < 64 ?(1ull << _x2c_gensym_macro_bits_5) - 1 : ~ 0ull;
   switch(_x2c_gensym_macro_op_19){
-    case 56 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_44 + _x2c_gensym_macro_b_44;
+    case 56 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_58 + _x2c_gensym_macro_b_58;
     break;
-    case 62 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_44 - _x2c_gensym_macro_b_44;
+    case 62 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_58 - _x2c_gensym_macro_b_58;
     break;
-    case 54 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_44 * _x2c_gensym_macro_b_44;
+    case 54 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_58 * _x2c_gensym_macro_b_58;
     break;
-    case 77 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_44 & _x2c_gensym_macro_b_44;
+    case 77 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_58 & _x2c_gensym_macro_b_58;
     break;
-    case 249 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_44 | _x2c_gensym_macro_b_44;
+    case 249 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_58 | _x2c_gensym_macro_b_58;
     break;
-    case 189 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_44 ^ _x2c_gensym_macro_b_44;
+    case 189 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_58 ^ _x2c_gensym_macro_b_58;
     break;
-    case 95 : case 75 : if(! _x2c_gensym_macro_b_44){
-      static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 126,.runtime = 1};
+    case 95 : case 75 : if(! _x2c_gensym_macro_b_58){
+      static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 64,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_9, 295748381854, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_19));
       __builtin_unreachable();
     }
-    if(_x2c_gensym_macro_unsigned_value_2) _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_op_19 == 95 ? _x2c_gensym_macro_a_44 / _x2c_gensym_macro_b_44 : _x2c_gensym_macro_a_44 % _x2c_gensym_macro_b_44;
+    if(_x2c_gensym_macro_unsigned_value_2) _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_op_19 == 95 ? _x2c_gensym_macro_a_58 / _x2c_gensym_macro_b_58 : _x2c_gensym_macro_a_58 % _x2c_gensym_macro_b_58;
     else{
-      long long _x2c_gensym_macro_signed_a_2 = Var_signed_from_bits(_x2c_gensym_macro_a_44, _x2c_gensym_macro_bits_5);
-      long long _x2c_gensym_macro_signed_b_2 = Var_signed_from_bits(_x2c_gensym_macro_b_44, _x2c_gensym_macro_bits_5);
+      long long _x2c_gensym_macro_signed_a_2 = Var_signed_from_bits(_x2c_gensym_macro_a_58, _x2c_gensym_macro_bits_5);
+      long long _x2c_gensym_macro_signed_b_2 = Var_signed_from_bits(_x2c_gensym_macro_b_58, _x2c_gensym_macro_bits_5);
       unsigned long long _x2c_gensym_macro_minimum_2 = 1ull <<(_x2c_gensym_macro_bits_5 - 1);
-      if(_x2c_gensym_macro_a_44 == _x2c_gensym_macro_minimum_2 && _x2c_gensym_macro_b_44 == _x2c_gensym_macro_mask_5) _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_op_19 == 95 ? _x2c_gensym_macro_minimum_2 : 0;
+      if(_x2c_gensym_macro_a_58 == _x2c_gensym_macro_minimum_2 && _x2c_gensym_macro_b_58 == _x2c_gensym_macro_mask_5) _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_op_19 == 95 ? _x2c_gensym_macro_minimum_2 : 0;
       else _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_op_19 == 95 ?(unsigned long long)(_x2c_gensym_macro_signed_a_2 / _x2c_gensym_macro_signed_b_2) :(unsigned long long)(_x2c_gensym_macro_signed_a_2 % _x2c_gensym_macro_signed_b_2);
     }
     break;
-    case 15481 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_44 << _x2c_gensym_macro_b_44;
+    case 15481 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_58 << _x2c_gensym_macro_b_58;
     break;
-    case 15997 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_44 >> _x2c_gensym_macro_b_44;
-    if(! _x2c_gensym_macro_unsigned_value_2 && _x2c_gensym_macro_b_44 &&(_x2c_gensym_macro_a_44 &(1ull <<(_x2c_gensym_macro_bits_5 - 1)))) _x2c_gensym_macro_raw_2 |= _x2c_gensym_macro_mask_5 <<(_x2c_gensym_macro_bits_5 - _x2c_gensym_macro_b_44);
+    case 15997 : _x2c_gensym_macro_raw_2 = _x2c_gensym_macro_a_58 >> _x2c_gensym_macro_b_58;
+    if(! _x2c_gensym_macro_unsigned_value_2 && _x2c_gensym_macro_b_58 &&(_x2c_gensym_macro_a_58 &(1ull <<(_x2c_gensym_macro_bits_5 - 1)))) _x2c_gensym_macro_raw_2 |= _x2c_gensym_macro_mask_5 <<(_x2c_gensym_macro_bits_5 - _x2c_gensym_macro_b_58);
     break;
     default:{
-      static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 126,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 64,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_10, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_19));
       __builtin_unreachable();
     }
@@ -505,123 +487,117 @@ static inline int ArrayInt_updateindex(ArrayInt _x2c_gensym_macro_array_140, int
   return _x2c_gensym_macro_slot_2[0] =(int) _x2c_gensym_macro_raw_2;
 }
 
-static inline int ArrayInt_postfixindex(ArrayInt _x2c_gensym_macro_array_141, int _x2c_gensym_macro_index_40, Symbol _x2c_gensym_macro_op_5){
-  int _x2c_gensym_macro_old_2 = ArrayInt_getindex(_x2c_gensym_macro_array_141, _x2c_gensym_macro_index_40);
+static inline int ArrayInt_postfixindex(ArrayInt _x2c_gensym_macro_array_139, int _x2c_gensym_macro_index_40, Symbol _x2c_gensym_macro_op_5){
+  int _x2c_gensym_macro_old_2 = ArrayInt_getindex(_x2c_gensym_macro_array_139, _x2c_gensym_macro_index_40);
   if(_x2c_gensym_macro_op_5 == 1848)({
-    ArrayInt _x2c_gensym_protocol_arg_16 = _x2c_gensym_macro_array_141;  int _x2c_gensym_protocol_arg_17 = _x2c_gensym_macro_index_40;  Symbol _x2c_gensym_protocol_arg_18 = 56;  int _x2c_gensym_protocol_arg_19 = 1;  ArrayInt_updateindex(_x2c_gensym_protocol_arg_16, _x2c_gensym_protocol_arg_17, _x2c_gensym_protocol_arg_18, _x2c_gensym_protocol_arg_19);
+    ArrayInt _x2c_gensym_protocol_arg_16 = _x2c_gensym_macro_array_139;  int _x2c_gensym_protocol_arg_17 = _x2c_gensym_macro_index_40;  Symbol _x2c_gensym_protocol_arg_18 = 56;  int _x2c_gensym_protocol_arg_19 = 1;  ArrayInt_updateindex(_x2c_gensym_protocol_arg_16, _x2c_gensym_protocol_arg_17, _x2c_gensym_protocol_arg_18, _x2c_gensym_protocol_arg_19);
   }
   );
   else if(_x2c_gensym_macro_op_5 == 2046)({
-    ArrayInt _x2c_gensym_protocol_arg_20 = _x2c_gensym_macro_array_141;  int _x2c_gensym_protocol_arg_21 = _x2c_gensym_macro_index_40;  Symbol _x2c_gensym_protocol_arg_22 = 62;  int _x2c_gensym_protocol_arg_23 = 1;  ArrayInt_updateindex(_x2c_gensym_protocol_arg_20, _x2c_gensym_protocol_arg_21, _x2c_gensym_protocol_arg_22, _x2c_gensym_protocol_arg_23);
+    ArrayInt _x2c_gensym_protocol_arg_20 = _x2c_gensym_macro_array_139;  int _x2c_gensym_protocol_arg_21 = _x2c_gensym_macro_index_40;  Symbol _x2c_gensym_protocol_arg_22 = 62;  int _x2c_gensym_protocol_arg_23 = 1;  ArrayInt_updateindex(_x2c_gensym_protocol_arg_20, _x2c_gensym_protocol_arg_21, _x2c_gensym_protocol_arg_22, _x2c_gensym_protocol_arg_23);
   }
   );
   else{
-    static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_postfixindex",.line = 126,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_postfixindex",.line = 64,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_11, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_5));
     __builtin_unreachable();
   }
   return _x2c_gensym_macro_old_2;
 }
 
-Iter ArrayInt_iter(ArrayInt, Iter);
+Array ArrayInt_array(ArrayInt _x2c_gensym_macro_array_140);
 
-static inline Var ArrayInt_var(ArrayInt _x2c_gensym_macro_array_142){
-  return Var_new(108585896872, _x2c_gensym_macro_array_142);
+static inline Var ArrayInt_var(ArrayInt _x2c_gensym_macro_array_141){
+  return Var_new(108585896872, _x2c_gensym_macro_array_141);
 }
 
-static inline Block ArrayInt_block(ArrayInt _x2c_gensym_macro_array_143){
-  return(Block) _x2c_gensym_macro_array_143;
+static inline Block ArrayInt_block(ArrayInt _x2c_gensym_macro_array_142){
+  return(Block) _x2c_gensym_macro_array_142;
 }
 
-static inline ArrayInt Var_arrayint(Var _x2c_gensym_macro_value_41){
-  return(ArrayInt) Var_pointer(_x2c_gensym_macro_value_41);
+static inline ArrayInt Var_arrayint(Var _x2c_gensym_macro_value_47){
+  return(ArrayInt) Var_pointer(_x2c_gensym_macro_value_47);
 }
 
 ArrayInt Array_arrayint(Array _x2c_gensym_macro_values_14);
 
-Iter ArrayInt_iter(ArrayInt, Iter);
+Iter ArrayInt_iter(ArrayInt _x2c_gensym_macro_array_145, Iter _x2c_gensym_macro_dest_2);
 
-Iter ArrayInt_iter(ArrayInt _x2c_gensym_macro_array_146, Iter _x2c_gensym_macro_dest_2);
-
-Iter ArrayLong_iter(ArrayLong, Iter);
+Var ArrayInt_find(ArrayInt _x2c_gensym_macro_array_146, Func _x2c_gensym_macro_pred_2);
 
 ArrayLong ArrayLong_new(void);
 
-int ArrayLong_try_next(ArrayLong _x2c_gensym_macro_array_162, int * _x2c_gensym_macro_cursor_7, long * _x2c_gensym_macro_out_43);
+int ArrayLong_try_next(ArrayLong _x2c_gensym_macro_array_160, int * _x2c_gensym_macro_cursor_7, long * _x2c_gensym_macro_out_43);
 
-long ArrayLong_push(ArrayLong _x2c_gensym_macro_array_163, long _x2c_gensym_macro_value_45);
+long ArrayLong_push(ArrayLong _x2c_gensym_macro_array_161, long _x2c_gensym_macro_value_50);
 
-int ArrayLong_try_take_last(ArrayLong _x2c_gensym_macro_array_164, long * _x2c_gensym_macro_out_44);
+int ArrayLong_try_take_last(ArrayLong _x2c_gensym_macro_array_162, long * _x2c_gensym_macro_out_44);
 
-long ArrayLong_take_last(ArrayLong _x2c_gensym_macro_array_165);
+long ArrayLong_take_last(ArrayLong _x2c_gensym_macro_array_163);
 
-long ArrayLong_shift(ArrayLong _x2c_gensym_macro_array_166);
+long ArrayLong_shift(ArrayLong _x2c_gensym_macro_array_164);
 
-long ArrayLong_unshift(ArrayLong _x2c_gensym_macro_array_167, long _x2c_gensym_macro_value_48);
+long ArrayLong_unshift(ArrayLong _x2c_gensym_macro_array_165, long _x2c_gensym_macro_value_53);
 
-long ArrayLong_insert(ArrayLong _x2c_gensym_macro_array_168, int _x2c_gensym_macro_index_47, long _x2c_gensym_macro_value_49);
+long ArrayLong_insert(ArrayLong _x2c_gensym_macro_array_166, int _x2c_gensym_macro_index_47, long _x2c_gensym_macro_value_54);
 
-long ArrayLong_remove(ArrayLong _x2c_gensym_macro_array_169, int _x2c_gensym_macro_index_48);
+long ArrayLong_remove(ArrayLong _x2c_gensym_macro_array_167, int _x2c_gensym_macro_index_48);
 
-ArrayLong ArrayLong_copy(ArrayLong _x2c_gensym_macro_array_170);
+ArrayLong ArrayLong_copy(ArrayLong _x2c_gensym_macro_array_168);
 
-ArrayLong ArrayLong_getslice(ArrayLong _x2c_gensym_macro_array_171, int _x2c_gensym_macro_start_33, int _x2c_gensym_macro_end_29, int _x2c_gensym_macro_step_7);
+ArrayLong ArrayLong_getslice(ArrayLong _x2c_gensym_macro_array_169, int _x2c_gensym_macro_start_33, int _x2c_gensym_macro_end_29, int _x2c_gensym_macro_step_7);
 
-ArrayLong ArrayLong_setslice(ArrayLong _x2c_gensym_macro_array_172, int _x2c_gensym_macro_start_34, int _x2c_gensym_macro_end_30, ArrayLong _x2c_gensym_macro_values_17);
+ArrayLong ArrayLong_setslice(ArrayLong _x2c_gensym_macro_array_170, int _x2c_gensym_macro_start_34, int _x2c_gensym_macro_end_30, ArrayLong _x2c_gensym_macro_values_17);
 
-ArrayLong ArrayLong_remslice(ArrayLong _x2c_gensym_macro_array_173, int _x2c_gensym_macro_start_35, int _x2c_gensym_macro_end_31);
+ArrayLong ArrayLong_remslice(ArrayLong _x2c_gensym_macro_array_171, int _x2c_gensym_macro_start_35, int _x2c_gensym_macro_end_31);
 
-ArrayLong ArrayLong_splice(ArrayLong _x2c_gensym_macro_array_174, int _x2c_gensym_macro_index_49, int _x2c_gensym_macro_remove_count_7, ArrayLong _x2c_gensym_macro_values_18);
+ArrayLong ArrayLong_splice(ArrayLong _x2c_gensym_macro_array_172, int _x2c_gensym_macro_index_49, int _x2c_gensym_macro_remove_count_7, ArrayLong _x2c_gensym_macro_values_18);
 
-int ArrayLong_index(ArrayLong _x2c_gensym_macro_array_175, long _x2c_gensym_macro_value_51);
+ArrayLong ArrayLong_concat(ArrayLong _x2c_gensym_macro_a_25, ArrayLong _x2c_gensym_macro_b_25);
 
-int ArrayLong_contains(ArrayLong _x2c_gensym_macro_array_176, long _x2c_gensym_macro_value_52);
+ArrayLong ArrayLong_reverse(ArrayLong _x2c_gensym_macro_array_173);
 
-int ArrayLong_count(ArrayLong _x2c_gensym_macro_array_177, long _x2c_gensym_macro_value_53);
+int ArrayLong_try_get(ArrayLong _x2c_gensym_macro_array_174, int _x2c_gensym_macro_index_50, long * _x2c_gensym_macro_out_45);
 
-Var ArrayLong_find(ArrayLong _x2c_gensym_macro_array_178, Func _x2c_gensym_macro_pred_3);
-
-ArrayLong ArrayLong_concat(ArrayLong _x2c_gensym_macro_a_20, ArrayLong _x2c_gensym_macro_b_20);
-
-ArrayLong ArrayLong_reverse(ArrayLong _x2c_gensym_macro_array_179);
-
-int ArrayLong_equal(ArrayLong _x2c_gensym_macro_a_21, ArrayLong _x2c_gensym_macro_b_21);
-
-int ArrayLong_try_get(ArrayLong _x2c_gensym_macro_array_180, int _x2c_gensym_macro_index_50, long * _x2c_gensym_macro_out_45);
-
-static inline long ArrayLong_getindex(ArrayLong _x2c_gensym_macro_array_181, int _x2c_gensym_macro_index_51){
-  return((long *) _x2c_gensym_macro_array_181 -> bytes)[_x2c_gensym_macro_index_51];
+static inline long ArrayLong_getindex(ArrayLong _x2c_gensym_macro_array_175, int _x2c_gensym_macro_index_51){
+  return((long *) _x2c_gensym_macro_array_175 -> bytes)[_x2c_gensym_macro_index_51];
 }
 
-static inline long ArrayLong_setindex(ArrayLong _x2c_gensym_macro_array_182, int _x2c_gensym_macro_index_52, long _x2c_gensym_macro_value_54){
-  return((long *) _x2c_gensym_macro_array_182 -> bytes)[_x2c_gensym_macro_index_52] = _x2c_gensym_macro_value_54;
+static inline long ArrayLong_setindex(ArrayLong _x2c_gensym_macro_array_176, int _x2c_gensym_macro_index_52, long _x2c_gensym_macro_value_56){
+  return((long *) _x2c_gensym_macro_array_176 -> bytes)[_x2c_gensym_macro_index_52] = _x2c_gensym_macro_value_56;
 }
 
-int ArrayLong_compare(ArrayLong _x2c_gensym_macro_a_22, ArrayLong _x2c_gensym_macro_b_22);
+int ArrayLong_index(ArrayLong _x2c_gensym_macro_array_179, long _x2c_gensym_macro_value_59);
 
-Buffer ArrayLong_write_repr(ArrayLong _x2c_gensym_macro_array_183, Buffer _x2c_gensym_macro_out_46);
+int ArrayLong_contains(ArrayLong _x2c_gensym_macro_array_180, long _x2c_gensym_macro_value_60);
 
-Buffer ArrayLong_write_str(ArrayLong _x2c_gensym_macro_array_184, Buffer _x2c_gensym_macro_out_47);
+int ArrayLong_count(ArrayLong _x2c_gensym_macro_array_181, long _x2c_gensym_macro_value_61);
 
-String ArrayLong_str(ArrayLong _x2c_gensym_macro_array_185);
+int ArrayLong_equal(ArrayLong _x2c_gensym_macro_a_28, ArrayLong _x2c_gensym_macro_b_28);
 
-String ArrayLong_repr(ArrayLong _x2c_gensym_macro_array_186);
+int ArrayLong_compare(ArrayLong _x2c_gensym_macro_a_30, ArrayLong _x2c_gensym_macro_b_30);
 
-Array ArrayLong_array(ArrayLong _x2c_gensym_macro_array_188);
+Buffer ArrayLong_write_repr(ArrayLong _x2c_gensym_macro_array_182, Buffer _x2c_gensym_macro_out_46);
 
-static inline long ArrayLong_updateindex(ArrayLong _x2c_gensym_macro_array_189, int _x2c_gensym_macro_index_53, Symbol _x2c_gensym_macro_op_6, long _x2c_gensym_macro_rhs_3){
-  long * _x2c_gensym_macro_slot_3 =((long *) _x2c_gensym_macro_array_189 -> bytes) + _x2c_gensym_macro_index_53, _x2c_gensym_macro_rhs_10 = _x2c_gensym_macro_rhs_3;
+Buffer ArrayLong_write_str(ArrayLong _x2c_gensym_macro_array_183, Buffer _x2c_gensym_macro_out_47);
+
+String ArrayLong_str(ArrayLong _x2c_gensym_macro_array_184);
+
+String ArrayLong_repr(ArrayLong _x2c_gensym_macro_array_185);
+
+static inline long ArrayLong_updateindex(ArrayLong _x2c_gensym_macro_array_187, int _x2c_gensym_macro_index_53, Symbol _x2c_gensym_macro_op_6, long _x2c_gensym_macro_rhs_3){
+  long * _x2c_gensym_macro_slot_3 =((long *) _x2c_gensym_macro_array_187 -> bytes) + _x2c_gensym_macro_index_53, _x2c_gensym_macro_rhs_10 = _x2c_gensym_macro_rhs_3;
   Symbol _x2c_gensym_macro_op_20 = _x2c_gensym_macro_op_6;
   int _x2c_gensym_macro_bits_6 = sizeof(long) > sizeof(int) ? 64 : 32;
   unsigned long long _x2c_gensym_macro_mask_6 = _x2c_gensym_macro_bits_6 == 64 ? ~ 0ull : 0xFFFFFFFFull, _x2c_gensym_macro_raw_3;
-  if((_x2c_gensym_macro_op_20 == 15481 || _x2c_gensym_macro_op_20 == 15997) &&(_x2c_gensym_macro_rhs_10 < 0 ||(long long) _x2c_gensym_macro_rhs_10 >= _x2c_gensym_macro_bits_6)){
+  if((_x2c_gensym_macro_op_20 == 15481 || _x2c_gensym_macro_op_20 == 15997) &&((unsigned long long) _x2c_gensym_macro_rhs_10 >=(unsigned) _x2c_gensym_macro_bits_6)){
     long long _x2c_gensym_macro_count_3 = _x2c_gensym_macro_rhs_10;
     {
-      Var _x2c_gensym_literal_part_11 = Symbol_var(_x2c_gensym_macro_op_20);
-      Var _x2c_gensym_literal_part_12 = Var_box_long_long(_x2c_gensym_macro_count_3);
+      Var _x2c_gensym_literal_part_6 = Symbol_var(_x2c_gensym_macro_op_20);
+      Var _x2c_gensym_literal_part_7 = Var_box_long_long(_x2c_gensym_macro_count_3);
       {
-        static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 135,.runtime = 1};
-        x2c_error_raise_n(& _x2c_gensym_error_site_12, 4477476686248, 3, Symbol_var(992), _x2c_gensym_literal_part_11, Symbol_var(7318440), _x2c_gensym_literal_part_12, Symbol_var(48833808), int_var(_x2c_gensym_macro_bits_6));
+        static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 65,.runtime = 1};
+        x2c_error_raise_n(& _x2c_gensym_error_site_12, 4477476686248, 3, Symbol_var(992), _x2c_gensym_literal_part_6, Symbol_var(7318440), _x2c_gensym_literal_part_7, Symbol_var(48833808), int_var(_x2c_gensym_macro_bits_6));
         __builtin_unreachable();
       }
 
@@ -629,43 +605,43 @@ static inline long ArrayLong_updateindex(ArrayLong _x2c_gensym_macro_array_189, 
 
   }
   Symbol _x2c_gensym_macro_op_21 = _x2c_gensym_macro_op_20;
-  unsigned long long _x2c_gensym_macro_a_45 =(unsigned long long) _x2c_gensym_macro_slot_3[0] & _x2c_gensym_macro_mask_6, _x2c_gensym_macro_b_45 =(unsigned long long) _x2c_gensym_macro_rhs_10 & _x2c_gensym_macro_mask_6;
-  int _x2c_gensym_macro_bits_7 = _x2c_gensym_macro_bits_6, _x2c_gensym_macro_unsigned_value_3 = 0;
+  unsigned long long _x2c_gensym_macro_a_59 =(unsigned long long) _x2c_gensym_macro_slot_3[0] & _x2c_gensym_macro_mask_6, _x2c_gensym_macro_b_59 =(unsigned long long) _x2c_gensym_macro_rhs_10 & _x2c_gensym_macro_mask_6;
+  int _x2c_gensym_macro_bits_7 = _x2c_gensym_macro_bits_6, _x2c_gensym_macro_unsigned_value_3 = sizeof(long) >= sizeof(int) &&(long) - 1 > 0;
   unsigned long long _x2c_gensym_macro_mask_7 = _x2c_gensym_macro_bits_7 < 64 ?(1ull << _x2c_gensym_macro_bits_7) - 1 : ~ 0ull;
   switch(_x2c_gensym_macro_op_21){
-    case 56 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_45 + _x2c_gensym_macro_b_45;
+    case 56 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_59 + _x2c_gensym_macro_b_59;
     break;
-    case 62 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_45 - _x2c_gensym_macro_b_45;
+    case 62 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_59 - _x2c_gensym_macro_b_59;
     break;
-    case 54 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_45 * _x2c_gensym_macro_b_45;
+    case 54 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_59 * _x2c_gensym_macro_b_59;
     break;
-    case 77 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_45 & _x2c_gensym_macro_b_45;
+    case 77 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_59 & _x2c_gensym_macro_b_59;
     break;
-    case 249 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_45 | _x2c_gensym_macro_b_45;
+    case 249 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_59 | _x2c_gensym_macro_b_59;
     break;
-    case 189 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_45 ^ _x2c_gensym_macro_b_45;
+    case 189 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_59 ^ _x2c_gensym_macro_b_59;
     break;
-    case 95 : case 75 : if(! _x2c_gensym_macro_b_45){
-      static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 135,.runtime = 1};
+    case 95 : case 75 : if(! _x2c_gensym_macro_b_59){
+      static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 65,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_13, 295748381854, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_21));
       __builtin_unreachable();
     }
-    if(_x2c_gensym_macro_unsigned_value_3) _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_op_21 == 95 ? _x2c_gensym_macro_a_45 / _x2c_gensym_macro_b_45 : _x2c_gensym_macro_a_45 % _x2c_gensym_macro_b_45;
+    if(_x2c_gensym_macro_unsigned_value_3) _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_op_21 == 95 ? _x2c_gensym_macro_a_59 / _x2c_gensym_macro_b_59 : _x2c_gensym_macro_a_59 % _x2c_gensym_macro_b_59;
     else{
-      long long _x2c_gensym_macro_signed_a_3 = Var_signed_from_bits(_x2c_gensym_macro_a_45, _x2c_gensym_macro_bits_7);
-      long long _x2c_gensym_macro_signed_b_3 = Var_signed_from_bits(_x2c_gensym_macro_b_45, _x2c_gensym_macro_bits_7);
+      long long _x2c_gensym_macro_signed_a_3 = Var_signed_from_bits(_x2c_gensym_macro_a_59, _x2c_gensym_macro_bits_7);
+      long long _x2c_gensym_macro_signed_b_3 = Var_signed_from_bits(_x2c_gensym_macro_b_59, _x2c_gensym_macro_bits_7);
       unsigned long long _x2c_gensym_macro_minimum_3 = 1ull <<(_x2c_gensym_macro_bits_7 - 1);
-      if(_x2c_gensym_macro_a_45 == _x2c_gensym_macro_minimum_3 && _x2c_gensym_macro_b_45 == _x2c_gensym_macro_mask_7) _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_op_21 == 95 ? _x2c_gensym_macro_minimum_3 : 0;
+      if(_x2c_gensym_macro_a_59 == _x2c_gensym_macro_minimum_3 && _x2c_gensym_macro_b_59 == _x2c_gensym_macro_mask_7) _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_op_21 == 95 ? _x2c_gensym_macro_minimum_3 : 0;
       else _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_op_21 == 95 ?(unsigned long long)(_x2c_gensym_macro_signed_a_3 / _x2c_gensym_macro_signed_b_3) :(unsigned long long)(_x2c_gensym_macro_signed_a_3 % _x2c_gensym_macro_signed_b_3);
     }
     break;
-    case 15481 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_45 << _x2c_gensym_macro_b_45;
+    case 15481 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_59 << _x2c_gensym_macro_b_59;
     break;
-    case 15997 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_45 >> _x2c_gensym_macro_b_45;
-    if(! _x2c_gensym_macro_unsigned_value_3 && _x2c_gensym_macro_b_45 &&(_x2c_gensym_macro_a_45 &(1ull <<(_x2c_gensym_macro_bits_7 - 1)))) _x2c_gensym_macro_raw_3 |= _x2c_gensym_macro_mask_7 <<(_x2c_gensym_macro_bits_7 - _x2c_gensym_macro_b_45);
+    case 15997 : _x2c_gensym_macro_raw_3 = _x2c_gensym_macro_a_59 >> _x2c_gensym_macro_b_59;
+    if(! _x2c_gensym_macro_unsigned_value_3 && _x2c_gensym_macro_b_59 &&(_x2c_gensym_macro_a_59 &(1ull <<(_x2c_gensym_macro_bits_7 - 1)))) _x2c_gensym_macro_raw_3 |= _x2c_gensym_macro_mask_7 <<(_x2c_gensym_macro_bits_7 - _x2c_gensym_macro_b_59);
     break;
     default:{
-      static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 135,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 65,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_14, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_21));
       __builtin_unreachable();
     }
@@ -675,112 +651,106 @@ static inline long ArrayLong_updateindex(ArrayLong _x2c_gensym_macro_array_189, 
   return _x2c_gensym_macro_slot_3[0] =(long) _x2c_gensym_macro_raw_3;
 }
 
-static inline long ArrayLong_postfixindex(ArrayLong _x2c_gensym_macro_array_190, int _x2c_gensym_macro_index_54, Symbol _x2c_gensym_macro_op_7){
-  long _x2c_gensym_macro_old_3 = ArrayLong_getindex(_x2c_gensym_macro_array_190, _x2c_gensym_macro_index_54);
+static inline long ArrayLong_postfixindex(ArrayLong _x2c_gensym_macro_array_188, int _x2c_gensym_macro_index_54, Symbol _x2c_gensym_macro_op_7){
+  long _x2c_gensym_macro_old_3 = ArrayLong_getindex(_x2c_gensym_macro_array_188, _x2c_gensym_macro_index_54);
   if(_x2c_gensym_macro_op_7 == 1848)({
-    ArrayLong _x2c_gensym_protocol_arg_24 = _x2c_gensym_macro_array_190;  int _x2c_gensym_protocol_arg_25 = _x2c_gensym_macro_index_54;  Symbol _x2c_gensym_protocol_arg_26 = 56;  int _x2c_gensym_protocol_arg_27 = 1;  ArrayLong_updateindex(_x2c_gensym_protocol_arg_24, _x2c_gensym_protocol_arg_25, _x2c_gensym_protocol_arg_26, _x2c_gensym_protocol_arg_27);
+    ArrayLong _x2c_gensym_protocol_arg_24 = _x2c_gensym_macro_array_188;  int _x2c_gensym_protocol_arg_25 = _x2c_gensym_macro_index_54;  Symbol _x2c_gensym_protocol_arg_26 = 56;  int _x2c_gensym_protocol_arg_27 = 1;  ArrayLong_updateindex(_x2c_gensym_protocol_arg_24, _x2c_gensym_protocol_arg_25, _x2c_gensym_protocol_arg_26, _x2c_gensym_protocol_arg_27);
   }
   );
   else if(_x2c_gensym_macro_op_7 == 2046)({
-    ArrayLong _x2c_gensym_protocol_arg_28 = _x2c_gensym_macro_array_190;  int _x2c_gensym_protocol_arg_29 = _x2c_gensym_macro_index_54;  Symbol _x2c_gensym_protocol_arg_30 = 62;  int _x2c_gensym_protocol_arg_31 = 1;  ArrayLong_updateindex(_x2c_gensym_protocol_arg_28, _x2c_gensym_protocol_arg_29, _x2c_gensym_protocol_arg_30, _x2c_gensym_protocol_arg_31);
+    ArrayLong _x2c_gensym_protocol_arg_28 = _x2c_gensym_macro_array_188;  int _x2c_gensym_protocol_arg_29 = _x2c_gensym_macro_index_54;  Symbol _x2c_gensym_protocol_arg_30 = 62;  int _x2c_gensym_protocol_arg_31 = 1;  ArrayLong_updateindex(_x2c_gensym_protocol_arg_28, _x2c_gensym_protocol_arg_29, _x2c_gensym_protocol_arg_30, _x2c_gensym_protocol_arg_31);
   }
   );
   else{
-    static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_postfixindex",.line = 135,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_postfixindex",.line = 65,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_15, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_7));
     __builtin_unreachable();
   }
   return _x2c_gensym_macro_old_3;
 }
 
-Iter ArrayLong_iter(ArrayLong, Iter);
+Array ArrayLong_array(ArrayLong _x2c_gensym_macro_array_189);
 
-static inline Var ArrayLong_var(ArrayLong _x2c_gensym_macro_array_191){
-  return Var_new(3474748898190, _x2c_gensym_macro_array_191);
+static inline Var ArrayLong_var(ArrayLong _x2c_gensym_macro_array_190){
+  return Var_new(3474748898190, _x2c_gensym_macro_array_190);
 }
 
-static inline Block ArrayLong_block(ArrayLong _x2c_gensym_macro_array_192){
-  return(Block) _x2c_gensym_macro_array_192;
+static inline Block ArrayLong_block(ArrayLong _x2c_gensym_macro_array_191){
+  return(Block) _x2c_gensym_macro_array_191;
 }
 
-static inline ArrayLong Var_arraylong(Var _x2c_gensym_macro_value_55){
-  return(ArrayLong) Var_pointer(_x2c_gensym_macro_value_55);
+static inline ArrayLong Var_arraylong(Var _x2c_gensym_macro_value_63){
+  return(ArrayLong) Var_pointer(_x2c_gensym_macro_value_63);
 }
 
 ArrayLong Array_arraylong(Array _x2c_gensym_macro_values_19);
 
-Iter ArrayLong_iter(ArrayLong, Iter);
+Iter ArrayLong_iter(ArrayLong _x2c_gensym_macro_array_194, Iter _x2c_gensym_macro_dest_3);
 
-Iter ArrayLong_iter(ArrayLong _x2c_gensym_macro_array_195, Iter _x2c_gensym_macro_dest_3);
-
-Iter ArrayFloat_iter(ArrayFloat, Iter);
+Var ArrayLong_find(ArrayLong _x2c_gensym_macro_array_195, Func _x2c_gensym_macro_pred_3);
 
 ArrayFloat ArrayFloat_new(void);
 
-int ArrayFloat_try_next(ArrayFloat _x2c_gensym_macro_array_211, int * _x2c_gensym_macro_cursor_9, float * _x2c_gensym_macro_out_56);
+int ArrayFloat_try_next(ArrayFloat _x2c_gensym_macro_array_209, int * _x2c_gensym_macro_cursor_9, float * _x2c_gensym_macro_out_56);
 
-float ArrayFloat_push(ArrayFloat _x2c_gensym_macro_array_212, float _x2c_gensym_macro_value_59);
+float ArrayFloat_push(ArrayFloat _x2c_gensym_macro_array_210, float _x2c_gensym_macro_value_66);
 
-int ArrayFloat_try_take_last(ArrayFloat _x2c_gensym_macro_array_213, float * _x2c_gensym_macro_out_57);
+int ArrayFloat_try_take_last(ArrayFloat _x2c_gensym_macro_array_211, float * _x2c_gensym_macro_out_57);
 
-float ArrayFloat_take_last(ArrayFloat _x2c_gensym_macro_array_214);
+float ArrayFloat_take_last(ArrayFloat _x2c_gensym_macro_array_212);
 
-float ArrayFloat_shift(ArrayFloat _x2c_gensym_macro_array_215);
+float ArrayFloat_shift(ArrayFloat _x2c_gensym_macro_array_213);
 
-float ArrayFloat_unshift(ArrayFloat _x2c_gensym_macro_array_216, float _x2c_gensym_macro_value_62);
+float ArrayFloat_unshift(ArrayFloat _x2c_gensym_macro_array_214, float _x2c_gensym_macro_value_69);
 
-float ArrayFloat_insert(ArrayFloat _x2c_gensym_macro_array_217, int _x2c_gensym_macro_index_61, float _x2c_gensym_macro_value_63);
+float ArrayFloat_insert(ArrayFloat _x2c_gensym_macro_array_215, int _x2c_gensym_macro_index_61, float _x2c_gensym_macro_value_70);
 
-float ArrayFloat_remove(ArrayFloat _x2c_gensym_macro_array_218, int _x2c_gensym_macro_index_62);
+float ArrayFloat_remove(ArrayFloat _x2c_gensym_macro_array_216, int _x2c_gensym_macro_index_62);
 
-ArrayFloat ArrayFloat_copy(ArrayFloat _x2c_gensym_macro_array_219);
+ArrayFloat ArrayFloat_copy(ArrayFloat _x2c_gensym_macro_array_217);
 
-ArrayFloat ArrayFloat_getslice(ArrayFloat _x2c_gensym_macro_array_220, int _x2c_gensym_macro_start_42, int _x2c_gensym_macro_end_37, int _x2c_gensym_macro_step_9);
+ArrayFloat ArrayFloat_getslice(ArrayFloat _x2c_gensym_macro_array_218, int _x2c_gensym_macro_start_42, int _x2c_gensym_macro_end_37, int _x2c_gensym_macro_step_9);
 
-ArrayFloat ArrayFloat_setslice(ArrayFloat _x2c_gensym_macro_array_221, int _x2c_gensym_macro_start_43, int _x2c_gensym_macro_end_38, ArrayFloat _x2c_gensym_macro_values_22);
+ArrayFloat ArrayFloat_setslice(ArrayFloat _x2c_gensym_macro_array_219, int _x2c_gensym_macro_start_43, int _x2c_gensym_macro_end_38, ArrayFloat _x2c_gensym_macro_values_22);
 
-ArrayFloat ArrayFloat_remslice(ArrayFloat _x2c_gensym_macro_array_222, int _x2c_gensym_macro_start_44, int _x2c_gensym_macro_end_39);
+ArrayFloat ArrayFloat_remslice(ArrayFloat _x2c_gensym_macro_array_220, int _x2c_gensym_macro_start_44, int _x2c_gensym_macro_end_39);
 
-ArrayFloat ArrayFloat_splice(ArrayFloat _x2c_gensym_macro_array_223, int _x2c_gensym_macro_index_63, int _x2c_gensym_macro_remove_count_9, ArrayFloat _x2c_gensym_macro_values_23);
+ArrayFloat ArrayFloat_splice(ArrayFloat _x2c_gensym_macro_array_221, int _x2c_gensym_macro_index_63, int _x2c_gensym_macro_remove_count_9, ArrayFloat _x2c_gensym_macro_values_23);
 
-int ArrayFloat_index(ArrayFloat _x2c_gensym_macro_array_224, float _x2c_gensym_macro_value_65);
+ArrayFloat ArrayFloat_concat(ArrayFloat _x2c_gensym_macro_a_33, ArrayFloat _x2c_gensym_macro_b_33);
 
-int ArrayFloat_contains(ArrayFloat _x2c_gensym_macro_array_225, float _x2c_gensym_macro_value_66);
+ArrayFloat ArrayFloat_reverse(ArrayFloat _x2c_gensym_macro_array_222);
 
-int ArrayFloat_count(ArrayFloat _x2c_gensym_macro_array_226, float _x2c_gensym_macro_value_67);
+int ArrayFloat_try_get(ArrayFloat _x2c_gensym_macro_array_223, int _x2c_gensym_macro_index_64, float * _x2c_gensym_macro_out_58);
 
-Var ArrayFloat_find(ArrayFloat _x2c_gensym_macro_array_227, Func _x2c_gensym_macro_pred_4);
-
-ArrayFloat ArrayFloat_concat(ArrayFloat _x2c_gensym_macro_a_26, ArrayFloat _x2c_gensym_macro_b_26);
-
-ArrayFloat ArrayFloat_reverse(ArrayFloat _x2c_gensym_macro_array_228);
-
-int ArrayFloat_equal(ArrayFloat _x2c_gensym_macro_a_27, ArrayFloat _x2c_gensym_macro_b_27);
-
-int ArrayFloat_try_get(ArrayFloat _x2c_gensym_macro_array_229, int _x2c_gensym_macro_index_64, float * _x2c_gensym_macro_out_58);
-
-static inline float ArrayFloat_getindex(ArrayFloat _x2c_gensym_macro_array_230, int _x2c_gensym_macro_index_65){
-  return((float *) _x2c_gensym_macro_array_230 -> bytes)[_x2c_gensym_macro_index_65];
+static inline float ArrayFloat_getindex(ArrayFloat _x2c_gensym_macro_array_224, int _x2c_gensym_macro_index_65){
+  return((float *) _x2c_gensym_macro_array_224 -> bytes)[_x2c_gensym_macro_index_65];
 }
 
-static inline float ArrayFloat_setindex(ArrayFloat _x2c_gensym_macro_array_231, int _x2c_gensym_macro_index_66, float _x2c_gensym_macro_value_68){
-  return((float *) _x2c_gensym_macro_array_231 -> bytes)[_x2c_gensym_macro_index_66] = _x2c_gensym_macro_value_68;
+static inline float ArrayFloat_setindex(ArrayFloat _x2c_gensym_macro_array_225, int _x2c_gensym_macro_index_66, float _x2c_gensym_macro_value_72){
+  return((float *) _x2c_gensym_macro_array_225 -> bytes)[_x2c_gensym_macro_index_66] = _x2c_gensym_macro_value_72;
 }
 
-int ArrayFloat_compare(ArrayFloat _x2c_gensym_macro_a_28, ArrayFloat _x2c_gensym_macro_b_28);
+int ArrayFloat_index(ArrayFloat _x2c_gensym_macro_array_228, float _x2c_gensym_macro_value_75);
 
-Buffer ArrayFloat_write_repr(ArrayFloat _x2c_gensym_macro_array_232, Buffer _x2c_gensym_macro_out_59);
+int ArrayFloat_contains(ArrayFloat _x2c_gensym_macro_array_229, float _x2c_gensym_macro_value_76);
 
-Buffer ArrayFloat_write_str(ArrayFloat _x2c_gensym_macro_array_233, Buffer _x2c_gensym_macro_out_60);
+int ArrayFloat_count(ArrayFloat _x2c_gensym_macro_array_230, float _x2c_gensym_macro_value_77);
 
-String ArrayFloat_str(ArrayFloat _x2c_gensym_macro_array_234);
+int ArrayFloat_equal(ArrayFloat _x2c_gensym_macro_a_36, ArrayFloat _x2c_gensym_macro_b_36);
 
-String ArrayFloat_repr(ArrayFloat _x2c_gensym_macro_array_235);
+int ArrayFloat_compare(ArrayFloat _x2c_gensym_macro_a_38, ArrayFloat _x2c_gensym_macro_b_38);
 
-Array ArrayFloat_array(ArrayFloat _x2c_gensym_macro_array_237);
+Buffer ArrayFloat_write_repr(ArrayFloat _x2c_gensym_macro_array_231, Buffer _x2c_gensym_macro_out_59);
 
-static inline float ArrayFloat_updateindex(ArrayFloat _x2c_gensym_macro_array_238, int _x2c_gensym_macro_index_67, Symbol _x2c_gensym_macro_op_8, float _x2c_gensym_macro_rhs_4){
-  float * _x2c_gensym_macro_slot_4 =((float *) _x2c_gensym_macro_array_238 -> bytes) + _x2c_gensym_macro_index_67, _x2c_gensym_macro_rhs_11 = _x2c_gensym_macro_rhs_4;
+Buffer ArrayFloat_write_str(ArrayFloat _x2c_gensym_macro_array_232, Buffer _x2c_gensym_macro_out_60);
+
+String ArrayFloat_str(ArrayFloat _x2c_gensym_macro_array_233);
+
+String ArrayFloat_repr(ArrayFloat _x2c_gensym_macro_array_234);
+
+static inline float ArrayFloat_updateindex(ArrayFloat _x2c_gensym_macro_array_236, int _x2c_gensym_macro_index_67, Symbol _x2c_gensym_macro_op_8, float _x2c_gensym_macro_rhs_4){
+  float * _x2c_gensym_macro_slot_4 =((float *) _x2c_gensym_macro_array_236 -> bytes) + _x2c_gensym_macro_index_67, _x2c_gensym_macro_rhs_11 = _x2c_gensym_macro_rhs_4;
   Symbol _x2c_gensym_macro_op_22 = _x2c_gensym_macro_op_8;
   switch(_x2c_gensym_macro_op_22){
     case 56 : return _x2c_gensym_macro_slot_4[0] += _x2c_gensym_macro_rhs_11;
@@ -788,126 +758,120 @@ static inline float ArrayFloat_updateindex(ArrayFloat _x2c_gensym_macro_array_23
     case 54 : return _x2c_gensym_macro_slot_4[0] *= _x2c_gensym_macro_rhs_11;
     case 95 : return _x2c_gensym_macro_slot_4[0] /= _x2c_gensym_macro_rhs_11;
     case 75 : case 77 : case 249 : case 189 : case 15481 : case 15997 :{
-      static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_updateindex",.line = 144,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_updateindex",.line = 66,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_16, 4477479911782, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_22));
       __builtin_unreachable();
     }
 
   }
   {
-    static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_updateindex",.line = 144,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_updateindex",.line = 66,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_17, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_22));
     __builtin_unreachable();
   }
 
 }
 
-static inline float ArrayFloat_postfixindex(ArrayFloat _x2c_gensym_macro_array_239, int _x2c_gensym_macro_index_68, Symbol _x2c_gensym_macro_op_9){
-  float _x2c_gensym_macro_old_4 = ArrayFloat_getindex(_x2c_gensym_macro_array_239, _x2c_gensym_macro_index_68);
+static inline float ArrayFloat_postfixindex(ArrayFloat _x2c_gensym_macro_array_237, int _x2c_gensym_macro_index_68, Symbol _x2c_gensym_macro_op_9){
+  float _x2c_gensym_macro_old_4 = ArrayFloat_getindex(_x2c_gensym_macro_array_237, _x2c_gensym_macro_index_68);
   if(_x2c_gensym_macro_op_9 == 1848)({
-    ArrayFloat _x2c_gensym_protocol_arg_32 = _x2c_gensym_macro_array_239;  int _x2c_gensym_protocol_arg_33 = _x2c_gensym_macro_index_68;  Symbol _x2c_gensym_protocol_arg_34 = 56;  int _x2c_gensym_protocol_arg_35 = 1;  ArrayFloat_updateindex(_x2c_gensym_protocol_arg_32, _x2c_gensym_protocol_arg_33, _x2c_gensym_protocol_arg_34, _x2c_gensym_protocol_arg_35);
+    ArrayFloat _x2c_gensym_protocol_arg_32 = _x2c_gensym_macro_array_237;  int _x2c_gensym_protocol_arg_33 = _x2c_gensym_macro_index_68;  Symbol _x2c_gensym_protocol_arg_34 = 56;  int _x2c_gensym_protocol_arg_35 = 1;  ArrayFloat_updateindex(_x2c_gensym_protocol_arg_32, _x2c_gensym_protocol_arg_33, _x2c_gensym_protocol_arg_34, _x2c_gensym_protocol_arg_35);
   }
   );
   else if(_x2c_gensym_macro_op_9 == 2046)({
-    ArrayFloat _x2c_gensym_protocol_arg_36 = _x2c_gensym_macro_array_239;  int _x2c_gensym_protocol_arg_37 = _x2c_gensym_macro_index_68;  Symbol _x2c_gensym_protocol_arg_38 = 62;  int _x2c_gensym_protocol_arg_39 = 1;  ArrayFloat_updateindex(_x2c_gensym_protocol_arg_36, _x2c_gensym_protocol_arg_37, _x2c_gensym_protocol_arg_38, _x2c_gensym_protocol_arg_39);
+    ArrayFloat _x2c_gensym_protocol_arg_36 = _x2c_gensym_macro_array_237;  int _x2c_gensym_protocol_arg_37 = _x2c_gensym_macro_index_68;  Symbol _x2c_gensym_protocol_arg_38 = 62;  int _x2c_gensym_protocol_arg_39 = 1;  ArrayFloat_updateindex(_x2c_gensym_protocol_arg_36, _x2c_gensym_protocol_arg_37, _x2c_gensym_protocol_arg_38, _x2c_gensym_protocol_arg_39);
   }
   );
   else{
-    static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_postfixindex",.line = 144,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_postfixindex",.line = 66,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_18, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_9));
     __builtin_unreachable();
   }
   return _x2c_gensym_macro_old_4;
 }
 
-Iter ArrayFloat_iter(ArrayFloat, Iter);
+Array ArrayFloat_array(ArrayFloat _x2c_gensym_macro_array_238);
 
-static inline Var ArrayFloat_var(ArrayFloat _x2c_gensym_macro_array_240){
-  return Var_new(111191951964264, _x2c_gensym_macro_array_240);
+static inline Var ArrayFloat_var(ArrayFloat _x2c_gensym_macro_array_239){
+  return Var_new(111191951964264, _x2c_gensym_macro_array_239);
 }
 
-static inline Block ArrayFloat_block(ArrayFloat _x2c_gensym_macro_array_241){
-  return(Block) _x2c_gensym_macro_array_241;
+static inline Block ArrayFloat_block(ArrayFloat _x2c_gensym_macro_array_240){
+  return(Block) _x2c_gensym_macro_array_240;
 }
 
-static inline ArrayFloat Var_arrayfloat(Var _x2c_gensym_macro_value_69){
-  return(ArrayFloat) Var_pointer(_x2c_gensym_macro_value_69);
+static inline ArrayFloat Var_arrayfloat(Var _x2c_gensym_macro_value_79){
+  return(ArrayFloat) Var_pointer(_x2c_gensym_macro_value_79);
 }
 
 ArrayFloat Array_arrayfloat(Array _x2c_gensym_macro_values_24);
 
-Iter ArrayFloat_iter(ArrayFloat, Iter);
+Iter ArrayFloat_iter(ArrayFloat _x2c_gensym_macro_array_243, Iter _x2c_gensym_macro_dest_4);
 
-Iter ArrayFloat_iter(ArrayFloat _x2c_gensym_macro_array_244, Iter _x2c_gensym_macro_dest_4);
-
-Iter ArrayDbl_iter(ArrayDbl, Iter);
+Var ArrayFloat_find(ArrayFloat _x2c_gensym_macro_array_244, Func _x2c_gensym_macro_pred_4);
 
 ArrayDbl ArrayDbl_new(void);
 
-int ArrayDbl_try_next(ArrayDbl _x2c_gensym_macro_array_260, int * _x2c_gensym_macro_cursor_11, double * _x2c_gensym_macro_out_69);
+int ArrayDbl_try_next(ArrayDbl _x2c_gensym_macro_array_258, int * _x2c_gensym_macro_cursor_11, double * _x2c_gensym_macro_out_69);
 
-double ArrayDbl_push(ArrayDbl _x2c_gensym_macro_array_261, double _x2c_gensym_macro_value_73);
+double ArrayDbl_push(ArrayDbl _x2c_gensym_macro_array_259, double _x2c_gensym_macro_value_82);
 
-int ArrayDbl_try_take_last(ArrayDbl _x2c_gensym_macro_array_262, double * _x2c_gensym_macro_out_70);
+int ArrayDbl_try_take_last(ArrayDbl _x2c_gensym_macro_array_260, double * _x2c_gensym_macro_out_70);
 
-double ArrayDbl_take_last(ArrayDbl _x2c_gensym_macro_array_263);
+double ArrayDbl_take_last(ArrayDbl _x2c_gensym_macro_array_261);
 
-double ArrayDbl_shift(ArrayDbl _x2c_gensym_macro_array_264);
+double ArrayDbl_shift(ArrayDbl _x2c_gensym_macro_array_262);
 
-double ArrayDbl_unshift(ArrayDbl _x2c_gensym_macro_array_265, double _x2c_gensym_macro_value_76);
+double ArrayDbl_unshift(ArrayDbl _x2c_gensym_macro_array_263, double _x2c_gensym_macro_value_85);
 
-double ArrayDbl_insert(ArrayDbl _x2c_gensym_macro_array_266, int _x2c_gensym_macro_index_75, double _x2c_gensym_macro_value_77);
+double ArrayDbl_insert(ArrayDbl _x2c_gensym_macro_array_264, int _x2c_gensym_macro_index_75, double _x2c_gensym_macro_value_86);
 
-double ArrayDbl_remove(ArrayDbl _x2c_gensym_macro_array_267, int _x2c_gensym_macro_index_76);
+double ArrayDbl_remove(ArrayDbl _x2c_gensym_macro_array_265, int _x2c_gensym_macro_index_76);
 
-ArrayDbl ArrayDbl_copy(ArrayDbl _x2c_gensym_macro_array_268);
+ArrayDbl ArrayDbl_copy(ArrayDbl _x2c_gensym_macro_array_266);
 
-ArrayDbl ArrayDbl_getslice(ArrayDbl _x2c_gensym_macro_array_269, int _x2c_gensym_macro_start_51, int _x2c_gensym_macro_end_45, int _x2c_gensym_macro_step_11);
+ArrayDbl ArrayDbl_getslice(ArrayDbl _x2c_gensym_macro_array_267, int _x2c_gensym_macro_start_51, int _x2c_gensym_macro_end_45, int _x2c_gensym_macro_step_11);
 
-ArrayDbl ArrayDbl_setslice(ArrayDbl _x2c_gensym_macro_array_270, int _x2c_gensym_macro_start_52, int _x2c_gensym_macro_end_46, ArrayDbl _x2c_gensym_macro_values_27);
+ArrayDbl ArrayDbl_setslice(ArrayDbl _x2c_gensym_macro_array_268, int _x2c_gensym_macro_start_52, int _x2c_gensym_macro_end_46, ArrayDbl _x2c_gensym_macro_values_27);
 
-ArrayDbl ArrayDbl_remslice(ArrayDbl _x2c_gensym_macro_array_271, int _x2c_gensym_macro_start_53, int _x2c_gensym_macro_end_47);
+ArrayDbl ArrayDbl_remslice(ArrayDbl _x2c_gensym_macro_array_269, int _x2c_gensym_macro_start_53, int _x2c_gensym_macro_end_47);
 
-ArrayDbl ArrayDbl_splice(ArrayDbl _x2c_gensym_macro_array_272, int _x2c_gensym_macro_index_77, int _x2c_gensym_macro_remove_count_11, ArrayDbl _x2c_gensym_macro_values_28);
+ArrayDbl ArrayDbl_splice(ArrayDbl _x2c_gensym_macro_array_270, int _x2c_gensym_macro_index_77, int _x2c_gensym_macro_remove_count_11, ArrayDbl _x2c_gensym_macro_values_28);
 
-int ArrayDbl_index(ArrayDbl _x2c_gensym_macro_array_273, double _x2c_gensym_macro_value_79);
+ArrayDbl ArrayDbl_concat(ArrayDbl _x2c_gensym_macro_a_41, ArrayDbl _x2c_gensym_macro_b_41);
 
-int ArrayDbl_contains(ArrayDbl _x2c_gensym_macro_array_274, double _x2c_gensym_macro_value_80);
+ArrayDbl ArrayDbl_reverse(ArrayDbl _x2c_gensym_macro_array_271);
 
-int ArrayDbl_count(ArrayDbl _x2c_gensym_macro_array_275, double _x2c_gensym_macro_value_81);
+int ArrayDbl_try_get(ArrayDbl _x2c_gensym_macro_array_272, int _x2c_gensym_macro_index_78, double * _x2c_gensym_macro_out_71);
 
-Var ArrayDbl_find(ArrayDbl _x2c_gensym_macro_array_276, Func _x2c_gensym_macro_pred_5);
-
-ArrayDbl ArrayDbl_concat(ArrayDbl _x2c_gensym_macro_a_32, ArrayDbl _x2c_gensym_macro_b_32);
-
-ArrayDbl ArrayDbl_reverse(ArrayDbl _x2c_gensym_macro_array_277);
-
-int ArrayDbl_equal(ArrayDbl _x2c_gensym_macro_a_33, ArrayDbl _x2c_gensym_macro_b_33);
-
-int ArrayDbl_try_get(ArrayDbl _x2c_gensym_macro_array_278, int _x2c_gensym_macro_index_78, double * _x2c_gensym_macro_out_71);
-
-static inline double ArrayDbl_getindex(ArrayDbl _x2c_gensym_macro_array_279, int _x2c_gensym_macro_index_79){
-  return((double *) _x2c_gensym_macro_array_279 -> bytes)[_x2c_gensym_macro_index_79];
+static inline double ArrayDbl_getindex(ArrayDbl _x2c_gensym_macro_array_273, int _x2c_gensym_macro_index_79){
+  return((double *) _x2c_gensym_macro_array_273 -> bytes)[_x2c_gensym_macro_index_79];
 }
 
-static inline double ArrayDbl_setindex(ArrayDbl _x2c_gensym_macro_array_280, int _x2c_gensym_macro_index_80, double _x2c_gensym_macro_value_82){
-  return((double *) _x2c_gensym_macro_array_280 -> bytes)[_x2c_gensym_macro_index_80] = _x2c_gensym_macro_value_82;
+static inline double ArrayDbl_setindex(ArrayDbl _x2c_gensym_macro_array_274, int _x2c_gensym_macro_index_80, double _x2c_gensym_macro_value_88){
+  return((double *) _x2c_gensym_macro_array_274 -> bytes)[_x2c_gensym_macro_index_80] = _x2c_gensym_macro_value_88;
 }
 
-int ArrayDbl_compare(ArrayDbl _x2c_gensym_macro_a_34, ArrayDbl _x2c_gensym_macro_b_34);
+int ArrayDbl_index(ArrayDbl _x2c_gensym_macro_array_277, double _x2c_gensym_macro_value_91);
 
-Buffer ArrayDbl_write_repr(ArrayDbl _x2c_gensym_macro_array_281, Buffer _x2c_gensym_macro_out_72);
+int ArrayDbl_contains(ArrayDbl _x2c_gensym_macro_array_278, double _x2c_gensym_macro_value_92);
 
-Buffer ArrayDbl_write_str(ArrayDbl _x2c_gensym_macro_array_282, Buffer _x2c_gensym_macro_out_73);
+int ArrayDbl_count(ArrayDbl _x2c_gensym_macro_array_279, double _x2c_gensym_macro_value_93);
 
-String ArrayDbl_str(ArrayDbl _x2c_gensym_macro_array_283);
+int ArrayDbl_equal(ArrayDbl _x2c_gensym_macro_a_44, ArrayDbl _x2c_gensym_macro_b_44);
 
-String ArrayDbl_repr(ArrayDbl _x2c_gensym_macro_array_284);
+int ArrayDbl_compare(ArrayDbl _x2c_gensym_macro_a_46, ArrayDbl _x2c_gensym_macro_b_46);
 
-Array ArrayDbl_array(ArrayDbl _x2c_gensym_macro_array_286);
+Buffer ArrayDbl_write_repr(ArrayDbl _x2c_gensym_macro_array_280, Buffer _x2c_gensym_macro_out_72);
 
-static inline double ArrayDbl_updateindex(ArrayDbl _x2c_gensym_macro_array_287, int _x2c_gensym_macro_index_81, Symbol _x2c_gensym_macro_op_10, double _x2c_gensym_macro_rhs_5){
-  double * _x2c_gensym_macro_slot_5 =((double *) _x2c_gensym_macro_array_287 -> bytes) + _x2c_gensym_macro_index_81, _x2c_gensym_macro_rhs_12 = _x2c_gensym_macro_rhs_5;
+Buffer ArrayDbl_write_str(ArrayDbl _x2c_gensym_macro_array_281, Buffer _x2c_gensym_macro_out_73);
+
+String ArrayDbl_str(ArrayDbl _x2c_gensym_macro_array_282);
+
+String ArrayDbl_repr(ArrayDbl _x2c_gensym_macro_array_283);
+
+static inline double ArrayDbl_updateindex(ArrayDbl _x2c_gensym_macro_array_285, int _x2c_gensym_macro_index_81, Symbol _x2c_gensym_macro_op_10, double _x2c_gensym_macro_rhs_5){
+  double * _x2c_gensym_macro_slot_5 =((double *) _x2c_gensym_macro_array_285 -> bytes) + _x2c_gensym_macro_index_81, _x2c_gensym_macro_rhs_12 = _x2c_gensym_macro_rhs_5;
   Symbol _x2c_gensym_macro_op_23 = _x2c_gensym_macro_op_10;
   switch(_x2c_gensym_macro_op_23){
     case 56 : return _x2c_gensym_macro_slot_5[0] += _x2c_gensym_macro_rhs_12;
@@ -915,150 +879,144 @@ static inline double ArrayDbl_updateindex(ArrayDbl _x2c_gensym_macro_array_287, 
     case 54 : return _x2c_gensym_macro_slot_5[0] *= _x2c_gensym_macro_rhs_12;
     case 95 : return _x2c_gensym_macro_slot_5[0] /= _x2c_gensym_macro_rhs_12;
     case 75 : case 77 : case 249 : case 189 : case 15481 : case 15997 :{
-      static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_updateindex",.line = 153,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_updateindex",.line = 67,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_19, 4477479911782, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_23));
       __builtin_unreachable();
     }
 
   }
   {
-    static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_updateindex",.line = 153,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_updateindex",.line = 67,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_20, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_23));
     __builtin_unreachable();
   }
 
 }
 
-static inline double ArrayDbl_postfixindex(ArrayDbl _x2c_gensym_macro_array_288, int _x2c_gensym_macro_index_82, Symbol _x2c_gensym_macro_op_11){
-  double _x2c_gensym_macro_old_5 = ArrayDbl_getindex(_x2c_gensym_macro_array_288, _x2c_gensym_macro_index_82);
+static inline double ArrayDbl_postfixindex(ArrayDbl _x2c_gensym_macro_array_286, int _x2c_gensym_macro_index_82, Symbol _x2c_gensym_macro_op_11){
+  double _x2c_gensym_macro_old_5 = ArrayDbl_getindex(_x2c_gensym_macro_array_286, _x2c_gensym_macro_index_82);
   if(_x2c_gensym_macro_op_11 == 1848)({
-    ArrayDbl _x2c_gensym_protocol_arg_40 = _x2c_gensym_macro_array_288;  int _x2c_gensym_protocol_arg_41 = _x2c_gensym_macro_index_82;  Symbol _x2c_gensym_protocol_arg_42 = 56;  int _x2c_gensym_protocol_arg_43 = 1;  ArrayDbl_updateindex(_x2c_gensym_protocol_arg_40, _x2c_gensym_protocol_arg_41, _x2c_gensym_protocol_arg_42, _x2c_gensym_protocol_arg_43);
+    ArrayDbl _x2c_gensym_protocol_arg_40 = _x2c_gensym_macro_array_286;  int _x2c_gensym_protocol_arg_41 = _x2c_gensym_macro_index_82;  Symbol _x2c_gensym_protocol_arg_42 = 56;  int _x2c_gensym_protocol_arg_43 = 1;  ArrayDbl_updateindex(_x2c_gensym_protocol_arg_40, _x2c_gensym_protocol_arg_41, _x2c_gensym_protocol_arg_42, _x2c_gensym_protocol_arg_43);
   }
   );
   else if(_x2c_gensym_macro_op_11 == 2046)({
-    ArrayDbl _x2c_gensym_protocol_arg_44 = _x2c_gensym_macro_array_288;  int _x2c_gensym_protocol_arg_45 = _x2c_gensym_macro_index_82;  Symbol _x2c_gensym_protocol_arg_46 = 62;  int _x2c_gensym_protocol_arg_47 = 1;  ArrayDbl_updateindex(_x2c_gensym_protocol_arg_44, _x2c_gensym_protocol_arg_45, _x2c_gensym_protocol_arg_46, _x2c_gensym_protocol_arg_47);
+    ArrayDbl _x2c_gensym_protocol_arg_44 = _x2c_gensym_macro_array_286;  int _x2c_gensym_protocol_arg_45 = _x2c_gensym_macro_index_82;  Symbol _x2c_gensym_protocol_arg_46 = 62;  int _x2c_gensym_protocol_arg_47 = 1;  ArrayDbl_updateindex(_x2c_gensym_protocol_arg_44, _x2c_gensym_protocol_arg_45, _x2c_gensym_protocol_arg_46, _x2c_gensym_protocol_arg_47);
   }
   );
   else{
-    static const X2CErrorSite _x2c_gensym_error_site_21 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_postfixindex",.line = 153,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_21 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_postfixindex",.line = 67,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_21, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_11));
     __builtin_unreachable();
   }
   return _x2c_gensym_macro_old_5;
 }
 
-Iter ArrayDbl_iter(ArrayDbl, Iter);
+Array ArrayDbl_array(ArrayDbl _x2c_gensym_macro_array_287);
 
-static inline Var ArrayDbl_var(ArrayDbl _x2c_gensym_macro_array_289){
-  return Var_new(108585885848, _x2c_gensym_macro_array_289);
+static inline Var ArrayDbl_var(ArrayDbl _x2c_gensym_macro_array_288){
+  return Var_new(108585885848, _x2c_gensym_macro_array_288);
 }
 
-static inline Block ArrayDbl_block(ArrayDbl _x2c_gensym_macro_array_290){
-  return(Block) _x2c_gensym_macro_array_290;
+static inline Block ArrayDbl_block(ArrayDbl _x2c_gensym_macro_array_289){
+  return(Block) _x2c_gensym_macro_array_289;
 }
 
-static inline ArrayDbl Var_arraydbl(Var _x2c_gensym_macro_value_83){
-  return(ArrayDbl) Var_pointer(_x2c_gensym_macro_value_83);
+static inline ArrayDbl Var_arraydbl(Var _x2c_gensym_macro_value_95){
+  return(ArrayDbl) Var_pointer(_x2c_gensym_macro_value_95);
 }
 
 ArrayDbl Array_arraydbl(Array _x2c_gensym_macro_values_29);
 
-Iter ArrayDbl_iter(ArrayDbl, Iter);
+Iter ArrayDbl_iter(ArrayDbl _x2c_gensym_macro_array_292, Iter _x2c_gensym_macro_dest_5);
 
-Iter ArrayDbl_iter(ArrayDbl _x2c_gensym_macro_array_293, Iter _x2c_gensym_macro_dest_5);
-
-Iter ArrayString_iter(ArrayString, Iter);
+Var ArrayDbl_find(ArrayDbl _x2c_gensym_macro_array_293, Func _x2c_gensym_macro_pred_5);
 
 ArrayString ArrayString_new(void);
 
-int ArrayString_try_next(ArrayString _x2c_gensym_macro_array_309, int * _x2c_gensym_macro_cursor_13, String * _x2c_gensym_macro_out_82);
+int ArrayString_try_next(ArrayString _x2c_gensym_macro_array_307, int * _x2c_gensym_macro_cursor_13, String * _x2c_gensym_macro_out_82);
 
-String ArrayString_push(ArrayString _x2c_gensym_macro_array_310, String _x2c_gensym_macro_value_87);
+String ArrayString_push(ArrayString _x2c_gensym_macro_array_308, String _x2c_gensym_macro_value_98);
 
-int ArrayString_try_take_last(ArrayString _x2c_gensym_macro_array_311, String * _x2c_gensym_macro_out_83);
+int ArrayString_try_take_last(ArrayString _x2c_gensym_macro_array_309, String * _x2c_gensym_macro_out_83);
 
-String ArrayString_take_last(ArrayString _x2c_gensym_macro_array_312);
+String ArrayString_take_last(ArrayString _x2c_gensym_macro_array_310);
 
-String ArrayString_shift(ArrayString _x2c_gensym_macro_array_313);
+String ArrayString_shift(ArrayString _x2c_gensym_macro_array_311);
 
-String ArrayString_unshift(ArrayString _x2c_gensym_macro_array_314, String _x2c_gensym_macro_value_90);
+String ArrayString_unshift(ArrayString _x2c_gensym_macro_array_312, String _x2c_gensym_macro_value_101);
 
-String ArrayString_insert(ArrayString _x2c_gensym_macro_array_315, int _x2c_gensym_macro_index_89, String _x2c_gensym_macro_value_91);
+String ArrayString_insert(ArrayString _x2c_gensym_macro_array_313, int _x2c_gensym_macro_index_89, String _x2c_gensym_macro_value_102);
 
-String ArrayString_remove(ArrayString _x2c_gensym_macro_array_316, int _x2c_gensym_macro_index_90);
+String ArrayString_remove(ArrayString _x2c_gensym_macro_array_314, int _x2c_gensym_macro_index_90);
 
-ArrayString ArrayString_copy(ArrayString _x2c_gensym_macro_array_317);
+ArrayString ArrayString_copy(ArrayString _x2c_gensym_macro_array_315);
 
-ArrayString ArrayString_getslice(ArrayString _x2c_gensym_macro_array_318, int _x2c_gensym_macro_start_60, int _x2c_gensym_macro_end_53, int _x2c_gensym_macro_step_13);
+ArrayString ArrayString_getslice(ArrayString _x2c_gensym_macro_array_316, int _x2c_gensym_macro_start_60, int _x2c_gensym_macro_end_53, int _x2c_gensym_macro_step_13);
 
-ArrayString ArrayString_setslice(ArrayString _x2c_gensym_macro_array_319, int _x2c_gensym_macro_start_61, int _x2c_gensym_macro_end_54, ArrayString _x2c_gensym_macro_values_32);
+ArrayString ArrayString_setslice(ArrayString _x2c_gensym_macro_array_317, int _x2c_gensym_macro_start_61, int _x2c_gensym_macro_end_54, ArrayString _x2c_gensym_macro_values_32);
 
-ArrayString ArrayString_remslice(ArrayString _x2c_gensym_macro_array_320, int _x2c_gensym_macro_start_62, int _x2c_gensym_macro_end_55);
+ArrayString ArrayString_remslice(ArrayString _x2c_gensym_macro_array_318, int _x2c_gensym_macro_start_62, int _x2c_gensym_macro_end_55);
 
-ArrayString ArrayString_splice(ArrayString _x2c_gensym_macro_array_321, int _x2c_gensym_macro_index_91, int _x2c_gensym_macro_remove_count_13, ArrayString _x2c_gensym_macro_values_33);
+ArrayString ArrayString_splice(ArrayString _x2c_gensym_macro_array_319, int _x2c_gensym_macro_index_91, int _x2c_gensym_macro_remove_count_13, ArrayString _x2c_gensym_macro_values_33);
 
-int ArrayString_index(ArrayString _x2c_gensym_macro_array_322, String _x2c_gensym_macro_value_93);
+ArrayString ArrayString_concat(ArrayString _x2c_gensym_macro_a_49, ArrayString _x2c_gensym_macro_b_49);
 
-int ArrayString_contains(ArrayString _x2c_gensym_macro_array_323, String _x2c_gensym_macro_value_94);
+ArrayString ArrayString_reverse(ArrayString _x2c_gensym_macro_array_320);
 
-int ArrayString_count(ArrayString _x2c_gensym_macro_array_324, String _x2c_gensym_macro_value_95);
+int ArrayString_try_get(ArrayString _x2c_gensym_macro_array_321, int _x2c_gensym_macro_index_92, String * _x2c_gensym_macro_out_84);
 
-Var ArrayString_find(ArrayString _x2c_gensym_macro_array_325, Func _x2c_gensym_macro_pred_6);
-
-ArrayString ArrayString_concat(ArrayString _x2c_gensym_macro_a_38, ArrayString _x2c_gensym_macro_b_38);
-
-ArrayString ArrayString_reverse(ArrayString _x2c_gensym_macro_array_326);
-
-int ArrayString_equal(ArrayString _x2c_gensym_macro_a_39, ArrayString _x2c_gensym_macro_b_39);
-
-int ArrayString_try_get(ArrayString _x2c_gensym_macro_array_327, int _x2c_gensym_macro_index_92, String * _x2c_gensym_macro_out_84);
-
-static inline String ArrayString_getindex(ArrayString _x2c_gensym_macro_array_328, int _x2c_gensym_macro_index_93){
-  return((String *) _x2c_gensym_macro_array_328 -> bytes)[_x2c_gensym_macro_index_93];
+static inline String ArrayString_getindex(ArrayString _x2c_gensym_macro_array_322, int _x2c_gensym_macro_index_93){
+  return((String *) _x2c_gensym_macro_array_322 -> bytes)[_x2c_gensym_macro_index_93];
 }
 
-static inline String ArrayString_setindex(ArrayString _x2c_gensym_macro_array_329, int _x2c_gensym_macro_index_94, String _x2c_gensym_macro_value_96){
-  return((String *) _x2c_gensym_macro_array_329 -> bytes)[_x2c_gensym_macro_index_94] = _x2c_gensym_macro_value_96;
+static inline String ArrayString_setindex(ArrayString _x2c_gensym_macro_array_323, int _x2c_gensym_macro_index_94, String _x2c_gensym_macro_value_104){
+  return((String *) _x2c_gensym_macro_array_323 -> bytes)[_x2c_gensym_macro_index_94] = _x2c_gensym_macro_value_104;
 }
 
-int ArrayString_compare(ArrayString _x2c_gensym_macro_a_40, ArrayString _x2c_gensym_macro_b_40);
+int ArrayString_index(ArrayString _x2c_gensym_macro_array_326, String _x2c_gensym_macro_value_107);
 
-Buffer ArrayString_write_repr(ArrayString _x2c_gensym_macro_array_330, Buffer _x2c_gensym_macro_out_85);
+int ArrayString_contains(ArrayString _x2c_gensym_macro_array_327, String _x2c_gensym_macro_value_108);
 
-Buffer ArrayString_write_str(ArrayString _x2c_gensym_macro_array_331, Buffer _x2c_gensym_macro_out_86);
+int ArrayString_count(ArrayString _x2c_gensym_macro_array_328, String _x2c_gensym_macro_value_109);
 
-String ArrayString_str(ArrayString _x2c_gensym_macro_array_332);
+int ArrayString_equal(ArrayString _x2c_gensym_macro_a_52, ArrayString _x2c_gensym_macro_b_52);
 
-String ArrayString_repr(ArrayString _x2c_gensym_macro_array_333);
+int ArrayString_compare(ArrayString _x2c_gensym_macro_a_54, ArrayString _x2c_gensym_macro_b_54);
 
-Array ArrayString_array(ArrayString _x2c_gensym_macro_array_335);
+Buffer ArrayString_write_repr(ArrayString _x2c_gensym_macro_array_329, Buffer _x2c_gensym_macro_out_85);
+
+Buffer ArrayString_write_str(ArrayString _x2c_gensym_macro_array_330, Buffer _x2c_gensym_macro_out_86);
+
+String ArrayString_str(ArrayString _x2c_gensym_macro_array_331);
+
+String ArrayString_repr(ArrayString _x2c_gensym_macro_array_332);
 
 String String_add(String, String);
 
-static inline String ArrayString_updateindex(ArrayString _x2c_gensym_macro_array_336, int _x2c_gensym_macro_index_95, Symbol _x2c_gensym_macro_op_12, String _x2c_gensym_macro_rhs_6){
-  String * _x2c_gensym_macro_slot_6 =((String *) _x2c_gensym_macro_array_336 -> bytes) + _x2c_gensym_macro_index_95;
+static inline String ArrayString_updateindex(ArrayString _x2c_gensym_macro_array_334, int _x2c_gensym_macro_index_95, Symbol _x2c_gensym_macro_op_12, String _x2c_gensym_macro_rhs_6){
+  String * _x2c_gensym_macro_slot_6 =((String *) _x2c_gensym_macro_array_334 -> bytes) + _x2c_gensym_macro_index_95;
   Symbol _x2c_gensym_macro_op_24 = _x2c_gensym_macro_op_12;
   if(_x2c_gensym_macro_op_24 != 56){
-    static const X2CErrorSite _x2c_gensym_error_site_22 = {.file = "../../lib/typed-array.x",.function = "ArrayString_updateindex",.line = 162,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_22 = {.file = "../../lib/typed-array.x",.function = "ArrayString_updateindex",.line = 68,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_22, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_24));
     __builtin_unreachable();
   }
-  String _x2c_gensym_macro_result_14 = String_add(_x2c_gensym_macro_slot_6[0], _x2c_gensym_macro_rhs_6);
-  return _x2c_gensym_macro_slot_6[0] = _x2c_gensym_macro_result_14;
+  String _x2c_gensym_macro_result_15 = String_add(_x2c_gensym_macro_slot_6[0], _x2c_gensym_macro_rhs_6);
+  return _x2c_gensym_macro_slot_6[0] = _x2c_gensym_macro_result_15;
 }
 
-static _Noreturn inline String ArrayString_postfixindex(ArrayString _x2c_gensym_macro_array_337, int _x2c_gensym_macro_index_96, Symbol _x2c_gensym_macro_op_13){
-  (void) _x2c_gensym_macro_array_337;
+static _Noreturn inline String ArrayString_postfixindex(ArrayString _x2c_gensym_macro_array_335, int _x2c_gensym_macro_index_96, Symbol _x2c_gensym_macro_op_13){
+  (void) _x2c_gensym_macro_array_335;
   (void) _x2c_gensym_macro_index_96;
   {
-    static const X2CErrorSite _x2c_gensym_error_site_23 = {.file = "../../lib/typed-array.x",.function = "ArrayString_postfixindex",.line = 162,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_23 = {.file = "../../lib/typed-array.x",.function = "ArrayString_postfixindex",.line = 68,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_23, 136641504, 1, Symbol_var(992), Symbol_var(_x2c_gensym_macro_op_13));
     __builtin_unreachable();
   }
 
 }
 
-Iter ArrayString_iter(ArrayString, Iter);
+Array ArrayString_array(ArrayString _x2c_gensym_macro_array_337);
 
 static inline Var ArrayString_var(ArrayString _x2c_gensym_macro_array_338){
   return Var_new(108585917732, _x2c_gensym_macro_array_338);
@@ -1068,15 +1026,15 @@ static inline Block ArrayString_block(ArrayString _x2c_gensym_macro_array_339){
   return(Block) _x2c_gensym_macro_array_339;
 }
 
-static inline ArrayString Var_arraystring(Var _x2c_gensym_macro_value_97){
-  return(ArrayString) Var_pointer(_x2c_gensym_macro_value_97);
+static inline ArrayString Var_arraystring(Var _x2c_gensym_macro_value_110){
+  return(ArrayString) Var_pointer(_x2c_gensym_macro_value_110);
 }
 
 ArrayString Array_arraystring(Array _x2c_gensym_macro_values_34);
 
-Iter ArrayString_iter(ArrayString, Iter);
-
 Iter ArrayString_iter(ArrayString _x2c_gensym_macro_array_342, Iter _x2c_gensym_macro_dest_6);
+
+Var ArrayString_find(ArrayString _x2c_gensym_macro_array_343, Func _x2c_gensym_macro_pred_6);
 
 void ArrayChar_clear(ArrayChar a0);
 

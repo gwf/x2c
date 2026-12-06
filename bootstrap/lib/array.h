@@ -22,13 +22,11 @@ typedef Block Array;
 #include "iter.h"
 #include "block.h"
 #include "var/var.h"
-Iter Array_iter(Array, Iter);
-
 Array Array_new(void);
 
 int Array_try_next(Array _x2c_gensym_macro_array_15, int * _x2c_gensym_macro_cursor_1, Var * _x2c_gensym_macro_out_4);
 
-Var Array_push(Array _x2c_gensym_macro_array_16, Var _x2c_gensym_macro_value_3);
+Var Array_push(Array _x2c_gensym_macro_array_16, Var _x2c_gensym_macro_value_4);
 
 int Array_try_take_last(Array _x2c_gensym_macro_array_17, Var * _x2c_gensym_macro_out_5);
 
@@ -36,9 +34,9 @@ Var Array_take_last(Array _x2c_gensym_macro_array_18);
 
 Var Array_shift(Array _x2c_gensym_macro_array_19);
 
-Var Array_unshift(Array _x2c_gensym_macro_array_20, Var _x2c_gensym_macro_value_6);
+Var Array_unshift(Array _x2c_gensym_macro_array_20, Var _x2c_gensym_macro_value_7);
 
-Var Array_insert(Array _x2c_gensym_macro_array_21, int _x2c_gensym_macro_index_5, Var _x2c_gensym_macro_value_7);
+Var Array_insert(Array _x2c_gensym_macro_array_21, int _x2c_gensym_macro_index_5, Var _x2c_gensym_macro_value_8);
 
 Var Array_remove(Array _x2c_gensym_macro_array_22, int _x2c_gensym_macro_index_6);
 
@@ -52,23 +50,25 @@ Array Array_remslice(Array _x2c_gensym_macro_array_26, int _x2c_gensym_macro_sta
 
 Array Array_splice(Array _x2c_gensym_macro_array_27, int _x2c_gensym_macro_index_7, int _x2c_gensym_macro_remove_count_1, Array _x2c_gensym_macro_values_3);
 
-int Array_index(Array _x2c_gensym_macro_array_28, Var _x2c_gensym_macro_value_9);
+Array Array_concat(Array _x2c_gensym_macro_a_3, Array _x2c_gensym_macro_b_3);
 
-int Array_contains(Array _x2c_gensym_macro_array_29, Var _x2c_gensym_macro_value_10);
+Array Array_reverse(Array _x2c_gensym_macro_array_28);
 
-int Array_count(Array _x2c_gensym_macro_array_30, Var _x2c_gensym_macro_value_11);
+int Array_index(Array _x2c_gensym_macro_array_29, Var _x2c_gensym_macro_value_10);
 
-Var Array_find(Array _x2c_gensym_macro_array_31, Func _x2c_gensym_macro_pred_0);
+int Array_contains(Array _x2c_gensym_macro_array_30, Var _x2c_gensym_macro_value_11);
 
-Array Array_concat(Array _x2c_gensym_macro_a_2, Array _x2c_gensym_macro_b_2);
+int Array_count(Array _x2c_gensym_macro_array_31, Var _x2c_gensym_macro_value_12);
 
-Array Array_reverse(Array _x2c_gensym_macro_array_32);
+int Array_equal(Array _x2c_gensym_macro_a_4, Array _x2c_gensym_macro_b_4);
 
-int Array_equal(Array _x2c_gensym_macro_a_3, Array _x2c_gensym_macro_b_3);
+Iter Array_iter(Array, Iter);
+
+Var Array_find(Array _x2c_gensym_macro_array_32, Func _x2c_gensym_macro_pred_0);
 
 void Array_free(Array array);
 
-int Array_compare(Array _x2c_gensym_macro_a_4, Array _x2c_gensym_macro_b_4);
+int Array_compare(Array _x2c_gensym_macro_a_5, Array _x2c_gensym_macro_b_5);
 
 Buffer Array_write_repr(Array _x2c_gensym_macro_array_33, Buffer _x2c_gensym_macro_out_6);
 
@@ -125,6 +125,18 @@ String Array_join(Array array, String separator);
 Array Iter_array(Iter iter);
 
 void Array_cleanup(Array value);
+
+_Noreturn void x2c_packed_bad_index(String owner, int index, size_t size);
+
+_Noreturn void x2c_packed_bad_operation(String owner, Symbol operation);
+
+_Noreturn void x2c_packed_size_limit(String owner, size_t size);
+
+_Noreturn void x2c_packed_bad_step(String owner, int step);
+
+List _container_option(List options, String name);
+
+List _container_call(String name, List arguments);
 
 void Array_clear(Array a0);
 

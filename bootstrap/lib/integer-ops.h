@@ -5,6 +5,7 @@
 #ifndef __GUARD_0xE9E258E3__
 #define __GUARD_0xE9E258E3__
 
+#include "common-types.h"
 #include "var/var.h"
 
 #endif /* __GUARD_0xE9E258E3__ */

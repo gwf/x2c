@@ -6,6 +6,12 @@
 #define __GUARD_0xC264EBCF__
 
 #include "x2c.h"
+#include "args.h"
+#include "encoding.h"
+#include "path.h"
+#include "random.h"
+#include "time.h"
+#include "url.h"
 #include "diff.h"
 #include "digest.h"
 #include "json.h"
@@ -70,6 +76,12 @@ Var lisp_binder(Var value);
 Var lisp_binder_lets(Var bindings, Var binders);
 
 Var lisp_string_append_all(List strings);
+
+Var lisp_map_items(Func callback, Var items);
+
+Var lisp_filter_items(Func callback, Var items);
+
+Var lisp_fold_items(Func callback, Var initial, Var items);
 
 Map lisp_native_targets(void);
 

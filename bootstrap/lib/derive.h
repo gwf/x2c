@@ -8,6 +8,10 @@
 #include "meta.h"
 #include "json.h"
 #include "args.h"
+int x2c_derive_key_equal(Var a, Var b);
+
+int x2c_derive_key_compare(Var a, Var b);
+
 List _derive_list(List expressions);
 
 

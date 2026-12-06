@@ -61,6 +61,8 @@ void Lisp_set_global(Lisp l, String name, Var value);
 
 Lisp Lisp_active(void);
 
+void Lisp_own(Lisp lisp, void * ptr);
+
 Scope * Lisp_storage(Lisp lisp);
 
 Scope * Lisp_automatic_storage(Lisp lisp);
@@ -74,6 +76,20 @@ Var lisp_atom(Var value);
 Var lisp_car(Var value);
 
 Var lisp_cdr(Var value);
+
+Var lisp_len(Var value);
+
+Var lisp_contains(Var value, Var key);
+
+Var lisp_array(Var value);
+
+Var lisp_map_p(Var value);
+
+List lisp_keys(Map values);
+
+List lisp_values(Map values);
+
+Var lisp_reverse(Var value);
 
 Var lisp_eq(Var a, Var b);
 

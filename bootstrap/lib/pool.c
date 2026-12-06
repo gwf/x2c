@@ -155,7 +155,7 @@ static void f9_interning___PoolTable_free_table(PoolTable _x2c_gensym_macro_map_
 
 static PoolTable f9_interning___PoolTable_new_table(PoolTable _x2c_gensym_macro_unused_1, unsigned _x2c_gensym_macro_capacity_6);
 
-static long f9_interning___PoolTable_find_hashed(PoolTable _x2c_gensym_macro_map_19, Var * _x2c_gensym_macro_key_10, unsigned _x2c_gensym_macro_key_hash_2);
+static long f9_interning___PoolTable_find_hashed(PoolTable _x2c_gensym_macro_map_20, Var * _x2c_gensym_macro_key_10, unsigned _x2c_gensym_macro_key_hash_2);
 
 static long f9_interning___PoolTable_find_index(PoolTable _x2c_gensym_macro_map_6, Var * _x2c_gensym_macro_key_1);
 
@@ -181,7 +181,9 @@ static PoolTable f9_interning___PoolTable_copy_entries(PoolTable _x2c_gensym_mac
 
 static PoolTable f9_interning___PoolTable_merge_entries(PoolTable _x2c_gensym_macro_map_17, PoolTable _x2c_gensym_macro_other_1);
 
-static int f9_interning___PoolTable_has_entries(PoolTable _x2c_gensym_macro_map_18);
+static void f9_interning___PoolTable_clear_entries(PoolTable _x2c_gensym_macro_map_18);
+
+static int f9_interning___PoolTable_has_entries(PoolTable _x2c_gensym_macro_map_19);
 
 static int f9_interning___PoolTable_equal_entries(PoolTable _x2c_gensym_macro_a_2, PoolTable _x2c_gensym_macro_b_2);
 
@@ -847,11 +849,11 @@ static PoolTable f9_interning___PoolTable_new_table(PoolTable _x2c_gensym_macro_
   return _x2c_gensym_macro_map_5;
 }
 
-static long f9_interning___PoolTable_find_hashed(PoolTable _x2c_gensym_macro_map_19, Var * _x2c_gensym_macro_key_10, unsigned _x2c_gensym_macro_key_hash_2){
-  unsigned char * _x2c_gensym_macro_controls_6 = _x2c_gensym_macro_map_19 -> hashes;
-  struct PoolRecord * _x2c_gensym_macro_entries_4 = _x2c_gensym_macro_map_19 -> entries;
-  unsigned * _x2c_gensym_macro_full_hashes_3 = 1 ? f9_interning___PoolTable_full_hashes(_x2c_gensym_macro_map_19) : NULL;
-  unsigned _x2c_gensym_macro_group_mask_2 = _x2c_gensym_macro_map_19 -> mask >> 4, _x2c_gensym_macro_group_2 = _x2c_gensym_macro_key_hash_2 & _x2c_gensym_macro_group_mask_2;
+static long f9_interning___PoolTable_find_hashed(PoolTable _x2c_gensym_macro_map_20, Var * _x2c_gensym_macro_key_10, unsigned _x2c_gensym_macro_key_hash_2){
+  unsigned char * _x2c_gensym_macro_controls_6 = _x2c_gensym_macro_map_20 -> hashes;
+  struct PoolRecord * _x2c_gensym_macro_entries_4 = _x2c_gensym_macro_map_20 -> entries;
+  unsigned * _x2c_gensym_macro_full_hashes_3 = 1 ? f9_interning___PoolTable_full_hashes(_x2c_gensym_macro_map_20) : NULL;
+  unsigned _x2c_gensym_macro_group_mask_2 = _x2c_gensym_macro_map_20 -> mask >> 4, _x2c_gensym_macro_group_2 = _x2c_gensym_macro_key_hash_2 & _x2c_gensym_macro_group_mask_2;
   unsigned char _x2c_gensym_macro_fingerprint_1 = _x2c_gensym_macro_key_hash_2 >> 25;
   for(unsigned _x2c_gensym_macro_step_2 = 0;  _x2c_gensym_macro_step_2 <= _x2c_gensym_macro_group_mask_2;  _x2c_gensym_macro_step_2 ++){
     unsigned _x2c_gensym_macro_start_2 = _x2c_gensym_macro_group_2 * 16;
@@ -859,7 +861,7 @@ static long f9_interning___PoolTable_find_hashed(PoolTable _x2c_gensym_macro_map
     if(_x2c_gensym_macro_matches_1) __builtin_prefetch(_x2c_gensym_macro_entries_4 + _x2c_gensym_macro_start_2, 0, 3);
     while(_x2c_gensym_macro_matches_1){
       unsigned _x2c_gensym_macro_index_7 = _x2c_gensym_macro_start_2 + __builtin_ctz(_x2c_gensym_macro_matches_1);
-      if((! 1 || _x2c_gensym_macro_full_hashes_3[_x2c_gensym_macro_index_7] == _x2c_gensym_macro_key_hash_2) && f9_interning____table_key_equal(f9_interning____record_key(_x2c_gensym_macro_map_19, _x2c_gensym_macro_index_7), _x2c_gensym_macro_key_10)) return(long) _x2c_gensym_macro_index_7;
+      if((! 1 || _x2c_gensym_macro_full_hashes_3[_x2c_gensym_macro_index_7] == _x2c_gensym_macro_key_hash_2) && f9_interning____table_key_equal(f9_interning____record_key(_x2c_gensym_macro_map_20, _x2c_gensym_macro_index_7), _x2c_gensym_macro_key_10)) return(long) _x2c_gensym_macro_index_7;
       _x2c_gensym_macro_matches_1 &= _x2c_gensym_macro_matches_1 - 1;
     }
     if(x2c_map_group_match(_x2c_gensym_macro_controls_6 + _x2c_gensym_macro_start_2, 128)) return - 1;
@@ -1015,7 +1017,7 @@ static Var * f9_interning___PoolTable_get_or_insert(PoolTable _x2c_gensym_macro_
       if(_x2c_gensym_macro_available_0 == ~ 0u) _x2c_gensym_macro_available_0 = _x2c_gensym_macro_start_1 + __builtin_ctz(_x2c_gensym_macro_empty_1);
       if(_x2c_gensym_macro_controls_3[_x2c_gensym_macro_available_0] == 254)(* _x2c_gensym_macro__deleted_0(_x2c_gensym_macro_map_11)) --;
       _x2c_gensym_macro_entries_2[_x2c_gensym_macro_available_0].key = * _x2c_gensym_macro_key_4;
-      _x2c_gensym_macro_entries_2[_x2c_gensym_macro_available_0].val = * _x2c_gensym_macro_value_2;
+      * f9_interning____record_value(_x2c_gensym_macro_map_11, _x2c_gensym_macro_available_0) = * _x2c_gensym_macro_value_2;
       if(1) _x2c_gensym_macro_full_hashes_2[_x2c_gensym_macro_available_0] = _x2c_gensym_macro_key_hash_1;
       else f9_interning____remember_hash(& _x2c_gensym_macro_entries_2[_x2c_gensym_macro_available_0], _x2c_gensym_macro_key_hash_1);
       _x2c_gensym_macro_controls_3[_x2c_gensym_macro_available_0] = _x2c_gensym_macro_fingerprint_0;
@@ -1069,8 +1071,8 @@ static int f9_interning___PoolTable_try_next_entry(PoolTable _x2c_gensym_macro_m
 static void _x2c_gensym_macro__insert_all_0(PoolTable _x2c_gensym_macro_map_15, PoolTable _x2c_gensym_macro_other_0){
   unsigned _x2c_gensym_macro_cursor_1 = 0;
   Var _x2c_gensym_macro_key_8;
-  Var _x2c_gensym_macro_val_0;
-  while(f9_interning___PoolTable_try_next_entry(_x2c_gensym_macro_other_0, & _x2c_gensym_macro_cursor_1, & _x2c_gensym_macro_key_8, & _x2c_gensym_macro_val_0)) f9_interning___PoolTable_set_entry(_x2c_gensym_macro_map_15, & _x2c_gensym_macro_key_8, & _x2c_gensym_macro_val_0);
+  Var _x2c_gensym_macro_val_1;
+  while(f9_interning___PoolTable_try_next_entry(_x2c_gensym_macro_other_0, & _x2c_gensym_macro_cursor_1, & _x2c_gensym_macro_key_8, & _x2c_gensym_macro_val_1)) f9_interning___PoolTable_set_entry(_x2c_gensym_macro_map_15, & _x2c_gensym_macro_key_8, & _x2c_gensym_macro_val_1);
 }
 
 static PoolTable f9_interning___PoolTable_copy_entries(PoolTable _x2c_gensym_macro_map_16){
@@ -1144,8 +1146,15 @@ static PoolTable f9_interning___PoolTable_merge_entries(PoolTable _x2c_gensym_ma
 
 }
 
-static int f9_interning___PoolTable_has_entries(PoolTable _x2c_gensym_macro_map_18){
-  return(void *) _x2c_gensym_macro_map_18 != 0 && _x2c_gensym_macro_map_18 -> used != 0;
+static void f9_interning___PoolTable_clear_entries(PoolTable _x2c_gensym_macro_map_18){
+  if(! _x2c_gensym_macro_map_18 || ! _x2c_gensym_macro_map_18 -> used) return;
+  memset(_x2c_gensym_macro_map_18 -> hashes, 128, _x2c_gensym_macro__control_count_0(_x2c_gensym_macro_map_18 -> capacity));
+  * _x2c_gensym_macro__deleted_0(_x2c_gensym_macro_map_18) = 0;
+  _x2c_gensym_macro_map_18 -> used = 0;
+}
+
+static int f9_interning___PoolTable_has_entries(PoolTable _x2c_gensym_macro_map_19){
+  return(void *) _x2c_gensym_macro_map_19 != 0 && _x2c_gensym_macro_map_19 -> used != 0;
 }
 
 static int f9_interning___PoolTable_equal_entries(PoolTable _x2c_gensym_macro_a_2, PoolTable _x2c_gensym_macro_b_2){

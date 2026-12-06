@@ -6,6 +6,7 @@
 #define __GUARD_0xBECE6C5D__
 
 #include "x2c.h"
+#include "time.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <netdb.h>
@@ -91,6 +92,10 @@ void Listener_close(Listener listener);
 Socket Socket_connect(String host, int port, int timeout_ms);
 
 Socket Socket_adopt(int fd);
+
+size_t Socket_read_some(Socket socket, void * bytes, size_t capacity);
+
+size_t Socket_write_some(Socket socket, const void * bytes, size_t size);
 
 void Socket_set_timeout(Socket s, int ms);
 

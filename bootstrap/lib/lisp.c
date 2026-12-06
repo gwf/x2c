@@ -20,11 +20,11 @@
 #include "native-scalar-types.h"
 typedef struct Lisp * Lisp;
 
-static List _181, _179, _178, _176, _174, _171, _169, _168, _166, _164, _163, _156, _148, _146, _144, _143, _141, _138, _136, _135, _133, _131, _129, _128, _126, _125, _122, _120, _119, _117, _114, _112, _111, _109, _108, _107, _105, _103, _102, _100, _99, _97, _92, _90, _89, _87, _85, _81, _79, _77, _76, _74, _70, _68, _67, _65, _63, _61, _60, _58, _56, _52, _50, _48, _47, _45, _44, _39, _37, _36, _34, _31, _30, _26, _24, _23, _21, _20, _18, _14;
+static List _193, _191, _190, _188, _186, _183, _181, _180, _178, _176, _175, _168, _160, _158, _156, _155, _153, _150, _148, _147, _145, _143, _141, _140, _138, _137, _134, _132, _131, _129, _126, _124, _123, _121, _120, _119, _117, _115, _114, _112, _111, _109, _104, _102, _101, _99, _97, _93, _91, _89, _88, _86, _82, _80, _79, _77, _75, _73, _72, _70, _68, _64, _62, _60, _59, _57, _56, _51, _49, _48, _46, _43, _42, _38, _36, _35, _33, _32, _27, _26, _22, _21, _19, _17, _16, _11;
 
-static String _186, _185, _184, _183, _182, _172, _161, _160, _159, _158, _157, _155, _154, _153, _152, _151, _150, _149, _147, _140, _139, _132, _124, _123, _116, _115, _106, _95, _94, _93, _83, _82, _80, _73, _72, _71, _64, _54, _53, _51, _43, _42, _41, _40, _33, _32, _28, _27, _16, _12, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
+static String _198, _197, _196, _195, _194, _184, _173, _172, _171, _170, _169, _167, _166, _165, _164, _163, _162, _161, _159, _152, _151, _144, _136, _135, _128, _127, _118, _107, _106, _105, _95, _94, _92, _85, _84, _83, _76, _66, _65, _63, _55, _54, _53, _52, _45, _44, _40, _39, _29, _28, _24, _14, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
 
-static Var _180, _177, _175, _173, _170, _167, _165, _162, _145, _142, _137, _134, _130, _127, _121, _118, _113, _110, _104, _101, _98, _96, _91, _88, _86, _84, _78, _75, _69, _66, _62, _59, _57, _55, _49, _46, _38, _35, _29, _25, _22, _19, _17, _15, _13, _11;
+static Var _192, _189, _187, _185, _182, _179, _177, _174, _157, _154, _149, _146, _142, _139, _133, _130, _125, _122, _116, _113, _110, _108, _103, _100, _98, _96, _90, _87, _81, _78, _74, _71, _69, _67, _61, _58, _50, _47, _41, _37, _34, _31, _30, _25, _23, _20, _18, _15, _13, _12, _10;
 
 static int _init_guard_ = 0;
 
@@ -188,6 +188,18 @@ static Var f8_evaluate____tail_call(Lisp lisp, Lambda lambda, List raw, LispEnv 
 
 static Var f8_evaluate____call_native(Lisp lisp, Func fn, List values);
 
+static Var f8_evaluate____native_args(Lisp lisp, Func fn, unsigned count, FuncArg * args);
+
+typedef struct f8_evaluate___LispCallback{
+  Lisp session;
+  Var callable;
+}
+f8_evaluate___LispCallback;
+
+static Func f8_evaluate____lisp_lambda_func(Lisp lisp, Var value);
+
+static Var f8_evaluate____call_rest(Func fn, const FuncArg * args);
+
 static Var f8_evaluate____special_quote(List args);
 
 static List f8_evaluate____cond_clause(Var clause);
@@ -303,39 +315,39 @@ static Var _x2c_gensym_func_adapt_37(Func _x2c_gensym_func_binding_37, const Fun
 
 
 
-_x2c_gensym_initializer_choice_A8155D0F_0((f6_native___callback_targets = Map_update_n(Map_new(), 38, String_var(_10), Func_var(Func_new(_x2c_gensym_func_adapt_0, _26)), String_var(_27), Func_var(Func_new(_x2c_gensym_func_adapt_1, _26)), String_var(_28), Func_var(Func_new(_x2c_gensym_func_adapt_2, _31)), String_var(_32), Func_var(Func_new(_x2c_gensym_func_adapt_3, _31)), String_var(_33), Func_var(Func_new(_x2c_gensym_func_adapt_4, _39)), String_var(_40), Func_var(Func_new(_x2c_gensym_func_adapt_5, _26)), String_var(_41), Func_var(Func_new(_x2c_gensym_func_adapt_6, _26)), String_var(_42), Func_var(Func_new(_x2c_gensym_func_adapt_7, _39)), String_var(_43), Func_var(Func_new(_x2c_gensym_func_adapt_8, _50)), String_var(_51), Func_var(Func_new(_x2c_gensym_func_adapt_9, _52)), String_var(_53), Func_var(Func_new(_x2c_gensym_func_adapt_10, _63)), String_var(_64), Func_var(Func_new(_x2c_gensym_func_adapt_11, _70)), String_var(_71), Func_var(Func_new(_x2c_gensym_func_adapt_12, _63)), String_var(_72), Func_var(Func_new(_x2c_gensym_func_adapt_13, _63)), String_var(_73), Func_var(Func_new(_x2c_gensym_func_adapt_14, _79)), String_var(_80), Func_var(Func_new(_x2c_gensym_func_adapt_15, _81)), String_var(_82), Func_var(Func_new(_x2c_gensym_func_adapt_16, _92)), String_var(_93), Func_var(Func_new(_x2c_gensym_func_adapt_17, _92)), String_var(_94), Func_var(Func_new(_x2c_gensym_func_adapt_18, _105)), String_var(_106), Func_var(Func_new(_x2c_gensym_func_adapt_19, _114)), String_var(_115), Func_var(Func_new(_x2c_gensym_func_adapt_20, _114)), String_var(_116), Func_var(Func_new(_x2c_gensym_func_adapt_21, _122)), String_var(_123), Func_var(Func_new(_x2c_gensym_func_adapt_22, _122)), String_var(_124), Func_var(Func_new(_x2c_gensym_func_adapt_23, _131)), String_var(_132), Func_var(Func_new(_x2c_gensym_func_adapt_24, _138)), String_var(_139), Func_var(Func_new(_x2c_gensym_func_adapt_25, _138)), String_var(_140), Func_var(Func_new(_x2c_gensym_func_adapt_26, _146)), String_var(_147), Func_var(Func_new(_x2c_gensym_func_adapt_27, _148)), String_var(_149), Func_var(Func_new(_x2c_gensym_func_adapt_28, _26)), String_var(_150), Func_var(Func_new(_x2c_gensym_func_adapt_29, _31)), String_var(_151), Func_var(Func_new(_x2c_gensym_func_adapt_30, _31)), String_var(_152), Func_var(Func_new(_x2c_gensym_func_adapt_31, _52)), String_var(_153), Func_var(Func_new(_x2c_gensym_func_adapt_32, _81)), String_var(_154), Func_var(Func_new(_x2c_gensym_func_adapt_33, _92)), String_var(_155), Func_var(Func_new(_x2c_gensym_func_adapt_34, _156)), String_var(_157), Func_var(Func_new(_x2c_gensym_func_adapt_35, _138)), String_var(_158), Func_var(Func_new(_x2c_gensym_func_adapt_36, _138)), String_var(_159), Func_var(Func_new(_x2c_gensym_func_adapt_37, _148)))))
+_x2c_gensym_initializer_choice_A8155D0F_0((f6_native___callback_targets = Map_update_n(Map_new(), 38, String_var(_29), Func_var(Func_new(_x2c_gensym_func_adapt_0, _38)), String_var(_39), Func_var(Func_new(_x2c_gensym_func_adapt_1, _38)), String_var(_40), Func_var(Func_new(_x2c_gensym_func_adapt_2, _43)), String_var(_44), Func_var(Func_new(_x2c_gensym_func_adapt_3, _43)), String_var(_45), Func_var(Func_new(_x2c_gensym_func_adapt_4, _51)), String_var(_52), Func_var(Func_new(_x2c_gensym_func_adapt_5, _38)), String_var(_53), Func_var(Func_new(_x2c_gensym_func_adapt_6, _38)), String_var(_54), Func_var(Func_new(_x2c_gensym_func_adapt_7, _51)), String_var(_55), Func_var(Func_new(_x2c_gensym_func_adapt_8, _62)), String_var(_63), Func_var(Func_new(_x2c_gensym_func_adapt_9, _64)), String_var(_65), Func_var(Func_new(_x2c_gensym_func_adapt_10, _75)), String_var(_76), Func_var(Func_new(_x2c_gensym_func_adapt_11, _82)), String_var(_83), Func_var(Func_new(_x2c_gensym_func_adapt_12, _75)), String_var(_84), Func_var(Func_new(_x2c_gensym_func_adapt_13, _75)), String_var(_85), Func_var(Func_new(_x2c_gensym_func_adapt_14, _91)), String_var(_92), Func_var(Func_new(_x2c_gensym_func_adapt_15, _93)), String_var(_94), Func_var(Func_new(_x2c_gensym_func_adapt_16, _104)), String_var(_105), Func_var(Func_new(_x2c_gensym_func_adapt_17, _104)), String_var(_106), Func_var(Func_new(_x2c_gensym_func_adapt_18, _117)), String_var(_118), Func_var(Func_new(_x2c_gensym_func_adapt_19, _126)), String_var(_127), Func_var(Func_new(_x2c_gensym_func_adapt_20, _126)), String_var(_128), Func_var(Func_new(_x2c_gensym_func_adapt_21, _134)), String_var(_135), Func_var(Func_new(_x2c_gensym_func_adapt_22, _134)), String_var(_136), Func_var(Func_new(_x2c_gensym_func_adapt_23, _143)), String_var(_144), Func_var(Func_new(_x2c_gensym_func_adapt_24, _150)), String_var(_151), Func_var(Func_new(_x2c_gensym_func_adapt_25, _150)), String_var(_152), Func_var(Func_new(_x2c_gensym_func_adapt_26, _158)), String_var(_159), Func_var(Func_new(_x2c_gensym_func_adapt_27, _160)), String_var(_161), Func_var(Func_new(_x2c_gensym_func_adapt_28, _38)), String_var(_162), Func_var(Func_new(_x2c_gensym_func_adapt_29, _43)), String_var(_163), Func_var(Func_new(_x2c_gensym_func_adapt_30, _43)), String_var(_164), Func_var(Func_new(_x2c_gensym_func_adapt_31, _64)), String_var(_165), Func_var(Func_new(_x2c_gensym_func_adapt_32, _93)), String_var(_166), Func_var(Func_new(_x2c_gensym_func_adapt_33, _104)), String_var(_167), Func_var(Func_new(_x2c_gensym_func_adapt_34, _168)), String_var(_169), Func_var(Func_new(_x2c_gensym_func_adapt_35, _150)), String_var(_170), Func_var(Func_new(_x2c_gensym_func_adapt_36, _150)), String_var(_171), Func_var(Func_new(_x2c_gensym_func_adapt_37, _160)))))
 static Func _native_target(String name);
-static List f6_native____list_map(List values, Var callable);
-static List f6_native____list_filter(List values, Var callable);
-static int f6_native____list_any(List values, Var callable);
-static int f6_native____list_all(List values, Var callable);
-static List f6_native____list_map2(List left, List right, Var callable);
-static List f6_native____list_sort_by(List values, Var callable);
-static List f6_native____list_sort_with(List values, Var callable);
-static List f6_native____list_zip_with(List left, List right, Var callable);
-static Var f6_native____list_foldl(List values, Var seed, Var callable);
-static Var f6_native____list_find(List values, Var callable);
-static Array f6_native____array_map(Array values, Var callable);
-static Array f6_native____array_map2(Array left, Array right, Var callable);
-static Array f6_native____array_sort_by(Array values, Var callable);
-static Array f6_native____array_sort_with(Array values, Var callable);
-static Var f6_native____array_foldl(Array values, Var seed, Var callable);
-static Var f6_native____array_find(Array values, Var callable);
-static String f6_native____string_map(String value, Var callable);
-static String f6_native____string_filter(String value, Var callable);
+static List f6_native____list_map(List _x2c_gensym_macro_a_0, Var _x2c_gensym_macro_fn_0);
+static List f6_native____list_filter(List _x2c_gensym_macro_a_1, Var _x2c_gensym_macro_fn_1);
+static int f6_native____list_any(List _x2c_gensym_macro_a_2, Var _x2c_gensym_macro_fn_2);
+static int f6_native____list_all(List _x2c_gensym_macro_a_3, Var _x2c_gensym_macro_fn_3);
+static List f6_native____list_map2(List _x2c_gensym_macro_a_4, List _x2c_gensym_macro_b_0, Var _x2c_gensym_macro_fn_4);
+static List f6_native____list_sort_by(List _x2c_gensym_macro_a_5, Var _x2c_gensym_macro_fn_5);
+static List f6_native____list_sort_with(List _x2c_gensym_macro_a_6, Var _x2c_gensym_macro_fn_6);
+static List f6_native____list_zip_with(List _x2c_gensym_macro_a_7, List _x2c_gensym_macro_b_1, Var _x2c_gensym_macro_fn_7);
+static Var f6_native____list_foldl(List _x2c_gensym_macro_a_8, Var _x2c_gensym_macro_b_2, Var _x2c_gensym_macro_fn_8);
+static Var f6_native____list_find(List _x2c_gensym_macro_a_9, Var _x2c_gensym_macro_fn_9);
+static Array f6_native____array_map(Array _x2c_gensym_macro_a_10, Var _x2c_gensym_macro_fn_10);
+static Array f6_native____array_map2(Array _x2c_gensym_macro_a_11, Array _x2c_gensym_macro_b_3, Var _x2c_gensym_macro_fn_11);
+static Array f6_native____array_sort_by(Array _x2c_gensym_macro_a_12, Var _x2c_gensym_macro_fn_12);
+static Array f6_native____array_sort_with(Array _x2c_gensym_macro_a_13, Var _x2c_gensym_macro_fn_13);
+static Var f6_native____array_foldl(Array _x2c_gensym_macro_a_14, Var _x2c_gensym_macro_b_4, Var _x2c_gensym_macro_fn_14);
+static Var f6_native____array_find(Array _x2c_gensym_macro_a_15, Var _x2c_gensym_macro_fn_15);
+static String f6_native____string_map(String _x2c_gensym_macro_a_16, Var _x2c_gensym_macro_fn_16);
+static String f6_native____string_filter(String _x2c_gensym_macro_a_17, Var _x2c_gensym_macro_fn_17);
+static Iter f6_native____iter_map_into(Iter _x2c_gensym_macro_iter_0, Var _x2c_gensym_macro_fn_18, Iter _x2c_gensym_macro_dest_0);
+static Iter f6_native____iter_filter_into(Iter _x2c_gensym_macro_iter_1, Var _x2c_gensym_macro_fn_19, Iter _x2c_gensym_macro_dest_1);
+static Iter f6_native____iter_zip_with_into(Iter _x2c_gensym_macro_iter_2, Iter _x2c_gensym_macro_b_5, Var _x2c_gensym_macro_fn_20, Iter _x2c_gensym_macro_dest_2);
+static Iter f6_native____iter_map2_into(Iter _x2c_gensym_macro_iter_3, Iter _x2c_gensym_macro_b_6, Var _x2c_gensym_macro_fn_21, Iter _x2c_gensym_macro_dest_3);
+static Iter f6_native____iter_scan_into(Iter _x2c_gensym_macro_iter_4, Var _x2c_gensym_macro_b_7, Var _x2c_gensym_macro_fn_22, Iter _x2c_gensym_macro_dest_4);
+static int f6_native____iter_any(Iter _x2c_gensym_macro_a_18, Var _x2c_gensym_macro_fn_23);
+static int f6_native____iter_all(Iter _x2c_gensym_macro_a_19, Var _x2c_gensym_macro_fn_24);
+static Var f6_native____iter_foldl(Iter _x2c_gensym_macro_a_20, Var _x2c_gensym_macro_b_8, Var _x2c_gensym_macro_fn_25);
+static Var f6_native____iter_find(Iter _x2c_gensym_macro_a_21, Var _x2c_gensym_macro_fn_26);
 static Iter f6_native____iter_init(Iter destination, Var object, Var callable, Var state);
 static int f6_native____iter_next(Iter iter, Var * out);
-static Iter f6_native____iter_map_into(Iter iter, Var callable, Iter destination);
-static Iter f6_native____iter_filter_into(Iter iter, Var callable, Iter destination);
-static Iter f6_native____iter_zip_with_into(Iter left, Iter right, Var callable, Iter destination);
-static Iter f6_native____iter_map2_into(Iter left, Iter right, Var callable, Iter destination);
-static Iter f6_native____iter_scan_into(Iter iter, Var seed, Var callable, Iter destination);
-static int f6_native____iter_any(Iter iter, Var callable);
-static int f6_native____iter_all(Iter iter, Var callable);
-static Var f6_native____iter_foldl(Iter iter, Var seed, Var callable);
 static Func f6_native____binary_callback(Var callable);
 static Func f6_native____binary_callback_for(Var callable, String operation);
-static Var f6_native____iter_find(Iter iter, Var callable);
 static Func f6_native____unary_callback(Var callable);
 static List f6_native____predicate_list_filter(List values, Var callable);
 static int f6_native____predicate_list_any(List values, Var callable);
@@ -354,7 +366,7 @@ static pthread_once_t f8_sessions___lisp_initialize_once;
 _x2c_gensym_initializer_choice_A8155D0F_1((f8_sessions___lisp_initialize_once =(pthread_once_t) PTHREAD_ONCE_INIT))
 static int f8_sessions___lisp_initialize_success;
 static String f8_sessions___lisp_standard_source;
-_x2c_gensym_initializer_choice_A8155D0F_2((f8_sessions___lisp_standard_source = _172))
+_x2c_gensym_initializer_choice_A8155D0F_2((f8_sessions___lisp_standard_source = _184))
 static int f8_sessions____initialize(void);
 static void f8_sessions____initialize_once(void);
 static void f8_sessions____install_specials(Lisp lisp);
@@ -520,8 +532,8 @@ static void _x2c_gensym_defer_cleanup_23(void * _x2c_gensym_defer_opaque_23);
 static Var _x2c_gensym_func_adapt_38(Func _x2c_gensym_func_binding_38, const FuncArg * _x2c_gensym_func_argv_38);
 int x2c_register_builtin_descriptor(Symbol, VarMethods);
 void x2c_register_descriptor(String, VarMethods);
-static Var Symbol_var(Symbol);
 List cons(Var, List);
+static Var Symbol_var(Symbol);
 static Var List_var(List);
 __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   x2c_initialize_protocols();
@@ -537,184 +549,196 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _6 = String_new("bind");
   _7 = String_new("import");
   _8 = String_new(".");
-  _9 = String_new("quote");
-  _10 = String_new("List_map");
-  _11 = Symbol_var(437126);
-  _12 = String_new("List");
-  _13 = String_var(_12);
-  _14 = cons(_13, NULL);
-  _15 = List_var(_14);
-  _16 = String_new("Var");
-  _17 = String_var(_16);
-  _18 = cons(_17, NULL);
-  _19 = List_var(_18);
-  _20 = cons(_19, NULL);
-  _21 = cons(_15, _20);
-  _22 = List_var(_21);
-  _23 = cons(_22, NULL);
-  _24 = cons(_11, _23);
-  _25 = List_var(_24);
-  _26 = cons(_25, _14);
-  _27 = String_new("List_filter");
-  _28 = String_new("List_any");
-  _29 = Symbol_var(19368);
-  _30 = cons(_29, NULL);
-  _31 = cons(_25, _30);
-  _32 = String_new("List_all");
-  _33 = String_new("List_map2");
-  _34 = cons(_15, _21);
-  _35 = List_var(_34);
-  _36 = cons(_35, NULL);
-  _37 = cons(_11, _36);
-  _38 = List_var(_37);
-  _39 = cons(_38, _14);
-  _40 = String_new("List_sort_by");
-  _41 = String_new("List_sort_with");
-  _42 = String_new("List_zip_with");
-  _43 = String_new("List_foldl");
-  _44 = cons(_19, _20);
-  _45 = cons(_15, _44);
-  _46 = List_var(_45);
-  _47 = cons(_46, NULL);
-  _48 = cons(_11, _47);
-  _49 = List_var(_48);
-  _50 = cons(_49, _18);
-  _51 = String_new("List_find");
-  _52 = cons(_25, _18);
-  _53 = String_new("Array_map");
-  _54 = String_new("Array");
-  _55 = String_var(_54);
-  _56 = cons(_55, NULL);
-  _57 = List_var(_56);
-  _58 = cons(_57, _20);
-  _59 = List_var(_58);
-  _60 = cons(_59, NULL);
-  _61 = cons(_11, _60);
-  _62 = List_var(_61);
-  _63 = cons(_62, _56);
-  _64 = String_new("Array_map2");
-  _65 = cons(_57, _58);
-  _66 = List_var(_65);
-  _67 = cons(_66, NULL);
-  _68 = cons(_11, _67);
+  _9 = String_new("Func");
+  _10 = String_var(_9);
+  _11 = cons(_10, NULL);
+  _12 = Symbol_var(437126);
+  _13 = Symbol_var(194457181);
+  _14 = String_new("List");
+  _15 = String_var(_14);
+  _16 = cons(_15, NULL);
+  _17 = cons(_13, _16);
+  _18 = List_var(_17);
+  _19 = cons(_18, NULL);
+  _20 = List_var(_19);
+  _21 = cons(_20, NULL);
+  _22 = cons(_12, _21);
+  _23 = List_var(_22);
+  _24 = String_new("Var");
+  _25 = String_var(_24);
+  _26 = cons(_25, NULL);
+  _27 = cons(_23, _26);
+  _28 = String_new("quote");
+  _29 = String_new("List_map");
+  _30 = List_var(_16);
+  _31 = List_var(_26);
+  _32 = cons(_31, NULL);
+  _33 = cons(_30, _32);
+  _34 = List_var(_33);
+  _35 = cons(_34, NULL);
+  _36 = cons(_12, _35);
+  _37 = List_var(_36);
+  _38 = cons(_37, _16);
+  _39 = String_new("List_filter");
+  _40 = String_new("List_any");
+  _41 = Symbol_var(19368);
+  _42 = cons(_41, NULL);
+  _43 = cons(_37, _42);
+  _44 = String_new("List_all");
+  _45 = String_new("List_map2");
+  _46 = cons(_30, _33);
+  _47 = List_var(_46);
+  _48 = cons(_47, NULL);
+  _49 = cons(_12, _48);
+  _50 = List_var(_49);
+  _51 = cons(_50, _16);
+  _52 = String_new("List_sort_by");
+  _53 = String_new("List_sort_with");
+  _54 = String_new("List_zip_with");
+  _55 = String_new("List_foldl");
+  _56 = cons(_31, _32);
+  _57 = cons(_30, _56);
+  _58 = List_var(_57);
+  _59 = cons(_58, NULL);
+  _60 = cons(_12, _59);
+  _61 = List_var(_60);
+  _62 = cons(_61, _26);
+  _63 = String_new("List_find");
+  _64 = cons(_37, _26);
+  _65 = String_new("Array_map");
+  _66 = String_new("Array");
+  _67 = String_var(_66);
+  _68 = cons(_67, NULL);
   _69 = List_var(_68);
-  _70 = cons(_69, _56);
-  _71 = String_new("Array_sort_by");
-  _72 = String_new("Array_sort_with");
-  _73 = String_new("Array_foldl");
-  _74 = cons(_57, _44);
-  _75 = List_var(_74);
-  _76 = cons(_75, NULL);
-  _77 = cons(_11, _76);
+  _70 = cons(_69, _32);
+  _71 = List_var(_70);
+  _72 = cons(_71, NULL);
+  _73 = cons(_12, _72);
+  _74 = List_var(_73);
+  _75 = cons(_74, _68);
+  _76 = String_new("Array_map2");
+  _77 = cons(_69, _70);
   _78 = List_var(_77);
-  _79 = cons(_78, _18);
-  _80 = String_new("Array_find");
-  _81 = cons(_62, _18);
-  _82 = String_new("String_map");
-  _83 = String_new("String");
-  _84 = String_var(_83);
-  _85 = cons(_84, NULL);
-  _86 = List_var(_85);
-  _87 = cons(_86, _20);
-  _88 = List_var(_87);
-  _89 = cons(_88, NULL);
-  _90 = cons(_11, _89);
-  _91 = List_var(_90);
-  _92 = cons(_91, _85);
-  _93 = String_new("String_filter");
-  _94 = String_new("Iter_init");
-  _95 = String_new("Iter");
+  _79 = cons(_78, NULL);
+  _80 = cons(_12, _79);
+  _81 = List_var(_80);
+  _82 = cons(_81, _68);
+  _83 = String_new("Array_sort_by");
+  _84 = String_new("Array_sort_with");
+  _85 = String_new("Array_foldl");
+  _86 = cons(_69, _56);
+  _87 = List_var(_86);
+  _88 = cons(_87, NULL);
+  _89 = cons(_12, _88);
+  _90 = List_var(_89);
+  _91 = cons(_90, _26);
+  _92 = String_new("Array_find");
+  _93 = cons(_74, _26);
+  _94 = String_new("String_map");
+  _95 = String_new("String");
   _96 = String_var(_95);
   _97 = cons(_96, NULL);
   _98 = List_var(_97);
-  _99 = cons(_19, _44);
-  _100 = cons(_98, _99);
-  _101 = List_var(_100);
-  _102 = cons(_101, NULL);
-  _103 = cons(_11, _102);
-  _104 = List_var(_103);
-  _105 = cons(_104, _97);
-  _106 = String_new("Iter_map_into");
-  _107 = cons(_98, NULL);
-  _108 = cons(_19, _107);
-  _109 = cons(_98, _108);
+  _99 = cons(_98, _32);
+  _100 = List_var(_99);
+  _101 = cons(_100, NULL);
+  _102 = cons(_12, _101);
+  _103 = List_var(_102);
+  _104 = cons(_103, _97);
+  _105 = String_new("String_filter");
+  _106 = String_new("Iter_init");
+  _107 = String_new("Iter");
+  _108 = String_var(_107);
+  _109 = cons(_108, NULL);
   _110 = List_var(_109);
-  _111 = cons(_110, NULL);
-  _112 = cons(_11, _111);
+  _111 = cons(_31, _56);
+  _112 = cons(_110, _111);
   _113 = List_var(_112);
-  _114 = cons(_113, _97);
-  _115 = String_new("Iter_filter_into");
-  _116 = String_new("Iter_zip_with_into");
-  _117 = cons(_98, _109);
-  _118 = List_var(_117);
-  _119 = cons(_118, NULL);
-  _120 = cons(_11, _119);
-  _121 = List_var(_120);
-  _122 = cons(_121, _97);
-  _123 = String_new("Iter_map2_into");
-  _124 = String_new("Iter_scan_into");
-  _125 = cons(_19, _108);
-  _126 = cons(_98, _125);
-  _127 = List_var(_126);
-  _128 = cons(_127, NULL);
-  _129 = cons(_11, _128);
+  _114 = cons(_113, NULL);
+  _115 = cons(_12, _114);
+  _116 = List_var(_115);
+  _117 = cons(_116, _109);
+  _118 = String_new("Iter_map_into");
+  _119 = cons(_110, NULL);
+  _120 = cons(_31, _119);
+  _121 = cons(_110, _120);
+  _122 = List_var(_121);
+  _123 = cons(_122, NULL);
+  _124 = cons(_12, _123);
+  _125 = List_var(_124);
+  _126 = cons(_125, _109);
+  _127 = String_new("Iter_filter_into");
+  _128 = String_new("Iter_zip_with_into");
+  _129 = cons(_110, _121);
   _130 = List_var(_129);
-  _131 = cons(_130, _97);
-  _132 = String_new("Iter_any");
-  _133 = cons(_98, _20);
-  _134 = List_var(_133);
-  _135 = cons(_134, NULL);
-  _136 = cons(_11, _135);
-  _137 = List_var(_136);
-  _138 = cons(_137, _30);
-  _139 = String_new("Iter_all");
-  _140 = String_new("Iter_foldl");
-  _141 = cons(_98, _44);
+  _131 = cons(_130, NULL);
+  _132 = cons(_12, _131);
+  _133 = List_var(_132);
+  _134 = cons(_133, _109);
+  _135 = String_new("Iter_map2_into");
+  _136 = String_new("Iter_scan_into");
+  _137 = cons(_31, _120);
+  _138 = cons(_110, _137);
+  _139 = List_var(_138);
+  _140 = cons(_139, NULL);
+  _141 = cons(_12, _140);
   _142 = List_var(_141);
-  _143 = cons(_142, NULL);
-  _144 = cons(_11, _143);
-  _145 = List_var(_144);
-  _146 = cons(_145, _18);
-  _147 = String_new("Iter_find");
-  _148 = cons(_137, _18);
-  _149 = String_new("Lisp_List_filter");
-  _150 = String_new("Lisp_List_any");
-  _151 = String_new("Lisp_List_all");
-  _152 = String_new("Lisp_List_find");
-  _153 = String_new("Lisp_Array_find");
-  _154 = String_new("Lisp_String_filter");
-  _155 = String_new("Lisp_Iter_filter");
-  _156 = cons(_137, _97);
-  _157 = String_new("Lisp_Iter_any");
-  _158 = String_new("Lisp_Iter_all");
-  _159 = String_new("Lisp_Iter_find");
-  _160 = String_new("Lisp iterator callback");
-  _161 = String_new("Lisp callback");
-  _162 = List_var(_44);
-  _163 = cons(_162, NULL);
-  _164 = cons(_11, _163);
-  _165 = List_var(_164);
-  _166 = cons(_165, _18);
-  _167 = List_var(_20);
-  _168 = cons(_167, NULL);
-  _169 = cons(_11, _168);
-  _170 = List_var(_169);
-  _171 = cons(_170, _18);
-  _172 = String_new("// x2c Lisp standard environment\n\n(def nil ())\n(def true \'true)\n(def false nil)\n\n// Native value and list boundary\n\n(def car (bind \"Var_car\" nil))\n(def cdr (bind \"Var_cdr\" nil))\n(def cons (bind \"Var_cons\" nil))\n(def atom? (bind \"lisp_atom\" nil))\n(def pair? (bind \"lisp_pair\" nil))\n(def list? (bind \"lisp_list\" nil))\n(def eq? (bind \"lisp_eq\" nil))\n(def type (bind \"lisp_type\" nil))\n(def number? (bind \"lisp_number\" nil))\n(def string? (bind \"lisp_string\" nil))\n(def symbol? (bind \"lisp_symbol\" nil))\n(def procedure? (bind \"lisp_procedure\" nil))\n(def reverse (bind \"List_reverse\" nil))\n(def length (bind \"List_len\" nil))\n(def _match (bind \"List_match\" nil))\n(def match-replace (bind \"lisp_match_replace\" nil))\n(def search (bind \"List_search\" nil))\n(def _search-replace (bind \"List_search_replace\" nil))\n\n// Native number and text boundary\n\n(def _add (bind \"lisp_add\" nil))\n(def _binary (bind \"Var_binary\" nil))\n(def _compare (bind \"lisp_compare\" nil))\n(def str (bind \"lisp_str\" nil))\n(def repr (bind \"lisp_repr\" nil))\n(def string-length (bind \"String_len\" nil))\n(def _string-append (bind \"lisp_string_append\" nil))\n(def substring (bind \"lisp_substring\" nil))\n(def string-downcase (bind \"lisp_string_downcase\" nil))\n\n// Definition and control vocabulary\n\n(def defmacro\n  (macro (name params body)\n    `(def ,name (macro ,params ,body))))\n\n(defmacro defun (name params body)\n  `(def ,name (lambda ,params ,body)))\n\n(defmacro if (test ontrue onfalse)\n  `(cond (,test ,ontrue) (true ,onfalse)))\n\n(defun list (. values) values)\n(def equal? eq?)\n\n(defmacro and (. forms)\n  (if (null? forms)\n      true\n      (if (null? (cdr forms))\n          (car forms)\n          `(if ,(car forms) (and ,@(cdr forms)) false))))\n\n(defmacro or (. forms)\n  (if (null? forms)\n      false\n      (if (null? (cdr forms))\n          (car forms)\n          `((lambda (_or_value)\n              (if _or_value _or_value (or ,@(cdr forms))))\n            ,(car forms)))))\n\n(def begin (bind \"lisp_begin\" nil))\n(def append (bind \"lisp_append\" nil))\n\n// These nine are variadic, and a variadic lambda cannot be prepared, so\n// written in Lisp they would pull every arithmetic call in a compiled\n// body back onto the evaluator.\n\n(def + (bind \"lisp_plus\" nil))\n(def - (bind \"lisp_minus\" nil))\n(def * (bind \"lisp_times\" nil))\n(def / (bind \"lisp_divide\" nil))\n\n(def = (bind \"lisp_eq_chain\" nil))\n(def < (bind \"lisp_lt_chain\" nil))\n(def <= (bind \"lisp_le_chain\" nil))\n(def > (bind \"lisp_gt_chain\" nil))\n(def >= (bind \"lisp_ge_chain\" nil))\n\n(def string-append (bind \"lisp_string_append_all\" nil))\n\n(defmacro let (bindings body)\n  `((lambda ,(map car bindings) ,body) ,@(map cadr bindings)))\n\n(defmacro let* (bindings body)\n  (if (null? bindings)\n      body\n      `(let (,(car bindings)) (let* ,(cdr bindings) ,body))))\n\n// Tries each clause\'s pattern against subject in order and evaluates the\n// first body whose pattern matches, with that pattern\'s binders in scope.\n// A final (else body) clause runs when nothing matched.\n(defmacro match-case (subject . clauses)\n  (foldl\n    (lambda (rest clause)\n      (if (equal? (car clause) \'else) (cadr clause)\n        `(let ((_match-case-subject ,subject))\n           (let ((_match-case-bindings\n                   (match _match-case-subject \',(car clause))))\n             (cond (_match-case-bindings\n                     (let ,(_binder-lets \'_match-case-bindings\n                                         (_binders (car clause)))\n                       ,(cadr clause)))\n                   (true ,rest))))))\n    nil\n    (reverse clauses)))\n\n// Short aliases for common operations\n\n(def add _add)\n(def len length)\n(def lower string-downcase)\n\n// Standard algorithms from lib/lisp-targets/algorithms.x.\n\n(def last (bind \"lisp_last\" nil))\n(def member (bind \"lisp_member\" nil))\n(def assoc (bind \"lisp_assoc\" nil))\n(def not (bind \"lisp_not\" nil))\n(def null? (bind \"lisp_null\" nil))\n(def sub (bind \"lisp_sub\" nil))\n(def mul (bind \"lisp_mul\" nil))\n(def div (bind \"lisp_div\" nil))\n(def mod (bind \"lisp_mod\" nil))\n(def % mod)\n(def caar (bind \"lisp_caar\" nil))\n(def cadr (bind \"lisp_cadr\" nil))\n(def cdar (bind \"lisp_cdar\" nil))\n(def cddr (bind \"lisp_cddr\" nil))\n(def caaar (bind \"lisp_caaar\" nil))\n(def caadr (bind \"lisp_caadr\" nil))\n(def cadar (bind \"lisp_cadar\" nil))\n(def caddr (bind \"lisp_caddr\" nil))\n(def cdaar (bind \"lisp_cdaar\" nil))\n(def cdadr (bind \"lisp_cdadr\" nil))\n(def cddar (bind \"lisp_cddar\" nil))\n(def cdddr (bind \"lisp_cdddr\" nil))\n(def match (bind \"lisp_match\" nil))\n(def bound (bind \"lisp_bound\" nil))\n(def search-replace (bind \"lisp_search_replace\" nil))\n(def binder? (bind \"lisp_binder\" nil))\n(def _binders (bind \"lisp_binders\" nil))\n(def _binder-lets (bind \"lisp_binder_lets\" nil))\n\n// These callbacks run before the Func runtime is installed. They read\n// through private names so a session that redefines car, cdr, or cons\n// keeps them working.\n(def List_car car)\n(def List_cdr cdr)\n(def Var_cons cons)\n(def List_reverse reverse)\n(defun _filter-onto (keep values kept)\n  (if (equal? values nil) (List_reverse kept)\n      (_filter-onto keep (List_cdr values)\n                    (if (equal? (keep (List_car values)) nil) kept\n                        (Var_cons (List_car values) kept)))))\n(defun filter (keep values) (_filter-onto keep values nil))\n(defun _map-onto (procedure values mapped)\n  (if (equal? values nil) (List_reverse mapped)\n      (_map-onto procedure (List_cdr values)\n                 (Var_cons (procedure (List_car values)) mapped))))\n(defun map (procedure values) (_map-onto procedure values nil))\n(defun foldl (procedure initial values)\n  (if (equal? values nil) initial\n      (foldl procedure (procedure initial (List_car values))\n             (List_cdr values))))\n(def reduce foldl)\n\n// File operations and recursive list algorithms\n\n(def read-file (bind \"lisp_read_file\" nil))\n(def write-file (bind \"lisp_write_file\" nil))\n\n(def sort (bind \"List_sort\" nil))\n(def List_sort sort)\n\n(defun fib (value)\n  (if (or (= value 0) (= value 1))\n      value\n      (+ (fib (- value 2)) (fib (- value 1)))))\n\n(defun subst (replacement target tree)\n  (if (atom? tree)\n      (if (equal? tree target) replacement tree)\n      (cons (subst replacement target (car tree))\n            (subst replacement target (cdr tree)))))\n\n// x2c value operations\n//\n// A Lisp value is an x2c Var: a Lisp list is a List, a Lisp string is a\n// String, a quoted name is a Symbol. These names are the library\'s own\n// operations over those types, so a macro and the program it generates\n// compute with the same List, String, Map, and Array.\n//\n// The Lisp core keeps its own spellings for cons-cell and text work:\n// `car`, `cdr`, `cons`, `length`, `reverse`, `string-append`, `substring`,\n// `lower`, `str`, and `repr` are unchanged and reach the same code.\n\n// Each `Owner.member` named here binds the library operation\n// `Owner_member`; the few that bind another native are defined by hand.\n// A Lisp macro expands again at each call, so the generators below call\n// `cond` and native operations rather than `if`, `let`, or `map`.\n(def _list_map (bind \"List_map\" nil))\n(def _string_replace (bind \"String_replace\" nil))\n(defmacro _natives (. names)\n  (cons \'begin\n        (_list_map\n          names\n          (lambda (name)\n            `(def ,name (bind ,(_string_replace (str name) \".\" \"_\") nil))))))\n\n// An iterator operation takes its destination last. A call that omits it\n// gets a fresh Iter, allocated in the current Scope; a call with explicit\n// storage passes it. The REPL binds lowered iterator calls the same way.\n(defun C.iterator.call (explicit arity)\n  (let ((fresh (bind \"Iter_new\" nil)))\n    (lambda (. arguments)\n      (apply explicit\n             (if (eq? (length arguments) arity)\n                 (append arguments (list (fresh)))\n                 arguments)))))\n\n// List\n\n(_natives List.concat List.getindex List.last List.index List.contains\n  List.assoc List.get\n  List.array List.sort List.map List.map2 List.sort_by List.sort_with\n  List.zip_with List.foldl List.unique List.sublis List.flatten\n  List.flatten_all List.nth_cdr List.tail List.head List.subseq List.getslice\n  List.hash List.compare List.replace List.match_replace List.truth\n  List.listchar List.listshort List.listint List.listfloat List.listdbl\n  List.liststring List.listsymbol List.cdddr List.cddddr)\n(def List_concat List.concat)\n(def List.filter (bind \"Lisp_List_filter\" nil))\n(def List.any    (bind \"Lisp_List_any\" nil))\n(def List.all    (bind \"Lisp_List_all\" nil))\n(def List.find   (bind \"Lisp_List_find\" nil))\n(def List.iter   (C.iterator.call (bind \"List_iter_into\" nil) 1))\n\n// Array\n\n(_natives Array.new Array.len Array.push Array.getindex Array.setindex\n  Array.take_last Array.shift Array.unshift Array.insert Array.remove\n  Array.index Array.contains Array.count Array.join Array.list Array.map\n  Array.map2 Array.sort_by Array.sort_with Array.foldl Array.copy\n  Array.getslice Array.concat Array.reverse Array.compare Array.sort\n  Array.equal Array.truth Array.capacity Array.remslice\n  Array.setslice Array.splice Array.updateindex Array.postfixindex\n  Array.clear Array.heap_push Array.heapify Array.heap_pop Array.pop\n  Array.resize Array.truncate)\n(def Array.find (bind \"Lisp_Array_find\" nil))\n(def Array.iter (C.iterator.call (bind \"Array_iter_into\" nil) 1))\n\n// Map\n\n(_natives Map.new Map.len Map.get Map.getindex Map.setindex Map.contains\n  Map.del Map.getdefault Map.setdefault Map.list Map.copy Map.merge\n  Map.compare Map.equal Map.truth Map.new_capacity Map.updateindex\n  Map.postfixindex Map.set Map.get_hashed)\n(def Map.iter      (C.iterator.call (bind \"Map_iter_into\" nil) 1))\n(def Map.keys      (C.iterator.call (bind \"Map_keys_into\" nil) 1))\n(def Map.enumerate (C.iterator.call (bind \"Map_enumerate_into\" nil) 1))\n\n// String\n\n(_natives String.len String.format String.find String.rfind String.count\n  String.contains String.startswith String.endswith String.getindex\n  String.getslice String.add String.lower String.upper String.capitalize\n  String.repeat String.replace String.join String.split String.split_lines\n  String.partition String.rpartition String.find_all String.remove_prefix\n  String.remove_suffix String.escape String.unescape String.contains_digit\n  String.is_alpha String.is_alpha_under String.is_digit String.is_alnum\n  String.is_alnum_under String.is_identifier String.is_space String.is_lower\n  String.is_lower_under String.is_upper String.is_upper_under String.compare\n  String.hash String.symbol String.dedent String.keep String.reject\n  String.squeeze String.pad_left String.pad_right String.pad_center\n  String.new_fill String.find_within String.replace_n String.split_n\n  String.map String.intern String.parse String.parse_char String.withindex\n  String.truth String.sha256)\n(def String_format String.format)\n(def String.strip   (bind \"lisp_string_strip\" nil))\n(def String.lstrip  (bind \"lisp_string_lstrip\" nil))\n(def String.rstrip  (bind \"lisp_string_rstrip\" nil))\n(def String.filter  (bind \"Lisp_String_filter\" nil))\n(def String.new_len (bind \"_string_new_len\" nil))\n(def String.iter    (C.iterator.call (bind \"String_iter_into\" nil) 1))\n\n// Iter\n\n(_natives Iter.foldl Iter.next Iter.min Iter.max Iter.list Iter.array\n  Iter.count Iter.sum Iter.product)\n(def Iter.filter (bind \"Lisp_Iter_filter\" nil))\n(def Iter.any    (bind \"Lisp_Iter_any\" nil))\n(def Iter.all    (bind \"Lisp_Iter_all\" nil))\n(def Iter.find   (bind \"Lisp_Iter_find\" nil))\n(def Var.iter (C.iterator.call (bind \"Var_iter_into\" nil) 1))\n(def range\n  (let ((call (C.iterator.call (bind \"range_into\" nil) 3)))\n    (lambda (. arguments)\n      (apply call\n        (cond ((eq? (length arguments) 1) (list 0 (car arguments) 1))\n              ((eq? (length arguments) 2) (append arguments (list 1)))\n              (true arguments))))))\n(def Iter.map (C.iterator.call (bind \"Iter_map_into\" nil) 2))\n(def Iter.zip (C.iterator.call (bind \"Iter_zip_into\" nil) 2))\n(def Iter.zip_with (C.iterator.call (bind \"Iter_zip_with_into\" nil) 3))\n(def Iter.map2 (C.iterator.call (bind \"Iter_map2_into\" nil) 3))\n(def Iter.chain (C.iterator.call (bind \"Iter_chain_into\" nil) 2))\n(def Iter.enumerate (C.iterator.call (bind \"Iter_enumerate_into\" nil) 2))\n(def Iter.repeat (C.iterator.call (bind \"Iter_repeat_into\" nil) 2))\n(def Iter.head (C.iterator.call (bind \"Iter_head_into\" nil) 2))\n(def Iter.accumulate (C.iterator.call (bind \"Iter_accumulate_into\" nil) 2))\n(def Iter.scan (C.iterator.call (bind \"Iter_scan_into\" nil) 3))\n(def Iter.unique (C.iterator.call (bind \"Iter_unique_into\" nil) 1))\n\n// Var and Symbol\n\n(_natives Var.tag Var.kind Var.is Var.parse Var.convert Var.integer\n  Var.floating Var.is_null Var.is_void Var.list Var.array Var.map Var.string\n  Var.symbol Var.char Var.short Var.int Var.long Var.long_long Var.unsigned\n  Var.ushort Var.uchar Var.uint Var.ulong Var.ulong_long Var.float Var.double\n  Var.long_double Var.long_value Var.ulong_value Var.long_long_value\n  Var.ulong_long_value Var.long_double_value Var.compare Var.contains\n  Var.hash Var.same Var.is_atom Var.is_atom_binder Var.is_binder\n  Var.is_list_binder Var.is_match_op Var.is_floating Var.is_integer\n  Var.is_pointer Var.is_reference Var.is_object Var.is_wide Var.is_nil\n  Var.add Var.sub Var.mul Var.div Var.mod Var.neg Var.truth Var.setindex\n  Var.updateindex Var.postfixindex Var.listchar Var.listshort Var.listint\n  Var.listfloat Var.listdbl Var.liststring Var.listsymbol Var.cdddr\n  Var.cddddr Var.json Var.pretty_json Var.clone_wide Var.getindex Var.null)\n(_natives Symbol.len Symbol.str Symbol.compare Symbol.first Symbol.last)\n(def Symbol.new_len (bind \"_symbol_new_len\" nil))\n(def Symbol.parse   (bind \"_symbol_parse\" nil))\n\n// A compound selector `List.cxxr` or `Var.cxxr` applies the car and cdr\n// steps its name spells, right to left. The steps read raw slots so\n// exhaustion keeps `void` distinct from `nil`. The source declarations\n// remain in the optional list-selectors module.\n(defun _selector_car (value)\n  (if (= (Var.is_void value) 1) value (car value)))\n(defun _selector_cdr (value)\n  (if (= (Var.is_void value) 1) nil (cdr value)))\n(defun _selector_steps (spelling index last)\n  (cond ((= index last) \'value)\n        (true\n          (cons (cond ((equal? (substring spelling index (+ index 1)) \"a\")\n                       \'_selector_car)\n                      (true \'_selector_cdr))\n                (cons (_selector_steps spelling (+ index 1) last) nil)))))\n(defmacro _selectors (. names)\n  (cons \'begin\n        (_list_map\n          names\n          (lambda (name)\n            `(def ,name\n               (lambda (value)\n                 ,(_selector_steps\n                    (str name)\n                    (+ (String.find (str name) \".\") 2)\n                    (- (string-length (str name)) 1))))))))\n(_selectors List.caaaar List.caaadr List.caaar List.caadar List.caaddr\n  List.caadr List.cadaar List.cadadr List.cadar List.caddar List.cadddr\n  List.cdaaar List.cdaadr List.cdaar List.cdadar List.cdaddr List.cdadr\n  List.cdar List.cddaar List.cddadr List.cddar List.cdddar)\n(_selectors Var.caaaar Var.caaadr Var.caaar Var.caadar Var.caaddr Var.caadr\n  Var.cadaar Var.cadadr Var.cadar Var.caddar Var.cadddr Var.cdaaar\n  Var.cdaadr Var.cdaar Var.cdadar Var.cdaddr Var.cdadr Var.cdar Var.cddaar\n  Var.cddadr Var.cddar Var.cdddar)\n");
-  _173 = Symbol_var(1473096);
-  _174 = cons(_173, NULL);
-  _175 = List_var(_174);
-  _176 = cons(_175, NULL);
+  _143 = cons(_142, _109);
+  _144 = String_new("Iter_any");
+  _145 = cons(_110, _32);
+  _146 = List_var(_145);
+  _147 = cons(_146, NULL);
+  _148 = cons(_12, _147);
+  _149 = List_var(_148);
+  _150 = cons(_149, _42);
+  _151 = String_new("Iter_all");
+  _152 = String_new("Iter_foldl");
+  _153 = cons(_110, _56);
+  _154 = List_var(_153);
+  _155 = cons(_154, NULL);
+  _156 = cons(_12, _155);
+  _157 = List_var(_156);
+  _158 = cons(_157, _26);
+  _159 = String_new("Iter_find");
+  _160 = cons(_149, _26);
+  _161 = String_new("Lisp_List_filter");
+  _162 = String_new("Lisp_List_any");
+  _163 = String_new("Lisp_List_all");
+  _164 = String_new("Lisp_List_find");
+  _165 = String_new("Lisp_Array_find");
+  _166 = String_new("Lisp_String_filter");
+  _167 = String_new("Lisp_Iter_filter");
+  _168 = cons(_149, _109);
+  _169 = String_new("Lisp_Iter_any");
+  _170 = String_new("Lisp_Iter_all");
+  _171 = String_new("Lisp_Iter_find");
+  _172 = String_new("Lisp iterator callback");
+  _173 = String_new("Lisp callback");
+  _174 = List_var(_56);
+  _175 = cons(_174, NULL);
+  _176 = cons(_12, _175);
   _177 = List_var(_176);
-  _178 = cons(_177, NULL);
-  _179 = cons(_11, _178);
-  _180 = List_var(_179);
-  _181 = cons(_180, _18);
-  _182 = String_new("=");
-  _183 = String_new("<");
-  _184 = String_new("<=");
-  _185 = String_new(">");
-  _186 = String_new(">=");
+  _178 = cons(_177, _26);
+  _179 = List_var(_32);
+  _180 = cons(_179, NULL);
+  _181 = cons(_12, _180);
+  _182 = List_var(_181);
+  _183 = cons(_182, _26);
+  _184 = String_new("// x2c Lisp standard environment\n\n(def nil ())\n(def true \'true)\n(def false nil)\n\n// Native value and list boundary\n\n(def car (bind \"Var_car\" nil))\n(def cdr (bind \"Var_cdr\" nil))\n(def cons (bind \"Var_cons\" nil))\n(def atom? (bind \"lisp_atom\" nil))\n(def pair? (bind \"lisp_pair\" nil))\n(def list? (bind \"lisp_list\" nil))\n(def eq? (bind \"lisp_eq\" nil))\n(def type (bind \"lisp_type\" nil))\n(def number? (bind \"lisp_number\" nil))\n(def string? (bind \"lisp_string\" nil))\n(def symbol? (bind \"lisp_symbol\" nil))\n(def procedure? (bind \"lisp_procedure\" nil))\n(def reverse (bind \"lisp_reverse\" nil))\n(def length (bind \"lisp_len\" nil))\n(def ref (bind \"Var_getindex\" nil))\n(def get ref)\n(def keys (bind \"lisp_keys\" nil))\n(def values (bind \"lisp_values\" nil))\n(def contains? (bind \"lisp_contains\" nil))\n(def array? (bind \"lisp_array\" nil))\n(def map? (bind \"lisp_map_p\" nil))\n(def _match (bind \"List_match\" nil))\n(def match-replace (bind \"lisp_match_replace\" nil))\n(def search (bind \"List_search\" nil))\n(def _search-replace (bind \"List_search_replace\" nil))\n\n// Native number and text boundary\n\n(def _add (bind \"lisp_add\" nil))\n(def _binary (bind \"Var_binary\" nil))\n(def _compare (bind \"lisp_compare\" nil))\n(def str (bind \"lisp_str\" nil))\n(def repr (bind \"lisp_repr\" nil))\n(def string-length (bind \"String_len\" nil))\n(def _string-append (bind \"lisp_string_append\" nil))\n(def substring (bind \"lisp_substring\" nil))\n(def string-downcase (bind \"lisp_string_downcase\" nil))\n\n// Definition and control vocabulary\n\n(def defmacro\n  (macro (name params body)\n    `(def ,name (macro ,params ,body))))\n\n(defmacro defun (name params body)\n  `(def ,name (lambda ,params ,body)))\n\n(defmacro if (test ontrue onfalse)\n  `(cond (,test ,ontrue) (true ,onfalse)))\n\n(defun list (. values) values)\n(def equal? eq?)\n\n(defmacro and (. forms)\n  (if (null? forms)\n      true\n      (if (null? (cdr forms))\n          (car forms)\n          `(if ,(car forms) (and ,@(cdr forms)) false))))\n\n(defmacro or (. forms)\n  (if (null? forms)\n      false\n      (if (null? (cdr forms))\n          (car forms)\n          `((lambda (_or_value)\n              (if _or_value _or_value (or ,@(cdr forms))))\n            ,(car forms)))))\n\n(def begin (bind \"lisp_begin\" nil))\n(def append (bind \"lisp_append\" nil))\n\n// These nine are variadic, and a variadic lambda cannot be prepared, so\n// written in Lisp they would pull every arithmetic call in a compiled\n// body back onto the evaluator.\n\n(def + (bind \"lisp_plus\" nil))\n(def - (bind \"lisp_minus\" nil))\n(def * (bind \"lisp_times\" nil))\n(def / (bind \"lisp_divide\" nil))\n\n(def = (bind \"lisp_eq_chain\" nil))\n(def < (bind \"lisp_lt_chain\" nil))\n(def <= (bind \"lisp_le_chain\" nil))\n(def > (bind \"lisp_gt_chain\" nil))\n(def >= (bind \"lisp_ge_chain\" nil))\n\n(def string-append (bind \"lisp_string_append_all\" nil))\n\n(defmacro let (bindings body)\n  `((lambda ,(map car bindings) ,body) ,@(map cadr bindings)))\n\n(defmacro let* (bindings body)\n  (if (null? bindings)\n      body\n      `(let (,(car bindings)) (let* ,(cdr bindings) ,body))))\n\n// Tries each clause\'s pattern against subject in order and evaluates the\n// first body whose pattern matches, with that pattern\'s binders in scope.\n// A final (else body) clause runs when nothing matched.\n(defmacro match-case (subject . clauses)\n  (foldl\n    (lambda (rest clause)\n      (if (equal? (car clause) \'else) (cadr clause)\n        `(let ((_match-case-subject ,subject))\n           (let ((_match-case-bindings\n                   (match _match-case-subject \',(car clause))))\n             (cond (_match-case-bindings\n                     (let ,(_binder-lets \'_match-case-bindings\n                                         (_binders (car clause)))\n                       ,(cadr clause)))\n                   (true ,rest))))))\n    nil\n    (reverse clauses)))\n\n// Short aliases for common operations\n\n(def add _add)\n(def len length)\n(def lower string-downcase)\n\n// Standard algorithms from lib/lisp-targets/algorithms.x.\n\n(def last (bind \"lisp_last\" nil))\n(def member (bind \"lisp_member\" nil))\n(def assoc (bind \"lisp_assoc\" nil))\n(def not (bind \"lisp_not\" nil))\n(def null? (bind \"lisp_null\" nil))\n(def sub (bind \"lisp_sub\" nil))\n(def mul (bind \"lisp_mul\" nil))\n(def div (bind \"lisp_div\" nil))\n(def mod (bind \"lisp_mod\" nil))\n(def % mod)\n(def caar (bind \"lisp_caar\" nil))\n(def cadr (bind \"lisp_cadr\" nil))\n(def cdar (bind \"lisp_cdar\" nil))\n(def cddr (bind \"lisp_cddr\" nil))\n(def caaar (bind \"lisp_caaar\" nil))\n(def caadr (bind \"lisp_caadr\" nil))\n(def cadar (bind \"lisp_cadar\" nil))\n(def caddr (bind \"lisp_caddr\" nil))\n(def cdaar (bind \"lisp_cdaar\" nil))\n(def cdadr (bind \"lisp_cdadr\" nil))\n(def cddar (bind \"lisp_cddar\" nil))\n(def cdddr (bind \"lisp_cdddr\" nil))\n(def match (bind \"lisp_match\" nil))\n(def bound (bind \"lisp_bound\" nil))\n(def search-replace (bind \"lisp_search_replace\" nil))\n(def binder? (bind \"lisp_binder\" nil))\n(def _binders (bind \"lisp_binders\" nil))\n(def _binder-lets (bind \"lisp_binder_lets\" nil))\n\n// Keep the original binding names available to existing programs.\n(def List_car car)\n(def List_cdr cdr)\n(def Var_cons cons)\n(def List_reverse (bind \"List_reverse\" nil))\n\n(def _map-items (bind \"lisp_map_items\" nil))\n(def _filter-items (bind \"lisp_filter_items\" nil))\n(def _fold-items (bind \"lisp_fold_items\" nil))\n(defun map (procedure values)\n  (if (equal? values nil) nil (_map-items procedure values)))\n(defun filter (procedure values)\n  (if (equal? values nil) nil (_filter-items procedure values)))\n(defun foldl (procedure initial values)\n  (if (equal? values nil) initial (_fold-items procedure initial values)))\n(def reduce foldl)\n\n// File operations and recursive list algorithms\n\n(def read-file (bind \"lisp_read_file\" nil))\n(def write-file (bind \"lisp_write_file\" nil))\n\n(def sort (bind \"List_sort\" nil))\n(def List_sort sort)\n\n(defun fib (value)\n  (if (or (= value 0) (= value 1))\n      value\n      (+ (fib (- value 2)) (fib (- value 1)))))\n\n(defun subst (replacement target tree)\n  (if (atom? tree)\n      (if (equal? tree target) replacement tree)\n      (cons (subst replacement target (car tree))\n            (subst replacement target (cdr tree)))))\n\n// x2c value operations\n//\n// A Lisp value is an x2c Var: a Lisp list is a List, a Lisp string is a\n// String, a quoted name is a Symbol. These names are the library\'s own\n// operations over those types, so a macro and the program it generates\n// compute with the same List, String, Map, and Array.\n//\n// The Lisp core keeps its own spellings for cons-cell and text work:\n// `car`, `cdr`, `cons`, `length`, `reverse`, `string-append`, `substring`,\n// `lower`, `str`, and `repr` are unchanged and reach the same code.\n\n// Each `Owner.member` named here binds the library operation\n// `Owner_member`; the few that bind another native are defined by hand.\n// A Lisp macro expands again at each call, so the generators below call\n// `cond` and native operations rather than `if`, `let`, or `map`.\n(def _list_map (bind \"List_map\" nil))\n(def _string_replace (bind \"String_replace\" nil))\n(defmacro _natives (. names)\n  (cons \'begin\n        (_list_map\n          names\n          (lambda (name)\n            `(def ,name (bind ,(_string_replace (str name) \".\" \"_\") nil))))))\n\n// An iterator operation takes its destination last. A call that omits it\n// gets a fresh Iter, allocated in the current Scope; a call with explicit\n// storage passes it. The REPL binds lowered iterator calls the same way.\n(defun C.iterator.call (explicit arity)\n  (let ((fresh (bind \"Iter_new\" nil)))\n    (lambda (. arguments)\n      (apply explicit\n             (if (eq? (length arguments) arity)\n                 (append arguments (list (fresh)))\n                 arguments)))))\n\n// List\n\n(_natives List.concat List.getindex List.last List.index List.contains\n  List.assoc List.get\n  List.array List.sort List.map List.map2 List.sort_by List.sort_with\n  List.zip_with List.foldl List.unique List.sublis List.flatten\n  List.flatten_all List.nth_cdr List.tail List.head List.subseq List.getslice\n  List.hash List.compare List.replace List.match_replace List.truth\n  List.listchar List.listshort List.listint List.listfloat List.listdbl\n  List.liststring List.listsymbol List.cdddr List.cddddr)\n(def List_concat List.concat)\n(def List.filter (bind \"Lisp_List_filter\" nil))\n(def List.any    (bind \"Lisp_List_any\" nil))\n(def List.all    (bind \"Lisp_List_all\" nil))\n(def List.find   (bind \"Lisp_List_find\" nil))\n(def List.iter   (C.iterator.call (bind \"List_iter_into\" nil) 1))\n\n// Array\n\n(_natives Array.new Array.len Array.push Array.getindex Array.setindex\n  Array.take_last Array.shift Array.unshift Array.insert Array.remove\n  Array.index Array.contains Array.count Array.join Array.list Array.map\n  Array.map2 Array.sort_by Array.sort_with Array.foldl Array.copy\n  Array.getslice Array.concat Array.reverse Array.compare Array.sort\n  Array.equal Array.truth Array.capacity Array.remslice\n  Array.setslice Array.splice Array.updateindex Array.postfixindex\n  Array.clear Array.heap_push Array.heapify Array.heap_pop Array.pop\n  Array.resize Array.truncate)\n(def Array.find (bind \"Lisp_Array_find\" nil))\n(def Array.iter (C.iterator.call (bind \"Array_iter_into\" nil) 1))\n\n// Map\n\n(_natives Map.new Map.len Map.get Map.getindex Map.setindex Map.contains\n  Map.del Map.getdefault Map.setdefault Map.list Map.copy Map.merge\n  Map.compare Map.equal Map.truth Map.new_capacity Map.updateindex\n  Map.postfixindex Map.set Map.get_hashed)\n(def Map.iter      (C.iterator.call (bind \"Map_iter_into\" nil) 1))\n(def Map.keys      (C.iterator.call (bind \"Map_keys_into\" nil) 1))\n(def Map.enumerate (C.iterator.call (bind \"Map_enumerate_into\" nil) 1))\n\n// String\n\n(_natives String.len String.format String.find String.rfind String.count\n  String.contains String.startswith String.endswith String.getindex\n  String.getslice String.add String.lower String.upper String.capitalize\n  String.repeat String.replace String.join String.split String.split_lines\n  String.partition String.rpartition String.find_all String.remove_prefix\n  String.remove_suffix String.escape String.unescape String.contains_digit\n  String.is_alpha String.is_alpha_under String.is_digit String.is_alnum\n  String.is_alnum_under String.is_identifier String.is_space String.is_lower\n  String.is_lower_under String.is_upper String.is_upper_under String.compare\n  String.hash String.symbol String.dedent String.keep String.reject\n  String.squeeze String.pad_left String.pad_right String.pad_center\n  String.new_fill String.find_within String.replace_n String.split_n\n  String.map String.intern String.parse String.parse_char String.withindex\n  String.truth String.sha256)\n(def String_format String.format)\n(def String.strip   (bind \"lisp_string_strip\" nil))\n(def String.lstrip  (bind \"lisp_string_lstrip\" nil))\n(def String.rstrip  (bind \"lisp_string_rstrip\" nil))\n(def String.filter  (bind \"Lisp_String_filter\" nil))\n(def String.new_len (bind \"_string_new_len\" nil))\n(def String.iter    (C.iterator.call (bind \"String_iter_into\" nil) 1))\n\n// Iter\n\n(_natives Iter.foldl Iter.next Iter.min Iter.max Iter.list Iter.array\n  Iter.count Iter.sum Iter.product)\n(def Iter.filter (bind \"Lisp_Iter_filter\" nil))\n(def Iter.any    (bind \"Lisp_Iter_any\" nil))\n(def Iter.all    (bind \"Lisp_Iter_all\" nil))\n(def Iter.find   (bind \"Lisp_Iter_find\" nil))\n(def Var.iter (C.iterator.call (bind \"Var_iter_into\" nil) 1))\n(def range\n  (let ((call (C.iterator.call (bind \"range_into\" nil) 3)))\n    (lambda (. arguments)\n      (apply call\n        (cond ((eq? (length arguments) 1) (list 0 (car arguments) 1))\n              ((eq? (length arguments) 2) (append arguments (list 1)))\n              (true arguments))))))\n(def Iter.map (C.iterator.call (bind \"Iter_map_into\" nil) 2))\n(def Iter.zip (C.iterator.call (bind \"Iter_zip_into\" nil) 2))\n(def Iter.zip_with (C.iterator.call (bind \"Iter_zip_with_into\" nil) 3))\n(def Iter.map2 (C.iterator.call (bind \"Iter_map2_into\" nil) 3))\n(def Iter.chain (C.iterator.call (bind \"Iter_chain_into\" nil) 2))\n(def Iter.enumerate (C.iterator.call (bind \"Iter_enumerate_into\" nil) 2))\n(def Iter.repeat (C.iterator.call (bind \"Iter_repeat_into\" nil) 2))\n(def Iter.head (C.iterator.call (bind \"Iter_head_into\" nil) 2))\n(def Iter.accumulate (C.iterator.call (bind \"Iter_accumulate_into\" nil) 2))\n(def Iter.scan (C.iterator.call (bind \"Iter_scan_into\" nil) 3))\n(def Iter.unique (C.iterator.call (bind \"Iter_unique_into\" nil) 1))\n\n// Var and Symbol\n\n(_natives Var.tag Var.kind Var.is Var.parse Var.convert Var.integer\n  Var.floating Var.is_null Var.is_void Var.list Var.array Var.map Var.string\n  Var.symbol Var.char Var.short Var.int Var.long Var.long_long Var.unsigned\n  Var.ushort Var.uchar Var.uint Var.ulong Var.ulong_long Var.float Var.double\n  Var.long_double Var.long_value Var.ulong_value Var.long_long_value\n  Var.ulong_long_value Var.long_double_value Var.compare Var.contains\n  Var.hash Var.same Var.is_atom Var.is_atom_binder Var.is_binder\n  Var.is_list_binder Var.is_match_op Var.is_floating Var.is_integer\n  Var.is_pointer Var.is_reference Var.is_object Var.is_wide Var.is_nil\n  Var.add Var.sub Var.mul Var.div Var.mod Var.neg Var.truth Var.setindex\n  Var.updateindex Var.postfixindex Var.listchar Var.listshort Var.listint\n  Var.listfloat Var.listdbl Var.liststring Var.listsymbol Var.cdddr\n  Var.cddddr Var.json Var.pretty_json Var.clone_wide Var.getindex Var.null)\n(_natives Symbol.len Symbol.str Symbol.compare Symbol.first Symbol.last)\n(def Symbol.new_len (bind \"_symbol_new_len\" nil))\n(def Symbol.parse   (bind \"_symbol_parse\" nil))\n\n// A compound selector `List.cxxr` or `Var.cxxr` applies the car and cdr\n// steps its name spells, right to left. The steps read raw slots so\n// exhaustion keeps `void` distinct from `nil`. The source declarations\n// remain in the optional list-selectors module.\n(defun _selector_car (value)\n  (if (= (Var.is_void value) 1) value (car value)))\n(defun _selector_cdr (value)\n  (if (= (Var.is_void value) 1) nil (cdr value)))\n(defun _selector_steps (spelling index last)\n  (cond ((= index last) \'value)\n        (true\n          (cons (cond ((equal? (substring spelling index (+ index 1)) \"a\")\n                       \'_selector_car)\n                      (true \'_selector_cdr))\n                (cons (_selector_steps spelling (+ index 1) last) nil)))))\n(defmacro _selectors (. names)\n  (cons \'begin\n        (_list_map\n          names\n          (lambda (name)\n            `(def ,name\n               (lambda (value)\n                 ,(_selector_steps\n                    (str name)\n                    (+ (String.find (str name) \".\") 2)\n                    (- (string-length (str name)) 1))))))))\n(_selectors List.caaaar List.caaadr List.caaar List.caadar List.caaddr\n  List.caadr List.cadaar List.cadadr List.cadar List.caddar List.cadddr\n  List.cdaaar List.cdaadr List.cdaar List.cdadar List.cdaddr List.cdadr\n  List.cdar List.cddaar List.cddadr List.cddar List.cdddar)\n(_selectors Var.caaaar Var.caaadr Var.caaar Var.caadar Var.caaddr Var.caadr\n  Var.cadaar Var.cadadr Var.cadar Var.caddar Var.cadddr Var.cdaaar\n  Var.cdaadr Var.cdaar Var.cdadar Var.cdaddr Var.cdadr Var.cdar Var.cddaar\n  Var.cddadr Var.cddar Var.cdddar)\n\n\n// Optional standard library targets\n\n(_natives Json.parse Args.parse Random.uuid_v4\n  Url.parse Url.str Url.parse_query Url.format_query\n  Time.now Time.from_unix Time.parse Time.str Time.plus Time.since Time.compare\n  Time.unix_seconds Time.utc Time.local Time.format Time.format_local\n  Time.monotonic Time.sleep Duration.seconds Duration.total_seconds DateTime.str\n  String.base64_encode String.base64_decode String.base64_decode_bytes\n  String.hex_encode String.hex_decode String.hex_decode_bytes\n  String.percent_encode String.percent_decode\n  Path.extension Path.stem Path.basename Path.dirname Path.join Path.absolute\n  Path.is_file Path.is_dir Path.exists Path.is_executable Path.size\n  Path.modified_time Path.glob Path.glob_match Path.list_dir Path.make_dirs\n  Path.copy_file Path.move_to Path.remove_file Path.symlink_to Path.copy_tree\n  Path.remove_tree Path.read_text Path.write_text Path.temp_dir)\n(def Path.walk (C.iterator.call (bind \"Path_walk_into\" nil) 1))\n");
+  _185 = Symbol_var(1473096);
+  _186 = cons(_185, NULL);
+  _187 = List_var(_186);
+  _188 = cons(_187, NULL);
+  _189 = List_var(_188);
+  _190 = cons(_189, NULL);
+  _191 = cons(_12, _190);
+  _192 = List_var(_191);
+  _193 = cons(_192, _26);
+  _194 = String_new("=");
+  _195 = String_new("<");
+  _196 = String_new("<=");
+  _197 = String_new(">");
+  _198 = String_new(">=");
   _x2c_gensym_static_initialize_0();
   _x2c_gensym_static_initialize_1();
   _x2c_gensym_static_initialize_2();
@@ -1048,8 +1072,6 @@ static int List_try_next(List, List *, Var *);
 
 static FuncArg FuncArg_value(Var);
 
-Var Func_apply(Func, unsigned, const FuncArg *);
-
 int x2c_exception_claim(ExceptionFrame *);
 
 void xfree(void *);
@@ -1090,7 +1112,7 @@ static Var f8_evaluate____apply(Lisp lisp, Var callable, List raw, LispEnv env){
 
       }
       {
-        Var _x2c_gensym_return_value_4 = Func_apply(fn, argc, argv);
+        Var _x2c_gensym_return_value_4 = f8_evaluate____native_args(lisp, fn, argc, argv);
         {
           if(x2c_exception_claim(& _x2c_gensym_exception_frame_0)){
             if(argv != narrow) xfree(argv);
@@ -1793,7 +1815,7 @@ static Var f8_evaluate____call_native(Lisp lisp, Func fn, List values){
 
       }
       {
-        Var _x2c_gensym_return_value_14 = Func_apply(fn, argc, argv);
+        Var _x2c_gensym_return_value_14 = f8_evaluate____native_args(lisp, fn, argc, argv);
         {
           if(x2c_exception_claim(& _x2c_gensym_exception_frame_1)){
             if(argv != narrow) xfree(argv);
@@ -1824,19 +1846,62 @@ static Var f8_evaluate____call_native(Lisp lisp, Func fn, List values){
 
 }
 
+List Var_list(Var);
+
+List Func_signature(Func);
+
+Var Func_apply(Func, unsigned, const FuncArg *);
+
+static Var f8_evaluate____native_args(Lisp lisp, Func fn, unsigned count, FuncArg * args){
+  for(unsigned i = 0;  i < count;  i ++){
+    Var value = args[i].data.value;
+    if(! Var_is_row(value, 9, 7, 3)) continue;
+    List parameters = Var_list_payload(List_cadr(Var_list(List_car(Func_signature(fn)))));
+    if(x2c_var_equal_lane(List_getindex(parameters, i), List_var(_11))) args[i] = FuncArg_value(Func_var(f8_evaluate____lisp_lambda_func(lisp, value)));
+  }
+  return Func_apply(fn, count, args);
+}
+
+Func Func_new_context(FuncAdapter, List, const void *, size_t);
+
+static Func f8_evaluate____lisp_lambda_func(Lisp lisp, Var value){
+  f8_evaluate___LispCallback state ={
+    lisp, value
+  }
+  ;
+  return Func_new_context(f8_evaluate____call_rest, _27, & state, sizeof state);
+}
+
+const void * Func_context(Func);
+
+static Var f8_evaluate____call_rest(Func fn, const FuncArg * args){
+  const f8_evaluate___LispCallback * state = Func_context(fn);
+  if(x2c_lisp_active != state -> session){
+    Var _x2c_gensym_literal_part_16 = String_var(String_new("Lisp callback"));
+    Var _x2c_gensym_literal_part_17 = String_var(String_join(NULL, cons(String_var(String_new("wrong session")), NULL)));
+    {
+      static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____call_rest",.line = 562,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_20, 4477477457162, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_16, Symbol_var(1218550748), _x2c_gensym_literal_part_17);
+      __builtin_unreachable();
+    }
+
+  }
+  return _apply_values(state -> session, state -> callable, Var_list_payload(args[0].data.value));
+}
+
 static Var f8_evaluate____special_quote(List args){
-  f8_evaluate____arity(args, 1, _9);
+  f8_evaluate____arity(args, 1, _28);
   return List_car(args);
 }
 
 static List f8_evaluate____cond_clause(Var clause){
   if(! Var_is_row(clause, 9, 7, 4)){
-    Var _x2c_gensym_literal_part_16 = String_var(String_join(NULL, cons(String_var(String_new("cond")), NULL)));
-    Var _x2c_gensym_literal_part_17 = clause;
-    Var _x2c_gensym_literal_part_18 = String_var(String_join(NULL, cons(String_var(String_new("List")), NULL)));
+    Var _x2c_gensym_literal_part_18 = String_var(String_join(NULL, cons(String_var(String_new("cond")), NULL)));
+    Var _x2c_gensym_literal_part_19 = clause;
+    Var _x2c_gensym_literal_part_20 = String_var(String_join(NULL, cons(String_var(String_new("List")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____cond_clause",.line = 544,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_20, 4477479911782, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_16, Symbol_var(46228810), _x2c_gensym_literal_part_17, Symbol_var(1510312), _x2c_gensym_literal_part_18);
+      static const X2CErrorSite _x2c_gensym_error_site_21 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____cond_clause",.line = 574,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_21, 4477479911782, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_18, Symbol_var(46228810), _x2c_gensym_literal_part_19, Symbol_var(1510312), _x2c_gensym_literal_part_20);
       __builtin_unreachable();
     }
 
@@ -1845,10 +1910,10 @@ static List f8_evaluate____cond_clause(Var clause){
   if(List_len(pair) != 2){
     int actual = List_len(pair);
     {
-      Var _x2c_gensym_literal_part_19 = String_var(String_join(NULL, cons(String_var(String_new("cond-clause")), NULL)));
+      Var _x2c_gensym_literal_part_21 = String_var(String_join(NULL, cons(String_var(String_new("cond-clause")), NULL)));
       {
-        static const X2CErrorSite _x2c_gensym_error_site_21 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____cond_clause",.line = 548,.runtime = 1};
-        x2c_error_raise_n(& _x2c_gensym_error_site_21, 4477439593778, 4, Symbol_var(34096809266140), _x2c_gensym_literal_part_19, Symbol_var(396221456712), int_var(2), Symbol_var(74754136), int_var(actual), Symbol_var(46228810), clause);
+        static const X2CErrorSite _x2c_gensym_error_site_22 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____cond_clause",.line = 578,.runtime = 1};
+        x2c_error_raise_n(& _x2c_gensym_error_site_22, 4477439593778, 4, Symbol_var(34096809266140), _x2c_gensym_literal_part_21, Symbol_var(396221456712), int_var(2), Symbol_var(74754136), int_var(actual), Symbol_var(46228810), clause);
         __builtin_unreachable();
       }
 
@@ -1868,8 +1933,8 @@ static Var f8_evaluate____make_lambda(Lisp lisp, List args, LispEnv env, int mac
   if(List_len(args) != 2 || ! Var_is_row(List_car(args), 9, 7, 4)){
     Symbol operation = macro ? 27335838 : 808259842;
     {
-      static const X2CErrorSite _x2c_gensym_error_site_22 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____make_lambda",.line = 566,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_22, 4372535886, 2, Symbol_var(34096809266140), Symbol_var(operation), Symbol_var(46228810), List_var(args));
+      static const X2CErrorSite _x2c_gensym_error_site_23 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____make_lambda",.line = 596,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_23, 4372535886, 2, Symbol_var(34096809266140), Symbol_var(operation), Symbol_var(46228810), List_var(args));
       __builtin_unreachable();
     }
 
@@ -1951,8 +2016,8 @@ static void f8_evaluate____free_form(f8_evaluate___FreeNames * f, Var form, List
   List items = Var_list_payload(form);
   if(! List_truth(items)) return;
   if(_x2c_stack_below((* f).lisp -> stack_floor)){
-    static const X2CErrorSite _x2c_gensym_error_site_23 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____free_form",.line = 598,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_23, 214157780846806, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("eval")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_24 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____free_form",.line = 628,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_24, 214157780846806, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("eval")), NULL))));
     __builtin_unreachable();
   }
   if(depth < 0) f8_evaluate____all(&((* f)), items, bound, depth);
@@ -2051,10 +2116,10 @@ static List f8_evaluate____value_list(const Var * values, int count){
   List args = NULL;
   for(int i = count - 1;  i >= 0;  i --){
     if(Var_is_void(values[i])){
-      Var _x2c_gensym_literal_part_20 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
+      Var _x2c_gensym_literal_part_22 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
       {
-        static const X2CErrorSite _x2c_gensym_error_site_24 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____value_list",.line = 676,.runtime = 1};
-        x2c_error_raise_n(& _x2c_gensym_error_site_24, 48270474208, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_20, Symbol_var(19800432), int_var(i));
+        static const X2CErrorSite _x2c_gensym_error_site_25 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____value_list",.line = 706,.runtime = 1};
+        x2c_error_raise_n(& _x2c_gensym_error_site_25, 48270474208, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_22, Symbol_var(19800432), int_var(i));
         __builtin_unreachable();
       }
 
@@ -2074,10 +2139,10 @@ static void f8_evaluate____bind_params(Scope * frame, Lambda lambda, List args, 
     Var name = List_car(p);
     if(Var_is_atom(name) && String_equal(Var_str(name), _8)){
       if(! List_truth(List_cdr(p))){
-        Var _x2c_gensym_literal_part_21 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
+        Var _x2c_gensym_literal_part_23 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
         {
-          static const X2CErrorSite _x2c_gensym_error_site_25 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 690,.runtime = 1};
-          x2c_error_raise_n(& _x2c_gensym_error_site_25, 4372535886, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_21, Symbol_var(46228810), body);
+          static const X2CErrorSite _x2c_gensym_error_site_26 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 720,.runtime = 1};
+          x2c_error_raise_n(& _x2c_gensym_error_site_26, 4372535886, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_23, Symbol_var(46228810), body);
           __builtin_unreachable();
         }
 
@@ -2086,10 +2151,10 @@ static void f8_evaluate____bind_params(Scope * frame, Lambda lambda, List args, 
       return;
     }
     if(! List_truth(args)){
-      Var _x2c_gensym_literal_part_22 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
+      Var _x2c_gensym_literal_part_24 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
       {
-        static const X2CErrorSite _x2c_gensym_error_site_26 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 694,.runtime = 1};
-        x2c_error_raise_n(& _x2c_gensym_error_site_26, 4477439593778, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_22, Symbol_var(46228810), body);
+        static const X2CErrorSite _x2c_gensym_error_site_27 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 724,.runtime = 1};
+        x2c_error_raise_n(& _x2c_gensym_error_site_27, 4477439593778, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_24, Symbol_var(46228810), body);
         __builtin_unreachable();
       }
 
@@ -2098,10 +2163,10 @@ static void f8_evaluate____bind_params(Scope * frame, Lambda lambda, List args, 
     args = List_cdr(args);
   }
   if(List_truth(args)){
-    Var _x2c_gensym_literal_part_23 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
+    Var _x2c_gensym_literal_part_25 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_27 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 698,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_27, 4477439593778, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_23, Symbol_var(46228810), body);
+      static const X2CErrorSite _x2c_gensym_error_site_28 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 728,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_28, 4477439593778, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_25, Symbol_var(46228810), body);
       __builtin_unreachable();
     }
 
@@ -2111,10 +2176,10 @@ static void f8_evaluate____bind_params(Scope * frame, Lambda lambda, List args, 
 
 static void f8_evaluate____bind_values(LispEnv local, Lambda lambda, const Var * values, int count){
   if(count != List_len(lambda -> params)){
-    Var _x2c_gensym_literal_part_24 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
+    Var _x2c_gensym_literal_part_26 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_28 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_values",.line = 704,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_28, 4477439593778, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_24, Symbol_var(46228810), lambda -> body);
+      static const X2CErrorSite _x2c_gensym_error_site_29 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_values",.line = 734,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_29, 4477439593778, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_26, Symbol_var(46228810), lambda -> body);
       __builtin_unreachable();
     }
 
@@ -2144,17 +2209,17 @@ static int f8_evaluate____local_lookup(LispEnv env, Var name, Var * out){
 static void f8_evaluate____spend_call(Lisp lisp){
   if(lisp -> call_exhausted || ++ lisp -> call_steps > lisp -> call_step_max){
     if(lisp -> interrupted){
-      static const X2CErrorSite _x2c_gensym_error_site_29 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____spend_call",.line = 752,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_29, 20796606164008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL))));
+      static const X2CErrorSite _x2c_gensym_error_site_30 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____spend_call",.line = 782,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_30, 20796606164008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL))));
       __builtin_unreachable();
     }
     lisp -> call_exhausted = 1;
     {
-      Var _x2c_gensym_literal_part_25 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
-      Var _x2c_gensym_literal_part_26 = String_var(String_join(NULL, cons(String_var(String_new("steps")), NULL)));
+      Var _x2c_gensym_literal_part_27 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
+      Var _x2c_gensym_literal_part_28 = String_var(String_join(NULL, cons(String_var(String_new("steps")), NULL)));
       {
-        static const X2CErrorSite _x2c_gensym_error_site_30 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____spend_call",.line = 754,.runtime = 1};
-        x2c_error_raise_n(& _x2c_gensym_error_site_30, 214157780846806, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_25, Symbol_var(1218550748), _x2c_gensym_literal_part_26);
+        static const X2CErrorSite _x2c_gensym_error_site_31 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____spend_call",.line = 784,.runtime = 1};
+        x2c_error_raise_n(& _x2c_gensym_error_site_31, 214157780846806, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_27, Symbol_var(1218550748), _x2c_gensym_literal_part_28);
         __builtin_unreachable();
       }
 
@@ -2166,10 +2231,10 @@ static void f8_evaluate____spend_call(Lisp lisp){
 
 static void f8_evaluate____check_stack(Lisp lisp, Lambda lambda){
   if(_x2c_stack_below(lisp -> stack_floor)){
-    Var _x2c_gensym_literal_part_27 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
+    Var _x2c_gensym_literal_part_29 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_31 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____check_stack",.line = 759,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_31, 214157780846806, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_27, Symbol_var(46228810), lambda -> body);
+      static const X2CErrorSite _x2c_gensym_error_site_32 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____check_stack",.line = 789,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_32, 214157780846806, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_29, Symbol_var(46228810), lambda -> body);
       __builtin_unreachable();
     }
 
@@ -2194,8 +2259,8 @@ static void f8_evaluate____open_call_budget(Lisp lisp){
 static void f8_evaluate____arity(List args, int expected, String operation){
   int actual = List_len(args);
   if(actual != expected){
-    static const X2CErrorSite _x2c_gensym_error_site_32 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____arity",.line = 787,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_32, 4477439593778, 3, Symbol_var(34096809266140), String_var(operation), Symbol_var(396221456712), int_var(expected), Symbol_var(74754136), int_var(actual));
+    static const X2CErrorSite _x2c_gensym_error_site_33 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____arity",.line = 817,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_33, 4477439593778, 3, Symbol_var(34096809266140), String_var(operation), Symbol_var(396221456712), int_var(expected), Symbol_var(74754136), int_var(actual));
     __builtin_unreachable();
   }
 
@@ -2203,12 +2268,12 @@ static void f8_evaluate____arity(List args, int expected, String operation){
 
 static void f8_evaluate____string_argument(Var value, String operation){
   if(! Var_is_row(value, 11, 7, 1)){
-    Var _x2c_gensym_literal_part_28 = String_var(operation);
-    Var _x2c_gensym_literal_part_29 = Symbol_var(Var_kind(value));
-    Var _x2c_gensym_literal_part_30 = String_var(String_join(NULL, cons(String_var(String_new("String")), NULL)));
+    Var _x2c_gensym_literal_part_30 = String_var(operation);
+    Var _x2c_gensym_literal_part_31 = Symbol_var(Var_kind(value));
+    Var _x2c_gensym_literal_part_32 = String_var(String_join(NULL, cons(String_var(String_new("String")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_33 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____string_argument",.line = 792,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_33, 4477479911782, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_28, Symbol_var(74754136), _x2c_gensym_literal_part_29, Symbol_var(1510312), _x2c_gensym_literal_part_30);
+      static const X2CErrorSite _x2c_gensym_error_site_34 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____string_argument",.line = 822,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_34, 4477479911782, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_30, Symbol_var(74754136), _x2c_gensym_literal_part_31, Symbol_var(1510312), _x2c_gensym_literal_part_32);
       __builtin_unreachable();
     }
 
@@ -2218,12 +2283,12 @@ static void f8_evaluate____string_argument(Var value, String operation){
 
 static List f8_evaluate____list_argument(Var values){
   if(! Var_is_row(values, 9, 7, 4)){
-    Var _x2c_gensym_literal_part_31 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
-    Var _x2c_gensym_literal_part_32 = Symbol_var(Var_kind(values));
-    Var _x2c_gensym_literal_part_33 = String_var(String_join(NULL, cons(String_var(String_new("List")), NULL)));
+    Var _x2c_gensym_literal_part_33 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
+    Var _x2c_gensym_literal_part_34 = Symbol_var(Var_kind(values));
+    Var _x2c_gensym_literal_part_35 = String_var(String_join(NULL, cons(String_var(String_new("List")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_34 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____list_argument",.line = 798,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_34, 4477479911782, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_31, Symbol_var(74754136), _x2c_gensym_literal_part_32, Symbol_var(1510312), _x2c_gensym_literal_part_33);
+      static const X2CErrorSite _x2c_gensym_error_site_35 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____list_argument",.line = 828,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_35, 4477479911782, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_33, Symbol_var(74754136), _x2c_gensym_literal_part_34, Symbol_var(1510312), _x2c_gensym_literal_part_35);
       __builtin_unreachable();
     }
 
@@ -2233,11 +2298,11 @@ static List f8_evaluate____list_argument(Var values){
 
 _Noreturn static void f8_evaluate____not_procedure(Var callable){
   {
-    Var _x2c_gensym_literal_part_34 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
-    Var _x2c_gensym_literal_part_35 = Symbol_var(Var_kind(callable));
+    Var _x2c_gensym_literal_part_36 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
+    Var _x2c_gensym_literal_part_37 = Symbol_var(Var_kind(callable));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_35 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____not_procedure",.line = 803,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_35, 995692317464, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_34, Symbol_var(74754136), _x2c_gensym_literal_part_35);
+      static const X2CErrorSite _x2c_gensym_error_site_36 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____not_procedure",.line = 833,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_36, 995692317464, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_36, Symbol_var(74754136), _x2c_gensym_literal_part_37);
       __builtin_unreachable();
     }
 
@@ -2247,8 +2312,8 @@ _Noreturn static void f8_evaluate____not_procedure(Var callable){
 
 _Noreturn static Var f8_evaluate____bad_session(String operation){
   {
-    static const X2CErrorSite _x2c_gensym_error_site_36 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bad_session",.line = 813,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_36, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
+    static const X2CErrorSite _x2c_gensym_error_site_37 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bad_session",.line = 843,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_37, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }
 
@@ -2268,110 +2333,164 @@ static Func _native_target(String name){
 
 List List_map(List, Func);
 
-static List f6_native____list_map(List values, Var callable){
-  return List_map(values, f6_native____unary_callback(callable));
+static List f6_native____list_map(List _x2c_gensym_macro_a_0, Var _x2c_gensym_macro_fn_0){
+  return List_map(_x2c_gensym_macro_a_0, f6_native____unary_callback(_x2c_gensym_macro_fn_0));
 }
 
 List List_filter(List, Func);
 
-static List f6_native____list_filter(List values, Var callable){
-  return List_filter(values, f6_native____unary_callback(callable));
+static List f6_native____list_filter(List _x2c_gensym_macro_a_1, Var _x2c_gensym_macro_fn_1){
+  return List_filter(_x2c_gensym_macro_a_1, f6_native____unary_callback(_x2c_gensym_macro_fn_1));
 }
 
 int List_any(List, Func);
 
-static int f6_native____list_any(List values, Var callable){
-  return List_any(values, f6_native____unary_callback(callable));
+static int f6_native____list_any(List _x2c_gensym_macro_a_2, Var _x2c_gensym_macro_fn_2){
+  return List_any(_x2c_gensym_macro_a_2, f6_native____unary_callback(_x2c_gensym_macro_fn_2));
 }
 
 int List_all(List, Func);
 
-static int f6_native____list_all(List values, Var callable){
-  return List_all(values, f6_native____unary_callback(callable));
+static int f6_native____list_all(List _x2c_gensym_macro_a_3, Var _x2c_gensym_macro_fn_3){
+  return List_all(_x2c_gensym_macro_a_3, f6_native____unary_callback(_x2c_gensym_macro_fn_3));
 }
 
 List List_map2(List, List, Func);
 
-static List f6_native____list_map2(List left, List right, Var callable){
-  return List_map2(left, right, f6_native____binary_callback(callable));
+static List f6_native____list_map2(List _x2c_gensym_macro_a_4, List _x2c_gensym_macro_b_0, Var _x2c_gensym_macro_fn_4){
+  return List_map2(_x2c_gensym_macro_a_4, _x2c_gensym_macro_b_0, f6_native____binary_callback(_x2c_gensym_macro_fn_4));
 }
 
 List List_sort_by(List, Func);
 
-static List f6_native____list_sort_by(List values, Var callable){
-  return List_sort_by(values, f6_native____unary_callback(callable));
+static List f6_native____list_sort_by(List _x2c_gensym_macro_a_5, Var _x2c_gensym_macro_fn_5){
+  return List_sort_by(_x2c_gensym_macro_a_5, f6_native____unary_callback(_x2c_gensym_macro_fn_5));
 }
 
 List List_sort_with(List, Func);
 
-static List f6_native____list_sort_with(List values, Var callable){
-  return List_sort_with(values, f6_native____binary_callback(callable));
+static List f6_native____list_sort_with(List _x2c_gensym_macro_a_6, Var _x2c_gensym_macro_fn_6){
+  return List_sort_with(_x2c_gensym_macro_a_6, f6_native____binary_callback(_x2c_gensym_macro_fn_6));
 }
 
 List List_zip_with(List, List, Func);
 
-static List f6_native____list_zip_with(List left, List right, Var callable){
-  return List_zip_with(left, right, f6_native____binary_callback(callable));
+static List f6_native____list_zip_with(List _x2c_gensym_macro_a_7, List _x2c_gensym_macro_b_1, Var _x2c_gensym_macro_fn_7){
+  return List_zip_with(_x2c_gensym_macro_a_7, _x2c_gensym_macro_b_1, f6_native____binary_callback(_x2c_gensym_macro_fn_7));
 }
 
 Var List_foldl(List, Var, Func);
 
-static Var f6_native____list_foldl(List values, Var seed, Var callable){
-  return List_foldl(values, seed, f6_native____binary_callback(callable));
+static Var f6_native____list_foldl(List _x2c_gensym_macro_a_8, Var _x2c_gensym_macro_b_2, Var _x2c_gensym_macro_fn_8){
+  return List_foldl(_x2c_gensym_macro_a_8, _x2c_gensym_macro_b_2, f6_native____binary_callback(_x2c_gensym_macro_fn_8));
 }
 
 Var List_find(List, Func);
 
-static Var f6_native____list_find(List values, Var callable){
-  return List_find(values, f6_native____unary_callback(callable));
+static Var f6_native____list_find(List _x2c_gensym_macro_a_9, Var _x2c_gensym_macro_fn_9){
+  return List_find(_x2c_gensym_macro_a_9, f6_native____unary_callback(_x2c_gensym_macro_fn_9));
 }
 
 Array Array_map(Array, Func);
 
-static Array f6_native____array_map(Array values, Var callable){
-  return Array_map(values, f6_native____unary_callback(callable));
+static Array f6_native____array_map(Array _x2c_gensym_macro_a_10, Var _x2c_gensym_macro_fn_10){
+  return Array_map(_x2c_gensym_macro_a_10, f6_native____unary_callback(_x2c_gensym_macro_fn_10));
 }
 
 Array Array_map2(Array, Array, Func);
 
-static Array f6_native____array_map2(Array left, Array right, Var callable){
-  return Array_map2(left, right, f6_native____binary_callback(callable));
+static Array f6_native____array_map2(Array _x2c_gensym_macro_a_11, Array _x2c_gensym_macro_b_3, Var _x2c_gensym_macro_fn_11){
+  return Array_map2(_x2c_gensym_macro_a_11, _x2c_gensym_macro_b_3, f6_native____binary_callback(_x2c_gensym_macro_fn_11));
 }
 
 Array Array_sort_by(Array, Func);
 
-static Array f6_native____array_sort_by(Array values, Var callable){
-  return Array_sort_by(values, f6_native____unary_callback(callable));
+static Array f6_native____array_sort_by(Array _x2c_gensym_macro_a_12, Var _x2c_gensym_macro_fn_12){
+  return Array_sort_by(_x2c_gensym_macro_a_12, f6_native____unary_callback(_x2c_gensym_macro_fn_12));
 }
 
 Array Array_sort_with(Array, Func);
 
-static Array f6_native____array_sort_with(Array values, Var callable){
-  return Array_sort_with(values, f6_native____binary_callback(callable));
+static Array f6_native____array_sort_with(Array _x2c_gensym_macro_a_13, Var _x2c_gensym_macro_fn_13){
+  return Array_sort_with(_x2c_gensym_macro_a_13, f6_native____binary_callback(_x2c_gensym_macro_fn_13));
 }
 
 Var Array_foldl(Array, Var, Func);
 
-static Var f6_native____array_foldl(Array values, Var seed, Var callable){
-  return Array_foldl(values, seed, f6_native____binary_callback(callable));
+static Var f6_native____array_foldl(Array _x2c_gensym_macro_a_14, Var _x2c_gensym_macro_b_4, Var _x2c_gensym_macro_fn_14){
+  return Array_foldl(_x2c_gensym_macro_a_14, _x2c_gensym_macro_b_4, f6_native____binary_callback(_x2c_gensym_macro_fn_14));
 }
 
 Var Array_find(Array, Func);
 
-static Var f6_native____array_find(Array values, Var callable){
-  return Array_find(values, f6_native____unary_callback(callable));
+static Var f6_native____array_find(Array _x2c_gensym_macro_a_15, Var _x2c_gensym_macro_fn_15){
+  return Array_find(_x2c_gensym_macro_a_15, f6_native____unary_callback(_x2c_gensym_macro_fn_15));
 }
 
 String String_map(String, Func);
 
-static String f6_native____string_map(String value, Var callable){
-  return String_map(value, f6_native____unary_callback(callable));
+static String f6_native____string_map(String _x2c_gensym_macro_a_16, Var _x2c_gensym_macro_fn_16){
+  return String_map(_x2c_gensym_macro_a_16, f6_native____unary_callback(_x2c_gensym_macro_fn_16));
 }
 
 String String_filter(String, Func);
 
-static String f6_native____string_filter(String value, Var callable){
-  return String_filter(value, f6_native____unary_callback(callable));
+static String f6_native____string_filter(String _x2c_gensym_macro_a_17, Var _x2c_gensym_macro_fn_17){
+  return String_filter(_x2c_gensym_macro_a_17, f6_native____unary_callback(_x2c_gensym_macro_fn_17));
+}
+
+Iter Iter_map(Iter, Func, Iter);
+
+static Iter f6_native____iter_map_into(Iter _x2c_gensym_macro_iter_0, Var _x2c_gensym_macro_fn_18, Iter _x2c_gensym_macro_dest_0){
+  return Iter_map(_x2c_gensym_macro_iter_0, f6_native____unary_callback(_x2c_gensym_macro_fn_18), _x2c_gensym_macro_dest_0);
+}
+
+Iter Iter_filter(Iter, Func, Iter);
+
+static Iter f6_native____iter_filter_into(Iter _x2c_gensym_macro_iter_1, Var _x2c_gensym_macro_fn_19, Iter _x2c_gensym_macro_dest_1){
+  return Iter_filter(_x2c_gensym_macro_iter_1, f6_native____unary_callback(_x2c_gensym_macro_fn_19), _x2c_gensym_macro_dest_1);
+}
+
+Iter Iter_zip_with(Iter, Iter, Func, Iter);
+
+static Iter f6_native____iter_zip_with_into(Iter _x2c_gensym_macro_iter_2, Iter _x2c_gensym_macro_b_5, Var _x2c_gensym_macro_fn_20, Iter _x2c_gensym_macro_dest_2){
+  return Iter_zip_with(_x2c_gensym_macro_iter_2, _x2c_gensym_macro_b_5, f6_native____binary_callback(_x2c_gensym_macro_fn_20), _x2c_gensym_macro_dest_2);
+}
+
+Iter Iter_map2(Iter, Iter, Func, Iter);
+
+static Iter f6_native____iter_map2_into(Iter _x2c_gensym_macro_iter_3, Iter _x2c_gensym_macro_b_6, Var _x2c_gensym_macro_fn_21, Iter _x2c_gensym_macro_dest_3){
+  return Iter_map2(_x2c_gensym_macro_iter_3, _x2c_gensym_macro_b_6, f6_native____binary_callback(_x2c_gensym_macro_fn_21), _x2c_gensym_macro_dest_3);
+}
+
+Iter Iter_scan(Iter, Var, Func, Iter);
+
+static Iter f6_native____iter_scan_into(Iter _x2c_gensym_macro_iter_4, Var _x2c_gensym_macro_b_7, Var _x2c_gensym_macro_fn_22, Iter _x2c_gensym_macro_dest_4){
+  return Iter_scan(_x2c_gensym_macro_iter_4, _x2c_gensym_macro_b_7, f6_native____binary_callback(_x2c_gensym_macro_fn_22), _x2c_gensym_macro_dest_4);
+}
+
+int Iter_any(Iter, Func);
+
+static int f6_native____iter_any(Iter _x2c_gensym_macro_a_18, Var _x2c_gensym_macro_fn_23){
+  return Iter_any(_x2c_gensym_macro_a_18, f6_native____unary_callback(_x2c_gensym_macro_fn_23));
+}
+
+int Iter_all(Iter, Func);
+
+static int f6_native____iter_all(Iter _x2c_gensym_macro_a_19, Var _x2c_gensym_macro_fn_24){
+  return Iter_all(_x2c_gensym_macro_a_19, f6_native____unary_callback(_x2c_gensym_macro_fn_24));
+}
+
+Var Iter_foldl(Iter, Var, Func);
+
+static Var f6_native____iter_foldl(Iter _x2c_gensym_macro_a_20, Var _x2c_gensym_macro_b_8, Var _x2c_gensym_macro_fn_25){
+  return Iter_foldl(_x2c_gensym_macro_a_20, _x2c_gensym_macro_b_8, f6_native____binary_callback(_x2c_gensym_macro_fn_25));
+}
+
+Var Iter_find(Iter, Func);
+
+static Var f6_native____iter_find(Iter _x2c_gensym_macro_a_21, Var _x2c_gensym_macro_fn_26){
+  return Iter_find(_x2c_gensym_macro_a_21, f6_native____unary_callback(_x2c_gensym_macro_fn_26));
 }
 
 static int Iter_truth(Iter);
@@ -2382,7 +2501,7 @@ Iter Iter_init(Iter, Var, IterNextFn, Var);
 
 static Iter f6_native____iter_init(Iter destination, Var object, Var callable, Var state){
   if(! Iter_truth(destination)) return NULL;
-  Func callback = f6_native____binary_callback_for(callable, _160);
+  Func callback = f6_native____binary_callback_for(callable, _172);
   if(callback) Func_move(callback, & x2c_lisp_active -> scope);
   Iter_init(destination, object, callback ? f6_native____iter_next : NULL, state);
   destination -> aux = callback;
@@ -2399,56 +2518,8 @@ static int f6_native____iter_next(Iter iter, Var * out){
   return Var_int(Func_apply_values(iter -> aux, Iter_var(iter), Var_new(1445046, out)));
 }
 
-Iter Iter_map(Iter, Func, Iter);
-
-static Iter f6_native____iter_map_into(Iter iter, Var callable, Iter destination){
-  return Iter_map(iter, f6_native____unary_callback(callable), destination);
-}
-
-Iter Iter_filter(Iter, Func, Iter);
-
-static Iter f6_native____iter_filter_into(Iter iter, Var callable, Iter destination){
-  return Iter_filter(iter, f6_native____unary_callback(callable), destination);
-}
-
-Iter Iter_zip_with(Iter, Iter, Func, Iter);
-
-static Iter f6_native____iter_zip_with_into(Iter left, Iter right, Var callable, Iter destination){
-  return Iter_zip_with(left, right, f6_native____binary_callback(callable), destination);
-}
-
-Iter Iter_map2(Iter, Iter, Func, Iter);
-
-static Iter f6_native____iter_map2_into(Iter left, Iter right, Var callable, Iter destination){
-  return Iter_map2(left, right, f6_native____binary_callback(callable), destination);
-}
-
-Iter Iter_scan(Iter, Var, Func, Iter);
-
-static Iter f6_native____iter_scan_into(Iter iter, Var seed, Var callable, Iter destination){
-  return Iter_scan(iter, seed, f6_native____binary_callback(callable), destination);
-}
-
-int Iter_any(Iter, Func);
-
-static int f6_native____iter_any(Iter iter, Var callable){
-  return Iter_any(iter, f6_native____unary_callback(callable));
-}
-
-int Iter_all(Iter, Func);
-
-static int f6_native____iter_all(Iter iter, Var callable){
-  return Iter_all(iter, f6_native____unary_callback(callable));
-}
-
-Var Iter_foldl(Iter, Var, Func);
-
-static Var f6_native____iter_foldl(Iter iter, Var seed, Var callable){
-  return Iter_foldl(iter, seed, f6_native____binary_callback(callable));
-}
-
 static Func f6_native____binary_callback(Var callable){
-  return f6_native____binary_callback_for(callable, _161);
+  return f6_native____binary_callback_for(callable, _173);
 }
 
 static Func f6_native____binary_callback_for(Var callable, String operation){
@@ -2458,25 +2529,19 @@ static Func f6_native____binary_callback_for(Var callable, String operation){
     Var _x2c_gensym_lambda_capture_value_0 = Var_new(3683441, owner);  Var _x2c_gensym_lambda_capture_value_1 = String_var(operation);  Var _x2c_gensym_lambda_capture_value_2 = callable;  struct _x2c_gensym_lambda_context_0 _x2c_gensym_lambda_context_1 ={
       _x2c_gensym_lambda_capture_value_0, _x2c_gensym_lambda_capture_value_1, _x2c_gensym_lambda_capture_value_2
     }
-    ;  Func_new_context(_x2c_gensym_lambda_1, _166, & _x2c_gensym_lambda_context_1, sizeof _x2c_gensym_lambda_context_1);
+    ;  Func_new_context(_x2c_gensym_lambda_1, _178, & _x2c_gensym_lambda_context_1, sizeof _x2c_gensym_lambda_context_1);
   }
   );
 }
 
-Var Iter_find(Iter, Func);
-
-static Var f6_native____iter_find(Iter iter, Var callable){
-  return Iter_find(iter, f6_native____unary_callback(callable));
-}
-
 static Func f6_native____unary_callback(Var callable){
-  void * owner = f6_native____callback_owner(callable, _161);
+  void * owner = f6_native____callback_owner(callable, _173);
   if(! owner) return NULL;
   return({
     Var _x2c_gensym_lambda_capture_value_3 = Var_new(3683441, owner);  Var _x2c_gensym_lambda_capture_value_4 = callable;  struct _x2c_gensym_lambda_context_2 _x2c_gensym_lambda_context_3 ={
       _x2c_gensym_lambda_capture_value_3, _x2c_gensym_lambda_capture_value_4
     }
-    ;  Func_new_context(_x2c_gensym_lambda_3, _171, & _x2c_gensym_lambda_context_3, sizeof _x2c_gensym_lambda_context_3);
+    ;  Func_new_context(_x2c_gensym_lambda_3, _183, & _x2c_gensym_lambda_context_3, sizeof _x2c_gensym_lambda_context_3);
   }
   );
 }
@@ -2524,13 +2589,13 @@ static Var f6_native____predicate_iter_find(Iter iter, Var callable){
 }
 
 static Func f6_native____predicate_callback(Var callable){
-  void * owner = f6_native____callback_owner(callable, _161);
+  void * owner = f6_native____callback_owner(callable, _173);
   if(! owner) return NULL;
   return({
     Var _x2c_gensym_lambda_capture_value_5 = Var_new(3683441, owner);  Var _x2c_gensym_lambda_capture_value_6 = callable;  struct _x2c_gensym_lambda_context_4 _x2c_gensym_lambda_context_5 ={
       _x2c_gensym_lambda_capture_value_5, _x2c_gensym_lambda_capture_value_6
     }
-    ;  Func_new_context(_x2c_gensym_lambda_5, _171, & _x2c_gensym_lambda_context_5, sizeof _x2c_gensym_lambda_context_5);
+    ;  Func_new_context(_x2c_gensym_lambda_5, _183, & _x2c_gensym_lambda_context_5, sizeof _x2c_gensym_lambda_context_5);
   }
   );
 }
@@ -2538,11 +2603,11 @@ static Func f6_native____predicate_callback(Var callable){
 static void * f6_native____callback_owner(Var callable, String operation){
   if(Var_is_nil(callable)) return NULL;
   if(! x2c_lisp_active){
-    Var _x2c_gensym_literal_part_36 = String_var(operation);
-    Var _x2c_gensym_literal_part_37 = String_var(String_join(NULL, cons(String_var(String_new("no session")), NULL)));
+    Var _x2c_gensym_literal_part_38 = String_var(operation);
+    Var _x2c_gensym_literal_part_39 = String_var(String_join(NULL, cons(String_var(String_new("no session")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_37 = {.file = "../../lib/lisp/native.x",.function = "f6_native____callback_owner",.line = 249,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_37, 4477477457162, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_36, Symbol_var(1218550748), _x2c_gensym_literal_part_37);
+      static const X2CErrorSite _x2c_gensym_error_site_38 = {.file = "../../lib/lisp/native.x",.function = "f6_native____callback_owner",.line = 217,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_38, 4477477457162, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_38, Symbol_var(1218550748), _x2c_gensym_literal_part_39);
       __builtin_unreachable();
     }
 
@@ -2552,11 +2617,11 @@ static void * f6_native____callback_owner(Var callable, String operation){
 
 static Lisp f6_native____callback_session(void * owner, String operation){
   if(! x2c_lisp_active || x2c_lisp_active != owner){
-    Var _x2c_gensym_literal_part_38 = String_var(operation);
-    Var _x2c_gensym_literal_part_39 = String_var(String_join(NULL, cons(String_var(String_new("wrong session")), NULL)));
+    Var _x2c_gensym_literal_part_40 = String_var(operation);
+    Var _x2c_gensym_literal_part_41 = String_var(String_join(NULL, cons(String_var(String_new("wrong session")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_38 = {.file = "../../lib/lisp/native.x",.function = "f6_native____callback_session",.line = 255,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_38, 4477477457162, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_38, Symbol_var(1218550748), _x2c_gensym_literal_part_39);
+      static const X2CErrorSite _x2c_gensym_error_site_39 = {.file = "../../lib/lisp/native.x",.function = "f6_native____callback_session",.line = 223,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_39, 4477477457162, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_40, Symbol_var(1218550748), _x2c_gensym_literal_part_41);
       __builtin_unreachable();
     }
 
@@ -2673,8 +2738,8 @@ void Lisp_destroy(Lisp lisp){
 void Lisp_adopt(Lisp lisp, Lisp parent){
   if(! _init_guard_) _file_init_();
   if(! lisp || ! parent){
-    static const X2CErrorSite _x2c_gensym_error_site_39 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_adopt",.line = 83,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_39, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.adopt")));
+    static const X2CErrorSite _x2c_gensym_error_site_40 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_adopt",.line = 83,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_40, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.adopt")));
     __builtin_unreachable();
   }
   lisp -> parent = parent;
@@ -2702,8 +2767,8 @@ void Lisp_adopt(Lisp lisp, Lisp parent){
 void Lisp_freeze(Lisp lisp){
   if(! _init_guard_) _file_init_();
   if(! lisp){
-    static const X2CErrorSite _x2c_gensym_error_site_40 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_freeze",.line = 98,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_40, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.freeze")));
+    static const X2CErrorSite _x2c_gensym_error_site_41 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_freeze",.line = 98,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_41, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.freeze")));
     __builtin_unreachable();
   }
   lisp -> frozen = 1;
@@ -2712,8 +2777,8 @@ void Lisp_freeze(Lisp lisp){
 int Lisp_try_get(Lisp lisp, String name, Var * out){
   if(! _init_guard_) _file_init_();
   if(! lisp){
-    static const X2CErrorSite _x2c_gensym_error_site_41 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_try_get",.line = 111,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_41, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.try_get")));
+    static const X2CErrorSite _x2c_gensym_error_site_42 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_try_get",.line = 111,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_42, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.try_get")));
     __builtin_unreachable();
   }
   return String_truth(name) && out && _global_lookup(lisp, Atom_intern(name), &((* out)));
@@ -2724,16 +2789,16 @@ Var Map_del(Map, Var);
 void Lisp_remove_global(Lisp lisp, String name){
   if(! _init_guard_) _file_init_();
   if(! lisp || ! String_truth(name)){
-    static const X2CErrorSite _x2c_gensym_error_site_42 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_remove_global",.line = 124,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_42, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.remove_global")));
+    static const X2CErrorSite _x2c_gensym_error_site_43 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_remove_global",.line = 124,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_43, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.remove_global")));
     __builtin_unreachable();
   }
   if(lisp -> frozen){
-    Var _x2c_gensym_literal_part_40 = String_var(String_new("Lisp.remove_global"));
-    Var _x2c_gensym_literal_part_41 = String_var(String_join(NULL, cons(String_var(String_new("frozen")), NULL)));
+    Var _x2c_gensym_literal_part_42 = String_var(String_new("Lisp.remove_global"));
+    Var _x2c_gensym_literal_part_43 = String_var(String_join(NULL, cons(String_var(String_new("frozen")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_43 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_remove_global",.line = 126,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_43, 4477477457162, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_40, Symbol_var(1218550748), _x2c_gensym_literal_part_41);
+      static const X2CErrorSite _x2c_gensym_error_site_44 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_remove_global",.line = 126,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_44, 4477477457162, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_42, Symbol_var(1218550748), _x2c_gensym_literal_part_43);
       __builtin_unreachable();
     }
 
@@ -2746,8 +2811,8 @@ void Lisp_set_global(Lisp l, String name, Var value);
 void Lisp_bind(Lisp lisp, String name, Func function){
   if(! _init_guard_) _file_init_();
   if(! lisp || ! String_truth(name) || ! function){
-    static const X2CErrorSite _x2c_gensym_error_site_44 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_bind",.line = 144,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_44, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Lisp.bind")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_45 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_bind",.line = 144,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_45, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Lisp.bind")), NULL))));
     __builtin_unreachable();
   }
   Func_move(function, & lisp -> scope);
@@ -2757,16 +2822,16 @@ void Lisp_bind(Lisp lisp, String name, Func function){
 void Lisp_set_global(Lisp l, String name, Var value){
   if(! _init_guard_) _file_init_();
   if(! l || ! String_truth(name)){
-    static const X2CErrorSite _x2c_gensym_error_site_45 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_set_global",.line = 161,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_45, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Lisp.set_global")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_46 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_set_global",.line = 161,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_46, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Lisp.set_global")), NULL))));
     __builtin_unreachable();
   }
   if(l -> frozen){
-    Var _x2c_gensym_literal_part_42 = String_var(String_new("Lisp.set_global"));
-    Var _x2c_gensym_literal_part_43 = String_var(String_join(NULL, cons(String_var(String_new("frozen")), NULL)));
+    Var _x2c_gensym_literal_part_44 = String_var(String_new("Lisp.set_global"));
+    Var _x2c_gensym_literal_part_45 = String_var(String_join(NULL, cons(String_var(String_new("frozen")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_46 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_set_global",.line = 163,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_46, 4477477457162, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_42, Symbol_var(1218550748), _x2c_gensym_literal_part_43);
+      static const X2CErrorSite _x2c_gensym_error_site_47 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_set_global",.line = 163,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_47, 4477477457162, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_44, Symbol_var(1218550748), _x2c_gensym_literal_part_45);
       __builtin_unreachable();
     }
 
@@ -2795,6 +2860,28 @@ void Lisp_set_global(Lisp l, String name, Var value){
 Lisp Lisp_active(void){
   if(! _init_guard_) _file_init_();
   return x2c_lisp_active;
+}
+
+void Scope_move(void *, Scope *);
+
+void Lisp_own(Lisp lisp, void * ptr){
+  if(! _init_guard_) _file_init_();
+  if(! lisp){
+    static const X2CErrorSite _x2c_gensym_error_site_48 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_own",.line = 177,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_48, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.own")));
+    __builtin_unreachable();
+  }
+  if(lisp -> frozen){
+    Var _x2c_gensym_literal_part_46 = String_var(String_new("Lisp.own"));
+    Var _x2c_gensym_literal_part_47 = String_var(String_join(NULL, cons(String_var(String_new("frozen")), NULL)));
+    {
+      static const X2CErrorSite _x2c_gensym_error_site_49 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_own",.line = 178,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_49, 4477477457162, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_46, Symbol_var(1218550748), _x2c_gensym_literal_part_47);
+      __builtin_unreachable();
+    }
+
+  }
+  Scope_move(ptr, & lisp -> scope);
 }
 
 Scope * Lisp_storage(Lisp lisp){
@@ -2837,7 +2924,7 @@ static void f8_sessions____install_specials(Lisp lisp){
   for(unsigned i = 0;  i < _canonical_count();  i ++){
     const LispCanonicalName * info = & lisp_canonical_names[i];
     if(! info -> special) continue;
-    lisp -> specials[i] = Func_new(_x2c_gensym_func_adapt_38, _181);
+    lisp -> specials[i] = Func_new(_x2c_gensym_func_adapt_38, _193);
     Atom name = Atom_intern(String_new(info -> spelling));
     Map_setindex(lisp -> reserved, name, Func_var(lisp -> specials[i]));
   }
@@ -2911,11 +2998,11 @@ Var lisp_atom(Var value){
 Var lisp_car(Var value){
   if(! _init_guard_) _file_init_();
   if(! Var_is_row(value, 9, 7, 4)){
-    Var _x2c_gensym_literal_part_44 = String_var(String_join(NULL, cons(String_var(String_new("car")), NULL)));
-    Var _x2c_gensym_literal_part_45 = Symbol_var(Var_kind(value));
+    Var _x2c_gensym_literal_part_48 = String_var(String_join(NULL, cons(String_var(String_new("car")), NULL)));
+    Var _x2c_gensym_literal_part_49 = Symbol_var(Var_kind(value));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_47 = {.file = "../../lib/lisp/primitives.x",.function = "lisp_car",.line = 21,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_47, 4477479911782, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_44, Symbol_var(740232), _x2c_gensym_literal_part_45);
+      static const X2CErrorSite _x2c_gensym_error_site_50 = {.file = "../../lib/lisp/primitives.x",.function = "lisp_car",.line = 21,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_50, 4477479911782, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_48, Symbol_var(740232), _x2c_gensym_literal_part_49);
       __builtin_unreachable();
     }
 
@@ -2928,16 +3015,114 @@ List Var_cdr(Var);
 Var lisp_cdr(Var value){
   if(! _init_guard_) _file_init_();
   if(! Var_is_row(value, 9, 7, 4)){
-    Var _x2c_gensym_literal_part_46 = String_var(String_join(NULL, cons(String_var(String_new("cdr")), NULL)));
-    Var _x2c_gensym_literal_part_47 = Symbol_var(Var_kind(value));
+    Var _x2c_gensym_literal_part_50 = String_var(String_join(NULL, cons(String_var(String_new("cdr")), NULL)));
+    Var _x2c_gensym_literal_part_51 = Symbol_var(Var_kind(value));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_48 = {.file = "../../lib/lisp/primitives.x",.function = "lisp_cdr",.line = 30,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_48, 4477479911782, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_46, Symbol_var(740232), _x2c_gensym_literal_part_47);
+      static const X2CErrorSite _x2c_gensym_error_site_51 = {.file = "../../lib/lisp/primitives.x",.function = "lisp_cdr",.line = 30,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_51, 4477479911782, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_50, Symbol_var(740232), _x2c_gensym_literal_part_51);
       __builtin_unreachable();
     }
 
   }
   return List_var(Var_cdr(value));
+}
+
+Symbol Var_tag(Var);
+
+Array Var_array(Var);
+
+static Var unsigned_var(unsigned);
+
+unsigned Map_len(Map);
+
+Map Var_map(Var);
+
+int String_len(String);
+
+String Var_string(Var);
+
+Var lisp_len(Var value){
+  if(! _init_guard_) _file_init_();
+  switch(Var_tag(value)){
+    case 806120 : return int_var(List_len(Var_list(value)));
+    case 3313778 : return Var_box_ulong(Array_len(Var_array(value)));
+    case 26720 : return unsigned_var(Map_len(Var_map(value)));
+    case 1318210446 : return int_var(String_len(Var_string(value)));
+  }
+  {
+    Var _x2c_gensym_literal_part_52 = String_var(String_join(NULL, cons(String_var(String_new("length")), NULL)));
+    Var _x2c_gensym_literal_part_53 = Symbol_var(Var_tag(value));
+    {
+      static const X2CErrorSite _x2c_gensym_error_site_52 = {.file = "../../lib/lisp/primitives.x",.function = "lisp_len",.line = 42,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_52, 4477479911782, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_52, Symbol_var(74754136), _x2c_gensym_literal_part_53);
+      __builtin_unreachable();
+    }
+
+  }
+
+}
+
+int Var_contains(Var, Var);
+
+Var lisp_contains(Var value, Var key){
+  if(! _init_guard_) _file_init_();
+  return f10_primitives____bool(Var_contains(value, key));
+}
+
+Var lisp_array(Var value){
+  if(! _init_guard_) _file_init_();
+  return f10_primitives____bool(Var_is(value, 3313778));
+}
+
+Var lisp_map_p(Var value){
+  if(! _init_guard_) _file_init_();
+  return f10_primitives____bool(Var_is(value, 26720));
+}
+
+List Iter_list(Iter);
+
+Iter Map_keys(Map, Iter);
+
+List lisp_keys(Map values){
+  if(! _init_guard_) _file_init_();
+  struct Iter storage;
+  return Iter_list(Map_keys(values, & storage));
+}
+
+Iter Map_iter(Map, Iter);
+
+List lisp_values(Map values){
+  if(! _init_guard_) _file_init_();
+  struct Iter storage;
+  return Iter_list(Map_iter(values, & storage));
+}
+
+List List_reverse(List);
+
+static Var Array_var(Array);
+
+Array Array_reverse(Array);
+
+Array Array_copy(Array);
+
+Var lisp_reverse(Var value){
+  if(! _init_guard_) _file_init_();
+  switch(Var_tag(value)){
+    case 806120 : return List_var(List_reverse(Var_list(value)));
+    case 3313778 : return Array_var(Array_reverse(Array_copy(Var_array(value))));
+    case 1318210446 : return String_var(String_getslice(Var_string(value), (-2147483647 - 1), (-2147483647 - 1), - 1));
+  }
+  {
+    Var _x2c_gensym_literal_part_54 = String_var(String_join(NULL, cons(String_var(String_new("reverse")), NULL)));
+    Var _x2c_gensym_literal_part_55 = Symbol_var(Var_tag(value));
+    {
+      static const X2CErrorSite _x2c_gensym_error_site_53 = {.file = "../../lib/lisp/primitives.x",.function = "lisp_reverse",.line = 73,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_53, 4477479911782, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_54, Symbol_var(74754136), _x2c_gensym_literal_part_55);
+      __builtin_unreachable();
+    }
+
+  }
+
 }
 
 int Var_equal(Var, Var);
@@ -2977,8 +3162,6 @@ Var lisp_procedure(Var value){
   return f10_primitives____bool(Var_is_row(value, 9, 7, 1) || Var_is_row(value, 9, 7, 3));
 }
 
-Symbol Var_tag(Var);
-
 Symbol lisp_type(Var value){
   if(! _init_guard_) _file_init_();
   return Var_tag(value);
@@ -3009,7 +3192,7 @@ Var Var_binary(Var, Symbol, Var);
 Var lisp_add(Var a, Var b){
   if(! _init_guard_) _file_init_();
   if(Var_is_row(a, 11, 7, 1) || Var_is_row(b, 11, 7, 1)) return String_var(({
-    Var _x2c_gensym_literal_part_48 = String_var(Var_str(a));  Var _x2c_gensym_literal_part_49 = String_var(Var_str(b));  String_join(NULL, cons(_x2c_gensym_literal_part_48, cons(_x2c_gensym_literal_part_49, NULL)));
+    Var _x2c_gensym_literal_part_56 = String_var(Var_str(a));  Var _x2c_gensym_literal_part_57 = String_var(Var_str(b));  String_join(NULL, cons(_x2c_gensym_literal_part_56, cons(_x2c_gensym_literal_part_57, NULL)));
   }
   ));
   return Var_binary(a, 56, b);
@@ -3018,8 +3201,8 @@ Var lisp_add(Var a, Var b){
 Var lisp_minus(List values){
   if(! _init_guard_) _file_init_();
   if(! List_truth(values)){
-    static const X2CErrorSite _x2c_gensym_error_site_49 = {.file = "../../lib/lisp/primitives.x",.function = "lisp_minus",.line = 79,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_49, 4477439593778, 3, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("-")), NULL))), Symbol_var(396221456712), int_var(1), Symbol_var(74754136), int_var(0));
+    static const X2CErrorSite _x2c_gensym_error_site_54 = {.file = "../../lib/lisp/primitives.x",.function = "lisp_minus",.line = 121,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_54, 4477439593778, 3, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("-")), NULL))), Symbol_var(396221456712), int_var(1), Symbol_var(74754136), int_var(0));
     __builtin_unreachable();
   }
   Var total = List_car(values);
@@ -3061,8 +3244,8 @@ Var lisp_times(List values){
 Var lisp_divide(List values){
   if(! _init_guard_) _file_init_();
   if(! List_truth(values)){
-    static const X2CErrorSite _x2c_gensym_error_site_50 = {.file = "../../lib/lisp/primitives.x",.function = "lisp_divide",.line = 100,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_50, 4477439593778, 3, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("/")), NULL))), Symbol_var(396221456712), int_var(1), Symbol_var(74754136), int_var(0));
+    static const X2CErrorSite _x2c_gensym_error_site_55 = {.file = "../../lib/lisp/primitives.x",.function = "lisp_divide",.line = 142,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_55, 4477439593778, 3, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("/")), NULL))), Symbol_var(396221456712), int_var(1), Symbol_var(74754136), int_var(0));
     __builtin_unreachable();
   }
   Var total = List_car(values);
@@ -3086,27 +3269,27 @@ Var lisp_divide(List values){
 
 Var lisp_eq_chain(List values){
   if(! _init_guard_) _file_init_();
-  return f10_primitives____chain(values, _182, 0, 1);
+  return f10_primitives____chain(values, _194, 0, 1);
 }
 
 Var lisp_lt_chain(List values){
   if(! _init_guard_) _file_init_();
-  return f10_primitives____chain(values, _183, - 1, 1);
+  return f10_primitives____chain(values, _195, - 1, 1);
 }
 
 Var lisp_le_chain(List values){
   if(! _init_guard_) _file_init_();
-  return f10_primitives____chain(values, _184, 1, 0);
+  return f10_primitives____chain(values, _196, 1, 0);
 }
 
 Var lisp_gt_chain(List values){
   if(! _init_guard_) _file_init_();
-  return f10_primitives____chain(values, _185, 1, 1);
+  return f10_primitives____chain(values, _197, 1, 1);
 }
 
 Var lisp_ge_chain(List values){
   if(! _init_guard_) _file_init_();
-  return f10_primitives____chain(values, _186, - 1, 0);
+  return f10_primitives____chain(values, _198, - 1, 0);
 }
 
 long double Var_long_double(Var);
@@ -3118,12 +3301,12 @@ int Var_integer_floating_compare(Var, Var);
 Var lisp_compare(Var a, Var b){
   if(! _init_guard_) _file_init_();
   if(! f10_primitives____is_lisp_number(a) || ! f10_primitives____is_lisp_number(b)){
-    Var _x2c_gensym_literal_part_50 = String_var(String_join(NULL, cons(String_var(String_new("lisp_compare")), NULL)));
-    Var _x2c_gensym_literal_part_51 = Symbol_var(Var_kind(a));
-    Var _x2c_gensym_literal_part_52 = Symbol_var(Var_kind(b));
+    Var _x2c_gensym_literal_part_58 = String_var(String_join(NULL, cons(String_var(String_new("lisp_compare")), NULL)));
+    Var _x2c_gensym_literal_part_59 = Symbol_var(Var_kind(a));
+    Var _x2c_gensym_literal_part_60 = Symbol_var(Var_kind(b));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_51 = {.file = "../../lib/lisp/primitives.x",.function = "lisp_compare",.line = 148,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_51, 4477479911782, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_50, Symbol_var(26746169281416), _x2c_gensym_literal_part_51, Symbol_var(1286928228633480), _x2c_gensym_literal_part_52);
+      static const X2CErrorSite _x2c_gensym_error_site_56 = {.file = "../../lib/lisp/primitives.x",.function = "lisp_compare",.line = 190,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_56, 4477479911782, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_58, Symbol_var(26746169281416), _x2c_gensym_literal_part_59, Symbol_var(1286928228633480), _x2c_gensym_literal_part_60);
       __builtin_unreachable();
     }
 
@@ -3234,8 +3417,8 @@ static int f10_primitives____is_lisp_number(Var value){
 static Var f10_primitives____chain(List values, String operation, int want, int expect){
   int actual = List_len(values);
   if(actual < 2){
-    static const X2CErrorSite _x2c_gensym_error_site_52 = {.file = "../../lib/lisp/primitives.x",.function = "f10_primitives____chain",.line = 239,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_52, 4477439593778, 3, Symbol_var(34096809266140), String_var(operation), Symbol_var(396221456712), int_var(2), Symbol_var(74754136), int_var(actual));
+    static const X2CErrorSite _x2c_gensym_error_site_57 = {.file = "../../lib/lisp/primitives.x",.function = "f10_primitives____chain",.line = 281,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_57, 4477439593778, 3, Symbol_var(34096809266140), String_var(operation), Symbol_var(396221456712), int_var(2), Symbol_var(74754136), int_var(actual));
     __builtin_unreachable();
   }
   for(List p = values;  List_truth(List_cdr(p));  p = List_cdr(p)){
@@ -3243,7 +3426,7 @@ static Var f10_primitives____chain(List values, String operation, int want, int 
     List _x2c_gensym_destructure_5 = p;
     left = List_getindex(_x2c_gensym_destructure_5, 0);
     right = List_getindex(_x2c_gensym_destructure_5, 1);
-    int order = Var_int(Var_convert_at(lisp_compare(left, right), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_53 = {.file = "../../lib/lisp/primitives.x",.function = "f10_primitives____chain",.line = 242,.runtime = 1}; & _x2c_gensym_error_site_53; })));
+    int order = Var_int(Var_convert_at(lisp_compare(left, right), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_58 = {.file = "../../lib/lisp/primitives.x",.function = "f10_primitives____chain",.line = 284,.runtime = 1}; & _x2c_gensym_error_site_58; })));
     if(expect ? order != want : order == want) return f10_primitives____bool(0);
   }
   return f10_primitives____bool(1);
@@ -3446,8 +3629,6 @@ static Var _x2c_gensym_func_adapt_9(Func _x2c_gensym_func_binding_9, const FuncA
 }
 
 static Array Var_array_payload(Var);
-
-static Var Array_var(Array);
 
 static Var _x2c_gensym_func_adapt_10(Func _x2c_gensym_func_binding_10, const FuncArg * _x2c_gensym_func_argv_10){
   Array a0 = Var_array_payload(x2c_func_value_argument(_x2c_gensym_func_binding_10, _x2c_gensym_func_argv_10, 0, 3313778));
@@ -3674,7 +3855,7 @@ static Var _x2c_gensym_lambda_1(Func _x2c_gensym_lambda_closure_0, const FuncArg
 }
 
 static Var _x2c_gensym_lambda_2(Var value, void * owner, Var callable){
-  Lisp session = f6_native____callback_session(owner, _161);
+  Lisp session = f6_native____callback_session(owner, _173);
   return _apply_values(session, callable, cons(value, NULL));
   return((void) 0, Void);
 }
@@ -3686,7 +3867,7 @@ static Var _x2c_gensym_lambda_3(Func _x2c_gensym_lambda_closure_1, const FuncArg
 }
 
 static Var _x2c_gensym_lambda_4(Var value, void * owner, Var callable){
-  Lisp session = f6_native____callback_session(owner, _161);
+  Lisp session = f6_native____callback_session(owner, _173);
   return lisp_truth(_apply_values(session, callable, cons(value, NULL)));
   return((void) 0, Void);
 }

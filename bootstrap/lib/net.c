@@ -6,6 +6,7 @@
 
 #define __GUARD_0xBECE6C5D__
 #include "x2c.h"
+#include "time.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <netdb.h>
@@ -23,7 +24,7 @@ typedef struct Listener{
 }
 * Listener;
 
-static String _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
+static String _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
 
 static int _init_guard_ = 0;
 
@@ -44,6 +45,16 @@ static pthread_once_t sigpipe_once;
 
 
 _x2c_gensym_initializer_choice_40A38ABD_0((sigpipe_once =(pthread_once_t) PTHREAD_ONCE_INIT))
+static size_t _transfer(Socket socket, void * bytes, size_t size, short events);
+
+static ssize_t _send(int fd, const void * bytes, size_t size, int flags);
+
+#ifdef __APPLE__
+static void _set_status(int fd, int flags);
+
+#endif
+static long long _io_deadline(Socket socket, int writing, String operation);
+
 struct addrinfo;
 
 static int _bind(struct addrinfo * address);
@@ -172,14 +183,16 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _1 = String_new("Listener.accept");
   _2 = String_new("Socket.connect");
   _3 = String_new("Socket.adopt");
-  _4 = String_new("Socket.set_timeout");
-  _5 = String_new("Socket.shutdown_write");
-  _6 = String_new("Socket.peer");
-  _7 = String_new("[");
-  _8 = String_new("]:");
-  _9 = String_new(":");
-  _10 = String_new("getaddrinfo");
-  _11 = String_new("SIGPIPE");
+  _4 = String_new("Socket.write_some");
+  _5 = String_new("Socket.read_some");
+  _6 = String_new("Socket.set_timeout");
+  _7 = String_new("Socket.shutdown_write");
+  _8 = String_new("Socket.peer");
+  _9 = String_new("[");
+  _10 = String_new("]:");
+  _11 = String_new(":");
+  _12 = String_new("getaddrinfo");
+  _13 = String_new("SIGPIPE");
   _x2c_gensym_static_initialize_0();
 }
 
@@ -585,13 +598,19 @@ Socket Socket_adopt(int fd);
 Socket Listener_accept(Listener listener){
   if(! _init_guard_) _file_init_();
   if(! listener){
-    static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/net.x",.function = "Listener_accept",.line = 79,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/net.x",.function = "Listener_accept",.line = 80,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_0, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Listener.accept")), NULL))));
     __builtin_unreachable();
   }
   int fd = _x2c_net_accept_fd(listener);
   return fd < 0 ? NULL : Socket_adopt(fd);
 }
+
+void * x2c_task_current(void);
+
+int x2c_task_poll_fd(int, short, int);
+
+void x2c_thread_cancel(void);
 
 int _x2c_net_accept_fd(Listener listener){
   if(! _init_guard_) _file_init_();
@@ -600,7 +619,13 @@ int _x2c_net_accept_fd(Listener listener){
   }
   ;
   while(! _stopped(listener)){
-    int ready = poll(& wait, 1, 50);
+    int ready;
+#ifndef __EMSCRIPTEN__
+    if(x2c_task_current()) ready = x2c_task_poll_fd(wait.fd, wait.events, 50);
+    else
+#endif
+    ready = poll(& wait, 1, 50);
+    if(ready < 0 && errno == ECANCELED) x2c_thread_cancel();
     if(ready < 0 && errno == EINTR) continue;
     if(ready < 0) x2c_io_fail(String_var(_1), errno);
     if(! ready || _stopped(listener)) continue;
@@ -621,7 +646,7 @@ int _x2c_net_accept_fd(Listener listener){
 int Listener_port(Listener listener){
   if(! _init_guard_) _file_init_();
   if(! listener){
-    static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/net.x",.function = "Listener_port",.line = 110,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/net.x",.function = "Listener_port",.line = 117,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_1, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Listener.port")), NULL))));
     __builtin_unreachable();
   }
@@ -640,7 +665,7 @@ Buffer Listener_write_repr(Listener listener, Buffer out){
 void Listener_stop(Listener listener){
   if(! _init_guard_) _file_init_();
   if(! listener){
-    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/net.x",.function = "Listener_stop",.line = 127,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/net.x",.function = "Listener_stop",.line = 134,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_2, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Listener.stop")), NULL))));
     __builtin_unreachable();
   }
@@ -658,7 +683,7 @@ Socket Socket_connect(String host, int port, int timeout_ms){
   if(! _init_guard_) _file_init_();
   _port(port, _2);
   if(! String_truth(host) || timeout_ms < 0){
-    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/net.x",.function = "Socket_connect",.line = 148,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/net.x",.function = "Socket_connect",.line = 155,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_3, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Socket.connect")), NULL))));
     __builtin_unreachable();
   }
@@ -683,6 +708,7 @@ Socket Socket_connect(String host, int port, int timeout_ms){
 
         }
         error = errno;
+        if(error == ECANCELED) x2c_thread_cancel();
       }
       x2c_io_fail(String_var(_2), error);
     }
@@ -755,36 +781,119 @@ Socket Socket_adopt(int fd){
 
 }
 
+size_t Socket_read_some(Socket socket, void * bytes, size_t capacity){
+  if(! _init_guard_) _file_init_();
+  return _transfer(socket, bytes, capacity, POLLIN);
+}
+
+size_t Socket_write_some(Socket socket, const void * bytes, size_t size){
+  if(! _init_guard_) _file_init_();
+  return _transfer(socket, (void *) bytes, size, POLLOUT);
+}
+
+int x2c_task_stopping(void *);
+
+int x2c_thread_stopping(void);
+
+static size_t _transfer(Socket socket, void * bytes, size_t size, short events){
+  int writing = events == POLLOUT;
+  String operation = writing ? _4 : _5;
+  if(! socket ||(! bytes && size)){
+    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/net.x",.function = "_transfer",.line = 217,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_4, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
+    __builtin_unreachable();
+  }
+  if(! size) return 0;
+  void * task = x2c_task_current();
+  int flags = task ? MSG_DONTWAIT : 0;
+  long long deadline = 0;
+  for(; ; ){
+    if(x2c_task_stopping(task) || x2c_thread_stopping()) x2c_thread_cancel();
+    ssize_t count = writing ? _send(socket -> fd, bytes, size, flags) : recv(socket -> fd, bytes, size, flags);
+    if(count >= 0) return count;
+    int error = errno;
+    if(error == EINTR) continue;
+    if(! task ||(error != EAGAIN && error != EWOULDBLOCK)) x2c_io_fail(String_var(operation), error);
+    if(! deadline) deadline = _io_deadline(socket, writing, operation);
+    long long left = deadline < 0 ? - 1 : deadline - Duration_total_milliseconds(Time_monotonic());
+    if(deadline >= 0 && left <= 0) x2c_io_fail(String_var(operation), EAGAIN);
+    int ready = x2c_task_poll_fd(socket -> fd, events, left > INT_MAX ? INT_MAX :(int) left);
+    if(ready < 0 && errno == ECANCELED) x2c_thread_cancel();
+    if(ready < 0) x2c_io_fail(String_var(operation), errno);
+    if(! ready && left <= INT_MAX) x2c_io_fail(String_var(operation), EAGAIN);
+  }
+
+}
+
+static ssize_t _send(int fd, const void * bytes, size_t size, int flags){
+  flags |= MSG_NOSIGNAL;
+#ifdef __APPLE__
+  if(flags & MSG_DONTWAIT){
+    int previous = fcntl(fd, F_GETFL, 0);
+    if(previous < 0) return - 1;
+    if(!(previous & O_NONBLOCK)){
+      _set_status(fd, previous | O_NONBLOCK);
+      ssize_t count = send(fd, bytes, size, flags);
+      int error = errno;
+      _set_status(fd, previous);
+      errno = error;
+      return count;
+    }
+
+  }
+#endif
+  return send(fd, bytes, size, flags);
+}
+
+#ifdef __APPLE__
+static void _set_status(int fd, int flags){
+  int result;
+  do result = fcntl(fd, F_SETFL, flags);
+  while(result < 0 && errno == EINTR);
+  ;
+  if(result < 0) x2c_io_fail(String_var(_4), errno);
+}
+
+#endif
+static long long _io_deadline(Socket socket, int writing, String operation){
+  struct timeval span;
+  socklen_t size = sizeof(span);
+  int option = writing ? SO_SNDTIMEO : SO_RCVTIMEO;
+  if(getsockopt(socket -> fd, SOL_SOCKET, option, & span, & size)) x2c_io_fail(String_var(operation), errno);
+  if(! span.tv_sec && ! span.tv_usec) return - 1;
+  return Duration_total_milliseconds(Time_monotonic()) + span.tv_sec * 1000LL +(span.tv_usec + 999) / 1000;
+}
+
 void Socket_set_timeout(Socket s, int ms){
   if(! _init_guard_) _file_init_();
   if(! s || ms < 0){
-    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/net.x",.function = "Socket_set_timeout",.line = 194,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_4, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Socket.set_timeout")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/net.x",.function = "Socket_set_timeout",.line = 289,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_5, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Socket.set_timeout")), NULL))));
     __builtin_unreachable();
   }
   struct timeval timeout ={
     .tv_sec = ms / 1000, .tv_usec =(ms % 1000) * 1000
   }
   ;
-  if(setsockopt(s -> fd, SOL_SOCKET, SO_RCVTIMEO, & timeout, sizeof(timeout)) || setsockopt(s -> fd, SOL_SOCKET, SO_SNDTIMEO, & timeout, sizeof(timeout))) x2c_io_fail(String_var(_4), errno);
+  if(setsockopt(s -> fd, SOL_SOCKET, SO_RCVTIMEO, & timeout, sizeof(timeout)) || setsockopt(s -> fd, SOL_SOCKET, SO_SNDTIMEO, & timeout, sizeof(timeout))) x2c_io_fail(String_var(_6), errno);
 }
 
 void Socket_shutdown_write(Socket s){
   if(! _init_guard_) _file_init_();
   if(! s){
-    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/net.x",.function = "Socket_shutdown_write",.line = 206,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_5, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Socket.shutdown_write")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/net.x",.function = "Socket_shutdown_write",.line = 301,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_6, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Socket.shutdown_write")), NULL))));
     __builtin_unreachable();
   }
-  if(File_flush(s -> output)) x2c_io_fail(String_var(_5), errno);
-  if(shutdown(s -> fd, SHUT_WR)) x2c_io_fail(String_var(_5), errno);
+  if(File_flush(s -> output)) x2c_io_fail(String_var(_7), errno);
+  if(shutdown(s -> fd, SHUT_WR)) x2c_io_fail(String_var(_7), errno);
 }
 
 String Socket_peer(Socket socket){
   if(! _init_guard_) _file_init_();
   if(! socket){
-    static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/net.x",.function = "Socket_peer",.line = 214,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_6, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Socket.peer")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/net.x",.function = "Socket_peer",.line = 309,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_7, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Socket.peer")), NULL))));
     __builtin_unreachable();
   }
   return socket -> peer;
@@ -815,10 +924,6 @@ static int _bound_port(int fd){
   return ntohs(((struct sockaddr_in6 *) & address) -> sin6_port);
 }
 
-int x2c_thread_stopping(void);
-
-void x2c_thread_cancel(void);
-
 static int _stopped(Listener listener){
   if(x2c_thread_stopping()) x2c_thread_cancel();
   return __atomic_load_n(& listener -> stopped, __ATOMIC_ACQUIRE);
@@ -842,7 +947,13 @@ static int _connect(struct addrinfo * address, int timeout_ms){
     }
     ;
     int ready;
-    do ready = poll(& wait, 1, timeout_ms ? timeout_ms : - 1);
+    do{
+#ifndef __EMSCRIPTEN__
+      if(x2c_task_current()) ready = x2c_task_poll_fd(fd, POLLOUT, timeout_ms ? timeout_ms : - 1);
+      else
+#endif
+      ready = poll(& wait, 1, timeout_ms ? timeout_ms : - 1);
+    }
     while(ready < 0 && errno == EINTR);
     ;
     if(! ready){
@@ -866,15 +977,15 @@ static int _connect(struct addrinfo * address, int timeout_ms){
 static String _peer(int fd){
   struct sockaddr_storage address;
   socklen_t size = sizeof(address);
-  if(getpeername(fd, (struct sockaddr *) & address, & size)) x2c_io_fail(String_var(_6), errno);
+  if(getpeername(fd, (struct sockaddr *) & address, & size)) x2c_io_fail(String_var(_8), errno);
   char host[NI_MAXHOST], port[NI_MAXSERV];
   int status = getnameinfo((struct sockaddr *) & address, size, host, sizeof(host), port, sizeof(port), NI_NUMERICHOST | NI_NUMERICSERV);
-  if(status) x2c_io_fail(String_var(_6), status == EAI_SYSTEM ? errno : EINVAL);
+  if(status) x2c_io_fail(String_var(_8), status == EAI_SYSTEM ? errno : EINVAL);
   return address.ss_family == AF_INET6 ?({
-    Var _x2c_gensym_literal_part_0 = String_var(String_new(host));  Var _x2c_gensym_literal_part_1 = String_var(String_new(port));  String_join(NULL, cons(String_var(_7), cons(_x2c_gensym_literal_part_0, cons(String_var(_8), cons(_x2c_gensym_literal_part_1, NULL)))));
+    Var _x2c_gensym_literal_part_0 = String_var(String_new(host));  Var _x2c_gensym_literal_part_1 = String_var(String_new(port));  String_join(NULL, cons(String_var(_9), cons(_x2c_gensym_literal_part_0, cons(String_var(_10), cons(_x2c_gensym_literal_part_1, NULL)))));
   }
   ) :({
-    Var _x2c_gensym_literal_part_2 = String_var(String_new(host));  Var _x2c_gensym_literal_part_3 = String_var(String_new(port));  String_join(NULL, cons(_x2c_gensym_literal_part_2, cons(String_var(_9), cons(_x2c_gensym_literal_part_3, NULL))));
+    Var _x2c_gensym_literal_part_2 = String_var(String_new(host));  Var _x2c_gensym_literal_part_3 = String_var(String_new(port));  String_join(NULL, cons(_x2c_gensym_literal_part_2, cons(String_var(_11), cons(_x2c_gensym_literal_part_3, NULL))));
   }
   );
 }
@@ -893,8 +1004,8 @@ static void _drop_socket(void * ptr){
 
 static void _port(int port, String operation){
   if(port < 0 || port > 65535){
-    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/net.x",.function = "_port",.line = 319,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_7, 4372499598, 2, Symbol_var(34096809266140), String_var(operation), Symbol_var(1080488), int_var(port));
+    static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/net.x",.function = "_port",.line = 421,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_8, 4372499598, 2, Symbol_var(34096809266140), String_var(operation), Symbol_var(1080488), int_var(port));
     __builtin_unreachable();
   }
 
@@ -910,12 +1021,12 @@ static struct addrinfo * _resolve(String host, int port, int flags){
   char service[16];
   snprintf(service, sizeof(service), "%d", port);
   int status = getaddrinfo(host, service, & hints, & addresses);
-  if(status == EAI_SYSTEM) x2c_io_fail(String_var(_10), errno);
+  if(status == EAI_SYSTEM) x2c_io_fail(String_var(_12), errno);
   if(status){
     Var _x2c_gensym_literal_part_4 = String_var(String_join(NULL, cons(String_var(String_new("getaddrinfo")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/net.x",.function = "_resolve",.line = 333,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_8, 31862161386376, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_4, Symbol_var(556264), String_var(host));
+      static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/net.x",.function = "_resolve",.line = 435,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_9, 31862161386376, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_4, Symbol_var(556264), String_var(host));
       __builtin_unreachable();
     }
 
@@ -932,7 +1043,7 @@ static int _failed(int fd){
 
 static void _ignore_sigpipe(void){
   int error = pthread_once(& sigpipe_once, _set_sigpipe);
-  if(error) x2c_io_fail(String_var(_11), error);
+  if(error) x2c_io_fail(String_var(_13), error);
 }
 
 static void _set_sigpipe(void){

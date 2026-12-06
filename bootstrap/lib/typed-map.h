@@ -49,9 +49,80 @@ typedef struct MapStringInt{
 * MapStringInt;
 
 struct MapIntIntRecord{
-  int key, val;
+  int key;
+  int val;
 }
 ;
+
+Scope MapIntInt_scope(MapIntInt _x2c_gensym_macro_map_22);
+
+void MapIntInt_move_to(MapIntInt _x2c_gensym_macro_map_23, Scope * _x2c_gensym_macro_destination_0);
+
+MapIntInt MapIntInt_new_capacity(unsigned _x2c_gensym_macro_capacity_11);
+
+MapIntInt MapIntInt_new(void);
+
+unsigned MapIntInt_len(MapIntInt _x2c_gensym_macro_map_29);
+
+int MapIntInt_try_get(MapIntInt _x2c_gensym_macro_map_30, int _x2c_gensym_macro_key_13, int * _x2c_gensym_macro_out_4);
+
+int MapIntInt_get(MapIntInt _x2c_gensym_macro_map_31, int _x2c_gensym_macro_key_14);
+
+int MapIntInt_getindex(MapIntInt _x2c_gensym_macro_map_32, int _x2c_gensym_macro_key_15);
+
+int MapIntInt_getdefault(MapIntInt _x2c_gensym_macro_map_33, int _x2c_gensym_macro_key_16, int _x2c_gensym_macro_defval_0);
+
+int MapIntInt_setdefault(MapIntInt _x2c_gensym_macro_map_34, int _x2c_gensym_macro_key_17, int _x2c_gensym_macro_defval_1);
+
+int MapIntInt_contains(MapIntInt _x2c_gensym_macro_map_35, int _x2c_gensym_macro_key_18);
+
+void MapIntInt_set(MapIntInt _x2c_gensym_macro_map_36, int _x2c_gensym_macro_key_19, int _x2c_gensym_macro_val_2);
+
+int MapIntInt_setindex(MapIntInt _x2c_gensym_macro_map_37, int _x2c_gensym_macro_key_20, int _x2c_gensym_macro_val_3);
+
+int MapIntInt_try_del(MapIntInt _x2c_gensym_macro_map_38, int _x2c_gensym_macro_key_21, int * _x2c_gensym_macro_out_7);
+
+int MapIntInt_del(MapIntInt _x2c_gensym_macro_map_39, int _x2c_gensym_macro_key_22);
+
+MapIntInt MapIntInt_copy(MapIntInt _x2c_gensym_macro_map_40);
+
+MapIntInt MapIntInt_merge(MapIntInt _x2c_gensym_macro_map_41, MapIntInt _x2c_gensym_macro_other_2);
+
+int MapIntInt_try_next(MapIntInt _x2c_gensym_macro_map_42, unsigned * _x2c_gensym_macro_cursor_4, int * _x2c_gensym_macro_key_23, int * _x2c_gensym_macro_val_4);
+
+int MapIntInt_truth(MapIntInt _x2c_gensym_macro_map_43);
+
+int MapIntInt_equal(MapIntInt _x2c_gensym_macro_a_3, MapIntInt _x2c_gensym_macro_b_3);
+
+int MapIntInt_updateindex(MapIntInt _x2c_gensym_macro_map_46, int _x2c_gensym_macro_key_25, Symbol _x2c_gensym_macro_op_2, int _x2c_gensym_macro_rhs_2);
+
+int MapIntInt_postfixindex(MapIntInt _x2c_gensym_macro_map_47, int _x2c_gensym_macro_key_26, Symbol _x2c_gensym_macro_op_3);
+
+int MapIntInt_compare(MapIntInt _x2c_gensym_macro_a_8, MapIntInt _x2c_gensym_macro_b_8);
+
+Buffer MapIntInt_write_repr(MapIntInt _x2c_gensym_macro_map_49, Buffer _x2c_gensym_macro_out_10);
+
+Buffer MapIntInt_write_str(MapIntInt _x2c_gensym_macro_map_50, Buffer _x2c_gensym_macro_out_11);
+
+String MapIntInt_str(MapIntInt _x2c_gensym_macro_map_51);
+
+String MapIntInt_repr(MapIntInt _x2c_gensym_macro_map_52);
+
+Map MapIntInt_map(MapIntInt _x2c_gensym_macro_map_53);
+
+Var MapIntInt_var(MapIntInt _x2c_gensym_macro_map_55);
+
+MapIntInt Var_mapintint(Var _x2c_gensym_macro_value_8);
+
+Iter MapIntInt_iter(MapIntInt _x2c_gensym_macro_map_58, Iter _x2c_gensym_macro_dest_0);
+
+Iter MapIntInt_keys(MapIntInt _x2c_gensym_macro_map_59, Iter _x2c_gensym_macro_dest_1);
+
+Iter MapIntInt_enumerate(MapIntInt _x2c_gensym_macro_map_60, Iter _x2c_gensym_macro_dest_2);
+
+void MapIntInt_cleanup(MapIntInt _x2c_gensym_macro_map_56);
+
+MapIntInt Map_mapintint(Map _x2c_gensym_macro_entries_5);
 
 struct MapLongDoubleRecord{
   long key;
@@ -59,10 +130,151 @@ struct MapLongDoubleRecord{
 }
 ;
 
+Scope MapLongDouble_scope(MapLongDouble _x2c_gensym_macro_map_84);
+
+void MapLongDouble_move_to(MapLongDouble _x2c_gensym_macro_map_85, Scope * _x2c_gensym_macro_destination_1);
+
+MapLongDouble MapLongDouble_new_capacity(unsigned _x2c_gensym_macro_capacity_23);
+
+MapLongDouble MapLongDouble_new(void);
+
+unsigned MapLongDouble_len(MapLongDouble _x2c_gensym_macro_map_91);
+
+int MapLongDouble_try_get(MapLongDouble _x2c_gensym_macro_map_92, long _x2c_gensym_macro_key_49, double * _x2c_gensym_macro_out_21);
+
+double MapLongDouble_get(MapLongDouble _x2c_gensym_macro_map_93, long _x2c_gensym_macro_key_50);
+
+double MapLongDouble_getindex(MapLongDouble _x2c_gensym_macro_map_94, long _x2c_gensym_macro_key_51);
+
+double MapLongDouble_getdefault(MapLongDouble _x2c_gensym_macro_map_95, long _x2c_gensym_macro_key_52, double _x2c_gensym_macro_defval_2);
+
+double MapLongDouble_setdefault(MapLongDouble _x2c_gensym_macro_map_96, long _x2c_gensym_macro_key_53, double _x2c_gensym_macro_defval_3);
+
+int MapLongDouble_contains(MapLongDouble _x2c_gensym_macro_map_97, long _x2c_gensym_macro_key_54);
+
+void MapLongDouble_set(MapLongDouble _x2c_gensym_macro_map_98, long _x2c_gensym_macro_key_55, double _x2c_gensym_macro_val_13);
+
+double MapLongDouble_setindex(MapLongDouble _x2c_gensym_macro_map_99, long _x2c_gensym_macro_key_56, double _x2c_gensym_macro_val_14);
+
+int MapLongDouble_try_del(MapLongDouble _x2c_gensym_macro_map_100, long _x2c_gensym_macro_key_57, double * _x2c_gensym_macro_out_24);
+
+double MapLongDouble_del(MapLongDouble _x2c_gensym_macro_map_101, long _x2c_gensym_macro_key_58);
+
+MapLongDouble MapLongDouble_copy(MapLongDouble _x2c_gensym_macro_map_102);
+
+MapLongDouble MapLongDouble_merge(MapLongDouble _x2c_gensym_macro_map_103, MapLongDouble _x2c_gensym_macro_other_5);
+
+int MapLongDouble_try_next(MapLongDouble _x2c_gensym_macro_map_104, unsigned * _x2c_gensym_macro_cursor_15, long * _x2c_gensym_macro_key_59, double * _x2c_gensym_macro_val_15);
+
+int MapLongDouble_truth(MapLongDouble _x2c_gensym_macro_map_105);
+
+int MapLongDouble_equal(MapLongDouble _x2c_gensym_macro_a_12, MapLongDouble _x2c_gensym_macro_b_12);
+
+double MapLongDouble_updateindex(MapLongDouble _x2c_gensym_macro_map_108, long _x2c_gensym_macro_key_61, Symbol _x2c_gensym_macro_op_6, double _x2c_gensym_macro_rhs_5);
+
+double MapLongDouble_postfixindex(MapLongDouble _x2c_gensym_macro_map_109, long _x2c_gensym_macro_key_62, Symbol _x2c_gensym_macro_op_7);
+
+int MapLongDouble_compare(MapLongDouble _x2c_gensym_macro_a_17, MapLongDouble _x2c_gensym_macro_b_17);
+
+Buffer MapLongDouble_write_repr(MapLongDouble _x2c_gensym_macro_map_111, Buffer _x2c_gensym_macro_out_27);
+
+Buffer MapLongDouble_write_str(MapLongDouble _x2c_gensym_macro_map_112, Buffer _x2c_gensym_macro_out_28);
+
+String MapLongDouble_str(MapLongDouble _x2c_gensym_macro_map_113);
+
+String MapLongDouble_repr(MapLongDouble _x2c_gensym_macro_map_114);
+
+Map MapLongDouble_map(MapLongDouble _x2c_gensym_macro_map_115);
+
+Var MapLongDouble_var(MapLongDouble _x2c_gensym_macro_map_117);
+
+MapLongDouble Var_maplongdouble(Var _x2c_gensym_macro_value_17);
+
+Iter MapLongDouble_iter(MapLongDouble _x2c_gensym_macro_map_120, Iter _x2c_gensym_macro_dest_3);
+
+Iter MapLongDouble_keys(MapLongDouble _x2c_gensym_macro_map_121, Iter _x2c_gensym_macro_dest_4);
+
+Iter MapLongDouble_enumerate(MapLongDouble _x2c_gensym_macro_map_122, Iter _x2c_gensym_macro_dest_5);
+
+void MapLongDouble_cleanup(MapLongDouble _x2c_gensym_macro_map_118);
+
+MapLongDouble Map_maplongdouble(Map _x2c_gensym_macro_entries_11);
+
 struct MapStringStringRecord{
-  String key, val;
+  String key;
+  String val;
 }
 ;
+
+Scope MapStringString_scope(MapStringString _x2c_gensym_macro_map_146);
+
+void MapStringString_move_to(MapStringString _x2c_gensym_macro_map_147, Scope * _x2c_gensym_macro_destination_2);
+
+MapStringString MapStringString_new_capacity(unsigned _x2c_gensym_macro_capacity_35);
+
+MapStringString MapStringString_new(void);
+
+unsigned MapStringString_len(MapStringString _x2c_gensym_macro_map_153);
+
+int MapStringString_try_get(MapStringString _x2c_gensym_macro_map_154, String _x2c_gensym_macro_key_85, String * _x2c_gensym_macro_out_38);
+
+String MapStringString_get(MapStringString _x2c_gensym_macro_map_155, String _x2c_gensym_macro_key_86);
+
+String MapStringString_getindex(MapStringString _x2c_gensym_macro_map_156, String _x2c_gensym_macro_key_87);
+
+String MapStringString_getdefault(MapStringString _x2c_gensym_macro_map_157, String _x2c_gensym_macro_key_88, String _x2c_gensym_macro_defval_4);
+
+String MapStringString_setdefault(MapStringString _x2c_gensym_macro_map_158, String _x2c_gensym_macro_key_89, String _x2c_gensym_macro_defval_5);
+
+int MapStringString_contains(MapStringString _x2c_gensym_macro_map_159, String _x2c_gensym_macro_key_90);
+
+void MapStringString_set(MapStringString _x2c_gensym_macro_map_160, String _x2c_gensym_macro_key_91, String _x2c_gensym_macro_val_24);
+
+String MapStringString_setindex(MapStringString _x2c_gensym_macro_map_161, String _x2c_gensym_macro_key_92, String _x2c_gensym_macro_val_25);
+
+int MapStringString_try_del(MapStringString _x2c_gensym_macro_map_162, String _x2c_gensym_macro_key_93, String * _x2c_gensym_macro_out_41);
+
+String MapStringString_del(MapStringString _x2c_gensym_macro_map_163, String _x2c_gensym_macro_key_94);
+
+MapStringString MapStringString_copy(MapStringString _x2c_gensym_macro_map_164);
+
+MapStringString MapStringString_merge(MapStringString _x2c_gensym_macro_map_165, MapStringString _x2c_gensym_macro_other_8);
+
+int MapStringString_try_next(MapStringString _x2c_gensym_macro_map_166, unsigned * _x2c_gensym_macro_cursor_26, String * _x2c_gensym_macro_key_95, String * _x2c_gensym_macro_val_26);
+
+int MapStringString_truth(MapStringString _x2c_gensym_macro_map_167);
+
+int MapStringString_equal(MapStringString _x2c_gensym_macro_a_21, MapStringString _x2c_gensym_macro_b_21);
+
+String MapStringString_updateindex(MapStringString _x2c_gensym_macro_map_170, String _x2c_gensym_macro_key_97, Symbol _x2c_gensym_macro_op_10, String _x2c_gensym_macro_rhs_8);
+
+String MapStringString_postfixindex(MapStringString _x2c_gensym_macro_map_171, String _x2c_gensym_macro_key_98, Symbol _x2c_gensym_macro_op_11);
+
+int MapStringString_compare(MapStringString _x2c_gensym_macro_a_26, MapStringString _x2c_gensym_macro_b_26);
+
+Buffer MapStringString_write_repr(MapStringString _x2c_gensym_macro_map_173, Buffer _x2c_gensym_macro_out_44);
+
+Buffer MapStringString_write_str(MapStringString _x2c_gensym_macro_map_174, Buffer _x2c_gensym_macro_out_45);
+
+String MapStringString_str(MapStringString _x2c_gensym_macro_map_175);
+
+String MapStringString_repr(MapStringString _x2c_gensym_macro_map_176);
+
+Map MapStringString_map(MapStringString _x2c_gensym_macro_map_177);
+
+Var MapStringString_var(MapStringString _x2c_gensym_macro_map_179);
+
+MapStringString Var_mapstringstring(Var _x2c_gensym_macro_value_26);
+
+Iter MapStringString_iter(MapStringString _x2c_gensym_macro_map_182, Iter _x2c_gensym_macro_dest_6);
+
+Iter MapStringString_keys(MapStringString _x2c_gensym_macro_map_183, Iter _x2c_gensym_macro_dest_7);
+
+Iter MapStringString_enumerate(MapStringString _x2c_gensym_macro_map_184, Iter _x2c_gensym_macro_dest_8);
+
+void MapStringString_cleanup(MapStringString _x2c_gensym_macro_map_180);
+
+MapStringString Map_mapstringstring(Map _x2c_gensym_macro_entries_17);
 
 struct MapStringIntRecord{
   String key;
@@ -71,285 +283,75 @@ struct MapStringIntRecord{
 }
 ;
 
-Scope MapIntInt_scope(MapIntInt _x2c_gensym_macro_map_26);
+Scope MapStringInt_scope(MapStringInt _x2c_gensym_macro_map_208);
 
-void MapIntInt_move_to(MapIntInt _x2c_gensym_macro_map_27, Scope * _x2c_gensym_macro_destination_0);
-
-MapIntInt MapIntInt_new_capacity(unsigned _x2c_gensym_macro_capacity_17);
-
-MapIntInt MapIntInt_new(void);
-
-unsigned MapIntInt_len(MapIntInt _x2c_gensym_macro_map_33);
-
-int MapIntInt_try_get(MapIntInt _x2c_gensym_macro_map_34, int _x2c_gensym_macro_key_13, int * _x2c_gensym_macro_out_4);
-
-int MapIntInt_get(MapIntInt _x2c_gensym_macro_map_35, int _x2c_gensym_macro_key_14);
-
-int MapIntInt_getindex(MapIntInt _x2c_gensym_macro_map_36, int _x2c_gensym_macro_key_15);
-
-int MapIntInt_getdefault(MapIntInt _x2c_gensym_macro_map_37, int _x2c_gensym_macro_key_16, int _x2c_gensym_macro_defval_0);
-
-int MapIntInt_setdefault(MapIntInt _x2c_gensym_macro_map_38, int _x2c_gensym_macro_key_17, int _x2c_gensym_macro_defval_1);
-
-int MapIntInt_contains(MapIntInt _x2c_gensym_macro_map_39, int _x2c_gensym_macro_key_18);
-
-void MapIntInt_set(MapIntInt _x2c_gensym_macro_map_40, int _x2c_gensym_macro_key_19, int _x2c_gensym_macro_val_2);
-
-int MapIntInt_setindex(MapIntInt _x2c_gensym_macro_map_41, int _x2c_gensym_macro_key_20, int _x2c_gensym_macro_val_3);
-
-int MapIntInt_try_del(MapIntInt _x2c_gensym_macro_map_42, int _x2c_gensym_macro_key_21, int * _x2c_gensym_macro_out_7);
-
-int MapIntInt_del(MapIntInt _x2c_gensym_macro_map_43, int _x2c_gensym_macro_key_22);
-
-MapIntInt MapIntInt_copy(MapIntInt _x2c_gensym_macro_map_44);
-
-MapIntInt MapIntInt_merge(MapIntInt _x2c_gensym_macro_map_45, MapIntInt _x2c_gensym_macro_other_2);
-
-int MapIntInt_try_next(MapIntInt _x2c_gensym_macro_map_46, unsigned * _x2c_gensym_macro_cursor_4, int * _x2c_gensym_macro_key_23, int * _x2c_gensym_macro_val_4);
-
-int MapIntInt_truth(MapIntInt _x2c_gensym_macro_map_47);
-
-int MapIntInt_equal(MapIntInt _x2c_gensym_macro_a_1, MapIntInt _x2c_gensym_macro_b_1);
-
-int MapIntInt_updateindex(MapIntInt _x2c_gensym_macro_map_49, int _x2c_gensym_macro_key_25, Symbol _x2c_gensym_macro_op_1, int _x2c_gensym_macro_rhs_1);
-
-int MapIntInt_postfixindex(MapIntInt _x2c_gensym_macro_map_50, int _x2c_gensym_macro_key_26, Symbol _x2c_gensym_macro_op_2);
-
-MapIntInt Map_mapintint(Map _x2c_gensym_macro_entries_5);
-
-int MapIntInt_compare(MapIntInt _x2c_gensym_macro_a_4, MapIntInt _x2c_gensym_macro_b_4);
-
-Buffer MapIntInt_write_repr(MapIntInt _x2c_gensym_macro_map_52, Buffer _x2c_gensym_macro_out_10);
-
-Buffer MapIntInt_write_str(MapIntInt _x2c_gensym_macro_map_53, Buffer _x2c_gensym_macro_out_11);
-
-String MapIntInt_str(MapIntInt _x2c_gensym_macro_map_54);
-
-String MapIntInt_repr(MapIntInt _x2c_gensym_macro_map_55);
-
-Map MapIntInt_map(MapIntInt _x2c_gensym_macro_map_56);
-
-Var MapIntInt_var(MapIntInt _x2c_gensym_macro_map_57);
-
-MapIntInt Var_mapintint(Var _x2c_gensym_macro_value_7);
-
-Iter MapIntInt_iter(MapIntInt _x2c_gensym_macro_map_61, Iter _x2c_gensym_macro_dest_0);
-
-Iter MapIntInt_keys(MapIntInt _x2c_gensym_macro_map_62, Iter _x2c_gensym_macro_dest_1);
-
-Iter MapIntInt_enumerate(MapIntInt _x2c_gensym_macro_map_63, Iter _x2c_gensym_macro_dest_2);
-
-void MapIntInt_cleanup(MapIntInt _x2c_gensym_macro_map_59);
-
-Scope MapLongDouble_scope(MapLongDouble _x2c_gensym_macro_map_82);
-
-void MapLongDouble_move_to(MapLongDouble _x2c_gensym_macro_map_83, Scope * _x2c_gensym_macro_destination_1);
-
-MapLongDouble MapLongDouble_new_capacity(unsigned _x2c_gensym_macro_capacity_27);
-
-MapLongDouble MapLongDouble_new(void);
-
-unsigned MapLongDouble_len(MapLongDouble _x2c_gensym_macro_map_89);
-
-int MapLongDouble_try_get(MapLongDouble _x2c_gensym_macro_map_90, long _x2c_gensym_macro_key_48, double * _x2c_gensym_macro_out_21);
-
-double MapLongDouble_get(MapLongDouble _x2c_gensym_macro_map_91, long _x2c_gensym_macro_key_49);
-
-double MapLongDouble_getindex(MapLongDouble _x2c_gensym_macro_map_92, long _x2c_gensym_macro_key_50);
-
-double MapLongDouble_getdefault(MapLongDouble _x2c_gensym_macro_map_93, long _x2c_gensym_macro_key_51, double _x2c_gensym_macro_defval_2);
-
-double MapLongDouble_setdefault(MapLongDouble _x2c_gensym_macro_map_94, long _x2c_gensym_macro_key_52, double _x2c_gensym_macro_defval_3);
-
-int MapLongDouble_contains(MapLongDouble _x2c_gensym_macro_map_95, long _x2c_gensym_macro_key_53);
-
-void MapLongDouble_set(MapLongDouble _x2c_gensym_macro_map_96, long _x2c_gensym_macro_key_54, double _x2c_gensym_macro_val_12);
-
-double MapLongDouble_setindex(MapLongDouble _x2c_gensym_macro_map_97, long _x2c_gensym_macro_key_55, double _x2c_gensym_macro_val_13);
-
-int MapLongDouble_try_del(MapLongDouble _x2c_gensym_macro_map_98, long _x2c_gensym_macro_key_56, double * _x2c_gensym_macro_out_24);
-
-double MapLongDouble_del(MapLongDouble _x2c_gensym_macro_map_99, long _x2c_gensym_macro_key_57);
-
-MapLongDouble MapLongDouble_copy(MapLongDouble _x2c_gensym_macro_map_100);
-
-MapLongDouble MapLongDouble_merge(MapLongDouble _x2c_gensym_macro_map_101, MapLongDouble _x2c_gensym_macro_other_5);
-
-int MapLongDouble_try_next(MapLongDouble _x2c_gensym_macro_map_102, unsigned * _x2c_gensym_macro_cursor_14, long * _x2c_gensym_macro_key_58, double * _x2c_gensym_macro_val_14);
-
-int MapLongDouble_truth(MapLongDouble _x2c_gensym_macro_map_103);
-
-int MapLongDouble_equal(MapLongDouble _x2c_gensym_macro_a_6, MapLongDouble _x2c_gensym_macro_b_6);
-
-double MapLongDouble_updateindex(MapLongDouble _x2c_gensym_macro_map_105, long _x2c_gensym_macro_key_60, Symbol _x2c_gensym_macro_op_4, double _x2c_gensym_macro_rhs_3);
-
-double MapLongDouble_postfixindex(MapLongDouble _x2c_gensym_macro_map_106, long _x2c_gensym_macro_key_61, Symbol _x2c_gensym_macro_op_5);
-
-MapLongDouble Map_maplongdouble(Map _x2c_gensym_macro_entries_11);
-
-int MapLongDouble_compare(MapLongDouble _x2c_gensym_macro_a_9, MapLongDouble _x2c_gensym_macro_b_9);
-
-Buffer MapLongDouble_write_repr(MapLongDouble _x2c_gensym_macro_map_108, Buffer _x2c_gensym_macro_out_27);
-
-Buffer MapLongDouble_write_str(MapLongDouble _x2c_gensym_macro_map_109, Buffer _x2c_gensym_macro_out_28);
-
-String MapLongDouble_str(MapLongDouble _x2c_gensym_macro_map_110);
-
-String MapLongDouble_repr(MapLongDouble _x2c_gensym_macro_map_111);
-
-Map MapLongDouble_map(MapLongDouble _x2c_gensym_macro_map_112);
-
-Var MapLongDouble_var(MapLongDouble _x2c_gensym_macro_map_113);
-
-MapLongDouble Var_maplongdouble(Var _x2c_gensym_macro_value_15);
-
-Iter MapLongDouble_iter(MapLongDouble _x2c_gensym_macro_map_117, Iter _x2c_gensym_macro_dest_3);
-
-Iter MapLongDouble_keys(MapLongDouble _x2c_gensym_macro_map_118, Iter _x2c_gensym_macro_dest_4);
-
-Iter MapLongDouble_enumerate(MapLongDouble _x2c_gensym_macro_map_119, Iter _x2c_gensym_macro_dest_5);
-
-void MapLongDouble_cleanup(MapLongDouble _x2c_gensym_macro_map_115);
-
-Scope MapStringString_scope(MapStringString _x2c_gensym_macro_map_138);
-
-void MapStringString_move_to(MapStringString _x2c_gensym_macro_map_139, Scope * _x2c_gensym_macro_destination_2);
-
-MapStringString MapStringString_new_capacity(unsigned _x2c_gensym_macro_capacity_37);
-
-MapStringString MapStringString_new(void);
-
-unsigned MapStringString_len(MapStringString _x2c_gensym_macro_map_145);
-
-int MapStringString_try_get(MapStringString _x2c_gensym_macro_map_146, String _x2c_gensym_macro_key_83, String * _x2c_gensym_macro_out_38);
-
-String MapStringString_get(MapStringString _x2c_gensym_macro_map_147, String _x2c_gensym_macro_key_84);
-
-String MapStringString_getindex(MapStringString _x2c_gensym_macro_map_148, String _x2c_gensym_macro_key_85);
-
-String MapStringString_getdefault(MapStringString _x2c_gensym_macro_map_149, String _x2c_gensym_macro_key_86, String _x2c_gensym_macro_defval_4);
-
-String MapStringString_setdefault(MapStringString _x2c_gensym_macro_map_150, String _x2c_gensym_macro_key_87, String _x2c_gensym_macro_defval_5);
-
-int MapStringString_contains(MapStringString _x2c_gensym_macro_map_151, String _x2c_gensym_macro_key_88);
-
-void MapStringString_set(MapStringString _x2c_gensym_macro_map_152, String _x2c_gensym_macro_key_89, String _x2c_gensym_macro_val_22);
-
-String MapStringString_setindex(MapStringString _x2c_gensym_macro_map_153, String _x2c_gensym_macro_key_90, String _x2c_gensym_macro_val_23);
-
-int MapStringString_try_del(MapStringString _x2c_gensym_macro_map_154, String _x2c_gensym_macro_key_91, String * _x2c_gensym_macro_out_41);
-
-String MapStringString_del(MapStringString _x2c_gensym_macro_map_155, String _x2c_gensym_macro_key_92);
-
-MapStringString MapStringString_copy(MapStringString _x2c_gensym_macro_map_156);
-
-MapStringString MapStringString_merge(MapStringString _x2c_gensym_macro_map_157, MapStringString _x2c_gensym_macro_other_8);
-
-int MapStringString_try_next(MapStringString _x2c_gensym_macro_map_158, unsigned * _x2c_gensym_macro_cursor_24, String * _x2c_gensym_macro_key_93, String * _x2c_gensym_macro_val_24);
-
-int MapStringString_truth(MapStringString _x2c_gensym_macro_map_159);
-
-int MapStringString_equal(MapStringString _x2c_gensym_macro_a_11, MapStringString _x2c_gensym_macro_b_11);
-
-String MapStringString_updateindex(MapStringString _x2c_gensym_macro_map_161, String _x2c_gensym_macro_key_95, Symbol _x2c_gensym_macro_op_7, String _x2c_gensym_macro_rhs_5);
-
-String MapStringString_postfixindex(MapStringString _x2c_gensym_macro_map_162, String _x2c_gensym_macro_key_96, Symbol _x2c_gensym_macro_op_8);
-
-MapStringString Map_mapstringstring(Map _x2c_gensym_macro_entries_17);
-
-int MapStringString_compare(MapStringString _x2c_gensym_macro_a_14, MapStringString _x2c_gensym_macro_b_14);
-
-Buffer MapStringString_write_repr(MapStringString _x2c_gensym_macro_map_164, Buffer _x2c_gensym_macro_out_44);
-
-Buffer MapStringString_write_str(MapStringString _x2c_gensym_macro_map_165, Buffer _x2c_gensym_macro_out_45);
-
-String MapStringString_str(MapStringString _x2c_gensym_macro_map_166);
-
-String MapStringString_repr(MapStringString _x2c_gensym_macro_map_167);
-
-Map MapStringString_map(MapStringString _x2c_gensym_macro_map_168);
-
-Var MapStringString_var(MapStringString _x2c_gensym_macro_map_169);
-
-MapStringString Var_mapstringstring(Var _x2c_gensym_macro_value_23);
-
-Iter MapStringString_iter(MapStringString _x2c_gensym_macro_map_173, Iter _x2c_gensym_macro_dest_6);
-
-Iter MapStringString_keys(MapStringString _x2c_gensym_macro_map_174, Iter _x2c_gensym_macro_dest_7);
-
-Iter MapStringString_enumerate(MapStringString _x2c_gensym_macro_map_175, Iter _x2c_gensym_macro_dest_8);
-
-void MapStringString_cleanup(MapStringString _x2c_gensym_macro_map_171);
-
-Scope MapStringInt_scope(MapStringInt _x2c_gensym_macro_map_194);
-
-void MapStringInt_move_to(MapStringInt _x2c_gensym_macro_map_195, Scope * _x2c_gensym_macro_destination_3);
+void MapStringInt_move_to(MapStringInt _x2c_gensym_macro_map_209, Scope * _x2c_gensym_macro_destination_3);
 
 MapStringInt MapStringInt_new_capacity(unsigned _x2c_gensym_macro_capacity_47);
 
 MapStringInt MapStringInt_new(void);
 
-unsigned MapStringInt_len(MapStringInt _x2c_gensym_macro_map_201);
+unsigned MapStringInt_len(MapStringInt _x2c_gensym_macro_map_215);
 
-int MapStringInt_try_get(MapStringInt _x2c_gensym_macro_map_202, String _x2c_gensym_macro_key_118, int * _x2c_gensym_macro_out_55);
+int MapStringInt_try_get(MapStringInt _x2c_gensym_macro_map_216, String _x2c_gensym_macro_key_121, int * _x2c_gensym_macro_out_55);
 
-int MapStringInt_get(MapStringInt _x2c_gensym_macro_map_203, String _x2c_gensym_macro_key_119);
+int MapStringInt_get(MapStringInt _x2c_gensym_macro_map_217, String _x2c_gensym_macro_key_122);
 
-int MapStringInt_getindex(MapStringInt _x2c_gensym_macro_map_204, String _x2c_gensym_macro_key_120);
+int MapStringInt_getindex(MapStringInt _x2c_gensym_macro_map_218, String _x2c_gensym_macro_key_123);
 
-int MapStringInt_getdefault(MapStringInt _x2c_gensym_macro_map_205, String _x2c_gensym_macro_key_121, int _x2c_gensym_macro_defval_6);
+int MapStringInt_getdefault(MapStringInt _x2c_gensym_macro_map_219, String _x2c_gensym_macro_key_124, int _x2c_gensym_macro_defval_6);
 
-int MapStringInt_setdefault(MapStringInt _x2c_gensym_macro_map_206, String _x2c_gensym_macro_key_122, int _x2c_gensym_macro_defval_7);
+int MapStringInt_setdefault(MapStringInt _x2c_gensym_macro_map_220, String _x2c_gensym_macro_key_125, int _x2c_gensym_macro_defval_7);
 
-int MapStringInt_contains(MapStringInt _x2c_gensym_macro_map_207, String _x2c_gensym_macro_key_123);
+int MapStringInt_contains(MapStringInt _x2c_gensym_macro_map_221, String _x2c_gensym_macro_key_126);
 
-void MapStringInt_set(MapStringInt _x2c_gensym_macro_map_208, String _x2c_gensym_macro_key_124, int _x2c_gensym_macro_val_32);
+void MapStringInt_set(MapStringInt _x2c_gensym_macro_map_222, String _x2c_gensym_macro_key_127, int _x2c_gensym_macro_val_35);
 
-int MapStringInt_setindex(MapStringInt _x2c_gensym_macro_map_209, String _x2c_gensym_macro_key_125, int _x2c_gensym_macro_val_33);
+int MapStringInt_setindex(MapStringInt _x2c_gensym_macro_map_223, String _x2c_gensym_macro_key_128, int _x2c_gensym_macro_val_36);
 
-int MapStringInt_try_del(MapStringInt _x2c_gensym_macro_map_210, String _x2c_gensym_macro_key_126, int * _x2c_gensym_macro_out_58);
+int MapStringInt_try_del(MapStringInt _x2c_gensym_macro_map_224, String _x2c_gensym_macro_key_129, int * _x2c_gensym_macro_out_58);
 
-int MapStringInt_del(MapStringInt _x2c_gensym_macro_map_211, String _x2c_gensym_macro_key_127);
+int MapStringInt_del(MapStringInt _x2c_gensym_macro_map_225, String _x2c_gensym_macro_key_130);
 
-MapStringInt MapStringInt_copy(MapStringInt _x2c_gensym_macro_map_212);
+MapStringInt MapStringInt_copy(MapStringInt _x2c_gensym_macro_map_226);
 
-MapStringInt MapStringInt_merge(MapStringInt _x2c_gensym_macro_map_213, MapStringInt _x2c_gensym_macro_other_11);
+MapStringInt MapStringInt_merge(MapStringInt _x2c_gensym_macro_map_227, MapStringInt _x2c_gensym_macro_other_11);
 
-int MapStringInt_try_next(MapStringInt _x2c_gensym_macro_map_214, unsigned * _x2c_gensym_macro_cursor_34, String * _x2c_gensym_macro_key_128, int * _x2c_gensym_macro_val_34);
+int MapStringInt_try_next(MapStringInt _x2c_gensym_macro_map_228, unsigned * _x2c_gensym_macro_cursor_37, String * _x2c_gensym_macro_key_131, int * _x2c_gensym_macro_val_37);
 
-int MapStringInt_truth(MapStringInt _x2c_gensym_macro_map_215);
+int MapStringInt_truth(MapStringInt _x2c_gensym_macro_map_229);
 
-int MapStringInt_equal(MapStringInt _x2c_gensym_macro_a_16, MapStringInt _x2c_gensym_macro_b_16);
+int MapStringInt_equal(MapStringInt _x2c_gensym_macro_a_30, MapStringInt _x2c_gensym_macro_b_30);
 
-int MapStringInt_updateindex(MapStringInt _x2c_gensym_macro_map_217, String _x2c_gensym_macro_key_130, Symbol _x2c_gensym_macro_op_10, int _x2c_gensym_macro_rhs_7);
+int MapStringInt_updateindex(MapStringInt _x2c_gensym_macro_map_232, String _x2c_gensym_macro_key_133, Symbol _x2c_gensym_macro_op_14, int _x2c_gensym_macro_rhs_11);
 
-int MapStringInt_postfixindex(MapStringInt _x2c_gensym_macro_map_218, String _x2c_gensym_macro_key_131, Symbol _x2c_gensym_macro_op_11);
+int MapStringInt_postfixindex(MapStringInt _x2c_gensym_macro_map_233, String _x2c_gensym_macro_key_134, Symbol _x2c_gensym_macro_op_15);
+
+int MapStringInt_compare(MapStringInt _x2c_gensym_macro_a_35, MapStringInt _x2c_gensym_macro_b_35);
+
+Buffer MapStringInt_write_repr(MapStringInt _x2c_gensym_macro_map_235, Buffer _x2c_gensym_macro_out_61);
+
+Buffer MapStringInt_write_str(MapStringInt _x2c_gensym_macro_map_236, Buffer _x2c_gensym_macro_out_62);
+
+String MapStringInt_str(MapStringInt _x2c_gensym_macro_map_237);
+
+String MapStringInt_repr(MapStringInt _x2c_gensym_macro_map_238);
+
+Map MapStringInt_map(MapStringInt _x2c_gensym_macro_map_239);
+
+Var MapStringInt_var(MapStringInt _x2c_gensym_macro_map_241);
+
+MapStringInt Var_mapstringint(Var _x2c_gensym_macro_value_35);
+
+Iter MapStringInt_iter(MapStringInt _x2c_gensym_macro_map_244, Iter _x2c_gensym_macro_dest_9);
+
+Iter MapStringInt_keys(MapStringInt _x2c_gensym_macro_map_245, Iter _x2c_gensym_macro_dest_10);
+
+Iter MapStringInt_enumerate(MapStringInt _x2c_gensym_macro_map_246, Iter _x2c_gensym_macro_dest_11);
+
+void MapStringInt_cleanup(MapStringInt _x2c_gensym_macro_map_242);
 
 MapStringInt Map_mapstringint(Map _x2c_gensym_macro_entries_23);
-
-int MapStringInt_compare(MapStringInt _x2c_gensym_macro_a_19, MapStringInt _x2c_gensym_macro_b_19);
-
-Buffer MapStringInt_write_repr(MapStringInt _x2c_gensym_macro_map_220, Buffer _x2c_gensym_macro_out_61);
-
-Buffer MapStringInt_write_str(MapStringInt _x2c_gensym_macro_map_221, Buffer _x2c_gensym_macro_out_62);
-
-String MapStringInt_str(MapStringInt _x2c_gensym_macro_map_222);
-
-String MapStringInt_repr(MapStringInt _x2c_gensym_macro_map_223);
-
-Map MapStringInt_map(MapStringInt _x2c_gensym_macro_map_224);
-
-Var MapStringInt_var(MapStringInt _x2c_gensym_macro_map_225);
-
-MapStringInt Var_mapstringint(Var _x2c_gensym_macro_value_31);
-
-Iter MapStringInt_iter(MapStringInt _x2c_gensym_macro_map_229, Iter _x2c_gensym_macro_dest_9);
-
-Iter MapStringInt_keys(MapStringInt _x2c_gensym_macro_map_230, Iter _x2c_gensym_macro_dest_10);
-
-Iter MapStringInt_enumerate(MapStringInt _x2c_gensym_macro_map_231, Iter _x2c_gensym_macro_dest_11);
-
-void MapStringInt_cleanup(MapStringInt _x2c_gensym_macro_map_227);
 
 int MapStringInt_add_substr(MapStringInt m, Substr key, int count);
 

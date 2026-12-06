@@ -17,6 +17,20 @@
 #include <string.h>
 typedef struct Channel * Channel;
 
+typedef struct ChannelCase{
+  Symbol op;
+  Channel channel;
+  Var value;
+  int closed;
+}
+ChannelCase;
+
+typedef struct SelectState{
+  X2CChannelMonitor monitor;
+  int winner, notified;
+}
+SelectState;
+
 typedef struct ChannelMessage{
   Var value;
   struct ChannelMessage * next;
@@ -29,7 +43,9 @@ typedef struct ChannelWait{
   Thread owner;
   void * task;
   struct ChannelWait * previous, * next;
-  int committed, owned, linked;
+  int committed, owned, linked, index, reserved, owned_offer;
+  SelectState * select;
+  struct ChannelWait * observer_next;
 }
 * ChannelWait;
 
@@ -43,26 +59,62 @@ typedef struct ContainerParents{
 }
 ContainerParents;
 
+typedef struct OwnedTransfer{
+  Scope payload, previous;
+  ContainerParents parents;
+  Var value;
+  int container, exporter, moved;
+}
+OwnedTransfer;
+
+typedef struct SelectCase{
+  struct ChannelWait wait;
+  ChannelMessage message;
+  ChannelWait peer;
+}
+SelectCase;
+
+static _Thread_local unsigned select_offset;
+
 struct Channel{
   Scope lifetime;
   Symbol type;
-  size_t capacity, count;
+  size_t capacity, count, reserved;
   ChannelMessage first, last;
   ChannelWaits senders, receivers;
+  ChannelWait observers;
   X2CChannelMonitor monitor;
   int initialized, closed;
 }
 ;
 
-static List _350, _348, _347, _346, _344, _343, _342, _338, _335, _334, _333, _332, _331, _330, _329, _328, _327, _326, _325, _324, _323, _321, _320, _318, _317, _316, _315, _314, _312, _311, _308, _307, _304, _303, _301, _300, _298, _296, _295, _294, _293, _292, _290, _289, _288, _286, _285, _284, _282, _280, _279, _277, _276, _275, _273, _272, _271, _269, _268, _266, _265, _263, _262, _260, _259, _257, _256, _255, _254, _253, _251, _250, _246, _245, _242, _239, _238, _237, _235, _234, _231, _226, _225, _223, _221, _220, _219, _218, _216, _213, _212, _210, _209, _204, _203, _201, _200, _199, _197, _196, _195, _193, _192, _191, _189, _188, _187, _185, _184, _183, _179, _176, _175, _174, _172, _171, _170, _169, _163, _159, _156, _155, _154, _153, _152, _151, _150, _149, _148, _147, _146, _145, _144, _143, _142, _141, _140, _138, _135, _132, _131, _127, _126, _122, _121, _119, _118, _117, _116, _115, _113, _112, _108, _107, _103, _100, _99, _95, _94, _88, _87, _83, _82, _80, _77, _76, _74, _73, _72, _70, _69, _68, _66, _65, _63, _62, _60, _57, _56, _55, _53, _52, _50, _49, _42, _37, _36, _34, _30, _27, _24, _21, _20, _16, _15, _11, _10, _6, _5;
+static List _356, _354, _353, _352, _350, _349, _348, _344, _341, _340, _339, _338, _337, _336, _335, _334, _333, _332, _331, _330, _329, _327, _326, _324, _323, _322, _321, _320, _318, _317, _314, _313, _310, _309, _307, _306, _304, _302, _301, _300, _299, _298, _296, _295, _294, _292, _291, _290, _288, _286, _285, _283, _282, _281, _279, _278, _277, _275, _274, _272, _271, _269, _268, _266, _265, _263, _262, _261, _260, _259, _257, _256, _252, _251, _248, _245, _244, _243, _241, _240, _237, _232, _231, _229, _227, _226, _225, _224, _222, _219, _218, _216, _215, _210, _209, _207, _206, _205, _203, _202, _201, _199, _198, _197, _195, _194, _193, _191, _190, _189, _185, _182, _181, _180, _178, _177, _176, _175, _169, _165, _162, _161, _160, _159, _158, _157, _156, _155, _154, _153, _152, _151, _150, _149, _148, _147, _146, _144, _141, _138, _137, _133, _132, _128, _127, _125, _124, _123, _122, _121, _119, _118, _114, _113, _109, _106, _105, _101, _100, _94, _93, _89, _88, _86, _83, _82, _80, _79, _78, _76, _75, _74, _72, _71, _69, _68, _66, _63, _62, _61, _59, _58, _56, _55, _48, _43, _42, _40, _36, _33, _30, _27, _26, _22, _21, _17, _16, _12, _11;
 
-static String _340, _336, _181, _166, _161, _157, _124, _92, _47, _1, _0;
+static String _346, _342, _187, _172, _167, _163, _130, _98, _53, _7, _6, _5, _4, _3, _2, _1, _0;
 
-static Var _349, _345, _341, _339, _337, _322, _319, _313, _310, _309, _306, _305, _302, _299, _297, _291, _287, _283, _281, _278, _274, _270, _267, _264, _261, _258, _252, _249, _248, _247, _244, _243, _241, _240, _236, _233, _232, _230, _229, _228, _227, _224, _222, _217, _215, _214, _211, _208, _207, _206, _205, _202, _198, _194, _190, _186, _182, _180, _178, _177, _173, _168, _167, _165, _164, _162, _160, _158, _139, _137, _136, _134, _133, _130, _129, _128, _125, _123, _120, _114, _111, _110, _109, _106, _105, _104, _102, _101, _98, _97, _96, _93, _91, _90, _89, _86, _85, _84, _81, _79, _78, _75, _71, _67, _64, _61, _59, _58, _54, _51, _48, _46, _45, _44, _43, _41, _40, _39, _38, _35, _33, _32, _31, _29, _28, _26, _25, _23, _22, _19, _18, _17, _14, _13, _12, _9, _8, _7, _4, _3, _2;
+static Var _355, _351, _347, _345, _343, _328, _325, _319, _316, _315, _312, _311, _308, _305, _303, _297, _293, _289, _287, _284, _280, _276, _273, _270, _267, _264, _258, _255, _254, _253, _250, _249, _247, _246, _242, _239, _238, _236, _235, _234, _233, _230, _228, _223, _221, _220, _217, _214, _213, _212, _211, _208, _204, _200, _196, _192, _188, _186, _184, _183, _179, _174, _173, _171, _170, _168, _166, _164, _145, _143, _142, _140, _139, _136, _135, _134, _131, _129, _126, _120, _117, _116, _115, _112, _111, _110, _108, _107, _104, _103, _102, _99, _97, _96, _95, _92, _91, _90, _87, _85, _84, _81, _77, _73, _70, _67, _65, _64, _60, _57, _54, _52, _51, _50, _49, _47, _46, _45, _44, _41, _39, _38, _37, _35, _34, _32, _31, _29, _28, _25, _24, _23, _20, _19, _18, _15, _14, _13, _10, _9, _8;
 
 static int _init_guard_ = 0;
 
 __attribute__((constructor, noinline, cold)) static void _file_init_(void);
+
+static Var _adopt(Var value, Scope * destination);
+
+static int _select(ChannelCase * cases, int count, long long timeout_ms, String operation);
+
+static int _select_validate(ChannelCase * cases, int count, Channel * locks, String operation);
+
+static void _publish_reserved(ChannelCase * arm, SelectCase * storage, String operation);
+
+static int _select_wait(ChannelCase * cases, SelectCase * arms, int count, Channel * locks, int distinct, long long timeout);
+
+static int _select_attempt(ChannelCase * arm, SelectCase * storage);
+
+static void _select_link(ChannelCase * cases, SelectCase * arms, int count, SelectState * state, Thread owner, void * task);
+
+static void _select_unlink(ChannelCase * cases, SelectCase * arms, int count);
+
+static void _select_sleep(SelectState * state, void * task, long long deadline, int reserved);
 
 static void _drop(void * bytes);
 
@@ -72,7 +124,13 @@ static size_t _capacity(Var value);
 
 static void _send(Channel channel, Var value, int owned);
 
+static void _validate_send(Channel channel, Var value, int owned, String operation);
+
 static int _send_owned(Channel channel, ChannelMessage message, Var value);
+
+static void _prepare_transfer(OwnedTransfer * t, Var value);
+
+static void _undo_transfer(OwnedTransfer * t);
 
 static void _restore_container(Var value, Scope payload, Scope previous, ContainerParents parents);
 
@@ -88,17 +146,31 @@ static void _remove_wait(ChannelWaits * queue, ChannelWait wait);
 
 static void _notify(Channel channel);
 
+static void _wake_select(SelectState * state);
+
+static void _offer_receiver(Channel c, SelectState * self);
+
+static int _full(Channel c);
+
 static int _stopped(Thread owner, void * task);
 
 static int _begin(Channel channel, Thread * owner, void * * task);
 
 static int _buffer_send(Channel channel, ChannelMessage message);
 
+static void _put(Channel channel, ChannelMessage message);
+
 static int _buffer_receive(Channel channel, ChannelMessage * message);
+
+static ChannelMessage _get(Channel channel);
 
 static int _commit_available(Channel channel, int sending, ChannelWait peer, Var * value, int * owned);
 
 static void _sleep(Channel channel, Thread * owner, void * task);
+
+static int _claim(ChannelWait peer);
+
+static ChannelWait _take_peer(ChannelWaits * queue);
 
 static int _attempt(Channel channel, int sending, Var * value, int * owned);
 
@@ -156,16 +228,52 @@ static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2);
 typedef struct _x2c_gensym_defer_env_3{
   const void * _x2c_gensym_defer_capture_5;
   const void * _x2c_gensym_defer_capture_6;
+}
+_x2c_gensym_defer_env_3;
+
+static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3);
+
+typedef struct _x2c_gensym_defer_env_4{
   const void * _x2c_gensym_defer_capture_7;
   const void * _x2c_gensym_defer_capture_8;
+}
+_x2c_gensym_defer_env_4;
+
+static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4);
+
+typedef struct _x2c_gensym_defer_env_5{
   const void * _x2c_gensym_defer_capture_9;
   const void * _x2c_gensym_defer_capture_10;
   const void * _x2c_gensym_defer_capture_11;
   const void * _x2c_gensym_defer_capture_12;
 }
-_x2c_gensym_defer_env_3;
+_x2c_gensym_defer_env_5;
 
-static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3);
+static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5);
+
+typedef struct _x2c_gensym_defer_env_6{
+  const void * _x2c_gensym_defer_capture_13;
+  const void * _x2c_gensym_defer_capture_14;
+}
+_x2c_gensym_defer_env_6;
+
+static void _x2c_gensym_defer_cleanup_6(void * _x2c_gensym_defer_opaque_6);
+
+typedef struct _x2c_gensym_defer_env_7{
+  const void * _x2c_gensym_defer_capture_15;
+  const void * _x2c_gensym_defer_capture_16;
+}
+_x2c_gensym_defer_env_7;
+
+static void _x2c_gensym_defer_cleanup_7(void * _x2c_gensym_defer_opaque_7);
+
+typedef struct _x2c_gensym_defer_env_8{
+  const void * _x2c_gensym_defer_capture_17;
+  const void * _x2c_gensym_defer_capture_18;
+}
+_x2c_gensym_defer_env_8;
+
+static void _x2c_gensym_defer_cleanup_8(void * _x2c_gensym_defer_opaque_8);
 
 #include "exception.h"
 
@@ -183,355 +291,361 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   if(! x2c_register_builtin_descriptor(6982365528, _x2c_gensym_protocol_methods_0)) x2c_register_descriptor(String_new("channel"), _x2c_gensym_protocol_methods_0);
   _0 = String_new("pthread_mutex_init");
   _1 = String_new("pthread_cond_init");
-  _2 = Symbol_var(895740748108);
-  _3 = Symbol_var(920394);
-  _4 = Atom_intern(String_new("channel.new.empty"));
-  _5 = cons(_4, NULL);
-  _6 = cons(_3, _5);
-  _7 = List_var(_6);
-  _8 = Symbol_var(740232);
-  _9 = Symbol_var(405758822009820);
-  _10 = cons(_9, NULL);
-  _11 = cons(_8, _10);
-  _12 = List_var(_11);
-  _13 = Symbol_var(1345468776);
-  _14 = Symbol_var(0);
-  _15 = cons(_14, NULL);
-  _16 = cons(_13, _15);
-  _17 = List_var(_16);
-  _18 = Symbol_var(43055000864);
-  _19 = List_var(NULL);
-  _20 = cons(_19, NULL);
-  _21 = cons(_18, _20);
-  _22 = List_var(_21);
-  _23 = Symbol_var(1129338912386214);
-  _24 = cons(_23, _20);
-  _25 = List_var(_24);
-  _26 = Symbol_var(13774032);
-  _27 = cons(_26, _20);
+  _2 = String_new("Channel.try_send");
+  _3 = String_new("Channel.try_send_owned");
+  _4 = String_new("Channel.try_receive");
+  _5 = String_new("Channel.select");
+  _6 = String_new("Channel.send");
+  _7 = String_new("Channel.send_owned");
+  _8 = Symbol_var(895740748108);
+  _9 = Symbol_var(920394);
+  _10 = Atom_intern(String_new("channel.new.empty"));
+  _11 = cons(_10, NULL);
+  _12 = cons(_9, _11);
+  _13 = List_var(_12);
+  _14 = Symbol_var(740232);
+  _15 = Symbol_var(405758822009820);
+  _16 = cons(_15, NULL);
+  _17 = cons(_14, _16);
+  _18 = List_var(_17);
+  _19 = Symbol_var(1345468776);
+  _20 = Symbol_var(0);
+  _21 = cons(_20, NULL);
+  _22 = cons(_19, _21);
+  _23 = List_var(_22);
+  _24 = Symbol_var(43055000864);
+  _25 = List_var(NULL);
+  _26 = cons(_25, NULL);
+  _27 = cons(_24, _26);
   _28 = List_var(_27);
-  _29 = Symbol_var(209423012198);
-  _30 = cons(_29, _20);
+  _29 = Symbol_var(1129338912386214);
+  _30 = cons(_29, _26);
   _31 = List_var(_30);
-  _32 = Symbol_var(34470112412);
-  _33 = Symbol_var(102886);
-  _34 = cons(_33, NULL);
-  _35 = List_var(_34);
-  _36 = cons(_35, NULL);
-  _37 = cons(_32, _36);
-  _38 = List_var(_37);
-  _39 = Symbol_var(1386033712394);
-  _40 = Symbol_var(377892);
-  _41 = Symbol_var(917238582723620);
+  _32 = Symbol_var(13774032);
+  _33 = cons(_32, _26);
+  _34 = List_var(_33);
+  _35 = Symbol_var(209423012198);
+  _36 = cons(_35, _26);
+  _37 = List_var(_36);
+  _38 = Symbol_var(34470112412);
+  _39 = Symbol_var(102886);
+  _40 = cons(_39, NULL);
+  _41 = List_var(_40);
   _42 = cons(_41, NULL);
-  _43 = List_var(_42);
-  _44 = Symbol_var(199448);
-  _45 = Symbol_var(19147688);
-  _46 = Atom_intern(String_new("binding-name"));
-  _47 = String_new("Channel_new");
-  _48 = String_var(_47);
-  _49 = cons(_48, NULL);
-  _50 = cons(_46, _49);
-  _51 = List_var(_50);
-  _52 = cons(_51, NULL);
-  _53 = cons(_45, _52);
-  _54 = List_var(_53);
+  _43 = cons(_38, _42);
+  _44 = List_var(_43);
+  _45 = Symbol_var(1386033712394);
+  _46 = Symbol_var(377892);
+  _47 = Symbol_var(917238582723620);
+  _48 = cons(_47, NULL);
+  _49 = List_var(_48);
+  _50 = Symbol_var(199448);
+  _51 = Symbol_var(19147688);
+  _52 = Atom_intern(String_new("binding-name"));
+  _53 = String_new("Channel_new");
+  _54 = String_var(_53);
   _55 = cons(_54, NULL);
-  _56 = cons(_43, _55);
-  _57 = cons(_40, _56);
-  _58 = List_var(_57);
-  _59 = Symbol_var(1473096);
-  _60 = cons(_59, NULL);
-  _61 = List_var(_60);
-  _62 = cons(_61, _20);
-  _63 = cons(_40, _62);
+  _56 = cons(_52, _55);
+  _57 = List_var(_56);
+  _58 = cons(_57, NULL);
+  _59 = cons(_51, _58);
+  _60 = List_var(_59);
+  _61 = cons(_60, NULL);
+  _62 = cons(_49, _61);
+  _63 = cons(_46, _62);
   _64 = List_var(_63);
-  _65 = cons(_64, NULL);
-  _66 = cons(_33, _65);
+  _65 = Symbol_var(1473096);
+  _66 = cons(_65, NULL);
   _67 = List_var(_66);
-  _68 = cons(_67, NULL);
-  _69 = cons(_58, _68);
-  _70 = cons(_44, _69);
-  _71 = List_var(_70);
-  _72 = cons(_71, NULL);
-  _73 = cons(_43, _72);
-  _74 = cons(_40, _73);
-  _75 = List_var(_74);
-  _76 = cons(_75, NULL);
-  _77 = cons(_39, _76);
-  _78 = List_var(_77);
-  _79 = Symbol_var(38995839752);
-  _80 = cons(_75, _20);
+  _68 = cons(_67, _26);
+  _69 = cons(_46, _68);
+  _70 = List_var(_69);
+  _71 = cons(_70, NULL);
+  _72 = cons(_39, _71);
+  _73 = List_var(_72);
+  _74 = cons(_73, NULL);
+  _75 = cons(_64, _74);
+  _76 = cons(_50, _75);
+  _77 = List_var(_76);
+  _78 = cons(_77, NULL);
+  _79 = cons(_49, _78);
+  _80 = cons(_46, _79);
   _81 = List_var(_80);
   _82 = cons(_81, NULL);
-  _83 = cons(_79, _82);
+  _83 = cons(_45, _82);
   _84 = List_var(_83);
-  _85 = Symbol_var(796748);
-  _86 = int_var(1);
-  _87 = cons(_86, NULL);
-  _88 = cons(_85, _87);
-  _89 = List_var(_88);
-  _90 = Symbol_var(1044986460);
-  _91 = Symbol_var(412426);
-  _92 = String_new("../../lib/channel.x");
-  _93 = String_var(_92);
-  _94 = cons(_93, NULL);
-  _95 = cons(_91, _94);
-  _96 = List_var(_95);
-  _97 = Symbol_var(805770);
-  _98 = int_var(72);
-  _99 = cons(_98, NULL);
-  _100 = cons(_97, _99);
-  _101 = List_var(_100);
-  _102 = Symbol_var(233614172);
-  _103 = cons(_102, _87);
-  _104 = List_var(_103);
-  _105 = Symbol_var(816725264);
-  _106 = int_var(5);
-  _107 = cons(_106, NULL);
-  _108 = cons(_105, _107);
-  _109 = List_var(_108);
-  _110 = Symbol_var(1133019155420);
-  _111 = int_var(2003);
-  _112 = cons(_111, NULL);
-  _113 = cons(_110, _112);
-  _114 = List_var(_113);
-  _115 = cons(_114, NULL);
-  _116 = cons(_109, _115);
-  _117 = cons(_104, _116);
-  _118 = cons(_101, _117);
-  _119 = cons(_96, _118);
+  _85 = Symbol_var(38995839752);
+  _86 = cons(_81, _26);
+  _87 = List_var(_86);
+  _88 = cons(_87, NULL);
+  _89 = cons(_85, _88);
+  _90 = List_var(_89);
+  _91 = Symbol_var(796748);
+  _92 = int_var(1);
+  _93 = cons(_92, NULL);
+  _94 = cons(_91, _93);
+  _95 = List_var(_94);
+  _96 = Symbol_var(1044986460);
+  _97 = Symbol_var(412426);
+  _98 = String_new("../../lib/channel.x");
+  _99 = String_var(_98);
+  _100 = cons(_99, NULL);
+  _101 = cons(_97, _100);
+  _102 = List_var(_101);
+  _103 = Symbol_var(805770);
+  _104 = int_var(104);
+  _105 = cons(_104, NULL);
+  _106 = cons(_103, _105);
+  _107 = List_var(_106);
+  _108 = Symbol_var(233614172);
+  _109 = cons(_108, _93);
+  _110 = List_var(_109);
+  _111 = Symbol_var(816725264);
+  _112 = int_var(5);
+  _113 = cons(_112, NULL);
+  _114 = cons(_111, _113);
+  _115 = List_var(_114);
+  _116 = Symbol_var(1133019155420);
+  _117 = int_var(2782);
+  _118 = cons(_117, NULL);
+  _119 = cons(_116, _118);
   _120 = List_var(_119);
   _121 = cons(_120, NULL);
-  _122 = cons(_90, _121);
-  _123 = List_var(_122);
-  _124 = String_new("lib/channel.x");
-  _125 = String_var(_124);
-  _126 = cons(_125, NULL);
-  _127 = cons(_91, _126);
-  _128 = List_var(_127);
-  _129 = Symbol_var(5723955804);
-  _130 = int_var(0);
-  _131 = cons(_130, NULL);
-  _132 = cons(_129, _131);
-  _133 = List_var(_132);
-  _134 = Symbol_var(26155096);
-  _135 = cons(_134, _131);
-  _136 = List_var(_135);
-  _137 = Symbol_var(1317118534);
-  _138 = cons(_137, _131);
+  _122 = cons(_115, _121);
+  _123 = cons(_110, _122);
+  _124 = cons(_107, _123);
+  _125 = cons(_102, _124);
+  _126 = List_var(_125);
+  _127 = cons(_126, NULL);
+  _128 = cons(_96, _127);
+  _129 = List_var(_128);
+  _130 = String_new("lib/channel.x");
+  _131 = String_var(_130);
+  _132 = cons(_131, NULL);
+  _133 = cons(_97, _132);
+  _134 = List_var(_133);
+  _135 = Symbol_var(5723955804);
+  _136 = int_var(0);
+  _137 = cons(_136, NULL);
+  _138 = cons(_135, _137);
   _139 = List_var(_138);
-  _140 = cons(_139, NULL);
-  _141 = cons(_136, _140);
-  _142 = cons(_133, _141);
-  _143 = cons(_128, _142);
-  _144 = cons(_123, _143);
-  _145 = cons(_89, _144);
-  _146 = cons(_84, _145);
-  _147 = cons(_78, _146);
-  _148 = cons(_38, _147);
-  _149 = cons(_31, _148);
-  _150 = cons(_28, _149);
-  _151 = cons(_25, _150);
-  _152 = cons(_22, _151);
-  _153 = cons(_17, _152);
-  _154 = cons(_12, _153);
-  _155 = cons(_7, _154);
-  _156 = cons(_2, _155);
-  _157 = String_new("Channel");
-  _158 = String_var(_157);
-  _159 = cons(_158, NULL);
-  _160 = List_var(_159);
-  _161 = String_new("Symbol");
-  _162 = String_var(_161);
-  _163 = cons(_162, NULL);
-  _164 = List_var(_163);
-  _165 = Symbol_var(26416091224);
-  _166 = String_new("<var>");
-  _167 = String_var(_166);
-  _168 = Symbol_var(45156);
+  _140 = Symbol_var(26155096);
+  _141 = cons(_140, _137);
+  _142 = List_var(_141);
+  _143 = Symbol_var(1317118534);
+  _144 = cons(_143, _137);
+  _145 = List_var(_144);
+  _146 = cons(_145, NULL);
+  _147 = cons(_142, _146);
+  _148 = cons(_139, _147);
+  _149 = cons(_134, _148);
+  _150 = cons(_129, _149);
+  _151 = cons(_95, _150);
+  _152 = cons(_90, _151);
+  _153 = cons(_84, _152);
+  _154 = cons(_44, _153);
+  _155 = cons(_37, _154);
+  _156 = cons(_34, _155);
+  _157 = cons(_31, _156);
+  _158 = cons(_28, _157);
+  _159 = cons(_23, _158);
+  _160 = cons(_18, _159);
+  _161 = cons(_13, _160);
+  _162 = cons(_8, _161);
+  _163 = String_new("Channel");
+  _164 = String_var(_163);
+  _165 = cons(_164, NULL);
+  _166 = List_var(_165);
+  _167 = String_new("Symbol");
+  _168 = String_var(_167);
   _169 = cons(_168, NULL);
-  _170 = cons(_167, _169);
-  _171 = cons(_164, _170);
-  _172 = cons(_165, _171);
-  _173 = List_var(_172);
-  _174 = cons(_173, NULL);
-  _175 = cons(_164, _174);
-  _176 = cons(_40, _175);
-  _177 = List_var(_176);
-  _178 = Symbol_var(19368);
-  _179 = cons(_178, NULL);
-  _180 = List_var(_179);
-  _181 = String_new("0");
-  _182 = String_var(_181);
-  _183 = cons(_182, NULL);
-  _184 = cons(_180, _183);
-  _185 = cons(_165, _184);
+  _170 = List_var(_169);
+  _171 = Symbol_var(26416091224);
+  _172 = String_new("<var>");
+  _173 = String_var(_172);
+  _174 = Symbol_var(45156);
+  _175 = cons(_174, NULL);
+  _176 = cons(_173, _175);
+  _177 = cons(_170, _176);
+  _178 = cons(_171, _177);
+  _179 = List_var(_178);
+  _180 = cons(_179, NULL);
+  _181 = cons(_170, _180);
+  _182 = cons(_46, _181);
+  _183 = List_var(_182);
+  _184 = Symbol_var(19368);
+  _185 = cons(_184, NULL);
   _186 = List_var(_185);
-  _187 = cons(_186, NULL);
-  _188 = cons(_180, _187);
-  _189 = cons(_40, _188);
-  _190 = List_var(_189);
-  _191 = cons(_190, NULL);
-  _192 = cons(_177, _191);
-  _193 = cons(_33, _192);
-  _194 = List_var(_193);
-  _195 = cons(_194, NULL);
-  _196 = cons(_58, _195);
-  _197 = cons(_44, _196);
-  _198 = List_var(_197);
-  _199 = cons(_198, NULL);
-  _200 = cons(_160, _199);
-  _201 = cons(_40, _200);
-  _202 = Atom_intern(String_new("channel.new.one"));
-  _203 = cons(_202, NULL);
-  _204 = cons(_3, _203);
-  _205 = List_var(_204);
-  _206 = Atom_intern(String_new("macro-param"));
-  _207 = Symbol_var(154018148);
-  _208 = Symbol_var(1992385866);
+  _187 = String_new("0");
+  _188 = String_var(_187);
+  _189 = cons(_188, NULL);
+  _190 = cons(_186, _189);
+  _191 = cons(_171, _190);
+  _192 = List_var(_191);
+  _193 = cons(_192, NULL);
+  _194 = cons(_186, _193);
+  _195 = cons(_46, _194);
+  _196 = List_var(_195);
+  _197 = cons(_196, NULL);
+  _198 = cons(_183, _197);
+  _199 = cons(_39, _198);
+  _200 = List_var(_199);
+  _201 = cons(_200, NULL);
+  _202 = cons(_64, _201);
+  _203 = cons(_50, _202);
+  _204 = List_var(_203);
+  _205 = cons(_204, NULL);
+  _206 = cons(_166, _205);
+  _207 = cons(_46, _206);
+  _208 = Atom_intern(String_new("channel.new.one"));
   _209 = cons(_208, NULL);
-  _210 = cons(_207, _209);
+  _210 = cons(_9, _209);
   _211 = List_var(_210);
-  _212 = cons(_40, NULL);
-  _213 = cons(_8, _212);
-  _214 = List_var(_213);
-  _215 = Symbol_var(1317592723658);
-  _216 = cons(_215, _131);
+  _212 = Atom_intern(String_new("macro-param"));
+  _213 = Symbol_var(154018148);
+  _214 = Symbol_var(1992385866);
+  _215 = cons(_214, NULL);
+  _216 = cons(_213, _215);
   _217 = List_var(_216);
-  _218 = cons(_217, NULL);
-  _219 = cons(_214, _218);
-  _220 = cons(_211, _219);
-  _221 = cons(_206, _220);
-  _222 = List_var(_221);
-  _223 = cons(_222, NULL);
-  _224 = List_var(_223);
-  _225 = cons(_224, NULL);
-  _226 = cons(_23, _225);
-  _227 = List_var(_226);
-  _228 = Symbol_var(6544469130);
-  _229 = Symbol_var(1969032);
-  _230 = Symbol_var(1307939018);
-  _231 = cons(_230, _209);
-  _232 = List_var(_231);
-  _233 = Symbol_var(58);
-  _234 = cons(_233, NULL);
-  _235 = cons(_230, _234);
-  _236 = List_var(_235);
-  _237 = cons(_236, NULL);
-  _238 = cons(_232, _237);
-  _239 = cons(_229, _238);
-  _240 = List_var(_239);
-  _241 = Symbol_var(46228810);
-  _242 = cons(_241, _234);
-  _243 = List_var(_242);
-  _244 = Atom_intern(String_new("?__macro_expression_value"));
-  _245 = cons(_244, NULL);
-  _246 = cons(_9, _245);
-  _247 = List_var(_246);
-  _248 = Symbol_var(1309427914);
-  _249 = Symbol_var(54);
-  _250 = cons(_249, NULL);
-  _251 = cons(_248, _250);
-  _252 = List_var(_251);
-  _253 = cons(_252, NULL);
-  _254 = cons(_247, _253);
-  _255 = cons(_243, _254);
-  _256 = cons(_240, _255);
-  _257 = cons(_228, _256);
+  _218 = cons(_46, NULL);
+  _219 = cons(_14, _218);
+  _220 = List_var(_219);
+  _221 = Symbol_var(1317592723658);
+  _222 = cons(_221, _137);
+  _223 = List_var(_222);
+  _224 = cons(_223, NULL);
+  _225 = cons(_220, _224);
+  _226 = cons(_217, _225);
+  _227 = cons(_212, _226);
+  _228 = List_var(_227);
+  _229 = cons(_228, NULL);
+  _230 = List_var(_229);
+  _231 = cons(_230, NULL);
+  _232 = cons(_29, _231);
+  _233 = List_var(_232);
+  _234 = Symbol_var(6544469130);
+  _235 = Symbol_var(1969032);
+  _236 = Symbol_var(1307939018);
+  _237 = cons(_236, _215);
+  _238 = List_var(_237);
+  _239 = Symbol_var(58);
+  _240 = cons(_239, NULL);
+  _241 = cons(_236, _240);
+  _242 = List_var(_241);
+  _243 = cons(_242, NULL);
+  _244 = cons(_238, _243);
+  _245 = cons(_235, _244);
+  _246 = List_var(_245);
+  _247 = Symbol_var(46228810);
+  _248 = cons(_247, _240);
+  _249 = List_var(_248);
+  _250 = Atom_intern(String_new("?__macro_expression_value"));
+  _251 = cons(_250, NULL);
+  _252 = cons(_15, _251);
+  _253 = List_var(_252);
+  _254 = Symbol_var(1309427914);
+  _255 = Symbol_var(54);
+  _256 = cons(_255, NULL);
+  _257 = cons(_254, _256);
   _258 = List_var(_257);
   _259 = cons(_258, NULL);
-  _260 = cons(_33, _259);
-  _261 = List_var(_260);
-  _262 = cons(_261, NULL);
-  _263 = cons(_32, _262);
+  _260 = cons(_253, _259);
+  _261 = cons(_249, _260);
+  _262 = cons(_246, _261);
+  _263 = cons(_234, _262);
   _264 = List_var(_263);
-  _265 = cons(_43, _245);
-  _266 = cons(_40, _265);
+  _265 = cons(_264, NULL);
+  _266 = cons(_39, _265);
   _267 = List_var(_266);
   _268 = cons(_267, NULL);
-  _269 = cons(_33, _268);
+  _269 = cons(_38, _268);
   _270 = List_var(_269);
-  _271 = cons(_270, NULL);
-  _272 = cons(_58, _271);
-  _273 = cons(_44, _272);
-  _274 = List_var(_273);
-  _275 = cons(_274, NULL);
-  _276 = cons(_43, _275);
-  _277 = cons(_40, _276);
-  _278 = List_var(_277);
-  _279 = cons(_278, NULL);
-  _280 = cons(_39, _279);
-  _281 = List_var(_280);
-  _282 = cons(_33, _245);
-  _283 = List_var(_282);
-  _284 = cons(_283, NULL);
-  _285 = cons(_58, _284);
-  _286 = cons(_44, _285);
+  _271 = cons(_49, _251);
+  _272 = cons(_46, _271);
+  _273 = List_var(_272);
+  _274 = cons(_273, NULL);
+  _275 = cons(_39, _274);
+  _276 = List_var(_275);
+  _277 = cons(_276, NULL);
+  _278 = cons(_64, _277);
+  _279 = cons(_50, _278);
+  _280 = List_var(_279);
+  _281 = cons(_280, NULL);
+  _282 = cons(_49, _281);
+  _283 = cons(_46, _282);
+  _284 = List_var(_283);
+  _285 = cons(_284, NULL);
+  _286 = cons(_45, _285);
   _287 = List_var(_286);
-  _288 = cons(_287, NULL);
-  _289 = cons(_43, _288);
-  _290 = cons(_40, _289);
-  _291 = List_var(_290);
-  _292 = cons(_233, _234);
-  _293 = cons(_233, _292);
-  _294 = cons(_244, _293);
-  _295 = cons(_233, _294);
-  _296 = cons(_233, _295);
+  _288 = cons(_39, _251);
+  _289 = List_var(_288);
+  _290 = cons(_289, NULL);
+  _291 = cons(_64, _290);
+  _292 = cons(_50, _291);
+  _293 = List_var(_292);
+  _294 = cons(_293, NULL);
+  _295 = cons(_49, _294);
+  _296 = cons(_46, _295);
   _297 = List_var(_296);
-  _298 = cons(_297, NULL);
-  _299 = List_var(_298);
-  _300 = cons(_299, NULL);
-  _301 = cons(_291, _300);
-  _302 = List_var(_301);
-  _303 = cons(_302, NULL);
-  _304 = cons(_79, _303);
+  _298 = cons(_239, _240);
+  _299 = cons(_239, _298);
+  _300 = cons(_250, _299);
+  _301 = cons(_239, _300);
+  _302 = cons(_239, _301);
+  _303 = List_var(_302);
+  _304 = cons(_303, NULL);
   _305 = List_var(_304);
-  _306 = int_var(73);
-  _307 = cons(_306, NULL);
-  _308 = cons(_97, _307);
-  _309 = List_var(_308);
-  _310 = int_var(2059);
-  _311 = cons(_310, NULL);
-  _312 = cons(_110, _311);
-  _313 = List_var(_312);
-  _314 = cons(_313, NULL);
-  _315 = cons(_109, _314);
-  _316 = cons(_104, _315);
-  _317 = cons(_309, _316);
-  _318 = cons(_96, _317);
+  _306 = cons(_305, NULL);
+  _307 = cons(_297, _306);
+  _308 = List_var(_307);
+  _309 = cons(_308, NULL);
+  _310 = cons(_85, _309);
+  _311 = List_var(_310);
+  _312 = int_var(105);
+  _313 = cons(_312, NULL);
+  _314 = cons(_103, _313);
+  _315 = List_var(_314);
+  _316 = int_var(2838);
+  _317 = cons(_316, NULL);
+  _318 = cons(_116, _317);
   _319 = List_var(_318);
   _320 = cons(_319, NULL);
-  _321 = cons(_90, _320);
-  _322 = List_var(_321);
-  _323 = cons(_322, _143);
-  _324 = cons(_89, _323);
-  _325 = cons(_305, _324);
-  _326 = cons(_281, _325);
-  _327 = cons(_264, _326);
-  _328 = cons(_31, _327);
-  _329 = cons(_28, _328);
-  _330 = cons(_227, _329);
-  _331 = cons(_22, _330);
-  _332 = cons(_17, _331);
-  _333 = cons(_12, _332);
-  _334 = cons(_205, _333);
-  _335 = cons(_2, _334);
-  _336 = String_new("Var");
-  _337 = String_var(_336);
-  _338 = cons(_337, NULL);
-  _339 = List_var(_338);
-  _340 = String_new("void");
-  _341 = String_var(_340);
-  _342 = cons(_341, NULL);
-  _343 = cons(_339, _342);
-  _344 = cons(_165, _343);
+  _321 = cons(_115, _320);
+  _322 = cons(_110, _321);
+  _323 = cons(_315, _322);
+  _324 = cons(_102, _323);
+  _325 = List_var(_324);
+  _326 = cons(_325, NULL);
+  _327 = cons(_96, _326);
+  _328 = List_var(_327);
+  _329 = cons(_328, _149);
+  _330 = cons(_95, _329);
+  _331 = cons(_311, _330);
+  _332 = cons(_287, _331);
+  _333 = cons(_270, _332);
+  _334 = cons(_37, _333);
+  _335 = cons(_34, _334);
+  _336 = cons(_233, _335);
+  _337 = cons(_28, _336);
+  _338 = cons(_23, _337);
+  _339 = cons(_18, _338);
+  _340 = cons(_211, _339);
+  _341 = cons(_8, _340);
+  _342 = String_new("Var");
+  _343 = String_var(_342);
+  _344 = cons(_343, NULL);
   _345 = List_var(_344);
-  _346 = cons(_345, NULL);
-  _347 = cons(_339, _346);
-  _348 = cons(_40, _347);
-  _349 = List_var(_348);
-  _350 = cons(_349, NULL);
+  _346 = String_new("void");
+  _347 = String_var(_346);
+  _348 = cons(_347, NULL);
+  _349 = cons(_345, _348);
+  _350 = cons(_171, _349);
+  _351 = List_var(_350);
+  _352 = cons(_351, NULL);
+  _353 = cons(_345, _352);
+  _354 = cons(_46, _353);
+  _355 = List_var(_354);
+  _356 = cons(_355, NULL);
 }
 
 void Channel_free(Channel channel);
@@ -570,7 +684,7 @@ Channel Channel_new(Var type, Var capacity){
     Var _x2c_gensym_literal_part_0 = String_var(String_join(NULL, cons(String_var(String_new("Channel.new")), NULL)));
     Var _x2c_gensym_literal_part_1 = String_var(String_join(NULL, cons(String_var(String_new("unknown element tag")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/channel.x",.function = "Channel_new",.line = 102,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/channel.x",.function = "Channel_new",.line = 134,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_0, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_0, Symbol_var(1218550748), _x2c_gensym_literal_part_1);
       __builtin_unreachable();
     }
@@ -621,7 +735,7 @@ Channel Channel_new(Var type, Var capacity){
 
 Scope Channel_scope(Channel channel){
   if(! channel){
-    static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/channel.x",.function = "Channel_scope",.line = 129,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/channel.x",.function = "Channel_scope",.line = 161,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_1, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.scope")), NULL))));
     __builtin_unreachable();
   }
@@ -629,10 +743,12 @@ Scope Channel_scope(Channel channel){
 }
 
 void Channel_send(Channel c, Var value){
+  if(! _init_guard_) _file_init_();
   _send(c, value, 0);
 }
 
 void Channel_send_owned(Channel c, Var value){
+  if(! _init_guard_) _file_init_();
   _send(c, value, 1);
 }
 
@@ -660,7 +776,7 @@ Var Channel_var(Channel channel){
 
 Channel Var_channel(Var value){
   if(! Var_is(value, 6982365528)){
-    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/channel.x",.function = "Var_channel",.line = 193,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/channel.x",.function = "Var_channel",.line = 225,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_2, 4477479911782, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Var.channel")), NULL))));
     __builtin_unreachable();
   }
@@ -675,13 +791,9 @@ Scope * Scope_top(void);
 
 Scope Scope_new(void);
 
-Scope Scope_owner(void *);
-
-void Scope_transfer(Scope, Scope);
-
 Var Channel_receive(Channel channel){
   if(! channel){
-    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/channel.x",.function = "Channel_receive",.line = 215,.runtime = 1};
+    static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/channel.x",.function = "Channel_receive",.line = 247,.runtime = 1};
     x2c_error_raise_n(& _x2c_gensym_error_site_3, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.receive")), NULL))));
     __builtin_unreachable();
   }
@@ -696,35 +808,492 @@ Var Channel_receive(Channel channel){
     owned = message -> owned;
   }
   if(message) free(message);
-  if(owned){
-    Scope transport = Scope_owner(_owned_allocation(value));
-    if(_container(value)){
-      _move_container(value, destination);
-      Scope_destroy(transport);
-    }
-    else if(Var_has_export_context(value)){
+  if(status < 0) x2c_thread_cancel();
+  return owned ? _adopt(value, destination) : value;
+}
+
+Scope Scope_owner(void *);
+
+void Scope_transfer(Scope, Scope);
+
+static Var _adopt(Var value, Scope * destination){
+  Scope transport = Scope_owner(_owned_allocation(value));
+  if(_container(value)){
+    _move_container(value, destination);
+    Scope_destroy(transport);
+  }
+  else if(Var_has_export_context(value)){
+    {
+      _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
+        0
+      }
+      ;
+      _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_2 =(const void *) & transport;
+      X2CCleanup _x2c_gensym_defer_record_1 ={
+        .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
+      }
+      ;
+      x2c_cleanup_push(& _x2c_gensym_defer_record_1);
       {
-        _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
+        value = Context_export_into(transport, NULL, destination, Pool_current(), value);
+      }
+      x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+    }
+
+  }
+  else Scope_transfer(transport, * destination);
+  return value;
+}
+
+ChannelCase Channel_recv_case(Channel c){
+  return(ChannelCase){
+    .op = 38996888970, .channel = c, .value =((void) 0, Void)
+  }
+  ;
+}
+
+ChannelCase Channel_send_case(Channel c, Var value){
+  return(ChannelCase){
+    .op = 1256328, .channel = c, .value = value
+  }
+  ;
+}
+
+ChannelCase Channel_send_owned_case(Channel c, Var value){
+  return(ChannelCase){
+    .op = 1348974031630664, .channel = c, .value = value
+  }
+  ;
+}
+
+int Channel_try_send(Channel c, Var value){
+  if(! _init_guard_) _file_init_();
+  ChannelCase arm = Channel_send_case(c, value);
+  return _select(& arm, 1, 0, _2) == 0;
+}
+
+int Channel_try_send_owned(Channel c, Var value){
+  if(! _init_guard_) _file_init_();
+  ChannelCase arm = Channel_send_owned_case(c, value);
+  return _select(& arm, 1, 0, _3) == 0;
+}
+
+Symbol Channel_try_receive(Channel c, Var * out){
+  if(! _init_guard_) _file_init_();
+  ChannelCase arm = Channel_recv_case(c);
+  if(_select(& arm, 1, 0, _4) < 0) return 11371826;
+  (* out) = arm.value;
+  return arm.closed ? 227514696 : 265474;
+}
+
+int Channel_select(ChannelCase * cases, int count, long long timeout_ms){
+  if(! _init_guard_) _file_init_();
+  return _select(cases, count, timeout_ms, _5);
+}
+
+static int _select(ChannelCase * cases, int count, long long timeout_ms, String operation){
+  if(! cases || count <= 0){
+    static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/channel.x",.function = "_select",.line = 317,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_4, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.select")), NULL))));
+    __builtin_unreachable();
+  }
+  struct SelectCase single ={
+    int_var(0)
+  }
+  ;
+  SelectCase * arms = count == 1 ? & single : calloc(count, sizeof(SelectCase));
+  if(! arms){
+    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/channel.x",.function = "_select",.line = 320,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_5, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.select")), NULL))));
+    __builtin_unreachable();
+  }
+  {
+    _x2c_gensym_defer_env_4 _x2c_gensym_macro_environment_4 ={
+      0
+    }
+    ;
+    _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_7 =(const void *) & count;
+    _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_8 =(const void *) & arms;
+    X2CCleanup _x2c_gensym_defer_record_2 ={
+      .fn = _x2c_gensym_defer_cleanup_4, .env = & _x2c_gensym_macro_environment_4
+    }
+    ;
+    x2c_cleanup_push(& _x2c_gensym_defer_record_2);
+    {
+      Channel one = NULL;
+      Channel * locks = count == 1 ? & one : calloc(count, sizeof(Channel));
+      if(! locks){
+        static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/channel.x",.function = "_select",.line = 324,.runtime = 1};
+        x2c_error_raise_n(& _x2c_gensym_error_site_6, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.select")), NULL))));
+        __builtin_unreachable();
+      }
+      {
+        _x2c_gensym_defer_env_3 _x2c_gensym_macro_environment_3 ={
           0
         }
         ;
-        _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_2 =(const void *) & transport;
-        X2CCleanup _x2c_gensym_defer_record_1 ={
-          .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
+        _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_5 =(const void *) & count;
+        _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_6 =(const void *) & locks;
+        X2CCleanup _x2c_gensym_defer_record_3 ={
+          .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_3
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_1);
+        x2c_cleanup_push(& _x2c_gensym_defer_record_3);
         {
-          value = Context_export_into(transport, NULL, destination, Pool_current(), value);
+          int distinct = _select_validate(cases, count, locks, operation);
+          int winner = - 1;
+          {
+            _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_2 ={
+              0
+            }
+            ;
+            _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_3 =(const void *) & count;
+            _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_4 =(const void *) & arms;
+            X2CCleanup _x2c_gensym_defer_record_4 ={
+              .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_2
+            }
+            ;
+            x2c_cleanup_push(& _x2c_gensym_defer_record_4);
+            {
+              Scope * destination = Scope_top();
+              for(int i = 0;  i < count;  i ++){
+                ChannelCase * arm = & cases[i];
+                ChannelWait wait = & arms[i].wait;
+                wait -> value = arm -> value;
+                if(arm -> op == 38996888970){
+                  if(! * destination) * destination = Scope_new();
+                  continue;
+                }
+                wait -> owned = arm -> op == 1348974031630664;
+                if(arm -> channel -> capacity) arms[i].message = _message(wait -> value, wait -> owned);
+              }
+              winner = _select_wait(cases, arms, count, locks, distinct, timeout_ms);
+              if(winner >= 0 && cases[winner].closed && cases[winner].op != 38996888970){
+                winner = - 1;
+                {
+                  static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/channel.x",.function = "_select",.line = 345,.runtime = 1};
+                  x2c_error_raise_n(& _x2c_gensym_error_site_7, 4477477457162, 2, Symbol_var(34096809266140), String_var(operation), Symbol_var(227514696), int_var(1));
+                  __builtin_unreachable();
+                }
+
+              }
+              if(winner >= 0 && cases[winner].op == 1348974031630664) _publish_reserved(& cases[winner], & arms[winner], operation);
+              if(winner >= 0 && cases[winner].op == 38996888970){
+                ChannelWait w = & arms[winner].wait;
+                cases[winner].value = w -> owned ? _adopt(w -> value, destination) : w -> value;
+              }
+              {
+                int _x2c_gensym_return_value_1 = winner;
+                {
+                  x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
+                  x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+                  x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
+                  return _x2c_gensym_return_value_1;
+                }
+
+              }
+
+            }
+            x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
+          }
+
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+        x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
       }
 
     }
-    else Scope_transfer(transport, * destination);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
   }
-  if(status < 0) x2c_thread_cancel();
-  return value;
+
+}
+
+static int _select_validate(ChannelCase * cases, int count, Channel * locks, String operation){
+  int distinct = 0;
+  for(int i = 0;  i < count;  i ++){
+    ChannelCase * arm = & cases[i];
+    if(! arm -> channel){
+      static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/channel.x",.function = "_select_validate",.line = 361,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_8, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
+      __builtin_unreachable();
+    }
+    if(arm -> op == 1256328 || arm -> op == 1348974031630664) _validate_send(arm -> channel, arm -> value, arm -> op == 1348974031630664, operation);
+    else if(arm -> op != 38996888970){
+      static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/channel.x",.function = "_select_validate",.line = 365,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_9, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.select")), NULL))));
+      __builtin_unreachable();
+    }
+    if(arm -> op == 1348974031630664){
+      for(int j = 0;  j < i;  j ++) if(cases[j].op == 1348974031630664 && _owned_allocation(cases[j].value) == _owned_allocation(arm -> value)){
+        Var _x2c_gensym_literal_part_2 = String_var(operation);
+        Var _x2c_gensym_literal_part_3 = String_var(String_join(NULL, cons(String_var(String_new("duplicate owned payload")), NULL)));
+        {
+          static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/channel.x",.function = "_select_validate",.line = 370,.runtime = 1};
+          x2c_error_raise_n(& _x2c_gensym_error_site_10, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_2, Symbol_var(1218550748), _x2c_gensym_literal_part_3);
+          __builtin_unreachable();
+        }
+
+      }
+
+    }
+    int pos = 0;
+    uintptr_t address =(uintptr_t) arm -> channel;
+    while(pos < distinct &&(uintptr_t) locks[pos] < address) pos ++;
+    if(pos == distinct || locks[pos] != arm -> channel){
+      memmove(& locks[pos + 1], & locks[pos], (distinct - pos) * sizeof(Channel));
+      locks[pos] = arm -> channel;
+      distinct ++;
+    }
+
+  }
+  return distinct;
+}
+
+static void _publish_reserved(ChannelCase * arm, SelectCase * storage, String operation){
+  Channel c = arm -> channel;
+  OwnedTransfer transfer ={
+    0
+  }
+  ;
+  int published = 0;
+  {
+    _x2c_gensym_defer_env_5 _x2c_gensym_macro_environment_5 ={
+      0
+    }
+    ;
+    _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_9 =(const void *) & published;
+    _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_10 =(const void *) & transfer;
+    _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_11 =(const void *) & c;
+    _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_12 =(const void *) & storage;
+    X2CCleanup _x2c_gensym_defer_record_5 ={
+      .fn = _x2c_gensym_defer_cleanup_5, .env = & _x2c_gensym_macro_environment_5
+    }
+    ;
+    x2c_cleanup_push(& _x2c_gensym_defer_record_5);
+    {
+      _prepare_transfer(& transfer, arm -> value);
+      Thread owner = NULL;
+      void * task = NULL;
+      if(! _begin(c, &(owner), &(task))) x2c_thread_cancel();
+      if(! c -> closed){
+        if(c -> capacity){
+          c -> reserved --;
+          storage -> message -> value = transfer.value;
+          _put(c, storage -> message);
+          storage -> message = NULL;
+        }
+        else{
+          ChannelWait peer = storage -> peer;
+          peer -> value = transfer.value;
+          peer -> owned = 1;
+          peer -> committed = 1;
+          peer -> reserved = 0;
+          _notify(c);
+        }
+        published = 1;
+      }
+      _finish(c, owner);
+      if(! published){
+        static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/channel.x",.function = "_publish_reserved",.line = 429,.runtime = 1};
+        x2c_error_raise_n(& _x2c_gensym_error_site_11, 4477477457162, 2, Symbol_var(34096809266140), String_var(operation), Symbol_var(227514696), int_var(1));
+        __builtin_unreachable();
+      }
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+  }
+
+}
+
+static int _select_wait(ChannelCase * cases, SelectCase * arms, int count, Channel * locks, int distinct, long long timeout){
+  long long deadline = timeout ? x2c_wait_deadline(timeout) : 0;
+  SelectState state ={
+    .winner = - 1
+  }
+  ;
+  if(timeout){
+    _native_check(pthread_mutex_init(& state.monitor.mutex, NULL));
+    _native_check(x2c_wait_cond_init(& state.monitor.condition));
+  }
+  {
+    _x2c_gensym_defer_env_6 _x2c_gensym_macro_environment_6 ={
+      0
+    }
+    ;
+    _x2c_gensym_macro_environment_6._x2c_gensym_defer_capture_13 =(const void *) & timeout;
+    _x2c_gensym_macro_environment_6._x2c_gensym_defer_capture_14 =(const void *) & state;
+    X2CCleanup _x2c_gensym_defer_record_6 ={
+      .fn = _x2c_gensym_defer_cleanup_6, .env = & _x2c_gensym_macro_environment_6
+    }
+    ;
+    x2c_cleanup_push(& _x2c_gensym_defer_record_6);
+    {
+      int start = count == 1 ? 0 : select_offset ++ %(unsigned) count;
+      int linked = 0;
+      void * task = x2c_task_current();
+      for(; ; ){
+        for(int n = 0;  n < distinct;  n ++) _lock(& locks[n] -> monitor.mutex);
+        Thread owner = NULL;
+        int entered = x2c_thread_channel_enter(& locks[0] -> monitor, &(owner));
+        int winner = - 1, closed = 0, expired = 0;
+        if(linked) winner = __atomic_load_n(& state.winner, __ATOMIC_ACQUIRE);
+        int reserved = winner >= 0 && arms[winner].wait.reserved;
+        if(reserved) state.notified = 0;
+        else if(linked) _select_unlink(cases, arms, count);
+        int stopped = ! entered || _stopped(owner, task);
+        if(winner < 0 && ! stopped){
+          int i = start;
+          for(int n = 0;  n < count;  n ++){
+            int status = _select_attempt(& cases[i], & arms[i]);
+            if(status != 2){
+              winner = i;
+              closed = ! status;
+              break;
+            }
+            if(++ i == count) i = 0;
+          }
+
+        }
+        if(winner < 0 && ! stopped){
+          expired = deadline >= 0 &&(! timeout || x2c_wait_now() >= deadline);
+          if(! expired){
+            state.notified = 0;
+            _select_link(cases, arms, count, & state, owner, task);
+            linked = 1;
+          }
+
+        }
+        int released = ! entered || x2c_thread_channel_leave(owner, & locks[0] -> monitor);
+        for(int n = distinct;  n -- > 0; ) _unlock(& locks[n] -> monitor.mutex);
+        if(! released){
+          x2c_thread_wait_lock();
+          x2c_thread_wait_unlock();
+        }
+        if(reserved){
+          _select_sleep(& state, task, - 1, 1);
+          continue;
+        }
+        if(winner >= 0){
+          cases[winner].closed = closed;
+          {
+            int _x2c_gensym_return_value_2 = winner;
+            {
+              x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
+              return _x2c_gensym_return_value_2;
+            }
+
+          }
+
+        }
+        if(stopped) x2c_thread_cancel();
+        if(expired){
+          int _x2c_gensym_return_value_3 = - 1;
+          {
+            x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
+            return _x2c_gensym_return_value_3;
+          }
+
+        }
+        _select_sleep(& state, task, deadline, 0);
+      }
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
+  }
+
+}
+
+static int _select_attempt(ChannelCase * arm, SelectCase * storage){
+  Channel channel = arm -> channel;
+  ChannelWait wait = & storage -> wait;
+  int sending = arm -> op != 38996888970;
+  if(arm -> op == 1348974031630664){
+    if(channel -> closed) return 0;
+    if(channel -> capacity){
+      if(_full(channel)) return 2;
+      channel -> reserved ++;
+    }
+    else{
+      ChannelWait peer = _take_peer(& channel -> receivers);
+      if(! peer) return 2;
+      peer -> reserved = 1;
+      storage -> peer = peer;
+    }
+    return 1;
+  }
+  if(! channel -> capacity){
+    int status = _attempt(channel, sending, &(wait -> value), &(wait -> owned));
+    if(! status && ! sending) wait -> value =((void) 0, Void);
+    return status;
+  }
+  if(sending){
+    if(channel -> closed) return 0;
+    if(_full(channel)) return 2;
+    _put(channel, storage -> message);
+    storage -> message = NULL;
+  }
+  else{
+    if(! channel -> count){
+      wait -> value =((void) 0, Void);
+      return channel -> closed ? 0 : 2;
+    }
+    storage -> message = _get(channel);
+    wait -> value = storage -> message -> value;
+    wait -> owned = storage -> message -> owned;
+  }
+  return 1;
+}
+
+static void _select_link(ChannelCase * cases, SelectCase * arms, int count, SelectState * state, Thread owner, void * task){
+  for(int i = 0;  i < count;  i ++){
+    Channel c = cases[i].channel;
+    ChannelWait w = & arms[i].wait;
+    w -> owner = task ? NULL : owner;
+    w -> task = task;
+    w -> index = i;
+    w -> select = state;
+    w -> owned_offer = cases[i].op == 1348974031630664;
+    w -> observer_next = c -> observers;
+    c -> observers = w;
+    if(c -> capacity) continue;
+    if(cases[i].op == 38996888970){
+      _append_wait(&(c -> receivers), w);
+      _offer_receiver(c, state);
+    }
+    else if(! w -> owned_offer) _append_wait(&(c -> senders), w);
+  }
+
+}
+
+static void _select_unlink(ChannelCase * cases, SelectCase * arms, int count){
+  for(int i = 0;  i < count;  i ++){
+    Channel c = cases[i].channel;
+    ChannelWait w = & arms[i].wait;
+    ChannelWait * at = & c -> observers;
+    while(* at != w) at = &(* at) -> observer_next;
+    * at = w -> observer_next;
+    if(! w -> linked) continue;
+    if(cases[i].op == 38996888970) _remove_wait(&(c -> receivers), w);
+    else _remove_wait(&(c -> senders), w);
+  }
+
+}
+
+static void _select_sleep(SelectState * state, void * task, long long deadline, int reserved){
+  Thread owner = NULL;
+  X2CChannelMonitor * monitor = & state -> monitor;
+  _lock(& monitor -> mutex);
+  int entered = x2c_thread_channel_enter(monitor, &(owner));
+  if(! state -> notified &&(reserved ||(entered && ! _stopped(owner, task)))){
+    if(task) x2c_task_channel_sleep_until(monitor, & owner, deadline);
+    else _native_check(x2c_wait_until(monitor, deadline));
+  }
+  int released = ! entered || x2c_thread_channel_leave(owner, monitor);
+  _unlock(& monitor -> mutex);
+  if(! released){
+    x2c_thread_wait_lock();
+    x2c_thread_wait_unlock();
+  }
+
 }
 
 static void _drop(void * bytes){
@@ -813,11 +1382,11 @@ static size_t _capacity(Var value){
     if(capacity >= 0) return(size_t) capacity;
   }
   {
-    Var _x2c_gensym_literal_part_2 = String_var(String_join(NULL, cons(String_var(String_new("Channel.new")), NULL)));
-    Var _x2c_gensym_literal_part_3 = String_var(String_join(NULL, cons(String_var(String_new("negative or non-integer capacity")), NULL)));
+    Var _x2c_gensym_literal_part_4 = String_var(String_join(NULL, cons(String_var(String_new("Channel.new")), NULL)));
+    Var _x2c_gensym_literal_part_5 = String_var(String_join(NULL, cons(String_var(String_new("negative or non-integer capacity")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/channel.x",.function = "_capacity",.line = 272,.runtime = 1};
-      x2c_error_raise_n(& _x2c_gensym_error_site_4, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_2, Symbol_var(1218550748), _x2c_gensym_literal_part_3);
+      static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/channel.x",.function = "_capacity",.line = 610,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_12, 4372499598, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_4, Symbol_var(1218550748), _x2c_gensym_literal_part_5);
       __builtin_unreachable();
     }
 
@@ -825,121 +1394,138 @@ static size_t _capacity(Var value){
 
 }
 
-Symbol Var_tag(Var);
-
 static void _send(Channel channel, Var value, int owned){
-  if(! channel){
-    static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/channel.x",.function = "_send",.line = 277,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_5, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))));
-    __builtin_unreachable();
-  }
-  if(Var_is_void(value)){
-    static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/channel.x",.function = "_send",.line = 278,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_6, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))));
-    __builtin_unreachable();
-  }
-  if(channel -> type != 45156 && Var_tag(value) != channel -> type){
-    static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/channel.x",.function = "_send",.line = 280,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_7, 4477479911782, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))));
-    __builtin_unreachable();
-  }
-  if(owned && ! _owned_allocation(value)){
-    static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/channel.x",.function = "_send",.line = 282,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_8, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send_owned")), NULL))));
-    __builtin_unreachable();
-  }
+  _validate_send(channel, value, owned, _6);
   ChannelMessage message = NULL;
   int status = 0;
   {
-    _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_2 ={
+    _x2c_gensym_defer_env_7 _x2c_gensym_macro_environment_7 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_3 =(const void *) & message;
-    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_4 =(const void *) & status;
-    X2CCleanup _x2c_gensym_defer_record_2 ={
-      .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_2
+    _x2c_gensym_macro_environment_7._x2c_gensym_defer_capture_15 =(const void *) & message;
+    _x2c_gensym_macro_environment_7._x2c_gensym_defer_capture_16 =(const void *) & status;
+    X2CCleanup _x2c_gensym_defer_record_7 ={
+      .fn = _x2c_gensym_defer_cleanup_7, .env = & _x2c_gensym_macro_environment_7
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_2);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_7);
     {
       if(channel -> capacity) message = _message(value, owned);
       status = owned ? _send_owned(channel, message, value) : channel -> capacity ? _buffer_send(channel, message) : _rendezvous(channel, 1, &(value), &(owned));
       if(status < 0) x2c_thread_cancel();
       if(! status){
-        static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/channel.x",.function = "_send",.line = 293,.runtime = 1};
-        x2c_error_raise_n(& _x2c_gensym_error_site_9, 4477477457162, 2, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))), Symbol_var(227514696), int_var(1));
+        static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/channel.x",.function = "_send",.line = 625,.runtime = 1};
+        x2c_error_raise_n(& _x2c_gensym_error_site_13, 4477477457162, 2, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))), Symbol_var(227514696), int_var(1));
         __builtin_unreachable();
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_7);
+  }
+
+}
+
+Symbol Var_tag(Var);
+
+static void _validate_send(Channel channel, Var value, int owned, String operation){
+  if(! channel){
+    static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../lib/channel.x",.function = "_validate_send",.line = 630,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_14, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
+    __builtin_unreachable();
+  }
+  if(Var_is_void(value)){
+    static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../lib/channel.x",.function = "_validate_send",.line = 631,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_15, 48270474208, 1, Symbol_var(34096809266140), String_var(operation));
+    __builtin_unreachable();
+  }
+  if(channel -> type != 45156 && Var_tag(value) != channel -> type){
+    static const X2CErrorSite _x2c_gensym_error_site_16 = {.file = "../../lib/channel.x",.function = "_validate_send",.line = 633,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_16, 4477479911782, 1, Symbol_var(34096809266140), String_var(operation));
+    __builtin_unreachable();
+  }
+  if(owned && ! _owned_allocation(value)){
+    if(String_equal(operation, _6)) operation = _7;
+    {
+      static const X2CErrorSite _x2c_gensym_error_site_17 = {.file = "../../lib/channel.x",.function = "_validate_send",.line = 636,.runtime = 1};
+      x2c_error_raise_n(& _x2c_gensym_error_site_17, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
+      __builtin_unreachable();
+    }
+
+  }
+
+}
+
+static int _send_owned(Channel channel, ChannelMessage message, Var value){
+  OwnedTransfer transfer ={
+    0
+  }
+  ;
+  int owned = 1, status = 0;
+  {
+    _x2c_gensym_defer_env_8 _x2c_gensym_macro_environment_8 ={
+      0
+    }
+    ;
+    _x2c_gensym_macro_environment_8._x2c_gensym_defer_capture_17 =(const void *) & status;
+    _x2c_gensym_macro_environment_8._x2c_gensym_defer_capture_18 =(const void *) & transfer;
+    X2CCleanup _x2c_gensym_defer_record_8 ={
+      .fn = _x2c_gensym_defer_cleanup_8, .env = & _x2c_gensym_macro_environment_8
+    }
+    ;
+    x2c_cleanup_push(& _x2c_gensym_defer_record_8);
+    {
+      _prepare_transfer(& transfer, value);
+      value = transfer.value;
+      if(message) message -> value = value;
+      status = channel -> capacity ? _buffer_send(channel, message) : _rendezvous(channel, 1, &(value), &(owned));
+      {
+        int _x2c_gensym_return_value_4 = status;
+        {
+          x2c_cleanup_leave(& _x2c_gensym_defer_record_8);
+          return _x2c_gensym_return_value_4;
+        }
+
+      }
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_8);
   }
 
 }
 
 Scope Scope_parent(Scope);
 
-static int _send_owned(Channel channel, ChannelMessage message, Var value){
-  int container = _container(value);
-  int exporter = ! container && Var_has_export_context(value);
-  int owned = 1, status = 0, moved = 0;
+static void _prepare_transfer(OwnedTransfer * t, Var value){
+  t -> value = value;
+  t -> container = _container(value);
+  t -> exporter = ! t -> container && Var_has_export_context(value);
   Scope owner = Scope_owner(_owned_allocation(value));
-  Scope previous =(container || exporter) ? owner : Scope_parent(owner);
-  Scope payload = NULL;
-  ContainerParents parents = container ? _container_parents(value) :(ContainerParents){
-    0
+  if(t -> container || t -> exporter) t -> previous = owner;
+  else t -> previous = Scope_parent(owner);
+  if(t -> container){
+    t -> parents = _container_parents(value);
+    t -> payload = Scope_new();
+    _move_container(value, & t -> payload);
   }
-  ;
-  {
-    _x2c_gensym_defer_env_3 _x2c_gensym_macro_environment_3 ={
-      0
-    }
-    ;
-    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_5 =(const void *) & status;
-    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_6 =(const void *) & payload;
-    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_7 =(const void *) & container;
-    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_8 =(const void *) & value;
-    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_9 =(const void *) & previous;
-    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_10 =(const void *) & parents;
-    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_11 =(const void *) & exporter;
-    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_12 =(const void *) & moved;
-    X2CCleanup _x2c_gensym_defer_record_3 ={
-      .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_3
-    }
-    ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_3);
-    {
-      if(container){
-        payload = Scope_new();
-        _move_container(value, & payload);
-      }
-      else if(exporter){
-        payload = Scope_new();
-        Pool current = Pool_current(), root = Pool_root();
-        Pool private_pool = current != root ? current : NULL;
-        value = Context_export_into(owner, private_pool, & payload, root, value);
-        if(message) message -> value = value;
-        moved = 1;
-      }
-      else{
-        payload = owner;
-        Scope_transfer(payload, NULL);
-      }
-      status = channel -> capacity ? _buffer_send(channel, message) : _rendezvous(channel, 1, &(value), &(owned));
-      {
-        int _x2c_gensym_return_value_1 = status;
-        {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-          return _x2c_gensym_return_value_1;
-        }
-
-      }
-
-    }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+  else if(t -> exporter){
+    t -> payload = Scope_new();
+    Pool current = Pool_current(), root = Pool_root();
+    t -> value = Context_export_into(owner, current != root ? current : NULL, & t -> payload, root, value);
+    t -> moved = 1;
+  }
+  else{
+    Scope_transfer(owner, NULL);
+    t -> payload = owner;
   }
 
+}
+
+static void _undo_transfer(OwnedTransfer * t){
+  if(! t -> payload) return;
+  if(t -> container) _restore_container(t -> value, t -> payload, t -> previous, t -> parents);
+  else if(t -> exporter) _restore_exported(t -> value, t -> payload, t -> previous, t -> moved);
+  else Scope_transfer(t -> payload, t -> previous);
 }
 
 static void _restore_container(Var value, Scope payload, Scope previous, ContainerParents parents){
@@ -1025,8 +1611,25 @@ static void _remove_wait(ChannelWaits * queue, ChannelWait wait){
 }
 
 static void _notify(Channel channel){
+  for(ChannelWait w = channel -> observers;  w;  w = w -> observer_next) _wake_select(w -> select);
   _native_check(pthread_cond_broadcast(& channel -> monitor.condition));
   if(channel -> monitor.tasks) x2c_task_channel_notify(& channel -> monitor);
+}
+
+static void _wake_select(SelectState * state){
+  _lock(& state -> monitor.mutex);
+  state -> notified = 1;
+  _native_check(pthread_cond_signal(& state -> monitor.condition));
+  if(state -> monitor.tasks) x2c_task_channel_notify(& state -> monitor);
+  _unlock(& state -> monitor.mutex);
+}
+
+static void _offer_receiver(Channel c, SelectState * self){
+  for(ChannelWait w = c -> observers;  w;  w = w -> observer_next) if(w -> owned_offer && w -> select != self) _wake_select(w -> select);
+}
+
+static int _full(Channel c){
+  return c -> count + c -> reserved == c -> capacity;
 }
 
 static int _stopped(Thread owner, void * task){
@@ -1049,7 +1652,7 @@ static int _buffer_send(Channel channel, ChannelMessage message){
   Thread owner = NULL;
   void * task = NULL;
   if(! _begin(channel, &(owner), &(task))) return - 1;
-  while(channel -> count == channel -> capacity && ! channel -> closed){
+  while(_full(channel) && ! channel -> closed){
     _sleep(channel, &(owner), task);
     if(_stopped(owner, task)){
       _finish(channel, owner);
@@ -1057,16 +1660,17 @@ static int _buffer_send(Channel channel, ChannelMessage message){
     }
 
   }
-  int status = 0;
-  if(! channel -> closed){
-    if(channel -> last) channel -> last -> next = message;
-    else channel -> first = message;
-    channel -> last = message;
-    if(! channel -> count ++) _notify(channel);
-    status = 1;
-  }
+  int status = ! channel -> closed;
+  if(status) _put(channel, message);
   _finish(channel, owner);
   return status;
+}
+
+static void _put(Channel channel, ChannelMessage message){
+  if(channel -> last) channel -> last -> next = message;
+  else channel -> first = message;
+  channel -> last = message;
+  if(! channel -> count ++) _notify(channel);
 }
 
 static int _buffer_receive(Channel channel, ChannelMessage * message){
@@ -1081,16 +1685,20 @@ static int _buffer_receive(Channel channel, ChannelMessage * message){
     }
 
   }
-  int status = 0;
-  if(channel -> count){
-    (* message) = channel -> first;
-    channel -> first =(* message) -> next;
-    if(! channel -> first) channel -> last = NULL;
-    if(channel -> count -- == channel -> capacity) _notify(channel);
-    status = 1;
-  }
+  int status = channel -> count > 0;
+  if(status)(* message) = _get(channel);
   _finish(channel, owner);
   return status;
+}
+
+static ChannelMessage _get(Channel channel){
+  ChannelMessage message = channel -> first;
+  channel -> first = message -> next;
+  if(! channel -> first) channel -> last = NULL;
+  int was_full = _full(channel);
+  channel -> count --;
+  if(was_full) _notify(channel);
+  return message;
 }
 
 static int _commit_available(Channel channel, int sending, ChannelWait peer, Var * value, int * owned){
@@ -1104,8 +1712,6 @@ static int _commit_available(Channel channel, int sending, ChannelWait peer, Var
       (* owned) = peer -> owned;
     }
     peer -> committed = 1;
-    if(sending) _remove_wait(&(channel -> receivers), peer);
-    else _remove_wait(&(channel -> senders), peer);
     _notify(channel);
     return 1;
   }
@@ -1117,14 +1723,29 @@ static void _sleep(Channel channel, Thread * owner, void * task){
   else _native_check(pthread_cond_wait(& channel -> monitor.condition, & channel -> monitor.mutex));
 }
 
+static int _claim(ChannelWait peer){
+  if(! peer -> select) return ! _stopped(peer -> owner, peer -> task);
+  SelectState * state = peer -> select;
+  _lock(& state -> monitor.mutex);
+  int expected = - 1;
+  int claimed = ! _stopped(peer -> owner, peer -> task) && __atomic_compare_exchange_n(& state -> winner, & expected, peer -> index, 0, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE);
+  _unlock(& state -> monitor.mutex);
+  return claimed;
+}
+
+static ChannelWait _take_peer(ChannelWaits * queue){
+  while(queue -> first){
+    ChannelWait peer = queue -> first;
+    _remove_wait(&(* queue), peer);
+    if(_claim(peer)) return peer;
+  }
+  return NULL;
+}
+
 static int _attempt(Channel channel, int sending, Var * value, int * owned){
   ChannelWaits * other = sending ? & channel -> receivers : & channel -> senders;
-  ChannelWait peer = channel -> closed ? NULL : other -> first;
-  if(! peer || ! _stopped(peer -> owner, peer -> task)) return _commit_available(channel, sending, peer, &((* value)), &((* owned)));
-  _remove_wait(&(* other), peer);
-  _unlock(& channel -> monitor.mutex);
-  _lock(& channel -> monitor.mutex);
-  return 3;
+  ChannelWait peer = channel -> closed ? NULL : _take_peer(other);
+  return _commit_available(channel, sending, peer, &((* value)), &((* owned)));
 }
 
 static void _finish(Channel channel, Thread owner){
@@ -1142,13 +1763,6 @@ static int _rendezvous(Channel channel, int sending, Var * value, int * owned){
   void * task = NULL;
   if(! _begin(channel, &(owner), &(task))) return - 1;
   int status = _attempt(channel, sending, &((* value)), &((* owned)));
-  while(status == 3){
-    if(_stopped(owner, task)){
-      status = - 1;
-      break;
-    }
-    status = _attempt(channel, sending, &((* value)), &((* owned)));
-  }
   if(status == 2) return _wait_pending(channel, sending, owner, task, &((* value)), &((* owned)));
   _finish(channel, owner);
   return status;
@@ -1174,13 +1788,20 @@ static int _wait_pending(Channel channel, int sending, Thread owner, void * task
 static int _wait_for_commit(Channel channel, int sending, Thread * owner, ChannelWait wait, Var * value, int * owned){
   while(1){
     if(wait -> committed) return 1;
+    if(wait -> reserved){
+      _sleep(channel, &((* owner)), wait -> task);
+      continue;
+    }
     if(_stopped((* owner), wait -> task)) return - 1;
     int status = _attempt(channel, sending, &((* value)), &((* owned)));
-    if(status == 3) continue;
     if(status != 2) return status;
     if(! wait -> linked){
       if(sending) _append_wait(&(channel -> senders), wait);
-      else _append_wait(&(channel -> receivers), wait);
+      else{
+        _append_wait(&(channel -> receivers), wait);
+        _offer_receiver(channel, NULL);
+      }
+
     }
     _sleep(channel, &((* owner)), wait -> task);
   }
@@ -1190,8 +1811,8 @@ static int _wait_for_commit(Channel channel, int sending, Thread * owner, Channe
 static ChannelMessage _message(Var value, int owned){
   ChannelMessage message = malloc(sizeof(struct ChannelMessage));
   if(! message){
-    static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/channel.x",.function = "_message",.line = 529,.runtime = 1};
-    x2c_error_raise_n(& _x2c_gensym_error_site_10, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))));
+    static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../lib/channel.x",.function = "_message",.line = 925,.runtime = 1};
+    x2c_error_raise_n(& _x2c_gensym_error_site_18, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Channel.send")), NULL))));
     __builtin_unreachable();
   }
   * message =(struct ChannelMessage){
@@ -1272,8 +1893,8 @@ static Code _new_empty(Code code){
       0
     }
     ;
-    {static MacroCaseSite _x2c_gensym_macro_site_2; if(Macro_case_capture_at(& _x2c_gensym_macro_site_2, _x2c_gensym_match_expr_0, _156, NULL, & _x2c_gensym_match_capture_0)){{
-      return _201;
+    {static MacroCaseSite _x2c_gensym_macro_site_2; if(Macro_case_capture_at(& _x2c_gensym_macro_site_2, _x2c_gensym_match_expr_0, _162, NULL, & _x2c_gensym_match_capture_0)){{
+      return _207;
     }
     }}
   }
@@ -1290,11 +1911,11 @@ static Code _new_one(Code code){
       .values = _x2c_gensym_match_values_1, .capacity = 1
     }
     ;
-    {static MacroCaseSite _x2c_gensym_macro_site_3; if(Macro_case_capture_at(& _x2c_gensym_macro_site_3, _x2c_gensym_match_expr_1, _335, _209, & _x2c_gensym_match_capture_1)){Var x2c_match_value_0 =(_x2c_gensym_match_values_1[0]);
+    {static MacroCaseSite _x2c_gensym_macro_site_3; if(Macro_case_capture_at(& _x2c_gensym_macro_site_3, _x2c_gensym_match_expr_1, _341, _215, & _x2c_gensym_match_capture_1)){Var x2c_match_value_0 =(_x2c_gensym_match_values_1[0]);
     {
       Var value;
       value = x2c_match_value_0;
-      return cons(_40, cons(_160, cons(List_var(cons(_44, cons(_58, cons(List_var(cons(_33, cons(Macro_inserted(value, 1, 1), _350))), NULL)))), NULL)));
+      return cons(_46, cons(_166, cons(List_var(cons(_50, cons(_64, cons(List_var(cons(_39, cons(Macro_inserted(value, 1, 1), _356))), NULL)))), NULL)));
     }
     }}
   }
@@ -1317,16 +1938,53 @@ static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1){
 
 static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2){
   _x2c_gensym_defer_env_2 * _x2c_gensym_defer_data_2 =(_x2c_gensym_defer_env_2 *) _x2c_gensym_defer_opaque_2;
-  if((*(ChannelMessage *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_3) &&(*(int *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_4) != 1) free((*(ChannelMessage *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_3));
+  for(int i = 0;  i <(*(int *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_3);  i ++) free((*(SelectCase * *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_4)[i].message);
 }
 
 static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
   _x2c_gensym_defer_env_3 * _x2c_gensym_defer_data_3 =(_x2c_gensym_defer_env_3 *) _x2c_gensym_defer_opaque_3;
-  if((*(int *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_5) != 1 &&(*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_6)){
-    if((*(int *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_7)) _restore_container((*(Var *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_8), (*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_6), (*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_9), (*(ContainerParents *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_10));
-    else if((*(int *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_11)) _restore_exported((*(Var *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_8), (*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_6), (*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_9), (*(int *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_12));
-    else Scope_transfer((*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_6), (*(Scope *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_9));
+  if((*(int *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_5) != 1) free((*(Channel * *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_6));
+}
+
+static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4){
+  _x2c_gensym_defer_env_4 * _x2c_gensym_defer_data_4 =(_x2c_gensym_defer_env_4 *) _x2c_gensym_defer_opaque_4;
+  if((*(int *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_7) != 1) free((*(SelectCase * *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_8));
+}
+
+static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5){
+  _x2c_gensym_defer_env_5 * _x2c_gensym_defer_data_5 =(_x2c_gensym_defer_env_5 *) _x2c_gensym_defer_opaque_5;
+  if(!(*(int *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_9)){
+    _undo_transfer(&(*(OwnedTransfer *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_10));
+    _lock(&(*(Channel *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_11) -> monitor.mutex);
+    if((*(Channel *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_11) -> capacity)(*(Channel *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_11) -> reserved --;
+    else{
+      ChannelWait peer =(*(SelectCase * *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_12) -> peer;
+      peer -> reserved = 0;
+      _append_wait(&((*(Channel *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_11) -> receivers), peer);
+      if(peer -> select) __atomic_store_n(& peer -> select -> winner, - 1, __ATOMIC_RELEASE);
+    }
+    _notify((*(Channel *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_11));
+    _unlock(&(*(Channel *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_11) -> monitor.mutex);
   }
 
+}
+
+static void _x2c_gensym_defer_cleanup_6(void * _x2c_gensym_defer_opaque_6){
+  _x2c_gensym_defer_env_6 * _x2c_gensym_defer_data_6 =(_x2c_gensym_defer_env_6 *) _x2c_gensym_defer_opaque_6;
+  if((*(long long *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_13)){
+    _native_check(pthread_cond_destroy(&(*(SelectState *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_14).monitor.condition));
+    _native_check(pthread_mutex_destroy(&(*(SelectState *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_14).monitor.mutex));
+  }
+
+}
+
+static void _x2c_gensym_defer_cleanup_7(void * _x2c_gensym_defer_opaque_7){
+  _x2c_gensym_defer_env_7 * _x2c_gensym_defer_data_7 =(_x2c_gensym_defer_env_7 *) _x2c_gensym_defer_opaque_7;
+  if((*(ChannelMessage *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_15) &&(*(int *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_16) != 1) free((*(ChannelMessage *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_15));
+}
+
+static void _x2c_gensym_defer_cleanup_8(void * _x2c_gensym_defer_opaque_8){
+  _x2c_gensym_defer_env_8 * _x2c_gensym_defer_data_8 =(_x2c_gensym_defer_env_8 *) _x2c_gensym_defer_opaque_8;
+  if((*(int *) _x2c_gensym_defer_data_8->_x2c_gensym_defer_capture_17) != 1) _undo_transfer(&(*(OwnedTransfer *) _x2c_gensym_defer_data_8->_x2c_gensym_defer_capture_18));
 }
 
