@@ -246,8 +246,9 @@ static List _pod_bytes(Compiler c, Type type, String spelling, Token site) {
   Type element = c.sym.resolve_key(type).cdr();
   int unsigned_chars =
     c.sym.resolve_key(element).scalar() === %(unsigned char);
+  const unsigned char *data = bytes.content.bytes;
   for (int i = 0; i < count; i++) {
-    unsigned char ch = i < (int) bytes.len() ? bytes.content.bytes[i] : 0;
+    unsigned char ch = i < (int) bytes.len() ? data[i] : 0;
     values.push(unsigned_chars ? (Var) ch : (Var) (char) ch);
   }
   return values.list_free();
