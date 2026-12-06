@@ -29,8 +29,8 @@ endif
 # Each example with files of its own keeps them in a directory beside it.
 PACKAGE_X_FLAGS += --x-include-dir examples
 
-.PHONY: run run-lisp run-interactive run-builder check-builder run-gallery run-stress \
-	web web-check web-serve refused-literal
+.PHONY: run run-lisp run-interactive run-builder check-builder check-builder-native \
+	run-gallery run-stress web web-check web-serve refused-literal
 
 check: test run run-lisp refused-literal
 
@@ -63,13 +63,18 @@ run-lisp: builds/live
 	./builds/live --shot builds/live.png
 
 # The builder is one unit whose entry splices the files beside it.
-builds/builder: examples/builder/builder.x $(wildcard examples/builder/*.x) \
-		$(PACKAGE_CONSUMER_DEPS) | builds
-	"$(X2C)" build --output $@ --build-dir builds/builder-build \
+builds/builder-native: BUILDER_FLAGS := --export-runtime
+builds/builder builds/builder-native: examples/builder/builder.x \
+		$(wildcard examples/builder/*.x) $(PACKAGE_CONSUMER_DEPS) | builds
+	"$(X2C)" build $(BUILDER_FLAGS) --output $@ --build-dir $@-build \
 	  $(PACKAGE_X_FLAGS) $(PACKAGE_C_FLAGS) $<
 
 check-builder: builds/builder
 	./builds/builder --check builds/builder.png
+
+check-builder-native: builds/builder-native
+	X2C_CACHE_DIR="$(abspath builds/handler-cache)" \
+	  ./$< --check-handlers tests/builder-handlers.x
 
 run-builder: builds/builder
 	./builds/builder

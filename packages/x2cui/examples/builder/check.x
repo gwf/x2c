@@ -181,6 +181,22 @@ static String reopened_png(String file, String path) {
   return png.sha256();
 }
 
+module int check_handlers(Path source) {
+  static Builder b;
+  Offscreen screen = auto Offscreen.open(1200, 700);
+  Ui ui = screen.ui();
+  open_file(b, ui, NULL, sample, sample_program);
+  defer b.lisp.destroy();
+  load_handlers(b, source);
+  for (int i = 0; i < 3; i++) frame(screen, b);
+  cui_rect button = drawn_rect(b, ui, <button>);
+  click(screen, b, b.mode_button);
+  click(screen, b, button);
+  String result = b.log.len() ? (String) b.log[-1] : "no handler ran";
+  printf("native handler: %s\n", result);
+  return !(result.endswith(": 42") && clicks(b) == 0);
+}
+
 module int check(String image) {
   static Builder b;
   Offscreen screen = auto Offscreen.open(1200, 700);
