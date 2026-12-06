@@ -11,7 +11,11 @@ Target options:
       --manifest-path <file>  Use <file> instead of discovering x2c.toml
       --target <name>         Build the named manifest target
       --profile <name>        Apply the named manifest build profile
-      --kind <kind>           executable, static-library, or meta-module
+      --kind <kind>           executable, static-library, meta-module, or
+                              module
+      --export-runtime        Export the whole runtime for NativeModule
+      --loader <host-exe>     Link a runtime module against this host
+                              executable on macOS
   -c, --compile-only          Produce object files without linking
   -j, --jobs <count>          Maximum parallel translation and compilation jobs
 

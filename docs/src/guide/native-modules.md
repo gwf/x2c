@@ -10,6 +10,7 @@ long square(long n) => n * n;
 
 The host can compile the file and look up the public function by name.
 
+<!-- ignore: requires an adjacent math.x module file and a host built with --export-runtime -->
 ```x2c,ignore
 #include "native-module.x"
 
