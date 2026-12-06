@@ -2030,7 +2030,13 @@ static void lisp_callback_arguments_precede_session_checks(void) {
     EXPECT_INT_EQ(index.integer(), 0);
     caught++;
   }
-  EXPECT_INT_EQ(caught, 3);
+  Func map = _ev(lisp, "(bind \"List_map\" nil)");
+  try map.apply(2, args);
+  catch %(bad-types (sig ?) (index ?index) *): {
+    EXPECT_INT_EQ(index.integer(), 0);
+    caught++;
+  }
+  EXPECT_INT_EQ(caught, 4);
   lisp.set_global("retained-map", mapped);
   lisp.set_global("retained-scan", scanned);
   EXPECT_VAR_EQ(_ev(lisp, "(Iter.list retained-map)"), %(2 3 4).var());
