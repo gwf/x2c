@@ -152,8 +152,8 @@ static typedef struct Failure { Symbol step, int error; } Failure;
 */
 meta native Job List.job(List command) => Job.new(command);
 $region.effect(List.job, %(alloc final));
-$region.effect(Job.var, %(summary 0 ((0 return))));
-$region.effect(Var.job, %(summary 0 ((0 return))));
+$region.effect(Job.var, %(wrap));
+$region.effect(Var.job, %(wrap));
 
 /** Adds each command after the last stage of `job`, reading that stage's
     output, and returns the job. Each command is a List; a pipeline adds

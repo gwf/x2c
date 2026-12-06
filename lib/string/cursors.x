@@ -25,9 +25,11 @@ meta protocol Iter(Split);
     descriptor, which stays live only as long as its `Scope`.
 */
 Var Split.var(Split split) => Var.new(<split>, split);
+$region.effect(Split.var, %(wrap));
 
 /** Unboxes a descriptor from a `Var` produced by `Split.var`. */
 Split Var.split(Var value) => (Split) value.pointer();
+$region.effect(Var.split, %(wrap));
 
 protocol Var(Split);
 

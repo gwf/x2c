@@ -112,6 +112,8 @@ macro Unit $set.family.ops(
   $region.effect($family.difference, %(alloc));
   $region.effect($family.len, %(summary 0 ()));
   $region.effect($family.insert, %(summary 0 ((1 (param 0)))));
+  $region.effect($family.unite,
+    %(summary 0 ((0 return) ((element 1) (param 0)))));
   $region.effect($family.cleanup, %(free));
 }
 
@@ -181,8 +183,8 @@ macro Unit $set.family.publish(
   protocol Iter($family);
   protocol Var($family) tag $tag;
 
-  $region.effect($family.var, %(summary 0 ((0 return))));
-  $region.effect(Var.$unbox, %(summary 0 ((0 return))));
+  $region.effect($family.var, %(wrap));
+  $region.effect(Var.$unbox, %(wrap));
   $region.effect($family.iter, %(summary 0 ((0 (param 1)) (1 return))));
   $region.effect($family.write_str, %(summary 0 ((1 return))));
   $region.effect($family.write_repr, %(summary 0 ((1 return))));

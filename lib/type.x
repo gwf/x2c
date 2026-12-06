@@ -201,6 +201,7 @@ int Type.is_array(Type type) => _declarator_kind(type) == <dim>;
 /** Returns the `List` payload of `x` as a `Type`, or `NULL` for another tag.
 */
 inline Type Var.type(Var x) => x is <list> ? (Type) x.pointer() : (Type) NULL;
+$region.effect(Var.type, %(summary 0 ((0 return))));
 
 /* The shared suffix after leading qualifiers, without copying the type. */
 inline Type _x2c_type_unqualified(Type type) {

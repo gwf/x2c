@@ -276,7 +276,13 @@ void _x2c_json_begin_record(Buffer out, int depth) {
 
 /** Unboxes a JSON boolean from a `Var` produced by `JsonBool.var`. */
 meta native JsonBool Var.jsonbool(Var value) => (JsonBool) value.pointer();
-$region.effect(Var.jsonbool, %(summary 0 ((0 return))));
+$region.effect(Var.jsonbool, %(wrap));
+
+$region.effect(JsonBool.var, %(wrap));
+$region.effect(Json.parse, %(summary 3 ()));
+$region.effect(Json.read_file, %(summary 3 ()));
+$region.effect(Var.pretty_json, %(alloc pool));
+$region.effect(Var.json, %(alloc pool));
 
 /** Returns `true` or `false`. */
 String JsonBool.str(JsonBool value) => value.value ? "true" : "false";

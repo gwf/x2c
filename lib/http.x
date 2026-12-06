@@ -435,6 +435,21 @@ void HttpServer.close(HttpServer s) {
   if (s.owns_logger) s.logger.free();
 }
 
+$region.effect(HttpRequest.read, %(alloc));
+$region.effect(HttpResponse.new, %(alloc));
+$region.effect(Router.new, %(alloc));
+$region.effect(HttpRequest.json, %(summary 3 ()));
+$region.effect(HttpResponse.status, %(summary 0 ((0 return))));
+$region.effect(HttpResponse.text, %(summary 0 ((0 return))));
+$region.effect(HttpResponse.json, %(summary 0 ((0 return))));
+$region.effect(HttpResponse.bytes, %(summary 0 ((0 return))));
+$region.effect(HttpResponse.header,
+  %(summary 0 ((0 return) (1 (param 0)) (2 (param 0)) (2 retained))));
+$region.effect(Router.files, %(summary 0 ((0 return) (2 (param 0)))));
+$region.effect(HttpServer.new, %(summary 1 ((0 result) ((element 1) result))));
+$region.effect(HttpServer.start, %(summary 0 ((0 retained))));
+$region.effect(HttpServer.close, %(summary 0 ()));
+
 static String _line(HttpInput *input, int limit, int status) {
   if (limit < 2) Http.fail(status, "headers too large");
   char stack[4096], *bytes = stack;

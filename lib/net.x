@@ -316,6 +316,17 @@ void Socket.close(Socket socket) {
   if (socket) _drop_socket(socket);
 }
 
+$region.effect(Listener.bind, %(summary 1 ((0 result))));
+$region.effect(Listener.accept, %(alloc));
+$region.effect(Socket.connect, %(alloc));
+$region.effect(Socket.adopt, %(alloc));
+$region.effect(Listener.write_repr, %(summary 0 ((1 return))));
+$region.effect(Socket.peer, %(summary 0 (((element 0) return))));
+$region.effect(Listener.close, %(summary 0 ()));
+$region.effect(Listener.cleanup, %(summary 0 ()));
+$region.effect(Socket.close, %(summary 0 ()));
+$region.effect(Socket.cleanup, %(summary 0 ()));
+
 // listener setup and stopping
 
 static int _bind(struct addrinfo *address) {

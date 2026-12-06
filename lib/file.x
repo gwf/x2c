@@ -507,6 +507,24 @@ void File.initialize(void) {
   Stderr = stderr;
 }
 
+$region.effect(File.open, %(summary 0 ()));
+$region.effect(File.fdopen, %(summary 0 ()));
+$region.effect(File.popen, %(summary 0 ()));
+$region.effect(String.open, %(summary 0 ()));
+$region.effect(File.readline_buffer, %(summary 0 ()));
+$region.effect(File.write_buffer, %(summary 0 ()));
+$region.effect(File.readline, %(alloc pool));
+$region.effect(File.readblock, %(alloc pool));
+$region.effect(File.repr, %(alloc pool));
+$region.effect(File.str, %(alloc pool));
+$region.effect(File.string, %(alloc pool));
+$region.effect(File.string_close, %(alloc pool));
+$region.effect(File.reopen, %(summary 0 ((0 return))));
+$region.effect(File.gets, %(summary 0 ((1 return))));
+$region.effect(File.write_repr, %(summary 0 ((1 return))));
+$region.effect(File.iter, %(summary 0 ((0 (param 1)) (1 return))));
+$region.effect(File.setbuffer, %(summary 0 ((1 (param 0)))));
+
 static String _text(const void *bytes, size_t length) {
   if (!length) return NULL;
   int allocation = _string_allocation(length);

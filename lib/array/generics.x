@@ -854,9 +854,9 @@ macro Unit $array.typed.publish(Type $array, Type $element, Name $unbox,
   protocol Iter($array);
   protocol Var($array) tag $tag;
 
-  $region.effect($array.var, %(summary 0 ((0 return))));
-  $region.effect($array.block, %(summary 0 ((0 return))));
-  $region.effect(Var.$unbox, %(summary 0 ((0 return))));
+  $region.effect($array.var, %(wrap));
+  $region.effect($array.block, %(wrap));
+  $region.effect(Var.$unbox, %(wrap));
   $region.effect(Array.$unbox, %(alloc));
   void $array.free($array);
   $region.effect($array.free, %(free));
@@ -984,7 +984,7 @@ macro Unit $array.packed.protocols(Type $family) {
   protocol Container($family);
   protocol Index($family);
 
-  $region.effect($family.block, %(summary 0 ((0 return))));
+  $region.effect($family.block, %(wrap));
   void $family.free($family);
   $region.effect($family.free, %(free));
 }

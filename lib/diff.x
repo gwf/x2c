@@ -254,3 +254,6 @@ static char _mark(Symbol kind) {
 }
 
 static Symbol _kind(Array edits, int at) => edits[at].list().car();
+
+$region.effect(Diff.lines, %(alloc pool));
+$region.effect(Diff.unified, %(alloc pool));

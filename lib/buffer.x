@@ -354,6 +354,7 @@ $region.effect(Buffer.reserve, %(summary 0 ((0 return))));
 $region.effect(Buffer.clear, %(summary 0 ((0 return))));
 $region.effect(Buffer.write_len, %(summary 0 ((0 return))));
 $region.effect(Buffer.write, %(summary 0 ((0 return))));
+$region.effect(Buffer.write_buffer, %(summary 0 ((0 return))));
 $region.effect(Buffer.write_char, %(summary 0 ((0 return))));
 $region.effect(Buffer.write_repeat, %(summary 0 ((0 return))));
 $region.effect(Buffer.unwrite, %(summary 0 ((0 return))));
