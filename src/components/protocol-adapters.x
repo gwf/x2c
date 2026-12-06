@@ -197,8 +197,9 @@ meta static void _protocol_descriptor(List descriptor, List slots) {
    TEMPLATE its signature in the protocol. Each PART asks for one
    function NAME, a binding. `(default NAME STORAGE [SHAPES])` is the
    forwarding member `PARTICIPANT_MEMBER`. STORAGE sets its linkage. It
-   calls SOURCE. SHAPES describes its compound parameters. `(inherited NAME EXPECTED)` is the prototype of that
-   member, which another conformance defines with the signature EXPECTED.
+   calls SOURCE. SHAPES describes its compound parameters. An inherited
+   part, `(inherited NAME EXPECTED)`, declares the member that another
+   conformance defines with the signature EXPECTED.
    `(thunk NAME ERASED)` is the descriptor slot MEMBER's function, whose
    signature ERASED types each protocol variable `Var`. DESCRIPTOR is
    `(METHODS NAME VAR-TAG AREA [TAG])` for a `Var` participant with its
