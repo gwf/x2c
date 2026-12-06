@@ -897,10 +897,10 @@ static macro Unit $packed.sequence(Type $family, Type $element,
 }
 
 static macro Unit $packed.prepared(Type $family, Type $element,
-  Name $prepare
+  Name $prepare, Literal $canonical_only
 ) {
   static $family $prepare($family array, Context source) {
-    if (!source.pool()) return NULL;
+    if ($canonical_only && !source.pool()) return NULL;
     $family staged = ($family) Block_new(sizeof($element)), result = NULL;
     defer if (result == NULL) staged.free();
     ((Block) staged).reserve(array.cap);

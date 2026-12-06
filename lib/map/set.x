@@ -39,9 +39,9 @@ static macro Unit $set.ops(
     (void *) set != NULL && set.find_index(&key) >= 0;
 
   /** Adds a new key and reports whether the membership changed. */
-  int $family.add($family set, $key key) {
+  int $family.insert($family set, $key key) {
     if ((void *) set == NULL)
-      raise %(bad-arg (operation $($owner)) (action add));
+      raise %(bad-arg (operation $($owner)) (action insert));
     int inserted;
     set.get_or_insert(&key, &key, &inserted);
     return inserted;
@@ -79,7 +79,7 @@ static macro Unit $set.ops(
   /** Adds every member of `other` to the receiver and returns it. */
   $family $family.unite($family set, $family other) {
     if ((void *) set == (void *) other) return set;
-    foreach ($key key in other) set.add(key);
+    foreach ($key key in other) set.insert(key);
     return set;
   }
 
@@ -89,7 +89,7 @@ static macro Unit $set.ops(
     result = result.new_table(2);
     defer if ((void *) complete == NULL) result.free_table();
     foreach ($key key in set)
-      if (other.contains(key) == intersect) result.add(key);
+      if (other.contains(key) == intersect) result.insert(key);
     return complete = result;
   }
 
@@ -164,7 +164,7 @@ static macro Unit $set.publish(
     if (!$exports || ($pool_only && !source.pool())) return NULL;
     $family staged = set.new_table(set.capacity), result = NULL;
     defer if ((void *) result == NULL) staged.free_table();
-    foreach ($key key in set) staged.add(source.export_nested(key));
+    foreach ($key key in set) staged.insert(source.export_nested(key));
     return result = staged;
   }
 

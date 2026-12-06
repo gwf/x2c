@@ -45,8 +45,8 @@ macro Unit $map.var.family(
 /* `$map.scaffold` generates one family's record slot accessors and its
    storage invariant errors, owned by `$reinsert_owner` and `$insert_owner`.
    The storage family takes the four generated names. */
-macro Unit $map.scaffold(
-  Type $map, Type $record, Type $key, Type $value,
+macro Unit $map.entry_slots(
+  Type $map, Type $record, Type $key, Type $value, Name $value_field,
   Name $key_at, Name $value_at, Name $reinsert_error, Name $insert_error,
   Literal $reinsert_owner, Literal $insert_owner
 ) {
@@ -65,8 +65,18 @@ macro Unit $map.scaffold(
 
   static $value *$value_at($map map, unsigned index) {
     $record *records = map.entries;
-    return &records[index].val;
+    return &records[index].$value_field;
   }
+}
+
+macro Unit $map.scaffold(
+  Type $family, Type $record, Type $key, Type $value,
+  Name $key_at, Name $value_at, Name $reinsert_error, Name $insert_error,
+  Literal $reinsert_owner, Literal $insert_owner
+) {
+  $map.entry_slots($family, $record, $key, $value, val,
+    $key_at, $value_at, $reinsert_error, $insert_error,
+    $reinsert_owner, $insert_owner);
 }
 
 macro Unit $map.ownership.family(Type $family) {
@@ -102,7 +112,8 @@ macro Unit $map.ownership.family(Type $family) {
 
 macro Unit $map.typed.operations(
   Type $map, Type $key, Type $value, Name $bad_arg,
-  Name $capacity_valid, Literal $zero, Literal $owner, Literal $boxed
+  Name $capacity_valid, Expr $zero, Literal $owner, Literal $boxed,
+  Name $key_void, Name $value_void
 ) {
   $map $map.new(void);
   $map $map.new_capacity(unsigned);
@@ -198,7 +209,7 @@ macro Unit $map.typed.operations(
   */
   $value $map.setdefault($map map, $key key, $value defval) {
     if ((void *) map == 0) (void) $bad_arg($owner);
-    if ($boxed && (Var) key is void) raise %(void-op (operation $owner));
+    if ($key_void(&key)) raise %(void-op (operation $owner));
     int inserted;
     $value *stored = map.get_or_insert(&key, &defval, &inserted);
     return stored[0];
@@ -217,7 +228,7 @@ macro Unit $map.typed.operations(
   */
   void $map.set($map map, $key key, $value val) {
     if ((void *) map == 0) (void) $bad_arg($owner);
-    if ($boxed && ((Var) key is void || (Var) val is void))
+    if ($key_void(&key) || $value_void(&val))
       raise %(void-op (operation $owner));
     map.set_entry(&key, &val);
   }
@@ -508,6 +519,36 @@ macro Unit $map.typed.iterate(Type $map, Type $key, Type $value,
 
 }
 
+macro Unit $map.export_table(Type $family, Name $prepare_export) {
+  static $family $family.export_context($family map, Context source) {
+    if ((void *) map == 0 || !source.owns(map)) return map;
+    auto $family staged = $prepare_export(map, source);
+
+    if ((void *) staged != 0) {
+      Bytes old_hashes = map.hashes, old_entries = map.entries;
+      Scope owner = Scope_owner(map);
+      staged.hashes.block().move_to(&owner);
+      staged.entries.block().move_to(&owner);
+      map.hashes = staged.hashes;
+      map.entries = staged.entries;
+      map.used = staged.used;
+      map.capacity = staged.capacity;
+      map.mask = staged.mask;
+      old_hashes.free();
+      old_entries.free();
+      staged.hashes = 0;
+      staged.entries = 0;
+      staged.free_table();
+      staged = NULL;
+    }
+    source.move_allocation(map);
+    source.move_block(map.hashes.block());
+    source.move_block(map.entries.block());
+    source.move_scope(map.scope);
+    return map;
+  }
+}
+
 macro Unit $map.typed.publish(
   Type $family, Type $key, Type $value, Name $unbox,
   Literal $tag,
@@ -540,33 +581,7 @@ macro Unit $map.typed.publish(
 
   $map.typed.iterate($family, $key, $value, $unbox, $box_key, $box_value);
 
-  static $family $family.export_context($family map, Context source) {
-    if ((void *) map == 0 || !source.owns(map)) return map;
-    auto $family staged = $prepare_export(map, source);
-
-    if ((void *) staged != 0) {
-      Bytes old_hashes = map.hashes, old_entries = map.entries;
-      Scope owner = Scope_owner(map);
-      staged.hashes.block().move_to(&owner);
-      staged.entries.block().move_to(&owner);
-      map.hashes = staged.hashes;
-      map.entries = staged.entries;
-      map.used = staged.used;
-      map.capacity = staged.capacity;
-      map.mask = staged.mask;
-      old_hashes.free();
-      old_entries.free();
-      staged.hashes = 0;
-      staged.entries = 0;
-      staged.free_table();
-      staged = NULL;
-    }
-    source.move_allocation(map);
-    source.move_block(map.hashes.block());
-    source.move_block(map.entries.block());
-    source.move_scope(map.scope);
-    return map;
-  }
+  $map.export_table($family, $prepare_export);
 
   /** Releases the record and its backing Blocks, borrowing stored values. */
   void $family.cleanup($family map) { map.free_table(); }

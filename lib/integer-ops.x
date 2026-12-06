@@ -10,7 +10,7 @@
 */
 
 #pragma once
-#include "var/var.x"
+#include "common-types.x"
 
 /*  Stores in `$raw` the low `$bits` bits of integer `$operator` applied to
     `$a` and `$b`, which contain only their low bits, with 0 < bits <= 64.
@@ -123,3 +123,5 @@ macro Stmt $string.update(Expr $slot, Expr $operator, Expr $rhs) {
   String result = slot[0] + $rhs;
   return slot[0] = result;
 }
+
+#include "var/var.x"

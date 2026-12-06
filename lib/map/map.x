@@ -17,10 +17,14 @@
 module {
   "generics.x",
   "grouped.x",
+  "set.x",
 }
 #include "error-macros.x"
 #include "common.x"
 #include "iter.x"
+#include "group-match.h"
+#include "meta.x"
+#include "integer-ops.x"
 
 /** Mutable hash table whose record and backing Blocks share one owner.
     `Map.scope` lazily creates a separate scope for explicitly owned contents.
@@ -55,7 +59,6 @@ protocol Cleanup(Map);
    through them. */
 static struct MapRecord {  Var key, val; };
 
-#include "group-match.h"
 
 $map.scaffold(
   Map, struct MapRecord, Var, Var,
@@ -75,8 +78,11 @@ $map.grouped.core.family(
   _record_key, _record_value, _reinsert_error, _insert_error,
   _record_hash, _remember_hash, 1, 1);
 
+static int _var_void(Var *v) => (*v) is void;
+
 $map.typed.operations(
-  Map, Var, Var, _bad_arg, _capacity_valid, void, "Map", 1);
+  Map, Var, Var, _bad_arg, _capacity_valid, void, "Map", 1,
+  _var_void, _var_void);
 Var Map.updateindex(Map, Var, Symbol, Var);
 Var Map.postfixindex(Map, Var, Symbol);
 meta native Map Map.new_capacity(unsigned);
@@ -258,3 +264,268 @@ static void _bad_arg(String owner) {
 static Var _box_var(Var value) => value;
 
 static int _compare_var(Var a, Var b) => a.compare(b);
+
+meta String _map_option(List options, String name) {
+  Code op = _container_option(options, name);
+  return op ? Code.binding_spelling(op) : NULL;
+}
+
+meta Code _map_hash(Type key, String custom, Code ptr) {
+  if (custom) { Code fn = x2c_ident(custom); return $!($fn($ptr[0])); }
+  if (key.is_named("String"))
+    return $!(({
+      unsigned hash = $ptr[0].hash();
+      hash ? hash : ~0u;
+    }));
+  if (key.is_named("Symbol")) return $!( x2c_hash_word((uintptr_t) $ptr[0]) );
+  if (key.is_named("Var") || key.is_named("List") ||
+      key.is_named("Array") || key.is_named("Map"))
+    return $!( ((Var) $ptr[0]).hash() );
+  Symbol kind = _container_kind(key);
+  if (kind == <int>)
+    return $!( x2c_hash_word(sizeof($key) <= sizeof(unsigned)
+                               ? (unsigned) $ptr[0]
+                               : (unsigned long) $ptr[0]) );
+  if (kind == <float>) return $!( ((Var) (double) $ptr[0]).hash() );
+  if (Type.resolve_member(key, "hash", 1)) return $!( $ptr[0].hash() );
+  if (kind == <pointer>) return $!( x2c_hash_word((uintptr_t) $ptr[0]) );
+  x2c_diagnostic_fail(%"map/set key $(key.spelling()) needs hash");
+}
+
+meta Code _map_binary(
+  Type type, String custom, String method, Code a, Code b) {
+  if (custom) { Code fn = x2c_ident(custom); return $!($fn($a, $b)); }
+  if (type.is_named("String") && method == "equal") return $!( $a == $b );
+  if (type.is_named("List") || type.is_named("Array") ||
+      type.is_named("Map") || type.is_named("Var")) {
+    if (method == "equal") return $!( ((Var) $a).equal((Var) $b) );
+    return $!( Var.compare((Var) $a, (Var) $b) );
+  }
+  Code result = _container_binary(type, method, a, b);
+  if (!result)
+    x2c_diagnostic_fail(%"map/set $(type.spelling()) needs $(method)");
+  return result;
+}
+
+meta Code _map_equal_ptr(Type type, String custom, int key, Code a, Code b) {
+  if (key && !custom && type.is_named("Var"))
+    return $!(x2c_typed_map_equal_keys($a[0], $b[0]));
+  if (key && !custom && (type.is_named("Array") || type.is_named("Map")))
+    return $!((void *) $a[0] == (void *) $b[0]);
+  return _map_binary(type, custom, "equal", $!($a[0]), $!($b[0]));
+}
+
+meta Code _map_record_read(int cached, Code record, Code read) {
+  Code field = x2c_ident("cached_hash");
+  return cached ? $!($record.$field) : $!($read(&$record.key));
+}
+
+meta Code _map_record_save(int cached, Code record, Code hash) {
+  Code field = x2c_ident("cached_hash");
+  return cached ? $!($record.$field = $hash) : $!((void) $hash);
+}
+
+meta int _map_type_exports(Type type) =>
+  type.is_named("String") || type.is_named("List") || type.is_named("Map") ||
+  type.is_named("Array") || type.is_named("Var") ||
+  Type.resolve_member(type, "export_context", 2);
+
+meta int _map_exports_without_pool(Type type) =>
+  _map_type_exports(type) && !type.is_named("String");
+
+meta Code _map_export(Type type, Code value, Code source) {
+  if (!_map_type_exports(type)) return value;
+  if (type.is_named("String") || type.is_named("Var") ||
+      type.is_named("List") || type.is_named("Map") || type.is_named("Array"))
+    return $!( $source.export_nested($value) );
+  return $!( $value.export_context($source) );
+}
+
+meta List _map_family(
+  String name, Type key, Type value, List options, int set, int builtin,
+  Macro declare, Macro record, Macro cached_record, Macro core, Macro ops,
+  Macro numeric, Macro floating, Macro strings, Macro publish,
+  Macro protocols, Macro observe, Macro conversions) {
+  Type family = $(name);
+  String entry = name + (set ? "Entry" : "Record");
+  Type storage = $(<struct>, name), row = $(<struct>, entry);
+  Code cache = _container_option(options, "cached_hash");
+  Code grow = _container_option(options, "grow_tail");
+  Code tag = _container_option(options, "tag");
+  Code box = _container_option(options, "box");
+  int boxed = tag || (box && Code.value(box).truth());
+  if (boxed && (!_container_boxable(key) || !_container_boxable(value)))
+    x2c_diagnostic_fail(%"map/set $(name) cannot box its element types");
+  int cached = cache ? Code.value(cache).truth()
+                     : _container_kind(key) == <record>;
+  int tail = grow && Code.value(grow).truth();
+  Array methods = [];
+  if (!builtin) methods.push(declare(x2c_ident(name)));
+  Macro rows = cached ? cached_record : record;
+  methods.push(rows(x2c_ident(entry), key, value));
+  Code unbox = _container_option(options, "unbox");
+  if (!unbox) unbox = x2c_ident(name.lower());
+  methods.push(core(family, storage, key, value, row,
+    _map_option(options, "hash"), _map_option(options, "equal"),
+    _map_option(options, set ? "equal" : "value_equal"),
+    x2c_ident(set ? "key" : "val"), cached, tail,
+    name + ".reinsert", name + ".insert"));
+  methods.push(ops(family, key, value, name));
+  if (!set) {
+    Symbol kind = _container_kind(value);
+    if (kind == <int>) methods.push(numeric(family, key, value, name));
+    if (kind == <float>) methods.push(floating(family, key, value, name));
+    if (kind == <string>) methods.push(strings(family, key, value, name));
+    if (boxed) methods.push(observe(family, key, value, row,
+      _map_option(options, "compare_key"),
+      _map_option(options, "compare_value")));
+  }
+  if (boxed) {
+    Symbol symbol = tag ? Code.value(tag) : name.lower().symbol();
+    if (set) methods.push(publish(family, key, value, row, unbox, symbol,
+      _map_type_exports(key), key.is_named("String")));
+    else methods.push(publish(family, key, value, row, unbox, symbol));
+    if (builtin) methods.push(conversions(family, unbox));
+    else _container_identity(name, symbol);
+  }
+  else methods.push(protocols(family));
+  return methods.list_free();
+}
+
+int x2c_typed_map_equal_keys(Var a, Var b) => _key_equal(&a, &b);
+
+void x2c_typed_map_error(String owner) { raise %(bad-arg (operation $owner)); }
+void x2c_typed_map_bad_op(Symbol op) { raise %(bad-op (op $op)); }
+int x2c_typed_map_capacity(unsigned capacity) =>
+  capacity >= 2 && !(capacity & (capacity - 1));
+
+static macro Unit $table.declare(Name $name) {
+  typedef struct $name {
+    Scope scope, Bytes hashes, entries;
+    unsigned used, capacity, mask;
+  } *$name;
+}
+
+static macro Unit $table.record(Name $name, Type $key, Type $value) {
+  struct $name { $key key; $value val; };
+}
+
+static macro Unit $table.cached_record(Name $name, Type $key, Type $value) {
+  struct $name { $key key; $value val; unsigned cached_hash; };
+}
+
+static macro Unit $table.core(
+  Type $family, Type $storage, Type $key, Type $value, Type $entry,
+  Literal $hash_key, Literal $key_eq, Literal $value_eq, Name $value_field,
+  Literal $cached,
+  Literal $tail, Literal $reinsert_owner, Literal $insert_owner
+) {
+  static unsigned _hash($key *ptr) =>
+    $_map_hash($key, $hash_key, ptr);
+  static int _equal_key($key *a, $key *b) =>
+    $_map_equal_ptr($key, $key_eq, 1, a, b);
+  static int _equal_value($value *a, $value *b) =>
+    $_map_equal_ptr($value, $value_eq, 0, a, b);
+  static void _valid($value *value) { (void) value; }
+  $map.entry_slots(
+    $family, $entry, $key, $value, $value_field,
+    _key_at, _value_at, _reinsert, _insert,
+    $reinsert_owner, $insert_owner);
+  static inline unsigned _record_hash($entry *record) =>
+    $_map_record_read($cached, record, _hash);
+  static inline void _remember($entry *record, unsigned hash) {
+    (void) record;
+    $_map_record_save($cached, record, hash);
+  }
+  $map.grouped.core.family(
+    $family, $storage, $key, $value, $entry,
+    _hash, _equal_key, _equal_value, _valid, _key_at, _value_at,
+    _reinsert, _insert, _record_hash, _remember, $tail, 0);
+  static $value *$family.value_slot($family map, unsigned index) =>
+    _value_at(map, index);
+}
+
+static macro Unit $table.ops(
+  Type $family, Type $key, Type $value, Literal $owner) {
+  static inline int _key_void($key *k) { (void) k; return 0; }
+  static inline int _value_void($value *v) { (void) v; return 0; }
+  $map.typed.operations(
+    $family, $key, $value, x2c_typed_map_error, x2c_typed_map_capacity,
+    ($value){0}, $owner, 0, _key_void, _value_void);
+}
+
+static macro Unit $table.observe(
+  Type $family, Type $key, Type $value, Type $entry,
+  Literal $key_cmp, Literal $value_cmp) {
+  static Var _box_key($key k) => k;
+  static Var _box_value($value v) => v;
+  static int _key_order($key a, $key b) =>
+    $_map_binary($key, $key_cmp, "compare", a, b);
+  static int _value_order($value a, $value b) =>
+    $_map_binary($value, $value_cmp, "compare", a, b);
+  $map.core.observe(
+    $family, $key, $value, $entry, _box_key, _box_value,
+    _key_order, _value_order);
+  $map.typed.observe($family, $key, $value, _box_key, _box_value);
+}
+
+static macro Unit $table.publish(
+  Type $family, Type $key, Type $value, Type $entry,
+  Name $unbox, Literal $tag) {
+  static Var _box_key($key k) => k;
+  static Var _box_value($value v) => v;
+  static $family _prepare($family map, Context source) {
+    if (!$_map_type_exports($key) && !$_map_type_exports($value)) return NULL;
+    if (!$_map_exports_without_pool($key) &&
+        !$_map_exports_without_pool($value) && !source.pool()) return NULL;
+    $family staged = map.new_table(map.capacity), result = NULL;
+    defer if (result == NULL) staged.free_table();
+    unsigned cursor = 0;
+    $key key;
+    $value val;
+    while (map.try_next(cursor, key, val)) {
+      key = $_map_export($key, key, source);
+      val = $_map_export($value, val, source);
+      staged.set(key, val);
+    }
+    return result = staged;
+  }
+  $map.typed.publish(
+    $family, $key, $value, $unbox, $tag, _box_key, _box_value, _prepare);
+  $map.typed.convert($family, $unbox);
+}
+
+static macro Unit $table.protocols(Type $family) {
+  void $family.cleanup($family map) { map.free_table(); }
+  protocol Cleanup($family);
+  protocol Index($family);
+  protocol Contains($family);
+  protocol Container($family);
+}
+
+static macro Unit $table.conversions(Type $family, Name $unbox) {
+  meta Var $family.var($family);
+  meta $family Var.$unbox(Var);
+  meta $family Map.$unbox(Map);
+}
+
+macro Unit $map.of(Name $name, Type $key, Type $value, Entry @options) {
+  @_map_family($name, $key, $value, $options, 0, 0,
+    $table.declare, $table.record, $table.cached_record, $table.core,
+    $table.ops, $table.int, $table.float, $table.string, $table.publish,
+    $table.protocols, $table.observe, $table.conversions)
+}
+
+macro Unit $map.builtin(Name $name, Type $key, Type $value, Entry @options) {
+  @_map_family($name, $key, $value, $options, 0, 1,
+    $table.declare, $table.record, $table.cached_record, $table.core,
+    $table.ops, $table.int, $table.float, $table.string, $table.publish,
+    $table.protocols, $table.observe, $table.conversions)
+}
+
+macro Unit $set.of(Name $name, Type $key, Entry @options) {
+  @_map_family($name, $key, $key, $options, 1, 0,
+    $table.declare, $set.record, $set.cached_record, $table.core,
+    $set.ops, $table.int, $table.float, $table.string, $set.publish,
+    $set.protocols, $table.observe, $table.conversions)
+}

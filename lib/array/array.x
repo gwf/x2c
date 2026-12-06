@@ -537,12 +537,22 @@ meta Code _container_binary(Type element, String operation, Code a, Code b) {
   return $!( ($a > $b) - ($a < $b) );
 }
 
-meta List _packed_array(String name, Type element, List options, int builtin,
+/* New boxed families keep their mutable native contents out of Map identity. */
+meta void _container_identity(String name, Symbol tag) {
+  x2c_place(
+    %(unit-init statics), $!{
+      x2c_register_tagged_descriptor($tag, $name, (VarMethods){
+        .equal = Var_fallback_equal, .hash = Var_fallback_hash,
+        .compare = Var_fallback_compare });
+    });
+}
+
+meta List _packed_array(
+  String name, Type element, List options, int builtin,
   Macro declare, Macro sequence, Macro search, Macro observe, Macro ordering, Macro prepared,
   Macro movable, Macro publish, Macro conversions, Macro views,
   Macro protocols, Macro contains, Macro integer_update, Macro float_update,
-  Macro string_update
-) {
+  Macro string_update) {
   Type family = $(name);
   Symbol kind = _container_kind(element);
   Code box = _container_option(options, "box"), tag = _container_option(options, "tag");
@@ -566,11 +576,12 @@ meta List _packed_array(String name, Type element, List options, int builtin,
     List unbox = x2c_ident(name.lower());
     List prepare = x2c_ident(%"_prepare_$(name)_export");
     if (kind == <string> || kind == <var> || kind == <record>)
-      methods.push(prepared(family, element, prepare));
+      methods.push(prepared(family, element, prepare, kind == <string>));
     else methods.push(movable(family, prepare));
-    Symbol symbol = tag ? Code.value(tag) : Type.tag_name(name);
+    Symbol symbol = tag ? Code.value(tag) : name.lower().symbol();
     methods.push(publish(family, element, name, unbox, symbol, prepare));
     if (builtin) methods.push(conversions(family, unbox));
+    else _container_identity(name, symbol);
   } else {
     methods.push(protocols(family));
     if (comparable) methods.push(contains(family));

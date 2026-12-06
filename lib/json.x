@@ -260,8 +260,18 @@ String Var.json(Var value) => _json(value, 0);
    partial output; the caller owns its rollback policy. Raises the same
    causes as `Var.json`. */
 void _x2c_json_write(Buffer out, Var value, int pretty) {
+  _x2c_json_write_at(out, value, pretty, 0);
+}
+
+/* A derived record supplies the nesting depth of a field. */
+void _x2c_json_write_at(Buffer out, Var value, int pretty, int depth) {
   Writer w = {.out = out, .pretty = pretty, .floor = _x2c_stack_floor()};
-  _write_value(w, value, 0);
+  _write_value(w, value, depth);
+}
+
+void _x2c_json_begin_record(Buffer out, int depth) {
+  _check_depth(depth, _x2c_stack_floor());
+  out.write_char('{');
 }
 
 /** Unboxes a JSON boolean from a `Var` produced by `JsonBool.var`. */
@@ -509,9 +519,13 @@ static String _json(Var value, int pretty) {
   return out;
 }
 
-static void _write_value(Writer &w, Var value, int depth) {
+static inline void _check_depth(int depth, unsigned long floor) {
   if (depth > JSON_MAX_DEPTH) $error.write.depth();
-  if (_x2c_stack_below(w.floor)) $error.write.stack();
+  if (_x2c_stack_below(floor)) $error.write.stack();
+}
+
+static void _write_value(Writer &w, Var value, int depth) {
+  _check_depth(depth, w.floor);
   if (value.is_null()) w.out.write("null");
   else if (value is <jsonbool>) w.out.write(value.jsonbool().str());
   else if (value is <string> || value.is_atom())

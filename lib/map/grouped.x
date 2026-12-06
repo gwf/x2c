@@ -261,7 +261,7 @@ macro Unit $map.grouped.storage.family(
         if (available == ~0u) available = start + __builtin_ctz(empty);
         if (controls[available] == 254) (*_deleted(map))--;
         entries[available].key = *key;
-        entries[available].val = *value;
+        *$value_at(map, available) = *value;
         if ($side_hashes) full_hashes[available] = key_hash;
         else $remember_hash(&entries[available], key_hash);
         controls[available] = fingerprint;
@@ -337,6 +337,13 @@ macro Unit $map.grouped.storage.family(
     defer if (created && !result) map.free_table();
     _insert_all(map, other);
     return result = map;
+  }
+
+  static void $map.clear_entries($map map) {
+    if (!map || !map.used) return;
+    memset(map.hashes, 128, _control_count(map.capacity));
+    *_deleted(map) = 0;
+    map.used = 0;
   }
 
   static int $map.has_entries($map map) {
@@ -430,10 +437,47 @@ macro Unit $map.grouped.typed.family(Type $family, Type $key, Type $value,
   Name $update, Name $bad_arg, Name $bad_op, Name $capacity_valid,
   Name $value_at, Name $unbox, Literal $zero, Literal $one,
   Literal $postfix, Literal $owner) {
+  static inline int _key_void($key *k) { (void) k; return 0; }
+  static inline int _value_void($value *v) { (void) v; return 0; }
   $map.typed.operations(
-    $family, $key, $value, $bad_arg, $capacity_valid, $zero, $owner, 0);
+    $family, $key, $value, $bad_arg, $capacity_valid, $zero, $owner, 0,
+    _key_void, _value_void);
   $map.grouped.typed.updates(
     $family, $key, $value, $update, $bad_arg, $bad_op, $value_at,
     $one, $postfix, $owner);
   $map.typed.convert($family, $unbox);
 }
+
+#include "integer-ops.x"
+
+macro Unit $table.updates(
+  Type $family, Type $key, Type $value, Literal $owner, Literal $one,
+  Literal $postfix, Name $update) {
+  static $value *_slot($family map, unsigned i) => map.value_slot(i);
+  $map.grouped.typed.updates(
+    $family, $key, $value, $update, x2c_typed_map_error, x2c_typed_map_bad_op,
+    _slot, $one, $postfix, $owner);
+}
+
+macro Unit $table.int(
+  Type $family, Type $key, Type $value, Literal $owner) {
+  static $value _update($value *slot, Symbol op, $value rhs) {
+    $integer.update($value, slot, op, rhs);
+  }
+  $table.updates($family, $key, $value, $owner, 1, 1, _update);
+}
+macro Unit $table.float(
+  Type $family, Type $key, Type $value, Literal $owner) {
+  static $value _update($value *slot, Symbol op, $value rhs) {
+    $floating.update($value, slot, op, rhs);
+  }
+  $table.updates($family, $key, $value, $owner, 1.0, 1, _update);
+}
+macro Unit $table.string(
+  Type $family, Type $key, Type $value, Literal $owner) {
+  static $value _update($value *slot, Symbol op, $value rhs) {
+    $string.update(slot, op, rhs);
+  }
+  $table.updates($family, $key, $value, $owner, "", 0, _update);
+}
+

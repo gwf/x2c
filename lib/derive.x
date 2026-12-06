@@ -123,12 +123,14 @@ meta List _derive_gets(Type type, List v, List m, List options) {
     List read = _derive_read(field.cadr(), field.caddr(), $!( $m[$key] ));
     if (key in defaults) {
       List fallback = defaults[key];
-      gets.push($!{
+      gets.push(
+        $!{
         if (!($key in $m) || $m[$key].is_null()) $v.$name = $fallback;
         else $v.$name = $read;
       });
     } else {
-      gets.push($!{
+      gets.push(
+        $!{
         if (!($key in $m))
           raise %(bad-arg (operation "from_map")
                           (field $($(key))) (reason "missing"));
@@ -203,11 +205,13 @@ meta List _derive_parse_args(Type type, List map, List options) {
         break;
     }
     if (key in defaults) {
-      if (convert) statements.push($!{
+      if (convert) statements.push(
+        $!{
         if ($map[$key] is <symbol>) $map.del($key);
         else $convert
       });
-      else statements.push($!{
+      else statements.push(
+        $!{
         if ($map[$key] is <symbol>) $map.del($key);
       });
     } else if (convert) statements.push(convert);
@@ -256,34 +260,37 @@ static macro Unit $derive.map(Type $type, Entry @options) {
   }
 }
 
-meta List _derive_json_fields(Type type, List value, List out) {
+meta List _derive_json_fields(Type type, List value, List out, int depth) {
   Array fields = [];
-  foreach (List field in _derive_fields(type, <map>)) fields.push(field);
+  foreach (List field in _derive_fields(type, <json>)) fields.push(field);
   fields.sort_by(%!(List field) => field.car());
-  Array writes = [];
+  Array writes = [$!{ _x2c_json_begin_record($out, $depth); }];
+  int index = 0, nested_depth = depth + 1;
   foreach (List field in fields) {
     String key = field.car();
-    String prefix = (writes.len() ? "," : "{") + "\"" + key + "\":";
+    String prefix = (index++ ? "," : "") + "\"" + key + "\":";
     writes.push($!{ $out.write($prefix); });
     List name = x2c_ident(key), member = $!( $value.$name );
     if (field.caddr() == <struct>) {
-      if (Type.resolve_member(field.cadr(), "write_json", 1)) {
-        writes.push($!{ $member.write_json($out); });
+      Type nested = field.cadr();
+      if (Type.resolve_member(nested, "write_json", 1)) {
+        foreach (List statement in _derive_json_fields(
+          nested, member, out, nested_depth)) writes.push(statement);
         continue;
       }
       member = $!( $member.to_map() );
     }
-    writes.push($!{ _x2c_json_write($out, $member, 0); });
+    writes.push($!{ _x2c_json_write_at($out, $member, 0, $nested_depth); });
   }
-  if (!writes.len()) writes.push($!{ $out.write_char('{'); });
+  writes.push($!{ $out.write_char('}'); });
   return writes.list_free();
 }
 
 static macro Unit $derive.json(Type $type) {
   using $value, $text, $map, $out;
   Buffer $type.write_json($type $value, Buffer $out) {
-    @_derive_json_fields($type, $value, $out)
-    return $out.write_char('}');
+    @_derive_json_fields($type, $value, $out, 0)
+    return $out;
   }
   String $type.json($type $value) {
     auto { return $value.write_json(Buffer.new()).str(); }
@@ -401,8 +408,10 @@ static macro Unit $derive.box(Type $type, Name $unbox) {
 }
 
 /** Generates the requested record methods. Kinds are Symbol literals:
-    `<map>`, `<json>`, `<equal>`, `<repr>`, `<args>`, and `<row>`.
-    JSON, arguments, and rows also generate the Map methods. Derive nested
+    `<map>`, `<json>`, `<equal>`, `<repr>`, `<args>`, `<row>`, `<hash>`,
+    `<compare>`, `<var>`, and `<export>`. JSON, arguments, and rows also
+    generate the Map methods. The `defaults:` option supplies expressions
+    for missing fields. Var boxing generates equality and hashing. Derive nested
     structs first. Pointers are rejected; arguments require scalar fields
     and rows cannot contain nested structs.
 */
