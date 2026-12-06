@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/meta-record-anonymous-union.x:9:25: macro: this function cannot run at compile time
+  int main(void) { return $reading().count; }
+                          ^
+  note: function: reading reason: result is a union or contains a field without a compile-time value
+

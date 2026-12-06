@@ -417,16 +417,17 @@ static Type _resolve_shape(Compiler c, Type type) {
 }
 
 static List _field_path(Type owner, List fields, List parent) {
-  fields = _next_field(fields);
+  fields = Compiler.next_initializer_field(fields);
   if (!fields) return NULL;
   List row = fields.car();
   return cons(
     %($owner field $(row.car()) $(row.cadr()) $(fields.cdr())), parent);
 }
 
-/* C positional initialization skips unnamed bit-fields, not anonymous
-   aggregate subobjects. The ordered metadata retains both kinds. */
-static List _next_field(List fields) {
+/** Returns the field cursor after any unnamed padding bit-fields.
+    Anonymous aggregate subobjects consume ordinary initializers.
+*/
+List Compiler.next_initializer_field(List fields) {
   while (fields) {
     List row = fields.car();
     Type type = row.cadr();

@@ -626,7 +626,8 @@ once its storage ends.
 A `$` call can pass and return a struct by value. Its named fields may
 contain numbers, enums, other such structs, fixed-size arrays, or the data
 types `String`, `Symbol`, `List`, `Array`, `Map` and `Var`. Array bounds must
-resolve during translation. Use `--cpp` to expand a C macro used as a bound.
+resolve during translation. An anonymous struct contributes its promoted
+members. Unnamed bit-fields provide padding and carry no value. Use `--cpp` to expand a C macro used as a bound.
 The helper transfers each field as data. Each execution builds its own
 mutable collections. A union or a field containing a raw pointer has no
 compile-time data representation.

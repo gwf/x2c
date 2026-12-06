@@ -60,9 +60,29 @@ List Compiler.meta_pod_struct(Compiler c, Type type) {
   }
   if (!record || record.car() != <struct>) return NULL;
   List fields = c.sym.field_order(record);
-  foreach (List row in fields.cdr())
-    if (!row.car() || !_pod_field(c, row.cadr())) return NULL;
-  return fields;
+  int unnamed = 0;
+  foreach (List row in fields.cdr()) {
+    if (!row.car()) unnamed = 1;
+    else if (!_pod_field(c, row.cadr())) return NULL;
+  }
+  return unnamed ? _promoted_fields(c, fields.cdr()) : fields;
+}
+
+/* C exposes the names of an anonymous struct directly in its enclosing
+   record. Padding has no value to stage. A union has no active-field tag. */
+static List _promoted_fields(Compiler c, List fields) {
+  Array members = auto [];
+  while ((fields = Compiler.next_initializer_field(fields))) {
+    List row = fields.car();
+    fields = fields.cdr();
+    if (row.car()) members.push(row);
+    else {
+      List nested = c.meta_pod_struct(row.cadr());
+      if (!nested || nested.car() != <fields>) return NULL;
+      foreach (List member in nested.cdr()) members.push(member);
+    }
+  }
+  return cons(<fields>, members.list());
 }
 
 /** Enumerates a fixed array only when a staged value needs its elements. */
@@ -269,6 +289,8 @@ static Var _pod_zero(Compiler c, Type type) {
   return _scalar_value(c, 0, c.meta_pod_scalar(type));
 }
 
+/* Anonymous subobject steps share the enclosing field list. An explicit
+   brace for a whole anonymous member replaces its contiguous field values. */
 static Var _pod_replaced(Compiler c, Var record, List path, Var member) {
   if (!path) return member;
   List frame = path.car();
@@ -277,14 +299,32 @@ static Var _pod_replaced(Compiler c, Var record, List path, Var member) {
   if (frame.cadr() == <index>)
     index = c.meta_integer(frame.caddr()).integer();
   else {
-    index = 1;
-    foreach (List field in c.sym.field_order(frame.car()).cdr()) {
-      if (field.car() == frame.caddr()) break;
-      index++;
+    List fields = c.meta_pod_struct(frame.car()).cdr();
+    while (!frame.caddr()) {
+      if (!path.cdr()) {
+        List group = c.meta_pod_struct(frame[3]).cdr();
+        if (!group) return values.list_free();
+        index = _pod_position(fields, group.car().list().car());
+        foreach (Var value in member.list().cdr()) values[index++] = value;
+        return values.list_free();
+      }
+      path = path.cdr();
+      frame = path.car();
     }
+    index = _pod_position(fields, frame.caddr());
   }
   values[index] = _pod_replaced(c, values[index], path.cdr(), member);
   return values.list_free();
+}
+
+/* Field zero holds the record marker. */
+static int _pod_position(List fields, Var name) {
+  int index = 1;
+  foreach (List field in fields) {
+    if (field.car() == name) break;
+    index++;
+  }
+  return index;
 }
 
 // folded constants

@@ -510,7 +510,8 @@ static List _pod_read(Compiler c, Type type, List value) {
       List head = %(expr ("Var") (call "List_car" (args $cell)));
       member = %(expr ("Var") (op ? $cell $head $($!Var{ void })));
     }
-    values.push(_pod_read(c, field.cadr(), member));
+    List initial = _pod_read(c, field.cadr(), member);
+    values.push(offset ? %(dotinit ($(field.car())) $initial) : initial);
   }
   return c.pod_literal(type, values.list_free());
 }
