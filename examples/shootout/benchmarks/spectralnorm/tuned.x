@@ -18,10 +18,7 @@ int main(int argc, char **argv) {
     v.push(0.0);
     scratch.push(0.0);
   }
-  for (int i = 0; i < 10; i++) {
-    _ata_times(u, v, scratch);
-    _ata_times(v, u, scratch);
-  }
+  _iterate(u, v, scratch, n);
   double uv = 0.0, vv = 0.0;
   for (int i = 0; i < n; i++) {
     uv += u[i] * v[i];
@@ -31,29 +28,42 @@ int main(int argc, char **argv) {
   return 0;
 }
 
-static void _ata_times(ArrayDbl input, ArrayDbl output, ArrayDbl scratch) {
-  _a_times(input, scratch);
-  _at_times(scratch, output);
-}
-
-static void _a_times(ArrayDbl input, ArrayDbl output) =>
-  _multiply(input, output, 0);
-
-static void _at_times(ArrayDbl input, ArrayDbl output) =>
-  _multiply(input, output, 1);
-
-static void _multiply(ArrayDbl input, ArrayDbl output, int transpose) {
-  int n = input.len();
+static void _iterate(ArrayDbl u, ArrayDbl v, ArrayDbl scratch, int n) {
   if (n < 500) {
-    _rows(input, output, 0, n, transpose);
+    _products(u, v, scratch, 0, n, NULL, NULL);
     return;
   }
-  auto {
-    Array jobs = [];
-    for (int worker = 0; worker < 6; worker++)
-      jobs.push(%!() => _rows(input, output,
-        n * worker / 6, n * (worker + 1) / 6, transpose));
-    Thread.run(jobs);
+  Array jobs = auto [], starts = auto [];
+  Channel done = auto Channel.new(6);
+  for (int worker = 0; worker < 6; worker++) {
+    Channel start = Channel.new(1);
+    starts.push(start);
+    jobs.push(%!() => _products(u, v, scratch, n * worker / 6,
+      n * (worker + 1) / 6, done, start));
+  }
+  jobs.push(%!() => {
+    for (int step = 1; step < 40; step++) {
+      for (int worker = 0; worker < 6; worker++) done.receive();
+      foreach (Channel start in starts) start.send(1);
+    }
+  });
+  Thread.run(jobs);
+  foreach (Channel start in starts) start.free();
+}
+
+static void _products(ArrayDbl u, ArrayDbl v, ArrayDbl scratch,
+  int first, int last, Channel done, Channel start) {
+  for (int step = 0; step < 40; step++) {
+    switch (step % 4) {
+      case 0: _rows(u, scratch, first, last, 0); break;
+      case 1: _rows(scratch, v, first, last, 1); break;
+      case 2: _rows(v, scratch, first, last, 0); break;
+      case 3: _rows(scratch, u, first, last, 1); break;
+    }
+    if (done && step < 39) {
+      done.send(1);
+      start.receive();
+    }
   }
 }
 

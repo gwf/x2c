@@ -6,15 +6,13 @@ import "pcre2" with Regexp;
 #include "typed-array.x"
 #include <stdio.h>
 
-class Count { String pattern; ArrayChar sequence; ulong matches; Thread worker; } *;
-
 int main(void) {
   String input = Stdin.string();
   ArrayChar sequence = ArrayChar.new();
   _replace(">.*\\n|\\n", input, input.len(), NULL, sequence);
-  Array counts = [];
+  Array jobs = [];
   int parallel = sequence.len() >= 65536;
-  foreach (String pattern in %(
+  List patterns = %(
     "agggtaaa|tttaccct"
     "[cgt]gggtaaa|tttaccc[acg]"
     "a[act]ggtaaa|tttacc[agt]t"
@@ -23,46 +21,44 @@ int main(void) {
     "aggg[acg]aaa|ttt[cgt]ccct"
     "agggt[cgt]aa|tt[acg]accct"
     "agggta[cgt]a|t[acg]taccct"
-    "agggtaa[cgt]|[acg]ttaccct"))
-    counts.push(Count.new(pattern, sequence, parallel));
-  size_t replaced = _substitute(sequence);
-  foreach (Count count in counts) {
-    if (count.worker) {
-      count.worker.join();
-      count.worker.free();
-    }
-    printf("%s %lu\n", count.pattern, count.matches);
+    "agggtaa[cgt]|[acg]ttaccct");
+  ulong counts[9];
+  int i = 0;
+  foreach (String pattern in patterns) {
+    ulong *count = &counts[i++];
+    if (parallel) jobs.push(%!() => { *count = _count(pattern, sequence); });
+    else *count = _count(pattern, sequence);
   }
+  size_t replaced = 0;
+  if (parallel) {
+    jobs.push(%!() using &replaced => { replaced = _substitute(sequence); });
+    Thread.run(jobs);
+  }
+  else replaced = _substitute(sequence);
+  i = 0;
+  foreach (String pattern in patterns)
+    printf("%s %lu\n", pattern, counts[i++]);
   printf("\n%lu\n%lu\n%lu\n",
     (ulong) input.len(), (ulong) sequence.len(), (ulong) replaced);
   return 0;
 }
 
-static void Count.init(Count count, String pattern, ArrayChar sequence, int parallel) {
-  count.pattern = pattern;
-  count.sequence = sequence;
-  if (parallel) count.worker = Thread.start(_count, count);
-  else _count(count);
-}
-
-static Var _count(Var input) {
-  Count count = input;
-  Regexp regexp = auto Regexp.compile(count.pattern, 0);
+static ulong _count(String pattern, ArrayChar sequence) {
+  Regexp regexp = auto Regexp.compile(pattern, 0);
   regexp.jit_compile(PCRE2_JIT_COMPLETE);
   pcre2_match_data *data = regexp.native_match_data();
   PCRE2_SIZE *bounds = pcre2_get_ovector_pointer(data);
   pcre2_code *code = regexp.native();
   pcre2_match_context *context = regexp.native_match_context();
   ulong matches = 0, offset = 0;
-  const char *bytes = count.sequence.bytes ? count.sequence.bytes : "";
-  size_t length = count.sequence.len();
+  const char *bytes = sequence.bytes ? sequence.bytes : "";
+  size_t length = sequence.len();
   while (pcre2_jit_match(code, (PCRE2_SPTR) bytes,
       length, offset, 0, data, context) >= 0) {
     matches++;
     offset = bounds[1];
   }
-  count.matches = matches;
-  return void;
+  return matches;
 }
 
 static size_t _substitute(ArrayChar sequence) {

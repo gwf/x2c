@@ -3,10 +3,18 @@
  */
 
 int main(void) {
+  unsigned char complements[256];
+  for (int i = 0; i < 256; i++)
+    complements[i] = i >= 'a' && i <= 'z' ? i - 'a' + 'A' : i;
+  String codes = "ACGTUMRWSYKVHDBN", pairs = "TGCAAKYWSRMBDHVN";
+  for (int i = 0; i < codes.len(); i++) {
+    complements[codes[i]] = pairs[i];
+    complements[codes[i] + 'a' - 'A'] = pairs[i];
+  }
   Buffer sequence = auto Buffer.new();
   foreach (Buffer line in Stdin) {
     if (line.startswith(">")) {
-      _write(sequence);
+      _write(sequence, complements);
       sequence.clear();
       Stdout.write_buffer(line);
     }
@@ -15,40 +23,21 @@ int main(void) {
       sequence.write_buffer(line);
     }
   }
-  _write(sequence);
+  _write(sequence, complements);
   return 0;
 }
 
-static void _write(Buffer sequence) {
+static void _write(Buffer sequence, const unsigned char *complements) {
   Buffer line = auto Buffer.new();
   for (ptrdiff_t end = sequence.len(); end > 0;) {
-    line.clear();
     int count = end > 60 ? 60 : end;
     for (int i = 0; i < count; i++)
-      line.write_char(_complement(sequence.get(--end)));
+      line.write_char(complements[(unsigned char) sequence.get(--end)]);
     line.newline();
-    Stdout.write_buffer(line);
+    if (line.len() >= 61 * 256) {
+      Stdout.write_buffer(line);
+      line.clear();
+    }
   }
-}
-
-static int _complement(int ch) {
-  if (ch >= 'a' && ch <= 'z') ch -= 'a' - 'A';
-  switch (ch) {
-    case 'A': return 'T';
-    case 'C': return 'G';
-    case 'G': return 'C';
-    case 'T': case 'U': return 'A';
-    case 'M': return 'K';
-    case 'R': return 'Y';
-    case 'W': return 'W';
-    case 'S': return 'S';
-    case 'Y': return 'R';
-    case 'K': return 'M';
-    case 'V': return 'B';
-    case 'H': return 'D';
-    case 'D': return 'H';
-    case 'B': return 'V';
-    case 'N': return 'N';
-    default: return ch;
-  }
+  if (line) Stdout.write_buffer(line);
 }

@@ -5,7 +5,6 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include "typed-array.x"
 
 static int seed = 42;
 static String alu =
@@ -22,13 +21,13 @@ int main(int argc, char **argv) {
   puts(">ONE Homo sapiens alu");
   _repeat(2 * n);
   puts(">TWO IUB ambiguity codes");
-  _random("acgtBDHKMNRSVWY", _probabilities([
+  _random("acgtBDHKMNRSVWY", [
     0.27, 0.12, 0.12, 0.27, 0.02, 0.02, 0.02, 0.02,
-    0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02]), 3 * n);
+    0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02], 3 * n);
   puts(">THREE Homo sapiens frequency");
-  _random("acgt", _probabilities([
+  _random("acgt", [
     0.3029549426680, 0.1979883004921,
-    0.1975473066391, 0.3015094502008]), 5 * n);
+    0.1975473066391, 0.3015094502008], 5 * n);
   return 0;
 }
 
@@ -56,12 +55,12 @@ static void _repeat(int count) {
   if (used) Stdout.write_all(output, used);
 }
 
-static void _random(String letters, ArrayDbl probabilities, int count) {
-  double total = 0;
+static void _random(String letters, Array probabilities, int count) {
+  double p[16], total = 0;
   int choices = probabilities.len();
   for (int i = 0; i < choices; i++) {
-    total += probabilities[i];
-    probabilities[i] = total;
+    total += probabilities[i].double();
+    p[i] = total;
   }
   char output[61 * 256];
   size_t used = 0;
@@ -72,7 +71,7 @@ static void _random(String letters, ArrayDbl probabilities, int count) {
       double random = (double) seed / 139968;
       int choice = 0;
       for (int j = 0; j < choices - 1; j++)
-        choice += random >= probabilities[j];
+        choice += random >= p[j];
       output[used++] = letters[choice];
     }
     output[used++] = '\n';
@@ -83,10 +82,4 @@ static void _random(String letters, ArrayDbl probabilities, int count) {
     }
   }
   if (used) Stdout.write_all(output, used);
-}
-
-static ArrayDbl _probabilities(Array values) {
-  ArrayDbl result = ArrayDbl.new();
-  foreach (double probability in values) result.push(probability);
-  return result;
 }

@@ -2,33 +2,25 @@
  * https://salsa.debian.org/benchmarksgame-team/benchmarksgame/
  */
 
-class Batch { String sequence, key, output; int width; Thread worker; } *;
-
 int main(void) {
   String sequence = _read();
-  Array batches = [];
+  Array jobs = [], outputs = [];
   foreach (String key in %("A" "AA" "GGT" "GGTA" "GGTATT"
     "GGTATTTTAATT" "GGTATTTTAATTTATAGT")) {
-    Batch batch = Batch.new();
-    batch.sequence = sequence;
-    batch.key = key;
-    batch.width = key.len();
-    batch.worker = Thread.start(_run, batch);
-    batches.push(batch);
+    int i = outputs.len();
+    outputs.push("");
+    jobs.push(%!() => { outputs[i] = _report(sequence, key); });
   }
-  foreach (Batch batch in batches) {
-    batch.worker.join();
-    batch.worker.free();
-    printf("%s", batch.output);
-  }
+  Thread.run(jobs);
+  foreach (String report in outputs) printf("%s", report);
   return 0;
 }
 
-static Var _run(Var input) {
-  Batch batch = input;
-  Map counts = _count(batch.sequence, batch.width);
+static String _report(String sequence, String target) {
+  int width = target.len();
+  Map counts = _count(sequence, width);
   Buffer output = auto Buffer.new();
-  if (batch.width <= 2) {
+  if (width <= 2) {
     Array keys = [];
     foreach ((String key, Var count) in counts) keys.push(key);
     keys.sort_with(%!(String a, String b) => {
@@ -37,12 +29,11 @@ static Var _run(Var input) {
     });
     foreach (String key in keys)
       output.printf("%s %.3f\n", key,
-        100.0 * counts[key].int() / (batch.sequence.len() - batch.width + 1));
+        100.0 * counts[key].int() / (sequence.len() - width + 1));
     output.write("\n");
   }
-  else output.printf("%d\t%s\n", counts.getdefault(batch.key, 0), batch.key);
-  batch.output = output;
-  return void;
+  else output.printf("%d\t%s\n", counts.getdefault(target, 0), target);
+  return output;
 }
 
 static String _read(void) {
@@ -62,11 +53,9 @@ static String _read(void) {
 }
 
 static Map _count(String sequence, int width) {
-  Map counts = {};
+  Map counts = Map.new_capacity(width == 1 ? 8 : 32);
   int last = sequence.len() - width;
   for (int i = 0; i <= last; i++)
     counts[sequence[i:i + width]] += 1;
   return counts;
 }
-
-static void Batch.init(Batch batch) {}

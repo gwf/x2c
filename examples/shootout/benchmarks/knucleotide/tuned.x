@@ -2,36 +2,40 @@
  * https://salsa.debian.org/benchmarksgame-team/benchmarksgame/
  */
 
-#include "substring-map.x"
+#include "typed-array.x"
 
-class Batch { String sequence, key, output; int width; Thread worker; } *;
+static unsigned _kmer_hash(ulong key) => x2c_hash_word(key);
+
+$map.of(KmerCounts, ulong, int, hash: _kmer_hash);
 
 int main(void) {
-  String sequence = _read();
-  Array batches = [];
+  ArrayChar sequence = _read();
+  Array jobs = [], outputs = [];
   foreach (String key in %("A" "AA" "GGT" "GGTA" "GGTATT"
     "GGTATTTTAATT" "GGTATTTTAATTTATAGT")) {
-    Batch batch = Batch.new();
-    batch.sequence = sequence;
-    batch.key = key;
-    batch.width = key.len();
-    batch.worker = Thread.start(_run, batch);
-    batches.push(batch);
+    int i = outputs.len();
+    outputs.push("");
+    jobs.push(%!() => { outputs[i] = _report(sequence, key); });
   }
-  foreach (Batch batch in batches) {
-    batch.worker.join();
-    batch.worker.free();
-    printf("%s", batch.output);
-  }
+  Thread.run(jobs);
+  foreach (String report in outputs) printf("%s", report);
   return 0;
 }
 
-static Var _run(Var input) {
-  Batch batch = input;
-  MapSubInt counts = _count(batch.sequence, batch.width);
+static String _report(ArrayChar sequence, String target) {
+  int width = target.len();
+  KmerCounts counts = _count(sequence, width);
   Buffer output = auto Buffer.new();
-  if (batch.width <= 2) {
-    Map frequencies = counts.strings();
+  if (width <= 2) {
+    Map frequencies = {};
+    foreach ((ulong code, int count) in counts) {
+      char key[3] = {};
+      for (int pos = width; pos--;) {
+        key[pos] = "ACGT"[code & 3];
+        code >>= 2;
+      }
+      frequencies[String.new_len(key, width)] = count;
+    }
     Array keys = [];
     foreach ((String key, Var count) in frequencies) keys.push(key);
     keys.sort_with(%!(String a, String b) => {
@@ -40,19 +44,19 @@ static Var _run(Var input) {
     });
     foreach (String key in keys)
       output.printf("%s %.3f\n", key,
-        100.0 * frequencies[key].int() / (batch.sequence.len() - batch.width + 1));
+        100.0 * frequencies[key].int() / (sequence.len() - width + 1));
     output.write("\n");
   }
   else {
-    Substr query = batch.key.substring(0, batch.width);
-    output.printf("%d\t%s\n", counts.getdefault(query, 0), batch.key);
+    ulong query = 0;
+    for (int i = 0; i < width; i++) query = (query << 2) | _code(target[i]);
+    output.printf("%d\t%s\n", counts.getdefault(query, 0), target);
   }
-  batch.output = output;
-  return void;
+  return output;
 }
 
-static String _read(void) {
-  Buffer sequence = auto Buffer.new();
+static ArrayChar _read(void) {
+  ArrayChar sequence = ArrayChar.new();
   int found = 0;
   foreach (Buffer line in Stdin) {
     if (!found) {
@@ -61,17 +65,28 @@ static String _read(void) {
     else {
       if (line.startswith(">")) break;
       while (line && (line[-1] == '\n' || line[-1] == '\r')) line.unwrite(1);
-      sequence.write_buffer(line);
+      for (int i = 0; i < line.len(); i++) sequence.push(_code(line[i]));
     }
   }
-  return sequence.str().upper();
+  return sequence;
 }
 
-static MapSubInt _count(String sequence, int width) {
-  MapSubInt counts = MapSubInt.new();
-  for (int i = 0; i + width <= sequence.len(); i++)
-    counts.increment(sequence.substring(i, width));
+static int _code(char base) {
+  switch (base) {
+    case 'A': case 'a': return 0;
+    case 'C': case 'c': return 1;
+    case 'G': case 'g': return 2;
+    case 'T': case 't': return 3;
+    default: raise %(bad-arg (base $((int) base)));
+  }
+}
+
+static KmerCounts _count(ArrayChar sequence, int width) {
+  KmerCounts counts = KmerCounts.new_capacity(width == 1 ? 8 : 32);
+  ulong mask = (1UL << (2 * width)) - 1, kmer = 0;
+  for (size_t i = 0; i < sequence.len(); i++) {
+    kmer = ((kmer << 2) | sequence[i]) & mask;
+    if (i + 1 >= width) counts[kmer] += 1;
+  }
   return counts;
 }
-
-static void Batch.init(Batch batch) {}
