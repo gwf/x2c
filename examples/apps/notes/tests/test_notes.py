@@ -43,7 +43,7 @@ def request(port, method, path, body=None, expected=200, raw=False):
 
 
 @contextlib.contextmanager
-def running(binary, store, directory, mode="threads"):
+def running(binary, store, directory, mode=None):
     with socket.socket() as available:
         available.bind(("127.0.0.1", 0))
         port = available.getsockname()[1]
@@ -51,7 +51,8 @@ def running(binary, store, directory, mode="threads"):
     with log_path.open("a") as log:
         process = subprocess.Popen([
             str(binary), "--host", "127.0.0.1", "--port", str(port),
-            "--mode", mode, "--workers", "4", "--store", str(store),
+            *(["--mode", mode] if mode else []),
+            "--workers", "4", "--store", str(store),
             "--public", str(PUBLIC),
         ], cwd=ROOT, stdout=log, stderr=log)
         try:
@@ -220,7 +221,7 @@ def main():
         directory = pathlib.Path(temporary)
         check_startup(binary, directory)
         store = directory / "notes.data"
-        with running(binary, store, directory) as port:
+        with running(binary, store, directory, mode="threads") as port:
             expected = check_api(port)
         assert store.is_file(), "notes did not persist a store file"
         with running(binary, store, directory, mode="tasks") as port:
