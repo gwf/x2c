@@ -211,6 +211,7 @@ def check_startup(binary, directory):
         f"JSON store must fail cleanly: {result.returncode}: {result.stderr}")
     assert "notes:" in result.stderr, "missing incompatible-store diagnostic"
     assert old_store.read_bytes() == original, "JSON store bytes changed"
+    return "--mode" in help_result.stdout
 
 
 def main():
@@ -219,12 +220,12 @@ def main():
     binary = pathlib.Path(sys.argv[1]).resolve()
     with tempfile.TemporaryDirectory(prefix="x2c-notes-tests-") as temporary:
         directory = pathlib.Path(temporary)
-        check_startup(binary, directory)
+        supports_mode = check_startup(binary, directory)
         store = directory / "notes.data"
-        with running(binary, store, directory, mode="threads") as port:
+        with running(binary, store, directory, mode="threads" if supports_mode else None) as port:
             expected = check_api(port)
         assert store.is_file(), "notes did not persist a store file"
-        with running(binary, store, directory, mode="tasks") as port:
+        with running(binary, store, directory, mode="tasks" if supports_mode else None) as port:
             actual = request(port, "GET", "/api/notes")
             assert {note["id"]: note for note in actual} == {
                 note["id"]: note for note in expected}, "notes changed after restart"

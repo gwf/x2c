@@ -26,6 +26,9 @@ examples/apps/notes/builds/notes --host 127.0.0.1 --port 8081 \
   --workers 8 --store /tmp/my-notes.db --public examples/apps/notes/public
 ```
 
+The default `--mode threads` serves requests on native worker threads.
+Use `--mode tasks` to run the HTTP workers as cooperative tasks.
+
 Relative paths use the process's working directory. The `--store` path names
 an SQLite database. The server refuses any other file, such as a JSON store,
 and leaves it unchanged.
