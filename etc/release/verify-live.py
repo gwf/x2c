@@ -95,9 +95,9 @@ def main():
         commands = work / "commands.txt"
         download(source_url + "/commands/manifest.txt", commands)
         # A restored release has the command inventory from its own revision.
-        for row in commands.read_text().splitlines():
-            name, status, _ = row.split("|", 2)
-            if status == "shipped" and name in ("bind", "graph", "lint", "repl"):
+        rows = commands.read_text().splitlines()
+        for name in ("bind", "graph", "lint", "repl"):
+            if any(row.startswith(f"{name}|shipped|") for row in rows):
                 subprocess.run([x2c, name, "--help"], check=True, cwd=work)
         smoke = prefix / "examples/foreach.x"
         subprocess.run([x2c, "run", str(smoke)], check=True, cwd=work)

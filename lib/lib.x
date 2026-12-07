@@ -20,18 +20,24 @@ class DisjointSet struct {
   int *parent, *size, length, ncmpnts;
 } *;
 
-DisjointSet DisjointSet.new(int n) {
-  DisjointSet set = DisjointSet.alloc();
-  set.init(n);
-  return set;
-}
-
 /** Creates a union-find over elements `0` through `n - 1`.
     `n` must be nonnegative. The result belongs to the active `Scope` and
     starts with each element in its own component.
 
     Raises: `<size-limit>` or `<alloc-fail>` while allocating the structure or
     its arrays.
+*/
+DisjointSet DisjointSet.new(int n) {
+  DisjointSet set = DisjointSet.alloc();
+  set.init(n);
+  return set;
+}
+
+/** Initializes the preallocated set with two arrays in the active `Scope`.
+    `n` must be nonnegative. Each of the `n` elements starts in its own
+    component.
+
+    Raises: `<size-limit>` or `<alloc-fail>` while allocating the arrays.
 */
 void DisjointSet.init(DisjointSet set, int n) {
   set.parent = xmalloc(sizeof(int) * n);

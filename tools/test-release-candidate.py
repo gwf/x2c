@@ -2,8 +2,8 @@
 """Focused, offline release transport checks. Not an ordinary build gate."""
 import argparse
 import contextlib
-import io
 import importlib.util
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -46,6 +46,7 @@ class StagingAPI(unittest.TestCase):
                 with self.assertRaises(subprocess.CalledProcessError):
                     self.deploy.api('repos/r/' + path, method, {'value': 'x'})
                 self.assertEqual(run.call_count, count)
+
 
 class Candidates(unittest.TestCase):
     def test_live_verifier_starts_outside_tools_directory(self):
