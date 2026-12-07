@@ -656,8 +656,9 @@ static Array _line_starts(Compiler c) {
   c.lines_text = c.text;
   c.line_starts.clear();
   c.line_starts.push(0);
-  for (char *p = c.text; *p; p++)
-    if (*p == '\n') c.line_starts.push(p + 1 - (char *) c.text);
+  const char *text = c.text;
+  for (int i = 0; text[i]; i++)
+    if (text[i] == '\n') c.line_starts.push(i + 1);
   return c.line_starts;
 }
 
