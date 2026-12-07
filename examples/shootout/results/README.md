@@ -15,29 +15,35 @@ explicitly labeled. Profiles and distributions retain logarithmic scales.
 
 ## Latest local measurement
 
-Run **20261112T054633Z**, measured on **2026-11-12 UTC**, uses the local
-Apple M4 Max profile. All twenty x2c programs were checked and measured with
-twelve fresh processes each after one warmup. The measured source revision is
-`ccc7e475869cf93f91637f283761a57dfd92715b`. The receipt records a documentation-only
-working-tree change to the suite README; all executable sources match that revision.
+Run **20261207T223227Z**, measured on **2026-12-07 UTC**, uses the local
+Apple M4 Max profile. All twenty x2c programs passed their official fixtures.
+The harness measured twelve fresh processes per program after one warmup.
+The benchmark sources match revision
+`3c0cd1e68e47a5c6544bb1a3d53c4a08b2d14332`. The receipt lists concurrent
+edits to other examples in the same worktree.
 
-Across the eight shared problems, tuned x2c takes **1.20x C elapsed time**
-and **1.02x Rust elapsed time**, using geometric means of matched workload
-ratios. Foreign measurements remain pinned to calibration
-`c19b66401dd2c0c9`; they were not rerun with x2c. These are comparisons of
-selected programs, not general language rankings. Java includes fresh-JVM
-startup and JIT compilation. The full canonical-size suite remains unrun.
+Across the eight shared problems, tuned x2c takes **1.18x C elapsed time**
+and **1.00x Rust elapsed time**, using geometric means of matched workload
+ratios. The foreign measurements come from calibration `c19b66401dd2c0c9`.
+Java includes fresh-JVM startup and JIT compilation.
 
-Tuned spectral-norm now uses 61 source lines instead of 104. It shares one
-row-range kernel between serial and threaded execution and uses ordinary
-`Thread.run` jobs. In this complete local run, spectral-norm takes 6.314 ms
-for tuned x2c and 17.737 ms for idiomatic x2c. This snapshot is not a paired
-before/after experiment; timing differences from older runs also reflect
-compiler and measurement-environment changes.
+An additional paired experiment used the same compiler to build the previous
+and current benchmark programs. Each benchmark ran the local profile ten
+times per executable in rotated order on the same machine. The C column gives
+the fresh median wall time. Each ratio divides a tuned median by that C median.
 
-Across the shared cohort, tuned uses **0.892x C source lines** and
-**1.105x C normalized gzip bytes**, using geometric means. Across all ten
-problems, tuned source totals 727 lines, down from 770 in the prior snapshot.
+| Workload | C (ms) | Previous tuned (ms) | Current tuned (ms) | Previous / C | Current / C |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| knucleotide | 10.164 | 16.431 | 13.496 | 1.617 | 1.328 |
+| binarytrees | 37.264 | 9.041 | 8.723 | 0.243 | 0.234 |
+| revcomp | 2.291 | 2.923 | 2.898 | 1.276 | 1.265 |
+| mandelbrot | 3.743 | 4.692 | 3.839 | 1.253 | 1.026 |
+| fasta | 4.649 | 4.836 | 4.904 | 1.040 | 1.055 |
+| fannkuchredux | 4.656 | 4.646 | 4.536 | 0.998 | 0.974 |
+| spectralnorm | 5.692 | 6.651 | 4.600 | 1.168 | 0.808 |
+
+The previous benchmark sources are from `f1b4452b7`. These timings include
+process startup. Input generation and output comparison precede measurement.
 
 ## Files in this snapshot
 
