@@ -47,5 +47,7 @@ List DisjointSet_sizes(DisjointSet set);
 
 int DisjointSet_num_components(DisjointSet set);
 
+void DisjointSet_free(DisjointSet set);
+
 
 #endif /* __GUARD_0xBEB3CB45__ */

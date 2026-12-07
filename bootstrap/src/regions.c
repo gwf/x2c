@@ -271,27 +271,29 @@ static List _summary(Walk * w, String callee);
 
 static void f8_analysis____read(Walk * w, String callee);
 
+static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0);
+
 typedef struct _x2c_gensym_defer_env_0{
   const void * _x2c_gensym_defer_capture_0;
   const void * _x2c_gensym_defer_capture_1;
 }
 _x2c_gensym_defer_env_0;
 
-static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0);
+static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1);
 
 typedef struct _x2c_gensym_defer_env_1{
   const void * _x2c_gensym_defer_capture_2;
 }
 _x2c_gensym_defer_env_1;
 
-static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1);
+static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2);
 
 typedef struct _x2c_gensym_defer_env_2{
   const void * _x2c_gensym_defer_capture_3;
 }
 _x2c_gensym_defer_env_2;
 
-static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2);
+static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3);
 
 __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   x2c_initialize_protocols();
@@ -2989,34 +2991,46 @@ void Compiler_report_warning(Compiler, Symbol, String, Token, List);
 
 void Compiler_check_regions(Compiler c, List ast){
   if(! _init_guard_) _file_init_();
-  Walk w ={
-    .c = c, .summaries = Map_new(), .pending = Array_new(), .freed = Array_new(), .strict = c -> strict_regions
-  }
-  ;
-  f8_analysis____fixpoint(&(w), ast);
-  int origin = c -> origin;
+  Scope_open_arena();
   {
-    List warning;
-    Array _x2c_gensym_macro_object_15 = w.warnings;
-    int _x2c_gensym_macro_cursor_15 = 0;
-    Var _x2c_gensym_macro_cursor_output_15;
-    while(Array_try_next(_x2c_gensym_macro_object_15, &(_x2c_gensym_macro_cursor_15), &(_x2c_gensym_macro_cursor_output_15))){
-      warning = Var_list_payload(_x2c_gensym_macro_cursor_output_15);
-      {
-        List _x2c_gensym_destructure_4 = warning;
-        Symbol code = Var_symbol(List_getindex(_x2c_gensym_destructure_4, 0));
-        int at = Var_int(Var_convert_at(List_getindex(_x2c_gensym_destructure_4, 1), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../src/regions/analysis.x",.function = "Compiler_check_regions",.line = 27}; & _x2c_gensym_error_site_8; })));
-        String message = Var_as_string(List_getindex(_x2c_gensym_destructure_4, 2));
-        List notes = Var_list_payload(List_getindex(_x2c_gensym_destructure_4, 3));
-        c -> origin = at;
-        if(c -> strict_regions) Compiler_report_problem(c, code, message, NULL, notes);
-        else Compiler_report_warning(c, code, message, NULL, notes);
-      }
-
+    X2CCleanup _x2c_gensym_defer_record_0 ={
+      .fn = _x2c_gensym_defer_cleanup_0, .env = 0
     }
+    ;
+    x2c_cleanup_push(& _x2c_gensym_defer_record_0);
+    {
+      Walk w ={
+        .c = c, .summaries = Map_new(), .pending = Array_new(), .freed = Array_new(), .strict = c -> strict_regions
+      }
+      ;
+      f8_analysis____fixpoint(&(w), ast);
+      int origin = c -> origin;
+      {
+        List warning;
+        Array _x2c_gensym_macro_object_15 = w.warnings;
+        int _x2c_gensym_macro_cursor_15 = 0;
+        Var _x2c_gensym_macro_cursor_output_15;
+        while(Array_try_next(_x2c_gensym_macro_object_15, &(_x2c_gensym_macro_cursor_15), &(_x2c_gensym_macro_cursor_output_15))){
+          warning = Var_list_payload(_x2c_gensym_macro_cursor_output_15);
+          {
+            List _x2c_gensym_destructure_4 = warning;
+            Symbol code = Var_symbol(List_getindex(_x2c_gensym_destructure_4, 0));
+            int at = Var_int(Var_convert_at(List_getindex(_x2c_gensym_destructure_4, 1), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../src/regions/analysis.x",.function = "Compiler_check_regions",.line = 29}; & _x2c_gensym_error_site_8; })));
+            String message = Var_as_string(List_getindex(_x2c_gensym_destructure_4, 2));
+            List notes = Var_list_payload(List_getindex(_x2c_gensym_destructure_4, 3));
+            c -> origin = at;
+            if(c -> strict_regions) Compiler_report_problem(c, code, message, NULL, notes);
+            else Compiler_report_warning(c, code, message, NULL, notes);
+          }
 
+        }
+
+      }
+      c -> origin = origin;
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
   }
-  c -> origin = origin;
+
 }
 
 void Compiler_report_error(Compiler, Symbol, String, Token, List);
@@ -3050,7 +3064,7 @@ f8_analysis____fixpoint(&(w), fn);
 if(! Array_len(w.warnings)) return;
 List _x2c_gensym_destructure_5 = Var_list_payload(Array_getindex(w.warnings, 0));
 Symbol code = Var_symbol(List_getindex(_x2c_gensym_destructure_5, 0));
-int at = Var_int(Var_convert_at(List_getindex(_x2c_gensym_destructure_5, 1), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../src/regions/analysis.x",.function = "Compiler_check_meta_regions",.line = 54}; & _x2c_gensym_error_site_9; })));
+int at = Var_int(Var_convert_at(List_getindex(_x2c_gensym_destructure_5, 1), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../src/regions/analysis.x",.function = "Compiler_check_meta_regions",.line = 56}; & _x2c_gensym_error_site_9; })));
 String message = Var_as_string(List_getindex(_x2c_gensym_destructure_5, 2));
 List notes = Var_list_payload(List_getindex(_x2c_gensym_destructure_5, 3));
 {
@@ -3063,11 +3077,11 @@ List notes = Var_list_payload(List_getindex(_x2c_gensym_destructure_5, 3));
     ;
     _x2c_gensym_macro_environment_0._x2c_gensym_defer_capture_0 =(const void *) & _x2c_gensym_macro_address_0;
     _x2c_gensym_macro_environment_0._x2c_gensym_defer_capture_1 =(const void *) & _x2c_gensym_macro_previous_0;
-    X2CCleanup _x2c_gensym_defer_record_0 ={
-      .fn = _x2c_gensym_defer_cleanup_0, .env = & _x2c_gensym_macro_environment_0
+    X2CCleanup _x2c_gensym_defer_record_1 ={
+      .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_0
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_0);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_1);
     {
       * _x2c_gensym_macro_address_0 = at;
       {
@@ -3075,7 +3089,7 @@ List notes = Var_list_payload(List_getindex(_x2c_gensym_destructure_5, 3));
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
   }
 
 }
@@ -3113,11 +3127,11 @@ static void f8_analysis____fixpoint(Walk * w, List ast){
     }
     ;
     _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_3 =(const void *) & _x2c_gensym_macro_acquired_0;
-    X2CCleanup _x2c_gensym_defer_record_1 ={
-      .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_2
+    X2CCleanup _x2c_gensym_defer_record_2 ={
+      .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_2
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_1);
+    x2c_cleanup_push(& _x2c_gensym_defer_record_2);
     {
       f8_analysis____collect_functions((* w).c, List_var(ast), functions);
       {
@@ -3140,11 +3154,11 @@ static void f8_analysis____fixpoint(Walk * w, List ast){
         }
         ;
         _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_2 =(const void *) & _x2c_gensym_macro_acquired_1;
-        X2CCleanup _x2c_gensym_defer_record_2 ={
-          .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
+        X2CCleanup _x2c_gensym_defer_record_3 ={
+          .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_1
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_2);
+        x2c_cleanup_push(& _x2c_gensym_defer_record_3);
         {
           (* w).readers = Map_new();
           (* w).stale = Array_new();
@@ -3190,11 +3204,11 @@ static void f8_analysis____fixpoint(Walk * w, List ast){
           }
           f8_analysis____verify_contracts(&((* w)), functions);
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
+        x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
   }
 
 }
@@ -3300,11 +3314,11 @@ static void f8_analysis____verify_contracts(Walk * w, Array functions){
                 Var _x2c_gensym_match_value_10 = owner;
                 Var _x2c_gensym_match_value_11 = sinks;
                 {
-                  int owner = Var_int(Var_convert_at(_x2c_gensym_match_value_10, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../src/regions/analysis.x",.function = "f8_analysis____verify_contracts",.line = 141}; & _x2c_gensym_error_site_10; })));
+                  int owner = Var_int(Var_convert_at(_x2c_gensym_match_value_10, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../src/regions/analysis.x",.function = "f8_analysis____verify_contracts",.line = 143}; & _x2c_gensym_error_site_10; })));
                   List sinks = Var_list_payload(_x2c_gensym_match_value_11);
                   {
                     List _x2c_gensym_destructure_7 = Var_list_payload(Map_getindex((* w).summaries, String_var(name)));
-                    int inferred_owner = Var_int(Var_convert_at(List_getindex(_x2c_gensym_destructure_7, 0), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../src/regions/analysis.x",.function = "f8_analysis____verify_contracts",.line = 142}; & _x2c_gensym_error_site_11; })));
+                    int inferred_owner = Var_int(Var_convert_at(List_getindex(_x2c_gensym_destructure_7, 0), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../src/regions/analysis.x",.function = "f8_analysis____verify_contracts",.line = 144}; & _x2c_gensym_error_site_11; })));
                     List inferred_sinks = Var_list_payload(List_getindex(_x2c_gensym_destructure_7, 1));
                     if(f8_analysis____contract_satisfied(inferred_owner, inferred_sinks, owner, sinks)) continue;
                     int site = f8_analysis____function_origin((* w).c, binding);
@@ -3418,7 +3432,7 @@ static void f8_analysis____analyze(Walk * w, List function){
   (void) binding;
   (* w).function = name;
   List _x2c_gensym_destructure_9 = Var_list_payload(Map_getindex((* w).summaries, String_var(name)));
-  int fresh = Var_int(Var_convert_at(List_getindex(_x2c_gensym_destructure_9, 0), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../src/regions/analysis.x",.function = "f8_analysis____analyze",.line = 198}; & _x2c_gensym_error_site_12; })));
+  int fresh = Var_int(Var_convert_at(List_getindex(_x2c_gensym_destructure_9, 0), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../src/regions/analysis.x",.function = "f8_analysis____analyze",.line = 200}; & _x2c_gensym_error_site_12; })));
   List sinks = Var_list_payload(List_getindex(_x2c_gensym_destructure_9, 1));
   (* w).facts = Map_new();
   (* w).sinks = Map_new();
@@ -3480,7 +3494,7 @@ static void f8_analysis____analyze(Walk * w, List function){
     );
     Var _x2c_gensym_macro_item_27;
     while(Iter_try_next(_x2c_gensym_macro_iterator_27, &(_x2c_gensym_macro_item_27))){
-      reader = Var_int(Var_convert_at(_x2c_gensym_macro_item_27, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../src/regions/analysis.x",.function = "f8_analysis____analyze",.line = 218}; & _x2c_gensym_error_site_13; })));
+      reader = Var_int(Var_convert_at(_x2c_gensym_macro_item_27, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../src/regions/analysis.x",.function = "f8_analysis____analyze",.line = 220}; & _x2c_gensym_error_site_13; })));
       Array_setindex((* w).stale, reader, int_var(1));
     }
 
@@ -3525,17 +3539,21 @@ static void f8_analysis____read(Walk * w, String callee){
 }
 
 static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0){
-  _x2c_gensym_defer_env_0 * _x2c_gensym_defer_data_0 =(_x2c_gensym_defer_env_0 *) _x2c_gensym_defer_opaque_0;
-  *(*(int * *) _x2c_gensym_defer_data_0->_x2c_gensym_defer_capture_0) =(*(int *) _x2c_gensym_defer_data_0->_x2c_gensym_defer_capture_1);
+  Scope_close();
 }
 
 static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1){
-  _x2c_gensym_defer_env_1 * _x2c_gensym_defer_data_1 =(_x2c_gensym_defer_env_1 *) _x2c_gensym_defer_opaque_1;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_2));
+  _x2c_gensym_defer_env_0 * _x2c_gensym_defer_data_0 =(_x2c_gensym_defer_env_0 *) _x2c_gensym_defer_opaque_1;
+  *(*(int * *) _x2c_gensym_defer_data_0->_x2c_gensym_defer_capture_0) =(*(int *) _x2c_gensym_defer_data_0->_x2c_gensym_defer_capture_1);
 }
 
 static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2){
-  _x2c_gensym_defer_env_2 * _x2c_gensym_defer_data_2 =(_x2c_gensym_defer_env_2 *) _x2c_gensym_defer_opaque_2;
+  _x2c_gensym_defer_env_1 * _x2c_gensym_defer_data_1 =(_x2c_gensym_defer_env_1 *) _x2c_gensym_defer_opaque_2;
+  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_2));
+}
+
+static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
+  _x2c_gensym_defer_env_2 * _x2c_gensym_defer_data_2 =(_x2c_gensym_defer_env_2 *) _x2c_gensym_defer_opaque_3;
   Array_cleanup((*(const Array *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_3));
 }
 

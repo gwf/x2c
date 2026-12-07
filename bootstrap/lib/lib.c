@@ -11,6 +11,8 @@ static int _init_guard_ = 0;
 
 __attribute__((constructor, noinline, cold)) static void _file_init_(void);
 
+void DisjointSet_free(DisjointSet set);
+
 static inline String _x2c_gensym_proto_disjointset_str_0(Var a0);
 
 static inline String _x2c_gensym_proto_disjointset_repr_0(Var a0);

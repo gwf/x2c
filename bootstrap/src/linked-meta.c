@@ -15853,7 +15853,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_24(void
   _12425 = List_var(_12424);
   _12426 = String_new("lib/mutex.x");
   _12427 = String_var(_12426);
-  _12428 = String_new("925de3cd");
+  _12428 = String_new("0a095f98");
   _12429 = String_var(_12428);
   _12430 = cons(_12429, NULL);
   _12431 = cons(_12427, _12430);
@@ -16425,7 +16425,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_25(void
   _12994 = cons(_427, _12993);
   _12995 = String_new("lib/lib.x");
   _12996 = String_var(_12995);
-  _12997 = String_new("82f04f01");
+  _12997 = String_new("533913af");
   _12998 = String_var(_12997);
   _12999 = List_var(_11697);
   _13000 = cons(_12999, NULL);
@@ -22677,7 +22677,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_37(void
   _19210 = cons(_427, _19209);
   _19211 = String_new("src/regions/analysis.x");
   _19212 = String_var(_19211);
-  _19213 = String_new("d161998c");
+  _19213 = String_new("892839e8");
   _19214 = String_var(_19213);
   _19215 = cons(_19214, NULL);
   _19216 = cons(_19212, _19215);
