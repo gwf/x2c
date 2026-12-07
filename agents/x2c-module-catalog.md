@@ -1183,8 +1183,9 @@ Public functions:
 
 `JsonBool.var`, `JsonBool.repr`, `JsonBool.truth`, `JsonBool.export_context`,
 `Json.is_bool`, `Json.boolean`, `Json.parse`, `Json.read_file`, `Json.bool`,
-`Var.pretty_json`, `Json.write_file`, `Var.json`, `_x2c_json_write`,
-`_x2c_json_write_at`, `_x2c_json_begin_record`, `Var.jsonbool`, `JsonBool.str`
+`Var.pretty_json`, `Json.write_file`, `Buffer.write_json`, `Var.json`,
+`_x2c_json_write`, `_x2c_json_write_at`, `_x2c_json_begin_record`,
+`Var.jsonbool`, `JsonBool.str`
 
 ### [lib/lib.x](../lib/lib.x)
 
@@ -1298,7 +1299,7 @@ Public functions:
 `Path.move_to`, `Path.remove_tree`, `Path.copy_tree`, `Path.absolute`,
 `Path.list_dir`, `Path.make_dirs`, `Path.dirname`, `Path.is_dir`,
 `Path.copy_file`, `Path.symlink_to`, `Path.read_text`, `Path.write_text`,
-`Path.temp_dir`, `Path.join`
+`Path.write_buffer`, `Path.temp_dir`, `Path.join`
 
 ### [lib/private-keywords.x](../lib/private-keywords.x)
 

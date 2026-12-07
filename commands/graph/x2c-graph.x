@@ -1246,10 +1246,11 @@ static List _resolve_graph(List units, Map attributes) {
   return %(graph @(output_units.list_free()));
 }
 
-static int _reachable(String from, String target, Map adjacency, Map seen) {
+$set.of(StringSet, String);
+
+static int _reachable(String from, String target, Map adjacency, StringSet seen) {
   if (from == target) return 1;
-  if (from in seen) return 0;
-  seen[from] = 1;
+  if (!seen.insert(from)) return 0;
   List next = adjacency.getdefault(from, NULL);
   foreach (String path, next)
     if (_reachable(path, target, adjacency, seen)) return 1;
@@ -1257,21 +1258,24 @@ static int _reachable(String from, String target, Map adjacency, Map seen) {
 }
 
 static List _dependency_cycles(Array paths, Map adjacency) {
-  Map assigned = {};
+  Scope.open_arena();
+  defer Scope.close();
+  StringSet assigned = StringSet.new(), seen = StringSet.new();
   Array cycles = [];
   foreach (String path, paths) {
     if (path in assigned) continue;
     Array component = [];
     foreach (String candidate, paths) {
       if (candidate in assigned) continue;
-      if (_reachable(path, candidate, adjacency, {}) &&
-          _reachable(candidate, path, adjacency, {}))
-        component.push(candidate);
+      seen.clear();
+      if (!_reachable(path, candidate, adjacency, seen)) continue;
+      seen.clear();
+      if (_reachable(candidate, path, adjacency, seen)) component.push(candidate);
     }
     if (component.len() > 1) {
       component.sort();
       List members = component.list_free();
-      foreach (String member, members) assigned[member] = 1;
+      foreach (String member, members) assigned.insert(member);
       cycles.push(%(cycle @members));
     }
   }

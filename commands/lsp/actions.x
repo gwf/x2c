@@ -1,5 +1,6 @@
 /*  actions.x -- lint hints and proven edits for the current document */
 
+#pragma x2c strict-regions
 #pragma once
 #include "analysis.x"
 #include "../lint/declarations.x"

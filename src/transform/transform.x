@@ -10,6 +10,7 @@
 */
 
 #pragma once
+#pragma x2c strict-regions
 
 /* CPP ignores pragma once in its main input. Define the cycle guard only
    during symbol preprocessing, so generated C keeps its declarations. */

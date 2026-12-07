@@ -662,7 +662,7 @@ static List Interp.quoted_elements(
    so its definitions are available to the importing program.                             one shared environment
 */
 static Var _eval_text(Interp &self, String source) {
-  Scope storage = auto Scope.new();                                              // Destroy Scope on block exit.
+  Scope storage = auto Scope.new_arena();                                        // Destroy Scope on block exit.
   Reader reader = Reader.scan(source, 0, &storage);                              // Pass the token Scope by address.
   Var form, result = %();                                                        // Empty List implicitly boxes as Var.
   while ((form = reader.read()) is not void)                                     // Receiver call; distinct void value.
@@ -850,7 +850,7 @@ static Var Repl.read_unit(Repl &self) {
   if (!self.reader.tokens && !self.read_line()) return void;                     // Receiver-style function call.
   try {                                                                          // Structured exception boundary.
     if (!self.reader.tokens) {                                                   // Dot works on records and pointers.
-      self.storage = Scope.new();                                                // Explicit allocation lifetime.
+      self.storage = Scope.new_arena();                                          // Explicit allocation lifetime.
       self.incomplete = 0;
       self.reader = Reader.scan(self.source, self.cursor, &self.storage);        // Allocate tokens in the owned Scope.
     }
@@ -954,8 +954,8 @@ static int Repl.read_line(Repl &self) {
     Stdout.puts(self.incomplete ? ".. " : "> ");                                 // Write the prompt through File.
     Stdout.flush();                                                              // Flush before waiting for input.
   }
-  String line = Stdin.readline();                                                // Read an immutable String.
-  if (!line) {                                                                   // NULL String signals EOF here.
+  Buffer line = auto Buffer.new();                                               // Release the line buffer on return.
+  if (Stdin.readline_buffer(line) == <eof>) {                                    // File reports end of input.
     if (self.incomplete) {
       Stderr.puts("error: incomplete form at end of input\n");                   // Write the error to Stderr.
       self.failed = 1;
@@ -963,7 +963,7 @@ static int Repl.read_line(Repl &self) {
     self.done = 1;
     return 0;
   }
-  self.source.write(line);                                                       // Buffer receiver appends input.
+  self.source.write_buffer(line);                                                // Buffer receiver appends input.
   return 1;
 }
 

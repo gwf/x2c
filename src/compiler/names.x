@@ -9,8 +9,7 @@
 */
 String Compiler.fresh_name(Compiler c, String stem) {
   String key = stem;
-  Var stored;
-  int count = c.names.counters.try_get(key, stored) ? stored : 0;
+  int count = c.names.counters.getdefault(key, 0);
   String name = %"_x2c_gensym_$(key)_$(count++)";
   c.names.counters[key] = count;
   c.names.issued++;
@@ -26,8 +25,7 @@ List Compiler.gensym(Compiler c) {
   String owner = c.filename
     ? Compiler.portable_path(c.canonical_path(c.filename)) : "";
   String key = %"gensym:$owner";
-  Var stored;
-  int count = c.names.counters.try_get(key, stored) ? stored.int() + 1 : 1;
+  int count = c.names.counters.getdefault(key, 0) + 1;
   c.names.counters[key] = count;
   c.names.issued++;
   return %((gensym $owner $count));

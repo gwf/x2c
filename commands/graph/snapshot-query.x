@@ -5,6 +5,8 @@
 
 #pragma once
 #include "json.x"
+#include "typed-array.x"
+#include "typed-map.x"
 #include "datum.x"
 #include "ast-rewrite.x"
 
@@ -229,10 +231,10 @@ static Array _sq_select(SnapshotQuery &q, Map selector) {
 }
 
 /* Each predecessor retains the actual occurrence edge used by this search. */
-static Map _sq_walk(
+static MapStringInt _sq_walk(
   SnapshotQuery &q, Array starts, Map request, Map predecessors) {
-  Array pending = [];
-  Map distances = {};
+  ArrayString pending = auto ArrayString.new();
+  MapStringInt distances = MapStringInt.new();
   foreach (Map start, starts) {
     String id = _sq_canonical(start, q.entities_by_id)["id"];
     distances[id] = 0;
@@ -268,8 +270,8 @@ static int _sq_reachable(SnapshotQuery &q, Map entity, Map request) {
     Map selector = request["select"];
     q.reachable[key] = _sq_walk(q, _sq_select(q, selector), request, NULL);
   }
-  return q.reachable[key].map().contains(
-    _sq_canonical(entity, q.entities_by_id)["id"]);
+  MapStringInt distances = q.reachable[key];
+  return distances.contains(_sq_canonical(entity, q.entities_by_id)["id"]);
 }
 
 static int _sq_filter(SnapshotQuery &q, Map entity, Map filter) {
@@ -353,11 +355,11 @@ static Map _sq_inspect(SnapshotQuery &q, Map request) {
 static Array _sq_traverse(SnapshotQuery &q, Map request) {
   Array starts = _sq_select(q, request["select"].map());
   Map predecessors = {};
-  Map distances = _sq_walk(q, starts, request, predecessors);
+  MapStringInt distances = _sq_walk(q, starts, request, predecessors);
   Map where = "where" in request
     ? request["where"].map() : {};
   Array rows = [];
-  foreach ((String id, Var distance) in distances) {
+  foreach ((String id, int distance) in distances) {
     Map entity = q.entities_by_id[id];
     if (!_sq_filter(q, entity, where)) continue;
     Map row = _sq_summary(entity);
@@ -384,7 +386,7 @@ static Map _sq_path(SnapshotQuery &q, Map request) {
     return result;
   }
   Map predecessors = {};
-  Map distances = _sq_walk(q, starts, request, predecessors);
+  MapStringInt distances = _sq_walk(q, starts, request, predecessors);
   String target = _sq_canonical(targets[0], q.entities_by_id)["id"];
   Array rows = [];
   if (target in distances) {
@@ -673,7 +675,10 @@ static int _sq_serve_request(SnapshotQuery session) {
   catch %(io-fail *detail): Error.raise(<io-fail>, detail);
   catch %(*failure): response = {"snapshot": session.snapshot["identity"],
     "coverage": session.snapshot["coverage"], "error": failure.repr()};
-  Stdout.printf("%s\n", Var.json(response));
+  Buffer out = auto Buffer.new();
+  _x2c_json_write(out, response, 0);
+  out.newline();
+  Stdout.write_buffer(out);
   Stdout.flush();
   return 1;
 }

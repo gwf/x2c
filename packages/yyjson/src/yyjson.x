@@ -504,10 +504,17 @@ static void _json_document_live(JsonDocument document, String operation) {
           (reason "freed or null JsonDocument"));
 }
 
+static void _json_document_drop(void *record) {
+  JsonDocument handle = record;
+  handle.free();
+}
+
 static JsonDocument _json_document_wrap(yyjson_doc *native) {
   if (!native) return NULL;
-  JsonDocument document = xcalloc(1, sizeof(struct JsonDocument));
+  defer if (native) yyjson_doc_free(native);
+  JsonDocument document = Scope.malloc_finalized(sizeof(*document), _json_document_drop);
   document.native = native;
+  native = NULL;
   return document;
 }
 

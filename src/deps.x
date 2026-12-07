@@ -7,6 +7,7 @@
 */
 
 #pragma once
+#pragma x2c strict-regions
 #include "cli/cli.x"
 #include "compiler/compiler.x"
 #include "utils.x"

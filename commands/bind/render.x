@@ -7,6 +7,7 @@
     Lines stay within 79 columns unless one C type is longer.
 */
 
+#pragma x2c strict-regions
 #pragma once
 #include "system-macros.x"
 #include "survey.x"

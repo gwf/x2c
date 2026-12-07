@@ -10,9 +10,14 @@
 /** Writes an owned analysis value using the existing tagged datum grammar. */
 String snapshot_text(Var value) {
   Buffer out = auto Buffer.new();
+  snapshot_write(out, value);
+  return out;
+}
+
+/** Appends an analysis value in the tagged datum grammar. */
+void snapshot_write(Buffer out, Var value) {
   if (!out.write_datum(value, 1))
     raise %(bad-types (operation "graph snapshot") (value $value));
-  return out;
 }
 
 /** Reads exactly one stored value or structural pattern, without

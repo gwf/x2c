@@ -1,3 +1,4 @@
+#pragma x2c strict-regions
 auto int item_count(void) { // Reclaim on return.
   return ["red", "green", "blue"].len();
 }
@@ -8,7 +9,9 @@ int main(void) {
   printf("items: %zu, files: %d\n",
          owned.length, (int) counts[<files>]);
 
-  auto { // Reclaim this region's allocations together.
+  {
+    Scope.open_arena(); // Keep temporary allocations in one arena.
+    defer Scope.close();
     Array temporary = [1, 2, 3];
     printf("region: %zu\n", temporary.length);
   }

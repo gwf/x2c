@@ -11,8 +11,8 @@
     region, and keeps the locals a `sigsetjmp` landing reads either
     `volatile` or escaped.
 */
-
 #pragma once
+#pragma x2c strict-regions
 #include "compiler/compiler.x"
 
 #include "ast-rewrite.x"

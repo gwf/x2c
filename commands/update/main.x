@@ -2,6 +2,7 @@
 
     Copyright (c) 2026 Gary William Flake.
 */
+#pragma x2c strict-regions
 #include "utils.x"
 #include <errno.h>
 #include <string.h>

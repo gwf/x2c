@@ -164,6 +164,8 @@ static Array _translate(CliRequest request):
 static int _format_check(Array inputs, int diff):
   int status = 0, total = 0
   foreach String path in inputs:
+    Scope.open_arena()
+    defer Scope.close()
     String source
     if !_read(path, source):
       status = 1

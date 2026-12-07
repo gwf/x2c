@@ -8,6 +8,7 @@
     belong to them. README.md states the naming and pairing rules.
 */
 
+#pragma x2c strict-regions
 #pragma once
 #include "frontend.x"
 

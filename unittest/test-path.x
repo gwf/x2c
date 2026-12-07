@@ -106,6 +106,13 @@ static void path_tree_operations(void) {
   EXPECT_TRUE(deep.is_dir());
   Path file = deep.join("f.x");
   file.write_text("hello\n");
+  Buffer bytes = auto Buffer.new();
+  bytes.write("gee").newline();
+  Path another = root.join("one/g.x");
+  another.write_buffer(bytes);
+  EXPECT_STR_EQ(another.read_text(), "gee\n");
+  another.write_buffer(bytes.clear());
+  EXPECT_INT_EQ(another.size(), 0);
   root.join("one/g.x").write_text("gee\n");
   EXPECT_STR_EQ(file.read_text(), "hello\n");
   EXPECT_INT_EQ(file.size(), 6);

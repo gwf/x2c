@@ -237,9 +237,22 @@ Var Json.bool(int value) => (JsonBool) (value ? &_json_true : &_json_false);
 String Var.pretty_json(Var value) => _json(value, 1);
 
 /** Replaces the file at `path` with `value` as compact JSON text.
-    Raises: the causes of `Var.json` and `Path.write_text`.
+    Raises: the causes of `Var.json` and `Path.write_buffer`.
 */
-void Json.write_file(Var value, Path path) => path.write_text(value.json());
+void Json.write_file(Var value, Path path) {
+  Buffer out = auto Buffer.new();
+  path.write_buffer(out.write_json(value));
+}
+
+/** Appends compact JSON for `value` and returns `out`. A failed write can
+    leave a partial value in the buffer.
+    Raises: the causes of `Var.json`.
+*/
+Buffer Buffer.write_json(Buffer out, Var value) {
+  _x2c_json_write(out, value, 0);
+  return out;
+}
+$region.effect(Buffer.write_json, %(summary 0 ((0 return))));
 
 /** Returns `value` as compact JSON text.
     `Map` names are written in byte order and must be `String`s or
@@ -521,6 +534,8 @@ static void _fail(Reader &r, String why) {
 }
 
 static String _json(Var value, int pretty) {
+  Scope.open_arena();
+  defer Scope.close();
   Buffer out = auto Buffer.new();
   _x2c_json_write(out, value, pretty);
   return out;
@@ -560,7 +575,8 @@ static void _elements(Writer &w, Var sequence, int depth) {
 }
 
 static void _members(Writer &w, Map object, int depth) {
-  Array names = auto [];
+  Array names = [];
+  defer names.free();
   foreach (Var (name, member) in object) {
     if (name is not <string> && !name.is_atom()) {
       Symbol tag = name.tag();

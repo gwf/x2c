@@ -1,13 +1,12 @@
 /* The Computer Language Benchmarks Game: binary-trees.
    Every node is an ordinary heap class with two child fields. Leaves allocate
-   the same Node as interior nodes. One ordinary Thread runs each depth batch;
-   worker-local arena Scope regions bump-allocate tree nodes. */
+   the same Node as interior nodes. Workers at each depth build their trees
+   in separate arenas. */
 
 #include <stdio.h>
 #include <stdlib.h>
 
 class Node { Node left, right; } *;
-class Batch { int depth; long iterations, check; Thread worker; } *;
 
 int main(int argc, char **argv) {
   int maximum = argc > 1 ? atoi(argv[1]) : 10;
@@ -19,39 +18,41 @@ int main(int argc, char **argv) {
     printf("stretch tree of depth %d\t check: %ld\n",
       maximum + 1, stretch.check());
   }
-  Scope.open_arena();
-  defer Scope.close();
-  Node long_lived = _tree(maximum);
-  Array batches = [];
-  for (int depth = 4; depth <= maximum; depth += 2)
-    batches.push(Batch.new(depth, maximum));
-  foreach (Batch batch in batches) {
-    batch.worker.join();
-    batch.worker.free();
+  Scope retained = auto Scope.new_arena();
+  Node long_lived;
+  auto (&retained) long_lived = _tree(maximum);
+  for (int depth = 4; depth <= maximum; depth += 2) {
+    long iterations = 1L << (maximum - depth + 4);
     printf("%ld\t trees of depth %d\t check: %ld\n",
-      batch.iterations, batch.depth, batch.check);
+      iterations, depth, _check_depth(depth, iterations));
   }
   printf("long lived tree of depth %d\t check: %ld\n",
     maximum, long_lived.check());
   return 0;
 }
 
-static void Batch.init(Batch batch, int depth, int maximum) {
-  batch.depth = depth;
-  batch.iterations = 1L << (maximum - depth + 4);
-  batch.worker = Thread.start(_check_batch, batch);
+static long _check_depth(int depth, long iterations) {
+  Array jobs = auto [];
+  long checks[6] = {};
+  for (int worker = 0; worker < 6; worker++) {
+    long count = iterations * (worker + 1) / 6 - iterations * worker / 6;
+    long *result = &checks[worker];
+    jobs.push(%!() => { *result = _check_trees(depth, count); });
+  }
+  long total = 0;
+  Thread.run(jobs);
+  for (int i = 0; i < 6; i++) total += checks[i];
+  return total;
 }
 
-static Var _check_batch(Var input) {
-  Batch batch = input;
+static long _check_trees(int depth, long count) {
   long check = 0;
-  for (long i = 0; i < batch.iterations; i++) {
+  for (long i = 0; i < count; i++) {
     Scope.open_arena();
     defer Scope.close();
-    check += _tree(batch.depth).check();
+    check += _tree(depth).check();
   }
-  batch.check = check;
-  return void;
+  return check;
 }
 
 static void Node.init(Node tree, Node left, Node right) {

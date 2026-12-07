@@ -11,6 +11,7 @@
     mentions, and a function body that another file repeats.
 */
 #include "lint.x"
+#include "typed-map.x"
 #include <ctype.h>
 #include <string.h>
 
@@ -346,23 +347,23 @@ static String _body_text(Lint l, List function):
     lines that another file repeats word for word.
 */
 void lint_corpus_rules(Lint *lints, int count):
-  Map mentions = {}, bodies = {}
+  MapStringInt mentions = MapStringInt.new()
+  Map bodies = {}
   for (int index = 0; index < count; index++):
     Lint l = lints[index]
     for (int at = 0; at < l.count; at++):
       if l.tokens[at].type != <ident>: continue
       String word = l.tokens[at].text
-      if !(word in mentions): mentions[word] = {}
-      Map files = mentions[word]
-      files[l.path] = 1
+      int first
+      if !mentions.try_get(word, first): mentions[word] = index
+      else if first >= 0 && lints[first].path != l.path: mentions[word] = -1
   for (int index = 0; index < count; index++):
     Lint l = lints[index]
     for (int at = 0; at < l.count; at = l.next(at)):
       if l.first[l.tokens[at].line] != at: continue
       int name = _type_name(l, at)
       if name < 0: continue
-      Map files = mentions[l.tokens[name].text]
-      if files.len() > 1: continue
+      if mentions[l.tokens[name].text] < 0: continue
       int close = l.partner[l.next(name)], members = 0
       String kind = l.tokens[l.prev(name)].text
       for (int k = l.next(name); k < close; k = l.next(k)):

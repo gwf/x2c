@@ -44,6 +44,8 @@ void Compiler.check_regions(Compiler c, List ast) {
     in `meta_regions`.
 */
 void Compiler.check_meta_regions(Compiler c, List fn) {
+  Scope.open_arena();
+  defer Scope.close();
   if (fn ~= %(function ? (bind (binding ? ?(String name)) *) ?)) {
     /* A replaced definition starts again from an empty summary. */
     c.meta_regions[name] = %(0 ());
@@ -65,8 +67,11 @@ void Compiler.check_meta_regions(Compiler c, List fn) {
 */
 Map Compiler.audit_regions(
   Compiler c, List ast, Map seed, Map effects, Array findings) {
+  Map summaries = seed.copy();
+  Scope.open_arena();
+  defer Scope.close();
   Walk w = {
-    .c = c, .summaries = seed.copy(), .effects = effects,
+    .c = c, .summaries = summaries, .effects = effects,
     .pending = [], .freed = [], .audit = 1};
   _fixpoint(w, ast);
   foreach (List finding in w.warnings) findings.push(finding);
@@ -92,7 +97,7 @@ static void _fixpoint(Walk &w, List ast) {
   int count = functions.len();
   Array found = auto [];
   w.readers = {};
-  w.stale = [];
+  w.stale = ArrayInt.new();
   for (int i = 0; i < count; i++) {
     found.push(NULL);
     w.stale.push(1);
@@ -100,7 +105,7 @@ static void _fixpoint(Walk &w, List ast) {
   do {
     w.changed = 0;
     for (w.current = 0; w.current < count; w.current++) {
-      if (!w.stale[w.current].int()) continue;
+      if (!w.stale[w.current]) continue;
       w.stale[w.current] = 0;
       w.warnings = [];
       _analyze(w, functions[w.current]);

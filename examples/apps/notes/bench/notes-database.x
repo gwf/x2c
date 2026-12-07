@@ -8,69 +8,83 @@ import "sqlite" with Database, Prepared;
 class Notes { Channel requests; Thread database; String path; } *;
 
 typedef struct NotesRequest {
-  Symbol operation, cause;
-  List arguments, detail;
-  Var result;
+  Symbol operation;
+  List arguments;
   Channel reply;
-  Scope output;
   Pool pool;
 } NotesRequest;
+
+typedef struct NotesReply {
+  Var result;
+  Symbol cause;
+  List detail;
+} NotesReply;
 
 void Notes.init(Notes app) {
   app.requests = NULL; app.database = NULL; app.path = NULL;
 }
 
-/* The caller keeps the job, reply Channel, output Scope, and Pool alive
-   until this thread finishes the accepted job. Its last job access precedes
-   terminal delivery. Closing the queue drains accepted jobs before join. */
+/* The worker allocates SQLite's connection in its own scope and each
+   result in a detached scope. The caller keeps the canonical Pool alive
+   until the worker finishes the request and the caller consumes its reply. */
 Var Notes.database_worker(Var value) {
   Notes app = value.pointer();
   auto Database db = NULL;
   foreach (Var message in app.requests) {
     NotesRequest *job = message.pointer();
     Channel reply = job.reply;
+    Scope output = NULL;
+    defer output.destroy();
     try {
-      if (job.operation == <open>) {
-        db = Database.open(app.path);
-        db.execute($dedent(%"
-          CREATE TABLE IF NOT EXISTS note (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            title TEXT NOT NULL,
-            body TEXT NOT NULL,
-            tags TEXT NOT NULL,
-            created INTEGER NOT NULL,
-            updated INTEGER NOT NULL
-          )
-        "));
-      }
-      else database_request(db, job);
+      output = Scope.new();
+      NotesReply *answer = make_reply(app, db, job, output);
+      reply.send_owned(Var.new(<p48>, answer));
+      output = NULL;
     }
-    catch %(?cause *detail): save_failure(job, cause, detail);
-    try reply.send(<done>);
-    catch %(?cause *detail): {
-      save_failure(job, cause, detail);
-      reply.close();
-    }
+    catch %(? *): reply.close();
   }
   return void;
+}
+
+static NotesReply *make_reply(Notes app, Database &db, NotesRequest *job,
+  Scope output) {
+  NotesReply *answer = Scope.calloc_in(&output, 1, sizeof(*answer));
+  Pool previous = x2c_pool_exchange(job.pool);
+  defer x2c_pool_exchange(previous);
+  try {
+    if (job.operation == <open>) {
+      db = Database.open(app.path);
+      db.execute($dedent(%"
+        CREATE TABLE IF NOT EXISTS note (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          title TEXT NOT NULL,
+          body TEXT NOT NULL,
+          tags TEXT NOT NULL,
+          created INTEGER NOT NULL,
+          updated INTEGER NOT NULL
+        )
+      "));
+    }
+    else auto (&output) answer.result = execute(db, job.operation, job.arguments);
+  }
+  catch %(?cause *detail): {
+    answer.cause = cause;
+    answer.detail = Error.snapshot_in(detail, &output, job.pool);
+  }
+  return answer;
+}
+
+Var Notes.receive_reply(Channel reply) {
+  Var message = reply.receive();
+  if (message is void) raise %(invariant (operation "Notes reply closed"));
+  NotesReply *answer = message.pointer();
+  if (answer.cause) Error.raise(answer.cause, answer.detail);
+  return answer.result;
 }
 
 Map Notes.note_json(List row) =>
   {"id": row[0].str(), "title": row[1], "body": row[2],
    "tags": Json.parse(row[3]), "created": row[4], "updated": row[5]};
-
-static void save_failure(NotesRequest *job, Symbol cause, List detail) {
-  job.cause = cause;
-  job.detail = Error.snapshot_in(detail, &job.output, job.pool);
-}
-
-static void database_request(Database db, NotesRequest *job) {
-  Scope.push(&job.output);
-  defer Scope.pop();
-  Pool previous = x2c_pool_exchange(job.pool);
-  defer x2c_pool_exchange(previous);
-  job.result = execute(db, job.operation, job.arguments);
-}
 
 static Var execute(Database db, Symbol operation, List arguments) {
   switch (operation) {

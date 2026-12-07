@@ -34,7 +34,7 @@
  */
 
 #include "cui-1.4.h"
-#include "cleanup.x"
+#include "ffi.x"
 #include "typed-array.x"
 
 /** Names CUI's `cui_ctx *` as the receiver of every component method. */
@@ -120,8 +120,7 @@ $region.effect(Offscreen.cleanup, %(free));
 typedef struct InputRoute {
   cui_input_route_fn route;
   void *user;
-  Symbol cause;
-  List detail;
+  FfiBoundary boundary;
 } InputRoute;
 
 /** Routes one captured keyboard, committed-text, or window-focus event.
@@ -133,19 +132,17 @@ typedef struct InputRoute {
 */
 void Ui.dispatch_input(Ui ui, const cui_input_event *event,
                        cui_input_route_fn route, void *user) {
-  InputRoute call = { .route = route, .user = user };
+  InputRoute call = { .route = route, .user = user, .boundary = FfiBoundary.begin() };
   cui_dispatch_input(ui, event, _route_input, &call);
-  if (call.cause) Error.raise(call.cause, call.detail);
+  call.boundary.reraise();
 }
 
 static bool _route_input(Ui ui, void *user, const cui_input_event *event) {
   InputRoute *call = user;
-  try return call.route ? call.route(ui, call.user, event) : false;
-  catch %(?cause *detail): {
-    call.cause = cause;
-    call.detail = Error.snapshot(detail);
-    return true;
-  }
+  $ffi.callback(call.boundary, true, {
+    return call.route && call.route(ui, call.user, event);
+  });
+  return false;
 }
 
 /** Submits a custom component that owns its keyboard interpretation.

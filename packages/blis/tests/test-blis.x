@@ -371,7 +371,15 @@ static void blis_lifecycle_and_version_are_exposed(void) {
   Blis.initialize();
 }
 
+static void blis_releases_native_storage_at_scope_exit(void) {
+  for (int i = 0; i < 16; i++) auto {
+    BlisObject matrix = BlisObject.new(BLIS_DOUBLE, 2, 2);
+    EXPECT_TRUE(matrix.rows() == 2);
+  }
+}
+
 void blis_suite(void) {
+  $test.run(blis_releases_native_storage_at_scope_exit);
   $test.run(blis_application_path);
   $test.run(blis_views_alias_and_describe_owner_storage);
   $test.run(blis_owner_release_invalidates_views);

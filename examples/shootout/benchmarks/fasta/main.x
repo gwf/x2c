@@ -35,20 +35,22 @@ int main(int argc, char **argv) {
 static void _repeat(int count) {
   Buffer line = auto Buffer.new();
   for (int start = 0; start < count; start += 60) {
-    line.clear();
     int end = start + 60 < count ? start + 60 : count;
     for (int i = start; i < end; i++)
       line.write_char(alu[i % alu.len()]);
     line.newline();
-    Stdout.write_buffer(line);
+    if (line.len() >= 61 * 256) {
+      Stdout.write_buffer(line);
+      line.clear();
+    }
   }
+  if (line) Stdout.write_buffer(line);
 }
 
 static void _random(String letters, Array probabilities, int count) {
   Array choices = _choices(letters, probabilities);
   Buffer line = auto Buffer.new();
   for (int start = 0; start < count; start += 60) {
-    line.clear();
     int end = start + 60 < count ? start + 60 : count;
     for (int i = start; i < end; i++) {
       seed = (seed * 3877 + 29573) % 139968;
@@ -59,8 +61,12 @@ static void _random(String letters, Array probabilities, int count) {
       line.write_char(choice.letter);
     }
     line.newline();
-    Stdout.write_buffer(line);
+    if (line.len() >= 61 * 256) {
+      Stdout.write_buffer(line);
+      line.clear();
+    }
   }
+  if (line) Stdout.write_buffer(line);
 }
 
 static Array _choices(String letters, Array probabilities) {

@@ -8,6 +8,7 @@
 */
 
 #pragma once
+#pragma x2c strict-regions
 #include "sourceview.x"
 
 /** Holds one compiler command and its command-specific inputs and options.

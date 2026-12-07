@@ -132,16 +132,11 @@ String Args.usage(String program, List spec) {
       if (option.help) _write_row(operands, label, option.help);
     }
   }
-  String option_rows = options, operand_rows = operands;
-  String words = synopsis;
-  out.printf(
-    $dedent(%"
-      Usage:
-        %s%s%s
-    "), program, option_rows ? " [options]" : "",
-    words ? words : "");
-  if (option_rows) out.printf("\nOptions:\n%s", option_rows);
-  if (operand_rows) out.printf("\nOperands:\n%s", operand_rows);
+  out.printf("Usage:\n  %s", program);
+  if (options) out.write(" [options]");
+  out.write_buffer(synopsis).newline();
+  if (options) out.write("\nOptions:\n").write_buffer(options);
+  if (operands) out.write("\nOperands:\n").write_buffer(operands);
   return out;
 }
 

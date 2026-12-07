@@ -879,7 +879,7 @@ static List _write_manifest(Helper &h, String failure) {
     (covered $(!h.uncovered)));
   Buffer out = auto Buffer.new();
   out.write_datum(manifest, 0);
-  Path.write_text(%"$(h.directory)/manifest", out);
+  Path.write_buffer(%"$(h.directory)/manifest", out);
   return manifest;
 }
 

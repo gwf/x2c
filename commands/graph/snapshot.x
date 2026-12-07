@@ -138,9 +138,9 @@ static void _snapshot_analyze(Map snapshot, ProjectBuild plan) {
       ParsedUnit parsed;
       if (!frontend.open_reporting(input, parsed))
         raise %(malformed (input $input));
-      String retained = NULL;
+      Map unit;
       try {
-        Map unit = graph_snapshot_extract(&parsed, _snapshot_domain(request));
+        unit = graph_snapshot_extract(&parsed, _snapshot_domain(request));
         Map dependencies = {};
         foreach (String path, parsed.compiler.deps.keys())
           _snapshot_dependency(dependencies, path);
@@ -148,10 +148,9 @@ static void _snapshot_analyze(Map snapshot, ProjectBuild plan) {
         foreach (String module, request.native_modules)
           _snapshot_dependency(dependencies, module);
         unit["fingerprints"] = dependencies;
-        retained = parsed.context.export(snapshot_text(unit));
+        unit = parsed.context.export(unit);
       }
       finally parsed.close();
-      Map unit = snapshot_value(retained);
       _snapshot_merge(snapshot, unit, files);
       foreach (Var (path, fingerprint), unit["fingerprints"])
         fingerprints[path] = fingerprint;
@@ -178,9 +177,11 @@ static Map _snapshot_build(Array arguments) {
   }
   _snapshot_analyze(snapshot, plan);
   graph_snapshot_resolve(snapshot);
-  String contents = snapshot_text(snapshot);
+  Buffer contents = auto Buffer.new();
+  snapshot_write(contents, snapshot);
   snapshot["identity"] = "%016llx".printf(
-    (unsigned long long)fnv_bytes(FNV_OFFSET_BASIS, contents, contents.len()));
+    (unsigned long long)fnv_bytes(FNV_OFFSET_BASIS, contents.content.bytes,
+                                  contents.len()));
   return snapshot;
 }
 
@@ -199,7 +200,13 @@ static Path _snapshot_publish(Path destination, Map snapshot) {
   Path temporary = String.new(buffer);
   defer temporary.remove_tree();
   Path staged = temporary.join("snapshot.datum");
-  staged.write_text(snapshot_text(snapshot));
+  {
+    Buffer out = auto Buffer.new();
+    snapshot_write(out, snapshot);
+    File file = auto File.open(staged, "w");
+    file.write_buffer(out);
+    if (file.flush()) File.path_error("graph snapshot write", staged, errno);
+  }
   if (!destination.exists()) temporary.move_to(destination);
   else staged.move_to(destination.join("snapshot.datum"));
   return destination;

@@ -8,6 +8,7 @@ title: Let byte-gones be bygones.
 ---
 
 ```x2c
+~#pragma x2c strict-regions
 auto int item_count(void) { // Reclaim on return.
   return ["red", "green", "blue"].len();
 }
@@ -18,7 +19,9 @@ auto int item_count(void) { // Reclaim on return.
 ~  printf("items: %zu, files: %d\n",
 ~         owned.length, (int) counts[<files>]);
 
-  auto { // Reclaim this region's allocations together.
+  {
+    Scope.open_arena(); // Keep temporary allocations in one arena.
+    defer Scope.close();
     Array temporary = [1, 2, 3];
 ~    printf("region: %zu\n", temporary.length);
   }
@@ -40,4 +43,4 @@ auto int item_count(void) { // Reclaim on return.
 
 Declaration `auto` cleans up the current value; initializer `auto` cleans up the acquired value. Inferred `auto name = value` and `$auto(value)` provide the same respective cleanups. Raw pointers need a cleanup operation.
 
-Region `auto` reclaims allocations on every exit. It wraps blocks, statements, or functions. `auto (&work)` only selects and restores a destination; the managed `Scope` supplies reclamation.
+Region `auto` reclaims allocations on every exit from a block, statement, or function. For a temporary arena, pair `Scope.open_arena()` with `defer Scope.close()`. `auto (&work)` only selects and restores a destination; the managed `Scope` supplies reclamation.

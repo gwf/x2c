@@ -316,6 +316,17 @@ void Path.write_text(Path path, String text) {
   if (output.flush()) File.path_error("Path.write_text", path, errno);
 }
 
+/** Replaces the file at `path` with the bytes of `buf`.
+    A null or empty buffer writes an empty file.
+    Raises: `<not-found>` when the directory does not exist, or `<io-fail>`.
+*/
+void Path.write_buffer(Path path, Buffer buf) {
+  File output = auto _open("Path.write_buffer", path, "wb");
+  output.write_buffer(buf);
+  if (output.flush()) File.path_error("Path.write_buffer", path, errno);
+}
+$region.effect(Path.write_buffer, %(summary 0 ()));
+
 /** Creates a new private directory under `TMPDIR`, or `/tmp`, and returns
     its path. The caller removes it, usually with `Path.remove_tree`.
     Raises: `<io-fail>` when the directory cannot be created.

@@ -563,7 +563,7 @@ module List _walk_cold(
 module void _walk_apart(
   Compiler c, String path, String text, Map globs, Map visited) {
   ModuleSource module = c.module_source(path, text);
-  with (c.names.counters = {}) {
+  with (c.names.counters = MapStringInt.new()) {
     _walk_file(c, path, text, module, Path.dirname(path), globs, visited);
   }
 }

@@ -175,8 +175,9 @@ info-level access logging to separate regular stderr files. The JSON report
 retains every sample, source and binary hashes, host load, and log locations.
 
 Each client reuses one batch-owned request record and buffered reply Channel.
-Every request creates and destroys its own Scope and retained Pool. The batch
-keeps all storage alive until the database queue drains and its thread joins.
+The database worker transfers the reply Scope to the client with `send_owned`.
+Each client releases its request Pool after using the reply. The batch retains
+pending request Pools until the database thread drains the queue and joins.
 Both modes check every encoded response against the initial lookup. Failure
 preflight checks a database error while other clients can have pending work.
 

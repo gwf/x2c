@@ -161,19 +161,12 @@ static void stats(Notes app, HttpResponse res) {
   res.json({"notes": count, "bytes": bytes, "tags": tags});
 }
 
-/* The HTTP handler keeps its child output Scope and canonical Pool live
-   while parked. Only the database thread writes the output. It restores its
-   own allocation state before posting the buffered reply, after its last
-   access to the borrowed job. Normal server shutdown joins handlers before
-   closing the database queue; it does not cancel a handler's borrow. */
 static Var request(Notes app, Symbol operation, List arguments) {
-  Channel reply = auto Channel.new(<symbol>, 1);
+  Channel reply = auto Channel.new(<p48>, 1);
   NotesRequest job = {.operation = operation, .arguments = arguments,
-    .reply = reply, .output = Scope.child(), .pool = Pool.current()};
+                      .reply = reply, .pool = Pool.current()};
   app.requests.send(Var.new(<p48>, &job));
-  reply.receive();
-  if (job.cause) Error.raise(job.cause, job.detail);
-  return job.result;
+  return Notes.receive_reply(reply);
 }
 
 static Map note_input(HttpRequest req) {

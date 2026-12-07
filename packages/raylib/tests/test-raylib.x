@@ -388,7 +388,16 @@ static void raylib_window_rejects_an_empty_extent(void) {
   EXPECT_INT_EQ(refused, 1);
 }
 
+static void raylib_releases_native_storage_at_scope_exit(void) {
+  Image image = auto Image.new(2, 2, BLACK);
+  for (int i = 0; i < 16; i++) auto {
+    ImagePixels pixels = image.pixels();
+    EXPECT_TRUE(pixels.len() == 4);
+  }
+}
+
 void raylib_suite(void) {
+  $test.run(raylib_releases_native_storage_at_scope_exit);
   $test.run(raylib_vectors_use_methods_and_operators);
   $test.run(raylib_colors_keep_native_operations);
   $test.run(raylib_colors_build_from_named_components);

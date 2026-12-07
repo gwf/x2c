@@ -878,12 +878,14 @@ static String _rebuild(
   int cursor = 0;
   for (RegexMatch found = _search(r, subject, 0); found;
        found = all ? _next(r, subject, found) : NULL) {
-    subject[cursor:_whole(found).start()].write_str(out);
+    int length = _whole(found).start() - cursor;
+    if (length > 0) out.write_len(subject + cursor, length);
     if (callback) fn(found).str().write_str(out);
     else _expand(out, found, replacement);
     cursor = _whole(found).end();
   }
-  subject[cursor:].write_str(out);
+  int length = subject.len() - cursor;
+  if (length > 0) out.write_len(subject + cursor, length);
   return out;
 }
 

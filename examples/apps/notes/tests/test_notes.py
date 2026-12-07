@@ -43,7 +43,7 @@ def request(port, method, path, body=None, expected=200, raw=False):
 
 
 @contextlib.contextmanager
-def running(binary, store, directory):
+def running(binary, store, directory, mode=None):
     with socket.socket() as available:
         available.bind(("127.0.0.1", 0))
         port = available.getsockname()[1]
@@ -51,6 +51,7 @@ def running(binary, store, directory):
     with log_path.open("a") as log:
         process = subprocess.Popen([
             str(binary), "--host", "127.0.0.1", "--port", str(port),
+            *(["--mode", mode] if mode else []),
             "--workers", "4", "--store", str(store),
             "--public", str(PUBLIC),
         ], cwd=ROOT, stdout=log, stderr=log)
@@ -191,7 +192,7 @@ def check_startup(binary, directory):
     for arguments in (["--bad-option"], ["--port", "-1"],
                       ["--port", "65536"], ["--port", "abc"],
                       ["--workers", "0"], ["--workers", "1025"],
-                      ["--workers", "abc"]):
+                      ["--workers", "abc"], ["--mode", "other"]):
         result = subprocess.run([str(binary), "--store", str(store), *arguments],
                                 cwd=ROOT, capture_output=True, text=True,
                                 timeout=5)
@@ -210,6 +211,7 @@ def check_startup(binary, directory):
         f"JSON store must fail cleanly: {result.returncode}: {result.stderr}")
     assert "notes:" in result.stderr, "missing incompatible-store diagnostic"
     assert old_store.read_bytes() == original, "JSON store bytes changed"
+    return "--mode" in help_result.stdout
 
 
 def main():
@@ -218,12 +220,12 @@ def main():
     binary = pathlib.Path(sys.argv[1]).resolve()
     with tempfile.TemporaryDirectory(prefix="x2c-notes-tests-") as temporary:
         directory = pathlib.Path(temporary)
-        check_startup(binary, directory)
+        supports_mode = check_startup(binary, directory)
         store = directory / "notes.data"
-        with running(binary, store, directory) as port:
+        with running(binary, store, directory, mode="threads" if supports_mode else None) as port:
             expected = check_api(port)
         assert store.is_file(), "notes did not persist a store file"
-        with running(binary, store, directory) as port:
+        with running(binary, store, directory, mode="tasks" if supports_mode else None) as port:
             actual = request(port, "GET", "/api/notes")
             assert {note["id"]: note for note in actual} == {
                 note["id"]: note for note in expected}, "notes changed after restart"

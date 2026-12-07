@@ -531,7 +531,15 @@ static void json_lisp_binding_raises_yyjson_detail(void) {
   EXPECT_TRUE(caught);
 }
 
+static void json_releases_native_storage_at_scope_exit(void) {
+  for (int i = 0; i < 16; i++) auto {
+    json.JsonDocument document = json.JsonDocument.parse("{\"n\":1}");
+    EXPECT_TRUE(document.native() != NULL);
+  }
+}
+
 void json_suite(void) {
+  $test.run(json_releases_native_storage_at_scope_exit);
   $test.run(json_parse_uses_x2c_values);
   $test.run(json_round_trip_preserves_values);
   $test.run(json_integer_edges_remain_exact);

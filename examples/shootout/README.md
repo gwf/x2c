@@ -30,69 +30,51 @@ uses the language's more specialized operations while meeting the same
 specification. A program need not use a feature merely to make the two
 versions different. Neither column is a literal C port.
 
-Binary-trees uses one ordinary `Thread` per depth batch in both x2c columns,
-matching the adopted C strategy. Each worker owns its temporary tree scopes;
-the main thread reads its scalar batch result after joining. The unchanged
-`benchmarks/binarytrees/serial.x` preserves the previous serial implementation.
-Historical serial runs and paired source comparisons remain in
-[Git history](https://github.com/gwf/x2c/blob/b46aa0e12ab1e4356bd6b4942f1fc30ade5faff6/examples/shootout/results/README.md). Neither threading nor parallel execution requires
-typed containers or a custom allocator.
+Idiomatic binary-trees assigns one worker to each depth. Tuned binary-trees
+splits the iterations at each depth across six workers. Each worker builds
+and checks every node of its temporary trees in a private arena. A separate
+arena retains the long-lived tree through the final check. The unchanged
+`benchmarks/binarytrees/serial.x` preserves the serial implementation.
 
-Spectral-norm uses six ordinary `Thread` row batches at N>=256 in the
-idiomatic program and N>=500 in the tuned program.
-Workers read a fixed input Array and write disjoint existing output slots.
-Every matrix product joins its workers before the next product reads results;
-each row preserves its original summation order. Smaller inputs run serially.
-Tuned spectral-norm uses typed Arrays and one row-range kernel for both paths.
-The threshold avoids worker overhead at smaller sizes. K-nucleotide uses
-ordinary numeric Map values.
+Spectral-norm splits matrix products into six row ranges at N>=256 in the
+idiomatic program and N>=500 in the tuned program. Workers preserve each
+row's summation order and write disjoint output slots. Tuned workers remain
+alive for all forty products. Channels synchronize each step before the
+workers read one another's results. Smaller inputs run serially.
 
-Both fannkuch-redux programs use six ordinary `Thread` permutation ranges at N>=9.
-Workers own their Arrays, initialize the prescribed rotation order at each
-range's starting rank, and retain global checksum parity. Smaller inputs run
-serially. Tuned fannkuch retains native integer Arrays and their inexpensive
-element-copy loop. K-nucleotide caches
-its immutable sequence-length loop bound and retains ordinary numeric Map values.
-Seven ordinary Threads count the seven required widths independently. Each
-worker builds a full Map (MapSubInt in tuned) and formats its result;
-the caller joins and prints
-results in specification order. Shared canonical Strings retain output values.
+Both fannkuch-redux programs use six permutation ranges at N>=9. Workers
+initialize the prescribed rotation order at each range's starting rank and
+retain global checksum parity. Tuned workers use stack arrays and skip
+copying permutations with a zero first element because these require no
+flips.
 
-Regex-redux uses nine ordinary Threads for independent counts at cleaned
-sequence lengths of at least 65,536 bytes. Each worker owns its Regexp and
-retains only a scalar count. The main thread runs the ordered substitution
-chain concurrently, joins workers, and prints counts in specification order.
-Smaller inputs use the serial path. No Regexp or match-data block is shared.
-The tuned workers count directly through their private native PCRE2 match data.
-Tuned stripping and replacements use the same native JIT matching with literal
-text. Two typed scratch buffers alternate through ordered replacements,
-avoiding preliminary sizing scans and canonical intermediate Strings.
-Pidigits keeps its existing Spigot owner and GMP lifecycle while calling GMP
-directly, without a private Integer forwarding layer.
+For k-nucleotide, seven jobs each build a growing hash table for one width.
+The idiomatic program uses String keys. The tuned program encodes nucleotides
+in two bits and counts each rolling integer key in a typed map. Each job
+formats its own result. The caller prints results in specification order.
 
-Reverse-complement keeps the existing input Buffer through `_write`, instead
-of converting each complete record into a canonical String. A native
-`ptrdiff_t` cursor and the ordinary Buffer.get API avoid narrowing the Buffer
-length to int. Complement rules, output lines and record order are unchanged.
-The output-line Buffer still uses the existing ordinary String conversion.
-The tuned program reads 16 KB chunks, appends sequence spans to ArrayChar,
-and retains its in-place complement table. It batches 256 output lines per
-write and preserves headers, CRLF handling and final unterminated lines.
+Regex-redux counts patterns in parallel with the ordered substitution chain
+at cleaned sequence lengths of at least 65,536 bytes. Smaller inputs use
+the serial path. Each count uses a private Regexp. Tuned workers count with
+native PCRE2 match data. Two typed scratch buffers alternate through ordered
+replacements, avoiding preliminary sizing scans and canonical intermediate
+Strings. Pidigits calls GMP directly through its Spigot owner.
 
-Tuned FASTA copies repeated sequence spans and fills reusable native buffers,
-writing up to 256 lines together. Random symbols use a full scan of cumulative
-probability thresholds with the original boundary rule and random sequence.
+Idiomatic reverse-complement uses a lookup table and writes batches of up to
+256 lines. The tuned program reads 16 KB chunks while workers reverse and
+format earlier records. It joins workers in input order and writes each
+exported result before releasing that record. At most three records are in
+flight. Both variants preserve headers and handle CRLF and unterminated lines.
+
+Both FASTA programs batch up to 256 lines per write. Tuned FASTA copies
+repeated sequence spans and scans stack-resident cumulative thresholds for
+random symbols with the original boundary rule and random sequence.
 Tuned N-body stores five native value records contiguously and updates them
-through reference methods. Its interaction order and arithmetic grouping are
-unchanged; generic Array iteration and allocated Pair records are removed.
+through reference methods.
 
-Mandelbrot uses at most six ordinary Threads on 16-row chunks per wave at
-N>=256. Caller-owned Arrays are filled before startup; each worker replaces
-only existing byte-valued slots in its own Array. Joins precede ordered output.
-The next wave releases the previous wave's storage, bounding retained output
-to 96 rows. Pixel arithmetic and PBM padding are unchanged. Smaller inputs run
-serially. A same-batching serial control separates threading from buffering.
-The tuned program uses caller-owned ArrayChar storage and bulk ordered output.
+For Mandelbrot at N>=256, six workers claim eight rows at a time from a shared
+cursor and fill disjoint byte ranges in a single packed image. The caller
+writes the PBM after all workers finish. Smaller inputs run serially.
 
 Parallelism follows published Benchmarks Game precedent for each problem. If
 other official submissions use it, x2c may use it too; if none do, x2c stays

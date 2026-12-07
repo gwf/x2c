@@ -341,7 +341,15 @@ static void regexp_lisp_binding_raises_pcre2_detail(void) {
   EXPECT_TRUE(caught);
 }
 
+static void regexp_releases_native_storage_at_scope_exit(void) {
+  for (int i = 0; i < 16; i++) auto {
+    Regexp regexp = Regexp.compile("a+", 0);
+    EXPECT_TRUE(regexp.native() != NULL);
+  }
+}
+
 void regexp_suite(void) {
+  $test.run(regexp_releases_native_storage_at_scope_exit);
   $test.run(regexp_named_and_optional_captures);
   $test.run(regexp_no_match_is_not_an_error);
   $test.run(regexp_global_empty_match_progress);

@@ -2,6 +2,7 @@
 
     Copyright (c) 2026 Gary William Flake.
 */
+#pragma x2c strict-regions
 #pragma once
 #include "positions.x"
 #include "analysis.x"
@@ -78,13 +79,18 @@ static int _waiting(void) {
 }
 
 static void _send(Server &server, Map message) {
-  String body = Var.json(message);
-  server.output.printf("Content-Length: %d\r\n\r\n%s", body.len(), body);
+  Buffer body = auto Buffer.new();
+  _x2c_json_write(body, message, 0);
+  server.output.printf("Content-Length: %zu\r\n\r\n", body.len());
+  server.output.write_buffer(body);
   server.output.flush();
 }
 
-static void _reply(Server &server, Var id, Var result) =>
+static void _reply(Server &server, Var id, Var result) {
+  Scope.open_arena();
+  defer Scope.close();
   _send(server, {jsonrpc: "2.0", id: id, result: result});
+}
 
 static void _error(Server &server, Var id, int code, String message) =>
   _send(
@@ -92,22 +98,25 @@ static void _error(Server &server, Var id, int code, String message) =>
 
 /* Unbuffered stdin keeps poll's view consistent with the framing reader. */
 static String _frame(Server &server) {
-  String line = Stdin.readline();
-  if (!line) { server.eof = 1; return NULL; }
+  Buffer line = auto Buffer.new();
+  if (Stdin.readline_buffer(line) != <data>) { server.eof = 1; return NULL; }
   long length = -1;
   int malformed = 0;
-  while (line != "\n" && line != "\r\n") {
-    if (!strncasecmp(line, "Content-Length:", 15)) {
+  while (!(line.len() == 1 && line[0] == '\n') &&
+         !(line.len() == 2 && line.startswith("\r\n"))) {
+    if (line[-1] != '\n') { server.eof = 1; raise %(lsp-frame); }
+    char *header = line.content.bytes;
+    header[line.len() - 1] = '\0';
+    if (!strncasecmp(header, "Content-Length:", 15)) {
       char *end;
       errno = 0;
-      long parsed = strtol(line + 15, &end, 10);
+      long parsed = strtol(header + 15, &end, 10);
       while (*end == ' ' || *end == '\t' || *end == '\r' || *end == '\n') end++;
       if (errno || *end || parsed < 0 || parsed > INT_MAX || length >= 0)
         malformed = 1;
       length = parsed;
     }
-    line = Stdin.readline();
-    if (!line) { server.eof = 1; raise %(lsp-frame); }
+    if (Stdin.readline_buffer(line) != <data>) { server.eof = 1; raise %(lsp-frame); }
   }
   if (malformed || length < 0 || length > INT_MAX)
     raise %(lsp-frame);
@@ -336,6 +345,8 @@ static void _symbols(Server &server, Var id, Map params) {
 }
 
 static void _workspace_symbols(Server &server, Var id, Map params) {
+  Scope.open_arena();
+  defer Scope.close();
   _reply(
     server, id,
     server.workspace.workspace_symbols(params.getdefault("query", "")));
@@ -365,6 +376,8 @@ static void _rename(Server &server, Var id, Map params) {
 }
 
 static void _answer(Server &server, Var id, Map answer) {
+  Scope.open_arena();
+  defer Scope.close();
   Map message = {jsonrpc: "2.0", id: id};
   if ("error" in answer) message[<error>] = answer["error"];
   else message[<result>] = answer["result"];
@@ -379,6 +392,8 @@ static void _publish(Server &server) {
   paths = server.workspace.retain(paths);
   foreach (String path, paths) {
     Array diagnostics = server.workspace.diagnostics(path);
+    Scope.open_arena();
+    defer Scope.close();
     Map params = {uri: lsp_uri(path), diagnostics: diagnostics};
     if (!server.pending[path].is_null())
       params[<version>] = server.pending[path];

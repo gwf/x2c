@@ -186,16 +186,20 @@ static int _reference_same(List row, List target) =>
 static Map _reference_location(LspWorkspace w, List row) {
   String file = row[0], text = w.text(file);
   int first = row[1], after = row[2], start = -1, end = -1;
-  Tokenizer tokenizer = Tokenizer.new(text[first:after], <x2c>);
-  tokenizer.scan();
-  Token token;
   String spelling = NULL;
-  while ((token = tokenizer.next()).type != <eof>)
-    if (token.text.is_identifier()) {
-      start = first + token.pos;
-      end = start + token.len;
-      spelling = token.text;
-    }
+  {
+    Scope.open_arena();
+    defer Scope.close();
+    Tokenizer tokenizer = Tokenizer.new(text[first:after], <x2c>);
+    tokenizer.scan();
+    Token token;
+    while ((token = tokenizer.next()).type != <eof>)
+      if (token.text.is_identifier()) {
+        start = first + token.pos;
+        end = start + token.len;
+        spelling = token.text;
+      }
+  }
   if (start < 0) return NULL;
   return {"uri": lsp_uri(file), "range": lsp_range(text, start, end),
           "spelling": spelling};

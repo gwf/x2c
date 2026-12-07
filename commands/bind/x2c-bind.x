@@ -7,6 +7,7 @@
     rewrites only the marked region of the entry unit. README.md states the
     rules that name handles, methods, and releases.
 */
+#pragma x2c strict-regions
 #include "frontend.x"
 #include "args.x"
 #include "survey.x"

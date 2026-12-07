@@ -2,15 +2,32 @@
 
     Copyright (c) 2026 Gary William Flake.
 */
+#pragma x2c strict-regions
+
 #include "system-macros.x"
 
 import "sqlite" with Database, Prepared;
 #include "http.x"
-#include "args.x"
+#include "derive.x"
 #include "regex.x"
 #include <signal.h>
 #include <time.h>
 #include <unistd.h>
+
+typedef struct Options {
+  String host, port, workers, store, public, mode;
+} Options;
+$derive(Options, <args>, defaults: {
+  host: "127.0.0.1", port: "8080", workers: "8", store: "notes.db",
+  public: "examples/apps/notes/public", mode: "threads"
+});
+
+typedef struct Note {
+  String id, title, body;
+  Array tags;
+  long created, updated;
+} Note;
+$derive(Note, <map>, <json>, <row>);
 
 class Notes { Database db; Mutex mutex; } *;
 static volatile sig_atomic_t stopping;
@@ -18,12 +35,13 @@ static volatile sig_atomic_t stopping;
 
 void Notes.init(Notes app) { app.db = NULL; app.mutex = NULL; }
 
-static int run(Map options) {
-  if (options["help"]) return 0;
-  int port = number(options, "port", 0, 65535);
-  int workers = number(options, "workers", 1, 1024);
+static int run(Options options) {
+  if (options.mode != "threads" && options.mode != "tasks")
+    raise %(bad-arg (option "mode") (reason "expected threads or tasks"));
+  int port = number(options.port, "port", 0, 65535);
+  int workers = number(options.workers, "workers", 1, 1024);
   Notes app = Notes.new();
-  app.db = Database.open(options["store"]);
+  app.db = Database.open(options.store);
   defer app.db.close();
   app.mutex = Mutex.new();
   defer app.mutex.free();
@@ -38,36 +56,33 @@ static int run(Map options) {
         updated INTEGER NOT NULL
       )
     "));
-  Router routes = router(app, options["public"]);
+  Router routes = router(app, options.public);
   HttpServer server = HttpServer.new(routes,
-    host: options["host"], port: port, workers: workers);
+    host: options.host, port: port, workers: workers,
+    mode: options.mode == "tasks" ? <tasks> : <threads>);
   defer server.close();
   signal(SIGINT, stop);
   signal(SIGTERM, stop);
   server.start();
-  printf("Notes: http://%s:%d/\n", options["host"], server.port());
+  printf("Notes: http://%s:%d/\n", options.host, server.port());
   fflush(stdout);
   while (!stopping) usleep(50000);
   return 0;
 }
 
-static Map options(int argc, char **argv) {
-  List spec = %(
-    (--host (value address) (default "127.0.0.1")
-      (help "Listen on this address"))
-    (--port (value number) (default "8080") (help "TCP port; 0 selects one"))
-    (--workers (value number) (default "8") (help "HTTP worker count"))
-    (--store (value file) (default "notes.db") (help "SQLite database file"))
-    (--public (value directory) (default "examples/apps/notes/public")
-      (help "Browser assets directory"))
-    (-h --help (help "Show usage")));
-  Map parsed = Args.parse(Args.from_argv(argc, argv), spec);
-  if (parsed["help"]) puts(Args.usage("notes", spec));
-  return parsed;
+static int start(int argc, char **argv) {
+  List args = Args.from_argv(argc, argv);
+  if ("--help" in args || "-h" in args) {
+    List spec = Options.args_spec().append(%((-h --help (help "Show usage"))));
+    if (Args.parse(args, spec)["help"]) {
+      puts(Args.usage("notes", spec));
+      return 0;
+    }
+  }
+  return run(Options.from_args(args));
 }
 
-static int number(Map options, String key, int minimum, int maximum) {
-  String text = options[key];
+static int number(String text, String key, int minimum, int maximum) {
   long value;
   if (!text.try_long(value) || value < minimum || value > maximum)
     raise %(bad-arg (option $key) (reason "number out of range"));
@@ -211,12 +226,14 @@ static Map note_input(HttpRequest req) {
           "body": fields["body"] is void ? "" : fields["body"], "tags": tags};
 }
 
-static Map note_json(List row) =>
-  {"id": row[0].str(), "title": row[1], "body": row[2],
-   "tags": Json.parse(row[3]), "created": row[4], "updated": row[5]};
+static Map note_json(List row) {
+  Note note = Note.from_row($(row[0].str(), row[1], row[2],
+                              Json.parse(row[3]), row[4], row[5]));
+  return note.to_map();
+}
 
 int main(int argc, char **argv) {
-  try return run(options(argc, argv));
+  try return start(argc, argv);
   catch %(bad-arg *detail): {
     Stderr.printf($dedent(%"
       notes: %s

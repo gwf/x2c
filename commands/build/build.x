@@ -697,22 +697,33 @@ static void _place_unit_headers(Build b) {
 static void _place_includes(Build b, Map headers, String unit) {
   String directory = _unit_dir(b, unit);
   List searched = $(Path.dirname(unit), @(b.request.include_dirs));
+  Buffer line = auto Buffer.new();
   foreach (String suffix, %(".h" ".c")) {
-    String text = Path.read_text(_unit_file(directory, unit, suffix));
-    foreach (String line, text.split_lines()) {
-      String target = _unit_include(line);
-      if (target) _place_header(headers, searched, directory, target);
+    File file = auto File.open(_unit_file(directory, unit, suffix), "r");
+    while (file.readline_buffer(line) == <data>) {
+      const char *at = line.content.bytes, *end = at + line.len();
+      while (at < end) {
+        const char *next = memchr(at, '\r', end - at);
+        String target = _unit_include(at, next ? next : end);
+        if (target) _place_header(headers, searched, directory, target);
+        if (!next) break;
+        at = next + 1;
+      }
     }
   }
 }
 
 /* The target of a generated `#include "dir/name.h"` line that reaches a
    header through a directory, or NULL. */
-static String _unit_include(String line) {
-  String text = line.strip(" \t");
-  if (!text.startswith("#include \"") || !text.endswith(".h\"")) return NULL;
-  String target = text[10:text.len() - 1];
-  return "/" in target ? target : NULL;
+static String _unit_include(const char *start, const char *end) {
+  while (start < end && (*start == ' ' || *start == '\t')) start++;
+  if (start < end && end[-1] == '\n') end--;
+  while (start < end && (end[-1] == ' ' || end[-1] == '\t')) end--;
+  if (end - start < 13 || memcmp(start, "#include \"", 10) ||
+      memcmp(end - 3, ".h\"", 3)) return NULL;
+  start += 10;
+  size_t length = end - 1 - start;
+  return memchr(start, '/', length) ? String.new_len(start, length) : NULL;
 }
 
 /* Copies the generated header of the included unit, found along the include
@@ -1496,12 +1507,22 @@ static List _depfile_inputs(String depfile) {
 // state records
 
 static int _state_matches(String path, uint64_t hash) {
-  String text = NULL;
-  if (!SourceView.read(NULL, path, text)) return 0;
-  List lines = text.split_lines();
-  if (!lines) return 0;
-  String first = lines.car();
-  return first == _state_line(hash);
+  try {
+    File file = auto File.open(path, "r");
+    struct stat info;
+    if (file.stat(&info) || !S_ISREG(info.st_mode) || info.st_size > INT_MAX - 1)
+      return 0;
+    Buffer line = auto Buffer.new();
+    if (file.readline_buffer(line) != <data>) return 0;
+    String expected = _state_line(hash);
+    size_t length = expected.len();
+    if (line.len() < length || !line.startswith(expected)) return 0;
+    if (line.len() > length && line[length] != '\r' && line[length] != '\n')
+      return 0;
+    while (file.readline_buffer(line) == <data>) {}
+    return 1;
+  }
+  catch %((!or not-found io-fail bad-arg size-limit) *): return 0;
 }
 
 static String _state_line(uint64_t hash) =>

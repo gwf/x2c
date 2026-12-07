@@ -8,6 +8,7 @@
     one rename. Installs and removals in one home run one at a time.
 */
 
+#pragma x2c strict-regions
 #pragma once
 #include "system-macros.x"
 #include "project/project.x"

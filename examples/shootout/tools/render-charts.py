@@ -100,8 +100,11 @@ def save(fig, output, name):
     names = [name, "runtime-source-size"] if name == "runtime-source-size-log" else [name]
     for target in names:
         for extension in ["png", "svg", "pdf"]:
-            fig.savefig(output / f"{target}.{extension}", dpi=180,
+            path = output / f"{target}.{extension}"
+            fig.savefig(path, dpi=180,
                         facecolor="white", metadata={"Creator": "matplotlib"})
+            if extension == "svg":
+                path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
     plt.close(fig)
 
 
@@ -264,7 +267,7 @@ def main():
         "svg.fonttype": "none", "axes.titleweight": "normal",
     })
     with (args.output/"measurements.csv").open("w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=rows[0].keys())
+        writer = csv.DictWriter(file, fieldnames=rows[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     provenance = {
@@ -297,7 +300,7 @@ def main():
             for metric in ["time_ratio", "loc_ratio", "gzip_ratio"]
         }})
     with (args.output/"summaries.csv").open("w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=summary_rows[0].keys())
+        writer = csv.DictWriter(file, fieldnames=summary_rows[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(summary_rows)
     for plot in [summary, profiles, distributions]:

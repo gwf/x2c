@@ -1,5 +1,7 @@
 #!/usr/bin/env -S x2c script
 /*  line-counts.x -- count lines with parallel commands and write a report */
+#pragma x2c strict-regions
+
 
 #include "system-macros.x"
 
