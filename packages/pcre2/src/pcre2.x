@@ -107,8 +107,6 @@ static void _regexp_drop(void *record) {
 
 Regexp Regexp.compile_context(
   String pattern, uint32_t options, pcre2_compile_context *context) {
-  Regexp regexp = Scope.malloc_finalized(sizeof(*regexp), _regexp_drop);
-  *regexp = (struct Regexp) {0};
   int error_code = 0;
   PCRE2_SIZE error_offset = 0;
   pcre2_code *code = pcre2_compile(
@@ -120,9 +118,12 @@ Regexp Regexp.compile_context(
     return NULL;
   }
 
-  regexp.code = code;
+  defer if (code) pcre2_code_free(code);
+  Regexp regexp = Scope.malloc_finalized(sizeof(*regexp), _regexp_drop);
+  *regexp = (struct Regexp) {.code = code};
+  code = NULL;
   regexp.pattern = pattern.intern();
-  regexp.match_data = pcre2_match_data_create_from_pattern(code, NULL);
+  regexp.match_data = pcre2_match_data_create_from_pattern(regexp.code, NULL);
   if (!regexp.match_data) {
     regexp.free();
     raise %(alloc-fail (library "PCRE2")

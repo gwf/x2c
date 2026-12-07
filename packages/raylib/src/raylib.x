@@ -744,13 +744,16 @@ static void _image_pixels_drop(void *record) {
 }
 
 ImagePixels Image.pixels(Image image) {
-  ImagePixels pixels = Scope.malloc_finalized(sizeof(*pixels), _image_pixels_drop);
-  pixels.data = LoadImageColors(image);
-  if (!pixels.data) {
+  Color *data = LoadImageColors(image);
+  if (!data) {
     raise %(alloc-fail (library "raylib") (operation "LoadImageColors")
             (width $(image.width)) (height $(image.height)));
   }
 
+  defer if (data) UnloadImageColors(data);
+  ImagePixels pixels = Scope.malloc_finalized(sizeof(*pixels), _image_pixels_drop);
+  pixels.data = data;
+  data = NULL;
   pixels.width = image.width;
   pixels.height = image.height;
   return pixels;
