@@ -23,6 +23,7 @@ protocol Blis(T) {
 protocol Blis(BlisObject);
 
 $cleanup.by(BlisObject, free);
+$region.effect(BlisObject.cleanup, %(summary 0 ()));
 
 
 #include <math.h>
@@ -282,6 +283,7 @@ String Blis.version(void) => String.new((char *) bli_info_get_version_str());
 BlisObject BlisObject.new(num_t storage, int rows, int columns) {
   return _blis_owned(storage, rows, columns, "new");
 }
+$region.effect(BlisObject.new, %(alloc));
 
 BlisObject BlisObject.copy_rows(Var rows, num_t storage) {
   int columns = 0;
@@ -300,6 +302,7 @@ BlisObject BlisObject.copy_rows(Var rows, num_t storage) {
       );
   return object;
 }
+$region.effect(BlisObject.copy_rows, %(alloc));
 
 BlisObject BlisObject.copy_vector(Var values, num_t storage) {
   _blis_numeric_vector(values);
@@ -311,6 +314,7 @@ BlisObject BlisObject.copy_vector(Var values, num_t storage) {
     );
   return object;
 }
+$region.effect(BlisObject.copy_vector, %(alloc));
 
 BlisObject BlisObject.free(BlisObject object) {
   if (!object) return NULL;
@@ -329,6 +333,7 @@ BlisObject BlisObject.free(BlisObject object) {
   object.released = 1;
   return NULL;
 }
+$region.effect(BlisObject.free, %(summary 0 ()));
 
 int BlisObject.rows(BlisObject object) {
   _blis_live(object, "rows");
@@ -340,6 +345,7 @@ obj_t *BlisObject.native(BlisObject object) {
   _blis_live(object, "native");
   return &object.native;
 }
+$region.effect(BlisObject.native, %(summary 0 ((0 return))));
 
 int BlisObject.columns(BlisObject object) {
   _blis_live(object, "columns");
@@ -411,6 +417,7 @@ BlisObject BlisObject.set_computation_precision(
   bli_obj_set_comp_prec(precision, &object.native);
   return object;
 }
+$region.effect(BlisObject.set_computation_precision, %(summary 0 ((0 return))));
 
 double BlisObject.at(BlisObject object, int row, int column) {
   _blis_live(object, "at");
@@ -449,6 +456,7 @@ BlisObject BlisObject.put(
   }
   return object;
 }
+$region.effect(BlisObject.put, %(summary 0 ((0 return))));
 
 Array BlisObject.to_rows(BlisObject object) {
   _blis_live(object, "to_rows");
@@ -507,6 +515,7 @@ BlisObject BlisObject.part(
   view.column_offset += column;
   return view;
 }
+$region.effect(BlisObject.part, %(summary 1 ((0 result))));
 
 BlisObject BlisObject.column(BlisObject object, int index) {
   _blis_live(object, "column");
@@ -517,6 +526,7 @@ BlisObject BlisObject.column(BlisObject object, int index) {
   }
   return object.part(0, normalized, object.rows(), 1);
 }
+$region.effect(BlisObject.column, %(summary 1 ((0 result))));
 
 BlisObject BlisObject.transpose_view(BlisObject object) {
   _blis_live(object, "transpose_view");
@@ -529,6 +539,7 @@ BlisObject BlisObject.transpose_view(BlisObject object) {
   view.column_offset = offset;
   return view;
 }
+$region.effect(BlisObject.transpose_view, %(summary 1 ((0 result))));
 
 BlisObject BlisObject.fill(BlisObject object, double value) {
   _blis_live(object, "fill");
@@ -539,12 +550,14 @@ BlisObject BlisObject.fill(BlisObject object, double value) {
   bli_setm(&scalar, &object.native);
   return object;
 }
+$region.effect(BlisObject.fill, %(summary 0 ((0 return))));
 
 BlisObject BlisObject.copy_from(BlisObject destination, BlisObject source) {
   _blis_same_shape(destination, source, "copy_from");
   bli_copym(&source.native, &destination.native);
   return destination;
 }
+$region.effect(BlisObject.copy_from, %(summary 0 ((0 return))));
 
 double BlisObject.dotv(BlisObject left, BlisObject right) {
   _blis_same_vector_shape(left, right, "dotv");
@@ -568,6 +581,7 @@ BlisObject BlisObject.axpyv(
   bli_axpyv(&scalar, &source.native, &destination.native);
   return destination;
 }
+$region.effect(BlisObject.axpyv, %(summary 0 ((0 return))));
 
 double BlisObject.normfv(BlisObject object) {
   _blis_vector(object, "normfv");
@@ -625,6 +639,7 @@ BlisObject BlisObject.gemm(
   );
   return destination;
 }
+$region.effect(BlisObject.gemm, %(summary 0 ((0 return))));
 
 BlisObject BlisObject.add(BlisObject left, BlisObject right) {
   _blis_same_shape(left, right, "add");
@@ -632,6 +647,7 @@ BlisObject BlisObject.add(BlisObject left, BlisObject right) {
   bli_addm(&right.native, &result.native);
   return result;
 }
+$region.effect(BlisObject.add, %(alloc));
 
 BlisObject BlisObject.sub(BlisObject left, BlisObject right) {
   _blis_same_shape(left, right, "sub");
@@ -639,6 +655,7 @@ BlisObject BlisObject.sub(BlisObject left, BlisObject right) {
   bli_subm(&right.native, &result.native);
   return result;
 }
+$region.effect(BlisObject.sub, %(alloc));
 
 BlisObject BlisObject.scale(BlisObject object, double alpha) {
   _blis_live(object, "scale");
@@ -651,8 +668,10 @@ BlisObject BlisObject.scale(BlisObject object, double alpha) {
   bli_scalm(&scalar, &result.native);
   return result;
 }
+$region.effect(BlisObject.scale, %(alloc));
 
 BlisObject BlisObject.neg(BlisObject object) => object.scale(-1.0);
+$region.effect(BlisObject.neg, %(alloc));
 
 BlisObject BlisObject.matmul(BlisObject left, BlisObject right) {
   _blis_live(left, "matmul");
@@ -675,3 +694,4 @@ BlisObject BlisObject.matmul(BlisObject left, BlisObject right) {
   bli_gemm(&alpha, &left.native, &right.native, &beta, &result.native);
   return result;
 }
+$region.effect(BlisObject.matmul, %(alloc));

@@ -1,14 +1,14 @@
 /*  sqlite.x -- SQLite connections, prepared statements, and copied rows */
 
 #include "sqlite-3.h"
-#include "cleanup.x"
+#include "ffi.x"
 
 typedef struct Database *Database;
 typedef struct Prepared *Prepared;
 typedef enum SqliteLisp { SQLITE_LISP_NAMESPACE } SqliteLisp;
 
-protocol Var(Database);
-protocol Var(Prepared);
+$ffi.box(Database, database);
+$ffi.box(Prepared, prepared);
 protocol Iter(Prepared);
 
 $cleanup.by(Database, close);
@@ -31,22 +31,6 @@ static struct Prepared {
   sqlite3_stmt *handle;
   int result;
 };
-
-/** Boxes a borrowed database wrapper without extending its lifetime. */
-Var Database.var(Database database) => Var.new($var.tag(Database), database);
-$region.effect(Database.var, %(summary 0 ((0 return))));
-
-/** Reads a database wrapper from its registered Var representation. */
-Database Var.database(Var value) => (Database)value.pointer();
-$region.effect(Var.database, %(summary 0 ((0 return))));
-
-/** Boxes a borrowed statement wrapper without extending its lifetime. */
-Var Prepared.var(Prepared statement) => Var.new($var.tag(Prepared), statement);
-$region.effect(Prepared.var, %(summary 0 ((0 return))));
-
-/** Reads a statement wrapper from its registered Var representation. */
-Prepared Var.prepared(Var value) => (Prepared)value.pointer();
-$region.effect(Var.prepared, %(summary 0 ((0 return))));
 
 static void _sqlite_error(Database database, String operation, int code) {
   String message = String.new(database && database.handle
