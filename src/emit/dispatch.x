@@ -37,6 +37,8 @@ Array Compiler.emit(Compiler c, List ast, Map cache_bindings) {
     print.
 */
 List Compiler.render_placed(Compiler c, List code, Map held) {
+  Scope.open_arena();
+  defer Scope.close();
   Emitter e = {.c = c, .native_macros = [], .out = [], .held = held};
   _emit(e, code);
   Array runs = [], text = [];

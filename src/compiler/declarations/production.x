@@ -58,7 +58,7 @@ static int _try_unit_macro(Compiler c) {
    helpers remain available to later invocations. Generated-name counters
    are restored when the full parse must expand it again. */
 static void _expand_unit_macro(Compiler c) {
-  Map counters = c.names.counters;
+  MapStringInt counters = c.names.counters;
   c.names.counters = counters.copy();
   Token first = c.token;
   List syntax = c.parse_top_level();

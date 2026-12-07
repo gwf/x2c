@@ -140,6 +140,8 @@ static int _negate(int holds) => holds < 0 ? holds : !holds;
 /* Evaluates the `#if` expression from `first`: `defined` is replaced
    first, then the visible macros, and the rest is evaluated. */
 static int _evaluate(Compiler c, Cpp cpp, Token site, Token first) {
+  Scope.open_arena();
+  defer Scope.close();
   Block items = auto Block.new(sizeof(CppToken));
   for (Token token = first; token.type != <eof>;
        token = Token.skip_trivia(token + 1))

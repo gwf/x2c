@@ -201,6 +201,7 @@ lib/match/match.x|internal|MatchPlan.try_match_replace,MatchPlan.try_search
 lib/match/match.x|internal|MatchCaptureBuffer,MatchCaptureLayout
 lib/match/match.x|internal|MatchCaptureSite,MatchKey
 lib/mutex.x|internal|Mutex.recursive_initialize,Mutex.recursive_lock,Mutex.recursive_unlock
+lib/path.x|advanced|Path.write_buffer
 lib/pool/pool.x|advanced|Pool.retain,Pool.retain_named,Pool.release,Pool.root
 lib/pool/pool.x|advanced|x2c_pool_lookup_string
 lib/pool/pool.x|internal|Pool.free,Pool.promote,Pool.own
@@ -287,7 +288,7 @@ lib/meta.x|internal|declarator_append_modifiers
 lib/type.x|internal|Macro.declaration,Type.declaration_base
 lib/net.x|advanced|Listener.cleanup,Listener.write_repr,Socket.cleanup
 lib/http.x|advanced|HttpRequest.init
-lib/json.x|advanced|JsonBool.var
+lib/json.x|advanced|Buffer.write_json,JsonBool.var
 lib/json.x|internal|JsonBool.export_context
 lib/context.x|internal|x2c_context_exchange
 lib/lisp-bindings.x|internal|x2c_lisp_exchange

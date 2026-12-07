@@ -8,6 +8,7 @@
 */
 
 #pragma once
+#pragma x2c strict-regions
 #include "cli/cli.x"
 
 /** Links native build requests in dependency-first order.

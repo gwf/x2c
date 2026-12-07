@@ -8,6 +8,7 @@
 */
 
 #pragma once
+#pragma x2c strict-regions
 #include "frontend.x"
 #include "meta-project.x"
 #include "toolchain.x"

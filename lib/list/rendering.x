@@ -13,6 +13,7 @@ static const int _WIDTH = 80;
 static typedef struct Render {
   Buffer out;
   Symbol mode;
+  Buffer scratch;
 } Render;
 
 /** Returns the human-readable display spelling.
@@ -37,7 +38,8 @@ String List.str(List lst) {
     restored.
 */
 Buffer List.write_str(List lst, Buffer out) {
-  Render r = {out, <str>};
+  Buffer scratch = auto Buffer.new();
+  Render r = {out, <str>, scratch};
   with (out.padding = 1) { _value(r, lst); }
   return out;
 }
@@ -59,7 +61,8 @@ String List.repr(List lst) {
 
 /** Appends the re-readable spelling to the existing output. */
 Buffer List.write_repr(List lst, Buffer out) {
-  Render r = {out, <repr>};
+  Buffer scratch = auto Buffer.new();
+  Render r = {out, <repr>, scratch};
   _value(r, lst);
   return out;
 }
@@ -107,9 +110,9 @@ static void _nil(Buffer out) {
 /* Writes a List flat when it fits in the rest of the line. Returns zero,
    having written nothing, when it does not fit. */
 static int _fits(Render &r, List elem) {
-  Buffer line = auto Buffer.new();
+  Buffer line = r.scratch.clear();
   line.padding = r.out.padding;
-  Render flat = {line, r.mode};
+  Render flat = {.out = line, .mode = r.mode};
   _flat_items(flat, elem);
   if (r.out.pos + line.content.length > _WIDTH) return 0;
   r.out.write_buffer(line);

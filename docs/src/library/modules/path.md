@@ -352,6 +352,26 @@ Replaces the contents of the file at `path` with `text`.
 
 Source: `lib/path.x`
 
+## Advanced and interop API
+
+| Function | Summary |
+| --- | --- |
+| [`Path.write_buffer`](#Path.write_buffer) | Replaces the file at `path` with the bytes of `buf`. |
+
+### `Path`
+
+<a id="Path.write_buffer"></a>
+#### Path.write_buffer
+
+`void Path.write_buffer(Path path, Buffer buf)`
+
+Replaces the file at `path` with the bytes of `buf`.
+A null or empty buffer writes an empty file.
+
+**Raises:** `<not-found>` when the directory does not exist, or `<io-fail>`.
+
+Source: `lib/path.x`
+
 ## Public types
 
 | Type | Kind | Summary |

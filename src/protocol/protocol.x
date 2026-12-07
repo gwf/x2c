@@ -13,6 +13,7 @@
     including unit reuses.
 */
 #pragma once
+#pragma x2c strict-regions
 #include "compiler/compiler.x"
 #include "grammar.x"
 #include "adapter-memo.x"

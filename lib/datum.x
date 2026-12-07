@@ -36,7 +36,7 @@ int Buffer.write_datum_frame_with(Buffer out, Buffer body, Var value) {
   body.clear();
   if (!body.write_datum(value, 1)) return 0;
   out.printf("%zu\n", body.len());
-  out.write_len(body.content.bytes, body.len());
+  out.write_buffer(body);
   return 1;
 }
 

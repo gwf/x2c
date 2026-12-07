@@ -4,7 +4,7 @@
    changes its working directory, and translation workers are forked processes,
    so successful resolutions are cached by spelling. An unresolved spelling is
    retried, because its file may appear later. */
-static Map real_paths = NULL, static Scope real_paths_scope = NULL;
+static MapStringString real_paths = NULL, static Scope real_paths_scope = NULL;
 
 // source paths
 
@@ -77,8 +77,8 @@ String Path.resolved_absolute(String path) {
 */
 String Path.real(String path) {
   if (!path) return NULL;
-  Var known = _real_paths()[path];
-  if (known is <string>) return known;
+  String known;
+  if (_real_paths().try_get(path, known)) return known;
   char resolved[PATH_MAX];
   if (!realpath(path, resolved)) return NULL;
   String real = resolved;
@@ -125,11 +125,11 @@ void Map.merge_translation_dependency(Map m, String path, Var content_hash) {
 
 // real path cache
 
-static Map _real_paths(void) {
+static MapStringString _real_paths(void) {
   if (real_paths != NULL) return real_paths;
   auto (&real_paths_scope) {
     Scope.shutdown_hook(_real_paths_shutdown);
-    real_paths = {};
+    real_paths = MapStringString.new();
   }
   return real_paths;
 }

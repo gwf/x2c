@@ -16,6 +16,7 @@
 #include "private-keywords.x"
 static keyword loop $private.loop;
 #include "tokenizer.x"
+#include "typed-map.x"
 #include "ast.x"
 #include "type.x"
 #include "logger.x"
@@ -68,7 +69,8 @@ typedef struct ModuleSource {
     imported templates rebind those references in the consuming unit.
 */
 typedef struct GenNames {
-  Map counters, adapters, file_scope_owners;
+  MapStringInt counters;
+  Map adapters, file_scope_owners;
   int next_binding, issued;
 } *GenNames;
 
@@ -332,7 +334,7 @@ typedef struct Compiler {
 typedef struct SymTxn {
   Compiler c;
   int scope_index, next_binding, active, String initializer_name;
-  String shutdown_name, Map counters;
+  String shutdown_name, MapStringInt counters;
   int local_macro_names, mark, meta_group_size, ancestors, placements;
   SymScope scope;
   Map statics, binding_facts;

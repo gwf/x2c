@@ -85,6 +85,8 @@ String Compiler.interface_text(Compiler c) {
   String canonical = _canonical_path(c.filename);
   Var cached = _process_cache()[canonical];
   if (cached is void) return NULL;
+  Scope.open_arena();
+  defer Scope.close();
   Buffer out = auto Buffer.new();
   List record = %(
     interface 8 $(Compiler.identity()) @(_stored_record(canonical, cached)));

@@ -216,8 +216,12 @@ static void _print_external_commands(void) {
   String libexec = Compiler.home_libexec();
   File manifest = libexec ? fopen(%"$libexec/commands.txt", "r") : NULL;
   if (!manifest) return;
-  char *line = NULL, size_t capacity = 0;
-  while (getline(&line, &capacity, manifest) >= 0) {
+  defer manifest.close();
+  Buffer buffer = auto Buffer.new();
+  while (manifest.readline_buffer(buffer) == <data>) {
+    buffer.reserve(buffer.len() + 1);
+    char *line = buffer.content.bytes;
+    line[buffer.len()] = 0;
     char *maturity = strchr(line, '|');
     if (!maturity) continue;
     *maturity++ = 0;
@@ -228,8 +232,6 @@ static void _print_external_commands(void) {
     summary[strcspn(summary, "\r\n")] = 0;
     printf("  %-12s%s\n", line, summary);
   }
-  free(line);
-  manifest.close();
 }
 
 /* Reports whether `name` is an external command this compiler should

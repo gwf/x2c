@@ -16,7 +16,9 @@
     and `List` canonicalization preserves value identity across them.
 */
 #pragma once
+#pragma x2c strict-regions
 #include "compiler/compiler.x"
+#include "typed-array.x"
 #include "ast-rewrite.x"
 #include "type.x"
 #include "var/var.x"
@@ -77,7 +79,7 @@ List Compiler.setup_cache_init(
   String guard_name, String initializer_name) {
   StaticQueue statics = {c, [], {}, {}};
   header = _rewrite_statics(c, header, statics);
-  Array header_ids = _cache_ids(c, header);
+  ArrayInt header_ids = _cache_ids(c, header);
   /* A deferred header initializer is now in the source's initializer,
      so its slots belong to the source region. */
   Array scan = [];
@@ -85,7 +87,7 @@ List Compiler.setup_cache_init(
   foreach (List initializer in statics.initializers) scan.push(initializer);
   foreach (Symbol area in %<protocol prepare statics finish>)
     scan.push(c.init_statements(area));
-  Array source_ids = _cache_ids(c, scan.list_free());
+  ArrayInt source_ids = _cache_ids(c, scan.list_free());
   if (header_ids)
     header = _header_cache(
       c, header, header_ids, prefix, guard_name, initializer_name);
@@ -141,7 +143,7 @@ List Compiler.initialization_guard(Compiler c, List guard) =>
 // stored literals and initialization
 
 static List _header_cache(
-  Compiler c, List header, Array ids, String prefix, String guard_name,
+  Compiler c, List header, ArrayInt ids, String prefix, String guard_name,
   String initializer_name) {
   if (!ids) return header;
   Map bindings = auto _cache_bindings(c, ids, prefix);
@@ -151,7 +153,7 @@ static List _header_cache(
   return _entries(cache, header, _prelude(cache, ids));
 }
 
-static List _prelude(HeaderCache &h, Array ids) {
+static List _prelude(HeaderCache &h, ArrayInt ids) {
   Compiler c = h.c;
   Array declarations = [];
   foreach (List declaration in _slot_declarations(c, ids, h.bindings))
@@ -216,7 +218,7 @@ static List _cache_refs(List node, Map bindings, int &?replaced) {
    requires that same canonicalizer runs in `<finish>`, after the
    initializer body; dependent file-static assignments move with it. */
 static List _source_cache(
-  Compiler c, List source, Array ids, Map bindings, StaticQueue &statics) {
+  Compiler c, List source, ArrayInt ids, Map bindings, StaticQueue &statics) {
   source = _rewrite_statics(c, source, statics);
   Symbol deferred_kind = 0;
   if (c.init_fn == "String_initialize") deferred_kind = <string>;
@@ -555,7 +557,7 @@ static int _deferred(StaticQueue &q, Array definitions) {
 }
 
 static int _reaches_kind(Compiler c, List code, Symbol kind) {
-  Array dependencies = _cache_ids(c, code);
+  ArrayInt dependencies = _cache_ids(c, code);
   if (!dependencies) return 0;
   int found = 0;
   foreach (int id in dependencies)
@@ -566,9 +568,9 @@ static int _reaches_kind(Compiler c, List code, Symbol kind) {
 
 // reachable cache slots
 
-static Array _cache_ids(Compiler c, List code) {
+static ArrayInt _cache_ids(Compiler c, List code) {
   List seen[4096] = { 0 };
-  Array ids = [];
+  ArrayInt ids = ArrayInt.new();
   _collect_ids(c, code, seen, ids);
   if (!ids) {
     ids.free();
@@ -583,9 +585,10 @@ static Array _cache_ids(Compiler c, List code) {
    Generated ASTs are canonical DAGs rather than trees, so the direct-mapped
    identity memo avoids repeatedly walking shared subgraphs. A collision only
    replaces one memo entry and may cause harmless extra work. */
-static void _collect_ids(Compiler c, List value, List *seen, Array ids) {
-  auto Array pending = [$(value)], marked = [];
-  marked.resize(c.id_keys.len());
+static void _collect_ids(Compiler c, List value, List *seen, ArrayInt ids) {
+  auto Array pending = [$(value)];
+  auto ArrayInt marked = ArrayInt.new();
+  marked.block().append(NULL, c.id_keys.len());
   while (pending) {
     Var frame = pending[-1];
     if (frame.is_integer()) {
@@ -607,7 +610,7 @@ static void _collect_ids(Compiler c, List value, List *seen, Array ids) {
     match (node)
       case %(cache ?captured_id): {
         int id = captured_id;
-        if (!marked[id].is_null()) continue;
+        if (marked[id]) continue;
         marked[id] = 1;
         pending.push(id);
         pending.push($(c.id_keys[id]));
@@ -660,7 +663,7 @@ static void _report_cycle(StaticQueue &q) {
 
 /* Slot names belong to this region's reachable order. Semantic cache ids
    continue to index the unit's retained literal graph. */
-static Map _cache_bindings(Compiler c, Array ids, String prefix) {
+static Map _cache_bindings(Compiler c, ArrayInt ids, String prefix) {
   Map bindings = {};
   int slot = 0;
   foreach (int id in ids) {
@@ -673,7 +676,7 @@ static Map _cache_bindings(Compiler c, Array ids, String prefix) {
 
 /* The static List, String, and Var slot declarations, in that order.
    Prepending bindings keeps each declaration in descending slot order. */
-static List _slot_declarations(Compiler c, Array ids, Map bindings) {
+static List _slot_declarations(Compiler c, ArrayInt ids, Map bindings) {
   List lists = %(), strings = %(), vars = %();
   foreach (int id in ids) {
     List binding = bindings[id];

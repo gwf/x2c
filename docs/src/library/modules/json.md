@@ -98,7 +98,7 @@ Source: `lib/json.x`
 
 Replaces the file at `path` with `value` as compact JSON text.
 
-**Raises:** the causes of `Var.json` and `Path.write_text`.
+**Raises:** the causes of `Var.json` and `Path.write_buffer`.
 
 Source: `lib/json.x`
 
@@ -177,7 +177,22 @@ Source: `lib/json.x`
 
 | Function | Summary |
 | --- | --- |
+| [`Buffer.write_json`](#Buffer.write_json) | Appends compact JSON for `value` and returns `out`. |
 | [`JsonBool.var`](#JsonBool.var) | Boxes a JSON boolean. |
+
+### `Buffer`
+
+<a id="Buffer.write_json"></a>
+#### Buffer.write_json
+
+`Buffer Buffer.write_json(Buffer out, Var value)`
+
+Appends compact JSON for `value` and returns `out`. A failed write can
+leave a partial value in the buffer.
+
+**Raises:** the causes of `Var.json`.
+
+Source: `lib/json.x`
 
 ### `JsonBool`
 

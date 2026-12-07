@@ -147,7 +147,8 @@ static void _own_unit(Compiler c) {
   $set_fields(c, {}, package_roots, package_aliases, package_members,
               package_effects);
   c.names = xcalloc(1, sizeof(struct GenNames));
-  $set_fields(c.names, {}, counters, adapters, file_scope_owners);
+  c.names.counters = MapStringInt.new();
+  $set_fields(c.names, {}, adapters, file_scope_owners);
 }
 
 // Binding calls must have returned before the compiler's Scope is reclaimed.

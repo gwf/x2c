@@ -13,6 +13,7 @@
 */
 
 #pragma once
+#pragma x2c strict-regions
 #include "compiler/compiler.x"
 
 #include "ast-rewrite.x"

@@ -28,7 +28,9 @@
 */
 
 #pragma once
+#pragma x2c strict-regions
 #include "compiler/compiler.x"
+#include "typed-array.x"
 
 #include "meta.x"
 #include "grammar.x"
@@ -95,7 +97,8 @@ module typedef struct Fact {
 module typedef struct Walk {
   Compiler c;
   Map summaries, facts, sinks, restored, effects, readers;
-  Array warnings, pending, freed, stale;
+  Array warnings, pending, freed;
+  ArrayInt stale;
   Region open, frame;
   String function;
   int depth, origin, fresh, changed, meta, audit, strict, current;

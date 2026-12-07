@@ -360,8 +360,7 @@ static List _introduced_binding(Compiler c, String source, Token root) =>
    counts repeats of the same name there. */
 static String _file_scope_name(Compiler c, Token root, String source) {
   String key = %"macro:$(_scope_owner(c)):$(root.pos):$source";
-  Var stored;
-  int count = c.names.counters.try_get(key, stored) ? stored : 0;
+  int count = c.names.counters.getdefault(key, 0);
   c.names.counters[key] = count + 1;
   c.names.issued++;
   String digest = "%08x".printf(%"$key:$count".hash());

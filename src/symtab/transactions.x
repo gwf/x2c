@@ -74,7 +74,7 @@ int Sym.transacting(Sym s) => s.transactions > 0;
 */
 void SymTxn.commit_transient(SymTxn &s) {
   Compiler c = s.c;
-  Map counters = c.names.counters;
+  MapStringInt counters = c.names.counters;
   s.commit();
   c.names.counters = s.counters;
   s.counters.merge(counters);
