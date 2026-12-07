@@ -18,6 +18,8 @@ static macro Stmt $warn.region_contract_mismatch(
     reported as errors instead of warnings.
 */
 void Compiler.check_regions(Compiler c, List ast) {
+  Scope.open_arena();
+  defer Scope.close();
   Walk w = {
     .c = c, .summaries = {}, .pending = [], .freed = [],
     .strict = c.strict_regions};

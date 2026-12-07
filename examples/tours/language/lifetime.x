@@ -1,3 +1,4 @@
+#pragma x2c strict-regions
 #include "system-macros.x"
 
 /* A region frees mutable allocations together. Canonical text belongs to a
@@ -10,6 +11,17 @@ static String make_label(void) {
     return out; // The String conversion interns text before the region ends.
   }
   return NULL;
+}
+
+// The caller owns the row. This function returns the element it already holds.
+static Var first_item(Array row) => row[0];
+$region.effect(first_item, %(summary 0 (((element 0) return))));
+
+static int sample(void) {
+  Scope.open_arena();
+  defer Scope.close();
+  Array readings = [12, 15];
+  return first_item(readings).int();
 }
 
 int main(void) {
@@ -37,5 +49,6 @@ int main(void) {
   }
   catch %(bad-arg *details): puts("Caught bad-arg");
   finally puts("Finally");
+  printf("Arena sample: %d\n", sample());
   return 0;
 }

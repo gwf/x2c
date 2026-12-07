@@ -1,4 +1,7 @@
 #include "system-macros.x"
+#include "task.x"
+
+static Var make_report(Var n) => {count: n};
 
 /* One worker writes counts; main reads only after Thread.run joins both.
    The parent owns the Map and Channel throughout. Strings are canonical.
@@ -19,5 +22,19 @@ int main(void) {
   puts($dedent(%"
     Cake: $(counts["cake"])
     Tea: $(counts["tea"])"));
+  Var total = counts["cake"] + counts["tea"];
+  Thread worker = auto Thread.start_exported(make_report, total);
+  Map report = worker.join();
+  Channel reports = auto Channel.new(), stop = auto Channel.new();
+  Task.run([
+    %!(void) => { reports.send_owned(report); },
+    %!(void) => {
+      ChannelCase inputs[] = {Channel.recv_case(reports), Channel.recv_case(stop)};
+      if (Channel.select(inputs, 2, -1) == 0) {
+        Map received = inputs[0].value;
+        puts(%"Delivered count: $(received[<count>])");
+      }
+    }
+  ], NULL);
   return 0;
 }
