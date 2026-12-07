@@ -27,18 +27,6 @@ class DisjointSet struct {
     Raises: `<size-limit>` or `<alloc-fail>` while allocating the structure or
     its arrays.
 */
-DisjointSet DisjointSet.new(int n) {
-  DisjointSet set = DisjointSet.alloc();
-  set.init(n);
-  return set;
-}
-
-/** Initializes the preallocated set with two arrays in the active `Scope`.
-    `n` must be nonnegative. Each of the `n` elements starts in its own
-    component.
-
-    Raises: `<size-limit>` or `<alloc-fail>` while allocating the arrays.
-*/
 void DisjointSet.init(DisjointSet set, int n) {
   set.parent = xmalloc(sizeof(int) * n);
   set.size = xmalloc(sizeof(int) * n);
@@ -105,7 +93,6 @@ int DisjointSet.num_components(DisjointSet set) => set.ncmpnts;
 
 void DisjointSet.free(DisjointSet set);
 
-$region.effect(DisjointSet.new, %(alloc));
 $region.effect(DisjointSet.init, %(summary 0 ()));
 $region.effect(DisjointSet.free, %(free));
 $region.effect(DisjointSet.drop, %(summary 0 ()));
