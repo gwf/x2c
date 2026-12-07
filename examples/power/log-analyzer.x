@@ -40,12 +40,12 @@ int main(int argc, char **argv) {
     return 2;
   }
   Array workers = [];
+  defer Thread.finish_all(workers);
   for (int i = 1; i < argc; i++)
     workers.push(Thread.start_exported(scan, String.new(argv[i])));
   Map totals = {};
-  foreach (Thread worker in workers) {
-    Map counts = worker.join();
-    worker.free();
+  while (workers.len()) {
+    Map counts = Thread.finish_any(workers);
     foreach (Var (code, count) in counts) totals[code] += count;
   }
   foreach (Var code in totals.keys().list().sort())

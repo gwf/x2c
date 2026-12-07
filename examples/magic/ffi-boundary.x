@@ -3,8 +3,13 @@
 #include "ffi.x"
 #include <stdlib.h>
 
-static void release_ids(int *ids) { free(ids); }
-$ffi.handle(Index, int *, release_ids);
+typedef struct IdTable {
+  int count;
+  int ids[];
+} IdTable;
+
+static void release_ids(IdTable *ids) { free(ids); }
+$ffi.handle(Index, IdTable *, release_ids);
 
 typedef struct Query {
   int id;
@@ -23,25 +28,26 @@ static int compare_id(const void *key, const void *entry) {
 }
 
 static Index odd_ids(int count) {
-  int *ids = malloc(count * sizeof(*ids));
-  if (!ids) raise %(alloc-fail (operation "build index"));
-  for (int i = 0; i < count; i++) ids[i] = 2 * i + 1;
-  return Index.wrap(ids);
+  IdTable *table = malloc(sizeof(*table) + count * sizeof(int));
+  if (!table) raise %(alloc-fail (operation "build index"));
+  table.count = count;
+  for (int i = 0; i < count; i++) table.ids[i] = 2 * i + 1;
+  return Index.wrap(table);
 }
 
-static int contains_id(Index index, int count, int id) {
+static int contains_id(Index index, int id) {
   Query query = {.id = id, .boundary = FfiBoundary.begin()};
-  void *match = bsearch(&query, index.native(), count, sizeof(int), compare_id);
+  IdTable *table = index.native();
+  void *match = bsearch(&query, table.ids, table.count, sizeof(int), compare_id);
   query.boundary.reraise();
   return match != NULL;
 }
 
 int main(void) {
-  int count = 10;
-  Index index = auto odd_ids(count);
-  printf("id 7: %s\n", contains_id(index, count, 7) ? "found" : "absent");
-  printf("id 8: %s\n", contains_id(index, count, 8) ? "found" : "absent");
-  try contains_id(index, count, -1);
+  Index index = auto odd_ids(10);
+  printf("id 7: %s\n", contains_id(index, 7) ? "found" : "absent");
+  printf("id 8: %s\n", contains_id(index, 8) ? "found" : "absent");
+  try contains_id(index, -1);
   catch %(bad-arg (operation "find id") (id ?id)): {
     printf("invalid id: %ld\n", id.integer());
     return 0;
