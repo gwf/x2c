@@ -34,7 +34,7 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y clang make
           fi
-      - name: Verify live installation and installed package programs
+      - name: Verify installed commands and package programs
         env:
           IDENTITY: ${{ inputs.identity }}
           DESTINATION: ${{ inputs.destination }}

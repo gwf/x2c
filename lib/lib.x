@@ -90,3 +90,9 @@ List DisjointSet.sizes(DisjointSet set) {
 
 /** Returns the live set's current number of disjoint components. */
 int DisjointSet.num_components(DisjointSet set) => set.ncmpnts;
+
+void DisjointSet.free(DisjointSet set);
+
+$region.effect(DisjointSet.init, %(summary 0 ()));
+$region.effect(DisjointSet.free, %(free));
+$region.effect(DisjointSet.drop, %(summary 0 ()));

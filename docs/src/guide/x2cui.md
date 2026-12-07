@@ -553,13 +553,13 @@ An event handler can select another child with `(go 'name)`.
 
 ### Edit a live View
 
-The builder in `packages/x2cui/examples/builder/` edits the same Lisp tree
+The [builder in x2c-ux](https://github.com/gwf/x2c-ux/tree/main/builder) edits the same Lisp tree
 that a View loads. Select a component on the canvas, drag to reorder it
 within the flow layout, or use the inspector to edit its options. Switch
 to Run mode to exercise its handlers. Save the document and load it in
 your application with `view.load(text)`.
 
-In `packages/x2cui`, run `make check-builder` to exercise the editor off
+In the x2c-ux `builder/` directory, run `make check` to exercise the editor off
 screen. To use native handlers, build `make builds/builder-native`, then
 run `builds/builder-native --handlers handlers.x FILE`. Public functions
 in the loaded module are available by name to the document.

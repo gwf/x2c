@@ -4,6 +4,8 @@ import argparse
 import base64
 import hashlib
 import json
+import re
+import sys
 from pathlib import Path
 import subprocess
 import tarfile
@@ -15,9 +17,19 @@ def api(path, method="GET", data=None):
     command = ["gh", "api", path, "--method", method]
     if data is not None:
         command += ["--input", "-"]
-    result = subprocess.run(command, input=json.dumps(data) if data else None,
-                            text=True, capture_output=True, check=True)
-    return json.loads(result.stdout) if result.stdout.strip() else None
+    # Reading or writing a content-addressed Git object is safe to repeat.
+    retryable = method == "GET" or (method == "POST" and "/git/" in path)
+    for attempt in range(4):
+        result = subprocess.run(command, input=json.dumps(data) if data is not None else None,
+                                text=True, capture_output=True)
+        if result.returncode == 0:
+            return json.loads(result.stdout) if result.stdout.strip() else None
+        print(result.stderr, file=sys.stderr, end="")
+        transient = re.search(r"HTTP (?:408|429|500|502|503|504)\b|"
+                              r"connection reset|i/o timeout|TLS handshake timeout", result.stderr)
+        if not retryable or not transient or attempt == 3:
+            result.check_returncode()
+        time.sleep(2 ** attempt)
 
 
 def main():

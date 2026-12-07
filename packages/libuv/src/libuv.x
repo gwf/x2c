@@ -33,6 +33,7 @@ typedef struct UvWatch *UvWatch;
 
 $cleanup.by(UvLoop, free);
 $cleanup.by(UvProcess, free);
+$region.effect(UvProcess.cleanup, %(summary 0 ()));
 
 
 #include "meta.x"
@@ -934,6 +935,7 @@ UvLoop UvLoop.new(void) {
   loop.initialized = 1;
   return loop;
 }
+$region.effect(UvLoop.new, %(alloc));
 
 /*  Rejects pending requests, then closes whatever callback handles and
     watchers the caller left open. Free processes first; their pipes belong
@@ -963,6 +965,7 @@ UvLoop UvLoop.free(UvLoop loop) {
 */
 uv_loop_t *UvLoop.native(UvLoop loop) =>
   loop && loop.initialized ? &loop.loop : NULL;
+$region.effect(UvLoop.native, %(summary 0 ((0 return))));
 
 int UvLoop.run(UvLoop loop, uv_run_mode mode) {
   if (!loop || !loop.initialized || loop.running) {
@@ -1004,6 +1007,7 @@ UvAddress UvAddress.ip4(String host, int port) {
   _uv_address_name(address, Pool.current());
   return address;
 }
+$region.effect(UvAddress.ip4, %(summary 3 ()));
 
 UvAddress UvAddress.ip6(String host, int port) {
   if (!host || port < 0 || port > UINT16_MAX) {
@@ -1021,6 +1025,7 @@ UvAddress UvAddress.ip6(String host, int port) {
   _uv_address_name(address, Pool.current());
   return address;
 }
+$region.effect(UvAddress.ip6, %(summary 3 ()));
 
 String UvAddress.host(UvAddress address) => address ? address.host : NULL;
 
@@ -1060,6 +1065,7 @@ String UvAddress.canonical_name(UvAddress address) =>
 
 const struct sockaddr *UvAddress.native(UvAddress address) =>
   address ? (struct sockaddr *) &address.address : NULL;
+$region.effect(UvAddress.native, %(summary 0 ((0 return))));
 
 UvLookup UvLoop.lookup(UvLoop loop, String node, String service) {
   if (!loop || !loop.initialized || (!node && !service)) {
@@ -1168,6 +1174,7 @@ UvLoop UvLookup.loop(UvLookup lookup) => lookup ? lookup.loop : NULL;
 
 uv_getaddrinfo_t *UvLookup.native(UvLookup lookup) =>
   lookup ? &lookup.request : NULL;
+$region.effect(UvLookup.native, %(summary 0 ((0 return))));
 
 /*  A TCP or named-pipe handle keeps its connection state in a UvStream and
     shares every operation except binding, connecting, and naming its ends.
@@ -1335,6 +1342,7 @@ static macro Unit $uv.stream(
 
   $native *$endpoint.native($endpoint endpoint) =>
     endpoint ? &endpoint.handle : NULL;
+  $region.effect($endpoint.native, %(summary 0 ((0 return))));
 }
 
 $uv.stream(
@@ -1784,6 +1792,7 @@ size_t UvUdp.send_queue_count(UvUdp udp) {
 UvLoop UvUdp.loop(UvUdp udp) => udp ? udp.loop : NULL;
 
 uv_udp_t *UvUdp.native(UvUdp udp) => udp ? &udp.udp : NULL;
+$region.effect(UvUdp.native, %(summary 0 ((0 return))));
 
 static String _uv_fs_operation_name(uv_fs_type operation) {
   switch (operation) {
@@ -2418,6 +2427,7 @@ UvStat UvFs.stat(UvFs fs) {
   _uv_fs_result_type(fs, UV_FS_STAT, "fs_stat_result");
   return &fs.stat;
 }
+$region.effect(UvFs.stat, %(summary 0 ((0 return))));
 
 size_t UvFs.entry_count(UvFs fs) {
   return _uv_fs_result_type(
@@ -2443,6 +2453,7 @@ uv_dirent_type_t UvFs.entry_type(UvFs fs, int index) =>
 UvLoop UvFs.loop(UvFs fs) => fs ? fs.loop : NULL;
 
 uv_fs_t *UvFs.native(UvFs fs) => fs ? &fs.request : NULL;
+$region.effect(UvFs.native, %(summary 0 ((0 return))));
 
 uint64_t UvStat.mode(UvStat stat) => stat ? stat.value.st_mode : 0;
 
@@ -2455,6 +2466,7 @@ long UvStat.modified_nanoseconds(UvStat stat) =>
   stat ? stat.value.st_mtim.tv_nsec : 0;
 
 const uv_stat_t *UvStat.native(UvStat stat) => stat ? &stat.value : NULL;
+$region.effect(UvStat.native, %(summary 0 ((0 return))));
 
 /*  A thread-safe, coalescing wakeup. `value` is callback state, not a value
     carried by each send. A sending x2c Thread must be joined before this
@@ -2497,6 +2509,7 @@ UvAsync UvAsync.stop(UvAsync async) {
 UvLoop UvAsync.loop(UvAsync async) => async ? async.loop : NULL;
 
 uv_async_t *UvAsync.native(UvAsync async) => async ? &async.async : NULL;
+$region.effect(UvAsync.native, %(summary 0 ((0 return))));
 
 /*  An idle, prepare, or check handle calls `fn(handle, value)` once in every
     loop turn, at its phase, until UvLoop.free or `handle.stop()`, which is
@@ -2562,6 +2575,7 @@ static macro Unit $uv.phase(
   UvLoop $phase.loop($phase phase) => phase ? phase.loop : NULL;
 
   $native *$phase.native($phase phase) => phase ? &phase.handle : NULL;
+  $region.effect($phase.native, %(summary 0 ((0 return))));
 }
 
 /*  Runs once per loop turn before prepare and polling. An active idle handle
@@ -2622,6 +2636,7 @@ UvTimer UvTimer.stop(UvTimer timer) {
 UvLoop UvTimer.loop(UvTimer timer) => timer ? timer.loop : NULL;
 
 uv_timer_t *UvTimer.native(UvTimer timer) => timer ? &timer.timer : NULL;
+$region.effect(UvTimer.native, %(summary 0 ((0 return))));
 
 /*  Calls `fn(signal, value)` when the process receives `number`. The handle
     is unreferenced, so it never keeps the loop alive by itself: a
@@ -2666,6 +2681,7 @@ UvLoop UvSignal.loop(UvSignal signal) => signal ? signal.loop : NULL;
 
 uv_signal_t *UvSignal.native(UvSignal signal) =>
   signal ? &signal.signal : NULL;
+$region.effect(UvSignal.native, %(summary 0 ((0 return))));
 
 /*  Calls `fn(watch, value)` when `path` or an entry inside it changes. The
     watcher keeps the loop alive until something calls UvWatch.stop.
@@ -2719,6 +2735,7 @@ UvWatch UvWatch.stop(UvWatch watch) {
 UvLoop UvWatch.loop(UvWatch watch) => watch ? watch.loop : NULL;
 
 uv_fs_event_t *UvWatch.native(UvWatch watch) => watch ? &watch.event : NULL;
+$region.effect(UvWatch.native, %(summary 0 ((0 return))));
 
 /*  An unstarted child. Configure it, then start it; UvLoop.spawn is the
     same thing when no option is needed. The argv Strings must stay valid
@@ -3051,6 +3068,7 @@ uv_process_t *UvProcess.native(UvProcess process) {
   return process && process.started && !process.released
     ? &process.process : NULL;
 }
+$region.effect(UvProcess.native, %(summary 0 ((0 return))));
 
 static void _uv_capture_check(
   UvProcess process, UvCapture *capture, String operation) {
@@ -3125,3 +3143,4 @@ UvProcess UvProcess.free(UvProcess process) {
   process.released = 1;
   return NULL;
 }
+$region.effect(UvProcess.free, %(summary 0 ()));

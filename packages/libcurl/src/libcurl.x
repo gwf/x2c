@@ -22,8 +22,11 @@ typedef enum CurlLisp {
 } CurlLisp;
 
 $cleanup.by(CurlEasy, free);
+$region.effect(CurlEasy.cleanup, %(summary 0 ()));
 $cleanup.by(CurlResponse, free);
+$region.effect(CurlResponse.cleanup, %(summary 0 ()));
 $cleanup.by(CurlBatch, free);
+$region.effect(CurlBatch.cleanup, %(summary 0 ()));
 
 
 #include <limits.h>
@@ -362,6 +365,7 @@ CurlEasy CurlEasy.new(void) {
   $curl.setopt(easy, CURLOPT_USERAGENT, "x2c-libcurl/2");
   return completed = easy;
 }
+$region.effect(CurlEasy.new, %(alloc));
 
 /** Returns the native easy handle this wrapper owns.
     Every libcurl option, info, and operation the ordinary methods do not
@@ -375,6 +379,7 @@ CURL *CurlEasy.native(CurlEasy easy) {
   }
   return easy.native;
 }
+$region.effect(CurlEasy.native, %(summary 0 ((0 return))));
 
 CurlEasy CurlEasy.free(CurlEasy easy) {
   if (!easy) return NULL;
@@ -396,6 +401,7 @@ CurlEasy CurlEasy.free(CurlEasy easy) {
   }
   return NULL;
 }
+$region.effect(CurlEasy.free, %(summary 0 ()));
 
 CurlEasy CurlEasy.timeouts(CurlEasy easy, long connect_ms, long total_ms) {
   if (!easy || !easy.native || connect_ms <= 0 || total_ms <= 0) {
@@ -405,6 +411,7 @@ CurlEasy CurlEasy.timeouts(CurlEasy easy, long connect_ms, long total_ms) {
   $curl.setopt(easy, CURLOPT_TIMEOUT_MS, total_ms);
   return easy;
 }
+$region.effect(CurlEasy.timeouts, %(summary 0 ((0 return))));
 
 CurlEasy CurlEasy.follow_redirects(CurlEasy easy, long maximum) {
   if (!easy || !easy.native || maximum < 0) {
@@ -414,6 +421,7 @@ CurlEasy CurlEasy.follow_redirects(CurlEasy easy, long maximum) {
   $curl.setopt(easy, CURLOPT_MAXREDIRS, maximum);
   return easy;
 }
+$region.effect(CurlEasy.follow_redirects, %(summary 0 ((0 return))));
 
 CurlEasy CurlEasy.max_body(CurlEasy easy, size_t maximum) {
   if (!easy || !easy.native || !maximum) {
@@ -422,6 +430,7 @@ CurlEasy CurlEasy.max_body(CurlEasy easy, size_t maximum) {
   easy.body_limit = maximum;
   return easy;
 }
+$region.effect(CurlEasy.max_body, %(summary 0 ((0 return))));
 
 CurlEasy CurlEasy.user_agent(CurlEasy easy, String value) {
   if (!easy || !easy.native || !value) {
@@ -511,6 +520,7 @@ String CurlEasy.escape(String value) {
   defer curl_free(escaped);
   return String.new(escaped);
 }
+$region.effect(CurlEasy.escape, %(alloc pool));
 
 /** Decodes one percent-encoded URL component.
     A sequence that decodes to an embedded NUL raises `<bad-enc>`, because
@@ -531,6 +541,7 @@ String CurlEasy.unescape(String value) {
   }
   return String.new_len(plain, length);
 }
+$region.effect(CurlEasy.unescape, %(alloc pool));
 
 /* The frame owns every borrowed native callback target until cleanup. Both
    easy and multi execution use the same preparation and result conversion. */
@@ -718,6 +729,7 @@ CurlBatch CurlBatch.free(CurlBatch batch) {
   batch.released = 1;
   return NULL;
 }
+$region.effect(CurlBatch.free, %(summary 0 ()));
 
 static void _curl_batch_live(CurlBatch batch, String operation) {
   if (batch && !batch.released) return;
@@ -743,6 +755,7 @@ CurlResponse CurlBatch.response(CurlBatch batch, int index) {
   if (item.cause) Error.raise(item.cause, item.detail);
   return item.response;
 }
+$region.effect(CurlBatch.response, %(summary 0 ((0 return))));
 
 static void _curl_batch_failure(
   CurlBatchItem &item, Symbol cause, List detail) {
@@ -876,6 +889,7 @@ CurlResponse CurlResponse.free(CurlResponse response) {
   response.released = 1;
   return NULL;
 }
+$region.effect(CurlResponse.free, %(summary 0 ()));
 
 long CurlResponse.response_code(CurlResponse response) {
   _curl_response_live(response, "response_code");
@@ -911,6 +925,7 @@ Bytes CurlResponse.body(CurlResponse response) {
   _curl_response_buffered(response, "body");
   return response.body;
 }
+$region.effect(CurlResponse.body, %(summary 0 ((0 return))));
 
 /** Returns the body bytes received, whether buffered or written to a file. */
 size_t CurlResponse.body_size(CurlResponse response) {
@@ -929,6 +944,7 @@ String CurlResponse.text(CurlResponse response) {
   }
   return String.new_len(response.body, (int) length);
 }
+$region.effect(CurlResponse.text, %(alloc pool));
 
 String CurlHeader.line(CurlHeader header) =>
   header ? header.getindex(0).string() : NULL;

@@ -31,6 +31,7 @@ typedef struct TermboxCell {
 } TermboxCell;
 
 $cleanup.by(Termbox, close);
+$region.effect(Termbox.cleanup, %(summary 0 ()));
 
 
 #include <errno.h>
@@ -155,6 +156,7 @@ Termbox Termbox.close(Termbox terminal) {
   }
   return NULL;
 }
+$region.effect(Termbox.close, %(summary 0 ()));
 
 static int _termbox_result(String operation, int result) {
   if (result < 0) _termbox_native_error(operation, result, 0);
@@ -176,24 +178,28 @@ Termbox Termbox.clear(Termbox terminal) {
   _termbox_result("clear", tb_clear());
   return terminal;
 }
+$region.effect(Termbox.clear, %(summary 0 ((0 return))));
 
 Termbox Termbox.present(Termbox terminal) {
   _termbox_require(terminal, "present");
   _termbox_result("present", tb_present());
   return terminal;
 }
+$region.effect(Termbox.present, %(summary 0 ((0 return))));
 
 Termbox Termbox.hide_cursor(Termbox terminal) {
   _termbox_require(terminal, "hide_cursor");
   _termbox_result("hide_cursor", tb_hide_cursor());
   return terminal;
 }
+$region.effect(Termbox.hide_cursor, %(summary 0 ((0 return))));
 
 Termbox Termbox.set_cursor(Termbox terminal, int x, int y) {
   _termbox_require(terminal, "set_cursor");
   _termbox_result("set_cursor", tb_set_cursor(x, y));
   return terminal;
 }
+$region.effect(Termbox.set_cursor, %(summary 0 ((0 return))));
 
 int Termbox.set_input_mode(Termbox terminal, int mode) {
   _termbox_require(terminal, "set_input_mode");
@@ -281,6 +287,7 @@ Termbox Termbox.fill(
       ));
   return terminal;
 }
+$region.effect(Termbox.fill, %(summary 0 ((0 return))));
 
 /*  A single-line frame in the Unicode box-drawing block. */
 Termbox Termbox.box(
@@ -307,6 +314,7 @@ Termbox Termbox.box(
   terminal.fill(right, bottom, 1, 1, "\xe2\x94\x98", foreground, background);
   return terminal;
 }
+$region.effect(Termbox.box, %(summary 0 ((0 return))));
 
 /*  tb_utf8_unicode_to_char writes up to six bytes plus a NUL, so every call
     gets the char[7] upstream asks for. tb_extend_cell grows nech without a

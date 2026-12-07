@@ -5,9 +5,9 @@
     Import `"autodiff"` to use runtime tapes. Each arithmetic operation
     records a closure that propagates an adjoint back to its operands,
     so a data-dependent computation that `$ad.reverse()` cannot
-    transform statically still yields a gradient. Values box through `Var`
-    and each operation allocates a node, so the static decorators in
-    `autodiff-macros.x` remain the fast path.
+    transform statically still yields a gradient. Each operation allocates
+    a node, so the static decorators in `autodiff-macros.x` remain the
+    fast path.
 */
 
 #include "x2c.x"
@@ -30,13 +30,15 @@ typedef struct AdNode {
   AdTape tape;
 } *AdNode;
 
+$array.of(AdNodes, AdNode);
+
 /** Records nodes in creation order so `AdTape.backward` can replay them in
     reverse. A computation uses one tape; binary arithmetic operands and the
     backward result must belong to it. The tape and its nodes belong to the active
     `Scope`; callers must not change a recorded node's tape.
 */
 struct AdTape {
-  Array nodes;
+  AdNodes nodes;
 };
 
 /** Boxes a node for `Var` participation. */
@@ -50,7 +52,7 @@ $region.effect(Var.adnode, %(wrap));
 /** Creates an empty tape in the active `Scope`. */
 AdTape AdTape.new(void) {
   AdTape tape = xmalloc(sizeof(struct AdTape));
-  tape.nodes = [];
+  tape.nodes = AdNodes.new();
   return tape;
 }
 $region.effect(AdTape.new, %(alloc));

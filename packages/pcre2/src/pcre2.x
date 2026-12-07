@@ -27,6 +27,7 @@ typedef enum RegexpLisp {
 } RegexpLisp;
 
 $cleanup.by(Regexp, free);
+$region.effect(Regexp.cleanup, %(summary 0 ()));
 
 
 #include <ctype.h>
@@ -141,6 +142,7 @@ Regexp Regexp.compile_context(
 Regexp Regexp.compile(String pattern, uint32_t options) {
   return Regexp.compile_context(pattern, options, NULL);
 }
+$region.effect(Regexp.compile, %(summary 3 ()));
 
 Regexp Regexp.free(Regexp regexp) {
   if (!regexp) return NULL;
@@ -158,6 +160,7 @@ Regexp Regexp.free(Regexp regexp) {
   }
   return NULL;
 }
+$region.effect(Regexp.free, %(summary 0 ()));
 
 String Regexp.pattern(Regexp regexp) {
   _regexp_live(regexp, "pattern");
@@ -175,16 +178,19 @@ pcre2_code *Regexp.native(Regexp regexp) {
   _regexp_live(regexp, "native");
   return regexp.code;
 }
+$region.effect(Regexp.native, %(summary 0 ((0 return))));
 
 pcre2_match_data *Regexp.native_match_data(Regexp regexp) {
   _regexp_live(regexp, "native_match_data");
   return regexp.match_data;
 }
+$region.effect(Regexp.native_match_data, %(summary 0 ((0 return))));
 
 pcre2_match_context *Regexp.native_match_context(Regexp regexp) {
   _regexp_live(regexp, "native_match_context");
   return regexp.match_context;
 }
+$region.effect(Regexp.native_match_context, %(summary 0 ((0 return))));
 
 /*  Lists the names this pattern declares, in capture-group order. Unnamed
     groups contribute nothing, so a pattern with no named group returns the
@@ -213,6 +219,7 @@ String Regexp.escape(String literal) {
   }
   return out.str_free();
 }
+$region.effect(Regexp.escape, %(alloc pool));
 
 static Regexp _regexp_limit_result(
   Regexp regexp, String operation, int result) {
@@ -229,6 +236,7 @@ Regexp Regexp.set_match_limit(Regexp regexp, uint32_t limit) {
     pcre2_set_match_limit(regexp.match_context, limit)
   );
 }
+$region.effect(Regexp.set_match_limit, %(summary 0 ((0 return))));
 
 Regexp Regexp.set_depth_limit(Regexp regexp, uint32_t limit) {
   _regexp_live(regexp, "set_depth_limit");
@@ -237,6 +245,7 @@ Regexp Regexp.set_depth_limit(Regexp regexp, uint32_t limit) {
     pcre2_set_depth_limit(regexp.match_context, limit)
   );
 }
+$region.effect(Regexp.set_depth_limit, %(summary 0 ((0 return))));
 
 Regexp Regexp.set_heap_limit(Regexp regexp, uint32_t limit) {
   _regexp_live(regexp, "set_heap_limit");
@@ -245,6 +254,7 @@ Regexp Regexp.set_heap_limit(Regexp regexp, uint32_t limit) {
     pcre2_set_heap_limit(regexp.match_context, limit)
   );
 }
+$region.effect(Regexp.set_heap_limit, %(summary 0 ((0 return))));
 
 Regexp Regexp.set_offset_limit(Regexp regexp, ulong limit) {
   _regexp_live(regexp, "set_offset_limit");
@@ -253,6 +263,7 @@ Regexp Regexp.set_offset_limit(Regexp regexp, ulong limit) {
     pcre2_set_offset_limit(regexp.match_context, (PCRE2_SIZE) limit)
   );
 }
+$region.effect(Regexp.set_offset_limit, %(summary 0 ((0 return))));
 
 Regexp Regexp.jit_compile(Regexp regexp, uint32_t options) {
   _regexp_live(regexp, "jit_compile");
@@ -262,6 +273,7 @@ Regexp Regexp.jit_compile(Regexp regexp, uint32_t options) {
   }
   return regexp;
 }
+$region.effect(Regexp.jit_compile, %(summary 0 ((0 return))));
 
 ulong Regexp.jit_size(Regexp regexp) {
   if (!regexp || !regexp.code) return 0;
@@ -417,14 +429,17 @@ String Regexp.substitute(
   *(bytes + capacity) = '\0';
   return output.intern_free();
 }
+$region.effect(Regexp.substitute, %(alloc pool));
 
 String Regexp.replace(Regexp regexp, String subject, String replacement) {
   return regexp.substitute(subject, replacement, 0);
 }
+$region.effect(Regexp.replace, %(alloc pool));
 
 String Regexp.replace_all(Regexp regexp, String subject, String replacement) {
   return regexp.substitute(subject, replacement, PCRE2_SUBSTITUTE_GLOBAL);
 }
+$region.effect(Regexp.replace_all, %(alloc pool));
 
 /*  Splits `subject` on every match and returns the text between matches. A
     match against the first or last byte contributes the empty String, and a

@@ -11,7 +11,7 @@ EM_JS(void, x2cui_exit_browser_unsaved, (int unsaved), {
     if (unsaved && !Module['x2cuiBeforeUnload']) {
         const handler = event => {
             event.preventDefault();
-            event.returnValue = '';
+            event.returnValue = "";
         };
         Module['x2cuiBeforeUnload'] = handler;
         window.addEventListener('beforeunload', handler);

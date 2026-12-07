@@ -1,6 +1,6 @@
 # x2cui builder: edit a live UI by direct manipulation
 
-> Status: Waves 3c and 4 landed. The [builder](../packages/x2cui/examples/builder/)
+> Status: Waves 3c and 4 landed. The [builder in x2c-ux](https://github.com/gwf/x2c-ux/tree/main/builder)
 > edits CUI flow layouts in a live View. `cards` selects a child, and handlers
 > send or forward messages with `ui-send` and `ui-pass`.
 > `builder-native --handlers` loads native handlers. The optional `free`
@@ -147,10 +147,9 @@ trees; trees are small and Lists share structure.
 | Save, load, undo | about 150 lines |
 | `free` container and its CUI patch | about 20 lines of patch, 100-150 in the builder |
 
-The estimates are not measurements. The builder lives in
-`packages/x2cui/examples/builder/` as an application, not in the package
-library. Only the draw hook, the message queue, and the `free` container
-are added to the library.
+The estimates are not measurements. The builder lives in the x2c-ux repository
+under `builder/`. The draw hook and message queue belong to the library.
+The proposed `free` container would also belong to the library.
 
 Out of scope for the first version: snapping guides, multiple selection,
 copy and paste between files, a visual wire-drawing view of messages,

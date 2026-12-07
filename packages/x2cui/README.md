@@ -659,7 +659,8 @@ columns, sorted by the header clicked. `mail --shot IMAGE.png` and
 and reads Lisp forms from the terminal while the window runs. `make
 run-lisp` draws it off screen and clicks its button.
 
-`examples/builder/` edits a tree by pointing at it (`make run-builder`).
+The [builder in x2c-ux](https://github.com/gwf/x2c-ux/tree/main/builder)
+edits a tree by pointing at it. Open it with `make -C builder run` in x2c-ux.
 Its entry, `builder.x`, splices the other files of the directory into one
 unit with a module block. Given no file, it opens a notes window laid out
 after md-edit (`notebook.x`), with a textarea in place of md-edit's own
@@ -717,15 +718,15 @@ CUI's layout: a component's place is its position among its siblings,
 and spacing comes from padding, gap, alignment, and sizes. It has no
 placement by coordinates, no copy and paste, and no dragging in the
 outline.
-`make check-builder` runs those operations off screen. Use
-`builder --check IMAGE.png` to name the output image.
+In the x2c-ux `builder/` directory, `make check` runs those operations off
+screen. Use `builder --check IMAGE.png` to name the output image.
 
-For native event handlers, run `make builds/builder-native` in the package
+For native event handlers, run `make builds/builder-native` in the same
 directory. Start `builds/builder-native --handlers handlers.x FILE`.
 The builder compiles the supplied source with `NativeModule.build` and binds
 its public functions by name after loading the document's Lisp definitions.
 An `(on-click bump)` option then calls the native `bump` if the source
-defines it. Run `make check-builder-native` to click that button off screen.
+defines it. Run `make check-native` to click that button off screen.
 
 `examples/gallery.x` is the broader application (`make example`). It is
 a port of CUI's own gallery, `examples/gallery_ui.c` and
