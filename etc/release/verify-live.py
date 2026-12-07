@@ -91,6 +91,14 @@ def main():
         x2c = str(prefix / "bin/x2c")
         reported = subprocess.check_output([x2c, "--version"], text=True).strip()
         assert reported == "x2c " + version
+        source_url = f"https://raw.githubusercontent.com/gwf/x2c/{manifest['source_sha']}"
+        commands = work / "commands.txt"
+        download(source_url + "/commands/manifest.txt", commands)
+        # A restored release has the command inventory from its own revision.
+        for row in commands.read_text().splitlines():
+            name, status, _ = row.split("|", 2)
+            if status == "shipped" and name in ("bind", "graph", "lint", "repl"):
+                subprocess.run([x2c, name, "--help"], check=True, cwd=work)
         smoke = prefix / "examples/foreach.x"
         subprocess.run([x2c, "run", str(smoke)], check=True, cwd=work)
         packages = [("pcre2", "parse-log.x")]
@@ -100,8 +108,7 @@ def main():
             subprocess.run([x2c, "install", "-q", "--index",
                             f"{site}/packages/index.txt", package], check=True, cwd=work)
             source = work / example
-            download(f"https://raw.githubusercontent.com/gwf/x2c/{manifest['source_sha']}"
-                     f"/packages/{package}/examples/{example}", source)
+            download(f"{source_url}/packages/{package}/examples/{example}", source)
             subprocess.run([x2c, "build", "-q", "--output", package, example],
                            check=True, cwd=work)
             subprocess.run([str(work / package)], check=True, cwd=work)

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Focused, offline release transport checks. Not an ordinary build gate."""
 import argparse
+import contextlib
+import io
 import importlib.util
 import json
 from pathlib import Path
@@ -15,6 +17,35 @@ spec = importlib.util.spec_from_file_location(
 c = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(c)
 
+
+class StagingAPI(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        path = Path(__file__).resolve().parents[1] / 'etc/release/deploy-staging.py'
+        spec = importlib.util.spec_from_file_location('deploy_staging', path)
+        cls.deploy = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.deploy)
+
+    def test_transient_blob_failure_retries_with_stderr(self):
+        failed = subprocess.CompletedProcess(['gh'], 1, '', 'gh: Bad Gateway (HTTP 502)\n')
+        success = subprocess.CompletedProcess(['gh'], 0, '{"sha":"blob"}', '')
+        errors = io.StringIO()
+        with patch.object(subprocess, 'run', side_effect=[failed, success]), \
+             patch.object(self.deploy.time, 'sleep') as sleep, contextlib.redirect_stderr(errors):
+            self.assertEqual(self.deploy.api('repos/r/git/blobs', 'POST', {'content': 'x'}),
+                             {'sha': 'blob'})
+        sleep.assert_called_once_with(1)
+        self.assertEqual(errors.getvalue(), failed.stderr)
+
+    def test_retry_bound_and_single_dispatch(self):
+        failure = subprocess.CompletedProcess(['gh'], 1, '', 'gh: Bad Gateway (HTTP 502)\n')
+        for path, method, count in [('git/blobs', 'POST', 4), ('actions/dispatches', 'POST', 1),
+                                    ('git/refs/heads/main', 'PATCH', 1)]:
+            with self.subTest(path=path), patch.object(subprocess, 'run', return_value=failure) as run, \
+                 patch.object(self.deploy.time, 'sleep'), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    self.deploy.api('repos/r/' + path, method, {'value': 'x'})
+                self.assertEqual(run.call_count, count)
 
 class Candidates(unittest.TestCase):
     def test_live_verifier_starts_outside_tools_directory(self):

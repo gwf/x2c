@@ -20,6 +20,12 @@ class DisjointSet struct {
   int *parent, *size, length, ncmpnts;
 } *;
 
+DisjointSet DisjointSet.new(int n) {
+  DisjointSet set = DisjointSet.alloc();
+  set.init(n);
+  return set;
+}
+
 /** Creates a union-find over elements `0` through `n - 1`.
     `n` must be nonnegative. The result belongs to the active `Scope` and
     starts with each element in its own component.
@@ -90,3 +96,10 @@ List DisjointSet.sizes(DisjointSet set) {
 
 /** Returns the live set's current number of disjoint components. */
 int DisjointSet.num_components(DisjointSet set) => set.ncmpnts;
+
+void DisjointSet.free(DisjointSet set);
+
+$region.effect(DisjointSet.new, %(alloc));
+$region.effect(DisjointSet.init, %(summary 0 ()));
+$region.effect(DisjointSet.free, %(free));
+$region.effect(DisjointSet.drop, %(summary 0 ()));

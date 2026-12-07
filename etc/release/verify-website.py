@@ -24,8 +24,13 @@ for attempt in range(12):
         actual = json.loads(read("website-deployment.json"))
         if actual != expected:
             raise ValueError("live website deployment differs")
-        if read("index.html") != (args.site / "index.html").read_bytes():
-            raise ValueError("live homepage differs")
+        for path in ("index.html", "demos/", "demos/gallery/", "demos/stress/",
+                     "demos/gallery.png", "demos/stress.png"):
+            local = args.site / path
+            if path.endswith("/"):
+                local /= "index.html"
+            if read(path) != local.read_bytes():
+                raise ValueError(f"live website differs: {path}")
         files = expected["preserved_sha256"] | expected.get("updated_sha256", {})
         for path, digest in files.items():
             if hashlib.sha256(read(path)).hexdigest() != digest:

@@ -114,3 +114,7 @@ void Mutex.free(Mutex mutex) {
   if (error) x2c_io_fail("pthread_mutex_destroy", error);
   xfree(mutex);
 }
+
+$region.effect(Mutex.new, %(alloc));
+$region.effect(Mutex.free, %(free));
+$region.effect(Mutex.cleanup, %(free));

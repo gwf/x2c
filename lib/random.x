@@ -105,6 +105,8 @@ Var Random.choice(Random &r, Array items) {
   return items[r.below(items.len())];
 }
 
+$region.effect(Random.choice, %(summary 0 (((element 1) return))));
+
 // system entropy
 
 /** Fills `count` bytes at `bytes` from the operating system's
