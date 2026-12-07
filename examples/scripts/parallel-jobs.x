@@ -1,5 +1,7 @@
 #!/usr/bin/env -S x2c script
 /*  parallel-jobs.x -- run commands at most three at a time and report each */
+#pragma x2c strict-regions
+
 
 static String describe(String name, Job job) {
   int status = job.status();

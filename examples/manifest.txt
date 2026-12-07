@@ -35,9 +35,11 @@ power/math|showcase|run||expected/power-math.stdout|Lazy numeric filtering, pair
 power/scopes|showcase|run||expected/power-scopes.stdout|Manage values, regions, and retained allocation destinations with auto.
 power/shared-threads|showcase|run||expected/power-shared-threads.stdout|Isolated workers, joined results, logging, and Mutex-coordinated shared state.
 power/threads|showcase|run||expected/power-threads.stdout|Square two copied batches and combine their sums.
+power/log-analyzer|showcase|run|../../data/http-status.log ../../data/http-status.log|expected/power-log-analyzer.stdout|Combine status counts from file workers.
 power/word-count-summary|showcase|run|../../data/docs-words.txt|expected/power-word-count-summary.stdout|Task-oriented file and collection tutorial.
 magic/compile-time|showcase|run||expected/magic-compile-time.stdout|Build array setup code incrementally from one compile-time table.
 magic/decorators|showcase|run||expected/magic-decorators.stdout|Trace a function's entry and exit.
+magic/ffi-boundary|showcase|run||expected/magic-ffi-boundary.stdout|Search a native index and propagate callback errors after bsearch returns.
 magic/file-policy|showcase|run|../../../examples/magic/policy.xlisp|expected/magic-file-policy.stdout|Inline Lisp policy with inferred native bindings and typed results.
 magic/imported-macros|showcase|run||expected/magic-imported-macros.stdout|Imported x2c macros with a shared meta function helper.
 magic/keywords|showcase|run||expected/magic-keywords.stdout|Release a mutex when an exception leaves a block.
@@ -97,6 +99,7 @@ apps/notes/bench/notes-database|probe|none||-|Shared database support for option
 apps/notes/bench/threaded-notes|probe|none||-|Optional Notes comparison with one database thread.
 apps/native-functions/host|optional|none||-|Build with --export-runtime and pass examples/apps/native-functions/math.x.
 apps/native-functions/math|optional|none||-|Module compiled and loaded by the native-functions host.
+apps/task-gateway|showcase|run||expected/apps-task-gateway.stdout|Serve queued jobs over HTTP and check timeout and shutdown on loopback.
 apps/notes/notes|optional|none||-|SQLite-backed notes server; make -C examples/apps/notes check.
 
 love/two-kinds|showcase|run||expected/love-two-kinds.stdout|Gallery: canonical values versus objects with identity.

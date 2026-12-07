@@ -1,26 +1,30 @@
 /*  shared-threads.x -- isolated workers with shared coordinated state */
 
+#include "system-macros.x"
+
 typedef struct Work {
   String name;
   int iterations;
   int *counter;
   Mutex mutex;
-  Scope output;
 } Work;
 
 int main(void) {
   int counter = 0;
-  Mutex mutex = Mutex.new();
+  Mutex mutex = auto Mutex.new();
 
   List events = nil;
   Logger logger = Logger.new(<info>);
+  defer logger.free();
   logger.add_memory_sink(&events);
   Logger previous = log_set_global_logger(logger);
 
-  Work alpha = { "alpha", 1000, &counter, mutex, Scope.child() };
-  Work beta = { "beta", 1000, &counter, mutex, Scope.child() };
-  Thread alpha_thread = Thread.start_raw(count, &alpha, sizeof(alpha));
-  Thread beta_thread = Thread.start_raw(count, &beta, sizeof(beta));
+  defer log_set_global_logger(previous);
+
+  Work alpha = { "alpha", 1000, &counter, mutex };
+  Work beta = { "beta", 1000, &counter, mutex };
+  Thread alpha_thread = auto Thread.start_raw_exported(count, &alpha, sizeof(alpha));
+  Thread beta_thread = auto Thread.start_raw_exported(count, &beta, sizeof(beta));
 
   Map alpha_result = alpha_thread.join();
   Map beta_result = beta_thread.join();
@@ -33,11 +37,6 @@ int main(void) {
          alpha_result[<name>].string() == alpha.name &&
          beta_result[<name>].string() == beta.name ? "yes" : "no");
 
-  log_set_global_logger(previous);
-  alpha_thread.free();
-  beta_thread.free();
-  logger.free();
-  mutex.free();
   return 0;
 }
 
@@ -51,9 +50,7 @@ static Var count(const void *input, size_t input_size) {
     List garbage = %(iteration $i scratch $scratch);
     (void) garbage;
 
-    work.mutex.lock();
-    (*work.counter)++;
-    work.mutex.unlock();
+    $lock(work.mutex) { (*work.counter)++; }
   }
 
   String message = %"$(work.name) complete";
@@ -62,7 +59,5 @@ static Var count(const void *input, size_t input_size) {
     name: work.name,
     message: message
   };
-  Scope output = work.output;
-  result.move_to(&output);
   return result;
 }

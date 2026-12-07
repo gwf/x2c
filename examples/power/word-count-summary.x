@@ -12,12 +12,10 @@ int main(int argc, char **argv) {
 
     try {
       auto File input = File.open(argv[1], "r");
-      foreach (String line in input) {
+      foreach (Buffer line in input) {
         lines++;
-        foreach (String word in line.lower().words()) {
-          Var old;
-          long count = counts.try_get(word, old) ? old.integer() : 0;
-          counts[word] = count + 1;
+        foreach (String word in line.str().lower().words()) {
+          counts[word] += 1;
           words++;
         }
       }

@@ -30,6 +30,12 @@ The [book's language guide](../docs/src/SUMMARY.md) supplies the full rules,
 including source organization and optional indentation syntax. The Love,
 Power, and Magic examples below explore individual features in more detail.
 
+## Three complete examples
+
+- [Task gateway](apps/task-gateway.x) serves queued jobs using HTTP tasks. Its loopback client checks delivery, timeout, and shutdown.
+- [Log analyzer](power/log-analyzer.x) reads HTTP status codes in parallel and combines the counts. Pass one or more files such as `examples/data/http-status.log`.
+- [Native index](magic/ffi-boundary.x) uses C's `bsearch` and reports a comparator error after the native call returns.
+
 ## Love: values, data, and methods
 
 - [Values](love/values.x): runtime-generic functions and contained-type inspection.

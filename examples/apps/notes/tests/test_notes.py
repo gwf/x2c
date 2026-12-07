@@ -43,7 +43,7 @@ def request(port, method, path, body=None, expected=200, raw=False):
 
 
 @contextlib.contextmanager
-def running(binary, store, directory):
+def running(binary, store, directory, mode="threads"):
     with socket.socket() as available:
         available.bind(("127.0.0.1", 0))
         port = available.getsockname()[1]
@@ -51,7 +51,7 @@ def running(binary, store, directory):
     with log_path.open("a") as log:
         process = subprocess.Popen([
             str(binary), "--host", "127.0.0.1", "--port", str(port),
-            "--workers", "4", "--store", str(store),
+            "--mode", mode, "--workers", "4", "--store", str(store),
             "--public", str(PUBLIC),
         ], cwd=ROOT, stdout=log, stderr=log)
         try:
@@ -191,7 +191,7 @@ def check_startup(binary, directory):
     for arguments in (["--bad-option"], ["--port", "-1"],
                       ["--port", "65536"], ["--port", "abc"],
                       ["--workers", "0"], ["--workers", "1025"],
-                      ["--workers", "abc"]):
+                      ["--workers", "abc"], ["--mode", "other"]):
         result = subprocess.run([str(binary), "--store", str(store), *arguments],
                                 cwd=ROOT, capture_output=True, text=True,
                                 timeout=5)
@@ -223,7 +223,7 @@ def main():
         with running(binary, store, directory) as port:
             expected = check_api(port)
         assert store.is_file(), "notes did not persist a store file"
-        with running(binary, store, directory) as port:
+        with running(binary, store, directory, mode="tasks") as port:
             actual = request(port, "GET", "/api/notes")
             assert {note["id"]: note for note in actual} == {
                 note["id"]: note for note in expected}, "notes changed after restart"

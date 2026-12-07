@@ -3,6 +3,8 @@
     The image goes to mandelbrot.ppm in the working directory, or to the
     path given as the first argument.
 */
+#pragma x2c strict-regions
+
 
 #include "system-macros.x"
 #include <math.h>
@@ -10,35 +12,23 @@
 
 static const int nworkers = 10, width = 960, height = 540, maxits = 5000;
 
-typedef struct Job {
-  int worker;
-  ArrayDbl pixels;
-} *Job;
-
 int main(int argc, char **argv) {
   auto {
     String path = argc > 1 ? argv[1] : "mandelbrot.ppm";
     ArrayDbl pixels = [];
     pixels.append(NULL, width * height);
-    Array threads = [];
-    for (int worker = 0; worker < nworkers; worker++) {
-      struct Job job = { worker, pixels };
-      threads.push(Thread.start_raw(render, &job, sizeof(job)));
-    }
-    for (int worker = 0; worker < nworkers; worker++) {
-      Thread thread = threads[worker];
-      thread.join();
-      thread.free();
-    }
+    Array jobs = [];
+    for (int worker = 0; worker < nworkers; worker++)
+      jobs.push(%!() => render(pixels, worker));
+    Thread.run(jobs);
     write_image(path, _rgb(pixels));
     puts(%"wrote $path");
   }
   return 0;
 }
 
-static Var render(const void *input, size_t ignored) {
-  const Job job = (Job) input;
-  for (int y = job.worker; y < height; y += nworkers) {
+static void render(ArrayDbl pixels, int worker) {
+  for (int y = worker; y < height; y += nworkers) {
     double unit_y = 2.0 * y / (height - 1) - 1.0;
     double cy = 0.131825904205330 + 5e-8 * height / width * unit_y;
     for (int x = 0; x < width; x++) {
@@ -57,10 +47,9 @@ static Var render(const void *input, size_t ignored) {
         double magnitude = 0.5 * log(zx * zx + zy * zy);
         smooth = iter + 1.0 - log(magnitude) / log(2.0);
       }
-      job.pixels[y * width + x] = smooth;
+      pixels[y * width + x] = smooth;
     }
   }
-  return void;
 }
 
 static ArrayChar _rgb(ArrayDbl pixels) {
