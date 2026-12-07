@@ -26,7 +26,6 @@ struct Batch {
   Client *clients;
   Logger logger;
   Pool parent;
-  Scope owner;
   int count, record, fail;
   double stop_at;
   char *expected;
@@ -43,7 +42,7 @@ int main(int argc, char **argv) {
     auto { return run(argc, argv); }
   }
   catch %(?cause *detail): {
-    Stderr.printf("inprocess-notes: %s %s\n", cause, detail);
+    Stderr.printf("inprocess-notes: %s %s\n", cause, detail.repr());
     return 1;
   }
 }
@@ -60,7 +59,7 @@ static int run(int argc, char **argv) {
   if (count < 1 || count > 1024 || warmup < 0 || duration <= 0)
     raise %(bad-arg (operation "benchmark dimensions"));
   struct Batch batch = {.app = Notes.new(), .parent = Pool.current(),
-    .owner = *Scope.top(), .count = count, .fail = fail};
+    .count = count, .fail = fail};
   batch.clients = xcalloc(count, sizeof(Client));
   defer close_batch(&batch);
   batch.app.path = argv[2];
@@ -73,21 +72,18 @@ static int run(int argc, char **argv) {
     Client *client = &batch.clients[i];
     client.batch = &batch;
     client.index = i;
-    client.job.reply = Channel.new(<symbol>, 1);
+    client.job.reply = Channel.new(<p48>, 1);
   }
   Client *first = &batch.clients[0];
   call(first, <open>, NULL);
-  clear_request(first);
   if (prepare) {
     populate(first);
     puts("prepared,1000");
     return 0;
   }
-  call(first, <get>, %("1"));
-  String expected = render(first);
+  String expected = render(first, call(first, <get>, %("1")));
   batch.expected_size = expected.len();
-  batch.expected = Scope.memdup_in(&batch.owner, expected, expected.len() + 1);
-  clear_request(first);
+  batch.expected = Scope.memdup_in(Scope.top(), expected, expected.len() + 1);
   Array jobs = [];
   for (int i = 0; i < count; i++) {
     batch.clients[i].job.arguments = %("1");
@@ -120,7 +116,7 @@ static void close_batch(Batch *batch) {
     if (batch.app.database) batch.app.database.free();
     for (int i = 0; i < batch.count; i++) {
       Client *client = &batch.clients[i];
-      clear_request(client);
+      Pool.release(client.job.pool);
       if (client.job.reply) client.job.reply.free();
       free(client.latencies);
     }
@@ -129,35 +125,22 @@ static void close_batch(Batch *batch) {
   }
 }
 
-static void clear_request(Client *client) {
-  Scope.destroy(client.job.output);
-  client.job.output = NULL;
-  Pool.release(client.job.pool);
-  client.job.pool = NULL;
-  client.job.result = void;
-  client.job.detail = NULL;
-}
-
-static void call(Client *client, Symbol operation, List arguments) {
+static Var call(Client *client, Symbol operation, List arguments) {
   NotesRequest *job = &client.job;
-  job.output = Scope.new();
-  job.pool = client.batch.parent.retain_named("Notes request");
+  /* A cancelled client can leave an accepted job in the database queue.
+     The batch retains its pool through the next request or the final drain. */
+  Pool next = client.batch.parent.retain_named("Notes request");
+  Pool.release(job.pool);
+  job.pool = next;
   job.operation = operation;
   job.arguments = arguments;
-  job.cause = 0;
-  job.result = void;
   client.batch.app.requests.send(Var.new(<p48>, job));
-  if (job.reply.receive() is void)
-    raise %(invariant (operation "Notes reply closed"));
-  if (job.cause) Error.raise(job.cause, job.detail);
+  return Notes.receive_reply(job.reply);
 }
 
-static String render(Client *client) {
-  Scope.push(&client.job.output);
-  defer Scope.pop();
+static String render(Client *client, List row) {
   Pool previous = x2c_pool_exchange(client.job.pool);
   defer x2c_pool_exchange(previous);
-  List row = client.job.result;
   if (!row) raise %(invariant (operation "Notes fixture row missing"));
   Var note = Notes.note_json(row);
   return note.json();
@@ -168,14 +151,18 @@ static void client_loop(Client *client) {
   Symbol operation = batch.fail && !client.index ? <invalid> : <get>;
   while (seconds(CLOCK_MONOTONIC) < batch.stop_at) {
     double start = seconds(CLOCK_MONOTONIC);
-    call(client, operation, client.job.arguments);
-    String encoded = render(client);
-    if (encoded.len() != batch.expected_size ||
-        memcmp(encoded, batch.expected, batch.expected_size))
-      raise %(invariant (operation "Notes response differs"));
-    batch.logger.info(<http>, %(status 200), %(path "/api/notes/1"));
-    size_t bytes = encoded.len();
-    clear_request(client);
+    size_t bytes;
+    auto {
+      List row = call(client, operation, client.job.arguments);
+      String encoded = render(client, row);
+      if (encoded.len() != batch.expected_size ||
+          memcmp(encoded, batch.expected, batch.expected_size))
+        raise %(invariant (operation "Notes response differs"));
+      batch.logger.info(<http>, %(status 200), %(path "/api/notes/1"));
+      bytes = encoded.len();
+    }
+    Pool.release(client.job.pool);
+    client.job.pool = NULL;
     double elapsed = seconds(CLOCK_MONOTONIC) - start;
     if (batch.record) {
       record(client, elapsed);
@@ -203,9 +190,9 @@ static int failure_run(Batch *batch, Array jobs, int task) {
 
 static void populate(Client *client) {
   for (int i = 1; i <= 1000; i++) {
+    Context local = auto Context.open_isolated();
     String title = String.printf("Note %04d", i);
     call(client, <create>, $(title, "hello", "[\"work\"]", 1700000000, 1700000000));
-    clear_request(client);
   }
 }
 
