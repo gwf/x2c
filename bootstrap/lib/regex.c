@@ -1435,6 +1435,8 @@ static RegexCapture _whole(RegexMatch found){
   return Var_regexcapture(List_car(found));
 }
 
+Buffer Buffer_write_len(Buffer, const char *, size_t);
+
 Buffer String_write_str(String, Buffer);
 
 List x2c_func_reference_type(Func, unsigned, unsigned);
@@ -1462,7 +1464,8 @@ static String _rebuild(Regex r, String subject, int all, Func fn, String replace
     {
       int cursor = 0;
       for(RegexMatch found = _search(r, subject, 0);  List_truth(found);  found = all ? _next(r, subject, found) : NULL){
-        String_write_str(String_getslice(subject, x2c_slice_bound(cursor), x2c_slice_bound(RegexCapture_start(_whole(found))), 1), out);
+        int length = RegexCapture_start(_whole(found)) - cursor;
+        if(length > 0) Buffer_write_len(out, subject + cursor, length);
         if(callback) String_write_str(Var_str(({
           Func _x2c_gensym_macro_function_0 = fn;  FuncArg _x2c_gensym_macro_storage_0[1];  if(List_truth(x2c_func_reference_type(_x2c_gensym_macro_function_0, 1, 0))) _x2c_gensym_macro_storage_0[0] = FuncArg_reference(&(found), _17);  else _x2c_gensym_macro_storage_0[0] = FuncArg_value(List_var(found));  Func_apply(_x2c_gensym_macro_function_0, 1, _x2c_gensym_macro_storage_0);
         }
@@ -1470,7 +1473,8 @@ static String _rebuild(Regex r, String subject, int all, Func fn, String replace
         else _expand(out, found, replacement);
         cursor = RegexCapture_end(_whole(found));
       }
-      String_write_str(String_getslice(subject, x2c_slice_bound(cursor), (-2147483647 - 1), 1), out);
+      int length = String_len(subject) - cursor;
+      if(length > 0) Buffer_write_len(out, subject + cursor, length);
       {
         String _x2c_gensym_return_value_10 = Buffer_str(out);
         {

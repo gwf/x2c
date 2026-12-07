@@ -8,6 +8,7 @@
 #include "x2c.h"
 #include "private-keywords.h"
 #include "tokenizer.h"
+#include "typed-map.h"
 #include "ast.h"
 #include "type.h"
 #include "logger.h"
@@ -33,7 +34,8 @@ typedef struct ModuleSource{
 * ModuleSource;
 
 typedef struct GenNames{
-  Map counters, adapters, file_scope_owners;
+  MapStringInt counters;
+  Map adapters, file_scope_owners;
   int next_binding, issued;
 }
 * GenNames;
@@ -177,7 +179,7 @@ typedef struct SymTxn{
   int scope_index, next_binding, active;
   String initializer_name;
   String shutdown_name;
-  Map counters;
+  MapStringInt counters;
   int local_macro_names, mark, meta_group_size, ancestors, placements;
   SymScope scope;
   Map statics, binding_facts;

@@ -2109,6 +2109,8 @@ void Sym_drop(Sym s, Map map, Var key){
   Map_del(map, key);
 }
 
+MapStringInt MapStringInt_copy(MapStringInt);
+
 SymTxn Compiler_begin_semantic_transaction(Compiler c){
   if(! _init_guard_) _file_init_();
   SymTxn transaction ={
@@ -2123,7 +2125,7 @@ SymTxn Compiler_begin_semantic_transaction(Compiler c){
     transaction.source_capture = c -> source_capture;
     transaction.source_capture_length = Array_len(c -> source_capture);
   }
-  c -> names -> counters = Map_copy(c -> names -> counters);
+  c -> names -> counters = MapStringInt_copy(c -> names -> counters);
   c -> sym -> transactions ++;
   transaction.active = 1;
   return transaction;
@@ -2153,13 +2155,15 @@ int Sym_transacting(Sym s){
 
 void SymTxn_commit(SymTxn * s);
 
+MapStringInt MapStringInt_merge(MapStringInt, MapStringInt);
+
 void SymTxn_commit_transient(SymTxn * s){
   if(! _init_guard_) _file_init_();
   Compiler c =(* s).c;
-  Map counters = c -> names -> counters;
+  MapStringInt counters = c -> names -> counters;
   SymTxn_commit(&((* s)));
   c -> names -> counters =(* s).counters;
-  Map_merge((* s).counters, counters);
+  MapStringInt_merge((* s).counters, counters);
 }
 
 void SymTxn_commit(SymTxn * s){

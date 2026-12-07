@@ -58,6 +58,8 @@ String Path_read_text(Path path);
 
 void Path_write_text(Path path, String text);
 
+void Path_write_buffer(Path path, Buffer buf);
+
 Path Path_temp_dir(void);
 
 Path Path_join(Path base, List names);

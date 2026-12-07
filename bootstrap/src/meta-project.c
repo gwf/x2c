@@ -1884,6 +1884,8 @@ static List _cc_flags(void){
   return _103;
 }
 
+void Path_write_buffer(Path, Buffer);
+
 static List _write_manifest(Helper * h, String failure){
   List manifest =({
     Var _x2c_gensym_literal_part_55 = List_var(cons(_104, cons(List_var(Array_list((* h).groups)), NULL)));  Var _x2c_gensym_literal_part_56 = List_var(cons(_105, cons(List_var(Array_list((* h).failures)), NULL)));  Var _x2c_gensym_literal_part_57 = List_var(cons(_106, cons(String_truth(failure) ? String_var(failure) : String_var(_77), NULL)));  Var _x2c_gensym_literal_part_58 = List_var(cons(_107, cons(List_var(_digests((* h).deps)), NULL)));  Var _x2c_gensym_literal_part_59 = List_var(cons(_108, cons(int_var(!(* h).uncovered), NULL)));  cons(_x2c_gensym_literal_part_55, cons(_x2c_gensym_literal_part_56, cons(_x2c_gensym_literal_part_57, cons(_x2c_gensym_literal_part_58, cons(_x2c_gensym_literal_part_59, NULL)))));
@@ -1904,7 +1906,7 @@ static List _write_manifest(Helper * h, String failure){
     x2c_cleanup_push(& _x2c_gensym_defer_record_11);
     {
       Buffer_write_datum(out, List_var(manifest), 0);
-      Path_write_text(String_join(NULL, cons(String_var((* h).directory), cons(String_var(_109), NULL))), Buffer_str(out));
+      Path_write_buffer(String_join(NULL, cons(String_var((* h).directory), cons(String_var(_109), NULL))), out);
       {
         List _x2c_gensym_return_value_5 = manifest;
         {

@@ -4861,14 +4861,20 @@ static List f9_expansion____introduced_binding(Compiler c, String source, Token 
   return Sym_introduce(c -> sym, root ? f9_expansion____file_scope_name(c, root, source) : Compiler_fresh_name(c, String_join(NULL, cons(String_var(_399), cons(String_var(source), NULL)))));
 }
 
+int MapStringInt_getdefault(MapStringInt, String, int);
+
+int MapStringInt_setindex(MapStringInt, String, int);
+
 static String f9_expansion____file_scope_name(Compiler c, Token root, String source){
   String key =({
     Var _x2c_gensym_literal_part_80 = String_var(f9_expansion____scope_owner(c));  String_join(NULL, cons(String_var(_400), cons(_x2c_gensym_literal_part_80, cons(String_var(_401), cons(String_var(int_str(root -> pos)), cons(String_var(_401), cons(String_var(source), NULL)))))));
   }
   );
-  Var stored;
-  int count = Var_int(Var_convert_at(Map_try_get(c -> names -> counters, String_var(key), &(stored)) ? stored : int_var(0), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../src/macros/expansion.x",.function = "f9_expansion____file_scope_name",.line = 364}; & _x2c_gensym_error_site_2; })));
-  Map_setindex(c -> names -> counters, String_var(key), int_var(count + 1));
+  int count = MapStringInt_getdefault(c -> names -> counters, key, 0);
+  ({
+    MapStringInt _x2c_gensym_protocol_arg_0 = c -> names -> counters;  String _x2c_gensym_protocol_arg_1 = key;  int _x2c_gensym_protocol_arg_2 = count + 1;  MapStringInt_setindex(_x2c_gensym_protocol_arg_0, _x2c_gensym_protocol_arg_1, _x2c_gensym_protocol_arg_2);
+  }
+  );
   c -> names -> issued ++;
   String digest = String_printf(_402, String_hash(String_join(NULL, cons(String_var(key), cons(String_var(_401), cons(String_var(int_str(count)), NULL))))));
   return String_join(NULL, cons(String_var(_403), cons(String_var(source), cons(String_var(_185), cons(String_var(digest), NULL)))));
@@ -6128,7 +6134,7 @@ static List f8_rewrites____skeleton(List lowered, Array outputs){
       }
       int refused = 0;  List skeleton = f8_rewrites____marked(lowered, outputs, found, &(refused)); {
         int count;  Array _x2c_gensym_macro_object_43 = found;  int _x2c_gensym_macro_cursor_50 = 0;  Var _x2c_gensym_macro_cursor_output_43;  while(Array_try_next(_x2c_gensym_macro_object_43, &(_x2c_gensym_macro_cursor_50), &(_x2c_gensym_macro_cursor_output_43))){
-          count = Var_int(Var_convert_at(_x2c_gensym_macro_cursor_output_43, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../src/macros/rewrites.x",.function = "f8_rewrites____skeleton",.line = 582}; & _x2c_gensym_error_site_3; })));  if(count != 1) refused = 1;
+          count = Var_int(Var_convert_at(_x2c_gensym_macro_cursor_output_43, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../src/macros/rewrites.x",.function = "f8_rewrites____skeleton",.line = 582}; & _x2c_gensym_error_site_2; })));  if(count != 1) refused = 1;
         }
 
       }
@@ -6217,7 +6223,7 @@ static List f8_rewrites____fill_values(Compiler c, List prepared, Array values){
                 List _x2c_gensym_macro_cursor_52 = _x2c_gensym_macro_object_44;
                 Var _x2c_gensym_macro_cursor_output_44;
                 while(List_try_next(_x2c_gensym_macro_object_44, &(_x2c_gensym_macro_cursor_52), &(_x2c_gensym_macro_cursor_output_44))){
-                  slot = Var_int(Var_convert_at(_x2c_gensym_macro_cursor_output_44, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../src/macros/rewrites.x",.function = "f8_rewrites____fill_values",.line = 606}; & _x2c_gensym_error_site_4; })));
+                  slot = Var_int(Var_convert_at(_x2c_gensym_macro_cursor_output_44, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../src/macros/rewrites.x",.function = "f8_rewrites____fill_values",.line = 606}; & _x2c_gensym_error_site_3; })));
                   Array_setindex(lowered, slot, List_var(Compiler_normalize(c, Var_list_payload(Array_getindex(values, slot)))));
                 }
 
@@ -6947,7 +6953,7 @@ static String f20_invocations_captures____invoked_spelling(List definition, Toke
 }
 
 static List f20_invocations_captures____argument_row(Compiler c, List hole, Symbol kind, int before_entries){
-  int sequence = Var_int(Var_convert_at(List_assoc(hole, Symbol_var(1317592723658)), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../src/macros/invocations/captures.x",.function = "f20_invocations_captures____argument_row",.line = 68}; & _x2c_gensym_error_site_5; })));
+  int sequence = Var_int(Var_convert_at(List_assoc(hole, Symbol_var(1317592723658)), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../src/macros/invocations/captures.x",.function = "f20_invocations_captures____argument_row",.line = 68}; & _x2c_gensym_error_site_4; })));
   Array captured = Array_new();
   if(Compiler_peek(c, 0) != 83 && !(before_entries && Compiler_at_map_entry(c))) while(1){
     f20_invocations_captures____row_directives(c, kind, captured);
@@ -8088,8 +8094,8 @@ List Compiler_try_parse_method_macro(Compiler c, List receiver, Token start, Tok
     c -> method_receiver = Var_list_payload(_capture_source(c, List_var(receiver), start, dot));
     c -> method_decorator = definition;
     {
-      static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../src/macros/invocations/expressions.x",.function = "Compiler_try_parse_method_macro",.line = 57};
-      x2c_error_raise_n(& _x2c_gensym_error_site_6, 927181377052998, 0);
+      static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../src/macros/invocations/expressions.x",.function = "Compiler_try_parse_method_macro",.line = 57};
+      x2c_error_raise_n(& _x2c_gensym_error_site_5, 927181377052998, 0);
     }
 
   }
@@ -8112,8 +8118,8 @@ List Compiler_try_parse_static_macro(Compiler c, String spelling, Token start){
   if(start == c -> meta_statement && f23_invocations_expressions____target_follows(c)){
     c -> method_decorator = definition;
     {
-      static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../src/macros/invocations/expressions.x",.function = "Compiler_try_parse_static_macro",.line = 86};
-      x2c_error_raise_n(& _x2c_gensym_error_site_7, 927181377052998, 0);
+      static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../src/macros/invocations/expressions.x",.function = "Compiler_try_parse_static_macro",.line = 86};
+      x2c_error_raise_n(& _x2c_gensym_error_site_6, 927181377052998, 0);
     }
 
   }
@@ -8912,7 +8918,7 @@ List Compiler_lift_meta_expression(Compiler c, Var value, Token invocation){
 }
 
 static Var f9_templates____slot_value(Compiler c, List slot){
-  int splice = Var_int(Var_convert_at(List_cadr(slot), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../src/macros/templates.x",.function = "f9_templates____slot_value",.line = 196}; & _x2c_gensym_error_site_8; })));
+  int splice = Var_int(Var_convert_at(List_cadr(slot), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../src/macros/templates.x",.function = "f9_templates____slot_value",.line = 196}; & _x2c_gensym_error_site_7; })));
   Var form = List_caddr(slot);
   Token invocation = Var_token(List_getindex(Var_list(List_car(c -> macro_stack)), 3));
   Var required = List_assoc(slot, Symbol_var(7659244923112));
@@ -10389,7 +10395,7 @@ static int f7_aliases____same_scope(Compiler c, List entry){
       case 9224498584260616520ULL :{if(_x2c_gensym_match_expr_82 && _x2c_gensym_match_expr_82 ->car.u64 == 9224498584260616520ULL){return ! c -> alias_level && Sym_at_file_scope(c -> sym);  break;}} case 9224498222603538760ULL :{List _x2c_gensym_match_at_305, _x2c_gensym_match_at_306; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_82 && _x2c_gensym_match_expr_82 ->car.u64 == 9224498222603538760ULL &&(_x2c_gensym_match_at_305 = _x2c_gensym_match_expr_82 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_305 ->car, 1) && Var_is(_x2c_gensym_match_at_305 -> car, 3453797) &&(_x2c_gensym_match_at_306 = _x2c_gensym_match_at_305 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_306 ->car, 1) && Var_is(_x2c_gensym_match_at_306 -> car, 3453797)){{
         Var depth;  depth = x2c_match_value_0;  Var level;  level = x2c_match_value_1; {
           Var _x2c_gensym_match_value_15 = depth;  Var _x2c_gensym_match_value_16 = level; {
-            int depth = Var_int(Var_convert_at(_x2c_gensym_match_value_15, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____same_scope",.line = 348}; & _x2c_gensym_error_site_9; })));  int level = Var_int(Var_convert_at(_x2c_gensym_match_value_16, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____same_scope",.line = 348}; & _x2c_gensym_error_site_10; })));  return depth == Sym_scope_count(c -> sym) && level == c -> alias_level;
+            int depth = Var_int(Var_convert_at(_x2c_gensym_match_value_15, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____same_scope",.line = 348}; & _x2c_gensym_error_site_8; })));  int level = Var_int(Var_convert_at(_x2c_gensym_match_value_16, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____same_scope",.line = 348}; & _x2c_gensym_error_site_9; })));  return depth == Sym_scope_count(c -> sym) && level == c -> alias_level;
           }
 
         }
@@ -10454,8 +10460,8 @@ static int f7_aliases____inner_entry(List inner, List outer){
       Var _x2c_gensym_match_value_17 = depth;
       Var _x2c_gensym_match_value_18 = level;
       {
-        int depth = Var_int(Var_convert_at(_x2c_gensym_match_value_17, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____inner_entry",.line = 403}; & _x2c_gensym_error_site_11; })));
-        int level = Var_int(Var_convert_at(_x2c_gensym_match_value_18, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____inner_entry",.line = 403}; & _x2c_gensym_error_site_12; })));
+        int depth = Var_int(Var_convert_at(_x2c_gensym_match_value_17, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____inner_entry",.line = 403}; & _x2c_gensym_error_site_10; })));
+        int level = Var_int(Var_convert_at(_x2c_gensym_match_value_18, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____inner_entry",.line = 403}; & _x2c_gensym_error_site_11; })));
         {
           List _x2c_gensym_match_expr_85 = outer;
           {List _x2c_gensym_match_at_314, _x2c_gensym_match_at_315; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_85 && _x2c_gensym_match_expr_85 ->car.u64 == 9224498222603538760ULL &&(_x2c_gensym_match_at_314 = _x2c_gensym_match_expr_85 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_314 ->car, 1) && Var_is(_x2c_gensym_match_at_314 -> car, 3453797) &&(_x2c_gensym_match_at_315 = _x2c_gensym_match_at_314 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_315 ->car, 1) && Var_is(_x2c_gensym_match_at_315 -> car, 3453797)){
@@ -10466,8 +10472,8 @@ static int f7_aliases____inner_entry(List inner, List outer){
             Var _x2c_gensym_match_value_19 = prior_depth;
             Var _x2c_gensym_match_value_20 = prior_level;
             {
-              int prior_depth = Var_int(Var_convert_at(_x2c_gensym_match_value_19, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____inner_entry",.line = 403}; & _x2c_gensym_error_site_13; })));
-              int prior_level = Var_int(Var_convert_at(_x2c_gensym_match_value_20, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____inner_entry",.line = 403}; & _x2c_gensym_error_site_14; })));
+              int prior_depth = Var_int(Var_convert_at(_x2c_gensym_match_value_19, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____inner_entry",.line = 403}; & _x2c_gensym_error_site_12; })));
+              int prior_level = Var_int(Var_convert_at(_x2c_gensym_match_value_20, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____inner_entry",.line = 403}; & _x2c_gensym_error_site_13; })));
               return depth > prior_depth ||(depth == prior_depth && level > prior_level);
             }
 
@@ -10648,7 +10654,7 @@ static List f7_aliases____visible(Compiler c, Map table, Var key, List entry, in
     expression = x2c_match_value_1;
     Var _x2c_gensym_match_value_21 = depth;
     {
-      int depth = Var_int(Var_convert_at(_x2c_gensym_match_value_21, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_15 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____visible",.line = 507}; & _x2c_gensym_error_site_15; })));
+      int depth = Var_int(Var_convert_at(_x2c_gensym_match_value_21, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_14 = {.file = "../../src/macros/aliases.x",.function = "f7_aliases____visible",.line = 507}; & _x2c_gensym_error_site_14; })));
       if(depth > scope) return Var_list_payload(expression);
     }
 

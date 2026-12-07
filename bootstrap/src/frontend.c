@@ -890,7 +890,7 @@ static String _read_input(Compiler c){
 static String _unreadable(Compiler c, String filename, Symbol cause, List detail){
   String reason = Var_as_string(List_assoc(detail, Symbol_var(1218550748)));
   if(! String_truth(reason) && cause == 1358596898646632) reason = _14;
-  long error = Var_long_at(String_truth(reason) ? int_var(0) : List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/frontend.x",.function = "_unreadable",.line = 444}; & _x2c_gensym_error_site_0; }));
+  long error = Var_long_at(String_truth(reason) ? int_var(0) : List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/frontend.x",.function = "_unreadable",.line = 445}; & _x2c_gensym_error_site_0; }));
   if(! String_truth(reason)) reason = String_new(strerror((int) error));
   Compiler_report_error(c, 306819428, String_join(NULL, cons(String_var(_15), cons(String_var(filename), cons(String_var(_16), cons(String_var(reason), NULL))))), NULL, NULL);
 }
@@ -911,6 +911,8 @@ static int _source_lines(String text){
   return lines;
 }
 
+MapStringInt MapStringInt_copy(MapStringInt);
+
 static Map _preprocess_input(Frontend frontend, ParsedUnit * unit){
   Compiler c =(* unit).compiler;
   CliRequest request = frontend -> request;
@@ -929,8 +931,8 @@ static Map _preprocess_input(Frontend frontend, ParsedUnit * unit){
   _share_session(cpp, c);
   if(request -> live_symbols) Compiler_shallow_parse(cpp, globs);
   else{
-    Map * _x2c_gensym_macro_address_0 = & c -> names -> counters;
-    Map _x2c_gensym_macro_previous_0 = * _x2c_gensym_macro_address_0;
+    MapStringInt * _x2c_gensym_macro_address_0 = & c -> names -> counters;
+    MapStringInt _x2c_gensym_macro_previous_0 = * _x2c_gensym_macro_address_0;
     {
       _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
         0
@@ -944,7 +946,7 @@ static Map _preprocess_input(Frontend frontend, ParsedUnit * unit){
       ;
       x2c_cleanup_push(& _x2c_gensym_defer_record_1);
       {
-        * _x2c_gensym_macro_address_0 = Map_copy(c -> names -> counters);
+        * _x2c_gensym_macro_address_0 = MapStringInt_copy(c -> names -> counters);
         {
           Compiler_shallow_parse(cpp, globs);
         }
@@ -1167,7 +1169,7 @@ static Var _x2c_gensym_func_adapt_0(Func _x2c_gensym_func_binding_0, const FuncA
 
 static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1){
   _x2c_gensym_defer_env_1 * _x2c_gensym_defer_data_1 =(_x2c_gensym_defer_env_1 *) _x2c_gensym_defer_opaque_1;
-  *(*(Map * *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_3) =(*(Map *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_4);
+  *(*(MapStringInt * *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_3) =(*(MapStringInt *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_4);
 }
 
 static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2){

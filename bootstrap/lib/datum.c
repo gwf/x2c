@@ -173,14 +173,14 @@ Buffer Buffer_printf(Buffer, const char *, ...);
 
 size_t Buffer_len(Buffer);
 
-Buffer Buffer_write_len(Buffer, const char *, size_t);
+Buffer Buffer_write_buffer(Buffer, Buffer);
 
 int Buffer_write_datum_frame_with(Buffer out, Buffer body, Var value){
   if(! _init_guard_) _file_init_();
   Buffer_clear(body);
   if(! Buffer_write_datum(body, value, 1)) return 0;
   Buffer_printf(out, "%zu\n", Buffer_len(body));
-  Buffer_write_len(out, body -> content -> bytes, Buffer_len(body));
+  Buffer_write_buffer(out, body);
   return 1;
 }
 

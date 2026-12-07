@@ -804,7 +804,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_0(void)
   _354 = String_var(_353);
   _355 = List_var(NULL);
   _356 = Symbol_var(106239471489226);
-  _357 = int_var(2283);
+  _357 = int_var(2284);
   _358 = String_new("");
   _359 = String_var(_358);
   _360 = String_new("x2c.hole");
@@ -907,7 +907,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_0(void)
   _457 = cons(_449, _456);
   _458 = cons(_443, _457);
   _459 = List_var(_458);
-  _460 = int_var(2348);
+  _460 = int_var(2349);
   _461 = Symbol_var(1544849476362);
   _462 = List_var(_30);
   _463 = cons(_462, NULL);
@@ -1001,7 +1001,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_1(void)
   _548 = cons(_449, NULL);
   _549 = cons(_443, _548);
   _550 = List_var(_549);
-  _551 = int_var(2355);
+  _551 = int_var(2356);
   _552 = Symbol_var(405758822009820);
   _553 = cons(_402, _395);
   _554 = cons(_362, _553);

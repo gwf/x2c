@@ -8,6 +8,7 @@
 #include "x2c.h"
 
 #include "compiler/compiler.h"
+#include "typed-array.h"
 #include "ast-rewrite.h"
 #include "type.h"
 #include "var/var.h"
@@ -47,15 +48,15 @@ static int _init_guard_ = 0;
 
 __attribute__((constructor, noinline, cold)) static void _file_init_(void);
 
-static List _header_cache(Compiler c, List header, Array ids, String prefix, String guard_name, String initializer_name);
+static List _header_cache(Compiler c, List header, ArrayInt ids, String prefix, String guard_name, String initializer_name);
 
-static List _prelude(HeaderCache * h, Array ids);
+static List _prelude(HeaderCache * h, ArrayInt ids);
 
 static List _entries(HeaderCache * h, List header, List prelude);
 
 static List _cache_refs(List node, Map bindings, int * replaced);
 
-static List _source_cache(Compiler c, List source, Array ids, Map bindings, StaticQueue * statics);
+static List _source_cache(Compiler c, List source, ArrayInt ids, Map bindings, StaticQueue * statics);
 
 static List _rewrite_statics(Compiler c, List code, StaticQueue * q);
 
@@ -95,9 +96,9 @@ static int _deferred(StaticQueue * q, Array definitions);
 
 static int _reaches_kind(Compiler c, List code, Symbol kind);
 
-static Array _cache_ids(Compiler c, List code);
+static ArrayInt _cache_ids(Compiler c, List code);
 
-static void _collect_ids(Compiler c, List value, List * seen, Array ids);
+static void _collect_ids(Compiler c, List value, List * seen, ArrayInt ids);
 
 static void _add_calls(StaticQueue * q, Array definitions, Symbol area);
 
@@ -105,9 +106,9 @@ static List _helper_call(Compiler c, List helper);
 
 static void _report_cycle(StaticQueue * q);
 
-static Map _cache_bindings(Compiler c, Array ids, String prefix);
+static Map _cache_bindings(Compiler c, ArrayInt ids, String prefix);
 
-static List _slot_declarations(Compiler c, Array ids, Map bindings);
+static List _slot_declarations(Compiler c, ArrayInt ids, Map bindings);
 
 static List _cache_initializer(Compiler c, int id, Map bindings, int header);
 
@@ -397,7 +398,7 @@ List Compiler_setup_cache_init(Compiler c, List header, List source, String pref
   }
   ;
   header = _rewrite_statics(c, header, &(statics));
-  Array header_ids = _cache_ids(c, header);
+  ArrayInt header_ids = _cache_ids(c, header);
   Array scan = Array_new();
   Array_push(scan, List_var(source));
   {
@@ -424,8 +425,8 @@ List Compiler_setup_cache_init(Compiler c, List header, List source, String pref
     }
 
   }
-  Array source_ids = _cache_ids(c, Array_list_free(scan));
-  if(Array_truth(header_ids)) header = _header_cache(c, header, header_ids, prefix, guard_name, initializer_name);
+  ArrayInt source_ids = _cache_ids(c, Array_list_free(scan));
+  if(ArrayInt_truth(header_ids)) header = _header_cache(c, header, header_ids, prefix, guard_name, initializer_name);
   Map bindings = _cache_bindings(c, source_ids, NULL);
   source = _source_cache(c, source, source_ids, bindings, &(statics));
   Array_free(statics.initializers);
@@ -566,8 +567,8 @@ List Compiler_initialization_guard(Compiler c, List guard){
 
 List Sym_reference(Sym, List, Type *);
 
-static List _header_cache(Compiler c, List header, Array ids, String prefix, String guard_name, String initializer_name){
-  if(! Array_truth(ids)) return header;
+static List _header_cache(Compiler c, List header, ArrayInt ids, String prefix, String guard_name, String initializer_name){
+  if(! ArrayInt_truth(ids)) return header;
   Map bindings = _cache_bindings(c, ids, prefix);
   const Map _x2c_gensym_macro_acquired_0 = bindings;
   {
@@ -605,7 +606,7 @@ List Ast_entry_call(String);
 
 static Type List_type(List);
 
-static List _prelude(HeaderCache * h, Array ids){
+static List _prelude(HeaderCache * h, ArrayInt ids){
   Compiler c =(* h).c;
   Array declarations = Array_new();
   {
@@ -623,11 +624,11 @@ static List _prelude(HeaderCache * h, Array ids){
   Array statements = Array_new();
   {
     int id;
-    Array _x2c_gensym_macro_object_5 = ids;
+    ArrayInt _x2c_gensym_macro_object_5 = ids;
     int _x2c_gensym_macro_cursor_5 = 0;
-    Var _x2c_gensym_macro_cursor_output_4;
-    while(Array_try_next(_x2c_gensym_macro_object_5, &(_x2c_gensym_macro_cursor_5), &(_x2c_gensym_macro_cursor_output_4))){
-      id = Var_int(Var_convert_at(_x2c_gensym_macro_cursor_output_4, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/cache.x",.function = "_prelude",.line = 161}; & _x2c_gensym_error_site_0; })));
+    int _x2c_gensym_macro_cursor_output_4;
+    while(ArrayInt_try_next(_x2c_gensym_macro_object_5, &(_x2c_gensym_macro_cursor_5), &(_x2c_gensym_macro_cursor_output_4))){
+      id = _x2c_gensym_macro_cursor_output_4;
       {
         List statement = _cache_initializer(c, id, (* h).bindings, 1);
         Array_push(statements, List_var(_cache_refs(statement, (* h).bindings, NULL)));
@@ -640,7 +641,7 @@ static List _prelude(HeaderCache * h, Array ids){
   List type = _58;
   body = Compiler_run_once_body(c, Ast_entry_call(_59), (* h).guard, body);
   Array_push(declarations, List_var(Compiler_initializer_function(c, List_type(type), (* h).initializer, body)));
-  Array_free(ids);
+  ArrayInt_free(ids);
   return Array_list_free(declarations);
 }
 
@@ -733,12 +734,12 @@ static List _cache_refs(List node, Map bindings, int * replaced){
   return(void *) _x2c_gensym_macro_rewritten_0 ? Array_list_free(_x2c_gensym_macro_rewritten_0) : _x2c_gensym_macro_original_0;
 }
 
-static List _source_cache(Compiler c, List source, Array ids, Map bindings, StaticQueue * statics){
+static List _source_cache(Compiler c, List source, ArrayInt ids, Map bindings, StaticQueue * statics){
   source = _rewrite_statics(c, source, &((* statics)));
   Symbol deferred_kind = 0;
   if(String_equal(c -> init_fn, _62)) deferred_kind = 1318210446;
   else if(String_equal(c -> init_fn, _63)) deferred_kind = 228262;
-  if(! Array_truth(ids)){
+  if(! ArrayInt_truth(ids)){
     _queue(&((* statics)), deferred_kind);
     return source;
   }
@@ -756,11 +757,11 @@ static List _source_cache(Compiler c, List source, Array ids, Map bindings, Stat
   }
   {
     int id;
-    Array _x2c_gensym_macro_object_9 = ids;
+    ArrayInt _x2c_gensym_macro_object_9 = ids;
     int _x2c_gensym_macro_cursor_10 = 0;
-    Var _x2c_gensym_macro_cursor_output_8;
-    while(Array_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_10), &(_x2c_gensym_macro_cursor_output_8))){
-      id = Var_int(Var_convert_at(_x2c_gensym_macro_cursor_output_8, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../src/cache.x",.function = "_source_cache",.line = 231}; & _x2c_gensym_error_site_1; })));
+    int _x2c_gensym_macro_cursor_output_8;
+    while(ArrayInt_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_10), &(_x2c_gensym_macro_cursor_output_8))){
+      id = _x2c_gensym_macro_cursor_output_8;
       {
         List stmt = _cache_initializer(c, id, bindings, 0);
         int deferred = deferred_kind && _reaches_kind(c, cons(_64, cons(int_var(id), NULL)), deferred_kind);
@@ -793,7 +794,7 @@ static List _source_cache(Compiler c, List source, Array ids, Map bindings, Stat
 
   }
   _queue(&((* statics)), deferred_kind);
-  Array_free(ids);
+  ArrayInt_free(ids);
   return Compiler_place_source_prelude(c, source, Array_list_free(declarations));
 }
 
@@ -1242,67 +1243,48 @@ static int _deferred(StaticQueue * q, Array definitions){
 }
 
 static int _reaches_kind(Compiler c, List code, Symbol kind){
-  Array dependencies = _cache_ids(c, code);  if(! Array_truth(dependencies)) return 0;  int found = 0; {
-    int id;  Array _x2c_gensym_macro_object_23 = dependencies;  int _x2c_gensym_macro_cursor_24 = 0;  Var _x2c_gensym_macro_cursor_output_22;  while(Array_try_next(_x2c_gensym_macro_object_23, &(_x2c_gensym_macro_cursor_24), &(_x2c_gensym_macro_cursor_output_22))){
-      id = Var_int(Var_convert_at(_x2c_gensym_macro_cursor_output_22, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../src/cache.x",.function = "_reaches_kind",.line = 561}; & _x2c_gensym_error_site_2; })));
-      if(x2c_var_equal_lane(Var_car(Array_getindex(c -> id_keys, id)), Symbol_var(kind))){
-        found = 1;
-        break;
+  ArrayInt dependencies = _cache_ids(c, code);  if(! ArrayInt_truth(dependencies)) return 0;  int found = 0; {
+    int id;  ArrayInt _x2c_gensym_macro_object_23 = dependencies;  int _x2c_gensym_macro_cursor_24 = 0;  int _x2c_gensym_macro_cursor_output_22;  while(ArrayInt_try_next(_x2c_gensym_macro_object_23, &(_x2c_gensym_macro_cursor_24), &(_x2c_gensym_macro_cursor_output_22))){
+      id = _x2c_gensym_macro_cursor_output_22;  if(x2c_var_equal_lane(Var_car(Array_getindex(c -> id_keys, id)), Symbol_var(kind))){
+        found = 1;  break;
       }
 
     }
 
   }
-  Array_free(dependencies);
-  return found;
+  ArrayInt_free(dependencies);  return found;
 }
 
-static Array _cache_ids(Compiler c, List code){
+static ArrayInt _cache_ids(Compiler c, List code){
   List seen[4096] ={
     0
   }
-  ;
-  Array ids = Array_new();
-  _collect_ids(c, code, seen, ids);
-  if(! Array_truth(ids)){
-    Array_free(ids);
-    return NULL;
+  ;  ArrayInt ids = ArrayInt_new();  _collect_ids(c, code, seen, ids);  if(! ArrayInt_truth(ids)){
+    ArrayInt_free(ids);  return NULL;
   }
   return ids;
 }
 
-static void _collect_ids(Compiler c, List value, List * seen, Array ids){
-  Array pending = Array_update_n(Array_new(), 1, List_var(cons(List_var(value), NULL)));
-  {
+static void _collect_ids(Compiler c, List value, List * seen, ArrayInt ids){
+  Array pending = Array_update_n(Array_new(), 1, List_var(cons(List_var(value), NULL))); {
     _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_2 ={
       0
     }
-    ;
-    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_2 =(const void *) & pending;
-    X2CCleanup _x2c_gensym_defer_record_1 ={
+    ;  _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_2 =(const void *) & pending;  X2CCleanup _x2c_gensym_defer_record_1 ={
       .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_2
     }
-    ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_1);
-    {
-      Array marked = Array_new();
-      {
+    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_1); {
+      ArrayInt marked = ArrayInt_new(); {
         _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
           0
         }
-        ;
-        _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_1 =(const void *) & marked;
-        X2CCleanup _x2c_gensym_defer_record_2 ={
+        ;  _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_1 =(const void *) & marked;  X2CCleanup _x2c_gensym_defer_record_2 ={
           .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
         }
-        ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_2);
-        {
-          Array_resize(marked, Array_len(c -> id_keys));
-          while(Array_truth(pending)){
-            Var frame = Array_getindex(pending, - 1);
-            if(Var_is_integer(frame)){
-              Array_push(ids, Array_take_last(pending));
+        ;  x2c_cleanup_push(& _x2c_gensym_defer_record_2); {
+          Block_append(ArrayInt_block(marked), NULL, Array_len(c -> id_keys));  while(Array_truth(pending)){
+            Var frame = Array_getindex(pending, - 1);  if(Var_is_integer(frame)){
+              ArrayInt_push(ids, Var_int(Var_convert_at(Array_take_last(pending), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/cache.x",.function = "_collect_ids",.line = 595}; & _x2c_gensym_error_site_0; }))));
               continue;
             }
             List cursor = Var_list_payload(frame);
@@ -1324,9 +1306,12 @@ static void _collect_ids(Compiler c, List value, List * seen, Array ids){
                   Var captured_id;
                   captured_id = x2c_match_value_0;
                   {
-                    int id = Var_int(Var_convert_at(captured_id, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../src/cache.x",.function = "_collect_ids",.line = 609}; & _x2c_gensym_error_site_3; })));
-                    if(! Var_is_null(Array_getindex(marked, id))) continue;
-                    Array_setindex(marked, id, int_var(1));
+                    int id = Var_int(Var_convert_at(captured_id, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../src/cache.x",.function = "_collect_ids",.line = 612}; & _x2c_gensym_error_site_1; })));
+                    if(ArrayInt_getindex(marked, id)) continue;
+                    ({
+                      ArrayInt _x2c_gensym_protocol_arg_0 = marked;  int _x2c_gensym_protocol_arg_1 = id;  int _x2c_gensym_protocol_arg_2 = 1;  ArrayInt_setindex(_x2c_gensym_protocol_arg_0, _x2c_gensym_protocol_arg_1, _x2c_gensym_protocol_arg_2);
+                    }
+                    );
                     Array_push(pending, int_var(id));
                     Array_push(pending, List_var(cons(Array_getindex(c -> id_keys, id), NULL)));
                     continue;
@@ -1423,16 +1408,16 @@ static void _report_cycle(StaticQueue * q){
   Compiler_report_error(c, 6363658, _193, token, Array_list_free(notes));
 }
 
-static Map _cache_bindings(Compiler c, Array ids, String prefix){
+static Map _cache_bindings(Compiler c, ArrayInt ids, String prefix){
   Map bindings = Map_new();
   int slot = 0;
   {
     int id;
-    Array _x2c_gensym_macro_object_27 = ids;
+    ArrayInt _x2c_gensym_macro_object_27 = ids;
     int _x2c_gensym_macro_cursor_28 = 0;
-    Var _x2c_gensym_macro_cursor_output_26;
-    while(Array_try_next(_x2c_gensym_macro_object_27, &(_x2c_gensym_macro_cursor_28), &(_x2c_gensym_macro_cursor_output_26))){
-      id = Var_int(Var_convert_at(_x2c_gensym_macro_cursor_output_26, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../src/cache.x",.function = "_cache_bindings",.line = 666}; & _x2c_gensym_error_site_4; })));
+    int _x2c_gensym_macro_cursor_output_26;
+    while(ArrayInt_try_next(_x2c_gensym_macro_object_27, &(_x2c_gensym_macro_cursor_28), &(_x2c_gensym_macro_cursor_output_26))){
+      id = _x2c_gensym_macro_cursor_output_26;
       {
         String name = String_truth(prefix) ? String_join(NULL, cons(String_var(prefix), cons(String_var(int_str(slot)), NULL))) : String_join(NULL, cons(String_var(_194), cons(String_var(int_str(slot)), NULL)));
         Map_setindex(bindings, int_var(id), List_var(Sym_reference(c -> sym, cons(String_var(name), NULL), NULL)));
@@ -1445,15 +1430,15 @@ static Map _cache_bindings(Compiler c, Array ids, String prefix){
   return bindings;
 }
 
-static List _slot_declarations(Compiler c, Array ids, Map bindings){
+static List _slot_declarations(Compiler c, ArrayInt ids, Map bindings){
   List lists = NULL, strings = NULL, vars = NULL;
   {
     int id;
-    Array _x2c_gensym_macro_object_28 = ids;
+    ArrayInt _x2c_gensym_macro_object_28 = ids;
     int _x2c_gensym_macro_cursor_29 = 0;
-    Var _x2c_gensym_macro_cursor_output_27;
-    while(Array_try_next(_x2c_gensym_macro_object_28, &(_x2c_gensym_macro_cursor_29), &(_x2c_gensym_macro_cursor_output_27))){
-      id = Var_int(Var_convert_at(_x2c_gensym_macro_cursor_output_27, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../src/cache.x",.function = "_slot_declarations",.line = 678}; & _x2c_gensym_error_site_5; })));
+    int _x2c_gensym_macro_cursor_output_27;
+    while(ArrayInt_try_next(_x2c_gensym_macro_object_28, &(_x2c_gensym_macro_cursor_29), &(_x2c_gensym_macro_cursor_output_27))){
+      id = _x2c_gensym_macro_cursor_output_27;
       {
         List binding = Var_list_payload(Map_getindex(bindings, int_var(id)));
         List bound = cons(_29, cons(List_var(binding), _195));
@@ -1567,7 +1552,7 @@ static List _cache_value(Compiler c, List expr, Map bindings){
         Var id;
         id = x2c_match_value_0;
         {
-          List val = Var_list_payload(Array_getindex(c -> id_keys, Var_int(Var_convert_at(id, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../src/cache.x",.function = "_cache_value",.line = 737}; & _x2c_gensym_error_site_6; }))))), reference = expr;
+          List val = Var_list_payload(Array_getindex(c -> id_keys, Var_int(Var_convert_at(id, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../src/cache.x",.function = "_cache_value",.line = 740}; & _x2c_gensym_error_site_2; }))))), reference = expr;
           if(Map_truth(bindings)){
             List binding = Var_list_payload(Map_getindex(bindings, id));
             reference = cons(_61, cons(List_var(binding), NULL));
@@ -1611,7 +1596,7 @@ static Var _x2c_gensym_func_adapt_0(Func _x2c_gensym_func_binding_0, const FuncA
 
 static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1){
   _x2c_gensym_defer_env_1 * _x2c_gensym_defer_data_1 =(_x2c_gensym_defer_env_1 *) _x2c_gensym_defer_opaque_1;
-  Array_cleanup((*(Array *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1));
+  Block_cleanup(ArrayInt_block((*(ArrayInt *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1)));
 }
 
 static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2){

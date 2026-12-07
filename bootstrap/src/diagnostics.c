@@ -990,7 +990,8 @@ static Array _line_starts(Compiler c){
   c -> lines_text = c -> text;
   Array_clear(c -> line_starts);
   Array_push(c -> line_starts, int_var(0));
-  for(char * p = c -> text;  * p;  p ++) if(* p == '\n') Array_push(c -> line_starts, Var_box_long(p + 1 -(char *) c -> text));
+  const char * text = c -> text;
+  for(int i = 0;  text[i];  i ++) if(text[i] == '\n') Array_push(c -> line_starts, int_var(i + 1));
   return c -> line_starts;
 }
 

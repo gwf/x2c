@@ -998,6 +998,20 @@ static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1);
 
 static int _x2c_gensym_string_switch_0(String s);
 
+typedef struct _x2c_gensym_defer_env_2{
+  const void * _x2c_gensym_defer_capture_2;
+}
+_x2c_gensym_defer_env_2;
+
+static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2);
+
+typedef struct _x2c_gensym_defer_env_3{
+  const void * _x2c_gensym_defer_capture_3;
+}
+_x2c_gensym_defer_env_3;
+
+static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3);
+
 __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   x2c_initialize_protocols();
   if(_init_guard_) return;
@@ -1853,21 +1867,55 @@ static void f4_help____print_external_commands(void){
   String libexec = Compiler_home_libexec();
   File manifest = String_truth(libexec) ? fopen(String_join(NULL, cons(String_var(libexec), cons(String_var(_160), NULL))), "r") : NULL;
   if(! manifest) return;
-  char * line = NULL;
-  size_t capacity = 0;
-  while(getline(& line, & capacity, manifest) >= 0){
-    char * maturity = strchr(line, '|');
-    if(! maturity) continue;
-    * maturity ++ = 0;
-    if(CliRequest_is_builtin(line)) continue;
-    char * summary = strchr(maturity, '|');
-    if(! summary) continue;
-    * summary ++ = 0;
-    summary[strcspn(summary, "\r\n")] = 0;
-    printf("  %-12s%s\n", line, summary);
+  {
+    _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_3 ={
+      0
+    }
+    ;
+    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_2 =(const void *) & manifest;
+    X2CCleanup _x2c_gensym_defer_record_2 ={
+      .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_3
+    }
+    ;
+    x2c_cleanup_push(& _x2c_gensym_defer_record_2);
+    {
+      Buffer buffer = Buffer_new(NULL);
+      const Buffer _x2c_gensym_macro_acquired_2 = buffer;
+      {
+        _x2c_gensym_defer_env_3 _x2c_gensym_macro_environment_2 ={
+          0
+        }
+        ;
+        _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_3 =(const void *) & _x2c_gensym_macro_acquired_2;
+        X2CCleanup _x2c_gensym_defer_record_3 ={
+          .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_2
+        }
+        ;
+        x2c_cleanup_push(& _x2c_gensym_defer_record_3);
+        {
+          while(File_readline_buffer(manifest, buffer) == 265474){
+            Buffer_reserve(buffer, Buffer_len(buffer) + 1);
+            char * line = buffer -> content -> bytes;
+            line[Buffer_len(buffer)] = 0;
+            char * maturity = strchr(line, '|');
+            if(! maturity) continue;
+            * maturity ++ = 0;
+            if(CliRequest_is_builtin(line)) continue;
+            char * summary = strchr(maturity, '|');
+            if(! summary) continue;
+            * summary ++ = 0;
+            summary[strcspn(summary, "\r\n")] = 0;
+            printf("  %-12s%s\n", line, summary);
+          }
+
+        }
+        x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+      }
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
   }
-  free(line);
-  File_close(manifest);
+
 }
 
 int Path_is_file(Path);
@@ -2052,6 +2100,16 @@ static int _x2c_gensym_string_switch_0(String s){
   if(String_equal(s, _184)) return 2;
   if(String_equal(s, _185)) return 3;
   return 0;
+}
+
+static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2){
+  _x2c_gensym_defer_env_2 * _x2c_gensym_defer_data_2 =(_x2c_gensym_defer_env_2 *) _x2c_gensym_defer_opaque_2;
+  File_close((*(File *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_2));
+}
+
+static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
+  _x2c_gensym_defer_env_3 * _x2c_gensym_defer_data_3 =(_x2c_gensym_defer_env_3 *) _x2c_gensym_defer_opaque_3;
+  Buffer_cleanup((*(const Buffer *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_3));
 }
 
 #undef _x2c_gensym_initializer_choice_6D011170_0_expanded

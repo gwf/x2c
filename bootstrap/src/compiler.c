@@ -17,6 +17,7 @@
 
 #include "private-keywords.h"
 #include "tokenizer.h"
+#include "typed-map.h"
 #include "ast.h"
 #include "type.h"
 #include "logger.h"
@@ -42,7 +43,8 @@ typedef struct ModuleSource{
 * ModuleSource;
 
 typedef struct GenNames{
-  Map counters, adapters, file_scope_owners;
+  MapStringInt counters;
+  Map adapters, file_scope_owners;
   int next_binding, issued;
 }
 * GenNames;
@@ -186,7 +188,7 @@ typedef struct SymTxn{
   int scope_index, next_binding, active;
   String initializer_name;
   String shutdown_name;
-  Map counters;
+  MapStringInt counters;
   int local_macro_names, mark, meta_group_size, ancestors, placements;
   SymScope scope;
   Map statics, binding_facts;
@@ -464,7 +466,7 @@ static String f8_patterns____converter_name(Var node);
 
 static List f8_patterns____binder_type(Var binder);
 
-static Map f12_source_files___real_paths;
+static MapStringString f12_source_files___real_paths;
 
 _x2c_gensym_initializer_choice_DC21180E_1((f12_source_files___real_paths = NULL))
 static Scope f12_source_files___real_paths_scope;
@@ -472,7 +474,7 @@ static Scope f12_source_files___real_paths_scope;
 _x2c_gensym_initializer_choice_DC21180E_2((f12_source_files___real_paths_scope = NULL))
 static void f12_source_files____retain(Compiler c, String path, String text);
 
-static Map f12_source_files____real_paths(void);
+static MapStringString f12_source_files____real_paths(void);
 
 static void f12_source_files____real_paths_shutdown(void);
 
@@ -866,7 +868,7 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _271 = String_var(_270);
   _272 = List_var(NULL);
   _273 = Symbol_var(106239471489226);
-  _274 = int_var(2356);
+  _274 = int_var(2359);
   _275 = String_new("");
   _276 = String_var(_275);
   _277 = Atom_intern(String_new("macro-param"));
@@ -1203,7 +1205,7 @@ static void f9_lifecycle____own_unit(Compiler c){
   c -> package_members = Map_new();
   c -> package_effects = Map_new();
   c -> names = xcalloc(1, sizeof(struct GenNames));
-  c -> names -> counters = Map_new();
+  c -> names -> counters = MapStringInt_new();
   c -> names -> adapters = Map_new();
   c -> names -> file_scope_owners = Map_new();
 }
@@ -3019,8 +3021,8 @@ static int f23_declarations_production____try_unit_macro(Compiler c){
 }
 
 static void f23_declarations_production____expand_unit_macro(Compiler c){
-  Map counters = c -> names -> counters;
-  c -> names -> counters = Map_copy(counters);
+  MapStringInt counters = c -> names -> counters;
+  c -> names -> counters = MapStringInt_copy(counters);
   Token first = c -> token;
   List syntax = Compiler_parse_top_level(c);
   int retained = f23_declarations_production____retain_bundle(c, syntax, first, c -> token);
@@ -4119,13 +4121,15 @@ static List f16_source_locations____source_range(Compiler c, Token first, Token 
 String Compiler_fresh_name(Compiler c, String stem){
   if(! _init_guard_) _file_init_();
   String key = stem;
-  Var stored;
-  int count = Var_int(Var_convert_at(Map_try_get(c -> names -> counters, String_var(key), &(stored)) ? stored : int_var(0), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../src/compiler/names.x",.function = "Compiler_fresh_name",.line = 13}; & _x2c_gensym_error_site_18; })));
+  int count = MapStringInt_getdefault(c -> names -> counters, key, 0);
   String name =({
     Var _x2c_gensym_literal_part_66 = String_var(key);  Var _x2c_gensym_literal_part_67 = String_var(int_str(count ++));  String_join(NULL, cons(String_var(_346), cons(_x2c_gensym_literal_part_66, cons(String_var(_264), cons(_x2c_gensym_literal_part_67, NULL)))));
   }
   );
-  Map_setindex(c -> names -> counters, String_var(key), int_var(count));
+  ({
+    MapStringInt _x2c_gensym_protocol_arg_0 = c -> names -> counters;  String _x2c_gensym_protocol_arg_1 = key;  int _x2c_gensym_protocol_arg_2 = count;  MapStringInt_setindex(_x2c_gensym_protocol_arg_0, _x2c_gensym_protocol_arg_1, _x2c_gensym_protocol_arg_2);
+  }
+  );
   c -> names -> issued ++;
   return name;
 }
@@ -4134,9 +4138,11 @@ List Compiler_gensym(Compiler c){
   if(! _init_guard_) _file_init_();
   String owner = String_truth(c -> filename) ? Compiler_portable_path(Compiler_canonical_path(c, c -> filename)) : _347;
   String key = String_join(NULL, cons(String_var(_348), cons(String_var(owner), NULL)));
-  Var stored;
-  int count = Map_try_get(c -> names -> counters, String_var(key), &(stored)) ? Var_int(stored) + 1 : 1;
-  Map_setindex(c -> names -> counters, String_var(key), int_var(count));
+  int count = MapStringInt_getdefault(c -> names -> counters, key, 0) + 1;
+  ({
+    MapStringInt _x2c_gensym_protocol_arg_3 = c -> names -> counters;  String _x2c_gensym_protocol_arg_4 = key;  int _x2c_gensym_protocol_arg_5 = count;  MapStringInt_setindex(_x2c_gensym_protocol_arg_3, _x2c_gensym_protocol_arg_4, _x2c_gensym_protocol_arg_5);
+  }
+  );
   c -> names -> issued ++;
   return cons(List_var(cons(_349, cons(String_var(owner), cons(int_var(count), NULL)))), NULL);
 }
@@ -4446,7 +4452,7 @@ List Compiler_cache(Compiler c, List key){
     }
 
   }
-  int nextid = Array_len(c -> id_keys), id = Var_int(Var_convert_at(Map_setdefault(c -> key_ids, List_var(key), int_var(nextid)), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../src/compiler/literal-cache.x",.function = "Compiler_cache",.line = 70}; & _x2c_gensym_error_site_19; })));
+  int nextid = Array_len(c -> id_keys), id = Var_int(Var_convert_at(Map_setdefault(c -> key_ids, List_var(key), int_var(nextid)), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_18 = {.file = "../../src/compiler/literal-cache.x",.function = "Compiler_cache",.line = 70}; & _x2c_gensym_error_site_18; })));
   if(id == nextid) Array_push(c -> id_keys, List_var(key));
   return cons(_371, cons(int_var(id), NULL));
 }
@@ -4582,7 +4588,7 @@ Var Compiler_match_pattern_value(Compiler c, Var node){
   head = List_getindex(_x2c_gensym_destructure_8, 0);
   second = List_getindex(_x2c_gensym_destructure_8, 1);
   third = List_getindex(_x2c_gensym_destructure_8, 2);
-  if(x2c_var_equal_lane(head, Symbol_var(6363658))) return Compiler_match_pattern_value(c, Array_getindex(c -> id_keys, Var_int(Var_convert_at(second, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_20 = {.file = "../../src/compiler/patterns.x",.function = "Compiler_match_pattern_value",.line = 62}; & _x2c_gensym_error_site_20; })))));
+  if(x2c_var_equal_lane(head, Symbol_var(6363658))) return Compiler_match_pattern_value(c, Array_getindex(c -> id_keys, Var_int(Var_convert_at(second, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_19 = {.file = "../../src/compiler/patterns.x",.function = "Compiler_match_pattern_value",.line = 62}; & _x2c_gensym_error_site_19; })))));
   if(x2c_var_equal_lane(head, Symbol_var(377892))){
     {
       List _x2c_gensym_match_expr_50 = ast;
@@ -4830,12 +4836,15 @@ String Path_resolved_absolute(String path){
 String Path_real(String path){
   if(! _init_guard_) _file_init_();
   if(! String_truth(path)) return NULL;
-  Var known = Map_getindex(f12_source_files____real_paths(), String_var(path));
-  if(Var_is_row(known, 11, 7, 1)) return Var_as_string(known);
+  String known;
+  if(MapStringString_try_get(f12_source_files____real_paths(), path, &(known))) return known;
   char resolved[PATH_MAX];
   if(! realpath(path, resolved)) return NULL;
   String real = String_new(resolved);
-  if(String_try_own(path) && String_try_own(real)) Map_setindex(f12_source_files___real_paths, String_var(path), String_var(real));
+  if(String_try_own(path) && String_try_own(real))({
+    MapStringString _x2c_gensym_protocol_arg_6 = f12_source_files___real_paths;  String _x2c_gensym_protocol_arg_7 = path;  String _x2c_gensym_protocol_arg_8 = real;  MapStringString_setindex(_x2c_gensym_protocol_arg_6, _x2c_gensym_protocol_arg_7, _x2c_gensym_protocol_arg_8);
+  }
+  );
   return real;
 }
 
@@ -4887,7 +4896,7 @@ void Map_merge_translation_dependency(Map m, String path, Var content_hash){
   else Map_setdefault(m, String_var(path), int_var(1));
 }
 
-static Map f12_source_files____real_paths(void){
+static MapStringString f12_source_files____real_paths(void){
   if(f12_source_files___real_paths != NULL) return f12_source_files___real_paths;
   {
     Scope_push(& f12_source_files___real_paths_scope);
@@ -4901,7 +4910,7 @@ static Map f12_source_files____real_paths(void){
         {
           {
             Scope_shutdown_hook(f12_source_files____real_paths_shutdown);
-            f12_source_files___real_paths = Map_new();
+            f12_source_files___real_paths = MapStringString_new();
           }
 
         }

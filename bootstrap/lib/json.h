@@ -43,6 +43,8 @@ String Var_pretty_json(Var value);
 
 void Json_write_file(Var value, Path path);
 
+Buffer Buffer_write_json(Buffer out, Var value);
+
 String Var_json(Var value);
 
 void _x2c_json_write(Buffer out, Var value, int pretty);

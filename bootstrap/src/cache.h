@@ -7,6 +7,7 @@
 
 #include "x2c.h"
 #include "compiler/compiler.h"
+#include "typed-array.h"
 #include "ast-rewrite.h"
 #include "type.h"
 #include "var/var.h"

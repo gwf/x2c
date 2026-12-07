@@ -4,7 +4,7 @@
 #include "x2c.h"
 typedef String Path;
 
-static String _20, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
+static String _21, _20, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
 
 static int _init_guard_ = 0;
 
@@ -98,6 +98,13 @@ _x2c_gensym_defer_env_4;
 
 static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4);
 
+typedef struct _x2c_gensym_defer_env_5{
+  const void * _x2c_gensym_defer_capture_5;
+}
+_x2c_gensym_defer_env_5;
+
+static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5);
+
 #include "exception.h"
 
 
@@ -124,10 +131,11 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _14 = String_new("Path.symlink_to");
   _15 = String_new("Path.read_text");
   _16 = String_new("Path.write_text");
-  _17 = String_new("/tmp");
-  _18 = String_new("x2c-XXXXXX");
-  _19 = String_new("Path.temp_dir");
-  _20 = String_new("**");
+  _17 = String_new("Path.write_buffer");
+  _18 = String_new("/tmp");
+  _19 = String_new("x2c-XXXXXX");
+  _20 = String_new("Path.temp_dir");
+  _21 = String_new("**");
 }
 
 String String_new(const char *);
@@ -510,15 +518,41 @@ void Path_write_text(Path path, String text){
 
 }
 
+int File_write_buffer(File, Buffer);
+
+void Path_write_buffer(Path path, Buffer buf){
+  if(! _init_guard_) _file_init_();
+  File output = _open(_17, path, "wb");
+  const File _x2c_gensym_macro_acquired_4 = output;
+  {
+    _x2c_gensym_defer_env_4 _x2c_gensym_macro_environment_4 ={
+      0
+    }
+    ;
+    _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_4 =(const void *) & _x2c_gensym_macro_acquired_4;
+    X2CCleanup _x2c_gensym_defer_record_4 ={
+      .fn = _x2c_gensym_defer_cleanup_4, .env = & _x2c_gensym_macro_environment_4
+    }
+    ;
+    x2c_cleanup_push(& _x2c_gensym_defer_record_4);
+    {
+      File_write_buffer(output, buf);
+      if(File_flush(output)) File_path_error(String_var(_17), path, errno);
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
+  }
+
+}
+
 void * xmemdup(const void *, size_t);
 
 Path Path_temp_dir(void){
   if(! _init_guard_) _file_init_();
   const char * parent = getenv("TMPDIR");
-  Path root = parent && * parent ? String_new(parent) : _17;
-  String pattern = Path_join(root, cons(String_var(_18), NULL));
+  Path root = parent && * parent ? String_new(parent) : _18;
+  String pattern = Path_join(root, cons(String_var(_19), NULL));
   char * created = xmemdup(pattern, String_len(pattern) + 1);
-  if(! mkdtemp(created)) File_path_error(String_var(_19), root, errno);
+  if(! mkdtemp(created)) File_path_error(String_var(_20), root, errno);
   return String_new(created);
 }
 
@@ -612,7 +646,7 @@ static int _glob_depth(String components){
       part = Var_as_string(_x2c_gensym_macro_cursor_output_3);
       {
         if(! String_truth(part)) continue;
-        if(String_equal(part, _20)) return - 1;
+        if(String_equal(part, _21)) return - 1;
         depth ++;
       }
 
@@ -744,18 +778,18 @@ static void _remove_entries(Path path, String * failed, int * failure){
   while((entry = readdir(directory))){
     if(! strcmp(entry -> d_name, ".") || ! strcmp(entry -> d_name, "..")) continue;
     Context context = Context_open_isolated();
-    const Context _x2c_gensym_macro_acquired_4 = context;
+    const Context _x2c_gensym_macro_acquired_5 = context;
     {
-      _x2c_gensym_defer_env_4 _x2c_gensym_macro_environment_4 ={
+      _x2c_gensym_defer_env_5 _x2c_gensym_macro_environment_5 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_4 =(const void *) & _x2c_gensym_macro_acquired_4;
-      X2CCleanup _x2c_gensym_defer_record_4 ={
-        .fn = _x2c_gensym_defer_cleanup_4, .env = & _x2c_gensym_macro_environment_4
+      _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_5 =(const void *) & _x2c_gensym_macro_acquired_5;
+      X2CCleanup _x2c_gensym_defer_record_5 ={
+        .fn = _x2c_gensym_defer_cleanup_5, .env = & _x2c_gensym_macro_environment_5
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_4);
+      x2c_cleanup_push(& _x2c_gensym_defer_record_5);
       {
         String child_failed = NULL;
         int child_failure = 0;
@@ -766,7 +800,7 @@ static void _remove_entries(Path path, String * failed, int * failure){
         }
 
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
+      x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
     }
 
   }
@@ -849,10 +883,15 @@ static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
   File_cleanup((*(const File *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_3));
 }
 
-void Context_cleanup(Context);
-
 static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4){
   _x2c_gensym_defer_env_4 * _x2c_gensym_defer_data_4 =(_x2c_gensym_defer_env_4 *) _x2c_gensym_defer_opaque_4;
-  Context_cleanup((*(const Context *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_4));
+  File_cleanup((*(const File *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_4));
+}
+
+void Context_cleanup(Context);
+
+static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5){
+  _x2c_gensym_defer_env_5 * _x2c_gensym_defer_data_5 =(_x2c_gensym_defer_env_5 *) _x2c_gensym_defer_opaque_5;
+  Context_cleanup((*(const Context *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_5));
 }
 

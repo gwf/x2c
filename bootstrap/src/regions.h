@@ -7,6 +7,7 @@
 
 #include "x2c.h"
 #include "compiler/compiler.h"
+#include "typed-array.h"
 #include "meta.h"
 #include "grammar.h"
 #include "ast.h"
