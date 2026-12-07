@@ -3,6 +3,7 @@
     Copyright (c) 2026 Gary William Flake.
 */
 
+#pragma x2c strict-regions
 #pragma once
 #include "analysis.x"
 

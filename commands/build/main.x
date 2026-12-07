@@ -2,6 +2,7 @@
 
     Copyright (c) 2026 Gary William Flake.
 */
+#pragma x2c strict-regions
 #include "system-macros.x"
 #include "workflow.x"
 #include "script.x"

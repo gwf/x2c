@@ -11,6 +11,7 @@
     policy and run when selected.
 */
 #include "frontend.x"
+#include "typed-array.x"
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
@@ -298,7 +299,7 @@ Lint Lint.new(String path, String text, Map selected):
   l.quoted = xcalloc(l.count + 1, 1)
   l.first = xcalloc(l.lines + 2, sizeof(int))
   for (int line = 0; line <= l.lines + 1; line++): l.first[line] = -1
-  Array open = [], states = []
+  auto ArrayInt open = ArrayInt.new(), states = ArrayInt.new()
   int quoted = 0
   for (int at = 0; at < l.count; at++):
     Token t = l.at(at)
@@ -312,9 +313,9 @@ Lint Lint.new(String path, String text, Map selected):
       states.push(quoted)
       quoted = type == "%\"" ? 2 : _quoting(l, at, quoted)
     else if (lint_closes(t) || type == "\"") && open.len():
-      int match = open.take_last().int()
+      int match = open.take_last()
       l.partner[match] = at, l.partner[at] = match
-      quoted = states.take_last().int()
+      quoted = states.take_last()
   _allowances(l)
   return l
 

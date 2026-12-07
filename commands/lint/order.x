@@ -32,6 +32,8 @@ OrderGraph
 void lint_order_rules(Lint *lints, int files, Compiler c, List ast,
                       List rows, Map seen):
   if !("function-reading-order" in lints[0].selected): return
+  Scope.open_arena()
+  defer Scope.close()
   OrderGraph unit = {0}
   OrderFunction *all = unit.functions =
     xcalloc(ast.len() + 1, sizeof(OrderFunction))
@@ -51,10 +53,6 @@ void lint_order_rules(Lint *lints, int files, Compiler c, List ast,
       if all[at].path == path && all[at].movable:
         functions[included++] = all[at]
     _order_findings(lints[file], functions, included, unit, seen)
-    xfree(functions)
-  xfree(edges)
-  xfree(reach)
-  xfree(all)
 
 /* Definitions are joined by their compiler binding spelling; dependency
    edges below use the binding identity itself, including function values. */
@@ -178,8 +176,6 @@ static void _order_findings(Lint l, OrderFunction *fn, int count,
           "definitions, %d runs; cross-boundary and compile-time order "
           "unassessed\n",
           l.path, count, count ? regions[count - 1] + 1 : 0)
-  xfree(regions)
-  xfree(reported)
 
 static int _order_compare(const void *left, const void *right):
   const OrderFunction *a = left, *b = right
@@ -242,6 +238,4 @@ static String _order_path(OrderGraph &unit, int from, int to):
     names = cons(fn[at].display, names)
   names = cons(fn[from].display, names)
   String path = String.join(" -> ", names)
-  xfree(prior)
-  xfree(queue)
   return path

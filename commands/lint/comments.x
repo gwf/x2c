@@ -7,6 +7,7 @@
     it: the name of the next definition, or the next line of code.
 */
 #include "lint.x"
+#include "substring-map.x"
 #include <ctype.h>
 #include <string.h>
 
@@ -46,35 +47,39 @@ static const List catalog_labels = %(
   "helper functions" "utility functions"
 )
 
-/* The lower-case words of `text`: runs of letters and digits, split where
-   a capital follows a lower-case letter or digit. */
-static Array _words(String text):
-  Array words = []
-  Buffer word = auto Buffer.new()
-  for (char *ch = text ? text : ""; ; ch++):
-    int c = (unsigned char) *ch
-    int split = isupper(c) && word.len() &&
-      (islower((unsigned char) ch[-1]) || isdigit((unsigned char) ch[-1]))
-    if isalnum(c) && !split:
-      word.write_char(tolower(c))
-      continue
-    if word.len():
-      words.push(word.str())
-      word.clear()
-    if !c: return words
-    if isalnum(c): word.write_char(tolower(c))
+/* Borrow each word from the lowercase copy at its original byte offsets.
+   A capital following a lowercase letter or digit starts a new word. */
+static int _next_word(String text, String lower, int &at, Substr &word):
+  int length = text.len()
+  while at < length && !isalnum((unsigned char) text[at]): at++
+  if at == length: return 0
+  int start = at++
+  while at < length && isalnum((unsigned char) text[at]):
+    if isupper((unsigned char) text[at]) &&
+       (islower((unsigned char) text[at - 1]) ||
+        isdigit((unsigned char) text[at - 1])): break
+    at++
+  word = lower.substring(start, at - start)
+  return 1
 
-/* The distinct words of `text` longer than one letter, without stop words. */
-static Map _content(String text):
-  Map content = {}
-  foreach String word in _words(text):
-    if word.len() > 1 && !(word in stop_words): content[word] = 1
+static int _listed(Substr word, List words):
+  foreach String entry in words:
+    if word.equal(entry.substring(0, entry.len())): return 1
+  return 0
+
+static MapSubInt _content(String text):
+  MapSubInt content = MapSubInt.new()
+  String lower = text.lower()
+  int at = 0
+  Substr word
+  while _next_word(text, lower, at, word):
+    if word.len() > 1 && !_listed(word, stop_words): content.increment(word)
   return content
 
-static int _shared(Map a, Map b):
+static int _shared(MapSubInt a, MapSubInt b):
   int shared = 0
-  foreach Var word in a.keys():
-    if word in b: shared++
+  foreach (Substr word, int count) in a:
+    if b.contains(word): shared++
   return shared
 
 /* `text` with each run of space collapsed to one space and trimmed. */
@@ -214,10 +219,14 @@ static Map _documented_declarations(Lint l, Compiler c, List ast, List rows):
 static void _comment(
   Lint l, Comment c, Array lines, int next, Map declarations):
   String text = _normal(c.text), lower = text.lower()
-  Array words = _words(text)
-  int count = words.len(), reason = 0
-  foreach String word in words:
-    if word in reason_words: reason = 1
+  int count = 0, reason = 0, verb_count = 0, at = 0, starts_with_verb = 0
+  Substr word, first
+  while _next_word(text, lower, at, word):
+    int verb = _listed(word, verbs)
+    if !count: first = word, starts_with_verb = verb
+    count++
+    verb_count += verb
+    if _listed(word, reason_words): reason = 1
   String code = next <= lines.len() ? lines[next - 1] : NULL
   code = code.strip()
   String name = _declared(l, next, declarations)
@@ -237,22 +246,18 @@ static void _comment(
   else if count <= 4 && lower in catalog_labels:
     l.add("catalog-label", c.start, "catalog-style section label")
   if c.kind != <doc> && name && count:
-    Map function = _content(name), prose = _content(text)
+    auto MapSubInt function = _content(name), prose = _content(text)
     int shared = _shared(function, prose), size = function.len()
-    String first = words[0]
-    int verb = first in verbs && first in function
+    int verb = starts_with_verb && function.contains(first)
     if !reason && count <= 12 && (verb || shared >= (size < 2 ? size : 2)):
       l.add("restates-name", c.start, %"restates the name $name")
   // A comment followed by another comment has no statement to restate.
   if c.kind != <doc> && !name && count <= 12 && code && code[0] != '/':
-    Map prose = _content(text)
+    auto MapSubInt prose = _content(text), statement = _content(code)
     int size = prose.len()
-    if !reason && size >= 2 && _shared(prose, _content(code)) * 4 >= size * 3:
+    if !reason && size >= 2 && _shared(prose, statement) * 4 >= size * 3:
       l.add("restates-code", c.start, "translates the next statement")
   if c.kind == <block> && c.start <= 20:
-    int verb_count = 0
-    foreach String word in words:
-      if word in verbs: verb_count++
     if verb_count >= 5 || _code_spans(text) >= 5:
       l.add("module-header-inventory", c.start,
             "the module header inventories the implementation")
@@ -279,7 +284,10 @@ static void _repeated_prose(Lint l, Comment *all, int n):
     if all[at].kind == <doc>: parts = parts.cdr()
     foreach String part in parts:
       String normal = _normal(part).lower()
-      if _words(normal).len() < 6: continue
+      int cursor = 0, count = 0
+      Substr word
+      while count < 6 && _next_word(normal, normal, cursor, word): count++
+      if count < 6: continue
       Array starts = owners.setdefault(normal, [])
       starts.push(all[at].start)
   foreach Var (part, starts) in owners:

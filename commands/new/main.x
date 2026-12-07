@@ -2,6 +2,7 @@
 
     Copyright (c) 2026 Gary William Flake.
 */
+#pragma x2c strict-regions
 #include "project/project.x"
 #include "utils.x"
 #include "args.x"

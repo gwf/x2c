@@ -9,6 +9,7 @@
     and executes it.
 */
 
+#pragma x2c strict-regions
 #pragma once
 #include "build.x"
 
