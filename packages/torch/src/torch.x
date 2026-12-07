@@ -7,6 +7,7 @@
     libtorch raises `<bad-state>` carrying the first line of its message.
 */
 
+#include "ffi.x"
 #include <stdint.h>
 #include "torch-2.10.h"
 
@@ -22,11 +23,11 @@ typedef enum Checkpoint {
   CHECKPOINT_NAMESPACE
 } Checkpoint;
 
-typedef struct Tensor *Tensor;
-typedef struct Module *Module;
-typedef struct Optimizer *Optimizer;
+$ffi.handle(Tensor, xt_tensor, xt_tensor_free);
+$ffi.handle(Module, xt_module, xt_module_free);
+$ffi.handle(Optimizer, xt_optim, xt_optim_free);
 typedef struct Scheduler *Scheduler;
-typedef struct JitModule *JitModule;
+$ffi.handle(JitModule, xt_jit_module, xt_jit_free);
 
 /** Callback-only context for saving native tensors for differentiation. */
 typedef xt_autograd_context AutogradContext;
@@ -44,18 +45,6 @@ protocol Torch(T) {
 
 #include <math.h>
 #include <string.h>
-
-static struct Tensor {
-  xt_tensor native;
-};
-
-static struct Module {
-  xt_module native;
-};
-
-static struct Optimizer {
-  xt_optim native;
-};
 
 /* A schedule libtorch ships holds a native object; the rest are
    arithmetic over the optimizer's rate, computed from the step count. */
@@ -76,10 +65,6 @@ static struct Scheduler {
   List milestones;
 };
 
-static struct JitModule {
-  xt_jit_module native;
-};
-
 /* A grad-mode guard lives in the scope that installed it, so the previous
    mode is restored by Scope.close, including the release a `defer` runs
    while an Error transfers out. */
@@ -89,12 +74,7 @@ static struct TorchGuard {
   int active;
 };
 
-static typedef struct TorchCallbackError {
-  Symbol cause;
-  List detail;
-} TorchCallbackError;
-
-static threaded TorchCallbackError *callback_error;
+static threaded FfiBoundary *callback_error;
 
 /* A finalizer must not raise, so these two report nothing: an empty guard
    stack is impossible while the record exists. */
@@ -116,55 +96,62 @@ static void _torch_failed(String operation) {
           (message $message));
 }
 
-/* Each handle record owns one libtorch handle. `drop` releases it once,
-   so the Scope finalizer and an early `free` share it; `wrap` adopts the
-   handle a raw call returned, raising `<bad-state>` for NULL. */
-static macro Unit $torch.handle(
-  Type $T, Type $native, Name $free, Literal $tag,
-  Name $drop, Name $wrap, Name $unbox
-) {
-  static void $drop(void *ptr) {
-    $T handle = ptr;
-    if (handle.native) $free(handle.native);
-    handle.native = NULL;
-  }
-
-  static $T $wrap($native native, String operation) {
-    if (!native) _torch_failed(operation);
-    $T handle = Scope.malloc_finalized(sizeof(*handle), $drop);
-    handle.native = native;
-    return handle;
-  }
-
-  /** The raw handle, for the C ABI in torch-2.10.h. */
-  $native $T.native($T handle) => handle.native;
-
-  /** Releases the libtorch handle now; the record's finalizer then does
-      nothing. Returns NULL for the adjacent-defer form. */
-  $T $T.free($T handle) {
-    $drop(handle);
-    return NULL;
-  }
-
+/* Keep the published Var tags and report failed libtorch operations by name. */
+static macro Unit $torch.box(Type $T, Literal $tag, Name $unbox) {
   Var $T.var($T handle) => Var.new($tag, handle);
   $T Var.$unbox(Var value) => ($T) value.pointer();
   protocol Var($T) tag $tag;
-  $region.effect($T.free, %(summary 0 ()));
-  $region.effect($T.native, %(summary 0 ((0 return))));
   $region.effect($T.var, %(wrap));
   $region.effect(Var.$unbox, %(wrap));
+  $region.effect($T.native, %(summary 0 ((0 return))));
 }
 
-$torch.handle(Tensor, xt_tensor, xt_tensor_free, <torch--ten>,
-              _tensor_drop, _wrap, tensor);
-$torch.handle(Module, xt_module, xt_module_free, <torch--mod>,
-              _module_drop, _wrap_module, module);
-$torch.handle(Optimizer, xt_optim, xt_optim_free, <torch--opt>,
-              _optimizer_drop, _wrap_optimizer, optimizer);
-$torch.handle(Scheduler, xt_scheduler, xt_scheduler_free, <torch--sch>,
-              _scheduler_drop, _wrap_scheduler, scheduler);
-$torch.handle(JitModule, xt_jit_module, xt_jit_free, <torch--jit>,
-              _jit_drop, _wrap_jit, jit_module);
+static Tensor _wrap(xt_tensor value, String operation) {
+  if (!value) _torch_failed(operation);
+  return Tensor.wrap(value);
+}
+
+static Module _wrap_module(xt_module value, String operation) {
+  if (!value) _torch_failed(operation);
+  return Module.wrap(value);
+}
+
+static Optimizer _wrap_optimizer(xt_optim value, String operation) {
+  if (!value) _torch_failed(operation);
+  return Optimizer.wrap(value);
+}
+
+static JitModule _wrap_jit(xt_jit_module value, String operation) {
+  if (!value) _torch_failed(operation);
+  return JitModule.wrap(value);
+}
+
+$torch.box(Tensor, <torch--ten>, tensor);
+$torch.box(Module, <torch--mod>, module);
+$torch.box(Optimizer, <torch--opt>, optimizer);
+$torch.box(JitModule, <torch--jit>, jit_module);
+
+static void _scheduler_drop(void *ptr) {
+  Scheduler handle = ptr;
+  if (handle.native) xt_scheduler_free(handle.native);
+  handle.native = NULL;
+}
+
+static Scheduler _wrap_scheduler(xt_scheduler native, String operation) {
+  if (!native) _torch_failed(operation);
+  Scheduler handle = Scope.malloc_finalized(sizeof(*handle), _scheduler_drop);
+  handle.native = native;
+  return handle;
+}
+
+xt_scheduler Scheduler.native(Scheduler handle) => handle.native;
+
+Scheduler Scheduler.free(Scheduler handle) {
+  _scheduler_drop(handle);
+  return NULL;
+}
+$region.effect(Scheduler.free, %(summary 0 ()));
+$torch.box(Scheduler, <torch--sch>, scheduler);
 
 static void _check(int status, String operation) {
   if (status) _torch_failed(operation);
@@ -196,7 +183,7 @@ static xt_tensor *_handles(List tensors, int &count) {
   int total = tensors.len();
   xt_tensor *handles = xcalloc(total ? total : 1, sizeof(xt_tensor));
   int index = 0;
-  foreach (Tensor tensor, tensors) handles[index++] = tensor.native;
+  foreach (Tensor tensor, tensors) handles[index++] = tensor.native();
   count = total;
   return handles;
 }
@@ -246,7 +233,7 @@ void Torch.mps_synchronize(void) {
 
 /** Returns the native device name, such as "cpu" or "mps:0". */
 String Tensor.device(Tensor tensor) {
-  const char *device = xt_device(tensor.native);
+  const char *device = xt_device(tensor.native());
   if (!device) _torch_failed("device");
   return String.new(device);
 }
@@ -376,13 +363,13 @@ $region.effect(Torch.version, %(alloc pool));
 
 int Tensor.rank(Tensor t) {
   int rank;
-  _check(xt_rank(t.native, &rank), "rank");
+  _check(xt_rank(t.native(), &rank), "rank");
   return rank;
 }
 
 long Tensor.size(Tensor t, int dim) {
   int64_t size;
-  _check(xt_size(t.native, dim, &size), "size");
+  _check(xt_size(t.native(), dim, &size), "size");
   return size;
 }
 
@@ -399,25 +386,25 @@ $region.effect(Tensor.shape, %(summary 3 ()));
 
 long Tensor.numel(Tensor t) {
   int64_t count;
-  _check(xt_numel(t.native, &count), "numel");
+  _check(xt_numel(t.native(), &count), "numel");
   return count;
 }
 
 int Tensor.dtype(Tensor t) {
   int dtype;
-  _check(xt_dtype(t.native, &dtype), "dtype");
+  _check(xt_dtype(t.native(), &dtype), "dtype");
   return dtype;
 }
 
 int Tensor.requires_grad(Tensor t) {
   int on;
-  _check(xt_requires_grad(t.native, &on), "requires_grad");
+  _check(xt_requires_grad(t.native(), &on), "requires_grad");
   return on;
 }
 
 int Tensor.is_leaf(Tensor t) {
   int leaf;
-  _check(xt_is_leaf(t.native, &leaf), "is_leaf");
+  _check(xt_is_leaf(t.native(), &leaf), "is_leaf");
   return leaf;
 }
 
@@ -429,11 +416,11 @@ Var Tensor.item(Tensor t) {
                               (reason "item needs one element"));
   if (_integer_dtype(t.dtype())) {
     int64_t whole;
-    _check(xt_item_int64(t.native, &whole), "item");
+    _check(xt_item_int64(t.native(), &whole), "item");
     return whole;
   }
   double value;
-  _check(xt_item_double(t.native, &value), "item");
+  _check(xt_item_double(t.native(), &value), "item");
   return value;
 }
 $region.effect(Tensor.item, %(alloc));
@@ -445,19 +432,19 @@ Array Tensor.to_values(Tensor t) {
   Array values = [];
   if (_integer_dtype(t.dtype())) {
     int64_t *whole = xcalloc(count ? count : 1, sizeof(int64_t));
-    _check(xt_copy_out_int64s(t.native, whole, count), "to_values");
+    _check(xt_copy_out_int64s(t.native(), whole, count), "to_values");
     for (int64_t i = 0; i < count; i++) values.push(whole[i]);
     return values;
   }
   double *out = xcalloc(count ? count : 1, sizeof(double));
-  _check(xt_copy_out_doubles(t.native, out, count), "to_values");
+  _check(xt_copy_out_doubles(t.native(), out, count), "to_values");
   for (int64_t i = 0; i < count; i++) values.push(out[i]);
   return values;
 }
 $region.effect(Tensor.to_values, %(alloc));
 
 /** libtorch's own printed form. */
-String Tensor.str(Tensor t) => _text(xt_str(t.native), "str");
+String Tensor.str(Tensor t) => _text(xt_str(t.native()), "str");
 $region.effect(Tensor.str, %(alloc pool));
 
 /** Takes ownership of a handle a raw call just produced, so the result is
@@ -475,112 +462,112 @@ void Torch.check(int status, String operation) { _check(status, operation); }
 /* Arithmetic */
 
 Tensor Tensor.add(Tensor a, Tensor b) =>
-  _wrap(xt_add(a.native, b.native), "add");
+  _wrap(xt_add(a.native(), b.native()), "add");
 $region.effect(Tensor.add, %(alloc));
 Tensor Tensor.sub(Tensor a, Tensor b) =>
-  _wrap(xt_sub(a.native, b.native), "sub");
+  _wrap(xt_sub(a.native(), b.native()), "sub");
 $region.effect(Tensor.sub, %(alloc));
 Tensor Tensor.mul(Tensor a, Tensor b) =>
-  _wrap(xt_mul(a.native, b.native), "mul");
+  _wrap(xt_mul(a.native(), b.native()), "mul");
 $region.effect(Tensor.mul, %(alloc));
 Tensor Tensor.div(Tensor a, Tensor b) =>
-  _wrap(xt_div(a.native, b.native), "div");
+  _wrap(xt_div(a.native(), b.native()), "div");
 $region.effect(Tensor.div, %(alloc));
 Tensor Tensor.matmul(Tensor a, Tensor b) =>
-  _wrap(xt_matmul(a.native, b.native), "matmul");
+  _wrap(xt_matmul(a.native(), b.native()), "matmul");
 $region.effect(Tensor.matmul, %(alloc));
-Tensor Tensor.neg(Tensor a) => _wrap(xt_neg(a.native), "neg");
+Tensor Tensor.neg(Tensor a) => _wrap(xt_neg(a.native()), "neg");
 $region.effect(Tensor.neg, %(alloc));
 Tensor Tensor.pow(Tensor a, double exponent) =>
-  _wrap(xt_pow(a.native, exponent), "pow");
+  _wrap(xt_pow(a.native(), exponent), "pow");
 $region.effect(Tensor.pow, %(alloc));
-Tensor Tensor.abs(Tensor a) => _wrap(xt_abs(a.native), "abs");
+Tensor Tensor.abs(Tensor a) => _wrap(xt_abs(a.native()), "abs");
 $region.effect(Tensor.abs, %(alloc));
-Tensor Tensor.exp(Tensor a) => _wrap(xt_exp(a.native), "exp");
+Tensor Tensor.exp(Tensor a) => _wrap(xt_exp(a.native()), "exp");
 $region.effect(Tensor.exp, %(alloc));
-Tensor Tensor.log(Tensor a) => _wrap(xt_log(a.native), "log");
+Tensor Tensor.log(Tensor a) => _wrap(xt_log(a.native()), "log");
 $region.effect(Tensor.log, %(alloc));
-Tensor Tensor.sqrt(Tensor a) => _wrap(xt_sqrt(a.native), "sqrt");
+Tensor Tensor.sqrt(Tensor a) => _wrap(xt_sqrt(a.native()), "sqrt");
 $region.effect(Tensor.sqrt, %(alloc));
-Tensor Tensor.tanh(Tensor a) => _wrap(xt_tanh(a.native), "tanh");
+Tensor Tensor.tanh(Tensor a) => _wrap(xt_tanh(a.native()), "tanh");
 $region.effect(Tensor.tanh, %(alloc));
-Tensor Tensor.sigmoid(Tensor a) => _wrap(xt_sigmoid(a.native), "sigmoid");
+Tensor Tensor.sigmoid(Tensor a) => _wrap(xt_sigmoid(a.native()), "sigmoid");
 $region.effect(Tensor.sigmoid, %(alloc));
-Tensor Tensor.relu(Tensor a) => _wrap(xt_relu(a.native), "relu");
+Tensor Tensor.relu(Tensor a) => _wrap(xt_relu(a.native()), "relu");
 $region.effect(Tensor.relu, %(alloc));
-Tensor Tensor.sum(Tensor a) => _wrap(xt_sum(a.native), "sum");
+Tensor Tensor.sum(Tensor a) => _wrap(xt_sum(a.native()), "sum");
 $region.effect(Tensor.sum, %(alloc));
-Tensor Tensor.mean(Tensor a) => _wrap(xt_mean(a.native), "mean");
+Tensor Tensor.mean(Tensor a) => _wrap(xt_mean(a.native()), "mean");
 $region.effect(Tensor.mean, %(alloc));
-Tensor Tensor.max(Tensor a) => _wrap(xt_max_all(a.native), "max");
+Tensor Tensor.max(Tensor a) => _wrap(xt_max_all(a.native()), "max");
 $region.effect(Tensor.max, %(alloc));
-Tensor Tensor.min(Tensor a) => _wrap(xt_min_all(a.native), "min");
+Tensor Tensor.min(Tensor a) => _wrap(xt_min_all(a.native()), "min");
 $region.effect(Tensor.min, %(alloc));
 Tensor Tensor.sum_dim(Tensor a, int dim, int keepdim) =>
-  _wrap(xt_sum_dim(a.native, dim, keepdim), "sum_dim");
+  _wrap(xt_sum_dim(a.native(), dim, keepdim), "sum_dim");
 $region.effect(Tensor.sum_dim, %(alloc));
 Tensor Tensor.mean_dim(Tensor a, int dim, int keepdim) =>
-  _wrap(xt_mean_dim(a.native, dim, keepdim), "mean_dim");
+  _wrap(xt_mean_dim(a.native(), dim, keepdim), "mean_dim");
 $region.effect(Tensor.mean_dim, %(alloc));
 /** The index of the largest value along `dim`, as an int64 tensor. */
 Tensor Tensor.argmax(Tensor a, int dim, int keepdim) =>
-  _wrap(xt_argmax(a.native, dim, keepdim), "argmax");
+  _wrap(xt_argmax(a.native(), dim, keepdim), "argmax");
 $region.effect(Tensor.argmax, %(alloc));
 Tensor Tensor.softmax(Tensor a, int dim) =>
-  _wrap(xt_softmax(a.native, dim), "softmax");
+  _wrap(xt_softmax(a.native(), dim), "softmax");
 $region.effect(Tensor.softmax, %(alloc));
 Tensor Tensor.log_softmax(Tensor a, int dim) =>
-  _wrap(xt_log_softmax(a.native, dim), "log_softmax");
+  _wrap(xt_log_softmax(a.native(), dim), "log_softmax");
 $region.effect(Tensor.log_softmax, %(alloc));
 
 /* Losses */
 
 Tensor Tensor.mse_loss(Tensor input, Tensor target) =>
-  _wrap(xt_mse_loss(input.native, target.native), "mse_loss");
+  _wrap(xt_mse_loss(input.native(), target.native()), "mse_loss");
 $region.effect(Tensor.mse_loss, %(alloc));
 /** Softmax cross entropy over `logits`; `targets` holds int64 class
     indexes, one per row. */
 Tensor Tensor.cross_entropy(Tensor logits, Tensor targets) =>
-  _wrap(xt_cross_entropy(logits.native, targets.native), "cross_entropy");
+  _wrap(xt_cross_entropy(logits.native(), targets.native()), "cross_entropy");
 $region.effect(Tensor.cross_entropy, %(alloc));
 /** Negative log likelihood over already log-softmaxed values. */
 Tensor Tensor.nll_loss(Tensor log_probabilities, Tensor targets) =>
-  _wrap(xt_nll_loss(log_probabilities.native, targets.native), "nll_loss");
+  _wrap(xt_nll_loss(log_probabilities.native(), targets.native()), "nll_loss");
 $region.effect(Tensor.nll_loss, %(alloc));
 Tensor Tensor.bce_with_logits(Tensor logits, Tensor targets) =>
-  _wrap(xt_bce_with_logits(logits.native, targets.native),
+  _wrap(xt_bce_with_logits(logits.native(), targets.native()),
         "bce_with_logits");
 $region.effect(Tensor.bce_with_logits, %(alloc));
 
 int Tensor.allclose(Tensor a, Tensor b, double rtol, double atol) {
   int close;
-  _check(xt_allclose(a.native, b.native, rtol, atol, &close), "allclose");
+  _check(xt_allclose(a.native(), b.native(), rtol, atol, &close), "allclose");
   return close;
 }
 
 int Tensor.equal(Tensor a, Tensor b) {
   int same;
-  _check(xt_equal(a.native, b.native, &same), "equal");
+  _check(xt_equal(a.native(), b.native(), &same), "equal");
   return same;
 }
 
 /* Comparison and selection; a comparison produces a bool tensor. */
 
-Tensor Tensor.eq(Tensor a, Tensor b) => _wrap(xt_eq(a.native, b.native), "eq");
+Tensor Tensor.eq(Tensor a, Tensor b) => _wrap(xt_eq(a.native(), b.native()), "eq");
 $region.effect(Tensor.eq, %(alloc));
-Tensor Tensor.gt(Tensor a, Tensor b) => _wrap(xt_gt(a.native, b.native), "gt");
+Tensor Tensor.gt(Tensor a, Tensor b) => _wrap(xt_gt(a.native(), b.native()), "gt");
 $region.effect(Tensor.gt, %(alloc));
-Tensor Tensor.lt(Tensor a, Tensor b) => _wrap(xt_lt(a.native, b.native), "lt");
+Tensor Tensor.lt(Tensor a, Tensor b) => _wrap(xt_lt(a.native(), b.native()), "lt");
 $region.effect(Tensor.lt, %(alloc));
-Tensor Tensor.to_bool(Tensor a) => _wrap(xt_to_bool(a.native), "to_bool");
+Tensor Tensor.to_bool(Tensor a) => _wrap(xt_to_bool(a.native()), "to_bool");
 $region.effect(Tensor.to_bool, %(alloc));
 /** The elements where `mask` is true, flattened into one dimension. */
 Tensor Tensor.masked_select(Tensor a, Tensor mask) =>
-  _wrap(xt_masked_select(a.native, mask.native), "masked_select");
+  _wrap(xt_masked_select(a.native(), mask.native()), "masked_select");
 $region.effect(Tensor.masked_select, %(alloc));
 /** `a` where `condition` is true and `b` elsewhere. */
 Tensor Tensor.where(Tensor condition, Tensor a, Tensor b) =>
-  _wrap(xt_where(condition.native, a.native, b.native), "where");
+  _wrap(xt_where(condition.native(), a.native(), b.native()), "where");
 $region.effect(Tensor.where, %(alloc));
 
 /* Shape and indexing. Transpose, squeeze, unsqueeze, select, slice, and
@@ -590,36 +577,36 @@ $region.effect(Tensor.where, %(alloc));
 Tensor Tensor.reshape(Tensor a, List shape) {
   int rank;
   int64_t *sizes = _shape(shape, rank);
-  return _wrap(xt_reshape(a.native, sizes, rank), "reshape");
+  return _wrap(xt_reshape(a.native(), sizes, rank), "reshape");
 }
 $region.effect(Tensor.reshape, %(alloc));
 Tensor Tensor.transpose(Tensor a, int dim0, int dim1) =>
-  _wrap(xt_transpose(a.native, dim0, dim1), "transpose");
+  _wrap(xt_transpose(a.native(), dim0, dim1), "transpose");
 $region.effect(Tensor.transpose, %(alloc));
 /** The matrix transpose of a two-dimensional tensor. */
 Tensor Tensor.t(Tensor a) => a.transpose(0, 1);
 $region.effect(Tensor.t, %(alloc));
 Tensor Tensor.squeeze(Tensor a, int dim) =>
-  _wrap(xt_squeeze(a.native, dim), "squeeze");
+  _wrap(xt_squeeze(a.native(), dim), "squeeze");
 $region.effect(Tensor.squeeze, %(alloc));
 Tensor Tensor.unsqueeze(Tensor a, int dim) =>
-  _wrap(xt_unsqueeze(a.native, dim), "unsqueeze");
+  _wrap(xt_unsqueeze(a.native(), dim), "unsqueeze");
 $region.effect(Tensor.unsqueeze, %(alloc));
 Tensor Tensor.select(Tensor a, int dim, long index) =>
-  _wrap(xt_select(a.native, dim, index), "select");
+  _wrap(xt_select(a.native(), dim, index), "select");
 $region.effect(Tensor.select, %(alloc));
 Tensor Tensor.slice(Tensor a, int dim, long start, long end, long step) =>
-  _wrap(xt_slice(a.native, dim, start, end, step), "slice");
+  _wrap(xt_slice(a.native(), dim, start, end, step), "slice");
 $region.effect(Tensor.slice, %(alloc));
 /** `length` entries of `dim` starting at `start`. */
 Tensor Tensor.narrow(Tensor a, int dim, long start, long length) =>
-  _wrap(xt_narrow(a.native, dim, start, length), "narrow");
+  _wrap(xt_narrow(a.native(), dim, start, length), "narrow");
 $region.effect(Tensor.narrow, %(alloc));
 Tensor Tensor.flatten(Tensor a, int start, int end) =>
-  _wrap(xt_flatten(a.native, start, end), "flatten");
+  _wrap(xt_flatten(a.native(), start, end), "flatten");
 $region.effect(Tensor.flatten, %(alloc));
 Tensor Tensor.index_select(Tensor a, int dim, Tensor indexes) =>
-  _wrap(xt_index_select(a.native, dim, indexes.native), "index_select");
+  _wrap(xt_index_select(a.native(), dim, indexes.native()), "index_select");
 $region.effect(Tensor.index_select, %(alloc));
 
 /** Joins `tensors` along an existing dimension. */
@@ -639,12 +626,12 @@ Tensor Tensor.stack(List tensors, int dim) {
 $region.effect(Tensor.stack, %(alloc));
 
 Tensor Tensor.to_dtype(Tensor a, int dtype) =>
-  _wrap(xt_to_dtype(a.native, dtype), "to_dtype");
+  _wrap(xt_to_dtype(a.native(), dtype), "to_dtype");
 $region.effect(Tensor.to_dtype, %(alloc));
-Tensor Tensor.clone(Tensor a) => _wrap(xt_clone(a.native), "clone");
+Tensor Tensor.clone(Tensor a) => _wrap(xt_clone(a.native()), "clone");
 $region.effect(Tensor.clone, %(alloc));
 Tensor Tensor.contiguous(Tensor a) =>
-  _wrap(xt_contiguous(a.native), "contiguous");
+  _wrap(xt_contiguous(a.native()), "contiguous");
 $region.effect(Tensor.contiguous, %(alloc));
 
 /** `t[key]` reads three ways: an integer selects along the first
@@ -670,27 +657,27 @@ $region.effect(Tensor.getindex, %(summary 1 ((0 return))));
 
 /** Marks `a` as a leaf that accumulates a gradient and returns it. */
 Tensor Tensor.requires_grad_(Tensor a, int on) =>
-  _wrap(xt_requires_grad_(a.native, on), "requires_grad_");
+  _wrap(xt_requires_grad_(a.native(), on), "requires_grad_");
 $region.effect(Tensor.requires_grad_, %(alloc));
-Tensor Tensor.detach(Tensor a) => _wrap(xt_detach(a.native), "detach");
+Tensor Tensor.detach(Tensor a) => _wrap(xt_detach(a.native()), "detach");
 $region.effect(Tensor.detach, %(alloc));
-void Tensor.backward(Tensor a) { _check(xt_backward(a.native), "backward"); }
+void Tensor.backward(Tensor a) { _check(xt_backward(a.native()), "backward"); }
 /** The accumulated gradient; raises when none has been computed. */
-Tensor Tensor.grad(Tensor a) => _wrap(xt_grad(a.native), "grad");
+Tensor Tensor.grad(Tensor a) => _wrap(xt_grad(a.native()), "grad");
 $region.effect(Tensor.grad, %(alloc));
 void Tensor.zero_grad(Tensor a) {
-  _check(xt_zero_grad(a.native), "zero_grad");
+  _check(xt_zero_grad(a.native()), "zero_grad");
 }
 /** `a += alpha * b` in place, the update step of gradient descent. */
 Tensor Tensor.add_(Tensor a, Tensor b, double alpha) {
-  _check(xt_add_(a.native, b.native, alpha), "add_");
+  _check(xt_add_(a.native(), b.native(), alpha), "add_");
   return a;
 }
 $region.effect(Tensor.add_, %(summary 0 ((0 return))));
 /** Copies `src` into `a` in place, ignoring gradient recording, so a
     parameter can be overwritten from a checkpoint. */
 Tensor Tensor.copy_(Tensor a, Tensor src) {
-  _check(xt_copy_(a.native, src.native), "copy_");
+  _check(xt_copy_(a.native(), src.native()), "copy_");
   return a;
 }
 $region.effect(Tensor.copy_, %(summary 0 ((0 return))));
@@ -727,7 +714,7 @@ int Torch.grad_enabled(void) {
     calls this on a value it made for one operator, such as `a * b` inside
     `a * b + c`, right after that operator has used it, so a chain of
     operators keeps only its inputs and its result alive. */
-void Tensor.discard(Tensor a) { _tensor_drop(a); }
+void Tensor.discard(Tensor a) { a.close(); }
 $region.effect(Tensor.discard, %(summary 0 ()));
 
 /* Modules.
@@ -763,7 +750,7 @@ $region.effect(Module.sequential, %(alloc));
     "0", "1", and so on, as PyTorch names them, and returns it. */
 Module Module.push(Module sequence, Module child) {
   int64_t count;
-  _check(xt_module_child_count(sequence.native, &count), "push");
+  _check(xt_module_child_count(sequence.native(), &count), "push");
   long position = count;
   return sequence.register(%"$position", child);
 }
@@ -915,7 +902,7 @@ $region.effect(Module.sigmoid, %(alloc));
 /** Registers `child` under `name` and returns it, so a declaration reads
     `Module first = model.register("l1", Module.linear(4, 8));`. */
 Module Module.register(Module parent, String name, Module child) {
-  _check(xt_module_register_module(parent.native, name, child.native),
+  _check(xt_module_register_module(parent.native(), name, child.native()),
          "register");
   return child;
 }
@@ -924,7 +911,7 @@ $region.effect(Module.register, %(summary 0 ((2 return))));
 /** Registers `value` as a parameter of `parent` and returns it. */
 Tensor Module.register_parameter(Module parent, String name, Tensor value,
                                  int requires_grad) {
-  _check(xt_module_register_parameter(parent.native, name, value.native,
+  _check(xt_module_register_parameter(parent.native(), name, value.native(),
                                       requires_grad),
          "register_parameter");
   return value;
@@ -934,7 +921,7 @@ $region.effect(Module.register_parameter, %(summary 0 ((2 return))));
 /** Registers `value` as a buffer: saved and moved with the module, but not
     trained. */
 Tensor Module.register_buffer(Module parent, String name, Tensor value) {
-  _check(xt_module_register_buffer(parent.native, name, value.native),
+  _check(xt_module_register_buffer(parent.native(), name, value.native()),
          "register_buffer");
   return value;
 }
@@ -943,13 +930,13 @@ $region.effect(Module.register_buffer, %(summary 0 ((2 return))));
 /** A second handle onto the child registered under `name`; freeing it does
     not detach the child. */
 Module Module.child(Module parent, String name) =>
-  _wrap_module(xt_module_child(parent.native, name), "child");
+  _wrap_module(xt_module_child(parent.native(), name), "child");
 $region.effect(Module.child, %(alloc));
 
 /** Runs a native forward, such as a Linear's. A composed module has no
     native forward and raises. */
 Tensor Module.forward(Module m, Tensor input) =>
-  _wrap(xt_module_forward(m.native, input.native), "forward");
+  _wrap(xt_module_forward(m.native(), input.native()), "forward");
 $region.effect(Module.forward, %(alloc));
 
 /** Runs a recurrent layer and returns `(output hidden)` for a GRU or
@@ -957,7 +944,7 @@ $region.effect(Module.forward, %(alloc));
     these: they produce a state as well as a sequence. */
 List Module.forward_state(Module m, Tensor input) {
   xt_tensor output = NULL, hidden = NULL, cell = NULL;
-  _check(xt_rnn_forward(m.native, input.native, &output, &hidden, &cell),
+  _check(xt_rnn_forward(m.native(), input.native(), &output, &hidden, &cell),
          "forward_state");
   Tensor sequence = _wrap(output, "forward_state");
   Tensor state = _wrap(hidden, "forward_state");
@@ -971,10 +958,10 @@ $region.effect(Module.forward_state, %(summary 3 ()));
     Tensor. */
 List Module.parameters(Module m) {
   int64_t count;
-  _check(xt_module_parameter_count(m.native, &count), "parameters");
+  _check(xt_module_parameter_count(m.native(), &count), "parameters");
   List values = %();
   for (int64_t i = 0; i < count; i++) {
-    Tensor parameter = _wrap(xt_module_parameter(m.native, i), "parameters");
+    Tensor parameter = _wrap(xt_module_parameter(m.native(), i), "parameters");
     values = values.append($(parameter));
   }
   return values;
@@ -984,13 +971,13 @@ $region.effect(Module.parameters, %(summary 3 ()));
 /** Every parameter as a `(name tensor)` pair, in libtorch's order. */
 List Module.named_parameters(Module m) {
   int64_t count;
-  _check(xt_module_parameter_count(m.native, &count), "named_parameters");
+  _check(xt_module_parameter_count(m.native(), &count), "named_parameters");
   List values = %();
   for (int64_t i = 0; i < count; i++) {
-    String name = _text(xt_module_parameter_name(m.native, i),
+    String name = _text(xt_module_parameter_name(m.native(), i),
                         "named_parameters");
     Tensor parameter =
-      _wrap(xt_module_parameter(m.native, i), "named_parameters");
+      _wrap(xt_module_parameter(m.native(), i), "named_parameters");
     values = values.append(%(($name $parameter)));
   }
   return values;
@@ -1000,10 +987,10 @@ $region.effect(Module.named_parameters, %(summary 3 ()));
 /** Every buffer, including those of children, as a List of Tensor. */
 List Module.buffers(Module m) {
   int64_t count;
-  _check(xt_module_buffer_count(m.native, &count), "buffers");
+  _check(xt_module_buffer_count(m.native(), &count), "buffers");
   List values = %();
   for (int64_t i = 0; i < count; i++) {
-    Tensor buffer = _wrap(xt_module_buffer(m.native, i), "buffers");
+    Tensor buffer = _wrap(xt_module_buffer(m.native(), i), "buffers");
     values = values.append($(buffer));
   }
   return values;
@@ -1013,61 +1000,61 @@ $region.effect(Module.buffers, %(summary 3 ()));
 /** Every buffer as a `(name tensor)` pair. */
 List Module.named_buffers(Module m) {
   int64_t count;
-  _check(xt_module_buffer_count(m.native, &count), "named_buffers");
+  _check(xt_module_buffer_count(m.native(), &count), "named_buffers");
   List values = %();
   for (int64_t i = 0; i < count; i++) {
-    String name = _text(xt_module_buffer_name(m.native, i), "named_buffers");
-    Tensor buffer = _wrap(xt_module_buffer(m.native, i), "named_buffers");
+    String name = _text(xt_module_buffer_name(m.native(), i), "named_buffers");
+    Tensor buffer = _wrap(xt_module_buffer(m.native(), i), "named_buffers");
     values = values.append(%(($name $buffer)));
   }
   return values;
 }
 $region.effect(Module.named_buffers, %(summary 3 ()));
 
-void Module.train(Module m) { _check(xt_module_train(m.native, 1), "train"); }
-void Module.eval(Module m) { _check(xt_module_train(m.native, 0), "eval"); }
+void Module.train(Module m) { _check(xt_module_train(m.native(), 1), "train"); }
+void Module.eval(Module m) { _check(xt_module_train(m.native(), 0), "eval"); }
 
 int Module.is_training(Module m) {
   int training;
-  _check(xt_module_is_training(m.native, &training), "is_training");
+  _check(xt_module_is_training(m.native(), &training), "is_training");
   return training;
 }
 
 void Module.zero_grad(Module m) {
-  _check(xt_module_zero_grad(m.native), "zero_grad");
+  _check(xt_module_zero_grad(m.native()), "zero_grad");
 }
 
 /** Converts every parameter and buffer in place. */
 void Module.to_dtype(Module m, int dtype) {
-  _check(xt_module_to_dtype(m.native, dtype), "to_dtype");
+  _check(xt_module_to_dtype(m.native(), dtype), "to_dtype");
 }
 
 /** Moves parameters and buffers to `device`. Move before constructing an
     optimizer, which retains the parameters it was built over. */
 void Module.to_device(Module model, String device) {
-  _check(xt_module_to_device(model.native, device), "to_device");
+  _check(xt_module_to_device(model.native(), device), "to_device");
 }
 
 /** Writes the parameters and buffers as a pickled name-to-tensor dict.
     Python reads it with `torch.load`. */
 void Module.save(Module m, String path) {
-  _check(xt_module_save_pickle(m.native, path), "save");
+  _check(xt_module_save_pickle(m.native(), path), "save");
 }
 
 /** Reads a pickled name-to-tensor dict into this module. Every parameter
     and buffer name must be present; a missing one raises. */
 void Module.load(Module m, String path) {
-  _check(xt_module_load_pickle(m.native, path), "load");
+  _check(xt_module_load_pickle(m.native(), path), "load");
 }
 
 /** Writes a libtorch serialization archive. Python reads it only through
     `torch.jit.load`. */
 void Module.save_archive(Module m, String path) {
-  _check(xt_module_save_archive(m.native, path), "save_archive");
+  _check(xt_module_save_archive(m.native(), path), "save_archive");
 }
 
 void Module.load_archive(Module m, String path) {
-  _check(xt_module_load_archive(m.native, path), "load_archive");
+  _check(xt_module_load_archive(m.native(), path), "load_archive");
 }
 
 /* Optimizers.
@@ -1077,40 +1064,40 @@ void Module.load_archive(Module m, String path) {
 */
 
 Optimizer Optimizer.sgd(Module m, double lr) =>
-  _wrap_optimizer(xt_sgd_new(m.native, lr, 0.0, 0.0, 0), "sgd");
+  _wrap_optimizer(xt_sgd_new(m.native(), lr, 0.0, 0.0, 0), "sgd");
 $region.effect(Optimizer.sgd, %(alloc));
 
 Optimizer Optimizer.sgd_momentum(Module m, double lr, double momentum,
                                  double weight_decay) =>
-  _wrap_optimizer(xt_sgd_new(m.native, lr, momentum, weight_decay, 0),
+  _wrap_optimizer(xt_sgd_new(m.native(), lr, momentum, weight_decay, 0),
                   "sgd_momentum");
 $region.effect(Optimizer.sgd_momentum, %(alloc));
 
 Optimizer Optimizer.adam(Module m, double lr) =>
-  _wrap_optimizer(xt_adam_new(m.native, lr, 0.9, 0.999, 1e-8, 0.0, 0),
+  _wrap_optimizer(xt_adam_new(m.native(), lr, 0.9, 0.999, 1e-8, 0.0, 0),
                   "adam");
 $region.effect(Optimizer.adam, %(alloc));
 
 Optimizer Optimizer.adam_with(Module m, double lr, double beta1,
                               double beta2, double eps, double weight_decay,
                               int amsgrad) =>
-  _wrap_optimizer(xt_adam_new(m.native, lr, beta1, beta2, eps, weight_decay,
+  _wrap_optimizer(xt_adam_new(m.native(), lr, beta1, beta2, eps, weight_decay,
                               amsgrad),
                   "adam_with");
 $region.effect(Optimizer.adam_with, %(alloc));
 
 Optimizer Optimizer.adamw(Module m, double lr) =>
-  _wrap_optimizer(xt_adamw_new(m.native, lr, 0.9, 0.999, 1e-8, 0.01, 0),
+  _wrap_optimizer(xt_adamw_new(m.native(), lr, 0.9, 0.999, 1e-8, 0.01, 0),
                   "adamw");
 $region.effect(Optimizer.adamw, %(alloc));
 
 Optimizer Optimizer.rmsprop(Module m, double lr) =>
-  _wrap_optimizer(xt_rmsprop_new(m.native, lr, 0.99, 1e-8, 0.0, 0.0),
+  _wrap_optimizer(xt_rmsprop_new(m.native(), lr, 0.99, 1e-8, 0.0, 0.0),
                   "rmsprop");
 $region.effect(Optimizer.rmsprop, %(alloc));
 
 Optimizer Optimizer.adagrad(Module m, double lr) =>
-  _wrap_optimizer(xt_adagrad_new(m.native, lr, 0.0), "adagrad");
+  _wrap_optimizer(xt_adagrad_new(m.native(), lr, 0.0), "adagrad");
 $region.effect(Optimizer.adagrad, %(alloc));
 
 /** An optimizer over loose parameter tensors rather than a module. `kind`
@@ -1124,37 +1111,37 @@ Optimizer Optimizer.over(List tensors, int kind, double lr) {
 $region.effect(Optimizer.over, %(alloc));
 
 void Optimizer.zero_grad(Optimizer o) {
-  _check(xt_optim_zero_grad(o.native), "zero_grad");
+  _check(xt_optim_zero_grad(o.native()), "zero_grad");
 }
 
-void Optimizer.step(Optimizer o) { _check(xt_optim_step(o.native), "step"); }
+void Optimizer.step(Optimizer o) { _check(xt_optim_step(o.native()), "step"); }
 
 /** The learning rate of the first parameter group. */
 double Optimizer.lr(Optimizer o) {
   double lr;
-  _check(xt_optim_lr(o.native, &lr), "lr");
+  _check(xt_optim_lr(o.native(), &lr), "lr");
   return lr;
 }
 
 /** Sets the learning rate of every parameter group. */
 void Optimizer.set_lr(Optimizer o, double lr) {
-  _check(xt_optim_set_lr(o.native, lr), "set_lr");
+  _check(xt_optim_set_lr(o.native(), lr), "set_lr");
 }
 
 /** Writes the optimizer state as a libtorch archive. This format is for
     resuming in x2c or C++; Python does not read it. */
 void Optimizer.save(Optimizer o, String path) {
-  _check(xt_optim_save(o.native, path), "save");
+  _check(xt_optim_save(o.native(), path), "save");
 }
 
 void Optimizer.load(Optimizer o, String path) {
-  _check(xt_optim_load(o.native, path), "load");
+  _check(xt_optim_load(o.native(), path), "load");
 }
 
 /** Writes Adam state in the dictionary format Python's optimizer loads.
     Parameter IDs follow iteration order across groups. */
 void Optimizer.save_python(Optimizer optimizer, String path) {
-  _check(xt_optim_save_python(optimizer.native, path), "save_python");
+  _check(xt_optim_save_python(optimizer.native(), path), "save_python");
 }
 
 /** Loads Python Adam state, matching parameter IDs to this optimizer's
@@ -1162,7 +1149,7 @@ void Optimizer.save_python(Optimizer optimizer, String path) {
     Numeric options import by value, including integers and scalar tensors.
     The caller supplies the same parameter order as the saved optimizer. */
 void Optimizer.load_python(Optimizer optimizer, String path) {
-  _check(xt_optim_load_python(optimizer.native, path), "load_python");
+  _check(xt_optim_load_python(optimizer.native(), path), "load_python");
 }
 
 /* Custom functions borrow Funcs; the native graph owns saved tensor
@@ -1177,8 +1164,8 @@ static Var _custom_invoke(Func function, AutogradContext context, Var value) {
 static int _custom_call(void *pointer, xt_autograd_context native,
     xt_tensor *inputs, int count, int forward, int outputs) {
   Context context = NULL;
-  int failed = 0;
-  try {
+  defer if (context) context.close();
+  $ffi.callback(*callback_error, 1, {
     context = Context.open_isolated();
     Func function = pointer;
     List values = NULL;
@@ -1187,7 +1174,7 @@ static int _custom_call(void *pointer, xt_autograd_context native,
     AutogradContext frame = native;
     if (forward) {
       Tensor result = _custom_invoke(function, frame, values);
-      _check(xt_custom_output(native, 0, result ? result.native : NULL),
+      _check(xt_custom_output(native, 0, result ? result.native() : NULL),
              "custom output");
     }
     else {
@@ -1197,25 +1184,12 @@ static int _custom_call(void *pointer, xt_autograd_context native,
         raise %(bad-arity (library "torch") (operation "custom backward"));
       for (int i = 0; i < outputs; i++) {
         Tensor tensor = result[i].is_null() ? NULL : result[i].tensor();
-        _check(xt_custom_output(native, i, tensor ? tensor.native : NULL),
+        _check(xt_custom_output(native, i, tensor ? tensor.native() : NULL),
                "custom gradient");
       }
     }
-  }
-  catch %(?cause *detail): {
-    failed = 1;
-    callback_error->cause = cause;
-    try {
-      List snapshot = Error.snapshot(detail);
-      callback_error->detail = context ? context.export(snapshot).list() : snapshot;
-    }
-    catch %(?snapcause *): {
-      callback_error->cause = snapcause;
-      callback_error->detail = NULL;
-    }
-  }
-  if (context) context.close();
-  return failed;
+  });
+  return 0;
 }
 
 
@@ -1226,13 +1200,13 @@ static int _custom_call(void *pointer, xt_autograd_context native,
     Inference tensors have no version counters to diagnose input mutation.
     Use `backward_callbacks` to differentiate the result. */
 Tensor Tensor.custom(Func forward, Func backward, List inputs) {
-  TorchCallbackError error = {0};
+  FfiBoundary error = FfiBoundary.begin();
   with (callback_error = &error) {
     int count;
     xt_tensor *handles = _handles(inputs, count);
     xt_tensor result =
       xt_custom(_custom_call, forward, backward, handles, count);
-    if (error.cause) Error.raise(error.cause, error.detail);
+    error.reraise();
     return _wrap(result, "custom");
   }
 }
@@ -1242,10 +1216,10 @@ $region.effect(Tensor.custom, %(summary 1 ((0 result) (1 result))));
     custom callbacks. Restores autograd scheduling after success or failure.
     Nested backward and higher-order differentiation are not supported. */
 void Tensor.backward_callbacks(Tensor tensor) {
-  TorchCallbackError error = {0};
+  FfiBoundary error = FfiBoundary.begin();
   with (callback_error = &error) {
-    int status = xt_backward_callbacks(tensor.native);
-    if (error.cause) Error.raise(error.cause, error.detail);
+    int status = xt_backward_callbacks(tensor.native());
+    error.reraise();
     _check(status, "backward_callbacks");
   }
 }
@@ -1288,7 +1262,7 @@ protocol Var(AutogradContext) tag <torch--ctx>;
 /** Multiplies the learning rate by `gamma` every `step_size` calls to
     `step`. */
 Scheduler Scheduler.step_lr(Optimizer o, int step_size, double gamma) =>
-  _wrap_scheduler(xt_step_lr_new(o.native, step_size, gamma), "step_lr");
+  _wrap_scheduler(xt_step_lr_new(o.native(), step_size, gamma), "step_lr");
 $region.effect(Scheduler.step_lr, %(summary 1 ((0 result))));
 
 /** Multiplies the learning rate by `factor` once `patience` calls to
@@ -1298,7 +1272,7 @@ Scheduler Scheduler.reduce_on_plateau(Optimizer o, int mode_min,
                                       double factor, int patience,
                                       double threshold, int cooldown,
                                       double min_lr) =>
-  _wrap_scheduler(xt_reduce_on_plateau_new(o.native, mode_min, factor,
+  _wrap_scheduler(xt_reduce_on_plateau_new(o.native(), mode_min, factor,
                                            patience, threshold, cooldown,
                                            min_lr),
                   "reduce_on_plateau");
@@ -1416,7 +1390,7 @@ void Checkpoint.save(Map values, String path) {
   int index = 0;
   foreach (Var (name, value), values) {
     names[index] = name.str();
-    handles[index] = value.tensor().native;
+    handles[index] = value.tensor().native();
     index++;
   }
   _check(xt_tensors_save_pickle(names, handles, count, path),
@@ -1483,7 +1457,7 @@ List JitModule.forward(JitModule m, List inputs) {
   int limit = 16;
   xt_tensor *produced = xcalloc(limit, sizeof(xt_tensor));
   int total;
-  _check(xt_jit_forward(m.native, handles, count, produced, limit, &total),
+  _check(xt_jit_forward(m.native(), handles, count, produced, limit, &total),
          "jit forward");
   List results = %();
   for (int i = 0; i < total; i++) {
@@ -1495,11 +1469,11 @@ List JitModule.forward(JitModule m, List inputs) {
 $region.effect(JitModule.forward, %(summary 3 ()));
 
 void JitModule.train(JitModule m) {
-  _check(xt_jit_train(m.native, 1), "jit train");
+  _check(xt_jit_train(m.native(), 1), "jit train");
 }
 
 void JitModule.eval(JitModule m) {
-  _check(xt_jit_train(m.native, 0), "jit eval");
+  _check(xt_jit_train(m.native(), 0), "jit eval");
 }
 
 protocol Torch(Tensor);

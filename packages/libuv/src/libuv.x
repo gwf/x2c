@@ -11,7 +11,7 @@
 */
 
 #include "uv-152.h"
-#include "cleanup.x"
+#include "ffi.x"
 
 typedef struct UvLoop *UvLoop;
 typedef struct UvProcess *UvProcess;
@@ -93,8 +93,7 @@ static struct UvLoop {
   size_t open_files;
   int initialized;
   int running;
-  Symbol callback_cause;
-  List callback_detail;
+  FfiBoundary boundary;
 };
 
 static struct UvAddress {
@@ -299,10 +298,20 @@ static void _uv_raise(String operation, int status) {
   $error.native.status(operation, status, name, message);
 }
 
+static macro Stmt $uv.callback(Expr $loop, Stmt $body, Stmt $cleanup) {
+  try $body
+  catch %(?cause *detail): {
+    _uv_callback_failed($loop, cause, detail);
+    $cleanup
+    return;
+  }
+}
+
 static void _uv_callback_failed(UvLoop loop, Symbol cause, List detail) {
-  if (!loop || loop.callback_cause) return;
-  loop.callback_cause = cause;
-  loop.callback_detail = Error.snapshot(detail);
+  if (loop.boundary.cause) return;
+  if (!loop.boundary.values) loop.boundary = FfiBoundary.begin();
+  loop.boundary.cause = cause;
+  loop.boundary.detail = Error.snapshot_in(detail, &loop.boundary.values, loop.boundary.pool);
   if (loop.initialized) uv_stop(&loop.loop);
 }
 
@@ -374,16 +383,9 @@ static void _uv_lookup_callback(
   lookup.completed = 1;
   lookup.cancelled = status == UV_ECANCELED || status == UV_EAI_CANCELED;
 
-  try _uv_lookup_take_results(lookup, status, result);
-  catch %(?cause *detail): {
-    _uv_callback_failed(lookup.loop, cause, detail);
-    return;
-  }
+  $uv.callback(lookup.loop, { _uv_lookup_take_results(lookup, status, result); }, {});
 
-  try lookup.handler(lookup, lookup.value);
-  catch %(?cause *detail): {
-    _uv_callback_failed(lookup.loop, cause, detail);
-  }
+  $uv.callback(lookup.loop, { lookup.handler(lookup, lookup.value); }, {});
 }
 
 static void _uv_process_ready(UvProcess process, String operation) {
@@ -576,22 +578,15 @@ static void _uv_async_release(UvAsync async) {
   _uv_close_handle((uv_handle_t *) &async.async);
 }
 
-static void _uv_async_event(uv_async_t *handle) {
-  UvAsync async = handle ? handle->data : NULL;
-  if (!async) return;
+static void _uv_async_event(UvAsync async) {
   UvAsyncFn handler = async.handler;
   handler(async, async.value);
 }
 
 static void _uv_async_callback(uv_async_t *handle) {
-  try _uv_async_event(handle);
-  catch %(?cause *detail): {
-    UvAsync async = handle ? handle->data : NULL;
-    if (async) {
-      _uv_callback_failed(async.loop, cause, detail);
-      _uv_async_release(async);
-    }
-  }
+  UvAsync async = handle ? handle->data : NULL;
+  if (!async) return;
+  $uv.callback(async.loop, { _uv_async_event(async); }, { _uv_async_release(async); });
 }
 
 static void _uv_timer_release(UvTimer timer) {
@@ -600,9 +595,7 @@ static void _uv_timer_release(UvTimer timer) {
   _uv_close_handle((uv_handle_t *) &timer.timer);
 }
 
-static void _uv_timer_event(uv_timer_t *handle) {
-  UvTimer timer = handle ? handle->data : NULL;
-  if (!timer) return;
+static void _uv_timer_event(UvTimer timer) {
   UvTimerFn handler = timer.handler;
   handler(timer, timer.value);
 }
@@ -611,14 +604,9 @@ static void _uv_timer_event(uv_timer_t *handle) {
     never let uv_run return, so the failure also stops the timer.
 */
 static void _uv_timer_callback(uv_timer_t *handle) {
-  try _uv_timer_event(handle);
-  catch %(?cause *detail): {
-    UvTimer timer = handle ? handle->data : NULL;
-    if (timer) {
-      _uv_callback_failed(timer.loop, cause, detail);
-      _uv_timer_release(timer);
-    }
-  }
+  UvTimer timer = handle ? handle->data : NULL;
+  if (!timer) return;
+  $uv.callback(timer.loop, { _uv_timer_event(timer); }, { _uv_timer_release(timer); });
 }
 
 static void _uv_signal_release(UvSignal signal) {
@@ -627,23 +615,16 @@ static void _uv_signal_release(UvSignal signal) {
   _uv_close_handle((uv_handle_t *) &signal.signal);
 }
 
-static void _uv_signal_event(uv_signal_t *handle, int number) {
-  UvSignal signal = handle ? handle->data : NULL;
-  if (!signal) return;
+static void _uv_signal_event(UvSignal signal, int number) {
   signal.number = number;
   UvSignalFn handler = signal.handler;
   handler(signal, signal.value);
 }
 
 static void _uv_signal_callback(uv_signal_t *handle, int number) {
-  try _uv_signal_event(handle, number);
-  catch %(?cause *detail): {
-    UvSignal signal = handle ? handle->data : NULL;
-    if (signal) {
-      _uv_callback_failed(signal.loop, cause, detail);
-      _uv_signal_release(signal);
-    }
-  }
+  UvSignal signal = handle ? handle->data : NULL;
+  if (!signal) return;
+  $uv.callback(signal.loop, { _uv_signal_event(signal, number); }, { _uv_signal_release(signal); });
 }
 
 static void _uv_watch_release(UvWatch watch) {
@@ -656,9 +637,7 @@ static void _uv_watch_release(UvWatch watch) {
     consumer's callback. A NULL entry means libuv did not report a name.
 */
 static void _uv_watch_event(
-  uv_fs_event_t *handle, const char *entry, int events, int status) {
-  UvWatch watch = handle ? handle->data : NULL;
-  if (!watch) return;
+  UvWatch watch, const char *entry, int events, int status) {
   if (status < 0) {
     watch.status = status;
     _uv_raise("watch", status);
@@ -671,14 +650,9 @@ static void _uv_watch_event(
 
 static void _uv_watch_callback(
   uv_fs_event_t *handle, const char *entry, int events, int status) {
-  try _uv_watch_event(handle, entry, events, status);
-  catch %(?cause *detail): {
-    UvWatch watch = handle ? handle->data : NULL;
-    if (watch) {
-      _uv_callback_failed(watch.loop, cause, detail);
-      _uv_watch_release(watch);
-    }
-  }
+  UvWatch watch = handle ? handle->data : NULL;
+  if (!watch) return;
+  $uv.callback(watch.loop, { _uv_watch_event(watch, entry, events, status); }, { _uv_watch_release(watch); });
 }
 
 static void _uv_stream_close(UvStream stream);
@@ -724,10 +698,7 @@ static void _uv_stream_close(UvStream stream) {
 static void _uv_stream_fail(UvStream stream, String operation, int status) {
   if (!stream) return;
   _uv_stream_close(stream);
-  try _uv_raise(operation, status);
-  catch %(?cause *detail): {
-    _uv_callback_failed(stream.loop, cause, detail);
-  }
+  $uv.callback(stream.loop, { _uv_raise(operation, status); }, {});
 }
 
 static void _uv_stream_connect_callback(uv_connect_t *request, int status) {
@@ -741,11 +712,7 @@ static void _uv_stream_connect_callback(uv_connect_t *request, int status) {
     return;
   }
   stream.connected = 1;
-  try stream.connected_fn(stream);
-  catch %(?cause *detail): {
-    _uv_stream_close(stream);
-    _uv_callback_failed(stream.loop, cause, detail);
-  }
+  $uv.callback(stream.loop, { stream.connected_fn(stream); }, { _uv_stream_close(stream); });
 }
 
 static void _uv_stream_listen_callback(uv_stream_t *native, int status) {
@@ -756,15 +723,13 @@ static void _uv_stream_listen_callback(uv_stream_t *native, int status) {
     return;
   }
   UvStream accepted = NULL;
-  try {
+  $uv.callback(listener.loop, {
     accepted = listener.accept(listener);
     listener.listen_fn(listener, accepted);
-  }
-  catch %(?cause *detail): {
+  }, {
     if (accepted) _uv_stream_close(accepted);
     _uv_stream_close(listener);
-    _uv_callback_failed(listener.loop, cause, detail);
-  }
+  });
 }
 
 static void _uv_stream_read_callback(
@@ -786,31 +751,20 @@ static void _uv_stream_read_callback(
       return;
     }
     stream.read_eof = 1;
-    try stream.read_fn(stream, NULL);
-    catch %(?cause *detail): {
-      _uv_stream_close(stream);
-      _uv_callback_failed(stream.loop, cause, detail);
-    }
+    $uv.callback(stream.loop, { stream.read_fn(stream, NULL); }, { _uv_stream_close(stream); });
     return;
   }
 
   Bytes chunk = NULL;
-  try {
+  $uv.callback(stream.loop, {
     chunk = Bytes.new(1).append(buffer->base, (size_t) count);
     chunk.block().move_to(&stream.owner_scope);
-  }
-  catch %(?cause *detail): {
+  }, {
     free(buffer ? buffer->base : NULL);
     _uv_stream_close(stream);
-    _uv_callback_failed(stream.loop, cause, detail);
-    return;
-  }
+  });
   free(buffer ? buffer->base : NULL);
-  try stream.read_fn(stream, chunk);
-  catch %(?cause *detail): {
-    _uv_stream_close(stream);
-    _uv_callback_failed(stream.loop, cause, detail);
-  }
+  $uv.callback(stream.loop, { stream.read_fn(stream, chunk); }, { _uv_stream_close(stream); });
 }
 
 static void _uv_stream_write_callback(uv_write_t *request, int status) {
@@ -973,14 +927,10 @@ int UvLoop.run(UvLoop loop, uv_run_mode mode) {
   }
   loop.running = 1;
   defer loop.running = 0;
+  if (!loop.boundary.cause) loop.boundary = FfiBoundary.begin();
+  defer loop.boundary = (FfiBoundary) {0};
   int pending = uv_run(&loop.loop, mode);
-  if (loop.callback_cause) {
-    Symbol cause = loop.callback_cause;
-    List detail = loop.callback_detail;
-    loop.callback_cause = 0;
-    loop.callback_detail = NULL;
-    Error.raise(cause, detail);
-  }
+  loop.boundary.reraise();
   return pending;
 }
 
@@ -1547,10 +1497,7 @@ static void _uv_udp_close(UvUdp udp) {
 static void _uv_udp_fail(UvUdp udp, String operation, int status) {
   if (!udp) return;
   _uv_udp_close(udp);
-  try _uv_raise(operation, status);
-  catch %(?cause *detail): {
-    _uv_callback_failed(udp.loop, cause, detail);
-  }
+  $uv.callback(udp.loop, { _uv_raise(operation, status); }, {});
 }
 
 static void _uv_udp_alloc(
@@ -1583,26 +1530,19 @@ static void _uv_udp_receive_callback(
 
   Bytes bytes = NULL;
   UvAddress address = NULL;
-  try {
+  $uv.callback(udp.loop, {
     bytes = Bytes.new(1);
     if (count) bytes = bytes.append(buffer->base, (size_t) count);
     bytes.block().move_to(&udp.owner_scope);
     address = _uv_udp_copy_address(udp, source);
-  }
-  catch %(?cause *detail): {
+  }, {
     free(buffer ? buffer->base : NULL);
     _uv_udp_close(udp);
-    _uv_callback_failed(udp.loop, cause, detail);
-    return;
-  }
+  });
   free(buffer ? buffer->base : NULL);
-  try udp.receive_handler(
+  $uv.callback(udp.loop, { udp.receive_handler(
     udp, bytes, address, flags, udp.receive_value
-  );
-  catch %(?cause *detail): {
-    _uv_udp_close(udp);
-    _uv_callback_failed(udp.loop, cause, detail);
-  }
+  ); }, { _uv_udp_close(udp); });
 }
 
 static void _uv_udp_send_callback(uv_udp_send_t *request, int status) {
@@ -1906,24 +1846,15 @@ static void _uv_fs_finish(UvFs fs) {
     String operation = fs.error_operation
       ? fs.error_operation
       : _uv_fs_operation_name(fs.operation);
-    try _uv_raise(operation, fs.status);
-    catch %(?cause *detail): {
-      _uv_callback_failed(fs.loop, cause, detail);
-    }
+    $uv.callback(fs.loop, { _uv_raise(operation, fs.status); }, {});
     return;
   }
   if (fs.limit_exceeded) {
     size_t limit = fs.limit;
-    try $error.fs.readfile.limit(limit);
-    catch %(?cause *detail): {
-      _uv_callback_failed(fs.loop, cause, detail);
-    }
+    $uv.callback(fs.loop, { $error.fs.readfile.limit(limit); }, {});
     return;
   }
-  try fs.handler(fs, fs.value);
-  catch %(?cause *detail): {
-    _uv_callback_failed(fs.loop, cause, detail);
-  }
+  $uv.callback(fs.loop, { fs.handler(fs, fs.value); }, {});
 }
 
 static void _uv_fs_single_callback(uv_fs_t *request) {
@@ -1933,7 +1864,7 @@ static void _uv_fs_single_callback(uv_fs_t *request) {
   fs.status = request->result < 0 ? (int) request->result : 0;
   fs.cancelled = request->result == UV_ECANCELED;
 
-  try {
+  $uv.callback(fs.loop, {
     if (!fs.status && fs.operation == UV_FS_OPEN) {
       UvFile file = Scope.calloc_in(
         &fs.owner_scope, 1, sizeof(struct UvFile)
@@ -1954,19 +1885,16 @@ static void _uv_fs_single_callback(uv_fs_t *request) {
       _uv_fs_copy_scan(fs);
       fs.result = (ssize_t) fs.entry_count;
     }
-  }
-  catch %(?cause *detail): {
+  }, {
     uv_fs_req_cleanup(request);
     if (fs.operation == UV_FS_OPEN && fs.result >= 0)
-      _uv_fs_sync_close((uv_file) fs.result);
+    _uv_fs_sync_close((uv_file) fs.result);
     _uv_fs_complete_file(fs);
     xfree(fs.buffer);
     fs.buffer = NULL;
     fs.completed = 1;
     if (fs.loop.pending_requests) fs.loop.pending_requests--;
-    _uv_callback_failed(fs.loop, cause, detail);
-    return;
-  }
+  });
   uv_fs_req_cleanup(request);
   _uv_fs_complete_file(fs);
   _uv_fs_finish(fs);
@@ -2538,11 +2466,7 @@ static macro Unit $uv.phase(
   static void _callback($native *handle) {
     $phase phase = handle ? handle->data : NULL;
     if (!phase) return;
-    try phase.handler(phase, phase.value);
-    catch %(?cause *detail): {
-      _uv_callback_failed(phase.loop, cause, detail);
-      _release(phase);
-    }
+    $uv.callback(phase.loop, { phase.handler(phase, phase.value); }, { _release(phase); });
   }
 
   $phase UvLoop.$method(UvLoop loop, Var value, void (*fn)($phase, Var)) {

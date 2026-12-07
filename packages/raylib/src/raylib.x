@@ -738,15 +738,19 @@ void Image.export(Image image, String path) {
   }
 }
 
+static void _image_pixels_drop(void *record) {
+  ImagePixels handle = record;
+  handle.free();
+}
+
 ImagePixels Image.pixels(Image image) {
-  Color *data = LoadImageColors(image);
-  if (!data) {
+  ImagePixels pixels = Scope.malloc_finalized(sizeof(*pixels), _image_pixels_drop);
+  pixels.data = LoadImageColors(image);
+  if (!pixels.data) {
     raise %(alloc-fail (library "raylib") (operation "LoadImageColors")
             (width $(image.width)) (height $(image.height)));
   }
 
-  ImagePixels pixels = xcalloc(1, sizeof(struct ImagePixels));
-  pixels.data = data;
   pixels.width = image.width;
   pixels.height = image.height;
   return pixels;

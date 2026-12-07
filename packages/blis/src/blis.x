@@ -93,6 +93,11 @@ static void _blis_live(BlisObject object, String operation) {
   }
 }
 
+static void _blis_object_drop(void *record) {
+  BlisObject handle = record;
+  handle.free();
+}
+
 static BlisObject _blis_owned(
   num_t storage, int rows, int columns, String operation) {
   if (!_blis_supported_storage(storage)) {
@@ -102,7 +107,8 @@ static BlisObject _blis_owned(
     _blis_bad_shape(operation, rows, columns, 0, 0);
   }
 
-  BlisObject object = xcalloc(1, sizeof(struct BlisObject));
+  BlisObject object = Scope.malloc_finalized(sizeof(*object), _blis_object_drop);
+  *object = (struct BlisObject) {0};
   bli_obj_create(storage, (dim_t) rows, (dim_t) columns, 0, 0, &object.native);
   object.owner = object;
   object.owns_buffer = 1;
