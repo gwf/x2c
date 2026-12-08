@@ -19612,7 +19612,7 @@ __attribute__((noinline, cold)) static void _x2c_gensym_cache_initialize_31(void
   _16163 = List_var(_16162);
   _16164 = String_new("src/cli/help.x");
   _16165 = String_var(_16164);
-  _16166 = String_new("d0eb446f");
+  _16166 = String_new("81b0f3b4");
   _16167 = String_var(_16166);
   _16168 = cons(_16167, NULL);
   _16169 = cons(_16165, _16168);

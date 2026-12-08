@@ -456,7 +456,11 @@ static CliOption cli_options[] ={
 }
 ;
 
-static String _185, _184, _183, _182, _181, _180, _179, _178, _177, _176, _175, _174, _173, _172, _171, _170, _169, _168, _167, _166, _165, _164, _163, _162, _161, _160, _159, _158, _157, _156, _155, _154, _153, _152, _151, _150, _149, _148, _147, _146, _145, _144, _143, _142, _141, _140, _139, _138, _137, _136, _135, _134, _133, _132, _131, _130, _129, _128, _127, _126, _125, _124, _123, _122, _121, _120, _119, _118, _117, _116, _115, _114, _113, _112, _111, _110, _109, _108, _107, _106, _105, _104, _103, _102, _101, _100, _99, _98, _97, _96, _95, _94, _93, _92, _91, _90, _89, _88, _87, _86, _85, _84, _83, _82, _81, _80, _79, _78, _77, _76, _75, _74, _73, _72, _71, _70, _69, _68, _67, _66, _65, _64, _63, _62, _61, _60, _59, _58, _57, _56, _55, _54, _53, _52, _51, _50, _49, _48, _47, _46, _45, _44, _43, _42, _41, _40, _39, _38, _37, _36, _35, _34, _33, _32, _31, _30, _29, _28, _27, _26, _25, _24, _23, _22, _21, _20, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
+static List _195, _194, _193, _192, _191, _180, _179, _178, _177, _176;
+
+static String _220, _219, _218, _217, _216, _215, _214, _213, _212, _211, _210, _209, _208, _207, _206, _205, _204, _203, _202, _201, _200, _199, _198, _197, _196, _189, _187, _185, _183, _181, _174, _172, _170, _168, _166, _165, _164, _163, _162, _161, _160, _159, _158, _157, _156, _155, _154, _153, _152, _151, _150, _149, _148, _147, _146, _145, _144, _143, _142, _141, _140, _139, _138, _137, _136, _135, _134, _133, _132, _131, _130, _129, _128, _127, _126, _125, _124, _123, _122, _121, _120, _119, _118, _117, _116, _115, _114, _113, _112, _111, _110, _109, _108, _107, _106, _105, _104, _103, _102, _101, _100, _99, _98, _97, _96, _95, _94, _93, _92, _91, _90, _89, _88, _87, _86, _85, _84, _83, _82, _81, _80, _79, _78, _77, _76, _75, _74, _73, _72, _71, _70, _69, _68, _67, _66, _65, _64, _63, _62, _61, _60, _59, _58, _57, _56, _55, _54, _53, _52, _51, _50, _49, _48, _47, _46, _45, _44, _43, _42, _41, _40, _39, _38, _37, _36, _35, _34, _33, _32, _31, _30, _29, _28, _27, _26, _25, _24, _23, _22, _21, _20, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
+
+static Var _190, _188, _186, _184, _182, _175, _173, _171, _169, _167;
 
 static int _init_guard_ = 0;
 
@@ -922,7 +926,11 @@ static void f4_help____print_help_usage(void);
 
 static void f4_help____print_top_help(void);
 
-static void f4_help____print_external_commands(void);
+static void f4_help____add_external_commands(Array commands);
+
+static void f4_help____print_command_group(Array commands, String title);
+
+static String f4_help____command_group(String name);
 
 static int _external_listed(String name);
 
@@ -963,16 +971,16 @@ static TargetKind f8_requests___target_kinds[] ={
 ;
 
 _x2c_gensym_initializer_choice_6D011170_2((0 < sizeof(f8_requests___target_kinds) / sizeof(f8_requests___target_kinds[0])), (f8_requests___target_kinds[0] =(TargetKind){
-  404971770155786, _166, _166, _167, _167
+  404971770155786, _201, _201, _202, _202
 }
 ), (1ULL < sizeof(f8_requests___target_kinds) / sizeof(f8_requests___target_kinds[1ULL])), (f8_requests___target_kinds[1ULL] =(TargetKind){
-  1381098885964356, _168, _169, _170, _133
+  1381098885964356, _203, _204, _205, _133
 }
 ), (2ULL < sizeof(f8_requests___target_kinds) / sizeof(f8_requests___target_kinds[2ULL])), (f8_requests___target_kinds[2ULL] =(TargetKind){
-  904178442, _171, _172, _167, _173
+  904178442, _206, _207, _202, _208
 }
 ), (3ULL < sizeof(f8_requests___target_kinds) / sizeof(f8_requests___target_kinds[3ULL])), (f8_requests___target_kinds[3ULL] =(TargetKind){
-  1313846432410378, _174, _175, _167, _173
+  1313846432410378, _209, _210, _202, _208
 }
 ), (4ULL < sizeof(f8_requests___target_kinds) / sizeof(f8_requests___target_kinds[4ULL])), (f8_requests___target_kinds[4ULL] =(TargetKind){
   0
@@ -1160,11 +1168,11 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _141 = String_new("Usage:\n  x2c translate [options] <input.x>...\n\nTranslate each x2c input into a matching C source and header.");
   _142 = String_new("The output directory defaults to the current directory. Use --out-dir\nto select another directory; missing directories are created.\nShell wildcards are allowed because the shell expands them; x2c does not\ninterpret wildcard characters in input operands.\nInputs translate in parallel, one job per online processor. Under Make\nthe default is one job; -j 1 translates serially.");
   _143 = String_new("Usage:\n  x2c build [options] <input>...\n  x2c build [options] [--target <name>]\n\nTranslate x2c sources, compile C sources, and link one target.\nWith explicit inputs, the default target is an executable. Without\ninputs, x2c reads the nearest x2c.toml and builds its default\ntarget.");
-  _144 = String_new("Inputs may be .x, .c, .o, or .a files. x2c links its runtime and\nrequired platform libraries automatically. Directory operands and\nunexpanded wildcard operands are rejected.\nDirect builds default to a.out, lib<first-input-stem>.a, or\n<first-input-stem>.so. Compile-only builds default to <stem>.o in the\ncurrent directory; a named build directory keeps multiple objects there.\nManifest products default to <project>/.x2c-build/<target-product>.\nOne manifest target is selected automatically; several need --target\nor project.default-target. Profiles apply only when selected.\nDirect intermediates are temporary. --save-temps retains and reuses them\nin .x2c-build; --save-temps=<dir> and --build-dir <dir> select a directory.\nThe last named directory wins. Under Make, jobs default to one;\notherwise they default to the online processor count.\n--debug logs compiler activity; -g emits native debug information.\nSource mapping is on by default; -g -O0 debugs original x2c sources.\n--no-source-map uses generated C locations.");
+  _144 = String_new("Inputs\n  Pass .x, .c, .o, or .a files. Expand wildcards in the shell.\n  Directories and unexpanded wildcards are rejected. x2c links\n  the runtime and required platform libraries automatically.\n\nDirect builds\n  Executables default to a.out. Libraries default to\n  lib<first-input-stem>.a or <first-input-stem>.so. Compile-only\n  builds write <stem>.o in the current directory, or keep multiple\n  objects in a named build directory.\n\nProject builds\n  Products go in <project>/.x2c-build/. A single target is selected\n  automatically. For several targets, use --target or\n  project.default-target. Profiles apply only when selected.\n\nIntermediates and jobs\n  Direct builds use temporary files. --save-temps keeps and reuses them\n  in .x2c-build. To choose the directory, use --save-temps=<dir> or\n  --build-dir <dir>. The last named directory wins.\n  Jobs default to one under Make and one per online processor otherwise.\n\nDebugging\n  --debug logs compiler activity. Use -g -O0 to debug the original x2c\n  sources. Use --no-source-map for locations in the generated C.");
   _145 = String_new("Usage:\n  x2c run [build-options] <input>... [-- <argument>...]\n  x2c run [build-options] [--target <name>] [-- <argument>...]\n\nBuild one executable and run it. Arguments after -- are passed\nunchanged to the executable.");
   _146 = String_new("The selected target must be executable. After a successful build,\nx2c returns the program\'s exit status.\nExplicit inputs use runs/ in the script cache, with argv[0] set to\nthe first input\'s absolute path. Unchanged runs skip the build.\n--rebuild builds again; --clean removes the entry without running it.\n-o, --build-dir, --save-temps, and --compile-commands bypass that cache.\n--save-temps retains and reuses intermediates in .x2c-build.\n--save-temps=<dir> and --build-dir <dir> select the retained directory;\nthe last named directory wins. Manifest products default to\n<project>/.x2c-build/<target-product>.\n--debug logs compiler activity; use -g -O0 for source debugging.\n--no-source-map uses generated C locations.\nSee \'x2c help build\' for other build defaults.");
-  _147 = String_new("Usage:\n  x2c new [options] <dir>\n\nCreate a project in <dir> that builds and runs as written: x2c.toml,\nsrc/main.x, and .gitignore. The directory may be missing or empty.");
-  _148 = String_new("The target is named after the last component of <dir>, which may\ncontain letters, digits, \'_\', and \'-\'. Run \'x2c run\' in <dir> next.");
+  _147 = String_new("Usage:\n  x2c new [options] <dir>\n\nCreate x2c.toml, src/main.x, tests/main_test.x, and .gitignore in\n<dir>. The directory may be missing or empty.");
+  _148 = String_new("The target is named after the last component of <dir>, which may\ncontain letters, digits, \'_\', and \'-\'. Inside <dir>, run \'x2c run\'\nto start the program and \'x2c test\' to run its test.");
   _149 = String_new("Usage:\n  x2c script [options] <file> [<argument>...]\n\nRun an x2c source file as a script. The first run builds an executable\nin the per-user cache; later runs start it directly until the script, a\nfile it includes or imports, the compiler, the runtime, or an option\nchanges.");
   _150 = String_new("Every word after <file> is passed unchanged to the script, including\nwords that begin with - or @. A script whose first line is the shebang\n\'#!/usr/bin/env -S x2c script\' runs directly. The cache is X2C_CACHE_DIR,\nXDG_CACHE_HOME/x2c, or ~/.cache/x2c. Builds remove the entries of\nscripts that no longer exist.");
   _151 = String_new("Usage:\n  x2c env [options] [name]\n\nPrint the home, executable, command directory, identity, include\ndirectory, runtime archive, prelude interface and the runtime units\nit lacks interfaces for, package roots, host tools, and script cache\nthis compiler resolved, one \'name = value\' line each, or only one\nvalue.");
@@ -1173,35 +1181,70 @@ __attribute__((constructor, noinline, cold)) static void _file_init_(void){
   _154 = String_new("A bundle records the x2c version that built it and is refused for\nanother version unless --force. A source package with dependency.json\nbuilds its pinned native dependencies through the shared cache.");
   _155 = String_new("Usage:\n  x2c remove [options] <name>\n\nRemove one installed package from <home>/packages.");
   _156 = String_new("Usage:\n  x2c list [options]\n\nList installed packages as \'name version kind\' lines.");
-  _157 = String_new("Usage:\n  x2c help [command]\n\nShow top-level help or help for a command. External commands provide\ntheir own help through --help.");
-  _158 = String_new("Usage:\n  x2c <command> [options]\n\nx2c translates x2c source to C and can optionally compile and link the\nresult with the host C toolchain.\n\nCommands:\n");
-  _159 = String_new("Run \'x2c help <command>\' or \'x2c <command> --help\' for command help.");
-  _160 = String_new("/commands.txt");
-  _161 = String_new("/commands/manifest.txt");
-  _162 = String_new("|");
-  _163 = String_new(", ");
-  _164 = String_new(" ");
-  _165 = String_new(" ");
-  _166 = String_new("executable");
-  _167 = String_new("");
-  _168 = String_new("static-library");
-  _169 = String_new("static library");
-  _170 = String_new("lib");
-  _171 = String_new("meta-module");
-  _172 = String_new("native module");
-  _173 = String_new(".so");
-  _174 = String_new("module");
-  _175 = String_new("runtime module");
-  _176 = String_new("shared-library");
-  _177 = String_new("shared-library is not supported by this compiler");
-  _178 = String_new("x2c 0.16.3");
-  _179 = String_new("input is a directory: ");
-  _180 = String_new("input is not a regular file: ");
-  _181 = String_new("input does not exist: ");
-  _182 = String_new("MAKELEVEL");
-  _183 = String_new("auto");
-  _184 = String_new("always");
-  _185 = String_new("never");
+  _157 = String_new("Usage:\n  x2c help [command]\n\nWith no command, list commands and global options. Use \'x2c help help\'\nfor this usage, or \'x2c help <command>\' for a command\'s options.");
+  _158 = String_new("Usage:\n  x2c <command> [options]\n\nx2c translates x2c source to C and can optionally compile and link the\nresult with the host C toolchain.\n\nQuick Start:\n  x2c new hello && cd hello\n  x2c run\n  x2c test                  # Try x2c repl for an interactive session");
+  _159 = String_new("Build & Run");
+  _160 = String_new("Develop & Inspect");
+  _161 = String_new("Packages & Updates");
+  _162 = String_new("Run \'x2c help <command>\' or \'x2c <command> --help\' for command help.");
+  _163 = String_new("/commands.txt");
+  _164 = String_new("\r\n");
+  _165 = String_new("|");
+  _166 = String_new("translate");
+  _167 = String_var(_166);
+  _168 = String_new("build");
+  _169 = String_var(_168);
+  _170 = String_new("run");
+  _171 = String_var(_170);
+  _172 = String_new("new");
+  _173 = String_var(_172);
+  _174 = String_new("script");
+  _175 = String_var(_174);
+  _176 = cons(_175, NULL);
+  _177 = cons(_173, _176);
+  _178 = cons(_171, _177);
+  _179 = cons(_169, _178);
+  _180 = cons(_167, _179);
+  _181 = String_new("install");
+  _182 = String_var(_181);
+  _183 = String_new("remove");
+  _184 = String_var(_183);
+  _185 = String_new("list");
+  _186 = String_var(_185);
+  _187 = String_new("package");
+  _188 = String_var(_187);
+  _189 = String_new("update");
+  _190 = String_var(_189);
+  _191 = cons(_190, NULL);
+  _192 = cons(_188, _191);
+  _193 = cons(_186, _192);
+  _194 = cons(_184, _193);
+  _195 = cons(_182, _194);
+  _196 = String_new("/commands/manifest.txt");
+  _197 = String_new("|");
+  _198 = String_new(", ");
+  _199 = String_new(" ");
+  _200 = String_new(" ");
+  _201 = String_new("executable");
+  _202 = String_new("");
+  _203 = String_new("static-library");
+  _204 = String_new("static library");
+  _205 = String_new("lib");
+  _206 = String_new("meta-module");
+  _207 = String_new("native module");
+  _208 = String_new(".so");
+  _209 = String_new("module");
+  _210 = String_new("runtime module");
+  _211 = String_new("shared-library");
+  _212 = String_new("shared-library is not supported by this compiler");
+  _213 = String_new("x2c 0.16.3");
+  _214 = String_new("input is a directory: ");
+  _215 = String_new("input is not a regular file: ");
+  _216 = String_new("input does not exist: ");
+  _217 = String_new("MAKELEVEL");
+  _218 = String_new("auto");
+  _219 = String_new("always");
+  _220 = String_new("never");
   _x2c_gensym_static_initialize_0();
   _x2c_gensym_static_initialize_1();
   _x2c_gensym_static_initialize_2();
@@ -1853,86 +1896,125 @@ static void f4_help____print_help_usage(void){
 
 static void f4_help____print_top_help(void){
   puts(_158);
-  for(CliCommand * command = cli_commands;  command -> name;  command ++) printf("  %-12s%s\n", x2c_string_text(Symbol_str(command -> name)), command -> description);
-  f4_help____print_external_commands();
-  f4_help____print_options(0);
-  puts("\nInput syntax:\n");
-  f4_help____print_help_row("@<file>", "Read additional arguments from a response file", 2);
-  f4_help____print_help_row("--", "End option parsing", 2);
-  puts("");
-  puts(_159);
-}
-
-static void f4_help____print_external_commands(void){
-  String libexec = Compiler_home_libexec();
-  File manifest = String_truth(libexec) ? fopen(String_join(NULL, cons(String_var(libexec), cons(String_var(_160), NULL))), "r") : NULL;
-  if(! manifest) return;
+  Array commands = Array_new();
+  const Array _x2c_gensym_macro_acquired_2 = commands;
   {
-    _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_3 ={
+    _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_2 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_2 =(const void *) & manifest;
+    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_2 =(const void *) & _x2c_gensym_macro_acquired_2;
     X2CCleanup _x2c_gensym_defer_record_2 ={
-      .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_3
+      .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_2
     }
     ;
     x2c_cleanup_push(& _x2c_gensym_defer_record_2);
     {
-      Buffer buffer = Buffer_new(NULL);
-      const Buffer _x2c_gensym_macro_acquired_2 = buffer;
-      {
-        _x2c_gensym_defer_env_3 _x2c_gensym_macro_environment_2 ={
-          0
-        }
-        ;
-        _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_3 =(const void *) & _x2c_gensym_macro_acquired_2;
-        X2CCleanup _x2c_gensym_defer_record_3 ={
-          .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_2
-        }
-        ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_3);
-        {
-          while(File_readline_buffer(manifest, buffer) == 265474){
-            Buffer_reserve(buffer, Buffer_len(buffer) + 1);
-            char * line = buffer -> content -> bytes;
-            line[Buffer_len(buffer)] = 0;
-            char * maturity = strchr(line, '|');
-            if(! maturity) continue;
-            * maturity ++ = 0;
-            if(CliRequest_is_builtin(line)) continue;
-            char * summary = strchr(maturity, '|');
-            if(! summary) continue;
-            * summary ++ = 0;
-            summary[strcspn(summary, "\r\n")] = 0;
-            printf("  %-12s%s\n", line, summary);
-          }
-
-        }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+      for(CliCommand * command = cli_commands;  command -> name;  command ++) Array_push(commands, List_var(({
+        Var _x2c_gensym_literal_part_7 = String_var(Symbol_str(command -> name));  Var _x2c_gensym_literal_part_8 = String_var(String_new(command -> description));  cons(_x2c_gensym_literal_part_7, cons(_x2c_gensym_literal_part_8, NULL));
       }
-
+      )));
+      f4_help____add_external_commands(commands);
+      f4_help____print_command_group(commands, _159);
+      f4_help____print_command_group(commands, _160);
+      f4_help____print_command_group(commands, _161);
+      f4_help____print_options(0);
+      puts("\nInput syntax:\n");
+      f4_help____print_help_row("@<file>", "Read additional arguments from a response file", 2);
+      f4_help____print_help_row("--", "End option parsing", 2);
+      puts("");
+      puts(_162);
     }
     x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
   }
 
 }
 
+static void f4_help____add_external_commands(Array commands){
+  String libexec = Compiler_home_libexec();
+  File manifest = String_truth(libexec) ? fopen(String_join(NULL, cons(String_var(libexec), cons(String_var(_163), NULL))), "r") : NULL;
+  if(! manifest) return;
+  {
+    _x2c_gensym_defer_env_3 _x2c_gensym_macro_environment_3 ={
+      0
+    }
+    ;
+    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_3 =(const void *) & manifest;
+    X2CCleanup _x2c_gensym_defer_record_3 ={
+      .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_3
+    }
+    ;
+    x2c_cleanup_push(& _x2c_gensym_defer_record_3);
+    {
+      {
+        String line;
+        Iter _x2c_gensym_macro_iterator_3 = File_iter(manifest, &(struct Iter){
+          int_var(0)
+        }
+        );
+        Var _x2c_gensym_macro_item_3;
+        while(Iter_try_next(_x2c_gensym_macro_iterator_3, &(_x2c_gensym_macro_item_3))){
+          line = Var_as_string(_x2c_gensym_macro_item_3);
+          {
+            List fields = String_split(String_rstrip(line, cons(String_var(_164), NULL)), _165, cons(int_var(2), NULL));
+            String name = Var_as_string(List_car(fields));
+            if(List_len(fields) == 3 && String_truth(name) && ! CliRequest_is_builtin(name)) Array_push(commands, List_var(({
+              Var _x2c_gensym_literal_part_9 = String_var(name);  Var _x2c_gensym_literal_part_10 = List_caddr(fields);  cons(_x2c_gensym_literal_part_9, cons(_x2c_gensym_literal_part_10, NULL));
+            }
+            )));
+          }
+
+        }
+
+      }
+
+    }
+    x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+  }
+
+}
+
+static void f4_help____print_command_group(Array commands, String title){
+  printf("\n%s:\n", x2c_string_text(title));
+  {
+    String name, summary;
+    Iter _x2c_gensym_macro_iterator_4 = Array_iter(commands, &(struct Iter){
+      int_var(0)
+    }
+    );
+    Var _x2c_gensym_macro_item_4;
+    while(Iter_try_next(_x2c_gensym_macro_iterator_4, &(_x2c_gensym_macro_item_4))){
+      List _x2c_gensym_macro_pair_4 = Var_list_payload(_x2c_gensym_macro_item_4);
+      name = Var_as_string(List_getindex(_x2c_gensym_macro_pair_4, 0));
+      summary = Var_as_string(List_getindex(_x2c_gensym_macro_pair_4, 1));
+      if(String_equal(f4_help____command_group(name), title)) printf("  %-12s%s\n", x2c_string_text(name), x2c_string_text(summary));
+    }
+
+  }
+
+}
+
+static String f4_help____command_group(String name){
+  if(List_contains(_180, String_var(name))) return _159;
+  if(List_contains(_195, String_var(name))) return _161;
+  return _160;
+}
+
 int Path_is_file(Path);
 
 static int _external_listed(String name){
   String libexec = Compiler_home_libexec(), manifest = NULL;
-  if(String_truth(Compiler_stage_dir())) manifest = String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(_161), NULL)));
-  else if(String_truth(libexec)) manifest = String_join(NULL, cons(String_var(libexec), cons(String_var(_160), NULL)));
+  if(String_truth(Compiler_stage_dir())) manifest = String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(_196), NULL)));
+  else if(String_truth(libexec)) manifest = String_join(NULL, cons(String_var(libexec), cons(String_var(_163), NULL)));
   if(! String_truth(manifest) || ! Path_is_file(manifest)) return 0;
   {
     String line;
-    List _x2c_gensym_macro_object_3 = String_split_lines(Path_read_text(manifest), NULL);
-    List _x2c_gensym_macro_cursor_3 = _x2c_gensym_macro_object_3;
+    List _x2c_gensym_macro_object_5 = String_split_lines(Path_read_text(manifest), NULL);
+    List _x2c_gensym_macro_cursor_5 = _x2c_gensym_macro_object_5;
     Var _x2c_gensym_macro_cursor_output_3;
-    while(List_try_next(_x2c_gensym_macro_object_3, &(_x2c_gensym_macro_cursor_3), &(_x2c_gensym_macro_cursor_output_3))){
+    while(List_try_next(_x2c_gensym_macro_object_5, &(_x2c_gensym_macro_cursor_5), &(_x2c_gensym_macro_cursor_output_3))){
       line = Var_as_string(_x2c_gensym_macro_cursor_output_3);
-      if(String_startswith(line, cons(String_var(String_join(NULL, cons(String_var(name), cons(String_var(_162), NULL)))), NULL))) return 1;
+      if(String_startswith(line, cons(String_var(String_join(NULL, cons(String_var(name), cons(String_var(_197), NULL)))), NULL))) return 1;
     }
 
   }
@@ -1984,12 +2066,12 @@ static void f4_help____print_option(const CliOption * option){
   String spelled;
   if(String_truth((* option).label)) spelled =(* option).label;
   else if(String_truth((* option).alias)) spelled =({
-    Var _x2c_gensym_literal_part_7 = String_var((* option).spelling);  Var _x2c_gensym_literal_part_8 = String_var((* option).alias);  String_join(NULL, cons(_x2c_gensym_literal_part_7, cons(String_var(_163), cons(_x2c_gensym_literal_part_8, NULL))));
+    Var _x2c_gensym_literal_part_11 = String_var((* option).spelling);  Var _x2c_gensym_literal_part_12 = String_var((* option).alias);  String_join(NULL, cons(_x2c_gensym_literal_part_11, cons(String_var(_198), cons(_x2c_gensym_literal_part_12, NULL))));
   }
   );
   else spelled =(* option).spelling;
   String label =(* option).value ?({
-    Var _x2c_gensym_literal_part_9 = String_var(spelled);  Var _x2c_gensym_literal_part_10 = String_var(String_new((* option).value));  String_join(NULL, cons(_x2c_gensym_literal_part_9, cons(String_var(_164), cons(_x2c_gensym_literal_part_10, NULL))));
+    Var _x2c_gensym_literal_part_13 = String_var(spelled);  Var _x2c_gensym_literal_part_14 = String_var(String_new((* option).value));  String_join(NULL, cons(_x2c_gensym_literal_part_13, cons(String_var(_199), cons(_x2c_gensym_literal_part_14, NULL))));
   }
   ) : spelled;
   f4_help____print_help_row(label, (* option).description, String_startswith(label, cons(String_var(_100), NULL)) ? 6 : 2);
@@ -2006,7 +2088,7 @@ static void f4_help____print_help_row(const char * label, const char * descripti
   }
   String rest = String_new(description);
   while(String_len(rest) > room){
-    int cut = String_rfind(String_getslice(rest, (-2147483647 - 1), x2c_slice_bound(room + 1), 1), _165);
+    int cut = String_rfind(String_getslice(rest, (-2147483647 - 1), x2c_slice_bound(room + 1), 1), _200);
     printf("%*s%s\n", column - width, "", x2c_string_text(String_getslice(rest, (-2147483647 - 1), x2c_slice_bound(cut), 1)));
     rest = String_getslice(rest, x2c_slice_bound(cut + 1), (-2147483647 - 1), 1);
     width = 0;
@@ -2016,7 +2098,7 @@ static void f4_help____print_help_row(const char * label, const char * descripti
 
 Symbol TargetKind_named(String spelling, String * refusal){
   if(! _init_guard_) _file_init_();
-  (* refusal) = String_equal(spelling, _176) ? _177 : NULL;
+  (* refusal) = String_equal(spelling, _211) ? _212 : NULL;
   for(TargetKind * row = f8_requests___target_kinds;  row -> kind;  row ++) if(String_equal(spelling, row -> spelling)) return row -> kind;
   return 0;
 }
@@ -2046,7 +2128,7 @@ CliRequest CliRequest_new(Symbol command){
 
 String Compiler_version(void){
   if(! _init_guard_) _file_init_();
-  return _178;
+  return _213;
 }
 
 int CliRequest_inspects(CliRequest request){
@@ -2067,9 +2149,9 @@ void CliRequest_require_input(String input){
   if(! _init_guard_) _file_init_();
   if(! String_truth(input)) Diagnostics_driver_error("input path is empty");
   if(Path_is_file(input)) return;
-  if(Path_is_dir(input)) Diagnostics_driver_fail(String_join(NULL, cons(String_var(_179), cons(String_var(input), NULL))), "pass source files, use a shell wildcard, or define a manifest target");
-  if(Path_exists(input)) Diagnostics_driver_error(String_join(NULL, cons(String_var(_180), cons(String_var(input), NULL))));
-  Diagnostics_driver_fail(String_join(NULL, cons(String_var(_181), cons(String_var(input), NULL))), strpbrk(input, "*?[") ? "x2c does not expand wildcard operands" : NULL);
+  if(Path_is_dir(input)) Diagnostics_driver_fail(String_join(NULL, cons(String_var(_214), cons(String_var(input), NULL))), "pass source files, use a shell wildcard, or define a manifest target");
+  if(Path_exists(input)) Diagnostics_driver_error(String_join(NULL, cons(String_var(_215), cons(String_var(input), NULL))));
+  Diagnostics_driver_fail(String_join(NULL, cons(String_var(_216), cons(String_var(input), NULL))), strpbrk(input, "*?[") ? "x2c does not expand wildcard operands" : NULL);
 }
 
 static int f8_requests____default_jobs(void){
@@ -2081,7 +2163,7 @@ static int f8_requests____default_jobs(void){
 String Env_get(String);
 
 static int f8_requests____make_owned(void){
-  String level = Env_get(_182);
+  String level = Env_get(_217);
   return String_is_digit(level) && atol(level) > 0;
 }
 
@@ -2096,20 +2178,20 @@ static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1){
 }
 
 static int _x2c_gensym_string_switch_0(String s){
-  if(String_equal(s, _183)) return 1;
-  if(String_equal(s, _184)) return 2;
-  if(String_equal(s, _185)) return 3;
+  if(String_equal(s, _218)) return 1;
+  if(String_equal(s, _219)) return 2;
+  if(String_equal(s, _220)) return 3;
   return 0;
 }
 
 static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2){
   _x2c_gensym_defer_env_2 * _x2c_gensym_defer_data_2 =(_x2c_gensym_defer_env_2 *) _x2c_gensym_defer_opaque_2;
-  File_close((*(File *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_2));
+  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_2));
 }
 
 static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
   _x2c_gensym_defer_env_3 * _x2c_gensym_defer_data_3 =(_x2c_gensym_defer_env_3 *) _x2c_gensym_defer_opaque_3;
-  Buffer_cleanup((*(const Buffer *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_3));
+  File_close((*(File *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_3));
 }
 
 #undef _x2c_gensym_initializer_choice_6D011170_0_expanded
