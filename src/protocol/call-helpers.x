@@ -110,9 +110,9 @@ List Compiler.wrapper_function(
 }
 
 /** Returns `(declarations arguments)` for a helper that forwards its
-    parameters of `types`: each argument reads its declared parameter. A rest parameter forwards its
-    List elements or Map entries with an explicit splice. A helper without
-    parameters declares `(void)`, because `()` is unprototyped C.
+    parameters of `types`. Each argument reads its declared parameter. A rest
+    parameter forwards its List elements or Map entries with a splice.
+    A helper without parameters declares `(void)` for a C prototype.
 */
 List Compiler.forward_parameters(Compiler c, List types) {
   Array declarations = [], arguments = [];

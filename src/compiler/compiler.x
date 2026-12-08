@@ -36,8 +36,8 @@ typedef struct Cpp *Cpp;
 
 /** Describes the `#!` script unit a translation unit was started from: its
     canonical path, its first line, the generated body function's name,
-    and whether it defines `main` itself. Every compiler of that unit shares one record, so collection sees
-    the same script settings the full parse does.
+    and whether it defines `main` itself. Collection and full parsing use
+    the same script settings.
 */
 typedef struct ScriptUnit {
   String path, shebang, body_name;
