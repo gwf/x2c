@@ -73,8 +73,8 @@ perturbation confusion silently.
 ## Forward mode by transformation
 
 `$ad.forward()` decorates a file-scope function that returns `double` and
-emits `NAME_dot` beside it. Every `double` parameter `p` is followed by a
-tangent parameter `p_dot`, and the result is the directional derivative:
+emits `NAME_dot` beside it. Each `double` parameter is followed by its
+tangent. The function returns the directional derivative.
 
 <div class="reading-wide">
 
@@ -116,19 +116,19 @@ calls to functions decorated with `$ad.forward()` earlier in the same
 unit, which become calls to their `_dot` siblings. Anything else is a
 diagnostic at the invocation that names the statement or expression.
 
-The generated function is plain scalar C. Zero and unit factors are
-folded at generation time, so `t_dot = x_dot * y + x * y_dot` is what
-appears in the output. A primitive term tests its tangent against zero
-before multiplying, so an infinite partial such as `sqrt` at 0 does not
-turn a zero tangent into NaN.
+The generated function uses plain scalar C. Tangents and other generated
+locals use the compiler's numeric names. The transformation folds zero and
+unit factors while generating the derivative. A primitive term tests its
+tangent against zero before multiplying, so an infinite partial such as
+`sqrt` at 0 does not turn a zero tangent into NaN.
 
 ## Reverse mode by transformation
 
 `$ad.reverse()` emits `NAME_grad`. The original parameters are followed by
-one `double *p_grad` per `double` parameter; the result is the primal
-value, and each slot receives the partial derivative of that result. The
-unit must include `typed-array.x` because the generated function records
-a tape on an `ArrayDbl`:
+one `double *` output per `double` parameter, in parameter order. The
+function returns the primal value and writes its partials to those outputs.
+The unit must include `typed-array.x` because the generated function records
+a tape on an `ArrayDbl`.
 
 <!-- ignore: the macros need the autodiff package source path. -->
 ```x2c,ignore

@@ -10,37 +10,37 @@
 #include "autodiff-macros.h"
 static double scale(double a, double b);
 
-static double scale_grad(double a, double b, double * a_grad, double * b_grad);
+static double scale_grad(double a, double b, double * _0, double * _1);
 
 static double model(double x, double y, int n);
 
-static double model_grad(double x, double y, int n, double * x_grad, double * y_grad);
+static double model_grad(double x, double y, int n, double * _9, double * _10);
 
 static double scale(double a, double b){
   return a * b + exp(a);
 }
 
-static double scale_grad(double a, double b, double * a_grad, double * b_grad){
-  ArrayDbl _0 = ArrayDbl_new();
-  double _1 = 0.0, _2 = 0.0, _3 = 0.0;
-  double a_bar = 0.0;
-  double b_bar = 0.0;
-  _1 = a * b + exp(a);
-  ArrayDbl_push(_0, 1);
-  goto _4;
-  _4 : _3 = ArrayDbl_take_last(_0);
-  if(_3 == 1){
-    a_bar += b;
-    b_bar += a;
-    a_bar += exp(a);
+static double scale_grad(double a, double b, double * _0, double * _1){
+  ArrayDbl _2 = ArrayDbl_new();
+  double _3 = 0.0, _4 = 0.0, _5 = 0.0;
+  double _7 = 0.0;
+  double _8 = 0.0;
+  _3 = a * b + exp(a);
+  ArrayDbl_push(_2, 1);
+  goto _6;
+  _6 : _5 = ArrayDbl_take_last(_2);
+  if(_5 == 1){
+    _7 += b;
+    _8 += a;
+    _7 += exp(a);
   }
   else{
 
   }
-  * a_grad = a_bar;
-  * b_grad = b_bar;
-  ArrayDbl_free(_0);
-  return _1;
+  * _0 = _7;
+  * _1 = _8;
+  ArrayDbl_free(_2);
+  return _3;
 }
 
 static double model(double x, double y, int n){
@@ -57,133 +57,133 @@ static double model(double x, double y, int n){
   return t > 4.0 ? sqrt(t) + s : exp(t) - s;
 }
 
-static double model_grad(double x, double y, int n, double * x_grad, double * y_grad){
-  ArrayDbl _5 = ArrayDbl_new();
-  double _6 = 0.0, _7 = 0.0, _8 = 0.0;
+static double model_grad(double x, double y, int n, double * _9, double * _10){
+  ArrayDbl _11 = ArrayDbl_new();
+  double _12 = 0.0, _13 = 0.0, _14 = 0.0;
   double s = 0.0;
   int i = 0;
-  double _ad_partial1 = 0.0;
-  double _ad_partial2 = 0.0;
-  double _ad_call3 = 0.0;
-  int _ad_trip4 = 0;
+  double _20 = 0.0;
+  double _21 = 0.0;
+  double _22 = 0.0;
+  int _23 = 0;
   double t = 0.0;
   int j = 0;
-  int _ad_trip5 = 0;
-  double x_bar = 0.0;
-  double y_bar = 0.0;
-  double s_bar = 0.0;
-  double t_bar = 0.0;
-  ArrayDbl_push(_5, s);
+  int _24 = 0;
+  double _16 = 0.0;
+  double _17 = 0.0;
+  double _18 = 0.0;
+  double _19 = 0.0;
+  ArrayDbl_push(_11, s);
   s = 0.0;
-  ArrayDbl_push(_5, i);
+  ArrayDbl_push(_11, i);
   i = 1;
-  _ad_trip4 = 0;
+  _23 = 0;
   while(i <= n){
-    _ad_trip4 = _ad_trip4 + 1;
-    ArrayDbl_push(_5, s);
+    _23 = _23 + 1;
+    ArrayDbl_push(_11, s);
     s = s + scale(x, y) *(double) i;
-    ArrayDbl_push(_5, i);
+    ArrayDbl_push(_11, i);
     i = i + 1;
-    ArrayDbl_push(_5, 0.0);
+    ArrayDbl_push(_11, 0.0);
   }
-  ArrayDbl_push(_5, _ad_trip4);
-  ArrayDbl_push(_5, t);
+  ArrayDbl_push(_11, _23);
+  ArrayDbl_push(_11, t);
   t = x * y + 3.0;
   if(t > 1.0){
-    ArrayDbl_push(_5, t);
+    ArrayDbl_push(_11, t);
     t = t * t;
-    ArrayDbl_push(_5, 1.0);
+    ArrayDbl_push(_11, 1.0);
   }
   else{
-    ArrayDbl_push(_5, t);
+    ArrayDbl_push(_11, t);
     t = - t;
-    ArrayDbl_push(_5, 0.0);
+    ArrayDbl_push(_11, 0.0);
   }
-  ArrayDbl_push(_5, j);
+  ArrayDbl_push(_11, j);
   j = 0;
-  _ad_trip5 = 0;
+  _24 = 0;
   while(j < 2){
-    _ad_trip5 = _ad_trip5 + 1;
-    ArrayDbl_push(_5, s);
+    _24 = _24 + 1;
+    ArrayDbl_push(_11, s);
     s = s - sin(t) / x;
-    ArrayDbl_push(_5, j);
+    ArrayDbl_push(_11, j);
     j = j + 1;
-    ArrayDbl_push(_5, 0.0);
+    ArrayDbl_push(_11, 0.0);
   }
-  ArrayDbl_push(_5, _ad_trip5);
-  _6 = t > 4.0 ? sqrt(t) + s : exp(t) - s;
-  ArrayDbl_push(_5, 6);
-  goto _9;
-  _9 : _8 = ArrayDbl_take_last(_5);
-  if(_8 == 6){
+  ArrayDbl_push(_11, _24);
+  _12 = t > 4.0 ? sqrt(t) + s : exp(t) - s;
+  ArrayDbl_push(_11, 1);
+  goto _15;
+  _15 : _14 = ArrayDbl_take_last(_11);
+  if(_14 == 1){
     if(t > 4.0){
-      t_bar += 0.5 / sqrt(t);
-      s_bar += 1.0;
+      _19 += 0.5 / sqrt(t);
+      _18 += 1.0;
     }
     else{
-      t_bar += exp(t);
-      s_bar += - 1.0;
+      _19 += exp(t);
+      _18 += - 1.0;
     }
-    _ad_trip5 =(int) ArrayDbl_take_last(_5);
-    while(_ad_trip5 > 0){
-      _8 = ArrayDbl_take_last(_5);
+    _24 =(int) ArrayDbl_take_last(_11);
+    while(_24 > 0){
+      _14 = ArrayDbl_take_last(_11);
       {
-        j =(int) ArrayDbl_take_last(_5);
-        s = ArrayDbl_take_last(_5);
-        _7 = s_bar;
-        s_bar = 0.0;
-        s_bar += _7;
-        t_bar += - _7 / x * cos(t);
-        x_bar += -(- _7 * sin(t) /(x * x));
+        j =(int) ArrayDbl_take_last(_11);
+        s = ArrayDbl_take_last(_11);
+        _13 = _18;
+        _18 = 0.0;
+        _18 += _13;
+        _19 += - _13 / x * cos(t);
+        _16 += -(- _13 * sin(t) /(x * x));
       }
-      _ad_trip5 = _ad_trip5 - 1;
+      _24 = _24 - 1;
     }
-    j =(int) ArrayDbl_take_last(_5);
-    if(ArrayDbl_take_last(_5) != 0.0){
-      t = ArrayDbl_take_last(_5);
-      _7 = t_bar;
-      t_bar = 0.0;
-      t_bar += _7 * t;
-      t_bar += _7 * t;
+    j =(int) ArrayDbl_take_last(_11);
+    if(ArrayDbl_take_last(_11) != 0.0){
+      t = ArrayDbl_take_last(_11);
+      _13 = _19;
+      _19 = 0.0;
+      _19 += _13 * t;
+      _19 += _13 * t;
     }
     else{
-      t = ArrayDbl_take_last(_5);
-      _7 = t_bar;
-      t_bar = 0.0;
-      t_bar += - _7;
+      t = ArrayDbl_take_last(_11);
+      _13 = _19;
+      _19 = 0.0;
+      _19 += - _13;
     }
-    t = ArrayDbl_take_last(_5);
-    _7 = t_bar;
-    t_bar = 0.0;
-    x_bar += _7 * y;
-    y_bar += _7 * x;
-    _ad_trip4 =(int) ArrayDbl_take_last(_5);
-    while(_ad_trip4 > 0){
-      _8 = ArrayDbl_take_last(_5);
+    t = ArrayDbl_take_last(_11);
+    _13 = _19;
+    _19 = 0.0;
+    _16 += _13 * y;
+    _17 += _13 * x;
+    _23 =(int) ArrayDbl_take_last(_11);
+    while(_23 > 0){
+      _14 = ArrayDbl_take_last(_11);
       {
-        i =(int) ArrayDbl_take_last(_5);
-        s = ArrayDbl_take_last(_5);
-        _7 = s_bar;
-        s_bar = 0.0;
-        s_bar += _7;
-        _ad_call3 = scale_grad(x, y, & _ad_partial2, & _ad_partial1);
-        x_bar += _7 *(double) i * _ad_partial2;
-        y_bar += _7 *(double) i * _ad_partial1;
+        i =(int) ArrayDbl_take_last(_11);
+        s = ArrayDbl_take_last(_11);
+        _13 = _18;
+        _18 = 0.0;
+        _18 += _13;
+        _22 = scale_grad(x, y, & _21, & _20);
+        _16 += _13 *(double) i * _21;
+        _17 += _13 *(double) i * _20;
       }
-      _ad_trip4 = _ad_trip4 - 1;
+      _23 = _23 - 1;
     }
-    i =(int) ArrayDbl_take_last(_5);
-    s = ArrayDbl_take_last(_5);
-    _7 = s_bar;
-    s_bar = 0.0;
+    i =(int) ArrayDbl_take_last(_11);
+    s = ArrayDbl_take_last(_11);
+    _13 = _18;
+    _18 = 0.0;
   }
   else{
 
   }
-  * x_grad = x_bar;
-  * y_grad = y_bar;
-  ArrayDbl_free(_5);
-  return _6;
+  * _9 = _16;
+  * _10 = _17;
+  ArrayDbl_free(_11);
+  return _12;
 }
 
 int main(void){

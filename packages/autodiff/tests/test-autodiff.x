@@ -403,6 +403,22 @@ static void autodiff_forward_skips_partials_without_tangent(void) {
   EXPECT_TRUE(_near(_root_plus_dot(0.0, 0.0, 2.0, 1.0), y_grad));
 }
 
+$ad.both()
+static double _source_names(double x, double x_dot, int x_grad) {
+  double x_bar = x * x_dot;
+  for (int _ad_trip2 = 0; _ad_trip2 < x_grad; _ad_trip2++)
+    x_bar += x;
+  return x_bar;
+}
+
+static void autodiff_preserves_source_names(void) {
+  double dx, dy;
+  EXPECT_TRUE(_near(_source_names_grad(2.0, 3.0, 2, &dx, &dy), 10.0));
+  EXPECT_TRUE(_near(dx, 5.0));
+  EXPECT_TRUE(_near(dy, 2.0));
+  EXPECT_TRUE(_near(_source_names_dot(2.0, 1.0, 3.0, 1.0, 2), 7.0));
+}
+
 static void autodiff_suite(void) {
   $test.run(autodiff_dual_matches_finite_difference);
   $test.run(autodiff_dual_operators_and_converters);
@@ -420,6 +436,7 @@ static void autodiff_suite(void) {
   $test.run(autodiff_tape_skips_inactive_adjoints);
   $test.run(autodiff_keeps_operand_grouping);
   $test.run(autodiff_forward_skips_partials_without_tangent);
+  $test.run(autodiff_preserves_source_names);
 }
 
 int main(void) {

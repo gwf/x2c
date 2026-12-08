@@ -9,18 +9,18 @@
 #include "autodiff-macros.h"
 static double scale(double a, int k);
 
-static double scale_dot(double a, double a_dot, int k);
+static double scale_dot(double a, double _0, int k);
 
 static double model(double x, double y, int n);
 
-static double model_dot(double x, double x_dot, double y, double y_dot, int n);
+static double model_dot(double x, double _1, double y, double _2, int n);
 
 static double scale(double a, int k){
   return a *(double) k;
 }
 
-static double scale_dot(double a, double a_dot, int k){
-  return a_dot *(double) k;
+static double scale_dot(double a, double _0, int k){
+  return _0 *(double) k;
 }
 
 static double model(double x, double y, int n){
@@ -32,24 +32,24 @@ static double model(double x, double y, int n){
   return sin(t) / x - 2.0 * y + s;
 }
 
-static double model_dot(double x, double x_dot, double y, double y_dot, int n){
+static double model_dot(double x, double _1, double y, double _2, int n){
   double s = 0.0;
-  double s_dot = 0.0;
+  double _3 = 0.0;
   for(int i = 1;  i <= n;  i ++){
-    s_dot = s_dot +(scale_dot(x, x_dot, i) * y - scale(x, i) * y_dot) /(y * y);
+    _3 = _3 +(scale_dot(x, _1, i) * y - scale(x, i) * _2) /(y * y);
     s += scale(x, i) / y;
   }
   double t = x * y + 3.0;
-  double t_dot = x_dot * y + x * y_dot;
+  double _4 = _1 * y + x * _2;
   if(t > 1.0){
-    t_dot = t_dot * t + t * t_dot;
+    _4 = _4 * t + t * _4;
     t *= t;
   }
   else{
-    t_dot = - t_dot;
+    _4 = - _4;
     t = - t;
   }
-  return((t_dot == 0.0 ? 0.0 : t_dot * cos(t)) * x - sin(t) * x_dot) /(x * x) - 2.0 * y_dot + s_dot;
+  return((_4 == 0.0 ? 0.0 : _4 * cos(t)) * x - sin(t) * _1) /(x * x) - 2.0 * _2 + _3;
 }
 
 int main(void){
