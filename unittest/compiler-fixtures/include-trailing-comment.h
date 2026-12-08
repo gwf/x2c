@@ -2,12 +2,12 @@
 
 #pragma once
 
-#ifndef __GUARD_0xE949AE4D__
-#define __GUARD_0xE949AE4D__
+#ifndef __10257631299118313315
+#define __10257631299118313315
 
 #include "x2c.h"
 #include "include-trailing-comment/unit.h"
 int main(void);
 
 
-#endif /* __GUARD_0xE949AE4D__ */
+#endif /* __10257631299118313315 */

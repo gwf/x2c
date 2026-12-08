@@ -188,7 +188,7 @@ static List _static_initializers(
       declaration = _static_regions(c, declaration, runtime);
       List initial = _static_regions(c, value, runtime);
       if (type.is_static() && c.static_value_is_runtime(value, runtime)) {
-        List record = _region_binding(c, "static_cleanup");
+        List record = _region_binding(c);
         initial = %(staticinit $record $initial);
       }
       output.push(%(op = $declaration $initial));

@@ -2,11 +2,11 @@
 
 #pragma once
 
-#ifndef __GUARD_0xD1E0FCF3__
-#define __GUARD_0xD1E0FCF3__
+#ifndef __14459007306035511633
+#define __14459007306035511633
 
 #include "x2c.h"
 int main(void);
 
 
-#endif /* __GUARD_0xD1E0FCF3__ */
+#endif /* __14459007306035511633 */

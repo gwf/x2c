@@ -88,7 +88,7 @@ List Compiler.pattern_binder_declarations(
       (call "x2c_error_catch_capture"
         (args (expr ("ErrorHandler") (ident $handle))
               (expr (int) (literal (int) $(%"$index"))))))
-      : Compiler.match_capture_value(row.car(), index);
+      : _match_capture_value(row.car(), index);
     index++;
     if (handle && row.car().is_list_binder())
       value = %(expr $type (call "Var_list_payload" (args $value)));
@@ -99,17 +99,10 @@ List Compiler.pattern_binder_declarations(
   return declarations.list_free();
 }
 
-/** Returns the typed expression reading one native match capture. */
-List Compiler.match_capture_value(Var binder, int index) =>
-  %(expr $(_binder_type(binder))
-    ($(Compiler.match_capture_name(binder, index))));
-
-/** Returns the name of the local that carries a native match arm's
-    `index`th capture into its body, `x2c_match_value_INDEX` or
-    `x2c_match_list_INDEX`, which the match lowering declares.
-*/
-String Compiler.match_capture_name(Var binder, int index) =>
-  %"x2c_match_$(binder.is_list_binder() ? "list" : "value")_$index";
+/* Keep the slot number through template collection. The landing unit
+   supplies the same private local to its declaration and each read. */
+static List _match_capture_value(Var binder, int index) =>
+  %(expr $(_binder_type(binder)) (m-slot $index));
 
 /** Opens a scope for the captures established by a true condition. Returns
     whether a scope was opened; the caller closes it after its continuation.

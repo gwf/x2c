@@ -94,7 +94,7 @@ meta static Code _string_switch_helper(Type type, List labels) {
   int public = !!role;
   List key = %(string-switch $type $labels $public);
   if (!public) role = "string_switch";
-  List name = x2c_binding_for(key, role), s = x2c_ident("s");
+  List name = x2c_binding_for(key, role), s = x2c_binding_fresh("selector");
   List declared = public ? %(int) : %(static int);
   Array tests = [];
   int index = 0;

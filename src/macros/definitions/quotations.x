@@ -107,7 +107,7 @@ static List _hole_local(Compiler c, Map holes, int position) {
   List value = c.parse_expression();
   if (!value.cadr()) $fail.expressions_var_unresolved(c, origin, value);
   c.expect(<)>);
-  String name = c.fresh_name("hole");
+  String name = c.fresh_local();
   holes[%(expression $position)] = name;
   Var constant = c.folded_constant(value);
   if (constant is void) holes[%(dynamic)] = 1;
@@ -204,7 +204,7 @@ static List _construction(Definition &d, Map holes) {
   foreach (List row in d.fresh) {
     Var binder = row.car();
     keys[binder] = 1;
-    fresh.push($(binder, row.cadr(), binder in file_locals ? 1 : 0));
+    fresh.push($(binder, row.cadr(), file_locals.getdefault(binder, 0)));
   }
   foreach (List hole in d.parameters)
     foreach (Symbol projection in %(source value expression splice member))

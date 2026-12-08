@@ -11,39 +11,34 @@
           (op = (bind (binding 3 "value") ()) (expr (int) (literal (int) "7")))))) 
   (at 13 
    (block 
-    (declare ("_x2c_gensym_defer_env_0") 
+    (declare ("__0") 
      (bindings 
-      (op = (bind (binding 4 "_x2c_gensym_macro_environment_0") ()) 
+      (op = (bind (binding 4 "_5") ()) 
        (expr () (composite (commas (expr (int) (literal (int) "0")))))))) 
     (stmnt 
      (expr (* const void) 
       (op = (expr (* const void) 
-             (op . (expr ("_x2c_gensym_defer_env_0") 
-                    (ident (binding 4 "_x2c_gensym_macro_environment_0"))) 
-              ("_x2c_gensym_defer_capture_0"))) 
+             (op . (expr ("__0") (ident (binding 4 "_5"))) 
+              ("_0"))) 
        (expr (* const void) 
         (cast (decl (const void) (bindings (bind () (*)))) 
          (expr (* int) (op & (expr (int) (ident (binding 3 "value")))))))))) 
     (declare ("X2CCleanup") 
      (bindings 
-      (op = (bind (binding 5 "_x2c_gensym_defer_record_0") ()) 
+      (op = (bind (binding 5 "_3") ()) 
        (expr () 
         (composite 
          (commas 
           (dotinit ("fn") 
-           (expr ((func ((* void))) void) 
-            (ident (binding 6 "_x2c_gensym_defer_cleanup_0")))) 
+           (expr ((func ((* void))) void) (ident (binding 6 "__1")))) 
           (dotinit ("env") 
-           (expr (* "_x2c_gensym_defer_env_0") 
-            (op & (expr ("_x2c_gensym_defer_env_0") 
-                   (ident (binding 4 "_x2c_gensym_macro_environment_0")))))))))))) 
+           (expr (* "__0") (op & (expr ("__0") (ident (binding 4 "_5")))))))))))) 
     (stmnt 
      (expr (void) 
       (call (expr ((func ((* "X2CCleanup"))) void) 
              (ident (binding 7 "x2c_cleanup_push"))) 
        (args (expr (* "X2CCleanup") 
-              (op & (expr ("X2CCleanup") 
-                     (ident (binding 5 "_x2c_gensym_defer_record_0"))))))))) 
+              (op & (expr ("X2CCleanup") (ident (binding 5 "_3"))))))))) 
     (block 
      (at 4 (stmnt 
             (expr (int) 
@@ -53,7 +48,7 @@
       (block 
        (declare (int) 
         (bindings 
-         (op = (bind (binding 8 "_x2c_gensym_return_value_0") ()) 
+         (op = (bind (binding 8 "_4") ()) 
           (expr (int) (ident (binding 3 "value")))))) 
        (block 
         (stmnt 
@@ -61,16 +56,14 @@
           (call (expr ((func ((* "X2CCleanup"))) void) 
                  (ident (binding 9 "x2c_cleanup_leave"))) 
            (args (expr (* ("X2CCleanup")) 
-                  (op & (expr (("X2CCleanup")) 
-                         (ident (binding 5 "_x2c_gensym_defer_record_0"))))))))) 
-        (return (expr (int) (ident (binding 8 "_x2c_gensym_return_value_0")))))))) 
+                  (op & (expr (("X2CCleanup")) (ident (binding 5 "_3"))))))))) 
+        (return (expr (int) (ident (binding 8 "_4")))))))) 
     (stmnt 
      (expr (void) 
       (call (expr ((func ((* "X2CCleanup"))) void) 
              (ident (binding 9 "x2c_cleanup_leave"))) 
        (args (expr (* ("X2CCleanup")) 
-              (op & (expr (("X2CCleanup")) 
-                     (ident (binding 5 "_x2c_gensym_defer_record_0")))))))))))))
+              (op & (expr (("X2CCleanup")) (ident (binding 5 "_3")))))))))))))
 
 (function (static int) 
  (bind (binding 10 "global_only") ((fnmod (params (param (void) (bind () ())))))) 
@@ -79,27 +72,25 @@
    (block 
     (declare ("X2CCleanup") 
      (bindings 
-      (op = (bind (binding 11 "_x2c_gensym_defer_record_1") ()) 
+      (op = (bind (binding 11 "_7") ()) 
        (expr () 
         (composite 
          (commas 
           (dotinit ("fn") 
-           (expr ((func ((* void))) void) 
-            (ident (binding 12 "_x2c_gensym_defer_cleanup_1")))) 
+           (expr ((func ((* void))) void) (ident (binding 12 "__2")))) 
           (dotinit ("env") (expr (int) (literal (int) "0"))))))))) 
     (stmnt 
      (expr (void) 
       (call (expr ((func ((* "X2CCleanup"))) void) 
              (ident (binding 7 "x2c_cleanup_push"))) 
        (args (expr (* "X2CCleanup") 
-              (op & (expr ("X2CCleanup") 
-                     (ident (binding 11 "_x2c_gensym_defer_record_1"))))))))) 
+              (op & (expr ("X2CCleanup") (ident (binding 11 "_7"))))))))) 
     (block 
      (at 14 
       (block 
        (declare (int) 
         (bindings 
-         (op = (bind (binding 13 "_x2c_gensym_return_value_1") ()) 
+         (op = (bind (binding 13 "_8") ()) 
           (expr (int) (ident (binding 1 "observed")))))) 
        (block 
         (stmnt 
@@ -107,16 +98,14 @@
           (call (expr ((func ((* "X2CCleanup"))) void) 
                  (ident (binding 9 "x2c_cleanup_leave"))) 
            (args (expr (* ("X2CCleanup")) 
-                  (op & (expr (("X2CCleanup")) 
-                         (ident (binding 11 "_x2c_gensym_defer_record_1"))))))))) 
-        (return (expr (int) (ident (binding 13 "_x2c_gensym_return_value_1")))))))) 
+                  (op & (expr (("X2CCleanup")) (ident (binding 11 "_7"))))))))) 
+        (return (expr (int) (ident (binding 13 "_8")))))))) 
     (stmnt 
      (expr (void) 
       (call (expr ((func ((* "X2CCleanup"))) void) 
              (ident (binding 9 "x2c_cleanup_leave"))) 
        (args (expr (* ("X2CCleanup")) 
-              (op & (expr (("X2CCleanup")) 
-                     (ident (binding 11 "_x2c_gensym_defer_record_1")))))))))))))
+              (op & (expr (("X2CCleanup")) (ident (binding 11 "_7")))))))))))))
 
 (function (int) 
  (bind (binding 14 "main") ((fnmod (params (param (void) (bind () ())))))) 
@@ -158,38 +147,29 @@
       (expr (int) (literal (int) "0")) (expr (int) (literal (int) "1"))))))))
 
 (typedef 
- (static struct (binding 18 "_x2c_gensym_defer_env_0") 
-  (fields 
-   (declare (const void) 
-    (bindings (bind (binding 19 "_x2c_gensym_defer_capture_0") (*)))))) 
- (bindings (bind (binding 18 "_x2c_gensym_defer_env_0") ())))
+ (static struct (binding 18 "__0") 
+  (fields (declare (const void) (bindings (bind (binding 19 "_0") (*)))))) 
+ (bindings (bind (binding 18 "__0") ())))
 
 (function (static void) 
- (bind (binding 6 "_x2c_gensym_defer_cleanup_0") 
-  ((fnmod 
-    (params (param (void) (bind (binding 20 "_x2c_gensym_defer_opaque_0") (*))))))) 
+ (bind (binding 6 "__1") 
+  ((fnmod (params (param (void) (bind (binding 20 "_2") (*))))))) 
  (block 
-  (declare ("_x2c_gensym_defer_env_0") 
+  (declare ("__0") 
    (bindings 
-    (op = (bind (binding 21 "_x2c_gensym_defer_data_0") (*)) 
-     (expr (* "_x2c_gensym_defer_env_0") 
-      (cast (* "_x2c_gensym_defer_env_0") 
-       (expr (* void) (ident (binding 20 "_x2c_gensym_defer_opaque_0")))))))) 
+    (op = (bind (binding 21 "_1") (*)) 
+     (expr (* "__0") (cast (* "__0") (expr (* void) (ident (binding 20 "_2")))))))) 
   (at 2 (stmnt 
          (expr (int) 
           (op = (expr (int) (ident (binding 1 "observed"))) 
            (expr (int) 
             (parens 
              (expr (int) 
-              (op * (expr (* int) 
-                     (cast (* int) 
-                      (expr (* const void) 
-                       "_x2c_gensym_defer_data_0->_x2c_gensym_defer_capture_0")))))))))))))
+              (op * (expr (* int) (cast (* int) (expr (* const void) "_1->_0")))))))))))))
 
 (function (static void) 
- (bind (binding 12 "_x2c_gensym_defer_cleanup_1") 
-  ((fnmod 
-    (params (param (void) (bind (binding 22 "_x2c_gensym_defer_opaque_1") (*))))))) 
+ (bind (binding 12 "__2") 
+  ((fnmod (params (param (void) (bind (binding 22 "_6") (*))))))) 
  (block 
   (at 6 (stmnt 
          (expr (int) (postfix ++ (expr (int) (ident (binding 1 "observed")))))))))

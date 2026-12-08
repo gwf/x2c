@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x7FCEF5EB__
-#define __GUARD_0x7FCEF5EB__
+#ifndef __10677846723581732321
+#define __10677846723581732321
 
 #include "x2c.h"
 #include "foreign-qualifier-upstream.h"
@@ -20,4 +20,4 @@ _Static_assert(_Generic(& upstream_monitor_width, const int(*)(int) : 1, default
 #define aliased_width upstream_monitor_width
 int main(void);
 
-#endif /* __GUARD_0x7FCEF5EB__ */
+#endif /* __10677846723581732321 */

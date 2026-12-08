@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xDE0E1EB3__
-#define __GUARD_0xDE0E1EB3__
+#ifndef __14939106909688567241
+#define __14939106909688567241
 
 #include "x2c.h"
 typedef struct OrdinaryLeaf{
@@ -36,4 +36,4 @@ static inline int ordinary_inline_value(int value){
 int main(void);
 
 
-#endif /* __GUARD_0xDE0E1EB3__ */
+#endif /* __14939106909688567241 */

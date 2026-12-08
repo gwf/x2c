@@ -209,12 +209,12 @@ module List _build_func_adapter(
 
   _require_func_readers(c, diagnostic_type, source_type);
 
-  String name = c.fresh_name("func_adapt");
+  String name = c.fresh_global();
   List adapter_binding = c.sym.introduce(name);
   List fn_binding = supplied_fn_binding
                   ? supplied_fn_binding
-                  : c.sym.introduce(c.fresh_name("func_binding"));
-  List argv_binding = c.sym.introduce(c.fresh_name("func_argv"));
+                  : c.sym.introduce(c.fresh_local());
+  List argv_binding = c.sym.introduce(c.fresh_local());
   List names = _auto_names(c, params.len());
   List locals = _func_argument_locals(
     c, diagnostic_type, params, names, fn_binding, argv_binding);
@@ -385,7 +385,7 @@ static List _func_record_call(Compiler c, Type return_type, List call) {
   Type result_type = NULL;
   List result_helper = _adapter_helper(
     c, "x2c_func_record_result", result_type);
-  List result = c.sym.introduce(c.fresh_name("func_record"));
+  List result = c.sym.introduce(c.fresh_local());
   List value = _func_bound(return_type, result);
   Macro address_shape = $func_address, size_shape = $func_size;
   List address = c.rebuild_expression(
@@ -414,11 +414,11 @@ module List _func_call(Compiler c, Type type, List callee, List arguments) {
   return c.rebuild_expression(type, shape(callee, arguments));
 }
 
-// Each a0..aN name gets a fresh binding identity.
+// Each argument local receives its own binding.
 static List _auto_names(Compiler c, int count) {
   Array out = [];
   for (int index = 0; index < count; index++)
-    out.push(c.sym.introduce(%"a$index"));
+    out.push(c.sym.introduce(c.fresh_local()));
   return out.list_free();
 }
 

@@ -71,7 +71,7 @@ Code _container_binary(Type element, String operation, Code a, Code b) {
 }
 
 Code _container_identity(String name, Symbol tag) {
-  List binding = x2c_ident(%"_box_identity_$(name)");
+  List binding = x2c_binding_for(%(boxed-identity $name), "registered");
   return $!Unit{
     static int $binding = (x2c_register_tagged_descriptor(
       $tag, $name, (VarMethods){
@@ -113,7 +113,7 @@ List _packed_array(String name, Type element, List options, int builtin) {
     methods.push(_container_call("array.packed.views", types));
   if (boxed) {
     List unbox = x2c_ident(name.lower());
-    List prepare = x2c_ident(%"_prepare_$(name)_export");
+    List prepare = x2c_binding_for(%(array-export $name), "prepare");
     if (kind == <string> || kind == <var> || kind == <record>) {
       List args = $(family, element, prepare, kind == <string>);
       methods.push(_container_call("array.packed.prepared", args));
@@ -512,7 +512,7 @@ List _derive_export_fields(Type type, List value, List source) {
 
 List _ffi_handle_methods(
   String name, Type native, Code release, List boxing) {
-  List args = $($(name), native, release, x2c_ident(%"_ffi_drop_$name"));
+  List args = $($(name), native, release, x2c_binding_for(%(ffi-drop $name), "drop"));
   List result = $("x2c.template", "ffi.methods", args);
   if (!boxing) return result;
   if (boxing.len() != 1 || Code.value(boxing.car()) != 1)
@@ -1539,7 +1539,7 @@ static Code _lambda_function(List name, List params, Code body) {
 */
 Code lambda_lift(Code node) {
   match (node) case %(expr ?type $($lambda_expression(?body, *params))): {
-    List name = x2c_binding_fresh("lambda");
+    List name = _x2c_binding_global(NULL);
     x2c_place(
       %(unit-support), _lambda_function(name, _lambda_params(params), body));
     return Code.bound(%(expr $type (ident $name)));
@@ -1547,9 +1547,7 @@ Code lambda_lift(Code node) {
   return node;
 }
 
-static List _lambda_field(int index) => x2c_ident(%"c$index");
-
-static List _lambda_member(int index) => $(%"c$index");
+static List _lambda_member(int index) => $(%"_$index");
 
 static Type _lambda_field_type(Type type) {
   if (type.car() == <&>) return cons(<*>, type.cdr());
@@ -1572,11 +1570,12 @@ static Code _lambda_adapter(
   List adapter, List closure, List argv, List lifted, List context,
   List params, List reads, List captures, List declared) {
   Type pointer = %(* const struct $context);
-  Code record = %(expr $pointer (ident ("record")));
+  List local = x2c_binding_fresh("record");
+  Code record = %(expr $pointer (ident $local));
   Array items = [], arguments = [];
   foreach (List read in reads) {
     (Type type, Code value) = read;
-    List name = $(%"a$(items.len())");
+    List name = x2c_binding_fresh("argument");
     (List base, List modifiers) = type.parts();
     items.push(
       %(declare $base (bindings (op = (bind $name $modifiers) $value))));
@@ -1593,7 +1592,7 @@ static Code _lambda_adapter(
       (args (expr ("Func") (ident $closure)))));
   items.push(
     %(declare (const struct $context)
-       (bindings (op = (bind ("record") (*))
+       (bindings (op = (bind $local (*))
                       (expr $pointer (cast $pointer $context_read))))));
   int index = 0;
   foreach (List capture in captures) {
@@ -1620,11 +1619,11 @@ static Code _lambda_adapter(
 
 static Code _lambda_bridge(
   List bridge, List adapter, List context, Code signature, List types) {
-  List record = x2c_ident("record");
+  List record = x2c_binding_fresh("record");
   Array parameters = [], fields = [];
   foreach (Type type in types) {
     (List base, List modifiers) = type.parts();
-    List field = _lambda_field(fields.len());
+    List field = x2c_binding_fresh("argument");
     parameters.push(%(param $base (bind $field $modifiers)));
     fields.push($!( $field ));
   }
@@ -1659,7 +1658,7 @@ static Code _lambda_value(
      a bridge. */
   String bridge_role = _x2c_public_inline_role("func_from_capture");
   if (bridge_role) {
-    List bridge = x2c_binding_fresh(bridge_role);
+    List bridge = _x2c_binding_global(bridge_role);
     x2c_place(
       %(unit-support),
       _lambda_bridge(bridge, adapter, context, signature, types.list_free()));
@@ -1688,11 +1687,11 @@ Code lambda_closure(Code node) {
   match (node)
     case %(expr ? $($lambda_captured(?body, *captures, *params))): {
       if (params == %((param (void) (bind () ())))) params = NULL;
-      List lifted = x2c_binding_fresh("lambda");
-      List adapter = x2c_binding_fresh("lambda");
+      List lifted = _x2c_binding_global(NULL);
+      List adapter = _x2c_binding_global(NULL);
       List closure = x2c_binding_fresh("lambda_closure");
       List argv = x2c_binding_fresh("lambda_argv");
-      List context = x2c_binding_fresh("lambda_context");
+      List context = _x2c_binding_global(NULL);
       List adapted = Code.func_parameters(
         params, %(expr ("Func") (ident $closure)),
         %(expr (* const "FuncArg") (ident $argv)));
@@ -1864,10 +1863,8 @@ static int _match_names(Var part, Array names) {
   return 1;
 }
 
-static List _match_capture(Var binder, int index) {
-  String kind = binder.is_list_binder() ? "list" : "value";
-  return %(ident (binding-name $(%"x2c_match_$(kind)_$index")));
-}
+static List _match_capture(int index) =>
+  _x2c_local_binding_for(%(m-slot $index));
 
 static List _match_tests(List value, Array cursors) =>
   value && value.car().is_match_op()
@@ -2240,7 +2237,7 @@ static List _match_captures(List binders, List values) {
   Array copied = [];
   int index = 0;
   foreach (Atom binder in binders) {
-    List local = _match_capture(binder, index);
+    List local = _match_capture(index);
     List slot = %(index $values $(_match_int(index)));
     if (binder.is_list_binder()) {
       List payload = %(call Var_list_payload (args $slot));
@@ -2270,7 +2267,7 @@ static List _match_arm(
   Array values = [], lists = [];
   foreach (Var name in names) {
     int slot = _match_slot(definite, name);
-    List local = slot >= 0 ? _match_capture(name, slot)
+    List local = slot >= 0 ? _match_capture(slot)
                            : x2c_binding_fresh("match_bound");
     locals[name] = local;
     (name.is_list_binder() ? lists : values).push(%(bind $local ()));
@@ -2738,11 +2735,11 @@ static List _protocol_forward(
   Type target, String source, Type template, String binder, String convert,
   Type base, String reverse, List shapes) {
   List templates = template.car().list().cadr();
-  Array params = [], arguments = [];
+  Array params = [], arguments = [], names = [];
   Array before = shapes ? [] : NULL, after = shapes ? [] : NULL;
-  int index = 0;
   foreach (Type type in target.car().list().cadr()) {
-    List name = x2c_ident(%"a$index");
+    List name = x2c_binding_fresh("argument");
+    names.push(name);
     params.push($!Param{ $type $name });
     Code arg = $!( $name );
     Symbol shape = shapes ? shapes.car() : <none>;
@@ -2750,17 +2747,17 @@ static List _protocol_forward(
       arg = $!( $(x2c_ident(convert))($arg) );
     else if (shape != <none>)
       arg = _protocol_copy_argument(
-        base, shape, arg, x2c_ident(%"value$index"), convert, reverse,
+        base, shape, arg, x2c_binding_fresh("value"), convert, reverse,
         before, after);
     if (type ~= %(.... ?container))
       arg = %(expr ($container) (splice $arg));
     arguments.push(arg);
     templates = templates.cdr();
     if (shapes) shapes = shapes.cdr();
-    index++;
   }
   List result =
-    $(params.list_free(), x2c_ident(source), arguments.list_free());
+    $(params.list_free(), x2c_ident(source), arguments.list_free(),
+      names.list_free());
   if (before) return result.append($(before.list_free(), after.list_free()));
   return result;
 }
@@ -2782,7 +2779,7 @@ static Code _protocol_function(
   List declared, List name, List forward, Type result) {
   List params = forward.car(), args = forward.caddr();
   Code callee = forward.cadr();
-  List copies = forward.cddr().cdr();
+  List copies = forward.cddr().cddr();
   if (!copies)
     return $!Unit{ $declared $name(@params) { return $callee(@args); } };
   List before = copies.car(), after = copies.cadr();
@@ -2814,10 +2811,11 @@ static Code _protocol_guarded(
   String member, List name, Type result, List forward) {
   List params = forward.car(), args = forward.caddr();
   Code callee = forward.cadr();
-  Code value = x2c_ident("a0");
+  List names = forward[3];
+  Code value = names[0];
   Code fallback = member == "str" || member == "repr"
     ? $!( Var_pointer_string($value) )
-    : $!( Var_write_pointer_repr($value, $(x2c_ident("a1"))) );
+    : $!( Var_write_pointer_repr($value, $(names[1])) );
   return $!Unit{
     static inline $result $name(@params) {
       RenderPath render_path;
@@ -2832,7 +2830,8 @@ static Code _protocol_guarded(
 static Code _protocol_export_record(
   Type participant, List name, List forward) {
   List params = forward.car(), args = forward.caddr();
-  Code callee = forward.cadr(), source = x2c_ident("a1");
+  List names = forward[3];
+  Code callee = forward.cadr(), source = names[1];
   return $!Unit{
     static inline Var $name(@params) {
       $participant exported = $callee(@args);
@@ -3030,7 +3029,7 @@ static Code _string_switch_helper(Type type, List labels) {
   int public = !!role;
   List key = %(string-switch $type $labels $public);
   if (!public) role = "string_switch";
-  List name = x2c_binding_for(key, role), s = x2c_ident("s");
+  List name = x2c_binding_for(key, role), s = x2c_binding_fresh("selector");
   List declared = public ? %(int) : %(static int);
   Array tests = [];
   int index = 0;
@@ -3361,7 +3360,6 @@ Map linked_meta_targets(void) {
   $linked.row(rows, "_lambda_closure_params", _lambda_closure_params);
   $linked.row(rows, "_lambda_function", _lambda_function);
   $linked.row(rows, "lambda_lift", lambda_lift);
-  $linked.row(rows, "_lambda_field", _lambda_field);
   $linked.row(rows, "_lambda_member", _lambda_member);
   $linked.row(rows, "_lambda_field_type", _lambda_field_type);
   $linked.row(rows, "_lambda_record", _lambda_record);

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xFBF06ED1__
-#define __GUARD_0xFBF06ED1__
+#ifndef __14105330882427499603
+#define __14105330882427499603
 
 #include "x2c.h"
 typedef int * IntRef;
@@ -49,4 +49,4 @@ extern int reopened;
 int main(void);
 
 
-#endif /* __GUARD_0xFBF06ED1__ */
+#endif /* __14105330882427499603 */

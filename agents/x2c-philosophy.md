@@ -85,7 +85,7 @@ captures a value; by itself it does not establish that value's type.
 | Raw stream status and text conversion | verified | `File.*_into`, String adapters | File suite |
 | Lexical scanner contracts | verified | `scan_*`, `Tokenizer` | scanner suite and fixtures |
 | Source declaration collection | verified | `Compiler.collect_symbols`; prelude replay from the runtime `x2c.xi` interface; CPP oracle | raw sweep, process probes, fixtures |
-| Compiler-generated identifier space | verified | `_is_reserved_spelling` defines the set; minted by `Compiler.gensym`, `src/cache.x` (`_N`), `src/generate/initialization.x` (`_init_guard_`, `_file_init_`) | `reserved-namespace` and generated-name fixtures |
+| Compiler-generated identifier space | verified | `_is_reserved_spelling` defines the set; private C names are minted in `src/compiler/names.x` | `reserved-namespace` and generated-name fixtures |
 | Typed static callback adaptation | verified | `$x2c.callback.adapt`; compiler-owned typed thunks | callback adapter fixtures and dispatch/runtime suites |
 | Source directive routing | verified | parser, generator, formatter | AST/C/runtime fixtures |
 | Source/generated expression resolution and declaration publication | verified | `Compiler.resolve_expression`; shared declaration helpers in `src/parse/parse.x` | `macro-source-parity` and macro fixture corpus |
@@ -579,8 +579,9 @@ processing of the returned call arguments.
 
 Generated identifiers belong to one compiler translation session shared by
 the original-source and shallow declaration compilers. The reserved space is
-whatever `_is_reserved_spelling` (`src/symtab/symtab.x`) accepts: the `_x2c_gensym_`
-prefix, `_init_guard_`, `_file_init_`, and `_` followed only by digits. A
+whatever `_is_reserved_spelling` in `src/symtab/declarations.x` accepts.
+The compiler uses `__N` for file-scope names and `_N` for locals.
+The previous reservations remain in force. A
 source declaration whose spelling falls in that space is rejected with a
 located diagnostic — one check per declaration in
 `Sym.declare`, with no prescan — so generated names can never

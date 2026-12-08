@@ -2,12 +2,12 @@
 
 #pragma once
 
-#ifndef __GUARD_0x9A1298D0__
-#define __GUARD_0x9A1298D0__
+#ifndef __15892493475472795740
+#define __15892493475472795740
 
 #include "x2c.h"
 #include "vendored.h"
 double span_total(double lo, double hi);
 
 
-#endif /* __GUARD_0x9A1298D0__ */
+#endif /* __15892493475472795740 */

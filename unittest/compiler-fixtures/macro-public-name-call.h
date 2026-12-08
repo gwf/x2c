@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x066C9577__
-#define __GUARD_0x066C9577__
+#ifndef __14389240259708027153
+#define __14389240259708027153
 
 #include "x2c.h"
 #include "meta.h"
@@ -19,4 +19,4 @@ int region_width(Region region);
 int main(void);
 
 
-#endif /* __GUARD_0x066C9577__ */
+#endif /* __14389240259708027153 */

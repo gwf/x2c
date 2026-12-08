@@ -163,13 +163,17 @@ static void _append_script_main(Compiler c, Array statements) {
   Token first = tokens + statements[0].integer();
   Bytes stream = Bytes.new(sizeof(struct Token));
   stream = stream.append(tokens, kept);
+  c.script.body_name = c.fresh_global();
   Tokenizer template = Tokenizer.new(script_main, <x2c>);
   template.scan();
   _retag_keywords(template);
   for (Token token = template.tokens; token.type != <eof>; token++) {
     if (token.text == "x2c_script_statements")
       stream = _append_runs(stream, tokens, statements);
-    else stream = _append_placed(stream, token, first);
+    else {
+      if (token.text == "x2c_script") token.text = c.script.body_name;
+      stream = _append_placed(stream, token, first);
+    }
   }
   stream = stream.append(eof, 1);
   c.tokenizer.tokens = stream;
@@ -201,7 +205,7 @@ static Bytes _append_placed(Bytes stream, Token token, Token first) {
    Report the cause and the `static` spelling that shares the variable. */
 module void _finish_script(Compiler c, List ast) {
   if (c.script.defines_main || c.error_count()) return;
-  Map locals = _script_locals(ast);
+  Map locals = _script_locals(c, ast);
   if (!locals.len()) return;
   foreach (List node in ast)
     if (node ~= %(function ? (bind (binding ? ?(String function)) ?)
@@ -210,18 +214,32 @@ module void _finish_script(Compiler c, List ast) {
       _check_local_uses(c, items, locals);
 }
 
-static Map _script_locals(List ast) {
+static Map _script_locals(Compiler c, List ast) {
   Map locals = {};
-  foreach (List node in ast) match (node)
-    case %(function ? (bind (binding ? "x2c_script") ?)
-        (block *items)):
+  foreach (List node in ast) match (node) {
+    case %(function ? (bind (binding ? "main") ?) ?):
+      _name_main_locals(c, node);
+    case %(function ? (bind (binding ? ?name) ?) (block *items))
+      if (name == c.script.body_name):
       foreach (List item in items)
         if (item ~= %(at ? (declare ? (bindings *bindings))))
           foreach (List binding in bindings)
             if (binding ~= %(!or (bind (binding ? ?(String name)) ?)
                                (op = (bind (binding ? ?(String name)) ?) ?)))
               locals[name] = 1;
+  }
   return locals;
+}
+
+/* Only the wrapper's parameters and catch variables are compiler-owned.
+   The parameters of the script body are available to its statements. */
+static void _name_main_locals(Compiler c, List function) {
+  Map facts = c.semantic_binding_facts();
+  List node;
+  $ast.walk(function, node)
+    if (node ~= %(binding ? (!or "argc" "argv" "command" "status" "code"
+                                "detail")) && !(%(emitted $node) in facts))
+      c.set_fact(%(emitted $node), c.fresh_local());
 }
 
 static void _check_local_uses(Compiler c, List items, Map locals) {

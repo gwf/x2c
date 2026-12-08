@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xFE633D91__
-#define __GUARD_0xFE633D91__
+#ifndef __17555652190680292889
+#define __17555652190680292889
 
 #include "x2c.h"
 #include <stdlib.h>
@@ -21,4 +21,4 @@ _Static_assert(_Generic(& abs, int(*)(int) : 1, default: 0), "native alias alias
 #define alias_absolute abs
 int main(void);
 
-#endif /* __GUARD_0xFE633D91__ */
+#endif /* __17555652190680292889 */

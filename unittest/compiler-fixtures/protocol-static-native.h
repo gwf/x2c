@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x44524C7B__
-#define __GUARD_0x44524C7B__
+#ifndef __11456172958392464531
+#define __11456172958392464531
 
 #include "x2c.h"
 typedef unsigned StaticNative;
@@ -11,4 +11,4 @@ typedef unsigned StaticNative;
 int main(void);
 
 
-#endif /* __GUARD_0x44524C7B__ */
+#endif /* __11456172958392464531 */

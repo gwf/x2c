@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x548ACCB6__
-#define __GUARD_0x548ACCB6__
+#ifndef __11877544555249365112
+#define __11877544555249365112
 
 #include "x2c.h"
 #include "private-include-header-types.h"
@@ -14,4 +14,4 @@ int a_value(void);
 int main(void);
 
 
-#endif /* __GUARD_0x548ACCB6__ */
+#endif /* __11877544555249365112 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x13424296__
-#define __GUARD_0x13424296__
+#ifndef __13400136169616663530
+#define __13400136169616663530
 
 #include "x2c.h"
 typedef struct PublicBase{
@@ -21,4 +21,4 @@ int PublicBase_read(PublicBase value);
 int main(void);
 
 
-#endif /* __GUARD_0x13424296__ */
+#endif /* __13400136169616663530 */

@@ -246,15 +246,15 @@ static List _fresh_names(Expansion &x, List old_stack) {
   Array fresh_values = [];
   foreach (List fresh in x.definition.assoc(<fresh>).list()) {
     Var (binder, spelling, exposed) = fresh;
-    Token owner = binder in file_locals ? root : NULL;
+    int file = file_locals.getdefault(binder, 0);
     if (exposed.int()) {
-      List binding = _introduced_binding(c, spelling.str(), owner);
+      List binding = _introduced_binding(c, spelling.str(), file, root);
       List hole = _hole(binder, <name>, 0);
       fresh_values.push(_capture_row_project(c, hole, $(binding), 0));
     }
     else
       x.direct = cons(
-        $(binder, _private_name(c, spelling.str(), owner)), x.direct);
+        $(binder, _private_name(c, spelling.str(), file, root)), x.direct);
   }
   List members = _member_bindings(
     c, x.definition.assoc(<parameters>), x.input);
@@ -345,16 +345,18 @@ module List _declaration_result(
    the same invocation to the same spelling. */
 
 /* A template local's name, which keeps its source spelling. */
-module List _private_name(Compiler c, String source, Token root) {
-  List binding = _introduced_binding(c, source, root);
+module List _private_name(Compiler c, String source, int file, Token root) {
+  List binding = _introduced_binding(c, source, file, root);
   c.set_fact(%(source-spelling $binding), source);
   return binding;
 }
 
-static List _introduced_binding(Compiler c, String source, Token root) =>
-  c.sym.introduce(
-    root ? _file_scope_name(c, root, source)
-         : c.fresh_name(%"macro_$source"));
+static List _introduced_binding(
+  Compiler c, String source, int file, Token root) {
+  if (file == 1 && root)
+    return c.sym.introduce(_file_scope_name(c, root, source));
+  return c.sym.introduce(file ? c.fresh_global() : c.fresh_local());
+}
 
 /* The spelling names the owning unit and the root invocation's offset, and
    counts repeats of the same name there. */
@@ -363,8 +365,7 @@ static String _file_scope_name(Compiler c, Token root, String source) {
   int count = c.names.counters.getdefault(key, 0);
   c.names.counters[key] = count + 1;
   c.names.issued++;
-  String digest = "%08x".printf(%"$key:$count".hash());
-  return %"_x2c_gensym_macro_$(source)_$digest";
+  return c.stable_global(%"$key:$count");
 }
 
 /* The unit's owner spelling, cached per file and package. */
@@ -388,9 +389,8 @@ static String _owner_spelling(Compiler c) {
   return %"package:$(c.package)/$(path[prefix.len():])";
 }
 
-/* Collects the template locals that a file-scope row declares with external
-   linkage or none: objects, functions, typedefs, tags, and enumerators,
-   including those a nested invocation declares from this template's names. */
+/* Records file-scope binders, including those nested invocations declare.
+   One marks a name that interfaces must reproduce, two a file static. */
 module void _file_scope_locals(List rows, Map locals) {
   foreach (Var row in rows) match (row) {
     case %((!or at src) ? ?inner): _file_scope_locals($(inner), locals);
@@ -404,14 +404,14 @@ module void _file_scope_locals(List rows, Map locals) {
            ?(List input) ?):
       _nested_file_scope_locals(definition, input, locals);
     case %(function ?type (bind ?binder ?) ?):
-      if (binder.is_binder() && !type.type().is_static()) locals[binder] = 1;
+      if (binder.is_binder()) locals[binder] = type.type().is_static() ? 2 : 1;
     case %((!or ?kind declare typedef) ?type (bindings *rows)): {
       if (type ~= %(* (!or struct union enum) ?tag *) && tag.is_binder())
         locals[tag] = 1;
       if (type ~= %(* enum ? (*members) *))
-        _file_scope_declarators(members, locals);
-      if (kind == <typedef> || !type.type().is_static())
-        _file_scope_declarators(rows, locals);
+        _file_scope_declarators(members, locals, 1);
+      _file_scope_declarators(
+        rows, locals, kind == <typedef> || !type.type().is_static() ? 1 : 2);
     }
   }
 }
@@ -424,12 +424,12 @@ static void _nested_file_scope_locals(
   input.try_match(definition.assoc(<pattern>), bindings);
   foreach (List pair in bindings)
     if (pair.car() in declared && pair.cadr().is_binder())
-      locals[pair.cadr()] = 1;
+      locals[pair.cadr()] = declared[pair.car()];
 }
 
-static void _file_scope_declarators(List declarators, Map locals) {
+static void _file_scope_declarators(List declarators, Map locals, int file) {
   foreach (Var declarator in declarators)
     if (declarator ~= $Ast.declarator_pattern(%(?binder ?)) &&
         binder.is_binder())
-      locals[binder] = 1;
+      locals[binder] = file;
 }

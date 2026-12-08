@@ -17,7 +17,7 @@ int Sym.is_file_static(Sym s, Var binding) {
 */
 List Sym.unshadow_visible(Sym s, String spelling) {
   List key = $(spelling), visible = NULL;
-  String alias = s.c.fresh_name("binding_shadow");
+  String alias = s.c.fresh_local();
   for (int i = s.base_scopes; i < (int) s.scopes.len(); i++) {
     SymScope *scope = _scope_at(s, i);
     Var binding;
@@ -36,6 +36,15 @@ List Sym.bind_identity(Sym s, List context, List binding, List ast) {
   List key = context ? $(@context, spelling) : $(spelling);
   SymScope *scope = _scope_at(s, -1);
   Type annotation = ast.type_from_ast();
+  // Meta code may allocate a binding before it selects its declaration site.
+  int name_scope = context.cdr() ? 0 : Compiler.generated_scope(spelling);
+  if (name_scope && !(%(emitted $binding) in s.binding_facts)) {
+    if (s.at_file_scope() && name_scope == 1)
+      s.put(s.binding_facts, %(emitted $binding), s.c.fresh_global());
+    if (!s.at_file_scope() && name_scope == 2 &&
+        !annotation.is_function() && !annotation.is_extern())
+      s.put(s.binding_facts, %(emitted $binding), s.c.fresh_local());
+  }
   s.put(scope.symbols, key, annotation.declared());
   if (context === %(typedef)) {
     key = $(spelling);
@@ -58,7 +67,7 @@ Var Compiler.aggregate_name(
   if (definition && !c.macro_holes && name ~= %(gensym *) &&
       c.enclosing(<declarator>) ~= %(declare ?(Type base) *) &&
       <auto> in base && !base.base_type())
-    return s.introduce(c.fresh_name("inferred_type"));
+    return s.introduce(c.fresh_local());
   if (name is not <string>) return name;
   if (c.macro_holes) {
     List local = c.macro_tag_name(kind, name, definition);
@@ -140,7 +149,7 @@ static void _local_typedef(Sym s, Type type, List binding) {
   if (s.at_file_scope()) return;
   if (type.is_aggregate_tag())
     s.put(s.binding_facts, %(ntype $binding), type);
-  s.put(s.binding_facts, %(emitted $binding), s.c.fresh_name("local_typedef"));
+  s.put(s.binding_facts, %(emitted $binding), s.c.fresh_local());
 }
 
 static void _mark_automatic(Sym s, List binding, Type type) {
@@ -232,6 +241,9 @@ static String _declared_spelling(List key) {
    in an imported package's space. A shallow parse reads emitted C, whose
    generated spellings are the compiler's own output. */
 static void _check_spelling(Compiler c, String spelling) {
+  // The script parser places the body function before its zero-length brace.
+  if (c.script && c.script.body_name == spelling && c.sym.at_file_scope() &&
+      c.token && c.token.type == <"{"> && !c.token.len) return;
   if (!c.shallow && _is_reserved_spelling(spelling))
     $fail.symbols_name_reserved(c, c.token, spelling);
   String owner = _package_reserved_owner(c, spelling);
@@ -241,14 +253,8 @@ static void _check_spelling(Compiler c, String spelling) {
 
 // Checked once per declaration, with no prepass over the token stream.
 static int _is_reserved_spelling(String s) {
-  if (!s) return 0;
-  if (s.startswith("_x2c_gensym_") ||
-      s == "_init_guard_" || s == "_file_init_")
-    return 1;
-  int length = s.len();
-  if (length < 2 || s[0] != '_') return 0;
-  for (int i = 1; i < length; i++) if (s[i] < '0' || s[i] > '9') return 0;
-  return 1;
+  return Compiler.generated_scope(s) || (s &&
+    (s.startswith("_x2c_gensym_") || s == "_init_guard_" || s == "_file_init_"));
 }
 
 /* Only packages imported by this unit reserve their `name__` space; foreign
@@ -296,5 +302,5 @@ static void _local_object(Sym s, List key, List binding, Type type) {
       !(%(emitted $binding) in s.binding_facts))
     s.put(
       s.binding_facts, %(emitted $binding),
-      s.c.fresh_name("var_converter_shadow"));
+      s.c.fresh_local());
 }

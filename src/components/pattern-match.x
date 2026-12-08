@@ -69,12 +69,9 @@ meta static int _match_names(Var part, Array names) {
   return 1;
 }
 
-/* The local that carries the arm's `index`th capture into its body, by
-   the name `Compiler.match_capture_value` reads. */
-meta static List _match_capture(Var binder, int index) {
-  String kind = binder.is_list_binder() ? "list" : "value";
-  return %(ident (binding-name $(%"x2c_match_$(kind)_$index")));
-}
+/* Arms declare one private local for each slot that their body reads. */
+meta static List _match_capture(int index) =>
+  _x2c_local_binding_for(%(m-slot $index));
 
 // pattern tests
 
@@ -530,7 +527,7 @@ meta static List _match_captures(List binders, List values) {
   Array copied = [];
   int index = 0;
   foreach (Atom binder in binders) {
-    List local = _match_capture(binder, index);
+    List local = _match_capture(index);
     List slot = %(index $values $(_match_int(index)));
     if (binder.is_list_binder()) {
       List payload = %(call Var_list_payload (args $slot));
@@ -565,7 +562,7 @@ meta static List _match_arm(
   Array values = [], lists = [];
   foreach (Var name in names) {
     int slot = _match_slot(definite, name);
-    List local = slot >= 0 ? _match_capture(name, slot)
+    List local = slot >= 0 ? _match_capture(slot)
                            : x2c_binding_fresh("match_bound");
     locals[name] = local;
     (name.is_list_binder() ? lists : values).push(%(bind $local ()));

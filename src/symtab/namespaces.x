@@ -55,6 +55,7 @@ String Compiler.private_prefix(Compiler c, Type type) {
     and are recorded as they are.
 */
 String Compiler.declared_spelling(Compiler c, String prefix, String name) {
+  if (Compiler.generated_scope(name)) return name;
   String spelled =
     c.replaying_declaration ? name : c.scoped_spelling(prefix, name);
   if (!prefix || (spelled == name && !c.replaying_declaration))

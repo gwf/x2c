@@ -15,30 +15,24 @@
       (block 
        (declare ("Var") 
         (bindings 
-         (op = (bind (binding 4 "_x2c_gensym_lambda_capture_value_0") ()) 
+         (op = (bind (binding 4 "_14") ()) 
           (expr ("Var") 
            (call (expr ((func ((int))) "Var") (ident (binding 5 "int_var"))) 
             (args (expr (int) (ident (binding 3 "bias"))))))))) 
-       (declare (struct (binding 6 "_x2c_gensym_lambda_context_0")) 
+       (declare (struct (binding 6 "__2")) 
         (bindings 
-         (op = (bind (binding 7 "_x2c_gensym_lambda_context_1") ()) 
-          (expr (struct (binding 6 "_x2c_gensym_lambda_context_0")) 
-           (composite 
-            (commas 
-             (expr ("Var") 
-              (ident (binding 4 "_x2c_gensym_lambda_capture_value_0"))))))))) 
+         (op = (bind (binding 7 "_15") ()) 
+          (expr (struct (binding 6 "__2")) 
+           (composite (commas (expr ("Var") (ident (binding 4 "_14"))))))))) 
        (stmnt 
         (expr ("Func") 
          (call "Func_new_context" 
-          (args (expr () (ident (binding 8 "_x2c_gensym_lambda_1"))) 
+          (args (expr () (ident (binding 8 "__1"))) 
            (expr ("List") (expr ("List") (cache 12))) 
-           (expr (* struct (binding 6 "_x2c_gensym_lambda_context_0")) 
-            (op & (expr (struct (binding 6 "_x2c_gensym_lambda_context_0")) 
-                   (ident (binding 7 "_x2c_gensym_lambda_context_1"))))) 
+           (expr (* struct (binding 6 "__2")) 
+            (op & (expr (struct (binding 6 "__2")) (ident (binding 7 "_15"))))) 
            (expr ("size_t") 
-            (sizeof 
-             (expr (struct (binding 6 "_x2c_gensym_lambda_context_0")) 
-              (ident (binding 7 "_x2c_gensym_lambda_context_1"))))))))))))))))
+            (sizeof (expr (struct (binding 6 "__2")) (ident (binding 7 "_15"))))))))))))))))
 
 (function (static "Func") 
  (bind (binding 9 "combine") 
@@ -53,38 +47,33 @@
       (block 
        (declare ("Var") 
         (bindings 
-         (op = (bind (binding 12 "_x2c_gensym_lambda_capture_value_1") ()) 
+         (op = (bind (binding 12 "_20") ()) 
           (expr ("Var") 
            (call (expr ((func ((int))) "Var") (ident (binding 5 "int_var"))) 
             (args (expr (int) (ident (binding 11 "right"))))))))) 
        (declare ("Var") 
         (bindings 
-         (op = (bind (binding 13 "_x2c_gensym_lambda_capture_value_2") ()) 
+         (op = (bind (binding 13 "_21") ()) 
           (expr ("Var") 
            (call (expr ((func ((int))) "Var") (ident (binding 5 "int_var"))) 
             (args (expr (int) (ident (binding 10 "left"))))))))) 
-       (declare (struct (binding 14 "_x2c_gensym_lambda_context_2")) 
+       (declare (struct (binding 14 "__5")) 
         (bindings 
-         (op = (bind (binding 15 "_x2c_gensym_lambda_context_3") ()) 
-          (expr (struct (binding 14 "_x2c_gensym_lambda_context_2")) 
+         (op = (bind (binding 15 "_22") ()) 
+          (expr (struct (binding 14 "__5")) 
            (composite 
-            (commas 
-             (expr ("Var") 
-              (ident (binding 12 "_x2c_gensym_lambda_capture_value_1"))) 
-             (expr ("Var") 
-              (ident (binding 13 "_x2c_gensym_lambda_capture_value_2"))))))))) 
+            (commas (expr ("Var") (ident (binding 12 "_20"))) 
+             (expr ("Var") (ident (binding 13 "_21"))))))))) 
        (stmnt 
         (expr ("Func") 
          (call "Func_new_context" 
-          (args (expr () (ident (binding 16 "_x2c_gensym_lambda_3"))) 
+          (args (expr () (ident (binding 16 "__4"))) 
            (expr ("List") (expr ("List") (cache 12))) 
-           (expr (* struct (binding 14 "_x2c_gensym_lambda_context_2")) 
-            (op & (expr (struct (binding 14 "_x2c_gensym_lambda_context_2")) 
-                   (ident (binding 15 "_x2c_gensym_lambda_context_3"))))) 
+           (expr (* struct (binding 14 "__5")) 
+            (op & (expr (struct (binding 14 "__5")) (ident (binding 15 "_22"))))) 
            (expr ("size_t") 
             (sizeof 
-             (expr (struct (binding 14 "_x2c_gensym_lambda_context_2")) 
-              (ident (binding 15 "_x2c_gensym_lambda_context_3"))))))))))))))))
+             (expr (struct (binding 14 "__5")) (ident (binding 15 "_22"))))))))))))))))
 
 (function (static "Func") 
  (bind (binding 17 "nest") 
@@ -97,30 +86,25 @@
       (block 
        (declare ("Var") 
         (bindings 
-         (op = (bind (binding 19 "_x2c_gensym_lambda_capture_value_3") ()) 
+         (op = (bind (binding 19 "_27") ()) 
           (expr ("Var") 
            (call (expr ((func ((int))) "Var") (ident (binding 5 "int_var"))) 
             (args (expr (int) (ident (binding 18 "first"))))))))) 
-       (declare (struct (binding 20 "_x2c_gensym_lambda_context_4")) 
+       (declare (struct (binding 20 "__8")) 
         (bindings 
-         (op = (bind (binding 21 "_x2c_gensym_lambda_context_5") ()) 
-          (expr (struct (binding 20 "_x2c_gensym_lambda_context_4")) 
-           (composite 
-            (commas 
-             (expr ("Var") 
-              (ident (binding 19 "_x2c_gensym_lambda_capture_value_3"))))))))) 
+         (op = (bind (binding 21 "_28") ()) 
+          (expr (struct (binding 20 "__8")) 
+           (composite (commas (expr ("Var") (ident (binding 19 "_27"))))))))) 
        (stmnt 
         (expr ("Func") 
          (call "Func_new_context" 
-          (args (expr () (ident (binding 22 "_x2c_gensym_lambda_5"))) 
+          (args (expr () (ident (binding 22 "__7"))) 
            (expr ("List") (expr ("List") (cache 12))) 
-           (expr (* struct (binding 20 "_x2c_gensym_lambda_context_4")) 
-            (op & (expr (struct (binding 20 "_x2c_gensym_lambda_context_4")) 
-                   (ident (binding 21 "_x2c_gensym_lambda_context_5"))))) 
+           (expr (* struct (binding 20 "__8")) 
+            (op & (expr (struct (binding 20 "__8")) (ident (binding 21 "_28"))))) 
            (expr ("size_t") 
             (sizeof 
-             (expr (struct (binding 20 "_x2c_gensym_lambda_context_4")) 
-              (ident (binding 21 "_x2c_gensym_lambda_context_5"))))))))))))))))
+             (expr (struct (binding 20 "__8")) (ident (binding 21 "_28"))))))))))))))))
 
 (function (static "Func") 
  (bind (binding 23 "counter") 
@@ -128,7 +112,7 @@
  (block 
   (declare (int) 
    (bindings 
-    (op = (bind (binding 25 "_x2c_gensym_lambda_cell_0") (*)) 
+    (op = (bind (binding 25 "_29") (*)) 
      (expr (* void) 
       (call (expr ((func ((* const void) ("size_t"))) * void) 
              (ident (binding 26 "Scope_memdup"))) 
@@ -148,34 +132,27 @@
       (block 
        (declare (int) 
         (bindings 
-         (op = (bind (binding 27 "_x2c_gensym_lambda_capture_value_4") (*)) 
+         (op = (bind (binding 27 "_33") (*)) 
           (expr (* int) 
            (expr (& int) 
             (op & (expr (int) 
                    (parens 
-                    (expr (int) 
-                     (op * (expr (* int) 
-                            (ident (binding 25 "_x2c_gensym_lambda_cell_0"))))))))))))) 
-       (declare (struct (binding 28 "_x2c_gensym_lambda_context_6")) 
+                    (expr (int) (op * (expr (* int) (ident (binding 25 "_29"))))))))))))) 
+       (declare (struct (binding 28 "__11")) 
         (bindings 
-         (op = (bind (binding 29 "_x2c_gensym_lambda_context_7") ()) 
-          (expr (struct (binding 28 "_x2c_gensym_lambda_context_6")) 
-           (composite 
-            (commas 
-             (expr (* int) 
-              (ident (binding 27 "_x2c_gensym_lambda_capture_value_4"))))))))) 
+         (op = (bind (binding 29 "_34") ()) 
+          (expr (struct (binding 28 "__11")) 
+           (composite (commas (expr (* int) (ident (binding 27 "_33"))))))))) 
        (stmnt 
         (expr ("Func") 
          (call "Func_new_context" 
-          (args (expr () (ident (binding 30 "_x2c_gensym_lambda_7"))) 
+          (args (expr () (ident (binding 30 "__10"))) 
            (expr ("List") (expr ("List") (cache 21))) 
-           (expr (* struct (binding 28 "_x2c_gensym_lambda_context_6")) 
-            (op & (expr (struct (binding 28 "_x2c_gensym_lambda_context_6")) 
-                   (ident (binding 29 "_x2c_gensym_lambda_context_7"))))) 
+           (expr (* struct (binding 28 "__11")) 
+            (op & (expr (struct (binding 28 "__11")) (ident (binding 29 "_34"))))) 
            (expr ("size_t") 
             (sizeof 
-             (expr (struct (binding 28 "_x2c_gensym_lambda_context_6")) 
-              (ident (binding 29 "_x2c_gensym_lambda_context_7"))))))))))))))))
+             (expr (struct (binding 28 "__11")) (ident (binding 29 "_34"))))))))))))))))
 
 (function (int) 
  (bind (binding 31 "main") ((fnmod (params (param (void) (bind () ())))))) 
@@ -211,11 +188,11 @@
                 (block 
                  (declare ("Func") 
                   (bindings 
-                   (op = (bind (binding 37 "_x2c_gensym_macro_function_0") ()) 
+                   (op = (bind (binding 37 "_0") ()) 
                     (expr ("Func") (ident (binding 34 "middle")))))) 
                  (declare ("FuncArg") 
                   (bindings 
-                   (bind (binding 38 "_x2c_gensym_macro_storage_0") 
+                   (bind (binding 38 "_1") 
                     ((dim (expr (int) (literal (int) "1"))))))) 
                  (if (expr (int) 
                       (call (expr ((func (("List"))) int) 
@@ -225,10 +202,7 @@
                                            "List") 
                                      (ident 
                                       (binding 40 "x2c_func_reference_type"))) 
-                               (args (expr ("Func") 
-                                      (ident 
-                                       (binding 37 
-                                        "_x2c_gensym_macro_function_0"))) 
+                               (args (expr ("Func") (ident (binding 37 "_0"))) 
                                 (expr (int) (literal (int) "1")) 
                                 (expr (int) (literal (int) "0")))))))) 
                   (stmnt 
@@ -236,7 +210,7 @@
                     (op = (expr ("FuncArg") 
                            (index 
                             (expr ((dim ("1")) "FuncArg") 
-                             (ident (binding 38 "_x2c_gensym_macro_storage_0"))) 
+                             (ident (binding 38 "_1"))) 
                             (expr (int) (literal (int) "0")))) 
                      (expr ("FuncArg") 
                       (call (expr ((func ((* const void) ("List"))) "FuncArg") 
@@ -248,7 +222,7 @@
                     (op = (expr ("FuncArg") 
                            (index 
                             (expr ((dim ("1")) "FuncArg") 
-                             (ident (binding 38 "_x2c_gensym_macro_storage_0"))) 
+                             (ident (binding 38 "_1"))) 
                             (expr (int) (literal (int) "0")))) 
                      (expr ("FuncArg") 
                       (call (expr ((func (("Var"))) "FuncArg") 
@@ -261,11 +235,9 @@
                   (expr ("Var") 
                    (call (expr ((func (("Func") (unsigned) (* const "FuncArg"))) 
                                 "Var") (ident (binding 43 "Func_apply"))) 
-                    (args (expr ("Func") 
-                           (ident (binding 37 "_x2c_gensym_macro_function_0"))) 
+                    (args (expr ("Func") (ident (binding 37 "_0"))) 
                      (expr (int) (literal (int) "1")) 
-                     (expr ((dim ("1")) "FuncArg") 
-                      (ident (binding 38 "_x2c_gensym_macro_storage_0"))))))))))))))))) 
+                     (expr ((dim ("1")) "FuncArg") (ident (binding 38 "_1"))))))))))))))))) 
   (at 9 (declare ("Func") 
          (bindings 
           (op = (bind (binding 44 "count") ()) 
@@ -288,7 +260,7 @@
         (block 
          (declare ("Func") 
           (bindings 
-           (op = (bind (binding 48 "_x2c_gensym_macro_function_1") ()) 
+           (op = (bind (binding 48 "_2") ()) 
             (expr ("Func") 
              (parens 
               (expr ("Func") 
@@ -296,37 +268,32 @@
                 (block 
                  (declare ("Var") 
                   (bindings 
-                   (op = (bind (binding 49 "_x2c_gensym_lambda_capture_value_5") 
-                          ()) 
+                   (op = (bind (binding 49 "_39") ()) 
                     (expr ("Var") 
                      (call (expr ((func ((int))) "Var") 
                             (ident (binding 5 "int_var"))) 
                       (args (expr (int) (ident (binding 45 "direct_bias"))))))))) 
-                 (declare (struct (binding 50 "_x2c_gensym_lambda_context_8")) 
+                 (declare (struct (binding 50 "__14")) 
                   (bindings 
-                   (op = (bind (binding 51 "_x2c_gensym_lambda_context_9") ()) 
-                    (expr (struct (binding 50 "_x2c_gensym_lambda_context_8")) 
+                   (op = (bind (binding 51 "_40") ()) 
+                    (expr (struct (binding 50 "__14")) 
                      (composite 
-                      (commas 
-                       (expr ("Var") 
-                        (ident (binding 49 "_x2c_gensym_lambda_capture_value_5"))))))))) 
+                      (commas (expr ("Var") (ident (binding 49 "_39"))))))))) 
                  (stmnt 
                   (expr ("Func") 
                    (call "Func_new_context" 
-                    (args (expr () (ident (binding 52 "_x2c_gensym_lambda_9"))) 
+                    (args (expr () (ident (binding 52 "__13"))) 
                      (expr ("List") (expr ("List") (cache 12))) 
-                     (expr (* struct (binding 50 "_x2c_gensym_lambda_context_8")) 
-                      (op & (expr (struct 
-                                   (binding 50 "_x2c_gensym_lambda_context_8")) 
-                             (ident (binding 51 "_x2c_gensym_lambda_context_9"))))) 
+                     (expr (* struct (binding 50 "__14")) 
+                      (op & (expr (struct (binding 50 "__14")) 
+                             (ident (binding 51 "_40"))))) 
                      (expr ("size_t") 
                       (sizeof 
-                       (expr (struct (binding 50 "_x2c_gensym_lambda_context_8")) 
-                        (ident (binding 51 "_x2c_gensym_lambda_context_9"))))))))))))))))) 
+                       (expr (struct (binding 50 "__14")) 
+                        (ident (binding 51 "_40"))))))))))))))))) 
          (declare ("FuncArg") 
           (bindings 
-           (bind (binding 53 "_x2c_gensym_macro_storage_1") 
-            ((dim (expr (int) (literal (int) "1"))))))) 
+           (bind (binding 53 "_3") ((dim (expr (int) (literal (int) "1"))))))) 
          (if (expr (int) 
               (call (expr ((func (("List"))) int) 
                      (ident (binding 39 "List_truth"))) 
@@ -334,16 +301,14 @@
                       (call (expr ((func (("Func") (unsigned) (unsigned))) 
                                    "List") 
                              (ident (binding 40 "x2c_func_reference_type"))) 
-                       (args (expr ("Func") 
-                              (ident (binding 48 "_x2c_gensym_macro_function_1"))) 
+                       (args (expr ("Func") (ident (binding 48 "_2"))) 
                         (expr (int) (literal (int) "1")) 
                         (expr (int) (literal (int) "0")))))))) 
           (stmnt 
            (expr ("FuncArg") 
             (op = (expr ("FuncArg") 
                    (index 
-                    (expr ((dim ("1")) "FuncArg") 
-                     (ident (binding 53 "_x2c_gensym_macro_storage_1"))) 
+                    (expr ((dim ("1")) "FuncArg") (ident (binding 53 "_3"))) 
                     (expr (int) (literal (int) "0")))) 
              (expr ("FuncArg") 
               (call (expr ((func ((* const void) ("List"))) "FuncArg") 
@@ -354,8 +319,7 @@
            (expr ("FuncArg") 
             (op = (expr ("FuncArg") 
                    (index 
-                    (expr ((dim ("1")) "FuncArg") 
-                     (ident (binding 53 "_x2c_gensym_macro_storage_1"))) 
+                    (expr ((dim ("1")) "FuncArg") (ident (binding 53 "_3"))) 
                     (expr (int) (literal (int) "0")))) 
              (expr ("FuncArg") 
               (call (expr ((func (("Var"))) "FuncArg") 
@@ -368,11 +332,9 @@
           (expr ("Var") 
            (call (expr ((func (("Func") (unsigned) (* const "FuncArg"))) "Var") 
                   (ident (binding 43 "Func_apply"))) 
-            (args (expr ("Func") 
-                   (ident (binding 48 "_x2c_gensym_macro_function_1"))) 
+            (args (expr ("Func") (ident (binding 48 "_2"))) 
              (expr (int) (literal (int) "1")) 
-             (expr ((dim ("1")) "FuncArg") 
-              (ident (binding 53 "_x2c_gensym_macro_storage_1")))))))))))))) 
+             (expr ((dim ("1")) "FuncArg") (ident (binding 53 "_3")))))))))))))) 
   (at 22 
    (declare ("Var") 
     (bindings 
@@ -387,40 +349,29 @@
                   (block 
                    (declare ("Var") 
                     (bindings 
-                     (op = (bind (binding 55 
-                                  "_x2c_gensym_lambda_capture_value_6") ()) 
+                     (op = (bind (binding 55 "_44") ()) 
                       (expr ("Var") 
                        (call (expr ((func ((int))) "Var") 
                               (ident (binding 5 "int_var"))) 
                         (args (expr (int) (ident (binding 46 "zero_value"))))))))) 
-                   (declare 
-                    (struct (binding 56 "_x2c_gensym_lambda_context_10")) 
+                   (declare (struct (binding 56 "__17")) 
                     (bindings 
-                     (op = (bind (binding 57 "_x2c_gensym_lambda_context_11") 
-                            ()) 
-                      (expr (struct (binding 56 "_x2c_gensym_lambda_context_10")) 
+                     (op = (bind (binding 57 "_45") ()) 
+                      (expr (struct (binding 56 "__17")) 
                        (composite 
-                        (commas 
-                         (expr ("Var") 
-                          (ident 
-                           (binding 55 "_x2c_gensym_lambda_capture_value_6"))))))))) 
+                        (commas (expr ("Var") (ident (binding 55 "_44"))))))))) 
                    (stmnt 
                     (expr ("Func") 
                      (call "Func_new_context" 
-                      (args (expr () 
-                             (ident (binding 58 "_x2c_gensym_lambda_11"))) 
+                      (args (expr () (ident (binding 58 "__16"))) 
                        (expr ("List") (expr ("List") (cache 21))) 
-                       (expr (* struct 
-                              (binding 56 "_x2c_gensym_lambda_context_10")) 
-                        (op & (expr (struct 
-                                     (binding 56 "_x2c_gensym_lambda_context_10")) 
-                               (ident 
-                                (binding 57 "_x2c_gensym_lambda_context_11"))))) 
+                       (expr (* struct (binding 56 "__17")) 
+                        (op & (expr (struct (binding 56 "__17")) 
+                               (ident (binding 57 "_45"))))) 
                        (expr ("size_t") 
                         (sizeof 
-                         (expr (struct 
-                                (binding 56 "_x2c_gensym_lambda_context_10")) 
-                          (ident (binding 57 "_x2c_gensym_lambda_context_11")))))))))))))) 
+                         (expr (struct (binding 56 "__17")) 
+                          (ident (binding 57 "_45")))))))))))))) 
          (expr (int) (literal (int) "0")) (expr (int) (literal (int) "0"))))))))) 
   (at 13 
    (stmnt 
@@ -440,11 +391,11 @@
                  (block 
                   (declare ("Func") 
                    (bindings 
-                    (op = (bind (binding 61 "_x2c_gensym_macro_function_2") ()) 
+                    (op = (bind (binding 61 "_4") ()) 
                      (expr ("Func") (ident (binding 32 "add_three")))))) 
                   (declare ("FuncArg") 
                    (bindings 
-                    (bind (binding 62 "_x2c_gensym_macro_storage_2") 
+                    (bind (binding 62 "_5") 
                      ((dim (expr (int) (literal (int) "1"))))))) 
                   (if (expr (int) 
                        (call (expr ((func (("List"))) int) 
@@ -454,10 +405,7 @@
                                                    (unsigned))) "List") 
                                       (ident 
                                        (binding 40 "x2c_func_reference_type"))) 
-                                (args (expr ("Func") 
-                                       (ident 
-                                        (binding 61 
-                                         "_x2c_gensym_macro_function_2"))) 
+                                (args (expr ("Func") (ident (binding 61 "_4"))) 
                                  (expr (int) (literal (int) "1")) 
                                  (expr (int) (literal (int) "0")))))))) 
                    (stmnt 
@@ -465,7 +413,7 @@
                      (op = (expr ("FuncArg") 
                             (index 
                              (expr ((dim ("1")) "FuncArg") 
-                              (ident (binding 62 "_x2c_gensym_macro_storage_2"))) 
+                              (ident (binding 62 "_5"))) 
                              (expr (int) (literal (int) "0")))) 
                       (expr ("FuncArg") 
                        (call (expr ((func ((* const void) ("List"))) "FuncArg") 
@@ -477,7 +425,7 @@
                      (op = (expr ("FuncArg") 
                             (index 
                              (expr ((dim ("1")) "FuncArg") 
-                              (ident (binding 62 "_x2c_gensym_macro_storage_2"))) 
+                              (ident (binding 62 "_5"))) 
                              (expr (int) (literal (int) "0")))) 
                       (expr ("FuncArg") 
                        (call (expr ((func (("Var"))) "FuncArg") 
@@ -490,11 +438,9 @@
                    (expr ("Var") 
                     (call (expr ((func (("Func") (unsigned) (* const "FuncArg"))) 
                                  "Var") (ident (binding 43 "Func_apply"))) 
-                     (args (expr ("Func") 
-                            (ident (binding 61 "_x2c_gensym_macro_function_2"))) 
+                     (args (expr ("Func") (ident (binding 61 "_4"))) 
                       (expr (int) (literal (int) "1")) 
-                      (expr ((dim ("1")) "FuncArg") 
-                       (ident (binding 62 "_x2c_gensym_macro_storage_2"))))))))))))) 
+                      (expr ((dim ("1")) "FuncArg") (ident (binding 62 "_5"))))))))))))) 
        (expr (long) 
         (call (expr ((func (("Var"))) (long)) (ident (binding 60 "Var_integer"))) 
          (args (expr ("Var") 
@@ -502,11 +448,11 @@
                  (block 
                   (declare ("Func") 
                    (bindings 
-                    (op = (bind (binding 63 "_x2c_gensym_macro_function_3") ()) 
+                    (op = (bind (binding 63 "_6") ()) 
                      (expr ("Func") (ident (binding 33 "combined")))))) 
                   (declare ("FuncArg") 
                    (bindings 
-                    (bind (binding 64 "_x2c_gensym_macro_storage_3") 
+                    (bind (binding 64 "_7") 
                      ((dim (expr (int) (literal (int) "1"))))))) 
                   (if (expr (int) 
                        (call (expr ((func (("List"))) int) 
@@ -516,10 +462,7 @@
                                                    (unsigned))) "List") 
                                       (ident 
                                        (binding 40 "x2c_func_reference_type"))) 
-                                (args (expr ("Func") 
-                                       (ident 
-                                        (binding 63 
-                                         "_x2c_gensym_macro_function_3"))) 
+                                (args (expr ("Func") (ident (binding 63 "_6"))) 
                                  (expr (int) (literal (int) "1")) 
                                  (expr (int) (literal (int) "0")))))))) 
                    (stmnt 
@@ -527,7 +470,7 @@
                      (op = (expr ("FuncArg") 
                             (index 
                              (expr ((dim ("1")) "FuncArg") 
-                              (ident (binding 64 "_x2c_gensym_macro_storage_3"))) 
+                              (ident (binding 64 "_7"))) 
                              (expr (int) (literal (int) "0")))) 
                       (expr ("FuncArg") 
                        (call (expr ((func ((* const void) ("List"))) "FuncArg") 
@@ -539,7 +482,7 @@
                      (op = (expr ("FuncArg") 
                             (index 
                              (expr ((dim ("1")) "FuncArg") 
-                              (ident (binding 64 "_x2c_gensym_macro_storage_3"))) 
+                              (ident (binding 64 "_7"))) 
                              (expr (int) (literal (int) "0")))) 
                       (expr ("FuncArg") 
                        (call (expr ((func (("Var"))) "FuncArg") 
@@ -552,11 +495,9 @@
                    (expr ("Var") 
                     (call (expr ((func (("Func") (unsigned) (* const "FuncArg"))) 
                                  "Var") (ident (binding 43 "Func_apply"))) 
-                     (args (expr ("Func") 
-                            (ident (binding 63 "_x2c_gensym_macro_function_3"))) 
+                     (args (expr ("Func") (ident (binding 63 "_6"))) 
                       (expr (int) (literal (int) "1")) 
-                      (expr ((dim ("1")) "FuncArg") 
-                       (ident (binding 64 "_x2c_gensym_macro_storage_3"))))))))))))) 
+                      (expr ((dim ("1")) "FuncArg") (ident (binding 64 "_7"))))))))))))) 
        (expr (long) 
         (call (expr ((func (("Var"))) (long)) (ident (binding 60 "Var_integer"))) 
          (args (expr ("Var") 
@@ -564,11 +505,11 @@
                  (block 
                   (declare ("Func") 
                    (bindings 
-                    (op = (bind (binding 65 "_x2c_gensym_macro_function_4") ()) 
+                    (op = (bind (binding 65 "_8") ()) 
                      (expr ("Func") (ident (binding 35 "inner")))))) 
                   (declare ("FuncArg") 
                    (bindings 
-                    (bind (binding 66 "_x2c_gensym_macro_storage_4") 
+                    (bind (binding 66 "_9") 
                      ((dim (expr (int) (literal (int) "1"))))))) 
                   (if (expr (int) 
                        (call (expr ((func (("List"))) int) 
@@ -578,10 +519,7 @@
                                                    (unsigned))) "List") 
                                       (ident 
                                        (binding 40 "x2c_func_reference_type"))) 
-                                (args (expr ("Func") 
-                                       (ident 
-                                        (binding 65 
-                                         "_x2c_gensym_macro_function_4"))) 
+                                (args (expr ("Func") (ident (binding 65 "_8"))) 
                                  (expr (int) (literal (int) "1")) 
                                  (expr (int) (literal (int) "0")))))))) 
                    (stmnt 
@@ -589,7 +527,7 @@
                      (op = (expr ("FuncArg") 
                             (index 
                              (expr ((dim ("1")) "FuncArg") 
-                              (ident (binding 66 "_x2c_gensym_macro_storage_4"))) 
+                              (ident (binding 66 "_9"))) 
                              (expr (int) (literal (int) "0")))) 
                       (expr ("FuncArg") 
                        (call (expr ((func ((* const void) ("List"))) "FuncArg") 
@@ -601,7 +539,7 @@
                      (op = (expr ("FuncArg") 
                             (index 
                              (expr ((dim ("1")) "FuncArg") 
-                              (ident (binding 66 "_x2c_gensym_macro_storage_4"))) 
+                              (ident (binding 66 "_9"))) 
                              (expr (int) (literal (int) "0")))) 
                       (expr ("FuncArg") 
                        (call (expr ((func (("Var"))) "FuncArg") 
@@ -614,11 +552,9 @@
                    (expr ("Var") 
                     (call (expr ((func (("Func") (unsigned) (* const "FuncArg"))) 
                                  "Var") (ident (binding 43 "Func_apply"))) 
-                     (args (expr ("Func") 
-                            (ident (binding 65 "_x2c_gensym_macro_function_4"))) 
+                     (args (expr ("Func") (ident (binding 65 "_8"))) 
                       (expr (int) (literal (int) "1")) 
-                      (expr ((dim ("1")) "FuncArg") 
-                       (ident (binding 66 "_x2c_gensym_macro_storage_4"))))))))))))) 
+                      (expr ((dim ("1")) "FuncArg") (ident (binding 66 "_9"))))))))))))) 
        (expr (long) 
         (call (expr ((func (("Var"))) (long)) (ident (binding 60 "Var_integer"))) 
          (args (expr ("Var") (ident (binding 47 "direct")))))) 
@@ -644,12 +580,12 @@
   (at 24 (return (expr (int) (literal (int) "0"))))))
 
 (typedef 
- (static struct (binding 6 "_x2c_gensym_lambda_context_0") 
-  (fields (declare ("Var") (bindings (bind ("c0") ()))))) 
- (bindings (bind (binding 6 "_x2c_gensym_lambda_context_0") ())))
+ (static struct (binding 6 "__2") 
+  (fields (declare ("Var") (bindings (bind ("_0") ()))))) 
+ (bindings (bind (binding 6 "__2") ())))
 
 (function (static "Var") 
- (bind (binding 67 "_x2c_gensym_lambda_0") 
+ (bind (binding 67 "__0") 
   ((fnmod 
     (params (param (int) (bind (binding 68 "value") ())) 
      (param (int) (bind (binding 69 "bias") ())))))) 
@@ -665,17 +601,14 @@
                     (expr (int) (ident (binding 1 "live")))))))))))))
 
 (function (static "Var") 
- (bind (binding 8 "_x2c_gensym_lambda_1") 
+ (bind (binding 8 "__1") 
   ((fnmod 
-    (params 
-     (param ("Func") (bind (binding 70 "_x2c_gensym_lambda_closure_0") ())) 
-     (param (const "FuncArg") 
-      (bind (binding 71 "_x2c_gensym_lambda_argv_0") 
-       (*))))))) 
+    (params (param ("Func") (bind (binding 70 "_10") ())) 
+     (param (const "FuncArg") (bind (binding 71 "_11") (*))))))) 
  (block 
   (declare (int) 
    (bindings 
-    (op = (bind ("a0") ()) 
+    (op = (bind (binding 72 "_13") ()) 
      (expr (int) 
       (call "Var_int" 
        (args (expr ("Var") 
@@ -683,52 +616,48 @@
                (args (expr ("Var") 
                       (call (expr ((func (("Func") (* const "FuncArg") 
                                           (unsigned) ("Symbol"))) "Var") 
-                             (ident (binding 72 "x2c_func_value_argument"))) 
-                       (args (expr ("Func") 
-                              (ident (binding 70 "_x2c_gensym_lambda_closure_0"))) 
-                        (expr (* const "FuncArg") 
-                         (ident (binding 71 "_x2c_gensym_lambda_argv_0"))) 
+                             (ident (binding 73 "x2c_func_value_argument"))) 
+                       (args (expr ("Func") (ident (binding 70 "_10"))) 
+                        (expr (* const "FuncArg") (ident (binding 71 "_11"))) 
                         (expr (int) (literal (int) "0")) 
                         (expr ("Symbol") "3453797")))) 
                 (expr ("Symbol") "3453797") (error-site)))))))))) 
-  (declare (const struct (binding 6 "_x2c_gensym_lambda_context_0")) 
+  (declare (const struct (binding 6 "__2")) 
    (bindings 
-    (op = (bind ("record") (*)) 
-     (expr (* const struct (binding 6 "_x2c_gensym_lambda_context_0")) 
-      (cast (* const struct (binding 6 "_x2c_gensym_lambda_context_0")) 
+    (op = (bind (binding 74 "_12") (*)) 
+     (expr (* const struct (binding 6 "__2")) 
+      (cast (* const struct (binding 6 "__2")) 
        (expr (* const void) 
         (call (expr ((func (("Func"))) * const void) (ident ("Func_context"))) 
-         (args (expr ("Func") 
-                (ident (binding 70 "_x2c_gensym_lambda_closure_0"))))))))))) 
+         (args (expr ("Func") (ident (binding 70 "_10"))))))))))) 
   (return 
    (expr ("Var") 
     (call (expr ((func ((param (int) (bind (binding 68 "value") ())) 
                         (param (int) (bind (binding 69 "bias") ())))) 
-                 "Var") (ident (binding 67 "_x2c_gensym_lambda_0"))) 
-     (args (expr (int) (ident ("a0"))) 
+                 "Var") (ident (binding 67 "__0"))) 
+     (args (expr (int) (ident (binding 72 "_13"))) 
       (expr (int) 
        (call "Var_int" 
         (args (expr ("Var") 
                (call "Var_convert_at" 
                 (args (expr (const "Var") 
                        (op -> 
-                        (expr (* const struct 
-                               (binding 6 "_x2c_gensym_lambda_context_0")) 
-                         (ident ("record"))) ("c0"))) 
+                        (expr (* const struct (binding 6 "__2")) 
+                         (ident (binding 74 "_12"))) ("_0"))) 
                  (expr ("Symbol") "3453797") (error-site)))))))))))))
 
 (typedef 
- (static struct (binding 14 "_x2c_gensym_lambda_context_2") 
-  (fields (declare ("Var") (bindings (bind ("c0") ()))) 
-   (declare ("Var") (bindings (bind ("c1") ()))))) 
- (bindings (bind (binding 14 "_x2c_gensym_lambda_context_2") ())))
+ (static struct (binding 14 "__5") 
+  (fields (declare ("Var") (bindings (bind ("_0") ()))) 
+   (declare ("Var") (bindings (bind ("_1") ()))))) 
+ (bindings (bind (binding 14 "__5") ())))
 
 (function (static "Var") 
- (bind (binding 73 "_x2c_gensym_lambda_2") 
+ (bind (binding 75 "__3") 
   ((fnmod 
-    (params (param (int) (bind (binding 74 "value") ())) 
-     (param (int) (bind (binding 75 "right") ())) 
-     (param (int) (bind (binding 76 "left") ())))))) 
+    (params (param (int) (bind (binding 76 "value") ())) 
+     (param (int) (bind (binding 77 "right") ())) 
+     (param (int) (bind (binding 78 "left") ())))))) 
  (block 
   (at 2 (stmnt 
          (return 
@@ -737,23 +666,20 @@
             (args (expr (int) 
                    (op + (expr (int) 
                           (op + (expr (int) 
-                                 (op + (expr (int) (ident (binding 74 "value"))) 
-                                  (expr (int) (ident (binding 75 "right"))))) 
-                           (expr (int) (ident (binding 76 "left"))))) 
-                    (expr (int) (ident (binding 75 "right")))))))))))))
+                                 (op + (expr (int) (ident (binding 76 "value"))) 
+                                  (expr (int) (ident (binding 77 "right"))))) 
+                           (expr (int) (ident (binding 78 "left"))))) 
+                    (expr (int) (ident (binding 77 "right")))))))))))))
 
 (function (static "Var") 
- (bind (binding 16 "_x2c_gensym_lambda_3") 
+ (bind (binding 16 "__4") 
   ((fnmod 
-    (params 
-     (param ("Func") (bind (binding 77 "_x2c_gensym_lambda_closure_1") ())) 
-     (param (const "FuncArg") 
-      (bind (binding 78 "_x2c_gensym_lambda_argv_1") 
-       (*))))))) 
+    (params (param ("Func") (bind (binding 79 "_16") ())) 
+     (param (const "FuncArg") (bind (binding 80 "_17") (*))))))) 
  (block 
   (declare (int) 
    (bindings 
-    (op = (bind ("a0") ()) 
+    (op = (bind (binding 81 "_19") ()) 
      (expr (int) 
       (call "Var_int" 
        (args (expr ("Var") 
@@ -761,39 +687,35 @@
                (args (expr ("Var") 
                       (call (expr ((func (("Func") (* const "FuncArg") 
                                           (unsigned) ("Symbol"))) "Var") 
-                             (ident (binding 72 "x2c_func_value_argument"))) 
-                       (args (expr ("Func") 
-                              (ident (binding 77 "_x2c_gensym_lambda_closure_1"))) 
-                        (expr (* const "FuncArg") 
-                         (ident (binding 78 "_x2c_gensym_lambda_argv_1"))) 
+                             (ident (binding 73 "x2c_func_value_argument"))) 
+                       (args (expr ("Func") (ident (binding 79 "_16"))) 
+                        (expr (* const "FuncArg") (ident (binding 80 "_17"))) 
                         (expr (int) (literal (int) "0")) 
                         (expr ("Symbol") "3453797")))) 
                 (expr ("Symbol") "3453797") (error-site)))))))))) 
-  (declare (const struct (binding 14 "_x2c_gensym_lambda_context_2")) 
+  (declare (const struct (binding 14 "__5")) 
    (bindings 
-    (op = (bind ("record") (*)) 
-     (expr (* const struct (binding 14 "_x2c_gensym_lambda_context_2")) 
-      (cast (* const struct (binding 14 "_x2c_gensym_lambda_context_2")) 
+    (op = (bind (binding 82 "_18") (*)) 
+     (expr (* const struct (binding 14 "__5")) 
+      (cast (* const struct (binding 14 "__5")) 
        (expr (* const void) 
         (call (expr ((func (("Func"))) * const void) (ident ("Func_context"))) 
-         (args (expr ("Func") 
-                (ident (binding 77 "_x2c_gensym_lambda_closure_1"))))))))))) 
+         (args (expr ("Func") (ident (binding 79 "_16"))))))))))) 
   (return 
    (expr ("Var") 
-    (call (expr ((func ((param (int) (bind (binding 74 "value") ())) 
-                        (param (int) (bind (binding 75 "right") ())) 
-                        (param (int) (bind (binding 76 "left") ())))) 
-                 "Var") (ident (binding 73 "_x2c_gensym_lambda_2"))) 
-     (args (expr (int) (ident ("a0"))) 
+    (call (expr ((func ((param (int) (bind (binding 76 "value") ())) 
+                        (param (int) (bind (binding 77 "right") ())) 
+                        (param (int) (bind (binding 78 "left") ())))) 
+                 "Var") (ident (binding 75 "__3"))) 
+     (args (expr (int) (ident (binding 81 "_19"))) 
       (expr (int) 
        (call "Var_int" 
         (args (expr ("Var") 
                (call "Var_convert_at" 
                 (args (expr (const "Var") 
                        (op -> 
-                        (expr (* const struct 
-                               (binding 14 "_x2c_gensym_lambda_context_2")) 
-                         (ident ("record"))) ("c0"))) 
+                        (expr (* const struct (binding 14 "__5")) 
+                         (ident (binding 82 "_18"))) ("_0"))) 
                  (expr ("Symbol") "3453797") (error-site))))))) 
       (expr (int) 
        (call "Var_int" 
@@ -801,82 +723,72 @@
                (call "Var_convert_at" 
                 (args (expr (const "Var") 
                        (op -> 
-                        (expr (* const struct 
-                               (binding 14 "_x2c_gensym_lambda_context_2")) 
-                         (ident ("record"))) ("c1"))) 
+                        (expr (* const struct (binding 14 "__5")) 
+                         (ident (binding 82 "_18"))) ("_1"))) 
                  (expr ("Symbol") "3453797") (error-site)))))))))))))
 
 (typedef 
- (static struct (binding 20 "_x2c_gensym_lambda_context_4") 
-  (fields (declare ("Var") (bindings (bind ("c0") ()))))) 
- (bindings (bind (binding 20 "_x2c_gensym_lambda_context_4") ())))
+ (static struct (binding 20 "__8") 
+  (fields (declare ("Var") (bindings (bind ("_0") ()))))) 
+ (bindings (bind (binding 20 "__8") ())))
 
 (function (static "Var") 
- (bind (binding 79 "_x2c_gensym_lambda_4") 
+ (bind (binding 83 "__6") 
   ((fnmod 
-    (params (param (int) (bind (binding 80 "second") ())) 
-     (param (int) (bind (binding 81 "first") ())))))) 
+    (params (param (int) (bind (binding 84 "second") ())) 
+     (param (int) (bind (binding 85 "first") ())))))) 
  (block 
   (at 25 
    (stmnt 
     (return 
      (expr ("Var") 
-      (call (expr ((func (("Func"))) "Var") (ident (binding 82 "Func_var"))) 
+      (call (expr ((func (("Func"))) "Var") (ident (binding 86 "Func_var"))) 
        (args (expr ("Func") 
               (parens 
                (block 
                 (declare ("Var") 
                  (bindings 
-                  (op = (bind (binding 83 "_x2c_gensym_lambda_capture_value_7") 
-                         ()) 
+                  (op = (bind (binding 87 "_50") ()) 
                    (expr ("Var") 
                     (call (expr ((func ((int))) "Var") 
                            (ident (binding 5 "int_var"))) 
-                     (args (expr (int) (ident (binding 81 "first"))))))))) 
+                     (args (expr (int) (ident (binding 85 "first"))))))))) 
                 (declare ("Var") 
                  (bindings 
-                  (op = (bind (binding 84 "_x2c_gensym_lambda_capture_value_8") 
-                         ()) 
+                  (op = (bind (binding 88 "_51") ()) 
                    (expr ("Var") 
                     (call (expr ((func ((int))) "Var") 
                            (ident (binding 5 "int_var"))) 
-                     (args (expr (int) (ident (binding 80 "second"))))))))) 
-                (declare (struct (binding 85 "_x2c_gensym_lambda_context_12")) 
+                     (args (expr (int) (ident (binding 84 "second"))))))))) 
+                (declare (struct (binding 89 "__20")) 
                  (bindings 
-                  (op = (bind (binding 86 "_x2c_gensym_lambda_context_13") ()) 
-                   (expr (struct (binding 85 "_x2c_gensym_lambda_context_12")) 
+                  (op = (bind (binding 90 "_52") ()) 
+                   (expr (struct (binding 89 "__20")) 
                     (composite 
-                     (commas 
-                      (expr ("Var") 
-                       (ident (binding 83 "_x2c_gensym_lambda_capture_value_7"))) 
-                      (expr ("Var") 
-                       (ident (binding 84 "_x2c_gensym_lambda_capture_value_8"))))))))) 
+                     (commas (expr ("Var") (ident (binding 87 "_50"))) 
+                      (expr ("Var") (ident (binding 88 "_51"))))))))) 
                 (stmnt 
                  (expr ("Func") 
                   (call "Func_new_context" 
-                   (args (expr () (ident (binding 87 "_x2c_gensym_lambda_13"))) 
+                   (args (expr () (ident (binding 91 "__19"))) 
                     (expr ("List") (expr ("List") (cache 12))) 
-                    (expr (* struct (binding 85 "_x2c_gensym_lambda_context_12")) 
-                     (op & (expr (struct 
-                                  (binding 85 "_x2c_gensym_lambda_context_12")) 
-                            (ident (binding 86 "_x2c_gensym_lambda_context_13"))))) 
+                    (expr (* struct (binding 89 "__20")) 
+                     (op & (expr (struct (binding 89 "__20")) 
+                            (ident (binding 90 "_52"))))) 
                     (expr ("size_t") 
                      (sizeof 
-                      (expr (struct (binding 85 "_x2c_gensym_lambda_context_12")) 
-                       (ident (binding 86 "_x2c_gensym_lambda_context_13"))))))))))))))))))))
+                      (expr (struct (binding 89 "__20")) 
+                       (ident (binding 90 "_52"))))))))))))))))))))
 
 (function (static "Var") 
- (bind (binding 22 "_x2c_gensym_lambda_5") 
+ (bind (binding 22 "__7") 
   ((fnmod 
-    (params 
-     (param ("Func") (bind (binding 88 "_x2c_gensym_lambda_closure_2") ())) 
-     (param (const "FuncArg") 
-      (bind (binding 89 "_x2c_gensym_lambda_argv_2") 
-       (*))))))) 
+    (params (param ("Func") (bind (binding 92 "_23") ())) 
+     (param (const "FuncArg") (bind (binding 93 "_24") (*))))))) 
  (block 
   (declare (int) 
    (bindings 
-    (op = (bind ("a0") ()) 
+    (op = (bind (binding 94 "_26") ()) 
      (expr (int) 
       (call "Var_int" 
        (args (expr ("Var") 
@@ -884,48 +796,44 @@
                (args (expr ("Var") 
                       (call (expr ((func (("Func") (* const "FuncArg") 
                                           (unsigned) ("Symbol"))) "Var") 
-                             (ident (binding 72 "x2c_func_value_argument"))) 
-                       (args (expr ("Func") 
-                              (ident (binding 88 "_x2c_gensym_lambda_closure_2"))) 
-                        (expr (* const "FuncArg") 
-                         (ident (binding 89 "_x2c_gensym_lambda_argv_2"))) 
+                             (ident (binding 73 "x2c_func_value_argument"))) 
+                       (args (expr ("Func") (ident (binding 92 "_23"))) 
+                        (expr (* const "FuncArg") (ident (binding 93 "_24"))) 
                         (expr (int) (literal (int) "0")) 
                         (expr ("Symbol") "3453797")))) 
                 (expr ("Symbol") "3453797") (error-site)))))))))) 
-  (declare (const struct (binding 20 "_x2c_gensym_lambda_context_4")) 
+  (declare (const struct (binding 20 "__8")) 
    (bindings 
-    (op = (bind ("record") (*)) 
-     (expr (* const struct (binding 20 "_x2c_gensym_lambda_context_4")) 
-      (cast (* const struct (binding 20 "_x2c_gensym_lambda_context_4")) 
+    (op = (bind (binding 95 "_25") (*)) 
+     (expr (* const struct (binding 20 "__8")) 
+      (cast (* const struct (binding 20 "__8")) 
        (expr (* const void) 
         (call (expr ((func (("Func"))) * const void) (ident ("Func_context"))) 
-         (args (expr ("Func") 
-                (ident (binding 88 "_x2c_gensym_lambda_closure_2"))))))))))) 
+         (args (expr ("Func") (ident (binding 92 "_23"))))))))))) 
   (return 
    (expr ("Var") 
-    (call (expr ((func ((param (int) (bind (binding 80 "second") ())) 
-                        (param (int) (bind (binding 81 "first") ())))) 
-                 "Var") (ident (binding 79 "_x2c_gensym_lambda_4"))) 
-     (args (expr (int) (ident ("a0"))) 
+    (call (expr ((func ((param (int) (bind (binding 84 "second") ())) 
+                        (param (int) (bind (binding 85 "first") ())))) 
+                 "Var") (ident (binding 83 "__6"))) 
+     (args (expr (int) (ident (binding 94 "_26"))) 
       (expr (int) 
        (call "Var_int" 
         (args (expr ("Var") 
                (call "Var_convert_at" 
                 (args (expr (const "Var") 
                        (op -> 
-                        (expr (* const struct 
-                               (binding 20 "_x2c_gensym_lambda_context_4")) 
-                         (ident ("record"))) ("c0"))) 
+                        (expr (* const struct (binding 20 "__8")) 
+                         (ident (binding 95 "_25"))) ("_0"))) 
                  (expr ("Symbol") "3453797") (error-site)))))))))))))
 
 (typedef 
- (static struct (binding 28 "_x2c_gensym_lambda_context_6") 
-  (fields (declare (int) (bindings (bind ("c0") (*)))))) 
- (bindings (bind (binding 28 "_x2c_gensym_lambda_context_6") ())))
+ (static struct (binding 28 "__11") 
+  (fields (declare (int) (bindings (bind ("_0") (*)))))) 
+ (bindings (bind (binding 28 "__11") ())))
 
 (function (static "Var") 
- (bind (binding 90 "_x2c_gensym_lambda_6") 
-  ((fnmod (params (param (int) (bind (binding 91 "value") (&))))))) 
+ (bind (binding 96 "__9") 
+  ((fnmod (params (param (int) (bind (binding 97 "value") (&))))))) 
  (block 
   (at 4 (stmnt 
          (return 
@@ -936,49 +844,44 @@
                     (expr (int) 
                      (parens 
                       (expr (int) 
-                       (op * (expr (& int) (ident (binding 91 "value")))))))))))))))))
+                       (op * (expr (& int) (ident (binding 97 "value")))))))))))))))))
 
 (function (static "Var") 
- (bind (binding 30 "_x2c_gensym_lambda_7") 
+ (bind (binding 30 "__10") 
   ((fnmod 
-    (params 
-     (param ("Func") (bind (binding 92 "_x2c_gensym_lambda_closure_3") ())) 
-     (param (const "FuncArg") 
-      (bind (binding 93 "_x2c_gensym_lambda_argv_3") 
-       (*))))))) 
+    (params (param ("Func") (bind (binding 98 "_30") ())) 
+     (param (const "FuncArg") (bind (binding 99 "_31") (*))))))) 
  (block 
-  (declare (const struct (binding 28 "_x2c_gensym_lambda_context_6")) 
+  (declare (const struct (binding 28 "__11")) 
    (bindings 
-    (op = (bind ("record") (*)) 
-     (expr (* const struct (binding 28 "_x2c_gensym_lambda_context_6")) 
-      (cast (* const struct (binding 28 "_x2c_gensym_lambda_context_6")) 
+    (op = (bind (binding 100 "_32") (*)) 
+     (expr (* const struct (binding 28 "__11")) 
+      (cast (* const struct (binding 28 "__11")) 
        (expr (* const void) 
         (call (expr ((func (("Func"))) * const void) (ident ("Func_context"))) 
-         (args (expr ("Func") 
-                (ident (binding 92 "_x2c_gensym_lambda_closure_3"))))))))))) 
+         (args (expr ("Func") (ident (binding 98 "_30"))))))))))) 
   (return 
    (expr ("Var") 
-    (call (expr ((func ((param (int) (bind (binding 91 "value") (&))))) "Var") 
-           (ident (binding 90 "_x2c_gensym_lambda_6"))) 
+    (call (expr ((func ((param (int) (bind (binding 97 "value") (&))))) "Var") 
+           (ident (binding 96 "__9"))) 
      (args (expr (& int) 
             (op & (parens 
                    (expr (int) 
                     (op * (expr (const * int) 
                            (op -> 
-                            (expr (* const struct 
-                                   (binding 28 "_x2c_gensym_lambda_context_6")) 
-                             (ident ("record"))) ("c0"))))))))))))))
+                            (expr (* const struct (binding 28 "__11")) 
+                             (ident (binding 100 "_32"))) ("_0"))))))))))))))
 
 (typedef 
- (static struct (binding 50 "_x2c_gensym_lambda_context_8") 
-  (fields (declare ("Var") (bindings (bind ("c0") ()))))) 
- (bindings (bind (binding 50 "_x2c_gensym_lambda_context_8") ())))
+ (static struct (binding 50 "__14") 
+  (fields (declare ("Var") (bindings (bind ("_0") ()))))) 
+ (bindings (bind (binding 50 "__14") ())))
 
 (function (static "Var") 
- (bind (binding 94 "_x2c_gensym_lambda_8") 
+ (bind (binding 101 "__12") 
   ((fnmod 
-    (params (param (int) (bind (binding 95 "value") ())) 
-     (param (int) (bind (binding 96 "direct_bias") ())))))) 
+    (params (param (int) (bind (binding 102 "value") ())) 
+     (param (int) (bind (binding 103 "direct_bias") ())))))) 
  (block 
   (at 11 
    (stmnt 
@@ -986,21 +889,18 @@
      (expr ("Var") 
       (call (expr ((func ((int))) "Var") (ident (binding 5 "int_var"))) 
        (args (expr (int) 
-              (op + (expr (int) (ident (binding 95 "value"))) 
-               (expr (int) (ident (binding 96 "direct_bias")))))))))))))
+              (op + (expr (int) (ident (binding 102 "value"))) 
+               (expr (int) (ident (binding 103 "direct_bias")))))))))))))
 
 (function (static "Var") 
- (bind (binding 52 "_x2c_gensym_lambda_9") 
+ (bind (binding 52 "__13") 
   ((fnmod 
-    (params 
-     (param ("Func") (bind (binding 97 "_x2c_gensym_lambda_closure_4") ())) 
-     (param (const "FuncArg") 
-      (bind (binding 98 "_x2c_gensym_lambda_argv_4") 
-       (*))))))) 
+    (params (param ("Func") (bind (binding 104 "_35") ())) 
+     (param (const "FuncArg") (bind (binding 105 "_36") (*))))))) 
  (block 
   (declare (int) 
    (bindings 
-    (op = (bind ("a0") ()) 
+    (op = (bind (binding 106 "_38") ()) 
      (expr (int) 
       (call "Var_int" 
        (args (expr ("Var") 
@@ -1008,101 +908,92 @@
                (args (expr ("Var") 
                       (call (expr ((func (("Func") (* const "FuncArg") 
                                           (unsigned) ("Symbol"))) "Var") 
-                             (ident (binding 72 "x2c_func_value_argument"))) 
-                       (args (expr ("Func") 
-                              (ident (binding 97 "_x2c_gensym_lambda_closure_4"))) 
-                        (expr (* const "FuncArg") 
-                         (ident (binding 98 "_x2c_gensym_lambda_argv_4"))) 
+                             (ident (binding 73 "x2c_func_value_argument"))) 
+                       (args (expr ("Func") (ident (binding 104 "_35"))) 
+                        (expr (* const "FuncArg") (ident (binding 105 "_36"))) 
                         (expr (int) (literal (int) "0")) 
                         (expr ("Symbol") "3453797")))) 
                 (expr ("Symbol") "3453797") (error-site)))))))))) 
-  (declare (const struct (binding 50 "_x2c_gensym_lambda_context_8")) 
+  (declare (const struct (binding 50 "__14")) 
    (bindings 
-    (op = (bind ("record") (*)) 
-     (expr (* const struct (binding 50 "_x2c_gensym_lambda_context_8")) 
-      (cast (* const struct (binding 50 "_x2c_gensym_lambda_context_8")) 
+    (op = (bind (binding 107 "_37") (*)) 
+     (expr (* const struct (binding 50 "__14")) 
+      (cast (* const struct (binding 50 "__14")) 
        (expr (* const void) 
         (call (expr ((func (("Func"))) * const void) (ident ("Func_context"))) 
-         (args (expr ("Func") 
-                (ident (binding 97 "_x2c_gensym_lambda_closure_4"))))))))))) 
+         (args (expr ("Func") (ident (binding 104 "_35"))))))))))) 
   (return 
    (expr ("Var") 
-    (call (expr ((func ((param (int) (bind (binding 95 "value") ())) 
-                        (param (int) (bind (binding 96 "direct_bias") ())))) 
-                 "Var") (ident (binding 94 "_x2c_gensym_lambda_8"))) 
-     (args (expr (int) (ident ("a0"))) 
+    (call (expr ((func ((param (int) (bind (binding 102 "value") ())) 
+                        (param (int) (bind (binding 103 "direct_bias") ())))) 
+                 "Var") (ident (binding 101 "__12"))) 
+     (args (expr (int) (ident (binding 106 "_38"))) 
       (expr (int) 
        (call "Var_int" 
         (args (expr ("Var") 
                (call "Var_convert_at" 
                 (args (expr (const "Var") 
                        (op -> 
-                        (expr (* const struct 
-                               (binding 50 "_x2c_gensym_lambda_context_8")) 
-                         (ident ("record"))) ("c0"))) 
+                        (expr (* const struct (binding 50 "__14")) 
+                         (ident (binding 107 "_37"))) ("_0"))) 
                  (expr ("Symbol") "3453797") (error-site)))))))))))))
 
 (typedef 
- (static struct (binding 56 "_x2c_gensym_lambda_context_10") 
-  (fields (declare ("Var") (bindings (bind ("c0") ()))))) 
- (bindings (bind (binding 56 "_x2c_gensym_lambda_context_10") ())))
+ (static struct (binding 56 "__17") 
+  (fields (declare ("Var") (bindings (bind ("_0") ()))))) 
+ (bindings (bind (binding 56 "__17") ())))
 
 (function (static "Var") 
- (bind (binding 99 "_x2c_gensym_lambda_10") 
-  ((fnmod (params (param (int) (bind (binding 100 "zero_value") ())))))) 
+ (bind (binding 108 "__15") 
+  ((fnmod (params (param (int) (bind (binding 109 "zero_value") ())))))) 
  (block 
   (at 12 
    (stmnt 
     (return 
      (expr ("Var") 
       (call (expr ((func ((int))) "Var") (ident (binding 5 "int_var"))) 
-       (args (expr (int) (ident (binding 100 "zero_value")))))))))))
+       (args (expr (int) (ident (binding 109 "zero_value")))))))))))
 
 (function (static "Var") 
- (bind (binding 58 "_x2c_gensym_lambda_11") 
+ (bind (binding 58 "__16") 
   ((fnmod 
-    (params 
-     (param ("Func") (bind (binding 101 "_x2c_gensym_lambda_closure_5") ())) 
-     (param (const "FuncArg") 
-      (bind (binding 102 "_x2c_gensym_lambda_argv_5") 
-       (*))))))) 
+    (params (param ("Func") (bind (binding 110 "_41") ())) 
+     (param (const "FuncArg") (bind (binding 111 "_42") (*))))))) 
  (block 
-  (declare (const struct (binding 56 "_x2c_gensym_lambda_context_10")) 
+  (declare (const struct (binding 56 "__17")) 
    (bindings 
-    (op = (bind ("record") (*)) 
-     (expr (* const struct (binding 56 "_x2c_gensym_lambda_context_10")) 
-      (cast (* const struct (binding 56 "_x2c_gensym_lambda_context_10")) 
+    (op = (bind (binding 112 "_43") (*)) 
+     (expr (* const struct (binding 56 "__17")) 
+      (cast (* const struct (binding 56 "__17")) 
        (expr (* const void) 
         (call (expr ((func (("Func"))) * const void) (ident ("Func_context"))) 
-         (args (expr ("Func") 
-                (ident (binding 101 "_x2c_gensym_lambda_closure_5"))))))))))) 
+         (args (expr ("Func") (ident (binding 110 "_41"))))))))))) 
   (return 
    (expr ("Var") 
-    (call (expr ((func ((param (int) (bind (binding 100 "zero_value") ())))) 
-                 "Var") (ident (binding 99 "_x2c_gensym_lambda_10"))) 
+    (call (expr ((func ((param (int) (bind (binding 109 "zero_value") ())))) 
+                 "Var") (ident (binding 108 "__15"))) 
      (args (expr (int) 
             (call "Var_int" 
              (args (expr ("Var") 
                     (call "Var_convert_at" 
                      (args (expr (const "Var") 
                             (op -> 
-                             (expr (* const struct 
-                                    (binding 56 "_x2c_gensym_lambda_context_10")) 
-                              (ident ("record"))) ("c0"))) 
+                             (expr (* const struct (binding 56 "__17")) 
+                              (ident (binding 112 "_43"))) ("_0"))) 
                       (expr ("Symbol") "3453797") (error-site)))))))))))))
 
 (typedef 
- (static struct (binding 85 "_x2c_gensym_lambda_context_12") 
-  (fields (declare ("Var") (bindings (bind ("c0") ()))) 
-   (declare ("Var") (bindings (bind ("c1") ()))))) 
- (bindings (bind (binding 85 "_x2c_gensym_lambda_context_12") ())))
+ (static struct (binding 89 "__20") 
+  (fields (declare ("Var") (bindings (bind ("_0") ()))) 
+   (declare ("Var") (bindings (bind ("_1") ()))))) 
+ (bindings (bind (binding 89 "__20") ())))
 
 (function (static "Var") 
- (bind (binding 103 "_x2c_gensym_lambda_12") 
+ (bind (binding 113 "__18") 
   ((fnmod 
-    (params (param (int) (bind (binding 104 "value") ())) 
-     (param (int) (bind (binding 105 "first") ())) 
-     (param (int) (bind (binding 106 "second") ())))))) 
+    (params (param (int) (bind (binding 114 "value") ())) 
+     (param (int) (bind (binding 115 "first") ())) 
+     (param (int) (bind (binding 116 "second") ())))))) 
  (block 
   (at 3 (stmnt 
          (return 
@@ -1110,22 +1001,19 @@
            (call (expr ((func ((int))) "Var") (ident (binding 5 "int_var"))) 
             (args (expr (int) 
                    (op + (expr (int) 
-                          (op + (expr (int) (ident (binding 104 "value"))) 
-                           (expr (int) (ident (binding 105 "first"))))) 
-                    (expr (int) (ident (binding 106 "second")))))))))))))
+                          (op + (expr (int) (ident (binding 114 "value"))) 
+                           (expr (int) (ident (binding 115 "first"))))) 
+                    (expr (int) (ident (binding 116 "second")))))))))))))
 
 (function (static "Var") 
- (bind (binding 87 "_x2c_gensym_lambda_13") 
+ (bind (binding 91 "__19") 
   ((fnmod 
-    (params 
-     (param ("Func") (bind (binding 107 "_x2c_gensym_lambda_closure_6") ())) 
-     (param (const "FuncArg") 
-      (bind (binding 108 "_x2c_gensym_lambda_argv_6") 
-       (*))))))) 
+    (params (param ("Func") (bind (binding 117 "_46") ())) 
+     (param (const "FuncArg") (bind (binding 118 "_47") (*))))))) 
  (block 
   (declare (int) 
    (bindings 
-    (op = (bind ("a0") ()) 
+    (op = (bind (binding 119 "_49") ()) 
      (expr (int) 
       (call "Var_int" 
        (args (expr ("Var") 
@@ -1133,40 +1021,35 @@
                (args (expr ("Var") 
                       (call (expr ((func (("Func") (* const "FuncArg") 
                                           (unsigned) ("Symbol"))) "Var") 
-                             (ident (binding 72 "x2c_func_value_argument"))) 
-                       (args (expr ("Func") 
-                              (ident 
-                               (binding 107 "_x2c_gensym_lambda_closure_6"))) 
-                        (expr (* const "FuncArg") 
-                         (ident (binding 108 "_x2c_gensym_lambda_argv_6"))) 
+                             (ident (binding 73 "x2c_func_value_argument"))) 
+                       (args (expr ("Func") (ident (binding 117 "_46"))) 
+                        (expr (* const "FuncArg") (ident (binding 118 "_47"))) 
                         (expr (int) (literal (int) "0")) 
                         (expr ("Symbol") "3453797")))) 
                 (expr ("Symbol") "3453797") (error-site)))))))))) 
-  (declare (const struct (binding 85 "_x2c_gensym_lambda_context_12")) 
+  (declare (const struct (binding 89 "__20")) 
    (bindings 
-    (op = (bind ("record") (*)) 
-     (expr (* const struct (binding 85 "_x2c_gensym_lambda_context_12")) 
-      (cast (* const struct (binding 85 "_x2c_gensym_lambda_context_12")) 
+    (op = (bind (binding 120 "_48") (*)) 
+     (expr (* const struct (binding 89 "__20")) 
+      (cast (* const struct (binding 89 "__20")) 
        (expr (* const void) 
         (call (expr ((func (("Func"))) * const void) (ident ("Func_context"))) 
-         (args (expr ("Func") 
-                (ident (binding 107 "_x2c_gensym_lambda_closure_6"))))))))))) 
+         (args (expr ("Func") (ident (binding 117 "_46"))))))))))) 
   (return 
    (expr ("Var") 
-    (call (expr ((func ((param (int) (bind (binding 104 "value") ())) 
-                        (param (int) (bind (binding 105 "first") ())) 
-                        (param (int) (bind (binding 106 "second") ())))) 
-                 "Var") (ident (binding 103 "_x2c_gensym_lambda_12"))) 
-     (args (expr (int) (ident ("a0"))) 
+    (call (expr ((func ((param (int) (bind (binding 114 "value") ())) 
+                        (param (int) (bind (binding 115 "first") ())) 
+                        (param (int) (bind (binding 116 "second") ())))) 
+                 "Var") (ident (binding 113 "__18"))) 
+     (args (expr (int) (ident (binding 119 "_49"))) 
       (expr (int) 
        (call "Var_int" 
         (args (expr ("Var") 
                (call "Var_convert_at" 
                 (args (expr (const "Var") 
                        (op -> 
-                        (expr (* const struct 
-                               (binding 85 "_x2c_gensym_lambda_context_12")) 
-                         (ident ("record"))) ("c0"))) 
+                        (expr (* const struct (binding 89 "__20")) 
+                         (ident (binding 120 "_48"))) ("_0"))) 
                  (expr ("Symbol") "3453797") (error-site))))))) 
       (expr (int) 
        (call "Var_int" 
@@ -1174,7 +1057,6 @@
                (call "Var_convert_at" 
                 (args (expr (const "Var") 
                        (op -> 
-                        (expr (* const struct 
-                               (binding 85 "_x2c_gensym_lambda_context_12")) 
-                         (ident ("record"))) ("c1"))) 
+                        (expr (* const struct (binding 89 "__20")) 
+                         (ident (binding 120 "_48"))) ("_1"))) 
                  (expr ("Symbol") "3453797") (error-site)))))))))))))

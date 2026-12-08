@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xF70258E7__
-#define __GUARD_0xF70258E7__
+#ifndef __14777783608002229945
+#define __14777783608002229945
 
 #include "x2c.h"
 int twice(int n);
@@ -57,4 +57,4 @@ typedef Box Wrapped;
 int use_helper(void);
 
 
-#endif /* __GUARD_0xF70258E7__ */
+#endif /* __14777783608002229945 */

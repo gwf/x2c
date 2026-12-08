@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xEC33131C__
-#define __GUARD_0xEC33131C__
+#ifndef __14800605934388691962
+#define __14800605934388691962
 
 #include "x2c.h"
 String direct_cache(void);
@@ -19,4 +19,4 @@ int disconnected(void);
 int main(void);
 
 
-#endif /* __GUARD_0xEC33131C__ */
+#endif /* __14800605934388691962 */

@@ -40,26 +40,18 @@
       (expr ("Callbacks") 
        (composite 
         (commas 
-         (dotinit ("owner") 
-          (expr ("StringCallback") 
-           (ident (binding 13 "_x2c_gensym_callback_adapt_0")))) 
-         (dotinit ("free") 
-          (expr ("StringCallback") 
-           (ident (binding 14 "_x2c_gensym_callback_adapt_1")))) 
+         (dotinit ("owner") (expr ("StringCallback") (ident (binding 13 "__0")))) 
+         (dotinit ("free") (expr ("StringCallback") (ident (binding 14 "__1")))) 
          (dotinit ("symbol_compare") 
-          (expr ("CompareCallback") 
-           (ident (binding 15 "_x2c_gensym_callback_adapt_2")))) 
+          (expr ("CompareCallback") (ident (binding 15 "__2")))) 
          (dotinit ("file_equal") 
-          (expr ("CompareCallback") 
-           (ident (binding 16 "_x2c_gensym_callback_adapt_3")))) 
-         (dotinit ("iter") 
-          (expr ("IterCallback") 
-           (ident (binding 17 "_x2c_gensym_callback_adapt_4")))))))))))))
+          (expr ("CompareCallback") (ident (binding 16 "__3")))) 
+         (dotinit ("iter") (expr ("IterCallback") (ident (binding 17 "__4")))))))))))))
 
 (declare (static "StringCallback") 
  (bindings 
   (op = (bind (binding 18 "duplicate") ()) 
-   (expr ("StringCallback") (ident (binding 13 "_x2c_gensym_callback_adapt_0"))))))
+   (expr ("StringCallback") (ident (binding 13 "__0"))))))
 
 (function (int) 
  (bind (binding 19 "main") ((fnmod (params (param (void) (bind () ())))))) 
@@ -203,8 +195,8 @@
   (at 28 (return (expr (int) (literal (int) "0"))))))
 
 (function (static "String") 
- (bind (binding 13 "_x2c_gensym_callback_adapt_0") 
-  ((fnmod (params (param ("Var") (bind (binding 42 "a0") ())))))) 
+ (bind (binding 13 "__0") 
+  ((fnmod (params (param ("Var") (bind (binding 42 "_0") ())))))) 
  (block 
   (return 
    (expr ("String") 
@@ -213,11 +205,11 @@
      (args (expr ("String") 
             (call (expr ((func (("Var"))) "String") 
                    (ident (binding 44 "Var_as_string"))) 
-             (args (expr ("Var") (ident (binding 42 "a0"))))))))))))
+             (args (expr ("Var") (ident (binding 42 "_0"))))))))))))
 
 (function (static "String") 
- (bind (binding 14 "_x2c_gensym_callback_adapt_1") 
-  ((fnmod (params (param ("Var") (bind (binding 45 "a0") ())))))) 
+ (bind (binding 14 "__1") 
+  ((fnmod (params (param ("Var") (bind (binding 45 "_1") ())))))) 
  (block 
   (return 
    (expr ("String") 
@@ -225,28 +217,28 @@
      (args (expr ("String") 
             (call (expr ((func (("Var"))) "String") 
                    (ident (binding 44 "Var_as_string"))) 
-             (args (expr ("Var") (ident (binding 45 "a0"))))))))))))
+             (args (expr ("Var") (ident (binding 45 "_1"))))))))))))
 
 (function (static int) 
- (bind (binding 15 "_x2c_gensym_callback_adapt_2") 
+ (bind (binding 15 "__2") 
   ((fnmod 
-    (params (param ("Var") (bind (binding 46 "a0") ())) 
-     (param ("Var") (bind (binding 47 "a1") ())))))) 
+    (params (param ("Var") (bind (binding 46 "_2") ())) 
+     (param ("Var") (bind (binding 47 "_3") ())))))) 
  (block 
   (return 
    (expr (int) 
     (call (expr ((func (("Symbol") ("Symbol"))) int) 
            (ident (binding 48 "Symbol_compare"))) 
      (args (expr ("Symbol") 
-            (call "Var_symbol" (args (expr ("Var") (ident (binding 46 "a0")))))) 
+            (call "Var_symbol" (args (expr ("Var") (ident (binding 46 "_2")))))) 
       (expr ("Symbol") 
-       (call "Var_symbol" (args (expr ("Var") (ident (binding 47 "a1"))))))))))))
+       (call "Var_symbol" (args (expr ("Var") (ident (binding 47 "_3"))))))))))))
 
 (function (static int) 
- (bind (binding 16 "_x2c_gensym_callback_adapt_3") 
+ (bind (binding 16 "__3") 
   ((fnmod 
-    (params (param ("Var") (bind (binding 49 "a0") ())) 
-     (param ("Var") (bind (binding 50 "a1") ())))))) 
+    (params (param ("Var") (bind (binding 49 "_4") ())) 
+     (param ("Var") (bind (binding 50 "_5") ())))))) 
  (block 
   (return 
    (expr (int) 
@@ -255,17 +247,17 @@
      (args (expr ("File") 
             (call (expr ((func (("Var"))) "File") 
                    (ident (binding 52 "Var_file_payload"))) 
-             (args (expr ("Var") (ident (binding 49 "a0")))))) 
+             (args (expr ("Var") (ident (binding 49 "_4")))))) 
       (expr ("File") 
        (call (expr ((func (("Var"))) "File") 
               (ident (binding 52 "Var_file_payload"))) 
-        (args (expr ("Var") (ident (binding 50 "a1"))))))))))))
+        (args (expr ("Var") (ident (binding 50 "_5"))))))))))))
 
 (function (static "Iter") 
- (bind (binding 17 "_x2c_gensym_callback_adapt_4") 
+ (bind (binding 17 "__4") 
   ((fnmod 
-    (params (param ("Var") (bind (binding 53 "a0") ())) 
-     (param ("Iter") (bind (binding 54 "a1") ())))))) 
+    (params (param ("Var") (bind (binding 53 "_6") ())) 
+     (param ("Iter") (bind (binding 54 "_7") ())))))) 
  (block 
   (return 
    (expr ("Iter") 
@@ -274,5 +266,5 @@
      (args (expr ("Array") 
             (call (expr ((func (("Var"))) "Array") 
                    (ident (binding 56 "Var_array_payload"))) 
-             (args (expr ("Var") (ident (binding 53 "a0")))))) 
-      (expr ("Iter") (ident (binding 54 "a1")))))))))
+             (args (expr ("Var") (ident (binding 53 "_6")))))) 
+      (expr ("Iter") (ident (binding 54 "_7")))))))))

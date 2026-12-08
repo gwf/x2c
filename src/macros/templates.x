@@ -524,7 +524,7 @@ static Map _private_names(Compiler c, List fresh) {
   foreach (List row in fresh) {
     (Var binder, Var spelling, Var file) = row;
     names[binder] = _private_name(
-      c, spelling.str(), file_scope && file.int() ? root : NULL);
+      c, spelling.str(), file_scope ? file.int() : 0, root);
   }
   return names;
 }

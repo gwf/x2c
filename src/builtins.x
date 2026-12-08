@@ -264,6 +264,8 @@ static int _valid_outputs(List outputs) {
    output per value. A reference parameter takes the object itself; a
    pointer takes its address. */
 static List _with_cursor(Foreach &f, List spec) {
+  Compiler c = Compiler.expanding();
+  if (c.source_facts) c.set_fact(%(foreach-object $(f.object)), 1);
   List function = spec[0], cursor_type = spec[1], types = spec[2];
   int by_reference = spec.len() > 3;
   List outputs = types.map(
@@ -521,7 +523,7 @@ static List _boxing(Shape &s) {
   Type type = $(owner), pointer = %(* $owner);
   List unboxed = s.heap ? $!( ($type)Var_pointer(value) )
                         : $!( *($pointer)Var_pointer(value) );
-  List returned = $!{ return $(_box(s.tag, s.heap)); };
+  List returned = $!{ return $(_box(s.tag, type, s.heap)); };
   List var_method = _default(
     owner, "var", %("Var"), $(s.parameter), $(returned));
   return $(var_method, _unbox(owner, unboxed));
@@ -583,7 +585,7 @@ static List _new(
 
 static List _scalar_new(String owner, Type representation, int heap) {
   List parameters = $(_param(representation, "initial"));
-  List value = x2c_ident("value");
+  List value = _class_local("value");
   List declaration = $!{ $representation $value = initial; };
   return _finish_new(owner, $(owner), parameters, $(declaration), heap);
 }
@@ -596,7 +598,7 @@ static List _positional_new(
     parameters.push(_param(_value_type(field[1]), name));
     arguments.push($!( $(x2c_ident(name)) ));
   }
-  List value = x2c_ident("value");
+  List value = _class_local("value");
   List declaration =
     $!{ $representation $value = { @(arguments.list_free()) }; };
   return _finish_new(
@@ -611,7 +613,7 @@ static List _initialized_new(
   Array parameters = [];
   foreach (List extra in extras)
     parameters.push(_param(extra, %"argument_$(parameters.len())"));
-  List value = x2c_ident("value");
+  List value = _class_local("value");
   List declaration =
     heap ? $!{ $type $value = $(x2c_ident(%"$(owner)_alloc"))(); }
          : $!{ $type $value = { 0 }; };
@@ -626,7 +628,7 @@ static List _initialized_new(
    value in the active scope. */
 static List _finish_new(
   String owner, List type, List parameters, List body, int copy) {
-  List returned = copy ? $!{ return Scope_memdup(&value, sizeof(value)); }
+  List returned = copy ? $!{ return Scope_memdup(&value, sizeof *($type)0); }
                        : $!{ return value; };
   return _default(owner, "new", type, parameters, body.append($(returned)));
 }
@@ -672,9 +674,9 @@ static List _init_arguments(List parameters) {
 
 // class boxing and comparison
 
-static List _box(Symbol tag, int heap) {
+static List _box(Symbol tag, Type type, int heap) {
   if (heap) return $!( Var_new($tag, value) );
-  return $!( Var_box_record($tag, &value, sizeof(value)) );
+  return $!( Var_box_record($tag, &value, sizeof($type)) );
 }
 
 static List _unbox(String owner, List expression) {
@@ -719,9 +721,9 @@ static List _hash(String owner, int heap, List fields) {
     $(_param($(owner), "value")), body);
 }
 
-/* `hash` is an exact name, so the separately built statements share it. */
+/* Each statement that updates the hash uses the same private binding. */
 static List _fields_hash(List fields) {
-  List hash = x2c_ident("hash");
+  List hash = x2c_binding_fresh("hash");
   Array body = [$!{ unsigned $hash = 0; }];
   foreach (List field in fields)
     body.push(
@@ -866,7 +868,17 @@ static List _value_type(List type) {
   return kept.list_free();
 }
 
-static List _param(Type type, String name) => type.parameter_ast($(name));
+/* Class recipes refer to parameters and the constructor result by their
+   source spelling. Their generated bindings carry private C spellings. */
+static List _class_local(String name) {
+  Compiler c = Compiler.expanding();
+  List binding = c.sym.introduce(name);
+  c.set_fact(%(emitted $binding), c.fresh_local());
+  return binding;
+}
+
+static List _param(Type type, String name) =>
+  type.parameter_ast(_class_local(name));
 
 static List _default(
   String owner, String member, List result, List parameters, List body) =>

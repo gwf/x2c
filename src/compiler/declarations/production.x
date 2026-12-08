@@ -119,6 +119,9 @@ static void _restore_bindings(
     c.set_fact(
       %(source-spelling $syntax),
       facts.getdefault(%(source-spelling $syntax), spelling));
+    Var emitted;
+    if (facts.try_get(%(emitted $syntax), emitted))
+      c.set_fact(%(emitted $syntax), emitted);
     return;
   }
   /* The preceding tag guard establishes the List payload. */

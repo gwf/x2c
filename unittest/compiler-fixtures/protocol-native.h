@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x423BA526__
-#define __GUARD_0x423BA526__
+#ifndef __15009768488947312860
+#define __15009768488947312860
 
 #include "x2c.h"
 #include <stdio.h>
@@ -16,4 +16,4 @@ _Static_assert(_Generic(& free, void(*)(Handle) : 1, default: 0), "native alias 
 #define Handle_release free
 int main(void);
 
-#endif /* __GUARD_0x423BA526__ */
+#endif /* __15009768488947312860 */

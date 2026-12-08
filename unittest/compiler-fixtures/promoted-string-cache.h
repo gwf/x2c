@@ -2,19 +2,19 @@
 
 #pragma once
 
-#ifndef __GUARD_0xADB89CC9__
-#define __GUARD_0xADB89CC9__
+#ifndef __9905291440158944481
+#define __9905291440158944481
 
 #include "x2c.h"
 char * dynamic_raw(void);
 
-static List _x2c_gensym_hcache_ADB89CC9_9, _x2c_gensym_hcache_ADB89CC9_8;
+static List __13265551574151499866, __13265552673663128077;
 
-static String _x2c_gensym_hcache_ADB89CC9_6, _x2c_gensym_hcache_ADB89CC9_4, _x2c_gensym_hcache_ADB89CC9_3, _x2c_gensym_hcache_ADB89CC9_2, _x2c_gensym_hcache_ADB89CC9_1, _x2c_gensym_hcache_ADB89CC9_0;
+static String __13265537280500333123, __13265539479523589545, __13265540579035217756, __13265541678546845967, __13265542778058474178, __13265543877570102389;
 
-static Var _x2c_gensym_hcache_ADB89CC9_7, _x2c_gensym_hcache_ADB89CC9_5;
+static Var __13265536180988704912, __13265538380011961334;
 
-static int _x2c_gensym_hcache_guard_ADB89CC9 = 0;
+static int __17128950066137348642 = 0;
 
 static Var Symbol_var(Symbol);
 
@@ -22,58 +22,58 @@ static Var String_var(String);
 
 List cons(Var, List);
 
-__attribute__((constructor)) static void _x2c_gensym_hcache_init_ADB89CC9(void){
+__attribute__((constructor)) static void __14896208193794309317(void){
   x2c_initialize_protocols();
-  if(_x2c_gensym_hcache_guard_ADB89CC9) return;
-  _x2c_gensym_hcache_guard_ADB89CC9 = 1;
-  _x2c_gensym_hcache_ADB89CC9_0 = String_new("shared");
-  _x2c_gensym_hcache_ADB89CC9_1 = String_new("dual");
-  _x2c_gensym_hcache_ADB89CC9_2 = String_new("paren");
-  _x2c_gensym_hcache_ADB89CC9_3 = String_new("\x41\u00A9\"C\0tail");
-  _x2c_gensym_hcache_ADB89CC9_4 = String_new("boxed");
-  _x2c_gensym_hcache_ADB89CC9_5 = Symbol_var(547430756);
-  _x2c_gensym_hcache_ADB89CC9_6 = String_new("nested");
-  _x2c_gensym_hcache_ADB89CC9_7 = String_var(_x2c_gensym_hcache_ADB89CC9_6);
-  _x2c_gensym_hcache_ADB89CC9_8 = cons(_x2c_gensym_hcache_ADB89CC9_7, NULL);
-  _x2c_gensym_hcache_ADB89CC9_9 = cons(_x2c_gensym_hcache_ADB89CC9_5, _x2c_gensym_hcache_ADB89CC9_8);
+  if(__17128950066137348642) return;
+  __17128950066137348642 = 1;
+  __13265543877570102389 = String_new("shared");
+  __13265542778058474178 = String_new("dual");
+  __13265541678546845967 = String_new("paren");
+  __13265540579035217756 = String_new("\x41\u00A9\"C\0tail");
+  __13265539479523589545 = String_new("boxed");
+  __13265538380011961334 = Symbol_var(547430756);
+  __13265537280500333123 = String_new("nested");
+  __13265536180988704912 = String_var(__13265537280500333123);
+  __13265552673663128077 = cons(__13265536180988704912, NULL);
+  __13265551574151499866 = cons(__13265538380011961334, __13265552673663128077);
 }
 
 static inline String header_direct(void){
-  if(! _x2c_gensym_hcache_guard_ADB89CC9) _x2c_gensym_hcache_init_ADB89CC9();
-  return _x2c_gensym_hcache_ADB89CC9_0;
+  if(! __17128950066137348642) __14896208193794309317();
+  return __13265543877570102389;
 }
 
 static inline String header_same(void){
-  if(! _x2c_gensym_hcache_guard_ADB89CC9) _x2c_gensym_hcache_init_ADB89CC9();
-  return _x2c_gensym_hcache_ADB89CC9_0;
+  if(! __17128950066137348642) __14896208193794309317();
+  return __13265543877570102389;
 }
 
 static inline String header_dual(void){
-  if(! _x2c_gensym_hcache_guard_ADB89CC9) _x2c_gensym_hcache_init_ADB89CC9();
-  return _x2c_gensym_hcache_ADB89CC9_1;
+  if(! __17128950066137348642) __14896208193794309317();
+  return __13265542778058474178;
 }
 
 static inline String header_parens(void){
-  if(! _x2c_gensym_hcache_guard_ADB89CC9) _x2c_gensym_hcache_init_ADB89CC9();
-  return(_x2c_gensym_hcache_ADB89CC9_2);
+  if(! __17128950066137348642) __14896208193794309317();
+  return(__13265541678546845967);
 }
 
 static inline String header_conditional(int literal){
-  if(! _x2c_gensym_hcache_guard_ADB89CC9) _x2c_gensym_hcache_init_ADB89CC9();
-  return literal ? _x2c_gensym_hcache_ADB89CC9_3 : String_new(dynamic_raw());
+  if(! __17128950066137348642) __14896208193794309317();
+  return literal ? __13265540579035217756 : String_new(dynamic_raw());
 }
 
 static inline Var header_boxed(void){
-  if(! _x2c_gensym_hcache_guard_ADB89CC9) _x2c_gensym_hcache_init_ADB89CC9();
-  return String_var(_x2c_gensym_hcache_ADB89CC9_4);
+  if(! __17128950066137348642) __14896208193794309317();
+  return String_var(__13265539479523589545);
 }
 
 static inline List header_list(void){
-  if(! _x2c_gensym_hcache_guard_ADB89CC9) _x2c_gensym_hcache_init_ADB89CC9();
-  return _x2c_gensym_hcache_ADB89CC9_9;
+  if(! __17128950066137348642) __14896208193794309317();
+  return __13265551574151499866;
 }
 
 int main(void);
 
 
-#endif /* __GUARD_0xADB89CC9__ */
+#endif /* __9905291440158944481 */

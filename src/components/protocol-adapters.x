@@ -14,7 +14,7 @@
 #pragma once
 #include "rewrite.x"
 
-/* The parameters `a0`, `a1`, ... of the signature `target`, the callee
+/* The parameters of the signature `target`, the callee
    `source`, and the arguments that forward the parameters to it. A
    parameter that the protocol's `template` types `binder` passes through
    the converter `convert`. */
@@ -22,11 +22,11 @@ meta static List _protocol_forward(
   Type target, String source, Type template, String binder, String convert,
   Type base, String reverse, List shapes) {
   List templates = template.car().list().cadr();
-  Array params = [], arguments = [];
+  Array params = [], arguments = [], names = [];
   Array before = shapes ? [] : NULL, after = shapes ? [] : NULL;
-  int index = 0;
   foreach (Type type in target.car().list().cadr()) {
-    List name = x2c_ident(%"a$index");
+    List name = x2c_binding_fresh("argument");
+    names.push(name);
     params.push($!Param{ $type $name });
     Code arg = $!( $name );
     Symbol shape = shapes ? shapes.car() : <none>;
@@ -34,17 +34,17 @@ meta static List _protocol_forward(
       arg = $!( $(x2c_ident(convert))($arg) );
     else if (shape != <none>)
       arg = _protocol_copy_argument(
-        base, shape, arg, x2c_ident(%"value$index"), convert, reverse,
+        base, shape, arg, x2c_binding_fresh("value"), convert, reverse,
         before, after);
     if (type ~= %(.... ?container))
       arg = %(expr ($container) (splice $arg));
     arguments.push(arg);
     templates = templates.cdr();
     if (shapes) shapes = shapes.cdr();
-    index++;
   }
   List result =
-    $(params.list_free(), x2c_ident(source), arguments.list_free());
+    $(params.list_free(), x2c_ident(source), arguments.list_free(),
+      names.list_free());
   if (before) return result.append($(before.list_free(), after.list_free()));
   return result;
 }
@@ -70,7 +70,7 @@ meta static Code _protocol_function(
   List declared, List name, List forward, Type result) {
   List params = forward.car(), args = forward.caddr();
   Code callee = forward.cadr();
-  List copies = forward.cddr().cdr();
+  List copies = forward.cddr().cddr();
   if (!copies)
     return $!Unit{ $declared $name(@params) { return $callee(@args); } };
   List before = copies.car(), after = copies.cadr();
@@ -108,10 +108,11 @@ meta static Code _protocol_guarded(
   String member, List name, Type result, List forward) {
   List params = forward.car(), args = forward.caddr();
   Code callee = forward.cadr();
-  Code value = x2c_ident("a0");
+  List names = forward[3];
+  Code value = names[0];
   Code fallback = member == "str" || member == "repr"
     ? $!( Var_pointer_string($value) )
-    : $!( Var_write_pointer_repr($value, $(x2c_ident("a1"))) );
+    : $!( Var_write_pointer_repr($value, $(names[1])) );
   return $!Unit{
     static inline $result $name(@params) {
       RenderPath render_path;
@@ -128,7 +129,8 @@ meta static Code _protocol_guarded(
 meta static Code _protocol_export_record(
   Type participant, List name, List forward) {
   List params = forward.car(), args = forward.caddr();
-  Code callee = forward.cadr(), source = x2c_ident("a1");
+  List names = forward[3];
+  Code callee = forward.cadr(), source = names[1];
   return $!Unit{
     static inline Var $name(@params) {
       $participant exported = $callee(@args);

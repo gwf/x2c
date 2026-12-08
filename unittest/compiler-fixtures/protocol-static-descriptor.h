@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x3E7FBCD3__
-#define __GUARD_0x3E7FBCD3__
+#ifndef __9486251430442844841
+#define __9486251430442844841
 
 #include "x2c.h"
 typedef struct StaticDescriptor{
@@ -16,4 +16,4 @@ String StaticDescriptor_str(StaticDescriptor value);
 int main(void);
 
 
-#endif /* __GUARD_0x3E7FBCD3__ */
+#endif /* __9486251430442844841 */

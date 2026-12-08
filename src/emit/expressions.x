@@ -202,7 +202,7 @@ static int _match_site_call(Emitter &e, Var function, Var arguments) {
   List args = arguments;
   if (args ~= %(args ? ?pattern *) && pattern is <list> &&
       e.match_pattern_is_static(pattern)) {
-    String site = e.fresh_name("match_site");
+    String site = e.fresh_local();
     _put_all(
       e, %("({ static MatchCaptureSite " $site ";" $entry "(&" $site ","));
     _node(e, arguments);

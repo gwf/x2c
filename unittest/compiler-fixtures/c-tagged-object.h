@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x1E07B490__
-#define __GUARD_0x1E07B490__
+#ifndef __11985668075586616888
+#define __11985668075586616888
 
 #include "x2c.h"
 #include <stdio.h>
@@ -33,4 +33,4 @@ int fill(struct Packet * packet);
 int main(void);
 
 
-#endif /* __GUARD_0x1E07B490__ */
+#endif /* __11985668075586616888 */

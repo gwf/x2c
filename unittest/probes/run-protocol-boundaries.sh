@@ -155,12 +155,12 @@ cp "$SOURCE/relative-adoption.x" "$RELATIVE/src/main.x"
 
 "$X2C" translate --out-dir "$BUILD/protocol-owner" \
   "$SOURCE/protocol-owner.x" "$SOURCE/protocol-consumer.x"
-grep -q '_x2c_gensym_proto_vec_str' "$BUILD/protocol-owner/protocol-owner.c" ||
+grep -Eq '\.str = __[0-9]+' "$BUILD/protocol-owner/protocol-owner.c" ||
   fail "forward-converter owner omitted its descriptor thunk"
 grep -q 'x2c_register_descriptor' \
   "$BUILD/protocol-owner/protocol-owner.c" ||
   fail "forward-converter owner omitted descriptor registration"
-if grep -q '_x2c_gensym_proto_vec_str\\|x2c_register_descriptor' \
+if grep -Eq '\.str = __[0-9]+|x2c_register_descriptor' \
     "$BUILD/protocol-owner/protocol-consumer.c"; then
   fail "protocol consumer claimed owner-local runtime artifacts"
 fi
@@ -312,7 +312,7 @@ for mode in snapshot live; do
     out="$BUILD/protocol-generated-owner/$mode-$name"
     mkdir -p "$out"
     "$X2C" translate ${flags[@]+"${flags[@]}"} --out-dir "$out" "$FIXTURES/$name.x"
-    count=$(grep -c '^int Packet_truth(Packet a0){$' "$out/$name.c")
+    count=$(grep -Ec '^int Packet_truth\(Packet _[0-9]+\)\{$' "$out/$name.c")
     [[ "$count" == 1 ]] ||
       fail "$mode $name emitted $count Packet_truth definitions"
     compile -iquote "$ROOT/include/x2c" "$out/$name.c" \

@@ -16,29 +16,23 @@
 
 (function (static int) 
  (bind (binding 4 "macro_body_parens") 
-  ((fnmod 
-    (params 
-     (param (int) (bind (binding 5 "_x2c_gensym_macro_parens_value_0") ())))))) 
+  ((fnmod (params (param (int) (bind (binding 5 "_0") ())))))) 
  (block 
   (at 4 (return (int) 
          (expr (int) 
           (call (expr ((func ((int))) int) 
                  (parens 
                   (expr ((func ((int))) int) (ident (binding 1 "increment"))))) 
-           (args (expr (int) 
-                  (ident (binding 5 "_x2c_gensym_macro_parens_value_0"))))))))))
+           (args (expr (int) (ident (binding 5 "_0"))))))))))
 
 (function (static int) 
  (bind (binding 6 "macro_body_direct") 
-  ((fnmod 
-    (params 
-     (param (int) (bind (binding 7 "_x2c_gensym_macro_direct_value_0") ())))))) 
+  ((fnmod (params (param (int) (bind (binding 7 "_1") ())))))) 
  (block 
   (at 5 (return (int) 
          (expr (int) 
           (call (expr ((func ((int))) int) (ident (binding 1 "increment"))) 
-           (args (expr (int) 
-                  (ident (binding 7 "_x2c_gensym_macro_direct_value_0"))))))))))
+           (args (expr (int) (ident (binding 7 "_1"))))))))))
 
 (function (static int) 
  (bind (binding 8 "ordinary_parens") 

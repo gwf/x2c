@@ -44,19 +44,19 @@ Print the AST after lowering:
 (block (declare (int) (bindings (bind (binding 4 "n") ())))
  (declare ("List")
   (bindings
-   (op = (bind (binding 5 "_x2c_gensym_macro_object_0") ())
+   (op = (bind (binding 5 "_3") ())
     (expr ("List") (ident (binding 2 "numbers"))))))
  (declare ("List")
   (bindings
-   (op = (bind (binding 6 "_x2c_gensym_macro_cursor_0") ())
-    (expr ("List") (ident (binding 5 "_x2c_gensym_macro_object_0"))))))
+   (op = (bind (binding 6 "_4") ())
+    (expr ("List") (ident (binding 5 "_3"))))))
  (declare ("Var")
-  (bindings (bind (binding 7 "_x2c_gensym_macro_cursor_output_0") ())))
+  (bindings (bind (binding 7 "_5") ())))
  (at 12
   (while
    (expr (int)
     (call ... (ident (binding 8 "List_try_next")))
-     (args (expr ("List") (ident (binding 5 "_x2c_gensym_macro_object_0")))
+     (args (expr ("List") (ident (binding 5 "_3")))
       (expr (opt-ref "List") (op & ...))
       (expr (opt-ref "Var") (op & ...)))))
    (block ...))))

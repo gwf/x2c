@@ -11,39 +11,34 @@
   (at 37 
    (block 
     (at 3 (block 
-           (declare ("_x2c_gensym_defer_env_0") 
+           (declare ("__0") 
             (bindings 
-             (op = (bind (binding 3 "_x2c_gensym_macro_environment_0") ()) 
+             (op = (bind (binding 3 "_5") ()) 
               (expr () (composite (commas (expr (int) (literal (int) "0")))))))) 
            (stmnt 
             (expr (* const void) 
              (op = (expr (* const void) 
-                    (op . (expr ("_x2c_gensym_defer_env_0") 
-                           (ident (binding 3 "_x2c_gensym_macro_environment_0"))) 
-                     ("_x2c_gensym_defer_capture_0"))) 
+                    (op . (expr ("__0") (ident (binding 3 "_5"))) 
+                     ("_1"))) 
               (expr (* const void) 
                (cast (decl (const void) (bindings (bind () (*)))) 
                 (expr (* int) (op & (expr (int) (ident (binding 2 "value")))))))))) 
            (declare ("X2CCleanup") 
             (bindings 
-             (op = (bind (binding 4 "_x2c_gensym_defer_record_0") ()) 
+             (op = (bind (binding 4 "_4") ()) 
               (expr () 
                (composite 
                 (commas 
                  (dotinit ("fn") 
-                  (expr ((func ((* void))) void) 
-                   (ident (binding 5 "_x2c_gensym_defer_cleanup_0")))) 
+                  (expr ((func ((* void))) void) (ident (binding 5 "__1")))) 
                  (dotinit ("env") 
-                  (expr (* "_x2c_gensym_defer_env_0") 
-                   (op & (expr ("_x2c_gensym_defer_env_0") 
-                          (ident (binding 3 "_x2c_gensym_macro_environment_0")))))))))))) 
+                  (expr (* "__0") (op & (expr ("__0") (ident (binding 3 "_5")))))))))))) 
            (stmnt 
             (expr (void) 
              (call (expr ((func ((* "X2CCleanup"))) void) 
                     (ident (binding 6 "x2c_cleanup_push"))) 
               (args (expr (* "X2CCleanup") 
-                     (op & (expr ("X2CCleanup") 
-                            (ident (binding 4 "_x2c_gensym_defer_record_0"))))))))) 
+                     (op & (expr ("X2CCleanup") (ident (binding 4 "_4"))))))))) 
            (block 
             (at 4 (stmnt 
                    (expr (int) 
@@ -56,16 +51,14 @@
                             (ident (binding 7 "x2c_cleanup_leave"))) 
                       (args (expr (* ("X2CCleanup")) 
                              (op & (expr (("X2CCleanup")) 
-                                    (ident 
-                                     (binding 4 "_x2c_gensym_defer_record_0"))))))))) 
+                                    (ident (binding 4 "_4"))))))))) 
                    (goto ("done"))))) 
            (stmnt 
             (expr (void) 
              (call (expr ((func ((* "X2CCleanup"))) void) 
                     (ident (binding 7 "x2c_cleanup_leave"))) 
               (args (expr (* ("X2CCleanup")) 
-                     (op & (expr (("X2CCleanup")) 
-                            (ident (binding 4 "_x2c_gensym_defer_record_0"))))))))))))) 
+                     (op & (expr (("X2CCleanup")) (ident (binding 4 "_4"))))))))))))) 
   (at 7 (label ("done"))) 
   (at 38 (return (expr (int) (ident (binding 2 "value")))))))
 
@@ -78,23 +71,18 @@
           (op = (bind (binding 9 "value") (volatile)) 
            (expr (int) (literal (int) "0")))))) 
   (at 15 
-   (block 
-    (declare ("ExceptionFrame") 
-     (bindings (bind (binding 10 "_x2c_gensym_exception_frame_0") ()))) 
+   (block (declare ("ExceptionFrame") (bindings (bind (binding 10 "_6") ()))) 
     (stmnt 
      (expr (void) 
       (call (expr ((func ((* "ExceptionFrame"))) void) 
              (ident (binding 11 "x2c_exception_push"))) 
        (args (expr (* "ExceptionFrame") 
-              (op & (expr ("ExceptionFrame") 
-                     (ident (binding 10 "_x2c_gensym_exception_frame_0"))))))))) 
+              (op & (expr ("ExceptionFrame") (ident (binding 10 "_6"))))))))) 
     (if (expr (int) 
          (op ! (expr () 
                 (call (expr () (ident (binding 12 "sigsetjmp"))) 
                  (args (expr ("sigjmp_buf") 
-                        (op . (expr ("ExceptionFrame") 
-                               (ident 
-                                (binding 10 "_x2c_gensym_exception_frame_0"))) 
+                        (op . (expr ("ExceptionFrame") (ident (binding 10 "_6"))) 
                          ("env"))) (expr (int) (literal (int) "0"))))))) 
      (at 12 
       (block 
@@ -109,8 +97,7 @@
               (call (expr ((func ((* "ExceptionFrame"))) int) 
                      (ident (binding 13 "x2c_exception_claim"))) 
                (args (expr (* ("ExceptionFrame")) 
-                      (op & (expr (("ExceptionFrame")) 
-                             (ident (binding 10 "_x2c_gensym_exception_frame_0")))))))) 
+                      (op & (expr (("ExceptionFrame")) (ident (binding 10 "_6")))))))) 
           (block 
            (at 14 
             (block 
@@ -128,8 +115,7 @@
            (call (expr ((func ((* "ExceptionFrame"))) void) 
                   (ident (binding 14 "x2c_exception_leave"))) 
             (args (expr (* ("ExceptionFrame")) 
-                   (op & (expr (("ExceptionFrame")) 
-                          (ident (binding 10 "_x2c_gensym_exception_frame_0"))))))))) 
+                   (op & (expr (("ExceptionFrame")) (ident (binding 10 "_6"))))))))) 
          (goto ("done")))))) 
      (block 
       (stmnt 
@@ -137,15 +123,13 @@
         (call (expr ((func ((* "ExceptionFrame"))) void) 
                (ident (binding 15 "x2c_exception_landed"))) 
          (args (expr (* "ExceptionFrame") 
-                (op & (expr ("ExceptionFrame") 
-                       (ident (binding 10 "_x2c_gensym_exception_frame_0"))))))))) 
+                (op & (expr ("ExceptionFrame") (ident (binding 10 "_6"))))))))) 
       (block 
        (if (expr (int) 
             (call (expr ((func ((* "ExceptionFrame"))) int) 
                    (ident (binding 13 "x2c_exception_claim"))) 
              (args (expr (* ("ExceptionFrame")) 
-                    (op & (expr (("ExceptionFrame")) 
-                           (ident (binding 10 "_x2c_gensym_exception_frame_0")))))))) 
+                    (op & (expr (("ExceptionFrame")) (ident (binding 10 "_6")))))))) 
         (block 
          (at 14 
           (block 
@@ -163,8 +147,7 @@
          (call (expr ((func ((* "ExceptionFrame"))) void) 
                 (ident (binding 14 "x2c_exception_leave"))) 
           (args (expr (* ("ExceptionFrame")) 
-                 (op & (expr (("ExceptionFrame")) 
-                        (ident (binding 10 "_x2c_gensym_exception_frame_0"))))))))) 
+                 (op & (expr (("ExceptionFrame")) (ident (binding 10 "_6"))))))))) 
        (stmnt 
         (expr () 
          (call (expr () (ident (binding 16 "__builtin_unreachable"))) 
@@ -173,8 +156,7 @@
          (call (expr ((func ((* "ExceptionFrame"))) int) 
                 (ident (binding 13 "x2c_exception_claim"))) 
           (args (expr (* ("ExceptionFrame")) 
-                 (op & (expr (("ExceptionFrame")) 
-                        (ident (binding 10 "_x2c_gensym_exception_frame_0")))))))) 
+                 (op & (expr (("ExceptionFrame")) (ident (binding 10 "_6")))))))) 
      (block 
       (at 14 
        (block 
@@ -192,8 +174,7 @@
       (call (expr ((func ((* "ExceptionFrame"))) void) 
              (ident (binding 14 "x2c_exception_leave"))) 
        (args (expr (* ("ExceptionFrame")) 
-              (op & (expr (("ExceptionFrame")) 
-                     (ident (binding 10 "_x2c_gensym_exception_frame_0"))))))))))) 
+              (op & (expr (("ExceptionFrame")) (ident (binding 10 "_6"))))))))))) 
   (at 16 (label ("done"))) 
   (at 39 (return (expr (int) (ident (binding 9 "value")))))))
 
@@ -208,39 +189,34 @@
    (block 
     (at 20 
      (block 
-      (declare ("_x2c_gensym_defer_env_1") 
+      (declare ("__2") 
        (bindings 
-        (op = (bind (binding 19 "_x2c_gensym_macro_environment_1") ()) 
+        (op = (bind (binding 19 "_11") ()) 
          (expr () (composite (commas (expr (int) (literal (int) "0")))))))) 
       (stmnt 
        (expr (* const void) 
         (op = (expr (* const void) 
-               (op . (expr ("_x2c_gensym_defer_env_1") 
-                      (ident (binding 19 "_x2c_gensym_macro_environment_1"))) 
-                ("_x2c_gensym_defer_capture_1"))) 
+               (op . (expr ("__2") (ident (binding 19 "_11"))) 
+                ("_7"))) 
          (expr (* const void) 
           (cast (decl (const void) (bindings (bind () (*)))) 
            (expr (* int) (op & (expr (int) (ident (binding 18 "value")))))))))) 
       (declare ("X2CCleanup") 
        (bindings 
-        (op = (bind (binding 20 "_x2c_gensym_defer_record_1") ()) 
+        (op = (bind (binding 20 "_10") ()) 
          (expr () 
           (composite 
            (commas 
             (dotinit ("fn") 
-             (expr ((func ((* void))) void) 
-              (ident (binding 21 "_x2c_gensym_defer_cleanup_1")))) 
+             (expr ((func ((* void))) void) (ident (binding 21 "__3")))) 
             (dotinit ("env") 
-             (expr (* "_x2c_gensym_defer_env_1") 
-              (op & (expr ("_x2c_gensym_defer_env_1") 
-                     (ident (binding 19 "_x2c_gensym_macro_environment_1")))))))))))) 
+             (expr (* "__2") (op & (expr ("__2") (ident (binding 19 "_11")))))))))))) 
       (stmnt 
        (expr (void) 
         (call (expr ((func ((* "X2CCleanup"))) void) 
                (ident (binding 6 "x2c_cleanup_push"))) 
          (args (expr (* "X2CCleanup") 
-                (op & (expr ("X2CCleanup") 
-                       (ident (binding 20 "_x2c_gensym_defer_record_1"))))))))) 
+                (op & (expr ("X2CCleanup") (ident (binding 20 "_10"))))))))) 
       (block (at 21 (label ("again"))) 
        (at 22 
         (stmnt 
@@ -254,8 +230,7 @@
         (call (expr ((func ((* "X2CCleanup"))) void) 
                (ident (binding 7 "x2c_cleanup_leave"))) 
          (args (expr (* ("X2CCleanup")) 
-                (op & (expr (("X2CCleanup")) 
-                       (ident (binding 20 "_x2c_gensym_defer_record_1"))))))))))))) 
+                (op & (expr (("X2CCleanup")) (ident (binding 20 "_10"))))))))))))) 
   (at 41 (return (expr (int) (ident (binding 18 "value")))))))
 
 (function (int) 
@@ -267,41 +242,34 @@
      (op = (bind (binding 23 "caught") (volatile)) 
       (expr (int) (literal (int) "0")))))) 
   (at 31 
-   (block 
-    (declare ("ExceptionFrame") 
-     (bindings (bind (binding 24 "_x2c_gensym_exception_frame_1") ()))) 
+   (block (declare ("ExceptionFrame") (bindings (bind (binding 24 "_12") ()))) 
     (declare (static "MatchCaptureSite") 
      (bindings 
-      (bind (binding 25 "_x2c_gensym_macro_arms_0") 
-       ((dim (expr (int) (literal (int) "1"))))))) 
+      (bind (binding 25 "_13") ((dim (expr (int) (literal (int) "1"))))))) 
     (declare ("Var") 
      (bindings 
-      (bind (binding 26 "_x2c_gensym_macro_patterns_0") 
-       ((dim (expr (int) (literal (int) "1"))))))) 
+      (bind (binding 26 "_14") ((dim (expr (int) (literal (int) "1"))))))) 
     (declare (static "ErrorCatchSite") 
      (bindings 
-      (op = (bind (binding 27 "_x2c_gensym_macro_site_0") ()) 
+      (op = (bind (binding 27 "_15") ()) 
        (expr () 
         (composite 
          (commas 
           (expr ((dim ("1")) static "MatchCaptureSite") 
-           (ident (binding 25 "_x2c_gensym_macro_arms_0"))) 
-          (expr (int) (literal (int) "-1")) (expr (int) (literal (int) "1")) 
-          (expr (int) "ERROR_CATCH_PENDING") 
+           (ident (binding 25 "_13"))) (expr (int) (literal (int) "-1")) 
+          (expr (int) (literal (int) "1")) (expr (int) "ERROR_CATCH_PENDING") 
           (expr (int) (op - (expr (int) (literal (int) "1")))))))))) 
     (if (expr (int) 
          (call (expr ((func ((* "ErrorCatchSite"))) int) 
                 (ident (binding 28 "x2c_error_catch_site_pending"))) 
           (args (expr (* static "ErrorCatchSite") 
                  (op & (expr (static "ErrorCatchSite") 
-                        (ident (binding 27 "_x2c_gensym_macro_site_0")))))))) 
+                        (ident (binding 27 "_15")))))))) 
      (block 
       (stmnt 
        (expr ("Var") 
         (op = (expr ("Var") 
-               (index 
-                (expr ((dim ("1")) "Var") 
-                 (ident (binding 26 "_x2c_gensym_macro_patterns_0"))) 
+               (index (expr ((dim ("1")) "Var") (ident (binding 26 "_14"))) 
                 (expr (int) (literal (int) "0")))) 
          (expr ("Var") 
           (call (expr ((func (("List"))) "Var") (ident (binding 29 "List_var"))) 
@@ -315,34 +283,29 @@
                     (nil)))))))))))) 
     (declare (volatile "ErrorHandler") 
      (bindings 
-      (op = (bind (binding 31 "_x2c_gensym_error_handler_0") ()) 
+      (op = (bind (binding 31 "_0") ()) 
        (expr ("ErrorHandler") 
         (call (expr ((func ((* void) (* "ErrorCatchSite") (* "Var"))) 
                      "ErrorHandler") 
                (ident (binding 32 "x2c_error_catch_site_push"))) 
          (args (expr (* "ExceptionFrame") 
-                (op & (expr ("ExceptionFrame") 
-                       (ident (binding 24 "_x2c_gensym_exception_frame_1"))))) 
+                (op & (expr ("ExceptionFrame") (ident (binding 24 "_12"))))) 
           (expr (* static "ErrorCatchSite") 
-           (op & (expr (static "ErrorCatchSite") 
-                  (ident (binding 27 "_x2c_gensym_macro_site_0"))))) 
-          (expr ((dim ("1")) "Var") 
-           (ident (binding 26 "_x2c_gensym_macro_patterns_0"))))))))) 
+           (op & (expr (static "ErrorCatchSite") (ident (binding 27 "_15"))))) 
+          (expr ((dim ("1")) "Var") (ident (binding 26 "_14"))))))))) 
     (stmnt 
      (expr (void) 
       (call (expr ((func ((* "ExceptionFrame"))) void) 
              (ident (binding 11 "x2c_exception_push"))) 
        (args (expr (* "ExceptionFrame") 
-              (op & (expr ("ExceptionFrame") 
-                     (ident (binding 24 "_x2c_gensym_exception_frame_1"))))))))) 
+              (op & (expr ("ExceptionFrame") (ident (binding 24 "_12"))))))))) 
     (if (expr (int) 
          (op ! (expr () 
                 (call (expr () (ident (binding 12 "sigsetjmp"))) 
                  (args (expr ("sigjmp_buf") 
                         (op . (expr ("ExceptionFrame") 
-                               (ident 
-                                (binding 24 "_x2c_gensym_exception_frame_1"))) 
-                         ("env"))) (expr (int) (literal (int) "0"))))))) 
+                               (ident (binding 24 "_12"))) ("env"))) 
+                  (expr (int) (literal (int) "0"))))))) 
      (at 29 
       (block 
        (at 28 
@@ -354,39 +317,33 @@
         (call (expr ((func ((* "ExceptionFrame"))) void) 
                (ident (binding 15 "x2c_exception_landed"))) 
          (args (expr (* "ExceptionFrame") 
-                (op & (expr ("ExceptionFrame") 
-                       (ident (binding 24 "_x2c_gensym_exception_frame_1"))))))))) 
+                (op & (expr ("ExceptionFrame") (ident (binding 24 "_12"))))))))) 
       (if (expr (int) 
            (call (expr ((func ((* "ExceptionFrame"))) int) 
                   (ident (binding 33 "x2c_exception_is_error_target"))) 
             (args (expr (* "ExceptionFrame") 
-                   (op & (expr ("ExceptionFrame") 
-                          (ident (binding 24 "_x2c_gensym_exception_frame_1")))))))) 
+                   (op & (expr ("ExceptionFrame") (ident (binding 24 "_12")))))))) 
        (block 
         (declare (int) 
          (bindings 
-          (op = (bind (binding 34 "_x2c_gensym_macro_selected_0") ()) 
+          (op = (bind (binding 34 "_16") ()) 
            (expr (int) 
             (call (expr ((func (("ErrorHandler"))) int) 
                    (ident (binding 35 "x2c_error_catch_selected"))) 
-             (args (expr (volatile "ErrorHandler") 
-                    (ident (binding 31 "_x2c_gensym_error_handler_0"))))))))) 
+             (args (expr (volatile "ErrorHandler") (ident (binding 31 "_0"))))))))) 
         (stmnt 
          (expr (void) 
           (call (expr ((func (("ErrorHandler"))) void) 
                  (ident (binding 36 "x2c_error_catch_detach"))) 
-           (args (expr (volatile "ErrorHandler") 
-                  (ident (binding 31 "_x2c_gensym_error_handler_0"))))))) 
+           (args (expr (volatile "ErrorHandler") (ident (binding 31 "_0"))))))) 
         (stmnt 
          (expr (void) 
           (call (expr ((func ((* "ExceptionFrame"))) void) 
                  (ident (binding 37 "x2c_exception_mark_handled"))) 
            (args (expr (* "ExceptionFrame") 
-                  (op & (expr ("ExceptionFrame") 
-                         (ident (binding 24 "_x2c_gensym_exception_frame_1"))))))))) 
+                  (op & (expr ("ExceptionFrame") (ident (binding 24 "_12"))))))))) 
         (if (expr (int) 
-             (op == 
-              (expr (int) (ident (binding 34 "_x2c_gensym_macro_selected_0"))) 
+             (op == (expr (int) (ident (binding 34 "_16"))) 
               (expr (int) (literal (int) "0")))) 
          (block 
           (at 30 
@@ -399,20 +356,17 @@
          (expr (void) 
           (call (expr ((func (("ErrorHandler"))) void) 
                  (ident (binding 38 "x2c_error_catch_close"))) 
-           (args (expr (("ErrorHandler")) 
-                  (ident (binding 31 "_x2c_gensym_error_handler_0"))))))) 
+           (args (expr (("ErrorHandler")) (ident (binding 31 "_0"))))))) 
         (stmnt 
          (expr (("ErrorHandler")) 
-          (op = (expr (("ErrorHandler")) 
-                 (ident (binding 31 "_x2c_gensym_error_handler_0"))) 
+          (op = (expr (("ErrorHandler")) (ident (binding 31 "_0"))) 
            (expr () (ident (binding 39 "NULL")))))) 
         (stmnt 
          (expr (void) 
           (call (expr ((func ((* "ExceptionFrame"))) void) 
                  (ident (binding 14 "x2c_exception_leave"))) 
            (args (expr (* ("ExceptionFrame")) 
-                  (op & (expr (("ExceptionFrame")) 
-                         (ident (binding 24 "_x2c_gensym_exception_frame_1"))))))))) 
+                  (op & (expr (("ExceptionFrame")) (ident (binding 24 "_12"))))))))) 
         (stmnt 
          (expr () 
           (call (expr () (ident (binding 16 "__builtin_unreachable"))) 
@@ -421,20 +375,17 @@
      (expr (void) 
       (call (expr ((func (("ErrorHandler"))) void) 
              (ident (binding 38 "x2c_error_catch_close"))) 
-       (args (expr (("ErrorHandler")) 
-              (ident (binding 31 "_x2c_gensym_error_handler_0"))))))) 
+       (args (expr (("ErrorHandler")) (ident (binding 31 "_0"))))))) 
     (stmnt 
      (expr (("ErrorHandler")) 
-      (op = (expr (("ErrorHandler")) 
-             (ident (binding 31 "_x2c_gensym_error_handler_0"))) 
+      (op = (expr (("ErrorHandler")) (ident (binding 31 "_0"))) 
        (expr () (ident (binding 39 "NULL")))))) 
     (stmnt 
      (expr (void) 
       (call (expr ((func ((* "ExceptionFrame"))) void) 
              (ident (binding 14 "x2c_exception_leave"))) 
        (args (expr (* ("ExceptionFrame")) 
-              (op & (expr (("ExceptionFrame")) 
-                     (ident (binding 24 "_x2c_gensym_exception_frame_1"))))))))))) 
+              (op & (expr (("ExceptionFrame")) (ident (binding 24 "_12"))))))))))) 
   (at 32 
    (declare (int) 
     (bindings 
@@ -487,32 +438,25 @@
       (expr (int) (literal (int) "0")) (expr (int) (literal (int) "1"))))))))
 
 (typedef 
- (static struct (binding 44 "_x2c_gensym_defer_env_0") 
-  (fields 
-   (declare (const void) 
-    (bindings (bind (binding 45 "_x2c_gensym_defer_capture_0") (*)))))) 
- (bindings (bind (binding 44 "_x2c_gensym_defer_env_0") ())))
+ (static struct (binding 44 "__0") 
+  (fields (declare (const void) (bindings (bind (binding 45 "_1") (*)))))) 
+ (bindings (bind (binding 44 "__0") ())))
 
 (function (static void) 
- (bind (binding 5 "_x2c_gensym_defer_cleanup_0") 
-  ((fnmod 
-    (params (param (void) (bind (binding 46 "_x2c_gensym_defer_opaque_0") (*))))))) 
+ (bind (binding 5 "__1") 
+  ((fnmod (params (param (void) (bind (binding 46 "_3") (*))))))) 
  (block 
-  (declare ("_x2c_gensym_defer_env_0") 
+  (declare ("__0") 
    (bindings 
-    (op = (bind (binding 47 "_x2c_gensym_defer_data_0") (*)) 
-     (expr (* "_x2c_gensym_defer_env_0") 
-      (cast (* "_x2c_gensym_defer_env_0") 
-       (expr (* void) (ident (binding 46 "_x2c_gensym_defer_opaque_0")))))))) 
+    (op = (bind (binding 47 "_2") (*)) 
+     (expr (* "__0") (cast (* "__0") (expr (* void) (ident (binding 46 "_3")))))))) 
   (at 2 (stmnt 
          (expr (int) 
           (op = (expr (int) 
                  (parens 
                   (expr (int) 
                    (op * (expr (* volatile int) 
-                          (cast (* volatile int) 
-                           (expr (* const void) 
-                            "_x2c_gensym_defer_data_0->_x2c_gensym_defer_capture_0"))))))) 
+                          (cast (* volatile int) (expr (* const void) "_2->_1"))))))) 
            (expr (int) 
             (op + (expr (int) 
                    (op * (expr (int) 
@@ -520,29 +464,23 @@
                            (expr (int) 
                             (op * (expr (* volatile int) 
                                    (cast (* volatile int) 
-                                    (expr (* const void) 
-                                     "_x2c_gensym_defer_data_0->_x2c_gensym_defer_capture_0"))))))) 
+                                    (expr (* const void) "_2->_1"))))))) 
                     (expr (int) (literal (int) "10")))) 
              (expr (int) (literal (int) "2"))))))))))
 
 (typedef 
- (static struct (binding 48 "_x2c_gensym_defer_env_1") 
-  (fields 
-   (declare (const void) 
-    (bindings (bind (binding 49 "_x2c_gensym_defer_capture_1") (*)))))) 
- (bindings (bind (binding 48 "_x2c_gensym_defer_env_1") ())))
+ (static struct (binding 48 "__2") 
+  (fields (declare (const void) (bindings (bind (binding 49 "_7") (*)))))) 
+ (bindings (bind (binding 48 "__2") ())))
 
 (function (static void) 
- (bind (binding 21 "_x2c_gensym_defer_cleanup_1") 
-  ((fnmod 
-    (params (param (void) (bind (binding 50 "_x2c_gensym_defer_opaque_1") (*))))))) 
+ (bind (binding 21 "__3") 
+  ((fnmod (params (param (void) (bind (binding 50 "_9") (*))))))) 
  (block 
-  (declare ("_x2c_gensym_defer_env_1") 
+  (declare ("__2") 
    (bindings 
-    (op = (bind (binding 51 "_x2c_gensym_defer_data_1") (*)) 
-     (expr (* "_x2c_gensym_defer_env_1") 
-      (cast (* "_x2c_gensym_defer_env_1") 
-       (expr (* void) (ident (binding 50 "_x2c_gensym_defer_opaque_1")))))))) 
+    (op = (bind (binding 51 "_8") (*)) 
+     (expr (* "__2") (cast (* "__2") (expr (* void) (ident (binding 50 "_9")))))))) 
   (at 19 
    (stmnt 
     (expr (int) 
@@ -550,9 +488,7 @@
             (parens 
              (expr (int) 
               (op * (expr (* volatile int) 
-                     (cast (* volatile int) 
-                      (expr (* const void) 
-                       "_x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1"))))))) 
+                     (cast (* volatile int) (expr (* const void) "_8->_7"))))))) 
       (expr (int) 
        (op + (expr (int) 
               (op * (expr (int) 
@@ -560,7 +496,6 @@
                       (expr (int) 
                        (op * (expr (* volatile int) 
                               (cast (* volatile int) 
-                               (expr (* const void) 
-                                "_x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1"))))))) 
+                               (expr (* const void) "_8->_7"))))))) 
                (expr (int) (literal (int) "10")))) 
         (expr (int) (literal (int) "3"))))))))))

@@ -522,7 +522,7 @@ static ReplResult _submit_native(ReplSession session, String source) {
     }
     for (int i = 0; i < names.len(); i++) {
       String name = names[i];
-      if (name.startswith("_x2c_gensym_")) session.internal[name] = 1;
+      if (Compiler.generated_scope(name)) session.internal[name] = 1;
       else session.describe(name, declarations[i], source);
     }
     if (function) {

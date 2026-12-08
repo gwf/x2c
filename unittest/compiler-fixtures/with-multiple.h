@@ -2,12 +2,12 @@
 
 #pragma once
 
-#ifndef __GUARD_0xF9A4B0B1__
-#define __GUARD_0xF9A4B0B1__
+#ifndef __16710872309963864451
+#define __16710872309963864451
 
 #include "x2c.h"
 #include "geo.h"
 double outline(double x, double y);
 
 
-#endif /* __GUARD_0xF9A4B0B1__ */
+#endif /* __16710872309963864451 */

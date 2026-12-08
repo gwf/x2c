@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x2B0E7F12__
-#define __GUARD_0x2B0E7F12__
+#ifndef __14537390044847461898
+#define __14537390044847461898
 
 #include "x2c.h"
 #include <stdio.h>
@@ -55,4 +55,4 @@ const char * label(void);
 int main(void);
 
 
-#endif /* __GUARD_0x2B0E7F12__ */
+#endif /* __14537390044847461898 */

@@ -295,7 +295,7 @@
          (block 
           (declare ("Var") 
            (bindings 
-            (op = (bind (binding 41 "_x2c_gensym_literal_part_0") ()) 
+            (op = (bind (binding 41 "_0") ()) 
              (expr ("Var") 
               (call (expr ((func (("Array"))) "Var") 
                      (ident (binding 42 "Array_var"))) 
@@ -313,7 +313,7 @@
                           (args (expr (int) (literal (int) "42")))))))))))))) 
           (declare ("Var") 
            (bindings 
-            (op = (bind (binding 43 "_x2c_gensym_literal_part_1") ()) 
+            (op = (bind (binding 43 "_1") ()) 
              (expr ("Var") 
               (call (expr ((func (("Map"))) "Var") 
                      (ident (binding 44 "Map_var"))) 
@@ -343,11 +343,9 @@
                             (ident (binding 17 "String_var"))) 
                       (args (expr ("String") (cache 19))))) 
                (expr ("List") 
-                (cons (expr ("Var") 
-                       (ident (binding 41 "_x2c_gensym_literal_part_0"))) 
+                (cons (expr ("Var") (ident (binding 41 "_0"))) 
                  (expr ("List") 
-                  (cons (expr ("Var") 
-                         (ident (binding 43 "_x2c_gensym_literal_part_1"))) 
+                  (cons (expr ("Var") (ident (binding 43 "_1"))) 
                    (nil)))))))))))))))))) 
   (at 62 
    (if (expr (int) 
