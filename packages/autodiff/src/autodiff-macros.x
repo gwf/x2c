@@ -344,6 +344,13 @@ meta int ad_is_double_spec(List type) {
 
 meta String ad_dot(String name) => name + "_dot";
 
+/* Each source variable has one derivative binding in the generated sibling. */
+meta Map ad_derivatives(List names) {
+  Map bindings = {};
+  foreach (Var name, names) bindings[name] = x2c_binding_fresh("derivative");
+  return bindings;
+}
+
 meta List ad_id(Var name) {
   List ident = name.is(<list>) ? name.list() : x2c_ident(name);
   return $!( $ident );
@@ -367,7 +374,7 @@ meta Var ad_var_name(List e) {
   return %();
 }
 
-meta List ad_assign(String name, List value) {
+meta List ad_set(Var name, List value) {
   return $!{ $(ad_id(name)) = $value; };
 }
 
@@ -479,7 +486,7 @@ meta List ad_register(List registry, List fn) {
 
 /* The chain rule over a primitive's arguments. */
 meta List ad_call_tangent(
-  String name, List ftype, List args, List names) {
+  String name, List ftype, List args, Map names) {
   List unbound = ad_unbind(args);
   List partial = ad_partial(name, 0, unbound);
   if (partial) {
@@ -511,14 +518,14 @@ meta List ad_call_tangent(
 }
 
 /* The tangent of an expression, given the names being differentiated. */
-meta List ad_tangent(List e, List names) {
+meta List ad_tangent(List e, Map names) {
   if (!ad_is_double(e)) return ad_zero();
   match (e) {
     case %(expr ? (literal ? ?)): return ad_zero();
     case $ad.form.reference(?identity): {
       Var n = ad_var_name(e);
       if (n)
-        if (n in names) return ad_id(ad_dot(n));
+        if (n in names) return ad_id(names[n]);
       return ad_zero();
     }
     case $ad.form.grouped(?a): return ad_tangent(a, names);
@@ -601,33 +608,33 @@ meta List ad_update(List e) {
   return %();
 }
 
-meta List ad_fwd_decl(List declarator, List names) {
+meta List ad_fwd_decl(List declarator, Map names) {
   match (declarator) {
     case %(op = (bind (binding ? ?name) ()) ?init):
-      return $!{ double $(ad_dot(name)) = $(ad_tangent(ad_pure(init), names)); };
+      return $!{ double $(names[name]) = $(ad_tangent(ad_pure(init), names)); };
     case %(bind (binding ? ?name) ()):
-      return $!{ double $(ad_dot(name)) = 0.0; };
+      return $!{ double $(names[name]) = 0.0; };
   }
   ad_fail("unsupported declarator", declarator);
 }
 
-meta List ad_fwd_update(List s, List update, List names) {
+meta List ad_fwd_update(List s, List update, Map names) {
   if (!update) return $(ad_unbind(ad_pure(s)));
   (Var n, List rhs) = update;
   ad_pure(rhs);
   if (!(n in names)) return $(ad_unbind(s));
-  List tangent = ad_assign(ad_dot(n), ad_tangent(rhs, names));
+  List tangent = ad_set(names[n], ad_tangent(rhs, names));
   return $(tangent, ad_unbind(s));
 }
 
 /* One source item can contribute several generated statements. */
-meta List ad_fwd_items(List items, List names) {
+meta List ad_fwd_items(List items, Map names) {
   List out = %();
   foreach (List item, items) out = %(@out @(ad_fwd_item(item, names)));
   return out;
 }
 
-meta List ad_fwd_body(List s, List names) {
+meta List ad_fwd_body(List s, Map names) {
   match (s) {
     case $ad.form.block(*items):
       return $!{ { @(ad_fwd_items(items, names)) } };
@@ -635,7 +642,7 @@ meta List ad_fwd_body(List s, List names) {
   return $!{ { @(ad_fwd_item(s, names)) } };
 }
 
-meta List ad_fwd_declaration(List s, List type, List decls, List names) {
+meta List ad_fwd_declaration(List s, List type, List decls, Map names) {
   List original = ad_unbind(s);
   if (s.car() == <decl>) {
     Macro statement = macro Stmt(Decl $decl) { $decl; };
@@ -648,7 +655,7 @@ meta List ad_fwd_declaration(List s, List type, List decls, List names) {
   return out;
 }
 
-meta List ad_fwd_item(List s, List names) {
+meta List ad_fwd_item(List s, Map names) {
   match (s) {
     case %(at ? ?node): return ad_fwd_item(node, names);
     case $ad.form.declaration(?type, *decls): {
@@ -741,13 +748,13 @@ meta List ad_param_doubles(List params) {
 }
 
 /* A double parameter is followed by its tangent. */
-meta List ad_fwd_params(List params) {
+meta List ad_fwd_params(List params, Map tangents) {
   Array out = auto [];
   foreach (List param, params) {
     Var name = ad_param_double_name(param);
     if (name) {
       out.push($!Param{ double $(x2c_ident(name)) });
-      out.push($!Param{ double $(x2c_ident(ad_dot(name))) });
+      out.push($!Param{ double $(tangents[name]) });
     } else out.push(ad_unbind(param));
   }
   return out;
@@ -760,12 +767,12 @@ meta List ad_forward(List fn) {
       String name = Code.binding_spelling(identity);
       List params_doubles = ad_param_doubles(params);
       List body_doubles = ad_declared_doubles(source_items);
-      List names = %(@params_doubles @body_doubles);
+      Map tangents = auto ad_derivatives(%(@params_doubles @body_doubles));
       Type result = spec;
       String dot = ad_dot(name);
-      List tangents = ad_fwd_params(params);
-      List items = ad_fwd_items(source_items, names);
-      List one = $!Unit{ $result $dot(@tangents) { @items } };
+      List parameters = ad_fwd_params(params, tangents);
+      List items = ad_fwd_items(source_items, tangents);
+      List one = $!Unit{ $result $dot(@parameters) { @items } };
       return $(one);
     }
   }
@@ -781,14 +788,12 @@ meta List ad_forward(List fn) {
 meta static struct AdState {
   List checkpoint;  /* the checkpoint block size, or empty */
   List locals;      /* `(name type)` for each local, newest first */
-  int counter;      /* numbers fresh names and exit codes */
+  int exit_code;    /* the last exit code assigned */
   List loop_step;   /* the innermost loop's step, which `continue` runs */
   Var function;     /* the function's name, for diagnostics */
   Var tape, result, seed, code, reverse;  /* the template's names */
-  List returns, inputs;  /* from the forward sweep, for the reverse */
+  List returns, writes;  /* exit paths and final gradient stores */
 } ad_state = { 0 };
-
-meta String ad_bar(Var name) => name + "_bar";
 
 meta String ad_grad(Var name) => name + "_grad";
 
@@ -796,10 +801,6 @@ meta List ad_stmnt(List e) => $!{ $e; };
 
 meta List ad_accum(Var name, List value) {
   return $!{ $(ad_id(name)) += $value; };
-}
-
-meta List ad_set(Var name, List value) {
-  return $!{ $(ad_id(name)) = $value; };
 }
 
 meta List ad_cast(Type type, List e) {
@@ -823,14 +824,12 @@ meta Var ad_local(List type, Var name) {
   return name;
 }
 
-meta Var ad_fresh(String stem, List type) {
-  ad_state.counter += 1;
-  return ad_local(type, %"$stem$(ad_state.counter)");
-}
+meta Var ad_fresh(List type) =>
+  ad_local(type, x2c_binding_fresh("temporary"));
 
 meta List ad_code(void) {
-  ad_state.counter += 1;
-  return $!double{ $(ad_state.counter) };
+  ad_state.exit_code += 1;
+  return $!double{ $(ad_state.exit_code) };
 }
 
 meta List ad_local_type(Var name) {
@@ -904,7 +903,7 @@ meta List ad_sequence(List triples) {
 /* --- adjoints ----------------------------------------------------------- */
 
 meta List ad_call_adjoint(
-  String name, List ftype, List args, List seed, List names) {
+  String name, List ftype, List args, List seed, Map names) {
   List unbound = ad_unbind(args);
   if (ad_partial(name, 0, unbound)) {
     List out = %();
@@ -920,7 +919,7 @@ meta List ad_call_adjoint(
   if (name in ad_reverse_siblings) {
     List ptypes = ((List) ftype[0])[1];
     List slots = ad_grad_slots(ptypes, args);
-    Var value = ad_fresh("_ad_call", $!Type{ double });
+    Var value = ad_fresh($!Type{ double });
     Array addresses = auto [];
     foreach (List slot, slots)
       addresses.push($!( &$(ad_id(slot[0])) ));
@@ -935,7 +934,7 @@ meta List ad_call_adjoint(
 }
 
 meta List ad_binary_adjoint(
-  Var o, List x, List y, List seed, List names) {
+  Var o, List x, List y, List seed, Map names) {
   List a = ad_unbind(x);
   List b = ad_unbind(y);
   if (o == <+>) {
@@ -963,14 +962,14 @@ meta List ad_binary_adjoint(
 }
 
 /* The adjoint statements for `e` scaled by `seed`. */
-meta List ad_adjoint(List e, List seed, List names) {
+meta List ad_adjoint(List e, List seed, Map names) {
   if (!ad_is_double(e)) return %();
   match (e) {
     case %(expr ? (literal ? ?)): return %();
     case $ad.form.reference(?identity): {
       Var n = ad_var_name(e);
       if (n)
-        if (n in names) return $(ad_accum(ad_bar(n), seed));
+        if (n in names) return $(ad_accum(names[n], seed));
       return %();
     }
     case $ad.form.grouped(?a): return ad_adjoint(a, seed, names);
@@ -1003,7 +1002,7 @@ meta List ad_adjoint(List e, List seed, List names) {
 
 /* --- statements --------------------------------------------------------- */
 
-meta List ad_rev_assign(Var name, List rhs, List names) {
+meta List ad_rev_assign(Var name, List rhs, Map names) {
   List type = ad_local_type(name);
   List fwd = $(ad_push(ad_id(name)), ad_set(name, ad_unbind(ad_pure(rhs))));
   if (ad_is_double_spec(type))
@@ -1011,13 +1010,13 @@ meta List ad_rev_assign(Var name, List rhs, List names) {
       List back = ad_adjoint(rhs, ad_id(ad_state.seed), names);
       return ad_triple(fwd,
         $(
-          ad_restore(name, type), ad_set(ad_state.seed, ad_id(ad_bar(name))),
-          ad_set(ad_bar(name), ad_zero()), @back), %());
+          ad_restore(name, type), ad_set(ad_state.seed, ad_id(names[name])),
+          ad_set(names[name], ad_zero()), @back), %());
     }
   return ad_triple(fwd, $(ad_restore(name, type)), %());
 }
 
-meta List ad_rev_decl(List type, List d, List names) {
+meta List ad_rev_decl(List type, List d, Map names) {
   if (<const> in type)
     ad_fail("const locals are not supported in reverse mode", d);
   match (d) {
@@ -1033,17 +1032,17 @@ meta List ad_rev_decl(List type, List d, List names) {
   ad_fail("unsupported declarator", d);
 }
 
-meta List ad_rev_decls(List type, List decls, List names) =>
+meta List ad_rev_decls(List type, List decls, Map names) =>
   decls.map(%!(List d) => ad_rev_decl(type, d, names));
 
-meta List ad_rev_items(List items, List names) =>
+meta List ad_rev_items(List items, Map names) =>
   items.map(%!(List item) => ad_rev_item(item, names));
 
-meta List ad_rev_block(List items, List names) {
+meta List ad_rev_block(List items, Map names) {
   return ad_sequence(ad_rev_items(items, names));
 }
 
-meta List ad_rev_body(List s, List names) {
+meta List ad_rev_body(List s, Map names) {
   match (s) {
     case $ad.form.block(*items): return ad_rev_block(items, names);
   }
@@ -1052,7 +1051,7 @@ meta List ad_rev_body(List s, List names) {
 
 /* A branch pushes its flag after the body, so a completed `if` pops it
    first. */
-meta List ad_rev_if(List c, List then, List alt, List names) {
+meta List ad_rev_if(List c, List then, List alt, Map names) {
   List t = ad_rev_body(then, names);
   List e = alt ? ad_rev_body(alt, names) : ad_none();
   List taken = $(@(ad_fwd_of(t)), ad_push($!double{ 1.0 }));
@@ -1110,7 +1109,7 @@ meta List ad_pruned_exits(List exits, List s) =>
   exits.map(%!(List x) => ad_pruned_exit(x, s));
 
 meta List ad_loop_parts(
-  List c, List body, List step, List names, Var first) {
+  List c, List body, List step, Map names, Var first) {
   List saved = ad_state.loop_step;
   ad_state.loop_step = %();
   List s = step ? ad_rev_item(step, names) : ad_none();
@@ -1119,7 +1118,7 @@ meta List ad_loop_parts(
   if (first)
     b = ad_sequence($(ad_rev_assign(first, $!int{ 0 }, names), b));
   ad_state.loop_step = saved;
-  Var n = ad_fresh("_ad_trip", $!Type{ int });
+  Var n = ad_fresh($!Type{ int });
   List own = ad_loop_exits(ad_exits_of(b), 1);
   List through = ad_loop_exits(ad_exits_of(b), 0);
   List iteration = $(
@@ -1142,7 +1141,7 @@ meta List ad_through_exits(List exits, Var n, List dispatch) {
 }
 
 meta List ad_rev_loop(
-  List init, List c, List step, List body, List names, Var first) {
+  List init, List c, List step, List body, Map names, Var first) {
   List head = init ? ad_rev_item(init, names) : ad_none();
   (Var n, List iteration, List dispatch, List through, List condition) =
     ad_loop_parts(c, body, step, names, first);
@@ -1157,13 +1156,13 @@ meta List ad_rev_loop(
   return ad_sequence($(head, loop));
 }
 
-meta List ad_rev_assign_update(List e, List names) {
+meta List ad_rev_assign_update(List e, Map names) {
   List update = ad_update(e);
   if (update) return ad_rev_assign(update[0], update[1], names);
   return ad_triple($(ad_stmnt(ad_unbind(ad_pure(e)))), %(), %());
 }
 
-meta List ad_rev_item(List s, List names) {
+meta List ad_rev_item(List s, Map names) {
   match (s) {
     case %(at ? ?node): return ad_rev_item(node, names);
     case $ad.form.declaration(?type, *decls):
@@ -1215,19 +1214,17 @@ meta List ad_rev_item(List s, List names) {
 
 /* --- the emitted sibling ------------------------------------------------ */
 
-meta List ad_grad_slots_params(List params) {
+meta List ad_output_slots(List params) {
   Array slots = auto [];
-  foreach (List param, params) {
-    Var name = ad_param_double_name(param);
-    if (name) slots.push($!Param{ double *$(x2c_ident(ad_grad(name))) });
-  }
+  foreach (Var name, ad_param_doubles(params))
+    slots.push($(name, x2c_binding_fresh("gradient")));
   return slots;
 }
 
-meta List ad_grad_params(List params) {
-  List unbound = ad_unbind(params);
-  List slots = ad_grad_slots_params(params);
-  return %(@unbound @slots);
+meta List ad_grad_params(List params, List slots) {
+  Array output = auto [];
+  foreach (List slot, slots) output.push($!Param{ double *$(slot[1]) });
+  return %(@(ad_unbind(params)) @output);
 }
 
 meta List ad_param_locals(List params) {
@@ -1274,26 +1271,26 @@ meta List ad_declare_locals(List locals) {
   return out;
 }
 
-meta List ad_declare_bars(List names) {
+meta List ad_declare_bars(List names, Map bars) {
   Array out = auto [];
   foreach (Var name, names)
-    out.push($ad.local($!Type{ double }, ad_bar(name), ad_zero()));
+    out.push($ad.local($!Type{ double }, bars[name], ad_zero()));
   return out;
 }
 
-meta List ad_write_slots(List inputs) {
+meta List ad_write_slots(List slots, Map bars) {
   Array out = auto [];
-  foreach (Var name, inputs)
-    out.push($ad.write_slot(ad_grad(name), ad_bar(name)));
+  foreach (List slot, slots)
+    out.push($ad.write_slot(slot[1], bars[slot[0]]));
   return out;
 }
 
 meta List ad_reverse_prepare(
-  List params, List items, List checkpoint, Var name, Var tape, Var result,
-  Var seed, Var code, Var reverse) {
+  List params, List slots, List items, List checkpoint, Var name,
+  Var tape, Var result, Var seed, Var code, Var reverse) {
   ad_state.checkpoint = checkpoint;
   ad_state.locals = ad_param_locals(params);
-  ad_state.counter = 0;
+  ad_state.exit_code = 0;
   ad_state.loop_step = %();
   ad_state.function = name;
   ad_state.tape = tape;
@@ -1304,35 +1301,35 @@ meta List ad_reverse_prepare(
   List inputs = ad_param_doubles(params);
   List declared = ad_declared_doubles(items);
   List names = %(@inputs @declared);
-  List sweep = ad_rev_block(items, names);
+  Map derivatives = auto ad_derivatives(names);
+  List sweep = ad_rev_block(items, derivatives);
   List returns = ad_return_exits(ad_exits_of(sweep));
   foreach (List exit, ad_exits_of(sweep))
     if (ad_exit_kind(exit) != <return>)
       ad_fail("break or continue outside a loop", ad_state.function);
   if (!returns) ad_fail("function has no return", ad_state.function);
   ad_state.returns = returns;
-  ad_state.inputs = inputs;
+  ad_state.writes = ad_write_slots(slots, derivatives);
   List hoisted =
     ad_hoisted(ad_state.locals.reverse(), ad_param_names(params));
   List decls = ad_declare_locals(hoisted);
-  List bars = ad_declare_bars(names);
+  List bars = ad_declare_bars(names, derivatives);
   return %(@decls @bars @(ad_fwd_of(sweep)));
 }
 
 meta List ad_reverse_finish(void) {
-  List writes = ad_write_slots(ad_state.inputs);
-  return $(ad_dispatch(%(), ad_state.returns), @writes);
+  return $(ad_dispatch(%(), ad_state.returns), @(ad_state.writes));
 }
 
 macro Unit $ad.gradient(
   Type $spec, Name $name, Type $tape_type, Name $tape_new,
-  Expr $params, Expr $items, Expr $checkpoint, Name $function
+  Expr $params, Expr $slots, Expr $items, Expr $checkpoint, Name $function
 ) {
   using $tape, $result, $seed, $code, $reverse;
-  $spec $name(@ad_grad_params($params)) {
+  $spec $name(@ad_grad_params($params, $slots)) {
     $tape_type $tape = $tape_new();
     double $result = 0.0, $seed = 0.0, $code = 0.0;
-    @ad_reverse_prepare($params, $items, $checkpoint, $function,
+    @ad_reverse_prepare($params, $slots, $items, $checkpoint, $function,
                         $tape, $result, $seed, $code, $reverse)
     $reverse:
     $code = $tape.take_last();
@@ -1347,9 +1344,10 @@ meta List ad_reverse_with(List fn, List checkpoint) {
   match (fn) {
     case $ad.form.function(?spec, ?identity, *params, *items): {
       String name = Code.binding_spelling(identity);
+      List slots = ad_output_slots(params);
       List one = $ad.gradient(spec, ad_grad(name), $!Type{ ArrayDbl },
-                              "ArrayDbl_new", params, items, checkpoint,
-                              name);
+                              "ArrayDbl_new", params, slots, items,
+                              checkpoint, name);
       return $(one);
     }
   }
@@ -1357,7 +1355,7 @@ meta List ad_reverse_with(List fn, List checkpoint) {
 }
 
 
-meta List ad_fwd_clause(List e, List names) {
+meta List ad_fwd_clause(List e, Map names) {
   if (!e) return e;
   match (e) {
     case $ad.form.commas(*prefix, ?last): {
@@ -1374,11 +1372,11 @@ meta List ad_fwd_clause(List e, List names) {
   ad_pure(rhs);
   if (!(n in names)) return ad_unbind(e);
   List tangent = ad_tangent(rhs, names);
-  return $!( $(ad_id(ad_dot(n))) = $tangent, $(ad_unbind(e)) );
+  return $!( $(ad_id(names[n])) = $tangent, $(ad_unbind(e)) );
 }
 
 meta List ad_fwd_for(
-  List init, List c, List step, List body, List names) {
+  List init, List c, List step, List body, Map names) {
   List condition = ad_unbind(ad_pure(c));
   List tail = ad_fwd_clause(step, names);
   List inside = ad_fwd_body(body, names);
@@ -1400,7 +1398,7 @@ meta List ad_grad_slots(List ptypes, List args) {
   if (!args) return %();
   List rest = ad_grad_slots(ptypes.cdr(), args.cdr());
   if (((List) ptypes.car()).equal($!Type{ double })) {
-    Var slot = ad_fresh("_ad_partial", $!Type{ double });
+    Var slot = ad_fresh($!Type{ double });
     return %(($slot $(args.car())) @rest);
   }
   return rest;
@@ -1435,7 +1433,7 @@ meta List ad_items(List body) {
 }
 
 meta List ad_rev_checkpoint(
-  List init, List c, List step, List body, List names, Var first) {
+  List init, List c, List step, List body, Map names, Var first) {
   List head = init ? ad_rev_item(init, names) : ad_none();
   (Var n, List iteration, List dispatch, List through, List condition) =
     ad_loop_parts(c, body, step, names, first);
@@ -1444,10 +1442,10 @@ meta List ad_rev_checkpoint(
   foreach (Var name, ad_assigned($(body, step), %()))
     if (!(name in inner)) changed.push(name);
   if (first) changed.push(first);
-  Var total = ad_fresh("_ad_total", $!Type{ int });
-  Var blocks = ad_fresh("_ad_blocks", $!Type{ int });
-  Var remaining = ad_fresh("_ad_remaining", $!Type{ int });
-  Var replay = ad_fresh("_ad_replay", $!Type{ int });
+  Var total = ad_fresh($!Type{ int });
+  Var blocks = ad_fresh($!Type{ int });
+  Var remaining = ad_fresh($!Type{ int });
+  Var replay = ad_fresh($!Type{ int });
   List size = ad_state.checkpoint;
   Array snapshot = auto [];
   List recover = %();
@@ -1495,14 +1493,14 @@ meta List ad_rev_checkpoint(
 }
 
 meta List ad_loop(
-  List init, List c, List step, List body, List names, Var first) {
+  List init, List c, List step, List body, Map names, Var first) {
   if (ad_state.checkpoint)
     return ad_rev_checkpoint(init, c, step, body, names, first);
   return ad_rev_loop(init, c, step, body, names, first);
 }
 
-meta List ad_rev_do(List body, List c, List names) {
-  Var first = ad_fresh("_ad_first", $!Type{ int });
+meta List ad_rev_do(List body, List c, Map names) {
+  Var first = ad_fresh($!Type{ int });
   List head = ad_triple($(ad_set(first, $!int{ 1 })), %(), %());
   List condition = $!int{ $(ad_id(first)) || $c };
   List loop = ad_loop(%(), condition, %(), body, names, first);
@@ -1514,8 +1512,8 @@ meta List ad_reverse(List fn) => ad_reverse_with(fn, %());
 meta List ad_checkpoint(List fn, List block) =>
   ad_reverse_with(fn, block);
 
-/** Emits `NAME_dot` beside a `double` function: every `double` parameter `p`
-    is followed by `p_dot`, and the result is the directional derivative.
+/** Emits `NAME_dot` beside a `double` function. Each `double` parameter
+    is followed by its tangent. The result is the directional derivative.
     Statements, `if`, loops, casts, the supported math primitives, and
     calls to earlier `$ad.forward()` functions are supported; anything else
     is a diagnostic at the invocation.
@@ -1525,9 +1523,9 @@ macro Decorator $ad.forward(Unit $fn) {
   @ad_forward($fn)
 }
 
-/** Emits `NAME_grad` beside a `double` function: the original parameters
-    are followed by one `double *p_grad` per `double` parameter, the result
-    is the primal value, and each gradient slot receives d result / d p. The
+/** Emits `NAME_grad` beside a `double` function. After the original
+    parameters it takes a `double *` output for each `double` input. It
+    returns the primal value and writes its partials to those outputs. The
     unit must include `typed-array.x` for the tape. Every local is hoisted, so
     names must be unique within the function. Loops, `break`, `continue`,
     and `return` anywhere in the body replay from recorded exit codes.

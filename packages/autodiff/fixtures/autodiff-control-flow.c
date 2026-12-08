@@ -10,11 +10,11 @@
 #include "autodiff-macros.h"
 static double walk(double x, double y, int n);
 
-static double walk_grad(double x, double y, int n, double * x_grad, double * y_grad);
+static double walk_grad(double x, double y, int n, double * _0, double * _1);
 
 static double replay(double x, double y, int n);
 
-static double replay_grad(double x, double y, int n, double * x_grad, double * y_grad);
+static double replay_grad(double x, double y, int n, double * _14, double * _15);
 
 static double walk(double x, double y, int n){
   double s = 0.0;
@@ -35,98 +35,98 @@ static double walk(double x, double y, int n){
   return s * atan2(y, x) + fmax(x, y);
 }
 
-static double walk_grad(double x, double y, int n, double * x_grad, double * y_grad){
-  ArrayDbl _0 = ArrayDbl_new();
-  double _1 = 0.0, _2 = 0.0, _3 = 0.0;
+static double walk_grad(double x, double y, int n, double * _0, double * _1){
+  ArrayDbl _2 = ArrayDbl_new();
+  double _3 = 0.0, _4 = 0.0, _5 = 0.0;
   double s = 0.0;
   int i = 0;
-  int _ad_trip3 = 0;
+  int _11 = 0;
   double t = 0.0;
   int j = 0;
-  int _ad_first5 = 0;
-  int _ad_trip6 = 0;
-  double x_bar = 0.0;
-  double y_bar = 0.0;
-  double s_bar = 0.0;
-  double t_bar = 0.0;
-  ArrayDbl_push(_0, s);
+  int _12 = 0;
+  int _13 = 0;
+  double _7 = 0.0;
+  double _8 = 0.0;
+  double _9 = 0.0;
+  double _10 = 0.0;
+  ArrayDbl_push(_2, s);
   s = 0.0;
-  ArrayDbl_push(_0, i);
+  ArrayDbl_push(_2, i);
   i = 0;
-  _ad_trip3 = 0;
+  _11 = 0;
   while(i < n){
-    _ad_trip3 = _ad_trip3 + 1;
+    _11 = _11 + 1;
     if(i == 2){
-      ArrayDbl_push(_0, i);
+      ArrayDbl_push(_2, i);
       i = i + 1;
-      ArrayDbl_push(_0, 1);
+      ArrayDbl_push(_2, 1);
       continue;
-      ArrayDbl_push(_0, 1.0);
+      ArrayDbl_push(_2, 1.0);
     }
     else{
-      ArrayDbl_push(_0, 0.0);
+      ArrayDbl_push(_2, 0.0);
     }
     if(s > 40.0){
-      ArrayDbl_push(_0, 2);
+      ArrayDbl_push(_2, 2);
       break;
-      ArrayDbl_push(_0, 1.0);
+      ArrayDbl_push(_2, 1.0);
     }
     else{
-      ArrayDbl_push(_0, 0.0);
+      ArrayDbl_push(_2, 0.0);
     }
-    ArrayDbl_push(_0, s);
+    ArrayDbl_push(_2, s);
     s = s +(x * x *(double) i + fabs(y) * hypot(x, y));
-    ArrayDbl_push(_0, i);
+    ArrayDbl_push(_2, i);
     i = i + 1;
-    ArrayDbl_push(_0, 0.0);
+    ArrayDbl_push(_2, 0.0);
   }
-  ArrayDbl_push(_0, _ad_trip3);
-  ArrayDbl_push(_0, t);
+  ArrayDbl_push(_2, _11);
+  ArrayDbl_push(_2, t);
   t = x * y + 3.0;
   if(t > 100.0){
-    _1 = t * s;
-    ArrayDbl_push(_0, 4);
-    goto _4;
-    ArrayDbl_push(_0, 1.0);
+    _3 = t * s;
+    ArrayDbl_push(_2, 3);
+    goto _6;
+    ArrayDbl_push(_2, 1.0);
   }
   else{
-    ArrayDbl_push(_0, 0.0);
+    ArrayDbl_push(_2, 0.0);
   }
-  ArrayDbl_push(_0, j);
+  ArrayDbl_push(_2, j);
   j = 0;
-  _ad_first5 = 1;
-  _ad_trip6 = 0;
-  while(_ad_first5 || j < 2){
-    _ad_trip6 = _ad_trip6 + 1;
-    ArrayDbl_push(_0, _ad_first5);
-    _ad_first5 = 0;
-    ArrayDbl_push(_0, s);
+  _12 = 1;
+  _13 = 0;
+  while(_12 || j < 2){
+    _13 = _13 + 1;
+    ArrayDbl_push(_2, _12);
+    _12 = 0;
+    ArrayDbl_push(_2, s);
     s = s - sin(t) / x;
-    ArrayDbl_push(_0, j);
+    ArrayDbl_push(_2, j);
     j = j + 1;
-    ArrayDbl_push(_0, 0.0);
+    ArrayDbl_push(_2, 0.0);
   }
-  ArrayDbl_push(_0, _ad_trip6);
-  _1 = s * atan2(y, x) + fmax(x, y);
-  ArrayDbl_push(_0, 7);
-  goto _4;
-  _4 : _3 = ArrayDbl_take_last(_0);
-  if(_3 == 4){
-    t_bar += s;
-    s_bar += t;
-    t = ArrayDbl_take_last(_0);
-    _2 = t_bar;
-    t_bar = 0.0;
-    x_bar += _2 * y;
-    y_bar += _2 * x;
-    _ad_trip3 =(int) ArrayDbl_take_last(_0);
-    while(_ad_trip3 > 0){
-      _3 = ArrayDbl_take_last(_0);
-      if(_3 == 1){
-        i =(int) ArrayDbl_take_last(_0);
+  ArrayDbl_push(_2, _13);
+  _3 = s * atan2(y, x) + fmax(x, y);
+  ArrayDbl_push(_2, 4);
+  goto _6;
+  _6 : _5 = ArrayDbl_take_last(_2);
+  if(_5 == 3){
+    _10 += s;
+    _9 += t;
+    t = ArrayDbl_take_last(_2);
+    _4 = _10;
+    _10 = 0.0;
+    _7 += _4 * y;
+    _8 += _4 * x;
+    _11 =(int) ArrayDbl_take_last(_2);
+    while(_11 > 0){
+      _5 = ArrayDbl_take_last(_2);
+      if(_5 == 1){
+        i =(int) ArrayDbl_take_last(_2);
       }
-      else if(_3 == 2){
-        if(ArrayDbl_take_last(_0) != 0.0){
+      else if(_5 == 2){
+        if(ArrayDbl_take_last(_2) != 0.0){
 
         }
         else{
@@ -135,23 +135,23 @@ static double walk_grad(double x, double y, int n, double * x_grad, double * y_g
 
       }
       else{
-        i =(int) ArrayDbl_take_last(_0);
-        s = ArrayDbl_take_last(_0);
-        _2 = s_bar;
-        s_bar = 0.0;
-        s_bar += _2;
-        x_bar += _2 *(double) i * x;
-        x_bar += _2 *(double) i * x;
-        y_bar += _2 * hypot(x, y) *(y < 0.0 ? - 1.0 : 1.0);
-        x_bar += _2 * fabs(y) *(x / hypot(x, y));
-        y_bar += _2 * fabs(y) *(y / hypot(x, y));
-        if(ArrayDbl_take_last(_0) != 0.0){
+        i =(int) ArrayDbl_take_last(_2);
+        s = ArrayDbl_take_last(_2);
+        _4 = _9;
+        _9 = 0.0;
+        _9 += _4;
+        _7 += _4 *(double) i * x;
+        _7 += _4 *(double) i * x;
+        _8 += _4 * hypot(x, y) *(y < 0.0 ? - 1.0 : 1.0);
+        _7 += _4 * fabs(y) *(x / hypot(x, y));
+        _8 += _4 * fabs(y) *(y / hypot(x, y));
+        if(ArrayDbl_take_last(_2) != 0.0){
 
         }
         else{
 
         }
-        if(ArrayDbl_take_last(_0) != 0.0){
+        if(ArrayDbl_take_last(_2) != 0.0){
 
         }
         else{
@@ -159,54 +159,54 @@ static double walk_grad(double x, double y, int n, double * x_grad, double * y_g
         }
 
       }
-      _ad_trip3 = _ad_trip3 - 1;
+      _11 = _11 - 1;
     }
-    i =(int) ArrayDbl_take_last(_0);
-    s = ArrayDbl_take_last(_0);
-    _2 = s_bar;
-    s_bar = 0.0;
+    i =(int) ArrayDbl_take_last(_2);
+    s = ArrayDbl_take_last(_2);
+    _4 = _9;
+    _9 = 0.0;
   }
-  else if(_3 == 7){
-    s_bar += atan2(y, x);
-    y_bar += s *(x /(y * y + x * x));
-    x_bar += s * -(y /(y * y + x * x));
-    x_bar += y <= x ? 1.0 : 0.0;
-    y_bar += x < y ? 1.0 : 0.0;
-    _ad_trip6 =(int) ArrayDbl_take_last(_0);
-    while(_ad_trip6 > 0){
-      _3 = ArrayDbl_take_last(_0);
+  else if(_5 == 4){
+    _9 += atan2(y, x);
+    _8 += s *(x /(y * y + x * x));
+    _7 += s * -(y /(y * y + x * x));
+    _7 += y <= x ? 1.0 : 0.0;
+    _8 += x < y ? 1.0 : 0.0;
+    _13 =(int) ArrayDbl_take_last(_2);
+    while(_13 > 0){
+      _5 = ArrayDbl_take_last(_2);
       {
-        j =(int) ArrayDbl_take_last(_0);
-        s = ArrayDbl_take_last(_0);
-        _2 = s_bar;
-        s_bar = 0.0;
-        s_bar += _2;
-        t_bar += - _2 / x * cos(t);
-        x_bar += -(- _2 * sin(t) /(x * x));
-        _ad_first5 =(int) ArrayDbl_take_last(_0);
+        j =(int) ArrayDbl_take_last(_2);
+        s = ArrayDbl_take_last(_2);
+        _4 = _9;
+        _9 = 0.0;
+        _9 += _4;
+        _10 += - _4 / x * cos(t);
+        _7 += -(- _4 * sin(t) /(x * x));
+        _12 =(int) ArrayDbl_take_last(_2);
       }
-      _ad_trip6 = _ad_trip6 - 1;
+      _13 = _13 - 1;
     }
-    j =(int) ArrayDbl_take_last(_0);
-    if(ArrayDbl_take_last(_0) != 0.0){
+    j =(int) ArrayDbl_take_last(_2);
+    if(ArrayDbl_take_last(_2) != 0.0){
 
     }
     else{
 
     }
-    t = ArrayDbl_take_last(_0);
-    _2 = t_bar;
-    t_bar = 0.0;
-    x_bar += _2 * y;
-    y_bar += _2 * x;
-    _ad_trip3 =(int) ArrayDbl_take_last(_0);
-    while(_ad_trip3 > 0){
-      _3 = ArrayDbl_take_last(_0);
-      if(_3 == 1){
-        i =(int) ArrayDbl_take_last(_0);
+    t = ArrayDbl_take_last(_2);
+    _4 = _10;
+    _10 = 0.0;
+    _7 += _4 * y;
+    _8 += _4 * x;
+    _11 =(int) ArrayDbl_take_last(_2);
+    while(_11 > 0){
+      _5 = ArrayDbl_take_last(_2);
+      if(_5 == 1){
+        i =(int) ArrayDbl_take_last(_2);
       }
-      else if(_3 == 2){
-        if(ArrayDbl_take_last(_0) != 0.0){
+      else if(_5 == 2){
+        if(ArrayDbl_take_last(_2) != 0.0){
 
         }
         else{
@@ -215,23 +215,23 @@ static double walk_grad(double x, double y, int n, double * x_grad, double * y_g
 
       }
       else{
-        i =(int) ArrayDbl_take_last(_0);
-        s = ArrayDbl_take_last(_0);
-        _2 = s_bar;
-        s_bar = 0.0;
-        s_bar += _2;
-        x_bar += _2 *(double) i * x;
-        x_bar += _2 *(double) i * x;
-        y_bar += _2 * hypot(x, y) *(y < 0.0 ? - 1.0 : 1.0);
-        x_bar += _2 * fabs(y) *(x / hypot(x, y));
-        y_bar += _2 * fabs(y) *(y / hypot(x, y));
-        if(ArrayDbl_take_last(_0) != 0.0){
+        i =(int) ArrayDbl_take_last(_2);
+        s = ArrayDbl_take_last(_2);
+        _4 = _9;
+        _9 = 0.0;
+        _9 += _4;
+        _7 += _4 *(double) i * x;
+        _7 += _4 *(double) i * x;
+        _8 += _4 * hypot(x, y) *(y < 0.0 ? - 1.0 : 1.0);
+        _7 += _4 * fabs(y) *(x / hypot(x, y));
+        _8 += _4 * fabs(y) *(y / hypot(x, y));
+        if(ArrayDbl_take_last(_2) != 0.0){
 
         }
         else{
 
         }
-        if(ArrayDbl_take_last(_0) != 0.0){
+        if(ArrayDbl_take_last(_2) != 0.0){
 
         }
         else{
@@ -239,20 +239,20 @@ static double walk_grad(double x, double y, int n, double * x_grad, double * y_g
         }
 
       }
-      _ad_trip3 = _ad_trip3 - 1;
+      _11 = _11 - 1;
     }
-    i =(int) ArrayDbl_take_last(_0);
-    s = ArrayDbl_take_last(_0);
-    _2 = s_bar;
-    s_bar = 0.0;
+    i =(int) ArrayDbl_take_last(_2);
+    s = ArrayDbl_take_last(_2);
+    _4 = _9;
+    _9 = 0.0;
   }
   else{
 
   }
-  * x_grad = x_bar;
-  * y_grad = y_bar;
-  ArrayDbl_free(_0);
-  return _1;
+  * _0 = _7;
+  * _1 = _8;
+  ArrayDbl_free(_2);
+  return _3;
 }
 
 static double replay(double x, double y, int n){
@@ -264,89 +264,89 @@ static double replay(double x, double y, int n){
   return s * atan2(y, x);
 }
 
-static double replay_grad(double x, double y, int n, double * x_grad, double * y_grad){
-  ArrayDbl _5 = ArrayDbl_new();
-  double _6 = 0.0, _7 = 0.0, _8 = 0.0;
+static double replay_grad(double x, double y, int n, double * _14, double * _15){
+  ArrayDbl _16 = ArrayDbl_new();
+  double _17 = 0.0, _18 = 0.0, _19 = 0.0;
   double s = 0.0;
   int i = 0;
-  int _ad_trip2 = 0;
-  int _ad_total3 = 0;
-  int _ad_blocks4 = 0;
-  int _ad_remaining5 = 0;
-  int _ad_replay6 = 0;
-  double x_bar = 0.0;
-  double y_bar = 0.0;
-  double s_bar = 0.0;
-  ArrayDbl_push(_5, s);
+  int _24 = 0;
+  int _25 = 0;
+  int _26 = 0;
+  int _27 = 0;
+  int _28 = 0;
+  double _21 = 0.0;
+  double _22 = 0.0;
+  double _23 = 0.0;
+  ArrayDbl_push(_16, s);
   s = 0.0;
-  ArrayDbl_push(_5, i);
+  ArrayDbl_push(_16, i);
   i = 0;
-  _ad_total3 = 0;
-  _ad_blocks4 = 0;
+  _25 = 0;
+  _26 = 0;
   for(;  i < n;  i ++){
-    if(_ad_total3 % 4 == 0){
-      ArrayDbl_push(_5, i);
-      ArrayDbl_push(_5, s);
-      _ad_blocks4 = _ad_blocks4 + 1;
+    if(_25 % 4 == 0){
+      ArrayDbl_push(_16, i);
+      ArrayDbl_push(_16, s);
+      _26 = _26 + 1;
     }
-    _ad_total3 = _ad_total3 + 1;
+    _25 = _25 + 1;
     if(i == 2) continue;
     s += x * x *(double) i + fabs(y) * hypot(x, y);
   }
-  ArrayDbl_push(_5, _ad_total3);
-  ArrayDbl_push(_5, _ad_blocks4);
-  _6 = s * atan2(y, x);
-  ArrayDbl_push(_5, 7);
-  goto _9;
-  _9 : _8 = ArrayDbl_take_last(_5);
-  if(_8 == 7){
-    s_bar += atan2(y, x);
-    y_bar += s *(x /(y * y + x * x));
-    x_bar += s * -(y /(y * y + x * x));
-    _ad_blocks4 =(int) ArrayDbl_take_last(_5);
-    _ad_total3 =(int) ArrayDbl_take_last(_5);
-    while(_ad_blocks4 > 0){
-      s = ArrayDbl_take_last(_5);
-      i =(int) ArrayDbl_take_last(_5);
-      _ad_remaining5 = _ad_total3 -(_ad_blocks4 - 1) * 4;
-      _ad_replay6 = 0;
-      _ad_trip2 = 0;
-      while(_ad_replay6 < _ad_remaining5){
-        _ad_replay6 = _ad_replay6 + 1;
-        _ad_trip2 = _ad_trip2 + 1;
+  ArrayDbl_push(_16, _25);
+  ArrayDbl_push(_16, _26);
+  _17 = s * atan2(y, x);
+  ArrayDbl_push(_16, 2);
+  goto _20;
+  _20 : _19 = ArrayDbl_take_last(_16);
+  if(_19 == 2){
+    _23 += atan2(y, x);
+    _22 += s *(x /(y * y + x * x));
+    _21 += s * -(y /(y * y + x * x));
+    _26 =(int) ArrayDbl_take_last(_16);
+    _25 =(int) ArrayDbl_take_last(_16);
+    while(_26 > 0){
+      s = ArrayDbl_take_last(_16);
+      i =(int) ArrayDbl_take_last(_16);
+      _27 = _25 -(_26 - 1) * 4;
+      _28 = 0;
+      _24 = 0;
+      while(_28 < _27){
+        _28 = _28 + 1;
+        _24 = _24 + 1;
         if(i == 2){
-          ArrayDbl_push(_5, i);
+          ArrayDbl_push(_16, i);
           i = i + 1;
-          ArrayDbl_push(_5, 1);
+          ArrayDbl_push(_16, 1);
           continue;
-          ArrayDbl_push(_5, 1.0);
+          ArrayDbl_push(_16, 1.0);
         }
         else{
-          ArrayDbl_push(_5, 0.0);
+          ArrayDbl_push(_16, 0.0);
         }
-        ArrayDbl_push(_5, s);
+        ArrayDbl_push(_16, s);
         s = s +(x * x *(double) i + fabs(y) * hypot(x, y));
-        ArrayDbl_push(_5, i);
+        ArrayDbl_push(_16, i);
         i = i + 1;
-        ArrayDbl_push(_5, 0.0);
+        ArrayDbl_push(_16, 0.0);
       }
-      while(_ad_trip2 > 0){
-        _8 = ArrayDbl_take_last(_5);
-        if(_8 == 1){
-          i =(int) ArrayDbl_take_last(_5);
+      while(_24 > 0){
+        _19 = ArrayDbl_take_last(_16);
+        if(_19 == 1){
+          i =(int) ArrayDbl_take_last(_16);
         }
         else{
-          i =(int) ArrayDbl_take_last(_5);
-          s = ArrayDbl_take_last(_5);
-          _7 = s_bar;
-          s_bar = 0.0;
-          s_bar += _7;
-          x_bar += _7 *(double) i * x;
-          x_bar += _7 *(double) i * x;
-          y_bar += _7 * hypot(x, y) *(y < 0.0 ? - 1.0 : 1.0);
-          x_bar += _7 * fabs(y) *(x / hypot(x, y));
-          y_bar += _7 * fabs(y) *(y / hypot(x, y));
-          if(ArrayDbl_take_last(_5) != 0.0){
+          i =(int) ArrayDbl_take_last(_16);
+          s = ArrayDbl_take_last(_16);
+          _18 = _23;
+          _23 = 0.0;
+          _23 += _18;
+          _21 += _18 *(double) i * x;
+          _21 += _18 *(double) i * x;
+          _22 += _18 * hypot(x, y) *(y < 0.0 ? - 1.0 : 1.0);
+          _21 += _18 * fabs(y) *(x / hypot(x, y));
+          _22 += _18 * fabs(y) *(y / hypot(x, y));
+          if(ArrayDbl_take_last(_16) != 0.0){
 
           }
           else{
@@ -354,23 +354,23 @@ static double replay_grad(double x, double y, int n, double * x_grad, double * y
           }
 
         }
-        _ad_trip2 = _ad_trip2 - 1;
+        _24 = _24 - 1;
       }
-      _ad_total3 = _ad_total3 - _ad_remaining5;
-      _ad_blocks4 = _ad_blocks4 - 1;
+      _25 = _25 - _27;
+      _26 = _26 - 1;
     }
-    i =(int) ArrayDbl_take_last(_5);
-    s = ArrayDbl_take_last(_5);
-    _7 = s_bar;
-    s_bar = 0.0;
+    i =(int) ArrayDbl_take_last(_16);
+    s = ArrayDbl_take_last(_16);
+    _18 = _23;
+    _23 = 0.0;
   }
   else{
 
   }
-  * x_grad = x_bar;
-  * y_grad = y_bar;
-  ArrayDbl_free(_5);
-  return _6;
+  * _14 = _21;
+  * _15 = _22;
+  ArrayDbl_free(_16);
+  return _17;
 }
 
 int main(void){
