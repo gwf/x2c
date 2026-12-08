@@ -210,13 +210,14 @@ module List _bind_function(
   Compiler c, Var return_type, Var function_name, List parameter_values,
   List return_modifiers, Var body) {
   List parameter_list = _bind_parameters(c, parameter_values);
+  function_name = c.evaluate_macro_slot(function_name);
   List declarator = %(
     bind $function_name
       ((fnmod (params @parameter_list)) @return_modifiers)
   );
   List declaration = c.bind_syntax(
     %(declare $return_type (bindings $declarator)), <unit>, c.return_type);
-  if (c.shallow) return _collected_function(c, declaration, body);
+  if (c.shallow) return _collected_function(c, declaration, function_name, body);
   Type type = declaration.type_from_ast();
   if (c.public_bodies &&
       (!type.is_inline() || type.is_static() || c.source_private)) return NULL;
@@ -242,7 +243,7 @@ static List _bind_parameters(Compiler c, List values) {
 /* Collection publishes a constructed function's declaration and keeps its
    body for the full parse. */
 static List _collected_function(
-  Compiler c, List declaration, Var body) {
+  Compiler c, List declaration, Var function_name, Var body) {
   c.record_inline_function(declaration);
   List self_method = NULL;
   match (declaration)
@@ -263,9 +264,8 @@ static List _collected_function(
         declaration = %(declare $type
           (bindings (bind (($owner) $member) $modifiers)));
       }
-      else {
-        /* Renamed locals keep their identity; exact names complete
-           prototypes. */
+      else if (function_name != binding) {
+        /* A supplied binding stays bound. An exact name completes a prototype. */
         Var source;
         if (!c.semantic_binding_facts().try_get(
           %(source-spelling $binding), source) || source == name)
