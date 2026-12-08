@@ -41,14 +41,9 @@ typedef struct NativeScalarAccess {
   NativeScalarStore store;
 } *NativeScalarAccess;
 
-/* The access record for `type` is `_native_scalar_access` followed by each
-   word of `type`, so `(unsigned long)` names
-   `_native_scalar_access_unsigned_long`. */
-meta List _scalar_access_record(Type type) {
-  String name = "_native_scalar_access";
-  foreach (Symbol word in (List) type) name = %"$(name)_$word";
-  return x2c_ident(name);
-}
+/* The record declaration and its lookup entry share a binding per exact type. */
+meta List _scalar_access_record(Type type) =>
+  x2c_binding_for(%(native-scalar-access $type), "access");
 
 meta Symbol _scalar_tag(Type type) => native_scalar_types()[type].list().car();
 

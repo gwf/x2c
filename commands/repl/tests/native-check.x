@@ -165,7 +165,7 @@ static void _prompt_types(ReplSession session) {
           <executed>, NULL);
   _value(session, "inline_value.x;", "int 7");
   String inline_symbols = session.symbol_text("Inline", 0, NULL, 0);
-  _check("struct Inline" in inline_symbols && !("_x2c_gensym" in inline_symbols),
+  _check("struct Inline" in inline_symbols && !("typedef" in inline_symbols),
          "inline tag discovery exposed its private native typedef");
   _check("int x;" in session.info("Inline"),
          "inline tag information omitted its fields");

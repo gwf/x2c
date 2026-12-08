@@ -196,12 +196,14 @@ void terminal_register_exit(void) { atexit(terminal_exit_hook); }
             (piped.stdout, piped.stderr))
     print("piped native stdin stays separate from source", flush=True)
 
-    dumped = run("1+2;\n", ["--dump"], environment)
+    dumped = run("int x=1; x+2;\n", ["--dump"], environment)
     artifact = re.search(r"native artifacts: ([^\n]+)", dumped.stderr)
     require(dumped.returncode == 0 and artifact and "typed:" in dumped.stderr,
             (dumped.stdout, dumped.stderr))
-    require(Path(artifact[1]).is_dir(), artifact[1])
-    print("native dump identifies retained generated artifacts", flush=True)
+    generated = (Path(artifact[1]) / "group.c").read_text()
+    require(re.search(r"static void\s*\*\s*__\d+;", generated), generated)
+    require(re.search(r"__typeof__\([^\n]+\)\s+_\d+\s*=", generated), generated)
+    print("native dump uses file and local names for submission storage", flush=True)
 
     cache = directory / "cache" / "repl"
     cached = dict(environment, X2C_CACHE_DIR=str(cache.parent))

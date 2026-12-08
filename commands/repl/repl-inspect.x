@@ -440,7 +440,7 @@ static int _builtin_value(Compiler c, Type type) {
 static List _render_array(
   Compiler c, Type type, List expression, List output,
   List remaining, int depth) {
-  List index = c.sym.introduce(c.fresh_name("repl_index"));
+  List index = c.sym.introduce(c.fresh_local());
   List position = %(expr (unsigned long long) (ident $index));
   Type element = type.dereference();
   List selected = %(expr $element (index $expression $position));
@@ -501,9 +501,9 @@ static List _render_struct(
   List remaining, int depth) {
   if (!c.sym.field_order(shape)) return _write(output, "<opaque>");
   Array statements = [];
-  List separator = c.sym.introduce(c.fresh_name("repl_separator"));
+  List separator = c.sym.introduce(c.fresh_local());
   List separated = %(expr (int) (ident $separator));
-  List truncation = c.sym.introduce(c.fresh_name("repl_truncated"));
+  List truncation = c.sym.introduce(c.fresh_local());
   List truncated = %(expr (int) (ident $truncation));
   _render_fields(
     c, shape, expression, output, remaining, depth,
@@ -520,7 +520,7 @@ static List _render_struct(
 static List _render_union(
   Compiler c, Type shape, List output, List remaining) {
   Array statements = [];
-  List separator = c.sym.introduce(c.fresh_name("repl_union_separator"));
+  List separator = c.sym.introduce(c.fresh_local());
   List separated = %(expr (int) (ident $separator));
   foreach (List row in c.sym.field_order(shape).cdr()) {
     String name = row.car();
@@ -576,7 +576,7 @@ static List _render_value(
 /** Builds native display code over an already captured typed value. */
 List repl_render(
   Compiler c, Type type, List expression, List output, int depth, int limit) {
-  List bound = c.sym.introduce(c.fresh_name("repl_remaining"));
+  List bound = c.sym.introduce(c.fresh_local());
   List remaining = %(expr (int) (ident $bound));
   List body = _render_value(c, type, expression, output, remaining, depth);
   List writer = c.sym.introduce("repl_inspect_value");
