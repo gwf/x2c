@@ -138,13 +138,6 @@ _x2c_gensym_defer_env_2;
 
 static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3);
 
-typedef struct _x2c_gensym_defer_env_3{
-  const void * _x2c_gensym_defer_capture_3;
-}
-_x2c_gensym_defer_env_3;
-
-static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4);
-
 static Var _x2c_gensym_lambda_0(Var name);
 
 static Var _x2c_gensym_func_adapt_0(Func _x2c_gensym_func_binding_0, const FuncArg * _x2c_gensym_func_argv_0);
@@ -159,6 +152,13 @@ Func x2c_func_shared(FuncAdapter, List);
 
 
 _x2c_gensym_initializer_choice_CDBE555C_0((_x2c_gensym_func_handle_0 = x2c_func_shared(_x2c_gensym_func_adapt_0, _27)))
+typedef struct _x2c_gensym_defer_env_3{
+  const void * _x2c_gensym_defer_capture_3;
+}
+_x2c_gensym_defer_env_3;
+
+static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4);
+
 int x2c_register_builtin_descriptor(Symbol, VarMethods);
 
 void x2c_register_descriptor(String, VarMethods);
@@ -894,7 +894,7 @@ static void _members(Writer * w, Map object, int depth){
                 Var _x2c_gensym_literal_part_9 = String_var(String_join(NULL, cons(String_var(String_new("Var.json")), NULL)));
                 Var _x2c_gensym_literal_part_10 = String_var(String_join(NULL, cons(String_var(String_new("String object key")), NULL)));
                 {
-                  static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/json.x",.function = "_members",.line = 583,.runtime = 1};
+                  static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/json.x",.function = "_members",.line = 582,.runtime = 1};
                   x2c_error_raise_n(& _x2c_gensym_error_site_6, 4477479911782, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_9, Symbol_var(1510312), _x2c_gensym_literal_part_10, Symbol_var(41038), Symbol_var(tag));
                   __builtin_unreachable();
                 }
@@ -925,7 +925,7 @@ static void _members(Writer * w, Map object, int depth){
               Var _x2c_gensym_literal_part_11 = String_var(String_join(NULL, cons(String_var(String_new("Var.json")), NULL)));
               Var _x2c_gensym_literal_part_12 = String_var(String_join(NULL, cons(String_var(String_new("duplicate object name")), NULL)));
               {
-                static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/json.x",.function = "_members",.line = 594,.runtime = 1};
+                static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/json.x",.function = "_members",.line = 593,.runtime = 1};
                 x2c_error_raise_n(& _x2c_gensym_error_site_7, 4372499598, 3, Symbol_var(34096809266140), _x2c_gensym_literal_part_11, Symbol_var(1218550748), _x2c_gensym_literal_part_12, Symbol_var(920394), String_var(text));
                 __builtin_unreachable();
               }
@@ -1022,7 +1022,7 @@ static void _write_double(Buffer out, double number){
     Var _x2c_gensym_literal_part_13 = String_var(String_join(NULL, cons(String_var(String_new("Var.json")), NULL)));
     Var _x2c_gensym_literal_part_14 = String_var(String_join(NULL, cons(String_var(String_new("JSON has no NaN or infinity")), NULL)));
     {
-      static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/json.x",.function = "_write_double",.line = 654,.runtime = 1};
+      static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/json.x",.function = "_write_double",.line = 653,.runtime = 1};
       x2c_error_raise_n(& _x2c_gensym_error_site_8, 245103016899018, 2, Symbol_var(34096809266140), _x2c_gensym_literal_part_13, Symbol_var(1218550748), _x2c_gensym_literal_part_14);
       __builtin_unreachable();
     }
@@ -1081,11 +1081,6 @@ static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
   Buffer_cleanup((*(const Buffer *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_2));
 }
 
-static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4){
-  _x2c_gensym_defer_env_3 * _x2c_gensym_defer_data_3 =(_x2c_gensym_defer_env_3 *) _x2c_gensym_defer_opaque_4;
-  Array_free((*(Array *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_3));
-}
-
 static Var _x2c_gensym_lambda_0(Var name){
   return String_var(Var_str(name));
   ;
@@ -1097,6 +1092,13 @@ static Var _x2c_gensym_func_adapt_0(Func _x2c_gensym_func_binding_0, const FuncA
   Var a0 = x2c_func_value_argument(_x2c_gensym_func_binding_0, _x2c_gensym_func_argv_0, 0, 45156);
   return _x2c_gensym_lambda_0(a0);
   ;
+}
+
+void Array_cleanup(Array);
+
+static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4){
+  _x2c_gensym_defer_env_3 * _x2c_gensym_defer_data_3 =(_x2c_gensym_defer_env_3 *) _x2c_gensym_defer_opaque_4;
+  Array_cleanup((*(Array *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_3));
 }
 
 #undef _x2c_gensym_initializer_choice_CDBE555C_0_expanded
