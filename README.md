@@ -7,8 +7,37 @@ allocation, exceptions, threads, and compile-time macros written in x2c. It
 compiles to C and uses ordinary C compilers and libraries. You can use the
 added features where they help and keep ordinary C elsewhere.
 
-The compiler and runtime are written in x2c. You can read their source, change
-it, and rebuild the language itself.
+## Quickstart
+
+1. Install a release and put `x2c` on your shell's search path. You need a C
+   compiler named `cc`. See the
+   [supported platforms](docs/src/guide/installation.md#supported-platforms).
+
+   ```sh
+   curl -fsSL https://x2c-lang.dev/install.sh | sh
+   export PATH="$HOME/.local/x2c/bin:$PATH"
+   ```
+
+2. Create a project, run its greeting, and run its starter test.
+
+   ```sh
+   x2c new hello && cd hello && x2c run && x2c test
+   ```
+
+   If your installed release creates only the program, save the first
+   [test example](docs/src/guide/testing.md) as `tests/main_test.x` in a new
+   `tests/` directory and run `x2c test` again.
+
+3. Open the native playground to try expressions interactively.
+
+   ```sh
+   x2c repl
+   ```
+
+Try the [browser examples](https://x2c-lang.dev/examples/) to run WebAssembly
+and compare x2c with the generated C source and header side by side. Open the
+[live x2cui demos](https://x2c-lang.dev/demos/) to interact with the WebGL 2
+gallery and stress test.
 
 ## A small example
 
@@ -31,34 +60,25 @@ classes, operators, patterns, macros, and threads. The shorter
 [essentials walkthrough](examples/tours/essentials/) explains the key
 distinctions and gotchas.
 
-## Install a release
+Run `x2c run -q hello.x` to see the greetings. To keep an executable, use
+`x2c build hello.x -o hello`.
 
-x2c runs on macOS 15 or later and on Linux with glibc 2.38 or later, on arm64
-and x86_64, and on Windows through WSL2. It needs a C compiler named `cc`.
-Install the latest release into `~/.local/x2c` and run the example:
+## Command-line tools
 
-```sh
-curl -fsSL https://x2c-lang.dev/install.sh | sh
-export PATH="$HOME/.local/x2c/bin:$PATH"
-x2c run -q hello.x
-```
+The compiler ships ten commands alongside its built-in operations. Use
+`x2c help <command>` for arguments and options.
 
-```text
-Hello, Ada!
-Hello, Grace!
-Hello, Linus!
-```
-
-`run` compiles and executes the program, and `-q` omits the build report.
-To keep an executable instead:
-
-```sh
-x2c build -q hello.x -o hello
-./hello
-```
+| Task | Commands |
+| --- | --- |
+| Start, build, and test a project | `new`, `build`, `test` |
+| Explore libraries and inspect code | `repl`, `graph`, `lint` |
+| Connect an editor | `lsp` |
+| Wrap C headers and manage packages | `bind`, `package` |
+| Check for and install compiler releases | `update` |
 
 ## Build from source
 
+The compiler and runtime are written in x2c.
 A source build needs a GCC- or Clang-compatible C compiler, `ar`, GNU Make,
 Git, and Bash. You do not need an existing x2c compiler: the checkout
 contains generated C for the bootstrap.
@@ -76,11 +96,6 @@ make commands
 commands it runs, such as `x2c new`, `x2c test`, and `x2c repl`. The
 [installation guide](docs/src/guide/installation.md) lists supported
 platforms and covers installing from source, a first project, and upgrades.
-
-`make build-safe` runs `make configure`, which sets this clone's
-`core.hooksPath` to `tools/hooks` if it is unset; that maintainer pre-push
-hook needs Python 3. To remove it, delete the `core.hooksPath` entry from
-`.git/config`.
 
 ## What to explore
 

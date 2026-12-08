@@ -589,15 +589,17 @@ x2c new hello
 cd hello
 x2c run -q            # Hello, world!
 x2c run -q -- Ada     # Hello, Ada!
+x2c test
 ```
 
 In a source checkout, `./x2c` no longer names the compiler after `cd hello`.
 Set `compiler="$PWD/x2c"` in the repository root first, and write
 `"$compiler"` in place of `x2c` after changing directories.
 
-`x2c new` writes `x2c.toml`, `src/main.x`, and `.gitignore`, which ignores
-the default build directory `.x2c-build/`. The manifest has one executable
-target named after the directory:
+`x2c new` writes the program to `src/main.x`, a passing test to
+`tests/main_test.x`, and the default build directory `.x2c-build/` to
+`.gitignore`. The manifest in `x2c.toml` has one executable target named
+after the directory:
 
 ```toml
 [target.hello]
@@ -608,7 +610,7 @@ The directory may be missing or empty; `x2c new .` fills the current empty
 directory. `new` exits with an error for any other existing path and never
 overwrites a file. The target name is the directory's last component and may
 contain letters, digits, `_`, and `-`. `-q` suppresses the
-`x2c: created <dir>` line and the line that names the next command.
+`x2c: created <dir>` line and the next steps.
 
 ## Project manifests
 
@@ -847,22 +849,20 @@ program, including arguments beginning with `@`. The external command owns
 its options and help, so `x2c help <name>` and `x2c <name> --help` run the
 program's `--help`. Built-in commands retain response-file expansion.
 
-`x2c help` lists these commands, in this order:
+`x2c help` groups the installed commands by task:
 
-- `translate`: [Translate to C](#translate-to-c).
-- `build`: [Build native artifacts](#build-native-artifacts).
-- `run`: [Build and run](#build-and-run).
-- `new`: [Start a project](#start-a-project).
-- `script`: [Run a script](#run-a-script).
-- `env`: [Environment](#environment).
-- `install`, `remove`, and `list`: [Packages](#packages); the
-  [Packages chapter](../guide/packages.md) explains packages.
-- `help`: [Help, version, and status](#help-version-and-status).
-- `bind`, `graph`, and `lint`: the sections below.
-- `lsp`: [Language server](#language-server).
-- `package`: [Packages](#packages).
-- `repl`: [Library Playground](../guide/repl.md).
-- `test`: [x2c test](#x2c-test).
+- **Build & Run**. [Translate to C](#translate-to-c) with `translate`,
+  [build](#build-native-artifacts) and [run](#build-and-run) native targets,
+  [create a project](#start-a-project) with `new`, or [run a script](#run-a-script)
+  with `script`.
+- **Develop & Inspect**. Inspect the [environment](#environment) with `env`
+  or get [help](#help-version-and-status). Generate bindings with [`bind`](#x2c-bind),
+  inspect code with [`graph`](#x2c-graph) and [`lint`](#x2c-lint), connect
+  an editor with [`lsp`](#language-server), try the [`repl`](../guide/repl.md),
+  or run [`test`](#x2c-test).
+- **Packages & Updates**. Manage [packages](#packages) with `install`, `remove`,
+  `list`, or `package`. Check for [compiler updates](#compiler-updates)
+  with `update`.
 
 ### x2c bind
 
@@ -1194,6 +1194,10 @@ cc -iquote include/x2c /tmp/x2c-example/foreach.c \
 ```
 
 ## Help, version, and status
+
+`x2c help` lists commands and global options. `x2c help help` prints the
+usage of `help` itself. For a command's options, run `x2c help <command>`
+or `x2c <command> --help`.
 
 `--help` (`-h`) and `--version` (`-V`) write to standard output and return
 `0`. Source, host-tool, and link failures return `1`. Invalid commands,

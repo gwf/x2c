@@ -5,10 +5,14 @@ X2C="$ROOT/builds/0/x2c"
 BUILD=$(mktemp -d "${TMPDIR:-/tmp}/x2c-new-test.XXXXXX")
 trap 'rm -rf "$BUILD"' EXIT HUP INT TERM
 
-# A new project runs as written, and new never writes into a used directory.
+# A new project runs and passes its test. A second new leaves it intact.
 starter="$BUILD/starter/hello"
 "$X2C" new -q "$starter"
 (cd "$starter" && [ "$("$X2C" run -q -- x2c)" = "Hello, x2c!" ])
+[ -f "$starter/tests/main_test.x" ]
+(cd "$starter" && "$X2C" test) >"$BUILD/starter/test.out"
+grep -Fxq 'files: 1 passed, 0 failed; tests: 1 passed, 0 failed' \
+  "$BUILD/starter/test.out"
 cp "$starter/x2c.toml" "$BUILD/starter/x2c.toml.before"
 set +e
 "$X2C" new "$starter" 2>"$BUILD/starter/again.stderr"
@@ -17,7 +21,7 @@ set -e
 [ "$starter_status" = 2 ] || exit 1
 grep -Fq "exists and is not an empty directory" "$BUILD/starter/again.stderr"
 "$X2C" new "$BUILD/next" 2>"$BUILD/next.stderr"
-grep -Fxq "Run 'x2c run' in $BUILD/next to build and run it." \
+grep -Fxq "In $BUILD/next, run 'x2c run' and 'x2c test'." \
   "$BUILD/next.stderr"
 cmp "$BUILD/starter/x2c.toml.before" "$starter/x2c.toml"
 

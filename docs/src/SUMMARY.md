@@ -2,35 +2,48 @@
 
 [The x2c Book](index.md)
 
-# Language guide
+# Getting started
 
 - [Install a Native Compiler](guide/installation.md)
 - [From C to x2c](guide/from-c.md)
 - [What x2c Adds to C Syntax](guide/x2c-syntax-map.md)
+- [Library Playground](guide/repl.md)
+
+# Values and control flow
+
 - [Values and Var](guide/values.md)
 - [Symbols and Atoms](guide/symbols.md)
 - [Strings, Lists, Arrays, and Maps](guide/collections.md)
 - [Pattern Matching](guide/match.md)
 - [Iteration](guide/iteration.md)
-- [Scopes and Lifetime](guide/memory.md)
-- [Contexts and Threads](guide/contexts-and-threads.md)
-- [Explicit Storage Ownership](guide/storage-ownership.md)
-- [Channels](guide/channels.md)
 - [Errors and Cleanup](guide/exceptions.md)
+
+# Memory and concurrency
+
+- [Scopes and Lifetime](guide/memory.md)
+- [Explicit Storage Ownership](guide/storage-ownership.md)
+- [The Region Model](guide/regions.md)
+- [Contexts and Threads](guide/contexts-and-threads.md)
+- [Channels](guide/channels.md)
+
+# Types and compile-time code
+
 - [Protocols](guide/protocols.md)
 - [Classes and System Macros](guide/system-macros.md)
 - [Compile-time Macros](guide/macros.md)
 - [Meta Functions](guide/meta-functions.md)
 - [Generating Code](guide/generating-code.md)
 - [Deriving Record Mappings](guide/deriving-records.md)
+
+# Projects and libraries
+
 - [Testing Your Project](guide/testing.md)
 - [Packages](guide/packages.md)
-- [Load native functions](guide/native-modules.md)
 - [Wrapping a C Library](guide/wrapping-c-libraries.md)
+- [Load native functions](guide/native-modules.md)
 - [Commands and Files](guide/scripting.md)
 - [Time, Random Values, and Encodings](guide/time-random-encodings.md)
 - [Sockets and HTTP](guide/networking.md)
-- [Library Playground](guide/repl.md)
 - [Indentation Syntax](guide/indentation.md)
 - [Programming Idioms](guide/idioms.md)
 
@@ -112,7 +125,6 @@
   - [Automatic Differentiation](guide/autodiff.md)
   - [Training and Inference with torch](guide/torch.md)
   - [Building Interfaces with x2cui](guide/x2cui.md)
-  - [The Region Model](guide/regions.md)
 
 # Compiler internals
 
