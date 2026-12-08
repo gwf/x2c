@@ -8,6 +8,8 @@ imageAlt: Recent orders with customer avatars, payment badges, sortable columns,
 imageWidth: 760
 imageHeight: 560
 links:
+  - label: Live WebGL 2 demos
+    href: /demos/
   - label: Full source
     href: https://github.com/gwf/x2c/blob/main/packages/x2cui/examples/orders.x
   - label: Build from a checkout

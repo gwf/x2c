@@ -9,30 +9,24 @@ title: Concurrently yours.
 ---
 
 ```x2c
-~#include <assert.h>
+#include "task.x"
 
 ~int main(void) {
-  // A bounded channel carries values between worker threads.
-  Channel lines = auto Channel.new(<string>, 4);
-  Map counts = {};
-
-  // Thread.run starts every worker and joins them all before returning.
-  Thread.run([
+  Channel reports = auto Channel.new(<map>);
+  Task.run([
     %!(void) => {
-      foreach (String line in %("tea and cake" "cake and more cake"))
-        lines.send(line);
-      lines.close();
+      Map report = {station: "north", count: 12};
+      reports.send_owned(report);
     },
     %!(void) => {
-      foreach (String line in lines)
-        foreach (String word in line.words()) counts[word] += 1;
+      Map report = reports.receive();
+      printf("%s: %d readings\n", report[<station>], report[<count>]);
     }
-  ]);
-
-~  assert(counts["cake"] == 3 && counts["and"] == 2);
-  printf("cake: %s, tea: %s\n", counts["cake"], counts["tea"]);
+  ], NULL);
 ~  return 0;
 ~}
 ```
 
-Channels connect a producer and consumer. One worker updates the counts, and the caller reads the result after joining. Ownership and communication remain visible in the code.
+These two tasks run on the calling thread. The producer hands its Map to the
+consumer with `send_owned`. With no buffer, the send and receive complete
+together. `Task.run` returns when both tasks finish.
