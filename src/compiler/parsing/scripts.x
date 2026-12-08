@@ -217,7 +217,7 @@ module void _finish_script(Compiler c, List ast) {
 
 static Map _script_locals(Compiler c, List ast, List helper) {
   Map locals = {};
-  foreach (List node in ast) match (node)
+  foreach (List node in ast) match (node) {
     case %(function ? (bind (binding ? "main") ?) ?):
       _name_main_locals(c, node);
     case %(function ? (bind (!quote $helper) ?) (block *items)):
@@ -227,6 +227,7 @@ static Map _script_locals(Compiler c, List ast, List helper) {
             if (binding ~= %(!or (bind (binding ? ?(String name)) ?)
                                (op = (bind (binding ? ?(String name)) ?) ?)))
               locals[name] = 1;
+  }
   return locals;
 }
 
