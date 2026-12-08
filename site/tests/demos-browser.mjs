@@ -5,8 +5,8 @@ import { chromium } from "playwright";
 const site = new URL(process.argv[2]);
 const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
 try {
-  for (const program of ["gallery", "stress"]) {
-    const url = new URL(`demos/${program}/`, site).href;
+  for (const [program, route] of [["gallery", "gallery/app"], ["stress", "stress"]]) {
+    const url = new URL(`demos/${route}/`, site).href;
     const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
     const wasm = page.waitForResponse(response => response.url().endsWith(`/${program}.wasm`));
     await page.goto(url);
@@ -54,6 +54,19 @@ try {
     }
     console.log(`${program}: rendered ${bytes}-byte canvas and three off-screen fallbacks`);
   }
+  // A component page embeds one gallery page and shows its source.
+  const component = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+  await component.goto(new URL("demos/gallery/buttons/", site).href);
+  assert.ok(await component.locator(".source").getByText("page_buttons").count());
+  const frame = component.frameLocator("iframe");
+  await frame.locator("#notice").waitFor({ state: "hidden" });
+  let shown = 0;
+  for (let attempt = 0; attempt < 30 && shown < 15000; attempt++)
+    shown = (await frame.locator("#canvas").screenshot()).length;
+  assert.ok(shown >= 15000, "the buttons page did not render a frame");
+  await component.close();
+  console.log(`buttons: rendered ${shown}-byte canvas beside its source`);
+
   const page = await browser.newPage();
   for (const suffix of ["", "gallery/", "stress/"]) {
     await page.goto(new URL(`secret/${suffix}`, site).href);

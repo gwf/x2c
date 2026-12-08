@@ -318,8 +318,10 @@ int main(int argc, char **argv) {
     alone = true;
   }
 
+  // One page alone may be as narrow as a phone; the sidebar needs room.
   App app = auto App.open(title: "CUI Gallery", width: 1240, height: 820,
-                          min_width: 720, min_height: 480);
+                          min_width: alone ? 320 : 720,
+                          min_height: alone ? 320 : 480);
   while (app.frame()) draw(app.ui());
   return 0;
 }

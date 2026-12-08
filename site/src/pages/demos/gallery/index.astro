@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import { sitePath } from "../../../../site-config.mjs";
+import { galleryGroups, galleryPages } from "../../../lib/x2cui-gallery";
+---
+
+<BaseLayout title="Component gallery | x2c"
+  description="Every x2cui component page running live in the browser, beside the x2c that draws it.">
+  <SiteHeader slot="header" />
+  <section class="landing">
+    <p class="trail"><a href={sitePath("/demos/")}>Demos</a></p>
+    <h1>Component gallery</h1>
+    <p class="lede">{`x2cui draws interfaces from x2c with CUI. Each of these
+      ${galleryPages.length} pages runs live in your browser, compiled to
+      WebAssembly from the same source as the native app, and shows that
+      source beside it.`}</p>
+    <p class="app"><a href={sitePath("/demos/gallery/app/")}>Open the whole
+      gallery as one app <span aria-hidden="true">&rarr;</span></a></p>
+    {galleryGroups.map(group => (
+      <section class="group">
+        <h2>{group.name}</h2>
+        <ul>
+          {group.pages.map(page => (
+            <li>
+              <a href={sitePath(`/demos/gallery/${page.slug}/`)}>
+                <h3>{page.title}</h3>
+                <p>{page.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .landing { max-width: 72rem; margin: auto; padding: clamp(2rem, 6vw, 5rem) 1.5rem; }
+  .trail { margin: 0; font-size: .9rem; color: var(--nav-muted); }
+  .trail a { color: inherit; }
+  h1 { font: 400 clamp(3rem, 7vw, 5.5rem)/1 "Instrument Serif", Georgia, serif; margin: .3rem 0 1rem; }
+  .lede { max-width: 64ch; line-height: 1.6; margin: 0; }
+  .app a { color: var(--red-text); font-weight: 600; }
+  h2 { font: 600 .78rem/1 Archivo, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+       color: var(--nav-muted); margin: 3rem 0 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem;
+       grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  li a { display: block; height: 100%; box-sizing: border-box; padding: 1.1rem 1.2rem;
+         border: 1px solid var(--line); border-radius: 12px; color: inherit; text-decoration: none; }
+  li a:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, .45); }
+  h3 { font: 400 1.7rem/1.1 "Instrument Serif", Georgia, serif; margin: 0 0 .35rem; }
+  li p { margin: 0; font-size: .92rem; line-height: 1.5; color: var(--muted-dark); }
+</style>

@@ -3,28 +3,43 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import { sitePath } from "../../../site-config.mjs";
 
+// A demo without a route is announced but not yet published.
 const demos = [
-  ["gallery", "Component gallery", "Try controls, instruments, drawing tools and voice displays."],
-  ["stress", "Drawing stress test", "Adjust the number of items and compare frame times as the scene redraws."],
+  { route: "gallery", image: "gallery.png", title: "Component gallery",
+    description: "Every x2cui component page running live, beside the x2c that draws it." },
+  { route: "stress", image: "stress.png", title: "Drawing stress test",
+    description: "Adjust the number of items and compare frame times as the scene redraws.",
+    source: "https://github.com/gwf/x2c/blob/main/packages/x2cui/examples/stress.x" },
+  { title: "MDEdit",
+    description: "A Markdown editor written in x2c, as a standalone app and as a component embedded in a web page." },
+  { title: "MSet",
+    description: "An interactive Mandelbrot set explorer written in x2c." },
 ];
 ---
 
-<BaseLayout title="Interactive demos | x2c" description="Run the x2cui component gallery and drawing stress test in your browser.">
+<BaseLayout title="Interactive demos | x2c" description="Run x2cui programs in your browser: the component gallery, the drawing stress test, and more to come.">
   <SiteHeader slot="header" />
   <section class="demos">
     <h1>Interactive demos</h1>
-    <p>The gallery and stress test compile from the same x2cui sources for native
-      and browser builds. The WebAssembly builds use 64-bit memory (Memory64),
+    <p>These programs compile from the same x2c sources for native and browser
+      builds. The WebAssembly builds use 64-bit memory (Memory64),
       JavaScript Promise Integration (JSPI), and WebGL 2 for drawing.</p>
     <div class="demo-grid">
-      {demos.map(([program, title, description]) => (
-        <article>
-          <a href={sitePath(`/demos/${program}/`)}>
-            <img src={sitePath(`/demos/${program}.png`)} alt="" />
-            <h2>{title} <span aria-hidden="true">&rarr;</span></h2>
-          </a>
-          <p>{description}</p>
-          <a href={`https://github.com/gwf/x2c/blob/main/packages/x2cui/examples/${program}.x`}>Read the {program} source</a>
+      {demos.map(demo => (
+        <article class={demo.route ? undefined : "soon"}>
+          {demo.route ? (
+            <a href={sitePath(`/demos/${demo.route}/`)}>
+              <img src={sitePath(`/demos/${demo.image}`)} alt="" />
+              <h2>{demo.title} <span aria-hidden="true">&rarr;</span></h2>
+            </a>
+          ) : (
+            <div>
+              <div class="placeholder"><span>Coming soon</span></div>
+              <h2>{demo.title}</h2>
+            </div>
+          )}
+          <p>{demo.description}</p>
+          {demo.source && <a href={demo.source}>Read the source</a>}
         </article>
       ))}
     </div>
@@ -37,7 +52,9 @@ const demos = [
   h1 { font-size: clamp(3rem, 7vw, 5.5rem); margin: 0; }
   .demos > p { max-width: 68ch; line-height: 1.6; }
   .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem; margin-top: 3rem; }
-  img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #ece8df; }
+  img, .placeholder { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #ece8df; }
+  .placeholder { display: grid; place-items: center; border: 1px dashed var(--line-strong); box-sizing: border-box; }
+  .placeholder span { font: 600 .78rem Archivo, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--nav-muted); }
   a { color: inherit; }
   h2 { font-size: 2rem; margin: .75rem 0 0; }
   article p { margin: .5rem 0; line-height: 1.5; }

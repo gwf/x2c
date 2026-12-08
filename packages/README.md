@@ -169,7 +169,7 @@ runs every standard application for that package.
   interactive rows with `ui.each` and `ui.item`.
   [orders.x](x2cui/examples/orders.x): a sortable table of orders whose
   columns are a Map literal. [gallery.x](x2cui/examples/gallery.x): broad.
-  Browse 31 pages in a window or draw them off screen.
+  Browse 27 pages in a window or draw them off screen.
   The [builder in x2c-ux](https://github.com/gwf/x2c-ux/tree/main/builder) edits a live View by direct
   manipulation. [stress.x](x2cui/examples/stress.x) measures frame rate
   while animating shapes or components.

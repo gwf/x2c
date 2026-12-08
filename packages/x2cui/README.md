@@ -136,7 +136,9 @@ Each CUI component keeps its name. The C calling conventions change:
 - **State** that a component changes is passed by reference, with no `&`:
   a `bool`, an `int`, a `float`, a `cui_date`.
 - **Text** that a component edits is a `TextField`, which holds a buffer of
-  fixed capacity. `field.text()` returns its text as a String, `field.set`
+  fixed capacity. `TextField.new(capacity)` makes an empty one and
+  `TextField.of(text, capacity)` one that starts with text.
+  `field.text()` returns its text as a String, `field.set`
   replaces it, `field.take()` returns the text and clears the field, and
   `field.empty()` tests it.
 - **A list of strings** is a `List`.
@@ -731,11 +733,12 @@ defines it. Run `make check-native` to click that button off screen.
 `examples/gallery.x` is the broader application (`make example`). It is
 a port of CUI's own gallery, `examples/gallery_ui.c` and
 `examples/gallery_more.c` in CUI's source, with each page in a file under
-`examples/gallery/`. The Instruments page adds dot charts, event tracks,
-readouts, and dot displays. Four further pages cover creative controls,
-canvas tools and collaboration, voice displays, and loading patterns.
-`make run-gallery` opens it, and `gallery --shots DIR` draws every page
-off screen.
+`examples/gallery/`. Each page keeps its own state in its file. The
+Instruments page adds dot charts, event tracks, readouts, and dot
+displays. Further pages cover creative controls, voice displays, and
+loading patterns. `make run-gallery` opens it, `gallery --page NAME`
+shows the page NAME (`buttons`, `data-grid`) without the sidebar, and
+`gallery --shots DIR` draws every page off screen.
 
 `examples/stress.x` is an animation load with a displayed frame rate
 (`make run-stress`). It redraws on every frame and animates as many items
@@ -767,7 +770,8 @@ make -C packages/x2cui web-serve  # then open http://127.0.0.1:4399/
 
 `make web` writes `builds/web/gallery.js`, `gallery.wasm`, `stress.js`,
 `stress.wasm`, and `index.html`. `http://127.0.0.1:4399/?stress` opens the
-stress test in place of the gallery. It needs Emscripten. The program is 64-bit WebAssembly and
+stress test in place of the gallery, and `?page=buttons` shows one gallery
+page, as the site's component pages do. It needs Emscripten. The program is 64-bit WebAssembly and
 draws with WebGL 2 through CUI's SDL2 window layer. The browser must
 support 64-bit WebAssembly memory and JavaScript Promise Integration;
 `web/index.html` says so where one is missing.

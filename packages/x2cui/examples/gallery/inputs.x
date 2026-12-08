@@ -14,7 +14,7 @@ static TextField bio = TextField.of(
 static TextField tags = TextField.of("design, c99, native", 256);
 static TextField code = TextField.of("418", 8);
 static int country = 2, language = -1;
-static cui_date due = { 2026, 11, 14 };
+static cui_date due = cui_date.of(year: 2026, month: 11, day: 14);
 static double seats = 3;
 static cui_color brand = CUI_RGB(0x7747ff);
 

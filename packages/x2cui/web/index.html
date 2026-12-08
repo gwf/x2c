@@ -66,7 +66,10 @@
       notice.style.display = "none";
       canvas.focus();
       canvas.addEventListener("pointerdown", () => canvas.focus());
-      await start({ canvas, print: (line) => console.log(line),
+      // `?page=buttons` shows one gallery page without the sidebar.
+      const page = new URLSearchParams(location.search).get("page");
+      await start({ canvas, arguments: page ? ["--page", page] : [],
+                    print: (line) => console.log(line),
                     printErr: (line) => console.error(line) });
     } catch (error) {
       stop("The program stopped: " + error);

@@ -17,12 +17,6 @@ static cui_log_line log_lines[64];
 static char log_text[8 * 1024];
 static cui_log_buffer build_log;
 
-static TextField field(int capacity, String text) {
-  TextField made = TextField.new(capacity);
-  made.set(text);
-  return made;
-}
-
 static void fill_build_log(void) {
   // A line is its level, named as `cui_log_level` names it, and its text.
   List lines = %(
@@ -50,18 +44,19 @@ static void fill_build_log(void) {
 }
 
 static void prepare(void) {
-  title = field(64, "Q3 roadmap");
-  owner = field(64, "Jonas Berg");
-  due = field(64, "End of September");
-  object_name = field(32, "crate_large_02");
-  output_path = field(128, "renders/harbor_####.png");
-  cron = field(64, "30 9 * * 1-5");
-  pattern = field(128, "(?<user>[\\w.]+)@(?<host>[\\w-]+)\\.\\w+");
-  sample = field(1024, "Contact maya.okafor@example.com or "
+  title = TextField.of("Q3 roadmap", 64);
+  owner = TextField.of("Jonas Berg", 64);
+  due = TextField.of("End of September", 64);
+  object_name = TextField.of("crate_large_02", 32);
+  output_path = TextField.of("renders/harbor_####.png", 128);
+  cron = TextField.of("30 9 * * 1-5", 64);
+  pattern = TextField.of("(?<user>[\\w.]+)@(?<host>[\\w-]+)\\.\\w+", 128);
+  sample = TextField.of("Contact maya.okafor@example.com or "
                        "jonas@cui-lib.org for access.\n"
                        "Old address: priya@legacy.net\n"
-                       "Support: help@example.com");
-  url = field(256, "https://api.example.com/v1/orders?status=open&limit=20");
+                       "Support: help@example.com", 1024);
+  url = TextField.of(
+    "https://api.example.com/v1/orders?status=open&limit=20", 256);
   fill_build_log();
 }
 
