@@ -19110,7 +19110,7 @@ __attribute__((noinline, cold)) static void __21521(void){
   __16252 = List_var(__16251);
   __16253 = String_new("src/compiler/compiler.x");
   __16254 = String_var(__16253);
-  __16255 = String_new("bb3712c3");
+  __16255 = String_new("cc8e1a0f");
   __16256 = String_var(__16255);
   __16257 = cons(__16256, NULL);
   __16258 = cons(__16254, __16257);
@@ -22304,7 +22304,7 @@ __attribute__((noinline, cold)) static void __21527(void){
   __19428 = List_var(__19427);
   __19429 = String_new("src/meta-sdk/syntax.x");
   __19430 = String_var(__19429);
-  __19431 = String_new("40eef775");
+  __19431 = String_new("ccbd4cc2");
   __19432 = String_var(__19431);
   __19433 = cons(__19432, NULL);
   __19434 = cons(__19430, __19433);
@@ -22422,7 +22422,7 @@ __attribute__((noinline, cold)) static void __21528(void){
   __19543 = List_var(__19542);
   __19544 = String_new("src/parse/functions.x");
   __19545 = String_var(__19544);
-  __19546 = String_new("1854fa80");
+  __19546 = String_new("acbc7105");
   __19547 = String_var(__19546);
   __19548 = cons(__19547, NULL);
   __19549 = cons(__19545, __19548);
@@ -22563,7 +22563,7 @@ __attribute__((noinline, cold)) static void __21528(void){
   __19684 = List_var(__19683);
   __19685 = String_new("src/protocol/call-helpers.x");
   __19686 = String_var(__19685);
-  __19687 = String_new("074edc53");
+  __19687 = String_new("9871e757");
   __19688 = String_var(__19687);
   __19689 = cons(__19688, NULL);
   __19690 = cons(__19686, __19689);
