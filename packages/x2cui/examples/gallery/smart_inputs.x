@@ -58,7 +58,7 @@ void page_smart_inputs(Ui ui) {
     ui.box (width: 240)
       ui.money_input("amount", amount, label: "Amount", code: "USD");
     ui.box (width: 240)
-      ui.money_input("salary", salary, label: "Salary", symbol: "€",
+      ui.money_input("salary", salary, label: "Salary", symbol: "\xe2\x82\xac",
                      code: "EUR", decimals: -1, hint: "Gross per year");
   }
   section(ui, "Prefix and suffix",
