@@ -253,7 +253,8 @@ static List _emit(DiscardCall &d) {
     ? $!{ $call; @drops return; }
     : $!{ $(d.result) $value = $call; @drops return $value; };
   Type storage = d.exported ? d.result : %(static @(d.result));
-  List helper = _generated_function(d.c, helper_binding,
+  List helper = _generated_function(
+    d.c, helper_binding,
     $!Unit{ $storage $helper_binding(@(d.declarations)) { $body } });
   d.c.add_early(helper);
   List entry = $(helper_binding, d.signature);
