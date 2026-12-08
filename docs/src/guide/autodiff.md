@@ -158,8 +158,9 @@ int main(void) {
 ```
 
 The forward sweep runs the original statements. Every assignment first
-pushes the value it overwrites, an `if` pushes which branch ran, and each
-loop iteration ends by pushing an exit code: zero when the body completed,
+pushes the value it overwrites. An `if` records which branch ran when
+either arm has statements to execute on ordinary reverse replay. Each loop
+iteration ends by pushing an exit code: zero when the body completed,
 or the code of the `break` or `continue` that left it. A `return` pushes
 its own code and jumps to the reverse sweep. The reverse sweep pops in
 mirror order, restoring each overwritten value before accumulating the
