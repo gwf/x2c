@@ -1,7 +1,6 @@
 #pragma once
 
-/*  creative.x -- the gallery's Creative controls page: palettes,
-    proportions, and export choices */
+/*  creative.x -- the gallery's Creative controls page */
 
 #include "state.x"
 import "x2cui" with Colors;

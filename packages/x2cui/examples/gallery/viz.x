@@ -1,9 +1,6 @@
 #pragma once
 
-/*  viz.x -- the gallery's More charts page
-
-    The page makes up its data once, from a seeded generator.
-*/
+/*  viz.x -- the gallery's More charts page */
 
 #include <math.h>
 

@@ -1,9 +1,6 @@
 #pragma once
 
-/*  voice.x -- the gallery's Voice page
-
-    The page makes up its voice levels and plays no audio.
-*/
+/*  voice.x -- the gallery's Voice page */
 
 #include <math.h>
 
