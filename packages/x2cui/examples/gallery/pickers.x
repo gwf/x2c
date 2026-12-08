@@ -77,7 +77,7 @@ void page_pickers(Ui ui) {
       ui.ruler_slider("Height", height, 120, 220, unit: "cm");
       ui.ruler_slider("Temperature", temperature, 10, 30, step: 0.5,
                       major_every: 4, spacing: 14, format: "%.1f",
-                      unit: "°C");
+                      unit: "\xc2\xb0" "C");
     }
     ui.card (width: fill, gap: 6) {
       // The page ignores the result, so the method stands in for the macro.
