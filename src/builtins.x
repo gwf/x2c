@@ -628,7 +628,7 @@ static List _initialized_new(
    value in the active scope. */
 static List _finish_new(
   String owner, List type, List parameters, List body, int copy) {
-  List returned = copy ? $!{ return Scope_memdup(&value, sizeof(value)); }
+  List returned = copy ? $!{ return Scope_memdup(&value, sizeof value); }
                        : $!{ return value; };
   return _default(owner, "new", type, parameters, body.append($(returned)));
 }
@@ -676,7 +676,7 @@ static List _init_arguments(List parameters) {
 
 static List _box(Symbol tag, int heap) {
   if (heap) return $!( Var_new($tag, value) );
-  return $!( Var_box_record($tag, &value, sizeof(value)) );
+  return $!( Var_box_record($tag, &value, sizeof value) );
 }
 
 static List _unbox(String owner, List expression) {
@@ -721,7 +721,7 @@ static List _hash(String owner, int heap, List fields) {
     $(_param($(owner), "value")), body);
 }
 
-/* `hash` is an exact name, so the separately built statements share it. */
+/* Each statement that updates the hash uses the same private binding. */
 static List _fields_hash(List fields) {
   List hash = x2c_binding_fresh("hash");
   Array body = [$!{ unsigned $hash = 0; }];
