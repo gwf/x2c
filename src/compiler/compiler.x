@@ -35,12 +35,12 @@ typedef struct MetaBindings *MetaBindings;
 typedef struct Cpp *Cpp;
 
 /** Describes the `#!` script unit a translation unit was started from: its
-    canonical path, its first line as written, and whether it defines `main`
-    itself. Every compiler of that unit shares one record, so collection sees
+    canonical path, its first line, the generated body function's name,
+    and whether it defines `main` itself. Every compiler of that unit shares one record, so collection sees
     the same script settings the full parse does.
 */
 typedef struct ScriptUnit {
-  String path, shebang;
+  String path, shebang, body_name;
   int defines_main;
 } *ScriptUnit;
 

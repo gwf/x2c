@@ -275,7 +275,7 @@ module List _initializer_macro(Emitter &e, List input, List body) {
     String formatted = e.c.code_pretty_string(tokens, NULL);
     replacement = formatted.rstrip("\n").replace("\n", "\\\n");
   }
-  String key = %"initializer:$(e.c.filename):$(e.native_macros.len())";
+  String key = %"initializer:$(e.c.filename):$(e.fresh_global())";
   String name = e.stable_global(key);
   String expanded = e.stable_global(%"expanded:$key");
   String definition =

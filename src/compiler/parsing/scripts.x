@@ -163,13 +163,17 @@ static void _append_script_main(Compiler c, Array statements) {
   Token first = tokens + statements[0].integer();
   Bytes stream = Bytes.new(sizeof(struct Token));
   stream = stream.append(tokens, kept);
+  c.script.body_name = c.fresh_global();
   Tokenizer template = Tokenizer.new(script_main, <x2c>);
   template.scan();
   _retag_keywords(template);
   for (Token token = template.tokens; token.type != <eof>; token++) {
     if (token.text == "x2c_script_statements")
       stream = _append_runs(stream, tokens, statements);
-    else stream = _append_placed(stream, token, first);
+    else {
+      if (token.text == "x2c_script") token.text = c.script.body_name;
+      stream = _append_placed(stream, token, first);
+    }
   }
   stream = stream.append(eof, 1);
   c.tokenizer.tokens = stream;
@@ -193,8 +197,6 @@ static Bytes _append_placed(Bytes stream, Token token, Token first) {
   placed.col = first.col;
   placed.pos = first.pos;
   placed.len = 0;
-  // The helper binds under a name that no script identifier can spell.
-  if (placed.text == "x2c_script") placed.text = "script body";
   return stream.append(&placed, 1);
 }
 
@@ -203,10 +205,7 @@ static Bytes _append_placed(Bytes stream, Token token, Token first) {
    Report the cause and the `static` spelling that shares the variable. */
 module void _finish_script(Compiler c, List ast) {
   if (c.script.defines_main || c.error_count()) return;
-  List helper = c.sym.lookup(%("script body"), NULL);
-  if (!helper) return;
-  c.set_fact(%(emitted $helper), c.fresh_global());
-  Map locals = _script_locals(c, ast, helper);
+  Map locals = _script_locals(c, ast);
   if (!locals.len()) return;
   foreach (List node in ast)
     if (node ~= %(function ? (bind (binding ? ?(String function)) ?)
@@ -215,12 +214,13 @@ module void _finish_script(Compiler c, List ast) {
       _check_local_uses(c, items, locals);
 }
 
-static Map _script_locals(Compiler c, List ast, List helper) {
+static Map _script_locals(Compiler c, List ast) {
   Map locals = {};
   foreach (List node in ast) match (node) {
     case %(function ? (bind (binding ? "main") ?) ?):
       _name_main_locals(c, node);
-    case %(function ? (bind (!quote $helper) ?) (block *items)):
+    case %(function ? (bind (binding ? ?name) ?) (block *items))
+      if (name == c.script.body_name):
       foreach (List item in items)
         if (item ~= %(at ? (declare ? (bindings *bindings))))
           foreach (List binding in bindings)
