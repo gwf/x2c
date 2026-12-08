@@ -22,7 +22,7 @@ static Contributors contributors = invent_contributors(ROWS);
 static bool selected[ROWS];
 static cui_table_sort sort = cui_table_sort.of(column: 3, descending: true);
 // The rows of `contributors` in the grid's order, and the sort it follows.
-static Array order;
+static Array order = [];
 static cui_table_sort order_sort = cui_table_sort.of(column: -1);
 // A mask of the chosen options for each filter: Engine and Platform.
 static ArrayInt filters = [0b101, 0, 0];
@@ -52,7 +52,7 @@ void page_grid(Ui ui) {
 static void contributor_grid(Ui ui) {
   if (sort.column != order_sort.column ||
       sort.descending != order_sort.descending) {
-    order = sorted_rows(sort);
+    sort_rows();
     order_sort = sort;
   }
   ui.data_grid ("people", ROWS, first, last,
@@ -80,14 +80,14 @@ static void contributor_grid(Ui ui) {
                             "Ctrl+A for all.");
 }
 
-/* The indexes of `contributors` sorted by the clicked column, with rows
-   that tie keeping their order in either direction. */
-static Array sorted_rows(cui_table_sort sort) {
-  Array rows = [];
-  for (int i = 0; i < ROWS; i++) rows.push(i);
+/* Start in contributor order so tied rows keep that order in either
+   direction. */
+static void sort_rows(void) {
+  order.clear();
+  for (int i = 0; i < ROWS; i++) order.push(i);
   Func key = %!(int row) => sort_key(contributors[row], sort.column);
-  return sort.descending ? rows.reverse().sort_by(key).reverse()
-                         : rows.sort_by(key);
+  if (sort.descending) order.reverse().sort_by(key).reverse();
+  else order.sort_by(key);
 }
 
 // The value the grid sorts contributor `c` by in `column`.
