@@ -523,7 +523,7 @@ static List _boxing(Shape &s) {
   Type type = $(owner), pointer = %(* $owner);
   List unboxed = s.heap ? $!( ($type)Var_pointer(value) )
                         : $!( *($pointer)Var_pointer(value) );
-  List returned = $!{ return $(_box(s.tag, s.heap)); };
+  List returned = $!{ return $(_box(s.tag, type, s.heap)); };
   List var_method = _default(
     owner, "var", %("Var"), $(s.parameter), $(returned));
   return $(var_method, _unbox(owner, unboxed));
@@ -628,7 +628,7 @@ static List _initialized_new(
    value in the active scope. */
 static List _finish_new(
   String owner, List type, List parameters, List body, int copy) {
-  List returned = copy ? $!{ return Scope_memdup(&value, sizeof value); }
+  List returned = copy ? $!{ return Scope_memdup(&value, sizeof *($type)0); }
                        : $!{ return value; };
   return _default(owner, "new", type, parameters, body.append($(returned)));
 }
@@ -674,9 +674,9 @@ static List _init_arguments(List parameters) {
 
 // class boxing and comparison
 
-static List _box(Symbol tag, int heap) {
+static List _box(Symbol tag, Type type, int heap) {
   if (heap) return $!( Var_new($tag, value) );
-  return $!( Var_box_record($tag, &value, sizeof value) );
+  return $!( Var_box_record($tag, &value, sizeof($type)) );
 }
 
 static List _unbox(String owner, List expression) {
