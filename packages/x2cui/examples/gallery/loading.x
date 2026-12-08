@@ -5,7 +5,7 @@
 #include "state.x"
 
 static bool grayscale, revealed;
-static float progress = 0.62f;
+static float progress = 0.62;
 static int job = 1;
 
 void page_loading(Ui ui) {
@@ -14,13 +14,13 @@ void page_loading(Ui ui) {
     "Upload" "Download" "Transfer" "Orbit" "Bounce" "Scan" "Pulse" "Spiral" "Plasma");
   ui.row (gap: 24, wrap: true, align: end) {
     for (int k = 0; k < names.len(); k++) ui.column (gap: 8, align: center) {
-      ui.spinner(40, style: (cui_spinner_style) k);
-      ui.muted((String) names[k]);
+      ui.spinner(40, style: k);
+      ui.muted(names[k]);
     }
   }
   section(ui, "Job status", "Switch from Busy to Success or Error to see the transition.");
   ui.segmented("job-state", %("Idle" "Busy" "Success" "Error"), job);
-  ui.status_spinner("job", (cui_status) job, size: 36, keep: true);
+  ui.status_spinner("job", job, size: 36, keep: true);
   section(ui, "Progress and placeholders", "Dots also show progress and a shared loading shimmer.");
   ui.slider("Progress", progress, 0, 1);
   ui.progress(progress, label: "Import", show_value: true, dither: true);
