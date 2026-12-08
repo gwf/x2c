@@ -585,7 +585,7 @@ static List _new(
 
 static List _scalar_new(String owner, Type representation, int heap) {
   List parameters = $(_param(representation, "initial"));
-  List value = x2c_ident("value");
+  List value = _class_local("value");
   List declaration = $!{ $representation $value = initial; };
   return _finish_new(owner, $(owner), parameters, $(declaration), heap);
 }
@@ -598,7 +598,7 @@ static List _positional_new(
     parameters.push(_param(_value_type(field[1]), name));
     arguments.push($!( $(x2c_ident(name)) ));
   }
-  List value = x2c_ident("value");
+  List value = _class_local("value");
   List declaration =
     $!{ $representation $value = { @(arguments.list_free()) }; };
   return _finish_new(
@@ -613,7 +613,7 @@ static List _initialized_new(
   Array parameters = [];
   foreach (List extra in extras)
     parameters.push(_param(extra, %"argument_$(parameters.len())"));
-  List value = x2c_ident("value");
+  List value = _class_local("value");
   List declaration =
     heap ? $!{ $type $value = $(x2c_ident(%"$(owner)_alloc"))(); }
          : $!{ $type $value = { 0 }; };
@@ -723,7 +723,7 @@ static List _hash(String owner, int heap, List fields) {
 
 /* `hash` is an exact name, so the separately built statements share it. */
 static List _fields_hash(List fields) {
-  List hash = x2c_ident("hash");
+  List hash = x2c_binding_fresh("hash");
   Array body = [$!{ unsigned $hash = 0; }];
   foreach (List field in fields)
     body.push(
@@ -868,7 +868,17 @@ static List _value_type(List type) {
   return kept.list_free();
 }
 
-static List _param(Type type, String name) => type.parameter_ast($(name));
+/* Class recipes refer to parameters and the constructor result by their
+   source spelling. Their generated bindings carry private C spellings. */
+static List _class_local(String name) {
+  Compiler c = Compiler.expanding();
+  List binding = c.sym.introduce(name);
+  c.set_fact(%(emitted $binding), c.fresh_local());
+  return binding;
+}
+
+static List _param(Type type, String name) =>
+  type.parameter_ast(_class_local(name));
 
 static List _default(
   String owner, String member, List result, List parameters, List body) =>

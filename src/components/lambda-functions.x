@@ -319,7 +319,7 @@ $rewrite($lambda_expression)
 */
 meta Code lambda_lift(Code node) {
   match (node) case %(expr ?type $($lambda_expression(?body, *params))): {
-    List name = x2c_binding_fresh("lambda");
+    List name = _x2c_binding_global(NULL);
     x2c_place(
       %(unit-support), _lambda_function(name, _lambda_params(params), body));
     return Code.bound(%(expr $type (ident $name)));
@@ -329,11 +329,8 @@ meta Code lambda_lift(Code node) {
 
 // capturing lambdas
 
-/* The name of record field `index`. */
-meta static List _lambda_field(int index) => x2c_ident(%"c$index");
-
-/* The spelling of record field `index`, which names no binding. */
-meta static List _lambda_member(int index) => $(%"c$index");
+/* Capture fields use their ordinal in the record's member namespace. */
+meta static List _lambda_member(int index) => $(%"_$index");
 
 /* A reference stores its address. Records keep their native bytes because
    Var cannot carry them; other captures use their Var representation. */
@@ -365,11 +362,12 @@ meta static Code _lambda_adapter(
   List adapter, List closure, List argv, List lifted, List context,
   List params, List reads, List captures, List declared) {
   Type pointer = %(* const struct $context);
-  Code record = %(expr $pointer (ident ("record")));
+  List local = x2c_binding_fresh("record");
+  Code record = %(expr $pointer (ident $local));
   Array items = [], arguments = [];
   foreach (List read in reads) {
     (Type type, Code value) = read;
-    List name = $(%"a$(items.len())");
+    List name = x2c_binding_fresh("argument");
     (List base, List modifiers) = type.parts();
     items.push(
       %(declare $base (bindings (op = (bind $name $modifiers) $value))));
@@ -386,7 +384,7 @@ meta static Code _lambda_adapter(
       (args (expr ("Func") (ident $closure)))));
   items.push(
     %(declare (const struct $context)
-       (bindings (op = (bind ("record") (*))
+       (bindings (op = (bind $local (*))
                       (expr $pointer (cast $pointer $context_read))))));
   int index = 0;
   foreach (List capture in captures) {
@@ -416,11 +414,11 @@ meta static Code _lambda_adapter(
    The adapter is bound code, so the bridge names it as a typed value. */
 meta static Code _lambda_bridge(
   List bridge, List adapter, List context, Code signature, List types) {
-  List record = x2c_ident("record");
+  List record = x2c_binding_fresh("record");
   Array parameters = [], fields = [];
   foreach (Type type in types) {
     (List base, List modifiers) = type.parts();
-    List field = _lambda_field(fields.len());
+    List field = x2c_binding_fresh("argument");
     parameters.push(%(param $base (bind $field $modifiers)));
     fields.push($!( $field ));
   }
@@ -458,7 +456,7 @@ meta static Code _lambda_value(
      a bridge. */
   String bridge_role = _x2c_public_inline_role("func_from_capture");
   if (bridge_role) {
-    List bridge = x2c_binding_fresh(bridge_role);
+    List bridge = _x2c_binding_global(bridge_role);
     x2c_place(
       %(unit-support),
       _lambda_bridge(bridge, adapter, context, signature, types.list_free()));
@@ -488,11 +486,11 @@ meta Code lambda_closure(Code node) {
   match (node)
     case %(expr ? $($lambda_captured(?body, *captures, *params))): {
       if (params == %((param (void) (bind () ())))) params = NULL;
-      List lifted = x2c_binding_fresh("lambda");
-      List adapter = x2c_binding_fresh("lambda");
+      List lifted = _x2c_binding_global(NULL);
+      List adapter = _x2c_binding_global(NULL);
       List closure = x2c_binding_fresh("lambda_closure");
       List argv = x2c_binding_fresh("lambda_argv");
-      List context = x2c_binding_fresh("lambda_context");
+      List context = _x2c_binding_global(NULL);
       List adapted = Code.func_parameters(
         params, %(expr ("Func") (ident $closure)),
         %(expr (* const "FuncArg") (ident $argv)));

@@ -177,6 +177,7 @@ module void _emit(Emitter &e, List ast) {
     }
     case %(at ?origin ?inner): _at(e, origin, inner);
     case %(placed ?code): _emit(e, code);
+    case %(m-slot ?): _binding(e, e.c.local_binding_for(ast));
     case %(m-all *tests): _joined(e, tests, <"&&">);
     case %(m-any *tests): _joined(e, tests, <"||">);
     case %(m-next ?at ?prior): {

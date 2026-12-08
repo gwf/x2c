@@ -302,20 +302,24 @@ static void _lambda_needed_types(List syntax, Map definitions, Map needed) {
    emitter uses. Named local tags and enumerators retain their bindings. */
 static Code _lambda_type_declaration(Compiler c, Type type, int public) {
   List name = type.cadr();
-  String role = "lambda_type";
-  if (public) role = %"lambda_type_$(Path.identifier_hash(c.filename))";
-  List alias = c.sym.introduce(c.fresh_name(role));
+  List alias = c.sym.introduce(_lambda_type_name(c, public));
   c.set_fact(%(ntype $alias), $(type.car(), name));
   Type base = public ? type : cons(<static>, type);
   Code declaration = %(typedef $base (bindings (bind $alias ())));
   if (name.car() != <gensym>)
-    c.set_fact(%(emitted $name), c.fresh_name(role));
+    c.set_fact(%(emitted $name), _lambda_type_name(c, public));
   if (type.is_enum())
     foreach (List member in type.caddr()) {
       List binding = member.car() == <op> ? member.caddr() : member;
-      c.set_fact(%(emitted $binding), c.fresh_name(%"$(role)_enumerator"));
+      c.set_fact(%(emitted $binding), _lambda_type_name(c, public));
     }
   return Code.bound(declaration);
+}
+
+static String _lambda_type_name(Compiler c, int public) {
+  if (!public) return c.fresh_global();
+  String role = %"lambda_type_$(Path.identifier_hash(c.filename))";
+  return c.stable_global(c.fresh_name(role));
 }
 
 static List _parse_params(Compiler c) =>

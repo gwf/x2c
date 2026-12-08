@@ -110,16 +110,14 @@ List Compiler.wrapper_function(
 }
 
 /** Returns `(declarations arguments)` for a helper that forwards its
-    parameters of `types`: each declaration names a fresh parameter `a0`,
-    `a1`, ..., and each argument reads it. A rest parameter forwards its
+    parameters of `types`: each argument reads its declared parameter. A rest parameter forwards its
     List elements or Map entries with an explicit splice. A helper without
     parameters declares `(void)`, because `()` is unprototyped C.
 */
 List Compiler.forward_parameters(Compiler c, List types) {
   Array declarations = [], arguments = [];
-  int index = 0;
   foreach (Type type in types) {
-    List binding = c.sym.introduce(%"a$(index++)");
+    List binding = c.sym.introduce(c.fresh_local());
     declarations.push(type.parameter_ast(binding));
     Type container = type.rest_container();
     if (container) {
@@ -167,7 +165,7 @@ static String _update_helper(
   /* A direct update stores the member's result through `lhs`; the `op`
      parameter keeps the update ABI of the dynamic path. The postfix form
      adds one and returns the value it read first. */
-  List rhs = c.sym.introduce("rhs");
+  List rhs = c.sym.introduce(c.fresh_local());
   List drops = discard ? $($!{ $(discard.car())($rhs); }) : NULL;
   List update = postfix
     ? $!Unit{
@@ -202,12 +200,11 @@ static Type _update_rhs(Compiler c, Type participant, Type signature) {
   return NULL;
 }
 
-/* The generated helper name for `stem`. An `exported` name ends in the hash
-   of the unit's path, so units whose headers call such helpers link
-   together, as lambda bridges do. */
+/* An exported inline body must reach its unit's helper across translations. */
 static String _helper_name(Compiler c, String stem, int exported) {
-  String name = %"_x2c_gensym_$stem";
-  return exported ? %"$(name)_$(Path.identifier_hash(c.filename))" : name;
+  return exported
+    ? c.stable_global(%"protocol:$(Path.identifier_hash(c.filename)):$stem")
+    : c.fresh_global();
 }
 
 static void _publish_update(Compiler c, List helper, List syntax) {
@@ -249,7 +246,7 @@ static List _emit(DiscardCall &d) {
   String name =
     _helper_name(d.c, %"discard_$(d.stem)_$(d.which)", d.exported);
   List helper_binding = d.c.sym.introduce(name);
-  List value = d.c.sym.introduce("value");
+  List value = d.c.sym.introduce(d.c.fresh_local());
   List call = d.c.bind_syntax(
     $!( $(d.binding)(@(d.arguments)) ), <expression>, d.result);
   List drops = d.discards.list_free();
