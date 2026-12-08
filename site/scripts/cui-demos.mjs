@@ -23,18 +23,21 @@ if (process.argv[2] === "compile") {
   make(["-C", "packages/x2cui", "web"]);
 } else if (process.argv[2] === "install") {
   const shell = await readFile(new URL("index.html", web), "utf8");
-  for (const [program, title, description] of [
-    ["gallery", "x2c component gallery", "Explore controls and instruments drawn by x2cui in WebGL 2."],
-    ["stress", "x2c stress test", "Change the drawing workload and measure frame timing in your browser."]
+  // The gallery app sits under the gallery's pages, which embed it with
+  // `?page=NAME`; the stress test has the route to itself.
+  for (const [program, route, title, description] of [
+    ["gallery", "gallery/app", "x2c component gallery", "Explore controls and instruments drawn by x2cui in WebGL 2."],
+    ["stress", "stress", "x2c stress test", "Change the drawing workload and measure frame timing in your browser."]
   ]) {
-    const directory = new URL(`${program}/`, output);
+    const directory = new URL(`${route}/`, output);
+    const preview = `${"../".repeat(route.split("/").length)}${program}.png`;
     await mkdir(directory, { recursive: true });
     await writeFile(new URL("index.html", directory), shell
       .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
       .replace('<meta name="robots" content="noindex">',
         `<meta name="description" content="${description}">\n` +
-        indexedMetadata(title, description, absoluteSiteUrl(`/demos/${program}/`)))
-      .replace("<body>", `<body data-program="${program}" data-preview="../${program}.png">`));
+        indexedMetadata(title, description, absoluteSiteUrl(`/demos/${route}/`)))
+      .replace("<body>", `<body data-program="${program}" data-preview="${preview}">`));
     for (const suffix of ["js", "wasm"])
       await copyFile(new URL(`${program}.${suffix}`, web),
         new URL(`${program}.${suffix}`, directory));

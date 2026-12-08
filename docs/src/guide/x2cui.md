@@ -154,7 +154,8 @@ ui.dialog_footer () {
 ```
 
 Text that a component edits is a `TextField`, a buffer of fixed capacity
-made by `TextField.new(96)`. `field.text()` returns its text,
+made by `TextField.new(96)`, or by `TextField.of("Maya", 96)` to start
+with text. `field.text()` returns its text,
 `field.take()` returns the text and clears the field, and `field.empty()`
 tests it. `ui.input` returns flags. A flag test is not a component
 option, so it spells the CUI constant:
@@ -379,11 +380,12 @@ to-do list, the mail list, the orders table, and every scene off screen:
   menu. `builds/mail --shot IMAGE.png` draws the inbox.
 - `orders.x` is a table of recent orders with a Map of columns, sorted
   by the header clicked. `builds/orders --shot IMAGE.png` draws it.
-- `gallery.x` has 31 pages, with each page in a file under
+- `gallery.x` has 27 pages, with each page and its state in a file under
   `examples/gallery/`. It ports CUI's gallery and adds an Instruments
   page for dot charts, event tracks, readouts, and dot displays. Further pages
-  cover creative controls, canvas tools, voice displays, and loading patterns.
-  `make -C packages/x2cui run-gallery` opens it, and
+  cover creative controls, voice displays, and loading patterns.
+  `make -C packages/x2cui run-gallery` opens it,
+  `builds/gallery --page buttons` shows one page without the sidebar, and
   `builds/gallery --shots DIR` draws every page.
 - `stress.x` animates as many moving circles or cards as its slider asks
   for and shows the frame rate. `make -C packages/x2cui run-stress` opens
@@ -395,7 +397,9 @@ to-do list, the mail list, the orders table, and every scene off screen:
 
 Run the gallery and stress test in your browser at the
 [public showcase](https://x2c-lang.dev/demos/). Both use the same x2c source
-as the native examples. The browser build needs Emscripten and x2c's browser runtime:
+as the native examples. The
+[component gallery](https://x2c-lang.dev/demos/gallery/) shows each page
+beside its source. The browser build needs Emscripten and x2c's browser runtime:
 
 ```sh
 make wasm-runtime                 # at the repository root, once

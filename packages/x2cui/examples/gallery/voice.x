@@ -1,49 +1,99 @@
 #pragma once
 
-/*  voice.x -- simulated voice levels and interactive playback controls */
+/*  voice.x -- the gallery's Voice page */
 
-#include "state.x"
 #include <math.h>
 
-static float levels[120], clip_position = 0.3f;
-static uint8_t owners[120];
-static cui_voice_note note;
-static bool initialized, muted;
-static int state;
-static double last;
+#include "state.x"
 
-void page_voice(Ui ui, Gallery g) {
-  if (!initialized) {
-    for (int i = 0; i < 120; i++) {
-      levels[i] = 0.15f + 0.75f * fabsf(sinf(i * 0.37f) * cosf(i * 0.13f));
-      owners[i] = i < 60 ? CUI_VOICE_YOU : CUI_VOICE_REPLY;
-    }
-    note = (cui_voice_note){levels, 120, 0, 12, 1, false};
-    initialized = true;
+// The number of levels in a clip.
+enum { CLIP = 120 };
+
+// The session's turns, in the order the segmented control lists them.
+enum { LISTENING, THINKING, SPEAKING };
+
+// A clip of loudness, 0 to 1: you speak the first half, the reply the rest.
+static ArrayFloat levels = speech();
+static ArrayChar owners = halves();
+
+// What the session strip shows while thinking, and while the mic is muted.
+static ArrayFloat silence = flat(CUI_VOICE_SILENT), hush = flat(0);
+
+static cui_voice_note note = cui_voice_note.of(
+  levels: levels, duration: 12, speed: 1);
+static int turn = LISTENING;
+static bool mic_muted;
+static float progress = 0.3;
+
+void page_voice(Ui ui) {
+  play(ui);
+  section(ui, "Voice note", "Play, seek, and change speed. This demo "
+                            "animates levels without playing audio.");
+  ui.voice_note("message", note, width: fill);
+  section(ui, "Voice session", "Choose a state, mute the microphone, "
+                               "or end the simulated session.");
+  ui.segmented("voice-state", %("Listening" "Thinking" "Speaking"), turn);
+  int event = ui.voice_session("session", session_state(), heard(),
+    transcript: "A preview of a spoken conversation.",
+    muted: &mic_muted, you: "You", assistant: "Guide");
+  if (event & CUI_VOICE_SESSION_END) {
+    turn = LISTENING;
+    mic_muted = false;
+    ui.toast("Session ended",
+             description: "The demo is ready to start again.");
   }
+  section(ui, "Waveform",
+          "Click or drag to seek. Focus the strip and use arrow keys.");
+  ui.voice_wave("clip", levels, progress: &progress, owners: owners);
+  ui.muted(%"Position: $((int) (progress * 100))%");
+}
+
+// Moves the note's position on while it plays, as an audio player would.
+static void play(Ui ui) {
+  static double last;
   double now = ui.time();
   if (note.playing) {
-    note.position += last ? (now - last) * note.speed : 0;
-    if (note.position >= note.duration) { note.position = 0; note.playing = false; }
-    ui.request_wakeup(1.0f / 30);
+    if (last) note.position += (now - last) * note.speed;
+    if (note.position >= note.duration) {
+      note.position = 0;
+      note.playing = false;
+    }
+    ui.request_wakeup(1 / 30.0);
   }
   last = now;
-  section(ui, "Voice note", "Play, seek, and change speed. This demo animates levels without playing audio.");
-  ui.voice_note("message", note, width: fill);
-  section(ui, "Voice session", "Choose a state, mute the microphone, or end the simulated session.");
-  ui.segmented("voice-state", %("Listening" "Thinking" "Speaking"), state);
-  cui_voice_state current = muted ? CUI_VOICE_MUTED : state == 1 ? CUI_VOICE_THINKING :
-    state == 2 ? CUI_VOICE_SPEAKING : CUI_VOICE_LISTENING;
-  float session_levels[120];
-  for (int i = 0; i < 120; i++)
-    session_levels[i] = state == 1 ? CUI_VOICE_SILENT : muted ? 0 : levels[i];
-  int event = ui.voice_session("session", current, session_levels,
-    transcript: "A preview of a spoken conversation.",
-    muted: &muted, you: "You", assistant: "Guide");
-  if (event & CUI_VOICE_SESSION_END) {
-    state = 0; muted = false; ui.toast("Session ended", description: "The demo is ready to start again.");
-  }
-  section(ui, "Waveform", "Click or drag to seek. Focus the strip and use arrow keys.");
-  ui.voice_wave("clip", levels, progress: &clip_position, owners: owners);
-  ui.muted(%"Position: $( (int) (clip_position * 100))%");
+}
+
+// What the session says it is doing: the turn, unless the mic is muted.
+static cui_voice_state session_state(void) {
+  if (mic_muted) return CUI_VOICE_MUTED;
+  if (turn == THINKING) return CUI_VOICE_THINKING;
+  if (turn == SPEAKING) return CUI_VOICE_SPEAKING;
+  return CUI_VOICE_LISTENING;
+}
+
+// What the strip hears: no sound while thinking, and none from a muted mic.
+static ArrayFloat heard(void) {
+  if (turn == THINKING) return silence;
+  return mic_muted ? hush : levels;
+}
+
+// Bursts of loudness, like syllables, between 0.15 and 0.9.
+static ArrayFloat speech(void) {
+  ArrayFloat clip = [];
+  for (int i = 0; i < CLIP; i++)
+    clip.push(0.15 + 0.75 * fabs(sin(i * 0.37) * cos(i * 0.13)));
+  return clip;
+}
+
+static ArrayChar halves(void) {
+  ArrayChar voices = [];
+  for (int i = 0; i < CLIP; i++)
+    voices.push(i < CLIP / 2 ? CUI_VOICE_YOU : CUI_VOICE_REPLY);
+  return voices;
+}
+
+static ArrayFloat flat(float level) {
+  ArrayFloat clip = [];
+  for (int i = 0; i < CLIP; i++) clip.push(level);
+  return clip;
 }

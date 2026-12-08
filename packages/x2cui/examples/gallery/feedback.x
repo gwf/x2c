@@ -4,7 +4,7 @@
 
 #include "state.x"
 
-void page_feedback(Ui ui, Gallery g) {
+void page_feedback(Ui ui) {
   section(ui, "Alerts", "Color only when something succeeded, needs "
                         "attention or failed.");
   ui.column (gap: 10) {
@@ -20,14 +20,12 @@ void page_feedback(Ui ui, Gallery g) {
       description: "Missing symbol cui_frame in main.c line 42.",
       tone: danger);
   }
-  ui.box (dir: grid, columns: 2, min_column_width: 260,
-          gap: 16) {
+  ui.box (dir: grid, columns: 2, min_column_width: 260, gap: 16) {
     ui.card (gap: 18) {
       ui.heading("Progress", 4);
-      ui.progress(0.68f, label: "Uploading assets",
-                         show_value: true);
-      ui.progress(0.0f, label: "Indexing", indeterminate: true);
-      ui.meter("Storage", 18.4f, 20, "GB");
+      ui.progress(0.68, label: "Uploading assets", show_value: true);
+      ui.progress(0, label: "Indexing", indeterminate: true);
+      ui.meter("Storage", 18.4, 20, "GB");
       ui.row (gap: 16, wrap: true) {
         ui.spinner(16);
         ui.spinner(22);
@@ -48,8 +46,7 @@ void page_feedback(Ui ui, Gallery g) {
       ui.skeleton(CUI_PCT(60), 12);
     }
   }
-  ui.box (dir: grid, columns: 2, min_column_width: 260,
-          gap: 16) {
+  ui.box (dir: grid, columns: 2, min_column_width: 260, gap: 16) {
     ui.card (gap: 14) {
       ui.heading("Activity", 4);
       ui.timeline_item("Deployed to production",
@@ -67,8 +64,8 @@ void page_feedback(Ui ui, Gallery g) {
     ui.card (gap: 14) {
       ui.heading("Goals", 4);
       ui.row (gap: 24, justify: around) {
-        ui.progress_ring("Onboarding", 0.72f, 104);
-        ui.progress_ring("Quota", 0.35f, 104);
+        ui.progress_ring("Onboarding", 0.72, 104);
+        ui.progress_ring("Quota", 0.35, 104);
       }
     }
   }
@@ -96,7 +93,7 @@ void page_feedback(Ui ui, Gallery g) {
     if (ui.empty_state("No projects yet",
           icon: folder_open,
           description: "A project holds your screens, their builds and "
-                         "who can see them.",
+                       "who can see them.",
           action: "New project"))
       ui.toast("Project created", tone: success);
   }

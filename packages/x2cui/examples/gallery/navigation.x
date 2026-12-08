@@ -4,18 +4,21 @@
 
 #include "state.x"
 
-void page_navigation(Ui ui, Gallery g) {
+static int tab, account_tab, page_index;
+static int step = 1;
+
+void page_navigation(Ui ui) {
   section(ui, "Tabs", "The indicator slides to the active tab.");
   ui.card (gap: 16) {
     List tabs = %("Overview" "Analytics" "Reports" "Settings");
-    ui.tabs("tabs", tabs, g.tab);
+    ui.tabs("tabs", tabs, tab);
     ui.column (gap: 6, pad_y: 4) {
-      String current = tabs[g.tab];
+      String current = tabs[tab];
       ui.label(current);
       ui.secondary("Tabs switch between views of the same thing. Content "
                    "changes in place.");
     }
-    ui.tabs("tabs2", %("Account" "Password" "Billing"), g.tab2,
+    ui.tabs("tabs2", %("Account" "Password" "Billing"), account_tab,
             variant: pill, icons: [user, lock, credit_card]);
   }
   section(ui, "Breadcrumb and pagination", NULL);
@@ -26,17 +29,17 @@ void page_navigation(Ui ui, Gallery g) {
       String crumb = crumbs[c];
       ui.toast(crumb);
     }
-    ui.pagination("pages", g.page_index, 12);
+    ui.pagination("pages", page_index, 12);
   }
   section(ui, "Stepper", NULL);
   ui.card (gap: 18) {
-    ui.stepper(%("Account" "Workspace" "Invite team" "Done"), g.step);
+    ui.stepper(%("Account" "Workspace" "Invite team" "Done"), step);
     ui.row (gap: 8, wrap: true) {
-      if (ui.button("Back", disabled: g.step == 0)) g.step--;
-      if (ui.button(g.step >= 3 ? "Finish" : "Next",
+      if (ui.button("Back", disabled: step == 0)) step--;
+      if (ui.button(step >= 3 ? "Finish" : "Next",
             variant: primary,
             icon_right: arrow_right)) {
-        if (g.step < 3) g.step++;
+        if (step < 3) step++;
         else ui.toast("All set", tone: success);
       }
     }

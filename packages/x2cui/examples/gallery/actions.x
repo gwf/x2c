@@ -4,19 +4,18 @@
 
 #include "state.x"
 
-void page_actions(Ui ui, Gallery g) {
-  static bool fmt[4] = { true, false, false, false };
-  static bool align[3] = { true, false, false };
-  static cui_status save_status = CUI_STATUS_IDLE;
-  static double status_at;
-  static Reactions reactions = Reactions.of([
-    {icon: thumbs_up, count: 12, active: true}, {icon: heart, count: 4},
-    {icon: rocket, count: 7}, {icon: smile, count: 2}]);
-  static int dial_choice = -1;
-  static int theme_mode = -1;
-  static int deleted;
-  static int split_choice = -1;
+static bool fmt[4] = { true }, align[3] = { true };
+static int split_choice = -1, theme_mode = -1, dial_choice = -1;
+static bool deleted;
+static double saved_at = -60;  // the last click on Save changes, long ago
+static Reactions reactions = Reactions.of([
+  {icon: thumbs_up, count: 12, active: true}, {icon: heart, count: 4},
+  {icon: rocket, count: 7}, {icon: smile, count: 2}]);
+static SpeedActions dial_actions = SpeedActions.of([
+  {icon: file_text, label: "New note"},
+  {icon: image, label: "Upload image"}, {icon: mic, label: "Record memo"}]);
 
+void page_actions(Ui ui) {
   section(ui, "Split button",
           "A main action with related actions one click away.");
   ui.row (gap: 12, wrap: true) {
@@ -24,8 +23,7 @@ void page_actions(Ui ui, Gallery g) {
     int r = ui.split_button("Save", items, icon: save,
                             item_icons: [file_text, send, clock]);
     if (r >= 0) split_choice = r;
-    ui.split_button("Export", items, variant: outline,
-                                     icon: download);
+    ui.split_button("Export", items, variant: outline, icon: download);
     if (split_choice >= 0) {
       String choice = split_choice == 0 ? "Saved" : items[split_choice - 1];
       ui.muted(choice);
@@ -46,21 +44,14 @@ void page_actions(Ui ui, Gallery g) {
           "Confirm before destroying, and show the result of work in "
           "place.");
   ui.row (gap: 12, wrap: true) {
-    if (ui.confirm_button("Delete project", icon: trash_2))
-      deleted++;
-    if (ui.status_button("Save changes", save_status,
-          icon: save, success_label: "Saved")) {
-      save_status = CUI_STATUS_BUSY;
-      status_at = ui.time();
-    }
-    double age = ui.time() - status_at;
-    if (save_status == CUI_STATUS_BUSY && age > 1.4) {
-      save_status = CUI_STATUS_SUCCESS;
-      status_at = ui.time();
-    }
-    else if (save_status == CUI_STATUS_SUCCESS && age > 1.6)
-      save_status = CUI_STATUS_IDLE;
-    if (save_status != CUI_STATUS_IDLE) ui.request_redraw();
+    if (ui.confirm_button("Delete project", icon: trash_2)) deleted = true;
+    // Busy for 1.4 seconds after a click, then Saved for 1.6.
+    double age = ui.time() - saved_at;
+    if (ui.status_button("Save changes",
+          age < 1.4 ? busy : age < 3 ? success : idle,
+          icon: save, success_label: "Saved"))
+      saved_at = ui.time();
+    if (age < 3) ui.request_redraw();
     if (deleted) ui.muted("Project deleted");
   }
 
@@ -83,8 +74,7 @@ void page_actions(Ui ui, Gallery g) {
       placement: bottom_start) {
     ui.menu_item("Profile", icon: user, shortcut: "Ctrl P");
     ui.menu_item("Billing", icon: credit_card);
-    ui.menu_item("Settings", icon: settings,
-                             shortcut: "Ctrl ,");
+    ui.menu_item("Settings", icon: settings, shortcut: "Ctrl ,");
     ui.menu_separator();
     ui.menu_item("Log out", icon: log_out);
   }
@@ -113,14 +103,9 @@ void page_actions(Ui ui, Gallery g) {
 
   section(ui, "Speed dial",
           "A floating action button that fans out related actions.");
-  ui.row (gap: 16, align: center,
-          height: 80) {
-    static SpeedActions acts = SpeedActions.of([
-      {icon: file_text, label: "New note"},
-      {icon: image, label: "Upload image"}, {icon: mic, label: "Record memo"}]);
-    int c = ui.speed_dial("dial", acts,
-                          tooltip: "Create");
+  ui.row (gap: 16, align: center, height: 80) {
+    int c = ui.speed_dial("dial", dial_actions, tooltip: "Create");
     if (c >= 0) dial_choice = c;
-    if (dial_choice >= 0) ui.muted(acts[dial_choice].label);
+    if (dial_choice >= 0) ui.muted(dial_actions[dial_choice].label);
   }
 }

@@ -4,7 +4,10 @@
 
 #include "state.x"
 
-void page_buttons(Ui ui, Gallery g) {
+static bool saving;
+static int view, period;
+
+void page_buttons(Ui ui) {
   section(ui, "Variants",
           "One primary action per view. Secondary for everything else.");
   ui.card ()
@@ -42,10 +45,10 @@ void page_buttons(Ui ui, Gallery g) {
           "Loading keeps the label so the layout does not jump.");
   ui.card ()
   ui.row (gap: 8, wrap: true) {
-    if (ui.button(g.loading ? "Saving" : "Save changes",
-          variant: primary, loading: g.loading))
-      g.loading = true;
-    if (ui.button("Reset##loading")) g.loading = false;
+    if (ui.button(saving ? "Saving" : "Save changes",
+          variant: primary, loading: saving))
+      saving = true;
+    if (ui.button("Reset##loading")) saving = false;
     ui.button("Disabled", disabled: true);
     ui.button("Selected", variant: ghost, selected: true,
                           icon: check);
@@ -70,9 +73,9 @@ void page_buttons(Ui ui, Gallery g) {
   section(ui, "Segmented control",
           "A highlight glides to the selected option.");
   ui.card (gap: 16) {
-    ui.segmented("view", %("List" "Board" "Timeline"), g.seg_view,
+    ui.segmented("view", %("List" "Board" "Timeline"), view,
                  icons: [list, layout_dashboard, history]);
-    ui.segmented("range", %("Day" "Week" "Month" "Year"), g.seg_size,
+    ui.segmented("range", %("Day" "Week" "Month" "Year"), period,
                  size: sm);
   }
   section(ui, "Dropdown menu", NULL);
@@ -87,7 +90,7 @@ void page_buttons(Ui ui, Gallery g) {
       ui.menu_separator();
       if (ui.menu_item("Delete", icon: trash_2,
                                  danger: true))
-        g.confirm_open = true;
+        ui.toast("Project deleted", tone: danger, action: "Undo");
     }
     ui.menu ("More actions", icon_only: true,
                              icon: ellipsis) {

@@ -4,22 +4,21 @@
 
 #include "state.x"
 
-void page_disclosure(Ui ui, Gallery g) {
-  static bool banner = true;
-  static bool card1 = true, card2 = false;
-  static CheckSteps steps = CheckSteps.of([
-    {title: "Create your workspace",
-     description: "Pick a name and invite your team.", action: "Create",
-     done: true},
-    {title: "Connect a repository",
-     description: "Link GitHub or GitLab to sync issues and pull requests.",
-     action: "Connect"},
-    {title: "Import your data",
-     description: "Bring tasks over from a CSV or another tool.",
-     action: "Import"},
-    {title: "Turn on notifications",
-     description: "Get pinged when something needs you.", action: "Enable"}]);
-  static int deleted;
+static bool banner = true, billing = true, security, deleted;
+static CheckSteps steps = CheckSteps.of([
+  {title: "Create your workspace",
+   description: "Pick a name and invite your team.", action: "Create",
+   done: true},
+  {title: "Connect a repository",
+   description: "Link GitHub or GitLab to sync issues and pull requests.",
+   action: "Connect"},
+  {title: "Import your data",
+   description: "Bring tasks over from a CSV or another tool.",
+   action: "Import"},
+  {title: "Turn on notifications",
+   description: "Get pinged when something needs you.", action: "Enable"}]);
+
+void page_disclosure(Ui ui) {
   if (ui.banner("CUI 1.1 is out: data grid, kanban and forty new "
                 "components.", banner,
         action: "Read the notes", dismissible: true))
@@ -55,9 +54,9 @@ void page_disclosure(Ui ui, Gallery g) {
     if (ui.confirm_popover("confirm-delete",
           title: "Delete feature/grid?",
           description: "The branch and its 12 commits are removed from "
-                         "the remote.",
+                       "the remote.",
           confirm_label: "Delete branch", danger: true))
-      deleted++;
+      deleted = true;
     if (deleted) ui.muted("Branch deleted");
   }
 
@@ -76,7 +75,7 @@ void page_disclosure(Ui ui, Gallery g) {
 
   section(ui, "Expandable cards", "A header that opens a body with a spring.");
   ui.column (gap: 10) {
-    ui.expandable_card ("Billing", card1,
+    ui.expandable_card ("Billing", billing,
         description: "Pro plan, renews on December 1",
         icon: credit_card, badge: "Active",
         badge_tone: success) {
@@ -85,22 +84,19 @@ void page_disclosure(Ui ui, Gallery g) {
       ui.row (gap: 40, wrap: true) {
         ui.column (gap: 2) {
           ui.muted("This month");
-          ui.text("$84.00", font: display, size: 22,
-                            tabular: true);
+          ui.text("$84.00", font: display, size: 22, tabular: true);
         }
         ui.column (gap: 2) {
           ui.muted("Seats");
-          ui.text("7 of 10", font: display, size: 22,
-                             tabular: true);
+          ui.text("7 of 10", font: display, size: 22, tabular: true);
         }
       }
       ui.row (gap: 8, wrap: true) {
         ui.button("Change plan", size: sm);
-        ui.button("Invoices", size: sm,
-                              variant: ghost);
+        ui.button("Invoices", size: sm, variant: ghost);
       }
     }
-    ui.expandable_card ("Security", card2,
+    ui.expandable_card ("Security", security,
         description: "Two-factor authentication is on",
         icon: shield)
       ui.text("Recovery codes were generated 3 months ago.",
@@ -108,15 +104,11 @@ void page_disclosure(Ui ui, Gallery g) {
   }
 
   section(ui, "Countdown", "Digits roll as the time passes.");
-  {
-    static double target;
-    if (target == 0)
-      target = ui.time() + 2 * 86400 + 5 * 3600 + 42 * 60 + 18;
-    ui.row (gap: 24, align: center) {
-      ui.countdown("launch", target - ui.time());
-      ui.countdown("sale", target - ui.time() - 86400 * 2,
-        compact: true, hide_days: true);
-    }
+  // The launch is two days and 5:42:18 after the first frame.
+  double left = 2 * 86400 + 5 * 3600 + 42 * 60 + 18 - ui.time();
+  ui.row (gap: 24, align: center) {
+    ui.countdown("launch", left);
+    ui.countdown("sale", left - 2 * 86400, compact: true, hide_days: true);
   }
 
   section(ui, "Onboarding checklist", "Progress, with the next step open.");
@@ -131,6 +123,5 @@ void page_disclosure(Ui ui, Gallery g) {
 
   section(ui, "Undo toast", "A draining line shows how long Undo stays.");
   if (ui.button("Archive 3 conversations", icon: archive))
-    ui.toast("3 conversations archived", action: "Undo",
-                                         show_timer: true);
+    ui.toast("3 conversations archived", action: "Undo", show_timer: true);
 }

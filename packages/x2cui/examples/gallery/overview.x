@@ -4,21 +4,24 @@
 
 #include "state.x"
 
-void page_overview(Ui ui, Gallery g) {
+static TextField name = TextField.new(64), email = TextField.new(96);
+static bool weekly;
+
+void page_overview(Ui ui) {
   ui.column (gap: 14, pad_bottom: 8) {
-    ui.heading("Components for C", 1);
+    ui.heading("Components for x2c", 1);
     ui.text("Forms, tables, charts, planning boards and chat pieces that "
-            "draw themselves the same way on Windows, macOS and Linux. "
-            "Every one works from the keyboard.",
+            "draw themselves the same way on macOS, on Linux and in the "
+            "browser. Every one works from the keyboard.",
             color: text_secondary, size: 15);
     ui.row (gap: 8, pad_top: 6, wrap: true) {
       if (ui.button("Browse components",
             variant: primary,
             icon_right: arrow_right))
-        g.page = PAGE_BUTTONS;
+        show_page(PAGE_BUTTONS);
       if (ui.button("Open command palette",
             variant: outline, icon: command))
-        g.palette_open = true;
+        open_palette();
     }
   }
   ui.box (dir: grid, columns: 3, min_column_width: 200,
@@ -36,12 +39,12 @@ void page_overview(Ui ui, Gallery g) {
         ui.heading("Create a workspace", 4);
         ui.secondary("You can invite people once it exists.");
       }
-      ui.input("ov-name", g.name, label: "Name",
+      ui.input("ov-name", name, label: "Name",
                                   placeholder: "Your name");
-      ui.input("ov-email", g.email, label: "Email",
+      ui.input("ov-email", email, label: "Email",
                                     icon: mail,
                                     placeholder: "you@company.com");
-      ui.checkbox("Email me a weekly summary", g.terms);
+      ui.checkbox("Email me a weekly summary", weekly);
       if (ui.button("Create workspace", variant: primary,
                                         full_width: true))
         ui.toast("Workspace created",
