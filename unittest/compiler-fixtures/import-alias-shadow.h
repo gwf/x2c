@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x7EA99A5F__
-#define __GUARD_0x7EA99A5F__
+#ifndef __11276526246520184271
+#define __11276526246520184271
 
 #include "x2c.h"
 #include "geo.h"
@@ -15,4 +15,4 @@ Grid;
 double local_span(void);
 
 
-#endif /* __GUARD_0x7EA99A5F__ */
+#endif /* __11276526246520184271 */

@@ -39,7 +39,7 @@ List Compiler.initializer_native_types(Compiler c, Type type) {
   match (base) {
     case %(!or ((!or ?kind struct union) (gensym ? ?) ?body)
                ((!or ?kind struct union) (!set ?body (fields *)))): {
-      String name = c.fresh_name("initializer_type");
+      String name = c.fresh_scoped();
       definition = $(kind, name, body);
       reference = $(kind, name);
     }
@@ -385,7 +385,7 @@ static List _capture_value(Compiler c, List value, Type type, Array inputs) {
   if (!c.sym.is_var_type(type) && !c.sym.resolve_key(type).scalar())
     return value;
   if (_is_literal(value)) return value;
-  String formal = c.fresh_name("initializer_value");
+  String formal = c.fresh_local();
   inputs.push($(formal, value));
   return %(expr $type $formal);
 }
@@ -405,7 +405,7 @@ static int _is_literal(List value) {
 static List _materialize_mixed_row(
   Compiler c, List original, List source,
   Array converted, Array captured) {
-  String formal = c.fresh_name("initializer_value");
+  String formal = c.fresh_local();
   List placeholder = %(expr $(source.cadr()) $formal);
   List values = converted.list_free();
   List adapted = _adapt_choices(c, source, values, placeholder);
@@ -471,10 +471,10 @@ static List _value_adapter(Compiler c, List source, List converted) {
   List body = converted.search_replace(%(!quote $source), formal);
   List key = %(iadapt $from $result $body), adapter = NULL;
   $adapter.memo(c, key, adapter) {
-    List parameter = c.sym.introduce(c.fresh_name("initializer_arg"));
+    List parameter = c.sym.introduce(c.fresh_local());
     List input = $!($(source.cadr())){ $parameter };
     body = body.search_replace(%(!quote $formal), input);
-    List binding = c.sym.introduce(c.fresh_name("initializer_adapt"));
+    List binding = c.sym.introduce(c.fresh_global());
     c.add_early(
       c.wrapper_function(
         %(static @result), binding, $(from.parameter_ast(parameter)),
@@ -505,7 +505,7 @@ static Var _native_modifier(Compiler c, Var modifier, Var &reused) {
           (sizeof (parens (struct $tag)))));
         return modifier;
       }
-    String name = c.fresh_name("initializer_bound");
+    String name = c.fresh_scoped();
     Type bytes = %((dim $bound) char);
     List field = bytes.declaration_ast(%("bytes"));
     Type declared = %(struct $name (fields $field));

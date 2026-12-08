@@ -14,7 +14,7 @@ void Compiler.reveal_binding(Compiler c, List binding) {
   if (!visible || visible == binding) return;
   if (c.sym.binding_is_local(binding)) {
     if (!(%(emitted $binding) in c.semantic_binding_facts()))
-      c.set_fact(%(emitted $binding), c.fresh_name("binding_shadow"));
+      c.set_fact(%(emitted $binding), c.fresh_local());
     c.respell_captures(binding);
   }
   else if (visible_type && %(automatic $visible) in c.semantic_binding_facts())
@@ -27,7 +27,7 @@ static void _unshadow_visible(Compiler c, List visible, String spelling) {
   foreach (List local in c.sym.unshadow_visible(spelling))
     c.respell_captures(local);
   if (!(%(emitted $visible) in c.semantic_binding_facts()))
-    c.set_fact(%(emitted $visible), c.fresh_name("binding_shadow"));
+    c.set_fact(%(emitted $visible), c.fresh_local());
 }
 
 module int _identifier_needs_resolution(Compiler c, List binding) {

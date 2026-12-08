@@ -177,6 +177,7 @@ module void _emit(Emitter &e, List ast) {
     }
     case %(at ?origin ?inner): _at(e, origin, inner);
     case %(placed ?code): _emit(e, code);
+    case %(m-slot ?): _binding(e, e.c.local_binding_for(ast));
     case %(m-all *tests): _joined(e, tests, <"&&">);
     case %(m-any *tests): _joined(e, tests, <"||">);
     case %(m-next ?at ?prior): {
@@ -369,7 +370,7 @@ static void _label(Emitter &e, Var name) {
 static List _raise(Emitter &e, Ast ast, Var cause, List arguments) {
   List code = _tokens(e, cause);
   List arg_tokens = _commas(_grouped(e, arguments));
-  String site_name = e.fresh_name("error_site");
+  String site_name = e.fresh_local();
   List fields = _site_fields(e);
   List tail = arguments ? %("," @arg_tokens) : NULL;
   List terminal = ast.never_returns()
@@ -385,7 +386,7 @@ static List _raise(Emitter &e, Ast ast, Var cause, List arguments) {
 }
 
 static List _error_site(Emitter &e) {
-  String name = e.fresh_name("error_site");
+  String name = e.fresh_local();
   List fields = _site_fields(e);
   return %("({ static const X2CErrorSite " $name " = {" @fields
            "}; &" $name "; })");
@@ -420,7 +421,7 @@ module void _put_all(Emitter &e, List tokens) {
 static void _cache(Emitter &e, Var id) {
   if (e.held) e.out.push(%(cache $id));
   else if (e.cache_bindings) _ident(e, e.cache_bindings[id]);
-  else _put(e, %"_$id");
+  else _put(e, %"__$id");
 }
 
 /* Emission writes each C token to `e.out` in order, so no token List is

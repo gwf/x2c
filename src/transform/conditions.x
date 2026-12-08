@@ -56,7 +56,7 @@ static List _condition_body(List declarations, List body) {
 }
 
 static List _condition_flag(Compiler c, List &value) {
-  List binding = c.sym.introduce(c.fresh_name("condition"));
+  List binding = c.sym.introduce(c.fresh_local());
   value = %(expr (int) (ident $binding));
   return %(declare (int) (bindings
     (op = (bind $binding ()) (expr (int) (literal (int) "0")))));

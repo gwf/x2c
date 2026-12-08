@@ -2,11 +2,11 @@
 
 #pragma once
 
-#ifndef __GUARD_0x4BC6AA0A__
-#define __GUARD_0x4BC6AA0A__
+#ifndef __14280908588266431662
+#define __14280908588266431662
 
 #include "x2c.h"
 int ordinary_public_value(void);
 
 
-#endif /* __GUARD_0x4BC6AA0A__ */
+#endif /* __14280908588266431662 */

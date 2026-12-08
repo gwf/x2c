@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x6EB63395__
-#define __GUARD_0x6EB63395__
+#ifndef __9739761955074087763
+#define __9739761955074087763
 
 #include "x2c.h"
 #include <stdio.h>
@@ -14,4 +14,4 @@ int independent(void);
 int main(void);
 
 
-#endif /* __GUARD_0x6EB63395__ */
+#endif /* __9739761955074087763 */

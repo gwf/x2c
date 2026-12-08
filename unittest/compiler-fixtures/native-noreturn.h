@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x7AF884A1__
-#define __GUARD_0x7AF884A1__
+#ifndef __13501152305789083291
+#define __13501152305789083291
 
 #include "x2c.h"
 #include <unistd.h>
@@ -12,4 +12,4 @@ _Noreturn void posix_exit_terminal(void);
 int main(void);
 
 
-#endif /* __GUARD_0x7AF884A1__ */
+#endif /* __13501152305789083291 */

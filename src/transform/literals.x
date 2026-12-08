@@ -29,7 +29,7 @@ List Compiler.call_in_order(Compiler c, List callee, List arguments) {
   }
   Array declarations = [], arguments_out = [];
   foreach (List value in converted)
-    arguments_out.push(_sequenced(c, value, "protocol_arg", declarations));
+    arguments_out.push(_sequenced(c, value, declarations));
   converted.free();
   Macro called = $called;
   List call = c.rebuild_expression(
@@ -38,9 +38,9 @@ List Compiler.call_in_order(Compiler c, List callee, List arguments) {
 }
 
 static List _sequenced(
-  Compiler c, List value, String stem, Array declarations) {
+  Compiler c, List value, Array declarations) {
   Type type = value.cadr();
-  List temporary = c.sym.introduce(c.fresh_name(stem));
+  List temporary = c.sym.introduce(c.fresh_local());
   declarations.push(
     c.rebuild_statement($!{ $type $temporary = $value; }).cadr());
   return $!($type){ $temporary };
@@ -181,7 +181,7 @@ static List _ordered_parts(Compiler c, Array values, Array orders) {
   for (int i = 0; i < count; i++)
     if ((int) orders[i])
       values[i] = _sequenced(
-        c, _passed_as(values[i], %("Var")), "literal_part", declarations);
+        c, _passed_as(values[i], %("Var")), declarations);
   return declarations.list_free();
 }
 
@@ -277,7 +277,7 @@ module List _map_tail(Compiler c, Array items) {
   Macro called = $called;
   Array declarations = [];
   foreach (List part in parts) {
-    List value = _sequenced(c, part, "map_part", declarations);
+    List value = _sequenced(c, part, declarations);
     merged = merged
       ? c.rebuild_expression(%("Map"), called(merge, $(merged, value)))
       : value;

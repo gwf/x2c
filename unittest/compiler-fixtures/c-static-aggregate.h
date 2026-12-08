@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x3B5F69A4__
-#define __GUARD_0x3B5F69A4__
+#ifndef __9772176095902508448
+#define __9772176095902508448
 
 #include "x2c.h"
 #include <stdio.h>
@@ -24,4 +24,4 @@ extern struct Shared shared;
 int main(void);
 
 
-#endif /* __GUARD_0x3B5F69A4__ */
+#endif /* __9772176095902508448 */

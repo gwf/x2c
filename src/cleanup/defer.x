@@ -83,12 +83,12 @@ static List _callable_defer(Compiler c, List body, List finalizer) {
   List env_binding = NULL, env_local = NULL;
   List records = d.records.list_free();
   if (records) {
-    env_binding = c.sym.introduce(c.fresh_name("defer_env"));
-    env_local = c.sym.introduce(c.fresh_name("defer_data"));
+    env_binding = c.sym.introduce(c.fresh_global());
+    env_local = c.sym.introduce(c.fresh_local());
     c.add_early(_defer_environment(c, env_binding, records));
   }
-  List opaque = c.sym.introduce(c.fresh_name("defer_opaque"));
-  List callback = c.sym.introduce(c.fresh_name("defer_cleanup"));
+  List opaque = c.sym.introduce(c.fresh_local());
+  List callback = c.sym.introduce(c.fresh_global());
   String env_name = env_local ? Ast.binding_spelling(env_local) : NULL;
   List rewritten = env_name
     ? _rewrite_captures(d, finalizer, env_name) : finalizer;
@@ -133,7 +133,7 @@ static void _capture(DeferCaptures &d, List binding) {
     d.unsupported = 1;
     return;
   }
-  List field = c.sym.introduce(c.fresh_name("defer_capture"));
+  List field = c.sym.introduce(c.fresh_local());
   d.captures[binding] = field;
   d.records.push($(binding, stored_type, field));
 }

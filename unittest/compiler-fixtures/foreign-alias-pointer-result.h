@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x4D5A243D__
-#define __GUARD_0x4D5A243D__
+#ifndef __13539688588749104809
+#define __13539688588749104809
 
 #include "x2c.h"
 #include <string.h>
@@ -19,4 +19,4 @@ _Static_assert(_Generic(& strstr, char *(*)(const char *, const char *) : 1, def
 #define Text_find strstr
 int main(void);
 
-#endif /* __GUARD_0x4D5A243D__ */
+#endif /* __13539688588749104809 */

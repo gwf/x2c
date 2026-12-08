@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x85DDE9F0__
-#define __GUARD_0x85DDE9F0__
+#ifndef __10150190889189369562
+#define __10150190889189369562
 
 #include "x2c.h"
 #include "c-linkage-values-include.h"
@@ -19,4 +19,4 @@ int scale(int value);
 int main(void);
 
 
-#endif /* __GUARD_0x85DDE9F0__ */
+#endif /* __10150190889189369562 */

@@ -305,9 +305,9 @@ static void _collect_walk_calls(
     }
     /* foreach over a List copies the collection into this local before its
        cursor loop, so the copy's initializer is the walked value. */
-    case %(op = (bind (binding ? ?spelling) ?) ?collection): {
+    case %(op = (bind (!set ?binding (binding ? ?)) ?) ?collection): {
       List root = _walk_argument_root(collection);
-      if (root && spelling.str().startswith("_x2c_gensym_macro_object_"))
+      if (root && %(foreach-object $binding) in compiler.semantic_binding_facts())
         calls.push(
           %(foreach $(project_location(compiler, path, origin)) $root));
     }
@@ -2878,6 +2878,7 @@ int main(int argc, char **argv) {
   inputs.sort();
   CliRequest request = xcalloc(1, sizeof(struct CliRequest));
   request.command = <translate>;
+  request.source_facts = verb == "walks";
   request.include_dirs = options["I"];
   if (libraries)
     request.include_dirs =

@@ -411,7 +411,7 @@ static List _catch_cases(Compiler c) {
 /* A template's handler is its own local, like any it declares. */
 static List _catch_handle(Compiler c) =>
   c.macro_holes ? c.macro_introduced_name("error_handler")
-                : c.sym.introduce(c.fresh_name("error_handler"));
+                : c.sym.introduce(c.fresh_local());
 
 static List _catch_arm(Compiler c, int &is_default, List handle) {
   Token start = c.token;
@@ -750,7 +750,7 @@ static List _capture_temporaries(Compiler c, List types, Array locals) {
   Array declarations = [];
   foreach (List row in types)
     if (row ~= %(?name ?type)) {
-      String temporary = c.fresh_name("match_value");
+      String temporary = c.fresh_local();
       declarations.push(
         _capture_declaration(
           c, %("Var"), temporary, %(expr () (ident ($name))), 1));

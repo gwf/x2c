@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x02325D60__
-#define __GUARD_0x02325D60__
+#ifndef __16103135597811899914
+#define __16103135597811899914
 
 #include "x2c.h"
 #include "geo.h"
@@ -11,4 +11,4 @@
 int main(void);
 
 
-#endif /* __GUARD_0x02325D60__ */
+#endif /* __16103135597811899914 */

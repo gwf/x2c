@@ -229,8 +229,8 @@ static List _lower_landing(Walk &w, Var code, List rows) {
   List exits = NULL;
   foreach (List row in rows)
     match (row) {
-      case %(new-name ?token ?(String role)):
-        parts[token] = _region_binding(c, role);
+      case %(new-name ?token ?):
+        parts[token] = _region_binding(c);
       case %(outer ?token ?node):
         parts[token] = Code.lowered(%(seq $(_rewrite(w, node))));
       case %(exits ?token ?statements):
@@ -254,7 +254,7 @@ static List _lower_defer(
   Walk &w, List body, List env, List callback, List records) {
   Compiler c = w.c;
   c.needs_exception = 1;
-  List record = _region_binding(c, "defer_record");
+  List record = _region_binding(c);
   List cleanup = _defer_cleanup(c, record);
   return c.bind_syntax(
     $!{ {
@@ -346,7 +346,7 @@ static Array _expression_blocks(List expression) {
 /* Save the returned value before cleanup runs, since cleanup may change the
    state the expression read. */
 static List _return_value(Walk &w, List expression, List cleanup) {
-  List binding = _region_binding(w.c, "return_value");
+  List binding = _region_binding(w.c);
   Type type = w.c.return_type;
   List declaration =
     w.c.rebuild_statement($!{ $type $binding = $expression; }).cadr();
@@ -426,8 +426,8 @@ static void _report_at(Walk &w, int origin, String message, List note) {
 /* Introduce a name this pass owns. The emitted declaration spells this
    binding, so the record a region pushes and the record its exits leave are
    one name by construction. */
-module List _region_binding(Compiler c, String role) =>
-  c.sym.introduce(c.fresh_name(role));
+module List _region_binding(Compiler c) =>
+  c.sym.introduce(c.fresh_local());
 
 /* Binds `code` with each token `parts` maps replaced. A template's
    definition holds none, so only the values it applies are searched. */

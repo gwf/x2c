@@ -51,6 +51,13 @@ meta List _x2c_operator_row(Symbol op) {
   return NULL;
 }
 
+/* A file-scope helper. An external helper in a public inline body supplies
+   the role returned below; a unit-private helper passes NULL. */
+meta List _x2c_binding_global(String stable_role);
+
+/* The binding that names a compiler-owned local with this semantic key. */
+meta List _x2c_local_binding_for(Var key);
+
 /* Returns `role` for a support function with external linkage when the
    function being lowered is public inline, whose body its header
    publishes, or NULL for any other function. The role carries the hash of

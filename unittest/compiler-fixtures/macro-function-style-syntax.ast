@@ -43,18 +43,16 @@
      (op = (bind (binding 5 "result") ()) (expr (int) (literal (int) "0")))))) 
   (at 15 
    (declare (int) 
-    (bindings 
-     (op = (bind (binding 6 "_x2c_gensym_macro_temporary_0") ()) 
-      (expr (int) (literal (int) "5")))))) 
+    (bindings (op = (bind (binding 6 "_0") ()) (expr (int) (literal (int) "5")))))) 
   (at 16 
    (stmnt 
     (expr (int) 
      (op = (expr (int) (ident (binding 5 "result"))) 
-      (expr (int) (ident (binding 6 "_x2c_gensym_macro_temporary_0"))))))) 
+      (expr (int) (ident (binding 6 "_0"))))))) 
   (at 18 
    (declare (int) 
     (bindings 
-     (op = (bind (binding 7 "_x2c_gensym_macro_temporary_1") ()) 
+     (op = (bind (binding 7 "_1") ()) 
       (expr (int) 
        (op + (expr (int) (ident (binding 5 "result"))) 
         (expr (int) (literal (int) "1")))))))) 
@@ -62,7 +60,7 @@
    (stmnt 
     (expr (int) 
      (op = (expr (int) (ident (binding 5 "result"))) 
-      (expr (int) (ident (binding 7 "_x2c_gensym_macro_temporary_1"))))))) 
+      (expr (int) (ident (binding 7 "_1"))))))) 
   (at 24 
    (stmnt 
     (expr () 

@@ -2,12 +2,12 @@
 
 #pragma once
 
-#ifndef __GUARD_0xE9A4DD81__
-#define __GUARD_0xE9A4DD81__
+#ifndef __14248177598562299551
+#define __14248177598562299551
 
 #include "x2c.h"
 #include "geo.h"
 double diagonal(double x, double y);
 
 
-#endif /* __GUARD_0xE9A4DD81__ */
+#endif /* __14248177598562299551 */

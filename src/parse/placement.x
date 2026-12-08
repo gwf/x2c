@@ -308,7 +308,7 @@ static int _complete(List syntax, List result) {
    definition into each emitted declaration. Variable storage stays outside. */
 static Type _share_declaration_type(
   Compiler c, Type base, Array output) {
-  List name = c.sym.introduce(c.fresh_name("declaration_type"));
+  List name = c.sym.introduce(c.fresh_local());
   Type value = base.declared();
   List alias =
     c.bind_syntax($!{ typedef $value $name; }, <block>, c.return_type);

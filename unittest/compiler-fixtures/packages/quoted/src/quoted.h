@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x96DA4B32__
-#define __GUARD_0x96DA4B32__
+#ifndef __13302815858940205508
+#define __13302815858940205508
 
 #include "x2c.h"
 typedef struct quoted__Field{
@@ -19,4 +19,4 @@ static inline size_t quoted__room(quoted__Field field){
 }
 
 
-#endif /* __GUARD_0x96DA4B32__ */
+#endif /* __13302815858940205508 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xEB67B464__
-#define __GUARD_0xEB67B464__
+#ifndef __10940498550398698542
+#define __10940498550398698542
 
 #include "x2c.h"
 extern int file_object_counter;
@@ -19,4 +19,4 @@ double file_object_scale(double factor);
 int main(void);
 
 
-#endif /* __GUARD_0xEB67B464__ */
+#endif /* __10940498550398698542 */

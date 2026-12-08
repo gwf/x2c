@@ -2,12 +2,12 @@
 
 #pragma once
 
-#ifndef __GUARD_0x6894E294__
-#define __GUARD_0x6894E294__
+#ifndef __17836392776054910086
+#define __17836392776054910086
 
 #include "x2c.h"
 #include "delegatebox.h"
 int imported_delegate(delegatebox__Box value);
 
 
-#endif /* __GUARD_0x6894E294__ */
+#endif /* __17836392776054910086 */

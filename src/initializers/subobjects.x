@@ -160,7 +160,7 @@ static List _capture_index(Compiler c, List index, List &reference) {
     return index;
   }
   Type type = index.cadr();
-  List binding = c.sym.introduce(c.fresh_name("initializer_index"));
+  List binding = c.sym.introduce(c.fresh_scoped());
   c.sym.bind_identity(NULL, binding, type.declaration_ast(binding));
   Type native = %(enum ((op = $binding $index)));
   reference = $!($type){ $binding };

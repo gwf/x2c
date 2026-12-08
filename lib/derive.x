@@ -455,7 +455,7 @@ static macro Unit $derive.export(Type $type) {
 
 static macro Unit $derive.box(Type $type, Name $unbox) {
   Var $type.var($type value) =>
-    Var.box_record($var.tag($type), &value, sizeof(value));
+    Var.box_record($var.tag($type), &value, sizeof($type));
   $type Var.$unbox(Var value) => *(($type *) value.pointer());
   protocol Var($type);
 }

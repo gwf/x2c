@@ -393,7 +393,7 @@ static List _bind_for(
 /* Binds each catch arm's pattern names in a scope of its own. */
 static List _bind_catchcases(Compiler c, Var arms, List handler) {
   List handle = handler ? handler.car().list()
-    : c.sym.introduce(c.fresh_name("error_handler"));
+    : c.sym.introduce(c.fresh_local());
   /* The lowering declares the handle after its readers bind, so they keep
      its identity rather than reading a template local's source spelling. */
   c.set_fact(%(type $handle), %("ErrorHandler"));
@@ -629,13 +629,13 @@ static int _declares_binders(List body, List bindings) {
     case %(!or (match *) (catchcases *)): continue;
     case %(call "x2c_error_catch_capture" (args ? (expr ? (literal ? ?n)))):
       read[%(catch $n)] = 1;
-    case %(?(String slot)): read[slot] = 1;
+    case %(m-slot ?index): read[index] = 1;
   }
   int index = 0;
   foreach (List binding in bindings) {
-    String slot = Compiler.match_capture_name(binding.car(), index);
-    String n = %"$(index++)";
-    if (!(slot in read || %(catch $n) in read)) return 0;
+    String n = %"$index";
+    if (!(index in read || %(catch $n) in read)) return 0;
+    index++;
   }
   return 1;
 }

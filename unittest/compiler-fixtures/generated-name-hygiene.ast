@@ -118,8 +118,7 @@
                        (ident (binding 20 "Symbol_var"))) 
                  (args (expr ("Symbol") 
                         (literal ("Symbol") "invariant" invariant))))) 
-          (nil)))) (block (at 10 (block))))) 
-     (binding 21 "_x2c_gensym_error_handler_0")) 
+          (nil)))) (block (at 10 (block))))) (binding 21 "_0")) 
     ())) 
   (at 12 
    (declare (int) 

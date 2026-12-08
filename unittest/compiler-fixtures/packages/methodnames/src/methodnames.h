@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xD36B088C__
-#define __GUARD_0xD36B088C__
+#ifndef __13188947433387752040
+#define __13188947433387752040
 
 #include "x2c.h"
 typedef struct methodnames__Value{
@@ -13,9 +13,9 @@ methodnames__Value;
 
 int methodnames__Value_read(methodnames__Value value);
 
-int methodnames__Value_read(methodnames__Value _x2c_gensym_macro_value_0);
+int methodnames__Value_read(methodnames__Value _0);
 
 int methodnames__Value_direct(methodnames__Value value);
 
 
-#endif /* __GUARD_0xD36B088C__ */
+#endif /* __13188947433387752040 */

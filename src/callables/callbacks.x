@@ -173,7 +173,7 @@ static List _publish_typed(Callback &cb, Type spelling) {
   Compiler c = cb.c;
   List key = %(tadapt $(cb.source_binding) $(cb.target)), binding = NULL;
   $adapter.memo(c, key, binding) {
-    binding = c.sym.introduce(c.fresh_name("callback_adapt"));
+    binding = c.sym.introduce(c.fresh_global());
     List function = _function(cb, binding);
     c.set_fact(%(function $binding), 1);
     c.add_early(function);
@@ -197,7 +197,7 @@ static List _function(Callback &cb, List binding) {
 
 static List _publish_lambda(Callback &cb) {
   Compiler c = cb.c;
-  List binding = c.sym.introduce(c.fresh_name("lambda_adapt"));
+  List binding = c.sym.introduce(c.fresh_global());
   c.add_early(_function(cb, binding));
   return _func_bound(cb.target, binding);
 }

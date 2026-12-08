@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x18D00FB4__
-#define __GUARD_0x18D00FB4__
+#ifndef __12524764223484991216
+#define __12524764223484991216
 
 #include "x2c.h"
 typedef struct Box{
@@ -11,29 +11,29 @@ typedef struct Box{
 }
 * Box;
 
-Box Box_new(int field_v);
+Box Box_new(int _1);
 
 Box Box_alloc(void);
 
-void Box_free(Box value);
+void Box_free(Box _0);
 
-void Box_cleanup(Box value);
+void Box_cleanup(Box _0);
 
-Var Box_var(Box value);
+Var Box_var(Box _0);
 
-Box Var_box(Var value);
+Box Var_box(Var _3);
 
-int Box_equal(Box left, Box right);
+int Box_equal(Box _4, Box _5);
 
-unsigned Box_hash(Box value);
+unsigned Box_hash(Box _6);
 
-Buffer Box_write_str(Box value, Buffer out);
+Buffer Box_write_str(Box _7, Buffer _8);
 
-String Box_str(Box value);
+String Box_str(Box _9);
 
-Buffer Box_write_repr(Box value, Buffer out);
+Buffer Box_write_repr(Box _10, Buffer _11);
 
-String Box_repr(Box value);
+String Box_repr(Box _12);
 
 typedef Array Values;
 
@@ -57,4 +57,4 @@ typedef struct Later{
 Later;
 
 
-#endif /* __GUARD_0x18D00FB4__ */
+#endif /* __12524764223484991216 */

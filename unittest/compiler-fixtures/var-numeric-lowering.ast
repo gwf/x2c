@@ -412,7 +412,7 @@
           (at 76 
            (stmnt 
             (expr (int) (postfix ++ (expr (int) (ident (binding 44 "branch")))))))))))) 
-     (binding 55 "_x2c_gensym_error_handler_0")) 
+     (binding 55 "_0")) 
     (at 79 
      (block 
       (at 78 

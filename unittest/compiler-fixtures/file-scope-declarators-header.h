@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x641CD85C__
-#define __GUARD_0x641CD85C__
+#ifndef __10189108324239454784
+#define __10189108324239454784
 
 #include "x2c.h"
 extern int c1, c2;
@@ -15,4 +15,4 @@ int bump(void);
 int main(void);
 
 
-#endif /* __GUARD_0x641CD85C__ */
+#endif /* __10189108324239454784 */

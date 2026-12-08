@@ -159,11 +159,17 @@ static List _meta_provider_entry(Compiler c, String canonical) {
   return entry;
 }
 
+/** Assigns the same exported C spelling to a meta function in its provider
+    group and every group that calls it. */
+void Compiler.name_meta_function(
+  Compiler c, List binding, int index, String name) {
+  c.set_fact(%(emitted $binding), c.stable_global(%"meta:$(index):$name"));
+}
+
 static void _name_meta_provider(
   Compiler c, String name, int index) {
   if ($(name) in c.sym.file_statics()) return;
   if (name in c.native_meta && c.bind_native_meta(name)) return;
   List binding = c.sym.lookup($(name), NULL);
-  if (binding)
-    c.set_fact(%(emitted $binding), %"_x2c_gensym_meta_group_$(index)_$name");
+  if (binding) c.name_meta_function(binding, index, name);
 }

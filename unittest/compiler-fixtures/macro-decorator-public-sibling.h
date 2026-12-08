@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x6E438CAB__
-#define __GUARD_0x6E438CAB__
+#ifndef __12374284352447178049
+#define __12374284352447178049
 
 #include "x2c.h"
 extern int preserved_public;
@@ -11,4 +11,4 @@ extern int preserved_public;
 extern int added_public;
 
 
-#endif /* __GUARD_0x6E438CAB__ */
+#endif /* __12374284352447178049 */

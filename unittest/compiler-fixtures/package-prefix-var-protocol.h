@@ -2,12 +2,12 @@
 
 #pragma once
 
-#ifndef __GUARD_0xE6CAFA9B__
-#define __GUARD_0xE6CAFA9B__
+#ifndef __13172932665923596161
+#define __13172932665923596161
 
 #include "x2c.h"
 #include "geo.h"
 double geo__roundtrip_norm(double x, double y);
 
 
-#endif /* __GUARD_0xE6CAFA9B__ */
+#endif /* __13172932665923596161 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xA58CC385__
-#define __GUARD_0xA58CC385__
+#ifndef __18054651783487187779
+#define __18054651783487187779
 
 #include "x2c.h"
 int counted_answer(void);
@@ -13,4 +13,4 @@ int counted_other(void);
 int main(void);
 
 
-#endif /* __GUARD_0xA58CC385__ */
+#endif /* __18054651783487187779 */

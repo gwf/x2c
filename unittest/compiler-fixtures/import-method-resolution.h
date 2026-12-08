@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xA237A7CA__
-#define __GUARD_0xA237A7CA__
+#ifndef __17421626311791162662
+#define __17421626311791162662
 
 #include "x2c.h"
 #include "geo.h"
@@ -17,4 +17,4 @@ int other_vec(Var value);
 int local_vec(Packed value);
 
 
-#endif /* __GUARD_0xA237A7CA__ */
+#endif /* __17421626311791162662 */

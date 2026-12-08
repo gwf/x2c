@@ -119,7 +119,7 @@ static List _auto_native_type(Compiler c, Type type, List value) {
       type = type.dereference();
       value = %(expr $type (op * $value));
     }
-    List alias = c.sym.introduce(c.fresh_name("inferred_type"));
+    List alias = c.sym.introduce(c.fresh_local());
     c.set_fact(%(ntype $alias), base);
     value = %(expr $type
       (commas (expr (int) (literal (int) "0")) $value));

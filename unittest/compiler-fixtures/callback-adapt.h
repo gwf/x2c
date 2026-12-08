@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xC7BA8BF4__
-#define __GUARD_0xC7BA8BF4__
+#ifndef __9471708285891020518
+#define __9471708285891020518
 
 #include "x2c.h"
 typedef String(* StringCallback)(Var);
@@ -24,4 +24,4 @@ Callbacks;
 int main(void);
 
 
-#endif /* __GUARD_0xC7BA8BF4__ */
+#endif /* __9471708285891020518 */

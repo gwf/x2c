@@ -354,8 +354,7 @@ static List _thunk(
   Map erased = a.bindings.copy();
   foreach (String variable in a.variables.keys()) erased[variable] = %("Var");
   Type target = _substitute_signature(template, a.variables, erased);
-  String participant_name = a.participant.car().str().lower();
-  String name = a.c.fresh_name(%"proto_$(participant_name)_$member");
+  String name = a.c.fresh_global();
   return %(thunk $(a.c.sym.introduce(name)) $target);
 }
 
@@ -365,7 +364,7 @@ static List _descriptor(ProtocolAdapters &a) {
   String name = a.c.unprefixed(a.participant.car().str());
   if (!tag) name = name.lower();
   List methods =
-    a.c.sym.introduce(a.c.fresh_name("protocol_methods"));
+    a.c.sym.introduce(a.c.fresh_global());
   Symbol area = a.central_initializer ? <protocol> : <prepare>;
   return $(
     methods, name, a.participant.var_tag(), area, @(tag ? $(tag) : NULL));

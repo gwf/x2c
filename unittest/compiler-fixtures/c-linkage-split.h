@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xC0971362__
-#define __GUARD_0xC0971362__
+#ifndef __17709363687371830366
+#define __17709363687371830366
 
 #include "x2c.h"
 #include <stdio.h>
@@ -13,4 +13,4 @@ int scale(int value);
 int main(void);
 
 
-#endif /* __GUARD_0xC0971362__ */
+#endif /* __17709363687371830366 */

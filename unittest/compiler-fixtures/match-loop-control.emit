@@ -1,20 +1,20 @@
 #include "x2c.h"
 int main(void){
-  List break_inputs = _6;
+  List break_inputs = __6;
   int matched = 0, after = 0;
   {
     Var item;
-    List _x2c_gensym_macro_object_0 = break_inputs;
-    List _x2c_gensym_macro_cursor_0 = _x2c_gensym_macro_object_0;
-    Var _x2c_gensym_macro_cursor_output_0;
-    while(List_try_next(_x2c_gensym_macro_object_0, &(_x2c_gensym_macro_cursor_0), &(_x2c_gensym_macro_cursor_output_0))){
-      item = _x2c_gensym_macro_cursor_output_0;
+    List _3 = break_inputs;
+    List _4 = _3;
+    Var _5;
+    while(List_try_next(_3, &(_4), &(_5))){
+      item = _5;
       {
         List value = Var_list_payload(item);
         {
-          List _x2c_gensym_match_expr_0 = value;
+          List _12 = value;
           switch(0){
-            default:{List _x2c_gensym_match_at_0, _x2c_gensym_match_at_1, _x2c_gensym_match_at_2; if(_x2c_gensym_match_expr_0 &&(Var_is(_x2c_gensym_match_expr_0 -> car, 806120) &&(_x2c_gensym_match_at_0 = Var_list_payload(_x2c_gensym_match_expr_0 -> car), 1)) && _x2c_gensym_match_at_0 && _x2c_gensym_match_at_0 ->car.u64 == 9224497936761619414ULL && !(_x2c_gensym_match_at_1 = _x2c_gensym_match_at_0 ->cdr) && !(_x2c_gensym_match_at_2 = _x2c_gensym_match_expr_0 ->cdr)){{
+            default:{List _13, _14, _15; if(_12 &&(Var_is(_12 -> car, 806120) &&(_13 = Var_list_payload(_12 -> car), 1)) && _13 && _13 ->car.u64 == 9224497936761619414ULL && !(_14 = _13 ->cdr) && !(_15 = _12 ->cdr)){{
               matched ++;
               break;
             }
@@ -29,22 +29,22 @@ int main(void){
     }
 
   }
-  List continue_inputs = _19;
+  List continue_inputs = __19;
   int visited = 0, accepted = 0;
   {
     Var item;
-    List _x2c_gensym_macro_object_1 = continue_inputs;
-    List _x2c_gensym_macro_cursor_1 = _x2c_gensym_macro_object_1;
-    Var _x2c_gensym_macro_cursor_output_1;
-    while(List_try_next(_x2c_gensym_macro_object_1, &(_x2c_gensym_macro_cursor_1), &(_x2c_gensym_macro_cursor_output_1))){
-      item = _x2c_gensym_macro_cursor_output_1;
+    List _9 = continue_inputs;
+    List _10 = _9;
+    Var _11;
+    while(List_try_next(_9, &(_10), &(_11))){
+      item = _11;
       {
         List value = Var_list_payload(item);
         visited ++;
         {
-          List _x2c_gensym_match_expr_1 = value;
+          List _16 = value;
           switch(0){
-            default:{List _x2c_gensym_match_at_3, _x2c_gensym_match_at_4, _x2c_gensym_match_at_5; if(_x2c_gensym_match_expr_1 &&(Var_is(_x2c_gensym_match_expr_1 -> car, 806120) &&(_x2c_gensym_match_at_3 = Var_list_payload(_x2c_gensym_match_expr_1 -> car), 1)) && _x2c_gensym_match_at_3 && _x2c_gensym_match_at_3 ->car.u64 == 9224497936762886752ULL && !(_x2c_gensym_match_at_4 = _x2c_gensym_match_at_3 ->cdr) && !(_x2c_gensym_match_at_5 = _x2c_gensym_match_expr_1 ->cdr)){continue;
+            default:{List _17, _18, _19; if(_16 &&(Var_is(_16 -> car, 806120) &&(_17 = Var_list_payload(_16 -> car), 1)) && _17 && _17 ->car.u64 == 9224497936762886752ULL && !(_18 = _17 ->cdr) && !(_19 = _16 ->cdr)){continue;
             break;}}
           }
 

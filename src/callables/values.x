@@ -112,7 +112,7 @@ static List _direct_func_handle(
       c, "x2c_func_shared", constructor_type);
     if (!constructor || !constructor_type)
       $fail.callable_shared(c, source_type);
-    handle = c.sym.introduce(c.fresh_name("func_handle"));
+    handle = c.sym.introduce(c.fresh_global());
     List value = _func_call(
       c, %("Func"), _func_bound(constructor_type, constructor),
       $(_func_bound(%("FuncAdapter"), adapter), signature));
@@ -174,7 +174,7 @@ static List _indirect_func_lift(
   List bridge = NULL;
   $adapter.memo(c, key, bridge) {
     bridge = _func_bridge_binding(c, "func_from_pointer");
-    List parameter = c.sym.introduce(c.fresh_name("func_pointer"));
+    List parameter = c.sym.introduce(c.fresh_local());
     List parameters = %(
       params $(pointer_type.parameter_ast(parameter))
     );
@@ -195,7 +195,7 @@ static List _indirect_func_lift(
 
 static List _func_bridge_binding(Compiler c, String stem) {
   String hash = Path.identifier_hash(c.filename);
-  return c.sym.introduce(c.fresh_name(%"$(stem)_$hash"));
+  return c.sym.introduce(c.stable_global(c.fresh_name(%"$(stem)_$hash")));
 }
 
 static List _func_bridge_call(
@@ -222,7 +222,7 @@ static List _indirect_func_value(
   if (!constructor || !constructor_type)
     $fail.callable_context(c, pointer_type);
 
-  List context = c.sym.introduce(c.fresh_name("func_pointer_context"));
+  List context = c.sym.introduce(c.fresh_local());
   List declaration = _func_context_declaration(
     c, context_type, context, expression);
   String field_name = Ast.binding_spelling(context_field);
@@ -261,8 +261,8 @@ static List _build_indirect_func_adapter(
   if (!_adapter_helper(c, "Func_context", context_helper_type) ||
       !context_helper_type)
     $fail.callable_native_context(c, diagnostic_type, pointer_type);
-  List fn_binding = c.sym.introduce(c.fresh_name("func_binding"));
-  List context_local = c.sym.introduce(c.fresh_name("func_pointer_context"));
+  List fn_binding = c.sym.introduce(c.fresh_local());
+  List context_local = c.sym.introduce(c.fresh_local());
   List context_declaration = _context_local(
     c, context_type, context_local, fn_binding);
   String field_name = Ast.binding_spelling(field_binding);
@@ -291,9 +291,9 @@ static List _context_local(
 static void _func_pointer_context(
   Compiler c, Type pointer_type, String &context_name,
   List &field_binding) {
-  context_name = c.fresh_name("func_pointer_context");
+  context_name = c.fresh_global();
   List context_binding = c.sym.introduce(context_name);
-  field_binding = c.sym.introduce(c.fresh_name("func_pointer"));
+  field_binding = c.sym.introduce(c.fresh_local());
   List field = c.rebuild_statement($!{ $pointer_type $field_binding; }).cadr();
   c.add_early(c.capture_environment(context_binding, $(field)));
 }

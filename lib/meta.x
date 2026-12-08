@@ -371,15 +371,15 @@ meta String Type.reverse_name(String base, String participant);
 */
 meta List x2c_ident(String spelling);
 
-/** Returns a new binding the compiler names from `role`, as it names its
-    own generated declarations, so that code a meta function places can
+/** Returns a new binding for the identifier role `role`, so that code
+    a meta function places can
     declare it and its result can refer to it. Fails the expansion when
     `role` is not an identifier.
 */
 meta List x2c_binding_fresh(String role);
 
 /** Returns the binding the unit gave `key`, or the first time a new one
-    the compiler names from `role`, so that code placed once for `key` and
+    for `role`, so that code placed once for `key` and
     each result that refers to it agree. Fails the expansion when `role`
     is not an identifier.
 */
