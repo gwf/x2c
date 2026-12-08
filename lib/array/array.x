@@ -567,9 +567,8 @@ meta Code _container_binary(Type element, String operation, Code a, Code b) {
 
 /* A new boxed family uses handle identity for Map keys. */
 meta Code _container_identity(String name, Symbol tag) {
-  List binding = x2c_ident(%"_box_identity_$(name)");
   return $!Unit{
-    static int $binding = (x2c_register_tagged_descriptor(
+    static int registered = (x2c_register_tagged_descriptor(
       $tag, $name, (VarMethods){
         .equal = Var_fallback_equal, .hash = Var_fallback_hash,
         .compare = Var_fallback_compare }), 1);
@@ -635,7 +634,7 @@ meta List _packed_array(String name, Type element, List options, int builtin) {
     methods.push(_container_call("array.packed.views", types));
   if (boxed) {
     List unbox = x2c_ident(name.lower());
-    List prepare = x2c_ident(%"_prepare_$(name)_export");
+    List prepare = x2c_binding_for(%(array-export $name), "prepare");
     if (kind == <string> || kind == <var> || kind == <record>) {
       List args = $(family, element, prepare, kind == <string>);
       methods.push(_container_call("array.packed.prepared", args));

@@ -180,7 +180,7 @@ List x2c_binding_fresh(String role) {
   _require_expansion("x2c_binding_fresh");
   if (!role.is_identifier()) $fail.meta_sdk_binding_role(role);
   Compiler c = active.expander;
-  return c.sym.introduce(c.fresh_name(role));
+  return c.sym.introduce(c.fresh_local());
 }
 
 /** Implements `x2c_binding_for`, declared in `lib/meta.x`. */
@@ -189,18 +189,50 @@ List x2c_binding_for(Var key, String role) {
   if (!role.is_identifier()) $fail.meta_sdk_binding_role(role);
   Compiler c = active.expander;
   List binding = NULL;
-  $adapter.memo(c, %(binding $key), binding)
-    binding = c.sym.introduce(c.fresh_name(role));
+  $adapter.memo(c, %(binding $key), binding) {
+    int exported = 0;
+    if (c.enclosing(<function>) ~= %(function ?(Type type) *))
+      exported = type.is_inline() && !type.is_static();
+    String spelling = exported
+      ? c.stable_global(%("meta-binding" $(Compiler.portable_path(
+          c.canonical_path(c.filename))) $key).repr())
+      : c.fresh_global();
+    if (exported) c.names.issued++;
+    binding = c.sym.introduce(spelling);
+  }
   return binding;
 }
 
-/** Returns a fresh binding whose spelling starts with `stem`. */
+/** Allocates a file-scope helper. An external inline helper supplies a
+    unit-specific role; repeated uses of that role get distinct names. */
+List _x2c_binding_global(String stable_role) {
+  Compiler c = active.expander;
+  if (!stable_role) return c.sym.introduce(c.fresh_global());
+  String key = %"inline:$stable_role";
+  int count = c.names.counters.getdefault(key, 0);
+  c.names.counters[key] = count + 1;
+  c.names.issued++;
+  return c.sym.introduce(c.stable_global(%"$key:$count"));
+}
+
+/** Returns the local binding associated with `key` in this unit. */
+List Compiler.local_binding_for(Compiler c, Var key) {
+  List binding = NULL;
+  $adapter.memo(c, %(local-binding $key), binding)
+    binding = c.sym.introduce(c.fresh_local());
+  return binding;
+}
+
+/** The local binding a lowering and its emitter share for `key`. */
+List _x2c_local_binding_for(Var key) =>
+  active.expander.local_binding_for(key);
+
+/** Returns a fresh local binding for a built-in macro. */
 Var MetaContext.fresh_binding(String stem) {
   _require_expansion("_x2c.name.unique");
   if (!stem.is_identifier())
     $fail.meta_sdk_unique_stem(stem);
-  String spelling = active.expander.fresh_name(%"macro_$stem");
-  return active.expander.sym.introduce(spelling);
+  return active.expander.sym.introduce(active.expander.fresh_local());
 }
 
 /** Implements `Code.body`, declared in `lib/meta.x`. */

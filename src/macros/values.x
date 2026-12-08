@@ -337,8 +337,8 @@ static Map _code_effects(Compiler c, Var effects) {
             $name $(c.freeze_declaration_syntax(shape))
             $(c.freeze_declaration_syntax(holes))), c.token);
       }
-      case %(new-name ?token ?(String role)):
-        replacements[token] = c.sym.introduce(c.fresh_name(role));
+      case %(new-name ?token (!is ? type string)):
+        replacements[token] = c.sym.introduce(c.fresh_local());
       case %(cleanup ?token ?placed): {
         replacements[token] = placed;
         c.needs_exception = 1;

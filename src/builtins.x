@@ -264,6 +264,8 @@ static int _valid_outputs(List outputs) {
    output per value. A reference parameter takes the object itself; a
    pointer takes its address. */
 static List _with_cursor(Foreach &f, List spec) {
+  Compiler c = Compiler.expanding();
+  if (c.source_facts) c.set_fact(%(foreach-object $(f.object)), 1);
   List function = spec[0], cursor_type = spec[1], types = spec[2];
   int by_reference = spec.len() > 3;
   List outputs = types.map(

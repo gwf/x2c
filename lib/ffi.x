@@ -85,7 +85,7 @@ macro Unit $ffi.box(Type $name, Name $unbox) {
 
 meta List _ffi_handle_methods(
   String name, Type native, Code release, List boxing) {
-  List args = $($(name), native, release, x2c_ident(%"_ffi_drop_$name"));
+  List args = $($(name), native, release, x2c_binding_for(%(ffi-drop $name), "drop"));
   List result = $("x2c.template", "ffi.methods", args);
   if (!boxing) return result;
   if (boxing.len() != 1 || Code.value(boxing.car()) != 1)

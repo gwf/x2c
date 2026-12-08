@@ -31,6 +31,8 @@ Map x2c_meta_definition_hashes(void) {
     `lib/compiler-meta.x` to the built-in targets `rows`.
 */
 void Compiler.add_sdk_targets(Map rows) {
+  rows["_x2c_binding_global"] = (Func) _x2c_binding_global;
+  rows["_x2c_local_binding_for"] = (Func) _x2c_local_binding_for;
   rows["_x2c_literal_list"] = (Func) MetaContext.literal_list;
   rows["_x2c_native_rows"] = (Func) _native_rows;
   rows["_x2c_declared_rows"] = (Func) _declared_targets;
