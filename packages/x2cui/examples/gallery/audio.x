@@ -5,7 +5,7 @@
 #include "state.x"
 #include <math.h>
 
-void page_audio(Ui ui, Gallery g) {
+void page_audio(Ui ui) {
   static float cutoff = 1800, res = 0.3f, attack = 12, pan = 0.15f;
   static float faders[6] = { -4, -9, 0, -15, -6, -2 };
   static int tick;

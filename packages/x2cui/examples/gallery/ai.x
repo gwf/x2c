@@ -11,7 +11,7 @@ static void prepare(void) {
   draft = TextField.new(512);
 }
 
-void page_ai(Ui ui, Gallery g) {
+void page_ai(Ui ui) {
   static bool ready = false;
   if (!ready) {
     prepare();

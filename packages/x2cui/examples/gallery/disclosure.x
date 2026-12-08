@@ -4,7 +4,7 @@
 
 #include "state.x"
 
-void page_disclosure(Ui ui, Gallery g) {
+void page_disclosure(Ui ui) {
   static bool banner = true;
   static bool card1 = true, card2 = false;
   static CheckSteps steps = CheckSteps.of([

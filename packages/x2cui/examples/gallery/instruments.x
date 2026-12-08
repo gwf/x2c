@@ -11,7 +11,7 @@ static DotSeries traffic;
 static ArrayDbl starts = [8, 10.75, 14.25];
 static int selected = 1;
 
-void page_instruments(Ui ui, Gallery g) {
+void page_instruments(Ui ui) {
   static bool ready = false;
   if (!ready) {
     traffic = DotSeries.of([]);

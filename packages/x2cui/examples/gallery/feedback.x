@@ -4,7 +4,7 @@
 
 #include "state.x"
 
-void page_feedback(Ui ui, Gallery g) {
+void page_feedback(Ui ui) {
   section(ui, "Alerts", "Color only when something succeeded, needs "
                         "attention or failed.");
   ui.column (gap: 10) {

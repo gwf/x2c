@@ -65,7 +65,7 @@ static void cmp_textures_free(cui_ctx *context, void *data) {
   ui.image_destroy(tx.after);
 }
 
-void page_social(Ui ui, Gallery g) {
+void page_social(Ui ui) {
   static int likes[3] = { 12, 3, 0 };
   static bool liked[3] = { true, false, false };
   static int slide = 1;

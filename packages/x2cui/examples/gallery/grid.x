@@ -60,7 +60,7 @@ static void prepare(void) {
   search = TextField.new(64);
 }
 
-void page_grid(Ui ui, Gallery g) {
+void page_grid(Ui ui) {
   static bool ready;
   if (!ready) {
     prepare();

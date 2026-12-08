@@ -31,7 +31,7 @@ static void prepare(void) {
   runs.push(cui_series.of("Failed", failed));
 }
 
-void page_charts(Ui ui, Gallery g) {
+void page_charts(Ui ui) {
   static bool ready = false;
   if (!ready) {
     prepare();

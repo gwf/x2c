@@ -39,16 +39,22 @@ static List sorted_people(cui_table_sort sort) {
                          : order.sort_by(key);
 }
 
-void page_data(Ui ui, Gallery g) {
+static cui_table_sort sort;
+static int selected_row = 1, selected_file = 2;
+static bool src_open = true, components_open = true, assets_open;
+static ArrayInt task_order = [0, 1, 2, 3, 4];
+static bool answers[3] = { true };
+
+void page_data(Ui ui) {
   section(ui, "Table", "Sortable columns, row selection and components in "
                        "cells.");
-  ui.table ("people", sort: &g.sort, selectable: true,
+  ui.table ("people", sort: &sort, selectable: true,
             columns: {"Name": fill, "Email": unsorted(grow(1.2)),
                       "Role": 110, "Status": 120,
                       "Revenue": right(unsorted(110))})
-  ui.each (int index in sorted_people(g.sort), key: index)
-  ui.table_row (row, selected: g.selected_row == index) {
-    if (row.clicked) g.selected_row = index;
+  ui.each (int index in sorted_people(sort), key: index)
+  ui.table_row (row, selected: selected_row == index) {
+    if (row.clicked) selected_row = index;
     Person *p = people[index];
     ui.cell () {
       ui.avatar(p.name, size: 26);
@@ -64,20 +70,20 @@ void page_data(Ui ui, Gallery g) {
     ui.column (gap: 12) {
       section(ui, "Tree view", NULL);
       ui.card (pad: 10, gap: 1)
-      ui.tree ("src", g.tree_src) {
+      ui.tree ("src", src_open) {
         // A leaf has no open state, so it passes NULL for the flag, and
         // never opens, so its block is empty.
-        ui.tree ("components", g.tree_ui) {
+        ui.tree ("components", components_open) {
           int i = 0;
           foreach (String file in %("button.c" "dialog.c" "slider.c"
                                     "table.c")) {
             ui.tree (file, NULL, leaf: true,
-                     selected: g.selected_file == i) {}
-            if (ui.tree_clicked()) g.selected_file = i;
+                     selected: selected_file == i) {}
+            if (ui.tree_clicked()) selected_file = i;
             i++;
           }
         }
-        ui.tree ("assets", g.tree_assets) {
+        ui.tree ("assets", assets_open) {
           ui.tree ("logo.png", NULL, leaf: true, icon: image) {}
         }
         ui.tree ("main.c", NULL, leaf: true) {}
@@ -108,10 +114,10 @@ void page_data(Ui ui, Gallery g) {
                    ("Update the screenshots" "Docs" info)
                    ("Tag version 1.0" "Release" warning)
                    ("Post the announcement" "Blog" teal));
-    ui.reorder (changed, "tasks", g.task_order)
+    ui.reorder (changed, "tasks", task_order)
     for (int i = 0; i < tasks.len(); i++) {
       ui.reorder_item (i) {
-        (String task, String label, Symbol tone) = tasks[g.task_order[i]];
+        (String task, String label, Symbol tone) = tasks[task_order[i]];
         ui.text(task, nowrap: true, width: fill);
         ui.badge(label, tone: cui_tone.named(tone));
       }
@@ -120,15 +126,15 @@ void page_data(Ui ui, Gallery g) {
   }
   section(ui, "Accordion", NULL);
   ui.card (pad_y: 4, gap: 0) {
-    ui.accordion ("Is it really dependency free?", g.acc[0])
+    ui.accordion ("Is it really dependency free?", answers[0])
       ui.secondary("Yes. The core is plain C99. Windows uses Win32, macOS "
                    "uses Cocoa and Linux uses X11. Fonts and icons are "
                    "embedded.");
-    ui.accordion ("Can I use my own renderer?", g.acc[1])
+    ui.accordion ("Can I use my own renderer?", answers[1])
       ui.secondary("CUI outputs vertices and draw commands. Port the 60 "
                    "line shader to Vulkan, Metal or Direct3D and you are "
                    "done.");
-    ui.accordion ("Does it respect reduced motion?", g.acc[2])
+    ui.accordion ("Does it respect reduced motion?", answers[2])
       ui.secondary("Every animation has a reduced motion path that keeps "
                    "the final state and feedback.");
   }

@@ -12,7 +12,7 @@ static bool initialized, muted;
 static int state;
 static double last;
 
-void page_voice(Ui ui, Gallery g) {
+void page_voice(Ui ui) {
   if (!initialized) {
     for (int i = 0; i < 120; i++) {
       levels[i] = 0.15f + 0.75f * fabsf(sinf(i * 0.37f) * cosf(i * 0.13f));

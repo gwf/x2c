@@ -288,7 +288,7 @@ static void devtools_trace(Ui ui) {
                     height: 320);
 }
 
-void page_devtools(Ui ui, Gallery g) {
+void page_devtools(Ui ui) {
   static bool ready;
   if (!ready) {
     prepare();

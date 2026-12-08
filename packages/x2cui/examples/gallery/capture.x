@@ -4,7 +4,7 @@
 
 #include "state.x"
 
-void page_capture(Ui ui, Gallery g) {
+void page_capture(Ui ui) {
   static cui_texture avatar;
   static String last;
   section(ui, "Dropzone", "Drop files from your desktop, or click to browse.");

@@ -12,7 +12,7 @@ static uint32_t seed = 1234567890u, palette_seed = 7;
 static bool fixed_seed, picking, locked[5], removed[7];
 static Colors palette;
 
-void page_creative(Ui ui, Gallery g) {
+void page_creative(Ui ui) {
   if (!palette) palette = Colors.of([
     {r: 238, g: 240, b: 245, a: 255}, {r: 92, g: 99, b: 112, a: 255},
     {r: 55, g: 198, b: 208, a: 255}, {r: 31, g: 58, b: 95, a: 255},

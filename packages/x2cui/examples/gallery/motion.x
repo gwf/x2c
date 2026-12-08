@@ -14,7 +14,7 @@ static void prepare(void) {
     peaks.push(0.18f + 0.8f * fabsf(sinf(k * 0.37f) * sinf(k * 0.11f + 1.3f)));
 }
 
-void page_motion(Ui ui, Gallery g) {
+void page_motion(Ui ui) {
   static bool ready = false;
   if (!ready) {
     prepare();

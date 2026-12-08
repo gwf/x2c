@@ -19,7 +19,7 @@ static void prepare(void) {
   message.set("Release notes are up ");
 }
 
-void page_smart_inputs(Ui ui, Gallery g) {
+void page_smart_inputs(Ui ui) {
   static bool ready = false;
   if (!ready) {
     prepare();

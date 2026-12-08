@@ -15,7 +15,7 @@ static void prepare(void) {
   years = numbers.list_free();
 }
 
-void page_pickers(Ui ui, Gallery g) {
+void page_pickers(Ui ui) {
   static bool ready = false;
   if (!ready) {
     prepare();

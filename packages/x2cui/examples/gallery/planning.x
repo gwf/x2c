@@ -98,7 +98,7 @@ static void draw_card(Ui ui, Card card) {
   }
 }
 
-void page_planning(Ui ui, Gallery g) {
+void page_planning(Ui ui) {
   if (!board) board = new_board();
   section(ui, "Kanban", "Drag cards within and between columns. Columns can "
                         "carry a work-in-progress limit.");

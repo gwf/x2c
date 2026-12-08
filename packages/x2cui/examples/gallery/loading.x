@@ -8,7 +8,7 @@ static bool grayscale, revealed;
 static float progress = 0.62f;
 static int job = 1;
 
-void page_loading(Ui ui, Gallery g) {
+void page_loading(Ui ui) {
   section(ui, "Spinner styles", "Each animation has a different shape and pacing.");
   List names = %("Arc" "Comet" "Dot matrix" "Fill and drain" "Radar" "Ripple"
     "Upload" "Download" "Transfer" "Orbit" "Bounce" "Scan" "Pulse" "Spiral" "Plasma");

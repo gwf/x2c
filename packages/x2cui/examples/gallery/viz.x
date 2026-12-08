@@ -64,7 +64,7 @@ static void prepare(void) {
   }
 }
 
-void page_viz(Ui ui, Gallery g) {
+void page_viz(Ui ui) {
   static bool ready = false;
   if (!ready) {
     prepare();

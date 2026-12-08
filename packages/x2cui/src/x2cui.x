@@ -268,6 +268,16 @@ TextField TextField.new(int capacity) {
 }
 $region.effect(TextField.new, %(alloc));
 
+/** Returns a field that starts with `text` and holds up to
+    `capacity - 1` bytes.
+*/
+TextField TextField.of(String text, int capacity) {
+  TextField field = TextField.new(capacity);
+  field.set(text);
+  return field;
+}
+$region.effect(TextField.of, %(alloc));
+
 /** Returns the field's current text. */
 String TextField.text(TextField field) => String.new(field.buffer);
 $region.effect(TextField.text, %(alloc pool));

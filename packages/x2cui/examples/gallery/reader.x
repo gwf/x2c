@@ -4,7 +4,7 @@
 
 #include "state.x"
 
-void page_reader(Ui ui, Gallery g) {
+void page_reader(Ui ui) {
   static TocItems toc = TocItems.of([
     {title: "Introduction", anchor: "intro", level: 0},
     {title: "Install", anchor: "install", level: 0},

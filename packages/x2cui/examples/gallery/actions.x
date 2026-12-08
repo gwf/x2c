@@ -4,7 +4,7 @@
 
 #include "state.x"
 
-void page_actions(Ui ui, Gallery g) {
+void page_actions(Ui ui) {
   static bool fmt[4] = { true, false, false, false };
   static bool align[3] = { true, false, false };
   static cui_status save_status = CUI_STATUS_IDLE;
