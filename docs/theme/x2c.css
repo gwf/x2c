@@ -290,6 +290,18 @@ table tbody tr:last-child td {
   border-bottom: 0;
 }
 
+.reading-wide table {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .reading-wide table { font-size: 14px; }
+  .reading-wide :is(th, td) { padding-inline: 5px; }
+  .reading-wide th { overflow-wrap: normal; }
+  .reading-wide td { hyphens: auto; }
+  .reading-wide td code { hyphens: none; }
+}
+
 blockquote {
   margin: 1.4em 0;
   padding: 0.6em 1.2em;
