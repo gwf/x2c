@@ -68,8 +68,7 @@
           (op = (expr ("Var") (ident (binding 5 "count"))) 
            (expr ("Var") 
             (call "x2c_error_catch_capture" 
-             (args (expr ("ErrorHandler") 
-                    (ident (binding 6 "_x2c_gensym_error_handler_0"))) 
+             (args (expr ("ErrorHandler") (ident (binding 6 "_0"))) 
               (expr (int) (literal (int) "0")))))))) 
         (at 6 (return (int) 
                (expr (int) 
@@ -96,8 +95,7 @@
             (call "Var_list_payload" 
              (args (expr ("Var") 
                     (call "x2c_error_catch_capture" 
-                     (args (expr ("ErrorHandler") 
-                            (ident (binding 6 "_x2c_gensym_error_handler_0"))) 
+                     (args (expr ("ErrorHandler") (ident (binding 6 "_0"))) 
                       (expr (int) (literal (int) "0"))))))))))) 
         (at 8 (block 
                (at 7 (return (int) 
@@ -108,7 +106,7 @@
       (() (block 
            (at 9 (return (int) 
                   (expr (int) (op - (expr (int) (literal (int) "1"))))))))) 
-     (binding 6 "_x2c_gensym_error_handler_0")) 
+     (binding 6 "_0")) 
     (at 11 
      (block 
       (at 10 

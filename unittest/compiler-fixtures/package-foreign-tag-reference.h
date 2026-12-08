@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x9B1CB687__
-#define __GUARD_0x9B1CB687__
+#ifndef __17794803960693703495
+#define __17794803960693703495
 
 #include "x2c.h"
 #include "vendorlib-1.h"
@@ -23,4 +23,4 @@ struct vendored__Later{
 int vendored__Holder_total(vendored__Holder holder);
 
 
-#endif /* __GUARD_0x9B1CB687__ */
+#endif /* __17794803960693703495 */

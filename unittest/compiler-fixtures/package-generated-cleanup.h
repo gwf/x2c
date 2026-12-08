@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xB828ACF2__
-#define __GUARD_0xB828ACF2__
+#ifndef __11275197847955004184
+#define __11275197847955004184
 
 #include "x2c.h"
 #include "cleanup.h"
@@ -14,9 +14,9 @@ typedef struct tidy__Handle{
 
 void tidy__Handle_free(tidy__Handle h);
 
-void tidy__Handle_cleanup(tidy__Handle _x2c_gensym_macro_value_0);
+void tidy__Handle_cleanup(tidy__Handle _0);
 
 int tidy__exercise(void);
 
 
-#endif /* __GUARD_0xB828ACF2__ */
+#endif /* __11275197847955004184 */

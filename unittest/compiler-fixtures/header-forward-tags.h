@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xC206785B__
-#define __GUARD_0xC206785B__
+#ifndef __10988956780186700841
+#define __10988956780186700841
 
 #include "x2c.h"
 struct Incomplete;
@@ -30,4 +30,4 @@ void reused(struct Incomplete * value);
 int main(void);
 
 
-#endif /* __GUARD_0xC206785B__ */
+#endif /* __10988956780186700841 */

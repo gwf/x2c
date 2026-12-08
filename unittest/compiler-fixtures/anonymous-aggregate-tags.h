@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x677275E1__
-#define __GUARD_0x677275E1__
+#ifndef __14216287252755641663
+#define __14216287252755641663
 
 #include "x2c.h"
 typedef struct{
@@ -25,4 +25,4 @@ GammaKind;
 int main(void);
 
 
-#endif /* __GUARD_0x677275E1__ */
+#endif /* __14216287252755641663 */

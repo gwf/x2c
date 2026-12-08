@@ -112,25 +112,22 @@
              (block 
               (declare ("Func") 
                (bindings 
-                (op = (bind (binding 27 "_x2c_gensym_macro_function_0") ()) 
+                (op = (bind (binding 27 "_0") ()) 
                  (expr ("Func") (ident (binding 25 "middle")))))) 
               (declare ("FuncArg") 
                (bindings 
-                (bind (binding 28 "_x2c_gensym_macro_storage_0") 
-                 ((dim (expr (int) (literal (int) "1"))))))) 
+                (bind (binding 28 "_1") ((dim (expr (int) (literal (int) "1"))))))) 
               (if (expr ("List") 
                    (call (expr ((func (("Func") (unsigned) (unsigned))) "List") 
                           (ident (binding 29 "x2c_func_reference_type"))) 
-                    (args (expr ("Func") 
-                           (ident (binding 27 "_x2c_gensym_macro_function_0"))) 
+                    (args (expr ("Func") (ident (binding 27 "_0"))) 
                      (expr (int) (literal (int) "1")) 
                      (expr (int) (literal (int) "0"))))) 
                (stmnt 
                 (expr ("FuncArg") 
                  (op = (expr ("FuncArg") 
                         (index 
-                         (expr ((dim ("1")) "FuncArg") 
-                          (ident (binding 28 "_x2c_gensym_macro_storage_0"))) 
+                         (expr ((dim ("1")) "FuncArg") (ident (binding 28 "_1"))) 
                          (expr (int) (literal (int) "0")))) 
                   (expr ("FuncArg") 
                    (call (expr ((func ((* const void) ("List"))) "FuncArg") 
@@ -141,8 +138,7 @@
                 (expr ("FuncArg") 
                  (op = (expr ("FuncArg") 
                         (index 
-                         (expr ((dim ("1")) "FuncArg") 
-                          (ident (binding 28 "_x2c_gensym_macro_storage_0"))) 
+                         (expr ((dim ("1")) "FuncArg") (ident (binding 28 "_1"))) 
                          (expr (int) (literal (int) "0")))) 
                   (expr ("FuncArg") 
                    (call (expr ((func (("Var"))) "FuncArg") 
@@ -155,11 +151,9 @@
                (expr ("Var") 
                 (call (expr ((func (("Func") (unsigned) (* const "FuncArg"))) 
                              "Var") (ident (binding 33 "Func_apply"))) 
-                 (args (expr ("Func") 
-                        (ident (binding 27 "_x2c_gensym_macro_function_0"))) 
+                 (args (expr ("Func") (ident (binding 27 "_0"))) 
                   (expr (int) (literal (int) "1")) 
-                  (expr ((dim ("1")) "FuncArg") 
-                   (ident (binding 28 "_x2c_gensym_macro_storage_0")))))))))))))) 
+                  (expr ((dim ("1")) "FuncArg") (ident (binding 28 "_1")))))))))))))) 
   (at 9 (declare ("Func") 
          (bindings 
           (op = (bind (binding 34 "count") ()) 
@@ -182,7 +176,7 @@
         (block 
          (declare ("Func") 
           (bindings 
-           (op = (bind (binding 38 "_x2c_gensym_macro_function_1") ()) 
+           (op = (bind (binding 38 "_2") ()) 
             (expr ("Func") 
              (parens 
               (expr ("Func") 
@@ -195,21 +189,18 @@
                   (expr (int) (ident (binding 40 "direct_bias")))))))))))) 
          (declare ("FuncArg") 
           (bindings 
-           (bind (binding 41 "_x2c_gensym_macro_storage_1") 
-            ((dim (expr (int) (literal (int) "1"))))))) 
+           (bind (binding 41 "_3") ((dim (expr (int) (literal (int) "1"))))))) 
          (if (expr ("List") 
               (call (expr ((func (("Func") (unsigned) (unsigned))) "List") 
                      (ident (binding 29 "x2c_func_reference_type"))) 
-               (args (expr ("Func") 
-                      (ident (binding 38 "_x2c_gensym_macro_function_1"))) 
+               (args (expr ("Func") (ident (binding 38 "_2"))) 
                 (expr (int) (literal (int) "1")) 
                 (expr (int) (literal (int) "0"))))) 
           (stmnt 
            (expr ("FuncArg") 
             (op = (expr ("FuncArg") 
                    (index 
-                    (expr ((dim ("1")) "FuncArg") 
-                     (ident (binding 41 "_x2c_gensym_macro_storage_1"))) 
+                    (expr ((dim ("1")) "FuncArg") (ident (binding 41 "_3"))) 
                     (expr (int) (literal (int) "0")))) 
              (expr ("FuncArg") 
               (call (expr ((func ((* const void) ("List"))) "FuncArg") 
@@ -220,8 +211,7 @@
            (expr ("FuncArg") 
             (op = (expr ("FuncArg") 
                    (index 
-                    (expr ((dim ("1")) "FuncArg") 
-                     (ident (binding 41 "_x2c_gensym_macro_storage_1"))) 
+                    (expr ((dim ("1")) "FuncArg") (ident (binding 41 "_3"))) 
                     (expr (int) (literal (int) "0")))) 
              (expr ("FuncArg") 
               (call (expr ((func (("Var"))) "FuncArg") 
@@ -234,11 +224,9 @@
           (expr ("Var") 
            (call (expr ((func (("Func") (unsigned) (* const "FuncArg"))) "Var") 
                   (ident (binding 33 "Func_apply"))) 
-            (args (expr ("Func") 
-                   (ident (binding 38 "_x2c_gensym_macro_function_1"))) 
+            (args (expr ("Func") (ident (binding 38 "_2"))) 
              (expr (int) (literal (int) "1")) 
-             (expr ((dim ("1")) "FuncArg") 
-              (ident (binding 41 "_x2c_gensym_macro_storage_1")))))))))))))) 
+             (expr ((dim ("1")) "FuncArg") (ident (binding 41 "_3")))))))))))))) 
   (at 12 
    (declare ("Var") 
     (bindings 
@@ -273,19 +261,17 @@
                  (block 
                   (declare ("Func") 
                    (bindings 
-                    (op = (bind (binding 46 "_x2c_gensym_macro_function_2") ()) 
+                    (op = (bind (binding 46 "_4") ()) 
                      (expr ("Func") (ident (binding 23 "add_three")))))) 
                   (declare ("FuncArg") 
                    (bindings 
-                    (bind (binding 47 "_x2c_gensym_macro_storage_2") 
+                    (bind (binding 47 "_5") 
                      ((dim (expr (int) (literal (int) "1"))))))) 
                   (if (expr ("List") 
                        (call (expr ((func (("Func") (unsigned) (unsigned))) 
                                     "List") 
                               (ident (binding 29 "x2c_func_reference_type"))) 
-                        (args (expr ("Func") 
-                               (ident 
-                                (binding 46 "_x2c_gensym_macro_function_2"))) 
+                        (args (expr ("Func") (ident (binding 46 "_4"))) 
                          (expr (int) (literal (int) "1")) 
                          (expr (int) (literal (int) "0"))))) 
                    (stmnt 
@@ -293,7 +279,7 @@
                      (op = (expr ("FuncArg") 
                             (index 
                              (expr ((dim ("1")) "FuncArg") 
-                              (ident (binding 47 "_x2c_gensym_macro_storage_2"))) 
+                              (ident (binding 47 "_5"))) 
                              (expr (int) (literal (int) "0")))) 
                       (expr ("FuncArg") 
                        (call (expr ((func ((* const void) ("List"))) "FuncArg") 
@@ -305,7 +291,7 @@
                      (op = (expr ("FuncArg") 
                             (index 
                              (expr ((dim ("1")) "FuncArg") 
-                              (ident (binding 47 "_x2c_gensym_macro_storage_2"))) 
+                              (ident (binding 47 "_5"))) 
                              (expr (int) (literal (int) "0")))) 
                       (expr ("FuncArg") 
                        (call (expr ((func (("Var"))) "FuncArg") 
@@ -318,11 +304,9 @@
                    (expr ("Var") 
                     (call (expr ((func (("Func") (unsigned) (* const "FuncArg"))) 
                                  "Var") (ident (binding 33 "Func_apply"))) 
-                     (args (expr ("Func") 
-                            (ident (binding 46 "_x2c_gensym_macro_function_2"))) 
+                     (args (expr ("Func") (ident (binding 46 "_4"))) 
                       (expr (int) (literal (int) "1")) 
-                      (expr ((dim ("1")) "FuncArg") 
-                       (ident (binding 47 "_x2c_gensym_macro_storage_2"))))))))))))) 
+                      (expr ((dim ("1")) "FuncArg") (ident (binding 47 "_5"))))))))))))) 
        (expr (long) 
         (call (expr ((func (("Var"))) (long)) (ident (binding 45 "Var_integer"))) 
          (args (expr ("Var") 
@@ -330,19 +314,17 @@
                  (block 
                   (declare ("Func") 
                    (bindings 
-                    (op = (bind (binding 48 "_x2c_gensym_macro_function_3") ()) 
+                    (op = (bind (binding 48 "_6") ()) 
                      (expr ("Func") (ident (binding 24 "combined")))))) 
                   (declare ("FuncArg") 
                    (bindings 
-                    (bind (binding 49 "_x2c_gensym_macro_storage_3") 
+                    (bind (binding 49 "_7") 
                      ((dim (expr (int) (literal (int) "1"))))))) 
                   (if (expr ("List") 
                        (call (expr ((func (("Func") (unsigned) (unsigned))) 
                                     "List") 
                               (ident (binding 29 "x2c_func_reference_type"))) 
-                        (args (expr ("Func") 
-                               (ident 
-                                (binding 48 "_x2c_gensym_macro_function_3"))) 
+                        (args (expr ("Func") (ident (binding 48 "_6"))) 
                          (expr (int) (literal (int) "1")) 
                          (expr (int) (literal (int) "0"))))) 
                    (stmnt 
@@ -350,7 +332,7 @@
                      (op = (expr ("FuncArg") 
                             (index 
                              (expr ((dim ("1")) "FuncArg") 
-                              (ident (binding 49 "_x2c_gensym_macro_storage_3"))) 
+                              (ident (binding 49 "_7"))) 
                              (expr (int) (literal (int) "0")))) 
                       (expr ("FuncArg") 
                        (call (expr ((func ((* const void) ("List"))) "FuncArg") 
@@ -362,7 +344,7 @@
                      (op = (expr ("FuncArg") 
                             (index 
                              (expr ((dim ("1")) "FuncArg") 
-                              (ident (binding 49 "_x2c_gensym_macro_storage_3"))) 
+                              (ident (binding 49 "_7"))) 
                              (expr (int) (literal (int) "0")))) 
                       (expr ("FuncArg") 
                        (call (expr ((func (("Var"))) "FuncArg") 
@@ -375,11 +357,9 @@
                    (expr ("Var") 
                     (call (expr ((func (("Func") (unsigned) (* const "FuncArg"))) 
                                  "Var") (ident (binding 33 "Func_apply"))) 
-                     (args (expr ("Func") 
-                            (ident (binding 48 "_x2c_gensym_macro_function_3"))) 
+                     (args (expr ("Func") (ident (binding 48 "_6"))) 
                       (expr (int) (literal (int) "1")) 
-                      (expr ((dim ("1")) "FuncArg") 
-                       (ident (binding 49 "_x2c_gensym_macro_storage_3"))))))))))))) 
+                      (expr ((dim ("1")) "FuncArg") (ident (binding 49 "_7"))))))))))))) 
        (expr (long) 
         (call (expr ((func (("Var"))) (long)) (ident (binding 45 "Var_integer"))) 
          (args (expr ("Var") 
@@ -387,19 +367,17 @@
                  (block 
                   (declare ("Func") 
                    (bindings 
-                    (op = (bind (binding 50 "_x2c_gensym_macro_function_4") ()) 
+                    (op = (bind (binding 50 "_8") ()) 
                      (expr ("Func") (ident (binding 26 "inner")))))) 
                   (declare ("FuncArg") 
                    (bindings 
-                    (bind (binding 51 "_x2c_gensym_macro_storage_4") 
+                    (bind (binding 51 "_9") 
                      ((dim (expr (int) (literal (int) "1"))))))) 
                   (if (expr ("List") 
                        (call (expr ((func (("Func") (unsigned) (unsigned))) 
                                     "List") 
                               (ident (binding 29 "x2c_func_reference_type"))) 
-                        (args (expr ("Func") 
-                               (ident 
-                                (binding 50 "_x2c_gensym_macro_function_4"))) 
+                        (args (expr ("Func") (ident (binding 50 "_8"))) 
                          (expr (int) (literal (int) "1")) 
                          (expr (int) (literal (int) "0"))))) 
                    (stmnt 
@@ -407,7 +385,7 @@
                      (op = (expr ("FuncArg") 
                             (index 
                              (expr ((dim ("1")) "FuncArg") 
-                              (ident (binding 51 "_x2c_gensym_macro_storage_4"))) 
+                              (ident (binding 51 "_9"))) 
                              (expr (int) (literal (int) "0")))) 
                       (expr ("FuncArg") 
                        (call (expr ((func ((* const void) ("List"))) "FuncArg") 
@@ -419,7 +397,7 @@
                      (op = (expr ("FuncArg") 
                             (index 
                              (expr ((dim ("1")) "FuncArg") 
-                              (ident (binding 51 "_x2c_gensym_macro_storage_4"))) 
+                              (ident (binding 51 "_9"))) 
                              (expr (int) (literal (int) "0")))) 
                       (expr ("FuncArg") 
                        (call (expr ((func (("Var"))) "FuncArg") 
@@ -432,11 +410,9 @@
                    (expr ("Var") 
                     (call (expr ((func (("Func") (unsigned) (* const "FuncArg"))) 
                                  "Var") (ident (binding 33 "Func_apply"))) 
-                     (args (expr ("Func") 
-                            (ident (binding 50 "_x2c_gensym_macro_function_4"))) 
+                     (args (expr ("Func") (ident (binding 50 "_8"))) 
                       (expr (int) (literal (int) "1")) 
-                      (expr ((dim ("1")) "FuncArg") 
-                       (ident (binding 51 "_x2c_gensym_macro_storage_4"))))))))))))) 
+                      (expr ((dim ("1")) "FuncArg") (ident (binding 51 "_9"))))))))))))) 
        (expr (long) 
         (call (expr ((func (("Var"))) (long)) (ident (binding 45 "Var_integer"))) 
          (args (expr ("Var") (ident (binding 37 "direct")))))) 

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xDAFC543A__
-#define __GUARD_0xDAFC543A__
+#ifndef __15049844740942517570
+#define __15049844740942517570
 
 #include "x2c.h"
 #include <stdio.h>
@@ -21,4 +21,4 @@ bool positive(int value);
 int main(void);
 
 
-#endif /* __GUARD_0xDAFC543A__ */
+#endif /* __15049844740942517570 */

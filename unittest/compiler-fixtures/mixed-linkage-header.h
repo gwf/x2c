@@ -2,11 +2,11 @@
 
 #pragma once
 
-#ifndef __GUARD_0xFE896FC1__
-#define __GUARD_0xFE896FC1__
+#ifndef __9257397148772504317
+#define __9257397148772504317
 
 #include "x2c.h"
 int public_fn(void);
 
 
-#endif /* __GUARD_0xFE896FC1__ */
+#endif /* __9257397148772504317 */

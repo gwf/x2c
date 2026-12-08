@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x4DBD602D__
-#define __GUARD_0x4DBD602D__
+#ifndef __12969469461288838963
+#define __12969469461288838963
 
 #include "x2c.h"
 #include "c-linkage-values.h"
@@ -25,4 +25,4 @@ int Span_len(Span span);
 int main(void);
 
 
-#endif /* __GUARD_0x4DBD602D__ */
+#endif /* __12969469461288838963 */

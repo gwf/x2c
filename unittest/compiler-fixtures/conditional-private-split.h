@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x70F4C843__
-#define __GUARD_0x70F4C843__
+#ifndef __13841248705597301103
+#define __13841248705597301103
 
 #include "x2c.h"
 #define VERBOSE 1
@@ -17,4 +17,4 @@ extern int shared;
 int main(void);
 
 
-#endif /* __GUARD_0x70F4C843__ */
+#endif /* __13841248705597301103 */

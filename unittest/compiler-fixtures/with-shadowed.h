@@ -2,12 +2,12 @@
 
 #pragma once
 
-#ifndef __GUARD_0x716F98A0__
-#define __GUARD_0x716F98A0__
+#ifndef __15077522768547693018
+#define __15077522768547693018
 
 #include "x2c.h"
 #include "geo.h"
 double local_span(double x, double y);
 
 
-#endif /* __GUARD_0x716F98A0__ */
+#endif /* __15077522768547693018 */

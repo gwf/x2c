@@ -216,6 +216,5 @@
                 (call (expr ((func (("Symbol"))) "Var") 
                        (ident (binding 30 "Symbol_var"))) 
                  (args (expr ("Symbol") (literal ("Symbol") "bad-arg" bad-arg))))) 
-          (nil)))) (block (at 23 (block))))) 
-     (binding 31 "_x2c_gensym_error_handler_0")) 
+          (nil)))) (block (at 23 (block))))) (binding 31 "_0")) 
     ()))))

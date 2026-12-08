@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xB3705BE9__
-#define __GUARD_0xB3705BE9__
+#ifndef __10925074421184500533
+#define __10925074421184500533
 
 #include "x2c.h"
 typedef struct InitializerFixture * InitializerFixture;
@@ -13,4 +13,4 @@ void InitializerFixture_initialize(void);
 int main(void);
 
 
-#endif /* __GUARD_0xB3705BE9__ */
+#endif /* __10925074421184500533 */

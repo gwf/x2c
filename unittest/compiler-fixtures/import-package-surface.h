@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xF9ED1758__
-#define __GUARD_0xF9ED1758__
+#ifndef __17121043630048792310
+#define __17121043630048792310
 
 #include "x2c.h"
 #include "geo.h"
@@ -16,4 +16,4 @@ geo__ChainLeaf package_tail(geo__ChainLeaf values);
 int package_tail_len(geo__ChainLeaf values);
 
 
-#endif /* __GUARD_0xF9ED1758__ */
+#endif /* __17121043630048792310 */

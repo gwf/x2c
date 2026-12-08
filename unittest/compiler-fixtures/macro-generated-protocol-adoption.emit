@@ -13,25 +13,25 @@ static inline Var MacroRow_var(MacroRow value){
 static inline MacroRow Var_macrorow(Var value){
   return Var_list(value);
 }
-inline Var MacroArrayInt_var(MacroArrayInt _x2c_gensym_macro_array_0){
-  return Var_new(895705321586, _x2c_gensym_macro_array_0);
+inline Var MacroArrayInt_var(MacroArrayInt _0){
+  return Var_new(895705321586, _0);
 }
-inline MacroArrayInt Var_macroarrayint(Var _x2c_gensym_macro_value_0){
-  return(MacroArrayInt) Var_pointer(_x2c_gensym_macro_value_0);
+inline MacroArrayInt Var_macroarrayint(Var _1){
+  return(MacroArrayInt) Var_pointer(_1);
 }
 MacroArrayInt MacroArrayInt_new(void){
   return Block_new(sizeof(int));
 }
-int MacroArrayInt_equal(MacroArrayInt _x2c_gensym_macro_a_0, MacroArrayInt _x2c_gensym_macro_b_0){
-  return(void *) _x2c_gensym_macro_a_0 ==(void *) _x2c_gensym_macro_b_0;
+int MacroArrayInt_equal(MacroArrayInt _2, MacroArrayInt _3){
+  return(void *) _2 ==(void *) _3;
 }
-int MacroArrayInt_contains(MacroArrayInt _x2c_gensym_macro_array_1, int _x2c_gensym_macro_needle_0){
-  int * _x2c_gensym_macro_data_0 =(int *) _x2c_gensym_macro_array_1 -> bytes;
-  for(size_t _x2c_gensym_macro_i_0 = 0;  _x2c_gensym_macro_i_0 < _x2c_gensym_macro_array_1 -> length;  _x2c_gensym_macro_i_0 ++) if(_x2c_gensym_macro_data_0[_x2c_gensym_macro_i_0] == _x2c_gensym_macro_needle_0) return 1;
+int MacroArrayInt_contains(MacroArrayInt _4, int _5){
+  int * _6 =(int *) _4 -> bytes;
+  for(size_t _7 = 0;  _7 < _4 -> length;  _7 ++) if(_6[_7] == _5) return 1;
   return 0;
 }
-int MacroArrayInt_getindex(MacroArrayInt _x2c_gensym_macro_array_2, int _x2c_gensym_macro_index_0){
-  return((int *) _x2c_gensym_macro_array_2 -> bytes)[_x2c_gensym_macro_index_0];
+int MacroArrayInt_getindex(MacroArrayInt _8, int _9){
+  return((int *) _8 -> bytes)[_9];
 }
 int main(void){
   MacroArrayInt array = MacroArrayInt_new();
@@ -39,20 +39,20 @@ int main(void){
     31
   }
   , 1);
-  MacroRow row = _1;
+  MacroRow row = __1;
   Var boxed_array = MacroArrayInt_var(array), boxed_row = MacroRow_var(row);
   printf("%d %d %d %d %d %d\n", MacroArrayInt_equal(array, array), MacroArrayInt_contains(array, 31), MacroArrayInt_getindex(array, 0), Var_is_row(boxed_row, 9, 7, 4), Var_is(boxed_array, 895705321586), Var_int(Var_getindex(boxed_array, int_var(0))));
   Block_free(array);
   return 0;
 }
-static inline int _x2c_gensym_proto_macroarrayint_equal_0(Var a0, Var a1){
-  return MacroArrayInt_equal(Var_macroarrayint(a0), Var_macroarrayint(a1));
+static inline int __0(Var _10, Var _11){
+  return MacroArrayInt_equal(Var_macroarrayint(_10), Var_macroarrayint(_11));
 }
-static inline int _x2c_gensym_proto_macroarrayint_contains_0(Var a0, Var a1){
-  return MacroArrayInt_contains(Var_macroarrayint(a0), Var_int(Var_convert_at(a1, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "unittest/compiler-fixtures/macro-generated-protocol-adoption.x",.function = "_x2c_gensym_proto_macroarrayint_contains_0",.line = 0}; & _x2c_gensym_error_site_0; }))));
+static inline int __1(Var _12, Var _13){
+  return MacroArrayInt_contains(Var_macroarrayint(_12), Var_int(Var_convert_at(_13, 3453797, ({ static const X2CErrorSite _16 = {.file = "unittest/compiler-fixtures/macro-generated-protocol-adoption.x",.function = "__1",.line = 0}; & _16; }))));
 }
-static inline Var _x2c_gensym_proto_macroarrayint_getindex_0(Var a0, Var a1){
-  return int_var(MacroArrayInt_getindex(Var_macroarrayint(a0), Var_int(Var_convert_at(a1, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "unittest/compiler-fixtures/macro-generated-protocol-adoption.x",.function = "_x2c_gensym_proto_macroarrayint_getindex_0",.line = 0}; & _x2c_gensym_error_site_1; })))));
+static inline Var __2(Var _14, Var _15){
+  return int_var(MacroArrayInt_getindex(Var_macroarrayint(_14), Var_int(Var_convert_at(_15, 3453797, ({ static const X2CErrorSite _17 = {.file = "unittest/compiler-fixtures/macro-generated-protocol-adoption.x",.function = "__2",.line = 0}; & _17; })))));
 }
-static VarMethods _x2c_gensym_protocol_methods_0;
+static VarMethods __3;
 

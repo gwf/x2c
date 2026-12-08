@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x7A40B867__
-#define __GUARD_0x7A40B867__
+#ifndef __14929920317755268845
+#define __14929920317755268845
 
 #include "x2c.h"
 #include "meta-import-defs.h"
@@ -11,4 +11,4 @@
 int main(void);
 
 
-#endif /* __GUARD_0x7A40B867__ */
+#endif /* __14929920317755268845 */

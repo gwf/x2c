@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x1662EC6B__
-#define __GUARD_0x1662EC6B__
+#ifndef __14184041495047213703
+#define __14184041495047213703
 
 #include "x2c.h"
 int read_value(void);
@@ -12,4 +12,4 @@ int read_value(void);
 int main(void);
 
 
-#endif /* __GUARD_0x1662EC6B__ */
+#endif /* __14184041495047213703 */

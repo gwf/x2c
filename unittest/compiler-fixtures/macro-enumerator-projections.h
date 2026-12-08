@@ -2,17 +2,17 @@
 
 #pragma once
 
-#ifndef __GUARD_0xAE1DD676__
-#define __GUARD_0xAE1DD676__
+#ifndef __14854300834989187058
+#define __14854300834989187058
 
 #include "x2c.h"
 #include "macro-enumerator-projections-defs.h"
 typedef enum GeneratedRows{
-  ROW_START, ROW_ONE = 2, _x2c_gensym_macro_private_row_0 = 3, ROW_LEDGER = 7, ROW_AUTO = _x2c_gensym_macro_private_row_0 + 5, ROW_FORWARDED = 11, ROW_FOLLOWING
+  ROW_START, ROW_ONE = 2, __0 = 3, ROW_LEDGER = 7, ROW_AUTO = __0 + 5, ROW_FORWARDED = 11, ROW_FOLLOWING
 }
 GeneratedRows;
 
 int main(void);
 
 
-#endif /* __GUARD_0xAE1DD676__ */
+#endif /* __14854300834989187058 */

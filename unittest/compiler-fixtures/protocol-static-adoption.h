@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x35D57FFC__
-#define __GUARD_0x35D57FFC__
+#ifndef __10280299385071690468
+#define __10280299385071690468
 
 #include "x2c.h"
 typedef struct StaticBase{
@@ -25,4 +25,4 @@ int StaticBase_read(StaticBase value, const int * scale, int * * output, int val
 int main(void);
 
 
-#endif /* __GUARD_0x35D57FFC__ */
+#endif /* __10280299385071690468 */

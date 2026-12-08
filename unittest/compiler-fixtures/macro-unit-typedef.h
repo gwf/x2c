@@ -2,35 +2,35 @@
 
 #pragma once
 
-#ifndef __GUARD_0x873AC1BD__
-#define __GUARD_0x873AC1BD__
+#ifndef __9414484247492909015
+#define __9414484247492909015
 
 #include "x2c.h"
-typedef int _x2c_gensym_macro_S_717b1515;
+typedef int __16198506657731882658;
 
 typedef struct{
-  _x2c_gensym_macro_S_717b1515 value;
-  const _x2c_gensym_macro_S_717b1515 * next;
+  __16198506657731882658 value;
+  const __16198506657731882658 * next;
 }
-_x2c_gensym_macro_Cell_eab11d52;
+__17732302986975190469;
 
 size_t int_width(void);
 
-_x2c_gensym_macro_S_717b1515 int_sum(_x2c_gensym_macro_S_717b1515 _x2c_gensym_macro_left_0, const _x2c_gensym_macro_S_717b1515 * _x2c_gensym_macro_right_0);
+__16198506657731882658 int_sum(__16198506657731882658 _0, const __16198506657731882658 * _1);
 
-typedef unsigned long _x2c_gensym_macro_S_087602a2;
+typedef unsigned long __15023985510725891550;
 
 typedef struct{
-  _x2c_gensym_macro_S_087602a2 value;
-  const _x2c_gensym_macro_S_087602a2 * next;
+  __15023985510725891550 value;
+  const __15023985510725891550 * next;
 }
-_x2c_gensym_macro_Cell_1b39b679;
+__16239185854367898161;
 
 size_t wide_width(void);
 
-_x2c_gensym_macro_S_087602a2 wide_sum(_x2c_gensym_macro_S_087602a2 _x2c_gensym_macro_left_1, const _x2c_gensym_macro_S_087602a2 * _x2c_gensym_macro_right_1);
+__15023985510725891550 wide_sum(__15023985510725891550 _5, const __15023985510725891550 * _6);
 
 int main(void);
 
 
-#endif /* __GUARD_0x873AC1BD__ */
+#endif /* __9414484247492909015 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x052F45D8__
-#define __GUARD_0x052F45D8__
+#ifndef __12532161798189585080
+#define __12532161798189585080
 
 #include "x2c.h"
 typedef struct DirectValue{
@@ -52,13 +52,13 @@ typedef union GeneratedUnion{
 }
 GeneratedUnion;
 
-static inline int generated_inline(int _x2c_gensym_macro_value_1){
-  return _x2c_gensym_macro_value_1 + 1;
+static inline int generated_inline(int _1){
+  return _1 + 1;
 }
 
-int generated_function(int _x2c_gensym_macro_value_2);
+int generated_function(int _2);
 
 int main(void);
 
 
-#endif /* __GUARD_0x052F45D8__ */
+#endif /* __12532161798189585080 */

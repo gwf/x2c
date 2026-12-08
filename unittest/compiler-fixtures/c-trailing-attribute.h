@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xC38AD96F__
-#define __GUARD_0xC38AD96F__
+#ifndef __16869552768398805329
+#define __16869552768398805329
 
 #include "x2c.h"
 #include <stdio.h>
@@ -20,4 +20,4 @@ struct box{
 int main(void);
 
 
-#endif /* __GUARD_0xC38AD96F__ */
+#endif /* __16869552768398805329 */

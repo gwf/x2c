@@ -2,59 +2,59 @@
 
 #pragma once
 
-#ifndef __GUARD_0xEB5855FF__
-#define __GUARD_0xEB5855FF__
+#ifndef __16363392320248315843
+#define __16363392320248315843
 
 #include "x2c.h"
 typedef long(* InlineBinary)(long, long);
 
-Func _x2c_gensym_func_get_EB5855FF_0(void);
+Func __10598850050582325345(void);
 
 static inline Func inline_direct(void){
   return({
-    extern Func _x2c_gensym_func_get_EB5855FF_0(void);  _x2c_gensym_func_get_EB5855FF_0();
+    extern Func __10598850050582325345(void);  __10598850050582325345();
   }
   );
 }
 
-Func _x2c_gensym_func_from_pointer_EB5855FF_0(long(* _x2c_gensym_func_pointer_0)(long, long));
+Func __14577192249182964381(long(* _12)(long, long));
 
 static inline Func inline_pointer(InlineBinary pointer){
   return({
-    extern Func _x2c_gensym_func_from_pointer_EB5855FF_0(long(*)(long, long));  _x2c_gensym_func_from_pointer_EB5855FF_0(pointer);
+    extern Func __14577192249182964381(long(*)(long, long));  __14577192249182964381(pointer);
   }
   );
 }
 
-Func _x2c_gensym_func_get_EB5855FF_1(void);
+Func __10598848951070697134(void);
 
 static inline Func inline_noncapturing(void){
   return({
-    extern Func _x2c_gensym_func_get_EB5855FF_1(void);  _x2c_gensym_func_get_EB5855FF_1();
+    extern Func __10598848951070697134(void);  __10598848951070697134();
   }
   );
 }
 
 static Var long_var(long);
 
-Func _x2c_gensym_func_from_capture_e915dee0_0(Var c0);
+Func __9317171928889242657(Var _29);
 
 static inline Func inline_capturing(long bias){
   return({
-    Var _x2c_gensym_lambda_capture_value_0 = long_var(bias);  _x2c_gensym_func_from_capture_e915dee0_0(_x2c_gensym_lambda_capture_value_0);
+    Var _27 = long_var(bias);  __9317171928889242657(_27);
   }
   );
 }
 
 int main(void);
 
-Func _x2c_gensym_func_get_EB5855FF_0(void);
+Func __10598850050582325345(void);
 
-Func _x2c_gensym_func_from_pointer_EB5855FF_0(long(* _x2c_gensym_func_pointer_0)(long, long));
+Func __14577192249182964381(long(* _12)(long, long));
 
-Func _x2c_gensym_func_get_EB5855FF_1(void);
+Func __10598848951070697134(void);
 
-Func _x2c_gensym_func_from_capture_e915dee0_0(Var c0);
+Func __9317171928889242657(Var _29);
 
 
-#endif /* __GUARD_0xEB5855FF__ */
+#endif /* __16363392320248315843 */

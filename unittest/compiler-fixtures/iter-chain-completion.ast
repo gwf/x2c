@@ -99,7 +99,7 @@
    (block (declare (int) (bindings (bind (binding 19 "left") ()))) 
     (declare ("Iter") 
      (bindings 
-      (op = (bind (binding 20 "_x2c_gensym_macro_iterator_1") ()) 
+      (op = (bind (binding 20 "_5") ()) 
        (expr ("Iter") 
         (call (expr ((func (("Iter") ("Func") ("Iter"))) ("Iter")) 
                (ident (binding 13 "Iter_map"))) 
@@ -122,15 +122,14 @@
                   (cast (decl (struct "Iter") (bindings (bind () ()))) 
                    (expr () 
                     (composite (commas (expr (int) (literal (int) "0"))))))))))))))) 
-    (declare ("Var") 
-     (bindings (bind (binding 21 "_x2c_gensym_macro_item_1") ()))) 
+    (declare ("Var") (bindings (bind (binding 21 "_6") ()))) 
     (at 25 
      (while 
       (expr (int) 
        (call (expr ((func (("Iter") (opt-ref "Var"))) int) 
               (ident (binding 22 "Iter_try_next"))) 
-        (args (expr ("Iter") (ident (binding 20 "_x2c_gensym_macro_iterator_1"))) 
-         (expr ("Var") (ident (binding 21 "_x2c_gensym_macro_item_1")))))) 
+        (args (expr ("Iter") (ident (binding 20 "_5"))) 
+         (expr ("Var") (ident (binding 21 "_6")))))) 
       (block 
        (stmnt 
         (expr (int) 
@@ -139,13 +138,12 @@
            (call "Var_int" 
             (args (expr ("Var") 
                    (call "Var_convert_at" 
-                    (args (expr ("Var") 
-                           (ident (binding 21 "_x2c_gensym_macro_item_1"))) 
+                    (args (expr ("Var") (ident (binding 21 "_6"))) 
                      (expr ("Symbol") "3453797") (error-site)))))))))) 
        (block (declare (int) (bindings (bind (binding 23 "right") ()))) 
         (declare ("Iter") 
          (bindings 
-          (op = (bind (binding 24 "_x2c_gensym_macro_iterator_0") ()) 
+          (op = (bind (binding 24 "_0") ()) 
            (expr ("Iter") 
             (call (expr ((func (("Iter") (int) ("Iter"))) ("Iter")) 
                    (ident (binding 25 "Iter_head"))) 
@@ -170,16 +168,14 @@
                       (cast (decl (struct "Iter") (bindings (bind () ()))) 
                        (expr () 
                         (composite (commas (expr (int) (literal (int) "0"))))))))))))))) 
-        (declare ("Var") 
-         (bindings (bind (binding 26 "_x2c_gensym_macro_item_0") ()))) 
+        (declare ("Var") (bindings (bind (binding 26 "_1") ()))) 
         (at 18 
          (while 
           (expr (int) 
            (call (expr ((func (("Iter") (opt-ref "Var"))) int) 
                   (ident (binding 22 "Iter_try_next"))) 
-            (args (expr ("Iter") 
-                   (ident (binding 24 "_x2c_gensym_macro_iterator_0"))) 
-             (expr ("Var") (ident (binding 26 "_x2c_gensym_macro_item_0")))))) 
+            (args (expr ("Iter") (ident (binding 24 "_0"))) 
+             (expr ("Var") (ident (binding 26 "_1")))))) 
           (block 
            (stmnt 
             (expr (int) 
@@ -188,8 +184,7 @@
                (call "Var_int" 
                 (args (expr ("Var") 
                        (call "Var_convert_at" 
-                        (args (expr ("Var") 
-                               (ident (binding 26 "_x2c_gensym_macro_item_0"))) 
+                        (args (expr ("Var") (ident (binding 26 "_1"))) 
                          (expr ("Symbol") "3453797") (error-site)))))))))) 
            (stmnt 
             (expr (int) 

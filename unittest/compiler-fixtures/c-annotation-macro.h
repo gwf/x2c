@@ -2,12 +2,12 @@
 
 #pragma once
 
-#ifndef __GUARD_0x26B73CB2__
-#define __GUARD_0x26B73CB2__
+#ifndef __10426040056172267128
+#define __10426040056172267128
 
 #include "x2c.h"
 #include "c-annotation-macro-values.h"
 int main(void);
 
 
-#endif /* __GUARD_0x26B73CB2__ */
+#endif /* __10426040056172267128 */

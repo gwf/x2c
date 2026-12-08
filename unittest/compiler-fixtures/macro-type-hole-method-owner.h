@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xA7AA385C__
-#define __GUARD_0xA7AA385C__
+#ifndef __14599480923404296592
+#define __14599480923404296592
 
 #include "x2c.h"
 typedef int MacroBoxFirst;
@@ -12,15 +12,15 @@ typedef int MacroBoxSecond;
 
 Var Var_new(Symbol, ...);
 
-static inline Var MacroBoxFirst_var(MacroBoxFirst _x2c_gensym_macro_value_0){
-  return Var_new(3453797, _x2c_gensym_macro_value_0);
+static inline Var MacroBoxFirst_var(MacroBoxFirst _0){
+  return Var_new(3453797, _0);
 }
 
-static inline Var MacroBoxSecond_var(MacroBoxSecond _x2c_gensym_macro_value_1){
-  return Var_new(3453797, _x2c_gensym_macro_value_1);
+static inline Var MacroBoxSecond_var(MacroBoxSecond _1){
+  return Var_new(3453797, _1);
 }
 
 int main(void);
 
 
-#endif /* __GUARD_0xA7AA385C__ */
+#endif /* __14599480923404296592 */

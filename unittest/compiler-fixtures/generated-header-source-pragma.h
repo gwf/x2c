@@ -2,11 +2,11 @@
 
 #pragma once
 
-#ifndef __GUARD_0xF64D2546__
-#define __GUARD_0xF64D2546__
+#ifndef __14924201361754347168
+#define __14924201361754347168
 
 #include "x2c.h"
 int generated_header_source_pragma(void);
 
 
-#endif /* __GUARD_0xF64D2546__ */
+#endif /* __14924201361754347168 */

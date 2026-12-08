@@ -2,12 +2,12 @@
 
 #pragma once
 
-#ifndef __GUARD_0xFA2739A5__
-#define __GUARD_0xFA2739A5__
+#ifndef __12168220022729204237
+#define __12168220022729204237
 
 #include "x2c.h"
 #include "runtimeinc.h"
 int runtime_include(void);
 
 
-#endif /* __GUARD_0xFA2739A5__ */
+#endif /* __12168220022729204237 */

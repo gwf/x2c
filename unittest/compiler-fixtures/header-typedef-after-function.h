@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xF93757E5__
-#define __GUARD_0xF93757E5__
+#ifndef __9356776770082626579
+#define __9356776770082626579
 
 #include "x2c.h"
 typedef struct Before{
@@ -33,4 +33,4 @@ int opaque_size(Opaque value);
 int main(void);
 
 
-#endif /* __GUARD_0xF93757E5__ */
+#endif /* __9356776770082626579 */
