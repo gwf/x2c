@@ -313,4 +313,7 @@ case ":$PATH:" in
      echo "  export PATH=\"$prefix/bin:\$PATH\""
      echo "x2c: add that line to your shell profile to keep it on PATH" ;;
 esac
-echo "x2c: to uninstall, remove $prefix and its PATH line"
+echo "x2c: next steps:"
+echo "  x2c new hello && cd hello && x2c run && x2c test"
+echo "  x2c repl"
+echo "  x2c help"
