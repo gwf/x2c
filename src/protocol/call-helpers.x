@@ -247,16 +247,14 @@ static List _emit(DiscardCall &d) {
     _helper_name(d.c, %"discard_$(d.stem)_$(d.which)", d.exported);
   List helper_binding = d.c.sym.introduce(name);
   List value = d.c.sym.introduce(d.c.fresh_local());
-  List call = d.c.bind_syntax(
-    $!( $(d.binding)(@(d.arguments)) ), <expression>, d.result);
+  List call = $!( $(d.binding)(@(d.arguments)) );
   List drops = d.discards.list_free();
-  List shape = d.result == %(void)
+  List body = d.result == %(void)
     ? $!{ $call; @drops return; }
     : $!{ $(d.result) $value = $call; @drops return $value; };
-  List body = d.c.bind_syntax(shape, <block>, d.result);
   Type storage = d.exported ? d.result : %(static @(d.result));
-  List helper = d.c.wrapper_function(
-    storage, helper_binding, d.declarations, body.cdr());
+  List helper = _generated_function(d.c, helper_binding,
+    $!Unit{ $storage $helper_binding(@(d.declarations)) { $body } });
   d.c.add_early(helper);
   List entry = $(helper_binding, d.signature);
   d.c.protocol_helpers[d.key] = entry;
