@@ -242,8 +242,7 @@ instead of spelling out their names:
 
 ```x2c
 ~int main(void) {
-~Lisp lisp = Lisp.new();
-~defer lisp.destroy();
+~auto lisp = Lisp.new();
 lisp.set_global("tail", %(3 4));
 List result = lisp.eval(%(`(1 ,(+ 1 1) ,@tail)));
 ~return result == %(1 2 3 4) ? 0 : 1;

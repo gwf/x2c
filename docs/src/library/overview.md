@@ -281,8 +281,7 @@ static String greet(String name) {
 }
 
 ~int main(void) {
-Lisp lisp = Lisp.new();
-defer lisp.destroy();
+auto lisp = Lisp.new();
 $lisp.bind(lisp, "greet", greet);
 String result = lisp.eval(%(greet "Ada"));
 ~  return result == "hello Ada" ? 0 : 1;
@@ -324,8 +323,7 @@ destructures through the same typed conversions as any other value:
 
 ```x2c
 ~int main(void) {
-~Lisp lisp = Lisp.new();
-~defer lisp.destroy();
+~auto lisp = Lisp.new();
 ~String role = "editor";
 List outcome = lisp.eval(%(decide (quote ((role $role)))));
 String decision;

@@ -237,8 +237,7 @@ reuses one buffer and keeps the newline if present. Write it to a File or
 copy its bytes into another Buffer before the next iteration.
 
 ```x2c
-~File file = tmpfile();
-~defer file.close();
+~auto File file = tmpfile();
 ~file.puts("first\nsecond\n");
 ~file.rewind();
 Buffer result = auto Buffer.new();

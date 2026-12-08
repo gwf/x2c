@@ -92,8 +92,7 @@ buffer -- a copy of the image's colors as RGBA, whatever the image's own
 format. Index it to read and write:
 
 ```x2c
-ImagePixels pixels = photo.pixels();
-defer pixels.free();
+auto pixels = photo.pixels();
 
 for (int index = 0; index < pixels.len(); index++)
   if (pixels[index].r < 96) pixels[index] = Color.rgba(0, 0, 0, 0);

@@ -479,8 +479,7 @@ still performing a task rather than enumerating outcomes.
 import "feedparse" with Feed;
 
 int main(void) {
-  Feed feed = Feed.open(File.open("headlines.xml", "r").string_close());
-  defer feed.close();
+  auto feed = Feed.open(File.open("headlines.xml", "r").string_close());
 
   foreach (String title in feed.titles())
     printf("%s", %"- $title\n");
@@ -513,14 +512,15 @@ other importing programs.
 ~Feed Feed.open(String text) { return xcalloc(1, sizeof(struct Feed)); }
 ~Feed Feed.close(Feed feed) { return NULL; }
 ~List Feed.titles(Feed feed) { return NULL; }
+~#include "cleanup.x"
+~$cleanup.by(Feed, close);
 typedef enum FeedLisp {
   FEEDLISP_NAMESPACE
 } FeedLisp;
 
 $lisp.binding(feed_lisp, "feed-titles")
 static List _lisp_feed_titles(String document) {
-  Feed feed = Feed.open(document);
-  defer feed.close();
+  auto feed = Feed.open(document);
   return feed.titles();
 }
 
@@ -537,8 +537,7 @@ every binding from one call:
 import "feedparse" with FeedLisp;
 
 int main(void) {
-  Lisp lisp = Lisp.new();
-  defer lisp.destroy();
+  auto lisp = Lisp.new();
   FeedLisp.install(lisp);
 
   printf("%d\n", lisp.eval(%(length (feed-titles "<rss/>"))).int());

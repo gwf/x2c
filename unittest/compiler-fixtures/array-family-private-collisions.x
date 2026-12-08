@@ -13,8 +13,7 @@ macro Unit $probe.family(Type $family, Name $run) {
   $array.core.family($family, int);
 
   static int $run(int value) {
-    $family array = ($family) Block.new(sizeof(int));
-    defer Block.free((Block) array);
+    auto array = ($family) Block.new(sizeof(int));
     array.insert_element(0, value);
     int found = 0;
     if (!array.shift_element(&found)) return -1;

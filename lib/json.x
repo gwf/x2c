@@ -575,8 +575,7 @@ static void _elements(Writer &w, Var sequence, int depth) {
 }
 
 static void _members(Writer &w, Map object, int depth) {
-  Array names = [];
-  defer names.free();
+  auto Array names = [];
   foreach (Var (name, member) in object) {
     if (name is not <string> && !name.is_atom()) {
       Symbol tag = name.tag();

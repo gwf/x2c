@@ -234,10 +234,10 @@ static String first_line(String path) {
 }
 ```
 
-Prefer `defer` when a block owns a resource but has no handler. The
-release then sits next to the acquisition, so a reader can compare them.
-Keep the deferred statement small. Use `finally` when cleanup belongs to an
-existing `try` statement.
+Because `File` implements `Cleanup`, the first two statements can also be
+written as `auto input = File.open(path, "r");`. Use `defer` for a block
+exit that needs a different action, and `finally` for cleanup that belongs
+to an existing `try` statement.
 
 Use either form to release resources. Recovery belongs in a `catch`. Keep
 expected absence, exhaustion, and parse outcomes in return values, and let
@@ -270,8 +270,7 @@ executes, and the saved value is returned:
 
 ```x2c
 static String first_line(String path) {
-  File input = File.open(path, "r");
-  defer input.close();
+  auto input = File.open(path, "r");
   return input.readline();
 }
 ```
@@ -328,8 +327,7 @@ while a host read failure raises `<io-fail>` and transfers:
 
 ```x2c
 Block line = Block.new(1);
-File input = File.open("/etc/hosts", "r");
-defer input.close();
+auto input = File.open("/etc/hosts", "r");
 try {
   if (input.readline_into(line) == <eof>)
     printf("empty file\n");

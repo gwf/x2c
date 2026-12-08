@@ -238,8 +238,7 @@ static macro Unit $flat.family(
     unsigned cap = map.capacity;
     if (cap > ~0u / 2) raise %(size-limit (size $cap));
     unsigned capacity = cap * 2;
-    Bytes staged = Bytes_new(sizeof($bucket));
-    defer Bytes_free(staged);
+    auto Bytes staged = Bytes_new(sizeof($bucket));
     staged = Bytes_append(staged, 0, capacity);
 
     $storage expanded = *map;
@@ -504,11 +503,9 @@ static void MapMetaIntInt._expand(MapMetaIntInt map) {
   unsigned cap = map.capacity;
   if (cap > ~0u / 2) raise %(size-limit (size $cap));
   unsigned capacity = cap * 2;
-  Bytes staged_hashes = Bytes_new(sizeof(unsigned));
-  defer Bytes_free(staged_hashes);
+  auto Bytes staged_hashes = Bytes_new(sizeof(unsigned));
   staged_hashes = Bytes_append(staged_hashes, 0, capacity);
-  Bytes staged_entries = Bytes_new(sizeof(struct MapMetaEntry));
-  defer Bytes_free(staged_entries);
+  auto Bytes staged_entries = Bytes_new(sizeof(struct MapMetaEntry));
   staged_entries = Bytes_append(staged_entries, 0, capacity);
 
   struct MapMetaIntInt expanded = *map;
@@ -852,17 +849,13 @@ static void MapOrderIntInt._expand(MapOrderIntInt map) {
   unsigned cap = map.capacity, old_filled = map.filled;
   if (cap > ~0u / 2) raise %(size-limit (size $cap));
   unsigned capacity = cap * 2;
-  Bytes staged_hashes = Bytes_new(sizeof(unsigned));
-  defer Bytes_free(staged_hashes);
+  auto Bytes staged_hashes = Bytes_new(sizeof(unsigned));
   staged_hashes = Bytes_append(staged_hashes, 0, capacity);
-  Bytes staged_entries = Bytes_new(sizeof(struct MapMetaEntry));
-  defer Bytes_free(staged_entries);
+  auto Bytes staged_entries = Bytes_new(sizeof(struct MapMetaEntry));
   staged_entries = Bytes_append(staged_entries, 0, capacity);
-  Bytes staged_order = Bytes_new(sizeof(unsigned));
-  defer Bytes_free(staged_order);
+  auto Bytes staged_order = Bytes_new(sizeof(unsigned));
   staged_order = Bytes_append(staged_order, 0, capacity);
-  Bytes staged_positions = Bytes_new(sizeof(unsigned));
-  defer Bytes_free(staged_positions);
+  auto Bytes staged_positions = Bytes_new(sizeof(unsigned));
   staged_positions = Bytes_append(staged_positions, 0, capacity);
 
   struct MapOrderIntInt expanded = *map;

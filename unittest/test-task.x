@@ -424,14 +424,11 @@ static void task_lisp_activations_restore_after_suspension_and_failure(void) {
   for (int fail = 0; fail < 2; fail++) {
     Channel a = auto Channel.new(1);
     Channel b = auto Channel.new(1);
-    Lisp left_session = _task_lisp_session(a, fail);
-    defer left_session.destroy();
-    Lisp right_session = _task_lisp_session(b, 0);
-    defer right_session.destroy();
+    auto left_session = _task_lisp_session(a, fail);
+    auto right_session = _task_lisp_session(b, 0);
     Var left = Var.new(<p48>, left_session);
     Var right = Var.new(<p48>, right_session);
-    Lisp outer = Lisp.kernel();
-    defer outer.destroy();
+    auto outer = Lisp.kernel();
     Var caller = Var.new(<p48>, outer);
     outer.set_global("batch", Func.var(%!(void) => {
       int caught = 0;
@@ -616,8 +613,7 @@ static void task_small_stack_bounds_library_recursion(void) {
   String lists = %"$("(".repeat(1000))x$(")".repeat(1000))";
   Var nested = Json.parse(arrays), sum = 0;
   for (int i = 0; i < 1000; i++) sum = %(+ 1 $sum);
-  Lisp lisp = Lisp.new();
-  defer lisp.destroy();
+  auto lisp = Lisp.new();
   int matched = 0, compiled = 0, parsed = 0, written = 0, read = 0;
   int evaluated = 0, nested_matched = 0, sequence_matched = 0;
   Func job = %!(void) using &matched, &compiled, &parsed, &written, &read,

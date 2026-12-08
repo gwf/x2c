@@ -53,8 +53,7 @@ static void user_no_error_zero(void) {
 }
 
 static String run_tests(List arguments, int &status) {
-  File saved = Stdout, output = tmpfile();
-  defer output.close();
+  File saved = Stdout, output = auto tmpfile();
   Stdout = output;
   defer Stdout = saved;
   int argc = arguments.len();

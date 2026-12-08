@@ -7,8 +7,7 @@ import "torch" with Torch, TorchLisp;
 int main(void) {
   auto {
     Torch.manual_seed(7);
-    Lisp lisp = Lisp.new();
-    defer lisp.destroy();
+    auto lisp = Lisp.new();
     TorchLisp.install(lisp);
     lisp.eval_string(
       $dedent(%"

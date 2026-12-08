@@ -66,8 +66,7 @@ static void context_inherited_pools_reuse_ancestor_values(void) {
 }
 
 static void _context_raise_outward(void) {
-  Context context = Context.open_isolated_named("unwinding Context");
-  defer context.close();
+  auto context = Context.open_isolated_named("unwinding Context");
   String detail = String.new("private error detail");
   raise %(context-un (detail $detail));
 }
