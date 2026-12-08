@@ -18,8 +18,7 @@ links:
 ```x2c,ignore
 import "raylib";
 
-Image chart = Image.new(2160, 960, paper);
-defer chart.free();
+auto chart = Image.new(2160, 960, paper);
 // ... draw the title and the temperature grid ...
 Vector2 origin = { 84, 252 }, previous = { 0 };
 int index = 0;

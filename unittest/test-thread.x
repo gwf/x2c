@@ -458,8 +458,7 @@ static void thread_join_returns_void_worker_result(void) {
 }
 
 static void thread_joins_nested_packed_containers(void) {
-  Scope output = Scope.child();
-  defer output.destroy();
+  auto output = Scope.child();
   Thread thread = Thread.start_raw(
     _thread_packed_result_worker, &output, sizeof(output));
   Array graph = thread.join();
@@ -518,8 +517,7 @@ static void thread_joins_nested_packed_containers(void) {
 }
 
 static void thread_join_does_not_run_custom_exporter(void) {
-  Scope output = Scope.child();
-  defer output.destroy();
+  auto output = Scope.child();
   Thread thread = Thread.start_raw(
     _thread_recursive_export_worker, &output, sizeof(output));
   ContextProbe probe = thread.join();
@@ -566,8 +564,7 @@ static void thread_error_wide_values_survive_until_join(void) {
 }
 
 static void _failing_join_round(void) {
-  Scope output = Scope.child();
-  defer output.destroy();
+  auto output = Scope.child();
   Thread thread = Thread.start_raw(
     _thread_failing_export_worker, &output, sizeof(output));
   ContextProbe probe = thread.join();

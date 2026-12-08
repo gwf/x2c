@@ -306,8 +306,7 @@ static void _put_be32(File out, long value) {
 }
 
 static void _write_images(String path, long count) {
-  File out = File.open(path, "wb");
-  defer out.close();
+  auto out = File.open(path, "wb");
   _put_be32(out, 2051);
   _put_be32(out, count);
   _put_be32(out, 28);
@@ -321,8 +320,7 @@ static void _write_images(String path, long count) {
 }
 
 static void _write_labels(String path, long count) {
-  File out = File.open(path, "wb");
-  defer out.close();
+  auto out = File.open(path, "wb");
   _put_be32(out, 2049);
   _put_be32(out, count);
   unsigned char *classes = xcalloc(count, 1);

@@ -80,8 +80,7 @@ at most that many duplicate easy handles perform transfers at once.
 
 ```x2c
 List urls = %("https://example.com/guide" "https://example.com/reference");
-CurlBatch batch = easy.get_all(urls, 2);
-defer batch.free();
+auto batch = easy.get_all(urls, 2);
 for (int i = 0; i < batch.len(); i++) {
   try {
     CurlResponse response = batch.response(i);

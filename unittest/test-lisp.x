@@ -439,9 +439,7 @@ static void lisp_host_binding_shadows_only_the_child(void) {
 }
 
 static void lisp_remove_global_reveals_ancestor(void) {
-  Lisp parent = Lisp.kernel(), child = Lisp.kernel();
-  defer parent.destroy();
-  defer child.destroy();
+  auto Lisp parent = Lisp.kernel(), child = Lisp.kernel();
   parent.set_global("inherited", 1);
   parent.freeze();
   child.adopt(parent);
@@ -1726,8 +1724,7 @@ static void lisp_native_operators_match_their_lisp_definitions(void) {
 
 static void lisp_generated_filter(void) {
   for (int embedded = 0; embedded < 2; embedded++) {
-    Lisp lisp = embedded ? Lisp.new() : _boot_session();
-    defer lisp.destroy();
+    auto lisp = embedded ? Lisp.new() : _boot_session();
     _install(lisp, "log!", _native_log, %((func (("Var"))) "Var"));
     EXPECT_VAR_EQ(_ev(lisp, "(filter (lambda (x) 0) '(1 2 3))"),
                   _ev(lisp, "'(1 2 3)"));
@@ -1751,8 +1748,7 @@ static void lisp_generated_filter(void) {
 
 static void lisp_generated_algorithms(void) {
   for (int embedded = 0; embedded < 2; embedded++) {
-    Lisp lisp = embedded ? Lisp.new() : _boot_session();
-    defer lisp.destroy();
+    auto lisp = embedded ? Lisp.new() : _boot_session();
     _install(lisp, "log!", _native_log, %((func (("Var"))) "Var"));
     order_log[0] = 0;
     EXPECT_VAR_EQ(_ev(lisp, "(map log! '(1 2 3))"), _ev(lisp, "'(1 2 3)"));
@@ -2005,8 +2001,7 @@ static void lisp_iterator_callbacks_stay_with_their_session(void) {
 }
 
 static void lisp_callback_arguments_precede_session_checks(void) {
-  Lisp lisp = _boot_session();
-  defer lisp.destroy();
+  auto lisp = _boot_session();
   Iter mapped = _ev(lisp,
     "(Iter.map (range 1 3 1) (lambda (x) (+ x 1)))");
   Func unary = mapped.aux;

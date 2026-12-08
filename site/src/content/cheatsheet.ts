@@ -52,8 +52,7 @@ export const sheet: Section[] = [
     ["void bump(int &n)", "By reference; `&?p` allows `NULL`."],
   ] },
   { column: 1, title: "Lisp", rows: [
-    ["Lisp l = Lisp.new();", "Embedded Lisp interpreter."],
-    ["defer l.destroy();", "Free interpreter at scope exit."],
+    ["auto l = Lisp.new();", "Release the interpreter at block exit."],
     ["l.bind(\"f\", fn);", "Expose a native function."],
     ["int r = l.eval(%(f $n 2));", "`$n` splices C; converts back."],
   ] },

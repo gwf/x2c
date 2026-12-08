@@ -1034,8 +1034,7 @@ can create a session and evaluate forms:
 
 ```x2c
 meta static int lisp_sum(void) {
-  Lisp lisp = Lisp.new();
-  defer lisp.destroy();
+  auto lisp = Lisp.new();
   return lisp.eval(%(apply + (list 40 2)));
 }
 

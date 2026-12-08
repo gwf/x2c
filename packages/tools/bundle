@@ -48,8 +48,7 @@ static String read_version(Path compiler) =>
   %($compiler --version).job().output().strip("\n");
 
 static String digest(Path path) {
-  File file = File.open(path, "rb");
-  defer file.close();
+  auto file = File.open(path, "rb");
   return file.sha256();
 }
 

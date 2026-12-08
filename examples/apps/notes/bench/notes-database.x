@@ -33,8 +33,7 @@ Var Notes.database_worker(Var value) {
   foreach (Var message in app.requests) {
     NotesRequest *job = message.pointer();
     Channel reply = job.reply;
-    Scope output = NULL;
-    defer output.destroy();
+    auto Scope output = NULL;
     try {
       output = Scope.new();
       NotesReply *answer = make_reply(app, db, job, output);

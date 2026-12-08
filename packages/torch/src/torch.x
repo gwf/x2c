@@ -1163,8 +1163,7 @@ static Var _custom_invoke(Func function, AutogradContext context, Var value) {
 
 static int _custom_call(void *pointer, xt_autograd_context native,
     xt_tensor *inputs, int count, int forward, int outputs) {
-  Context context = NULL;
-  defer if (context) context.close();
+  auto Context context = NULL;
   $ffi.callback(*callback_error, 1, {
     context = Context.open_isolated();
     Func function = pointer;
@@ -1592,8 +1591,7 @@ static List _lisp_shape(Var tensor) {
 $lisp.binding(torch_lisp, "torch-values")
 static List _lisp_values(Var tensor) {
   Tensor value = _lisp_tensor_arg(tensor);
-  Array values = value.to_values();
-  defer values.free();
+  auto values = value.to_values();
   return values;
 }
 
