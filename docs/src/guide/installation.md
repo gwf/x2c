@@ -107,19 +107,24 @@ written by the installed compiler, runnable examples, an empty package
 directory, and license. [Building the compiler](../internals/building.md)
 describes the build in detail.
 
-## Write a first program
+## Next steps
 
-These steps assume `x2c` is on `PATH`, as after the release installer or
-`make install`. Start a project with
-[`x2c new`](../reference/cli.md#start-a-project):
+With `x2c` on your `PATH`, create a project, run it, and run its test:
 
 ```sh
-x2c new hello
-cd hello
+x2c new hello && cd hello && x2c run && x2c test
 ```
 
-The project holds `x2c.toml`, `.gitignore`, and one source file,
-`src/main.x`:
+Start `x2c repl` to try expressions interactively. Run `x2c help` for
+the command list or `x2c help run` for options to run a program.
+
+## Write a first program
+
+In the new `hello` project, edit `src/main.x` to change the greeting.
+The [project generator](../reference/cli.md#start-a-project) also writes
+`x2c.toml`, `.gitignore`, and a starter test in `tests/main_test.x`.
+For an older project without tests, add the first example from
+[Testing Your Project](testing.md) as `tests/main_test.x`.
 
 ```x2c
 /*  main.x -- greet the name given on the command line */

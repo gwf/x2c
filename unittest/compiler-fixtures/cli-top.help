@@ -4,25 +4,33 @@ Usage:
 x2c translates x2c source to C and can optionally compile and link the
 result with the host C toolchain.
 
-Commands:
+Quick Start:
+  x2c new hello && cd hello
+  x2c run
+  x2c test                  # Try x2c repl for an interactive session
 
+Build & Run:
   translate   Translate .x files to .c and .h files
   build       Translate, compile, and optionally link a target
   run         Build an executable and run it
   new         Create a project that builds and runs
   script      Build a script when it changes and run it
+
+Develop & Inspect:
   env         Show the resolved home, layout, and tools
-  install     Install a package into the home
-  remove      Remove an installed package
-  list        List installed packages
   help        Show help for x2c or one command
   bind        Generate a package's raw tier from a C header
   graph       Inspect x2c source graphs
   lint        Inspect x2c source style and idioms
   lsp         Serve editors over the Language Server Protocol
-  package     Install, remove, and list packages
   repl        Explore C and x2c libraries in a native playground
   test        Build and run project tests
+
+Packages & Updates:
+  install     Install a package into the home
+  remove      Remove an installed package
+  list        List installed packages
+  package     Install, remove, and list packages
   update      Check for and install compiler releases
 
 Global options:

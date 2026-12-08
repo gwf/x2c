@@ -20,6 +20,8 @@ x2c adds these features to C:
 - `String` provides immutable text with interpolation. Immutable `List`
   values share structure and support mapping, filtering, and folding;
   mutable `Array` and `Map` containers grow automatically and store `Var`s.
+  Instantiate typed arrays, maps, or sets with `$array.of`, `$map.of`,
+  or `$set.of`.
 - `Symbol` provides compact named values without declaring an enum;
   `SymbolSet` gives those names an explicit order and indexing.
 - `Iter` composes traversal operations, and `foreach` visits collections
@@ -31,7 +33,9 @@ x2c adds these features to C:
   functions, dot methods, and call chains are also available.
 - `Scope` and `Context` manage allocation lifetimes and isolated runtime
   state without garbage collection. Pools give immutable values nested
-  lifetimes.
+  lifetimes. Use [arenas](guide/memory.md) to release small allocations
+  together. The [region checker](guide/regions.md) diagnoses values that
+  can outlive their storage.
 - `match` selects the first matching case for structured `List` data and
   exposes named captures as local variables.
 - `Thread` runs work on native threads and returns results through `join`;
@@ -47,11 +51,16 @@ x2c adds these features to C:
   generate dual-number types from a `Type` hole and forward- and
   reverse-mode derivative functions with decorators.
 - `import` brings packages into a local namespace, including wrapped C
-  libraries and their x2c and Lisp bindings.
+  libraries and their x2c and Lisp bindings. Use typed handles to
+  [wrap a C library](guide/wrapping-c-libraries.md), or call functions by
+  name from [native modules](guide/native-modules.md).
 - `Lisp` evaluates code inside a running program, for DSLs and configuration.
   Compile-time code, by contrast, is ordinary x2c.
 
-A program can use one feature and keep the rest in C.
+The [command-line toolchain](reference/cli.md#commands) ships ten commands:
+`new`, `build`, and `test` for projects, `repl` for interactive work,
+`graph` and `lint` to inspect code, `lsp` for editors, `bind` and `package`
+for C bindings and packages, and `update` for compiler releases.
 
 ## Reading the book
 

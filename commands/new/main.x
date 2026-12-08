@@ -28,12 +28,24 @@ int main(int argc, char **argv) {
 }
 ";
 
+static macro Expression $source.project.test() =>
+  %"#include \"test.x\"
+
+\$test()
+static void interpolate_name(void) {
+  String name = \"world\";
+  \$expect_eq(%\"Hello, \$name!\", \"Hello, world!\");
+}
+
+\$test.main();
+";
+
 static macro Expression $source.project.ignore() =>
   ".x2c-build/\n";
 
 static macro Stmt $report.project.created(Expr $directory) {
   fprintf(
-    stderr, "x2c: created %s\nRun 'x2c run' in %s to build and run it.\n",
+    stderr, "x2c: created %s\nIn %s, run 'x2c run' and 'x2c test'.\n",
     $directory, $directory);
 }
 
@@ -74,8 +86,10 @@ static void _write_starter(Path dir, String name) {
   if (dir.exists() && (!dir.is_dir() || dir.list_dir()))
     $report.project.directory_occupied(dir);
   dir.join("src").make_dirs();
+  dir.join("tests").make_dirs();
   dir.join("x2c.toml").write_text($source.project.manifest(name));
   dir.join("src/main.x").write_text($source.project.main());
+  dir.join("tests/main_test.x").write_text($source.project.test());
   dir.join(".gitignore").write_text($source.project.ignore());
 }
 

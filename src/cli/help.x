@@ -52,22 +52,30 @@ static HelpPage help_pages[] = {
       target."),
     "Read additional arguments from a response file", "End option parsing",
     $dedent(%"
-    Inputs may be .x, .c, .o, or .a files. x2c links its runtime and
-    required platform libraries automatically. Directory operands and
-    unexpanded wildcard operands are rejected.
-    Direct builds default to a.out, lib<first-input-stem>.a, or
-    <first-input-stem>.so. Compile-only builds default to <stem>.o in the
-    current directory; a named build directory keeps multiple objects there.
-    Manifest products default to <project>/.x2c-build/<target-product>.
-    One manifest target is selected automatically; several need --target
-    or project.default-target. Profiles apply only when selected.
-    Direct intermediates are temporary. --save-temps retains and reuses them
-    in .x2c-build; --save-temps=<dir> and --build-dir <dir> select a directory.
-    The last named directory wins. Under Make, jobs default to one;
-    otherwise they default to the online processor count.
-    --debug logs compiler activity; -g emits native debug information.
-    Source mapping is on by default; -g -O0 debugs original x2c sources.
-    --no-source-map uses generated C locations.") },
+    Inputs
+      Pass .x, .c, .o, or .a files. Expand wildcards in the shell.
+      Directories and unexpanded wildcards are rejected. x2c links
+      the runtime and required platform libraries automatically.
+
+    Direct builds
+      Executables default to a.out. Libraries default to lib<first-input-stem>.a
+      or <first-input-stem>.so. Compile-only builds write <stem>.o in the
+      current directory, or keep multiple objects in a named build directory.
+
+    Project builds
+      Products go in <project>/.x2c-build/. A single target is selected
+      automatically. For several targets, use --target or project.default-target.
+      Profiles apply only when selected.
+
+    Intermediates and jobs
+      Direct builds use temporary files. --save-temps keeps and reuses them
+      in .x2c-build. To choose the directory, use --save-temps=<dir> or
+      --build-dir <dir>. The last named directory wins.
+      Jobs default to one under Make and one per online processor otherwise.
+
+    Debugging
+      --debug logs compiler activity. Use -g -O0 to debug the original x2c
+      sources. Use --no-source-map for locations in the generated C.") },
   { <run>,
     $dedent(%"
       Usage:
@@ -97,12 +105,13 @@ static HelpPage help_pages[] = {
       Usage:
         x2c new [options] <dir>
 
-      Create a project in <dir> that builds and runs as written: x2c.toml,
-      src/main.x, and .gitignore. The directory may be missing or empty."),
+      Create x2c.toml, src/main.x, tests/main_test.x, and .gitignore in
+      <dir>. The directory may be missing or empty."),
     "Read additional arguments from a response file", NULL,
     $dedent(%"
       The target is named after the last component of <dir>, which may
-      contain letters, digits, '_', and '-'. Run 'x2c run' in <dir> next.") },
+      contain letters, digits, '_', and '-'. Inside <dir>, run 'x2c run'
+      to start the program and 'x2c test' to run its test.") },
   { <script>,
     $dedent(%"
       Usage:
@@ -181,8 +190,8 @@ static void _print_help_usage(void) {
     Usage:
       x2c help [command]
 
-    Show top-level help or help for a command. External commands provide
-    their own help through --help."));
+    With no command, list commands and global options. Use 'x2c help help'
+    for this usage, or 'x2c help <command>' for a command's options."));
 }
 
 static void _print_top_help(void) {
@@ -194,11 +203,18 @@ static void _print_top_help(void) {
       x2c translates x2c source to C and can optionally compile and link the
       result with the host C toolchain.
 
-      Commands:
-    "));
+      Quick Start:
+        x2c new hello && cd hello
+        x2c run
+        x2c test                  # Try x2c repl for an interactive session"));
+
+  Array commands = auto [];
   for (CliCommand *command = cli_commands; command.name; command++)
-    printf("  %-12s%s\n", command.name.str(), command.description);
-  _print_external_commands();
+    commands.push($(command.name.str(), String.new(command.description)));
+  _add_external_commands(commands);
+  _print_command_group(commands, "Build & Run");
+  _print_command_group(commands, "Develop & Inspect");
+  _print_command_group(commands, "Packages & Updates");
   _print_options(0);
   puts("\nInput syntax:\n");
   _print_help_row(
@@ -212,26 +228,32 @@ static void _print_top_help(void) {
 
 /* Installed external commands list themselves in `commands.txt`, one
    `name|maturity|summary` line each. */
-static void _print_external_commands(void) {
+static void _add_external_commands(Array commands) {
   String libexec = Compiler.home_libexec();
   File manifest = libexec ? fopen(%"$libexec/commands.txt", "r") : NULL;
   if (!manifest) return;
   defer manifest.close();
-  Buffer buffer = auto Buffer.new();
-  while (manifest.readline_buffer(buffer) == <data>) {
-    buffer.reserve(buffer.len() + 1);
-    char *line = buffer.content.bytes;
-    line[buffer.len()] = 0;
-    char *maturity = strchr(line, '|');
-    if (!maturity) continue;
-    *maturity++ = 0;
-    if (CliRequest.is_builtin(line)) continue;
-    char *summary = strchr(maturity, '|');
-    if (!summary) continue;
-    *summary++ = 0;
-    summary[strcspn(summary, "\r\n")] = 0;
-    printf("  %-12s%s\n", line, summary);
+  foreach (String line in manifest) {
+    List fields = line.rstrip("\r\n").split("|", 2);
+    String name = fields.car();
+    if (fields.len() == 3 && name && !CliRequest.is_builtin(name))
+      commands.push($(name, fields.caddr()));
   }
+}
+
+static void _print_command_group(Array commands, String title) {
+  printf("\n%s:\n", title);
+  foreach (String (name, summary) in commands)
+    if (_command_group(name) == title)
+      printf("  %-12s%s\n", name, summary);
+}
+
+static String _command_group(String name) {
+  if (%("translate" "build" "run" "new" "script").contains(name))
+    return "Build & Run";
+  if (%("install" "remove" "list" "package" "update").contains(name))
+    return "Packages & Updates";
+  return "Develop & Inspect";
 }
 
 /* Reports whether `name` is an external command this compiler should
