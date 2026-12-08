@@ -17,20 +17,20 @@ static TextField message = TextField.of("Release notes are up ", 160);
 static int skin_tone;
 
 // A message field with a button that opens an emoji picker beside it.
-static void _message(Ui ui) {
+static void message_row(Ui ui) {
   ui.row (gap: 8, align: center, width: fill, max_width: 480) {
     ui.input("message", message, width: fill);
     if (ui.icon_button(smile, tooltip: "Emoji"))
       ui.popover_toggle("emoji-pop");
     ui.popover ("emoji-pop", placement: bottom_end, width: 340, pad: 0) {
       String emoji = ui.emoji_picker("emoji", tone: &skin_tone, height: 260);
-      if (emoji && _append(message, emoji)) ui.popover_close("emoji-pop");
+      if (emoji && append(message, emoji)) ui.popover_close("emoji-pop");
     }
   }
 }
 
 // Appends `text` to `field` when it fits whole, and returns whether it did.
-static bool _append(TextField field, String text) {
+static bool append(TextField field, String text) {
   String joined = field.text() + text;
   if (joined.len() >= field.capacity) return false;
   field.set(joined);
@@ -78,5 +78,5 @@ void page_smart_inputs(Ui ui) {
   section(ui, "Emoji picker",
           "Search by name, jump by group, pick a skin tone. Recent emoji "
           "come first.");
-  _message(ui);
+  message_row(ui);
 }

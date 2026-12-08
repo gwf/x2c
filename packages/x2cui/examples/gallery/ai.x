@@ -52,32 +52,32 @@ static PromptSuggestions suggestions = PromptSuggestions.of([
   {icon: pencil, title: "Draft an email", detail: "Clear and friendly"},
   {icon: bug, title: "Debug an error", detail: "Paste the stack trace"}]);
 
-static void _start_answer(Ui ui) {
+static void start_answer(Ui ui) {
   busy = true;
   busy_since = ui.time();
 }
 
 // Returns how long the assistant has been answering, and ends an answer
 // that has taken nine seconds.
-static double _answer_time(Ui ui) {
+static double answer_time(Ui ui) {
   double elapsed = busy ? ui.time() - busy_since : 0;
   if (elapsed > 9) busy = false;
   return elapsed;
 }
 
-static void _conversation(Ui ui, double elapsed) {
+static void conversation(Ui ui, double elapsed) {
   section(ui, "Conversation", "Reasoning, tool calls, an answer with "
                               "sources, and the composer.");
   ui.chat_message("Why do immediate mode toolkits feel so fast? Cite a "
                   "few sources.", mine: true);
-  _work(ui, elapsed);
-  _answer(ui);
-  _response_bar(ui);
-  _composer(ui);
+  work(ui, elapsed);
+  answer(ui);
+  response_bar(ui);
+  composer(ui);
 }
 
 // The assistant's reasoning and tool calls before it answers.
-static void _work(Ui ui, double elapsed) {
+static void work(Ui ui, double elapsed) {
   ui.reasoning ("think", thinking: busy, seconds: busy ? elapsed : 8) {
     ui.text("The question is about perceived speed. Two parts: how little "
             "work a frame does, and how quickly input shows up on screen.",
@@ -100,7 +100,7 @@ static void _work(Ui ui, double elapsed) {
                     seconds: elapsed);
 }
 
-static void _answer(Ui ui) {
+static void answer(Ui ui) {
   ui.typewriter("answer", "They do very little work per frame: the "
                 "interface is rebuilt from your data, laid out once and "
                 "drawn in a handful of batches, so there is no tree of "
@@ -115,11 +115,11 @@ static void _answer(Ui ui) {
   ui.source_list("sources", sources);
 }
 
-static void _response_bar(Ui ui) {
+static void response_bar(Ui ui) {
   ui.row (gap: 8, align: center, width: fill) {
     int actions = ui.response_actions("actions",
       copy_text: "They do very little work per frame.", vote: &vote);
-    if (actions & CUI_RESPONSE_REGENERATE) _start_answer(ui);
+    if (actions & CUI_RESPONSE_REGENERATE) start_answer(ui);
     ui.spacer();
     ui.context_meter("ctx", 113400, 200000, parts: [
       {label: "System", value: 3200}, {label: "Files", value: 41800},
@@ -127,7 +127,7 @@ static void _response_bar(Ui ui) {
   }
 }
 
-static void _composer(Ui ui) {
+static void composer(Ui ui) {
   int event = ui.chat_composer("composer", draft,
     placeholder: "Ask a follow up", busy: busy, attachments: files,
     removed: &removed, model: &model, models: [
@@ -138,7 +138,7 @@ static void _composer(Ui ui) {
       {name: "Atlas Mini", detail: "Runs on your own machine", icon: box}]);
   if (event & CUI_COMPOSER_SEND) {
     draft.set("");
-    _start_answer(ui);
+    start_answer(ui);
   }
   if (event & CUI_COMPOSER_STOP) busy = false;
   if (event & CUI_COMPOSER_REMOVE)
@@ -147,7 +147,7 @@ static void _composer(Ui ui) {
     ui.toast("Attach files", description: "Drop files on the window, too.");
 }
 
-static void _voice(Ui ui) {
+static void voice(Ui ui) {
   double now = ui.time();
   double level = 0.35 + 0.35 * sin(now * 5.1) * sin(now * 1.7);
   ui.column (align: center, gap: 12, width: fill) {
@@ -160,15 +160,15 @@ static void _voice(Ui ui) {
 }
 
 void page_ai(Ui ui) {
-  double elapsed = _answer_time(ui);
+  double elapsed = answer_time(ui);
   ui.row (gap: 28, align: start, width: fill) {
-    ui.column (width: grow(1.6), gap: 14) _conversation(ui, elapsed);
+    ui.column (width: grow(1.6), gap: 14) conversation(ui, elapsed);
     ui.column (width: grow(1), gap: 14) {
       section(ui, "Agent plan", "Steps and their status.");
       ui.agent_plan("plan", busy ? answering : answered,
                     title: "Research plan");
       section(ui, "Voice", "Idle, listening, thinking and speaking.");
-      _voice(ui);
+      voice(ui);
       section(ui, "Suggestions", "Ways to start.");
       int picked = ui.prompt_suggestions("sugg", suggestions, columns: 1);
       if (picked >= 0) draft.set(%"$(suggestions[picked].title): ");

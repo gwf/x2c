@@ -33,10 +33,10 @@ static TraceSpans one_frame = TraceSpans.of([
 static TraceTracks threads = TraceTracks.of([
   {name: "Main thread"}, {name: "Render"}, {name: "Worker 1"},
   {name: "Worker 2"}, {name: "GPU"}]);
-static TraceSpans spans = _frames(one_frame, 3);
+static TraceSpans spans = frames(one_frame, 3);
 static cui_trace_view viewport = cui_trace_view.of(
   start: 0.0042, end: 0.0418, mark_start: 0.0161, mark_end: 0.0236);
-static int selected_span = _first_after(spans, "Update", FRAME_TIME);
+static int selected_span = first_after(spans, "Update", FRAME_TIME);
 
 static int selected_request = 2, selected_node = 1, selected_commit = 1;
 static int selected_job = 3;
@@ -61,7 +61,7 @@ static TextField cron = TextField.of("30 9 * * 1-5", 64);
 static int shown_mods = PRIMARY;
 
 // Returns `count` copies of `frame`, one after another, in CUI's order.
-static TraceSpans _frames(TraceSpans frame, int count) {
+static TraceSpans frames(TraceSpans frame, int count) {
   TraceSpans spans = TraceSpans.of([]);
   for (int i = 0; i < count; i++)
     foreach (cui_trace_span *span in frame) {
@@ -75,7 +75,7 @@ static TraceSpans _frames(TraceSpans frame, int count) {
 }
 
 // Returns the index of the first span named `name` to start after `time`.
-static int _first_after(TraceSpans spans, String name, double time) {
+static int first_after(TraceSpans spans, String name, double time) {
   for (int i = 0; i < spans.len(); i++) {
     String found = spans[i].name;
     if (found == name && spans[i].start > time) return i;
@@ -83,7 +83,7 @@ static int _first_after(TraceSpans spans, String name, double time) {
   return -1;
 }
 
-static void _trace(Ui ui) {
+static void trace(Ui ui) {
   ui.column (width: fill, max_width: 1000)
     ui.trace_view("trace", threads, spans, viewport, selected_span,
       height: 320, markers: [
@@ -93,7 +93,7 @@ static void _trace(Ui ui) {
         {name: "vsync", time: 0.0332, tone: neutral}]);
 }
 
-static void _waterfall(Ui ui) {
+static void waterfall(Ui ui) {
   ui.column (width: fill, max_width: 1000)
     ui.waterfall("net", [
       {name: "https://shop.example.com/", method: "GET", status: 200,
@@ -130,7 +130,7 @@ static void _waterfall(Ui ui) {
       loaded: 0.68);
 }
 
-static void _dependencies(Ui ui) {
+static void dependencies(Ui ui) {
   ui.column (width: fill, max_width: 1000)
     ui.graph_view("deps", [
       {label: "app", detail: "executable", tone: violet},
@@ -148,7 +148,7 @@ static void _dependencies(Ui ui) {
       selected: &selected_node, height: 340);
 }
 
-static void _commits(Ui ui) {
+static void commits(Ui ui) {
   ui.column (width: fill, max_width: 920)
     ui.commit_graph("history", [
       {hash: "a91f3c2e", message: "Merge branch 'feature/trace-viewer'",
@@ -178,7 +178,7 @@ static void _commits(Ui ui) {
       selected: &selected_commit, height: 320);
 }
 
-static void _pipeline(Ui ui) {
+static void pipeline(Ui ui) {
   ui.column (width: fill, max_width: 920)
     ui.pipeline("run", %("Build" "Test" "Package" "Deploy"), [
       {name: "linux-x64", stage: 0, status: passed, duration: 142},
@@ -195,7 +195,7 @@ static void _pipeline(Ui ui) {
       selected: &selected_job);
 }
 
-static void _problems(Ui ui) {
+static void problems(Ui ui) {
   ui.column (width: fill, max_width: 760)
     ui.problems("problems", [
       {severity: error, message: "use of undeclared identifier 'frame_time'",
@@ -224,27 +224,27 @@ static void _problems(Ui ui) {
        code: "-Wsign-compare"}], height: 300);
 }
 
-static void _headers(Ui ui) {
+static void header_table(Ui ui) {
   ui.column (gap: 10, width: fill, max_width: 680) {
     ui.text("Headers", font: medium);
     ui.kv_editor("headers", headers);
   }
 }
 
-static void _query(Ui ui) {
+static void query_builder(Ui ui) {
   ui.column (gap: 10, width: fill, max_width: 720) {
     ui.query_builder("filter", query_fields, query);
     ui.text(query_fields.text(query), size: 12, color: text_muted);
   }
 }
 
-static void _schedule(Ui ui) {
+static void schedule(Ui ui) {
   ui.column (width: fill, max_width: 560)
     ui.schedule_picker("backup", cron, now: 1794211200, utc: true,
                        next_count: 3);
 }
 
-static void _keymap(Ui ui) {
+static void keymap(Ui ui) {
   ui.column (width: fill, max_width: 900)
     ui.keymap("keys", [
       {combo: {mods: PRIMARY, key: s}, action: "Save", category: FILES},
@@ -285,30 +285,30 @@ void page_devtools(Ui ui) {
   section(ui, "Trace viewer",
           "Wheel zooms, drag pans, Shift+drag measures, a lane's name "
           "folds it.");
-  _trace(ui);
+  trace(ui);
   section(ui, "Network waterfall",
           "Hover a bar for its timing; Up and Down move the selection.");
-  _waterfall(ui);
+  waterfall(ui);
   section(ui, "Dependency graph",
           "Hover a node to light up its neighbours; wheel zooms, F fits.");
-  _dependencies(ui);
+  dependencies(ui);
   section(ui, "Commit graph",
           "Branch lanes, merges and refs; only the rows in view are built.");
-  _commits(ui);
+  commits(ui);
   section(ui, "Pipeline", "Stages of jobs; a stage sums up its jobs.");
-  _pipeline(ui);
+  pipeline(ui);
   section(ui, "Problems",
           "Grouped by file; filter by severity or text, Enter opens.");
-  _problems(ui);
+  problems(ui);
   section(ui, "Key-value editor",
           "Type in the empty row to add a pair; the lock hides a value.");
-  _headers(ui);
+  header_table(ui);
   section(ui, "Query builder", "Nested all and any groups.");
-  _query(ui);
+  query_builder(ui);
   section(ui, "Schedule picker",
           "Writes a cron expression and shows the next runs.");
-  _schedule(ui);
+  schedule(ui);
   section(ui, "Keymap",
           "Shortcuts on a keyboard; keys bound twice are marked.");
-  _keymap(ui);
+  keymap(ui);
 }
