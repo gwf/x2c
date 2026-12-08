@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xDF42A675__
-#define __GUARD_0xDF42A675__
+#ifndef __15445865061412327501
+#define __15445865061412327501
 
 #include "private-keywords.h"
 #include "tokenizer.h"
@@ -17,4 +17,4 @@ Symbol Tokenizer_read_lisp_form(Tokenizer t, String source, unsigned base, unsig
 Tokenizer Tokenizer_from_lisp(String source, Scope * scope);
 
 
-#endif /* __GUARD_0xDF42A675__ */
+#endif /* __15445865061412327501 */

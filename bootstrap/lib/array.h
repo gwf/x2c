@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x0F89E663__
-#define __GUARD_0x0F89E663__
+#ifndef __12799886052974608387
+#define __12799886052974608387
 
 #include "error-macros.h"
 #include "integer-ops.h"
@@ -24,63 +24,63 @@ typedef Block Array;
 #include "var/var.h"
 Array Array_new(void);
 
-int Array_try_next(Array _x2c_gensym_macro_array_15, int * _x2c_gensym_macro_cursor_1, Var * _x2c_gensym_macro_out_4);
+int Array_try_next(Array _99, int * _100, Var * _101);
 
-Var Array_push(Array _x2c_gensym_macro_array_16, Var _x2c_gensym_macro_value_4);
+Var Array_push(Array _102, Var _103);
 
-int Array_try_take_last(Array _x2c_gensym_macro_array_17, Var * _x2c_gensym_macro_out_5);
+int Array_try_take_last(Array _104, Var * _105);
 
-Var Array_take_last(Array _x2c_gensym_macro_array_18);
+Var Array_take_last(Array _106);
 
-Var Array_shift(Array _x2c_gensym_macro_array_19);
+Var Array_shift(Array _108);
 
-Var Array_unshift(Array _x2c_gensym_macro_array_20, Var _x2c_gensym_macro_value_7);
+Var Array_unshift(Array _110, Var _111);
 
-Var Array_insert(Array _x2c_gensym_macro_array_21, int _x2c_gensym_macro_index_5, Var _x2c_gensym_macro_value_8);
+Var Array_insert(Array _112, int _113, Var _114);
 
-Var Array_remove(Array _x2c_gensym_macro_array_22, int _x2c_gensym_macro_index_6);
+Var Array_remove(Array _115, int _116);
 
-Array Array_copy(Array _x2c_gensym_macro_array_23);
+Array Array_copy(Array _118);
 
-Array Array_getslice(Array _x2c_gensym_macro_array_24, int _x2c_gensym_macro_start_6, int _x2c_gensym_macro_end_5, int _x2c_gensym_macro_step_1);
+Array Array_getslice(Array _119, int _120, int _121, int _122);
 
-Array Array_setslice(Array _x2c_gensym_macro_array_25, int _x2c_gensym_macro_start_7, int _x2c_gensym_macro_end_6, Array _x2c_gensym_macro_values_2);
+Array Array_setslice(Array _123, int _124, int _125, Array _126);
 
-Array Array_remslice(Array _x2c_gensym_macro_array_26, int _x2c_gensym_macro_start_8, int _x2c_gensym_macro_end_7);
+Array Array_remslice(Array _127, int _128, int _129);
 
-Array Array_splice(Array _x2c_gensym_macro_array_27, int _x2c_gensym_macro_index_7, int _x2c_gensym_macro_remove_count_1, Array _x2c_gensym_macro_values_3);
+Array Array_splice(Array _130, int _131, int _132, Array _133);
 
-Array Array_concat(Array _x2c_gensym_macro_a_3, Array _x2c_gensym_macro_b_3);
+Array Array_concat(Array _134, Array _135);
 
-Array Array_reverse(Array _x2c_gensym_macro_array_28);
+Array Array_reverse(Array _136);
 
-int Array_index(Array _x2c_gensym_macro_array_29, Var _x2c_gensym_macro_value_10);
+int Array_index(Array _137, Var _138);
 
-int Array_contains(Array _x2c_gensym_macro_array_30, Var _x2c_gensym_macro_value_11);
+int Array_contains(Array _139, Var _140);
 
-int Array_count(Array _x2c_gensym_macro_array_31, Var _x2c_gensym_macro_value_12);
+int Array_count(Array _141, Var _142);
 
-int Array_equal(Array _x2c_gensym_macro_a_4, Array _x2c_gensym_macro_b_4);
+int Array_equal(Array _143, Array _144);
 
 Iter Array_iter(Array, Iter);
 
-Var Array_find(Array _x2c_gensym_macro_array_32, Func _x2c_gensym_macro_pred_0);
+Var Array_find(Array _145, Func _146);
 
 void Array_free(Array array);
 
-int Array_compare(Array _x2c_gensym_macro_a_5, Array _x2c_gensym_macro_b_5);
+int Array_compare(Array _148, Array _149);
 
-Buffer Array_write_repr(Array _x2c_gensym_macro_array_33, Buffer _x2c_gensym_macro_out_6);
+Buffer Array_write_repr(Array _150, Buffer _151);
 
-Buffer Array_write_str(Array _x2c_gensym_macro_array_34, Buffer _x2c_gensym_macro_out_7);
+Buffer Array_write_str(Array _152, Buffer _153);
 
-String Array_str(Array _x2c_gensym_macro_array_35);
+String Array_str(Array _154);
 
-String Array_repr(Array _x2c_gensym_macro_array_36);
+String Array_repr(Array _156);
 
 Iter Array_iter(Array, Iter);
 
-Iter Array_iter(Array _x2c_gensym_macro_array_39, Iter _x2c_gensym_macro_dest_0);
+Iter Array_iter(Array _180, Iter _181);
 
 Var Array_getindex(Array array, int index);
 
@@ -138,19 +138,19 @@ List _container_option(List options, String name);
 
 List _container_call(String name, List arguments);
 
-void Array_clear(Array a0);
+void Array_clear(Array _202);
 
-size_t Array_len(Array a0);
+size_t Array_len(Array _203);
 
-size_t Array_capacity(Array a0);
+size_t Array_capacity(Array _204);
 
-int Array_truth(Array a0);
+int Array_truth(Array _205);
 
-void Array_pop(Array a0);
+void Array_pop(Array _206);
 
-void Array_free(Array a0);
+void Array_free(Array _207);
 
-void Array_truncate(Array a0, size_t a1);
+void Array_truncate(Array _208, size_t _209);
 
 
-#endif /* __GUARD_0x0F89E663__ */
+#endif /* __12799886052974608387 */

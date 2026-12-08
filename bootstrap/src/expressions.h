@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xFF155186__
-#define __GUARD_0xFF155186__
+#ifndef __10720501408678137458
+#define __10720501408678137458
 
 #include "x2c.h"
 #include "private-keywords.h"
@@ -89,4 +89,4 @@ List Compiler_converter_call(Compiler c, List expr, Type type, Type target);
 int Compiler_is_builtin_converter_call(Compiler c, List expr);
 
 
-#endif /* __GUARD_0xFF155186__ */
+#endif /* __10720501408678137458 */

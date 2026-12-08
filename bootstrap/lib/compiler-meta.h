@@ -2,13 +2,17 @@
 
 #pragma once
 
-#ifndef __GUARD_0x37594033__
-#define __GUARD_0x37594033__
+#ifndef __12266268023431752069
+#define __12266268023431752069
 
 #include "meta.h"
 List _x2c_operator_rows(void);
 
 List _x2c_operator_row(Symbol op);
+
+List _x2c_binding_global(String stable_role);
+
+List _x2c_local_binding_for(Var key);
 
 List _x2c_literal_list(List values);
 
@@ -31,4 +35,4 @@ Map _x2c_prelude_records(void);
 Var _x2c_symbol_set(List symbols);
 
 
-#endif /* __GUARD_0x37594033__ */
+#endif /* __12266268023431752069 */

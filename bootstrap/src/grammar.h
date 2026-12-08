@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xB51D9586__
-#define __GUARD_0xB51D9586__
+#ifndef __12382681058954105260
+#define __12382681058954105260
 
 #include "x2c.h"
 #include "common.h"
@@ -21,4 +21,4 @@ List Macro_content_pattern(Macro shape, List names);
 List Macro_call_content(Macro call, List callee, List arguments);
 
 
-#endif /* __GUARD_0xB51D9586__ */
+#endif /* __12382681058954105260 */

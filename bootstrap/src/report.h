@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x5A27E209__
-#define __GUARD_0x5A27E209__
+#ifndef __10516721632454558785
+#define __10516721632454558785
 
 #include "x2c.h"
 #include <errno.h>
@@ -42,4 +42,4 @@ String report_duration(unsigned long microseconds);
 String report_size(unsigned long long bytes);
 
 
-#endif /* __GUARD_0x5A27E209__ */
+#endif /* __10516721632454558785 */

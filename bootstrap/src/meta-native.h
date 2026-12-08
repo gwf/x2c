@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x7A1F118E__
-#define __GUARD_0x7A1F118E__
+#ifndef __17662324219314586162
+#define __17662324219314586162
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -117,4 +117,4 @@ List Compiler_native_meta_targets(List paths, int callbacks);
 int Compiler_iterator_arity(List signature);
 
 
-#endif /* __GUARD_0x7A1F118E__ */
+#endif /* __17662324219314586162 */

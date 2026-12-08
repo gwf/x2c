@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x9DB094CE__
-#define __GUARD_0x9DB094CE__
+#ifndef __15345442207370082926
+#define __15345442207370082926
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -32,4 +32,4 @@ void Compiler_check_meta_regions(Compiler c, List fn);
 Map Compiler_audit_regions(Compiler c, List ast, Map seed, Map effects, Array findings);
 
 
-#endif /* __GUARD_0x9DB094CE__ */
+#endif /* __15345442207370082926 */

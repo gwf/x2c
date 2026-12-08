@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x5EEB09AF__
-#define __GUARD_0x5EEB09AF__
+#ifndef __9327118609178572373
+#define __9327118609178572373
 
 #include "x2c.h"
 typedef struct _JobLaunch{
@@ -26,23 +26,23 @@ typedef struct Job{
 
 Job Job_alloc(void);
 
-void Job_free(Job value);
+void Job_free(Job _0);
 
-Var Job_var(Job value);
+Var Job_var(Job _0);
 
-Job Var_job(Var value);
+Job Var_job(Var _1);
 
-int Job_equal(Job left, Job right);
+int Job_equal(Job _2, Job _3);
 
-unsigned Job_hash(Job value);
+unsigned Job_hash(Job _4);
 
-Buffer Job_write_str(Job value, Buffer out);
+Buffer Job_write_str(Job _5, Buffer _6);
 
-String Job_str(Job value);
+String Job_str(Job _7);
 
-Buffer Job_write_repr(Job value, Buffer out);
+Buffer Job_write_repr(Job _8, Buffer _9);
 
-String Job_repr(Job value);
+String Job_repr(Job _10);
 
 Job Var_job(Var value);
 
@@ -87,4 +87,4 @@ int Job_decode_wait_status(int raw, int * signal);
 String Env_get(String name);
 
 
-#endif /* __GUARD_0x5EEB09AF__ */
+#endif /* __9327118609178572373 */

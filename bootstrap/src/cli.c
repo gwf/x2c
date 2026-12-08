@@ -1,117 +1,117 @@
-#define _x2c_gensym_initializer_choice_6D011170_0_expanded(_x2c_gensym_static_input_0,_x2c_gensym_static_input_1,_x2c_gensym_static_input_2,_x2c_gensym_static_input_3,_x2c_gensym_static_input_4,_x2c_gensym_static_input_5,_x2c_gensym_static_input_6,_x2c_gensym_static_input_7,_x2c_gensym_static_input_8,_x2c_gensym_static_input_9,_x2c_gensym_static_input_10,_x2c_gensym_static_input_11,_x2c_gensym_static_input_12,_x2c_gensym_static_input_13,_x2c_gensym_static_input_14,_x2c_gensym_static_input_15,_x2c_gensym_static_input_16,_x2c_gensym_static_input_17,_x2c_gensym_static_input_18,_x2c_gensym_static_input_19,_x2c_gensym_static_input_20,_x2c_gensym_static_input_21,_x2c_gensym_static_input_22,_x2c_gensym_static_input_23,_x2c_gensym_static_input_24,_x2c_gensym_static_input_25,_x2c_gensym_static_input_26,_x2c_gensym_static_input_27,_x2c_gensym_static_input_28,_x2c_gensym_static_input_29,_x2c_gensym_static_input_30,_x2c_gensym_static_input_31,_x2c_gensym_static_input_32,_x2c_gensym_static_input_33,_x2c_gensym_static_input_34,_x2c_gensym_static_input_35,_x2c_gensym_static_input_36,_x2c_gensym_static_input_37,_x2c_gensym_static_input_38,_x2c_gensym_static_input_39,_x2c_gensym_static_input_40,_x2c_gensym_static_input_41,_x2c_gensym_static_input_42,_x2c_gensym_static_input_43,_x2c_gensym_static_input_44,_x2c_gensym_static_input_45,_x2c_gensym_static_input_46,_x2c_gensym_static_input_47,_x2c_gensym_static_input_48,_x2c_gensym_static_input_49,_x2c_gensym_static_input_50,_x2c_gensym_static_input_51,_x2c_gensym_static_input_52,_x2c_gensym_static_input_53,_x2c_gensym_static_input_54,_x2c_gensym_static_input_55,_x2c_gensym_static_input_56,_x2c_gensym_static_input_57,_x2c_gensym_static_input_58,_x2c_gensym_static_input_59,_x2c_gensym_static_input_60,_x2c_gensym_static_input_61,_x2c_gensym_static_input_62,_x2c_gensym_static_input_63,_x2c_gensym_static_input_64,_x2c_gensym_static_input_65,_x2c_gensym_static_input_66,_x2c_gensym_static_input_67,_x2c_gensym_static_input_68,_x2c_gensym_static_input_69,_x2c_gensym_static_input_70,_x2c_gensym_static_input_71,_x2c_gensym_static_input_72,_x2c_gensym_static_input_73,_x2c_gensym_static_input_74,_x2c_gensym_static_input_75,_x2c_gensym_static_input_76,_x2c_gensym_static_input_77,_x2c_gensym_static_input_78,_x2c_gensym_static_input_79,_x2c_gensym_static_input_80,_x2c_gensym_static_input_81,_x2c_gensym_static_input_82,_x2c_gensym_static_input_83,_x2c_gensym_static_input_84,_x2c_gensym_static_input_85,_x2c_gensym_static_input_86,_x2c_gensym_static_input_87,_x2c_gensym_static_input_88,_x2c_gensym_static_input_89,_x2c_gensym_static_input_90,_x2c_gensym_static_input_91,_x2c_gensym_static_input_92,_x2c_gensym_static_input_93,_x2c_gensym_static_input_94,_x2c_gensym_static_input_95,_x2c_gensym_static_input_96,_x2c_gensym_static_input_97,_x2c_gensym_static_input_98,_x2c_gensym_static_input_99,_x2c_gensym_static_input_100,_x2c_gensym_static_input_101,_x2c_gensym_static_input_102,_x2c_gensym_static_input_103,_x2c_gensym_static_input_104,_x2c_gensym_static_input_105,_x2c_gensym_static_input_106,_x2c_gensym_static_input_107,_x2c_gensym_static_input_108,_x2c_gensym_static_input_109,_x2c_gensym_static_input_110,_x2c_gensym_static_input_111,_x2c_gensym_static_input_112,_x2c_gensym_static_input_113,_x2c_gensym_static_input_114,_x2c_gensym_static_input_115,_x2c_gensym_static_input_116,_x2c_gensym_static_input_117,_x2c_gensym_static_input_118,_x2c_gensym_static_input_119,_x2c_gensym_static_input_120,_x2c_gensym_static_input_121,_x2c_gensym_static_input_122,_x2c_gensym_static_input_123,_x2c_gensym_static_input_124,_x2c_gensym_static_input_125,_x2c_gensym_static_input_126,_x2c_gensym_static_input_127,_x2c_gensym_static_input_128,_x2c_gensym_static_input_129,_x2c_gensym_static_input_130,_x2c_gensym_static_input_131,_x2c_gensym_static_input_132,_x2c_gensym_static_input_133,_x2c_gensym_static_input_134,_x2c_gensym_static_input_135,_x2c_gensym_static_input_136,_x2c_gensym_static_input_137,_x2c_gensym_static_input_138,_x2c_gensym_static_input_139,_x2c_gensym_static_input_140,_x2c_gensym_static_input_141,_x2c_gensym_static_input_142,_x2c_gensym_static_input_143,_x2c_gensym_static_input_144,_x2c_gensym_static_input_145,_x2c_gensym_static_input_146,_x2c_gensym_static_input_147,_x2c_gensym_static_input_148,_x2c_gensym_static_input_149,_x2c_gensym_static_input_150,_x2c_gensym_static_input_151,_x2c_gensym_static_input_152,_x2c_gensym_static_input_153,_x2c_gensym_static_input_154,_x2c_gensym_static_input_155) static void _x2c_gensym_static_initialize_0(void){\
+#define __9877138054418442600(_81,_82,_83,_84,_85,_86,_87,_88,_89,_90,_91,_92,_93,_94,_95,_96,_97,_98,_99,_100,_101,_102,_103,_104,_105,_106,_107,_108,_109,_110,_111,_112,_113,_114,_115,_116,_117,_118,_119,_120,_121,_122,_123,_124,_125,_126,_127,_128,_129,_130,_131,_132,_133,_134,_135,_136,_137,_138,_139,_140,_141,_142,_143,_144,_145,_146,_147,_148,_149,_150,_151,_152,_153,_154,_155,_156,_157,_158,_159,_160,_161,_162,_163,_164,_165,_166,_167,_168,_169,_170,_171,_172,_173,_174,_175,_176,_177,_178,_179,_180,_181,_182,_183,_184,_185,_186,_187,_188,_189,_190,_191,_192,_193,_194,_195,_196,_197,_198,_199,_200,_201,_202,_203,_204,_205,_206,_207,_208,_209,_210,_211,_212,_213,_214,_215,_216,_217,_218,_219,_220,_221,_222,_223,_224,_225,_226,_227,_228,_229,_230,_231,_232,_233,_234,_235,_236) static void __230(void){\
   {\
-    if(_x2c_gensym_static_input_0) _x2c_gensym_static_input_1;\
-    if(_x2c_gensym_static_input_2) _x2c_gensym_static_input_3;\
-    if(_x2c_gensym_static_input_4) _x2c_gensym_static_input_5;\
-    if(_x2c_gensym_static_input_6) _x2c_gensym_static_input_7;\
-    if(_x2c_gensym_static_input_8) _x2c_gensym_static_input_9;\
-    if(_x2c_gensym_static_input_10) _x2c_gensym_static_input_11;\
-    if(_x2c_gensym_static_input_12) _x2c_gensym_static_input_13;\
-    if(_x2c_gensym_static_input_14) _x2c_gensym_static_input_15;\
-    if(_x2c_gensym_static_input_16) _x2c_gensym_static_input_17;\
-    if(_x2c_gensym_static_input_18) _x2c_gensym_static_input_19;\
-    if(_x2c_gensym_static_input_20) _x2c_gensym_static_input_21;\
-    if(_x2c_gensym_static_input_22) _x2c_gensym_static_input_23;\
-    if(_x2c_gensym_static_input_24) _x2c_gensym_static_input_25;\
-    if(_x2c_gensym_static_input_26) _x2c_gensym_static_input_27;\
-    if(_x2c_gensym_static_input_28) _x2c_gensym_static_input_29;\
-    if(_x2c_gensym_static_input_30) _x2c_gensym_static_input_31;\
-    if(_x2c_gensym_static_input_32) _x2c_gensym_static_input_33;\
-    if(_x2c_gensym_static_input_34) _x2c_gensym_static_input_35;\
-    if(_x2c_gensym_static_input_36) _x2c_gensym_static_input_37;\
-    if(_x2c_gensym_static_input_38) _x2c_gensym_static_input_39;\
-    if(_x2c_gensym_static_input_40) _x2c_gensym_static_input_41;\
-    if(_x2c_gensym_static_input_42) _x2c_gensym_static_input_43;\
-    if(_x2c_gensym_static_input_44) _x2c_gensym_static_input_45;\
-    if(_x2c_gensym_static_input_46) _x2c_gensym_static_input_47;\
-    if(_x2c_gensym_static_input_48) _x2c_gensym_static_input_49;\
-    if(_x2c_gensym_static_input_50) _x2c_gensym_static_input_51;\
-    if(_x2c_gensym_static_input_52) _x2c_gensym_static_input_53;\
-    if(_x2c_gensym_static_input_54) _x2c_gensym_static_input_55;\
-    if(_x2c_gensym_static_input_56) _x2c_gensym_static_input_57;\
-    if(_x2c_gensym_static_input_58) _x2c_gensym_static_input_59;\
-    if(_x2c_gensym_static_input_60) _x2c_gensym_static_input_61;\
-    if(_x2c_gensym_static_input_62) _x2c_gensym_static_input_63;\
-    if(_x2c_gensym_static_input_64) _x2c_gensym_static_input_65;\
-    if(_x2c_gensym_static_input_66) _x2c_gensym_static_input_67;\
-    if(_x2c_gensym_static_input_68) _x2c_gensym_static_input_69;\
-    if(_x2c_gensym_static_input_70) _x2c_gensym_static_input_71;\
-    if(_x2c_gensym_static_input_72) _x2c_gensym_static_input_73;\
-    if(_x2c_gensym_static_input_74) _x2c_gensym_static_input_75;\
-    if(_x2c_gensym_static_input_76) _x2c_gensym_static_input_77;\
-    if(_x2c_gensym_static_input_78) _x2c_gensym_static_input_79;\
-    if(_x2c_gensym_static_input_80) _x2c_gensym_static_input_81;\
-    if(_x2c_gensym_static_input_82) _x2c_gensym_static_input_83;\
-    if(_x2c_gensym_static_input_84) _x2c_gensym_static_input_85;\
-    if(_x2c_gensym_static_input_86) _x2c_gensym_static_input_87;\
-    if(_x2c_gensym_static_input_88) _x2c_gensym_static_input_89;\
-    if(_x2c_gensym_static_input_90) _x2c_gensym_static_input_91;\
-    if(_x2c_gensym_static_input_92) _x2c_gensym_static_input_93;\
-    if(_x2c_gensym_static_input_94) _x2c_gensym_static_input_95;\
-    if(_x2c_gensym_static_input_96) _x2c_gensym_static_input_97;\
-    if(_x2c_gensym_static_input_98) _x2c_gensym_static_input_99;\
-    if(_x2c_gensym_static_input_100) _x2c_gensym_static_input_101;\
-    if(_x2c_gensym_static_input_102) _x2c_gensym_static_input_103;\
-    if(_x2c_gensym_static_input_104) _x2c_gensym_static_input_105;\
-    if(_x2c_gensym_static_input_106) _x2c_gensym_static_input_107;\
-    if(_x2c_gensym_static_input_108) _x2c_gensym_static_input_109;\
-    if(_x2c_gensym_static_input_110) _x2c_gensym_static_input_111;\
-    if(_x2c_gensym_static_input_112) _x2c_gensym_static_input_113;\
-    if(_x2c_gensym_static_input_114) _x2c_gensym_static_input_115;\
-    if(_x2c_gensym_static_input_116) _x2c_gensym_static_input_117;\
-    if(_x2c_gensym_static_input_118) _x2c_gensym_static_input_119;\
-    if(_x2c_gensym_static_input_120) _x2c_gensym_static_input_121;\
-    if(_x2c_gensym_static_input_122) _x2c_gensym_static_input_123;\
-    if(_x2c_gensym_static_input_124) _x2c_gensym_static_input_125;\
-    if(_x2c_gensym_static_input_126) _x2c_gensym_static_input_127;\
-    if(_x2c_gensym_static_input_128) _x2c_gensym_static_input_129;\
-    if(_x2c_gensym_static_input_130) _x2c_gensym_static_input_131;\
-    if(_x2c_gensym_static_input_132) _x2c_gensym_static_input_133;\
-    if(_x2c_gensym_static_input_134) _x2c_gensym_static_input_135;\
-    if(_x2c_gensym_static_input_136) _x2c_gensym_static_input_137;\
-    if(_x2c_gensym_static_input_138) _x2c_gensym_static_input_139;\
-    if(_x2c_gensym_static_input_140) _x2c_gensym_static_input_141;\
-    if(_x2c_gensym_static_input_142) _x2c_gensym_static_input_143;\
-    if(_x2c_gensym_static_input_144) _x2c_gensym_static_input_145;\
-    if(_x2c_gensym_static_input_146) _x2c_gensym_static_input_147;\
-    if(_x2c_gensym_static_input_148) _x2c_gensym_static_input_149;\
-    if(_x2c_gensym_static_input_150) _x2c_gensym_static_input_151;\
-    if(_x2c_gensym_static_input_152) _x2c_gensym_static_input_153;\
-    if(_x2c_gensym_static_input_154) _x2c_gensym_static_input_155;\
+    if(_81) _82;\
+    if(_83) _84;\
+    if(_85) _86;\
+    if(_87) _88;\
+    if(_89) _90;\
+    if(_91) _92;\
+    if(_93) _94;\
+    if(_95) _96;\
+    if(_97) _98;\
+    if(_99) _100;\
+    if(_101) _102;\
+    if(_103) _104;\
+    if(_105) _106;\
+    if(_107) _108;\
+    if(_109) _110;\
+    if(_111) _112;\
+    if(_113) _114;\
+    if(_115) _116;\
+    if(_117) _118;\
+    if(_119) _120;\
+    if(_121) _122;\
+    if(_123) _124;\
+    if(_125) _126;\
+    if(_127) _128;\
+    if(_129) _130;\
+    if(_131) _132;\
+    if(_133) _134;\
+    if(_135) _136;\
+    if(_137) _138;\
+    if(_139) _140;\
+    if(_141) _142;\
+    if(_143) _144;\
+    if(_145) _146;\
+    if(_147) _148;\
+    if(_149) _150;\
+    if(_151) _152;\
+    if(_153) _154;\
+    if(_155) _156;\
+    if(_157) _158;\
+    if(_159) _160;\
+    if(_161) _162;\
+    if(_163) _164;\
+    if(_165) _166;\
+    if(_167) _168;\
+    if(_169) _170;\
+    if(_171) _172;\
+    if(_173) _174;\
+    if(_175) _176;\
+    if(_177) _178;\
+    if(_179) _180;\
+    if(_181) _182;\
+    if(_183) _184;\
+    if(_185) _186;\
+    if(_187) _188;\
+    if(_189) _190;\
+    if(_191) _192;\
+    if(_193) _194;\
+    if(_195) _196;\
+    if(_197) _198;\
+    if(_199) _200;\
+    if(_201) _202;\
+    if(_203) _204;\
+    if(_205) _206;\
+    if(_207) _208;\
+    if(_209) _210;\
+    if(_211) _212;\
+    if(_213) _214;\
+    if(_215) _216;\
+    if(_217) _218;\
+    if(_219) _220;\
+    if(_221) _222;\
+    if(_223) _224;\
+    if(_225) _226;\
+    if(_227) _228;\
+    if(_229) _230;\
+    if(_231) _232;\
+    if(_233) _234;\
+    if(_235) _236;\
   }\
 \
 }
-#define _x2c_gensym_initializer_choice_6D011170_0(_x2c_gensym_static_input_0,_x2c_gensym_static_input_1,_x2c_gensym_static_input_2,_x2c_gensym_static_input_3,_x2c_gensym_static_input_4,_x2c_gensym_static_input_5,_x2c_gensym_static_input_6,_x2c_gensym_static_input_7,_x2c_gensym_static_input_8,_x2c_gensym_static_input_9,_x2c_gensym_static_input_10,_x2c_gensym_static_input_11,_x2c_gensym_static_input_12,_x2c_gensym_static_input_13,_x2c_gensym_static_input_14,_x2c_gensym_static_input_15,_x2c_gensym_static_input_16,_x2c_gensym_static_input_17,_x2c_gensym_static_input_18,_x2c_gensym_static_input_19,_x2c_gensym_static_input_20,_x2c_gensym_static_input_21,_x2c_gensym_static_input_22,_x2c_gensym_static_input_23,_x2c_gensym_static_input_24,_x2c_gensym_static_input_25,_x2c_gensym_static_input_26,_x2c_gensym_static_input_27,_x2c_gensym_static_input_28,_x2c_gensym_static_input_29,_x2c_gensym_static_input_30,_x2c_gensym_static_input_31,_x2c_gensym_static_input_32,_x2c_gensym_static_input_33,_x2c_gensym_static_input_34,_x2c_gensym_static_input_35,_x2c_gensym_static_input_36,_x2c_gensym_static_input_37,_x2c_gensym_static_input_38,_x2c_gensym_static_input_39,_x2c_gensym_static_input_40,_x2c_gensym_static_input_41,_x2c_gensym_static_input_42,_x2c_gensym_static_input_43,_x2c_gensym_static_input_44,_x2c_gensym_static_input_45,_x2c_gensym_static_input_46,_x2c_gensym_static_input_47,_x2c_gensym_static_input_48,_x2c_gensym_static_input_49,_x2c_gensym_static_input_50,_x2c_gensym_static_input_51,_x2c_gensym_static_input_52,_x2c_gensym_static_input_53,_x2c_gensym_static_input_54,_x2c_gensym_static_input_55,_x2c_gensym_static_input_56,_x2c_gensym_static_input_57,_x2c_gensym_static_input_58,_x2c_gensym_static_input_59,_x2c_gensym_static_input_60,_x2c_gensym_static_input_61,_x2c_gensym_static_input_62,_x2c_gensym_static_input_63,_x2c_gensym_static_input_64,_x2c_gensym_static_input_65,_x2c_gensym_static_input_66,_x2c_gensym_static_input_67,_x2c_gensym_static_input_68,_x2c_gensym_static_input_69,_x2c_gensym_static_input_70,_x2c_gensym_static_input_71,_x2c_gensym_static_input_72,_x2c_gensym_static_input_73,_x2c_gensym_static_input_74,_x2c_gensym_static_input_75,_x2c_gensym_static_input_76,_x2c_gensym_static_input_77,_x2c_gensym_static_input_78,_x2c_gensym_static_input_79,_x2c_gensym_static_input_80,_x2c_gensym_static_input_81,_x2c_gensym_static_input_82,_x2c_gensym_static_input_83,_x2c_gensym_static_input_84,_x2c_gensym_static_input_85,_x2c_gensym_static_input_86,_x2c_gensym_static_input_87,_x2c_gensym_static_input_88,_x2c_gensym_static_input_89,_x2c_gensym_static_input_90,_x2c_gensym_static_input_91,_x2c_gensym_static_input_92,_x2c_gensym_static_input_93,_x2c_gensym_static_input_94,_x2c_gensym_static_input_95,_x2c_gensym_static_input_96,_x2c_gensym_static_input_97,_x2c_gensym_static_input_98,_x2c_gensym_static_input_99,_x2c_gensym_static_input_100,_x2c_gensym_static_input_101,_x2c_gensym_static_input_102,_x2c_gensym_static_input_103,_x2c_gensym_static_input_104,_x2c_gensym_static_input_105,_x2c_gensym_static_input_106,_x2c_gensym_static_input_107,_x2c_gensym_static_input_108,_x2c_gensym_static_input_109,_x2c_gensym_static_input_110,_x2c_gensym_static_input_111,_x2c_gensym_static_input_112,_x2c_gensym_static_input_113,_x2c_gensym_static_input_114,_x2c_gensym_static_input_115,_x2c_gensym_static_input_116,_x2c_gensym_static_input_117,_x2c_gensym_static_input_118,_x2c_gensym_static_input_119,_x2c_gensym_static_input_120,_x2c_gensym_static_input_121,_x2c_gensym_static_input_122,_x2c_gensym_static_input_123,_x2c_gensym_static_input_124,_x2c_gensym_static_input_125,_x2c_gensym_static_input_126,_x2c_gensym_static_input_127,_x2c_gensym_static_input_128,_x2c_gensym_static_input_129,_x2c_gensym_static_input_130,_x2c_gensym_static_input_131,_x2c_gensym_static_input_132,_x2c_gensym_static_input_133,_x2c_gensym_static_input_134,_x2c_gensym_static_input_135,_x2c_gensym_static_input_136,_x2c_gensym_static_input_137,_x2c_gensym_static_input_138,_x2c_gensym_static_input_139,_x2c_gensym_static_input_140,_x2c_gensym_static_input_141,_x2c_gensym_static_input_142,_x2c_gensym_static_input_143,_x2c_gensym_static_input_144,_x2c_gensym_static_input_145,_x2c_gensym_static_input_146,_x2c_gensym_static_input_147,_x2c_gensym_static_input_148,_x2c_gensym_static_input_149,_x2c_gensym_static_input_150,_x2c_gensym_static_input_151,_x2c_gensym_static_input_152,_x2c_gensym_static_input_153,_x2c_gensym_static_input_154,_x2c_gensym_static_input_155) _x2c_gensym_initializer_choice_6D011170_0_expanded(_x2c_gensym_static_input_0,_x2c_gensym_static_input_1,_x2c_gensym_static_input_2,_x2c_gensym_static_input_3,_x2c_gensym_static_input_4,_x2c_gensym_static_input_5,_x2c_gensym_static_input_6,_x2c_gensym_static_input_7,_x2c_gensym_static_input_8,_x2c_gensym_static_input_9,_x2c_gensym_static_input_10,_x2c_gensym_static_input_11,_x2c_gensym_static_input_12,_x2c_gensym_static_input_13,_x2c_gensym_static_input_14,_x2c_gensym_static_input_15,_x2c_gensym_static_input_16,_x2c_gensym_static_input_17,_x2c_gensym_static_input_18,_x2c_gensym_static_input_19,_x2c_gensym_static_input_20,_x2c_gensym_static_input_21,_x2c_gensym_static_input_22,_x2c_gensym_static_input_23,_x2c_gensym_static_input_24,_x2c_gensym_static_input_25,_x2c_gensym_static_input_26,_x2c_gensym_static_input_27,_x2c_gensym_static_input_28,_x2c_gensym_static_input_29,_x2c_gensym_static_input_30,_x2c_gensym_static_input_31,_x2c_gensym_static_input_32,_x2c_gensym_static_input_33,_x2c_gensym_static_input_34,_x2c_gensym_static_input_35,_x2c_gensym_static_input_36,_x2c_gensym_static_input_37,_x2c_gensym_static_input_38,_x2c_gensym_static_input_39,_x2c_gensym_static_input_40,_x2c_gensym_static_input_41,_x2c_gensym_static_input_42,_x2c_gensym_static_input_43,_x2c_gensym_static_input_44,_x2c_gensym_static_input_45,_x2c_gensym_static_input_46,_x2c_gensym_static_input_47,_x2c_gensym_static_input_48,_x2c_gensym_static_input_49,_x2c_gensym_static_input_50,_x2c_gensym_static_input_51,_x2c_gensym_static_input_52,_x2c_gensym_static_input_53,_x2c_gensym_static_input_54,_x2c_gensym_static_input_55,_x2c_gensym_static_input_56,_x2c_gensym_static_input_57,_x2c_gensym_static_input_58,_x2c_gensym_static_input_59,_x2c_gensym_static_input_60,_x2c_gensym_static_input_61,_x2c_gensym_static_input_62,_x2c_gensym_static_input_63,_x2c_gensym_static_input_64,_x2c_gensym_static_input_65,_x2c_gensym_static_input_66,_x2c_gensym_static_input_67,_x2c_gensym_static_input_68,_x2c_gensym_static_input_69,_x2c_gensym_static_input_70,_x2c_gensym_static_input_71,_x2c_gensym_static_input_72,_x2c_gensym_static_input_73,_x2c_gensym_static_input_74,_x2c_gensym_static_input_75,_x2c_gensym_static_input_76,_x2c_gensym_static_input_77,_x2c_gensym_static_input_78,_x2c_gensym_static_input_79,_x2c_gensym_static_input_80,_x2c_gensym_static_input_81,_x2c_gensym_static_input_82,_x2c_gensym_static_input_83,_x2c_gensym_static_input_84,_x2c_gensym_static_input_85,_x2c_gensym_static_input_86,_x2c_gensym_static_input_87,_x2c_gensym_static_input_88,_x2c_gensym_static_input_89,_x2c_gensym_static_input_90,_x2c_gensym_static_input_91,_x2c_gensym_static_input_92,_x2c_gensym_static_input_93,_x2c_gensym_static_input_94,_x2c_gensym_static_input_95,_x2c_gensym_static_input_96,_x2c_gensym_static_input_97,_x2c_gensym_static_input_98,_x2c_gensym_static_input_99,_x2c_gensym_static_input_100,_x2c_gensym_static_input_101,_x2c_gensym_static_input_102,_x2c_gensym_static_input_103,_x2c_gensym_static_input_104,_x2c_gensym_static_input_105,_x2c_gensym_static_input_106,_x2c_gensym_static_input_107,_x2c_gensym_static_input_108,_x2c_gensym_static_input_109,_x2c_gensym_static_input_110,_x2c_gensym_static_input_111,_x2c_gensym_static_input_112,_x2c_gensym_static_input_113,_x2c_gensym_static_input_114,_x2c_gensym_static_input_115,_x2c_gensym_static_input_116,_x2c_gensym_static_input_117,_x2c_gensym_static_input_118,_x2c_gensym_static_input_119,_x2c_gensym_static_input_120,_x2c_gensym_static_input_121,_x2c_gensym_static_input_122,_x2c_gensym_static_input_123,_x2c_gensym_static_input_124,_x2c_gensym_static_input_125,_x2c_gensym_static_input_126,_x2c_gensym_static_input_127,_x2c_gensym_static_input_128,_x2c_gensym_static_input_129,_x2c_gensym_static_input_130,_x2c_gensym_static_input_131,_x2c_gensym_static_input_132,_x2c_gensym_static_input_133,_x2c_gensym_static_input_134,_x2c_gensym_static_input_135,_x2c_gensym_static_input_136,_x2c_gensym_static_input_137,_x2c_gensym_static_input_138,_x2c_gensym_static_input_139,_x2c_gensym_static_input_140,_x2c_gensym_static_input_141,_x2c_gensym_static_input_142,_x2c_gensym_static_input_143,_x2c_gensym_static_input_144,_x2c_gensym_static_input_145,_x2c_gensym_static_input_146,_x2c_gensym_static_input_147,_x2c_gensym_static_input_148,_x2c_gensym_static_input_149,_x2c_gensym_static_input_150,_x2c_gensym_static_input_151,_x2c_gensym_static_input_152,_x2c_gensym_static_input_153,_x2c_gensym_static_input_154,_x2c_gensym_static_input_155)
-#define _x2c_gensym_initializer_choice_6D011170_1_expanded(_x2c_gensym_static_input_156,_x2c_gensym_static_input_157,_x2c_gensym_static_input_158,_x2c_gensym_static_input_159,_x2c_gensym_static_input_160,_x2c_gensym_static_input_161,_x2c_gensym_static_input_162,_x2c_gensym_static_input_163,_x2c_gensym_static_input_164,_x2c_gensym_static_input_165,_x2c_gensym_static_input_166,_x2c_gensym_static_input_167,_x2c_gensym_static_input_168,_x2c_gensym_static_input_169,_x2c_gensym_static_input_170,_x2c_gensym_static_input_171,_x2c_gensym_static_input_172,_x2c_gensym_static_input_173,_x2c_gensym_static_input_174,_x2c_gensym_static_input_175) static void _x2c_gensym_static_initialize_1(void){\
+#define __11583100110035969689(_81,_82,_83,_84,_85,_86,_87,_88,_89,_90,_91,_92,_93,_94,_95,_96,_97,_98,_99,_100,_101,_102,_103,_104,_105,_106,_107,_108,_109,_110,_111,_112,_113,_114,_115,_116,_117,_118,_119,_120,_121,_122,_123,_124,_125,_126,_127,_128,_129,_130,_131,_132,_133,_134,_135,_136,_137,_138,_139,_140,_141,_142,_143,_144,_145,_146,_147,_148,_149,_150,_151,_152,_153,_154,_155,_156,_157,_158,_159,_160,_161,_162,_163,_164,_165,_166,_167,_168,_169,_170,_171,_172,_173,_174,_175,_176,_177,_178,_179,_180,_181,_182,_183,_184,_185,_186,_187,_188,_189,_190,_191,_192,_193,_194,_195,_196,_197,_198,_199,_200,_201,_202,_203,_204,_205,_206,_207,_208,_209,_210,_211,_212,_213,_214,_215,_216,_217,_218,_219,_220,_221,_222,_223,_224,_225,_226,_227,_228,_229,_230,_231,_232,_233,_234,_235,_236) __9877138054418442600(_81,_82,_83,_84,_85,_86,_87,_88,_89,_90,_91,_92,_93,_94,_95,_96,_97,_98,_99,_100,_101,_102,_103,_104,_105,_106,_107,_108,_109,_110,_111,_112,_113,_114,_115,_116,_117,_118,_119,_120,_121,_122,_123,_124,_125,_126,_127,_128,_129,_130,_131,_132,_133,_134,_135,_136,_137,_138,_139,_140,_141,_142,_143,_144,_145,_146,_147,_148,_149,_150,_151,_152,_153,_154,_155,_156,_157,_158,_159,_160,_161,_162,_163,_164,_165,_166,_167,_168,_169,_170,_171,_172,_173,_174,_175,_176,_177,_178,_179,_180,_181,_182,_183,_184,_185,_186,_187,_188,_189,_190,_191,_192,_193,_194,_195,_196,_197,_198,_199,_200,_201,_202,_203,_204,_205,_206,_207,_208,_209,_210,_211,_212,_213,_214,_215,_216,_217,_218,_219,_220,_221,_222,_223,_224,_225,_226,_227,_228,_229,_230,_231,_232,_233,_234,_235,_236)
+#define __9877141352953327233(_237,_238,_239,_240,_241,_242,_243,_244,_245,_246,_247,_248,_249,_250,_251,_252,_253,_254,_255,_256) static void __231(void){\
   {\
-    if(_x2c_gensym_static_input_156) _x2c_gensym_static_input_157;\
-    if(_x2c_gensym_static_input_158) _x2c_gensym_static_input_159;\
-    if(_x2c_gensym_static_input_160) _x2c_gensym_static_input_161;\
-    if(_x2c_gensym_static_input_162) _x2c_gensym_static_input_163;\
-    if(_x2c_gensym_static_input_164) _x2c_gensym_static_input_165;\
-    if(_x2c_gensym_static_input_166) _x2c_gensym_static_input_167;\
-    if(_x2c_gensym_static_input_168) _x2c_gensym_static_input_169;\
-    if(_x2c_gensym_static_input_170) _x2c_gensym_static_input_171;\
-    if(_x2c_gensym_static_input_172) _x2c_gensym_static_input_173;\
-    if(_x2c_gensym_static_input_174) _x2c_gensym_static_input_175;\
+    if(_237) _238;\
+    if(_239) _240;\
+    if(_241) _242;\
+    if(_243) _244;\
+    if(_245) _246;\
+    if(_247) _248;\
+    if(_249) _250;\
+    if(_251) _252;\
+    if(_253) _254;\
+    if(_255) _256;\
   }\
 \
 }
-#define _x2c_gensym_initializer_choice_6D011170_1(_x2c_gensym_static_input_156,_x2c_gensym_static_input_157,_x2c_gensym_static_input_158,_x2c_gensym_static_input_159,_x2c_gensym_static_input_160,_x2c_gensym_static_input_161,_x2c_gensym_static_input_162,_x2c_gensym_static_input_163,_x2c_gensym_static_input_164,_x2c_gensym_static_input_165,_x2c_gensym_static_input_166,_x2c_gensym_static_input_167,_x2c_gensym_static_input_168,_x2c_gensym_static_input_169,_x2c_gensym_static_input_170,_x2c_gensym_static_input_171,_x2c_gensym_static_input_172,_x2c_gensym_static_input_173,_x2c_gensym_static_input_174,_x2c_gensym_static_input_175) _x2c_gensym_initializer_choice_6D011170_1_expanded(_x2c_gensym_static_input_156,_x2c_gensym_static_input_157,_x2c_gensym_static_input_158,_x2c_gensym_static_input_159,_x2c_gensym_static_input_160,_x2c_gensym_static_input_161,_x2c_gensym_static_input_162,_x2c_gensym_static_input_163,_x2c_gensym_static_input_164,_x2c_gensym_static_input_165,_x2c_gensym_static_input_166,_x2c_gensym_static_input_167,_x2c_gensym_static_input_168,_x2c_gensym_static_input_169,_x2c_gensym_static_input_170,_x2c_gensym_static_input_171,_x2c_gensym_static_input_172,_x2c_gensym_static_input_173,_x2c_gensym_static_input_174,_x2c_gensym_static_input_175)
-#define _x2c_gensym_initializer_choice_6D011170_2_expanded(_x2c_gensym_static_input_176,_x2c_gensym_static_input_177,_x2c_gensym_static_input_178,_x2c_gensym_static_input_179,_x2c_gensym_static_input_180,_x2c_gensym_static_input_181,_x2c_gensym_static_input_182,_x2c_gensym_static_input_183,_x2c_gensym_static_input_184,_x2c_gensym_static_input_185) static void _x2c_gensym_static_initialize_2(void){\
+#define __11583096811501085056(_237,_238,_239,_240,_241,_242,_243,_244,_245,_246,_247,_248,_249,_250,_251,_252,_253,_254,_255,_256) __9877141352953327233(_237,_238,_239,_240,_241,_242,_243,_244,_245,_246,_247,_248,_249,_250,_251,_252,_253,_254,_255,_256)
+#define __9877140253441699022(_257,_258,_259,_260,_261,_262,_263,_264,_265,_266) static void __232(void){\
   {\
-    if(_x2c_gensym_static_input_176) _x2c_gensym_static_input_177;\
-    if(_x2c_gensym_static_input_178) _x2c_gensym_static_input_179;\
-    if(_x2c_gensym_static_input_180) _x2c_gensym_static_input_181;\
-    if(_x2c_gensym_static_input_182) _x2c_gensym_static_input_183;\
-    if(_x2c_gensym_static_input_184) _x2c_gensym_static_input_185;\
+    if(_257) _258;\
+    if(_259) _260;\
+    if(_261) _262;\
+    if(_263) _264;\
+    if(_265) _266;\
   }\
 \
 }
-#define _x2c_gensym_initializer_choice_6D011170_2(_x2c_gensym_static_input_176,_x2c_gensym_static_input_177,_x2c_gensym_static_input_178,_x2c_gensym_static_input_179,_x2c_gensym_static_input_180,_x2c_gensym_static_input_181,_x2c_gensym_static_input_182,_x2c_gensym_static_input_183,_x2c_gensym_static_input_184,_x2c_gensym_static_input_185) _x2c_gensym_initializer_choice_6D011170_2_expanded(_x2c_gensym_static_input_176,_x2c_gensym_static_input_177,_x2c_gensym_static_input_178,_x2c_gensym_static_input_179,_x2c_gensym_static_input_180,_x2c_gensym_static_input_181,_x2c_gensym_static_input_182,_x2c_gensym_static_input_183,_x2c_gensym_static_input_184,_x2c_gensym_static_input_185)
+#define __11583097911012713267(_257,_258,_259,_260,_261,_262,_263,_264,_265,_266) __9877140253441699022(_257,_258,_259,_260,_261,_262,_263,_264,_265,_266)
 /* auto-generated by x2c.  Do not edit! */
 
-#define __GUARD_0x31A22310__
+#define __13985062462107173950
 #include "x2c.h"
 
 #include "sourceview.h"
@@ -456,251 +456,251 @@ static CliOption cli_options[] ={
 }
 ;
 
-static List _195, _194, _193, _192, _191, _180, _179, _178, _177, _176;
+static List __204, __203, __202, __201, __200, __189, __188, __187, __186, __185;
 
-static String _220, _219, _218, _217, _216, _215, _214, _213, _212, _211, _210, _209, _208, _207, _206, _205, _204, _203, _202, _201, _200, _199, _198, _197, _196, _189, _187, _185, _183, _181, _174, _172, _170, _168, _166, _165, _164, _163, _162, _161, _160, _159, _158, _157, _156, _155, _154, _153, _152, _151, _150, _149, _148, _147, _146, _145, _144, _143, _142, _141, _140, _139, _138, _137, _136, _135, _134, _133, _132, _131, _130, _129, _128, _127, _126, _125, _124, _123, _122, _121, _120, _119, _118, _117, _116, _115, _114, _113, _112, _111, _110, _109, _108, _107, _106, _105, _104, _103, _102, _101, _100, _99, _98, _97, _96, _95, _94, _93, _92, _91, _90, _89, _88, _87, _86, _85, _84, _83, _82, _81, _80, _79, _78, _77, _76, _75, _74, _73, _72, _71, _70, _69, _68, _67, _66, _65, _64, _63, _62, _61, _60, _59, _58, _57, _56, _55, _54, _53, _52, _51, _50, _49, _48, _47, _46, _45, _44, _43, _42, _41, _40, _39, _38, _37, _36, _35, _34, _33, _32, _31, _30, _29, _28, _27, _26, _25, _24, _23, _22, _21, _20, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _2, _1, _0;
+static String __229, __228, __227, __226, __225, __224, __223, __222, __221, __220, __219, __218, __217, __216, __215, __214, __213, __212, __211, __210, __209, __208, __207, __206, __205, __198, __196, __194, __192, __190, __183, __181, __179, __177, __175, __174, __173, __172, __171, __170, __169, __168, __167, __166, __165, __164, __163, __162, __161, __160, __159, __158, __157, __156, __155, __154, __153, __152, __151, __150, __149, __148, __147, __146, __145, __144, __143, __142, __141, __140, __139, __138, __137, __136, __135, __134, __133, __132, __131, __130, __129, __128, __127, __126, __125, __124, __123, __122, __121, __120, __119, __118, __117, __116, __115, __114, __113, __112, __111, __110, __109, __108, __107, __106, __105, __104, __103, __102, __101, __100, __99, __98, __97, __96, __95, __94, __93, __92, __91, __90, __89, __88, __87, __86, __85, __84, __83, __82, __81, __80, __79, __78, __77, __76, __75, __74, __73, __72, __71, __70, __69, __68, __67, __66, __65, __64, __63, __62, __61, __60, __59, __58, __57, __56, __55, __54, __53, __52, __51, __50, __49, __48, __47, __46, __45, __44, __43, __42, __41, __40, __39, __38, __37, __36, __35, __34, __33, __32, __31, __30, __29, __28, __27, __26, __25, __24, __23, __22, __21, __20, __19, __18, __17, __16, __15, __14, __13, __12, __11, __10, __9;
 
-static Var _190, _188, _186, _184, _182, _175, _173, _171, _169, _167;
+static Var __199, __197, __195, __193, __191, __184, __182, __180, __178, __176;
 
-static int _init_guard_ = 0;
+static int __233 = 0;
 
-__attribute__((constructor, noinline, cold)) static void _file_init_(void);
+__attribute__((constructor, noinline, cold)) static void __234(void);
 
 #include "exception.h"
 
 
 
 
-_x2c_gensym_initializer_choice_6D011170_0((0 < sizeof(cli_options) / sizeof(cli_options[0])), (cli_options[0] =(CliOption){
-  535328, (SymbolSet) "\001\000\000\000\012\000\000\000\007\000\000\000\025\174\112\177\271\171\067\236\000\006\000\011\000\004\010\006\000\000\002\000\005\000\000\000\000\000\000\007\000\015\000\000\340\243\000\000\000\000\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000\254\053\000\000\000\000\000\000\030\013\164\272\004\000\000\000\212\175\255\110\000\000\000\000\350\114\014\000\000\000\000\000\156\161\000\000\000\000\000\000", 15397654616, _0, NULL, "Show help and exit", 0, .alias = _1
+__11583100110035969689((0 < sizeof(cli_options) / sizeof(cli_options[0])), (cli_options[0] =(CliOption){
+  535328, (SymbolSet) "\001\000\000\000\012\000\000\000\007\000\000\000\025\174\112\177\271\171\067\236\000\006\000\011\000\004\010\006\000\000\002\000\005\000\000\000\000\000\000\007\000\015\000\000\340\243\000\000\000\000\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000\254\053\000\000\000\000\000\000\030\013\164\272\004\000\000\000\212\175\255\110\000\000\000\000\350\114\014\000\000\000\000\000\156\161\000\000\000\000\000\000", 15397654616, __9, NULL, "Show help and exit", 0, .alias = __10
 }
 ), (1ULL < sizeof(cli_options) / sizeof(cli_options[1ULL])), (cli_options[1ULL] =(CliOption){
-  47619197916, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\340\243\000\000\000\000\000\000", 495915096, _2, NULL, "Show the x2c version and exit", 0, .alias = _3
+  47619197916, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\340\243\000\000\000\000\000\000", 495915096, __11, NULL, "Show the x2c version and exit", 0, .alias = __12
 }
 ), (2ULL < sizeof(cli_options) / sizeof(cli_options[2ULL])), (cli_options[2ULL] =(CliOption){
-  47618096330, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, _4, NULL, "Show commands as they are executed", 0, .alias = _5, CLI_FIELD(417870, verbose)
+  47618096330, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, __13, NULL, "Show commands as they are executed", 0, .alias = __14, CLI_FIELD(417870, verbose)
 }
 ), (3ULL < sizeof(cli_options) / sizeof(cli_options[3ULL])), (cli_options[3ULL] =(CliOption){
-  9852392796, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, _6, NULL, "Show commands without executing them", 0, CLI_FIELD(417870, dry_run)
+  9852392796, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, __15, NULL, "Show commands without executing them", 0, CLI_FIELD(417870, dry_run)
 }
 ), (4ULL < sizeof(cli_options) / sizeof(cli_options[4ULL])), (cli_options[4ULL] =(CliOption){
-  37046632, (SymbolSet) "\001\000\000\000\006\000\000\000\003\000\000\000\025\174\112\177\271\171\067\236\000\003\000\001\003\000\001\004\006\000\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\030\013\164\272\004\000\000\000\212\175\255\110\000\000\000\000\156\161\000\000\000\000\000\000", 15397654616, _7, NULL, "Suppress successful progress and receipts", 0, .alias = _8, CLI_FIELD(417870, quiet)
+  37046632, (SymbolSet) "\001\000\000\000\006\000\000\000\003\000\000\000\025\174\112\177\271\171\067\236\000\003\000\001\003\000\001\004\006\000\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\030\013\164\272\004\000\000\000\212\175\255\110\000\000\000\000\156\161\000\000\000\000\000\000", 15397654616, __16, NULL, "Suppress successful progress and receipts", 0, .alias = __17, CLI_FIELD(417870, quiet)
 }
 ), (5ULL < sizeof(cli_options) / sizeof(cli_options[5ULL])), (cli_options[5ULL] =(CliOption){
-  34343516, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, _9, NULL, "Use stable output without terminal rendering", 0, CLI_FIELD(417870, plain)
+  34343516, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, __18, NULL, "Use stable output without terminal rendering", 0, CLI_FIELD(417870, plain)
 }
 ), (6ULL < sizeof(cli_options) / sizeof(cli_options[6ULL])), (cli_options[6ULL] =(CliOption){
-  7300068, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, _10, "<auto|always|never>", "Control terminal color", 0
+  7300068, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, __19, "<auto|always|never>", "Control terminal color", 0
 }
 ), (7ULL < sizeof(cli_options) / sizeof(cli_options[7ULL])), (cli_options[7ULL] =(CliOption){
-  8721742, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, _11, NULL, "Enable compiler debug logging", 0, CLI_FIELD(417870, debugging)
+  8721742, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, __20, NULL, "Enable compiler debug logging", 0, CLI_FIELD(417870, debugging)
 }
 ), (8ULL < sizeof(cli_options) / sizeof(cli_options[8ULL])), (cli_options[8ULL] =(CliOption){
-  918708911504550, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, _12, "<count>", "Stop after <count> errors per unit (default: 20)", 0
+  918708911504550, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, __21, "<count>", "Stop after <count> errors per unit (default: 20)", 0
 }
 ), (9ULL < sizeof(cli_options) / sizeof(cli_options[9ULL])), (cli_options[9ULL] =(CliOption){
-  9417250982666, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, _13, "<file>", "Write diagnostics to <file> as JSON Lines", 0, CLI_FIELD(1322536, diagnostics_file)
+  9417250982666, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 15397654616, __22, "<file>", "Write diagnostics to <file> as JSON Lines", 0, CLI_FIELD(1322536, diagnostics_file)
 }
 ), (10ULL < sizeof(cli_options) / sizeof(cli_options[10ULL])), (cli_options[10ULL] =(CliOption){
-  425788897168540, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 15397654616, _14, NULL, "Fail a unit that reports a warning", 1, CLI_FIELD(417870, fatal_warnings)
+  425788897168540, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 15397654616, __23, NULL, "Fail a unit that reports a warning", 1, CLI_FIELD(417870, fatal_warnings)
 }
 ), (11ULL < sizeof(cli_options) / sizeof(cli_options[11ULL])), (cli_options[11ULL] =(CliOption){
-  996384573642, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 1307939018, _15, NULL, "Collect every unit cold without reading .xi interfaces", 1, CLI_FIELD(417870, no_interfaces)
+  996384573642, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 1307939018, __24, NULL, "Collect every unit cold without reading .xi interfaces", 1, CLI_FIELD(417870, no_interfaces)
 }
 ), (12ULL < sizeof(cli_options) / sizeof(cli_options[12ULL])), (cli_options[12ULL] =(CliOption){
-  1382243127759182, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, _16, NULL, "Enforce strict region lifetime checks as errors", 0, CLI_FIELD(417870, strict_regions)
+  1382243127759182, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, __25, NULL, "Enforce strict region lifetime checks as errors", 0, CLI_FIELD(417870, strict_regions)
 }
 ), (13ULL < sizeof(cli_options) / sizeof(cli_options[13ULL])), (cli_options[13ULL] =(CliOption){
-  33665524324, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 1052018024, _17, "<dir>", "Write generated files under <dir> (default: .)", 0, CLI_FIELD(1322536, out_dir)
+  33665524324, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 1052018024, __26, "<dir>", "Write generated files under <dir> (default: .)", 0, CLI_FIELD(1322536, out_dir)
 }
 ), (14ULL < sizeof(cli_options) / sizeof(cli_options[14ULL])), (cli_options[14ULL] =(CliOption){
-  42018498656, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1052018024, _18, NULL, "Map generated C locations to original x2c sources", 0, CLI_FIELD(417870, source_map)
+  42018498656, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1052018024, __27, NULL, "Map generated C locations to original x2c sources", 0, CLI_FIELD(417870, source_map)
 }
 ), (15ULL < sizeof(cli_options) / sizeof(cli_options[15ULL])), (cli_options[15ULL] =(CliOption){
-  31885002762336, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1052018024, _19, NULL, "Keep generated C locations in native diagnostics", 0
+  31885002762336, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1052018024, __28, NULL, "Keep generated C locations in native diagnostics", 0
 }
 ), (16ULL < sizeof(cli_options) / sizeof(cli_options[16ULL])), (cli_options[16ULL] =(CliOption){
-  31136689190, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 1052018024, _20, NULL, "Do not write x2c dependency files", 0, CLI_FIELD(417870, no_deps)
+  31136689190, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 1052018024, __29, NULL, "Do not write x2c dependency files", 0, CLI_FIELD(417870, no_deps)
 }
 ), (17ULL < sizeof(cli_options) / sizeof(cli_options[17ULL])), (cli_options[17ULL] =(CliOption){
-  286754491146, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 1052018024, _21, "<file>", "Override the depfile path (one input only)", 0, CLI_FIELD(1322536, dep_file)
+  286754491146, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 1052018024, __30, "<file>", "Override the depfile path (one input only)", 0, CLI_FIELD(1322536, dep_file)
 }
 ), (18ULL < sizeof(cli_options) / sizeof(cli_options[18ULL])), (cli_options[18ULL] =(CliOption){
-  293637522078056, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 1052018024, _22, "<target>", "Override the depfile target (one input only)", 0, CLI_FIELD(1322536, dep_target)
+  293637522078056, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 1052018024, __31, "<target>", "Override the depfile target (one input only)", 0, CLI_FIELD(1322536, dep_target)
 }
 ), (19ULL < sizeof(cli_options) / sizeof(cli_options[19ULL])), (cli_options[19ULL] =(CliOption){
-  996399414194, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 1052018024, _23, NULL, "Omit phony rules for included files", 0, CLI_FIELD(417870, no_phony_deps)
+  996399414194, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 1052018024, __32, NULL, "Omit phony rules for included files", 0, CLI_FIELD(417870, no_phony_deps)
 }
 ), (20ULL < sizeof(cli_options) / sizeof(cli_options[20ULL])), (cli_options[20ULL] =(CliOption){
-  896459484392, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1345468776, _24, "<file>", "Use <file> instead of discovering x2c.toml", 0, CLI_FIELD(1322536, manifest)
+  896459484392, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1345468776, __33, "<file>", "Use <file> instead of discovering x2c.toml", 0, CLI_FIELD(1322536, manifest)
 }
 ), (21ULL < sizeof(cli_options) / sizeof(cli_options[21ULL])), (cli_options[21ULL] =(CliOption){
-  1345468776, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1345468776, _25, "<name>", "Build the named manifest target", 0, CLI_FIELD(1322536, target)
+  1345468776, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1345468776, __34, "<name>", "Build the named manifest target", 0, CLI_FIELD(1322536, target)
 }
 ), (22ULL < sizeof(cli_options) / sizeof(cli_options[22ULL])), (cli_options[22ULL] =(CliOption){
-  35599567626, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1345468776, _26, "<name>", "Apply the named manifest build profile", 0, CLI_FIELD(1322536, profile)
+  35599567626, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1345468776, __35, "<name>", "Apply the named manifest build profile", 0, CLI_FIELD(1322536, profile)
 }
 ), (23ULL < sizeof(cli_options) / sizeof(cli_options[23ULL])), (cli_options[23ULL] =(CliOption){
-  740232, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\010\113\125\000\000\000\000\000", 1345468776, _27, "<kind>", "executable, static-library, meta-module, or module", 0
+  740232, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\010\113\125\000\000\000\000\000", 1345468776, __36, "<kind>", "executable, static-library, meta-module, or module", 0
 }
 ), (24ULL < sizeof(cli_options) / sizeof(cli_options[24ULL])), (cli_options[24ULL] =(CliOption){
-  405753254876508, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1345468776, _28, NULL, "Export the whole runtime for NativeModule", 0, CLI_FIELD(417870, export_runtime)
+  405753254876508, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1345468776, __37, NULL, "Export the whole runtime for NativeModule", 0, CLI_FIELD(417870, export_runtime)
 }
 ), (25ULL < sizeof(cli_options) / sizeof(cli_options[25ULL])), (cli_options[25ULL] =(CliOption){
-  836837732, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\010\113\125\000\000\000\000\000", 1345468776, _29, "<host-exe>", "Link a runtime module against this host executable on macOS", 0, CLI_FIELD(1322536, loader)
+  836837732, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\010\113\125\000\000\000\000\000", 1345468776, __38, "<host-exe>", "Link a runtime module against this host executable on macOS", 0, CLI_FIELD(1322536, loader)
 }
 ), (26ULL < sizeof(cli_options) / sizeof(cli_options[26ULL])), (cli_options[26ULL] =(CliOption){
-  7477414666, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\010\113\125\000\000\000\000\000", 1345468776, _30, NULL, "Produce object files without linking", 0, .alias = _31, CLI_FIELD(417870, compile_only)
+  7477414666, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\010\113\125\000\000\000\000\000", 1345468776, __39, NULL, "Produce object files without linking", 0, .alias = __40, CLI_FIELD(417870, compile_only)
 }
 ), (27ULL < sizeof(cli_options) / sizeof(cli_options[27ULL])), (cli_options[27ULL] =(CliOption){
-  686246, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1345468776, _32, "<count>", "Maximum parallel translation and compilation jobs", 0, .alias = _33
+  686246, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1345468776, __41, "<count>", "Maximum parallel translation and compilation jobs", 0, .alias = __42
 }
 ), (28ULL < sizeof(cli_options) / sizeof(cli_options[28ULL])), (cli_options[28ULL] =(CliOption){
-  1052018024, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\010\113\125\000\000\000\000\000", 1052018024, _34, "<file>", "Name the executable, library, or single object", 0, .alias = _35, CLI_FIELD(1322536, output)
+  1052018024, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\010\113\125\000\000\000\000\000", 1052018024, __43, "<file>", "Name the executable, library, or single object", 0, .alias = __44, CLI_FIELD(1322536, output)
 }
 ), (29ULL < sizeof(cli_options) / sizeof(cli_options[29ULL])), (cli_options[29ULL] =(CliOption){
-  1052018024, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\134\225\000\000\000\000\000\000", 1052018024, _34, "<file>", "Name the executable", 0, .alias = _35, CLI_FIELD(1322536, output)
+  1052018024, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\134\225\000\000\000\000\000\000", 1052018024, __43, "<file>", "Name the executable", 0, .alias = __44, CLI_FIELD(1322536, output)
 }
 ), (30ULL < sizeof(cli_options) / sizeof(cli_options[30ULL])), (cli_options[30ULL] =(CliOption){
-  38995839752, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\000\000\001\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1052018024, _36, NULL, "Build even when the cached executable is current", 0, CLI_FIELD(417870, rebuild)
+  38995839752, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\000\000\001\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1052018024, __45, NULL, "Build even when the cached executable is current", 0, CLI_FIELD(417870, rebuild)
 }
 ), (31ULL < sizeof(cli_options) / sizeof(cli_options[31ULL])), (cli_options[31ULL] =(CliOption){
-  7088220, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\000\000\001\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1052018024, _37, NULL, "Remove the cached build and exit without running", 0, CLI_FIELD(417870, clean)
+  7088220, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\000\000\001\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1052018024, __46, NULL, "Remove the cached build and exit without running", 0, CLI_FIELD(417870, clean)
 }
 ), (32ULL < sizeof(cli_options) / sizeof(cli_options[32ULL])), (cli_options[32ULL] =(CliOption){
-  5861298610788, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1052018024, _38, "<dir>", "Store generated C, objects, deps, and state here", 0, CLI_FIELD(1322536, build_dir)
+  5861298610788, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1052018024, __47, "<dir>", "Store generated C, objects, deps, and state here", 0, CLI_FIELD(1322536, build_dir)
 }
 ), (33ULL < sizeof(cli_options) / sizeof(cli_options[33ULL])), (cli_options[33ULL] =(CliOption){
-  6551812, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1052018024, _39, "<file>", "Write compile commands; keep generated files", 0
+  6551812, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1052018024, __48, "<file>", "Write compile commands; keep generated files", 0
 }
 ), (34ULL < sizeof(cli_options) / sizeof(cli_options[34ULL])), (cli_options[34ULL] =(CliOption){
-  41897807850336, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1052018024, _40, NULL, "Reuse kept intermediates (default: .x2c-build)", 0, .label = _41, CLI_FIELD(417870, save_temps)
+  41897807850336, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1052018024, __49, NULL, "Reuse kept intermediates (default: .x2c-build)", 0, .label = __50, CLI_FIELD(417870, save_temps)
 }
 ), (35ULL < sizeof(cli_options) / sizeof(cli_options[35ULL])), (cli_options[35ULL] =(CliOption){
-  7958982899053, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\030\013\164\272\004\000\000\000", 34433862090, _42, "<hex>", "Require this SHA-256 digest of the archive", 0, CLI_FIELD(1322536, sha256)
+  7958982899053, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\030\013\164\272\004\000\000\000", 34433862090, __51, "<hex>", "Require this SHA-256 digest of the archive", 0, CLI_FIELD(1322536, sha256)
 }
 ), (36ULL < sizeof(cli_options) / sizeof(cli_options[36ULL])), (cli_options[36ULL] =(CliOption){
-  19800432, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\003\000\002\000\000\000\030\013\164\272\004\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 34433862090, _43, "<url-or-path>", "Resolve package names through this index", 0, CLI_FIELD(1322536, index)
+  19800432, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\003\000\002\000\000\000\030\013\164\272\004\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 34433862090, __52, "<url-or-path>", "Resolve package names through this index", 0, CLI_FIELD(1322536, index)
 }
 ), (37ULL < sizeof(cli_options) / sizeof(cli_options[37ULL])), (cli_options[37ULL] =(CliOption){
-  13603018, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\030\013\164\272\004\000\000\000", 34433862090, _44, NULL, "Install a bundle built for another x2c version", 0, CLI_FIELD(417870, force)
+  13603018, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\030\013\164\272\004\000\000\000", 34433862090, __53, NULL, "Install a bundle built for another x2c version", 0, CLI_FIELD(417870, force)
 }
 ), (38ULL < sizeof(cli_options) / sizeof(cli_options[38ULL])), (cli_options[38ULL] =(CliOption){
-  20273998090, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, _45, "<dir>", "Add a shared x2c/C include directory", 0, .package_native = 1
+  20273998090, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, __54, "<dir>", "Add a shared x2c/C include directory", 0, .package_native = 1
 }
 ), (39ULL < sizeof(cli_options) / sizeof(cli_options[39ULL])), (cli_options[39ULL] =(CliOption){
-  54927135910154, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, _46, "<dir>", "Add an x2c-only include directory", 0, .package_native = 1
+  54927135910154, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, __55, "<dir>", "Add an x2c-only include directory", 0, .package_native = 1
 }
 ), (40ULL < sizeof(cli_options) / sizeof(cli_options[40ULL])), (cli_options[40ULL] =(CliOption){
-  8747647543562, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, _47, "<dir>", "Add a C-only ordinary include directory", 0, .package_native = 1
+  8747647543562, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, __56, "<dir>", "Add a C-only ordinary include directory", 0, .package_native = 1
 }
 ), (41ULL < sizeof(cli_options) / sizeof(cli_options[41ULL])), (cli_options[41ULL] =(CliOption){
-  274059207002, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, _48, "<dir>", "Add a C-only system include directory", 0, .package_native = 1
+  274059207002, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 1307939018, __57, "<dir>", "Add a C-only system include directory", 0, .package_native = 1
 }
 ), (42ULL < sizeof(cli_options) / sizeof(cli_options[42ULL])), (cli_options[42ULL] =(CliOption){
-  35114656356, (SymbolSet) "\001\000\000\000\005\000\000\000\003\000\000\000\025\174\112\177\271\171\067\236\000\000\003\003\000\000\002\000\007\000\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000\254\053\000\000\000\000\000\000", 1307939018, _49, "<dir>", "Add a directory of x2c packages", 0, CLI_FIELD(806120, package_dirs)
+  35114656356, (SymbolSet) "\001\000\000\000\005\000\000\000\003\000\000\000\025\174\112\177\271\171\067\236\000\000\003\003\000\000\002\000\007\000\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000\254\053\000\000\000\000\000\000", 1307939018, __58, "<dir>", "Add a directory of x2c packages", 0, CLI_FIELD(806120, package_dirs)
 }
 ), (43ULL < sizeof(cli_options) / sizeof(cli_options[43ULL])), (cli_options[43ULL] =(CliOption){
-  942951818, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\030\151\335\120\354\303\354\157\002\000\000\001\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1307939018, _50, "<file>", "Load a native module for compile-time calls", 0, CLI_FIELD(806120, native_modules)
+  942951818, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\030\151\335\120\354\303\354\157\002\000\000\001\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1307939018, __59, "<file>", "Load a native module for compile-time calls", 0, CLI_FIELD(806120, native_modules)
 }
 ), (44ULL < sizeof(cli_options) / sizeof(cli_options[44ULL])), (cli_options[44ULL] =(CliOption){
-  12687699561436, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\010\113\125\000\000\000\000\000", 1307939018, _51, "<dir>", "Add a package's compile-time part to a compiler", 0, CLI_FIELD(806120, extensions)
+  12687699561436, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\010\113\125\000\000\000\000\000", 1307939018, __60, "<dir>", "Add a package's compile-time part to a compiler", 0, CLI_FIELD(806120, extensions)
 }
 ), (45ULL < sizeof(cli_options) / sizeof(cli_options[45ULL])), (cli_options[45ULL] =(CliOption){
-  7200, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\030\151\335\120\354\303\354\157\002\000\000\001\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1307939018, _52, NULL, "Expand C macros for existing C compatibility", 0, CLI_FIELD(417870, cpp_expansion)
+  7200, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\030\151\335\120\354\303\354\157\002\000\000\001\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1307939018, __61, NULL, "Expand C macros for existing C compatibility", 0, CLI_FIELD(417870, cpp_expansion)
 }
 ), (46ULL < sizeof(cli_options) / sizeof(cli_options[46ULL])), (cli_options[46ULL] =(CliOption){
-  973020192, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\030\151\335\120\354\303\354\157\002\000\000\001\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1307939018, _53, NULL, "Skip symbol collection and preprocessing", 0, CLI_FIELD(417870, no_cpp)
+  973020192, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\030\151\335\120\354\303\354\157\002\000\000\001\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1307939018, __62, NULL, "Skip symbol collection and preprocessing", 0, CLI_FIELD(417870, no_cpp)
 }
 ), (47ULL < sizeof(cli_options) / sizeof(cli_options[47ULL])), (cli_options[47ULL] =(CliOption){
-  27054400850790, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\030\151\335\120\354\303\354\157\002\000\000\001\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1307939018, _54, NULL, "Collect symbols through the host preprocessor", 0, CLI_FIELD(417870, live_symbols)
+  27054400850790, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\030\151\335\120\354\303\354\157\002\000\000\001\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1307939018, __63, NULL, "Collect symbols through the host preprocessor", 0, CLI_FIELD(417870, live_symbols)
 }
 ), (48ULL < sizeof(cli_options) / sizeof(cli_options[48ULL])), (cli_options[48ULL] =(CliOption){
-  241658219366, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\030\151\335\120\354\303\354\157\002\000\000\001\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1307939018, _55, NULL, "Use CPP collection for this translation", 0, CLI_FIELD(417870, cpp_symbols)
+  241658219366, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\030\151\335\120\354\303\354\157\002\000\000\001\000\000\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", 1307939018, __64, NULL, "Use CPP collection for this translation", 0, CLI_FIELD(417870, cpp_symbols)
 }
 ), (49ULL < sizeof(cli_options) / sizeof(cli_options[49ULL])), (cli_options[49ULL] =(CliOption){
-  198, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\003\003\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000\254\053\000\000\000\000\000\000", 279515230724452, _56, "<program>", "Use <program> as the host C compiler", 0, CLI_FIELD(1322536, cc)
+  198, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\003\003\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000\254\053\000\000\000\000\000\000", 279515230724452, __65, "<program>", "Use <program> as the host C compiler", 0, CLI_FIELD(1322536, cc)
 }
 ), (50ULL < sizeof(cli_options) / sizeof(cli_options[50ULL])), (cli_options[50ULL] =(CliOption){
-  28294904006, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, _57, "<program>", "Build meta code with <program>, whatever --cc is", 0, CLI_FIELD(1322536, meta_cc)
+  28294904006, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, __66, "<program>", "Build meta code with <program>, whatever --cc is", 0, CLI_FIELD(1322536, meta_cc)
 }
 ), (51ULL < sizeof(cli_options) / sizeof(cli_options[51ULL])), (cli_options[51ULL] =(CliOption){
-  100, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\000\000\000\001\000\010\113\125\000\000\000\000\000\254\053\000\000\000\000\000\000", 279515230724452, _58, "<program>", "Use <program> as the static-library archiver", 0, CLI_FIELD(1322536, ar)
+  100, (SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\000\000\000\001\000\010\113\125\000\000\000\000\000\254\053\000\000\000\000\000\000", 279515230724452, __67, "<program>", "Use <program> as the static-library archiver", 0, CLI_FIELD(1322536, ar)
 }
 ), (52ULL < sizeof(cli_options) / sizeof(cli_options[52ULL])), (cli_options[52ULL] =(CliOption){
-  31784, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, _59, NULL, "Set C optimization", 0, .label = _60, .prefix = 1
+  31784, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, __68, NULL, "Set C optimization", 0, .label = __69, .prefix = 1
 }
 ), (53ULL < sizeof(cli_options) / sizeof(cli_options[53ULL])), (cli_options[53ULL] =(CliOption){
-  14, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, _61, NULL, "Emit debug information", 0
+  14, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, __70, NULL, "Emit debug information", 0
 }
 ), (54ULL < sizeof(cli_options) / sizeof(cli_options[54ULL])), (cli_options[54ULL] =(CliOption){
-  279333770, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, _62, "<name>[=<value>]", "Define a C preprocessor macro", 0, .package_native = 1
+  279333770, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, __71, "<name>[=<value>]", "Define a C preprocessor macro", 0, .package_native = 1
 }
 ), (55ULL < sizeof(cli_options) / sizeof(cli_options[55ULL])), (cli_options[55ULL] =(CliOption){
-  1473453116298, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, _63, "<name>", "Undefine a C preprocessor macro", 0, .package_native = 1
+  1473453116298, (SymbolSet) "\001\000\000\000\004\000\000\000\001\000\000\000\047\012\274\150\352\066\167\210\000\001\001\000\000\002\012\015\154\272\040\051\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, __72, "<name>", "Undefine a C preprocessor macro", 0, .package_native = 1
 }
 ), (56ULL < sizeof(cli_options) / sizeof(cli_options[56ULL])), (cli_options[56ULL] =(CliOption){
-  49350, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, _64, "<arg>", "Pass one argument only to C compilation", 0
+  49350, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, __73, "<arg>", "Pass one argument only to C compilation", 0
 }
 ), (57ULL < sizeof(cli_options) / sizeof(cli_options[57ULL])), (cli_options[57ULL] =(CliOption){
-  26380018276, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 825121124, _65, "<dir>", "Add a library search directory", 0, .package_native = 1
+  26380018276, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 825121124, __74, "<dir>", "Add a library search directory", 0, .package_native = 1
 }
 ), (58ULL < sizeof(cli_options) / sizeof(cli_options[58ULL])), (cli_options[58ULL] =(CliOption){
-  26379160754, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 825121124, _66, "<name>", "Link library <name>", 0, .package_native = 1
+  26379160754, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 825121124, __75, "<name>", "Link library <name>", 0, .package_native = 1
 }
 ), (59ULL < sizeof(cli_options) / sizeof(cli_options[59ULL])), (cli_options[59ULL] =(CliOption){
-  38800656, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 825121124, _67, "<dir>", "Search <dir> for shared libraries at run time", 0, .package_native = 1
+  38800656, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 825121124, __76, "<dir>", "Search <dir> for shared libraries at run time", 0, .package_native = 1
 }
 ), (60ULL < sizeof(cli_options) / sizeof(cli_options[60ULL])), (cli_options[60ULL] =(CliOption){
-  1496, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 825121124, _68, NULL, "Pass comma-separated arguments to the linker", 0, .label = _69, .prefix = 1, .package_native = 1
+  1496, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 825121124, __77, NULL, "Pass comma-separated arguments to the linker", 0, .label = __78, .prefix = 1, .package_native = 1
 }
 ), (61ULL < sizeof(cli_options) / sizeof(cli_options[61ULL])), (cli_options[61ULL] =(CliOption){
-  35719882824, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, _70, NULL, "Enable native threads when compiling and linking", 0, .package_native = 1
+  35719882824, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 279515230724452, __79, NULL, "Enable native threads when compiling and linking", 0, .package_native = 1
 }
 ), (62ULL < sizeof(cli_options) / sizeof(cli_options[62ULL])), (cli_options[62ULL] =(CliOption){
-  14434122038422, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 825121124, _71, "<name>", "Link a native framework on macOS", 0, .package_native = 1
+  14434122038422, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 825121124, __80, "<name>", "Link a native framework on macOS", 0, .package_native = 1
 }
 ), (63ULL < sizeof(cli_options) / sizeof(cli_options[63ULL])), (cli_options[63ULL] =(CliOption){
-  52364728676, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 825121124, _72, "<arg>", "Pass one argument to the linker", 0, .package_native = 1
+  52364728676, (SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", 825121124, __81, "<arg>", "Pass one argument to the linker", 0, .package_native = 1
 }
 ), (64ULL < sizeof(cli_options) / sizeof(cli_options[64ULL])), (cli_options[64ULL] =(CliOption){
-  1374366630, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, _73, NULL, "Print source tokens and stop", 0
+  1374366630, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, __82, NULL, "Print source tokens and stop", 0
 }
 ), (65ULL < sizeof(cli_options) / sizeof(cli_options[65ULL])), (cli_options[65ULL] =(CliOption){
-  320883072032, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, _74, NULL, "Print host-preprocessed text and stop", 0
+  320883072032, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, __83, NULL, "Print host-preprocessed text and stop", 0
 }
 ), (66ULL < sizeof(cli_options) / sizeof(cli_options[66ULL])), (cli_options[66ULL] =(CliOption){
-  320883072032, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, _75, NULL, "Alias for --dump-cpp", 0
+  320883072032, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, __84, NULL, "Alias for --dump-cpp", 0
 }
 ), (67ULL < sizeof(cli_options) / sizeof(cli_options[67ULL])), (cli_options[67ULL] =(CliOption){
-  247458062609318, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, _76, NULL, "Print host-preprocessed tokens and stop", 0
+  247458062609318, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, __85, NULL, "Print host-preprocessed tokens and stop", 0
 }
 ), (68ULL < sizeof(cli_options) / sizeof(cli_options[68ULL])), (cli_options[68ULL] =(CliOption){
-  320883068136, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, _77, NULL, "Print the expanded, bound AST and stop", 0
+  320883068136, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, __86, NULL, "Print the expanded, bound AST and stop", 0
 }
 ), (69ULL < sizeof(cli_options) / sizeof(cli_options[69ULL])), (cli_options[69ULL] =(CliOption){
-  405722918124454, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, _78, NULL, "Print bound macro expansions and stop", 0
+  405722918124454, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, __87, NULL, "Print bound macro expansions and stop", 0
 }
 ), (70ULL < sizeof(cli_options) / sizeof(cli_options[70ULL])), (cli_options[70ULL] =(CliOption){
-  1447057375073126, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, _79, NULL, "Print the transformed AST and stop", 0
+  1447057375073126, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, __88, NULL, "Print the transformed AST and stop", 0
 }
 ), (71ULL < sizeof(cli_options) / sizeof(cli_options[71ULL])), (cli_options[71ULL] =(CliOption){
-  10268258347430, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, _80, NULL, "Print definition locations and docs and stop", 0
+  10268258347430, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, __89, NULL, "Print definition locations and docs and stop", 0
 }
 ), (72ULL < sizeof(cli_options) / sizeof(cli_options[72ULL])), (cli_options[72ULL] =(CliOption){
-  10268258302218, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, _81, NULL, "Print unformatted generated code and stop", 0
+  10268258302218, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, __90, NULL, "Print unformatted generated code and stop", 0
 }
 ), (73ULL < sizeof(cli_options) / sizeof(cli_options[73ULL])), (cli_options[73ULL] =(CliOption){
-  42507336486, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, _82, NULL, "Print the source symbol table and stop", 0
+  42507336486, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, __91, NULL, "Print the source symbol table and stop", 0
 }
 ), (74ULL < sizeof(cli_options) / sizeof(cli_options[74ULL])), (cli_options[74ULL] =(CliOption){
-  10268258311770, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, _83, NULL, "Print the CPP symbol table and stop", 0
+  10268258311770, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, __92, NULL, "Print the CPP symbol table and stop", 0
 }
 ), (75ULL < sizeof(cli_options) / sizeof(cli_options[75ULL])), (cli_options[75ULL] =(CliOption){
-  328584264751626, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, _84, NULL, "Print the compiler cache and stop", 0
+  328584264751626, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, __93, NULL, "Print the compiler cache and stop", 0
 }
 ), (76ULL < sizeof(cli_options) / sizeof(cli_options[76ULL])), (cli_options[76ULL] =(CliOption){
-  7478869146, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, _85, NULL, "Print protocol conformance and stop", 0
+  7478869146, (SymbolSet) "\001\000\000\000\001\000\000\000\000\000\000\000\025\174\112\177\271\171\067\236\000\000\000\012\015\154\272\040\051\000\000", 665445396138972, __94, NULL, "Print protocol conformance and stop", 0
 }
 ), (77ULL < sizeof(cli_options) / sizeof(cli_options[77ULL])), (cli_options[77ULL] =(CliOption){
   0
@@ -889,32 +889,32 @@ static f4_help___HelpPage f4_help___help_pages[] ={
 }
 ;
 
-_x2c_gensym_initializer_choice_6D011170_1((0 < sizeof(f4_help___help_pages) / sizeof(f4_help___help_pages[0])), (f4_help___help_pages[0] =(f4_help___HelpPage){
-  45220543335690, _141, "Read additional arguments from a response file", "End option parsing", _142
+__11583096811501085056((0 < sizeof(f4_help___help_pages) / sizeof(f4_help___help_pages[0])), (f4_help___help_pages[0] =(f4_help___HelpPage){
+  45220543335690, __150, "Read additional arguments from a response file", "End option parsing", __151
 }
 ), (1ULL < sizeof(f4_help___help_pages) / sizeof(f4_help___help_pages[1ULL])), (f4_help___help_pages[1ULL] =(f4_help___HelpPage){
-  5589768, _143, "Read additional arguments from a response file", "End option parsing", _144
+  5589768, __152, "Read additional arguments from a response file", "End option parsing", __153
 }
 ), (2ULL < sizeof(f4_help___help_pages) / sizeof(f4_help___help_pages[2ULL])), (f4_help___help_pages[2ULL] =(f4_help___HelpPage){
-  38236, _145, "Read additional arguments from a response file", "End build options and begin program arguments", _146
+  38236, __154, "Read additional arguments from a response file", "End build options and begin program arguments", __155
 }
 ), (3ULL < sizeof(f4_help___help_pages) / sizeof(f4_help___help_pages[3ULL])), (f4_help___help_pages[3ULL] =(f4_help___HelpPage){
-  29038, _147, "Read additional arguments from a response file", NULL, _148
+  29038, __156, "Read additional arguments from a response file", NULL, __157
 }
 ), (4ULL < sizeof(f4_help___help_pages) / sizeof(f4_help___help_pages[4ULL])), (f4_help___help_pages[4ULL] =(f4_help___HelpPage){
-  1282559016, _149, "Read additional arguments from a response file", NULL, _150
+  1282559016, __158, "Read additional arguments from a response file", NULL, __159
 }
 ), (5ULL < sizeof(f4_help___help_pages) / sizeof(f4_help___help_pages[5ULL])), (f4_help___help_pages[5ULL] =(f4_help___HelpPage){
-  11180, _151, "Read additional arguments from a response file", NULL, _152
+  11180, __160, "Read additional arguments from a response file", NULL, __161
 }
 ), (6ULL < sizeof(f4_help___help_pages) / sizeof(f4_help___help_pages[6ULL])), (f4_help___help_pages[6ULL] =(f4_help___HelpPage){
-  20308036376, _153, "Read additional arguments from a response file", NULL, _154
+  20308036376, __162, "Read additional arguments from a response file", NULL, __163
 }
 ), (7ULL < sizeof(f4_help___help_pages) / sizeof(f4_help___help_pages[7ULL])), (f4_help___help_pages[7ULL] =(f4_help___HelpPage){
-  1219329418, _155, "Read additional arguments from a response file"
+  1219329418, __164, "Read additional arguments from a response file"
 }
 ), (8ULL < sizeof(f4_help___help_pages) / sizeof(f4_help___help_pages[8ULL])), (f4_help___help_pages[8ULL] =(f4_help___HelpPage){
-  806120, _156, "Read additional arguments from a response file"
+  806120, __165, "Read additional arguments from a response file"
 }
 ), (9ULL < sizeof(f4_help___help_pages) / sizeof(f4_help___help_pages[9ULL])), (f4_help___help_pages[9ULL] =(f4_help___HelpPage){
   0
@@ -970,17 +970,17 @@ static TargetKind f8_requests___target_kinds[] ={
 }
 ;
 
-_x2c_gensym_initializer_choice_6D011170_2((0 < sizeof(f8_requests___target_kinds) / sizeof(f8_requests___target_kinds[0])), (f8_requests___target_kinds[0] =(TargetKind){
-  404971770155786, _201, _201, _202, _202
+__11583097911012713267((0 < sizeof(f8_requests___target_kinds) / sizeof(f8_requests___target_kinds[0])), (f8_requests___target_kinds[0] =(TargetKind){
+  404971770155786, __210, __210, __211, __211
 }
 ), (1ULL < sizeof(f8_requests___target_kinds) / sizeof(f8_requests___target_kinds[1ULL])), (f8_requests___target_kinds[1ULL] =(TargetKind){
-  1381098885964356, _203, _204, _205, _133
+  1381098885964356, __212, __213, __214, __142
 }
 ), (2ULL < sizeof(f8_requests___target_kinds) / sizeof(f8_requests___target_kinds[2ULL])), (f8_requests___target_kinds[2ULL] =(TargetKind){
-  904178442, _206, _207, _202, _208
+  904178442, __215, __216, __211, __217
 }
 ), (3ULL < sizeof(f8_requests___target_kinds) / sizeof(f8_requests___target_kinds[3ULL])), (f8_requests___target_kinds[3ULL] =(TargetKind){
-  1313846432410378, _209, _210, _202, _208
+  1313846432410378, __218, __219, __211, __217
 }
 ), (4ULL < sizeof(f8_requests___target_kinds) / sizeof(f8_requests___target_kinds[4ULL])), (f8_requests___target_kinds[4ULL] =(TargetKind){
   0
@@ -990,264 +990,264 @@ static int f8_requests____default_jobs(void);
 
 static int f8_requests____make_owned(void);
 
-typedef struct _x2c_gensym_defer_env_0{
-  const void * _x2c_gensym_defer_capture_0;
+typedef struct __0{
+  const void * _38;
 }
-_x2c_gensym_defer_env_0;
+__0;
 
-static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0);
+static void __1(void * _40);
 
-typedef struct _x2c_gensym_defer_env_1{
-  const void * _x2c_gensym_defer_capture_1;
+typedef struct __2{
+  const void * _44;
 }
-_x2c_gensym_defer_env_1;
+__2;
 
-static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1);
+static void __3(void * _46);
 
-static int _x2c_gensym_string_switch_0(String s);
+static int __4(String _52);
 
-typedef struct _x2c_gensym_defer_env_2{
-  const void * _x2c_gensym_defer_capture_2;
+typedef struct __5{
+  const void * _65;
 }
-_x2c_gensym_defer_env_2;
+__5;
 
-static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2);
+static void __6(void * _67);
 
-typedef struct _x2c_gensym_defer_env_3{
-  const void * _x2c_gensym_defer_capture_3;
+typedef struct __7{
+  const void * _70;
 }
-_x2c_gensym_defer_env_3;
+__7;
 
-static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3);
+static void __8(void * _72);
 
-__attribute__((constructor, noinline, cold)) static void _file_init_(void){
+__attribute__((constructor, noinline, cold)) static void __234(void){
   x2c_initialize_protocols();
-  if(_init_guard_) return;
-  _init_guard_ = 1;
-  _0 = String_new("-h");
-  _1 = String_new("--help");
-  _2 = String_new("-V");
-  _3 = String_new("--version");
-  _4 = String_new("-v");
-  _5 = String_new("--verbose");
-  _6 = String_new("-###");
-  _7 = String_new("-q");
-  _8 = String_new("--quiet");
-  _9 = String_new("--plain");
-  _10 = String_new("--color");
-  _11 = String_new("--debug");
-  _12 = String_new("--max-errors");
-  _13 = String_new("--diagnostics-file");
-  _14 = String_new("--fatal-warnings");
-  _15 = String_new("--no-interfaces");
-  _16 = String_new("--strict-regions");
-  _17 = String_new("--out-dir");
-  _18 = String_new("--source-map");
-  _19 = String_new("--no-source-map");
-  _20 = String_new("--no-deps");
-  _21 = String_new("--dep-file");
-  _22 = String_new("--dep-target");
-  _23 = String_new("--no-phony-deps");
-  _24 = String_new("--manifest-path");
-  _25 = String_new("--target");
-  _26 = String_new("--profile");
-  _27 = String_new("--kind");
-  _28 = String_new("--export-runtime");
-  _29 = String_new("--loader");
-  _30 = String_new("-c");
-  _31 = String_new("--compile-only");
-  _32 = String_new("-j");
-  _33 = String_new("--jobs");
-  _34 = String_new("-o");
-  _35 = String_new("--output");
-  _36 = String_new("--rebuild");
-  _37 = String_new("--clean");
-  _38 = String_new("--build-dir");
-  _39 = String_new("--compile-commands");
-  _40 = String_new("--save-temps");
-  _41 = String_new("--save-temps[=<dir>]");
-  _42 = String_new("--sha256");
-  _43 = String_new("--index");
-  _44 = String_new("--force");
-  _45 = String_new("-I");
-  _46 = String_new("--x-include-dir");
-  _47 = String_new("--c-include-dir");
-  _48 = String_new("--c-system-dir");
-  _49 = String_new("--package-dir");
-  _50 = String_new("--native-module");
-  _51 = String_new("--extension");
-  _52 = String_new("--cpp");
-  _53 = String_new("--no-cpp");
-  _54 = String_new("--live-symbols");
-  _55 = String_new("--cpp-symbols");
-  _56 = String_new("--cc");
-  _57 = String_new("--meta-cc");
-  _58 = String_new("--ar");
-  _59 = String_new("-O");
-  _60 = String_new("-O0, -O1, -O2, -O3, -Os");
-  _61 = String_new("-g");
-  _62 = String_new("-D");
-  _63 = String_new("-U");
-  _64 = String_new("-Xcc");
-  _65 = String_new("-L");
-  _66 = String_new("-l");
-  _67 = String_new("--rpath");
-  _68 = String_new("-Wl,");
-  _69 = String_new("-Wl,<arg>[,<arg>...]");
-  _70 = String_new("-pthread");
-  _71 = String_new("-framework");
-  _72 = String_new("-Xlinker");
-  _73 = String_new("--dump-tokens");
-  _74 = String_new("--dump-cpp");
-  _75 = String_new("--dump-cpp-text");
-  _76 = String_new("--dump-cpp-tokens");
-  _77 = String_new("--dump-ast");
-  _78 = String_new("--dump-expansions");
-  _79 = String_new("--dump-transforms");
-  _80 = String_new("--dump-definitions");
-  _81 = String_new("--dump-code");
-  _82 = String_new("--dump-symbols");
-  _83 = String_new("--dump-cpp-symbols");
-  _84 = String_new("--dump-cache");
-  _85 = String_new("--dump-conformance");
-  _86 = String_new("help");
-  _87 = String_new("x2c translate ");
-  _88 = String_new(" ...");
-  _89 = String_new("unknown command or global option \'");
-  _90 = String_new("\'");
-  _91 = String_new("{package}");
-  _92 = String_new("-MMD");
-  _93 = String_new("-MP");
-  _94 = String_new("-MF");
-  _95 = String_new("-MT");
-  _96 = String_new(",-MMD");
-  _97 = String_new(",-MP");
-  _98 = String_new(",-MF");
-  _99 = String_new(",-MT");
-  _100 = String_new("--");
-  _101 = String_new("@");
-  _102 = String_new(" requires exactly one operand");
-  _103 = String_new(" accepts no operands");
-  _104 = String_new("run 'make commands' in this checkout");
-  _105 = String_new("install the matching x2c commands");
-  _106 = String_new("missing x2c-");
-  _107 = String_new(" command; ");
-  _108 = String_new("unknown help command \'");
-  _109 = String_new("--save-temps=");
-  _110 = String_new("=");
-  _111 = String_new("option \'");
-  _112 = String_new("\' takes no value");
-  _113 = String_new("\' requires a value");
-  _114 = String_new("job count");
-  _115 = String_new("error limit");
-  _116 = String_new("-isystem");
-  _117 = String_new("-Wl,-rpath,");
-  _118 = String_new("invalid color mode \'");
-  _119 = String_new("unknown target kind \'");
-  _120 = String_new("invalid ");
-  _121 = String_new(" \'");
-  _122 = String_new("C dependency option is driver-owned \'");
-  _123 = String_new("run 'x2c help' to list commands");
-  _124 = String_new("use \'x2c run ");
-  _125 = String_new("\' or \'x2c translate ");
-  _126 = String_new("unknown command \'");
-  _127 = String_new("expected a command before \'");
-  _128 = String_new("unknown option \'");
-  _129 = String_new("-");
-  _130 = String_new("one-dash long option \'");
-  _131 = String_new("\' was removed");
-  _132 = String_new("use \'");
-  _133 = String_new(".a");
-  _134 = String_new("unsupported package native argument \'");
-  _135 = String_new("recursive response-file inclusion: ");
-  _136 = String_new("cannot read response file \'");
-  _137 = String_new("\': ");
-  _138 = String_new("response file \'");
-  _139 = String_new("\':");
-  _140 = String_new(": ");
-  _141 = String_new("Usage:\n  x2c translate [options] <input.x>...\n\nTranslate each x2c input into a matching C source and header.");
-  _142 = String_new("The output directory defaults to the current directory. Use --out-dir\nto select another directory; missing directories are created.\nShell wildcards are allowed because the shell expands them; x2c does not\ninterpret wildcard characters in input operands.\nInputs translate in parallel, one job per online processor. Under Make\nthe default is one job; -j 1 translates serially.");
-  _143 = String_new("Usage:\n  x2c build [options] <input>...\n  x2c build [options] [--target <name>]\n\nTranslate x2c sources, compile C sources, and link one target.\nWith explicit inputs, the default target is an executable. Without\ninputs, x2c reads the nearest x2c.toml and builds its default\ntarget.");
-  _144 = String_new("Inputs\n  Pass .x, .c, .o, or .a files. Expand wildcards in the shell.\n  Directories and unexpanded wildcards are rejected. x2c links\n  the runtime and required platform libraries automatically.\n\nDirect builds\n  Executables default to a.out. Libraries default to\n  lib<first-input-stem>.a or <first-input-stem>.so. Compile-only\n  builds write <stem>.o in the current directory, or keep multiple\n  objects in a named build directory.\n\nProject builds\n  Products go in <project>/.x2c-build/. A single target is selected\n  automatically. For several targets, use --target or\n  project.default-target. Profiles apply only when selected.\n\nIntermediates and jobs\n  Direct builds use temporary files. --save-temps keeps and reuses them\n  in .x2c-build. To choose the directory, use --save-temps=<dir> or\n  --build-dir <dir>. The last named directory wins.\n  Jobs default to one under Make and one per online processor otherwise.\n\nDebugging\n  --debug logs compiler activity. Use -g -O0 to debug the original x2c\n  sources. Use --no-source-map for locations in the generated C.");
-  _145 = String_new("Usage:\n  x2c run [build-options] <input>... [-- <argument>...]\n  x2c run [build-options] [--target <name>] [-- <argument>...]\n\nBuild one executable and run it. Arguments after -- are passed\nunchanged to the executable.");
-  _146 = String_new("The selected target must be executable. After a successful build,\nx2c returns the program\'s exit status.\nExplicit inputs use runs/ in the script cache, with argv[0] set to\nthe first input\'s absolute path. Unchanged runs skip the build.\n--rebuild builds again; --clean removes the entry without running it.\n-o, --build-dir, --save-temps, and --compile-commands bypass that cache.\n--save-temps retains and reuses intermediates in .x2c-build.\n--save-temps=<dir> and --build-dir <dir> select the retained directory;\nthe last named directory wins. Manifest products default to\n<project>/.x2c-build/<target-product>.\n--debug logs compiler activity; use -g -O0 for source debugging.\n--no-source-map uses generated C locations.\nSee \'x2c help build\' for other build defaults.");
-  _147 = String_new("Usage:\n  x2c new [options] <dir>\n\nCreate x2c.toml, src/main.x, tests/main_test.x, and .gitignore in\n<dir>. The directory may be missing or empty.");
-  _148 = String_new("The target is named after the last component of <dir>, which may\ncontain letters, digits, \'_\', and \'-\'. Inside <dir>, run \'x2c run\'\nto start the program and \'x2c test\' to run its test.");
-  _149 = String_new("Usage:\n  x2c script [options] <file> [<argument>...]\n\nRun an x2c source file as a script. The first run builds an executable\nin the per-user cache; later runs start it directly until the script, a\nfile it includes or imports, the compiler, the runtime, or an option\nchanges.");
-  _150 = String_new("Every word after <file> is passed unchanged to the script, including\nwords that begin with - or @. A script whose first line is the shebang\n\'#!/usr/bin/env -S x2c script\' runs directly. The cache is X2C_CACHE_DIR,\nXDG_CACHE_HOME/x2c, or ~/.cache/x2c. Builds remove the entries of\nscripts that no longer exist.");
-  _151 = String_new("Usage:\n  x2c env [options] [name]\n\nPrint the home, executable, command directory, identity, include\ndirectory, runtime archive, prelude interface and the runtime units\nit lacks interfaces for, package roots, host tools, and script cache\nthis compiler resolved, one \'name = value\' line each, or only one\nvalue.");
-  _152 = String_new("The home is X2C_HOME when set; otherwise the nearest directory above\nthe executable, then above the current directory, holding include/\nand etc/compiler-prelude.x. Package roots join with \':\'.");
-  _153 = String_new("Usage:\n  x2c install [options] <package>\n\nInstall one package under <home>/packages. The package is a local\ndirectory, a local .tar.gz, a URL with --sha256, or a name resolved\nthrough the package index. A bundle installs as built; a\nsource package is built by this compiler.");
-  _154 = String_new("A bundle records the x2c version that built it and is refused for\nanother version unless --force. A source package with dependency.json\nbuilds its pinned native dependencies through the shared cache.");
-  _155 = String_new("Usage:\n  x2c remove [options] <name>\n\nRemove one installed package from <home>/packages.");
-  _156 = String_new("Usage:\n  x2c list [options]\n\nList installed packages as \'name version kind\' lines.");
-  _157 = String_new("Usage:\n  x2c help [command]\n\nWith no command, list commands and global options. Use \'x2c help help\'\nfor this usage, or \'x2c help <command>\' for a command\'s options.");
-  _158 = String_new("Usage:\n  x2c <command> [options]\n\nx2c translates x2c source to C and can optionally compile and link the\nresult with the host C toolchain.\n\nQuick Start:\n  x2c new hello && cd hello\n  x2c run\n  x2c test                  # Try x2c repl for an interactive session");
-  _159 = String_new("Build & Run");
-  _160 = String_new("Develop & Inspect");
-  _161 = String_new("Packages & Updates");
-  _162 = String_new("Run \'x2c help <command>\' or \'x2c <command> --help\' for command help.");
-  _163 = String_new("/commands.txt");
-  _164 = String_new("\r\n");
-  _165 = String_new("|");
-  _166 = String_new("translate");
-  _167 = String_var(_166);
-  _168 = String_new("build");
-  _169 = String_var(_168);
-  _170 = String_new("run");
-  _171 = String_var(_170);
-  _172 = String_new("new");
-  _173 = String_var(_172);
-  _174 = String_new("script");
-  _175 = String_var(_174);
-  _176 = cons(_175, NULL);
-  _177 = cons(_173, _176);
-  _178 = cons(_171, _177);
-  _179 = cons(_169, _178);
-  _180 = cons(_167, _179);
-  _181 = String_new("install");
-  _182 = String_var(_181);
-  _183 = String_new("remove");
-  _184 = String_var(_183);
-  _185 = String_new("list");
-  _186 = String_var(_185);
-  _187 = String_new("package");
-  _188 = String_var(_187);
-  _189 = String_new("update");
-  _190 = String_var(_189);
-  _191 = cons(_190, NULL);
-  _192 = cons(_188, _191);
-  _193 = cons(_186, _192);
-  _194 = cons(_184, _193);
-  _195 = cons(_182, _194);
-  _196 = String_new("/commands/manifest.txt");
-  _197 = String_new("|");
-  _198 = String_new(", ");
-  _199 = String_new(" ");
-  _200 = String_new(" ");
-  _201 = String_new("executable");
-  _202 = String_new("");
-  _203 = String_new("static-library");
-  _204 = String_new("static library");
-  _205 = String_new("lib");
-  _206 = String_new("meta-module");
-  _207 = String_new("native module");
-  _208 = String_new(".so");
-  _209 = String_new("module");
-  _210 = String_new("runtime module");
-  _211 = String_new("shared-library");
-  _212 = String_new("shared-library is not supported by this compiler");
-  _213 = String_new("x2c 0.16.3");
-  _214 = String_new("input is a directory: ");
-  _215 = String_new("input is not a regular file: ");
-  _216 = String_new("input does not exist: ");
-  _217 = String_new("MAKELEVEL");
-  _218 = String_new("auto");
-  _219 = String_new("always");
-  _220 = String_new("never");
-  _x2c_gensym_static_initialize_0();
-  _x2c_gensym_static_initialize_1();
-  _x2c_gensym_static_initialize_2();
+  if(__233) return;
+  __233 = 1;
+  __9 = String_new("-h");
+  __10 = String_new("--help");
+  __11 = String_new("-V");
+  __12 = String_new("--version");
+  __13 = String_new("-v");
+  __14 = String_new("--verbose");
+  __15 = String_new("-###");
+  __16 = String_new("-q");
+  __17 = String_new("--quiet");
+  __18 = String_new("--plain");
+  __19 = String_new("--color");
+  __20 = String_new("--debug");
+  __21 = String_new("--max-errors");
+  __22 = String_new("--diagnostics-file");
+  __23 = String_new("--fatal-warnings");
+  __24 = String_new("--no-interfaces");
+  __25 = String_new("--strict-regions");
+  __26 = String_new("--out-dir");
+  __27 = String_new("--source-map");
+  __28 = String_new("--no-source-map");
+  __29 = String_new("--no-deps");
+  __30 = String_new("--dep-file");
+  __31 = String_new("--dep-target");
+  __32 = String_new("--no-phony-deps");
+  __33 = String_new("--manifest-path");
+  __34 = String_new("--target");
+  __35 = String_new("--profile");
+  __36 = String_new("--kind");
+  __37 = String_new("--export-runtime");
+  __38 = String_new("--loader");
+  __39 = String_new("-c");
+  __40 = String_new("--compile-only");
+  __41 = String_new("-j");
+  __42 = String_new("--jobs");
+  __43 = String_new("-o");
+  __44 = String_new("--output");
+  __45 = String_new("--rebuild");
+  __46 = String_new("--clean");
+  __47 = String_new("--build-dir");
+  __48 = String_new("--compile-commands");
+  __49 = String_new("--save-temps");
+  __50 = String_new("--save-temps[=<dir>]");
+  __51 = String_new("--sha256");
+  __52 = String_new("--index");
+  __53 = String_new("--force");
+  __54 = String_new("-I");
+  __55 = String_new("--x-include-dir");
+  __56 = String_new("--c-include-dir");
+  __57 = String_new("--c-system-dir");
+  __58 = String_new("--package-dir");
+  __59 = String_new("--native-module");
+  __60 = String_new("--extension");
+  __61 = String_new("--cpp");
+  __62 = String_new("--no-cpp");
+  __63 = String_new("--live-symbols");
+  __64 = String_new("--cpp-symbols");
+  __65 = String_new("--cc");
+  __66 = String_new("--meta-cc");
+  __67 = String_new("--ar");
+  __68 = String_new("-O");
+  __69 = String_new("-O0, -O1, -O2, -O3, -Os");
+  __70 = String_new("-g");
+  __71 = String_new("-D");
+  __72 = String_new("-U");
+  __73 = String_new("-Xcc");
+  __74 = String_new("-L");
+  __75 = String_new("-l");
+  __76 = String_new("--rpath");
+  __77 = String_new("-Wl,");
+  __78 = String_new("-Wl,<arg>[,<arg>...]");
+  __79 = String_new("-pthread");
+  __80 = String_new("-framework");
+  __81 = String_new("-Xlinker");
+  __82 = String_new("--dump-tokens");
+  __83 = String_new("--dump-cpp");
+  __84 = String_new("--dump-cpp-text");
+  __85 = String_new("--dump-cpp-tokens");
+  __86 = String_new("--dump-ast");
+  __87 = String_new("--dump-expansions");
+  __88 = String_new("--dump-transforms");
+  __89 = String_new("--dump-definitions");
+  __90 = String_new("--dump-code");
+  __91 = String_new("--dump-symbols");
+  __92 = String_new("--dump-cpp-symbols");
+  __93 = String_new("--dump-cache");
+  __94 = String_new("--dump-conformance");
+  __95 = String_new("help");
+  __96 = String_new("x2c translate ");
+  __97 = String_new(" ...");
+  __98 = String_new("unknown command or global option \'");
+  __99 = String_new("\'");
+  __100 = String_new("{package}");
+  __101 = String_new("-MMD");
+  __102 = String_new("-MP");
+  __103 = String_new("-MF");
+  __104 = String_new("-MT");
+  __105 = String_new(",-MMD");
+  __106 = String_new(",-MP");
+  __107 = String_new(",-MF");
+  __108 = String_new(",-MT");
+  __109 = String_new("--");
+  __110 = String_new("@");
+  __111 = String_new(" requires exactly one operand");
+  __112 = String_new(" accepts no operands");
+  __113 = String_new("run 'make commands' in this checkout");
+  __114 = String_new("install the matching x2c commands");
+  __115 = String_new("missing x2c-");
+  __116 = String_new(" command; ");
+  __117 = String_new("unknown help command \'");
+  __118 = String_new("--save-temps=");
+  __119 = String_new("=");
+  __120 = String_new("option \'");
+  __121 = String_new("\' takes no value");
+  __122 = String_new("\' requires a value");
+  __123 = String_new("job count");
+  __124 = String_new("error limit");
+  __125 = String_new("-isystem");
+  __126 = String_new("-Wl,-rpath,");
+  __127 = String_new("invalid color mode \'");
+  __128 = String_new("unknown target kind \'");
+  __129 = String_new("invalid ");
+  __130 = String_new(" \'");
+  __131 = String_new("C dependency option is driver-owned \'");
+  __132 = String_new("run 'x2c help' to list commands");
+  __133 = String_new("use \'x2c run ");
+  __134 = String_new("\' or \'x2c translate ");
+  __135 = String_new("unknown command \'");
+  __136 = String_new("expected a command before \'");
+  __137 = String_new("unknown option \'");
+  __138 = String_new("-");
+  __139 = String_new("one-dash long option \'");
+  __140 = String_new("\' was removed");
+  __141 = String_new("use \'");
+  __142 = String_new(".a");
+  __143 = String_new("unsupported package native argument \'");
+  __144 = String_new("recursive response-file inclusion: ");
+  __145 = String_new("cannot read response file \'");
+  __146 = String_new("\': ");
+  __147 = String_new("response file \'");
+  __148 = String_new("\':");
+  __149 = String_new(": ");
+  __150 = String_new("Usage:\n  x2c translate [options] <input.x>...\n\nTranslate each x2c input into a matching C source and header.");
+  __151 = String_new("The output directory defaults to the current directory. Use --out-dir\nto select another directory; missing directories are created.\nShell wildcards are allowed because the shell expands them; x2c does not\ninterpret wildcard characters in input operands.\nInputs translate in parallel, one job per online processor. Under Make\nthe default is one job; -j 1 translates serially.");
+  __152 = String_new("Usage:\n  x2c build [options] <input>...\n  x2c build [options] [--target <name>]\n\nTranslate x2c sources, compile C sources, and link one target.\nWith explicit inputs, the default target is an executable. Without\ninputs, x2c reads the nearest x2c.toml and builds its default\ntarget.");
+  __153 = String_new("Inputs\n  Pass .x, .c, .o, or .a files. Expand wildcards in the shell.\n  Directories and unexpanded wildcards are rejected. x2c links\n  the runtime and required platform libraries automatically.\n\nDirect builds\n  Executables default to a.out. Libraries default to\n  lib<first-input-stem>.a or <first-input-stem>.so. Compile-only\n  builds write <stem>.o in the current directory, or keep multiple\n  objects in a named build directory.\n\nProject builds\n  Products go in <project>/.x2c-build/. A single target is selected\n  automatically. For several targets, use --target or\n  project.default-target. Profiles apply only when selected.\n\nIntermediates and jobs\n  Direct builds use temporary files. --save-temps keeps and reuses them\n  in .x2c-build. To choose the directory, use --save-temps=<dir> or\n  --build-dir <dir>. The last named directory wins.\n  Jobs default to one under Make and one per online processor otherwise.\n\nDebugging\n  --debug logs compiler activity. Use -g -O0 to debug the original x2c\n  sources. Use --no-source-map for locations in the generated C.");
+  __154 = String_new("Usage:\n  x2c run [build-options] <input>... [-- <argument>...]\n  x2c run [build-options] [--target <name>] [-- <argument>...]\n\nBuild one executable and run it. Arguments after -- are passed\nunchanged to the executable.");
+  __155 = String_new("The selected target must be executable. After a successful build,\nx2c returns the program\'s exit status.\nExplicit inputs use runs/ in the script cache, with argv[0] set to\nthe first input\'s absolute path. Unchanged runs skip the build.\n--rebuild builds again; --clean removes the entry without running it.\n-o, --build-dir, --save-temps, and --compile-commands bypass that cache.\n--save-temps retains and reuses intermediates in .x2c-build.\n--save-temps=<dir> and --build-dir <dir> select the retained directory;\nthe last named directory wins. Manifest products default to\n<project>/.x2c-build/<target-product>.\n--debug logs compiler activity; use -g -O0 for source debugging.\n--no-source-map uses generated C locations.\nSee \'x2c help build\' for other build defaults.");
+  __156 = String_new("Usage:\n  x2c new [options] <dir>\n\nCreate x2c.toml, src/main.x, tests/main_test.x, and .gitignore in\n<dir>. The directory may be missing or empty.");
+  __157 = String_new("The target is named after the last component of <dir>, which may\ncontain letters, digits, \'_\', and \'-\'. Inside <dir>, run \'x2c run\'\nto start the program and \'x2c test\' to run its test.");
+  __158 = String_new("Usage:\n  x2c script [options] <file> [<argument>...]\n\nRun an x2c source file as a script. The first run builds an executable\nin the per-user cache; later runs start it directly until the script, a\nfile it includes or imports, the compiler, the runtime, or an option\nchanges.");
+  __159 = String_new("Every word after <file> is passed unchanged to the script, including\nwords that begin with - or @. A script whose first line is the shebang\n\'#!/usr/bin/env -S x2c script\' runs directly. The cache is X2C_CACHE_DIR,\nXDG_CACHE_HOME/x2c, or ~/.cache/x2c. Builds remove the entries of\nscripts that no longer exist.");
+  __160 = String_new("Usage:\n  x2c env [options] [name]\n\nPrint the home, executable, command directory, identity, include\ndirectory, runtime archive, prelude interface and the runtime units\nit lacks interfaces for, package roots, host tools, and script cache\nthis compiler resolved, one \'name = value\' line each, or only one\nvalue.");
+  __161 = String_new("The home is X2C_HOME when set; otherwise the nearest directory above\nthe executable, then above the current directory, holding include/\nand etc/compiler-prelude.x. Package roots join with \':\'.");
+  __162 = String_new("Usage:\n  x2c install [options] <package>\n\nInstall one package under <home>/packages. The package is a local\ndirectory, a local .tar.gz, a URL with --sha256, or a name resolved\nthrough the package index. A bundle installs as built; a\nsource package is built by this compiler.");
+  __163 = String_new("A bundle records the x2c version that built it and is refused for\nanother version unless --force. A source package with dependency.json\nbuilds its pinned native dependencies through the shared cache.");
+  __164 = String_new("Usage:\n  x2c remove [options] <name>\n\nRemove one installed package from <home>/packages.");
+  __165 = String_new("Usage:\n  x2c list [options]\n\nList installed packages as \'name version kind\' lines.");
+  __166 = String_new("Usage:\n  x2c help [command]\n\nWith no command, list commands and global options. Use \'x2c help help\'\nfor this usage, or \'x2c help <command>\' for a command\'s options.");
+  __167 = String_new("Usage:\n  x2c <command> [options]\n\nx2c translates x2c source to C and can optionally compile and link the\nresult with the host C toolchain.\n\nQuick Start:\n  x2c new hello && cd hello\n  x2c run\n  x2c test                  # Try x2c repl for an interactive session");
+  __168 = String_new("Build & Run");
+  __169 = String_new("Develop & Inspect");
+  __170 = String_new("Packages & Updates");
+  __171 = String_new("Run \'x2c help <command>\' or \'x2c <command> --help\' for command help.");
+  __172 = String_new("/commands.txt");
+  __173 = String_new("\r\n");
+  __174 = String_new("|");
+  __175 = String_new("translate");
+  __176 = String_var(__175);
+  __177 = String_new("build");
+  __178 = String_var(__177);
+  __179 = String_new("run");
+  __180 = String_var(__179);
+  __181 = String_new("new");
+  __182 = String_var(__181);
+  __183 = String_new("script");
+  __184 = String_var(__183);
+  __185 = cons(__184, NULL);
+  __186 = cons(__182, __185);
+  __187 = cons(__180, __186);
+  __188 = cons(__178, __187);
+  __189 = cons(__176, __188);
+  __190 = String_new("install");
+  __191 = String_var(__190);
+  __192 = String_new("remove");
+  __193 = String_var(__192);
+  __194 = String_new("list");
+  __195 = String_var(__194);
+  __196 = String_new("package");
+  __197 = String_var(__196);
+  __198 = String_new("update");
+  __199 = String_var(__198);
+  __200 = cons(__199, NULL);
+  __201 = cons(__197, __200);
+  __202 = cons(__195, __201);
+  __203 = cons(__193, __202);
+  __204 = cons(__191, __203);
+  __205 = String_new("/commands/manifest.txt");
+  __206 = String_new("|");
+  __207 = String_new(", ");
+  __208 = String_new(" ");
+  __209 = String_new(" ");
+  __210 = String_new("executable");
+  __211 = String_new("");
+  __212 = String_new("static-library");
+  __213 = String_new("static library");
+  __214 = String_new("lib");
+  __215 = String_new("meta-module");
+  __216 = String_new("native module");
+  __217 = String_new(".so");
+  __218 = String_new("module");
+  __219 = String_new("runtime module");
+  __220 = String_new("shared-library");
+  __221 = String_new("shared-library is not supported by this compiler");
+  __222 = String_new("x2c 0.16.3");
+  __223 = String_new("input is a directory: ");
+  __224 = String_new("input is not a regular file: ");
+  __225 = String_new("input does not exist: ");
+  __226 = String_new("MAKELEVEL");
+  __227 = String_new("auto");
+  __228 = String_new("always");
+  __229 = String_new("never");
+  __230();
+  __231();
+  __232();
 }
 
 Array CliRequest_read_arguments(int argc, char * * argv);
@@ -1255,32 +1255,32 @@ Array CliRequest_read_arguments(int argc, char * * argv);
 CliRequest CliRequest_parse_arguments(Array args);
 
 CliRequest CliRequest_parse(int argc, char * * argv){
-  if(! _init_guard_) _file_init_();
+  if(! __233) __234();
   Array args = CliRequest_read_arguments(argc, argv);
-  const Array _x2c_gensym_macro_acquired_0 = args;
+  const Array _0 = args;
   {
-    _x2c_gensym_defer_env_0 _x2c_gensym_macro_environment_0 ={
+    __0 _43 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_0._x2c_gensym_defer_capture_0 =(const void *) & _x2c_gensym_macro_acquired_0;
-    X2CCleanup _x2c_gensym_defer_record_0 ={
-      .fn = _x2c_gensym_defer_cleanup_0, .env = & _x2c_gensym_macro_environment_0
+    _43._38 =(const void *) & _0;
+    X2CCleanup _41 ={
+      .fn = __1, .env = & _43
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_0);
+    x2c_cleanup_push(& _41);
     {
       {
-        CliRequest _x2c_gensym_return_value_0 = CliRequest_parse_arguments(args);
+        CliRequest _42 = CliRequest_parse_arguments(args);
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
-          return _x2c_gensym_return_value_0;
+          x2c_cleanup_leave(& _41);
+          return _42;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
+    x2c_cleanup_leave(& _41);
   }
 
 }
@@ -1288,49 +1288,49 @@ CliRequest CliRequest_parse(int argc, char * * argv){
 String Compiler_version(void);
 
 CliRequest CliRequest_parse_arguments(Array args){
-  if(! _init_guard_) _file_init_();
+  if(! __233) __234();
   if(! Array_len(args)) _help_exit(0, 2);
   String first = Var_as_string(Array_getindex(args, 0));
   if(! String_truth(first)) Diagnostics_driver_error("expected a command, found an empty argument");
   CliCommand * command = f7_parsing____command_row(first);
   if(command) return f7_parsing____parse_command(args, &(* command));
-  if(String_equal(first, _1) || String_equal(first, _0)) _help_exit(0, 0);
-  if(String_equal(first, _3) || String_equal(first, _2)){
+  if(String_equal(first, __10) || String_equal(first, __9)) _help_exit(0, 0);
+  if(String_equal(first, __12) || String_equal(first, __11)){
     puts(Compiler_version());
     exit(0);
   }
-  if(String_equal(first, _86)) f7_parsing____help_command(args);
-  if(String_equal(first, _34)) f7_parsing____cli_fail_output_command();
+  if(String_equal(first, __95)) f7_parsing____help_command(args);
+  if(String_equal(first, __43)) f7_parsing____cli_fail_output_command();
   String spelling = f7_parsing____two_dash(first);
-  if(String_truth(spelling)) f7_parsing____cli_fail_one_dash_removed(first, String_join(NULL, cons(String_var(_87), cons(String_var(spelling), cons(String_var(_88), NULL)))));
+  if(String_truth(spelling)) f7_parsing____cli_fail_one_dash_removed(first, String_join(NULL, cons(String_var(__96), cons(String_var(spelling), cons(String_var(__97), NULL)))));
   if(String_getindex(first, 0) != '-') f7_parsing____cli_fail_expected_command(first);
-  Diagnostics_driver_error(String_join(NULL, cons(String_var(_89), cons(String_var(first), cons(String_var(_90), NULL)))));
+  Diagnostics_driver_error(String_join(NULL, cons(String_var(__98), cons(String_var(first), cons(String_var(__99), NULL)))));
 }
 
 CliRequest CliRequest_package_options(String path, String package){
-  if(! _init_guard_) _file_init_();
+  if(! __233) __234();
   Array words = Array_new();
-  const Array _x2c_gensym_macro_acquired_1 = words;
+  const Array _1 = words;
   {
-    _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_1 ={
+    __2 _49 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_1 =(const void *) & _x2c_gensym_macro_acquired_1;
-    X2CCleanup _x2c_gensym_defer_record_1 ={
-      .fn = _x2c_gensym_defer_cleanup_1, .env = & _x2c_gensym_macro_environment_1
+    _49._44 =(const void *) & _1;
+    X2CCleanup _47 ={
+      .fn = __3, .env = & _49
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_1);
+    x2c_cleanup_push(& _47);
     {
       {
         String word;
-        List _x2c_gensym_macro_object_0 = _response_arguments(path);
-        List _x2c_gensym_macro_cursor_0 = _x2c_gensym_macro_object_0;
-        Var _x2c_gensym_macro_cursor_output_0;
-        while(List_try_next(_x2c_gensym_macro_object_0, &(_x2c_gensym_macro_cursor_0), &(_x2c_gensym_macro_cursor_output_0))){
-          word = Var_as_string(_x2c_gensym_macro_cursor_output_0);
-          Array_push(words, String_var(String_replace(word, _91, package, NULL)));
+        List _5 = _response_arguments(path);
+        List _6 = _5;
+        Var _7;
+        while(List_try_next(_5, &(_6), &(_7))){
+          word = Var_as_string(_7);
+          Array_push(words, String_var(String_replace(word, __100, package, NULL)));
         }
 
       }
@@ -1346,27 +1346,27 @@ CliRequest CliRequest_package_options(String path, String package){
       request -> cc_args = Array_list_free(p.cc_args);
       request -> ld_args = Array_list_free(p.ld_args);
       {
-        CliRequest _x2c_gensym_return_value_1 = request;
+        CliRequest _48 = request;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
-          return _x2c_gensym_return_value_1;
+          x2c_cleanup_leave(& _47);
+          return _48;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+    x2c_cleanup_leave(& _47);
   }
 
 }
 
 int CliRequest_dependency_option(String s){
-  if(! _init_guard_) _file_init_();
-  return String_truth(s) &&(String_startswith(s, cons(String_var(_92), cons(String_var(_93), cons(String_var(_94), cons(String_var(_95), NULL))))) || String_contains(s, _96) || String_contains(s, _97) || String_contains(s, _98) || String_contains(s, _99));
+  if(! __233) __234();
+  return String_truth(s) &&(String_startswith(s, cons(String_var(__101), cons(String_var(__102), cons(String_var(__103), cons(String_var(__104), NULL))))) || String_contains(s, __105) || String_contains(s, __106) || String_contains(s, __107) || String_contains(s, __108));
 }
 
 int CliRequest_is_builtin(const char * word){
-  if(! _init_guard_) _file_init_();
+  if(! __233) __234();
   return ! strcmp(word, "help") || f7_parsing____command_row(word) != NULL;
 }
 
@@ -1385,14 +1385,14 @@ static CliRequest f7_parsing____parse_command(Array args, CliCommand * command){
 
 static void f7_parsing____word(f7_parsing___Parse * p, int * i){
   String arg = Var_as_string(Array_getindex((* p).args, (* i)));
-  if(!(* p).operands && String_equal(arg, _100))(* p).operands = 1;
+  if(!(* p).operands && String_equal(arg, __109))(* p).operands = 1;
   else if(f7_parsing____expands(&((* p)), arg, (* i))) f7_parsing____expand(&((* p)), arg, &((* i)));
   else if((* p).operands || ! String_truth(arg) || String_getindex(arg, 0) != '-') f7_parsing____operand(&((* p)), arg, &((* i)));
   else f7_parsing____option(&((* p)), arg, &((* i)));
 }
 
 static int f7_parsing____expands(f7_parsing___Parse * p, String arg, int i){
-  return(* p).request -> command == 1282559016 && !(* p).operands && i >=(* p).expanded && String_startswith(arg, cons(String_var(_101), NULL));
+  return(* p).request -> command == 1282559016 && !(* p).operands && i >=(* p).expanded && String_startswith(arg, cons(String_var(__110), NULL));
 }
 
 static void f7_parsing____expand(f7_parsing___Parse * p, String arg, int * i){
@@ -1432,8 +1432,8 @@ static void f7_parsing____check(CliRequest r){
   if(String_truth(r -> loader) && r -> kind != 1313846432410378) Diagnostics_driver_error("--loader requires --kind module");
   if(r -> compile_only && r -> kind != 404971770155786) Diagnostics_driver_error("--compile-only conflicts with a library target kind");
   if(name == 11180 && List_truth(List_cdr(inputs))) Diagnostics_driver_error("env accepts at most one name");
-  if((SymbolSet_contains((SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\003\000\000\000\000\002\030\013\164\272\004\000\000\000\212\175\255\110\000\000\000\000\156\161\000\000\000\000\000\000", name)) &&(! List_truth(inputs) || List_truth(List_cdr(inputs)))) Diagnostics_driver_error(String_join(NULL, cons(String_var(Symbol_str(name)), cons(String_var(_102), NULL))));
-  if(name == 806120 && List_truth(inputs)) Diagnostics_driver_error(String_join(NULL, cons(String_var(Symbol_str(name)), cons(String_var(_103), NULL))));
+  if((SymbolSet_contains((SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\003\000\000\000\000\002\030\013\164\272\004\000\000\000\212\175\255\110\000\000\000\000\156\161\000\000\000\000\000\000", name)) &&(! List_truth(inputs) || List_truth(List_cdr(inputs)))) Diagnostics_driver_error(String_join(NULL, cons(String_var(Symbol_str(name)), cons(String_var(__111), NULL))));
+  if(name == 806120 && List_truth(inputs)) Diagnostics_driver_error(String_join(NULL, cons(String_var(Symbol_str(name)), cons(String_var(__112), NULL))));
   if(name == 1282559016 && ! List_truth(inputs)) Diagnostics_driver_error("script requires a script file");
 }
 
@@ -1441,13 +1441,13 @@ static void f7_parsing____help_command(Array args){
   if(Array_len(args) == 1) _help_exit(0, 0);
   if(Array_len(args) > 2) Diagnostics_driver_error("help accepts at most one command");
   String name = Var_as_string(Array_getindex(args, 1));
-  if(String_equal(name, _86) || String_equal(name, _1) || String_equal(name, _0)) _help_exit(535328, 0);
+  if(String_equal(name, __95) || String_equal(name, __10) || String_equal(name, __9)) _help_exit(535328, 0);
   CliCommand * asked = String_truth(name) ? f7_parsing____command_row(name) : NULL;
   if(! asked && String_truth(name) && _external_listed(name)) Diagnostics_driver_error(({
-    Var _x2c_gensym_literal_part_0 = String_var(name);  Var _x2c_gensym_literal_part_1 = String_var(String_truth(Compiler_stage_dir()) ? _104 : _105);  String_join(NULL, cons(String_var(_106), cons(_x2c_gensym_literal_part_0, cons(String_var(_107), cons(_x2c_gensym_literal_part_1, NULL)))));
+    Var _50 = String_var(name);  Var _51 = String_var(String_truth(Compiler_stage_dir()) ? __113 : __114);  String_join(NULL, cons(String_var(__115), cons(_50, cons(String_var(__116), cons(_51, NULL)))));
   }
   ));
-  if(! asked) Diagnostics_driver_error(String_join(NULL, cons(String_var(_108), cons(String_var(name), cons(String_var(_90), NULL)))));
+  if(! asked) Diagnostics_driver_error(String_join(NULL, cons(String_var(__117), cons(String_var(name), cons(String_var(__99), NULL)))));
   _help_exit(asked -> name, 0);
 }
 
@@ -1457,8 +1457,8 @@ static CliCommand * f7_parsing____command_row(const char * word){
 }
 
 static void f7_parsing____option(f7_parsing___Parse * p, String arg, int * i){
-  if(String_equal(arg, _34) &&(* p).request -> command == 45220543335690) f7_parsing____cli_fail_output_command();
-  if((SymbolSet_contains((SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", (* p).request -> command)) && String_startswith(arg, cons(String_var(_109), NULL))){
+  if(String_equal(arg, __43) &&(* p).request -> command == 45220543335690) f7_parsing____cli_fail_output_command();
+  if((SymbolSet_contains((SymbolSet) "\001\000\000\000\002\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\000\001\000\000\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000", (* p).request -> command)) && String_startswith(arg, cons(String_var(__118), NULL))){
     f7_parsing____save_temps_dir((* p).request, arg);
     return;
   }
@@ -1469,13 +1469,13 @@ static void f7_parsing____option(f7_parsing___Parse * p, String arg, int * i){
 
 static void f7_parsing____save_temps_dir(CliRequest r, String arg){
   r -> save_temps = 1;
-  r -> build_dir = String_remove_prefix(arg, _109);
+  r -> build_dir = String_remove_prefix(arg, __118);
   if(! String_truth(r -> build_dir)) Diagnostics_driver_error("--save-temps= requires a directory");
 }
 
 static f7_parsing___Given f7_parsing____take_option(Array args, int * i, Symbol command){
   String arg = Var_as_string(Array_getindex(args, (* i))), written = arg, joined = NULL, suffix = NULL;
-  int equals = String_startswith(arg, cons(String_var(_100), NULL)) ? String_find(arg, _110) : - 1;
+  int equals = String_startswith(arg, cons(String_var(__109), NULL)) ? String_find(arg, __119) : - 1;
   if(equals > 2){
     written = String_getslice(arg, (-2147483647 - 1), x2c_slice_bound(equals), 1);
     joined = String_getslice(arg, x2c_slice_bound(equals + 1), (-2147483647 - 1), 1);
@@ -1485,14 +1485,14 @@ static f7_parsing___Given f7_parsing____take_option(Array args, int * i, Symbol 
   }
   ;
   if(! given.option) return given;
-  if(equals > 2 && ! given.option -> value) Diagnostics_driver_error(String_join(NULL, cons(String_var(_111), cons(String_var(written), cons(String_var(_112), NULL)))));
+  if(equals > 2 && ! given.option -> value) Diagnostics_driver_error(String_join(NULL, cons(String_var(__120), cons(String_var(written), cons(String_var(__121), NULL)))));
   given.value = equals > 2 ? joined : suffix;
   given.attached = suffix != NULL;
   if(given.option -> value && ! String_truth(given.value) && equals <= 2){
-    if(++(* i) == Array_len(args)) Diagnostics_driver_error(String_join(NULL, cons(String_var(_111), cons(String_var(arg), cons(String_var(_113), NULL)))));
+    if(++(* i) == Array_len(args)) Diagnostics_driver_error(String_join(NULL, cons(String_var(__120), cons(String_var(arg), cons(String_var(__122), NULL)))));
     given.value = Var_as_string(Array_getindex(args, (* i)));
   }
-  if(! String_truth(given.value) &&(SymbolSet_contains((SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\002\000\000\000\002\001\150\205\264\076\000\000\000\000\144\042\237\326\007\000\000\000\144\042\237\260\124\005\000\000", given.option -> id))) Diagnostics_driver_error(String_join(NULL, cons(String_var(_111), cons(String_var(written), cons(String_var(_113), NULL)))));
+  if(! String_truth(given.value) &&(SymbolSet_contains((SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\002\000\000\000\002\001\150\205\264\076\000\000\000\000\144\042\237\326\007\000\000\000\144\042\237\260\124\005\000\000", given.option -> id))) Diagnostics_driver_error(String_join(NULL, cons(String_var(__120), cons(String_var(written), cons(String_var(__122), NULL)))));
   return given;
 }
 
@@ -1515,16 +1515,16 @@ static void f7_parsing____apply(f7_parsing___Parse * p, f7_parsing___Given given
     case 740232 : r -> kind_explicit = 1;
     r -> kind = f7_parsing____target_kind(value);
     break;
-    case 686246 : r -> jobs = f7_parsing____count(value, 1, _114);
+    case 686246 : r -> jobs = f7_parsing____count(value, 1, __123);
     break;
-    case 918708911504550 : r -> max_errors = f7_parsing____count(value, 0, _115);
+    case 918708911504550 : r -> max_errors = f7_parsing____count(value, 0, __124);
     break;
     case 6551812 : r -> compile_commands = value;
     r -> save_temps = 1;
     break;
-    case 8747647543562 : f7_parsing____push_pair((* p).cc_args, _45, value);
+    case 8747647543562 : f7_parsing____push_pair((* p).cc_args, __54, value);
     break;
-    case 274059207002 : f7_parsing____push_pair((* p).cc_args, _116, value);
+    case 274059207002 : f7_parsing____push_pair((* p).cc_args, __125, value);
     break;
     case 31784 : case 14 : Array_push((* p).cc_args, String_var(spelling));
     break;
@@ -1535,7 +1535,7 @@ static void f7_parsing____apply(f7_parsing___Parse * p, f7_parsing___Given given
     break;
     case 26380018276 : case 26379160754 : f7_parsing____forward((* p).ld_args, given);
     break;
-    case 38800656 : Array_push((* p).ld_args, String_var(String_join(NULL, cons(String_var(_117), cons(String_var(value), NULL)))));
+    case 38800656 : Array_push((* p).ld_args, String_var(String_join(NULL, cons(String_var(__126), cons(String_var(value), NULL)))));
     break;
     case 35719882824 : Array_push((* p).cc_args, String_var(spelling));
     Array_push((* p).ld_args, String_var(spelling));
@@ -1552,12 +1552,12 @@ static void f7_parsing____apply(f7_parsing___Parse * p, f7_parsing___Given given
 
 static Symbol f7_parsing____color_mode(String value){
   if(! String_truth(value)) Diagnostics_driver_error("--color requires auto, always, or never");
-  switch(_x2c_gensym_string_switch_0(value)){
+  switch(__4(value)){
     case 1 : return 109854;
     case 2 : return 93785702;
     case 3 : return 29733220;
   }
-  Diagnostics_driver_error(String_join(NULL, cons(String_var(_118), cons(String_var(value), cons(String_var(_90), NULL)))));
+  Diagnostics_driver_error(String_join(NULL, cons(String_var(__127), cons(String_var(value), cons(String_var(__99), NULL)))));
 }
 
 Symbol TargetKind_named(String spelling, String * refusal);
@@ -1566,7 +1566,7 @@ static Symbol f7_parsing____target_kind(String value){
   String refusal = NULL;
   Symbol kind = TargetKind_named(value, &(refusal));
   if(String_truth(refusal)) Diagnostics_driver_error(refusal);
-  if(! kind) Diagnostics_driver_error(String_join(NULL, cons(String_var(_119), cons(String_var(value), cons(String_var(_90), NULL)))));
+  if(! kind) Diagnostics_driver_error(String_join(NULL, cons(String_var(__128), cons(String_var(value), cons(String_var(__99), NULL)))));
   return kind;
 }
 
@@ -1574,13 +1574,13 @@ static int f7_parsing____count(String value, int minimum, String noun){
   char * end = NULL;
   errno = 0;
   long count = String_truth(value) ? strtol(value, & end, 10) : 0;
-  if(! String_truth(value) || errno || * end || count < minimum || count > INT_MAX) Diagnostics_driver_error(String_join(NULL, cons(String_var(_120), cons(String_var(noun), cons(String_var(_121), cons(String_var(value), cons(String_var(_90), NULL)))))));
+  if(! String_truth(value) || errno || * end || count < minimum || count > INT_MAX) Diagnostics_driver_error(String_join(NULL, cons(String_var(__129), cons(String_var(noun), cons(String_var(__130), cons(String_var(value), cons(String_var(__99), NULL)))))));
   return(int) count;
 }
 
 static void f7_parsing____include_dir(f7_parsing___Parse * p, String dir){
   Array_push((* p).include_dirs, String_var(dir));
-  if((* p).request -> command != 45220543335690) f7_parsing____push_pair((* p).cc_args, _45, dir);
+  if((* p).request -> command != 45220543335690) f7_parsing____push_pair((* p).cc_args, __54, dir);
 }
 
 static void f7_parsing____forward(Array out, f7_parsing___Given given){
@@ -1594,7 +1594,7 @@ static void f7_parsing____push_pair(Array out, String option, String value){
 }
 
 static String f7_parsing____xcc_argument(String value){
-  if(CliRequest_dependency_option(value)) Diagnostics_driver_error(String_join(NULL, cons(String_var(_122), cons(String_var(value), cons(String_var(_90), NULL)))));
+  if(CliRequest_dependency_option(value)) Diagnostics_driver_error(String_join(NULL, cons(String_var(__131), cons(String_var(value), cons(String_var(__99), NULL)))));
   return value;
 }
 
@@ -1619,24 +1619,24 @@ int Path_exists(Path);
 
 static void f7_parsing____cli_fail_expected_command(String arg){
   if(_external_listed(arg)) Diagnostics_driver_error(({
-    Var _x2c_gensym_literal_part_2 = String_var(arg);  Var _x2c_gensym_literal_part_3 = String_var(String_truth(Compiler_stage_dir()) ? _104 : _105);  String_join(NULL, cons(String_var(_106), cons(_x2c_gensym_literal_part_2, cons(String_var(_107), cons(_x2c_gensym_literal_part_3, NULL)))));
+    Var _53 = String_var(arg);  Var _54 = String_var(String_truth(Compiler_stage_dir()) ? __113 : __114);  String_join(NULL, cons(String_var(__115), cons(_53, cons(String_var(__116), cons(_54, NULL)))));
   }
   ));
-  String help = _123;
-  if(Path_is_x2c_source(arg)) help = String_join(NULL, cons(String_var(_124), cons(String_var(arg), cons(String_var(_125), cons(String_var(arg), cons(String_var(_90), NULL))))));
-  else if(! Path_exists(arg)) Diagnostics_driver_fail(String_join(NULL, cons(String_var(_126), cons(String_var(arg), cons(String_var(_90), NULL)))), help);
-  Diagnostics_driver_fail(String_join(NULL, cons(String_var(_127), cons(String_var(arg), cons(String_var(_90), NULL)))), help);
+  String help = __132;
+  if(Path_is_x2c_source(arg)) help = String_join(NULL, cons(String_var(__133), cons(String_var(arg), cons(String_var(__134), cons(String_var(arg), cons(String_var(__99), NULL))))));
+  else if(! Path_exists(arg)) Diagnostics_driver_fail(String_join(NULL, cons(String_var(__135), cons(String_var(arg), cons(String_var(__99), NULL)))), help);
+  Diagnostics_driver_fail(String_join(NULL, cons(String_var(__136), cons(String_var(arg), cons(String_var(__99), NULL)))), help);
 }
 
 static void f7_parsing____unknown_option(String arg, Symbol command){
   String spelling = command == 45220543335690 ? f7_parsing____two_dash(arg) :(String) NULL;
   if(String_truth(spelling)) f7_parsing____cli_fail_one_dash_removed(arg, spelling);
-  Diagnostics_driver_error(String_join(NULL, cons(String_var(_128), cons(String_var(arg), cons(String_var(_90), NULL)))));
+  Diagnostics_driver_error(String_join(NULL, cons(String_var(__137), cons(String_var(arg), cons(String_var(__99), NULL)))));
 }
 
 static String f7_parsing____two_dash(String arg){
   if(String_len(arg) <= 2 || String_getindex(arg, 0) != '-' || String_getindex(arg, 1) == '-') return NULL;
-  String spelling = String_join(NULL, cons(String_var(_129), cons(String_var(arg), NULL))), attached;
+  String spelling = String_join(NULL, cons(String_var(__138), cons(String_var(arg), NULL))), attached;
   return f7_parsing____find_option(spelling, 45220543335690, &(attached)) ? spelling :(String) NULL;
 }
 
@@ -1663,24 +1663,24 @@ static CliOption * f7_parsing____find_option(String spelling, Symbol command, St
 }
 
 static void f7_parsing____cli_fail_one_dash_removed(String arg, String use){
-  Diagnostics_driver_fail(String_join(NULL, cons(String_var(_130), cons(String_var(arg), cons(String_var(_131), NULL)))), String_join(NULL, cons(String_var(_132), cons(String_var(use), cons(String_var(_90), NULL)))));
+  Diagnostics_driver_fail(String_join(NULL, cons(String_var(__139), cons(String_var(arg), cons(String_var(__140), NULL)))), String_join(NULL, cons(String_var(__141), cons(String_var(use), cons(String_var(__99), NULL)))));
 }
 
 static void f7_parsing____native(f7_parsing___Parse * p, int * i){
   String arg = Var_as_string(Array_getindex((* p).args, (* i)));
   if(! String_truth(arg)) Diagnostics_driver_error("empty package native argument");
-  if(String_getindex(arg, 0) != '-' && String_getindex(arg, 0) != '@' && String_endswith(arg, cons(String_var(_133), NULL))){
+  if(String_getindex(arg, 0) != '-' && String_getindex(arg, 0) != '@' && String_endswith(arg, cons(String_var(__142), NULL))){
     Array_push((* p).ld_args, String_var(arg));
     return;
   }
   f7_parsing___Given given = f7_parsing____take_option((* p).args, &((* i)), (* p).request -> command);
-  if(! given.option || ! given.option -> package_native) Diagnostics_driver_error(String_join(NULL, cons(String_var(_134), cons(String_var(arg), cons(String_var(_90), NULL)))));
-  if(given.option -> id == 20273998090) f7_parsing____push_pair((* p).cc_args, _45, given.value);
+  if(! given.option || ! given.option -> package_native) Diagnostics_driver_error(String_join(NULL, cons(String_var(__143), cons(String_var(arg), cons(String_var(__99), NULL)))));
+  if(given.option -> id == 20273998090) f7_parsing____push_pair((* p).cc_args, __54, given.value);
   else f7_parsing____apply(&((* p)), given);
 }
 
 Array CliRequest_read_arguments(int argc, char * * argv){
-  if(! _init_guard_) _file_init_();
+  if(! __233) __234();
   Array args = Array_new();
   int script = argc > 1 && ! strcmp(argv[1], "script");
   for(int i = 1;  i < argc;  i ++){
@@ -1691,7 +1691,7 @@ Array CliRequest_read_arguments(int argc, char * * argv){
 }
 
 Array CliRequest_command_arguments(int argc, char * * argv){
-  if(! _init_guard_) _file_init_();
+  if(! __233) __234();
   if(argc < 2 || strcmp(argv[1], "--driver-arguments")) return NULL;
   Array arguments = Array_new();
   for(int i = 2;  i < argc;  i ++) Array_push(arguments, String_var(String_new(argv[i])));
@@ -1711,15 +1711,15 @@ static void _expand_argument(Array out, String arg, List stack){
   }
   if(String_len(arg) == 1) Diagnostics_driver_error("empty response-file reference '@'");
   String path = String_getslice(arg, 1, (-2147483647 - 1), 1), identity = Path_absolute(path);
-  if(List_contains(stack, String_var(identity))) Diagnostics_driver_error(String_join(NULL, cons(String_var(_135), cons(String_var(path), NULL))));
+  if(List_contains(stack, String_var(identity))) Diagnostics_driver_error(String_join(NULL, cons(String_var(__144), cons(String_var(path), NULL))));
   List nested = cons(String_var(identity), stack);
   {
     String word;
-    List _x2c_gensym_macro_object_1 = _response_arguments(path);
-    List _x2c_gensym_macro_cursor_1 = _x2c_gensym_macro_object_1;
-    Var _x2c_gensym_macro_cursor_output_1;
-    while(List_try_next(_x2c_gensym_macro_object_1, &(_x2c_gensym_macro_cursor_1), &(_x2c_gensym_macro_cursor_output_1))){
-      word = Var_as_string(_x2c_gensym_macro_cursor_output_1);
+    List _11 = _response_arguments(path);
+    List _12 = _11;
+    Var _13;
+    while(List_try_next(_11, &(_12), &(_13))){
+      word = Var_as_string(_13);
       _expand_argument(out, word, nested);
     }
 
@@ -1741,52 +1741,52 @@ String Path_read_text(Path);
 static String f9_responses____read_response_file(String path){
   String volatile text = NULL;
   {
-    ExceptionFrame _x2c_gensym_exception_frame_0;
-    static MatchCaptureSite _x2c_gensym_macro_arms_0[2];
-    Var _x2c_gensym_macro_patterns_0[2];
-    static ErrorCatchSite _x2c_gensym_macro_site_0 ={
-      _x2c_gensym_macro_arms_0, -1, 2, ERROR_CATCH_PENDING, - 1
+    ExceptionFrame _55;
+    static MatchCaptureSite _56[2];
+    Var _57[2];
+    static ErrorCatchSite _58 ={
+      _56, -1, 2, ERROR_CATCH_PENDING, - 1
     }
     ;
-    if(x2c_error_catch_site_pending(& _x2c_gensym_macro_site_0)){
-      _x2c_gensym_macro_patterns_0[0] = List_var(cons(Symbol_var(4372499598), cons(Symbol_var(54), NULL)));
-      _x2c_gensym_macro_patterns_0[1] = List_var(cons(List_var(cons(Symbol_var(62436), cons(Symbol_var(31862161386376), cons(Symbol_var(20399393368), NULL)))), cons(Symbol_var(58262293080), NULL)));
+    if(x2c_error_catch_site_pending(& _58)){
+      _57[0] = List_var(cons(Symbol_var(4372499598), cons(Symbol_var(54), NULL)));
+      _57[1] = List_var(cons(List_var(cons(Symbol_var(62436), cons(Symbol_var(31862161386376), cons(Symbol_var(20399393368), NULL)))), cons(Symbol_var(58262293080), NULL)));
     }
-    volatile ErrorHandler _x2c_gensym_error_handler_0 = x2c_error_catch_site_push(& _x2c_gensym_exception_frame_0, & _x2c_gensym_macro_site_0, _x2c_gensym_macro_patterns_0);
-    x2c_exception_push(& _x2c_gensym_exception_frame_0);
-    if(! sigsetjmp(_x2c_gensym_exception_frame_0.env, 0)) text = Path_read_text(path);
+    volatile ErrorHandler _14 = x2c_error_catch_site_push(& _55, & _58, _57);
+    x2c_exception_push(& _55);
+    if(! sigsetjmp(_55.env, 0)) text = Path_read_text(path);
     else{
-      x2c_exception_landed(& _x2c_gensym_exception_frame_0);
-      if(x2c_exception_is_error_target(& _x2c_gensym_exception_frame_0)){
-        int _x2c_gensym_macro_selected_0 = x2c_error_catch_selected(_x2c_gensym_error_handler_0);
-        x2c_error_catch_detach(_x2c_gensym_error_handler_0);
-        x2c_exception_mark_handled(& _x2c_gensym_exception_frame_0);
-        if(_x2c_gensym_macro_selected_0 == 0){
+      x2c_exception_landed(& _55);
+      if(x2c_exception_is_error_target(& _55)){
+        int _59 = x2c_error_catch_selected(_14);
+        x2c_error_catch_detach(_14);
+        x2c_exception_mark_handled(& _55);
+        if(_59 == 0){
           f9_responses____response_error(path, 1, "embedded NUL byte");
         }
-        if(_x2c_gensym_macro_selected_0 == 1){
+        if(_59 == 1){
           List volatile detail;
-          detail = Var_list_payload(x2c_error_catch_capture(_x2c_gensym_error_handler_0, 0));
+          detail = Var_list_payload(x2c_error_catch_capture(_14, 0));
           {
-            long error = Var_long_at(List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/cli/responses.x",.function = "f9_responses____read_response_file",.line = 76}; & _x2c_gensym_error_site_0; }));
+            long error = Var_long_at(List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _267 = {.file = "../../src/cli/responses.x",.function = "f9_responses____read_response_file",.line = 76}; & _267; }));
             String reason = String_new(strerror((int) error));
-            Diagnostics_driver_error(String_join(NULL, cons(String_var(_136), cons(String_var(path), cons(String_var(_137), cons(String_var(reason), NULL))))));
+            Diagnostics_driver_error(String_join(NULL, cons(String_var(__145), cons(String_var(path), cons(String_var(__146), cons(String_var(reason), NULL))))));
           }
 
         }
 
       }
       else{
-        x2c_error_catch_close(_x2c_gensym_error_handler_0);
-        _x2c_gensym_error_handler_0 = NULL;
-        x2c_exception_leave(& _x2c_gensym_exception_frame_0);
+        x2c_error_catch_close(_14);
+        _14 = NULL;
+        x2c_exception_leave(& _55);
         __builtin_unreachable();
       }
 
     }
-    x2c_error_catch_close(_x2c_gensym_error_handler_0);
-    _x2c_gensym_error_handler_0 = NULL;
-    x2c_exception_leave(& _x2c_gensym_exception_frame_0);
+    x2c_error_catch_close(_14);
+    _14 = NULL;
+    x2c_exception_leave(& _55);
   }
   if(! String_is_utf8(text)) f9_responses____response_error(path, 1, "input is not valid UTF-8");
   return text;
@@ -1799,11 +1799,11 @@ static Array f9_responses____response_words(String path, String text){
   ;
   {
     char ch;
-    String _x2c_gensym_macro_object_2 = text;
-    int _x2c_gensym_macro_cursor_2 = 0;
-    int _x2c_gensym_macro_cursor_output_2;
-    while(String_try_next(_x2c_gensym_macro_object_2, &(_x2c_gensym_macro_cursor_2), &(_x2c_gensym_macro_cursor_output_2))){
-      ch = _x2c_gensym_macro_cursor_output_2;
+    String _18 = text;
+    int _19 = 0;
+    int _20;
+    while(String_try_next(_18, &(_19), &(_20))){
+      ch = _20;
       f9_responses____scan(&(w), (unsigned char) ch);
     }
 
@@ -1878,7 +1878,7 @@ static void f9_responses____flush(f9_responses___Words * w){
 
 static void f9_responses____response_error(String path, int line, const char * message){
   Diagnostics_driver_error(({
-    Var _x2c_gensym_literal_part_4 = String_var(path);  Var _x2c_gensym_literal_part_5 = String_var(int_str(line));  Var _x2c_gensym_literal_part_6 = String_var(String_new(message));  String_join(NULL, cons(String_var(_138), cons(_x2c_gensym_literal_part_4, cons(String_var(_139), cons(_x2c_gensym_literal_part_5, cons(String_var(_140), cons(_x2c_gensym_literal_part_6, NULL)))))));
+    Var _60 = String_var(path);  Var _61 = String_var(int_str(line));  Var _62 = String_var(String_new(message));  String_join(NULL, cons(String_var(__147), cons(_60, cons(String_var(__148), cons(_61, cons(String_var(__149), cons(_62, NULL)))))));
   }
   ));
 }
@@ -1891,75 +1891,75 @@ _Noreturn static void _help_exit(Symbol command, int status){
 }
 
 static void f4_help____print_help_usage(void){
-  puts(_157);
+  puts(__166);
 }
 
 static void f4_help____print_top_help(void){
-  puts(_158);
+  puts(__167);
   Array commands = Array_new();
-  const Array _x2c_gensym_macro_acquired_2 = commands;
+  const Array _21 = commands;
   {
-    _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_2 ={
+    __5 _69 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_2 =(const void *) & _x2c_gensym_macro_acquired_2;
-    X2CCleanup _x2c_gensym_defer_record_2 ={
-      .fn = _x2c_gensym_defer_cleanup_2, .env = & _x2c_gensym_macro_environment_2
+    _69._65 =(const void *) & _21;
+    X2CCleanup _68 ={
+      .fn = __6, .env = & _69
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_2);
+    x2c_cleanup_push(& _68);
     {
       for(CliCommand * command = cli_commands;  command -> name;  command ++) Array_push(commands, List_var(({
-        Var _x2c_gensym_literal_part_7 = String_var(Symbol_str(command -> name));  Var _x2c_gensym_literal_part_8 = String_var(String_new(command -> description));  cons(_x2c_gensym_literal_part_7, cons(_x2c_gensym_literal_part_8, NULL));
+        Var _63 = String_var(Symbol_str(command -> name));  Var _64 = String_var(String_new(command -> description));  cons(_63, cons(_64, NULL));
       }
       )));
       f4_help____add_external_commands(commands);
-      f4_help____print_command_group(commands, _159);
-      f4_help____print_command_group(commands, _160);
-      f4_help____print_command_group(commands, _161);
+      f4_help____print_command_group(commands, __168);
+      f4_help____print_command_group(commands, __169);
+      f4_help____print_command_group(commands, __170);
       f4_help____print_options(0);
       puts("\nInput syntax:\n");
       f4_help____print_help_row("@<file>", "Read additional arguments from a response file", 2);
       f4_help____print_help_row("--", "End option parsing", 2);
       puts("");
-      puts(_162);
+      puts(__171);
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
+    x2c_cleanup_leave(& _68);
   }
 
 }
 
 static void f4_help____add_external_commands(Array commands){
   String libexec = Compiler_home_libexec();
-  File manifest = String_truth(libexec) ? fopen(String_join(NULL, cons(String_var(libexec), cons(String_var(_163), NULL))), "r") : NULL;
+  File manifest = String_truth(libexec) ? fopen(String_join(NULL, cons(String_var(libexec), cons(String_var(__172), NULL))), "r") : NULL;
   if(! manifest) return;
   {
-    _x2c_gensym_defer_env_3 _x2c_gensym_macro_environment_3 ={
+    __7 _76 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_3 =(const void *) & manifest;
-    X2CCleanup _x2c_gensym_defer_record_3 ={
-      .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_3
+    _76._70 =(const void *) & manifest;
+    X2CCleanup _75 ={
+      .fn = __8, .env = & _76
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_3);
+    x2c_cleanup_push(& _75);
     {
       {
         String line;
-        Iter _x2c_gensym_macro_iterator_3 = File_iter(manifest, &(struct Iter){
+        Iter _22 = File_iter(manifest, &(struct Iter){
           int_var(0)
         }
         );
-        Var _x2c_gensym_macro_item_3;
-        while(Iter_try_next(_x2c_gensym_macro_iterator_3, &(_x2c_gensym_macro_item_3))){
-          line = Var_as_string(_x2c_gensym_macro_item_3);
+        Var _23;
+        while(Iter_try_next(_22, &(_23))){
+          line = Var_as_string(_23);
           {
-            List fields = String_split(String_rstrip(line, cons(String_var(_164), NULL)), _165, cons(int_var(2), NULL));
+            List fields = String_split(String_rstrip(line, cons(String_var(__173), NULL)), __174, cons(int_var(2), NULL));
             String name = Var_as_string(List_car(fields));
             if(List_len(fields) == 3 && String_truth(name) && ! CliRequest_is_builtin(name)) Array_push(commands, List_var(({
-              Var _x2c_gensym_literal_part_9 = String_var(name);  Var _x2c_gensym_literal_part_10 = List_caddr(fields);  cons(_x2c_gensym_literal_part_9, cons(_x2c_gensym_literal_part_10, NULL));
+              Var _73 = String_var(name);  Var _74 = List_caddr(fields);  cons(_73, cons(_74, NULL));
             }
             )));
           }
@@ -1969,7 +1969,7 @@ static void f4_help____add_external_commands(Array commands){
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+    x2c_cleanup_leave(& _75);
   }
 
 }
@@ -1978,15 +1978,15 @@ static void f4_help____print_command_group(Array commands, String title){
   printf("\n%s:\n", x2c_string_text(title));
   {
     String name, summary;
-    Iter _x2c_gensym_macro_iterator_4 = Array_iter(commands, &(struct Iter){
+    Iter _27 = Array_iter(commands, &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_4;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_4, &(_x2c_gensym_macro_item_4))){
-      List _x2c_gensym_macro_pair_4 = Var_list_payload(_x2c_gensym_macro_item_4);
-      name = Var_as_string(List_getindex(_x2c_gensym_macro_pair_4, 0));
-      summary = Var_as_string(List_getindex(_x2c_gensym_macro_pair_4, 1));
+    Var _28;
+    while(Iter_try_next(_27, &(_28))){
+      List _29 = Var_list_payload(_28);
+      name = Var_as_string(List_getindex(_29, 0));
+      summary = Var_as_string(List_getindex(_29, 1));
       if(String_equal(f4_help____command_group(name), title)) printf("  %-12s%s\n", x2c_string_text(name), x2c_string_text(summary));
     }
 
@@ -1995,26 +1995,26 @@ static void f4_help____print_command_group(Array commands, String title){
 }
 
 static String f4_help____command_group(String name){
-  if(List_contains(_180, String_var(name))) return _159;
-  if(List_contains(_195, String_var(name))) return _161;
-  return _160;
+  if(List_contains(__189, String_var(name))) return __168;
+  if(List_contains(__204, String_var(name))) return __170;
+  return __169;
 }
 
 int Path_is_file(Path);
 
 static int _external_listed(String name){
   String libexec = Compiler_home_libexec(), manifest = NULL;
-  if(String_truth(Compiler_stage_dir())) manifest = String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(_196), NULL)));
-  else if(String_truth(libexec)) manifest = String_join(NULL, cons(String_var(libexec), cons(String_var(_163), NULL)));
+  if(String_truth(Compiler_stage_dir())) manifest = String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(__205), NULL)));
+  else if(String_truth(libexec)) manifest = String_join(NULL, cons(String_var(libexec), cons(String_var(__172), NULL)));
   if(! String_truth(manifest) || ! Path_is_file(manifest)) return 0;
   {
     String line;
-    List _x2c_gensym_macro_object_5 = String_split_lines(Path_read_text(manifest), NULL);
-    List _x2c_gensym_macro_cursor_5 = _x2c_gensym_macro_object_5;
-    Var _x2c_gensym_macro_cursor_output_3;
-    while(List_try_next(_x2c_gensym_macro_object_5, &(_x2c_gensym_macro_cursor_5), &(_x2c_gensym_macro_cursor_output_3))){
-      line = Var_as_string(_x2c_gensym_macro_cursor_output_3);
-      if(String_startswith(line, cons(String_var(String_join(NULL, cons(String_var(name), cons(String_var(_197), NULL)))), NULL))) return 1;
+    List _35 = String_split_lines(Path_read_text(manifest), NULL);
+    List _36 = _35;
+    Var _37;
+    while(List_try_next(_35, &(_36), &(_37))){
+      line = Var_as_string(_37);
+      if(String_startswith(line, cons(String_var(String_join(NULL, cons(String_var(name), cons(String_var(__206), NULL)))), NULL))) return 1;
     }
 
   }
@@ -2023,7 +2023,7 @@ static int _external_listed(String name){
 
 static f4_help___HelpPage * f4_help____help_page(Symbol command){
   for(f4_help___HelpPage * page = f4_help___help_pages;  page -> command;  page ++) if(page -> command == command) return page;
-  Diagnostics_driver_error(String_join(NULL, cons(String_var(_108), cons(String_var(Symbol_str(command)), cons(String_var(_90), NULL)))));
+  Diagnostics_driver_error(String_join(NULL, cons(String_var(__117), cons(String_var(Symbol_str(command)), cons(String_var(__99), NULL)))));
 }
 
 static void f4_help____print_page(f4_help___HelpPage * page){
@@ -2066,15 +2066,15 @@ static void f4_help____print_option(const CliOption * option){
   String spelled;
   if(String_truth((* option).label)) spelled =(* option).label;
   else if(String_truth((* option).alias)) spelled =({
-    Var _x2c_gensym_literal_part_11 = String_var((* option).spelling);  Var _x2c_gensym_literal_part_12 = String_var((* option).alias);  String_join(NULL, cons(_x2c_gensym_literal_part_11, cons(String_var(_198), cons(_x2c_gensym_literal_part_12, NULL))));
+    Var _77 = String_var((* option).spelling);  Var _78 = String_var((* option).alias);  String_join(NULL, cons(_77, cons(String_var(__207), cons(_78, NULL))));
   }
   );
   else spelled =(* option).spelling;
   String label =(* option).value ?({
-    Var _x2c_gensym_literal_part_13 = String_var(spelled);  Var _x2c_gensym_literal_part_14 = String_var(String_new((* option).value));  String_join(NULL, cons(_x2c_gensym_literal_part_13, cons(String_var(_199), cons(_x2c_gensym_literal_part_14, NULL))));
+    Var _79 = String_var(spelled);  Var _80 = String_var(String_new((* option).value));  String_join(NULL, cons(_79, cons(String_var(__208), cons(_80, NULL))));
   }
   ) : spelled;
-  f4_help____print_help_row(label, (* option).description, String_startswith(label, cons(String_var(_100), NULL)) ? 6 : 2);
+  f4_help____print_help_row(label, (* option).description, String_startswith(label, cons(String_var(__109), NULL)) ? 6 : 2);
 }
 
 static void f4_help____print_help_row(const char * label, const char * description, int indent){
@@ -2088,7 +2088,7 @@ static void f4_help____print_help_row(const char * label, const char * descripti
   }
   String rest = String_new(description);
   while(String_len(rest) > room){
-    int cut = String_rfind(String_getslice(rest, (-2147483647 - 1), x2c_slice_bound(room + 1), 1), _200);
+    int cut = String_rfind(String_getslice(rest, (-2147483647 - 1), x2c_slice_bound(room + 1), 1), __209);
     printf("%*s%s\n", column - width, "", x2c_string_text(String_getslice(rest, (-2147483647 - 1), x2c_slice_bound(cut), 1)));
     rest = String_getslice(rest, x2c_slice_bound(cut + 1), (-2147483647 - 1), 1);
     width = 0;
@@ -2097,26 +2097,26 @@ static void f4_help____print_help_row(const char * label, const char * descripti
 }
 
 Symbol TargetKind_named(String spelling, String * refusal){
-  if(! _init_guard_) _file_init_();
-  (* refusal) = String_equal(spelling, _211) ? _212 : NULL;
+  if(! __233) __234();
+  (* refusal) = String_equal(spelling, __220) ? __221 : NULL;
   for(TargetKind * row = f8_requests___target_kinds;  row -> kind;  row ++) if(String_equal(spelling, row -> spelling)) return row -> kind;
   return 0;
 }
 
 TargetKind * TargetKind_of(Symbol kind){
-  if(! _init_guard_) _file_init_();
+  if(! __233) __234();
   for(TargetKind * row = f8_requests___target_kinds;  row -> kind;  row ++) if(row -> kind == kind) return row;
   return f8_requests___target_kinds;
 }
 
 String TargetKind_product(Symbol kind, String name){
-  if(! _init_guard_) _file_init_();
+  if(! __233) __234();
   TargetKind * row = TargetKind_of(kind);
   return String_join(NULL, cons(String_var(row -> prefix), cons(String_var(name), cons(String_var(row -> suffix), NULL))));
 }
 
 CliRequest CliRequest_new(Symbol command){
-  if(! _init_guard_) _file_init_();
+  if(! __233) __234();
   CliRequest request = xcalloc(1, sizeof(struct CliRequest));
   request -> command = command;
   request -> source_map = SymbolSet_contains((SymbolSet) "\001\000\000\000\003\000\000\000\001\000\000\000\025\174\112\177\271\171\067\236\001\000\001\002\000\000\010\113\125\000\000\000\000\000\134\225\000\000\000\000\000\000\050\114\162\114\000\000\000\000", command);
@@ -2127,31 +2127,31 @@ CliRequest CliRequest_new(Symbol command){
 }
 
 String Compiler_version(void){
-  if(! _init_guard_) _file_init_();
-  return _213;
+  if(! __233) __234();
+  return __222;
 }
 
 int CliRequest_inspects(CliRequest request){
-  if(! _init_guard_) _file_init_();
+  if(! __233) __234();
   return request -> dump != 0;
 }
 
 int Path_is_dir(Path);
 
 List CliRequest_package_roots(CliRequest request){
-  if(! _init_guard_) _file_init_();
+  if(! __233) __234();
   String home = Compiler_home_packages();
   if(! Path_is_dir(home)) return request -> package_dirs;
   return List_append(request -> package_dirs, cons(String_var(home), NULL));
 }
 
 void CliRequest_require_input(String input){
-  if(! _init_guard_) _file_init_();
+  if(! __233) __234();
   if(! String_truth(input)) Diagnostics_driver_error("input path is empty");
   if(Path_is_file(input)) return;
-  if(Path_is_dir(input)) Diagnostics_driver_fail(String_join(NULL, cons(String_var(_214), cons(String_var(input), NULL))), "pass source files, use a shell wildcard, or define a manifest target");
-  if(Path_exists(input)) Diagnostics_driver_error(String_join(NULL, cons(String_var(_215), cons(String_var(input), NULL))));
-  Diagnostics_driver_fail(String_join(NULL, cons(String_var(_216), cons(String_var(input), NULL))), strpbrk(input, "*?[") ? "x2c does not expand wildcard operands" : NULL);
+  if(Path_is_dir(input)) Diagnostics_driver_fail(String_join(NULL, cons(String_var(__223), cons(String_var(input), NULL))), "pass source files, use a shell wildcard, or define a manifest target");
+  if(Path_exists(input)) Diagnostics_driver_error(String_join(NULL, cons(String_var(__224), cons(String_var(input), NULL))));
+  Diagnostics_driver_fail(String_join(NULL, cons(String_var(__225), cons(String_var(input), NULL))), strpbrk(input, "*?[") ? "x2c does not expand wildcard operands" : NULL);
 }
 
 static int f8_requests____default_jobs(void){
@@ -2163,40 +2163,40 @@ static int f8_requests____default_jobs(void){
 String Env_get(String);
 
 static int f8_requests____make_owned(void){
-  String level = Env_get(_217);
+  String level = Env_get(__226);
   return String_is_digit(level) && atol(level) > 0;
 }
 
-static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0){
-  _x2c_gensym_defer_env_0 * _x2c_gensym_defer_data_0 =(_x2c_gensym_defer_env_0 *) _x2c_gensym_defer_opaque_0;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_0->_x2c_gensym_defer_capture_0));
+static void __1(void * _40){
+  __0 * _39 =(__0 *) _40;
+  Array_cleanup((*(const Array *) _39->_38));
 }
 
-static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1){
-  _x2c_gensym_defer_env_1 * _x2c_gensym_defer_data_1 =(_x2c_gensym_defer_env_1 *) _x2c_gensym_defer_opaque_1;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1));
+static void __3(void * _46){
+  __2 * _45 =(__2 *) _46;
+  Array_cleanup((*(const Array *) _45->_44));
 }
 
-static int _x2c_gensym_string_switch_0(String s){
-  if(String_equal(s, _218)) return 1;
-  if(String_equal(s, _219)) return 2;
-  if(String_equal(s, _220)) return 3;
+static int __4(String _52){
+  if(String_equal(_52, __227)) return 1;
+  if(String_equal(_52, __228)) return 2;
+  if(String_equal(_52, __229)) return 3;
   return 0;
 }
 
-static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2){
-  _x2c_gensym_defer_env_2 * _x2c_gensym_defer_data_2 =(_x2c_gensym_defer_env_2 *) _x2c_gensym_defer_opaque_2;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_2));
+static void __6(void * _67){
+  __5 * _66 =(__5 *) _67;
+  Array_cleanup((*(const Array *) _66->_65));
 }
 
-static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
-  _x2c_gensym_defer_env_3 * _x2c_gensym_defer_data_3 =(_x2c_gensym_defer_env_3 *) _x2c_gensym_defer_opaque_3;
-  File_close((*(File *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_3));
+static void __8(void * _72){
+  __7 * _71 =(__7 *) _72;
+  File_close((*(File *) _71->_70));
 }
 
-#undef _x2c_gensym_initializer_choice_6D011170_0_expanded
-#undef _x2c_gensym_initializer_choice_6D011170_0
-#undef _x2c_gensym_initializer_choice_6D011170_1_expanded
-#undef _x2c_gensym_initializer_choice_6D011170_1
-#undef _x2c_gensym_initializer_choice_6D011170_2_expanded
-#undef _x2c_gensym_initializer_choice_6D011170_2
+#undef __9877138054418442600
+#undef __11583100110035969689
+#undef __9877141352953327233
+#undef __11583096811501085056
+#undef __9877140253441699022
+#undef __11583097911012713267

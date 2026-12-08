@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xFCEAFB2B__
-#define __GUARD_0xFCEAFB2B__
+#ifndef __14504249143297789225
+#define __14504249143297789225
 
 typedef union Var{
   unsigned long u64;
@@ -17,4 +17,4 @@ typedef struct List * List;
 typedef struct Mutex * Mutex;
 
 
-#endif /* __GUARD_0xFCEAFB2B__ */
+#endif /* __14504249143297789225 */

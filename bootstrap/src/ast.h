@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xA7CD7021__
-#define __GUARD_0xA7CD7021__
+#ifndef __15184579714521078265
+#define __15184579714521078265
 
 #include "x2c.h"
 #include "error-macros.h"
@@ -71,4 +71,4 @@ List Ast_initializer_functions(Ast ast, List * source);
 List Ast_initializer_cases(Ast ast, List * input);
 
 
-#endif /* __GUARD_0xA7CD7021__ */
+#endif /* __15184579714521078265 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x11965B5C__
-#define __GUARD_0x11965B5C__
+#ifndef __17644746239467579560
+#define __17644746239467579560
 
 #include "net.h"
 #include "json.h"
@@ -26,25 +26,25 @@ HttpRequest HttpRequest_new(void);
 
 HttpRequest HttpRequest_alloc(void);
 
-void HttpRequest_free(HttpRequest value);
+void HttpRequest_free(HttpRequest _0);
 
-void HttpRequest_cleanup(HttpRequest value);
+void HttpRequest_cleanup(HttpRequest _0);
 
-Var HttpRequest_var(HttpRequest value);
+Var HttpRequest_var(HttpRequest _0);
 
-HttpRequest Var_httprequest(Var value);
+HttpRequest Var_httprequest(Var _2);
 
-int HttpRequest_equal(HttpRequest left, HttpRequest right);
+int HttpRequest_equal(HttpRequest _3, HttpRequest _4);
 
-unsigned HttpRequest_hash(HttpRequest value);
+unsigned HttpRequest_hash(HttpRequest _5);
 
-Buffer HttpRequest_write_str(HttpRequest value, Buffer out);
+Buffer HttpRequest_write_str(HttpRequest _6, Buffer _7);
 
-String HttpRequest_str(HttpRequest value);
+String HttpRequest_str(HttpRequest _8);
 
-Buffer HttpRequest_write_repr(HttpRequest value, Buffer out);
+Buffer HttpRequest_write_repr(HttpRequest _9, Buffer _10);
 
-String HttpRequest_repr(HttpRequest value);
+String HttpRequest_repr(HttpRequest _11);
 
 typedef struct HttpResponse{
   int code;
@@ -55,25 +55,25 @@ typedef struct HttpResponse{
 
 HttpResponse HttpResponse_alloc(void);
 
-void HttpResponse_free(HttpResponse value);
+void HttpResponse_free(HttpResponse _12);
 
-void HttpResponse_cleanup(HttpResponse value);
+void HttpResponse_cleanup(HttpResponse _12);
 
-Var HttpResponse_var(HttpResponse value);
+Var HttpResponse_var(HttpResponse _12);
 
-HttpResponse Var_httpresponse(Var value);
+HttpResponse Var_httpresponse(Var _13);
 
-int HttpResponse_equal(HttpResponse left, HttpResponse right);
+int HttpResponse_equal(HttpResponse _14, HttpResponse _15);
 
-unsigned HttpResponse_hash(HttpResponse value);
+unsigned HttpResponse_hash(HttpResponse _16);
 
-Buffer HttpResponse_write_str(HttpResponse value, Buffer out);
+Buffer HttpResponse_write_str(HttpResponse _17, Buffer _18);
 
-String HttpResponse_str(HttpResponse value);
+String HttpResponse_str(HttpResponse _19);
 
-Buffer HttpResponse_write_repr(HttpResponse value, Buffer out);
+Buffer HttpResponse_write_repr(HttpResponse _20, Buffer _21);
 
-String HttpResponse_repr(HttpResponse value);
+String HttpResponse_repr(HttpResponse _22);
 
 typedef struct Router{
   Array routes;
@@ -82,25 +82,25 @@ typedef struct Router{
 
 Router Router_alloc(void);
 
-void Router_free(Router value);
+void Router_free(Router _23);
 
-void Router_cleanup(Router value);
+void Router_cleanup(Router _23);
 
-Var Router_var(Router value);
+Var Router_var(Router _23);
 
-Router Var_router(Var value);
+Router Var_router(Var _24);
 
-int Router_equal(Router left, Router right);
+int Router_equal(Router _25, Router _26);
 
-unsigned Router_hash(Router value);
+unsigned Router_hash(Router _27);
 
-Buffer Router_write_str(Router value, Buffer out);
+Buffer Router_write_str(Router _28, Buffer _29);
 
-String Router_str(Router value);
+String Router_str(Router _30);
 
-Buffer Router_write_repr(Router value, Buffer out);
+Buffer Router_write_repr(Router _31, Buffer _32);
 
-String Router_repr(Router value);
+String Router_repr(Router _33);
 
 typedef struct HttpServer{
   Router router;
@@ -115,25 +115,25 @@ typedef struct HttpServer{
 
 HttpServer HttpServer_alloc(void);
 
-void HttpServer_free(HttpServer value);
+void HttpServer_free(HttpServer _34);
 
-void HttpServer_cleanup(HttpServer value);
+void HttpServer_cleanup(HttpServer _34);
 
-Var HttpServer_var(HttpServer value);
+Var HttpServer_var(HttpServer _34);
 
-HttpServer Var_httpserver(Var value);
+HttpServer Var_httpserver(Var _35);
 
-int HttpServer_equal(HttpServer left, HttpServer right);
+int HttpServer_equal(HttpServer _36, HttpServer _37);
 
-unsigned HttpServer_hash(HttpServer value);
+unsigned HttpServer_hash(HttpServer _38);
 
-Buffer HttpServer_write_str(HttpServer value, Buffer out);
+Buffer HttpServer_write_str(HttpServer _39, Buffer _40);
 
-String HttpServer_str(HttpServer value);
+String HttpServer_str(HttpServer _41);
 
-Buffer HttpServer_write_repr(HttpServer value, Buffer out);
+Buffer HttpServer_write_repr(HttpServer _42, Buffer _43);
 
-String HttpServer_repr(HttpServer value);
+String HttpServer_repr(HttpServer _44);
 
 typedef Symbol Http;
 
@@ -188,4 +188,4 @@ void HttpServer_close(HttpServer s);
 void HttpRequest_init(HttpRequest value);
 
 
-#endif /* __GUARD_0x11965B5C__ */
+#endif /* __17644746239467579560 */

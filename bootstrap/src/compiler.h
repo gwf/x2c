@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x4A50A1AE__
-#define __GUARD_0x4A50A1AE__
+#ifndef __17970434872124888506
+#define __17970434872124888506
 
 #include "x2c.h"
 #include "private-keywords.h"
@@ -21,7 +21,7 @@ typedef struct MetaBindings * MetaBindings;
 typedef struct Cpp * Cpp;
 
 typedef struct ScriptUnit{
-  String path, shebang;
+  String path, shebang, body_name;
   int defines_main;
 }
 * ScriptUnit;
@@ -325,6 +325,16 @@ void Compiler_merge_source_declarations(Compiler c, Map target, Map source);
 
 void Compiler_copy_source_declaration(Compiler c, Map target, Map source, List key);
 
+String Compiler_fresh_local(Compiler c);
+
+String Compiler_fresh_global(Compiler c);
+
+String Compiler_fresh_scoped(Compiler c);
+
+int Compiler_generated_scope(String spelling);
+
+String Compiler_stable_global(Compiler c, String key);
+
 String Compiler_fresh_name(Compiler c, String stem);
 
 List Compiler_gensym(Compiler c);
@@ -379,10 +389,6 @@ Var Compiler_match_pattern_value(Compiler c, Var node);
 
 List Compiler_pattern_binder_declarations(Compiler c, List bindings, List handle);
 
-List Compiler_match_capture_value(Var binder, int index);
-
-String Compiler_match_capture_name(Var binder, int index);
-
 int Compiler_open_condition_scope(Compiler c, List expression);
 
 List Compiler_condition_bindings(List expression);
@@ -412,4 +418,4 @@ void Compiler_merge_translation_dependencies(Compiler c, Map dependencies);
 void Map_merge_translation_dependency(Map m, String path, Var content_hash);
 
 
-#endif /* __GUARD_0x4A50A1AE__ */
+#endif /* __17970434872124888506 */

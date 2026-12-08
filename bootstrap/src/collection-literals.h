@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x8C46F5CF__
-#define __GUARD_0x8C46F5CF__
+#ifndef __11601236399614417495
+#define __11601236399614417495
 
 #include "x2c.h"
 #include "rewrite.h"
@@ -13,4 +13,4 @@ Code array_literal(Code code);
 Code map_literal(Code code);
 
 
-#endif /* __GUARD_0x8C46F5CF__ */
+#endif /* __11601236399614417495 */

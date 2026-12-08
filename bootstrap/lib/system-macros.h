@@ -2,9 +2,9 @@
 
 #pragma once
 
-#ifndef __GUARD_0x3653C0C5__
-#define __GUARD_0x3653C0C5__
+#ifndef __15934247884713643373
+#define __15934247884713643373
 
 #include "meta.h"
 
-#endif /* __GUARD_0x3653C0C5__ */
+#endif /* __15934247884713643373 */

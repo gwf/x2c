@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x3D7487CB__
-#define __GUARD_0x3D7487CB__
+#ifndef __13593778281538384605
+#define __13593778281538384605
 
 #include "x2c.h"
 #include "common.h"
@@ -101,4 +101,4 @@ void Compiler_dump_symbol_table(Compiler compiler, Map map);
 void Compiler_dump_cache(Compiler compiler);
 
 
-#endif /* __GUARD_0x3D7487CB__ */
+#endif /* __13593778281538384605 */

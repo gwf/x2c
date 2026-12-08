@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x65427DDE__
-#define __GUARD_0x65427DDE__
+#ifndef __9844624324675492532
+#define __9844624324675492532
 
 #include "common.h"
 typedef Var(* ThreadFn)(const void * input, size_t input_size);
@@ -117,4 +117,4 @@ Var Thread_join(Thread t);
 void Thread_free(Thread t);
 
 
-#endif /* __GUARD_0x65427DDE__ */
+#endif /* __9844624324675492532 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x25043D19__
-#define __GUARD_0x25043D19__
+#ifndef __14542703829259158549
+#define __14542703829259158549
 
 #include "channel.h"
 #include "thread-state.h"
@@ -55,4 +55,4 @@ void x2c_task_channel_sleep_until(X2CChannelMonitor * monitor, Thread * owner, l
 int x2c_task_poll_fd(int fd, short events, int timeout_ms);
 
 
-#endif /* __GUARD_0x25043D19__ */
+#endif /* __14542703829259158549 */

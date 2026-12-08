@@ -2,11 +2,11 @@
 
 #pragma once
 
-#ifndef __GUARD_0xC0722F08__
-#define __GUARD_0xC0722F08__
+#ifndef __9503898594557965452
+#define __9503898594557965452
 
 #include "x2c.h"
 #include "rewrite.h"
 #include "grammar.h"
 
-#endif /* __GUARD_0xC0722F08__ */
+#endif /* __9503898594557965452 */

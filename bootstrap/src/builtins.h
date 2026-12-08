@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xFC782FC5__
-#define __GUARD_0xFC782FC5__
+#ifndef __16309700197630330651
+#define __16309700197630330651
 
 #include "x2c.h"
 #include "meta.h"
@@ -13,4 +13,4 @@
 Map Compiler_builtin_targets(void);
 
 
-#endif /* __GUARD_0xFC782FC5__ */
+#endif /* __16309700197630330651 */

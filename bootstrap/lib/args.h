@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x05826271__
-#define __GUARD_0x05826271__
+#ifndef __12031474520593512545
+#define __12031474520593512545
 
 #include "x2c.h"
 #include "system-macros.h"
@@ -16,4 +16,4 @@ String Args_usage(String program, List spec);
 List Args_from_argv(int argc, char * * argv);
 
 
-#endif /* __GUARD_0x05826271__ */
+#endif /* __12031474520593512545 */

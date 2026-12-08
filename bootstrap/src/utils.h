@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x0D648550__
-#define __GUARD_0x0D648550__
+#ifndef __16744648900483998572
+#define __16744648900483998572
 
 #include "x2c.h"
 #include "logger.h"
@@ -98,4 +98,4 @@ String Compiler_cache_root(void);
 void Compiler_prune_cache(String directory);
 
 
-#endif /* __GUARD_0x0D648550__ */
+#endif /* __16744648900483998572 */

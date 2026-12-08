@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x91771662__
-#define __GUARD_0x91771662__
+#ifndef __17823617943937715672
+#define __17823617943937715672
 
 #include "common.h"
 #ifdef __EMSCRIPTEN__
@@ -28,4 +28,4 @@ static inline int _x2c_stack_below(unsigned long floor){
 void x2c_thread_state_release(void);
 
 
-#endif /* __GUARD_0x91771662__ */
+#endif /* __17823617943937715672 */

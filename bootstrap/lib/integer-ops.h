@@ -2,10 +2,10 @@
 
 #pragma once
 
-#ifndef __GUARD_0xE9E258E3__
-#define __GUARD_0xE9E258E3__
+#ifndef __14351885296488018831
+#define __14351885296488018831
 
 #include "common-types.h"
 #include "var/var.h"
 
-#endif /* __GUARD_0xE9E258E3__ */
+#endif /* __14351885296488018831 */

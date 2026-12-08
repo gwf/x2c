@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xBECE6C5D__
-#define __GUARD_0xBECE6C5D__
+#ifndef __15073126320371639527
+#define __15073126320371639527
 
 #include "x2c.h"
 #include "time.h"
@@ -24,25 +24,25 @@ typedef struct Listener{
 }
 * Listener;
 
-Listener Listener_new(int field_fd, String field_host, int field_port, int field_stopped);
+Listener Listener_new(int _1, String _2, int _3, int _4);
 
 Listener Listener_alloc(void);
 
-void Listener_free(Listener value);
+void Listener_free(Listener _0);
 
-Var Listener_var(Listener value);
+Var Listener_var(Listener _0);
 
-Listener Var_listener(Var value);
+Listener Var_listener(Var _6);
 
-int Listener_equal(Listener left, Listener right);
+int Listener_equal(Listener _7, Listener _8);
 
-unsigned Listener_hash(Listener value);
+unsigned Listener_hash(Listener _9);
 
-Buffer Listener_write_str(Listener value, Buffer out);
+Buffer Listener_write_str(Listener _10, Buffer _11);
 
-String Listener_str(Listener value);
+String Listener_str(Listener _12);
 
-String Listener_repr(Listener value);
+String Listener_repr(Listener _13);
 
 typedef struct Socket{
   int fd;
@@ -53,23 +53,23 @@ typedef struct Socket{
 
 Socket Socket_alloc(void);
 
-void Socket_free(Socket value);
+void Socket_free(Socket _14);
 
-Var Socket_var(Socket value);
+Var Socket_var(Socket _14);
 
-Socket Var_socket(Var value);
+Socket Var_socket(Var _15);
 
-int Socket_equal(Socket left, Socket right);
+int Socket_equal(Socket _16, Socket _17);
 
-unsigned Socket_hash(Socket value);
+unsigned Socket_hash(Socket _18);
 
-Buffer Socket_write_str(Socket value, Buffer out);
+Buffer Socket_write_str(Socket _19, Buffer _20);
 
-String Socket_str(Socket value);
+String Socket_str(Socket _21);
 
-Buffer Socket_write_repr(Socket value, Buffer out);
+Buffer Socket_write_repr(Socket _22, Buffer _23);
 
-String Socket_repr(Socket value);
+String Socket_repr(Socket _24);
 
 void Listener_cleanup(Listener listener);
 
@@ -106,4 +106,4 @@ String Socket_peer(Socket socket);
 void Socket_close(Socket socket);
 
 
-#endif /* __GUARD_0xBECE6C5D__ */
+#endif /* __15073126320371639527 */

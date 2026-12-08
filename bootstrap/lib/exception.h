@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xC7EB5E0F__
-#define __GUARD_0xC7EB5E0F__
+#ifndef __13022236020068631601
+#define __13022236020068631601
 
 #include <setjmp.h>
 #include <stdio.h>
@@ -61,4 +61,4 @@ void x2c_exception_leave(ExceptionFrame * frame);
 void ExceptionFrame_unwind(void * target_ptr);
 
 
-#endif /* __GUARD_0xC7EB5E0F__ */
+#endif /* __13022236020068631601 */

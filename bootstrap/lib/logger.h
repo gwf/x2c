@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x85DD9BE4__
-#define __GUARD_0x85DD9BE4__
+#ifndef __10475906434527679900
+#define __10475906434527679900
 
 #include "common.h"
 typedef struct Logger * Logger;
@@ -114,4 +114,4 @@ void Logger_clear_sinks(Logger logger);
 void Logger_flush(Logger logger);
 
 
-#endif /* __GUARD_0x85DD9BE4__ */
+#endif /* __10475906434527679900 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x31BADACA__
-#define __GUARD_0x31BADACA__
+#ifndef __10189054635716919072
+#define __10189054635716919072
 
 #include "common.h"
 #include "protocols.h"
@@ -28,4 +28,4 @@ size_t SymbolSet_len(SymbolSet x);
 Block SymbolSet_encode(Array symbols);
 
 
-#endif /* __GUARD_0x31BADACA__ */
+#endif /* __10189054635716919072 */

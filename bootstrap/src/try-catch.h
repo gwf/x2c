@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xFAC2DF05__
-#define __GUARD_0xFAC2DF05__
+#ifndef __15708767087190787095
+#define __15708767087190787095
 
 #include "x2c.h"
 #include "rewrite.h"
@@ -15,4 +15,4 @@ List _x2c_try_catch_site(List frame, List clause);
 List _x2c_try_landing(List frame, List clause, List exits);
 
 
-#endif /* __GUARD_0xFAC2DF05__ */
+#endif /* __15708767087190787095 */

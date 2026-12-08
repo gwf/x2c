@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x396FB77F__
-#define __GUARD_0x396FB77F__
+#ifndef __9581250063348503435
+#define __9581250063348503435
 
 #include "error-macros.h"
 #include "common.h"
@@ -153,21 +153,21 @@ int Var_integer_floating_compare(Var integer, Var floating);
 
 String Var_string(Var value);
 
-Array Var_array(Var _x2c_gensym_macro_value_0);
+Array Var_array(Var _0);
 
-Block Var_block(Var _x2c_gensym_macro_value_1);
+Block Var_block(Var _1);
 
-Buffer Var_buffer(Var _x2c_gensym_macro_value_2);
+Buffer Var_buffer(Var _2);
 
-Bytes Var_bytes(Var _x2c_gensym_macro_value_3);
+Bytes Var_bytes(Var _3);
 
-File Var_file(Var _x2c_gensym_macro_value_4);
+File Var_file(Var _4);
 
-Iter Var_as_iter(Var _x2c_gensym_macro_value_5);
+Iter Var_as_iter(Var _5);
 
-List Var_list(Var _x2c_gensym_macro_value_6);
+List Var_list(Var _6);
 
-Map Var_map(Var _x2c_gensym_macro_value_7);
+Map Var_map(Var _7);
 
 extern const SymbolSet x2c_var_numeric_tags;
 
@@ -268,4 +268,4 @@ Var Var_div(Var lhs, Var rhs);
 Var Var_mod(Var lhs, Var rhs);
 
 
-#endif /* __GUARD_0x396FB77F__ */
+#endif /* __9581250063348503435 */

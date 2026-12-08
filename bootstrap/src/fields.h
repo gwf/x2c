@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x3C3CBE4E__
-#define __GUARD_0x3C3CBE4E__
+#ifndef __15191120091635541614
+#define __15191120091635541614
 
 #include "x2c.h"
 #include "common.h"
@@ -11,4 +11,4 @@
 List _x2c_field_rows(List fields);
 
 
-#endif /* __GUARD_0x3C3CBE4E__ */
+#endif /* __15191120091635541614 */

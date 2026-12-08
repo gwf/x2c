@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x5ACF8839__
-#define __GUARD_0x5ACF8839__
+#ifndef __18004899320028968205
+#define __18004899320028968205
 
 #include "x2c.h"
 #include "private-keywords.h"
@@ -38,4 +38,4 @@ List Compiler_finish_return_statement(Compiler c, List expr);
 List _x2c_block_keywords(void);
 
 
-#endif /* __GUARD_0x5ACF8839__ */
+#endif /* __18004899320028968205 */

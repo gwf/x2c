@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x1D06EDCE__
-#define __GUARD_0x1D06EDCE__
+#ifndef __16690131319775224710
+#define __16690131319775224710
 
 #include "error-macros.h"
 #include "common.h"
@@ -121,4 +121,4 @@ void x2c_descriptor_thread_start_end(int success);
 int x2c_descriptor_registration_frozen(void);
 
 
-#endif /* __GUARD_0x1D06EDCE__ */
+#endif /* __16690131319775224710 */

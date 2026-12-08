@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x25722861__
-#define __GUARD_0x25722861__
+#ifndef __16079514660441033249
+#define __16079514660441033249
 
 #include "x2c.h"
 typedef struct Duration{
@@ -11,63 +11,63 @@ typedef struct Duration{
 }
 Duration;
 
-Duration Duration_new(long long field_nanoseconds);
+Duration Duration_new(long long _1);
 
-Var Duration_var(Duration value);
+Var Duration_var(Duration _0);
 
-Duration Var_duration(Var value);
+Duration Var_duration(Var _3);
 
-int Duration_equal(Duration left, Duration right);
+int Duration_equal(Duration _4, Duration _5);
 
-unsigned Duration_hash(Duration value);
+unsigned Duration_hash(Duration _7);
 
-Buffer Duration_write_str(Duration value, Buffer out);
+Buffer Duration_write_str(Duration _8, Buffer _9);
 
-Buffer Duration_write_repr(Duration value, Buffer out);
+Buffer Duration_write_repr(Duration _10, Buffer _11);
 
-String Duration_repr(Duration value);
+String Duration_repr(Duration _12);
 
 typedef struct Time{
   long long nanoseconds;
 }
 Time;
 
-Time Time_new(long long field_nanoseconds);
+Time Time_new(long long _14);
 
-Var Time_var(Time value);
+Var Time_var(Time _13);
 
-Time Var_time(Var value);
+Time Var_time(Var _16);
 
-int Time_equal(Time left, Time right);
+int Time_equal(Time _17, Time _18);
 
-unsigned Time_hash(Time value);
+unsigned Time_hash(Time _20);
 
-Buffer Time_write_str(Time value, Buffer out);
+Buffer Time_write_str(Time _21, Buffer _22);
 
-Buffer Time_write_repr(Time value, Buffer out);
+Buffer Time_write_repr(Time _23, Buffer _24);
 
-String Time_repr(Time value);
+String Time_repr(Time _25);
 
 typedef struct DateTime{
   int year, month, day, hour, minute, second, nanosecond, utc_offset;
 }
 DateTime;
 
-DateTime DateTime_new(int field_year, int field_month, int field_day, int field_hour, int field_minute, int field_second, int field_nanosecond, int field_utc_offset);
+DateTime DateTime_new(int _27, int _28, int _29, int _30, int _31, int _32, int _33, int _34);
 
-Var DateTime_var(DateTime value);
+Var DateTime_var(DateTime _26);
 
-DateTime Var_datetime(Var value);
+DateTime Var_datetime(Var _36);
 
-int DateTime_equal(DateTime left, DateTime right);
+int DateTime_equal(DateTime _37, DateTime _38);
 
-unsigned DateTime_hash(DateTime value);
+unsigned DateTime_hash(DateTime _40);
 
-Buffer DateTime_write_str(DateTime value, Buffer out);
+Buffer DateTime_write_str(DateTime _41, Buffer _42);
 
-Buffer DateTime_write_repr(DateTime value, Buffer out);
+Buffer DateTime_write_repr(DateTime _43, Buffer _44);
 
-String DateTime_repr(DateTime value);
+String DateTime_repr(DateTime _45);
 
 #define NANOS 1000000000LL
 Duration Duration_seconds(double seconds);
@@ -127,4 +127,4 @@ int DateTime_weekday(DateTime d);
 String DateTime_str(DateTime d);
 
 
-#endif /* __GUARD_0x25722861__ */
+#endif /* __16079514660441033249 */

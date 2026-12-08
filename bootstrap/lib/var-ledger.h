@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x77176463__
-#define __GUARD_0x77176463__
+#ifndef __10118652640119633685
+#define __10118652640119633685
 
 #include "var/var.h"
 #include "meta.h"
@@ -19,4 +19,4 @@ extern const X2CVarNumericInfo x2c_var_numerics[];
 extern const VarDecodeGroup x2c_var_decode_groups[];
 
 
-#endif /* __GUARD_0x77176463__ */
+#endif /* __10118652640119633685 */

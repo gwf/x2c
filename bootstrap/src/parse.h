@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x9760D7B6__
-#define __GUARD_0x9760D7B6__
+#ifndef __12881745751331650218
+#define __12881745751331650218
 
 #include "x2c.h"
 #include "private-keywords.h"
@@ -133,4 +133,4 @@ Var Compiler_source_clause(Symbol kind);
 List Compiler_bind_match_condition(Compiler c, List subject, List pattern, List types, Token origin);
 
 
-#endif /* __GUARD_0x9760D7B6__ */
+#endif /* __12881745751331650218 */

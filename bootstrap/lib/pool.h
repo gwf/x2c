@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xEC9397EF__
-#define __GUARD_0xEC9397EF__
+#ifndef __9762399505145579921
+#define __9762399505145579921
 
 #include "error-macros.h"
 #include "private-keywords.h"
@@ -103,4 +103,4 @@ int Pool_is_permanent(Var value);
 unsigned long Pool_epoch(void);
 
 
-#endif /* __GUARD_0xEC9397EF__ */
+#endif /* __9762399505145579921 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x099081D7__
-#define __GUARD_0x099081D7__
+#ifndef __15522860334401296307
+#define __15522860334401296307
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -42,4 +42,4 @@ void Compiler_begin_meta_unit(Compiler c, String filename);
 void Compiler_stop_meta_helper(void);
 
 
-#endif /* __GUARD_0x099081D7__ */
+#endif /* __15522860334401296307 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xBF35808C__
-#define __GUARD_0xBF35808C__
+#ifndef __16259145592500243600
+#define __16259145592500243600
 
 #include "x2c.h"
 #include "rewrite.h"
@@ -11,4 +11,4 @@
 #include "ast-rewrite.h"
 #include "compiler-meta.h"
 
-#endif /* __GUARD_0xBF35808C__ */
+#endif /* __16259145592500243600 */

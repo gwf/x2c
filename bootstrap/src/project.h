@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xD6DDC402__
-#define __GUARD_0xD6DDC402__
+#ifndef __12175282625746347770
+#define __12175282625746347770
 
 #include "x2c.h"
 #include "cli/cli.h"
@@ -36,4 +36,4 @@ List CliRequest_link_packages(CliRequest request, List packages);
 List ProjectBuild_link_order(List roots, Func providers);
 
 
-#endif /* __GUARD_0xD6DDC402__ */
+#endif /* __12175282625746347770 */

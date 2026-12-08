@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x44CAB048__
-#define __GUARD_0x44CAB048__
+#ifndef __16315853023427451886
+#define __16315853023427451886
 
 #include "x2c.h"
 #include "cli/cli.h"
@@ -75,4 +75,4 @@ List Toolchain_search_directories(Toolchain t);
 int tool_capture(List arguments, String * output, String * errors);
 
 
-#endif /* __GUARD_0x44CAB048__ */
+#endif /* __16315853023427451886 */

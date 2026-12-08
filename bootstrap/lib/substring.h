@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xF9CB8391__
-#define __GUARD_0xF9CB8391__
+#ifndef __10598394540446265675
+#define __10598394540446265675
 
 #include "string/string.h"
 typedef struct Substring{
@@ -46,4 +46,4 @@ String Substring_str(Substring view);
 int Substring_try_next(String source, int * cursor, Substring * out);
 
 
-#endif /* __GUARD_0xF9CB8391__ */
+#endif /* __10598394540446265675 */

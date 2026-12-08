@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x0A217399__
-#define __GUARD_0x0A217399__
+#ifndef __18202559709668081739
+#define __18202559709668081739
 
 #include "x2c.h"
 #include "system-macros.h"
@@ -14,4 +14,4 @@ String Diff_unified(String old, String new, String old_name, String new_name);
 List Diff_lines(String old, String new);
 
 
-#endif /* __GUARD_0x0A217399__ */
+#endif /* __18202559709668081739 */

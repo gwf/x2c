@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x9FAE5A8D__
-#define __GUARD_0x9FAE5A8D__
+#ifndef __14613044087187198791
+#define __14613044087187198791
 
 #include "x2c.h"
 #include "rewrite.h"
@@ -11,4 +11,4 @@
 #include "ast-rewrite.h"
 #include "compiler-meta.h"
 
-#endif /* __GUARD_0x9FAE5A8D__ */
+#endif /* __14613044087187198791 */

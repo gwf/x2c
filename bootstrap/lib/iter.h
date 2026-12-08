@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x134469EC__
-#define __GUARD_0x134469EC__
+#ifndef __17998808143626279198
+#define __17998808143626279198
 
 #include "error-macros.h"
 #include "private-keywords.h"
@@ -107,4 +107,4 @@ Var Iter_min(Iter iter);
 int Iter_try_next(Iter iter, Var * out);
 
 
-#endif /* __GUARD_0x134469EC__ */
+#endif /* __17998808143626279198 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x4485F14E__
-#define __GUARD_0x4485F14E__
+#ifndef __13736976300895353176
+#define __13736976300895353176
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -208,4 +208,4 @@ void SymTxn_commit(SymTxn * s);
 void SymTxn_rollback(SymTxn * s);
 
 
-#endif /* __GUARD_0x4485F14E__ */
+#endif /* __13736976300895353176 */

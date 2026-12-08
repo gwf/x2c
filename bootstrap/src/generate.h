@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xB3C1026E__
-#define __GUARD_0xB3C1026E__
+#ifndef __9459300368048777962
+#define __9459300368048777962
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -50,4 +50,4 @@ void Compiler_dump_definitions(Compiler c, List ast);
 List Compiler_definition_rows(Compiler c, List ast);
 
 
-#endif /* __GUARD_0xB3C1026E__ */
+#endif /* __9459300368048777962 */

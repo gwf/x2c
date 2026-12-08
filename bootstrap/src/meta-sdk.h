@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xB37FE70E__
-#define __GUARD_0xB37FE70E__
+#ifndef __11940501326623215380
+#define __11940501326623215380
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -120,6 +120,12 @@ List x2c_binding_fresh(String role);
 
 List x2c_binding_for(Var key, String role);
 
+List _x2c_binding_global(String stable_role);
+
+List Compiler_local_binding_for(Compiler c, Var key);
+
+List _x2c_local_binding_for(Var key);
+
 Var MetaContext_fresh_binding(String stem);
 
 List Code_body(Code function);
@@ -159,4 +165,4 @@ void Compiler_add_sdk_targets(Map rows);
 List MetaContext_literal_list(List values);
 
 
-#endif /* __GUARD_0xB37FE70E__ */
+#endif /* __11940501326623215380 */

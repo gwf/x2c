@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x2696A50F__
-#define __GUARD_0x2696A50F__
+#ifndef __15157900311529986911
+#define __15157900311529986911
 
 #include "common.h"
 #include "match/match.h"
@@ -126,4 +126,4 @@ int Macro_matches(Macro t, List code, List holes);
 int MacroMatcher_matches(MacroMatcher * m, List code);
 
 
-#endif /* __GUARD_0x2696A50F__ */
+#endif /* __15157900311529986911 */
