@@ -3,8 +3,9 @@ slug: macros
 section: magic
 home: true
 order: 2
-tab: typed containers
-title: A type for every reading.
+tab: templates
+title: Types from templates.
+completeExample: tours/language/collections
 ---
 
 ```x2c
@@ -30,6 +31,9 @@ $set.of(Sensors, int);
 ~}
 ```
 
-Each declaration generates a container type and its methods at compile time.
-`Readings` stores records in a packed array. `Sensors` counts each sensor
-once, and `Totals` stores an integer sum for each sensor ID.
+A template can generate declarations for a type you supply. The
+[collections example](/examples/language/#tours-language-collections)
+uses `$array.of` for packed readings, `$set.of` to count each sensor once,
+and `$map.of` to total its readings. The
+[JSON example](/examples/magic/#magic-macros) uses a template to generate
+methods for a record.

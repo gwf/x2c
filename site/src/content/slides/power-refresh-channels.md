@@ -6,27 +6,34 @@ home: true
 order: 7
 tab: channels
 title: Concurrently yours.
+completeExample: tours/language/threads
 ---
 
 ```x2c
-#include "task.x"
+~#include "task.x"
 
 ~int main(void) {
-  Channel reports = auto Channel.new(<map>);
+  Channel reports = auto Channel.new(), stop = auto Channel.new();
+~  Map report = {count: 12};
   Task.run([
+    %!(void) => { reports.send_owned(report); },
     %!(void) => {
-      Map report = {station: "north", count: 12};
-      reports.send_owned(report);
-    },
-    %!(void) => {
-      Map report = reports.receive();
-      printf("%s: %d readings\n", report[<station>], report[<count>]);
+      ChannelCase inputs[] = {
+        Channel.recv_case(reports), Channel.recv_case(stop)
+      };
+      if (Channel.select(inputs, 2, -1) == 0) {
+        Map received = inputs[0].value;
+        puts(%"Delivered count: $(received[<count>])");
+      }
     }
   ], NULL);
 ~  return 0;
 ~}
 ```
 
-These two tasks run on the calling thread. The producer hands its Map to the
-consumer with `send_owned`. With no buffer, the send and receive complete
-together. `Task.run` returns when both tasks finish.
+A channel can connect cooperative tasks or native threads. In the
+[task example](/examples/language/#tours-language-threads), `Task.run`
+runs both jobs on one thread. The producer transfers its Map, and the
+consumer waits for a report or a stop signal. The
+[thread example](/examples/power/#power-channels) sends strings between
+two workers and counts words as they arrive.
