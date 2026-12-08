@@ -8,7 +8,7 @@
 #include "x2c.h"
 #include "macro-enumerator-projections-defs.h"
 typedef enum GeneratedRows{
-  ROW_START, ROW_ONE = 2, __0 = 3, ROW_LEDGER = 7, ROW_AUTO = __0 + 5, ROW_FORWARDED = 11, ROW_FOLLOWING
+  ROW_START, ROW_ONE = 2, __17632904206440245992 = 3, ROW_LEDGER = 7, ROW_AUTO = __17632904206440245992 + 5, ROW_FORWARDED = 11, ROW_FOLLOWING
 }
 GeneratedRows;
 

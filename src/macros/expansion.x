@@ -397,6 +397,8 @@ module void _file_scope_locals(List rows, Map locals) {
     case %(api-source ? ? ?inner): _file_scope_locals($(inner), locals);
     case %(meta-declare ?inner): _file_scope_locals($(inner), locals);
     case %(seq *inner): _file_scope_locals(inner, locals);
+    case $Ast.declarator_pattern(%(?binder ?)):
+      if (binder.is_binder()) locals[binder] = 1;
     case %(macro-invoke ((!quote !quote) ?(List definition))
            ?(List input) ?):
       _nested_file_scope_locals(definition, input, locals);
