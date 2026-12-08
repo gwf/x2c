@@ -72,8 +72,11 @@ none. That use is a compile error at the statement holding it. A
 generates for a public inline body, such as the one behind a `switch` on a
 `String`, have external linkage, so an includer links to them.
 
-The compiler reserves `_x2c_gensym_*`, `_init_guard_`, `_file_init_`, and
-`_` followed by digits for generated support.
+The compiler names private file-scope declarations `__0`, `__1`, and so on.
+Inside functions it uses `_0`, `_1`, and so on. Support shared across
+translations uses a stable number. Both numeric forms are reserved in x2c
+source. The earlier spellings `_x2c_gensym_*`, `_init_guard_`, and
+`_file_init_` also remain reserved.
 Source declarations may use `_x2c_*` outside that subspace. The repository
 uses those names for shared implementation functions, but the prefix does
 not change linkage or enforce private access. `static` controls visibility.

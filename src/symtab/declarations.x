@@ -17,7 +17,7 @@ int Sym.is_file_static(Sym s, Var binding) {
 */
 List Sym.unshadow_visible(Sym s, String spelling) {
   List key = $(spelling), visible = NULL;
-  String alias = s.c.fresh_name("binding_shadow");
+  String alias = s.c.fresh_local();
   for (int i = s.base_scopes; i < (int) s.scopes.len(); i++) {
     SymScope *scope = _scope_at(s, i);
     Var binding;
@@ -58,7 +58,7 @@ Var Compiler.aggregate_name(
   if (definition && !c.macro_holes && name ~= %(gensym *) &&
       c.enclosing(<declarator>) ~= %(declare ?(Type base) *) &&
       <auto> in base && !base.base_type())
-    return s.introduce(c.fresh_name("inferred_type"));
+    return s.introduce(c.fresh_local());
   if (name is not <string>) return name;
   if (c.macro_holes) {
     List local = c.macro_tag_name(kind, name, definition);
@@ -140,7 +140,7 @@ static void _local_typedef(Sym s, Type type, List binding) {
   if (s.at_file_scope()) return;
   if (type.is_aggregate_tag())
     s.put(s.binding_facts, %(ntype $binding), type);
-  s.put(s.binding_facts, %(emitted $binding), s.c.fresh_name("local_typedef"));
+  s.put(s.binding_facts, %(emitted $binding), s.c.fresh_local());
 }
 
 static void _mark_automatic(Sym s, List binding, Type type) {
@@ -241,14 +241,8 @@ static void _check_spelling(Compiler c, String spelling) {
 
 // Checked once per declaration, with no prepass over the token stream.
 static int _is_reserved_spelling(String s) {
-  if (!s) return 0;
-  if (s.startswith("_x2c_gensym_") ||
-      s == "_init_guard_" || s == "_file_init_")
-    return 1;
-  int length = s.len();
-  if (length < 2 || s[0] != '_') return 0;
-  for (int i = 1; i < length; i++) if (s[i] < '0' || s[i] > '9') return 0;
-  return 1;
+  return Compiler.generated_scope(s) || (s &&
+    (s.startswith("_x2c_gensym_") || s == "_init_guard_" || s == "_file_init_"));
 }
 
 /* Only packages imported by this unit reserve their `name__` space; foreign
@@ -296,5 +290,5 @@ static void _local_object(Sym s, List key, List binding, Type type) {
       !(%(emitted $binding) in s.binding_facts))
     s.put(
       s.binding_facts, %(emitted $binding),
-      s.c.fresh_name("var_converter_shadow"));
+      s.c.fresh_local());
 }
