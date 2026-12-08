@@ -4,15 +4,15 @@ import grammar from "../../../etc/vsc-extension/syntaxes/x2c.tmLanguage.json";
 import { x2cDarkTheme } from "../../shiki-x2c-theme.mjs";
 const x2cLang = { ...grammar, name: "x2c" };
 const local = (path: string) => `${import.meta.env.BASE_URL}${path}`;
-const published = "2ef0360087259225066a60021a417218d9caa306";
-const recorded = `https://github.com/gwf/x2c/tree/${published}/examples/shootout/benchmarks`;
+const measured = "3c0cd1e68e47a5c6544bb1a3d53c4a08b2d14332";
+const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/benchmarks`;
 ---
 <div class="example-prose shootout-story">
 <p>A small numerical loop and a DNA-processing pipeline ask different things of a language. One spends its time on arithmetic. Another creates strings, looks up keys, and moves bytes between buffers. A single score hides those differences.</p>
 
 <p>This experiment starts with ten Computer Language Benchmarks Game problems. Each has two x2c implementations: an <strong>idiomatic</strong> version built with ordinary collections and APIs, and a <strong>tuned</strong> version that specializes the work where it matters. The question is what changes when we move between those styles, and how much code that change needs.</p>
 
-<p>In the recorded November 2026 local-input snapshot, across the eight problems shared by all eight implementation columns, tuned x2c takes <strong>1.20 times the C elapsed time</strong>, with <strong>0.89 times the C source lines</strong>. Those are geometric means of matched problem ratios. The individual programs tell a more useful story than that summary.</p>
+<p>On the eight problems shared by all eight implementations, divide each tuned x2c program's median elapsed time by the C program's median. The <strong>arithmetic mean of those ratios is 1.20×</strong> and the <strong>median is 1.15×</strong>. The chart below shows each workload separately.</p>
 
 <h2 id="charts">Start with the individual problems</h2>
 
@@ -23,31 +23,31 @@ const recorded = `https://github.com/gwf/x2c/tree/${published}/examples/shootout
   <figcaption>Ten problems; lower is faster. The dashed line is the C time for each problem. Ratios use a logarithmic scale.</figcaption>
 </figure>
 
-<p>Tuning makes its largest differences in the text-processing programs. On k-nucleotide, elapsed time falls from 102.8 ms to 17.4 ms. FASTA falls from 22.6 ms to 4.4 ms, and reverse-complement from 12.4 ms to 2.5 ms. Each pair solves the same problem specification, but changes how the program represents or moves its data.</p>
+<p>For k-nucleotide, the idiomatic x2c program takes 87.6 ms and the tuned program takes 13.2 ms. FASTA falls from 20.7 ms to 4.6 ms, and reverse-complement from 8.4 ms to 2.8 ms.</p>
 
-<p>Other pairs barely move. The two binary-trees sources are identical; their 26.6 ms and 26.8 ms medians are separate measurements of that same source. Pi digits also changes little: 281.5 ms becomes 269.2 ms. There is no single transformation that explains every row.</p>
+<p>Binary trees takes 30.0 ms in idiomatic x2c, 8.7 ms in tuned x2c, and 24.6 ms in C. The tuned program builds temporary trees in arenas. Each worker calls <code>Scope.open_arena()</code> and uses <code>defer Scope.close()</code> to release a tree's nodes together after checking it.</p>
 
-<p>These are small local inputs. Mandelbrot&#x27;s C baseline is 2.8 ms, while pi digits takes 263.4 ms. A ratio should be read with its absolute time; it does not tell us how much time a larger application would save.</p>
+<p>On these local inputs, tuned x2c takes <strong>0.35×</strong> the C elapsed time for binary trees, <strong>0.93×</strong> for spectral norm, and <strong>1.02×</strong> for both n-body and pi digits. The C programs for n-body and pi digits take 32.8 ms and 263.4 ms respectively.</p>
 
 <h2 id="representation">Put the representation where the work is</h2>
 
 <p>The n-body simulation keeps five bodies moving under mutual gravity. The idiomatic implementation uses heap objects and an Array of body pairs. The tuned version keeps the five bodies in a native array of structs and visits each pair with two loops. It still uses Vec3 methods and required reference parameters for the physics.</p>
 
-<p>On this input, n-body goes from <strong>72.9 ms in 102 source lines</strong> to <strong>33.2 ms in 82 lines</strong>. The C program takes 32.8 ms. Here, making the fixed shape explicit also removes code: the tuned program does not need a separate collection of pair objects.</p>
+<p>On this input, n-body goes from <strong>72.7 ms in 102 source lines</strong> to <strong>33.5 ms in 82 lines</strong>. The tuned program can visit the pairs directly because it stores the five bodies together.</p>
 
-<p>K-nucleotide makes a different representation choice. Both implementations count all sliding windows for their requested lengths. The idiomatic program creates a String key for each window and updates a general Map. The tuned program uses MapSubInt, whose keys borrow spans of the original sequence:</p>
+<p>K-nucleotide counts the windows of each requested length. The idiomatic version uses a string slice as a map key. The tuned program encodes each base in two bits and uses a typed map with integer keys and counts.</p>
 
-<Code code={"MapSubInt counts = MapSubInt.new();\nfor (int i = 0; i + width <= sequence.len(); i++)\n  counts.increment(sequence.substring(i, width));"} lang={x2cLang} theme={x2cDarkTheme} />
+<Code code={"$map.of(KmerCounts, ulong, int, hash: _kmer_hash);"} lang={x2cLang} theme={x2cDarkTheme} />
 
-<p>The tuned program retains the sequence while those views are in use. It materializes strings where the frequency report needs them. This removes repeated key creation from the counting loop without replacing the required growing-map algorithm. Its 17.4 ms still exceeds the C baseline&#x27;s 9.3 ms; the shorter implementation does not erase every cost.</p>
+<p>Shifting the integer key by two bits makes room for the next base. A mask drops the oldest base as the window advances. The program increments the count for that integer key. The tuned program takes 13.2 ms against the C program's 9.3 ms.</p>
 
 <h2 id="buffers">Move bytes in batches</h2>
 
-<p>The idiomatic reverse-complement program reads FASTA lines, collects each sequence in a Buffer, and builds its output one line at a time. The tuned program reads 16 KiB chunks with fread, uses a complement lookup table, transforms its typed character buffer in place, and batches output before calling write_all.</p>
+<p>The idiomatic reverse-complement program reads FASTA lines into a Buffer and writes its output one line at a time. The tuned program reads 16 KiB chunks with <code>fread</code>. Each worker builds an output buffer for one record, applying a complement lookup as it reads the sequence backwards.</p>
 
-<p>That version grows from <strong>47 to 67 source lines</strong>, while its measured time falls from <strong>12.4 to 2.5 ms</strong>. The added code handles chunk boundaries, headers, and output buffering. It is useful code to write when this work matters; it is also more code to understand and maintain.</p>
+<p>The main thread writes the completed records in input order. This version grows from <strong>38 to 84 source lines</strong> as its measured time falls from <strong>8.4 to 2.8 ms</strong>.</p>
 
-<p>FASTA follows a similar route. The ordinary version builds output lines with a Buffer and stores probability choices as objects. The tuned version uses typed probability storage and a native output buffer. It grows from 65 to 82 lines and drops from 22.6 to 4.4 ms. These comparisons change several implementation details together. They do not isolate the contribution of each change.</p>
+<p>FASTA also batches its output. The ordinary version builds lines with a Buffer and stores probability choices as objects. The tuned version stores the cumulative probabilities in an array of doubles and writes batches from a native character buffer. It grows from 73 to 76 lines and drops from 20.7 to 4.6 ms.</p>
 
 <h2 id="source-size">Speed does not have one source-size cost</h2>
 
@@ -58,11 +58,11 @@ const recorded = `https://github.com/gwf/x2c/tree/${published}/examples/shootout
   <figcaption>The same ten problems in the same order. Counts exclude blank lines and comments; the axis is linear.</figcaption>
 </figure>
 
-<p>Tuned n-body and spectral-norm are both shorter than their idiomatic counterparts. The text-processing variants usually add code. Regex-redux grows from 61 to 97 lines: it keeps PCRE2 and independent pattern-counting threads, but uses borrowed match-data blocks instead of constructing capture Lists, plus typed buffers for substitutions. Its time falls from 26.4 to 13.3 ms.</p>
+<p>Tuned n-body uses 20 fewer lines than its idiomatic counterpart. Tuned spectral norm grows from 51 to 73 lines, and regex-redux grows from 59 to 95. The tuned regex-redux program borrows PCRE2 match data and uses typed buffers for substitutions. Its elapsed time falls from 26.5 to 13.4 ms.</p>
 
 <p>Pi digits already delegates arbitrary-precision arithmetic to GMP in both versions. The tuned version uses fused multiply-add and multiply-subtract operations to avoid intermediate products; it retains both extracts required by the problem. This is a smaller change, and the measured difference is smaller too.</p>
 
-<p>Source lines here mean nonblank lines after language-aware comment removal. They are a way to inspect the amount of source, not a measurement of clarity. The recorded dataset also includes normalized gzip bytes. On the shared cohort, tuned x2c uses 0.89 times C&#x27;s source lines but 1.11 times its compressed source bytes. The answer changes with the measure.</p>
+<p>Source lines exclude blank lines and comments. The recorded dataset also includes normalized gzip bytes. Across the eight shared problems, tuned x2c uses 0.89× the C source lines and 1.12× the compressed C source bytes, using geometric means for both measures.</p>
 
 <h2 id="languages">Place the results beside the other programs</h2>
 
@@ -73,7 +73,7 @@ const recorded = `https://github.com/gwf/x2c/tree/${published}/examples/shootout
   <figcaption>Geometric means across the eight shared problems. Runtime uses a log scale; source size uses a linear scale. Lower values mean less time or fewer lines.</figcaption>
 </figure>
 
-<p>This view includes only the eight problems with an entry in every column. Tuned x2c&#x27;s elapsed-time ratio is 1.20; Rust&#x27;s is 1.17. Idiomatic x2c is 2.82 relative to C, with 1.19 times Python&#x27;s source lines; tuned x2c uses 1.29 times Python&#x27;s lines.</p>
+<p>The chart uses geometric means so each workload contributes equally on the logarithmic runtime scale. Tuned x2c takes 1.18× the C elapsed time, and Rust takes 1.17×. On the source axis, tuned x2c uses 1.29× the Python source lines.</p>
 
 <p>These are selected implementations, not rankings of what each language can do. The source choices, libraries, process model, and input sizes all matter. Java starts a fresh JVM for each sample, including startup and JIT compilation; the warmup process does not warm the next JVM. Its number is not a steady-state server measurement.</p>
 
@@ -81,15 +81,15 @@ const recorded = `https://github.com/gwf/x2c/tree/${published}/examples/shootout
 
 <h2 id="method">What was measured</h2>
 
-<p>The figures use the recorded <strong>12 November 2026 UTC</strong> snapshot on an <strong>Apple M4 Max</strong>, with the suite&#x27;s <strong>local</strong> input profile. Each x2c result is the median of twelve fresh processes after one warmup. Foreign-language measurements come from the pinned earlier calibration; they were not rerun alongside these x2c samples. The canonical-size suite remains unrun.</p>
+<p>Run <code>20261207T223227Z</code> used the <strong>local</strong> input profile on an <strong>Apple M4 Max</strong> on <strong>7 December 2026 UTC</strong>. Each x2c time is the median of twelve fresh processes after one warmup. The foreign-language measurements come from the earlier calibration <code>c19b66401dd2c0c9</code>.</p>
 
-<p>The measured source revision is <code>ccc7e475869cf93f91637f283761a57dfd92715b</code>. Published commit <code>{published.slice(0, 10)}</code> holds the same benchmark sources. The explanations above describe those measured sources. Some current example sources have since changed. The downloadable results, measurements, and provenance identify the snapshot, its inputs, and included entries.</p>
+<p>The report records a hash for each source file. All twenty x2c files match the benchmark programs at revision <code>{measured.slice(0, 10)}</code>.</p>
 
-<p>The useful next step is to read a pair of implementations for a workload you recognize. Below are the complete current programs, followed by commands for checking them locally. The charts describe the recorded snapshot, not a new run of those current files.</p>
+<p>Open a problem below to read its idiomatic and tuned implementations side by side.</p>
 <p class="story-links"><a href={recorded}>Measured benchmark sources</a>
   <a href={local("charts/shootout/provenance.json")}>Figure provenance</a>
-  <a href="https://github.com/gwf/x2c/blob/dev/examples/shootout/results/current.md">Full results and inputs</a>
-  <a href="https://github.com/gwf/x2c/blob/dev/examples/shootout/results/charts/measurements.csv">Measurements CSV</a></p>
+  <a href="https://github.com/gwf/x2c/blob/main/examples/shootout/results/current.md">Release results and inputs</a>
+  <a href="https://github.com/gwf/x2c/blob/107242cbc11c6d38fdea7a9cd5eb594380e9b123/examples/shootout/results/charts/measurements.csv">Recorded measurements (CSV)</a></p>
 </div>
 <style>
   .story-chart { margin: 28px 0 32px; }

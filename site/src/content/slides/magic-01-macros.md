@@ -4,34 +4,36 @@ section: magic
 home: true
 order: 2
 tab: templates
-title: Just my prototype.
+title: Types from templates.
+completeExample: tours/language/collections
 ---
 
 ```x2c
-~#include <derive.x>
-~#include <assert.h>
-
-// One template generates both directions of JSON conversion.
-macro Unit $json.record(Type $type, Expr $read) {
-  using $value, $text;
-  String $type.json($type $value) => ((Var) $value.to_map()).json();
-  $type $type.from_json(String $text) =>
-    $read(Json.parse($text).map());
-}
-
-// Apply the template to a type that already converts to and from Maps.
-class Point { int x, y; };
-$derive(Point, <map>);
-$json.record(Point, Point.from_map);
+typedef struct Reading { int sensor, value; } Reading;
+$array.of(Readings, Reading);
+$map.of(Totals, int, int);
+$set.of(Sensors, int);
 
 ~int main(void) {
-  Point start = Point.new(3, 4);
-  String text = start.json();
-  Point copy = Point.from_json(text);
-  printf("%s\nequal: %d\n", copy.repr(), start == copy);
-~  assert(start == copy);
+  Readings readings = Readings.new();
+  readings.push((Reading){7, 12});
+  readings.push((Reading){7, 15});
+
+  Totals totals = Totals.new();
+  Sensors sensors = Sensors.new();
+  for (int i = 0; i < readings.len(); i++) {
+    Reading r = readings[i];
+    sensors.insert(r.sensor);
+    totals[r.sensor] += r.value;
+  }
+  printf("%d sensor, total %d\n", (int) sensors.len(), totals[7]);
 ~  return 0;
 ~}
 ```
 
-A macro template receives syntax and produces declarations. Supply a type and its Map reader to generate a pair of ordinary functions. This example adapts the JSON conversion template used by [`$derive`](https://github.com/gwf/x2c/blob/main/lib/derive.x). `using` gives the generated parameter names fresh private identities.
+A template can generate declarations for a type you supply. The
+[collections example](/examples/language/#tours-language-collections)
+uses `$array.of` for packed readings, `$set.of` to count each sensor once,
+and `$map.of` to total its readings. The
+[JSON example](/examples/magic/#magic-macros) uses a template to generate
+methods for a record.

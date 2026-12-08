@@ -5,6 +5,10 @@ titleEnding: Long Live
 kicker: "x2c is a language for people who love to code."
 ---
 
+In the browser examples, you can read the generated C and header, run the
+WebAssembly program, and compare its output with the expected result. On a
+wide screen, select **Side by side** to read x2c alongside its translation.
+
 Every programming language is built around a few values that determine what is
 easy or awkward to express. Python values readability and comes with batteries included. C values a small and fast
 mapping to the machine. Lisp values code and data being the same. Languages are

@@ -32,6 +32,16 @@ uses ordinary C tools, with source mapping back to x2c. See
 [installation](../../docs/guide/installation.html) and
 [editor support](../../docs/reference/cli.html#editors) for the details.
 
+## Which commands come with the compiler?
+
+Ten bundled tools cover the development workflow. Start a project with
+`x2c new`, build it with `x2c build`, and run its tests with `x2c test`.
+Use `x2c repl` to try expressions, `x2c lint` to check style,
+`x2c graph` to inspect source, and `x2c lsp` for editor support.
+`x2c bind` generates bindings from C headers, `x2c package` manages
+packages, and `x2c update` updates a release installation. Run
+`x2c help NAME` for a command's arguments.
+
 ## What does x2c add to C?
 
 x2c adds strings, collections, dynamic values, pattern matching, lambdas,
@@ -95,14 +105,17 @@ the rules.
 
 ## How does memory management work, and what safety guarantees does x2c provide?
 
-There is no garbage collector. Scopes reclaim mutable allocations, while
-interned strings and lists live in pools, usually for the life of the
-process. Shorter-lived pools are available. C pointers and C's obligations
-remain. While x2c does not promise memory safety, its scoped memory model
-makes it straightforward to write fast, memory-safe code by following one
-simple rule: an object's lifetime must stay within its enclosing scope.
-See the
-[memory guide](../../docs/guide/memory.html).
+Scopes reclaim mutable allocations. Interned strings and lists live in
+pools, usually for the life of the process. For temporary work, call
+`Scope.open_arena()` and pair it with `defer Scope.close()` to release
+arena storage at block exit.
+
+The compiler checks for lifetime errors such as returning a pointer to
+local storage. Pass `--strict-regions` to treat region findings as errors
+across a build, or put `#pragma x2c strict-regions` in one source unit.
+Raw C pointers still require you to track how long their targets live.
+See the [memory guide](../../docs/guide/memory.html) and
+[region model](../../docs/guide/regions.html).
 
 ## What can x2c's macros do?
 

@@ -6,33 +6,34 @@ home: true
 order: 7
 tab: channels
 title: Concurrently yours.
+completeExample: tours/language/threads
 ---
 
 ```x2c
-~#include <assert.h>
+~#include "task.x"
 
 ~int main(void) {
-  // A bounded channel carries values between worker threads.
-  Channel lines = auto Channel.new(<string>, 4);
-  Map counts = {};
-
-  // Thread.run starts every worker and joins them all before returning.
-  Thread.run([
+  Channel reports = auto Channel.new(), stop = auto Channel.new();
+~  Map report = {count: 12};
+  Task.run([
+    %!(void) => { reports.send_owned(report); },
     %!(void) => {
-      foreach (String line in %("tea and cake" "cake and more cake"))
-        lines.send(line);
-      lines.close();
-    },
-    %!(void) => {
-      foreach (String line in lines)
-        foreach (String word in line.words()) counts[word] += 1;
+      ChannelCase inputs[] = {
+        Channel.recv_case(reports), Channel.recv_case(stop)
+      };
+      if (Channel.select(inputs, 2, -1) == 0) {
+        Map received = inputs[0].value;
+        puts(%"Delivered count: $(received[<count>])");
+      }
     }
-  ]);
-
-~  assert(counts["cake"] == 3 && counts["and"] == 2);
-  printf("cake: %s, tea: %s\n", counts["cake"], counts["tea"]);
+  ], NULL);
 ~  return 0;
 ~}
 ```
 
-Channels connect a producer and consumer. One worker updates the counts, and the caller reads the result after joining. Ownership and communication remain visible in the code.
+A channel can connect cooperative tasks or native threads. In the
+[task example](/examples/language/#tours-language-threads), `Task.run`
+runs both jobs on one thread. The producer transfers its Map, and the
+consumer waits for a report or a stop signal. The
+[thread example](/examples/power/#power-channels) sends strings between
+two workers and counts words as they arrive.

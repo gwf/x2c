@@ -60,8 +60,8 @@ def pairs(metric, name, xlabel, logarithmic=False):
     ax.set_xlabel(xlabel, labelpad=15)
     if logarithmic:
         ax.set_xscale('log')
-        ax.set_xlim(.8, 16)
-        ax.set_xticks([1, 2, 5, 10], ['1x', '2x', '5x', '10x'])
+        ax.margins(x=.12)
+        ax.set_xticks([.5, 1, 2, 5, 10], ['0.5x', '1x', '2x', '5x', '10x'])
         ax.xaxis.set_minor_formatter(renderer['NullFormatter']())
         ax.axvline(1, color='#8d857a', linestyle='--', linewidth=1)
     else:
