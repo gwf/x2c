@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xC69EE0D1__
-#define __GUARD_0xC69EE0D1__
+#ifndef __12696537089457140571
+#define __12696537089457140571
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -19,4 +19,4 @@ Symbol Compiler_operator_member(Symbol op);
 Symbol Compiler_derived_member(Symbol op);
 
 
-#endif /* __GUARD_0xC69EE0D1__ */
+#endif /* __12696537089457140571 */

@@ -2,10 +2,10 @@
 
 #pragma once
 
-#ifndef __GUARD_0x24CE1F49__
-#define __GUARD_0x24CE1F49__
+#ifndef __12196451256862846257
+#define __12196451256862846257
 
 #include "x2c.h"
 #include "rewrite.h"
 
-#endif /* __GUARD_0x24CE1F49__ */
+#endif /* __12196451256862846257 */

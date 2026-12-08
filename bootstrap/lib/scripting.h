@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x31ED82F7__
-#define __GUARD_0x31ED82F7__
+#ifndef __16345307124316771669
+#define __16345307124316771669
 
 #include "args.h"
 #include "diff.h"
@@ -12,4 +12,4 @@
 #include "process.h"
 #include "regex.h"
 
-#endif /* __GUARD_0x31ED82F7__ */
+#endif /* __16345307124316771669 */

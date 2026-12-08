@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x4657FFC1__
-#define __GUARD_0x4657FFC1__
+#ifndef __9326983354725510065
+#define __9326983354725510065
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -42,4 +42,4 @@ int Compiler_is_strict_regions_pragma(String text);
 List Compiler_preproc_within_arms(List arms, List items);
 
 
-#endif /* __GUARD_0x4657FFC1__ */
+#endif /* __9326983354725510065 */

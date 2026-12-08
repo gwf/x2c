@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xE989257F__
-#define __GUARD_0xE989257F__
+#ifndef __16759601076257239833
+#define __16759601076257239833
 
 #include "error-macros.h"
 #include "common-types.h"
@@ -751,112 +751,112 @@ static inline Var Iter_var(Iter x){
   return Var_new(631140, x);
 }
 
-static inline Var char_var(char _x2c_gensym_macro_x_0){
-  return Var_box_i8(_x2c_gensym_macro_x_0);
+static inline Var char_var(char _0){
+  return Var_box_i8(_0);
 }
 
-static inline String char_str(char _x2c_gensym_macro_x_1){
-  return Var_str(Var_box_i8(_x2c_gensym_macro_x_1));
+static inline String char_str(char _1){
+  return Var_str(Var_box_i8(_1));
 }
 
-static inline String char_repr(char _x2c_gensym_macro_x_2){
-  return Var_repr(Var_box_i8(_x2c_gensym_macro_x_2));
+static inline String char_repr(char _2){
+  return Var_repr(Var_box_i8(_2));
 }
 
-static inline Var uchar_var(uchar _x2c_gensym_macro_x_3){
-  return Var_box_u8(_x2c_gensym_macro_x_3);
+static inline Var uchar_var(uchar _3){
+  return Var_box_u8(_3);
 }
 
-static inline String uchar_str(uchar _x2c_gensym_macro_x_4){
-  return Var_str(Var_box_u8(_x2c_gensym_macro_x_4));
+static inline String uchar_str(uchar _4){
+  return Var_str(Var_box_u8(_4));
 }
 
-static inline String uchar_repr(uchar _x2c_gensym_macro_x_5){
-  return Var_repr(Var_box_u8(_x2c_gensym_macro_x_5));
+static inline String uchar_repr(uchar _5){
+  return Var_repr(Var_box_u8(_5));
 }
 
-static inline Var short_var(short _x2c_gensym_macro_x_6){
-  return Var_box_i16(_x2c_gensym_macro_x_6);
+static inline Var short_var(short _6){
+  return Var_box_i16(_6);
 }
 
-static inline String short_str(short _x2c_gensym_macro_x_7){
-  return Var_str(Var_box_i16(_x2c_gensym_macro_x_7));
+static inline String short_str(short _7){
+  return Var_str(Var_box_i16(_7));
 }
 
-static inline String short_repr(short _x2c_gensym_macro_x_8){
-  return Var_repr(Var_box_i16(_x2c_gensym_macro_x_8));
+static inline String short_repr(short _8){
+  return Var_repr(Var_box_i16(_8));
 }
 
-static inline Var ushort_var(ushort _x2c_gensym_macro_x_9){
-  return Var_box_u16(_x2c_gensym_macro_x_9);
+static inline Var ushort_var(ushort _9){
+  return Var_box_u16(_9);
 }
 
-static inline String ushort_str(ushort _x2c_gensym_macro_x_10){
-  return Var_str(Var_box_u16(_x2c_gensym_macro_x_10));
+static inline String ushort_str(ushort _10){
+  return Var_str(Var_box_u16(_10));
 }
 
-static inline String ushort_repr(ushort _x2c_gensym_macro_x_11){
-  return Var_repr(Var_box_u16(_x2c_gensym_macro_x_11));
+static inline String ushort_repr(ushort _11){
+  return Var_repr(Var_box_u16(_11));
 }
 
-static inline Var int_var(int _x2c_gensym_macro_x_12){
-  return Var_box_i32_bits(_x2c_gensym_macro_x_12);
+static inline Var int_var(int _12){
+  return Var_box_i32_bits(_12);
 }
 
-static inline String int_str(int _x2c_gensym_macro_x_13){
-  return Var_str(Var_box_i32_bits(_x2c_gensym_macro_x_13));
+static inline String int_str(int _13){
+  return Var_str(Var_box_i32_bits(_13));
 }
 
-static inline String int_repr(int _x2c_gensym_macro_x_14){
-  return Var_repr(Var_box_i32_bits(_x2c_gensym_macro_x_14));
+static inline String int_repr(int _14){
+  return Var_repr(Var_box_i32_bits(_14));
 }
 
-static inline Var uint_var(uint _x2c_gensym_macro_x_15){
-  return Var_box_u32(_x2c_gensym_macro_x_15);
+static inline Var uint_var(uint _15){
+  return Var_box_u32(_15);
 }
 
-static inline String uint_str(uint _x2c_gensym_macro_x_16){
-  return Var_str(Var_box_u32(_x2c_gensym_macro_x_16));
+static inline String uint_str(uint _16){
+  return Var_str(Var_box_u32(_16));
 }
 
-static inline String uint_repr(uint _x2c_gensym_macro_x_17){
-  return Var_repr(Var_box_u32(_x2c_gensym_macro_x_17));
+static inline String uint_repr(uint _17){
+  return Var_repr(Var_box_u32(_17));
 }
 
-static inline Var unsigned_var(unsigned _x2c_gensym_macro_x_18){
-  return Var_box_u32(_x2c_gensym_macro_x_18);
+static inline Var unsigned_var(unsigned _18){
+  return Var_box_u32(_18);
 }
 
-static inline String unsigned_str(unsigned _x2c_gensym_macro_x_19){
-  return Var_str(Var_box_u32(_x2c_gensym_macro_x_19));
+static inline String unsigned_str(unsigned _19){
+  return Var_str(Var_box_u32(_19));
 }
 
-static inline String unsigned_repr(unsigned _x2c_gensym_macro_x_20){
-  return Var_repr(Var_box_u32(_x2c_gensym_macro_x_20));
+static inline String unsigned_repr(unsigned _20){
+  return Var_repr(Var_box_u32(_20));
 }
 
-static inline Var float_var(float _x2c_gensym_macro_x_21){
-  return Var_new(3355493, _x2c_gensym_macro_x_21);
+static inline Var float_var(float _21){
+  return Var_new(3355493, _21);
 }
 
-static inline String float_str(float _x2c_gensym_macro_x_22){
-  return Var_str(Var_new(3355493, _x2c_gensym_macro_x_22));
+static inline String float_str(float _22){
+  return Var_str(Var_new(3355493, _22));
 }
 
-static inline String float_repr(float _x2c_gensym_macro_x_23){
-  return Var_repr(Var_new(3355493, _x2c_gensym_macro_x_23));
+static inline String float_repr(float _23){
+  return Var_repr(Var_new(3355493, _23));
 }
 
-static inline Var double_var(double _x2c_gensym_macro_x_24){
-  return Var_box_f64(_x2c_gensym_macro_x_24);
+static inline Var double_var(double _24){
+  return Var_box_f64(_24);
 }
 
-static inline String double_str(double _x2c_gensym_macro_x_25){
-  return Var_str(Var_box_f64(_x2c_gensym_macro_x_25));
+static inline String double_str(double _25){
+  return Var_str(Var_box_f64(_25));
 }
 
-static inline String double_repr(double _x2c_gensym_macro_x_26){
-  return Var_repr(Var_box_f64(_x2c_gensym_macro_x_26));
+static inline String double_repr(double _26){
+  return Var_repr(Var_box_f64(_26));
 }
 
 static inline Var ulong_var(ulong x){
@@ -882,40 +882,40 @@ static inline int Var_is_row(Var value, unsigned top, unsigned long mask, unsign
 
 unsigned long Var_tag_top(Symbol tag);
 unsigned long Var_tag_bottom(Symbol tag);
-static inline String Var_string_payload(Var _x2c_gensym_macro_value_0){
-  if(_x2c_gensym_macro_value_0.u64 >> 48 != 11 ||(_x2c_gensym_macro_value_0.u64 & 0x7) != 1) return NULL;  return(String)(_x2c_gensym_macro_value_0.u64 & 0x0000FFFFFFFFFFF8ul);
+static inline String Var_string_payload(Var _27){
+  if(_27.u64 >> 48 != 11 ||(_27.u64 & 0x7) != 1) return NULL;  return(String)(_27.u64 & 0x0000FFFFFFFFFFF8ul);
 }
 
-static inline Array Var_array_payload(Var _x2c_gensym_macro_value_1){
-  if(_x2c_gensym_macro_value_1.u64 >> 48 != 8 ||(_x2c_gensym_macro_value_1.u64 & 0x7) != 0) return NULL;  return(Array)(_x2c_gensym_macro_value_1.u64 & 0x0000FFFFFFFFFFF8ul);
+static inline Array Var_array_payload(Var _28){
+  if(_28.u64 >> 48 != 8 ||(_28.u64 & 0x7) != 0) return NULL;  return(Array)(_28.u64 & 0x0000FFFFFFFFFFF8ul);
 }
 
-static inline Block Var_block_payload(Var _x2c_gensym_macro_value_2){
-  if(_x2c_gensym_macro_value_2.u64 >> 48 != 8 ||(_x2c_gensym_macro_value_2.u64 & 0x7) != 1) return NULL;  return(Block)(_x2c_gensym_macro_value_2.u64 & 0x0000FFFFFFFFFFF8ul);
+static inline Block Var_block_payload(Var _29){
+  if(_29.u64 >> 48 != 8 ||(_29.u64 & 0x7) != 1) return NULL;  return(Block)(_29.u64 & 0x0000FFFFFFFFFFF8ul);
 }
 
-static inline Buffer Var_buffer_payload(Var _x2c_gensym_macro_value_3){
-  if(_x2c_gensym_macro_value_3.u64 >> 48 != 8 ||(_x2c_gensym_macro_value_3.u64 & 0x7) != 2) return NULL;  return(Buffer)(_x2c_gensym_macro_value_3.u64 & 0x0000FFFFFFFFFFF8ul);
+static inline Buffer Var_buffer_payload(Var _30){
+  if(_30.u64 >> 48 != 8 ||(_30.u64 & 0x7) != 2) return NULL;  return(Buffer)(_30.u64 & 0x0000FFFFFFFFFFF8ul);
 }
 
-static inline Bytes Var_bytes_payload(Var _x2c_gensym_macro_value_4){
-  if(_x2c_gensym_macro_value_4.u64 >> 48 != 8 ||(_x2c_gensym_macro_value_4.u64 & 0x7) != 3) return NULL;  return(Bytes)(_x2c_gensym_macro_value_4.u64 & 0x0000FFFFFFFFFFF8ul);
+static inline Bytes Var_bytes_payload(Var _31){
+  if(_31.u64 >> 48 != 8 ||(_31.u64 & 0x7) != 3) return NULL;  return(Bytes)(_31.u64 & 0x0000FFFFFFFFFFF8ul);
 }
 
-static inline File Var_file_payload(Var _x2c_gensym_macro_value_5){
-  if(_x2c_gensym_macro_value_5.u64 >> 48 != 9 ||(_x2c_gensym_macro_value_5.u64 & 0x7) != 0) return NULL;  return(File)(_x2c_gensym_macro_value_5.u64 & 0x0000FFFFFFFFFFF8ul);
+static inline File Var_file_payload(Var _32){
+  if(_32.u64 >> 48 != 9 ||(_32.u64 & 0x7) != 0) return NULL;  return(File)(_32.u64 & 0x0000FFFFFFFFFFF8ul);
 }
 
-static inline Iter Var_iter_payload(Var _x2c_gensym_macro_value_6){
-  if(_x2c_gensym_macro_value_6.u64 >> 48 != 9 ||(_x2c_gensym_macro_value_6.u64 & 0x7) != 2) return NULL;  return(Iter)(_x2c_gensym_macro_value_6.u64 & 0x0000FFFFFFFFFFF8ul);
+static inline Iter Var_iter_payload(Var _33){
+  if(_33.u64 >> 48 != 9 ||(_33.u64 & 0x7) != 2) return NULL;  return(Iter)(_33.u64 & 0x0000FFFFFFFFFFF8ul);
 }
 
-static inline List Var_list_payload(Var _x2c_gensym_macro_value_7){
-  if(_x2c_gensym_macro_value_7.u64 >> 48 != 9 ||(_x2c_gensym_macro_value_7.u64 & 0x7) != 4) return NULL;  return(List)(_x2c_gensym_macro_value_7.u64 & 0x0000FFFFFFFFFFF8ul);
+static inline List Var_list_payload(Var _34){
+  if(_34.u64 >> 48 != 9 ||(_34.u64 & 0x7) != 4) return NULL;  return(List)(_34.u64 & 0x0000FFFFFFFFFFF8ul);
 }
 
-static inline Map Var_map_payload(Var _x2c_gensym_macro_value_8){
-  if(_x2c_gensym_macro_value_8.u64 >> 48 != 9 ||(_x2c_gensym_macro_value_8.u64 & 0x7) != 6) return NULL;  return(Map)(_x2c_gensym_macro_value_8.u64 & 0x0000FFFFFFFFFFF8ul);
+static inline Map Var_map_payload(Var _35){
+  if(_35.u64 >> 48 != 9 ||(_35.u64 & 0x7) != 6) return NULL;  return(Map)(_35.u64 & 0x0000FFFFFFFFFFF8ul);
 }
 
 Iter Var_as_iter(Var value);
@@ -988,4 +988,4 @@ extern List nil;
 int Array_truth(Array);
 int Bytes_truth(Bytes);
 
-#endif /* __GUARD_0xE989257F__ */
+#endif /* __16759601076257239833 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x52985E3B__
-#define __GUARD_0x52985E3B__
+#ifndef __15329981979660999327
+#define __15329981979660999327
 
 #include "error-macros.h"
 typedef struct MatchCaptureSite MatchCaptureSite;
@@ -26,29 +26,29 @@ typedef struct MachineProgram{
 }
 * MachineProgram;
 
-MachineProgram MachineProgram_new(int field_length, int field_const_count, int field_binder_count, int field_root);
+MachineProgram MachineProgram_new(int _1, int _2, int _3, int _4);
 
 MachineProgram MachineProgram_alloc(void);
 
-void MachineProgram_free(MachineProgram value);
+void MachineProgram_free(MachineProgram _0);
 
-void MachineProgram_cleanup(MachineProgram value);
+void MachineProgram_cleanup(MachineProgram _0);
 
-Var MachineProgram_var(MachineProgram value);
+Var MachineProgram_var(MachineProgram _0);
 
-MachineProgram Var_machineprogram(Var value);
+MachineProgram Var_machineprogram(Var _6);
 
-int MachineProgram_equal(MachineProgram left, MachineProgram right);
+int MachineProgram_equal(MachineProgram _7, MachineProgram _8);
 
-unsigned MachineProgram_hash(MachineProgram value);
+unsigned MachineProgram_hash(MachineProgram _9);
 
-Buffer MachineProgram_write_str(MachineProgram value, Buffer out);
+Buffer MachineProgram_write_str(MachineProgram _10, Buffer _11);
 
-String MachineProgram_str(MachineProgram value);
+String MachineProgram_str(MachineProgram _12);
 
-Buffer MachineProgram_write_repr(MachineProgram value, Buffer out);
+Buffer MachineProgram_write_repr(MachineProgram _13, Buffer _14);
 
-String MachineProgram_repr(MachineProgram value);
+String MachineProgram_repr(MachineProgram _15);
 
 #define MACHINE_CODE_MAX     4096
 #define MACHINE_CONST_MAX     256
@@ -462,4 +462,4 @@ int List_try_search(List input, Var pat, Var * out_match, List * out_bindings);
 List List_search_replace(List input, Var pat, Var template);
 
 
-#endif /* __GUARD_0x52985E3B__ */
+#endif /* __15329981979660999327 */

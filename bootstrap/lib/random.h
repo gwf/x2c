@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x1C598A57__
-#define __GUARD_0x1C598A57__
+#ifndef __10490756166874117151
+#define __10490756166874117151
 
 #include "x2c.h"
 #include <stdint.h>
@@ -45,4 +45,4 @@ String Uuid_parse(String text);
 int Uuid_is_valid(String text);
 
 
-#endif /* __GUARD_0x1C598A57__ */
+#endif /* __10490756166874117151 */

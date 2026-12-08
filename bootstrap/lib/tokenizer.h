@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x1139A2D7__
-#define __GUARD_0x1139A2D7__
+#ifndef __17615865998390250533
+#define __17615865998390250533
 
 typedef struct Tokenizer * Tokenizer;
 
@@ -26,29 +26,29 @@ typedef struct Tokenizer{
 }
 * Tokenizer;
 
-Tokenizer Tokenizer_new(char * argument_0, Symbol argument_1);
+Tokenizer Tokenizer_new(char * _1, Symbol _2);
 
 Tokenizer Tokenizer_alloc(void);
 
-void Tokenizer_free(Tokenizer value);
+void Tokenizer_free(Tokenizer _0);
 
-void Tokenizer_cleanup(Tokenizer value);
+void Tokenizer_cleanup(Tokenizer _0);
 
-Var Tokenizer_var(Tokenizer value);
+Var Tokenizer_var(Tokenizer _0);
 
-Tokenizer Var_tokenizer(Var value);
+Tokenizer Var_tokenizer(Var _4);
 
-int Tokenizer_equal(Tokenizer left, Tokenizer right);
+int Tokenizer_equal(Tokenizer _5, Tokenizer _6);
 
-unsigned Tokenizer_hash(Tokenizer value);
+unsigned Tokenizer_hash(Tokenizer _7);
 
-Buffer Tokenizer_write_str(Tokenizer value, Buffer out);
+Buffer Tokenizer_write_str(Tokenizer _8, Buffer _9);
 
-String Tokenizer_str(Tokenizer value);
+String Tokenizer_str(Tokenizer _10);
 
-Buffer Tokenizer_write_repr(Tokenizer value, Buffer out);
+Buffer Tokenizer_write_repr(Tokenizer _11, Buffer _12);
 
-String Tokenizer_repr(Tokenizer value);
+String Tokenizer_repr(Tokenizer _13);
 
 void * Var_pointer(Var);
 
@@ -85,4 +85,4 @@ Token Tokenizer_next(Tokenizer tokenizer);
 Symbol Tokenizer_status(Tokenizer t);
 
 
-#endif /* __GUARD_0x1139A2D7__ */
+#endif /* __17615865998390250533 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x2BBB0F4E__
-#define __GUARD_0x2BBB0F4E__
+#ifndef __17767991721388656792
+#define __17767991721388656792
 
 #include "x2c.h"
 #include "private-keywords.h"
@@ -53,4 +53,4 @@ List Compiler_parse_string_literal(Compiler c);
 List Compiler_parse_atomic_literal(Compiler c);
 
 
-#endif /* __GUARD_0x2BBB0F4E__ */
+#endif /* __17767991721388656792 */

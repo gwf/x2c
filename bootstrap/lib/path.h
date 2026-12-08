@@ -2,13 +2,13 @@
 
 #pragma once
 
-#ifndef __GUARD_0x1E3143B9__
-#define __GUARD_0x1E3143B9__
+#ifndef __17651236638394165907
+#define __17651236638394165907
 
 #include "x2c.h"
 typedef String Path;
 
-Path Path_new(const char * a0);
+Path Path_new(const char * _3);
 
 String Path_extension(Path path);
 
@@ -65,4 +65,4 @@ Path Path_temp_dir(void);
 Path Path_join(Path base, List names);
 
 
-#endif /* __GUARD_0x1E3143B9__ */
+#endif /* __17651236638394165907 */

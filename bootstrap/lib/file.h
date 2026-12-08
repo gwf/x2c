@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x0D8DDB50__
-#define __GUARD_0x0D8DDB50__
+#ifndef __12128671004280237014
+#define __12128671004280237014
 
 #include <sys/stat.h>
 #include <stdio.h>
@@ -96,7 +96,7 @@ _Static_assert(_Generic(& rewind, void(*)(File) : 1, default: 0), "native alias 
 _Static_assert(_Generic(& setbuf, void(*)(File, char *) : 1, default: 0), "native alias File_setbuf does not match setbuf");
 #endif
 #define File_setbuf setbuf
-void File_cleanup(File _x2c_gensym_macro_value_0);
+void File_cleanup(File _0);
 String File_readline(File file);
 String File_readblock(File file, long size);
 String File_string_close(File file);
@@ -169,4 +169,4 @@ File File_reopen(File file, const char * path, const char * mode);
 _Noreturn void File_path_error(Var operation, String path, int error);
 void File_initialize(void);
 
-#endif /* __GUARD_0x0D8DDB50__ */
+#endif /* __12128671004280237014 */

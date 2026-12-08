@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xFC124099__
-#define __GUARD_0xFC124099__
+#ifndef __16978298879743402427
+#define __16978298879743402427
 
 #include "error-macros.h"
 #include <stddef.h>
@@ -136,4 +136,4 @@ _Static_assert(_Generic(& Scope_memdup, void *(*)(const void *, size_t) : 1, def
 #endif
 #define xmemdup Scope_memdup
 
-#endif /* __GUARD_0xFC124099__ */
+#endif /* __16978298879743402427 */

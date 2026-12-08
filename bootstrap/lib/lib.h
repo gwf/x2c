@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xBEB3CB45__
-#define __GUARD_0xBEB3CB45__
+#ifndef __10847361958801329275
+#define __10847361958801329275
 
 #include "x2c.h"
 typedef struct DisjointSet{
@@ -11,29 +11,29 @@ typedef struct DisjointSet{
 }
 * DisjointSet;
 
-DisjointSet DisjointSet_new(int argument_0);
+DisjointSet DisjointSet_new(int _1);
 
 DisjointSet DisjointSet_alloc(void);
 
-void DisjointSet_free(DisjointSet value);
+void DisjointSet_free(DisjointSet _0);
 
-void DisjointSet_cleanup(DisjointSet value);
+void DisjointSet_cleanup(DisjointSet _0);
 
-Var DisjointSet_var(DisjointSet value);
+Var DisjointSet_var(DisjointSet _0);
 
-DisjointSet Var_disjointset(Var value);
+DisjointSet Var_disjointset(Var _3);
 
-int DisjointSet_equal(DisjointSet left, DisjointSet right);
+int DisjointSet_equal(DisjointSet _4, DisjointSet _5);
 
-unsigned DisjointSet_hash(DisjointSet value);
+unsigned DisjointSet_hash(DisjointSet _6);
 
-Buffer DisjointSet_write_str(DisjointSet value, Buffer out);
+Buffer DisjointSet_write_str(DisjointSet _7, Buffer _8);
 
-String DisjointSet_str(DisjointSet value);
+String DisjointSet_str(DisjointSet _9);
 
-Buffer DisjointSet_write_repr(DisjointSet value, Buffer out);
+Buffer DisjointSet_write_repr(DisjointSet _10, Buffer _11);
 
-String DisjointSet_repr(DisjointSet value);
+String DisjointSet_repr(DisjointSet _12);
 
 void DisjointSet_init(DisjointSet set, int n);
 
@@ -50,4 +50,4 @@ int DisjointSet_num_components(DisjointSet set);
 void DisjointSet_free(DisjointSet set);
 
 
-#endif /* __GUARD_0xBEB3CB45__ */
+#endif /* __10847361958801329275 */

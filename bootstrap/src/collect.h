@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x754B0EA4__
-#define __GUARD_0x754B0EA4__
+#ifndef __12334306691403543646
+#define __12334306691403543646
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -88,6 +88,8 @@ void Compiler_add_linked_meta_provider_hashes(Compiler c, Map rows);
 
 void Compiler_name_meta_provider_bindings(Compiler c, String path, int index);
 
+void Compiler_name_meta_function(Compiler c, List binding, int index, String name);
+
 void Compiler_collect_package(Compiler c, String name, Token token);
 
 void Compiler_configure_interfaces(String out_dir, int cold);
@@ -101,4 +103,4 @@ String Compiler_interface_text(Compiler c);
 Map Compiler_linked_prelude_records(Compiler c);
 
 
-#endif /* __GUARD_0x754B0EA4__ */
+#endif /* __12334306691403543646 */

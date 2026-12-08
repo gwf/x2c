@@ -2,12 +2,12 @@
 
 #pragma once
 
-#ifndef __GUARD_0x8F71AE21__
-#define __GUARD_0x8F71AE21__
+#ifndef __18062463866336987841
+#define __18062463866336987841
 
 #include "x2c.h"
 #include "rewrite.h"
 #include "grammar.h"
 #include "compiler-meta.h"
 
-#endif /* __GUARD_0x8F71AE21__ */
+#endif /* __18062463866336987841 */

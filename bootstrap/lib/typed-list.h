@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x1FED3D35__
-#define __GUARD_0x1FED3D35__
+#ifndef __10774310474447980179
+#define __10774310474447980179
 
 #include "x2c.h"
 typedef List ListChar;
@@ -99,119 +99,119 @@ static inline Symbol _typed_list_decode_symbol(Var value){
 
 static int List_truth(List);
 
-static inline char ListChar_car(ListChar _x2c_gensym_macro_xs_0){
-  return List_truth(_x2c_gensym_macro_xs_0) ? _typed_list_decode_i8(((List) _x2c_gensym_macro_xs_0) -> car) : 0;
+static inline char ListChar_car(ListChar _0){
+  return List_truth(_0) ? _typed_list_decode_i8(((List) _0) -> car) : 0;
 }
 
 List cons(Var, List);
 
-static inline ListChar ListChar_cons(char _x2c_gensym_macro_value_0, ListChar _x2c_gensym_macro_tail_0){
-  return(ListChar) cons(_typed_list_encode_i8(_x2c_gensym_macro_value_0), (List) _x2c_gensym_macro_tail_0);
+static inline ListChar ListChar_cons(char _1, ListChar _2){
+  return(ListChar) cons(_typed_list_encode_i8(_1), (List) _2);
 }
 
-char ListChar_last(ListChar _x2c_gensym_macro_xs_1);
+char ListChar_last(ListChar _3);
 
-int ListChar_index(ListChar _x2c_gensym_macro_xs_2, char _x2c_gensym_macro_value_1);
+int ListChar_index(ListChar _4, char _5);
 
-ListChar List_listchar(List _x2c_gensym_macro_xs_3);
+ListChar List_listchar(List _6);
 
-ListChar Var_listchar(Var _x2c_gensym_macro_value_2);
+ListChar Var_listchar(Var _9);
 
-static inline short ListShort_car(ListShort _x2c_gensym_macro_xs_5){
-  return List_truth(_x2c_gensym_macro_xs_5) ? _typed_list_decode_i16(((List) _x2c_gensym_macro_xs_5) -> car) : 0;
+static inline short ListShort_car(ListShort _11){
+  return List_truth(_11) ? _typed_list_decode_i16(((List) _11) -> car) : 0;
 }
 
-static inline ListShort ListShort_cons(short _x2c_gensym_macro_value_3, ListShort _x2c_gensym_macro_tail_1){
-  return(ListShort) cons(_typed_list_encode_i16(_x2c_gensym_macro_value_3), (List) _x2c_gensym_macro_tail_1);
+static inline ListShort ListShort_cons(short _12, ListShort _13){
+  return(ListShort) cons(_typed_list_encode_i16(_12), (List) _13);
 }
 
-short ListShort_last(ListShort _x2c_gensym_macro_xs_6);
+short ListShort_last(ListShort _14);
 
-int ListShort_index(ListShort _x2c_gensym_macro_xs_7, short _x2c_gensym_macro_value_4);
+int ListShort_index(ListShort _15, short _16);
 
-ListShort List_listshort(List _x2c_gensym_macro_xs_8);
+ListShort List_listshort(List _17);
 
-ListShort Var_listshort(Var _x2c_gensym_macro_value_5);
+ListShort Var_listshort(Var _20);
 
-static inline int ListInt_car(ListInt _x2c_gensym_macro_xs_10){
-  return List_truth(_x2c_gensym_macro_xs_10) ? _typed_list_decode_i32(((List) _x2c_gensym_macro_xs_10) -> car) : 0;
+static inline int ListInt_car(ListInt _22){
+  return List_truth(_22) ? _typed_list_decode_i32(((List) _22) -> car) : 0;
 }
 
-static inline ListInt ListInt_cons(int _x2c_gensym_macro_value_6, ListInt _x2c_gensym_macro_tail_2){
-  return(ListInt) cons(_typed_list_encode_i32(_x2c_gensym_macro_value_6), (List) _x2c_gensym_macro_tail_2);
+static inline ListInt ListInt_cons(int _23, ListInt _24){
+  return(ListInt) cons(_typed_list_encode_i32(_23), (List) _24);
 }
 
-int ListInt_last(ListInt _x2c_gensym_macro_xs_11);
+int ListInt_last(ListInt _25);
 
-int ListInt_index(ListInt _x2c_gensym_macro_xs_12, int _x2c_gensym_macro_value_7);
+int ListInt_index(ListInt _26, int _27);
 
-ListInt List_listint(List _x2c_gensym_macro_xs_13);
+ListInt List_listint(List _28);
 
-ListInt Var_listint(Var _x2c_gensym_macro_value_8);
+ListInt Var_listint(Var _31);
 
-static inline float ListFloat_car(ListFloat _x2c_gensym_macro_xs_15){
-  return List_truth(_x2c_gensym_macro_xs_15) ? _typed_list_decode_f32(((List) _x2c_gensym_macro_xs_15) -> car) : 0.0f;
+static inline float ListFloat_car(ListFloat _33){
+  return List_truth(_33) ? _typed_list_decode_f32(((List) _33) -> car) : 0.0f;
 }
 
-static inline ListFloat ListFloat_cons(float _x2c_gensym_macro_value_9, ListFloat _x2c_gensym_macro_tail_3){
-  return(ListFloat) cons(_typed_list_encode_f32(_x2c_gensym_macro_value_9), (List) _x2c_gensym_macro_tail_3);
+static inline ListFloat ListFloat_cons(float _34, ListFloat _35){
+  return(ListFloat) cons(_typed_list_encode_f32(_34), (List) _35);
 }
 
-float ListFloat_last(ListFloat _x2c_gensym_macro_xs_16);
+float ListFloat_last(ListFloat _36);
 
-int ListFloat_index(ListFloat _x2c_gensym_macro_xs_17, float _x2c_gensym_macro_value_10);
+int ListFloat_index(ListFloat _37, float _38);
 
-ListFloat List_listfloat(List _x2c_gensym_macro_xs_18);
+ListFloat List_listfloat(List _39);
 
-ListFloat Var_listfloat(Var _x2c_gensym_macro_value_11);
+ListFloat Var_listfloat(Var _42);
 
-static inline double ListDbl_car(ListDbl _x2c_gensym_macro_xs_20){
-  return List_truth(_x2c_gensym_macro_xs_20) ? _typed_list_decode_f64(((List) _x2c_gensym_macro_xs_20) -> car) : 0.0;
+static inline double ListDbl_car(ListDbl _44){
+  return List_truth(_44) ? _typed_list_decode_f64(((List) _44) -> car) : 0.0;
 }
 
-static inline ListDbl ListDbl_cons(double _x2c_gensym_macro_value_12, ListDbl _x2c_gensym_macro_tail_4){
-  return(ListDbl) cons(_typed_list_encode_f64(_x2c_gensym_macro_value_12), (List) _x2c_gensym_macro_tail_4);
+static inline ListDbl ListDbl_cons(double _45, ListDbl _46){
+  return(ListDbl) cons(_typed_list_encode_f64(_45), (List) _46);
 }
 
-double ListDbl_last(ListDbl _x2c_gensym_macro_xs_21);
+double ListDbl_last(ListDbl _47);
 
-int ListDbl_index(ListDbl _x2c_gensym_macro_xs_22, double _x2c_gensym_macro_value_13);
+int ListDbl_index(ListDbl _48, double _49);
 
-ListDbl List_listdbl(List _x2c_gensym_macro_xs_23);
+ListDbl List_listdbl(List _50);
 
-ListDbl Var_listdbl(Var _x2c_gensym_macro_value_14);
+ListDbl Var_listdbl(Var _53);
 
-static inline String ListString_car(ListString _x2c_gensym_macro_xs_25){
-  return List_truth(_x2c_gensym_macro_xs_25) ? _typed_list_decode_string(((List) _x2c_gensym_macro_xs_25) -> car) :(String) NULL;
+static inline String ListString_car(ListString _55){
+  return List_truth(_55) ? _typed_list_decode_string(((List) _55) -> car) :(String) NULL;
 }
 
-static inline ListString ListString_cons(String _x2c_gensym_macro_value_15, ListString _x2c_gensym_macro_tail_5){
-  return(ListString) cons(_typed_list_encode_string(_x2c_gensym_macro_value_15), (List) _x2c_gensym_macro_tail_5);
+static inline ListString ListString_cons(String _56, ListString _57){
+  return(ListString) cons(_typed_list_encode_string(_56), (List) _57);
 }
 
-String ListString_last(ListString _x2c_gensym_macro_xs_26);
+String ListString_last(ListString _58);
 
-int ListString_index(ListString _x2c_gensym_macro_xs_27, String _x2c_gensym_macro_value_16);
+int ListString_index(ListString _59, String _60);
 
-ListString List_liststring(List _x2c_gensym_macro_xs_28);
+ListString List_liststring(List _61);
 
-ListString Var_liststring(Var _x2c_gensym_macro_value_17);
+ListString Var_liststring(Var _64);
 
-static inline Symbol ListSymbol_car(ListSymbol _x2c_gensym_macro_xs_30){
-  return List_truth(_x2c_gensym_macro_xs_30) ? _typed_list_decode_symbol(((List) _x2c_gensym_macro_xs_30) -> car) : 0;
+static inline Symbol ListSymbol_car(ListSymbol _66){
+  return List_truth(_66) ? _typed_list_decode_symbol(((List) _66) -> car) : 0;
 }
 
-static inline ListSymbol ListSymbol_cons(Symbol _x2c_gensym_macro_value_18, ListSymbol _x2c_gensym_macro_tail_6){
-  return(ListSymbol) cons(_typed_list_encode_symbol(_x2c_gensym_macro_value_18), (List) _x2c_gensym_macro_tail_6);
+static inline ListSymbol ListSymbol_cons(Symbol _67, ListSymbol _68){
+  return(ListSymbol) cons(_typed_list_encode_symbol(_67), (List) _68);
 }
 
-Symbol ListSymbol_last(ListSymbol _x2c_gensym_macro_xs_31);
+Symbol ListSymbol_last(ListSymbol _69);
 
-int ListSymbol_index(ListSymbol _x2c_gensym_macro_xs_32, Symbol _x2c_gensym_macro_value_19);
+int ListSymbol_index(ListSymbol _70, Symbol _71);
 
-ListSymbol List_listsymbol(List _x2c_gensym_macro_xs_33);
+ListSymbol List_listsymbol(List _72);
 
-ListSymbol Var_listsymbol(Var _x2c_gensym_macro_value_20);
+ListSymbol Var_listsymbol(Var _75);
 
 
-#endif /* __GUARD_0x1FED3D35__ */
+#endif /* __10774310474447980179 */

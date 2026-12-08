@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x43746116__
-#define __GUARD_0x43746116__
+#ifndef __18035478125743619310
+#define __18035478125743619310
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -45,4 +45,4 @@ Symbol Compiler_cpp_directive(Compiler c, Cpp cpp, Token token, String path, Map
 void Compiler_expand_macros(Compiler c);
 
 
-#endif /* __GUARD_0x43746116__ */
+#endif /* __18035478125743619310 */

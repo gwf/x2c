@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xAA2ADE8F__
-#define __GUARD_0xAA2ADE8F__
+#ifndef __14443347030275952943
+#define __14443347030275952943
 
 #include "common.h"
 typedef char * String;
@@ -139,4 +139,4 @@ Split String_splits(String str, String sep);
 Iter Split_iter(Split split, Iter dest);
 int Split_try_next(Split split, int * cursor, String * out);
 
-#endif /* __GUARD_0xAA2ADE8F__ */
+#endif /* __14443347030275952943 */

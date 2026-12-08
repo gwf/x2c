@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x31A22310__
-#define __GUARD_0x31A22310__
+#ifndef __13985062462107173950
+#define __13985062462107173950
 
 #include "x2c.h"
 #include "sourceview.h"
@@ -81,4 +81,4 @@ List CliRequest_package_roots(CliRequest request);
 void CliRequest_require_input(String input);
 
 
-#endif /* __GUARD_0x31A22310__ */
+#endif /* __13985062462107173950 */

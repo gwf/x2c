@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xF4B7942E__
-#define __GUARD_0xF4B7942E__
+#ifndef __10044734810831653330
+#define __10044734810831653330
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -62,4 +62,4 @@ void Compiler_bind_meta_group(Compiler c, String name, Token site);
 List Compiler_emit_session_function(Compiler c, List declarations, Func prepare, String * failure);
 
 
-#endif /* __GUARD_0xF4B7942E__ */
+#endif /* __10044734810831653330 */

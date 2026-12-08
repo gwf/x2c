@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x05A21DE5__
-#define __GUARD_0x05A21DE5__
+#ifndef __14512405008751790469
+#define __14512405008751790469
 
 #include "common.h"
 #include "buffer.h"
@@ -31,4 +31,4 @@ String Atom_str(Atom atom);
 Atom Atom_intern(String spelling);
 
 
-#endif /* __GUARD_0x05A21DE5__ */
+#endif /* __14512405008751790469 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x0BBADFAB__
-#define __GUARD_0x0BBADFAB__
+#ifndef __9412879791032126015
+#define __9412879791032126015
 
 double acos(double);
 
@@ -234,4 +234,4 @@ long long llrintf(float);
 long long llroundf(float);
 
 
-#endif /* __GUARD_0x0BBADFAB__ */
+#endif /* __9412879791032126015 */

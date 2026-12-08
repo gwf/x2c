@@ -2,11 +2,11 @@
 
 #pragma once
 
-#ifndef __GUARD_0xBBABE71D__
-#define __GUARD_0xBBABE71D__
+#ifndef __10296682354760785109
+#define __10296682354760785109
 
 #include "x2c.h"
 #include "rewrite.h"
 #include "compiler-meta.h"
 
-#endif /* __GUARD_0xBBABE71D__ */
+#endif /* __10296682354760785109 */

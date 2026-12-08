@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x194AFD99__
-#define __GUARD_0x194AFD99__
+#ifndef __9706541691176521589
+#define __9706541691176521589
 
 #include "array/array.h"
 #include "atom.h"
@@ -176,4 +176,4 @@ List declarator_append_modifiers(List declarator, List modifiers);
 List Macro_declaration(Type specifiers, List rows);
 
 
-#endif /* __GUARD_0x194AFD99__ */
+#endif /* __9706541691176521589 */

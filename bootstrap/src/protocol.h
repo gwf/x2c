@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x503B41CE__
-#define __GUARD_0x503B41CE__
+#ifndef __13623948769533487284
+#define __13623948769533487284
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -65,4 +65,4 @@ int Compiler_native_protocol_alias(Compiler c, String name);
 void Compiler_record_source_typedef(Compiler c, String name, List declaration, int private);
 
 
-#endif /* __GUARD_0x503B41CE__ */
+#endif /* __13623948769533487284 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xD5DD65CD__
-#define __GUARD_0xD5DD65CD__
+#ifndef __18216897391286172381
+#define __18216897391286172381
 
 #include "error-macros.h"
 #include "cleanup.h"
@@ -21,9 +21,9 @@ typedef struct Block{
 
 void Bytes_free(Bytes);
 
-void Block_cleanup(Block _x2c_gensym_macro_value_0);
+void Block_cleanup(Block _0);
 
-void Bytes_cleanup(Bytes _x2c_gensym_macro_value_1);
+void Bytes_cleanup(Bytes _1);
 
 static inline Block Bytes_block(Bytes bytes);
 
@@ -128,19 +128,19 @@ void x2c_block_check_move(Block block, Scope * scope);
 
 _Noreturn void x2c_block_bad_arg(Symbol action);
 
-void Bytes_clear(Bytes a0);
+void Bytes_clear(Bytes _2);
 
-size_t Bytes_len(Bytes a0);
+size_t Bytes_len(Bytes _3);
 
-size_t Bytes_capacity(Bytes a0);
+size_t Bytes_capacity(Bytes _4);
 
-int Bytes_truth(Bytes a0);
+int Bytes_truth(Bytes _5);
 
-void Bytes_pop(Bytes a0);
+void Bytes_pop(Bytes _6);
 
-void Bytes_free(Bytes a0);
+void Bytes_free(Bytes _7);
 
-void Bytes_truncate(Bytes a0, size_t a1);
+void Bytes_truncate(Bytes _8, size_t _9);
 
 
-#endif /* __GUARD_0xD5DD65CD__ */
+#endif /* __18216897391286172381 */

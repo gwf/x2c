@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x77FF39EC__
-#define __GUARD_0x77FF39EC__
+#ifndef __14904687160333064984
+#define __14904687160333064984
 
 #include "common.h"
 #define SYMBOL_MAX_5BIT 10
@@ -39,4 +39,4 @@ Symbol Symbol_new(const char * str);
 Symbol Symbol_new_len(const char * str, int len);
 
 
-#endif /* __GUARD_0x77FF39EC__ */
+#endif /* __14904687160333064984 */

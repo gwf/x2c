@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x4BEE487B__
-#define __GUARD_0x4BEE487B__
+#ifndef __12758412118269590165
+#define __12758412118269590165
 
 #include "common.h"
 typedef struct Error * Error;
@@ -14,4 +14,4 @@ void Error_initialize(void);
 void Error_shutdown(void);
 
 
-#endif /* __GUARD_0x4BEE487B__ */
+#endif /* __12758412118269590165 */

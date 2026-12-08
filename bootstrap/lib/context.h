@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x87EC50EF__
-#define __GUARD_0x87EC50EF__
+#ifndef __13293668622776041743
+#define __13293668622776041743
 
 #include "error-macros.h"
 #include "common.h"
@@ -63,4 +63,4 @@ void Context_initialize(void);
 void Context_close(Context c);
 
 
-#endif /* __GUARD_0x87EC50EF__ */
+#endif /* __13293668622776041743 */

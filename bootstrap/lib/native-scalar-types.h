@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x462FCBCE__
-#define __GUARD_0x462FCBCE__
+#ifndef __9999203029534111082
+#define __9999203029534111082
 
 #include "common.h"
 #include "macrovalue/macrovalue.h"
@@ -31,4 +31,4 @@ Map native_scalar_types(void);
 NativeScalarAccess native_scalar_access(List exact_type);
 
 
-#endif /* __GUARD_0x462FCBCE__ */
+#endif /* __9999203029534111082 */

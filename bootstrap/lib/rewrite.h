@@ -2,10 +2,10 @@
 
 #pragma once
 
-#ifndef __GUARD_0x0207C98C__
-#define __GUARD_0x0207C98C__
+#ifndef __16234886066161221416
+#define __16234886066161221416
 
 #include "meta.h"
 #include "macrovalue/macrovalue.h"
 
-#endif /* __GUARD_0x0207C98C__ */
+#endif /* __16234886066161221416 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x654B0A68__
-#define __GUARD_0x654B0A68__
+#ifndef __12885067844762967010
+#define __12885067844762967010
 
 #include "x2c.h"
 #ifndef X2C_TRANSFORM_SOURCE
@@ -40,4 +40,4 @@ List Compiler_call_in_order(Compiler c, List callee, List arguments);
 
 #endif
 
-#endif /* __GUARD_0x654B0A68__ */
+#endif /* __12885067844762967010 */

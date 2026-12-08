@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x84667298__
-#define __GUARD_0x84667298__
+#ifndef __12968971276523636482
+#define __12968971276523636482
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -25,4 +25,4 @@ List Compiler_rewrite_defer_list(Compiler c, List stmts);
 List Compiler_lower_defer_region(Compiler c, List body, List finalizer);
 
 
-#endif /* __GUARD_0x84667298__ */
+#endif /* __12968971276523636482 */

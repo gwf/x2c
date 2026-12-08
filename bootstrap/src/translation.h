@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x0E6DB390__
-#define __GUARD_0x0E6DB390__
+#ifndef __16797913599151382854
+#define __16797913599151382854
 
 #include "x2c.h"
 #include "frontend.h"
@@ -36,4 +36,4 @@ int translate_request(CliRequest request, Map unit_dirs, void * context, void(* 
 void translate_print_command(CliRequest request, String out_dir, List inputs);
 
 
-#endif /* __GUARD_0x0E6DB390__ */
+#endif /* __16797913599151382854 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x72A0294F__
-#define __GUARD_0x72A0294F__
+#ifndef __11715901764032078327
+#define __11715901764032078327
 
 #include "x2c.h"
 #include "ast.h"
@@ -40,4 +40,4 @@ Map Type_begin_unit(void);
 void Type_end_unit(Map enclosing);
 
 
-#endif /* __GUARD_0x72A0294F__ */
+#endif /* __11715901764032078327 */

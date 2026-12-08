@@ -1,66 +1,66 @@
-#define _x2c_gensym_initializer_choice_A5BC2A2E_0_expanded(_x2c_gensym_static_input_0) static void _x2c_gensym_static_initialize_0(void){\
-  _x2c_gensym_static_input_0;\
+#define __10314495511800925280(_131) static void __173(void){\
+  _131;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_0(_x2c_gensym_static_input_0) _x2c_gensym_initializer_choice_A5BC2A2E_0_expanded(_x2c_gensym_static_input_0)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_1_expanded(_x2c_gensym_static_input_1) static void _x2c_gensym_static_initialize_1(void){\
-  _x2c_gensym_static_input_1;\
+#define __13721761986401465313(_131) __10314495511800925280(_131)
+#define __10314496611312553491(_132) static void __174(void){\
+  _132;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_1(_x2c_gensym_static_input_1) _x2c_gensym_initializer_choice_A5BC2A2E_1_expanded(_x2c_gensym_static_input_1)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_2_expanded(_x2c_gensym_static_input_2) static void _x2c_gensym_static_initialize_2(void){\
-  _x2c_gensym_static_input_2;\
+#define __13721760886889837102(_132) __10314496611312553491(_132)
+#define __10314497710824181702(_133) static void __175(void){\
+  _133;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_2(_x2c_gensym_static_input_2) _x2c_gensym_initializer_choice_A5BC2A2E_2_expanded(_x2c_gensym_static_input_2)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_3_expanded(_x2c_gensym_static_input_3) static void _x2c_gensym_static_initialize_3(void){\
-  _x2c_gensym_static_input_3;\
+#define __13721759787378208891(_133) __10314497710824181702(_133)
+#define __10314498810335809913(_134) static void __176(void){\
+  _134;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_3(_x2c_gensym_static_input_3) _x2c_gensym_initializer_choice_A5BC2A2E_3_expanded(_x2c_gensym_static_input_3)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_4_expanded(_x2c_gensym_static_input_4) static void _x2c_gensym_static_initialize_4(void){\
-  _x2c_gensym_static_input_4;\
+#define __13721758687866580680(_134) __10314498810335809913(_134)
+#define __10314499909847438124(_135) static void __177(void){\
+  _135;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_4(_x2c_gensym_static_input_4) _x2c_gensym_initializer_choice_A5BC2A2E_4_expanded(_x2c_gensym_static_input_4)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_5_expanded(_x2c_gensym_static_input_5) static void _x2c_gensym_static_initialize_5(void){\
-  _x2c_gensym_static_input_5;\
+#define __13721766384447978157(_135) __10314499909847438124(_135)
+#define __10314501009359066335(_136) static void __178(void){\
+  _136;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_5(_x2c_gensym_static_input_5) _x2c_gensym_initializer_choice_A5BC2A2E_5_expanded(_x2c_gensym_static_input_5)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_6_expanded(_x2c_gensym_static_input_6) static void _x2c_gensym_static_initialize_6(void){\
-  _x2c_gensym_static_input_6;\
+#define __13721765284936349946(_136) __10314501009359066335(_136)
+#define __10314502108870694546(_137) static void __179(void){\
+  _137;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_6(_x2c_gensym_static_input_6) _x2c_gensym_initializer_choice_A5BC2A2E_6_expanded(_x2c_gensym_static_input_6)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_7_expanded(_x2c_gensym_static_input_7) static void _x2c_gensym_static_initialize_7(void){\
-  _x2c_gensym_static_input_7;\
+#define __13721764185424721735(_137) __10314502108870694546(_137)
+#define __10314503208382322757(_138) static void __180(void){\
+  _138;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_7(_x2c_gensym_static_input_7) _x2c_gensym_initializer_choice_A5BC2A2E_7_expanded(_x2c_gensym_static_input_7)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_8_expanded(_x2c_gensym_static_input_8) static void _x2c_gensym_static_initialize_8(void){\
-  _x2c_gensym_static_input_8;\
+#define __13721763085913093524(_138) __10314503208382322757(_138)
+#define __10314504307893950968(_139) static void __181(void){\
+  _139;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_8(_x2c_gensym_static_input_8) _x2c_gensym_initializer_choice_A5BC2A2E_8_expanded(_x2c_gensym_static_input_8)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_9_expanded(_x2c_gensym_static_input_9) static void _x2c_gensym_static_initialize_9(void){\
-  _x2c_gensym_static_input_9;\
+#define __13721753190308439625(_139) __10314504307893950968(_139)
+#define __10314505407405579179(_140) static void __182(void){\
+  _140;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_9(_x2c_gensym_static_input_9) _x2c_gensym_initializer_choice_A5BC2A2E_9_expanded(_x2c_gensym_static_input_9)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_10_expanded(_x2c_gensym_static_input_10) static void _x2c_gensym_static_initialize_10(void){\
-  _x2c_gensym_static_input_10;\
+#define __13721752090796811414(_140) __10314505407405579179(_140)
+#define __17582184907764814800(_141) static void __183(void){\
+  _141;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_10(_x2c_gensym_static_input_10) _x2c_gensym_initializer_choice_A5BC2A2E_10_expanded(_x2c_gensym_static_input_10)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_11_expanded(_x2c_gensym_static_input_11) static void _x2c_gensym_static_initialize_11(void){\
-  _x2c_gensym_static_input_11;\
+#define __15555003012398995441(_141) __17582184907764814800(_141)
+#define __17582186007276443011(_142) static void __184(void){\
+  _142;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_11(_x2c_gensym_static_input_11) _x2c_gensym_initializer_choice_A5BC2A2E_11_expanded(_x2c_gensym_static_input_11)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_12_expanded(_x2c_gensym_static_input_12) static void _x2c_gensym_static_initialize_12(void){\
-  _x2c_gensym_static_input_12;\
+#define __15555001912887367230(_142) __17582186007276443011(_142)
+#define __17582187106788071222(_143) static void __185(void){\
+  _143;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_12(_x2c_gensym_static_input_12) _x2c_gensym_initializer_choice_A5BC2A2E_12_expanded(_x2c_gensym_static_input_12)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_13_expanded(_x2c_gensym_static_input_13) static void _x2c_gensym_static_initialize_13(void){\
-  _x2c_gensym_static_input_13;\
+#define __15555000813375739019(_143) __17582187106788071222(_143)
+#define __17582188206299699433(_144) static void __186(void){\
+  _144;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_13(_x2c_gensym_static_input_13) _x2c_gensym_initializer_choice_A5BC2A2E_13_expanded(_x2c_gensym_static_input_13)
-#define _x2c_gensym_initializer_choice_A5BC2A2E_14_expanded(_x2c_gensym_static_input_14) static void _x2c_gensym_static_initialize_14(void){\
-  _x2c_gensym_static_input_14;\
+#define __15554999713864110808(_144) __17582188206299699433(_144)
+#define __17582189305811327644(_145) static void __187(void){\
+  _145;\
 }
-#define _x2c_gensym_initializer_choice_A5BC2A2E_14(_x2c_gensym_static_input_14) _x2c_gensym_initializer_choice_A5BC2A2E_14_expanded(_x2c_gensym_static_input_14)
+#define __15555007410445508285(_145) __17582189305811327644(_145)
 /* auto-generated by x2c.  Do not edit! */
 
-#define __GUARD_0x462FCBCE__
+#define __9999203029534111082
 #include "common.h"
 #include "macrovalue/macrovalue.h"
 #include "compiler-meta.h"
@@ -76,154 +76,154 @@ typedef struct NativeScalarAccess{
 }
 * NativeScalarAccess;
 
-static List _144, _143, _142, _136, _135, _134, _133, _127, _125, _124, _123, _117, _115, _114, _113, _107, _106, _105, _104, _98, _97, _96, _95, _89, _88, _87, _86, _81, _79, _78, _77, _71, _70, _69, _68, _62, _60, _59, _58, _52, _51, _50, _49, _43, _41, _40, _39, _33, _31, _30, _29, _26, _24, _23, _22, _16, _13, _10, _9, _8, _6, _3;
+static List __172, __171, __170, __164, __163, __162, __161, __155, __153, __152, __151, __145, __143, __142, __141, __135, __134, __133, __132, __126, __125, __124, __123, __117, __116, __115, __114, __109, __107, __106, __105, __99, __98, __97, __96, __90, __88, __87, __86, __80, __79, __78, __77, __71, __69, __68, __67, __61, __59, __58, __57, __54, __52, __51, __50, __44, __41, __38, __37, __36, __34, __31;
 
-static String _140, _138, _131, _129, _121, _119, _111, _109, _102, _100, _93, _91, _84, _82, _75, _73, _66, _64, _56, _54, _47, _45, _37, _35, _27, _20, _18, _11, _1;
+static String __168, __166, __159, __157, __149, __147, __139, __137, __130, __128, __121, __119, __112, __110, __103, __101, __94, __92, __84, __82, __75, __73, __65, __63, __55, __48, __46, __39, __29;
 
-static Var _141, _139, _137, _132, _130, _128, _126, _122, _120, _118, _116, _112, _110, _108, _103, _101, _99, _94, _92, _90, _85, _83, _80, _76, _74, _72, _67, _65, _63, _61, _57, _55, _53, _48, _46, _44, _42, _38, _36, _34, _32, _28, _25, _21, _19, _17, _15, _14, _12, _7, _5, _4, _2, _0;
+static Var __169, __167, __165, __160, __158, __156, __154, __150, __148, __146, __144, __140, __138, __136, __131, __129, __127, __122, __120, __118, __113, __111, __108, __104, __102, __100, __95, __93, __91, __89, __85, __83, __81, __76, __74, __72, __70, __66, __64, __62, __60, __56, __53, __49, __47, __45, __43, __42, __40, __35, __33, __32, __30, __28;
 
-static int _init_guard_ = 0;
+static int __188 = 0;
 
-__attribute__((constructor, noinline, cold)) static void _file_init_(void);
+__attribute__((constructor, noinline, cold)) static void __189(void);
 
-static Var _x2c_gensym_macro__load_0(const void * _x2c_gensym_macro_bytes_0, Scope * _x2c_gensym_macro_owner_0);
+static Var __0(const void * _0, Scope * _1);
 
-static void _x2c_gensym_macro__store_0(void * _x2c_gensym_macro_bytes_1, Var _x2c_gensym_macro_value_1);
+static void __1(void * _4, Var _5);
 
 static struct NativeScalarAccess _native_scalar_access_char;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_0((_native_scalar_access_char =(struct NativeScalarAccess){
-  26993, sizeof(char), _Alignof(char), _x2c_gensym_macro__load_0, _x2c_gensym_macro__store_0
+__13721761986401465313((_native_scalar_access_char =(struct NativeScalarAccess){
+  26993, sizeof(char), _Alignof(char), __0, __1
 }
 ))
-static Var _x2c_gensym_macro__load_1(const void * _x2c_gensym_macro_bytes_2, Scope * _x2c_gensym_macro_owner_1);
+static Var __2(const void * _7, Scope * _8);
 
-static void _x2c_gensym_macro__store_1(void * _x2c_gensym_macro_bytes_3, Var _x2c_gensym_macro_value_3);
+static void __3(void * _11, Var _12);
 
 static struct NativeScalarAccess _native_scalar_access_double;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_1((_native_scalar_access_double =(struct NativeScalarAccess){
-  3356265, sizeof(double), _Alignof(double), _x2c_gensym_macro__load_1, _x2c_gensym_macro__store_1
+__13721760886889837102((_native_scalar_access_double =(struct NativeScalarAccess){
+  3356265, sizeof(double), _Alignof(double), __2, __3
 }
 ))
-static Var _x2c_gensym_macro__load_2(const void * _x2c_gensym_macro_bytes_4, Scope * _x2c_gensym_macro_owner_2);
+static Var __4(const void * _14, Scope * _15);
 
-static void _x2c_gensym_macro__store_2(void * _x2c_gensym_macro_bytes_5, Var _x2c_gensym_macro_value_5);
+static void __5(void * _18, Var _19);
 
 static struct NativeScalarAccess _native_scalar_access_float;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_2((_native_scalar_access_float =(struct NativeScalarAccess){
-  3355493, sizeof(float), _Alignof(float), _x2c_gensym_macro__load_2, _x2c_gensym_macro__store_2
+__13721759787378208891((_native_scalar_access_float =(struct NativeScalarAccess){
+  3355493, sizeof(float), _Alignof(float), __4, __5
 }
 ))
-static Var _x2c_gensym_macro__load_3(const void * _x2c_gensym_macro_bytes_6, Scope * _x2c_gensym_macro_owner_3);
+static Var __6(const void * _21, Scope * _22);
 
-static void _x2c_gensym_macro__store_3(void * _x2c_gensym_macro_bytes_7, Var _x2c_gensym_macro_value_7);
+static void __7(void * _25, Var _26);
 
 static struct NativeScalarAccess _native_scalar_access_int;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_3((_native_scalar_access_int =(struct NativeScalarAccess){
-  3453797, sizeof(int), _Alignof(int), _x2c_gensym_macro__load_3, _x2c_gensym_macro__store_3
+__13721758687866580680((_native_scalar_access_int =(struct NativeScalarAccess){
+  3453797, sizeof(int), _Alignof(int), __6, __7
 }
 ))
-static Var _x2c_gensym_macro__load_4(const void * _x2c_gensym_macro_bytes_8, Scope * _x2c_gensym_macro_owner_4);
+static Var __8(const void * _28, Scope * _29);
 
-static void _x2c_gensym_macro__store_4(void * _x2c_gensym_macro_bytes_9, Var _x2c_gensym_macro_value_9);
+static void __9(void * _32, Var _33);
 
 static struct NativeScalarAccess _native_scalar_access_long;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_4((_native_scalar_access_long =(struct NativeScalarAccess){
-  818062, sizeof(long), _Alignof(long), _x2c_gensym_macro__load_4, _x2c_gensym_macro__store_4
+__13721766384447978157((_native_scalar_access_long =(struct NativeScalarAccess){
+  818062, sizeof(long), _Alignof(long), __8, __9
 }
 ))
-static Var _x2c_gensym_macro__load_5(const void * _x2c_gensym_macro_bytes_10, Scope * _x2c_gensym_macro_owner_5);
+static Var __10(const void * _35, Scope * _36);
 
-static void _x2c_gensym_macro__store_5(void * _x2c_gensym_macro_bytes_11, Var _x2c_gensym_macro_value_11);
+static void __11(void * _39, Var _40);
 
 static struct NativeScalarAccess _native_scalar_access_long_double;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_5((_native_scalar_access_long_double =(struct NativeScalarAccess){
-  26071077642, sizeof(long double), _Alignof(long double), _x2c_gensym_macro__load_5, _x2c_gensym_macro__store_5
+__13721765284936349946((_native_scalar_access_long_double =(struct NativeScalarAccess){
+  26071077642, sizeof(long double), _Alignof(long double), __10, __11
 }
 ))
-static Var _x2c_gensym_macro__load_6(const void * _x2c_gensym_macro_bytes_12, Scope * _x2c_gensym_macro_owner_6);
+static Var __12(const void * _42, Scope * _43);
 
-static void _x2c_gensym_macro__store_6(void * _x2c_gensym_macro_bytes_13, Var _x2c_gensym_macro_value_13);
+static void __13(void * _46, Var _47);
 
 static struct NativeScalarAccess _native_scalar_access_long_long;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_6((_native_scalar_access_long_long =(struct NativeScalarAccess){
-  25983886, sizeof(long long), _Alignof(long long), _x2c_gensym_macro__load_6, _x2c_gensym_macro__store_6
+__13721764185424721735((_native_scalar_access_long_long =(struct NativeScalarAccess){
+  25983886, sizeof(long long), _Alignof(long long), __12, __13
 }
 ))
-static Var _x2c_gensym_macro__load_7(const void * _x2c_gensym_macro_bytes_14, Scope * _x2c_gensym_macro_owner_7);
+static Var __14(const void * _49, Scope * _50);
 
-static void _x2c_gensym_macro__store_7(void * _x2c_gensym_macro_bytes_15, Var _x2c_gensym_macro_value_15);
+static void __15(void * _53, Var _54);
 
 static struct NativeScalarAccess _native_scalar_access_short;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_7((_native_scalar_access_short =(struct NativeScalarAccess){
-  3453293, sizeof(short), _Alignof(short), _x2c_gensym_macro__load_7, _x2c_gensym_macro__store_7
+__13721763085913093524((_native_scalar_access_short =(struct NativeScalarAccess){
+  3453293, sizeof(short), _Alignof(short), __14, __15
 }
 ))
-static Var _x2c_gensym_macro__load_8(const void * _x2c_gensym_macro_bytes_16, Scope * _x2c_gensym_macro_owner_8);
+static Var __16(const void * _56, Scope * _57);
 
-static void _x2c_gensym_macro__store_8(void * _x2c_gensym_macro_bytes_17, Var _x2c_gensym_macro_value_17);
+static void __17(void * _60, Var _61);
 
 static struct NativeScalarAccess _native_scalar_access_signed_char;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_8((_native_scalar_access_signed_char =(struct NativeScalarAccess){
-  26993, sizeof(signed char), _Alignof(signed char), _x2c_gensym_macro__load_8, _x2c_gensym_macro__store_8
+__13721753190308439625((_native_scalar_access_signed_char =(struct NativeScalarAccess){
+  26993, sizeof(signed char), _Alignof(signed char), __16, __17
 }
 ))
-static Var _x2c_gensym_macro__load_9(const void * _x2c_gensym_macro_bytes_18, Scope * _x2c_gensym_macro_owner_9);
+static Var __18(const void * _63, Scope * _64);
 
-static void _x2c_gensym_macro__store_9(void * _x2c_gensym_macro_bytes_19, Var _x2c_gensym_macro_value_19);
+static void __19(void * _67, Var _68);
 
 static struct NativeScalarAccess _native_scalar_access_unsigned;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_9((_native_scalar_access_unsigned =(struct NativeScalarAccess){
-  3847013, sizeof(unsigned), _Alignof(unsigned), _x2c_gensym_macro__load_9, _x2c_gensym_macro__store_9
+__13721752090796811414((_native_scalar_access_unsigned =(struct NativeScalarAccess){
+  3847013, sizeof(unsigned), _Alignof(unsigned), __18, __19
 }
 ))
-static Var _x2c_gensym_macro__load_10(const void * _x2c_gensym_macro_bytes_20, Scope * _x2c_gensym_macro_owner_10);
+static Var __20(const void * _70, Scope * _71);
 
-static void _x2c_gensym_macro__store_10(void * _x2c_gensym_macro_bytes_21, Var _x2c_gensym_macro_value_21);
+static void __21(void * _74, Var _75);
 
 static struct NativeScalarAccess _native_scalar_access_unsigned_char;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_10((_native_scalar_access_unsigned_char =(struct NativeScalarAccess){
-  30065, sizeof(unsigned char), _Alignof(unsigned char), _x2c_gensym_macro__load_10, _x2c_gensym_macro__store_10
+__15555003012398995441((_native_scalar_access_unsigned_char =(struct NativeScalarAccess){
+  30065, sizeof(unsigned char), _Alignof(unsigned char), __20, __21
 }
 ))
-static Var _x2c_gensym_macro__load_11(const void * _x2c_gensym_macro_bytes_22, Scope * _x2c_gensym_macro_owner_11);
+static Var __22(const void * _77, Scope * _78);
 
-static void _x2c_gensym_macro__store_11(void * _x2c_gensym_macro_bytes_23, Var _x2c_gensym_macro_value_23);
+static void __23(void * _81, Var _82);
 
 static struct NativeScalarAccess _native_scalar_access_unsigned_long;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_11((_native_scalar_access_unsigned_long =(struct NativeScalarAccess){
-  44858254, sizeof(unsigned long), _Alignof(unsigned long), _x2c_gensym_macro__load_11, _x2c_gensym_macro__store_11
+__15555001912887367230((_native_scalar_access_unsigned_long =(struct NativeScalarAccess){
+  44858254, sizeof(unsigned long), _Alignof(unsigned long), __22, __23
 }
 ))
-static Var _x2c_gensym_macro__load_12(const void * _x2c_gensym_macro_bytes_24, Scope * _x2c_gensym_macro_owner_12);
+static Var __24(const void * _84, Scope * _85);
 
-static void _x2c_gensym_macro__store_12(void * _x2c_gensym_macro_bytes_25, Var _x2c_gensym_macro_value_25);
+static void __25(void * _88, Var _89);
 
 static struct NativeScalarAccess _native_scalar_access_unsigned_long_long;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_12((_native_scalar_access_unsigned_long_long =(struct NativeScalarAccess){
-  1435270030, sizeof(unsigned long long), _Alignof(unsigned long long), _x2c_gensym_macro__load_12, _x2c_gensym_macro__store_12
+__15555000813375739019((_native_scalar_access_unsigned_long_long =(struct NativeScalarAccess){
+  1435270030, sizeof(unsigned long long), _Alignof(unsigned long long), __24, __25
 }
 ))
-static Var _x2c_gensym_macro__load_13(const void * _x2c_gensym_macro_bytes_26, Scope * _x2c_gensym_macro_owner_13);
+static Var __26(const void * _91, Scope * _92);
 
-static void _x2c_gensym_macro__store_13(void * _x2c_gensym_macro_bytes_27, Var _x2c_gensym_macro_value_27);
+static void __27(void * _95, Var _96);
 
 static struct NativeScalarAccess _native_scalar_access_unsigned_short;
 
-_x2c_gensym_initializer_choice_A5BC2A2E_13((_native_scalar_access_unsigned_short =(struct NativeScalarAccess){
-  3846509, sizeof(unsigned short), _Alignof(unsigned short), _x2c_gensym_macro__load_13, _x2c_gensym_macro__store_13
+__15554999713864110808((_native_scalar_access_unsigned_short =(struct NativeScalarAccess){
+  3846509, sizeof(unsigned short), _Alignof(unsigned short), __26, __27
 }
 ))
 static Map native_scalars;
@@ -232,174 +232,174 @@ Map Map_update_n(Map, unsigned, ...);
 
 Map Map_new(void);
 
-_x2c_gensym_initializer_choice_A5BC2A2E_14((native_scalars =({
-  Var _x2c_gensym_literal_part_1 = Var_new(3683441, (void *) & _native_scalar_access_char);  Var _x2c_gensym_literal_part_2 = Var_new(3683441, (void *) & _native_scalar_access_double);  Var _x2c_gensym_literal_part_3 = Var_new(3683441, (void *) & _native_scalar_access_float);  Var _x2c_gensym_literal_part_4 = Var_new(3683441, (void *) & _native_scalar_access_int);  Var _x2c_gensym_literal_part_5 = Var_new(3683441, (void *) & _native_scalar_access_long);  Var _x2c_gensym_literal_part_6 = Var_new(3683441, (void *) & _native_scalar_access_long_double);  Var _x2c_gensym_literal_part_7 = Var_new(3683441, (void *) & _native_scalar_access_long_long);  Var _x2c_gensym_literal_part_8 = Var_new(3683441, (void *) & _native_scalar_access_short);  Var _x2c_gensym_literal_part_9 = Var_new(3683441, (void *) & _native_scalar_access_signed_char);  Var _x2c_gensym_literal_part_10 = Var_new(3683441, (void *) & _native_scalar_access_unsigned);  Var _x2c_gensym_literal_part_11 = Var_new(3683441, (void *) & _native_scalar_access_unsigned_char);  Var _x2c_gensym_literal_part_12 = Var_new(3683441, (void *) & _native_scalar_access_unsigned_long);  Var _x2c_gensym_literal_part_13 = Var_new(3683441, (void *) & _native_scalar_access_unsigned_long_long);  Var _x2c_gensym_literal_part_14 = Var_new(3683441, (void *) & _native_scalar_access_unsigned_short);  Map_update_n(Map_new(), 14, List_var(cons(Symbol_var(213092), NULL)), _x2c_gensym_literal_part_1, List_var(cons(Symbol_var(301273866), NULL)), _x2c_gensym_literal_part_2, List_var(cons(Symbol_var(13400168), NULL)), _x2c_gensym_literal_part_3, List_var(cons(Symbol_var(19368), NULL)), _x2c_gensym_literal_part_4, List_var(cons(Symbol_var(818062), NULL)), _x2c_gensym_literal_part_5, List_var(cons(Symbol_var(818062), cons(Symbol_var(301273866), NULL))), _x2c_gensym_literal_part_6, List_var(cons(Symbol_var(818062), cons(Symbol_var(818062), NULL))), _x2c_gensym_literal_part_7, List_var(cons(Symbol_var(40402088), NULL)), _x2c_gensym_literal_part_8, List_var(cons(Symbol_var(1294430536), cons(Symbol_var(213092), NULL))), _x2c_gensym_literal_part_9, List_var(cons(Symbol_var(1474468213064), NULL)), _x2c_gensym_literal_part_10, List_var(cons(Symbol_var(1474468213064), cons(Symbol_var(213092), NULL))), _x2c_gensym_literal_part_11, List_var(cons(Symbol_var(1474468213064), cons(Symbol_var(818062), NULL))), _x2c_gensym_literal_part_12, List_var(cons(Symbol_var(1474468213064), cons(Symbol_var(818062), cons(Symbol_var(818062), NULL)))), _x2c_gensym_literal_part_13, List_var(cons(Symbol_var(1474468213064), cons(Symbol_var(40402088), NULL))), _x2c_gensym_literal_part_14);
+__15555007410445508285((native_scalars =({
+  Var _117 = Var_new(3683441, (void *) & _native_scalar_access_char);  Var _118 = Var_new(3683441, (void *) & _native_scalar_access_double);  Var _119 = Var_new(3683441, (void *) & _native_scalar_access_float);  Var _120 = Var_new(3683441, (void *) & _native_scalar_access_int);  Var _121 = Var_new(3683441, (void *) & _native_scalar_access_long);  Var _122 = Var_new(3683441, (void *) & _native_scalar_access_long_double);  Var _123 = Var_new(3683441, (void *) & _native_scalar_access_long_long);  Var _124 = Var_new(3683441, (void *) & _native_scalar_access_short);  Var _125 = Var_new(3683441, (void *) & _native_scalar_access_signed_char);  Var _126 = Var_new(3683441, (void *) & _native_scalar_access_unsigned);  Var _127 = Var_new(3683441, (void *) & _native_scalar_access_unsigned_char);  Var _128 = Var_new(3683441, (void *) & _native_scalar_access_unsigned_long);  Var _129 = Var_new(3683441, (void *) & _native_scalar_access_unsigned_long_long);  Var _130 = Var_new(3683441, (void *) & _native_scalar_access_unsigned_short);  Map_update_n(Map_new(), 14, List_var(cons(Symbol_var(213092), NULL)), _117, List_var(cons(Symbol_var(301273866), NULL)), _118, List_var(cons(Symbol_var(13400168), NULL)), _119, List_var(cons(Symbol_var(19368), NULL)), _120, List_var(cons(Symbol_var(818062), NULL)), _121, List_var(cons(Symbol_var(818062), cons(Symbol_var(301273866), NULL))), _122, List_var(cons(Symbol_var(818062), cons(Symbol_var(818062), NULL))), _123, List_var(cons(Symbol_var(40402088), NULL)), _124, List_var(cons(Symbol_var(1294430536), cons(Symbol_var(213092), NULL))), _125, List_var(cons(Symbol_var(1474468213064), NULL)), _126, List_var(cons(Symbol_var(1474468213064), cons(Symbol_var(213092), NULL))), _127, List_var(cons(Symbol_var(1474468213064), cons(Symbol_var(818062), NULL))), _128, List_var(cons(Symbol_var(1474468213064), cons(Symbol_var(818062), cons(Symbol_var(818062), NULL)))), _129, List_var(cons(Symbol_var(1474468213064), cons(Symbol_var(40402088), NULL))), _130);
 }
 )))
-__attribute__((constructor, noinline, cold)) static void _file_init_(void){
+__attribute__((constructor, noinline, cold)) static void __189(void){
   x2c_initialize_protocols();
-  if(_init_guard_) return;
-  _init_guard_ = 1;
-  _0 = Symbol_var(377892);
-  _1 = String_new("List");
-  _2 = String_var(_1);
-  _3 = cons(_2, NULL);
-  _4 = List_var(_3);
-  _5 = Symbol_var(29272);
-  _6 = cons(_5, NULL);
-  _7 = List_var(_6);
-  _8 = cons(_7, NULL);
-  _9 = cons(_4, _8);
-  _10 = cons(_0, _9);
-  _11 = String_new("Symbol");
-  _12 = String_var(_11);
-  _13 = cons(_12, NULL);
-  _14 = Symbol_var(228262);
-  _15 = Symbol_var(213092);
-  _16 = cons(_15, NULL);
-  _17 = Symbol_var(26993);
-  _18 = String_new("Var_char");
-  _19 = String_var(_18);
-  _20 = String_new("x2c_var_update_i8");
-  _21 = String_var(_20);
-  _22 = cons(_21, NULL);
-  _23 = cons(_19, _22);
-  _24 = cons(_17, _23);
-  _25 = Symbol_var(1294430536);
-  _26 = cons(_25, _16);
-  _27 = String_new("x2c_var_update_schar");
-  _28 = String_var(_27);
-  _29 = cons(_28, NULL);
-  _30 = cons(_19, _29);
-  _31 = cons(_17, _30);
-  _32 = Symbol_var(1474468213064);
-  _33 = cons(_32, _16);
-  _34 = Symbol_var(30065);
-  _35 = String_new("Var_uchar");
-  _36 = String_var(_35);
-  _37 = String_new("x2c_var_update_u8");
-  _38 = String_var(_37);
-  _39 = cons(_38, NULL);
-  _40 = cons(_36, _39);
-  _41 = cons(_34, _40);
-  _42 = Symbol_var(40402088);
-  _43 = cons(_42, NULL);
-  _44 = Symbol_var(3453293);
-  _45 = String_new("Var_short");
-  _46 = String_var(_45);
-  _47 = String_new("x2c_var_update_i16");
-  _48 = String_var(_47);
-  _49 = cons(_48, NULL);
-  _50 = cons(_46, _49);
-  _51 = cons(_44, _50);
-  _52 = cons(_32, _43);
-  _53 = Symbol_var(3846509);
-  _54 = String_new("Var_ushort");
-  _55 = String_var(_54);
-  _56 = String_new("x2c_var_update_u16");
-  _57 = String_var(_56);
-  _58 = cons(_57, NULL);
-  _59 = cons(_55, _58);
-  _60 = cons(_53, _59);
-  _61 = Symbol_var(19368);
-  _62 = cons(_61, NULL);
-  _63 = Symbol_var(3453797);
-  _64 = String_new("Var_int");
-  _65 = String_var(_64);
-  _66 = String_new("x2c_var_update_i32");
-  _67 = String_var(_66);
-  _68 = cons(_67, NULL);
-  _69 = cons(_65, _68);
-  _70 = cons(_63, _69);
-  _71 = cons(_32, NULL);
-  _72 = Symbol_var(3847013);
-  _73 = String_new("Var_uint");
-  _74 = String_var(_73);
-  _75 = String_new("x2c_var_update_u32");
-  _76 = String_var(_75);
-  _77 = cons(_76, NULL);
-  _78 = cons(_74, _77);
-  _79 = cons(_72, _78);
-  _80 = Symbol_var(818062);
-  _81 = cons(_80, NULL);
-  _82 = String_new("Var_long");
-  _83 = String_var(_82);
-  _84 = String_new("x2c_var_update_long");
-  _85 = String_var(_84);
-  _86 = cons(_85, NULL);
-  _87 = cons(_83, _86);
-  _88 = cons(_80, _87);
-  _89 = cons(_32, _81);
-  _90 = Symbol_var(44858254);
-  _91 = String_new("Var_ulong");
-  _92 = String_var(_91);
-  _93 = String_new("x2c_var_update_ulong");
-  _94 = String_var(_93);
-  _95 = cons(_94, NULL);
-  _96 = cons(_92, _95);
-  _97 = cons(_90, _96);
-  _98 = cons(_80, _81);
-  _99 = Symbol_var(25983886);
-  _100 = String_new("Var_long_long");
-  _101 = String_var(_100);
-  _102 = String_new("x2c_var_update_long_long");
-  _103 = String_var(_102);
-  _104 = cons(_103, NULL);
-  _105 = cons(_101, _104);
-  _106 = cons(_99, _105);
-  _107 = cons(_32, _98);
-  _108 = Symbol_var(1435270030);
-  _109 = String_new("Var_ulong_long");
-  _110 = String_var(_109);
-  _111 = String_new("x2c_var_update_ulong_long");
-  _112 = String_var(_111);
-  _113 = cons(_112, NULL);
-  _114 = cons(_110, _113);
-  _115 = cons(_108, _114);
-  _116 = Symbol_var(13400168);
-  _117 = cons(_116, NULL);
-  _118 = Symbol_var(3355493);
-  _119 = String_new("Var_float");
-  _120 = String_var(_119);
-  _121 = String_new("x2c_var_update_f32");
-  _122 = String_var(_121);
-  _123 = cons(_122, NULL);
-  _124 = cons(_120, _123);
-  _125 = cons(_118, _124);
-  _126 = Symbol_var(301273866);
-  _127 = cons(_126, NULL);
-  _128 = Symbol_var(3356265);
-  _129 = String_new("Var_floating");
-  _130 = String_var(_129);
-  _131 = String_new("x2c_var_update_f64");
-  _132 = String_var(_131);
-  _133 = cons(_132, NULL);
-  _134 = cons(_130, _133);
-  _135 = cons(_128, _134);
-  _136 = cons(_80, _127);
-  _137 = Symbol_var(26071077642);
-  _138 = String_new("Var_long_double");
-  _139 = String_var(_138);
-  _140 = String_new("x2c_var_update_long_double");
-  _141 = String_var(_140);
-  _142 = cons(_141, NULL);
-  _143 = cons(_139, _142);
-  _144 = cons(_137, _143);
-  _x2c_gensym_static_initialize_0();
-  _x2c_gensym_static_initialize_1();
-  _x2c_gensym_static_initialize_2();
-  _x2c_gensym_static_initialize_3();
-  _x2c_gensym_static_initialize_4();
-  _x2c_gensym_static_initialize_5();
-  _x2c_gensym_static_initialize_6();
-  _x2c_gensym_static_initialize_7();
-  _x2c_gensym_static_initialize_8();
-  _x2c_gensym_static_initialize_9();
-  _x2c_gensym_static_initialize_10();
-  _x2c_gensym_static_initialize_11();
-  _x2c_gensym_static_initialize_12();
-  _x2c_gensym_static_initialize_13();
-  _x2c_gensym_static_initialize_14();
+  if(__188) return;
+  __188 = 1;
+  __28 = Symbol_var(377892);
+  __29 = String_new("List");
+  __30 = String_var(__29);
+  __31 = cons(__30, NULL);
+  __32 = List_var(__31);
+  __33 = Symbol_var(29272);
+  __34 = cons(__33, NULL);
+  __35 = List_var(__34);
+  __36 = cons(__35, NULL);
+  __37 = cons(__32, __36);
+  __38 = cons(__28, __37);
+  __39 = String_new("Symbol");
+  __40 = String_var(__39);
+  __41 = cons(__40, NULL);
+  __42 = Symbol_var(228262);
+  __43 = Symbol_var(213092);
+  __44 = cons(__43, NULL);
+  __45 = Symbol_var(26993);
+  __46 = String_new("Var_char");
+  __47 = String_var(__46);
+  __48 = String_new("x2c_var_update_i8");
+  __49 = String_var(__48);
+  __50 = cons(__49, NULL);
+  __51 = cons(__47, __50);
+  __52 = cons(__45, __51);
+  __53 = Symbol_var(1294430536);
+  __54 = cons(__53, __44);
+  __55 = String_new("x2c_var_update_schar");
+  __56 = String_var(__55);
+  __57 = cons(__56, NULL);
+  __58 = cons(__47, __57);
+  __59 = cons(__45, __58);
+  __60 = Symbol_var(1474468213064);
+  __61 = cons(__60, __44);
+  __62 = Symbol_var(30065);
+  __63 = String_new("Var_uchar");
+  __64 = String_var(__63);
+  __65 = String_new("x2c_var_update_u8");
+  __66 = String_var(__65);
+  __67 = cons(__66, NULL);
+  __68 = cons(__64, __67);
+  __69 = cons(__62, __68);
+  __70 = Symbol_var(40402088);
+  __71 = cons(__70, NULL);
+  __72 = Symbol_var(3453293);
+  __73 = String_new("Var_short");
+  __74 = String_var(__73);
+  __75 = String_new("x2c_var_update_i16");
+  __76 = String_var(__75);
+  __77 = cons(__76, NULL);
+  __78 = cons(__74, __77);
+  __79 = cons(__72, __78);
+  __80 = cons(__60, __71);
+  __81 = Symbol_var(3846509);
+  __82 = String_new("Var_ushort");
+  __83 = String_var(__82);
+  __84 = String_new("x2c_var_update_u16");
+  __85 = String_var(__84);
+  __86 = cons(__85, NULL);
+  __87 = cons(__83, __86);
+  __88 = cons(__81, __87);
+  __89 = Symbol_var(19368);
+  __90 = cons(__89, NULL);
+  __91 = Symbol_var(3453797);
+  __92 = String_new("Var_int");
+  __93 = String_var(__92);
+  __94 = String_new("x2c_var_update_i32");
+  __95 = String_var(__94);
+  __96 = cons(__95, NULL);
+  __97 = cons(__93, __96);
+  __98 = cons(__91, __97);
+  __99 = cons(__60, NULL);
+  __100 = Symbol_var(3847013);
+  __101 = String_new("Var_uint");
+  __102 = String_var(__101);
+  __103 = String_new("x2c_var_update_u32");
+  __104 = String_var(__103);
+  __105 = cons(__104, NULL);
+  __106 = cons(__102, __105);
+  __107 = cons(__100, __106);
+  __108 = Symbol_var(818062);
+  __109 = cons(__108, NULL);
+  __110 = String_new("Var_long");
+  __111 = String_var(__110);
+  __112 = String_new("x2c_var_update_long");
+  __113 = String_var(__112);
+  __114 = cons(__113, NULL);
+  __115 = cons(__111, __114);
+  __116 = cons(__108, __115);
+  __117 = cons(__60, __109);
+  __118 = Symbol_var(44858254);
+  __119 = String_new("Var_ulong");
+  __120 = String_var(__119);
+  __121 = String_new("x2c_var_update_ulong");
+  __122 = String_var(__121);
+  __123 = cons(__122, NULL);
+  __124 = cons(__120, __123);
+  __125 = cons(__118, __124);
+  __126 = cons(__108, __109);
+  __127 = Symbol_var(25983886);
+  __128 = String_new("Var_long_long");
+  __129 = String_var(__128);
+  __130 = String_new("x2c_var_update_long_long");
+  __131 = String_var(__130);
+  __132 = cons(__131, NULL);
+  __133 = cons(__129, __132);
+  __134 = cons(__127, __133);
+  __135 = cons(__60, __126);
+  __136 = Symbol_var(1435270030);
+  __137 = String_new("Var_ulong_long");
+  __138 = String_var(__137);
+  __139 = String_new("x2c_var_update_ulong_long");
+  __140 = String_var(__139);
+  __141 = cons(__140, NULL);
+  __142 = cons(__138, __141);
+  __143 = cons(__136, __142);
+  __144 = Symbol_var(13400168);
+  __145 = cons(__144, NULL);
+  __146 = Symbol_var(3355493);
+  __147 = String_new("Var_float");
+  __148 = String_var(__147);
+  __149 = String_new("x2c_var_update_f32");
+  __150 = String_var(__149);
+  __151 = cons(__150, NULL);
+  __152 = cons(__148, __151);
+  __153 = cons(__146, __152);
+  __154 = Symbol_var(301273866);
+  __155 = cons(__154, NULL);
+  __156 = Symbol_var(3356265);
+  __157 = String_new("Var_floating");
+  __158 = String_var(__157);
+  __159 = String_new("x2c_var_update_f64");
+  __160 = String_var(__159);
+  __161 = cons(__160, NULL);
+  __162 = cons(__158, __161);
+  __163 = cons(__156, __162);
+  __164 = cons(__108, __155);
+  __165 = Symbol_var(26071077642);
+  __166 = String_new("Var_long_double");
+  __167 = String_var(__166);
+  __168 = String_new("x2c_var_update_long_double");
+  __169 = String_var(__168);
+  __170 = cons(__169, NULL);
+  __171 = cons(__167, __170);
+  __172 = cons(__165, __171);
+  __173();
+  __174();
+  __175();
+  __176();
+  __177();
+  __178();
+  __179();
+  __180();
+  __181();
+  __182();
+  __183();
+  __184();
+  __185();
+  __186();
+  __187();
 }
 
 static Var List_car(List);
@@ -409,7 +409,7 @@ List Var_list(Var);
 Map native_scalar_types(void);
 
 Symbol _scalar_tag(Type type){
-  if(! _init_guard_) _file_init_();
+  if(! __188) __189();
   return Var_symbol(List_car(Var_list(Map_getindex(native_scalar_types(), List_var(type)))));
 }
 
@@ -418,17 +418,17 @@ List List_reverse(List);
 static int List_try_next(List, List *, Var *);
 
 List _scalar_key(Type type){
-  if(! _init_guard_) _file_init_();
-  List key = _10;
+  if(! __188) __189();
+  List key = __38;
   {
     Symbol word;
-    List _x2c_gensym_macro_object_1 = List_reverse(((List) type));
-    List _x2c_gensym_macro_cursor_1 = _x2c_gensym_macro_object_1;
-    Var _x2c_gensym_macro_cursor_output_1;
-    while(List_try_next(_x2c_gensym_macro_object_1, &(_x2c_gensym_macro_cursor_1), &(_x2c_gensym_macro_cursor_output_1))){
-      word = Var_symbol(_x2c_gensym_macro_cursor_output_1);
-      key = cons(_0, cons(_4, cons(List_var(({
-        Var _x2c_gensym_literal_part_0 = List_var(Macro_typed(_13, Symbol_var(word)));  cons(_14, cons(_x2c_gensym_literal_part_0, cons(List_var(key), NULL)));
+    List _107 = List_reverse(((List) type));
+    List _108 = _107;
+    Var _109;
+    while(List_try_next(_107, &(_108), &(_109))){
+      word = Var_symbol(_109);
+      key = cons(__28, cons(__32, cons(List_var(({
+        Var _116 = List_var(Macro_typed(__41, Symbol_var(word)));  cons(__42, cons(_116, cons(List_var(key), NULL)));
       }
       )), NULL)));
     }
@@ -448,15 +448,15 @@ Var Array_push(Array, Var);
 List Array_list_free(Array);
 
 List _scalar_access_rows(void){
-  if(! _init_guard_) _file_init_();
+  if(! __188) __189();
   Array rows = Array_new();
   {
     List entry;
-    List _x2c_gensym_macro_object_2 = List_sort(Map_list(native_scalar_types()));
-    List _x2c_gensym_macro_cursor_2 = _x2c_gensym_macro_object_2;
-    Var _x2c_gensym_macro_cursor_output_2;
-    while(List_try_next(_x2c_gensym_macro_object_2, &(_x2c_gensym_macro_cursor_2), &(_x2c_gensym_macro_cursor_output_2))){
-      entry = Var_list_payload(_x2c_gensym_macro_cursor_output_2);
+    List _113 = List_sort(Map_list(native_scalar_types()));
+    List _114 = _113;
+    Var _115;
+    while(List_try_next(_113, &(_114), &(_115))){
+      entry = Var_list_payload(_115);
       Array_push(rows, List_var(cons(List_car(entry), NULL)));
     }
 
@@ -465,214 +465,214 @@ List _scalar_access_rows(void){
 }
 
 Map native_scalar_types(void){
-  if(! _init_guard_) _file_init_();
-  return Map_update_n(Map_new(), 14, List_var(_16), List_var(_24), List_var(_26), List_var(_31), List_var(_33), List_var(_41), List_var(_43), List_var(_51), List_var(_52), List_var(_60), List_var(_62), List_var(_70), List_var(_71), List_var(_79), List_var(_81), List_var(_88), List_var(_89), List_var(_97), List_var(_98), List_var(_106), List_var(_107), List_var(_115), List_var(_117), List_var(_125), List_var(_127), List_var(_135), List_var(_136), List_var(_144));
+  if(! __188) __189();
+  return Map_update_n(Map_new(), 14, List_var(__44), List_var(__52), List_var(__54), List_var(__59), List_var(__61), List_var(__69), List_var(__71), List_var(__79), List_var(__80), List_var(__88), List_var(__90), List_var(__98), List_var(__99), List_var(__107), List_var(__109), List_var(__116), List_var(__117), List_var(__125), List_var(__126), List_var(__134), List_var(__135), List_var(__143), List_var(__145), List_var(__153), List_var(__155), List_var(__163), List_var(__164), List_var(__172));
 }
 
 Var Var_move_wide_to(Var, Scope *);
 
-static Var _x2c_gensym_macro__load_0(const void * _x2c_gensym_macro_bytes_0, Scope * _x2c_gensym_macro_owner_0){
-  char _x2c_gensym_macro_native_0;
-  memcpy(& _x2c_gensym_macro_native_0, _x2c_gensym_macro_bytes_0, sizeof _x2c_gensym_macro_native_0);
-  Var _x2c_gensym_macro_value_0 = char_var(_x2c_gensym_macro_native_0);
-  return Var_move_wide_to(_x2c_gensym_macro_value_0, _x2c_gensym_macro_owner_0);
+static Var __0(const void * _0, Scope * _1){
+  char _2;
+  memcpy(& _2, _0, sizeof _2);
+  Var _3 = char_var(_2);
+  return Var_move_wide_to(_3, _1);
 }
 
-static void _x2c_gensym_macro__store_0(void * _x2c_gensym_macro_bytes_1, Var _x2c_gensym_macro_value_1){
-  char _x2c_gensym_macro_native_1 = Var_char(Var_convert_at(_x2c_gensym_macro_value_1, 26993, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_0",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_0; })));
-  memcpy(_x2c_gensym_macro_bytes_1, & _x2c_gensym_macro_native_1, sizeof _x2c_gensym_macro_native_1);
+static void __1(void * _4, Var _5){
+  char _6 = Var_char(Var_convert_at(_5, 26993, ({ static const X2CErrorSite _146 = {.file = "../../lib/native-scalar-types.x",.function = "__1",.line = 127,.runtime = 1}; & _146; })));
+  memcpy(_4, & _6, sizeof _6);
 }
 
-static Var _x2c_gensym_macro__load_1(const void * _x2c_gensym_macro_bytes_2, Scope * _x2c_gensym_macro_owner_1){
-  double _x2c_gensym_macro_native_2;
-  memcpy(& _x2c_gensym_macro_native_2, _x2c_gensym_macro_bytes_2, sizeof _x2c_gensym_macro_native_2);
-  Var _x2c_gensym_macro_value_2 = double_var(_x2c_gensym_macro_native_2);
-  return Var_move_wide_to(_x2c_gensym_macro_value_2, _x2c_gensym_macro_owner_1);
+static Var __2(const void * _7, Scope * _8){
+  double _9;
+  memcpy(& _9, _7, sizeof _9);
+  Var _10 = double_var(_9);
+  return Var_move_wide_to(_10, _8);
 }
 
-static void _x2c_gensym_macro__store_1(void * _x2c_gensym_macro_bytes_3, Var _x2c_gensym_macro_value_3){
-  double _x2c_gensym_macro_native_3 = Var_floating(Var_convert_at(_x2c_gensym_macro_value_3, 3356265, ({ static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_1",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_1; })));
-  memcpy(_x2c_gensym_macro_bytes_3, & _x2c_gensym_macro_native_3, sizeof _x2c_gensym_macro_native_3);
+static void __3(void * _11, Var _12){
+  double _13 = Var_floating(Var_convert_at(_12, 3356265, ({ static const X2CErrorSite _147 = {.file = "../../lib/native-scalar-types.x",.function = "__3",.line = 127,.runtime = 1}; & _147; })));
+  memcpy(_11, & _13, sizeof _13);
 }
 
-static Var _x2c_gensym_macro__load_2(const void * _x2c_gensym_macro_bytes_4, Scope * _x2c_gensym_macro_owner_2){
-  float _x2c_gensym_macro_native_4;
-  memcpy(& _x2c_gensym_macro_native_4, _x2c_gensym_macro_bytes_4, sizeof _x2c_gensym_macro_native_4);
-  Var _x2c_gensym_macro_value_4 = float_var(_x2c_gensym_macro_native_4);
-  return Var_move_wide_to(_x2c_gensym_macro_value_4, _x2c_gensym_macro_owner_2);
+static Var __4(const void * _14, Scope * _15){
+  float _16;
+  memcpy(& _16, _14, sizeof _16);
+  Var _17 = float_var(_16);
+  return Var_move_wide_to(_17, _15);
 }
 
-static void _x2c_gensym_macro__store_2(void * _x2c_gensym_macro_bytes_5, Var _x2c_gensym_macro_value_5){
-  float _x2c_gensym_macro_native_5 = Var_float(Var_convert_at(_x2c_gensym_macro_value_5, 3355493, ({ static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_2",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_2; })));
-  memcpy(_x2c_gensym_macro_bytes_5, & _x2c_gensym_macro_native_5, sizeof _x2c_gensym_macro_native_5);
+static void __5(void * _18, Var _19){
+  float _20 = Var_float(Var_convert_at(_19, 3355493, ({ static const X2CErrorSite _148 = {.file = "../../lib/native-scalar-types.x",.function = "__5",.line = 127,.runtime = 1}; & _148; })));
+  memcpy(_18, & _20, sizeof _20);
 }
 
-static Var _x2c_gensym_macro__load_3(const void * _x2c_gensym_macro_bytes_6, Scope * _x2c_gensym_macro_owner_3){
-  int _x2c_gensym_macro_native_6;
-  memcpy(& _x2c_gensym_macro_native_6, _x2c_gensym_macro_bytes_6, sizeof _x2c_gensym_macro_native_6);
-  Var _x2c_gensym_macro_value_6 = int_var(_x2c_gensym_macro_native_6);
-  return Var_move_wide_to(_x2c_gensym_macro_value_6, _x2c_gensym_macro_owner_3);
+static Var __6(const void * _21, Scope * _22){
+  int _23;
+  memcpy(& _23, _21, sizeof _23);
+  Var _24 = int_var(_23);
+  return Var_move_wide_to(_24, _22);
 }
 
-static void _x2c_gensym_macro__store_3(void * _x2c_gensym_macro_bytes_7, Var _x2c_gensym_macro_value_7){
-  int _x2c_gensym_macro_native_7 = Var_int(Var_convert_at(_x2c_gensym_macro_value_7, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_3",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_3; })));
-  memcpy(_x2c_gensym_macro_bytes_7, & _x2c_gensym_macro_native_7, sizeof _x2c_gensym_macro_native_7);
+static void __7(void * _25, Var _26){
+  int _27 = Var_int(Var_convert_at(_26, 3453797, ({ static const X2CErrorSite _149 = {.file = "../../lib/native-scalar-types.x",.function = "__7",.line = 127,.runtime = 1}; & _149; })));
+  memcpy(_25, & _27, sizeof _27);
 }
 
-static Var _x2c_gensym_macro__load_4(const void * _x2c_gensym_macro_bytes_8, Scope * _x2c_gensym_macro_owner_4){
-  long _x2c_gensym_macro_native_8;
-  memcpy(& _x2c_gensym_macro_native_8, _x2c_gensym_macro_bytes_8, sizeof _x2c_gensym_macro_native_8);
-  Var _x2c_gensym_macro_value_8 = long_var(_x2c_gensym_macro_native_8);
-  return Var_move_wide_to(_x2c_gensym_macro_value_8, _x2c_gensym_macro_owner_4);
+static Var __8(const void * _28, Scope * _29){
+  long _30;
+  memcpy(& _30, _28, sizeof _30);
+  Var _31 = long_var(_30);
+  return Var_move_wide_to(_31, _29);
 }
 
-static void _x2c_gensym_macro__store_4(void * _x2c_gensym_macro_bytes_9, Var _x2c_gensym_macro_value_9){
-  long _x2c_gensym_macro_native_9 = Var_long_at(_x2c_gensym_macro_value_9, ({ static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_4",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_4; }));
-  memcpy(_x2c_gensym_macro_bytes_9, & _x2c_gensym_macro_native_9, sizeof _x2c_gensym_macro_native_9);
+static void __9(void * _32, Var _33){
+  long _34 = Var_long_at(_33, ({ static const X2CErrorSite _150 = {.file = "../../lib/native-scalar-types.x",.function = "__9",.line = 127,.runtime = 1}; & _150; }));
+  memcpy(_32, & _34, sizeof _34);
 }
 
-static Var _x2c_gensym_macro__load_5(const void * _x2c_gensym_macro_bytes_10, Scope * _x2c_gensym_macro_owner_5){
-  long double _x2c_gensym_macro_native_10;
-  memcpy(& _x2c_gensym_macro_native_10, _x2c_gensym_macro_bytes_10, sizeof _x2c_gensym_macro_native_10);
-  Var _x2c_gensym_macro_value_10 = Var_box_long_double(_x2c_gensym_macro_native_10);
-  return Var_move_wide_to(_x2c_gensym_macro_value_10, _x2c_gensym_macro_owner_5);
+static Var __10(const void * _35, Scope * _36){
+  long double _37;
+  memcpy(& _37, _35, sizeof _37);
+  Var _38 = Var_box_long_double(_37);
+  return Var_move_wide_to(_38, _36);
 }
 
-static void _x2c_gensym_macro__store_5(void * _x2c_gensym_macro_bytes_11, Var _x2c_gensym_macro_value_11){
-  long double _x2c_gensym_macro_native_11 = Var_long_double_at(_x2c_gensym_macro_value_11, ({ static const X2CErrorSite _x2c_gensym_error_site_5 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_5",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_5; }));
-  memcpy(_x2c_gensym_macro_bytes_11, & _x2c_gensym_macro_native_11, sizeof _x2c_gensym_macro_native_11);
+static void __11(void * _39, Var _40){
+  long double _41 = Var_long_double_at(_40, ({ static const X2CErrorSite _151 = {.file = "../../lib/native-scalar-types.x",.function = "__11",.line = 127,.runtime = 1}; & _151; }));
+  memcpy(_39, & _41, sizeof _41);
 }
 
-static Var _x2c_gensym_macro__load_6(const void * _x2c_gensym_macro_bytes_12, Scope * _x2c_gensym_macro_owner_6){
-  long long _x2c_gensym_macro_native_12;
-  memcpy(& _x2c_gensym_macro_native_12, _x2c_gensym_macro_bytes_12, sizeof _x2c_gensym_macro_native_12);
-  Var _x2c_gensym_macro_value_12 = Var_box_long_long(_x2c_gensym_macro_native_12);
-  return Var_move_wide_to(_x2c_gensym_macro_value_12, _x2c_gensym_macro_owner_6);
+static Var __12(const void * _42, Scope * _43){
+  long long _44;
+  memcpy(& _44, _42, sizeof _44);
+  Var _45 = Var_box_long_long(_44);
+  return Var_move_wide_to(_45, _43);
 }
 
-static void _x2c_gensym_macro__store_6(void * _x2c_gensym_macro_bytes_13, Var _x2c_gensym_macro_value_13){
-  long long _x2c_gensym_macro_native_13 = Var_long_long_at(_x2c_gensym_macro_value_13, ({ static const X2CErrorSite _x2c_gensym_error_site_6 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_6",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_6; }));
-  memcpy(_x2c_gensym_macro_bytes_13, & _x2c_gensym_macro_native_13, sizeof _x2c_gensym_macro_native_13);
+static void __13(void * _46, Var _47){
+  long long _48 = Var_long_long_at(_47, ({ static const X2CErrorSite _152 = {.file = "../../lib/native-scalar-types.x",.function = "__13",.line = 127,.runtime = 1}; & _152; }));
+  memcpy(_46, & _48, sizeof _48);
 }
 
-static Var _x2c_gensym_macro__load_7(const void * _x2c_gensym_macro_bytes_14, Scope * _x2c_gensym_macro_owner_7){
-  short _x2c_gensym_macro_native_14;
-  memcpy(& _x2c_gensym_macro_native_14, _x2c_gensym_macro_bytes_14, sizeof _x2c_gensym_macro_native_14);
-  Var _x2c_gensym_macro_value_14 = short_var(_x2c_gensym_macro_native_14);
-  return Var_move_wide_to(_x2c_gensym_macro_value_14, _x2c_gensym_macro_owner_7);
+static Var __14(const void * _49, Scope * _50){
+  short _51;
+  memcpy(& _51, _49, sizeof _51);
+  Var _52 = short_var(_51);
+  return Var_move_wide_to(_52, _50);
 }
 
-static void _x2c_gensym_macro__store_7(void * _x2c_gensym_macro_bytes_15, Var _x2c_gensym_macro_value_15){
-  short _x2c_gensym_macro_native_15 = Var_short(Var_convert_at(_x2c_gensym_macro_value_15, 3453293, ({ static const X2CErrorSite _x2c_gensym_error_site_7 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_7",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_7; })));
-  memcpy(_x2c_gensym_macro_bytes_15, & _x2c_gensym_macro_native_15, sizeof _x2c_gensym_macro_native_15);
+static void __15(void * _53, Var _54){
+  short _55 = Var_short(Var_convert_at(_54, 3453293, ({ static const X2CErrorSite _153 = {.file = "../../lib/native-scalar-types.x",.function = "__15",.line = 127,.runtime = 1}; & _153; })));
+  memcpy(_53, & _55, sizeof _55);
 }
 
-static Var _x2c_gensym_macro__load_8(const void * _x2c_gensym_macro_bytes_16, Scope * _x2c_gensym_macro_owner_8){
-  signed char _x2c_gensym_macro_native_16;
-  memcpy(& _x2c_gensym_macro_native_16, _x2c_gensym_macro_bytes_16, sizeof _x2c_gensym_macro_native_16);
-  Var _x2c_gensym_macro_value_16 = Var_new(26993, _x2c_gensym_macro_native_16);
-  return Var_move_wide_to(_x2c_gensym_macro_value_16, _x2c_gensym_macro_owner_8);
+static Var __16(const void * _56, Scope * _57){
+  signed char _58;
+  memcpy(& _58, _56, sizeof _58);
+  Var _59 = Var_new(26993, _58);
+  return Var_move_wide_to(_59, _57);
 }
 
-static void _x2c_gensym_macro__store_8(void * _x2c_gensym_macro_bytes_17, Var _x2c_gensym_macro_value_17){
-  signed char _x2c_gensym_macro_native_17 = Var_char(Var_convert_at(_x2c_gensym_macro_value_17, 26993, ({ static const X2CErrorSite _x2c_gensym_error_site_8 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_8",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_8; })));
-  memcpy(_x2c_gensym_macro_bytes_17, & _x2c_gensym_macro_native_17, sizeof _x2c_gensym_macro_native_17);
+static void __17(void * _60, Var _61){
+  signed char _62 = Var_char(Var_convert_at(_61, 26993, ({ static const X2CErrorSite _154 = {.file = "../../lib/native-scalar-types.x",.function = "__17",.line = 127,.runtime = 1}; & _154; })));
+  memcpy(_60, & _62, sizeof _62);
 }
 
-static Var _x2c_gensym_macro__load_9(const void * _x2c_gensym_macro_bytes_18, Scope * _x2c_gensym_macro_owner_9){
-  unsigned _x2c_gensym_macro_native_18;
-  memcpy(& _x2c_gensym_macro_native_18, _x2c_gensym_macro_bytes_18, sizeof _x2c_gensym_macro_native_18);
-  Var _x2c_gensym_macro_value_18 = unsigned_var(_x2c_gensym_macro_native_18);
-  return Var_move_wide_to(_x2c_gensym_macro_value_18, _x2c_gensym_macro_owner_9);
+static Var __18(const void * _63, Scope * _64){
+  unsigned _65;
+  memcpy(& _65, _63, sizeof _65);
+  Var _66 = unsigned_var(_65);
+  return Var_move_wide_to(_66, _64);
 }
 
-static void _x2c_gensym_macro__store_9(void * _x2c_gensym_macro_bytes_19, Var _x2c_gensym_macro_value_19){
-  unsigned _x2c_gensym_macro_native_19 = Var_uint(Var_convert_at(_x2c_gensym_macro_value_19, 3847013, ({ static const X2CErrorSite _x2c_gensym_error_site_9 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_9",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_9; })));
-  memcpy(_x2c_gensym_macro_bytes_19, & _x2c_gensym_macro_native_19, sizeof _x2c_gensym_macro_native_19);
+static void __19(void * _67, Var _68){
+  unsigned _69 = Var_uint(Var_convert_at(_68, 3847013, ({ static const X2CErrorSite _155 = {.file = "../../lib/native-scalar-types.x",.function = "__19",.line = 127,.runtime = 1}; & _155; })));
+  memcpy(_67, & _69, sizeof _69);
 }
 
-static Var _x2c_gensym_macro__load_10(const void * _x2c_gensym_macro_bytes_20, Scope * _x2c_gensym_macro_owner_10){
-  unsigned char _x2c_gensym_macro_native_20;
-  memcpy(& _x2c_gensym_macro_native_20, _x2c_gensym_macro_bytes_20, sizeof _x2c_gensym_macro_native_20);
-  Var _x2c_gensym_macro_value_20 = Var_new(30065, _x2c_gensym_macro_native_20);
-  return Var_move_wide_to(_x2c_gensym_macro_value_20, _x2c_gensym_macro_owner_10);
+static Var __20(const void * _70, Scope * _71){
+  unsigned char _72;
+  memcpy(& _72, _70, sizeof _72);
+  Var _73 = Var_new(30065, _72);
+  return Var_move_wide_to(_73, _71);
 }
 
-static void _x2c_gensym_macro__store_10(void * _x2c_gensym_macro_bytes_21, Var _x2c_gensym_macro_value_21){
-  unsigned char _x2c_gensym_macro_native_21 = Var_uchar(Var_convert_at(_x2c_gensym_macro_value_21, 30065, ({ static const X2CErrorSite _x2c_gensym_error_site_10 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_10",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_10; })));
-  memcpy(_x2c_gensym_macro_bytes_21, & _x2c_gensym_macro_native_21, sizeof _x2c_gensym_macro_native_21);
+static void __21(void * _74, Var _75){
+  unsigned char _76 = Var_uchar(Var_convert_at(_75, 30065, ({ static const X2CErrorSite _156 = {.file = "../../lib/native-scalar-types.x",.function = "__21",.line = 127,.runtime = 1}; & _156; })));
+  memcpy(_74, & _76, sizeof _76);
 }
 
-static Var _x2c_gensym_macro__load_11(const void * _x2c_gensym_macro_bytes_22, Scope * _x2c_gensym_macro_owner_11){
-  unsigned long _x2c_gensym_macro_native_22;
-  memcpy(& _x2c_gensym_macro_native_22, _x2c_gensym_macro_bytes_22, sizeof _x2c_gensym_macro_native_22);
-  Var _x2c_gensym_macro_value_22 = Var_box_ulong(_x2c_gensym_macro_native_22);
-  return Var_move_wide_to(_x2c_gensym_macro_value_22, _x2c_gensym_macro_owner_11);
+static Var __22(const void * _77, Scope * _78){
+  unsigned long _79;
+  memcpy(& _79, _77, sizeof _79);
+  Var _80 = Var_box_ulong(_79);
+  return Var_move_wide_to(_80, _78);
 }
 
-static void _x2c_gensym_macro__store_11(void * _x2c_gensym_macro_bytes_23, Var _x2c_gensym_macro_value_23){
-  unsigned long _x2c_gensym_macro_native_23 = Var_ulong_at(_x2c_gensym_macro_value_23, ({ static const X2CErrorSite _x2c_gensym_error_site_11 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_11",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_11; }));
-  memcpy(_x2c_gensym_macro_bytes_23, & _x2c_gensym_macro_native_23, sizeof _x2c_gensym_macro_native_23);
+static void __23(void * _81, Var _82){
+  unsigned long _83 = Var_ulong_at(_82, ({ static const X2CErrorSite _157 = {.file = "../../lib/native-scalar-types.x",.function = "__23",.line = 127,.runtime = 1}; & _157; }));
+  memcpy(_81, & _83, sizeof _83);
 }
 
-static Var _x2c_gensym_macro__load_12(const void * _x2c_gensym_macro_bytes_24, Scope * _x2c_gensym_macro_owner_12){
-  unsigned long long _x2c_gensym_macro_native_24;
-  memcpy(& _x2c_gensym_macro_native_24, _x2c_gensym_macro_bytes_24, sizeof _x2c_gensym_macro_native_24);
-  Var _x2c_gensym_macro_value_24 = Var_box_ulong_long(_x2c_gensym_macro_native_24);
-  return Var_move_wide_to(_x2c_gensym_macro_value_24, _x2c_gensym_macro_owner_12);
+static Var __24(const void * _84, Scope * _85){
+  unsigned long long _86;
+  memcpy(& _86, _84, sizeof _86);
+  Var _87 = Var_box_ulong_long(_86);
+  return Var_move_wide_to(_87, _85);
 }
 
-static void _x2c_gensym_macro__store_12(void * _x2c_gensym_macro_bytes_25, Var _x2c_gensym_macro_value_25){
-  unsigned long long _x2c_gensym_macro_native_25 = Var_ulong_long_at(_x2c_gensym_macro_value_25, ({ static const X2CErrorSite _x2c_gensym_error_site_12 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_12",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_12; }));
-  memcpy(_x2c_gensym_macro_bytes_25, & _x2c_gensym_macro_native_25, sizeof _x2c_gensym_macro_native_25);
+static void __25(void * _88, Var _89){
+  unsigned long long _90 = Var_ulong_long_at(_89, ({ static const X2CErrorSite _158 = {.file = "../../lib/native-scalar-types.x",.function = "__25",.line = 127,.runtime = 1}; & _158; }));
+  memcpy(_88, & _90, sizeof _90);
 }
 
-static Var _x2c_gensym_macro__load_13(const void * _x2c_gensym_macro_bytes_26, Scope * _x2c_gensym_macro_owner_13){
-  unsigned short _x2c_gensym_macro_native_26;
-  memcpy(& _x2c_gensym_macro_native_26, _x2c_gensym_macro_bytes_26, sizeof _x2c_gensym_macro_native_26);
-  Var _x2c_gensym_macro_value_26 = Var_new(3846509, _x2c_gensym_macro_native_26);
-  return Var_move_wide_to(_x2c_gensym_macro_value_26, _x2c_gensym_macro_owner_13);
+static Var __26(const void * _91, Scope * _92){
+  unsigned short _93;
+  memcpy(& _93, _91, sizeof _93);
+  Var _94 = Var_new(3846509, _93);
+  return Var_move_wide_to(_94, _92);
 }
 
-static void _x2c_gensym_macro__store_13(void * _x2c_gensym_macro_bytes_27, Var _x2c_gensym_macro_value_27){
-  unsigned short _x2c_gensym_macro_native_27 = Var_ushort(Var_convert_at(_x2c_gensym_macro_value_27, 3846509, ({ static const X2CErrorSite _x2c_gensym_error_site_13 = {.file = "../../lib/native-scalar-types.x",.function = "_x2c_gensym_macro__store_13",.line = 127,.runtime = 1}; & _x2c_gensym_error_site_13; })));
-  memcpy(_x2c_gensym_macro_bytes_27, & _x2c_gensym_macro_native_27, sizeof _x2c_gensym_macro_native_27);
+static void __27(void * _95, Var _96){
+  unsigned short _97 = Var_ushort(Var_convert_at(_96, 3846509, ({ static const X2CErrorSite _159 = {.file = "../../lib/native-scalar-types.x",.function = "__27",.line = 127,.runtime = 1}; & _159; })));
+  memcpy(_95, & _97, sizeof _97);
 }
 
 Var Map_getdefault(Map, Var, Var);
 
 NativeScalarAccess native_scalar_access(List exact_type){
-  if(! _init_guard_) _file_init_();
+  if(! __188) __189();
   return Var_pointer(Map_getdefault(native_scalars, List_var(exact_type), Var_null()));
 }
 
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_0_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_0
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_1_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_1
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_2_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_2
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_3_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_3
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_4_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_4
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_5_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_5
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_6_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_6
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_7_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_7
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_8_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_8
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_9_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_9
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_10_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_10
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_11_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_11
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_12_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_12
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_13_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_13
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_14_expanded
-#undef _x2c_gensym_initializer_choice_A5BC2A2E_14
+#undef __10314495511800925280
+#undef __13721761986401465313
+#undef __10314496611312553491
+#undef __13721760886889837102
+#undef __10314497710824181702
+#undef __13721759787378208891
+#undef __10314498810335809913
+#undef __13721758687866580680
+#undef __10314499909847438124
+#undef __13721766384447978157
+#undef __10314501009359066335
+#undef __13721765284936349946
+#undef __10314502108870694546
+#undef __13721764185424721735
+#undef __10314503208382322757
+#undef __13721763085913093524
+#undef __10314504307893950968
+#undef __13721753190308439625
+#undef __10314505407405579179
+#undef __13721752090796811414
+#undef __17582184907764814800
+#undef __15555003012398995441
+#undef __17582186007276443011
+#undef __15555001912887367230
+#undef __17582187106788071222
+#undef __15555000813375739019
+#undef __17582188206299699433
+#undef __15554999713864110808
+#undef __17582189305811327644
+#undef __15555007410445508285

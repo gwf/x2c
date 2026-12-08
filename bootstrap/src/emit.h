@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xA506BF2E__
-#define __GUARD_0xA506BF2E__
+#ifndef __16454129539462180638
+#define __16454129539462180638
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -19,4 +19,4 @@ Array Compiler_emit(Compiler c, List ast, Map cache_bindings);
 List Compiler_render_placed(Compiler c, List code, Map held);
 
 
-#endif /* __GUARD_0xA506BF2E__ */
+#endif /* __16454129539462180638 */

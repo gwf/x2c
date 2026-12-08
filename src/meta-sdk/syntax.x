@@ -193,18 +193,20 @@ List x2c_binding_for(Var key, String role) {
     int exported = 0;
     if (c.enclosing(<function>) ~= %(function ?(Type type) *))
       exported = type.is_inline() && !type.is_static();
-    String spelling = exported
-      ? c.stable_global(%("meta-binding" $(Compiler.portable_path(
-          c.canonical_path(c.filename))) $key).repr())
-      : c.fresh_global();
-    if (exported) c.names.issued++;
+    String spelling;
+    if (exported) {
+      String owner = Compiler.portable_path(c.canonical_path(c.filename));
+      spelling = c.stable_global(%("meta-binding" $owner $key).repr());
+      c.names.issued++;
+    }
+    else spelling = c.fresh_global();
     binding = c.sym.introduce(spelling);
   }
   return binding;
 }
 
-/** Allocates a file-scope helper. An external inline helper supplies a
-    unit-specific role; repeated uses of that role get distinct names. */
+/* An external inline helper supplies a unit-specific role. Repeated uses
+   of that role get distinct names. */
 List _x2c_binding_global(String stable_role) {
   Compiler c = active.expander;
   if (!stable_role) return c.sym.introduce(c.fresh_global());
@@ -223,7 +225,6 @@ List Compiler.local_binding_for(Compiler c, Var key) {
   return binding;
 }
 
-/** The local binding a lowering and its emitter share for `key`. */
 List _x2c_local_binding_for(Var key) =>
   active.expander.local_binding_for(key);
 

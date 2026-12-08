@@ -2,9 +2,9 @@
 
 #pragma once
 
-#ifndef __GUARD_0x2BD7DF9B__
-#define __GUARD_0x2BD7DF9B__
+#ifndef __10343058043951678905
+#define __10343058043951678905
 
 #include "common.h"
 
-#endif /* __GUARD_0x2BD7DF9B__ */
+#endif /* __10343058043951678905 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x14EFA7BC__
-#define __GUARD_0x14EFA7BC__
+#ifndef __17467813409665071926
+#define __17467813409665071926
 
 #include "private-keywords.h"
 #include "x2c.h"
@@ -58,4 +58,4 @@ JsonBool Var_jsonbool(Var value);
 String JsonBool_str(JsonBool value);
 
 
-#endif /* __GUARD_0x14EFA7BC__ */
+#endif /* __17467813409665071926 */

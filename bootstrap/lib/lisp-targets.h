@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xC264EBCF__
-#define __GUARD_0xC264EBCF__
+#ifndef __17468376714204305907
+#define __17468376714204305907
 
 #include "x2c.h"
 #include "args.h"
@@ -86,4 +86,4 @@ Var lisp_fold_items(Func callback, Var initial, Var items);
 Map lisp_native_targets(void);
 
 
-#endif /* __GUARD_0xC264EBCF__ */
+#endif /* __17468376714204305907 */

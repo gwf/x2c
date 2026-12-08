@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x23637011__
-#define __GUARD_0x23637011__
+#ifndef __11518271520836431005
+#define __11518271520836431005
 
 #include "error-macros.h"
 #include "symbol.h"
@@ -87,4 +87,4 @@ int scan_utf8_length(const unsigned char * s);
 void scan_next_line_col(char * s, int n, int * line, int * col);
 
 
-#endif /* __GUARD_0x23637011__ */
+#endif /* __11518271520836431005 */

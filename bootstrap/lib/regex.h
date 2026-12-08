@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x17DF8B07__
-#define __GUARD_0x17DF8B07__
+#ifndef __15423045512402537311
+#define __15423045512402537311
 
 #include "x2c.h"
 typedef struct _RegexNode * _RegexNode;
@@ -19,25 +19,25 @@ typedef struct Regex{
 
 Regex Regex_alloc(void);
 
-void Regex_free(Regex value);
+void Regex_free(Regex _0);
 
-void Regex_cleanup(Regex value);
+void Regex_cleanup(Regex _0);
 
-Var Regex_var(Regex value);
+Var Regex_var(Regex _0);
 
-Regex Var_regex(Var value);
+Regex Var_regex(Var _1);
 
-int Regex_equal(Regex left, Regex right);
+int Regex_equal(Regex _2, Regex _3);
 
-unsigned Regex_hash(Regex value);
+unsigned Regex_hash(Regex _4);
 
-Buffer Regex_write_str(Regex value, Buffer out);
+Buffer Regex_write_str(Regex _5, Buffer _6);
 
-String Regex_str(Regex value);
+String Regex_str(Regex _7);
 
-Buffer Regex_write_repr(Regex value, Buffer out);
+Buffer Regex_write_repr(Regex _8, Buffer _9);
 
-String Regex_repr(Regex value);
+String Regex_repr(Regex _10);
 
 Regex Var_regex(Var value);
 
@@ -90,4 +90,4 @@ RegexCapture Var_regexcapture(Var v);
 RegexMatch Var_regexmatch(Var value);
 
 
-#endif /* __GUARD_0x17DF8B07__ */
+#endif /* __15423045512402537311 */

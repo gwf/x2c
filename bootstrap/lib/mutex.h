@@ -2,13 +2,13 @@
 
 #pragma once
 
-#ifndef __GUARD_0x2B651E3F__
-#define __GUARD_0x2B651E3F__
+#ifndef __10409910548325193251
+#define __10409910548325193251
 
 #include "error-macros.h"
 #include "cleanup.h"
 #include "common.h"
-void Mutex_cleanup(Mutex _x2c_gensym_macro_value_0);
+void Mutex_cleanup(Mutex _0);
 
 void Mutex_recursive_initialize(pthread_mutex_t * mutex, const char * failure);
 
@@ -27,4 +27,4 @@ void Mutex_unlock(Mutex mutex);
 void Mutex_free(Mutex mutex);
 
 
-#endif /* __GUARD_0x2B651E3F__ */
+#endif /* __10409910548325193251 */

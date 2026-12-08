@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x8374A72E__
-#define __GUARD_0x8374A72E__
+#ifndef __14002847079539061090
+#define __14002847079539061090
 
 #include "x2c.h"
 #include "private-keywords.h"
@@ -213,4 +213,4 @@ List Compiler_alias_expression(Compiler c);
 List Compiler_named_alias_expression(Compiler c, String name);
 
 
-#endif /* __GUARD_0x8374A72E__ */
+#endif /* __14002847079539061090 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xDBB8A4A6__
-#define __GUARD_0xDBB8A4A6__
+#ifndef __15982243889105137014
+#define __15982243889105137014
 
 #include "x2c.h"
 #include "frontend.h"
@@ -20,4 +20,4 @@ void Frontend_prepare_meta(Frontend f, List inputs);
 Token Compiler_next_file_scope(Tokenizer tokens, int * depth);
 
 
-#endif /* __GUARD_0xDBB8A4A6__ */
+#endif /* __15982243889105137014 */

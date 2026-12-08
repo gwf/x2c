@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x054CF995__
-#define __GUARD_0x054CF995__
+#ifndef __12572047367357364411
+#define __12572047367357364411
 
 #include "x2c.h"
 #include "path.h"
@@ -16,25 +16,25 @@ SourceView SourceView_new(void);
 
 SourceView SourceView_alloc(void);
 
-void SourceView_free(SourceView value);
+void SourceView_free(SourceView _0);
 
-void SourceView_cleanup(SourceView value);
+void SourceView_cleanup(SourceView _0);
 
-Var SourceView_var(SourceView value);
+Var SourceView_var(SourceView _0);
 
-SourceView Var_sourceview(Var value);
+SourceView Var_sourceview(Var _2);
 
-int SourceView_equal(SourceView left, SourceView right);
+int SourceView_equal(SourceView _3, SourceView _4);
 
-unsigned SourceView_hash(SourceView value);
+unsigned SourceView_hash(SourceView _5);
 
-Buffer SourceView_write_str(SourceView value, Buffer out);
+Buffer SourceView_write_str(SourceView _6, Buffer _7);
 
-String SourceView_str(SourceView value);
+String SourceView_str(SourceView _8);
 
-Buffer SourceView_write_repr(SourceView value, Buffer out);
+Buffer SourceView_write_repr(SourceView _9, Buffer _10);
 
-String SourceView_repr(SourceView value);
+String SourceView_repr(SourceView _11);
 
 void SourceView_init(SourceView sources);
 
@@ -51,4 +51,4 @@ String SourceView_read_text(SourceView s, String path);
 int SourceView_read(SourceView sources, String path, String volatile * text);
 
 
-#endif /* __GUARD_0x054CF995__ */
+#endif /* __12572047367357364411 */

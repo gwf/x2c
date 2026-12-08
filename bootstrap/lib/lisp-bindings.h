@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x4420A8A1__
-#define __GUARD_0x4420A8A1__
+#ifndef __13799302180205365537
+#define __13799302180205365537
 
 #include "meta.h"
 #include "compiler-meta.h"
@@ -13,4 +13,4 @@ extern _Thread_local Lisp x2c_lisp_active;
 Lisp x2c_lisp_exchange(Lisp lisp);
 
 
-#endif /* __GUARD_0x4420A8A1__ */
+#endif /* __13799302180205365537 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x2D33392F__
-#define __GUARD_0x2D33392F__
+#ifndef __15570377150830228227
+#define __15570377150830228227
 
 #include "x2c.h"
 #include "datum-reader.h"
@@ -27,4 +27,4 @@ int String_read_datum(String text, unsigned * cursor, Var * out);
 List Var_independent_data_problem(Var value, Map marks);
 
 
-#endif /* __GUARD_0x2D33392F__ */
+#endif /* __15570377150830228227 */

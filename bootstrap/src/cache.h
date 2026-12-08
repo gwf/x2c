@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x3471B3E1__
-#define __GUARD_0x3471B3E1__
+#ifndef __13752936990212421023
+#define __13752936990212421023
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -20,7 +20,7 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <assert.h>
-List Compiler_setup_cache_init(Compiler c, List header, List source, String prefix, String guard_name, String initializer_name);
+List Compiler_setup_cache_init(Compiler c, List header, List source);
 
 List Compiler_zero_initializer(Compiler c, List value);
 
@@ -29,4 +29,4 @@ List Compiler_initialization_guard(Compiler c, List guard);
 List Compiler_without_const(List specifiers);
 
 
-#endif /* __GUARD_0x3471B3E1__ */
+#endif /* __13752936990212421023 */

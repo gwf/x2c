@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x253CBCE6__
-#define __GUARD_0x253CBCE6__
+#ifndef __11027071716181467560
+#define __11027071716181467560
 
 #include "diff.h"
 #include "system-macros.h"
@@ -22,4 +22,4 @@ void Test_skip(String reason);
 int Test_main(int argc, char * * argv);
 
 
-#endif /* __GUARD_0x253CBCE6__ */
+#endif /* __11027071716181467560 */

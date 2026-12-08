@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xB2B44E94__
-#define __GUARD_0xB2B44E94__
+#ifndef __11289885750278570854
+#define __11289885750278570854
 
 #include "error-macros.h"
 #include "cleanup.h"
@@ -18,7 +18,7 @@ typedef struct Buffer{
 }
 * Buffer;
 
-void Buffer_cleanup(Buffer _x2c_gensym_macro_value_0);
+void Buffer_cleanup(Buffer _0);
 
 Buffer Buffer_write(Buffer buf, const char * text);
 
@@ -77,4 +77,4 @@ void Buffer_move_to(Buffer buf, Scope * scope);
 void Buffer_free(Buffer buf);
 
 
-#endif /* __GUARD_0xB2B44E94__ */
+#endif /* __11289885750278570854 */

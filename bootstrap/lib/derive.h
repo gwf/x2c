@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x48BEEBBB__
-#define __GUARD_0x48BEEBBB__
+#ifndef __10614364846892456851
+#define __10614364846892456851
 
 #include "meta.h"
 #include "json.h"
@@ -15,4 +15,4 @@ int x2c_derive_key_compare(Var a, Var b);
 List _derive_list(List expressions);
 
 
-#endif /* __GUARD_0x48BEEBBB__ */
+#endif /* __10614364846892456851 */

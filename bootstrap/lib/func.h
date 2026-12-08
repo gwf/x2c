@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x8971C0EF__
-#define __GUARD_0x8971C0EF__
+#ifndef __16488267130306379681
+#define __16488267130306379681
 
 #include "common.h"
 #include "var/var.h"
@@ -110,4 +110,4 @@ Var Func_var(Func function);
 Func Var_func(Var v);
 
 
-#endif /* __GUARD_0x8971C0EF__ */
+#endif /* __16488267130306379681 */

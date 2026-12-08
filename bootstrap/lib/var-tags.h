@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x874D0B13__
-#define __GUARD_0x874D0B13__
+#ifndef __17801046864544082477
+#define __17801046864544082477
 
 #include "compiler-meta.h"
 #include "native-scalar-types.h"
@@ -74,4 +74,4 @@ int _tag_descriptor(List row);
 Symbol _tag_kind(List row);
 
 
-#endif /* __GUARD_0x874D0B13__ */
+#endif /* __17801046864544082477 */

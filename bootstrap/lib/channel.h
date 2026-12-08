@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xF74C1343__
-#define __GUARD_0xF74C1343__
+#ifndef __12047821534347283199
+#define __12047821534347283199
 
 #include "common.h"
 #include "buffer.h"
@@ -29,7 +29,7 @@ typedef struct ChannelCase{
 }
 ChannelCase;
 
-void Channel_cleanup(Channel _x2c_gensym_macro_value_0);
+void Channel_cleanup(Channel _0);
 
 Channel Channel_new(Var type, Var capacity);
 
@@ -66,4 +66,4 @@ Symbol Channel_try_receive(Channel c, Var * out);
 int Channel_select(ChannelCase * cases, int count, long long timeout_ms);
 
 
-#endif /* __GUARD_0xF74C1343__ */
+#endif /* __12047821534347283199 */

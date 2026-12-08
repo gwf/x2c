@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xBE5DFB69__
-#define __GUARD_0xBE5DFB69__
+#ifndef __11261974607332613663
+#define __11261974607332613663
 
 #include "cleanup.h"
 #include "meta.h"
@@ -20,4 +20,4 @@ FfiBoundary FfiBoundary_begin(void);
 void FfiBoundary_reraise(FfiBoundary * boundary);
 
 
-#endif /* __GUARD_0xBE5DFB69__ */
+#endif /* __11261974607332613663 */

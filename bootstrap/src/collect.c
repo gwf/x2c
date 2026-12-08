@@ -1,50 +1,50 @@
-#define _x2c_gensym_initializer_choice_AB859D04_0_expanded(_x2c_gensym_static_input_0) static void _x2c_gensym_static_initialize_0(void){\
-  _x2c_gensym_static_input_0;\
+#define __12591067526935761986(_1466) static void __462(void){\
+  _1466;\
 }
-#define _x2c_gensym_initializer_choice_AB859D04_0(_x2c_gensym_static_input_0) _x2c_gensym_initializer_choice_AB859D04_0_expanded(_x2c_gensym_static_input_0)
-#define _x2c_gensym_initializer_choice_AB859D04_1_expanded(_x2c_gensym_static_input_1) static void _x2c_gensym_static_initialize_1(void){\
-  _x2c_gensym_static_input_1;\
+#define __11589778409662305887(_1466) __12591067526935761986(_1466)
+#define __12591066427424133775(_1467) static void __463(void){\
+  _1467;\
 }
-#define _x2c_gensym_initializer_choice_AB859D04_1(_x2c_gensym_static_input_1) _x2c_gensym_initializer_choice_AB859D04_1_expanded(_x2c_gensym_static_input_1)
-#define _x2c_gensym_initializer_choice_AB859D04_2_expanded(_x2c_gensym_static_input_2) static void _x2c_gensym_static_initialize_2(void){\
-  _x2c_gensym_static_input_2;\
+#define __11589779509173934098(_1467) __12591066427424133775(_1467)
+#define __12591065327912505564(_1468) static void __464(void){\
+  _1468;\
 }
-#define _x2c_gensym_initializer_choice_AB859D04_2(_x2c_gensym_static_input_2) _x2c_gensym_initializer_choice_AB859D04_2_expanded(_x2c_gensym_static_input_2)
-#define _x2c_gensym_initializer_choice_AB859D04_3_expanded(_x2c_gensym_static_input_3) static void _x2c_gensym_static_initialize_3(void){\
-  _x2c_gensym_static_input_3;\
+#define __11589780608685562309(_1468) __12591065327912505564(_1468)
+#define __12591073024493903041(_1469) static void __465(void){\
+  _1469;\
 }
-#define _x2c_gensym_initializer_choice_AB859D04_3(_x2c_gensym_static_input_3) _x2c_gensym_initializer_choice_AB859D04_3_expanded(_x2c_gensym_static_input_3)
-#define _x2c_gensym_initializer_choice_AB859D04_4_expanded(_x2c_gensym_static_input_4) static void _x2c_gensym_static_initialize_4(void){\
-  _x2c_gensym_static_input_4;\
+#define __11589781708197190520(_1469) __12591073024493903041(_1469)
+#define __12591071924982274830(_1470) static void __466(void){\
+  _1470;\
 }
-#define _x2c_gensym_initializer_choice_AB859D04_4(_x2c_gensym_static_input_4) _x2c_gensym_initializer_choice_AB859D04_4_expanded(_x2c_gensym_static_input_4)
-#define _x2c_gensym_initializer_choice_AB859D04_5_expanded(_x2c_gensym_static_input_5) static void _x2c_gensym_static_initialize_5(void){\
-  _x2c_gensym_static_input_5;\
+#define __11589782807708818731(_1470) __12591071924982274830(_1470)
+#define __12603464520541381086(_1471) static void __467(void){\
+  _1471;\
 }
-#define _x2c_gensym_initializer_choice_AB859D04_5(_x2c_gensym_static_input_5) _x2c_gensym_initializer_choice_AB859D04_5_expanded(_x2c_gensym_static_input_5)
-#define _x2c_gensym_initializer_choice_AB859D04_6_expanded(_x2c_gensym_static_input_6) static void _x2c_gensym_static_initialize_6(void){\
-  _x2c_gensym_static_input_6;\
+#define __11604156723221582759(_1471) __12603464520541381086(_1471)
+#define __12603465620053009297(_1472) static void __468(void){\
+  _1472;\
 }
-#define _x2c_gensym_initializer_choice_AB859D04_6(_x2c_gensym_static_input_6) _x2c_gensym_initializer_choice_AB859D04_6_expanded(_x2c_gensym_static_input_6)
-#define _x2c_gensym_initializer_choice_AB859D04_7_expanded(_x2c_gensym_static_input_7) static void _x2c_gensym_static_initialize_7(void){\
-  _x2c_gensym_static_input_7;\
+#define __11604155623709954548(_1472) __12603465620053009297(_1472)
+#define __12603462321518124664(_1473) static void __469(void){\
+  _1473;\
 }
-#define _x2c_gensym_initializer_choice_AB859D04_7(_x2c_gensym_static_input_7) _x2c_gensym_initializer_choice_AB859D04_7_expanded(_x2c_gensym_static_input_7)
-#define _x2c_gensym_initializer_choice_AB859D04_8_expanded(_x2c_gensym_static_input_8) static void _x2c_gensym_static_initialize_8(void){\
-  _x2c_gensym_static_input_8;\
+#define __11604158922244839181(_1473) __12603462321518124664(_1473)
+#define __12603463421029752875(_1474) static void __470(void){\
+  _1474;\
 }
-#define _x2c_gensym_initializer_choice_AB859D04_8(_x2c_gensym_static_input_8) _x2c_gensym_initializer_choice_AB859D04_8_expanded(_x2c_gensym_static_input_8)
-#define _x2c_gensym_initializer_choice_AB859D04_9_expanded(_x2c_gensym_static_input_9) static void _x2c_gensym_static_initialize_9(void){\
-  _x2c_gensym_static_input_9;\
+#define __11604157822733210970(_1474) __12603463421029752875(_1474)
+#define __12603468918587893930(_1475) static void __471(void){\
+  _1475;\
 }
-#define _x2c_gensym_initializer_choice_AB859D04_9(_x2c_gensym_static_input_9) _x2c_gensym_initializer_choice_AB859D04_9_expanded(_x2c_gensym_static_input_9)
-#define _x2c_gensym_initializer_choice_AB859D04_10_expanded(_x2c_gensym_static_input_10) static void _x2c_gensym_static_initialize_10(void){\
-  _x2c_gensym_static_input_10;\
+#define __11604152325175069915(_1475) __12603468918587893930(_1475)
+#define __12603470018099522141(_1476) static void __472(void){\
+  _1476;\
 }
-#define _x2c_gensym_initializer_choice_AB859D04_10(_x2c_gensym_static_input_10) _x2c_gensym_initializer_choice_AB859D04_10_expanded(_x2c_gensym_static_input_10)
+#define __11604151225663441704(_1476) __12603470018099522141(_1476)
 /* auto-generated by x2c.  Do not edit! */
 
-#define __GUARD_0x754B0EA4__
+#define __12334306691403543646
 #include "x2c.h"
 
 #include "compiler/compiler.h"
@@ -61,43 +61,43 @@
 #include <unistd.h>
 static Scope process_cache_scope;
 
-static List _348, _347, _317, _315, _311, _310, _307, _306, _305, _303, _302, _300, _299, _298, _297, _294, _293, _291, _290, _282, _281, _280, _279, _278, _277, _275, _274, _273, _272, _267, _266, _265, _264, _263, _261, _260, _259, _258, _255, _254, _252, _251, _250, _249, _248, _246, _245, _243, _242, _241, _240, _239, _238, _237, _236, _235, _234, _233, _232, _231, _230, _223, _222, _221, _220, _214, _213, _211, _210, _209, _207, _205, _204, _203, _197, _196, _194, _180, _179, _177, _176, _175, _174, _171, _170, _169, _167, _166, _165, _164, _159, _156, _152, _151, _149, _146, _145, _138, _136, _134, _131, _130, _127, _126, _124, _123, _119, _118, _116, _115, _114, _110, _109, _106, _93, _86, _85, _84, _83, _82, _81, _80, _79, _78, _77, _76, _75, _74, _73, _72, _41, _40, _39, _38, _2;
+static List __461, __460, __430, __428, __424, __423, __420, __419, __418, __416, __415, __413, __412, __411, __410, __407, __406, __404, __403, __395, __394, __393, __392, __391, __390, __388, __387, __386, __385, __380, __379, __378, __377, __376, __374, __373, __372, __371, __368, __367, __365, __364, __363, __362, __361, __359, __358, __356, __355, __354, __353, __352, __351, __350, __349, __348, __347, __346, __345, __344, __343, __336, __335, __334, __333, __327, __326, __324, __323, __322, __320, __318, __317, __316, __310, __309, __307, __292, __291, __289, __288, __287, __286, __283, __282, __281, __279, __278, __277, __276, __271, __268, __264, __263, __261, __258, __257, __250, __248, __246, __243, __242, __239, __238, __236, __235, __231, __230, __228, __227, __226, __222, __221, __218, __205, __198, __197, __196, __195, __194, __193, __192, __191, __190, __189, __188, __187, __186, __185, __184, __153, __152, __151, __150, __114;
 
-static String _345, _343, _341, _339, _337, _335, _333, _331, _329, _327, _325, _323, _321, _319, _288, _287, _286, _285, _284, _283, _225, _224, _219, _218, _217, _216, _215, _193, _192, _191, _190, _189, _188, _187, _186, _185, _184, _183, _182, _157, _154, _153, _132, _128, _120, _104, _103, _102, _101, _100, _99, _98, _97, _96, _95, _94, _90, _89, _88, _70, _68, _66, _64, _62, _60, _58, _56, _54, _52, _50, _48, _46, _44, _42, _31, _29, _28, _27, _26, _25, _24, _23, _22, _21, _20, _19, _18, _17, _16, _15, _14, _13, _12, _11, _10, _9, _8, _7, _6, _5, _4, _3, _0;
+static String __458, __456, __454, __452, __450, __448, __446, __444, __442, __440, __438, __436, __434, __432, __401, __400, __399, __398, __397, __396, __338, __337, __332, __331, __330, __329, __328, __306, __305, __304, __303, __302, __301, __300, __299, __298, __297, __296, __295, __294, __269, __266, __265, __244, __240, __232, __216, __215, __214, __213, __212, __211, __210, __209, __208, __207, __206, __202, __201, __200, __182, __180, __178, __176, __174, __172, __170, __168, __166, __164, __162, __160, __158, __156, __154, __143, __141, __140, __139, __138, __137, __136, __135, __134, __133, __132, __131, __130, __129, __128, __127, __126, __125, __124, __123, __122, __121, __120, __119, __118, __117, __116, __115, __112;
 
-static Var _346, _344, _342, _340, _338, _336, _334, _332, _330, _328, _326, _324, _322, _320, _318, _316, _314, _313, _312, _309, _308, _304, _301, _296, _295, _292, _289, _276, _271, _270, _269, _268, _262, _257, _256, _253, _247, _244, _229, _228, _227, _226, _212, _208, _206, _202, _201, _200, _199, _198, _195, _181, _178, _173, _172, _168, _163, _162, _161, _160, _158, _155, _150, _148, _147, _144, _143, _142, _141, _140, _139, _137, _135, _133, _129, _125, _122, _121, _117, _113, _112, _111, _108, _107, _105, _92, _91, _87, _71, _69, _67, _65, _63, _61, _59, _57, _55, _53, _51, _49, _47, _45, _43, _37, _36, _35, _34, _33, _32, _30, _1;
+static Var __459, __457, __455, __453, __451, __449, __447, __445, __443, __441, __439, __437, __435, __433, __431, __429, __427, __426, __425, __422, __421, __417, __414, __409, __408, __405, __402, __389, __384, __383, __382, __381, __375, __370, __369, __366, __360, __357, __342, __341, __340, __339, __325, __321, __319, __315, __314, __313, __312, __311, __308, __293, __290, __285, __284, __280, __275, __274, __273, __272, __270, __267, __262, __260, __259, __256, __255, __254, __253, __252, __251, __249, __247, __245, __241, __237, __234, __233, __229, __225, __224, __223, __220, __219, __217, __204, __203, __199, __183, __181, __179, __177, __175, __173, __171, __169, __167, __165, __163, __161, __159, __157, __155, __149, __148, __147, __146, __145, __144, __142, __113;
 
-static int _init_guard_ = 0;
+static int __473 = 0;
 
-__attribute__((constructor, noinline, cold)) static void _file_init_(void);
+__attribute__((constructor, noinline, cold)) static void __474(void);
 
 #include "exception.h"
 
 
 
 
-_x2c_gensym_initializer_choice_AB859D04_0((process_cache_scope = NULL))
+__11589778409662305887((process_cache_scope = NULL))
 static Map provisional_entries;
 
-_x2c_gensym_initializer_choice_AB859D04_1((provisional_entries = NULL))
+__11589779509173934098((provisional_entries = NULL))
 static Map cold_providers;
 
-_x2c_gensym_initializer_choice_AB859D04_2((cold_providers = NULL))
+__11589780608685562309((cold_providers = NULL))
 static Map declared_functions;
 
-_x2c_gensym_initializer_choice_AB859D04_3((declared_functions = NULL))
+__11589781708197190520((declared_functions = NULL))
 static Map source_hashes;
 
-_x2c_gensym_initializer_choice_AB859D04_4((source_hashes = NULL))
+__11589782807708818731((source_hashes = NULL))
 static Map linked_providers;
 
-_x2c_gensym_initializer_choice_AB859D04_5((linked_providers = NULL))
+__11604156723221582759((linked_providers = NULL))
 static Map linked_records;
 
-_x2c_gensym_initializer_choice_AB859D04_6((linked_records = NULL))
+__11604155623709954548((linked_records = NULL))
 static Map f5_cache___process_cache;
 
-_x2c_gensym_initializer_choice_AB859D04_7((f5_cache___process_cache = NULL))
+__11604158922244839181((f5_cache___process_cache = NULL))
 static void f5_cache____reset_cache(Map * cache);
 
 static Map _cache_map(void);
@@ -174,7 +174,7 @@ static void f6_splice____write(f6_splice___Splice * s, const char * start, const
 
 static int f4_walk___syntax_walking;
 
-_x2c_gensym_initializer_choice_AB859D04_8((f4_walk___syntax_walking = 0))
+__11604157822733210970((f4_walk___syntax_walking = 0))
 static const char f4_walk___syntax_marker[] = "_x2c.syntax.prelude";
 
 typedef struct FileWalk{
@@ -394,10 +394,10 @@ static void f8_packages____import_package(Compiler c, String path, String name, 
 
 static String f10_interfaces___interface_out_dir;
 
-_x2c_gensym_initializer_choice_AB859D04_9((f10_interfaces___interface_out_dir = NULL))
+__11604152325175069915((f10_interfaces___interface_out_dir = NULL))
 static String f10_interfaces___interface_mirror;
 
-_x2c_gensym_initializer_choice_AB859D04_10((f10_interfaces___interface_mirror = NULL))
+__11604151225663441704((f10_interfaces___interface_mirror = NULL))
 static Compiler f10_interfaces____prelude_compiler(void);
 
 static List f10_interfaces____interface_record(String path);
@@ -442,790 +442,791 @@ static List _interface_include_dirs(Compiler c, String canonical);
 
 static List f10_interfaces____linked_record(String canonical);
 
-static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0);
+static void __0(void * _807);
 
-static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1);
+static void __1(void * _810);
 
-static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2);
+static void __2(void * _812);
 
-typedef struct _x2c_gensym_defer_env_0{
-  const void * _x2c_gensym_defer_capture_0;
+typedef struct __3{
+  const void * _816;
 }
-_x2c_gensym_defer_env_0;
+__3;
 
-static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3);
+static void __4(void * _818);
 
-typedef struct _x2c_gensym_defer_env_1{
-  const void * _x2c_gensym_defer_capture_1;
-  const void * _x2c_gensym_defer_capture_2;
+typedef struct __5{
+  const void * _823;
+  const void * _824;
 }
-_x2c_gensym_defer_env_1;
+__5;
 
-static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4);
+static void __6(void * _826);
 
-typedef struct _x2c_gensym_defer_env_2{
-  const void * _x2c_gensym_defer_capture_3;
-  const void * _x2c_gensym_defer_capture_4;
+typedef struct __7{
+  const void * _827;
+  const void * _828;
 }
-_x2c_gensym_defer_env_2;
+__7;
 
-static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5);
+static void __8(void * _830);
 
-typedef struct _x2c_gensym_defer_env_3{
-  const void * _x2c_gensym_defer_capture_5;
-  const void * _x2c_gensym_defer_capture_6;
+typedef struct __9{
+  const void * _831;
+  const void * _832;
 }
-_x2c_gensym_defer_env_3;
+__9;
 
-static void _x2c_gensym_defer_cleanup_6(void * _x2c_gensym_defer_opaque_6);
+static void __10(void * _834);
 
-typedef struct _x2c_gensym_defer_env_4{
-  const void * _x2c_gensym_defer_capture_7;
-  const void * _x2c_gensym_defer_capture_8;
+typedef struct __11{
+  const void * _835;
+  const void * _836;
 }
-_x2c_gensym_defer_env_4;
+__11;
 
-static void _x2c_gensym_defer_cleanup_7(void * _x2c_gensym_defer_opaque_7);
+static void __12(void * _838);
 
-typedef struct _x2c_gensym_defer_env_5{
-  const void * _x2c_gensym_defer_capture_9;
-  const void * _x2c_gensym_defer_capture_10;
+typedef struct __13{
+  const void * _839;
+  const void * _840;
 }
-_x2c_gensym_defer_env_5;
+__13;
 
-static void _x2c_gensym_defer_cleanup_8(void * _x2c_gensym_defer_opaque_8);
+static void __14(void * _842);
 
-typedef struct _x2c_gensym_defer_env_6{
-  const void * _x2c_gensym_defer_capture_11;
-  const void * _x2c_gensym_defer_capture_12;
+typedef struct __15{
+  const void * _843;
+  const void * _844;
 }
-_x2c_gensym_defer_env_6;
+__15;
 
-static void _x2c_gensym_defer_cleanup_9(void * _x2c_gensym_defer_opaque_9);
+static void __16(void * _846);
 
-typedef struct _x2c_gensym_defer_env_7{
-  const void * _x2c_gensym_defer_capture_13;
-  const void * _x2c_gensym_defer_capture_14;
+typedef struct __17{
+  const void * _847;
+  const void * _848;
 }
-_x2c_gensym_defer_env_7;
+__17;
 
-static void _x2c_gensym_defer_cleanup_10(void * _x2c_gensym_defer_opaque_10);
+static void __18(void * _850);
 
-typedef struct _x2c_gensym_defer_env_8{
-  const void * _x2c_gensym_defer_capture_15;
+typedef struct __19{
+  const void * _869;
 }
-_x2c_gensym_defer_env_8;
+__19;
 
-static void _x2c_gensym_defer_cleanup_11(void * _x2c_gensym_defer_opaque_11);
+static void __20(void * _871);
 
-typedef struct _x2c_gensym_defer_env_9{
-  const void * _x2c_gensym_defer_capture_16;
+typedef struct __21{
+  const void * _877;
 }
-_x2c_gensym_defer_env_9;
+__21;
 
-static void _x2c_gensym_defer_cleanup_12(void * _x2c_gensym_defer_opaque_12);
+static void __22(void * _879);
 
-typedef struct _x2c_gensym_defer_env_10{
-  const void * _x2c_gensym_defer_capture_17;
-  const void * _x2c_gensym_defer_capture_18;
+typedef struct __23{
+  const void * _899;
+  const void * _900;
 }
-_x2c_gensym_defer_env_10;
+__23;
 
-static void _x2c_gensym_defer_cleanup_13(void * _x2c_gensym_defer_opaque_13);
+static void __24(void * _902);
 
-typedef struct _x2c_gensym_defer_env_11{
-  const void * _x2c_gensym_defer_capture_19;
-  const void * _x2c_gensym_defer_capture_20;
+typedef struct __25{
+  const void * _905;
+  const void * _906;
 }
-_x2c_gensym_defer_env_11;
+__25;
 
-static void _x2c_gensym_defer_cleanup_14(void * _x2c_gensym_defer_opaque_14);
+static void __26(void * _908);
 
-typedef struct _x2c_gensym_defer_env_12{
-  const void * _x2c_gensym_defer_capture_21;
+typedef struct __27{
+  const void * _911;
 }
-_x2c_gensym_defer_env_12;
+__27;
 
-static void _x2c_gensym_defer_cleanup_15(void * _x2c_gensym_defer_opaque_15);
+static void __28(void * _913);
 
-typedef struct _x2c_gensym_defer_env_13{
-  const void * _x2c_gensym_defer_capture_22;
+typedef struct __29{
+  const void * _914;
 }
-_x2c_gensym_defer_env_13;
+__29;
 
-static void _x2c_gensym_defer_cleanup_16(void * _x2c_gensym_defer_opaque_16);
+static void __30(void * _916);
 
-typedef struct _x2c_gensym_defer_env_14{
-  const void * _x2c_gensym_defer_capture_23;
-  const void * _x2c_gensym_defer_capture_24;
+typedef struct __31{
+  const void * _922;
+  const void * _923;
 }
-_x2c_gensym_defer_env_14;
+__31;
 
-static void _x2c_gensym_defer_cleanup_17(void * _x2c_gensym_defer_opaque_17);
+static void __32(void * _925);
 
-typedef struct _x2c_gensym_defer_env_15{
-  const void * _x2c_gensym_defer_capture_25;
-  const void * _x2c_gensym_defer_capture_26;
+typedef struct __33{
+  const void * _926;
+  const void * _927;
 }
-_x2c_gensym_defer_env_15;
+__33;
 
-static void _x2c_gensym_defer_cleanup_18(void * _x2c_gensym_defer_opaque_18);
+static void __34(void * _929);
 
-typedef struct _x2c_gensym_defer_env_16{
-  const void * _x2c_gensym_defer_capture_27;
-  const void * _x2c_gensym_defer_capture_28;
+typedef struct __35{
+  const void * _937;
+  const void * _938;
 }
-_x2c_gensym_defer_env_16;
+__35;
 
-static void _x2c_gensym_defer_cleanup_19(void * _x2c_gensym_defer_opaque_19);
+static void __36(void * _940);
 
-typedef struct _x2c_gensym_defer_env_17{
-  const void * _x2c_gensym_defer_capture_29;
-  const void * _x2c_gensym_defer_capture_30;
+typedef struct __37{
+  const void * _944;
+  const void * _945;
 }
-_x2c_gensym_defer_env_17;
+__37;
 
-static void _x2c_gensym_defer_cleanup_20(void * _x2c_gensym_defer_opaque_20);
+static void __38(void * _947);
 
-typedef struct _x2c_gensym_defer_env_18{
-  const void * _x2c_gensym_defer_capture_31;
-  const void * _x2c_gensym_defer_capture_32;
+typedef struct __39{
+  const void * _950;
+  const void * _951;
 }
-_x2c_gensym_defer_env_18;
+__39;
 
-static void _x2c_gensym_defer_cleanup_21(void * _x2c_gensym_defer_opaque_21);
+static void __40(void * _953);
 
-typedef struct _x2c_gensym_defer_env_19{
-  const void * _x2c_gensym_defer_capture_33;
-  const void * _x2c_gensym_defer_capture_34;
+typedef struct __41{
+  const void * _956;
+  const void * _957;
 }
-_x2c_gensym_defer_env_19;
+__41;
 
-static void _x2c_gensym_defer_cleanup_22(void * _x2c_gensym_defer_opaque_22);
+static void __42(void * _959);
 
-typedef struct _x2c_gensym_defer_env_20{
-  const void * _x2c_gensym_defer_capture_35;
-  const void * _x2c_gensym_defer_capture_36;
+typedef struct __43{
+  const void * _960;
+  const void * _961;
 }
-_x2c_gensym_defer_env_20;
+__43;
 
-static void _x2c_gensym_defer_cleanup_23(void * _x2c_gensym_defer_opaque_23);
+static void __44(void * _963);
 
-typedef struct _x2c_gensym_defer_env_21{
-  const void * _x2c_gensym_defer_capture_37;
-  const void * _x2c_gensym_defer_capture_38;
+typedef struct __45{
+  const void * _969;
+  const void * _970;
 }
-_x2c_gensym_defer_env_21;
+__45;
 
-static void _x2c_gensym_defer_cleanup_24(void * _x2c_gensym_defer_opaque_24);
+static void __46(void * _972);
 
-typedef struct _x2c_gensym_defer_env_22{
-  const void * _x2c_gensym_defer_capture_39;
-  const void * _x2c_gensym_defer_capture_40;
+typedef struct __47{
+  const void * _973;
+  const void * _974;
 }
-_x2c_gensym_defer_env_22;
+__47;
 
-static void _x2c_gensym_defer_cleanup_25(void * _x2c_gensym_defer_opaque_25);
+static void __48(void * _976);
 
-typedef struct _x2c_gensym_defer_env_23{
-  const void * _x2c_gensym_defer_capture_41;
-  const void * _x2c_gensym_defer_capture_42;
+typedef struct __49{
+  const void * _977;
+  const void * _978;
 }
-_x2c_gensym_defer_env_23;
+__49;
 
-static void _x2c_gensym_defer_cleanup_26(void * _x2c_gensym_defer_opaque_26);
+static void __50(void * _980);
 
-typedef struct _x2c_gensym_defer_env_24{
-  const void * _x2c_gensym_defer_capture_43;
-  const void * _x2c_gensym_defer_capture_44;
+typedef struct __51{
+  const void * _981;
+  const void * _982;
 }
-_x2c_gensym_defer_env_24;
+__51;
 
-static void _x2c_gensym_defer_cleanup_27(void * _x2c_gensym_defer_opaque_27);
+static void __52(void * _984);
 
-typedef struct _x2c_gensym_defer_env_25{
-  const void * _x2c_gensym_defer_capture_45;
-  const void * _x2c_gensym_defer_capture_46;
+typedef struct __53{
+  const void * _993;
+  const void * _994;
 }
-_x2c_gensym_defer_env_25;
+__53;
 
-static void _x2c_gensym_defer_cleanup_28(void * _x2c_gensym_defer_opaque_28);
+static void __54(void * _996);
 
-typedef struct _x2c_gensym_defer_env_26{
-  const void * _x2c_gensym_defer_capture_47;
-  const void * _x2c_gensym_defer_capture_48;
+typedef struct __55{
+  const void * _997;
+  const void * _998;
 }
-_x2c_gensym_defer_env_26;
+__55;
 
-static void _x2c_gensym_defer_cleanup_29(void * _x2c_gensym_defer_opaque_29);
+static void __56(void * _1000);
 
-typedef struct _x2c_gensym_defer_env_27{
-  const void * _x2c_gensym_defer_capture_49;
-  const void * _x2c_gensym_defer_capture_50;
+typedef struct __57{
+  const void * _1005;
+  const void * _1006;
 }
-_x2c_gensym_defer_env_27;
+__57;
 
-static void _x2c_gensym_defer_cleanup_30(void * _x2c_gensym_defer_opaque_30);
+static void __58(void * _1008);
 
-typedef struct _x2c_gensym_defer_env_28{
-  const void * _x2c_gensym_defer_capture_51;
-  const void * _x2c_gensym_defer_capture_52;
+typedef struct __59{
+  const void * _1012;
+  const void * _1013;
 }
-_x2c_gensym_defer_env_28;
+__59;
 
-static void _x2c_gensym_defer_cleanup_31(void * _x2c_gensym_defer_opaque_31);
+static void __60(void * _1015);
 
-typedef struct _x2c_gensym_defer_env_29{
-  const void * _x2c_gensym_defer_capture_53;
-  const void * _x2c_gensym_defer_capture_54;
+typedef struct __61{
+  const void * _1018;
+  const void * _1019;
 }
-_x2c_gensym_defer_env_29;
+__61;
 
-static void _x2c_gensym_defer_cleanup_32(void * _x2c_gensym_defer_opaque_32);
+static void __62(void * _1021);
 
-typedef struct _x2c_gensym_defer_env_30{
-  const void * _x2c_gensym_defer_capture_55;
+typedef struct __63{
+  const void * _1026;
 }
-_x2c_gensym_defer_env_30;
+__63;
 
-static void _x2c_gensym_defer_cleanup_33(void * _x2c_gensym_defer_opaque_33);
+static void __64(void * _1028);
 
-typedef struct _x2c_gensym_defer_env_31{
-  const void * _x2c_gensym_defer_capture_56;
+typedef struct __65{
+  const void * _1055;
 }
-_x2c_gensym_defer_env_31;
+__65;
 
-static void _x2c_gensym_defer_cleanup_34(void * _x2c_gensym_defer_opaque_34);
+static void __66(void * _1057);
 
-typedef struct _x2c_gensym_defer_env_32{
-  const void * _x2c_gensym_defer_capture_57;
+typedef struct __67{
+  const void * _1085;
 }
-_x2c_gensym_defer_env_32;
+__67;
 
-static void _x2c_gensym_defer_cleanup_35(void * _x2c_gensym_defer_opaque_35);
+static void __68(void * _1087);
 
-typedef struct _x2c_gensym_defer_env_33{
-  const void * _x2c_gensym_defer_capture_58;
+typedef struct __69{
+  const void * _1093;
 }
-_x2c_gensym_defer_env_33;
+__69;
 
-static void _x2c_gensym_defer_cleanup_36(void * _x2c_gensym_defer_opaque_36);
+static void __70(void * _1095);
 
-typedef struct _x2c_gensym_defer_env_34{
-  const void * _x2c_gensym_defer_capture_59;
+typedef struct __71{
+  const void * _1109;
 }
-_x2c_gensym_defer_env_34;
+__71;
 
-static void _x2c_gensym_defer_cleanup_37(void * _x2c_gensym_defer_opaque_37);
+static void __72(void * _1111);
 
-static void _x2c_gensym_defer_cleanup_38(void * _x2c_gensym_defer_opaque_38);
+static void __73(void * _1117);
 
-typedef struct _x2c_gensym_defer_env_35{
-  const void * _x2c_gensym_defer_capture_60;
+typedef struct __74{
+  const void * _1124;
 }
-_x2c_gensym_defer_env_35;
+__74;
 
-static void _x2c_gensym_defer_cleanup_39(void * _x2c_gensym_defer_opaque_39);
+static void __75(void * _1126);
 
-typedef struct _x2c_gensym_defer_env_36{
-  const void * _x2c_gensym_defer_capture_61;
+typedef struct __76{
+  const void * _1137;
 }
-_x2c_gensym_defer_env_36;
+__76;
 
-static void _x2c_gensym_defer_cleanup_40(void * _x2c_gensym_defer_opaque_40);
+static void __77(void * _1139);
 
-typedef struct _x2c_gensym_defer_env_37{
-  const void * _x2c_gensym_defer_capture_62;
+typedef struct __78{
+  const void * _1163;
 }
-_x2c_gensym_defer_env_37;
+__78;
 
-static void _x2c_gensym_defer_cleanup_41(void * _x2c_gensym_defer_opaque_41);
+static void __79(void * _1165);
 
-typedef struct _x2c_gensym_defer_env_38{
-  const void * _x2c_gensym_defer_capture_63;
+typedef struct __80{
+  const void * _1166;
 }
-_x2c_gensym_defer_env_38;
+__80;
 
-static void _x2c_gensym_defer_cleanup_42(void * _x2c_gensym_defer_opaque_42);
+static void __81(void * _1168);
 
-typedef struct _x2c_gensym_defer_env_39{
-  const void * _x2c_gensym_defer_capture_64;
+typedef struct __82{
+  const void * _1191;
 }
-_x2c_gensym_defer_env_39;
+__82;
 
-static void _x2c_gensym_defer_cleanup_43(void * _x2c_gensym_defer_opaque_43);
+static void __83(void * _1193);
 
-typedef struct _x2c_gensym_defer_env_40{
-  const void * _x2c_gensym_defer_capture_65;
+typedef struct __84{
+  const void * _1203;
 }
-_x2c_gensym_defer_env_40;
+__84;
 
-static void _x2c_gensym_defer_cleanup_44(void * _x2c_gensym_defer_opaque_44);
+static void __85(void * _1205);
 
-typedef struct _x2c_gensym_defer_env_41{
-  const void * _x2c_gensym_defer_capture_66;
-  const void * _x2c_gensym_defer_capture_67;
+typedef struct __86{
+  const void * _1240;
+  const void * _1241;
 }
-_x2c_gensym_defer_env_41;
+__86;
 
-static void _x2c_gensym_defer_cleanup_45(void * _x2c_gensym_defer_opaque_45);
+static void __87(void * _1243);
 
-typedef struct _x2c_gensym_defer_env_42{
-  const void * _x2c_gensym_defer_capture_68;
-  const void * _x2c_gensym_defer_capture_69;
+typedef struct __88{
+  const void * _1246;
+  const void * _1247;
 }
-_x2c_gensym_defer_env_42;
+__88;
 
-static void _x2c_gensym_defer_cleanup_46(void * _x2c_gensym_defer_opaque_46);
+static void __89(void * _1249);
 
-typedef struct _x2c_gensym_defer_env_43{
-  const void * _x2c_gensym_defer_capture_70;
-  const void * _x2c_gensym_defer_capture_71;
+typedef struct __90{
+  const void * _1288;
+  const void * _1289;
 }
-_x2c_gensym_defer_env_43;
+__90;
 
-static void _x2c_gensym_defer_cleanup_47(void * _x2c_gensym_defer_opaque_47);
+static void __91(void * _1291);
 
-typedef struct _x2c_gensym_defer_env_44{
-  const void * _x2c_gensym_defer_capture_72;
-  const void * _x2c_gensym_defer_capture_73;
+typedef struct __92{
+  const void * _1292;
+  const void * _1293;
 }
-_x2c_gensym_defer_env_44;
+__92;
 
-static void _x2c_gensym_defer_cleanup_48(void * _x2c_gensym_defer_opaque_48);
+static void __93(void * _1295);
 
-typedef struct _x2c_gensym_defer_env_45{
-  const void * _x2c_gensym_defer_capture_74;
-  const void * _x2c_gensym_defer_capture_75;
+typedef struct __94{
+  const void * _1296;
+  const void * _1297;
 }
-_x2c_gensym_defer_env_45;
+__94;
 
-static void _x2c_gensym_defer_cleanup_49(void * _x2c_gensym_defer_opaque_49);
+static void __95(void * _1299);
 
-typedef struct _x2c_gensym_defer_env_46{
-  const void * _x2c_gensym_defer_capture_76;
-  const void * _x2c_gensym_defer_capture_77;
+typedef struct __96{
+  const void * _1311;
+  const void * _1312;
 }
-_x2c_gensym_defer_env_46;
+__96;
 
-static void _x2c_gensym_defer_cleanup_50(void * _x2c_gensym_defer_opaque_50);
+static void __97(void * _1314);
 
-typedef struct _x2c_gensym_defer_env_47{
-  const void * _x2c_gensym_defer_capture_78;
+typedef struct __98{
+  const void * _1331;
 }
-_x2c_gensym_defer_env_47;
+__98;
 
-static void _x2c_gensym_defer_cleanup_51(void * _x2c_gensym_defer_opaque_51);
+static void __99(void * _1333);
 
-typedef struct _x2c_gensym_defer_env_48{
-  const void * _x2c_gensym_defer_capture_79;
+typedef struct __100{
+  const void * _1352;
 }
-_x2c_gensym_defer_env_48;
+__100;
 
-static void _x2c_gensym_defer_cleanup_52(void * _x2c_gensym_defer_opaque_52);
+static void __101(void * _1354);
 
-typedef struct _x2c_gensym_defer_env_49{
-  const void * _x2c_gensym_defer_capture_80;
-  const void * _x2c_gensym_defer_capture_81;
+typedef struct __102{
+  const void * _1357;
+  const void * _1358;
 }
-_x2c_gensym_defer_env_49;
+__102;
 
-static void _x2c_gensym_defer_cleanup_53(void * _x2c_gensym_defer_opaque_53);
+static void __103(void * _1360);
 
-static void _x2c_gensym_defer_cleanup_54(void * _x2c_gensym_defer_opaque_54);
+static void __104(void * _1379);
 
-typedef struct _x2c_gensym_defer_env_50{
-  const void * _x2c_gensym_defer_capture_82;
+typedef struct __105{
+  const void * _1382;
 }
-_x2c_gensym_defer_env_50;
+__105;
 
-static void _x2c_gensym_defer_cleanup_55(void * _x2c_gensym_defer_opaque_55);
+static void __106(void * _1384);
 
-typedef struct _x2c_gensym_defer_env_51{
-  const void * _x2c_gensym_defer_capture_83;
-  const void * _x2c_gensym_defer_capture_84;
+typedef struct __107{
+  const void * _1390;
+  const void * _1391;
 }
-_x2c_gensym_defer_env_51;
+__107;
 
-static void _x2c_gensym_defer_cleanup_56(void * _x2c_gensym_defer_opaque_56);
+static void __108(void * _1393);
 
-typedef struct _x2c_gensym_defer_env_52{
-  const void * _x2c_gensym_defer_capture_85;
+typedef struct __109{
+  const void * _1422;
 }
-_x2c_gensym_defer_env_52;
+__109;
 
-static void _x2c_gensym_defer_cleanup_57(void * _x2c_gensym_defer_opaque_57);
+static void __110(void * _1424);
 
-static void _x2c_gensym_defer_cleanup_58(void * _x2c_gensym_defer_opaque_58);
+static void __111(void * _1461);
 
-__attribute__((constructor, noinline, cold)) static void _file_init_(void){
+__attribute__((constructor, noinline, cold)) static void __474(void){
   x2c_initialize_protocols();
-  if(_init_guard_) return;
-  _init_guard_ = 1;
-  _0 = String_new("collection-native");
-  _1 = String_var(_0);
-  _2 = cons(_1, NULL);
-  _3 = String_new("%08x");
-  _4 = String_new("lib");
-  _5 = String_new("include/x2c");
-  _6 = String_new("src");
-  _7 = String_new(".");
-  _8 = String_new("/");
-  _9 = String_new("module member \'");
-  _10 = String_new("\' is already being spliced");
-  _11 = String_new("path: ");
-  _12 = String_new("cannot read module member");
-  _13 = String_new("\' takes the static prefix of \'");
-  _14 = String_new("\'");
-  _15 = String_new("a file's statics take its path with each non-identifier");
-  _16 = String_new("character made '_' and trailing '_' dropped, then '___'; rename one of");
-  _17 = String_new("the files");
-  _18 = String_new("module");
-  _19 = String_new("a file holds one module block");
-  _20 = String_new("{");
-  _21 = String_new("malformed module block");
-  _22 = String_new("a module block lists member paths as strings, separated by");
-  _23 = String_new("commas, between braces");
-  _24 = String_new("/");
-  _25 = String_new("./");
-  _26 = String_new("f");
-  _27 = String_new("_");
-  _28 = String_new("___");
-  _29 = String_new("\"");
-  _30 = Symbol_var(1256204);
-  _31 = String_new("source-node");
-  _32 = String_var(_31);
-  _33 = Symbol_var(3453116049766);
-  _34 = Atom_intern(String_new("compile-time"));
-  _35 = Symbol_var(24011832456);
-  _36 = Symbol_var(1949059174);
-  _37 = Symbol_var(58);
-  _38 = cons(_37, NULL);
-  _39 = cons(_36, _38);
-  _40 = cons(_35, _39);
-  _41 = cons(_34, _40);
-  _42 = String_new("lib/x2c.x");
-  _43 = String_var(_42);
-  _44 = String_new("src/grammar.x");
-  _45 = String_var(_44);
-  _46 = String_new("src/components/bracket-access.x");
-  _47 = String_var(_46);
-  _48 = String_new("src/components/try-catch.x");
-  _49 = String_var(_48);
-  _50 = String_new("src/components/delegate-members.x");
-  _51 = String_var(_50);
-  _52 = String_new("src/components/collection-literals.x");
-  _53 = String_var(_52);
-  _54 = String_new("src/components/printf-format.x");
-  _55 = String_var(_54);
-  _56 = String_new("src/components/dynamic-operators.x");
-  _57 = String_var(_56);
-  _58 = String_new("src/components/raise.x");
-  _59 = String_var(_58);
-  _60 = String_new("src/components/pattern-match.x");
-  _61 = String_var(_60);
-  _62 = String_new("src/components/interpolation.x");
-  _63 = String_var(_62);
-  _64 = String_new("src/components/destructuring.x");
-  _65 = String_var(_64);
-  _66 = String_new("src/components/lambda-functions.x");
-  _67 = String_var(_66);
-  _68 = String_new("src/components/protocol-adapters.x");
-  _69 = String_var(_68);
-  _70 = String_new("src/components/string-switch.x");
-  _71 = String_var(_70);
-  _72 = cons(_71, NULL);
-  _73 = cons(_69, _72);
-  _74 = cons(_67, _73);
-  _75 = cons(_65, _74);
-  _76 = cons(_63, _75);
-  _77 = cons(_61, _76);
-  _78 = cons(_59, _77);
-  _79 = cons(_57, _78);
-  _80 = cons(_55, _79);
-  _81 = cons(_53, _80);
-  _82 = cons(_51, _81);
-  _83 = cons(_49, _82);
-  _84 = cons(_47, _83);
-  _85 = cons(_45, _84);
-  _86 = cons(_43, _85);
-  _87 = Symbol_var(7200);
-  _88 = String_new("/lib/x2c.x");
-  _89 = String_new("/etc/compiler-prelude.x");
-  _90 = String_new("cannot read runtime source");
-  _91 = Atom_intern(String_new("meta-hashes"));
-  _92 = int_var(0);
-  _93 = cons(_92, NULL);
-  _94 = String_new("define");
-  _95 = String_new("undef");
-  _96 = String_new("\n");
-  _97 = String_new("cannot read include");
-  _98 = String_new("include: ");
-  _99 = String_new("stage: collect");
-  _100 = String_new("cwd:");
-  _101 = String_new("cwd:");
-  _102 = String_new("search:");
-  _103 = String_new("search:absent");
-  _104 = String_new("function-inline");
-  _105 = String_var(_104);
-  _106 = cons(_105, _38);
-  _107 = Atom_intern(String_new("declaration-source"));
-  _108 = Symbol_var(54);
-  _109 = cons(_108, NULL);
-  _110 = cons(_107, _109);
-  _111 = Atom_intern(String_new("provider-source"));
-  _112 = Symbol_var(1307939018);
-  _113 = Symbol_var(64904693566428);
-  _114 = cons(_113, NULL);
-  _115 = cons(_37, _114);
-  _116 = cons(_34, _115);
-  _117 = List_var(_116);
-  _118 = cons(_117, NULL);
-  _119 = cons(_32, _118);
-  _120 = String_new("search:");
-  _121 = Symbol_var(44661285196);
-  _122 = Symbol_var(61737802);
-  _123 = cons(_122, NULL);
-  _124 = cons(_33, _123);
-  _125 = List_var(_124);
-  _126 = cons(_125, NULL);
-  _127 = cons(_32, _126);
-  _128 = String_new("layout-attribute");
-  _129 = String_var(_128);
-  _130 = cons(_129, NULL);
-  _131 = cons(_122, _130);
-  _132 = String_new("generated-protocol");
-  _133 = Symbol_var(15767198343496);
-  _134 = cons(_133, NULL);
-  _135 = Atom_intern(String_new("conformance"));
-  _136 = cons(_135, _109);
-  _137 = Atom_intern(String_new("package-import"));
-  _138 = cons(_137, _109);
-  _139 = Symbol_var(942951818);
-  _140 = Symbol_var(157714837990);
-  _141 = Symbol_var(8932560010);
-  _142 = Atom_intern(String_new("interface-types"));
-  _143 = Atom_intern(String_new("declaration-function"));
-  _144 = Atom_intern(String_new("?declaration"));
-  _145 = cons(_144, _109);
-  _146 = cons(_143, _145);
-  _147 = Symbol_var(458361162716);
-  _148 = Atom_intern(String_new("region-effect"));
-  _149 = cons(_148, _123);
-  _150 = List_var(_149);
-  _151 = cons(_150, NULL);
-  _152 = cons(_32, _151);
-  _153 = String_new("unit-static");
-  _154 = String_new("unit-static");
-  _155 = String_var(_154);
-  _156 = cons(_155, _38);
-  _157 = String_new("enumerators");
-  _158 = String_var(_157);
-  _159 = cons(_158, NULL);
-  _160 = Symbol_var(62054);
-  _161 = Symbol_var(62817255782);
-  _162 = Symbol_var(1362954);
-  _163 = Symbol_var(26720);
-  _164 = cons(_163, NULL);
-  _165 = cons(_162, _164);
-  _166 = cons(_161, _165);
-  _167 = cons(_160, _166);
-  _168 = List_var(_167);
-  _169 = cons(_168, NULL);
-  _170 = cons(_37, _169);
-  _171 = cons(_91, _170);
-  _172 = Atom_intern(String_new("native-object"));
-  _173 = Symbol_var(1318210446);
-  _174 = cons(_173, NULL);
-  _175 = cons(_162, _174);
-  _176 = cons(_122, _175);
-  _177 = cons(_160, _176);
-  _178 = List_var(_177);
-  _179 = cons(_178, NULL);
-  _180 = cons(_172, _179);
-  _181 = Symbol_var(11630059848);
-  _182 = String_new("_x2c_gensym_meta_group_");
-  _183 = String_new("/builds/");
-  _184 = String_new(".native.rsp");
-  _185 = String_new("unknown package \'");
-  _186 = String_new("no package roots are configured; add one with --package-dir");
-  _187 = String_new("/src");
-  _188 = String_new(", ");
-  _189 = String_new("searched for ");
-  _190 = String_new(".x or ");
-  _191 = String_new(".xp in ");
-  _192 = String_new("cannot read package \'");
-  _193 = String_new("__");
-  _194 = cons(_37, _115);
-  _195 = List_var(_194);
-  _196 = cons(_195, NULL);
-  _197 = cons(_32, _196);
-  _198 = List_var(_197);
-  _199 = Symbol_var(2005352);
-  _200 = Symbol_var(62625556712);
-  _201 = Symbol_var(62436);
-  _202 = Atom_intern(String_new("project-meta"));
-  _203 = cons(_202, NULL);
-  _204 = cons(_34, _203);
-  _205 = cons(_201, _204);
-  _206 = List_var(_205);
-  _207 = cons(_206, _109);
-  _208 = List_var(_207);
-  _209 = cons(_208, NULL);
-  _210 = cons(_200, _209);
-  _211 = cons(_199, _210);
-  _212 = List_var(_211);
-  _213 = cons(_212, NULL);
-  _214 = cons(_198, _213);
-  _215 = String_new("directly, or move it into \'");
-  _216 = String_new("/src\'");
-  _217 = String_new("package \'");
-  _218 = String_new("\' exposes unprefixed top-level declaration \'");
-  _219 = String_new("\' is x2c source outside the package; include it ");
-  _220 = cons(_200, NULL);
-  _221 = cons(_178, _220);
-  _222 = cons(_148, _221);
-  _223 = cons(_105, _179);
-  _224 = String_new("source-node");
-  _225 = String_new("source-typedef");
-  _226 = Symbol_var(1139215899608);
-  _227 = Symbol_var(2391080);
-  _228 = Atom_intern(String_new("meta-protocol"));
-  _229 = Atom_intern(String_new("native-meta"));
-  _230 = cons(_148, NULL);
-  _231 = cons(_33, _230);
-  _232 = cons(_137, _231);
-  _233 = cons(_172, _232);
-  _234 = cons(_142, _233);
-  _235 = cons(_91, _234);
-  _236 = cons(_202, _235);
-  _237 = cons(_34, _236);
-  _238 = cons(_229, _237);
-  _239 = cons(_107, _238);
-  _240 = cons(_135, _239);
-  _241 = cons(_228, _240);
-  _242 = cons(_227, _241);
-  _243 = cons(_226, _242);
-  _244 = Symbol_var(61869328);
-  _245 = cons(_244, _114);
-  _246 = cons(_37, _245);
-  _247 = List_var(_246);
-  _248 = cons(_247, NULL);
-  _249 = cons(_32, _248);
-  _250 = cons(_137, _204);
-  _251 = cons(_244, _175);
-  _252 = cons(_160, _251);
-  _253 = List_var(_252);
-  _254 = cons(_36, _175);
-  _255 = cons(_160, _254);
-  _256 = List_var(_255);
-  _257 = Symbol_var(2021145062566);
-  _258 = cons(_257, NULL);
-  _259 = cons(_256, _258);
-  _260 = cons(_178, _259);
-  _261 = cons(_137, _260);
-  _262 = List_var(_261);
-  _263 = cons(_262, NULL);
-  _264 = cons(_37, _263);
-  _265 = cons(_253, _264);
-  _266 = cons(_37, _213);
-  _267 = cons(_37, _266);
-  _268 = Symbol_var(20796605335754);
-  _269 = int_var(8);
-  _270 = Symbol_var(1979815206);
-  _271 = Symbol_var(806120);
-  _272 = cons(_271, NULL);
-  _273 = cons(_162, _272);
-  _274 = cons(_270, _273);
-  _275 = cons(_160, _274);
-  _276 = List_var(_275);
-  _277 = cons(_276, _109);
-  _278 = cons(_37, _277);
-  _279 = cons(_37, _278);
-  _280 = cons(_37, _279);
-  _281 = cons(_269, _280);
-  _282 = cons(_268, _281);
-  _283 = String_new("failed to write interface file");
-  _284 = String_new("(interface 8 \"");
-  _285 = String_new("\" ");
-  _286 = String_new(".xi");
-  _287 = String_new("/../");
-  _288 = String_new("/../builds/");
-  _289 = Symbol_var(64910894113124);
-  _290 = cons(_289, _169);
-  _291 = cons(_91, _290);
-  _292 = Symbol_var(64010951680356);
-  _293 = cons(_292, _175);
-  _294 = cons(_160, _293);
-  _295 = List_var(_294);
-  _296 = Symbol_var(59300090184);
-  _297 = cons(_296, NULL);
-  _298 = cons(_295, _297);
-  _299 = cons(_269, _298);
-  _300 = cons(_268, _299);
-  _301 = Symbol_var(63595057480);
-  _302 = cons(_301, _273);
-  _303 = cons(_160, _302);
-  _304 = List_var(_303);
-  _305 = cons(_304, NULL);
-  _306 = cons(_289, _305);
-  _307 = cons(_91, _306);
-  _308 = Symbol_var(555850);
-  _309 = String_var(0);
-  _310 = cons(_309, NULL);
-  _311 = cons(_308, _310);
-  _312 = Symbol_var(74321800458);
-  _313 = Symbol_var(1248496733578);
-  _314 = Symbol_var(34433862090);
-  _315 = cons(_314, NULL);
-  _316 = Atom_intern(String_new("cpp-expansion"));
-  _317 = cons(_316, NULL);
-  _318 = Symbol_var(874746854);
-  _319 = String_new("(interface 8 \"src/components/bracket-access.x\" \"4e32f79e\" ((((\"source-node\" (meta-hashes \"src/components/bracket-access.x\" 0)) (meta-hashes \"src/components/bracket-access.x\" ((\"_access_step\" \"1dcdce0ba703b0b2\") (\"_access_update\" \"d0d9449bbe479039\") (\"_collection_family\" \"e853b99002729584\") (\"_participant_store\" \"a8c8ebd8da925731\") (\"_participant_update\" \"8fe902446ba4ca77\") (\"access_postfix\" \"78702873a3f727fe\") (\"access_prefix\" \"b555c6a8a69aa509\") (\"access_read\" \"93e7e3df9de83958\") (\"access_store\" \"285a36aec82ab6b0\") (\"access_update\" \"deca8c40dbb38af5\"))))) \"lib/rewrite.x\" \"src/grammar.x\" \"lib/compiler-meta.x\" (((\"access_postfix\") ((func ((\"Code\"))) \"Code\")) ((\"access_prefix\") ((func ((\"Code\"))) \"Code\")) ((\"access_read\") ((func ((\"Code\"))) \"Code\")) ((\"access_store\") ((func ((\"Code\"))) \"Code\")) ((\"access_update\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"access_postfix\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"access_prefix\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"access_read\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"access_store\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"access_update\")) (arg-names \"code\")) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 430)) (compile-time macrodef (macrodef (name fail.access_read) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?type) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?type) (source ?)) (value ?) (expression ?__macro_expression_type) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_type) (\"spelling\"))) (args (expr (void) ()))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" does not support bracket indexing\")))))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . ?__macro_expression_type (\"spelling\"))) (args (expr (void) ()))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" does not support bracket indexing\"))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_type ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 16) (column 1) (length 5) (position 430))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 601)) (compile-time macrodef (macrodef (name fail.access_string_store) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ((?__macro_local_0 \"note\" 0))) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (block (at m-origin (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (* char) (literal (* char) \"\\\"String is immutable: use the copy-producing \\\" \\\"String.withindex, or bind a char * to write a \\\" \\\"transient String.malloc buffer\\\"\")))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"String does not support bracket assignment\\\"\")) (expr (macro-expr) (ident ?__macro_local_0)))))))))) (rebuild ((seq (block (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (* char) (literal (* char) \"\\\"String is immutable: use the copy-producing \\\" \\\"String.withindex, or bind a char * to write a \\\" \\\"transient String.malloc buffer\\\"\"))))) (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"String does not support bracket assignment\\\"\")) (expr (macro-expr) (ident ?__macro_local_0)))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 21) (column 1) (length 5) (position 601))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 956)) (compile-time macrodef (macrodef (name fail.access_store) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?type) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?type) (source ?)) (value ?) (expression ?__macro_expression_type) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_type) (\"spelling\"))) (args (expr (void) ()))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" does not support bracket assignment\")))))) (expr (* char) (literal (* char) \"\\\"use an explicit copy-producing method where available\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . ?__macro_expression_type (\"spelling\"))) (args (expr (void) ()))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" does not support bracket assignment\")))))) (expr (* char) (literal (* char) \"\\\"use an explicit copy-producing method where available\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_type ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 32) (column 1) (length 5) (position 956))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 1191)) (compile-time macrodef (macrodef (name fail.access_update) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?type) (kind expr) (sequence 0)) (macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ((?__macro_local_0 \"what\" 0))) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?type) (source ?)) (value ?) (expression ?__macro_expression_type) (splice *)) (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (seq (block (at m-origin (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (op ? (expr (macro-expr) ?__macro_expression_value) (expr (* char) (literal (* char) \"\\\"compound assignment\\\"\")) (expr (* char) (literal (* char) \"\\\"increment or decrement\\\"\")))))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_type) (\"spelling\"))) (args (expr (void) ()))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" does not support indexed \")))) (segvar (expr (macro-expr) (ident ?__macro_local_0))))))))))))) (rebuild ((seq (block (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (op ? ?__macro_expression_value (expr (* char) (literal (* char) \"\\\"compound assignment\\\"\")) (expr (* char) (literal (* char) \"\\\"increment or decrement\\\"\"))))))) (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . ?__macro_expression_type (\"spelling\"))) (args (expr (void) ()))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" does not support indexed \")))) (segvar (expr (macro-expr) (ident ?__macro_local_0))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_type ? ? ?) (? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 38) (column 1) (length 5) (position 1191))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 1466)) (compile-time macrodef (macrodef (name fail.access_operand) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?op) (kind expr) (sequence 0)) (macro-param (binder ?type) (kind expr) (sequence 0)))) (fresh ((?__macro_local_0 \"message\" 0))) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?op) (source ?)) (value ?) (expression ?__macro_expression_op) (splice *)) (capture (!and (source ?type) (source ?)) (value ?) (expression ?__macro_expression_type) (splice *)))) (template (seq (block (at m-origin (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (op ? (expr (macro-expr) (op == (expr (macro-expr) ?__macro_expression_op) (expr (\"Symbol\") (literal (\"Symbol\") \"<+>\" +)))) (expr (* char) (literal (* char) \"\\\"indexed += requires a numeric, Var, or String operand\\\"\")) (expr (* char) (literal (* char) \"\\\"indexed compound assignment requires a numeric or Var operand\\\"\")))))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (ident ?__macro_local_0)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"right type: \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_type) (\"spelling\"))) (args (expr (void) ()))))))))))))))) (rebuild ((seq (block (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (op ? (expr (macro-expr) (op == ?__macro_expression_op (expr (\"Symbol\") (literal (\"Symbol\") \"<+>\" +)))) (expr (* char) (literal (* char) \"\\\"indexed += requires a numeric, Var, or String operand\\\"\")) (expr (* char) (literal (* char) \"\\\"indexed compound assignment requires a numeric or Var operand\\\"\"))))))) (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (ident ?__macro_local_0)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"right type: \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . ?__macro_expression_type (\"spelling\"))) (args (expr (void) ()))))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_op ? ? ?) (? ? ?__macro_expression_type ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 47) (column 1) (length 5) (position 1466))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 1831)) (compile-time macrodef (macrodef (name x2c.collection.store) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)) (macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)) (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (macro-expr) (op = (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key))) (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((expr (macro-expr) (op = (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)) ?__macro_expression_value)) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?) (? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 59) (column 1) (length 5) (position 1831))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 1933)) (compile-time macrodef (macrodef (name x2c.collection.increment) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (op ++ (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (op ++ (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 61) (column 1) (length 5) (position 1933))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 2019)) (compile-time macrodef (macrodef (name x2c.collection.decrement) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (op -- (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (op -- (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 63) (column 1) (length 5) (position 2019))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 2105)) (compile-time macrodef (macrodef (name x2c.collection.postincrement) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (postfix ++ (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (postfix ++ (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 65) (column 1) (length 5) (position 2105))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 2195)) (compile-time macrodef (macrodef (name x2c.collection.postdecrement) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (postfix -- (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (postfix -- (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 67) (column 1) (length 5) (position 2195))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 2449)) (compile-time rewrite access read \"access_read\" (macrodef (name indexed) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?receiver) (kind expr) (sequence 0)) (macro-param (binder ?selector) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?receiver) (source ?)) (value ?) (expression ?__macro_expression_receiver) (splice *)) (capture (!and (source ?selector) (source ?)) (value ?) (expression ?__macro_expression_selector) (splice *)))) (template (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_receiver) (expr (macro-expr) ?__macro_expression_selector)))) (rebuild ((expr (macro-expr) (index ?__macro_expression_receiver ?__macro_expression_selector)) ((? ? ?__macro_expression_receiver ? ? ?) (? ? ?__macro_expression_selector ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 121) (column 1) (length 5) (position 4074))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?receiver ?selector))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 4017)) (compile-time rewrite access = \"access_store\" (macrodef (name x2c.collection.store) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)) (macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)) (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (macro-expr) (op = (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key))) (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((expr (macro-expr) (op = (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)) ?__macro_expression_value)) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?) (? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 59) (column 1) (length 5) (position 1831))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)) (?base ?key ?value))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 5193)) (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time rewrite access += \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ()) (compile-time rewrite access -= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access *= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access /= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access %= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access (declaration-atom \"<<=\") \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access >>= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access &= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access ^= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access |= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ()))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 6000)) (compile-time rewrite access prefix \"access_prefix\" (macrodef (name x2c.collection.increment) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (op ++ (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (op ++ (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 61) (column 1) (length 5) (position 1933))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)) (?base ?key))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 6036)) (compile-time rewrite access prefix \"access_prefix\" (macrodef (name x2c.collection.decrement) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (op -- (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (op -- (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 63) (column 1) (length 5) (position 2019))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)) (?base ?key))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 6410)) (compile-time rewrite access postfix \"access_postfix\" (macrodef (name x2c.collection.postincrement) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (postfix ++ (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (postfix ++ (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 65) (column 1) (length 5) (position 2105))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)) (?base ?key))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 6450)) (compile-time rewrite access postfix \"access_postfix\" (macrodef (name x2c.collection.postdecrement) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (postfix -- (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (postfix -- (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 67) (column 1) (length 5) (position 2195))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)) (?base ?key))) ((\"source-node\" (declaration \"src/components/bracket-access.x\" 2520)) (project-meta \"access_read\" ((func ((\"Code\"))) \"Code\") \"src/components/bracket-access.x\")) ((\"source-node\" (declaration \"src/components/bracket-access.x\" 4160)) (project-meta \"access_store\" ((func ((\"Code\"))) \"Code\") \"src/components/bracket-access.x\")) ((\"source-node\" (declaration \"src/components/bracket-access.x\" 5430)) (project-meta \"access_update\" ((func ((\"Code\"))) \"Code\") \"src/components/bracket-access.x\")) ((\"source-node\" (declaration \"src/components/bracket-access.x\" 6138)) (project-meta \"access_prefix\" ((func ((\"Code\"))) \"Code\") \"src/components/bracket-access.x\")) ((\"source-node\" (declaration \"src/components/bracket-access.x\" 6556)) (project-meta \"access_postfix\" ((func ((\"Code\"))) \"Code\") \"src/components/bracket-access.x\")) ((\"unit-static\" \"_access_step\") (\"src/components/bracket-access.x\")) ((\"unit-static\" \"_access_update\") (\"src/components/bracket-access.x\")) ((\"unit-static\" \"_collection_family\") (\"src/components/bracket-access.x\")) ((\"unit-static\" \"_participant_store\") (\"src/components/bracket-access.x\")) ((\"unit-static\" \"_participant_update\") (\"src/components/bracket-access.x\"))) (((\"source-node\" (provider-source \"src/components/bracket-access.x\" 0)) (source \"4e32f79e\" ((\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"1acaf4a7\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) () ((\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"1acaf4a7\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
-  _320 = String_var(_319);
-  _321 = String_new("(interface 8 \"src/components/collection-literals.x\" \"a914fad4\" ((((\"source-node\" (meta-hashes \"src/components/collection-literals.x\" 0)) (meta-hashes \"src/components/collection-literals.x\" ((\"array_literal\" \"16f20f5e1837036f\") (\"map_literal\" \"920c35aaca95334e\"))))) \"lib/rewrite.x\" \"src/grammar.x\" (((\"array_literal\") ((func ((\"Code\"))) \"Code\")) ((\"map_literal\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"array_literal\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"map_literal\")) (arg-names \"code\")) ((\"source-node\" (compile-time \"src/components/collection-literals.x\" 447)) (compile-time rewrite literal array \"array_literal\" (macrodef (name array_value) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder *items) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source *items) (source *)) (!and (value *) (value *) (value *__macro_splice_items))))) (template (expr (\"Array\") (array *__macro_splice_items))) (rebuild ((expr (\"Array\") (array *__macro_splice_items)) ((? ? ? *__macro_splice_items ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 129) (column 1) (length 5) (position 4386))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (*items))) ((\"source-node\" (compile-time \"src/components/collection-literals.x\" 1018)) (compile-time rewrite literal map \"map_literal\" (macrodef (name map_value) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder *rows) (kind map-entry) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source *rows) (source *)) (!and (value *) (value *) (value *__macro_splice_rows))))) (template (expr (\"Map\") (map *__macro_splice_rows))) (rebuild ((expr (\"Map\") (map *__macro_splice_rows)) ((? ? ? *__macro_splice_rows ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 130) (column 1) (length 5) (position 4443))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (*rows))) ((\"source-node\" (declaration \"src/components/collection-literals.x\" 470)) (project-meta \"array_literal\" ((func ((\"Code\"))) \"Code\") \"src/components/collection-literals.x\")) ((\"source-node\" (declaration \"src/components/collection-literals.x\" 1039)) (project-meta \"map_literal\" ((func ((\"Code\"))) \"Code\") \"src/components/collection-literals.x\"))) (((\"source-node\" (provider-source \"src/components/collection-literals.x\" 0)) (source \"a914fad4\" ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) () ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
-  _322 = String_var(_321);
-  _323 = String_new("(interface 8 \"src/components/delegate-members.x\" \"6f513f3b\" ((((\"source-node\" (meta-hashes \"src/components/delegate-members.x\" 0)) (meta-hashes \"src/components/delegate-members.x\" ((\"_delegate_fail_ambiguous\" \"48279b0da8cd91c0\") (\"_delegate_fail_cycle\" \"e19931d4a53b950e\") (\"_delegate_fail_packages\" \"cde754a52d29e0be\") (\"_delegate_fields\" \"e67c0c96edc54535\") (\"_delegate_path\" \"52ac48609e62a610\") (\"_delegate_search\" \"364205d92debb44b\") (\"_delegate_type_name\" \"f5f4ccfbf9a74e39\") (\"delegate_member\" \"495e6321ecb949ba\"))))) \"lib/rewrite.x\" (((\"delegate_member\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"delegate_member\")) (arg-names \"code\")) ((\"source-node\" (compile-time \"src/components/delegate-members.x\" 4630)) (compile-time macrodef (macrodef (name x2c.delegate.call) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?receiver) (kind expr) (sequence 0)) (macro-param (binder ?member) (kind name) (sequence 0)) (macro-param (binder *arguments) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?receiver) (source ?)) (value ?) (expression ?__macro_expression_receiver) (splice *)) (capture (!and (source ?member) (source ?)) (value ?) (expression ?) (splice *)) (capture (!and (source *arguments) (source *)) (!and (value *) (value *) (value *__macro_splice_arguments))))) (template (expr (macro-expr) (call (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_receiver) (?__macro_member_member))) (args *__macro_splice_arguments)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (op . ?__macro_expression_receiver (?__macro_member_member))) (args *__macro_splice_arguments))) ((? ? ?__macro_expression_receiver ? ? ?) (? ? ? ? ? ?) (? ? ? *__macro_splice_arguments ? ?)))) (leaf 1) (origin ((file \"src/components/delegate-members.x\") (line 116) (column 1) (length 5) (position 4630))) (file \"src/components/delegate-members.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/delegate-members.x\" 4753)) (compile-time rewrite member delegate \"delegate_member\" (macrodef (name x2c.delegate.call) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?receiver) (kind expr) (sequence 0)) (macro-param (binder ?member) (kind name) (sequence 0)) (macro-param (binder *arguments) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?receiver) (source ?)) (value ?) (expression ?__macro_expression_receiver) (splice *)) (capture (!and (source ?member) (source ?)) (value ?) (expression ?) (splice *)) (capture (!and (source *arguments) (source *)) (!and (value *) (value *) (value *__macro_splice_arguments))))) (template (expr (macro-expr) (call (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_receiver) (?__macro_member_member))) (args *__macro_splice_arguments)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (op . ?__macro_expression_receiver (?__macro_member_member))) (args *__macro_splice_arguments))) ((? ? ?__macro_expression_receiver ? ? ?) (? ? ? ? ? ?) (? ? ? *__macro_splice_arguments ? ?)))) (leaf 1) (origin ((file \"src/components/delegate-members.x\") (line 116) (column 1) (length 5) (position 4630))) (file \"src/components/delegate-members.x\") (builtin 0) (local 0) (static 0)) ((expr ? *) ?member *arguments))) ((\"source-node\" (declaration \"src/components/delegate-members.x\" 4955)) (project-meta \"delegate_member\" ((func ((\"Code\"))) \"Code\") \"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_fail_ambiguous\") (\"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_fail_cycle\") (\"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_fail_packages\") (\"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_fields\") (\"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_path\") (\"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_search\") (\"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_type_name\") (\"src/components/delegate-members.x\"))) (((\"source-node\" (provider-source \"src/components/delegate-members.x\" 0)) (source \"6f513f3b\" ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")))))) () ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
-  _324 = String_var(_323);
-  _325 = String_new("(interface 8 \"src/components/destructuring.x\" \"7e56da0a\" ((((\"source-node\" (meta-hashes \"src/components/destructuring.x\" 0)) (meta-hashes \"src/components/destructuring.x\" ((\"_destructure_bound\" \"b317d91e9bf0de00\") (\"_destructure_element\" \"d9aa4952947f65a4\") (\"_destructure_list\" \"4ce17ad9168ef6c8\") (\"_destructure_read\" \"f2916ee763695c58\") (\"_destructure_writes\" \"3e5dcf21105d374f\") (\"destructure_declaration\" \"b911459fc0384e9e\") (\"destructure_statement\" \"08f6306fbad93f70\") (\"destructure_value\" \"e631ed0996bdc4f1\"))))) \"lib/rewrite.x\" (((\"destructure_declaration\") ((func ((\"Code\"))) \"Code\")) ((\"destructure_statement\") ((func ((\"Code\"))) \"Code\")) ((\"destructure_value\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"destructure_declaration\")) (arg-names \"node\")) ((\"source-node\" (arg-names \"destructure_statement\")) (arg-names \"node\")) ((\"source-node\" (arg-names \"destructure_value\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/destructuring.x\" 819)) (compile-time macrodef (macrodef (name fail.destructure_list_source) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<type>\" type)) (expr (* char) (literal (* char) \"\\\"destructuring requires a List source\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<type>\" type)) (expr (* char) (literal (* char) \"\\\"destructuring requires a List source\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/destructuring.x\") (line 17) (column 1) (length 5) (position 819))) (file \"src/components/destructuring.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/destructuring.x\" 2766)) (compile-time rewrite node dstrdecl \"destructure_declaration\" (dstrdecl *) ())) ((\"source-node\" (compile-time \"src/components/destructuring.x\" 4296)) (compile-time rewrite node stmnt \"destructure_statement\" (stmnt (expr ? (dstrasgn *))) ())) ((\"source-node\" (compile-time \"src/components/destructuring.x\" 4760)) (compile-time rewrite literal dstrasgn \"destructure_value\" (expr ? (dstrasgn *)) ())) ((\"source-node\" (declaration \"src/components/destructuring.x\" 3024)) (project-meta \"destructure_declaration\" ((func ((\"Code\"))) \"Code\") \"src/components/destructuring.x\")) ((\"source-node\" (declaration \"src/components/destructuring.x\" 4412)) (project-meta \"destructure_statement\" ((func ((\"Code\"))) \"Code\") \"src/components/destructuring.x\")) ((\"source-node\" (declaration \"src/components/destructuring.x\" 4926)) (project-meta \"destructure_value\" ((func ((\"Code\"))) \"Code\") \"src/components/destructuring.x\")) ((\"unit-static\" \"_destructure_bound\") (\"src/components/destructuring.x\")) ((\"unit-static\" \"_destructure_element\") (\"src/components/destructuring.x\")) ((\"unit-static\" \"_destructure_list\") (\"src/components/destructuring.x\")) ((\"unit-static\" \"_destructure_read\") (\"src/components/destructuring.x\")) ((\"unit-static\" \"_destructure_writes\") (\"src/components/destructuring.x\"))) (((\"source-node\" (provider-source \"src/components/destructuring.x\" 0)) (source \"7e56da0a\" ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")))))) () ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
-  _326 = String_var(_325);
-  _327 = String_new("(interface 8 \"src/components/dynamic-operators.x\" \"eb5a2ca7\" ((((\"source-node\" (meta-hashes \"src/components/dynamic-operators.x\" 0)) (meta-hashes \"src/components/dynamic-operators.x\" ((\"_dynamic_helper\" \"c4e13f3dcda0f663\") (\"_dynamic_lane\" \"eba1e65fd3673be2\") (\"_dynamic_operand\" \"d68641da1a116173\") (\"_dynamic_update\" \"25c1372522a6b856\") (\"dynamic_binary\" \"14fadb97f2204a3a\") (\"dynamic_change\" \"42cb2d8e2e839be7\") (\"dynamic_compound\" \"f6ff6dd6f7aa8ba3\") (\"dynamic_unary\" \"9656dfd25d79338c\"))))) \"lib/rewrite.x\" \"lib/compiler-meta.x\" (((\"dynamic_binary\") ((func ((\"Code\"))) \"Code\")) ((\"dynamic_change\") ((func ((\"Code\"))) \"Code\")) ((\"dynamic_compound\") ((func ((\"Code\"))) \"Code\")) ((\"dynamic_unary\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"dynamic_binary\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"dynamic_change\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"dynamic_compound\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"dynamic_unary\")) (arg-names \"code\")) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 765)) (compile-time macrodef (macrodef (name fail.operators_numeric_operands) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?left_type) (kind expr) (sequence 0)) (macro-param (binder ?right_type) (kind expr) (sequence 0)) (macro-param (binder ?op) (kind expr) (sequence 0)))) (fresh ((?__macro_local_0 \"left_name\" 0) (?__macro_local_1 \"right_name\" 0))) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?left_type) (source ?)) (value ?) (expression ?__macro_expression_left_type) (splice *)) (capture (!and (source ?right_type) (source ?)) (value ?) (expression ?__macro_expression_right_type) (splice *)) (capture (!and (source ?op) (source ?)) (value ?) (expression ?__macro_expression_op) (splice *)))) (template (seq (block (at m-origin (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args (expr (macro-expr) ?__macro_expression_left_type)))))))) (at m-origin (declare (\"String\") (bindings (op = (bind ?__macro_local_1 ()) (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args (expr (macro-expr) ?__macro_expression_right_type)))))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic numeric operators require numeric operands\\\"\")) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"operator: \")))) (segvar (expr (macro-expr) ?__macro_expression_op)) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" left type: \")))) (segvar (expr (macro-expr) (ident ?__macro_local_0))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" right type: \")))) (segvar (expr (macro-expr) (ident ?__macro_local_1))))))))))))) (rebuild ((seq (block (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args ?__macro_expression_left_type)))))) (declare (\"String\") (bindings (op = (bind ?__macro_local_1 ()) (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args ?__macro_expression_right_type)))))) (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic numeric operators require numeric operands\\\"\")) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"operator: \")))) (segvar ?__macro_expression_op) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" left type: \")))) (segvar (expr (macro-expr) (ident ?__macro_local_0))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" right type: \")))) (segvar (expr (macro-expr) (ident ?__macro_local_1))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_left_type ? ? ?) (? ? ?__macro_expression_right_type ? ? ?) (? ? ?__macro_expression_op ? ? ?)))) (leaf 1) (origin ((file \"src/components/dynamic-operators.x\") (line 19) (column 1) (length 5) (position 765))) (file \"src/components/dynamic-operators.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 1159)) (compile-time macrodef (macrodef (name fail.operators_enum_target) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment cannot target an enum\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment cannot target an enum\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/dynamic-operators.x\") (line 30) (column 1) (length 5) (position 1159))) (file \"src/components/dynamic-operators.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 1314)) (compile-time macrodef (macrodef (name fail.operators_numeric_target) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?type) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?type) (source ?)) (value ?) (expression ?__macro_expression_type) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment requires a numeric lvalue\\\"\")) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"left type: \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args (expr (macro-expr) ?__macro_expression_type))))))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment requires a numeric lvalue\\\"\")) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"left type: \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args ?__macro_expression_type))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_type ? ? ?)))) (leaf 1) (origin ((file \"src/components/dynamic-operators.x\") (line 34) (column 1) (length 5) (position 1314))) (file \"src/components/dynamic-operators.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 1531)) (compile-time macrodef (macrodef (name fail.operators_bitfield_target) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment cannot target a bitfield\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment cannot target a bitfield\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/dynamic-operators.x\") (line 39) (column 1) (length 5) (position 1531))) (file \"src/components/dynamic-operators.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 1697)) (compile-time macrodef (macrodef (name fail.operators_operand) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?operation) (kind expr) (sequence 0)) (macro-param (binder ?right_type) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?operation) (source ?)) (value ?) (expression ?__macro_expression_operation) (splice *)) (capture (!and (source ?right_type) (source ?)) (value ?) (expression ?__macro_expression_right_type) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (op ? (expr (macro-expr) (op == (expr (macro-expr) ?__macro_expression_operation) (expr (\"Symbol\") (literal (\"Symbol\") \"<+>\" +)))) (expr (* char) (literal (* char) \"\\\"dynamic += requires a numeric, Var, or String operand\\\"\")) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment requires a numeric or Var operand\\\"\")))) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"right type: \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args (expr (macro-expr) ?__macro_expression_right_type))))))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (op ? (expr (macro-expr) (op == ?__macro_expression_operation (expr (\"Symbol\") (literal (\"Symbol\") \"<+>\" +)))) (expr (* char) (literal (* char) \"\\\"dynamic += requires a numeric, Var, or String operand\\\"\")) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment requires a numeric or Var operand\\\"\")))) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"right type: \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args ?__macro_expression_right_type))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_operation ? ? ?) (? ? ?__macro_expression_right_type ? ? ?)))) (leaf 1) (origin ((file \"src/components/dynamic-operators.x\") (line 44) (column 1) (length 5) (position 1697))) (file \"src/components/dynamic-operators.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 2597)) (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time rewrite binary (+ (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ()) (compile-time rewrite binary (- (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (* (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (/ (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (% (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary ((declaration-atom \"<<\") (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (>> (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (& (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (^ (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (| (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ()))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 4886)) (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time rewrite binary (+= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ()) (compile-time rewrite binary (-= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (*= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (/= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (%= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary ((declaration-atom \"<<=\") (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (>>= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (&= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (^= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (|= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ()))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 5767)) (compile-time effects (compile-time rewrite unary (++ (\"Var\")) \"dynamic_change\" (expr (\"Var\") (op (!or ++ --) ?)) ()) (compile-time rewrite unary (-- (\"Var\")) \"dynamic_change\" (expr (\"Var\") (op (!or ++ --) ?)) ()))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 5812)) (compile-time effects (compile-time rewrite unary (postfix ++ (\"Var\")) \"dynamic_change\" (expr (\"Var\") (postfix (!or ++ --) ?)) ()) (compile-time rewrite unary (postfix -- (\"Var\")) \"dynamic_change\" (expr (\"Var\") (postfix (!or ++ --) ?)) ()))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 6452)) (compile-time effects (compile-time effects (compile-time rewrite unary (+ (\"Var\")) \"dynamic_unary\" (expr (\"Var\") (op (!or + - ~) ?)) ()) (compile-time rewrite unary (- (\"Var\")) \"dynamic_unary\" (expr (\"Var\") (op (!or + - ~) ?)) ())) (compile-time rewrite unary (~ (\"Var\")) \"dynamic_unary\" (expr (\"Var\") (op (!or + - ~) ?)) ()))) ((\"source-node\" (declaration \"src/components/dynamic-operators.x\" 3042)) (project-meta \"dynamic_binary\" ((func ((\"Code\"))) \"Code\") \"src/components/dynamic-operators.x\")) ((\"source-node\" (declaration \"src/components/dynamic-operators.x\" 5111)) (project-meta \"dynamic_compound\" ((func ((\"Code\"))) \"Code\") \"src/components/dynamic-operators.x\")) ((\"source-node\" (declaration \"src/components/dynamic-operators.x\" 5983)) (project-meta \"dynamic_change\" ((func ((\"Code\"))) \"Code\") \"src/components/dynamic-operators.x\")) ((\"source-node\" (declaration \"src/components/dynamic-operators.x\" 6549)) (project-meta \"dynamic_unary\" ((func ((\"Code\"))) \"Code\") \"src/components/dynamic-operators.x\")) ((\"unit-static\" \"_dynamic_helper\") (\"src/components/dynamic-operators.x\")) ((\"unit-static\" \"_dynamic_lane\") (\"src/components/dynamic-operators.x\")) ((\"unit-static\" \"_dynamic_operand\") (\"src/components/dynamic-operators.x\")) ((\"unit-static\" \"_dynamic_update\") (\"src/components/dynamic-operators.x\"))) (((\"source-node\" (provider-source \"src/components/dynamic-operators.x\" 0)) (source \"eb5a2ca7\" ((\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"1acaf4a7\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\")))))) () ((\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"1acaf4a7\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
-  _328 = String_var(_327);
-  _329 = String_new("(interface 8 \"src/components/interpolation.x\" \"e07666fe\" ((((\"source-node\" (meta-hashes \"src/components/interpolation.x\" 0)) (meta-hashes \"src/components/interpolation.x\" ((\"interpolation_lowering\" \"bf5de69dc1d3d6f0\"))))) \"lib/rewrite.x\" (((\"interpolation_lowering\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"interpolation_lowering\")) (arg-names \"code\")) ((\"source-node\" (compile-time \"src/components/interpolation.x\" 460)) (compile-time rewrite literal segments \"interpolation_lowering\" (expr (\"String\") (segments *)) ())) ((\"source-node\" (declaration \"src/components/interpolation.x\" 502)) (project-meta \"interpolation_lowering\" ((func ((\"Code\"))) \"Code\") \"src/components/interpolation.x\"))) (((\"source-node\" (provider-source \"src/components/interpolation.x\" 0)) (source \"e07666fe\" ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")))))) () ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
-  _330 = String_var(_329);
-  _331 = String_new("(interface 8 \"src/components/lambda-functions.x\" \"edc914b9\" ((((\"source-node\" (meta-hashes \"src/components/lambda-functions.x\" 0)) (meta-hashes \"src/components/lambda-functions.x\" ((\"_lambda_adapter\" \"662ffc9a1d4e1938\") (\"_lambda_bridge\" \"1292e8b481a62405\") (\"_lambda_cell\" \"2b61a62db3e5c883\") (\"_lambda_cell_name\" \"f18a2218994091ba\") (\"_lambda_cell_read\" \"9bdfa9d7f7eba3e7\") (\"_lambda_closure_params\" \"526c505a9e0d55b2\") (\"_lambda_copied_cell\" \"f64aa23a67d3edae\") (\"_lambda_declare_cells\" \"53a1d8d55905962d\") (\"_lambda_declared_cell\" \"2fc4d67221719261\") (\"_lambda_designated\" \"d1891f43ea42b2ad\") (\"_lambda_field\" \"05bb8da8563a5d93\") (\"_lambda_field_type\" \"5bedf1ba27b39122\") (\"_lambda_function\" \"ef82098c3a3ba803\") (\"_lambda_items\" \"e2e1c262ae0f30cd\") (\"_lambda_kept_items\" \"a81e34c4088162b0\") (\"_lambda_member\" \"c71c16af5d5062bf\") (\"_lambda_mentions\" \"550f547807a98a16\") (\"_lambda_params\" \"73f22bc06d1ce02d\") (\"_lambda_rebuild\" \"00244ef1fb718c01\") (\"_lambda_record\" \"3a6be046ae183ee9\") (\"_lambda_returning\" \"5c32d2919738389e\") (\"_lambda_shared\" \"d204b988ecdb9333\") (\"_lambda_targets\" \"f07257516dcf8e4c\") (\"_lambda_value\" \"309ad30767bcbf71\") (\"lambda_cells\" \"bbec6d10732cb103\") (\"lambda_closure\" \"e9a982973166a2c1\") (\"lambda_lift\" \"3322250e4dc8309a\"))))) \"lib/rewrite.x\" \"src/grammar.x\" \"src/ast-rewrite.x\" \"lib/compiler-meta.x\" (((\"lambda_cells\") ((func ((\"Code\"))) \"Code\")) ((\"lambda_closure\") ((func ((\"Code\"))) \"Code\")) ((\"lambda_lift\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"lambda_cells\")) (arg-names \"node\")) ((\"source-node\" (arg-names \"lambda_closure\")) (arg-names \"node\")) ((\"source-node\" (arg-names \"lambda_lift\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/lambda-functions.x\" 12377)) (compile-time rewrite literal lambda \"lambda_lift\" (macrodef (name lambda_expression) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind expr) (sequence 0)) (macro-param (binder *params) (kind param) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?) (expression ?__macro_expression_body) (splice *)) (capture (!and (source *params) (source *)) (!and (value *) (value *) (value *__macro_splice_params))))) (template (expr (macro-expr) (lambda (params *__macro_splice_params) ?__macro_expression_body))) (rebuild ((expr (macro-expr) (lambda (params *__macro_splice_params) ?__macro_expression_body)) ((? ? ?__macro_expression_body ? ? ?) (? ? ? *__macro_splice_params ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 112) (column 1) (length 5) (position 3718))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?body *params))) ((\"source-node\" (compile-time \"src/components/lambda-functions.x\" 19048)) (compile-time rewrite literal lambda \"lambda_closure\" (macrodef (name lambda_captured) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind expr) (sequence 0)) (macro-param (binder ?captures) (kind captures) (sequence 0)) (macro-param (binder *params) (kind param) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?) (expression ?__macro_expression_body) (splice *)) (capture (!and (source ?captures) (source ?)) (value ?) (expression ?) (splice *__macro_splice_captures)) (capture (!and (source *params) (source *)) (!and (value *) (value *) (value *__macro_splice_params))))) (template (expr (macro-expr) (lambda (params *__macro_splice_params) (captures *__macro_splice_captures) ?__macro_expression_body))) (rebuild ((expr (macro-expr) (lambda (params *__macro_splice_params) (captures *__macro_splice_captures) ?__macro_expression_body)) ((? ? ?__macro_expression_body ? ? ?) (? ? ? *__macro_splice_captures ? ?) (? ? ? *__macro_splice_params ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 116) (column 1) (length 5) (position 3879))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?body ?captures *params))) ((\"source-node\" (compile-time \"src/components/lambda-functions.x\" 22349)) (compile-time rewrite function any \"lambda_cells\" (function ? (bind ? ((fnmod (params *)))) (block *)) ())) ((\"source-node\" (declaration \"src/components/lambda-functions.x\" 12501)) (project-meta \"lambda_lift\" ((func ((\"Code\"))) \"Code\") \"src/components/lambda-functions.x\")) ((\"source-node\" (declaration \"src/components/lambda-functions.x\" 19248)) (project-meta \"lambda_closure\" ((func ((\"Code\"))) \"Code\") \"src/components/lambda-functions.x\")) ((\"source-node\" (declaration \"src/components/lambda-functions.x\" 22880)) (project-meta \"lambda_cells\" ((func ((\"Code\"))) \"Code\") \"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_adapter\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_bridge\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_cell\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_cell_name\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_cell_read\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_closure_params\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_copied_cell\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_declare_cells\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_declared_cell\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_designated\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_field\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_field_type\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_function\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_items\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_kept_items\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_member\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_mentions\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_params\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_rebuild\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_record\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_returning\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_shared\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_targets\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_value\") (\"src/components/lambda-functions.x\"))) (((\"source-node\" (provider-source \"src/components/lambda-functions.x\" 0)) (source \"edc914b9\" ((\"cwd:./ast-rewrite.x\" \"search:absent\") (\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/ast-rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"1acaf4a7\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/ast-rewrite.x\" \"fb2226a0\") (\"src/components/ast-rewrite.x\" \"search:absent\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) () ((\"cwd:./ast-rewrite.x\" \"search:absent\") (\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/ast-rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"1acaf4a7\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/ast-rewrite.x\" \"fb2226a0\") (\"src/components/ast-rewrite.x\" \"search:absent\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
-  _332 = String_var(_331);
-  _333 = String_new("(interface 8 \"src/components/pattern-match.x\" \"5d5a125b\" ((((\"source-node\" (meta-hashes \"src/components/pattern-match.x\" 0)) (meta-hashes \"src/components/pattern-match.x\" ((\"_match_arm\" \"8498b059bdffff8d\") (\"_match_assigned\" \"60fd32e10224f3b9\") (\"_match_binders\" \"796fc958a8e8006b\") (\"_match_bits\" \"25df03d9a7d2686a\") (\"_match_capture\" \"1f04c49760d649d4\") (\"_match_captures\" \"b692efd80578d6f0\") (\"_match_capturing\" \"114509a73983ae62\") (\"_match_condition\" \"34bbaa0af8405617\") (\"_match_condition_of\" \"285fac234127d667\") (\"_match_conditions\" \"28ae6734a7271d0d\") (\"_match_cursor\" \"804e5fe4525ece7a\") (\"_match_cursors\" \"21f59592ba1c72d2\") (\"_match_declare\" \"bc4a9264676ea388\") (\"_match_fallback\" \"8afbd38d298ef5a5\") (\"_match_finished\" \"ac698f17c50f7cf7\") (\"_match_frame\" \"50027198aa57f009\") (\"_match_fresh\" \"ec72a602e9bc7f89\") (\"_match_guard\" \"bf09c9242def54c3\") (\"_match_head\" \"0389ca8c409f9280\") (\"_match_held\" \"5575474a66d66b55\") (\"_match_int\" \"89256f5bb54fa127\") (\"_match_is\" \"ac565193591f6f5b\") (\"_match_joined\" \"97ffb5330fd7a56a\") (\"_match_labels\" \"a1362878c6b64f85\") (\"_match_leaf\" \"0ee983a7618a4625\") (\"_match_list\" \"7a3fc146e4bfdeff\") (\"_match_listed\" \"0bd5cfc18b20318b\") (\"_match_literal\" \"fbd2d84689e84e35\") (\"_match_lowered\" \"6d9dc195a8fd84fb\") (\"_match_method\" \"bc67cf811f49ee33\") (\"_match_named\" \"ae2914c791858b3e\") (\"_match_names\" \"cf2c39275a13ad63\") (\"_match_need\" \"48dfcf020e23e681\") (\"_match_nesting\" \"b447dd20b2fcf139\") (\"_match_plain_literal\" \"ed7b0623b9fa7ead\") (\"_match_prologue\" \"152f560e01bac93b\") (\"_match_settled\" \"dbbcfeab1c0e5adc\") (\"_match_slot\" \"0d53e4908dea5006\") (\"_match_stepped\" \"c58578d0446a7c8d\") (\"_match_tests\" \"b8c9bd39dda44d95\") (\"_match_value\" \"f5b6f9f08dd4642f\") (\"_match_viewable\" \"120811b228f79c27\") (\"_match_viewed\" \"f14d7bcd8814b348\") (\"match_condition_lowering\" \"511365a3e759efef\") (\"match_lowering\" \"ed65da10ecb0dbc7\"))))) \"lib/rewrite.x\" \"src/grammar.x\" (((\"match_condition_lowering\") ((func ((\"Code\"))) \"Code\")) ((\"match_lowering\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"match_condition_lowering\")) (arg-names \"node\")) ((\"source-node\" (arg-names \"match_lowering\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/pattern-match.x\" 31829)) (compile-time rewrite node match \"match_lowering\" (macrodef (name matched) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?subject) (kind expr) (sequence 0)) (macro-param (binder *rows) (kind match-row) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?subject) (source ?)) (value ?) (expression ?__macro_expression_subject) (splice *)) (capture (!and (source *rows) (source *)) (!and (value *) (value *) (value *__macro_splice_rows))))) (template (seq (match (expr (macro-expr) ?__macro_expression_subject) (*__macro_splice_rows)))) (rebuild ((seq (match ?__macro_expression_subject (*__macro_splice_rows))) ((? ? ?__macro_expression_subject ? ? ?) (? ? ? *__macro_splice_rows ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 64) (column 1) (length 5) (position 2278))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?subject *rows))) ((\"source-node\" (compile-time \"src/components/pattern-match.x\" 33681)) (compile-time rewrite node match-if \"match_condition_lowering\" (match-if *) ())) ((\"source-node\" (declaration \"src/components/pattern-match.x\" 31942)) (project-meta \"match_lowering\" ((func ((\"Code\"))) \"Code\") \"src/components/pattern-match.x\")) ((\"source-node\" (declaration \"src/components/pattern-match.x\" 33773)) (project-meta \"match_condition_lowering\" ((func ((\"Code\"))) \"Code\") \"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_arm\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_assigned\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_binders\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_bits\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_capture\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_captures\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_capturing\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_condition\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_condition_of\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_conditions\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_cursor\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_cursors\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_declare\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_fallback\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_finished\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_frame\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_fresh\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_guard\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_head\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_held\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_int\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_is\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_joined\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_labels\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_leaf\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_list\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_listed\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_literal\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_lowered\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_method\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_named\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_names\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_need\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_nesting\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_plain_literal\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_prologue\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_settled\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_slot\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_stepped\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_tests\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_value\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_viewable\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_viewed\") (\"src/components/pattern-match.x\"))) (((\"source-node\" (provider-source \"src/components/pattern-match.x\" 0)) (source \"5d5a125b\" ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) () ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
-  _334 = String_var(_333);
-  _335 = String_new("(interface 8 \"src/components/printf-format.x\" \"2c367535\" ((((\"source-node\" (meta-hashes \"src/components/printf-format.x\" 0)) (meta-hashes \"src/components/printf-format.x\" ((\"_printf_conversion\" \"ae9e6c9135c15636\") (\"_printf_count\" \"9c15e6fe3f8fb365\") (\"_printf_fail\" \"234f6a8aa9d1c364\") (\"_printf_has_var\" \"9bafe40183927054\") (\"_printf_is_var\" \"f3e062a89c8027a8\") (\"_printf_length\" \"abe4584d6e3de11f\") (\"_printf_library\" \"169b36d9d38c6b78\") (\"_printf_lowered\" \"68d17d24794d66c7\") (\"_printf_position\" \"de12f3fc2bd08028\") (\"_printf_read\" \"39826491fb3af27e\") (\"_printf_reads\" \"0592dc2effa94d2d\") (\"_printf_report\" \"19065638f8492382\") (\"_printf_scan\" \"7bafa004e3c6b1af\") (\"_printf_shown\" \"c50ce209778d9e28\") (\"_printf_text\" \"9ef24686b3757d73\") (\"_printf_type\" \"0e646d401b27aa5d\") (\"_printf_valid\" \"611d71a66fb7b0d7\") (\"_printf_walked\" \"322f9e151be6a941\") (\"printf_values\" \"5f923286d7d213df\"))))) \"lib/rewrite.x\" (((\"printf_values\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"printf_values\")) (arg-names \"code\")) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 2430)) (compile-time macrodef (macrodef (name fail.printf_position) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (* char) (literal (* char) \"\\\"positional formats cannot infer Var argument types\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (* char) (literal (* char) \"\\\"positional formats cannot infer Var argument types\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 63) (column 1) (length 5) (position 2430))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 2556)) (compile-time macrodef (macrodef (name fail.printf_missing_count) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (* char) (literal (* char) \"\\\"format consumes a missing \\\'*\\\' argument\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (* char) (literal (* char) \"\\\"format consumes a missing \\\'*\\\' argument\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 66) (column 1) (length 5) (position 2556))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 2675)) (compile-time macrodef (macrodef (name fail.printf_incomplete) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (* char) (literal (* char) \"\\\"incomplete format conversion\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (* char) (literal (* char) \"\\\"incomplete format conversion\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 69) (column 1) (length 5) (position 2675))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 2781)) (compile-time macrodef (macrodef (name fail.printf_conversion) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?spec) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?spec) (source ?)) (value ?) (expression ?__macro_expression_spec) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"unsupported or malformed format conversion \")))) (segvar (expr (macro-expr) ?__macro_expression_spec)))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"unsupported or malformed format conversion \")))) (segvar ?__macro_expression_spec)))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_spec ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 72) (column 1) (length 5) (position 2781))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 2920)) (compile-time macrodef (macrodef (name fail.printf_missing_argument) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?spec) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?spec) (source ?)) (value ?) (expression ?__macro_expression_spec) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"format conversion \")))) (segvar (expr (macro-expr) ?__macro_expression_spec)) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" consumes a missing argument\")))))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"format conversion \")))) (segvar ?__macro_expression_spec) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" consumes a missing argument\"))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_spec ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 75) (column 1) (length 5) (position 2920))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 3068)) (compile-time macrodef (macrodef (name fail.printf_native_argument) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?spec) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?spec) (source ?)) (value ?) (expression ?__macro_expression_spec) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (macro-expr) (op + (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"cannot infer a native argument for Var at \")))) (segvar (expr (macro-expr) ?__macro_expression_spec)) (declaration-cache (string (expr (\"String\") (literal (\"String\") \"; use an \")))))) (expr (* char) (literal (* char) \"\\\"explicit converter for this format conversion\\\"\")))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (macro-expr) (op + (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"cannot infer a native argument for Var at \")))) (segvar ?__macro_expression_spec) (declaration-cache (string (expr (\"String\") (literal (\"String\") \"; use an \")))))) (expr (* char) (literal (* char) \"\\\"explicit converter for this format conversion\\\"\"))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_spec ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 78) (column 1) (length 5) (position 3068))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 3281)) (compile-time macrodef (macrodef (name fail.printf_static_format) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (* char) (literal (* char) \"\\\"Var arguments require a single static format literal\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (* char) (literal (* char) \"\\\"Var arguments require a single static format literal\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 83) (column 1) (length 5) (position 3281))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 3414)) (compile-time macrodef (macrodef (name fail.printf_unused_argument) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (* char) (literal (* char) \"\\\"Var argument has no corresponding format conversion\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (* char) (literal (* char) \"\\\"Var argument has no corresponding format conversion\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 86) (column 1) (length 5) (position 3414))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 3553)) (compile-time macrodef (macrodef (name fail.printf_shown) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?name) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?name) (source ?)) (value ?) (expression ?__macro_expression_name) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_report\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"%s cannot read type \")))) (segvar (expr (macro-expr) ?__macro_expression_name)) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" as text; pass its .str() or .repr()\")))))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_report\"))) (args ?__macro_expression_site (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"%s cannot read type \")))) (segvar ?__macro_expression_name) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" as text; pass its .str() or .repr()\"))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_name ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 90) (column 1) (length 5) (position 3553))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 9443)) (compile-time macrodef (macrodef (name x2c.printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"printf\"))) (args (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"printf\"))) (args ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 254) (column 1) (length 5) (position 9443))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 9538)) (compile-time macrodef (macrodef (name x2c.fprintf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?stream) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?stream) (source ?)) (value ?) (expression ?__macro_expression_stream) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"fprintf\"))) (args (expr (macro-expr) ?__macro_expression_stream) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"fprintf\"))) (args ?__macro_expression_stream ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_stream ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 256) (column 1) (length 5) (position 9538))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 9663)) (compile-time macrodef (macrodef (name x2c.sprintf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?text) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?text) (source ?)) (value ?) (expression ?__macro_expression_text) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"sprintf\"))) (args (expr (macro-expr) ?__macro_expression_text) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"sprintf\"))) (args ?__macro_expression_text ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_text ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 259) (column 1) (length 5) (position 9663))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 9779)) (compile-time macrodef (macrodef (name x2c.snprintf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?text) (kind expr) (sequence 0)) (macro-param (binder ?size) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?text) (source ?)) (value ?) (expression ?__macro_expression_text) (splice *)) (capture (!and (source ?size) (source ?)) (value ?) (expression ?__macro_expression_size) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"snprintf\"))) (args (expr (macro-expr) ?__macro_expression_text) (expr (macro-expr) ?__macro_expression_size) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"snprintf\"))) (args ?__macro_expression_text ?__macro_expression_size ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_text ? ? ?) (? ? ?__macro_expression_size ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 261) (column 1) (length 5) (position 9779))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 9921)) (compile-time macrodef (macrodef (name x2c.string_printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"String_printf\"))) (args (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"String_printf\"))) (args ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 264) (column 1) (length 5) (position 9921))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10030)) (compile-time macrodef (macrodef (name x2c.file_printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?file) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?file) (source ?)) (value ?) (expression ?__macro_expression_file) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"File_printf\"))) (args (expr (macro-expr) ?__macro_expression_file) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"File_printf\"))) (args ?__macro_expression_file ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_file ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 266) (column 1) (length 5) (position 10030))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10159)) (compile-time macrodef (macrodef (name x2c.buffer_printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?buffer) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?buffer) (source ?)) (value ?) (expression ?__macro_expression_buffer) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Buffer_printf\"))) (args (expr (macro-expr) ?__macro_expression_buffer) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Buffer_printf\"))) (args ?__macro_expression_buffer ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_buffer ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 269) (column 1) (length 5) (position 10159))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10297)) (compile-time rewrite call \"printf\" \"printf_values\" (macrodef (name x2c.printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"printf\"))) (args (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"printf\"))) (args ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 254) (column 1) (length 5) (position 9443))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?format *values))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10326)) (compile-time rewrite call \"fprintf\" \"printf_values\" (macrodef (name x2c.fprintf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?stream) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?stream) (source ?)) (value ?) (expression ?__macro_expression_stream) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"fprintf\"))) (args (expr (macro-expr) ?__macro_expression_stream) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"fprintf\"))) (args ?__macro_expression_stream ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_stream ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 256) (column 1) (length 5) (position 9538))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?stream ?format *values))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10356)) (compile-time rewrite call \"sprintf\" \"printf_values\" (macrodef (name x2c.sprintf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?text) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?text) (source ?)) (value ?) (expression ?__macro_expression_text) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"sprintf\"))) (args (expr (macro-expr) ?__macro_expression_text) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"sprintf\"))) (args ?__macro_expression_text ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_text ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 259) (column 1) (length 5) (position 9663))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?text ?format *values))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10386)) (compile-time rewrite call \"snprintf\" \"printf_values\" (macrodef (name x2c.snprintf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?text) (kind expr) (sequence 0)) (macro-param (binder ?size) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?text) (source ?)) (value ?) (expression ?__macro_expression_text) (splice *)) (capture (!and (source ?size) (source ?)) (value ?) (expression ?__macro_expression_size) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"snprintf\"))) (args (expr (macro-expr) ?__macro_expression_text) (expr (macro-expr) ?__macro_expression_size) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"snprintf\"))) (args ?__macro_expression_text ?__macro_expression_size ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_text ? ? ?) (? ? ?__macro_expression_size ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 261) (column 1) (length 5) (position 9779))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?text ?size ?format *values))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10417)) (compile-time rewrite call \"String_printf\" \"printf_values\" (macrodef (name x2c.string_printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"String_printf\"))) (args (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"String_printf\"))) (args ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 264) (column 1) (length 5) (position 9921))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?format *values))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10453)) (compile-time rewrite call \"File_printf\" \"printf_values\" (macrodef (name x2c.file_printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?file) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?file) (source ?)) (value ?) (expression ?__macro_expression_file) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"File_printf\"))) (args (expr (macro-expr) ?__macro_expression_file) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"File_printf\"))) (args ?__macro_expression_file ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_file ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 266) (column 1) (length 5) (position 10030))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?file ?format *values))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10487)) (compile-time rewrite call \"Buffer_printf\" \"printf_values\" (macrodef (name x2c.buffer_printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?buffer) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?buffer) (source ?)) (value ?) (expression ?__macro_expression_buffer) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Buffer_printf\"))) (args (expr (macro-expr) ?__macro_expression_buffer) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Buffer_printf\"))) (args ?__macro_expression_buffer ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_buffer ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 269) (column 1) (length 5) (position 10159))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?buffer ?format *values))) ((\"source-node\" (declaration \"src/components/printf-format.x\" 10598)) (project-meta \"printf_values\" ((func ((\"Code\"))) \"Code\") \"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_conversion\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_count\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_fail\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_has_var\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_is_var\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_length\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_library\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_lowered\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_position\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_read\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_reads\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_report\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_scan\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_shown\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_text\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_type\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_valid\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_walked\") (\"src/components/printf-format.x\"))) (((\"source-node\" (provider-source \"src/components/printf-format.x\" 0)) (source \"2c367535\" ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")))))) () ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
-  _336 = String_var(_335);
-  _337 = String_new("(interface 8 \"src/components/protocol-adapters.x\" \"86caf914\" ((((\"source-node\" (meta-hashes \"src/components/protocol-adapters.x\" 0)) (meta-hashes \"src/components/protocol-adapters.x\" ((\"_protocol_copy_argument\" \"dcc0201141ee3f44\") (\"_protocol_descriptor\" \"30483c90e3e7f1c3\") (\"_protocol_export_record\" \"54d43034974abe68\") (\"_protocol_forward\" \"6b79e58088418c6d\") (\"_protocol_function\" \"48573f67c06e7be5\") (\"_protocol_guarded\" \"27df5a03da803036\") (\"_protocol_prototype\" \"365e7ef71a22cab9\") (\"_protocol_renders\" \"a62ced25ed62640d\") (\"protocol_conformance\" \"7d4eceeec65126cc\"))))) \"lib/rewrite.x\" (((\"protocol_conformance\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"protocol_conformance\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/protocol-adapters.x\" 8768)) (compile-time rewrite node conform \"protocol_conformance\" (conform *) ())) ((\"source-node\" (declaration \"src/components/protocol-adapters.x\" 8914)) (project-meta \"protocol_conformance\" ((func ((\"Code\"))) \"Code\") \"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_copy_argument\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_descriptor\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_export_record\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_forward\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_function\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_guarded\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_prototype\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_renders\") (\"src/components/protocol-adapters.x\"))) (((\"source-node\" (provider-source \"src/components/protocol-adapters.x\" 0)) (source \"86caf914\" ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")))))) () ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
-  _338 = String_var(_337);
-  _339 = String_new("(interface 8 \"src/components/raise.x\" \"789781e6\" ((((\"source-node\" (meta-hashes \"src/components/raise.x\" 0)) (meta-hashes \"src/components/raise.x\" ((\"_raise_immutable\" \"5426fd490c0477c6\") (\"_raise_value\" \"ad17f230de7ced4a\") (\"raise_lowering\" \"8af32aad85c7673c\"))))) \"lib/rewrite.x\" \"src/grammar.x\" (((\"raise_lowering\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"raise_lowering\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/raise.x\" 806)) (compile-time macrodef (macrodef (name report.raise_mutable_detail) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?type) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?type) (source ?)) (value ?) (expression ?__macro_expression_type) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_error_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<type>\" type)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"raise detail type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args (expr (macro-expr) ?__macro_expression_type))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" is not immutable\")))))) (expr (* char) (literal (* char) \"\\\"use a numeric value, enum, Symbol, Atom, String, List, or Var\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_error_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<type>\" type)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"raise detail type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args ?__macro_expression_type)))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" is not immutable\")))))) (expr (* char) (literal (* char) \"\\\"use a numeric value, enum, Symbol, Atom, String, List, or Var\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_type ? ? ?)))) (leaf 1) (origin ((file \"src/components/raise.x\") (line 20) (column 1) (length 5) (position 806))) (file \"src/components/raise.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/raise.x\" 1822)) (compile-time rewrite node raise \"raise_lowering\" (macrodef (name raised) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?code) (kind expr) (sequence 0)) (macro-param (binder *details) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?code) (source ?)) (value ?) (expression ?__macro_expression_code) (splice *)) (capture (!and (source *details) (source *)) (!and (value *) (value *) (value *__macro_splice_details))))) (template (seq (raise (expr (macro-expr) ?__macro_expression_code) (args *__macro_splice_details)))) (rebuild ((seq (raise ?__macro_expression_code (args *__macro_splice_details))) ((? ? ?__macro_expression_code ? ? ?) (? ? ? *__macro_splice_details ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 59) (column 1) (length 5) (position 2129))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?code *details))) ((\"source-node\" (declaration \"src/components/raise.x\" 1946)) (project-meta \"raise_lowering\" ((func ((\"Code\"))) \"Code\") \"src/components/raise.x\")) ((\"unit-static\" \"_raise_immutable\") (\"src/components/raise.x\")) ((\"unit-static\" \"_raise_value\") (\"src/components/raise.x\"))) (((\"source-node\" (provider-source \"src/components/raise.x\" 0)) (source \"789781e6\" ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) () ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
-  _340 = String_var(_339);
-  _341 = String_new("(interface 8 \"src/components/string-switch.x\" \"3c400ab0\" ((((\"source-node\" (meta-hashes \"src/components/string-switch.x\" 0)) (meta-hashes \"src/components/string-switch.x\" ((\"_string_case_index\" \"e708a74e402727e6\") (\"_string_case_key\" \"22e93470cce42c1c\") (\"_string_case_text\" \"076cd0a435b75461\") (\"_string_cases\" \"e9cd947fe1caf409\") (\"_string_switch_helper\" \"c4aee37c2f6fd237\") (\"string_switch_lowering\" \"5e466d1c14742e93\"))))) \"lib/rewrite.x\" \"src/grammar.x\" \"src/ast-rewrite.x\" \"lib/compiler-meta.x\" (((\"source-node\" (arg-names \"string_switch_lowering\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/string-switch.x\" 885)) (compile-time macrodef (macrodef (name report.string_switch_case) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_error_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"a case in a String switch takes a string literal\\\"\")) (expr (* char) (literal (* char) \"\\\"compare computed values with an if chain or match\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_error_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"a case in a String switch takes a string literal\\\"\")) (expr (* char) (literal (* char) \"\\\"compare computed values with an if chain or match\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/string-switch.x\") (line 22) (column 1) (length 5) (position 885))) (file \"src/components/string-switch.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/string-switch.x\" 4151)) (compile-time rewrite node switch \"string_switch_lowering\" (macrodef (name switched) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?subject) (kind expr) (sequence 0)) (macro-param (binder ?body) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?subject) (source ?)) (value ?) (expression ?__macro_expression_subject) (splice *)) (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)))) (template (seq (switch (expr (macro-expr) ?__macro_expression_subject) ?__macro_value_body))) (rebuild ((seq (switch ?__macro_expression_subject ?__macro_value_body)) ((? ? ?__macro_expression_subject ? ? ?) (? ?__macro_value_body ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 100) (column 1) (length 5) (position 3279))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?subject ?body))) ((\"source-node\" (declaration \"src/components/string-switch.x\" 4309)) (project-meta \"string_switch_lowering\" ((func ((\"Code\"))) \"Code\") \"src/components/string-switch.x\")) ((\"string_switch_lowering\") ((func ((\"Code\"))) \"Code\")) ((\"unit-static\" \"_string_case_index\") (\"src/components/string-switch.x\")) ((\"unit-static\" \"_string_case_key\") (\"src/components/string-switch.x\")) ((\"unit-static\" \"_string_case_text\") (\"src/components/string-switch.x\")) ((\"unit-static\" \"_string_cases\") (\"src/components/string-switch.x\")) ((\"unit-static\" \"_string_switch_helper\") (\"src/components/string-switch.x\"))) (((\"source-node\" (provider-source \"src/components/string-switch.x\" 0)) (source \"3c400ab0\" ((\"cwd:./ast-rewrite.x\" \"search:absent\") (\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/ast-rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"1acaf4a7\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/ast-rewrite.x\" \"fb2226a0\") (\"src/components/ast-rewrite.x\" \"search:absent\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) () ((\"cwd:./ast-rewrite.x\" \"search:absent\") (\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/ast-rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"1acaf4a7\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/ast-rewrite.x\" \"fb2226a0\") (\"src/components/ast-rewrite.x\" \"search:absent\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
-  _342 = String_var(_341);
-  _343 = String_new("(interface 8 \"src/components/try-catch.x\" \"002e45c0\" ((((\"source-node\" (meta-hashes \"src/components/try-catch.x\" 0)) (meta-hashes \"src/components/try-catch.x\" ((\"_try_arm_exits\" \"a25634ab221e5138\") (\"_try_catch_clause\" \"9372c4d98baaaf53\") (\"_try_catch_handle\" \"f81ae688119cc495\") (\"_try_check_label\" \"f3e6bdacef0e0770\") (\"_try_departure\" \"4ae016f325cb8129\") (\"_try_exits\" \"f29db5f014b73ad4\") (\"_try_finalizer_label\" \"d41e51c69bd68d2a\") (\"_try_frame_address\" \"f14a55cc77362204\") (\"_try_landing\" \"a468e8a3d5411aa6\") (\"_x2c_try_catch_cases\" \"9fd4515f26fe22f5\") (\"_x2c_try_catch_patterns\" \"ad50185f14b209d4\") (\"_x2c_try_catch_site\" \"a6335635c9de5e33\") (\"_x2c_try_exits_placement\" \"60e196477c7046f0\") (\"_x2c_try_landing\" \"5360f04122dea050\") (\"try_lowering\" \"446ec2c484d10343\"))))) \"lib/rewrite.x\" \"src/grammar.x\" (((\"_x2c_try_catch_cases\") ((func ((\"List\") (\"List\"))) \"List\")) ((\"_x2c_try_catch_patterns\") ((func ((\"List\") (\"List\"))) \"List\")) ((\"_x2c_try_catch_site\") ((func ((\"List\") (\"List\"))) \"List\")) ((\"_x2c_try_exits_placement\") ((func ((\"List\"))) \"List\")) ((\"_x2c_try_landing\") ((func ((\"List\") (\"List\") (\"List\"))) \"List\")) ((\"source-node\" (arg-names \"_x2c_try_catch_cases\")) (arg-names \"selected\" \"arms\")) ((\"source-node\" (arg-names \"_x2c_try_catch_patterns\")) (arg-names \"patterns\" \"items\")) ((\"source-node\" (arg-names \"_x2c_try_catch_site\")) (arg-names \"frame\" \"clause\")) ((\"source-node\" (arg-names \"_x2c_try_exits_placement\")) (arg-names \"exits\")) ((\"source-node\" (arg-names \"_x2c_try_landing\")) (arg-names \"frame\" \"clause\" \"exits\")) ((\"source-node\" (arg-names \"try_lowering\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/try-catch.x\" 1015)) (compile-time macrodef (macrodef (name fail.try_finalizer_label) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?label) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?label) (source ?)) (value ?) (expression ?__macro_expression_label) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<emit>\" emit)) (expr (* char) (literal (* char) \"\\\"a finally body cannot define a label\\\"\")) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"a finalizer runs on every path that leaves its region, so \\\'\")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Code_binding_spelling\"))) (args (expr (macro-expr) ?__macro_expression_label))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \"\\\' would be defined once for each\")))))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<emit>\" emit)) (expr (* char) (literal (* char) \"\\\"a finally body cannot define a label\\\"\")) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"a finalizer runs on every path that leaves its region, so \\\'\")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Code_binding_spelling\"))) (args ?__macro_expression_label)))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \"\\\' would be defined once for each\"))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_label ? ? ?)))) (leaf 1) (origin ((file \"src/components/try-catch.x\") (line 23) (column 1) (length 5) (position 1015))) (file \"src/components/try-catch.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/try-catch.x\" 1797)) (compile-time macrodef (macrodef (name x2c.try.site) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?frame) (kind name) (sequence 0)) (macro-param (binder ?handle) (kind name) (sequence 0)) (macro-param (binder ?count) (kind expr) (sequence 0)) (macro-param (binder ?fallback) (kind expr) (sequence 0)) (macro-param (binder ?state) (kind expr) (sequence 0)) (macro-param (binder *patterns) (kind expr) (sequence 1)))) (fresh ((?__macro_local_0 \"arms\" 0) (?__macro_local_1 \"patterns\" 0) (?__macro_local_2 \"site\" 0))) (captures ()) (pattern (args (capture (!and (source ?frame) (source ?)) (value ?) (expression ?__macro_expression_frame) (splice *)) (capture (!and (source ?handle) (source ?)) (value ?__macro_value_handle) (expression ?) (splice *)) (capture (!and (source ?count) (source ?)) (value ?) (expression ?__macro_expression_count) (splice *)) (capture (!and (source ?fallback) (source ?)) (value ?) (expression ?__macro_expression_fallback) (splice *)) (capture (!and (source ?state) (source ?)) (value ?) (expression ?__macro_expression_state) (splice *)) (capture (!and (source *patterns) (source *)) (!and (value *__macro_value_patterns) (value *) (value *))))) (template (seq (declare (static \"MatchCaptureSite\") (bindings (bind ?__macro_local_0 ((dim (expr (macro-expr) ?__macro_expression_count)))))) (declare (\"Var\") (bindings (bind ?__macro_local_1 ((dim (expr (macro-expr) ?__macro_expression_count)))))) (declare (static \"ErrorCatchSite\") (bindings (op = (bind ?__macro_local_2 ()) (expr () (composite (commas (expr (macro-expr) (ident ?__macro_local_0)) (expr (macro-expr) ?__macro_expression_fallback) (expr (macro-expr) ?__macro_expression_count) (expr (macro-expr) ?__macro_expression_state) (expr (int) (op - (expr (int) (literal (int) \"1\")))))))))) (if (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_error_catch_site_pending\"))) (args (expr (macro-expr) (op & (expr (macro-expr) (ident ?__macro_local_2))))))) (block (macro-slot 1 (expr (macro-expr) (meta-call (expr ((func ((\"List\") (\"List\"))) \"List\") (ident (binding 1 \"_x2c_try_catch_patterns\"))) (args (expr (macro-expr) (ident ?__macro_local_1)) (expr (\"List\") (meta-cap (*__macro_value_patterns))))))))) (declare (volatile \"ErrorHandler\") (bindings (op = (bind ?__macro_value_handle ()) (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_error_catch_site_push\"))) (args (expr (macro-expr) (op & (expr (macro-expr) ?__macro_expression_frame))) (expr (macro-expr) (op & (expr (macro-expr) (ident ?__macro_local_2)))) (expr (macro-expr) (ident ?__macro_local_1)))))))))) (rebuild ()) (leaf 0) (origin ((file \"src/components/try-catch.x\") (line 45) (column 1) (length 5) (position 1797))) (file \"src/components/try-catch.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/try-catch.x\" 3981)) (compile-time macrodef (macrodef (name x2c.try.handled) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?frame) (kind name) (sequence 0)) (macro-param (binder ?handle) (kind name) (sequence 0)) (macro-param (binder ?unhandled) (kind block) (sequence 0)) (macro-param (binder *arms) (kind block) (sequence 1)))) (fresh ((?__macro_local_0 \"selected\" 0))) (captures ()) (pattern (args (capture (!and (source ?frame) (source ?)) (value ?) (expression ?__macro_expression_frame) (splice *)) (capture (!and (source ?handle) (source ?)) (value ?) (expression ?__macro_expression_handle) (splice *)) (capture (!and (source ?unhandled) (source ?)) (value ?__macro_value_unhandled) (expression ?) (splice *)) (capture (!and (source *arms) (source *)) (!and (value *__macro_value_arms) (value *) (value *))))) (template (seq (if (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_exception_is_error_target\"))) (args (expr (macro-expr) (op & (expr (macro-expr) ?__macro_expression_frame)))))) (block (at m-origin (declare (int) (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_error_catch_selected\"))) (args (expr (macro-expr) ?__macro_expression_handle)))))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_error_catch_detach\"))) (args (expr (macro-expr) ?__macro_expression_handle)))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_exception_mark_handled\"))) (args (expr (macro-expr) (op & (expr (macro-expr) ?__macro_expression_frame)))))))) (macro-slot 1 (expr (macro-expr) (meta-call (expr ((func ((\"List\") (\"List\"))) \"List\") (ident (binding 2 \"_x2c_try_catch_cases\"))) (args (expr (macro-expr) (ident ?__macro_local_0)) (expr (\"List\") (meta-cap (*__macro_value_arms)))))))) ?__macro_value_unhandled))) (rebuild ()) (leaf 0) (origin ((file \"src/components/try-catch.x\") (line 105) (column 1) (length 5) (position 3981))) (file \"src/components/try-catch.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/try-catch.x\" 5330)) (compile-time macrodef (macrodef (name x2c.try.frame) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?frame) (kind name) (sequence 0)) (macro-param (binder ?clause) (kind expr) (sequence 0)) (macro-param (binder ?body) (kind block) (sequence 0)) (macro-param (binder ?exits) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?frame) (source ?)) (value ?__macro_value_frame) (expression ?__macro_expression_frame) (splice *)) (capture (!and (source ?clause) (source ?)) (value ?__macro_value_clause) (expression ?) (splice *)) (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)) (capture (!and (source ?exits) (source ?)) (value ?__macro_value_exits) (expression ?) (splice *)))) (template (seq (block (at m-origin (declare (\"ExceptionFrame\") (bindings (bind ?__macro_value_frame ())))) (macro-slot 1 (expr (macro-expr) (meta-call (expr ((func ((\"List\") (\"List\"))) \"List\") (ident (binding 3 \"_x2c_try_catch_site\"))) (args (expr (\"List\") (meta-cap ?__macro_value_frame)) (expr (\"List\") (meta-cap ?__macro_value_clause)))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_exception_push\"))) (args (expr (macro-expr) (op & (expr (macro-expr) ?__macro_expression_frame)))))))) (at m-origin (if (expr (macro-expr) (op ! (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"sigsetjmp\"))) (args (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_frame) (\"env\"))) (expr (int) (literal (int) \"0\"))))))) ?__macro_value_body (block (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_exception_landed\"))) (args (expr (macro-expr) (op & (expr (macro-expr) ?__macro_expression_frame)))))))) (macro-slot 1 (expr (macro-expr) (meta-call (expr ((func ((\"List\") (\"List\") (\"List\"))) \"List\") (ident (binding 4 \"_x2c_try_landing\"))) (args (expr (\"List\") (meta-cap ?__macro_value_frame)) (expr (\"List\") (meta-cap ?__macro_value_clause)) (expr (\"List\") (meta-cap ?__macro_value_exits))))))))) (macro-slot 1 (expr (macro-expr) (meta-call (expr ((func ((\"List\"))) \"List\") (ident (binding 5 \"_x2c_try_exits_placement\"))) (args (expr (\"List\") (meta-cap ?__macro_value_exits))))))))) (rebuild ()) (leaf 0) (origin ((file \"src/components/try-catch.x\") (line 141) (column 1) (length 5) (position 5330))) (file \"src/components/try-catch.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/try-catch.x\" 10337)) (compile-time rewrite node try \"try_lowering\" (macrodef (name caught) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind block) (sequence 0)) (macro-param (binder ?finalizer) (kind block) (sequence 0)) (macro-param (binder *arms) (kind catch) (sequence 1)))) (fresh ((?__macro_local_0 \"error_handler\" 0))) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)) (capture (!and (source ?finalizer) (source ?)) (value ?__macro_value_finalizer) (expression ?) (splice *)) (capture (!and (source *arms) (source *)) (!and (value *) (value *) (value *__macro_splice_arms))))) (template (seq (try ?__macro_value_body (catchcases (*__macro_splice_arms) ?__macro_local_0) ?__macro_value_finalizer))) (rebuild ((seq (try ?__macro_value_body (catchcases (*__macro_splice_arms) ?__macro_local_0) ?__macro_value_finalizer)) ((? ?__macro_value_body ? ? ? ?) (? ?__macro_value_finalizer ? ? ? ?) (? ? ? *__macro_splice_arms ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 54) (column 1) (length 5) (position 1947))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?body ?finalizer *arms))) ((\"source-node\" (compile-time \"src/components/try-catch.x\" 10355)) (compile-time rewrite node try \"try_lowering\" (macrodef (name tried) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind block) (sequence 0)) (macro-param (binder ?finalizer) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)) (capture (!and (source ?finalizer) (source ?)) (value ?__macro_value_finalizer) (expression ?) (splice *)))) (template (seq (try ?__macro_value_body () ?__macro_value_finalizer))) (rebuild ((seq (try ?__macro_value_body () ?__macro_value_finalizer)) ((? ?__macro_value_body ? ? ? ?) (? ?__macro_value_finalizer ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 49) (column 1) (length 5) (position 1791))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?body ?finalizer))) ((\"source-node\" (declaration \"src/components/try-catch.x\" 1468)) (project-meta \"_x2c_try_catch_patterns\" ((func ((\"List\") (\"List\"))) \"List\") \"src/components/try-catch.x\")) ((\"source-node\" (declaration \"src/components/try-catch.x\" 2401)) (project-meta \"_x2c_try_catch_site\" ((func ((\"List\") (\"List\"))) \"List\") \"src/components/try-catch.x\")) ((\"source-node\" (declaration \"src/components/try-catch.x\" 3576)) (project-meta \"_x2c_try_catch_cases\" ((func ((\"List\") (\"List\"))) \"List\") \"src/components/try-catch.x\")) ((\"source-node\" (declaration \"src/components/try-catch.x\" 4572)) (project-meta \"_x2c_try_landing\" ((func ((\"List\") (\"List\") (\"List\"))) \"List\") \"src/components/try-catch.x\")) ((\"source-node\" (declaration \"src/components/try-catch.x\" 5035)) (project-meta \"_x2c_try_exits_placement\" ((func ((\"List\"))) \"List\") \"src/components/try-catch.x\")) ((\"source-node\" (declaration \"src/components/try-catch.x\" 10429)) (project-meta \"try_lowering\" ((func ((\"Code\"))) \"Code\") \"src/components/try-catch.x\")) ((\"try_lowering\") ((func ((\"Code\"))) \"Code\")) ((\"unit-static\" \"_try_arm_exits\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_catch_clause\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_catch_handle\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_check_label\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_departure\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_exits\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_finalizer_label\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_frame_address\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_landing\") (\"src/components/try-catch.x\"))) (((\"source-node\" (provider-source \"src/components/try-catch.x\" 0)) (source \"002e45c0\" ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) (\"_x2c_try_catch_cases\" \"_x2c_try_catch_patterns\" \"_x2c_try_catch_site\" \"_x2c_try_exits_placement\" \"_x2c_try_landing\") ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
-  _344 = String_var(_343);
-  _345 = String_new("(interface 8 \"src/grammar.x\" \"d68d0752\" ((((\"source-node\" (meta-hashes \"src/grammar.x\" 0)) (meta-hashes \"src/grammar.x\" ((\"Ast_declarator_pattern\" \"a3f76d7e0d5c56f5\") (\"Ast_lambda_pattern\" \"c2fdc0cfad196164\") (\"Ast_return_none\" \"af3dafef4d441d6b\") (\"Macro_call_content\" \"381b5c2cd66f59a1\") (\"Macro_content_pattern\" \"8575100b309aeae8\"))))) \"lib/common.x\" \"lib/macrovalue/macrovalue.x\" (((typedef \"Ast\") (\"List\")) ((\"Ast\") (typedef \"Ast\")) ((\"Ast_declarator_pattern\") ((func ((\"List\"))) \"List\")) ((\"Ast_lambda_pattern\") ((func ((void))) \"List\")) ((\"Ast_return_none\") ((func ((void))) \"List\")) ((\"Macro_call_content\") ((func ((\"Macro\") (\"List\") (\"List\"))) \"List\")) ((\"Macro_content_pattern\") ((func ((\"Macro\") (\"List\"))) \"List\")) ((\"source-node\" (arg-names \"Ast_declarator_pattern\")) (arg-names \"fields\")) ((\"source-node\" (arg-names \"Macro_call_content\")) (arg-names \"call\" \"callee\" \"arguments\")) ((\"source-node\" (arg-names \"Macro_content_pattern\")) (arg-names \"shape\" \"names\")) ((\"source-node\" (compile-time \"src/grammar.x\" 1791)) (compile-time macrodef (macrodef (name tried) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind block) (sequence 0)) (macro-param (binder ?finalizer) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)) (capture (!and (source ?finalizer) (source ?)) (value ?__macro_value_finalizer) (expression ?) (splice *)))) (template (seq (try ?__macro_value_body () ?__macro_value_finalizer))) (rebuild ((seq (try ?__macro_value_body () ?__macro_value_finalizer)) ((? ?__macro_value_body ? ? ? ?) (? ?__macro_value_finalizer ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 49) (column 1) (length 5) (position 1791))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 1947)) (compile-time macrodef (macrodef (name caught) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind block) (sequence 0)) (macro-param (binder ?finalizer) (kind block) (sequence 0)) (macro-param (binder *arms) (kind catch) (sequence 1)))) (fresh ((?__macro_local_0 \"error_handler\" 0))) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)) (capture (!and (source ?finalizer) (source ?)) (value ?__macro_value_finalizer) (expression ?) (splice *)) (capture (!and (source *arms) (source *)) (!and (value *) (value *) (value *__macro_splice_arms))))) (template (seq (try ?__macro_value_body (catchcases (*__macro_splice_arms) ?__macro_local_0) ?__macro_value_finalizer))) (rebuild ((seq (try ?__macro_value_body (catchcases (*__macro_splice_arms) ?__macro_local_0) ?__macro_value_finalizer)) ((? ?__macro_value_body ? ? ? ?) (? ?__macro_value_finalizer ? ? ? ?) (? ? ? *__macro_splice_arms ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 54) (column 1) (length 5) (position 1947))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2129)) (compile-time macrodef (macrodef (name raised) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?code) (kind expr) (sequence 0)) (macro-param (binder *details) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?code) (source ?)) (value ?) (expression ?__macro_expression_code) (splice *)) (capture (!and (source *details) (source *)) (!and (value *) (value *) (value *__macro_splice_details))))) (template (seq (raise (expr (macro-expr) ?__macro_expression_code) (args *__macro_splice_details)))) (rebuild ((seq (raise ?__macro_expression_code (args *__macro_splice_details))) ((? ? ?__macro_expression_code ? ? ?) (? ? ? *__macro_splice_details ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 59) (column 1) (length 5) (position 2129))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2278)) (compile-time macrodef (macrodef (name matched) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?subject) (kind expr) (sequence 0)) (macro-param (binder *rows) (kind match-row) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?subject) (source ?)) (value ?) (expression ?__macro_expression_subject) (splice *)) (capture (!and (source *rows) (source *)) (!and (value *) (value *) (value *__macro_splice_rows))))) (template (seq (match (expr (macro-expr) ?__macro_expression_subject) (*__macro_splice_rows)))) (rebuild ((seq (match ?__macro_expression_subject (*__macro_splice_rows))) ((? ? ?__macro_expression_subject ? ? ?) (? ? ? *__macro_splice_rows ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 64) (column 1) (length 5) (position 2278))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2431)) (compile-time macrodef (macrodef (name deferred) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)))) (template (seq (defer ?__macro_value_body))) (rebuild ((seq (defer ?__macro_value_body)) ((? ?__macro_value_body ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 69) (column 1) (length 5) (position 2431))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2520)) (compile-time macrodef (macrodef (name if_then) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?condition) (kind expr) (sequence 0)) (macro-param (binder ?yes) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?condition) (source ?)) (value ?) (expression ?__macro_expression_condition) (splice *)) (capture (!and (source ?yes) (source ?)) (value ?__macro_value_yes) (expression ?) (splice *)))) (template (seq (if (expr (macro-expr) ?__macro_expression_condition) ?__macro_value_yes))) (rebuild ((seq (if ?__macro_expression_condition ?__macro_value_yes)) ((? ? ?__macro_expression_condition ? ? ?) (? ?__macro_value_yes ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 74) (column 1) (length 5) (position 2520))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2636)) (compile-time macrodef (macrodef (name if_else) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?condition) (kind expr) (sequence 0)) (macro-param (binder ?yes) (kind block) (sequence 0)) (macro-param (binder ?no) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?condition) (source ?)) (value ?) (expression ?__macro_expression_condition) (splice *)) (capture (!and (source ?yes) (source ?)) (value ?__macro_value_yes) (expression ?) (splice *)) (capture (!and (source ?no) (source ?)) (value ?__macro_value_no) (expression ?) (splice *)))) (template (seq (if (expr (macro-expr) ?__macro_expression_condition) ?__macro_value_yes ?__macro_value_no))) (rebuild ((seq (if ?__macro_expression_condition ?__macro_value_yes ?__macro_value_no)) ((? ? ?__macro_expression_condition ? ? ?) (? ?__macro_value_yes ? ? ? ?) (? ?__macro_value_no ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 79) (column 1) (length 5) (position 2636))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2772)) (compile-time macrodef (macrodef (name while_loop) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?condition) (kind expr) (sequence 0)) (macro-param (binder ?body) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?condition) (source ?)) (value ?) (expression ?__macro_expression_condition) (splice *)) (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)))) (template (seq (while (expr (macro-expr) ?__macro_expression_condition) ?__macro_value_body))) (rebuild ((seq (while ?__macro_expression_condition ?__macro_value_body)) ((? ? ?__macro_expression_condition ? ? ?) (? ?__macro_value_body ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 84) (column 1) (length 5) (position 2772))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2896)) (compile-time macrodef (macrodef (name do_loop) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind block) (sequence 0)) (macro-param (binder ?condition) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)) (capture (!and (source ?condition) (source ?)) (value ?) (expression ?__macro_expression_condition) (splice *)))) (template (seq (do ?__macro_value_body (expr (macro-expr) ?__macro_expression_condition)))) (rebuild ((seq (do ?__macro_value_body ?__macro_expression_condition)) ((? ?__macro_value_body ? ? ? ?) (? ? ?__macro_expression_condition ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 89) (column 1) (length 5) (position 2896))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3113)) (compile-time macrodef (macrodef (name for_loop) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?init) (kind expr) (sequence 0)) (macro-param (binder ?condition) (kind expr) (sequence 0)) (macro-param (binder ?advance) (kind expr) (sequence 0)) (macro-param (binder ?body) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?init) (source ?)) (value ?) (expression ?__macro_expression_init) (splice *)) (capture (!and (source ?condition) (source ?)) (value ?) (expression ?__macro_expression_condition) (splice *)) (capture (!and (source ?advance) (source ?)) (value ?) (expression ?__macro_expression_advance) (splice *)) (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)))) (template (seq (for (expr (macro-expr) ?__macro_expression_init) (expr (macro-expr) ?__macro_expression_condition) (expr (macro-expr) ?__macro_expression_advance) ?__macro_value_body))) (rebuild ((seq (for ?__macro_expression_init ?__macro_expression_condition ?__macro_expression_advance ?__macro_value_body)) ((? ? ?__macro_expression_init ? ? ?) (? ? ?__macro_expression_condition ? ? ?) (? ? ?__macro_expression_advance ? ? ?) (? ?__macro_value_body ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 95) (column 1) (length 5) (position 3113))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3279)) (compile-time macrodef (macrodef (name switched) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?subject) (kind expr) (sequence 0)) (macro-param (binder ?body) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?subject) (source ?)) (value ?) (expression ?__macro_expression_subject) (splice *)) (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)))) (template (seq (switch (expr (macro-expr) ?__macro_expression_subject) ?__macro_value_body))) (rebuild ((seq (switch ?__macro_expression_subject ?__macro_value_body)) ((? ? ?__macro_expression_subject ? ? ?) (? ?__macro_value_body ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 100) (column 1) (length 5) (position 3279))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3423)) (compile-time macrodef (macrodef (name return_empty) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ()) (fresh ()) (captures ()) (pattern (args)) (template (seq (return))) (rebuild ((seq (return)) ())) (leaf 1) (origin ((file \"src/grammar.x\") (line 105) (column 1) (length 5) (position 3423))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3462)) (compile-time macrodef (macrodef (name return_value) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (seq (return () (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((seq (return () ?__macro_expression_value)) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 106) (column 1) (length 5) (position 3462))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3594)) (compile-time macrodef (macrodef (name expression_statement) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (seq (stmnt (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((seq (stmnt ?__macro_expression_value)) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 109) (column 1) (length 5) (position 3594))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3718)) (compile-time macrodef (macrodef (name lambda_expression) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind expr) (sequence 0)) (macro-param (binder *params) (kind param) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?) (expression ?__macro_expression_body) (splice *)) (capture (!and (source *params) (source *)) (!and (value *) (value *) (value *__macro_splice_params))))) (template (expr (macro-expr) (lambda (params *__macro_splice_params) ?__macro_expression_body))) (rebuild ((expr (macro-expr) (lambda (params *__macro_splice_params) ?__macro_expression_body)) ((? ? ?__macro_expression_body ? ? ?) (? ? ? *__macro_splice_params ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 112) (column 1) (length 5) (position 3718))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3879)) (compile-time macrodef (macrodef (name lambda_captured) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind expr) (sequence 0)) (macro-param (binder ?captures) (kind captures) (sequence 0)) (macro-param (binder *params) (kind param) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?) (expression ?__macro_expression_body) (splice *)) (capture (!and (source ?captures) (source ?)) (value ?) (expression ?) (splice *__macro_splice_captures)) (capture (!and (source *params) (source *)) (!and (value *) (value *) (value *__macro_splice_params))))) (template (expr (macro-expr) (lambda (params *__macro_splice_params) (captures *__macro_splice_captures) ?__macro_expression_body))) (rebuild ((expr (macro-expr) (lambda (params *__macro_splice_params) (captures *__macro_splice_captures) ?__macro_expression_body)) ((? ? ?__macro_expression_body ? ? ?) (? ? ? *__macro_splice_captures ? ?) (? ? ? *__macro_splice_params ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 116) (column 1) (length 5) (position 3879))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4074)) (compile-time macrodef (macrodef (name indexed) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?receiver) (kind expr) (sequence 0)) (macro-param (binder ?selector) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?receiver) (source ?)) (value ?) (expression ?__macro_expression_receiver) (splice *)) (capture (!and (source ?selector) (source ?)) (value ?) (expression ?__macro_expression_selector) (splice *)))) (template (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_receiver) (expr (macro-expr) ?__macro_expression_selector)))) (rebuild ((expr (macro-expr) (index ?__macro_expression_receiver ?__macro_expression_selector)) ((? ? ?__macro_expression_receiver ? ? ?) (? ? ?__macro_expression_selector ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 121) (column 1) (length 5) (position 4074))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4225)) (compile-time macrodef (macrodef (name called) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?callee) (kind expr) (sequence 0)) (macro-param (binder *arguments) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?callee) (source ?)) (value ?) (expression ?__macro_expression_callee) (splice *)) (capture (!and (source *arguments) (source *)) (!and (value *) (value *) (value *__macro_splice_arguments))))) (template (expr (macro-expr) (call (expr (macro-expr) ?__macro_expression_callee) (args *__macro_splice_arguments)))) (rebuild ((expr (macro-expr) (call ?__macro_expression_callee (args *__macro_splice_arguments))) ((? ? ?__macro_expression_callee ? ? ?) (? ? ? *__macro_splice_arguments ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 125) (column 1) (length 5) (position 4225))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4386)) (compile-time macrodef (macrodef (name array_value) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder *items) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source *items) (source *)) (!and (value *) (value *) (value *__macro_splice_items))))) (template (expr (\"Array\") (array *__macro_splice_items))) (rebuild ((expr (\"Array\") (array *__macro_splice_items)) ((? ? ? *__macro_splice_items ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 129) (column 1) (length 5) (position 4386))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4443)) (compile-time macrodef (macrodef (name map_value) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder *rows) (kind map-entry) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source *rows) (source *)) (!and (value *) (value *) (value *__macro_splice_rows))))) (template (expr (\"Map\") (map *__macro_splice_rows))) (rebuild ((expr (\"Map\") (map *__macro_splice_rows)) ((? ? ? *__macro_splice_rows ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 130) (column 1) (length 5) (position 4443))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4561)) (compile-time macrodef (macrodef (name assigned) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?target) (kind expr) (sequence 0)) (macro-param (binder ?stored) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?target) (source ?)) (value ?) (expression ?__macro_expression_target) (splice *)) (capture (!and (source ?stored) (source ?)) (value ?) (expression ?__macro_expression_stored) (splice *)))) (template (expr (macro-expr) (op = (expr (macro-expr) ?__macro_expression_target) (expr (macro-expr) ?__macro_expression_stored)))) (rebuild ((expr (macro-expr) (op = ?__macro_expression_target ?__macro_expression_stored)) ((? ? ?__macro_expression_target ? ? ?) (? ? ?__macro_expression_stored ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 133) (column 1) (length 5) (position 4561))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4718)) (compile-time macrodef (macrodef (name addressed) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (macro-expr) (op & (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((expr (macro-expr) (op & ?__macro_expression_value)) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 136) (column 1) (length 5) (position 4718))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4771)) (compile-time macrodef (macrodef (name dereferenced) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (macro-expr) (op * (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((expr (macro-expr) (op * ?__macro_expression_value)) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 137) (column 1) (length 5) (position 4771))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4903)) (compile-time macrodef (macrodef (name grouped) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (macro-expr) (parens (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((expr (macro-expr) (parens ?__macro_expression_value)) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 140) (column 1) (length 5) (position 4903))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 5022)) (compile-time macrodef (macrodef (name sizeof_expression) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (\"size_t\") (sizeof (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((expr (\"size_t\") (sizeof ?__macro_expression_value)) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 143) (column 1) (length 5) (position 5022))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 5089)) (compile-time macrodef (macrodef (name sizeof_grouped) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (\"size_t\") (sizeof (parens (expr (macro-expr) ?__macro_expression_value))))) (rebuild ((expr (\"size_t\") (sizeof (parens ?__macro_expression_value))) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 144) (column 1) (length 5) (position 5089))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 5225)) (compile-time macrodef (macrodef (name has_type) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)) (macro-param (binder ?target) (kind type) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)) (capture (!and (source ?target) (source ?)) (value ?) (expression ?) (splice *__macro_splice_target)))) (template (expr (macro-expr) (is-type (expr (macro-expr) ?__macro_expression_value) (*__macro_splice_target)))) (rebuild ((expr (macro-expr) (is-type ?__macro_expression_value (*__macro_splice_target))) ((? ? ?__macro_expression_value ? ? ?) (? ? ? *__macro_splice_target ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 147) (column 1) (length 5) (position 5225))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 5301)) (compile-time macrodef (macrodef (name has_symbol) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)) (macro-param (binder ?tag) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)) (capture (!and (source ?tag) (source ?)) (value ?) (expression ?__macro_expression_tag) (splice *)))) (template (expr (macro-expr) (is-symbol (expr (macro-expr) ?__macro_expression_value) (expr (macro-expr) ?__macro_expression_tag)))) (rebuild ((expr (macro-expr) (is-symbol ?__macro_expression_value ?__macro_expression_tag)) ((? ? ?__macro_expression_value ? ? ?) (? ? ?__macro_expression_tag ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 148) (column 1) (length 5) (position 5301))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (declaration \"src/grammar.x\" 716)) (project-meta \"Ast_return_none\" ((func ((void))) \"List\") \"src/grammar.x\")) ((\"source-node\" (declaration \"src/grammar.x\" 888)) (project-meta \"Ast_lambda_pattern\" ((func ((void))) \"List\") \"src/grammar.x\")) ((\"source-node\" (declaration \"src/grammar.x\" 1029)) (project-meta \"Ast_declarator_pattern\" ((func ((\"List\"))) \"List\") \"src/grammar.x\")) ((\"source-node\" (declaration \"src/grammar.x\" 1341)) (project-meta \"Macro_content_pattern\" ((func ((\"Macro\") (\"List\"))) \"List\") \"src/grammar.x\")) ((\"source-node\" (declaration \"src/grammar.x\" 1519)) (project-meta \"Macro_call_content\" ((func ((\"Macro\") (\"List\") (\"List\"))) \"List\") \"src/grammar.x\")) ((\"source-node\" (interface-types \"src/grammar.x\" 748 \"Ast_return_none\")) (interface-types \"Ast_return_none\" ((\"Ast\")))) ((\"source-node\" (interface-types \"src/grammar.x\" 923 \"Ast_lambda_pattern\")) (interface-types \"Ast_lambda_pattern\" ((\"Ast\")))) ((\"source-node\" (interface-types \"src/grammar.x\" 1075 \"Ast_declarator_pattern\")) (interface-types \"Ast_declarator_pattern\" ((\"Ast\")))) ((\"source-node\" (interface-types \"src/grammar.x\" 1398 \"Macro_content_pattern\")) (interface-types \"Macro_content_pattern\" ((\"Macro\")))) ((\"source-node\" (interface-types \"src/grammar.x\" 1589 \"Macro_call_content\")) (interface-types \"Macro_call_content\" ((\"Macro\"))))) (((\"source-node\" (provider-source \"src/grammar.x\" 0)) (source \"d68d0752\" ((\"cwd:./common.x\" \"search:absent\") (\"cwd:./macrovalue/macrovalue.x\" \"search:absent\") (\"lib/common.x\" \"bbfb99d2\") (\"lib/macrovalue/macrovalue.x\" \"5d4cfe6e\") (\"src/common.x\" \"search:absent\") (\"src/macrovalue/macrovalue.x\" \"search:absent\")))))) (\"Ast_declarator_pattern\" \"Ast_lambda_pattern\" \"Ast_return_none\" \"Macro_call_content\" \"Macro_content_pattern\") ((\"cwd:./common.x\" \"search:absent\") (\"cwd:./macrovalue/macrovalue.x\" \"search:absent\") (\"lib/common.x\" \"bbfb99d2\") (\"lib/macrovalue/macrovalue.x\" \"5d4cfe6e\") (\"src/common.x\" \"search:absent\") (\"src/macrovalue/macrovalue.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
-  _346 = String_var(_345);
-  _347 = cons(_269, _297);
-  _348 = cons(_268, _347);
-  _x2c_gensym_static_initialize_0();
-  _x2c_gensym_static_initialize_1();
-  _x2c_gensym_static_initialize_2();
-  _x2c_gensym_static_initialize_3();
-  _x2c_gensym_static_initialize_4();
-  _x2c_gensym_static_initialize_5();
-  _x2c_gensym_static_initialize_6();
-  _x2c_gensym_static_initialize_7();
-  _x2c_gensym_static_initialize_8();
-  _x2c_gensym_static_initialize_9();
-  _x2c_gensym_static_initialize_10();
+  if(__473) return;
+  __473 = 1;
+  __112 = String_new("collection-native");
+  __113 = String_var(__112);
+  __114 = cons(__113, NULL);
+  __115 = String_new("%08x");
+  __116 = String_new("lib");
+  __117 = String_new("include/x2c");
+  __118 = String_new("src");
+  __119 = String_new(".");
+  __120 = String_new("/");
+  __121 = String_new("module member \'");
+  __122 = String_new("\' is already being spliced");
+  __123 = String_new("path: ");
+  __124 = String_new("cannot read module member");
+  __125 = String_new("\' takes the static prefix of \'");
+  __126 = String_new("\'");
+  __127 = String_new("a file's statics take its path with each non-identifier");
+  __128 = String_new("character made '_' and trailing '_' dropped, then '___'; rename one of");
+  __129 = String_new("the files");
+  __130 = String_new("module");
+  __131 = String_new("a file holds one module block");
+  __132 = String_new("{");
+  __133 = String_new("malformed module block");
+  __134 = String_new("a module block lists member paths as strings, separated by");
+  __135 = String_new("commas, between braces");
+  __136 = String_new("/");
+  __137 = String_new("./");
+  __138 = String_new("f");
+  __139 = String_new("_");
+  __140 = String_new("___");
+  __141 = String_new("\"");
+  __142 = Symbol_var(1256204);
+  __143 = String_new("source-node");
+  __144 = String_var(__143);
+  __145 = Symbol_var(3453116049766);
+  __146 = Atom_intern(String_new("compile-time"));
+  __147 = Symbol_var(24011832456);
+  __148 = Symbol_var(1949059174);
+  __149 = Symbol_var(58);
+  __150 = cons(__149, NULL);
+  __151 = cons(__148, __150);
+  __152 = cons(__147, __151);
+  __153 = cons(__146, __152);
+  __154 = String_new("lib/x2c.x");
+  __155 = String_var(__154);
+  __156 = String_new("src/grammar.x");
+  __157 = String_var(__156);
+  __158 = String_new("src/components/bracket-access.x");
+  __159 = String_var(__158);
+  __160 = String_new("src/components/try-catch.x");
+  __161 = String_var(__160);
+  __162 = String_new("src/components/delegate-members.x");
+  __163 = String_var(__162);
+  __164 = String_new("src/components/collection-literals.x");
+  __165 = String_var(__164);
+  __166 = String_new("src/components/printf-format.x");
+  __167 = String_var(__166);
+  __168 = String_new("src/components/dynamic-operators.x");
+  __169 = String_var(__168);
+  __170 = String_new("src/components/raise.x");
+  __171 = String_var(__170);
+  __172 = String_new("src/components/pattern-match.x");
+  __173 = String_var(__172);
+  __174 = String_new("src/components/interpolation.x");
+  __175 = String_var(__174);
+  __176 = String_new("src/components/destructuring.x");
+  __177 = String_var(__176);
+  __178 = String_new("src/components/lambda-functions.x");
+  __179 = String_var(__178);
+  __180 = String_new("src/components/protocol-adapters.x");
+  __181 = String_var(__180);
+  __182 = String_new("src/components/string-switch.x");
+  __183 = String_var(__182);
+  __184 = cons(__183, NULL);
+  __185 = cons(__181, __184);
+  __186 = cons(__179, __185);
+  __187 = cons(__177, __186);
+  __188 = cons(__175, __187);
+  __189 = cons(__173, __188);
+  __190 = cons(__171, __189);
+  __191 = cons(__169, __190);
+  __192 = cons(__167, __191);
+  __193 = cons(__165, __192);
+  __194 = cons(__163, __193);
+  __195 = cons(__161, __194);
+  __196 = cons(__159, __195);
+  __197 = cons(__157, __196);
+  __198 = cons(__155, __197);
+  __199 = Symbol_var(7200);
+  __200 = String_new("/lib/x2c.x");
+  __201 = String_new("/etc/compiler-prelude.x");
+  __202 = String_new("cannot read runtime source");
+  __203 = Atom_intern(String_new("meta-hashes"));
+  __204 = int_var(0);
+  __205 = cons(__204, NULL);
+  __206 = String_new("define");
+  __207 = String_new("undef");
+  __208 = String_new("\n");
+  __209 = String_new("cannot read include");
+  __210 = String_new("include: ");
+  __211 = String_new("stage: collect");
+  __212 = String_new("cwd:");
+  __213 = String_new("cwd:");
+  __214 = String_new("search:");
+  __215 = String_new("search:absent");
+  __216 = String_new("function-inline");
+  __217 = String_var(__216);
+  __218 = cons(__217, __150);
+  __219 = Atom_intern(String_new("declaration-source"));
+  __220 = Symbol_var(54);
+  __221 = cons(__220, NULL);
+  __222 = cons(__219, __221);
+  __223 = Atom_intern(String_new("provider-source"));
+  __224 = Symbol_var(1307939018);
+  __225 = Symbol_var(64904693566428);
+  __226 = cons(__225, NULL);
+  __227 = cons(__149, __226);
+  __228 = cons(__146, __227);
+  __229 = List_var(__228);
+  __230 = cons(__229, NULL);
+  __231 = cons(__144, __230);
+  __232 = String_new("search:");
+  __233 = Symbol_var(44661285196);
+  __234 = Symbol_var(61737802);
+  __235 = cons(__234, NULL);
+  __236 = cons(__145, __235);
+  __237 = List_var(__236);
+  __238 = cons(__237, NULL);
+  __239 = cons(__144, __238);
+  __240 = String_new("layout-attribute");
+  __241 = String_var(__240);
+  __242 = cons(__241, NULL);
+  __243 = cons(__234, __242);
+  __244 = String_new("generated-protocol");
+  __245 = Symbol_var(15767198343496);
+  __246 = cons(__245, NULL);
+  __247 = Atom_intern(String_new("conformance"));
+  __248 = cons(__247, __221);
+  __249 = Atom_intern(String_new("package-import"));
+  __250 = cons(__249, __221);
+  __251 = Symbol_var(942951818);
+  __252 = Symbol_var(157714837990);
+  __253 = Symbol_var(8932560010);
+  __254 = Atom_intern(String_new("interface-types"));
+  __255 = Atom_intern(String_new("declaration-function"));
+  __256 = Atom_intern(String_new("?declaration"));
+  __257 = cons(__256, __221);
+  __258 = cons(__255, __257);
+  __259 = Symbol_var(458361162716);
+  __260 = Atom_intern(String_new("region-effect"));
+  __261 = cons(__260, __235);
+  __262 = List_var(__261);
+  __263 = cons(__262, NULL);
+  __264 = cons(__144, __263);
+  __265 = String_new("unit-static");
+  __266 = String_new("unit-static");
+  __267 = String_var(__266);
+  __268 = cons(__267, __150);
+  __269 = String_new("enumerators");
+  __270 = String_var(__269);
+  __271 = cons(__270, NULL);
+  __272 = Symbol_var(62054);
+  __273 = Symbol_var(62817255782);
+  __274 = Symbol_var(1362954);
+  __275 = Symbol_var(26720);
+  __276 = cons(__275, NULL);
+  __277 = cons(__274, __276);
+  __278 = cons(__273, __277);
+  __279 = cons(__272, __278);
+  __280 = List_var(__279);
+  __281 = cons(__280, NULL);
+  __282 = cons(__149, __281);
+  __283 = cons(__203, __282);
+  __284 = Atom_intern(String_new("native-object"));
+  __285 = Symbol_var(1318210446);
+  __286 = cons(__285, NULL);
+  __287 = cons(__274, __286);
+  __288 = cons(__234, __287);
+  __289 = cons(__272, __288);
+  __290 = List_var(__289);
+  __291 = cons(__290, NULL);
+  __292 = cons(__284, __291);
+  __293 = Symbol_var(11630059848);
+  __294 = String_new("meta:");
+  __295 = String_new(":");
+  __296 = String_new("/builds/");
+  __297 = String_new(".native.rsp");
+  __298 = String_new("unknown package \'");
+  __299 = String_new("no package roots are configured; add one with --package-dir");
+  __300 = String_new("/src");
+  __301 = String_new(", ");
+  __302 = String_new("searched for ");
+  __303 = String_new(".x or ");
+  __304 = String_new(".xp in ");
+  __305 = String_new("cannot read package \'");
+  __306 = String_new("__");
+  __307 = cons(__149, __227);
+  __308 = List_var(__307);
+  __309 = cons(__308, NULL);
+  __310 = cons(__144, __309);
+  __311 = List_var(__310);
+  __312 = Symbol_var(2005352);
+  __313 = Symbol_var(62625556712);
+  __314 = Symbol_var(62436);
+  __315 = Atom_intern(String_new("project-meta"));
+  __316 = cons(__315, NULL);
+  __317 = cons(__146, __316);
+  __318 = cons(__314, __317);
+  __319 = List_var(__318);
+  __320 = cons(__319, __221);
+  __321 = List_var(__320);
+  __322 = cons(__321, NULL);
+  __323 = cons(__313, __322);
+  __324 = cons(__312, __323);
+  __325 = List_var(__324);
+  __326 = cons(__325, NULL);
+  __327 = cons(__311, __326);
+  __328 = String_new("directly, or move it into \'");
+  __329 = String_new("/src\'");
+  __330 = String_new("package \'");
+  __331 = String_new("\' exposes unprefixed top-level declaration \'");
+  __332 = String_new("\' is x2c source outside the package; include it ");
+  __333 = cons(__313, NULL);
+  __334 = cons(__290, __333);
+  __335 = cons(__260, __334);
+  __336 = cons(__217, __291);
+  __337 = String_new("source-node");
+  __338 = String_new("source-typedef");
+  __339 = Symbol_var(1139215899608);
+  __340 = Symbol_var(2391080);
+  __341 = Atom_intern(String_new("meta-protocol"));
+  __342 = Atom_intern(String_new("native-meta"));
+  __343 = cons(__260, NULL);
+  __344 = cons(__145, __343);
+  __345 = cons(__249, __344);
+  __346 = cons(__284, __345);
+  __347 = cons(__254, __346);
+  __348 = cons(__203, __347);
+  __349 = cons(__315, __348);
+  __350 = cons(__146, __349);
+  __351 = cons(__342, __350);
+  __352 = cons(__219, __351);
+  __353 = cons(__247, __352);
+  __354 = cons(__341, __353);
+  __355 = cons(__340, __354);
+  __356 = cons(__339, __355);
+  __357 = Symbol_var(61869328);
+  __358 = cons(__357, __226);
+  __359 = cons(__149, __358);
+  __360 = List_var(__359);
+  __361 = cons(__360, NULL);
+  __362 = cons(__144, __361);
+  __363 = cons(__249, __317);
+  __364 = cons(__357, __287);
+  __365 = cons(__272, __364);
+  __366 = List_var(__365);
+  __367 = cons(__148, __287);
+  __368 = cons(__272, __367);
+  __369 = List_var(__368);
+  __370 = Symbol_var(2021145062566);
+  __371 = cons(__370, NULL);
+  __372 = cons(__369, __371);
+  __373 = cons(__290, __372);
+  __374 = cons(__249, __373);
+  __375 = List_var(__374);
+  __376 = cons(__375, NULL);
+  __377 = cons(__149, __376);
+  __378 = cons(__366, __377);
+  __379 = cons(__149, __326);
+  __380 = cons(__149, __379);
+  __381 = Symbol_var(20796605335754);
+  __382 = int_var(8);
+  __383 = Symbol_var(1979815206);
+  __384 = Symbol_var(806120);
+  __385 = cons(__384, NULL);
+  __386 = cons(__274, __385);
+  __387 = cons(__383, __386);
+  __388 = cons(__272, __387);
+  __389 = List_var(__388);
+  __390 = cons(__389, __221);
+  __391 = cons(__149, __390);
+  __392 = cons(__149, __391);
+  __393 = cons(__149, __392);
+  __394 = cons(__382, __393);
+  __395 = cons(__381, __394);
+  __396 = String_new("failed to write interface file");
+  __397 = String_new("(interface 8 \"");
+  __398 = String_new("\" ");
+  __399 = String_new(".xi");
+  __400 = String_new("/../");
+  __401 = String_new("/../builds/");
+  __402 = Symbol_var(64910894113124);
+  __403 = cons(__402, __281);
+  __404 = cons(__203, __403);
+  __405 = Symbol_var(64010951680356);
+  __406 = cons(__405, __287);
+  __407 = cons(__272, __406);
+  __408 = List_var(__407);
+  __409 = Symbol_var(59300090184);
+  __410 = cons(__409, NULL);
+  __411 = cons(__408, __410);
+  __412 = cons(__382, __411);
+  __413 = cons(__381, __412);
+  __414 = Symbol_var(63595057480);
+  __415 = cons(__414, __386);
+  __416 = cons(__272, __415);
+  __417 = List_var(__416);
+  __418 = cons(__417, NULL);
+  __419 = cons(__402, __418);
+  __420 = cons(__203, __419);
+  __421 = Symbol_var(555850);
+  __422 = String_var(0);
+  __423 = cons(__422, NULL);
+  __424 = cons(__421, __423);
+  __425 = Symbol_var(74321800458);
+  __426 = Symbol_var(1248496733578);
+  __427 = Symbol_var(34433862090);
+  __428 = cons(__427, NULL);
+  __429 = Atom_intern(String_new("cpp-expansion"));
+  __430 = cons(__429, NULL);
+  __431 = Symbol_var(874746854);
+  __432 = String_new("(interface 8 \"src/components/bracket-access.x\" \"4e32f79e\" ((((\"source-node\" (meta-hashes \"src/components/bracket-access.x\" 0)) (meta-hashes \"src/components/bracket-access.x\" ((\"_access_step\" \"1dcdce0ba703b0b2\") (\"_access_update\" \"d0d9449bbe479039\") (\"_collection_family\" \"e853b99002729584\") (\"_participant_store\" \"a8c8ebd8da925731\") (\"_participant_update\" \"8fe902446ba4ca77\") (\"access_postfix\" \"78702873a3f727fe\") (\"access_prefix\" \"b555c6a8a69aa509\") (\"access_read\" \"93e7e3df9de83958\") (\"access_store\" \"285a36aec82ab6b0\") (\"access_update\" \"deca8c40dbb38af5\"))))) \"lib/rewrite.x\" \"src/grammar.x\" \"lib/compiler-meta.x\" (((\"access_postfix\") ((func ((\"Code\"))) \"Code\")) ((\"access_prefix\") ((func ((\"Code\"))) \"Code\")) ((\"access_read\") ((func ((\"Code\"))) \"Code\")) ((\"access_store\") ((func ((\"Code\"))) \"Code\")) ((\"access_update\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"access_postfix\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"access_prefix\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"access_read\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"access_store\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"access_update\")) (arg-names \"code\")) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 430)) (compile-time macrodef (macrodef (name fail.access_read) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?type) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?type) (source ?)) (value ?) (expression ?__macro_expression_type) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_type) (\"spelling\"))) (args (expr (void) ()))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" does not support bracket indexing\")))))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . ?__macro_expression_type (\"spelling\"))) (args (expr (void) ()))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" does not support bracket indexing\"))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_type ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 16) (column 1) (length 5) (position 430))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 601)) (compile-time macrodef (macrodef (name fail.access_string_store) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ((?__macro_local_0 \"note\" 0))) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (block (at m-origin (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (* char) (literal (* char) \"\\\"String is immutable: use the copy-producing \\\" \\\"String.withindex, or bind a char * to write a \\\" \\\"transient String.malloc buffer\\\"\")))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"String does not support bracket assignment\\\"\")) (expr (macro-expr) (ident ?__macro_local_0)))))))))) (rebuild ((seq (block (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (* char) (literal (* char) \"\\\"String is immutable: use the copy-producing \\\" \\\"String.withindex, or bind a char * to write a \\\" \\\"transient String.malloc buffer\\\"\"))))) (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"String does not support bracket assignment\\\"\")) (expr (macro-expr) (ident ?__macro_local_0)))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 21) (column 1) (length 5) (position 601))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 956)) (compile-time macrodef (macrodef (name fail.access_store) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?type) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?type) (source ?)) (value ?) (expression ?__macro_expression_type) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_type) (\"spelling\"))) (args (expr (void) ()))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" does not support bracket assignment\")))))) (expr (* char) (literal (* char) \"\\\"use an explicit copy-producing method where available\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . ?__macro_expression_type (\"spelling\"))) (args (expr (void) ()))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" does not support bracket assignment\")))))) (expr (* char) (literal (* char) \"\\\"use an explicit copy-producing method where available\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_type ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 32) (column 1) (length 5) (position 956))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 1191)) (compile-time macrodef (macrodef (name fail.access_update) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?type) (kind expr) (sequence 0)) (macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ((?__macro_local_0 \"what\" 0))) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?type) (source ?)) (value ?) (expression ?__macro_expression_type) (splice *)) (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (seq (block (at m-origin (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (op ? (expr (macro-expr) ?__macro_expression_value) (expr (* char) (literal (* char) \"\\\"compound assignment\\\"\")) (expr (* char) (literal (* char) \"\\\"increment or decrement\\\"\")))))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_type) (\"spelling\"))) (args (expr (void) ()))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" does not support indexed \")))) (segvar (expr (macro-expr) (ident ?__macro_local_0))))))))))))) (rebuild ((seq (block (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (op ? ?__macro_expression_value (expr (* char) (literal (* char) \"\\\"compound assignment\\\"\")) (expr (* char) (literal (* char) \"\\\"increment or decrement\\\"\"))))))) (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . ?__macro_expression_type (\"spelling\"))) (args (expr (void) ()))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" does not support indexed \")))) (segvar (expr (macro-expr) (ident ?__macro_local_0))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_type ? ? ?) (? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 38) (column 1) (length 5) (position 1191))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 1466)) (compile-time macrodef (macrodef (name fail.access_operand) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?op) (kind expr) (sequence 0)) (macro-param (binder ?type) (kind expr) (sequence 0)))) (fresh ((?__macro_local_0 \"message\" 0))) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?op) (source ?)) (value ?) (expression ?__macro_expression_op) (splice *)) (capture (!and (source ?type) (source ?)) (value ?) (expression ?__macro_expression_type) (splice *)))) (template (seq (block (at m-origin (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (op ? (expr (macro-expr) (op == (expr (macro-expr) ?__macro_expression_op) (expr (\"Symbol\") (literal (\"Symbol\") \"<+>\" +)))) (expr (* char) (literal (* char) \"\\\"indexed += requires a numeric, Var, or String operand\\\"\")) (expr (* char) (literal (* char) \"\\\"indexed compound assignment requires a numeric or Var operand\\\"\")))))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (ident ?__macro_local_0)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"right type: \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_type) (\"spelling\"))) (args (expr (void) ()))))))))))))))) (rebuild ((seq (block (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (op ? (expr (macro-expr) (op == ?__macro_expression_op (expr (\"Symbol\") (literal (\"Symbol\") \"<+>\" +)))) (expr (* char) (literal (* char) \"\\\"indexed += requires a numeric, Var, or String operand\\\"\")) (expr (* char) (literal (* char) \"\\\"indexed compound assignment requires a numeric or Var operand\\\"\"))))))) (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (ident ?__macro_local_0)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"right type: \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (op . ?__macro_expression_type (\"spelling\"))) (args (expr (void) ()))))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_op ? ? ?) (? ? ?__macro_expression_type ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 47) (column 1) (length 5) (position 1466))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 1831)) (compile-time macrodef (macrodef (name x2c.collection.store) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)) (macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)) (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (macro-expr) (op = (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key))) (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((expr (macro-expr) (op = (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)) ?__macro_expression_value)) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?) (? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 59) (column 1) (length 5) (position 1831))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 1933)) (compile-time macrodef (macrodef (name x2c.collection.increment) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (op ++ (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (op ++ (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 61) (column 1) (length 5) (position 1933))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 2019)) (compile-time macrodef (macrodef (name x2c.collection.decrement) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (op -- (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (op -- (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 63) (column 1) (length 5) (position 2019))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 2105)) (compile-time macrodef (macrodef (name x2c.collection.postincrement) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (postfix ++ (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (postfix ++ (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 65) (column 1) (length 5) (position 2105))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 2195)) (compile-time macrodef (macrodef (name x2c.collection.postdecrement) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (postfix -- (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (postfix -- (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 67) (column 1) (length 5) (position 2195))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 2449)) (compile-time rewrite access read \"access_read\" (macrodef (name indexed) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?receiver) (kind expr) (sequence 0)) (macro-param (binder ?selector) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?receiver) (source ?)) (value ?) (expression ?__macro_expression_receiver) (splice *)) (capture (!and (source ?selector) (source ?)) (value ?) (expression ?__macro_expression_selector) (splice *)))) (template (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_receiver) (expr (macro-expr) ?__macro_expression_selector)))) (rebuild ((expr (macro-expr) (index ?__macro_expression_receiver ?__macro_expression_selector)) ((? ? ?__macro_expression_receiver ? ? ?) (? ? ?__macro_expression_selector ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 121) (column 1) (length 5) (position 4074))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?receiver ?selector))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 4017)) (compile-time rewrite access = \"access_store\" (macrodef (name x2c.collection.store) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)) (macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)) (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (macro-expr) (op = (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key))) (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((expr (macro-expr) (op = (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)) ?__macro_expression_value)) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?) (? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 59) (column 1) (length 5) (position 1831))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)) (?base ?key ?value))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 5193)) (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time rewrite access += \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ()) (compile-time rewrite access -= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access *= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access /= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access %= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access (declaration-atom \"<<=\") \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access >>= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access &= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access ^= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ())) (compile-time rewrite access |= \"access_update\" (expr ? (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) (expr ? (index ? ?)) ?)) ()))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 6000)) (compile-time rewrite access prefix \"access_prefix\" (macrodef (name x2c.collection.increment) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (op ++ (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (op ++ (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 61) (column 1) (length 5) (position 1933))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)) (?base ?key))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 6036)) (compile-time rewrite access prefix \"access_prefix\" (macrodef (name x2c.collection.decrement) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (op -- (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (op -- (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 63) (column 1) (length 5) (position 2019))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)) (?base ?key))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 6410)) (compile-time rewrite access postfix \"access_postfix\" (macrodef (name x2c.collection.postincrement) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (postfix ++ (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (postfix ++ (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 65) (column 1) (length 5) (position 2105))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)) (?base ?key))) ((\"source-node\" (compile-time \"src/components/bracket-access.x\" 6450)) (compile-time rewrite access postfix \"access_postfix\" (macrodef (name x2c.collection.postdecrement) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?base) (kind expr) (sequence 0)) (macro-param (binder ?key) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?base) (source ?)) (value ?) (expression ?__macro_expression_base) (splice *)) (capture (!and (source ?key) (source ?)) (value ?) (expression ?__macro_expression_key) (splice *)))) (template (expr (macro-expr) (postfix -- (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_base) (expr (macro-expr) ?__macro_expression_key)))))) (rebuild ((expr (macro-expr) (postfix -- (expr (macro-expr) (index ?__macro_expression_base ?__macro_expression_key)))) ((? ? ?__macro_expression_base ? ? ?) (? ? ?__macro_expression_key ? ? ?)))) (leaf 1) (origin ((file \"src/components/bracket-access.x\") (line 67) (column 1) (length 5) (position 2195))) (file \"src/components/bracket-access.x\") (builtin 0) (local 0) (static 0)) (?base ?key))) ((\"source-node\" (declaration \"src/components/bracket-access.x\" 2520)) (project-meta \"access_read\" ((func ((\"Code\"))) \"Code\") \"src/components/bracket-access.x\")) ((\"source-node\" (declaration \"src/components/bracket-access.x\" 4160)) (project-meta \"access_store\" ((func ((\"Code\"))) \"Code\") \"src/components/bracket-access.x\")) ((\"source-node\" (declaration \"src/components/bracket-access.x\" 5430)) (project-meta \"access_update\" ((func ((\"Code\"))) \"Code\") \"src/components/bracket-access.x\")) ((\"source-node\" (declaration \"src/components/bracket-access.x\" 6138)) (project-meta \"access_prefix\" ((func ((\"Code\"))) \"Code\") \"src/components/bracket-access.x\")) ((\"source-node\" (declaration \"src/components/bracket-access.x\" 6556)) (project-meta \"access_postfix\" ((func ((\"Code\"))) \"Code\") \"src/components/bracket-access.x\")) ((\"unit-static\" \"_access_step\") (\"src/components/bracket-access.x\")) ((\"unit-static\" \"_access_update\") (\"src/components/bracket-access.x\")) ((\"unit-static\" \"_collection_family\") (\"src/components/bracket-access.x\")) ((\"unit-static\" \"_participant_store\") (\"src/components/bracket-access.x\")) ((\"unit-static\" \"_participant_update\") (\"src/components/bracket-access.x\"))) (((\"source-node\" (provider-source \"src/components/bracket-access.x\" 0)) (source \"4e32f79e\" ((\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"d8763e3c\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) () ((\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"d8763e3c\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
+  __433 = String_var(__432);
+  __434 = String_new("(interface 8 \"src/components/collection-literals.x\" \"a914fad4\" ((((\"source-node\" (meta-hashes \"src/components/collection-literals.x\" 0)) (meta-hashes \"src/components/collection-literals.x\" ((\"array_literal\" \"16f20f5e1837036f\") (\"map_literal\" \"920c35aaca95334e\"))))) \"lib/rewrite.x\" \"src/grammar.x\" (((\"array_literal\") ((func ((\"Code\"))) \"Code\")) ((\"map_literal\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"array_literal\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"map_literal\")) (arg-names \"code\")) ((\"source-node\" (compile-time \"src/components/collection-literals.x\" 447)) (compile-time rewrite literal array \"array_literal\" (macrodef (name array_value) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder *items) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source *items) (source *)) (!and (value *) (value *) (value *__macro_splice_items))))) (template (expr (\"Array\") (array *__macro_splice_items))) (rebuild ((expr (\"Array\") (array *__macro_splice_items)) ((? ? ? *__macro_splice_items ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 129) (column 1) (length 5) (position 4386))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (*items))) ((\"source-node\" (compile-time \"src/components/collection-literals.x\" 1018)) (compile-time rewrite literal map \"map_literal\" (macrodef (name map_value) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder *rows) (kind map-entry) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source *rows) (source *)) (!and (value *) (value *) (value *__macro_splice_rows))))) (template (expr (\"Map\") (map *__macro_splice_rows))) (rebuild ((expr (\"Map\") (map *__macro_splice_rows)) ((? ? ? *__macro_splice_rows ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 130) (column 1) (length 5) (position 4443))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (*rows))) ((\"source-node\" (declaration \"src/components/collection-literals.x\" 470)) (project-meta \"array_literal\" ((func ((\"Code\"))) \"Code\") \"src/components/collection-literals.x\")) ((\"source-node\" (declaration \"src/components/collection-literals.x\" 1039)) (project-meta \"map_literal\" ((func ((\"Code\"))) \"Code\") \"src/components/collection-literals.x\"))) (((\"source-node\" (provider-source \"src/components/collection-literals.x\" 0)) (source \"a914fad4\" ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) () ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
+  __435 = String_var(__434);
+  __436 = String_new("(interface 8 \"src/components/delegate-members.x\" \"6f513f3b\" ((((\"source-node\" (meta-hashes \"src/components/delegate-members.x\" 0)) (meta-hashes \"src/components/delegate-members.x\" ((\"_delegate_fail_ambiguous\" \"48279b0da8cd91c0\") (\"_delegate_fail_cycle\" \"e19931d4a53b950e\") (\"_delegate_fail_packages\" \"cde754a52d29e0be\") (\"_delegate_fields\" \"e67c0c96edc54535\") (\"_delegate_path\" \"52ac48609e62a610\") (\"_delegate_search\" \"364205d92debb44b\") (\"_delegate_type_name\" \"f5f4ccfbf9a74e39\") (\"delegate_member\" \"495e6321ecb949ba\"))))) \"lib/rewrite.x\" (((\"delegate_member\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"delegate_member\")) (arg-names \"code\")) ((\"source-node\" (compile-time \"src/components/delegate-members.x\" 4630)) (compile-time macrodef (macrodef (name x2c.delegate.call) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?receiver) (kind expr) (sequence 0)) (macro-param (binder ?member) (kind name) (sequence 0)) (macro-param (binder *arguments) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?receiver) (source ?)) (value ?) (expression ?__macro_expression_receiver) (splice *)) (capture (!and (source ?member) (source ?)) (value ?) (expression ?) (splice *)) (capture (!and (source *arguments) (source *)) (!and (value *) (value *) (value *__macro_splice_arguments))))) (template (expr (macro-expr) (call (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_receiver) (?__macro_member_member))) (args *__macro_splice_arguments)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (op . ?__macro_expression_receiver (?__macro_member_member))) (args *__macro_splice_arguments))) ((? ? ?__macro_expression_receiver ? ? ?) (? ? ? ? ? ?) (? ? ? *__macro_splice_arguments ? ?)))) (leaf 1) (origin ((file \"src/components/delegate-members.x\") (line 116) (column 1) (length 5) (position 4630))) (file \"src/components/delegate-members.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/delegate-members.x\" 4753)) (compile-time rewrite member delegate \"delegate_member\" (macrodef (name x2c.delegate.call) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?receiver) (kind expr) (sequence 0)) (macro-param (binder ?member) (kind name) (sequence 0)) (macro-param (binder *arguments) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?receiver) (source ?)) (value ?) (expression ?__macro_expression_receiver) (splice *)) (capture (!and (source ?member) (source ?)) (value ?) (expression ?) (splice *)) (capture (!and (source *arguments) (source *)) (!and (value *) (value *) (value *__macro_splice_arguments))))) (template (expr (macro-expr) (call (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_receiver) (?__macro_member_member))) (args *__macro_splice_arguments)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (op . ?__macro_expression_receiver (?__macro_member_member))) (args *__macro_splice_arguments))) ((? ? ?__macro_expression_receiver ? ? ?) (? ? ? ? ? ?) (? ? ? *__macro_splice_arguments ? ?)))) (leaf 1) (origin ((file \"src/components/delegate-members.x\") (line 116) (column 1) (length 5) (position 4630))) (file \"src/components/delegate-members.x\") (builtin 0) (local 0) (static 0)) ((expr ? *) ?member *arguments))) ((\"source-node\" (declaration \"src/components/delegate-members.x\" 4955)) (project-meta \"delegate_member\" ((func ((\"Code\"))) \"Code\") \"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_fail_ambiguous\") (\"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_fail_cycle\") (\"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_fail_packages\") (\"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_fields\") (\"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_path\") (\"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_search\") (\"src/components/delegate-members.x\")) ((\"unit-static\" \"_delegate_type_name\") (\"src/components/delegate-members.x\"))) (((\"source-node\" (provider-source \"src/components/delegate-members.x\" 0)) (source \"6f513f3b\" ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")))))) () ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
+  __437 = String_var(__436);
+  __438 = String_new("(interface 8 \"src/components/destructuring.x\" \"7e56da0a\" ((((\"source-node\" (meta-hashes \"src/components/destructuring.x\" 0)) (meta-hashes \"src/components/destructuring.x\" ((\"_destructure_bound\" \"b317d91e9bf0de00\") (\"_destructure_element\" \"d9aa4952947f65a4\") (\"_destructure_list\" \"4ce17ad9168ef6c8\") (\"_destructure_read\" \"f2916ee763695c58\") (\"_destructure_writes\" \"3e5dcf21105d374f\") (\"destructure_declaration\" \"b911459fc0384e9e\") (\"destructure_statement\" \"08f6306fbad93f70\") (\"destructure_value\" \"e631ed0996bdc4f1\"))))) \"lib/rewrite.x\" (((\"destructure_declaration\") ((func ((\"Code\"))) \"Code\")) ((\"destructure_statement\") ((func ((\"Code\"))) \"Code\")) ((\"destructure_value\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"destructure_declaration\")) (arg-names \"node\")) ((\"source-node\" (arg-names \"destructure_statement\")) (arg-names \"node\")) ((\"source-node\" (arg-names \"destructure_value\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/destructuring.x\" 819)) (compile-time macrodef (macrodef (name fail.destructure_list_source) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<type>\" type)) (expr (* char) (literal (* char) \"\\\"destructuring requires a List source\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<type>\" type)) (expr (* char) (literal (* char) \"\\\"destructuring requires a List source\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/destructuring.x\") (line 17) (column 1) (length 5) (position 819))) (file \"src/components/destructuring.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/destructuring.x\" 2766)) (compile-time rewrite node dstrdecl \"destructure_declaration\" (dstrdecl *) ())) ((\"source-node\" (compile-time \"src/components/destructuring.x\" 4296)) (compile-time rewrite node stmnt \"destructure_statement\" (stmnt (expr ? (dstrasgn *))) ())) ((\"source-node\" (compile-time \"src/components/destructuring.x\" 4760)) (compile-time rewrite literal dstrasgn \"destructure_value\" (expr ? (dstrasgn *)) ())) ((\"source-node\" (declaration \"src/components/destructuring.x\" 3024)) (project-meta \"destructure_declaration\" ((func ((\"Code\"))) \"Code\") \"src/components/destructuring.x\")) ((\"source-node\" (declaration \"src/components/destructuring.x\" 4412)) (project-meta \"destructure_statement\" ((func ((\"Code\"))) \"Code\") \"src/components/destructuring.x\")) ((\"source-node\" (declaration \"src/components/destructuring.x\" 4926)) (project-meta \"destructure_value\" ((func ((\"Code\"))) \"Code\") \"src/components/destructuring.x\")) ((\"unit-static\" \"_destructure_bound\") (\"src/components/destructuring.x\")) ((\"unit-static\" \"_destructure_element\") (\"src/components/destructuring.x\")) ((\"unit-static\" \"_destructure_list\") (\"src/components/destructuring.x\")) ((\"unit-static\" \"_destructure_read\") (\"src/components/destructuring.x\")) ((\"unit-static\" \"_destructure_writes\") (\"src/components/destructuring.x\"))) (((\"source-node\" (provider-source \"src/components/destructuring.x\" 0)) (source \"7e56da0a\" ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")))))) () ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
+  __439 = String_var(__438);
+  __440 = String_new("(interface 8 \"src/components/dynamic-operators.x\" \"eb5a2ca7\" ((((\"source-node\" (meta-hashes \"src/components/dynamic-operators.x\" 0)) (meta-hashes \"src/components/dynamic-operators.x\" ((\"_dynamic_helper\" \"c4e13f3dcda0f663\") (\"_dynamic_lane\" \"eba1e65fd3673be2\") (\"_dynamic_operand\" \"d68641da1a116173\") (\"_dynamic_update\" \"25c1372522a6b856\") (\"dynamic_binary\" \"14fadb97f2204a3a\") (\"dynamic_change\" \"42cb2d8e2e839be7\") (\"dynamic_compound\" \"f6ff6dd6f7aa8ba3\") (\"dynamic_unary\" \"9656dfd25d79338c\"))))) \"lib/rewrite.x\" \"lib/compiler-meta.x\" (((\"dynamic_binary\") ((func ((\"Code\"))) \"Code\")) ((\"dynamic_change\") ((func ((\"Code\"))) \"Code\")) ((\"dynamic_compound\") ((func ((\"Code\"))) \"Code\")) ((\"dynamic_unary\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"dynamic_binary\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"dynamic_change\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"dynamic_compound\")) (arg-names \"code\")) ((\"source-node\" (arg-names \"dynamic_unary\")) (arg-names \"code\")) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 765)) (compile-time macrodef (macrodef (name fail.operators_numeric_operands) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?left_type) (kind expr) (sequence 0)) (macro-param (binder ?right_type) (kind expr) (sequence 0)) (macro-param (binder ?op) (kind expr) (sequence 0)))) (fresh ((?__macro_local_0 \"left_name\" 0) (?__macro_local_1 \"right_name\" 0))) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?left_type) (source ?)) (value ?) (expression ?__macro_expression_left_type) (splice *)) (capture (!and (source ?right_type) (source ?)) (value ?) (expression ?__macro_expression_right_type) (splice *)) (capture (!and (source ?op) (source ?)) (value ?) (expression ?__macro_expression_op) (splice *)))) (template (seq (block (at m-origin (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args (expr (macro-expr) ?__macro_expression_left_type)))))))) (at m-origin (declare (\"String\") (bindings (op = (bind ?__macro_local_1 ()) (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args (expr (macro-expr) ?__macro_expression_right_type)))))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic numeric operators require numeric operands\\\"\")) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"operator: \")))) (segvar (expr (macro-expr) ?__macro_expression_op)) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" left type: \")))) (segvar (expr (macro-expr) (ident ?__macro_local_0))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" right type: \")))) (segvar (expr (macro-expr) (ident ?__macro_local_1))))))))))))) (rebuild ((seq (block (declare (\"String\") (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args ?__macro_expression_left_type)))))) (declare (\"String\") (bindings (op = (bind ?__macro_local_1 ()) (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args ?__macro_expression_right_type)))))) (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic numeric operators require numeric operands\\\"\")) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"operator: \")))) (segvar ?__macro_expression_op) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" left type: \")))) (segvar (expr (macro-expr) (ident ?__macro_local_0))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" right type: \")))) (segvar (expr (macro-expr) (ident ?__macro_local_1))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_left_type ? ? ?) (? ? ?__macro_expression_right_type ? ? ?) (? ? ?__macro_expression_op ? ? ?)))) (leaf 1) (origin ((file \"src/components/dynamic-operators.x\") (line 19) (column 1) (length 5) (position 765))) (file \"src/components/dynamic-operators.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 1159)) (compile-time macrodef (macrodef (name fail.operators_enum_target) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment cannot target an enum\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment cannot target an enum\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/dynamic-operators.x\") (line 30) (column 1) (length 5) (position 1159))) (file \"src/components/dynamic-operators.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 1314)) (compile-time macrodef (macrodef (name fail.operators_numeric_target) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?type) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?type) (source ?)) (value ?) (expression ?__macro_expression_type) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment requires a numeric lvalue\\\"\")) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"left type: \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args (expr (macro-expr) ?__macro_expression_type))))))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment requires a numeric lvalue\\\"\")) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"left type: \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args ?__macro_expression_type))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_type ? ? ?)))) (leaf 1) (origin ((file \"src/components/dynamic-operators.x\") (line 34) (column 1) (length 5) (position 1314))) (file \"src/components/dynamic-operators.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 1531)) (compile-time macrodef (macrodef (name fail.operators_bitfield_target) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment cannot target a bitfield\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment cannot target a bitfield\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/dynamic-operators.x\") (line 39) (column 1) (length 5) (position 1531))) (file \"src/components/dynamic-operators.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 1697)) (compile-time macrodef (macrodef (name fail.operators_operand) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?operation) (kind expr) (sequence 0)) (macro-param (binder ?right_type) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?operation) (source ?)) (value ?) (expression ?__macro_expression_operation) (splice *)) (capture (!and (source ?right_type) (source ?)) (value ?) (expression ?__macro_expression_right_type) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (op ? (expr (macro-expr) (op == (expr (macro-expr) ?__macro_expression_operation) (expr (\"Symbol\") (literal (\"Symbol\") \"<+>\" +)))) (expr (* char) (literal (* char) \"\\\"dynamic += requires a numeric, Var, or String operand\\\"\")) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment requires a numeric or Var operand\\\"\")))) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"right type: \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args (expr (macro-expr) ?__macro_expression_right_type))))))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (macro-expr) (op ? (expr (macro-expr) (op == ?__macro_expression_operation (expr (\"Symbol\") (literal (\"Symbol\") \"<+>\" +)))) (expr (* char) (literal (* char) \"\\\"dynamic += requires a numeric, Var, or String operand\\\"\")) (expr (* char) (literal (* char) \"\\\"dynamic compound assignment requires a numeric or Var operand\\\"\")))) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"right type: \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args ?__macro_expression_right_type))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_operation ? ? ?) (? ? ?__macro_expression_right_type ? ? ?)))) (leaf 1) (origin ((file \"src/components/dynamic-operators.x\") (line 44) (column 1) (length 5) (position 1697))) (file \"src/components/dynamic-operators.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 2597)) (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time rewrite binary (+ (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ()) (compile-time rewrite binary (- (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (* (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (/ (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (% (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary ((declaration-atom \"<<\") (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (>> (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (& (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (^ (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ())) (compile-time rewrite binary (| (\"Var\")) \"dynamic_binary\" (expr (\"Var\") (op (!or + - (!quote *) / % (declaration-atom \"<<\") >> & ^ |) ? ?)) ()))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 4886)) (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time effects (compile-time rewrite binary (+= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ()) (compile-time rewrite binary (-= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (*= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (/= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (%= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary ((declaration-atom \"<<=\") (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (>>= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (&= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (^= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ())) (compile-time rewrite binary (|= (\"Var\")) \"dynamic_compound\" (expr (\"Var\") (op (!or += -= (!quote *=) /= %= (declaration-atom \"<<=\") >>= &= ^= |=) ? ?)) ()))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 5767)) (compile-time effects (compile-time rewrite unary (++ (\"Var\")) \"dynamic_change\" (expr (\"Var\") (op (!or ++ --) ?)) ()) (compile-time rewrite unary (-- (\"Var\")) \"dynamic_change\" (expr (\"Var\") (op (!or ++ --) ?)) ()))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 5812)) (compile-time effects (compile-time rewrite unary (postfix ++ (\"Var\")) \"dynamic_change\" (expr (\"Var\") (postfix (!or ++ --) ?)) ()) (compile-time rewrite unary (postfix -- (\"Var\")) \"dynamic_change\" (expr (\"Var\") (postfix (!or ++ --) ?)) ()))) ((\"source-node\" (compile-time \"src/components/dynamic-operators.x\" 6452)) (compile-time effects (compile-time effects (compile-time rewrite unary (+ (\"Var\")) \"dynamic_unary\" (expr (\"Var\") (op (!or + - ~) ?)) ()) (compile-time rewrite unary (- (\"Var\")) \"dynamic_unary\" (expr (\"Var\") (op (!or + - ~) ?)) ())) (compile-time rewrite unary (~ (\"Var\")) \"dynamic_unary\" (expr (\"Var\") (op (!or + - ~) ?)) ()))) ((\"source-node\" (declaration \"src/components/dynamic-operators.x\" 3042)) (project-meta \"dynamic_binary\" ((func ((\"Code\"))) \"Code\") \"src/components/dynamic-operators.x\")) ((\"source-node\" (declaration \"src/components/dynamic-operators.x\" 5111)) (project-meta \"dynamic_compound\" ((func ((\"Code\"))) \"Code\") \"src/components/dynamic-operators.x\")) ((\"source-node\" (declaration \"src/components/dynamic-operators.x\" 5983)) (project-meta \"dynamic_change\" ((func ((\"Code\"))) \"Code\") \"src/components/dynamic-operators.x\")) ((\"source-node\" (declaration \"src/components/dynamic-operators.x\" 6549)) (project-meta \"dynamic_unary\" ((func ((\"Code\"))) \"Code\") \"src/components/dynamic-operators.x\")) ((\"unit-static\" \"_dynamic_helper\") (\"src/components/dynamic-operators.x\")) ((\"unit-static\" \"_dynamic_lane\") (\"src/components/dynamic-operators.x\")) ((\"unit-static\" \"_dynamic_operand\") (\"src/components/dynamic-operators.x\")) ((\"unit-static\" \"_dynamic_update\") (\"src/components/dynamic-operators.x\"))) (((\"source-node\" (provider-source \"src/components/dynamic-operators.x\" 0)) (source \"eb5a2ca7\" ((\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"d8763e3c\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\")))))) () ((\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"d8763e3c\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
+  __441 = String_var(__440);
+  __442 = String_new("(interface 8 \"src/components/interpolation.x\" \"e07666fe\" ((((\"source-node\" (meta-hashes \"src/components/interpolation.x\" 0)) (meta-hashes \"src/components/interpolation.x\" ((\"interpolation_lowering\" \"bf5de69dc1d3d6f0\"))))) \"lib/rewrite.x\" (((\"interpolation_lowering\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"interpolation_lowering\")) (arg-names \"code\")) ((\"source-node\" (compile-time \"src/components/interpolation.x\" 460)) (compile-time rewrite literal segments \"interpolation_lowering\" (expr (\"String\") (segments *)) ())) ((\"source-node\" (declaration \"src/components/interpolation.x\" 502)) (project-meta \"interpolation_lowering\" ((func ((\"Code\"))) \"Code\") \"src/components/interpolation.x\"))) (((\"source-node\" (provider-source \"src/components/interpolation.x\" 0)) (source \"e07666fe\" ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")))))) () ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
+  __443 = String_var(__442);
+  __444 = String_new("(interface 8 \"src/components/lambda-functions.x\" \"6f1581d1\" ((((\"source-node\" (meta-hashes \"src/components/lambda-functions.x\" 0)) (meta-hashes \"src/components/lambda-functions.x\" ((\"_lambda_adapter\" \"cdf167b4ed316555\") (\"_lambda_bridge\" \"25abd9831bedbb18\") (\"_lambda_cell\" \"2b61a62db3e5c883\") (\"_lambda_cell_name\" \"f18a2218994091ba\") (\"_lambda_cell_read\" \"9bdfa9d7f7eba3e7\") (\"_lambda_closure_params\" \"526c505a9e0d55b2\") (\"_lambda_copied_cell\" \"f64aa23a67d3edae\") (\"_lambda_declare_cells\" \"53a1d8d55905962d\") (\"_lambda_declared_cell\" \"2fc4d67221719261\") (\"_lambda_designated\" \"d1891f43ea42b2ad\") (\"_lambda_field_type\" \"5bedf1ba27b39122\") (\"_lambda_function\" \"ef82098c3a3ba803\") (\"_lambda_items\" \"e2e1c262ae0f30cd\") (\"_lambda_kept_items\" \"a81e34c4088162b0\") (\"_lambda_member\" \"4b2afc53714a3e3b\") (\"_lambda_mentions\" \"550f547807a98a16\") (\"_lambda_params\" \"73f22bc06d1ce02d\") (\"_lambda_rebuild\" \"00244ef1fb718c01\") (\"_lambda_record\" \"3a6be046ae183ee9\") (\"_lambda_returning\" \"5c32d2919738389e\") (\"_lambda_shared\" \"d204b988ecdb9333\") (\"_lambda_targets\" \"f07257516dcf8e4c\") (\"_lambda_value\" \"b71432569cd9f7a3\") (\"lambda_cells\" \"bbec6d10732cb103\") (\"lambda_closure\" \"a273adf9ab7d1d3f\") (\"lambda_lift\" \"209fe50769abc220\"))))) \"lib/rewrite.x\" \"src/grammar.x\" \"src/ast-rewrite.x\" \"lib/compiler-meta.x\" (((\"lambda_cells\") ((func ((\"Code\"))) \"Code\")) ((\"lambda_closure\") ((func ((\"Code\"))) \"Code\")) ((\"lambda_lift\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"lambda_cells\")) (arg-names \"node\")) ((\"source-node\" (arg-names \"lambda_closure\")) (arg-names \"node\")) ((\"source-node\" (arg-names \"lambda_lift\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/lambda-functions.x\" 12377)) (compile-time rewrite literal lambda \"lambda_lift\" (macrodef (name lambda_expression) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind expr) (sequence 0)) (macro-param (binder *params) (kind param) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?) (expression ?__macro_expression_body) (splice *)) (capture (!and (source *params) (source *)) (!and (value *) (value *) (value *__macro_splice_params))))) (template (expr (macro-expr) (lambda (params *__macro_splice_params) ?__macro_expression_body))) (rebuild ((expr (macro-expr) (lambda (params *__macro_splice_params) ?__macro_expression_body)) ((? ? ?__macro_expression_body ? ? ?) (? ? ? *__macro_splice_params ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 112) (column 1) (length 5) (position 3718))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?body *params))) ((\"source-node\" (compile-time \"src/components/lambda-functions.x\" 18998)) (compile-time rewrite literal lambda \"lambda_closure\" (macrodef (name lambda_captured) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind expr) (sequence 0)) (macro-param (binder ?captures) (kind captures) (sequence 0)) (macro-param (binder *params) (kind param) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?) (expression ?__macro_expression_body) (splice *)) (capture (!and (source ?captures) (source ?)) (value ?) (expression ?) (splice *__macro_splice_captures)) (capture (!and (source *params) (source *)) (!and (value *) (value *) (value *__macro_splice_params))))) (template (expr (macro-expr) (lambda (params *__macro_splice_params) (captures *__macro_splice_captures) ?__macro_expression_body))) (rebuild ((expr (macro-expr) (lambda (params *__macro_splice_params) (captures *__macro_splice_captures) ?__macro_expression_body)) ((? ? ?__macro_expression_body ? ? ?) (? ? ? *__macro_splice_captures ? ?) (? ? ? *__macro_splice_params ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 116) (column 1) (length 5) (position 3879))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?body ?captures *params))) ((\"source-node\" (compile-time \"src/components/lambda-functions.x\" 22285)) (compile-time rewrite function any \"lambda_cells\" (function ? (bind ? ((fnmod (params *)))) (block *)) ())) ((\"source-node\" (declaration \"src/components/lambda-functions.x\" 12501)) (project-meta \"lambda_lift\" ((func ((\"Code\"))) \"Code\") \"src/components/lambda-functions.x\")) ((\"source-node\" (declaration \"src/components/lambda-functions.x\" 19198)) (project-meta \"lambda_closure\" ((func ((\"Code\"))) \"Code\") \"src/components/lambda-functions.x\")) ((\"source-node\" (declaration \"src/components/lambda-functions.x\" 22816)) (project-meta \"lambda_cells\" ((func ((\"Code\"))) \"Code\") \"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_adapter\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_bridge\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_cell\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_cell_name\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_cell_read\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_closure_params\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_copied_cell\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_declare_cells\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_declared_cell\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_designated\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_field_type\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_function\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_items\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_kept_items\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_member\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_mentions\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_params\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_rebuild\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_record\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_returning\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_shared\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_targets\") (\"src/components/lambda-functions.x\")) ((\"unit-static\" \"_lambda_value\") (\"src/components/lambda-functions.x\"))) (((\"source-node\" (provider-source \"src/components/lambda-functions.x\" 0)) (source \"6f1581d1\" ((\"cwd:./ast-rewrite.x\" \"search:absent\") (\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/ast-rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"d8763e3c\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/ast-rewrite.x\" \"fb2226a0\") (\"src/components/ast-rewrite.x\" \"search:absent\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) () ((\"cwd:./ast-rewrite.x\" \"search:absent\") (\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/ast-rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"d8763e3c\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/ast-rewrite.x\" \"fb2226a0\") (\"src/components/ast-rewrite.x\" \"search:absent\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
+  __445 = String_var(__444);
+  __446 = String_new("(interface 8 \"src/components/pattern-match.x\" \"fe8e1380\" ((((\"source-node\" (meta-hashes \"src/components/pattern-match.x\" 0)) (meta-hashes \"src/components/pattern-match.x\" ((\"_match_arm\" \"afae2edffc35ac30\") (\"_match_assigned\" \"60fd32e10224f3b9\") (\"_match_binders\" \"796fc958a8e8006b\") (\"_match_bits\" \"25df03d9a7d2686a\") (\"_match_capture\" \"90800472ec0a1755\") (\"_match_captures\" \"16528f6ed2ef66b8\") (\"_match_capturing\" \"114509a73983ae62\") (\"_match_condition\" \"34bbaa0af8405617\") (\"_match_condition_of\" \"285fac234127d667\") (\"_match_conditions\" \"28ae6734a7271d0d\") (\"_match_cursor\" \"804e5fe4525ece7a\") (\"_match_cursors\" \"21f59592ba1c72d2\") (\"_match_declare\" \"bc4a9264676ea388\") (\"_match_fallback\" \"8afbd38d298ef5a5\") (\"_match_finished\" \"ac698f17c50f7cf7\") (\"_match_frame\" \"50027198aa57f009\") (\"_match_fresh\" \"ec72a602e9bc7f89\") (\"_match_guard\" \"bf09c9242def54c3\") (\"_match_head\" \"0389ca8c409f9280\") (\"_match_held\" \"5575474a66d66b55\") (\"_match_int\" \"89256f5bb54fa127\") (\"_match_is\" \"ac565193591f6f5b\") (\"_match_joined\" \"97ffb5330fd7a56a\") (\"_match_labels\" \"a1362878c6b64f85\") (\"_match_leaf\" \"0ee983a7618a4625\") (\"_match_list\" \"7a3fc146e4bfdeff\") (\"_match_listed\" \"0bd5cfc18b20318b\") (\"_match_literal\" \"fbd2d84689e84e35\") (\"_match_lowered\" \"6d9dc195a8fd84fb\") (\"_match_method\" \"bc67cf811f49ee33\") (\"_match_named\" \"ae2914c791858b3e\") (\"_match_names\" \"cf2c39275a13ad63\") (\"_match_need\" \"48dfcf020e23e681\") (\"_match_nesting\" \"b447dd20b2fcf139\") (\"_match_plain_literal\" \"ed7b0623b9fa7ead\") (\"_match_prologue\" \"152f560e01bac93b\") (\"_match_settled\" \"dbbcfeab1c0e5adc\") (\"_match_slot\" \"0d53e4908dea5006\") (\"_match_stepped\" \"c58578d0446a7c8d\") (\"_match_tests\" \"b8c9bd39dda44d95\") (\"_match_value\" \"f5b6f9f08dd4642f\") (\"_match_viewable\" \"120811b228f79c27\") (\"_match_viewed\" \"f14d7bcd8814b348\") (\"match_condition_lowering\" \"511365a3e759efef\") (\"match_lowering\" \"ed65da10ecb0dbc7\"))))) \"lib/rewrite.x\" \"src/grammar.x\" (((\"match_condition_lowering\") ((func ((\"Code\"))) \"Code\")) ((\"match_lowering\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"match_condition_lowering\")) (arg-names \"node\")) ((\"source-node\" (arg-names \"match_lowering\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/pattern-match.x\" 31670)) (compile-time rewrite node match \"match_lowering\" (macrodef (name matched) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?subject) (kind expr) (sequence 0)) (macro-param (binder *rows) (kind match-row) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?subject) (source ?)) (value ?) (expression ?__macro_expression_subject) (splice *)) (capture (!and (source *rows) (source *)) (!and (value *) (value *) (value *__macro_splice_rows))))) (template (seq (match (expr (macro-expr) ?__macro_expression_subject) (*__macro_splice_rows)))) (rebuild ((seq (match ?__macro_expression_subject (*__macro_splice_rows))) ((? ? ?__macro_expression_subject ? ? ?) (? ? ? *__macro_splice_rows ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 64) (column 1) (length 5) (position 2278))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?subject *rows))) ((\"source-node\" (compile-time \"src/components/pattern-match.x\" 33522)) (compile-time rewrite node match-if \"match_condition_lowering\" (match-if *) ())) ((\"source-node\" (declaration \"src/components/pattern-match.x\" 31783)) (project-meta \"match_lowering\" ((func ((\"Code\"))) \"Code\") \"src/components/pattern-match.x\")) ((\"source-node\" (declaration \"src/components/pattern-match.x\" 33614)) (project-meta \"match_condition_lowering\" ((func ((\"Code\"))) \"Code\") \"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_arm\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_assigned\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_binders\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_bits\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_capture\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_captures\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_capturing\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_condition\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_condition_of\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_conditions\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_cursor\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_cursors\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_declare\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_fallback\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_finished\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_frame\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_fresh\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_guard\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_head\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_held\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_int\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_is\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_joined\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_labels\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_leaf\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_list\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_listed\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_literal\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_lowered\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_method\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_named\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_names\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_need\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_nesting\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_plain_literal\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_prologue\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_settled\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_slot\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_stepped\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_tests\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_value\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_viewable\") (\"src/components/pattern-match.x\")) ((\"unit-static\" \"_match_viewed\") (\"src/components/pattern-match.x\"))) (((\"source-node\" (provider-source \"src/components/pattern-match.x\" 0)) (source \"fe8e1380\" ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) () ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
+  __447 = String_var(__446);
+  __448 = String_new("(interface 8 \"src/components/printf-format.x\" \"2c367535\" ((((\"source-node\" (meta-hashes \"src/components/printf-format.x\" 0)) (meta-hashes \"src/components/printf-format.x\" ((\"_printf_conversion\" \"ae9e6c9135c15636\") (\"_printf_count\" \"9c15e6fe3f8fb365\") (\"_printf_fail\" \"234f6a8aa9d1c364\") (\"_printf_has_var\" \"9bafe40183927054\") (\"_printf_is_var\" \"f3e062a89c8027a8\") (\"_printf_length\" \"abe4584d6e3de11f\") (\"_printf_library\" \"169b36d9d38c6b78\") (\"_printf_lowered\" \"68d17d24794d66c7\") (\"_printf_position\" \"de12f3fc2bd08028\") (\"_printf_read\" \"39826491fb3af27e\") (\"_printf_reads\" \"0592dc2effa94d2d\") (\"_printf_report\" \"19065638f8492382\") (\"_printf_scan\" \"7bafa004e3c6b1af\") (\"_printf_shown\" \"c50ce209778d9e28\") (\"_printf_text\" \"9ef24686b3757d73\") (\"_printf_type\" \"0e646d401b27aa5d\") (\"_printf_valid\" \"611d71a66fb7b0d7\") (\"_printf_walked\" \"322f9e151be6a941\") (\"printf_values\" \"5f923286d7d213df\"))))) \"lib/rewrite.x\" (((\"printf_values\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"printf_values\")) (arg-names \"code\")) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 2430)) (compile-time macrodef (macrodef (name fail.printf_position) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (* char) (literal (* char) \"\\\"positional formats cannot infer Var argument types\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (* char) (literal (* char) \"\\\"positional formats cannot infer Var argument types\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 63) (column 1) (length 5) (position 2430))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 2556)) (compile-time macrodef (macrodef (name fail.printf_missing_count) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (* char) (literal (* char) \"\\\"format consumes a missing \\\'*\\\' argument\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (* char) (literal (* char) \"\\\"format consumes a missing \\\'*\\\' argument\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 66) (column 1) (length 5) (position 2556))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 2675)) (compile-time macrodef (macrodef (name fail.printf_incomplete) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (* char) (literal (* char) \"\\\"incomplete format conversion\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (* char) (literal (* char) \"\\\"incomplete format conversion\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 69) (column 1) (length 5) (position 2675))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 2781)) (compile-time macrodef (macrodef (name fail.printf_conversion) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?spec) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?spec) (source ?)) (value ?) (expression ?__macro_expression_spec) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"unsupported or malformed format conversion \")))) (segvar (expr (macro-expr) ?__macro_expression_spec)))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"unsupported or malformed format conversion \")))) (segvar ?__macro_expression_spec)))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_spec ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 72) (column 1) (length 5) (position 2781))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 2920)) (compile-time macrodef (macrodef (name fail.printf_missing_argument) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?spec) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?spec) (source ?)) (value ?) (expression ?__macro_expression_spec) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"format conversion \")))) (segvar (expr (macro-expr) ?__macro_expression_spec)) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" consumes a missing argument\")))))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"format conversion \")))) (segvar ?__macro_expression_spec) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" consumes a missing argument\"))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_spec ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 75) (column 1) (length 5) (position 2920))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 3068)) (compile-time macrodef (macrodef (name fail.printf_native_argument) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?spec) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?spec) (source ?)) (value ?) (expression ?__macro_expression_spec) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (macro-expr) (op + (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"cannot infer a native argument for Var at \")))) (segvar (expr (macro-expr) ?__macro_expression_spec)) (declaration-cache (string (expr (\"String\") (literal (\"String\") \"; use an \")))))) (expr (* char) (literal (* char) \"\\\"explicit converter for this format conversion\\\"\")))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (macro-expr) (op + (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"cannot infer a native argument for Var at \")))) (segvar ?__macro_expression_spec) (declaration-cache (string (expr (\"String\") (literal (\"String\") \"; use an \")))))) (expr (* char) (literal (* char) \"\\\"explicit converter for this format conversion\\\"\"))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_spec ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 78) (column 1) (length 5) (position 3068))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 3281)) (compile-time macrodef (macrodef (name fail.printf_static_format) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (* char) (literal (* char) \"\\\"Var arguments require a single static format literal\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (* char) (literal (* char) \"\\\"Var arguments require a single static format literal\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 83) (column 1) (length 5) (position 3281))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 3414)) (compile-time macrodef (macrodef (name fail.printf_unused_argument) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (* char) (literal (* char) \"\\\"Var argument has no corresponding format conversion\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_fail\"))) (args ?__macro_expression_site (expr (* char) (literal (* char) \"\\\"Var argument has no corresponding format conversion\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 86) (column 1) (length 5) (position 3414))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 3553)) (compile-time macrodef (macrodef (name fail.printf_shown) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?name) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?name) (source ?)) (value ?) (expression ?__macro_expression_name) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_report\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"%s cannot read type \")))) (segvar (expr (macro-expr) ?__macro_expression_name)) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" as text; pass its .str() or .repr()\")))))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"_printf_report\"))) (args ?__macro_expression_site (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"%s cannot read type \")))) (segvar ?__macro_expression_name) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" as text; pass its .str() or .repr()\"))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_name ? ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 90) (column 1) (length 5) (position 3553))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 9443)) (compile-time macrodef (macrodef (name x2c.printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"printf\"))) (args (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"printf\"))) (args ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 254) (column 1) (length 5) (position 9443))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 9538)) (compile-time macrodef (macrodef (name x2c.fprintf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?stream) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?stream) (source ?)) (value ?) (expression ?__macro_expression_stream) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"fprintf\"))) (args (expr (macro-expr) ?__macro_expression_stream) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"fprintf\"))) (args ?__macro_expression_stream ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_stream ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 256) (column 1) (length 5) (position 9538))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 9663)) (compile-time macrodef (macrodef (name x2c.sprintf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?text) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?text) (source ?)) (value ?) (expression ?__macro_expression_text) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"sprintf\"))) (args (expr (macro-expr) ?__macro_expression_text) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"sprintf\"))) (args ?__macro_expression_text ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_text ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 259) (column 1) (length 5) (position 9663))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 9779)) (compile-time macrodef (macrodef (name x2c.snprintf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?text) (kind expr) (sequence 0)) (macro-param (binder ?size) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?text) (source ?)) (value ?) (expression ?__macro_expression_text) (splice *)) (capture (!and (source ?size) (source ?)) (value ?) (expression ?__macro_expression_size) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"snprintf\"))) (args (expr (macro-expr) ?__macro_expression_text) (expr (macro-expr) ?__macro_expression_size) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"snprintf\"))) (args ?__macro_expression_text ?__macro_expression_size ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_text ? ? ?) (? ? ?__macro_expression_size ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 261) (column 1) (length 5) (position 9779))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 9921)) (compile-time macrodef (macrodef (name x2c.string_printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"String_printf\"))) (args (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"String_printf\"))) (args ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 264) (column 1) (length 5) (position 9921))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10030)) (compile-time macrodef (macrodef (name x2c.file_printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?file) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?file) (source ?)) (value ?) (expression ?__macro_expression_file) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"File_printf\"))) (args (expr (macro-expr) ?__macro_expression_file) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"File_printf\"))) (args ?__macro_expression_file ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_file ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 266) (column 1) (length 5) (position 10030))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10159)) (compile-time macrodef (macrodef (name x2c.buffer_printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?buffer) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?buffer) (source ?)) (value ?) (expression ?__macro_expression_buffer) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Buffer_printf\"))) (args (expr (macro-expr) ?__macro_expression_buffer) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Buffer_printf\"))) (args ?__macro_expression_buffer ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_buffer ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 269) (column 1) (length 5) (position 10159))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10297)) (compile-time rewrite call \"printf\" \"printf_values\" (macrodef (name x2c.printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"printf\"))) (args (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"printf\"))) (args ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 254) (column 1) (length 5) (position 9443))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?format *values))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10326)) (compile-time rewrite call \"fprintf\" \"printf_values\" (macrodef (name x2c.fprintf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?stream) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?stream) (source ?)) (value ?) (expression ?__macro_expression_stream) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"fprintf\"))) (args (expr (macro-expr) ?__macro_expression_stream) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"fprintf\"))) (args ?__macro_expression_stream ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_stream ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 256) (column 1) (length 5) (position 9538))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?stream ?format *values))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10356)) (compile-time rewrite call \"sprintf\" \"printf_values\" (macrodef (name x2c.sprintf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?text) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?text) (source ?)) (value ?) (expression ?__macro_expression_text) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"sprintf\"))) (args (expr (macro-expr) ?__macro_expression_text) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"sprintf\"))) (args ?__macro_expression_text ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_text ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 259) (column 1) (length 5) (position 9663))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?text ?format *values))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10386)) (compile-time rewrite call \"snprintf\" \"printf_values\" (macrodef (name x2c.snprintf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?text) (kind expr) (sequence 0)) (macro-param (binder ?size) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?text) (source ?)) (value ?) (expression ?__macro_expression_text) (splice *)) (capture (!and (source ?size) (source ?)) (value ?) (expression ?__macro_expression_size) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"snprintf\"))) (args (expr (macro-expr) ?__macro_expression_text) (expr (macro-expr) ?__macro_expression_size) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"snprintf\"))) (args ?__macro_expression_text ?__macro_expression_size ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_text ? ? ?) (? ? ?__macro_expression_size ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 261) (column 1) (length 5) (position 9779))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?text ?size ?format *values))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10417)) (compile-time rewrite call \"String_printf\" \"printf_values\" (macrodef (name x2c.string_printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"String_printf\"))) (args (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"String_printf\"))) (args ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 264) (column 1) (length 5) (position 9921))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?format *values))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10453)) (compile-time rewrite call \"File_printf\" \"printf_values\" (macrodef (name x2c.file_printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?file) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?file) (source ?)) (value ?) (expression ?__macro_expression_file) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"File_printf\"))) (args (expr (macro-expr) ?__macro_expression_file) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"File_printf\"))) (args ?__macro_expression_file ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_file ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 266) (column 1) (length 5) (position 10030))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?file ?format *values))) ((\"source-node\" (compile-time \"src/components/printf-format.x\" 10487)) (compile-time rewrite call \"Buffer_printf\" \"printf_values\" (macrodef (name x2c.buffer_printf.format) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?buffer) (kind expr) (sequence 0)) (macro-param (binder ?format) (kind expr) (sequence 0)) (macro-param (binder *values) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?buffer) (source ?)) (value ?) (expression ?__macro_expression_buffer) (splice *)) (capture (!and (source ?format) (source ?)) (value ?) (expression ?__macro_expression_format) (splice *)) (capture (!and (source *values) (source *)) (!and (value *) (value *) (value *__macro_splice_values))))) (template (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Buffer_printf\"))) (args (expr (macro-expr) ?__macro_expression_buffer) (expr (macro-expr) ?__macro_expression_format) *__macro_splice_values)))) (rebuild ((expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Buffer_printf\"))) (args ?__macro_expression_buffer ?__macro_expression_format *__macro_splice_values))) ((? ? ?__macro_expression_buffer ? ? ?) (? ? ?__macro_expression_format ? ? ?) (? ? ? *__macro_splice_values ? ?)))) (leaf 1) (origin ((file \"src/components/printf-format.x\") (line 269) (column 1) (length 5) (position 10159))) (file \"src/components/printf-format.x\") (builtin 0) (local 0) (static 0)) (?buffer ?format *values))) ((\"source-node\" (declaration \"src/components/printf-format.x\" 10598)) (project-meta \"printf_values\" ((func ((\"Code\"))) \"Code\") \"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_conversion\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_count\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_fail\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_has_var\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_is_var\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_length\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_library\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_lowered\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_position\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_read\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_reads\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_report\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_scan\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_shown\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_text\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_type\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_valid\") (\"src/components/printf-format.x\")) ((\"unit-static\" \"_printf_walked\") (\"src/components/printf-format.x\"))) (((\"source-node\" (provider-source \"src/components/printf-format.x\" 0)) (source \"2c367535\" ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")))))) () ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
+  __449 = String_var(__448);
+  __450 = String_new("(interface 8 \"src/components/protocol-adapters.x\" \"e071ba07\" ((((\"source-node\" (meta-hashes \"src/components/protocol-adapters.x\" 0)) (meta-hashes \"src/components/protocol-adapters.x\" ((\"_protocol_copy_argument\" \"dcc0201141ee3f44\") (\"_protocol_descriptor\" \"30483c90e3e7f1c3\") (\"_protocol_export_record\" \"95b29628713f4cd6\") (\"_protocol_forward\" \"b41239b25a4a6a35\") (\"_protocol_function\" \"b2f62b62e8f79a65\") (\"_protocol_guarded\" \"075a209822946b86\") (\"_protocol_prototype\" \"365e7ef71a22cab9\") (\"_protocol_renders\" \"a62ced25ed62640d\") (\"protocol_conformance\" \"7d4eceeec65126cc\"))))) \"lib/rewrite.x\" (((\"protocol_conformance\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"protocol_conformance\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/protocol-adapters.x\" 8824)) (compile-time rewrite node conform \"protocol_conformance\" (conform *) ())) ((\"source-node\" (declaration \"src/components/protocol-adapters.x\" 8970)) (project-meta \"protocol_conformance\" ((func ((\"Code\"))) \"Code\") \"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_copy_argument\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_descriptor\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_export_record\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_forward\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_function\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_guarded\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_prototype\") (\"src/components/protocol-adapters.x\")) ((\"unit-static\" \"_protocol_renders\") (\"src/components/protocol-adapters.x\"))) (((\"source-node\" (provider-source \"src/components/protocol-adapters.x\" 0)) (source \"e071ba07\" ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")))))) () ((\"cwd:./rewrite.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/rewrite.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
+  __451 = String_var(__450);
+  __452 = String_new("(interface 8 \"src/components/raise.x\" \"789781e6\" ((((\"source-node\" (meta-hashes \"src/components/raise.x\" 0)) (meta-hashes \"src/components/raise.x\" ((\"_raise_immutable\" \"5426fd490c0477c6\") (\"_raise_value\" \"ad17f230de7ced4a\") (\"raise_lowering\" \"8af32aad85c7673c\"))))) \"lib/rewrite.x\" \"src/grammar.x\" (((\"raise_lowering\") ((func ((\"Code\"))) \"Code\")) ((\"source-node\" (arg-names \"raise_lowering\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/raise.x\" 806)) (compile-time macrodef (macrodef (name report.raise_mutable_detail) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?type) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?type) (source ?)) (value ?) (expression ?__macro_expression_type) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_error_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<type>\" type)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"raise detail type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args (expr (macro-expr) ?__macro_expression_type))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" is not immutable\")))))) (expr (* char) (literal (* char) \"\\\"use a numeric value, enum, Symbol, Atom, String, List, or Var\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_error_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<type>\" type)) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"raise detail type \")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Type_spelling\"))) (args ?__macro_expression_type)))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \" is not immutable\")))))) (expr (* char) (literal (* char) \"\\\"use a numeric value, enum, Symbol, Atom, String, List, or Var\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_type ? ? ?)))) (leaf 1) (origin ((file \"src/components/raise.x\") (line 20) (column 1) (length 5) (position 806))) (file \"src/components/raise.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/raise.x\" 1822)) (compile-time rewrite node raise \"raise_lowering\" (macrodef (name raised) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?code) (kind expr) (sequence 0)) (macro-param (binder *details) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?code) (source ?)) (value ?) (expression ?__macro_expression_code) (splice *)) (capture (!and (source *details) (source *)) (!and (value *) (value *) (value *__macro_splice_details))))) (template (seq (raise (expr (macro-expr) ?__macro_expression_code) (args *__macro_splice_details)))) (rebuild ((seq (raise ?__macro_expression_code (args *__macro_splice_details))) ((? ? ?__macro_expression_code ? ? ?) (? ? ? *__macro_splice_details ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 59) (column 1) (length 5) (position 2129))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?code *details))) ((\"source-node\" (declaration \"src/components/raise.x\" 1946)) (project-meta \"raise_lowering\" ((func ((\"Code\"))) \"Code\") \"src/components/raise.x\")) ((\"unit-static\" \"_raise_immutable\") (\"src/components/raise.x\")) ((\"unit-static\" \"_raise_value\") (\"src/components/raise.x\"))) (((\"source-node\" (provider-source \"src/components/raise.x\" 0)) (source \"789781e6\" ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) () ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
+  __453 = String_var(__452);
+  __454 = String_new("(interface 8 \"src/components/string-switch.x\" \"38a3aaa0\" ((((\"source-node\" (meta-hashes \"src/components/string-switch.x\" 0)) (meta-hashes \"src/components/string-switch.x\" ((\"_string_case_index\" \"e708a74e402727e6\") (\"_string_case_key\" \"22e93470cce42c1c\") (\"_string_case_text\" \"076cd0a435b75461\") (\"_string_cases\" \"e9cd947fe1caf409\") (\"_string_switch_helper\" \"3a2fb345db54f1e7\") (\"string_switch_lowering\" \"5e466d1c14742e93\"))))) \"lib/rewrite.x\" \"src/grammar.x\" \"src/ast-rewrite.x\" \"lib/compiler-meta.x\" (((\"source-node\" (arg-names \"string_switch_lowering\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/string-switch.x\" 885)) (compile-time macrodef (macrodef (name report.string_switch_case) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_error_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"a case in a String switch takes a string literal\\\"\")) (expr (* char) (literal (* char) \"\\\"compare computed values with an if chain or match\\\"\")))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_error_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<xform>\" xform)) (expr (* char) (literal (* char) \"\\\"a case in a String switch takes a string literal\\\"\")) (expr (* char) (literal (* char) \"\\\"compare computed values with an if chain or match\\\"\"))))))) ((? ? ?__macro_expression_site ? ? ?)))) (leaf 1) (origin ((file \"src/components/string-switch.x\") (line 22) (column 1) (length 5) (position 885))) (file \"src/components/string-switch.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/string-switch.x\" 4166)) (compile-time rewrite node switch \"string_switch_lowering\" (macrodef (name switched) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?subject) (kind expr) (sequence 0)) (macro-param (binder ?body) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?subject) (source ?)) (value ?) (expression ?__macro_expression_subject) (splice *)) (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)))) (template (seq (switch (expr (macro-expr) ?__macro_expression_subject) ?__macro_value_body))) (rebuild ((seq (switch ?__macro_expression_subject ?__macro_value_body)) ((? ? ?__macro_expression_subject ? ? ?) (? ?__macro_value_body ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 100) (column 1) (length 5) (position 3279))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?subject ?body))) ((\"source-node\" (declaration \"src/components/string-switch.x\" 4324)) (project-meta \"string_switch_lowering\" ((func ((\"Code\"))) \"Code\") \"src/components/string-switch.x\")) ((\"string_switch_lowering\") ((func ((\"Code\"))) \"Code\")) ((\"unit-static\" \"_string_case_index\") (\"src/components/string-switch.x\")) ((\"unit-static\" \"_string_case_key\") (\"src/components/string-switch.x\")) ((\"unit-static\" \"_string_case_text\") (\"src/components/string-switch.x\")) ((\"unit-static\" \"_string_cases\") (\"src/components/string-switch.x\")) ((\"unit-static\" \"_string_switch_helper\") (\"src/components/string-switch.x\"))) (((\"source-node\" (provider-source \"src/components/string-switch.x\" 0)) (source \"38a3aaa0\" ((\"cwd:./ast-rewrite.x\" \"search:absent\") (\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/ast-rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"d8763e3c\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/ast-rewrite.x\" \"fb2226a0\") (\"src/components/ast-rewrite.x\" \"search:absent\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) () ((\"cwd:./ast-rewrite.x\" \"search:absent\") (\"cwd:./compiler-meta.x\" \"search:absent\") (\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/ast-rewrite.x\" \"search:absent\") (\"lib/compiler-meta.x\" \"d8763e3c\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/ast-rewrite.x\" \"fb2226a0\") (\"src/components/ast-rewrite.x\" \"search:absent\") (\"src/components/compiler-meta.x\" \"search:absent\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
+  __455 = String_var(__454);
+  __456 = String_new("(interface 8 \"src/components/try-catch.x\" \"002e45c0\" ((((\"source-node\" (meta-hashes \"src/components/try-catch.x\" 0)) (meta-hashes \"src/components/try-catch.x\" ((\"_try_arm_exits\" \"a25634ab221e5138\") (\"_try_catch_clause\" \"9372c4d98baaaf53\") (\"_try_catch_handle\" \"f81ae688119cc495\") (\"_try_check_label\" \"f3e6bdacef0e0770\") (\"_try_departure\" \"4ae016f325cb8129\") (\"_try_exits\" \"f29db5f014b73ad4\") (\"_try_finalizer_label\" \"d41e51c69bd68d2a\") (\"_try_frame_address\" \"f14a55cc77362204\") (\"_try_landing\" \"a468e8a3d5411aa6\") (\"_x2c_try_catch_cases\" \"9fd4515f26fe22f5\") (\"_x2c_try_catch_patterns\" \"ad50185f14b209d4\") (\"_x2c_try_catch_site\" \"a6335635c9de5e33\") (\"_x2c_try_exits_placement\" \"60e196477c7046f0\") (\"_x2c_try_landing\" \"5360f04122dea050\") (\"try_lowering\" \"446ec2c484d10343\"))))) \"lib/rewrite.x\" \"src/grammar.x\" (((\"_x2c_try_catch_cases\") ((func ((\"List\") (\"List\"))) \"List\")) ((\"_x2c_try_catch_patterns\") ((func ((\"List\") (\"List\"))) \"List\")) ((\"_x2c_try_catch_site\") ((func ((\"List\") (\"List\"))) \"List\")) ((\"_x2c_try_exits_placement\") ((func ((\"List\"))) \"List\")) ((\"_x2c_try_landing\") ((func ((\"List\") (\"List\") (\"List\"))) \"List\")) ((\"source-node\" (arg-names \"_x2c_try_catch_cases\")) (arg-names \"selected\" \"arms\")) ((\"source-node\" (arg-names \"_x2c_try_catch_patterns\")) (arg-names \"patterns\" \"items\")) ((\"source-node\" (arg-names \"_x2c_try_catch_site\")) (arg-names \"frame\" \"clause\")) ((\"source-node\" (arg-names \"_x2c_try_exits_placement\")) (arg-names \"exits\")) ((\"source-node\" (arg-names \"_x2c_try_landing\")) (arg-names \"frame\" \"clause\" \"exits\")) ((\"source-node\" (arg-names \"try_lowering\")) (arg-names \"node\")) ((\"source-node\" (compile-time \"src/components/try-catch.x\" 1015)) (compile-time macrodef (macrodef (name fail.try_finalizer_label) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?site) (kind expr) (sequence 0)) (macro-param (binder ?label) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?site) (source ?)) (value ?) (expression ?__macro_expression_site) (splice *)) (capture (!and (source ?label) (source ?)) (value ?) (expression ?__macro_expression_label) (splice *)))) (template (seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args (expr (macro-expr) ?__macro_expression_site) (expr (\"Symbol\") (literal (\"Symbol\") \"<emit>\" emit)) (expr (* char) (literal (* char) \"\\\"a finally body cannot define a label\\\"\")) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"a finalizer runs on every path that leaves its region, so \\\'\")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Code_binding_spelling\"))) (args (expr (macro-expr) ?__macro_expression_label))))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \"\\\' would be defined once for each\")))))))))))) (rebuild ((seq (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_diagnostic_fail_at\"))) (args ?__macro_expression_site (expr (\"Symbol\") (literal (\"Symbol\") \"<emit>\" emit)) (expr (* char) (literal (* char) \"\\\"a finally body cannot define a label\\\"\")) (expr (macro-expr) (segments (declaration-cache (string (expr (\"String\") (literal (\"String\") \"a finalizer runs on every path that leaves its region, so \\\'\")))) (segexp (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"Code_binding_spelling\"))) (args ?__macro_expression_label)))) (declaration-cache (string (expr (\"String\") (literal (\"String\") \"\\\' would be defined once for each\"))))))))))) ((? ? ?__macro_expression_site ? ? ?) (? ? ?__macro_expression_label ? ? ?)))) (leaf 1) (origin ((file \"src/components/try-catch.x\") (line 23) (column 1) (length 5) (position 1015))) (file \"src/components/try-catch.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/try-catch.x\" 1797)) (compile-time macrodef (macrodef (name x2c.try.site) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?frame) (kind name) (sequence 0)) (macro-param (binder ?handle) (kind name) (sequence 0)) (macro-param (binder ?count) (kind expr) (sequence 0)) (macro-param (binder ?fallback) (kind expr) (sequence 0)) (macro-param (binder ?state) (kind expr) (sequence 0)) (macro-param (binder *patterns) (kind expr) (sequence 1)))) (fresh ((?__macro_local_0 \"arms\" 0) (?__macro_local_1 \"patterns\" 0) (?__macro_local_2 \"site\" 0))) (captures ()) (pattern (args (capture (!and (source ?frame) (source ?)) (value ?) (expression ?__macro_expression_frame) (splice *)) (capture (!and (source ?handle) (source ?)) (value ?__macro_value_handle) (expression ?) (splice *)) (capture (!and (source ?count) (source ?)) (value ?) (expression ?__macro_expression_count) (splice *)) (capture (!and (source ?fallback) (source ?)) (value ?) (expression ?__macro_expression_fallback) (splice *)) (capture (!and (source ?state) (source ?)) (value ?) (expression ?__macro_expression_state) (splice *)) (capture (!and (source *patterns) (source *)) (!and (value *__macro_value_patterns) (value *) (value *))))) (template (seq (declare (static \"MatchCaptureSite\") (bindings (bind ?__macro_local_0 ((dim (expr (macro-expr) ?__macro_expression_count)))))) (declare (\"Var\") (bindings (bind ?__macro_local_1 ((dim (expr (macro-expr) ?__macro_expression_count)))))) (declare (static \"ErrorCatchSite\") (bindings (op = (bind ?__macro_local_2 ()) (expr () (composite (commas (expr (macro-expr) (ident ?__macro_local_0)) (expr (macro-expr) ?__macro_expression_fallback) (expr (macro-expr) ?__macro_expression_count) (expr (macro-expr) ?__macro_expression_state) (expr (int) (op - (expr (int) (literal (int) \"1\")))))))))) (if (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_error_catch_site_pending\"))) (args (expr (macro-expr) (op & (expr (macro-expr) (ident ?__macro_local_2))))))) (block (macro-slot 1 (expr (macro-expr) (meta-call (expr ((func ((\"List\") (\"List\"))) \"List\") (ident (binding 1 \"_x2c_try_catch_patterns\"))) (args (expr (macro-expr) (ident ?__macro_local_1)) (expr (\"List\") (meta-cap (*__macro_value_patterns))))))))) (declare (volatile \"ErrorHandler\") (bindings (op = (bind ?__macro_value_handle ()) (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_error_catch_site_push\"))) (args (expr (macro-expr) (op & (expr (macro-expr) ?__macro_expression_frame))) (expr (macro-expr) (op & (expr (macro-expr) (ident ?__macro_local_2)))) (expr (macro-expr) (ident ?__macro_local_1)))))))))) (rebuild ()) (leaf 0) (origin ((file \"src/components/try-catch.x\") (line 45) (column 1) (length 5) (position 1797))) (file \"src/components/try-catch.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/try-catch.x\" 3981)) (compile-time macrodef (macrodef (name x2c.try.handled) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?frame) (kind name) (sequence 0)) (macro-param (binder ?handle) (kind name) (sequence 0)) (macro-param (binder ?unhandled) (kind block) (sequence 0)) (macro-param (binder *arms) (kind block) (sequence 1)))) (fresh ((?__macro_local_0 \"selected\" 0))) (captures ()) (pattern (args (capture (!and (source ?frame) (source ?)) (value ?) (expression ?__macro_expression_frame) (splice *)) (capture (!and (source ?handle) (source ?)) (value ?) (expression ?__macro_expression_handle) (splice *)) (capture (!and (source ?unhandled) (source ?)) (value ?__macro_value_unhandled) (expression ?) (splice *)) (capture (!and (source *arms) (source *)) (!and (value *__macro_value_arms) (value *) (value *))))) (template (seq (if (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_exception_is_error_target\"))) (args (expr (macro-expr) (op & (expr (macro-expr) ?__macro_expression_frame)))))) (block (at m-origin (declare (int) (bindings (op = (bind ?__macro_local_0 ()) (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_error_catch_selected\"))) (args (expr (macro-expr) ?__macro_expression_handle)))))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_error_catch_detach\"))) (args (expr (macro-expr) ?__macro_expression_handle)))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_exception_mark_handled\"))) (args (expr (macro-expr) (op & (expr (macro-expr) ?__macro_expression_frame)))))))) (macro-slot 1 (expr (macro-expr) (meta-call (expr ((func ((\"List\") (\"List\"))) \"List\") (ident (binding 2 \"_x2c_try_catch_cases\"))) (args (expr (macro-expr) (ident ?__macro_local_0)) (expr (\"List\") (meta-cap (*__macro_value_arms)))))))) ?__macro_value_unhandled))) (rebuild ()) (leaf 0) (origin ((file \"src/components/try-catch.x\") (line 105) (column 1) (length 5) (position 3981))) (file \"src/components/try-catch.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/try-catch.x\" 5330)) (compile-time macrodef (macrodef (name x2c.try.frame) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?frame) (kind name) (sequence 0)) (macro-param (binder ?clause) (kind expr) (sequence 0)) (macro-param (binder ?body) (kind block) (sequence 0)) (macro-param (binder ?exits) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?frame) (source ?)) (value ?__macro_value_frame) (expression ?__macro_expression_frame) (splice *)) (capture (!and (source ?clause) (source ?)) (value ?__macro_value_clause) (expression ?) (splice *)) (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)) (capture (!and (source ?exits) (source ?)) (value ?__macro_value_exits) (expression ?) (splice *)))) (template (seq (block (at m-origin (declare (\"ExceptionFrame\") (bindings (bind ?__macro_value_frame ())))) (macro-slot 1 (expr (macro-expr) (meta-call (expr ((func ((\"List\") (\"List\"))) \"List\") (ident (binding 3 \"_x2c_try_catch_site\"))) (args (expr (\"List\") (meta-cap ?__macro_value_frame)) (expr (\"List\") (meta-cap ?__macro_value_clause)))))) (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_exception_push\"))) (args (expr (macro-expr) (op & (expr (macro-expr) ?__macro_expression_frame)))))))) (at m-origin (if (expr (macro-expr) (op ! (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"sigsetjmp\"))) (args (expr (macro-expr) (op . (expr (macro-expr) ?__macro_expression_frame) (\"env\"))) (expr (int) (literal (int) \"0\"))))))) ?__macro_value_body (block (at m-origin (stmnt (expr (macro-expr) (call (expr (macro-expr) (ident (binding-name \"x2c_exception_landed\"))) (args (expr (macro-expr) (op & (expr (macro-expr) ?__macro_expression_frame)))))))) (macro-slot 1 (expr (macro-expr) (meta-call (expr ((func ((\"List\") (\"List\") (\"List\"))) \"List\") (ident (binding 4 \"_x2c_try_landing\"))) (args (expr (\"List\") (meta-cap ?__macro_value_frame)) (expr (\"List\") (meta-cap ?__macro_value_clause)) (expr (\"List\") (meta-cap ?__macro_value_exits))))))))) (macro-slot 1 (expr (macro-expr) (meta-call (expr ((func ((\"List\"))) \"List\") (ident (binding 5 \"_x2c_try_exits_placement\"))) (args (expr (\"List\") (meta-cap ?__macro_value_exits))))))))) (rebuild ()) (leaf 0) (origin ((file \"src/components/try-catch.x\") (line 141) (column 1) (length 5) (position 5330))) (file \"src/components/try-catch.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/components/try-catch.x\" 10337)) (compile-time rewrite node try \"try_lowering\" (macrodef (name caught) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind block) (sequence 0)) (macro-param (binder ?finalizer) (kind block) (sequence 0)) (macro-param (binder *arms) (kind catch) (sequence 1)))) (fresh ((?__macro_local_0 \"error_handler\" 0))) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)) (capture (!and (source ?finalizer) (source ?)) (value ?__macro_value_finalizer) (expression ?) (splice *)) (capture (!and (source *arms) (source *)) (!and (value *) (value *) (value *__macro_splice_arms))))) (template (seq (try ?__macro_value_body (catchcases (*__macro_splice_arms) ?__macro_local_0) ?__macro_value_finalizer))) (rebuild ((seq (try ?__macro_value_body (catchcases (*__macro_splice_arms) ?__macro_local_0) ?__macro_value_finalizer)) ((? ?__macro_value_body ? ? ? ?) (? ?__macro_value_finalizer ? ? ? ?) (? ? ? *__macro_splice_arms ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 54) (column 1) (length 5) (position 1947))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?body ?finalizer *arms))) ((\"source-node\" (compile-time \"src/components/try-catch.x\" 10355)) (compile-time rewrite node try \"try_lowering\" (macrodef (name tried) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind block) (sequence 0)) (macro-param (binder ?finalizer) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)) (capture (!and (source ?finalizer) (source ?)) (value ?__macro_value_finalizer) (expression ?) (splice *)))) (template (seq (try ?__macro_value_body () ?__macro_value_finalizer))) (rebuild ((seq (try ?__macro_value_body () ?__macro_value_finalizer)) ((? ?__macro_value_body ? ? ? ?) (? ?__macro_value_finalizer ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 49) (column 1) (length 5) (position 1791))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)) (?body ?finalizer))) ((\"source-node\" (declaration \"src/components/try-catch.x\" 1468)) (project-meta \"_x2c_try_catch_patterns\" ((func ((\"List\") (\"List\"))) \"List\") \"src/components/try-catch.x\")) ((\"source-node\" (declaration \"src/components/try-catch.x\" 2401)) (project-meta \"_x2c_try_catch_site\" ((func ((\"List\") (\"List\"))) \"List\") \"src/components/try-catch.x\")) ((\"source-node\" (declaration \"src/components/try-catch.x\" 3576)) (project-meta \"_x2c_try_catch_cases\" ((func ((\"List\") (\"List\"))) \"List\") \"src/components/try-catch.x\")) ((\"source-node\" (declaration \"src/components/try-catch.x\" 4572)) (project-meta \"_x2c_try_landing\" ((func ((\"List\") (\"List\") (\"List\"))) \"List\") \"src/components/try-catch.x\")) ((\"source-node\" (declaration \"src/components/try-catch.x\" 5035)) (project-meta \"_x2c_try_exits_placement\" ((func ((\"List\"))) \"List\") \"src/components/try-catch.x\")) ((\"source-node\" (declaration \"src/components/try-catch.x\" 10429)) (project-meta \"try_lowering\" ((func ((\"Code\"))) \"Code\") \"src/components/try-catch.x\")) ((\"try_lowering\") ((func ((\"Code\"))) \"Code\")) ((\"unit-static\" \"_try_arm_exits\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_catch_clause\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_catch_handle\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_check_label\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_departure\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_exits\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_finalizer_label\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_frame_address\") (\"src/components/try-catch.x\")) ((\"unit-static\" \"_try_landing\") (\"src/components/try-catch.x\"))) (((\"source-node\" (provider-source \"src/components/try-catch.x\" 0)) (source \"002e45c0\" ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")))))) (\"_x2c_try_catch_cases\" \"_x2c_try_catch_patterns\" \"_x2c_try_catch_site\" \"_x2c_try_exits_placement\" \"_x2c_try_landing\") ((\"cwd:./grammar.x\" \"search:absent\") (\"cwd:./rewrite.x\" \"search:absent\") (\"lib/grammar.x\" \"search:absent\") (\"lib/rewrite.x\" \"2d2e6a72\") (\"src/components/grammar.x\" \"search:absent\") (\"src/components/rewrite.x\" \"search:absent\") (\"src/grammar.x\" \"d68d0752\")) ((home \"include/x2c\") (package)))");
+  __457 = String_var(__456);
+  __458 = String_new("(interface 8 \"src/grammar.x\" \"d68d0752\" ((((\"source-node\" (meta-hashes \"src/grammar.x\" 0)) (meta-hashes \"src/grammar.x\" ((\"Ast_declarator_pattern\" \"a3f76d7e0d5c56f5\") (\"Ast_lambda_pattern\" \"c2fdc0cfad196164\") (\"Ast_return_none\" \"af3dafef4d441d6b\") (\"Macro_call_content\" \"381b5c2cd66f59a1\") (\"Macro_content_pattern\" \"8575100b309aeae8\"))))) \"lib/common.x\" \"lib/macrovalue/macrovalue.x\" (((typedef \"Ast\") (\"List\")) ((\"Ast\") (typedef \"Ast\")) ((\"Ast_declarator_pattern\") ((func ((\"List\"))) \"List\")) ((\"Ast_lambda_pattern\") ((func ((void))) \"List\")) ((\"Ast_return_none\") ((func ((void))) \"List\")) ((\"Macro_call_content\") ((func ((\"Macro\") (\"List\") (\"List\"))) \"List\")) ((\"Macro_content_pattern\") ((func ((\"Macro\") (\"List\"))) \"List\")) ((\"source-node\" (arg-names \"Ast_declarator_pattern\")) (arg-names \"fields\")) ((\"source-node\" (arg-names \"Macro_call_content\")) (arg-names \"call\" \"callee\" \"arguments\")) ((\"source-node\" (arg-names \"Macro_content_pattern\")) (arg-names \"shape\" \"names\")) ((\"source-node\" (compile-time \"src/grammar.x\" 1791)) (compile-time macrodef (macrodef (name tried) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind block) (sequence 0)) (macro-param (binder ?finalizer) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)) (capture (!and (source ?finalizer) (source ?)) (value ?__macro_value_finalizer) (expression ?) (splice *)))) (template (seq (try ?__macro_value_body () ?__macro_value_finalizer))) (rebuild ((seq (try ?__macro_value_body () ?__macro_value_finalizer)) ((? ?__macro_value_body ? ? ? ?) (? ?__macro_value_finalizer ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 49) (column 1) (length 5) (position 1791))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 1947)) (compile-time macrodef (macrodef (name caught) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind block) (sequence 0)) (macro-param (binder ?finalizer) (kind block) (sequence 0)) (macro-param (binder *arms) (kind catch) (sequence 1)))) (fresh ((?__macro_local_0 \"error_handler\" 0))) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)) (capture (!and (source ?finalizer) (source ?)) (value ?__macro_value_finalizer) (expression ?) (splice *)) (capture (!and (source *arms) (source *)) (!and (value *) (value *) (value *__macro_splice_arms))))) (template (seq (try ?__macro_value_body (catchcases (*__macro_splice_arms) ?__macro_local_0) ?__macro_value_finalizer))) (rebuild ((seq (try ?__macro_value_body (catchcases (*__macro_splice_arms) ?__macro_local_0) ?__macro_value_finalizer)) ((? ?__macro_value_body ? ? ? ?) (? ?__macro_value_finalizer ? ? ? ?) (? ? ? *__macro_splice_arms ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 54) (column 1) (length 5) (position 1947))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2129)) (compile-time macrodef (macrodef (name raised) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?code) (kind expr) (sequence 0)) (macro-param (binder *details) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?code) (source ?)) (value ?) (expression ?__macro_expression_code) (splice *)) (capture (!and (source *details) (source *)) (!and (value *) (value *) (value *__macro_splice_details))))) (template (seq (raise (expr (macro-expr) ?__macro_expression_code) (args *__macro_splice_details)))) (rebuild ((seq (raise ?__macro_expression_code (args *__macro_splice_details))) ((? ? ?__macro_expression_code ? ? ?) (? ? ? *__macro_splice_details ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 59) (column 1) (length 5) (position 2129))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2278)) (compile-time macrodef (macrodef (name matched) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?subject) (kind expr) (sequence 0)) (macro-param (binder *rows) (kind match-row) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?subject) (source ?)) (value ?) (expression ?__macro_expression_subject) (splice *)) (capture (!and (source *rows) (source *)) (!and (value *) (value *) (value *__macro_splice_rows))))) (template (seq (match (expr (macro-expr) ?__macro_expression_subject) (*__macro_splice_rows)))) (rebuild ((seq (match ?__macro_expression_subject (*__macro_splice_rows))) ((? ? ?__macro_expression_subject ? ? ?) (? ? ? *__macro_splice_rows ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 64) (column 1) (length 5) (position 2278))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2431)) (compile-time macrodef (macrodef (name deferred) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)))) (template (seq (defer ?__macro_value_body))) (rebuild ((seq (defer ?__macro_value_body)) ((? ?__macro_value_body ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 69) (column 1) (length 5) (position 2431))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2520)) (compile-time macrodef (macrodef (name if_then) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?condition) (kind expr) (sequence 0)) (macro-param (binder ?yes) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?condition) (source ?)) (value ?) (expression ?__macro_expression_condition) (splice *)) (capture (!and (source ?yes) (source ?)) (value ?__macro_value_yes) (expression ?) (splice *)))) (template (seq (if (expr (macro-expr) ?__macro_expression_condition) ?__macro_value_yes))) (rebuild ((seq (if ?__macro_expression_condition ?__macro_value_yes)) ((? ? ?__macro_expression_condition ? ? ?) (? ?__macro_value_yes ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 74) (column 1) (length 5) (position 2520))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2636)) (compile-time macrodef (macrodef (name if_else) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?condition) (kind expr) (sequence 0)) (macro-param (binder ?yes) (kind block) (sequence 0)) (macro-param (binder ?no) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?condition) (source ?)) (value ?) (expression ?__macro_expression_condition) (splice *)) (capture (!and (source ?yes) (source ?)) (value ?__macro_value_yes) (expression ?) (splice *)) (capture (!and (source ?no) (source ?)) (value ?__macro_value_no) (expression ?) (splice *)))) (template (seq (if (expr (macro-expr) ?__macro_expression_condition) ?__macro_value_yes ?__macro_value_no))) (rebuild ((seq (if ?__macro_expression_condition ?__macro_value_yes ?__macro_value_no)) ((? ? ?__macro_expression_condition ? ? ?) (? ?__macro_value_yes ? ? ? ?) (? ?__macro_value_no ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 79) (column 1) (length 5) (position 2636))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2772)) (compile-time macrodef (macrodef (name while_loop) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?condition) (kind expr) (sequence 0)) (macro-param (binder ?body) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?condition) (source ?)) (value ?) (expression ?__macro_expression_condition) (splice *)) (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)))) (template (seq (while (expr (macro-expr) ?__macro_expression_condition) ?__macro_value_body))) (rebuild ((seq (while ?__macro_expression_condition ?__macro_value_body)) ((? ? ?__macro_expression_condition ? ? ?) (? ?__macro_value_body ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 84) (column 1) (length 5) (position 2772))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 2896)) (compile-time macrodef (macrodef (name do_loop) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind block) (sequence 0)) (macro-param (binder ?condition) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)) (capture (!and (source ?condition) (source ?)) (value ?) (expression ?__macro_expression_condition) (splice *)))) (template (seq (do ?__macro_value_body (expr (macro-expr) ?__macro_expression_condition)))) (rebuild ((seq (do ?__macro_value_body ?__macro_expression_condition)) ((? ?__macro_value_body ? ? ? ?) (? ? ?__macro_expression_condition ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 89) (column 1) (length 5) (position 2896))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3113)) (compile-time macrodef (macrodef (name for_loop) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?init) (kind expr) (sequence 0)) (macro-param (binder ?condition) (kind expr) (sequence 0)) (macro-param (binder ?advance) (kind expr) (sequence 0)) (macro-param (binder ?body) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?init) (source ?)) (value ?) (expression ?__macro_expression_init) (splice *)) (capture (!and (source ?condition) (source ?)) (value ?) (expression ?__macro_expression_condition) (splice *)) (capture (!and (source ?advance) (source ?)) (value ?) (expression ?__macro_expression_advance) (splice *)) (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)))) (template (seq (for (expr (macro-expr) ?__macro_expression_init) (expr (macro-expr) ?__macro_expression_condition) (expr (macro-expr) ?__macro_expression_advance) ?__macro_value_body))) (rebuild ((seq (for ?__macro_expression_init ?__macro_expression_condition ?__macro_expression_advance ?__macro_value_body)) ((? ? ?__macro_expression_init ? ? ?) (? ? ?__macro_expression_condition ? ? ?) (? ? ?__macro_expression_advance ? ? ?) (? ?__macro_value_body ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 95) (column 1) (length 5) (position 3113))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3279)) (compile-time macrodef (macrodef (name switched) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?subject) (kind expr) (sequence 0)) (macro-param (binder ?body) (kind block) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?subject) (source ?)) (value ?) (expression ?__macro_expression_subject) (splice *)) (capture (!and (source ?body) (source ?)) (value ?__macro_value_body) (expression ?) (splice *)))) (template (seq (switch (expr (macro-expr) ?__macro_expression_subject) ?__macro_value_body))) (rebuild ((seq (switch ?__macro_expression_subject ?__macro_value_body)) ((? ? ?__macro_expression_subject ? ? ?) (? ?__macro_value_body ? ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 100) (column 1) (length 5) (position 3279))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3423)) (compile-time macrodef (macrodef (name return_empty) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ()) (fresh ()) (captures ()) (pattern (args)) (template (seq (return))) (rebuild ((seq (return)) ())) (leaf 1) (origin ((file \"src/grammar.x\") (line 105) (column 1) (length 5) (position 3423))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3462)) (compile-time macrodef (macrodef (name return_value) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (seq (return () (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((seq (return () ?__macro_expression_value)) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 106) (column 1) (length 5) (position 3462))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3594)) (compile-time macrodef (macrodef (name expression_statement) (kind block-item) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (seq (stmnt (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((seq (stmnt ?__macro_expression_value)) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 109) (column 1) (length 5) (position 3594))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3718)) (compile-time macrodef (macrodef (name lambda_expression) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind expr) (sequence 0)) (macro-param (binder *params) (kind param) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?) (expression ?__macro_expression_body) (splice *)) (capture (!and (source *params) (source *)) (!and (value *) (value *) (value *__macro_splice_params))))) (template (expr (macro-expr) (lambda (params *__macro_splice_params) ?__macro_expression_body))) (rebuild ((expr (macro-expr) (lambda (params *__macro_splice_params) ?__macro_expression_body)) ((? ? ?__macro_expression_body ? ? ?) (? ? ? *__macro_splice_params ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 112) (column 1) (length 5) (position 3718))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 3879)) (compile-time macrodef (macrodef (name lambda_captured) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?body) (kind expr) (sequence 0)) (macro-param (binder ?captures) (kind captures) (sequence 0)) (macro-param (binder *params) (kind param) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?body) (source ?)) (value ?) (expression ?__macro_expression_body) (splice *)) (capture (!and (source ?captures) (source ?)) (value ?) (expression ?) (splice *__macro_splice_captures)) (capture (!and (source *params) (source *)) (!and (value *) (value *) (value *__macro_splice_params))))) (template (expr (macro-expr) (lambda (params *__macro_splice_params) (captures *__macro_splice_captures) ?__macro_expression_body))) (rebuild ((expr (macro-expr) (lambda (params *__macro_splice_params) (captures *__macro_splice_captures) ?__macro_expression_body)) ((? ? ?__macro_expression_body ? ? ?) (? ? ? *__macro_splice_captures ? ?) (? ? ? *__macro_splice_params ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 116) (column 1) (length 5) (position 3879))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4074)) (compile-time macrodef (macrodef (name indexed) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?receiver) (kind expr) (sequence 0)) (macro-param (binder ?selector) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?receiver) (source ?)) (value ?) (expression ?__macro_expression_receiver) (splice *)) (capture (!and (source ?selector) (source ?)) (value ?) (expression ?__macro_expression_selector) (splice *)))) (template (expr (macro-expr) (index (expr (macro-expr) ?__macro_expression_receiver) (expr (macro-expr) ?__macro_expression_selector)))) (rebuild ((expr (macro-expr) (index ?__macro_expression_receiver ?__macro_expression_selector)) ((? ? ?__macro_expression_receiver ? ? ?) (? ? ?__macro_expression_selector ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 121) (column 1) (length 5) (position 4074))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4225)) (compile-time macrodef (macrodef (name called) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?callee) (kind expr) (sequence 0)) (macro-param (binder *arguments) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?callee) (source ?)) (value ?) (expression ?__macro_expression_callee) (splice *)) (capture (!and (source *arguments) (source *)) (!and (value *) (value *) (value *__macro_splice_arguments))))) (template (expr (macro-expr) (call (expr (macro-expr) ?__macro_expression_callee) (args *__macro_splice_arguments)))) (rebuild ((expr (macro-expr) (call ?__macro_expression_callee (args *__macro_splice_arguments))) ((? ? ?__macro_expression_callee ? ? ?) (? ? ? *__macro_splice_arguments ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 125) (column 1) (length 5) (position 4225))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4386)) (compile-time macrodef (macrodef (name array_value) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder *items) (kind expr) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source *items) (source *)) (!and (value *) (value *) (value *__macro_splice_items))))) (template (expr (\"Array\") (array *__macro_splice_items))) (rebuild ((expr (\"Array\") (array *__macro_splice_items)) ((? ? ? *__macro_splice_items ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 129) (column 1) (length 5) (position 4386))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4443)) (compile-time macrodef (macrodef (name map_value) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder *rows) (kind map-entry) (sequence 1)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source *rows) (source *)) (!and (value *) (value *) (value *__macro_splice_rows))))) (template (expr (\"Map\") (map *__macro_splice_rows))) (rebuild ((expr (\"Map\") (map *__macro_splice_rows)) ((? ? ? *__macro_splice_rows ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 130) (column 1) (length 5) (position 4443))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4561)) (compile-time macrodef (macrodef (name assigned) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?target) (kind expr) (sequence 0)) (macro-param (binder ?stored) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?target) (source ?)) (value ?) (expression ?__macro_expression_target) (splice *)) (capture (!and (source ?stored) (source ?)) (value ?) (expression ?__macro_expression_stored) (splice *)))) (template (expr (macro-expr) (op = (expr (macro-expr) ?__macro_expression_target) (expr (macro-expr) ?__macro_expression_stored)))) (rebuild ((expr (macro-expr) (op = ?__macro_expression_target ?__macro_expression_stored)) ((? ? ?__macro_expression_target ? ? ?) (? ? ?__macro_expression_stored ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 133) (column 1) (length 5) (position 4561))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4718)) (compile-time macrodef (macrodef (name addressed) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (macro-expr) (op & (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((expr (macro-expr) (op & ?__macro_expression_value)) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 136) (column 1) (length 5) (position 4718))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4771)) (compile-time macrodef (macrodef (name dereferenced) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (macro-expr) (op * (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((expr (macro-expr) (op * ?__macro_expression_value)) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 137) (column 1) (length 5) (position 4771))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 4903)) (compile-time macrodef (macrodef (name grouped) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (macro-expr) (parens (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((expr (macro-expr) (parens ?__macro_expression_value)) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 140) (column 1) (length 5) (position 4903))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 5022)) (compile-time macrodef (macrodef (name sizeof_expression) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (\"size_t\") (sizeof (expr (macro-expr) ?__macro_expression_value)))) (rebuild ((expr (\"size_t\") (sizeof ?__macro_expression_value)) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 143) (column 1) (length 5) (position 5022))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 5089)) (compile-time macrodef (macrodef (name sizeof_grouped) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)))) (template (expr (\"size_t\") (sizeof (parens (expr (macro-expr) ?__macro_expression_value))))) (rebuild ((expr (\"size_t\") (sizeof (parens ?__macro_expression_value))) ((? ? ?__macro_expression_value ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 144) (column 1) (length 5) (position 5089))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 5225)) (compile-time macrodef (macrodef (name has_type) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)) (macro-param (binder ?target) (kind type) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)) (capture (!and (source ?target) (source ?)) (value ?) (expression ?) (splice *__macro_splice_target)))) (template (expr (macro-expr) (is-type (expr (macro-expr) ?__macro_expression_value) (*__macro_splice_target)))) (rebuild ((expr (macro-expr) (is-type ?__macro_expression_value (*__macro_splice_target))) ((? ? ?__macro_expression_value ? ? ?) (? ? ? *__macro_splice_target ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 147) (column 1) (length 5) (position 5225))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (compile-time \"src/grammar.x\" 5301)) (compile-time macrodef (macrodef (name has_symbol) (kind expression) (target (declaration-empty-symbol)) (targetp ()) (parameters ((macro-param (binder ?value) (kind expr) (sequence 0)) (macro-param (binder ?tag) (kind expr) (sequence 0)))) (fresh ()) (captures ()) (pattern (args (capture (!and (source ?value) (source ?)) (value ?) (expression ?__macro_expression_value) (splice *)) (capture (!and (source ?tag) (source ?)) (value ?) (expression ?__macro_expression_tag) (splice *)))) (template (expr (macro-expr) (is-symbol (expr (macro-expr) ?__macro_expression_value) (expr (macro-expr) ?__macro_expression_tag)))) (rebuild ((expr (macro-expr) (is-symbol ?__macro_expression_value ?__macro_expression_tag)) ((? ? ?__macro_expression_value ? ? ?) (? ? ?__macro_expression_tag ? ? ?)))) (leaf 1) (origin ((file \"src/grammar.x\") (line 148) (column 1) (length 5) (position 5301))) (file \"src/grammar.x\") (builtin 0) (local 0) (static 0)))) ((\"source-node\" (declaration \"src/grammar.x\" 716)) (project-meta \"Ast_return_none\" ((func ((void))) \"List\") \"src/grammar.x\")) ((\"source-node\" (declaration \"src/grammar.x\" 888)) (project-meta \"Ast_lambda_pattern\" ((func ((void))) \"List\") \"src/grammar.x\")) ((\"source-node\" (declaration \"src/grammar.x\" 1029)) (project-meta \"Ast_declarator_pattern\" ((func ((\"List\"))) \"List\") \"src/grammar.x\")) ((\"source-node\" (declaration \"src/grammar.x\" 1341)) (project-meta \"Macro_content_pattern\" ((func ((\"Macro\") (\"List\"))) \"List\") \"src/grammar.x\")) ((\"source-node\" (declaration \"src/grammar.x\" 1519)) (project-meta \"Macro_call_content\" ((func ((\"Macro\") (\"List\") (\"List\"))) \"List\") \"src/grammar.x\")) ((\"source-node\" (interface-types \"src/grammar.x\" 748 \"Ast_return_none\")) (interface-types \"Ast_return_none\" ((\"Ast\")))) ((\"source-node\" (interface-types \"src/grammar.x\" 923 \"Ast_lambda_pattern\")) (interface-types \"Ast_lambda_pattern\" ((\"Ast\")))) ((\"source-node\" (interface-types \"src/grammar.x\" 1075 \"Ast_declarator_pattern\")) (interface-types \"Ast_declarator_pattern\" ((\"Ast\")))) ((\"source-node\" (interface-types \"src/grammar.x\" 1398 \"Macro_content_pattern\")) (interface-types \"Macro_content_pattern\" ((\"Macro\")))) ((\"source-node\" (interface-types \"src/grammar.x\" 1589 \"Macro_call_content\")) (interface-types \"Macro_call_content\" ((\"Macro\"))))) (((\"source-node\" (provider-source \"src/grammar.x\" 0)) (source \"d68d0752\" ((\"cwd:./common.x\" \"search:absent\") (\"cwd:./macrovalue/macrovalue.x\" \"search:absent\") (\"lib/common.x\" \"bbfb99d2\") (\"lib/macrovalue/macrovalue.x\" \"5d4cfe6e\") (\"src/common.x\" \"search:absent\") (\"src/macrovalue/macrovalue.x\" \"search:absent\")))))) (\"Ast_declarator_pattern\" \"Ast_lambda_pattern\" \"Ast_return_none\" \"Macro_call_content\" \"Macro_content_pattern\") ((\"cwd:./common.x\" \"search:absent\") (\"cwd:./macrovalue/macrovalue.x\" \"search:absent\") (\"lib/common.x\" \"bbfb99d2\") (\"lib/macrovalue/macrovalue.x\" \"5d4cfe6e\") (\"src/common.x\" \"search:absent\") (\"src/macrovalue/macrovalue.x\" \"search:absent\")) ((home \"include/x2c\") (package)))");
+  __459 = String_var(__458);
+  __460 = cons(__382, __410);
+  __461 = cons(__381, __460);
+  __462();
+  __463();
+  __464();
+  __465();
+  __466();
+  __467();
+  __468();
+  __469();
+  __470();
+  __471();
+  __472();
 }
 
 void Compiler_refresh_source_collections(void){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   f5_cache____reset_cache(&(f5_cache___process_cache));
   f5_cache____reset_cache(&(provisional_entries));
   f5_cache____reset_cache(&(cold_providers));
@@ -1235,17 +1236,17 @@ void Compiler_refresh_source_collections(void){
 }
 
 void Compiler_forget_provisional_entries(void){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   if(! Map_truth(provisional_entries)) return;
   {
     String path;
-    Iter _x2c_gensym_macro_iterator_0 = Map_keys(provisional_entries, &(struct Iter){
+    Iter _0 = Map_keys(provisional_entries, &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_0;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_0, &(_x2c_gensym_macro_item_0))){
-      path = Var_as_string(_x2c_gensym_macro_item_0);
+    Var _1;
+    while(Iter_try_next(_0, &(_1))){
+      path = Var_as_string(_1);
       (void) Map_del(_process_cache(), String_var(path));
     }
 
@@ -1264,23 +1265,23 @@ static Map _cache_map(void){
     Scope_push(& process_cache_scope);
     {
       {
-        X2CCleanup _x2c_gensym_defer_record_0 ={
-          .fn = _x2c_gensym_defer_cleanup_0, .env = 0
+        X2CCleanup _808 ={
+          .fn = __0, .env = 0
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_0);
+        x2c_cleanup_push(& _808);
         {
           {
-            Map _x2c_gensym_return_value_0 = Map_new();
+            Map _809 = Map_new();
             {
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
-              return _x2c_gensym_return_value_0;
+              x2c_cleanup_leave(& _808);
+              return _809;
             }
 
           }
 
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_0);
+        x2c_cleanup_leave(& _808);
       }
 
     }
@@ -1295,11 +1296,11 @@ static Map _process_cache(void){
     Scope_push(& process_cache_scope);
     {
       {
-        X2CCleanup _x2c_gensym_defer_record_1 ={
-          .fn = _x2c_gensym_defer_cleanup_1, .env = 0
+        X2CCleanup _811 ={
+          .fn = __1, .env = 0
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_1);
+        x2c_cleanup_push(& _811);
         {
           {
             Scope_shutdown_hook(f5_cache____cache_shutdown);
@@ -1309,7 +1310,7 @@ static Map _process_cache(void){
           }
 
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_1);
+        x2c_cleanup_leave(& _811);
       }
 
     }
@@ -1335,23 +1336,23 @@ static Map _cache_copy(Map map){
     Scope_push(& process_cache_scope);
     {
       {
-        X2CCleanup _x2c_gensym_defer_record_2 ={
-          .fn = _x2c_gensym_defer_cleanup_2, .env = 0
+        X2CCleanup _813 ={
+          .fn = __2, .env = 0
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_2);
+        x2c_cleanup_push(& _813);
         {
           {
-            Map _x2c_gensym_return_value_1 = Map_copy(map);
+            Map _814 = Map_copy(map);
             {
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
-              return _x2c_gensym_return_value_1;
+              x2c_cleanup_leave(& _813);
+              return _814;
             }
 
           }
 
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_2);
+        x2c_cleanup_leave(& _813);
       }
 
     }
@@ -1365,14 +1366,14 @@ static List _collection_entry(Compiler c, String path){
   if(! List_truth(entry) || Map_contains(c -> collection_native_files, String_var(path))) return entry;
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_1 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _5 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_1;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_1, &(_x2c_gensym_macro_item_1))){
-      part = _x2c_gensym_macro_item_1;
-      if(Var_is(part, 26720) && Map_contains(Var_map(part), List_var(_2))){
+    Var _6;
+    while(Iter_try_next(_5, &(_6))){
+      part = _6;
+      if(Var_is(part, 26720) && Map_contains(Var_map(part), List_var(__114))){
         Map_del(_process_cache(), String_var(path));
         return NULL;
       }
@@ -1393,20 +1394,20 @@ static List _entry(Compiler c, String canonical){
 }
 
 static String _content_hash(String text){
-  return String_printf(_3, String_hash(text));
+  return String_printf(__115, String_hash(text));
 }
 
 static void _cache_dependencies(Map dependencies, Map additions){
   {
     String path;
     Var hash;
-    Map _x2c_gensym_macro_object_2 = additions;
-    unsigned _x2c_gensym_macro_cursor_2 = 0;
-    Var _x2c_gensym_macro_cursor_output_0;
-    Var _x2c_gensym_macro_cursor_output_1;
-    while(Map_try_next(_x2c_gensym_macro_object_2, &(_x2c_gensym_macro_cursor_2), &(_x2c_gensym_macro_cursor_output_0), &(_x2c_gensym_macro_cursor_output_1))){
-      path = Var_as_string(_x2c_gensym_macro_cursor_output_0);
-      hash = _x2c_gensym_macro_cursor_output_1;
+    Map _13 = additions;
+    unsigned _14 = 0;
+    Var _15;
+    Var _16;
+    while(Map_try_next(_13, &(_14), &(_15), &(_16))){
+      path = Var_as_string(_15);
+      hash = _16;
       _cache_dependency(dependencies, path, hash);
     }
 
@@ -1427,22 +1428,22 @@ static String _canonical_path(String path){
 
 static String _canonical_lib(void){
   static char cache[PATH_MAX];
-  return f5_cache____root_directory(cache, _4);
+  return f5_cache____root_directory(cache, __116);
 }
 
 static String _canonical_include(void){
   static char cache[PATH_MAX];
-  return f5_cache____root_directory(cache, _5);
+  return f5_cache____root_directory(cache, __117);
 }
 
 static String _canonical_src(void){
   static char cache[PATH_MAX];
-  return f5_cache____root_directory(cache, _6);
+  return f5_cache____root_directory(cache, __118);
 }
 
 static String _canonical_cwd(void){
   static char cache[PATH_MAX];
-  return f5_cache____cached_canonical(cache, _7);
+  return f5_cache____cached_canonical(cache, __119);
 }
 
 static String f5_cache____cached_canonical(char * cache, String dir){
@@ -1452,7 +1453,7 @@ static String f5_cache____cached_canonical(char * cache, String dir){
 
 static String f5_cache____root_directory(char * cache, String dir){
   return * cache ? String_new(cache) : f5_cache____cached_canonical(cache, ({
-    Var _x2c_gensym_literal_part_0 = String_var(x2c_get_root());  String_join(NULL, cons(_x2c_gensym_literal_part_0, cons(String_var(_8), cons(String_var(dir), NULL))));
+    Var _815 = String_var(x2c_get_root());  String_join(NULL, cons(_815, cons(String_var(__120), cons(String_var(dir), NULL))));
   }
   ));
 }
@@ -1460,22 +1461,22 @@ static String f5_cache____root_directory(char * cache, String dir){
 static void _retain_rows(List parts){
   {
     Var part;
-    List _x2c_gensym_macro_object_4 = parts;
-    List _x2c_gensym_macro_cursor_4 = _x2c_gensym_macro_object_4;
-    Var _x2c_gensym_macro_cursor_output_4;
-    while(List_try_next(_x2c_gensym_macro_object_4, &(_x2c_gensym_macro_cursor_4), &(_x2c_gensym_macro_cursor_output_4))){
-      part = _x2c_gensym_macro_cursor_output_4;
+    List _27 = parts;
+    List _28 = _27;
+    Var _29;
+    while(List_try_next(_27, &(_28), &(_29))){
+      part = _29;
       {
         if(! Var_is(part, 26720)) continue;
         {
           Var key, value;
-          Map _x2c_gensym_macro_object_3 = Var_map(part);
-          unsigned _x2c_gensym_macro_cursor_3 = 0;
-          Var _x2c_gensym_macro_cursor_output_2;
-          Var _x2c_gensym_macro_cursor_output_3;
-          while(Map_try_next(_x2c_gensym_macro_object_3, &(_x2c_gensym_macro_cursor_3), &(_x2c_gensym_macro_cursor_output_2), &(_x2c_gensym_macro_cursor_output_3))){
-            key = _x2c_gensym_macro_cursor_output_2;
-            value = _x2c_gensym_macro_cursor_output_3;
+          Map _20 = Var_map(part);
+          unsigned _21 = 0;
+          Var _22;
+          Var _23;
+          while(Map_try_next(_20, &(_21), &(_22), &(_23))){
+            key = _22;
+            value = _23;
             {
               _retain(key);
               _retain(value);
@@ -1512,21 +1513,21 @@ String Path_stem(Path);
 Path Path_basename(Path);
 
 ModuleSource Compiler_module_source(Compiler c, String path, String text){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   if(! f6_splice____spells_block(text)) return NULL;
   Buffer out = Buffer_new(NULL);
-  const Buffer _x2c_gensym_macro_acquired_0 = out;
+  const Buffer _30 = out;
   {
-    _x2c_gensym_defer_env_0 _x2c_gensym_macro_environment_0 ={
+    __3 _822 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_0._x2c_gensym_defer_capture_0 =(const void *) & _x2c_gensym_macro_acquired_0;
-    X2CCleanup _x2c_gensym_defer_record_3 ={
-      .fn = _x2c_gensym_defer_cleanup_3, .env = & _x2c_gensym_macro_environment_0
+    _822._816 =(const void *) & _30;
+    X2CCleanup _819 ={
+      .fn = __4, .env = & _822
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_3);
+    x2c_cleanup_push(& _819);
     {
       f6_splice___Splice s ={
         .c = c, .out = out, .markers = Array_new(), .members = Map_new(), .splicing = Map_new(), .prefixes = Map_new(), .line = 1, .root = Path_absolute(Path_dirname(path))
@@ -1536,10 +1537,10 @@ ModuleSource Compiler_module_source(Compiler c, String path, String text){
       String own = f6_splice____file_prefix(Path_stem(path));
       Map_setindex(s.prefixes, String_var(own), String_var(Path_basename(path)));
       if(! f6_splice____file(&(s), path, text, NULL, own)){
-        ModuleSource _x2c_gensym_return_value_2 = NULL;
+        ModuleSource _820 = NULL;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-          return _x2c_gensym_return_value_2;
+          x2c_cleanup_leave(& _819);
+          return _820;
         }
 
       }
@@ -1549,156 +1550,156 @@ ModuleSource Compiler_module_source(Compiler c, String path, String text){
       }
       ;
       {
-        ModuleSource _x2c_gensym_return_value_3 = source;
+        ModuleSource _821 = source;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
-          return _x2c_gensym_return_value_3;
+          x2c_cleanup_leave(& _819);
+          return _821;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_3);
+    x2c_cleanup_leave(& _819);
   }
 
 }
 
 static int f6_splice____file(f6_splice___Splice * s, String path, String text, String prefix, String file_prefix){
   {
-    String * _x2c_gensym_macro_address_0 = &(* s).path;
-    String _x2c_gensym_macro_previous_0 = * _x2c_gensym_macro_address_0;
+    String * _37 = &(* s).path;
+    String _38 = * _37;
     {
-      _x2c_gensym_defer_env_1 _x2c_gensym_macro_environment_7 ={
+      __5 _866 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_7._x2c_gensym_defer_capture_1 =(const void *) & _x2c_gensym_macro_address_0;
-      _x2c_gensym_macro_environment_7._x2c_gensym_defer_capture_2 =(const void *) & _x2c_gensym_macro_previous_0;
-      X2CCleanup _x2c_gensym_defer_record_4 ={
-        .fn = _x2c_gensym_defer_cleanup_4, .env = & _x2c_gensym_macro_environment_7
+      _866._823 =(const void *) & _37;
+      _866._824 =(const void *) & _38;
+      X2CCleanup _851 ={
+        .fn = __6, .env = & _866
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_4);
+      x2c_cleanup_push(& _851);
       {
-        * _x2c_gensym_macro_address_0 = path;
+        * _37 = path;
         {
-          String * _x2c_gensym_macro_address_1 = &(* s).text;
-          String _x2c_gensym_macro_previous_1 = * _x2c_gensym_macro_address_1;
+          String * _39 = &(* s).text;
+          String _40 = * _39;
           {
-            _x2c_gensym_defer_env_2 _x2c_gensym_macro_environment_6 ={
+            __7 _865 ={
               0
             }
             ;
-            _x2c_gensym_macro_environment_6._x2c_gensym_defer_capture_3 =(const void *) & _x2c_gensym_macro_address_1;
-            _x2c_gensym_macro_environment_6._x2c_gensym_defer_capture_4 =(const void *) & _x2c_gensym_macro_previous_1;
-            X2CCleanup _x2c_gensym_defer_record_5 ={
-              .fn = _x2c_gensym_defer_cleanup_5, .env = & _x2c_gensym_macro_environment_6
+            _865._827 =(const void *) & _39;
+            _865._828 =(const void *) & _40;
+            X2CCleanup _852 ={
+              .fn = __8, .env = & _865
             }
             ;
-            x2c_cleanup_push(& _x2c_gensym_defer_record_5);
+            x2c_cleanup_push(& _852);
             {
-              * _x2c_gensym_macro_address_1 = text;
+              * _39 = text;
               {
-                String * _x2c_gensym_macro_address_2 = &(* s).prefix;
-                String _x2c_gensym_macro_previous_2 = * _x2c_gensym_macro_address_2;
+                String * _41 = &(* s).prefix;
+                String _42 = * _41;
                 {
-                  _x2c_gensym_defer_env_3 _x2c_gensym_macro_environment_5 ={
+                  __9 _864 ={
                     0
                   }
                   ;
-                  _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_5 =(const void *) & _x2c_gensym_macro_address_2;
-                  _x2c_gensym_macro_environment_5._x2c_gensym_defer_capture_6 =(const void *) & _x2c_gensym_macro_previous_2;
-                  X2CCleanup _x2c_gensym_defer_record_6 ={
-                    .fn = _x2c_gensym_defer_cleanup_6, .env = & _x2c_gensym_macro_environment_5
+                  _864._831 =(const void *) & _41;
+                  _864._832 =(const void *) & _42;
+                  X2CCleanup _853 ={
+                    .fn = __10, .env = & _864
                   }
                   ;
-                  x2c_cleanup_push(& _x2c_gensym_defer_record_6);
+                  x2c_cleanup_push(& _853);
                   {
-                    * _x2c_gensym_macro_address_2 = prefix;
+                    * _41 = prefix;
                     {
-                      String * _x2c_gensym_macro_address_3 = &(* s).file_prefix;
-                      String _x2c_gensym_macro_previous_3 = * _x2c_gensym_macro_address_3;
+                      String * _43 = &(* s).file_prefix;
+                      String _44 = * _43;
                       {
-                        _x2c_gensym_defer_env_4 _x2c_gensym_macro_environment_4 ={
+                        __11 _863 ={
                           0
                         }
                         ;
-                        _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_7 =(const void *) & _x2c_gensym_macro_address_3;
-                        _x2c_gensym_macro_environment_4._x2c_gensym_defer_capture_8 =(const void *) & _x2c_gensym_macro_previous_3;
-                        X2CCleanup _x2c_gensym_defer_record_7 ={
-                          .fn = _x2c_gensym_defer_cleanup_7, .env = & _x2c_gensym_macro_environment_4
+                        _863._835 =(const void *) & _43;
+                        _863._836 =(const void *) & _44;
+                        X2CCleanup _854 ={
+                          .fn = __12, .env = & _863
                         }
                         ;
-                        x2c_cleanup_push(& _x2c_gensym_defer_record_7);
+                        x2c_cleanup_push(& _854);
                         {
-                          * _x2c_gensym_macro_address_3 = file_prefix;
+                          * _43 = file_prefix;
                           {
-                            String * _x2c_gensym_macro_address_4 = &(* s).c -> filename;
-                            String _x2c_gensym_macro_previous_4 = * _x2c_gensym_macro_address_4;
+                            String * _45 = &(* s).c -> filename;
+                            String _46 = * _45;
                             {
-                              _x2c_gensym_defer_env_5 _x2c_gensym_macro_environment_3 ={
+                              __13 _862 ={
                                 0
                               }
                               ;
-                              _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_9 =(const void *) & _x2c_gensym_macro_address_4;
-                              _x2c_gensym_macro_environment_3._x2c_gensym_defer_capture_10 =(const void *) & _x2c_gensym_macro_previous_4;
-                              X2CCleanup _x2c_gensym_defer_record_8 ={
-                                .fn = _x2c_gensym_defer_cleanup_8, .env = & _x2c_gensym_macro_environment_3
+                              _862._839 =(const void *) & _45;
+                              _862._840 =(const void *) & _46;
+                              X2CCleanup _855 ={
+                                .fn = __14, .env = & _862
                               }
                               ;
-                              x2c_cleanup_push(& _x2c_gensym_defer_record_8);
+                              x2c_cleanup_push(& _855);
                               {
-                                * _x2c_gensym_macro_address_4 = path;
+                                * _45 = path;
                                 {
-                                  String * _x2c_gensym_macro_address_5 = &(* s).c -> text;
-                                  String _x2c_gensym_macro_previous_5 = * _x2c_gensym_macro_address_5;
+                                  String * _47 = &(* s).c -> text;
+                                  String _48 = * _47;
                                   {
-                                    _x2c_gensym_defer_env_6 _x2c_gensym_macro_environment_2 ={
+                                    __15 _861 ={
                                       0
                                     }
                                     ;
-                                    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_11 =(const void *) & _x2c_gensym_macro_address_5;
-                                    _x2c_gensym_macro_environment_2._x2c_gensym_defer_capture_12 =(const void *) & _x2c_gensym_macro_previous_5;
-                                    X2CCleanup _x2c_gensym_defer_record_9 ={
-                                      .fn = _x2c_gensym_defer_cleanup_9, .env = & _x2c_gensym_macro_environment_2
+                                    _861._843 =(const void *) & _47;
+                                    _861._844 =(const void *) & _48;
+                                    X2CCleanup _856 ={
+                                      .fn = __16, .env = & _861
                                     }
                                     ;
-                                    x2c_cleanup_push(& _x2c_gensym_defer_record_9);
+                                    x2c_cleanup_push(& _856);
                                     {
-                                      * _x2c_gensym_macro_address_5 = text;
+                                      * _47 = text;
                                       {
-                                        Array * _x2c_gensym_macro_address_6 = &(* s).c -> line_markers;
-                                        Array _x2c_gensym_macro_previous_6 = * _x2c_gensym_macro_address_6;
+                                        Array * _49 = &(* s).c -> line_markers;
+                                        Array _50 = * _49;
                                         {
-                                          _x2c_gensym_defer_env_7 _x2c_gensym_macro_environment_1 ={
+                                          __17 _860 ={
                                             0
                                           }
                                           ;
-                                          _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_13 =(const void *) & _x2c_gensym_macro_address_6;
-                                          _x2c_gensym_macro_environment_1._x2c_gensym_defer_capture_14 =(const void *) & _x2c_gensym_macro_previous_6;
-                                          X2CCleanup _x2c_gensym_defer_record_10 ={
-                                            .fn = _x2c_gensym_defer_cleanup_10, .env = & _x2c_gensym_macro_environment_1
+                                          _860._847 =(const void *) & _49;
+                                          _860._848 =(const void *) & _50;
+                                          X2CCleanup _857 ={
+                                            .fn = __18, .env = & _860
                                           }
                                           ;
-                                          x2c_cleanup_push(& _x2c_gensym_defer_record_10);
+                                          x2c_cleanup_push(& _857);
                                           {
-                                            * _x2c_gensym_macro_address_6 = NULL;
+                                            * _49 = NULL;
                                             {
                                               f6_splice____mark(&((* s)), 1, 0);
                                               Token block = f6_splice____block(&((* s))), close = NULL;
                                               if(! block){
                                                 f6_splice____own(&((* s)), 0, String_len(text), 1);
                                                 {
-                                                  int _x2c_gensym_return_value_4 = 0;
+                                                  int _858 = 0;
                                                   {
-                                                    x2c_cleanup_leave(& _x2c_gensym_defer_record_10);
-                                                    x2c_cleanup_leave(& _x2c_gensym_defer_record_9);
-                                                    x2c_cleanup_leave(& _x2c_gensym_defer_record_8);
-                                                    x2c_cleanup_leave(& _x2c_gensym_defer_record_7);
-                                                    x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
-                                                    x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
-                                                    x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
-                                                    return _x2c_gensym_return_value_4;
+                                                    x2c_cleanup_leave(& _857);
+                                                    x2c_cleanup_leave(& _856);
+                                                    x2c_cleanup_leave(& _855);
+                                                    x2c_cleanup_leave(& _854);
+                                                    x2c_cleanup_leave(& _853);
+                                                    x2c_cleanup_leave(& _852);
+                                                    x2c_cleanup_leave(& _851);
+                                                    return _858;
                                                   }
 
                                                 }
@@ -1709,11 +1710,11 @@ static int f6_splice____file(f6_splice___Splice * s, String path, String text, S
                                               f6_splice____end_line(&((* s)));
                                               {
                                                 String spelling;
-                                                List _x2c_gensym_macro_object_5 = members;
-                                                List _x2c_gensym_macro_cursor_5 = _x2c_gensym_macro_object_5;
-                                                Var _x2c_gensym_macro_cursor_output_5;
-                                                while(List_try_next(_x2c_gensym_macro_object_5, &(_x2c_gensym_macro_cursor_5), &(_x2c_gensym_macro_cursor_output_5))){
-                                                  spelling = Var_as_string(_x2c_gensym_macro_cursor_output_5);
+                                                List _34 = members;
+                                                List _35 = _34;
+                                                Var _36;
+                                                while(List_try_next(_34, &(_35), &(_36))){
+                                                  spelling = Var_as_string(_36);
                                                   f6_splice____member(&((* s)), spelling, block);
                                                 }
 
@@ -1721,16 +1722,16 @@ static int f6_splice____file(f6_splice___Splice * s, String path, String text, S
                                               f6_splice____mark(&((* s)), close -> line, close -> pos + 1);
                                               f6_splice____own(&((* s)), close -> pos + 1, String_len(text), close -> line);
                                               {
-                                                int _x2c_gensym_return_value_5 = 1;
+                                                int _859 = 1;
                                                 {
-                                                  x2c_cleanup_leave(& _x2c_gensym_defer_record_10);
-                                                  x2c_cleanup_leave(& _x2c_gensym_defer_record_9);
-                                                  x2c_cleanup_leave(& _x2c_gensym_defer_record_8);
-                                                  x2c_cleanup_leave(& _x2c_gensym_defer_record_7);
-                                                  x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
-                                                  x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
-                                                  x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
-                                                  return _x2c_gensym_return_value_5;
+                                                  x2c_cleanup_leave(& _857);
+                                                  x2c_cleanup_leave(& _856);
+                                                  x2c_cleanup_leave(& _855);
+                                                  x2c_cleanup_leave(& _854);
+                                                  x2c_cleanup_leave(& _853);
+                                                  x2c_cleanup_leave(& _852);
+                                                  x2c_cleanup_leave(& _851);
+                                                  return _859;
                                                 }
 
                                               }
@@ -1738,43 +1739,43 @@ static int f6_splice____file(f6_splice___Splice * s, String path, String text, S
                                             }
 
                                           }
-                                          x2c_cleanup_leave(& _x2c_gensym_defer_record_10);
+                                          x2c_cleanup_leave(& _857);
                                         }
 
                                       }
 
                                     }
-                                    x2c_cleanup_leave(& _x2c_gensym_defer_record_9);
+                                    x2c_cleanup_leave(& _856);
                                   }
 
                                 }
 
                               }
-                              x2c_cleanup_leave(& _x2c_gensym_defer_record_8);
+                              x2c_cleanup_leave(& _855);
                             }
 
                           }
 
                         }
-                        x2c_cleanup_leave(& _x2c_gensym_defer_record_7);
+                        x2c_cleanup_leave(& _854);
                       }
 
                     }
 
                   }
-                  x2c_cleanup_leave(& _x2c_gensym_defer_record_6);
+                  x2c_cleanup_leave(& _853);
                 }
 
               }
 
             }
-            x2c_cleanup_leave(& _x2c_gensym_defer_record_5);
+            x2c_cleanup_leave(& _852);
           }
 
         }
 
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_4);
+      x2c_cleanup_leave(& _851);
     }
 
   }
@@ -1789,16 +1790,16 @@ static void f6_splice____member(f6_splice___Splice * s, String spelling, Token s
   String dir = Path_dirname((* s).path), text = NULL;
   String path = Path_join(dir, cons(String_var(spelling), NULL));
   String resolved = Path_absolute(path);
-  if(Map_contains((* s).splicing, String_var(resolved))) Compiler_report_error((* s).c, 306819428, String_join(NULL, cons(String_var(_9), cons(String_var(spelling), cons(String_var(_10), NULL)))), site, cons(String_var(String_join(NULL, cons(String_var(_11), cons(String_var(resolved), NULL)))), NULL));
-  if(! Compiler_read_source((* s).c, path, &(text))) Compiler_report_error((* s).c, 306819428, _12, site, cons(String_var(String_join(NULL, cons(String_var(_11), cons(String_var(path), NULL)))), NULL));
+  if(Map_contains((* s).splicing, String_var(resolved))) Compiler_report_error((* s).c, 306819428, String_join(NULL, cons(String_var(__121), cons(String_var(spelling), cons(String_var(__122), NULL)))), site, cons(String_var(String_join(NULL, cons(String_var(__123), cons(String_var(resolved), NULL)))), NULL));
+  if(! Compiler_read_source((* s).c, path, &(text))) Compiler_report_error((* s).c, 306819428, __124, site, cons(String_var(String_join(NULL, cons(String_var(__123), cons(String_var(path), NULL)))), NULL));
   Map_setindex((* s).members, String_var(_canonical_path(path)), String_var(_content_hash(text)));
   String prefix = String_truth((* s).prefix) ? Path_join((* s).prefix, cons(String_var(spelling), NULL)) : spelling;
   String relative = f6_splice____relative_member((* s).root, resolved);
   String own = f6_splice____file_prefix(Path_join(Path_dirname(relative), cons(String_var(Path_stem(relative)), NULL)));
   if(Map_contains((* s).prefixes, String_var(own))) Compiler_report_error((* s).c, 306819428, ({
-    Var _x2c_gensym_literal_part_1 = String_var(spelling);  Var _x2c_gensym_literal_part_2 = String_var(Var_str(Map_getindex((* s).prefixes, String_var(own))));  String_join(NULL, cons(String_var(_9), cons(_x2c_gensym_literal_part_1, cons(String_var(_13), cons(_x2c_gensym_literal_part_2, cons(String_var(_14), NULL))))));
+    Var _867 = String_var(spelling);  Var _868 = String_var(Var_str(Map_getindex((* s).prefixes, String_var(own))));  String_join(NULL, cons(String_var(__121), cons(_867, cons(String_var(__125), cons(_868, cons(String_var(__126), NULL))))));
   }
-  ), site, cons(String_var(_15), cons(String_var(_16), cons(String_var(_17), NULL))));
+  ), site, cons(String_var(__127), cons(String_var(__128), cons(String_var(__129), NULL))));
   Map_setindex((* s).prefixes, String_var(own), String_var(spelling));
   Map_setindex((* s).splicing, String_var(resolved), int_var(1));
   f6_splice____file(&((* s)), path, text, Path_dirname(prefix), own);
@@ -1819,12 +1820,12 @@ static Token f6_splice____block(f6_splice___Splice * s){
   Token block = NULL, previous = NULL;
   int depth = 0;
   for(Token token = Token_skip_trivia(tokenizer -> tokens);  token -> type != 11212;  token = Token_skip_trivia(token + 1)){
-    if(! depth && String_equal(token -> text, _18) && Token_skip_trivia(token + 1) -> type == 247 && !(previous && _x2c_ascii_word((unsigned char) String_getindex(previous -> text, 0)))){
-      if(block) Compiler_report_error((* s).c, 306819428, _19, token, NULL);
+    if(! depth && String_equal(token -> text, __130) && Token_skip_trivia(token + 1) -> type == 247 && !(previous && _x2c_ascii_word((unsigned char) String_getindex(previous -> text, 0)))){
+      if(block) Compiler_report_error((* s).c, 306819428, __131, token, NULL);
       block = token;
     }
     if(token -> type == 251) depth --;
-    else if(String_endswith(Symbol_str(token -> type), cons(String_var(_20), NULL))) depth ++;
+    else if(String_endswith(Symbol_str(token -> type), cons(String_var(__132), NULL))) depth ++;
     previous = token;
   }
   return block;
@@ -1838,75 +1839,75 @@ static List f6_splice____members(f6_splice___Splice * s, Token block, Token * cl
   Array members = Array_new();
   Token token = Token_skip_trivia(Token_skip_trivia(block + 1) + 1);
   while(token -> type != 251){
-    if(token -> type != 27051791223990 || String_getindex(token -> text, 0) != '"') Compiler_report_error((* s).c, 306819428, _21, token, cons(String_var(_22), cons(String_var(_23), NULL)));
+    if(token -> type != 27051791223990 || String_getindex(token -> text, 0) != '"') Compiler_report_error((* s).c, 306819428, __133, token, cons(String_var(__134), cons(String_var(__135), NULL)));
     Array_push(members, String_var(String_unescape(String_getslice(token -> text, 1, x2c_slice_bound(token -> len - 1), 1))));
     token = Token_skip_trivia(token + 1);
     if(token -> type == 89) token = Token_skip_trivia(token + 1);
-    else if(token -> type != 251) Compiler_report_error((* s).c, 306819428, _21, token, cons(String_var(_22), cons(String_var(_23), NULL)));
+    else if(token -> type != 251) Compiler_report_error((* s).c, 306819428, __133, token, cons(String_var(__134), cons(String_var(__135), NULL)));
   }
   (* close) = token;
   return Array_list_free(members);
 }
 
 static String f6_splice____relative_member(String root, String path){
-  String base = String_endswith(root, cons(String_var(_24), NULL)) ? root : String_join(NULL, cons(String_var(root), cons(String_var(_8), NULL)));
+  String base = String_endswith(root, cons(String_var(__136), NULL)) ? root : String_join(NULL, cons(String_var(root), cons(String_var(__120), NULL)));
   int shared = 0;
   for(int i = 0;  i < String_len(base) && i < String_len(path) && String_getindex(base, i) == String_getindex(path, i);  i ++) if(String_getindex(base, i) == '/') shared = i + 1;
   Buffer out = Buffer_new(NULL);
-  const Buffer _x2c_gensym_macro_acquired_1 = out;
+  const Buffer _51 = out;
   {
-    _x2c_gensym_defer_env_8 _x2c_gensym_macro_environment_8 ={
+    __19 _874 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_8._x2c_gensym_defer_capture_15 =(const void *) & _x2c_gensym_macro_acquired_1;
-    X2CCleanup _x2c_gensym_defer_record_11 ={
-      .fn = _x2c_gensym_defer_cleanup_11, .env = & _x2c_gensym_macro_environment_8
+    _874._869 =(const void *) & _51;
+    X2CCleanup _872 ={
+      .fn = __20, .env = & _874
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_11);
+    x2c_cleanup_push(& _872);
     {
       for(int i = shared;  i < String_len(base);  i ++) if(String_getindex(base, i) == '/') Buffer_write(out, "../");
       Buffer_write(out, String_getslice(path, x2c_slice_bound(shared), (-2147483647 - 1), 1));
       {
-        String _x2c_gensym_return_value_6 = Buffer_str(out);
+        String _873 = Buffer_str(out);
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_11);
-          return _x2c_gensym_return_value_6;
+          x2c_cleanup_leave(& _872);
+          return _873;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_11);
+    x2c_cleanup_leave(& _872);
   }
 
 }
 
 static String f6_splice____file_prefix(String path){
-  if(String_startswith(path, cons(String_var(_25), NULL))) path = String_getslice(path, 2, (-2147483647 - 1), 1);
+  if(String_startswith(path, cons(String_var(__137), NULL))) path = String_getslice(path, 2, (-2147483647 - 1), 1);
   Buffer spelling = Buffer_new(NULL);
-  const Buffer _x2c_gensym_macro_acquired_2 = spelling;
+  const Buffer _52 = spelling;
   {
-    _x2c_gensym_defer_env_9 _x2c_gensym_macro_environment_9 ={
+    __21 _882 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_9._x2c_gensym_defer_capture_16 =(const void *) & _x2c_gensym_macro_acquired_2;
-    X2CCleanup _x2c_gensym_defer_record_12 ={
-      .fn = _x2c_gensym_defer_cleanup_12, .env = & _x2c_gensym_macro_environment_9
+    _882._877 =(const void *) & _52;
+    X2CCleanup _880 ={
+      .fn = __22, .env = & _882
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_12);
+    x2c_cleanup_push(& _880);
     {
       if(isdigit((unsigned char) String_getindex(path, 0))) Buffer_write_char(spelling, 'x');
       {
         char ch;
-        String _x2c_gensym_macro_object_6 = path;
-        int _x2c_gensym_macro_cursor_6 = 0;
-        int _x2c_gensym_macro_cursor_output_6;
-        while(String_try_next(_x2c_gensym_macro_object_6, &(_x2c_gensym_macro_cursor_6), &(_x2c_gensym_macro_cursor_output_6))){
-          ch = _x2c_gensym_macro_cursor_output_6;
+        String _56 = path;
+        int _57 = 0;
+        int _58;
+        while(String_try_next(_56, &(_57), &(_58))){
+          ch = _58;
           Buffer_write_char(spelling, isalnum((unsigned char) ch) ? ch : '_');
         }
 
@@ -1915,20 +1916,20 @@ static String f6_splice____file_prefix(String path){
       int keep = String_len(stem);
       while(keep > 1 && String_getindex(stem, keep - 1) == '_') keep --;
       {
-        String _x2c_gensym_return_value_7 =({
-          Var _x2c_gensym_literal_part_3 = String_var(int_str(keep));  Var _x2c_gensym_literal_part_4 = String_var(String_getslice(stem, (-2147483647 - 1), x2c_slice_bound(keep), 1));
-          String_join(NULL, cons(String_var(_26), cons(_x2c_gensym_literal_part_3, cons(String_var(_27), cons(_x2c_gensym_literal_part_4, cons(String_var(_28), NULL))))));
+        String _881 =({
+          Var _875 = String_var(int_str(keep));  Var _876 = String_var(String_getslice(stem, (-2147483647 - 1), x2c_slice_bound(keep), 1));
+          String_join(NULL, cons(String_var(__138), cons(_875, cons(String_var(__139), cons(_876, cons(String_var(__140), NULL))))));
         }
         );
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_12);
-          return _x2c_gensym_return_value_7;
+          x2c_cleanup_leave(& _880);
+          return _881;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_12);
+    x2c_cleanup_leave(& _880);
   }
 
 }
@@ -1960,12 +1961,12 @@ static String f6_splice____moved_include(f6_splice___Splice * s, const char * at
   if(hash >= stop || * hash != '#') return NULL;
   int angle = 0;
   String target = Compiler_preproc_include_target(String_new_len(hash, stop - hash), &(angle));
-  if(! String_truth(target) || angle || String_startswith(target, cons(String_var(_24), NULL)) || ! SourceView_exists((* s).c -> sources, ({
-    Var _x2c_gensym_literal_part_5 = String_var(Path_dirname((* s).path));  String_join(NULL, cons(_x2c_gensym_literal_part_5, cons(String_var(_8), cons(String_var(target), NULL))));
+  if(! String_truth(target) || angle || String_startswith(target, cons(String_var(__136), NULL)) || ! SourceView_exists((* s).c -> sources, ({
+    Var _883 = String_var(Path_dirname((* s).path));  String_join(NULL, cons(_883, cons(String_var(__120), cons(String_var(target), NULL))));
   }
   ))) return NULL;
-  return String_replace(String_new_len(at, stop - at), String_join(NULL, cons(String_var(_29), cons(String_var(target), cons(String_var(_29), NULL)))), ({
-    Var _x2c_gensym_literal_part_6 = String_var((* s).prefix);  String_join(NULL, cons(String_var(_29), cons(_x2c_gensym_literal_part_6, cons(String_var(_8), cons(String_var(target), cons(String_var(_29), NULL))))));
+  return String_replace(String_new_len(at, stop - at), String_join(NULL, cons(String_var(__141), cons(String_var(target), cons(String_var(__141), NULL)))), ({
+    Var _884 = String_var((* s).prefix);  String_join(NULL, cons(String_var(__141), cons(_884, cons(String_var(__120), cons(String_var(target), cons(String_var(__141), NULL))))));
   }
   ), NULL);
 }
@@ -1975,7 +1976,7 @@ static void f6_splice____mark(f6_splice___Splice * s, int line, int offset){
   while(start > 0 && String_getindex((* s).text, start - 1) != '\n') start --;
   String before = String_getslice((* s).text, x2c_slice_bound(start), x2c_slice_bound(offset), 1);
   Array_push((* s).markers, List_var(({
-    Var _x2c_gensym_literal_part_7 = int_var((int) Buffer_len((* s).out));  Var _x2c_gensym_literal_part_8 = int_var((* s).line);  Var _x2c_gensym_literal_part_9 = String_var((* s).path);  Var _x2c_gensym_literal_part_10 = int_var(line);  Var _x2c_gensym_literal_part_11 = int_var(offset);  Var _x2c_gensym_literal_part_12 = String_var(before);  Var _x2c_gensym_literal_part_13 = String_var((* s).file_prefix);  cons(_x2c_gensym_literal_part_7, cons(_x2c_gensym_literal_part_8, cons(_x2c_gensym_literal_part_9, cons(_x2c_gensym_literal_part_10, cons(_x2c_gensym_literal_part_11, cons(_x2c_gensym_literal_part_12, cons(_x2c_gensym_literal_part_13, NULL)))))));
+    Var _885 = int_var((int) Buffer_len((* s).out));  Var _886 = int_var((* s).line);  Var _887 = String_var((* s).path);  Var _888 = int_var(line);  Var _889 = int_var(offset);  Var _890 = String_var(before);  Var _891 = String_var((* s).file_prefix);  cons(_885, cons(_886, cons(_887, cons(_888, cons(_889, cons(_890, cons(_891, NULL)))))));
   }
   )));
 }
@@ -1992,7 +1993,7 @@ static void f6_splice____write(f6_splice___Splice * s, const char * start, const
 }
 
 Map Compiler_collect_symbols(Compiler c, Map globs){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   if(globs == NULL) globs = Map_new();
   c -> kw_aliases = Map_new();
   Map visited = Map_new();
@@ -2003,17 +2004,17 @@ Map Compiler_collect_symbols(Compiler c, Map globs){
   if(c -> prelude) f4_walk____add_prelude(c, globs, visited);
   if(Map_contains(visited, String_var(canonical))){
     String name;
-    Iter _x2c_gensym_macro_iterator_7 = Var_iter(List_caddr(_entry(c, canonical)), &(struct Iter){
+    Iter _59 = Var_iter(List_caddr(_entry(c, canonical)), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_7;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_7, &(_x2c_gensym_macro_item_7))){
-      name = Var_as_string(_x2c_gensym_macro_item_7);
+    Var _60;
+    while(Iter_try_next(_59, &(_60))){
+      name = Var_as_string(_60);
       {
         Map_del(globs, List_var(cons(String_var(name), NULL)));
-        Map_del(globs, List_var(cons(_30, cons(String_var(name), NULL))));
-        Map_del(globs, List_var(cons(_32, cons(List_var(cons(_33, cons(String_var(name), NULL))), NULL))));
+        Map_del(globs, List_var(cons(__142, cons(String_var(name), NULL))));
+        Map_del(globs, List_var(cons(__144, cons(List_var(cons(__145, cons(String_var(name), NULL))), NULL))));
         Map_del(c -> fn_defs, String_var(name));
       }
 
@@ -2028,7 +2029,7 @@ Map Compiler_collect_symbols(Compiler c, Map globs){
 }
 
 List Compiler_prelude_dependencies(void){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   Compiler c = Compiler_new();
   f4_walk____add_prelude(c, Map_new(), Map_new());
   return Iter_list(Map_keys(c -> deps, &(struct Iter){
@@ -2040,24 +2041,24 @@ List Compiler_prelude_dependencies(void){
 List Compiler_prelude_sources(void);
 
 int Compiler_is_prelude_source(String path){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   return List_contains(Compiler_prelude_sources(), String_var(Compiler_portable_path(path)));
 }
 
 int Compiler_in_runtime_library(String path){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   return f4_walk____inside(path, _canonical_lib());
 }
 
 int Compiler_is_runtime_source(String path){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   return Compiler_in_runtime_library(path) || Compiler_is_prelude_source(path);
 }
 
 void Compiler_install_compile_time_effects(Compiler, List);
 
 void Compiler_install_syntax_prelude(Compiler c){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   Var installed;
   if(Map_try_get(c -> macros, String_var(String_new(f4_walk___syntax_marker)), &(installed))){
     Map_merge(c -> kw_aliases, Var_map_payload(installed));
@@ -2070,17 +2071,17 @@ void Compiler_install_syntax_prelude(Compiler c){
   Map aliases = Map_new();
   {
     List row;
-    List _x2c_gensym_macro_object_8 = effects;
-    List _x2c_gensym_macro_cursor_8 = _x2c_gensym_macro_object_8;
-    Var _x2c_gensym_macro_cursor_output_7;
-    while(List_try_next(_x2c_gensym_macro_object_8, &(_x2c_gensym_macro_cursor_8), &(_x2c_gensym_macro_cursor_output_7))){
-      row = Var_list_payload(_x2c_gensym_macro_cursor_output_7);
+    List _67 = effects;
+    List _68 = _67;
+    Var _69;
+    while(List_try_next(_67, &(_68), &(_69))){
+      row = Var_list_payload(_69);
       {
-        List _x2c_gensym_match_expr_0 = row;
+        List _892 = row;
         switch(0){
-          default:{List _x2c_gensym_match_at_0, _x2c_gensym_match_at_1, _x2c_gensym_match_at_2, _x2c_gensym_match_at_3; Var x2c_match_value_0; if(_x2c_gensym_match_expr_0 && Var_equal(_x2c_gensym_match_expr_0 -> car, _41 -> car) &&(_x2c_gensym_match_at_0 = _x2c_gensym_match_expr_0 ->cdr) && _x2c_gensym_match_at_0 ->car.u64 == 9224497960773450888ULL &&(_x2c_gensym_match_at_1 = _x2c_gensym_match_at_0 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_1 ->car, 1) &&(_x2c_gensym_match_at_2 = _x2c_gensym_match_at_1 ->cdr) && !(_x2c_gensym_match_at_3 = _x2c_gensym_match_at_2 ->cdr)){{
+          default:{List _893, _894, _895, _896; Var _897; if(_892 && Var_equal(_892 -> car, __153 -> car) &&(_893 = _892 ->cdr) && _893 ->car.u64 == 9224497960773450888ULL &&(_894 = _893 ->cdr) &&(_897 = _894 ->car, 1) &&(_895 = _894 ->cdr) && !(_896 = _895 ->cdr)){{
             Var alias;
-            alias = x2c_match_value_0;
+            alias = _897;
             Map_setindex(aliases, alias, Map_getindex(c -> kw_aliases, alias));
           }
           break;}}
@@ -2095,7 +2096,7 @@ void Compiler_install_syntax_prelude(Compiler c){
 }
 
 void Compiler_configure_package(Compiler c, List roots, String filename){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   String package = Compiler_package_directory(roots, filename);
   if(! String_truth(package) || ! Compiler_is_package_source(package, Path_absolute(filename))) return;
   String name = Path_basename(package);
@@ -2105,20 +2106,20 @@ void Compiler_configure_package(Compiler c, List roots, String filename){
 }
 
 Map Compiler_included_compile_time_effects(Compiler c, Map globs){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   Map visited = Map_new(), delivered = Map_new();
   if(c -> prelude){
     Array effects = Array_new();
     {
       String source;
-      List _x2c_gensym_macro_object_9 = Compiler_prelude_sources();
-      List _x2c_gensym_macro_cursor_9 = _x2c_gensym_macro_object_9;
-      Var _x2c_gensym_macro_cursor_output_8;
-      while(List_try_next(_x2c_gensym_macro_object_9, &(_x2c_gensym_macro_cursor_9), &(_x2c_gensym_macro_cursor_output_8))){
-        source = Var_as_string(_x2c_gensym_macro_cursor_output_8);
+      List _73 = Compiler_prelude_sources();
+      List _74 = _73;
+      Var _75;
+      while(List_try_next(_73, &(_74), &(_75))){
+        source = Var_as_string(_75);
         {
           String path = _canonical_path(({
-            Var _x2c_gensym_literal_part_14 = String_var(x2c_get_root());  String_join(NULL, cons(_x2c_gensym_literal_part_14, cons(String_var(_8), cons(String_var(source), NULL))));
+            Var _898 = String_var(x2c_get_root());  String_join(NULL, cons(_898, cons(String_var(__120), cons(String_var(source), NULL))));
           }
           ));
           f4_walk____replay_included(c, globs, path, visited, effects, NULL, NULL, NULL);
@@ -2128,28 +2129,28 @@ Map Compiler_included_compile_time_effects(Compiler c, Map globs){
 
     }
     {
-      int * _x2c_gensym_macro_address_7 = & c -> builtin_defs;
-      int _x2c_gensym_macro_previous_7 = * _x2c_gensym_macro_address_7;
+      int * _76 = & c -> builtin_defs;
+      int _77 = * _76;
       {
-        _x2c_gensym_defer_env_10 _x2c_gensym_macro_environment_10 ={
+        __23 _904 ={
           0
         }
         ;
-        _x2c_gensym_macro_environment_10._x2c_gensym_defer_capture_17 =(const void *) & _x2c_gensym_macro_address_7;
-        _x2c_gensym_macro_environment_10._x2c_gensym_defer_capture_18 =(const void *) & _x2c_gensym_macro_previous_7;
-        X2CCleanup _x2c_gensym_defer_record_13 ={
-          .fn = _x2c_gensym_defer_cleanup_13, .env = & _x2c_gensym_macro_environment_10
+        _904._899 =(const void *) & _76;
+        _904._900 =(const void *) & _77;
+        X2CCleanup _903 ={
+          .fn = __24, .env = & _904
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_13);
+        x2c_cleanup_push(& _903);
         {
-          * _x2c_gensym_macro_address_7 = 1;
+          * _76 = 1;
           {
             Compiler_install_compile_time_effects(c, Array_list_free(effects));
           }
 
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_13);
+        x2c_cleanup_leave(& _903);
       }
 
     }
@@ -2161,13 +2162,13 @@ Map Compiler_included_compile_time_effects(Compiler c, Map globs){
   if(! List_truth(entry)) return delivered;
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_10 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _78 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_10;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_10, &(_x2c_gensym_macro_item_10))){
-      part = _x2c_gensym_macro_item_10;
+    Var _79;
+    while(Iter_try_next(_78, &(_79))){
+      part = _79;
       {
         Array exports = Array_new();
         if(Var_is(part, 26720)) _replay_package_imports(c, globs, Var_map_payload(part), exports);
@@ -2185,14 +2186,14 @@ Map Compiler_included_compile_time_effects(Compiler c, Map globs){
 }
 
 List Compiler_prelude_sources(void){
-  if(! _init_guard_) _file_init_();
-  return _86;
+  if(! __473) __474();
+  return __198;
 }
 
 String SourceView_resolve_include(SourceView s, List dirs, String includer_dir, String target, int angle);
 
 void Compiler_install_included_effects(Compiler c){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   Token first = c -> token, tokens = c -> tokenizer -> tokens;
   for(Token token = first;  token > tokens; ){
     token --;
@@ -2210,28 +2211,28 @@ void Compiler_install_included_effects(Compiler c){
     if(Var_is_void(exports)) continue;
     Map_del(c -> included_effects, String_var(canonical));
     {
-      Token * _x2c_gensym_macro_address_8 = & c -> token;
-      Token _x2c_gensym_macro_previous_8 = * _x2c_gensym_macro_address_8;
+      Token * _83 = & c -> token;
+      Token _84 = * _83;
       {
-        _x2c_gensym_defer_env_11 _x2c_gensym_macro_environment_11 ={
+        __25 _910 ={
           0
         }
         ;
-        _x2c_gensym_macro_environment_11._x2c_gensym_defer_capture_19 =(const void *) & _x2c_gensym_macro_address_8;
-        _x2c_gensym_macro_environment_11._x2c_gensym_defer_capture_20 =(const void *) & _x2c_gensym_macro_previous_8;
-        X2CCleanup _x2c_gensym_defer_record_14 ={
-          .fn = _x2c_gensym_defer_cleanup_14, .env = & _x2c_gensym_macro_environment_11
+        _910._905 =(const void *) & _83;
+        _910._906 =(const void *) & _84;
+        X2CCleanup _909 ={
+          .fn = __26, .env = & _910
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_14);
+        x2c_cleanup_push(& _909);
         {
-          * _x2c_gensym_macro_address_8 = token;
+          * _83 = token;
           {
             Compiler_install_compile_time_effects(c, Var_list_payload(exports));
           }
 
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_14);
+        x2c_cleanup_leave(& _909);
       }
 
     }
@@ -2249,47 +2250,47 @@ static List f4_walk____macro_rows(Compiler c, String path, Map active){
   Cpp cpp = Cpp_new(Map_new());
   Map visited = Map_new();
   {
-    _x2c_gensym_defer_env_13 _x2c_gensym_macro_environment_13 ={
+    __29 _921 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_13._x2c_gensym_defer_capture_22 =(const void *) & visited;
-    X2CCleanup _x2c_gensym_defer_record_15 ={
-      .fn = _x2c_gensym_defer_cleanup_16, .env = & _x2c_gensym_macro_environment_13
+    _921._914 =(const void *) & visited;
+    X2CCleanup _917 ={
+      .fn = __30, .env = & _921
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_15);
+    x2c_cleanup_push(& _917);
     {
       {
-        _x2c_gensym_defer_env_12 _x2c_gensym_macro_environment_12 ={
+        __27 _920 ={
           0
         }
         ;
-        _x2c_gensym_macro_environment_12._x2c_gensym_defer_capture_21 =(const void *) & visited;
-        X2CCleanup _x2c_gensym_defer_record_16 ={
-          .fn = _x2c_gensym_defer_cleanup_15, .env = & _x2c_gensym_macro_environment_12
+        _920._911 =(const void *) & visited;
+        X2CCleanup _918 ={
+          .fn = __28, .env = & _920
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_16);
+        x2c_cleanup_push(& _918);
         {
           f4_walk____replay_included(c, NULL, path, visited, NULL, active, cpp, runtime);
           Var rows = Map_getindex(visited, String_var(path));
           {
-            List _x2c_gensym_return_value_8 = Var_is_void(rows) ? NULL : Cpp_rows(Var_map(rows));
+            List _919 = Var_is_void(rows) ? NULL : Cpp_rows(Var_map(rows));
             {
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_16);
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_15);
-              return _x2c_gensym_return_value_8;
+              x2c_cleanup_leave(& _918);
+              x2c_cleanup_leave(& _917);
+              return _919;
             }
 
           }
 
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_16);
+        x2c_cleanup_leave(& _918);
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_15);
+    x2c_cleanup_leave(& _917);
   }
 
 }
@@ -2297,13 +2298,13 @@ static List f4_walk____macro_rows(Compiler c, String path, Map active){
 static void f4_walk____free_macro_exports(Map visited){
   {
     Var _, exports;
-    Map _x2c_gensym_macro_object_11 = visited;
-    unsigned _x2c_gensym_macro_cursor_11 = 0;
-    Var _x2c_gensym_macro_cursor_output_9;
-    Var _x2c_gensym_macro_cursor_output_10;
-    while(Map_try_next(_x2c_gensym_macro_object_11, &(_x2c_gensym_macro_cursor_11), &(_x2c_gensym_macro_cursor_output_9), &(_x2c_gensym_macro_cursor_output_10))){
-      _ = _x2c_gensym_macro_cursor_output_9;
-      exports = _x2c_gensym_macro_cursor_output_10;
+    Map _88 = visited;
+    unsigned _89 = 0;
+    Var _90;
+    Var _91;
+    while(Map_try_next(_88, &(_89), &(_90), &(_91))){
+      _ = _90;
+      exports = _91;
       if(Var_is(exports, 26720)) Map_cleanup(Var_map(exports));
     }
 
@@ -2318,58 +2319,58 @@ static List f4_walk____cpp_event(FileWalk * w, Token token){
   String file =(* w).path;
   if((* w).module){
     {
-      String * _x2c_gensym_macro_address_9 = &(* w).c -> filename;
-      String _x2c_gensym_macro_previous_9 = * _x2c_gensym_macro_address_9;
+      String * _92 = &(* w).c -> filename;
+      String _93 = * _92;
       {
-        _x2c_gensym_defer_env_14 _x2c_gensym_macro_environment_15 ={
+        __31 _935 ={
           0
         }
         ;
-        _x2c_gensym_macro_environment_15._x2c_gensym_defer_capture_23 =(const void *) & _x2c_gensym_macro_address_9;
-        _x2c_gensym_macro_environment_15._x2c_gensym_defer_capture_24 =(const void *) & _x2c_gensym_macro_previous_9;
-        X2CCleanup _x2c_gensym_defer_record_17 ={
-          .fn = _x2c_gensym_defer_cleanup_17, .env = & _x2c_gensym_macro_environment_15
+        _935._922 =(const void *) & _92;
+        _935._923 =(const void *) & _93;
+        X2CCleanup _932 ={
+          .fn = __32, .env = & _935
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_17);
+        x2c_cleanup_push(& _932);
         {
-          * _x2c_gensym_macro_address_9 =(* w).path;
+          * _92 =(* w).path;
           {
-            Array * _x2c_gensym_macro_address_10 = &(* w).c -> line_markers;
-            Array _x2c_gensym_macro_previous_10 = * _x2c_gensym_macro_address_10;
+            Array * _94 = &(* w).c -> line_markers;
+            Array _95 = * _94;
             {
-              _x2c_gensym_defer_env_15 _x2c_gensym_macro_environment_14 ={
+              __33 _934 ={
                 0
               }
               ;
-              _x2c_gensym_macro_environment_14._x2c_gensym_defer_capture_25 =(const void *) & _x2c_gensym_macro_address_10;
-              _x2c_gensym_macro_environment_14._x2c_gensym_defer_capture_26 =(const void *) & _x2c_gensym_macro_previous_10;
-              X2CCleanup _x2c_gensym_defer_record_18 ={
-                .fn = _x2c_gensym_defer_cleanup_18, .env = & _x2c_gensym_macro_environment_14
+              _934._926 =(const void *) & _94;
+              _934._927 =(const void *) & _95;
+              X2CCleanup _933 ={
+                .fn = __34, .env = & _934
               }
               ;
-              x2c_cleanup_push(& _x2c_gensym_defer_record_18);
+              x2c_cleanup_push(& _933);
               {
-                * _x2c_gensym_macro_address_10 =(* w).module -> markers;
+                * _94 =(* w).module -> markers;
                 {
                   file = Compiler_token_source((* w).c, token, &(line));
                 }
 
               }
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_18);
+              x2c_cleanup_leave(& _933);
             }
 
           }
 
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_17);
+        x2c_cleanup_leave(& _932);
       }
 
     }
 
   }
   return({
-    Var _x2c_gensym_literal_part_15 = String_var(token -> text);  Var _x2c_gensym_literal_part_16 = String_var(Compiler_portable_path(_canonical_path(file)));  cons(_87, cons(_x2c_gensym_literal_part_15, cons(_x2c_gensym_literal_part_16, cons(int_var(line), NULL))));
+    Var _930 = String_var(token -> text);  Var _931 = String_var(Compiler_portable_path(_canonical_path(file)));  cons(__199, cons(_930, cons(_931, cons(int_var(line), NULL))));
   }
   );
 }
@@ -2377,38 +2378,38 @@ static List f4_walk____cpp_event(FileWalk * w, Token token){
 Symbol Compiler_cpp_directive(Compiler, Cpp, Token, String, Map);
 
 static void f4_walk____replay_cpp(Compiler c, Cpp cpp, List event){
-  List _x2c_gensym_destructure_0 = event;
-  Symbol kind = Var_symbol(List_getindex(_x2c_gensym_destructure_0, 0));
-  String text = Var_as_string(List_getindex(_x2c_gensym_destructure_0, 1));
-  String file = Var_as_string(List_getindex(_x2c_gensym_destructure_0, 2));
-  int line = Var_int(Var_convert_at(List_getindex(_x2c_gensym_destructure_0, 3), 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_0 = {.file = "../../src/collect/walk.x",.function = "f4_walk____replay_cpp",.line = 254}; & _x2c_gensym_error_site_0; })));
+  List _936 = event;
+  Symbol kind = Var_symbol(List_getindex(_936, 0));
+  String text = Var_as_string(List_getindex(_936, 1));
+  String file = Var_as_string(List_getindex(_936, 2));
+  int line = Var_int(Var_convert_at(List_getindex(_936, 3), 3453797, ({ static const X2CErrorSite _1477 = {.file = "../../src/collect/walk.x",.function = "f4_walk____replay_cpp",.line = 254}; & _1477; })));
   struct Token token ={
     .type = 35579270086, .text = text, .line = line
   }
   ;
   {
-    Array * _x2c_gensym_macro_address_11 = & c -> line_markers;
-    Array _x2c_gensym_macro_previous_11 = * _x2c_gensym_macro_address_11;
+    Array * _96 = & c -> line_markers;
+    Array _97 = * _96;
     {
-      _x2c_gensym_defer_env_16 _x2c_gensym_macro_environment_16 ={
+      __35 _942 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_16._x2c_gensym_defer_capture_27 =(const void *) & _x2c_gensym_macro_address_11;
-      _x2c_gensym_macro_environment_16._x2c_gensym_defer_capture_28 =(const void *) & _x2c_gensym_macro_previous_11;
-      X2CCleanup _x2c_gensym_defer_record_19 ={
-        .fn = _x2c_gensym_defer_cleanup_19, .env = & _x2c_gensym_macro_environment_16
+      _942._937 =(const void *) & _96;
+      _942._938 =(const void *) & _97;
+      X2CCleanup _941 ={
+        .fn = __36, .env = & _942
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_19);
+      x2c_cleanup_push(& _941);
       {
-        * _x2c_gensym_macro_address_11 = NULL;
+        * _96 = NULL;
         {
           Compiler_cpp_directive(c, cpp, & token, Compiler_absolute_home_path(file), NULL);
         }
 
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_19);
+      x2c_cleanup_leave(& _941);
     }
 
   }
@@ -2416,7 +2417,7 @@ static void f4_walk____replay_cpp(Compiler c, Cpp cpp, List event){
 }
 
 List Compiler_included_macros(Compiler c, String target, int angle, String dir, Map active){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   String path = SourceView_resolve_include(c -> sources, c -> include_dirs, dir, target, angle);
   if(! String_truth(path)) return NULL;
   String canonical = _canonical_path(path);
@@ -2424,7 +2425,7 @@ List Compiler_included_macros(Compiler c, String target, int angle, String dir, 
 }
 
 Map Compiler_initial_macros(Compiler c, String path){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   if(! String_truth(path)) return Map_new();
   String canonical = _canonical_path(path);
   Map runtime = Compiler_in_runtime_library(canonical) ? Map_new() : f4_walk____runtime_macros(c);
@@ -2434,7 +2435,7 @@ Map Compiler_initial_macros(Compiler c, String path){
 Map Cpp_table(List);
 
 static Map f4_walk____runtime_macros(Compiler c){
-  String runtime = String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(_88), NULL)));
+  String runtime = String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(__200), NULL)));
   return Cpp_table(f4_walk____macro_rows(c, _canonical_path(runtime), NULL));
 }
 
@@ -2447,7 +2448,7 @@ static Map f4_walk____initial_macros(Compiler c, String path, Map runtime, int o
 }
 
 String SourceView_resolve_include(SourceView s, List dirs, String includer_dir, String target, int angle){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   int covered = 0;
   return f4_walk____resolve_include(s, dirs, includer_dir, target, angle, &(covered), NULL);
 }
@@ -2455,14 +2456,14 @@ String SourceView_resolve_include(SourceView s, List dirs, String includer_dir, 
 static void f4_walk____add_prelude(Compiler c, Map globs, Map visited){
   {
     String source;
-    List _x2c_gensym_macro_object_12 = Compiler_prelude_sources();
-    List _x2c_gensym_macro_cursor_12 = _x2c_gensym_macro_object_12;
-    Var _x2c_gensym_macro_cursor_output_11;
-    while(List_try_next(_x2c_gensym_macro_object_12, &(_x2c_gensym_macro_cursor_12), &(_x2c_gensym_macro_cursor_output_11))){
-      source = Var_as_string(_x2c_gensym_macro_cursor_output_11);
+    List _103 = Compiler_prelude_sources();
+    List _104 = _103;
+    Var _105;
+    while(List_try_next(_103, &(_104), &(_105))){
+      source = Var_as_string(_105);
       {
         String path =({
-          Var _x2c_gensym_literal_part_17 = String_var(x2c_get_root());  String_join(NULL, cons(_x2c_gensym_literal_part_17, cons(String_var(_8), cons(String_var(source), NULL))));
+          Var _943 = String_var(x2c_get_root());  String_join(NULL, cons(_943, cons(String_var(__120), cons(String_var(source), NULL))));
         }
         );
         String canonical = _canonical_path(path);
@@ -2472,28 +2473,28 @@ static void f4_walk____add_prelude(Compiler c, Map globs, Map visited){
         else{
           List entry = f4_walk____prelude_entry(c, path, canonical);
           {
-            int * _x2c_gensym_macro_address_12 = & c -> builtin_defs;
-            int _x2c_gensym_macro_previous_12 = * _x2c_gensym_macro_address_12;
+            int * _98 = & c -> builtin_defs;
+            int _99 = * _98;
             {
-              _x2c_gensym_defer_env_17 _x2c_gensym_macro_environment_17 ={
+              __37 _949 ={
                 0
               }
               ;
-              _x2c_gensym_macro_environment_17._x2c_gensym_defer_capture_29 =(const void *) & _x2c_gensym_macro_address_12;
-              _x2c_gensym_macro_environment_17._x2c_gensym_defer_capture_30 =(const void *) & _x2c_gensym_macro_previous_12;
-              X2CCleanup _x2c_gensym_defer_record_20 ={
-                .fn = _x2c_gensym_defer_cleanup_20, .env = & _x2c_gensym_macro_environment_17
+              _949._944 =(const void *) & _98;
+              _949._945 =(const void *) & _99;
+              X2CCleanup _948 ={
+                .fn = __38, .env = & _949
               }
               ;
-              x2c_cleanup_push(& _x2c_gensym_defer_record_20);
+              x2c_cleanup_push(& _948);
               {
-                * _x2c_gensym_macro_address_12 = 1;
+                * _98 = 1;
                 {
                   _replay_cached(c, entry, canonical, globs, visited, NULL);
                 }
 
               }
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_20);
+              x2c_cleanup_leave(& _948);
             }
 
           }
@@ -2514,28 +2515,28 @@ static void f4_walk____add_syntax_prelude(Compiler c, Map globs, Map visited){
   Compiler_add_translation_dependency(c, canonical);
   List entry = f4_walk____syntax_entry(c, canonical);
   {
-    int * _x2c_gensym_macro_address_13 = & c -> builtin_defs;
-    int _x2c_gensym_macro_previous_13 = * _x2c_gensym_macro_address_13;
+    int * _106 = & c -> builtin_defs;
+    int _107 = * _106;
     {
-      _x2c_gensym_defer_env_18 _x2c_gensym_macro_environment_18 ={
+      __39 _955 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_18._x2c_gensym_defer_capture_31 =(const void *) & _x2c_gensym_macro_address_13;
-      _x2c_gensym_macro_environment_18._x2c_gensym_defer_capture_32 =(const void *) & _x2c_gensym_macro_previous_13;
-      X2CCleanup _x2c_gensym_defer_record_21 ={
-        .fn = _x2c_gensym_defer_cleanup_21, .env = & _x2c_gensym_macro_environment_18
+      _955._950 =(const void *) & _106;
+      _955._951 =(const void *) & _107;
+      X2CCleanup _954 ={
+        .fn = __40, .env = & _955
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_21);
+      x2c_cleanup_push(& _954);
       {
-        * _x2c_gensym_macro_address_13 = 1;
+        * _106 = 1;
         {
           _replay_cached(c, entry, canonical, globs, visited, NULL);
         }
 
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_21);
+      x2c_cleanup_leave(& _954);
     }
 
   }
@@ -2543,7 +2544,7 @@ static void f4_walk____add_syntax_prelude(Compiler c, Map globs, Map visited){
 }
 
 static String f4_walk____syntax_path(void){
-  return _canonical_path(String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(_89), NULL))));
+  return _canonical_path(String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(__201), NULL))));
 }
 
 static List f4_walk____syntax_entry(Compiler c, String canonical){
@@ -2551,17 +2552,17 @@ static List f4_walk____syntax_entry(Compiler c, String canonical){
   if(List_truth(entry) || f4_walk___syntax_walking) return entry;
   Compiler file = Compiler_new_shared(c);
   {
-    _x2c_gensym_defer_env_19 _x2c_gensym_macro_environment_20 ={
+    __41 _968 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_20._x2c_gensym_defer_capture_33 =(const void *) & c;
-    _x2c_gensym_macro_environment_20._x2c_gensym_defer_capture_34 =(const void *) & file;
-    X2CCleanup _x2c_gensym_defer_record_22 ={
-      .fn = _x2c_gensym_defer_cleanup_22, .env = & _x2c_gensym_macro_environment_20
+    _968._956 =(const void *) & c;
+    _968._957 =(const void *) & file;
+    X2CCleanup _964 ={
+      .fn = __42, .env = & _968
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_22);
+    x2c_cleanup_push(& _964);
     {
       file -> interface_provider = 1;
       file -> builtin_defs = 1;
@@ -2569,42 +2570,42 @@ static List f4_walk____syntax_entry(Compiler c, String canonical){
       Map visited = Map_new();
       Map_setindex(visited, String_var(canonical), int_var(1));
       {
-        int * _x2c_gensym_macro_address_14 = & f4_walk___syntax_walking;
-        int _x2c_gensym_macro_previous_14 = * _x2c_gensym_macro_address_14;
+        int * _108 = & f4_walk___syntax_walking;
+        int _109 = * _108;
         {
-          _x2c_gensym_defer_env_20 _x2c_gensym_macro_environment_19 ={
+          __43 _966 ={
             0
           }
           ;
-          _x2c_gensym_macro_environment_19._x2c_gensym_defer_capture_35 =(const void *) & _x2c_gensym_macro_address_14;
-          _x2c_gensym_macro_environment_19._x2c_gensym_defer_capture_36 =(const void *) & _x2c_gensym_macro_previous_14;
-          X2CCleanup _x2c_gensym_defer_record_23 ={
-            .fn = _x2c_gensym_defer_cleanup_23, .env = & _x2c_gensym_macro_environment_19
+          _966._960 =(const void *) & _108;
+          _966._961 =(const void *) & _109;
+          X2CCleanup _965 ={
+            .fn = __44, .env = & _966
           }
           ;
-          x2c_cleanup_push(& _x2c_gensym_defer_record_23);
+          x2c_cleanup_push(& _965);
           {
-            * _x2c_gensym_macro_address_14 = 1;
+            * _108 = 1;
             {
               _walk_apart(file, canonical, _runtime_text(file, canonical), Map_new(), visited);
             }
 
           }
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_23);
+          x2c_cleanup_leave(& _965);
         }
 
       }
       {
-        List _x2c_gensym_return_value_9 = Var_list_payload(Map_getindex(_process_cache(), String_var(canonical)));
+        List _967 = Var_list_payload(Map_getindex(_process_cache(), String_var(canonical)));
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_22);
-          return _x2c_gensym_return_value_9;
+          x2c_cleanup_leave(& _964);
+          return _967;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_22);
+    x2c_cleanup_leave(& _964);
   }
 
 }
@@ -2621,7 +2622,7 @@ static List f4_walk____prelude_entry(Compiler c, String runtime, String canonica
 static String _runtime_text(Compiler c, String runtime){
   String text = NULL;
   if(Compiler_read_source(c, runtime, &(text))) return text;
-  Compiler_report_error(c, 306819428, _90, c -> token, cons(String_var(String_join(NULL, cons(String_var(_11), cons(String_var(runtime), NULL)))), NULL));
+  Compiler_report_error(c, 306819428, __202, c -> token, cons(String_var(String_join(NULL, cons(String_var(__123), cons(String_var(runtime), NULL)))), NULL));
 }
 
 static void f4_walk____walk_file(Compiler c, String path, String text, ModuleSource module, String dir, Map globs, Map visited){
@@ -2634,77 +2635,77 @@ static void f4_walk____walk_file(Compiler c, String path, String text, ModuleSou
   if(! c -> cpp_expansion){
     Compiler scan = Compiler_new_shared(c);
     {
-      _x2c_gensym_defer_env_21 _x2c_gensym_macro_environment_21 ={
+      __45 _986 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_21._x2c_gensym_defer_capture_37 =(const void *) & c;
-      _x2c_gensym_macro_environment_21._x2c_gensym_defer_capture_38 =(const void *) & scan;
-      X2CCleanup _x2c_gensym_defer_record_24 ={
-        .fn = _x2c_gensym_defer_cleanup_24, .env = & _x2c_gensym_macro_environment_21
+      _986._969 =(const void *) & c;
+      _986._970 =(const void *) & scan;
+      X2CCleanup _985 ={
+        .fn = __46, .env = & _986
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_24);
+      x2c_cleanup_push(& _985);
       {
         scan -> tokenizer = tokenizer;
         Compiler_scan_conditionals(scan);
         arms = f4_walk____arms_by_position(tokenizer -> tokens, scan -> arm_stacks);
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_24);
+      x2c_cleanup_leave(& _985);
     }
 
   }
   {
-    int * _x2c_gensym_macro_address_15 = & c -> collection_native;
-    int _x2c_gensym_macro_previous_15 = * _x2c_gensym_macro_address_15;
+    int * _110 = & c -> collection_native;
+    int _111 = * _110;
     {
-      _x2c_gensym_defer_env_22 _x2c_gensym_macro_environment_24 ={
+      __47 _992 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_24._x2c_gensym_defer_capture_39 =(const void *) & _x2c_gensym_macro_address_15;
-      _x2c_gensym_macro_environment_24._x2c_gensym_defer_capture_40 =(const void *) & _x2c_gensym_macro_previous_15;
-      X2CCleanup _x2c_gensym_defer_record_25 ={
-        .fn = _x2c_gensym_defer_cleanup_25, .env = & _x2c_gensym_macro_environment_24
+      _992._973 =(const void *) & _110;
+      _992._974 =(const void *) & _111;
+      X2CCleanup _987 ={
+        .fn = __48, .env = & _992
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_25);
+      x2c_cleanup_push(& _987);
       {
-        * _x2c_gensym_macro_address_15 = 0;
+        * _110 = 0;
         {
-          Map * _x2c_gensym_macro_address_16 = & c -> kw_aliases;
-          Map _x2c_gensym_macro_previous_16 = * _x2c_gensym_macro_address_16;
+          Map * _112 = & c -> kw_aliases;
+          Map _113 = * _112;
           {
-            _x2c_gensym_defer_env_23 _x2c_gensym_macro_environment_23 ={
+            __49 _991 ={
               0
             }
             ;
-            _x2c_gensym_macro_environment_23._x2c_gensym_defer_capture_41 =(const void *) & _x2c_gensym_macro_address_16;
-            _x2c_gensym_macro_environment_23._x2c_gensym_defer_capture_42 =(const void *) & _x2c_gensym_macro_previous_16;
-            X2CCleanup _x2c_gensym_defer_record_26 ={
-              .fn = _x2c_gensym_defer_cleanup_26, .env = & _x2c_gensym_macro_environment_23
+            _991._977 =(const void *) & _112;
+            _991._978 =(const void *) & _113;
+            X2CCleanup _988 ={
+              .fn = __50, .env = & _991
             }
             ;
-            x2c_cleanup_push(& _x2c_gensym_defer_record_26);
+            x2c_cleanup_push(& _988);
             {
-              * _x2c_gensym_macro_address_16 = Map_new();
+              * _112 = Map_new();
               {
-                int * _x2c_gensym_macro_address_17 = & c -> layout;
-                int _x2c_gensym_macro_previous_17 = * _x2c_gensym_macro_address_17;
+                int * _114 = & c -> layout;
+                int _115 = * _114;
                 {
-                  _x2c_gensym_defer_env_24 _x2c_gensym_macro_environment_22 ={
+                  __51 _990 ={
                     0
                   }
                   ;
-                  _x2c_gensym_macro_environment_22._x2c_gensym_defer_capture_43 =(const void *) & _x2c_gensym_macro_address_17;
-                  _x2c_gensym_macro_environment_22._x2c_gensym_defer_capture_44 =(const void *) & _x2c_gensym_macro_previous_17;
-                  X2CCleanup _x2c_gensym_defer_record_27 ={
-                    .fn = _x2c_gensym_defer_cleanup_27, .env = & _x2c_gensym_macro_environment_22
+                  _990._981 =(const void *) & _114;
+                  _990._982 =(const void *) & _115;
+                  X2CCleanup _989 ={
+                    .fn = __52, .env = & _990
                   }
                   ;
-                  x2c_cleanup_push(& _x2c_gensym_defer_record_27);
+                  x2c_cleanup_push(& _989);
                   {
-                    * _x2c_gensym_macro_address_17 = tokenizer -> layout;
+                    * _114 = tokenizer -> layout;
                     {
                       FileWalk w ={
                         .c = c, .path = path, .text = text, .dir = dir, .module = module, .globs = globs, .visited = visited, .parts = Array_new(), .definitions = Map_new(), .dependencies = _cache_map(), .statics = Map_new(), .hashes = _cache_map(), .arms = arms, .unit = Path_is_x2c_source(path), .line = 1
@@ -2718,7 +2719,7 @@ static void f4_walk____walk_file(Compiler c, String path, String text, ModuleSou
                       if(w.unit){
                         String provider = Compiler_portable_path(path);
                         Map metadata = _cache_map();
-                        Map_setindex(metadata, List_var(cons(_32, cons(List_var(cons(_91, cons(String_var(provider), _93))), NULL))), List_var(cons(_91, cons(String_var(provider), cons(Map_var(w.hashes), NULL)))));
+                        Map_setindex(metadata, List_var(cons(__144, cons(List_var(cons(__203, cons(String_var(provider), __205))), NULL))), List_var(cons(__203, cons(String_var(provider), cons(Map_var(w.hashes), NULL)))));
                         Array_push(w.parts, Map_var(metadata));
                         Map_merge(globs, metadata);
                       }
@@ -2732,19 +2733,19 @@ static void f4_walk____walk_file(Compiler c, String path, String text, ModuleSou
                     }
 
                   }
-                  x2c_cleanup_leave(& _x2c_gensym_defer_record_27);
+                  x2c_cleanup_leave(& _989);
                 }
 
               }
 
             }
-            x2c_cleanup_leave(& _x2c_gensym_defer_record_26);
+            x2c_cleanup_leave(& _988);
           }
 
         }
 
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_25);
+      x2c_cleanup_leave(& _987);
     }
 
   }
@@ -2777,7 +2778,7 @@ static void f4_walk____split(FileWalk * w, Token first){
     Var open;
     if(Map_truth((* w).arms) && Map_try_get((* w).arms, long_var((long) token -> pos), &(open))) hidden = Compiler_hidden_group(Var_list_payload(open));
     String directive = Compiler_preproc_directive(token -> text);
-    if(Compiler_preproc_conditional_kind(token -> text) || String_startswith(directive, cons(String_var(_94), cons(String_var(_95), NULL)))) Array_push((* w).parts, List_var(f4_walk____cpp_event(&((* w)), token)));
+    if(Compiler_preproc_conditional_kind(token -> text) || String_startswith(directive, cons(String_var(__206), cons(String_var(__207), NULL)))) Array_push((* w).parts, List_var(f4_walk____cpp_event(&((* w)), token)));
     int split = !(cpp ? Cpp_hidden(cpp) : hidden) && f4_walk____directive(&((* w)), token);
     if(cpp){
       Compiler_cpp_directive((* w).c, cpp, token, (* w).path, (* w).visited);
@@ -2813,51 +2814,51 @@ void Compiler_check_included_names(Compiler, List, Map, Token);
 static void f4_walk____check_included(FileWalk * w, List aliased, Token include){
   if(! List_truth(aliased)) return;
   {
-    String * _x2c_gensym_macro_address_18 = &(* w).c -> filename;
-    String _x2c_gensym_macro_previous_18 = * _x2c_gensym_macro_address_18;
+    String * _116 = &(* w).c -> filename;
+    String _117 = * _116;
     {
-      _x2c_gensym_defer_env_25 _x2c_gensym_macro_environment_26 ={
+      __53 _1004 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_26._x2c_gensym_defer_capture_45 =(const void *) & _x2c_gensym_macro_address_18;
-      _x2c_gensym_macro_environment_26._x2c_gensym_defer_capture_46 =(const void *) & _x2c_gensym_macro_previous_18;
-      X2CCleanup _x2c_gensym_defer_record_28 ={
-        .fn = _x2c_gensym_defer_cleanup_28, .env = & _x2c_gensym_macro_environment_26
+      _1004._993 =(const void *) & _116;
+      _1004._994 =(const void *) & _117;
+      X2CCleanup _1001 ={
+        .fn = __54, .env = & _1004
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_28);
+      x2c_cleanup_push(& _1001);
       {
-        * _x2c_gensym_macro_address_18 =(* w).path;
+        * _116 =(* w).path;
         {
-          Array * _x2c_gensym_macro_address_19 = &(* w).c -> line_markers;
-          Array _x2c_gensym_macro_previous_19 = * _x2c_gensym_macro_address_19;
+          Array * _118 = &(* w).c -> line_markers;
+          Array _119 = * _118;
           {
-            _x2c_gensym_defer_env_26 _x2c_gensym_macro_environment_25 ={
+            __55 _1003 ={
               0
             }
             ;
-            _x2c_gensym_macro_environment_25._x2c_gensym_defer_capture_47 =(const void *) & _x2c_gensym_macro_address_19;
-            _x2c_gensym_macro_environment_25._x2c_gensym_defer_capture_48 =(const void *) & _x2c_gensym_macro_previous_19;
-            X2CCleanup _x2c_gensym_defer_record_29 ={
-              .fn = _x2c_gensym_defer_cleanup_29, .env = & _x2c_gensym_macro_environment_25
+            _1003._997 =(const void *) & _118;
+            _1003._998 =(const void *) & _119;
+            X2CCleanup _1002 ={
+              .fn = __56, .env = & _1003
             }
             ;
-            x2c_cleanup_push(& _x2c_gensym_defer_record_29);
+            x2c_cleanup_push(& _1002);
             {
-              * _x2c_gensym_macro_address_19 =(* w).module ?(* w).module -> markers : NULL;
+              * _118 =(* w).module ?(* w).module -> markers : NULL;
               {
                 Compiler_check_included_names((* w).c, aliased, (* w).globs, include);
               }
 
             }
-            x2c_cleanup_leave(& _x2c_gensym_defer_record_29);
+            x2c_cleanup_leave(& _1002);
           }
 
         }
 
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_28);
+      x2c_cleanup_leave(& _1001);
     }
 
   }
@@ -2886,17 +2887,17 @@ static List _walk_cold(Compiler c, String target, String canonical, Map globs, M
   String text = f4_walk____include_text(c, target, canonical);
   Compiler file = Compiler_new_shared(c);
   {
-    _x2c_gensym_defer_env_27 _x2c_gensym_macro_environment_27 ={
+    __57 _1011 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_27._x2c_gensym_defer_capture_49 =(const void *) & c;
-    _x2c_gensym_macro_environment_27._x2c_gensym_defer_capture_50 =(const void *) & file;
-    X2CCleanup _x2c_gensym_defer_record_30 ={
-      .fn = _x2c_gensym_defer_cleanup_30, .env = & _x2c_gensym_macro_environment_27
+    _1011._1005 =(const void *) & c;
+    _1011._1006 =(const void *) & file;
+    X2CCleanup _1009 ={
+      .fn = __58, .env = & _1011
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_30);
+    x2c_cleanup_push(& _1009);
     {
       file -> interface_provider = 1;
       Compiler_configure_package(file, c -> package_source_dirs, canonical);
@@ -2906,13 +2907,13 @@ static List _walk_cold(Compiler c, String target, String canonical, Map globs, M
       {
         String path;
         Var state;
-        Map _x2c_gensym_macro_object_13 = visited;
-        unsigned _x2c_gensym_macro_cursor_13 = 0;
-        Var _x2c_gensym_macro_cursor_output_12;
-        Var _x2c_gensym_macro_cursor_output_13;
-        while(Map_try_next(_x2c_gensym_macro_object_13, &(_x2c_gensym_macro_cursor_13), &(_x2c_gensym_macro_cursor_output_12), &(_x2c_gensym_macro_cursor_output_13))){
-          path = Var_as_string(_x2c_gensym_macro_cursor_output_12);
-          state = _x2c_gensym_macro_cursor_output_13;
+        Map _123 = visited;
+        unsigned _124 = 0;
+        Var _125;
+        Var _126;
+        while(Map_try_next(_123, &(_124), &(_125), &(_126))){
+          path = Var_as_string(_125);
+          state = _126;
           if(Var_is(state, 3313778)) Map_setindex(own_visited, String_var(path), state);
         }
 
@@ -2921,16 +2922,16 @@ static List _walk_cold(Compiler c, String target, String canonical, Map globs, M
       Compiler_merge_translation_dependencies(c, file -> deps);
       c -> declaration_produced |= file -> declaration_produced;
       {
-        List _x2c_gensym_return_value_10 = Var_list_payload(Map_getindex(_process_cache(), String_var(canonical)));
+        List _1010 = Var_list_payload(Map_getindex(_process_cache(), String_var(canonical)));
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_30);
-          return _x2c_gensym_return_value_10;
+          x2c_cleanup_leave(& _1009);
+          return _1010;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_30);
+    x2c_cleanup_leave(& _1009);
   }
 
 }
@@ -2940,28 +2941,28 @@ MapStringInt MapStringInt_new(void);
 static void _walk_apart(Compiler c, String path, String text, Map globs, Map visited){
   ModuleSource module = Compiler_module_source(c, path, text);
   {
-    MapStringInt * _x2c_gensym_macro_address_20 = & c -> names -> counters;
-    MapStringInt _x2c_gensym_macro_previous_20 = * _x2c_gensym_macro_address_20;
+    MapStringInt * _127 = & c -> names -> counters;
+    MapStringInt _128 = * _127;
     {
-      _x2c_gensym_defer_env_28 _x2c_gensym_macro_environment_28 ={
+      __59 _1017 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_28._x2c_gensym_defer_capture_51 =(const void *) & _x2c_gensym_macro_address_20;
-      _x2c_gensym_macro_environment_28._x2c_gensym_defer_capture_52 =(const void *) & _x2c_gensym_macro_previous_20;
-      X2CCleanup _x2c_gensym_defer_record_31 ={
-        .fn = _x2c_gensym_defer_cleanup_31, .env = & _x2c_gensym_macro_environment_28
+      _1017._1012 =(const void *) & _127;
+      _1017._1013 =(const void *) & _128;
+      X2CCleanup _1016 ={
+        .fn = __60, .env = & _1017
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_31);
+      x2c_cleanup_push(& _1016);
       {
-        * _x2c_gensym_macro_address_20 = MapStringInt_new();
+        * _127 = MapStringInt_new();
         {
           f4_walk____walk_file(c, path, text, module, Path_dirname(path), globs, visited);
         }
 
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_31);
+      x2c_cleanup_leave(& _1016);
     }
 
   }
@@ -2973,13 +2974,13 @@ static void _replay_cached(Compiler c, List entry, String path, Map globs, Map v
   if(prefix != NULL) Map_setindex(visited, String_var(path), Array_var(prefix));
   {
     String name;
-    Iter _x2c_gensym_macro_iterator_14 = Var_iter(List_caddr(entry), &(struct Iter){
+    Iter _129 = Var_iter(List_caddr(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_14;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_14, &(_x2c_gensym_macro_item_14))){
-      name = Var_as_string(_x2c_gensym_macro_item_14);
+    Var _130;
+    while(Iter_try_next(_129, &(_130))){
+      name = Var_as_string(_130);
       Map_setindex(c -> fn_defs, String_var(name), int_var(1));
     }
 
@@ -2987,13 +2988,13 @@ static void _replay_cached(Compiler c, List entry, String path, Map globs, Map v
   Compiler_merge_translation_dependencies(c, Var_map_payload(List_getindex(entry, 3)));
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_15 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _134 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_15;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_15, &(_x2c_gensym_macro_item_15))){
-      part = _x2c_gensym_macro_item_15;
+    Var _135;
+    while(Iter_try_next(_134, &(_135))){
+      part = _135;
       {
         if(Var_is(part, 26720)){
           _merge_rows(c, globs, Var_map_payload(part));
@@ -3021,7 +3022,7 @@ static void f4_walk____replay_include(Compiler c, String path, Map globs, Map vi
 static int f4_walk____starts_line(Token first, Token token){
   while(token -- > first){
     if(token -> type != 40896714 && token -> type != 7477210024) return 0;
-    if(String_contains(token -> text, _96)) return 1;
+    if(String_contains(token -> text, __208)) return 1;
   }
   return 1;
 }
@@ -3036,17 +3037,17 @@ static void f4_walk____flush(FileWalk * w, String segment){
 static void f4_walk____parse(FileWalk * w, String segment, Map overlay){
   Compiler shadow = Compiler_new_shared((* w).c);
   {
-    _x2c_gensym_defer_env_29 _x2c_gensym_macro_environment_29 ={
+    __61 _1023 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_29._x2c_gensym_defer_capture_53 =(const void *) & w;
-    _x2c_gensym_macro_environment_29._x2c_gensym_defer_capture_54 =(const void *) & shadow;
-    X2CCleanup _x2c_gensym_defer_record_32 ={
-      .fn = _x2c_gensym_defer_cleanup_32, .env = & _x2c_gensym_macro_environment_29
+    _1023._1018 =(const void *) & w;
+    _1023._1019 =(const void *) & shadow;
+    X2CCleanup _1022 ={
+      .fn = __62, .env = & _1023
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_32);
+    x2c_cleanup_push(& _1022);
     {
       f4_walk____prepare(&((* w)), shadow, segment);
       Compiler_shallow_parse_overlay(shadow, (* w).globs, overlay);
@@ -3055,7 +3056,7 @@ static void f4_walk____parse(FileWalk * w, String segment, Map overlay){
       Compiler_return_unit_state(shadow, (* w).c);
       f4_walk____merge_file(&((* w)), shadow, overlay);
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_32);
+    x2c_cleanup_leave(& _1022);
   }
 
 }
@@ -3128,58 +3129,58 @@ static String f4_walk____walked_hash(Compiler c, String target, String canonical
 static String f4_walk____include_text(Compiler c, String target, String path){
   String text = NULL;
   if(Compiler_read_source(c, path, &(text))) return text;
-  Compiler_report_error(c, 306819428, _97, c -> token, ({
-    Var _x2c_gensym_literal_part_18 = String_var(String_join(NULL, cons(String_var(_98), cons(String_var(target), NULL))));  Var _x2c_gensym_literal_part_19 = String_var(String_join(NULL, cons(String_var(_11), cons(String_var(path), NULL))));  cons(String_var(_99), cons(_x2c_gensym_literal_part_18, cons(_x2c_gensym_literal_part_19, NULL)));
+  Compiler_report_error(c, 306819428, __209, c -> token, ({
+    Var _1024 = String_var(String_join(NULL, cons(String_var(__210), cons(String_var(target), NULL))));  Var _1025 = String_var(String_join(NULL, cons(String_var(__123), cons(String_var(path), NULL))));  cons(String_var(__211), cons(_1024, cons(_1025, NULL)));
   }
   ));
 }
 
 static String f4_walk____resolve_include(SourceView sources, List extra_dirs, String includer_dir, String target, int angle, int * covered, FileWalk * walk){
   (* covered) = 0;
-  if(String_startswith(target, cons(String_var(_24), NULL))){
+  if(String_startswith(target, cons(String_var(__136), NULL))){
     if(walk) f4_walk____include_search_dependency(&((* walk)), target);
     return SourceView_exists(sources, target) ? target :(String) NULL;
   }
   Array dirs = f4_walk____include_dirs(extra_dirs, angle ?(String) NULL : includer_dir, ! walk);
-  const Array _x2c_gensym_macro_acquired_3 = dirs;
+  const Array _139 = dirs;
   {
-    _x2c_gensym_defer_env_30 _x2c_gensym_macro_environment_30 ={
+    __63 _1032 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_30._x2c_gensym_defer_capture_55 =(const void *) & _x2c_gensym_macro_acquired_3;
-    X2CCleanup _x2c_gensym_defer_record_33 ={
-      .fn = _x2c_gensym_defer_cleanup_33, .env = & _x2c_gensym_macro_environment_30
+    _1032._1026 =(const void *) & _139;
+    X2CCleanup _1029 ={
+      .fn = __64, .env = & _1032
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_33);
+    x2c_cleanup_push(& _1029);
     {
       for(int i = 0;  i < Array_len(dirs);  i ++){
-        String dir = Var_as_string(Array_getindex(dirs, i)), path = String_join(NULL, cons(String_var(dir), cons(String_var(_8), cons(String_var(target), NULL))));
+        String dir = Var_as_string(Array_getindex(dirs, i)), path = String_join(NULL, cons(String_var(dir), cons(String_var(__120), cons(String_var(target), NULL))));
         (* covered) = String_equal(dir, _canonical_lib()) || String_equal(dir, _canonical_include());
         if(i + 1 < Array_len(dirs) || !(* covered) || Path_is_x2c_source(path)) if(walk) f4_walk____include_search_dependency(&((* walk)), path);
         if(! SourceView_exists(sources, path)) continue;
         {
-          String _x2c_gensym_return_value_11 = path;
+          String _1030 = path;
           {
-            x2c_cleanup_leave(& _x2c_gensym_defer_record_33);
-            return _x2c_gensym_return_value_11;
+            x2c_cleanup_leave(& _1029);
+            return _1030;
           }
 
         }
 
       }
       {
-        String _x2c_gensym_return_value_12 = NULL;
+        String _1031 = NULL;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_33);
-          return _x2c_gensym_return_value_12;
+          x2c_cleanup_leave(& _1029);
+          return _1031;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_33);
+    x2c_cleanup_leave(& _1029);
   }
 
 }
@@ -3189,31 +3190,31 @@ static int f4_walk____inside(String path, String dir){
 }
 
 static void f4_walk____include_search_dependency(FileWalk * w, String candidate){
-  if(! String_startswith(candidate, cons(String_var(_24), NULL))) candidate = String_join(NULL, cons(String_var(_100), cons(String_var(candidate), NULL)));
-  if(! String_startswith(candidate, cons(String_var(_101), NULL)) && SourceView_exists((* w).c -> sources, candidate) && String_equal(candidate, _canonical_path(candidate))) return;
+  if(! String_startswith(candidate, cons(String_var(__136), NULL))) candidate = String_join(NULL, cons(String_var(__212), cons(String_var(candidate), NULL)));
+  if(! String_startswith(candidate, cons(String_var(__213), NULL)) && SourceView_exists((* w).c -> sources, candidate) && String_equal(candidate, _canonical_path(candidate))) return;
   String hash = _include_search_hash((* w).c, candidate);
   _cache_dependency((* w).dependencies, candidate, String_var(hash));
   Map_merge_translation_dependency((* w).c -> deps, candidate, String_var(hash));
 }
 
 static String _include_search_hash(Compiler c, String path){
-  if(String_startswith(path, cons(String_var(_101), NULL))) path = String_getslice(path, 4, (-2147483647 - 1), 1);
-  return SourceView_exists(c -> sources, path) ? String_join(NULL, cons(String_var(_102), cons(String_var(Compiler_portable_path(Path_absolute(path))), NULL))) : _103;
+  if(String_startswith(path, cons(String_var(__213), NULL))) path = String_getslice(path, 4, (-2147483647 - 1), 1);
+  return SourceView_exists(c -> sources, path) ? String_join(NULL, cons(String_var(__214), cons(String_var(Compiler_portable_path(Path_absolute(path))), NULL))) : __215;
 }
 
 static Array f4_walk____include_dirs(List extra_dirs, String includer_dir, int canonical){
   Array dirs = Array_new();
   if(String_truth(includer_dir)) Array_push(dirs, String_var(_canonical_path(includer_dir)));
-  Array_push(dirs, canonical ? String_var(_canonical_cwd()) : String_var(_7));
+  Array_push(dirs, canonical ? String_var(_canonical_cwd()) : String_var(__119));
   Array_push(dirs, String_var(_canonical_lib()));
   Array_push(dirs, String_var(_canonical_src()));
   {
     Var dir;
-    List _x2c_gensym_macro_object_16 = extra_dirs;
-    List _x2c_gensym_macro_cursor_16 = _x2c_gensym_macro_object_16;
-    Var _x2c_gensym_macro_cursor_output_14;
-    while(List_try_next(_x2c_gensym_macro_object_16, &(_x2c_gensym_macro_cursor_16), &(_x2c_gensym_macro_cursor_output_14))){
-      dir = _x2c_gensym_macro_cursor_output_14;
+    List _143 = extra_dirs;
+    List _144 = _143;
+    Var _145;
+    while(List_try_next(_143, &(_144), &(_145))){
+      dir = _145;
       if(Var_is_row(dir, 11, 7, 1)) Array_push(dirs, canonical ? String_var(_canonical_path(Var_as_string(dir))) : dir);
     }
 
@@ -3233,13 +3234,13 @@ static void f4_walk____queue_public_bodies(FileWalk * w){
   int private_types = 0;
   {
     List key;
-    Iter _x2c_gensym_macro_iterator_17 = Map_keys((* w).statics, &(struct Iter){
+    Iter _146 = Map_keys((* w).statics, &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_17;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_17, &(_x2c_gensym_macro_item_17))){
-      key = Var_list_payload(_x2c_gensym_macro_item_17);
+    Var _147;
+    while(Iter_try_next(_146, &(_147))){
+      key = Var_list_payload(_147);
       if(List_truth(_type_family(key))) private_types = 1;
     }
 
@@ -3248,25 +3249,25 @@ static void f4_walk____queue_public_bodies(FileWalk * w){
   int exposed = 0;
   {
     Var part;
-    Array _x2c_gensym_macro_object_19 =(* w).parts;
-    int _x2c_gensym_macro_cursor_19 = 0;
-    Var _x2c_gensym_macro_cursor_output_15;
-    while(Array_try_next(_x2c_gensym_macro_object_19, &(_x2c_gensym_macro_cursor_19), &(_x2c_gensym_macro_cursor_output_15))){
-      part = _x2c_gensym_macro_cursor_output_15;
+    Array _159 =(* w).parts;
+    int _160 = 0;
+    Var _161;
+    while(Array_try_next(_159, &(_160), &(_161))){
+      part = _161;
       if(Var_is(part, 26720)){
         Var key;
-        Iter _x2c_gensym_macro_iterator_18 = Map_keys(Var_map(part), &(struct Iter){
+        Iter _151 = Map_keys(Var_map(part), &(struct Iter){
           int_var(0)
         }
         );
-        Var _x2c_gensym_macro_item_18;
-        while(Iter_try_next(_x2c_gensym_macro_iterator_18, &(_x2c_gensym_macro_item_18))){
-          key = _x2c_gensym_macro_item_18;
+        Var _152;
+        while(Iter_try_next(_151, &(_152))){
+          key = _152;
           {
-            Var _x2c_gensym_match_var_0 = key;
-            int _x2c_gensym_match_none_0 = ! Var_is(_x2c_gensym_match_var_0, 806120);
-            List _x2c_gensym_match_expr_1 = Var_list_payload(_x2c_gensym_match_var_0);
-            if(! _x2c_gensym_match_none_0){List _x2c_gensym_match_at_4, _x2c_gensym_match_at_5; if(_x2c_gensym_match_expr_1 && Var_equal(_x2c_gensym_match_expr_1 -> car, _106 -> car) &&(_x2c_gensym_match_at_4 = _x2c_gensym_match_expr_1 ->cdr) && !(_x2c_gensym_match_at_5 = _x2c_gensym_match_at_4 ->cdr)){
+            Var _1037 = key;
+            int _1034 = ! Var_is(_1037, 806120);
+            List _1033 = Var_list_payload(_1037);
+            if(! _1034){List _1035, _1036; if(_1033 && Var_equal(_1033 -> car, __218 -> car) &&(_1035 = _1033 ->cdr) && !(_1036 = _1035 ->cdr)){
               exposed = 1;
             }
 
@@ -3289,18 +3290,18 @@ if((* w).c -> meta_build){
 Map own = Map_new();
 {
   Var part;
-  Array _x2c_gensym_macro_object_20 =(* w).parts;
-  int _x2c_gensym_macro_cursor_20 = 0;
-  Var _x2c_gensym_macro_cursor_output_16;
-  while(Array_try_next(_x2c_gensym_macro_object_20, &(_x2c_gensym_macro_cursor_20), &(_x2c_gensym_macro_cursor_output_16))){
-    part = _x2c_gensym_macro_cursor_output_16;
+  Array _165 =(* w).parts;
+  int _166 = 0;
+  Var _167;
+  while(Array_try_next(_165, &(_166), &(_167))){
+    part = _167;
     if(Var_is(part, 26720)) Map_merge(own, Var_map_payload(part));
   }
 
 }
 (* w).c -> public_bodies = 1;
 Array_push((* w).c -> pending_inline_bodies, List_var(({
-  Var _x2c_gensym_literal_part_20 = Compiler_var((* w).c);  Var _x2c_gensym_literal_part_21 = String_var((* w).path);  Var _x2c_gensym_literal_part_22 = String_var((* w).text);  Var _x2c_gensym_literal_part_23 = Map_var((* w).globs);  Var _x2c_gensym_literal_part_24 = Map_var(own);  Var _x2c_gensym_literal_part_25 = Map_var((* w).statics);  Var _x2c_gensym_literal_part_26 = Map_var((* w).hashes);  List _x2c_gensym_literal_part_27 =(* w).module ? cons(Array_var((* w).module -> markers), NULL) : NULL;  cons(_x2c_gensym_literal_part_20, cons(_x2c_gensym_literal_part_21, cons(_x2c_gensym_literal_part_22, cons(_x2c_gensym_literal_part_23, cons(_x2c_gensym_literal_part_24, cons(_x2c_gensym_literal_part_25, cons(_x2c_gensym_literal_part_26, _x2c_gensym_literal_part_27)))))));
+  Var _1038 = Compiler_var((* w).c);  Var _1039 = String_var((* w).path);  Var _1040 = String_var((* w).text);  Var _1041 = Map_var((* w).globs);  Var _1042 = Map_var(own);  Var _1043 = Map_var((* w).statics);  Var _1044 = Map_var((* w).hashes);  List _1045 =(* w).module ? cons(Array_var((* w).module -> markers), NULL) : NULL;  cons(_1038, cons(_1039, cons(_1040, cons(_1041, cons(_1042, cons(_1043, cons(_1044, _1045)))))));
 }
 )));
 }
@@ -3308,26 +3309,26 @@ Array_push((* w).c -> pending_inline_bodies, List_var(({
 static int f4_walk____produces(FileWalk * w){
   {
     Var part;
-    Array _x2c_gensym_macro_object_22 =(* w).parts;
-    int _x2c_gensym_macro_cursor_22 = 0;
-    Var _x2c_gensym_macro_cursor_output_19;
-    while(Array_try_next(_x2c_gensym_macro_object_22, &(_x2c_gensym_macro_cursor_22), &(_x2c_gensym_macro_cursor_output_19))){
-      part = _x2c_gensym_macro_cursor_output_19;
+    Array _178 =(* w).parts;
+    int _179 = 0;
+    Var _180;
+    while(Array_try_next(_178, &(_179), &(_180))){
+      part = _180;
       {
         if(! Var_is(part, 26720)) continue;
         {
           Var value;
-          Map _x2c_gensym_macro_object_21 = Var_map(part);
-          unsigned _x2c_gensym_macro_cursor_21 = 0;
-          Var _x2c_gensym_macro_cursor_output_17;
-          Var _x2c_gensym_macro_cursor_output_18;
-          while(Map_try_next(_x2c_gensym_macro_object_21, &(_x2c_gensym_macro_cursor_21), &(_x2c_gensym_macro_cursor_output_17), &(_x2c_gensym_macro_cursor_output_18))){
-            value = _x2c_gensym_macro_cursor_output_18;
+          Map _171 = Var_map(part);
+          unsigned _172 = 0;
+          Var _173;
+          Var _174;
+          while(Map_try_next(_171, &(_172), &(_173), &(_174))){
+            value = _174;
             {
-              Var _x2c_gensym_match_var_1 = value;
-              int _x2c_gensym_match_none_1 = ! Var_is(_x2c_gensym_match_var_1, 806120);
-              List _x2c_gensym_match_expr_2 = Var_list_payload(_x2c_gensym_match_var_1);
-              if(! _x2c_gensym_match_none_1){if(_x2c_gensym_match_expr_2 && Var_equal(_x2c_gensym_match_expr_2 -> car, _110 -> car)){
+              Var _1048 = value;
+              int _1047 = ! Var_is(_1048, 806120);
+              List _1046 = Var_list_payload(_1048);
+              if(! _1047){if(_1046 && Var_equal(_1046 -> car, __222 -> car)){
                 return 1;
               }
 
@@ -3353,11 +3354,11 @@ static void f4_walk____publish(FileWalk * w){
     Map metadata = _cache_map();
     String provider = Compiler_portable_path((* w).path);
     if((* w).c -> collection_native){
-      Map_setindex(metadata, List_var(_2), int_var(1));
+      Map_setindex(metadata, List_var(__114), int_var(1));
       Map_setindex((* w).c -> collection_native_files, String_var((* w).path), int_var(1));
     }
-    Map_setindex(metadata, List_var(cons(_32, cons(List_var(cons(_111, cons(String_var(provider), _93))), NULL))), List_var(({
-      Var _x2c_gensym_literal_part_28 = String_var(hash);  Var _x2c_gensym_literal_part_29 = List_var(_stored_dependencies((* w).dependencies));  cons(_112, cons(_x2c_gensym_literal_part_28, cons(_x2c_gensym_literal_part_29, NULL)));
+    Map_setindex(metadata, List_var(cons(__144, cons(List_var(cons(__223, cons(String_var(provider), __205))), NULL))), List_var(({
+      Var _1049 = String_var(hash);  Var _1050 = List_var(_stored_dependencies((* w).dependencies));  cons(__224, cons(_1049, cons(_1050, NULL)));
     }
     )));
     Array_push((* w).parts, Map_var(metadata));
@@ -3367,13 +3368,13 @@ static void f4_walk____publish(FileWalk * w){
   _retain_rows(parts);
   {
     String name, hash;
-    Map _x2c_gensym_macro_object_23 =(* w).hashes;
-    unsigned _x2c_gensym_macro_cursor_23 = 0;
-    Var _x2c_gensym_macro_cursor_output_20;
-    Var _x2c_gensym_macro_cursor_output_21;
-    while(Map_try_next(_x2c_gensym_macro_object_23, &(_x2c_gensym_macro_cursor_23), &(_x2c_gensym_macro_cursor_output_20), &(_x2c_gensym_macro_cursor_output_21))){
-      name = Var_as_string(_x2c_gensym_macro_cursor_output_20);
-      hash = Var_as_string(_x2c_gensym_macro_cursor_output_21);
+    Map _184 =(* w).hashes;
+    unsigned _185 = 0;
+    Var _186;
+    Var _187;
+    while(Map_try_next(_184, &(_185), &(_186), &(_187))){
+      name = Var_as_string(_186);
+      hash = Var_as_string(_187);
       {
         _retain(String_var(name));
         _retain(String_var(hash));
@@ -3385,7 +3386,7 @@ static void f4_walk____publish(FileWalk * w){
   List definitions = _sorted_names((* w).definitions);
   List roots = _interface_include_dirs((* w).c, (* w).path);
   List entry =({
-    Var _x2c_gensym_literal_part_30 = List_var(parts);  Var _x2c_gensym_literal_part_31 = String_var(hash);  Var _x2c_gensym_literal_part_32 = List_var(definitions);  Var _x2c_gensym_literal_part_33 = Map_var((* w).dependencies);  cons(_x2c_gensym_literal_part_30, cons(_x2c_gensym_literal_part_31, cons(_x2c_gensym_literal_part_32, cons(_x2c_gensym_literal_part_33, cons(List_var(roots), NULL)))));
+    Var _1051 = List_var(parts);  Var _1052 = String_var(hash);  Var _1053 = List_var(definitions);  Var _1054 = Map_var((* w).dependencies);  cons(_1051, cons(_1052, cons(_1053, cons(_1054, cons(List_var(roots), NULL)))));
   }
   );
   _require_retained(List_try_own(entry));
@@ -3416,20 +3417,20 @@ static void f4_walk____replay_included(Compiler c, Map globs, String path, Map v
         Cpp cpp =(Cpp) Var_pointer(Array_getindex(state, 0));
         Map macros = Cpp_exported_macros(cpp, Var_map_payload(Array_getindex(state, 1)));
         {
-          _x2c_gensym_defer_env_31 _x2c_gensym_macro_environment_31 ={
+          __65 _1060 ={
             0
           }
           ;
-          _x2c_gensym_macro_environment_31._x2c_gensym_defer_capture_56 =(const void *) & macros;
-          X2CCleanup _x2c_gensym_defer_record_34 ={
-            .fn = _x2c_gensym_defer_cleanup_34, .env = & _x2c_gensym_macro_environment_31
+          _1060._1055 =(const void *) & macros;
+          X2CCleanup _1059 ={
+            .fn = __66, .env = & _1060
           }
           ;
-          x2c_cleanup_push(& _x2c_gensym_defer_record_34);
+          x2c_cleanup_push(& _1059);
           {
             Cpp_merge_table(sink, macros);
           }
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_34);
+          x2c_cleanup_leave(& _1059);
         }
 
       }
@@ -3445,16 +3446,16 @@ static void f4_walk____replay_included(Compiler c, Map globs, String path, Map v
   Map initial = sink ? f4_walk____initial_macros(c, path, runtime, 0) : NULL;
   Cpp cpp = sink ? Cpp_new(Map_copy(initial)) : NULL;
   if(cpp) Map_setindex(visited, String_var(path), Array_var(({
-    Var _x2c_gensym_literal_part_34 = Var_new(3683441, (void *) cpp);  Array_update_n(Array_new(), 2, _x2c_gensym_literal_part_34, Map_var(initial));
+    Var _1058 = Var_new(3683441, (void *) cpp);  Array_update_n(Array_new(), 2, _1058, Map_var(initial));
   }
   )));
   {
     Var part;
-    List _x2c_gensym_macro_object_24 = parts;
-    List _x2c_gensym_macro_cursor_24 = _x2c_gensym_macro_object_24;
-    Var _x2c_gensym_macro_cursor_output_22;
-    while(List_try_next(_x2c_gensym_macro_object_24, &(_x2c_gensym_macro_cursor_24), &(_x2c_gensym_macro_cursor_output_22))){
-      part = _x2c_gensym_macro_cursor_output_22;
+    List _191 = parts;
+    List _192 = _191;
+    Var _193;
+    while(List_try_next(_191, &(_192), &(_193))){
+      part = _193;
       {
         if(Var_is(part, 26720) && ! cpp) _replay_package_imports(c, globs, Var_map_payload(part), exports);
         else if(Var_is_row(part, 11, 7, 1) &&(! cpp || ! Cpp_hidden(cpp))) f4_walk____replay_included(c, globs, Var_as_string(part), visited, exports, active, cpp, runtime);
@@ -3476,29 +3477,29 @@ static List f4_walk____syntax_effects(List entry){
   Array rows = Array_new();
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_26 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _201 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_26;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_26, &(_x2c_gensym_macro_item_26))){
-      part = _x2c_gensym_macro_item_26;
+    Var _202;
+    while(Iter_try_next(_201, &(_202))){
+      part = _202;
       if(Var_is(part, 26720)){
         Var key, value;
-        Map _x2c_gensym_macro_object_25 = Var_map(part);
-        unsigned _x2c_gensym_macro_cursor_25 = 0;
-        Var _x2c_gensym_macro_cursor_output_23;
-        Var _x2c_gensym_macro_cursor_output_24;
-        while(Map_try_next(_x2c_gensym_macro_object_25, &(_x2c_gensym_macro_cursor_25), &(_x2c_gensym_macro_cursor_output_23), &(_x2c_gensym_macro_cursor_output_24))){
-          key = _x2c_gensym_macro_cursor_output_23;
-          value = _x2c_gensym_macro_cursor_output_24;
+        Map _197 = Var_map(part);
+        unsigned _198 = 0;
+        Var _199;
+        Var _200;
+        while(Map_try_next(_197, &(_198), &(_199), &(_200))){
+          key = _199;
+          value = _200;
           {
-            Var _x2c_gensym_match_var_2 = key;
-            int _x2c_gensym_match_none_2 = ! Var_is(_x2c_gensym_match_var_2, 806120);
-            List _x2c_gensym_match_expr_3 = Var_list_payload(_x2c_gensym_match_var_2);
+            Var _1069 = key;
+            int _1062 = ! Var_is(_1069, 806120);
+            List _1061 = Var_list_payload(_1069);
             switch(0){
-              default: if(! _x2c_gensym_match_none_2){List _x2c_gensym_match_at_6, _x2c_gensym_match_at_7, _x2c_gensym_match_at_8, _x2c_gensym_match_at_9, _x2c_gensym_match_at_10, _x2c_gensym_match_at_11; Var x2c_match_value_0; if(_x2c_gensym_match_expr_3 && Var_equal(_x2c_gensym_match_expr_3 -> car, _119 -> car) &&(_x2c_gensym_match_at_6 = _x2c_gensym_match_expr_3 ->cdr) &&(Var_is(_x2c_gensym_match_at_6 -> car, 806120) &&(_x2c_gensym_match_at_7 = Var_list_payload(_x2c_gensym_match_at_6 -> car), 1)) && _x2c_gensym_match_at_7 && Var_equal(_x2c_gensym_match_at_7 -> car, Var_list_payload(_119 -> cdr -> car) -> car) &&(_x2c_gensym_match_at_8 = _x2c_gensym_match_at_7 ->cdr) &&(_x2c_gensym_match_at_9 = _x2c_gensym_match_at_8 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_9 ->car, 1) && !(_x2c_gensym_match_at_10 = _x2c_gensym_match_at_9 ->cdr) && !(_x2c_gensym_match_at_11 = _x2c_gensym_match_at_6 ->cdr)){{
-                Var position;  position = x2c_match_value_0;  Array_push(rows, List_var(cons(position, cons(value, NULL))));
+              default: if(! _1062){List _1063, _1064, _1065, _1066, _1067, _1068; Var _897; if(_1061 && Var_equal(_1061 -> car, __231 -> car) &&(_1063 = _1061 ->cdr) &&(Var_is(_1063 -> car, 806120) &&(_1064 = Var_list_payload(_1063 -> car), 1)) && _1064 && Var_equal(_1064 -> car, Var_list_payload(__231 -> cdr -> car) -> car) &&(_1065 = _1064 ->cdr) &&(_1066 = _1065 ->cdr) &&(_897 = _1066 ->car, 1) && !(_1067 = _1066 ->cdr) && !(_1068 = _1063 ->cdr)){{
+                Var position;  position = _897;  Array_push(rows, List_var(cons(position, cons(value, NULL))));
               }
               break;}}
             }
@@ -3513,8 +3514,8 @@ static List f4_walk____syntax_effects(List entry){
 
   }
   Array_sort(rows);  Array effects = Array_new(); {
-    List row;  Array _x2c_gensym_macro_object_27 = rows;  int _x2c_gensym_macro_cursor_27 = 0;  Var _x2c_gensym_macro_cursor_output_25;  while(Array_try_next(_x2c_gensym_macro_object_27, &(_x2c_gensym_macro_cursor_27), &(_x2c_gensym_macro_cursor_output_25))){
-      row = Var_list_payload(_x2c_gensym_macro_cursor_output_25);  Array_push(effects, List_cadr(row));
+    List row;  Array _209 = rows;  int _210 = 0;  Var _211;  while(Array_try_next(_209, &(_210), &(_211))){
+      row = Var_list_payload(_211);  Array_push(effects, List_cadr(row));
     }
 
   }
@@ -3522,24 +3523,24 @@ static List f4_walk____syntax_effects(List entry){
 }
 
 List Compiler_include_typedef_names(Compiler c, String target, int angle, Map seen){
-  if(! _init_guard_) _file_init_();  String path = SourceView_resolve_include(c -> sources, c -> include_dirs, Path_dirname(c -> filename), target, angle);  if(! String_truth(path) || ! Path_is_x2c_source(path)) return NULL;  Array names = Array_new();  f12_declarations____add_typedef_names(c, names, _canonical_path(path), seen);  return Array_list_free(names);
+  if(! __473) __474();  String path = SourceView_resolve_include(c -> sources, c -> include_dirs, Path_dirname(c -> filename), target, angle);  if(! String_truth(path) || ! Path_is_x2c_source(path)) return NULL;  Array names = Array_new();  f12_declarations____add_typedef_names(c, names, _canonical_path(path), seen);  return Array_list_free(names);
 }
 
 List Compiler_include_type_dependencies(Compiler c, String target, int angle, Map seen){
-  if(! _init_guard_) _file_init_();  String path = SourceView_resolve_include(c -> sources, c -> include_dirs, Path_dirname(c -> filename), target, angle);  if(! String_truth(path) || ! Path_is_x2c_source(path)) return NULL;  Map_setindex(seen, String_var(_canonical_path(c -> filename)), int_var(1));  Array types = Array_new();  f12_declarations____add_type_dependencies(c, types, _canonical_path(path), seen);  return Array_list_free(types);
+  if(! __473) __474();  String path = SourceView_resolve_include(c -> sources, c -> include_dirs, Path_dirname(c -> filename), target, angle);  if(! String_truth(path) || ! Path_is_x2c_source(path)) return NULL;  Map_setindex(seen, String_var(_canonical_path(c -> filename)), int_var(1));  Array types = Array_new();  f12_declarations____add_type_dependencies(c, types, _canonical_path(path), seen);  return Array_list_free(types);
 }
 
 void Compiler_include_function_declarations(Compiler c, String target, int angle, Map available){
-  if(! _init_guard_) _file_init_();  String path = SourceView_resolve_include(c -> sources, c -> include_dirs, Path_dirname(c -> filename), target, angle);  if(String_truth(path)) f12_declarations____add_function_declarations(c, _canonical_path(path), available);
+  if(! __473) __474();  String path = SourceView_resolve_include(c -> sources, c -> include_dirs, Path_dirname(c -> filename), target, angle);  if(String_truth(path)) f12_declarations____add_function_declarations(c, _canonical_path(path), available);
 }
 
 void Compiler_runtime_function_declarations(Compiler c, Map available){
-  if(! _init_guard_) _file_init_();  String path = _canonical_path(String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(_88), NULL))));  Var entry = Map_getindex(_process_cache(), String_var(path));  if(! Var_is_row(entry, 9, 7, 4)) return; {
-    Var part;  Iter _x2c_gensym_macro_iterator_28 = Var_iter(List_car(Var_list(entry)), &(struct Iter){
+  if(! __473) __474();  String path = _canonical_path(String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(__200), NULL))));  Var entry = Map_getindex(_process_cache(), String_var(path));  if(! Var_is_row(entry, 9, 7, 4)) return; {
+    Var part;  Iter _212 = Var_iter(List_car(Var_list(entry)), &(struct Iter){
       int_var(0)
     }
-    );  Var _x2c_gensym_macro_item_28;  while(Iter_try_next(_x2c_gensym_macro_iterator_28, &(_x2c_gensym_macro_item_28))){
-      part = _x2c_gensym_macro_item_28;  if(Var_is_row(part, 11, 7, 1)) f12_declarations____add_function_declarations(c, Var_as_string(part), available);
+    );  Var _213;  while(Iter_try_next(_212, &(_213))){
+      part = _213;  if(Var_is_row(part, 11, 7, 1)) f12_declarations____add_function_declarations(c, Var_as_string(part), available);
     }
 
   }
@@ -3547,24 +3548,24 @@ void Compiler_runtime_function_declarations(Compiler c, Map available){
 }
 
 List Compiler_header_declarations(Compiler c, String suffix){
-  if(! _init_guard_) _file_init_();  if(! String_truth(suffix) || ! String_len(suffix)) return NULL;  Map deps = Map_truth(c -> collected_deps) ? c -> collected_deps : c -> deps;  if(! Map_truth(deps)) return NULL;  Array matched = Array_new(); {
-    String path;  Var hash;  Map _x2c_gensym_macro_object_29 = deps;  unsigned _x2c_gensym_macro_cursor_29 = 0;  Var _x2c_gensym_macro_cursor_output_26;  Var _x2c_gensym_macro_cursor_output_27;  while(Map_try_next(_x2c_gensym_macro_object_29, &(_x2c_gensym_macro_cursor_29), &(_x2c_gensym_macro_cursor_output_26), &(_x2c_gensym_macro_cursor_output_27))){
-      path = Var_as_string(_x2c_gensym_macro_cursor_output_26);  hash = _x2c_gensym_macro_cursor_output_27; {
-        if(Var_is_row(hash, 11, 7, 1) && String_startswith(Var_as_string(hash), cons(String_var(_120), NULL))) continue;  if(f12_declarations____path_matches_suffix(path, suffix) && List_truth(_entry(c, path))) Array_push(matched, String_var(path));
+  if(! __473) __474();  if(! String_truth(suffix) || ! String_len(suffix)) return NULL;  Map deps = Map_truth(c -> collected_deps) ? c -> collected_deps : c -> deps;  if(! Map_truth(deps)) return NULL;  Array matched = Array_new(); {
+    String path;  Var hash;  Map _220 = deps;  unsigned _221 = 0;  Var _222;  Var _223;  while(Map_try_next(_220, &(_221), &(_222), &(_223))){
+      path = Var_as_string(_222);  hash = _223; {
+        if(Var_is_row(hash, 11, 7, 1) && String_startswith(Var_as_string(hash), cons(String_var(__232), NULL))) continue;  if(f12_declarations____path_matches_suffix(path, suffix) && List_truth(_entry(c, path))) Array_push(matched, String_var(path));
       }
 
     }
 
   }
   if(! Array_len(matched)) return NULL;  Array_sort(matched);  Map rows = Map_new(); {
-    String path;  Array _x2c_gensym_macro_object_30 = matched;  int _x2c_gensym_macro_cursor_30 = 0;  Var _x2c_gensym_macro_cursor_output_28;  while(Array_try_next(_x2c_gensym_macro_object_30, &(_x2c_gensym_macro_cursor_30), &(_x2c_gensym_macro_cursor_output_28))){
-      path = Var_as_string(_x2c_gensym_macro_cursor_output_28);  f12_declarations____collect_header_rows(c, path, rows);
+    String path;  Array _227 = matched;  int _228 = 0;  Var _229;  while(Array_try_next(_227, &(_228), &(_229))){
+      path = Var_as_string(_229);  f12_declarations____collect_header_rows(c, path, rows);
     }
 
   }
   Array ordered = Array_new(); {
-    Var row;  Map _x2c_gensym_macro_object_31 = rows;  unsigned _x2c_gensym_macro_cursor_31 = 0;  Var _x2c_gensym_macro_cursor_output_29;  Var _x2c_gensym_macro_cursor_output_30;  while(Map_try_next(_x2c_gensym_macro_object_31, &(_x2c_gensym_macro_cursor_31), &(_x2c_gensym_macro_cursor_output_29), &(_x2c_gensym_macro_cursor_output_30))){
-      row = _x2c_gensym_macro_cursor_output_30;  Array_push(ordered, row);
+    Var row;  Map _233 = rows;  unsigned _234 = 0;  Var _235;  Var _236;  while(Map_try_next(_233, &(_234), &(_235), &(_236))){
+      row = _236;  Array_push(ordered, row);
     }
 
   }
@@ -3572,23 +3573,23 @@ List Compiler_header_declarations(Compiler c, String suffix){
 }
 
 List Compiler_collected_names(String path){
-  if(! _init_guard_) _file_init_();  String canonical = _canonical_path(Compiler_absolute_home_path(path));  Var entry = Map_getindex(_process_cache(), String_var(canonical));  if(! Var_is_row(entry, 9, 7, 4)) return NULL;  Array names = Array_new(); {
-    Var part;  Iter _x2c_gensym_macro_iterator_33 = Var_iter(List_car(Var_list(entry)), &(struct Iter){
+  if(! __473) __474();  String canonical = _canonical_path(Compiler_absolute_home_path(path));  Var entry = Map_getindex(_process_cache(), String_var(canonical));  if(! Var_is_row(entry, 9, 7, 4)) return NULL;  Array names = Array_new(); {
+    Var part;  Iter _243 = Var_iter(List_car(Var_list(entry)), &(struct Iter){
       int_var(0)
     }
-    );  Var _x2c_gensym_macro_item_33;  while(Iter_try_next(_x2c_gensym_macro_iterator_33, &(_x2c_gensym_macro_item_33))){
-      part = _x2c_gensym_macro_item_33;  if(Var_is(part, 26720)){
-        Var key;  Iter _x2c_gensym_macro_iterator_32 = Map_keys(Var_map(part), &(struct Iter){
+    );  Var _244;  while(Iter_try_next(_243, &(_244))){
+      part = _244;  if(Var_is(part, 26720)){
+        Var key;  Iter _238 = Map_keys(Var_map(part), &(struct Iter){
           int_var(0)
         }
-        );  Var _x2c_gensym_macro_item_32;  while(Iter_try_next(_x2c_gensym_macro_iterator_32, &(_x2c_gensym_macro_item_32))){
-          key = _x2c_gensym_macro_item_32; {
-            Var _x2c_gensym_match_var_3 = key;  int _x2c_gensym_match_none_3 = ! Var_is(_x2c_gensym_match_var_3, 806120);  List _x2c_gensym_match_expr_4 = Var_list_payload(_x2c_gensym_match_var_3);  if(! _x2c_gensym_match_none_3){List _x2c_gensym_match_at_12; Var x2c_match_value_0; if(_x2c_gensym_match_expr_4 &&(x2c_match_value_0 = _x2c_gensym_match_expr_4 ->car, 1) && Var_is(_x2c_gensym_match_expr_4 -> car, 1318210446) && !(_x2c_gensym_match_at_12 = _x2c_gensym_match_expr_4 ->cdr)){
+        );  Var _239;  while(Iter_try_next(_238, &(_239))){
+          key = _239; {
+            Var _1073 = key;  int _1071 = ! Var_is(_1073, 806120);  List _1070 = Var_list_payload(_1073);  if(! _1071){List _1072; Var _897; if(_1070 &&(_897 = _1070 ->car, 1) && Var_is(_1070 -> car, 1318210446) && !(_1072 = _1070 ->cdr)){
               Var name;
-              name = x2c_match_value_0;
-              Var _x2c_gensym_match_value_0 = name;
+              name = _897;
+              Var _237 = name;
               {
-                String name = Var_as_string(_x2c_gensym_match_value_0);
+                String name = Var_as_string(_237);
                 Array_push(names, String_var(name));
               }
 
@@ -3611,23 +3612,23 @@ return Array_list_free(names);
 int Compiler_publishes_type_family(Compiler c, List family);
 
 int Compiler_publishes_typedef(Compiler c, String name){
-  if(! _init_guard_) _file_init_();
-  return Compiler_publishes_type_family(c, cons(_121, cons(String_var(name), NULL)));
+  if(! __473) __474();
+  return Compiler_publishes_type_family(c, cons(__233, cons(String_var(name), NULL)));
 }
 
 int Compiler_publishes_type_family(Compiler c, List family){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   List entry = _entry(c, _canonical_path(c -> filename));
   if(! List_truth(entry)) return 0;
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_34 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _248 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_34;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_34, &(_x2c_gensym_macro_item_34))){
-      part = _x2c_gensym_macro_item_34;
+    Var _249;
+    while(Iter_try_next(_248, &(_249))){
+      part = _249;
       if(Var_is(part, 26720) && Map_contains(Var_map(part), List_var(family))) return 1;
     }
 
@@ -3636,7 +3637,7 @@ int Compiler_publishes_type_family(Compiler c, List family){
 }
 
 Map Compiler_callable_symbols(Compiler c, List names){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   f12_declarations___Gathered view ={
     .symbols = Map_new(), .definitions = Map_new(), .visited = Map_new()
   }
@@ -3645,13 +3646,13 @@ Map Compiler_callable_symbols(Compiler c, List names){
   Map selected = Map_new();
   {
     Var key, value;
-    Map _x2c_gensym_macro_object_35 = view.symbols;
-    unsigned _x2c_gensym_macro_cursor_35 = 0;
-    Var _x2c_gensym_macro_cursor_output_31;
-    Var _x2c_gensym_macro_cursor_output_32;
-    while(Map_try_next(_x2c_gensym_macro_object_35, &(_x2c_gensym_macro_cursor_35), &(_x2c_gensym_macro_cursor_output_31), &(_x2c_gensym_macro_cursor_output_32))){
-      key = _x2c_gensym_macro_cursor_output_31;
-      value = _x2c_gensym_macro_cursor_output_32;
+    Map _256 = view.symbols;
+    unsigned _257 = 0;
+    Var _258;
+    Var _259;
+    while(Map_try_next(_256, &(_257), &(_258), &(_259))){
+      key = _258;
+      value = _259;
       {
         if(! Var_is_row(key, 9, 7, 4) || ! Var_is_row(value, 9, 7, 4)) continue;
         if(List_truth(_type_family(Var_list_payload(key)))){
@@ -3659,29 +3660,29 @@ Map Compiler_callable_symbols(Compiler c, List names){
           continue;
         }
         {
-          Var _x2c_gensym_match_var_4 = key;
-          int _x2c_gensym_match_none_4 = ! Var_is(_x2c_gensym_match_var_4, 806120);
-          List _x2c_gensym_match_expr_5 = Var_list_payload(_x2c_gensym_match_var_4);
+          Var _1081 = key;
+          int _1075 = ! Var_is(_1081, 806120);
+          List _1074 = Var_list_payload(_1081);
           switch(0){
-            default: if(! _x2c_gensym_match_none_4){List _x2c_gensym_match_at_13; Var x2c_match_value_0; if(_x2c_gensym_match_expr_5 &&(x2c_match_value_0 = _x2c_gensym_match_expr_5 ->car, 1) && !(_x2c_gensym_match_at_13 = _x2c_gensym_match_expr_5 ->cdr)){{
+            default: if(! _1075){List _1076; Var _897; if(_1074 &&(_897 = _1074 ->car, 1) && !(_1076 = _1074 ->cdr)){{
               Var name;
-              name = x2c_match_value_0;
-              if(List_contains(names, name) || Map_contains(view.symbols, List_var(cons(_121, cons(name, NULL))))) Map_setindex(selected, key, value);
+              name = _897;
+              if(List_contains(names, name) || Map_contains(view.symbols, List_var(cons(__233, cons(name, NULL))))) Map_setindex(selected, key, value);
             }
-            break;}} if(! _x2c_gensym_match_none_4){List _x2c_gensym_match_at_13, _x2c_gensym_match_at_14; Var x2c_match_value_0; if(_x2c_gensym_match_expr_5 && _x2c_gensym_match_expr_5 ->car.u64 == 9224497936762874636ULL &&(_x2c_gensym_match_at_13 = _x2c_gensym_match_expr_5 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_13 ->car, 1) && !(_x2c_gensym_match_at_14 = _x2c_gensym_match_at_13 ->cdr)){{
+            break;}} if(! _1075){List _1076, _1077; Var _897; if(_1074 && _1074 ->car.u64 == 9224497936762874636ULL &&(_1076 = _1074 ->cdr) &&(_897 = _1076 ->car, 1) && !(_1077 = _1076 ->cdr)){{
               Var name;
-              name = x2c_match_value_0;
+              name = _897;
               if(List_contains(names, name)) Map_setindex(selected, key, value);
             }
-            break;}} if(! _x2c_gensym_match_none_4){List _x2c_gensym_match_at_13, _x2c_gensym_match_at_14, _x2c_gensym_match_at_15, _x2c_gensym_match_at_16, _x2c_gensym_match_at_17; Var x2c_match_value_0; if(_x2c_gensym_match_expr_5 && Var_equal(_x2c_gensym_match_expr_5 -> car, _127 -> car) &&(_x2c_gensym_match_at_13 = _x2c_gensym_match_expr_5 ->cdr) &&(Var_is(_x2c_gensym_match_at_13 -> car, 806120) &&(_x2c_gensym_match_at_14 = Var_list_payload(_x2c_gensym_match_at_13 -> car), 1)) && _x2c_gensym_match_at_14 && _x2c_gensym_match_at_14 ->car.u64 == 9224501389877668198ULL &&(_x2c_gensym_match_at_15 = _x2c_gensym_match_at_14 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_15 ->car, 1) && !(_x2c_gensym_match_at_16 = _x2c_gensym_match_at_15 ->cdr) && !(_x2c_gensym_match_at_17 = _x2c_gensym_match_at_13 ->cdr)){{
+            break;}} if(! _1075){List _1076, _1077, _1078, _1079, _1080; Var _897; if(_1074 && Var_equal(_1074 -> car, __239 -> car) &&(_1076 = _1074 ->cdr) &&(Var_is(_1076 -> car, 806120) &&(_1077 = Var_list_payload(_1076 -> car), 1)) && _1077 && _1077 ->car.u64 == 9224501389877668198ULL &&(_1078 = _1077 ->cdr) &&(_897 = _1078 ->car, 1) && !(_1079 = _1078 ->cdr) && !(_1080 = _1076 ->cdr)){{
               Var name;
-              name = x2c_match_value_0;
+              name = _897;
               if(List_contains(names, name)) Map_setindex(selected, key, value);
             }
-            break;}} if(! _x2c_gensym_match_none_4){List _x2c_gensym_match_at_13, _x2c_gensym_match_at_14; Var x2c_match_value_0; if(_x2c_gensym_match_expr_5 &&(x2c_match_value_0 = _x2c_gensym_match_expr_5 ->car, 1) &&(_x2c_gensym_match_at_13 = _x2c_gensym_match_expr_5 ->cdr) && Var_equal(_x2c_gensym_match_at_13 -> car, _131 -> cdr -> car) && !(_x2c_gensym_match_at_14 = _x2c_gensym_match_at_13 ->cdr)){{
+            break;}} if(! _1075){List _1076, _1077; Var _897; if(_1074 &&(_897 = _1074 ->car, 1) &&(_1076 = _1074 ->cdr) && Var_equal(_1076 -> car, __243 -> cdr -> car) && !(_1077 = _1076 ->cdr)){{
               Var name;
-              name = x2c_match_value_0;
-              if(Map_contains(view.symbols, List_var(cons(_121, cons(name, NULL))))) Map_setindex(selected, key, value);
+              name = _897;
+              if(Map_contains(view.symbols, List_var(cons(__233, cons(name, NULL))))) Map_setindex(selected, key, value);
             }
             break;}}
           }
@@ -3699,7 +3700,7 @@ Map Compiler_callable_symbols(Compiler c, List names){
 Map Sym_unit_symbols(Sym);
 
 void Compiler_publish_inline_types(Compiler c, List ast){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   Map additions = f12_declarations____inline_type_dependencies(c, ast);
   if(! Map_len(additions)) return;
   String path = _canonical_path(c -> filename);
@@ -3709,11 +3710,11 @@ void Compiler_publish_inline_types(Compiler c, List ast){
 static List Type_list(Type);
 
 void Compiler_record_generated_symbol(Compiler c, String name, Type signature){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   Map contribution = f12_declarations____contribution(c -> filename);
   if(contribution == NULL) return;
-  List key = cons(String_var(name), NULL), marker_key = cons(String_var(_132), cons(String_var(name), NULL));
-  List marker = _134;
+  List key = cons(String_var(name), NULL), marker_key = cons(String_var(__244), cons(String_var(name), NULL));
+  List marker = __246;
   _require_retained(List_try_own(key));
   _require_retained(List_try_own(marker_key));
   _require_retained(List_try_own(marker));
@@ -3723,50 +3724,50 @@ void Compiler_record_generated_symbol(Compiler c, String name, Type signature){
 }
 
 void Compiler_record_conformance_rows(Compiler c, Map rows){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   Var cached = Map_getindex(_process_cache(), String_var(_canonical_path(c -> filename)));
   if(Var_is_void(cached)) return;
   Map contribution = NULL;
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_38 = Var_iter(List_car(Var_list(cached)), &(struct Iter){
+    Iter _274 = Var_iter(List_car(Var_list(cached)), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_38;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_38, &(_x2c_gensym_macro_item_38))){
-      part = _x2c_gensym_macro_item_38;
+    Var _275;
+    while(Iter_try_next(_274, &(_275))){
+      part = _275;
       {
         if(! Var_is(part, 26720)) continue;
         contribution = Var_map_payload(part);
         Array stale = Array_new();
-        const Array _x2c_gensym_macro_acquired_4 = stale;
+        const Array _260 = stale;
         {
-          _x2c_gensym_defer_env_32 _x2c_gensym_macro_environment_32 ={
+          __67 _1089 ={
             0
           }
           ;
-          _x2c_gensym_macro_environment_32._x2c_gensym_defer_capture_57 =(const void *) & _x2c_gensym_macro_acquired_4;
-          X2CCleanup _x2c_gensym_defer_record_35 ={
-            .fn = _x2c_gensym_defer_cleanup_35, .env = & _x2c_gensym_macro_environment_32
+          _1089._1085 =(const void *) & _260;
+          X2CCleanup _1088 ={
+            .fn = __68, .env = & _1089
           }
           ;
-          x2c_cleanup_push(& _x2c_gensym_defer_record_35);
+          x2c_cleanup_push(& _1088);
           {
             {
               Var key, value;
-              Map _x2c_gensym_macro_object_36 = contribution;
-              unsigned _x2c_gensym_macro_cursor_36 = 0;
-              Var _x2c_gensym_macro_cursor_output_33;
-              Var _x2c_gensym_macro_cursor_output_34;
-              while(Map_try_next(_x2c_gensym_macro_object_36, &(_x2c_gensym_macro_cursor_36), &(_x2c_gensym_macro_cursor_output_33), &(_x2c_gensym_macro_cursor_output_34))){
-                key = _x2c_gensym_macro_cursor_output_33;
-                value = _x2c_gensym_macro_cursor_output_34;
+              Map _264 = contribution;
+              unsigned _265 = 0;
+              Var _266;
+              Var _267;
+              while(Map_try_next(_264, &(_265), &(_266), &(_267))){
+                key = _266;
+                value = _267;
                 {
-                  Var _x2c_gensym_match_var_5 = value;
-                  int _x2c_gensym_match_none_5 = ! Var_is(_x2c_gensym_match_var_5, 806120);
-                  List _x2c_gensym_match_expr_6 = Var_list_payload(_x2c_gensym_match_var_5);
-                  if(! _x2c_gensym_match_none_5){if(_x2c_gensym_match_expr_6 && Var_equal(_x2c_gensym_match_expr_6 -> car, _136 -> car)){
+                  Var _1084 = value;
+                  int _1083 = ! Var_is(_1084, 806120);
+                  List _1082 = Var_list_payload(_1084);
+                  if(! _1083){if(_1082 && Var_equal(_1082 -> car, __248 -> car)){
                     Array_push(stale, key);
                   }
 
@@ -3779,18 +3780,18 @@ void Compiler_record_conformance_rows(Compiler c, Map rows){
           }
           {
             Var key;
-            Array _x2c_gensym_macro_object_37 = stale;
-            int _x2c_gensym_macro_cursor_37 = 0;
-            Var _x2c_gensym_macro_cursor_output_35;
-            while(Array_try_next(_x2c_gensym_macro_object_37, &(_x2c_gensym_macro_cursor_37), &(_x2c_gensym_macro_cursor_output_35))){
-              key = _x2c_gensym_macro_cursor_output_35;
+            Array _271 = stale;
+            int _272 = 0;
+            Var _273;
+            while(Array_try_next(_271, &(_272), &(_273))){
+              key = _273;
               Map_del(contribution, key);
             }
 
           }
 
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_35);
+        x2c_cleanup_leave(& _1088);
       }
 
     }
@@ -3801,13 +3802,13 @@ void Compiler_record_conformance_rows(Compiler c, Map rows){
 if(contribution == NULL) return;
 {
   List key, value;
-  Map _x2c_gensym_macro_object_39 = rows;
-  unsigned _x2c_gensym_macro_cursor_39 = 0;
-  Var _x2c_gensym_macro_cursor_output_36;
-  Var _x2c_gensym_macro_cursor_output_37;
-  while(Map_try_next(_x2c_gensym_macro_object_39, &(_x2c_gensym_macro_cursor_39), &(_x2c_gensym_macro_cursor_output_36), &(_x2c_gensym_macro_cursor_output_37))){
-    key = Var_list_payload(_x2c_gensym_macro_cursor_output_36);
-    value = Var_list_payload(_x2c_gensym_macro_cursor_output_37);
+  Map _282 = rows;
+  unsigned _283 = 0;
+  Var _284;
+  Var _285;
+  while(Map_try_next(_282, &(_283), &(_284), &(_285))){
+    key = Var_list_payload(_284);
+    value = Var_list_payload(_285);
     {
       _retain(List_var(key));
       _retain(List_var(value));
@@ -3820,51 +3821,51 @@ if(contribution == NULL) return;
 }
 
 List Compiler_declared_adoptions(Compiler c){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   Var cached = Map_getindex(_process_cache(), String_var(_canonical_path(c -> filename)));
   if(Var_is_void(cached)) return NULL;
   Array adoptions = Array_new();
-  const Array _x2c_gensym_macro_acquired_5 = adoptions;
+  const Array _286 = adoptions;
   {
-    _x2c_gensym_defer_env_33 _x2c_gensym_macro_environment_33 ={
+    __69 _1099 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_33._x2c_gensym_defer_capture_58 =(const void *) & _x2c_gensym_macro_acquired_5;
-    X2CCleanup _x2c_gensym_defer_record_36 ={
-      .fn = _x2c_gensym_defer_cleanup_36, .env = & _x2c_gensym_macro_environment_33
+    _1099._1093 =(const void *) & _286;
+    X2CCleanup _1096 ={
+      .fn = __70, .env = & _1099
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_36);
+    x2c_cleanup_push(& _1096);
     {
       {
         Var part;
-        Iter _x2c_gensym_macro_iterator_41 = Var_iter(List_car(Var_list(cached)), &(struct Iter){
+        Iter _294 = Var_iter(List_car(Var_list(cached)), &(struct Iter){
           int_var(0)
         }
         );
-        Var _x2c_gensym_macro_item_41;
-        while(Iter_try_next(_x2c_gensym_macro_iterator_41, &(_x2c_gensym_macro_item_41))){
-          part = _x2c_gensym_macro_item_41;
+        Var _295;
+        while(Iter_try_next(_294, &(_295))){
+          part = _295;
           if(Var_is(part, 26720)){
             Var value;
-            Map _x2c_gensym_macro_object_40 = Var_map(part);
-            unsigned _x2c_gensym_macro_cursor_40 = 0;
-            Var _x2c_gensym_macro_cursor_output_38;
-            Var _x2c_gensym_macro_cursor_output_39;
-            while(Map_try_next(_x2c_gensym_macro_object_40, &(_x2c_gensym_macro_cursor_40), &(_x2c_gensym_macro_cursor_output_38), &(_x2c_gensym_macro_cursor_output_39))){
-              value = _x2c_gensym_macro_cursor_output_39;
+            Map _290 = Var_map(part);
+            unsigned _291 = 0;
+            Var _292;
+            Var _293;
+            while(Map_try_next(_290, &(_291), &(_292), &(_293))){
+              value = _293;
               {
-                Var _x2c_gensym_match_var_6 = value;
-                int _x2c_gensym_match_none_6 = ! Var_is(_x2c_gensym_match_var_6, 806120);
-                List _x2c_gensym_match_expr_7 = Var_list_payload(_x2c_gensym_match_var_6);
-                switch(_x2c_gensym_match_expr_7 ? _x2c_gensym_match_expr_7 -> car.u64 : 0){
-                  case 9224497936764009512ULL : if(! _x2c_gensym_match_none_6){if(_x2c_gensym_match_expr_7 && _x2c_gensym_match_expr_7 ->car.u64 == 9224497936764009512ULL){Array_push(adoptions, value);
-                  break;}} default: if(! _x2c_gensym_match_none_6){if(_x2c_gensym_match_expr_7 && Var_equal(_x2c_gensym_match_expr_7 -> car, _138 -> car)){{
-                    List _x2c_gensym_return_value_13 = NULL;
+                Var _1092 = value;
+                int _1091 = ! Var_is(_1092, 806120);
+                List _1090 = Var_list_payload(_1092);
+                switch(_1090 ? _1090 -> car.u64 : 0){
+                  case 9224497936764009512ULL : if(! _1091){if(_1090 && _1090 ->car.u64 == 9224497936764009512ULL){Array_push(adoptions, value);
+                  break;}} default: if(! _1091){if(_1090 && Var_equal(_1090 -> car, __250 -> car)){{
+                    List _1097 = NULL;
                     {
-                      x2c_cleanup_leave(& _x2c_gensym_defer_record_36);
-                      return _x2c_gensym_return_value_13;
+                      x2c_cleanup_leave(& _1096);
+                      return _1097;
                     }
 
                   }
@@ -3881,16 +3882,16 @@ List Compiler_declared_adoptions(Compiler c){
 
       }
       {
-        List _x2c_gensym_return_value_14 = Array_list(adoptions);
+        List _1098 = Array_list(adoptions);
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_36);
-          return _x2c_gensym_return_value_14;
+          x2c_cleanup_leave(& _1096);
+          return _1098;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_36);
+    x2c_cleanup_leave(& _1096);
   }
 
 }
@@ -3901,40 +3902,40 @@ static void f12_declarations____add_typedef_names(Compiler c, Array names, Strin
   List entry = _entry(c, path);
   if(List_truth(entry)){
     Var part;
-    Iter _x2c_gensym_macro_iterator_43 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _307 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_43;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_43, &(_x2c_gensym_macro_item_43))){
-      part = _x2c_gensym_macro_item_43;
+    Var _308;
+    while(Iter_try_next(_307, &(_308))){
+      part = _308;
       {
-        List _x2c_gensym_match_expr_8 = cons(part, NULL);
+        List _1100 = cons(part, NULL);
         switch(0){
-          default:{List _x2c_gensym_match_at_18; Var x2c_match_value_0; if(_x2c_gensym_match_expr_8 &&(x2c_match_value_0 = _x2c_gensym_match_expr_8 ->car, 1) && Var_is(_x2c_gensym_match_expr_8 -> car, 26720) && !(_x2c_gensym_match_at_18 = _x2c_gensym_match_expr_8 ->cdr)){{
+          default:{List _1101; Var _897; if(_1100 &&(_897 = _1100 ->car, 1) && Var_is(_1100 -> car, 26720) && !(_1101 = _1100 ->cdr)){{
             Var rows;
-            rows = x2c_match_value_0;
+            rows = _897;
             {
-              Var _x2c_gensym_match_value_1 = rows;
+              Var _299 = rows;
               {
-                Map rows = Var_map_payload(_x2c_gensym_match_value_1);
+                Map rows = Var_map_payload(_299);
                 {
                   Var key;
-                  Iter _x2c_gensym_macro_iterator_42 = Map_keys(rows, &(struct Iter){
+                  Iter _301 = Map_keys(rows, &(struct Iter){
                     int_var(0)
                   }
                   );
-                  Var _x2c_gensym_macro_item_42;
-                  while(Iter_try_next(_x2c_gensym_macro_iterator_42, &(_x2c_gensym_macro_item_42))){
-                    key = _x2c_gensym_macro_item_42;
+                  Var _302;
+                  while(Iter_try_next(_301, &(_302))){
+                    key = _302;
                     {
-                      List _x2c_gensym_match_expr_9 = cons(key, NULL);
-                      {List _x2c_gensym_match_at_19, _x2c_gensym_match_at_20, _x2c_gensym_match_at_21, _x2c_gensym_match_at_22; Var x2c_match_value_0; if(_x2c_gensym_match_expr_9 &&(Var_is(_x2c_gensym_match_expr_9 -> car, 806120) &&(_x2c_gensym_match_at_19 = Var_list_payload(_x2c_gensym_match_expr_9 -> car), 1)) && _x2c_gensym_match_at_19 && _x2c_gensym_match_at_19 ->car.u64 == 9224497981422903628ULL &&(_x2c_gensym_match_at_20 = _x2c_gensym_match_at_19 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_20 ->car, 1) && Var_is(_x2c_gensym_match_at_20 -> car, 1318210446) && !(_x2c_gensym_match_at_21 = _x2c_gensym_match_at_20 ->cdr) && !(_x2c_gensym_match_at_22 = _x2c_gensym_match_expr_9 ->cdr)){
+                      List _1102 = cons(key, NULL);
+                      {List _1103, _1104, _1105, _1106; Var _897; if(_1102 &&(Var_is(_1102 -> car, 806120) &&(_1103 = Var_list_payload(_1102 -> car), 1)) && _1103 && _1103 ->car.u64 == 9224497981422903628ULL &&(_1104 = _1103 ->cdr) &&(_897 = _1104 ->car, 1) && Var_is(_1104 -> car, 1318210446) && !(_1105 = _1104 ->cdr) && !(_1106 = _1102 ->cdr)){
                         Var name;
-                        name = x2c_match_value_0;
-                        Var _x2c_gensym_match_value_2 = name;
+                        name = _897;
+                        Var _300 = name;
                         {
-                          String name = Var_as_string(_x2c_gensym_match_value_2);
+                          String name = Var_as_string(_300);
                           Array_push(names, String_var(name));
                         }
 
@@ -3953,13 +3954,13 @@ static void f12_declarations____add_typedef_names(Compiler c, Array names, Strin
           }
 
         }
-        break;}}{List _x2c_gensym_match_at_18; Var x2c_match_value_0; if(_x2c_gensym_match_expr_8 &&(x2c_match_value_0 = _x2c_gensym_match_expr_8 ->car, 1) && Var_is(_x2c_gensym_match_expr_8 -> car, 1318210446) && !(_x2c_gensym_match_at_18 = _x2c_gensym_match_expr_8 ->cdr)){{
+        break;}}{List _1101; Var _897; if(_1100 &&(_897 = _1100 ->car, 1) && Var_is(_1100 -> car, 1318210446) && !(_1101 = _1100 ->cdr)){{
           Var include;
-          include = x2c_match_value_0;
+          include = _897;
           {
-            Var _x2c_gensym_match_value_3 = include;
+            Var _306 = include;
             {
-              String include = Var_as_string(_x2c_gensym_match_value_3);
+              String include = Var_as_string(_306);
               f12_declarations____add_typedef_names(c, names, include, seen);
             }
 
@@ -3989,62 +3990,62 @@ static void f12_declarations____add_type_dependencies(Compiler c, Array types, S
   if(! List_truth(entry)) return;
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_45 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _325 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_45;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_45, &(_x2c_gensym_macro_item_45))){
-      part = _x2c_gensym_macro_item_45;
+    Var _326;
+    while(Iter_try_next(_325, &(_326))){
+      part = _326;
       {
-        List _x2c_gensym_match_expr_10 = cons(part, NULL);
+        List _1107 = cons(part, NULL);
         switch(0){
-          default:{List _x2c_gensym_match_at_23; Var x2c_match_value_0; if(_x2c_gensym_match_expr_10 &&(x2c_match_value_0 = _x2c_gensym_match_expr_10 ->car, 1) && Var_is(_x2c_gensym_match_expr_10 -> car, 26720) && !(_x2c_gensym_match_at_23 = _x2c_gensym_match_expr_10 ->cdr)){{
+          default:{List _1108; Var _897; if(_1107 &&(_897 = _1107 ->car, 1) && Var_is(_1107 -> car, 26720) && !(_1108 = _1107 ->cdr)){{
             Var rows;
-            rows = x2c_match_value_0;
+            rows = _897;
             {
-              Var _x2c_gensym_match_value_4 = rows;
+              Var _312 = rows;
               {
-                Map rows = Var_map_payload(_x2c_gensym_match_value_4);
+                Map rows = Var_map_payload(_312);
                 {
                   Var key, value;
-                  Map _x2c_gensym_macro_object_44 = rows;
-                  unsigned _x2c_gensym_macro_cursor_45 = 0;
-                  Var _x2c_gensym_macro_cursor_output_40;
-                  Var _x2c_gensym_macro_cursor_output_41;
-                  while(Map_try_next(_x2c_gensym_macro_object_44, &(_x2c_gensym_macro_cursor_45), &(_x2c_gensym_macro_cursor_output_40), &(_x2c_gensym_macro_cursor_output_41))){
-                    key = _x2c_gensym_macro_cursor_output_40;
-                    value = _x2c_gensym_macro_cursor_output_41;
+                  Map _320 = rows;
+                  unsigned _321 = 0;
+                  Var _322;
+                  Var _323;
+                  while(Map_try_next(_320, &(_321), &(_322), &(_323))){
+                    key = _322;
+                    value = _323;
                     {
                       if(! Var_is_row(value, 9, 7, 4) ||(! List_truth(_type_family(Var_list_payload(key))) && List_truth(List_cdr(Var_list(key))))) continue;
                       List item;
-                      Array _x2c_gensym_macro_pending_0 = Array_update_n(Array_new(), 1, value);
-                      const Array _x2c_gensym_macro_acquired_6 = _x2c_gensym_macro_pending_0;
+                      Array _313 = Array_update_n(Array_new(), 1, value);
+                      const Array _316 = _313;
                       {
-                        _x2c_gensym_defer_env_34 _x2c_gensym_macro_environment_34 ={
+                        __71 _1113 ={
                           0
                         }
                         ;
-                        _x2c_gensym_macro_environment_34._x2c_gensym_defer_capture_59 =(const void *) & _x2c_gensym_macro_acquired_6;
-                        X2CCleanup _x2c_gensym_defer_record_37 ={
-                          .fn = _x2c_gensym_defer_cleanup_37, .env = & _x2c_gensym_macro_environment_34
+                        _1113._1109 =(const void *) & _316;
+                        X2CCleanup _1112 ={
+                          .fn = __72, .env = & _1113
                         }
                         ;
-                        x2c_cleanup_push(& _x2c_gensym_defer_record_37);
+                        x2c_cleanup_push(& _1112);
                         {
-                          while(Array_len(_x2c_gensym_macro_pending_0)){
-                            Var _x2c_gensym_macro_current_0 = Array_take_last(_x2c_gensym_macro_pending_0);
-                            if(! Var_is_row(_x2c_gensym_macro_current_0, 9, 7, 4) || Var_is_nil(_x2c_gensym_macro_current_0)) continue;
-                            item = Var_list_payload(_x2c_gensym_macro_current_0);
+                          while(Array_len(_313)){
+                            Var _314 = Array_take_last(_313);
+                            if(! Var_is_row(_314, 9, 7, 4) || Var_is_nil(_314)) continue;
+                            item = Var_list_payload(_314);
                             {
                               Type base = Type_base_type(List_type(item));
                               if(Type_is_bare_typedef_name(base)) Array_push(types, List_var(base));
                             }
-                            for(List _x2c_gensym_macro_cursor_44 = item;  List_truth(_x2c_gensym_macro_cursor_44);  _x2c_gensym_macro_cursor_44 = List_cdr(_x2c_gensym_macro_cursor_44)) if(Var_is_row(List_car(_x2c_gensym_macro_cursor_44), 9, 7, 4)) Array_push(_x2c_gensym_macro_pending_0, List_car(_x2c_gensym_macro_cursor_44));
+                            for(List _315 = item;  List_truth(_315);  _315 = List_cdr(_315)) if(Var_is_row(List_car(_315), 9, 7, 4)) Array_push(_313, List_car(_315));
                           }
 
                         }
-                        x2c_cleanup_leave(& _x2c_gensym_defer_record_37);
+                        x2c_cleanup_leave(& _1112);
                       }
 
                     }
@@ -4058,13 +4059,13 @@ static void f12_declarations____add_type_dependencies(Compiler c, Array types, S
             }
 
           }
-          break;}}{List _x2c_gensym_match_at_23; Var x2c_match_value_0; if(_x2c_gensym_match_expr_10 &&(x2c_match_value_0 = _x2c_gensym_match_expr_10 ->car, 1) && Var_is(_x2c_gensym_match_expr_10 -> car, 1318210446) && !(_x2c_gensym_match_at_23 = _x2c_gensym_match_expr_10 ->cdr)){{
+          break;}}{List _1108; Var _897; if(_1107 &&(_897 = _1107 ->car, 1) && Var_is(_1107 -> car, 1318210446) && !(_1108 = _1107 ->cdr)){{
             Var include;
-            include = x2c_match_value_0;
+            include = _897;
             {
-              Var _x2c_gensym_match_value_5 = include;
+              Var _324 = include;
               {
-                String include = Var_as_string(_x2c_gensym_match_value_5);
+                String include = Var_as_string(_324);
                 f12_declarations____add_type_dependencies(c, types, include, seen);
               }
 
@@ -4084,12 +4085,12 @@ static void f12_declarations____add_type_dependencies(Compiler c, Array types, S
 
 static List _type_family(List key){
   {
-    List _x2c_gensym_match_expr_11 = key;
-    {List _x2c_gensym_match_at_24; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_11 &&(x2c_match_value_0 = _x2c_gensym_match_expr_11 ->car, 1) &&(_x2c_gensym_match_expr_11 ->car.u64 == 9224497981422903628ULL || _x2c_gensym_match_expr_11 ->car.u64 == 9224497938079852776ULL || _x2c_gensym_match_expr_11 ->car.u64 == 9224497936806595548ULL || _x2c_gensym_match_expr_11 ->car.u64 == 9224497936761976154ULL) &&(_x2c_gensym_match_at_24 = _x2c_gensym_match_expr_11 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_24 ->car, 1)){
+    List _1114 = key;
+    {List _1115; Var _897, _1116; if(_1114 &&(_897 = _1114 ->car, 1) &&(_1114 ->car.u64 == 9224497981422903628ULL || _1114 ->car.u64 == 9224497938079852776ULL || _1114 ->car.u64 == 9224497936806595548ULL || _1114 ->car.u64 == 9224497936761976154ULL) &&(_1115 = _1114 ->cdr) &&(_1116 = _1115 ->car, 1)){
       Var kind;
-      kind = x2c_match_value_0;
+      kind = _897;
       Var name;
-      name = x2c_match_value_1;
+      name = _1116;
       return cons(kind, cons(name, NULL));
     }
 
@@ -4105,12 +4106,12 @@ static void f12_declarations____add_function_declarations(Compiler c, String pat
   if(! Var_is_row(entry, 9, 7, 4)) return;
   {
     String name;
-    Array _x2c_gensym_macro_object_46 = f12_declarations____declared_functions(Var_list_payload(entry));
-    int _x2c_gensym_macro_cursor_47 = 0;
-    Var _x2c_gensym_macro_cursor_output_42;
-    while(Array_try_next(_x2c_gensym_macro_object_46, &(_x2c_gensym_macro_cursor_47), &(_x2c_gensym_macro_cursor_output_42))){
-      name = Var_as_string(_x2c_gensym_macro_cursor_output_42);
-      if(!(Map_contains(c -> meta_comptime, String_var(name))) && !(Map_contains(c -> project_meta, String_var(name)))) Map_setindex(available, List_var(cons(_139, cons(String_var(name), NULL))), int_var(1));
+    Array _333 = f12_declarations____declared_functions(Var_list_payload(entry));
+    int _334 = 0;
+    Var _335;
+    while(Array_try_next(_333, &(_334), &(_335))){
+      name = Var_as_string(_335);
+      if(!(Map_contains(c -> meta_comptime, String_var(name))) && !(Map_contains(c -> project_meta, String_var(name)))) Map_setindex(available, List_var(cons(__251, cons(String_var(name), NULL))), int_var(1));
     }
 
   }
@@ -4127,44 +4128,44 @@ static Array f12_declarations____declared_functions(List entry){
     Scope_push(& process_cache_scope);
     {
       {
-        X2CCleanup _x2c_gensym_defer_record_38 ={
-          .fn = _x2c_gensym_defer_cleanup_38, .env = 0
+        X2CCleanup _1122 ={
+          .fn = __73, .env = 0
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_38);
+        x2c_cleanup_push(& _1122);
         {
           {
             Array names = Array_new();
             {
               Var part;
-              Iter _x2c_gensym_macro_iterator_48 = Var_iter(List_car(entry), &(struct Iter){
+              Iter _344 = Var_iter(List_car(entry), &(struct Iter){
                 int_var(0)
               }
               );
-              Var _x2c_gensym_macro_item_48;
-              while(Iter_try_next(_x2c_gensym_macro_iterator_48, &(_x2c_gensym_macro_item_48))){
-                part = _x2c_gensym_macro_item_48;
+              Var _345;
+              while(Iter_try_next(_344, &(_345))){
+                part = _345;
                 {
                   if(! Var_is(part, 26720)) continue;
                   {
                     Var key, value;
-                    Map _x2c_gensym_macro_object_47 = Var_map(part);
-                    unsigned _x2c_gensym_macro_cursor_48 = 0;
-                    Var _x2c_gensym_macro_cursor_output_43;
-                    Var _x2c_gensym_macro_cursor_output_44;
-                    while(Map_try_next(_x2c_gensym_macro_object_47, &(_x2c_gensym_macro_cursor_48), &(_x2c_gensym_macro_cursor_output_43), &(_x2c_gensym_macro_cursor_output_44))){
-                      key = _x2c_gensym_macro_cursor_output_43;
-                      value = _x2c_gensym_macro_cursor_output_44;
+                    Map _340 = Var_map(part);
+                    unsigned _341 = 0;
+                    Var _342;
+                    Var _343;
+                    while(Map_try_next(_340, &(_341), &(_342), &(_343))){
+                      key = _342;
+                      value = _343;
                       {
-                        Var _x2c_gensym_match_var_7 = key;
-                        int _x2c_gensym_match_none_7 = ! Var_is(_x2c_gensym_match_var_7, 806120);
-                        List _x2c_gensym_match_expr_12 = Var_list_payload(_x2c_gensym_match_var_7);
-                        if(! _x2c_gensym_match_none_7){List _x2c_gensym_match_at_25; Var x2c_match_value_0; if(_x2c_gensym_match_expr_12 &&(x2c_match_value_0 = _x2c_gensym_match_expr_12 ->car, 1) && Var_is(_x2c_gensym_match_expr_12 -> car, 1318210446) && !(_x2c_gensym_match_at_25 = _x2c_gensym_match_expr_12 ->cdr)){
+                        Var _1121 = key;
+                        int _1119 = ! Var_is(_1121, 806120);
+                        List _1118 = Var_list_payload(_1121);
+                        if(! _1119){List _1120; Var _897; if(_1118 &&(_897 = _1118 ->car, 1) && Var_is(_1118 -> car, 1318210446) && !(_1120 = _1118 ->cdr)){
                           Var name;
-                          name = x2c_match_value_0;
-                          Var _x2c_gensym_match_value_6 = name;
+                          name = _897;
+                          Var _336 = name;
                           {
-                            String name = Var_as_string(_x2c_gensym_match_value_6);
+                            String name = Var_as_string(_336);
                             if(Var_is_row(value, 9, 7, 4)) if(Type_is_function(List_type(Var_list(value)))) Array_push(names, String_var(name));
                           }
 
@@ -4185,10 +4186,10 @@ static Array f12_declarations____declared_functions(List entry){
           }
           Map_setindex(declared_functions, List_var(entry), Array_var(names));
           {
-            Array _x2c_gensym_return_value_15 = names;
+            Array _1123 = names;
             {
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_38);
-              return _x2c_gensym_return_value_15;
+              x2c_cleanup_leave(& _1122);
+              return _1123;
             }
 
           }
@@ -4196,7 +4197,7 @@ static Array f12_declarations____declared_functions(List entry){
         }
 
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_38);
+      x2c_cleanup_leave(& _1122);
     }
 
   }
@@ -4211,26 +4212,26 @@ static void f12_declarations____gather_declarations(Compiler c, String path, f12
   if(! List_truth(entry)) return;
   {
     String name;
-    Iter _x2c_gensym_macro_iterator_49 = Var_iter(List_caddr(entry), &(struct Iter){
+    Iter _349 = Var_iter(List_caddr(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_49;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_49, &(_x2c_gensym_macro_item_49))){
-      name = Var_as_string(_x2c_gensym_macro_item_49);
+    Var _350;
+    while(Iter_try_next(_349, &(_350))){
+      name = Var_as_string(_350);
       Map_setindex((* into).definitions, String_var(name), int_var(1));
     }
 
   }
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_50 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _354 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_50;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_50, &(_x2c_gensym_macro_item_50))){
-      part = _x2c_gensym_macro_item_50;
+    Var _355;
+    while(Iter_try_next(_354, &(_355))){
+      part = _355;
       {
         if(Var_is(part, 26720)) Map_merge((* into).symbols, Var_map_payload(part));
         else if(Var_is_row(part, 11, 7, 1)) f12_declarations____gather_declarations(c, Var_as_string(part), &((* into)));
@@ -4257,83 +4258,83 @@ String Ast_binding_spelling(List);
 static Map f12_declarations____inline_type_dependencies(Compiler c, List ast){
   Map rows = Map_new();
   List function;
-  Array _x2c_gensym_macro_pending_2 = Array_update_n(Array_new(), 1, List_var(ast));
-  const Array _x2c_gensym_macro_acquired_8 = _x2c_gensym_macro_pending_2;
+  Array _374 = Array_update_n(Array_new(), 1, List_var(ast));
+  const Array _377 = _374;
   {
-    _x2c_gensym_defer_env_35 _x2c_gensym_macro_environment_36 ={
+    __74 _1160 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_36._x2c_gensym_defer_capture_60 =(const void *) & _x2c_gensym_macro_acquired_8;
-    X2CCleanup _x2c_gensym_defer_record_39 ={
-      .fn = _x2c_gensym_defer_cleanup_39, .env = & _x2c_gensym_macro_environment_36
+    _1160._1124 =(const void *) & _377;
+    X2CCleanup _1156 ={
+      .fn = __75, .env = & _1160
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_39);
+    x2c_cleanup_push(& _1156);
     {
-      while(Array_len(_x2c_gensym_macro_pending_2)){
-        Var _x2c_gensym_macro_current_2 = Array_take_last(_x2c_gensym_macro_pending_2);
-        if(! Var_is_row(_x2c_gensym_macro_current_2, 9, 7, 4) || Var_is_nil(_x2c_gensym_macro_current_2)) continue;
-        function = Var_list_payload(_x2c_gensym_macro_current_2);
+      while(Array_len(_374)){
+        Var _375 = Array_take_last(_374);
+        if(! Var_is_row(_375, 9, 7, 4) || Var_is_nil(_375)) continue;
+        function = Var_list_payload(_375);
         {
           {
-            List _x2c_gensym_match_expr_13 = function;
-            {List _x2c_gensym_match_at_26, _x2c_gensym_match_at_27, _x2c_gensym_match_at_28, _x2c_gensym_match_at_29, _x2c_gensym_match_at_30, _x2c_gensym_match_at_31, _x2c_gensym_match_at_32, _x2c_gensym_match_at_33; Var x2c_match_value_0, x2c_match_value_1, x2c_match_value_2; if(_x2c_gensym_match_expr_13 && _x2c_gensym_match_expr_13 ->car.u64 == 9224498395122781148ULL &&(_x2c_gensym_match_at_26 = _x2c_gensym_match_expr_13 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_26 ->car, 1) &&(_x2c_gensym_match_at_27 = _x2c_gensym_match_at_26 ->cdr) &&(Var_is(_x2c_gensym_match_at_27 -> car, 806120) &&(_x2c_gensym_match_at_28 = Var_list_payload(_x2c_gensym_match_at_27 -> car), 1)) && _x2c_gensym_match_at_28 && _x2c_gensym_match_at_28 ->car.u64 == 9224497936761768840ULL &&(_x2c_gensym_match_at_29 = _x2c_gensym_match_at_28 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_29 ->car, 1) &&(_x2c_gensym_match_at_30 = _x2c_gensym_match_at_29 ->cdr) && !(_x2c_gensym_match_at_31 = _x2c_gensym_match_at_30 ->cdr) &&(_x2c_gensym_match_at_32 = _x2c_gensym_match_at_27 ->cdr) &&(x2c_match_value_2 = _x2c_gensym_match_at_32 ->car, 1) && !(_x2c_gensym_match_at_33 = _x2c_gensym_match_at_32 ->cdr)){
+            List _1127 = function;
+            {List _1128, _1129, _1130, _1131, _1132, _1133, _1134, _1135; Var _897, _1116, _1136; if(_1127 && _1127 ->car.u64 == 9224498395122781148ULL &&(_1128 = _1127 ->cdr) &&(_897 = _1128 ->car, 1) &&(_1129 = _1128 ->cdr) &&(Var_is(_1129 -> car, 806120) &&(_1130 = Var_list_payload(_1129 -> car), 1)) && _1130 && _1130 ->car.u64 == 9224497936761768840ULL &&(_1131 = _1130 ->cdr) &&(_1116 = _1131 ->car, 1) &&(_1132 = _1131 ->cdr) && !(_1133 = _1132 ->cdr) &&(_1134 = _1129 ->cdr) &&(_1136 = _1134 ->car, 1) && !(_1135 = _1134 ->cdr)){
               Var base;
-              base = x2c_match_value_0;
+              base = _897;
               Var binding;
-              binding = x2c_match_value_1;
+              binding = _1116;
               Var body;
-              body = x2c_match_value_2;
+              body = _1136;
               {
                 Type type = Var_type(base);
                 if(! Type_is_inline(type) || Type_is_static(type)) continue;
                 Map types = Map_new();
                 List node;
-                Array _x2c_gensym_macro_pending_1 = Array_update_n(Array_new(), 1, body);
-                const Array _x2c_gensym_macro_acquired_7 = _x2c_gensym_macro_pending_1;
+                Array _365 = Array_update_n(Array_new(), 1, body);
+                const Array _368 = _365;
                 {
-                  _x2c_gensym_defer_env_36 _x2c_gensym_macro_environment_35 ={
+                  __76 _1158 ={
                     0
                   }
                   ;
-                  _x2c_gensym_macro_environment_35._x2c_gensym_defer_capture_61 =(const void *) & _x2c_gensym_macro_acquired_7;
-                  X2CCleanup _x2c_gensym_defer_record_40 ={
-                    .fn = _x2c_gensym_defer_cleanup_40, .env = & _x2c_gensym_macro_environment_35
+                  _1158._1137 =(const void *) & _368;
+                  X2CCleanup _1157 ={
+                    .fn = __77, .env = & _1158
                   }
                   ;
-                  x2c_cleanup_push(& _x2c_gensym_defer_record_40);
+                  x2c_cleanup_push(& _1157);
                   {
-                    while(Array_len(_x2c_gensym_macro_pending_1)){
-                      Var _x2c_gensym_macro_current_1 = Array_take_last(_x2c_gensym_macro_pending_1);
-                      if(! Var_is_row(_x2c_gensym_macro_current_1, 9, 7, 4) || Var_is_nil(_x2c_gensym_macro_current_1)) continue;
-                      node = Var_list_payload(_x2c_gensym_macro_current_1);
+                    while(Array_len(_365)){
+                      Var _366 = Array_take_last(_365);
+                      if(! Var_is_row(_366, 9, 7, 4) || Var_is_nil(_366)) continue;
+                      node = Var_list_payload(_366);
                       {
                         {
-                          List _x2c_gensym_match_expr_14 = node;
-                          switch(_x2c_gensym_match_expr_14 ? _x2c_gensym_match_expr_14 -> car.u64 : 0){
-                            case 9224497936761996324ULL :{List _x2c_gensym_match_at_34, _x2c_gensym_match_at_35, _x2c_gensym_match_at_36; Var x2c_match_value_0; if(_x2c_gensym_match_expr_14 && _x2c_gensym_match_expr_14 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_34 = _x2c_gensym_match_expr_14 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_34 ->car, 1) &&(_x2c_gensym_match_at_35 = _x2c_gensym_match_at_34 ->cdr) && !(_x2c_gensym_match_at_36 = _x2c_gensym_match_at_35 ->cdr)){{
+                          List _1140 = node;
+                          switch(_1140 ? _1140 -> car.u64 : 0){
+                            case 9224497936761996324ULL :{List _1141, _1142, _1143; Var _897; if(_1140 && _1140 ->car.u64 == 9224497936761996324ULL &&(_1141 = _1140 ->cdr) &&(_897 = _1141 ->car, 1) &&(_1142 = _1141 ->cdr) && !(_1143 = _1142 ->cdr)){{
                               Var type;
-                              type = x2c_match_value_0;
+                              type = _897;
                               if(Var_truth(type)) Map_setindex(types, type, int_var(1));
                             }
-                            break;}} default:{List _x2c_gensym_match_at_34, _x2c_gensym_match_at_35, _x2c_gensym_match_at_36, _x2c_gensym_match_at_37, _x2c_gensym_match_at_38; Var x2c_match_value_0, x2c_match_value_1; List x2c_match_list_2; if(_x2c_gensym_match_expr_14 &&(x2c_match_value_0 = _x2c_gensym_match_expr_14 ->car, 1) &&(_x2c_gensym_match_expr_14 ->car.u64 == 9224497945694178442ULL || _x2c_gensym_match_expr_14 ->car.u64 == 9224497936761891032ULL || _x2c_gensym_match_expr_14 ->car.u64 == 9224497981422903628ULL) &&(_x2c_gensym_match_at_34 = _x2c_gensym_match_expr_14 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_34 ->car, 1) &&(_x2c_gensym_match_at_35 = _x2c_gensym_match_at_34 ->cdr) &&(Var_is(_x2c_gensym_match_at_35 -> car, 806120) &&(_x2c_gensym_match_at_36 = Var_list_payload(_x2c_gensym_match_at_35 -> car), 1)) && _x2c_gensym_match_at_36 && _x2c_gensym_match_at_36 ->car.u64 == 9224498094476456422ULL &&(_x2c_gensym_match_at_37 = _x2c_gensym_match_at_36 ->cdr, 1) &&(x2c_match_list_2 = _x2c_gensym_match_at_37, 1) && !(_x2c_gensym_match_at_38 = _x2c_gensym_match_at_35 ->cdr)){{
+                            break;}} default:{List _1141, _1142, _1143, _1144, _1145; Var _897, _1116; List _1136; if(_1140 &&(_897 = _1140 ->car, 1) &&(_1140 ->car.u64 == 9224497945694178442ULL || _1140 ->car.u64 == 9224497936761891032ULL || _1140 ->car.u64 == 9224497981422903628ULL) &&(_1141 = _1140 ->cdr) &&(_1116 = _1141 ->car, 1) &&(_1142 = _1141 ->cdr) &&(Var_is(_1142 -> car, 806120) &&(_1143 = Var_list_payload(_1142 -> car), 1)) && _1143 && _1143 ->car.u64 == 9224498094476456422ULL &&(_1144 = _1143 ->cdr, 1) &&(_1136 = _1144, 1) && !(_1145 = _1142 ->cdr)){{
                               Var tag;
-                              tag = x2c_match_value_0;
+                              tag = _897;
                               Var base;
-                              base = x2c_match_value_1;
+                              base = _1116;
                               List bindings;
-                              bindings = x2c_match_list_2;
+                              bindings = _1136;
                               {
                                 List binding;
-                                List _x2c_gensym_macro_object_51 = bindings;
-                                List _x2c_gensym_macro_cursor_52 = _x2c_gensym_macro_object_51;
-                                Var _x2c_gensym_macro_cursor_output_45;
-                                while(List_try_next(_x2c_gensym_macro_object_51, &(_x2c_gensym_macro_cursor_52), &(_x2c_gensym_macro_cursor_output_45))){
-                                  binding = Var_list_payload(_x2c_gensym_macro_cursor_output_45);
+                                List _362 = bindings;
+                                List _363 = _362;
+                                Var _364;
+                                while(List_try_next(_362, &(_363), &(_364))){
+                                  binding = Var_list_payload(_364);
                                   {
                                     Type type = List_type_from_ast(({
-                                      Var _x2c_gensym_literal_part_35 = base;  Var _x2c_gensym_literal_part_36 = List_var(cons(_140, cons(List_var(binding), NULL)));  cons(_141, cons(_x2c_gensym_literal_part_35, cons(_x2c_gensym_literal_part_36, NULL)));
+                                      Var _1149 = base;  Var _1150 = List_var(cons(__252, cons(List_var(binding), NULL)));  cons(__253, cons(_1149, cons(_1150, NULL)));
                                     }
                                     ));
                                     if(List_truth(Type_list(type))) Map_setindex(types, List_var(type), int_var(1));
@@ -4344,14 +4345,14 @@ static Map f12_declarations____inline_type_dependencies(Compiler c, List ast){
                               }
 
                             }
-                            break;}}{List _x2c_gensym_match_at_34, _x2c_gensym_match_at_35, _x2c_gensym_match_at_36; Var x2c_match_value_0; if(_x2c_gensym_match_expr_14 && _x2c_gensym_match_expr_14 ->car.u64 == 9224498980881540044ULL &&(_x2c_gensym_match_at_34 = _x2c_gensym_match_expr_14 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_34 ->car, 1) &&(_x2c_gensym_match_at_35 = _x2c_gensym_match_at_34 ->cdr) && !(_x2c_gensym_match_at_36 = _x2c_gensym_match_at_35 ->cdr)){{
+                            break;}}{List _1141, _1142, _1143; Var _897; if(_1140 && _1140 ->car.u64 == 9224498980881540044ULL &&(_1141 = _1140 ->cdr) &&(_897 = _1141 ->car, 1) &&(_1142 = _1141 ->cdr) && !(_1143 = _1142 ->cdr)){{
                               Var type;
-                              type = x2c_match_value_0;
+                              type = _897;
                               Map_setindex(types, type, int_var(1));
                             }
-                            break;}}{List _x2c_gensym_match_at_34, _x2c_gensym_match_at_35, _x2c_gensym_match_at_36, _x2c_gensym_match_at_37, _x2c_gensym_match_at_38, _x2c_gensym_match_at_39, _x2c_gensym_match_at_40, _x2c_gensym_match_at_41; Var x2c_match_value_0; if(_x2c_gensym_match_expr_14 && _x2c_gensym_match_expr_14 ->car.u64 == 9224497936761619424ULL &&(_x2c_gensym_match_at_34 = _x2c_gensym_match_expr_14 ->cdr) &&(_x2c_gensym_match_at_34 ->car.u64 == 9224497936761618525ULL || _x2c_gensym_match_at_34 ->car.u64 == 9224497936761630077ULL) &&(_x2c_gensym_match_at_35 = _x2c_gensym_match_at_34 ->cdr) &&(Var_is(_x2c_gensym_match_at_35 -> car, 806120) &&(_x2c_gensym_match_at_36 = Var_list_payload(_x2c_gensym_match_at_35 -> car), 1)) && _x2c_gensym_match_at_36 && _x2c_gensym_match_at_36 ->car.u64 == 9224497936761996324ULL &&(_x2c_gensym_match_at_37 = _x2c_gensym_match_at_36 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_37 ->car, 1) &&(_x2c_gensym_match_at_38 = _x2c_gensym_match_at_37 ->cdr) && !(_x2c_gensym_match_at_39 = _x2c_gensym_match_at_38 ->cdr) &&(_x2c_gensym_match_at_40 = _x2c_gensym_match_at_35 ->cdr) && !(_x2c_gensym_match_at_41 = _x2c_gensym_match_at_40 ->cdr)){{
+                            break;}}{List _1141, _1142, _1143, _1144, _1145, _1146, _1147, _1148; Var _897; if(_1140 && _1140 ->car.u64 == 9224497936761619424ULL &&(_1141 = _1140 ->cdr) &&(_1141 ->car.u64 == 9224497936761618525ULL || _1141 ->car.u64 == 9224497936761630077ULL) &&(_1142 = _1141 ->cdr) &&(Var_is(_1142 -> car, 806120) &&(_1143 = Var_list_payload(_1142 -> car), 1)) && _1143 && _1143 ->car.u64 == 9224497936761996324ULL &&(_1144 = _1143 ->cdr) &&(_897 = _1144 ->car, 1) &&(_1145 = _1144 ->cdr) && !(_1146 = _1145 ->cdr) &&(_1147 = _1142 ->cdr) && !(_1148 = _1147 ->cdr)){{
                               Var receiver;
-                              receiver = x2c_match_value_0;
+                              receiver = _897;
                               {
                                 Type aggregate = Sym_aggregate_of(c -> sym, Var_type(receiver));
                                 if(List_truth(Type_list(aggregate))) Map_setindex(types, List_var(aggregate), int_var(1));
@@ -4364,38 +4365,38 @@ static Map f12_declarations____inline_type_dependencies(Compiler c, List ast){
                         }
 
                       }
-                      for(List _x2c_gensym_macro_cursor_53 = node;  List_truth(_x2c_gensym_macro_cursor_53);  _x2c_gensym_macro_cursor_53 = List_cdr(_x2c_gensym_macro_cursor_53)) if(Var_is_row(List_car(_x2c_gensym_macro_cursor_53), 9, 7, 4)) Array_push(_x2c_gensym_macro_pending_1, List_car(_x2c_gensym_macro_cursor_53));
+                      for(List _367 = node;  List_truth(_367);  _367 = List_cdr(_367)) if(Var_is_row(List_car(_367), 9, 7, 4)) Array_push(_365, List_car(_367));
                     }
                     Array ordered = Array_new();
                     {
                       Type type;
-                      Iter _x2c_gensym_macro_iterator_52 = Map_keys(types, &(struct Iter){
+                      Iter _369 = Map_keys(types, &(struct Iter){
                         int_var(0)
                       }
                       );
-                      Var _x2c_gensym_macro_item_52;
-                      while(Iter_try_next(_x2c_gensym_macro_iterator_52, &(_x2c_gensym_macro_item_52))){
-                        type = Var_type(_x2c_gensym_macro_item_52);
+                      Var _370;
+                      while(Iter_try_next(_369, &(_370))){
+                        type = Var_type(_370);
                         Array_push(ordered, List_var(type));
                       }
 
                     }
                     String path = Compiler_portable_path(Path_absolute(c -> filename));
                     String name = Ast_binding_spelling(Var_list_payload(binding));
-                    Map_setindex(rows, List_var(cons(_32, cons(List_var(({
-                      Var _x2c_gensym_literal_part_37 = String_var(path);  Var _x2c_gensym_literal_part_38 = int_var(- 1);  cons(_142, cons(_x2c_gensym_literal_part_37, cons(_x2c_gensym_literal_part_38, cons(String_var(name), NULL))));
+                    Map_setindex(rows, List_var(cons(__144, cons(List_var(({
+                      Var _1151 = String_var(path);  Var _1152 = int_var(- 1);  cons(__254, cons(_1151, cons(_1152, cons(String_var(name), NULL))));
                     }
                     )), NULL))), List_var(({
-                      Var _x2c_gensym_literal_part_39 = String_var(name);  Var _x2c_gensym_literal_part_40 = List_var(Array_list_free(Array_sort(ordered)));  cons(_142, cons(_x2c_gensym_literal_part_39, cons(_x2c_gensym_literal_part_40, NULL)));
+                      Var _1153 = String_var(name);  Var _1154 = List_var(Array_list_free(Array_sort(ordered)));  cons(__254, cons(_1153, cons(_1154, NULL)));
                     }
                     )));
                     {
-                      x2c_cleanup_leave(& _x2c_gensym_defer_record_40);
+                      x2c_cleanup_leave(& _1157);
                       continue;
                     }
 
                   }
-                  x2c_cleanup_leave(& _x2c_gensym_defer_record_40);
+                  x2c_cleanup_leave(& _1157);
                 }
 
               }
@@ -4406,9 +4407,9 @@ static Map f12_declarations____inline_type_dependencies(Compiler c, List ast){
 
         }
         {
-          List _x2c_gensym_match_expr_15 = function;
-          switch(_x2c_gensym_match_expr_15 ? _x2c_gensym_match_expr_15 -> car.u64 : 0){
-            case 9224497936761657698ULL : case 9224497936761618536ULL : case 9224604176233107658ULL :{if(_x2c_gensym_match_expr_15 &&(_x2c_gensym_match_expr_15 ->car.u64 == 9224497936761657698ULL || _x2c_gensym_match_expr_15 ->car.u64 == 9224497936761618536ULL || _x2c_gensym_match_expr_15 ->car.u64 == 9224604176233107658ULL)){;
+          List _1155 = function;
+          switch(_1155 ? _1155 -> car.u64 : 0){
+            case 9224497936761657698ULL : case 9224497936761618536ULL : case 9224604176233107658ULL :{if(_1155 &&(_1155 ->car.u64 == 9224497936761657698ULL || _1155 ->car.u64 == 9224497936761618536ULL || _1155 ->car.u64 == 9224604176233107658ULL)){;
             break;}} default:{if(Var_is(List_car(function), 1328354264)) continue;
             break;}
           }
@@ -4416,19 +4417,19 @@ static Map f12_declarations____inline_type_dependencies(Compiler c, List ast){
         }
 
       }
-      for(List _x2c_gensym_macro_cursor_55 = function;  List_truth(_x2c_gensym_macro_cursor_55);  _x2c_gensym_macro_cursor_55 = List_cdr(_x2c_gensym_macro_cursor_55)) if(Var_is_row(List_car(_x2c_gensym_macro_cursor_55), 9, 7, 4)) Array_push(_x2c_gensym_macro_pending_2, List_car(_x2c_gensym_macro_cursor_55));
+      for(List _376 = function;  List_truth(_376);  _376 = List_cdr(_376)) if(Var_is_row(List_car(_376), 9, 7, 4)) Array_push(_374, List_car(_376));
     }
     {
-      Map _x2c_gensym_return_value_16 = rows;
+      Map _1159 = rows;
       {
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_39);
-        return _x2c_gensym_return_value_16;
+        x2c_cleanup_leave(& _1156);
+        return _1159;
       }
 
     }
 
   }
-  x2c_cleanup_leave(& _x2c_gensym_defer_record_39);
+  x2c_cleanup_leave(& _1156);
 }
 }
 
@@ -4439,12 +4440,12 @@ static void f12_declarations____publish_inline_dependencies(Compiler c, String p
   Map needed = Map_new();
   {
     List value;
-    Map _x2c_gensym_macro_object_53 = additions;
-    unsigned _x2c_gensym_macro_cursor_56 = 0;
-    Var _x2c_gensym_macro_cursor_output_46;
-    Var _x2c_gensym_macro_cursor_output_47;
-    while(Map_try_next(_x2c_gensym_macro_object_53, &(_x2c_gensym_macro_cursor_56), &(_x2c_gensym_macro_cursor_output_46), &(_x2c_gensym_macro_cursor_output_47))){
-      value = Var_list_payload(_x2c_gensym_macro_cursor_output_47);
+    Map _381 = additions;
+    unsigned _382 = 0;
+    Var _383;
+    Var _384;
+    while(Map_try_next(_381, &(_382), &(_383), &(_384))){
+      value = Var_list_payload(_384);
       _needed_types(value, all, needed);
     }
 
@@ -4453,22 +4454,22 @@ static void f12_declarations____publish_inline_dependencies(Compiler c, String p
   Map published = Map_new();
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_55 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _390 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_55;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_55, &(_x2c_gensym_macro_item_55))){
-      part = _x2c_gensym_macro_item_55;
+    Var _391;
+    while(Iter_try_next(_390, &(_391))){
+      part = _391;
       if(Var_is(part, 26720)){
         Var key;
-        Iter _x2c_gensym_macro_iterator_54 = Map_keys(Var_map(part), &(struct Iter){
+        Iter _385 = Map_keys(Var_map(part), &(struct Iter){
           int_var(0)
         }
         );
-        Var _x2c_gensym_macro_item_54;
-        while(Iter_try_next(_x2c_gensym_macro_iterator_54, &(_x2c_gensym_macro_item_54))){
-          key = _x2c_gensym_macro_item_54;
+        Var _386;
+        while(Iter_try_next(_385, &(_386))){
+          key = _386;
           Map_setindex(published, key, part);
         }
 
@@ -4478,28 +4479,28 @@ static void f12_declarations____publish_inline_dependencies(Compiler c, String p
 
   }
   Array dropped = Array_new();
-  const Array _x2c_gensym_macro_acquired_9 = dropped;
+  const Array _395 = dropped;
   {
-    _x2c_gensym_defer_env_38 _x2c_gensym_macro_environment_38 ={
+    __80 _1172 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_38._x2c_gensym_defer_capture_63 =(const void *) & _x2c_gensym_macro_acquired_9;
-    X2CCleanup _x2c_gensym_defer_record_41 ={
-      .fn = _x2c_gensym_defer_cleanup_42, .env = & _x2c_gensym_macro_environment_38
+    _1172._1166 =(const void *) & _395;
+    X2CCleanup _1169 ={
+      .fn = __81, .env = & _1172
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_41);
+    x2c_cleanup_push(& _1169);
     {
       {
         List key;
-        Iter _x2c_gensym_macro_iterator_56 = Map_keys(additions, &(struct Iter){
+        Iter _396 = Map_keys(additions, &(struct Iter){
           int_var(0)
         }
         );
-        Var _x2c_gensym_macro_item_56;
-        while(Iter_try_next(_x2c_gensym_macro_iterator_56, &(_x2c_gensym_macro_item_56))){
-          key = Var_list_payload(_x2c_gensym_macro_item_56);
+        Var _397;
+        while(Iter_try_next(_396, &(_397))){
+          key = Var_list_payload(_397);
           {
             Var owner;
             if(Map_try_get(published, List_var(key), &(owner)) && x2c_var_equal_lane(Map_getindex(Var_map(owner), List_var(key)), Map_getindex(additions, List_var(key)))) Array_push(dropped, List_var(key));
@@ -4510,46 +4511,46 @@ static void f12_declarations____publish_inline_dependencies(Compiler c, String p
       }
       {
         List key;
-        Array _x2c_gensym_macro_object_57 = dropped;
-        int _x2c_gensym_macro_cursor_60 = 0;
-        Var _x2c_gensym_macro_cursor_output_48;
-        while(Array_try_next(_x2c_gensym_macro_object_57, &(_x2c_gensym_macro_cursor_60), &(_x2c_gensym_macro_cursor_output_48))){
-          key = Var_list_payload(_x2c_gensym_macro_cursor_output_48);
+        Array _404 = dropped;
+        int _405 = 0;
+        Var _406;
+        while(Array_try_next(_404, &(_405), &(_406))){
+          key = Var_list_payload(_406);
           Map_del(additions, List_var(key));
         }
 
       }
       if(c -> interface_provider) _cache_dependencies(Var_map_payload(List_getindex(entry, 3)), c -> deps);
       if(! Map_len(additions)){
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_41);
+        x2c_cleanup_leave(& _1169);
         return;
       }
       Map retained = _cache_copy(additions);
       _retain_rows(cons(Map_var(retained), NULL));
       Array replaced = Array_new();
-      const Array _x2c_gensym_macro_acquired_10 = replaced;
+      const Array _407 = replaced;
       {
-        _x2c_gensym_defer_env_37 _x2c_gensym_macro_environment_37 ={
+        __78 _1171 ={
           0
         }
         ;
-        _x2c_gensym_macro_environment_37._x2c_gensym_defer_capture_62 =(const void *) & _x2c_gensym_macro_acquired_10;
-        X2CCleanup _x2c_gensym_defer_record_42 ={
-          .fn = _x2c_gensym_defer_cleanup_41, .env = & _x2c_gensym_macro_environment_37
+        _1171._1163 =(const void *) & _407;
+        X2CCleanup _1170 ={
+          .fn = __79, .env = & _1171
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_42);
+        x2c_cleanup_push(& _1170);
         {
           {
             List key;
             Var value;
-            Map _x2c_gensym_macro_object_58 = retained;
-            unsigned _x2c_gensym_macro_cursor_61 = 0;
-            Var _x2c_gensym_macro_cursor_output_49;
-            Var _x2c_gensym_macro_cursor_output_50;
-            while(Map_try_next(_x2c_gensym_macro_object_58, &(_x2c_gensym_macro_cursor_61), &(_x2c_gensym_macro_cursor_output_49), &(_x2c_gensym_macro_cursor_output_50))){
-              key = Var_list_payload(_x2c_gensym_macro_cursor_output_49);
-              value = _x2c_gensym_macro_cursor_output_50;
+            Map _411 = retained;
+            unsigned _412 = 0;
+            Var _413;
+            Var _414;
+            while(Map_try_next(_411, &(_412), &(_413), &(_414))){
+              key = Var_list_payload(_413);
+              value = _414;
               {
                 Var owner;
                 if(! Map_try_get(published, List_var(key), &(owner))) continue;
@@ -4562,33 +4563,33 @@ static void f12_declarations____publish_inline_dependencies(Compiler c, String p
           }
           {
             List key;
-            Array _x2c_gensym_macro_object_59 = replaced;
-            int _x2c_gensym_macro_cursor_62 = 0;
-            Var _x2c_gensym_macro_cursor_output_51;
-            while(Array_try_next(_x2c_gensym_macro_object_59, &(_x2c_gensym_macro_cursor_62), &(_x2c_gensym_macro_cursor_output_51))){
-              key = Var_list_payload(_x2c_gensym_macro_cursor_output_51);
+            Array _418 = replaced;
+            int _419 = 0;
+            Var _420;
+            while(Array_try_next(_418, &(_419), &(_420))){
+              key = Var_list_payload(_420);
               Map_del(retained, List_var(key));
             }
 
           }
           if(! Map_len(retained)){
-            x2c_cleanup_leave(& _x2c_gensym_defer_record_42);
-            x2c_cleanup_leave(& _x2c_gensym_defer_record_41);
+            x2c_cleanup_leave(& _1170);
+            x2c_cleanup_leave(& _1169);
             return;
           }
           List parts = List_append(Var_list(List_car(entry)), cons(Map_var(retained), NULL));
           List updated =({
-            Var _x2c_gensym_literal_part_41 = List_var(parts);  List _x2c_gensym_literal_part_42 = List_cdr(entry);  cons(_x2c_gensym_literal_part_41, _x2c_gensym_literal_part_42);
+            Var _1161 = List_var(parts);  List _1162 = List_cdr(entry);  cons(_1161, _1162);
           }
           );
           _require_retained(List_try_own(updated));
           Map_setindex(_process_cache(), String_var(path), List_var(updated));
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_42);
+        x2c_cleanup_leave(& _1170);
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_41);
+    x2c_cleanup_leave(& _1169);
   }
 
 }
@@ -4599,13 +4600,13 @@ static void f12_declarations____select_type_families(Map rows, Map statics, Map 
     changed = 0;
     {
       Var key, value;
-      Map _x2c_gensym_macro_object_60 = rows;
-      unsigned _x2c_gensym_macro_cursor_63 = 0;
-      Var _x2c_gensym_macro_cursor_output_52;
-      Var _x2c_gensym_macro_cursor_output_53;
-      while(Map_try_next(_x2c_gensym_macro_object_60, &(_x2c_gensym_macro_cursor_63), &(_x2c_gensym_macro_cursor_output_52), &(_x2c_gensym_macro_cursor_output_53))){
-        key = _x2c_gensym_macro_cursor_output_52;
-        value = _x2c_gensym_macro_cursor_output_53;
+      Map _424 = rows;
+      unsigned _425 = 0;
+      Var _426;
+      Var _427;
+      while(Map_try_next(_424, &(_425), &(_426), &(_427))){
+        key = _426;
+        value = _427;
         {
           List family = f12_declarations____row_type_family(rows, statics, Var_list_payload(key), value);
           if(! List_truth(family) || !(Map_contains(needed, List_var(family))) || Map_contains(selected, key)) continue;
@@ -4629,14 +4630,14 @@ static List f12_declarations____row_type_family(Map rows, Map statics, List key,
   List family = _type_family(key);
   if(List_truth(family)) return family;
   {
-    List _x2c_gensym_match_expr_16 = key;
-    {List _x2c_gensym_match_at_42; Var x2c_match_value_0; if(_x2c_gensym_match_expr_16 &&(x2c_match_value_0 = _x2c_gensym_match_expr_16 ->car, 1) && Var_is(_x2c_gensym_match_expr_16 -> car, 1318210446) && !(_x2c_gensym_match_at_42 = _x2c_gensym_match_expr_16 ->cdr)){
+    List _1173 = key;
+    {List _1174; Var _897; if(_1173 &&(_897 = _1173 ->car, 1) && Var_is(_1173 -> car, 1318210446) && !(_1174 = _1173 ->cdr)){
       Var name;
-      name = x2c_match_value_0;
-      Var _x2c_gensym_match_value_7 = name;
+      name = _897;
+      Var _428 = name;
       {
-        String name = Var_as_string(_x2c_gensym_match_value_7);
-        if(Map_contains(rows, List_var(cons(_121, cons(String_var(name), NULL))))) return cons(_121, cons(String_var(name), NULL));
+        String name = Var_as_string(_428);
+        if(Map_contains(rows, List_var(cons(__233, cons(String_var(name), NULL))))) return cons(__233, cons(String_var(name), NULL));
       }
 
     }
@@ -4655,29 +4656,29 @@ static Type _x2c_type_specifier_tail(Type);
 
 static void _needed_types(List syntax, Map rows, Map needed){
   Array pending = Array_update_n(Array_new(), 1, List_var(syntax));
-  const Array _x2c_gensym_macro_acquired_11 = pending;
+  const Array _429 = pending;
   {
-    _x2c_gensym_defer_env_39 _x2c_gensym_macro_environment_39 ={
+    __82 _1195 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_39._x2c_gensym_defer_capture_64 =(const void *) & _x2c_gensym_macro_acquired_11;
-    X2CCleanup _x2c_gensym_defer_record_43 ={
-      .fn = _x2c_gensym_defer_cleanup_43, .env = & _x2c_gensym_macro_environment_39
+    _1195._1191 =(const void *) & _429;
+    X2CCleanup _1194 ={
+      .fn = __83, .env = & _1195
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_43);
+    x2c_cleanup_push(& _1194);
     {
       while(Array_len(pending)){
         Var item = Array_take_last(pending);
         if(! Var_is_row(item, 9, 7, 4)) continue;
         {
-          Var _x2c_gensym_match_var_8 = item;
-          int _x2c_gensym_match_none_8 = ! Var_is(_x2c_gensym_match_var_8, 806120);
-          List _x2c_gensym_match_expr_17 = Var_list_payload(_x2c_gensym_match_var_8);
-          if(! _x2c_gensym_match_none_8){List _x2c_gensym_match_at_43; Var x2c_match_value_0; if(_x2c_gensym_match_expr_17 &&(_x2c_gensym_match_expr_17 ->car.u64 == 9224497945694178442ULL || _x2c_gensym_match_expr_17 ->car.u64 == 9224497981422903628ULL || _x2c_gensym_match_expr_17 ->car.u64 == 9224498395122781148ULL) &&(_x2c_gensym_match_at_43 = _x2c_gensym_match_expr_17 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_43 ->car, 1)){
+          Var _1178 = item;
+          int _1176 = ! Var_is(_1178, 806120);
+          List _1175 = Var_list_payload(_1178);
+          if(! _1176){List _1177; Var _897; if(_1175 &&(_1175 ->car.u64 == 9224497945694178442ULL || _1175 ->car.u64 == 9224497981422903628ULL || _1175 ->car.u64 == 9224498395122781148ULL) &&(_1177 = _1175 ->cdr) &&(_897 = _1177 ->car, 1)){
             Var base;
-            base = x2c_match_value_0;
+            base = _897;
             if(Type_is_static(Var_type(base))) continue;
           }
 
@@ -4685,10 +4686,10 @@ static void _needed_types(List syntax, Map rows, Map needed){
 
       }
       {
-        Var _x2c_gensym_match_var_9 = item;
-        int _x2c_gensym_match_none_9 = ! Var_is(_x2c_gensym_match_var_9, 806120);
-        List _x2c_gensym_match_expr_18 = Var_list_payload(_x2c_gensym_match_var_9);
-        if(! _x2c_gensym_match_none_9){List _x2c_gensym_match_at_44, _x2c_gensym_match_at_45, _x2c_gensym_match_at_46; if(_x2c_gensym_match_expr_18 && _x2c_gensym_match_expr_18 ->car.u64 == 9224497936764009512ULL &&(_x2c_gensym_match_at_44 = _x2c_gensym_match_expr_18 ->cdr) &&(_x2c_gensym_match_at_45 = _x2c_gensym_match_at_44 ->cdr) &&(_x2c_gensym_match_at_46 = _x2c_gensym_match_at_45 ->cdr) && _x2c_gensym_match_at_46 ->car.u64 == 9224497938078736966ULL){
+        Var _1184 = item;
+        int _1180 = ! Var_is(_1184, 806120);
+        List _1179 = Var_list_payload(_1184);
+        if(! _1180){List _1181, _1182, _1183; if(_1179 && _1179 ->car.u64 == 9224497936764009512ULL &&(_1181 = _1179 ->cdr) &&(_1182 = _1181 ->cdr) &&(_1183 = _1182 ->cdr) && _1183 ->car.u64 == 9224497938078736966ULL){
           continue;
         }
 
@@ -4696,12 +4697,12 @@ static void _needed_types(List syntax, Map rows, Map needed){
 
     }
     {
-      Var _x2c_gensym_match_var_10 = item;
-      int _x2c_gensym_match_none_10 = ! Var_is(_x2c_gensym_match_var_10, 806120);
-      List _x2c_gensym_match_expr_19 = Var_list_payload(_x2c_gensym_match_var_10);
-      if(! _x2c_gensym_match_none_10){List _x2c_gensym_match_at_47; Var x2c_match_value_0; if(_x2c_gensym_match_expr_19 && Var_equal(_x2c_gensym_match_expr_19 -> car, _146 -> car) &&(_x2c_gensym_match_at_47 = _x2c_gensym_match_expr_19 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_47 ->car, 1)){
+      Var _1188 = item;
+      int _1186 = ! Var_is(_1188, 806120);
+      List _1185 = Var_list_payload(_1188);
+      if(! _1186){List _1187; Var _897; if(_1185 && Var_equal(_1185 -> car, __258 -> car) &&(_1187 = _1185 ->cdr) &&(_897 = _1187 ->car, 1)){
         Var declaration;
-        declaration = x2c_match_value_0;
+        declaration = _897;
         {
           if(! Type_is_static(List_type_from_ast(Var_list(declaration)))) Array_push(pending, declaration);
           continue;
@@ -4717,14 +4718,14 @@ static void _needed_types(List syntax, Map rows, Map needed){
   if(List_truth(family) && Map_contains(rows, List_var(family))) Map_setindex(needed, List_var(family), int_var(1));
   Type base = Type_base_type(List_type(type));
   {
-    List _x2c_gensym_match_expr_20 = Type_list(base);
-    {List _x2c_gensym_match_at_48; Var x2c_match_value_0; if(_x2c_gensym_match_expr_20 &&(x2c_match_value_0 = _x2c_gensym_match_expr_20 ->car, 1) && Var_is(_x2c_gensym_match_expr_20 -> car, 1318210446) && !(_x2c_gensym_match_at_48 = _x2c_gensym_match_expr_20 ->cdr)){
+    List _1189 = Type_list(base);
+    {List _1190; Var _897; if(_1189 &&(_897 = _1189 ->car, 1) && Var_is(_1189 -> car, 1318210446) && !(_1190 = _1189 ->cdr)){
       Var name;
-      name = x2c_match_value_0;
-      Var _x2c_gensym_match_value_8 = name;
+      name = _897;
+      Var _430 = name;
       {
-        String name = Var_as_string(_x2c_gensym_match_value_8);
-        if(Map_contains(rows, List_var(cons(_121, cons(String_var(name), NULL))))) Map_setindex(needed, List_var(cons(_121, cons(String_var(name), NULL))), int_var(1));
+        String name = Var_as_string(_430);
+        if(Map_contains(rows, List_var(cons(__233, cons(String_var(name), NULL))))) Map_setindex(needed, List_var(cons(__233, cons(String_var(name), NULL))), int_var(1));
       }
 
     }
@@ -4734,20 +4735,20 @@ static void _needed_types(List syntax, Map rows, Map needed){
 }
 {
   Var part;
-  Iter _x2c_gensym_macro_iterator_61 = Var_iter(item, &(struct Iter){
+  Iter _431 = Var_iter(item, &(struct Iter){
     int_var(0)
   }
   );
-  Var _x2c_gensym_macro_item_61;
-  while(Iter_try_next(_x2c_gensym_macro_iterator_61, &(_x2c_gensym_macro_item_61))){
-    part = _x2c_gensym_macro_item_61;
+  Var _432;
+  while(Iter_try_next(_431, &(_432))){
+    part = _432;
     Array_push(pending, part);
   }
 
 }
 }
 }
-x2c_cleanup_leave(& _x2c_gensym_defer_record_43);
+x2c_cleanup_leave(& _1194);
 }
 }
 
@@ -4757,13 +4758,13 @@ static Map f12_declarations____contribution(String filename){
   Map contribution = NULL;
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_62 = Var_iter(List_car(Var_list(cached)), &(struct Iter){
+    Iter _436 = Var_iter(List_car(Var_list(cached)), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_62;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_62, &(_x2c_gensym_macro_item_62))){
-      part = _x2c_gensym_macro_item_62;
+    Var _437;
+    while(Iter_try_next(_436, &(_437))){
+      part = _437;
       if(Var_is(part, 26720)) contribution = Var_map_payload(part);
     }
 
@@ -4776,30 +4777,30 @@ static void _select_public(FileWalk * w){
   Map rows = Map_new(), needed = Map_new(), selected = Map_new();
   {
     Var part;
-    Array _x2c_gensym_macro_object_63 =(* w).parts;
-    int _x2c_gensym_macro_cursor_66 = 0;
-    Var _x2c_gensym_macro_cursor_output_54;
-    while(Array_try_next(_x2c_gensym_macro_object_63, &(_x2c_gensym_macro_cursor_66), &(_x2c_gensym_macro_cursor_output_54))){
-      part = _x2c_gensym_macro_cursor_output_54;
+    Array _444 =(* w).parts;
+    int _445 = 0;
+    Var _446;
+    while(Array_try_next(_444, &(_445), &(_446))){
+      part = _446;
       if(Var_is(part, 26720)) Map_merge(rows, Var_map_payload(part));
     }
 
   }
   {
     Var key, value;
-    Map _x2c_gensym_macro_object_64 = rows;
-    unsigned _x2c_gensym_macro_cursor_67 = 0;
-    Var _x2c_gensym_macro_cursor_output_55;
-    Var _x2c_gensym_macro_cursor_output_56;
-    while(Map_try_next(_x2c_gensym_macro_object_64, &(_x2c_gensym_macro_cursor_67), &(_x2c_gensym_macro_cursor_output_55), &(_x2c_gensym_macro_cursor_output_56))){
-      key = _x2c_gensym_macro_cursor_output_55;
-      value = _x2c_gensym_macro_cursor_output_56;
+    Map _450 = rows;
+    unsigned _451 = 0;
+    Var _452;
+    Var _453;
+    while(Map_try_next(_450, &(_451), &(_452), &(_453))){
+      key = _452;
+      value = _453;
       {
         {
-          Var _x2c_gensym_match_var_11 = value;
-          int _x2c_gensym_match_none_11 = ! Var_is(_x2c_gensym_match_var_11, 806120);
-          List _x2c_gensym_match_expr_21 = Var_list_payload(_x2c_gensym_match_var_11);
-          if(! _x2c_gensym_match_none_11){if(_x2c_gensym_match_expr_21 && Var_equal(_x2c_gensym_match_expr_21 -> car, _110 -> car)){
+          Var _1198 = value;
+          int _1197 = ! Var_is(_1198, 806120);
+          List _1196 = Var_list_payload(_1198);
+          if(! _1197){if(_1196 && Var_equal(_1196 -> car, __222 -> car)){
             continue;
           }
 
@@ -4811,15 +4812,15 @@ static void _select_public(FileWalk * w){
       Map_setindex(selected, key, value);
       if(List_truth(family)) Map_setindex(needed, List_var(family), int_var(1));
       if(Var_is_row(value, 9, 7, 4) && !({
-        int _x2c_gensym_condition_0 = 0; {
-          Var _x2c_gensym_match_var_12 = value;  int _x2c_gensym_match_none_12 = ! Var_is(_x2c_gensym_match_var_12, 806120);  List _x2c_gensym_match_expr_22 = Var_list_payload(_x2c_gensym_match_var_12);  if(! _x2c_gensym_match_none_12){if(_x2c_gensym_match_expr_22 && _x2c_gensym_match_expr_22 ->car.u64 == 9224501389877668198ULL){
-            _x2c_gensym_condition_0 = 1;
+        int _1199 = 0; {
+          Var _1202 = value;  int _1201 = ! Var_is(_1202, 806120);  List _1200 = Var_list_payload(_1202);  if(! _1201){if(_1200 && _1200 ->car.u64 == 9224501389877668198ULL){
+            _1199 = 1;
           }
 
         }
 
       }
-      _x2c_gensym_condition_0;
+      _1199;
     }
     )) _needed_types(Var_list_payload(value), rows, needed);
   }
@@ -4829,54 +4830,54 @@ static void _select_public(FileWalk * w){
 f12_declarations____select_type_families(rows, (* w).statics, needed, selected);
 {
   Var part;
-  Array _x2c_gensym_macro_object_67 =(* w).parts;
-  int _x2c_gensym_macro_cursor_70 = 0;
-  Var _x2c_gensym_macro_cursor_output_58;
-  while(Array_try_next(_x2c_gensym_macro_object_67, &(_x2c_gensym_macro_cursor_70), &(_x2c_gensym_macro_cursor_output_58))){
-    part = _x2c_gensym_macro_cursor_output_58;
+  Array _469 =(* w).parts;
+  int _470 = 0;
+  Var _471;
+  while(Array_try_next(_469, &(_470), &(_471))){
+    part = _471;
     {
       if(! Var_is(part, 26720)) continue;
       Array dropped = Array_new();
-      const Array _x2c_gensym_macro_acquired_12 = dropped;
+      const Array _454 = dropped;
       {
-        _x2c_gensym_defer_env_40 _x2c_gensym_macro_environment_40 ={
+        __84 _1207 ={
           0
         }
         ;
-        _x2c_gensym_macro_environment_40._x2c_gensym_defer_capture_65 =(const void *) & _x2c_gensym_macro_acquired_12;
-        X2CCleanup _x2c_gensym_defer_record_44 ={
-          .fn = _x2c_gensym_defer_cleanup_44, .env = & _x2c_gensym_macro_environment_40
+        _1207._1203 =(const void *) & _454;
+        X2CCleanup _1206 ={
+          .fn = __85, .env = & _1207
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_44);
+        x2c_cleanup_push(& _1206);
         {
           {
             Var key;
-            Iter _x2c_gensym_macro_iterator_65 = Map_keys(Var_map(part), &(struct Iter){
+            Iter _455 = Map_keys(Var_map(part), &(struct Iter){
               int_var(0)
             }
             );
-            Var _x2c_gensym_macro_item_65;
-            while(Iter_try_next(_x2c_gensym_macro_iterator_65, &(_x2c_gensym_macro_item_65))){
-              key = _x2c_gensym_macro_item_65;
+            Var _456;
+            while(Iter_try_next(_455, &(_456))){
+              key = _456;
               if(!(Map_contains(selected, key))) Array_push(dropped, key);
             }
 
           }
           {
             Var key;
-            Array _x2c_gensym_macro_object_66 = dropped;
-            int _x2c_gensym_macro_cursor_69 = 0;
-            Var _x2c_gensym_macro_cursor_output_57;
-            while(Array_try_next(_x2c_gensym_macro_object_66, &(_x2c_gensym_macro_cursor_69), &(_x2c_gensym_macro_cursor_output_57))){
-              key = _x2c_gensym_macro_cursor_output_57;
+            Array _463 = dropped;
+            int _464 = 0;
+            Var _465;
+            while(Array_try_next(_463, &(_464), &(_465))){
+              key = _465;
               Map_del(Var_map(part), key);
             }
 
           }
 
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_44);
+        x2c_cleanup_leave(& _1206);
       }
 
     }
@@ -4889,32 +4890,32 @@ f12_declarations____select_type_families(rows, (* w).statics, needed, selected);
 static int f12_declarations____private_row(Map statics, List key, List family){
   if(List_truth(family) && Map_contains(statics, List_var(family))) return 1;
   {
-    List _x2c_gensym_match_expr_23 = key;
-    {List _x2c_gensym_match_at_49, _x2c_gensym_match_at_50; Var x2c_match_value_0; if(_x2c_gensym_match_expr_23 && _x2c_gensym_match_expr_23 ->car.u64 == 9224497936762874636ULL &&(_x2c_gensym_match_at_49 = _x2c_gensym_match_expr_23 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_49 ->car, 1) && !(_x2c_gensym_match_at_50 = _x2c_gensym_match_at_49 ->cdr)){
+    List _1208 = key;
+    {List _1209, _1210; Var _897; if(_1208 && _1208 ->car.u64 == 9224497936762874636ULL &&(_1209 = _1208 ->cdr) &&(_897 = _1209 ->car, 1) && !(_1210 = _1209 ->cdr)){
       Var name;
-      name = x2c_match_value_0;
-      return Map_contains(statics, List_var(cons(_147, cons(name, NULL))));
+      name = _897;
+      return Map_contains(statics, List_var(cons(__259, cons(name, NULL))));
     }
 
   }
 
 }
 {
-  List _x2c_gensym_match_expr_24 = key;
-  {List _x2c_gensym_match_at_51, _x2c_gensym_match_at_52, _x2c_gensym_match_at_53, _x2c_gensym_match_at_54, _x2c_gensym_match_at_55; Var x2c_match_value_0; if(_x2c_gensym_match_expr_24 && Var_equal(_x2c_gensym_match_expr_24 -> car, _127 -> car) &&(_x2c_gensym_match_at_51 = _x2c_gensym_match_expr_24 ->cdr) &&(Var_is(_x2c_gensym_match_at_51 -> car, 806120) &&(_x2c_gensym_match_at_52 = Var_list_payload(_x2c_gensym_match_at_51 -> car), 1)) && _x2c_gensym_match_at_52 && _x2c_gensym_match_at_52 ->car.u64 == 9224501389877668198ULL &&(_x2c_gensym_match_at_53 = _x2c_gensym_match_at_52 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_53 ->car, 1) && !(_x2c_gensym_match_at_54 = _x2c_gensym_match_at_53 ->cdr) && !(_x2c_gensym_match_at_55 = _x2c_gensym_match_at_51 ->cdr)){
+  List _1211 = key;
+  {List _1212, _1213, _1214, _1215, _1216; Var _897; if(_1211 && Var_equal(_1211 -> car, __239 -> car) &&(_1212 = _1211 ->cdr) &&(Var_is(_1212 -> car, 806120) &&(_1213 = Var_list_payload(_1212 -> car), 1)) && _1213 && _1213 ->car.u64 == 9224501389877668198ULL &&(_1214 = _1213 ->cdr) &&(_897 = _1214 ->car, 1) && !(_1215 = _1214 ->cdr) && !(_1216 = _1212 ->cdr)){
     Var name;
-    name = x2c_match_value_0;
-    return Map_contains(statics, List_var(cons(_147, cons(name, NULL))));
+    name = _897;
+    return Map_contains(statics, List_var(cons(__259, cons(name, NULL))));
   }
 
 }
 }
 {
-  List _x2c_gensym_match_expr_25 = key;
-  {List _x2c_gensym_match_at_56, _x2c_gensym_match_at_57, _x2c_gensym_match_at_58, _x2c_gensym_match_at_59, _x2c_gensym_match_at_60; Var x2c_match_value_0; if(_x2c_gensym_match_expr_25 && Var_equal(_x2c_gensym_match_expr_25 -> car, _152 -> car) &&(_x2c_gensym_match_at_56 = _x2c_gensym_match_expr_25 ->cdr) &&(Var_is(_x2c_gensym_match_at_56 -> car, 806120) &&(_x2c_gensym_match_at_57 = Var_list_payload(_x2c_gensym_match_at_56 -> car), 1)) && _x2c_gensym_match_at_57 && Var_equal(_x2c_gensym_match_at_57 -> car, Var_list_payload(_152 -> cdr -> car) -> car) &&(_x2c_gensym_match_at_58 = _x2c_gensym_match_at_57 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_58 ->car, 1) && !(_x2c_gensym_match_at_59 = _x2c_gensym_match_at_58 ->cdr) && !(_x2c_gensym_match_at_60 = _x2c_gensym_match_at_56 ->cdr)){
+  List _1217 = key;
+  {List _1218, _1219, _1220, _1221, _1222; Var _897; if(_1217 && Var_equal(_1217 -> car, __264 -> car) &&(_1218 = _1217 ->cdr) &&(Var_is(_1218 -> car, 806120) &&(_1219 = Var_list_payload(_1218 -> car), 1)) && _1219 && Var_equal(_1219 -> car, Var_list_payload(__264 -> cdr -> car) -> car) &&(_1220 = _1219 ->cdr) &&(_897 = _1220 ->car, 1) && !(_1221 = _1220 ->cdr) && !(_1222 = _1218 ->cdr)){
     Var name;
-    name = x2c_match_value_0;
-    return Map_contains(statics, List_var(cons(name, NULL))) || Map_contains(statics, List_var(cons(_147, cons(name, NULL))));
+    name = _897;
+    return Map_contains(statics, List_var(cons(name, NULL))) || Map_contains(statics, List_var(cons(__259, cons(name, NULL))));
   }
 
 }
@@ -4926,26 +4927,26 @@ static void _publish_unit_statics(Map statics, Map overlay, String path){
   List owner = cons(String_var(Compiler_portable_path(path)), NULL);
   {
     List key;
-    Iter _x2c_gensym_macro_iterator_68 = Map_keys(statics, &(struct Iter){
+    Iter _473 = Map_keys(statics, &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_68;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_68, &(_x2c_gensym_macro_item_68))){
-      key = Var_list_payload(_x2c_gensym_macro_item_68);
+    Var _474;
+    while(Iter_try_next(_473, &(_474))){
+      key = Var_list_payload(_474);
       {
-        List _x2c_gensym_match_expr_26 = cons(List_var(key), NULL);
-        {List _x2c_gensym_match_at_61, _x2c_gensym_match_at_62, _x2c_gensym_match_at_63, _x2c_gensym_match_at_64; Var x2c_match_value_0; if(_x2c_gensym_match_expr_26 &&(Var_is(_x2c_gensym_match_expr_26 -> car, 806120) &&(_x2c_gensym_match_at_61 = Var_list_payload(_x2c_gensym_match_expr_26 -> car), 1)) && _x2c_gensym_match_at_61 && _x2c_gensym_match_at_61 ->car.u64 == 9224498395122781148ULL &&(_x2c_gensym_match_at_62 = _x2c_gensym_match_at_61 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_62 ->car, 1) && Var_is(_x2c_gensym_match_at_62 -> car, 1318210446) && !(_x2c_gensym_match_at_63 = _x2c_gensym_match_at_62 ->cdr) && !(_x2c_gensym_match_at_64 = _x2c_gensym_match_expr_26 ->cdr)){
+        List _1223 = cons(List_var(key), NULL);
+        {List _1224, _1225, _1226, _1227; Var _897; if(_1223 &&(Var_is(_1223 -> car, 806120) &&(_1224 = Var_list_payload(_1223 -> car), 1)) && _1224 && _1224 ->car.u64 == 9224498395122781148ULL &&(_1225 = _1224 ->cdr) &&(_897 = _1225 ->car, 1) && Var_is(_1225 -> car, 1318210446) && !(_1226 = _1225 ->cdr) && !(_1227 = _1223 ->cdr)){
           Var name;
-          name = x2c_match_value_0;
-          Var _x2c_gensym_match_value_9 = name;
+          name = _897;
+          Var _472 = name;
           {
-            String name = Var_as_string(_x2c_gensym_match_value_9);
+            String name = Var_as_string(_472);
             {
               Map_del(overlay, List_var(cons(String_var(name), NULL)));
-              Map_del(overlay, List_var(cons(_30, cons(String_var(name), NULL))));
-              Map_del(overlay, List_var(cons(_32, cons(List_var(cons(_33, cons(String_var(name), NULL))), NULL))));
-              Map_setindex(overlay, List_var(cons(String_var(_153), cons(String_var(name), NULL))), List_var(owner));
+              Map_del(overlay, List_var(cons(__142, cons(String_var(name), NULL))));
+              Map_del(overlay, List_var(cons(__144, cons(List_var(cons(__145, cons(String_var(name), NULL))), NULL))));
+              Map_setindex(overlay, List_var(cons(String_var(__265), cons(String_var(name), NULL))), List_var(owner));
             }
 
           }
@@ -4965,15 +4966,15 @@ static void _bind_pending_inline_bodies(Compiler c, Map globs, String unit){
   Array pending = c -> pending_inline_bodies;
   if(! Array_len(pending)) return;
   while(Array_len(pending)){
-    List _x2c_gensym_destructure_1 = Var_list_payload(Array_shift(pending));
-    Compiler body = Var_compiler(List_getindex(_x2c_gensym_destructure_1, 0));
-    String path = Var_as_string(List_getindex(_x2c_gensym_destructure_1, 1));
-    String text = Var_as_string(List_getindex(_x2c_gensym_destructure_1, 2));
-    Map symbols = Var_map_payload(List_getindex(_x2c_gensym_destructure_1, 3));
-    Map own = Var_map_payload(List_getindex(_x2c_gensym_destructure_1, 4));
-    Map statics = Var_map_payload(List_getindex(_x2c_gensym_destructure_1, 5));
-    Map hashes = Var_map_payload(List_getindex(_x2c_gensym_destructure_1, 6));
-    Var markers = List_getindex(_x2c_gensym_destructure_1, 7);
+    List _1228 = Var_list_payload(Array_shift(pending));
+    Compiler body = Var_compiler(List_getindex(_1228, 0));
+    String path = Var_as_string(List_getindex(_1228, 1));
+    String text = Var_as_string(List_getindex(_1228, 2));
+    Map symbols = Var_map_payload(List_getindex(_1228, 3));
+    Map own = Var_map_payload(List_getindex(_1228, 4));
+    Map statics = Var_map_payload(List_getindex(_1228, 5));
+    Map hashes = Var_map_payload(List_getindex(_1228, 6));
+    Var markers = List_getindex(_1228, 7);
     Map visited = Map_new();
     Map_setindex(visited, String_var(path), int_var(1));
     Array effects = Array_new();
@@ -4988,13 +4989,13 @@ static void _bind_pending_inline_bodies(Compiler c, Map globs, String unit){
     f12_declarations____publish_inline_dependencies(body, path, own, statics, additions);
     {
       Var part;
-      Iter _x2c_gensym_macro_iterator_69 = Var_iter(List_car(_entry(body, path)), &(struct Iter){
+      Iter _478 = Var_iter(List_car(_entry(body, path)), &(struct Iter){
         int_var(0)
       }
       );
-      Var _x2c_gensym_macro_item_69;
-      while(Iter_try_next(_x2c_gensym_macro_iterator_69, &(_x2c_gensym_macro_item_69))){
-        part = _x2c_gensym_macro_item_69;
+      Var _479;
+      while(Iter_try_next(_478, &(_479))){
+        part = _479;
         if(Var_is(part, 26720)) _merge_rows(c, globs, Var_map_payload(part));
       }
 
@@ -5015,27 +5016,27 @@ static void _bind_pending_inline_bodies(Compiler c, Map globs, String unit){
 static void f12_declarations____forget_own_statics(Map globs, List entry){
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_71 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _488 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_71;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_71, &(_x2c_gensym_macro_item_71))){
-      part = _x2c_gensym_macro_item_71;
+    Var _489;
+    while(Iter_try_next(_488, &(_489))){
+      part = _489;
       if(Var_is(part, 26720)){
         Var key;
-        Iter _x2c_gensym_macro_iterator_70 = Map_keys(Var_map(part), &(struct Iter){
+        Iter _483 = Map_keys(Var_map(part), &(struct Iter){
           int_var(0)
         }
         );
-        Var _x2c_gensym_macro_item_70;
-        while(Iter_try_next(_x2c_gensym_macro_iterator_70, &(_x2c_gensym_macro_item_70))){
-          key = _x2c_gensym_macro_item_70;
+        Var _484;
+        while(Iter_try_next(_483, &(_484))){
+          key = _484;
           {
-            Var _x2c_gensym_match_var_13 = key;
-            int _x2c_gensym_match_none_13 = ! Var_is(_x2c_gensym_match_var_13, 806120);
-            List _x2c_gensym_match_expr_27 = Var_list_payload(_x2c_gensym_match_var_13);
-            if(! _x2c_gensym_match_none_13){List _x2c_gensym_match_at_65, _x2c_gensym_match_at_66; if(_x2c_gensym_match_expr_27 && Var_equal(_x2c_gensym_match_expr_27 -> car, _156 -> car) &&(_x2c_gensym_match_at_65 = _x2c_gensym_match_expr_27 ->cdr) && !(_x2c_gensym_match_at_66 = _x2c_gensym_match_at_65 ->cdr)){
+            Var _1233 = key;
+            int _1230 = ! Var_is(_1233, 806120);
+            List _1229 = Var_list_payload(_1233);
+            if(! _1230){List _1231, _1232; if(_1229 && Var_equal(_1229 -> car, __268 -> car) &&(_1231 = _1229 ->cdr) && !(_1232 = _1231 ->cdr)){
               Map_del(globs, key);
             }
 
@@ -5055,24 +5056,24 @@ static void f12_declarations____forget_own_statics(Map globs, List entry){
 static int _declares_adoption(List parts){
   {
     Var part;
-    List _x2c_gensym_macro_object_73 = parts;
-    List _x2c_gensym_macro_cursor_76 = _x2c_gensym_macro_object_73;
-    Var _x2c_gensym_macro_cursor_output_61;
-    while(List_try_next(_x2c_gensym_macro_object_73, &(_x2c_gensym_macro_cursor_76), &(_x2c_gensym_macro_cursor_output_61))){
-      part = _x2c_gensym_macro_cursor_output_61;
+    List _503 = parts;
+    List _504 = _503;
+    Var _505;
+    while(List_try_next(_503, &(_504), &(_505))){
+      part = _505;
       if(Var_is(part, 26720)){
         Var value;
-        Map _x2c_gensym_macro_object_72 = Var_map(part);
-        unsigned _x2c_gensym_macro_cursor_75 = 0;
-        Var _x2c_gensym_macro_cursor_output_59;
-        Var _x2c_gensym_macro_cursor_output_60;
-        while(Map_try_next(_x2c_gensym_macro_object_72, &(_x2c_gensym_macro_cursor_75), &(_x2c_gensym_macro_cursor_output_59), &(_x2c_gensym_macro_cursor_output_60))){
-          value = _x2c_gensym_macro_cursor_output_60;
+        Map _496 = Var_map(part);
+        unsigned _497 = 0;
+        Var _498;
+        Var _499;
+        while(Map_try_next(_496, &(_497), &(_498), &(_499))){
+          value = _499;
           {
-            Var _x2c_gensym_match_var_14 = value;
-            int _x2c_gensym_match_none_14 = ! Var_is(_x2c_gensym_match_var_14, 806120);
-            List _x2c_gensym_match_expr_28 = Var_list_payload(_x2c_gensym_match_var_14);
-            if(! _x2c_gensym_match_none_14){List _x2c_gensym_match_at_67, _x2c_gensym_match_at_68, _x2c_gensym_match_at_69; if(_x2c_gensym_match_expr_28 && _x2c_gensym_match_expr_28 ->car.u64 == 9224497936764009512ULL &&(_x2c_gensym_match_at_67 = _x2c_gensym_match_expr_28 ->cdr) &&(_x2c_gensym_match_at_68 = _x2c_gensym_match_at_67 ->cdr) &&(_x2c_gensym_match_at_69 = _x2c_gensym_match_at_68 ->cdr) && _x2c_gensym_match_at_69 ->car.u64 == 9224498333252481112ULL){
+            Var _1239 = value;
+            int _1235 = ! Var_is(_1239, 806120);
+            List _1234 = Var_list_payload(_1239);
+            if(! _1235){List _1236, _1237, _1238; if(_1234 && _1234 ->car.u64 == 9224497936764009512ULL &&(_1236 = _1234 ->cdr) &&(_1237 = _1236 ->cdr) &&(_1238 = _1237 ->cdr) && _1238 ->car.u64 == 9224498333252481112ULL){
               return 1;
             }
 
@@ -5096,30 +5097,30 @@ static void _record_cold_conformances(Compiler c, Map globs, Map visited, String
   }
   ;
   {
-    _x2c_gensym_defer_env_41 _x2c_gensym_macro_environment_41 ={
+    __86 _1245 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_41._x2c_gensym_defer_capture_66 =(const void *) & cold;
-    _x2c_gensym_macro_environment_41._x2c_gensym_defer_capture_67 =(const void *) & c;
-    X2CCleanup _x2c_gensym_defer_record_45 ={
-      .fn = _x2c_gensym_defer_cleanup_45, .env = & _x2c_gensym_macro_environment_41
+    _1245._1240 =(const void *) & cold;
+    _1245._1241 =(const void *) & c;
+    X2CCleanup _1244 ={
+      .fn = __87, .env = & _1245
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_45);
+    x2c_cleanup_push(& _1244);
     {
       while(Map_truth(cold_providers)){
         Map pending = cold_providers;
         cold_providers = NULL;
         {
           String path;
-          Iter _x2c_gensym_macro_iterator_74 = Map_keys(pending, &(struct Iter){
+          Iter _506 = Map_keys(pending, &(struct Iter){
             int_var(0)
           }
           );
-          Var _x2c_gensym_macro_item_74;
-          while(Iter_try_next(_x2c_gensym_macro_iterator_74, &(_x2c_gensym_macro_item_74))){
-            path = Var_as_string(_x2c_gensym_macro_item_74);
+          Var _507;
+          while(Iter_try_next(_506, &(_507))){
+            path = Var_as_string(_507);
             {
               if(String_equal(path, unit)) continue;
               Map rows = f12_declarations____record(&(cold), path);
@@ -5133,7 +5134,7 @@ static void _record_cold_conformances(Compiler c, Map globs, Map visited, String
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_45);
+    x2c_cleanup_leave(& _1244);
   }
 
 }
@@ -5143,29 +5144,29 @@ static Map f12_declarations____record(f12_declarations___ColdConformances * cold
   if(!(Map_contains((* cold).prelude.visited, String_var(path)))){
     Compiler provider = f12_declarations____cold_provider((* cold).c, path, &((* cold).prelude));
     {
-      _x2c_gensym_defer_env_42 _x2c_gensym_macro_environment_42 ={
+      __88 _1252 ={
         0
       }
       ;
-      _x2c_gensym_macro_environment_42._x2c_gensym_defer_capture_68 =(const void *) & cold;
-      _x2c_gensym_macro_environment_42._x2c_gensym_defer_capture_69 =(const void *) & provider;
-      X2CCleanup _x2c_gensym_defer_record_46 ={
-        .fn = _x2c_gensym_defer_cleanup_46, .env = & _x2c_gensym_macro_environment_42
+      _1252._1246 =(const void *) & cold;
+      _1252._1247 =(const void *) & provider;
+      X2CCleanup _1250 ={
+        .fn = __89, .env = & _1252
       }
       ;
-      x2c_cleanup_push(& _x2c_gensym_defer_record_46);
+      x2c_cleanup_push(& _1250);
       {
         {
-          Map _x2c_gensym_return_value_17 = f12_declarations____record_declared(provider);
+          Map _1251 = f12_declarations____record_declared(provider);
           {
-            x2c_cleanup_leave(& _x2c_gensym_defer_record_46);
-            return _x2c_gensym_return_value_17;
+            x2c_cleanup_leave(& _1250);
+            return _1251;
           }
 
         }
 
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_46);
+      x2c_cleanup_leave(& _1250);
     }
 
   }
@@ -5181,13 +5182,13 @@ static f12_declarations___Gathered f12_declarations____gather_prelude(Compiler c
   ;
   {
     String source;
-    List _x2c_gensym_macro_object_75 = Compiler_prelude_sources();
-    List _x2c_gensym_macro_cursor_78 = _x2c_gensym_macro_object_75;
-    Var _x2c_gensym_macro_cursor_output_62;
-    while(List_try_next(_x2c_gensym_macro_object_75, &(_x2c_gensym_macro_cursor_78), &(_x2c_gensym_macro_cursor_output_62))){
-      source = Var_as_string(_x2c_gensym_macro_cursor_output_62);
+    List _514 = Compiler_prelude_sources();
+    List _515 = _514;
+    Var _516;
+    while(List_try_next(_514, &(_515), &(_516))){
+      source = Var_as_string(_516);
       f12_declarations____gather_declarations(c, _canonical_path(({
-        Var _x2c_gensym_literal_part_43 = String_var(x2c_get_root());  String_join(NULL, cons(_x2c_gensym_literal_part_43, cons(String_var(_8), cons(String_var(source), NULL))));
+        Var _1253 = String_var(x2c_get_root());  String_join(NULL, cons(_1253, cons(String_var(__120), cons(String_var(source), NULL))));
       }
       )), &(prelude));
     }
@@ -5225,13 +5226,13 @@ static List _sorted_names(Map definitions){
   Array names = Array_new();
   {
     String name;
-    Iter _x2c_gensym_macro_iterator_76 = Map_keys(definitions, &(struct Iter){
+    Iter _517 = Map_keys(definitions, &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_76;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_76, &(_x2c_gensym_macro_item_76))){
-      name = Var_as_string(_x2c_gensym_macro_item_76);
+    Var _518;
+    while(Iter_try_next(_517, &(_518))){
+      name = Var_as_string(_518);
       Array_push(names, String_var(name));
     }
 
@@ -5254,39 +5255,39 @@ static void f12_declarations____collect_header_rows(Compiler c, String path, Map
   Map gathered = Map_new();
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_77 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _522 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_77;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_77, &(_x2c_gensym_macro_item_77))){
-      part = _x2c_gensym_macro_item_77;
+    Var _523;
+    while(Iter_try_next(_522, &(_523))){
+      part = _523;
       if(Var_is(part, 26720)) Map_merge(gathered, Var_map_payload(part));
     }
 
   }
   {
     Var key, value;
-    Map _x2c_gensym_macro_object_78 = gathered;
-    unsigned _x2c_gensym_macro_cursor_81 = 0;
-    Var _x2c_gensym_macro_cursor_output_63;
-    Var _x2c_gensym_macro_cursor_output_64;
-    while(Map_try_next(_x2c_gensym_macro_object_78, &(_x2c_gensym_macro_cursor_81), &(_x2c_gensym_macro_cursor_output_63), &(_x2c_gensym_macro_cursor_output_64))){
-      key = _x2c_gensym_macro_cursor_output_63;
-      value = _x2c_gensym_macro_cursor_output_64;
+    Map _533 = gathered;
+    unsigned _534 = 0;
+    Var _535;
+    Var _536;
+    while(Map_try_next(_533, &(_534), &(_535), &(_536))){
+      key = _535;
+      value = _536;
       {
         if(! Var_is_row(key, 9, 7, 4) || ! Var_is_row(value, 9, 7, 4)) continue;
         List k = Var_list_payload(key), v = Var_list_payload(value);
         {
-          List _x2c_gensym_match_expr_29 = k;
-          switch(_x2c_gensym_match_expr_29 ? _x2c_gensym_match_expr_29 -> car.u64 : 0){
-            case 9224497981422903628ULL :{List _x2c_gensym_match_at_70, _x2c_gensym_match_at_71; Var x2c_match_value_0; if(_x2c_gensym_match_expr_29 && _x2c_gensym_match_expr_29 ->car.u64 == 9224497981422903628ULL &&(_x2c_gensym_match_at_70 = _x2c_gensym_match_expr_29 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_70 ->car, 1) && Var_is(_x2c_gensym_match_at_70 -> car, 1318210446) && !(_x2c_gensym_match_at_71 = _x2c_gensym_match_at_70 ->cdr)){{
+          List _1254 = k;
+          switch(_1254 ? _1254 -> car.u64 : 0){
+            case 9224497981422903628ULL :{List _1255, _1256; Var _897; if(_1254 && _1254 ->car.u64 == 9224497981422903628ULL &&(_1255 = _1254 ->cdr) &&(_897 = _1255 ->car, 1) && Var_is(_1255 -> car, 1318210446) && !(_1256 = _1255 ->cdr)){{
               Var name;
-              name = x2c_match_value_0;
+              name = _897;
               {
-                Var _x2c_gensym_match_value_10 = name;
+                Var _527 = name;
                 {
-                  String name = Var_as_string(_x2c_gensym_match_value_10);
+                  String name = Var_as_string(_527);
                   Map_setindex(rows, List_var(cons(Symbol_var(44661285196), cons(String_var(name), NULL))), List_var(cons(Symbol_var(44661285196), cons(String_var(name), cons(List_var(v), NULL)))));
                 }
 
@@ -5294,15 +5295,15 @@ static void f12_declarations____collect_header_rows(Compiler c, String path, Map
 
             }
             break;
-            }} default:{List _x2c_gensym_match_at_70, _x2c_gensym_match_at_71; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_29 &&(x2c_match_value_0 = _x2c_gensym_match_expr_29 ->car, 1) &&(_x2c_gensym_match_expr_29 ->car.u64 == 9224497938079852776ULL || _x2c_gensym_match_expr_29 ->car.u64 == 9224497936806595548ULL || _x2c_gensym_match_expr_29 ->car.u64 == 9224497936761976154ULL) &&(_x2c_gensym_match_at_70 = _x2c_gensym_match_expr_29 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_70 ->car, 1) && Var_is(_x2c_gensym_match_at_70 -> car, 1318210446) && !(_x2c_gensym_match_at_71 = _x2c_gensym_match_at_70 ->cdr)){{
+            }} default:{List _1255, _1256; Var _897, _1116; if(_1254 &&(_897 = _1254 ->car, 1) &&(_1254 ->car.u64 == 9224497938079852776ULL || _1254 ->car.u64 == 9224497936806595548ULL || _1254 ->car.u64 == 9224497936761976154ULL) &&(_1255 = _1254 ->cdr) &&(_1116 = _1255 ->car, 1) && Var_is(_1255 -> car, 1318210446) && !(_1256 = _1255 ->cdr)){{
               Var kind;
-              kind = x2c_match_value_0;
+              kind = _897;
               Var name;
-              name = x2c_match_value_1;
+              name = _1116;
               {
-                Var _x2c_gensym_match_value_11 = name;
+                Var _528 = name;
                 {
-                  String name = Var_as_string(_x2c_gensym_match_value_11);
+                  String name = Var_as_string(_528);
                   Map_setindex(rows, List_var(cons(kind, cons(String_var(name), NULL))), List_var(cons(kind, cons(String_var(name), cons(List_var(k), NULL)))));
                 }
 
@@ -5310,17 +5311,17 @@ static void f12_declarations____collect_header_rows(Compiler c, String path, Map
 
             }
             break;
-            }}{List _x2c_gensym_match_at_70; Var x2c_match_value_0; if(_x2c_gensym_match_expr_29 &&(x2c_match_value_0 = _x2c_gensym_match_expr_29 ->car, 1) && Var_is(_x2c_gensym_match_expr_29 -> car, 1318210446) && !(_x2c_gensym_match_at_70 = _x2c_gensym_match_expr_29 ->cdr)){{
+            }}{List _1255; Var _897; if(_1254 &&(_897 = _1254 ->car, 1) && Var_is(_1254 -> car, 1318210446) && !(_1255 = _1254 ->cdr)){{
               Var name;
-              name = x2c_match_value_0;
+              name = _897;
               {
-                Var _x2c_gensym_match_value_12 = name;
+                Var _529 = name;
                 {
-                  String name = Var_as_string(_x2c_gensym_match_value_12);
+                  String name = Var_as_string(_529);
                   {
                     {
-                      List _x2c_gensym_match_expr_30 = v;
-                      {List _x2c_gensym_match_at_72, _x2c_gensym_match_at_73; if(_x2c_gensym_match_expr_30 && _x2c_gensym_match_expr_30 ->car.u64 == 9224497981422903628ULL &&(_x2c_gensym_match_at_72 = _x2c_gensym_match_expr_30 ->cdr) && !(_x2c_gensym_match_at_73 = _x2c_gensym_match_at_72 ->cdr)){
+                      List _1257 = v;
+                      {List _1258, _1259; if(_1257 && _1257 ->car.u64 == 9224497981422903628ULL &&(_1258 = _1257 ->cdr) && !(_1259 = _1258 ->cdr)){
                         break;
                       }
 
@@ -5352,27 +5353,27 @@ static void f12_declarations____collect_header_rows(Compiler c, String path, Map
 
 static int f12_declarations____is_enumerator(Map gathered, String name, List type){
   if(! Type_is_enum(List_type(type))) return 0;
-  Var stored = Map_getindex(gathered, List_var(List_append(type, _159)));
+  Var stored = Map_getindex(gathered, List_var(List_append(type, __271)));
   if(! Var_is_row(stored, 9, 7, 4)) return 0;
   List members = Var_list_payload(List_last(Var_list(stored)));
   {
     List member;
-    List _x2c_gensym_macro_object_79 = members;
-    List _x2c_gensym_macro_cursor_82 = _x2c_gensym_macro_object_79;
-    Var _x2c_gensym_macro_cursor_output_65;
-    while(List_try_next(_x2c_gensym_macro_object_79, &(_x2c_gensym_macro_cursor_82), &(_x2c_gensym_macro_cursor_output_65))){
-      member = Var_list_payload(_x2c_gensym_macro_cursor_output_65);
+    List _540 = members;
+    List _541 = _540;
+    Var _542;
+    while(List_try_next(_540, &(_541), &(_542))){
+      member = Var_list_payload(_542);
       {
-        List _x2c_gensym_match_expr_31 = member;
-        switch(_x2c_gensym_match_expr_31 ? _x2c_gensym_match_expr_31 -> car.u64 : 0){
-          case 9224497936761619424ULL :{List _x2c_gensym_match_at_74, _x2c_gensym_match_at_75, _x2c_gensym_match_at_76, _x2c_gensym_match_at_77, _x2c_gensym_match_at_78, _x2c_gensym_match_at_79; Var x2c_match_value_0; if(_x2c_gensym_match_expr_31 && _x2c_gensym_match_expr_31 ->car.u64 == 9224497936761619424ULL &&(_x2c_gensym_match_at_74 = _x2c_gensym_match_expr_31 ->cdr) && _x2c_gensym_match_at_74 ->car.u64 == 9224497936761618555ULL &&(_x2c_gensym_match_at_75 = _x2c_gensym_match_at_74 ->cdr) &&(Var_is(_x2c_gensym_match_at_75 -> car, 806120) &&(_x2c_gensym_match_at_76 = Var_list_payload(_x2c_gensym_match_at_75 -> car), 1)) && _x2c_gensym_match_at_76 &&(x2c_match_value_0 = _x2c_gensym_match_at_76 ->car, 1) && !(_x2c_gensym_match_at_77 = _x2c_gensym_match_at_76 ->cdr) &&(_x2c_gensym_match_at_78 = _x2c_gensym_match_at_75 ->cdr) && !(_x2c_gensym_match_at_79 = _x2c_gensym_match_at_78 ->cdr)){{
+        List _1260 = member;
+        switch(_1260 ? _1260 -> car.u64 : 0){
+          case 9224497936761619424ULL :{List _1261, _1262, _1263, _1264, _1265, _1266; Var _897; if(_1260 && _1260 ->car.u64 == 9224497936761619424ULL &&(_1261 = _1260 ->cdr) && _1261 ->car.u64 == 9224497936761618555ULL &&(_1262 = _1261 ->cdr) &&(Var_is(_1262 -> car, 806120) &&(_1263 = Var_list_payload(_1262 -> car), 1)) && _1263 &&(_897 = _1263 ->car, 1) && !(_1264 = _1263 ->cdr) &&(_1265 = _1262 ->cdr) && !(_1266 = _1265 ->cdr)){{
             Var item;
-            item = x2c_match_value_0;
+            item = _897;
             if(x2c_var_equal_lane(item, String_var(name))) return 1;
           }
-          break;}} default:{List _x2c_gensym_match_at_74; Var x2c_match_value_0; if(_x2c_gensym_match_expr_31 &&(x2c_match_value_0 = _x2c_gensym_match_expr_31 ->car, 1) && !(_x2c_gensym_match_at_74 = _x2c_gensym_match_expr_31 ->cdr)){{
+          break;}} default:{List _1261; Var _897; if(_1260 &&(_897 = _1260 ->car, 1) && !(_1261 = _1260 ->cdr)){{
             Var item;
-            item = x2c_match_value_0;
+            item = _897;
             if(x2c_var_equal_lane(item, String_var(name))) return 1;
           }
           break;}}
@@ -5391,16 +5392,16 @@ int Compiler_linked_meta_provider_current(Compiler c, String path);
 List Compiler_linked_meta_provider_source(String);
 
 int Compiler_linked_meta_definitions_current(Compiler c, String path){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   if(Compiler_linked_meta_provider_current(c, path)) return 1;
   String canonical = _canonical_path(path);
   String provider = Compiler_portable_path(canonical);
   List source = Compiler_linked_meta_provider_source(provider);
   {
-    List _x2c_gensym_match_expr_32 = source;
-    {List _x2c_gensym_match_at_80; Var x2c_match_value_0; if(_x2c_gensym_match_expr_32 && _x2c_gensym_match_expr_32 ->car.u64 == 9224497938069557450ULL &&(_x2c_gensym_match_at_80 = _x2c_gensym_match_expr_32 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_80 ->car, 1)){
+    List _1267 = source;
+    {List _1268; Var _897; if(_1267 && _1267 ->car.u64 == 9224497938069557450ULL &&(_1268 = _1267 ->cdr) &&(_897 = _1268 ->car, 1)){
       Var hash;
-      hash = x2c_match_value_0;
+      hash = _897;
       if(_hash_matches(c, canonical, hash)) return 1;
     }
 
@@ -5408,29 +5409,29 @@ int Compiler_linked_meta_definitions_current(Compiler c, String path){
 
 }
 {
-  List _x2c_gensym_match_expr_33 = source;
-  {List _x2c_gensym_match_at_81, _x2c_gensym_match_at_82, _x2c_gensym_match_at_83, _x2c_gensym_match_at_84; Var x2c_match_value_0; if(_x2c_gensym_match_expr_33 && _x2c_gensym_match_expr_33 ->car.u64 == 9224497938069557450ULL &&(_x2c_gensym_match_at_81 = _x2c_gensym_match_expr_33 ->cdr) &&(_x2c_gensym_match_at_82 = _x2c_gensym_match_at_81 ->cdr) &&(_x2c_gensym_match_at_83 = _x2c_gensym_match_at_82 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_83 ->car, 1) && Var_is(_x2c_gensym_match_at_83 -> car, 1318210446) && !(_x2c_gensym_match_at_84 = _x2c_gensym_match_at_83 ->cdr)){
+  List _1269 = source;
+  {List _1270, _1271, _1272, _1273; Var _897; if(_1269 && _1269 ->car.u64 == 9224497938069557450ULL &&(_1270 = _1269 ->cdr) &&(_1271 = _1270 ->cdr) &&(_1272 = _1271 ->cdr) &&(_897 = _1272 ->car, 1) && Var_is(_1272 -> car, 1318210446) && !(_1273 = _1272 ->cdr)){
     Var definitions;
-    definitions = x2c_match_value_0;
-    Var _x2c_gensym_match_value_13 = definitions;
+    definitions = _897;
+    Var _543 = definitions;
     {
-      String definitions = Var_as_string(_x2c_gensym_match_value_13);
+      String definitions = Var_as_string(_543);
       {
         List entry = f9_providers____meta_provider_entry(c, canonical);
         if(! List_truth(entry)) return 0;
         {
           Var part;
-          Iter _x2c_gensym_macro_iterator_80 = Var_iter(List_car(entry), &(struct Iter){
+          Iter _544 = Var_iter(List_car(entry), &(struct Iter){
             int_var(0)
           }
           );
-          Var _x2c_gensym_macro_item_80;
-          while(Iter_try_next(_x2c_gensym_macro_iterator_80, &(_x2c_gensym_macro_item_80))){
-            part = _x2c_gensym_macro_item_80;
+          Var _545;
+          while(Iter_try_next(_544, &(_545))){
+            part = _545;
             {
               if(! Var_is(part, 26720)) continue;
               Var value;
-              if(! Map_try_get(Var_map(part), List_var(cons(_32, cons(List_var(cons(_91, cons(String_var(provider), _93))), NULL))), &(value))) continue;
+              if(! Map_try_get(Var_map(part), List_var(cons(__144, cons(List_var(cons(__203, cons(String_var(provider), __205))), NULL))), &(value))) continue;
               Map hashes = Var_map_payload(List_caddr(Var_list(value)));
               return String_equal(_content_hash(List_str(_stored_meta_hashes(hashes))), definitions);
             }
@@ -5451,22 +5452,22 @@ return 0;
 }
 
 int Compiler_linked_meta_provider_current(Compiler c, String path){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   String canonical = _canonical_path(path);
   _process_cache();
   Var current;
-  if(Map_try_get(linked_providers, String_var(canonical), &(current))) return Var_int(Var_convert_at(current, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_1 = {.file = "../../src/collect/providers.x",.function = "Compiler_linked_meta_provider_current",.line = 38}; & _x2c_gensym_error_site_1; })));
+  if(Map_try_get(linked_providers, String_var(canonical), &(current))) return Var_int(Var_convert_at(current, 3453797, ({ static const X2CErrorSite _1478 = {.file = "../../src/collect/providers.x",.function = "Compiler_linked_meta_provider_current",.line = 38}; & _1478; })));
   Map seen = Map_new();
   int valid = f9_providers____linked_provider_current(c, canonical, seen);
   if(valid){
     String dependency;
-    Iter _x2c_gensym_macro_iterator_81 = Map_keys(seen, &(struct Iter){
+    Iter _549 = Map_keys(seen, &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_81;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_81, &(_x2c_gensym_macro_item_81))){
-      dependency = Var_as_string(_x2c_gensym_macro_item_81);
+    Var _550;
+    while(Iter_try_next(_549, &(_550))){
+      dependency = Var_as_string(_550);
       {
         _retain(String_var(dependency));
         Map_setindex(linked_providers, String_var(dependency), int_var(1));
@@ -5483,37 +5484,37 @@ int Compiler_linked_meta_provider_current(Compiler c, String path){
 }
 
 void Compiler_complete_meta_hashes(Compiler c){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   List entry = f9_providers____meta_provider_entry(c, _canonical_path(c -> filename));
   if(List_truth(entry)){
     Var part;
-    Iter _x2c_gensym_macro_iterator_83 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _562 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_83;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_83, &(_x2c_gensym_macro_item_83))){
-      part = _x2c_gensym_macro_item_83;
+    Var _563;
+    while(Iter_try_next(_562, &(_563))){
+      part = _563;
       {
         if(! Var_is(part, 26720)) continue;
         {
           Var value;
-          Map _x2c_gensym_macro_object_82 = Var_map(part);
-          unsigned _x2c_gensym_macro_cursor_85 = 0;
-          Var _x2c_gensym_macro_cursor_output_66;
-          Var _x2c_gensym_macro_cursor_output_67;
-          while(Map_try_next(_x2c_gensym_macro_object_82, &(_x2c_gensym_macro_cursor_85), &(_x2c_gensym_macro_cursor_output_66), &(_x2c_gensym_macro_cursor_output_67))){
-            value = _x2c_gensym_macro_cursor_output_67;
+          Map _558 = Var_map(part);
+          unsigned _559 = 0;
+          Var _560;
+          Var _561;
+          while(Map_try_next(_558, &(_559), &(_560), &(_561))){
+            value = _561;
             {
-              Var _x2c_gensym_match_var_15 = value;
-              int _x2c_gensym_match_none_15 = ! Var_is(_x2c_gensym_match_var_15, 806120);
-              List _x2c_gensym_match_expr_34 = Var_list_payload(_x2c_gensym_match_var_15);
-              if(! _x2c_gensym_match_none_15){List _x2c_gensym_match_at_85, _x2c_gensym_match_at_86, _x2c_gensym_match_at_87; Var x2c_match_value_0; if(_x2c_gensym_match_expr_34 && Var_equal(_x2c_gensym_match_expr_34 -> car, _171 -> car) &&(_x2c_gensym_match_at_85 = _x2c_gensym_match_expr_34 ->cdr) &&(_x2c_gensym_match_at_86 = _x2c_gensym_match_at_85 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_86 ->car, 1) && Var_is(_x2c_gensym_match_at_86 -> car, 26720) && !(_x2c_gensym_match_at_87 = _x2c_gensym_match_at_86 ->cdr)){
+              Var _1279 = value;
+              int _1275 = ! Var_is(_1279, 806120);
+              List _1274 = Var_list_payload(_1279);
+              if(! _1275){List _1276, _1277, _1278; Var _897; if(_1274 && Var_equal(_1274 -> car, __283 -> car) &&(_1276 = _1274 ->cdr) &&(_1277 = _1276 ->cdr) &&(_897 = _1277 ->car, 1) && Var_is(_1277 -> car, 26720) && !(_1278 = _1277 ->cdr)){
                 Var hashes;
-                hashes = x2c_match_value_0;
-                Var _x2c_gensym_match_value_14 = hashes;
+                hashes = _897;
+                Var _554 = hashes;
                 {
-                  Map hashes = Var_map_payload(_x2c_gensym_match_value_14);
+                  Map hashes = Var_map_payload(_554);
                   Map_merge(c -> meta_hashes, hashes);
                 }
 
@@ -5538,21 +5539,21 @@ Compiler_forget_provisional_entries();
 List Sym_get_exact(Sym, List);
 
 Map Compiler_meta_provider_hashes(Compiler c, String provider){
-  if(! _init_guard_) _file_init_();
-  return Var_map_payload(List_caddr(Sym_get_exact(c -> sym, cons(_32, cons(List_var(cons(_91, cons(String_var(provider), _93))), NULL)))));
+  if(! __473) __474();
+  return Var_map_payload(List_caddr(Sym_get_exact(c -> sym, cons(__144, cons(List_var(cons(__203, cons(String_var(provider), __205))), NULL)))));
 }
 
 void Compiler_add_linked_meta_provider_hashes(Compiler c, Map rows){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   {
     String path;
-    Iter _x2c_gensym_macro_iterator_86 = Map_keys(c -> deps, &(struct Iter){
+    Iter _577 = Map_keys(c -> deps, &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_86;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_86, &(_x2c_gensym_macro_item_86))){
-      path = Var_as_string(_x2c_gensym_macro_item_86);
+    Var _578;
+    while(Iter_try_next(_577, &(_578))){
+      path = Var_as_string(_578);
       {
         if(! Path_is_x2c_source(path)) continue;
         String canonical = _canonical_path(path);
@@ -5563,18 +5564,18 @@ void Compiler_add_linked_meta_provider_hashes(Compiler c, Map rows){
         Map hashes = NULL;
         {
           Var part;
-          Iter _x2c_gensym_macro_iterator_84 = Var_iter(List_car(entry), &(struct Iter){
+          Iter _567 = Var_iter(List_car(entry), &(struct Iter){
             int_var(0)
           }
           );
-          Var _x2c_gensym_macro_item_84;
-          while(Iter_try_next(_x2c_gensym_macro_iterator_84, &(_x2c_gensym_macro_item_84))){
-            part = _x2c_gensym_macro_item_84;
+          Var _568;
+          while(Iter_try_next(_567, &(_568))){
+            part = _568;
             {
               if(! Var_is(part, 26720)) continue;
               Var value;
-              if(Map_try_get(Var_map(part), List_var(cons(_32, cons(List_var(cons(_111, cons(String_var(provider), _93))), NULL))), &(value))) proof = Var_list_payload(value);
-              if(Map_try_get(Var_map(part), List_var(cons(_32, cons(List_var(cons(_91, cons(String_var(provider), _93))), NULL))), &(value))) hashes = Var_map_payload(List_caddr(Var_list(value)));
+              if(Map_try_get(Var_map(part), List_var(cons(__144, cons(List_var(cons(__223, cons(String_var(provider), __205))), NULL))), &(value))) proof = Var_list_payload(value);
+              if(Map_try_get(Var_map(part), List_var(cons(__144, cons(List_var(cons(__203, cons(String_var(provider), __205))), NULL))), &(value))) hashes = Var_map_payload(List_caddr(Var_list(value)));
             }
 
           }
@@ -5582,13 +5583,13 @@ void Compiler_add_linked_meta_provider_hashes(Compiler c, Map rows){
         }
         {
           String name;
-          Iter _x2c_gensym_macro_iterator_85 = Map_keys(hashes, &(struct Iter){
+          Iter _572 = Map_keys(hashes, &(struct Iter){
             int_var(0)
           }
           );
-          Var _x2c_gensym_macro_item_85;
-          while(Iter_try_next(_x2c_gensym_macro_iterator_85, &(_x2c_gensym_macro_item_85))){
-            name = Var_as_string(_x2c_gensym_macro_item_85);
+          Var _573;
+          while(Iter_try_next(_572, &(_573))){
+            name = Var_as_string(_573);
             {
               if(!(Map_contains(c -> project_meta, String_var(name))) && !(Map_contains(c -> meta_calls, String_var(name)))) continue;
               proof = List_append(proof, cons(String_var(_content_hash(List_str(_stored_meta_hashes(hashes)))), NULL));
@@ -5608,51 +5609,51 @@ void Compiler_add_linked_meta_provider_hashes(Compiler c, Map rows){
 }
 
 void Compiler_name_meta_provider_bindings(Compiler c, String path, int index){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   List entry = _entry(c, _canonical_path(path));
   if(! List_truth(entry)) return;
   {
     String name;
-    Iter _x2c_gensym_macro_iterator_87 = Var_iter(List_caddr(entry), &(struct Iter){
+    Iter _582 = Var_iter(List_caddr(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_87;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_87, &(_x2c_gensym_macro_item_87))){
-      name = Var_as_string(_x2c_gensym_macro_item_87);
+    Var _583;
+    while(Iter_try_next(_582, &(_583))){
+      name = Var_as_string(_583);
       f9_providers____name_meta_provider(c, name, index);
     }
 
   }
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_89 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _595 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_89;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_89, &(_x2c_gensym_macro_item_89))){
-      part = _x2c_gensym_macro_item_89;
+    Var _596;
+    while(Iter_try_next(_595, &(_596))){
+      part = _596;
       {
         if(! Var_is(part, 26720)) continue;
         {
           Var value;
-          Map _x2c_gensym_macro_object_88 = Var_map(part);
-          unsigned _x2c_gensym_macro_cursor_91 = 0;
-          Var _x2c_gensym_macro_cursor_output_68;
-          Var _x2c_gensym_macro_cursor_output_69;
-          while(Map_try_next(_x2c_gensym_macro_object_88, &(_x2c_gensym_macro_cursor_91), &(_x2c_gensym_macro_cursor_output_68), &(_x2c_gensym_macro_cursor_output_69))){
-            value = _x2c_gensym_macro_cursor_output_69;
+          Map _591 = Var_map(part);
+          unsigned _592 = 0;
+          Var _593;
+          Var _594;
+          while(Map_try_next(_591, &(_592), &(_593), &(_594))){
+            value = _594;
             {
-              Var _x2c_gensym_match_var_16 = value;
-              int _x2c_gensym_match_none_16 = ! Var_is(_x2c_gensym_match_var_16, 806120);
-              List _x2c_gensym_match_expr_35 = Var_list_payload(_x2c_gensym_match_var_16);
-              if(! _x2c_gensym_match_none_16){List _x2c_gensym_match_at_88, _x2c_gensym_match_at_89; Var x2c_match_value_0; if(_x2c_gensym_match_expr_35 && Var_equal(_x2c_gensym_match_expr_35 -> car, _180 -> car) &&(_x2c_gensym_match_at_88 = _x2c_gensym_match_expr_35 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_88 ->car, 1) && Var_is(_x2c_gensym_match_at_88 -> car, 1318210446) && !(_x2c_gensym_match_at_89 = _x2c_gensym_match_at_88 ->cdr)){
+              Var _1284 = value;
+              int _1281 = ! Var_is(_1284, 806120);
+              List _1280 = Var_list_payload(_1284);
+              if(! _1281){List _1282, _1283; Var _897; if(_1280 && Var_equal(_1280 -> car, __292 -> car) &&(_1282 = _1280 ->cdr) &&(_897 = _1282 ->car, 1) && Var_is(_1282 -> car, 1318210446) && !(_1283 = _1282 ->cdr)){
                 Var name;
-                name = x2c_match_value_0;
-                Var _x2c_gensym_match_value_15 = name;
+                name = _897;
+                Var _587 = name;
                 {
-                  String name = Var_as_string(_x2c_gensym_match_value_15);
+                  String name = Var_as_string(_587);
                   f9_providers____name_meta_provider(c, name, index);
                 }
 
@@ -5675,20 +5676,20 @@ void Compiler_name_meta_provider_bindings(Compiler c, String path, int index){
 
 static int f9_providers____linked_provider_current(Compiler c, String path, Map seen){
   Var current;
-  if(Map_try_get(linked_providers, String_var(path), &(current))) return Var_int(Var_convert_at(current, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_2 = {.file = "../../src/collect/providers.x",.function = "f9_providers____linked_provider_current",.line = 125}; & _x2c_gensym_error_site_2; })));
+  if(Map_try_get(linked_providers, String_var(path), &(current))) return Var_int(Var_convert_at(current, 3453797, ({ static const X2CErrorSite _1479 = {.file = "../../src/collect/providers.x",.function = "f9_providers____linked_provider_current",.line = 125}; & _1479; })));
   if(Map_contains(seen, String_var(path))) return 1;
   Map_setindex(seen, String_var(path), int_var(1));
   List source = Compiler_linked_meta_provider_source(Compiler_portable_path(path));
   {
-    List _x2c_gensym_match_expr_36 = source;
-    {List _x2c_gensym_match_at_90, _x2c_gensym_match_at_91; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_36 && _x2c_gensym_match_expr_36 ->car.u64 == 9224497938069557450ULL &&(_x2c_gensym_match_at_90 = _x2c_gensym_match_expr_36 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_90 ->car, 1) &&(_x2c_gensym_match_at_91 = _x2c_gensym_match_at_90 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_91 ->car, 1) && Var_is(_x2c_gensym_match_at_91 -> car, 806120)){
+    List _1285 = source;
+    {List _1286, _1287; Var _897, _1116; if(_1285 && _1285 ->car.u64 == 9224497938069557450ULL &&(_1286 = _1285 ->cdr) &&(_897 = _1286 ->car, 1) &&(_1287 = _1286 ->cdr) &&(_1116 = _1287 ->car, 1) && Var_is(_1287 -> car, 806120)){
       Var hash;
-      hash = x2c_match_value_0;
+      hash = _897;
       Var dependencies;
-      dependencies = x2c_match_value_1;
-      Var _x2c_gensym_match_value_16 = dependencies;
+      dependencies = _1116;
+      Var _600 = dependencies;
       {
-        List dependencies = Var_list_payload(_x2c_gensym_match_value_16);
+        List dependencies = Var_list_payload(_600);
         {
           if(! _hash_matches(c, path, hash)) return 0;
           Map found = _read_dependencies(c, dependencies);
@@ -5696,14 +5697,14 @@ static int f9_providers____linked_provider_current(Compiler c, String path, Map 
           {
             String dependency;
             Var expected;
-            Map _x2c_gensym_macro_object_90 = found;
-            unsigned _x2c_gensym_macro_cursor_93 = 0;
-            Var _x2c_gensym_macro_cursor_output_70;
-            Var _x2c_gensym_macro_cursor_output_71;
-            while(Map_try_next(_x2c_gensym_macro_object_90, &(_x2c_gensym_macro_cursor_93), &(_x2c_gensym_macro_cursor_output_70), &(_x2c_gensym_macro_cursor_output_71))){
-              dependency = Var_as_string(_x2c_gensym_macro_cursor_output_70);
-              expected = _x2c_gensym_macro_cursor_output_71;
-              if(Path_is_x2c_source(dependency) && Var_is_row(expected, 11, 7, 1) && ! String_startswith(Var_as_string(expected), cons(String_var(_120), NULL)) && List_truth(Compiler_linked_meta_provider_source(Compiler_portable_path(dependency))) && ! f9_providers____linked_provider_current(c, dependency, seen)) return 0;
+            Map _604 = found;
+            unsigned _605 = 0;
+            Var _606;
+            Var _607;
+            while(Map_try_next(_604, &(_605), &(_606), &(_607))){
+              dependency = Var_as_string(_606);
+              expected = _607;
+              if(Path_is_x2c_source(dependency) && Var_is_row(expected, 11, 7, 1) && ! String_startswith(Var_as_string(expected), cons(String_var(__232), NULL)) && List_truth(Compiler_linked_meta_provider_source(Compiler_portable_path(dependency))) && ! f9_providers____linked_provider_current(c, dependency, seen)) return 0;
             }
 
           }
@@ -5734,78 +5735,78 @@ static List f9_providers____meta_provider_entry(Compiler c, String canonical){
   if(! List_truth(entry)){
     DiagnosticsHold hold = Diagnostics_hold(c -> diagnostics);
     {
-      int * _x2c_gensym_macro_address_21 = & c -> meta_build;
-      int _x2c_gensym_macro_previous_21 = * _x2c_gensym_macro_address_21;
+      int * _609 = & c -> meta_build;
+      int _610 = * _609;
       {
-        _x2c_gensym_defer_env_43 _x2c_gensym_macro_environment_45 ={
+        __90 _1310 ={
           0
         }
         ;
-        _x2c_gensym_macro_environment_45._x2c_gensym_defer_capture_70 =(const void *) & _x2c_gensym_macro_address_21;
-        _x2c_gensym_macro_environment_45._x2c_gensym_defer_capture_71 =(const void *) & _x2c_gensym_macro_previous_21;
-        X2CCleanup _x2c_gensym_defer_record_47 ={
-          .fn = _x2c_gensym_defer_cleanup_47, .env = & _x2c_gensym_macro_environment_45
+        _1310._1288 =(const void *) & _609;
+        _1310._1289 =(const void *) & _610;
+        X2CCleanup _1300 ={
+          .fn = __91, .env = & _1310
         }
         ;
-        x2c_cleanup_push(& _x2c_gensym_defer_record_47);
+        x2c_cleanup_push(& _1300);
         {
-          * _x2c_gensym_macro_address_21 = 1;
+          * _609 = 1;
           {
-            int * _x2c_gensym_macro_address_22 = & c -> signature_only;
-            int _x2c_gensym_macro_previous_22 = * _x2c_gensym_macro_address_22;
+            int * _611 = & c -> signature_only;
+            int _612 = * _611;
             {
-              _x2c_gensym_defer_env_44 _x2c_gensym_macro_environment_44 ={
+              __92 _1309 ={
                 0
               }
               ;
-              _x2c_gensym_macro_environment_44._x2c_gensym_defer_capture_72 =(const void *) & _x2c_gensym_macro_address_22;
-              _x2c_gensym_macro_environment_44._x2c_gensym_defer_capture_73 =(const void *) & _x2c_gensym_macro_previous_22;
-              X2CCleanup _x2c_gensym_defer_record_48 ={
-                .fn = _x2c_gensym_defer_cleanup_48, .env = & _x2c_gensym_macro_environment_44
+              _1309._1292 =(const void *) & _611;
+              _1309._1293 =(const void *) & _612;
+              X2CCleanup _1301 ={
+                .fn = __93, .env = & _1309
               }
               ;
-              x2c_cleanup_push(& _x2c_gensym_defer_record_48);
+              x2c_cleanup_push(& _1301);
               {
-                * _x2c_gensym_macro_address_22 = 1;
+                * _611 = 1;
                 {
-                  int * _x2c_gensym_macro_address_23 = & c -> recovery_depth;
-                  int _x2c_gensym_macro_previous_23 = * _x2c_gensym_macro_address_23;
+                  int * _613 = & c -> recovery_depth;
+                  int _614 = * _613;
                   {
-                    _x2c_gensym_defer_env_45 _x2c_gensym_macro_environment_43 ={
+                    __94 _1308 ={
                       0
                     }
                     ;
-                    _x2c_gensym_macro_environment_43._x2c_gensym_defer_capture_74 =(const void *) & _x2c_gensym_macro_address_23;
-                    _x2c_gensym_macro_environment_43._x2c_gensym_defer_capture_75 =(const void *) & _x2c_gensym_macro_previous_23;
-                    X2CCleanup _x2c_gensym_defer_record_49 ={
-                      .fn = _x2c_gensym_defer_cleanup_49, .env = & _x2c_gensym_macro_environment_43
+                    _1308._1296 =(const void *) & _613;
+                    _1308._1297 =(const void *) & _614;
+                    X2CCleanup _1302 ={
+                      .fn = __95, .env = & _1308
                     }
                     ;
-                    x2c_cleanup_push(& _x2c_gensym_defer_record_49);
+                    x2c_cleanup_push(& _1302);
                     {
-                      * _x2c_gensym_macro_address_23 = c -> recovery_depth + 1;
+                      * _613 = c -> recovery_depth + 1;
                       {
                         {
-                          ExceptionFrame _x2c_gensym_exception_frame_0;
-                          static MatchCaptureSite _x2c_gensym_macro_arms_0[1];
-                          Var _x2c_gensym_macro_patterns_0[1];
-                          static ErrorCatchSite _x2c_gensym_macro_site_0 ={
-                            _x2c_gensym_macro_arms_0, -1, 1, ERROR_CATCH_PENDING, - 1
+                          ExceptionFrame _1303;
+                          static MatchCaptureSite _1304[1];
+                          Var _1305[1];
+                          static ErrorCatchSite _1306 ={
+                            _1304, -1, 1, ERROR_CATCH_PENDING, - 1
                           }
                           ;
-                          if(x2c_error_catch_site_pending(& _x2c_gensym_macro_site_0)){
-                            _x2c_gensym_macro_patterns_0[0] = List_var(cons(Symbol_var(28682226919752), cons(Symbol_var(54), NULL)));
+                          if(x2c_error_catch_site_pending(& _1306)){
+                            _1305[0] = List_var(cons(Symbol_var(28682226919752), cons(Symbol_var(54), NULL)));
                           }
-                          volatile ErrorHandler _x2c_gensym_error_handler_0 = x2c_error_catch_site_push(& _x2c_gensym_exception_frame_0, & _x2c_gensym_macro_site_0, _x2c_gensym_macro_patterns_0);
-                          x2c_exception_push(& _x2c_gensym_exception_frame_0);
-                          if(! sigsetjmp(_x2c_gensym_exception_frame_0.env, 0)) entry = _walk_cold(c, canonical, canonical, Map_new(), Map_new());
+                          volatile ErrorHandler _608 = x2c_error_catch_site_push(& _1303, & _1306, _1305);
+                          x2c_exception_push(& _1303);
+                          if(! sigsetjmp(_1303.env, 0)) entry = _walk_cold(c, canonical, canonical, Map_new(), Map_new());
                           else{
-                            x2c_exception_landed(& _x2c_gensym_exception_frame_0);
-                            if(x2c_exception_is_error_target(& _x2c_gensym_exception_frame_0)){
-                              int _x2c_gensym_macro_selected_0 = x2c_error_catch_selected(_x2c_gensym_error_handler_0);
-                              x2c_error_catch_detach(_x2c_gensym_error_handler_0);
-                              x2c_exception_mark_handled(& _x2c_gensym_exception_frame_0);
-                              if(_x2c_gensym_macro_selected_0 == 0){
+                            x2c_exception_landed(& _1303);
+                            if(x2c_exception_is_error_target(& _1303)){
+                              int _1307 = x2c_error_catch_selected(_608);
+                              x2c_error_catch_detach(_608);
+                              x2c_exception_mark_handled(& _1303);
+                              if(_1307 == 0){
                                 {
                                   entry = NULL;
                                 }
@@ -5814,34 +5815,34 @@ static List f9_providers____meta_provider_entry(Compiler c, String canonical){
 
                             }
                             else{
-                              x2c_error_catch_close(_x2c_gensym_error_handler_0);
-                              _x2c_gensym_error_handler_0 = NULL;
-                              x2c_exception_leave(& _x2c_gensym_exception_frame_0);
+                              x2c_error_catch_close(_608);
+                              _608 = NULL;
+                              x2c_exception_leave(& _1303);
                               __builtin_unreachable();
                             }
 
                           }
-                          x2c_error_catch_close(_x2c_gensym_error_handler_0);
-                          _x2c_gensym_error_handler_0 = NULL;
-                          x2c_exception_leave(& _x2c_gensym_exception_frame_0);
+                          x2c_error_catch_close(_608);
+                          _608 = NULL;
+                          x2c_exception_leave(& _1303);
                         }
 
                       }
 
                     }
-                    x2c_cleanup_leave(& _x2c_gensym_defer_record_49);
+                    x2c_cleanup_leave(& _1302);
                   }
 
                 }
 
               }
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_48);
+              x2c_cleanup_leave(& _1301);
             }
 
           }
 
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_47);
+        x2c_cleanup_leave(& _1300);
       }
 
     }
@@ -5850,23 +5851,28 @@ static List f9_providers____meta_provider_entry(Compiler c, String canonical){
   return entry;
 }
 
+void Compiler_set_fact(Compiler, Var, Var);
+
+void Compiler_name_meta_function(Compiler c, List binding, int index, String name){
+  if(! __473) __474();
+  Compiler_set_fact(c, List_var(cons(__293, cons(List_var(binding), NULL))), String_var(Compiler_stable_global(c, String_join(NULL, cons(String_var(__294), cons(String_var(int_str(index)), cons(String_var(__295), cons(String_var(name), NULL))))))));
+}
+
 int Compiler_bind_native_meta(Compiler, String);
 
 List Sym_lookup(Sym, List, Type *);
-
-void Compiler_set_fact(Compiler, Var, Var);
 
 static void f9_providers____name_meta_provider(Compiler c, String name, int index){
   if(Map_contains(Sym_file_statics(c -> sym), List_var(cons(String_var(name), NULL)))) return;
   if(Map_contains(c -> native_meta, String_var(name)) && Compiler_bind_native_meta(c, name)) return;
   List binding = Sym_lookup(c -> sym, cons(String_var(name), NULL), NULL);
-  if(List_truth(binding)) Compiler_set_fact(c, List_var(cons(_181, cons(List_var(binding), NULL))), String_var(String_join(NULL, cons(String_var(_182), cons(String_var(int_str(index)), cons(String_var(_27), cons(String_var(name), NULL)))))));
+  if(List_truth(binding)) Compiler_name_meta_function(c, binding, index, name);
 }
 
 void Compiler_select_package_module(Compiler, String, String, Token);
 
 void Compiler_collect_package(Compiler c, String name, Token token){
-  if(! _init_guard_) _file_init_();
+  if(! __473) __474();
   if(Map_contains(c -> package_roots, String_var(name))) return;
   String root = NULL;
   String entry = f8_packages____find_package(c, name, &(root), token);
@@ -5874,22 +5880,22 @@ void Compiler_collect_package(Compiler c, String name, Token token){
   Compiler_select_package_module(c, name, root, token);
   Compiler package = Compiler_new_shared(c);
   {
-    _x2c_gensym_defer_env_46 _x2c_gensym_macro_environment_46 ={
+    __96 _1316 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_46._x2c_gensym_defer_capture_76 =(const void *) & c;
-    _x2c_gensym_macro_environment_46._x2c_gensym_defer_capture_77 =(const void *) & package;
-    X2CCleanup _x2c_gensym_defer_record_50 ={
-      .fn = _x2c_gensym_defer_cleanup_50, .env = & _x2c_gensym_macro_environment_46
+    _1316._1311 =(const void *) & c;
+    _1316._1312 =(const void *) & package;
+    X2CCleanup _1315 ={
+      .fn = __97, .env = & _1316
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_50);
+    x2c_cleanup_push(& _1315);
     {
       package -> interface_provider = 1;
       package -> package = name;
       package -> filename = entry;
-      String response = String_join(NULL, cons(String_var(root), cons(String_var(_183), cons(String_var(name), cons(String_var(_184), NULL)))));
+      String response = String_join(NULL, cons(String_var(root), cons(String_var(__296), cons(String_var(name), cons(String_var(__297), NULL)))));
       if(SourceView_exists(c -> sources, response)) Compiler_add_translation_dependency(c, response);
       f8_packages____walk_package(c, package, entry, token);
       Map_merge(c -> fn_defs, package -> fn_defs);
@@ -5903,7 +5909,7 @@ void Compiler_collect_package(Compiler c, String name, Token token){
       f8_packages____install(&(s));
       Map_setindex(c -> package_effects, String_var(name), List_var(Array_list_free(s.exports)));
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_50);
+    x2c_cleanup_leave(& _1315);
   }
 
 }
@@ -5911,34 +5917,34 @@ void Compiler_collect_package(Compiler c, String name, Token token){
 static String f8_packages____find_package(Compiler c, String name, String * root, Token token){
   String entry = SourceView_package_entry(c -> sources, c -> package_dirs, name, &((* root)));
   if(String_truth(entry)) return entry;
-  Compiler_report_error(c, 306819428, String_join(NULL, cons(String_var(_185), cons(String_var(name), cons(String_var(_14), NULL)))), token, cons(String_var(String_join(NULL, cons(String_var(f8_packages____package_search(name, c -> package_dirs)), NULL))), NULL));
+  Compiler_report_error(c, 306819428, String_join(NULL, cons(String_var(__298), cons(String_var(name), cons(String_var(__126), NULL)))), token, cons(String_var(String_join(NULL, cons(String_var(f8_packages____package_search(name, c -> package_dirs)), NULL))), NULL));
 }
 
 static String f8_packages____package_search(String name, List roots){
-  if(! List_truth(roots)) return _186;
-  String here = String_join(NULL, cons(String_var(Path_absolute(_7)), cons(String_var(_8), NULL)));
+  if(! List_truth(roots)) return __299;
+  String here = String_join(NULL, cons(String_var(Path_absolute(__119)), cons(String_var(__120), NULL)));
   Array directories = Array_new();
   {
     String root;
-    List _x2c_gensym_macro_object_91 = roots;
-    List _x2c_gensym_macro_cursor_94 = _x2c_gensym_macro_object_91;
-    Var _x2c_gensym_macro_cursor_output_72;
-    while(List_try_next(_x2c_gensym_macro_object_91, &(_x2c_gensym_macro_cursor_94), &(_x2c_gensym_macro_cursor_output_72))){
-      root = Var_as_string(_x2c_gensym_macro_cursor_output_72);
+    List _618 = roots;
+    List _619 = _618;
+    Var _620;
+    while(List_try_next(_618, &(_619), &(_620))){
+      root = Var_as_string(_620);
       {
         String package =({
-          Var _x2c_gensym_literal_part_44 = String_var(String_remove_prefix(Path_absolute(root), here));  String_join(NULL, cons(_x2c_gensym_literal_part_44, cons(String_var(_8), cons(String_var(name), NULL))));
+          Var _1317 = String_var(String_remove_prefix(Path_absolute(root), here));  String_join(NULL, cons(_1317, cons(String_var(__120), cons(String_var(name), NULL))));
         }
         );
-        Array_push(directories, String_var(String_join(NULL, cons(String_var(package), cons(String_var(_187), NULL)))));
+        Array_push(directories, String_var(String_join(NULL, cons(String_var(package), cons(String_var(__300), NULL)))));
         Array_push(directories, String_var(package));
       }
 
     }
 
   }
-  String searched = String_join(_188, Array_list_free(directories));
-  return String_join(NULL, cons(String_var(_189), cons(String_var(name), cons(String_var(_190), cons(String_var(name), cons(String_var(_191), cons(String_var(searched), NULL)))))));
+  String searched = String_join(__301, Array_list_free(directories));
+  return String_join(NULL, cons(String_var(__302), cons(String_var(name), cons(String_var(__303), cons(String_var(name), cons(String_var(__304), cons(String_var(searched), NULL)))))));
 }
 
 Map Sym_base_symbols(Sym);
@@ -5952,7 +5958,7 @@ static void f8_packages____walk_package(Compiler c, Compiler package, String ent
     return;
   }
   String text = NULL;
-  if(! Compiler_read_source(package, entry, &(text))) Compiler_report_error(c, 306819428, String_join(NULL, cons(String_var(_192), cons(String_var(package -> package), cons(String_var(_14), NULL)))), token, cons(String_var(String_join(NULL, cons(String_var(_11), cons(String_var(entry), NULL)))), NULL));
+  if(! Compiler_read_source(package, entry, &(text))) Compiler_report_error(c, 306819428, String_join(NULL, cons(String_var(__305), cons(String_var(package -> package), cons(String_var(__126), NULL)))), token, cons(String_var(String_join(NULL, cons(String_var(__123), cons(String_var(entry), NULL)))), NULL));
   _walk_apart(package, entry, text, globs, visited);
 }
 
@@ -5960,23 +5966,23 @@ static void f8_packages____gather_surface(f8_packages___Surface * s, String path
   Compiler_merge_translation_dependencies((* s).c, Var_map_payload(List_getindex(entry, 3)));
   {
     Var part;
-    Iter _x2c_gensym_macro_iterator_92 = Var_iter(List_car(entry), &(struct Iter){
+    Iter _623 = Var_iter(List_car(entry), &(struct Iter){
       int_var(0)
     }
     );
-    Var _x2c_gensym_macro_item_92;
-    while(Iter_try_next(_x2c_gensym_macro_iterator_92, &(_x2c_gensym_macro_item_92))){
-      part = _x2c_gensym_macro_item_92;
+    Var _624;
+    while(Iter_try_next(_623, &(_624))){
+      part = _624;
       {
-        List _x2c_gensym_match_expr_37 = cons(part, NULL);
+        List _1318 = cons(part, NULL);
         switch(0){
-          default:{List _x2c_gensym_match_at_92; Var x2c_match_value_0; if(_x2c_gensym_match_expr_37 &&(x2c_match_value_0 = _x2c_gensym_match_expr_37 ->car, 1) && Var_is(_x2c_gensym_match_expr_37 -> car, 26720) && !(_x2c_gensym_match_at_92 = _x2c_gensym_match_expr_37 ->cdr)){{
+          default:{List _1319; Var _897; if(_1318 &&(_897 = _1318 ->car, 1) && Var_is(_1318 -> car, 26720) && !(_1319 = _1318 ->cdr)){{
             Var rows;
-            rows = x2c_match_value_0;
+            rows = _897;
             {
-              Var _x2c_gensym_match_value_17 = rows;
+              Var _621 = rows;
               {
-                Map rows = Var_map_payload(_x2c_gensym_match_value_17);
+                Map rows = Var_map_payload(_621);
                 f8_packages____merge_surface(&((* s)), path, rows);
               }
 
@@ -5984,13 +5990,13 @@ static void f8_packages____gather_surface(f8_packages___Surface * s, String path
 
           }
           break;
-          }}{List _x2c_gensym_match_at_92; Var x2c_match_value_0; if(_x2c_gensym_match_expr_37 &&(x2c_match_value_0 = _x2c_gensym_match_expr_37 ->car, 1) && Var_is(_x2c_gensym_match_expr_37 -> car, 1318210446) && !(_x2c_gensym_match_at_92 = _x2c_gensym_match_expr_37 ->cdr)){{
+          }}{List _1319; Var _897; if(_1318 &&(_897 = _1318 ->car, 1) && Var_is(_1318 -> car, 1318210446) && !(_1319 = _1318 ->cdr)){{
             Var include;
-            include = x2c_match_value_0;
+            include = _897;
             {
-              Var _x2c_gensym_match_value_18 = include;
+              Var _622 = include;
               {
-                String include = Var_as_string(_x2c_gensym_match_value_18);
+                String include = Var_as_string(_622);
                 f8_packages____include_surface(&((* s)), include);
               }
 
@@ -6021,32 +6027,32 @@ static void f8_packages____include_surface(f8_packages___Surface * s, String pat
 List Sym_get(Sym, List);
 
 static void f8_packages____merge_surface(f8_packages___Surface * s, String path, Map rows){
-  String prefix = String_join(NULL, cons(String_var((* s).name), cons(String_var(_193), NULL)));
+  String prefix = String_join(NULL, cons(String_var((* s).name), cons(String_var(__306), NULL)));
   int keeps = f8_packages____keeps_spellings(path);
-  int foreign = ! String_startswith(path, cons(String_var(String_join(NULL, cons(String_var((* s).root), cons(String_var(_8), NULL)))), NULL));
+  int foreign = ! String_startswith(path, cons(String_var(String_join(NULL, cons(String_var((* s).root), cons(String_var(__120), NULL)))), NULL));
   Array exports = Array_new();
-  const Array _x2c_gensym_macro_acquired_13 = exports;
+  const Array _628 = exports;
   {
-    _x2c_gensym_defer_env_47 _x2c_gensym_macro_environment_47 ={
+    __98 _1335 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_47._x2c_gensym_defer_capture_78 =(const void *) & _x2c_gensym_macro_acquired_13;
-    X2CCleanup _x2c_gensym_defer_record_51 ={
-      .fn = _x2c_gensym_defer_cleanup_51, .env = & _x2c_gensym_macro_environment_47
+    _1335._1331 =(const void *) & _628;
+    X2CCleanup _1334 ={
+      .fn = __99, .env = & _1335
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_51);
+    x2c_cleanup_push(& _1334);
     {
       {
         Var key, value;
-        Map _x2c_gensym_macro_object_93 = rows;
-        unsigned _x2c_gensym_macro_cursor_96 = 0;
-        Var _x2c_gensym_macro_cursor_output_73;
-        Var _x2c_gensym_macro_cursor_output_74;
-        while(Map_try_next(_x2c_gensym_macro_object_93, &(_x2c_gensym_macro_cursor_96), &(_x2c_gensym_macro_cursor_output_73), &(_x2c_gensym_macro_cursor_output_74))){
-          key = _x2c_gensym_macro_cursor_output_73;
-          value = _x2c_gensym_macro_cursor_output_74;
+        Map _632 = rows;
+        unsigned _633 = 0;
+        Var _634;
+        Var _635;
+        while(Map_try_next(_632, &(_633), &(_634), &(_635))){
+          key = _634;
+          value = _635;
           {
             if(! Var_is_row(key, 9, 7, 4) || Var_is_nil(key)) continue;
             String spelling = f8_packages____package_key_spelling(Var_list_payload(key));
@@ -6054,9 +6060,9 @@ static void f8_packages____merge_surface(f8_packages___Surface * s, String path,
               if(List_truth(Sym_get((* s).c -> sym, Var_list_payload(key)))) continue;
               f8_packages____take(&((* s)), rows, Var_list_payload(key), value);
               {
-                List _x2c_gensym_match_expr_38 = cons(key, cons(value, NULL));
-                {List _x2c_gensym_match_at_93, _x2c_gensym_match_at_94, _x2c_gensym_match_at_95, _x2c_gensym_match_at_96, _x2c_gensym_match_at_97, _x2c_gensym_match_at_98, _x2c_gensym_match_at_99, _x2c_gensym_match_at_100, _x2c_gensym_match_at_101, _x2c_gensym_match_at_102; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_38 &&(Var_is(_x2c_gensym_match_expr_38 -> car, 806120) &&(_x2c_gensym_match_at_93 = Var_list_payload(_x2c_gensym_match_expr_38 -> car), 1)) && _x2c_gensym_match_at_93 && Var_equal(_x2c_gensym_match_at_93 -> car, Var_list_payload(_214 -> car) -> car) &&(_x2c_gensym_match_at_94 = _x2c_gensym_match_at_93 ->cdr) &&(Var_is(_x2c_gensym_match_at_94 -> car, 806120) &&(_x2c_gensym_match_at_95 = Var_list_payload(_x2c_gensym_match_at_94 -> car), 1)) && _x2c_gensym_match_at_95 &&(_x2c_gensym_match_at_96 = _x2c_gensym_match_at_95 ->cdr) &&(_x2c_gensym_match_at_97 = _x2c_gensym_match_at_96 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_97 ->car, 1) && !(_x2c_gensym_match_at_98 = _x2c_gensym_match_at_97 ->cdr) && !(_x2c_gensym_match_at_99 = _x2c_gensym_match_at_94 ->cdr) &&(_x2c_gensym_match_at_100 = _x2c_gensym_match_expr_38 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_100 ->car, 1) &&((Var_is(_x2c_gensym_match_at_100 -> car, 806120) &&(_x2c_gensym_match_at_101 = Var_list_payload(_x2c_gensym_match_at_100 -> car), 1)) && _x2c_gensym_match_at_101 &&(Var_equal(_x2c_gensym_match_at_101 -> car, Var_list_payload(Var_list_payload(Var_list_payload(_214 -> cdr -> car) -> cdr -> cdr -> car) -> car) -> cdr -> car) || Var_equal(_x2c_gensym_match_at_101 -> car, Var_list_payload(Var_list_payload(Var_list_payload(_214 -> cdr -> car) -> cdr -> cdr -> car) -> car) -> cdr -> cdr -> car))) && !(_x2c_gensym_match_at_102 = _x2c_gensym_match_at_100 ->cdr)){
-                  Var position;  position = x2c_match_value_0;  Var effect;  effect = x2c_match_value_1;  Array_push(exports, List_var(cons(position, cons(effect, NULL))));
+                List _1320 = cons(key, cons(value, NULL));
+                {List _1321, _1322, _1323, _1324, _1325, _1326, _1327, _1328, _1329, _1330; Var _897, _1116; if(_1320 &&(Var_is(_1320 -> car, 806120) &&(_1321 = Var_list_payload(_1320 -> car), 1)) && _1321 && Var_equal(_1321 -> car, Var_list_payload(__327 -> car) -> car) &&(_1322 = _1321 ->cdr) &&(Var_is(_1322 -> car, 806120) &&(_1323 = Var_list_payload(_1322 -> car), 1)) && _1323 &&(_1324 = _1323 ->cdr) &&(_1325 = _1324 ->cdr) &&(_897 = _1325 ->car, 1) && !(_1326 = _1325 ->cdr) && !(_1327 = _1322 ->cdr) &&(_1328 = _1320 ->cdr) &&(_1116 = _1328 ->car, 1) &&((Var_is(_1328 -> car, 806120) &&(_1329 = Var_list_payload(_1328 -> car), 1)) && _1329 &&(Var_equal(_1329 -> car, Var_list_payload(Var_list_payload(Var_list_payload(__327 -> cdr -> car) -> cdr -> cdr -> car) -> car) -> cdr -> car) || Var_equal(_1329 -> car, Var_list_payload(Var_list_payload(Var_list_payload(__327 -> cdr -> car) -> cdr -> cdr -> car) -> car) -> cdr -> cdr -> car))) && !(_1330 = _1328 ->cdr)){
+                  Var position;  position = _897;  Var effect;  effect = _1116;  Array_push(exports, List_var(cons(position, cons(effect, NULL))));
                 }
 
               }
@@ -6071,14 +6077,14 @@ static void f8_packages____merge_surface(f8_packages___Surface * s, String path,
 
     }
     Array_sort(exports); {
-      List entry;  Array _x2c_gensym_macro_object_94 = exports;  int _x2c_gensym_macro_cursor_97 = 0;  Var _x2c_gensym_macro_cursor_output_75;  while(Array_try_next(_x2c_gensym_macro_object_94, &(_x2c_gensym_macro_cursor_97), &(_x2c_gensym_macro_cursor_output_75))){
-        entry = Var_list_payload(_x2c_gensym_macro_cursor_output_75);  Array_push((* s).exports, List_cadr(entry));
+      List entry;  Array _639 = exports;  int _640 = 0;  Var _641;  while(Array_try_next(_639, &(_640), &(_641))){
+        entry = Var_list_payload(_641);  Array_push((* s).exports, List_cadr(entry));
       }
 
     }
 
   }
-  x2c_cleanup_leave(& _x2c_gensym_defer_record_51);
+  x2c_cleanup_leave(& _1334);
 }
 }
 
@@ -6087,19 +6093,19 @@ static void f8_packages____take(f8_packages___Surface * s, Map rows, List key, V
 }
 
 static void f8_packages____reject(f8_packages___Surface * s, String path, String spelling){
-  String name =(* s).name, unit = Var_as_string(List_last(String_split(path, _24, NULL)));  String fix = String_join(NULL, cons(String_var(_215), cons(String_var(name), cons(String_var(_216), NULL))));  Compiler_report_error((* s).c, 306819428, String_join(NULL, cons(String_var(_217), cons(String_var(name), cons(String_var(_218), cons(String_var(spelling), cons(String_var(_14), NULL)))))), (* s).token, cons(String_var(String_join(NULL, cons(String_var(_14), cons(String_var(unit), cons(String_var(_219), cons(String_var(fix), NULL)))))), NULL));
+  String name =(* s).name, unit = Var_as_string(List_last(String_split(path, __136, NULL)));  String fix = String_join(NULL, cons(String_var(__328), cons(String_var(name), cons(String_var(__329), NULL))));  Compiler_report_error((* s).c, 306819428, String_join(NULL, cons(String_var(__330), cons(String_var(name), cons(String_var(__331), cons(String_var(spelling), cons(String_var(__126), NULL)))))), (* s).token, cons(String_var(String_join(NULL, cons(String_var(__126), cons(String_var(unit), cons(String_var(__332), cons(String_var(fix), NULL)))))), NULL));
 }
 
 void Sym_set(Sym, List, List);
 Map Sym_current_symbols(Sym);
 static void f8_packages____install(f8_packages___Surface * s){
   {
-    List key, value;  Map _x2c_gensym_macro_object_95 =(* s).merged;  unsigned _x2c_gensym_macro_cursor_98 = 0;  Var _x2c_gensym_macro_cursor_output_76;  Var _x2c_gensym_macro_cursor_output_77;  while(Map_try_next(_x2c_gensym_macro_object_95, &(_x2c_gensym_macro_cursor_98), &(_x2c_gensym_macro_cursor_output_76), &(_x2c_gensym_macro_cursor_output_77))){
-      key = Var_list_payload(_x2c_gensym_macro_cursor_output_76);  value = Var_list_payload(_x2c_gensym_macro_cursor_output_77); {
+    List key, value;  Map _646 =(* s).merged;  unsigned _647 = 0;  Var _648;  Var _649;  while(Map_try_next(_646, &(_647), &(_648), &(_649))){
+      key = Var_list_payload(_648);  value = Var_list_payload(_649); {
         Sym_set((* s).c -> sym, key, value);  Compiler_copy_source_declaration((* s).c, Sym_current_symbols((* s).c -> sym), (* s).merged, key); {
-          List _x2c_gensym_match_expr_39 = value; {List _x2c_gensym_match_at_103, _x2c_gensym_match_at_104, _x2c_gensym_match_at_105; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_39 && Var_equal(_x2c_gensym_match_expr_39 -> car, _222 -> car) &&(_x2c_gensym_match_at_103 = _x2c_gensym_match_expr_39 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_103 ->car, 1) && Var_is(_x2c_gensym_match_at_103 -> car, 1318210446) &&(_x2c_gensym_match_at_104 = _x2c_gensym_match_at_103 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_104 ->car, 1) && !(_x2c_gensym_match_at_105 = _x2c_gensym_match_at_104 ->cdr)){
-            Var name;  name = x2c_match_value_0;  Var effect;  effect = x2c_match_value_1;  Var _x2c_gensym_match_value_19 = name; {
-              String name = Var_as_string(_x2c_gensym_match_value_19);  Map_setindex((* s).c -> region_effects, String_var(name), effect);
+          List _1336 = value; {List _1337, _1338, _1339; Var _897, _1116; if(_1336 && Var_equal(_1336 -> car, __335 -> car) &&(_1337 = _1336 ->cdr) &&(_897 = _1337 ->car, 1) && Var_is(_1337 -> car, 1318210446) &&(_1338 = _1337 ->cdr) &&(_1116 = _1338 ->car, 1) && !(_1339 = _1338 ->cdr)){
+            Var name;  name = _897;  Var effect;  effect = _1116;  Var _642 = name; {
+              String name = Var_as_string(_642);  Map_setindex((* s).c -> region_effects, String_var(name), effect);
             }
 
           }
@@ -6120,43 +6126,43 @@ static int f8_packages____keeps_spellings(String path){
 }
 
 static int _in_runtime(String path){
-  return String_startswith(path, cons(String_var(String_join(NULL, cons(String_var(_canonical_lib()), cons(String_var(_8), NULL)))), NULL)) || String_startswith(path, cons(String_var(String_join(NULL, cons(String_var(_canonical_include()), cons(String_var(_8), NULL)))), NULL));
+  return String_startswith(path, cons(String_var(String_join(NULL, cons(String_var(_canonical_lib()), cons(String_var(__120), NULL)))), NULL)) || String_startswith(path, cons(String_var(String_join(NULL, cons(String_var(_canonical_include()), cons(String_var(__120), NULL)))), NULL));
 }
 
 static String f8_packages____package_key_spelling(List key){
   {
-    List _x2c_gensym_match_expr_40 = key;  switch(0){
-      default:{List _x2c_gensym_match_at_106, _x2c_gensym_match_at_107; Var x2c_match_value_0; if(_x2c_gensym_match_expr_40 && Var_equal(_x2c_gensym_match_expr_40 -> car, _223 -> car) &&(_x2c_gensym_match_at_106 = _x2c_gensym_match_expr_40 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_106 ->car, 1) && Var_is(_x2c_gensym_match_at_106 -> car, 1318210446) && !(_x2c_gensym_match_at_107 = _x2c_gensym_match_at_106 ->cdr)){{
-        Var name;  name = x2c_match_value_0; {
-          Var _x2c_gensym_match_value_20 = name; {
-            String name = Var_as_string(_x2c_gensym_match_value_20);  return name;
+    List _1340 = key;  switch(0){
+      default:{List _1341, _1342; Var _897; if(_1340 && Var_equal(_1340 -> car, __336 -> car) &&(_1341 = _1340 ->cdr) &&(_897 = _1341 ->car, 1) && Var_is(_1341 -> car, 1318210446) && !(_1342 = _1341 ->cdr)){{
+        Var name;  name = _897; {
+          Var _650 = name; {
+            String name = Var_as_string(_650);  return name;
           }
 
         }
 
       }
-      break;}}{List _x2c_gensym_match_at_106; Var x2c_match_value_0; if(_x2c_gensym_match_expr_40 &&(x2c_match_value_0 = _x2c_gensym_match_expr_40 ->car, 1) && Var_is(_x2c_gensym_match_expr_40 -> car, 1318210446) && !(_x2c_gensym_match_at_106 = _x2c_gensym_match_expr_40 ->cdr)){{
-        Var name;  name = x2c_match_value_0; {
-          Var _x2c_gensym_match_value_21 = name; {
-            String name = Var_as_string(_x2c_gensym_match_value_21);  return String_equal(name, _224) || String_equal(name, _225) ?(String) NULL : name;
+      break;}}{List _1341; Var _897; if(_1340 &&(_897 = _1340 ->car, 1) && Var_is(_1340 -> car, 1318210446) && !(_1341 = _1340 ->cdr)){{
+        Var name;  name = _897; {
+          Var _651 = name; {
+            String name = Var_as_string(_651);  return String_equal(name, __337) || String_equal(name, __338) ?(String) NULL : name;
           }
 
         }
 
       }
-      break;}}{List _x2c_gensym_match_at_106, _x2c_gensym_match_at_107; Var x2c_match_value_0; if(_x2c_gensym_match_expr_40 && _x2c_gensym_match_expr_40 ->car.u64 == 9224497936762874636ULL &&(_x2c_gensym_match_at_106 = _x2c_gensym_match_expr_40 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_106 ->car, 1) && Var_is(_x2c_gensym_match_at_106 -> car, 1318210446) && !(_x2c_gensym_match_at_107 = _x2c_gensym_match_at_106 ->cdr)){{
-        Var name;  name = x2c_match_value_0; {
-          Var _x2c_gensym_match_value_22 = name; {
-            String name = Var_as_string(_x2c_gensym_match_value_22);  return name;
+      break;}}{List _1341, _1342; Var _897; if(_1340 && _1340 ->car.u64 == 9224497936762874636ULL &&(_1341 = _1340 ->cdr) &&(_897 = _1341 ->car, 1) && Var_is(_1341 -> car, 1318210446) && !(_1342 = _1341 ->cdr)){{
+        Var name;  name = _897; {
+          Var _652 = name; {
+            String name = Var_as_string(_652);  return name;
           }
 
         }
 
       }
-      break;}}{List _x2c_gensym_match_at_106; Var x2c_match_value_0; if(_x2c_gensym_match_expr_40 &&(_x2c_gensym_match_expr_40 ->car.u64 == 9224497981422903628ULL || _x2c_gensym_match_expr_40 ->car.u64 == 9224497938079852776ULL || _x2c_gensym_match_expr_40 ->car.u64 == 9224497936806595548ULL || _x2c_gensym_match_expr_40 ->car.u64 == 9224497936761976154ULL) &&(_x2c_gensym_match_at_106 = _x2c_gensym_match_expr_40 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_106 ->car, 1) && Var_is(_x2c_gensym_match_at_106 -> car, 1318210446)){{
-        Var name;  name = x2c_match_value_0; {
-          Var _x2c_gensym_match_value_23 = name; {
-            String name = Var_as_string(_x2c_gensym_match_value_23);  return name;
+      break;}}{List _1341; Var _897; if(_1340 &&(_1340 ->car.u64 == 9224497981422903628ULL || _1340 ->car.u64 == 9224497938079852776ULL || _1340 ->car.u64 == 9224497936806595548ULL || _1340 ->car.u64 == 9224497936761976154ULL) &&(_1341 = _1340 ->cdr) &&(_897 = _1341 ->car, 1) && Var_is(_1341 -> car, 1318210446)){{
+        Var name;  name = _897; {
+          Var _653 = name; {
+            String name = Var_as_string(_653);  return name;
           }
 
         }
@@ -6170,28 +6176,28 @@ static String f8_packages____package_key_spelling(List key){
 }
 
 static int f8_packages____package_protocol_row(List key, Var value){
-  if(! x2c_var_equal_lane(List_car(key), String_var(_224)) || ! Var_is_row(value, 9, 7, 4)) return 0;  List row = Var_list_payload(value);  return List_truth(row) && List_contains(_243, List_car(row));
+  if(! x2c_var_equal_lane(List_car(key), String_var(__337)) || ! Var_is_row(value, 9, 7, 4)) return 0;  List row = Var_list_payload(value);  return List_truth(row) && List_contains(__356, List_car(row));
 }
 
 static void _replay_package_imports(Compiler c, Map globs, Map rows, Array exports){
   Array imports = NULL; {
-    _x2c_gensym_defer_env_48 _x2c_gensym_macro_environment_48 ={
+    __100 _1356 ={
       0
     }
-    ;  _x2c_gensym_macro_environment_48._x2c_gensym_defer_capture_79 =(const void *) & imports;  X2CCleanup _x2c_gensym_defer_record_52 ={
-      .fn = _x2c_gensym_defer_cleanup_52, .env = & _x2c_gensym_macro_environment_48
+    ;  _1356._1352 =(const void *) & imports;  X2CCleanup _1355 ={
+      .fn = __101, .env = & _1356
     }
-    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_52); {
+    ;  x2c_cleanup_push(& _1355); {
       {
-        Var key, value;  Map _x2c_gensym_macro_object_96 = rows;  unsigned _x2c_gensym_macro_cursor_99 = 0;  Var _x2c_gensym_macro_cursor_output_78;  Var _x2c_gensym_macro_cursor_output_79;  while(Map_try_next(_x2c_gensym_macro_object_96, &(_x2c_gensym_macro_cursor_99), &(_x2c_gensym_macro_cursor_output_78), &(_x2c_gensym_macro_cursor_output_79))){
-          key = _x2c_gensym_macro_cursor_output_78;  value = _x2c_gensym_macro_cursor_output_79; {
-            Var _x2c_gensym_match_var_17 = key;  int _x2c_gensym_match_none_17 = ! Var_is(_x2c_gensym_match_var_17, 806120);  List _x2c_gensym_match_expr_41 = Var_list_payload(_x2c_gensym_match_var_17);  if(! _x2c_gensym_match_none_17){List _x2c_gensym_match_at_108, _x2c_gensym_match_at_109, _x2c_gensym_match_at_110, _x2c_gensym_match_at_111, _x2c_gensym_match_at_112, _x2c_gensym_match_at_113; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_41 && Var_equal(_x2c_gensym_match_expr_41 -> car, _249 -> car) &&(_x2c_gensym_match_at_108 = _x2c_gensym_match_expr_41 ->cdr) &&(Var_is(_x2c_gensym_match_at_108 -> car, 806120) &&(_x2c_gensym_match_at_109 = Var_list_payload(_x2c_gensym_match_at_108 -> car), 1)) && _x2c_gensym_match_at_109 &&(_x2c_gensym_match_at_110 = _x2c_gensym_match_at_109 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_110 ->car, 1) &&(_x2c_gensym_match_at_111 = _x2c_gensym_match_at_110 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_111 ->car, 1) && !(_x2c_gensym_match_at_112 = _x2c_gensym_match_at_111 ->cdr) && !(_x2c_gensym_match_at_113 = _x2c_gensym_match_at_108 ->cdr)){
+        Var key, value;  Map _657 = rows;  unsigned _658 = 0;  Var _659;  Var _660;  while(Map_try_next(_657, &(_658), &(_659), &(_660))){
+          key = _659;  value = _660; {
+            Var _1351 = key;  int _1344 = ! Var_is(_1351, 806120);  List _1343 = Var_list_payload(_1351);  if(! _1344){List _1345, _1346, _1347, _1348, _1349, _1350; Var _897, _1116; if(_1343 && Var_equal(_1343 -> car, __362 -> car) &&(_1345 = _1343 ->cdr) &&(Var_is(_1345 -> car, 806120) &&(_1346 = Var_list_payload(_1345 -> car), 1)) && _1346 &&(_1347 = _1346 ->cdr) &&(_897 = _1347 ->car, 1) &&(_1348 = _1347 ->cdr) &&(_1116 = _1348 ->car, 1) && !(_1349 = _1348 ->cdr) && !(_1350 = _1345 ->cdr)){
               Var path;
-              path = x2c_match_value_0;
+              path = _897;
               Var position;
-              position = x2c_match_value_1;
+              position = _1116;
               {
-                if(! Var_is_row(value, 9, 7, 4) || ! List_truth(Var_list(value)) || !(List_contains(_250, List_car(Var_list(value))))) continue;
+                if(! Var_is_row(value, 9, 7, 4) || ! List_truth(Var_list(value)) || !(List_contains(__363, List_car(Var_list(value))))) continue;
                 if((exports == NULL && c -> interface_provider) || ! f8_packages____imported_here(c, Var_as_string(path))){
                   if(! Array_truth(imports)) imports = Array_new();
                   Array_push(imports, List_var(cons(path, cons(position, cons(value, NULL)))));
@@ -6209,13 +6215,13 @@ static void _replay_package_imports(Compiler c, Map globs, Map rows, Array expor
 
     }
     if(! Array_len(imports)){
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_52);
+      x2c_cleanup_leave(& _1355);
       return;
     }
     Array_sort(imports);
     f8_packages____import_all(c, globs, imports, exports);
   }
-  x2c_cleanup_leave(& _x2c_gensym_defer_record_52);
+  x2c_cleanup_leave(& _1355);
 }
 }
 
@@ -6228,17 +6234,17 @@ void Sym_reset(Sym, Map);
 static void f8_packages____import_all(Compiler c, Map globs, Array imports, Array exports){
   Compiler shadow = Compiler_new_shared(c);
   {
-    _x2c_gensym_defer_env_49 _x2c_gensym_macro_environment_49 ={
+    __102 _1372 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_49._x2c_gensym_defer_capture_80 =(const void *) & c;
-    _x2c_gensym_macro_environment_49._x2c_gensym_defer_capture_81 =(const void *) & shadow;
-    X2CCleanup _x2c_gensym_defer_record_53 ={
-      .fn = _x2c_gensym_defer_cleanup_53, .env = & _x2c_gensym_macro_environment_49
+    _1372._1357 =(const void *) & c;
+    _1372._1358 =(const void *) & shadow;
+    X2CCleanup _1371 ={
+      .fn = __103, .env = & _1372
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_53);
+    x2c_cleanup_push(& _1371);
     {
       Compiler_take_unit_state(shadow, c);
       shadow -> builtin_defs = c -> builtin_defs;
@@ -6246,25 +6252,25 @@ static void f8_packages____import_all(Compiler c, Map globs, Array imports, Arra
       Compiler_start_collection(shadow);
       {
         List entry;
-        Array _x2c_gensym_macro_object_97 = imports;
-        int _x2c_gensym_macro_cursor_100 = 0;
-        Var _x2c_gensym_macro_cursor_output_80;
-        while(Array_try_next(_x2c_gensym_macro_object_97, &(_x2c_gensym_macro_cursor_100), &(_x2c_gensym_macro_cursor_output_80))){
-          entry = Var_list_payload(_x2c_gensym_macro_cursor_output_80);
+        Array _667 = imports;
+        int _668 = 0;
+        Var _669;
+        while(Array_try_next(_667, &(_668), &(_669))){
+          entry = Var_list_payload(_669);
           {
-            List _x2c_gensym_match_expr_42 = entry;
+            List _1361 = entry;
             switch(0){
-              default:{List _x2c_gensym_match_at_114, _x2c_gensym_match_at_115, _x2c_gensym_match_at_116, _x2c_gensym_match_at_117, _x2c_gensym_match_at_118, _x2c_gensym_match_at_119, _x2c_gensym_match_at_120, _x2c_gensym_match_at_121; Var x2c_match_value_0, x2c_match_value_1, x2c_match_value_2, x2c_match_value_3; if(_x2c_gensym_match_expr_42 &&(x2c_match_value_0 = _x2c_gensym_match_expr_42 ->car, 1) && Var_is(_x2c_gensym_match_expr_42 -> car, 1318210446) &&(_x2c_gensym_match_at_114 = _x2c_gensym_match_expr_42 ->cdr) &&(_x2c_gensym_match_at_115 = _x2c_gensym_match_at_114 ->cdr) &&(Var_is(_x2c_gensym_match_at_115 -> car, 806120) &&(_x2c_gensym_match_at_116 = Var_list_payload(_x2c_gensym_match_at_115 -> car), 1)) && _x2c_gensym_match_at_116 && Var_equal(_x2c_gensym_match_at_116 -> car, Var_list_payload(_265 -> cdr -> cdr -> car) -> car) &&(_x2c_gensym_match_at_117 = _x2c_gensym_match_at_116 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_117 ->car, 1) && Var_is(_x2c_gensym_match_at_117 -> car, 1318210446) &&(_x2c_gensym_match_at_118 = _x2c_gensym_match_at_117 ->cdr) &&(x2c_match_value_2 = _x2c_gensym_match_at_118 ->car, 1) && Var_is(_x2c_gensym_match_at_118 -> car, 1318210446) &&(_x2c_gensym_match_at_119 = _x2c_gensym_match_at_118 ->cdr) &&(x2c_match_value_3 = _x2c_gensym_match_at_119 ->car, 1) && !(_x2c_gensym_match_at_120 = _x2c_gensym_match_at_119 ->cdr) && !(_x2c_gensym_match_at_121 = _x2c_gensym_match_at_115 ->cdr)){{
-                Var path;  path = x2c_match_value_0;  Var name;  name = x2c_match_value_1;  Var alias;  alias = x2c_match_value_2;  Var members;  members = x2c_match_value_3; {
-                  Var _x2c_gensym_match_value_24 = path;  Var _x2c_gensym_match_value_25 = name;  Var _x2c_gensym_match_value_26 = alias; {
-                    String path = Var_as_string(_x2c_gensym_match_value_24);  String name = Var_as_string(_x2c_gensym_match_value_25);  String alias = Var_as_string(_x2c_gensym_match_value_26);  f8_packages____import_package(shadow, path, name, alias, Var_list_payload(members), exports);
+              default:{List _1362, _1363, _1364, _1365, _1366, _1367, _1368, _1369; Var _897, _1116, _1136, _1370; if(_1361 &&(_897 = _1361 ->car, 1) && Var_is(_1361 -> car, 1318210446) &&(_1362 = _1361 ->cdr) &&(_1363 = _1362 ->cdr) &&(Var_is(_1363 -> car, 806120) &&(_1364 = Var_list_payload(_1363 -> car), 1)) && _1364 && Var_equal(_1364 -> car, Var_list_payload(__378 -> cdr -> cdr -> car) -> car) &&(_1365 = _1364 ->cdr) &&(_1116 = _1365 ->car, 1) && Var_is(_1365 -> car, 1318210446) &&(_1366 = _1365 ->cdr) &&(_1136 = _1366 ->car, 1) && Var_is(_1366 -> car, 1318210446) &&(_1367 = _1366 ->cdr) &&(_1370 = _1367 ->car, 1) && !(_1368 = _1367 ->cdr) && !(_1369 = _1363 ->cdr)){{
+                Var path;  path = _897;  Var name;  name = _1116;  Var alias;  alias = _1136;  Var members;  members = _1370; {
+                  Var _661 = path;  Var _662 = name;  Var _663 = alias; {
+                    String path = Var_as_string(_661);  String name = Var_as_string(_662);  String alias = Var_as_string(_663);  f8_packages____import_package(shadow, path, name, alias, Var_list_payload(members), exports);
                   }
 
                 }
 
               }
-              break;}}{List _x2c_gensym_match_at_114, _x2c_gensym_match_at_115, _x2c_gensym_match_at_116, _x2c_gensym_match_at_117; Var x2c_match_value_0; if(_x2c_gensym_match_expr_42 &&(_x2c_gensym_match_at_114 = _x2c_gensym_match_expr_42 ->cdr) &&(_x2c_gensym_match_at_115 = _x2c_gensym_match_at_114 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_115 ->car, 1) &&((Var_is(_x2c_gensym_match_at_115 -> car, 806120) &&(_x2c_gensym_match_at_116 = Var_list_payload(_x2c_gensym_match_at_115 -> car), 1)) && _x2c_gensym_match_at_116 &&(Var_equal(_x2c_gensym_match_at_116 -> car, Var_list_payload(Var_list_payload(Var_list_payload(_267 -> cdr -> cdr -> car) -> cdr -> cdr -> car) -> car) -> cdr -> car) || Var_equal(_x2c_gensym_match_at_116 -> car, Var_list_payload(Var_list_payload(Var_list_payload(_267 -> cdr -> cdr -> car) -> cdr -> cdr -> car) -> car) -> cdr -> cdr -> car))) && !(_x2c_gensym_match_at_117 = _x2c_gensym_match_at_115 ->cdr)){{
-                Var effect;  effect = x2c_match_value_0;  if(exports != NULL) Array_push(exports, effect);  else Compiler_install_compile_time_effects(shadow, cons(effect, NULL));
+              break;}}{List _1362, _1363, _1364, _1365; Var _897; if(_1361 &&(_1362 = _1361 ->cdr) &&(_1363 = _1362 ->cdr) &&(_897 = _1363 ->car, 1) &&((Var_is(_1363 -> car, 806120) &&(_1364 = Var_list_payload(_1363 -> car), 1)) && _1364 &&(Var_equal(_1364 -> car, Var_list_payload(Var_list_payload(Var_list_payload(__380 -> cdr -> cdr -> car) -> cdr -> cdr -> car) -> car) -> cdr -> car) || Var_equal(_1364 -> car, Var_list_payload(Var_list_payload(Var_list_payload(__380 -> cdr -> cdr -> car) -> cdr -> cdr -> car) -> car) -> cdr -> cdr -> car))) && !(_1365 = _1363 ->cdr)){{
+                Var effect;  effect = _897;  if(exports != NULL) Array_push(exports, effect);  else Compiler_install_compile_time_effects(shadow, cons(effect, NULL));
               }
               break;}}
             }
@@ -6276,7 +6282,7 @@ static void f8_packages____import_all(Compiler c, Map globs, Array imports, Arra
       }
       Compiler_return_unit_state(shadow, c);  Compiler_merge_translation_dependencies(c, shadow -> deps);
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_53);
+    x2c_cleanup_leave(& _1371);
   }
 
 }
@@ -6285,17 +6291,17 @@ void Compiler_register_package_alias(Compiler, String, String, Token);
 void Compiler_register_package_member(Compiler, String, String, String, Token, Token);
 static void f8_packages____import_package(Compiler c, String path, String name, String alias, List members, Array effects){
   c -> filename = Compiler_absolute_home_path(path);  Compiler_collect_package(c, name, NULL);  Compiler_register_package_alias(c, name, alias, NULL); {
-    List member;  List _x2c_gensym_macro_object_98 = members;  List _x2c_gensym_macro_cursor_101 = _x2c_gensym_macro_object_98;  Var _x2c_gensym_macro_cursor_output_81;  while(List_try_next(_x2c_gensym_macro_object_98, &(_x2c_gensym_macro_cursor_101), &(_x2c_gensym_macro_cursor_output_81))){
-      member = Var_list_payload(_x2c_gensym_macro_cursor_output_81);  Compiler_register_package_member(c, name, Var_as_string(List_car(member)), Var_as_string(List_cadr(member)), NULL, NULL);
+    List member;  List _673 = members;  List _674 = _673;  Var _675;  while(List_try_next(_673, &(_674), &(_675))){
+      member = Var_list_payload(_675);  Compiler_register_package_member(c, name, Var_as_string(List_car(member)), Var_as_string(List_cadr(member)), NULL, NULL);
     }
 
   }
   if(effects != NULL){
-    List effect;  Iter _x2c_gensym_macro_iterator_99 = Var_iter(Map_getindex(c -> package_effects, String_var(name)), &(struct Iter){
+    List effect;  Iter _676 = Var_iter(Map_getindex(c -> package_effects, String_var(name)), &(struct Iter){
       int_var(0)
     }
-    );  Var _x2c_gensym_macro_item_99;  while(Iter_try_next(_x2c_gensym_macro_iterator_99, &(_x2c_gensym_macro_item_99))){
-      effect = Var_list_payload(_x2c_gensym_macro_item_99);  Array_push(effects, List_var(effect));
+    );  Var _677;  while(Iter_try_next(_676, &(_677))){
+      effect = Var_list_payload(_677);  Array_push(effects, List_var(effect));
     }
 
   }
@@ -6303,20 +6309,20 @@ static void f8_packages____import_package(Compiler c, String path, String name, 
 }
 
 void Compiler_configure_interfaces(String out_dir, int cold){
-  if(! _init_guard_) _file_init_();  _process_cache();  f10_interfaces___interface_out_dir = out_dir;  String stage = Compiler_stage_dir();  if(cold) f10_interfaces___interface_mirror = NULL;  else f10_interfaces___interface_mirror = String_truth(stage) ? stage : x2c_get_root();
+  if(! __473) __474();  _process_cache();  f10_interfaces___interface_out_dir = out_dir;  String stage = Compiler_stage_dir();  if(cold) f10_interfaces___interface_mirror = NULL;  else f10_interfaces___interface_mirror = String_truth(stage) ? stage : x2c_get_root();
 }
 
 List Compiler_prelude_missing_interfaces(void){
-  if(! _init_guard_) _file_init_();  Compiler c = f10_interfaces____prelude_compiler();  String canonical = _canonical_path(String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(_88), NULL)))); {
-    String path;  List _x2c_gensym_macro_object_101 = f10_interfaces____interface_candidates(canonical);  List _x2c_gensym_macro_cursor_104 = _x2c_gensym_macro_object_101;  Var _x2c_gensym_macro_cursor_output_83;  while(List_try_next(_x2c_gensym_macro_object_101, &(_x2c_gensym_macro_cursor_104), &(_x2c_gensym_macro_cursor_output_83))){
-      path = Var_as_string(_x2c_gensym_macro_cursor_output_83); {
+  if(! __473) __474();  Compiler c = f10_interfaces____prelude_compiler();  String canonical = _canonical_path(String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(__200), NULL)))); {
+    String path;  List _691 = f10_interfaces____interface_candidates(canonical);  List _692 = _691;  Var _693;  while(List_try_next(_691, &(_692), &(_693))){
+      path = Var_as_string(_693); {
         List record = f10_interfaces____interface_record(path); {
-          List _x2c_gensym_match_expr_43 = record; {List _x2c_gensym_match_at_122, _x2c_gensym_match_at_123, _x2c_gensym_match_at_124, _x2c_gensym_match_at_125, _x2c_gensym_match_at_126; Var x2c_match_value_0; if(_x2c_gensym_match_expr_43 && _x2c_gensym_match_expr_43 ->car.u64 == 9224518733366954186ULL &&(_x2c_gensym_match_at_122 = _x2c_gensym_match_expr_43 ->cdr) && Var_equal(_x2c_gensym_match_at_122 -> car, _282 -> cdr -> car) &&(_x2c_gensym_match_at_123 = _x2c_gensym_match_at_122 ->cdr) &&(_x2c_gensym_match_at_124 = _x2c_gensym_match_at_123 ->cdr) &&(_x2c_gensym_match_at_125 = _x2c_gensym_match_at_124 ->cdr) &&(_x2c_gensym_match_at_126 = _x2c_gensym_match_at_125 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_126 ->car, 1) && Var_is(_x2c_gensym_match_at_126 -> car, 806120)){
-            Var parts;  parts = x2c_match_value_0;  Var _x2c_gensym_match_value_27 = parts; {
-              List parts = Var_list_payload(_x2c_gensym_match_value_27); {
+          List _1373 = record; {List _1374, _1375, _1376, _1377, _1378; Var _897; if(_1373 && _1373 ->car.u64 == 9224518733366954186ULL &&(_1374 = _1373 ->cdr) && Var_equal(_1374 -> car, __395 -> cdr -> car) &&(_1375 = _1374 ->cdr) &&(_1376 = _1375 ->cdr) &&(_1377 = _1376 ->cdr) &&(_1378 = _1377 ->cdr) &&(_897 = _1378 ->car, 1) && Var_is(_1378 -> car, 806120)){
+            Var parts;  parts = _897;  Var _681 = parts; {
+              List parts = Var_list_payload(_681); {
                 Array missing = Array_new(); {
-                  Var part;  List _x2c_gensym_macro_object_100 = parts;  List _x2c_gensym_macro_cursor_103 = _x2c_gensym_macro_object_100;  Var _x2c_gensym_macro_cursor_output_82;  while(List_try_next(_x2c_gensym_macro_object_100, &(_x2c_gensym_macro_cursor_103), &(_x2c_gensym_macro_cursor_output_82))){
-                    part = _x2c_gensym_macro_cursor_output_82;  if(Var_is_row(part, 11, 7, 1) && ! List_truth(_entry(c, _canonical_path(Compiler_absolute_home_path(Var_as_string(part)))))) Array_push(missing, part);
+                  Var part;  List _685 = parts;  List _686 = _685;  Var _687;  while(List_try_next(_685, &(_686), &(_687))){
+                    part = _687;  if(Var_is_row(part, 11, 7, 1) && ! List_truth(_entry(c, _canonical_path(Compiler_absolute_home_path(Var_as_string(part)))))) Array_push(missing, part);
                   }
 
                 }
@@ -6340,9 +6346,9 @@ return NULL;
 }
 
 String Compiler_prelude_interface(void){
-  if(! _init_guard_) _file_init_();  Compiler c = f10_interfaces____prelude_compiler();  String canonical = _canonical_path(String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(_88), NULL)))); {
-    String path;  List _x2c_gensym_macro_object_102 = f10_interfaces____interface_candidates(canonical);  List _x2c_gensym_macro_cursor_105 = _x2c_gensym_macro_object_102;  Var _x2c_gensym_macro_cursor_output_84;  while(List_try_next(_x2c_gensym_macro_object_102, &(_x2c_gensym_macro_cursor_105), &(_x2c_gensym_macro_cursor_output_84))){
-      path = Var_as_string(_x2c_gensym_macro_cursor_output_84);  if(List_truth(f10_interfaces____interface_load(c, canonical, path))) return path;
+  if(! __473) __474();  Compiler c = f10_interfaces____prelude_compiler();  String canonical = _canonical_path(String_join(NULL, cons(String_var(x2c_get_root()), cons(String_var(__200), NULL)))); {
+    String path;  List _697 = f10_interfaces____interface_candidates(canonical);  List _698 = _697;  Var _699;  while(List_try_next(_697, &(_698), &(_699))){
+      path = Var_as_string(_699);  if(List_truth(f10_interfaces____interface_load(c, canonical, path))) return path;
     }
 
   }
@@ -6354,45 +6360,45 @@ static Compiler f10_interfaces____prelude_compiler(void){
 }
 
 String Compiler_interface_text(Compiler c){
-  if(! _init_guard_) _file_init_();  if(! String_truth(Compiler_identity())) return NULL;  String canonical = _canonical_path(c -> filename);  Var cached = Map_getindex(_process_cache(), String_var(canonical));  if(Var_is_void(cached)) return NULL;  Scope_open_arena(); {
-    X2CCleanup _x2c_gensym_defer_record_54 ={
-      .fn = _x2c_gensym_defer_cleanup_54, .env = 0
+  if(! __473) __474();  if(! String_truth(Compiler_identity())) return NULL;  String canonical = _canonical_path(c -> filename);  Var cached = Map_getindex(_process_cache(), String_var(canonical));  if(Var_is_void(cached)) return NULL;  Scope_open_arena(); {
+    X2CCleanup _1385 ={
+      .fn = __104, .env = 0
     }
-    ;  x2c_cleanup_push(& _x2c_gensym_defer_record_54); {
-      Buffer out = Buffer_new(NULL);  const Buffer _x2c_gensym_macro_acquired_14 = out; {
-        _x2c_gensym_defer_env_50 _x2c_gensym_macro_environment_50 ={
+    ;  x2c_cleanup_push(& _1385); {
+      Buffer out = Buffer_new(NULL);  const Buffer _700 = out; {
+        __105 _1388 ={
           0
         }
-        ;  _x2c_gensym_macro_environment_50._x2c_gensym_defer_capture_82 =(const void *) & _x2c_gensym_macro_acquired_14;  X2CCleanup _x2c_gensym_defer_record_55 ={
-          .fn = _x2c_gensym_defer_cleanup_55, .env = & _x2c_gensym_macro_environment_50
+        ;  _1388._1382 =(const void *) & _700;  X2CCleanup _1386 ={
+          .fn = __106, .env = & _1388
         }
-        ;  x2c_cleanup_push(& _x2c_gensym_defer_record_55); {
+        ;  x2c_cleanup_push(& _1386); {
           List record =({
-            Var _x2c_gensym_literal_part_45 = String_var(Compiler_identity());  List _x2c_gensym_literal_part_46 = f10_interfaces____stored_record(canonical, Var_list_payload(cached));  cons(_268, cons(_269, cons(_x2c_gensym_literal_part_45, _x2c_gensym_literal_part_46)));
+            Var _1380 = String_var(Compiler_identity());  List _1381 = f10_interfaces____stored_record(canonical, Var_list_payload(cached));  cons(__381, cons(__382, cons(_1380, _1381)));
           }
-          );  if(! Buffer_write_datum(out, List_var(record), 0)) Compiler_report_error(c, 354920, _283, NULL, NULL);  Buffer_write_char(out, '\n'); {
-            String _x2c_gensym_return_value_18 = Buffer_str(out); {
-              x2c_cleanup_leave(& _x2c_gensym_defer_record_55);  x2c_cleanup_leave(& _x2c_gensym_defer_record_54);  return _x2c_gensym_return_value_18;
+          );  if(! Buffer_write_datum(out, List_var(record), 0)) Compiler_report_error(c, 354920, __396, NULL, NULL);  Buffer_write_char(out, '\n'); {
+            String _1387 = Buffer_str(out); {
+              x2c_cleanup_leave(& _1386);  x2c_cleanup_leave(& _1385);  return _1387;
             }
 
           }
 
         }
-        x2c_cleanup_leave(& _x2c_gensym_defer_record_55);
+        x2c_cleanup_leave(& _1386);
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_54);
+    x2c_cleanup_leave(& _1385);
   }
 
 }
 
 Map Compiler_linked_prelude_records(Compiler c){
-  if(! _init_guard_) _file_init_();  Map records = Map_new(), saved = Map_new(); {
-    String source;  List _x2c_gensym_macro_object_103 = f10_interfaces____linked_prelude_sources();  List _x2c_gensym_macro_cursor_106 = _x2c_gensym_macro_object_103;  Var _x2c_gensym_macro_cursor_output_85;  while(List_try_next(_x2c_gensym_macro_object_103, &(_x2c_gensym_macro_cursor_106), &(_x2c_gensym_macro_cursor_output_85))){
-      source = Var_as_string(_x2c_gensym_macro_cursor_output_85); {
+  if(! __473) __474();  Map records = Map_new(), saved = Map_new(); {
+    String source;  List _704 = f10_interfaces____linked_prelude_sources();  List _705 = _704;  Var _706;  while(List_try_next(_704, &(_705), &(_706))){
+      source = Var_as_string(_706); {
         String canonical = _canonical_path(({
-          Var _x2c_gensym_literal_part_47 = String_var(x2c_get_root());  String_join(NULL, cons(_x2c_gensym_literal_part_47, cons(String_var(_8), cons(String_var(source), NULL))));
+          Var _1389 = String_var(x2c_get_root());  String_join(NULL, cons(_1389, cons(String_var(__120), cons(String_var(source), NULL))));
         }
         ));  Map_setindex(saved, String_var(canonical), Map_getindex(_process_cache(), String_var(canonical))); (void) Map_del(_process_cache(), String_var(canonical));
       }
@@ -6401,22 +6407,22 @@ Map Compiler_linked_prelude_records(Compiler c){
 
   }
   Compiler walker = Compiler_new();  walker -> sources = c -> sources;  walker -> include_dirs = c -> include_dirs;  walker -> filename = c -> filename; {
-    String * _x2c_gensym_macro_address_24 = & f10_interfaces___interface_mirror;  String _x2c_gensym_macro_previous_24 = * _x2c_gensym_macro_address_24; {
-      _x2c_gensym_defer_env_51 _x2c_gensym_macro_environment_51 ={
+    String * _713 = & f10_interfaces___interface_mirror;  String _714 = * _713; {
+      __107 _1396 ={
         0
       }
-      ;  _x2c_gensym_macro_environment_51._x2c_gensym_defer_capture_83 =(const void *) & _x2c_gensym_macro_address_24;  _x2c_gensym_macro_environment_51._x2c_gensym_defer_capture_84 =(const void *) & _x2c_gensym_macro_previous_24;  X2CCleanup _x2c_gensym_defer_record_56 ={
-        .fn = _x2c_gensym_defer_cleanup_56, .env = & _x2c_gensym_macro_environment_51
+      ;  _1396._1390 =(const void *) & _713;  _1396._1391 =(const void *) & _714;  X2CCleanup _1395 ={
+        .fn = __108, .env = & _1396
       }
-      ;  x2c_cleanup_push(& _x2c_gensym_defer_record_56); {
-        * _x2c_gensym_macro_address_24 = NULL; {
+      ;  x2c_cleanup_push(& _1395); {
+        * _713 = NULL; {
           {
-            String source;  List _x2c_gensym_macro_object_104 = f10_interfaces____linked_prelude_sources();  List _x2c_gensym_macro_cursor_107 = _x2c_gensym_macro_object_104;  Var _x2c_gensym_macro_cursor_output_86;  while(List_try_next(_x2c_gensym_macro_object_104, &(_x2c_gensym_macro_cursor_107), &(_x2c_gensym_macro_cursor_output_86))){
-              source = Var_as_string(_x2c_gensym_macro_cursor_output_86); {
+            String source;  List _710 = f10_interfaces____linked_prelude_sources();  List _711 = _710;  Var _712;  while(List_try_next(_710, &(_711), &(_712))){
+              source = Var_as_string(_712); {
                 String path =({
-                  Var _x2c_gensym_literal_part_48 = String_var(x2c_get_root());  String_join(NULL, cons(_x2c_gensym_literal_part_48, cons(String_var(_8), cons(String_var(source), NULL))));
+                  Var _1394 = String_var(x2c_get_root());  String_join(NULL, cons(_1394, cons(String_var(__120), cons(String_var(source), NULL))));
                 }
-                );  String canonical = _canonical_path(path);  Map visited = Map_new();  Map_setindex(visited, String_var(canonical), int_var(1));  _walk_apart(walker, canonical, _runtime_text(walker, path), Map_new(), visited);  List stored = f10_interfaces____stored_record(canonical, Var_list_payload(Map_getindex(_process_cache(), String_var(canonical))));  String text = f10_interfaces____record_text(cons(_268, cons(_269, stored)));  if(String_truth(text)) Map_setindex(records, String_var(Compiler_portable_path(canonical)), String_var(text));
+                );  String canonical = _canonical_path(path);  Map visited = Map_new();  Map_setindex(visited, String_var(canonical), int_var(1));  _walk_apart(walker, canonical, _runtime_text(walker, path), Map_new(), visited);  List stored = f10_interfaces____stored_record(canonical, Var_list_payload(Map_getindex(_process_cache(), String_var(canonical))));  String text = f10_interfaces____record_text(cons(__381, cons(__382, stored)));  if(String_truth(text)) Map_setindex(records, String_var(Compiler_portable_path(canonical)), String_var(text));
               }
 
             }
@@ -6426,13 +6432,13 @@ Map Compiler_linked_prelude_records(Compiler c){
         }
 
       }
-      x2c_cleanup_leave(& _x2c_gensym_defer_record_56);
+      x2c_cleanup_leave(& _1395);
     }
 
   }
   {
-    String canonical;  Var entry;  Map _x2c_gensym_macro_object_105 = saved;  unsigned _x2c_gensym_macro_cursor_108 = 0;  Var _x2c_gensym_macro_cursor_output_87;  Var _x2c_gensym_macro_cursor_output_88;  while(Map_try_next(_x2c_gensym_macro_object_105, &(_x2c_gensym_macro_cursor_108), &(_x2c_gensym_macro_cursor_output_87), &(_x2c_gensym_macro_cursor_output_88))){
-      canonical = Var_as_string(_x2c_gensym_macro_cursor_output_87);  entry = _x2c_gensym_macro_cursor_output_88;  if(Var_is_row(entry, 9, 7, 4)) Map_setindex(_process_cache(), String_var(canonical), entry);
+    String canonical;  Var entry;  Map _718 = saved;  unsigned _719 = 0;  Var _720;  Var _721;  while(Map_try_next(_718, &(_719), &(_720), &(_721))){
+      canonical = Var_as_string(_720);  entry = _721;  if(Var_is_row(entry, 9, 7, 4)) Map_setindex(_process_cache(), String_var(canonical), entry);
     }
 
   }
@@ -6441,18 +6447,18 @@ Map Compiler_linked_prelude_records(Compiler c){
 
 static List f10_interfaces____interface_record(String path){
   File input = fopen(path, "r");  if(! input) return NULL;  String volatile source = NULL; {
-    ExceptionFrame _x2c_gensym_exception_frame_1;  static MatchCaptureSite _x2c_gensym_macro_arms_1[1];  Var _x2c_gensym_macro_patterns_1[1];  static ErrorCatchSite _x2c_gensym_macro_site_1 ={
-      _x2c_gensym_macro_arms_1, -1, 1, ERROR_CATCH_PENDING, - 1
+    ExceptionFrame _1397;  static MatchCaptureSite _1399[1];  Var _1400[1];  static ErrorCatchSite _1401 ={
+      _1399, -1, 1, ERROR_CATCH_PENDING, - 1
     }
-    ;  if(x2c_error_catch_site_pending(& _x2c_gensym_macro_site_1)){
-      _x2c_gensym_macro_patterns_1[0] = List_var(cons(Symbol_var(20399393368), cons(Symbol_var(54), NULL)));
+    ;  if(x2c_error_catch_site_pending(& _1401)){
+      _1400[0] = List_var(cons(Symbol_var(20399393368), cons(Symbol_var(54), NULL)));
     }
-    volatile ErrorHandler _x2c_gensym_error_handler_1 = x2c_error_catch_site_push(& _x2c_gensym_exception_frame_1, & _x2c_gensym_macro_site_1, _x2c_gensym_macro_patterns_1);  x2c_exception_push(& _x2c_gensym_exception_frame_1);  if(! sigsetjmp(_x2c_gensym_exception_frame_1.env, 0)) source = File_string_close(input);  else{
-      x2c_exception_landed(& _x2c_gensym_exception_frame_1);  if(x2c_exception_is_error_target(& _x2c_gensym_exception_frame_1)){
-        int _x2c_gensym_macro_selected_1 = x2c_error_catch_selected(_x2c_gensym_error_handler_1);  x2c_error_catch_detach(_x2c_gensym_error_handler_1);  x2c_exception_mark_handled(& _x2c_gensym_exception_frame_1);  if(_x2c_gensym_macro_selected_1 == 0){
+    volatile ErrorHandler _722 = x2c_error_catch_site_push(& _1397, & _1401, _1400);  x2c_exception_push(& _1397);  if(! sigsetjmp(_1397.env, 0)) source = File_string_close(input);  else{
+      x2c_exception_landed(& _1397);  if(x2c_exception_is_error_target(& _1397)){
+        int _1402 = x2c_error_catch_selected(_722);  x2c_error_catch_detach(_722);  x2c_exception_mark_handled(& _1397);  if(_1402 == 0){
           {
-            List _x2c_gensym_return_value_19 = NULL; {
-              x2c_error_catch_close(_x2c_gensym_error_handler_1);  _x2c_gensym_error_handler_1 = NULL;  x2c_exception_leave(& _x2c_gensym_exception_frame_1);  return _x2c_gensym_return_value_19;
+            List _1398 = NULL; {
+              x2c_error_catch_close(_722);  _722 = NULL;  x2c_exception_leave(& _1397);  return _1398;
             }
 
           }
@@ -6461,30 +6467,30 @@ static List f10_interfaces____interface_record(String path){
         __builtin_unreachable();
       }
       else{
-        x2c_error_catch_close(_x2c_gensym_error_handler_1);  _x2c_gensym_error_handler_1 = NULL;  x2c_exception_leave(& _x2c_gensym_exception_frame_1);  __builtin_unreachable();
+        x2c_error_catch_close(_722);  _722 = NULL;  x2c_exception_leave(& _1397);  __builtin_unreachable();
       }
 
     }
-    x2c_error_catch_close(_x2c_gensym_error_handler_1);  _x2c_gensym_error_handler_1 = NULL;  x2c_exception_leave(& _x2c_gensym_exception_frame_1);
+    x2c_error_catch_close(_722);  _722 = NULL;  x2c_exception_leave(& _1397);
   }
-  String identity = Compiler_identity();  if(! String_truth(identity) || ! String_startswith(source, cons(String_var(String_join(NULL, cons(String_var(_284), cons(String_var(identity), cons(String_var(_285), NULL))))), NULL))) return NULL;  return f10_interfaces____read_record(source);
+  String identity = Compiler_identity();  if(! String_truth(identity) || ! String_startswith(source, cons(String_var(String_join(NULL, cons(String_var(__397), cons(String_var(identity), cons(String_var(__398), NULL))))), NULL))) return NULL;  return f10_interfaces____read_record(source);
 }
 
 Symbol String_read_lisp_form(String, unsigned *, Var *);
 static List f10_interfaces____read_record(String source){
   unsigned cursor = 0;  x2c_exception_escaped = & cursor;  Var record =((void) 0, Void);  x2c_exception_escaped = & record;  int volatile read = 0; {
-    ExceptionFrame _x2c_gensym_exception_frame_2;  static MatchCaptureSite _x2c_gensym_macro_arms_2[1];  Var _x2c_gensym_macro_patterns_2[1];  static ErrorCatchSite _x2c_gensym_macro_site_2 ={
-      _x2c_gensym_macro_arms_2, -1, 1, ERROR_CATCH_PENDING, - 1
+    ExceptionFrame _1403;  static MatchCaptureSite _1405[1];  Var _1406[1];  static ErrorCatchSite _1407 ={
+      _1405, -1, 1, ERROR_CATCH_PENDING, - 1
     }
-    ;  if(x2c_error_catch_site_pending(& _x2c_gensym_macro_site_2)){
-      _x2c_gensym_macro_patterns_2[0] = List_var(cons(List_var(cons(Symbol_var(62436), cons(Symbol_var(664344300629258), cons(Symbol_var(28682226919752), NULL)))), cons(Symbol_var(54), NULL)));
+    ;  if(x2c_error_catch_site_pending(& _1407)){
+      _1406[0] = List_var(cons(List_var(cons(Symbol_var(62436), cons(Symbol_var(664344300629258), cons(Symbol_var(28682226919752), NULL)))), cons(Symbol_var(54), NULL)));
     }
-    volatile ErrorHandler _x2c_gensym_error_handler_2 = x2c_error_catch_site_push(& _x2c_gensym_exception_frame_2, & _x2c_gensym_macro_site_2, _x2c_gensym_macro_patterns_2);  x2c_exception_push(& _x2c_gensym_exception_frame_2);  if(! sigsetjmp(_x2c_gensym_exception_frame_2.env, 0)) read =(String_read_lisp_form(source, &(cursor), &(record)) == 46228810);  else{
-      x2c_exception_landed(& _x2c_gensym_exception_frame_2);  if(x2c_exception_is_error_target(& _x2c_gensym_exception_frame_2)){
-        int _x2c_gensym_macro_selected_2 = x2c_error_catch_selected(_x2c_gensym_error_handler_2);  x2c_error_catch_detach(_x2c_gensym_error_handler_2);  x2c_exception_mark_handled(& _x2c_gensym_exception_frame_2);  if(_x2c_gensym_macro_selected_2 == 0){
+    volatile ErrorHandler _723 = x2c_error_catch_site_push(& _1403, & _1407, _1406);  x2c_exception_push(& _1403);  if(! sigsetjmp(_1403.env, 0)) read =(String_read_lisp_form(source, &(cursor), &(record)) == 46228810);  else{
+      x2c_exception_landed(& _1403);  if(x2c_exception_is_error_target(& _1403)){
+        int _1408 = x2c_error_catch_selected(_723);  x2c_error_catch_detach(_723);  x2c_exception_mark_handled(& _1403);  if(_1408 == 0){
           {
-            List _x2c_gensym_return_value_20 = NULL; {
-              x2c_error_catch_close(_x2c_gensym_error_handler_2);  _x2c_gensym_error_handler_2 = NULL;  x2c_exception_leave(& _x2c_gensym_exception_frame_2);  return _x2c_gensym_return_value_20;
+            List _1404 = NULL; {
+              x2c_error_catch_close(_723);  _723 = NULL;  x2c_exception_leave(& _1403);  return _1404;
             }
 
           }
@@ -6493,39 +6499,39 @@ static List f10_interfaces____read_record(String source){
         __builtin_unreachable();
       }
       else{
-        x2c_error_catch_close(_x2c_gensym_error_handler_2);  _x2c_gensym_error_handler_2 = NULL;  x2c_exception_leave(& _x2c_gensym_exception_frame_2);  __builtin_unreachable();
+        x2c_error_catch_close(_723);  _723 = NULL;  x2c_exception_leave(& _1403);  __builtin_unreachable();
       }
 
     }
-    x2c_error_catch_close(_x2c_gensym_error_handler_2);  _x2c_gensym_error_handler_2 = NULL;  x2c_exception_leave(& _x2c_gensym_exception_frame_2);
+    x2c_error_catch_close(_723);  _723 = NULL;  x2c_exception_leave(& _1403);
   }
   if(! read || ! Var_is_row(record, 9, 7, 4)) return NULL;  return Var_list_payload(record);
 }
 
 static List f10_interfaces____interface_candidates(String canonical){
-  String stem = Path_stem(canonical);  String relative = Compiler_portable_path(canonical);  String dir = Path_dirname(canonical);  Array paths = Array_new();  if(String_truth(f10_interfaces___interface_out_dir)) Array_push(paths, String_var(String_join(NULL, cons(String_var(f10_interfaces___interface_out_dir), cons(String_var(_8), cons(String_var(stem), cons(String_var(_286), NULL)))))));  if(! String_equal(relative, canonical)) for(String home = Path_dirname(relative);  ! String_equal(home, _7);  home = Path_dirname(home)){
-    String mirror = String_join(NULL, cons(String_var(home), cons(String_var(_8), cons(String_var(stem), cons(String_var(_286), NULL)))));  if(String_truth(f10_interfaces___interface_out_dir)) Array_push(paths, String_var(String_join(NULL, cons(String_var(f10_interfaces___interface_out_dir), cons(String_var(_287), cons(String_var(mirror), NULL))))));  Array_push(paths, String_var(String_join(NULL, cons(String_var(f10_interfaces___interface_mirror), cons(String_var(_8), cons(String_var(mirror), NULL))))));
+  String stem = Path_stem(canonical);  String relative = Compiler_portable_path(canonical);  String dir = Path_dirname(canonical);  Array paths = Array_new();  if(String_truth(f10_interfaces___interface_out_dir)) Array_push(paths, String_var(String_join(NULL, cons(String_var(f10_interfaces___interface_out_dir), cons(String_var(__120), cons(String_var(stem), cons(String_var(__399), NULL)))))));  if(! String_equal(relative, canonical)) for(String home = Path_dirname(relative);  ! String_equal(home, __119);  home = Path_dirname(home)){
+    String mirror = String_join(NULL, cons(String_var(home), cons(String_var(__120), cons(String_var(stem), cons(String_var(__399), NULL)))));  if(String_truth(f10_interfaces___interface_out_dir)) Array_push(paths, String_var(String_join(NULL, cons(String_var(f10_interfaces___interface_out_dir), cons(String_var(__400), cons(String_var(mirror), NULL))))));  Array_push(paths, String_var(String_join(NULL, cons(String_var(f10_interfaces___interface_mirror), cons(String_var(__120), cons(String_var(mirror), NULL))))));
   }
-  Array_push(paths, String_var(String_join(NULL, cons(String_var(dir), cons(String_var(_183), cons(String_var(stem), cons(String_var(_286), NULL)))))));  Array_push(paths, String_var(String_join(NULL, cons(String_var(dir), cons(String_var(_288), cons(String_var(stem), cons(String_var(_286), NULL)))))));  return Array_list_free(paths);
+  Array_push(paths, String_var(String_join(NULL, cons(String_var(dir), cons(String_var(__296), cons(String_var(stem), cons(String_var(__399), NULL)))))));  Array_push(paths, String_var(String_join(NULL, cons(String_var(dir), cons(String_var(__401), cons(String_var(stem), cons(String_var(__399), NULL)))))));  return Array_list_free(paths);
 }
 
 static List f10_interfaces____stored_record(String canonical, List entry){
-  List _x2c_gensym_destructure_2 = entry;  List cached_parts = Var_list_payload(List_getindex(_x2c_gensym_destructure_2, 0));  Var hash = List_getindex(_x2c_gensym_destructure_2, 1);  List definitions = Var_list_payload(List_getindex(_x2c_gensym_destructure_2, 2));  Map dependencies = Var_map_payload(List_getindex(_x2c_gensym_destructure_2, 3));  List include_dirs = Var_list_payload(List_getindex(_x2c_gensym_destructure_2, 4));  Map identities = Map_new();  Array parts = Array_new(); {
-    Var part;  List _x2c_gensym_macro_object_106 = cached_parts;  List _x2c_gensym_macro_cursor_109 = _x2c_gensym_macro_object_106;  Var _x2c_gensym_macro_cursor_output_89;  while(List_try_next(_x2c_gensym_macro_object_106, &(_x2c_gensym_macro_cursor_109), &(_x2c_gensym_macro_cursor_output_89))){
-      part = _x2c_gensym_macro_cursor_output_89;  Array_push(parts, f10_interfaces____stored_part(part, identities));
+  List _1409 = entry;  List cached_parts = Var_list_payload(List_getindex(_1409, 0));  Var hash = List_getindex(_1409, 1);  List definitions = Var_list_payload(List_getindex(_1409, 2));  Map dependencies = Var_map_payload(List_getindex(_1409, 3));  List include_dirs = Var_list_payload(List_getindex(_1409, 4));  Map identities = Map_new();  Array parts = Array_new(); {
+    Var part;  List _727 = cached_parts;  List _728 = _727;  Var _729;  while(List_try_next(_727, &(_728), &(_729))){
+      part = _729;  Array_push(parts, f10_interfaces____stored_part(part, identities));
     }
 
   }
   return({
-    Var _x2c_gensym_literal_part_49 = String_var(Compiler_portable_path(canonical));  Var _x2c_gensym_literal_part_50 = hash;  Var _x2c_gensym_literal_part_51 = List_var(Array_list_free(parts));  Var _x2c_gensym_literal_part_52 = List_var(definitions);  Var _x2c_gensym_literal_part_53 = List_var(_stored_dependencies(dependencies));  cons(_x2c_gensym_literal_part_49, cons(_x2c_gensym_literal_part_50, cons(_x2c_gensym_literal_part_51, cons(_x2c_gensym_literal_part_52, cons(_x2c_gensym_literal_part_53, cons(List_var(include_dirs), NULL))))));
+    Var _1410 = String_var(Compiler_portable_path(canonical));  Var _1411 = hash;  Var _1412 = List_var(Array_list_free(parts));  Var _1413 = List_var(definitions);  Var _1414 = List_var(_stored_dependencies(dependencies));  cons(_1410, cons(_1411, cons(_1412, cons(_1413, cons(_1414, cons(List_var(include_dirs), NULL))))));
   }
   );
 }
 
 static Var f10_interfaces____stored_part(Var part, Map identities){
   if(Var_is_row(part, 11, 7, 1)) return String_var(Compiler_portable_path(Var_as_string(part)));  if(Var_is_row(part, 9, 7, 4)) return part;  Array rows = Array_new(); {
-    Var key, value;  Map _x2c_gensym_macro_object_107 = Var_map(part);  unsigned _x2c_gensym_macro_cursor_110 = 0;  Var _x2c_gensym_macro_cursor_output_90;  Var _x2c_gensym_macro_cursor_output_91;  while(Map_try_next(_x2c_gensym_macro_object_107, &(_x2c_gensym_macro_cursor_110), &(_x2c_gensym_macro_cursor_output_90), &(_x2c_gensym_macro_cursor_output_91))){
-      key = _x2c_gensym_macro_cursor_output_90;  value = _x2c_gensym_macro_cursor_output_91;  Array_push(rows, List_var(cons(key, cons(value, NULL))));
+    Var key, value;  Map _733 = Var_map(part);  unsigned _734 = 0;  Var _735;  Var _736;  while(Map_try_next(_733, &(_734), &(_735), &(_736))){
+      key = _735;  value = _736;  Array_push(rows, List_var(cons(key, cons(value, NULL))));
     }
 
   }
@@ -6534,9 +6540,9 @@ static Var f10_interfaces____stored_part(Var part, Map identities){
 
 static List _stored_dependencies(Map dependencies){
   Array rows = Array_new(); {
-    String path;  Var hash;  Map _x2c_gensym_macro_object_108 = dependencies;  unsigned _x2c_gensym_macro_cursor_111 = 0;  Var _x2c_gensym_macro_cursor_output_92;  Var _x2c_gensym_macro_cursor_output_93;  while(Map_try_next(_x2c_gensym_macro_object_108, &(_x2c_gensym_macro_cursor_111), &(_x2c_gensym_macro_cursor_output_92), &(_x2c_gensym_macro_cursor_output_93))){
-      path = Var_as_string(_x2c_gensym_macro_cursor_output_92);  hash = _x2c_gensym_macro_cursor_output_93;  Array_push(rows, List_var(({
-        Var _x2c_gensym_literal_part_54 = String_var(Compiler_portable_path(path));  cons(_x2c_gensym_literal_part_54, cons(hash, NULL));
+    String path;  Var hash;  Map _740 = dependencies;  unsigned _741 = 0;  Var _742;  Var _743;  while(Map_try_next(_740, &(_741), &(_742), &(_743))){
+      path = Var_as_string(_742);  hash = _743;  Array_push(rows, List_var(({
+        Var _1415 = String_var(Compiler_portable_path(path));  cons(_1415, cons(hash, NULL));
       }
       )));
     }
@@ -6549,16 +6555,16 @@ int Ast_try_binding(List, int *, String *);
 List Ast_binding(int, String);
 static List f10_interfaces____renumber_bindings(List node, Map identities){
   {
-    List _x2c_gensym_match_expr_44 = node; {List _x2c_gensym_match_at_127, _x2c_gensym_match_at_128, _x2c_gensym_match_at_129; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_44 && Var_equal(_x2c_gensym_match_expr_44 -> car, _291 -> car) &&(_x2c_gensym_match_at_127 = _x2c_gensym_match_expr_44 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_127 ->car, 1) &&(_x2c_gensym_match_at_128 = _x2c_gensym_match_at_127 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_128 ->car, 1) && Var_is(_x2c_gensym_match_at_128 -> car, 26720) && !(_x2c_gensym_match_at_129 = _x2c_gensym_match_at_128 ->cdr)){
+    List _1416 = node; {List _1417, _1418, _1419; Var _897, _1116; if(_1416 && Var_equal(_1416 -> car, __404 -> car) &&(_1417 = _1416 ->cdr) &&(_897 = _1417 ->car, 1) &&(_1418 = _1417 ->cdr) &&(_1116 = _1418 ->car, 1) && Var_is(_1418 -> car, 26720) && !(_1419 = _1418 ->cdr)){
       Var provider;
-      provider = x2c_match_value_0;
+      provider = _897;
       Var hashes;
-      hashes = x2c_match_value_1;
-      Var _x2c_gensym_match_value_28 = hashes;
+      hashes = _1116;
+      Var _744 = hashes;
       {
-        Map hashes = Var_map_payload(_x2c_gensym_match_value_28);
+        Map hashes = Var_map_payload(_744);
         return({
-          Var _x2c_gensym_literal_part_55 = provider;  Var _x2c_gensym_literal_part_56 = List_var(_stored_meta_hashes(hashes));  cons(_91, cons(_x2c_gensym_literal_part_55, cons(_x2c_gensym_literal_part_56, NULL)));
+          Var _1420 = provider;  Var _1421 = List_var(_stored_meta_hashes(hashes));  cons(__203, cons(_1420, cons(_1421, NULL)));
         }
         );
       }
@@ -6571,37 +6577,37 @@ static List f10_interfaces____renumber_bindings(List node, Map identities){
 String spelling = NULL;
 if(Ast_try_binding(node, NULL, &(spelling))){
   Var identity = Map_setdefault(identities, List_var(node), unsigned_var(Map_len(identities) + 1));
-  return Ast_binding(Var_int(Var_convert_at(identity, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_3 = {.file = "../../src/collect/interfaces.x",.function = "f10_interfaces____renumber_bindings",.line = 223}; & _x2c_gensym_error_site_3; }))), spelling);
+  return Ast_binding(Var_int(Var_convert_at(identity, 3453797, ({ static const X2CErrorSite _1480 = {.file = "../../src/collect/interfaces.x",.function = "f10_interfaces____renumber_bindings",.line = 223}; & _1480; }))), spelling);
 }
 Var child;
-List _x2c_gensym_macro_original_0 = node;
-Array _x2c_gensym_macro_rewritten_0 = NULL;
-for(List _x2c_gensym_macro_cursor_112 = _x2c_gensym_macro_original_0;  List_truth(_x2c_gensym_macro_cursor_112);  _x2c_gensym_macro_cursor_112 = List_cdr(_x2c_gensym_macro_cursor_112)){
-  Var _x2c_gensym_macro_item_109 = List_car(_x2c_gensym_macro_cursor_112), _x2c_gensym_macro_value_0 = _x2c_gensym_macro_item_109;
-  if(Var_is_row(_x2c_gensym_macro_item_109, 9, 7, 4)){
-    child = _x2c_gensym_macro_item_109;
-    _x2c_gensym_macro_value_0 = List_var(f10_interfaces____renumber_bindings(Var_list_payload(child), identities));
+List _745 = node;
+Array _746 = NULL;
+for(List _747 = _745;  List_truth(_747);  _747 = List_cdr(_747)){
+  Var _748 = List_car(_747), _749 = _748;
+  if(Var_is_row(_748, 9, 7, 4)){
+    child = _748;
+    _749 = List_var(f10_interfaces____renumber_bindings(Var_list_payload(child), identities));
   }
-  if(!(void *) _x2c_gensym_macro_rewritten_0 && ! x2c_var_equal_lane(_x2c_gensym_macro_value_0, _x2c_gensym_macro_item_109)){
-    _x2c_gensym_macro_rewritten_0 = Array_new();
-    for(List _x2c_gensym_macro_prefix_0 = _x2c_gensym_macro_original_0;  ! List_equal(_x2c_gensym_macro_prefix_0, _x2c_gensym_macro_cursor_112);  _x2c_gensym_macro_prefix_0 = List_cdr(_x2c_gensym_macro_prefix_0)) Array_push(_x2c_gensym_macro_rewritten_0, List_car(_x2c_gensym_macro_prefix_0));
+  if(!(void *) _746 && ! x2c_var_equal_lane(_749, _748)){
+    _746 = Array_new();
+    for(List _750 = _745;  ! List_equal(_750, _747);  _750 = List_cdr(_750)) Array_push(_746, List_car(_750));
   }
-  if((void *) _x2c_gensym_macro_rewritten_0) Array_push(_x2c_gensym_macro_rewritten_0, _x2c_gensym_macro_value_0);
+  if((void *) _746) Array_push(_746, _749);
 }
-return(void *) _x2c_gensym_macro_rewritten_0 ? Array_list_free(_x2c_gensym_macro_rewritten_0) : _x2c_gensym_macro_original_0;
+return(void *) _746 ? Array_list_free(_746) : _745;
 }
 
 static List _stored_meta_hashes(Map hashes){
   Array rows = Array_new();
   {
     String spelling, hash;
-    Map _x2c_gensym_macro_object_109 = hashes;
-    unsigned _x2c_gensym_macro_cursor_113 = 0;
-    Var _x2c_gensym_macro_cursor_output_94;
-    Var _x2c_gensym_macro_cursor_output_95;
-    while(Map_try_next(_x2c_gensym_macro_object_109, &(_x2c_gensym_macro_cursor_113), &(_x2c_gensym_macro_cursor_output_94), &(_x2c_gensym_macro_cursor_output_95))){
-      spelling = Var_as_string(_x2c_gensym_macro_cursor_output_94);
-      hash = Var_as_string(_x2c_gensym_macro_cursor_output_95);
+    Map _754 = hashes;
+    unsigned _755 = 0;
+    Var _756;
+    Var _757;
+    while(Map_try_next(_754, &(_755), &(_756), &(_757))){
+      spelling = Var_as_string(_756);
+      hash = Var_as_string(_757);
       Array_push(rows, List_var(cons(String_var(spelling), cons(String_var(hash), NULL))));
     }
 
@@ -6616,38 +6622,38 @@ static List f10_interfaces____linked_prelude_sources(void){
 
 static String f10_interfaces____record_text(List record){
   Buffer out = Buffer_new(NULL);
-  const Buffer _x2c_gensym_macro_acquired_15 = out;
+  const Buffer _758 = out;
   {
-    _x2c_gensym_defer_env_52 _x2c_gensym_macro_environment_52 ={
+    __109 _1428 ={
       0
     }
     ;
-    _x2c_gensym_macro_environment_52._x2c_gensym_defer_capture_85 =(const void *) & _x2c_gensym_macro_acquired_15;
-    X2CCleanup _x2c_gensym_defer_record_57 ={
-      .fn = _x2c_gensym_defer_cleanup_57, .env = & _x2c_gensym_macro_environment_52
+    _1428._1422 =(const void *) & _758;
+    X2CCleanup _1425 ={
+      .fn = __110, .env = & _1428
     }
     ;
-    x2c_cleanup_push(& _x2c_gensym_defer_record_57);
+    x2c_cleanup_push(& _1425);
     {
       if(Buffer_write_datum(out, List_var(record), 0)){
-        String _x2c_gensym_return_value_21 = Buffer_str(out);
+        String _1426 = Buffer_str(out);
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_57);
-          return _x2c_gensym_return_value_21;
+          x2c_cleanup_leave(& _1425);
+          return _1426;
         }
 
       }
       {
-        String _x2c_gensym_return_value_22 = NULL;
+        String _1427 = NULL;
         {
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_57);
-          return _x2c_gensym_return_value_22;
+          x2c_cleanup_leave(& _1425);
+          return _1427;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _x2c_gensym_defer_record_57);
+    x2c_cleanup_leave(& _1425);
   }
 
 }
@@ -6661,11 +6667,11 @@ static List _interface_read(Compiler c, String canonical){
   }
   {
     String path;
-    List _x2c_gensym_macro_object_110 = f10_interfaces____interface_candidates(canonical);
-    List _x2c_gensym_macro_cursor_114 = _x2c_gensym_macro_object_110;
-    Var _x2c_gensym_macro_cursor_output_96;
-    while(List_try_next(_x2c_gensym_macro_object_110, &(_x2c_gensym_macro_cursor_114), &(_x2c_gensym_macro_cursor_output_96))){
-      path = Var_as_string(_x2c_gensym_macro_cursor_output_96);
+    List _762 = f10_interfaces____interface_candidates(canonical);
+    List _763 = _762;
+    Var _764;
+    while(List_try_next(_762, &(_763), &(_764))){
+      path = Var_as_string(_764);
       {
         List entry = f10_interfaces____interface_load(c, canonical, path);
         if(List_truth(entry)) return entry;
@@ -6680,15 +6686,15 @@ static List _interface_read(Compiler c, String canonical){
 static List f10_interfaces____interface_load(Compiler c, String canonical, String path){
   String identity = Compiler_identity();
   {
-    List _x2c_gensym_match_expr_45 = f10_interfaces____interface_record(path);
-    {List _x2c_gensym_match_at_130, _x2c_gensym_match_at_131, _x2c_gensym_match_at_132; Var x2c_match_value_0; List x2c_match_list_1; if(_x2c_gensym_match_expr_45 && _x2c_gensym_match_expr_45 ->car.u64 == 9224518733366954186ULL &&(_x2c_gensym_match_at_130 = _x2c_gensym_match_expr_45 ->cdr) && Var_equal(_x2c_gensym_match_at_130 -> car, _300 -> cdr -> car) &&(_x2c_gensym_match_at_131 = _x2c_gensym_match_at_130 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_131 ->car, 1) && Var_is(_x2c_gensym_match_at_131 -> car, 1318210446) &&(_x2c_gensym_match_at_132 = _x2c_gensym_match_at_131 ->cdr, 1) &&(x2c_match_list_1 = _x2c_gensym_match_at_132, 1)){
+    List _1429 = f10_interfaces____interface_record(path);
+    {List _1430, _1431, _1432; Var _897; List _1116; if(_1429 && _1429 ->car.u64 == 9224518733366954186ULL &&(_1430 = _1429 ->cdr) && Var_equal(_1430 -> car, __413 -> cdr -> car) &&(_1431 = _1430 ->cdr) &&(_897 = _1431 ->car, 1) && Var_is(_1431 -> car, 1318210446) &&(_1432 = _1431 ->cdr, 1) &&(_1116 = _1432, 1)){
       Var compiler;
-      compiler = x2c_match_value_0;
+      compiler = _897;
       List stored;
-      stored = x2c_match_list_1;
-      Var _x2c_gensym_match_value_29 = compiler;
+      stored = _1116;
+      Var _765 = compiler;
       {
-        String compiler = Var_as_string(_x2c_gensym_match_value_29);
+        String compiler = Var_as_string(_765);
         if(String_truth(identity)) if(String_equal(compiler, identity)) return f10_interfaces____stored_entry(c, canonical, stored);
       }
 
@@ -6702,33 +6708,33 @@ return NULL;
 
 static List f10_interfaces____stored_entry(Compiler c, String canonical, List stored){
   {
-    List _x2c_gensym_match_expr_46 = stored;
-    {List _x2c_gensym_match_at_133, _x2c_gensym_match_at_134, _x2c_gensym_match_at_135, _x2c_gensym_match_at_136, _x2c_gensym_match_at_137, _x2c_gensym_match_at_138; Var x2c_match_value_0, x2c_match_value_1, x2c_match_value_2, x2c_match_value_3, x2c_match_value_4, x2c_match_value_5; if(_x2c_gensym_match_expr_46 &&(x2c_match_value_0 = _x2c_gensym_match_expr_46 ->car, 1) && Var_is(_x2c_gensym_match_expr_46 -> car, 1318210446) &&(_x2c_gensym_match_at_133 = _x2c_gensym_match_expr_46 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_133 ->car, 1) && Var_is(_x2c_gensym_match_at_133 -> car, 1318210446) &&(_x2c_gensym_match_at_134 = _x2c_gensym_match_at_133 ->cdr) &&(x2c_match_value_2 = _x2c_gensym_match_at_134 ->car, 1) && Var_is(_x2c_gensym_match_at_134 -> car, 806120) &&(_x2c_gensym_match_at_135 = _x2c_gensym_match_at_134 ->cdr) &&(x2c_match_value_3 = _x2c_gensym_match_at_135 ->car, 1) && Var_is(_x2c_gensym_match_at_135 -> car, 806120) &&(_x2c_gensym_match_at_136 = _x2c_gensym_match_at_135 ->cdr) &&(x2c_match_value_4 = _x2c_gensym_match_at_136 ->car, 1) && Var_is(_x2c_gensym_match_at_136 -> car, 806120) &&(_x2c_gensym_match_at_137 = _x2c_gensym_match_at_136 ->cdr) &&(x2c_match_value_5 = _x2c_gensym_match_at_137 ->car, 1) && Var_is(_x2c_gensym_match_at_137 -> car, 806120) && !(_x2c_gensym_match_at_138 = _x2c_gensym_match_at_137 ->cdr)){
+    List _1433 = stored;
+    {List _1434, _1435, _1436, _1437, _1438, _1439; Var _897, _1116, _1136, _1370, _1440, _1441; if(_1433 &&(_897 = _1433 ->car, 1) && Var_is(_1433 -> car, 1318210446) &&(_1434 = _1433 ->cdr) &&(_1116 = _1434 ->car, 1) && Var_is(_1434 -> car, 1318210446) &&(_1435 = _1434 ->cdr) &&(_1136 = _1435 ->car, 1) && Var_is(_1435 -> car, 806120) &&(_1436 = _1435 ->cdr) &&(_1370 = _1436 ->car, 1) && Var_is(_1436 -> car, 806120) &&(_1437 = _1436 ->cdr) &&(_1440 = _1437 ->car, 1) && Var_is(_1437 -> car, 806120) &&(_1438 = _1437 ->cdr) &&(_1441 = _1438 ->car, 1) && Var_is(_1438 -> car, 806120) && !(_1439 = _1438 ->cdr)){
       Var owner;
-      owner = x2c_match_value_0;
+      owner = _897;
       Var hash;
-      hash = x2c_match_value_1;
+      hash = _1116;
       Var parts;
-      parts = x2c_match_value_2;
+      parts = _1136;
       Var definitions;
-      definitions = x2c_match_value_3;
+      definitions = _1370;
       Var dependencies;
-      dependencies = x2c_match_value_4;
+      dependencies = _1440;
       Var include_dirs;
-      include_dirs = x2c_match_value_5;
-      Var _x2c_gensym_match_value_30 = owner;
-      Var _x2c_gensym_match_value_31 = hash;
-      Var _x2c_gensym_match_value_32 = parts;
-      Var _x2c_gensym_match_value_33 = definitions;
-      Var _x2c_gensym_match_value_34 = dependencies;
-      Var _x2c_gensym_match_value_35 = include_dirs;
+      include_dirs = _1441;
+      Var _766 = owner;
+      Var _767 = hash;
+      Var _768 = parts;
+      Var _769 = definitions;
+      Var _770 = dependencies;
+      Var _771 = include_dirs;
       {
-        String owner = Var_as_string(_x2c_gensym_match_value_30);
-        String hash = Var_as_string(_x2c_gensym_match_value_31);
-        List parts = Var_list_payload(_x2c_gensym_match_value_32);
-        List definitions = Var_list_payload(_x2c_gensym_match_value_33);
-        List dependencies = Var_list_payload(_x2c_gensym_match_value_34);
-        List include_dirs = Var_list_payload(_x2c_gensym_match_value_35);
+        String owner = Var_as_string(_766);
+        String hash = Var_as_string(_767);
+        List parts = Var_list_payload(_768);
+        List definitions = Var_list_payload(_769);
+        List dependencies = Var_list_payload(_770);
+        List include_dirs = Var_list_payload(_771);
         if(String_equal(Compiler_absolute_home_path(owner), canonical)) if(_hash_matches(c, canonical, String_var(hash))) if(List_equal(_interface_include_dirs(c, canonical), include_dirs)) return f10_interfaces____interface_entry(c, canonical, hash, parts, definitions, dependencies, cons(List_var(include_dirs), NULL));
       }
 
@@ -6747,17 +6753,17 @@ static List f10_interfaces____interface_entry(Compiler c, String canonical, Stri
   if(dependencies == NULL) return NULL;
   {
     Var definition;
-    List _x2c_gensym_macro_object_111 = definitions;
-    List _x2c_gensym_macro_cursor_115 = _x2c_gensym_macro_object_111;
-    Var _x2c_gensym_macro_cursor_output_97;
-    while(List_try_next(_x2c_gensym_macro_object_111, &(_x2c_gensym_macro_cursor_115), &(_x2c_gensym_macro_cursor_output_97))){
-      definition = _x2c_gensym_macro_cursor_output_97;
+    List _775 = definitions;
+    List _776 = _775;
+    Var _777;
+    while(List_try_next(_775, &(_776), &(_777))){
+      definition = _777;
       if(! Var_is_row(definition, 11, 7, 1)) return NULL;
     }
 
   }
   List entry =({
-    Var _x2c_gensym_literal_part_57 = List_var(Array_list_free(parts));  cons(_x2c_gensym_literal_part_57, cons(String_var(hash), cons(List_var(definitions), cons(Map_var(dependencies), tail))));
+    Var _1442 = List_var(Array_list_free(parts));  cons(_1442, cons(String_var(hash), cons(List_var(definitions), cons(Map_var(dependencies), tail))));
   }
   );
   _retain(String_var(canonical));
@@ -6769,35 +6775,35 @@ static List f10_interfaces____interface_entry(Compiler c, String canonical, Stri
 static int f10_interfaces____read_parts(Array parts, List stored){
   {
     Var part;
-    List _x2c_gensym_macro_object_112 = stored;
-    List _x2c_gensym_macro_cursor_116 = _x2c_gensym_macro_object_112;
-    Var _x2c_gensym_macro_cursor_output_98;
-    while(List_try_next(_x2c_gensym_macro_object_112, &(_x2c_gensym_macro_cursor_116), &(_x2c_gensym_macro_cursor_output_98))){
-      part = _x2c_gensym_macro_cursor_output_98;
+    List _784 = stored;
+    List _785 = _784;
+    Var _786;
+    while(List_try_next(_784, &(_785), &(_786))){
+      part = _786;
       {
         if(Var_is_row(part, 11, 7, 1)) Array_push(parts, String_var(_canonical_path(Compiler_absolute_home_path(Var_as_string(part)))));
         else{
-          int _x2c_gensym_condition_1 = 0;
+          int _1443 = 0;
           {
-            Var _x2c_gensym_match_var_18 = part;
-            int _x2c_gensym_match_none_18 = ! Var_is(_x2c_gensym_match_var_18, 806120);
-            List _x2c_gensym_match_expr_47 = Var_list_payload(_x2c_gensym_match_var_18);
-            if(! _x2c_gensym_match_none_18){List _x2c_gensym_match_at_139, _x2c_gensym_match_at_140, _x2c_gensym_match_at_141, _x2c_gensym_match_at_142; Var x2c_match_value_0, x2c_match_value_1, x2c_match_value_2; if(_x2c_gensym_match_expr_47 && _x2c_gensym_match_expr_47 ->car.u64 == 9224497936761625632ULL &&(_x2c_gensym_match_at_139 = _x2c_gensym_match_expr_47 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_139 ->car, 1) && Var_is(_x2c_gensym_match_at_139 -> car, 1318210446) &&(_x2c_gensym_match_at_140 = _x2c_gensym_match_at_139 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_140 ->car, 1) && Var_is(_x2c_gensym_match_at_140 -> car, 1318210446) &&(_x2c_gensym_match_at_141 = _x2c_gensym_match_at_140 ->cdr) &&(x2c_match_value_2 = _x2c_gensym_match_at_141 ->car, 1) && Var_is(_x2c_gensym_match_at_141 -> car, 3453797) && !(_x2c_gensym_match_at_142 = _x2c_gensym_match_at_141 ->cdr)){
+            Var _1450 = part;
+            int _1445 = ! Var_is(_1450, 806120);
+            List _1444 = Var_list_payload(_1450);
+            if(! _1445){List _1446, _1447, _1448, _1449; Var _897, _1116, _1136; if(_1444 && _1444 ->car.u64 == 9224497936761625632ULL &&(_1446 = _1444 ->cdr) &&(_897 = _1446 ->car, 1) && Var_is(_1446 -> car, 1318210446) &&(_1447 = _1446 ->cdr) &&(_1116 = _1447 ->car, 1) && Var_is(_1447 -> car, 1318210446) &&(_1448 = _1447 ->cdr) &&(_1136 = _1448 ->car, 1) && Var_is(_1448 -> car, 3453797) && !(_1449 = _1448 ->cdr)){
               Var text;
-              text = x2c_match_value_0;
+              text = _897;
               Var file;
-              file = x2c_match_value_1;
+              file = _1116;
               Var line;
-              line = x2c_match_value_2;
-              Var _x2c_gensym_match_value_36 = text;
-              Var _x2c_gensym_match_value_37 = file;
-              Var _x2c_gensym_match_value_38 = line;
+              line = _1136;
+              Var _778 = text;
+              Var _779 = file;
+              Var _780 = line;
               {
-                String text = Var_as_string(_x2c_gensym_match_value_36);
-                String file = Var_as_string(_x2c_gensym_match_value_37);
-                int line = Var_int(Var_convert_at(_x2c_gensym_match_value_38, 3453797, ({ static const X2CErrorSite _x2c_gensym_error_site_4 = {.file = "../../src/collect/interfaces.x",.function = "f10_interfaces____read_parts",.line = 314}; & _x2c_gensym_error_site_4; })));
+                String text = Var_as_string(_778);
+                String file = Var_as_string(_779);
+                int line = Var_int(Var_convert_at(_780, 3453797, ({ static const X2CErrorSite _1481 = {.file = "../../src/collect/interfaces.x",.function = "f10_interfaces____read_parts",.line = 314}; & _1481; })));
                 {
-                  _x2c_gensym_condition_1 = 1;
+                  _1443 = 1;
                   Array_push(parts, part);
                 }
 
@@ -6808,7 +6814,7 @@ static int f10_interfaces____read_parts(Array parts, List stored){
           }
 
         }
-        if(! _x2c_gensym_condition_1){
+        if(! _1443){
           {
             if(! Var_is_row(part, 9, 7, 4)) return 0;
             Map rows = f10_interfaces____read_rows(Var_list_payload(part));
@@ -6832,35 +6838,35 @@ static Map f10_interfaces____read_rows(List stored){
   Map rows = _cache_map();
   {
     Var row;
-    List _x2c_gensym_macro_object_113 = stored;
-    List _x2c_gensym_macro_cursor_117 = _x2c_gensym_macro_object_113;
-    Var _x2c_gensym_macro_cursor_output_99;
-    while(List_try_next(_x2c_gensym_macro_object_113, &(_x2c_gensym_macro_cursor_117), &(_x2c_gensym_macro_cursor_output_99))){
-      row = _x2c_gensym_macro_cursor_output_99;
+    List _791 = stored;
+    List _792 = _791;
+    Var _793;
+    while(List_try_next(_791, &(_792), &(_793))){
+      row = _793;
       {
         if(! Var_is_row(row, 9, 7, 4) || List_len(Var_list(row)) != 2) return NULL;
         List pair = Var_list_payload(row);
         _require_retained(List_try_own(pair));
         Var key, value;
-        List _x2c_gensym_destructure_3 = pair;
-        key = List_getindex(_x2c_gensym_destructure_3, 0);
-        value = List_getindex(_x2c_gensym_destructure_3, 1);
+        List _1451 = pair;
+        key = List_getindex(_1451, 0);
+        value = List_getindex(_1451, 1);
         {
-          Var _x2c_gensym_match_var_19 = value;
-          int _x2c_gensym_match_none_19 = ! Var_is(_x2c_gensym_match_var_19, 806120);
-          List _x2c_gensym_match_expr_48 = Var_list_payload(_x2c_gensym_match_var_19);
-          if(! _x2c_gensym_match_none_19){List _x2c_gensym_match_at_143, _x2c_gensym_match_at_144, _x2c_gensym_match_at_145; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_48 && Var_equal(_x2c_gensym_match_expr_48 -> car, _307 -> car) &&(_x2c_gensym_match_at_143 = _x2c_gensym_match_expr_48 ->cdr) &&(x2c_match_value_0 = _x2c_gensym_match_at_143 ->car, 1) &&(_x2c_gensym_match_at_144 = _x2c_gensym_match_at_143 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_144 ->car, 1) && Var_is(_x2c_gensym_match_at_144 -> car, 806120) && !(_x2c_gensym_match_at_145 = _x2c_gensym_match_at_144 ->cdr)){
+          Var _1457 = value;
+          int _1453 = ! Var_is(_1457, 806120);
+          List _1452 = Var_list_payload(_1457);
+          if(! _1453){List _1454, _1455, _1456; Var _897, _1116; if(_1452 && Var_equal(_1452 -> car, __420 -> car) &&(_1454 = _1452 ->cdr) &&(_897 = _1454 ->car, 1) &&(_1455 = _1454 ->cdr) &&(_1116 = _1455 ->car, 1) && Var_is(_1455 -> car, 806120) && !(_1456 = _1455 ->cdr)){
             Var provider;
-            provider = x2c_match_value_0;
+            provider = _897;
             Var stored;
-            stored = x2c_match_value_1;
-            Var _x2c_gensym_match_value_39 = stored;
+            stored = _1116;
+            Var _787 = stored;
             {
-              List stored = Var_list_payload(_x2c_gensym_match_value_39);
+              List stored = Var_list_payload(_787);
               {
                 Map hashes = f10_interfaces____read_rows(stored);
                 if(hashes == NULL) return NULL;
-                value = List_var(cons(_91, cons(provider, cons(Map_var(hashes), NULL))));
+                value = List_var(cons(__203, cons(provider, cons(Map_var(hashes), NULL))));
                 _retain(value);
               }
 
@@ -6884,27 +6890,27 @@ static Map _read_dependencies(Compiler c, List stored){
   Map dependencies = _cache_map();
   {
     Var dependency;
-    List _x2c_gensym_macro_object_114 = stored;
-    List _x2c_gensym_macro_cursor_118 = _x2c_gensym_macro_object_114;
-    Var _x2c_gensym_macro_cursor_output_100;
-    while(List_try_next(_x2c_gensym_macro_object_114, &(_x2c_gensym_macro_cursor_118), &(_x2c_gensym_macro_cursor_output_100))){
-      dependency = _x2c_gensym_macro_cursor_output_100;
+    List _798 = stored;
+    List _799 = _798;
+    Var _800;
+    while(List_try_next(_798, &(_799), &(_800))){
+      dependency = _800;
       {
         if(! Var_is_row(dependency, 9, 7, 4)) return NULL;
         {
-          List _x2c_gensym_match_expr_49 = Var_list(dependency);
-          {List _x2c_gensym_match_at_146, _x2c_gensym_match_at_147; Var x2c_match_value_0, x2c_match_value_1; if(_x2c_gensym_match_expr_49 &&(x2c_match_value_0 = _x2c_gensym_match_expr_49 ->car, 1) && Var_is(_x2c_gensym_match_expr_49 -> car, 1318210446) &&(_x2c_gensym_match_at_146 = _x2c_gensym_match_expr_49 ->cdr) &&(x2c_match_value_1 = _x2c_gensym_match_at_146 ->car, 1) && !(_x2c_gensym_match_at_147 = _x2c_gensym_match_at_146 ->cdr)){
+          List _1458 = Var_list(dependency);
+          {List _1459, _1460; Var _897, _1116; if(_1458 &&(_897 = _1458 ->car, 1) && Var_is(_1458 -> car, 1318210446) &&(_1459 = _1458 ->cdr) &&(_1116 = _1459 ->car, 1) && !(_1460 = _1459 ->cdr)){
             Var name;
-            name = x2c_match_value_0;
+            name = _897;
             Var hash;
-            hash = x2c_match_value_1;
-            Var _x2c_gensym_match_value_40 = name;
+            hash = _1116;
+            Var _794 = name;
             {
-              String name = Var_as_string(_x2c_gensym_match_value_40);
+              String name = Var_as_string(_794);
               {
                 String path = name;
-                if(Var_is_row(hash, 11, 7, 1) && String_startswith(Var_as_string(hash), cons(String_var(_120), NULL))){
-                  if(! String_startswith(name, cons(String_var(_101), NULL))) path = Compiler_absolute_home_path(name);
+                if(Var_is_row(hash, 11, 7, 1) && String_startswith(Var_as_string(hash), cons(String_var(__232), NULL))){
+                  if(! String_startswith(name, cons(String_var(__213), NULL))) path = Compiler_absolute_home_path(name);
                 }
                 else path = _canonical_path(Compiler_absolute_home_path(name));
                 int unhashed = Var_is_integer(hash) && Var_integer(hash) == 1;
@@ -6931,7 +6937,7 @@ return dependencies;
 
 static int _hash_matches(Compiler c, String path, Var expected){
   if(! Var_is_row(expected, 11, 7, 1)) return 0;
-  String hash = String_startswith(Var_as_string(expected), cons(String_var(_120), NULL)) ? _include_search_hash(c, path) : f10_interfaces____source_hash(c, path);
+  String hash = String_startswith(Var_as_string(expected), cons(String_var(__232), NULL)) ? _include_search_hash(c, path) : f10_interfaces____source_hash(c, path);
   return String_truth(hash) && String_equal(hash, Var_as_string(expected));
 }
 
@@ -6951,17 +6957,17 @@ static List _interface_include_dirs(Compiler c, String canonical){
   Array dirs = Array_new();
   {
     String dir;
-    List _x2c_gensym_macro_object_115 = c -> include_dirs;
-    List _x2c_gensym_macro_cursor_119 = _x2c_gensym_macro_object_115;
-    Var _x2c_gensym_macro_cursor_output_101;
-    while(List_try_next(_x2c_gensym_macro_object_115, &(_x2c_gensym_macro_cursor_119), &(_x2c_gensym_macro_cursor_output_101))){
-      dir = Var_as_string(_x2c_gensym_macro_cursor_output_101);
+    List _804 = c -> include_dirs;
+    List _805 = _804;
+    Var _806;
+    while(List_try_next(_804, &(_805), &(_806))){
+      dir = Var_as_string(_806);
       {
         String portable = Compiler_portable_path(dir);
         List row = NULL;
-        if(String_equal(dir, x2c_get_root())) row = _311;
-        else if(! String_equal(portable, dir)) row = cons(_308, cons(String_var(portable), NULL));
-        else row = String_startswith(dir, cons(String_var(_24), NULL)) ? cons(_312, cons(String_var(dir), NULL)) : cons(_313, cons(String_var(dir), NULL));
+        if(String_equal(dir, x2c_get_root())) row = __424;
+        else if(! String_equal(portable, dir)) row = cons(__421, cons(String_var(portable), NULL));
+        else row = String_startswith(dir, cons(String_var(__136), NULL)) ? cons(__425, cons(String_var(dir), NULL)) : cons(__426, cons(String_var(dir), NULL));
         Array_push(dirs, List_var(row));
       }
 
@@ -6974,9 +6980,9 @@ static List _interface_include_dirs(Compiler c, String canonical){
     if(String_truth(root) && Compiler_is_package_source(root, canonical)) package = Path_basename(root);
     else if(Compiler_owns_package_source(c, canonical)) package = c -> package;
   }
-  Array_push(dirs, List_var(String_truth(package) ? cons(_314, cons(String_var(package), NULL)) : _315));
-  if(c -> cpp_expansion) Array_push(dirs, List_var(_317));
-  if(List_truth(c -> command_macros) && ! Compiler_is_runtime_source(canonical)) Array_push(dirs, List_var(cons(_318, c -> command_macros)));
+  Array_push(dirs, List_var(String_truth(package) ? cons(__427, cons(String_var(package), NULL)) : __428));
+  if(c -> cpp_expansion) Array_push(dirs, List_var(__430));
+  if(List_truth(c -> command_macros) && ! Compiler_is_runtime_source(canonical)) Array_push(dirs, List_var(cons(__431, c -> command_macros)));
   return Array_list_free(dirs);
 }
 
@@ -6987,15 +6993,15 @@ static List f10_interfaces____linked_record(String canonical){
       Scope_push(& process_cache_scope);
       {
         {
-          X2CCleanup _x2c_gensym_defer_record_58 ={
-            .fn = _x2c_gensym_defer_cleanup_58, .env = 0
+          X2CCleanup _1465 ={
+            .fn = __111, .env = 0
           }
           ;
-          x2c_cleanup_push(& _x2c_gensym_defer_record_58);
+          x2c_cleanup_push(& _1465);
           {
-            linked_records = Map_update_n(Map_new(), 14, _47, _320, _53, _322, _51, _324, _65, _326, _57, _328, _63, _330, _67, _332, _61, _334, _55, _336, _69, _338, _59, _340, _71, _342, _49, _344, _45, _346);
+            linked_records = Map_update_n(Map_new(), 14, __159, __433, __165, __435, __163, __437, __177, __439, __169, __441, __175, __443, __179, __445, __173, __447, __167, __449, __181, __451, __171, __453, __183, __455, __161, __457, __157, __459);
           }
-          x2c_cleanup_leave(& _x2c_gensym_defer_record_58);
+          x2c_cleanup_leave(& _1465);
         }
 
       }
@@ -7006,10 +7012,10 @@ static List f10_interfaces____linked_record(String canonical){
   Var text;
   if(! Map_try_get(linked_records, String_var(Compiler_portable_path(canonical)), &(text))) return NULL;
   {
-    List _x2c_gensym_match_expr_50 = f10_interfaces____read_record(Var_as_string(text));
-    {List _x2c_gensym_match_at_148, _x2c_gensym_match_at_149; List x2c_match_list_0; if(_x2c_gensym_match_expr_50 && _x2c_gensym_match_expr_50 ->car.u64 == 9224518733366954186ULL &&(_x2c_gensym_match_at_148 = _x2c_gensym_match_expr_50 ->cdr) && Var_equal(_x2c_gensym_match_at_148 -> car, _348 -> cdr -> car) &&(_x2c_gensym_match_at_149 = _x2c_gensym_match_at_148 ->cdr, 1) &&(x2c_match_list_0 = _x2c_gensym_match_at_149, 1)){
+    List _1462 = f10_interfaces____read_record(Var_as_string(text));
+    {List _1463, _1464; List _897; if(_1462 && _1462 ->car.u64 == 9224518733366954186ULL &&(_1463 = _1462 ->cdr) && Var_equal(_1463 -> car, __461 -> cdr -> car) &&(_1464 = _1463 ->cdr, 1) &&(_897 = _1464, 1)){
       List stored;
-      stored = x2c_match_list_0;
+      stored = _897;
       return stored;
     }
 
@@ -7019,314 +7025,314 @@ static List f10_interfaces____linked_record(String canonical){
 return NULL;
 }
 
-static void _x2c_gensym_defer_cleanup_0(void * _x2c_gensym_defer_opaque_0){
+static void __0(void * _807){
   Scope_pop();
 }
 
-static void _x2c_gensym_defer_cleanup_1(void * _x2c_gensym_defer_opaque_1){
+static void __1(void * _810){
   Scope_pop();
 }
 
-static void _x2c_gensym_defer_cleanup_2(void * _x2c_gensym_defer_opaque_2){
+static void __2(void * _812){
   Scope_pop();
 }
 
-static void _x2c_gensym_defer_cleanup_3(void * _x2c_gensym_defer_opaque_3){
-  _x2c_gensym_defer_env_0 * _x2c_gensym_defer_data_0 =(_x2c_gensym_defer_env_0 *) _x2c_gensym_defer_opaque_3;
-  Buffer_cleanup((*(const Buffer *) _x2c_gensym_defer_data_0->_x2c_gensym_defer_capture_0));
+static void __4(void * _818){
+  __3 * _817 =(__3 *) _818;
+  Buffer_cleanup((*(const Buffer *) _817->_816));
 }
 
-static void _x2c_gensym_defer_cleanup_4(void * _x2c_gensym_defer_opaque_4){
-  _x2c_gensym_defer_env_1 * _x2c_gensym_defer_data_1 =(_x2c_gensym_defer_env_1 *) _x2c_gensym_defer_opaque_4;
-  *(*(String * *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_1) =(*(String *) _x2c_gensym_defer_data_1->_x2c_gensym_defer_capture_2);
+static void __6(void * _826){
+  __5 * _825 =(__5 *) _826;
+  *(*(String * *) _825->_823) =(*(String *) _825->_824);
 }
 
-static void _x2c_gensym_defer_cleanup_5(void * _x2c_gensym_defer_opaque_5){
-  _x2c_gensym_defer_env_2 * _x2c_gensym_defer_data_2 =(_x2c_gensym_defer_env_2 *) _x2c_gensym_defer_opaque_5;
-  *(*(String * *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_3) =(*(String *) _x2c_gensym_defer_data_2->_x2c_gensym_defer_capture_4);
+static void __8(void * _830){
+  __7 * _829 =(__7 *) _830;
+  *(*(String * *) _829->_827) =(*(String *) _829->_828);
 }
 
-static void _x2c_gensym_defer_cleanup_6(void * _x2c_gensym_defer_opaque_6){
-  _x2c_gensym_defer_env_3 * _x2c_gensym_defer_data_3 =(_x2c_gensym_defer_env_3 *) _x2c_gensym_defer_opaque_6;
-  *(*(String * *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_5) =(*(String *) _x2c_gensym_defer_data_3->_x2c_gensym_defer_capture_6);
+static void __10(void * _834){
+  __9 * _833 =(__9 *) _834;
+  *(*(String * *) _833->_831) =(*(String *) _833->_832);
 }
 
-static void _x2c_gensym_defer_cleanup_7(void * _x2c_gensym_defer_opaque_7){
-  _x2c_gensym_defer_env_4 * _x2c_gensym_defer_data_4 =(_x2c_gensym_defer_env_4 *) _x2c_gensym_defer_opaque_7;
-  *(*(String * *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_7) =(*(String *) _x2c_gensym_defer_data_4->_x2c_gensym_defer_capture_8);
+static void __12(void * _838){
+  __11 * _837 =(__11 *) _838;
+  *(*(String * *) _837->_835) =(*(String *) _837->_836);
 }
 
-static void _x2c_gensym_defer_cleanup_8(void * _x2c_gensym_defer_opaque_8){
-  _x2c_gensym_defer_env_5 * _x2c_gensym_defer_data_5 =(_x2c_gensym_defer_env_5 *) _x2c_gensym_defer_opaque_8;
-  *(*(String * *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_9) =(*(String *) _x2c_gensym_defer_data_5->_x2c_gensym_defer_capture_10);
+static void __14(void * _842){
+  __13 * _841 =(__13 *) _842;
+  *(*(String * *) _841->_839) =(*(String *) _841->_840);
 }
 
-static void _x2c_gensym_defer_cleanup_9(void * _x2c_gensym_defer_opaque_9){
-  _x2c_gensym_defer_env_6 * _x2c_gensym_defer_data_6 =(_x2c_gensym_defer_env_6 *) _x2c_gensym_defer_opaque_9;
-  *(*(String * *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_11) =(*(String *) _x2c_gensym_defer_data_6->_x2c_gensym_defer_capture_12);
+static void __16(void * _846){
+  __15 * _845 =(__15 *) _846;
+  *(*(String * *) _845->_843) =(*(String *) _845->_844);
 }
 
-static void _x2c_gensym_defer_cleanup_10(void * _x2c_gensym_defer_opaque_10){
-  _x2c_gensym_defer_env_7 * _x2c_gensym_defer_data_7 =(_x2c_gensym_defer_env_7 *) _x2c_gensym_defer_opaque_10;
-  *(*(Array * *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_13) =(*(Array *) _x2c_gensym_defer_data_7->_x2c_gensym_defer_capture_14);
+static void __18(void * _850){
+  __17 * _849 =(__17 *) _850;
+  *(*(Array * *) _849->_847) =(*(Array *) _849->_848);
 }
 
-static void _x2c_gensym_defer_cleanup_11(void * _x2c_gensym_defer_opaque_11){
-  _x2c_gensym_defer_env_8 * _x2c_gensym_defer_data_8 =(_x2c_gensym_defer_env_8 *) _x2c_gensym_defer_opaque_11;
-  Buffer_cleanup((*(const Buffer *) _x2c_gensym_defer_data_8->_x2c_gensym_defer_capture_15));
+static void __20(void * _871){
+  __19 * _870 =(__19 *) _871;
+  Buffer_cleanup((*(const Buffer *) _870->_869));
 }
 
-static void _x2c_gensym_defer_cleanup_12(void * _x2c_gensym_defer_opaque_12){
-  _x2c_gensym_defer_env_9 * _x2c_gensym_defer_data_9 =(_x2c_gensym_defer_env_9 *) _x2c_gensym_defer_opaque_12;
-  Buffer_cleanup((*(const Buffer *) _x2c_gensym_defer_data_9->_x2c_gensym_defer_capture_16));
+static void __22(void * _879){
+  __21 * _878 =(__21 *) _879;
+  Buffer_cleanup((*(const Buffer *) _878->_877));
 }
 
-static void _x2c_gensym_defer_cleanup_13(void * _x2c_gensym_defer_opaque_13){
-  _x2c_gensym_defer_env_10 * _x2c_gensym_defer_data_10 =(_x2c_gensym_defer_env_10 *) _x2c_gensym_defer_opaque_13;
-  *(*(int * *) _x2c_gensym_defer_data_10->_x2c_gensym_defer_capture_17) =(*(int *) _x2c_gensym_defer_data_10->_x2c_gensym_defer_capture_18);
+static void __24(void * _902){
+  __23 * _901 =(__23 *) _902;
+  *(*(int * *) _901->_899) =(*(int *) _901->_900);
 }
 
-static void _x2c_gensym_defer_cleanup_14(void * _x2c_gensym_defer_opaque_14){
-  _x2c_gensym_defer_env_11 * _x2c_gensym_defer_data_11 =(_x2c_gensym_defer_env_11 *) _x2c_gensym_defer_opaque_14;
-  *(*(Token * *) _x2c_gensym_defer_data_11->_x2c_gensym_defer_capture_19) =(*(Token *) _x2c_gensym_defer_data_11->_x2c_gensym_defer_capture_20);
+static void __26(void * _908){
+  __25 * _907 =(__25 *) _908;
+  *(*(Token * *) _907->_905) =(*(Token *) _907->_906);
 }
 
-static void _x2c_gensym_defer_cleanup_15(void * _x2c_gensym_defer_opaque_15){
-  _x2c_gensym_defer_env_12 * _x2c_gensym_defer_data_12 =(_x2c_gensym_defer_env_12 *) _x2c_gensym_defer_opaque_15;
-  f4_walk____free_macro_exports((*(Map *) _x2c_gensym_defer_data_12->_x2c_gensym_defer_capture_21));
+static void __28(void * _913){
+  __27 * _912 =(__27 *) _913;
+  f4_walk____free_macro_exports((*(Map *) _912->_911));
 }
 
-static void _x2c_gensym_defer_cleanup_16(void * _x2c_gensym_defer_opaque_16){
-  _x2c_gensym_defer_env_13 * _x2c_gensym_defer_data_13 =(_x2c_gensym_defer_env_13 *) _x2c_gensym_defer_opaque_16;
-  Map_cleanup((*(Map *) _x2c_gensym_defer_data_13->_x2c_gensym_defer_capture_22));
+static void __30(void * _916){
+  __29 * _915 =(__29 *) _916;
+  Map_cleanup((*(Map *) _915->_914));
 }
 
-static void _x2c_gensym_defer_cleanup_17(void * _x2c_gensym_defer_opaque_17){
-  _x2c_gensym_defer_env_14 * _x2c_gensym_defer_data_14 =(_x2c_gensym_defer_env_14 *) _x2c_gensym_defer_opaque_17;
-  *(*(String * *) _x2c_gensym_defer_data_14->_x2c_gensym_defer_capture_23) =(*(String *) _x2c_gensym_defer_data_14->_x2c_gensym_defer_capture_24);
+static void __32(void * _925){
+  __31 * _924 =(__31 *) _925;
+  *(*(String * *) _924->_922) =(*(String *) _924->_923);
 }
 
-static void _x2c_gensym_defer_cleanup_18(void * _x2c_gensym_defer_opaque_18){
-  _x2c_gensym_defer_env_15 * _x2c_gensym_defer_data_15 =(_x2c_gensym_defer_env_15 *) _x2c_gensym_defer_opaque_18;
-  *(*(Array * *) _x2c_gensym_defer_data_15->_x2c_gensym_defer_capture_25) =(*(Array *) _x2c_gensym_defer_data_15->_x2c_gensym_defer_capture_26);
+static void __34(void * _929){
+  __33 * _928 =(__33 *) _929;
+  *(*(Array * *) _928->_926) =(*(Array *) _928->_927);
 }
 
-static void _x2c_gensym_defer_cleanup_19(void * _x2c_gensym_defer_opaque_19){
-  _x2c_gensym_defer_env_16 * _x2c_gensym_defer_data_16 =(_x2c_gensym_defer_env_16 *) _x2c_gensym_defer_opaque_19;
-  *(*(Array * *) _x2c_gensym_defer_data_16->_x2c_gensym_defer_capture_27) =(*(Array *) _x2c_gensym_defer_data_16->_x2c_gensym_defer_capture_28);
+static void __36(void * _940){
+  __35 * _939 =(__35 *) _940;
+  *(*(Array * *) _939->_937) =(*(Array *) _939->_938);
 }
 
-static void _x2c_gensym_defer_cleanup_20(void * _x2c_gensym_defer_opaque_20){
-  _x2c_gensym_defer_env_17 * _x2c_gensym_defer_data_17 =(_x2c_gensym_defer_env_17 *) _x2c_gensym_defer_opaque_20;
-  *(*(int * *) _x2c_gensym_defer_data_17->_x2c_gensym_defer_capture_29) =(*(int *) _x2c_gensym_defer_data_17->_x2c_gensym_defer_capture_30);
+static void __38(void * _947){
+  __37 * _946 =(__37 *) _947;
+  *(*(int * *) _946->_944) =(*(int *) _946->_945);
 }
 
-static void _x2c_gensym_defer_cleanup_21(void * _x2c_gensym_defer_opaque_21){
-  _x2c_gensym_defer_env_18 * _x2c_gensym_defer_data_18 =(_x2c_gensym_defer_env_18 *) _x2c_gensym_defer_opaque_21;
-  *(*(int * *) _x2c_gensym_defer_data_18->_x2c_gensym_defer_capture_31) =(*(int *) _x2c_gensym_defer_data_18->_x2c_gensym_defer_capture_32);
+static void __40(void * _953){
+  __39 * _952 =(__39 *) _953;
+  *(*(int * *) _952->_950) =(*(int *) _952->_951);
 }
 
-static void _x2c_gensym_defer_cleanup_22(void * _x2c_gensym_defer_opaque_22){
-  _x2c_gensym_defer_env_19 * _x2c_gensym_defer_data_19 =(_x2c_gensym_defer_env_19 *) _x2c_gensym_defer_opaque_22;
-  Compiler_close_child((*(Compiler *) _x2c_gensym_defer_data_19->_x2c_gensym_defer_capture_33), (*(Compiler *) _x2c_gensym_defer_data_19->_x2c_gensym_defer_capture_34));
+static void __42(void * _959){
+  __41 * _958 =(__41 *) _959;
+  Compiler_close_child((*(Compiler *) _958->_956), (*(Compiler *) _958->_957));
 }
 
-static void _x2c_gensym_defer_cleanup_23(void * _x2c_gensym_defer_opaque_23){
-  _x2c_gensym_defer_env_20 * _x2c_gensym_defer_data_20 =(_x2c_gensym_defer_env_20 *) _x2c_gensym_defer_opaque_23;
-  *(*(int * *) _x2c_gensym_defer_data_20->_x2c_gensym_defer_capture_35) =(*(int *) _x2c_gensym_defer_data_20->_x2c_gensym_defer_capture_36);
+static void __44(void * _963){
+  __43 * _962 =(__43 *) _963;
+  *(*(int * *) _962->_960) =(*(int *) _962->_961);
 }
 
-static void _x2c_gensym_defer_cleanup_24(void * _x2c_gensym_defer_opaque_24){
-  _x2c_gensym_defer_env_21 * _x2c_gensym_defer_data_21 =(_x2c_gensym_defer_env_21 *) _x2c_gensym_defer_opaque_24;
-  Compiler_close_child((*(Compiler *) _x2c_gensym_defer_data_21->_x2c_gensym_defer_capture_37), (*(Compiler *) _x2c_gensym_defer_data_21->_x2c_gensym_defer_capture_38));
+static void __46(void * _972){
+  __45 * _971 =(__45 *) _972;
+  Compiler_close_child((*(Compiler *) _971->_969), (*(Compiler *) _971->_970));
 }
 
-static void _x2c_gensym_defer_cleanup_25(void * _x2c_gensym_defer_opaque_25){
-  _x2c_gensym_defer_env_22 * _x2c_gensym_defer_data_22 =(_x2c_gensym_defer_env_22 *) _x2c_gensym_defer_opaque_25;
-  *(*(int * *) _x2c_gensym_defer_data_22->_x2c_gensym_defer_capture_39) =(*(int *) _x2c_gensym_defer_data_22->_x2c_gensym_defer_capture_40);
+static void __48(void * _976){
+  __47 * _975 =(__47 *) _976;
+  *(*(int * *) _975->_973) =(*(int *) _975->_974);
 }
 
-static void _x2c_gensym_defer_cleanup_26(void * _x2c_gensym_defer_opaque_26){
-  _x2c_gensym_defer_env_23 * _x2c_gensym_defer_data_23 =(_x2c_gensym_defer_env_23 *) _x2c_gensym_defer_opaque_26;
-  *(*(Map * *) _x2c_gensym_defer_data_23->_x2c_gensym_defer_capture_41) =(*(Map *) _x2c_gensym_defer_data_23->_x2c_gensym_defer_capture_42);
+static void __50(void * _980){
+  __49 * _979 =(__49 *) _980;
+  *(*(Map * *) _979->_977) =(*(Map *) _979->_978);
 }
 
-static void _x2c_gensym_defer_cleanup_27(void * _x2c_gensym_defer_opaque_27){
-  _x2c_gensym_defer_env_24 * _x2c_gensym_defer_data_24 =(_x2c_gensym_defer_env_24 *) _x2c_gensym_defer_opaque_27;
-  *(*(int * *) _x2c_gensym_defer_data_24->_x2c_gensym_defer_capture_43) =(*(int *) _x2c_gensym_defer_data_24->_x2c_gensym_defer_capture_44);
+static void __52(void * _984){
+  __51 * _983 =(__51 *) _984;
+  *(*(int * *) _983->_981) =(*(int *) _983->_982);
 }
 
-static void _x2c_gensym_defer_cleanup_28(void * _x2c_gensym_defer_opaque_28){
-  _x2c_gensym_defer_env_25 * _x2c_gensym_defer_data_25 =(_x2c_gensym_defer_env_25 *) _x2c_gensym_defer_opaque_28;
-  *(*(String * *) _x2c_gensym_defer_data_25->_x2c_gensym_defer_capture_45) =(*(String *) _x2c_gensym_defer_data_25->_x2c_gensym_defer_capture_46);
+static void __54(void * _996){
+  __53 * _995 =(__53 *) _996;
+  *(*(String * *) _995->_993) =(*(String *) _995->_994);
 }
 
-static void _x2c_gensym_defer_cleanup_29(void * _x2c_gensym_defer_opaque_29){
-  _x2c_gensym_defer_env_26 * _x2c_gensym_defer_data_26 =(_x2c_gensym_defer_env_26 *) _x2c_gensym_defer_opaque_29;
-  *(*(Array * *) _x2c_gensym_defer_data_26->_x2c_gensym_defer_capture_47) =(*(Array *) _x2c_gensym_defer_data_26->_x2c_gensym_defer_capture_48);
+static void __56(void * _1000){
+  __55 * _999 =(__55 *) _1000;
+  *(*(Array * *) _999->_997) =(*(Array *) _999->_998);
 }
 
-static void _x2c_gensym_defer_cleanup_30(void * _x2c_gensym_defer_opaque_30){
-  _x2c_gensym_defer_env_27 * _x2c_gensym_defer_data_27 =(_x2c_gensym_defer_env_27 *) _x2c_gensym_defer_opaque_30;
-  Compiler_close_child((*(Compiler *) _x2c_gensym_defer_data_27->_x2c_gensym_defer_capture_49), (*(Compiler *) _x2c_gensym_defer_data_27->_x2c_gensym_defer_capture_50));
+static void __58(void * _1008){
+  __57 * _1007 =(__57 *) _1008;
+  Compiler_close_child((*(Compiler *) _1007->_1005), (*(Compiler *) _1007->_1006));
 }
 
-static void _x2c_gensym_defer_cleanup_31(void * _x2c_gensym_defer_opaque_31){
-  _x2c_gensym_defer_env_28 * _x2c_gensym_defer_data_28 =(_x2c_gensym_defer_env_28 *) _x2c_gensym_defer_opaque_31;
-  *(*(MapStringInt * *) _x2c_gensym_defer_data_28->_x2c_gensym_defer_capture_51) =(*(MapStringInt *) _x2c_gensym_defer_data_28->_x2c_gensym_defer_capture_52);
+static void __60(void * _1015){
+  __59 * _1014 =(__59 *) _1015;
+  *(*(MapStringInt * *) _1014->_1012) =(*(MapStringInt *) _1014->_1013);
 }
 
-static void _x2c_gensym_defer_cleanup_32(void * _x2c_gensym_defer_opaque_32){
-  _x2c_gensym_defer_env_29 * _x2c_gensym_defer_data_29 =(_x2c_gensym_defer_env_29 *) _x2c_gensym_defer_opaque_32;
-  Compiler_close_child((*(*(FileWalk * *) _x2c_gensym_defer_data_29->_x2c_gensym_defer_capture_53)).c, (*(Compiler *) _x2c_gensym_defer_data_29->_x2c_gensym_defer_capture_54));
+static void __62(void * _1021){
+  __61 * _1020 =(__61 *) _1021;
+  Compiler_close_child((*(*(FileWalk * *) _1020->_1018)).c, (*(Compiler *) _1020->_1019));
 }
 
-static void _x2c_gensym_defer_cleanup_33(void * _x2c_gensym_defer_opaque_33){
-  _x2c_gensym_defer_env_30 * _x2c_gensym_defer_data_30 =(_x2c_gensym_defer_env_30 *) _x2c_gensym_defer_opaque_33;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_30->_x2c_gensym_defer_capture_55));
+static void __64(void * _1028){
+  __63 * _1027 =(__63 *) _1028;
+  Array_cleanup((*(const Array *) _1027->_1026));
 }
 
-static void _x2c_gensym_defer_cleanup_34(void * _x2c_gensym_defer_opaque_34){
-  _x2c_gensym_defer_env_31 * _x2c_gensym_defer_data_31 =(_x2c_gensym_defer_env_31 *) _x2c_gensym_defer_opaque_34;
-  Map_cleanup((*(Map *) _x2c_gensym_defer_data_31->_x2c_gensym_defer_capture_56));
+static void __66(void * _1057){
+  __65 * _1056 =(__65 *) _1057;
+  Map_cleanup((*(Map *) _1056->_1055));
 }
 
-static void _x2c_gensym_defer_cleanup_35(void * _x2c_gensym_defer_opaque_35){
-  _x2c_gensym_defer_env_32 * _x2c_gensym_defer_data_32 =(_x2c_gensym_defer_env_32 *) _x2c_gensym_defer_opaque_35;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_32->_x2c_gensym_defer_capture_57));
+static void __68(void * _1087){
+  __67 * _1086 =(__67 *) _1087;
+  Array_cleanup((*(const Array *) _1086->_1085));
 }
 
-static void _x2c_gensym_defer_cleanup_36(void * _x2c_gensym_defer_opaque_36){
-  _x2c_gensym_defer_env_33 * _x2c_gensym_defer_data_33 =(_x2c_gensym_defer_env_33 *) _x2c_gensym_defer_opaque_36;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_33->_x2c_gensym_defer_capture_58));
+static void __70(void * _1095){
+  __69 * _1094 =(__69 *) _1095;
+  Array_cleanup((*(const Array *) _1094->_1093));
 }
 
-static void _x2c_gensym_defer_cleanup_37(void * _x2c_gensym_defer_opaque_37){
-  _x2c_gensym_defer_env_34 * _x2c_gensym_defer_data_34 =(_x2c_gensym_defer_env_34 *) _x2c_gensym_defer_opaque_37;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_34->_x2c_gensym_defer_capture_59));
+static void __72(void * _1111){
+  __71 * _1110 =(__71 *) _1111;
+  Array_cleanup((*(const Array *) _1110->_1109));
 }
 
-static void _x2c_gensym_defer_cleanup_38(void * _x2c_gensym_defer_opaque_38){
+static void __73(void * _1117){
   Scope_pop();
 }
 
-static void _x2c_gensym_defer_cleanup_39(void * _x2c_gensym_defer_opaque_39){
-  _x2c_gensym_defer_env_35 * _x2c_gensym_defer_data_35 =(_x2c_gensym_defer_env_35 *) _x2c_gensym_defer_opaque_39;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_35->_x2c_gensym_defer_capture_60));
+static void __75(void * _1126){
+  __74 * _1125 =(__74 *) _1126;
+  Array_cleanup((*(const Array *) _1125->_1124));
 }
 
-static void _x2c_gensym_defer_cleanup_40(void * _x2c_gensym_defer_opaque_40){
-  _x2c_gensym_defer_env_36 * _x2c_gensym_defer_data_36 =(_x2c_gensym_defer_env_36 *) _x2c_gensym_defer_opaque_40;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_36->_x2c_gensym_defer_capture_61));
+static void __77(void * _1139){
+  __76 * _1138 =(__76 *) _1139;
+  Array_cleanup((*(const Array *) _1138->_1137));
 }
 
-static void _x2c_gensym_defer_cleanup_41(void * _x2c_gensym_defer_opaque_41){
-  _x2c_gensym_defer_env_37 * _x2c_gensym_defer_data_37 =(_x2c_gensym_defer_env_37 *) _x2c_gensym_defer_opaque_41;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_37->_x2c_gensym_defer_capture_62));
+static void __79(void * _1165){
+  __78 * _1164 =(__78 *) _1165;
+  Array_cleanup((*(const Array *) _1164->_1163));
 }
 
-static void _x2c_gensym_defer_cleanup_42(void * _x2c_gensym_defer_opaque_42){
-  _x2c_gensym_defer_env_38 * _x2c_gensym_defer_data_38 =(_x2c_gensym_defer_env_38 *) _x2c_gensym_defer_opaque_42;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_38->_x2c_gensym_defer_capture_63));
+static void __81(void * _1168){
+  __80 * _1167 =(__80 *) _1168;
+  Array_cleanup((*(const Array *) _1167->_1166));
 }
 
-static void _x2c_gensym_defer_cleanup_43(void * _x2c_gensym_defer_opaque_43){
-  _x2c_gensym_defer_env_39 * _x2c_gensym_defer_data_39 =(_x2c_gensym_defer_env_39 *) _x2c_gensym_defer_opaque_43;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_39->_x2c_gensym_defer_capture_64));
+static void __83(void * _1193){
+  __82 * _1192 =(__82 *) _1193;
+  Array_cleanup((*(const Array *) _1192->_1191));
 }
 
-static void _x2c_gensym_defer_cleanup_44(void * _x2c_gensym_defer_opaque_44){
-  _x2c_gensym_defer_env_40 * _x2c_gensym_defer_data_40 =(_x2c_gensym_defer_env_40 *) _x2c_gensym_defer_opaque_44;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_40->_x2c_gensym_defer_capture_65));
+static void __85(void * _1205){
+  __84 * _1204 =(__84 *) _1205;
+  Array_cleanup((*(const Array *) _1204->_1203));
 }
 
-static void _x2c_gensym_defer_cleanup_45(void * _x2c_gensym_defer_opaque_45){
-  _x2c_gensym_defer_env_41 * _x2c_gensym_defer_data_41 =(_x2c_gensym_defer_env_41 *) _x2c_gensym_defer_opaque_45;
-  if((*(f12_declarations___ColdConformances *) _x2c_gensym_defer_data_41->_x2c_gensym_defer_capture_66).prelude_session) Compiler_close_child((*(Compiler *) _x2c_gensym_defer_data_41->_x2c_gensym_defer_capture_67), (*(f12_declarations___ColdConformances *) _x2c_gensym_defer_data_41->_x2c_gensym_defer_capture_66).prelude_session);
+static void __87(void * _1243){
+  __86 * _1242 =(__86 *) _1243;
+  if((*(f12_declarations___ColdConformances *) _1242->_1240).prelude_session) Compiler_close_child((*(Compiler *) _1242->_1241), (*(f12_declarations___ColdConformances *) _1242->_1240).prelude_session);
 }
 
-static void _x2c_gensym_defer_cleanup_46(void * _x2c_gensym_defer_opaque_46){
-  _x2c_gensym_defer_env_42 * _x2c_gensym_defer_data_42 =(_x2c_gensym_defer_env_42 *) _x2c_gensym_defer_opaque_46;
-  Compiler_close_child((*(*(f12_declarations___ColdConformances * *) _x2c_gensym_defer_data_42->_x2c_gensym_defer_capture_68)).c, (*(Compiler *) _x2c_gensym_defer_data_42->_x2c_gensym_defer_capture_69));
+static void __89(void * _1249){
+  __88 * _1248 =(__88 *) _1249;
+  Compiler_close_child((*(*(f12_declarations___ColdConformances * *) _1248->_1246)).c, (*(Compiler *) _1248->_1247));
 }
 
-static void _x2c_gensym_defer_cleanup_47(void * _x2c_gensym_defer_opaque_47){
-  _x2c_gensym_defer_env_43 * _x2c_gensym_defer_data_43 =(_x2c_gensym_defer_env_43 *) _x2c_gensym_defer_opaque_47;
-  *(*(int * *) _x2c_gensym_defer_data_43->_x2c_gensym_defer_capture_70) =(*(int *) _x2c_gensym_defer_data_43->_x2c_gensym_defer_capture_71);
+static void __91(void * _1291){
+  __90 * _1290 =(__90 *) _1291;
+  *(*(int * *) _1290->_1288) =(*(int *) _1290->_1289);
 }
 
-static void _x2c_gensym_defer_cleanup_48(void * _x2c_gensym_defer_opaque_48){
-  _x2c_gensym_defer_env_44 * _x2c_gensym_defer_data_44 =(_x2c_gensym_defer_env_44 *) _x2c_gensym_defer_opaque_48;
-  *(*(int * *) _x2c_gensym_defer_data_44->_x2c_gensym_defer_capture_72) =(*(int *) _x2c_gensym_defer_data_44->_x2c_gensym_defer_capture_73);
+static void __93(void * _1295){
+  __92 * _1294 =(__92 *) _1295;
+  *(*(int * *) _1294->_1292) =(*(int *) _1294->_1293);
 }
 
-static void _x2c_gensym_defer_cleanup_49(void * _x2c_gensym_defer_opaque_49){
-  _x2c_gensym_defer_env_45 * _x2c_gensym_defer_data_45 =(_x2c_gensym_defer_env_45 *) _x2c_gensym_defer_opaque_49;
-  *(*(int * *) _x2c_gensym_defer_data_45->_x2c_gensym_defer_capture_74) =(*(int *) _x2c_gensym_defer_data_45->_x2c_gensym_defer_capture_75);
+static void __95(void * _1299){
+  __94 * _1298 =(__94 *) _1299;
+  *(*(int * *) _1298->_1296) =(*(int *) _1298->_1297);
 }
 
-static void _x2c_gensym_defer_cleanup_50(void * _x2c_gensym_defer_opaque_50){
-  _x2c_gensym_defer_env_46 * _x2c_gensym_defer_data_46 =(_x2c_gensym_defer_env_46 *) _x2c_gensym_defer_opaque_50;
-  Compiler_close_child((*(Compiler *) _x2c_gensym_defer_data_46->_x2c_gensym_defer_capture_76), (*(Compiler *) _x2c_gensym_defer_data_46->_x2c_gensym_defer_capture_77));
+static void __97(void * _1314){
+  __96 * _1313 =(__96 *) _1314;
+  Compiler_close_child((*(Compiler *) _1313->_1311), (*(Compiler *) _1313->_1312));
 }
 
-static void _x2c_gensym_defer_cleanup_51(void * _x2c_gensym_defer_opaque_51){
-  _x2c_gensym_defer_env_47 * _x2c_gensym_defer_data_47 =(_x2c_gensym_defer_env_47 *) _x2c_gensym_defer_opaque_51;
-  Array_cleanup((*(const Array *) _x2c_gensym_defer_data_47->_x2c_gensym_defer_capture_78));
+static void __99(void * _1333){
+  __98 * _1332 =(__98 *) _1333;
+  Array_cleanup((*(const Array *) _1332->_1331));
 }
 
-static void _x2c_gensym_defer_cleanup_52(void * _x2c_gensym_defer_opaque_52){
-  _x2c_gensym_defer_env_48 * _x2c_gensym_defer_data_48 =(_x2c_gensym_defer_env_48 *) _x2c_gensym_defer_opaque_52;
-  Array_cleanup((*(Array *) _x2c_gensym_defer_data_48->_x2c_gensym_defer_capture_79));
+static void __101(void * _1354){
+  __100 * _1353 =(__100 *) _1354;
+  Array_cleanup((*(Array *) _1353->_1352));
 }
 
-static void _x2c_gensym_defer_cleanup_53(void * _x2c_gensym_defer_opaque_53){
-  _x2c_gensym_defer_env_49 * _x2c_gensym_defer_data_49 =(_x2c_gensym_defer_env_49 *) _x2c_gensym_defer_opaque_53;
-  Compiler_close_child((*(Compiler *) _x2c_gensym_defer_data_49->_x2c_gensym_defer_capture_80), (*(Compiler *) _x2c_gensym_defer_data_49->_x2c_gensym_defer_capture_81));
+static void __103(void * _1360){
+  __102 * _1359 =(__102 *) _1360;
+  Compiler_close_child((*(Compiler *) _1359->_1357), (*(Compiler *) _1359->_1358));
 }
 
-static void _x2c_gensym_defer_cleanup_54(void * _x2c_gensym_defer_opaque_54){
+static void __104(void * _1379){
   Scope_close();
 }
 
-static void _x2c_gensym_defer_cleanup_55(void * _x2c_gensym_defer_opaque_55){
-  _x2c_gensym_defer_env_50 * _x2c_gensym_defer_data_50 =(_x2c_gensym_defer_env_50 *) _x2c_gensym_defer_opaque_55;
-  Buffer_cleanup((*(const Buffer *) _x2c_gensym_defer_data_50->_x2c_gensym_defer_capture_82));
+static void __106(void * _1384){
+  __105 * _1383 =(__105 *) _1384;
+  Buffer_cleanup((*(const Buffer *) _1383->_1382));
 }
 
-static void _x2c_gensym_defer_cleanup_56(void * _x2c_gensym_defer_opaque_56){
-  _x2c_gensym_defer_env_51 * _x2c_gensym_defer_data_51 =(_x2c_gensym_defer_env_51 *) _x2c_gensym_defer_opaque_56;
-  *(*(String * *) _x2c_gensym_defer_data_51->_x2c_gensym_defer_capture_83) =(*(String *) _x2c_gensym_defer_data_51->_x2c_gensym_defer_capture_84);
+static void __108(void * _1393){
+  __107 * _1392 =(__107 *) _1393;
+  *(*(String * *) _1392->_1390) =(*(String *) _1392->_1391);
 }
 
-static void _x2c_gensym_defer_cleanup_57(void * _x2c_gensym_defer_opaque_57){
-  _x2c_gensym_defer_env_52 * _x2c_gensym_defer_data_52 =(_x2c_gensym_defer_env_52 *) _x2c_gensym_defer_opaque_57;
-  Buffer_cleanup((*(const Buffer *) _x2c_gensym_defer_data_52->_x2c_gensym_defer_capture_85));
+static void __110(void * _1424){
+  __109 * _1423 =(__109 *) _1424;
+  Buffer_cleanup((*(const Buffer *) _1423->_1422));
 }
 
-static void _x2c_gensym_defer_cleanup_58(void * _x2c_gensym_defer_opaque_58){
+static void __111(void * _1461){
   Scope_pop();
 }
 
-#undef _x2c_gensym_initializer_choice_AB859D04_0_expanded
-#undef _x2c_gensym_initializer_choice_AB859D04_0
-#undef _x2c_gensym_initializer_choice_AB859D04_1_expanded
-#undef _x2c_gensym_initializer_choice_AB859D04_1
-#undef _x2c_gensym_initializer_choice_AB859D04_2_expanded
-#undef _x2c_gensym_initializer_choice_AB859D04_2
-#undef _x2c_gensym_initializer_choice_AB859D04_3_expanded
-#undef _x2c_gensym_initializer_choice_AB859D04_3
-#undef _x2c_gensym_initializer_choice_AB859D04_4_expanded
-#undef _x2c_gensym_initializer_choice_AB859D04_4
-#undef _x2c_gensym_initializer_choice_AB859D04_5_expanded
-#undef _x2c_gensym_initializer_choice_AB859D04_5
-#undef _x2c_gensym_initializer_choice_AB859D04_6_expanded
-#undef _x2c_gensym_initializer_choice_AB859D04_6
-#undef _x2c_gensym_initializer_choice_AB859D04_7_expanded
-#undef _x2c_gensym_initializer_choice_AB859D04_7
-#undef _x2c_gensym_initializer_choice_AB859D04_8_expanded
-#undef _x2c_gensym_initializer_choice_AB859D04_8
-#undef _x2c_gensym_initializer_choice_AB859D04_9_expanded
-#undef _x2c_gensym_initializer_choice_AB859D04_9
-#undef _x2c_gensym_initializer_choice_AB859D04_10_expanded
-#undef _x2c_gensym_initializer_choice_AB859D04_10
+#undef __12591067526935761986
+#undef __11589778409662305887
+#undef __12591066427424133775
+#undef __11589779509173934098
+#undef __12591065327912505564
+#undef __11589780608685562309
+#undef __12591073024493903041
+#undef __11589781708197190520
+#undef __12591071924982274830
+#undef __11589782807708818731
+#undef __12603464520541381086
+#undef __11604156723221582759
+#undef __12603465620053009297
+#undef __11604155623709954548
+#undef __12603462321518124664
+#undef __11604158922244839181
+#undef __12603463421029752875
+#undef __11604157822733210970
+#undef __12603468918587893930
+#undef __11604152325175069915
+#undef __12603470018099522141
+#undef __11604151225663441704

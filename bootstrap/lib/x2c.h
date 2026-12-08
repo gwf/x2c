@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xBF43E8A9__
-#define __GUARD_0xBF43E8A9__
+#ifndef __16715719438577313695
+#define __16715719438577313695
 
 #include "array/array.h"
 #include "atom.h"
@@ -44,4 +44,4 @@
 #include "tokenizer.h"
 #include "var/var.h"
 
-#endif /* __GUARD_0xBF43E8A9__ */
+#endif /* __16715719438577313695 */

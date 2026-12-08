@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x2654FD8E__
-#define __GUARD_0x2654FD8E__
+#ifndef __12739479176845844912
+#define __12739479176845844912
 
 #include "meta.h"
 #include "array/array.h"
@@ -163,4 +163,4 @@ String Type_spelling(Type type);
 List Macro_declaration(Type specifiers, List rows);
 
 
-#endif /* __GUARD_0x2654FD8E__ */
+#endif /* __12739479176845844912 */

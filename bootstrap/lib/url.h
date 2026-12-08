@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xBF36DBAF__
-#define __GUARD_0xBF36DBAF__
+#ifndef __12153354595093917913
+#define __12153354595093917913
 
 #include "x2c.h"
 #include "encoding.h"
@@ -14,21 +14,21 @@ typedef struct Url{
 }
 Url;
 
-Url Url_new(String field_scheme, String field_userinfo, String field_host, int field_port, String field_path, String field_query, String field_fragment);
+Url Url_new(String _1, String _2, String _3, int _4, String _5, String _6, String _7);
 
-Var Url_var(Url value);
+Var Url_var(Url _0);
 
-Url Var_url(Var value);
+Url Var_url(Var _9);
 
-int Url_equal(Url left, Url right);
+int Url_equal(Url _10, Url _11);
 
-unsigned Url_hash(Url value);
+unsigned Url_hash(Url _13);
 
-Buffer Url_write_str(Url value, Buffer out);
+Buffer Url_write_str(Url _14, Buffer _15);
 
-Buffer Url_write_repr(Url value, Buffer out);
+Buffer Url_write_repr(Url _16, Buffer _17);
 
-String Url_repr(Url value);
+String Url_repr(Url _18);
 
 Url Url_parse(String text);
 
@@ -39,4 +39,4 @@ Map Url_parse_query(String query);
 String Url_format_query(Map fields);
 
 
-#endif /* __GUARD_0xBF36DBAF__ */
+#endif /* __12153354595093917913 */

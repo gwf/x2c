@@ -217,7 +217,8 @@ module List _bind_function(
   );
   List declaration = c.bind_syntax(
     %(declare $return_type (bindings $declarator)), <unit>, c.return_type);
-  if (c.shallow) return _collected_function(c, declaration, function_name, body);
+  if (c.shallow)
+    return _collected_function(c, declaration, function_name, body);
   Type type = declaration.type_from_ast();
   if (c.public_bodies &&
       (!type.is_inline() || type.is_static() || c.source_private)) return NULL;
@@ -265,7 +266,7 @@ static List _collected_function(
           (bindings (bind (($owner) $member) $modifiers)));
       }
       else if (function_name != binding) {
-        /* A supplied binding stays bound. An exact name completes a prototype. */
+        // Only an exact name completes a prototype.
         Var source;
         if (!c.semantic_binding_facts().try_get(
           %(source-spelling $binding), source) || source == name)

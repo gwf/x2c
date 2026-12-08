@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x0D7FEAC6__
-#define __GUARD_0x0D7FEAC6__
+#ifndef __13783021958637968486
+#define __13783021958637968486
 
 #include "x2c.h"
 #include "compiler/compiler.h"
@@ -35,4 +35,4 @@ List Compiler_lower_typed_adapter_expr(Compiler c, List expression);
 List Compiler_adapt_lambda_arg(Compiler c, List argument, List expected_type);
 
 
-#endif /* __GUARD_0x0D7FEAC6__ */
+#endif /* __13783021958637968486 */

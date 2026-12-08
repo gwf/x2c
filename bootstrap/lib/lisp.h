@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xC8B886AF__
-#define __GUARD_0xC8B886AF__
+#ifndef __12182462952936174401
+#define __12182462952936174401
 
 #include "private-keywords.h"
 #include "cleanup.h"
@@ -12,7 +12,7 @@
 #include "native-scalar-types.h"
 typedef struct Lisp * Lisp;
 
-void Lisp_cleanup(Lisp _x2c_gensym_macro_value_0);
+void Lisp_cleanup(Lisp _0);
 
 _Thread_local extern Lisp x2c_lisp_active;
 
@@ -152,4 +152,4 @@ Var lisp_read_file(String path);
 Var lisp_write_file(String path, String text);
 
 
-#endif /* __GUARD_0xC8B886AF__ */
+#endif /* __12182462952936174401 */

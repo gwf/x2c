@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x0979D2E2__
-#define __GUARD_0x0979D2E2__
+#ifndef __10803258159108148730
+#define __10803258159108148730
 
 #include "x2c.h"
 #include "path.h"
@@ -41,4 +41,4 @@ int x2c_image_stamp(String path, String expected, int * descriptors);
 X2CModuleEntry x2c_image_entry(String path, String * failure);
 
 
-#endif /* __GUARD_0x0979D2E2__ */
+#endif /* __10803258159108148730 */

@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xE223B818__
-#define __GUARD_0xE223B818__
+#ifndef __13100646784460786536
+#define __13100646784460786536
 
 #include "x2c.h"
 #include "array/array.h"
@@ -182,4 +182,4 @@ Map linked_meta_targets(void);
 Map linked_meta_hashes(void);
 
 
-#endif /* __GUARD_0xE223B818__ */
+#endif /* __13100646784460786536 */

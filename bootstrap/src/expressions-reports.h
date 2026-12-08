@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xAEA52FAC__
-#define __GUARD_0xAEA52FAC__
+#ifndef __9379440924683291196
+#define __9379440924683291196
 
 #include "x2c.h"
-#endif /* __GUARD_0xAEA52FAC__ */
+#endif /* __9379440924683291196 */

@@ -2,11 +2,11 @@
 
 #pragma once
 
-#ifndef __GUARD_0xC4C46CA9__
-#define __GUARD_0xC4C46CA9__
+#ifndef __17658622569029081995
+#define __17658622569029081995
 
 #include "x2c.h"
 #include "compiler/compiler.h"
 #include "meta.h"
 
-#endif /* __GUARD_0xC4C46CA9__ */
+#endif /* __17658622569029081995 */

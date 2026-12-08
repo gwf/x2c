@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x48360467__
-#define __GUARD_0x48360467__
+#ifndef __13420521861312648377
+#define __13420521861312648377
 
 #include "x2c.h"
 #include <string.h>
@@ -48,4 +48,4 @@ String String_percent_encode(String s);
 String String_percent_decode(String text);
 
 
-#endif /* __GUARD_0x48360467__ */
+#endif /* __13420521861312648377 */

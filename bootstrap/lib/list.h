@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x683D492F__
-#define __GUARD_0x683D492F__
+#ifndef __16228773052588704465
+#define __16228773052588704465
 
 #include "error-macros.h"
 typedef struct List * List;
@@ -198,4 +198,4 @@ String List_repr(List lst);
 Buffer List_write_repr(List lst, Buffer out);
 
 
-#endif /* __GUARD_0x683D492F__ */
+#endif /* __16228773052588704465 */

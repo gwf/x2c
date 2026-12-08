@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x20899988__
-#define __GUARD_0x20899988__
+#ifndef __10471992010644443390
+#define __10471992010644443390
 
 
-#endif /* __GUARD_0x20899988__ */
+#endif /* __10471992010644443390 */

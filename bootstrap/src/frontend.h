@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0xE9AB94A7__
-#define __GUARD_0xE9AB94A7__
+#ifndef __10790761175795523711
+#define __10790761175795523711
 
 #include "x2c.h"
 #include "cli/cli.h"
@@ -60,4 +60,4 @@ Frontend Frontend_new(CliRequest request);
 void Frontend_load_support(CliRequest request);
 
 
-#endif /* __GUARD_0xE9AB94A7__ */
+#endif /* __10790761175795523711 */

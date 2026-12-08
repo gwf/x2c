@@ -2,8 +2,8 @@
 
 #pragma once
 
-#ifndef __GUARD_0x582B3A60__
-#define __GUARD_0x582B3A60__
+#ifndef __16282283126500276328
+#define __16282283126500276328
 
 #include "substring.h"
 #include "map/map.h"
@@ -22,21 +22,21 @@ struct MapSubIntRecord{
 }
 ;
 
-Scope MapSubInt_scope(MapSubInt _x2c_gensym_macro_map_21);
+Scope MapSubInt_scope(MapSubInt _138);
 
-void MapSubInt_move_to(MapSubInt _x2c_gensym_macro_map_22, Scope * _x2c_gensym_macro_destination_0);
+void MapSubInt_move_to(MapSubInt _139, Scope * _140);
 
-Var MapSubInt_var(MapSubInt _x2c_gensym_macro_map_23);
+Var MapSubInt_var(MapSubInt _141);
 
-MapSubInt Var_mapsubint(Var _x2c_gensym_macro_value_4);
+MapSubInt Var_mapsubint(Var _142);
 
-Iter MapSubInt_iter(MapSubInt _x2c_gensym_macro_map_26, Iter _x2c_gensym_macro_dest_0);
+Iter MapSubInt_iter(MapSubInt _163, Iter _164);
 
-Iter MapSubInt_keys(MapSubInt _x2c_gensym_macro_map_27, Iter _x2c_gensym_macro_dest_1);
+Iter MapSubInt_keys(MapSubInt _165, Iter _166);
 
-Iter MapSubInt_enumerate(MapSubInt _x2c_gensym_macro_map_28, Iter _x2c_gensym_macro_dest_2);
+Iter MapSubInt_enumerate(MapSubInt _167, Iter _168);
 
-void MapSubInt_cleanup(MapSubInt _x2c_gensym_macro_map_24);
+void MapSubInt_cleanup(MapSubInt _143);
 
 MapSubInt MapSubInt_new(void);
 
@@ -61,4 +61,4 @@ Map MapSubInt_strings(MapSubInt map);
 int MapSubInt_try_next(MapSubInt map, unsigned * cursor, Substr * word, int * count);
 
 
-#endif /* __GUARD_0x582B3A60__ */
+#endif /* __16282283126500276328 */
