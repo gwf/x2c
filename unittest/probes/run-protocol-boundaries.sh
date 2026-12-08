@@ -312,7 +312,7 @@ for mode in snapshot live; do
     out="$BUILD/protocol-generated-owner/$mode-$name"
     mkdir -p "$out"
     "$X2C" translate ${flags[@]+"${flags[@]}"} --out-dir "$out" "$FIXTURES/$name.x"
-    count=$(grep -c '^int Packet_truth(Packet a0){$' "$out/$name.c")
+    count=$(grep -Ec '^int Packet_truth\(Packet _[0-9]+\)\{$' "$out/$name.c")
     [[ "$count" == 1 ]] ||
       fail "$mode $name emitted $count Packet_truth definitions"
     compile -iquote "$ROOT/include/x2c" "$out/$name.c" \

@@ -579,8 +579,9 @@ processing of the returned call arguments.
 
 Generated identifiers belong to one compiler translation session shared by
 the original-source and shallow declaration compilers. The reserved space is
-whatever `_is_reserved_spelling` in `src/symtab/declarations.x` accepts. The compiler uses `__N` for file-scope
-names and `_N` for locals. The previous reservations remain in force. A
+whatever `_is_reserved_spelling` in `src/symtab/declarations.x` accepts.
+The compiler uses `__N` for file-scope names and `_N` for locals.
+The previous reservations remain in force. A
 source declaration whose spelling falls in that space is rejected with a
 located diagnostic — one check per declaration in
 `Sym.declare`, with no prescan — so generated names can never
