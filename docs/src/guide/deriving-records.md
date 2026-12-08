@@ -4,6 +4,8 @@ Include `derive.x` to generate conversions and operations from a struct's
 fields. `$derive` uses the declared field order and writes ordinary public
 methods in the unit that invokes the macro.
 
+<div class="reading-wide">
+
 ```x2c
 #include "derive.x"
 
@@ -37,6 +39,8 @@ Person{ age: 42, name: "Ada", score: 1.5, home: Point{ x: 3, y: 4 }, tags: [ "x"
 equal 1
 equal 0 Person{ age: 42, name: "Ada", score: 1.5, home: Point{ x: 3, y: 9 }, tags: [ "x", 2 ] }
 ```
+
+</div>
 
 Each requested kind is a Symbol literal. `<json>`, `<args>`, and `<row>`
 also generate `<map>`, so the caller does not need to repeat it.

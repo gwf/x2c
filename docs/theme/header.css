@@ -1,3 +1,8 @@
+:root {
+  --site-frame-width: 1180px;
+  --site-frame-inset: clamp(40px, 3.2vw, 44px);
+}
+
 .landing-header,
 .landing-header * {
   box-sizing: border-box;
@@ -18,10 +23,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: 44px;
-  width: min(100%, 1180px);
+  width: min(100%, var(--site-frame-width));
   min-height: 64px;
   margin-inline: auto;
-  padding-inline: clamp(40px, 3.2vw, 44px);
+  padding-inline: var(--site-frame-inset);
   padding-block: 10px;
   align-items: center;
   justify-content: space-between;

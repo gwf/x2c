@@ -61,12 +61,16 @@ expand the directive or validate its directive-specific grammar.
 
 The initial keyword table is exactly:
 
+<div class="reading-wide">
+
 ```text
 associated auto break case catch char const continue default defer delegate
  do double else enum expand extern finally float for goto if import in inline int
  long match protocol raise register restrict return short signed sizeof
  static struct switch threaded try typedef union unsigned void volatile while
 ```
+
+</div>
 
 The table selects lexical modes, not language-wide identifier reservation.
 After scanning and optional CPP, the compiler retags the nine contextual x2c
@@ -125,6 +129,8 @@ only at a byte outside `letter | digit | "_"`. The scanner rejects a bad suffix
 or an invalid continuation for the selected radix rather than splitting the
 text into a number and a name.
 
+<div class="reading-wide">
+
 ```ebnf
 decimal-integer = digit , { digit } , integer-suffix ;
 binary-integer = ( "0b" | "0B" ) , binary-digit , { binary-digit } ,
@@ -148,6 +154,8 @@ hex-float = ( "0x" | "0X" ) ,
             | "." , hex-digit , { hex-digit } ) ,
             ( "p" | "P" ) , exponent-digits , float-suffix ;
 ```
+
+</div>
 
 A hexadecimal point requires a `p`/`P` exponent. Integer suffix letters can
 mix case. `1f` is malformed; `1.f` is a float. `08`, `09`, and `00` take

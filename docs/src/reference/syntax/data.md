@@ -147,6 +147,8 @@ This catalog lists the existing sources of syntax rules. Paths below are
 repository-relative. The table gives function names because line numbers
 change.
 
+<div class="reading-wide">
+
 | Material | Location | What it specifies | Limits |
 | --- | --- | --- | --- |
 | Language reference | `docs/src/reference/language.md` | User-facing forms, examples, semantic constraints; a small protocol grammar under Protocols | No complete grammar or lexical rule inventory |
@@ -171,6 +173,8 @@ change.
 | Editor grammar tests | `etc/vsc-extension/test/current-grammar.test.x` | Expected highlighting scopes | Contains syntax-shaped samples that are not accepted programs; not an acceptance corpus |
 | Bootstrap copies | `bootstrap/lib/scan.{c,h}`, `bootstrap/lib/tokenizer.{c,h}` | Generated C implementation of lexical rules | Derived copies, not independent owners |
 | Executable examples | `examples/manifest.txt` and its programs | Working uses of the language with recorded checks | Demonstrations, not exhaustive syntax rules |
+
+</div>
 
 ### Status and boundaries
 

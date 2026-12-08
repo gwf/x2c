@@ -1,9 +1,9 @@
 .landing-footer {
   display: grid;
-  width: min(100%, 1180px);
+  width: min(100%, var(--site-frame-width));
   margin-inline: auto;
   margin-top: auto;
-  padding: 24px clamp(40px, 3.2vw, 44px) 2px;
+  padding: 24px var(--site-frame-inset) 2px;
   color: var(--nav-muted);
   font: 13px/1.6 Archivo, Helvetica, sans-serif;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -46,8 +46,8 @@ body:has(> .landing-footer), #mdbook-body-container { display: flex; flex-direct
 /* Clear an open desktop TOC without moving the footer's right edge. */
 @media (min-width: 620px) {
   html.sidebar-visible body:has(.examples-shell, .about-shell, .x2c-header) .landing-footer {
-    padding-left: max(clamp(40px, 3.2vw, 44px),
-      calc(var(--sidebar-width) + 32px - max(0px, (100vw - 1180px) / 2)));
+    padding-left: max(var(--site-frame-inset),
+      calc(var(--sidebar-width) + 32px - max(0px, (100vw - var(--site-frame-width)) / 2)));
   }
 }
 @media (max-width: 800px) {

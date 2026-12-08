@@ -456,9 +456,13 @@ required.
 
 The following is included directly from the standalone file.
 
+<div class="reading-wide">
+
 ```ebnf
 {{#include x2c.ebnf}}
 ```
+
+</div>
 
 ## Coverage and validation limits
 

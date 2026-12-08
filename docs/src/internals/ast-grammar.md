@@ -515,6 +515,8 @@ name selected layouts for construction and recognition, not the whole grammar.
 
 ### Match, raise, and catch rows
 
+<div class="reading-wide">
+
 ```text
 RAISE      ::= (raise EXPR (args DETAIL-EXPR*))
 TRY        ::= (try STATEMENT CATCHES-OR-EMPTY FINALIZER-OR-EMPTY)
@@ -529,6 +531,8 @@ PATTERN-TEST ::= (expr () (matches EXPR PATTERN-EXPR TYPED-CAPTURES))
               | (expr (int) (matches EXPR PATTERN-EXPR BLOCK VISIBLE-BINDINGS))
 MATCH-IF   ::= (match-if EXPR (PATTERN-EXPR STATEMENT))
 ```
+
+</div>
 
 Raise arguments alternate detail-key expressions and value expressions. A
 catch's default pattern is `()`; a match default is the raw List `(*)`. Other
@@ -566,6 +570,8 @@ presence here does not make every carrier available at source unit position.
 
 ### Pending applications and captures
 
+<div class="reading-wide">
+
 ```text
 PENDING    ::= (macro-invoke DEFINITION-REF INVOCATION-INPUT SITE)
              | (macro-slot SPLICE-FLAG META-EXPR)
@@ -587,6 +593,8 @@ INVOCATION-CAPTURE ::= (capture (source VALUE) (value VALUE)
 SITE       ::= TOKEN | m-invoke
 SLOT-CONTEXT ::= (construct VALUE) | (target VALUE)
 ```
+
+</div>
 
 The first capture alternative is scalar; the second is a sequence capture.
 These assoc-row capture records differ from lambda captures. `META-EXPR` is
@@ -659,6 +667,8 @@ See [quotation semantics](../reference/language.md#macro-visible-syntax).
 
 ### Macro definitions
 
+<div class="reading-wide">
+
 ```text
 MACRO-DEFINITION ::= (macrodef DESCRIPTOR-ROW*)
 DESCRIPTOR-ROW ::= (name NAME-ATOM) | (kind RESULT-KIND)
@@ -676,6 +686,8 @@ REBUILD-KEY-ROW ::= (SOURCE-KEY VALUE-KEY EXPRESSION-KEY SPLICE-KEY
                     RETURN-KEY DECLARATOR-KEY)
 ENV-ROW    ::= (IDENTITY VALUE)
 ```
+
+</div>
 
 `--dump-ast` prints a definition as `(macrodef <macro NAME>)`.
 The definition producer writes one of each descriptor row except `env`;
@@ -731,6 +743,8 @@ Owners: [Code.bound and Code.lowered][sdk-syntax];
 
 ### Retained declaration production
 
+<div class="reading-wide">
+
 ```text
 DECLARATION-PRODUCTION ::= (declaration-bundle (rows NODE*))
                          | (syntax-recipe CALLBACK ARGUMENTS-VALUE)
@@ -745,6 +759,8 @@ DECLARATION-PRODUCTION ::= (declaration-bundle (rows NODE*))
                          | (declaration-function DECLARATION BODY MACRO-STACK)
                          | (declaration-initialized DECLARATION MACRO-STACK)
 ```
+
+</div>
 
 Bundles, declaration recipes/defaults, and collected function/initializer
 carriers are unit forms. `syntax-recipe` instead uses the caller's position.

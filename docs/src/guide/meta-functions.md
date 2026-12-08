@@ -300,12 +300,16 @@ Compile-time code that calls `sin` runs the compiler's native copy. The
 declared signature must match that function exactly. A mismatch is reported
 at the declaration:
 
+<div class="reading-wide">
+
 ```text
 sample.x:1:1: type: native meta function declaration does not match its target
   meta float sin(double);
   ^^^^
   note: name: sin signature: float (double)
 ```
+
+</div>
 
 Iterator and `Func` signatures have special rules. An iterator operation has
 `Iter` as its last parameter and result. Compile-time code may omit that
@@ -482,12 +486,16 @@ A module function may take or return a handle:
   its cleanup, might return or keep its argument. Its ownership cannot be
   inferred, so its prototype is rejected:
 
+<div class="reading-wide">
+
 ```text
 helpers.x:3:1: type: unproved native meta lifetime
   meta Widget widget_wrap(Widget inner);
   ^^^^
   note: name: widget_wrap signature: Widget (Widget) it might return or keep its argument; ownership cannot be inferred
 ```
+
+</div>
 
 The compiler loads a module only when an option, a manifest or an import
 names it. Without `--native-module`, `nine` reports `no binding for triple`.
@@ -523,9 +531,13 @@ a copy of it. Only the compiler that built a module can load it, so a
 module must be rebuilt after the compiler changes. The compiler checks this
 before it loads any of the module's code:
 
+<div class="reading-wide">
+
 ```text
 x2c: error: native module 'helpers.so' was built by another compiler; rebuild it
 ```
+
+</div>
 
 Every function the module exports needs a `meta native` definition or a
 bodyless `meta` prototype in the module's sources, and a module whose sources

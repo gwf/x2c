@@ -23,6 +23,8 @@ copy like numbers, box into a `Var`, and work as `Map` keys. Durations add
 and subtract with `+` and `-`, and both types compare with `<` and `==`.
 Interpolation prints a Duration in the units Go uses:
 
+<div class="reading-wide">
+
 ```x2c
 ~#include "time.x"
 ~int main(void) {
@@ -38,6 +40,8 @@ printf("%d %lld\n", step < timeout, left.total_milliseconds());
 1.25s left; four steps take 1s
 1 1250
 ```
+
+</div>
 
 `Time.now` reads the wall clock, which moves when the system time is set.
 `Time.monotonic` reads a clock that never decreases, as a Duration since an
@@ -204,6 +208,8 @@ percent-encoding, and `Url.str` joins them again. `Url.parse_query` reads a
 query string into a `Map`, decoding `+` as a space as HTML forms do, and
 `Url.format_query` writes one from a `Map`:
 
+<div class="reading-wide">
+
 ```x2c
 ~#include "url.x"
 ~int main(void) {
@@ -223,6 +229,8 @@ https example.com 8443 /docs/a b
 two words
 https://example.com:8443/docs/a%20b?page=3&q=x%26y
 ```
+
+</div>
 
 The empty `String` is the null pointer, so an empty query or fragment is
 the same as an absent one. A port the URL does not name is 0.

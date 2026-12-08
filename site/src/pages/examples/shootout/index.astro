@@ -72,7 +72,7 @@ const examples = await Promise.all(shootoutExamples.map(async problem => ({
           <label for={`${problem.name}-tuned`}>Tuned x2c</label>
           <input type="radio" name={`${problem.name}-view`} id={`${problem.name}-compare`} value="compare" />
           <label for={`${problem.name}-compare`}>Compare both</label>
-          <div class="source-views">
+          <div class="source-views reading-wide">
             {problem.variants.map((variant, variantIndex) => <div class:list={["source-view", variantIndex === 0 ? "idiomatic" : "tuned"]}>
               <div class="source-caption"><span>{variant.label} / {variant.file}</span>
                 <a href={`${repository}/benchmarks/${problem.name}/${variant.file}`}>Repository source</a></div>

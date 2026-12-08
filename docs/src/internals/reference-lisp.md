@@ -184,11 +184,15 @@ semantics.
 The optional runner compares the recursive interpreter with the production
 Lisp shell in `examples/programs/lisp.x`. Run it from the repository root:
 
+<div class="reading-wide">
+
 ```sh
 python3 examples/programs/benchmark-reference-lisp.py --build
 python3 examples/programs/benchmark-reference-lisp.py --repeat 10
 python3 examples/programs/benchmark-reference-lisp.py --case fibonacci --show-source
 ```
+
+</div>
 
 The five workloads cover startup, recursive Fibonacci, map/fold operations,
 captured closures, and runtime Lisp macros. Each sample verifies an expected

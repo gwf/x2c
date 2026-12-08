@@ -293,6 +293,8 @@ operations. `$x2cui.record(Person)` adds `Person.of(name: value ...)`. A
 field of a CUI type, such as `tone` here, takes the same short values as
 a component's option:
 
+<div class="reading-wide">
+
 <!-- ignore: an import needs the built x2cui package archive. -->
 ```x2c,ignore
 typedef struct Person {
@@ -314,6 +316,8 @@ static void promote(void) {
   foreach (Person *p in people) printf("%s %s\n", p.name, p.role);
 }
 ```
+
+</div>
 
 ## Window titles and footer help
 

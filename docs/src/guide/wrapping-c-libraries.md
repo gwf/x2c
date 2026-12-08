@@ -16,6 +16,8 @@ PCRE2 and yyjson illustrate the choices. Their packages are in
 
 The examples wrap a small fictional C library:
 
+<div class="reading-wide">
+
 ```c
 typedef struct feed_parser feed_parser;
 typedef int (*feed_visitor)(const char *title, void *user);
@@ -27,6 +29,8 @@ int          feed_next(feed_parser *parser, const char **title,
 int          feed_scan(feed_parser *parser, feed_visitor visit, void *user);
 const char  *feed_strerror(int code);
 ```
+
+</div>
 
 A real package includes a pinned header here. The examples declare these
 names in hidden lines, visible through the eye icon, so each example compiles
@@ -279,6 +283,8 @@ separate owner for it. `feed_next` hands back a pointer into storage the next
 call reuses, so the wrapper copies each title into an immutable `String` as it
 goes:
 
+<div class="reading-wide">
+
 ```x2c
 ~typedef struct feed_parser feed_parser;
 ~int feed_next(feed_parser *parser, const char **title, unsigned long *len);
@@ -298,6 +304,8 @@ List Feed.titles(Feed feed) {
   return titles.list_free();
 }
 ```
+
+</div>
 
 PCRE2 reuses match data on the next call. The wrapper copies captures into
 immutable `List`s so later matches do not change earlier results. The copied

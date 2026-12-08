@@ -78,24 +78,16 @@ const notes = await Promise.all(entries.map(async entry => {
 
 <style>
   .program-cards {
-    --card-sidebar-offset: 0px;
-    --column-width: min(var(--reading-width), calc(100vw - var(--card-sidebar-offset) - 2 * var(--reading-gutter)));
     list-style: none;
     padding: 0;
     margin-block: 0;
     margin-left: max(0px, calc((100% - var(--reading-width)) / 2));
     margin-right: 0;
-    width: calc(var(--column-width) / 2 + min(50vw, 590px)
-      - var(--card-sidebar-offset) / 2 - clamp(40px, 3.2vw, 44px));
+    width: var(--reading-frame-width);
     max-width: none;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
-  }
-  @media (min-width: 620px) {
-    :global(html.sidebar-visible) .program-cards {
-      --card-sidebar-offset: var(--reading-sidebar-offset);
-    }
   }
   @media (max-width: 700px) {
     .program-cards { width: 100%; grid-template-columns: 1fr; }

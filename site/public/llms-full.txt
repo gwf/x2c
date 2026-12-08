@@ -2486,6 +2486,8 @@ supported.
 Protocols declare a compile-time relationship between a concrete base and
 explicit participant types. The grammar is:
 
+<div class="reading-wide">
+
 ```text
 protocol-declaration := [ static ] protocol type-name ( identifier ) {
                           associated-declaration*
@@ -2498,6 +2500,8 @@ associated-declaration
 protocol-member      := type-name identifier . identifier
                         ( parameter-list ) [ = c-identifier ] ;
 ```
+
+</div>
 
 The identifier in a declaration body is a fresh type-variable binder. The
 identifier in a bodyless adoption must name an existing type:
@@ -5010,10 +5014,14 @@ keys.
 
 In an expression position, `$(` begins an evaluated `List`:
 
+<div class="reading-wide">
+
 ```text
 evaluated-list := '$(' [ evaluated-item { ',' evaluated-item } [ ',' ] ] ')'
 evaluated-item := assignment-expression | '@' identifier | '@(' expression ')'
 ```
+
+</div>
 
 Each assignment expression is one element, converted to `Var` and consed in
 source order. A comma expression needs its own parentheses to be one element,
@@ -5029,10 +5037,14 @@ never a `List`.
 `${` begins an evaluated `Map`, in an expression position or as an element of
 quoted collection data:
 
+<div class="reading-wide">
+
 ```text
 evaluated-map   := '${' [ evaluated-entry { ',' evaluated-entry } [ ',' ] ] '}'
 evaluated-entry := assignment-expression ':' assignment-expression
 ```
+
+</div>
 
 The only difference from a bare `{...}` Map is that a bare identifier key is
 evaluated. Entry macro rows, duplicate keys, typed destinations, and fresh
@@ -5919,6 +5931,8 @@ under the ordinary `String` comparison, so `case ""` matches the empty
 integer switch. A `char *`, `const char *`, or `Var` selector keeps C's
 integer `switch`.
 
+<div class="reading-wide">
+
 ```x2c
 typedef String Color;
 
@@ -5942,6 +5956,8 @@ int main(void) {
 ```text
 1 2 3 0
 ```
+
+</div>
 
 ### System block decorators
 
@@ -6865,6 +6881,8 @@ a session is an x2c `Var`: a Lisp list is a `List`, a Lisp string is a
 library's own, so a Lisp program and its x2c host compute with the same
 `List`, `String`, `Map`, and `Array`.
 
+<div class="reading-wide">
+
 ```text
 List.getindex  List.last     List.index    List.contains
 List.get       List.assoc    List.array    List.sort
@@ -6888,6 +6906,8 @@ Var.integer    Var.floating  Var.is_null
 
 Symbol.len     Symbol.str    Symbol.compare
 ```
+
+</div>
 
 Each name takes the arguments its [library](https://x2c-lang.dev/docs/library/index.html) entry
 documents and behaves identically. `Var.parse` reads a `String` as an `int`,
@@ -7991,9 +8011,13 @@ The extension does not build or install the compiler.
 
 Configure the server with ordinary compiler arguments:
 
+<div class="reading-wide">
+
 ```json
 "x2c.semantic.arguments": ["build", "--target", "app", "--profile", "debug"]
 ```
+
+</div>
 
 The extension passes this list as `initializationOptions.arguments` and
 synchronizes open local buffers, including unsaved headers and manifests.
@@ -8062,9 +8086,13 @@ x2c build --diagnostics-file /tmp/app.jsonl --output /tmp/app app.x
 x2c creates or truncates the file when the command starts, so a command with
 no diagnostics leaves it empty. Each line is one JSON object:
 
+<div class="reading-wide">
+
 ```text
 {"code":"type","message":"operator 'is' requires Var on the left","severity":"error","file":"app.x","line":9,"column":16,"length":2,"position":120,"notes":["operand type: int"]}
 ```
+
+</div>
 
 - `code` is the diagnostic category, such as `parse`, `type`, `macro`,
   `protocol`, `xform`, `region`, `warning`, or `limit`.

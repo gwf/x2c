@@ -76,6 +76,8 @@ perturbation confusion silently.
 emits `NAME_dot` beside it. Every `double` parameter `p` is followed by a
 tangent parameter `p_dot`, and the result is the directional derivative:
 
+<div class="reading-wide">
+
 <!-- ignore: the macros need the autodiff package source path. -->
 ```x2c,ignore
 ~#include <math.h>
@@ -100,6 +102,8 @@ int main(void) {
   return df_dx > 22.9 && df_dx < 23.0 && df_dy > 6.4 && df_dy < 6.5 ? 0 : 1;
 }
 ```
+
+</div>
 
 The transformation reads the typed AST. `double` parameters and plain
 `double` locals carry tangents; other `double` expressions are constants,

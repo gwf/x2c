@@ -183,9 +183,13 @@ The default `Logger` registers an observing `Error` handler. When an
 uncaught `Error` has the `<abort>` policy, the handler reports it on one
 line on standard error. The process then aborts:
 
+<div class="reading-wide">
+
 ```text
 x2c: uncaught <bad-state> in main (config.x:12): operation load-config, path x.toml
 ```
+
+</div>
 
 The line names the cause, the raising function and source line, and the
 detail pairs. An `Error` raised inside the runtime library shows its detail

@@ -1034,9 +1034,13 @@ The extension does not build or install the compiler.
 
 Configure the server with ordinary compiler arguments:
 
+<div class="reading-wide">
+
 ```json
 "x2c.semantic.arguments": ["build", "--target", "app", "--profile", "debug"]
 ```
+
+</div>
 
 The extension passes this list as `initializationOptions.arguments` and
 synchronizes open local buffers, including unsaved headers and manifests.
@@ -1105,9 +1109,13 @@ x2c build --diagnostics-file /tmp/app.jsonl --output /tmp/app app.x
 x2c creates or truncates the file when the command starts, so a command with
 no diagnostics leaves it empty. Each line is one JSON object:
 
+<div class="reading-wide">
+
 ```text
 {"code":"type","message":"operator 'is' requires Var on the left","severity":"error","file":"app.x","line":9,"column":16,"length":2,"position":120,"notes":["operand type: int"]}
 ```
+
+</div>
 
 - `code` is the diagnostic category, such as `parse`, `type`, `macro`,
   `protocol`, `xform`, `region`, `warning`, or `limit`.
