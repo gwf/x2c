@@ -96,6 +96,15 @@ static List _native_function(Compiler c, Type type, List binding, List body) {
 static List _native_expr(Compiler c, Type type, List binding) =>
   %(expr $type (ident $binding));
 
+/* Captures and persistent objects keep their pointers at file scope. */
+static List _native_static_pointer(Compiler c, Type type) {
+  Block local = c.sym.close_local_scopes();
+  defer c.sym.reopen_scopes(local);
+  List binding = c.sym.introduce(c.fresh_global());
+  c.add_early(c.bind_syntax($!Unit{ static $type $binding; }, <unit>, NULL));
+  return _native_expr(c, type, binding);
+}
+
 static List _native_result_set(
   Compiler c, List result, String name, List value) =>
   c.rebuild_statement($!{ $result[$name] = $value; });
@@ -118,13 +127,9 @@ static void _native_object(
   Type type = %(declare $spec (bindings $bound)).type_from_ast().declared();
   if (type.is_function()) return;
   String name = Ast.binding_spelling(binding);
-  List pointer_binding = c.sym.introduce(
-    %"__repl_object_$(binding.cadr())");
-  List pointer = _native_expr(c, %(* void), pointer_binding);
-  c.add_early(
-    c.bind_syntax($!Unit{ static void *$pointer_binding; }, <unit>, NULL));
+  List pointer = _native_static_pointer(c, %(* void));
   n.objects[binding] = pointer;
-  List temporary = c.sym.introduce(%"__repl_initial_$(binding.cadr())");
+  List temporary = c.sym.introduce(c.fresh_local());
   List declaration = %(declare $spec (bindings
     (op = (bind $temporary $mods)
       $(initial ? _native_rewrite(n, initial) : %(composite (commas))))));
@@ -150,7 +155,7 @@ static void _native_object(
 
 static void _native_defer(NativeSubmission &n, List body) {
   Compiler c = n.session.compiler;
-  List name = c.sym.introduce(c.fresh_name("repl_cleanup"));
+  List name = c.sym.introduce(c.fresh_global());
   List function = _native_function(
     c, %((func ((void))) void), name,
     %(block $(_native_rewrite(n, body))));
@@ -198,7 +203,7 @@ static void _native_render(
   }
   List value = expression;
   if (type.is_array()) {
-    List name = c.sym.introduce(c.fresh_name("repl_array_result"));
+    List name = c.sym.introduce(c.fresh_local());
     Type pointer = type.reference();
     List declaration = pointer.declaration_ast(name);
     declaration = %(declare $(declaration.cadr()) (bindings
@@ -209,14 +214,14 @@ static void _native_render(
     value = %(expr $type (op * $( _native_expr(c, pointer, name) )));
   }
   else {
-    List name = c.sym.introduce(c.fresh_name("repl_result"));
+    List name = c.sym.introduce(c.fresh_local());
     List declaration = %(declare ("__typeof__" (parens $expression))
       (bindings (op = (bind $name ()) $expression)));
     c.sym.bind_identity(NULL, name, type);
     n.body.push(declaration);
     value = _native_expr(c, type, name);
   }
-  List output_binding = c.sym.introduce(c.fresh_name("repl_output"));
+  List output_binding = c.sym.introduce(c.fresh_local());
   c.sym.bind_identity(NULL, output_binding, %("Buffer"));
   List output = _native_expr(c, %("Buffer"), output_binding);
   n.body.push(
@@ -231,17 +236,15 @@ static void _native_render(
 }
 
 static List _native_prepare(Compiler c, NativeSubmission &n) {
-  List env = c.sym.introduce("__repl_environment");
-  n.environment = _native_expr(c, %(* * void), env);
-  c.add_early(c.bind_syntax($!Unit{ static void **$env; }, <unit>, NULL));
+  n.environment = _native_static_pointer(c, %(* * void));
   List allocator = c.sym.introduce("repl_native_storage");
   c.add_early(
     c.bind_syntax(
       $!Unit{ void *$allocator(size_t size, size_t alignment); },
       <unit>, NULL));
-  List argument = c.sym.introduce("__repl_captures");
+  List argument = c.sym.introduce(c.fresh_local());
   List parameter = _native_expr(c, %(* void), argument);
-  List returned = c.sym.introduce("__repl_response");
+  List returned = c.sym.introduce(c.fresh_local());
   List result = _native_expr(c, %("Map"), returned);
   c.sym.push_new_scope();
   defer c.sym.pop_scope();
@@ -252,8 +255,7 @@ static List _native_prepare(Compiler c, NativeSubmission &n) {
     n.original = original;
     n.type =
       %(declare $spec (bindings (bind $original $mods))).type_from_ast();
-    n.entry = c.sym.introduce(
-      %"__repl_native_$(original.cadr())_$(Ast.binding_spelling(original))");
+    n.entry = c.sym.introduce(c.fresh_global());
     List storage = n.type.is_static() ? spec : cons(<static>, spec);
     c.add_early(
       %(function $storage (bind $(n.entry) $mods)

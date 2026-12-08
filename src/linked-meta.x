@@ -708,11 +708,8 @@ List _map_family(
 
 /* --- lib/native-scalar-types.x ------------------------------------------- */
 
-List _scalar_access_record(Type type) {
-  String name = "_native_scalar_access";
-  foreach (Symbol word in (List) type) name = %"$(name)_$word";
-  return x2c_ident(name);
-}
+List _scalar_access_record(Type type) =>
+  x2c_binding_for(%(native-scalar-access $type), "access");
 
 /* --- lib/rewrite.x ------------------------------------------------------- */
 

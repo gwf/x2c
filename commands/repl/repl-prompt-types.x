@@ -102,7 +102,7 @@ static void _prompt_specifier(
   types.definitions[original] = (void *) record;
   if (original != family) types.replacements[(void *) original] = family;
   if (lift) {
-    record.alias = c.sym.introduce(c.fresh_name("repl_type"));
+    record.alias = c.sym.introduce(c.fresh_global());
     types.replacements[(void *) base] = family;
   }
   _prompt_fields(types, fields, origin);
