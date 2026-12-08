@@ -487,6 +487,8 @@ under `--strict-regions`. See [The Region Model](regions.md).
 
 Code that follows the patterns in this chapter compiles without warnings:
 
+<div class="reading-wide">
+
 ```x2c
 ~typedef struct Entry { int id; } *Entry;
 ~int main(void) { Scope keep = NULL; Scope.push(&keep); Entry e = adopt(&keep);
@@ -509,6 +511,8 @@ static String label(void) {
   return NULL;
 }
 ```
+
+</div>
 
 `Scope.move` moves the storage into a scope the caller owns. The `String`
 return destination calls `Buffer.str`, which produces a canonical `String`

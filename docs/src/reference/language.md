@@ -1129,6 +1129,8 @@ supported.
 Protocols declare a compile-time relationship between a concrete base and
 explicit participant types. The grammar is:
 
+<div class="reading-wide">
+
 ```text
 protocol-declaration := [ static ] protocol type-name ( identifier ) {
                           associated-declaration*
@@ -1141,6 +1143,8 @@ associated-declaration
 protocol-member      := type-name identifier . identifier
                         ( parameter-list ) [ = c-identifier ] ;
 ```
+
+</div>
 
 The identifier in a declaration body is a fresh type-variable binder. The
 identifier in a bodyless adoption must name an existing type:
@@ -3653,10 +3657,14 @@ keys.
 
 In an expression position, `$(` begins an evaluated `List`:
 
+<div class="reading-wide">
+
 ```text
 evaluated-list := '$(' [ evaluated-item { ',' evaluated-item } [ ',' ] ] ')'
 evaluated-item := assignment-expression | '@' identifier | '@(' expression ')'
 ```
+
+</div>
 
 Each assignment expression is one element, converted to `Var` and consed in
 source order. A comma expression needs its own parentheses to be one element,
@@ -3672,10 +3680,14 @@ never a `List`.
 `${` begins an evaluated `Map`, in an expression position or as an element of
 quoted collection data:
 
+<div class="reading-wide">
+
 ```text
 evaluated-map   := '${' [ evaluated-entry { ',' evaluated-entry } [ ',' ] ] '}'
 evaluated-entry := assignment-expression ':' assignment-expression
 ```
+
+</div>
 
 The only difference from a bare `{...}` Map is that a bare identifier key is
 evaluated. Entry macro rows, duplicate keys, typed destinations, and fresh
@@ -4562,6 +4574,8 @@ under the ordinary `String` comparison, so `case ""` matches the empty
 integer switch. A `char *`, `const char *`, or `Var` selector keeps C's
 integer `switch`.
 
+<div class="reading-wide">
+
 ```x2c
 typedef String Color;
 
@@ -4585,6 +4599,8 @@ int main(void) {
 ```text
 1 2 3 0
 ```
+
+</div>
 
 ### System block decorators
 
@@ -5508,6 +5524,8 @@ a session is an x2c `Var`: a Lisp list is a `List`, a Lisp string is a
 library's own, so a Lisp program and its x2c host compute with the same
 `List`, `String`, `Map`, and `Array`.
 
+<div class="reading-wide">
+
 ```text
 List.getindex  List.last     List.index    List.contains
 List.get       List.assoc    List.array    List.sort
@@ -5531,6 +5549,8 @@ Var.integer    Var.floating  Var.is_null
 
 Symbol.len     Symbol.str    Symbol.compare
 ```
+
+</div>
 
 Each name takes the arguments its [library](../library/index.md) entry
 documents and behaves identically. `Var.parse` reads a `String` as an `int`,

@@ -124,6 +124,8 @@ raise for a nonzero status, so a script can read standard error after one.
 When a program cannot start, the job raises `<not-found>` for a missing
 program or directory, and `<io-fail>` for anything else:
 
+<div class="reading-wide">
+
 ```x2c
 ~#include "process.x"
 ~int main(void) {
@@ -135,6 +137,8 @@ catch %(not-found *):
 ~  return 0;
 ~}
 ```
+
+</div>
 
 In a script without `main`, a `<cmd-fail>` that nothing catches ends the
 script with the command's status. A script that defines `main` is an
@@ -548,6 +552,8 @@ and `${name}` insert a capture, and `$$` is a dollar sign. `replace_fn`
 calls a function with each `RegexMatch` and inserts what it returns as is.
 `Regex.escape` quotes a literal for use inside a pattern:
 
+<div class="reading-wide">
+
 ```x2c
 ~#include "regex.x"
 ~int main(void) {
@@ -560,6 +566,8 @@ String shouted = Regex.compile("\\w+")
 ~  return words.len() == 4 && dated[0] == '0' && shouted == "GO NOW" ? 0 : 1;
 ~}
 ```
+
+</div>
 
 A `Regex` is freed by the scope that made it, like any class value. Matching
 backtracks, so a pattern with nested repetition such as `(a*)*b` can take

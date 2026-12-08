@@ -193,6 +193,8 @@ A decorator can choose a template based on the function it captures. Here
 the `meta` helper selects one of two named Stmt templates, then the decorator
 inserts the selected invocation into the function body:
 
+<div class="reading-wide">
+
 ```x2c
 #include "meta.x"
 
@@ -234,6 +236,8 @@ int main(void) {
 7 9 1
 ```
 
+</div>
+
 `choose_body` runs while the compiler expands the decorator. It reads the
 captured function, computes the choice, and returns a deferred invocation.
 The chosen template expands when the returned code is inserted. Its body
@@ -260,6 +264,8 @@ builds that kind of code. A `$name` inside refers to the function's local
 number, String, or Symbol as a literal. `@name` splices a `List` local.
 `$(expression)` inserts any value; see below. Each local's first position
 determines what it fills.
+
+<div class="reading-wide">
 
 ```x2c
 #include "meta.x"
@@ -288,6 +294,8 @@ int main(void) {
 ```text
 one
 ```
+
+</div>
 
 A quotation is an anonymous macro applied at once to the locals its body
 names, so it follows the same rules as any template: arguments arrive as the

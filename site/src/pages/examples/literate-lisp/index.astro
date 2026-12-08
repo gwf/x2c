@@ -90,17 +90,8 @@ const html = await codeToHtml(source, {
   .literate-page { max-width: var(--reading-width); }
   a { text-underline-offset: 3px; }
   .example-reading { margin-top: clamp(38px, 5vw, 64px); }
-  .literate-page { --source-sidebar-offset: 0px; }
-  @media (min-width: 620px) {
-    :global(html.sidebar-visible) .literate-page {
-      --source-sidebar-offset: var(--reading-sidebar-offset);
-    }
-  }
   #source {
-    --column-width: min(var(--reading-width), calc(100vw - var(--source-sidebar-offset) - 2 * var(--reading-gutter)));
-    /* Match the header navigation's right edge while retaining the reading left edge. */
-    width: calc(var(--column-width) / 2 + min(50vw, 590px)
-      - var(--source-sidebar-offset) / 2 - clamp(40px, 3.2vw, 44px));
+    width: var(--reading-frame-width);
     container-type: inline-size;
     scroll-margin-top: 85px;
   }

@@ -11,6 +11,8 @@ Typed operations use methods such as `Atom.promote`
 and `Lisp.eval`; their generated C spellings are not part of this
 prefix.
 
+<div class="reading-wide">
+
 | Function | Source | Signature |
 | --- | --- | --- |
 | [`x2c_block_bad_arg`](block.md#x2c_block_bad_arg) | `lib/block.x` | `void x2c_block_bad_arg(Symbol action)` |
@@ -168,5 +170,7 @@ prefix.
 | [`x2c_wait_deadline`](thread.md#x2c_wait_deadline) | `lib/thread.x` | `long long x2c_wait_deadline(long long ms)` |
 | [`x2c_wait_now`](thread.md#x2c_wait_now) | `lib/thread.x` | `long long x2c_wait_now(void)` |
 | [`x2c_wait_until`](thread.md#x2c_wait_until) | `lib/thread.x` | `int x2c_wait_until(X2CChannelMonitor *monitor, long long deadline)` |
+
+</div>
 
 Total: 155 functions.

@@ -781,6 +781,8 @@ static String _c_api(Array modules, Unit utils):
     and `Lisp.eval`; their generated C spellings are not part of this
     prefix.
 
+    <div class=\"reading-wide\">
+
     | Function | Source | Signature |
     | --- | --- | --- |").printf(mixed_banner)]
   foreach List row in
@@ -789,7 +791,7 @@ static String _c_api(Array modules, Unit utils):
     String name = item["name"]
     String function = stem ? %"[`$name`]($stem.md#$name)" : %"`$name`"
     lines.push(%"| $function | `$path` | `$(item["signature"])` |")
-  _add(lines, $("", %"Total: $(rows.len()) functions.", ""))
+  _add(lines, $("", "</div>", "", %"Total: $(rows.len()) functions.", ""))
   return String.join("\n", lines)
 
 /* Replaces one generated section of SUMMARY.md, or inserts it before the

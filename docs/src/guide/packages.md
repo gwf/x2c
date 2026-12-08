@@ -263,9 +263,13 @@ never builds the package. Only the compiler that built a module loads it,
 so a package with a compile-time part must be rebuilt after the compiler
 changes; until then the import reports:
 
+<div class="reading-wide">
+
 ```text
 main.x:1:1: driver: package 'tally' was built by another compiler; rebuild it
 ```
+
+</div>
 
 Modules load on macOS, Linux and WSL. On other platforms, importing a
 package that has a module reports that native modules are not supported.
@@ -584,12 +588,16 @@ build reinstalls it. See
 generated headers, wrapper archive, licenses, and declared native headers and
 static libraries:
 
+<div class="reading-wide">
+
 ```sh
 make -C packages/yyjson bundle
 mkdir native-packages
 tar -xzf packages/yyjson/builds/bundle/yyjson-native.tar.gz -C native-packages
 x2c build --package-dir native-packages app.x --output app
 ```
+
+</div>
 
 The directory `packages/yyjson/builds/bundle/yyjson` is also directly usable;
 register its parent with `--package-dir`. `BUNDLE_DIR=/path/to/output` changes

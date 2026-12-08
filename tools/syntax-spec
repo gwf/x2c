@@ -98,7 +98,9 @@ static String lexical_text(void) {
     foreach (List group, lexical.cdr()) {
         String name = group.car().str();
         lines.push("## " + name[:1].upper() + name[1:] + "\n");
+        lines.push("<div class=\"reading-wide\">\n");
         lines.push("```text\n" + clean_repr(group) + "\n```\n");
+        lines.push("</div>\n");
     }
     return String.join("\n", lines.list_free());
 }

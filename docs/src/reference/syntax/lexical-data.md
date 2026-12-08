@@ -9,6 +9,8 @@ See [the lexical specification](lexical.md) for explanations and
 
 ## Input
 
+<div class="reading-wide">
+
 ```text
 (input (encoding bytes) (terminator 0) (utf8-validation none)
  (token-fields type text pos len line col)
@@ -18,7 +20,11 @@ See [the lexical specification](lexical.md) for explanations and
  (roots x2c lisp) (termination before-mode-dispatch))
 ```
 
+</div>
+
 ## Classes
+
+<div class="reading-wide">
 
 ```text
 (classes (class letter (choice (range 65 90) (range 97 122)))
@@ -36,7 +42,11 @@ See [the lexical specification](lexical.md) for explanations and
  (class set-boundary (choice (ref white-byte) (byte 36) (byte 64))))
 ```
 
+</div>
+
 ## Rules
+
+<div class="reading-wide">
 
 ```text
 (rules
@@ -230,7 +240,11 @@ See [the lexical specification](lexical.md) for explanations and
    (ref string-segment))))
 ```
 
+</div>
+
 ## Modes
+
+<div class="reading-wide">
 
 ```text
 (modes
@@ -246,7 +260,11 @@ See [the lexical specification](lexical.md) for explanations and
  (mode string (ordered string-tokens)))
 ```
 
+</div>
+
 ## Transitions
+
+<div class="reading-wide">
 
 ```text
 (transitions
@@ -292,7 +310,11 @@ See [the lexical specification](lexical.md) for explanations and
  (transition close-string (from string) (on "\"") (pop)))
 ```
 
+</div>
+
 ## Predicates
+
+<div class="reading-wide">
 
 ```text
 (predicates
@@ -337,7 +359,11 @@ See [the lexical specification](lexical.md) for explanations and
   "++" "--"))
 ```
 
+</div>
+
 ## Passes
+
+<div class="reading-wide">
 
 ```text
 (passes
@@ -407,7 +433,11 @@ See [the lexical specification](lexical.md) for explanations and
     (unless (next-after-optional-parenthesized-group-kind-in case "{"))))))
 ```
 
+</div>
+
 ## Keywords
+
+<div class="reading-wide">
 
 ```text
 (keywords (keyword "associated" associated)
@@ -439,7 +469,11 @@ See [the lexical specification](lexical.md) for explanations and
  (keyword "_Thread_local" threaded))
 ```
 
+</div>
+
 ## Operators
+
+<div class="reading-wide">
 
 ```text
 (operators (selection longest-prefix) (operator "...")
@@ -462,7 +496,11 @@ See [the lexical specification](lexical.md) for explanations and
  (operator "@"))
 ```
 
+</div>
+
 ## Failures
+
+<div class="reading-wide">
 
 ```text
 (failures
@@ -479,7 +517,11 @@ See [the lexical specification](lexical.md) for explanations and
  (number-type-helper skip-minus-only))
 ```
 
+</div>
+
 ## Sources
+
+<div class="reading-wide">
 
 ```text
 (sources (source "lib/scan.x") (source "lib/tokenizer.x")
@@ -488,7 +530,11 @@ See [the lexical specification](lexical.md) for explanations and
  (source "docs/src/reference/syntax/lexical.md"))
 ```
 
+</div>
+
 ## Boundaries
+
+<div class="reading-wide">
 
 ```text
 (boundaries
@@ -498,3 +544,5 @@ See [the lexical specification](lexical.md) for explanations and
  (external host-preprocessing host-preprocessor)
  (external native-c-acceptance host-compiler))
 ```
+
+</div>

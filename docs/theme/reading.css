@@ -89,17 +89,33 @@
     calc(2 * (var(--sidebar-width) + 8px + var(--reading-gutter)) + var(--reading-width) - 100vw),
     calc(var(--sidebar-width) + 8px));
 }
+/* Distance from the prose's left edge to the header and footer content edge. */
+.page-wrapper {
+  --reading-offset: 0px;
+  --column-width: min(var(--reading-width),
+    calc(100vw - var(--reading-offset) - 2 * var(--reading-gutter)));
+  --reading-frame-width: calc((var(--column-width) - var(--reading-offset)) / 2
+    + min(50vw, var(--site-frame-width) / 2) - var(--site-frame-inset));
+}
+@media screen {
+  .reading-wide {
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 100%;
+    max-width: max(100%, var(--reading-frame-width));
+  }
+}
 @media (min-width: 620px) {
   html #mdbook-sidebar-toggle-anchor:checked ~ .page-wrapper {
-    margin-left: var(--reading-sidebar-offset);
+    --reading-offset: var(--reading-sidebar-offset);
+    margin-left: var(--reading-offset);
   }
-
 }
 @media (max-width: 800px) {
   :root { --reading-top: 28px; --reading-gutter: 20px; }
 }
 
-/* Every part of an example shares the same column edges. */
+/* Standard example reading column. */
 .examples-reading .example-reading { width: 100%; max-width: var(--reading-width); }
 .examples-reading .example-page:not(.literate-page) { max-width: var(--reading-width); }
 .examples-reading .example-run h2 { font: 600 25px/1.25 Archivo, Helvetica, sans-serif; }

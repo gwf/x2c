@@ -151,6 +151,8 @@ When a worker builds a mutable result graph that should move directly into the
 joiner's active `Scope`, use `Thread.start_exported` (or
 `Thread.start_raw_exported` for copied byte-buffer input):
 
+<div class="reading-wide">
+
 ```x2c
 static Var make_graph(Var input) {
   Map result = {answer: (int) input * 2};
@@ -170,6 +172,8 @@ int main(void) {
 ```text
 42 3
 ```
+
+</div>
 
 `Thread.start_exported` exports the worker's non-`void` return value out of
 its callback `Context` before worker cleanup reclaims unexported temporaries.
