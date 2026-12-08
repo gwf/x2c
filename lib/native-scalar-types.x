@@ -41,7 +41,7 @@ typedef struct NativeScalarAccess {
   NativeScalarStore store;
 } *NativeScalarAccess;
 
-/* The record declaration and its lookup entry share a binding per exact type. */
+/* Each exact type shares one binding between its record and lookup entry. */
 meta List _scalar_access_record(Type type) =>
   x2c_binding_for(%(native-scalar-access $type), "access");
 
