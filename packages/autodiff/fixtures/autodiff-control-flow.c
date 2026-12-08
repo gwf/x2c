@@ -61,18 +61,10 @@ static double walk_grad(double x, double y, int n, double * _0, double * _1){
       i = i + 1;
       ArrayDbl_push(_2, 1);
       continue;
-      ArrayDbl_push(_2, 1.0);
-    }
-    else{
-      ArrayDbl_push(_2, 0.0);
     }
     if(s > 40.0){
       ArrayDbl_push(_2, 2);
       break;
-      ArrayDbl_push(_2, 1.0);
-    }
-    else{
-      ArrayDbl_push(_2, 0.0);
     }
     ArrayDbl_push(_2, s);
     s = s +(x * x *(double) i + fabs(y) * hypot(x, y));
@@ -87,10 +79,6 @@ static double walk_grad(double x, double y, int n, double * _0, double * _1){
     _3 = t * s;
     ArrayDbl_push(_2, 3);
     goto _6;
-    ArrayDbl_push(_2, 1.0);
-  }
-  else{
-    ArrayDbl_push(_2, 0.0);
   }
   ArrayDbl_push(_2, j);
   j = 0;
@@ -126,12 +114,6 @@ static double walk_grad(double x, double y, int n, double * _0, double * _1){
         i =(int) ArrayDbl_take_last(_2);
       }
       else if(_5 == 2){
-        if(ArrayDbl_take_last(_2) != 0.0){
-
-        }
-        else{
-
-        }
 
       }
       else{
@@ -145,19 +127,6 @@ static double walk_grad(double x, double y, int n, double * _0, double * _1){
         _8 += _4 * hypot(x, y) *(y < 0.0 ? - 1.0 : 1.0);
         _7 += _4 * fabs(y) *(x / hypot(x, y));
         _8 += _4 * fabs(y) *(y / hypot(x, y));
-        if(ArrayDbl_take_last(_2) != 0.0){
-
-        }
-        else{
-
-        }
-        if(ArrayDbl_take_last(_2) != 0.0){
-
-        }
-        else{
-
-        }
-
       }
       _11 = _11 - 1;
     }
@@ -188,12 +157,6 @@ static double walk_grad(double x, double y, int n, double * _0, double * _1){
       _13 = _13 - 1;
     }
     j =(int) ArrayDbl_take_last(_2);
-    if(ArrayDbl_take_last(_2) != 0.0){
-
-    }
-    else{
-
-    }
     t = ArrayDbl_take_last(_2);
     _4 = _10;
     _10 = 0.0;
@@ -206,12 +169,6 @@ static double walk_grad(double x, double y, int n, double * _0, double * _1){
         i =(int) ArrayDbl_take_last(_2);
       }
       else if(_5 == 2){
-        if(ArrayDbl_take_last(_2) != 0.0){
-
-        }
-        else{
-
-        }
 
       }
       else{
@@ -225,19 +182,6 @@ static double walk_grad(double x, double y, int n, double * _0, double * _1){
         _8 += _4 * hypot(x, y) *(y < 0.0 ? - 1.0 : 1.0);
         _7 += _4 * fabs(y) *(x / hypot(x, y));
         _8 += _4 * fabs(y) *(y / hypot(x, y));
-        if(ArrayDbl_take_last(_2) != 0.0){
-
-        }
-        else{
-
-        }
-        if(ArrayDbl_take_last(_2) != 0.0){
-
-        }
-        else{
-
-        }
-
       }
       _11 = _11 - 1;
     }
@@ -319,10 +263,6 @@ static double replay_grad(double x, double y, int n, double * _14, double * _15)
           i = i + 1;
           ArrayDbl_push(_16, 1);
           continue;
-          ArrayDbl_push(_16, 1.0);
-        }
-        else{
-          ArrayDbl_push(_16, 0.0);
         }
         ArrayDbl_push(_16, s);
         s = s +(x * x *(double) i + fabs(y) * hypot(x, y));
@@ -346,13 +286,6 @@ static double replay_grad(double x, double y, int n, double * _14, double * _15)
           _22 += _18 * hypot(x, y) *(y < 0.0 ? - 1.0 : 1.0);
           _21 += _18 * fabs(y) *(x / hypot(x, y));
           _22 += _18 * fabs(y) *(y / hypot(x, y));
-          if(ArrayDbl_take_last(_16) != 0.0){
-
-          }
-          else{
-
-          }
-
         }
         _24 = _24 - 1;
       }

@@ -1049,18 +1049,22 @@ meta List ad_rev_body(List s, Map names) {
   return ad_rev_item(s, names);
 }
 
-/* A branch pushes its flag after the body, so a completed `if` pops it
-   first. */
+/* Record the branch after its body when the reverse sweep needs to select
+   an arm. Early exits carry their own reverse statements. */
 meta List ad_rev_if(List c, List then, List alt, Map names) {
   List t = ad_rev_body(then, names);
   List e = alt ? ad_rev_body(alt, names) : ad_none();
-  List taken = $(@(ad_fwd_of(t)), ad_push($!double{ 1.0 }));
-  List other = $(@(ad_fwd_of(e)), ad_push($!double{ 0.0 }));
-  List back = $($!{ if ($(ad_pop()) != 0.0)
-    { @(ad_rev_of(t)) } else { @(ad_rev_of(e)) } });
-  return ad_triple(
-    $($!{ if ($(ad_unbind(ad_pure(c)))) { @taken } else { @other } }), back,
-    %(@(ad_exits_of(t)) @(ad_exits_of(e))));
+  List taken = ad_fwd_of(t), other = ad_fwd_of(e), back = %();
+  if (ad_rev_of(t) || ad_rev_of(e)) {
+    taken = $(@taken, ad_push($!double{ 1.0 }));
+    other = $(@other, ad_push($!double{ 0.0 }));
+    back = $($!{ if ($(ad_pop()) != 0.0)
+      { @(ad_rev_of(t)) } else { @(ad_rev_of(e)) } });
+  }
+  List condition = ad_unbind(ad_pure(c));
+  List branch = other ? $!{ if ($condition) { @taken } else { @other } }
+                      : $!{ if ($condition) { @taken } };
+  return ad_triple($(branch), back, %(@(ad_exits_of(t)) @(ad_exits_of(e))));
 }
 
 meta List ad_code_is(Var code) {
