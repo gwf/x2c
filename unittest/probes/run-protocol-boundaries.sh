@@ -155,7 +155,7 @@ cp "$SOURCE/relative-adoption.x" "$RELATIVE/src/main.x"
 
 "$X2C" translate --out-dir "$BUILD/protocol-owner" \
   "$SOURCE/protocol-owner.x" "$SOURCE/protocol-consumer.x"
-grep -q '_x2c_gensym_proto_vec_str' "$BUILD/protocol-owner/protocol-owner.c" ||
+grep -Eq '\.str = __[0-9]+' "$BUILD/protocol-owner/protocol-owner.c" ||
   fail "forward-converter owner omitted its descriptor thunk"
 grep -q 'x2c_register_descriptor' \
   "$BUILD/protocol-owner/protocol-owner.c" ||
