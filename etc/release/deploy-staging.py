@@ -32,6 +32,34 @@ def api(path, method="GET", data=None):
         time.sleep(2 ** attempt)
 
 
+def git_blob_sha(data):
+    header = f"blob {len(data)}\0".encode()
+    return hashlib.sha1(header + data).hexdigest()
+
+
+def build_tree(prefix, directory, existing_blobs):
+    entries = []
+    for child in sorted(directory.iterdir()):
+        if child.is_dir():
+            sha = build_tree(prefix, child, existing_blobs)
+            if sha is not None:
+                entries.append({"path": child.name, "mode": "040000",
+                                "type": "tree", "sha": sha})
+        elif child.is_file():
+            data = child.read_bytes()
+            sha = git_blob_sha(data)
+            if sha not in existing_blobs:
+                sha = api(f"{prefix}/git/blobs", "POST", {
+                    "content": base64.b64encode(data).decode(),
+                    "encoding": "base64"})["sha"]
+                existing_blobs.add(sha)
+            entries.append({"path": child.name, "mode": "100644",
+                            "type": "blob", "sha": sha})
+    if not entries:
+        return None
+    return api(f"{prefix}/git/trees", "POST", {"tree": entries})["sha"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -66,20 +94,23 @@ def main():
         if any(not (root / path).is_file() for path in required):
             raise RuntimeError("incomplete staging site archive")
         (root / "CNAME").write_text("staging.x2c-lang.dev\n")
-        entries = []
-        for path in sorted(root.rglob("*")):
-            if path.is_file():
-                blob = api(f"{prefix}/git/blobs", "POST", {
-                    "content": base64.b64encode(path.read_bytes()).decode(),
-                    "encoding": "base64"})
-                entries.append({"path": path.relative_to(root).as_posix(),
-                                "mode": "100644", "type": "blob", "sha": blob["sha"]})
-        site_tree = api(f"{prefix}/git/trees", "POST", {"tree": entries})
+        existing_blobs = set()
+        old_public = next((entry["sha"] for entry in old_tree
+                           if entry["path"] == "public" and entry["type"] == "tree"), None)
+        if old_public:
+            for entry in api(f"{prefix}/git/trees/{old_public}?recursive=1")["tree"]:
+                if entry["type"] == "blob":
+                    existing_blobs.add(entry["sha"])
+        # Build trees bottom-up so no single /git/trees request hits GitHub's
+        # nested-tree size timeout (HTTP 422).
+        site_tree_sha = build_tree(prefix, root, existing_blobs)
+        if site_tree_sha is None:
+            raise RuntimeError("empty staging site archive")
     # Replace public as a whole; preserve the minimal workflow and repo files.
     tree = [{key: entry[key] for key in ("path", "mode", "type", "sha")}
             for entry in old_tree if entry["path"] != "public"]
     tree.append({"path": "public", "mode": "040000", "type": "tree",
-                 "sha": site_tree["sha"]})
+                 "sha": site_tree_sha})
     new_tree = api(f"{prefix}/git/trees", "POST", {"tree": tree})
     new_commit = api(f"{prefix}/git/commits", "POST", {
         "message": "deploy selected x2c staging output", "tree": new_tree["sha"],
