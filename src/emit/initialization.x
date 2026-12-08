@@ -140,7 +140,7 @@ module List _local_static(
   }
   List (base, bindings) = declaration.cdr();
   Type declared_base = base;
-  String base_name = e.fresh_name("static_type");
+  String base_name = e.fresh_local();
   List base_decl = _semantic_name(e, declared_base.declared(), base_name);
   Array output = [];
   output.push(%("typedef" @base_decl ";"));
@@ -195,11 +195,11 @@ static void _static_binding(
     .e = &e, .output = output, .declared_base = declared_base,
     .type = type, .name = name, .initial = initial, .storage = storage,
     .inferred = type.car() == <dim> || (type ~= %((dim) *))};
-  runtime.alias = e.fresh_name("static_object_type");
-  runtime.pointer = e.fresh_name("static_object");
-  runtime.guard = e.fresh_name("static_guard");
+  runtime.alias = e.fresh_local();
+  runtime.pointer = e.fresh_local();
+  runtime.guard = e.fresh_local();
   runtime.cleanup = e.emitted_binding_name(record);
-  runtime.temporary = e.fresh_name("static_initial");
+  runtime.temporary = e.fresh_local();
   _prepare(runtime);
   _static(runtime);
 }
@@ -208,8 +208,8 @@ static void _prepare(StaticRuntime &r) {
   r.slot = r.pointer;
   r.object = r.temporary;
   if (r.inferred) {
-    r.slot = (*r.e).fresh_name("static_incomplete");
-    r.formal = (*r.e).fresh_name("static_input");
+    r.slot = (*r.e).fresh_local();
+    r.formal = (*r.e).fresh_local();
     List probe_decl = _semantic_name((*r.e), r.type.reference(), r.slot);
     r.output.push(%(@probe_decl ";"));
     r.e.static_objects[r.name] = r.slot;
@@ -243,8 +243,8 @@ static void _static(StaticRuntime &r) {
    object needs bytewise volatile reads; storage has no declared type yet. */
 static List _static_copy(
   Emitter &e, String alias, String guard, List source, String object) {
-  String data = e.fresh_name("static_bytes");
-  String index = e.fresh_name("static_byte");
+  String data = e.fresh_local();
+  String index = e.fresh_local();
   return $emit.object.copy(alias, guard, source, object, data, index);
 }
 
@@ -269,15 +269,15 @@ module List _initializer_macro(Emitter &e, List input, List body) {
     parameters.write(argument.car().str());
   }
   String formal = parameters.str_free();
-  String hash = Path.identifier_hash(e.c.filename);
-  String name = e.c.fresh_name(%"initializer_choice_$hash");
   String replacement;
   with (e.c.source_map = 0) {
     Array tokens = _captured(e, body);
     String formatted = e.c.code_pretty_string(tokens, NULL);
     replacement = formatted.rstrip("\n").replace("\n", "\\\n");
   }
-  String expanded = %"$(name)_expanded";
+  String key = %"initializer:$(e.c.filename):$(e.native_macros.len())";
+  String name = e.stable_global(key);
+  String expanded = e.stable_global(%"expanded:$key");
   String definition =
     $emit.initializer.expanded(expanded, formal, replacement);
   e.native_macros.push($(expanded, definition));
@@ -306,7 +306,7 @@ static List _capture_source(
     case %(expr ?type ?content): {
       int opaque = (content ~= %(call (expr ?callable ?) ?)) && !callable;
       if (opaque || !_source_type_definition(content)) {
-        String formal = e.fresh_name("static_input");
+        String formal = e.fresh_local();
         inputs.push($(formal, node));
         return %(expr $type $formal);
       }
@@ -330,7 +330,7 @@ static List _capture_definition(
   (Type definition, Type reference) = e.initializer_native_types(node);
   match (node) {
     case %(enum (gensym ? ?) ?body): {
-      String name = e.fresh_name("static_enum");
+      String name = e.fresh_global();
       definition = %(enum $name $body);
       reference = %(enum $name);
     }

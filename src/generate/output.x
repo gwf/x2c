@@ -98,7 +98,7 @@ String Compiler.header_guard(Compiler c) {
   String home = Compiler.home_dir(), name = c.filename;
   String path = home ? Path.absolute(name) : NULL;
   if (path && path.startswith(%"$home/")) name = path[home.len() + 1:];
-  return %"__GUARD_0x$(Path.identifier_hash(name))__";
+  return c.stable_global(%"header:$name");
 }
 
 // assemble and publish generated files
@@ -121,12 +121,8 @@ static List _generated_code(Compiler c, List ast, String basename) {
   defer Scope.close();
   Map inline_bodies = auto {};
   List (header, source) = _header_and_source(c, ast, inline_bodies);
-  String hash = Path.identifier_hash(c.filename);
   auto Map bindings = NULL;
-  (header, source, bindings) = c.setup_cache_init(
-    header, source, %"_x2c_gensym_hcache_$(hash)_",
-    %"_x2c_gensym_hcache_guard_$hash",
-    %"_x2c_gensym_hcache_init_$hash");
+  (header, source, bindings) = c.setup_cache_init(header, source);
   Array hcode = _emit_header(c, header);
   Array ccode = _emit_source(c, source, bindings, inline_bodies);
   String hfile = %"$basename.h", cfile = %"$basename.c";

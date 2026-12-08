@@ -74,7 +74,7 @@ static List _guarded(Init &i, List function, List body) {
 /* Install generated built-in protocol methods before any ordinary file
    constructor can create a String- or List-backed cache. */
 static List _protocol_initializer(Compiler c, List function, List body) {
-  List guard = c.sym.introduce("_x2c_gensym_protocol_guard_");
+  List guard = c.sym.introduce(c.fresh_local());
   List declaration = c.initialization_guard(guard);
   List queued = c.init_statements(<protocol>).append(body);
   return _replace_body(
@@ -106,7 +106,7 @@ module List _file_init(Compiler c, List source) {
    may compile out, gets a synthetic initializer. */
 static void _prepare(Init &i, List source) {
   Compiler c = i.c;
-  i.guard = c.sym.reference(%("_init_guard_"), NULL);
+  i.guard = c.sym.introduce(c.fresh_global());
   i.shutdown = _shutdown_registration(c, source);
   List arms = i.initializer ? _definition_arms(source, i.initializer) : NULL;
   if (!i.initializer || arms) i.synthetic = _synthesize(i, arms);
@@ -143,7 +143,7 @@ static int _protocol_bootstrap(String name) =>
    of line and cold: a small initializer inlined into each entry costs
    every call its frame setup. */
 static List _synthesize(Init &i, List arms) {
-  List binding = i.entry = i.c.sym.introduce("_file_init_");
+  List binding = i.entry = i.c.sym.introduce(i.c.fresh_global());
   List type =
     %(("__attribute__((constructor, noinline, cold))") static void);
   String entry = "x2c_initialize_protocols";

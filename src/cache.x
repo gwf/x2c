@@ -58,7 +58,7 @@ static typedef struct StaticQueue {
    entries retain the same guard-based fallback as source-resident caches. */
 static typedef struct HeaderCache {
   Compiler c;
-  String prefix;
+  String owner;
   List guard, initializer;
   Map bindings;
 } HeaderCache;
@@ -66,17 +66,14 @@ static typedef struct HeaderCache {
 /** Materializes cached literals and deferred file-static initialization.
     `header` and `source` must be partitioned lowered AST regions from this
     compiler. Every `(cache id)` must index `c.id_keys`, and file-static
-    dependency state from the full parse must be complete. `prefix`,
-    `guard_name`, and `initializer_name` name the header's private slots,
-    guard, and initializer. Returns `(header source bindings)`; `bindings`
+    dependency state from the full parse must be complete.
+    Returns `(header source bindings)`; `bindings`
     maps source cache ids to emitted slots. Appends initialization work
     to the `<prepare>`, `<statics>`, and `<finish>` initialization areas; the
     operation is not idempotent. Header cache storage remains private to each
     C translation unit that includes it.
 */
-List Compiler.setup_cache_init(
-  Compiler c, List header, List source, String prefix,
-  String guard_name, String initializer_name) {
+List Compiler.setup_cache_init(Compiler c, List header, List source) {
   StaticQueue statics = {c, [], {}, {}};
   header = _rewrite_statics(c, header, statics);
   ArrayInt header_ids = _cache_ids(c, header);
@@ -88,9 +85,7 @@ List Compiler.setup_cache_init(
   foreach (Symbol area in %<protocol prepare statics finish>)
     scan.push(c.init_statements(area));
   ArrayInt source_ids = _cache_ids(c, scan.list_free());
-  if (header_ids)
-    header = _header_cache(
-      c, header, header_ids, prefix, guard_name, initializer_name);
+  if (header_ids) header = _header_cache(c, header, header_ids);
   Map bindings = _cache_bindings(c, source_ids, NULL);
   source = _source_cache(c, source, source_ids, bindings, statics);
   statics.initializers.free();
@@ -142,14 +137,12 @@ List Compiler.initialization_guard(Compiler c, List guard) =>
 
 // stored literals and initialization
 
-static List _header_cache(
-  Compiler c, List header, ArrayInt ids, String prefix, String guard_name,
-  String initializer_name) {
-  if (!ids) return header;
-  Map bindings = auto _cache_bindings(c, ids, prefix);
+static List _header_cache(Compiler c, List header, ArrayInt ids) {
+  String owner = c.header_guard();
+  Map bindings = auto _cache_bindings(c, ids, owner);
   HeaderCache cache = {
-    c, prefix, c.sym.reference($(guard_name), NULL),
-    c.sym.reference($(initializer_name), NULL), bindings};
+    c, owner, c.sym.introduce(c.stable_global(%"cache-guard:$owner")),
+    c.sym.introduce(c.stable_global(%"cache-init:$owner")), bindings};
   return _entries(cache, header, _prelude(cache, ids));
 }
 
@@ -164,7 +157,7 @@ static List _prelude(HeaderCache &h, ArrayInt ids) {
     List statement = _cache_initializer(c, id, h.bindings, 1);
     statements.push(_cache_refs(statement, h.bindings, NULL));
   }
-  List body = _cache_batches(c, statements, declarations, h.prefix);
+  List body = _cache_batches(c, statements, declarations, h.owner);
   List type = %(("__attribute__((constructor))") static void);
   body = c.run_once_body(
     Ast.entry_call("x2c_initialize_protocols"), h.guard, body);
@@ -342,7 +335,7 @@ static List _defer_binding(
 }
 
 static List _record(StaticQueue &q, List name, List mods, List assign) {
-  List helper = q.c.sym.introduce(q.c.fresh_name("static_initialize"));
+  List helper = q.c.sym.introduce(q.c.fresh_global());
   List initializer = $(name, assign, helper, q.arms);
   q.initializers.push(initializer);
   q.pending.setdefault(name, []).array().push(initializer);
@@ -453,7 +446,7 @@ static List _array_input(
   Compiler c, List code, List header, List source, List applicable,
   int unconditional) {
   Type type = source.cadr();
-  List binding = c.sym.introduce(c.fresh_name("initializer_value"));
+  List binding = c.sym.introduce(c.fresh_local());
   List local = %(expr $type (ident $binding));
   List input = header.cadr();
   List formal = %(expr $type $(input.car()));
@@ -489,17 +482,18 @@ static List _composite_value(Type type, List value) {
    Bound only their generated assignments, keeping their dependency order
    and initialization phase. Small caches keep the direct assignments. */
 static List _cache_batches(
-  Compiler c, Array statements, Array declarations, String prefix) {
+  Compiler c, Array statements, Array declarations, String owner) {
   int limit = 512, count = statements.len();
   if (count <= limit) return statements.list_free();
   Array calls = [];
-  String stem = prefix ? %"$(prefix)initialize" : "cache_initialize";
   List type = %(("__attribute__((noinline, cold))") static void);
   for (int first = 0; first < count; first += limit) {
     Array batch = [];
     for (int i = first; i < count && i < first + limit; i++)
       batch.push(statements[i]);
-    List helper = c.sym.introduce(c.fresh_name(stem));
+    String name = owner
+      ? c.stable_global(%"cache-batch:$(owner):$first") : c.fresh_global();
+    List helper = c.sym.introduce(name);
     declarations.push(c.initializer_function(type, helper, batch.list_free()));
     calls.push(_helper_call(c, helper));
   }
@@ -663,12 +657,13 @@ static void _report_cycle(StaticQueue &q) {
 
 /* Slot names belong to this region's reachable order. Semantic cache ids
    continue to index the unit's retained literal graph. */
-static Map _cache_bindings(Compiler c, ArrayInt ids, String prefix) {
+static Map _cache_bindings(Compiler c, ArrayInt ids, String owner) {
   Map bindings = {};
   int slot = 0;
   foreach (int id in ids) {
-    String name = prefix ? %"$prefix$slot" : %"_$slot";
-    bindings[id] = c.sym.reference($(name), NULL);
+    String name = owner
+      ? c.stable_global(%"cache-slot:$(owner):$slot") : c.fresh_global();
+    bindings[id] = c.sym.introduce(name);
     slot++;
   }
   return bindings;

@@ -193,6 +193,8 @@ static Bytes _append_placed(Bytes stream, Token token, Token first) {
   placed.col = first.col;
   placed.pos = first.pos;
   placed.len = 0;
+  // The helper binds under a name that no script identifier can spell.
+  if (placed.text == "x2c_script") placed.text = "script body";
   return stream.append(&placed, 1);
 }
 
@@ -201,7 +203,10 @@ static Bytes _append_placed(Bytes stream, Token token, Token first) {
    Report the cause and the `static` spelling that shares the variable. */
 module void _finish_script(Compiler c, List ast) {
   if (c.script.defines_main || c.error_count()) return;
-  Map locals = _script_locals(ast);
+  List helper = c.sym.lookup(%("script body"), NULL);
+  if (!helper) return;
+  c.set_fact(%(emitted $helper), c.fresh_global());
+  Map locals = _script_locals(c, ast, helper);
   if (!locals.len()) return;
   foreach (List node in ast)
     if (node ~= %(function ? (bind (binding ? ?(String function)) ?)
@@ -210,11 +215,12 @@ module void _finish_script(Compiler c, List ast) {
       _check_local_uses(c, items, locals);
 }
 
-static Map _script_locals(List ast) {
+static Map _script_locals(Compiler c, List ast, List helper) {
   Map locals = {};
   foreach (List node in ast) match (node)
-    case %(function ? (bind (binding ? "x2c_script") ?)
-        (block *items)):
+    case %(function ? (bind (binding ? "main") ?) ?):
+      _name_main_locals(c, node);
+    case %(function ? (bind (!quote $helper) ?) (block *items)):
       foreach (List item in items)
         if (item ~= %(at ? (declare ? (bindings *bindings))))
           foreach (List binding in bindings)
@@ -222,6 +228,17 @@ static Map _script_locals(List ast) {
                                (op = (bind (binding ? ?(String name)) ?) ?)))
               locals[name] = 1;
   return locals;
+}
+
+/* Only the wrapper's parameters and catch variables are compiler-owned.
+   The parameters of the script body are available to its statements. */
+static void _name_main_locals(Compiler c, List function) {
+  Map facts = c.semantic_binding_facts();
+  List node;
+  $ast.walk(function, node)
+    if (node ~= %(binding ? (!or "argc" "argv" "command" "status" "code"
+                                "detail")) && !(%(emitted $node) in facts))
+      c.set_fact(%(emitted $node), c.fresh_local());
 }
 
 static void _check_local_uses(Compiler c, List items, Map locals) {

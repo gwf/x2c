@@ -74,8 +74,7 @@ static void _name_provider_bindings(
     if (_function_identity(item, identity, name) &&
         c.public_native_function(item, name)) {
       List binding = item.caddr().cadr();
-      c.set_fact(
-        %(emitted $binding), %"_x2c_gensym_meta_group_$(index)_$name");
+      c.name_meta_function(binding, index, name);
     }
 }
 
@@ -298,11 +297,7 @@ static Map _initial_copies(Compiler c, Array units) {
         int copied = _braced(initializer) &&
                      (!c.meta_build || type.tag().car() is <list>);
         if (!c.meta_build && !copied) continue;
-        /* Static meta entries retain their declaration's binding List. */
-        List identity = binding;
-        List copy = copied
-          ? c.sym.introduce(
-            %"_x2c_gensym_meta_initial_$(identity.last())") : NULL;
+        List copy = copied ? c.sym.introduce(c.fresh_global()) : NULL;
         for (int i = 0; i < (int) units.len(); i++)
           if (units[i] == declaration) {
             List original = c.meta_build ? bound : %(op = $bound $initializer);
@@ -450,9 +445,9 @@ static List _pod_target(Compiler c, List binding, Type type, Array adapters) {
   int pod = !!c.meta_pod_struct(result);
   foreach (Type param in params) if (c.meta_pod_struct(param)) pod = 1;
   if (!pod) return NULL;
-  List name = c.sym.introduce(c.fresh_name("pod_call"));
-  List fn = c.sym.introduce(c.fresh_name("pod_function"));
-  List argv = c.sym.introduce(c.fresh_name("pod_args"));
+  List name = c.sym.introduce(c.fresh_global());
+  List fn = c.sym.introduce(c.fresh_local());
+  List argv = c.sym.introduce(c.fresh_local());
   List fn_value = %(expr ("Func") (ident $fn));
   List argv_value = %(expr (* const "FuncArg") (ident $argv));
   Array arguments = [], body = [];
@@ -470,7 +465,7 @@ static List _pod_target(Compiler c, List binding, Type type, Array adapters) {
     body.push(%(return ("Var") $($!Var{ void })));
   }
   else {
-    List temp = c.sym.introduce(c.fresh_name("pod_result"));
+    List temp = c.sym.introduce(c.fresh_local());
     body.push(c.rebuild_statement($!{ $result $temp = $call; }).cadr());
     List value = %(expr $result (ident $temp));
     body.push(%(return ("Var") $(_pod_write(c, result, value))));
