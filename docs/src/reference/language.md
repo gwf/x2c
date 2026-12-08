@@ -2975,12 +2975,11 @@ returns, failing the translation when it finishes.
 returns a name value: checked identifier syntax that the compiler resolves
 where the returned expression is bound.
 
-`x2c_binding_fresh` returns a new binding whose C spelling is built from the
-identifier `role`, as for the compiler's own generated declarations. Code that
-the macro places can declare the binding, and its result can refer to it.
-`x2c_binding_for` returns the binding the unit gave `key`, or the first time a
-new one named from `role`, so code placed once under `(unit-support KEY)` and
-each result that refers to it name the same binding.
+`x2c_binding_fresh` returns a new binding. A macro can place its declaration
+and reuse the binding in its result. `x2c_binding_for` returns the same
+binding for repeated uses of a key in one unit, including references to
+code placed once under `(unit-support KEY)`. Both take an identifier as the
+role argument. The generated C spelling is numeric.
 
 `x2c_invocation_file`, `x2c_invocation_line`, and `x2c_invocation_column`
 return the caller's x2c source location while a macro body is expanding.

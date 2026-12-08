@@ -567,8 +567,9 @@ meta Code _container_binary(Type element, String operation, Code a, Code b) {
 
 /* A new boxed family uses handle identity for Map keys. */
 meta Code _container_identity(String name, Symbol tag) {
+  List binding = x2c_binding_for(%(boxed-identity $name), "registered");
   return $!Unit{
-    static int registered = (x2c_register_tagged_descriptor(
+    static int $binding = (x2c_register_tagged_descriptor(
       $tag, $name, (VarMethods){
         .equal = Var_fallback_equal, .hash = Var_fallback_hash,
         .compare = Var_fallback_compare }), 1);

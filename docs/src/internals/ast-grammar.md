@@ -934,6 +934,7 @@ _initializer_macro][emit-initialization].
 
 ```text
 PLACED     ::= (placed NODE)
+CAPTURE    ::= (m-slot INDEX)
 MATCH-TEST ::= (m-all TEST*) | (m-any TEST*)
              | (m-next CURSOR PRIOR) | (m-step CURSOR PRIOR)
              | (m-take LOCAL CURSOR) | (m-bits CURSOR BITS)
@@ -942,7 +943,8 @@ MATCH-TEST ::= (m-all TEST*) | (m-any TEST*)
 Match lowering writes code that is already lowered. `placed` wraps a lowered
 match switch or arm. The transform lowers only the source parts that the
 active lowering watches inside it and renders the rest as C text; emission
-prints NODE. The match tests are C conditions over List cells. `m-all` and
+prints NODE. A bound arm reads its private numeric capture local through
+`m-slot` with the capture index. The match tests are C conditions over List cells. `m-all` and
 `m-any` join two or more tests with `&&` and `||`. `m-next` assigns the `cdr`
 of PRIOR to CURSOR, then evaluates to true. `m-step` makes the same assignment
 and tests the new cursor. `m-take` assigns the `car` of CURSOR to LOCAL, then
@@ -1239,6 +1241,7 @@ classified cache/transport records. Descriptor row keys are indexed through
 | `m-any` | [Placed code and match tests](#placed-code-and-match-tests) |
 | `m-bits` | [Placed code and match tests](#placed-code-and-match-tests) |
 | `m-next` | [Placed code and match tests](#placed-code-and-match-tests) |
+| `m-slot` | [Placed code and match tests](#placed-code-and-match-tests) |
 | `m-step` | [Placed code and match tests](#placed-code-and-match-tests) |
 | `m-take` | [Placed code and match tests](#placed-code-and-match-tests) |
 | `macro-bind` | [Pending applications and captures](#pending-applications-and-captures) |
