@@ -203,8 +203,8 @@ List x2c_binding_for(Var key, String role) {
   return binding;
 }
 
-/** Allocates a file-scope helper. An external inline helper supplies a
-    unit-specific role; repeated uses of that role get distinct names. */
+/* An external inline helper supplies a unit-specific role. Repeated uses
+   of that role get distinct names. */
 List _x2c_binding_global(String stable_role) {
   Compiler c = active.expander;
   if (!stable_role) return c.sym.introduce(c.fresh_global());
@@ -223,7 +223,7 @@ List Compiler.local_binding_for(Compiler c, Var key) {
   return binding;
 }
 
-/** The local binding a lowering and its emitter share for `key`. */
+/* The local binding a lowering and its emitter share for `key`. */
 List _x2c_local_binding_for(Var key) =>
   active.expander.local_binding_for(key);
 
