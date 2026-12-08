@@ -37,7 +37,7 @@ List Sym.bind_identity(Sym s, List context, List binding, List ast) {
   SymScope *scope = _scope_at(s, -1);
   Type annotation = ast.type_from_ast();
   // Meta code may allocate a binding before it selects its declaration site.
-  int name_scope = Compiler.generated_scope(spelling);
+  int name_scope = context.cdr() ? 0 : Compiler.generated_scope(spelling);
   if (name_scope && !(%(emitted $binding) in s.binding_facts)) {
     if (s.at_file_scope() && name_scope == 1)
       s.put(s.binding_facts, %(emitted $binding), s.c.fresh_global());
