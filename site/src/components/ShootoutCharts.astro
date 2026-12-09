@@ -67,13 +67,15 @@ const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/
 <h2 id="languages">Place the results beside the other programs</h2>
 
 <figure class="story-chart">
-  <a href={local("charts/shootout/summary.svg")} aria-label="Open full-size chart: Eight-implementation summary of elapsed time relative to C and source lines relative to Python.">
-    <img src={local("charts/shootout/summary.svg")} alt="Eight-implementation summary of elapsed time relative to C and source lines relative to Python." loading="lazy" width="900" height="560" />
+  <a href={local("charts/shootout/summary.svg")} aria-label="Open full-size chart: Eight implementations placed by elapsed time relative to C and source size relative to Python, with the line of implementations that nothing else beats on both.">
+    <img src={local("charts/shootout/summary.svg")} alt="Eight implementations placed by elapsed time relative to C and source size relative to Python, with the line of implementations that nothing else beats on both." loading="lazy" width="900" height="540" />
   </a>
-  <figcaption>Geometric means across the eight shared problems. Runtime uses a log scale; source size uses a linear scale. Lower values mean less time or fewer lines.</figcaption>
+  <figcaption>Geometric means across the eight shared problems, on log scales. Down is faster and left is shorter. The red line joins the implementations that no other implementation beats on both time and size.</figcaption>
 </figure>
 
-<p>The chart uses geometric means so each workload contributes equally on the logarithmic runtime scale. Tuned x2c takes 1.18× the C elapsed time, and Rust takes 1.17×. On the source axis, tuned x2c uses 1.29× the Python source lines.</p>
+<p>The chart uses geometric means so each workload contributes equally. Measured in source lines, both x2c programs are on the line: no other implementation is both faster and shorter. Idiomatic x2c takes 2.63× the C elapsed time in 1.11× the Python source lines. Tuned x2c takes 1.18× the C time in 1.29× the lines. Rust is as fast, at 1.17×, but uses 1.80× the lines.</p>
+
+<p>Compressed source tells a closer story. Idiomatic x2c stays on the line. Tuned x2c falls just behind it, because C is both faster and smaller in gzip bytes.</p>
 
 <p>These are selected implementations, not rankings of what each language can do. The source choices, libraries, process model, and input sizes all matter. Java starts a fresh JVM for each sample, including startup and JIT compilation; the warmup process does not warm the next JVM. Its number is not a steady-state server measurement.</p>
 
