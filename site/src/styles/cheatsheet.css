@@ -164,7 +164,7 @@
   grid-column: 1 / -1;
   align-items: baseline;
   align-content: center;
-  padding: 0.15cqw var(--row-inset);
+  padding: 0.08cqw var(--row-inset);
 }
 
 /* Alternate rows are shaded, so no rule is needed between rows. */
