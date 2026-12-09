@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { sitePath } from "../../../site-config.mjs";
+
+// flake.org hosts the viewer; this page embeds it at one chosen view.
+const view = "view=-0.5140530095408733,0.6867114358692332,633341.4768328925" +
+  "&palette=1740915533,0,3,3,67,144,118";
+const viewer = `https://flake.org/apps/mset/still.html#${view}`;
+---
+
+<BaseLayout title="MSet | x2c"
+  description="An interactive Mandelbrot set explorer written in x2c, running in your browser.">
+  <SiteHeader slot="header" />
+  <section class="mset">
+    <p class="trail"><a href={sitePath("/demos/")}>Demos</a></p>
+    <h1>MSet</h1>
+    <p class="lede">An interactive Mandelbrot set explorer written in x2c.
+      The same renderer builds this WebAssembly viewer and the native apps
+      for macOS and Linux.</p>
+    <iframe src={viewer} title="Mandelbrot explorer"
+      allow="fullscreen; clipboard-write; web-share" allowfullscreen></iframe>
+    <p class="hint">Drag to pan. Scroll or pinch to zoom. Drag the color
+      strip to rotate the palette.</p>
+    <p class="links">
+      <a href="https://flake.org/apps/mset/">Guide and native downloads</a>
+      <a href="https://github.com/gwf/x2c-mset">Read the source</a>
+    </p>
+  </section>
+  <SiteFooter slot="footer" />
+</BaseLayout>
+
+<style>
+  .mset { max-width: 72rem; margin: auto; padding: clamp(2rem, 6vw, 5rem) 1.5rem; }
+  .trail { margin: 0; font-size: .9rem; color: var(--nav-muted); }
+  .trail a { color: inherit; }
+  h1 { font: 400 clamp(3rem, 7vw, 5.5rem)/1 "Instrument Serif", Georgia, serif; margin: .3rem 0 1rem; }
+  .lede { max-width: 64ch; line-height: 1.6; margin: 0 0 2rem; }
+  iframe { display: block; width: 100%; aspect-ratio: 3 / 2; border: 0; border-radius: 8px;
+           background: #101112; }
+  .hint { margin: .75rem 0 0; font-size: .9rem; color: var(--nav-muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.5rem 0 0; }
+  .links a { color: var(--red-text); font-weight: 600; }
+</style>
