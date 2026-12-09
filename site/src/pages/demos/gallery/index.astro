@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
 import { sitePath } from "../../../../site-config.mjs";
 import { galleryGroups, galleryPages } from "../../../lib/x2cui-gallery";
 ---
@@ -33,6 +34,7 @@ import { galleryGroups, galleryPages } from "../../../lib/x2cui-gallery";
       </section>
     ))}
   </section>
+  <SiteFooter slot="footer" />
 </BaseLayout>
 
 <style>

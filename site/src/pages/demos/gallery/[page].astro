@@ -4,6 +4,7 @@ import grammar from "../../../../../etc/vsc-extension/syntaxes/x2c.tmLanguage.js
 import { x2cDarkTheme } from "../../../../shiki-x2c-theme.mjs";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
 import { sitePath } from "../../../../site-config.mjs";
 import {
   galleryGroups, galleryPages, type GalleryPage
@@ -104,6 +105,7 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
       </nav>
     </article>
   </div>
+  <SiteFooter slot="footer" />
 </BaseLayout>
 
 <script>

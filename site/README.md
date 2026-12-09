@@ -217,7 +217,7 @@ These options do not activate workflows or change live routing.
 [BENCHMARKS.md](BENCHMARKS.md) describes the versioned results/charts archive,
 portable public exports, future Astro integration, and measurement caveats.
 
-## Cheat-sheet PDF
+## Cheatsheet PDF
 
 `npm run build` generates `dist/x2c-cheatsheet.pdf` from the built
 `/cheatsheet/` page using headless Chromium. The page's HTML, fonts, and print

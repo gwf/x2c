@@ -105,7 +105,7 @@ platforms and covers installing from source, a first project, and upgrades.
   and compiler internals. Start with [values](docs/src/guide/values.md) and
   [idioms](docs/src/guide/idioms.md), or download the
   [book PDF](https://x2c-lang.dev/x2c-book.pdf).
-- Cheat sheet: [printable PDF](https://x2c-lang.dev/x2c-cheatsheet.pdf) /
+- Cheatsheet: [printable PDF](https://x2c-lang.dev/x2c-cheatsheet.pdf) /
   [web version](https://x2c-lang.dev/cheatsheet/).
 - [C libraries](packages/README.md): optional packages for databases, graphics,
   networking, parsing, and other native libraries.
