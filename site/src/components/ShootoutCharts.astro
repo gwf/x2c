@@ -8,6 +8,17 @@ const measured = "3c0cd1e68e47a5c6544bb1a3d53c4a08b2d14332";
 const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/benchmarks`;
 ---
 <div class="example-prose shootout-story">
+<figure class="story-chart">
+  <a href={local("charts/shootout/summary.svg")} aria-label="Open full-size chart: Eight implementations placed by elapsed time relative to C and source size relative to Python, with the line of implementations that nothing else beats on both.">
+    <img src={local("charts/shootout/summary.svg")} alt="Eight implementations placed by elapsed time relative to C and source size relative to Python, with the line of implementations that nothing else beats on both." loading="eager" width="900" height="540" />
+  </a>
+  <figcaption>Geometric means across the eight shared problems, on log scales. Down is faster and left is shorter. The red line joins the implementations that no other implementation beats on both time and size.</figcaption>
+</figure>
+
+<p>The chart uses geometric means so each workload contributes equally. Measured in source lines, both x2c programs are on the line: no other implementation is both faster and shorter. Idiomatic x2c takes 2.63× the C elapsed time in 1.11× the Python source lines. Tuned x2c takes 1.18× the C time in 1.29× the lines. Rust is as fast, at 1.17×, but uses 1.80× the lines.</p>
+
+<p>Compressed source tells a closer story. Idiomatic x2c stays on the line. Tuned x2c falls just behind it, because C is both faster and smaller in gzip bytes.</p>
+
 <p>A small numerical loop and a DNA-processing pipeline ask different things of a language. One spends its time on arithmetic. Another creates strings, looks up keys, and moves bytes between buffers. A single score hides those differences.</p>
 
 <p>This experiment starts with ten Computer Language Benchmarks Game problems. Each has two x2c implementations: an <strong>idiomatic</strong> version built with ordinary collections and APIs, and a <strong>tuned</strong> version that specializes the work where it matters. The question is what changes when we move between those styles, and how much code that change needs.</p>
@@ -64,18 +75,7 @@ const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/
 
 <p>Source lines exclude blank lines and comments. The recorded dataset also includes normalized gzip bytes. Across the eight shared problems, tuned x2c uses 0.89× the C source lines and 1.12× the compressed C source bytes, using geometric means for both measures.</p>
 
-<h2 id="languages">Place the results beside the other programs</h2>
-
-<figure class="story-chart">
-  <a href={local("charts/shootout/summary.svg")} aria-label="Open full-size chart: Eight implementations placed by elapsed time relative to C and source size relative to Python, with the line of implementations that nothing else beats on both.">
-    <img src={local("charts/shootout/summary.svg")} alt="Eight implementations placed by elapsed time relative to C and source size relative to Python, with the line of implementations that nothing else beats on both." loading="lazy" width="900" height="540" />
-  </a>
-  <figcaption>Geometric means across the eight shared problems, on log scales. Down is faster and left is shorter. The red line joins the implementations that no other implementation beats on both time and size.</figcaption>
-</figure>
-
-<p>The chart uses geometric means so each workload contributes equally. Measured in source lines, both x2c programs are on the line: no other implementation is both faster and shorter. Idiomatic x2c takes 2.63× the C elapsed time in 1.11× the Python source lines. Tuned x2c takes 1.18× the C time in 1.29× the lines. Rust is as fast, at 1.17×, but uses 1.80× the lines.</p>
-
-<p>Compressed source tells a closer story. Idiomatic x2c stays on the line. Tuned x2c falls just behind it, because C is both faster and smaller in gzip bytes.</p>
+<h2 id="caveats">Read the comparison with care</h2>
 
 <p>These are selected implementations, not rankings of what each language can do. The source choices, libraries, process model, and input sizes all matter. Java starts a fresh JVM for each sample, including startup and JIT compilation; the warmup process does not warm the next JVM. Its number is not a steady-state server measurement.</p>
 
