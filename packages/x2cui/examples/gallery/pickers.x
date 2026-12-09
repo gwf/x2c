@@ -43,9 +43,11 @@ void page_pickers(Ui ui) {
     ui.date_range_picker("trip", trip, width: 300);
     ui.date_range_picker("stay", stay, width: 300, no_presets: true);
   }
-  // As wide as its months.
+  // Two months where the column has room for them, otherwise one.
+  int shown = ui.get_rect(ui.make_id("calendar")).w < 560 ? 1 : 2;
+  ui.box (id: "calendar", width: fill)
   ui.row () ui.card (pad: 16)
-    ui.range_calendar("inline-range", stay, 2);
+    ui.range_calendar("inline-range", stay, shown);
 
   section(ui, "Time",
           "A field with hour and minute columns, 24 hour or 12 hour.");
@@ -58,7 +60,7 @@ void page_pickers(Ui ui) {
   section(ui, "Wheels and dial",
           "Drag, scroll or use the arrow keys. Several wheels make a date "
           "reel.");
-  ui.row (gap: 32, align: center) {
+  ui.row (gap: 32, align: center, wrap: true) {
     ui.card (dir: row, gap: 0, pad: 8) {
       ui.wheel_picker("day", days, day, width: 64, loop: true,
                       join_right: true);

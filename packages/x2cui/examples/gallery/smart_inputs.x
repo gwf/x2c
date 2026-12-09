@@ -54,7 +54,7 @@ void page_smart_inputs(Ui ui) {
     ui.scrub("Blur", blur, 0, 80, suffix: "px", width: 140);
   }
   section(ui, "Money", "Grouped digits at rest, plain digits while typing.");
-  ui.row (gap: 12, align: start) {
+  ui.row (gap: 12, align: start, wrap: true) {
     ui.box (width: 240)
       ui.money_input("amount", amount, label: "Amount", code: "USD");
     ui.box (width: 240)

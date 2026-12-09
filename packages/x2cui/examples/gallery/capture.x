@@ -36,6 +36,6 @@ void page_capture(Ui ui) {
   section(ui, "Signature",
           "Draw with the mouse or a pen. Faster strokes are thinner, like "
           "ink.");
-  ui.box (width: 520)
+  ui.box (width: fill, max_width: 520)
     ui.signature_pad("signature", height: 180);
 }

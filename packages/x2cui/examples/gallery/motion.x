@@ -33,9 +33,9 @@ void page_motion(Ui ui) {
   }
   section(ui, "Dock", "Icons grow as the pointer passes.");
   app_dock(ui);
-  ui.row (gap: 28, align: start, width: fill) {
-    ui.column (width: grow(1), gap: 10) control_tiles(ui);
-    ui.column (width: grow(1), gap: 10) media(ui);
+  ui.row (gap: 28, align: start, width: fill, wrap: true) {
+    ui.column (width: grow(1), min_width: 300, gap: 10) control_tiles(ui);
+    ui.column (width: grow(1), min_width: 360, gap: 10) media(ui);
   }
 }
 

@@ -49,9 +49,9 @@ static List cities = %(("Kyoto" 0xc8553d) ("Lisbon" 0x2d3047)
                        ("Hanoi" 0x1f3a5f));
 
 void page_social(Ui ui) {
-  ui.row (gap: 24, align: start, width: fill) {
-    ui.column (width: grow(1), gap: 10) chat(ui);
-    ui.column (width: grow(1), gap: 10) comments(ui);
+  ui.row (gap: 24, align: start, width: fill, wrap: true) {
+    ui.column (width: grow(1), min_width: 220, gap: 10) chat(ui);
+    ui.column (width: grow(1), min_width: 220, gap: 10) comments(ui);
   }
   section(ui, "Presence", "Who is here now. Hover to spread them out.");
   presence(ui);
@@ -68,9 +68,10 @@ void page_social(Ui ui) {
     ui.column (width: grow(2), min_width: 240, gap: 10)
       cropper(ui, pictures.after);
   }
-  ui.row (gap: 24, align: start, width: fill) {
-    ui.column (width: grow(1), gap: 10) compare(ui, pictures);
-    ui.column (width: grow(1), gap: 10, align: center) card_stack(ui);
+  ui.row (gap: 24, align: start, width: fill, wrap: true) {
+    ui.column (width: grow(1), min_width: 240, gap: 10) compare(ui, pictures);
+    ui.column (width: grow(1), min_width: 260, gap: 10, align: center)
+      card_stack(ui);
   }
 }
 
@@ -109,7 +110,7 @@ static void comments(Ui ui) {
 }
 
 static void presence(Ui ui) {
-  ui.row (gap: 24, align: center) {
+  ui.row (gap: 24, align: center, wrap: true) {
     ui.presence("here", [
       {name: "Maya Okafor", color: 0x7c5cff},
       {name: "Jonas Berg", color: 0x22c58b},

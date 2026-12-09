@@ -106,13 +106,13 @@ void page_disclosure(Ui ui) {
   section(ui, "Countdown", "Digits roll as the time passes.");
   // The launch is two days and 5:42:18 after the first frame.
   double left = 2 * 86400 + 5 * 3600 + 42 * 60 + 18 - ui.time();
-  ui.row (gap: 24, align: center) {
+  ui.row (gap: 24, align: center, wrap: true) {
     ui.countdown("launch", left);
     ui.countdown("sale", left - 2 * 86400, compact: true, hide_days: true);
   }
 
   section(ui, "Onboarding checklist", "Progress, with the next step open.");
-  ui.box (width: 460) {
+  ui.box (width: fill, max_width: 460) {
     int a = ui.checklist("onboarding", steps,
       title: "Set up your workspace");
     if (a >= 0) {
