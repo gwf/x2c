@@ -59,12 +59,6 @@ const kickerHtml = await inlineMarkdown(home.kicker);
       <header class="hero-heading">
         <HeroTitle subject={home.titleSubject} opening={home.titleOpening} ending={home.titleEnding} />
         <p set:html={kickerHtml} />
-        <nav class="install-actions hero-actions" aria-label="Get started">
-          <a class="button button-primary" href="#install">Install</a>
-          <a class="button button-secondary" href={local("examples/")}>Try in Browser</a>
-          <a class="button button-secondary" href={local("demos/")}>Live Wasm Demos</a>
-          <a class="button button-secondary" href={local("examples/shootout/")}>Benchmarks</a>
-        </nav>
       </header>
       <HomeIntroduction />
     </section>
@@ -318,13 +312,3 @@ const kickerHtml = await inlineMarkdown(home.kicker);
 <script>
   import "../lib/carousel";
 </script>
-
-<style>
-  .hero-actions { margin-bottom: 24px; }
-  .hero-actions .button-secondary { border-color: var(--line-strong); color: var(--dark); }
-  .hero-actions .button-secondary:hover { border-color: var(--dark); background: var(--dark); color: var(--paper); }
-  @media (max-width: 480px) {
-    .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .hero-actions .button { justify-content: center; padding-inline: 6px; }
-  }
-</style>
