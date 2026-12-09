@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -21,4 +22,5 @@ const base = import.meta.env.BASE_URL;
       <a href={`${base}docs/`}>read the docs&nbsp; →</a>
     </div>
   </section>
+  <SiteFooter slot="footer" />
 </BaseLayout>

@@ -15,14 +15,14 @@ try {
   const page = await browser.newPage({ viewport: { width: 1008, height: 768 } });
   await page.emulateMedia({ media: 'print' });
   const response = await page.goto(`http://127.0.0.1:${server.port}${sitePath('/cheatsheet/')}`);
-  if (!response.ok()) throw new Error(`Cheat sheet returned HTTP ${response.status()}`);
+  if (!response.ok()) throw new Error(`Cheatsheet returned HTTP ${response.status()}`);
   await page.locator('.sheet-columns').waitFor();
   await page.evaluate(() => document.fonts.ready);
   // Columns have a fixed height, so text that does not fit would spill
   // over the footer instead of starting a second page.
   const spill = await page.locator('.sheet-column').evaluateAll((columns) =>
     Math.max(...columns.map((column) => column.scrollHeight - column.clientHeight)));
-  if (spill > 0) throw new Error(`Cheat sheet column overflows by ${spill}px`);
+  if (spill > 0) throw new Error(`Cheatsheet column overflows by ${spill}px`);
   const output = fileURLToPath(new URL('dist/x2c-cheatsheet.pdf', root));
   await page.pdf({ path: output, preferCSSPageSize: true, printBackground: true,
     displayHeaderFooter: false, tagged: true });

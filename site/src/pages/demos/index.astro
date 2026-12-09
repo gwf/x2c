@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
 import { sitePath } from "../../../site-config.mjs";
 
 // A demo without a route is announced but not yet published.
@@ -44,6 +45,7 @@ const demos = [
       ))}
     </div>
   </section>
+  <SiteFooter slot="footer" />
 </BaseLayout>
 
 <style>
