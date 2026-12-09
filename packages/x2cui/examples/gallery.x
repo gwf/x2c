@@ -259,6 +259,7 @@ static void draw_alone(Ui ui, bool narrow) {
     cui_vec2 wheel;
     if (ui.wheel_take(unused_wheel, wheel))
       report("wheel", round(-wheel.y * 100));
+    ui.scroll (id: "main", width: fill, height: fill)
     ui.row (width: fill, justify: center, align: start)
       page_column(ui, narrow);
   }
@@ -275,9 +276,8 @@ static void draw(Ui ui) {
   // Below 760 points the page list moves into a drawer behind a button.
   bool narrow = ui.viewport_size().x < 760;
   if (!narrow) drawer = false;
-  if (alone) return draw_alone(ui, narrow);
-  ui.row (width: fill, height: fill,
-          align: stretch, bg: background) {
+  if (alone) draw_alone(ui, narrow);
+  else ui.row (width: fill, height: fill, align: stretch, bg: background) {
     if (!narrow) {
       sidebar(ui, false);
       ui.separator();
