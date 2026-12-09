@@ -178,8 +178,9 @@ static void commits(Ui ui) {
       selected: &selected_commit, height: 320);
 }
 
+// The stages keep their width and scroll sideways in a narrow column.
 static void pipeline(Ui ui) {
-  ui.column (width: fill, max_width: 920)
+  ui.box (id: "pipeline", width: fill, max_width: 920, scroll_x: true)
     ui.pipeline("run", %("Build" "Test" "Package" "Deploy"), [
       {name: "linux-x64", stage: 0, status: passed, duration: 142},
       {name: "macos-arm64", stage: 0, status: passed, duration: 201},
@@ -233,6 +234,8 @@ static void header_table(Ui ui) {
 
 static void query_builder(Ui ui) {
   ui.column (gap: 10, width: fill, max_width: 720) {
+    // Nested groups keep their width and scroll sideways.
+    ui.box (id: "query", width: fill, scroll_x: true)
     ui.query_builder("filter", query_fields, query);
     ui.text(query_fields.text(query), size: 12, color: text_muted);
   }

@@ -161,9 +161,10 @@ static void voice(Ui ui) {
 
 void page_ai(Ui ui) {
   double elapsed = answer_time(ui);
-  ui.row (gap: 28, align: start, width: fill) {
-    ui.column (width: grow(1.6), gap: 14) conversation(ui, elapsed);
-    ui.column (width: grow(1), gap: 14) {
+  ui.row (gap: 28, align: start, width: fill, wrap: true) {
+    ui.column (width: grow(1.6), min_width: 260, gap: 14)
+      conversation(ui, elapsed);
+    ui.column (width: grow(1), min_width: 180, gap: 14) {
       section(ui, "Agent plan", "Steps and their status.");
       ui.agent_plan("plan", busy ? answering : answered,
                     title: "Research plan");

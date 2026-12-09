@@ -170,18 +170,18 @@ static ScatterSeries renderers(void) {
   return series;
 }
 
-/* One renderer's frame times, in ms, over 40 runs of 200 nodes and up:
+/* One renderer's frame times, in ms, over 40 runs of 200 to 3710 nodes:
    a cost per frame, a cost per node, and up to `jitter` more. A run makes
-   10 to 60 draw calls. */
+   10 to 50 draw calls, so the largest bubbles stay inside the axes. */
 static cui_scatter_series renderer(
   String name, float per_frame, float per_node, float jitter) {
   Vec2s points = Vec2s.of([]);
   ArrayFloat sizes = [];
   for (int run = 0; run < 40; run++) {
-    float nodes = 200 + run * 95;
+    float nodes = 200 + run * 90;
     float ms = per_frame + nodes * per_node + jitter * dice.double();
     points.push(cui_vec2.of(x: nodes, y: ms));
-    sizes.push(10 + dice.below(50));
+    sizes.push(10 + dice.below(40));
   }
   return cui_scatter_series.of(name: name, points: points, sizes: sizes);
 }
