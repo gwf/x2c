@@ -76,25 +76,52 @@ pairs('source_lines', 'source', 'Source lines, excluding comments and blank line
 shared = set(report['summary_benchmarks'])
 series = [('c', 'C'), ('tuned', 'x2c tuned'), ('rust', 'Rust'), ('cpp', 'C++'),
           ('go', 'Go'), ('idiomatic', 'x2c idiomatic'), ('java', 'Java'), ('python', 'Python')]
-fig, axes = plt.subplots(1, 2, figsize=(9, 5.6), sharey=True)
-for ax, metric, title in zip(axes, ['time_ratio','loc_ratio'], ['Elapsed time / C', 'Source lines / Python']):
+
+
+def mean(key, metric):
+    return geometric_mean(r[metric] for r in rows if r['problem'] in shared and r['implementation'] == key)
+
+
+def frontier(points):
+    """The points no other point beats on both source size and time."""
+    best, kept = float('inf'), []
+    for x, y in sorted(points):
+        if y < best:
+            best = y
+            kept.append((x, y))
+    return kept
+
+
+# Each panel places every implementation by source size and elapsed time.
+# The line joins the implementations nothing else beats on both.
+fig, axes = plt.subplots(1, 2, figsize=(9, 5.4), sharey=True)
+offsets = {'c': (-9, -3, 'right'), 'tuned': (9, 8, 'left'), 'idiomatic': (9, 8, 'left'),
+           'go': (9, 6, 'left'), 'cpp': (9, -4, 'left')}
+for ax, metric, title in zip(axes, ['loc_ratio', 'gzip_ratio'],
+                             ['Source lines / Python', 'Compressed source / Python']):
     style(ax)
-    for y, (key, label) in enumerate(series):
-        value = geometric_mean(r[metric] for r in rows if r['problem'] in shared and r['implementation'] == key)
-        color = RED if key in ('tuned', 'idiomatic') else GRAY
-        ax.scatter(value, y, color=color, s=48, marker='D' if key == 'tuned' else 'o', zorder=3)
-        ax.annotate(f'{value:.2f}x', (value,y), xytext=(9,0), textcoords='offset points', va='center', color=color, fontsize=10)
-    ax.set_title(title, loc='left', fontsize=12, pad=22)
-    ax.axvline(1, color='#8d857a', linestyle='--', linewidth=1)
-    ax.set_ylim(len(series)-.4,-.6)
-axes[0].set_yticks(range(len(series)), [label for _,label in series])
-axes[0].set_xscale('log'); axes[0].set_xlim(.8, 35)
-axes[0].set_xticks([1,2,5,10,20], ['1x','2x','5x','10x','20x'])
-axes[0].xaxis.set_minor_formatter(renderer['NullFormatter']())
-axes[0].set_xlabel('Log scale; lower is faster', labelpad=15)
-axes[1].set_xlim(.85,2.2); axes[1].set_xticks([1,1.5,2],['1x','1.5x','2x'])
-axes[1].set_xlabel('Linear scale; lower is shorter',labelpad=15)
-fig.subplots_adjust(left=.21,right=.96,top=.88,bottom=.15,wspace=.25)
+    ax.grid(axis='y', color='#d8d3cb', linewidth=.6)
+    points = {key: (mean(key, metric), mean(key, 'time_ratio')) for key, _ in series}
+    ax.plot(*zip(*frontier(points.values())), color=RED, alpha=.4, linewidth=1.6, zorder=2)
+    for key, label in series:
+        x, y = points[key]
+        x2c = key in ('tuned', 'idiomatic')
+        color = RED if x2c else GRAY
+        ax.scatter(x, y, color=color, s=52 if x2c else 40, marker='D' if key == 'tuned' else 'o', zorder=4)
+        dx, dy, ha = offsets.get(key, (9, 0, 'left'))
+        ax.annotate(label, (x, y), xytext=(dx, dy), textcoords='offset points', ha=ha, va='center',
+                    color=color, fontsize=10.5, fontweight='bold' if x2c else 'normal')
+    ax.set_xscale('log'); ax.set_yscale('log')
+    ax.tick_params(which='minor', length=0)
+    ax.set_xlim(.92, 2.2); ax.set_ylim(.85, 25)
+    ax.set_xticks([1, 1.25, 1.5, 2], ['1x', '1.25x', '1.5x', '2x'])
+    ax.xaxis.set_minor_formatter(renderer['NullFormatter']())
+    ax.set_title(title, loc='left', fontsize=12, pad=14)
+    ax.set_xlabel('Log scale; left is shorter', labelpad=12)
+axes[0].set_yticks([1, 2, 5, 10, 20], ['1x', '2x', '5x', '10x', '20x'])
+axes[0].yaxis.set_minor_formatter(renderer['NullFormatter']())
+axes[0].set_ylabel('Elapsed time / C (log scale; lower is faster)', labelpad=12)
+fig.subplots_adjust(left=.1, right=.98, top=.9, bottom=.14, wspace=.08)
 finish(fig,'summary')
 (output/'provenance.json').write_text(json.dumps({
     'report': 'examples/shootout/results/current.json',
