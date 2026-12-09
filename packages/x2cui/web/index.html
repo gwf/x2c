@@ -7,6 +7,7 @@
 <title>CUI Gallery in x2c</title>
 <style>
   html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
+  html.dark, html.dark body, html.dark #notice { background: #111; color: #eee; }
   canvas { display: block; width: 100vw; height: 100vh; outline: none; }
   #notice { position: fixed; inset: 0; display: none; padding: 24px;
             font: 16px/1.5 system-ui, sans-serif; background: #fff; overflow: auto; }
@@ -24,6 +25,10 @@
   </div>
 </section>
 <noscript>This demo needs JavaScript and WebAssembly.</noscript>
+<script>
+  if (new URLSearchParams(location.search).get("theme") === "dark")
+    document.documentElement.className = "dark";
+</script>
 <script type="module">
   const canvas = document.getElementById("canvas");
   const notice = document.getElementById("notice");
@@ -66,10 +71,26 @@
       notice.style.display = "none";
       canvas.focus();
       canvas.addEventListener("pointerdown", () => canvas.focus());
-      // `?page=buttons` shows one gallery page without the sidebar.
-      const page = new URLSearchParams(location.search).get("page");
-      await start({ canvas, arguments: page ? ["--page", page] : [],
-                    print: (line) => console.log(line),
+      // `?page=buttons` shows one gallery page without the sidebar, and
+      // `&theme=dark` draws it dark. The page prints its height and the
+      // wheel no component uses; in a frame, the page around it sizes the
+      // frame and scrolls by that wheel.
+      const search = new URLSearchParams(location.search);
+      const page = search.get("page");
+      const args = page ? ["--page", page] : [];
+      if (page && search.get("theme") === "dark") args.push("--dark");
+      const report = /^(height|wheel) (-?\d+)$/;
+      await start({ canvas, arguments: args,
+                    print: (line) => {
+                      const match = report.exec(line);
+                      if (!match) console.log(line);
+                      else if (parent === window) return;
+                      else if (match[1] === "wheel")
+                        parent.scrollBy({ top: Number(match[2]),
+                                          behavior: "instant" });
+                      else parent.postMessage({ height: Number(match[2]) },
+                                              location.origin);
+                    },
                     printErr: (line) => console.error(line) });
     } catch (error) {
       stop("The program stopped: " + error);

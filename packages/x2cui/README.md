@@ -738,7 +738,9 @@ Instruments page adds dot charts, event tracks, readouts, and dot
 displays. Further pages cover creative controls, voice displays, and
 loading patterns. `make run-gallery` opens it, `gallery --page NAME`
 shows the page NAME (`buttons`, `data-grid`) without the sidebar, and
-`gallery --shots DIR` draws every page off screen.
+`gallery --shots DIR` draws every page off screen. `--page NAME --dark`
+starts the page dark. A page shown alone prints `height N` whenever its
+height changes, and `wheel N` for the wheel no component uses.
 
 `examples/stress.x` is an animation load with a displayed frame rate
 (`make run-stress`). It redraws on every frame and animates as many items
@@ -771,7 +773,9 @@ make -C packages/x2cui web-serve  # then open http://127.0.0.1:4399/
 `make web` writes `builds/web/gallery.js`, `gallery.wasm`, `stress.js`,
 `stress.wasm`, and `index.html`. `http://127.0.0.1:4399/?stress` opens the
 stress test in place of the gallery, and `?page=buttons` shows one gallery
-page, as the site's component pages do. It needs Emscripten. The program is 64-bit WebAssembly and
+page, as the site's component pages do; `&theme=dark` draws it dark. In a
+frame, that page sends its height to the parent page as a message, and
+scrolls the parent by the wheel no component uses. It needs Emscripten. The program is 64-bit WebAssembly and
 draws with WebGL 2 through CUI's SDL2 window layer. The browser must
 support 64-bit WebAssembly memory and JavaScript Promise Integration;
 `web/index.html` says so where one is missing.
