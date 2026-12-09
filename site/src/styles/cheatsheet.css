@@ -67,7 +67,7 @@
   padding: 2.273cqw;
   color: var(--dark);
   font-family: Archivo, Helvetica, sans-serif;
-  line-height: 1.18;
+  line-height: 1.32;
   --code-size: 0.875cqw;
   --row-inset: 0.45cqw;
   --row-shade: rgba(23, 23, 23, 0.055);
@@ -164,7 +164,7 @@
   grid-column: 1 / -1;
   align-items: baseline;
   align-content: center;
-  padding: 0.15cqw var(--row-inset);
+  padding: 0.08cqw var(--row-inset);
 }
 
 /* Alternate rows are shaded, so no rule is needed between rows. */
