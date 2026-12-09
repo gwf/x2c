@@ -15,8 +15,9 @@
     The window follows CUI's: Ctrl or Command K opens the command palette,
     and J switches between light and dark.
 
-    A page shown alone prints "height N" whenever its height changes, so
-    a web page can size the frame that holds it to show the page whole.
+    A page shown alone prints "height N" whenever its height changes, and
+    "wheel N" for the wheel no component uses, so a web page can show the
+    page whole in a frame and scroll around it.
 */
 
 #include "path.x"
@@ -221,14 +222,48 @@ static void draw_page(Ui ui) {
   ui.id (pages[current].name) pages[current].draw(ui);
 }
 
-// Prints the page's height in whole points when it changes.
-static void report_height(float height) {
-  static int reported;
-  int points = ceil(height);
-  if (points == reported) return;
-  reported = points;
-  printf("height %d\n", points);
+// The page with its margins, at most 920 points wide.
+static void page_column(Ui ui, bool narrow) {
+  ui.column (id: "page", width: fill, max_width: 920,
+             pad_x: narrow ? 16 : 40, pad_top: narrow || alone ? 12 : 36,
+             pad_bottom: alone ? 24 : 64, gap: 20) {
+    if (narrow && !alone) ui.row (gap: 8, width: fill) {
+      if (ui.icon_button(menu, tooltip: "Components"))
+        drawer = true;
+      ui.text("CUI", font: medium, size: 15);
+    }
+    draw_page(ui);
+  }
+}
+
+// A page shown alone sits in a frame as tall as the page, inside a web
+// page. The program prints the page's height, and the wheel that no
+// component uses, in pixels down, for the web page to scroll by.
+static cui_id unused_wheel;
+
+static void paint_backdrop(Ui ui, cui_rect area, void *user) =>
+  ui.wheel_region(unused_wheel, area);
+
+static void report(String what, int value) {
+  printf("%s %d\n", what, value);
   fflush(stdout);
+}
+
+static void draw_alone(Ui ui, bool narrow) {
+  static int height;
+  ui.box (width: fill, height: fill, dir: stack, bg: background) {
+    // Behind the page, the backdrop takes the wheel only where nothing
+    // in front of it can use it.
+    unused_wheel = ui.make_id("unused-wheel");
+    ui.canvas("backdrop", fill, fill, paint_backdrop, NULL, 0);
+    cui_vec2 wheel;
+    if (ui.wheel_take(unused_wheel, wheel))
+      report("wheel", round(-wheel.y * 100));
+    ui.row (width: fill, justify: center, align: start)
+      page_column(ui, narrow);
+  }
+  int page = ceil(ui.get_rect(ui.make_id("page")).h);
+  if (page != height) report("height", height = page);
 }
 
 static void draw(Ui ui) {
@@ -240,26 +275,16 @@ static void draw(Ui ui) {
   // Below 760 points the page list moves into a drawer behind a button.
   bool narrow = ui.viewport_size().x < 760;
   if (!narrow) drawer = false;
+  if (alone) return draw_alone(ui, narrow);
   ui.row (width: fill, height: fill,
           align: stretch, bg: background) {
-    if (!narrow && !alone) {
+    if (!narrow) {
       sidebar(ui, false);
       ui.separator();
     }
     ui.scroll (id: "main", width: fill, fade_edges: true)
-    ui.row (justify: center, align: start) {
-      ui.column (id: "page", width: fill, max_width: 920,
-                 pad_x: narrow ? 16 : 40, pad_top: narrow || alone ? 12 : 36,
-                 pad_bottom: alone ? 24 : 64, gap: 20) {
-        if (narrow && !alone) ui.row (gap: 8, width: fill) {
-          if (ui.icon_button(menu, tooltip: "Components"))
-            drawer = true;
-          ui.text("CUI", font: medium, size: 15);
-        }
-        draw_page(ui);
-      }
-      if (alone) report_height(ui.get_rect(ui.make_id("page")).h);
-    }
+    ui.row (justify: center, align: start)
+      page_column(ui, narrow);
   }
   ui.sheet ("CUI", drawer, side: left, size: 280)
     sidebar(ui, true);

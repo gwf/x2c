@@ -33,7 +33,6 @@ const index = galleryPages.indexOf(page);
 const previous = galleryPages[(index + galleryPages.length - 1) % galleryPages.length];
 const next = galleryPages[(index + 1) % galleryPages.length];
 const app = sitePath(`/demos/gallery/app/?page=${page.slug}`);
-const framed = `${app}&theme=dark`;
 const sourceRoot = "https://github.com/gwf/x2c/blob/main/packages/x2cui/examples/gallery";
 const sourceUrl = `${sourceRoot}/${page.file}`;
 ---
@@ -68,8 +67,8 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
           <button type="button" data-view="code" aria-pressed="false">Code</button>
         </div>
         <div role="group" aria-label="Theme">
-          <button type="button" data-theme="light" aria-pressed="false">Light</button>
-          <button type="button" data-theme="dark" aria-pressed="true">Dark</button>
+          <button type="button" data-theme="light" aria-pressed="true">Light</button>
+          <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
         </div>
         <div role="group" aria-label="Preview width">
           <button type="button" data-width="full" aria-pressed="true">Full</button>
@@ -81,9 +80,9 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
           <a href={app} target="_blank" rel="noopener">Open in its own window</a>
         </div>
       </div>
-      <div class="stage" data-view="both" data-width="full" data-theme="dark">
+      <div class="stage" data-view="both" data-width="full" data-theme="light">
         <div class="preview">
-          <iframe src={framed} title={`The ${page.title} page, running live`}></iframe>
+          <iframe src={app} title={`The ${page.title} page, running live`}></iframe>
         </div>
         <div class="source">
           <div class="code" tabindex="0" role="region"
@@ -124,16 +123,12 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
       button.addEventListener("click", () => choose(name, button.dataset[name]!));
 
   // The program reads its theme when it starts, so a new theme restarts it.
-  // The choice carries over to the gallery's other pages.
-  function theme(value: string) {
-    choose("theme", value);
-    localStorage.setItem("x2cui-gallery-theme", value);
-    app.searchParams.set("theme", value);
-    if (frame.src !== app.href) frame.src = app.href;
-  }
   for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-theme]"))
-    button.addEventListener("click", () => theme(button.dataset.theme!));
-  theme(localStorage.getItem("x2cui-gallery-theme") ?? "dark");
+    button.addEventListener("click", () => {
+      choose("theme", button.dataset.theme!);
+      app.searchParams.set("theme", button.dataset.theme!);
+      frame.src = app.href;
+    });
 
   document.querySelector("[data-reset]")!.addEventListener("click", () => {
     frame.src = app.href;
