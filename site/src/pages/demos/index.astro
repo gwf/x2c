@@ -54,8 +54,9 @@ const demos = [
   h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
   h1 { font-size: clamp(3rem, 7vw, 5.5rem); margin: 0; }
   .demos > p { max-width: 68ch; line-height: 1.6; }
-  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem; margin-top: 3rem; }
-  img, .placeholder { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #ece8df; }
+  .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2.5rem; margin-top: 3rem; }
+  @media (max-width: 48rem) { .demo-grid { grid-template-columns: 1fr; } }
+  img, .placeholder { display: block; width: 100%; aspect-ratio: 62 / 41; object-fit: cover; background: #ece8df; border: 1px solid var(--line); border-radius: 8px; box-sizing: border-box; }
   .placeholder { display: grid; place-items: center; border: 1px dashed var(--line-strong); box-sizing: border-box; }
   .placeholder span { font: 600 .78rem Archivo, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--nav-muted); }
   a { color: inherit; }
