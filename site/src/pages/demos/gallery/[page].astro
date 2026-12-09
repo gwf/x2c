@@ -142,16 +142,17 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
 </script>
 
 <style>
-  /* The article shares the site header's frame, and the page list hangs in
-     the margin to its left. */
-  .gallery { display: grid; padding: 2.5rem 0 4rem;
-             grid-template-columns: minmax(0, 1fr)
-               minmax(0, calc(min(100%, var(--site-frame-width)) - 2 * var(--site-frame-inset)))
-               minmax(0, 1fr); }
-  .pages { grid-column: 1; grid-row: 1; justify-self: end; width: 8.5rem;
-           margin-right: 1.25rem; position: sticky; top: 1rem; align-self: start;
+  /* The page list keeps to the window's left edge. The article ends at the
+     header's right edge and starts at its left edge, or 2.5rem past the
+     list when the list reaches further. */
+  .gallery { --margin: calc((100% - min(100%, var(--site-frame-width))) / 2
+                            + var(--site-frame-inset));
+             display: grid; padding: 2.5rem 0 4rem;
+             grid-template-columns: 1.5rem 8.5rem max(2.5rem, calc(var(--margin) - 10rem))
+                                    minmax(0, 1fr) var(--margin); }
+  .pages { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; align-self: start;
            max-height: calc(100vh - 2rem); overflow: auto; font-size: .85rem; }
-  article { grid-column: 2; grid-row: 1; }
+  article { grid-column: 4; grid-row: 1; }
   .pages h2 { font: 600 .72rem/1 Archivo, sans-serif; letter-spacing: .08em;
               text-transform: uppercase; color: var(--nav-muted); margin: 1.4rem 0 .5rem; }
   .pages section:first-child h2 { margin-top: 0; }
@@ -186,16 +187,15 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
   .stage[data-theme="dark"] iframe { background: #111; }
   .stage[data-width="tablet"] iframe { width: min(100%, 768px); }
   .stage[data-width="phone"] iframe { width: min(100%, 390px); }
-  /* Beside the preview, the source fills the row the preview sets and
-     scrolls; it adds no height of its own. */
-  .source { position: relative; align-self: stretch; min-height: 20rem;
-            background: var(--code); border-radius: 12px; overflow: hidden; }
-  .code { position: absolute; inset: 0; overflow: auto; }
-  .stage[data-view="code"] .source { min-height: 0; }
-  .stage[data-view="code"] .code { position: static; }
+  /* Beside the preview, the code is as tall as it needs, up to the row
+     the preview sets, and scrolls beyond that. */
+  .source { position: relative; align-self: stretch; }
+  .code { position: absolute; top: 0; left: 0; right: 0; max-height: 100%;
+          overflow: auto; background: var(--code); border-radius: 12px; }
+  .stage[data-view="code"] .code { position: static; max-height: none; }
   .code:focus-visible { outline: 2px solid var(--red-text); outline-offset: -2px; }
   .code :global(pre) { margin: 0; padding: 20px; width: max-content; min-width: 100%;
-                       box-sizing: border-box; font: 12.5px/1.75 "JetBrains Mono", monospace; }
+                       box-sizing: border-box; font: 11px/1.7 "JetBrains Mono", monospace; }
   .origin { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .88rem; color: var(--nav-muted); }
   .origin a { color: inherit; }
   .turn { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem;
@@ -204,23 +204,15 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
   .turn a[rel="next"] { text-align: right; }
   .turn small { display: block; font: 500 .75rem Archivo, sans-serif; letter-spacing: .06em;
                 text-transform: uppercase; color: var(--nav-muted); }
-  /* Without room in the margin, the page list takes a column in the frame. */
-  @media (max-width: 1439px) {
-    .gallery { grid-template-columns: 9rem minmax(0, 1fr); column-gap: 1.75rem;
-               width: min(100%, var(--site-frame-width)); box-sizing: border-box;
-               padding-inline: var(--site-frame-inset); margin-inline: auto; }
-    .pages { justify-self: stretch; width: auto; margin-right: 0; }
-  }
   @media (max-width: 1100px) {
     .stage { grid-template-columns: minmax(0, 1fr); }
-    .source { height: min(70vh, 40rem); }
-    .stage[data-view="code"] .source { height: auto; }
+    .code { position: static; max-height: min(70vh, 40rem); }
   }
   @media (max-width: 760px) {
     .gallery { grid-template-columns: minmax(0, 1fr); padding: 1.5rem 1rem 3rem; }
     .pages, article { grid-column: 1; }
     .pages { grid-row: 2; position: static; max-height: none; }
     .actions { margin-left: 0; }
-    .source { height: 60vh; }
+    .code { max-height: 60vh; }
   }
 </style>
