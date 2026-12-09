@@ -27,7 +27,7 @@ export const shootoutNavigation = [
   { label: "Data representation", anchor: "representation" },
   { label: "Buffered work", anchor: "buffers" },
   { label: "Source-size tradeoffs", anchor: "source-size" },
-  { label: "Other languages", anchor: "languages" },
+  { label: "Comparison caveats", anchor: "caveats" },
   { label: "Measurement scope", anchor: "method" },
   { label: "Complete programs", anchor: "programs" },
   ...shootoutExamples.map(({ label, anchor }) => ({ label, anchor })),
