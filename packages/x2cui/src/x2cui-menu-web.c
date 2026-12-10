@@ -72,7 +72,7 @@ EM_JS(void, x2cui_browser_attach, (x2cui_app_menu *menu, int cut, int copy, int 
             state.event = event;
             try {
                 const text = type === 'paste' ? event.clipboardData.getData('text/plain') : undefined;
-                if (act(action, text)) event.preventDefault();
+                if (act(action, text) && type !== 'cut') event.preventDefault();
             } finally { delete state.event; }
         }, options);
     }
@@ -83,6 +83,39 @@ EM_JS(void, x2cui_browser_detach, (x2cui_app_menu *menu), {
     if (state && state.menu === menu) {
         state.controller.abort();
         delete Module['x2cuiClipboard'];
+    }
+});
+
+/* CUI obtains the selected bytes during the editing frame. A synchronous copy
+   command exposes a fresh writable clipboard event even after the original Cut
+   event returned. The control deletes only when this write has finished. */
+EM_JS(int, x2cui_web_clipboard_cut, (const char *bytes), {
+    const state = Module['x2cuiClipboard'];
+    if (!state) return -1;
+    const canvas = Module.canvas;
+    const policy = document.permissionsPolicy || document.featurePolicy;
+    if (document.activeElement !== canvas || (policy && !policy.allowsFeature('clipboard-write')))
+        return 0;
+    const text = UTF8ToString(Number(bytes));
+    let written = false;
+    const transfer = event => {
+        if (!event.isTrusted || !event.clipboardData) return;
+        event.stopImmediatePropagation();
+        event.clipboardData.setData('text/plain', text);
+        event.preventDefault();
+        written = true;
+    };
+    try {
+        if (state.event && state.event.type === 'cut') {
+            transfer(state.event);
+            return written;
+        }
+        document.addEventListener('copy', transfer, true);
+        return document.execCommand('copy') && written;
+    } catch (_) {
+        return 0;
+    } finally {
+        document.removeEventListener('copy', transfer, true);
     }
 });
 

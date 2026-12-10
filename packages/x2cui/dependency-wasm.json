@@ -17,6 +17,10 @@
       "sha256": "b9d8626675ace87c30a7fcbbaad351348d249fa5e6c768b202bbe32a07f22c17"
     },
     {
+      "path": "patches/cut-transfer.patch",
+      "sha256": "9fbb2ced8adecd1a1bcd80962ca7eb184b36a89314e1db49631d1ab3d41a2dbc"
+    },
+    {
       "path": "patches/table-row-state.patch",
       "sha256": "66b33b791c7516e57f2a40126a627cadeb859a13d4aebd17d9feaec7bcc05262"
     },
@@ -26,7 +30,7 @@
     },
     {
       "path": "patches/web-clipboard.patch",
-      "sha256": "4783d6da0d46b8bc6734c13c3d3de8e96f91d869e5cc80b879411e97f67ef016"
+      "sha256": "e4c8271585b9d86fea86a642344ddb84a8a5099d2d162f9a9a00645c77832fec"
     },
     {
       "path": "patches/slanted-text.patch",
@@ -90,6 +94,15 @@
         "-p1",
         "-i",
         "{package}/patches/edit-commands.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
+        "{package}/patches/cut-transfer.patch"
       ]
     },
     {

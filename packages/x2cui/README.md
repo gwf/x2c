@@ -330,6 +330,9 @@ availability after submitting the components in a frame.
 The browser bridge handles the canvas's copy, cut and paste events.
 Paste uses the event's plain text. In-window Paste can also request clipboard
 access from the browser. A denied request leaves the document unchanged.
+Custom editors should use `cui_cut_clipboard_text(ui, selected_text)` for
+Cut and remove their selection only if it returns true. A browser that denies
+the transfer retains both the text and the selection.
 A browser host that only needs clipboard events can call
 `x2cui_install_browser_clipboard()` during startup. The ordinary CUI window
 then supplies the focused component. A browser host that opens an AppMenu

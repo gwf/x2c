@@ -1,0 +1,69 @@
+--- a/include/cui/cui.h
++++ b/include/cui/cui.h
+@@ -342,6 +342,8 @@
+  * They go through the platform's clipboard hooks, as the copy button and text fields do:
+  * without a hook, setting does nothing and getting returns "". The returned text stays
+  * valid until the next call. */
++/* Write the selection before removing it. False leaves the document untouched. */
++CUI_API bool cui_cut_clipboard_text(cui_ctx *ui, const char *text);
+ CUI_API void cui_set_clipboard_text(cui_ctx *ui, const char *text);
+ CUI_API const char *cui_get_clipboard_text(cui_ctx *ui);
+
+--- a/src/cui_core.c
++++ b/src/cui_core.c
+@@ -297,6 +297,20 @@
+
+ void cui_set_clipboard_text(cui_ctx *ui, const char *text) {
+     if (text && ui->platform.set_clipboard) ui->platform.set_clipboard(ui->platform.user, text);
++}
++
++bool cui_cut_clipboard_text(cui_ctx *ui, const char *text) {
++    if (!text || !ui->platform.set_clipboard) return false;
++#ifdef __EMSCRIPTEN__
++    /* A browser backend can report whether the system accepted the transfer. */
++    extern int cui__sdl_cut_clip(cui_ctx *, const char *) __attribute__((weak));
++    if (cui__sdl_cut_clip) {
++        int result = cui__sdl_cut_clip(ui, text);
++        if (result >= 0) return result != 0;
++    }
++#endif
++    cui_set_clipboard_text(ui, text);
++    return true;
+ }
+
+ const char *cui_get_clipboard_text(cui_ctx *ui) {
+--- a/src/cui_textedit.c
++++ b/src/cui_textedit.c
+@@ -431,11 +431,10 @@
+     cui_edit_state *e = c->e;
+     int s0 = CUI_MIN(e->cursor, e->anchor), s1 = CUI_MAX(e->cursor, e->anchor);
+     if (c->prim && (cui_key_pressed(ui, CUI_KEY_C) || cui_key_pressed(ui, CUI_KEY_X)) && s1 > s0 && !c->password) {
+-        if (ui->platform.set_clipboard) {
+-            char *tmpc = cui__frame_strdup(ui, c->buf + s0, s1 - s0);
+-            ui->platform.set_clipboard(ui->platform.user, tmpc);
+-        }
+-        if (cui_key_pressed(ui, CUI_KEY_X) && !c->read_only) {
++        char *text = cui__frame_strdup(ui, c->buf + s0, s1 - s0);
++        bool cut = cui_key_pressed(ui, CUI_KEY_X) && !c->read_only;
++        if (!cut) cui_set_clipboard_text(ui, text);
++        else if (cui_cut_clipboard_text(ui, text)) {
+             cui__undo_push(ui, e, c->buf);
+             cui__delete_range(c->buf, &c->len, s0, s1);
+             e->cursor = e->anchor = s0;   /* the selection is gone; a paste in the same frame inserts at the caret */
+--- a/src/cui_editor.c
++++ b/src/cui_editor.c
+@@ -943,8 +943,12 @@
+     if (f->prim && (cui_key_pressed(ui, CUI_KEY_C) || cui_key_pressed(ui, CUI_KEY_X))) {
+         int a = s0, b = s1;
+         if (a == b) cui__ed_line_at(E, a, &a, &b);
+-        if (b > a && ui->platform.set_clipboard) ui->platform.set_clipboard(ui->platform.user, cui__frame_strdup(ui, E->buf + a, b - a));
+-        if (cui_key_pressed(ui, CUI_KEY_X) && b > a) cui__ed_replace(E, a, b, "", 0, 3);
++        if (b > a) {
++            const char *text = cui__frame_strdup(ui, E->buf + a, b - a);
++            bool cut = cui_key_pressed(ui, CUI_KEY_X) && !E->ro;
++            if (!cut) cui_set_clipboard_text(ui, text);
++            else if (cui_cut_clipboard_text(ui, text)) cui__ed_replace(E, a, b, "", 0, 3);
++        }
+     }
+     if (!E->ro) cui__edf_edit_keys(f);
+     if (cui_key_pressed(ui, CUI_KEY_ESCAPE)) {
