@@ -1,0 +1,172 @@
+"""Focused tests for artifact layout and tagged site staging."""
+import json
+from pathlib import Path
+import os
+import plistlib
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+from zipfile import ZipFile
+import zlib
+
+
+TOOL = Path(__file__).resolve().with_name("app-package")
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def write_icon(path):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    row = bytes([0]) + bytes([128, 32, 96, 255]) * 64
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" +
+                     chunk(b"IHDR", struct.pack(">IIBBBBB", 64, 64, 8, 6, 0, 0, 0)) +
+                     chunk(b"IDAT", zlib.compress(row * 64)) + chunk(b"IEND", b""))
+
+
+class PackageTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.app = self.root / "app"
+        self.manifest = {
+            "slug": "sample", "id": "org.example.sample", "name": "Sample",
+            "version": "2.1", "build": "4", "homepage": "https://example.org/apps/sample/",
+            "description": "Sample application\nA longer description.",
+            "downloads": ["sample-native.zip"], "web_exclude": ["serve.py", "private.html"],
+            "icon": "app.png", "linux": {
+                "section": "editors", "categories": ["Office", "TextEditor"],
+                "dependencies": ["libc6"], "maintainer": "Maintainer <app@example.org>",
+                "comment": "Edit documents", "mime_types": ["text/plain"],
+            },
+        }
+        self.save_manifest()
+        write_icon(self.app / "app.png")
+        write(self.app / "licenses/example/LICENSE", "sample license")
+        self.env = os.environ.copy()
+
+    def save_manifest(self):
+        write(self.app / "app-release.json", json.dumps(self.manifest))
+
+    def invoke(self, *args, ok=True):
+        proc = subprocess.run(args, env=self.env, cwd=self.app,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        if ok:
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+        else:
+            self.assertNotEqual(proc.returncode, 0)
+        return proc.stdout.decode()
+
+    def test_identity(self):
+        self.manifest["name"] = 'A "title" \\ caf\u00e9'
+        self.save_manifest()
+        self.invoke(TOOL, "--version", "2.2", "identity", "out/app.h")
+        output = self.app / "out/app.h"
+        header = output.read_text()
+        timestamp = output.stat().st_mtime_ns
+        self.invoke(TOOL, "--version", "2.2", "identity", "out/app.h")
+        self.assertEqual(output.stat().st_mtime_ns, timestamp)
+        self.invoke(TOOL, "identity-js", "out/app.js")
+        module = (self.app / "out/app.js").read_text()
+        data = json.loads(module.removeprefix("export const appIdentity = ").rstrip(";\n"))
+        self.assertEqual(data["name"], self.manifest["name"])
+        self.assertIn('#define APP_NAME "A \\042title\\042 \\134 caf\\303\\251"', header)
+        self.assertIn('#define APP_VERSION "2.2"', header)
+        self.assertIn('#define APP_BUILD "4"', header)
+        self.invoke(TOOL, "info-plist", "out/Info.plist")
+        plist = plistlib.loads((self.app / "out/Info.plist").read_bytes())
+        self.assertEqual(plist["CFBundleVersion"], "4")
+        self.assertEqual(plist["CFBundleIconFile"], "sample.icns")
+        self.assertEqual(plist["CFBundleDisplayName"], self.manifest["name"])
+
+    @unittest.skipUnless(sys.platform == "darwin", "requires macOS bundle tools")
+    def test_mac_archive(self):
+        write(self.app / "main.c", "int main(void) { return 0; }\n")
+        self.invoke("cc", "main.c", "-o", "sample")
+        self.invoke(TOOL, "mac-bundle", self.app / "sample", "licenses", "out/Sample.app")
+        with self.subTest("replace existing bundle"):
+            self.invoke(TOOL, "mac-bundle", self.app / "sample", "licenses", "out/Sample.app")
+        self.invoke(TOOL, "mac-zip", "out/Sample.app", "out/mac.zip")
+        with ZipFile(self.app / "out/mac.zip") as archive:
+            for name in ("MacOS/sample", "Resources/licenses/example/LICENSE", "Resources/sample.icns"):
+                self.assertIn("Sample.app/Contents/" + name, archive.namelist())
+
+    @unittest.skipUnless(sys.platform == "linux" and shutil.which("dpkg-deb"), "requires Debian tools")
+    def test_deb(self):
+        self.invoke(TOOL, "deb", "/bin/true", "licenses", "out/sample.deb")
+        self.assertEqual(self.invoke("dpkg-deb", "-f", "out/sample.deb", "Version").strip(), "2.1")
+        self.invoke("dpkg-deb", "-x", "out/sample.deb", "extracted")
+        base = self.app / "extracted/usr/share"
+        entry = (base / "applications/org.example.sample.desktop").read_text()
+        self.assertIn("Exec=sample %f\n", entry)
+        self.assertTrue((base / "icons/hicolor/64x64/apps/org.example.sample.png").is_file())
+        self.assertTrue((base / "doc/sample/licenses/example/LICENSE").is_file())
+
+    @unittest.skipUnless(shutil.which("rsync"), "requires rsync")
+    def test_tagged_site(self):
+        fake_sdk = self.root / "sdk"
+        for name in ("LICENSE", "AUTHORS", "system/lib/compiler-rt/LICENSE.TXT",
+                     "system/lib/libc/musl/COPYRIGHT", "system/lib/llvm-libc/LICENSE.TXT"):
+            write(fake_sdk / name, "fixture SDK notice")
+        em_config = self.root / "bin/em-config"
+        write(em_config, '#!/bin/sh\nprintf "%s\\n" "$TEST_SDK"\n')
+        em_config.chmod(0o755)
+        self.env.update(TEST_SDK=str(fake_sdk), APP_PACKAGE=str(TOOL),
+                        PATH=str(em_config.parent) + os.pathsep + self.env["PATH"])
+        for name in ("index.html", "private.html", "sub/asset", "extra.html"):
+            write(self.app / "web" / name, name)
+        write(self.app / "tools/serve.py", "# local launcher")
+        write(self.app / "Makefile", "web-dist:\n\t@echo \"$(VERSION)\" > web/version.txt\n"
+              "\t\"$(APP_PACKAGE)\" web-zip web licenses "
+              "builds/dist/sample-web.zip index.html private.html sub/asset version.txt\n")
+        self.invoke("git", "init", "-q")
+        self.invoke("git", "add", ".")
+        self.invoke("git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                    "-c", "commit.gpgsign=false", "commit", "-qm", "sample")
+        self.invoke("git", "tag", "v2.1")
+        self.invoke("make", "web-dist")
+        with ZipFile(self.app / "builds/dist/sample-web.zip") as archive:
+            self.assertIn("sample-web/serve.py", archive.namelist())
+            self.assertIn("sample-web/private.html", archive.namelist())
+            self.assertNotIn("sample-web/extra.html", archive.namelist())
+        self.manifest.update(version="different", slug="unrelated", downloads=[])
+        self.save_manifest()
+        site = self.root / "site"
+        target = site / "apps/sample"
+        write(site / "CNAME", "example.org")
+        write(self.root / "downloads/sample-native.zip", "native artifact")
+        write(target / "previous", "stale")
+        write(site / "apps/other/index.html", "untouched")
+        self.env.update(VERSION="wrong-env-version", MAKEFLAGS=" -- VERSION=wrong-makeflag")
+        self.invoke(TOOL, "stage", "v2.1", site, "--downloads", self.root / "downloads")
+        self.assertEqual((target / "sub/asset").read_text(), "sub/asset")
+        self.assertEqual(sorted(p.name for p in target.iterdir()),
+                         ["index.html", "notices.txt", "release.json", "sub", "version.txt"])
+        self.assertIn("sample license", (target / "notices.txt").read_text())
+        self.assertIn("fixture SDK notice", (target / "notices.txt").read_text())
+        record = json.loads((target / "release.json").read_text())
+        self.assertEqual(record["version"], "2.1")
+        self.assertEqual((target / "version.txt").read_text().strip(), "2.1")
+        self.assertEqual(record["commit"], self.invoke("git", "rev-parse", "HEAD").strip())
+        self.assertEqual(record["downloads"], ["https://example.org/downloads/sample/sample-native.zip"])
+        self.assertEqual((site / "downloads/sample/sample-native.zip").read_text(), "native artifact")
+        self.assertEqual((site / "apps/other/index.html").read_text(), "untouched")
+        self.invoke(TOOL, "stage", "v2.1", site)
+        write(site / "CNAME", "other.example.org")
+        self.invoke(TOOL, "stage", "v2.1", site, ok=False)
+        write(site / "CNAME", "example.org")
+        target.rename(site / "apps/preserved")
+        target.symlink_to(site / "apps/other", target_is_directory=True)
+        self.invoke(TOOL, "stage", "v2.1", site, ok=False)
+        self.assertEqual((site / "apps/other/index.html").read_text(), "untouched")
+
+
+if __name__ == "__main__":
+    unittest.main()
