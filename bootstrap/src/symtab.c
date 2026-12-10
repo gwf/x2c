@@ -588,7 +588,7 @@ static SymScope * _scope_at(Sym s, int index){
 }
 
 static int f6_scopes____unseen(Map seen, String name){
-  if(Map_contains(seen, String_var(name))) return 0;
+  if(Compiler_generated_scope(name) || Map_contains(seen, String_var(name))) return 0;
   Map_setindex(seen, String_var(name), int_var(1));
   return 1;
 }

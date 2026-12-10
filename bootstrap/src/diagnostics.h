@@ -60,6 +60,8 @@ String Diagnostics_macro_spelling(List definition, Token invocation);
 
 String Compiler_macro_expansion_note(Compiler c);
 
+String Compiler_macro_local_note(Compiler c, List local);
+
 String Compiler_cpp_note(Compiler c, List location);
 
 String Compiler_expanding_macro(Compiler c, Token token);

@@ -6795,7 +6795,7 @@ static List _call(Resolve * r, List function, List supplied){
 }
 
 static List f5_calls____method(f5_calls___CallSite * k, List receiver, List field){
-  (* k).receiver = receiver; (* k).field = field;  List resolution = f5_calls____lookup(&((* k)));  if(List_truth((* k).c -> macro_stack) && ! Map_truth((* k).c -> macro_holes)){
+  (* k).receiver = receiver; (* k).field = field;  List resolution = f5_calls____lookup(&((* k)));  if((List_truth((* k).c -> macro_stack) || List_truth((* k).c -> active_rewrites)) && ! Map_truth((* k).c -> macro_holes)){
     List macro = Compiler_bind_method_macro((* k).c, (* k).receiver, (* k).method, (* k).supplied, (* k).owner);  if(List_truth(macro)) return macro;
   }
   if(! List_truth(resolution) && _deferred_receiver((* k).receiver)){

@@ -357,6 +357,8 @@ void Pending_restore(Pending * p, PendingMark mark);
 
 String Compiler_emitted_binding_name(Compiler c, List binding);
 
+String Compiler_source_binding_name(Compiler c, List binding);
+
 void Compiler_settle_condition(Compiler c, List condition, List yes, List no);
 
 List Compiler_assume_condition(Compiler c, List condition, int holds);

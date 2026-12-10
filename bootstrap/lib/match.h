@@ -26,29 +26,29 @@ typedef struct MachineProgram{
 }
 * MachineProgram;
 
-MachineProgram MachineProgram_new(int _1, int _2, int _3, int _4);
+MachineProgram MachineProgram_new(int _2, int _3, int _4, int _5);
 
 MachineProgram MachineProgram_alloc(void);
 
-void MachineProgram_free(MachineProgram _0);
+void MachineProgram_free(MachineProgram _1);
 
-void MachineProgram_cleanup(MachineProgram _0);
+void MachineProgram_cleanup(MachineProgram _1);
 
-Var MachineProgram_var(MachineProgram _0);
+Var MachineProgram_var(MachineProgram _1);
 
-MachineProgram Var_machineprogram(Var _6);
+MachineProgram Var_machineprogram(Var _7);
 
-int MachineProgram_equal(MachineProgram _7, MachineProgram _8);
+int MachineProgram_equal(MachineProgram _8, MachineProgram _9);
 
-unsigned MachineProgram_hash(MachineProgram _9);
+unsigned MachineProgram_hash(MachineProgram _10);
 
-Buffer MachineProgram_write_str(MachineProgram _10, Buffer _11);
+Buffer MachineProgram_write_str(MachineProgram _11, Buffer _12);
 
-String MachineProgram_str(MachineProgram _12);
+String MachineProgram_str(MachineProgram _13);
 
-Buffer MachineProgram_write_repr(MachineProgram _13, Buffer _14);
+Buffer MachineProgram_write_repr(MachineProgram _14, Buffer _15);
 
-String MachineProgram_repr(MachineProgram _15);
+String MachineProgram_repr(MachineProgram _16);
 
 #define MACHINE_CODE_MAX     4096
 #define MACHINE_CONST_MAX     256
@@ -329,6 +329,8 @@ void MatchMachine_release_spares(void);
 MatchPlan MatchPlan_prepare(Var pattern);
 
 void MatchPlan_free(MatchPlan plan);
+
+void MatchPlan_cleanup(MatchPlan _0);
 
 typedef struct MatchCache * MatchCache;
 
