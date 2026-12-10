@@ -6,7 +6,7 @@ OPENSSL_PREFIX ?= $(CURL_PREFIX)
 CURL_INCLUDE := $(CURL_PREFIX)/include
 
 PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir $(CURL_INCLUDE)
-PACKAGE_LINK := $(PACKAGE_DEPS)/lib/libcurl.a \
+PACKAGE_LINK := $(CURL_PREFIX)/lib/libcurl.a \
 	-L$(OPENSSL_PREFIX)/lib -lssl -lcrypto
 ifeq ($(shell uname -s),Linux)
 CURL_CA_BUNDLE := /etc/ssl/certs/ca-certificates.crt

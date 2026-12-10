@@ -3,7 +3,7 @@ DEPENDENCY_PREFIX_VAR := YYJSON_PREFIX
 include ../package.mk
 
 PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir $(YYJSON_PREFIX)/include
-PACKAGE_LINK := -L$(PACKAGE_DEPS)/lib -lyyjson
+PACKAGE_LINK := -L$(YYJSON_PREFIX)/lib -lyyjson
 
 .PHONY: run run-lisp
 

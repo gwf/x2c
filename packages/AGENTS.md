@@ -10,7 +10,8 @@ tests, or a focused probe.
 The [package Makefile](Makefile) checks eleven library packages: `pcre2/`,
 `yyjson/`, `sqlite/`, `libcurl/`, `termbox2/`, `blis/`, `libuv/`, `raylib/`,
 `torch/`, `autodiff/`, and `x2cui/`. Describe each package's capabilities
-and limitations in its public documentation.
+and limitations in its public documentation. Run `make -C packages/file_store check`
+for the checkout-only native and browser storage package.
 
 Start with
 [parse-log.x](pcre2/examples/parse-log.x) for copied captures, indexing, and

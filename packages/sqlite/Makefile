@@ -3,8 +3,7 @@ DEPENDENCY_PREFIX_VAR := SQLITE_PREFIX
 include ../package.mk
 
 PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir $(SQLITE_PREFIX)/include
-PACKAGE_LINK := --c-include-dir $(PACKAGE_DEPS)/include \
-                -L$(PACKAGE_DEPS)/lib -lsqlite3 -pthread
+PACKAGE_LINK := -L$(SQLITE_PREFIX)/lib -lsqlite3 -pthread
 
 .PHONY: run run-lisp
 

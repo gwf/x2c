@@ -3,7 +3,7 @@ DEPENDENCY_PREFIX_VAR := PCRE2_PREFIX
 include ../package.mk
 
 PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir $(PCRE2_PREFIX)/include
-PACKAGE_LINK := -L$(PACKAGE_DEPS)/lib -lpcre2-posix -lpcre2-8
+PACKAGE_LINK := -L$(PCRE2_PREFIX)/lib -lpcre2-posix -lpcre2-8
 
 .PHONY: run run-lisp
 
