@@ -152,7 +152,8 @@ static List _bind_expansion(Expansion &x, Symbol position) {
   c.macro_stack = %(
     ($(x.definition) $(x.input) $author_bindings $(x.invocation)) @old_stack
   );
-  int expansion_origin = c.record_origin(x.invocation);
+  int expansion_origin = x.invocation || !c.active_rewrites
+    ? c.record_origin(x.invocation) : c.origin;
   int placed = c.placements.len();
   Ast constructed = matched ? _construct(x, template_bindings) : NULL;
   List result = NULL;
