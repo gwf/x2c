@@ -59,3 +59,14 @@ Marker both_replace(Marker old, Marker first, Marker second, int change) {
   auto Marker owner = selected;
   return old;
 }
+
+Marker jump_inside_arm(Marker first, Marker second, int change) {
+  Marker selected = first;
+  if (change) {
+    goto set_second;
+  set_second:
+    selected = second;
+  }
+  auto Marker owner = selected;
+  return second;
+}

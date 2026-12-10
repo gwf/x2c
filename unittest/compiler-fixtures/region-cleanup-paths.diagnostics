@@ -13,3 +13,8 @@ unittest/compiler-fixtures/region-cleanup-paths.x:45:3: region: 'second' can out
     ^^^^^^
   note: region opened at line 44
 
+unittest/compiler-fixtures/region-cleanup-paths.x:71:3: region: 'second' can outlive the region it was allocated in when returned
+    return second;
+    ^^^^^^
+  note: region opened at line 70
+

@@ -250,7 +250,8 @@ static void _walk_defer(Walk &w, Var body) {
       return;
     }
     case %(free *) if (fact): {
-      if (!fact.release || fact.release.closed || fact.release.depth != w.depth)
+      if (!fact.release || fact.release.closed ||
+          fact.release.depth != w.depth)
         fact.release = _open_region(w, <auto>, fact);
       if (!fact.empty) _arm(fact, fact.release);
       return;
