@@ -36,6 +36,20 @@ initializes its IndexedDB schema. The native backend supports POSIX macOS
 and Linux; the browser backend requires IndexedDB, Memory64, and secure
 randomness for writes. Other targets return `<unavail>`.
 
+For application settings, call `FileStore.preferences("org.example.myapp")`.
+Use one stable app ID that is valid as a single filename. The returned open
+operation has the same polling, status, and ownership contract as
+`FileStore.open`. The store opens in these locations:
+
+| Target | Location |
+| --- | --- |
+| macOS | `$HOME/Library/Application Support/<app-id>/` |
+| Linux | `$XDG_CONFIG_HOME/<app-id>/`, or `$HOME/.config/<app-id>/` when the override is empty or relative |
+| Browser | IndexedDB database named by the app ID within the current origin |
+
+Missing native directories are created with mode 0700 subject to umask.
+The application chooses its filenames, record format, defaults and migrations.
+
 ## Operations and ownership
 
 - `store.list()` returns supported regular filenames. `operation.names()`

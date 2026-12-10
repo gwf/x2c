@@ -2,6 +2,8 @@
 #include "x2c.x"
 #include "digest.x"
 #include "encoding.x"
+#include "path.x"
+#include "process.x"
 #include "file-store-platform.h"
 
 class FileStore struct {
@@ -57,13 +59,55 @@ $region.effect(FileOp.new, %(summary 0 ()));
 FileOp FileStore.open(FileStoreOptions options) {
   if (options.backend != <directory> && options.backend != <browser>)
     raise %(bad-arg (operation "FileStore.open") (backend $(options.backend)));
+  return _open(options, false);
+}
+$region.effect(FileStore.open, %(summary 0 ()));
+
+/** Opens this application's settings directory or browser database. The app
+    ID is one filename component. Missing native directories are created.
+    Completion and store ownership follow FileStore.open.
+*/
+FileOp FileStore.preferences(String app_id) {
+  if (!_name(app_id))
+    return _open_failure("invalid", "The app ID must be one UTF-8 filename component.");
+#ifdef __EMSCRIPTEN__
+  return FileStore.open((FileStoreOptions){<browser>, app_id});
+#elif defined(__APPLE__) || defined(__linux__)
+  Path base = NULL;
+#ifdef __linux__
+  base = Env.get("XDG_CONFIG_HOME");
+#endif
+  if (!base || base[0] != '/') {
+    Path home = Env.get("HOME");
+    if (!home || home[0] != '/')
+      return _open_failure("unavail", "No absolute user preferences location is available.");
+#ifdef __APPLE__
+    base = home.join("Library", "Application Support");
+#else
+    base = home.join(".config");
+#endif
+  }
+  return _open((FileStoreOptions){<directory>, base.join(app_id)}, true);
+#else
+  return _open_failure("unavail", "Application preferences are unavailable on this platform.");
+#endif
+}
+$region.effect(FileStore.preferences, %(summary 0 ()));
+
+static FileOp _open_failure(String status, String message) {
+  FileOp operation = _operation(<open>, NULL, NULL);
+  _reject(operation, status, message);
+  return operation;
+}
+
+static FileOp _open(FileStoreOptions options, bool create_directory) {
   auto FileOp operation = _operation(<open>, NULL, NULL);
   operation.opened_store = FileStore.new();
   operation.opened_store.backend = options.backend;
   if (!_location(options.location))
     _reject(operation, "invalid", "A nonempty UTF-8 storage location is required.");
   else if (options.backend == <directory>) {
-    operation.opened_store.directory = file_store_directory_open(options.location, &operation.storage);
+    operation.opened_store.directory = file_store_directory_open(options.location, create_directory, &operation.storage);
     if (operation.opened_store.directory)
       operation.opened_store.location = file_store_directory_location(operation.opened_store.directory);
     _completed(operation);
@@ -77,7 +121,6 @@ FileOp FileStore.open(FileStoreOptions options) {
   operation = NULL;
   return result;
 }
-$region.effect(FileStore.open, %(summary 0 ()));
 
 /** Lists regular supported files. names() copies the completed listing into
     the caller's Scope. Directories and symbolic links are excluded on disk.

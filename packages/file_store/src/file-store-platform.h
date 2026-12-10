@@ -30,7 +30,7 @@ void file_store_result_complete(file_store_result *result);
 
 struct file_store_directory;
 struct file_store_transaction;
-struct file_store_directory *file_store_directory_open(const char *path, file_store_result *result);
+struct file_store_directory *file_store_directory_open(const char *path, bool create, file_store_result *result);
 const char *file_store_directory_location(struct file_store_directory *directory);
 const char *file_store_directory_identity(struct file_store_directory *directory);
 void file_store_directory_close(struct file_store_directory *directory);

@@ -44,11 +44,37 @@ static bool stage_file(struct file_store_transaction *transaction, file_store_re
 static bool copy_metadata(struct file_store_transaction *transaction, file_store_result *result);
 static bool write_contents(int fd, const void *bytes, size_t length, file_store_result *result);
 
-struct file_store_directory *file_store_directory_open(const char *path, file_store_result *result) {
+/* Create missing components privately. Existing components may be symlinks,
+   just as they may in an explicitly supplied directory path. */
+static bool make_directories(const char *path, file_store_result *result) {
+    char *part = strdup(path);
+    if (!part) { native_error(result, ENOMEM); return false; }
+    for (char *end = part + 1; ; ++end) {
+        if (*end && *end != '/') continue;
+        char separator = *end;
+        *end = 0;
+        if (mkdir(part, 0700) && errno != EEXIST) {
+            int error = errno;
+            struct stat info;
+            if (stat(part, &info) || !S_ISDIR(info.st_mode)) {
+                native_error(result, error);
+                free(part);
+                return false;
+            }
+        }
+        if (!separator) break;
+        *end = separator;
+    }
+    free(part);
+    return true;
+}
+
+struct file_store_directory *file_store_directory_open(const char *path, bool create, file_store_result *result) {
     if (!path || path[0] != '/') {
         file_store_result_set(result, "invalid", "A native store needs an absolute directory path.");
         return NULL;
     }
+    if (create && !make_directories(path, result)) return NULL;
     char *location = realpath(path, NULL);
     if (!location) { native_error(result, errno); return NULL; }
     int fd = open(location, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
@@ -316,8 +342,8 @@ static bool write_contents(int fd, const void *bytes, size_t length, file_store_
 
 #else
 
-struct file_store_directory *file_store_directory_open(const char *path, file_store_result *result) {
-    (void)path;
+struct file_store_directory *file_store_directory_open(const char *path, bool create, file_store_result *result) {
+    (void)path; (void)create;
     file_store_result_set(result, "unavail", "Native directory storage is unavailable on this platform.");
     return NULL;
 }

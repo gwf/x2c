@@ -1,4 +1,5 @@
 #include "path.x"
+#include "process.x"
 import "file_store" with FileStore, FileStoreOptions, FileOp, FileResult, FileVersion;
 #include "test-support.x"
 #include "../../../unittest/test-macros.x"
@@ -31,6 +32,51 @@ static FileStore open_store(String location) {
 
 static Path workspace(void) => Path.temp_dir();
 static void cleanup(Path directory) { fixture_cleanup(directory); directory.remove_tree(); }
+
+static void restore_env(String key, String value) {
+  if (value) setenv(key, value, 1);
+  else unsetenv(key);
+}
+
+static void check_linux_fallback(Path root, String app_id) {
+  setenv("XDG_CONFIG_HOME", "relative", 1);
+  FileOp fallback = auto FileStore.preferences(app_id);
+  EXPECT_TRUE(fallback.result().status == <ok>);
+  EXPECT_TRUE(root.join(".config", app_id).is_dir());
+}
+
+static void preferences_by_app_id(void) {
+  Path root = workspace();
+  defer root.remove_tree();
+  String saved_home = Env.get("HOME"), saved_xdg = Env.get("XDG_CONFIG_HOME");
+  defer restore_env("HOME", saved_home);
+  defer restore_env("XDG_CONFIG_HOME", saved_xdg);
+  Path xdg = root.join("custom", "config");
+  setenv("HOME", root, 1);
+  setenv("XDG_CONFIG_HOME", xdg, 1);
+  String app_id = %"org.example.$(root.basename())";
+  defer fixture_cleanup(app_id);
+  FileOp invalid = auto FileStore.preferences("../escape");
+  EXPECT_TRUE(invalid.result().status == <invalid>);
+  FileOp opening = auto wait_for(FileStore.preferences(app_id));
+  EXPECT_TRUE(opening.result().status == <ok>);
+  FileStore store = auto opening.take_store();
+  FileOp created = auto wait_for(store.create("settings.json", "{}", 2));
+  EXPECT_TRUE(created.result().status == <ok>);
+  Path location = app_id;
+#if defined(__APPLE__) && !defined(__EMSCRIPTEN__)
+  location = root.join("Library", "Application Support", app_id);
+#elif defined(__linux__) && !defined(__EMSCRIPTEN__)
+  location = xdg.join(app_id);
+#endif
+  FileStore reopened = auto open_store(location);
+  FileOp read = auto wait_for(reopened.read("settings.json", 2));
+  EXPECT_TRUE(read.result().status == <ok>);
+  EXPECT_TRUE(!memcmp(read.result().bytes, "{}", 2));
+#if defined(__linux__) && !defined(__EMSCRIPTEN__)
+  check_linux_fallback(root, app_id);
+#endif
+}
 
 static void binary_empty_and_limit(void) {
   Path directory = workspace();
@@ -246,6 +292,7 @@ static void native_process_conflict(void) {
 int main(void) {
   backend = Symbol.new(fixture_backend());
   TestHarness_begin();
+  $test.run(preferences_by_app_id);
   $test.run(binary_empty_and_limit);
   $test.run(conditional_save_and_snapshot);
   $test.run(resources_survive_scopes);
