@@ -9,7 +9,7 @@ static char *lifetime_scope_alias(void) {
 }
 
 static char *lifetime_scope_deferred(void) {
-  Scope.open();
+  Scope.open_arena();
   defer Scope.close();
   return xcalloc(1, 16);
 }
@@ -95,4 +95,10 @@ static char *lifetime_branch_assignment(int replace) {
   if (replace) result = NULL;
   Scope.close();
   return result;
+}
+
+static void nonwide_move(Scope destination) {
+  Array values = [];
+  Var boxed = values;
+  boxed.move_wide_to(&destination);
 }

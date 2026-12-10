@@ -278,6 +278,30 @@ grep -Fxq 'files: 1 passed, 0 failed; tests: 1 passed, 0 failed' "$WORK/out"
 run "$WORK/ancestor/tests/nested-project"
 [ "$status" = 0 ]
 grep -Fxq 'files: 2 passed, 0 failed; tests: 2 passed, 0 failed' "$WORK/out"
+# A discovered layout test loads the native module its target builds.
+mkdir -p "$WORK/modules"
+cat >"$WORK/modules/x2c.toml" <<'MANIFEST'
+[project]
+default-target = "app"
+[target.app]
+sources = ["main.x"]
+native-modules = ["helpers"]
+[target.helpers]
+kind = "meta-module"
+sources = ["helpers.x"]
+MANIFEST
+printf 'int main(void) => 0;\n' >"$WORK/modules/main.x"
+printf 'meta int triple(int);\nint triple(int n) => 3 * n;\n' >"$WORK/modules/helpers.x"
+cat >"$WORK/modules/native_test.xp" <<'LAYOUT'
+#include "test.x"
+meta int triple(int)
+meta static int twelve(void) => triple(4)
+$test() static void native_result(void):
+  $expect_eq($twelve(), 12)
+$test.main()
+LAYOUT
+(cd "$WORK/modules" && "$TOOL") >"$WORK/native-module"
+grep -Fxq 'ok native_result' "$WORK/native-module"
 "$TOOL" --help >"$WORK/help"
 grep -q 'x2c test' "$WORK/help"
 # The normal dispatcher routes to the same command and help.

@@ -22,6 +22,7 @@ Translation options:
       --c-include-dir <dir>   Add a C-only ordinary include directory
       --c-system-dir <dir>    Add a C-only system include directory
       --package-dir <dir>     Add a directory of x2c packages
+      --native-module <file>  Load a native module for compile-time calls
 
 C compiler options:
       --cc <program>          Use <program> as the host C compiler

@@ -7,6 +7,7 @@
     it: the name of the next definition, or the next line of code.
 */
 #include "lint.x"
+#include "meta.x"
 #include "substring-map.x"
 #include <ctype.h>
 #include <string.h>
@@ -171,18 +172,20 @@ static int _code_spans(String text):
 /* The tier `docs/library-manifest.txt` gives the module at `path`, or NULL
    when the manifest does not list it. */
 static String _tier(String path):
-  static Map tiers
-  if !tiers:
-    tiers = {}
-    Path manifest = "docs/library-manifest.txt"
-    String text = manifest.exists() ? manifest.read_text() : ""
-    foreach String row in text.split("\n"):
-      List fields = row.split("|")
-      if row && row[0] != '#' && fields.len() >= 2:
-        tiers[fields.car()] = fields.cadr()
-    if Context.current(): tiers = Context.current().export(tiers)
-  Var tier
-  return tiers.try_get(path, tier) ? tier : NULL
+  int library = path.rfind("/lib/")
+  if library < 0: return NULL
+  Path root = path[:library]
+  String text
+  if root == Compiler.home_dir():
+    text = $x2c_embed_text("../../docs/library-manifest.txt")
+  else:
+    Path manifest = root.join("docs/library-manifest.txt")
+    if !manifest.is_file(): return NULL
+    text = manifest.read_text()
+  String prefix = %"$(path[library + 1:])|"
+  foreach String row in text.split_lines():
+    if row.startswith(prefix): return row.split("|")[1]
+  return NULL
 
 /* Parser facts that locate macros, published types, and function templates
    in `l`'s file, by line. */
@@ -217,7 +220,7 @@ static Map _documented_declarations(Lint l, Compiler c, List ast, List rows):
 /* Rules that read one comment, the line after it, and the next function
    name. `next` is the first non-blank line after the comment. */
 static void _comment(
-  Lint l, Comment c, Array lines, int next, Map declarations):
+  Lint l, Comment c, Array lines, int next, Map declarations, String tier):
   String text = _normal(c.text), lower = text.lower()
   int count = 0, reason = 0, verb_count = 0, at = 0, starts_with_verb = 0
   Substr word, first
@@ -262,7 +265,6 @@ static void _comment(
       l.add("module-header-inventory", c.start,
             "the module header inventories the implementation")
   if c.kind != <doc>: return
-  String tier = _tier(l.entry)
   if (tier == "contract" || tier == "internal") &&
      declarations[next] != <template>:
     l.add("doc-comment-tier", c.start, %"doc comment in a $tier module")
@@ -304,12 +306,13 @@ void Lint.comment_rules(Lint l, Compiler c, List ast, List rows):
   Comment *all = xcalloc(l.count + 1, sizeof(Comment))
   int n = _collect(l, all)
   Array lines = l.text.split("\n")
+  String tier = _tier(Path.absolute(l.entry))
   for (int at = 0; at < n; at++):
     int next = all[at].end + 1
     for (; next <= lines.len(); next++):
       String text = lines[next - 1]
       if text.strip(): break
-    _comment(l, all[at], lines, next, declarations)
+    _comment(l, all[at], lines, next, declarations, tier)
     if at + 1 < n && all[at].kind == <doc> && all[at + 1].kind == <doc> &&
        l.prev(all[at + 1].first) == all[at].last:
       l.add("stacked-doc", all[at].start, "stacked doc comments")

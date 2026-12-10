@@ -469,8 +469,8 @@ x2c run --native-module helpers.so helpers.x main.x
 `$nine()` runs the module's `triple` during translation. The ordinary call
 `triple(5)` uses the copy linked into the program, so `helpers.x` is also
 one of the program's sources. `--native-module` works with `translate`,
-`build`, `run`, and `repl`. In the [library playground](repl.md) it applies
-to the programs that `:load` builds, so the bodyless prototype belongs in a
+`build`, `run`, `script`, and `repl`. In the [library playground](repl.md) it
+applies to the programs that `:load` builds, so the bodyless prototype belongs in a
 loaded source file; the prompt rejects `meta` declarations.
 
 A module function may take or return a handle:

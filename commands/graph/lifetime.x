@@ -273,10 +273,15 @@ static int _lifetime_export_result(Lifetime &lifetime, Var value) {
   return 1;
 }
 
+/* A wide-box move depends on the Var's runtime tag. A declared move
+   alone cannot establish that this call transferred the allocation. */
+static Var _lifetime_scope_effect(Compiler compiler, String name) =>
+  name && name != "Var_move_wide_to" ? compiler.region_effect(name) : void;
+
 static int _lifetime_known_call(Compiler compiler, String name) {
   return name && (
-    name == "Scope_open" || name == "Scope_close" ||
-    name == "Scope_move" || name == "Context_open" ||
+    _lifetime_scope_effect(compiler, name) in %((open scope) (close scope) (move)) ||
+    name == "Context_open" ||
     name == "Context_open_named" ||
     name == "Context_open_isolated" ||
     name == "Context_open_isolated_named" ||
@@ -606,7 +611,7 @@ static void _lifetime_statement(Lifetime &lifetime, Var value, int nested) {
       String name;
       project_call_target(
         lifetime.compiler, lifetime.definitions, cleanup, name, arguments);
-      if (name == "Scope_close")
+      if (_lifetime_scope_effect(lifetime.compiler, name) == %(close scope))
         _lifetime_end_region(lifetime, _lifetime_scope_region(lifetime), 1);
       else if (name == "Context_close" && arguments &&
                arguments.len() > 1) {
@@ -644,16 +649,17 @@ static void _lifetime_statement(Lifetime &lifetime, Var value, int nested) {
       String name;
       project_call_target(
         lifetime.compiler, lifetime.definitions, expression, name, arguments);
-      if (name == "Scope_open") {
+      Var effect = _lifetime_scope_effect(lifetime.compiler, name);
+      if (effect == %(open scope)) {
         int id = ++lifetime.next_region;
         lifetime.facts.regions[id] = %(region $id scope 0 1 0 none none);
         return;
       }
-      if (name == "Scope_close") {
+      if (effect == %(close scope)) {
         _lifetime_end_region(lifetime, _lifetime_scope_region(lifetime), 0);
         return;
       }
-      if (name == "Scope_move" && arguments && arguments.len() > 1) {
+      if (effect == %(move) && arguments && arguments.len() > 1) {
         int id = _lifetime_wrapped_allocation(lifetime, arguments[1]);
         _lifetime_transfer(lifetime, id);
         _lifetime_replace_return_fact(lifetime, arguments[1], %(other));

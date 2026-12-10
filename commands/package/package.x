@@ -247,7 +247,7 @@ static void _install_package(Install &i, Resolution &pins, List parents) {
   catch %(io-fail *detail): _host_error(detail);
   _require_pins(
     i, pins, ProjectBuild.package_pins(staged), cons(name, parents));
-  if (Path.exists(%"$staged/BUNDLE.json"))
+  if (_installed_kind(staged) == "bundle")
     _check_bundle(i.request, staged, name);
   else {
     _build_source(staged, name, i.spec);
@@ -327,8 +327,7 @@ static void _build_source(String package, String name, String spec) {
     _build_native(package, x2c);
     return;
   }
-  List paths =
-    $("--x-include-dir", src, "--package-dir", Path.dirname(package));
+  List paths = $("-I", src, "--package-dir", Path.dirname(package));
   _run(%($x2c "translate" "--out-dir" $builds @paths @units), "translate");
   _run(
     $(
@@ -411,8 +410,17 @@ static String _installed_version(String package) {
 /* `bundle` or `source` for an installed package, or NULL for a directory
    without an install marker. */
 static String _installed_kind(String package) {
-  if (Path.exists(%"$package/BUNDLE.json")) return "bundle";
-  return Path.exists(%"$package/SOURCE.json") ? "source" : NULL;
+  List names;
+  try names = Path.list_dir(package);
+  catch %((!or not-found io-fail) *): return NULL;
+  if ("BUNDLE.json" in names) return "bundle";
+  if ("SOURCE.json" in names) return "source";
+  // A case-insensitive install can write the receipt through source.json.
+  Path receipt = Path.join(package, "SOURCE.json");
+  if (receipt.is_file() &&
+      _marker_string(receipt, "package") == Path.basename(package) &&
+      _marker_string(receipt, "source")) return "source";
+  return NULL;
 }
 
 /* The string `field` of the JSON object at `path`, or NULL when the file is

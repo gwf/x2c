@@ -166,7 +166,7 @@ module CliOption cli_options[] = {
   { <pkg-dir>, %<translate build run script env>, <source>,
     "--package-dir", "<dir>", "Add a directory of x2c packages", 0,
     CLI_FIELD(<list>, package_dirs) },
-  { <native>, %<translate build run>, <source>,
+  { <native>, %<translate build run script>, <source>,
     "--native-module", "<file>",
     "Load a native module for compile-time calls", 0,
     CLI_FIELD(<list>, native_modules) },
