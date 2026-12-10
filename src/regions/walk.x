@@ -297,9 +297,22 @@ static void _store(Walk &w, Var target, Var value) {
     return;
   }
   Symbol sink = _sink_of(base, through, object);
+  if (!object && base && _self_field(target, _binding_of(value))) object = base;
   // Protocol indexing retains; a native field or pointer store may borrow.
   if (sink == <heap> && !(_unwrap(target) ~= %(getindex *))) sink = <raw>;
   _flow(w, value, type, sink, object);
+}
+
+/* A native handle can store itself in its own record. Inline fields share
+   that record; following a pointer field can reach unrelated storage. */
+static int _self_field(Var target, List binding) {
+  while (binding)
+    match (_unwrap(target)) {
+      case %(op (!quote .) ?base ?): target = base;
+      case %(op (!quote ->) ?base ?): return _binding_of(base) == binding;
+      default: return 0;
+    }
+  return 0;
 }
 
 /* `fact` receives `value`, declared or stored as `type`. A store of a
