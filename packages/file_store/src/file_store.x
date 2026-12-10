@@ -42,8 +42,11 @@ class FileOp struct {
 
 // Resource construction is performed by the store operations below.
 FileStore FileStore.new(void) => FileStore.alloc();
+$region.effect(FileStore.new, %(summary 0 ()));
 FileVersion FileVersion.new(void) => FileVersion.alloc();
+$region.effect(FileVersion.new, %(summary 0 ()));
 FileOp FileOp.new(void) => FileOp.alloc();
+$region.effect(FileOp.new, %(summary 0 ()));
 
 // Stores
 
@@ -74,6 +77,7 @@ FileOp FileStore.open(FileStoreOptions options) {
   operation = NULL;
   return result;
 }
+$region.effect(FileStore.open, %(summary 0 ()));
 
 /** Lists regular supported files. names() copies the completed listing into
     the caller's Scope. Directories and symbolic links are excluded on disk.
@@ -93,6 +97,7 @@ FileOp FileStore.list(FileStore store) {
   operation = NULL;
   return result;
 }
+$region.effect(FileStore.list, %(summary 0 ()));
 
 /** Reads one file and its version. limit bounds content allocation. Successful
     zero-length reads return length zero. bytes/version are borrowed from the
@@ -118,6 +123,7 @@ FileOp FileStore.read(FileStore store, String name, size_t limit) {
   operation = NULL;
   return result;
 }
+$region.effect(FileStore.read, %(summary 0 ()));
 
 /** Creates only if the destination is absent at commit. Asynchronous writes
     capture their input before return. Native operations consume it during
@@ -125,6 +131,7 @@ FileOp FileStore.read(FileStore store, String name, size_t limit) {
 */
 FileOp FileStore.create(FileStore store, String name, const void *bytes, size_t length) =>
   _write(store, name, NULL, bytes, length);
+$region.effect(FileStore.create, %(summary 0 ()));
 
 /** Replaces only the exact store/name version supplied. Copying a version
     preserves its token. Closing the expected version after submission is safe.
@@ -136,6 +143,7 @@ FileOp FileStore.replace(FileStore store, String name, FileVersion expected,
     raise %(bad-arg (operation "FileStore.replace") (reason "a file version is required"));
   return _write(store, name, expected, bytes, length);
 }
+$region.effect(FileStore.replace, %(summary 0 ()));
 
 /** Releases a store. Pending browser operations captured their own resources
     and can finish after this handle closes. Returns NULL and accepts NULL.
@@ -147,9 +155,12 @@ FileStore FileStore.close(FileStore store) {
   free(store);
   return NULL;
 }
+$region.effect(FileStore.close, %(free));
 
 FileStore FileStore.alloc(void) => _allocate(sizeof(struct FileStore));
+$region.effect(FileStore.alloc, %(summary 0 ()));
 void FileStore.free(FileStore store) { store.close(); }
+$region.effect(FileStore.free, %(free));
 
 // Operation results
 
@@ -158,6 +169,7 @@ Symbol FileOp.poll(FileOp operation) {
   if (!operation) raise %(bad-arg (operation "FileOp.poll"));
   return operation.done ? <done> : <pending>;
 }
+$region.effect(FileOp.poll, %(summary 0 ()));
 
 /** Borrows a completed result. File failures are status symbols. Pending
     access raises <bad-state>. Request-object allocation can raise <alloc-fail>.
@@ -166,6 +178,7 @@ const FileResult *FileOp.result(FileOp operation) {
   if (operation.poll() != <done>) raise %(bad-state (operation "FileOp.result"));
   return &operation.view;
 }
+$region.effect(FileOp.result, %(summary 0 ((0 return))));
 
 /** Copies a successful listing's names into ordinary caller-Scope strings. */
 Array FileOp.names(FileOp operation) {
@@ -177,6 +190,7 @@ Array FileOp.names(FileOp operation) {
     names.push(String.new(operation.storage.names[i]));
   return names;
 }
+$region.effect(FileOp.names, %(summary 1 ()));
 
 /** Transfers the opened store once. Other result values remain borrowed. */
 FileStore FileOp.take_store(FileOp operation) {
@@ -188,6 +202,7 @@ FileStore FileOp.take_store(FileOp operation) {
   operation.view.store = NULL;
   return store;
 }
+$region.effect(FileOp.take_store, %(summary 0 ()));
 
 /** Releases caller interest. Pending operations can still commit. The backend
     retains the operation until its single completion, then releases it.
@@ -199,6 +214,7 @@ FileOp FileOp.close(FileOp operation) {
   else operation.abandoned = true;
   return NULL;
 }
+$region.effect(FileOp.close, %(free));
 
 FileOp FileOp.alloc(void) {
   FileOp operation = _allocate(sizeof(struct FileOp));
@@ -208,7 +224,9 @@ FileOp FileOp.alloc(void) {
   operation.view.diagnostic = "The operation has not been submitted.";
   return operation;
 }
+$region.effect(FileOp.alloc, %(summary 0 ()));
 void FileOp.free(FileOp operation) { operation.close(); }
+$region.effect(FileOp.free, %(free));
 
 // Versions
 
@@ -225,6 +243,7 @@ FileVersion FileVersion.copy(FileVersion version) {
   copy = NULL;
   return result;
 }
+$region.effect(FileVersion.copy, %(summary 0 ()));
 
 FileVersion FileVersion.close(FileVersion version) {
   if (!version) return NULL;
@@ -234,9 +253,12 @@ FileVersion FileVersion.close(FileVersion version) {
   free(version);
   return NULL;
 }
+$region.effect(FileVersion.close, %(free));
 
 FileVersion FileVersion.alloc(void) => _allocate(sizeof(struct FileVersion));
+$region.effect(FileVersion.alloc, %(summary 0 ()));
 void FileVersion.free(FileVersion version) { version.close(); }
+$region.effect(FileVersion.free, %(free));
 
 // Request construction and native writes
 

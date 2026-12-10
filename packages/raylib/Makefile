@@ -11,7 +11,8 @@ RAYLIB_LIBRARY := $(RAYLIB_PREFIX)/lib/libraylib.a
 PACKAGE_X_FLAGS += -I $(RAYLIB_INCLUDE)
 PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir $(RAYLIB_INCLUDE) \
 	-I $(RAYLIB_INCLUDE)
-PACKAGE_LINK := --x-include-dir $(RAYLIB_INCLUDE) $(RAYLIB_LIBRARY) -l pthread
+RAYLIB_SYSTEM_LIBS := -l pthread
+PACKAGE_LINK := --x-include-dir $(RAYLIB_INCLUDE) $(RAYLIB_LIBRARY) $(RAYLIB_SYSTEM_LIBS)
 
 SHORT_PNG := builds/climate-trends.png
 SHEET_PNG := builds/texture-sheet.png
@@ -61,7 +62,7 @@ run-interactive: prepare-desktop
 	$(MAKE) clean-builds
 	$(MAKE) builds/live-chart \
 	  RAYLIB_PREFIX=$(DESKTOP_PREFIX) \
-	  PACKAGE_LINK="$(DESKTOP_PREFIX)/lib/libraylib.a $(DESKTOP_FRAMEWORKS)"
+	  RAYLIB_SYSTEM_LIBS="$(DESKTOP_FRAMEWORKS)"
 	./builds/live-chart
 
 clean-builds:
