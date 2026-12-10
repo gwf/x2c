@@ -7486,8 +7486,9 @@ such as one found through `-Wl,-L`, rebuilds the script on every run.
 
 Options come before the script file, and every word after it is passed to
 the program unchanged, including `--` and words that begin with `-` or `@`.
-A response file given before the script supplies options. `script` accepts
-the include options `-I`, `--x-include-dir`, `--c-include-dir`,
+A response file given before the script supplies options. Use `--native-module`
+to load a compile-time module.
+`script` accepts the include options `-I`, `--x-include-dir`, `--c-include-dir`,
 `--c-system-dir`, and `--package-dir`; the C compiler and linker options of
 `run`; and `-j`, `--source-map`, `--no-source-map`, `--rebuild`, `--clean`, `-v`, `-###`,
 `--plain`, `--color`, `--debug`, `--strict-regions`, `--max-errors`, and
@@ -7881,14 +7882,16 @@ command treats `-` as an ordinary file name in these modes.
 `x2c test [options] [files-or-directories...]` builds and runs project test
 programs. Installed compilers include the command; a checkout builds it with
 `make commands`. With no operands, it searches below the nearest `x2c.toml`,
-or the current directory. Discovery selects `*_test.x`, `test_*.x`, and `.x`
-files inside `tests/`, excluding `.x2c-build/`. Directory matching is relative to the selected project or
-search root; an ancestor named `tests` does not select application sources.
+or the current directory. Discovery selects `.x` and `.xp` files whose names
+start with `test_` or whose stems end in `_test`. It also selects both extensions
+inside `tests/`, excluding `.x2c-build/`. Directory matching is relative to the
+selected project or search root; an ancestor named `tests` does not select application sources.
 
 `--manifest-path FILE` selects that manifest and `--target NAME` its
 target, as for `build`. The selected target's include and package
 directories are forwarded to each build. The command builds its prerequisite
-libraries and links their archives into each test in dependency order.
+libraries and native modules. It links the archives in dependency order and
+loads the modules when translating each test.
 Concurrent runs print each
 file's captured output in discovery order. When several files run, a
 `Testing <file>` line precedes each file's output, and failure locations

@@ -23,6 +23,7 @@ Pattern matching and transformation utilities for lists.
 | [`MatchCache.context_open`](#MatchCache.context_open) | Opens one `Context`-local default `Match`-cache state. |
 | [`MatchLease.plan`](#MatchLease.plan) | Borrows the acquired program until this active lease is released. |
 | [`MatchPlan.admits`](#MatchPlan.admits) | Reports whether `input`, seen through `view` when one is given, begins as one of the keys of prepared `plan` requires. |
+| [`MatchPlan.cleanup`](#MatchPlan.cleanup) | Ends the owned lifetime when a managed local leaves its block. |
 
 ### `List`
 
@@ -174,6 +175,15 @@ as one of the keys of prepared `plan` requires. A plan without keys
 admits every input, and a refused input is one the plan cannot match.
 
 Source: `lib/match/execution.x`
+
+<a id="MatchPlan.cleanup"></a>
+#### MatchPlan.cleanup
+
+`void MatchPlan.cleanup(MatchPlan value)`
+
+Ends the owned lifetime when a managed local leaves its block.
+
+Source: `lib/match/plan.x`
 
 ## Advanced and interop API
 
