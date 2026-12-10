@@ -140,8 +140,8 @@ static List _select_rows(Defaults &d, List rows) {
   return selected.list_free();
 }
 
-/* A generated cleanup delegates to the selected free method. Only a
-   declared release of its receiver also ends the receiver at cleanup. */
+/** Binds a selected default's region contract. Generated class cleanup
+    inherits the release effect of the selected free method. */
 List Compiler.bind_default_contract(Compiler c, List contract) {
   if (contract ~= %(?(String release) ?when_freed)) {
     String name = c.emitted_binding_name(c.sym.lookup($(release), NULL));
