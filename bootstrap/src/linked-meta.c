@@ -20957,7 +20957,7 @@ __attribute__((noinline, cold)) static void __21524(void){
   __18087 = List_var(__18086);
   __18088 = String_new("src/generate/definitions.x");
   __18089 = String_var(__18088);
-  __18090 = String_new("953c3606");
+  __18090 = String_new("fb00db74");
   __18091 = String_var(__18090);
   __18092 = cons(__18091, NULL);
   __18093 = cons(__18089, __18092);
@@ -22410,7 +22410,7 @@ __attribute__((noinline, cold)) static void __21527(void){
   __19531 = List_var(__19530);
   __19532 = String_new("src/parse/declarators.x");
   __19533 = String_var(__19532);
-  __19534 = String_new("113259af");
+  __19534 = String_new("97865cd1");
   __19535 = String_var(__19534);
   __19536 = cons(__19535, NULL);
   __19537 = cons(__19533, __19536);
