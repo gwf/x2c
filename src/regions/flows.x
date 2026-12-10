@@ -69,18 +69,18 @@ module int _flow_selected(
   Region region = fact ? fact.region
                        : _birth(w, value, NULL, born, other, acquired);
   if (!fact && !born) return 0;
+  Flow flow = {&w, value, type, sink, fact, named};
+  Region cleanup = _cleanup(acquired);
   if (fact && fact.param >= 0) {
     _sink_parameter(w, fact, sink, target);
-    return 0;
+    return cleanup && _check(flow, target, cleanup, 1, 1);
   }
   if (fact) {
     born = fact.born;
     other = fact.other;
   }
-  Flow flow = {&w, value, type, sink, fact, named};
   return _owners(flow, target, region, other, born) ||
-         (_cleanup(acquired) &&
-          _check(flow, target, acquired.cleanup, 1, 1));
+         (cleanup && _check(flow, target, cleanup, 1, 1));
 }
 
 static void _sink_parameter(Walk &w, Fact fact, Symbol sink, Fact target) {

@@ -166,13 +166,13 @@ static void _walk_defer(Walk &w, Var body) {
   Fact fact = _fact_of(w, arguments.car(), NULL);
   match (callee ? _effect(w, callee) : void) {
     case %(!or (free *) (close local))
-      if (fact && fact.constant && fact.param < 0): {
-      if (!fact.empty)
-        _acquired(fact).cleanup = _open_region(w, <auto>, NULL);
+      if (fact && fact.constant): {
+      if (!fact.empty) _arm(fact, _open_region(w, <auto>, NULL));
       return;
     }
-    case %(free *) if (fact && fact.param < 0): {
-      fact.region = _open_region(w, <auto>, NULL);
+    case %(free *) if (fact): {
+      fact.release = _open_region(w, <auto>, fact);
+      if (!fact.empty) _arm(fact, fact.release);
       return;
     }
     case %(close local): {
@@ -333,7 +333,8 @@ static void _assign(Walk &w, Fact fact, Var value, Type type, int store) {
   // A nested store runs on some paths; the others keep the earlier value.
   if (!acquired && store && fact.depth < w.depth) acquired = fact.acquired;
   fact.acquired = acquired;
-  fact.empty = source ? source.empty : _empty(value);
+  int empty = source ? source.empty : _empty(value);
+  fact.empty = empty && (!store || fact.depth >= w.depth || fact.empty);
   fact.dead = 0;
   fact.points = kept && source ? source.points : NULL;
   fact.place = kept && source ? source.place : NULL;
@@ -347,6 +348,26 @@ static void _assign(Walk &w, Fact fact, Var value, Type type, int store) {
   fact.born = kept ? owners : 0;
   fact.param = kept && source ? source.param : -1;
   fact.element = kept && source ? source.element : 0;
+  if (fact.release && !fact.release.closed) _reassign_cleanup(w, fact);
+}
+
+/* A same-depth assignment replaces the value on every path. All aliases
+   lose that binding's previous cleanup. A conditional assignment adds the
+   new value to those the binding can still release. */
+static void _reassign_cleanup(Walk &w, Fact fact) {
+  Region release = fact.release;
+  if (w.depth == release.depth) {
+    release.kind = 0;
+    fact.release = _open_region(w, <auto>, fact);
+    fact.release.origin = release.origin;
+  }
+  if (!fact.empty) _arm(fact, fact.release);
+}
+
+static void _arm(Fact fact, Region release) {
+  Acquired value = _acquired(fact);
+  if (!((void *) release in value.cleanups))
+    value.cleanups = cons((void *) release, value.cleanups);
 }
 
 /* A static or extern local is not the function's storage, so the walk

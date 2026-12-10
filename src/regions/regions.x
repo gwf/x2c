@@ -41,17 +41,18 @@
 
 // walk state
 
-/* Aliases share a stable value's scheduled cleanup, independently of the
-   allocator that owns it. Mutable defer targets keep binding-local facts. */
+/* Aliases share the cleanups scheduled for their value. Several bindings
+   can hold the same value before one of them transfers ownership. */
 module typedef struct Acquired {
-  struct Region *cleanup;
+  List cleanups;
 } *Acquired;
 
 /* An open or closed region. `kind` is scope, pool, slot, auto, local: the
    storage of a Scope local whose end has not been seen, or frame: the
    storage of the function's locals and parameters. `depth` is the
    block depth it belongs to, `origin` the statement that opened it, `slot`
-   the Scope local a pushed slot names, and `outer` the next open region.
+   the binding a pushed slot or mutable cleanup reads, and `outer` the next
+   open region. A disarmed cleanup has no kind.
    A Scope's storage also ends when its acquired handle is cleaned. */
 module typedef struct Region {
   Symbol kind;
@@ -69,8 +70,8 @@ module typedef struct Region {
    own storage forms, and for a pointer taken
    with `&`, the local and place it names. `born` records a scoped or pooled
    result, including when the allocation has no local region. `allocation`
-   keeps its allocating region when a mutable handle's deferred free replaces
-   `region`; freeing a container does not release its borrowed elements.
+   records where a container's elements were allocated. A mutable binding's
+   `release` reads the value in that binding at block exit.
    `element` distinguishes a parameter element from the parameter handle
    when a function summary records its uses. `constant`
    marks a stable cleanup target; `empty` distinguishes a NULL handle from
@@ -78,7 +79,7 @@ module typedef struct Region {
 module typedef struct Fact {
   int depth, origin, param, born, constant, empty, element;
   Symbol dead, ending;
-  struct Region *region, *other, *owner, *allocation;
+  struct Region *region, *other, *owner, *allocation, *release;
   struct Fact *points;
   List place;
   Acquired acquired;

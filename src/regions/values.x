@@ -335,8 +335,19 @@ module int _closed(Region region) {
   return region.closed || (cleanup && cleanup.closed);
 }
 
-module Region _cleanup(Acquired acquired) =>
-  acquired ? acquired.cleanup : NULL;
+/* The first cleanup that can end the value: an ended registration, or
+   the innermost registration that still owns it. */
+module Region _cleanup(Acquired acquired) {
+  Region first = NULL;
+  if (acquired)
+    foreach (void *entry in acquired.cleanups) {
+      Region region = entry;
+      if (!region.kind) continue;
+      if (region.closed) return region;
+      if (!first || region.depth > first.depth) first = region;
+    }
+  return first;
+}
 
 /* A known empty handle has no identity to share with another empty slot. */
 module int _empty(Var value) {
