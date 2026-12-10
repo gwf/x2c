@@ -16,8 +16,6 @@
 #include <dlfcn.h>
 #include <stdio.h>
 
-String repl_function_declaration(Compiler c, List spec, List bound);
-
 static typedef struct ProgramBuild {
   ReplProgram program;
   Frontend frontend;

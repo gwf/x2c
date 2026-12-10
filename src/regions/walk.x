@@ -8,7 +8,8 @@ static macro Stmt $warn.region_bad_free(
     "only Scope.malloc, calloc, memdup, and realloc storage can be",
     "freed or reallocated");
 
-static macro Stmt $warn.region_read_ended(Expr $w, Expr $site, Expr $binding) =>
+static macro Stmt $warn.region_read_ended(
+  Expr $w, Expr $site, Expr $binding) =>
   _warn(
     $w, <region>, $site, $binding,
     %"$(_local_name($w, $binding)) is read after its owning region ended");

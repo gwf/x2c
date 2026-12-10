@@ -181,7 +181,7 @@ module void _warn(
   Walk &w, Symbol code, int origin, List binding, String message,
   List @notes) {
   if (Compiler.generated_scope(Ast.binding_spelling(binding))) {
-    String note = w.c.macro_local_note(binding);
+    String note = w.c.macro_local_note(w.c.fact(%(macro-local $binding)));
     if (note) notes = notes ? notes.append($(%"($note)")) : $(note);
   }
   w.warnings.push(

@@ -247,9 +247,8 @@ String Compiler.macro_expansion_note(Compiler c) {
   return NULL;
 }
 
-/** Returns the definition note for the macro that introduced a binding. */
-String Compiler.macro_local_note(Compiler c, List binding) {
-  List local = c.fact(%(macro-local $binding));
+/** Formats the definition note for a macro-local fact. */
+String Compiler.macro_local_note(Compiler c, List local) {
   if (!local) return NULL;
   List definition = local.car();
   String name = definition.assoc(<name>).str();

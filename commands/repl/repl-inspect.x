@@ -68,22 +68,6 @@ static Map _tag_description(ReplSession session, String name) {
   return found;
 }
 
-/* Public signatures show the parameter names from the template. A private
-   parameter with no source spelling stays unnamed. */
-String repl_function_declaration(Compiler c, List spec, List bound) {
-  Map names = auto {};
-  List node;
-  $ast.walk(bound, node)
-    if (node ~= %(param ? (bind ?binding ?)) &&
-        Compiler.generated_scope(Ast.binding_spelling(binding))) {
-      String name = c.source_binding_name(binding);
-      names[(void *) binding.list()] = name ? $(name) : %();
-    }
-  if (names.len()) bound = Ast.replace_nodes(bound, names);
-  return String.new(c.code_pretty_string(
-    c.emit(%((declare $spec (bindings $bound))), NULL), NULL)).strip();
-}
-
 static String _named_declaration(
   Compiler c, String name, Type type, List syntax) {
   syntax = Ast.without_origin(syntax);

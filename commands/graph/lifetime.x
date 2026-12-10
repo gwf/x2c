@@ -280,7 +280,8 @@ static Var _lifetime_scope_effect(Compiler compiler, String name) =>
 
 static int _lifetime_known_call(Compiler compiler, String name) {
   return name && (
-    _lifetime_scope_effect(compiler, name) in %((open scope) (close scope) (move)) ||
+    _lifetime_scope_effect(compiler, name) in
+      %((open scope) (close scope) (move)) ||
     name == "Context_open" ||
     name == "Context_open_named" ||
     name == "Context_open_isolated" ||
