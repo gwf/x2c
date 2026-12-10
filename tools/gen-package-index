@@ -39,7 +39,9 @@ static void source_rows(
   Path directory, Path output, String base, Array rows):
   foreach String name in directory.list_dir():
     Path package = directory.join(name)
-    if !package.is_dir() || package.join("dependency*.json").glob() ||
+    // file_store's native and browser support archives are checkout builds.
+    if name == "file_store" || !package.is_dir() ||
+        package.join("dependency*.json").glob() ||
         !package.join(%"src/$name.x").is_file():
       continue
     Path archive = source_archive(package, output)

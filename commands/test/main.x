@@ -78,7 +78,7 @@ static Run _configure(Map options) {
          node = node.next)
       project = node.request;
     archives = project.inputs.filter(%!(String input) => input.endswith(".a"));
-    if (archives) _build_libraries(project);
+    if (archives || project.native_modules) _build_prerequisites(project);
   }
   Array args = [];
   foreach (String filter in options["filter"].list()) {
@@ -92,7 +92,7 @@ static Run _configure(Map options) {
     .filtered = !!options["filter"].list()};
 }
 
-static void _build_libraries(CliRequest project) {
+static void _build_prerequisites(CliRequest project) {
   List args = $("--driver-arguments", "test-prerequisites", "-q",
     "--manifest-path", project.manifest, "--target", project.label);
   if (project.profile) args = args.append($("--profile", project.profile));
@@ -105,7 +105,7 @@ static void _no_tests(List operands, Path root) {
   String searched = operands ? " ".join(operands) : _shown(root);
   Diagnostics.driver_fail(
     %"test: no test files found in $searched",
-    "tests are *_test.x and test_*.x files, and .x files in tests/");
+    "tests are .x or .xp files named *_test or test_*, or inside tests/");
 }
 
 static Array _discover(List operands, Path root) {
@@ -141,10 +141,10 @@ static void _discover_directory(
         file.basename() == ".x2c-build") continue;
     if (file.is_file()) {
       String name = file.basename();
-      if (name.endswith("_test.x") ||
-          (name.startswith("test_") && name.endswith(".x")) ||
-          ((tests || relative.startswith("tests/") || "/tests/" in relative) &&
-            name.endswith(".x"))) unique[file] = 1;
+      if (name.endswith(".x", ".xp") &&
+          (file.stem().endswith("_test") || name.startswith("test_") ||
+           tests || relative.startswith("tests/") || "/tests/" in relative))
+        unique[file] = 1;
     }
     else {
       struct stat info;
@@ -225,6 +225,10 @@ static Job _start(Run run, Path file) {
   foreach (String dir in run.project.package_dirs) {
     command.push("--package-dir");
     command.push(dir);
+  }
+  foreach (String module in run.project.native_modules) {
+    command.push("--native-module");
+    command.push(module);
   }
   foreach (String arg in run.project.cpp_args) command.push(arg);
   foreach (String arg in run.project.cc_args) {

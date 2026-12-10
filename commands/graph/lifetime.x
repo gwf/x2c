@@ -275,8 +275,8 @@ static int _lifetime_export_result(Lifetime &lifetime, Var value) {
 
 static int _lifetime_known_call(Compiler compiler, String name) {
   return name && (
-    name == "Scope_open" || name == "Scope_close" ||
-    name == "Scope_move" || name == "Context_open" ||
+    compiler.region_effect(name) in %((open scope) (close scope) (move)) ||
+    name == "Context_open" ||
     name == "Context_open_named" ||
     name == "Context_open_isolated" ||
     name == "Context_open_isolated_named" ||
@@ -606,7 +606,7 @@ static void _lifetime_statement(Lifetime &lifetime, Var value, int nested) {
       String name;
       project_call_target(
         lifetime.compiler, lifetime.definitions, cleanup, name, arguments);
-      if (name == "Scope_close")
+      if (name && lifetime.compiler.region_effect(name) == %(close scope))
         _lifetime_end_region(lifetime, _lifetime_scope_region(lifetime), 1);
       else if (name == "Context_close" && arguments &&
                arguments.len() > 1) {
@@ -644,16 +644,17 @@ static void _lifetime_statement(Lifetime &lifetime, Var value, int nested) {
       String name;
       project_call_target(
         lifetime.compiler, lifetime.definitions, expression, name, arguments);
-      if (name == "Scope_open") {
+      Var effect = name ? lifetime.compiler.region_effect(name) : void;
+      if (effect == %(open scope)) {
         int id = ++lifetime.next_region;
         lifetime.facts.regions[id] = %(region $id scope 0 1 0 none none);
         return;
       }
-      if (name == "Scope_close") {
+      if (effect == %(close scope)) {
         _lifetime_end_region(lifetime, _lifetime_scope_region(lifetime), 0);
         return;
       }
-      if (name == "Scope_move" && arguments && arguments.len() > 1) {
+      if (effect == %(move) && arguments && arguments.len() > 1) {
         int id = _lifetime_wrapped_allocation(lifetime, arguments[1]);
         _lifetime_transfer(lifetime, id);
         _lifetime_replace_return_fact(lifetime, arguments[1], %(other));

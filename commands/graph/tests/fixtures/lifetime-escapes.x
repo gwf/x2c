@@ -9,7 +9,7 @@ static char *lifetime_scope_alias(void) {
 }
 
 static char *lifetime_scope_deferred(void) {
-  Scope.open();
+  Scope.open_arena();
   defer Scope.close();
   return xcalloc(1, 16);
 }

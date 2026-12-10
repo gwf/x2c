@@ -73,8 +73,9 @@ test names containing `pop`.
 `x2c test` ships with normal compiler installations and is also available
 in checkout builds.
 
-`x2c test` finds `*_test.x`, `test_*.x`, and every `.x` file below a
-`tests/` directory. With no operands, it starts at the nearest `x2c.toml`
+`x2c test` finds `.x` and `.xp` files whose names start with `test_` or
+whose stems end in `_test`. It also finds both extensions below a `tests/`
+directory. With no operands, it starts at the nearest `x2c.toml`
 project directory, or the current directory when there is no manifest.
 Pass files or directories to select a smaller search. Matching `tests/`
 directories are inside the selected project or search root; an ancestor
@@ -84,8 +85,10 @@ named `tests` does not change discovery. Build directories under
 The command builds and runs each file through the matching compiler's
 `script` command. Each file is a complete program. The script command
 builds its local source includes. Package and x2c include directories come
-from the selected project target. Use `--manifest-path FILE` and
-`--target NAME` to select that configuration explicitly. The runner sets `X2C_CACHE_DIR`
+from the selected project target. The runner builds the target's prerequisite
+libraries and native modules, links the archives, and loads the modules during
+translation. Use `--manifest-path FILE` and `--target NAME` to select that
+configuration explicitly. The runner sets `X2C_CACHE_DIR`
 for each job to `.x2c-build/tests/`, so script builds stay there.
 
 For a direct invocation of a test that includes local source helpers, use

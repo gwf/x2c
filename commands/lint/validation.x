@@ -36,11 +36,6 @@ static const List validator_words = %(
   "well_formed"
 )
 
-static const List trust_boundaries = %(
-  "Ast.try_sequence" "Compiler.rebuild_protocols" "_transform_cast"
-  "_transform_defer_stmt" "_transform_return"
-)
-
 /* The causes `lib/error-macros.x` lists as never returning when this
    command is built. */
 static const SymbolSet shared_causes = nonreturning_causes
@@ -409,8 +404,7 @@ static int _partial(Lint l, int from, int to):
    default, outside the functions that trust external input. */
 static void _silent_guards(Lint l, List function, Map diagnostics):
   (String name, int start, int body, int to) = function
-  if name in trust_boundaries || name.startswith("_macro_sdk_") ||
-     l.path.endswith("src/collect/collect.x") && "artifact" in name:
+  if name == "Compiler.rebuild_protocols":
     return
   for (int at = start; at < to; at = l.next(at)):
     if !_if_header(l, at): continue
