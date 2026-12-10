@@ -13,6 +13,10 @@
   ],
   "inputs": [
     {
+      "path": "patches/edit-commands.patch",
+      "sha256": "b9d8626675ace87c30a7fcbbaad351348d249fa5e6c768b202bbe32a07f22c17"
+    },
+    {
       "path": "patches/table-row-state.patch",
       "sha256": "66b33b791c7516e57f2a40126a627cadeb859a13d4aebd17d9feaec7bcc05262"
     },
@@ -51,6 +55,15 @@
         "-p1",
         "-i",
         "{package}/patches/hover-help.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
+        "{package}/patches/edit-commands.patch"
       ]
     },
     {

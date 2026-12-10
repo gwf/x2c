@@ -1,0 +1,31 @@
+--- a/src/platform/cui_app_cocoa.m
++++ b/src/platform/cui_app_cocoa.m
+@@ -87,6 +87,19 @@
+     }
+ }
+
++/* An untitled NSWindow otherwise refuses keyboard focus and performClose:. */
++@interface CUIWindow : NSWindow
++@end
++@implementation CUIWindow
++- (BOOL)canBecomeKeyWindow { return YES; }
++- (BOOL)canBecomeMainWindow { return YES; }
++- (void)performClose:(id)sender {
++    if (self.styleMask & NSWindowStyleMaskTitled) { [super performClose:sender]; return; }
++    if (![self.delegate respondsToSelector:@selector(windowShouldClose:)] ||
++        [self.delegate windowShouldClose:self]) [self close];
++}
++@end
++
+ @interface CUIView : NSView <NSTextInputClient>
+ @property (nonatomic, assign) cui_app *app;
+ @property (nonatomic, strong) NSTrackingArea *tracking;
+@@ -334,7 +347,7 @@
+         NSWindowStyleMask style = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable;
+         if (!app->desc.fixed_size) style |= NSWindowStyleMaskResizable;
+         NSRect frame = NSMakeRect(0, 0, app->desc.width, app->desc.height);
+-        NSWindow *w = [[NSWindow alloc] initWithContentRect:frame styleMask:style backing:NSBackingStoreBuffered defer:NO];
++        NSWindow *w = [[CUIWindow alloc] initWithContentRect:frame styleMask:style backing:NSBackingStoreBuffered defer:NO];
+         w.releasedWhenClosed = NO;
+         w.title = [NSString stringWithUTF8String:app->title];
+         w.contentMinSize = NSMakeSize(app->desc.min_width, app->desc.min_height);

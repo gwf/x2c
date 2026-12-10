@@ -287,6 +287,59 @@ but this package keeps one unlocked table of the arrays it builds for
 Lists of Strings, shared by every `Ui` in the process, so it supports
 drawing on one thread only.
 
+
+## Standard application menus
+
+An application can install About, Settings and standard Edit commands independently
+of its packaging and storage. Cocoa uses the system menu bar. Linux and browser
+hosts draw the menu in the application layout. Use the application's display name
+and release version for About. Pass false when the app has no settings screen.
+
+```x2c
+import "x2cui" with App, AppMenu, Ui, TextField;
+
+int main(void) {
+  App app = auto App.open(title: "Notes", width: 640, height: 420);
+  auto AppMenu menu = AppMenu.open(app, "Notes", "1.0", true);
+  auto TextField text = TextField.new(2048);
+  bool settings = false;
+  while (menu.frame()) {
+    Ui ui = app.ui();
+    if (menu.draw()) settings = true;
+    ui.input("note", text, width: fill);
+    ui.dialog ("Settings", settings, width: 320)
+      if (ui.button("Done")) settings = false;
+  }
+  return 0;
+}
+```
+
+CUI text fields supply the enabled commands from their selection, edit history
+and writable state. A custom component identifies itself with
+`menu.target(component_id)` and sets the commands its current selection supports
+with `menu.enable(<copy>, selection_exists)`. The other Edit actions are
+`<cut>`, `<paste>`, `<undo>`, `<redo>` and `<select-all>`. Their delivery uses
+the same primary-modifier key events as the focused control's keyboard shortcuts.
+Use `menu.context("edit")` immediately after a field or canvas to present
+the same six actions on a secondary click. A custom control with a distinct
+command modifier can set `menu.custom_modifier(CUI_MOD_SUPER)` once.
+An application that tracks focused components refreshes the target and its
+availability after submitting the components in a frame.
+
+The browser bridge handles the canvas's copy, cut and paste events.
+Paste uses the event's plain text. In-window Paste can also request clipboard
+access from the browser. A denied request leaves the document unchanged.
+A browser host that only needs clipboard events can call
+`x2cui_install_browser_clipboard()` during startup. The ordinary CUI window
+then supplies the focused component. A browser host that opens an AppMenu
+gets these listeners automatically.
+
+On a resizable Cocoa window, `app.set_frameless(true)` removes the title bar.
+The upper six points drag the window. The window edges resize it and Window >
+Close or Command-W closes it through the existing close delegate. Pass false to
+restore the native style. An X11 window, browser canvas or fixed-size Cocoa
+window keeps its frame and returns false for a frameless request.
+
 ## Drawing without a window
 
 `Offscreen` draws frames with CUI's software renderer into pixels:

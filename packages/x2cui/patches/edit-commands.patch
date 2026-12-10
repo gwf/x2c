@@ -1,0 +1,165 @@
+--- a/include/cui/cui.h
++++ b/include/cui/cui.h
+@@ -356,6 +356,10 @@
+ /* True when a text field has keyboard focus (so the app should not treat
+  * typing as shortcuts). */
+ CUI_API bool cui_wants_keyboard(cui_ctx *ui);
++/* Available standard actions in the last submitted focused text control. */
++enum { CUI_EDIT_UNDO = 1, CUI_EDIT_REDO = 2, CUI_EDIT_CUT = 4, CUI_EDIT_COPY = 8,
++       CUI_EDIT_PASTE = 16, CUI_EDIT_SELECT_ALL = 32 };
++CUI_API unsigned cui_edit_commands(cui_ctx *ui);
+ CUI_API bool cui_wants_mouse(cui_ctx *ui);
+
+ /* ------------------------------------------------------------------------ */
+@@ -829,6 +833,8 @@
+ } cui_menu_opts;
+ CUI_API bool cui_menu_begin(cui_ctx *ui, const char *label, const cui_menu_opts *opts);
+ CUI_API void cui_menu_end(cui_ctx *ui);
++/* Opens the menu identified by label in the current ID scope. */
++CUI_API void cui_menu_open(cui_ctx *ui, const char *label);
+ /* Context menu: opens on right click over the previous component. */
+ CUI_API bool cui_context_menu_begin(cui_ctx *ui, const char *id);
+ CUI_API void cui_context_menu_end(cui_ctx *ui);
+@@ -844,6 +850,8 @@
+     float text_size;           /* the label's size in points, default the body size; the item grows to fit it */
+ } cui_menu_item_opts;
+ CUI_API bool cui_menu_item_ex(cui_ctx *ui, const char *label, const cui_menu_item_opts *opts);
++/* A command item leaves the keyboard focus with the content it acts on. */
++CUI_API bool cui_command_item(cui_ctx *ui, const char *label, const cui_menu_item_opts *opts);
+ CUI_API void cui_menu_separator(cui_ctx *ui);
+ CUI_API void cui_menu_label(cui_ctx *ui, const char *text);
+
+--- a/src/cui_internal.h
++++ b/src/cui_internal.h
+@@ -643,6 +643,8 @@
+     cui_id tree_last_clicked;
+     bool tree_clicked;
+     /* text editing */
++    cui_id edit_target;
++    unsigned edit_commands;
+     struct cui_edit_state *edit;   /* edit state of the focused text field */
+     cui_id tab_owner;              /* the focused control types Tab instead of moving focus (code editor); set every frame */
+     double caret_time;
+@@ -818,6 +820,7 @@
+     bool init;
+     bool show_password;
+ } cui_edit_state;
++void cui__edit_commands(cui_ctx *ui, cui_id id, cui_edit_state *e, bool copy, bool write, bool nonempty);
+ void cui__edit_attach(cui_ctx *ui, cui_id id, cui_edit_state *e);   /* once per state: the history is freed with it */
+ /* Snapshot before an edit. kind: 1 insert, 2 delete, 3 other; edits of the
+  * same kind at the caret within a second merge into one step. */
+--- a/src/cui_core.c
++++ b/src/cui_core.c
+@@ -795,12 +795,12 @@
+ /* Component requests commit against the complete submission. The routing
+  * query is used after end_frame or before components in the next frame. */
+ void cui_request_component_focus(cui_ctx *ui, cui_id id) { ui->component_input.focus_request = id; }
+-bool cui_component_has_input(cui_ctx *ui, cui_id id) {
+-    if (!id || !ui->window_focused || ui->focus != id || ui->component_input.focus_owner != id) return false;
++static bool cui__focused_target(cui_ctx *ui, cui_id id, bool component) {
++    if (!id || !ui->window_focused || ui->focus != id) return false;
+     int count = ui->in_frame ? ui->prev_focus_count : ui->focus_count;
+     const cui__focus_entry *order = ui->in_frame ? ui->prev_focus_order : ui->focus_order;
+     cui_modal_layer modal = ui->in_frame ? ui->prev_modal : ui->modal;
+-    for (int i = 0; i < count; i++) if (order[i].id == id && order[i].component_input) {
++    for (int i = 0; i < count; i++) if (order[i].id == id && (!component || order[i].component_input)) {
+         cui_id layer = order[i].layer;
+         if (modal.id && !cui__tab_layer_in_modal(ui, layer, modal.id)) return false;
+         int z = layer == modal.id ? modal.z : 0;
+@@ -811,6 +811,13 @@
+         return true;
+     }
+     return false;
++}
++
++bool cui_component_has_input(cui_ctx *ui, cui_id id) {
++    return ui->component_input.focus_owner == id && cui__focused_target(ui, id, true);
++}
++unsigned cui_edit_commands(cui_ctx *ui) {
++    return cui__focused_target(ui, ui->edit_target, false) ? ui->edit_commands : 0;
+ }
+
+ bool cui_input_repeated(cui_ctx *ui) { return ui->component_input.repeated; }
+--- a/src/cui_textedit.c
++++ b/src/cui_textedit.c
+@@ -415,6 +415,16 @@
+     if (c->prim && cui_key_pressed(ui, CUI_KEY_A)) { e->anchor = 0; e->cursor = len; c->moved = true; }
+ }
+
++void cui__edit_commands(cui_ctx *ui, cui_id id, cui_edit_state *e, bool copy, bool write, bool nonempty) {
++    unsigned actions = nonempty ? CUI_EDIT_SELECT_ALL : 0;
++    if (copy && ui->platform.set_clipboard) actions |= CUI_EDIT_COPY | (write ? CUI_EDIT_CUT : 0);
++    if (write && ui->platform.get_clipboard) actions |= CUI_EDIT_PASTE;
++    if (write && e->undo_pos > 0) actions |= CUI_EDIT_UNDO;
++    if (write && e->undo_pos + 1 < e->undo_count) actions |= CUI_EDIT_REDO;
++    ui->edit_target = id;
++    ui->edit_commands = actions;
++}
++
+ /* copy, cut and paste */
+ static void cui__edit_clipboard(cui__edit_frame *c) {
+     cui_ctx *ui = c->ui;
+@@ -588,6 +598,7 @@
+     if (c.edited) e->last_cursor = e->cursor;
+     if ((c.edited || c.moved) && !c.vertical) e->preferred_x = -1;
+
++    cui__edit_commands(ui, id, e, !password && e->cursor != e->anchor, !read_only, c.len > 0);
+     cui__edit_follow_caret(&c, &res);
+     return res;
+ }
+--- a/src/cui_editor.c
++++ b/src/cui_editor.c
+@@ -956,6 +956,9 @@
+         ui->caret_time = ui->time;
+         if (vmove == 0 && vpage == 0) st->pref_col = -1;
+     }
++    int copy_start = e->anchor, copy_end = e->cursor;
++    if (copy_start == copy_end) cui__ed_line_at(E, copy_start, &copy_start, &copy_end);
++    cui__edit_commands(ui, f->lid, e, copy_start != copy_end, !E->ro, E->len > 0);
+     if (!E->ro && !st->tab_free) ui->tab_owner = f->lid;
+ }
+
+--- a/src/cui_overlay.c
++++ b/src/cui_overlay.c
+@@ -205,6 +205,9 @@
+ }
+
+ void cui_menu_end(cui_ctx *ui) { cui__popup_end(ui); }
++void cui_menu_open(cui_ctx *ui, const char *label) {
++    cui__popup_set(ui, cui_make_id(ui, label) ^ 0x3E40u, true);
++}
+
+ bool cui_context_menu_begin(cui_ctx *ui, const char *id) {
+     cui_id pid = cui_make_id(ui, id) ^ 0xC7Cu;
+@@ -223,7 +226,7 @@
+
+ typedef struct { float hover; } cui__item_state;
+
+-bool cui_menu_item_ex(cui_ctx *ui, const char *label, const cui_menu_item_opts *o) {
++static bool cui__menu_item(cui_ctx *ui, const char *label, const cui_menu_item_opts *o, int flags) {
+     cui_menu_item_opts d;
+     memset(&d, 0, sizeof d);
+     if (!o) o = &d;
+@@ -234,7 +237,7 @@
+     cui_id id = cui_make_id(ui, label);
+     bool disabled = o->disabled || cui_is_disabled(ui);
+     cui_push_disabled(ui, o->disabled);
+-    cui_interact r = cui__interact(ui, id, 0);
++    cui_interact r = cui__interact(ui, id, flags);
+     cui_pop_disabled(ui);
+     if (r.hovered && nav && (ui->mx != ui->pmx || ui->my != ui->pmy || !nav->keyboard)) { nav->highlight = index; nav->keyboard = false; }
+     bool hl = nav && nav->highlight == index && !disabled;
+@@ -273,6 +276,13 @@
+         ui->kpressed[CUI_KEY_ENTER] = 0;
+     }
+     return chosen;
++}
++
++bool cui_menu_item_ex(cui_ctx *ui, const char *label, const cui_menu_item_opts *o) {
++    return cui__menu_item(ui, label, o, 0);
++}
++bool cui_command_item(cui_ctx *ui, const char *label, const cui_menu_item_opts *o) {
++    return cui__menu_item(ui, label, o, CUI_IF_KEEP_FOCUS);
+ }
+
+ void cui_menu_separator(cui_ctx *ui) {

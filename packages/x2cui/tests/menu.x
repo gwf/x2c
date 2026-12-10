@@ -1,0 +1,78 @@
+/* Hidden-window consumer of the menus, focused selection and frame APIs. */
+import "x2cui" with App, AppMenu, AppExit, AppExitRequest, Ui, TextField;
+#include <assert.h>
+#include <string.h>
+
+#ifdef __APPLE__
+bool menu_test_items(const char *name, bool present);
+bool menu_test_borderless(void *native, bool expected);
+void menu_test_close(void *native);
+#endif
+
+static char copied[128];
+static void copy_text(void *user, const char *bytes) {
+  (void)user;
+  snprintf(copied, sizeof copied, "%s", bytes);
+}
+static const char *paste_text(void *user) { (void)user; return "Replacement"; }
+
+static void field_frame(AppMenu menu, Ui ui, TextField text, bool secret) {
+  assert(menu.frame());
+  ui.input("text", text, autofocus: true, password: secret, width: fill);
+  ui.end_frame();
+}
+
+int main(void) {
+  App app = auto App.open(title: "Test", hidden: true, continuous: true, renderer: software);
+  Ui ui = app.ui();
+  cui_platform_iface local = {.set_clipboard = copy_text, .get_clipboard = paste_text};
+  cui_set_platform(ui, &local);
+  cui_input_focus(ui, true);
+  auto TextField text = TextField.of("Sample", 80);
+  auto AppMenu menu = AppMenu.open(app, "Menu Test", "1.2.3", true);
+#ifdef __APPLE__
+  assert(menu_test_items("Menu Test", true));
+#endif
+  field_frame(menu, ui, text, false);
+  field_frame(menu, ui, text, false);
+  // Collapse any initial selection, then select all through the menu.
+  ui.input_key(end, true, 0);
+  ui.input_key(end, false, 0);
+  field_frame(menu, ui, text, false);
+  assert(!menu.enabled(<copy>) && !menu.invoke(<cut>));
+  assert(menu.invoke(<select-all>));
+  field_frame(menu, ui, text, false);
+  assert(menu.enabled(<copy>) && menu.invoke(<copy>));
+  field_frame(menu, ui, text, false);
+  assert(!strcmp(copied, "Sample"));
+  field_frame(menu, ui, text, true);
+  assert(!menu.enabled(<copy>) && !menu.enabled(<cut>));
+  field_frame(menu, ui, text, false);
+  assert(menu.invoke(<paste>));
+  field_frame(menu, ui, text, false);
+  assert(!strcmp(text.buffer, "Replacement"));
+  assert(menu.enabled(<undo>));
+  cui_input_focus(ui, false);
+  assert(!menu.enabled(<copy>) && !menu.enabled(<paste>));
+  menu.close();
+  menu = NULL;
+#ifdef __APPLE__
+  assert(menu_test_items("Menu Test", false));
+  AppExit exit = AppExit.new(app);
+  void *native = cui_app_native_window(app);
+  assert(app.set_frameless(true));
+  assert(menu_test_borderless(native, true));
+  cui_app_set_size(app, 510, 360);
+  assert(cui_app_size(app).x == 510 && cui_app_size(app).y == 360);
+  menu_test_close(native);
+  AppExitRequest request;
+  assert(exit.pending(&request) && request.kind == <close>);
+  assert(exit.respond(request.id, <cancel>));
+  assert(app.set_frameless(false));
+  assert(menu_test_borderless(native, false));
+  exit.close();
+#else
+  assert(!app.set_frameless(true));
+#endif
+  return 0;
+}

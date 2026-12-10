@@ -1,0 +1,144 @@
+#ifdef __EMSCRIPTEN__
+#include "x2cui-menu-platform.h"
+#include <emscripten.h>
+#include <SDL.h>
+#include <stdlib.h>
+
+/* The browser's paste payload supplies SDL's local clipboard. Both CUI
+   fields and custom components then take their ordinary Paste action. */
+EMSCRIPTEN_KEEPALIVE
+int x2cui_browser_edit(x2cui_app_menu *menu, int action, char *text, cui_id target, bool physical_key) {
+    cui_ctx *ui = cui_app_ui(menu ? menu->app : NULL);
+    bool enabled = ui && (!menu || x2cui_action_enabled(menu, action));
+    // A custom component interprets its own physical keys. Only a menu
+    // invocation substitutes the configured command modifier.
+    if (physical_key && action != X2CUI_SETTINGS && menu && ui &&
+        cui_component_has_input(ui, menu->target)) enabled = false;
+    if (target && ui && target != cui_focused_id(ui)) enabled = false;
+    if (action == X2CUI_PASTE && enabled)
+        enabled = text && SDL_SetClipboardText(text) == 0;
+    free(text);
+    if (!enabled) return 0;
+    if (action == X2CUI_SETTINGS) return menu && x2cui_action_perform(menu, action);
+    x2cui_edit_send(menu, ui, action);
+    return 1;
+}
+
+EM_JS(void, x2cui_browser_attach, (x2cui_app_menu *menu, int cut, int copy, int paste,
+         int undo, int redo, int select_all, int settings), {
+    const canvas = Module.canvas;
+    if (!canvas || typeof document === 'undefined') return;
+    const previous = Module['x2cuiClipboard'];
+    if (previous) {
+        if (menu) previous.menu = menu;
+        return;
+    }
+    const controller = new AbortController();
+    const options = {capture: true, signal: controller.signal};
+    const state = {menu, controller};
+    Module['x2cuiClipboard'] = state;
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+    const act = (action, text, target = 0, physicalKey = 0) => {
+        const ptr = text === undefined ? 0 : stringToNewUTF8(text);
+        return _x2cui_browser_edit(state.menu, action, BigInt(ptr), target, physicalKey);
+    };
+    const handledKeys = new Set();
+    canvas.addEventListener('keydown', event => {
+        if (event.altKey || event.metaKey === event.ctrlKey || (mac ? !event.metaKey : !event.ctrlKey)) return;
+        if (!event.shiftKey && ['KeyC', 'KeyX', 'KeyV'].includes(event.code)) {
+            event.stopPropagation();
+            return;
+        }
+        if (!state.menu) return;
+        let action;
+        if (event.code === 'KeyZ') action = event.shiftKey ? redo : undo;
+        if (!event.shiftKey && event.code === 'KeyA') action = select_all;
+        if (!event.shiftKey && event.code === 'Comma') action = settings;
+        if (!event.shiftKey && !mac && event.code === 'KeyY') action = redo;
+        if (action !== undefined && act(action, undefined, 0, 1)) {
+            event.preventDefault();
+            event.stopPropagation();
+            handledKeys.add(event.code);
+        }
+    }, options);
+    canvas.addEventListener('keyup', event => {
+        if (handledKeys.delete(event.code)) event.stopPropagation();
+    }, options);
+    state.mac = mac;
+    state.paste = (text, target) => act(paste, text, target);
+    for (const [type, action] of [['cut', cut], ['copy', copy], ['paste', paste]]) {
+        canvas.addEventListener(type, event => {
+            if (!event.clipboardData) return;
+            state.event = event;
+            try {
+                const text = type === 'paste' ? event.clipboardData.getData('text/plain') : undefined;
+                if (act(action, text)) event.preventDefault();
+            } finally { delete state.event; }
+        }, options);
+    }
+});
+
+EM_JS(void, x2cui_browser_detach, (x2cui_app_menu *menu), {
+    const state = Module['x2cuiClipboard'];
+    if (state && state.menu === menu) {
+        state.controller.abort();
+        delete Module['x2cuiClipboard'];
+    }
+});
+
+/* Called by CUI's SDL clipboard hook after a field or custom selection
+   provides its text. A deferred input route can finish after the DOM event. */
+EM_JS(void, x2cui_web_clipboard_write, (const char *bytes), {
+    const state = Module['x2cuiClipboard'];
+    if (!state) return;
+    const text = UTF8ToString(Number(bytes));
+    if (state.event && state.event.type !== 'paste') {
+        state.event.clipboardData.setData('text/plain', text);
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(error => console.warn('Copy failed:', error.name));
+    }
+});
+
+EM_JS(int, x2cui_browser_request_paste, (x2cui_app_menu *menu, cui_id target), {
+    const state = Module['x2cuiClipboard'];
+    if (!state || state.menu !== menu) return 0;
+    if (!navigator.clipboard) {
+        console.warn('Paste using the browser Paste command.');
+        return 1;
+    }
+    navigator.clipboard.readText().then(text => {
+        if (Module['x2cuiClipboard'] === state) state.paste(text, target);
+    }).catch(error => console.warn('Paste failed:', error.name));
+    return 1;
+});
+
+/* A browser host can adopt clipboard events independently of an AppMenu.
+   Its ordinary running CUI window supplies the focused component. */
+void x2cui_install_browser_clipboard(void) {
+    x2cui_browser_attach(NULL, X2CUI_CUT, X2CUI_COPY, X2CUI_PASTE,
+                         X2CUI_UNDO, X2CUI_REDO, X2CUI_SELECT_ALL, X2CUI_SETTINGS);
+}
+EM_JS(int, x2cui_browser_mac, (void), {
+    return !!(Module['x2cuiClipboard'] && Module['x2cuiClipboard'].mac);
+});
+
+const char *x2cui_menu_shortcut_label(x2cui_app_menu *menu, int action) {
+    if (x2cui_browser_mac()) {
+        static const char *const labels[] = {
+            "", "Cmd ,", "Cmd Z", "Cmd Shift Z", "Cmd X", "Cmd C", "Cmd V", "Cmd A"
+        };
+        return labels[action];
+    }
+    cui_key_combo combo = x2cui_action_shortcut(action);
+    if (menu->custom_modifier && menu->available_target == menu->target)
+        combo.mods = menu->custom_modifier | (combo.mods & CUI_MOD_SHIFT);
+    return cui_shortcut_label(cui_app_ui(menu->app), combo);
+}
+
+void x2cui_menu_attach(x2cui_app_menu *menu) {
+    x2cui_browser_attach(menu, X2CUI_CUT, X2CUI_COPY, X2CUI_PASTE,
+                         X2CUI_UNDO, X2CUI_REDO, X2CUI_SELECT_ALL, X2CUI_SETTINGS);
+}
+void x2cui_menu_detach(x2cui_app_menu *menu) { x2cui_browser_detach(menu); }
+bool x2cui_menu_system_paste(x2cui_app_menu *menu) { return menu->available_target && x2cui_browser_request_paste(menu, menu->available_target); }
+#endif

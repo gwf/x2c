@@ -28,6 +28,13 @@ display. The existing lazy tooltip state gains one 256-byte text buffer plus
 anchor, layer, frame, and flag fields; no per-widget allocation is added.
 Defaults, tooltip timing, and appearance remain unchanged.
 
+Every profile applies `patches/edit-commands.patch`. It publishes the enabled
+Edit commands for the focused built-in field and opens an existing menu by label.
+A private Cocoa window subclass in `patches/frameless-cocoa.patch` permits
+a borderless window to take focus and forwards its Close action to the delegate.
+The browser's `patches/web-clipboard.patch` sends text from the SDL clipboard
+hook to x2cui when a host has attached its browser clipboard bridge.
+
 The browser profile applies `patches/web-opengl-es.patch`; see
 [Browser](#browser).
 

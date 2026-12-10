@@ -1,0 +1,16 @@
+--- a/src/platform/cui_app_sdl2.c
++++ b/src/platform/cui_app_sdl2.c
+@@ -28,7 +28,12 @@
+     s->cursor = c;
+     if (s->cursors[c]) SDL_SetCursor(s->cursors[c]);
+ }
+-static void cui__sdl_set_clip(void *user, const char *utf8) { (void)user; SDL_SetClipboardText(utf8); }
++extern void x2cui_web_clipboard_write(const char *text) __attribute__((weak));
++static void cui__sdl_set_clip(void *user, const char *utf8) {
++    (void)user;
++    if (SDL_SetClipboardText(utf8) == 0 && x2cui_web_clipboard_write)
++        x2cui_web_clipboard_write(utf8);
++}
+ static const char *cui__sdl_get_clip(void *user) {
+     cui_app *app = user;
+     char *t = SDL_GetClipboardText();

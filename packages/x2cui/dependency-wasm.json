@@ -13,12 +13,20 @@
   ],
   "inputs": [
     {
+      "path": "patches/edit-commands.patch",
+      "sha256": "b9d8626675ace87c30a7fcbbaad351348d249fa5e6c768b202bbe32a07f22c17"
+    },
+    {
       "path": "patches/table-row-state.patch",
       "sha256": "66b33b791c7516e57f2a40126a627cadeb859a13d4aebd17d9feaec7bcc05262"
     },
     {
       "path": "patches/web-opengl-es.patch",
       "sha256": "95ff8af9bf064fd90e859957ce6339330788036c75e5ab17431b55bb7eb01cdc"
+    },
+    {
+      "path": "patches/web-clipboard.patch",
+      "sha256": "4783d6da0d46b8bc6734c13c3d3de8e96f91d869e5cc80b879411e97f67ef016"
     },
     {
       "path": "patches/slanted-text.patch",
@@ -54,6 +62,15 @@
         "patch",
         "-p1",
         "-i",
+        "{package}/patches/web-clipboard.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
         "{package}/patches/hover-help.patch"
       ]
     },
@@ -64,6 +81,15 @@
         "-p1",
         "-i",
         "{package}/patches/slanted-text.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
+        "{package}/patches/edit-commands.patch"
       ]
     },
     {
