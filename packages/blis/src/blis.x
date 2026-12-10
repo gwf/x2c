@@ -23,7 +23,6 @@ protocol Blis(T) {
 protocol Blis(BlisObject);
 
 $cleanup.by(BlisObject, free);
-$region.effect(BlisObject.cleanup, %(summary 0 ()));
 
 
 #include <math.h>
@@ -339,7 +338,7 @@ BlisObject BlisObject.free(BlisObject object) {
   object.released = 1;
   return NULL;
 }
-$region.effect(BlisObject.free, %(summary 0 ()));
+$region.effect(BlisObject.free, %(free));
 
 int BlisObject.rows(BlisObject object) {
   _blis_live(object, "rows");

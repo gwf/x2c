@@ -27,7 +27,6 @@ typedef enum RegexpLisp {
 } RegexpLisp;
 
 $cleanup.by(Regexp, free);
-$region.effect(Regexp.cleanup, %(summary 0 ()));
 
 
 #include <ctype.h>
@@ -167,7 +166,7 @@ Regexp Regexp.free(Regexp regexp) {
   }
   return NULL;
 }
-$region.effect(Regexp.free, %(summary 0 ()));
+$region.effect(Regexp.free, %(free));
 
 String Regexp.pattern(Regexp regexp) {
   _regexp_live(regexp, "pattern");

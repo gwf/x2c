@@ -222,7 +222,8 @@ static List _bind_form(Compiler c, List input, Symbol context, int pending) {
       return _bind_decl_recipe(c, callback, args);
     case %(default-forward ?own ?base ?name *form) if (unit):
       return %(declaration-forward $own $base $name $form $(c.source_private));
-    case %(default ?function) if (unit): return _bind_default(c, function);
+    case %(default ?function *contracts) if (unit):
+      return _bind_default(c, function, contracts);
     case %(declaration-function
              (declare ?type (bindings ?decl)) ?body ?stack ?self) if (unit):
       return _bind_collected_function(c, input, type, decl, body, stack, self);

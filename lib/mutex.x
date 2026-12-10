@@ -117,4 +117,3 @@ void Mutex.free(Mutex mutex) {
 
 $region.effect(Mutex.new, %(alloc));
 $region.effect(Mutex.free, %(free));
-$region.effect(Mutex.cleanup, %(free));

@@ -501,7 +501,11 @@ static List _cleanup(Shape &s, List release) {
   List freed = $!{ value.free(); };
   List cleanup_method = _default(
     owner, "cleanup", %(void), $(parameter), $(freed));
-  return %($free_method $cleanup_method
+  List effect = %(expr ("List") (cons $($!Symbol{ <free> }) (nil)));
+  List free_target = $!( $(x2c_ident(owner + "_free")) );
+  List cleanup_target = $!( $(x2c_ident(owner + "_cleanup")) );
+  return %((@free_method (region-effect $free_target $effect))
+    (@cleanup_method (region-effect $cleanup_target $effect))
     (adopt ("Cleanup") ($owner) external $(s.location)));
 }
 

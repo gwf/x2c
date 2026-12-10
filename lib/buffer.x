@@ -30,7 +30,6 @@ typedef struct Buffer {
 } *Buffer;
 
 $cleanup.by(Buffer, free);
-$region.effect(Buffer.cleanup, %(free));
 
 #include "exception.x"
 #include "scope/scope.x"

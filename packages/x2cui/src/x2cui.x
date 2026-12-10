@@ -108,9 +108,7 @@ typedef enum ViewLisp {
 #include "x2cui-containers.x"
 
 $cleanup.by(App, close);
-$region.effect(App.cleanup, %(free));
 $cleanup.by(Offscreen, close);
-$region.effect(Offscreen.cleanup, %(free));
 
 #include <stdlib.h>
 #include <string.h>

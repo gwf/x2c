@@ -124,6 +124,7 @@ void MatchPlan.free(MatchPlan plan) {
 }
 
 $cleanup.by(MatchPlan, free);
+$region.effect(MatchPlan.free, %(free));
 
 /* Lowers the normalized pattern and freezes an exact-sized program in the
    caller's scope. The builder interns the layout's binders first, so its

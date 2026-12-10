@@ -368,8 +368,6 @@ void x2c_block_bad_arg(Symbol action) {
   raise %(bad-arg (operation $operation));
 }
 
-$region.effect(Block.cleanup, %(free));
-$region.effect(Bytes.cleanup, %(free));
 $region.effect(Block.new, %(alloc));
 $region.effect(Bytes.new, %(alloc));
 $region.effect(Bytes.free, %(free));

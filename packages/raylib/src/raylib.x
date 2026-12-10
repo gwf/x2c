@@ -369,7 +369,7 @@ $region.effect(ImagePixels.image, %(summary 0 ()));
 
 /** Releases the native pixel buffer; idempotent, and returns NULL. */
 ImagePixels ImagePixels.free(ImagePixels pixels);
-$region.effect(ImagePixels.free, %(summary 0 ()));
+$region.effect(ImagePixels.free, %(free));
 
 /** Returns the width `text` occupies in the default font at `size`. */
 int RaylibText.width(String text, int size);
@@ -404,16 +404,13 @@ $region.effect(RaylibWindow.native, %(summary 0 ((0 return))));
 
 /** Closes the window and its texture; idempotent, and returns NULL. */
 RaylibWindow RaylibWindow.close(RaylibWindow window);
-$region.effect(RaylibWindow.close, %(summary 0 ()));
+$region.effect(RaylibWindow.close, %(free));
 
 protocol ImagePixelIndex(ImagePixels);
 
 $cleanup.by(ImagePixels, free);
-$region.effect(ImagePixels.cleanup, %(summary 0 ()));
 $cleanup.by(RaylibWindow, close);
-$region.effect(RaylibWindow.cleanup, %(summary 0 ()));
 $cleanup.by(Image, free);
-$region.effect(Image.cleanup, %(free));
 
 
 #include <stdio.h>

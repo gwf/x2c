@@ -41,6 +41,7 @@ $cleanup.by(FeedParser, close);
 
 /** Calls `feed_item_free` on this handle. */
 inline void FeedItem.free(FeedItem f) => feed_item_free(f);
+$region.effect(FeedItem.free, %(free));
 
 /** Calls `feed_item_parser` on this handle. */
 inline FeedParser FeedItem.parser(FeedItem f) => feed_item_parser(f);
@@ -52,6 +53,7 @@ inline const char *FeedItem.title(FeedItem f) => feed_item_title(f);
 
 /** Calls `feed_close` on this handle. */
 inline void FeedParser.close(FeedParser f) => feed_close(f);
+$region.effect(FeedParser.close, %(free));
 
 /** Calls `feed_count` on this handle. */
 inline int FeedParser.count(FeedParser f) => feed_count(f);

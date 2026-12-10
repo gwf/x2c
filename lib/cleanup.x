@@ -12,4 +12,5 @@ macro Unit $cleanup.by(Type $type, Name $release) {
   /** Ends the owned lifetime when a managed local leaves its block. */
   void $type.cleanup($type value) { value.$release(); }
   protocol Cleanup($type);
+  $region.effect($type.cleanup, %(free));
 }

@@ -64,7 +64,6 @@ protocol Iter(JsonArray);
 protocol Iter(JsonObject);
 
 $cleanup.by(JsonDocument, free);
-$region.effect(JsonDocument.cleanup, %(summary 0 ()));
 
 
 #include "meta.x"
@@ -619,7 +618,7 @@ $region.effect(JsonDocument.parse_opts, %(alloc));
 $region.effect(JsonDocument.parse, %(alloc));
 $region.effect(JsonDocument.read_file_opts, %(alloc));
 $region.effect(JsonDocument.read_file, %(alloc));
-$region.effect(JsonDocument.free, %(summary 0 ()));
+$region.effect(JsonDocument.free, %(free));
 
 yyjson_val *JsonValue.native(JsonValue value) {
   _json_value_live(value, "native");

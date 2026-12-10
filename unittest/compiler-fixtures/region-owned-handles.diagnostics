@@ -1,0 +1,38 @@
+unittest/compiler-fixtures/region-owned-handles.x:14:3: region: 'file' can outlive the region it was allocated in when returned
+    return file;
+    ^^^^^^
+  note: region opened at line 13
+
+unittest/compiler-fixtures/region-owned-handles.x:18:3: region: 'chan' can outlive the region it was allocated in when returned
+    return chan;
+    ^^^^^^
+  note: region opened at line 17
+
+unittest/compiler-fixtures/region-owned-handles.x:22:3: region: 'lisp' can outlive the region it was allocated in when returned
+    return lisp;
+    ^^^^^^
+  note: region opened at line 21
+
+unittest/compiler-fixtures/region-owned-handles.x:26:3: region: 'handle' can outlive the region it was allocated in when returned
+    return handle;
+    ^^^^^^
+  note: region opened at line 25
+
+unittest/compiler-fixtures/region-owned-handles.x:30:3: region: 'cell' can outlive the region it was allocated in when returned
+    return cell;
+    ^^^^^^
+  note: region opened at line 29
+
+unittest/compiler-fixtures/region-owned-handles.x:34:3: region: 'resource' can outlive the region it was allocated in when returned
+    return resource;
+    ^^^^^^
+  note: region opened at line 33
+
+unittest/compiler-fixtures/region-owned-handles.x:39:3: after-free: 'h' is used after it was freed
+    return h.native();
+    ^^^^^^
+
+unittest/compiler-fixtures/region-owned-handles.x:44:3: after-free: 'r' is used after it was freed
+    return r.value;
+    ^^^^^^
+

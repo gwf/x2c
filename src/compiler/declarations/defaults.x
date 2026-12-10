@@ -123,10 +123,14 @@ static List _select_rows(Defaults &d, List rows) {
   Compiler c = d.c;
   Array selected = [];
   foreach (List row in rows) {
-    if (row ~= %(declaration-default ?function ?construction ?privacy)) {
+    if (row ~= %(declaration-default ?function ?construction ?privacy *contracts)) {
       with (c.macro_stack = construction, c.source_private = privacy) {
         Var syntax = _unless_taken(d, function);
-        if (syntax is not void) selected.push(_bind_default(c, syntax));
+        if (syntax is not void) {
+          selected.push(_bind_default(c, syntax));
+          foreach (List contract in contracts)
+            selected.push(c.bind_syntax(contract, <unit>, NULL));
+        }
       }
       continue;
     }

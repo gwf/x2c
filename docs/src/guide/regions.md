@@ -109,13 +109,23 @@ cover:
   of storage it can see is not from a Scope allocator: a literal, the
   function's own storage, or a pooled value;
 - `Context` regions, which are not modeled;
-- Initializer `auto` and `defer` cleanups other than the runtime's own `Array`, `Map`,
-  `Block`, `Bytes`, `Buffer`, `Context`, and `Scope` cleanups;
+- Initializer `auto` and deferred cleanup calls whose targets have no
+  declared release contract;
 - a release inside a branch, which leaves the region open for the
   statements after that branch.
 
 Each of these can produce a dangling pointer with no warning. A program
 without warnings is not proven memory safe.
+
+A declared result borrow can also warn when a local consumes the result.
+For example, a prepared SQLite statement borrows its database. The pass
+checks the borrow against the statement's allocating Scope before it sees
+the statement's own initializer cleanup. It can report an escape when both
+handles use initializer `auto` and the statement is released first.
+
+Declaration `auto` reads its variable at exit. After code transfers the
+value to another local and clears the managed variable, the pass can still
+report the returned local as an escape.
 
 ## Cross-unit contracts (`$region.effect`)
 

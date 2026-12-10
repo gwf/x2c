@@ -182,6 +182,8 @@ static void _method_groups(Survey s, Buffer out) {
     out.printf(
       "\n/** Calls `%s` on this handle. */\n%s\n", function,
       _method(s, c_type, row[1], function, row[3], row[4]));
+    if (s.releases[c_type] == row[1])
+      out.printf("$region.effect(%s.%s, %%(free));\n", s.handles[c_type], row[1]);
   }
   out.write("\n#ifdef __GNUC__\n#pragma GCC diagnostic pop\n#endif\n\n");
 }

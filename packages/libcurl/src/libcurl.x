@@ -22,11 +22,8 @@ typedef enum CurlLisp {
 } CurlLisp;
 
 $cleanup.by(CurlEasy, free);
-$region.effect(CurlEasy.cleanup, %(summary 0 ()));
 $cleanup.by(CurlResponse, free);
-$region.effect(CurlResponse.cleanup, %(summary 0 ()));
 $cleanup.by(CurlBatch, free);
-$region.effect(CurlBatch.cleanup, %(summary 0 ()));
 
 
 #include <limits.h>
@@ -401,7 +398,7 @@ CurlEasy CurlEasy.free(CurlEasy easy) {
   }
   return NULL;
 }
-$region.effect(CurlEasy.free, %(summary 0 ()));
+$region.effect(CurlEasy.free, %(free));
 
 CurlEasy CurlEasy.timeouts(CurlEasy easy, long connect_ms, long total_ms) {
   if (!easy || !easy.native || connect_ms <= 0 || total_ms <= 0) {
@@ -729,7 +726,7 @@ CurlBatch CurlBatch.free(CurlBatch batch) {
   batch.released = 1;
   return NULL;
 }
-$region.effect(CurlBatch.free, %(summary 0 ()));
+$region.effect(CurlBatch.free, %(free));
 
 static void _curl_batch_live(CurlBatch batch, String operation) {
   if (batch && !batch.released) return;
@@ -889,7 +886,7 @@ CurlResponse CurlResponse.free(CurlResponse response) {
   response.released = 1;
   return NULL;
 }
-$region.effect(CurlResponse.free, %(summary 0 ()));
+$region.effect(CurlResponse.free, %(free));
 
 long CurlResponse.response_code(CurlResponse response) {
   _curl_response_live(response, "response_code");

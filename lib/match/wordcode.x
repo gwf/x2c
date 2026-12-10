@@ -427,6 +427,7 @@ void MachineBuilder.free(MachineBuilder &b) => b.drop();
 
 /** Cleanup's value receiver releases the same shallow backing arrays. */
 inline void MachineBuilder.cleanup(MachineBuilder b) => b.drop();
+$region.effect(MachineBuilder.cleanup, %(free));
 
 /** Free the mutable arrays. Any builder view becomes invalid; constant and
    binder pointees are not freed.
