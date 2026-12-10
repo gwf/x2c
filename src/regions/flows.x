@@ -182,7 +182,7 @@ module void _warn(
   List @notes) {
   if (Compiler.generated_scope(Ast.binding_spelling(binding))) {
     String note = w.c.macro_local_note(binding);
-    if (note) notes = notes.append($(note));
+    if (note) notes = notes ? notes.append($(%"($note)")) : $(note);
   }
   w.warnings.push(
     w.audit ? $(w.function, code, origin, message, notes)
