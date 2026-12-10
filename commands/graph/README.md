@@ -180,7 +180,8 @@ count of the unit, including every member file of a module unit.
 `source_order` is the one-based order of parsed functions in the unit; the
 synthetic top-level caller uses zero.
 `source_name` is the name as written in source: an x2c method stays
-`Owner.member`, and a file-private static keeps no file prefix. `emitted_name`
+`Owner.member`, and a file-private static keeps no file prefix. A private helper
+without a source spelling has the source name `<generated>`. `emitted_name`
 is its resolved C name. `visibility` is the storage tier, described under
 "Module blocks" in `docs/src/reference/language.md`:
 

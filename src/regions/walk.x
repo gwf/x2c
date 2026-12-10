@@ -1,22 +1,23 @@
 /*  walk.x -- statement and expression lifetime effects */
 
 static macro Stmt $warn.region_bad_free(
-  Expr $w, Expr $site, Expr $op, Expr $subject) =>
+  Expr $w, Expr $site, Expr $binding, Expr $op, Expr $subject) =>
   _warn(
-    $w, <bad-free>, $site,
+    $w, <bad-free>, $site, $binding,
     %"$($op) is given $($subject), which no Scope allocator returned",
     "only Scope.malloc, calloc, memdup, and realloc storage can be",
     "freed or reallocated");
 
-static macro Stmt $warn.region_read_ended(Expr $w, Expr $site, Expr $name) =>
+static macro Stmt $warn.region_read_ended(Expr $w, Expr $site, Expr $binding) =>
   _warn(
-    $w, <region>, $site,
-    %"'$($name)' is read after its owning region ended");
+    $w, <region>, $site, $binding,
+    %"$(_local_name($w, $binding)) is read after its owning region ended");
 
 static macro Stmt $warn.region_after_free(
-  Expr $w, Expr $site, Expr $name, Expr $ended) =>
+  Expr $w, Expr $site, Expr $binding, Expr $ended) =>
   _warn(
-    $w, <after-free>, $site, %"'$($name)' is used after $($ended)");
+    $w, <after-free>, $site, $binding,
+    %"$(_local_name($w, $binding)) is used after $($ended)");
 
 static alias reason_moved to "Scope.realloc moved it";
 static alias reason_freed to "it was freed";
@@ -406,7 +407,7 @@ static void _end(Walk &w, Var argument, String op, Symbol how) {
       (storage.region == w.frame || storage.born == 2)))) {
     String subject = literal ? "a literal"
                              : _subject(w, argument, named, storage);
-    $warn.region_bad_free(w, w.origin, op, subject);
+    $warn.region_bad_free(w, w.origin, named, op, subject);
   }
   Fact fact = _fact_of(w, argument, NULL);
   if (!fact || fact.depth != w.depth) return;
@@ -474,14 +475,12 @@ static void _scan_ident(Walk &w, Var binding) {
   if ((w.audit || w.strict) &&
       (_closed(fact.region) || _closed(fact.other) ||
        (cleanup && cleanup.closed))) {
-    String name = Ast.binding_spelling(binding);
-    $warn.region_read_ended(w, w.origin, name);
+    $warn.region_read_ended(w, w.origin, binding);
     return;
   }
   if (!fact.dead) return;
-  String name = Ast.binding_spelling(binding);
   String ended = fact.dead == <moved> ? reason_moved : reason_freed;
-  $warn.region_after_free(w, w.origin, name, ended);
+  $warn.region_after_free(w, w.origin, binding, ended);
   fact.dead = 0;
 }
 

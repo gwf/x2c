@@ -107,18 +107,11 @@ static List _parameter_names(Compiler c, List modifiers) {
   Array names = [];
   if (modifiers ~= %((fnmod (params *parameters)) *))
     foreach (List parameter in parameters)
-      if (parameter ~= %(param ? (bind ?binding ?)))
-        names.push(_parameter_name(c, binding));
+      if (parameter ~= %(param ? (bind ?binding ?))) {
+        String name = c.source_binding_name(binding);
+        names.push(name ? name : "");
+      }
   return names.list_free();
-}
-
-/* A parameter's source spelling, or "" for an unnamed parameter. */
-static String _parameter_name(Compiler c, List binding) {
-  String name = Ast.binding_spelling(binding);
-  Var spelling;
-  Map facts = c.semantic_binding_facts();
-  if (facts.try_get(%(source-spelling $binding), spelling)) name = spelling;
-  return name ? name : "";
 }
 
 static void _print_function(Compiler c, Token tokens, List row) {

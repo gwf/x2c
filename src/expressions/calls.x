@@ -271,7 +271,7 @@ static List _method(CallSite &k, List receiver, List field) {
   List resolution = _lookup(k);
   /* A template's receiver may get its type only where the template
      expands, and a method-form macro of that type then takes the call. */
-  if (k.c.macro_stack && !k.c.macro_holes) {
+  if ((k.c.macro_stack || k.c.active_rewrites) && !k.c.macro_holes) {
     List macro =
       k.c.bind_method_macro(k.receiver, k.method, k.supplied, k.owner);
     if (macro) return macro;

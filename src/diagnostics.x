@@ -239,15 +239,32 @@ String Compiler.macro_expansion_note(Compiler c) {
     (List definition, List input, Var bindings, Token invocation) = active;
     (void) input, (void) bindings;
     if (!invocation) continue;
-    List origin = definition.assoc(<origin>);
-    String file = _shown_path(c, origin.assoc(<file>));
-    if (file.remove_prefix(%"$(c.root_dir)/") == "etc/compiler-prelude.x")
-      continue;
-    String name = Diagnostics.macro_spelling(definition, invocation);
-    int line = origin.assoc(<line>), column = origin.assoc(<column>);
-    return %"in expansion of '$name' defined at $file:$line:$column";
+    String note = _expansion_note(
+      c, "in expansion of", Diagnostics.macro_spelling(definition, invocation),
+      definition.assoc(<origin>));
+    if (note) return note;
   }
   return NULL;
+}
+
+/** Returns the definition note for the macro that introduced a binding. */
+String Compiler.macro_local_note(Compiler c, List binding) {
+  List local = c.fact(%(macro-local $binding));
+  if (!local) return NULL;
+  List definition = local.car();
+  String name = definition.assoc(<name>).str();
+  if (Diagnostics.anonymous_macro_name(name)) name = "<anonymous>";
+  return _expansion_note(
+    c, "local introduced by expansion of", name, definition.assoc(<origin>));
+}
+
+static String _expansion_note(
+  Compiler c, String description, String name, List origin) {
+  String file = _shown_path(c, origin.assoc(<file>));
+  if (file.remove_prefix(%"$(c.root_dir)/") == "etc/compiler-prelude.x")
+    return NULL;
+  int line = origin.assoc(<line>), column = origin.assoc(<column>);
+  return %"$description '$name' defined at $file:$line:$column";
 }
 
 /** Returns the note that names the C macro whose expansion produced the

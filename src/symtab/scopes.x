@@ -219,7 +219,7 @@ module SymScope *_scope_at(Sym s, int index) {
 }
 
 static int _unseen(Map seen, String name) {
-  if (name in seen) return 0;
+  if (Compiler.generated_scope(name) || name in seen) return 0;
   seen[name] = 1;
   return 1;
 }

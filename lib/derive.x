@@ -13,7 +13,12 @@ meta List _derive_methods(
   Macro repr, Macro args, Macro row, Macro hash, Macro compare, Macro box,
   Macro export_value) {
   Array values = [];
-  foreach (Code kind in kinds) values.push(Code.value(kind));
+  foreach (Code kind in kinds) {
+    Var value = Code.value(kind);
+    if (!(value in %<map json equal repr args row hash compare var export>))
+      x2c_diagnostic_fail(%"derive: unknown kind $(value.repr())");
+    values.push(value);
+  }
   kinds = values.list_free();
   int keyed = <hash> in kinds || <var> in kinds;
   Array methods = [];

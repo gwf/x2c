@@ -71,7 +71,8 @@ static String _source_function_name(Compiler compiler, List binding) {
       case %((!is ?owner type string) (!is ?member type string)):
         return %"$owner.$member";
   }
-  return compiler.unprefixed(Ast.binding_spelling(binding));
+  String name = compiler.source_binding_name(binding);
+  return name ? compiler.unprefixed(name) : "<generated>";
 }
 
 static List _analyze_unit(Compiler compiler, List ast, String path) {

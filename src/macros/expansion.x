@@ -247,14 +247,16 @@ static List _fresh_names(Expansion &x, List old_stack) {
   foreach (List fresh in x.definition.assoc(<fresh>).list()) {
     Var (binder, spelling, exposed) = fresh;
     int file = file_locals.getdefault(binder, 0);
+    List binding = exposed.int()
+      ? _introduced_binding(c, spelling.str(), file, root)
+      : _private_name(c, spelling.str(), file, root);
+    if (x.invocation)
+      c.set_fact(%(macro-local $binding), cons(x.definition, fresh));
     if (exposed.int()) {
-      List binding = _introduced_binding(c, spelling.str(), file, root);
       List hole = _hole(binder, <name>, 0);
       fresh_values.push(_capture_row_project(c, hole, $(binding), 0));
     }
-    else
-      x.direct = cons(
-        $(binder, _private_name(c, spelling.str(), file, root)), x.direct);
+    else x.direct = cons($(binder, binding), x.direct);
   }
   List members = _member_bindings(
     c, x.definition.assoc(<parameters>), x.input);

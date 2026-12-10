@@ -1,5 +1,6 @@
 """Compiler-backed completion, symbols, and navigation."""
 from pathlib import Path
+import re
 import sys
 import tempfile
 import time
@@ -82,6 +83,15 @@ with tempfile.TemporaryDirectory(prefix="x2c-lsp-features-") as temporary:
         client.opened(main, "int broken(;")
         assert any(d["code"] == "parse" for d in client.diagnostics())
         assert client.request("textDocument/codeAction", params)["result"] == []
+        private = ("macro Stmt $declare() { using $v; int $v = 2; }\n"
+                   "int fn(void) { int local = 4; $declare(); return local; }\n")
+        client.opened(main, private)
+        assert client.compiler_diagnostics() == []
+        items = query(client, "completion", main, private, "local;")["result"]
+        labels = {item["label"] for item in items}
+        assert "local" in labels and not any(re.fullmatch(r"_{1,2}[0-9]+", n)
+                                             for n in labels), labels
+
         for source, text in ((main, main_text), (other, other_text)):
             client.opened(source, text)
             assert client.compiler_diagnostics() == []

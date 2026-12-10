@@ -3,7 +3,7 @@
 static macro Stmt $warn.region_use_ended(
   Expr $f, Expr $site, Expr $subject, Expr $region) =>
   _warn(
-    (*$f.w), <region>, $site,
+    (*$f.w), <region>, $site, $f.named,
     %"$($subject) is used after the region that allocated it ended",
     @(_opened((*$f.w), $region)));
 
@@ -12,14 +12,14 @@ static macro Stmt $warn.region_local_escape(
   String message =
     %"$($subject) can outlive the local storage it points into when $($exit)";
   _warn(
-    (*$f.w), <region>, $site, message,
+    (*$f.w), <region>, $site, $f.named, message,
     "local storage ends when the function returns");
 }
 
 static macro Stmt $warn.region_escape(
   Expr $f, Expr $site, Expr $subject, Expr $exit, Expr $region) =>
   _warn(
-    (*$f.w), <region>, $site,
+    (*$f.w), <region>, $site, $f.named,
     %"$($subject) can outlive the region it was allocated in when $($exit)",
     @(_opened((*$f.w), $region)));
 
@@ -178,7 +178,12 @@ static String _exit_reason(Flow &f, Fact target, Region region) {
 // warnings
 
 module void _warn(
-  Walk &w, Symbol code, int origin, String message, List @notes) {
+  Walk &w, Symbol code, int origin, List binding, String message,
+  List @notes) {
+  if (Compiler.generated_scope(Ast.binding_spelling(binding))) {
+    String note = w.c.macro_local_note(binding);
+    if (note) notes = notes ? notes.append($(%"($note)")) : $(note);
+  }
   w.warnings.push(
     w.audit ? $(w.function, code, origin, message, notes)
             : $(code, origin, message, notes));
@@ -196,11 +201,17 @@ module String _subject(Walk &w, Var value, List named, Fact fact) {
   if (_under_casts(value) ~= $Ast.lambda_pattern())
     return "a closure";
   if (!named) return "a fresh allocation";
-  String name = %"'$(Ast.binding_spelling(named))'", Var own = w.facts[named];
+  String name = _local_name(w, named);
+  Var own = w.facts[named];
   if (own is not void && own.pointer() == fact) return name;
   List arguments = NULL;
   if (_callee_of(w.c, value, arguments)) return %"an address from $name";
   if ((fact ? fact.place : NULL) ~= %(ident *))
     return %"the address of $name";
   return %"an address inside $name";
+}
+
+module String _local_name(Walk &w, List binding) {
+  String name = w.c.source_binding_name(binding);
+  return name ? %"'$name'" : "a generated local";
 }

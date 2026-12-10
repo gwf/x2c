@@ -16,6 +16,8 @@
 #include <dlfcn.h>
 #include <stdio.h>
 
+String repl_function_declaration(Compiler c, List spec, List bound);
+
 static typedef struct ProgramBuild {
   ReplProgram program;
   Frontend frontend;
@@ -215,9 +217,7 @@ static void _program_describe(ProgramBuild &b, ParsedUnit &unit, String path) {
       if (_program_origin(c, span, source_line) != path) continue;
       List function = functions[name];
       String declaration = function
-        ? _program_text(
-          c, %(declare $(function.cadr()) (bindings $(function.caddr()))))
-          .strip()
+        ? repl_function_declaration(c, function.cadr(), function.caddr())
         : _program_declaration(c, type, name);
       _program_symbol(
         b, c, path, name, type, row, declaration, _program_slice(c, span),

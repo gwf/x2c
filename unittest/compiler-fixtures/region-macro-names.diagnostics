@@ -1,0 +1,10 @@
+unittest/compiler-fixtures/region-macro-names.x:6:29: region: the address of 'item' can outlive the local storage it points into when returned
+  static int *escaped(void) { $escape(); }
+                              ^
+  note: local storage ends when the function returns (local introduced by expansion of 'escape' defined at unittest/compiler-fixtures/region-macro-names.x:2:1)
+
+unittest/compiler-fixtures/region-macro-names.x:13:32: after-free: 'p' is used after it was freed
+  static void read_freed(void) { $read(); }
+                                 ^
+  note: local introduced by expansion of 'read' defined at unittest/compiler-fixtures/region-macro-names.x:7:1
+
