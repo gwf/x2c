@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { sitePath } from "../../../site-config.mjs";
+
+// flake.org hosts the editor; this page embeds its app page.
+const editor = "https://flake.org/apps/mdedit/app.html";
+---
+
+<BaseLayout title="MDEdit | x2c"
+  description="A Markdown editor written in x2c that formats as you type, running in your browser.">
+  <SiteHeader slot="header" />
+  <section class="mdedit">
+    <p class="trail"><a href={sitePath("/demos/")}>Demos</a></p>
+    <h1>MDEdit</h1>
+    <p class="lede">A Markdown editor written in x2c. It shows your writing
+      formatted while you type, and the file underneath stays plain Markdown.
+      The same sources build this WebAssembly editor, the native apps for
+      macOS and Linux, and a component that other x2cui programs embed.</p>
+    <iframe src={editor} title="MDEdit Markdown editor"
+      allow="clipboard-read; clipboard-write"></iframe>
+    <p class="hint">Open a note from the sidebar, or select text and press
+      Command-B. Notes stay in this browser until you save them elsewhere.</p>
+    <p class="links">
+      <a href="https://flake.org/apps/mdedit/">Guide and native downloads</a>
+      <a href="https://github.com/gwf/x2c-mdedit">Read the source</a>
+    </p>
+  </section>
+  <SiteFooter slot="footer" />
+</BaseLayout>
+
+<style>
+  .mdedit { max-width: 72rem; margin: auto; padding: clamp(2rem, 6vw, 5rem) 1.5rem; }
+  .trail { margin: 0; font-size: .9rem; color: var(--nav-muted); }
+  .trail a { color: inherit; }
+  h1 { font: 400 clamp(3rem, 7vw, 5.5rem)/1 "Instrument Serif", Georgia, serif; margin: .3rem 0 1rem; }
+  .lede { max-width: 64ch; line-height: 1.6; margin: 0 0 2rem; }
+  iframe { display: block; width: 100%; aspect-ratio: 3 / 2; min-height: 28rem; border: 0;
+           border-radius: 8px; background: #121212; }
+  .hint { margin: .75rem 0 0; font-size: .9rem; color: var(--nav-muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.5rem 0 0; }
+  .links a { color: var(--red-text); font-weight: 600; }
+</style>
