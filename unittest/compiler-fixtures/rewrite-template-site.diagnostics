@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/rewrite-template-site.x:13:3: type: operator 'is' requires Var on the left
+    return 77;
+    ^^^^^^
+  note: operand type: int
+

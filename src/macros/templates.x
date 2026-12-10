@@ -147,7 +147,8 @@ List Compiler.land_quotation(
       landing.names = _private_names(c, fresh);
       filled = _fill_syntax(landing, c.thaw_declaration_syntax(syntax));
     }
-    with (c.token = site, c.origin = c.record_origin(site)) {
+    if (!site && c.active_rewrites) site = c.token;
+    with (c.token = site, c.origin = site ? c.record_origin(site) : c.origin) {
       bound = c.bind_syntax(filled, position, return_type);
     }
     transaction.commit();

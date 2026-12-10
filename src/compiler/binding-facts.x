@@ -14,6 +14,22 @@ String Compiler.emitted_binding_name(Compiler c, List binding) {
   return Ast.binding_spelling(binding);
 }
 
+/** Returns the source spelling for display, or NULL for an unnamed or
+    compiler-generated binding without a source spelling.
+*/
+String Compiler.source_binding_name(Compiler c, List binding) {
+  String name = Ast.binding_spelling(binding);
+  Var source;
+  if (c.semantic_binding_facts().try_get(%(source-spelling $binding), source))
+    name = source;
+  if (!Compiler.generated_scope(name)) return name;
+  List local = c.fact(%(macro-local $binding));
+  // A using hole keeps its private identity during binding. The fresh row
+  // (definition binder spelling exposed) still names it for display.
+  name = local ? local.caddr().str() : NULL;
+  return Compiler.generated_scope(name) ? NULL : name;
+}
+
 // optional reference facts
 
 /** Marks the optional references that `condition` proves present after an

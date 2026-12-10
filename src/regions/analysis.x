@@ -4,7 +4,7 @@ static macro Stmt $warn.region_contract_mismatch(
   Expr $w, Expr $site, Expr $name, Expr $declared, Expr $inferred,
   Expr $extra) =>
   _warn(
-    $w, <region>, $site,
+    $w, <region>, $site, NULL,
     %"'$($name)' exceeds its declared region effect",
     %"declared: $($declared.repr()), inferred: $($inferred.repr())",
     @($extra));

@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/derive-unknown-kind.x:3:1: macro: derive: unknown kind <bogus>
+  $derive(Sample, <equal>, <bogus>);
+  ^
+  note: in expansion of 'derive' defined at lib/derive.x:<line>:<column>
+

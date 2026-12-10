@@ -268,11 +268,11 @@ static List _bound(
   Compiler c, Symbol point, Var kind, List source, Var result,
   Symbol position, Type expected, Token site, int lower) {
   if (point != <node>)
-    return _bind_replacement(c, result, position, expected);
+    return _bind_replacement(c, result, position, expected, site);
   Array parts = auto [];
   _held_parts(source, point, parts);
   if (lower) result = _kept_lowered(result, source, parts);
-  List bound = _bind_replacement(c, result, position, expected);
+  List bound = _bind_replacement(c, result, position, expected, site);
   if (position == <unit>) bound = _written_support(c, bound);
   struct SlotWatch held = {parts.list()};
   return _bound_held(c, &held, kind, bound, position, expected, site, lower);
@@ -466,7 +466,7 @@ static List _watched(
 /* Binds, converts, and lowers a replacement as written. */
 static List _lowered(
   Compiler c, Var result, Symbol position, Type expected, Token site) {
-  List bound = _bind_replacement(c, result, position, expected);
+  List bound = _bind_replacement(c, result, position, expected, site);
   if (position == <expression>) {
     bound = c.convert_expression(bound, expected);
     Type actual = bound.cadr();
@@ -481,11 +481,11 @@ static List _lowered(
    declares its names in a scope of its own, so no other function sees
    them. */
 static List _bind_replacement(
-  Compiler c, Var result, Symbol position, Type expected) {
+  Compiler c, Var result, Symbol position, Type expected, Token site) {
   int own = position != <unit> && c.sym.at_file_scope();
   if (own) c.sym.push_new_scope();
   defer if (own) c.sym.pop_scope();
-  return c.bind_syntax(result, position, expected);
+  with (c.token = site) { return c.bind_syntax(result, position, expected); }
 }
 
 /* Pushes each expression within `source`, which a translator may insert
