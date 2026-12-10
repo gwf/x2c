@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "name": "gpu-dawn",
+  "version": "31e25af254ab572c77054edec4946d2244e184dd",
+  "profile": "macos-latest",
+  "sources": [
+    {
+      "name": "dawn",
+      "url": "https://github.com/google/dawn/releases/download/v20260423.175430/Dawn-31e25af254ab572c77054edec4946d2244e184dd-macos-latest-Release.tar.gz",
+      "sha256": "8d1db80315ab55ad2c61857d1c7ae4c242a9cc67d0639c709a052fc6af3a7bac",
+      "root": "Dawn-31e25af254ab572c77054edec4946d2244e184dd-macos-latest-Release"
+    }
+  ],
+  "copies": [
+    {
+      "from": "{source_dawn}/include/dawn/webgpu.h",
+      "to": "{prefix}/include/dawn/webgpu.h"
+    },
+    {
+      "from": "{source_dawn}/include/webgpu/webgpu.h",
+      "to": "{prefix}/include/webgpu/webgpu.h"
+    },
+    {
+      "from": "{source_dawn}/lib/libwebgpu_dawn.a",
+      "to": "{prefix}/lib/libwebgpu_dawn.a"
+    }
+  ],
+  "receipts": [
+    "{prefix}/include/dawn/webgpu.h",
+    "{prefix}/include/webgpu/webgpu.h",
+    "{prefix}/lib/libwebgpu_dawn.a"
+  ],
+  "distribution": {
+    "copies": [
+      {
+        "from": "{prefix}/include",
+        "to": "native/include"
+      },
+      {
+        "from": "{prefix}/lib/libwebgpu_dawn.a",
+        "to": "native/lib/libwebgpu_dawn.a"
+      },
+      {
+        "from": "{package}/builds/libgpu-platform.a",
+        "to": "builds/libgpu-platform.a"
+      }
+    ],
+    "native_args": [
+      "{package}/builds/libgpu-platform.a",
+      "{package}/native/lib/libwebgpu_dawn.a",
+      "--c-include-dir",
+      "{package}/native/include",
+      "-lc++",
+      "-framework",
+      "Cocoa",
+      "-framework",
+      "QuartzCore",
+      "-framework",
+      "Metal",
+      "-framework",
+      "IOSurface",
+      "-framework",
+      "IOKit"
+    ]
+  }
+}
