@@ -22,10 +22,11 @@ static typedef struct Defaults {
 */
 Map Compiler.select_declaration_defaults(
   Compiler c, String path, Map symbols, Array parts, Map definitions,
-  Map statics) {
+  Map statics, Map region_effects) {
   Compiler shadow = Compiler.new_shared(c);
   defer c.close_child(shadow);
   _prepare_shadow(shadow, c, path, symbols);
+  shadow.region_effects = region_effects;
   Array sources = [];
   Map pending = {};
   Defaults d = {
@@ -123,16 +124,33 @@ static List _select_rows(Defaults &d, List rows) {
   Compiler c = d.c;
   Array selected = [];
   foreach (List row in rows) {
-    if (row ~= %(declaration-default ?function ?construction ?privacy)) {
+    if (row ~= %(declaration-default ?function ?construction ?privacy *contracts)) {
       with (c.macro_stack = construction, c.source_private = privacy) {
         Var syntax = _unless_taken(d, function);
-        if (syntax is not void) selected.push(_bind_default(c, syntax));
+        if (syntax is not void) {
+          selected.push(_bind_default(c, syntax));
+          foreach (List contract in contracts)
+            selected.push(c.bind_default_contract(contract));
+        }
       }
       continue;
     }
     selected.push(row);
   }
   return selected.list_free();
+}
+
+/* A generated cleanup delegates to the selected free method. Only a
+   declared release of its receiver also ends the receiver at cleanup. */
+List Compiler.bind_default_contract(Compiler c, List contract) {
+  if (contract ~= %(?(String release) ?when_freed)) {
+    String name = c.emitted_binding_name(c.sym.lookup($(release), NULL));
+    if (c.region_effect(name) != %(free) &&
+        c.sym.get(%("source-node" (region-effect $name))) !=
+        %(region-effect $name (free))) return %(seq);
+    contract = when_freed;
+  }
+  return c.bind_syntax(contract, <unit>, NULL);
 }
 
 /* Returns the function to bind for a default, named through its macro

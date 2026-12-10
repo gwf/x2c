@@ -810,11 +810,15 @@ module List _bind_recipe(
   return c.bind_syntax(syntax, context, c.return_type);
 }
 
-module List _bind_default(Compiler c, Var function) {
+module List _bind_default(Compiler c, Var function, List contracts) {
   if (c.shallow)
     return %(declaration-default $function $(c.macro_stack)
-              $(c.source_private));
-  return c.bind_syntax(function, <unit>, c.return_type);
+              $(c.source_private) @contracts);
+  List bound = c.bind_syntax(function, <unit>, c.return_type);
+  if (!contracts) return bound;
+  Array rows = [bound];
+  foreach (List contract in contracts) rows.push(c.bind_default_contract(contract));
+  return %(seq @(rows.list_free()));
 }
 
 /* Binds a local macro definition in a block and publishes any other one

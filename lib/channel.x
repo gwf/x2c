@@ -105,6 +105,7 @@ macro Expression $channel.new.empty() => Channel.new();
 macro Expression $channel.new.one(Expr $value) => Channel.new($value);
 
 $cleanup.by(Channel, free);
+$region.effect(Channel.cleanup, %(free));
 
 protocol Var(Channel);
 
