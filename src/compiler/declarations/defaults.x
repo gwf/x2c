@@ -124,7 +124,8 @@ static List _select_rows(Defaults &d, List rows) {
   Compiler c = d.c;
   Array selected = [];
   foreach (List row in rows) {
-    if (row ~= %(declaration-default ?function ?construction ?privacy *contracts)) {
+    if (row ~= %(declaration-default ?function ?construction
+                 ?privacy *contracts)) {
       with (c.macro_stack = construction, c.source_private = privacy) {
         Var syntax = _unless_taken(d, function);
         if (syntax is not void) {

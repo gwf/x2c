@@ -297,7 +297,8 @@ static void _store(Walk &w, Var target, Var value) {
     return;
   }
   Symbol sink = _sink_of(base, through, object);
-  if (!object && base && _self_field(target, _binding_of(value))) object = base;
+  if (!object && base && _self_field(target, _binding_of(value)))
+    object = base;
   // Protocol indexing retains; a native field or pointer store may borrow.
   if (sink == <heap> && !(_unwrap(target) ~= %(getindex *))) sink = <raw>;
   _flow(w, value, type, sink, object);

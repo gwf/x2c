@@ -817,7 +817,8 @@ module List _bind_default(Compiler c, Var function, List contracts) {
   List bound = c.bind_syntax(function, <unit>, c.return_type);
   if (!contracts) return bound;
   Array rows = [bound];
-  foreach (List contract in contracts) rows.push(c.bind_default_contract(contract));
+  foreach (List contract in contracts)
+    rows.push(c.bind_default_contract(contract));
   return %(seq @(rows.list_free()));
 }
 
