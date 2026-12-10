@@ -285,7 +285,7 @@ place. `c.len()` counts the records; `push`, `insert`, and `remove` grow
 or shrink the collection; and `foreach` visits a pointer to each record.
 `c[i]` stays valid until the collection grows. Change a collection
 between frames, or after the call that passes it. The README lists all
-28 collections, from `CalEvents` to `VizItems`.
+37 collections, from `Aspects` to `VizItems`.
 
 A program declares a collection of its own record with two lines.
 `$x2cui.collection(People, Person)` declares the type `People` and
@@ -584,8 +584,8 @@ in the loaded module are available by name to the document.
   no bidirectional text.
 - A program draws from one thread. The package keeps one unlocked table,
   shared by every `Ui`, of the arrays it builds for Lists of Strings.
-- The package applies `table-row-state`, `focusable-canvas`, and
-  `component-input` patches to CUI. The browser also has an OpenGL ES patch.
+- The package applies `table-row-state`, `slanted-text`, and
+  `hover-help` patches to CUI. The browser also has an OpenGL ES patch.
   An upstream upgrade must revalidate them; `PROFILE.md` records the profile.
 
 ## Where to go next

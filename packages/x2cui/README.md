@@ -595,13 +595,12 @@ A handler written `(send name argument ...)` sends a message instead of
 calling a procedure. The component and then each block around it is
 offered the message, innermost first, and the first with an `(on name
 form)` option handles it: `form` is evaluated to a procedure and applied
-to the arguments. Inside a handler, `(ui-pass)` lets the message go on to
-the next block out, and `(ui-send name argument ...)` sends another
-message from the same node. Messages are delivered after the frame's
-tree is drawn, in the order sent, and one that no node handles is
-dropped. A host can register a final handler with `view.on_message(name, handler)`.
-In a handler, `(pass)` continues delivery and `(send 'name value ...)` queues
-another message. `(go 'name)` selects the named child of its enclosing
+to the arguments. Inside a handler, `(ui-pass)` and its alias `(pass)`
+continue delivery to the next enclosing block. Both `(ui-send 'name value ...)`
+and its alias `(send 'name value ...)` queue a message from the same node.
+The view delivers queued messages in order after drawing the frame.
+A host can register a final handler with `view.on_message(name, handler)`.
+The view drops a message if no handler accepts it. `(go 'name)` selects the named child of its enclosing
 `cards` block. A `grid` uses CUI's grid direction and `columns` option.
 A `stack` overlays its children in drawing order.
 
@@ -625,11 +624,12 @@ gives a box and plain text no id, so while a hook is installed the view
 gives each block one and draws each id-less component inside a box that
 has one.
 
-The components are `box`, `row`, `column`, `card`, `scroll`, `text`,
+The layout blocks are `box`, `row`, `column`, `card`, `scroll`, `grid`,
+`stack`, and `cards`. The other components are `text`,
 `heading`, `label`, `muted`, `code`, `kbd`, `link`, `separator`,
 `spacer`, `button`, `checkbox`, `switch`, `radio`, `slider`, `number`,
 `input`, `textarea`, `select`, `segmented`, `tabs`, `chip`, `badge`,
-`progress`, `alert`, `spinner`, and `avatar`. Each is drawn by a function
+`progress`, `alert`, `spinner`, and `avatar`. Each of these components is drawn by a function
 the package generates from the type of its C function, so its options are
 the fields of CUI's record. A component, an option, or an enum member the
 tree misspells raises `<bad-arg>` from `view.draw` after the blocks it
