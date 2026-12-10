@@ -194,6 +194,17 @@ def web_zip(app, args, output):
     license_dir = sdk if (sdk / "LICENSE").is_file() else sdk.parent
     assets = [relative(n) for n in args.files] if args.files else files_under(args.directory)
     with ZipFile(output, "w", ZIP_DEFLATED) as archive:
+        if app.get("icon"):
+            icon = Path(app["icon"])
+            size = png_size(icon)
+            if Path("app-icon.png") in assets or Path("app.webmanifest") in assets:
+                raise ValueError("the declared icon generates app-icon.png and app.webmanifest")
+            archive.write(icon, prefix / "app-icon.png")
+            manifest = {"id": "./", "start_url": "./", "name": app["name"],
+                        "display": "standalone", "icons": [
+                            {"src": "app-icon.png", "sizes": f"{size}x{size}", "type": "image/png"}
+                        ]}
+            archive.writestr(str(prefix / "app.webmanifest"), json.dumps(manifest) + "\n")
         for name in assets:
             archive.write(args.directory / name, prefix / name)
         for name in files_under(args.notices):

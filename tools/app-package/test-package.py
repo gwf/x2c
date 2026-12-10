@@ -148,7 +148,12 @@ class PackageTest(unittest.TestCase):
         self.invoke(TOOL, "stage", "v2.1", site, "--downloads", self.root / "downloads")
         self.assertEqual((target / "sub/asset").read_text(), "sub/asset")
         self.assertEqual(sorted(p.name for p in target.iterdir()),
-                         ["index.html", "notices.txt", "release.json", "sub", "version.txt"])
+                         ["app-icon.png", "app.webmanifest", "index.html", "notices.txt",
+                          "release.json", "sub", "version.txt"])
+        manifest = json.loads((target / "app.webmanifest").read_text())
+        self.assertEqual(manifest["name"], "Sample")
+        self.assertEqual(manifest["icons"][0]["sizes"], "64x64")
+        self.assertEqual((target / "app-icon.png").read_bytes(), (self.app / "app.png").read_bytes())
         self.assertIn("sample license", (target / "notices.txt").read_text())
         self.assertIn("fixture SDK notice", (target / "notices.txt").read_text())
         record = json.loads((target / "release.json").read_text())

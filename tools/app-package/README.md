@@ -33,6 +33,10 @@ Write the version and optional build number as strings. The build number
 defaults to the version. The optional icon is a square PNG. Supply a
 1024-pixel source for a full-resolution macOS icon. Linux installs the
 PNG at its original resolution.
+The web archive includes the artwork as `app-icon.png` and a relative
+`app.webmanifest` for the app's subdirectory. Reference those files with
+`<link rel="icon" href="./app-icon.png">` and
+`<link rel="manifest" href="./app.webmanifest">` in the app's HTML.
 
 ## Build artifacts
 
