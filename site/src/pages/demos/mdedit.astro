@@ -5,7 +5,8 @@ import SiteFooter from "../../components/SiteFooter.astro";
 import { sitePath } from "../../../site-config.mjs";
 
 // flake.org hosts the editor; this page embeds its app page.
-const editor = "https://flake.org/apps/mdedit/app.html";
+// ?welcome opens Welcome.md on every visit.
+const editor = "https://flake.org/apps/mdedit/app.html?welcome";
 ---
 
 <BaseLayout title="MDEdit | x2c"
@@ -14,10 +15,10 @@ const editor = "https://flake.org/apps/mdedit/app.html";
   <section class="mdedit">
     <p class="trail"><a href={sitePath("/demos/")}>Demos</a></p>
     <h1>MDEdit</h1>
-    <p class="lede">A Markdown editor written in x2c. It shows your writing
-      formatted while you type, and the file underneath stays plain Markdown.
-      The same sources build this WebAssembly editor, the native apps for
-      macOS and Linux, and a component that other x2cui programs embed.</p>
+    <p class="lede">A Markdown editor written in x2c that formats as you type.
+      One source builds three things: this WebAssembly app, native apps for
+      macOS and Linux, and the <code>md_edit</code> component that embeds the
+      editor in any x2cui program. The file underneath stays plain Markdown.</p>
     <iframe src={editor} title="MDEdit Markdown editor"
       allow="clipboard-read; clipboard-write"></iframe>
     <p class="hint">Open a note from the sidebar, or select text and press
