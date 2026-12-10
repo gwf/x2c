@@ -18,3 +18,7 @@ unittest/compiler-fixtures/region-cleanup-paths.x:71:3: region: 'second' can out
     ^^^^^^
   note: region opened at line 70
 
+unittest/compiler-fixtures/region-cleanup-paths.x:81:3: region: 'input' is read after its owning region ended
+    return input != NULL;
+    ^^^^^^
+

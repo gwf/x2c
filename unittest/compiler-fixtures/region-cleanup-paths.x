@@ -70,3 +70,23 @@ Marker jump_inside_arm(Marker first, Marker second, int change) {
   auto Marker owner = selected;
   return second;
 }
+
+int jump_out(Marker input, int jump) {
+  {
+    auto Marker owner = input;
+    if (jump) goto done;
+    owner = NULL;
+  }
+done:
+  return input != NULL;
+}
+
+Marker jump_after_transfer(Marker input, int jump) {
+  {
+    auto Marker owner = input;
+    owner = NULL;
+    if (jump) goto done;
+  }
+done:
+  return input;
+}
