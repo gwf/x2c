@@ -859,6 +859,7 @@ Example:
 /** Removes and returns the element at normalized `index`.
     Negative indices count from the end; following elements shift left.
     Raises `<bad-arg>` for a null array or an out-of-range index.
+    Raises `<size-limit>` when the array length exceeds `INT_MAX`.
 */
 Var Array.remove(Array array, int index) {
   // ...

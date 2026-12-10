@@ -21,11 +21,12 @@ The [release and development history](HISTORY.md#016-releases-and-subsequent-dev
 records the published 0.16 series, installed-package evidence, and completed
 compiler, package, website, and UI plans.
 
-Deep List rendering, optional structured lint output, and included-header
-attribute macros without `--cpp` retain their recorded deferrals. The
-[November follow-up](HISTORY.md#deferred-items-follow-up-2026-11-15)
-records their scope. The x2cui builder's free-placement mode remains future
-work.
+Deep List rendering remains deferred. The approved structured lint work
+covers optional List output and a thin compiler consumer. Included-header
+attribute macros work with `--cpp`. Their visibility in ordinary mode remains
+an open question. The [November follow-up](HISTORY.md#deferred-items-follow-up-2026-11-15)
+records the earlier findings. The x2cui builder's free-placement mode remains
+future work.
 
 ## Required plan review
 

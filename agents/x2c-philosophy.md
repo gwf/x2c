@@ -81,7 +81,7 @@ captures a value; by itself it does not establish that value's type.
 | Allocation lifetime | verified | `Scope` | scope suite and shutdown probes |
 | Slab-backed Scope arenas release small allocations together | verified | `lib/scope/regions.x` and `lib/scope/allocation.x` | `unittest/test-scope.x` |
 | Declared region summaries bound inferred effects across units. Strict checking rejects violations. | verified | `src/regions/runtime.x` and `src/regions/analysis.x` | `unittest/compiler-fixtures/region-contracts-cross-unit.x` and `region-strict-cli.x` |
-| A managed local calls its adopted Cleanup method on exit. Other types need no cleanup. | verified | `src/parse/placement.x` and the cleanup pass | `unittest/compiler-fixtures/class-lifetime.x` and `package-generated-cleanup.x` |
+| A managed local calls its adopted Cleanup method on exit. Without that method, the caller arranges any required release. | verified | `src/parse/placement.x` and the cleanup pass | `unittest/compiler-fixtures/class-lifetime.x` and `package-generated-cleanup.x` |
 | A generated FFI handle releases its native resource once. A callback can return to C before reraising a saved Error. | verified | `$ffi.handle` and `FfiBoundary` in `lib/ffi.x` | `unittest/test-ffi.x` |
 | Context export transfers live values to the parent. Callers use the returned value. | verified | `Context.export` in `lib/context.x` | `unittest/test-context.x` and `unittest/compiler-fixtures/context-export-identity.x` |
 | A rewrite binds its replacement in the matched syntax position | verified | `src/macros/rewrites.x` | `unittest/compiler-fixtures/rewrite-open-statements.x` and `rewrite-typed-operator.x` |
