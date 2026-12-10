@@ -70,7 +70,8 @@ module typedef struct Region {
    own storage forms, and for a pointer taken
    with `&`, the local and place it names. `born` records a scoped or pooled
    result, including when the allocation has no local region. `allocation`
-   records where a container's elements were allocated. A mutable binding's
+   records the owner for element reads. Taking a local's address borrows its
+   frame without making the frame own its elements. A mutable binding's
    `release` reads the value in that binding at block exit.
    `element` distinguishes a parameter element from the parameter handle
    when a function summary records its uses. `constant`
