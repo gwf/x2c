@@ -367,9 +367,9 @@ EOF
 grep -q '(("gen_next") ((func ((long))) long))' \
   "$FAKE/genwarm/gen-owner.xi" ||
   fail "interface is missing a macro-generated function"
-grep -Eq '\(\("unit-static" "__[0-9]+"\)' \
-  "$FAKE/genwarm/gen-owner.xi" ||
-  fail "interface publishes a macro-generated static function"
+if grep -Eq '\(\("unit-static" "__[0-9]+"\)' "$FAKE/genwarm/gen-owner.xi"; then
+  fail "interface records a macro-generated static name"
+fi
 (cd "$FAKE" && ./builds/0/x2c translate --out-dir genwarm src/gen-use.x)
 grep -q 'long_var(gen_next(1))' "$FAKE/gencold/gen-use.c" ||
   fail "a macro-generated function call was not typed"
