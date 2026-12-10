@@ -172,18 +172,20 @@ static int _code_spans(String text):
 /* The tier `docs/library-manifest.txt` gives the module at `path`, or NULL
    when the manifest does not list it. */
 static String _tier(String path):
-  static Map tiers
-  if !tiers:
-    tiers = {}
-    String text = $x2c_embed_text("../../docs/library-manifest.txt")
-    foreach String row in text.split("\n"):
-      List fields = row.split("|")
-      if row && row[0] != '#' && fields.len() >= 2:
-        tiers[fields.car()] = fields.cadr()
-    if Context.current(): tiers = Context.current().export(tiers)
-  Var tier
   int library = path.rfind("/lib/")
-  return library >= 0 && tiers.try_get(path[library + 1:], tier) ? tier : NULL
+  if library < 0: return NULL
+  Path root = path[:library]
+  String text
+  if root == Compiler.home_dir():
+    text = $x2c_embed_text("../../docs/library-manifest.txt")
+  else:
+    Path manifest = root.join("docs/library-manifest.txt")
+    if !manifest.is_file(): return NULL
+    text = manifest.read_text()
+  String prefix = %"$(path[library + 1:])|"
+  foreach String row in text.split_lines():
+    if row.startswith(prefix): return row.split("|")[1]
+  return NULL
 
 /* Parser facts that locate macros, published types, and function templates
    in `l`'s file, by line. */

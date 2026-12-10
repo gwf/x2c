@@ -103,8 +103,7 @@ commands/lint/tests/src/signals.x:36: candidate validation-framework FA-9: 40 li
 commands/lint/tests/src/duplicate-a.x:1: candidate duplicate-function-body FA-5: 2 functions in 2 files have the same body as duplicate_a
 commands/lint/tests/src/duplicate-b.x:1: candidate duplicate-function-body FA-5: 2 functions in 2 files have the same body as duplicate_b
 exit 0
-# internal module documentation
-scan.x:1: violation doc-comment-tier CM-5: doc comment in a internal module
+# independent library documentation tier
 exit 0
 # module member documentation inherits its entry tier
 lib/part.x:1: violation doc-comment-tier CM-5: doc comment in a internal module

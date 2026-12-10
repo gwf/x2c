@@ -3,7 +3,8 @@
 /*  gen-package-index -- write the index `x2c install <name>` resolves
 
     Each row is `name version kind platform url sha256`. Source rows come from
-    pure-x2c packages (a `src/<name>.x` tree with no dependency manifest);
+    pure-x2c packages (a `src/<name>.x` tree without a dependency manifest
+    or a `.checkout-only` marker);
     bundle rows come from `<name>-native.tar.gz` files named on the command
     line, one per platform, tagged by their BUNDLE.json and copied beside the
     index as `<name>-<platform>-native.tar.gz`. URLs are `<base>/<file>`.
@@ -39,8 +40,7 @@ static void source_rows(
   Path directory, Path output, String base, Array rows):
   foreach String name in directory.list_dir():
     Path package = directory.join(name)
-    // file_store's native and browser support archives are checkout builds.
-    if name == "file_store" || !package.is_dir() ||
+    if !package.is_dir() || package.join(".checkout-only").is_file() ||
         package.join("dependency*.json").glob() ||
         !package.join(%"src/$name.x").is_file():
       continue

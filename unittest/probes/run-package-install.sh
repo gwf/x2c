@@ -147,6 +147,7 @@ grep -q "^x2c: error: remove: no installed package 'nosuch'" \
 # An installed indentation entry imports like an ordinary source entry.
 mkdir -p "$BUILD/src/xppkg/src"
 printf '{}\n' >"$BUILD/src/xppkg/bundle.json"
+printf '{"description":"metadata"}\n' >"$BUILD/src/xppkg/source.json"
 printf 'static inline int xp_value(void) { return 7; }\n' >"$BUILD/src/xppkg/src/value.h"
 printf '#include "value.h"\nint answer(void):\n  return xp_value()\n' >"$BUILD/src/xppkg/src/xppkg.xp"
 cat >"$BUILD/xp-client.x" <<'SOURCE'

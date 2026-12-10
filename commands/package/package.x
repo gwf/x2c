@@ -414,7 +414,13 @@ static String _installed_kind(String package) {
   try names = Path.list_dir(package);
   catch %((!or not-found io-fail) *): return NULL;
   if ("BUNDLE.json" in names) return "bundle";
-  return "SOURCE.json" in names ? "source" : NULL;
+  if ("SOURCE.json" in names) return "source";
+  // A case-insensitive install can write the receipt through source.json.
+  Path receipt = Path.join(package, "SOURCE.json");
+  if (receipt.is_file() &&
+      _marker_string(receipt, "package") == Path.basename(package) &&
+      _marker_string(receipt, "source")) return "source";
+  return NULL;
 }
 
 /* The string `field` of the JSON object at `path`, or NULL when the file is

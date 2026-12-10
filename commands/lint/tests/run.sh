@@ -9,7 +9,8 @@ tests=commands/lint/tests
 work=${TMPDIR:-/tmp}/x2c-lint-tests.$$
 out=$work/findings
 trap 'rm -rf "$work"' EXIT HUP INT TERM
-mkdir -p "$work/lib"
+mkdir -p "$work/lib" "$work/docs"
+printf 'lib/scan.x|public\nlib/cleanup.x|internal\n' >"$work/docs/library-manifest.txt"
 cp "$tests/src/doc-tier.x" "$work/lib/scan.x"
 printf 'module { "part.x" }\n' >"$work/lib/cleanup.x"
 printf '/** Returns the input. */\nint member(int x) => x;\n' >"$work/lib/part.x"
@@ -69,7 +70,7 @@ run() {
     --rule static-match-capture --rule enum-table-switch \
     --rule duplicate-function-body "$tests/src/signals.x" \
     "$tests/src/duplicate-a.x" "$tests/src/duplicate-b.x"
-  echo "# internal module documentation"
+  echo "# independent library documentation tier"
   (cd "$work/lib" && run --rule doc-comment-tier scan.x)
   echo "# module member documentation inherits its entry tier"
   (cd "$work" && run --rule doc-comment-tier lib/cleanup.x)

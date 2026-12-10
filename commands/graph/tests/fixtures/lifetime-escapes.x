@@ -96,3 +96,9 @@ static char *lifetime_branch_assignment(int replace) {
   Scope.close();
   return result;
 }
+
+static void nonwide_move(Scope destination) {
+  Array values = [];
+  Var boxed = values;
+  boxed.move_wide_to(&destination);
+}
