@@ -62,10 +62,8 @@ minor version, so the records a program fills always match the archive.
 `cui.c` is compiled with `-x objective-c -fobjc-arc -D_DARWIN_C_SOURCE`.
 A program links `libcui.a` with the Cocoa, QuartzCore, and OpenGL
 frameworks. Apple's frameworks are part of the system and are not
-redistributed. Revision `a5c9ef5efc39` was verified on macOS arm64 on 2026-11-16:
-`make check example` passes 34 tests (146 assertions) and draws all 232
-component scenes, with zero unmatched entries. The gallery draws all 31
-pages off screen. No native window was opened for this integration.
+redistributed. The macOS profile pins revision `532c9c23fcbc`. The gallery provides
+27 pages. Run `gallery --shots DIR` to draw them off screen.
 
 ## Linux
 

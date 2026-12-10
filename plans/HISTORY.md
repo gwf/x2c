@@ -279,7 +279,7 @@ boundary. Fresh documentation validation without prior evidence still runs all
 output samples; a PR range alone does not prove those outputs were validated.
 That behavior is not a reproduced correctness failure or a selected gate change.
 Included-header visibility, Linux linker tracing, and intermediate CPP
-arithmetic retain bounded evidence questions in the README. No old architecture restriction, blanket audit, or
+arithmetic were still open questions at the time of this review. No old architecture restriction, blanket audit, or
 recurring validation requirement is created by this consolidation.
 
 
@@ -304,13 +304,65 @@ aggregate controls, the full LSP and lint suites, the full native-module
 probe, Lisp truthiness/budget probes, and the shorter Notes build followed
 by its API and threaded error/shutdown tests. No recurring gate was added.
 
-Deep List rendering remains explicitly deferred. CPP overflow and Linux
-REPL dependency identity still need bounded evidence; included-header macros
+At this review, deep List rendering remained deferred. CPP overflow and Linux
+REPL dependency identity still needed bounded evidence; included-header macros
 retain the documented `--cpp` workaround. Diagnostic location polish and
 optional structured lint output remain deferred. Historical unselected ideas
 remain closed. x2cui retains its documented experimental coverage limits.
 
-The earlier candidate passed four-platform staging verification, but this
-compiler repair is newer. Release of the newer compiler requires fresh
-candidate verification. The separate approved twenty installed-package cases
-remain outstanding, and official publication remains held.
+The November 15 follow-up preceded final candidate verification. The later
+release record below supersedes the hold recorded at that review.
+
+## 0.16 releases and subsequent development
+
+The [archived plans](https://github.com/gwf/x2c/tree/9cd7e9ac950575f620daf56a670fed0dcf909e6a/plans) preserve
+the complete records for this section, including prototype measurements,
+candidate identities, platform limits, and items left open at the time.
+
+### Release preparation and launch
+
+The 0.16.0 release shipped on November 15. The release series subsequently
+reached 0.16.3. The readiness work repaired calls through function-pointer
+typedefs, constructed array dimensions, callback result qualifiers, receiver
+return summaries, and Regex matching. Later repairs addressed CPP arithmetic
+and Linux REPL library loading. The readiness plan recorded four-platform
+staging and 20 installed-package cases for the candidate built by run
+43732772269. Those receipts apply to that candidate's archives.
+
+The launch checklist recorded completed installation and gallery edits,
+compiler API index consolidation, collaboration policy, and obsolete-file
+cleanup. At its last update, the book-wide prose edit, later website
+staging and promotion, and public announcement were still unchecked.
+The compiler updates plan delivered checkout installs, installed compiler
+updates, origin tracking, and recovery.
+
+### x2cui, editor input, and runtime modules
+
+The x2cui package adopted method-form expression macros and decorators,
+including type-name and file-scope uses. The lists and tables work supplied
+row and cell forms and Map-based column definitions. The package profile
+and book record current platform coverage.
+
+The md-edit reconciliation, focus prototype, and dispatch prototype tested
+focus ownership and unhandled-input fallback in private builds. The
+focused-component-input and md-edit-shared-input work then implemented
+shared input dispatch. The focused component interprets its key map, and
+the host can handle events it declines. The prototypes' measurements apply
+to the tested builds.
+
+The Lisp view renders component trees and dispatches messages. The builder
+in x2c-ux edits flow layouts and can load native handlers. Free placement
+remained future work. Runtime native modules landed independently of the
+builder. An exported host can build or load an image and call its functions.
+
+### Website lessons, galleries, and WebAssembly
+
+The Start Here work split the essentials and language walkthroughs into
+standalone lessons with source and expected output. The gallery refresh
+added responsive source and preview layouts. Subsequent website work
+updated the galleries again.
+
+The Wasm runtime work supplied secure random bytes, stack bounds, and
+separate pthread and cooperative-task builds. The original runtime plan
+records local Node and browser evidence and the deployment requirements
+for threaded examples.

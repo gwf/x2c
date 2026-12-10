@@ -439,7 +439,7 @@ shallow control. Gary approved the repair after generated-C, assembly, and
 controlled-relink comparisons. The original binary pair's roughly 11% byte-loop
 slowdown was not established as inherent check overhead; helper inlining and
 hot-loop instruction counts are unchanged. See the
-[release plan](../plans/public-release-readiness.md#6-regex-decision-and-bounded-experiment)
+[release plan](https://github.com/gwf/x2c/blob/9cd7e9ac950575f620daf56a670fed0dcf909e6a/plans/public-release-readiness.md#6-regex-decision-and-bounded-experiment)
 for measurements and limits. Existing error wording can describe a repeated
 group and report limit zero for the new floor failure; it remains unchanged.
 
@@ -454,7 +454,7 @@ covers nested dimension macros at file scope, in a block, and in a constructed
 parameter. A temporary compile-time counter probe produced `1 2`, confirming
 retained expansion was not evaluated twice. Focused fixtures pass; final
 combined-tree publication validation remains with the integrator. See
-[the release plan](../plans/public-release-readiness.md#2-constructed-array-dimensions).
+[the release plan](https://github.com/gwf/x2c/blob/9cd7e9ac950575f620daf56a670fed0dcf909e6a/plans/public-release-readiness.md#2-constructed-array-dimensions).
 
 Adding `List cached = %("stack-check"); (void) cached;` at the start of
 `static-local-flat-chain`'s `main` makes translation of its 4,000 additions

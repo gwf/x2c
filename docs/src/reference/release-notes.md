@@ -3,6 +3,23 @@
 Each section summarizes what changed for a user of the compiler, runtime,
 commands, and packages since the previous release.
 
+## 0.17.0 (unreleased)
+
+- Installations now include `x2c repl`, `x2c bind`, `x2c lint`, and
+  `x2c graph`. Use them to inspect a running session, generate C bindings,
+  check source style, and query compiler analysis.
+- Libraries can declare region effects across translation units.
+  `--strict-regions` makes lifetime findings errors. For short-lived
+  allocations, `Scope.open_arena()` opens a slab-backed region.
+- Typed collection generators build arrays, maps, and sets. `$derive`
+  supplies record operations, and `$ffi.handle` wraps a native resource
+  with cleanup. Rewrite rules can match statement and operator forms.
+- A host built with `--export-runtime` can load functions built with
+  `--kind module`. Package consumers now link transitive archive imports.
+- The language server applies incremental edits. New projects include a
+  runnable test. The x2cui Lisp view renders component trees and routes
+  messages through enclosing blocks.
+
 ## 0.16.3 (2026-11-23)
 
 - The compiler resolves visible static methods on package types.

@@ -122,7 +122,7 @@ Prefer:
 
 ```x2c
 static int _same_slot(Map m, Var key, Var expected) =>
-  m.lookup(key).same(expected);
+  m.get(key).same(expected);
 
 static int _compile_bind_and_leaf(
   MatchLower m, Var binder, Var leaf) {
@@ -459,7 +459,7 @@ Example:
 
 ```x2c
 Array statements = [];
-while (c.peek() != <}>) statements.push(c.parse_statement());
+while (c.peek(0) != <"}">) statements.push(c.parse_block_item());
 List body = statements.list_free();
 ```
 
@@ -750,22 +750,22 @@ Prefer:
 
 ```x2c
 // The selected arm's captures are copied out, so the pattern pool can go.
-_catch_commit_captures(h, record, layout, &captures);
-Pool.release();
-_catch_retain(h);
+int selected = _catch_select(h, record, projection);
+Pool.close();
+if (selected) _catch_retain(h);
 ```
 
 Avoid:
 
 ```x2c
 // Commit captures.
-_catch_commit_captures(h, record, layout, &captures);
+int selected = _catch_select(h, record, projection);
 
 // Release pool.
-Pool.release();
+Pool.close();
 
 // Retain the handler.
-_catch_retain(h);
+if (selected) _catch_retain(h);
 ```
 
 Example:
@@ -858,7 +858,7 @@ Example:
 ```x2c
 /** Removes and returns the element at normalized `index`.
     Negative indices count from the end; following elements shift left.
-    Boxed `Array` returns `void` for a null array or out-of-range index.
+    Raises `<bad-arg>` for a null array or an out-of-range index.
 */
 Var Array.remove(Array array, int index) {
   // ...
@@ -914,11 +914,11 @@ See CM-7 in [the standard](x2c-code-standard.md).
 Example:
 
 ```x2c
-/* Presence bits stay separate because raw Null is valid captured data and
-   void cannot enter the value array. */
+/* A captured void still has its presence bit set. */
 typedef struct MatchCaptureBuffer {
   Var *values;
-  unsigned long *present;
+  unsigned long present;
+  int capacity;
 } MatchCaptureBuffer;
 ```
 

@@ -79,13 +79,22 @@ captures a value; by itself it does not establish that value's type.
 | Optimized Error transfer | verified | cleanup pass, emitter, and exception frame chain | Error/defer fixtures |
 | Native target Error transfer | verified | generated adapter is ordinary compiled C, so no landing pad or guard | Func/Error/exception suites, `func-adapt` fixture |
 | Allocation lifetime | verified | `Scope` | scope suite and shutdown probes |
+| Slab-backed Scope arenas release small allocations together | verified | `lib/scope/regions.x` and `lib/scope/allocation.x` | `unittest/test-scope.x` |
+| Declared region summaries bound inferred effects across units. Strict checking rejects violations. | verified | `src/regions/runtime.x` and `src/regions/analysis.x` | `unittest/compiler-fixtures/region-contracts-cross-unit.x` and `region-strict-cli.x` |
+| A managed local calls its adopted Cleanup method on exit. Other types need no cleanup. | verified | `src/parse/placement.x` and the cleanup pass | `unittest/compiler-fixtures/class-lifetime.x` and `package-generated-cleanup.x` |
+| A generated FFI handle releases its native resource once. A callback can return to C before reraising a saved Error. | verified | `$ffi.handle` and `FfiBoundary` in `lib/ffi.x` | `unittest/test-ffi.x` |
+| Context export transfers live values to the parent. Callers use the returned value. | verified | `Context.export` in `lib/context.x` | `unittest/test-context.x` and `unittest/compiler-fixtures/context-export-identity.x` |
+| A rewrite binds its replacement in the matched syntax position | verified | `src/macros/rewrites.x` | `unittest/compiler-fixtures/rewrite-open-statements.x` and `rewrite-typed-operator.x` |
+| Generated containers preserve element representation. Class defaults use the declared representation and lifecycle methods. | verified | `lib/array/generics.x`, `lib/map/generics.x`, and `src/builtins.x` | `unittest/test-typed-array.x`, `unittest/test-typed-map.x`, and `unittest/compiler-fixtures/class-lifetime.x` |
+| An exported host can build and load a runtime module | verified | `lib/native-module.x` and `commands/build/build.x` | `unittest/probes/run-runtime-native-module.sh` |
+| Consumers link the archives imported by package providers | verified | `Build.finish` and `_record_imports` in `commands/build/build.x` | `unittest/probes/run-package-install.sh` runs the transitive install and link case |
 | Boxed identity and dispatch | verified | `Var.*`, typed descriptors | Var/Map/File suites |
 | Streaming representation | verified | `Var.write_repr`, typed descriptors | Var and Logger suites |
 | Logger delivery and ownership | verified | `Logger` | Logger and Diagnostics suites |
 | Raw stream status and text conversion | verified | `File.*_into`, String adapters | File suite |
 | Lexical scanner contracts | verified | `scan_*`, `Tokenizer` | scanner suite and fixtures |
 | Source declaration collection | verified | `Compiler.collect_symbols`; prelude replay from the runtime `x2c.xi` interface; CPP oracle | raw sweep, process probes, fixtures |
-| Compiler-generated identifier space | verified | `_is_reserved_spelling` defines the set; private C names are minted in `src/compiler/names.x` | `reserved-namespace` and generated-name fixtures |
+| Compiler-generated identifier space | verified | `_is_reserved_spelling` defines the set; `Compiler.fresh_local`, `fresh_global`, and `stable_global` in `src/compiler/names.x` produce private C names | `reserved-namespace` and generated-name fixtures |
 | Typed static callback adaptation | verified | `$x2c.callback.adapt`; compiler-owned typed thunks | callback adapter fixtures and dispatch/runtime suites |
 | Source directive routing | verified | parser, generator, formatter | AST/C/runtime fixtures |
 | Source/generated expression resolution and declaration publication | verified | `Compiler.resolve_expression`; shared declaration helpers in `src/parse/parse.x` | `macro-source-parity` and macro fixture corpus |
@@ -118,7 +127,7 @@ captures a value; by itself it does not establish that value's type.
 | Malformed splice | verified | literal parser | diagnostic fixture |
 | Promoted immutable literal caching | verified | expression lowering, cache and generator | promoted-string-cache fixture |
 | Match transform dump | verified | `String.repr` | transform fixture |
-| Pooled interning | verified | `lib/pool/pool.x` (`Pool.retain*`/`.release`/`.insert`/`.lookup`/`.owns`), `String.promote`, `List.promote` | Pool suite |
+| Pooled interning | verified | `Pool.open`/`Pool.close` in `lib/pool/threads.x`, explicit pool operations in `lib/pool/interning.x`, `String.promote`, `List.promote` | Pool suite |
 | Unit interfaces | verified | `Compiler.interface_text`/`_interface_read` (`src/collect/interfaces.x`), `<stem>.xi` beside generated C | `run-header-cache.sh`, `run-artifact-atomicity` |
 | Batch-compilation memory brackets | partial | the per-unit `Context` (`_unit_context`, closed by `ParsedUnit.close`) in `src/frontend.x`, inside the command `Context` in `src/main.x` | batch/solo output parity in `run-header-cache.sh`; no probe yet asserts the pool-release/no-leak discipline directly |
 
@@ -581,6 +590,9 @@ Generated identifiers belong to one compiler translation session shared by
 the original-source and shallow declaration compilers. The reserved space is
 whatever `_is_reserved_spelling` in `src/symtab/declarations.x` accepts.
 The compiler uses `__N` for file-scope names and `_N` for locals.
+`Compiler.stable_global` derives a file-scope name from a stable identity
+and sets the high bit of its number. `Compiler.fresh_name` creates internal
+macro syntax markers of the form `_x2c_gensym_<stem>_<number>`.
 The previous reservations remain in force. A
 source declaration whose spelling falls in that space is rejected with a
 located diagnostic — one check per declaration in
@@ -624,10 +636,10 @@ evidence.
 
 [Compiler Architecture](../docs/src/internals/architecture.md#unit-interfaces)
 describes the interface file, its search order, and its hash validation.
-`collect.x` installs each process cache entry once: the first walk of a file
-fixes its contribution, so a later walk of the same text in a context whose
-globs already cover its includes cannot replace a complete entry with a
-narrower one. Anonymous aggregate identities are `(gensym "<file>" N)`,
+`src/collect/cache.x` owns the process cache. When a source walk publishes
+its result, `src/collect/walk.x` keeps the first entry for the same path
+and include roots. A later walk whose globs already cover the includes
+therefore preserves the earlier declarations. Anonymous aggregate identities are `(gensym "<file>" N)`,
 numbered per file, so an interface is valid in any process. Warm replay is
 byte-identical to a cold walk; a stale or foreign interface is ignored; an
 unreadable include fails loudly; a failed interface write leaves no partial
@@ -689,14 +701,13 @@ saved value.
 
 A `Pool` pairs a `Scope` that owns storage with a private `PoolTable`
 that stores canonical identities, linked to an enclosing parent pool.
-`lib/pool/pool.x` owns lookup
-(shadowing outward through the parent chain), creation (always landing in the
-innermost pool), and release. `Pool.retain`/`Pool.retain_named`
-establish a pooling scope for the shared `String` and `List`
-canonicalization tables, and `Pool.release` ends it; `String.promote` and
-`List.promote` move a value owned by an inner pool up to an ancestor pool so
-it survives that
-inner pool's release. `String.try_own` and `List.try_own` report whether the
+Lookup searches the current pool and its parents. A new entry belongs to
+the innermost pool. `Pool.open` and `Pool.open_named` make a new child
+current on the calling thread. `Pool.close` releases that child and
+restores its parent. For explicit pool ownership, `parent.retain()`
+creates a child and `child.release()` returns its parent.
+`String.promote` and `List.promote` move a value to an ancestor pool
+so it survives the inner pool's release. `String.try_own` and `List.try_own` report whether the
 complete value is proven safe beyond every active pool; zero means not proven
 safe, while any promotion failure cause remains in the ambient Error channel.
 The Pool suite verifies parent/child lookup shadowing, ownership queries,
@@ -717,10 +728,12 @@ the active-scope stack.  Named scopes copy diagnostic names but retain the
 published `Scope` representation. `Scope.destroy` rejects the current
 execution base and pushed slots; the caller owns the right to destroy a
 chain and keeps borrowed owners alive, and the runtime does not diagnose
-every invalid destruction. `Scope.close` closes only a region recorded
-by a matching `Scope.open` on the same active slot; empty open regions
-close normally, while an extra close cannot destroy the process root or a
-region owned through a different pushed slot. Shutdown hooks may use Scope
+every invalid destruction. `Scope.close` closes the region opened on that
+slot by `Scope.open` or `Scope.open_arena`, including an empty region.
+`Scope.new_arena` creates a detached arena. Small unfinalized allocations
+share slabs. Moving a slab allocation to another scope raises `<bad-state>`.
+Oversized and finalized allocations use ordinary individually linked storage.
+Shutdown hooks may use Scope
 while shutdown is in progress; completed shutdown is terminal and idempotent,
 and only `Scope_shutdown` and `Scope.stats` remain valid afterward. The scope
 suite and subprocess probes verify allocation-list updates, nested and pushed

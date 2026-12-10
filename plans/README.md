@@ -15,76 +15,17 @@ The book owns language/library contracts. Source owners and current repository
 guidance own implementation and workflow. A historical rejection does not
 forbid a different design or a new workload-supported investigation.
 
-## Public release work
-
-[Public release readiness](public-release-readiness.md) is the authorized
-implementation plan based on `68ebfece6`. It records bounded repairs,
-performance decisions, packaging work, and deferred items. Candidate staging
-has passed on four platforms; the separate twenty installed-package cases
-remain outstanding. Official publication remains held.
-
-## x2cui package
-
-[x2cui](x2cui-package.md) is the plan, specification, and running record of
-the package over the CUI user-interface library. Gary accepted its
-decisions on 2026-11-10. The package is implemented on macOS and in a
-browser; on Linux arm64 and x86_64 it builds and passes its off-screen
-checks.
-
-[x2cui lists and tables](x2cui-lists-and-tables.md) records `ui.each`,
-`ui.item`, `ui.table` with a Map of columns, `ui.table_row`, and `ui.cell`,
-with the package's generated method forms and their option values. Gary
-accepted its decisions on 2026-11-11. It is implemented in the package.
-
-## Method-form macros
-
-[Method-form macros](method-form-macros.md) gives decorators and Expression
-macros method forms, as `ui.row (...) { }` and `ui.button(...)`. Gary
-accepted its decisions on 2026-11-11. The compiler semantics, decisions 1 to
-4, method forms inside templates, forwarding of `Entry` rows into calls,
-`Decl` holes in `foreach` headers, computed macro names in templates, and
-sequence holes before final `Entry` rows are implemented with fixtures and
-a book section; the x2cui option lowering, decision 5, is package work.
-File-scope and type-name method forms (`T.name(...)`) are merged into `dev`.
-
-## Live UI and runtime loading
-
-The [x2cui Lisp surface](x2cui-lisp-surface.md) draws a UI held as a List.
-The [builder](x2cui-builder.md) edits its flow layout directly, switches
-cards, and runs Lisp or native message handlers. Free placement remains
-future work. [Runtime native modules](runtime-native-modules.md) let a running
-host compile or load x2c functions. All three are implemented.
-
 ## Current work
 
-Reevaluated on 2026-11-15 against `955dfde73`. The repair batch below
-resolves the first-hover, alias-member collision, native-module probe, lint
-classification, Lisp explanation, and Notes command items. The earlier
-included-alias collision already rejects correctly. Remaining work below
-retains its prior scope; completed and superseded work is recorded in history.
+The [release and development history](HISTORY.md#016-releases-and-subsequent-development)
+records the published 0.16 series, installed-package evidence, and completed
+compiler, package, website, and UI plans.
 
-| Remaining work | Current evidence and owner | Next bounded action |
-| --- | --- | --- |
-| List rendering recursion | [List rendering](../lib/list/rendering.x) has no recursive floor check. Regex matching was repaired in PR #650 after focused measurements; see the [release plan](public-release-readiness.md). | List rendering remains deferred; do not expand the accepted Regex repair. |
-| Optional structured lint findings | [Lint](../commands/lint/x2c-lint.x) still prints human text only; [Lint.print](../commands/lint/lint.x) has findings to reuse. | Complete the previously approved List-output option and thin compiler consumer; keep execution optional for the shipped lint command. |
-
-### Evidence questions
-
-- Included-header attribute macros: the [reference](../docs/src/reference/language.md)
-  supports attribute-prefix macros in ordinary mode, but the included-header
-  probe fails without `--cpp`. Trace header visibility through
-  [type parsing](../src/parse/types.x) before classifying the gap or choosing
-  a compatibility change.
-
-The CPP overflow and Linux weak-provider findings are now selected repairs,
-not deferrals. CPP arithmetic leaves unsupported intermediate results undecided.
-Linux REPL linking retains selected shared-library providers while preserving
-weak declarations and missing-provider inspection. The release plan records
-focused evidence and candidate validation requirements.
-
-Dormant feasibility studies and unselected optimization ideas are historical,
-not active work. No broad null audit, public-API deletion, extra gate, or new
-benchmark campaign is commissioned by this list.
+Deep List rendering, optional structured lint output, and included-header
+attribute macros without `--cpp` retain their recorded deferrals. The
+[November follow-up](HISTORY.md#deferred-items-follow-up-2026-11-15)
+records their scope. The x2cui builder's free-placement mode remains future
+work.
 
 ## Required plan review
 
