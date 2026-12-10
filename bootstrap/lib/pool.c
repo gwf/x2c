@@ -805,7 +805,7 @@ static Bytes f9_interning___PoolTable_new_controls(PoolTable _27, unsigned _28){
       if(__1(_28)){
         Block _32 = Bytes_block(_31);
         (void) Block_scope(_32);
-        struct __17110560212926631586 * _33 =(void *)((unsigned char *) _31 + _29);
+        struct __17110560212926631586 * _33 =(void *) &((unsigned char *) _31)[_29];
         _33 -> hashes = Scope_calloc_in(& _32 -> lifetime, _28, sizeof(unsigned));
       }
       Bytes _34 = _31;

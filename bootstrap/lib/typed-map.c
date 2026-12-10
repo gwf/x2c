@@ -1173,7 +1173,7 @@ static Bytes MapIntInt_new_controls(MapIntInt _23, unsigned _24){
       if(__11(_24)){
         Block _28 = Bytes_block(_27);
         (void) Block_scope(_28);
-        struct __14822713668161660817 * _29 =(void *)((unsigned char *) _27 + _25);
+        struct __14822713668161660817 * _29 =(void *) &((unsigned char *) _27)[_25];
         _29 -> hashes = Scope_calloc_in(& _28 -> lifetime, _24, sizeof(unsigned));
       }
       Bytes _30 = _27;
@@ -2393,7 +2393,7 @@ static Bytes MapLongDouble_new_controls(MapLongDouble _354, unsigned _355){
       if(__44(_355)){
         Block _359 = Bytes_block(_358);
         (void) Block_scope(_359);
-        struct __16595476876106992296 * _360 =(void *)((unsigned char *) _358 + _356);
+        struct __16595476876106992296 * _360 =(void *) &((unsigned char *) _358)[_356];
         _360 -> hashes = Scope_calloc_in(& _359 -> lifetime, _355, sizeof(unsigned));
       }
       Bytes _361 = _358;
@@ -3513,7 +3513,7 @@ static Bytes MapStringString_new_controls(MapStringString _685, unsigned _686){
       if(__77(_686)){
         Block _690 = Bytes_block(_689);
         (void) Block_scope(_690);
-        struct __17532418340009123732 * _691 =(void *)((unsigned char *) _689 + _687);
+        struct __17532418340009123732 * _691 =(void *) &((unsigned char *) _689)[_687];
         _691 -> hashes = Scope_calloc_in(& _690 -> lifetime, _686, sizeof(unsigned));
       }
       Bytes _692 = _689;
@@ -4618,7 +4618,7 @@ static Bytes MapStringInt_new_controls(MapStringInt _1016, unsigned _1017){
       if(__110(_1017)){
         Block _1021 = Bytes_block(_1020);
         (void) Block_scope(_1021);
-        struct __11462062982442616591 * _1022 =(void *)((unsigned char *) _1020 + _1018);
+        struct __11462062982442616591 * _1022 =(void *) &((unsigned char *) _1020)[_1018];
         _1022 -> hashes = Scope_calloc_in(& _1021 -> lifetime, _1017, sizeof(unsigned));
       }
       Bytes _1023 = _1020;

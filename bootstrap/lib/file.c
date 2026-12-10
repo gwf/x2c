@@ -157,6 +157,7 @@ static inline int File_stat(File file, struct stat * buf){
   return fstat(File_fileno(file), buf);
 }
 
+int File_close(File);
 static String _text(const void * bytes, size_t length);
 static int _string_allocation(size_t length);
 static void _validate_text(const void * bytes, size_t length);
@@ -258,7 +259,7 @@ String File_readline(File file){
 String File_readblock(File file, long size){
   if(! __21) File_initialize();  if(size < 0){
     Var _12 = String_var(String_join(NULL, cons(String_var(String_new("File.readblock")), NULL))); {
-      static const X2CErrorSite _79 = {.file = "../../lib/file.x",.function = "File_readblock",.line = 110,.runtime = 1};  x2c_error_raise_n(& _79, 4372499598, 2, Symbol_var(34096809266140), _12, Symbol_var(1265290), long_var(size));  __builtin_unreachable();
+      static const X2CErrorSite _79 = {.file = "../../lib/file.x",.function = "File_readblock",.line = 111,.runtime = 1};  x2c_error_raise_n(& _79, 4372499598, 2, Symbol_var(34096809266140), _12, Symbol_var(1265290), long_var(size));  __builtin_unreachable();
     }
 
   }
@@ -390,7 +391,7 @@ FileReadStatus File_readline_buffer(File f, Buffer dest){
   if(! __21) File_initialize();  if(! f || dest == NULL) return 11703268;  Buffer_clear(dest);  int error = 0, nul = 0;  int failed = _read_text_line(f, dest, &(error), &(nul));  if(nul){
     Buffer_clear(dest); {
       Var _38 = String_var(String_join(NULL, cons(String_var(String_new("File.readline_buffer")), NULL)));  Var _39 = String_var(String_join(NULL, cons(String_var(String_new("embedded NUL")), NULL))); {
-        static const X2CErrorSite _80 = {.file = "../../lib/file.x",.function = "File_readline_buffer",.line = 288,.runtime = 1};  x2c_error_raise_n(& _80, 4372499598, 2, Symbol_var(34096809266140), _38, Symbol_var(1218550748), _39);  __builtin_unreachable();
+        static const X2CErrorSite _80 = {.file = "../../lib/file.x",.function = "File_readline_buffer",.line = 289,.runtime = 1};  x2c_error_raise_n(& _80, 4372499598, 2, Symbol_var(34096809266140), _38, Symbol_var(1218550748), _39);  __builtin_unreachable();
       }
 
     }
@@ -467,7 +468,7 @@ File File_open(const char * path, const char * mode){
 
 File File_fdopen(int fildes, const char * mode){
   if(! __21) File_initialize();  if(! mode){
-    static const X2CErrorSite _81 = {.file = "../../lib/file.x",.function = "File_fdopen",.line = 453,.runtime = 1};  x2c_error_raise_n(& _81, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(412057948));  __builtin_unreachable();
+    static const X2CErrorSite _81 = {.file = "../../lib/file.x",.function = "File_fdopen",.line = 454,.runtime = 1};  x2c_error_raise_n(& _81, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(412057948));  __builtin_unreachable();
   }
   File file = fdopen(fildes, mode);  if(file) return file;  int error = errno;  x2c_io_fail(Symbol_var(412057948), error);
 }
@@ -475,24 +476,24 @@ File File_fdopen(int fildes, const char * mode){
 _Noreturn void File_path_error(Var operation, String path, int error);
 File File_popen(const char * cmd, const char * mode){
   if(! __21) File_initialize();  if(! cmd || ! mode){
-    static const X2CErrorSite _82 = {.file = "../../lib/file.x",.function = "File_popen",.line = 468,.runtime = 1};  x2c_error_raise_n(& _82, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(34570588));  __builtin_unreachable();
+    static const X2CErrorSite _82 = {.file = "../../lib/file.x",.function = "File_popen",.line = 469,.runtime = 1};  x2c_error_raise_n(& _82, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(34570588));  __builtin_unreachable();
   }
   File file = popen(cmd, mode);  if(file) return file;  int error = errno;  File_path_error(Symbol_var(34570588), String_new(cmd), error);
 }
 
 File File_reopen(File file, const char * path, const char * mode){
   if(! __21) File_initialize();  if(! file || ! path || ! mode){
-    static const X2CErrorSite _83 = {.file = "../../lib/file.x",.function = "File_reopen",.line = 483,.runtime = 1};  x2c_error_raise_n(& _83, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(1219461468));  __builtin_unreachable();
+    static const X2CErrorSite _83 = {.file = "../../lib/file.x",.function = "File_reopen",.line = 484,.runtime = 1};  x2c_error_raise_n(& _83, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(1219461468));  __builtin_unreachable();
   }
   File opened = freopen(path, mode, file);  if(opened) return opened;  int error = errno;  File_path_error(Symbol_var(1219461468), String_new(path), error);
 }
 
 _Noreturn void File_path_error(Var operation, String path, int error){
   if(! __21) File_initialize();  if(error == ENOENT){
-    static const X2CErrorSite _84 = {.file = "../../lib/file.x",.function = "File_path_error",.line = 497,.runtime = 1};  x2c_error_raise_n(& _84, 31862161386376, 3, Symbol_var(34096809266140), operation, Symbol_var(1051920), String_var(path), Symbol_var(11703198), int_var(error));  __builtin_unreachable();
+    static const X2CErrorSite _84 = {.file = "../../lib/file.x",.function = "File_path_error",.line = 498,.runtime = 1};  x2c_error_raise_n(& _84, 31862161386376, 3, Symbol_var(34096809266140), operation, Symbol_var(1051920), String_var(path), Symbol_var(11703198), int_var(error));  __builtin_unreachable();
   }
   {
-    static const X2CErrorSite _85 = {.file = "../../lib/file.x",.function = "File_path_error",.line = 498,.runtime = 1};  x2c_error_raise_n(& _85, 20399393368, 3, Symbol_var(34096809266140), operation, Symbol_var(1051920), String_var(path), Symbol_var(11703198), int_var(error));  __builtin_unreachable();
+    static const X2CErrorSite _85 = {.file = "../../lib/file.x",.function = "File_path_error",.line = 499,.runtime = 1};  x2c_error_raise_n(& _85, 20399393368, 3, Symbol_var(34096809266140), operation, Symbol_var(1051920), String_var(path), Symbol_var(11703198), int_var(error));  __builtin_unreachable();
   }
 
 }
@@ -507,7 +508,7 @@ static String _text(const void * bytes, size_t length){
 
 static int _string_allocation(size_t length){
   if(length >= INT_MAX){
-    static const X2CErrorSite _86 = {.file = "../../lib/file.x",.function = "_string_allocation",.line = 536,.runtime = 1};  x2c_error_raise_n(& _86, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(length));  __builtin_unreachable();
+    static const X2CErrorSite _86 = {.file = "../../lib/file.x",.function = "_string_allocation",.line = 539,.runtime = 1};  x2c_error_raise_n(& _86, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(length));  __builtin_unreachable();
   }
   return(int) length + 1;
 }
@@ -515,7 +516,7 @@ static int _string_allocation(size_t length){
 static void _validate_text(const void * bytes, size_t length){
   if(! length) return;  if(memchr(bytes, '\0', length)){
     Var _46 = String_var(String_join(NULL, cons(String_var(String_new("File.text")), NULL)));  Var _47 = String_var(String_join(NULL, cons(String_var(String_new("embedded NUL")), NULL))); {
-      static const X2CErrorSite _87 = {.file = "../../lib/file.x",.function = "_validate_text",.line = 544,.runtime = 1};  x2c_error_raise_n(& _87, 4372499598, 2, Symbol_var(34096809266140), _46, Symbol_var(1218550748), _47);  __builtin_unreachable();
+      static const X2CErrorSite _87 = {.file = "../../lib/file.x",.function = "_validate_text",.line = 547,.runtime = 1};  x2c_error_raise_n(& _87, 4372499598, 2, Symbol_var(34096809266140), _46, Symbol_var(1218550748), _47);  __builtin_unreachable();
     }
 
   }
@@ -627,7 +628,7 @@ static String _regular_text(File file, size_t requested){
 
       }
       content = Block_new(sizeof(char));  if(count >= INT_MAX - 1){
-        static const X2CErrorSite _88 = {.file = "../../lib/file.x",.function = "_regular_text",.line = 645,.runtime = 1};  x2c_error_raise_n(& _88, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(count));  __builtin_unreachable();
+        static const X2CErrorSite _88 = {.file = "../../lib/file.x",.function = "_regular_text",.line = 648,.runtime = 1};  x2c_error_raise_n(& _88, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(count));  __builtin_unreachable();
       }
       _append_text(content, first, count);  String_free(first);  first = NULL;  unsigned char byte =(unsigned char) next;  Block_append(content, & byte, 1);  _append_rest(content, file); {
         String _67 = _text(content -> bytes, content -> length); {
@@ -653,7 +654,7 @@ static void _append_rest(Block content, File file){
 static void _append_text(Block content, const void * bytes, size_t count){
   if(count >= INT_MAX - content -> length){
     size_t size = content -> length + count; {
-      static const X2CErrorSite _89 = {.file = "../../lib/file.x",.function = "_append_text",.line = 671,.runtime = 1};  x2c_error_raise_n(& _89, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(size));  __builtin_unreachable();
+      static const X2CErrorSite _89 = {.file = "../../lib/file.x",.function = "_append_text",.line = 674,.runtime = 1};  x2c_error_raise_n(& _89, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(size));  __builtin_unreachable();
     }
 
   }
@@ -718,7 +719,7 @@ static int _next_line(Iter iter, Var * out){
 
 static File _open_path(const char * path, const char * mode, Symbol op){
   if(! path || ! mode){
-    static const X2CErrorSite _90 = {.file = "../../lib/file.x",.function = "_open_path",.line = 711,.runtime = 1};  x2c_error_raise_n(& _90, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(op));  __builtin_unreachable();
+    static const X2CErrorSite _90 = {.file = "../../lib/file.x",.function = "_open_path",.line = 714,.runtime = 1};  x2c_error_raise_n(& _90, 4372499598, 1, Symbol_var(34096809266140), Symbol_var(op));  __builtin_unreachable();
   }
   File file = fopen(path, mode);  if(file) return file;  int error = errno;  File_path_error(Symbol_var(op), String_new(path), error);
 }

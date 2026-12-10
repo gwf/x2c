@@ -15499,7 +15499,7 @@ __attribute__((noinline, cold)) static void __21513(void){
   __12662 = cons(__12661, NULL);
   __12663 = cons(__12381, __12662);
   __12664 = cons(__1004, __12663);
-  __12665 = String_new("90939cdc");
+  __12665 = String_new("60202e69");
   __12666 = String_var(__12665);
   __12667 = String_new("cwd:./pthread.h");
   __12668 = String_var(__12667);
@@ -15809,7 +15809,7 @@ __attribute__((noinline, cold)) static void __21514(void){
   __12969 = cons(__1004, __12968);
   __12970 = String_new("lib/file.x");
   __12971 = String_var(__12970);
-  __12972 = String_new("3f436df2");
+  __12972 = String_new("504db8f2");
   __12973 = String_var(__12972);
   __12974 = cons(__12973, NULL);
   __12975 = cons(__12971, __12974);
@@ -16403,7 +16403,7 @@ __attribute__((noinline, cold)) static void __21515(void){
   __13560 = List_var(__13559);
   __13561 = String_new("lib/lisp/lisp.x");
   __13562 = String_var(__13561);
-  __13563 = String_new("ba2af5ef");
+  __13563 = String_new("086f9a19");
   __13564 = String_var(__13563);
   __13565 = cons(__13564, NULL);
   __13566 = cons(__13562, __13565);
@@ -16958,7 +16958,7 @@ __attribute__((noinline, cold)) static void __21516(void){
   __14112 = List_var(__14111);
   __14113 = String_new("lib/map/grouped.x");
   __14114 = String_var(__14113);
-  __14115 = String_new("78505465");
+  __14115 = String_new("7d6a463a");
   __14116 = String_var(__14115);
   __14117 = cons(__14116, NULL);
   __14118 = cons(__14114, __14117);
@@ -17113,7 +17113,7 @@ __attribute__((noinline, cold)) static void __21516(void){
   __14267 = List_var(__14266);
   __14268 = String_new("lib/match/plan.x");
   __14269 = String_var(__14268);
-  __14270 = String_new("323cb6af");
+  __14270 = String_new("5de63453");
   __14271 = String_var(__14270);
   __14272 = cons(__14271, NULL);
   __14273 = cons(__14269, __14272);
@@ -17168,7 +17168,7 @@ __attribute__((noinline, cold)) static void __21516(void){
   __14322 = List_var(__14321);
   __14323 = String_new("lib/match/wordcode.x");
   __14324 = String_var(__14323);
-  __14325 = String_new("6dd813ea");
+  __14325 = String_new("cd70ea1a");
   __14326 = String_var(__14325);
   __14327 = cons(__14326, NULL);
   __14328 = cons(__14324, __14327);
@@ -19048,7 +19048,7 @@ __attribute__((noinline, cold)) static void __21520(void){
   __16190 = cons(__1004, __16189);
   __16191 = String_new("src/builtins.x");
   __16192 = String_var(__16191);
-  __16193 = String_new("3ac9c6b4");
+  __16193 = String_new("a60192c7");
   __16194 = String_var(__16193);
   __16195 = String_new("src/macros/macros.x");
   __16196 = String_var(__16195);
@@ -19772,7 +19772,7 @@ __attribute__((noinline, cold)) static void __21521(void){
   __16911 = List_var(__16910);
   __16912 = String_new("src/collect/walk.x");
   __16913 = String_var(__16912);
-  __16914 = String_new("6c301ba0");
+  __16914 = String_new("a3516174");
   __16915 = String_var(__16914);
   __16916 = cons(__16915, NULL);
   __16917 = cons(__16913, __16916);
@@ -19932,7 +19932,7 @@ __attribute__((noinline, cold)) static void __21522(void){
   __17068 = List_var(__17067);
   __17069 = String_new("src/compiler/declarations/defaults.x");
   __17070 = String_var(__17069);
-  __17071 = String_new("b1ee2398");
+  __17071 = String_new("757ac8ca");
   __17072 = String_var(__17071);
   __17073 = cons(__17072, NULL);
   __17074 = cons(__17070, __17073);
@@ -21752,7 +21752,7 @@ __attribute__((noinline, cold)) static void __21525(void){
   __18879 = List_var(__18878);
   __18880 = String_new("src/regions/regions.x");
   __18881 = String_var(__18880);
-  __18882 = String_new("f815eed5");
+  __18882 = String_new("2f81383c");
   __18883 = String_var(__18882);
   __18884 = cons(__18883, NULL);
   __18885 = cons(__18881, __18884);
@@ -22385,7 +22385,7 @@ __attribute__((noinline, cold)) static void __21526(void){
   __19509 = List_var(__19508);
   __19510 = String_new("src/parse/binding.x");
   __19511 = String_var(__19510);
-  __19512 = String_new("50bc35f5");
+  __19512 = String_new("75897aaf");
   __19513 = String_var(__19512);
   __19514 = cons(__19513, NULL);
   __19515 = cons(__19511, __19514);
@@ -22474,7 +22474,7 @@ __attribute__((noinline, cold)) static void __21527(void){
   __19595 = List_var(__19594);
   __19596 = String_new("src/parse/units.x");
   __19597 = String_var(__19596);
-  __19598 = String_new("a9ed864d");
+  __19598 = String_new("dfcc714f");
   __19599 = String_var(__19598);
   __19600 = cons(__19599, NULL);
   __19601 = cons(__19597, __19600);
@@ -22660,7 +22660,7 @@ __attribute__((noinline, cold)) static void __21527(void){
   __19781 = cons(__1004, __19780);
   __19782 = String_new("src/regions/analysis.x");
   __19783 = String_var(__19782);
-  __19784 = String_new("ed600881");
+  __19784 = String_new("ef580b3f");
   __19785 = String_var(__19784);
   __19786 = cons(__19785, NULL);
   __19787 = cons(__19783, __19786);
@@ -22675,7 +22675,7 @@ __attribute__((noinline, cold)) static void __21527(void){
   __19796 = List_var(__19795);
   __19797 = String_new("src/regions/flows.x");
   __19798 = String_var(__19797);
-  __19799 = String_new("1a30e10e");
+  __19799 = String_new("ffd60683");
   __19800 = String_var(__19799);
   __19801 = cons(__19800, NULL);
   __19802 = cons(__19798, __19801);
@@ -22709,14 +22709,14 @@ __attribute__((noinline, cold)) static void __21527(void){
   __19830 = List_var(__19829);
   __19831 = String_new("src/regions/values.x");
   __19832 = String_var(__19831);
-  __19833 = String_new("8ad28223");
+  __19833 = String_new("1f2acd10");
   __19834 = String_var(__19833);
   __19835 = cons(__19834, NULL);
   __19836 = cons(__19832, __19835);
   __19837 = List_var(__19836);
   __19838 = String_new("src/regions/walk.x");
   __19839 = String_var(__19838);
-  __19840 = String_new("796dce4b");
+  __19840 = String_new("448042b4");
   __19841 = String_var(__19840);
   __19842 = cons(__19841, NULL);
   __19843 = cons(__19839, __19842);

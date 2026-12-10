@@ -183,7 +183,7 @@ typedef struct FileWalk{
   ModuleSource module;
   Map globs, visited;
   Array parts;
-  Map definitions, dependencies, statics, hashes;
+  Map definitions, dependencies, statics, hashes, region_effects;
   Map arms;
   Cpp start;
   int unit, linkage, line, pos, deferred;
@@ -2708,7 +2708,7 @@ static void f4_walk____walk_file(Compiler c, String path, String text, ModuleSou
                     * _114 = tokenizer -> layout;
                     {
                       FileWalk w ={
-                        .c = c, .path = path, .text = text, .dir = dir, .module = module, .globs = globs, .visited = visited, .parts = Array_new(), .definitions = Map_new(), .dependencies = _cache_map(), .statics = Map_new(), .hashes = _cache_map(), .arms = arms, .unit = Path_is_x2c_source(path), .line = 1
+                        .c = c, .path = path, .text = text, .dir = dir, .module = module, .globs = globs, .visited = visited, .parts = Array_new(), .definitions = Map_new(), .region_effects = Map_new(), .dependencies = _cache_map(), .statics = Map_new(), .hashes = _cache_map(), .arms = arms, .unit = Path_is_x2c_source(path), .line = 1
                       }
                       ;
                       if(String_equal(path, _canonical_path(c -> filename))) c -> meta_hashes = w.hashes;
@@ -3050,6 +3050,7 @@ static void f4_walk____parse(FileWalk * w, String segment, Map overlay){
     x2c_cleanup_push(& _1022);
     {
       f4_walk____prepare(&((* w)), shadow, segment);
+      shadow -> region_effects =(* w).region_effects;
       Compiler_shallow_parse_overlay(shadow, (* w).globs, overlay);
       (* w).c -> collection_native |= shadow -> collection_native;
       (* w).linkage = shadow -> open_linkage;
@@ -3224,7 +3225,7 @@ static Array f4_walk____include_dirs(List extra_dirs, String includer_dir, int c
 
 static void f4_walk____add_defaults(FileWalk * w){
   if((* w).c -> signature_only || ! f4_walk____produces(&((* w)))) return;
-  Map generated = Compiler_select_declaration_defaults((* w).c, (* w).path, (* w).globs, (* w).parts, (* w).definitions, (* w).statics);
+  Map generated = Compiler_select_declaration_defaults((* w).c, (* w).path, (* w).globs, (* w).parts, (* w).definitions, (* w).statics, (* w).region_effects);
   if((* w).unit && Map_truth(generated)) _publish_unit_statics((* w).statics, generated, (* w).path);
   if(Map_truth(generated)) Array_push((* w).parts, Map_var(_cache_copy(generated)));
 }

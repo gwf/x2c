@@ -326,7 +326,7 @@ static Bytes ExportMemo_new_controls(ExportMemo _15, unsigned _16){
       if(__1(_16)){
         Block _20 = Bytes_block(_19);
         (void) Block_scope(_20);
-        struct __16090113942110490255 * _21 =(void *)((unsigned char *) _19 + _17);
+        struct __16090113942110490255 * _21 =(void *) &((unsigned char *) _19)[_17];
         _21 -> hashes = Scope_calloc_in(& _20 -> lifetime, _16, sizeof(unsigned));
       }
       Bytes _22 = _19;

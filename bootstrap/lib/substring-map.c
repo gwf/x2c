@@ -299,7 +299,7 @@ static Bytes MapSubInt_new_controls(MapSubInt _16, unsigned _17){
       if(__1(_17)){
         Block _21 = Bytes_block(_20);
         (void) Block_scope(_21);
-        struct __17869680542657833218 * _22 =(void *)((unsigned char *) _20 + _18);
+        struct __17869680542657833218 * _22 =(void *) &((unsigned char *) _20)[_18];
         _22 -> hashes = Scope_calloc_in(& _21 -> lifetime, _17, sizeof(unsigned));
       }
       Bytes _23 = _20;

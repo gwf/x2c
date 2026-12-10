@@ -305,7 +305,9 @@ Var Compiler_freeze_declaration_syntax(Compiler c, Var syntax);
 
 Var Compiler_thaw_declaration_syntax(Compiler c, Var syntax);
 
-Map Compiler_select_declaration_defaults(Compiler c, String path, Map symbols, Array parts, Map definitions, Map statics);
+Map Compiler_select_declaration_defaults(Compiler c, String path, Map symbols, Array parts, Map definitions, Map statics, Map region_effects);
+
+List Compiler_bind_default_contract(Compiler c, List contract);
 
 List Compiler_anchor_origin(Compiler c, List node, Token token);
 

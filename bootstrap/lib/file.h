@@ -168,5 +168,6 @@ File File_popen(const char * cmd, const char * mode);
 File File_reopen(File file, const char * path, const char * mode);
 _Noreturn void File_path_error(Var operation, String path, int error);
 void File_initialize(void);
+int File_close(File);
 
 #endif /* __12128671004280237014 */
