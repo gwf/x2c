@@ -151,8 +151,7 @@ Scheduler Scheduler.free(Scheduler handle) {
   return NULL;
 }
 $cleanup.by(Scheduler, free);
-$region.effect(Scheduler.cleanup, %(free));
-$region.effect(Scheduler.free, %(free));
+$region.effect(Scheduler.free, %(summary 0 ()));
 $torch.box(Scheduler, <torch--sch>, scheduler);
 
 static void _check(int status, String operation) {
