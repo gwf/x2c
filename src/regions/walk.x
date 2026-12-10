@@ -40,11 +40,13 @@ module void _walk(Walk &w, Var node) {
     /* A jump leaves the statements after it to another path, and a label is
        where that path arrives, so neither carries forward what the path
        before it freed. */
-    case %((!or goto label) *): _revive(w);
+    case %(goto ?label): _walk_goto(w, label);
+    case %(label ?label): _walk_label(w, label);
     case $expression_statement(?expression): _walk_expression(w, expression);
     /* A control construct's children run conditionally, so they count as a
        nested block: what they free does not end the fall-through. */
-    case %((!or if while do for switch try match with foreach finally) *):
+    case %(if ?test ?yes *otherwise): _walk_if(w, test, yes, otherwise);
+    case %((!or while do for switch try match with foreach finally) *):
       _walk_conditional(w, node.cdr());
     case %(catchcases ?rows): _walk(w, rows);
     case %((!or expr case) *): _scan(w, node, 0);
@@ -77,10 +79,60 @@ static void _walk_sequence(Walk &w, List statements) {
   foreach (List statement in statements) _walk(w, statement);
 }
 
+/* Walk each arm with its incoming identities. Only stores to a binding
+   from outside the arm need to save values for the other path. */
+static void _walk_if(Walk &w, Var test, Var yes, List otherwise) {
+  _walk(w, test);
+  Branch first = {.outer = w.branch, .depth = w.depth}, second = first;
+  _walk_arm(w, first, yes);
+  if (!otherwise) {
+    _apply_values(w, first.before, first.exits ? <restore> : <join>, NULL);
+    return;
+  }
+  _apply_values(w, first.before, <swap>, NULL);
+  _walk_arm(w, second, otherwise.car());
+  if (!first.exits) {
+    Symbol mode = second.exits ? <restore> : <join>;
+    _apply_values(w, second.before, mode, first.before);
+    _apply_values(w, first.before, mode, NULL);
+  }
+  else if (second.exits) _leave_arm(w);
+}
+
+static void _walk_arm(Walk &w, Branch &arm, Var body) {
+  Map restored = w.restored;
+  with (w.branch = &arm, w.depth = w.depth + 1, w.conditional = 0) {
+    _walk(w, body);
+  }
+  w.restored = restored;
+}
+
+/* A sibling starts with the saved values. A join combines incoming values
+   with the fallthrough. Swapping also saves the finished arm for its join. */
+static void _apply_values(Walk &w, Map states, Symbol mode, Map except) {
+  if (!states) return;
+  foreach (Var (binding, state) in states) {
+    if (except && binding in except) continue;
+    Fact fact = binding;
+    (Acquired values, int empty) = state;
+    if (mode == <swap>) states[binding] = $(fact.acquired, fact.empty);
+    fact.acquired = mode == <join> ? _join_acquired(fact.acquired, values)
+                                   : values;
+    fact.empty = empty && (mode != <join> || fact.empty);
+    if (fact.release && !fact.release.closed) _reassign_cleanup(w, fact);
+  }
+}
+
+static void _leave_arm(Walk &w) {
+  if (w.branch && !w.conditional) w.branch.exits = 1;
+}
+
 static void _walk_conditional(Walk &w, List children) {
   Map restored = w.restored;
   w.depth += 1;
+  w.conditional++;
   foreach (Var child in children) _walk(w, child);
+  w.conditional--;
   w.depth -= 1;
   w.restored = restored;
 }
@@ -100,6 +152,7 @@ static void _close_to(Region region, Region outer) {
 }
 
 static void _walk_return(Walk &w, Type type, Var result) {
+  _leave_arm(w);
   _scan(w, result, 0);
   _flow(w, result, type, <return>, NULL);
   _revive(w);
@@ -109,6 +162,32 @@ static void _walk_return(Walk &w, Type type, Var result) {
    Where that path ends, nothing it freed is known to be freed any more. */
 static void _revive(Walk &w) {
   foreach (Fact fact in w.facts) fact.dead = 0;
+}
+
+/* A forward jump contributes its values at the target, leaving the
+   intervening fallthrough free to transfer a handle. */
+static void _walk_goto(Walk &w, Var label) {
+  _leave_arm(w);
+  _revive(w);
+  if (!w.jumps) w.jumps = {};
+  Var saved = w.jumps[label];
+  Map incoming = saved is void ? Map.new() : saved.map();
+  if (saved is void) w.jumps[label] = incoming;
+  foreach (Fact fact in w.facts) {
+    if (!fact.acquired) continue;
+    Acquired values = fact.acquired;
+    Var prior;
+    if (incoming.try_get(fact, prior))
+      values = _join_acquired(values, prior.car());
+    incoming[fact] = $(values, 0);
+  }
+}
+
+static void _walk_label(Walk &w, Var label) {
+  _revive(w);
+  Var saved;
+  if (w.jumps && w.jumps.try_get(label, saved))
+    _apply_values(w, saved, <join>, NULL);
 }
 
 static void _walk_expression(Walk &w, Var expression) {
@@ -171,7 +250,8 @@ static void _walk_defer(Walk &w, Var body) {
       return;
     }
     case %(free *) if (fact): {
-      fact.release = _open_region(w, <auto>, fact);
+      if (!fact.release || fact.release.closed || fact.release.depth != w.depth)
+        fact.release = _open_region(w, <auto>, fact);
       if (!fact.empty) _arm(fact, fact.release);
       return;
     }
@@ -231,7 +311,9 @@ static void _scan(Walk &w, Var value, int deferred) {
   while ((int) w.pending.len() > base) {
     Var node = w.pending.take_last();
     if (node == <nested> || node == <unnested>) {
-      w.depth += node == <nested> ? 1 : -1;
+      int change = node == <nested> ? 1 : -1;
+      w.conditional += change;
+      w.depth += change;
       continue;
     }
     if (_scan_call_node(w, node)) continue;
@@ -344,11 +426,16 @@ static void _assign(Walk &w, Fact fact, Var value, Type type, int store) {
   if (kept && source && !copies && !source.empty)
     acquired = _acquired(source);
   if (copies || (source && !kept)) acquired = NULL;
-  // A nested store runs on some paths; the others keep the earlier value.
-  if (!acquired && store && fact.depth < w.depth) acquired = fact.acquired;
-  fact.acquired = acquired;
+  int nested = store && fact.depth < w.depth;
   int empty = source ? source.empty : _empty(value);
-  fact.empty = empty && (!store || fact.depth >= w.depth || fact.empty);
+  if (nested && w.branch && (acquired != fact.acquired ||
+      (empty != fact.empty && !_number(w, type, value))))
+    _save_binding(w.branch, fact);
+  if (nested && w.branch && !w.conditional)
+    nested = 0;
+  if (nested) acquired = _join_acquired(acquired, fact.acquired);
+  fact.acquired = acquired;
+  fact.empty = empty && (!nested || fact.empty);
   fact.dead = 0;
   fact.points = kept && source ? source.points : NULL;
   fact.place = kept && source ? source.place : NULL;
@@ -365,6 +452,14 @@ static void _assign(Walk &w, Fact fact, Var value, Type type, int store) {
   if (fact.release && !fact.release.closed) _reassign_cleanup(w, fact);
 }
 
+static void _save_binding(Branch *branch, Fact fact) {
+  for (; branch && fact.depth <= branch.depth; branch = branch.outer) {
+    if (!branch.before) branch.before = {};
+    if (!(fact in branch.before))
+      branch.before[fact] = $(fact.acquired, fact.empty);
+  }
+}
+
 /* A same-depth assignment replaces the value on every path. All aliases
    lose that binding's previous cleanup. A conditional assignment adds the
    new value to those the binding can still release. */
@@ -379,9 +474,11 @@ static void _reassign_cleanup(Walk &w, Fact fact) {
 }
 
 static void _arm(Fact fact, Region release) {
-  Acquired value = _acquired(fact);
-  if (!((void *) release in value.cleanups))
-    value.cleanups = cons((void *) release, value.cleanups);
+  foreach (void *cell in _acquired(fact)) {
+    List *cleanups = cell;
+    if (!((void *) release in *cleanups))
+      *cleanups = cons((void *) release, *cleanups);
+  }
 }
 
 /* A static or extern local is not the function's storage, so the walk

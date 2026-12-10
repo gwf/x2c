@@ -206,6 +206,7 @@ static void _analyze(Walk &w, List function) {
   w.facts = {};
   w.sinks = {};
   w.restored = {};
+  w.jumps = NULL;
   w.open = NULL;
   w.depth = w.origin = 0;
   w.fresh = fresh;

@@ -41,11 +41,10 @@
 
 // walk state
 
-/* Aliases share the cleanups scheduled for their value. Several bindings
-   can hold the same value before one of them transfers ownership. */
-module typedef struct Acquired {
-  List cleanups;
-} *Acquired;
+/* Each possible value has its own mutable list of cleanup registrations.
+   Assignments share those cells; a branch joins the possible values without
+   changing the identities held by other bindings. */
+module typedef List Acquired;  // entries point to List cells holding Regions
 
 /* An open or closed region. `kind` is scope, pool, slot, auto, local: the
    storage of a Scope local whose end has not been seen, or frame: the
@@ -86,6 +85,13 @@ module typedef struct Fact {
   Acquired acquired;
 } *Fact;
 
+/* The acquired values before each binding's first store in one if arm. */
+module typedef struct Branch {
+  struct Branch *outer;
+  Map before;
+  int depth, exits;
+} Branch;
+
 /* The walk state for one unit. `facts` maps a binding to its Fact, `open`
    is the innermost open region, `frame` is the region of the function's
    own storage, and `restored` holds the places a `with` or another `defer`
@@ -98,10 +104,12 @@ module typedef struct Fact {
    walked. */
 module typedef struct Walk {
   Compiler c;
-  Map summaries, facts, sinks, restored, effects, readers;
+  Map summaries, facts, sinks, restored, effects, readers, jumps;
   Array warnings, pending, freed;
   ArrayInt stale;
   Region open, frame;
+  Branch *branch;
+  int conditional;
   String function;
   int depth, origin, fresh, changed, meta, audit, strict, current;
 } Walk;
