@@ -1,0 +1,44 @@
+unittest/compiler-fixtures/region-mutable-auto-reject.x:7:3: region: 'out' can outlive the region it was allocated in when returned
+    return out;
+    ^^^^^^
+  note: region opened at line 4
+
+unittest/compiler-fixtures/region-mutable-auto-reject.x:14:3: region: 'out' can outlive the region it was allocated in when returned
+    return out;
+    ^^^^^^
+  note: region opened at line 11
+
+unittest/compiler-fixtures/region-mutable-auto-reject.x:23:3: region: 'out' is read after its owning region ended
+    return out;
+    ^^^^^^
+
+unittest/compiler-fixtures/region-mutable-auto-reject.x:23:3: region: 'out' is used after the region that allocated it ended
+    return out;
+    ^^^^^^
+  note: region opened at line 18
+
+unittest/compiler-fixtures/region-mutable-auto-reject.x:29:3: region: 'a' can outlive the region it was allocated in when returned
+    return a;
+    ^^^^^^
+  note: region opened at line 27
+
+unittest/compiler-fixtures/region-mutable-auto-reject.x:36:3: region: 'next' can outlive the region it was allocated in when returned
+    return next;
+    ^^^^^^
+  note: region opened at line 33
+
+unittest/compiler-fixtures/region-mutable-auto-reject.x:43:3: region: 'b' can outlive the region it was allocated in when returned
+    return b;
+    ^^^^^^
+  note: region opened at line 41
+
+unittest/compiler-fixtures/region-mutable-auto-reject.x:50:3: region: 'out' can outlive the region it was allocated in when returned
+    return out;
+    ^^^^^^
+  note: region opened at line 47
+
+unittest/compiler-fixtures/region-mutable-auto-reject.x:55:3: region: 'input' can outlive the region it was allocated in when returned
+    return input;
+    ^^^^^^
+  note: region opened at line 54
+

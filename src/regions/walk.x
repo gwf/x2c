@@ -40,7 +40,12 @@ module void _walk(Walk &w, Var node) {
     /* A jump leaves the statements after it to another path, and a label is
        where that path arrives, so neither carries forward what the path
        before it freed. */
-    case %((!or goto label) *): _revive(w);
+    case %(goto ?label): {
+      if (!w.jump_targets) w.jump_targets = {};
+      w.jump_targets[label] = 1;
+      _revive(w);
+    }
+    case %(label ?label): { w.jump_targets.del(label); _revive(w); }
     case $expression_statement(?expression): _walk_expression(w, expression);
     /* A control construct's children run conditionally, so they count as a
        nested block: what they free does not end the fall-through. */
@@ -166,13 +171,15 @@ static void _walk_defer(Walk &w, Var body) {
   Fact fact = _fact_of(w, arguments.car(), NULL);
   match (callee ? _effect(w, callee) : void) {
     case %(!or (free *) (close local))
-      if (fact && fact.constant && fact.param < 0): {
-      if (!fact.empty)
-        _acquired(fact).cleanup = _open_region(w, <auto>, NULL);
+      if (fact && fact.constant): {
+      if (!fact.empty) _arm(fact, _open_region(w, <auto>, NULL));
       return;
     }
-    case %(free *) if (fact && fact.param < 0): {
-      fact.region = _open_region(w, <auto>, NULL);
+    case %(free *) if (fact): {
+      if (!fact.release || fact.release.closed ||
+          fact.release.depth != w.depth)
+        fact.release = _open_region(w, <auto>, fact);
+      if (!fact.empty) _arm(fact, fact.release);
       return;
     }
     case %(close local): {
@@ -297,9 +304,23 @@ static void _store(Walk &w, Var target, Var value) {
     return;
   }
   Symbol sink = _sink_of(base, through, object);
+  if (!object && base && _self_field(target, _binding_of(value)))
+    object = base;
   // Protocol indexing retains; a native field or pointer store may borrow.
   if (sink == <heap> && !(_unwrap(target) ~= %(getindex *))) sink = <raw>;
   _flow(w, value, type, sink, object);
+}
+
+/* A native handle can store itself in its own record. Inline fields share
+   that record; following a pointer field can reach unrelated storage. */
+static int _self_field(Var target, List binding) {
+  while (binding)
+    match (_unwrap(target)) {
+      case %(op (!quote .) ?base ?): target = base;
+      case %(op (!quote ->) ?base ?): return _binding_of(base) == binding;
+      default: return 0;
+    }
+  return 0;
 }
 
 /* `fact` receives `value`, declared or stored as `type`. A store of a
@@ -330,10 +351,11 @@ static void _assign(Walk &w, Fact fact, Var value, Type type, int store) {
   if (kept && source && !copies && !source.empty)
     acquired = _acquired(source);
   if (copies || (source && !kept)) acquired = NULL;
-  // A nested store runs on some paths; the others keep the earlier value.
-  if (!acquired && store && fact.depth < w.depth) acquired = fact.acquired;
+  int uncertain = store && (w.jump_targets || fact.depth < w.depth);
+  if (uncertain) acquired = _join_acquired(acquired, fact.acquired);
   fact.acquired = acquired;
-  fact.empty = source ? source.empty : _empty(value);
+  int empty = source ? source.empty : _empty(value);
+  fact.empty = empty && (!uncertain || fact.empty);
   fact.dead = 0;
   fact.points = kept && source ? source.points : NULL;
   fact.place = kept && source ? source.place : NULL;
@@ -347,6 +369,27 @@ static void _assign(Walk &w, Fact fact, Var value, Type type, int store) {
   fact.born = kept ? owners : 0;
   fact.param = kept && source ? source.param : -1;
   fact.element = kept && source ? source.element : 0;
+  if (fact.release && !fact.release.closed) _reassign_cleanup(w, fact);
+}
+
+/* A straight-line assignment disarms the previous value's cleanup.
+   A possible assignment keeps that cleanup and also arms the new value. */
+static void _reassign_cleanup(Walk &w, Fact fact) {
+  Region release = fact.release;
+  if (!w.jump_targets && w.depth == release.depth) {
+    release.kind = 0;
+    fact.release = _open_region(w, <auto>, fact);
+    fact.release.origin = release.origin;
+  }
+  if (!fact.empty) _arm(fact, fact.release);
+}
+
+static void _arm(Fact fact, Region release) {
+  foreach (void *cell in _acquired(fact)) {
+    List *cleanups = cell;
+    if (!((void *) release in *cleanups))
+      *cleanups = cons((void *) release, *cleanups);
+  }
 }
 
 /* A static or extern local is not the function's storage, so the walk

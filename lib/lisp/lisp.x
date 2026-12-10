@@ -38,6 +38,7 @@ macro Expression $lisp._standard.source() =>
   $x2c_embed_text("../../etc/init.xlisp");
 
 $cleanup.by(Lisp, destroy);
+$region.effect(Lisp.cleanup, %(free));
 
 #include "meta.x"
 #include "datum-reader.x"

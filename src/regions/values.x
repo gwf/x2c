@@ -335,8 +335,21 @@ module int _closed(Region region) {
   return region.closed || (cleanup && cleanup.closed);
 }
 
-module Region _cleanup(Acquired acquired) =>
-  acquired ? acquired.cleanup : NULL;
+/* The first cleanup that can end the value: an ended registration, or
+   the innermost registration that still owns it. */
+module Region _cleanup(Acquired acquired) {
+  Region first = NULL;
+  foreach (void *cell in acquired) {
+    List *cleanups = cell;
+    foreach (void *entry in *cleanups) {
+      Region region = entry;
+      if (!region.kind) continue;
+      if (region.closed) return region;
+      if (!first || region.depth > first.depth) first = region;
+    }
+  }
+  return first;
+}
 
 /* A known empty handle has no identity to share with another empty slot. */
 module int _empty(Var value) {
@@ -398,9 +411,15 @@ module Region _allocate_in(Walk &w, Fact slot) {
 }
 
 module Acquired _acquired(Fact fact) {
-  if (!fact.acquired)
-    fact.acquired = xcalloc(1, sizeof(struct Acquired));
+  if (!fact.acquired) fact.acquired = $(xcalloc(1, sizeof(List)));
   return fact.acquired;
+}
+
+module Acquired _join_acquired(Acquired left, Acquired right) {
+  if (!left || left == right) return right;
+  foreach (Var identity in right)
+    if (!(identity in left)) left = cons(identity, left);
+  return left;
 }
 
 /* The region a Scope local's own storage forms. It ends at `Scope.destroy`

@@ -1,0 +1,15 @@
+unittest/compiler-fixtures/region-managed-self-reference.x:21:3: region: 'op' can outlive the region it was allocated in when stored through an unknown pointer
+    op.foreign->user = op;
+    ^^
+  note: region opened at line 19
+
+unittest/compiler-fixtures/region-managed-self-reference.x:26:3: region: 'op' can outlive the region it was allocated in when stored through a parameter
+    outer.callback.user = op;
+    ^^^^^
+  note: region opened at line 25
+
+unittest/compiler-fixtures/region-managed-self-reference.x:33:3: region: 'op' can outlive the region it was allocated in when stored through an unknown pointer
+    target.callback.user = op;
+    ^^^^^^
+  note: region opened at line 30
+

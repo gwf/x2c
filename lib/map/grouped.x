@@ -95,7 +95,7 @@ macro Unit $map.grouped.storage.family(
       Block block = controls;
       (void) block.scope();
       struct _HashTrailer *trailer =
-        (void *) ((unsigned char *) controls + count);
+        (void *) &((unsigned char *) controls)[count];
       trailer.hashes =
         Scope_calloc_in(&block.lifetime, capacity, sizeof(unsigned));
     }

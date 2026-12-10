@@ -1,0 +1,42 @@
+unittest/compiler-fixtures/region-released-owners.x:20:3: region: 'file' can outlive the region it was allocated in when returned
+    return file;
+    ^^^^^^
+  note: region opened at line 19
+
+unittest/compiler-fixtures/region-released-owners.x:24:3: region: 'channel' can outlive the region it was allocated in when returned
+    return channel;
+    ^^^^^^
+  note: region opened at line 23
+
+unittest/compiler-fixtures/region-released-owners.x:28:3: region: 'lisp' can outlive the region it was allocated in when returned
+    return lisp;
+    ^^^^^^
+  note: region opened at line 27
+
+unittest/compiler-fixtures/region-released-owners.x:32:3: region: 'plan' can outlive the region it was allocated in when returned
+    return plan;
+    ^^^^^^
+  note: region opened at line 31
+
+unittest/compiler-fixtures/region-released-owners.x:36:3: region: 'cell' can outlive the region it was allocated in when returned
+    return cell;
+    ^^^^^^
+  note: region opened at line 35
+
+unittest/compiler-fixtures/region-released-owners.x:40:3: region: 'owner' can outlive the region it was allocated in when returned
+    return owner;
+    ^^^^^^
+  note: region opened at line 39
+
+unittest/compiler-fixtures/region-released-owners.x:45:3: after-free: 'cell' is used after it was freed
+    return cell.value;
+    ^^^^^^
+
+unittest/compiler-fixtures/region-released-owners.x:50:3: after-free: 'channel' is used after it was freed
+    return channel != NULL;
+    ^^^^^^
+
+unittest/compiler-fixtures/region-released-owners.x:55:3: after-free: 'file' is used after it was freed
+    return file.readline() != NULL;
+    ^^^^^^
+

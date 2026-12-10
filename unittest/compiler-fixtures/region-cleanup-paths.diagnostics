@@ -1,0 +1,34 @@
+unittest/compiler-fixtures/region-cleanup-paths.x:20:3: region: 'saved' can outlive the region it was allocated in when returned
+    return saved;
+    ^^^^^^
+  note: region opened at line 16
+
+unittest/compiler-fixtures/region-cleanup-paths.x:22:3: region: 'saved' can outlive the region it was allocated in when returned
+    return saved;
+    ^^^^^^
+  note: region opened at line 16
+
+unittest/compiler-fixtures/region-cleanup-paths.x:39:3: region: 'first' can outlive the region it was allocated in when returned
+    return first;
+    ^^^^^^
+  note: region opened at line 38
+
+unittest/compiler-fixtures/region-cleanup-paths.x:46:3: region: 'second' can outlive the region it was allocated in when returned
+    return second;
+    ^^^^^^
+  note: region opened at line 45
+
+unittest/compiler-fixtures/region-cleanup-paths.x:61:3: region: 'old' can outlive the region it was allocated in when returned
+    return old;
+    ^^^^^^
+  note: region opened at line 60
+
+unittest/compiler-fixtures/region-cleanup-paths.x:72:3: region: 'second' can outlive the region it was allocated in when returned
+    return second;
+    ^^^^^^
+  note: region opened at line 71
+
+unittest/compiler-fixtures/region-cleanup-paths.x:82:3: region: 'input' is read after its owning region ended
+    return input != NULL;
+    ^^^^^^
+

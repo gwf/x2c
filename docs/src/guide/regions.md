@@ -13,11 +13,30 @@ pointer whose target the compiler cannot identify, including a pointer that
 a called function stores into for the caller.
 
 A region is an `auto` block, a `Scope.open` and `Scope.close` pair, a
-`auto (&slot)` push, a `Pool.open` bracket, a local with initializer `auto`, the
+`auto (&slot)` push, a `Pool.open` bracket, a local with a deferred release, the
 storage of a `Scope` local that `Scope.destroy` ends, or the function's own
 locals and parameters, whose storage ends when the function returns.
 The compiler checks these forms before it lowers them, so a region is the call
 that opens it and the `defer` beside it that closes it.
+
+For a handle with a release contract, declaration `auto T h = acquire();`
+cleans up the value that `h` holds at block exit. In straight-line code,
+save the value in another local and clear `h` at the same block depth.
+The checker permits returning the saved value if its allocating Scope
+still lives and no other cleanup owns it.
+Initializer `T h = auto acquire();` saves the original value for cleanup,
+so clearing `h` leaves that cleanup armed.
+
+When a branch assigns to an outer binding, the checker keeps both handles
+as possible cleanup targets. A clear in one arm leaves the old handle
+owned on the other path. Strict mode can reject a return of the old handle
+even when both arms clear or replace it, or when the only arm that kept it
+has already returned.
+
+A forward `goto` can skip a clear before its target label. Strict mode can
+reject a return immediately after that clear on the fallthrough path.
+Once the checker reaches all outstanding targets, it recognizes a
+straight-line clear after the label.
 
 ## Exemptions
 
@@ -109,10 +128,14 @@ cover:
   of storage it can see is not from a Scope allocator: a literal, the
   function's own storage, or a pooled value;
 - `Context` regions, which are not modeled;
-- Initializer `auto` and `defer` cleanups other than the runtime's own `Array`, `Map`,
-  `Block`, `Bytes`, `Buffer`, `Context`, and `Scope` cleanups;
+- deferred cleanup calls whose targets have no declared release contract;
 - a release inside a branch, which leaves the region open for the
   statements after that branch.
+
+The checker also visits statements in source order. A backward jump can
+carry a new cleanup owner to an earlier return without a diagnostic.
+When a `?:` initializer selects between two handles for cleanup, the checker
+can miss one of those owners.
 
 Each of these can produce a dangling pointer with no warning. A program
 without warnings is not proven memory safe.

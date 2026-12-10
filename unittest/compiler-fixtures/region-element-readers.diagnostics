@@ -48,11 +48,6 @@ unittest/compiler-fixtures/region-element-readers.x:76:43: warning: region: a fr
                                             ^^^^^^
   note: region opened at line 76
 
-unittest/compiler-fixtures/region-element-readers.x:102:5: warning: region: 'inner' can outlive the region it was allocated in when stored into an object of another region
-      holder.push(inner);
-      ^^^^^^
-  note: region opened at line 99
-
 unittest/compiler-fixtures/region-element-readers.x:103:5: warning: region: an address inside 'holder' can outlive the region it was allocated in when returned
       return holder[0];
       ^^^^^^

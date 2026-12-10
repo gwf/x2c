@@ -207,6 +207,7 @@ static void _analyze(Walk &w, List function) {
   w.sinks = {};
   w.restored = {};
   w.open = NULL;
+  w.jump_targets = NULL;
   w.depth = w.origin = 0;
   w.fresh = fresh;
   foreach (List row in sinks) w.sinks[row] = 1;

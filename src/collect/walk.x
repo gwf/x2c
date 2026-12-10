@@ -23,7 +23,7 @@ static const char syntax_marker[] = "_x2c.syntax.prelude";
    defaults. A module's walk reads its spliced text. */
 module typedef struct FileWalk {
   Compiler c, String path, text, dir, ModuleSource module, Map globs, visited;
-  Array parts, Map definitions, dependencies, statics, hashes;
+  Array parts, Map definitions, dependencies, statics, hashes, region_effects;
   /* Without expansion, the groups open after each conditional directive,
      keyed by the directive's position in the file. */
   Map arms;
@@ -408,7 +408,7 @@ static void _walk_file(
     FileWalk w = {
       .c = c, .path = path, .text = text, .dir = dir, .module = module,
       .globs = globs, .visited = visited, .parts = [],
-      .definitions = {}, .dependencies = _cache_map(),
+      .definitions = {}, .region_effects = {}, .dependencies = _cache_map(),
       .statics = {}, .hashes = _cache_map(), .arms = arms,
       .unit = Path.is_x2c_source(path), .line = 1};
     if (path == _canonical_path(c.filename))
@@ -636,6 +636,7 @@ static void _parse(FileWalk &w, String segment, Map overlay) {
   Compiler shadow = Compiler.new_shared(w.c);
   defer w.c.close_child(shadow);
   _prepare(w, shadow, segment);
+  shadow.region_effects = w.region_effects;
   shadow.shallow_parse_overlay(w.globs, overlay);
   w.c.collection_native |= shadow.collection_native;
   w.linkage = shadow.open_linkage;
@@ -795,7 +796,7 @@ static Array _include_dirs(
 static void _add_defaults(FileWalk &w) {
   if (w.c.signature_only || !_produces(w)) return;
   Map generated = w.c.select_declaration_defaults(
-    w.path, w.globs, w.parts, w.definitions, w.statics);
+    w.path, w.globs, w.parts, w.definitions, w.statics, w.region_effects);
   if (w.unit && generated) _publish_unit_statics(w.statics, generated, w.path);
   if (generated) w.parts.push(_cache_copy(generated));
 }
