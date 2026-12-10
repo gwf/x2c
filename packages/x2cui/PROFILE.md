@@ -35,6 +35,10 @@ a borderless window to take focus and forwards its Close action to the delegate.
 The browser's `patches/web-clipboard.patch` sends text from the SDL clipboard
 hook to x2cui when a host has attached its browser clipboard bridge.
 
+Every profile applies `patches/external-present.patch`. A CUI application can
+opt into an external presenter that supplies its texture and presentation
+callbacks. The window and event loop remain owned by CUI.
+
 The browser profile applies `patches/web-opengl-es.patch`; see
 [Browser](#browser).
 

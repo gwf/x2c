@@ -31,6 +31,10 @@
     {
       "path": "patches/hover-help.patch",
       "sha256": "5ada25415c433fe6474d454324442c9207a13c2cc11f633b421ab3179a63fb18"
+    },
+    {
+      "path": "patches/external-present.patch",
+      "sha256": "8921b357eb2fe49b5c125890ccafa5c7dbc900fc7b41287fd8fe45ca4c1a28d7"
     }
   ],
   "steps": [
@@ -77,6 +81,15 @@
         "-p1",
         "-i",
         "{package}/patches/cut-transfer.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
+        "{package}/patches/external-present.patch"
       ]
     },
     {
