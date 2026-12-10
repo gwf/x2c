@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+{ cat "$2"; printf '\0'; } | xxd -i | awk -v name="$1" '
+    BEGIN { print "const char " name "[] = {" }
+    { print }
+    END { print "};" }'
