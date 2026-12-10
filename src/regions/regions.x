@@ -44,7 +44,7 @@
 /* Each possible value has its own mutable list of cleanup registrations.
    Assignments share those cells; a branch joins the possible values without
    changing the identities held by other bindings. */
-module typedef List Acquired;  // entries point to List cells holding Regions
+module typedef List Acquired;
 
 /* An open or closed region. `kind` is scope, pool, slot, auto, local: the
    storage of a Scope local whose end has not been seen, or frame: the

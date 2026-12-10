@@ -101,9 +101,12 @@ static void _walk_if(Walk &w, Var test, Var yes, List otherwise) {
 
 static void _walk_arm(Walk &w, Branch &arm, Var body) {
   Map restored = w.restored;
-  with (w.branch = &arm, w.depth = w.depth + 1, w.conditional = 0) {
-    _walk(w, body);
-  }
+  int conditional = w.conditional;
+  w.conditional = 0;
+  w.depth++;
+  with (w.branch = &arm) { _walk(w, body); }
+  w.depth--;
+  w.conditional = conditional;
   w.restored = restored;
 }
 
@@ -186,8 +189,10 @@ static void _walk_goto(Walk &w, Var label) {
 static void _walk_label(Walk &w, Var label) {
   _revive(w);
   Var saved;
-  if (w.jumps && w.jumps.try_get(label, saved))
+  if (w.jumps && w.jumps.try_get(label, saved)) {
     _apply_values(w, saved, <join>, NULL);
+    if (w.branch && !w.conditional) w.branch.exits = 0;
+  }
 }
 
 static void _walk_expression(Walk &w, Var expression) {
