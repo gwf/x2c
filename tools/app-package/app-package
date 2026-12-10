@@ -324,7 +324,7 @@ def main():
         elif args.command == "info-plist":
             plist(app, output)
         elif args.command == "mac-zip":
-            run("ditto", "-c", "-k", "--keepParent", args.bundle, output)
+            run("ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", args.bundle, output)
         elif args.command == "deb":
             deb(app, args, output)
         else:

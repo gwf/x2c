@@ -97,6 +97,10 @@ class PackageTest(unittest.TestCase):
         with ZipFile(self.app / "out/mac.zip") as archive:
             for name in ("MacOS/sample", "Resources/licenses/example/LICENSE", "Resources/sample.icns"):
                 self.assertIn("Sample.app/Contents/" + name, archive.namelist())
+            self.assertFalse(any(name.startswith("Sample.app/") and Path(name).name.startswith("._")
+                                 for name in archive.namelist()))
+        self.invoke("ditto", "-x", "-k", "out/mac.zip", "unpacked")
+        self.invoke("codesign", "--verify", "--strict", "unpacked/Sample.app")
 
     @unittest.skipUnless(sys.platform == "linux" and shutil.which("dpkg-deb"), "requires Debian tools")
     def test_deb(self):
