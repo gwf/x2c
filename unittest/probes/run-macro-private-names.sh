@@ -11,7 +11,8 @@ cat > helpers.x <<'SOURCE'
 static int authored(int n) => n;
 macro Unit $define(Name $name) {
   using $helper;
-  static int $helper(int x) => authored(x) + 1;
+  int support(int x) => authored(x) + 1;
+  static int $helper(int x) => support(x);
   int $name(int x) => $helper(x);
 }
 $define(my_pub);
@@ -36,5 +37,9 @@ awk -F '\t' -v helper="$helper" '
   $8 == "helper" && $9 == helper && $10 == "static" { found = 1 }
   END { exit !found }
 ' dataset/functions.tsv
-printf ':symbols my_pub\n:quit\n' | "$x2c" repl helpers.x > symbols
+printf ':symbols my_pub\n:symbols __\n:quit\n' | "$x2c" repl helpers.x > symbols
 grep -Fq 'int my_pub(int x);' symbols
+if grep -Eq 'int __[0-9]+\(' symbols; then
+  echo 'REPL symbols contain a numeric private function name' >&2
+  exit 1
+fi

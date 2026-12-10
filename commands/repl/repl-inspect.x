@@ -150,7 +150,8 @@ String ReplSession.symbol_text(
   ReplSession session, String prefix, Symbol kind, String path, int all) {
   Map descriptions = auto _symbol_descriptions(session, all);
   Array names = auto [];
-  foreach (String name in descriptions.keys()) names.push(name);
+  foreach (String name in descriptions.keys())
+    if (!Compiler.generated_scope(name)) names.push(name);
   Buffer out = auto Buffer.new();
   foreach (String name in names.sort()) {
     Map row = descriptions[name];
