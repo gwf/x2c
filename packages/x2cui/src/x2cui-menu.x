@@ -62,15 +62,18 @@ bool AppMenu.invoke(AppMenu menu, Symbol action) =>
 bool AppMenu.draw(AppMenu menu) {
   Ui ui = App.ui(menu.app);
   bool editing = false;
+  menu.bar_open = false;
   if (!menu.native) ui.menu_bar ("x2c-application") {
     ui.menu_bar_menu (String.new(menu.name)) {
+      menu.bar_open = true;
       if (ui.menu_item("About")) x2cui_action_perform(menu, X2CUI_ABOUT);
       if (menu.offers_settings && ui.menu_item("Settings..."))
         x2cui_action_perform(menu, X2CUI_SETTINGS);
     }
     ui.menu_bar_menu ("Edit") {
       editing = true;
-      _menu_items(menu);
+      menu.bar_open = true;
+      _menu_items(menu, menu.available);
     }
   }
   if (!editing && !menu.context_open) {
@@ -90,22 +93,27 @@ bool AppMenu.draw(AppMenu menu) {
   return requested;
 }
 
+/** True while a menu or About dialog takes pointer input from custom content. */
+bool AppMenu.presenting(AppMenu menu) =>
+  menu.bar_open || menu.context_open || menu.about;
+
 /** Draws the same Edit commands in a context menu on the preceding control. */
 void AppMenu.context(AppMenu menu, String id) {
   Ui ui = App.ui(menu.app);
+  cui_id control = cui_last_id(ui);
   ui.context_menu (id) {
     menu.context_open = true;
-    _menu_items(menu);
+    _menu_items(menu, control == menu.available_target ? menu.available : 0);
   }
 }
 
-static void _menu_items(AppMenu menu) {
+static void _menu_items(AppMenu menu, unsigned available) {
   Ui ui = App.ui(menu.app);
   for (int id = X2CUI_UNDO; id < X2CUI_ACTION_COUNT; id++) {
     if (id == X2CUI_CUT || id == X2CUI_SELECT_ALL) ui.menu_separator();
     cui_menu_item_opts options = {
       .shortcut = x2cui_menu_shortcut_label(menu, id),
-      .disabled = !(menu.available & (1u << id))
+      .disabled = !(available & (1u << id))
     };
     if (cui_command_item(ui, x2cui_action_title(id), &options))
       _menu_defer(menu, id);

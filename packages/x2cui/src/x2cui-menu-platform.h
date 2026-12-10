@@ -13,7 +13,7 @@ typedef struct x2cui_app_menu {
     const char *name, *version;
     cui_id target, available_target, deferred_target;
     unsigned enabled, available;
-    bool about, settings, offers_settings, context_open;
+    bool about, settings, offers_settings, bar_open, context_open;
     int deferred, custom_modifier;
     void *native;
 } x2cui_app_menu;

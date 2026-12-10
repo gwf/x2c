@@ -323,6 +323,7 @@ the same primary-modifier key events as the focused control's keyboard shortcuts
 Use `menu.context("edit")` immediately after a field or canvas to present
 the same six actions on a secondary click. A custom control with a distinct
 command modifier can set `menu.custom_modifier(CUI_MOD_SUPER)` once.
+A custom pointer handler can yield to CUI while `menu.presenting()` is true.
 An application that tracks focused components refreshes the target and its
 availability after submitting the components in a frame.
 
