@@ -749,15 +749,18 @@ Owners: [Code.bound and Code.lowered][sdk-syntax];
 DECLARATION-PRODUCTION ::= (declaration-bundle (rows NODE*))
                          | (syntax-recipe CALLBACK ARGUMENTS-VALUE)
                          | (declaration-recipe CALLBACK ARGUMENTS-VALUE)
-                         | (default FUNCTION)
+                         | (default FUNCTION DEFAULT-CONTRACT*)
                          | (default-forward CHILD PARENT MEMBER FALLBACK*)
                          | (declaration-pending CALLBACK ARGUMENTS-VALUE
                              MACRO-STACK PRIVACY)
                          | (declaration-forward CHILD PARENT MEMBER
                              (FALLBACK*) PRIVACY)
-                         | (declaration-default FUNCTION MACRO-STACK PRIVACY)
+                         | (declaration-default FUNCTION MACRO-STACK PRIVACY
+                             DEFAULT-CONTRACT*)
                          | (declaration-function DECLARATION BODY MACRO-STACK)
                          | (declaration-initialized DECLARATION MACRO-STACK)
+DEFAULT-CONTRACT         ::= REGION-EFFECT | (RELEASE-NAME REGION-EFFECT)
+REGION-EFFECT            ::= (region-effect TARGET EFFECT)
 ```
 
 </div>
@@ -793,10 +796,15 @@ owning source.
 The canonical container is `(declaration-bundle (rows ITEM ...))`. Rows may
 include ordinary top-level syntax and these constructible forms:
 
-- `(default FUNCTION)` supplies a function candidate. An ordinary declaration
-  of that exact function in the owning source wins, including a later one.
+- `(default FUNCTION DEFAULT-CONTRACT ...)` supplies a function candidate.
+  An ordinary declaration of that exact function in the owning source wins,
+  including a later one.
   Only the selected body is bound. A candidate produced by a static type
   declaration has static linkage. Two ordinary definitions still conflict.
+  The compiler binds the optional region effects when it selects the candidate.
+  For a generated class cleanup, the paired form names the delegated release
+  method. Its `(free)` contract also applies to cleanup when the selected
+  release method has that effect.
 - `(declaration-recipe CALLBACK ARGUMENTS)` defers a `meta` producer until the
   owning source's declarations are available. It is evaluated once, and its
   declarations join the same bundle.
