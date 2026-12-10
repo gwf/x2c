@@ -11,6 +11,8 @@ make install DESTDIR="$work/staging" >"$work/install.log" 2>&1 || {
 }
 prefix="$work/staging$HOME/.local/x2c"
 test -x "$prefix/bin/x2c"
+"$prefix/bin/x2c-app-package" --help >/dev/null
+cmp etc/app-support.js "$prefix/etc/app-support.js"
 grep -Fx 'kind=source' "$prefix/.x2c-install-origin"
 grep -Fx "source=$root" "$prefix/.x2c-install-origin"
 cmp site/public/install.sh "$prefix/etc/install.sh"
