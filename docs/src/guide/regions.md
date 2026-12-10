@@ -13,11 +13,19 @@ pointer whose target the compiler cannot identify, including a pointer that
 a called function stores into for the caller.
 
 A region is an `auto` block, a `Scope.open` and `Scope.close` pair, a
-`auto (&slot)` push, a `Pool.open` bracket, a local with initializer `auto`, the
+`auto (&slot)` push, a `Pool.open` bracket, a local with a deferred release, the
 storage of a `Scope` local that `Scope.destroy` ends, or the function's own
 locals and parameters, whose storage ends when the function returns.
 The compiler checks these forms before it lowers them, so a region is the call
 that opens it and the `defer` beside it that closes it.
+
+For a handle with a release contract, declaration `auto T h = acquire();`
+cleans up the value that `h` holds at block exit. To transfer that value,
+save it in another local and clear `h` at the same block depth. The checker
+then permits returning the saved value if its allocating Scope still lives.
+A conditional clear leaves the cleanup armed on the other path.
+Initializer `T h = auto acquire();` saves the original value for cleanup,
+so clearing `h` leaves that cleanup armed.
 
 ## Exemptions
 
@@ -109,8 +117,7 @@ cover:
   of storage it can see is not from a Scope allocator: a literal, the
   function's own storage, or a pooled value;
 - `Context` regions, which are not modeled;
-- Initializer `auto` and `defer` cleanups other than the runtime's own `Array`, `Map`,
-  `Block`, `Bytes`, `Buffer`, `Context`, and `Scope` cleanups;
+- deferred cleanup calls whose targets have no declared release contract;
 - a release inside a branch, which leaves the region open for the
   statements after that branch.
 
