@@ -117,7 +117,9 @@ static void _apply_values(Walk &w, Map states, Symbol mode, Map except) {
   foreach (Var (binding, state) in states) {
     if (except && binding in except) continue;
     Fact fact = binding;
-    (Acquired values, int empty) = state;
+    Acquired values = state.car();
+    int empty = state.cadr();
+    if (state.cddr()) _exited_cleanup(state.caddr().pointer(), values);
     if (mode == <swap>) states[binding] = $(fact.acquired, fact.empty);
     fact.acquired = mode == <join> ? _join_acquired(fact.acquired, values)
                                    : values;
@@ -173,26 +175,35 @@ static void _walk_goto(Walk &w, Var label) {
   _leave_arm(w);
   _revive(w);
   if (!w.jumps) w.jumps = {};
-  Var saved = w.jumps[label];
-  Map incoming = saved is void ? Map.new() : saved.map();
-  if (saved is void) w.jumps[label] = incoming;
+  Map incoming = {};
   foreach (Fact fact in w.facts) {
     if (!fact.acquired) continue;
-    Acquired values = fact.acquired;
-    Var prior;
-    if (incoming.try_get(fact, prior))
-      values = _join_acquired(values, prior.car());
-    incoming[fact] = $(values, 0);
+    Region release = fact.release;
+    incoming[fact] = release && !release.closed
+      ? $(fact.acquired, fact.empty, (void *)release)
+      : $(fact.acquired, fact.empty);
   }
+  w.jumps[label] = cons(incoming, w.jumps.getdefault(label, (List)NULL));
 }
 
 static void _walk_label(Walk &w, Var label) {
   _revive(w);
   Var saved;
   if (w.jumps && w.jumps.try_get(label, saved)) {
-    _apply_values(w, saved, <join>, NULL);
+    foreach (Map incoming in saved.list())
+      _apply_values(w, incoming, <join>, NULL);
     if (w.branch && !w.conditional) w.branch.exits = 0;
   }
+}
+
+/* The jump left this registration's block. If the fallthrough cleared it,
+   only the values actually held on the jumping path were released. */
+static void _exited_cleanup(Region saved, Acquired values) {
+  if (!saved.closed || saved.kind) return;
+  Region ended = xmalloc(sizeof(struct Region));
+  *ended = *saved;
+  ended.kind = <auto>;
+  _arm(values, ended);
 }
 
 static void _walk_expression(Walk &w, Var expression) {
@@ -251,14 +262,14 @@ static void _walk_defer(Walk &w, Var body) {
   match (callee ? _effect(w, callee) : void) {
     case %(!or (free *) (close local))
       if (fact && fact.constant): {
-      if (!fact.empty) _arm(fact, _open_region(w, <auto>, NULL));
+      if (!fact.empty) _arm(_acquired(fact), _open_region(w, <auto>, NULL));
       return;
     }
     case %(free *) if (fact): {
       if (!fact.release || fact.release.closed ||
           fact.release.depth != w.depth)
         fact.release = _open_region(w, <auto>, fact);
-      if (!fact.empty) _arm(fact, fact.release);
+      if (!fact.empty) _arm(_acquired(fact), fact.release);
       return;
     }
     case %(close local): {
@@ -476,11 +487,11 @@ static void _reassign_cleanup(Walk &w, Fact fact) {
     fact.release = _open_region(w, <auto>, fact);
     fact.release.origin = release.origin;
   }
-  if (!fact.empty) _arm(fact, fact.release);
+  if (!fact.empty) _arm(_acquired(fact), fact.release);
 }
 
-static void _arm(Fact fact, Region release) {
-  foreach (void *cell in _acquired(fact)) {
+static void _arm(Acquired values, Region release) {
+  foreach (void *cell in values) {
     List *cleanups = cell;
     if (!((void *) release in *cleanups))
       *cleanups = cons((void *) release, *cleanups);
