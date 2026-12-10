@@ -181,7 +181,7 @@ Prepared Prepared.free(Prepared statement) {
 $region.effect(Database.open_with, %(alloc));
 $region.effect(Database.open, %(alloc));
 $region.effect(Database.close, %(summary 0 ()));
-$region.effect(Database.prepare, %(alloc));
+$region.effect(Database.prepare, %(summary 1 ((0 result))));
 $region.effect(Prepared.free, %(summary 0 ()));
 
 /** Borrows the native statement until free; reset before wrapper reuse. */
