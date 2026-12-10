@@ -113,6 +113,18 @@ class PackageTest(unittest.TestCase):
         self.assertTrue((base / "icons/hicolor/64x64/apps/org.example.sample.png").is_file())
         self.assertTrue((base / "doc/sample/licenses/example/LICENSE").is_file())
 
+    @unittest.skipUnless(sys.platform == "linux" and shutil.which("dpkg-deb"), "requires Debian tools")
+    def test_headless_deb(self):
+        self.manifest["linux"] = {"section": "utils", "maintainer": "Maintainer <app@example.org>"}
+        self.save_manifest()
+        self.invoke(TOOL, "deb", "/bin/true", "licenses", "out/cli.deb")
+        self.invoke("dpkg-deb", "-x", "out/cli.deb", "cli")
+        root = self.app / "cli/usr"
+        self.invoke(root / "bin/sample")
+        self.assertTrue((root / "share/doc/sample/licenses/example/LICENSE").is_file())
+        self.assertFalse((root / "share/applications").exists())
+        self.assertFalse((root / "share/icons").exists())
+
     @unittest.skipUnless(shutil.which("rsync"), "requires rsync")
     def test_tagged_site(self):
         fake_sdk = self.root / "sdk"

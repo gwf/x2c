@@ -62,7 +62,9 @@ The macOS bundle contains the executable, generated property list, notices,
 and optional icon. The tool uses macOS system tools to convert the icon,
 ad-hoc sign the bundle, verify the signature, and archive it with its parent
 directory. For Debian packaging, run on the target architecture with GNU
-`strip`, `dpkg`, and `dpkg-deb`. Supplying MIME types enables the launcher's
+`strip`, `dpkg`, and `dpkg-deb`. Set Linux desktop categories to install a graphical launcher. A CLI or server
+can supply just the Debian section, maintainer and any runtime dependencies.
+Its package installs the executable and notices. Supplying MIME types enables the launcher's
 single-file argument. The first description line is the Debian summary.
 Subsequent lines form its extended description.
 

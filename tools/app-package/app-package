@@ -130,6 +130,29 @@ def new_file(output, keep_unchanged=False):
         candidate.replace(output)
 
 
+def desktop_launcher(app, root):
+    linux, slug = app["linux"], app["slug"]
+    mime_types = linux.get("mime_types", [])
+    entry = {
+        "Type": "Application", "Name": app["name"], "Comment": linux.get("comment", ""),
+        "Exec": slug + (" %f" if mime_types else ""), "Terminal": "false",
+        "Categories": ";".join(linux["categories"]) + ";",
+    }
+    if mime_types:
+        entry["MimeType"] = ";".join(mime_types) + ";"
+    if app.get("icon"):
+        icon = Path(app["icon"])
+        size = png_size(icon)
+        installed = root / f"usr/share/icons/hicolor/{size}x{size}/apps/{app['id']}.png"
+        installed.parent.mkdir(parents=True)
+        shutil.copy2(icon, installed)
+        entry["Icon"] = app["id"]
+    desktop = root / f"usr/share/applications/{app['id']}.desktop"
+    desktop.parent.mkdir(parents=True)
+    desktop.write_text("[Desktop Entry]\n" + "".join(f"{k}={v}\n" for k, v in entry.items()),
+                       encoding="utf-8")
+
+
 def deb(app, args, output):
     linux = app["linux"]
     slug = app["slug"]
@@ -147,31 +170,14 @@ def deb(app, args, output):
         fields = {
             "Package": slug, "Version": app["version"], "Section": linux["section"],
             "Priority": "optional", "Architecture": capture("dpkg", "--print-architecture"),
-            "Maintainer": linux["maintainer"], "Depends": ", ".join(linux["dependencies"]),
+            "Maintainer": linux["maintainer"], "Depends": ", ".join(linux.get("dependencies", [])),
             "Homepage": app["homepage"],
             "Description": "\n ".join(line or "." for line in app["description"].splitlines()),
         }
         control.write_text("".join(f"{k}: {v}\n" for k, v in fields.items() if v),
                            encoding="utf-8")
-        mime_types = linux.get("mime_types", [])
-        entry = {
-            "Type": "Application", "Name": app["name"], "Comment": linux["comment"],
-            "Exec": slug + (" %f" if mime_types else ""), "Terminal": "false",
-            "Categories": ";".join(linux["categories"]) + ";",
-        }
-        if mime_types:
-            entry["MimeType"] = ";".join(mime_types) + ";"
-        if app.get("icon"):
-            icon = Path(app["icon"])
-            size = png_size(icon)
-            installed = root / f"usr/share/icons/hicolor/{size}x{size}/apps/{app['id']}.png"
-            installed.parent.mkdir(parents=True)
-            shutil.copy2(icon, installed)
-            entry["Icon"] = app["id"]
-        desktop = root / f"usr/share/applications/{app['id']}.desktop"
-        desktop.parent.mkdir(parents=True)
-        desktop.write_text("[Desktop Entry]\n" + "".join(f"{k}={v}\n" for k, v in entry.items()),
-                           encoding="utf-8")
+        if linux.get("categories"):
+            desktop_launcher(app, root)
         run("dpkg-deb", "--root-owner-group", "--build", root, output)
 
 
