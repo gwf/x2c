@@ -51,3 +51,11 @@ Marker replaced(Marker first, Marker second) {
   auto Marker owner = selected;
   return first;
 }
+
+Marker both_replace(Marker old, Marker first, Marker second, int change) {
+  Marker selected = old;
+  if (change) selected = first;
+  else selected = second;
+  auto Marker owner = selected;
+  return old;
+}
