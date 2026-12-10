@@ -179,7 +179,19 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(record["downloads"], ["https://example.org/downloads/sample/sample-native.zip"])
         self.assertEqual((site / "downloads/sample/sample-native.zip").read_text(), "native artifact")
         self.assertEqual((site / "apps/other/index.html").read_text(), "untouched")
+
+        # Restage over different bytes with the same length and timestamp.
+        write(target / "index.html", "stale.html")
+        rsync = self.root / "bin/rsync"
+        self.env["TEST_RSYNC"] = shutil.which("rsync")
+        write(rsync, '#!/bin/sh\nset -e\n'
+              'for arg do source=$target; target=$arg; done\n'
+              'touch -t 202401010000 "${source}index.html" "${target}index.html"\n'
+              'exec "$TEST_RSYNC" "$@"\n')
+        rsync.chmod(0o755)
         self.invoke(TOOL, "stage", "v2.1", site)
+        self.assertEqual((target / "index.html").read_text(), "index.html")
+
         write(site / "CNAME", "other.example.org")
         self.invoke(TOOL, "stage", "v2.1", site, ok=False)
         write(site / "CNAME", "example.org")

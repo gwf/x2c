@@ -282,7 +282,7 @@ def stage(args):
             f"{url.scheme}://{url.netloc}/downloads/{slug}/{quote(n)}" for n in packages])
         (public / "release.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
         target.mkdir(parents=True, exist_ok=True)
-        run("rsync", "-a", "--delete", str(public) + "/", str(target) + "/")
+        run("rsync", "-a", "--checksum", "--delete", str(public) + "/", str(target) + "/")
         if args.downloads:
             download_dir.mkdir(parents=True, exist_ok=True)
             for name in packages:
