@@ -20,12 +20,23 @@ The compiler checks these forms before it lowers them, so a region is the call
 that opens it and the `defer` beside it that closes it.
 
 For a handle with a release contract, declaration `auto T h = acquire();`
-cleans up the value that `h` holds at block exit. To transfer that value,
-save it in another local and clear `h` at the same block depth. The checker
-then permits returning the saved value if its allocating Scope still lives.
-A conditional clear leaves the cleanup armed on the other path.
+cleans up the value that `h` holds at block exit. In straight-line code,
+save the value in another local and clear `h` at the same block depth.
+The checker permits returning the saved value if its allocating Scope
+still lives and no other cleanup owns it.
 Initializer `T h = auto acquire();` saves the original value for cleanup,
 so clearing `h` leaves that cleanup armed.
+
+When a branch assigns to an outer binding, the checker keeps both handles
+as possible cleanup targets. A clear in one arm leaves the old handle
+owned on the other path. Strict mode can reject a return of the old handle
+even when both arms clear or replace it, or when the only arm that kept it
+has already returned.
+
+A forward `goto` can skip a clear before its target label. Strict mode can
+reject a return immediately after that clear on the fallthrough path.
+Once the checker reaches all outstanding targets, it recognizes a
+straight-line clear after the label.
 
 ## Exemptions
 
@@ -120,6 +131,11 @@ cover:
 - deferred cleanup calls whose targets have no declared release contract;
 - a release inside a branch, which leaves the region open for the
   statements after that branch.
+
+The checker also visits statements in source order. A backward jump can
+carry a new cleanup owner to an earlier return without a diagnostic.
+When a `?:` initializer selects between two handles for cleanup, the checker
+can miss one of those owners.
 
 Each of these can produce a dangling pointer with no warning. A program
 without warnings is not proven memory safe.

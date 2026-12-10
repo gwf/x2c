@@ -17,6 +17,7 @@ Marker jump_over_clear(int keep) {
   Marker saved = slot;
   if (keep) goto done;
   slot = NULL;
+  return saved;
 done:
   return saved;
 }

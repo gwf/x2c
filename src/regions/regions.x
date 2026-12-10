@@ -85,13 +85,6 @@ module typedef struct Fact {
   Acquired acquired;
 } *Fact;
 
-/* The acquired values before each binding's first store in one if arm. */
-module typedef struct Branch {
-  struct Branch *outer;
-  Map before;
-  int depth, exits;
-} Branch;
-
 /* The walk state for one unit. `facts` maps a binding to its Fact, `open`
    is the innermost open region, `frame` is the region of the function's
    own storage, and `restored` holds the places a `with` or another `defer`
@@ -104,12 +97,11 @@ module typedef struct Branch {
    walked. */
 module typedef struct Walk {
   Compiler c;
-  Map summaries, facts, sinks, restored, effects, readers, jumps;
+  Map summaries, facts, sinks, restored, effects, readers;
+  Map jump_targets;
   Array warnings, pending, freed;
   ArrayInt stale;
   Region open, frame;
-  Branch *branch;
-  int conditional;
   String function;
   int depth, origin, fresh, changed, meta, audit, strict, current;
 } Walk;
