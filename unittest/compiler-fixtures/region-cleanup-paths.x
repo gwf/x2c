@@ -1,0 +1,53 @@
+#include "x2c.x"
+
+class Marker struct { int id; } *;
+void Marker.free(Marker value) { (void)value; }
+$region.effect(Marker.free, %(free));
+
+Marker cleared_twice(Marker input) {
+  auto Marker slot = input;
+  defer slot.free();
+  Marker saved = slot;
+  slot = NULL;
+  return saved;
+}
+
+Marker jump_over_clear(int keep) {
+  auto Marker slot = Marker.new(1);
+  Marker saved = slot;
+  if (keep) goto done;
+  slot = NULL;
+done:
+  return saved;
+}
+
+Marker after_join(Marker input, int jump) {
+  auto Marker slot = input;
+  Marker saved = slot;
+  if (jump) goto done;
+  (void)slot;
+done:
+  slot = NULL;
+  return saved;
+}
+
+Marker choose_first(Marker first, Marker second, int change) {
+  Marker selected = first;
+  if (change) selected = second;
+  auto Marker owner = selected;
+  return first;
+}
+
+Marker choose_second(Marker first, Marker second, int change) {
+  Marker selected = first;
+  if (change) selected = second;
+  auto Marker owner = selected;
+  return second;
+}
+
+Marker replaced(Marker first, Marker second) {
+  Marker selected = first;
+  selected = second;
+  auto Marker owner = selected;
+  return first;
+}
