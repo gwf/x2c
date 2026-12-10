@@ -6984,11 +6984,11 @@ compiler as `x2c`. Every invocation begins with a command, and `x2c help`
 lists every command the compiler has. An installed compiler has `translate`,
 `build`, `run`, `new`, `script`, `env`, `install`, `remove`, `list`, `help`,
 `bind`, `graph`, `lint`, `lsp`, `package`, `repl`, `test`, and `update`.
-The driver runs some of them through
-[external commands](https://x2c-lang.dev/docs/reference/cli.html#commands): `build`, `run`, and `script` through
-`x2c-build`, `new` through `x2c-new`, `install`, `remove`, `list`, and
-`package` through `x2c-package`, `lsp` through `x2c-lsp`, and `test` through
-`x2c-test`; `update` runs through `x2c-update`.
+The driver runs `build`, `run`, and `script` through `x2c-build`. It runs
+`install`, `remove`, `list`, and `package` through `x2c-package`.
+The other [external commands](https://x2c-lang.dev/docs/reference/cli.html#commands) each use a program named
+`x2c-<command>`. These are `bind`, `graph`, `lint`, `lsp`, `new`, `repl`,
+`test`, and `update`.
 
 This chapter has these sections:
 
@@ -7301,6 +7301,7 @@ The default product depends on the command and target kind:
 | Direct compile-only build | `./<input-stem>.o` per input | Temporary unless retained |
 | Direct static library | `./lib<first-input-stem>.a` | Temporary unless retained |
 | Direct meta module | `./<first-input-stem>.so` | Temporary unless retained |
+| Direct runtime module (`--kind module`) | `./<first-input-stem>.so` | Temporary unless retained |
 | Direct run | Executable in the work directory | Removed after the run unless retained |
 | Manifest build or run | `<project>/.x2c-build/<target-product>` | Retained per target |
 
@@ -7489,8 +7490,8 @@ A response file given before the script supplies options. `script` accepts
 the include options `-I`, `--x-include-dir`, `--c-include-dir`,
 `--c-system-dir`, and `--package-dir`; the C compiler and linker options of
 `run`; and `-j`, `--source-map`, `--no-source-map`, `--rebuild`, `--clean`, `-v`, `-###`,
-`--plain`, `--color`, `--debug`, `--max-errors`, and `--diagnostics-file`.
-`x2c help script` lists them. It does not read a project manifest.
+`--plain`, `--color`, `--debug`, `--strict-regions`, `--max-errors`, and
+`--diagnostics-file`. `x2c help script` lists them. It does not read a project manifest.
 
 A successful build prints nothing, so the program's output is all that
 appears; build diagnostics still print, and a failed build exits with its
