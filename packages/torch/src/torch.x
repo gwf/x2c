@@ -147,10 +147,12 @@ static Scheduler _wrap_scheduler(xt_scheduler native, String operation) {
 xt_scheduler Scheduler.native(Scheduler handle) => handle.native;
 
 Scheduler Scheduler.free(Scheduler handle) {
-  _scheduler_drop(handle);
+  if (handle) _scheduler_drop(handle);
   return NULL;
 }
-$region.effect(Scheduler.free, %(summary 0 ()));
+$cleanup.by(Scheduler, free);
+$region.effect(Scheduler.cleanup, %(free));
+$region.effect(Scheduler.free, %(free));
 $torch.box(Scheduler, <torch--sch>, scheduler);
 
 static void _check(int status, String operation) {

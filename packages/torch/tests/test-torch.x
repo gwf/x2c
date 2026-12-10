@@ -277,9 +277,10 @@ static void torch_optimizers(void) {
 
 static void torch_schedulers(void) {
   $test.scoped();
+  EXPECT_TRUE(Scheduler.free(NULL) == NULL);
   Module layer = Module.linear(2, 1);
   Optimizer sgd = Optimizer.sgd(layer, 1.0);
-  Scheduler halve = Scheduler.step_lr(sgd, 2, 0.5);
+  Scheduler halve = auto Scheduler.step_lr(sgd, 2, 0.5);
   /* StepLR counts its own calls: the first two leave the rate alone and
      the one that completes the second period halves it. */
   halve.step();
