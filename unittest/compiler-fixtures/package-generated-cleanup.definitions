@@ -24,4 +24,4 @@
  (source "unittest/compiler-fixtures/package-generated-cleanup.x" 11) 
  (span) (static 1) (origin macro) (doc "") 
  (text "") (type ((func ((* void))) static void)) 
- (params ("_4")))
+ (params ("")))
