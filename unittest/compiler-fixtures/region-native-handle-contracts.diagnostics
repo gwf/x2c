@@ -1,0 +1,9 @@
+unittest/compiler-fixtures/region-native-handle-contracts.x:8:3: region: 'handle' can outlive the region it was allocated in when returned
+    return handle;
+    ^^^^^^
+  note: region opened at line 7
+
+unittest/compiler-fixtures/region-native-handle-contracts.x:14:3: after-free: 'handle' is used after it was freed
+    return *handle.value;
+    ^^^^^^
+

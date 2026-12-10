@@ -13,8 +13,6 @@ protocol Iter(Prepared);
 
 $cleanup.by(Database, close);
 $cleanup.by(Prepared, free);
-$region.effect(Database.cleanup, %(summary 0 ()));
-$region.effect(Prepared.cleanup, %(summary 0 ()));
 
 
 #include <limits.h>
@@ -180,9 +178,9 @@ Prepared Prepared.free(Prepared statement) {
 }
 $region.effect(Database.open_with, %(alloc));
 $region.effect(Database.open, %(alloc));
-$region.effect(Database.close, %(summary 0 ()));
+$region.effect(Database.close, %(free));
 $region.effect(Database.prepare, %(alloc));
-$region.effect(Prepared.free, %(summary 0 ()));
+$region.effect(Prepared.free, %(free));
 
 /** Borrows the native statement until free; reset before wrapper reuse. */
 sqlite3_stmt *Prepared.native(Prepared statement) {

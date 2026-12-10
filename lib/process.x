@@ -301,6 +301,7 @@ void Job.cleanup(Job job) {
   _terminate(job);
   _finish(job);
 }
+$region.effect(Job.cleanup, %(free));
 
 /** Sends `signal` to every stage of `job` that is still running.
     Raises: `<bad-arg>` for NULL.

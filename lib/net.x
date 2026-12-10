@@ -322,10 +322,10 @@ $region.effect(Socket.connect, %(alloc));
 $region.effect(Socket.adopt, %(alloc));
 $region.effect(Listener.write_repr, %(summary 0 ((1 return))));
 $region.effect(Socket.peer, %(summary 0 (((element 0) return))));
-$region.effect(Listener.close, %(summary 0 ()));
-$region.effect(Listener.cleanup, %(summary 0 ()));
-$region.effect(Socket.close, %(summary 0 ()));
-$region.effect(Socket.cleanup, %(summary 0 ()));
+$region.effect(Listener.close, %(free));
+$region.effect(Listener.cleanup, %(free));
+$region.effect(Socket.close, %(free));
+$region.effect(Socket.cleanup, %(free));
 
 // listener setup and stopping
 

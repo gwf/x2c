@@ -33,7 +33,6 @@ typedef struct UvWatch *UvWatch;
 
 $cleanup.by(UvLoop, free);
 $cleanup.by(UvProcess, free);
-$region.effect(UvProcess.cleanup, %(summary 0 ()));
 
 
 #include "meta.x"
@@ -912,6 +911,7 @@ UvLoop UvLoop.free(UvLoop loop) {
   loop.initialized = 0;
   return NULL;
 }
+$region.effect(UvLoop.free, %(free));
 
 /*  The native loop, for anything uv-152.h offers and this client does not.
     struct UvLoop is private and its layout is not a contract; this is the
@@ -3067,4 +3067,4 @@ UvProcess UvProcess.free(UvProcess process) {
   process.released = 1;
   return NULL;
 }
-$region.effect(UvProcess.free, %(summary 0 ()));
+$region.effect(UvProcess.free, %(free));

@@ -31,7 +31,6 @@ typedef struct TermboxCell {
 } TermboxCell;
 
 $cleanup.by(Termbox, close);
-$region.effect(Termbox.cleanup, %(summary 0 ()));
 
 
 #include <errno.h>
@@ -156,7 +155,7 @@ Termbox Termbox.close(Termbox terminal) {
   }
   return NULL;
 }
-$region.effect(Termbox.close, %(summary 0 ()));
+$region.effect(Termbox.close, %(free));
 
 static int _termbox_result(String operation, int result) {
   if (result < 0) _termbox_native_error(operation, result, 0);

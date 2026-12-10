@@ -70,9 +70,9 @@ macro Unit $ffi.methods(
   void $name.cleanup($name handle) { handle.close(); }
   protocol Cleanup($name);
   $region.effect($name.wrap, %(summary 1 ((0 result))));
-  $region.effect($name.close, %(summary 0 ()));
-  $region.effect($name.free, %(summary 0 ()));
-  $region.effect($name.cleanup, %(summary 0 ()));
+  $region.effect($name.close, %(free));
+  $region.effect($name.free, %(free));
+  $region.effect($name.cleanup, %(free));
 }
 
 macro Unit $ffi.box(Type $name, Name $unbox) {
