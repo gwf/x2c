@@ -28,7 +28,7 @@ def capture(*args):
 
 def metadata(directory, version=None):
     app = json.loads((directory / "app-release.json").read_text(encoding="utf-8"))
-    if not re.fullmatch(r"[a-z0-9][a-z0-9.+-]*", app["slug"]):
+    if "slug" in app and not re.fullmatch(r"[a-z0-9][a-z0-9.+-]*", app["slug"]):
         raise ValueError("slug must be a Debian package name")
     if not re.fullmatch(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", app["id"]):
         raise ValueError("id must be a reverse-domain application identifier")

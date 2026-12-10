@@ -28,7 +28,9 @@ release settings. The following example describes a GUI application.
 }
 ```
 
-Use a stable reverse-domain identifier and a lowercase package slug.
+Use a stable reverse-domain identifier. Packaging adds a lowercase slug
+for artifact names. Identity generation alone needs only `id`, `name`,
+`version`, and `homepage`.
 Write the version and optional build number as strings. The build number
 defaults to the version. The optional icon is a square PNG. Supply a
 1024-pixel source for a full-resolution macOS icon. Linux installs the
