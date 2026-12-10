@@ -33,7 +33,7 @@
  (span) (static 0) (origin macro) 
  (doc " The area of a disk, which its adoption of Shape defines. ") 
  (text "") (type ((func (("Disk"))) double)) 
- (params ("")))
+ (params ("d")))
 (function (name "Disk_scale") (display "Disk_scale") 
  (line 1) (source) (span) (static 0) (origin macro) 
  (doc "") (text "") (type ((func (("Disk") (double))) double)) 

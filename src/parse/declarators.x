@@ -569,9 +569,7 @@ static void _record_parameter_names(Compiler c, List binding, List mods) {
     foreach (List item in items) {
       String spelling = "";
       if (item ~= %(param ? (bind ?identity *))) {
-        Var source = c.semantic_binding_facts()[%(source-spelling $identity)];
-        String found = source is <string> ? source
-                     : Ast.binding_spelling(identity);
+        String found = c.source_binding_name(identity);
         if (found) spelling = found, any = 1;
       }
       names.push(spelling);

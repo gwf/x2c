@@ -88,7 +88,7 @@ static List _function_row(
   Symbol origin = declarator ? <source> : <macro>;
   if (alias) origin = <alias>;
   return %(function $name $(_display_name(c, binding)) $signature
-           $(_parameter_names(c, modifiers)) $line $doc
+           $(_parameter_names(c, name, modifiers)) $line $doc
            $(type.type().is_static()) $origin $declarator $span);
 }
 
@@ -103,7 +103,10 @@ module String _display_name(Compiler c, List binding) {
 static List _span(Compiler c, List key) =>
   c.fact(%(definition-span $key));
 
-static List _parameter_names(Compiler c, List modifiers) {
+static List _parameter_names(Compiler c, String function, List modifiers) {
+  List recorded =
+    c.sym.get_exact(%("source-node" (arg-names $function))).cdr();
+  if (recorded) return recorded;
   Array names = [];
   if (modifiers ~= %((fnmod (params *parameters)) *))
     foreach (List parameter in parameters)
