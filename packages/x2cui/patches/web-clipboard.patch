@@ -24,3 +24,57 @@
  static const char *cui__sdl_get_clip(void *user) {
      cui_app *app = user;
      char *t = SDL_GetClipboardText();
+--- a/src/cui_internal.h
++++ b/src/cui_internal.h
+@@ -644,6 +644,7 @@
+     bool tree_clicked;
+     /* text editing */
+     cui_id edit_target;
++    cui_id cut_key_target;  /* focus at primary-X keydown */
+     unsigned edit_commands;
+     struct cui_edit_state *edit;   /* edit state of the focused text field */
+     cui_id tab_owner;              /* the focused control types Tab instead of moving focus (code editor); set every frame */
+--- a/src/cui_core.c
++++ b/src/cui_core.c
+@@ -601,6 +601,8 @@
+     return repeat;
+ }
+ static void cui__key_action(cui_ctx *ui, const cui_input_event *event) {
++    if (event->down && event->key == CUI_KEY_X)
++        ui->cut_key_target = (event->mods & CUI_MOD_PRIMARY) ? ui->focus : 0;
+     if (event->key > 0 && event->key < CUI_KEY_COUNT && event->down && ui->kpressed[event->key] < 255)
+         ui->kpressed[event->key]++;
+ }
+--- a/src/cui_textedit.c
++++ b/src/cui_textedit.c
+@@ -430,9 +430,10 @@
+     cui_ctx *ui = c->ui;
+     cui_edit_state *e = c->e;
+     int s0 = CUI_MIN(e->cursor, e->anchor), s1 = CUI_MAX(e->cursor, e->anchor);
+-    if (c->prim && (cui_key_pressed(ui, CUI_KEY_C) || cui_key_pressed(ui, CUI_KEY_X)) && s1 > s0 && !c->password) {
++    bool cut_key = ui->cut_key_target == ui->focus && cui_key_pressed(ui, CUI_KEY_X);
++    if (((c->prim && cui_key_pressed(ui, CUI_KEY_C)) || cut_key) && s1 > s0 && !c->password) {
+         char *text = cui__frame_strdup(ui, c->buf + s0, s1 - s0);
+-        bool cut = cui_key_pressed(ui, CUI_KEY_X) && !c->read_only;
++        bool cut = cut_key && !c->read_only;
+         if (!cut) cui_set_clipboard_text(ui, text);
+         else if (cui_cut_clipboard_text(ui, text)) {
+             cui__undo_push(ui, e, c->buf);
+--- a/src/cui_editor.c
++++ b/src/cui_editor.c
+@@ -940,12 +940,13 @@
+     cui__edf_move_keys(f, &vmove, &vpage);
+     /* clipboard: without a selection, copy and cut take the whole line */
+     int s0 = CUI_MIN(e->cursor, e->anchor), s1 = CUI_MAX(e->cursor, e->anchor);
+-    if (f->prim && (cui_key_pressed(ui, CUI_KEY_C) || cui_key_pressed(ui, CUI_KEY_X))) {
++    bool cut_key = ui->cut_key_target == f->lid && cui_key_pressed(ui, CUI_KEY_X);
++    if ((f->prim && cui_key_pressed(ui, CUI_KEY_C)) || cut_key) {
+         int a = s0, b = s1;
+         if (a == b) cui__ed_line_at(E, a, &a, &b);
+         if (b > a) {
+             const char *text = cui__frame_strdup(ui, E->buf + a, b - a);
+-            bool cut = cui_key_pressed(ui, CUI_KEY_X) && !E->ro;
++            bool cut = cut_key && !E->ro;
+             if (!cut) cui_set_clipboard_text(ui, text);
+             else if (cui_cut_clipboard_text(ui, text)) cui__ed_replace(E, a, b, "", 0, 3);
+         }

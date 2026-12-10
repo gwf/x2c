@@ -338,6 +338,12 @@ A browser host that only needs clipboard events can call
 then supplies the focused component. A browser host that opens an AppMenu
 gets these listeners automatically.
 
+To check browser Cut, set `X2C_HOME` to an installation with the Wasm x2cui
+bundle and run `packages/x2cui/tests/browser-cut/check.sh` from the checkout.
+The check uses Emscripten, Chrome and the site's Playwright dependency. It runs
+keyboard and menu Cut against a real text field with clipboard writes allowed
+and denied.
+
 On a resizable Cocoa window, `app.set_frameless(true)` removes the title bar.
 The upper six points drag the window. The window edges resize it and Window >
 Close or Command-W closes it through the existing close delegate. Pass false to

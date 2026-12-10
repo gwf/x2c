@@ -30,7 +30,7 @@
     },
     {
       "path": "patches/web-clipboard.patch",
-      "sha256": "e4c8271585b9d86fea86a642344ddb84a8a5099d2d162f9a9a00645c77832fec"
+      "sha256": "80cee4ccd843de57f8846a39c4b29cec6d9dad5499368489f193245f01633cac"
     },
     {
       "path": "patches/slanted-text.patch",
@@ -58,15 +58,6 @@
         "-p1",
         "-i",
         "{package}/patches/web-opengl-es.patch"
-      ]
-    },
-    {
-      "cwd": "{source_cui}",
-      "argv": [
-        "patch",
-        "-p1",
-        "-i",
-        "{package}/patches/web-clipboard.patch"
       ]
     },
     {
@@ -103,6 +94,15 @@
         "-p1",
         "-i",
         "{package}/patches/cut-transfer.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
+        "{package}/patches/web-clipboard.patch"
       ]
     },
     {
