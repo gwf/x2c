@@ -507,6 +507,8 @@ void File.initialize(void) {
   Stderr = stderr;
 }
 
+int File.close(File);
+$region.effect(File.close, %(free));
 $region.effect(File.open, %(summary 0 ()));
 $region.effect(File.fdopen, %(summary 0 ()));
 $region.effect(File.popen, %(summary 0 ()));

@@ -40,14 +40,6 @@ class FileOp struct {
   file_store_result storage;
 } *;
 
-protocol Cleanup(FileStore);
-protocol Cleanup(FileVersion);
-protocol Cleanup(FileOp);
-
-void FileStore.cleanup(FileStore store) { store.close(); }
-void FileVersion.cleanup(FileVersion version) { version.close(); }
-void FileOp.cleanup(FileOp operation) { operation.close(); }
-
 // Resource construction is performed by the store operations below.
 FileStore FileStore.new(void) => FileStore.alloc();
 FileVersion FileVersion.new(void) => FileVersion.alloc();
@@ -158,6 +150,8 @@ FileStore FileStore.close(FileStore store) {
 
 FileStore FileStore.alloc(void) => _allocate(sizeof(struct FileStore));
 void FileStore.free(FileStore store) { store.close(); }
+$region.effect(FileStore.free, %(free));
+$region.effect(FileStore.close, %(free));
 
 // Operation results
 
@@ -217,6 +211,8 @@ FileOp FileOp.alloc(void) {
   return operation;
 }
 void FileOp.free(FileOp operation) { operation.close(); }
+$region.effect(FileOp.free, %(free));
+$region.effect(FileOp.close, %(free));
 
 // Versions
 
@@ -245,6 +241,8 @@ FileVersion FileVersion.close(FileVersion version) {
 
 FileVersion FileVersion.alloc(void) => _allocate(sizeof(struct FileVersion));
 void FileVersion.free(FileVersion version) { version.close(); }
+$region.effect(FileVersion.free, %(free));
+$region.effect(FileVersion.close, %(free));
 
 // Request construction and native writes
 

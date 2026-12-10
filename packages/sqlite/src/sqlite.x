@@ -111,6 +111,7 @@ sqlite3 *Database.native(Database database) {
   _database_live(database, "native");
   return database.handle;
 }
+$region.effect(Database.native, %(summary 0 ((0 return))));
 
 /** Sets SQLite's busy wait in milliseconds; nonpositive values disable it. */
 Database Database.busy_timeout(Database database, int milliseconds) {
@@ -188,6 +189,7 @@ sqlite3_stmt *Prepared.native(Prepared statement) {
   _statement_live(statement, "native");
   return statement.handle;
 }
+$region.effect(Prepared.native, %(summary 0 ((0 return))));
 
 /** Restarts execution while retaining bindings. A previously reported step
     error is not raised twice; a new deferred reset error still propagates.
