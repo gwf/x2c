@@ -1,4 +1,5 @@
 # The packages `make packages` and `make packages-check` cover.
+# Build and check checkout-only file_store separately with make -C packages/file_store check.
 # release-validation excludes torch and the notes application. Each package's own `check` target
 # names what checking it runs; agents/releasing.md lists what releases ship.
 PACKAGES := pcre2 yyjson sqlite libcurl termbox2 blis libuv raylib torch \

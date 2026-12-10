@@ -9,6 +9,7 @@
 */
 
 #include <assert.h>
+#include "cleanup.x"
 #include "scope/scope.x"
 #include "list/list.x"
 
@@ -121,6 +122,8 @@ void MatchPlan.free(MatchPlan plan) {
   MatchCaptureLayout.free(plan.layout);
   xfree(plan);
 }
+
+$cleanup.by(MatchPlan, free);
 
 /* Lowers the normalized pattern and freezes an exact-sized program in the
    caller's scope. The builder interns the layout's binders first, so its
