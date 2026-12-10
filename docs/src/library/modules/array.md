@@ -160,7 +160,7 @@ Source: `lib/array/array.x`
 <a id="Array.free"></a>
 #### Array.free
 
-`void Array.free(Array)`
+`void Array.free(Array array)`
 
 Releases the `Array` and its backing storage, invalidating every alias.
 Call it to end the lifetime before the owning `Scope` does. Contents
