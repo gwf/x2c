@@ -592,10 +592,10 @@ in the loaded module are available by name to the document.
 `AppMenu` adds native About and Edit menus, browser clipboard actions, and
 context menus. Call `menu.presenting()` before handling a custom pointer
 event under an open menu. See the
-[package example](https://github.com/gwf/x2c/blob/main/packages/x2cui/README.md#standard-application-menus).
+[package example](https://github.com/gwf/x2c/blob/dev/packages/x2cui/README.md#standard-application-menus).
 On supported resizable Cocoa windows, `app.set_frameless(true)` removes the
 title bar and returns whether the change succeeded. The experimental
-[gpu/cui presenter](https://github.com/gwf/x2c/blob/main/packages/gpu/cui/README.md)
+[gpu/cui presenter](https://github.com/gwf/x2c/blob/dev/packages/gpu/cui/README.md)
 draws CUI over a WebGPU scene from the same checkout.
 
 ## Where to go next

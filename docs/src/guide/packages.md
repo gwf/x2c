@@ -638,8 +638,8 @@ lists them. Build any other package's bundle, including raylib's,
 SQLite's, and x2cui's, from a checkout. Experimental `x2cui`, `file_store`,
 and `gpu` are checkout-only. Set `GPU=1` to include `gpu` in local package
 checks; `gpu/cui` presents a CUI interface on a WebGPU drawable. See the
-[gpu package](https://github.com/gwf/x2c/blob/main/packages/gpu/README.md)
-and [presenter](https://github.com/gwf/x2c/blob/main/packages/gpu/cui/README.md).
+[gpu package](https://github.com/gwf/x2c/blob/dev/packages/gpu/README.md)
+and [presenter](https://github.com/gwf/x2c/blob/dev/packages/gpu/cui/README.md).
 Pure and mixed C/x2c packages with no external native inputs need no dependency
 manifest; their bundle carries an empty native response file. Distribute any
 other x2c package imports alongside them under the registered package root.
@@ -718,7 +718,7 @@ are optimization, debug, or `-Xcc` options.
 
 ## Shared native and browser files
 
-The optional [file_store package](https://github.com/gwf/x2c/blob/main/packages/file_store/README.md)
+The optional [file_store package](https://github.com/gwf/x2c/blob/dev/packages/file_store/README.md)
 provides named byte files and conditional saves through the same interface
 on native POSIX systems and browser IndexedDB. It is experimental and built
 from a checkout. `FileStore.preferences(app_id)` selects an application's
