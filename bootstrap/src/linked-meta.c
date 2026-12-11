@@ -15434,7 +15434,7 @@ __attribute__((noinline, cold)) static void __21513(void){
   __12597 = List_var(__12596);
   __12598 = String_new("lib/scope/scope.x");
   __12599 = String_var(__12598);
-  __12600 = String_new("82a2954f");
+  __12600 = String_new("d5ae2173");
   __12601 = String_var(__12600);
   __12602 = cons(__12601, NULL);
   __12603 = cons(__12599, __12602);
@@ -17614,7 +17614,7 @@ __attribute__((noinline, cold)) static void __21517(void){
   __14765 = List_var(__14764);
   __14766 = String_new("lib/scope/accounting.x");
   __14767 = String_var(__14766);
-  __14768 = String_new("26441719");
+  __14768 = String_new("c13ecf30");
   __14769 = String_var(__14768);
   __14770 = cons(__14769, NULL);
   __14771 = cons(__14767, __14770);
@@ -17636,7 +17636,7 @@ __attribute__((noinline, cold)) static void __21517(void){
   __14787 = List_var(__14786);
   __14788 = String_new("lib/scope/regions.x");
   __14789 = String_var(__14788);
-  __14790 = String_new("ed0dba28");
+  __14790 = String_new("57fd6275");
   __14791 = String_var(__14790);
   __14792 = cons(__14791, NULL);
   __14793 = cons(__14789, __14792);

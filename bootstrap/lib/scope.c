@@ -44,13 +44,6 @@ typedef struct ScopeRetain{
 }
 ScopeRetain;
 
-typedef struct ScopeName{
-  Scope scope;
-  char * name;
-  struct ScopeName * next;
-}
-* ScopeName;
-
 typedef struct ScopeSlab{
   struct ScopeSlab * next;
   size_t capacity;
@@ -63,7 +56,7 @@ typedef struct ScopeArena{
 }
 * ScopeArena;
 typedef struct ScopeRecord{
-  struct Scope scope;  ScopeName name;  ScopeArena arena;
+  struct Scope scope;  char * name;  ScopeArena arena;
 }
 * ScopeRecord;
 typedef struct ScopeThreadState{
@@ -134,7 +127,11 @@ static void f7_regions____destroy_chain(Scope scope);
 static void f7_regions____free_slabs(ScopeArena arena);
 static void f7_regions____detach_scope(Scope scope);
 static void f7_regions____forget_retains(Scope scope);
-static ScopeName f10_accounting___scope_names;
+typedef struct f10_accounting___ScopeName{
+  ScopeRecord record;  struct f10_accounting___ScopeName * next;
+}
+* f10_accounting___ScopeName;
+static f10_accounting___ScopeName f10_accounting___scope_names;
 static pthread_mutex_t f10_accounting___scope_metadata_mutex;
 __10827042796238158623((f10_accounting___scope_metadata_mutex =(pthread_mutex_t) PTHREAD_MUTEX_INITIALIZER))
 static atomic_size_t f10_accounting___scope_allocation_calls, f10_accounting___scope_reallocation_calls;
@@ -144,8 +141,8 @@ static atomic_size_t f10_accounting___scope_live_requested_bytes;
 static atomic_size_t f10_accounting___scope_peak_live_requested_bytes;
 static void f10_accounting____metadata_lock(void);
 static void f10_accounting____metadata_unlock(void);
-static ScopeName _register_name(Scope scope, const char * name);
-static void _unregister_name(ScopeName node);
+static char * _copy_name(ScopeRecord record, const char * name);
+static void _free_name(ScopeRecord record);
 static void _record_allocation(size_t size);
 static void _record_resize(size_t old_size, size_t size);
 static void _record_free(size_t size);
@@ -615,11 +612,11 @@ static ScopeRecord f7_regions____new_record(const char * name, size_t size){
   ScopeRecord record = _data_malloc(size);  * record =(struct ScopeRecord){
     0
   }
-  ;  Scope scope = & record -> scope;  if(name){
-    record -> name = _register_name(scope, name);  if(! record -> name){
+  ;  if(name){
+    record -> name = _copy_name(record, name);  if(! record -> name){
       free(record); {
         const X2CErrorSite _16 ={
-          .file = "../../lib/scope/regions.x", .function = __func__, .line = 423, .runtime = 1
+          .file = "../../lib/scope/regions.x", .function = __func__, .line = 422, .runtime = 1
         }
         ;  x2c_error_raise_operation(& _16, 97614135954008, "Scope.new");  __builtin_unreachable();
       }
@@ -642,7 +639,7 @@ static void f7_regions____destroy_chain(Scope scope){
     Scope down = scope -> down;  f7_regions____detach_scope(scope);  while(1){
       Scope child = scope -> children;  ScopeAlloc alloc = child ? NULL : scope -> first;  if(alloc) _detach(alloc);  if(child) f7_regions____destroy_chain(child);  else if(alloc) _release(alloc);  else break;
     }
-    ScopeRecord record =(ScopeRecord) scope;  if(__builtin_expect(record -> arena != NULL, 0)) f7_regions____free_slabs(record -> arena);  _unregister_name(record -> name);  if(scope_accounting) atomic_fetch_add(& scope_destructions, 1);  free(scope);  scope = down;
+    ScopeRecord record =(ScopeRecord) scope;  if(__builtin_expect(record -> arena != NULL, 0)) f7_regions____free_slabs(record -> arena);  if(record -> name) _free_name(record);  if(scope_accounting) atomic_fetch_add(& scope_destructions, 1);  free(scope);  scope = down;
   }
 
 }
@@ -663,7 +660,7 @@ static void f7_regions____forget_retains(Scope scope){
 }
 
 const char * Scope_name(Scope scope){
-  if(! __2) Scope_initialize();  _require_running();  ScopeName node = scope ?((ScopeRecord) scope) -> name : NULL;  return node ? node -> name : NULL;
+  if(! __2) Scope_initialize();  _require_running();  return scope ?((ScopeRecord) scope) -> name : NULL;
 }
 
 ScopeStats Scope_stats(void){
@@ -690,15 +687,18 @@ static void f10_accounting____metadata_unlock(void){
   if(pthread_mutex_unlock(& f10_accounting___scope_metadata_mutex)) _raw_fatal("could not unlock metadata");
 }
 
-static ScopeName _register_name(Scope scope, const char * name){
-  size_t length = strlen(name);  ScopeName node = malloc(sizeof(struct ScopeName));  if(! node) return NULL;  char * copy = malloc(length + 1);  if(! copy){
-    free(node);  return NULL;
+static char * _copy_name(ScopeRecord record, const char * name){
+  size_t bytes = strlen(name) + 1;  char * copy = malloc(bytes);  if(! copy) return NULL;  memcpy(copy, name, bytes);  if(! scope_accounting) return copy;  f10_accounting___ScopeName node = malloc(sizeof(struct f10_accounting___ScopeName));  if(! node){
+    free(copy);  return NULL;
   }
-  if(scope_accounting) atomic_fetch_add(& raw_alloc_count, 2);  memcpy(copy, name, length + 1);  node -> scope = scope;  node -> name = copy;  f10_accounting____metadata_lock();  node -> next = f10_accounting___scope_names;  f10_accounting___scope_names = node;  f10_accounting____metadata_unlock();  return node;
+  atomic_fetch_add(& raw_alloc_count, 2);  node -> record = record;  f10_accounting____metadata_lock();  node -> next = f10_accounting___scope_names;  f10_accounting___scope_names = node;  f10_accounting____metadata_unlock();  return copy;
 }
 
-static void _unregister_name(ScopeName node){
-  if(! node) return;  f10_accounting____metadata_lock();  ScopeName * link = & f10_accounting___scope_names;  while(* link != node) link = &(* link) -> next;  * link = node -> next;  f10_accounting____metadata_unlock();  _raw_free(node -> name);  _raw_free(node);
+static void _free_name(ScopeRecord record){
+  if(scope_accounting){
+    f10_accounting____metadata_lock();  f10_accounting___ScopeName * link = & f10_accounting___scope_names;  while((* link) -> record != record) link = &(* link) -> next;  f10_accounting___ScopeName node = * link;  * link = node -> next;  f10_accounting____metadata_unlock();  _raw_free(node);
+  }
+  _raw_free(record -> name);
 }
 
 static void _record_allocation(size_t size){
@@ -736,7 +736,7 @@ static void f10_accounting____record_live_remove(size_t size){
 }
 
 static void _report_leaks(void){
-  if(! scope_accounting) return;  ScopeStats stats = Scope_stats();  if(! stats.live_scopes && ! stats.live_allocations && atomic_load(& raw_alloc_count) == atomic_load(& raw_free_count)) return;  fprintf(stderr, "Scope leak detected:\n");  fprintf(stderr, "\tlive_scopes: %zu\n", stats.live_scopes);  fprintf(stderr, "\tlive_allocations: %zu\n", stats.live_allocations);  for(ScopeName node = f10_accounting___scope_names;  node;  node = node -> next) fprintf(stderr, "\tscope \"%s\": %zu allocations\n", node -> name, f10_accounting____allocation_count(node -> scope));  size_t raw_allocs = atomic_load(& raw_alloc_count);  size_t raw_frees = atomic_load(& raw_free_count);  if(raw_allocs != raw_frees) fprintf(stderr, "\tlive_backing_allocations: %zu\n", raw_allocs - raw_frees);
+  if(! scope_accounting) return;  ScopeStats stats = Scope_stats();  if(! stats.live_scopes && ! stats.live_allocations && atomic_load(& raw_alloc_count) == atomic_load(& raw_free_count)) return;  fprintf(stderr, "Scope leak detected:\n");  fprintf(stderr, "\tlive_scopes: %zu\n", stats.live_scopes);  fprintf(stderr, "\tlive_allocations: %zu\n", stats.live_allocations);  for(f10_accounting___ScopeName node = f10_accounting___scope_names;  node;  node = node -> next) fprintf(stderr, "\tscope \"%s\": %zu allocations\n", node -> record -> name, f10_accounting____allocation_count(& node -> record -> scope));  size_t raw_allocs = atomic_load(& raw_alloc_count);  size_t raw_frees = atomic_load(& raw_free_count);  if(raw_allocs != raw_frees) fprintf(stderr, "\tlive_backing_allocations: %zu\n", raw_allocs - raw_frees);
 }
 
 static size_t f10_accounting____allocation_count(Scope s){
@@ -745,7 +745,7 @@ static size_t f10_accounting____allocation_count(Scope s){
 
 static void _free_name_registry(void){
   while(f10_accounting___scope_names){
-    ScopeName next = f10_accounting___scope_names -> next;  _raw_free(f10_accounting___scope_names -> name);  _raw_free(f10_accounting___scope_names);  f10_accounting___scope_names = next;
+    f10_accounting___ScopeName next = f10_accounting___scope_names -> next;  _raw_free(f10_accounting___scope_names -> record -> name);  _raw_free(f10_accounting___scope_names);  f10_accounting___scope_names = next;
   }
 
 }
