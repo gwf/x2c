@@ -560,7 +560,7 @@ meta static Map _lambda_shared(List params, List items) {
   return cells;
 }
 
-$rewrite(%(function ? (bind ? ((fnmod (params *)))) (block *)))
+$rewrite(%(function ? (bind ? ((fnmod (params *)) *)) (block *)))
 /** Moves each local and parameter of the function `node` that a lambda in
     its body shares by reference into a Scope cell, so the binding outlives
     the call: a parameter is copied into its cell at entry, a local is
@@ -572,7 +572,7 @@ $rewrite(%(function ? (bind ? ((fnmod (params *)))) (block *)))
 meta Code lambda_cells(Code node) {
   match (node)
     case %(function ?type
-           (!set ?declarator (bind ? ((fnmod (params *params))))) ?): {
+           (!set ?declarator (bind ? ((fnmod (params *params)) *))) ?): {
       List items = Code.body(node);
       Map cells = _lambda_shared(params, items);
       if (!cells.len()) return node;
