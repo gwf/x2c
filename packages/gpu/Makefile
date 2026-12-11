@@ -18,7 +18,8 @@ WASM := $(CURDIR)/tools/wasm-cc
 WASM_RUNTIME ?= $(ROOT)/builds/wasm/libx2c.a
 WASM_FLAGS := --cc $(WASM) --ar emar --meta-cc cc -O2
 WASM_MANIFEST := dependency-wasm.json
-WEB_PORT := $(shell CC=emcc AR=emar $(DEPS_TOOL) path $(WASM_MANIFEST) source emdawn)
+WEB_PORT := $(shell command -v emcc >/dev/null && command -v emar >/dev/null && \
+	CC=emcc AR=emar $(DEPS_TOOL) path $(WASM_MANIFEST) source emdawn)
 export GPU_EMDAWN_PORT := $(WEB_PORT)/emdawnwebgpu.port.py
 STAGED := $(CURDIR)/builds/bundle/gpu
 WEB_STAGED := $(CURDIR)/builds/stage/wasm/gpu

@@ -38,7 +38,7 @@
     },
     {
       "path": "patches/external-present.patch",
-      "sha256": "8921b357eb2fe49b5c125890ccafa5c7dbc900fc7b41287fd8fe45ca4c1a28d7"
+      "sha256": "5cf383e8f50e0e3d55602a47bd42948e50c03c9282744d11318ed4db3a282395"
     }
   ],
   "steps": [

@@ -695,6 +695,7 @@ void gpu_destroy(GpuContext *gpu) {
         wgpuDeviceDestroy(gpu->device);
         wgpuDeviceRelease(gpu->device);
     }
+    if (gpu->adapter) wgpuAdapterRelease(gpu->adapter);
     wgpuInstanceRelease(gpu->instance);
     free(gpu);
 }

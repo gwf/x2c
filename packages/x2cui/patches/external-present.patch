@@ -117,19 +117,22 @@
  const char *cui_app_backend(cui_app *app) { (void)app; return cui__plat_name(); }
  
  void cui_app_set_title(cui_app *app, const char *title) {
-@@ -186,7 +201,10 @@
+@@ -186,7 +201,13 @@
      const cui_draw_data *dd = cui_get_draw_data(app->ui);
      int w = dd->width_px, h = dd->height_px;
      if (w <= 0 || h <= 0) return;
 -    if (app->gl) {
 +    if (app->desc.renderer == CUI_RENDERER_EXTERNAL) {
-+        if (!app->presenter.present || !app->presenter.present(app->presenter.user, dd))
++        if (!app->presenter.present) return;
++        if (!app->presenter.present(app->presenter.user, dd)) {
++            cui_request_redraw(app->ui);
 +            return;
++        }
 +    } else if (app->gl) {
          cui_gl_render(app->gl, dd, true);
          cui__plat_gl_swap(app);
      } else {
-@@ -315,6 +333,10 @@
+@@ -315,6 +336,10 @@
      if (app->in_frame) cui__app_render(app);
      dd = cui_get_draw_data(app->ui);
      int w = dd->width_px, h = dd->height_px;

@@ -7,6 +7,7 @@
 #endif
 
 typedef struct CUIHost {
+    cui_app *app;
     GpuContext *gpu;
     GpuCui *cui;
     GpuCuiScene scene;
@@ -47,13 +48,14 @@ static bool present(void *user, const cui_draw_data *data) {
     CUIHost *host = user;
     host->frame = data;
     host->drawn = false;
-    bool drawn = gpu_frame(host->gpu, data->width_px, data->height_px, now()) && host->drawn;
+    bool running = gpu_frame(host->gpu, data->width_px, data->height_px, now());
     host->frame = NULL;
+    if (!running) cui_app_quit(host->app);
 #ifdef __EMSCRIPTEN__
     /* An over-budget animation frame can bypass SDL's timed event wait. */
     emscripten_sleep(0);
 #endif
-    return drawn;
+    return running && host->drawn;
 }
 
 static void close_host(void *user) {
@@ -69,6 +71,7 @@ bool gpu_cui_install(cui_app *app, const char *selector, GpuCuiScene scene,
     if (!app) return false;
     CUIHost *host = calloc(1, sizeof *host);
     if (!host) return false;
+    host->app = app;
 #ifdef __EMSCRIPTEN__
     host->gpu = gpu_attach_canvas(selector, setup, draw);
 #elif defined(__APPLE__)
