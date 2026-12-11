@@ -76,11 +76,12 @@ bool AppMenu.draw(AppMenu menu) {
       _menu_items(menu, menu.available);
     }
   }
-  if (!editing && !menu.context_open) {
+  menu.context_was_open = menu.context_open;
+  menu.context_open = false;
+  if (!editing && !menu.context_was_open) {
     menu.available = x2cui_menu_available(menu);
     menu.available_target = cui_focused_id(ui);
   }
-  menu.context_open = false;
   if (menu.offers_settings && ui.shortcut(CUI_MOD_PRIMARY, CUI_KEY_COMMA))
     menu.settings = true;
   if (menu.about) ui.dialog ("About", menu.about, width: 340) {
@@ -95,7 +96,7 @@ bool AppMenu.draw(AppMenu menu) {
 
 /** True while a menu or About dialog takes pointer input from custom content. */
 bool AppMenu.presenting(AppMenu menu) =>
-  menu.bar_open || menu.context_open || menu.about;
+  menu.bar_open || menu.context_was_open || menu.context_open || menu.about;
 
 /** Draws the same Edit commands in a context menu on the preceding control. */
 void AppMenu.context(AppMenu menu, String id) {

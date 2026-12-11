@@ -91,12 +91,15 @@ def main():
         x2c = str(prefix / "bin/x2c")
         reported = subprocess.check_output([x2c, "--version"], text=True).strip()
         assert reported == "x2c " + version
+        subprocess.run([str(prefix / "bin/x2c-app-package"), "--help"], check=True,
+                       stdout=subprocess.DEVNULL)
+        assert (prefix / "etc/app-support.js").is_file()
         source_url = f"https://raw.githubusercontent.com/gwf/x2c/{manifest['source_sha']}"
         commands = work / "commands.txt"
         download(source_url + "/commands/manifest.txt", commands)
         # A restored release has the command inventory from its own revision.
         rows = commands.read_text().splitlines()
-        for name in ("bind", "graph", "lint", "repl"):
+        for name in ("bind", "graph", "lint", "lsp", "new", "package", "repl", "test", "update"):
             if any(row.startswith(f"{name}|shipped|") for row in rows):
                 subprocess.run([x2c, name, "--help"], check=True, cwd=work)
         smoke = prefix / "examples/foreach.x"

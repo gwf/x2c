@@ -24,9 +24,11 @@ PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir examples --c-include-dir 
 PACKAGE_LINK := --x-include-dir $(CUI_INCLUDE) $(CUI_PREFIX)/lib/libcui.a
 ifeq ($(shell uname -s),Linux)
 PACKAGE_LINK += -lX11 -ldl -lm -lpthread
+HOVER_LINK := -lX11 -ldl -lm -lpthread
 else
 PACKAGE_LINK += -Wl,-framework,Cocoa -Wl,-framework,QuartzCore \
 	-Wl,-framework,OpenGL
+HOVER_LINK := -framework Cocoa -framework QuartzCore -framework OpenGL
 endif
 
 # Each example with files of its own keeps them in a directory beside it.
@@ -35,7 +37,16 @@ PACKAGE_X_FLAGS += --x-include-dir examples
 .PHONY: run run-lisp run-interactive \
 	run-gallery run-stress web web-check web-serve refused-literal
 
-check: test run run-lisp refused-literal
+.PHONY: wasm-stage check-hover-help
+
+check: test run run-lisp refused-literal check-hover-help
+
+check-hover-help: builds/check-hover-help
+	./builds/check-hover-help
+
+builds/check-hover-help: tests/hover-help.c $(DEPENDENCY_PREREQUISITE) | builds
+	$(CC) $(CFLAGS) -I$(CUI_INCLUDE) $< $(CUI_PREFIX)/lib/libcui.a \
+	  $(HOVER_LINK) -o $@
 
 # The form refuses an Array literal where CUI writes through the array,
 # one with a variable in an element, and a C array of CUI's records.
@@ -104,6 +115,13 @@ WASM_LINK := -sALLOW_MEMORY_GROWTH=1 -sEXIT_RUNTIME=1 \
 # Callbacks are synchronous; only the frame loop's explicit async imports
 # suspend. Marking nested longjmp invoke_* wrappers as suspending breaks JSPI.
 WASM_JSPI := -sJSPI -sASYNCIFY_IGNORE_INDIRECT=1
+
+wasm-stage:
+	@test -n "$(PREFIX)" && test -n "$(WASM_CUI)"
+	$(WASM_DEPS) prepare $(WASM_MANIFEST)
+	mkdir -p "$(PREFIX)/packages/x2cui/wasm/include" "$(PREFIX)/packages/x2cui/wasm/lib"
+	cp -R "$(WASM_CUI)/include/." "$(PREFIX)/packages/x2cui/wasm/include/"
+	cp -R "$(WASM_CUI)/lib/." "$(PREFIX)/packages/x2cui/wasm/lib/"
 
 web: builds/web/gallery.js builds/web/stress.js builds/web/index.html
 

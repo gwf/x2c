@@ -57,6 +57,8 @@ bool x2cui_action_perform(x2cui_app_menu *menu, int action) {
 }
 
 #if !defined(__EMSCRIPTEN__)
+void x2cui_install_browser_clipboard(void) {}
+
 const char *x2cui_menu_shortcut_label(x2cui_app_menu *menu, int action) {
     cui_key_combo combo = x2cui_action_shortcut(action);
     if (menu->custom_modifier && menu->available_target == menu->target)
@@ -73,7 +75,6 @@ void x2cui_menu_detach(x2cui_app_menu *menu) { (void)menu; }
 
 #if !defined(__APPLE__) || defined(__EMSCRIPTEN__)
 bool x2cui_set_frameless(void *window, bool frameless) {
-    (void)window;
-    return !frameless;
+    return window && !frameless;
 }
 #endif

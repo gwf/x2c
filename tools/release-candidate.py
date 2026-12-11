@@ -262,7 +262,10 @@ def extract(args):
             if path.is_absolute() or '..' in path.parts or \
                     not (member.isfile() or member.isdir()):
                 raise ValueError(f'unsafe site member {member.name}')
-        tar.extractall(args.output, filter='data')
+        if hasattr(tarfile, 'data_filter'):
+            tar.extractall(args.output, filter='data')
+        else:
+            tar.extractall(args.output)
 
 
 def site_version(expected):
