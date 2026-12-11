@@ -1,7 +1,8 @@
 PACKAGE := gpu
 DEPENDENCY_PREFIX_VAR := GPU_DAWN_PREFIX
 include ../package.mk
-PACKAGE_NATIVE += builds/shapes-shader.c
+# The package's x2c wrappers and its native implementation link separately.
+PACKAGE_NATIVE :=
 
 ifeq ($(shell uname -s),Darwin)
 HOST_SOURCE := src/gpu-mac.m
@@ -12,8 +13,8 @@ HOST_SOURCE := platform/gpu-linux.c
 HOST_LINK := -lX11 -lstdc++ -ldl -lrt -lpthread -lm
 endif
 DAWN_LIBRARY := $(GPU_DAWN_PREFIX)/lib/libwebgpu_dawn.a
-PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir "$(GPU_DAWN_PREFIX)/include"
-PACKAGE_LINK := $(CURDIR)/builds/libgpu-platform.a $(DAWN_LIBRARY) $(HOST_LINK)
+PACKAGE_C_FLAGS := --c-include-dir src
+PACKAGE_LINK := $(CURDIR)/builds/libgpu-native.a $(DAWN_LIBRARY) $(HOST_LINK)
 WASM := $(CURDIR)/tools/wasm-cc
 WASM_RUNTIME ?= $(ROOT)/builds/wasm/libx2c.a
 WASM_FLAGS := --cc $(WASM) --ar emar --meta-cc cc -O2
@@ -25,12 +26,19 @@ STAGED := $(CURDIR)/builds/bundle/gpu
 WEB_STAGED := $(CURDIR)/builds/stage/wasm/gpu
 
 .PHONY: run-discs web-discs serve-discs run-scatter web-scatter wasm-dependency
-.PHONY: stage native-stage wasm-stage
+.PHONY: stage native-stage wasm-stage check-installed
 run-scatter: builds/scatter
 	./builds/scatter
 
 web-scatter: builds/web/scatter.js builds/web/scatter.html
 check: builds/discs builds/scatter
+check-installed:
+	test -n "$(PREFIX)"
+	"$(X2C)" build --package-dir "$(PREFIX)/packages" \
+	  --build-dir builds/check-installed/obj --output builds/check-installed/mixed-import tests/mixed-import.x
+	builds/check-installed/mixed-import builds/check-installed/frame.png
+	test -s builds/check-installed/frame.png
+
 short-example: builds/discs
 example: builds/scatter
 run-discs: builds/discs
@@ -55,13 +63,19 @@ wasm-dependency:
 	@cd "$(WEB_PORT)/webgpu/include" && $(CHECK_SHA256) "$(CURDIR)/headers-wasm.sha256"
 
 builds/gpu-platform.o: $(HOST_SOURCE) src/gpu-private.h src/gpu-raw.h $(DEPENDENCY_MANIFEST) | builds $(DEPENDENCY_PREREQUISITE)
-	$(CC) -O2 $(HOST_FLAGS) -I src -I "$(GPU_DAWN_PREFIX)/include" -c $< -o $@
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(HOST_FLAGS) -O2 -I src -I "$(GPU_DAWN_PREFIX)/include" -MMD -MP -c $< -o $@
 
-builds/libgpu-platform.a: builds/gpu-platform.o
-	$(AR) rcs $@ $<
+builds/gpu-core.o: src/gpu-core.c $(DEPENDENCY_MANIFEST) | builds $(DEPENDENCY_PREREQUISITE)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -O2 -I src -I "$(GPU_DAWN_PREFIX)/include" -MMD -MP -c $< -o $@
 
-$(PACKAGE_ARCHIVE) $(PACKAGE_RESPONSE): builds/libgpu-platform.a
-$(PACKAGE_ARCHIVE): builds/shapes-shader.c
+builds/shapes-shader.o: builds/shapes-shader.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) -O2 -c $< -o $@
+
+builds/libgpu-native.a: builds/gpu-core.o builds/shapes-shader.o builds/gpu-platform.o
+	$(AR) rcs $@ $^
+
+$(PACKAGE_ARCHIVE) $(PACKAGE_RESPONSE): builds/libgpu-native.a
+-include builds/gpu-core.d builds/gpu-platform.d
 
 $(STAGED)/builds/gpu.native.rsp: $(PACKAGE_ARCHIVE) $(PACKAGE_RESPONSE) src/gpu-host.h src/gpu-raw.h Makefile
 	$(MAKE) bundle

@@ -68,6 +68,11 @@ The first command installs the native bundle. The second also installs the
 Wasm64 archive, headers and Emdawnwebgpu port. Use the installed
 `packages/gpu/tools/wasm-cc` to link the browser application.
 
+With `gpu` and `x2cui` installed in the same prefix, run
+`make check-installed PREFIX=/path/to/x2c X2C=/path/to/x2c/bin/x2c` from
+this package. The check imports both packages, links the GPU runtime,
+and renders a CUI heading offscreen.
+
 ## Verify movement
 
 Run `make check-offscreen` in this package on macOS for the Metal test
