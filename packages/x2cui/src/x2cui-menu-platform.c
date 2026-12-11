@@ -51,7 +51,7 @@ bool x2cui_action_enabled(x2cui_app_menu *menu, int action) {
 bool x2cui_action_perform(x2cui_app_menu *menu, int action) {
     if (!x2cui_action_enabled(menu, action)) return false;
     cui_ctx *ui = cui_app_ui(menu->app);
-    if (action == X2CUI_ABOUT) menu->about = true;
+    if (action == X2CUI_ABOUT) menu->about = !x2cui_native_about(menu);
     else if (action == X2CUI_CHECK_UPDATES) menu->update_requested = true;
     else if (action == X2CUI_SETTINGS) menu->settings = true;
     else x2cui_edit_send(menu, ui, action);
@@ -72,6 +72,10 @@ bool x2cui_menu_system_paste(x2cui_app_menu *menu) { (void)menu; return false; }
 #if !defined(__APPLE__) && !defined(__EMSCRIPTEN__)
 void x2cui_menu_attach(x2cui_app_menu *menu) { (void)menu; }
 void x2cui_menu_detach(x2cui_app_menu *menu) { (void)menu; }
+#endif
+
+#if (!defined(__APPLE__) && !defined(__linux__)) || defined(__EMSCRIPTEN__)
+bool x2cui_native_about(x2cui_app_menu *menu) { (void)menu; return false; }
 #endif
 
 #if !defined(__APPLE__) || defined(__EMSCRIPTEN__)

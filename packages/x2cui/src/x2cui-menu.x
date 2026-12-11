@@ -23,12 +23,30 @@ static AppMenu _open_menu(App app, String name, String version, bool settings, b
   return menu;
 }
 
+/** Supplies the application credits and the versions used to build this release.
+    The menu copies each value. Empty values omit the corresponding line. */
+void AppMenu.set_about(AppMenu menu, String build, String author, String homepage, String built_with) {
+  _replace_credit(&menu.build, build);
+  _replace_credit(&menu.author, author);
+  _replace_credit(&menu.homepage, homepage);
+  _replace_credit(&menu.built_with, built_with && *built_with ? String.format("Built with %s", built_with) : NULL);
+}
+
+static void _replace_credit(char **slot, String value) {
+  free(*slot);
+  *slot = value && *value ? strdup(value) : NULL;
+}
+
 /** Releases the menu before closing its window. */
 void AppMenu.close(AppMenu menu) {
   if (!menu) return;
   x2cui_menu_detach(menu);
   free((void *)menu.name);
   free((void *)menu.version);
+  free(menu.build);
+  free(menu.author);
+  free(menu.homepage);
+  free(menu.built_with);
   xfree(menu);
 }
 $cleanup.by(AppMenu, close);
@@ -97,7 +115,11 @@ bool AppMenu.draw(AppMenu menu) {
     menu.settings = true;
   if (menu.about) ui.dialog ("About", menu.about, width: 340) {
     ui.heading(String.new(menu.name), 2);
-    ui.text(String.new(menu.version));
+    if (menu.build) ui.textf("Version %s (%s)", String.new(menu.version), String.new(menu.build));
+    else ui.text(String.new(menu.version));
+    if (menu.author) ui.text(String.new(menu.author));
+    if (menu.homepage && ui.link(String.new(menu.homepage))) cui_app_open_url(menu.homepage);
+    if (menu.built_with) ui.text(String.new(menu.built_with));
     if (ui.button("OK")) menu.about = false;
   }
   bool requested = menu.settings;

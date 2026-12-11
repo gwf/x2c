@@ -17,6 +17,7 @@ typedef struct x2cui_app_menu {
     int deferred, custom_modifier;
     void *native;
     bool offers_updates, update_requested;
+    char *build, *author, *homepage, *built_with;
 } x2cui_app_menu;
 
 const char *x2cui_action_title(int action);
@@ -26,6 +27,7 @@ void x2cui_edit_send(x2cui_app_menu *menu, cui_ctx *ui, int action);
 const char *x2cui_menu_shortcut_label(x2cui_app_menu *menu, int action);
 void x2cui_install_browser_clipboard(void);
 bool x2cui_action_enabled(x2cui_app_menu *menu, int action);
+bool x2cui_native_about(x2cui_app_menu *menu);
 bool x2cui_action_perform(x2cui_app_menu *menu, int action);
 void x2cui_menu_attach(x2cui_app_menu *menu);
 void x2cui_menu_detach(x2cui_app_menu *menu);

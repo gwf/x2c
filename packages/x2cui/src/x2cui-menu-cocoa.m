@@ -10,6 +10,7 @@
 
 @implementation X2CUICommands
 - (BOOL)validateMenuItem:(NSMenuItem *)item {
+    if (item.tag == X2CUI_ABOUT) return YES;
     if (item.tag == X2CUI_CHECK_UPDATES) return self.menu->offers_updates;
     NSWindow *window = (__bridge NSWindow *)cui_app_native_window(self.menu->app);
     return NSApp.keyWindow == window && x2cui_action_enabled(self.menu, (int)item.tag);
@@ -26,6 +27,28 @@
     return item;
 }
 @end
+
+bool x2cui_native_about(x2cui_app_menu *menu) {
+    NSMutableString *text = [NSMutableString string];
+    if (menu->author) [text appendFormat:@"%s\n", menu->author];
+    NSString *homepage = menu->homepage ? @(menu->homepage) : nil;
+    NSRange link = NSMakeRange(text.length, homepage.length);
+    if (homepage) [text appendFormat:@"%@\n", homepage];
+    if (menu->built_with) [text appendString:@(menu->built_with)];
+    NSMutableParagraphStyle *style = [[NSMutableParagraphStyle alloc] init];
+    style.alignment = NSTextAlignmentCenter;
+    NSMutableAttributedString *credits = [[NSMutableAttributedString alloc] initWithString:text
+        attributes:@{NSParagraphStyleAttributeName: style}];
+    NSURL *url = homepage ? [NSURL URLWithString:homepage] : nil;
+    if (url) [credits addAttribute:NSLinkAttributeName value:url range:link];
+    [NSApp orderFrontStandardAboutPanelWithOptions:@{
+        NSAboutPanelOptionApplicationName: @(menu->name),
+        NSAboutPanelOptionApplicationVersion: @(menu->version),
+        NSAboutPanelOptionVersion: menu->build ? @(menu->build) : @"",
+        NSAboutPanelOptionCredits: credits
+    }];
+    return true;
+}
 
 static const char commandsKey;
 void x2cui_menu_attach(x2cui_app_menu *menu) {
