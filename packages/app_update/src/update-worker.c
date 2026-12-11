@@ -3,24 +3,19 @@
 #include "update-worker.h"
 #include "install-platform.h"
 
-#include <errno.h>
-#include <fcntl.h>
 #include <limits.h>
 #include <pthread.h>
-#include <spawn.h>
 #include <stdatomic.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
-#include <sys/wait.h>
 #include <unistd.h>
 #ifdef __APPLE__
 #include <mach-o/dyld.h>
 #endif
 
-extern char **environ;
 
 struct x2c_update_job {
     atomic_uint references;
@@ -60,22 +55,6 @@ static char *executable(void) {
 #endif
 }
 
-/* Use the system executables directly with independent argv entries. */
-static bool run(char *const argv[], const char *output) {
-    posix_spawn_file_actions_t actions;
-    if (posix_spawn_file_actions_init(&actions)) return false;
-    pid_t child;
-    int error = posix_spawn_file_actions_addopen(&actions, STDOUT_FILENO, output,
-            O_CREAT | O_WRONLY | O_TRUNC, 0600);
-    if (!error) error = posix_spawn(&child, argv[0], &actions, NULL, argv, environ);
-    posix_spawn_file_actions_destroy(&actions);
-    if (error) return false;
-    int status;
-    pid_t waited;
-    do { waited = waitpid(child, &status, 0); } while (waited < 0 && errno == EINTR);
-    return waited == child && WIFEXITED(status) && WEXITSTATUS(status) == 0;
-}
-
 static char *read_text(const char *path, size_t limit) {
     FILE *file = fopen(path, "rb");
     if (!file) return NULL;
@@ -92,30 +71,25 @@ static char *read_text(const char *path, size_t limit) {
     return text;
 }
 
-static bool download(struct x2c_update_job *job, const char *file, const char *output) {
+static bool download(struct x2c_update_job *job, const char *file) {
     /* -q must be first: a user curlrc cannot enable redirects or disable TLS. */
-    char *argv[] = {"/usr/bin/curl", "-q", "--proto", "=https", "--silent", "--show-error",
+    const char *argv[] = {"/usr/bin/curl", "-q", "--proto", "=https", "--silent", "--show-error",
         "--fail", "--globoff", "--connect-timeout", "10", "--max-time", job->hash ? "300" : "30",
         "--max-filesize", job->hash ? "1073741824" : "262144",
-        "--write-out", "%{http_code}", "--output", (char *)file, "--", job->url, NULL};
-    if (!run(argv, output)) return false;
-    char *status = read_text(output, 3);
-    bool ok = status && !strcmp(status, "200");
-    free(status);
-    return ok;
+        "--write-out", "%{http_code}", "--output", file, "--", job->url, NULL};
+    char status[4];
+    return app_update_run_tool(argv, status, sizeof status) && !strcmp(status, "200");
 }
 
-static bool verified(struct x2c_update_job *job, const char *file, const char *output) {
+static bool verified(struct x2c_update_job *job, const char *file) {
 #ifdef __APPLE__
-    char *argv[] = {"/usr/bin/shasum", "-a", "256", (char *)file, NULL};
+    const char *argv[] = {"/usr/bin/shasum", "-a", "256", file, NULL};
 #else
-    char *argv[] = {"/usr/bin/sha256sum", (char *)file, NULL};
+    const char *argv[] = {"/usr/bin/sha256sum", file, NULL};
 #endif
-    if (!run(argv, output)) return false;
-    char *sum = read_text(output, PATH_MAX + 128);
-    bool matches = sum && strlen(sum) > 64 && sum[64] == ' ' && !strncmp(sum, job->hash, 64);
-    free(sum);
-    return matches;
+    char sum[PATH_MAX + 128];
+    return app_update_run_tool(argv, sum, sizeof sum) && strlen(sum) > 64 &&
+        sum[64] == ' ' && !strncmp(sum, job->hash, 64);
 }
 
 static void process_job(struct x2c_update_job *job) {
@@ -124,7 +98,7 @@ static void process_job(struct x2c_update_job *job) {
         snprintf(job->error, sizeof job->error, "Could not create a private update directory.");
         return;
     }
-    char file[128], output[128];
+    char file[128];
     snprintf(file, sizeof file, "%s/%s", directory, !job->hash ? "release.json" :
 #ifdef __APPLE__
             "release.zip"
@@ -132,14 +106,13 @@ static void process_job(struct x2c_update_job *job) {
             "release.deb"
 #endif
     );
-    snprintf(output, sizeof output, "%s/result", directory);
-    if (!download(job, file, output))
+    if (!download(job, file))
         snprintf(job->error, sizeof job->error, "Could not download the %s from the release site.",
                 job->hash ? "package" : "release record");
     else if (!job->hash) {
         job->result = read_text(file, 262144);
         if (!job->result) snprintf(job->error, sizeof job->error, "Could not read the release record.");
-    } else if (!verified(job, file, output))
+    } else if (!verified(job, file))
         snprintf(job->error, sizeof job->error, "The package did not match the published SHA-256 digest.");
     else {
         char *path = executable();
@@ -151,7 +124,6 @@ static void process_job(struct x2c_update_job *job) {
         free(path);
     }
     unlink(file);
-    unlink(output);
     rmdir(directory);
 }
 

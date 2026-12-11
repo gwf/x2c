@@ -126,8 +126,9 @@ static int _compare(const char *left, const char *right) {
 static String _origin(String home) {
   if (!home || !home.startswith("https://") || strpbrk(home, "@?#\\\r\n\t ")) return NULL;
   const char *host = home + 8, *end = strchr(host, '/');
-  if (!end || end == host) return NULL;
-  if (strspn(host, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-:") != (size_t)(end-host))
+  if (!end) end = host + strlen(host);
+  if (end == host) return NULL;
+  if (strspn(host, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-:[]") != (size_t)(end-host))
     return NULL;
   return String.printf("%.*s", (int)(end-home), home);
 }
