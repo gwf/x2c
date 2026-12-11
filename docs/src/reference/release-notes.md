@@ -19,6 +19,11 @@ commands, and packages since the previous release.
 - The language server applies incremental edits. New projects include a
   runnable test. The x2cui Lisp view renders component trees and routes
   messages through enclosing blocks.
+- Experimental checkout-only `gpu` renders native and browser WebGPU scenes;
+  `gpu/cui` presents x2cui on the same drawable. x2cui also adds `AppMenu`,
+  clipboard actions, and frameless Cocoa windows.
+- `file_store` adds application settings through `FileStore.preferences`.
+  `x2c-app-package` packages native and browser applications from a manifest.
 
 ## 0.16.3 (2026-11-23)
 

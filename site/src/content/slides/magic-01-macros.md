@@ -1,11 +1,11 @@
 ---
-slug: macros
+slug: templates
 section: magic
 home: true
 order: 2
 tab: templates
 title: Types from templates.
-completeExample: tours/language/collections
+completeExample: magic/templates
 ---
 
 ```x2c

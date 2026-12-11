@@ -32,7 +32,8 @@ const notes = await Promise.all(entries.map(async entry => {
   if (!entry.slide) return entry.description ?? "";
   const html = await entry.slide.compiledContent();
   const at = html.indexOf("</pre>");
-  return at < 0 ? html : html.slice(at + 6);
+  const prose = at < 0 ? html : html.slice(at + 6);
+  return prose.replace(/href="\/(?!\/)/g, `href="${import.meta.env.BASE_URL}`);
 }));
 ---
 <header class="examples-topic-heading">

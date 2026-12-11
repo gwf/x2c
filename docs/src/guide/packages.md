@@ -635,7 +635,11 @@ bundles for PCRE2, yyjson, libcurl, termbox2, libuv, and BLIS on macOS
 (arm64, x86_64) and Linux (arm64, x86_64), and for torch on macOS arm64 and
 Linux x86_64; [the package index](https://x2c-lang.dev/packages/index.txt)
 lists them. Build any other package's bundle, including raylib's,
-SQLite's, and x2cui's, from a checkout.
+SQLite's, and x2cui's, from a checkout. Experimental `x2cui`, `file_store`,
+and `gpu` are checkout-only. Set `GPU=1` to include `gpu` in local package
+checks; `gpu/cui` presents a CUI interface on a WebGPU drawable. See the
+[gpu package](https://github.com/gwf/x2c/blob/main/packages/gpu/README.md)
+and [presenter](https://github.com/gwf/x2c/blob/main/packages/gpu/cui/README.md).
 Pure and mixed C/x2c packages with no external native inputs need no dependency
 manifest; their bundle carries an empty native response file. Distribute any
 other x2c package imports alongside them under the registered package root.
@@ -716,7 +720,9 @@ are optimization, debug, or `-Xcc` options.
 
 The optional [file_store package](https://github.com/gwf/x2c/blob/main/packages/file_store/README.md)
 provides named byte files and conditional saves through the same interface
-on native POSIX systems and browser IndexedDB. It is built from a checkout.
+on native POSIX systems and browser IndexedDB. It is experimental and built
+from a checkout. `FileStore.preferences(app_id)` selects an application's
+settings directory using its stable application identifier.
 `FileStore`, `FileOp`, and `FileVersion` are classes with explicit Cleanup
 ownership. Native operations complete synchronously; browser operations
 capture inputs and publish asynchronous completion on the application thread.

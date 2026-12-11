@@ -205,9 +205,19 @@ async function checkReferences(relativeFile, html) {
         continue;
       }
 
+      // A subpath preview can link to the main production site outside it.
+      // Still check root-relative links, which must include SITE_BASE.
+      if (siteBase !== "/" && /^https?:\/\//.test(reference) &&
+          target.pathname !== siteBase &&
+          !target.pathname.startsWith(`${siteBase}/`)) {
+        continue;
+      }
+
       localReferenceCount += 1;
       const filename = await existingTarget(target);
       if (!filename) {
+        // The Pages workflow adds the book PDF after the local site build.
+        if (target.pathname === sitePath("/x2c-book.pdf")) continue;
         fail(`${relativeFile}: missing target ${reference}`);
         continue;
       }

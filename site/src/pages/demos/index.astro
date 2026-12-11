@@ -4,7 +4,6 @@ import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { sitePath } from "../../../site-config.mjs";
 
-// A demo without a route is announced but not yet published.
 const demos = [
   { route: "gallery", image: "gallery.png", title: "Component gallery",
     description: "Every x2cui component page running live, beside the x2c that draws it." },
@@ -20,7 +19,8 @@ const demos = [
 ];
 ---
 
-<BaseLayout title="Interactive demos | x2c" description="Run x2cui programs in your browser: the component gallery, the drawing stress test, and more to come.">
+<BaseLayout title="Interactive demos | x2c"
+  description="Run x2c applications in your browser: the component gallery, drawing stress test, MDEdit, and MSet.">
   <SiteHeader slot="header" />
   <section class="demos">
     <h1>Interactive demos</h1>

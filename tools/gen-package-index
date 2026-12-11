@@ -51,14 +51,17 @@ static void source_rows(
 static String field(Map identity, String name):
   Var value
   if !identity.try_get(name, value):
-    raise %(bad-arg (reason "BUNDLE.json has no $name"))
+    String message = %"BUNDLE.json has no $name"
+    raise %(bad-arg (reason $message))
   return value.str()
 
 static String bundle_row(Path tarball, Path output, String base):
   String member = NULL
   foreach String entry in %(tar -tzf $tarball).job().lines():
     if !member && entry.endswith("/BUNDLE.json"): member = entry
-  if !member: raise %(bad-arg (reason "$tarball has no BUNDLE.json"))
+  if !member:
+    String message = %"$tarball has no BUNDLE.json"
+    raise %(bad-arg (reason $message))
   Map identity = Json.parse(%(tar -xOzf $tarball $member).job().output())
   String package = field(identity, "package")
   String platform =

@@ -183,9 +183,11 @@ An installed prefix and a source checkout share one layout, the x2c home:
 ```text
 <home>/bin/x2c           the compiler (in a checkout, the bootstrap
                          compiler until `make build-install`)
+<home>/bin/x2c-app-package  application packaging command
 <home>/include/x2c/      runtime sources and generated headers
 <home>/lib/              the runtime archive and unit interfaces
 <home>/etc/              compiler prelude and runtime Lisp assets
+<home>/etc/app-support.js  browser application support
 <home>/libexec/x2c/      external commands (installed prefix)
 <home>/packages/         installed packages, one directory each
 <home>/examples/         runnable examples (installed prefix)

@@ -45,6 +45,7 @@ magic/imported-macros|showcase|run||expected/magic-imported-macros.stdout|Import
 magic/keywords|showcase|run||expected/magic-keywords.stdout|Release a mutex when an exception leaves a block.
 magic/lambdas|showcase|run||expected/magic-lambdas.stdout|Expression lambdas, captured values, and inferred Var results.
 magic/macros|showcase|run||expected/magic-macros.stdout|Generate JSON writer and reader functions from one macro template.
+magic/templates|showcase|run||expected/magic-templates.stdout|Generate typed collections from templates and total sensor readings.
 magic/meta-functions|showcase|run||expected/magic-meta-functions.stdout|Meta functions implementing a macro in x2c through the Meta surface.
 magic/operators|showcase|run||expected/magic-operators.stdout|Define set union and intersection with a Map.
 magic/protocols|showcase|run||expected/magic-protocols.stdout|Protocol declaration, adoption, base defaults, and an override.
@@ -108,5 +109,6 @@ love/loops|showcase|run|../../data/love-files|expected/love-loops.stdout|Gallery
 power/classes|showcase|run||expected/power-classes.stdout|Gallery: a value class with generated operations as a Map key.
 power/protocols|showcase|run||expected/power-protocols.stdout|Gallery: set union and intersection as + and * through a protocol.
 power/channels|showcase|run||expected/power-channels.stdout|Gallery: two threads share a bounded channel under Thread.run.
+power/tasks|showcase|run||expected/power-tasks.stdout|Transfer a report between cooperating tasks through a channel.
 magic/fields|showcase|run||expected/magic-fields.stdout|Gallery: a meta function generates code from a struct's fields.
 power/destructuring|showcase|run||expected/power-destructuring.stdout|Typed destructuring and pattern conditions.

@@ -19,12 +19,10 @@ From the repository root:
 This reports missing core build tools together, with installation guidance.
 It checks the selected `CC` and `AR`, and `X2C_CC` when set. It does not
 compile anything or write a configuration file. `make configure` runs the
-same report. In a Git checkout whose `core.hooksPath` is unset, it also sets
-`core.hooksPath` to `tools/hooks` in the repository configuration, which
-every worktree of the repository shares. Because the value is relative, each
-worktree runs the `tools/hooks/pre-push` of its own checkout. `make build`
-and `make build-safe` run `make configure` automatically before bootstrap
-work or cleaning.
+same report. `tools/integrate-dev.py context` sets `core.hooksPath` to
+`tools/hooks` when it is unset. The relative path lets each worktree run
+its own `tools/hooks/pre-push`. `make build` and `make build-safe` run
+`make configure` automatically before bootstrap work or cleaning.
 
 For optional packages, use `./configure --packages`, or name only the ones
 you intend to build, such as `./configure --packages termbox2`. See the
@@ -66,7 +64,7 @@ as `./x2c`.
 
 `make build-safe` builds the compiler and `x2c-build` only; `build`, `run`,
 and `script` use that external command. `make commands` builds `new`,
-`bind`, `package`, `test`, `lsp`, `graph`, `lint`, and `repl`.
+`bind`, `package`, `test`, `lsp`, `graph`, `lint`, `repl`, and `update`.
 `make install` includes these commands in the installed prefix.
 
 ## Why a bootstrap exists

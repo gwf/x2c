@@ -39,9 +39,11 @@ scripts with it: `tools/check-docs` and `tools/gen-llms-txt --check`.
 - every section under "Partial contracts and open decisions" in
   `agents/x2c-philosophy.md` names a ledger row that is not yet verified.
 
-The checked pages are `README.md`, `AGENTS.md`, the Markdown directly in
-`agents/` and `docs/`, and every page below `docs/src/`. The link-checked
-pages add the Markdown below `agents/skills/`, `packages/`, and `plans/`,
+The general content checks scan root `README.md` and `AGENTS.md`, Markdown
+directly in `agents/` and `docs/`, and every page below `docs/src/`.
+Individual path, flag, workflow, example, and module checks use the page
+lists in `tools/check-docs`; they do not audit every `AGENTS.md`. The link-checked
+pages add the Markdown below `agents/skills/`, `commands/`, `packages/`, and `plans/`,
 except fetched or built trees such as `deps/` and `node_modules/`. Links are
 resolved without their `#` fragments, so a fragment that names a missing
 heading is not reported. URLs are not fetched. `site/` is absent on purpose:

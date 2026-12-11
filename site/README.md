@@ -62,7 +62,8 @@ including comments and blanks, from tracked files.
 
 ## Public interface demos
 
-`/demos/` links to the component gallery and the frame timing stress test.
+`/demos/` links to the component gallery, frame timing stress test, MDEdit,
+and MSet.
 Each public demo has a canonical URL and a sitemap entry. The former
 `/secret/` URLs redirect to their public equivalents and retain `noindex`.
 

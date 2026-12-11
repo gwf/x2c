@@ -154,8 +154,9 @@ Select columns in declaration order before passing a returned row to
 
 ## Boxing a record
 
-Derivation does not adopt a protocol. Choose the runtime tag and the
-unboxing policy explicitly when a record needs `Var` participation:
+Derivation adopts `Var` when you request `<var>`. To choose a different
+runtime tag or unboxing policy, derive the other methods and define the
+`Var` conversion explicitly:
 
 ```x2c
 ~#include "derive.x"
@@ -175,10 +176,6 @@ protocol Var(Reading);
 This policy boxes a new Map snapshot and reads that Map when unboxing.
 The [protocol chapter](protocols.md) describes descriptor behavior and
 alternative representations.
-
-## Where to go next
-
-- [Testing Your Project](testing.md) writes and runs tests.
 
 ## Defaults, comparison, and boxed records
 
@@ -208,7 +205,12 @@ copy and supplies `<equal>` and `<hash>` automatically. Records with
 derived hashing compare Array and Map fields by handle identity. A record
 stays usable as a Map key when those containers change. A Var field uses
 its tag when comparing numeric keys, so `7` and `7.0` are distinct.
+
 Built-in mutable containers and custom handles that hash by identity also
 compare by identity in a Var field. With `<export>`,
 `Context.export` exports the fields and allocates the resulting box in the
 destination scope.
+
+## Where to go next
+
+- [Testing Your Project](testing.md) writes and runs tests.

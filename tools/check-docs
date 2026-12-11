@@ -435,7 +435,7 @@ _markdown_in("docs", docs)
 _markdown_below("docs/src", 0, docs)
 link_docs = []
 foreach String relative in docs: link_docs.push(relative)
-foreach String directory in %("agents/skills" "packages" "plans"):
+foreach String directory in %("agents/skills" "commands" "packages" "plans"):
   _markdown_below(directory, 1, link_docs)
 errors = []
 
