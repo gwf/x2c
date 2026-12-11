@@ -1,6 +1,7 @@
 /*  accounting.x -- scope accounting */
 
-/* The exit-time leak report enumerates named scopes only with accounting on. */
+/* The exit-time leak report enumerates named scopes only when
+   accounting is on. */
 static typedef struct ScopeName {
   ScopeRecord record, struct ScopeName *next;
 } *ScopeName;
