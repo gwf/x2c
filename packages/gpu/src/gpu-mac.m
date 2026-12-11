@@ -11,6 +11,7 @@
 
 @implementation GpuSlider
 - (void)changed:(id)sender {
+    if (self.step <= 0 || self.maxValue <= self.minValue) return;
     int snapped = (int)self.minValue + self.step * lround((self.doubleValue - self.minValue) / self.step);
     *self.value = MIN(snapped, (int)self.maxValue);
     self.intValue = *self.value;
@@ -18,6 +19,12 @@
                                                               numberStyle:NSNumberFormatterDecimalStyle];
 }
 @end
+
+static NSString *safe_text(const char *text) {
+    if (!text) return @"";
+    NSString *value = [NSString stringWithUTF8String:text];
+    return value ?: @"";
+}
 
 @interface GpuWindow : NSObject <NSWindowDelegate>
 @property(nonatomic, strong) NSWindow *window;
@@ -72,7 +79,7 @@ static void show_overlay(void *host, const char *text) {
             [badge.bottomAnchor constraintEqualToAnchor:app.overlay.bottomAnchor constant:4]
         ]];
     }
-    app.overlay.stringValue = [NSString stringWithUTF8String:text];
+    app.overlay.stringValue = safe_text(text);
 }
 
 static NSTextField *control_label(NSString *text) {
@@ -83,6 +90,7 @@ static NSTextField *control_label(NSString *text) {
 }
 
 static void add_slider(void *host, const char *title, int *value, int min, int max, int step) {
+    if (!value || step <= 0 || max <= min) return;
     GpuWindow *app = (__bridge GpuWindow *)host;
     if (!app.controls) {
         NSView *view = app.window.contentView;
@@ -100,7 +108,7 @@ static void add_slider(void *host, const char *title, int *value, int min, int m
             [view.bottomAnchor constraintEqualToAnchor:app.controls.bottomAnchor constant:8]
         ]];
     }
-    NSString *name = [NSString stringWithUTF8String:title];
+    NSString *name = safe_text(title);
     NSTextField *label = control_label(name);
     NSTextField *number = control_label(@"");
     number.alignment = NSTextAlignmentRight;
@@ -137,12 +145,14 @@ static WGPUSurface metal_surface(WGPUInstance instance, CAMetalLayer *metal) {
 }
 
 GpuContext *gpu_attach_cocoa(void *native_window, GpuSetup setup, GpuDraw draw) {
+    if (!native_window) return NULL;
     NSWindow *window = (__bridge NSWindow *)native_window;
     CAMetalLayer *layer = [CAMetalLayer layer];
     layer.contentsScale = window.backingScaleFactor;
     window.contentView.wantsLayer = YES;
     window.contentView.layer = layer;
     WGPUInstance instance = wgpuCreateInstance(NULL);
+    if (!instance) return NULL;
     return gpu_attach(instance, metal_surface(instance, layer), setup, draw);
 }
 
@@ -158,17 +168,17 @@ int gpu_run(const char *title, GpuSetup setup, GpuDraw draw) {
         app.layer = [CAMetalLayer layer];
         app.window.contentView.wantsLayer = YES;
         app.window.contentView.layer = app.layer;
-        app.window.title = [NSString stringWithUTF8String:title];
+        app.window.title = safe_text(title);
         app.window.releasedWhenClosed = NO;
         app.window.delegate = app;
 
         WGPUInstance instance = wgpuCreateInstance(NULL);
-        WGPUSurface surface = metal_surface(instance, app.layer);
+        WGPUSurface surface = instance ? metal_surface(instance, app.layer) : NULL;
         app.gpu = surface ? gpu_create(instance, surface, setup, draw,
                                  (GpuHost){ (__bridge void *)app, show_overlay, add_slider }) : NULL;
         if (!app.gpu) {
             if (surface) wgpuSurfaceRelease(surface);
-            wgpuInstanceRelease(instance);
+            if (instance) wgpuInstanceRelease(instance);
             fprintf(stderr, "Could not open a WebGPU surface\n");
             return 1;
         }
@@ -176,7 +186,21 @@ int gpu_run(const char *title, GpuSetup setup, GpuDraw draw) {
         [app.window center];
         [app.window makeKeyAndOrderFront:nil];
         [NSApp activate];
-        app.link = [app.window.screen displayLinkWithTarget:app selector:@selector(tick:)];
+        if (!app.window.screen) {
+            fprintf(stderr, "Could not open a display link without a screen\n");
+            app.window.delegate = nil;
+            [app.window close];
+            gpu_destroy(app.gpu);
+            return 1;
+        }
+        app.link = [app.window displayLinkWithTarget:app selector:@selector(tick:)];
+        if (!app.link) {
+            fprintf(stderr, "Could not open a display link\n");
+            app.window.delegate = nil;
+            [app.window close];
+            gpu_destroy(app.gpu);
+            return 1;
+        }
         [app.link addToRunLoop:NSRunLoop.mainRunLoop forMode:NSRunLoopCommonModes];
         [NSApp run];
         [app.link invalidate];

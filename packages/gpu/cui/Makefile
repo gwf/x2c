@@ -6,21 +6,28 @@ NATIVE_CUI_INCLUDE ?= $(CUI_PACKAGE)/native/include
 WASM_CUI_INCLUDE ?= $(CUI_PACKAGE)/wasm/include
 GPU_WASM_CC ?= $(GPU_PACKAGE)/tools/wasm-cc
 WASM_AR ?= emar
+WASM_CPPFLAGS ?= $(CPPFLAGS)
+WASM_CFLAGS ?= $(CFLAGS)
 
 BUILD := ../builds/cui
 HEADERS := cui-present.h cui-gpu.h
 UNITS := cui-present cui-gpu cui-shader
 
 .DEFAULT_GOAL := stage
-.PHONY: stage native-stage wasm-stage stage-headers force
+.PHONY: stage native-stage wasm-stage stage-headers force clean
 
 stage: native-stage wasm-stage
 
 native-stage: $(BUILD)/native/libgpu-cui.a stage-headers
+	mkdir -p "$(GPU_PACKAGE)/builds"
 	install -m 644 "$<" "$(GPU_PACKAGE)/builds/libgpu-cui.a"
 
 wasm-stage: $(BUILD)/wasm/libgpu-cui.a stage-headers
+	mkdir -p "$(GPU_PACKAGE)/wasm/builds"
 	install -m 644 "$<" "$(GPU_PACKAGE)/wasm/builds/libgpu-cui.a"
+
+clean:
+	rm -rf "$(BUILD)"
 
 stage-headers:
 	mkdir -p "$(GPU_PACKAGE)/cui"
@@ -37,7 +44,7 @@ $(BUILD)/native/%.o: %.c $(HEADERS) $(BUILD)/native/config Makefile
 
 $(BUILD)/wasm/%.o: %.c $(HEADERS) $(BUILD)/wasm/config Makefile
 	mkdir -p $(@D)
-	"$(GPU_WASM_CC)" $(CPPFLAGS) $(CFLAGS) -O2 -I "$(GPU_PACKAGE)/wasm/src" -I "$(WASM_CUI_INCLUDE)" -MMD -MP -c "$<" -o "$@"
+	"$(GPU_WASM_CC)" $(WASM_CPPFLAGS) $(WASM_CFLAGS) -O2 -I "$(GPU_PACKAGE)/wasm/src" -I "$(WASM_CUI_INCLUDE)" -MMD -MP -c "$<" -o "$@"
 
 $(BUILD)/native/cui-shader.o: $(BUILD)/cui-shader.c $(BUILD)/native/config Makefile
 	mkdir -p $(@D)
@@ -45,7 +52,7 @@ $(BUILD)/native/cui-shader.o: $(BUILD)/cui-shader.c $(BUILD)/native/config Makef
 
 $(BUILD)/wasm/cui-shader.o: $(BUILD)/cui-shader.c $(BUILD)/wasm/config Makefile
 	mkdir -p $(@D)
-	"$(GPU_WASM_CC)" $(CPPFLAGS) $(CFLAGS) -O2 -c "$<" -o "$@"
+	"$(GPU_WASM_CC)" $(WASM_CPPFLAGS) $(WASM_CFLAGS) -O2 -c "$<" -o "$@"
 
 # Keep object reuse valid when staging against a different installed profile.
 $(BUILD)/native/config: force
@@ -55,7 +62,7 @@ $(BUILD)/native/config: force
 
 $(BUILD)/wasm/config: force
 	mkdir -p $(@D)
-	@printf '%s\n' "$(GPU_WASM_CC)" "$(CPPFLAGS)" "$(CFLAGS)" "$(GPU_PACKAGE)" "$(WASM_CUI_INCLUDE)" > "$@.tmp"
+	@printf '%s\n' "$(GPU_WASM_CC)" "$(WASM_CPPFLAGS)" "$(WASM_CFLAGS)" "$(GPU_PACKAGE)" "$(WASM_CUI_INCLUDE)" > "$@.tmp"
 	@if cmp -s "$@.tmp" "$@"; then rm "$@.tmp"; else mv "$@.tmp" "$@"; fi
 
 $(BUILD)/native/libgpu-cui.a: $(addprefix $(BUILD)/native/,$(addsuffix .o,$(UNITS)))

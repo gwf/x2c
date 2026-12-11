@@ -17,6 +17,7 @@ struct GpuTexture {
     WGPUTextureView view;
     WGPUSampler sampler;
     uint32_t width, height;
+    uint64_t generation;
     bool painted;
     GpuTexture *next;
 };
@@ -37,7 +38,7 @@ typedef struct ShapeDraw {
     WGPUBindGroup bindings;
     WGPUBuffer view;
     GpuBufferHandle *centers;
-    WGPUTextureView image_view;
+    uint64_t image_generation;
     struct ShapeDraw *next;
 } ShapeDraw;
 
@@ -48,6 +49,12 @@ struct GpuPipeline {
     GpuShape shape;
     GpuPipeline *next;
 };
+
+typedef struct GpuReadback {
+    GpuContext *gpu;
+    WGPUBuffer buffer;
+    GpuRead callback;
+} GpuReadback;
 
 struct GpuContext {
     WGPUInstance instance;
@@ -62,21 +69,21 @@ struct GpuContext {
     GpuTexture *offscreen;
     WGPUBuffer uniforms;
     size_t uniform_bytes;
-    WGPUBuffer readback;
-    GpuRead read_callback;
+    GpuReadback *readback;
     bool read_requested;
     GpuSetup setup;
     GpuDraw draw;
     GpuHost host;
     GpuBufferHandle *buffers;
     GpuTexture *textures;
+    uint64_t next_texture_generation;
     GpuShader *shaders;
     GpuShader *shape_shader;
     GpuKernel *kernels;
     GpuPipeline *pipelines;
     uint32_t width, height;
     double previous;
-    bool setup_done, painted, closed;
+    bool setup_done, painted, closed, destroying;
     atomic_bool failed;
 };
 
@@ -124,11 +131,19 @@ static void adapter_ready(WGPURequestAdapterStatus status, WGPUAdapter adapter,
     }
     gpu->adapter = adapter;
     WGPUSurfaceCapabilities caps = WGPU_SURFACE_CAPABILITIES_INIT;
-    if (wgpuSurfaceGetCapabilities(gpu->surface, adapter, &caps) != WGPUStatus_Success) {
+    if (wgpuSurfaceGetCapabilities(gpu->surface, adapter, &caps) != WGPUStatus_Success ||
+        !caps.formatCount || !caps.alphaModeCount) {
+        wgpuSurfaceCapabilitiesFreeMembers(caps);
         report(gpu, "WebGPU", string_view("Surface is incompatible with the adapter"));
         return;
     }
     gpu->format = caps.formats[0];
+    for (size_t i = 0; i < caps.formatCount; i++)
+        if (caps.formats[i] == WGPUTextureFormat_BGRA8Unorm ||
+            caps.formats[i] == WGPUTextureFormat_RGBA8Unorm) {
+            gpu->format = caps.formats[i];
+            break;
+        }
     gpu->alpha = caps.alphaModes[0];
     wgpuSurfaceCapabilitiesFreeMembers(caps);
 
@@ -202,9 +217,9 @@ bool gpu_frame(GpuContext *gpu, uint32_t width, uint32_t height, double now) {
     }
     if (!gpu->setup_done) {
         gpu->setup_done = true;
-        gpu->setup(gpu);
+        if (gpu->setup) gpu->setup(gpu);
     }
-    if (gpu_failed(gpu)) return false;
+    if (gpu_failed(gpu) || gpu->closed) return gpu->readback != NULL;
     if (width != gpu->width || height != gpu->height) configure(gpu, width, height);
 
     WGPUSurfaceTexture image = WGPU_SURFACE_TEXTURE_INIT;
@@ -232,18 +247,23 @@ bool gpu_frame(GpuContext *gpu, uint32_t width, uint32_t height, double now) {
         p->next_draw = &p->draws;
     gpu->draw(gpu, (GpuFrame){ width, height, gpu->previous ? now - gpu->previous : 0 });
     gpu->previous = now;
-    WGPUCommandBuffer cmds = wgpuCommandEncoderFinish(gpu->encoder, NULL);
+    WGPUCommandEncoder encoder = gpu->encoder;
+    gpu->encoder = NULL;
+    WGPUCommandBuffer cmds = wgpuCommandEncoderFinish(encoder, NULL);
     wgpuQueueSubmit(gpu->queue, 1, &cmds);
     wgpuCommandBufferRelease(cmds);
     if (gpu->read_requested) {
         gpu->read_requested = false;
-        wgpuBufferMapAsync(gpu->readback, WGPUMapMode_Read, 0,
-                           wgpuBufferGetSize(gpu->readback), (WGPUBufferMapCallbackInfo){
-            .mode = WGPUCallbackMode_AllowProcessEvents, .callback = mapped, .userdata1 = gpu
+        WGPUBuffer buffer = gpu->readback->buffer;
+        wgpuBufferMapAsync(buffer, WGPUMapMode_Read, 0,
+                           wgpuBufferGetSize(buffer), (WGPUBufferMapCallbackInfo){
+            .mode = WGPUCallbackMode_AllowProcessEvents, .callback = mapped,
+            .userdata1 = gpu->readback
         });
     }
-    wgpuCommandEncoderRelease(gpu->encoder);
+    wgpuCommandEncoderRelease(encoder);
     wgpuTextureViewRelease(gpu->target);
+    gpu->target = NULL;
     wgpuTextureRelease(image.texture);
 #ifndef __EMSCRIPTEN__
     if (wgpuSurfacePresent(gpu->surface) != WGPUStatus_Success) gpu->width = 0;
@@ -300,6 +320,7 @@ void gpu_target(GpuContext *gpu, GpuTexture *target) {
 }
 
 void gpu_resize_image(GpuContext *gpu, GpuTexture *texture, uint32_t width, uint32_t height) {
+    if (!width || !height) return;
     if (texture->width == width && texture->height == height) return;
     if (texture->view) wgpuTextureViewRelease(texture->view);
     if (texture->handle) wgpuTextureRelease(texture->handle);
@@ -312,9 +333,11 @@ void gpu_resize_image(GpuContext *gpu, GpuTexture *texture, uint32_t width, uint
     desc.size = (WGPUExtent3D){ width, height, 1 };
     texture->handle = wgpuDeviceCreateTexture(gpu->device, &desc);
     texture->view = wgpuTextureCreateView(texture->handle, NULL);
+    texture->generation = ++gpu->next_texture_generation;
 }
 
 GpuTexture *gpu_texture(GpuContext *gpu, uint32_t width, uint32_t height, bool smooth) {
+    if (!width || !height) return NULL;
     GpuTexture *texture = calloc(1, sizeof *texture);
     if (!texture) {
         report(gpu, "WebGPU", string_view("Could not allocate a texture handle"));
@@ -331,6 +354,7 @@ GpuTexture *gpu_texture(GpuContext *gpu, uint32_t width, uint32_t height, bool s
 
 void gpu_write_image(GpuContext *gpu, GpuTexture *image, uint32_t x, uint32_t y,
                       uint32_t width, uint32_t height, const void *pixels, uint32_t stride) {
+    if (!width || !height) return;
     WGPUTexelCopyTextureInfo target = WGPU_TEXEL_COPY_TEXTURE_INFO_INIT;
     target.texture = image->handle;
     target.origin = (WGPUOrigin3D){ x, y, 0 };
@@ -460,9 +484,25 @@ GpuPipeline *gpu_shapes(GpuContext *gpu, GpuShape shape, GpuBlend blend, bool of
 }
 
 void gpu_uniforms(GpuContext *gpu, const void *data, size_t bytes) {
-    if (!gpu->uniforms) {
-        gpu->uniforms = make_buffer(gpu, bytes, WGPUBufferUsage_Uniform | WGPUBufferUsage_CopyDst);
+    if (bytes > gpu->uniform_bytes) {
+        WGPUBuffer replacement = make_buffer(gpu, bytes,
+                                             WGPUBufferUsage_Uniform | WGPUBufferUsage_CopyDst);
+        if (!replacement) {
+            report(gpu, "WebGPU", string_view("Could not allocate a uniform buffer"));
+            return;
+        }
+        if (gpu->uniforms) wgpuBufferRelease(gpu->uniforms);
+        gpu->uniforms = replacement;
         gpu->uniform_bytes = bytes;
+        for (GpuKernel *kernel = gpu->kernels; kernel; kernel = kernel->next) {
+            if (kernel->bindings) wgpuBindGroupRelease(kernel->bindings);
+            kernel->bindings = NULL;
+            kernel->storage = NULL;
+        }
+        for (GpuPipeline *pipeline = gpu->pipelines; pipeline; pipeline = pipeline->next) {
+            if (pipeline->bindings) wgpuBindGroupRelease(pipeline->bindings);
+            pipeline->bindings = NULL;
+        }
     }
     wgpuQueueWriteBuffer(gpu->queue, gpu->uniforms, 0, data, bytes);
 }
@@ -553,10 +593,19 @@ static WGPURenderPassEncoder shape_pass(GpuContext *gpu, GpuPipeline *p, ShapeDr
                          view.opacity, view.width_px,
                          {view.color[0], view.color[1], view.color[2], view.color[3]} };
     wgpuQueueWriteBuffer(gpu->queue, draw->view, 0, &params, sizeof params);
-    WGPURenderPassEncoder pass = draw_pass(gpu, p, draw->bindings);
-    if (view.clip_width && view.clip_height)
-        wgpuRenderPassEncoderSetScissorRect(pass, view.clip_x, view.clip_y, view.clip_width, view.clip_height);
-    return pass;
+    if (view.clip_width && view.clip_height) {
+        uint32_t width = target ? target->width : gpu->width;
+        uint32_t height = target ? target->height : gpu->height;
+        uint32_t x = view.clip_x < width ? view.clip_x : width;
+        uint32_t y = view.clip_y < height ? view.clip_y : height;
+        uint32_t right = view.clip_width < width - x ? x + view.clip_width : width;
+        uint32_t bottom = view.clip_height < height - y ? y + view.clip_height : height;
+        if (right == x || bottom == y) return NULL;
+        WGPURenderPassEncoder pass = draw_pass(gpu, p, draw->bindings);
+        wgpuRenderPassEncoderSetScissorRect(pass, x, y, right - x, bottom - y);
+        return pass;
+    }
+    return draw_pass(gpu, p, draw->bindings);
 }
 
 void gpu_draw_shapes(GpuContext *gpu, GpuPipeline *p, GpuBufferHandle *points, GpuBufferHandle *data,
@@ -571,6 +620,7 @@ void gpu_draw_shapes(GpuContext *gpu, GpuPipeline *p, GpuBufferHandle *points, G
         draw->centers = centers;
     }
     WGPURenderPassEncoder pass = shape_pass(gpu, p, draw, view);
+    if (!pass) return;
     GpuBufferHandle *first = p->shape == GPU_SEGMENT ? data : points;
     wgpuRenderPassEncoderSetVertexBuffer(pass, 0, first->handle, 0, first->bytes);
     switch (p->shape) {
@@ -595,7 +645,7 @@ void gpu_draw_shapes(GpuContext *gpu, GpuPipeline *p, GpuBufferHandle *points, G
 void gpu_draw_image(GpuContext *gpu, GpuPipeline *p, GpuTexture *image, GpuView view) {
     ShapeDraw *draw = shape_draw(gpu, p);
     if (!draw) return;
-    if (draw->image_view != image->view) {
+    if (draw->image_generation != image->generation) {
         if (draw->bindings) wgpuBindGroupRelease(draw->bindings);
         WGPUBindGroupEntry entries[] = {
             WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT, WGPU_BIND_GROUP_ENTRY_INIT
@@ -612,9 +662,10 @@ void gpu_draw_image(GpuContext *gpu, GpuPipeline *p, GpuTexture *image, GpuView 
         desc.entries = entries;
         draw->bindings = wgpuDeviceCreateBindGroup(gpu->device, &desc);
         wgpuBindGroupLayoutRelease(desc.layout);
-        draw->image_view = image->view;
+        draw->image_generation = image->generation;
     }
     WGPURenderPassEncoder pass = shape_pass(gpu, p, draw, view);
+    if (!pass) return;
     wgpuRenderPassEncoderDraw(pass, 6, 1, 0, 0);
     wgpuRenderPassEncoderEnd(pass);
     wgpuRenderPassEncoderRelease(pass);
@@ -622,30 +673,61 @@ void gpu_draw_image(GpuContext *gpu, GpuPipeline *p, GpuTexture *image, GpuView 
 
 static void mapped(WGPUMapAsyncStatus status, WGPUStringView message,
                    void *user, void *unused) {
-    GpuContext *gpu = user;
-    WGPUBuffer readback = gpu->readback;
-    size_t bytes = wgpuBufferGetSize(readback);
+    GpuReadback *readback = user;
+    GpuContext *gpu = readback->gpu;
+    if (gpu) gpu->readback = NULL;
+    WGPUBuffer buffer = readback->buffer;
+    if (!gpu || gpu->destroying || status == WGPUMapAsyncStatus_CallbackCancelled) {
+        if (buffer) wgpuBufferRelease(buffer);
+        free(readback);
+        return;
+    }
+    size_t bytes = wgpuBufferGetSize(buffer);
     const void *data = status == WGPUMapAsyncStatus_Success
-                     ? wgpuBufferGetConstMappedRange(readback, 0, bytes) : NULL;
-    gpu->read_callback(data, data ? bytes : 0);
-    if (data) wgpuBufferUnmap(readback);
-    wgpuBufferRelease(readback);
-    gpu->readback = NULL;
+                     ? wgpuBufferGetConstMappedRange(buffer, 0, bytes) : NULL;
+    readback->callback(data, data ? bytes : 0);
+    if (data) wgpuBufferUnmap(buffer);
+    wgpuBufferRelease(buffer);
+    free(readback);
 }
 
 void gpu_read(GpuContext *gpu, GpuBufferHandle *buffer, GpuRead callback) {
-    if (gpu->readback) {
+    if (!gpu->encoder || gpu->readback) {
         callback(NULL, 0);
         return;
     }
-    gpu->readback = make_buffer(gpu, buffer->bytes, WGPUBufferUsage_MapRead | WGPUBufferUsage_CopyDst);
-    gpu->read_callback = callback;
+    GpuReadback *readback = calloc(1, sizeof *readback);
+    if (!readback) {
+        callback(NULL, 0);
+        return;
+    }
+    readback->buffer = make_buffer(gpu, buffer->bytes,
+                                   WGPUBufferUsage_MapRead | WGPUBufferUsage_CopyDst);
+    if (!readback->buffer) {
+        free(readback);
+        callback(NULL, 0);
+        return;
+    }
+    readback->gpu = gpu;
+    readback->callback = callback;
+    gpu->readback = readback;
     gpu->read_requested = true;
     wgpuCommandEncoderCopyBufferToBuffer(gpu->encoder, buffer->handle, 0,
-                                         gpu->readback, 0, buffer->bytes);
+                                         readback->buffer, 0, buffer->bytes);
 }
 
 void gpu_destroy(GpuContext *gpu) {
+    if (!gpu) return;
+    gpu->destroying = true;
+    if (gpu->readback) {
+        GpuReadback *readback = gpu->readback;
+        gpu->readback = NULL;
+        readback->gpu = NULL;
+        WGPUBuffer buffer = readback->buffer;
+        readback->buffer = NULL;
+        if (buffer) wgpuBufferRelease(buffer);
+        if (gpu->read_requested) free(readback);
+    }
     while (gpu->pipelines) {
         GpuPipeline *p = gpu->pipelines;
         gpu->pipelines = p->next;
@@ -653,8 +735,8 @@ void gpu_destroy(GpuContext *gpu) {
         while (p->draws) {
             ShapeDraw *draw = p->draws;
             p->draws = draw->next;
-            wgpuBindGroupRelease(draw->bindings);
-            wgpuBufferRelease(draw->view);
+            if (draw->bindings) wgpuBindGroupRelease(draw->bindings);
+            if (draw->view) wgpuBufferRelease(draw->view);
             free(draw);
         }
         wgpuRenderPipelineRelease(p->handle);
@@ -682,9 +764,9 @@ void gpu_destroy(GpuContext *gpu) {
     while (gpu->textures) {
         GpuTexture *t = gpu->textures;
         gpu->textures = t->next;
-        wgpuSamplerRelease(t->sampler);
-        wgpuTextureViewRelease(t->view);
-        wgpuTextureRelease(t->handle);
+        if (t->sampler) wgpuSamplerRelease(t->sampler);
+        if (t->view) wgpuTextureViewRelease(t->view);
+        if (t->handle) wgpuTextureRelease(t->handle);
         free(t);
     }
     if (gpu->width) wgpuSurfaceUnconfigure(gpu->surface);

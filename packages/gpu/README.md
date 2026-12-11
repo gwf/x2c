@@ -1,8 +1,8 @@
 # gpu.x
 
 Use `import "gpu"` to open a native window or a browser canvas and run the same x2c frame
-callback on either target. The [disc example](examples/discs.x) runs one
-compute pass and one instanced draw for 300,000 moving discs. Its
+callback on either target. The [disc example](examples/discs.x) runs two
+compute passes and one instanced draw for 300,000 moving discs. Its
 [WGSL shader](examples/discs.wgsl) initializes and advances the particles.
 The draw reads the same GPU buffer and assigns each particle a stable color.
 Additive blending makes overlapping discs brighter without sorting. Only the
@@ -29,7 +29,9 @@ make -C packages/gpu run-discs
 make -C packages/gpu serve-discs
 ```
 
-Open [the local viewer](http://127.0.0.1:4418/). Use `PORT_NUMBER` to choose
+Open [the local viewer](http://127.0.0.1:4418/) for discs, or
+[`/scatter.html`](http://127.0.0.1:4418/scatter.html) for the scatterplot.
+Use `PORT_NUMBER` to choose
 another port. Set `X2C` and `WASM_RUNTIME` to absolute paths if you already
 have matching installed tools. The dependency downloads are pinned in the
 [profile](PROFILE.md). Both targets import an independently staged `gpu`
@@ -45,9 +47,14 @@ archive and compile the same application and embedded shader.
   shaders receive the frame uniform at group 0 binding 0 and a storage buffer
   at binding 1. The drawing pipeline receives the same uniform and one
   `float32x4` attribute per instance. The first draw clears the drawable.
-- Write one uniform block per frame. Its size stays fixed for the lifetime of
-  the run. Use a size and layout compatible with each shader that reads it.
+- Write one uniform block per frame. The buffer grows if a later block is
+  larger. Use a size and layout compatible with each shader that reads it.
   The package encodes dispatches and draws in the order the callback calls them.
+- `Gpu.shapes` creates disc, segment, mesh, and image batches. `Gpu.texture`
+  creates a persistent RGBA image. `Gpu.target` sends later draws to an
+  offscreen image until called with null; `Gpu.resize_image` changes its size.
+  `Gpu.overlay` displays status text, and `Gpu.slider` binds a host control
+  to application-owned integer storage.
 - `Gpu.read` schedules an asynchronous buffer copy. A run supports one pending
   read. The callback can use the returned bytes until it returns. Animation
   needs no readback.
@@ -60,8 +67,7 @@ full local package check.
 
 ```sh
 make -C packages/gpu native-stage PREFIX=/path/to/x2c X2C=/path/to/x2c/bin/x2c
-make -C packages/gpu stage PREFIX=/path/to/x2c X2C=/path/to/x2c/bin/x2c \
-  WASM_RUNTIME=/path/to/x2c/lib/wasm/libx2c.a
+make -C packages/gpu stage PREFIX=/path/to/x2c X2C=/path/to/x2c/bin/x2c
 ```
 
 The first command installs the native bundle. The second also installs the

@@ -215,6 +215,27 @@ class PrerequisiteTests(unittest.TestCase):
       self.assertEqual(deps._preflight(["libcurl"]), 0)
       context.assert_not_called()
 
+  def test_gpu_and_x2cui_prefix_overrides_skip_dependency_context(self) -> None:
+    for name, variable in (("gpu", "GPU_DAWN_PREFIX"),
+                           ("x2cui", "CUI_PREFIX")):
+      with self.subTest(package=name), patch.object(deps, "_context") as context, \
+           patch.object(deps.shutil, "which", return_value="/tool"), \
+           patch.dict(os.environ, {variable: "/external"}), \
+           patch("sys.stdout", new_callable=io.StringIO):
+        self.assertEqual(deps._preflight([name]), 0)
+        context.assert_not_called()
+
+  def test_gpu_rejects_unsupported_host_before_download(self) -> None:
+    package = Path(deps.__file__).parent.parent / "gpu"
+    for manifest, system, machine in (("dependency-darwin.json", "darwin", "x86_64"),
+                                      ("dependency.json", "linux", "aarch64")):
+      with self.subTest(host=f"{system}-{machine}"), \
+           patch.object(deps.sys, "platform", system), \
+           patch.object(deps.platform, "machine", return_value=machine):
+        with self.assertRaisesRegex(deps.DependencyError,
+                                    f"unsupported host {system}-{machine}"):
+          deps._load_manifest(package / manifest)
+
   def test_x2c_archiver_is_a_literal_executable(self) -> None:
     with patch.dict(os.environ, {"X2C_AR": "ar --invalid-argument",
                                 "TERMBOX2_PREFIX": "/external"}), \
