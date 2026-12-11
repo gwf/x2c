@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>300,000 discs</title>
+<style>
+  html, body { margin: 0; background: black; color: white; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #gpu-stats {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+    box-sizing: border-box;
+    padding: 4px 6px;
+    border-radius: 4px;
+    background: rgb(0 0 0 / 80%);
+    color: #fff;
+    font: 500 10px/1.25 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+  #gpu-controls {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    box-sizing: border-box;
+    width: min(236px, calc(100% - 16px));
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: rgb(0 0 0 / 84%);
+    font: 500 11px/1.25 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    color-scheme: dark;
+  }
+  #gpu-controls label {
+    display: grid;
+    grid-template-columns: 48px minmax(30px, 1fr) 48px;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+  }
+  #gpu-controls input { width: 100%; margin: 0; accent-color: #7ad1ff; }
+  #gpu-controls output { text-align: right; }
+  #error { position: absolute; inset: 1rem; pointer-events: none; }
+</style>
+<canvas id="gpu" aria-label="Moving colored particles"></canvas>
+<output id="gpu-stats" aria-live="off" hidden></output>
+<div id="gpu-controls" role="group" aria-label="Particle controls" hidden></div>
+<output id="error"></output>
+<script type="module">
+  import start from "./discs.js";
+
+  const report = message => {
+    document.querySelector("#error").textContent = message;
+    console.error(message);
+  };
+  try {
+    if (!navigator.gpu) throw new Error("This demo needs WebGPU.");
+    const query = new URLSearchParams(location.search);
+    const mode = ["verify-resize", "verify", "bench"].find(name => query.has(name));
+    const arguments_ = mode ? [`--${mode}`] : [];
+    await start({arguments: arguments_, printErr: report});
+  } catch (error) {
+    report(String(error));
+  }
+</script>
+</html>

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "name": "gpu-dawn",
+  "version": "31e25af254ab572c77054edec4946d2244e184dd",
+  "profile": "ubuntu-latest",
+  "sources": [
+    {
+      "name": "dawn",
+      "url": "https://github.com/google/dawn/releases/download/v20260423.175430/Dawn-31e25af254ab572c77054edec4946d2244e184dd-ubuntu-latest-Release.tar.gz",
+      "sha256": "ac76fac090162dc1ecea5ed0f28a557bb8f49efc47faab01886105ace82b7b64",
+      "root": "Dawn-31e25af254ab572c77054edec4946d2244e184dd-ubuntu-latest-Release"
+    }
+  ],
+  "copies": [
+    {
+      "from": "{source_dawn}/include/dawn/webgpu.h",
+      "to": "{prefix}/include/dawn/webgpu.h"
+    },
+    {
+      "from": "{source_dawn}/include/webgpu/webgpu.h",
+      "to": "{prefix}/include/webgpu/webgpu.h"
+    },
+    {
+      "from": "{source_dawn}/lib64/libwebgpu_dawn.a",
+      "to": "{prefix}/lib/libwebgpu_dawn.a"
+    }
+  ],
+  "receipts": [
+    "{prefix}/include/dawn/webgpu.h",
+    "{prefix}/include/webgpu/webgpu.h",
+    "{prefix}/lib/libwebgpu_dawn.a"
+  ],
+  "distribution": {
+    "copies": [
+      {
+        "from": "{prefix}/include",
+        "to": "native/include"
+      },
+      {
+        "from": "{prefix}/lib/libwebgpu_dawn.a",
+        "to": "native/lib/libwebgpu_dawn.a"
+      },
+      {
+        "from": "{package}/builds/libgpu-platform.a",
+        "to": "builds/libgpu-platform.a"
+      }
+    ],
+    "native_args": [
+      "{package}/builds/libgpu-platform.a",
+      "{package}/native/lib/libwebgpu_dawn.a",
+      "--c-include-dir",
+      "{package}/native/include",
+      "-lX11",
+      "-lstdc++",
+      "-ldl",
+      "-lrt",
+      "-lpthread",
+      "-lm"
+    ]
+  }
+}

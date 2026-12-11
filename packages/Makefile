@@ -5,6 +5,11 @@
 PACKAGES := pcre2 yyjson sqlite libcurl termbox2 blis libuv raylib torch \
   autodiff x2cui
 
+# The graphics package can be included in a developer package check.
+ifeq ($(GPU),1)
+PACKAGES += gpu
+endif
+
 .PHONY: list examples check prepare test-deps cache-path \
 	$(addprefix prepare-,$(PACKAGES))
 
