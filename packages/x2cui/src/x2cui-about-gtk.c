@@ -27,6 +27,7 @@ bool x2cui_native_about(x2cui_app_menu *menu) {
     GTK(int, g_type_check_instance_is_a, (void *, unsigned long));
     GTK(Window, gdk_x11_window_get_xid, (void *));
     GTK(void *, gdk_window_get_display, (void *));
+    GTK(void, gdk_display_flush, (void *));
     GTK(Display *, gdk_x11_display_get_xdisplay, (void *));
     GTK(int, gtk_dialog_run, (void *));
     GTK(void, gtk_widget_destroy, (void *));
@@ -46,16 +47,20 @@ bool x2cui_native_about(x2cui_app_menu *menu) {
         "comments", menu->built_with, "modal", 1, NULL);
     gtk_widget_realize(dialog);
     void *window = gtk_widget_get_window(dialog);
+    void *gtk_display = gdk_window_get_display(window);
     if (cui_app_native_display(menu->app) && gdk_x11_window_get_type &&
         gdk_x11_display_get_xdisplay && gdk_x11_window_get_xid &&
         g_type_check_instance_is_a(window, gdk_x11_window_get_type())) {
-        Display *display = gdk_x11_display_get_xdisplay(gdk_window_get_display(window));
+        Display *display = gdk_x11_display_get_xdisplay(gtk_display);
         XSetTransientForHint(display, gdk_x11_window_get_xid(window),
             (Window)(uintptr_t)cui_app_native_window(menu->app));
         XFlush(display);
     }
     gtk_dialog_run(dialog);
     gtk_widget_destroy(dialog);
+    /* CUI resumes its own event loop after this call. Flush GTK's
+       display connection so the window manager sees the destruction. */
+    gdk_display_flush(gtk_display);
     return true;
 }
 #endif
