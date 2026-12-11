@@ -366,3 +366,33 @@ The Wasm runtime work supplied secure random bytes, stack bounds, and
 separate pthread and cooperative-task builds. The original runtime plan
 records local Node and browser evidence and the deployment requirements
 for threaded examples.
+
+## gpu.x package and application rollout
+
+The [gpu package](https://github.com/gwf/x2c/pull/829) added shared WebGPU
+operations and WGSL support for native and Wasm64. The [CUI presenter](https://github.com/gwf/x2c/pull/830)
+added texture composition for x2cui consumers. The [native link fix](https://github.com/gwf/x2c/pull/831)
+separated the x2c wrappers and native implementation archives. Installed
+consumers can import `gpu` and `x2cui` together. The package examples
+rendered 300,000 particles on detached Metal and in headless Chrome.
+
+[MSet 0.2.7](https://github.com/gwf/x2c-mset/tree/v0.2.7) shipped the Wasm
+viewer and native downloads through the [application packager](https://github.com/gwf/x2c-mset/pull/3).
+The macOS and Wasm builds provide opt-in WebGPU palette and zoom rendering.
+The Ubuntu build uses the existing renderer. Native and browser validation
+covered palette output, cached zoom reversal, and PNG export. The files
+served on flake.org matched the staged release by SHA-256. An
+[isolated macOS run](https://github.com/gwf/x2c-mset/actions/runs/48698929444)
+opened the published bundle and confirmed the About and Quit menu items.
+That run exposed a Retina-only assertion in the native gesture fixture.
+The [fixture follow-up](https://github.com/gwf/x2c-mset/pull/4) checks the
+exact endpoints for both backing grids.
+
+[Network Explorer](https://github.com/gwf/x2c-ux/pull/2) reached review
+with the installed x2c `dev` revision `c897f62f3`. Its stock and opt-in
+WebGPU builds passed the native and Wasm checks. Both detached Metal and
+headless Chrome rendered the original directed import of 10,000 nodes
+and 50,000 edges. Both pinned and released a node in a separate generated
+workload of 300,000 nodes and 1.5 million edges. The workload checked input
+and drawing while the force solver ran. The longer run reached the solver
+step cap.
