@@ -88,6 +88,15 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(plist["CFBundleIconFile"], "sample.icns")
         self.assertEqual(plist["CFBundleDisplayName"], self.manifest["name"])
 
+    def test_symbols(self):
+        write(self.app / "module.wasm", "exact module")
+        write(self.app / "example.dSYM/DWARF/example", "private symbols")
+        self.invoke(TOOL, "symbols", "private/example.zip", "example.dSYM", "module.wasm")
+        with ZipFile(self.app / "private/example.zip") as archive:
+            self.assertEqual(archive.read("module.wasm"), b"exact module")
+            self.assertEqual(archive.read("example.dSYM/DWARF/example"), b"private symbols")
+            self.assertEqual(json.loads(archive.read("identity.json"))["build"], "4")
+
     def test_x2cui_about_identity(self):
         self.manifest["author"] = "Example Author"
         self.save_manifest()
@@ -107,6 +116,7 @@ class PackageTest(unittest.TestCase):
         self.assertIn('#define APP_BUILT_WITH "x2c 2.1, x2cui abcdef012345, CUI 1.4.0-dev.c0ffee"', header)
 
     def test_update_identity_from_checkout_and_archive(self):
+        self.manifest["support"] = "https://example.org/issues"
         self.manifest["commit"] = "$Format:%H$"
         self.save_manifest()
         write(self.app / ".gitattributes", "app-release.json export-subst\n")
@@ -118,6 +128,10 @@ class PackageTest(unittest.TestCase):
         self.invoke(TOOL, "identity", "checkout.h")
         header = (self.app / "checkout.h").read_text()
         self.assertIn(f'#define APP_COMMIT "{commit}"', header)
+        self.assertIn('#define APP_SUPPORT "https://example.org/issues"', header)
+        self.invoke(TOOL, "identity-js", "app.js")
+        identity = json.loads((self.app / "app.js").read_text().split(" = ", 1)[1].rstrip(";\n"))
+        self.assertEqual((identity["commit"], identity["support"]), (commit, self.manifest["support"]))
         self.assertIn('#define APP_SLUG "sample"', header)
         self.invoke(TOOL, "info-plist", "sample.plist")
         self.assertEqual(plistlib.loads((self.app / "sample.plist").read_bytes())["X2CReleaseCommit"], commit)
@@ -183,6 +197,7 @@ class PackageTest(unittest.TestCase):
             write(self.app / "web" / name, name)
         write(self.app / "tools/serve.py", "# local launcher")
         write(self.app / "Makefile", "web-dist:\n\t@echo \"$(VERSION)\" > web/version.txt\n"
+              "\t\"$(APP_PACKAGE)\" symbols builds/private/sample-web-symbols.zip web/version.txt\n"
               "\t\"$(APP_PACKAGE)\" web-zip web licenses "
               "builds/dist/sample-web.zip index.html private.html sub/asset version.txt\n")
         self.invoke("git", "init", "-q")
@@ -221,6 +236,9 @@ class PackageTest(unittest.TestCase):
         self.assertEqual((target / "version.txt").read_text().strip(), "2.1")
         self.assertEqual(record["commit"], self.invoke("git", "rev-parse", "HEAD").strip())
         self.assertEqual(record["downloads"], ["https://example.org/downloads/sample/sample-native.zip"])
+        retained = self.app / "builds/private" / record["commit"] / "sample-web-symbols.zip"
+        with ZipFile(retained) as archive:
+            self.assertEqual(archive.read("version.txt").strip(), b"2.1")
         self.assertEqual((site / "downloads/sample/sample-native.zip").read_text(), "native artifact")
         self.assertEqual((site / "apps/other/index.html").read_text(), "untouched")
 
