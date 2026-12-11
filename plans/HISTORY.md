@@ -386,7 +386,9 @@ served on flake.org matched the staged release by SHA-256. An
 opened the published bundle and confirmed the About and Quit menu items.
 That run exposed a Retina-only assertion in the native gesture fixture.
 The [fixture follow-up](https://github.com/gwf/x2c-mset/pull/4) checks the
-exact endpoints for both backing grids.
+exact endpoints for both backing grids. The [isolated follow-up](https://github.com/gwf/x2c-mset/actions/runs/48700020916)
+passed five gestures at 768 x 512 and wrote a live-frame RGBA PNG to a
+preselected destination. Interactive save-panel automation timed out.
 
 [Network Explorer](https://github.com/gwf/x2c-ux/pull/2) reached review
 with the installed x2c `dev` revision `c897f62f3`. Its stock and opt-in
