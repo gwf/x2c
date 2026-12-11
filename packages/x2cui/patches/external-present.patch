@@ -163,7 +163,7 @@
          PFN_glXGetVisualFromFBConfig getvis = (PFN_glXGetVisualFromFBConfig)dlsym(x->libgl, "glXGetVisualFromFBConfig");
 --- a/src/platform/cui_app_sdl2.c
 +++ b/src/platform/cui_app_sdl2.c
-@@ -104,8 +104,7 @@
+@@ -104,6 +104,5 @@
      app->plat = s;
      Uint32 flags = SDL_WINDOW_ALLOW_HIGHDPI | SDL_WINDOW_HIDDEN;
      if (!app->desc.fixed_size) flags |= SDL_WINDOW_RESIZABLE;
@@ -171,8 +171,6 @@
 -    if (app->desc.renderer != CUI_RENDERER_SOFTWARE && !(env && strcmp(env, "software") == 0)) {
 +    if (cui__app_wants_gl(app)) {
          flags |= SDL_WINDOW_OPENGL;
-         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
-         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
 @@ -207,6 +206,16 @@
      cui__sdl *s = cui__s(app);
      int ww, wh, dw, dh;

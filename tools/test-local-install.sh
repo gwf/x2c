@@ -38,6 +38,8 @@ builds/0/x2c script etc/x2c-payload.x install --prefix "$work/distribution" \
   }
 test ! -e "$work/distribution/.x2c-install-origin"
 cmp site/public/install.sh "$work/distribution/etc/install.sh"
+"$work/distribution/bin/x2c-app-package" --help >/dev/null
+cmp etc/app-support.js "$work/distribution/etc/app-support.js"
 builds/0/x2c script etc/x2c-payload.x uninstall --prefix "$prefix"
 test ! -e "$prefix/.x2c-install-origin"
 test ! -e "$prefix/bin/x2c"

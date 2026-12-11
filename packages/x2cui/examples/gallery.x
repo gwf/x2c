@@ -165,8 +165,8 @@ static void sidebar(Ui ui, bool in_drawer) {
                      color: background, line_height: 1.0f);
       ui.text("CUI", font: medium, size: 15, nowrap: true);
       ui.spacer();
-      ui.badge("a5c9ef5", size: sm);
-      ui.tooltip("Experimental CUI revision a5c9ef5");
+      ui.badge("532c9c2", size: sm);
+      ui.tooltip("Experimental CUI revision 532c9c2");
     }
     ui.scroll (id: "nav", height: fill, gap: 2) {
       ui.nav_section("Components");

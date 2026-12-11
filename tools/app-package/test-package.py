@@ -139,15 +139,30 @@ class PackageTest(unittest.TestCase):
         source = self.root / "export"
         source.mkdir()
         with tarfile.open(self.app / "source.tar") as tree:
-            tree.extractall(source, filter="data")
+            (source / "app-release.json").write_bytes(tree.extractfile("app-release.json").read())
         subprocess.run([TOOL, "identity", "export.h"], cwd=source, check=True)
         self.assertEqual(header, (source / "export.h").read_text())
+
+    def test_identity_rejects_non_string_values(self):
+        for key in ("id", "name", "version", "build", "homepage"):
+            with self.subTest(key=key):
+                original = self.manifest[key]
+                self.manifest[key] = 7
+                self.save_manifest()
+                proc = subprocess.run([TOOL, "identity", "out/app.h"], cwd=self.app,
+                                      env=self.env, capture_output=True, text=True)
+                self.assertNotEqual(proc.returncode, 0)
+                self.assertIn("must", proc.stderr)
+                self.assertNotIn("Traceback", proc.stderr)
+                self.manifest[key] = original
 
     @unittest.skipUnless(sys.platform == "darwin", "requires macOS bundle tools")
     def test_mac_archive(self):
         write(self.app / "main.c", "int main(void) { return 0; }\n")
         self.invoke("cc", "main.c", "-o", "sample")
+        (self.app / "sample").chmod(0o644)
         self.invoke(TOOL, "mac-bundle", self.app / "sample", "licenses", "out/Sample.app")
+        self.assertEqual((self.app / "out/Sample.app/Contents/MacOS/sample").stat().st_mode & 0o777, 0o755)
         with self.subTest("replace existing bundle"):
             self.invoke(TOOL, "mac-bundle", self.app / "sample", "licenses", "out/Sample.app")
         self.invoke(TOOL, "mac-zip", "out/Sample.app", "out/mac.zip")
@@ -161,14 +176,26 @@ class PackageTest(unittest.TestCase):
 
     @unittest.skipUnless(sys.platform == "linux" and shutil.which("dpkg-deb"), "requires Debian tools")
     def test_deb(self):
+        self.manifest["description"] = "Sample application  \n  A longer description.  \n  \n"
+        self.save_manifest()
         self.invoke(TOOL, "deb", "/bin/true", "licenses", "out/sample.deb")
         self.assertEqual(self.invoke("dpkg-deb", "-f", "out/sample.deb", "Version").strip(), "2.1")
+        description = self.invoke("dpkg-deb", "-f", "out/sample.deb", "Description")
+        self.assertIn("A longer description.", description)
+        self.assertNotIn("  A longer description.", description)
         self.invoke("dpkg-deb", "-x", "out/sample.deb", "extracted")
         base = self.app / "extracted/usr/share"
         entry = (base / "applications/org.example.sample.desktop").read_text()
         self.assertIn("Exec=sample %f\n", entry)
         self.assertTrue((base / "icons/hicolor/64x64/apps/org.example.sample.png").is_file())
         self.assertTrue((base / "doc/sample/licenses/example/LICENSE").is_file())
+
+    @unittest.skipUnless(sys.platform == "linux" and shutil.which("dpkg-deb"), "requires Debian tools")
+    def test_deb_rejects_short_slug(self):
+        self.manifest["slug"] = "a"
+        self.save_manifest()
+        self.invoke(TOOL, "deb", "/bin/true", "licenses", "out/a.deb", ok=False)
+        self.assertFalse((self.app / "out/a.deb").exists())
 
     @unittest.skipUnless(sys.platform == "linux" and shutil.which("dpkg-deb"), "requires Debian tools")
     def test_headless_deb(self):
@@ -181,6 +208,31 @@ class PackageTest(unittest.TestCase):
         self.assertTrue((root / "share/doc/sample/licenses/example/LICENSE").is_file())
         self.assertFalse((root / "share/applications").exists())
         self.assertFalse((root / "share/icons").exists())
+
+    def test_web_archive_avoids_duplicate_launcher_and_notices(self):
+        sdk = self.root / "sdk"
+        for name in ("LICENSE", "AUTHORS", "system/lib/compiler-rt/LICENSE.TXT",
+                     "system/lib/libc/musl/COPYRIGHT", "system/lib/llvm-libc/LICENSE.TXT"):
+            write(sdk / name, "SDK notice")
+        em_config = self.root / "bin/em-config"
+        write(em_config, '#!/bin/sh\nprintf "%s\\n" "$TEST_SDK"\n')
+        em_config.chmod(0o755)
+        self.env.update(TEST_SDK=str(sdk), PATH=str(em_config.parent) + os.pathsep + self.env["PATH"])
+        write(self.app / "web/index.html", "page")
+        write(self.app / "web/serve.py", "stale launcher")
+        write(self.app / "web/licenses/local.txt", "stale notice")
+        write(self.app / "tools/serve.py", "current launcher")
+        self.invoke(TOOL, "web-zip", "web", "licenses", "out/web.zip")
+        with ZipFile(self.app / "out/web.zip") as archive:
+            names = archive.namelist()
+            self.assertEqual(len(names), len(set(names)))
+            self.assertEqual(archive.read("sample-web/serve.py"), b"current launcher")
+            self.assertNotIn("sample-web/licenses/local.txt", names)
+            self.assertIn("sample-web/licenses/example/LICENSE", names)
+        (self.app / "tools/serve.py").unlink()
+        self.invoke(TOOL, "web-zip", "web", "licenses", "out/web-only.zip")
+        with ZipFile(self.app / "out/web-only.zip") as archive:
+            self.assertEqual(archive.read("sample-web/serve.py"), b"stale launcher")
 
     @unittest.skipUnless(shutil.which("rsync"), "requires rsync")
     def test_tagged_site(self):

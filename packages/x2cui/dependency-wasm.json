@@ -42,7 +42,7 @@
     },
     {
       "path": "patches/external-present.patch",
-      "sha256": "5cf383e8f50e0e3d55602a47bd42948e50c03c9282744d11318ed4db3a282395"
+      "sha256": "afa7074634c463025e071c8426c13acb28a7f03a0ad3d36b6ba2c6a0b7a42286"
     }
   ],
   "steps": [
@@ -70,7 +70,7 @@
         "patch",
         "-p1",
         "-i",
-        "{package}/patches/hover-help.patch"
+        "{package}/patches/slanted-text.patch"
       ]
     },
     {
@@ -79,7 +79,7 @@
         "patch",
         "-p1",
         "-i",
-        "{package}/patches/slanted-text.patch"
+        "{package}/patches/hover-help.patch"
       ]
     },
     {

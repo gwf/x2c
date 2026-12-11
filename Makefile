@@ -232,6 +232,7 @@ sanity-check: bootstrap-refresh			## Prove bootstrap recovery and self-hosting; 
 ##@ Build and stages
 build-install: commands					## Install this compiler in bin
 	$(STAGE0_X2C) script etc/x2c-payload.x commands --prefix "$(CURDIR)"
+	cp tools/app-package/app-package ./bin/x2c-app-package
 	rm -f ./bin/x2c-$(BRANCH)
 	cp builds/0/x2c ./bin/x2c-$(BRANCH)
 	rm -f ./bin/x2c
@@ -350,6 +351,7 @@ tools-check:						## Run the optional offline probes of the Python tools
 	  echo "tools/test-$$name.py"; \
 	  python3 "tools/test-$$name.py"; \
 	done
+	python3 tools/app-package/test-package.py
 
 ##@ Stage comparison
 stage-diff-0:						## Compare bootstrap and stage 0

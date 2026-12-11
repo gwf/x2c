@@ -122,7 +122,8 @@ x2c-app-package stage v1.2.0 /path/to/site --downloads /path/to/tested-native-pa
 
 The tool extracts the tag into a temporary directory and runs the tagged
 Makefile with the tagged version. It mirrors the public archive contents
-into `apps/<slug>/`. This removes stale files in that directory. The app's
+into `apps/<slug>/`. This requires `rsync` on the host and removes stale files
+in that directory. The app's
 `web_exclude` list names basenames to omit. License files become one
 `notices.txt`. The generated `release.json` records the identity, Git tag,
 full commit ID, and absolute native download URLs. These URLs refer to

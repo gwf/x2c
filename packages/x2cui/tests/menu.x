@@ -57,6 +57,21 @@ int main(void) {
   check_in_window_updates(app, ui);
   field_frame(menu, ui, text, false);
   field_frame(menu, ui, text, false);
+  assert(menu.frame());
+  ui.input("text", text, autofocus: true, width: fill);
+  menu.context_open = true;
+  menu.available = 17;
+  menu.available_target = 42;
+  menu.draw();
+  assert(menu.presenting());
+  assert(menu.available == 17 && menu.available_target == 42);
+  menu.context("text-actions");
+  assert(menu.presenting());
+  ui.end_frame();
+  assert(menu.frame());
+  menu.draw();
+  assert(!menu.presenting());
+  ui.end_frame();
   // Collapse any initial selection, then select all through the menu.
   ui.input_key(end, true, 0);
   ui.input_key(end, false, 0);

@@ -2,6 +2,7 @@
 #include "x2cui-menu-platform.h"
 #include <emscripten.h>
 #include <SDL.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 /* The browser's paste payload supplies SDL's local clipboard. Both CUI
@@ -156,15 +157,22 @@ EM_JS(int, x2cui_browser_mac, (void), {
 });
 
 const char *x2cui_menu_shortcut_label(x2cui_app_menu *menu, int action) {
+    cui_key_combo combo = x2cui_action_shortcut(action);
+    bool custom = menu->custom_modifier && menu->available_target == menu->target;
+    if (custom)
+        combo.mods = menu->custom_modifier | (combo.mods & CUI_MOD_SHIFT);
     if (x2cui_browser_mac()) {
         static const char *const labels[] = {
             "", "Cmd ,", "Cmd Z", "Cmd Shift Z", "Cmd X", "Cmd C", "Cmd V", "Cmd A"
         };
-        return labels[action];
+        if (!custom) return labels[action];
+        char *label = cui_frame_alloc(cui_app_ui(menu->app), 64);
+        snprintf(label, 64, "%s%s%s%s%s", (combo.mods & CUI_MOD_CTRL) ? "Ctrl " : "",
+                 (combo.mods & CUI_MOD_ALT) ? "Opt " : "",
+                 (combo.mods & CUI_MOD_SHIFT) ? "Shift " : "",
+                 (combo.mods & CUI_MOD_SUPER) ? "Cmd " : "", cui_key_name(combo.key));
+        return label;
     }
-    cui_key_combo combo = x2cui_action_shortcut(action);
-    if (menu->custom_modifier && menu->available_target == menu->target)
-        combo.mods = menu->custom_modifier | (combo.mods & CUI_MOD_SHIFT);
     return cui_shortcut_label(cui_app_ui(menu->app), combo);
 }
 

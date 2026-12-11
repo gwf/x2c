@@ -30,6 +30,8 @@ Defaults, tooltip timing, and appearance remain unchanged.
 
 Every profile applies `patches/edit-commands.patch`. It publishes the enabled
 Edit commands for the focused built-in field and opens an existing menu by label.
+Every profile applies `patches/cut-transfer.patch` so a Cut command removes
+selected text only after the clipboard accepts it.
 A private Cocoa window subclass in `patches/frameless-cocoa.patch` permits
 a borderless window to take focus and forwards its Close action to the delegate.
 The browser's `patches/web-clipboard.patch` sends text from the SDL clipboard

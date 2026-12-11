@@ -29,21 +29,29 @@ def capture(*args):
 
 def metadata(directory, version=None):
     app = json.loads((directory / "app-release.json").read_text(encoding="utf-8"))
-    if "slug" in app and not re.fullmatch(r"[a-z0-9][a-z0-9.+-]*", app["slug"]):
+    if "slug" in app and (not isinstance(app["slug"], str) or
+                          not re.fullmatch(r"[a-z0-9][a-z0-9.+-]*", app["slug"])):
         raise ValueError("slug must be a Debian package name")
-    if not re.fullmatch(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", app["id"]):
+    if not isinstance(app["id"], str) or not re.fullmatch(
+            r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", app["id"]):
         raise ValueError("id must be a reverse-domain application identifier")
     if "support" in app:
+        if not isinstance(app["support"], str):
+            raise ValueError("support must be an HTTPS support page")
         support = urlsplit(app["support"])
         if support.scheme != "https" or not support.hostname or support.username is not None:
             raise ValueError("support must be an HTTPS support page")
     if version is not None:
         app["version"] = version
     app.setdefault("build", app["version"])
+    for key in IDENTITY_KEYS:
+        if not isinstance(app[key], str):
+            raise ValueError(f"{key} must be a string")
     if "commit" in app:
         if app["commit"] == "$Format:%H$":
             app["commit"] = capture("git", "-C", directory, "rev-parse", "--verify", "HEAD")
-        if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", app["commit"]):
+        if not isinstance(app["commit"], str) or not re.fullmatch(
+                r"[0-9a-f]{40}|[0-9a-f]{64}", app["commit"]):
             raise ValueError("commit must identify the Git revision of this build")
     return app
 
@@ -124,6 +132,7 @@ def mac_bundle(app, args):
         resources = contents / "Resources"
         binary.parent.mkdir(parents=True)
         shutil.copy2(args.executable, binary)
+        os.chmod(binary, 0o755)
         shutil.copytree(args.notices, resources / "licenses")
         plist(app, contents / "Info.plist")
         if app.get("icon"):
@@ -180,6 +189,8 @@ def desktop_launcher(app, root):
 def deb(app, args, output):
     linux = app["linux"]
     slug = app["slug"]
+    if len(slug) < 2:
+        raise ValueError("Debian package slug must have at least two characters")
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         bin_dir = root / "usr/bin"
@@ -196,7 +207,7 @@ def deb(app, args, output):
             "Priority": "optional", "Architecture": capture("dpkg", "--print-architecture"),
             "Maintainer": linux["maintainer"], "Depends": ", ".join(linux.get("dependencies", [])),
             "Homepage": app["homepage"],
-            "Description": "\n ".join(line or "." for line in app["description"].splitlines()),
+            "Description": "\n ".join(line.strip() or "." for line in app["description"].splitlines()),
         }
         if "commit" in app:
             fields["X-X2C-Release-Commit"] = app["commit"]
@@ -225,6 +236,9 @@ def web_zip(app, args, output):
     sdk = Path(capture("em-config", "EMSCRIPTEN_ROOT"))
     license_dir = sdk if (sdk / "LICENSE").is_file() else sdk.parent
     assets = [relative(n) for n in args.files] if args.files else files_under(args.directory)
+    launcher = Path("tools/serve.py")
+    assets = [name for name in assets if name.parts[0] != "licenses" and
+              not (name == Path("serve.py") and launcher.is_file())]
     with ZipFile(output, "w", ZIP_DEFLATED) as archive:
         if app.get("icon"):
             icon = Path(app["icon"])
@@ -245,7 +259,6 @@ def web_zip(app, args, output):
             archive.write(license_dir / name, prefix / "licenses/emscripten" / name)
         for name in ("compiler-rt/LICENSE.TXT", "libc/musl/COPYRIGHT", "llvm-libc/LICENSE.TXT"):
             archive.write(sdk / "system/lib" / name, prefix / "licenses" / name)
-        launcher = Path("tools/serve.py")
         if launcher.is_file():
             archive.write(launcher, prefix / "serve.py")
 
@@ -299,7 +312,15 @@ def stage(args):
         snapshot = temp / "source.tar"
         run("git", "archive", "-o", snapshot, commit)
         with tarfile.open(snapshot) as tree:
-            tree.extractall(source, filter="data")
+            if hasattr(tarfile, "data_filter"):
+                tree.extractall(source, filter="data")
+            else:
+                for member in tree.getmembers():
+                    path = Path(member.name)
+                    if path.is_absolute() or ".." in path.parts or not (
+                            member.isfile() or member.isdir()):
+                        raise ValueError(f"unsafe source archive member: {member.name}")
+                tree.extractall(source)
         app = metadata(source)
         slug = app["slug"]
         url = urlsplit(app["homepage"])

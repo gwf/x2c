@@ -24,6 +24,8 @@ export X2C_VERSION_URL="file://$WORK/releases/x2c-version.txt"
 sh "$ROOT/site/public/install.sh" >"$WORK/install.stdout"
 grep -q "installed x2c $version" "$WORK/install.stdout"
 [[ -x "$WORK/prefix/bin/x2c" ]] || exit 1
+"$WORK/prefix/bin/x2c-app-package" --help >/dev/null
+cmp "$ROOT/etc/app-support.js" "$WORK/prefix/etc/app-support.js"
 # The home carries prelude component sources, not the compiler.
 [[ ! -e "$WORK/prefix/src/main.x" ]] || exit 1
 
