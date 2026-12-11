@@ -30,5 +30,6 @@ examples/shootout/specs/*.html -whitespace -text
 examples/shootout/results/runs/*/charts/*.svg -whitespace -text
 examples/shootout/results/runs/*/charts/*.csv -whitespace -text
 # Preserve verbatim third-party license text and upstream patch context.
+packages/x2cui/SOURCE_REVISION export-subst
 packages/*/LICENSES/* -whitespace
 packages/*/patches/*.patch -whitespace

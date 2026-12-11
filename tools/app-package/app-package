@@ -47,12 +47,23 @@ def metadata(directory, version=None):
 IDENTITY_KEYS = ("id", "name", "version", "build", "homepage")
 
 
-def identity(app, output):
+def built_with(compiler, record):
+    version = capture(compiler, "--version")
+    bundle = json.loads(record.read_text(encoding="utf-8"))
+    revision = bundle.get("source_revision")
+    if not revision:
+        raise ValueError(f"{record} lacks source_revision; rebuild the x2cui bundle")
+    return f"{version}, x2cui {revision[:12]}, CUI {bundle['dependency_version']}"
+
+
+def identity(app, output, x2cui):
     def literal(value):
         # Fixed-width octal escapes preserve UTF-8 even beside a digit.
         return '"' + "".join(chr(n) if 32 <= n < 127 and chr(n) not in '"\\?'
                              else "\\%03o" % n for n in value.encode("utf-8")) + '"'
-    fields = {key: app[key] for key in (*IDENTITY_KEYS, "slug", "commit") if key in app}
+    fields = {key: app[key] for key in (*IDENTITY_KEYS, "slug", "commit", "author") if key in app}
+    if x2cui:
+        fields["built_with"] = built_with(*x2cui)
     header = "#pragma once\n" + "".join(
         f"#define APP_{key.upper()} {literal(value)}\n" for key, value in fields.items())
     output.write_text(header, encoding="ascii")
@@ -323,6 +334,9 @@ def main():
         sub = subs.add_parser(command)
         for name in names:
             sub.add_argument(name, type=Path)
+        if command == "identity":
+            sub.add_argument("--x2cui", type=Path, nargs=2, metavar=("COMPILER", "BUNDLE.json"),
+                             help="include the versions of the compiler and GUI libraries used")
         if command == "web-zip":
             sub.add_argument("files", nargs="*")
     sub = subs.add_parser("stage")
@@ -342,7 +356,7 @@ def main():
         return
     with new_file(args.output, keep_unchanged=args.command in ("identity", "identity-js")) as output:
         if args.command == "identity":
-            identity(app, output)
+            identity(app, output, args.x2cui)
         elif args.command == "identity-js":
             data = {key: app[key] for key in IDENTITY_KEYS}
             output.write_text("export const appIdentity = " + json.dumps(data) + ";\n", encoding="ascii")

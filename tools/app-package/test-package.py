@@ -88,6 +88,24 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(plist["CFBundleIconFile"], "sample.icns")
         self.assertEqual(plist["CFBundleDisplayName"], self.manifest["name"])
 
+    def test_x2cui_about_identity(self):
+        self.manifest["author"] = "Example Author"
+        self.save_manifest()
+        sdk = self.root / "sdk"
+        compiler = sdk / "bin/x2c"
+        write(compiler, "#!/bin/sh\necho 'x2c 2.1'\n")
+        compiler.chmod(0o755)
+        record = sdk / "packages/x2cui/BUNDLE.json"
+        bundle = {"x2c_version": "x2c 1.0", "dependency_version": "1.4.0-dev.c0ffee"}
+        write(record, json.dumps(bundle))
+        self.invoke(TOOL, "identity", "--x2cui", compiler, record, "out/app.h", ok=False)
+        bundle["source_revision"] = "abcdef0123456789" * 2 + "abcdef01"
+        write(record, json.dumps(bundle))
+        self.invoke(TOOL, "identity", "--x2cui", compiler, record, "out/app.h")
+        header = (self.app / "out/app.h").read_text()
+        self.assertIn('#define APP_AUTHOR "Example Author"', header)
+        self.assertIn('#define APP_BUILT_WITH "x2c 2.1, x2cui abcdef012345, CUI 1.4.0-dev.c0ffee"', header)
+
     def test_update_identity_from_checkout_and_archive(self):
         self.manifest["commit"] = "$Format:%H$"
         self.save_manifest()

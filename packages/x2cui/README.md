@@ -295,6 +295,12 @@ of its packaging and storage. Cocoa uses the system menu bar. Linux and browser
 hosts draw the menu in the application layout. Use the application's display name
 and release version for About. Pass false when the app has no settings screen.
 
+Use `menu.set_about(build, author, homepage, built_with)` to supply the release
+build, authorship, homepage link and build-time tool versions. The fourth string
+lists the components and versions. The dialog adds the words "Built with".
+macOS presents its standard About panel. Linux presents a GTK About dialog when
+GTK 3 and its display are available. Other hosts display About in the app window.
+
 ```x2c
 import "x2cui" with App, AppMenu, Ui, TextField;
 
