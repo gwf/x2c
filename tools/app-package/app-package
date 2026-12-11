@@ -47,14 +47,13 @@ def metadata(directory, version=None):
 IDENTITY_KEYS = ("id", "name", "version", "build", "homepage")
 
 
-def built_with(prefix):
-    compiler = capture(prefix / "bin/x2c", "--version")
-    record = prefix / "packages/x2cui/BUNDLE.json"
+def built_with(compiler, record):
+    version = capture(compiler, "--version")
     bundle = json.loads(record.read_text(encoding="utf-8"))
     revision = bundle.get("source_revision")
     if not revision:
         raise ValueError(f"{record} lacks source_revision; rebuild the x2cui bundle")
-    return f"{compiler}, x2cui {revision[:12]}, CUI {bundle['dependency_version']}"
+    return f"{version}, x2cui {revision[:12]}, CUI {bundle['dependency_version']}"
 
 
 def identity(app, output, x2cui):
@@ -64,7 +63,7 @@ def identity(app, output, x2cui):
                              else "\\%03o" % n for n in value.encode("utf-8")) + '"'
     fields = {key: app[key] for key in (*IDENTITY_KEYS, "slug", "commit", "author") if key in app}
     if x2cui:
-        fields["built_with"] = built_with(x2cui)
+        fields["built_with"] = built_with(*x2cui)
     header = "#pragma once\n" + "".join(
         f"#define APP_{key.upper()} {literal(value)}\n" for key, value in fields.items())
     output.write_text(header, encoding="ascii")
@@ -336,8 +335,8 @@ def main():
         for name in names:
             sub.add_argument(name, type=Path)
         if command == "identity":
-            sub.add_argument("--x2cui", type=Path, metavar="SDK",
-                             help="include the compiler and GUI library versions from this SDK")
+            sub.add_argument("--x2cui", type=Path, nargs=2, metavar=("COMPILER", "BUNDLE.json"),
+                             help="include the versions of the compiler and GUI libraries used")
         if command == "web-zip":
             sub.add_argument("files", nargs="*")
     sub = subs.add_parser("stage")

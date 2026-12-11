@@ -98,10 +98,10 @@ class PackageTest(unittest.TestCase):
         record = sdk / "packages/x2cui/BUNDLE.json"
         bundle = {"x2c_version": "x2c 1.0", "dependency_version": "1.4.0-dev.c0ffee"}
         write(record, json.dumps(bundle))
-        self.invoke(TOOL, "identity", "--x2cui", sdk, "out/app.h", ok=False)
+        self.invoke(TOOL, "identity", "--x2cui", compiler, record, "out/app.h", ok=False)
         bundle["source_revision"] = "abcdef0123456789" * 2 + "abcdef01"
         write(record, json.dumps(bundle))
-        self.invoke(TOOL, "identity", "--x2cui", sdk, "out/app.h")
+        self.invoke(TOOL, "identity", "--x2cui", compiler, record, "out/app.h")
         header = (self.app / "out/app.h").read_text()
         self.assertIn('#define APP_AUTHOR "Example Author"', header)
         self.assertIn('#define APP_BUILT_WITH "x2c 2.1, x2cui abcdef012345, CUI 1.4.0-dev.c0ffee"', header)
