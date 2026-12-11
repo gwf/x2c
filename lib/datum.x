@@ -63,8 +63,7 @@ int Buffer.write_datum(Buffer out, Var value, int tagged) {
   else if (tagged && value is <array>) return _write_array(out, value);
   else if (tagged && value is <map>) return _write_map(out, value);
   else if (tagged && value is <token>)
-    out.printf("(x2c.token %llu)",
-               (unsigned long long) (uintptr_t) value.pointer());
+    out.printf("(x2c.token %llu)", (unsigned long long) (uintptr_t) value.pointer());
   else return 0;
   return 1;
 }
