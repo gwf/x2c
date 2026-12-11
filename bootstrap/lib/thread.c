@@ -1593,7 +1593,7 @@ static void _parallel_assign(Thread worker, Var input){
   call -> value = input;
   worker -> assigned = 1;
   _completion_check(pthread_cond_broadcast(& thread_completion_condition));
-  _completion_check(pthread_mutex_unlock(& thread_completion_mutex));
+  x2c_thread_wait_unlock();
 }
 
 static void _parallel_stop(ParallelRun run, Array workers){

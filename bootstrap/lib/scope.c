@@ -489,7 +489,7 @@ void Scope_close(void){
   if(! __2) Scope_initialize();  _require_running();  ScopeThreadState state = _thread(); {
     if(! * state -> active || ! f7_regions____forget_retain((* state -> active), state -> active)){
       const X2CErrorSite _13 ={
-        .file = "../../lib/scope/regions.x", .function = __func__, .line = 153, .runtime = 1
+        .file = "../../lib/scope/regions.x", .function = __func__, .line = 154, .runtime = 1
       }
       ;  x2c_error_raise_operation(& _13, 4477477457162, "Scope.close");  __builtin_unreachable();
     }
@@ -550,13 +550,13 @@ void Scope_cleanup(Scope value){
 void Scope_destroy(Scope s){
   if(! __2) Scope_initialize();  if(! s) return;  _require_running();  ScopeThreadState state = _thread();  if(s == * state -> base_slot){
     const X2CErrorSite _14 ={
-      .file = "../../lib/scope/regions.x", .function = __func__, .line = 320, .runtime = 1
+      .file = "../../lib/scope/regions.x", .function = __func__, .line = 321, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _14, 4477477457162, "Scope.destroy");  __builtin_unreachable();
   }
   for(int i = 0;  i < state -> stack_size;  i ++) if(s == * state -> stack[i]){
     const X2CErrorSite _15 ={
-      .file = "../../lib/scope/regions.x", .function = __func__, .line = 323, .runtime = 1
+      .file = "../../lib/scope/regions.x", .function = __func__, .line = 324, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _15, 4477477457162, "Scope.destroy");  __builtin_unreachable();
   }
@@ -616,7 +616,7 @@ static ScopeRecord f7_regions____new_record(const char * name, size_t size){
     record -> name = _copy_name(record, name);  if(! record -> name){
       free(record); {
         const X2CErrorSite _16 ={
-          .file = "../../lib/scope/regions.x", .function = __func__, .line = 422, .runtime = 1
+          .file = "../../lib/scope/regions.x", .function = __func__, .line = 423, .runtime = 1
         }
         ;  x2c_error_raise_operation(& _16, 97614135954008, "Scope.new");  __builtin_unreachable();
       }

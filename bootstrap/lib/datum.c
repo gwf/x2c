@@ -214,6 +214,8 @@ static Array Var_array_payload(Var);
 
 static Map Var_map_payload(Var);
 
+void * Var_pointer(Var);
+
 int Buffer_write_datum(Buffer out, Var value, int tagged){
   if(! __61) __62();
   if(Var_is_row(value, 9, 7, 4)) return _write_list(out, Var_list_payload(value), tagged);
@@ -227,7 +229,7 @@ int Buffer_write_datum(Buffer out, Var value, int tagged){
   else if(Var_is_floating(value)) Buffer_printf(out, "%.17g", Var_floating(value));
   else if(tagged && Var_is(value, 3313778)) return _write_array(out, Var_array_payload(value));
   else if(tagged && Var_is(value, 26720)) return _write_map(out, Var_map_payload(value));
-  else if(tagged && Var_is_row(value, 11, 7, 5)) Buffer_printf(out, "(x2c.token %llu)", (unsigned long long) value.u64);
+  else if(tagged && Var_is_row(value, 11, 7, 5)) Buffer_printf(out, "(x2c.token %llu)", (unsigned long long)(uintptr_t) Var_pointer(value));
   else return 0;
   return 1;
 }

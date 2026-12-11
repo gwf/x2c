@@ -4947,6 +4947,7 @@ static void _publish_unit_statics(Map statics, Map overlay, String path){
               Map_del(overlay, List_var(cons(String_var(name), NULL)));
               Map_del(overlay, List_var(cons(__142, cons(String_var(name), NULL))));
               Map_del(overlay, List_var(cons(__144, cons(List_var(cons(__145, cons(String_var(name), NULL))), NULL))));
+              Map_del(overlay, List_var(cons(__144, cons(List_var(cons(__260, cons(String_var(name), NULL))), NULL))));
               if(! Compiler_generated_scope(name)) Map_setindex(overlay, List_var(cons(String_var(__265), cons(String_var(name), NULL))), List_var(owner));
             }
 

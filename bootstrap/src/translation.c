@@ -38,15 +38,15 @@ typedef struct Translation{
 }
 Translation;
 
-static List __24, __23, __22, __21;
+static List __26, __25, __24, __23;
 
-static String __56, __55, __54, __53, __52, __51, __50, __49, __48, __47, __46, __45, __44, __43, __42, __41, __40, __39, __38, __37, __36, __35, __34, __33, __32, __31, __30, __29, __28, __27, __26, __25, __19, __17, __15, __13, __12;
+static String __58, __57, __56, __55, __54, __53, __52, __51, __50, __49, __48, __47, __46, __45, __44, __43, __42, __41, __40, __39, __38, __37, __36, __35, __34, __33, __32, __31, __30, __29, __28, __27, __21, __19, __17, __15, __14;
 
-static Var __20, __18, __16, __14;
+static Var __22, __20, __18, __16;
 
-static int __57 = 0;
+static int __59 = 0;
 
-__attribute__((constructor, noinline, cold)) static void __58(void);
+__attribute__((constructor, noinline, cold)) static void __60(void);
 
 static int _translate_inputs(Translation * t);
 
@@ -172,101 +172,109 @@ static String _output_dir(Translation * t, String input);
 static void _report(Translation * t, unsigned long started_at);
 
 typedef struct __0{
-  const void * _111;
+  const void * _113;
 }
 __0;
 
-static void __1(void * _113);
+static void __1(void * _115);
 
 typedef struct __2{
-  const void * _117;
+  const void * _119;
 }
 __2;
 
-static void __3(void * _119);
+static void __3(void * _121);
 
 typedef struct __4{
-  const void * _122;
+  const void * _124;
 }
 __4;
 
-static void __5(void * _124);
+static void __5(void * _126);
 
 typedef struct __6{
-  const void * _134;
+  const void * _136;
 }
 __6;
 
-static void __7(void * _136);
+static void __7(void * _138);
 
 typedef struct __8{
-  const void * _142;
+  const void * _144;
 }
 __8;
 
-static void __9(void * _144);
+static void __9(void * _146);
 
 typedef struct __10{
-  const void * _147;
+  const void * _149;
 }
 __10;
 
-static void __11(void * _149);
+static void __11(void * _151);
+
+typedef struct __12{
+  const void * _152;
+  const void * _153;
+}
+__12;
+
+static void __13(void * _155);
 
 #include "exception.h"
 
 
 
 
-__attribute__((constructor, noinline, cold)) static void __58(void){
+__attribute__((constructor, noinline, cold)) static void __60(void){
   x2c_initialize_protocols();
-  if(__57) return;
-  __57 = 1;
-  __12 = String_new(".");
-  __13 = String_new("c");
-  __14 = String_var(__13);
-  __15 = String_new("h");
+  if(__59) return;
+  __59 = 1;
+  __14 = String_new(".");
+  __15 = String_new("c");
   __16 = String_var(__15);
-  __17 = String_new("xi");
+  __17 = String_new("h");
   __18 = String_var(__17);
-  __19 = String_new("d");
+  __19 = String_new("xi");
   __20 = String_var(__19);
-  __21 = cons(__20, NULL);
-  __22 = cons(__18, __21);
-  __23 = cons(__16, __22);
-  __24 = cons(__14, __23);
-  __25 = String_new(".");
-  __26 = String_new("d");
-  __27 = String_new("--out-dir");
-  __28 = String_new("--source-map");
-  __29 = String_new("--strict-regions");
-  __30 = String_new("--cpp");
-  __31 = String_new("--live-symbols");
-  __32 = String_new("--cpp-symbols");
-  __33 = String_new("--no-cpp");
-  __34 = String_new("--x-include-dir");
-  __35 = String_new("--package-dir");
-  __36 = String_new("--native-module");
-  __37 = String_new("--meta-cc");
-  __38 = String_new("translation input is not an .x file: ");
-  __39 = String_new("\n      inputs produce the same output stem \'");
-  __40 = String_new("\'\n        first input: ");
-  __41 = String_new("\n        other input: ");
-  __42 = String_new("\n        output: ");
-  __43 = String_new("/");
-  __44 = String_new(".c");
-  __45 = String_new("output directory is not writable: ");
-  __46 = String_new("/builds/");
-  __47 = String_new(".module");
-  __48 = String_new(".d");
-  __49 = String_new("import");
-  __50 = String_new(".h");
-  __51 = String_new("file");
-  __52 = String_new("files");
-  __53 = String_new("Translated ");
-  __54 = String_new(" x2c ");
-  __55 = String_new(" to ");
-  __56 = String_new(" in ");
+  __21 = String_new("d");
+  __22 = String_var(__21);
+  __23 = cons(__22, NULL);
+  __24 = cons(__20, __23);
+  __25 = cons(__18, __24);
+  __26 = cons(__16, __25);
+  __27 = String_new(".");
+  __28 = String_new("d");
+  __29 = String_new("--out-dir");
+  __30 = String_new("--source-map");
+  __31 = String_new("--strict-regions");
+  __32 = String_new("--cpp");
+  __33 = String_new("--live-symbols");
+  __34 = String_new("--cpp-symbols");
+  __35 = String_new("--no-cpp");
+  __36 = String_new("--x-include-dir");
+  __37 = String_new("--package-dir");
+  __38 = String_new("--native-module");
+  __39 = String_new("--meta-cc");
+  __40 = String_new("translation input is not an .x file: ");
+  __41 = String_new("\n      inputs produce the same output stem \'");
+  __42 = String_new("\'\n        first input: ");
+  __43 = String_new("\n        other input: ");
+  __44 = String_new("\n        output: ");
+  __45 = String_new("/");
+  __46 = String_new(".c");
+  __47 = String_new("output directory is not writable: ");
+  __48 = String_new("/builds/");
+  __49 = String_new(".module");
+  __50 = String_new(".d");
+  __51 = String_new("import");
+  __52 = String_new(".h");
+  __53 = String_new("file");
+  __54 = String_new("files");
+  __55 = String_new("Translated ");
+  __56 = String_new(" x2c ");
+  __57 = String_new(" to ");
+  __58 = String_new(" in ");
 }
 
 Path Path_temp_dir(void);
@@ -276,9 +284,9 @@ Path Path_join(Path, List);
 void Path_make_dirs(Path);
 
 int translate_request(CliRequest request, Map unit_dirs, void * context, void(* progress)(void * context, String input, int completed)){
-  if(! __57) __58();
+  if(! __59) __60();
   unsigned long started_at = report_now_us();
-  if(! String_truth(request -> out_dir)) request -> out_dir = __12;
+  if(! String_truth(request -> out_dir)) request -> out_dir = __14;
   Translation t ={
     .request = request, .unit_dirs = unit_dirs, .context = context, .progress = progress, .total = List_len(request -> inputs)
   }
@@ -293,16 +301,16 @@ int translate_request(CliRequest request, Map unit_dirs, void * context, void(* 
   if(request -> strict_regions && t.total > 1 && ! CliRequest_inspects(request)){
     Path scratch = Path_temp_dir();
     {
-      __0 _116 ={
+      __0 _118 ={
         0
       }
       ;
-      _116._111 =(const void *) & scratch;
-      X2CCleanup _114 ={
-        .fn = __1, .env = & _116
+      _118._113 =(const void *) & scratch;
+      X2CCleanup _116 ={
+        .fn = __1, .env = & _118
       }
       ;
-      x2c_cleanup_push(& _114);
+      x2c_cleanup_push(& _116);
       {
         t.staged_dirs = Map_new();
         int index = 0;
@@ -323,16 +331,16 @@ int translate_request(CliRequest request, Map unit_dirs, void * context, void(* 
 
         }
         if(_translate_inputs(&(t))){
-          int _115 = 1;
+          int _117 = 1;
           {
-            x2c_cleanup_leave(& _114);
-            return _115;
+            x2c_cleanup_leave(& _116);
+            return _117;
           }
 
         }
         _publish_strict_batch(&(t));
       }
-      x2c_cleanup_leave(& _114);
+      x2c_cleanup_leave(& _116);
     }
 
   }
@@ -366,29 +374,29 @@ static void _publish_strict_batch(Translation * t){
         Path target = _output_dir(&((* t)), input);
         Array outputs = Array_new();
         {
-          __2 _121 ={
+          __2 _123 ={
             0
           }
           ;
-          _121._117 =(const void *) & outputs;
-          X2CCleanup _120 ={
-            .fn = __3, .env = & _121
+          _123._119 =(const void *) & outputs;
+          X2CCleanup _122 ={
+            .fn = __3, .env = & _123
           }
           ;
-          x2c_cleanup_push(& _120);
+          x2c_cleanup_push(& _122);
           {
             {
               String suffix;
-              List _9 = __24;
+              List _9 = __26;
               List _10 = _9;
               Var _11;
               while(List_try_next(_9, &(_10), &(_11))){
                 suffix = Var_as_string(_11);
                 {
-                  String file = String_join(NULL, cons(String_var(stem), cons(String_var(__25), cons(String_var(suffix), NULL))));
+                  String file = String_join(NULL, cons(String_var(stem), cons(String_var(__27), cons(String_var(suffix), NULL))));
                   Path staged = Path_join(dir, cons(String_var(file), NULL));
                   if(! Path_is_file(staged)) continue;
-                  Path final = String_equal(suffix, __26) && String_truth((* t).request -> dep_file) ?(* t).request -> dep_file : Path_join(target, cons(String_var(file), NULL));
+                  Path final = String_equal(suffix, __28) && String_truth((* t).request -> dep_file) ?(* t).request -> dep_file : Path_join(target, cons(String_var(file), NULL));
                   Array_push(outputs, String_var(final));
                   Array_push(outputs, String_var(Path_read_text(staged)));
                 }
@@ -398,7 +406,7 @@ static void _publish_strict_batch(Translation * t){
             }
             Path_publish_files(Path_changed_files(Array_list(outputs)));
           }
-          x2c_cleanup_leave(& _120);
+          x2c_cleanup_leave(& _122);
         }
 
       }
@@ -410,27 +418,27 @@ static void _publish_strict_batch(Translation * t){
 }
 
 void translate_print_command(CliRequest request, String out_dir, List inputs){
-  if(! __57) __58();
-  Array args = Array_update_n(Array_new(), 2, String_var(__27), String_var(out_dir));
+  if(! __59) __60();
+  Array args = Array_update_n(Array_new(), 2, String_var(__29), String_var(out_dir));
   const Array _18 = args;
   {
-    __4 _126 ={
+    __4 _128 ={
       0
     }
     ;
-    _126._122 =(const void *) & _18;
-    X2CCleanup _125 ={
-      .fn = __5, .env = & _126
+    _128._124 =(const void *) & _18;
+    X2CCleanup _127 ={
+      .fn = __5, .env = & _128
     }
     ;
-    x2c_cleanup_push(& _125);
+    x2c_cleanup_push(& _127);
     {
-      if(request -> source_map) Array_push(args, String_var(__28));
-      if(request -> strict_regions) Array_push(args, String_var(__29));
-      if(request -> cpp_expansion) Array_push(args, String_var(__30));
-      if(request -> live_symbols) Array_push(args, String_var(__31));
-      if(request -> cpp_symbols) Array_push(args, String_var(__32));
-      if(request -> no_cpp) Array_push(args, String_var(__33));
+      if(request -> source_map) Array_push(args, String_var(__30));
+      if(request -> strict_regions) Array_push(args, String_var(__31));
+      if(request -> cpp_expansion) Array_push(args, String_var(__32));
+      if(request -> live_symbols) Array_push(args, String_var(__33));
+      if(request -> cpp_symbols) Array_push(args, String_var(__34));
+      if(request -> no_cpp) Array_push(args, String_var(__35));
       {
         String dir;
         List _22 = request -> include_dirs;
@@ -439,7 +447,7 @@ void translate_print_command(CliRequest request, String out_dir, List inputs){
         while(List_try_next(_22, &(_23), &(_24))){
           dir = Var_as_string(_24);
           {
-            Array_push(args, String_var(__34));
+            Array_push(args, String_var(__36));
             Array_push(args, String_var(dir));
           }
 
@@ -454,7 +462,7 @@ void translate_print_command(CliRequest request, String out_dir, List inputs){
         while(List_try_next(_28, &(_29), &(_30))){
           dir = Var_as_string(_30);
           {
-            Array_push(args, String_var(__35));
+            Array_push(args, String_var(__37));
             Array_push(args, String_var(dir));
           }
 
@@ -480,7 +488,7 @@ void translate_print_command(CliRequest request, String out_dir, List inputs){
         while(List_try_next(_40, &(_41), &(_42))){
           path = Var_as_string(_42);
           {
-            Array_push(args, String_var(__36));
+            Array_push(args, String_var(__38));
             Array_push(args, String_var(path));
           }
 
@@ -488,7 +496,7 @@ void translate_print_command(CliRequest request, String out_dir, List inputs){
 
       }
       if(String_truth(request -> meta_cc)){
-        Array_push(args, String_var(__37));
+        Array_push(args, String_var(__39));
         Array_push(args, String_var(request -> meta_cc));
       }
       {
@@ -504,7 +512,7 @@ void translate_print_command(CliRequest request, String out_dir, List inputs){
       }
       ToolAction_start(ToolAction_new(45220543335690, Array_list(args), 0, 1));
     }
-    x2c_cleanup_leave(& _125);
+    x2c_cleanup_leave(& _127);
   }
 
 }
@@ -522,11 +530,11 @@ static void _preflight(Translation * t){
       input = Var_as_string(_54);
       {
         CliRequest_require_input(input);
-        if(! Path_is_x2c_source(input)) Diagnostics_driver_error(String_join(NULL, cons(String_var(__38), cons(String_var(input), NULL))));
+        if(! Path_is_x2c_source(input)) Diagnostics_driver_error(String_join(NULL, cons(String_var(__40), cons(String_var(input), NULL))));
         if(! shared) continue;
         String stem = Path_stem(input);
         if(Map_contains(stems, String_var(stem))) Diagnostics_driver_error(String_dedent(({
-          Var _127 = String_var(stem);  Var _128 = String_var(Var_str(Map_getindex(stems, String_var(stem))));  String_join(NULL, cons(String_var(__39), cons(_127, cons(String_var(__40), cons(_128, cons(String_var(__41), cons(String_var(input), cons(String_var(__42), cons(String_var(request -> out_dir), cons(String_var(__43), cons(String_var(stem), cons(String_var(__44), NULL))))))))))));
+          Var _129 = String_var(stem);  Var _130 = String_var(Var_str(Map_getindex(stems, String_var(stem))));  String_join(NULL, cons(String_var(__41), cons(_129, cons(String_var(__42), cons(_130, cons(String_var(__43), cons(String_var(input), cons(String_var(__44), cons(String_var(request -> out_dir), cons(String_var(__45), cons(String_var(stem), cons(String_var(__46), NULL))))))))))));
         }
         )));
         Map_setindex(stems, String_var(stem), String_var(input));
@@ -545,26 +553,26 @@ static void _preflight(Translation * t){
 
 static void _make_out_dir(String out_dir){
   {
-    ExceptionFrame _129;
-    static MatchCaptureSite _130[1];
-    Var _131[1];
-    static ErrorCatchSite _132 ={
-      _130, -1, 1, ERROR_CATCH_PENDING, - 1
+    ExceptionFrame _131;
+    static MatchCaptureSite _132[1];
+    Var _133[1];
+    static ErrorCatchSite _134 ={
+      _132, -1, 1, ERROR_CATCH_PENDING, - 1
     }
     ;
-    if(x2c_error_catch_site_pending(& _132)){
-      _131[0] = List_var(cons(List_var(cons(Symbol_var(62436), cons(Symbol_var(31862161386376), cons(Symbol_var(20399393368), NULL)))), cons(Symbol_var(58262293080), NULL)));
+    if(x2c_error_catch_site_pending(& _134)){
+      _133[0] = List_var(cons(List_var(cons(Symbol_var(62436), cons(Symbol_var(31862161386376), cons(Symbol_var(20399393368), NULL)))), cons(Symbol_var(58262293080), NULL)));
     }
-    volatile ErrorHandler _55 = x2c_error_catch_site_push(& _129, & _132, _131);
-    x2c_exception_push(& _129);
-    if(! sigsetjmp(_129.env, 0)) Path_make_dirs(out_dir);
+    volatile ErrorHandler _55 = x2c_error_catch_site_push(& _131, & _134, _133);
+    x2c_exception_push(& _131);
+    if(! sigsetjmp(_131.env, 0)) Path_make_dirs(out_dir);
     else{
-      x2c_exception_landed(& _129);
-      if(x2c_exception_is_error_target(& _129)){
-        int _133 = x2c_error_catch_selected(_55);
+      x2c_exception_landed(& _131);
+      if(x2c_exception_is_error_target(& _131)){
+        int _135 = x2c_error_catch_selected(_55);
         x2c_error_catch_detach(_55);
-        x2c_exception_mark_handled(& _129);
-        if(_133 == 0){
+        x2c_exception_mark_handled(& _131);
+        if(_135 == 0){
           List volatile detail;
           detail = Var_list_payload(x2c_error_catch_capture(_55, 0));
           Diagnostics_host_error(detail);
@@ -574,16 +582,16 @@ static void _make_out_dir(String out_dir){
       else{
         x2c_error_catch_close(_55);
         _55 = NULL;
-        x2c_exception_leave(& _129);
+        x2c_exception_leave(& _131);
         __builtin_unreachable();
       }
 
     }
     x2c_error_catch_close(_55);
     _55 = NULL;
-    x2c_exception_leave(& _129);
+    x2c_exception_leave(& _131);
   }
-  if(access(out_dir, W_OK | X_OK)) Diagnostics_driver_error(String_join(NULL, cons(String_var(__45), cons(String_var(out_dir), NULL))));
+  if(access(out_dir, W_OK | X_OK)) Diagnostics_driver_error(String_join(NULL, cons(String_var(__47), cons(String_var(out_dir), NULL))));
 }
 
 static void _print_commands(Translation * t){
@@ -614,16 +622,16 @@ static int _translate_parallel(Translation * t){
   Array inputs = Array_new();
   const Array _62 = inputs;
   {
-    __6 _139 ={
+    __6 _141 ={
       0
     }
     ;
-    _139._134 =(const void *) & _62;
-    X2CCleanup _137 ={
-      .fn = __7, .env = & _139
+    _141._136 =(const void *) & _62;
+    X2CCleanup _139 ={
+      .fn = __7, .env = & _141
     }
     ;
-    x2c_cleanup_push(& _137);
+    x2c_cleanup_push(& _139);
     {
       {
         String input;
@@ -637,16 +645,16 @@ static int _translate_parallel(Translation * t){
 
       }
       {
-        int _138 = _run_workers(&((* t)), inputs);
+        int _140 = _run_workers(&((* t)), inputs);
         {
-          x2c_cleanup_leave(& _137);
-          return _138;
+          x2c_cleanup_leave(& _139);
+          return _140;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _137);
+    x2c_cleanup_leave(& _139);
   }
 
 }
@@ -670,7 +678,7 @@ static void _preload_modules(Translation * t){
       {
         String root = NULL;
         if(! String_truth(SourceView_package_entry((* t).request -> sources, roots, name, &(root))) || Compiler_links_extension(name)) continue;
-        String module = String_join(NULL, cons(String_var(root), cons(String_var(__46), cons(String_var(name), cons(String_var(__47), NULL)))));
+        String module = String_join(NULL, cons(String_var(root), cons(String_var(__48), cons(String_var(name), cons(String_var(__49), NULL)))));
         if(Path_is_file(module)) Compiler_preload_native_module(module);
       }
 
@@ -706,7 +714,7 @@ static Map _package_names(Translation * t, List roots){
 
         }
         String depfile =({
-          Var _140 = String_var(_output_dir(&((* t)), input));  Var _141 = String_var(Path_stem(input));  String_join(NULL, cons(_140, cons(String_var(__43), cons(_141, cons(String_var(__48), NULL)))));
+          Var _142 = String_var(_output_dir(&((* t)), input));  Var _143 = String_var(Path_stem(input));  String_join(NULL, cons(_142, cons(String_var(__45), cons(_143, cons(String_var(__50), NULL)))));
         }
         );
         String text = NULL;
@@ -742,7 +750,7 @@ static List _imported_packages(SourceView sources, String path){
   Tokenizer_scan(tokens);
   Array names = Array_new();
   int depth = 0;
-  for(Token token = Compiler_next_file_scope(tokens, &(depth));  token -> type != 11212;  token = Compiler_next_file_scope(tokens, &(depth))) if(String_equal(token -> text, __49)){
+  for(Token token = Compiler_next_file_scope(tokens, &(depth));  token -> type != 11212;  token = Compiler_next_file_scope(tokens, &(depth))) if(String_equal(token -> text, __51)){
     token = Tokenizer_next(tokens);
     if(token -> type == 27051791223990) Array_push(names, String_var(String_getslice(token -> text, 1, x2c_slice_bound(- 1), 1)));
   }
@@ -1078,27 +1086,27 @@ static void _show(Workers * w){
   while((* w).shown <(* w).t -> total &&(* w).completed[(* w).shown]){
     Block output =(* w).output[(* w).shown];
     {
-      __8 _146 ={
+      __8 _148 ={
         0
       }
       ;
-      _146._142 =(const void *) & output;
-      X2CCleanup _145 ={
-        .fn = __9, .env = & _146
+      _148._144 =(const void *) & output;
+      X2CCleanup _147 ={
+        .fn = __9, .env = & _148
       }
       ;
-      x2c_cleanup_push(& _145);
+      x2c_cleanup_push(& _147);
       {
         (* w).output[(* w).shown] = NULL;
         (* w).shown ++;
         if(output == NULL || ! output -> length){
-          x2c_cleanup_leave(& _145);
+          x2c_cleanup_leave(& _147);
           continue;
         }
         report_suspend();
         File_write_all(stderr, output -> bytes, output -> length);
       }
-      x2c_cleanup_leave(& _145);
+      x2c_cleanup_leave(& _147);
     }
 
   }
@@ -1147,23 +1155,23 @@ static int _translate_unit(Frontend frontend, String filename, String output_dir
   ParsedUnit unit;
   int started = Frontend_start(frontend, filename, &(unit));
   {
-    __10 _168 ={
+    __10 _176 ={
       0
     }
     ;
-    _168._147 =(const void *) & unit;
-    X2CCleanup _150 ={
-      .fn = __11, .env = & _168
+    _176._149 =(const void *) & unit;
+    X2CCleanup _156 ={
+      .fn = __11, .env = & _176
     }
     ;
-    x2c_cleanup_push(& _150);
+    x2c_cleanup_push(& _156);
     {
       Compiler c = unit.compiler;
       if(! started){
-        int _151 = _fail(c);
+        int _157 = _fail(c);
         {
-          x2c_cleanup_leave(& _150);
-          return _151;
+          x2c_cleanup_leave(& _156);
+          return _157;
         }
 
       }
@@ -1172,151 +1180,182 @@ static int _translate_unit(Frontend frontend, String filename, String output_dir
       int collected = ParsedUnit_collect(&(unit), frontend);
       _report_diagnostics(c);
       if(! collected){
-        int _152 = 1;
+        int _158 = 1;
         {
-          x2c_cleanup_leave(& _150);
-          return _152;
+          x2c_cleanup_leave(& _156);
+          return _158;
         }
 
       }
       if(dump == 1374366630){
         Compiler_dump_tokens(c);
         {
-          int _153 = 0;
+          int _159 = 0;
           {
-            x2c_cleanup_leave(& _150);
-            return _153;
+            x2c_cleanup_leave(& _156);
+            return _159;
           }
 
         }
 
       }
       if(_inspect_collected(&(unit), dump)){
-        int _154 = 0;
+        int _160 = 0;
         {
-          x2c_cleanup_leave(& _150);
-          return _154;
+          x2c_cleanup_leave(& _156);
+          return _160;
         }
 
       }
       if(! ParsedUnit_parse(&(unit))){
-        int _155 = _fail(c);
+        int _161 = _fail(c);
         {
-          x2c_cleanup_leave(& _150);
-          return _155;
+          x2c_cleanup_leave(& _156);
+          return _161;
         }
 
       }
-      c -> recovery_depth = 0;
       if(_inspect_parsed(&(unit), filename, dump)){
-        int _156 = 0;
+        int _162 = 0;
         {
-          x2c_cleanup_leave(& _150);
-          return _156;
+          x2c_cleanup_leave(& _156);
+          return _162;
         }
 
       }
       List volatile ast = NULL;
       {
-        ExceptionFrame _157;
-        static MatchCaptureSite _161[1];
-        Var _162[1];
-        static ErrorCatchSite _163 ={
-          _161, -1, 1, ERROR_CATCH_PENDING, - 1
-        }
-        ;
-        if(x2c_error_catch_site_pending(& _163)){
-          _162[0] = List_var(cons(Symbol_var(28682226919752), cons(Symbol_var(54), NULL)));
-        }
-        volatile ErrorHandler _98 = x2c_error_catch_site_push(& _157, & _163, _162);
-        x2c_exception_push(& _157);
-        if(! sigsetjmp(_157.env, 0)){
-          ast = Compiler_transform(c, Compiler_generate_protocol_adapters(c, unit.ast));
-          if(Compiler_error_count(c)){
-            int _158 = _fail(c);
-            {
-              x2c_error_catch_close(_98);
-              _98 = NULL;
-              x2c_exception_leave(& _157);
-              x2c_cleanup_leave(& _150);
-              return _158;
-            }
-
+        int * _99 = & c -> recovery_depth;
+        int _100 = * _99;
+        {
+          __12 _172 ={
+            0
           }
-          if(_inspect_transformed(c, ast, dump)){
-            int _159 = 0;
-            {
-              x2c_error_catch_close(_98);
-              _98 = NULL;
-              x2c_exception_leave(& _157);
-              x2c_cleanup_leave(& _150);
-              return _159;
-            }
-
+          ;
+          _172._152 =(const void *) & _99;
+          _172._153 =(const void *) & _100;
+          X2CCleanup _163 ={
+            .fn = __13, .env = & _172
           }
-          Compiler_write_generated_code(c, ast, output_dir, staged);
-        }
-        else{
-          x2c_exception_landed(& _157);
-          if(x2c_exception_is_error_target(& _157)){
-            int _164 = x2c_error_catch_selected(_98);
-            x2c_error_catch_detach(_98);
-            x2c_exception_mark_handled(& _157);
-            if(_164 == 0){
+          ;
+          x2c_cleanup_push(& _163);
+          {
+            * _99 = c -> recovery_depth + 1;
+            {
               {
-                int _160 = _fail(c);
-                {
-                  x2c_error_catch_close(_98);
-                  _98 = NULL;
-                  x2c_exception_leave(& _157);
-                  x2c_cleanup_leave(& _150);
-                  return _160;
+                ExceptionFrame _164;
+                static MatchCaptureSite _168[1];
+                Var _169[1];
+                static ErrorCatchSite _170 ={
+                  _168, -1, 1, ERROR_CATCH_PENDING, - 1
                 }
+                ;
+                if(x2c_error_catch_site_pending(& _170)){
+                  _169[0] = List_var(cons(Symbol_var(28682226919752), cons(Symbol_var(54), NULL)));
+                }
+                volatile ErrorHandler _98 = x2c_error_catch_site_push(& _164, & _170, _169);
+                x2c_exception_push(& _164);
+                if(! sigsetjmp(_164.env, 0)){
+                  ast = Compiler_transform(c, Compiler_generate_protocol_adapters(c, unit.ast));
+                  if(Compiler_error_count(c)){
+                    int _165 = _fail(c);
+                    {
+                      x2c_error_catch_close(_98);
+                      _98 = NULL;
+                      x2c_exception_leave(& _164);
+                      x2c_cleanup_leave(& _163);
+                      x2c_cleanup_leave(& _156);
+                      return _165;
+                    }
 
+                  }
+                  if(_inspect_transformed(c, ast, dump)){
+                    int _166 = 0;
+                    {
+                      x2c_error_catch_close(_98);
+                      _98 = NULL;
+                      x2c_exception_leave(& _164);
+                      x2c_cleanup_leave(& _163);
+                      x2c_cleanup_leave(& _156);
+                      return _166;
+                    }
+
+                  }
+                  Compiler_write_generated_code(c, ast, output_dir, staged);
+                }
+                else{
+                  x2c_exception_landed(& _164);
+                  if(x2c_exception_is_error_target(& _164)){
+                    int _171 = x2c_error_catch_selected(_98);
+                    x2c_error_catch_detach(_98);
+                    x2c_exception_mark_handled(& _164);
+                    if(_171 == 0){
+                      {
+                        {
+                          int _167 = _fail(c);
+                          {
+                            x2c_error_catch_close(_98);
+                            _98 = NULL;
+                            x2c_exception_leave(& _164);
+                            x2c_cleanup_leave(& _163);
+                            x2c_cleanup_leave(& _156);
+                            return _167;
+                          }
+
+                        }
+
+                      }
+
+                    }
+                    __builtin_unreachable();
+                  }
+                  else{
+                    x2c_error_catch_close(_98);
+                    _98 = NULL;
+                    x2c_exception_leave(& _164);
+                    __builtin_unreachable();
+                  }
+
+                }
+                x2c_error_catch_close(_98);
+                _98 = NULL;
+                x2c_exception_leave(& _164);
               }
 
             }
-            __builtin_unreachable();
-          }
-          else{
-            x2c_error_catch_close(_98);
-            _98 = NULL;
-            x2c_exception_leave(& _157);
-            __builtin_unreachable();
-          }
 
+          }
+          x2c_cleanup_leave(& _163);
         }
-        x2c_error_catch_close(_98);
-        _98 = NULL;
-        x2c_exception_leave(& _157);
+
       }
       if(Compiler_error_count(c)){
-        int _165 = _fail(c);
+        int _173 = _fail(c);
         {
-          x2c_cleanup_leave(& _150);
-          return _165;
+          x2c_cleanup_leave(& _156);
+          return _173;
         }
 
       }
       if(! Compiler_write_depfile(c, request, filename, output_dir, staged)){
-        int _166 = 1;
+        int _174 = 1;
         {
-          x2c_cleanup_leave(& _150);
-          return _166;
+          x2c_cleanup_leave(& _156);
+          return _174;
         }
 
       }
       {
-        int _167 = request -> fatal_warnings && List_truth(Compiler_diagnostics(c)) ? 1 : 0;
+        int _175 = request -> fatal_warnings && List_truth(Compiler_diagnostics(c)) ? 1 : 0;
         {
-          x2c_cleanup_leave(& _150);
-          return _167;
+          x2c_cleanup_leave(& _156);
+          return _175;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _150);
+    x2c_cleanup_leave(& _156);
   }
 
 }
@@ -1379,11 +1418,11 @@ static void _report_diagnostics(Compiler c){
   if(List_truth(entries)) report_suspend();
   {
     List entry;
-    List _102 = entries;
-    List _103 = _102;
-    Var _104;
-    while(List_try_next(_102, &(_103), &(_104))){
-      entry = Var_list_payload(_104);
+    List _104 = entries;
+    List _105 = _104;
+    Var _106;
+    while(List_try_next(_104, &(_105), &(_106))){
+      entry = Var_list_payload(_106);
       Compiler_print_diagnostic(c, entry);
     }
 
@@ -1415,15 +1454,15 @@ static void _report(Translation * t, unsigned long started_at){
   unsigned long long bytes = 0;
   {
     String input;
-    List _108 =(* t).request -> inputs;
-    List _109 = _108;
-    Var _110;
-    while(List_try_next(_108, &(_109), &(_110))){
-      input = Var_as_string(_110);
+    List _110 =(* t).request -> inputs;
+    List _111 = _110;
+    Var _112;
+    while(List_try_next(_110, &(_111), &(_112))){
+      input = Var_as_string(_112);
       {
         String stem = Path_stem(input);
-        bytes += Path_regular_bytes(String_join(NULL, cons(String_var(out_dir), cons(String_var(__43), cons(String_var(stem), cons(String_var(__44), NULL))))));
-        bytes += Path_regular_bytes(String_join(NULL, cons(String_var(out_dir), cons(String_var(__43), cons(String_var(stem), cons(String_var(__50), NULL))))));
+        bytes += Path_regular_bytes(String_join(NULL, cons(String_var(out_dir), cons(String_var(__45), cons(String_var(stem), cons(String_var(__46), NULL))))));
+        bytes += Path_regular_bytes(String_join(NULL, cons(String_var(out_dir), cons(String_var(__45), cons(String_var(stem), cons(String_var(__52), NULL))))));
       }
 
     }
@@ -1431,40 +1470,45 @@ static void _report(Translation * t, unsigned long started_at){
   }
   String duration = report_duration(report_now_us() - started_at);
   int n =(* t).total;
-  String noun = n == 1 ? __51 : __52;
-  report_line(42217975014, String_join(NULL, cons(String_var(__53), cons(String_var(int_str(n)), cons(String_var(__54), cons(String_var(noun), cons(String_var(__55), cons(String_var(out_dir), cons(String_var(__56), cons(String_var(duration), NULL))))))))));
+  String noun = n == 1 ? __53 : __54;
+  report_line(42217975014, String_join(NULL, cons(String_var(__55), cons(String_var(int_str(n)), cons(String_var(__56), cons(String_var(noun), cons(String_var(__57), cons(String_var(out_dir), cons(String_var(__58), cons(String_var(duration), NULL))))))))));
   report_generated(n, bytes);
 }
 
 void Path_remove_tree(Path);
 
-static void __1(void * _113){
-  __0 * _112 =(__0 *) _113;
-  Path_remove_tree((*(Path *) _112->_111));
+static void __1(void * _115){
+  __0 * _114 =(__0 *) _115;
+  Path_remove_tree((*(Path *) _114->_113));
 }
 
-static void __3(void * _119){
-  __2 * _118 =(__2 *) _119;
-  Array_cleanup((*(Array *) _118->_117));
+static void __3(void * _121){
+  __2 * _120 =(__2 *) _121;
+  Array_cleanup((*(Array *) _120->_119));
 }
 
-static void __5(void * _124){
-  __4 * _123 =(__4 *) _124;
-  Array_cleanup((*(const Array *) _123->_122));
+static void __5(void * _126){
+  __4 * _125 =(__4 *) _126;
+  Array_cleanup((*(const Array *) _125->_124));
 }
 
-static void __7(void * _136){
-  __6 * _135 =(__6 *) _136;
-  Array_cleanup((*(const Array *) _135->_134));
+static void __7(void * _138){
+  __6 * _137 =(__6 *) _138;
+  Array_cleanup((*(const Array *) _137->_136));
 }
 
-static void __9(void * _144){
-  __8 * _143 =(__8 *) _144;
-  Block_cleanup((*(Block *) _143->_142));
+static void __9(void * _146){
+  __8 * _145 =(__8 *) _146;
+  Block_cleanup((*(Block *) _145->_144));
 }
 
-static void __11(void * _149){
-  __10 * _148 =(__10 *) _149;
-  ParsedUnit_close(&((*(ParsedUnit *) _148->_147)));
+static void __11(void * _151){
+  __10 * _150 =(__10 *) _151;
+  ParsedUnit_close(&((*(ParsedUnit *) _150->_149)));
+}
+
+static void __13(void * _155){
+  __12 * _154 =(__12 *) _155;
+  *(*(int * *) _154->_152) =(*(int *) _154->_153);
 }
 

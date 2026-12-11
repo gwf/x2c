@@ -15214,7 +15214,7 @@ __attribute__((noinline, cold)) static void __21513(void){
   __12377 = List_var(__12376);
   __12378 = String_new("lib/buffer.x");
   __12379 = String_var(__12378);
-  __12380 = String_new("5be7b722");
+  __12380 = String_new("a57e1488");
   __12381 = String_var(__12380);
   __12382 = cons(__12381, NULL);
   __12383 = cons(__12379, __12382);
@@ -15537,7 +15537,7 @@ __attribute__((noinline, cold)) static void __21513(void){
   __12700 = cons(__12699, NULL);
   __12701 = cons(__12697, __12700);
   __12702 = List_var(__12701);
-  __12703 = String_new("67bd3873");
+  __12703 = String_new("168c3d3d");
   __12704 = String_var(__12703);
   __12705 = cons(__12704, NULL);
   __12706 = cons(__2203, __12705);
@@ -15725,7 +15725,7 @@ __attribute__((noinline, cold)) static void __21514(void){
   __12885 = cons(__1004, __12884);
   __12886 = String_new("lib/datum.x");
   __12887 = String_var(__12886);
-  __12888 = String_new("100f66cd");
+  __12888 = String_new("78e02067");
   __12889 = String_var(__12888);
   __12890 = cons(__12868, NULL);
   __12891 = cons(__12866, __12890);
@@ -16126,7 +16126,7 @@ __attribute__((noinline, cold)) static void __21514(void){
   __13286 = cons(__1004, __13285);
   __13287 = String_new("lib/ffi.x");
   __13288 = String_var(__13287);
-  __13289 = String_new("8a1c55ad");
+  __13289 = String_new("ccdb1d97");
   __13290 = String_var(__13289);
   __13291 = cons(__12597, __12801);
   __13292 = List_var(__13291);
@@ -17278,7 +17278,7 @@ __attribute__((noinline, cold)) static void __21517(void){
   __14429 = cons(__1004, __14428);
   __14430 = String_new("lib/native-module.x");
   __14431 = String_var(__14430);
-  __14432 = String_new("388f0a50");
+  __14432 = String_new("7979d3b1");
   __14433 = String_var(__14432);
   __14434 = String_new("cwd:./dlfcn.h");
   __14435 = String_var(__14434);
@@ -17636,7 +17636,7 @@ __attribute__((noinline, cold)) static void __21517(void){
   __14787 = List_var(__14786);
   __14788 = String_new("lib/scope/regions.x");
   __14789 = String_var(__14788);
-  __14790 = String_new("57fd6275");
+  __14790 = String_new("3259e661");
   __14791 = String_var(__14790);
   __14792 = cons(__14791, NULL);
   __14793 = cons(__14789, __14792);
@@ -17774,7 +17774,7 @@ __attribute__((noinline, cold)) static void __21518(void){
   __14922 = List_var(__14921);
   __14923 = String_new("lib/string/escape.x");
   __14924 = String_var(__14923);
-  __14925 = String_new("cd6fcafd");
+  __14925 = String_new("9ecd2a40");
   __14926 = String_var(__14925);
   __14927 = cons(__14926, NULL);
   __14928 = cons(__14924, __14927);
@@ -18123,7 +18123,7 @@ __attribute__((noinline, cold)) static void __21518(void){
   __15271 = cons(__12291, __15270);
   __15272 = cons(__12945, __15271);
   __15273 = List_var(__15272);
-  __15274 = String_new("4897f968");
+  __15274 = String_new("c27a27a5");
   __15275 = String_var(__15274);
   __15276 = cons(__15275, NULL);
   __15277 = cons(__15273, __15276);
@@ -19581,7 +19581,7 @@ __attribute__((noinline, cold)) static void __21521(void){
   __16720 = List_var(__16719);
   __16721 = String_new("src/cli/help.x");
   __16722 = String_var(__16721);
-  __16723 = String_new("81b0f3b4");
+  __16723 = String_new("a8501b5d");
   __16724 = String_var(__16723);
   __16725 = cons(__16724, NULL);
   __16726 = cons(__16722, __16725);
@@ -19733,7 +19733,7 @@ __attribute__((noinline, cold)) static void __21521(void){
   __16872 = List_var(__16871);
   __16873 = String_new("src/collect/declarations.x");
   __16874 = String_var(__16873);
-  __16875 = String_new("baa001db");
+  __16875 = String_new("a29fc89e");
   __16876 = String_var(__16875);
   __16877 = cons(__16876, NULL);
   __16878 = cons(__16874, __16877);
@@ -20127,7 +20127,7 @@ __attribute__((noinline, cold)) static void __21522(void){
   __17263 = List_var(__17262);
   __17264 = String_new("src/diagnostics.x");
   __17265 = String_var(__17264);
-  __17266 = String_new("cc2f1a81");
+  __17266 = String_new("90de5d7e");
   __17267 = String_var(__17266);
   __17268 = cons(__17267, NULL);
   __17269 = cons(__17265, __17268);

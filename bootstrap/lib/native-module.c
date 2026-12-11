@@ -537,6 +537,7 @@ void * xmalloc(size_t);
 
 int x2c_image_stamp(String path, String expected, int * descriptors){
   if(! __37) __38();
+  (* descriptors) = 0;
   File input = fopen(path, "rb");
   const File _5 = input;
   {

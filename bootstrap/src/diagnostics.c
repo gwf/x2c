@@ -244,6 +244,7 @@ int Diagnostics_reached_limit(Diagnostics diag){
 
 int diagnostics_write_json(String path){
   if(! __85) __86();
+  if(diagnostics_json >= 0) close(diagnostics_json);
   diagnostics_json = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_APPEND | O_CLOEXEC, 0666);
   return diagnostics_json >= 0;
 }
@@ -298,9 +299,9 @@ String Compiler_text_source(Compiler c, int position, int * offset){
       Var _2 = file;
       Var _3 = origin;
       {
-        int start = Var_int(Var_convert_at(_1, 3453797, ({ static const X2CErrorSite _236 = {.file = "../../src/diagnostics.x",.function = "Compiler_text_source",.line = 131}; & _236; })));
+        int start = Var_int(Var_convert_at(_1, 3453797, ({ static const X2CErrorSite _236 = {.file = "../../src/diagnostics.x",.function = "Compiler_text_source",.line = 132}; & _236; })));
         String file = Var_as_string(_2);
-        int origin = Var_int(Var_convert_at(_3, 3453797, ({ static const X2CErrorSite _237 = {.file = "../../src/diagnostics.x",.function = "Compiler_text_source",.line = 131}; & _237; })));
+        int origin = Var_int(Var_convert_at(_3, 3453797, ({ static const X2CErrorSite _237 = {.file = "../../src/diagnostics.x",.function = "Compiler_text_source",.line = 132}; & _237; })));
         {
           (* offset) = origin + position - start;
           return file;
@@ -333,7 +334,7 @@ _Noreturn void Compiler_report_error(Compiler compiler, Symbol code, String mess
   Compiler_report_problem(compiler, code, message, token, notes);
   Diagnostics diag = compiler -> diagnostics;
   if(compiler -> recovery_depth > 0){
-    static const X2CErrorSite _238 = {.file = "../../src/diagnostics.x",.function = "Compiler_report_error",.line = 151};
+    static const X2CErrorSite _238 = {.file = "../../src/diagnostics.x",.function = "Compiler_report_error",.line = 152};
     x2c_error_raise_n(& _238, 28682226919752, 1, Symbol_var(209659067570), Symbol_var(code));
     __builtin_unreachable();
   }
@@ -441,7 +442,7 @@ String Compiler_macro_local_note(Compiler c, List local){
 static String _expansion_note(Compiler c, String description, String name, List origin){
   String file = _shown_path(c, Var_as_string(List_assoc(origin, Symbol_var(412426))));
   if(String_equal(String_remove_prefix(file, String_join(NULL, cons(String_var(c -> root_dir), cons(String_var(__11), NULL)))), __12)) return NULL;
-  int line = Var_int(Var_convert_at(List_assoc(origin, Symbol_var(805770)), 3453797, ({ static const X2CErrorSite _239 = {.file = "../../src/diagnostics.x",.function = "_expansion_note",.line = 265}; & _239; }))), column = Var_int(Var_convert_at(List_assoc(origin, Symbol_var(233614172)), 3453797, ({ static const X2CErrorSite _240 = {.file = "../../src/diagnostics.x",.function = "_expansion_note",.line = 265}; & _240; })));
+  int line = Var_int(Var_convert_at(List_assoc(origin, Symbol_var(805770)), 3453797, ({ static const X2CErrorSite _239 = {.file = "../../src/diagnostics.x",.function = "_expansion_note",.line = 266}; & _239; }))), column = Var_int(Var_convert_at(List_assoc(origin, Symbol_var(233614172)), 3453797, ({ static const X2CErrorSite _240 = {.file = "../../src/diagnostics.x",.function = "_expansion_note",.line = 266}; & _240; })));
   return String_join(NULL, cons(String_var(description), cons(String_var(__13), cons(String_var(name), cons(String_var(__14), cons(String_var(file), cons(String_var(__15), cons(String_var(int_str(line)), cons(String_var(__15), cons(String_var(int_str(column)), NULL))))))))));
 }
 
@@ -451,7 +452,7 @@ String Compiler_cpp_note(Compiler c, List location){
   if(! __85) __86();
   Tokenizer tokenizer = c -> tokenizer;
   if(! tokenizer || ! Array_truth(tokenizer -> expansions) || ! List_truth(location)) return NULL;
-  int line = Var_int(Var_convert_at(List_assoc(location, Symbol_var(805770)), 3453797, ({ static const X2CErrorSite _241 = {.file = "../../src/diagnostics.x",.function = "Compiler_cpp_note",.line = 276}; & _241; }))), position = Var_int(Var_convert_at(List_assoc(location, Symbol_var(1133019155420)), 3453797, ({ static const X2CErrorSite _242 = {.file = "../../src/diagnostics.x",.function = "Compiler_cpp_note",.line = 276}; & _242; })));
+  int line = Var_int(Var_convert_at(List_assoc(location, Symbol_var(805770)), 3453797, ({ static const X2CErrorSite _241 = {.file = "../../src/diagnostics.x",.function = "Compiler_cpp_note",.line = 277}; & _241; }))), position = Var_int(Var_convert_at(List_assoc(location, Symbol_var(1133019155420)), 3453797, ({ static const X2CErrorSite _242 = {.file = "../../src/diagnostics.x",.function = "Compiler_cpp_note",.line = 277}; & _242; })));
   Token tokens = tokenizer -> tokens;
   {
     List row;
@@ -462,8 +463,8 @@ String Compiler_cpp_note(Compiler c, List location){
       row = Var_list_payload(_21);
       {
         List _101 = row;
-        long first = Var_long_at(List_getindex(_101, 0), ({ static const X2CErrorSite _243 = {.file = "../../src/diagnostics.x",.function = "Compiler_cpp_note",.line = 279}; & _243; }));
-        long end = Var_long_at(List_getindex(_101, 1), ({ static const X2CErrorSite _244 = {.file = "../../src/diagnostics.x",.function = "Compiler_cpp_note",.line = 279}; & _244; }));
+        long first = Var_long_at(List_getindex(_101, 0), ({ static const X2CErrorSite _243 = {.file = "../../src/diagnostics.x",.function = "Compiler_cpp_note",.line = 280}; & _243; }));
+        long end = Var_long_at(List_getindex(_101, 1), ({ static const X2CErrorSite _244 = {.file = "../../src/diagnostics.x",.function = "Compiler_cpp_note",.line = 280}; & _244; }));
         String name = Var_as_string(List_getindex(_101, 2));
         List site = Var_list_payload(List_getindex(_101, 3));
         Token token = tokens + first;
@@ -490,8 +491,8 @@ String Compiler_expanding_macro(Compiler c, Token token){
       row = Var_list_payload(_27);
       {
         List _102 = row;
-        long first = Var_long_at(List_getindex(_102, 0), ({ static const X2CErrorSite _245 = {.file = "../../src/diagnostics.x",.function = "Compiler_expanding_macro",.line = 295}; & _245; }));
-        long end = Var_long_at(List_getindex(_102, 1), ({ static const X2CErrorSite _246 = {.file = "../../src/diagnostics.x",.function = "Compiler_expanding_macro",.line = 295}; & _246; }));
+        long first = Var_long_at(List_getindex(_102, 0), ({ static const X2CErrorSite _245 = {.file = "../../src/diagnostics.x",.function = "Compiler_expanding_macro",.line = 296}; & _245; }));
+        long end = Var_long_at(List_getindex(_102, 1), ({ static const X2CErrorSite _246 = {.file = "../../src/diagnostics.x",.function = "Compiler_expanding_macro",.line = 296}; & _246; }));
         String name = Var_as_string(List_getindex(_102, 2));
         List site = Var_list_payload(List_getindex(_102, 3));
         (void) site;
@@ -508,7 +509,7 @@ String Diagnostics_c_macro_note(String name, List site){
   if(! __85) __86();
   List _103 = site;
   String file = Var_as_string(List_getindex(_103, 0));
-  int line = Var_int(Var_convert_at(List_getindex(_103, 1), 3453797, ({ static const X2CErrorSite _247 = {.file = "../../src/diagnostics.x",.function = "Diagnostics_c_macro_note",.line = 306}; & _247; })));
+  int line = Var_int(Var_convert_at(List_getindex(_103, 1), 3453797, ({ static const X2CErrorSite _247 = {.file = "../../src/diagnostics.x",.function = "Diagnostics_c_macro_note",.line = 307}; & _247; })));
   return String_join(NULL, cons(String_var(__16), cons(String_var(name), cons(String_var(__14), cons(String_var(file), cons(String_var(__15), cons(String_var(int_str(line)), NULL)))))));
 }
 
@@ -525,7 +526,7 @@ String Diagnostics_macro_definition_note(List definition){
   if(! __85) __86();
   List origin = Var_list_payload(List_assoc(definition, Symbol_var(1044986460)));
   String file = Var_as_string(List_assoc(origin, Symbol_var(412426)));
-  int line = Var_int(Var_convert_at(List_assoc(origin, Symbol_var(805770)), 3453797, ({ static const X2CErrorSite _249 = {.file = "../../src/diagnostics.x",.function = "Diagnostics_macro_definition_note",.line = 320}; & _249; }))), column = Var_int(Var_convert_at(List_assoc(origin, Symbol_var(233614172)), 3453797, ({ static const X2CErrorSite _250 = {.file = "../../src/diagnostics.x",.function = "Diagnostics_macro_definition_note",.line = 320}; & _250; })));
+  int line = Var_int(Var_convert_at(List_assoc(origin, Symbol_var(805770)), 3453797, ({ static const X2CErrorSite _249 = {.file = "../../src/diagnostics.x",.function = "Diagnostics_macro_definition_note",.line = 321}; & _249; }))), column = Var_int(Var_convert_at(List_assoc(origin, Symbol_var(233614172)), 3453797, ({ static const X2CErrorSite _250 = {.file = "../../src/diagnostics.x",.function = "Diagnostics_macro_definition_note",.line = 321}; & _250; })));
   return String_join(NULL, cons(String_var(__27), cons(String_var(file), cons(String_var(__15), cons(String_var(int_str(line)), cons(String_var(__15), cons(String_var(int_str(column)), NULL)))))));
 }
 
@@ -540,7 +541,7 @@ List Compiler_origin_location(Compiler compiler, int occurrence){
           Var parent;
           parent = _89;
           {
-            occurrence = Var_int(Var_convert_at(parent, 3453797, ({ static const X2CErrorSite _251 = {.file = "../../src/diagnostics.x",.function = "Compiler_origin_location",.line = 339}; & _251; })));
+            occurrence = Var_int(Var_convert_at(parent, 3453797, ({ static const X2CErrorSite _251 = {.file = "../../src/diagnostics.x",.function = "Compiler_origin_location",.line = 340}; & _251; })));
             continue;
           }
 
@@ -610,10 +611,10 @@ String Compiler_token_source(Compiler c, Token token, int * line){
   List region = _token_region(c, token);
   if(! List_truth(region)) return c -> filename;
   List _123 = region;
-  int start = Var_int(Var_convert_at(List_getindex(_123, 0), 3453797, ({ static const X2CErrorSite _252 = {.file = "../../src/diagnostics.x",.function = "Compiler_token_source",.line = 401}; & _252; })));
-  int text_line = Var_int(Var_convert_at(List_getindex(_123, 1), 3453797, ({ static const X2CErrorSite _253 = {.file = "../../src/diagnostics.x",.function = "Compiler_token_source",.line = 401}; & _253; })));
+  int start = Var_int(Var_convert_at(List_getindex(_123, 0), 3453797, ({ static const X2CErrorSite _252 = {.file = "../../src/diagnostics.x",.function = "Compiler_token_source",.line = 402}; & _252; })));
+  int text_line = Var_int(Var_convert_at(List_getindex(_123, 1), 3453797, ({ static const X2CErrorSite _253 = {.file = "../../src/diagnostics.x",.function = "Compiler_token_source",.line = 402}; & _253; })));
   String file = Var_as_string(List_getindex(_123, 2));
-  int file_line = Var_int(Var_convert_at(List_getindex(_123, 3), 3453797, ({ static const X2CErrorSite _254 = {.file = "../../src/diagnostics.x",.function = "Compiler_token_source",.line = 401}; & _254; })));
+  int file_line = Var_int(Var_convert_at(List_getindex(_123, 3), 3453797, ({ static const X2CErrorSite _254 = {.file = "../../src/diagnostics.x",.function = "Compiler_token_source",.line = 402}; & _254; })));
   if(line)(* line) = file_line + token -> line - text_line;
   return file;
 }
@@ -630,7 +631,7 @@ int Compiler_token_column(Compiler c, Token token){
       Var _28 = text_line;
       Var _29 = before;
       {
-        int text_line = Var_int(Var_convert_at(_28, 3453797, ({ static const X2CErrorSite _255 = {.file = "../../src/diagnostics.x",.function = "Compiler_token_column",.line = 410}; & _255; })));
+        int text_line = Var_int(Var_convert_at(_28, 3453797, ({ static const X2CErrorSite _255 = {.file = "../../src/diagnostics.x",.function = "Compiler_token_column",.line = 411}; & _255; })));
         String before = Var_as_string(_29);
         if(token -> line == text_line) return String_len(before) + token -> col;
       }
@@ -897,7 +898,7 @@ static void _write_heading(Compiler c, Symbol code, Symbol severity, String mess
         }
         );
         fprintf(stderr, "%s: %s: %s\n", x2c_string_text(place), x2c_string_text(kind), x2c_string_text(message));
-        _show_source_context(c, Var_int(Var_convert_at(line, 3453797, ({ static const X2CErrorSite _256 = {.file = "../../src/diagnostics.x",.function = "_write_heading",.line = 597}; & _256; }))), Var_int(Var_convert_at(column, 3453797, ({ static const X2CErrorSite _257 = {.file = "../../src/diagnostics.x",.function = "_write_heading",.line = 597}; & _257; }))), Var_int(Var_convert_at(length, 3453797, ({ static const X2CErrorSite _258 = {.file = "../../src/diagnostics.x",.function = "_write_heading",.line = 597}; & _258; }))), Var_int(Var_convert_at(position, 3453797, ({ static const X2CErrorSite _259 = {.file = "../../src/diagnostics.x",.function = "_write_heading",.line = 597}; & _259; }))));
+        _show_source_context(c, Var_int(Var_convert_at(line, 3453797, ({ static const X2CErrorSite _256 = {.file = "../../src/diagnostics.x",.function = "_write_heading",.line = 598}; & _256; }))), Var_int(Var_convert_at(column, 3453797, ({ static const X2CErrorSite _257 = {.file = "../../src/diagnostics.x",.function = "_write_heading",.line = 598}; & _257; }))), Var_int(Var_convert_at(length, 3453797, ({ static const X2CErrorSite _258 = {.file = "../../src/diagnostics.x",.function = "_write_heading",.line = 598}; & _258; }))), Var_int(Var_convert_at(position, 3453797, ({ static const X2CErrorSite _259 = {.file = "../../src/diagnostics.x",.function = "_write_heading",.line = 598}; & _259; }))));
         return;
       }
 
@@ -924,7 +925,7 @@ static void _show_source_context(Compiler compiler, int line, int column, int le
       Var _51 = text_line;
       Var _52 = before;
       {
-        int text_line = Var_int(Var_convert_at(_51, 3453797, ({ static const X2CErrorSite _260 = {.file = "../../src/diagnostics.x",.function = "_show_source_context",.line = 613}; & _260; })));
+        int text_line = Var_int(Var_convert_at(_51, 3453797, ({ static const X2CErrorSite _260 = {.file = "../../src/diagnostics.x",.function = "_show_source_context",.line = 614}; & _260; })));
         String before = Var_as_string(_52);
         if(line == text_line) if(String_len(before)){
           String shown =({
@@ -973,7 +974,7 @@ static int _text_line(Compiler c, int position){
     int _63 = 0;
     Var _64;
     while(Array_try_next(_62, &(_63), &(_64))){
-      start = Var_int(Var_convert_at(_64, 3453797, ({ static const X2CErrorSite _261 = {.file = "../../src/diagnostics.x",.function = "_text_line",.line = 640}; & _261; })));
+      start = Var_int(Var_convert_at(_64, 3453797, ({ static const X2CErrorSite _261 = {.file = "../../src/diagnostics.x",.function = "_text_line",.line = 641}; & _261; })));
       {
         if(start > position) break;
         line ++;

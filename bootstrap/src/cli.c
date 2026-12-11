@@ -2089,8 +2089,9 @@ static void f4_help____print_help_row(const char * label, const char * descripti
   String rest = String_new(description);
   while(String_len(rest) > room){
     int cut = String_rfind(String_getslice(rest, (-2147483647 - 1), x2c_slice_bound(room + 1), 1), __209);
+    if(cut < 0) cut = room;
     printf("%*s%s\n", column - width, "", x2c_string_text(String_getslice(rest, (-2147483647 - 1), x2c_slice_bound(cut), 1)));
-    rest = String_getslice(rest, x2c_slice_bound(cut + 1), (-2147483647 - 1), 1);
+    rest = String_getslice(rest, x2c_slice_bound(cut +(String_getindex(rest, cut) == ' ')), (-2147483647 - 1), 1);
     width = 0;
   }
   printf("%*s%s\n", column - width, "", x2c_string_text(rest));
