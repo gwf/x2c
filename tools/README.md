@@ -17,6 +17,9 @@ describes its options.
 - `check-install-script.sh` runs `site/public/install.sh` on a local release.
 - `indent-convert` rewrites brace-form x2c in the indentation syntax.
 - `run-make-steps.sh` runs independent `make` targets at the same time.
+- `region-fuzz.py` is an optional fuzzer for the region check. It generates
+  programs, keeps those `--strict-regions` accepts, and runs them against an
+  AddressSanitizer build of the runtime. No gate or `make` target runs it.
 - `sources.sh` lists compiler or runtime entry units.
 - `test-*.py` are offline tests of the Python tools; `make tools-check`
   runs most of them.
