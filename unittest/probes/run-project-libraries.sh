@@ -1,5 +1,5 @@
 #!/bin/sh
-# Optional standalone probe, also run by the CLI boundary suite.
+# Standalone project library probe, run by the CLI boundary suite.
 set -eu
 x2c=${X2C:-"$(cd "$(dirname "$0")/../.." && pwd)/builds/0/x2c"}
 work=$(mktemp -d "${TMPDIR:-/tmp}/x2c-library-plan.XXXXXX")

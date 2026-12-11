@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/region-ffi-handle-escape.x:9:3: region: 'handle' can outlive the region it was allocated in when returned
+    return handle;
+    ^^^^^^
+  note: region opened at line 8
+

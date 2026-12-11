@@ -14,6 +14,7 @@ cat >"$WORK/project/x2c.toml" <<'MANIFEST'
 sources = ["src/main.x"]
 include-dirs = ["include"]
 package-dirs = ["packages"]
+link-flags = ["-Wl,-rpath,/tmp", "-pthread"]
 MANIFEST
 printf 'int main(void) => 0;\n' >"$WORK/project/src/main.x"
 printf 'int test_value(void) => 42;\n' >"$WORK/project/include/value.x"

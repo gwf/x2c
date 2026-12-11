@@ -191,6 +191,7 @@ String x2c_get_executable(void) {
 /** Checks the image bytes before dlopen can run a constructor. Returns one
     for the expected stamp, zero for a mismatch and -1 for no stamp. */
 int x2c_image_stamp(String path, String expected, int &descriptors) {
+  descriptors = 0;
   File input = auto fopen(path, "rb");
   if (!input) File.path_error("x2c_image_stamp", path, errno);
   if (fseek(input, 0, SEEK_END))

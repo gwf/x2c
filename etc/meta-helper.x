@@ -251,7 +251,8 @@ static int _mutates_compiler(String operation) =>
   operation == "Code_register_after_initialization" ||
   operation == "x2c_binding_fresh" || operation == "x2c_binding_for" ||
   operation == "x2c_diagnostic_error_at" ||
-  operation == "Code_call_in_order";
+  operation == "Code_call_in_order" || operation == "Code_convert" ||
+  operation == "Code_func_parameters";
 
 static void _clear_query_cache(void) {
   if (!helper_query_cache || !helper_query_cache.len()) return;

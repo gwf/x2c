@@ -17,7 +17,6 @@
 #include "scan.x"
 
 Buffer Buffer.write_code_point(Buffer out, int point);
-$region.effect(Buffer.write_code_point, %(summary 0 ((0 return))));
 
 // writing escapes
 

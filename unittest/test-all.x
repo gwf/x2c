@@ -32,6 +32,7 @@ void tokenizer_suite(void);
 void list_suite(void);
 void symbol_suite(void);
 void symbolset_suite(void);
+void set_suite(void);
 void atom_suite(void);
 void buffer_suite(void);
 void match_suite(void);
@@ -102,6 +103,7 @@ int main(int argc, char **argv) {
   $test.suite(list_suite);
   $test.suite(symbol_suite);
   $test.suite(symbolset_suite);
+  $test.suite(set_suite);
   $test.suite(atom_suite);
   $test.suite(exception_suite);
   $test.suite(error_suite);

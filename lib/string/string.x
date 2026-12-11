@@ -78,6 +78,8 @@ module {
 }
 
 $region.effect(String.malloc, %(alloc pool));
+$region.effect(String.intern_free, %(free pool));
+$region.effect(String.free, %(free));
 $region.effect(String.new_len, %(alloc pool));
 $region.effect(String.new_fill, %(alloc pool));
 $region.effect(String.printf, %(alloc pool));

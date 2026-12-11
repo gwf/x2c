@@ -102,6 +102,7 @@ int Diagnostics.reached_limit(Diagnostics diag) {
     opened.
 */
 int diagnostics_write_json(String path) {
+  if (diagnostics_json >= 0) close(diagnostics_json);
   diagnostics_json =
     open(path, O_WRONLY | O_CREAT | O_TRUNC | O_APPEND | O_CLOEXEC, 0666);
   return diagnostics_json >= 0;

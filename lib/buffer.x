@@ -349,6 +349,7 @@ void Buffer.free(Buffer buf) {
 
 $region.effect(Buffer.new, %(alloc));
 $region.effect(Buffer.free, %(free));
+$region.effect(Buffer.str_free, %(free pool));
 $region.effect(Buffer.move_to, %(move));
 $region.effect(Buffer.reserve, %(summary 0 ((0 return))));
 $region.effect(Buffer.clear, %(summary 0 ((0 return))));

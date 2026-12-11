@@ -416,8 +416,9 @@ passed six repeated nested-Make probes, and help output remains byte-identical.
   still cannot run at compile time; C2 below would remove that limit:
   - C2: the meta build runs a same-unit `meta static` function by staging
     the group so far in process, as `bind_meta_group` does for a session.
-    Nothing is deferred and the parse is complete. This depends on
-    `X2C_NATIVE_MODULES` and changes the project meta build's design.
+    Nothing is deferred and the parse is complete. Native modules now exist,
+    but running a same-unit function from the incomplete project meta group
+    still requires a separate project meta build change.
 
 - `import-package-export-order` and its `packages/ordered/` sources were
   removed. They checked that package packs install in include-walk order by

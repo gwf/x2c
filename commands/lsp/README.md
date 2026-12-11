@@ -62,6 +62,10 @@ Native CPP modes require disk sources and omit overlay fixes.
 Run `commands/lsp/tests/run.sh` after building the command for the framed
 protocol smoke test. `make commands-check` includes that test.
 
+For optional installed-command checks, run
+`python3 commands/lsp/tests/installed.py "$PWD"` from the checkout root.
+This checks the installed LSP command separately from `make commands-check`.
+
 For optional applied-rename checks, run
 `python3 commands/lsp/tests/rename.py "$PWD"`. The checks compile and run
 programs after applying the returned WorkspaceEdits. They are separate from
