@@ -41,12 +41,12 @@
         "to": "native/lib/libwebgpu_dawn.a"
       },
       {
-        "from": "{package}/builds/libgpu-platform.a",
-        "to": "builds/libgpu-platform.a"
+        "from": "{package}/builds/libgpu-native.a",
+        "to": "builds/libgpu-native.a"
       }
     ],
     "native_args": [
-      "{package}/builds/libgpu-platform.a",
+      "{package}/builds/libgpu-native.a",
       "{package}/native/lib/libwebgpu_dawn.a",
       "--c-include-dir",
       "{package}/native/include",
