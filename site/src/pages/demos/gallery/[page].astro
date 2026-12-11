@@ -78,7 +78,7 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
         </div>
         <div class="actions">
           <button type="button" data-reset>Reset</button>
-          <a href={app} target="_blank" rel="noopener">Open in its own window</a>
+          <a href={app} data-open-window target="_blank" rel="noopener">Open in its own window</a>
         </div>
       </div>
       <div class="stage" data-view="both" data-width="full" data-theme="light">
@@ -112,6 +112,7 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
   const stage = document.querySelector<HTMLElement>(".stage")!;
   const frame = stage.querySelector("iframe")!;
   const app = new URL(frame.src);
+  const openWindow = document.querySelector<HTMLAnchorElement>("[data-open-window]")!;
 
   // A group's buttons set one attribute of the stage, and the pressed one
   // shows which value it has.
@@ -130,6 +131,7 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
       choose("theme", button.dataset.theme!);
       app.searchParams.set("theme", button.dataset.theme!);
       frame.src = app.href;
+      openWindow.href = app.href;
     });
 
   document.querySelector("[data-reset]")!.addEventListener("click", () => {

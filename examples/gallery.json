@@ -41,6 +41,10 @@
   },
   {
     "slide": "magic-01-macros.md",
+    "example": "magic/templates"
+  },
+  {
+    "slide": "magic-01-json-macros.md",
     "example": "magic/macros"
   },
   {
@@ -174,8 +178,12 @@
   },
   {
     "slide": "power-refresh-channels.md",
-    "example": "power/channels",
+    "example": "power/tasks",
     "optional": false
+  },
+  {
+    "slide": "power-refresh-thread-channels.md",
+    "example": "power/channels"
   },
   {
     "slide": "magic-refresh-fields.md",

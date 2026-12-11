@@ -1,12 +1,12 @@
 ---
-slug: channels
+slug: tasks
 aliases: [threads]
 section: power
 home: true
 order: 7
 tab: channels
 title: Concurrently yours.
-completeExample: tours/language/threads
+completeExample: power/tasks
 ---
 
 ```x2c

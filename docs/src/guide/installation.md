@@ -183,9 +183,11 @@ An installed prefix and a source checkout share one layout, the x2c home:
 ```text
 <home>/bin/x2c           the compiler (in a checkout, the bootstrap
                          compiler until `make build-install`)
+<home>/bin/x2c-app-package  application packaging command
 <home>/include/x2c/      runtime sources and generated headers
 <home>/lib/              the runtime archive and unit interfaces
 <home>/etc/              compiler prelude and runtime Lisp assets
+<home>/etc/app-support.js  browser application support
 <home>/libexec/x2c/      external commands (installed prefix)
 <home>/packages/         installed packages, one directory each
 <home>/examples/         runnable examples (installed prefix)
@@ -238,7 +240,7 @@ x2c-app-package web-zip builds/web builds/licenses builds/dist/editor-web.zip
 
 The tool also builds Debian packages and stages a tagged web build and
 native downloads in a GitHub Pages checkout for review. See the
-[manifest and command reference](https://github.com/gwf/x2c/blob/dev/tools/app-package/README.md).
+[manifest and command reference](https://github.com/gwf/x2c/blob/main/tools/app-package/README.md).
 A web host can copy `etc/app-support.js` from the installed prefix and call
 `showAppFailure(element, appIdentity, message, error)` when its module
 fails to load or aborts. The user can copy the report or select it manually.

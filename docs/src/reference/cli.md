@@ -6,10 +6,10 @@ lists every command the compiler has. An installed compiler has `translate`,
 `build`, `run`, `new`, `script`, `env`, `install`, `remove`, `list`, `help`,
 `bind`, `graph`, `lint`, `lsp`, `package`, `repl`, `test`, and `update`.
 The driver runs `build`, `run`, and `script` through `x2c-build`. It runs
-`install`, `remove`, `list`, and `package` through `x2c-package`.
-The other [external commands](#commands) each use a program named
-`x2c-<command>`. These are `bind`, `graph`, `lint`, `lsp`, `new`, `repl`,
-`test`, and `update`.
+`install`, `remove`, `list`, and `package` through `x2c-package`. `new`
+uses driver option parsing before invoking `x2c-new`. The other
+[external commands](#commands) each use a program named `x2c-<command>`:
+`bind`, `graph`, `lint`, `lsp`, `repl`, `test`, and `update`.
 
 This chapter has these sections:
 
@@ -55,47 +55,6 @@ x2c build --help
 x2c run --help
 x2c script --help
 ```
-
-## Compiler updates
-
-`install`, `remove`, and `list` manage packages. `update` manages an official
-compiler installation:
-
-```sh
-x2c update
-x2c update --version 0.16.3
-```
-
-The command's check option reports the installed and available versions
-without changing the installation or downloading a compiler archive.
-`x2c help update` lists that option, and
-[Install a release](../guide/installation.md#install-a-release) shows it.
-Ordinary updates install only a newer version. An explicit version can
-select an older release deliberately.
-The target is the invoked executable's installation, not `X2C_HOME`, the
-working directory, or another executable on `PATH`. The recorded release
-source supplies update metadata; ambient installer variables do not change it.
-Candidate installations pinned to a staging tag require their release
-installer to select another candidate; a version number alone does not select
-candidate bytes. A successful check returns 0 whether an update is available
-or not. Errors return 1 and invalid options return 2.
-
-Source installations report the `make install` command for their checkout.
-Unknown-origin installations require an explicit reinstall to establish their
-origin. A release update does not switch a source installation to releases.
-
-Stop builds and other installation work before updating. Native packages built
-for a different compiler version block replacement; remove those packages with
-`x2c remove`, update, and reinstall compatible packages. Source packages are
-retained. Unrelated files outside `packages/` also block release replacement.
-Move those files outside the prefix before retrying.
-
-The installer stages and checks the replacement before changing the prefix.
-It excludes concurrent installers and restores the old prefix after a handled
-replacement failure. An unhandled interruption can leave a backup and a lock;
-the next attempt reports recovery instructions. Do not delete those files
-before restoring the installation. Replacement is not atomic for concurrent
-compilation, and there is no retained-version rollback command.
 
 ## Translate to C
 
@@ -513,7 +472,8 @@ to load a compile-time module.
 `--c-system-dir`, and `--package-dir`; the C compiler and linker options of
 `run`; and `-j`, `--source-map`, `--no-source-map`, `--rebuild`, `--clean`, `-v`, `-###`,
 `--plain`, `--color`, `--debug`, `--strict-regions`, `--max-errors`, and
-`--diagnostics-file`. `x2c help script` lists them. It does not read a project manifest.
+`--diagnostics-file`, and `--meta-cc`. `x2c help script` lists them.
+It does not read a project manifest.
 
 A successful build prints nothing, so the program's output is all that
 appears; build diagnostics still print, and a failed build exits with its
@@ -791,6 +751,47 @@ installed a dependency does not hold it while the program runs.
 
 A project manifest can pin packages instead of installing them by hand; see
 [pinned packages](#pinned-packages).
+
+## Compiler updates
+
+`install`, `remove`, and `list` manage packages. `update` manages an official
+compiler installation:
+
+```sh
+x2c update
+x2c update --version 0.16.3
+```
+
+The command's check option reports the installed and available versions
+without changing the installation or downloading a compiler archive.
+`x2c help update` lists that option, and
+[Install a release](../guide/installation.md#install-a-release) shows it.
+Ordinary updates install only a newer version. An explicit version can
+select an older release deliberately.
+The target is the invoked executable's installation, not `X2C_HOME`, the
+working directory, or another executable on `PATH`. The recorded release
+source supplies update metadata; ambient installer variables do not change it.
+Candidate installations pinned to a staging tag require their release
+installer to select another candidate; a version number alone does not select
+candidate bytes. A successful check returns 0 whether an update is available
+or not. Errors return 1 and invalid options return 2.
+
+Source installations report the `make install` command for their checkout.
+Unknown-origin installations require an explicit reinstall to establish their
+origin. A release update does not switch a source installation to releases.
+
+Stop builds and other installation work before updating. Native packages built
+for a different compiler version block replacement; remove those packages with
+`x2c remove`, update, and reinstall compatible packages. Source packages are
+retained. Unrelated files outside `packages/` also block release replacement.
+Move those files outside the prefix before retrying.
+
+The installer stages and checks the replacement before changing the prefix.
+It excludes concurrent installers and restores the old prefix after a handled
+replacement failure. An unhandled interruption can leave a backup and a lock;
+the next attempt reports recovery instructions. Do not delete those files
+before restoring the installation. Replacement is not atomic for concurrent
+compilation, and there is no retained-version rollback command.
 
 ## Environment
 

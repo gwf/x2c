@@ -584,9 +584,19 @@ in the loaded module are available by name to the document.
   no bidirectional text.
 - A program draws from one thread. The package keeps one unlocked table,
   shared by every `Ui`, of the arrays it builds for Lists of Strings.
-- The package applies `table-row-state`, `slanted-text`, and
-  `hover-help` patches to CUI. The browser also has an OpenGL ES patch.
+- The package applies nine CUI patches: `table-row-state`, `slanted-text`,
+  `hover-help`, `edit-commands`, `cut-transfer`, `frameless-cocoa`,
+  `web-clipboard`, `external-present`, and `web-opengl-es`.
   An upstream upgrade must revalidate them; `PROFILE.md` records the profile.
+
+`AppMenu` adds native About and Edit menus, browser clipboard actions, and
+context menus. Call `menu.presenting()` before handling a custom pointer
+event under an open menu. See the
+[package example](https://github.com/gwf/x2c/blob/main/packages/x2cui/README.md#standard-application-menus).
+On supported resizable Cocoa windows, `app.set_frameless(true)` removes the
+title bar and returns whether the change succeeded. The experimental
+[gpu/cui presenter](https://github.com/gwf/x2c/blob/main/packages/gpu/cui/README.md)
+draws CUI over a WebGPU scene from the same checkout.
 
 ## Where to go next
 

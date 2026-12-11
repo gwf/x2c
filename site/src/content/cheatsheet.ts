@@ -1,6 +1,7 @@
 // The one-page cheatsheet: three columns of sections, each a table of
 // [code, note] rows. A column groups sections whose code lines have similar
-// lengths, because its notes all start at the end of its longest code line. Notes may mark inline code with backticks. In code,
+// lengths, because its notes start at the end of its longest code line.
+// Notes may mark inline code with backticks. In code,
 // `...` stands for code the reader supplies.
 
 export interface Section {

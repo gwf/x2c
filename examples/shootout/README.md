@@ -299,5 +299,5 @@ provenance hash and run ID describe one measurement.
 Historical reports and experiments remain in
 [Git history](https://github.com/gwf/x2c/blob/a9aeff5b843878fd102b31402a522d2f0a1d2d6c/examples/shootout/results/README.md).
 Only the current snapshot is retained in the live tree. The
-[website integration guide](../../site/BENCHMARKS.md) describes using the
-snapshot in a future page.
+[website integration guide](../../site/BENCHMARKS.md) describes how the
+published page uses the snapshot.

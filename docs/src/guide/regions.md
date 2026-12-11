@@ -13,7 +13,7 @@ pointer whose target the compiler cannot identify, including a pointer that
 a called function stores into for the caller.
 
 A region is an `auto` block, a `Scope.open` and `Scope.close` pair, a
-`auto (&slot)` push, a `Pool.open` bracket, a local with a deferred release, the
+an `auto (&slot)` push, a `Pool.open` bracket, a local with a deferred release, the
 storage of a `Scope` local that `Scope.destroy` ends, or the function's own
 locals and parameters, whose storage ends when the function returns.
 The compiler checks these forms before it lowers them, so a region is the call

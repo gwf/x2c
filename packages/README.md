@@ -9,8 +9,10 @@ Releases publish prebuilt bundles for PCRE2, yyjson, libcurl, termbox2,
 libuv, and BLIS on macOS (arm64, x86_64) and Linux (arm64, x86_64), and for
 torch on macOS arm64 and Linux x86_64. Autodiff and the
 [greet](../examples/packages/greet/) example are published as source
-packages. SQLite, raylib, x2cui, and file_store have no release bundle; build them from
-this checkout. [The package index](https://x2c-lang.dev/packages/index.txt) lists
+packages. SQLite and raylib have no release bundle. Experimental `x2cui`,
+`file_store`, and `gpu` are checkout-only; build them from this checkout.
+`gpu/cui` combines the GPU and x2cui presenters.
+[The package index](https://x2c-lang.dev/packages/index.txt) lists
 each release's archives, and `x2c install <name>` installs one.
 
 | Package | What it provides |
@@ -27,6 +29,8 @@ each release's archives, and `x2c install <name>` installs one.
 | [torch](torch/README.md) | Tensors, autograd, modules, optimizers, checkpoints, and TorchScript over libtorch |
 | [file_store](file_store/README.md) | Named byte files with conditional native and IndexedDB saves; built from a checkout |
 | [x2cui](x2cui/README.md) | Windows and drawn UI components over CUI; built from a checkout on macOS and Linux |
+| [gpu](gpu/README.md) | Experimental native and WebGPU rendering; built from a checkout |
+| [gpu/cui](gpu/cui/README.md) | Experimental GPU presenter for x2cui; built from a checkout |
 
 torch links libtorch dynamically, so its programs are not self-contained;
 its README explains the required runtime libraries.
