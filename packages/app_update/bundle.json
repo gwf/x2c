@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "app_update",
+  "sources": ["src"],
+  "distribution": {
+    "copies": [
+      {"from": "{package}/include", "to": "include"},
+      {"from": "{package}/builds/libapp_update_support.a", "to": "native/lib/libapp_update_support.a"}
+    ],
+    "native_args": ["{package}/native/lib/libapp_update_support.a"]
+  }
+}

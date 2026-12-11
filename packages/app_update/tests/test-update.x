@@ -1,0 +1,42 @@
+import "app_update" with AppUpdate;
+#include <unistd.h>
+
+static Symbol finish(AppUpdate update) {
+  for (int i = 0; i < 1500; i++) {
+    Symbol state = update.phase();
+    if (state != <checking> && state != <installing>) return state;
+    usleep(10000);
+  }
+  return <timeout>;
+}
+
+static bool expect(AppUpdate update, Symbol actual, Symbol expected) {
+  if (actual == expected) return true;
+  fprintf(stderr, "Unexpected phase: %s\n", update.message() ? update.message() : "(no message)");
+  return false;
+}
+
+int main(int argc, char **argv) {
+  if (argc != 3) return 2;
+  auto AppUpdate update = AppUpdate.new("org.example.probe", "probe", String.new(argv[1]),
+          "1.10", "4", "1111111111111111111111111111111111111111");
+  update.install();
+  if (!expect(update, update.phase(), <idle>)) return 1;
+  update.check();
+  update.check();
+  String scenario = String.new(argv[2]);
+  if (scenario == "close-during-check") return 0;
+  if (scenario == "current" || scenario == "older" || scenario == "older-build")
+    return !expect(update, finish(update), <current>);
+  if (scenario == "available" || scenario == "refresh" || scenario == "higher-build")
+    return !expect(update, finish(update), <available>);
+  if (scenario == "tampered" || scenario == "download-redirect") {
+    if (!expect(update, finish(update), <available>)) return 1;
+    update.install();
+    if (!expect(update, finish(update), <failed>)) return 1;
+    if (scenario == "tampered" && !strstr(update.message(), "SHA-256")) return 1;
+  } else if (!expect(update, finish(update), <failed>)) return 1;
+  update.check();
+  return !expect(update, finish(update), scenario == "tampered" || scenario == "download-redirect"
+      ? <available> : <failed>);
+}
