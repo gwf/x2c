@@ -83,6 +83,9 @@ $(STAGED)/builds/gpu.native.rsp: $(PACKAGE_ARCHIVE) $(PACKAGE_RESPONSE) src/gpu-
 builds/discs-shader.c: examples/discs.wgsl tools/embed-wgsl | builds
 	tools/embed-wgsl discs_shader $< > $@
 
+builds/kernel-oracle-shader.c: tests/kernel-oracle.wgsl tools/embed-wgsl | builds
+	tools/embed-wgsl kernel_oracle_shader $< > $@
+
 builds/shapes-shader.c: src/shapes.wgsl tools/embed-wgsl | builds
 	tools/embed-wgsl gpu_shapes_wgsl $< > $@
 
@@ -104,6 +107,14 @@ check-offscreen: builds/discs-offscreen builds/scatter-offscreen
 builds/offscreen-mac.o: tests/offscreen-mac.m $(STAGED)/builds/gpu.native.rsp
 	$(CC) -fobjc-arc -I src -I "$(STAGED)/native/include" -c $< -o $@
 
+builds/kernel-oracle-offscreen: tests/kernel-oracle.x tests/kernel-oracle-shader.h builds/kernel-oracle-shader.c builds/offscreen-mac.o
+	$(X2C) build -O2 --package-dir $(dir $(STAGED)) --c-include-dir tests \
+	  --build-dir builds/native-kernel-oracle --output $@ $< builds/kernel-oracle-shader.c builds/offscreen-mac.o
+
+builds/kernel-%-offscreen: tests/kernel-%.x builds/offscreen-mac.o $(STAGED)/builds/gpu.native.rsp
+	$(X2C) build -O2 --package-dir $(dir $(STAGED)) \
+	  --build-dir builds/native-kernel-$* --output $@ $< builds/offscreen-mac.o
+
 builds/discs-offscreen: examples/discs.x examples/discs-shader.h builds/discs-shader.c builds/offscreen-mac.o
 	$(X2C) build -O2 --package-dir $(dir $(STAGED)) --c-include-dir examples \
 	  --build-dir builds/native-discs-offscreen --output $@ $< builds/discs-shader.c builds/offscreen-mac.o
@@ -120,10 +131,10 @@ builds/web/libgpu.a: builds/gpu.c builds/shapes-shader.c src/gpu-core.c src/gpu-
 	$(X2C) build --kind static-library $(WASM_FLAGS) --c-include-dir src \
 	  --build-dir builds/wasm-package --output $@ builds/gpu.c builds/shapes-shader.c src/gpu-core.c web/gpu-web.c
 
-$(WEB_STAGED)/builds/gpu.native.rsp: builds/web/libgpu.a src/gpu-host.h src/gpu-raw.h
+$(WEB_STAGED)/builds/gpu.native.rsp: builds/web/libgpu.a src/gpu-host.h src/gpu-raw.h src/kernel-macros.x builds/gpu.module
 	mkdir -p $(WEB_STAGED)/src $(WEB_STAGED)/builds
-	cp src/gpu.x src/gpu-host.h src/gpu-raw.h $(WEB_STAGED)/src/
-	cp builds/gpu.h builds/gpu.xi builds/web/libgpu.a $(WEB_STAGED)/builds/
+	cp src/gpu.x src/kernel-macros.x src/gpu-host.h src/gpu-raw.h $(WEB_STAGED)/src/
+	cp builds/gpu.h builds/gpu.xi builds/kernel-macros.xi builds/gpu.module builds/web/libgpu.a $(WEB_STAGED)/builds/
 	mkdir -p $(WEB_STAGED)/src/webgpu
 	cp $(WEB_PORT)/webgpu/include/webgpu/webgpu.h $(WEB_STAGED)/src/webgpu/
 	touch $@
@@ -131,6 +142,34 @@ $(WEB_STAGED)/builds/gpu.native.rsp: builds/web/libgpu.a src/gpu-host.h src/gpu-
 builds/web/libdiscs.a: examples/discs.x examples/discs-shader.h builds/discs-shader.c $(WEB_STAGED)/builds/gpu.native.rsp
 	$(X2C) build --kind static-library $(WASM_FLAGS) --package-dir $(dir $(WEB_STAGED)) \
 	  --c-include-dir examples --build-dir builds/wasm-demo --output $@ examples/discs.x builds/discs-shader.c
+
+builds/web/libkernel-oracle.a: tests/kernel-oracle.x tests/kernel-oracle-shader.h builds/kernel-oracle-shader.c $(WEB_STAGED)/builds/gpu.native.rsp
+	$(X2C) build --kind static-library $(WASM_FLAGS) --package-dir $(dir $(WEB_STAGED)) \
+	  --c-include-dir tests --build-dir builds/wasm-kernel-oracle --output $@ tests/kernel-oracle.x builds/kernel-oracle-shader.c
+
+builds/web/kernel-oracle.js: builds/web/libkernel-oracle.a $(WEB_STAGED)/builds/gpu.native.rsp $(WASM_RUNTIME) Makefile
+	$(WASM) -sDEFAULT_TO_CXX -O2 $< $(WEB_STAGED)/builds/libgpu.a -Wl,--whole-archive $(WASM_RUNTIME) \
+	  -Wl,--no-whole-archive -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=web \
+	  -sALLOW_MEMORY_GROWTH=1 -o $@
+
+builds/web/kernel-oracle.html: tests/kernel-oracle.html
+	mkdir -p $(@D)
+	cp $< $@
+
+builds/web/libkernel-%.a: tests/kernel-%.x $(WEB_STAGED)/builds/gpu.native.rsp
+	$(X2C) build --kind static-library $(WASM_FLAGS) --package-dir $(dir $(WEB_STAGED)) \
+	  --build-dir builds/wasm-kernel-$* --output $@ $<
+
+builds/web/kernel-%.js: builds/web/libkernel-%.a $(WEB_STAGED)/builds/gpu.native.rsp $(WASM_RUNTIME) Makefile
+	$(WASM) -sDEFAULT_TO_CXX -O2 $< $(WEB_STAGED)/builds/libgpu.a -Wl,--whole-archive $(WASM_RUNTIME) \
+	  -Wl,--no-whole-archive -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=web \
+	  -sALLOW_MEMORY_GROWTH=1 -o $@
+
+builds/web/kernel-%.html: tests/kernel-oracle.html Makefile
+	mkdir -p $(@D)
+	name=$$(printf '%s' '$*' | tr '[:lower:]' '[:upper:]'); \
+	  sed -e 's/kernel-oracle.js/kernel-$*.js/' \
+	      -e "s/ORACLE /$$name /" $< > $@
 
 builds/web/discs.js: builds/web/libdiscs.a $(WEB_STAGED)/builds/gpu.native.rsp $(WASM_RUNTIME) Makefile
 	$(WASM) -sDEFAULT_TO_CXX -O2 $< $(WEB_STAGED)/builds/libgpu.a -Wl,--whole-archive $(WASM_RUNTIME) \

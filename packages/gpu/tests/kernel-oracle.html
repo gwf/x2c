@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>GPU kernel oracle</title>
+<canvas id="gpu" width="64" height="64"></canvas>
+<pre id="result">PENDING</pre>
+<script type="module">
+  import start from "./kernel-oracle.js";
+  const result = document.querySelector("#result");
+  const print = text => {
+    if (text.startsWith("ORACLE ")) result.textContent = text;
+    console.log(text);
+  };
+  try {
+    await start({
+      arguments: location.search.includes("plant") ? ["--plant"] : [],
+      print,
+      printErr: text => { result.textContent = text; console.error(text); }
+    });
+  } catch (error) {
+    result.textContent = String(error);
+    console.error(error);
+  }
+</script>
+</html>

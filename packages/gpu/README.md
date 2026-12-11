@@ -52,6 +52,42 @@ archive and compile the same application and embedded shader.
   read. The callback can use the returned bytes until it returns. Animation
   needs no readback.
 
+## Experimental compute kernels
+
+`$gpu.kernel()` keeps an ordinary x2c function for CPU calls and emits
+`NAME_shader()`, `NAME_compute(gpu)`, and
+`NAME_dispatch(gpu, compute, buffer, params)`. The shader text is generated
+while x2c compiles the application. No shader file or embedding rule is
+needed. See [the scalar example](tests/kernel-generated.x) and the
+[struct example](tests/kernel-struct.x). Hand-written WGSL and the existing
+`Gpu` methods remain available.
+
+The current decorator accepts a `static void NAME(unsigned index, Params p,
+Storage *values)` function. `Params` has exactly four scalar fields, each
+`float` or `uint32_t`, with a final `uint32_t count`. The generated dispatch
+packs those fields into four 32-bit words in declaration order. It therefore
+does not need a padding member in the x2c struct. The storage element is
+`float`, a two- or four-component float vector, `float[4]`, or a struct of
+one to four 32-bit scalar fields. Each invocation accesses its own storage
+element; component access uses literal indices 0 through 3. The dispatch
+uses 64 threads per workgroup and skips indices at or above `count`.
+
+The body accepts initialized scalar locals (`float`, `unsigned`, `int`, or
+`bool`), scalar literals and field/index reads, `+`, `-`, `*`, `/`, comparisons,
+assignment, `+=`, `-=`, `++`, `--`, `if`/`else`, and `for` loops with a scalar
+initializer. A call can inline an earlier decorated kernel in the same source
+file when all three parameter names match. The decorator rejects other syntax
+at a source location. In particular, casts, library calls, global variables,
+other buffer indices, arbitrary array bounds, and general vector operations
+are outside this prototype.
+
+The optional offscreen and browser examples compare GPU readback against the
+ordinary CPU function. Run `make builds/kernel-generated-offscreen` or
+`make builds/web/kernel-generated.js builds/web/kernel-generated.html` in
+this package. `tools/random-kernels.py` builds twelve seeded scalar cases
+for both targets after the native and Wasm package stages exist; its browser
+pages are placed in `builds/web/random` for headless Chrome testing.
+
 ## Install the package
 
 Use an x2c installation built from the same revision as the package.

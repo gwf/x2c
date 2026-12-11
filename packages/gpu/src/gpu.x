@@ -9,6 +9,14 @@ typedef GpuFrame Frame;
 typedef GpuTexture *Texture;
 typedef GpuView View2D;
 
+meta native List gpu_kernel_support(List function);
+
+/** Preserves the CPU function and adds NAME_shader, NAME_compute, and NAME_dispatch. */
+macro Decorator $gpu.kernel(Unit $function) {
+  $function
+  @gpu_kernel_support($function)
+}
+
 int Gpu.run(const char *title, GpuSetup setup, GpuDraw draw) =>
   gpu_run(title, setup, draw);
 

@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 
 typedef struct GpuContext GpuContext;
 typedef struct GpuTexture GpuTexture;
