@@ -143,7 +143,7 @@ if (!runtime.is_file())
 if (!runtime.is_file())
   runtime = compiler.dirname().dirname().join("bootstrap/lib/libx2c.a");
 Var toolchain = (Var) {0};
-if (prefix) {
+if (prefix && *prefix) {
   Path receipt = Path.dirname(prefix).join("receipt.json");
   if (receipt.is_file()) toolchain = Json.read_file(receipt)["identity"];
 }

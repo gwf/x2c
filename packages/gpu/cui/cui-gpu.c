@@ -26,6 +26,7 @@ static WGPUStringView str(const char *text) {
 
 static void update_texture(void *user, cui_texture handle, int x, int y, int w, int h,
                            const void *pixels, int stride) {
+    if (w <= 0 || h <= 0) return;
     GpuCui *cui = user;
     CuiTexture *t = (CuiTexture *)handle;
     WGPUTexelCopyTextureInfo target = WGPU_TEXEL_COPY_TEXTURE_INFO_INIT;
@@ -60,6 +61,7 @@ static WGPUBindGroup bind_texture(GpuCui *cui, WGPUTextureView view, bool premul
 
 static cui_texture create_texture(void *user, int w, int h, cui_texture_format format,
                                   const void *pixels) {
+    if (w <= 0 || h <= 0) return 0;
     GpuCui *cui = user;
     CuiTexture *t = malloc(sizeof *t);
     if (!t) return 0;
@@ -68,10 +70,24 @@ static cui_texture create_texture(void *user, int w, int h, cui_texture_format f
     desc.usage = WGPUTextureUsage_TextureBinding | WGPUTextureUsage_CopyDst;
     desc.format = format == CUI_TEXTURE_R8 ? WGPUTextureFormat_R8Unorm : WGPUTextureFormat_RGBA8Unorm;
     t->texture = wgpuDeviceCreateTexture(gpu_device(cui->gpu), &desc);
+    if (!t->texture) {
+        free(t);
+        return 0;
+    }
     t->channels = format;
     WGPUTextureView view = wgpuTextureCreateView(t->texture, NULL);
+    if (!view) {
+        wgpuTextureRelease(t->texture);
+        free(t);
+        return 0;
+    }
     t->binding = bind_texture(cui, view, false);
     wgpuTextureViewRelease(view);
+    if (!t->binding) {
+        wgpuTextureRelease(t->texture);
+        free(t);
+        return 0;
+    }
     if (pixels) update_texture(user, (cui_texture)t, 0, 0, w, h, pixels, w * t->channels);
     return (cui_texture)t;
 }
@@ -80,7 +96,7 @@ static void destroy_texture(void *user, cui_texture handle) {
     (void)user;
     CuiTexture *t = (CuiTexture *)handle;
     if (!t) return;
-    wgpuBindGroupRelease(t->binding);
+    if (t->binding) wgpuBindGroupRelease(t->binding);
     if (t->texture) wgpuTextureRelease(t->texture);
     free(t);
 }
@@ -96,7 +112,7 @@ static void upload(GpuCui *cui, WGPUBuffer *out, size_t *capacity,
                    const void *data, size_t size, WGPUBufferUsage usage) {
     if (size > *capacity) {
         if (*out) wgpuBufferRelease(*out);
-        *capacity = size + size / 2;
+        *capacity = (size + size / 2 + 3) & ~(size_t)3;
         *out = buffer(cui, *capacity, usage);
     }
     wgpuQueueWriteBuffer(gpu_queue(cui->gpu), *out, 0, data, size);
@@ -108,6 +124,7 @@ static WGPURenderPipeline pipeline(GpuContext *gpu) {
     WGPUShaderModuleDescriptor shader_desc = WGPU_SHADER_MODULE_DESCRIPTOR_INIT;
     shader_desc.nextInChain = &source.chain;
     WGPUShaderModule shader = wgpuDeviceCreateShaderModule(gpu_device(gpu), &shader_desc);
+    if (!shader) return NULL;
     static const WGPUVertexFormat formats[] = {
         WGPUVertexFormat_Float32x2, WGPUVertexFormat_Float32x2, WGPUVertexFormat_Float32x2,
         WGPUVertexFormat_Float32x2, WGPUVertexFormat_Float32x4, WGPUVertexFormat_Float32x2,
@@ -156,6 +173,10 @@ GpuCui *gpu_cui_create(GpuContext *gpu) {
     if (!cui) return NULL;
     cui->gpu = gpu;
     cui->pipeline = pipeline(gpu);
+    if (!cui->pipeline) {
+        free(cui);
+        return NULL;
+    }
     WGPUSamplerDescriptor sampler = WGPU_SAMPLER_DESCRIPTOR_INIT;
     sampler.magFilter = sampler.minFilter = WGPUFilterMode_Linear;
     cui->sampler = wgpuDeviceCreateSampler(gpu_device(gpu), &sampler);
@@ -175,6 +196,10 @@ GpuCui *gpu_cui_create(GpuContext *gpu) {
     }
     const uint32_t white = 0xffffffffu;
     cui->white = create_texture(cui, 1, 1, CUI_TEXTURE_RGBA8, &white);
+    if (!cui->white) {
+        gpu_cui_destroy(cui);
+        return NULL;
+    }
     return cui;
 }
 
@@ -231,15 +256,16 @@ void gpu_cui_draw(GpuCui *cui, const cui_draw_data *data, bool over_scene) {
 }
 
 void gpu_cui_destroy(GpuCui *cui) {
+    if (!cui) return;
     destroy_texture(cui, cui->white);
     if (cui->vertices) wgpuBufferRelease(cui->vertices);
     if (cui->indices) wgpuBufferRelease(cui->indices);
-    wgpuBufferRelease(cui->uniforms);
-    wgpuBufferRelease(cui->alpha_modes[0]);
-    wgpuBufferRelease(cui->alpha_modes[1]);
-    wgpuBindGroupRelease(cui->screen);
-    wgpuSamplerRelease(cui->sampler);
-    wgpuRenderPipelineRelease(cui->pipeline);
+    if (cui->uniforms) wgpuBufferRelease(cui->uniforms);
+    if (cui->alpha_modes[0]) wgpuBufferRelease(cui->alpha_modes[0]);
+    if (cui->alpha_modes[1]) wgpuBufferRelease(cui->alpha_modes[1]);
+    if (cui->screen) wgpuBindGroupRelease(cui->screen);
+    if (cui->sampler) wgpuSamplerRelease(cui->sampler);
+    if (cui->pipeline) wgpuRenderPipelineRelease(cui->pipeline);
     free(cui);
 }
 

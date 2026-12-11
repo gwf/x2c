@@ -3,6 +3,7 @@
   "name": "gpu-dawn",
   "version": "31e25af254ab572c77054edec4946d2244e184dd",
   "profile": "ubuntu-latest",
+  "supported_hosts": ["linux-x86_64"],
   "sources": [
     {
       "name": "dawn",

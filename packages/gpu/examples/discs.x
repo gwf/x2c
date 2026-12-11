@@ -33,15 +33,23 @@ static float elapsed;
 static float last_width, last_height;
 static Frame first_frame;
 static Particle *initial;
+static bool verification_failed;
 static int stats_frames;
 static float stats_seconds;
 
 static float wrapped(float position) => position - floorf(position);
 
+static void finish_verification(bool success) {
+  verification_failed = !success;
+  free(initial);
+  initial = NULL;
+  device.close();
+}
+
 static void verify_positions(const void *data, size_t bytes) {
   if (!data || bytes != CAPACITY * sizeof(Particle)) {
     fprintf(stderr, "Particle readback failed\n");
-    device.close();
+    finish_verification(false);
     return;
   }
   if (step == 1) {
@@ -61,7 +69,7 @@ static void verify_positions(const void *data, size_t bytes) {
     if (!(fabsf(b.x - x) <= 0.0000002f && fabsf(b.y - y) <= 0.0000002f &&
           a.vx == b.vx && a.vy == b.vy)) {
       fprintf(stderr, "Unexpected position at particle %d\n", i);
-      device.close();
+      finish_verification(false);
       return;
     }
     moved += a.x != b.x || a.y != b.y;
@@ -73,8 +81,7 @@ static void verify_positions(const void *data, size_t bytes) {
            verify_resize ? " across resize" : "");
     fflush(stdout);
   }
-  free(initial);
-  device.close();
+  finish_verification(moved == DISC_COUNT);
 }
 
 static void setup(Gpu gpu) {
@@ -184,5 +191,7 @@ int main(int argc, char **argv) {
     if (!initial) return 1;
   }
   benchmark = argc == 2 && strcmp(argv[1], "--bench") == 0;
-  return Gpu.run("300,000 discs", setup, frame);
+  int result = Gpu.run("300,000 discs", setup, frame);
+  free(initial);
+  return result || verification_failed;
 }

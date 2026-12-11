@@ -3,6 +3,7 @@
   "name": "gpu-dawn",
   "version": "31e25af254ab572c77054edec4946d2244e184dd",
   "profile": "macos-latest",
+  "supported_hosts": ["darwin-arm64"],
   "sources": [
     {
       "name": "dawn",

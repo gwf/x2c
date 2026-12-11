@@ -91,6 +91,10 @@ def _load_manifest(path: Path) -> tuple[dict, bytes]:
     )
   if not manifest.get("name") or not manifest.get("sources"):
     raise DependencyError(f"{path}: name and sources are required")
+  hosts = manifest.get("supported_hosts")
+  host = f"{sys.platform}-{platform.machine()}"
+  if hosts is not None and host not in hosts:
+    raise DependencyError(f"{path}: unsupported host {host}")
   package_name = PurePosixPath(manifest["name"])
   if len(package_name.parts) != 1 or package_name.name in (".", ".."):
     raise DependencyError(f"{path}: name must be one path component")
@@ -460,7 +464,11 @@ def _preflight(names: list[str]) -> int:
       for command, package in (("jq", "jq"), ("nm", "binutils"),
                                ("ar", "binutils")):
         _missing_command(command, missing, package)
-    variable = "CURL_PREFIX" if name == "libcurl" else name.upper() + "_PREFIX"
+    variable = {
+      "libcurl": "CURL_PREFIX",
+      "x2cui": "CUI_PREFIX",
+      "gpu": "GPU_DAWN_PREFIX",
+    }.get(name, name.upper() + "_PREFIX")
     if os.environ.get(variable):
       continue
     path = _manifest(root / name)

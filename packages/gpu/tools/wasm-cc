@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 gpu_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-export EM_CACHE="${EM_CACHE:-$gpu_dir/builds/em-cache}"
+export EM_CACHE="${EM_CACHE:-${XDG_CACHE_HOME:-${TMPDIR:-/tmp}}/x2c-em-cache}"
 port="${GPU_EMDAWN_PORT:-$gpu_dir/emdawnwebgpu_pkg/emdawnwebgpu.port.py}"
 exec "${WASM_CC:-emcc}" -m64 -fsigned-char -sSUPPORT_LONGJMP=emscripten \
   --use-port="$port:cpp_bindings=false" "$@"

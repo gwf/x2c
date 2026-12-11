@@ -21,7 +21,9 @@ WASM_FLAGS := --cc $(WASM) --ar emar --meta-cc cc -O2
 WASM_MANIFEST := dependency-wasm.json
 WEB_PORT := $(shell command -v emcc >/dev/null && command -v emar >/dev/null && \
 	CC=emcc AR=emar $(DEPS_TOOL) path $(WASM_MANIFEST) source emdawn)
+ifneq ($(WEB_PORT),)
 export GPU_EMDAWN_PORT := $(WEB_PORT)/emdawnwebgpu.port.py
+endif
 STAGED := $(CURDIR)/builds/bundle/gpu
 WEB_STAGED := $(CURDIR)/builds/stage/wasm/gpu
 
@@ -34,6 +36,7 @@ web-scatter: builds/web/scatter.js builds/web/scatter.html
 check: builds/discs builds/scatter
 check-installed:
 	test -n "$(PREFIX)"
+	rm -f builds/check-installed/frame.png
 	"$(X2C)" build --package-dir "$(PREFIX)/packages" \
 	  --build-dir builds/check-installed/obj --output builds/check-installed/mixed-import tests/mixed-import.x
 	builds/check-installed/mixed-import builds/check-installed/frame.png
@@ -52,20 +55,25 @@ native-stage: bundle
 # Native bundle installation owns the package directory. Add the optional
 # browser profile after it, so reinstalling both replaces them in order.
 wasm-stage: native-stage $(WEB_STAGED)/builds/gpu.native.rsp
+	test -n "$(PREFIX)"
+	test -n "$(WEB_PORT)"
+ifneq ($(WEB_PORT),)
 	mkdir -p "$(PREFIX)/packages/gpu/wasm" "$(PREFIX)/packages/gpu/tools"
 	cp -R "$(WEB_STAGED)/src" "$(WEB_STAGED)/builds" "$(PREFIX)/packages/gpu/wasm/"
 	mkdir -p "$(PREFIX)/packages/gpu/emdawnwebgpu_pkg"
 	cp -R "$(WEB_PORT)/." "$(PREFIX)/packages/gpu/emdawnwebgpu_pkg/"
 	cp tools/wasm-cc "$(PREFIX)/packages/gpu/tools/"
+endif
 
 wasm-dependency:
+	test -n "$(WEB_PORT)"
 	CC=emcc AR=emar $(DEPS_TOOL) prepare "$(WASM_MANIFEST)"
 	@cd "$(WEB_PORT)/webgpu/include" && $(CHECK_SHA256) "$(CURDIR)/headers-wasm.sha256"
 
-builds/gpu-platform.o: $(HOST_SOURCE) src/gpu-private.h src/gpu-raw.h $(DEPENDENCY_MANIFEST) | builds $(DEPENDENCY_PREREQUISITE)
+builds/gpu-platform.o: $(HOST_SOURCE) src/gpu-private.h src/gpu-raw.h $(DEPENDENCY_MANIFEST) | builds verify-pins
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(HOST_FLAGS) -O2 -I src -I "$(GPU_DAWN_PREFIX)/include" -MMD -MP -c $< -o $@
 
-builds/gpu-core.o: src/gpu-core.c $(DEPENDENCY_MANIFEST) | builds $(DEPENDENCY_PREREQUISITE)
+builds/gpu-core.o: src/gpu-core.c $(DEPENDENCY_MANIFEST) | builds verify-pins
 	$(CC) $(CPPFLAGS) $(CFLAGS) -O2 -I src -I "$(GPU_DAWN_PREFIX)/include" -MMD -MP -c $< -o $@
 
 builds/shapes-shader.o: builds/shapes-shader.c
@@ -77,14 +85,16 @@ builds/libgpu-native.a: builds/gpu-core.o builds/shapes-shader.o builds/gpu-plat
 $(PACKAGE_ARCHIVE) $(PACKAGE_RESPONSE): builds/libgpu-native.a
 -include builds/gpu-core.d builds/gpu-platform.d
 
-$(STAGED)/builds/gpu.native.rsp: $(PACKAGE_ARCHIVE) $(PACKAGE_RESPONSE) src/gpu-host.h src/gpu-raw.h Makefile
+$(STAGED)/builds/gpu.native.rsp: $(PACKAGE_ARCHIVE) $(PACKAGE_RESPONSE) builds/libgpu-native.a $(DEPENDENCY_MANIFEST) src/gpu-host.h src/gpu-raw.h Makefile
 	$(MAKE) bundle
 
 builds/discs-shader.c: examples/discs.wgsl tools/embed-wgsl | builds
-	tools/embed-wgsl discs_shader $< > $@
+	tools/embed-wgsl discs_shader $< > $@.tmp
+	mv $@.tmp $@
 
 builds/shapes-shader.c: src/shapes.wgsl tools/embed-wgsl | builds
-	tools/embed-wgsl gpu_shapes_wgsl $< > $@
+	tools/embed-wgsl gpu_shapes_wgsl $< > $@.tmp
+	mv $@.tmp $@
 
 builds/discs: examples/discs.x examples/discs-shader.h builds/discs-shader.c $(STAGED)/builds/gpu.native.rsp
 	$(X2C) build -O2 --package-dir $(dir $(STAGED)) --c-include-dir examples \
@@ -120,7 +130,7 @@ builds/web/libgpu.a: builds/gpu.c builds/shapes-shader.c src/gpu-core.c src/gpu-
 	$(X2C) build --kind static-library $(WASM_FLAGS) --c-include-dir src \
 	  --build-dir builds/wasm-package --output $@ builds/gpu.c builds/shapes-shader.c src/gpu-core.c web/gpu-web.c
 
-$(WEB_STAGED)/builds/gpu.native.rsp: builds/web/libgpu.a src/gpu-host.h src/gpu-raw.h
+$(WEB_STAGED)/builds/gpu.native.rsp: builds/web/libgpu.a src/gpu-host.h src/gpu-raw.h $(WASM_MANIFEST) Makefile
 	mkdir -p $(WEB_STAGED)/src $(WEB_STAGED)/builds
 	cp src/gpu.x src/gpu-host.h src/gpu-raw.h $(WEB_STAGED)/src/
 	cp builds/gpu.h builds/gpu.xi builds/web/libgpu.a $(WEB_STAGED)/builds/

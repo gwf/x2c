@@ -33,7 +33,7 @@ void Gpu.target(Gpu gpu, Texture target) => gpu_target(gpu, target);
 void Gpu.resize_image(Gpu gpu, Texture target, uint32_t width, uint32_t height) =>
   gpu_resize_image(gpu, target, width, height);
 
-/** Draws once per frame per batch. Disc inputs are float4 centers and
+/** Draws a shape batch. Disc inputs are float4 centers and
     (red, green, blue, radius) styles. Segment inputs are float4 centers and
     uint2 endpoints. Mesh inputs are float2/RGBA vertices and uint32 indices. */
 void Gpu.draw_shapes(Gpu gpu, Pipeline batch, GpuBuffer points, GpuBuffer data,

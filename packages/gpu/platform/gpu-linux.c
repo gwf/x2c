@@ -49,6 +49,7 @@ static void draw_overlay(X11Host *host) {
 
 static void show_overlay(void *context, const char *text) {
     X11Host *host = context;
+    if (!host->window) return;
     snprintf(host->stats, sizeof host->stats, "%s", text);
     unsigned width = 2 * MARGIN + (unsigned)strlen(host->stats) * 6;
     if (host->badge) XResizeWindow(host->display, host->badge, width, LINE_HEIGHT);
@@ -80,6 +81,7 @@ static void place_sliders(X11Host *host) {
 
 static void add_slider(void *context, const char *title, int *value, int min, int max, int step) {
     X11Host *host = context;
+    if (!host->window || !value || step <= 0 || max <= min) return;
     Slider *slider = malloc(sizeof *slider + strlen(title) + 1);
     if (!slider) return;
     *slider = (Slider){ .value = value, .min = min, .max = max, .step = step };
@@ -194,7 +196,9 @@ static WGPUSurface x11_surface(WGPUInstance instance, Display *display, Window w
 }
 
 GpuContext *gpu_attach_x11(void *display, uint64_t window, GpuSetup setup, GpuDraw draw) {
+    if (!display || !window) return NULL;
     WGPUInstance instance = wgpuCreateInstance(NULL);
+    if (!instance) return NULL;
     return gpu_attach(instance, x11_surface(instance, display, window), setup, draw);
 }
 
@@ -220,12 +224,12 @@ int gpu_run(const char *title, GpuSetup setup, GpuDraw draw) {
     XSync(display, False);
 
     WGPUInstance instance = wgpuCreateInstance(NULL);
-    WGPUSurface surface = x11_surface(instance, display, host.window);
+    WGPUSurface surface = instance ? x11_surface(instance, display, host.window) : NULL;
     GpuHost callbacks = { &host, show_overlay, add_slider };
     GpuContext *gpu = surface ? gpu_create(instance, surface, setup, draw, callbacks) : NULL;
     if (!gpu) {
         if (surface) wgpuSurfaceRelease(surface);
-        wgpuInstanceRelease(instance);
+        if (instance) wgpuInstanceRelease(instance);
         destroy_host(&host);
         fprintf(stderr, "Could not open a WebGPU surface\n");
         return 1;
