@@ -12,6 +12,7 @@ release settings. The following example describes a GUI application.
   "name": "Editor",
   "version": "1.2.0",
   "build": "7",
+  "author": "Example Author",
   "homepage": "https://example.org/apps/editor/",
   "icon": "art/icon.png",
   "description": "Plain text editor\nEdit plain text documents.",
@@ -57,6 +58,13 @@ and `APP_HOMEPAGE` as UTF-8 C string constants. The JavaScript module exports
 the same five fields as `appIdentity` with lowercase keys. Both commands
 preserve the timestamp of an identical output. Pass `--version VERSION`
 before a build subcommand to override the manifest version.
+
+For a native About window, set `author` in the manifest to produce `APP_AUTHOR`.
+Run `x2c-app-package identity --x2cui "$X2C_HOME" builds/app-identity.h`
+using the SDK that compiles the app. The resulting `APP_BUILT_WITH` string
+lists that compiler's version, the first 12 digits of the bundled x2cui source
+revision, and the bundled CUI dependency version. The full x2cui revision
+is in the SDK's `packages/x2cui/BUNDLE.json`.
 
 The macOS bundle contains the executable, generated property list, notices,
 and optional icon. The tool uses macOS system tools to convert the icon,

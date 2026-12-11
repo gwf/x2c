@@ -159,6 +159,15 @@ Map identity = {
   "runtime_sha256": runtime_sha256,
   "archive_sha256": archive_sha256,
 };
+Path stamp = package.join("SOURCE_REVISION");
+if (stamp.is_file()) {
+  String revision = stamp.read_text().strip("\r\n");
+  if (revision == "$Format:%H$") {
+    Job head = %(git rev-parse --verify HEAD).job();
+    revision = head.status() == 0 ? head.output().strip("\n") : NULL;
+  }
+  if (revision) identity["source_revision"] = revision;
+}
 if (toolchain) identity["dependency_toolchain"] = toolchain;
 foreach (String field, %("version" "profile")) {
   Var value;
