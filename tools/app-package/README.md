@@ -13,6 +13,7 @@ release settings. The following example describes a GUI application.
   "version": "1.2.0",
   "build": "7",
   "author": "Example Author",
+  "support": "https://example.org/apps/editor/support/",
   "homepage": "https://example.org/apps/editor/",
   "icon": "art/icon.png",
   "description": "Plain text editor\nEdit plain text documents.",
@@ -90,6 +91,24 @@ The archive contains the web directory's files by default. To select exact
 files, append paths relative to that directory to the `web-zip` command.
 The app owns its page, assets and browser launch behavior.
 
+## Keep private debugging symbols
+
+Set the optional HTTPS `support` URL to enable Open Support Page. The build
+makes it available as `APP_SUPPORT` and `appIdentity.support`. A web identity
+with a source revision includes `appIdentity.commit`.
+
+Run `symbols` on each platform that produced a release artifact. Supply the
+unstripped native executable and its dSYM on macOS, the unstripped executable
+on Ubuntu, or the Wasm modules and Emscripten function maps for a web build.
+
+```sh
+x2c-app-package symbols builds/private/editor-mac.zip builds/editor builds/editor.dSYM
+```
+
+Retain the archive with the release tag. Each archive includes the app ID,
+version, build and configured source revision. Keep private archives outside
+the public web directory and the manifest's download list.
+
 ## Stage a tagged release for review
 
 The app must provide a `make web-dist` target that produces
@@ -112,7 +131,10 @@ full commit ID, and absolute native download URLs. These URLs refer to
 The supplied directory must contain every file listed in `downloads`. If
 you omit `--downloads`, the tool checks for those files in the site's existing
 `downloads/<slug>/` directory. Review the changes to both directories before
-publishing the site. Staging runs locally and performs no Git writes.
+publishing the site. If the tagged build produces
+`builds/private/<slug>-web-symbols.zip`, staging retains it under
+`builds/private/<commit>/` in the calling app checkout. Staging runs locally
+and performs no Git writes.
 
 For a native app with a user-initiated updater, add `"commit": "$Format:%H$"` to
 `app-release.json` and `app-release.json export-subst` to `.gitattributes`.

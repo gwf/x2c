@@ -25,6 +25,7 @@ each release's archives, and `x2c install <name>` installs one.
 | [libuv](libuv/README.md) | Event loops, processes, files, and networking |
 | [raylib](raylib/README.md) | Images, charts, and optional desktop windows |
 | [torch](torch/README.md) | Tensors, autograd, modules, optimizers, checkpoints, and TorchScript over libtorch |
+| [app_crash](app_crash/README.md) | Local previews and dismissal of native OS crash reports, with an optional x2cui notice |
 | [file_store](file_store/README.md) | Named byte files with conditional native and IndexedDB saves; built from a checkout |
 | [x2cui](x2cui/README.md) | Windows and drawn UI components over CUI; built from a checkout on macOS and Linux |
 

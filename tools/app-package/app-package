@@ -33,6 +33,10 @@ def metadata(directory, version=None):
         raise ValueError("slug must be a Debian package name")
     if not re.fullmatch(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", app["id"]):
         raise ValueError("id must be a reverse-domain application identifier")
+    if "support" in app:
+        support = urlsplit(app["support"])
+        if support.scheme != "https" or not support.hostname or support.username is not None:
+            raise ValueError("support must be an HTTPS support page")
     if version is not None:
         app["version"] = version
     app.setdefault("build", app["version"])
@@ -61,7 +65,7 @@ def identity(app, output, x2cui):
         # Fixed-width octal escapes preserve UTF-8 even beside a digit.
         return '"' + "".join(chr(n) if 32 <= n < 127 and chr(n) not in '"\\?'
                              else "\\%03o" % n for n in value.encode("utf-8")) + '"'
-    fields = {key: app[key] for key in (*IDENTITY_KEYS, "slug", "commit", "author") if key in app}
+    fields = {key: app[key] for key in (*IDENTITY_KEYS, "slug", "commit", "author", "support") if key in app}
     if x2cui:
         fields["built_with"] = built_with(*x2cui)
     header = "#pragma once\n" + "".join(
@@ -246,6 +250,22 @@ def web_zip(app, args, output):
             archive.write(launcher, prefix / "serve.py")
 
 
+def symbols(app, inputs, output):
+    # Keep the executable or Wasm image and its matching debug files together.
+    names = {p.name for p in inputs}
+    if len(names) != len(inputs) or "identity.json" in names:
+        raise ValueError("symbol inputs must have distinct names")
+    identity = {key: app[key] for key in ("id", "version", "build", "commit") if key in app}
+    with ZipFile(output, "w", ZIP_DEFLATED) as archive:
+        archive.writestr("identity.json", json.dumps(identity) + "\n")
+        for source in inputs:
+            if source.is_dir():
+                for name in files_under(source):
+                    archive.write(source / name, Path(source.name) / name)
+            else:
+                archive.write(source, source.name)
+
+
 def public_files(app, archive_path, public):
     prefix = app["slug"] + "-web"
     excluded = set(app.get("web_exclude", []))
@@ -299,6 +319,12 @@ def stage(args):
         env.setdefault("EM_CACHE", str(repo / "builds/em-cache"))
         run("make", "web-dist", "VERSION=" + app["version"], cwd=source, env=env)
         public_files(app, source / f"builds/dist/{slug}-web.zip", public)
+        symbols_file = source / f"builds/private/{slug}-web-symbols.zip"
+        if symbols_file.is_file():
+            retained = repo / "builds/private" / commit / symbols_file.name
+            retained.parent.mkdir(parents=True, exist_ok=True)
+            with new_file(retained) as output:
+                shutil.copyfile(symbols_file, output)
         # Hash the actual staged downloads, including when reusing existing ones.
         if args.downloads:
             download_dir.mkdir(parents=True, exist_ok=True)
@@ -326,7 +352,7 @@ def main():
     parser.add_argument("--version", help="override the manifest's version for this build")
     subs = parser.add_subparsers(dest="command", required=True)
     parameters = {
-        "identity": ["output"], "identity-js": ["output"], "info-plist": ["output"],
+        "symbols": ["output"], "identity": ["output"], "identity-js": ["output"], "info-plist": ["output"],
         "mac-bundle": ["executable", "notices", "output"], "mac-zip": ["bundle", "output"],
         "deb": ["executable", "notices", "output"], "web-zip": ["directory", "notices", "output"],
     }
@@ -337,6 +363,8 @@ def main():
         if command == "identity":
             sub.add_argument("--x2cui", type=Path, nargs=2, metavar=("COMPILER", "BUNDLE.json"),
                              help="include the versions of the compiler and GUI libraries used")
+        if command == "symbols":
+            sub.add_argument("files", type=Path, nargs="+")
         if command == "web-zip":
             sub.add_argument("files", nargs="*")
     sub = subs.add_parser("stage")
@@ -358,10 +386,12 @@ def main():
         if args.command == "identity":
             identity(app, output, args.x2cui)
         elif args.command == "identity-js":
-            data = {key: app[key] for key in IDENTITY_KEYS}
+            data = {key: app[key] for key in (*IDENTITY_KEYS, "commit", "support") if key in app}
             output.write_text("export const appIdentity = " + json.dumps(data) + ";\n", encoding="ascii")
         elif args.command == "info-plist":
             plist(app, output)
+        elif args.command == "symbols":
+            symbols(app, args.files, output)
         elif args.command == "mac-zip":
             run("ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", args.bundle, output)
         elif args.command == "deb":

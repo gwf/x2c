@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "app_crash",
+  "sources": ["src"],
+  "distribution": {
+    "copies": [
+      {"from": "{package}/include", "to": "include"},
+      {"from": "{package}/builds/libapp_crash_support.a", "to": "native/lib/libapp_crash_support.a"}
+    ],
+    "native_args": ["{package}/native/lib/libapp_crash_support.a"],
+    "platform_args": {"darwin": ["-framework", "Foundation"]}
+  }
+}
