@@ -2,11 +2,13 @@
 
 #if defined(__APPLE__) || defined(__linux__)
 #include <errno.h>
+#include <fcntl.h>
 #include <limits.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/file.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -17,7 +19,7 @@ static int fail(char *error, size_t size, const char *reason) {
 }
 
 /* Invoke an OS tool directly. Capture a bounded value only for metadata queries. */
-static bool command(const char *const argv[], char *output, size_t size) {
+bool app_update_run_tool(const char *const argv[], char *output, size_t size) {
     int fd[2];
     if (size && pipe(fd)) return false;
     pid_t child = fork();
@@ -53,14 +55,12 @@ static bool command(const char *const argv[], char *output, size_t size) {
     return complete && WIFEXITED(status) && !WEXITSTATUS(status);
 }
 
-#define RUN(...) command((const char *[]){__VA_ARGS__, NULL}, NULL, 0)
-#define READ(buf, ...) command((const char *[]){__VA_ARGS__, NULL}, buf, sizeof(buf))
+#define RUN(...) app_update_run_tool((const char *[]){__VA_ARGS__, NULL}, NULL, 0)
+#define READ(buf, ...) app_update_run_tool((const char *[]){__VA_ARGS__, NULL}, buf, sizeof(buf))
 
 #ifdef __APPLE__
 #include <dirent.h>
-#include <fcntl.h>
 #include <fts.h>
-#include <sys/file.h>
 
 static bool join(char *result, const char *dir, const char *name) {
     return snprintf(result, PATH_MAX, "%s/%s", dir, name) < PATH_MAX;
@@ -118,7 +118,8 @@ static bool current_bundle(const char *executable, const char *slug, char *bundl
 
 int app_update_install(const char *archive, const char *executable, const char *app_id,
         const char *slug, const char *version, const char *build,
-        const char *current_version, const char *current_build, char *error, size_t error_size) {
+        const char *current_version, const char *current_build, const char *current_commit, const char *next_commit,
+        char *error, size_t error_size) {
     char bundle[PATH_MAX], parent[PATH_MAX], stage[PATH_MAX], candidate[PATH_MAX], binary[PATH_MAX];
     if (!current_bundle(executable, slug, bundle) ||
         !plist_value(bundle, "Print :CFBundleIdentifier", app_id) ||
@@ -139,7 +140,8 @@ int app_update_install(const char *archive, const char *executable, const char *
     else if (!plist_value(candidate, "Print :CFBundleIdentifier", app_id) ||
              !plist_value(candidate, "Print :CFBundleExecutable", slug) ||
              !plist_value(candidate, "Print :CFBundleShortVersionString", version) ||
-             !plist_value(candidate, "Print :CFBundleVersion", build))
+             !plist_value(candidate, "Print :CFBundleVersion", build) ||
+             !plist_value(candidate, "Print :X2CReleaseCommit", next_commit))
         reason = "The downloaded application identity or version differs from the release.";
     else {
 #if defined(__arm64__)
@@ -153,12 +155,13 @@ int app_update_install(const char *archive, const char *executable, const char *
             !RUN("/usr/bin/codesign", "--verify", "--deep", "--strict", candidate))
             reason = "The downloaded application's architecture or code signature is invalid.";
         else {
-            int lock = open(parent, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+            int lock = open(bundle, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
             struct stat current;
             if (lock < 0 || flock(lock, LOCK_EX))
                 reason = "Cannot lock the application folder to install the update.";
             else if (!plist_value(bundle, "Print :CFBundleShortVersionString", current_version) ||
-                     !plist_value(bundle, "Print :CFBundleVersion", current_build))
+                     !plist_value(bundle, "Print :CFBundleVersion", current_build) ||
+                     !plist_value(bundle, "Print :X2CReleaseCommit", current_commit))
                 reason = "The installed application has changed. Reopen it before checking again.";
             else if (stat(bundle, &current) ||
                 initial.st_dev != current.st_dev || initial.st_ino != current.st_ino ||
@@ -173,26 +176,42 @@ int app_update_install(const char *archive, const char *executable, const char *
 #else
 int app_update_install(const char *archive, const char *executable, const char *app_id,
         const char *slug, const char *version, const char *build,
-        const char *current_version, const char *current_build, char *error, size_t error_size) {
+        const char *current_version, const char *current_build, const char *current_commit, const char *next_commit,
+        char *error, size_t error_size) {
     (void)app_id; (void)build; (void)current_build; /* Debian packages use the package name and Debian version. */
     char path[PATH_MAX], owner[PATH_MAX], expected_owner[PATH_MAX], name[256], pkgversion[256];
-    char architecture[128], system_arch[128];
+    char architecture[128], system_arch[128], revision[128];
     if (snprintf(path, sizeof path, "/usr/bin/%s", slug) >= (int)sizeof path ||
         strcmp(executable, path) ||
         snprintf(expected_owner, sizeof expected_owner, "%s: %s", slug, path) >= (int)sizeof expected_owner ||
         !READ(owner, "/usr/bin/dpkg-query", "-S", path) || strcmp(owner, expected_owner))
         return fail(error, error_size, "Start the application installed from its Debian package to update it.");
-    if (!READ(pkgversion, "/usr/bin/dpkg-query", "-W", "-f=${Version}", slug) ||
-        strcmp(pkgversion, current_version))
-        return fail(error, error_size, "The installed application has changed. Reopen it before checking again.");
     if (archive[0] != '/' || !READ(name, "/usr/bin/dpkg-deb", "-f", archive, "Package") ||
         strcmp(name, slug) || !READ(pkgversion, "/usr/bin/dpkg-deb", "-f", archive, "Version") ||
-        strcmp(pkgversion, version) || !READ(architecture, "/usr/bin/dpkg-deb", "-f", archive, "Architecture") ||
+        strcmp(pkgversion, version) || !READ(revision, "/usr/bin/dpkg-deb", "-f", archive, "X-X2C-Release-Commit") ||
+        strcmp(revision, next_commit) || !READ(architecture, "/usr/bin/dpkg-deb", "-f", archive, "Architecture") ||
         !READ(system_arch, "/usr/bin/dpkg", "--print-architecture") || strcmp(architecture, system_arch))
         return fail(error, error_size, "The downloaded Debian package name, version or architecture differs from the release.");
+    /* dpkg preserves the package documentation directory across upgrades.
+     * Hold its lock across comparison, authorization and installation. */
+    if (snprintf(path, sizeof path, "/usr/share/doc/%s", slug) >= (int)sizeof path)
+        return fail(error, error_size, "Cannot locate the installed package directory.");
+    int lock = open(path, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (lock < 0 || flock(lock, LOCK_EX)) {
+        if (lock >= 0) close(lock);
+        return fail(error, error_size, "Cannot lock the installed package for updating.");
+    }
+    if (!READ(pkgversion, "/usr/bin/dpkg-query", "-W", "-f=${Version}", slug) ||
+        strcmp(pkgversion, current_version) ||
+        !READ(revision, "/usr/bin/dpkg-query", "-W", "-f=${X-X2C-Release-Commit}", slug) ||
+        strcmp(revision, current_commit)) {
+        close(lock);
+        return fail(error, error_size, "The installed application has changed. Reopen it before checking again.");
+    }
     const char *apt = "/usr/bin/apt-get";
     bool installed = geteuid() == 0 ? RUN(apt, "-y", "--no-remove", "--reinstall", "install", archive) :
         RUN("/usr/bin/pkexec", apt, "-y", "--no-remove", "--reinstall", "install", archive);
+    close(lock);
     if (!installed) return fail(error, error_size, "Ubuntu did not install the update. Check authorization and package-manager availability.");
     return 0;
 }
