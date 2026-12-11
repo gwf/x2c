@@ -5,7 +5,7 @@
 
 class AppUpdate struct {
   const char *id, *slug, *home, *version, *build, *commit;
-  const char *next_version, *next_build, *asset, *hash, *detail;
+  const char *next_version, *next_build, *next_commit, *asset, *hash, *detail;
   Symbol state;
   struct x2c_update_job *job;
 } *;
@@ -38,7 +38,8 @@ void AppUpdate.check(AppUpdate u) {
 /** Downloads and installs only the candidate from the last successful check. */
 void AppUpdate.install(AppUpdate u) {
   if (u.state != <available>) return;
-  u.job = x2c_update_apply(u.asset, u.hash, u.id, u.slug, u.next_version, u.next_build, u.version, u.build);
+  u.job = x2c_update_apply(u.asset, u.hash, u.id, u.slug, u.next_version, u.next_build,
+      u.version, u.build, u.commit, u.next_commit);
   if (u.job) _set(u, <installing>, "Downloading and installing the update...");
   else _set(u, <failed>, "Could not start the update.");
 }
@@ -83,8 +84,8 @@ static void _set(AppUpdate u, Symbol state, const char *detail) {
 }
 
 static void _forget(AppUpdate u) {
-  free((void *)u.asset); free((void *)u.hash); free((void *)u.next_version); free((void *)u.next_build);
-  u.asset = NULL; u.hash = NULL; u.next_version = NULL; u.next_build = NULL;
+  free((void *)u.asset); free((void *)u.hash); free((void *)u.next_version); free((void *)u.next_build); free((void *)u.next_commit);
+  u.asset = NULL; u.hash = NULL; u.next_version = NULL; u.next_build = NULL; u.next_commit = NULL;
 }
 
 static bool _hex(const char *text, size_t length) =>
@@ -154,6 +155,6 @@ static void _read(AppUpdate u, Map release) {
   if (!files.contains(target) || !_hex(hash, 64))
     raise %(bad-arg (operation "update platform package"));
   u.asset = strdup(target); u.hash = strdup(hash);
-  u.next_version = strdup(version); u.next_build = strdup(build);
+  u.next_version = strdup(version); u.next_build = strdup(build); u.next_commit = strdup(commit);
   _set(u, <available>, String.printf("Version %s (build %s, %.8s) is available.", version, build, commit));
 }

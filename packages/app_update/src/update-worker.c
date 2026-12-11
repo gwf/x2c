@@ -25,7 +25,7 @@ extern char **environ;
 struct x2c_update_job {
     atomic_uint references;
     atomic_bool done;
-    char *url, *hash, *id, *slug, *version, *build, *current_version, *current_build;
+    char *url, *hash, *id, *slug, *version, *build, *current_version, *current_build, *current_commit, *next_commit;
     char *result;
     char error[512];
 };
@@ -145,7 +145,8 @@ static void process_job(struct x2c_update_job *job) {
         char *path = executable();
         if (!path) snprintf(job->error, sizeof job->error, "Could not locate the running application.");
         else if (app_update_install(file, path, job->id, job->slug, job->version, job->build,
-                        job->current_version, job->current_build, job->error, sizeof job->error) && !job->error[0])
+                        job->current_version, job->current_build, job->current_commit, job->next_commit,
+                        job->error, sizeof job->error) && !job->error[0])
             snprintf(job->error, sizeof job->error, "The operating system could not install the package.");
         free(path);
     }
@@ -158,7 +159,7 @@ void x2c_update_release(struct x2c_update_job *job) {
     if (!job || atomic_fetch_sub(&job->references, 1) != 1) return;
     free(job->url); free(job->hash); free(job->id); free(job->slug);
     free(job->version); free(job->build); free(job->current_version); free(job->current_build);
-    free(job->result); free(job);
+    free(job->current_commit); free(job->next_commit); free(job->result); free(job);
 }
 
 static void *worker(void *arg) {
@@ -198,14 +199,15 @@ struct x2c_update_job *x2c_update_fetch(const char *url) {
 
 struct x2c_update_job *x2c_update_apply(const char *url, const char *hash, const char *id,
         const char *slug, const char *version, const char *build,
-        const char *current_version, const char *current_build) {
+        const char *current_version, const char *current_build, const char *current_commit, const char *next_commit) {
     struct x2c_update_job *job = new_job(url);
     if (!job) return NULL;
     job->hash = strdup(hash); job->id = strdup(id); job->slug = strdup(slug);
     job->version = strdup(version); job->build = strdup(build);
     job->current_version = strdup(current_version); job->current_build = strdup(current_build);
+    job->current_commit = strdup(current_commit); job->next_commit = strdup(next_commit);
     if (!job->hash || !job->id || !job->slug || !job->version || !job->build
-            || !job->current_version || !job->current_build) {
+            || !job->current_version || !job->current_build || !job->current_commit || !job->next_commit) {
         x2c_update_release(job);
         return NULL;
     }
