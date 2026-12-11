@@ -13,7 +13,7 @@ function failureReason(cause) {
   return 'Application failure';
 }
 
-export function showAppFailure(notice, identity, message, cause) {
+export function formatAppFailure(identity, cause) {
   const lines = [identity.name + ' ' + identity.version, 'Build ' + identity.build, identity.id];
   if (identity.commit) lines.push('Revision ' + identity.commit);
   lines.push('Platform: WebAssembly (browser)', failureReason(cause));
@@ -22,14 +22,22 @@ export function showAppFailure(notice, identity, message, cause) {
     const location = /wasm-function\[\d+\]:0x[0-9a-f]+/i.exec(frame);
     if (location) lines.push(location[0]);
   }
-  const report = lines.join('\n');
+  return lines.join('\n');
+}
+
+export function showAppFailure(notice, identity, message, cause) {
+  showAppReport(notice, identity, message, formatAppFailure(identity, cause));
+}
+
+// A worker can send its formatted report without transmitting the original stack.
+export function showAppReport(notice, identity, message, report) {
   const details = document.createElement('details');
   const summary = document.createElement('summary');
   summary.textContent = 'View report';
   const preview = document.createElement('textarea');
   preview.readOnly = true;
   preview.setAttribute('aria-label', 'Failure report');
-  preview.rows = Math.min(lines.length, 10);
+  preview.rows = Math.min(report.split('\n').length, 10);
   preview.value = report;
   const copy = document.createElement('button');
   copy.type = 'button';

@@ -6,18 +6,30 @@ const {chromium} = require('playwright');
 const site = 'http://localhost:8765';
 const support = 'https://support.example/issues';
 const helper = path.resolve(__dirname, '../../../etc/app-support.js');
-const fixture = `<!doctype html><button id="run">Run</button><div id="notice"></div>
-<script type="module">
-import {watchWasmFailures} from '/app-support.js';
-watchWasmFailures(document.querySelector('#notice'), {
-  name:'Fixture', id:'org.example.fixture', version:'1.2', build:'3', support:'${support}'
-});
+const identity = {name:'Fixture', id:'org.example.fixture', version:'1.2', build:'3', support};
 // A Wasm module exporting a function whose only instruction is unreachable.
-const bytes = [0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,
-               7,8,1,4,116,114,97,112,0,0,10,5,1,3,0,0,11];
-const {instance} = await WebAssembly.instantiate(new Uint8Array(bytes));
-document.querySelector('button').onclick = () => instance.exports.trap();
+const trap = `const bytes = [0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,
+                             7,8,1,4,116,114,97,112,0,0,10,5,1,3,0,0,11];
+const {instance} = await WebAssembly.instantiate(new Uint8Array(bytes));`;
+const worker = `import {formatAppFailure} from '/app-support.js';
+${trap}
+try { instance.exports.trap(); }
+catch (error) { self.postMessage(formatAppFailure(${JSON.stringify(identity)},error)); }`;
+
+function fixture(runInWorker) {
+  return `<!doctype html><button>Run</button><div id="notice"></div>
+<script type="module">
+import {showAppReport, watchWasmFailures} from '/app-support.js';
+const notice = document.querySelector('#notice'), metadata = ${JSON.stringify(identity)};
+watchWasmFailures(notice,metadata);
+${trap}
+document.querySelector('button').onclick = () => {
+  if (!${runInWorker}) return instance.exports.trap();
+  const worker = new Worker('/worker.js?document=private-note',{type:'module'});
+  worker.onmessage = event => { showAppReport(notice,metadata,'Worker stopped.',event.data); worker.terminate(); };
+};
 </script>`;
+}
 
 async function check(browser, denied) {
   const context = await browser.newContext({permissions:['clipboard-read','clipboard-write']});
@@ -27,8 +39,10 @@ async function check(browser, denied) {
       const request = route.request();
       if (request.url() === site + '/app-support.js')
         return route.fulfill({path:helper, contentType:'text/javascript'});
+      if (request.url() === site + '/worker.js?document=private-note')
+        return route.fulfill({body:worker, contentType:'text/javascript'});
       if (request.url() === site + '/?document=private-note')
-        return route.fulfill({body:fixture, contentType:'text/html',
+        return route.fulfill({body:fixture(denied), contentType:'text/html',
           headers:denied ? {'Permissions-Policy':'clipboard-write=()'} : {}});
       requests.push([request.method(), request.url(), request.postData(), await request.headerValue('referer')]);
       await route.fulfill({body:'Support',contentType:'text/html'});
@@ -65,7 +79,7 @@ async function check(browser, denied) {
   try {
     await check(browser,false);
     await check(browser,true);
-    console.log('Wasm trap, redacted preview, clipboard copy and fallback, support link passed.');
+    console.log('Main and worker Wasm traps, redacted preview, clipboard copy and fallback, support link passed.');
   } finally {
     await browser.close();
   }
