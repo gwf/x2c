@@ -34,7 +34,7 @@ Emdawnwebgpu port. Link the matching CUI and x2c runtime with the SDL2 and JSPI
 flags from the x2cui browser profile:
 
 ```text
--sUSE_SDL=2 -sJSPI -sASYNCIFY_IGNORE_INDIRECT=1
+-sDEFAULT_TO_CXX -sUSE_SDL=2 -sJSPI -sASYNCIFY_IGNORE_INDIRECT=1
 ```
 
 JSPI lets the presenter return control to the browser after submission, even
