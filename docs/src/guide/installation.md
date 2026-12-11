@@ -239,6 +239,8 @@ x2c-app-package web-zip builds/web builds/licenses builds/dist/editor-web.zip
 The tool also builds Debian packages and stages a tagged web build and
 native downloads in a GitHub Pages checkout for review. See the
 [manifest and command reference](https://github.com/gwf/x2c/blob/dev/tools/app-package/README.md).
+Native apps can offer user-initiated updates from the same Pages site with
+the [app_update package](https://github.com/gwf/x2c/blob/dev/packages/app_update/README.md).
 A web host can copy `etc/app-support.js` from the installed prefix and call
 `showAppFailure(element, appIdentity, message, error)` when its module
 fails to load or aborts. The user can copy the report or select it manually.

@@ -2,6 +2,7 @@
 """Package an x2c application from its app-release.json."""
 import argparse
 import filecmp
+import hashlib
 from contextlib import contextmanager
 import json
 import os
@@ -35,6 +36,11 @@ def metadata(directory, version=None):
     if version is not None:
         app["version"] = version
     app.setdefault("build", app["version"])
+    if "commit" in app:
+        if app["commit"] == "$Format:%H$":
+            app["commit"] = capture("git", "-C", directory, "rev-parse", "--verify", "HEAD")
+        if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", app["commit"]):
+            raise ValueError("commit must identify the Git revision of this build")
     return app
 
 
@@ -46,8 +52,9 @@ def identity(app, output):
         # Fixed-width octal escapes preserve UTF-8 even beside a digit.
         return '"' + "".join(chr(n) if 32 <= n < 127 and chr(n) not in '"\\?'
                              else "\\%03o" % n for n in value.encode("utf-8")) + '"'
+    fields = {key: app[key] for key in (*IDENTITY_KEYS, "slug", "commit") if key in app}
     header = "#pragma once\n" + "".join(
-        f"#define APP_{key.upper()} {literal(app[key])}\n" for key in IDENTITY_KEYS)
+        f"#define APP_{key.upper()} {literal(value)}\n" for key, value in fields.items())
     output.write_text(header, encoding="ascii")
 
 
@@ -58,6 +65,8 @@ def plist(app, output):
         "CFBundlePackageType": "APPL", "CFBundleShortVersionString": app["version"],
         "CFBundleVersion": app["build"], "NSHighResolutionCapable": True,
     }
+    if "commit" in app:
+        fields["X2CReleaseCommit"] = app["commit"]
     if app.get("icon"):
         fields["CFBundleIconFile"] = app["slug"] + ".icns"
     output.write_bytes(plistlib.dumps(fields))
@@ -174,6 +183,8 @@ def deb(app, args, output):
             "Homepage": app["homepage"],
             "Description": "\n ".join(line or "." for line in app["description"].splitlines()),
         }
+        if "commit" in app:
+            fields["X-X2C-Release-Commit"] = app["commit"]
         control.write_text("".join(f"{k}: {v}\n" for k, v in fields.items() if v),
                            encoding="utf-8")
         if linux.get("categories"):
@@ -277,17 +288,25 @@ def stage(args):
         env.setdefault("EM_CACHE", str(repo / "builds/em-cache"))
         run("make", "web-dist", "VERSION=" + app["version"], cwd=source, env=env)
         public_files(app, source / f"builds/dist/{slug}-web.zip", public)
-        record = {key: app[key] for key in IDENTITY_KEYS}
-        record.update(tag=tag, commit=commit, downloads=[
-            f"{url.scheme}://{url.netloc}/downloads/{slug}/{quote(n)}" for n in packages])
-        (public / "release.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
-        target.mkdir(parents=True, exist_ok=True)
-        run("rsync", "-a", "--checksum", "--delete", str(public) + "/", str(target) + "/")
+        # Hash the actual staged downloads, including when reusing existing ones.
         if args.downloads:
             download_dir.mkdir(parents=True, exist_ok=True)
             for name in packages:
                 with new_file(download_dir / name) as output:
                     shutil.copyfile(args.downloads / name, output)
+        hashes = {}
+        for name in packages:
+            with (download_dir / name).open("rb") as archive:
+                digest = hashlib.sha256()
+                for chunk in iter(lambda: archive.read(1024 * 1024), b""):
+                    digest.update(chunk)
+                hashes[name] = digest.hexdigest()
+        record = {key: app[key] for key in IDENTITY_KEYS}
+        record.update(tag=tag, commit=commit, sha256=hashes, downloads=[
+            f"{url.scheme}://{url.netloc}/downloads/{slug}/{quote(n)}" for n in packages])
+        (public / "release.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+        target.mkdir(parents=True, exist_ok=True)
+        run("rsync", "-a", "--checksum", "--delete", str(public) + "/", str(target) + "/")
         print(f"Staged {tag} ({commit}) in {target}")
 
 

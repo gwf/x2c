@@ -100,6 +100,15 @@ you omit `--downloads`, the tool checks for those files in the site's existing
 `downloads/<slug>/` directory. Review the changes to both directories before
 publishing the site. Staging runs locally and performs no Git writes.
 
+For a native app with a user-initiated updater, add `"commit": "$Format:%H$"` to
+`app-release.json` and `app-release.json export-subst` to `.gitattributes`.
+The identity header then supplies `APP_COMMIT` as well as `APP_SLUG`.
+Build native downloads from the release tag or its `git archive` export.
+The release record's `sha256` object maps each native filename to its SHA-256
+digest. [app_update](../../packages/app_update/README.md) checks the installed
+identity and downloads from the configured HTTPS publisher after the user
+chooses to install.
+
 Run `python3 tools/app-package/test-package.py -v` from an x2c checkout
 for the focused packaging tests. macOS and Debian artifact checks run on
 their respective hosts.

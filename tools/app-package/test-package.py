@@ -1,5 +1,7 @@
 """Focused tests for artifact layout and tagged site staging."""
 import json
+import tarfile
+import hashlib
 from pathlib import Path
 import os
 import plistlib
@@ -85,6 +87,29 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(plist["CFBundleVersion"], "4")
         self.assertEqual(plist["CFBundleIconFile"], "sample.icns")
         self.assertEqual(plist["CFBundleDisplayName"], self.manifest["name"])
+
+    def test_update_identity_from_checkout_and_archive(self):
+        self.manifest["commit"] = "$Format:%H$"
+        self.save_manifest()
+        write(self.app / ".gitattributes", "app-release.json export-subst\n")
+        self.invoke("git", "init", "-q")
+        self.invoke("git", "add", ".")
+        self.invoke("git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                    "-c", "commit.gpgsign=false", "commit", "-qm", "release")
+        commit = self.invoke("git", "rev-parse", "HEAD").strip()
+        self.invoke(TOOL, "identity", "checkout.h")
+        header = (self.app / "checkout.h").read_text()
+        self.assertIn(f'#define APP_COMMIT "{commit}"', header)
+        self.assertIn('#define APP_SLUG "sample"', header)
+        self.invoke(TOOL, "info-plist", "sample.plist")
+        self.assertEqual(plistlib.loads((self.app / "sample.plist").read_bytes())["X2CReleaseCommit"], commit)
+        self.invoke("git", "archive", "-o", "source.tar", "HEAD")
+        source = self.root / "export"
+        source.mkdir()
+        with tarfile.open(self.app / "source.tar") as tree:
+            tree.extractall(source, filter="data")
+        subprocess.run([TOOL, "identity", "export.h"], cwd=source, check=True)
+        self.assertEqual(header, (source / "export.h").read_text())
 
     @unittest.skipUnless(sys.platform == "darwin", "requires macOS bundle tools")
     def test_mac_archive(self):
@@ -173,6 +198,7 @@ class PackageTest(unittest.TestCase):
         self.assertIn("sample license", (target / "notices.txt").read_text())
         self.assertIn("fixture SDK notice", (target / "notices.txt").read_text())
         record = json.loads((target / "release.json").read_text())
+        self.assertEqual(record["sha256"], {"sample-native.zip": hashlib.sha256(b"native artifact").hexdigest()})
         self.assertEqual(record["version"], "2.1")
         self.assertEqual((target / "version.txt").read_text().strip(), "2.1")
         self.assertEqual(record["commit"], self.invoke("git", "rev-parse", "HEAD").strip())

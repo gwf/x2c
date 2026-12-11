@@ -45,6 +45,15 @@ using the system installer. Publish the manifest and artifacts together with
 `x2c-app-package stage`. A hash mismatch can also mean that the publisher
 changed the release after the check. Start a fresh check to read the new record.
 
+For an x2cui application, add `$X2C_HOME/packages/app_update/include` to
+the native x2c include path and compile its `app-update-dialog.x` as a native
+source unit. Include that file in the host. Keep one `AppUpdateDialog.new`
+with the same six identity arguments as `AppUpdate.new`. Open the app menu
+with `AppMenu.open_with_updates` and call `dialog.draw(menu, ui)` each frame.
+A host with its own menu can call `dialog.check()` on selection and pass
+NULL for the menu when drawing. While `dialog.visible` is true, route
+input to the dialog. Browser builds load their deployed assets on reload.
+
 The package uses system curl and the platform's SHA-256 tool. Linux packages
 need curl, coreutils, APT, dpkg, and pkexec. Native Linux installation targets
 the executable installed by the Debian package. On macOS the application
