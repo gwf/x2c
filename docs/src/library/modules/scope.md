@@ -135,8 +135,9 @@ region opened on another pushed slot is an imbalance and raises. An
 extra close cannot destroy the surrounding region, and an empty open
 region still closes normally.
 
-A pointer into a closed region is not diagnosed. Neither the compiler
-nor the runtime tracks it, and using it afterwards is undefined behavior.
+The compiler diagnoses some escapes from closed regions and reports them
+as errors with `--strict-regions`. The runtime does not track pointers
+after close; using one afterwards is undefined behavior.
 With accounting enabled, `Scope.stats` confirms that nothing stays live.
 
 **Raises:** `<bad-state>` when no matching open owns the active region. The
