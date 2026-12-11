@@ -1,6 +1,11 @@
-#!/bin/sh
-set -eu
-{ cat "$2"; printf '\0'; } | xxd -i | awk -v name="$1" '
-    BEGIN { print "const char " name "[] = {" }
-    { print }
-    END { print "};" }'
+#!/usr/bin/env python3
+import sys
+from pathlib import Path
+
+name, source = sys.argv[1:]
+data = Path(source).read_bytes() + b"\0"
+print(f"const char {name}[] = {{")
+for offset in range(0, len(data), 12):
+    line = ", ".join(f"0x{byte:02x}" for byte in data[offset:offset + 12])
+    print(f"  {line},")
+print("};")
