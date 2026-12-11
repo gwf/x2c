@@ -47,6 +47,8 @@ def metadata(directory, version=None):
     for key in IDENTITY_KEYS:
         if not isinstance(app[key], str):
             raise ValueError(f"{key} must be a string")
+    if "author" in app and not isinstance(app["author"], str):
+        raise ValueError("author must be a string")
     if "commit" in app:
         if app["commit"] == "$Format:%H$":
             app["commit"] = capture("git", "-C", directory, "rev-parse", "--verify", "HEAD")
