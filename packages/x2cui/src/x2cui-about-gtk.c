@@ -17,6 +17,8 @@ bool x2cui_native_about(x2cui_app_menu *menu) {
     if (!gtk) return false;
 #define GTK(RET, NAME, ARGS) RET (*NAME) ARGS = dlsym(gtk, #NAME)
     GTK(int, gtk_init_check, (int *, char ***));
+    GTK(void *, gdk_display_get_default, (void));
+    GTK(void, gtk_disable_setlocale, (void));
     GTK(void *, gtk_about_dialog_new, (void));
     GTK(void, g_object_set, (void *, const char *, ...));
     GTK(void, gtk_widget_realize, (void *));
@@ -29,6 +31,8 @@ bool x2cui_native_about(x2cui_app_menu *menu) {
     GTK(int, gtk_dialog_run, (void *));
     GTK(void, gtk_widget_destroy, (void *));
 #undef GTK
+    /* Opening About must preserve the host's numeric and text locale. */
+    if (!gdk_display_get_default()) gtk_disable_setlocale();
     if (!gtk_init_check(NULL, NULL)) return false;
 
     void *dialog = gtk_about_dialog_new();
