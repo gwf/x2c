@@ -1,0 +1,344 @@
+#!/usr/bin/env python3
+"""Package an x2c application from its app-release.json."""
+import argparse
+import filecmp
+from contextlib import contextmanager
+import json
+import os
+from pathlib import Path
+import plistlib
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tarfile
+import tempfile
+from urllib.parse import quote, urlsplit
+from zipfile import ZIP_DEFLATED, ZipFile, BadZipFile
+
+
+def run(*args, **kwargs):
+    return subprocess.run(args, check=True, **kwargs)
+
+
+def capture(*args):
+    return run(*args, stdout=subprocess.PIPE, text=True).stdout.strip()
+
+
+def metadata(directory, version=None):
+    app = json.loads((directory / "app-release.json").read_text(encoding="utf-8"))
+    if "slug" in app and not re.fullmatch(r"[a-z0-9][a-z0-9.+-]*", app["slug"]):
+        raise ValueError("slug must be a Debian package name")
+    if not re.fullmatch(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", app["id"]):
+        raise ValueError("id must be a reverse-domain application identifier")
+    if version is not None:
+        app["version"] = version
+    app.setdefault("build", app["version"])
+    return app
+
+
+IDENTITY_KEYS = ("id", "name", "version", "build", "homepage")
+
+
+def identity(app, output):
+    def literal(value):
+        # Fixed-width octal escapes preserve UTF-8 even beside a digit.
+        return '"' + "".join(chr(n) if 32 <= n < 127 and chr(n) not in '"\\?'
+                             else "\\%03o" % n for n in value.encode("utf-8")) + '"'
+    header = "#pragma once\n" + "".join(
+        f"#define APP_{key.upper()} {literal(app[key])}\n" for key in IDENTITY_KEYS)
+    output.write_text(header, encoding="ascii")
+
+
+def plist(app, output):
+    fields = {
+        "CFBundleExecutable": app["slug"], "CFBundleIdentifier": app["id"],
+        "CFBundleName": app["name"], "CFBundleDisplayName": app["name"],
+        "CFBundlePackageType": "APPL", "CFBundleShortVersionString": app["version"],
+        "CFBundleVersion": app["build"], "NSHighResolutionCapable": True,
+    }
+    if app.get("icon"):
+        fields["CFBundleIconFile"] = app["slug"] + ".icns"
+    output.write_bytes(plistlib.dumps(fields))
+
+
+def png_size(icon):
+    with icon.open("rb") as stream:
+        header = stream.read(24)
+    if (header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR"
+            or len(header) != 24):
+        raise ValueError(f"expected a square PNG icon: {icon}")
+    width, height = struct.unpack(">II", header[16:24])
+    if not width or width != height:
+        raise ValueError(f"expected a square PNG icon: {icon}")
+    return width
+
+
+def mac_icon(icon, dest, temp):
+    png_size(icon)
+    iconset = temp / "App.iconset"
+    iconset.mkdir()
+    for size in (16, 32, 128, 256, 512):
+        for scale in (1, 2):
+            pixels = str(size * scale)
+            suffix = "@2x" if scale == 2 else ""
+            file = iconset / f"icon_{size}x{size}{suffix}.png"
+            run("sips", "-z", pixels, pixels, icon, "--out", file, stdout=subprocess.DEVNULL)
+    run("iconutil", "-c", "icns", "-o", dest, iconset)
+
+
+def mac_bundle(app, args):
+    output = args.output
+    if output.suffix != ".app" or output.is_symlink():
+        raise ValueError("bundle output must be a .app directory")
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        temp = Path(tmp)
+        bundle = temp / output.name
+        contents = bundle / "Contents"
+        binary = contents / "MacOS" / app["slug"]
+        resources = contents / "Resources"
+        binary.parent.mkdir(parents=True)
+        shutil.copy2(args.executable, binary)
+        shutil.copytree(args.notices, resources / "licenses")
+        plist(app, contents / "Info.plist")
+        if app.get("icon"):
+            mac_icon(Path(app["icon"]), resources / (app["slug"] + ".icns"), temp)
+        run("codesign", "--force", "--sign", "-", "--timestamp=none", bundle)
+        run("codesign", "--verify", "--strict", bundle)
+        # Keep the previous, working bundle until signing succeeds.
+        if output.exists():
+            previous = temp / "previous"
+            output.rename(previous)
+            try:
+                bundle.rename(output)
+            except OSError:
+                previous.rename(output)
+                raise
+        else:
+            bundle.rename(output)
+
+
+@contextmanager
+def new_file(output, keep_unchanged=False):
+    """Replace the requested artifact only after its writer succeeds."""
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        candidate = Path(tmp) / output.name
+        yield candidate
+        if keep_unchanged and output.is_file() and filecmp.cmp(candidate, output, shallow=False):
+            return
+        candidate.replace(output)
+
+
+def desktop_launcher(app, root):
+    linux, slug = app["linux"], app["slug"]
+    mime_types = linux.get("mime_types", [])
+    entry = {
+        "Type": "Application", "Name": app["name"], "Comment": linux.get("comment", ""),
+        "Exec": slug + (" %f" if mime_types else ""), "Terminal": "false",
+        "Categories": ";".join(linux["categories"]) + ";",
+    }
+    if mime_types:
+        entry["MimeType"] = ";".join(mime_types) + ";"
+    if app.get("icon"):
+        icon = Path(app["icon"])
+        size = png_size(icon)
+        installed = root / f"usr/share/icons/hicolor/{size}x{size}/apps/{app['id']}.png"
+        installed.parent.mkdir(parents=True)
+        shutil.copy2(icon, installed)
+        entry["Icon"] = app["id"]
+    desktop = root / f"usr/share/applications/{app['id']}.desktop"
+    desktop.parent.mkdir(parents=True)
+    desktop.write_text("[Desktop Entry]\n" + "".join(f"{k}={v}\n" for k, v in entry.items()),
+                       encoding="utf-8")
+
+
+def deb(app, args, output):
+    linux = app["linux"]
+    slug = app["slug"]
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        bin_dir = root / "usr/bin"
+        bin_dir.mkdir(parents=True)
+        exe = bin_dir / slug
+        shutil.copy2(args.executable, exe)
+        exe.chmod(0o755)
+        run("strip", "--strip-unneeded", exe)
+        shutil.copytree(args.notices, root / "usr/share/doc" / slug / "licenses")
+        control = root / "DEBIAN/control"
+        control.parent.mkdir()
+        fields = {
+            "Package": slug, "Version": app["version"], "Section": linux["section"],
+            "Priority": "optional", "Architecture": capture("dpkg", "--print-architecture"),
+            "Maintainer": linux["maintainer"], "Depends": ", ".join(linux.get("dependencies", [])),
+            "Homepage": app["homepage"],
+            "Description": "\n ".join(line or "." for line in app["description"].splitlines()),
+        }
+        control.write_text("".join(f"{k}: {v}\n" for k, v in fields.items() if v),
+                           encoding="utf-8")
+        if linux.get("categories"):
+            desktop_launcher(app, root)
+        run("dpkg-deb", "--root-owner-group", "--build", root, output)
+
+
+def relative(name):
+    path = Path(name)
+    if path.is_absolute() or ".." in path.parts or not path.parts:
+        raise ValueError(f"expected a relative file name: {name!r}")
+    return path
+
+
+def files_under(directory):
+    if not directory.is_dir():
+        raise ValueError(f"directory missing: {directory}")
+    return [file.relative_to(directory) for file in sorted(directory.rglob("*")) if file.is_file()]
+
+
+def web_zip(app, args, output):
+    prefix = Path(app["slug"] + "-web")
+    sdk = Path(capture("em-config", "EMSCRIPTEN_ROOT"))
+    license_dir = sdk if (sdk / "LICENSE").is_file() else sdk.parent
+    assets = [relative(n) for n in args.files] if args.files else files_under(args.directory)
+    with ZipFile(output, "w", ZIP_DEFLATED) as archive:
+        if app.get("icon"):
+            icon = Path(app["icon"])
+            size = png_size(icon)
+            if Path("app-icon.png") in assets or Path("app.webmanifest") in assets:
+                raise ValueError("the declared icon generates app-icon.png and app.webmanifest")
+            archive.write(icon, prefix / "app-icon.png")
+            manifest = {"id": "./", "start_url": "./", "name": app["name"],
+                        "display": "standalone", "icons": [
+                            {"src": "app-icon.png", "sizes": f"{size}x{size}", "type": "image/png"}
+                        ]}
+            archive.writestr(str(prefix / "app.webmanifest"), json.dumps(manifest) + "\n")
+        for name in assets:
+            archive.write(args.directory / name, prefix / name)
+        for name in files_under(args.notices):
+            archive.write(args.notices / name, prefix / "licenses" / name)
+        for name in ("LICENSE", "AUTHORS"):
+            archive.write(license_dir / name, prefix / "licenses/emscripten" / name)
+        for name in ("compiler-rt/LICENSE.TXT", "libc/musl/COPYRIGHT", "llvm-libc/LICENSE.TXT"):
+            archive.write(sdk / "system/lib" / name, prefix / "licenses" / name)
+        launcher = Path("tools/serve.py")
+        if launcher.is_file():
+            archive.write(launcher, prefix / "serve.py")
+
+
+def public_files(app, archive_path, public):
+    prefix = app["slug"] + "-web"
+    excluded = set(app.get("web_exclude", []))
+    notices = []
+    with ZipFile(archive_path) as archive:
+        for item in archive.infolist():
+            if item.is_dir():
+                continue
+            name = relative(item.filename).relative_to(prefix)
+            if name.parts[0] == "licenses":
+                notices.extend([name.as_posix(), archive.read(item).decode("utf-8"), ""])
+            elif name.name not in excluded:
+                target = public / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with archive.open(item) as source, target.open("wb") as dest:
+                    shutil.copyfileobj(source, dest)
+    (public / "notices.txt").write_text("\n".join(notices), encoding="utf-8")
+
+
+def stage(args):
+    repo = Path.cwd()
+    # Inspect metadata and build from the same commit, including for annotated tags.
+    tag = args.tag
+    run("git", "check-ref-format", "refs/tags/" + tag)
+    commit = capture("git", "rev-parse", "--verify", f"refs/tags/{tag}^{{commit}}")
+    site = args.site_root.resolve()
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        source, public = temp / "source", temp / "public"
+        public.mkdir()
+        snapshot = temp / "source.tar"
+        run("git", "archive", "-o", snapshot, commit)
+        with tarfile.open(snapshot) as tree:
+            tree.extractall(source, filter="data")
+        app = metadata(source)
+        slug = app["slug"]
+        url = urlsplit(app["homepage"])
+        if url.scheme != "https" or url.hostname != (site / "CNAME").read_text().strip().lower():
+            raise ValueError("site CNAME must match the tagged application's HTTPS homepage")
+        target, download_dir = site / "apps" / slug, site / "downloads" / slug
+        if target.resolve() != target or download_dir.resolve() != download_dir:
+            raise ValueError("the site's application and download directories cannot be symlinks")
+        packages = app["downloads"]
+        for name in packages:
+            if relative(name).name != name:
+                raise ValueError(f"expected a download filename: {name}")
+            file = (args.downloads or download_dir) / name
+            if not file.is_file() or (not args.downloads and file.is_symlink()):
+                raise ValueError(f"missing native download: {file}")
+        env = os.environ.copy()
+        env.setdefault("EM_CACHE", str(repo / "builds/em-cache"))
+        run("make", "web-dist", "VERSION=" + app["version"], cwd=source, env=env)
+        public_files(app, source / f"builds/dist/{slug}-web.zip", public)
+        record = {key: app[key] for key in IDENTITY_KEYS}
+        record.update(tag=tag, commit=commit, downloads=[
+            f"{url.scheme}://{url.netloc}/downloads/{slug}/{quote(n)}" for n in packages])
+        (public / "release.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+        target.mkdir(parents=True, exist_ok=True)
+        run("rsync", "-a", "--checksum", "--delete", str(public) + "/", str(target) + "/")
+        if args.downloads:
+            download_dir.mkdir(parents=True, exist_ok=True)
+            for name in packages:
+                with new_file(download_dir / name) as output:
+                    shutil.copyfile(args.downloads / name, output)
+        print(f"Staged {tag} ({commit}) in {target}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", help="override the manifest's version for this build")
+    subs = parser.add_subparsers(dest="command", required=True)
+    parameters = {
+        "identity": ["output"], "identity-js": ["output"], "info-plist": ["output"],
+        "mac-bundle": ["executable", "notices", "output"], "mac-zip": ["bundle", "output"],
+        "deb": ["executable", "notices", "output"], "web-zip": ["directory", "notices", "output"],
+    }
+    for command, names in parameters.items():
+        sub = subs.add_parser(command)
+        for name in names:
+            sub.add_argument(name, type=Path)
+        if command == "web-zip":
+            sub.add_argument("files", nargs="*")
+    sub = subs.add_parser("stage")
+    sub.add_argument("tag")
+    sub.add_argument("site_root", type=Path)
+    sub.add_argument("--downloads", type=Path)
+    args = parser.parse_args()
+    if args.command == "stage":
+        if args.version is not None:
+            parser.error("stage reads the version from the specified tag")
+        stage(args)
+        return
+    app = metadata(Path.cwd(), args.version)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    if args.command == "mac-bundle":
+        mac_bundle(app, args)
+        return
+    with new_file(args.output, keep_unchanged=args.command in ("identity", "identity-js")) as output:
+        if args.command == "identity":
+            identity(app, output)
+        elif args.command == "identity-js":
+            data = {key: app[key] for key in IDENTITY_KEYS}
+            output.write_text("export const appIdentity = " + json.dumps(data) + ";\n", encoding="ascii")
+        elif args.command == "info-plist":
+            plist(app, output)
+        elif args.command == "mac-zip":
+            run("ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", args.bundle, output)
+        elif args.command == "deb":
+            deb(app, args, output)
+        else:
+            web_zip(app, args, output)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, BadZipFile, subprocess.CalledProcessError) as error:
+        sys.exit(f"x2c-app-package: {error}")

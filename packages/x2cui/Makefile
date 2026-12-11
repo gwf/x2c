@@ -5,8 +5,11 @@ include ../package.mk
 CUI_INCLUDE := $(CUI_PREFIX)/include
 
 ifeq ($(shell uname -s),Darwin)
-PACKAGE_NATIVE += builds/x2cui-exit-cocoa.o
-$(PACKAGE_ARCHIVE) $(PACKAGE_MODULE): builds/x2cui-exit-cocoa.o
+PACKAGE_NATIVE += builds/x2cui-exit-cocoa.o builds/x2cui-menu-cocoa.o
+$(PACKAGE_ARCHIVE) $(PACKAGE_MODULE): builds/x2cui-exit-cocoa.o builds/x2cui-menu-cocoa.o
+builds/x2cui-menu-cocoa.o: src/x2cui-menu-cocoa.m src/x2cui-menu-platform.h | builds $(DEPENDENCY_PREREQUISITE)
+	$(CC) $(CFLAGS) -I$(CUI_INCLUDE) -O2 -fobjc-arc -c $< -o $@
+
 builds/x2cui-exit-cocoa.o: src/x2cui-exit-cocoa.m src/x2cui-exit-platform.h | builds
 	$(CC) $(CFLAGS) -O2 -fobjc-arc -c $< -o $@
 endif
@@ -171,6 +174,21 @@ builds/web/%.js: builds/web/%.rsp $(WASM_RUNTIME) Makefile
 builds/web/%-node.cjs: builds/web/%.rsp $(WASM_RUNTIME) Makefile
 	$(WASM_CC) -Os @$< -o $@ $(WASM_LINK) $(WASM_JSPI) -sENVIRONMENT=node \
 	  -sNODERAWFS=1
+
+# Runs a hidden application on Cocoa or an X server (including Xvfb).
+.PHONY: check-menu
+check-menu: builds/check-menu
+	./builds/check-menu
+
+ifeq ($(shell uname -s),Darwin)
+MENU_TEST_NATIVE := builds/menu-cocoa.o
+builds/menu-cocoa.o: tests/menu-cocoa.m | builds
+	$(CC) $(CFLAGS) -O2 -fobjc-arc -c $< -o $@
+endif
+
+builds/check-menu: tests/menu.x $(MENU_TEST_NATIVE) $(PACKAGE_CONSUMER_DEPS) | builds
+	$(X2C) build --output $@ --build-dir builds/check-menu-build \
+	  $(PACKAGE_X_FLAGS) $(PACKAGE_C_FLAGS) $< $(MENU_TEST_NATIVE)
 
 # Native hidden-window checks are optional and need a WindowServer connection.
 ifeq ($(shell uname -s),Darwin)

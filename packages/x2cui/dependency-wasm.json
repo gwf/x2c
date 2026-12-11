@@ -13,12 +13,24 @@
   ],
   "inputs": [
     {
+      "path": "patches/edit-commands.patch",
+      "sha256": "b9d8626675ace87c30a7fcbbaad351348d249fa5e6c768b202bbe32a07f22c17"
+    },
+    {
+      "path": "patches/cut-transfer.patch",
+      "sha256": "9fbb2ced8adecd1a1bcd80962ca7eb184b36a89314e1db49631d1ab3d41a2dbc"
+    },
+    {
       "path": "patches/table-row-state.patch",
       "sha256": "66b33b791c7516e57f2a40126a627cadeb859a13d4aebd17d9feaec7bcc05262"
     },
     {
       "path": "patches/web-opengl-es.patch",
       "sha256": "95ff8af9bf064fd90e859957ce6339330788036c75e5ab17431b55bb7eb01cdc"
+    },
+    {
+      "path": "patches/web-clipboard.patch",
+      "sha256": "80cee4ccd843de57f8846a39c4b29cec6d9dad5499368489f193245f01633cac"
     },
     {
       "path": "patches/slanted-text.patch",
@@ -64,6 +76,33 @@
         "-p1",
         "-i",
         "{package}/patches/slanted-text.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
+        "{package}/patches/edit-commands.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
+        "{package}/patches/cut-transfer.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
+        "{package}/patches/web-clipboard.patch"
       ]
     },
     {

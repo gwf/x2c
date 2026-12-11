@@ -1,0 +1,105 @@
+# Package an application
+
+Run `x2c-app-package` in the application's root directory. It reads
+`app-release.json`. Each operation consumes only the metadata it uses.
+For example, a CLI can generate its identity header without Debian or web
+release settings. The following example describes a GUI application.
+
+```json
+{
+  "id": "org.example.editor",
+  "slug": "editor",
+  "name": "Editor",
+  "version": "1.2.0",
+  "build": "7",
+  "homepage": "https://example.org/apps/editor/",
+  "icon": "art/icon.png",
+  "description": "Plain text editor\nEdit plain text documents.",
+  "linux": {
+    "section": "editors",
+    "categories": ["Office", "TextEditor"],
+    "dependencies": ["libc6", "libgl1"],
+    "maintainer": "Application maintainer <maintainer@example.org>",
+    "comment": "Edit plain text",
+    "mime_types": ["text/plain"]
+  },
+  "web_exclude": ["serve.py"],
+  "downloads": ["editor-macos-arm64.zip", "editor-linux-amd64.deb"]
+}
+```
+
+Use a stable reverse-domain identifier. Packaging adds a lowercase slug
+for artifact names. Identity generation alone needs only `id`, `name`,
+`version`, and `homepage`.
+Write the version and optional build number as strings. The build number
+defaults to the version. The optional icon is a square PNG. Supply a
+1024-pixel source for a full-resolution macOS icon. Linux installs the
+PNG at its original resolution.
+The web archive includes the artwork as `app-icon.png` and a relative
+`app.webmanifest` for the app's subdirectory. Reference those files with
+`<link rel="icon" href="./app-icon.png">` and
+`<link rel="manifest" href="./app.webmanifest">` in the app's HTML.
+
+## Build artifacts
+
+```sh
+x2c-app-package identity builds/app-identity.h
+x2c-app-package identity-js builds/web/app-identity.js
+x2c-app-package info-plist builds/Info.plist
+x2c-app-package mac-bundle builds/editor builds/licenses builds/Editor.app
+x2c-app-package mac-zip builds/Editor.app builds/dist/editor-macos-arm64.zip
+x2c-app-package deb builds/editor builds/licenses builds/dist/editor-linux-amd64.deb
+x2c-app-package web-zip builds/web builds/licenses builds/dist/editor-web.zip
+```
+
+The identity header defines `APP_ID`, `APP_NAME`, `APP_VERSION`, `APP_BUILD`,
+and `APP_HOMEPAGE` as UTF-8 C string constants. The JavaScript module exports
+the same five fields as `appIdentity` with lowercase keys. Both commands
+preserve the timestamp of an identical output. Pass `--version VERSION`
+before a build subcommand to override the manifest version.
+
+The macOS bundle contains the executable, generated property list, notices,
+and optional icon. The tool uses macOS system tools to convert the icon,
+ad-hoc sign the bundle, verify the signature, and archive it with its parent
+directory. For Debian packaging, run on the target architecture with GNU
+`strip`, `dpkg`, and `dpkg-deb`. Set Linux desktop categories to install a graphical launcher. A CLI or server
+can supply just the Debian section, maintainer and any runtime dependencies.
+Its package installs the executable and notices. Supplying MIME types enables the launcher's
+single-file argument. The first description line is the Debian summary.
+Subsequent lines form its extended description.
+
+The application supplies a directory of its dependency notices to all three
+packagers. For a web archive, the tool also collects the Emscripten notices
+from the active SDK reported by `em-config EMSCRIPTEN_ROOT`. It includes the
+app's optional local launcher at `tools/serve.py` under `<slug>-web/serve.py`.
+The archive contains the web directory's files by default. To select exact
+files, append paths relative to that directory to the `web-zip` command.
+The app owns its page, assets and browser launch behavior.
+
+## Stage a tagged release for review
+
+The app must provide a `make web-dist` target that produces
+`builds/dist/<slug>-web.zip`. Supply the build toolchain in the same
+environment used for a normal build. The site checkout must have a
+`CNAME` matching the host in the app's HTTPS homepage.
+
+```sh
+x2c-app-package stage v1.2.0 /path/to/site --downloads /path/to/tested-native-packages
+```
+
+The tool extracts the tag into a temporary directory and runs the tagged
+Makefile with the tagged version. It mirrors the public archive contents
+into `apps/<slug>/`. This removes stale files in that directory. The app's
+`web_exclude` list names basenames to omit. License files become one
+`notices.txt`. The generated `release.json` records the identity, Git tag,
+full commit ID, and absolute native download URLs. These URLs refer to
+`/downloads/<slug>/<filename>` on the homepage host.
+
+The supplied directory must contain every file listed in `downloads`. If
+you omit `--downloads`, the tool checks for those files in the site's existing
+`downloads/<slug>/` directory. Review the changes to both directories before
+publishing the site. Staging runs locally and performs no Git writes.
+
+Run `python3 tools/app-package/test-package.py -v` from an x2c checkout
+for the focused packaging tests. macOS and Debian artifact checks run on
+their respective hosts.

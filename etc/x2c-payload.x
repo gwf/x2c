@@ -73,6 +73,7 @@ static void copy(Path source, Path target) {
 
 static void copy_support(Path destination) {
   copy(root.join("site/public/install.sh"), destination.join("etc/install.sh"));
+  copy(root.join("etc/app-support.js"), destination.join("etc/app-support.js"));
   foreach (Path source, root.join("lib").walk()) {
     if (!source.is_file() || !source.endswith(".x")) continue;
     String relative = source.remove_prefix(%"$root/lib/");
@@ -254,6 +255,8 @@ static void install(Path prefix, Path destdir, int distribution) {
     stage.join("packages/.keep").write_text(NULL);
     stage.join("bin").make_dirs();
     copy(root.join("builds/0/x2c"), stage.join("bin/x2c"));
+    copy(root.join("tools/app-package/app-package"),
+         stage.join("bin/x2c-app-package"));
     copy(root.join("builds/0/libx2c.a"), stage.join("lib/libx2c.a"));
     write_interfaces(stage);
     stage.join("lib/x2c").make_dirs();

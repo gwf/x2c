@@ -43,6 +43,11 @@ typedef cui_ctx *Ui;
 /** Names CUI's `cui_app *`: one window, its event loop, and its `Ui`. */
 typedef cui_app *App;
 
+#include "x2cui-menu-platform.h"
+
+/** Standard application and Edit menus for one App. */
+typedef x2cui_app_menu *AppMenu;
+
 // Keep the window entry points in the package's public entry header.
 App App.open(cui_app_desc desc);
 bool App.frame(App app);
@@ -1562,3 +1567,4 @@ macro Unit(Name $method, Literal @pairs) {
 #include "x2cui-view.x"
 
 #include "x2cui-exit.x"
+#include "x2cui-menu.x"
