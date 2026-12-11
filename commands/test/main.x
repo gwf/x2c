@@ -235,10 +235,11 @@ static Job _start(Run run, Path file) {
     command.push("-Xcc");
     command.push(arg);
   }
-  foreach (String arg in run.archives.append(run.project.ld_args)) {
+  foreach (String arg in run.archives) {
     command.push("-Xlinker");
     command.push(arg);
   }
+  foreach (String arg in run.project.ld_args) command.push(arg);
   command.push(file);
   foreach (String arg in run.program_args) command.push(arg);
   Job job = command.list();

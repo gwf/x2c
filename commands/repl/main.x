@@ -28,7 +28,12 @@ CliRequest repl_native_request(List arguments) {
 int main(int argc, char **argv) {
   x2c_initialize_command_environment(argv[0], x2c_embedded_identity());
   List arguments = Args.from_argv(argc, argv);
-  if ("--help" in arguments || "-h" in arguments) {
+  int help = 0;
+  foreach (String argument in arguments) {
+    if (argument == "--") break;
+    if (argument == "--help" || argument == "-h") help = 1;
+  }
+  if (help) {
     puts(
       $dedent(%"
       Usage:

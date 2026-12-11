@@ -338,6 +338,7 @@ proof-conformance: build ## Optional runtime conformance comparison between prel
 
 check-native-modules: commands			## Build, load, and reject native modules
 	./unittest/probes/run-native-modules.sh
+	./unittest/probes/run-runtime-native-module.sh
 
 # Optional: no gate runs these offline probes of the Python tools. They build
 # nothing and use temporary directories, stubs, and synthetic records.

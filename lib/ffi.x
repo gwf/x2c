@@ -72,7 +72,7 @@ macro Unit $ffi.methods(
   $region.effect($name.wrap, %(summary 1 ((0 result))));
   $region.effect($name.close, %(summary 0 ()));
   $region.effect($name.free, %(summary 0 ()));
-  $region.effect($name.cleanup, %(summary 0 ()));
+  $region.effect($name.cleanup, %(free));
 }
 
 macro Unit $ffi.box(Type $name, Name $unbox) {

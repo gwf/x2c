@@ -520,6 +520,7 @@ module void _publish_unit_statics(Map statics, Map overlay, String path) {
       overlay.del($(name));
       overlay.del(%(self $name));
       overlay.del(%("source-node" (arg-names $name)));
+      overlay.del(%("source-node" (region-effect $name)));
       if (!Compiler.generated_scope(name))
         overlay[$("unit-static", name)] = owner;
     }

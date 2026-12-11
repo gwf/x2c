@@ -341,8 +341,9 @@ static void _print_help_row(
   String rest = String.new(description);
   while (rest.len() > room) {
     int cut = rest[:room + 1].rfind(" ");
+    if (cut < 0) cut = room;
     printf("%*s%s\n", column - width, "", rest[:cut]);
-    rest = rest[cut + 1:];
+    rest = rest[cut + (rest[cut] == ' '):];
     width = 0;
   }
   printf("%*s%s\n", column - width, "", rest);

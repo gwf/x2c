@@ -707,16 +707,17 @@ static int _translate_unit(
   }
   if (_inspect_collected(unit, dump)) return 0;
   if (!unit.parse()) return _fail(c);
-  c.recovery_depth = 0;
   if (_inspect_parsed(unit, filename, dump)) return 0;
   List ast = NULL;
-  try {
-    ast = c.transform(c.generate_protocol_adapters(unit.ast));
-    if (c.error_count()) return _fail(c);
-    if (_inspect_transformed(c, ast, dump)) return 0;
-    c.write_generated_code(ast, output_dir, staged);
+  with (c.recovery_depth = c.recovery_depth + 1) {
+    try {
+      ast = c.transform(c.generate_protocol_adapters(unit.ast));
+      if (c.error_count()) return _fail(c);
+      if (_inspect_transformed(c, ast, dump)) return 0;
+      c.write_generated_code(ast, output_dir, staged);
+    }
+    catch %(malformed *): return _fail(c);
   }
-  catch %(malformed *): return _fail(c);
   if (c.error_count()) return _fail(c);
   if (!c.write_depfile(request, filename, output_dir, staged)) return 1;
   // A unit that reaches here has no errors, so any diagnostic is a warning.

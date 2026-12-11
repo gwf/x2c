@@ -1233,6 +1233,19 @@ static void lisp_datum_atom_round_trips(void) {
   }
 }
 
+static void lisp_datum_token_round_trips(void) {
+  long payload = 42;
+  Var token = Var.new(<token>, &payload);
+  Buffer out = auto Buffer.new();
+  EXPECT_TRUE(out.write_datum(token, 1));
+  unsigned cursor = 0;
+  Var back = void;
+  EXPECT_TRUE(String.read_datum(out, cursor, back));
+  EXPECT_INT_EQ(cursor, out.len());
+  EXPECT_TRUE(back is <token>);
+  EXPECT_TRUE(back.pointer() == &payload);
+}
+
 /* A written Symbol reads back as itself in both modes, and plain data reads
    back through `Lisp.read` too. The empty Symbol has no plain spelling. */
 static void lisp_datum_symbol_round_trips(void) {
@@ -2414,6 +2427,7 @@ void lisp_suite(void) {
   $test.run(lisp_datum_reads_valid_string_escapes);
   $test.run(lisp_strings_take_x2c_escapes);
   $test.run(lisp_datum_atom_round_trips);
+  $test.run(lisp_datum_token_round_trips);
   $test.run(lisp_datum_symbol_round_trips);
   $test.run(lisp_pattern_matching_operations);
   $test.run(lisp_match_case_dispatch);
