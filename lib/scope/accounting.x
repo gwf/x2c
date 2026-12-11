@@ -1,10 +1,9 @@
 /*  accounting.x -- scope accounting */
 
-/* scope names
-
-   Named scopes share one registry, guarded by the metadata mutex. The
-   exit-time leak report lists each registered name with its allocation
-   count. */
+/* The exit-time leak report enumerates named scopes only with accounting on. */
+static typedef struct ScopeName {
+  ScopeRecord record, struct ScopeName *next;
+} *ScopeName;
 
 static ScopeName scope_names;
 
@@ -20,15 +19,14 @@ static atomic_size_t scope_live_requested_bytes;
 static atomic_size_t scope_peak_live_requested_bytes;
 
 /** Returns the diagnostic name of `scope`, or NULL if it has none.
-    The string belongs to the allocator's name registry and stays valid until
+    The string belongs to the scope and stays valid until
     the scope is destroyed; do not free it. A scope from `Scope.new`, and one
     the runtime created implicitly for the first allocation into an empty
     slot, both have no name.
 */
 const char *Scope.name(Scope scope) {
   _require_running();
-  ScopeName node = scope ? ((ScopeRecord) scope).name : NULL;
-  return node ? node.name : NULL;
+  return scope ? ((ScopeRecord) scope).name : NULL;
 }
 
 /** Returns a snapshot of the allocator's counters.
@@ -91,35 +89,37 @@ static void _metadata_unlock(void) {
 
 /* Return native allocation failure to the constructor, which frees its
    control record before raising without relying on Error cleanup. */
-module ScopeName _register_name(Scope scope, const char *name) {
-  size_t length = strlen(name);
+module char *_copy_name(ScopeRecord record, const char *name) {
+  size_t bytes = strlen(name) + 1;
+  char *copy = malloc(bytes);
+  if (!copy) return NULL;
+  memcpy(copy, name, bytes);
+  if (!scope_accounting) return copy;
   ScopeName node = malloc(sizeof(struct ScopeName));
-  if (!node) return NULL;
-  char *copy = malloc(length + 1);
-  if (!copy) {
-    free(node);
+  if (!node) {
+    free(copy);
     return NULL;
   }
-  if (scope_accounting) atomic_fetch_add(&raw_alloc_count, 2);
-  memcpy(copy, name, length + 1);
-  node.scope = scope;
-  node.name = copy;
+  atomic_fetch_add(&raw_alloc_count, 2);
+  node.record = record;
   _metadata_lock();
   node.next = scope_names;
   scope_names = node;
   _metadata_unlock();
-  return node;
+  return copy;
 }
 
-module void _unregister_name(ScopeName node) {
-  if (!node) return;
-  _metadata_lock();
-  ScopeName *link = &scope_names;
-  while (*link != node) link = &(*link).next;
-  *link = node.next;
-  _metadata_unlock();
-  _raw_free(node.name);
-  _raw_free(node);
+module void _free_name(ScopeRecord record) {
+  if (scope_accounting) {
+    _metadata_lock();
+    ScopeName *link = &scope_names;
+    while ((*link).record != record) link = &(*link).next;
+    ScopeName node = *link;
+    *link = node.next;
+    _metadata_unlock();
+    _raw_free(node);
+  }
+  _raw_free(record.name);
 }
 
 module void _record_allocation(size_t size) {
@@ -181,8 +181,8 @@ module void _report_leaks(void) {
   fprintf(stderr, "\tlive_allocations: %zu\n", stats.live_allocations);
   for (ScopeName node = scope_names; node; node = node.next)
     fprintf(
-      stderr, "\tscope \"%s\": %zu allocations\n", node.name,
-      _allocation_count(node.scope));
+      stderr, "\tscope \"%s\": %zu allocations\n", node.record.name,
+      _allocation_count(&node.record.scope));
   size_t raw_allocs = atomic_load(&raw_alloc_count);
   size_t raw_frees = atomic_load(&raw_free_count);
   if (raw_allocs != raw_frees)
@@ -201,7 +201,7 @@ static size_t _allocation_count(Scope s) {
 module void _free_name_registry(void) {
   while (scope_names) {
     ScopeName next = scope_names.next;
-    _raw_free(scope_names.name);
+    _raw_free(scope_names.record.name);
     _raw_free(scope_names);
     scope_names = next;
   }

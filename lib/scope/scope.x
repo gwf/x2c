@@ -64,15 +64,11 @@ protocol Cleanup(Scope);
 
    Each thread installs one execution's base slot, active slot, pushed slots,
    and open retain records. Its native root cell remains stable across
-   execution switches. Named scopes share one process-wide registry. */
+   execution switches. */
 
 module typedef struct ScopeRetain {
   Scope scope, *slot;
 } ScopeRetain;
-
-module typedef struct ScopeName {
-  Scope scope, char *name, struct ScopeName *next;
-} *ScopeName;
 
 module typedef struct ScopeSlab {
   struct ScopeSlab *next;
@@ -92,7 +88,7 @@ module typedef struct ScopeArena {
 /* An arena record owns the trailing ScopeArena in the same allocation. */
 module typedef struct ScopeRecord {
   struct Scope scope;
-  ScopeName name;
+  char *name;
   ScopeArena arena;
 } *ScopeRecord;
 

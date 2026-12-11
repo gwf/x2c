@@ -631,7 +631,7 @@ Source: `lib/scope/allocation.x`
 `const char *Scope.name(Scope scope)`
 
 Returns the diagnostic name of `scope`, or NULL if it has none.
-The string belongs to the allocator's name registry and stays valid until
+The string belongs to the scope and stays valid until
 the scope is destroyed; do not free it. A scope from `Scope.new`, and one
 the runtime created implicitly for the first allocation into an empty
 slot, both have no name.

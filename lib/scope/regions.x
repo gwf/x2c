@@ -415,9 +415,8 @@ module Scope _new_scope(const char *name) {
 static ScopeRecord _new_record(const char *name, size_t size) {
   ScopeRecord record = _data_malloc(size);
   *record = (struct ScopeRecord) {0};
-  Scope scope = &record.scope;
   if (name) {
-    record.name = _register_name(scope, name);
+    record.name = _copy_name(record, name);
     if (!record.name) {
       free(record);
       $scope.fail(<alloc-fail>, "Scope.new");
@@ -455,7 +454,7 @@ static void _destroy_chain(Scope scope) {
     }
     ScopeRecord record = (ScopeRecord) scope;
     if (__builtin_expect(record.arena != NULL, 0)) _free_slabs(record.arena);
-    _unregister_name(record.name);
+    if (record.name) _free_name(record);
     if (scope_accounting) atomic_fetch_add(&scope_destructions, 1);
     free(scope);
     scope = down;
