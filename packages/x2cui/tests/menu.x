@@ -5,6 +5,7 @@ import "x2cui" with App, AppMenu, AppExit, AppExitRequest, Ui, TextField;
 
 #ifdef __APPLE__
 bool menu_test_items(const char *name, bool present);
+bool menu_test_check_updates(bool choose);
 bool menu_test_borderless(void *native, bool expected);
 void menu_test_close(void *native);
 #endif
@@ -22,6 +23,25 @@ static void field_frame(AppMenu menu, Ui ui, TextField text, bool secret) {
   ui.end_frame();
 }
 
+// A second host menu takes the in-window path while Cocoa owns the menu bar.
+static void check_in_window_updates(App app, Ui ui) {
+  auto AppMenu menu = AppMenu.open_with_updates(app, "Menu Test", "1.2.3", true);
+  assert(!menu.native && !menu.take_update_request());
+  const cui_key keys[] = {CUI_KEY_NONE, CUI_KEY_NONE, CUI_KEY_F10, CUI_KEY_ENTER,
+    CUI_KEY_NONE, CUI_KEY_DOWN, CUI_KEY_ENTER};
+  for (size_t i = 0; i < sizeof keys / sizeof *keys; i++) {
+    if (keys[i] != CUI_KEY_NONE) {
+      cui_input_key(ui, keys[i], true, 0);
+      cui_input_key(ui, keys[i], false, 0);
+    }
+    assert(menu.frame());
+    assert(!menu.draw());
+    ui.end_frame();
+  }
+  assert(menu.take_update_request());
+  assert(!menu.take_update_request());
+}
+
 int main(void) {
   App app = auto App.open(title: "Test", hidden: true, continuous: true, renderer: software);
   Ui ui = app.ui();
@@ -32,7 +52,9 @@ int main(void) {
   auto AppMenu menu = AppMenu.open(app, "Menu Test", "1.2.3", true);
 #ifdef __APPLE__
   assert(menu_test_items("Menu Test", true));
+  assert(!menu_test_check_updates(false));
 #endif
+  check_in_window_updates(app, ui);
   field_frame(menu, ui, text, false);
   field_frame(menu, ui, text, false);
   // Collapse any initial selection, then select all through the menu.
@@ -58,6 +80,14 @@ int main(void) {
   menu = NULL;
 #ifdef __APPLE__
   assert(menu_test_items("Menu Test", false));
+  menu = AppMenu.open_with_updates(app, "Menu Test", "1.2.3", false);
+  assert(!menu.take_update_request());
+  assert(menu_test_check_updates(true));
+  assert(menu.take_update_request());
+  assert(!menu.take_update_request());
+  menu.close();
+  menu = NULL;
+  assert(!menu_test_check_updates(false));
   AppExit exit = AppExit.new(app);
   void *native = cui_app_native_window(app);
   assert(app.set_frameless(true));

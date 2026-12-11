@@ -10,6 +10,7 @@
 
 @implementation X2CUICommands
 - (BOOL)validateMenuItem:(NSMenuItem *)item {
+    if (item.tag == X2CUI_CHECK_UPDATES) return self.menu->offers_updates;
     NSWindow *window = (__bridge NSWindow *)cui_app_native_window(self.menu->app);
     return NSApp.keyWindow == window && x2cui_action_enabled(self.menu, (int)item.tag);
 }
@@ -39,9 +40,14 @@ void x2cui_menu_attach(x2cui_app_menu *menu) {
         [@"About " stringByAppendingString:@(menu->name)] key:@""];
     [application insertItem:about atIndex:0];
     [target.installed addObject:about];
+    if (menu->offers_updates) {
+        NSMenuItem *updates = [target item:X2CUI_CHECK_UPDATES title:@"Check for Updates\u2026" key:@""];
+        [application insertItem:updates atIndex:target.installed.count];
+        [target.installed addObject:updates];
+    }
     if (menu->offers_settings) {
         NSMenuItem *settings = [target item:X2CUI_SETTINGS title:@"Settings\u2026" key:@","];
-        [application insertItem:settings atIndex:1];
+        [application insertItem:settings atIndex:target.installed.count];
         [target.installed addObject:settings];
     }
     NSMenuItem *separator = NSMenuItem.separatorItem;
@@ -51,7 +57,7 @@ void x2cui_menu_attach(x2cui_app_menu *menu) {
     [bar insertItem:edit atIndex:1];
     edit.submenu = [[NSMenu alloc] initWithTitle:@"Edit"];
     NSArray *keys = @[@"z", @"Z", @"x", @"c", @"v", @"a"];
-    for (int action = X2CUI_UNDO; action < X2CUI_ACTION_COUNT; action++) {
+    for (int action = X2CUI_UNDO; action <= X2CUI_SELECT_ALL; action++) {
         if (action == X2CUI_CUT || action == X2CUI_SELECT_ALL)
             [edit.submenu addItem:NSMenuItem.separatorItem];
         [edit.submenu addItem:[target item:action title:@(x2cui_action_title(action))

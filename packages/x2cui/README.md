@@ -314,6 +314,11 @@ int main(void) {
 }
 ```
 
+Use `AppMenu.open_with_updates(app, name, version, settings)` to include
+Check for Updates in the application menu. After `menu.draw()`, call
+`menu.take_update_request()`. It returns true once for a pending request so
+the app can start its update check.
+
 CUI text fields supply the enabled commands from their selection, edit history
 and writable state. A custom component identifies itself with
 `menu.target(component_id)` and sets the commands its current selection supports

@@ -6,6 +6,7 @@ static const struct {
     cui_key key;
     bool shift;
 } commands[] = {
+    [X2CUI_CHECK_UPDATES] = {"Check for Updates...", CUI_KEY_NONE},
     [X2CUI_ABOUT] = {"About", CUI_KEY_NONE},
     [X2CUI_SETTINGS] = {"Settings...", CUI_KEY_COMMA},
     [X2CUI_UNDO] = {"Undo", CUI_KEY_Z},
@@ -42,6 +43,7 @@ void x2cui_edit_send(x2cui_app_menu *menu, cui_ctx *ui, int action) {
 
 bool x2cui_action_enabled(x2cui_app_menu *menu, int action) {
     if (action == X2CUI_ABOUT) return true;
+    if (action == X2CUI_CHECK_UPDATES) return menu->offers_updates;
     if (action == X2CUI_SETTINGS) return menu->offers_settings;
     return (x2cui_menu_available(menu) & (1u << action)) != 0;
 }
@@ -50,6 +52,7 @@ bool x2cui_action_perform(x2cui_app_menu *menu, int action) {
     if (!x2cui_action_enabled(menu, action)) return false;
     cui_ctx *ui = cui_app_ui(menu->app);
     if (action == X2CUI_ABOUT) menu->about = true;
+    else if (action == X2CUI_CHECK_UPDATES) menu->update_requested = true;
     else if (action == X2CUI_SETTINGS) menu->settings = true;
     else x2cui_edit_send(menu, ui, action);
     cui_request_redraw(ui);

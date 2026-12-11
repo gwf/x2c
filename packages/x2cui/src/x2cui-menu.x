@@ -3,11 +3,21 @@
 
 /** Attaches the host menu and browser clipboard where available. */
 AppMenu AppMenu.open(App app, String name, String version, bool settings) {
+  return _open_menu(app, name, version, settings, false);
+}
+
+/** Also offers Check for Updates in the application menu. */
+AppMenu AppMenu.open_with_updates(App app, String name, String version, bool settings) {
+  return _open_menu(app, name, version, settings, true);
+}
+
+static AppMenu _open_menu(App app, String name, String version, bool settings, bool updates) {
   AppMenu menu = xcalloc(1, sizeof *menu);
   menu.app = app;
   menu.name = strdup(name ? name : "Application");
   menu.version = strdup(version ? version : "");
   menu.offers_settings = settings;
+  menu.offers_updates = updates;
   menu.deferred = -1;
   x2cui_menu_attach(menu);
   return menu;
@@ -67,6 +77,8 @@ bool AppMenu.draw(AppMenu menu) {
     ui.menu_bar_menu (String.new(menu.name)) {
       menu.bar_open = true;
       if (ui.menu_item("About")) x2cui_action_perform(menu, X2CUI_ABOUT);
+      if (menu.offers_updates && ui.menu_item("Check for Updates..."))
+        x2cui_action_perform(menu, X2CUI_CHECK_UPDATES);
       if (menu.offers_settings && ui.menu_item("Settings..."))
         x2cui_action_perform(menu, X2CUI_SETTINGS);
     }
@@ -93,6 +105,13 @@ bool AppMenu.draw(AppMenu menu) {
   return requested;
 }
 
+/** Returns true once after the user selects Check for Updates. */
+bool AppMenu.take_update_request(AppMenu menu) {
+  bool requested = menu.update_requested;
+  menu.update_requested = false;
+  return requested;
+}
+
 /** True while a menu or About dialog takes pointer input from custom content. */
 bool AppMenu.presenting(AppMenu menu) =>
   menu.bar_open || menu.context_open || menu.about;
@@ -109,7 +128,7 @@ void AppMenu.context(AppMenu menu, String id) {
 
 static void _menu_items(AppMenu menu, unsigned available) {
   Ui ui = App.ui(menu.app);
-  for (int id = X2CUI_UNDO; id < X2CUI_ACTION_COUNT; id++) {
+  for (int id = X2CUI_UNDO; id <= X2CUI_SELECT_ALL; id++) {
     if (id == X2CUI_CUT || id == X2CUI_SELECT_ALL) ui.menu_separator();
     cui_menu_item_opts options = {
       .shortcut = x2cui_menu_shortcut_label(menu, id),

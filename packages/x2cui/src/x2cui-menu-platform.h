@@ -5,7 +5,7 @@
 
 typedef enum x2cui_action {
     X2CUI_ABOUT, X2CUI_SETTINGS, X2CUI_UNDO, X2CUI_REDO, X2CUI_CUT,
-    X2CUI_COPY, X2CUI_PASTE, X2CUI_SELECT_ALL, X2CUI_ACTION_COUNT
+    X2CUI_COPY, X2CUI_PASTE, X2CUI_SELECT_ALL, X2CUI_CHECK_UPDATES, X2CUI_ACTION_COUNT
 } x2cui_action;
 
 typedef struct x2cui_app_menu {
@@ -16,6 +16,7 @@ typedef struct x2cui_app_menu {
     bool about, settings, offers_settings, bar_open, context_open;
     int deferred, custom_modifier;
     void *native;
+    bool offers_updates, update_requested;
 } x2cui_app_menu;
 
 const char *x2cui_action_title(int action);
