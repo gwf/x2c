@@ -45,7 +45,8 @@ full-scale result.
 `--jobs N` (4 unless given) is the most processes a row runs at once and the
 CPU limit of each Linux container. The emulated Linux build is slow and
 takes every CPU it is allowed. Run the speed row on an otherwise idle
-machine; its numbers are wrong under load.
+machine; its numbers are wrong under load. A Linux speed result from a
+container that the host emulates says so in its cell.
 
 A row whose process ends without a result is red. Its cell gives the exit
 reason, the last case the row recorded, and the end of its output. A

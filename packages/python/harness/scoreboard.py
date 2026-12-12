@@ -79,6 +79,13 @@ def record(name, where, result, python):
         out.write("\n")
 
 
+def mark_emulated(name, where):
+    """Notes on a container's result that this host emulated its machine."""
+    result, host = load(name, where), host_platform()
+    if result and host.split("-")[1] != where.split("-")[1]:
+        record(name, where, dict(result, emulated=host), result["python"])
+
+
 def cell(result):
     if not result:
         return "not run"
@@ -97,6 +104,10 @@ def show(out=sys.stdout):
         for where in PLATFORMS:
             result = load(name, where)
             print(f"  {where:13} {cell(result)}", file=out)
+            if (result or {}).get("emulated"):
+                print(f"      ran {where} under emulation on a "
+                      f"{result['emulated']} host; no native {where} "
+                      "figure exists", file=out)
             for line in (result or {}).get("details", {}).get("lines", ()):
                 print(f"      {line}", file=out)
 
@@ -283,6 +294,9 @@ def linux(argv):
                 print(f"{name}: no result from the container, whose run "
                       f"ended with status {ran.returncode}; its cell stays "
                       "as it is", file=sys.stderr)
+        # Only the speed row's figures depend on how fast the machine is.
+        if "speed" in inside:
+            mark_emulated("speed", where)
     if "install" in wanted:
         linux_install(where, dist, results, jobs)
 
