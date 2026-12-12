@@ -15,6 +15,11 @@
 #include <stdio.h>
 #include <string.h>
 
+/* digest/sha256.c compresses one block on the processor's SHA instructions,
+   or returns zero where the processor lacks them. */
+extern int x2c_sha256_block(
+  uint32_t *state, const unsigned char *block, const uint32_t *round);
+
 /* FIPS 180-4 section 4.2.2: the first 32 bits of the fractional parts of the
    cube roots of the first 64 primes. */
 static const uint32_t _ROUND[64] = {
@@ -101,6 +106,7 @@ static void _absorb(_Sha256 &sha, const unsigned char *bytes, size_t count) {
 }
 
 static void _compress(_Sha256 &sha, const unsigned char *block) {
+  if (x2c_sha256_block(sha.state, block, _ROUND)) return;
   uint32_t w[64];
   for (int i = 0; i < 16; i++)
     w[i] = (uint32_t) block[4 * i] << 24 | (uint32_t) block[4 * i + 1] << 16 |
