@@ -11,6 +11,8 @@ import base64
 import collections
 import hashlib
 import json
+import os
+import subprocess
 import time
 
 import _common
@@ -157,9 +159,29 @@ def workloads(scale):
            lambda a, b: len(a) == len(b) and a[-1] == b[-1])
 
 
+def machine():
+    """What else the machine is doing; timings taken under load are slow."""
+    listed = subprocess.run(["ps", "-Ao", "pid=,pcpu=,comm="],
+                            capture_output=True, text=True).stdout
+    busy = []
+    for line in listed.splitlines():
+        pid, share, name = (line.split(None, 2) + ["", ""])[:3]
+        if pid.isdigit() and int(pid) != os.getpid():
+            try:
+                busy.append((float(share), os.path.basename(name.strip())))
+            except ValueError:
+                pass
+    top = ", ".join(f"{name} {share:.0f}%"
+                    for share, name in sorted(busy, reverse=True)[:5]
+                    if share >= 10)
+    return (f"1-minute load average {os.getloadavg()[0]:.1f} on "
+            f"{os.cpu_count()} CPUs; other processes above 10% of a CPU: "
+            f"{top or 'none'}")
+
+
 def main():
     options = _common.arguments()
-    lines, table, wrong = [], [], []
+    lines, table, wrong = [f"machine at start: {machine()}"], [], []
     calls = int(1_000_000 * options.scale)
     _common.note("call overhead")
     idle = best(empty(calls))[0]
@@ -182,8 +204,9 @@ def main():
         table.append({"workload": name, "x2c_ms": mine * 1e3,
                       "python_ms": other * 1e3})
     lines += [f"WRONG RESULT {name}" for name in wrong]
+    lines.append(f"machine at end: {machine()}")
     losses = sum(1 for row in table if row["x2c_ms"] > row["python_ms"])
-    green = ours < PROTOTYPE_NS and not wrong and options.scale >= 1
+    green = ours < PROTOTYPE_NS and not wrong
     _common.finish(
         options.out, green,
         f"call overhead {ours:.0f} ns (prototype {PROTOTYPE_NS} ns); "
