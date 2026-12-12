@@ -18,13 +18,17 @@ static int __61 = 0;
 
 __attribute__((constructor, noinline, cold)) static void __62(void);
 
+static int _write_datum(Buffer out, Var value, int tagged, int token_addresses);
+
+static int _read_datum(String text, unsigned * cursor, Var * out, int token_addresses);
+
 static int _read_frame_bytes(const char * bytes, size_t size, size_t * used, Var * value);
 
-static int _write_list(Buffer out, List list, int tagged);
+static int _write_list(Buffer out, List list, int tagged, int token_addresses);
 
-static int _write_array(Buffer out, Array array);
+static int _write_array(Buffer out, Array array, int token_addresses);
 
-static int _write_map(Buffer out, Map map);
+static int _write_map(Buffer out, Map map, int token_addresses);
 
 static int _tag_headed(List list);
 
@@ -32,11 +36,13 @@ static int _write_atom(Buffer out, Var value, int tagged);
 
 static void _write_number(Buffer out, Var value);
 
-static Var _decode(Var value);
+static Var _decode(Var value, int token_addresses);
 
-static List _decode_list(List list);
+static Var _decode_token(List list, int token_addresses);
 
-static Map _decode_map(List entries);
+static List _decode_list(List list, int token_addresses);
+
+static Map _decode_map(List entries, int token_addresses);
 
 static Var _decode_number(String tag, String text);
 
@@ -167,8 +173,6 @@ int Buffer_write_datum_frame(Buffer out, Var value){
 
 Buffer Buffer_clear(Buffer);
 
-int Buffer_write_datum(Buffer out, Var value, int tagged);
-
 Buffer Buffer_printf(Buffer, const char *, ...);
 
 size_t Buffer_len(Buffer);
@@ -178,10 +182,15 @@ Buffer Buffer_write_buffer(Buffer, Buffer);
 int Buffer_write_datum_frame_with(Buffer out, Buffer body, Var value){
   if(! __61) __62();
   Buffer_clear(body);
-  if(! Buffer_write_datum(body, value, 1)) return 0;
+  if(! _write_datum(body, value, 1, 1)) return 0;
   Buffer_printf(out, "%zu\n", Buffer_len(body));
   Buffer_write_buffer(out, body);
   return 1;
+}
+
+int Buffer_write_datum(Buffer out, Var value, int tagged){
+  if(! __61) __62();
+  return _write_datum(out, value, tagged, 0);
 }
 
 static int Var_is_row(Var, unsigned, unsigned long, unsigned long);
@@ -216,9 +225,8 @@ static Map Var_map_payload(Var);
 
 void * Var_pointer(Var);
 
-int Buffer_write_datum(Buffer out, Var value, int tagged){
-  if(! __61) __62();
-  if(Var_is_row(value, 9, 7, 4)) return _write_list(out, Var_list_payload(value), tagged);
+static int _write_datum(Buffer out, Var value, int tagged, int token_addresses){
+  if(Var_is_row(value, 9, 7, 4)) return _write_list(out, Var_list_payload(value), tagged, token_addresses);
   if(tagged && Var_is_null(value)) Buffer_write(out, "(x2c.null)");
   else if(tagged && Var_is_void(value)) Buffer_write(out, "(x2c.void)");
   else if(tagged && Var_is(value, 1328354264) && ! Var_symbol(value)) Buffer_write(out, "(x2c.symbol0)");
@@ -227,9 +235,9 @@ int Buffer_write_datum(Buffer out, Var value, int tagged){
   else if(tagged &&(Var_is_floating(value) ||(Var_is_integer(value) && ! Var_is(value, 3453797)))) _write_number(out, value);
   else if(Var_is_integer(value)) Buffer_printf(out, "%ld", Var_integer(value));
   else if(Var_is_floating(value)) Buffer_printf(out, "%.17g", Var_floating(value));
-  else if(tagged && Var_is(value, 3313778)) return _write_array(out, Var_array_payload(value));
-  else if(tagged && Var_is(value, 26720)) return _write_map(out, Var_map_payload(value));
-  else if(tagged && Var_is_row(value, 11, 7, 5)) Buffer_printf(out, "(x2c.token %llu)", (unsigned long long)(uintptr_t) Var_pointer(value));
+  else if(tagged && Var_is(value, 3313778)) return _write_array(out, Var_array_payload(value), token_addresses);
+  else if(tagged && Var_is(value, 26720)) return _write_map(out, Var_map_payload(value), token_addresses);
+  else if(tagged && token_addresses && Var_is_row(value, 11, 7, 5)) Buffer_printf(out, "(x2c.token %llu)", (unsigned long long)(uintptr_t) Var_pointer(value));
   else return 0;
   return 1;
 }
@@ -271,9 +279,13 @@ int Buffer_read_datum_frame(Buffer input, size_t * pos, Var * value){
 
 int String_read_datum(String text, unsigned * cursor, Var * out){
   if(! __61) __62();
+  return _read_datum(text, &((* cursor)), &((* out)), 0);
+}
+
+static int _read_datum(String text, unsigned * cursor, Var * out, int token_addresses){
   Var value =((void) 0, Void);
   if(String_read_lisp_form(text, &((* cursor)), &(value)) != 46228810) return 0;
-  (* out) = _decode(value);
+  (* out) = _decode(value, token_addresses);
   return 1;
 }
 
@@ -320,30 +332,30 @@ static int _read_frame_bytes(const char * bytes, size_t size, size_t * used, Var
   for(size_t i = 0;  i < header;  i ++){
     char ch = bytes[i];
     if(ch < '0' || ch > '9'){
-      static const X2CErrorSite _58 = {.file = "../../lib/datum.x",.function = "_read_frame_bytes",.line = 152,.runtime = 1};
-      x2c_error_raise_n(& _58, 28682226919752, 1, Symbol_var(13765450), String_var(String_new_len(bytes, (int) header)));
+      static const X2CErrorSite _60 = {.file = "../../lib/datum.x",.function = "_read_frame_bytes",.line = 168,.runtime = 1};
+      x2c_error_raise_n(& _60, 28682226919752, 1, Symbol_var(13765450), String_var(String_new_len(bytes, (int) header)));
       __builtin_unreachable();
     }
     size_t digit =(size_t)(ch - '0');
     if(length >(SIZE_MAX - digit) / 10){
-      static const X2CErrorSite _59 = {.file = "../../lib/datum.x",.function = "_read_frame_bytes",.line = 155,.runtime = 1};
-      x2c_error_raise_n(& _59, 28682226919752, 1, Symbol_var(13765450), String_var(String_new_len(bytes, (int) header)));
+      static const X2CErrorSite _61 = {.file = "../../lib/datum.x",.function = "_read_frame_bytes",.line = 171,.runtime = 1};
+      x2c_error_raise_n(& _61, 28682226919752, 1, Symbol_var(13765450), String_var(String_new_len(bytes, (int) header)));
       __builtin_unreachable();
     }
     length = length * 10 + digit;
   }
   if(size - header - 1 < length) return 0;
   if(length > INT_MAX - 1){
-    static const X2CErrorSite _60 = {.file = "../../lib/datum.x",.function = "_read_frame_bytes",.line = 160,.runtime = 1};
-    x2c_error_raise_n(& _60, 28682226919752, 1, Symbol_var(13765450), String_var(String_new_len(bytes, (int) header)));
+    static const X2CErrorSite _62 = {.file = "../../lib/datum.x",.function = "_read_frame_bytes",.line = 176,.runtime = 1};
+    x2c_error_raise_n(& _62, 28682226919752, 1, Symbol_var(13765450), String_var(String_new_len(bytes, (int) header)));
     __builtin_unreachable();
   }
   String frame = String_new_len(newline + 1, (int) length);
   unsigned cursor = 0;
   (* value) =((void) 0, Void);
-  if(! String_read_datum(frame, &(cursor), &((* value)))){
-    static const X2CErrorSite _61 = {.file = "../../lib/datum.x",.function = "_read_frame_bytes",.line = 164,.runtime = 1};
-    x2c_error_raise_n(& _61, 28682226919752, 1, Symbol_var(13765450), String_var(frame));
+  if(! _read_datum(frame, &(cursor), &((* value)), 1)){
+    static const X2CErrorSite _63 = {.file = "../../lib/datum.x",.function = "_read_frame_bytes",.line = 180,.runtime = 1};
+    x2c_error_raise_n(& _63, 28682226919752, 1, Symbol_var(13765450), String_var(frame));
     __builtin_unreachable();
   }
   (* used) = header + 1 + length;
@@ -356,11 +368,11 @@ static Var List_car(List);
 
 Buffer Buffer_write_char(Buffer, char);
 
-static int _write_list(Buffer out, List list, int tagged){
+static int _write_list(Buffer out, List list, int tagged, int token_addresses){
   int quoted = tagged && _tag_headed(list);
   Buffer_write(out, quoted ? "(x2c.quote (" : "(");
   for(List p = list;  List_truth(p);  p = List_cdr(p)){
-    if(! Buffer_write_datum(out, List_car(p), tagged)) return 0;
+    if(! _write_datum(out, List_car(p), tagged, token_addresses)) return 0;
     if(List_truth(List_cdr(p))) Buffer_write_char(out, ' ');
   }
   Buffer_write(out, quoted ? "))" : ")");
@@ -369,7 +381,7 @@ static int _write_list(Buffer out, List list, int tagged){
 
 int Array_try_next(Array, int *, Var *);
 
-static int _write_array(Buffer out, Array array){
+static int _write_array(Buffer out, Array array, int token_addresses){
   Buffer_write(out, "(x2c.array");
   {
     Var item;
@@ -380,7 +392,7 @@ static int _write_array(Buffer out, Array array){
       item = _6;
       {
         Buffer_write_char(out, ' ');
-        if(! Buffer_write_datum(out, item, 1)) return 0;
+        if(! _write_datum(out, item, 1, token_addresses)) return 0;
       }
 
     }
@@ -392,7 +404,7 @@ static int _write_array(Buffer out, Array array){
 
 int Map_try_next(Map, unsigned *, Var *, Var *);
 
-static int _write_map(Buffer out, Map map){
+static int _write_map(Buffer out, Map map, int token_addresses){
   Buffer_write(out, "(x2c.map");
   {
     Var key, item;
@@ -405,9 +417,9 @@ static int _write_map(Buffer out, Map map){
       item = _13;
       {
         Buffer_write(out, " (");
-        if(! Buffer_write_datum(out, key, 1)) return 0;
+        if(! _write_datum(out, key, 1, token_addresses)) return 0;
         Buffer_write_char(out, ' ');
-        if(! Buffer_write_datum(out, item, 1)) return 0;
+        if(! _write_datum(out, item, 1, token_addresses)) return 0;
         Buffer_write_char(out, ')');
       }
 
@@ -487,17 +499,15 @@ Symbol Symbol_new(const char *);
 
 static Var List_caddr(List);
 
-Var Var_new(Symbol, ...);
-
 static Var Array_var(Array);
 
 Array List_array(List);
 
 static Var Map_var(Map);
 
-static Var _decode(Var value){
+static Var _decode(Var value, int token_addresses){
   if(! Var_is_row(value, 9, 7, 4) || Var_is_nil(value)) return value;
-  if(! _tag_headed(Var_list_payload(value))) return List_var(_decode_list(Var_list_payload(value)));
+  if(! _tag_headed(Var_list_payload(value))) return List_var(_decode_list(Var_list_payload(value), token_addresses));
   List list = Var_list_payload(value);
   String tag = Var_str(List_car(list));
   switch(__2(tag)){
@@ -507,11 +517,29 @@ static Var _decode(Var value){
     case 4 : return Atom_intern(Var_str(List_cadr(list)));
     case 5 : return Symbol_var(Symbol_new(Var_str(List_cadr(list))));
     case 6 : return _decode_number(Var_str(List_cadr(list)), Var_str(List_caddr(list)));
-    case 7 : return Var_new(42948956, (void *)(ulong) Var_integer(List_cadr(list)));
-    case 8 : return List_var(_decode_list(Var_list_payload(List_cadr(list))));
-    case 9 : return Array_var(List_array(_decode_list(List_cdr(list))));
+    case 7 : return _decode_token(list, token_addresses);
+    case 8 : return List_var(_decode_list(Var_list_payload(List_cadr(list)), token_addresses));
+    case 9 : return Array_var(List_array(_decode_list(List_cdr(list), token_addresses)));
   }
-  return Map_var(_decode_map(List_cdr(list)));
+  return Map_var(_decode_map(List_cdr(list), token_addresses));
+}
+
+String String_join(String, List);
+
+Var Var_new(Symbol, ...);
+
+static Var _decode_token(List list, int token_addresses){
+  if(! token_addresses){
+    Var _58 = String_var(String_join(NULL, cons(String_var(String_new("String.read_datum")), NULL)));
+    Var _59 = String_var(String_join(NULL, cons(String_var(String_new("x2c.token requires a private datum frame")), NULL)));
+    {
+      static const X2CErrorSite _64 = {.file = "../../lib/datum.x",.function = "_decode_token",.line = 296,.runtime = 1};
+      x2c_error_raise_n(& _64, 28682226919752, 2, Symbol_var(34096809266140), _58, Symbol_var(1218550748), _59);
+      __builtin_unreachable();
+    }
+
+  }
+  return Var_new(42948956, (void *)(ulong) Var_integer(List_cadr(list)));
 }
 
 Array Array_new(void);
@@ -520,7 +548,7 @@ Var Array_push(Array, Var);
 
 List Array_list_free(Array);
 
-static List _decode_list(List list){
+static List _decode_list(List list, int token_addresses){
   Array items = Array_new();
   {
     Var item;
@@ -529,7 +557,7 @@ static List _decode_list(List list){
     Var _25;
     while(List_try_next(_23, &(_24), &(_25))){
       item = _25;
-      Array_push(items, _decode(item));
+      Array_push(items, _decode(item, token_addresses));
     }
 
   }
@@ -538,7 +566,7 @@ static List _decode_list(List list){
 
 Map Map_new(void);
 
-static Map _decode_map(List entries){
+static Map _decode_map(List entries, int token_addresses){
   Map map = Map_new();
   {
     List entry;
@@ -547,7 +575,7 @@ static Map _decode_map(List entries){
     Var _31;
     while(List_try_next(_29, &(_30), &(_31))){
       entry = Var_list_payload(_31);
-      Map_setindex(map, _decode(List_car(entry)), _decode(List_cadr(entry)));
+      Map_setindex(map, _decode(List_car(entry), token_addresses), _decode(List_cadr(entry), token_addresses));
     }
 
   }

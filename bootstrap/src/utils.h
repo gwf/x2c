@@ -9,6 +9,7 @@
 #include "logger.h"
 #include "path.h"
 #include "process.h"
+#include "random.h"
 #include "report.h"
 #include "sourceview.h"
 #define FNV_OFFSET_BASIS 0xcbf29ce484222325ULL

@@ -10,6 +10,8 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+extern int x2c_sha256_block(uint32_t * state, const unsigned char * block, const uint32_t * round);
+
 String String_sha256(String text);
 
 String File_sha256(File file);

@@ -120,7 +120,7 @@ int Compiler_write_depfile(Compiler compiler, CliRequest request, String input, 
         if(_40 == 0){
           List volatile failure;
           failure = Var_list_payload(x2c_error_catch_capture(_0, 0));
-          error = Var_long_at(List_assoc(failure, Symbol_var(11703198)), ({ static const X2CErrorSite _59 = {.file = "../../src/deps.x",.function = "Compiler_write_depfile",.line = 51}; & _59; }));
+          error = Var_long_at(List_assoc(failure, Symbol_var(11703198)), ({ static const X2CErrorSite _59 = {.file = "../../src/deps.x",.function = "Compiler_write_depfile",.line = 52}; & _59; }));
         }
 
       }

@@ -83,10 +83,16 @@ typedef struct f10_allocation___ScopeArenaHeader{
 f10_allocation___ScopeArenaHeader;
 _Static_assert(sizeof(f10_allocation___ScopeArenaHeader) == sizeof(struct ScopeAlloc) && sizeof(f10_allocation___ScopeArenaHeader) % _Alignof(max_align_t) == 0 && sizeof(uintptr_t) == sizeof(ScopeAlloc), "Scope arena header must match ScopeAlloc layout and alignment");
 typedef struct f10_allocation___ScopeMetadata{
-  size_t requested_size;  void(* drop)(void *);
+  size_t requested_size;  uintptr_t owner_tagged;
 }
 f10_allocation___ScopeMetadata;
-_Static_assert((sizeof(f10_allocation___ScopeMetadata) + sizeof(struct ScopeAlloc)) % _Alignof(max_align_t) == 0, "Scope allocation prefix must preserve payload alignment");
+typedef struct f10_allocation___ScopeFinalizer{
+  void(* drop)(void *), * padding;
+}
+f10_allocation___ScopeFinalizer;
+static const size_t f10_allocation___ALLOC_PREFIX = sizeof(f10_allocation___ScopeMetadata) + sizeof(struct ScopeAlloc);
+static const size_t f10_allocation___MAX_ALLOC_SIZE = SIZE_MAX - sizeof(f10_allocation___ScopeFinalizer) - sizeof(f10_allocation___ScopeMetadata) - sizeof(struct ScopeAlloc);
+_Static_assert((sizeof(f10_allocation___ScopeMetadata) + sizeof(struct ScopeAlloc)) % _Alignof(max_align_t) == 0 && sizeof(f10_allocation___ScopeFinalizer) % _Alignof(max_align_t) == 0, "Scope allocation prefix must preserve payload alignment");
 static int __2 = 0;
 static int f10_allocation____needs_move(void * ptr, Scope * slot);
 static void * f10_allocation____malloc_in(Scope * slot, size_t size, void(* drop)(void *));
@@ -102,13 +108,15 @@ static void * f10_allocation____arena_realloc(void * ptr, size_t size);
 static void f10_allocation____asan_poison(void * ptr, size_t size);
 static void _asan_unpoison(void * ptr, size_t size);
 static void f10_allocation____attach(Scope scope, ScopeAlloc alloc);
+static Scope f10_allocation____owner(ScopeAlloc alloc);
+static void f10_allocation____set_owner(ScopeAlloc alloc, Scope scope);
 static void * _data_malloc(size_t size);
 static void * f10_allocation____calloc_in(Scope * slot, size_t count, size_t size);
 static void * f10_allocation____memdup_in(Scope * slot, const void * ptr, size_t size);
 static void f10_allocation____free(ScopeAlloc alloc);
 static void _detach(ScopeAlloc alloc);
-static void f10_allocation____point_to(ScopeAlloc prev, ScopeAlloc alloc);
 static void _release(ScopeAlloc alloc);
+static void * f10_allocation____native_base(f10_allocation___ScopeMetadata * meta);
 static void f10_allocation____relink(ScopeAlloc alloc, ScopeAlloc prev, ScopeAlloc next);
 static _Thread_local Scope f7_regions___scope_root;
 static _Thread_local struct ScopeThreadState f7_regions___scope_thread;
@@ -199,7 +207,7 @@ void * Scope_malloc(size_t size){
 void * Scope_malloc_finalized(size_t size, void(* drop)(void *)){
   if(! __2) Scope_initialize();  _require_running();  if(! drop){
     const X2CErrorSite _0 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 101, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 106, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _0, 4372499598, "Scope.malloc_finalized");  __builtin_unreachable();
   }
@@ -213,7 +221,7 @@ void * Scope_malloc_in(Scope * slot, size_t size){
 void * Scope_malloc_finalized_in(Scope * s, size_t size, void(* drop)(void *)){
   if(! __2) Scope_initialize();  _require_running();  if(! drop){
     const X2CErrorSite _1 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 129, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 134, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _1, 4372499598, "Scope.malloc_finalized_in");  __builtin_unreachable();
   }
@@ -244,7 +252,7 @@ void Scope_free(void * ptr){
 }
 
 Scope Scope_owner(void * ptr){
-  if(! __2) Scope_initialize();  _require_running();  if(! ptr) return NULL;  uintptr_t word = f10_allocation____header_word(ptr);  if(__builtin_expect((word &(uintptr_t) 2) != 0, 0)) return(Scope)(word & ~(uintptr_t) 3);  ScopeAlloc alloc =((ScopeAlloc)((char *)(ptr) - sizeof(struct ScopeAlloc)));  while(alloc && !((uintptr_t)(alloc -> prev) &(uintptr_t) 1)) alloc = alloc -> prev;  return alloc ?((void *)((uintptr_t)(alloc -> prev) & ~((uintptr_t) 1))) : NULL;
+  if(! __2) Scope_initialize();  _require_running();  if(! ptr) return NULL;  uintptr_t word = f10_allocation____header_word(ptr);  if(__builtin_expect((word &(uintptr_t) 2) != 0, 0)) return(Scope)(word & ~(uintptr_t) 3);  return f10_allocation____owner(((ScopeAlloc)((char *)(ptr) - sizeof(struct ScopeAlloc))));
 }
 
 void Scope_move(void * ptr, Scope * slot){
@@ -259,7 +267,7 @@ void Scope_move_before(void * ptr, void * anchor){
   if(! __2) Scope_initialize();  uintptr_t word = f10_allocation____header_word(ptr);  if(__builtin_expect((word &(uintptr_t) 2) != 0, 0)){
     if((Scope)(word & ~(uintptr_t) 3) == Scope_owner(anchor)) return; {
       const X2CErrorSite _2 ={
-        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 288, .runtime = 1
+        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 290, .runtime = 1
       }
       ;  x2c_error_raise_operation(& _2, 4477477457162, "Scope.move_before");  __builtin_unreachable();
     }
@@ -268,33 +276,33 @@ void Scope_move_before(void * ptr, void * anchor){
   ScopeAlloc alloc =((ScopeAlloc)((char *)(ptr) - sizeof(struct ScopeAlloc)));  uintptr_t anchor_word = f10_allocation____header_word(anchor);  if(anchor_word &(uintptr_t) 2){
     _detach(alloc);  f10_allocation____attach((Scope)(anchor_word & ~(uintptr_t) 3), alloc);  return;
   }
-  ScopeAlloc before =((ScopeAlloc)((char *)(anchor) - sizeof(struct ScopeAlloc)));  _detach(alloc);  f10_allocation____relink(alloc, before -> prev, before);
+  ScopeAlloc before =((ScopeAlloc)((char *)(anchor) - sizeof(struct ScopeAlloc)));  _detach(alloc);  f10_allocation____set_owner(alloc, f10_allocation____owner(before));  f10_allocation____relink(alloc, before -> prev, before);
 }
 
 void * Scope_realloc(void * ptr, size_t size){
   if(! __2) Scope_initialize();  _require_running();  if(! ptr) return f10_allocation____malloc_in(_thread() -> active, size, NULL);  if(__builtin_expect(f10_allocation____is_arena(ptr), 0)) return f10_allocation____arena_realloc(ptr, size);  if(! size){
     f10_allocation____free(((ScopeAlloc)((char *)(ptr) - sizeof(struct ScopeAlloc))));  return NULL;
   }
-  ScopeAlloc old =((ScopeAlloc)((char *)(ptr) - sizeof(struct ScopeAlloc))), next = old -> next, prev = old -> prev;  f10_allocation___ScopeMetadata * old_meta =(((f10_allocation___ScopeMetadata *)(old)) - 1);  size_t old_size = old_meta -> requested_size;  if(size > SIZE_MAX - sizeof(f10_allocation___ScopeMetadata) - sizeof(struct ScopeAlloc)){
+  ScopeAlloc old =((ScopeAlloc)((char *)(ptr) - sizeof(struct ScopeAlloc))), next = old -> next, prev = old -> prev;  f10_allocation___ScopeMetadata * old_meta =(((f10_allocation___ScopeMetadata *)(old)) - 1);  size_t old_size = old_meta -> requested_size;  if(size > f10_allocation___MAX_ALLOC_SIZE){
     const X2CErrorSite _3 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 326, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 328, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _3, 1358596898646632, "Scope.realloc");  __builtin_unreachable();
   }
-  f10_allocation___ScopeMetadata * meta = _raw_realloc(old_meta, sizeof(f10_allocation___ScopeMetadata) + sizeof(struct ScopeAlloc) + size);  meta -> requested_size = size;  ScopeAlloc replacement =(ScopeAlloc)(meta + 1);  f10_allocation____relink(replacement, prev, next);  _record_resize(old_size, size);  return((void *)((char *)(replacement) + sizeof(struct ScopeAlloc)));
+  char * base = f10_allocation____native_base(old_meta);  size_t prefix =(char *) ptr - base;  base = _raw_realloc(base, prefix + size);  ScopeAlloc replacement =((ScopeAlloc)((char *)(base + prefix) - sizeof(struct ScopeAlloc))); (((f10_allocation___ScopeMetadata *)(replacement)) - 1) -> requested_size = size;  f10_allocation____relink(replacement, prev, next);  _record_resize(old_size, size);  return((void *)((char *)(replacement) + sizeof(struct ScopeAlloc)));
 }
 
 static int f10_allocation____needs_move(void * ptr, Scope * slot){
   if(! ptr) return 0;  if(! slot){
     const X2CErrorSite _4 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 338, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 341, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _4, 4372499598, "Scope.move");  __builtin_unreachable();
   }
   uintptr_t word = f10_allocation____header_word(ptr);  if(__builtin_expect((word &(uintptr_t) 2) != 0, 0)){
     if(* slot ==(Scope)(word & ~(uintptr_t) 3)) return 0; {
       const X2CErrorSite _5 ={
-        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 342, .runtime = 1
+        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 345, .runtime = 1
       }
       ;  x2c_error_raise_operation(& _5, 4477477457162, "Scope.move");  __builtin_unreachable();
     }
@@ -306,14 +314,14 @@ static int f10_allocation____needs_move(void * ptr, Scope * slot){
 static void * f10_allocation____malloc_in(Scope * slot, size_t size, void(* drop)(void *)){
   if(! slot){
     const X2CErrorSite _6 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 348, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 351, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _6, 4372499598, "Scope.malloc");  __builtin_unreachable();
   }
-  if(size > SIZE_MAX - sizeof(f10_allocation___ScopeMetadata) - sizeof(struct ScopeAlloc)){
+  if(size > f10_allocation___MAX_ALLOC_SIZE){
     if(x2c_error_runtime_ready){
       const X2CErrorSite _7 ={
-        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 351, .runtime = 1
+        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 354, .runtime = 1
       }
       ;  x2c_error_raise_operation(& _7, 1358596898646632, "Scope.malloc");  __builtin_unreachable();
     }
@@ -342,7 +350,10 @@ static void f10_allocation____arena_grow(ScopeArena arena, size_t need){
 }
 
 static void * f10_allocation____heap_alloc(Scope scope, size_t size, void(* drop)(void *)){
-  f10_allocation___ScopeMetadata * meta = _data_malloc(sizeof(f10_allocation___ScopeMetadata) + sizeof(struct ScopeAlloc) + size);  meta -> requested_size = size;  meta -> drop = drop;  ScopeAlloc alloc =(ScopeAlloc)(meta + 1);  f10_allocation____attach(scope, alloc);  return((void *)((char *)(alloc) + sizeof(struct ScopeAlloc)));
+  size_t prefix = f10_allocation___ALLOC_PREFIX +(drop ? sizeof(f10_allocation___ScopeFinalizer) : 0);  char * base = _data_malloc(prefix + size);  if(drop)((f10_allocation___ScopeFinalizer *) base) -> drop = drop;  ScopeAlloc alloc =((ScopeAlloc)((char *)(base + prefix) - sizeof(struct ScopeAlloc)));  *(((f10_allocation___ScopeMetadata *)(alloc)) - 1) =(f10_allocation___ScopeMetadata){
+    .requested_size = size, .owner_tagged = drop != NULL
+  }
+  ;  f10_allocation____attach(scope, alloc);  return((void *)((char *)(alloc) + sizeof(struct ScopeAlloc)));
 }
 
 static int f10_allocation____is_arena(void * ptr){
@@ -370,9 +381,9 @@ static void * f10_allocation____arena_realloc(void * ptr, size_t size){
     }
     return ptr;
   }
-  if(size > SIZE_MAX - sizeof(f10_allocation___ScopeMetadata) - sizeof(struct ScopeAlloc)){
+  if(size > f10_allocation___MAX_ALLOC_SIZE){
     const X2CErrorSite _8 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 455, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 459, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _8, 1358596898646632, "Scope.realloc");  __builtin_unreachable();
   }
@@ -404,13 +415,21 @@ static void _asan_unpoison(void * ptr, size_t size){
 }
 
 static void f10_allocation____attach(Scope scope, ScopeAlloc alloc){
-  alloc -> next = scope -> first;  alloc -> prev =((void *)((uintptr_t)(scope) |(uintptr_t) 1));  if(scope -> first) scope -> first -> prev = alloc;  scope -> first = alloc;
+  f10_allocation____set_owner(alloc, scope);  alloc -> next = scope -> first;  alloc -> prev = NULL;  if(scope -> first) scope -> first -> prev = alloc;  scope -> first = alloc;
+}
+
+static Scope f10_allocation____owner(ScopeAlloc alloc){
+  return(Scope)((((f10_allocation___ScopeMetadata *)(alloc)) - 1) -> owner_tagged & ~(uintptr_t) 1);
+}
+
+static void f10_allocation____set_owner(ScopeAlloc alloc, Scope scope){
+  f10_allocation___ScopeMetadata * meta =(((f10_allocation___ScopeMetadata *)(alloc)) - 1);  meta -> owner_tagged =(uintptr_t) scope |(meta -> owner_tagged & 1);
 }
 
 static void * _data_malloc(size_t size){
   void * ptr = malloc(size);  if(! ptr){
     const X2CErrorSite _9 ={
-      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 498, .runtime = 1
+      .file = "../../lib/scope/allocation.x", .function = __func__, .line = 511, .runtime = 1
     }
     ;  x2c_error_raise_operation(& _9, 97614135954008, "Scope.malloc");  __builtin_unreachable();
   }
@@ -421,7 +440,7 @@ static void * f10_allocation____calloc_in(Scope * slot, size_t count, size_t siz
   if(count && size > SIZE_MAX / count){
     if(x2c_error_runtime_ready){
       const X2CErrorSite _10 ={
-        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 505, .runtime = 1
+        .file = "../../lib/scope/allocation.x", .function = __func__, .line = 518, .runtime = 1
       }
       ;  x2c_error_raise_operation(& _10, 1358596898646632, "Scope.calloc");  __builtin_unreachable();
     }
@@ -439,22 +458,19 @@ static void f10_allocation____free(ScopeAlloc alloc){
 }
 
 static void _detach(ScopeAlloc alloc){
-  ScopeAlloc next = alloc -> next, prev = alloc -> prev;  f10_allocation____point_to(prev, next);  if(next) next -> prev = prev;
-}
-
-static void f10_allocation____point_to(ScopeAlloc prev, ScopeAlloc alloc){
-  if(((uintptr_t)(prev) &(uintptr_t) 1)){
-    Scope scope =((void *)((uintptr_t)(prev) & ~((uintptr_t) 1)));  scope -> first = alloc;
-  }
-  else prev -> next = alloc;
+  ScopeAlloc next = alloc -> next, prev = alloc -> prev;  if(prev) prev -> next = next;  else f10_allocation____owner(alloc) -> first = next;  if(next) next -> prev = prev;
 }
 
 static void _release(ScopeAlloc alloc){
-  f10_allocation___ScopeMetadata * meta =(((f10_allocation___ScopeMetadata *)(alloc)) - 1);  void(* drop)(void *) = meta -> drop;  _record_free(meta -> requested_size);  if(drop) drop(((void *)((char *)(alloc) + sizeof(struct ScopeAlloc))));  free(meta);
+  f10_allocation___ScopeMetadata * meta =(((f10_allocation___ScopeMetadata *)(alloc)) - 1);  void * base = f10_allocation____native_base(meta);  _record_free(meta -> requested_size);  if(base != meta)((f10_allocation___ScopeFinalizer *) base) -> drop(((void *)((char *)(alloc) + sizeof(struct ScopeAlloc))));  free(base);
+}
+
+static void * f10_allocation____native_base(f10_allocation___ScopeMetadata * meta){
+  return meta -> owner_tagged & 1 ?(void *)((f10_allocation___ScopeFinalizer *) meta - 1) : meta;
 }
 
 static void f10_allocation____relink(ScopeAlloc alloc, ScopeAlloc prev, ScopeAlloc next){
-  alloc -> next = next;  alloc -> prev = prev;  if(next) next -> prev = alloc;  f10_allocation____point_to(prev, alloc);
+  alloc -> next = next;  alloc -> prev = prev;  if(next) next -> prev = alloc;  if(prev) prev -> next = alloc;  else f10_allocation____owner(alloc) -> first = alloc;
 }
 
 void Scope_push(Scope * scope){
