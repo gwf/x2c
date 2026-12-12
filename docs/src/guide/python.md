@@ -85,7 +85,7 @@ is copied unless the table says otherwise.
 | `Array` | `list` as a result; `list` or `tuple` as an argument |
 | `Map` and typed maps | `dict` |
 | `Bytes`, a `Block` of bytes | `bytes`; any buffer as an argument |
-| typed numeric arrays | `memoryview` of the array's own storage |
+| typed numeric arrays | `memoryview`; see below |
 | `ArrayString` | `list` of `str` |
 | a record passed by value | `x2c.Record`, a `dict` with attributes |
 | `Func` | a callable in both directions |
@@ -94,10 +94,10 @@ is copied unless the table says otherwise.
 | `void` | `None` |
 
 A numeric typed array such as `ArrayDbl` returns as a writable
-`memoryview`. The bridge uses its x2c storage when the call owns it;
-otherwise it copies the bytes first. As an argument it takes a list of
-numbers or any buffer of the same element type, such as
-`array.array("d")`, and copies it.
+`memoryview`. When the function itself returns a large array that the call
+allocated, the view takes over its x2c storage. Any other array is copied.
+As an argument it takes a list of numbers or any buffer of the same element
+type, such as `array.array("d")`, and copies it.
 
 A record type needs no declaration beyond its `struct`. The package
 derives its map conversion as

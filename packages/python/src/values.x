@@ -1,8 +1,9 @@
 /*  values.x -- x2c values as Python objects and back
 
-    Numbers, text, and collections are copied. A numeric typed array that
-    the call itself allocated is shared through the buffer protocol. Every
-    other object crosses as a handle.
+    Numbers, text, and collections are copied. The elements of a large
+    numeric typed array that a call allocates and returns move to Python and
+    are shared through the buffer protocol. Every other object crosses as a
+    handle.
 */
 
 /* A value x2c owns, held by Python. It stays valid while its home lives;
@@ -19,7 +20,8 @@ module typedef struct Handle {
 /* The elements of a numeric typed array, exported as a buffer. */
 module typedef struct Storage {
   PyObject ob_base;
-  Home home;
+  // Holds the elements' allocation and nothing else.
+  Scope scope;
   void *data;
   ssize_t count, width, bytes;
   const char *format;
@@ -96,7 +98,7 @@ module PyObject *_to_py(Var v) {
     }
     case <arraychar>: case <arrayshort>: case <arrayint>:
     case <arraylong>: case <arrayfloat>: case <arraydbl>:
-      return _numbers_to_py(v.tag(), (Block) v.pointer());
+      return _numbers_copy(v.tag(), (Block) v.pointer());
     case <arraystr>: return _strings_to_py((ArrayString) v.pointer());
     case <mapsubint>: return _counts_to_py((MapSubInt) v.pointer());
     case <mapstrint>: return _tally_to_py((MapStringInt) v.pointer());
@@ -243,31 +245,35 @@ static const char *_number_format(Symbol tag) {
   return "d";
 }
 
-/* A memoryview of the array's elements. It shares the storage of an array
-   this call allocated in its own region, which no later call can reach,
-   and copies any other array, whose owner may still change it. */
-static PyObject *_numbers_to_py(Symbol tag, Block block) {
-  Caller t = _caller();
-  Frame *f = t.frame;
-  ssize_t count = block ? block.length : 0, width = block ? block.width : 1;
-  if (!count || !f || !f->entered || !f->scope ||
-      Block.scope(block) != f->base)
-    return _numbers_copy(tag, block ? block.bytes : NULL, count * width);
+/* A result with fewer bytes is copied. More bytes are never part of the
+   region's arena, so their allocation can leave the region. */
+static const size_t MOVED_BYTES = 8192;
+
+/* A memoryview of a function's result. It takes over the elements of a large
+   array that the call allocated in its own region, because nothing else can
+   reach that array once the call ends. It copies any other array, whose
+   owner may still change it. */
+module PyObject *_numbers_to_py(Symbol tag, Block block) {
+  Frame *f = _caller().frame;
+  if (!block || block.length * block.width < MOVED_BYTES || f->home ||
+      Scope.owner(block) != f->base)
+    return _numbers_copy(tag, block);
   PyObject *object =
     _made(PyType_GenericAlloc((PyTypeObject *) storage_type, 0));
-  Storage *storage = (Storage *) object;
-  storage->data = block.bytes;
-  storage->count = count;
-  storage->width = width;
-  storage->bytes = count * width;
-  storage->format = _number_format(tag);
-  storage->home = _frame_home(t);
-  storage->home.refs++;
   defer Py_DECREF(object);
+  Storage *storage = (Storage *) object;
+  Scope.move((unsigned char *) block.bytes - sizeof(Block), &storage->scope);
+  storage->data = block.bytes;
+  storage->count = block.length;
+  storage->width = block.width;
+  storage->bytes = block.length * block.width;
+  storage->format = _number_format(tag);
   return _made(PyMemoryView_FromObject(object));
 }
 
-static PyObject *_numbers_copy(Symbol tag, const char *data, ssize_t bytes) {
+static PyObject *_numbers_copy(Symbol tag, Block block) {
+  const char *data = block ? block.bytes : NULL;
+  ssize_t bytes = block ? block.length * block.width : 0;
   PyObject *copy = _made(PyByteArray_FromStringAndSize(data, bytes));
   defer Py_DECREF(copy);
   PyObject *view = _made(PyMemoryView_FromObject(copy));
@@ -289,8 +295,8 @@ module int _storage_buffer(PyObject *self, Py_buffer *view, int flags) {
 }
 
 module void _storage_dealloc(PyObject *self) {
-  Storage *storage = (Storage *) self;
-  _release(storage->home);
+  _caller();
+  Scope.destroy(((Storage *) self)->scope);
   _object_free(self);
 }
 

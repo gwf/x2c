@@ -343,6 +343,8 @@ static PyObject *_result(Binding b, Var value) {
       return _handle_new(value, b.result.type);
     case <string>: return _text_to_py((String) value.pointer());
     case <list>: return _list_to_py((List) value.pointer());
+    case <numbers>:
+      return _numbers_to_py(b.result.tag, (Block) value.pointer());
     case <substr>: return _substr_to_py((Substr *) value.pointer());
     case <record>: {
       FuncArg record[1] = { FuncArg.value(value) };
