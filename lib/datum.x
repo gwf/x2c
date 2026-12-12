@@ -7,7 +7,8 @@
     data. A value crossing to or from the project meta helper also carries
     the rest of what a compile-time value can be, as tagged Lists the reader
     reads back. The compiler and the helper both frame their messages with
-    this file, so its spellings are their protocol.
+    this file, so private frames additionally carry process-local Token
+    addresses that ordinary datum text rejects.
 */
 
 #pragma once
@@ -22,9 +23,10 @@
 
 // frames
 
-/* Writes `value` to `out` as one frame, its tagged datum's length in
-   decimal and a newline before it, and returns 1, or writes nothing and
-   returns 0 for a value the grammar cannot spell. */
+/* Writes `value` to `out` as one private process frame, its tagged datum's
+   length in decimal and a newline before it, and returns 1, or writes
+   nothing and returns 0 for a value the grammar cannot spell. A frame may
+   carry borrowed Token addresses between trusted process peers. */
 int Buffer.write_datum_frame(Buffer out, Var value) {
   Buffer body = auto Buffer.new();
   return out.write_datum_frame_with(body, value);
@@ -34,7 +36,7 @@ int Buffer.write_datum_frame(Buffer out, Var value) {
    Returns 1, or writes nothing and returns 0 when `value` cannot spell. */
 int Buffer.write_datum_frame_with(Buffer out, Buffer body, Var value) {
   body.clear();
-  if (!body.write_datum(value, 1)) return 0;
+  if (!_write_datum(body, value, 1, 1)) return 0;
   out.printf("%zu\n", body.len());
   out.write_buffer(body);
   return 1;
@@ -44,9 +46,15 @@ int Buffer.write_datum_frame_with(Buffer out, Buffer body, Var value) {
 
 /* Writes `value` to `out` as reader text and returns 1, or returns 0 for a
    value the grammar cannot spell. With `tagged`, the tagged spellings are
-   written too; without it, only plain data is. */
-int Buffer.write_datum(Buffer out, Var value, int tagged) {
-  if (value is <list>) return _write_list(out, value, tagged);
+   written too, except for process-local Token addresses; without it, only
+   plain data is. */
+int Buffer.write_datum(Buffer out, Var value, int tagged) =>
+  _write_datum(out, value, tagged, 0);
+
+static int _write_datum(
+  Buffer out, Var value, int tagged, int token_addresses) {
+  if (value is <list>)
+    return _write_list(out, value, tagged, token_addresses);
   if (tagged && value.is_null()) out.write("(x2c.null)");
   else if (tagged && value is void) out.write("(x2c.void)");
   else if (tagged && value is <symbol> && !value.symbol())
@@ -60,16 +68,19 @@ int Buffer.write_datum(Buffer out, Var value, int tagged) {
     _write_number(out, value);
   else if (value.is_integer()) out.printf("%ld", value.integer());
   else if (value.is_floating()) out.printf("%.17g", value.floating());
-  else if (tagged && value is <array>) return _write_array(out, value);
-  else if (tagged && value is <map>) return _write_map(out, value);
-  else if (tagged && value is <token>)
+  else if (tagged && value is <array>)
+    return _write_array(out, value, token_addresses);
+  else if (tagged && value is <map>)
+    return _write_map(out, value, token_addresses);
+  else if (tagged && token_addresses && value is <token>)
     out.printf("(x2c.token %llu)", (unsigned long long) (uintptr_t) value.pointer());
   else return 0;
   return 1;
 }
 
-/* Reads the frame at the start of `input` into `value` and sets `used` to
-   its size. Returns 0 while `input` holds no complete frame.
+/* Reads the private process frame at the start of `input` into `value` and
+   sets `used` to its size, restoring any borrowed Token addresses. Returns
+   0 while `input` holds no complete frame.
 
    Raises: `<incomplete>` or `<malformed>` for a frame that is not one
    datum. */
@@ -105,15 +116,20 @@ int Buffer.read_datum_frame(Buffer input, size_t &pos, Var &value) {
 
 // reading
 
-/* Reads the datum at `cursor` in `text` into `out`, decoding the tagged
-   spellings `Buffer.write_datum` makes, and advances `cursor` past it.
-   Returns 0 at the end of `text`.
+/* Reads the datum at `cursor` in `text` into `out`, decoding the ordinary
+   tagged spellings `Buffer.write_datum` makes, and advances `cursor` past
+   it. Process-local Token addresses are malformed. Returns 0 at the end of
+   `text`.
 
    Raises: `<incomplete>` or `<malformed>` for text that is not a datum. */
-int String.read_datum(String text, unsigned &cursor, Var &out) {
+int String.read_datum(String text, unsigned &cursor, Var &out) =>
+  _read_datum(text, cursor, out, 0);
+
+static int _read_datum(
+  String text, unsigned &cursor, Var &out, int token_addresses) {
   Var value = void;
   if (text.read_lisp_form(cursor, value) != <value>) return 0;
-  out = _decode(value);
+  out = _decode(value, token_addresses);
   return 1;
 }
 
@@ -161,39 +177,40 @@ static int _read_frame_bytes(
   String frame = String.new_len(newline + 1, (int) length);
   unsigned cursor = 0;
   value = void;
-  if (!frame.read_datum(cursor, value)) raise %(malformed (frame $frame));
+  if (!_read_datum(frame, cursor, value, 1)) raise %(malformed (frame $frame));
   used = header + 1 + length;
   return 1;
 }
 
-static int _write_list(Buffer out, List list, int tagged) {
+static int _write_list(
+  Buffer out, List list, int tagged, int token_addresses) {
   int quoted = tagged && _tag_headed(list);
   out.write(quoted ? "(x2c.quote (" : "(");
   for (List p = list; p; p = p.cdr()) {
-    if (!out.write_datum(p.car(), tagged)) return 0;
+    if (!_write_datum(out, p.car(), tagged, token_addresses)) return 0;
     if (p.cdr()) out.write_char(' ');
   }
   out.write(quoted ? "))" : ")");
   return 1;
 }
 
-static int _write_array(Buffer out, Array array) {
+static int _write_array(Buffer out, Array array, int token_addresses) {
   out.write("(x2c.array");
   foreach (Var item in array) {
     out.write_char(' ');
-    if (!out.write_datum(item, 1)) return 0;
+    if (!_write_datum(out, item, 1, token_addresses)) return 0;
   }
   out.write_char(')');
   return 1;
 }
 
-static int _write_map(Buffer out, Map map) {
+static int _write_map(Buffer out, Map map, int token_addresses) {
   out.write("(x2c.map");
   foreach (Var (key, item) in map) {
     out.write(" (");
-    if (!out.write_datum(key, 1)) return 0;
+    if (!_write_datum(out, key, 1, token_addresses)) return 0;
     out.write_char(' ');
-    if (!out.write_datum(item, 1)) return 0;
+    if (!_write_datum(out, item, 1, token_addresses)) return 0;
     out.write_char(')');
   }
   out.write_char(')');
@@ -206,10 +223,10 @@ static int _write_map(Buffer out, Map map) {
    `(x2c.null)`, `(x2c.symbol0)`, `(x2c.atom "text")` and
    `(x2c.symbol "text")` for a spelling that is not bare,
    `(x2c.number TAG "text")` for a number the reader would not give back
-   with its own family, `(x2c.array ITEM ...)`,
-   `(x2c.map (KEY VALUE) ...)`, and `(x2c.token N)`, a compiler Token
-   passed by address. A List whose head is one of these tags is written as
-   `(x2c.quote LIST)`. */
+   with its own family, `(x2c.array ITEM ...)`, and
+   `(x2c.map (KEY VALUE) ...)`. Private frames additionally use
+   `(x2c.token N)` for a borrowed compiler Token address. A List whose head
+   is one of these tags is written as `(x2c.quote LIST)`. */
 
 /* Whether `list` has a tag for its head, which a tagged datum would
    misread. */
@@ -253,9 +270,9 @@ static void _write_number(Buffer out, Var value) {
 }
 
 /* The value a tagged spelling stands for. */
-static Var _decode(Var value) {
+static Var _decode(Var value, int token_addresses) {
   if (value is not <list> || value.is_nil()) return value;
-  if (!_tag_headed(value)) return _decode_list(value);
+  if (!_tag_headed(value)) return _decode_list(value, token_addresses);
   List list = value;
   String tag = list.car().str();
   switch (tag) {
@@ -267,23 +284,31 @@ static Var _decode(Var value) {
     case "x2c.number":
       return _decode_number(list.cadr().str(), list.caddr().str());
     case "x2c.token":
-      return Var.new(<token>, (void *) (ulong) list.cadr().integer());
-    case "x2c.quote": return _decode_list(list.cadr());
-    case "x2c.array": return _decode_list(list.cdr()).array();
+      return _decode_token(list, token_addresses);
+    case "x2c.quote": return _decode_list(list.cadr(), token_addresses);
+    case "x2c.array": return _decode_list(list.cdr(), token_addresses).array();
   }
-  return _decode_map(list.cdr());
+  return _decode_map(list.cdr(), token_addresses);
 }
 
-static List _decode_list(List list) {
+static Var _decode_token(List list, int token_addresses) {
+  if (!token_addresses)
+    raise %(malformed (operation "String.read_datum")
+            (reason "x2c.token requires a private datum frame"));
+  return Var.new(<token>, (void *) (ulong) list.cadr().integer());
+}
+
+static List _decode_list(List list, int token_addresses) {
   Array items = [];
-  foreach (Var item in list) items.push(_decode(item));
+  foreach (Var item in list) items.push(_decode(item, token_addresses));
   return items.list_free();
 }
 
-static Map _decode_map(List entries) {
+static Map _decode_map(List entries, int token_addresses) {
   Map map = {};
   foreach (List entry in entries)
-    map[_decode(entry.car())] = _decode(entry.cadr());
+    map[_decode(entry.car(), token_addresses)] =
+      _decode(entry.cadr(), token_addresses);
   return map;
 }
 
