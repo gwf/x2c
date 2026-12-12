@@ -18,6 +18,13 @@ bool is_even(long n) => n % 2 == 0;
 long count_true(bool a, bool b, bool c) => a + b + c;
 void take_bool(bool v) {}
 
+// Occupy both a wrapper name and names it might use for arguments.
+int x2c_wrap_a0(int n) => n + 7;
+String a0(bool yes) => yes ? "yes" : "no";
+bool a2(int x, int y, int z) => x + 2 * y == z;
+const char *answer(bool yes) => yes ? "yes" : "no";
+Array items(bool yes) => yes ? [1] : [2];
+
 long echo_long(long v) => v;
 int echo_int(int v) => v;
 short echo_short(short v) => v;
@@ -167,6 +174,7 @@ Cell Cell.new(long value) {
   return cell;
 }
 long Cell.value(Cell cell) => cell.value;
+const Cell maybe_cell(bool yes) => yes ? Cell.new(7) : NULL;
 
 void *raw_new(long value) {
   long *cell = Scope.malloc(sizeof(long));

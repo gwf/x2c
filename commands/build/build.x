@@ -598,13 +598,11 @@ static List _runtime_rows(Build b, int &descriptors, String &wrappers) {
           Type type =
             %(declare $result (bindings $declarator)).type_from_ast();
           List crossings = c.func_crossings(type, refusal);
-          Type carried = NULL;
-          String wrapper_name = refusal ? _wrapper_name(occupied, name) : NULL;
-          String wrapper =
-            refusal ? _wrapper(c, name, wrapper_name, type, carried, refusal)
-                    : NULL;
+          String wrapper_name = NULL;
+          String wrapper = refusal
+            ? _wrapper(c, occupied, name, type, wrapper_name, crossings, refusal)
+            : NULL;
           if (wrapper) {
-            crossings = c.func_crossings(carried, refusal);
             defined.push(unit.context.export(wrapper));
             List row = $(wrapper_name, %(as $name));
             rows.push(unit.context.export(row));
@@ -655,45 +653,48 @@ static String _wrapper_name(Map occupied, String name) {
   return chosen;
 }
 
-/* Returns the definition of `wrapper_name`, which a `Func` calls in place
-   of the function `name`, and sets `carried` to its type. The wrapper
-   returns a pointer result as `void *`, the one pointer type whose result
-   a `Func` carries untagged, and passes a `bool` as `int`, since `bool`
-   has no Var conversion. Returns NULL when neither applies or a `Func`
-   cannot call the wrapper either; `refusal` then names what stops the
-   wrapper. */
+/* Adapts bool to int and keeps the declared result when a Func can
+   carry it. Only an otherwise unrepresented pointer needs void *.
+   Returns the wrapper definition and its crossings, or NULL on refusal. */
 static String _wrapper(
-  Compiler c, String name, String wrapper_name, Type type,
-  Type &carried, String &refusal) {
-  List params = NULL, Type result = NULL, String remaining = NULL;
+  Compiler c, Map occupied, String name, Type type, String &wrapper_name,
+  List &crossings, String &refusal) {
+  List params = NULL, Type result = NULL;
   type.function_parts(params, result);
-  Type resolved = c.sym.resolve_key(result);
-  Type returned = _is_bool(result) ? %(int)
-    : resolved && resolved.is_pointer() ? %(* void) : result;
+  int changed = _is_bool(result);
+  Type returned = changed ? %(int) : type.apply().declared();
   String declared = "", passed = "";
   Array taken = [];
   defer taken.free();
-  int at = 0, changed = !(returned === result);
+  int next = 0;
   foreach (Type parameter in params) {
     Type given = _is_bool(parameter) ? %(int) : parameter;
     changed |= !(given === parameter);
     String spelling = given.spelling();
     // A function pointer or array type is not spelled before its name.
     if (spelling.contains("(") || spelling.contains("[")) return NULL;
-    String between = at ? ", " : "";
-    declared += %"$between$spelling a$at";
-    passed += %"$(between)a$at";
+    String local = NULL;
+    do local = %"a$(next++)"; while (local in occupied);
+    String between = taken.len() ? ", " : "";
+    declared += %"$between$spelling $local";
+    passed += %"$between$local";
     taken.push(given);
-    at++;
   }
-  if (!changed) return NULL;
-  carried = cons(at ? $(<func>, taken.list()) : type.car(), returned);
-  if (!c.func_crossings(carried, remaining)) {
-    refusal = remaining;
-    return NULL;
+  List function = params ? $(<func>, taken.list()) : type.car();
+  if (changed)
+    crossings = c.func_crossings(cons(function, returned), refusal);
+  if (!crossings) {
+    Type resolved = c.sym.normalize_declared_type(returned);
+    if (!resolved.canonicalize().is_pointer() ||
+        resolved.discards_qualifiers(%(* void)))
+      return NULL;
+    returned = %(* void);
+    crossings = c.func_crossings(cons(function, returned), refusal);
+    if (!crossings) return NULL;
   }
+  wrapper_name = _wrapper_name(occupied, name);
   String call = returned === %(void) ? "" : "return ";
-  if (!at) declared = "void";
+  if (!params) declared = "void";
   String body = %"{ $call$name($passed); }";
   return %"static $(returned.spelling()) $wrapper_name($declared) $body\n";
 }
