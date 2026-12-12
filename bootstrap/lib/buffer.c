@@ -447,7 +447,9 @@ static Buffer _write_char(Buffer buf, char value){
     x2c_error_raise_n(& _38, 4372499598, 2, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_char")), NULL))), Symbol_var(46228810), int_var(0));
     __builtin_unreachable();
   }
-  Block_append(buf -> content, & value, 1);
+  Block content = buf -> content;
+  if(content -> length < content -> cap)((char *) content -> bytes)[content -> length ++] = value;
+  else Block_append(content, & value, 1);
   _advance(buf, value, 1);
   return buf;
 }
