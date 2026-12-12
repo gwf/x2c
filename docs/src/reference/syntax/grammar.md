@@ -27,25 +27,31 @@ expression ladder folds left; assignment and conditional tails recurse right.
 The grammar permits some syntactic structures whose types or placement later
 fail. It does not enumerate invalid programs by duplicating the type system.
 
-The ordinary entry is `translation-unit`. `source-unit` also names script
-input. After frontend shebang handling, a script with an explicit `main`
-uses ordinary file scope. A script without `main` retains file-level
-functions, types, imports, macros, and explicit static declarations, while
-its executable block items become the implicit script body. This partition
-uses `Compiler.script_statement_starts`, `_declaration_stays`, and
-`defines_main`, defined in `src/parse/units.x`. File-level functions cannot refer
-to script locals.
+The usual entry point is `translation-unit`. The `source-unit` rule also
+covers scripts. Once the frontend handles the shebang, a script with an
+explicit `main` uses ordinary file scope.
 
-Before parsing a `translation-unit`, `src/collect/splice.x` replaces each
-`module-block` with its members in order. A `module-block` contains quoted
-member paths separated by commas, with an optional trailing comma. It is not a
-`unit-item`. Each path is
-relative to the file that holds the block. Members may be siblings,
-descendants, or files elsewhere; no same-named companion directory is
-required. Nested module blocks are expanded too. Each file permits one
-file-scope block and must use default symbol collection: `--cpp-symbols`,
-`--live-symbols`, and the `--dump-cpp` modes reject a module unit. The
-`module` storage class is described in D4.
+If a script has no `main`, the compiler puts executable block items in an
+implicit script body. Functions, types, imports, macros, and explicit static
+declarations stay at file scope. File-level functions cannot refer to script
+locals. The compiler makes this distinction in
+`Compiler.script_statement_starts`, `_declaration_stays`, and `defines_main`
+in `src/parse/units.x`.
+
+Before parsing a `translation-unit`, the compiler replaces each
+`module-block` with its members in order. The code in `src/collect/splice.x`
+also expands nested module blocks. A `module-block` is therefore absent from
+the `unit-item` alternatives.
+
+List the quoted member paths in the block, separated by commas. A trailing
+comma is optional. Each path is relative to the file containing the block.
+Members may be siblings, descendants, or files elsewhere. You need no
+companion directory with the same name.
+
+Each file permits one file-scope block. Module units require default symbol
+collection. The compiler rejects them with `--cpp-symbols`,
+`--live-symbols`, or any `--dump-cpp` mode. See D4 for the `module` storage
+class.
 
 ## Declaration contracts
 
@@ -156,12 +162,15 @@ grouped expression. At statement start, named parameters in the parentheses
 select a typed destructuring declaration; one anonymous parameter can instead
 be a cast.
 
-After `sizeof`, a parenthesized declaration start is a type operand that ends
-at its `)`, unless `{` follows the `)`. Then the operand is a compound
-literal with its postfix continuation: `sizeof (int[]){1, 2, 3}` measures the
-array, and `sizeof (P){1, 2}.y` measures the member. Any other operand is a
-`unary` expression, so a parenthesized expression keeps its postfix
-continuation: `sizeof(a)[0]` measures an element.
+If a parenthesized declaration starts the operand of `sizeof`, the type
+operand ends at the closing `)` unless the next token is `{`. In that case
+the operand includes the compound literal and any postfix continuation. For
+example, `sizeof (int[]){1, 2, 3}` measures the array and `sizeof (P){1,
+2}.y` measures the member.
+
+Every other operand is a `unary` expression. A parenthesized expression
+therefore keeps its postfix continuation, so `sizeof(a)[0]` measures an
+element.
 
 `is [not]` shares relational precedence. Its right operand is a type when
 `_is_type_selector_start` recognizes a declaration, `Void`, or an unbound
@@ -367,17 +376,20 @@ comma list instead. Anonymous open arrow statements omit that terminator.
 
 ### M2. Definitions and bodies
 
-A global definition uses a `$` name; a named local definition omits `$`; an
-anonymous macro expression omits the name. An Expression result, or
-expression-target or Macro-target Decorator, requires an arrow producer body. A Stmt result
-uses a braced block-item template or an arrow statement (a Stmt
-macro/decorator invocation or an expression statement). Other results use a
-braced category-specific sequence, optionally preceded by `=>`.  A named
-expression body normally ends with `;`; an anonymous arrow body omits that
-terminator, which belongs to the enclosing expression. The implementation also
-accepts a parenthesized expression body after the arrow without its own
-semicolon when the next token cannot extend that expression. A following
-semicolon selects the ordinary form.
+A global definition uses a `$` name. A named local definition omits `$`, and
+an anonymous macro expression omits the name.
+
+Use an arrow producer body for an Expression result or for a Decorator with
+an expression or Macro target. For a Stmt result, use a braced block-item
+template or an arrow statement. The arrow statement can be a Stmt macro or
+decorator invocation or an expression statement. Other results use a braced
+sequence specific to the category, optionally preceded by `=>`.
+
+A named expression body normally ends with `;`. An anonymous arrow body
+omits the terminator because it belongs to the enclosing expression. If the
+expression after the arrow is parenthesized and the next token cannot extend
+it, the implementation also accepts that body without its own semicolon. A
+following semicolon selects the ordinary form.
 
 A braced template can begin with `using` lines terminated by semicolons.
 `using $name` declares fresh names; `using name` retains a file-level binding.

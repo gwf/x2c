@@ -1,17 +1,16 @@
 # Compiler Architecture
 
-x2c translates one `.x` file at a time into a `.c` file, a `.h` file, a `.xi`
-unit interface, and a `.d` dependency file. A C compiler then builds the C.
-Everything the language adds on top of C is decided during that translation:
-`Var` values, immutable `List`s and `String`s, interpolation, pattern
-matching, `defer`, and lambdas. What comes out is plain C calling into the
-runtime archive. Each compiler phase transforms the previous phase's output.
+For each `.x` file, x2c writes a C source file (`.c`), a header (`.h`), a
+unit interface (`.xi`), and a dependency file (`.d`). By the time the C
+compiler runs, x2c has translated every extension into plain C and calls to
+the runtime archive. This includes `Var` values, immutable Lists and
+Strings, interpolation, pattern matching, `defer`, and lambdas. Each phase
+transforms the output of the preceding phase.
 
-The compiler and the runtime are themselves x2c programs. A compiler written
-in the language it compiles cannot be built from source in one pass, so the
-repository carries pre-generated C to start from, then builds the compiler
-several times over and compares the results. Most of the repository layout
-supports that self-host build.
+The compiler and runtime are themselves x2c programs. To build them on a
+machine that has only a C toolchain, start with the C files in the
+repository. The build then uses each new compiler to build the next one and
+compares the results. Much of the repository layout supports this process.
 
 For the modules that implement a particular language feature, see the
 [implementation map](implementation-map.md). For the language being
@@ -199,23 +198,26 @@ contents.
 
 ### Shallow parse and global environment discovery
 
-This phase reads the token stream and the declarations the file can see,
-and produces a `Map` from global name to type. This phase exists because x2c's
-typed lowering has to know the type of every name in scope, including names
-that come from C headers the compiler never parses in full.
+To lower a construct, the compiler needs the types of all names in scope,
+even names from C headers it never parses in full. The shallow parser reads
+the token stream and the visible declarations and builds a `Map` from each
+global name to its type.
 
-The default path does not run the C preprocessor. Every unit starts from the
-implicit runtime prelude, the declarations of `lib/x2c.x` and everything it
-includes. `src/collect/collect.x` shallow-parses source text directly, splicing
-quote-includes inline at their include points in the same order the
-preprocessor would have produced them, resolving each through the same search
-order (the including file's directory, `.`, `src/`, `lib/`, then the `-I`
-chain), and overlays what it finds on the prelude. Source includes install
-their public declarations and compile-time definitions. Native runtime headers
-already covered by the prelude add no declarations. Unresolved angle includes
-are system headers the generated C re-includes; unresolved quote includes are
-driver errors. Each file is spliced once by real path, so include cycles
-terminate.
+By default, the compiler skips the C preprocessor. Each unit starts with the
+implicit runtime prelude, which consists of the declarations in `lib/x2c.x`
+and everything it includes. The collector in `src/collect/collect.x` parses
+the source directly and adds the declarations it finds to the prelude.
+
+The collector inserts quoted includes where they occur, in preprocessor
+order. It searches the including file's directory, then `.`, `src/`, `lib/`,
+and finally the `-I` directories in order. It inserts each file once by real
+path, so include cycles terminate.
+
+Source includes contribute their public declarations and compile-time
+definitions. Native runtime headers already covered by the prelude add
+nothing. The compiler preserves unresolved angle includes in the generated C
+as system headers. The driver reports an error for an unresolved quoted
+include.
 
 Collection also hashes this unit's function bodies and initialized
 file-static values while it skips them. Full parsing records each
@@ -288,22 +290,26 @@ for a package source or `(package)` otherwise, `(cpp-expansion)` under
 `(macros ROWS...)` with the sorted `(name value)` rows of the `-D` and `-U`
 options. Include search roots retain their order and distinguish
 home-relative, absolute, and cwd-relative spellings.
-Search candidates with cwd-relative spellings are checked in the current
-working directory. The compiler identity is a digest of the
-executable's contents, so a changed compiler never replays rows an earlier
-build collected. The prelude is the runtime `x2c.xi` interface from the
-library batch, so a stage build produces the prelude the next batch and the
-next stage replay when the stage compilers are byte-identical, as they are
-once the bootstrap matches the source. No tracked file is both an input and
-an output of a build. An installation writes its runtime interfaces with
-the compiler it installs. `x2c env prelude` prints the prelude interface
-this compiler can replay, after checking source and dependency hashes and
-include roots; an empty value means the compiler walks the source of
-`lib/x2c.x`, which costs about a quarter of a second per process. Replay must
-match the walk it replaces: `make proof-cold-collection` retranslates `lib/`
-and `src/` with the hidden `--no-interfaces` option, which reads no
-interface, and requires the stage 1 C, headers, and interfaces byte for
-byte.
+The compiler checks cwd-relative candidates against the current working
+directory. A digest of the executable's contents identifies the compiler. A
+change to the executable therefore prevents replay of rows collected by the
+previous build.
+
+The library build writes the prelude as `x2c.xi`. The next batch and the
+next stage can reuse that prelude when the stage compilers are
+byte-identical, as they are once the bootstrap matches the source. No
+tracked file is both an input and an output of a build. An installation
+writes its runtime interfaces with the compiler it installs.
+
+Run `x2c env prelude` to see which prelude interface this compiler can
+replay. The command checks source and dependency hashes and include roots.
+An empty result means the compiler reads `lib/x2c.x` from source, at a cost
+of about a quarter of a second per process.
+
+To check that replay gives the same result as reading source, `make
+proof-cold-collection` retranslates `lib/` and `src/` with the hidden option
+`--no-interfaces`. This disables all interface reads. The resulting C,
+headers, and interfaces must match stage 1 byte for byte.
 
 `--cpp-symbols` and `--live-symbols` discover symbols through the host C
 preprocessor: the toolchain force-loads `lib/x2c.x` and runs `cc -E` as a
@@ -354,25 +360,34 @@ includes has an entry.
 The [AST grammar](ast-grammar.md) defines the List layouts, binding records,
 legal positions, and stage-specific variants used throughout this pipeline.
 
-The full parse reads tokens and the global environment and produces the parsed
-AST: immutable `List`s, tagged by node kind, annotated with resolved types.
-`Compiler.full_parse` in `src/compiler/parsing/parse.x` drives a
-recursive-descent grammar split across four modules -- `src/parse/parse.x` for
-declarations and top-level forms, including initializer recognition and the
-function-body boundary, `src/expressions/expressions.x` for the C precedence ladder plus
-dotted method sugar, `src/statements.x` for control flow, `match`,
-`try`/`catch`, and `defer`, and `src/literals/literals.x` for collection, interpolated
-`String`, and lambda literals. `src/meta-group/meta-group.x` stages a unit's bodied
-`meta` functions as native code, and `src/stage.x` carries values across that
-boundary. The built-in `foreach` macro in `etc/compiler-prelude.x` and the
-algorithms in `src/builtins.x` expand `foreach` during this pass.
-`src/type.x` owns the `List`-backed `Type` representation those modules
-consult; `src/ast.x` owns sequence placement and binding helpers;
-`src/symtab/symtab.x` owns lexical scopes and symbol lookup from inner to outer;
-`src/compiler/names.x` owns generated names; `src/compiler/parsing/tokens.x`
-raises `<malformed>` for a token mismatch, and `src/compiler/parsing/parse.x`
-holds the filtered recovery boundary that synchronizes after a parse
-diagnostic; `src/diagnostics.x` collects positioned diagnostics in order.
+The full parser reads the tokens and the global environment. It builds an
+AST of immutable Lists, each tagged by node kind and annotated with resolved
+types. The entry point is `Compiler.full_parse` in
+`src/compiler/parsing/parse.x`.
+
+Four modules implement the recursive-descent grammar. The declaration parser
+in `src/parse/parse.x` handles top-level forms, recognizes initializers, and
+identifies function bodies. The expression parser in
+`src/expressions/expressions.x` implements C precedence and dotted method
+syntax. Control flow, `match`, `try`/`catch`, and `defer` are in
+`src/statements.x`. Collection literals, interpolated Strings, and lambda
+literals are in `src/literals/literals.x`.
+
+During this pass, `src/meta-group/meta-group.x` stages native code for each
+`meta` function the unit defines. The operations in `src/stage.x` transfer
+values across that boundary. The built-in `foreach` macro in
+`etc/compiler-prelude.x` and its algorithms in `src/builtins.x` expand each
+`foreach`.
+
+These modules use the List representation of `Type` in `src/type.x` and the
+sequence placement and binding helpers in `src/ast.x`. The symbol table in
+`src/symtab/symtab.x` tracks lexical scopes and searches from the innermost
+scope outward. The compiler generates names in `src/compiler/names.x`.
+
+On a token mismatch, `src/compiler/parsing/tokens.x` raises `<malformed>`.
+The filtered recovery code in `src/compiler/parsing/parse.x` resynchronizes
+the parser after a diagnostic. The compiler collects diagnostics with their
+source positions in order in `src/diagnostics.x`.
 
 Macro definitions use that same recursive-descent parser in macro mode. Each
 semantic entry point accepts a typed parameter or `meta` call slot and
@@ -491,16 +506,17 @@ annotation at this stage; nothing downstream needs it.
 
 ### Generation and cache staging
 
-Generation splits the lowered AST for one unit into two ASTs, one per output
-file, and adds the generated initialization that makes cached constants work.
-`src/generate/generate.x` owns the sequence: drop whitespace and comment nodes,
-partition declarations and functions into header and source halves, ask
-`src/cache.x` to materialize the cache slots as file statics with an
-initializer, fold every file-level initialization block into one guarded
-initialization function, synthesize static prototypes, restore vertical
-spacing, add the unit's own header as its primary include, and patch `main`
-when the unit has one. Generation synthesizes already-lowered nodes, so it
-runs no further transform pass.
+The generation phase in `src/generate/generate.x` splits a unit's lowered
+AST into two trees, one for the header and one for the C source. It first
+removes whitespace and comment nodes and divides declarations and functions
+between the two trees.
+
+Next, `src/cache.x` turns cache slots into file statics with an initializer.
+The generator combines all file-level initialization blocks into a single
+guarded function. It creates static prototypes, restores vertical spacing,
+adds the unit's own header as its primary include, and patches `main` if
+present. All new nodes are already in lowered form, so generation needs no
+further transform pass.
 
 `src/cache.x` creates `__0` in the worked example. Parsing and lowering intern
 each constant through `Compiler.cache` in `src/compiler/literal-cache.x`,
@@ -797,14 +813,15 @@ bootstrap compiler's output, `builds/1` is stage 0's output, and so on. Stage 0
 is the compiler everything else uses. Stages 1 through 3 show that it
 reproduces itself, and `make stage-3` builds them.
 
-Staging matters because a change to `src/` changes two things at once: the
-compiler's behavior, and the program that compiler is asked to compile. Stage
-0 shows only that the old compiler could translate the new source. Stage 1 is
-the first build where the new compiler compiles the new source, and stage 2 is
-the first build where a compiler produced *by* the new compiler does. Some
-bugs need both halves of the change to appear, such as a lowering that emits
-code its own new parser mishandles. Those surface at stage 1 or 2 and nowhere
-earlier.
+When you change a compiler source file, you change both the compiler and the
+program it must compile. Stage 0 establishes only that the old compiler can
+translate the new source. At stage 1 the new compiler translates that source
+for the first time. At stage 2 the translator is itself a product of the new
+compiler.
+
+Some errors first appear at stage 1 or 2. For example, a change to lowering
+might produce code that the new parser mishandles. A build with the old
+compiler alone cannot expose that interaction.
 
 The comparison is byte-exact. `tools/check-generated-stages.sh`, behind the
 `make stage-diff-0` through `make stage-diff-3` targets, compares the generated
@@ -844,15 +861,16 @@ the finalizer, and leave the frame, and the body and each catch arm as
 regions. The finalizer is also a region. The cleanup walk described under
 [lowering](#lowering) lowers the rows in order.
 
-`src/components/delegate-members.x` registers a member call pattern whose
-receiver hole is `%(expr <delegate> *)`, a field keyword where a type would go.
-The parser marks each `delegate` field of an aggregate; a method call that
-ordinary lookup misses tests the rules registered for the marks its receiver's
-aggregate declares, after those keyed by the receiver's own type. The
-translator searches the delegate fields with `Type.marked_fields` and
-`Type.resolve_member`, reports an ambiguous path or a cycle, and returns the
-call through the field path as constructed syntax, which ordinary call
-resolution binds.
+The parser marks each `delegate` field of an aggregate. The member call
+pattern in `src/components/delegate-members.x` uses the receiver hole
+`%(expr <delegate> *)`, with a field keyword in the type position.
+
+If ordinary method lookup fails, the compiler tries rules keyed by the
+receiver's own type before trying rules for the field marks on its
+aggregate. The translator searches the delegate fields with
+`Type.marked_fields` and `Type.resolve_member`. It reports ambiguous paths
+and cycles. For a unique path, it constructs a call through the fields and
+returns it to ordinary call resolution for binding.
 
 `src/components/collection-literals.x` registers the Array and Map literal
 forms, `$array_value` and `$map_value` from `src/grammar.x`, on the literal
@@ -865,13 +883,15 @@ more parts read state, the transform moves each part that reads state, through
 the last one that may change state, into a temporary ahead of the call, as
 "literal order" in `src/transform/literals.x` describes.
 
-`src/components/printf-format.x` registers one call pattern for each
-printf-family member, on the call family keyed by the callee's spelling, so a
-call to any other function only looks its spelling up. The translator reads the
-static format with `Code.format`, walks it once, and has each `Var` value a
-conversion consumes converted with `Code.convert` to the C type that conversion
-reads, or displayed through `Var.str` for `%s`. The redundant `.str()` warning
-for those values stays with the conversion checks in `src/expressions/expressions.x`.
+The component in `src/components/printf-format.x` registers one call pattern
+per printf-family function, keyed by the callee's spelling. For other
+functions, the only work is a name lookup.
+
+The translator reads the static format with `Code.format` and scans it once.
+For each `Var` argument consumed by a format conversion, it uses
+`Code.convert` to produce the C type that the conversion expects. For `%s`
+it uses `Var.str`. The conversion checks in `src/expressions/expressions.x`
+still warn about redundant `.str()` calls.
 
 `src/components/dynamic-operators.x` registers its translators with Match
 patterns typed `Var` whose operator positions name a set, `(!or OP...)`, on the
@@ -903,22 +923,28 @@ as a lowered carrier, which the binder leaves intact. The compiler lowers that
 raise's parts in source order, moving them
 into temporaries as literal parts move, and builds its literals at run time.
 
-`src/components/pattern-match.x` registers `match` on the statement family
-keyed by the `match` head. Its translator returns a lowered carrier of verbatim
-C text around the subject, the patterns, and the arm bodies: a block that
-converts the subject to a `List` once with `Code.convert` and switches on the
-bits of the subject's head, with a label on the first arm of each head.
-`Code.pattern_value` gives each arm's head and binders. A cached pattern of
-literals, unique binders, typed captures, nested Lists, and a final `*` is
-tested in place by nested `if` tests on cursors over the subject, each binder a
-local read from its cell. A case on a visible macro whose derived pattern has
-that form is tested the same way after `Macro_case_root` starts it on the
-subject's view; another macro-valued case calls `Macro_case_capture_at`, and
-any other pattern calls the Match runtime through the capture buffer, at a
-static site when `Code.is_static_pattern` holds. The transform and the cleanup
-walk step into the nodes the text holds, and the parts of the match lower
-outside its rule, so a nested match applies it again. The generated `switch` is
-what an arm's `break` leaves.
+The compiler registers `match` in the statement family under the `match`
+head in `src/components/pattern-match.x`. The translator returns a lowered
+carrier. It places verbatim C text around the subject, patterns, and arm
+bodies. The resulting block converts the subject to a `List` once with
+`Code.convert`, then switches on the bits of its head. The first arm for
+each head gets a label. An arm's `break` exits this generated `switch`.
+
+The translator obtains each arm's head and binders from
+`Code.pattern_value`. For a cached pattern of literals, unique binders,
+typed captures, nested Lists, and a final `*`, it emits nested `if` tests
+over cursors into the subject. Each binder is a local initialized from its
+cell.
+
+If a visible macro has a derived pattern of that form, the same tests apply
+after `Macro_case_root` selects the subject's view. Other macro-valued cases
+call `Macro_case_capture_at`. All remaining patterns call the Match runtime
+through the capture buffer, using a static site when
+`Code.is_static_pattern` holds.
+
+Both the transform and cleanup passes visit the nodes embedded in the C
+text. The compiler lowers the parts of a match outside the active rule so
+that a nested match can use the rule again.
 
 `src/components/string-switch.x` registers `switch` on the statement
 family keyed by the `switch` head and declines a selector whose type is not

@@ -58,16 +58,21 @@ change. Export walks nested `Array`s, `Map`s, and `List`s, including repeated
 references and `Array`/`Map` cycles. A registered custom value can provide
 its own `Context` exporter. `void` exports as `void`.
 
-The seven packed `Array`s from `typed-array.x` and the four packed `Map`s
-from `typed-map.x` follow the same rule. A container owned by the source
-`Context` keeps its pointer, and its record and backing storage move
-together. A borrowed container is returned unchanged. The numeric families
-keep their native entries and continue growing in the destination `Scope`.
-`ArrayString` canonicalizes its elements, `MapStringString` its keys and
-values, and `MapStringInt` its keys, in the destination pool before the
-container moves, so their `String` pointers may change. If two keys become
-the same destination `String`, the entry visited later in source bucket
-order replaces the earlier one. `Map` traversal order is unspecified.
+The same export rules apply to the seven packed arrays in `typed-array.x`
+and the four packed maps in `typed-map.x`. If the source `Context` owns the
+container, export moves the record and backing storage together and
+preserves the container pointer. A borrowed container stays with its owner
+and returns unchanged.
+
+Numeric containers keep their native entries and continue growing in the
+destination `Scope`. For containers with strings, export first interns the
+strings in the destination pool. This can change the pointers to the
+elements of `ArrayString`, the keys and values of `MapStringString`, and the
+keys of `MapStringInt`.
+
+If two keys become the same destination `String`, the entry visited later in
+source bucket order replaces the earlier one. You cannot rely on a
+particular `Map` traversal order.
 
 A custom `protocol Var(T)` participant may implement `T.export_context` to
 move its mutable storage into another `Context`. The member is optional, like
@@ -175,14 +180,16 @@ int main(void) {
 
 </div>
 
-`Thread.start_exported` exports the worker's non-`void` return value out of
-its callback `Context` before worker cleanup reclaims unexported temporaries.
-On `Thread.join` or `Thread.finish_any`, the exported graph moves into the
-caller's active `Scope` and the transport scope is destroyed. Unsupported
-values (such as raw pointers or native handles without `export_context`) raise
-`<bad-types>` on the worker, which surfaces as `<join-fail>` at join.
-Discarding an exported worker with `Thread.finish_all` reclaims the exported
-result without leaking scopes or allocations.
+With `Thread.start_exported`, the worker exports any result other than
+`void` before it closes the callback's `Context` and reclaims the remaining
+temporaries. When you call `Thread.join` or `Thread.finish_any`, the
+exported graph moves into your active `Scope` and the runtime destroys the
+transport scope.
+
+If the worker returns an unsupported value, such as a raw pointer or a
+native handle without `export_context`, it raises `<bad-types>`. At join you
+get `<join-fail>`. If you discard the result with `Thread.finish_all`, the
+runtime reclaims both the exported storage and its scope.
 
 `Thread.start_raw` copies the input structure's bytes. It does not copy
 anything reached through pointers in that structure. A pointer, `String`,
@@ -332,12 +339,13 @@ Each job's temporary mutable storage is reclaimed when the job exits. Its
 interned `String`s and `List`s use the shared process pool, as described in
 [Interned values outlive workers](#interned-values-outlive-workers).
 
-Completion callbacks run after job temporary storage has been reclaimed. Jobs
-must explicitly preserve any returned mutable storage before exit, for example
-by moving it into a separate output scope supplied for that job. Inserting a
-reference into a Map or Array does not preserve its owner. The developer owns
-output cleanup on both success and failure; Thread.run neither adopts nor
-destroys those output scopes.
+By the time the completion callback runs, the job's temporary storage is
+gone. Before returning mutable storage, move it to an owner that survives
+the job, such as a separate output scope for that job. Storing a reference
+in a map or array does nothing to preserve the owner.
+
+You must clean up the output scopes whether the batch succeeds or fails.
+`Thread.run` neither adopts nor destroys them.
 
 On startup, job, completion-callback, or coordinator-stop failure,
 `Thread.run` stops all remaining jobs before joining any of them. It preserves
@@ -350,16 +358,18 @@ safe completion aborts rather than return with live borrowers.
 ## Run Channel jobs on one native thread
 
 A [`Channel`](channels.md) passes `Var` values between threads or tasks.
-`Task.run(jobs, completed)` runs a batch of jobs, called tasks, on the calling
-native thread. A task waiting on a `Channel` lets another task run.
-On native targets, a pending `Listener.accept`, `Socket.connect`,
-`Socket.read_some` or `Socket.write_some` also suspends the waiting task.
-`Task.sleep(ms)` and `Time.sleep(duration)` park a task until its monotonic
-deadline. `Task.yield()` lets the next runnable job proceed.
-Each task has its own native stack, so its pending `catch`
-handlers and cleanup stay in place while it waits. Tasks do not provide CPU
-parallelism. A blocking native call or computation that never waits delays
-every job in the batch.
+`Task.run(jobs, completed)` runs all the jobs in a batch on the calling
+native thread. Each job is a task with its own native stack. Pending `catch`
+handlers and cleanup stay in place while a task waits.
+
+When one task waits on a `Channel`, another can run. On native targets the
+same applies to a pending `Listener.accept`, `Socket.connect`,
+`Socket.read_some`, or `Socket.write_some`. Both `Task.sleep(ms)` and
+`Time.sleep(duration)` suspend the task until its monotonic deadline. To let
+the next runnable task proceed immediately, call `Task.yield()`.
+
+The tasks share one CPU thread. A blocking native call or a computation that
+never waits delays the whole batch.
 
 Use the same Channel operations and completion callback shape as `Thread.run`.
 The callback runs after job cleanup, under restored caller state, and must
@@ -442,17 +452,23 @@ returns. Returning a value or inserting it into a container does not transfer
 ownership. Untransferred storage is reclaimed by the worker. References can
 form cycles without changing this rule.
 
-With a `void` seed, the first result becomes the accumulator without a reducer
-call. Use that form only when the result survives worker cleanup independently.
-For worker-owned results, supply a seed and transfer storage in the reducer.
-`source.parallel_map_in(pool, callback, workers)` selects a borrowed
-String/List pool during callbacks. The caller keeps that pool and its ancestors
-alive until the fold finishes, including worker shutdown on failure. Workers
-restore their previous pool and never release the borrowed pool. Source
-traversal and the reducer continue in the caller's active pool. A shared
-temporary pool can thus collect worker text while the reducer interns surviving
-words in the caller's pool. All temporary canonical values remain until the
-caller closes that pool. Workers may intern into it concurrently.
+If you pass `void` as the seed, the first result becomes the accumulator
+without a call to the reducer. Use this only if that result can survive
+worker cleanup on its own. For worker-owned results, supply a seed and
+transfer the storage in the reducer.
+
+Use `source.parallel_map_in(pool, callback, workers)` to let the workers
+intern temporary strings and lists in a shared pool. They can intern values
+there concurrently. The callback borrows the pool. Each worker restores its
+previous pool afterward and leaves the borrowed pool open.
+
+The caller traverses the source and runs the reducer in its own active pool.
+For example, the workers can use a temporary pool for text while the reducer
+interns the words you want to keep in the caller's pool.
+
+Keep the borrowed pool and its ancestors alive until the fold finishes,
+including worker shutdown after a failure. The temporary canonical values
+remain until you close the pool.
 
 The ordinary `parallel_map` uses the shared process pool, as described in
 [Interned values outlive workers](#interned-values-outlive-workers). On

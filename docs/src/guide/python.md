@@ -57,12 +57,13 @@ Linux x86-64. From a checkout, `make python-wheel` writes it to
 python3 -m pip install packages/python/builds/dist/x2c-*.whl
 ```
 
-The first import of a source file compiles it, so the machine needs a C
-compiler: `cc` on `PATH`, or the program that `CC` names. Without one the
-import raises `ImportError` with a message that says so. The compiled
-image is cached under `~/.cache/x2c/python`, or the directory that
-`X2C_PYTHON_CACHE` names, and is rebuilt when the source or a file it
-includes changes.
+Python compiles each source file on first import. Put `cc` on `PATH` or set
+`CC` to the C compiler you want to use. If no compiler is available, the
+import raises `ImportError` and explains why.
+
+The bridge caches the compiled image in `~/.cache/x2c/python` unless you set
+`X2C_PYTHON_CACHE` to another directory. It rebuilds the image when the
+source file or any file it includes changes.
 
 A Python module of the same name wins over an `.x` file. `x2c.load(path)`
 loads a source file by path without `sys.path`.
@@ -93,11 +94,14 @@ is copied unless the table says otherwise.
 | a class or other pointer | `x2c.Handle`; a null result is `None` |
 | `void` | `None` |
 
-A numeric typed array such as `ArrayDbl` returns as a writable
-`memoryview`. The bridge uses its x2c storage when the call owns it;
-otherwise it copies the bytes first. As an argument it takes a list of
-numbers or any buffer of the same element type, such as
-`array.array("d")`, and copies it.
+When an x2c function returns a typed numeric array such as `ArrayDbl`,
+Python receives a writable `memoryview`. If the call owns the array, the
+view refers directly to its x2c storage. Otherwise the bridge copies the
+bytes first.
+
+When you pass an array to x2c, the bridge always makes a copy. Supply a list
+of numbers or a buffer with the same element type, such as
+`array.array("d")`.
 
 A record type needs no declaration beyond its `struct`. The package
 derives its map conversion as
@@ -148,12 +152,14 @@ drops the handle. Two handles are equal when they hold the same object.
 A handle whose pointer type has a name is accepted only by parameters of
 that type; `void *` accepts any pointer handle.
 
-Later calls that receive a handle run in the handle's storage, so the
-object can keep what it is given. That storage is released as a whole
-when the handle is dropped. A method that allocates on every call
-therefore grows until then. Release large temporary values inside the
-x2c function, with `auto` or a nested region, as
-[Scopes and Lifetime](memory.md) describes.
+When you pass a handle to another function, the call uses the handle's
+storage. The object can therefore keep the values you pass in. Python
+releases that storage as a group when it drops the handle.
+
+If a method allocates memory on every call, those allocations can accumulate
+for the life of the handle. Release large temporaries inside the x2c
+function with `auto` or a nested region, as described in [Scopes and
+Lifetime](memory.md).
 
 A handle that a Python callback receives as an argument is lent for that
 call. Using it after the callback returns raises `ReferenceError`.
@@ -171,10 +177,13 @@ calls with it at the same time.
 
 ## Functions Python cannot call
 
-A function with a type that has no Python form is left out of the
-module, and the rest of the file still imports. `x2c.refused(shop)`
-returns each such function with the reason. The reasons are a reference
-parameter, a variadic or named rest parameter, a mutable `char *`
-parameter, a function pointer parameter, a `MapSubInt` parameter, a type
-with no `Var` conversion, and a record whose fields have no map
-conversion. Wrap such a function in one whose types cross.
+If Python cannot represent a function's parameter or result types, the
+bridge omits that function and imports the rest of the file. Call
+`x2c.refused(shop)` to list the omitted functions and the reason for each
+omission.
+
+Unsupported parameters include references, variadic and named rest
+parameters, mutable `char *`, function pointers, and `MapSubInt`. The bridge
+also omits functions that use a type without a `Var` conversion or a record
+whose fields lack a map conversion. To call one of these functions from
+Python, write a wrapper with supported types.

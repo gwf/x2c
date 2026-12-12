@@ -1,17 +1,18 @@
 # Compile-time Macros
 
-For using the shipped `class`, region `auto`, `with`, `$lock`, and initializer
-`auto` facilities, see [Classes and System Macros](system-macros.md). This
-chapter explains how to author macros, including the ordinary facilities
-those definitions compose.
+An x2c macro generates source at compile time. You write a template in x2c
+and declare which kinds of syntax the macro accepts and produces. The
+compiler parses, binds, and checks the types in the template and its
+arguments as it does for ordinary source. Macro arguments are parsed source,
+not fragments of preprocessor text.
 
-x2c macros generate source at compile time using C-like x2c syntax. They bind
-parsed, typed source rather than preprocessor text. The compiler constructs,
-binds, and types their templates and arguments as it does ordinary source.
-Hygiene keeps generated names from colliding with names in the caller. A
-reusable global macro is invoked explicitly with a `$` name; a local macro uses
-a bare name inside its defining block. Both declare the syntax kinds they
-accept and produce one declared kind of source.
+Use a `$` name to invoke a global macro. Call a local macro by its bare name
+inside the block where you defined it. In both cases, hygiene prevents
+collisions between generated names and names in the caller.
+
+For the built-in uses of macros, including `class`, region `auto`, `with`,
+`$lock`, and initializer `auto`, see [Classes and System
+Macros](system-macros.md).
 
 Choose according to what the code does:
 
@@ -94,23 +95,28 @@ return scaled(value);
 ~}
 ```
 
-The definition is visible from that point to the end of the block and through
-nested blocks. An inner definition of `scaled` temporarily shadows it; a later
-definition in the same block replaces it for following calls. A name the
-body reads without declaring, such as `scale`, resolves where the macro is
-invoked, as in a global macro, unless the macro lists it with
-[`using`](#keep-a-file-scope-name-with-using). Names the caller writes in
-arguments resolve there too.
+You can call `scaled` from its definition to the end of the block, including
+in nested blocks. An inner definition temporarily hides the outer one. A
+later definition in the same block replaces the earlier one for subsequent
+calls.
 
-A call spelled `scaled(value)` selects the local macro before a file
-`keyword` alias or ordinary function. See
+The compiler resolves free names such as `scale` at the call site, just as
+it does for a global macro, unless you list them with
+[`using`](#keep-a-file-scope-name-with-using). Names in the arguments also
+resolve at the call site.
+
+The spelling of the call determines which definition the compiler uses.
+
+- `scaled(value)` selects the local macro in preference to a file-level
+  `keyword` alias or an ordinary function.
+- `(scaled)(value)` calls a function.
+- `$scaled(value)` selects a global or imported macro. A local and a global
+  macro can therefore share a name.
+
+Without parentheses, a bare name is an ordinary identifier. The exception is
+a local [decorator](#decorators-transform-one-target) with no explicit
+parameters. Write `name TARGET`, as you would for a keyword alias. See
 [local keyword spellings](#give-macros-local-keyword-spellings).
-A use without parentheses is an ordinary identifier, except for a local
-decorator (see [decorators](#decorators-transform-one-target))
-with no explicit parameters. That decorator is applied
-as `name TARGET`, like a keyword alias. `(scaled)(value)` explicitly calls a
-function. `$scaled(value)` uses only a global or imported macro, so local and
-global definitions may share a name.
 
 Local expression, statement, field, `Map`-entry, and enumerator generators keep
 their usual result positions. Local decorators are available when their target
@@ -332,9 +338,9 @@ name the body declares never collides with caller source.
 
 ### Free names resolve where the expansion lands
 
-A name the body reads without declaring means what it would mean if the
-expansion were written by hand at the call site. A caller's declaration of
-that spelling supplies it, including a local:
+If a macro body uses a name it doesn't declare, the compiler looks it up
+where you invoke the macro. The same declaration would apply if you wrote
+the expansion there by hand. That declaration can be a local variable.
 
 ```x2c
 static int scale = 3;
@@ -364,9 +370,9 @@ macro that should reach a caller's variable by design takes the name as a
 
 ### Keep a file-scope name with `using`
 
-A macro that must reach a particular file-scope declaration, whatever the
-caller declares, lists that name with `using`. An `Expression` macro writes
-the list after its signature. A braced body writes it as its first item:
+To keep a particular file-scope declaration even when the caller uses the
+same name, list the name with `using`. Put the list after the signature of
+an `Expression` macro or at the start of a braced body.
 
 ```x2c
 static int scale = 3;
@@ -393,13 +399,15 @@ int main(void) {
 10 1
 ```
 
-Each listed name keeps the declaration that file scope supplies where the
-macro is written: a function, object, or enumerator of that file or of a
-header it includes, or a native name such as a C library function. The
-expansion reads that declaration with its type. A caller's local of the same
-spelling receives a separate generated C spelling, so the expansion still
-reaches the file-scope name. Only names, not types, can be listed; a type
-name in a body always resolves where the expansion lands.
+For each listed name the compiler keeps the declaration and type visible at
+file scope where you defined the macro. You can list a function, object, or
+enumerator declared in that file or an included header. You can also list a
+native name such as a C library function.
+
+If the caller declares a local with the same name, the compiler gives the
+local a different name in the generated C. The expansion still refers to the
+file-scope declaration. You cannot list a type name. The compiler always
+resolves type names in the body at the expansion site.
 
 List every helper that a macro calls when the macro is meant for other
 files. A helper reached from another translation unit must be nonstatic, or
@@ -515,12 +523,13 @@ macro Decorator $project.checked(Expr $target) =>
 ~}
 ```
 
-Expression decorators bind like a prefix unary operator. They capture the
-following primary/postfix, unary, or cast expression before surrounding
-binary, conditional, assignment, or comma operators. Parenthesize a larger
-target: `$project.checked() value + 1` checks `value`, while
-`$project.checked() (value + 1)` checks the complete addition. Chained
-expression decorators remain closest-first.
+An expression decorator has the precedence of a prefix unary operator. For
+example, `$project.checked() value + 1` checks only `value`. To check the
+sum, write `$project.checked() (value + 1)`.
+
+The target can be a primary, postfix, unary, or cast expression. Surrounding
+binary, conditional, assignment, and comma operators fall outside it. If you
+chain decorators, the one closest to the expression applies first.
 
 ### Call a type's macros with method syntax
 
@@ -795,4 +804,4 @@ reference](../reference/language.md#compile-time-macros).
 
 ## Where to go next
 
-- [Meta Functions](meta-functions.md) runs x2c code during translation.
+- [Meta Functions](meta-functions.md) shows how to run x2c during translation.

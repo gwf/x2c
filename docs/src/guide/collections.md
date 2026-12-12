@@ -43,12 +43,16 @@ printf("%s %s %d\n", ports.repr(), server[<host>].repr(), empty.len());
 [ 80, 443, 8080 ] "localhost" 0
 ```
 
-A symbol value is written `<public>`, and a computed key is parenthesized, as
-in `{(host): port}`. `[]` is always a fresh `Array`. `{}` is a fresh empty
-`Map` when its destination is a `Map` or a `Var`, and a fresh empty `Array`
-when its destination is an `Array`. For a struct or scalar destination, `{}`
-is the C zero initializer. A plain string literal is a `String` wherever one
-is expected, and `String` methods apply to it directly: `"x2c".len()` is `3`.
+Write `<public>` for a symbol value. Put a computed key in parentheses, as
+in `{(host): port}`.
+
+`[]` always creates a fresh `Array`. The meaning of `{}` depends on where
+you use it. A `Map` or `Var` destination gets a fresh empty `Map`, and an
+`Array` destination gets a fresh empty `Array`. For a struct or scalar, `{}`
+is the C zero initializer.
+
+Wherever x2c expects a `String`, you can use a plain string literal. You can
+also call methods directly on a literal. For example, `"x2c".len()` is `3`.
 
 ### Evaluated Lists and Maps
 
@@ -77,14 +81,17 @@ printf("%s %s %s\n", row.repr(), natural.repr(), evaluated.repr());
 ("answer" 43 [ 42 ]) { <key>: 42 } { "answer": 42 }
 ```
 
-Each element, key, and value is evaluated once, in source order. An element
-that is itself a `List` stays one element; there is no implicit flattening.
-Write `@name` or `@(expression)` to splice a `List`'s elements, as in a quoted
-`List`: with `xs` equal to `%(1 2)`, `$(0, @xs, xs)` is `(0 1 2 (1 2))`. Use
-parentheses to make a comma expression one element:
-`$((prepare(), value), other)`. `${}` is always an empty `Map`, while `{}`
-depends on its destination. Inside `${...}`, a nested bare `{...}` keeps the
-natural key rule; write another `${...}` to evaluate its keys too.
+The compiler evaluates each element, key, and value once, in source order. A
+nested `List` counts as one element. To insert its elements individually,
+splice it with `@name` or `@(expression)`, just as in a quoted `List`. If
+`xs` is `%(1 2)`, then `$(0, @xs, xs)` produces `(0 1 2 (1 2))`.
+
+To make a comma expression a single element, put parentheses around it as in
+`$((prepare(), value), other)`.
+
+`${}` always creates an empty `Map`. The meaning of `{}` still depends on
+its destination. Within `${...}`, a nested `{...}` still quotes a bare
+identifier key. Write `${...}` again to evaluate the nested keys.
 
 The table compares the default forms and their explicit quoting or evaluation
 prefixes:
@@ -138,12 +145,13 @@ The four forms print differently. `repr` is the readable representation for
 each type, and the `List` form round-trips through the Lisp reader
 (`Lisp.read`).
 
-A number's `repr` prints its own value and, where C has one, the suffix that
-gives the width it was boxed at: `5u` for an `unsigned`, `5l` for a `long`,
-`0.1f` for a `float`. Floating text is the shortest decimal that reads back as
-the same value. The reader itself has no suffixes, so it is the `int` and
-`double` forms that read back unchanged; a suffixed form is for you to read,
-not for the reader.
+For numbers, `repr` includes the C suffix for the boxed type when one
+exists. For example, it prints `5u` for an `unsigned`, `5l` for a `long`,
+and `0.1f` for a `float`. It uses the shortest decimal spelling that
+preserves a floating-point value.
+
+The Lisp reader accepts the printed `int` and `double` forms unchanged. It
+does not recognize the suffixes on other numeric types.
 
 ### Quoted data and x2c expressions
 
@@ -300,15 +308,17 @@ the private `<lsym>` representation otherwise. Do not write `<ready>` inside
 a `List`. `ready` produces the same compact value, and a long bare name keeps
 its full spelling.
 
-A C preprocessor macro name is a bare name too. The preprocessor does not
-expand names inside a literal, so after `#define ROWS 64` the List `%(ROWS 4)`
-is `(ROWS 4)`, and reading its first element as a number yields the `Symbol`'s
-numeric value rather than 64. Unquote a typed value, `%($((long) ROWS) 4)`, to
-insert the macro's value; the bare `$ROWS` has no x2c type either, because the
-preprocessor's text never reaches the type checker. The compiler warns when a
-bare name in a literal matches an object-like `#define` it has already passed
-in the same unit; macros from included C headers are not seen and get no
-warning.
+The C preprocessor skips names inside a literal. For example, after `#define
+ROWS 64`, the list `%(ROWS 4)` still contains `(ROWS 4)`. Reading its first
+element as a number gives you the numeric value of the `Symbol`.
+
+To insert 64, unquote a typed expression such as `%($((long) ROWS) 4)`. The
+cast supplies the type. Writing `$ROWS` alone leaves the type unknown
+because the x2c type checker never sees the preprocessor's replacement text.
+
+The compiler warns if a bare name in a literal matches an earlier
+object-like `#define` in the same unit. It cannot issue that warning for
+macros in included C headers.
 
 Angle brackets quote text that `List` syntax would read as another kind of
 value. `1` is an integer, `<1>` is the `Symbol` `1`, and `<"a b">` quotes a
@@ -637,15 +647,19 @@ printf("keys: %d  [3] == [3L]: %d\n", by_number.len(), [3] == [3L]);
 keys: 2  [3] == [3L]: 1
 ```
 
-A `List` key compares by content only as far as its elements do. `List.equal`
-and `List.hash` read the head's exact bits and the tail's identity, which is a
-constant-time test that works because cells are canonical. An element that
-lives inside the `Var` word compares by content: a small number, a `Symbol`, an
-`Atom`, a canonical `String`, or a nested `List`. An element that the `Var`
-word only points at compares by address: a wide number boxed in a `Scope`
-(`long`, `unsigned long`, `long long`, `unsigned long long`, or
-`long double`), an `Array`, or a `Map`. Two
-`List`s built from one `long` value hold two boxes, so they are different keys:
+For a `List` key, both `List.equal` and `List.hash` use the exact bits of
+the head and the identity of the tail. Because cells are canonical, this
+takes constant time.
+
+For small numbers, `Symbol`s, `Atom`s, canonical `String`s, and nested
+`List`s, the bits in the `Var` identify the content. For an `Array` or a
+`Map`, they identify the object's address.
+
+The same distinction matters for wide numbers. A `Var` stores the address of
+a `Scope`-owned box for a `long`, `unsigned long`, `long long`, `unsigned
+long long`, or `long double`. If you build two lists by boxing the same
+`long` twice, the boxes have different addresses. The lists are different
+keys.
 
 ```x2c
 Var first = Var.box_long(5l);
@@ -718,14 +732,16 @@ printf("%s %s %s\n", doubled.repr(), big.repr(), total.repr());
 (2 4 6 8) (3 4) 10
 ```
 
-For `map`, `filter`, `foldl`, `map2`, `scan`, and the queries `find`, `any`,
-and `all`, a callback is required when an element needs an invocation. A
-null callback then raises `<bad-arg>` through `Func`. Empty inputs make no
-call, so an empty query still returns `void`, false, or true. A fold with a
-`void` seed also makes no call for a singleton: its only element becomes the
-result. This rule applies to these operations on `List`, `Array`, `String`,
-and `Iter` where provided. Lisp nil callbacks follow the same rule. One
-operation treats a null callback differently: `zip_with` yields pair `List`s.
+A null callback raises `<bad-arg>` through `Func` only when an operation
+needs to call it. This rule applies to `map`, `filter`, `foldl`, `map2`,
+`scan`, `find`, `any`, and `all` wherever `List`, `Array`, `String`, or
+`Iter` provides them. Lisp nil callbacks follow the same rule.
+
+Empty inputs require no call. On an empty input, `find` returns `void`,
+`any` returns false, and `all` returns true. A fold with a `void` seed and a
+single element returns that element without invoking the callback. The
+exception is `zip_with`, which yields two-element `List`s when the callback
+is null.
 
 Transformations and folds keep the callback's `Var` result. The predicates
 `List.filter`, `List.find`, `List.any`, and `List.all` apply `Var`
@@ -817,22 +833,29 @@ printf("upper=%s find=%d startswith=%d\n",
 upper=NAME = X2C find=5 startswith=1
 ```
 
-`strip`, `lstrip`, and `rstrip` use whitespace when called with no arguments.
-Supply a String of characters to remove for a different set; explicit `NULL`
-also selects whitespace. An empty String selects no characters and leaves the
-input unchanged, including when the argument is a typed `String` with value
-`NULL`. This differs from the literal `NULL` argument.
-`partition` returns a three-element
-`List` of before/separator/after. `split` and `split_lines` return `List`s of
-`String`s. `split_lines()` removes line endings; `split_lines(1)` keeps them.
-`split(sep, limit)` and `replace(old, replacement, limit)` optionally limit
-the number of changes; an omitted or negative limit means all occurrences.
-`startswith` and `endswith` accept any number of alternatives and return true
-when one matches, or false when none were supplied. A List of alternatives
-can be spliced, as in `name.endswith(@suffixes)`.
-Use `words()`, `lines()`, or `splits(sep)` when the fields should
-stream directly through `foreach` instead. `String.join` is the inverse of
-eager `split`, with the separator as the receiver:
+By default `strip`, `lstrip`, and `rstrip` remove whitespace. You can also
+pass the literal `NULL` to select whitespace, or supply a `String` of
+characters to remove. Take care with an empty `String`. Even when its value
+is `NULL`, an argument of type `String` selects no characters, so the input
+stays unchanged.
+
+`partition` returns a three-element `List` containing the text before the
+separator, the separator itself, and the text after it. Both `split` and
+`split_lines` return lists of strings. Use `split_lines()` to remove line
+endings or `split_lines(1)` to keep them.
+
+The optional last argument in `split(sep, limit)` and `replace(old,
+replacement, limit)` limits the number of changes. Omit it or supply a
+negative value to process every occurrence.
+
+`startswith` and `endswith` accept any number of alternatives. They return
+true if any alternative matches and false if you supplied none. You can
+splice a list of alternatives into the call, as in
+`name.endswith(@suffixes)`.
+
+Use `words()`, `lines()`, or `splits(sep)` to pass fields directly to
+`foreach`. To join the fields you collected with `split`, call `String.join`
+on the separator.
 
 ```x2c
 List parts = "a:b:c".split(":");
@@ -967,15 +990,18 @@ The positional operations are `push`, `take_last`, `shift`, `unshift`,
 compare with `==`, so two numbers compare as their native values do in C:
 `[1, 1.0, 1L].count(1)` is 3.
 
-`index(value)` returns the first equal element's zero-based position, or `-1`.
-`find(predicate)` returns the first accepted element as `Var`, or `void`.
-These names have the same meanings on Array and List; Iter also has `find`.
-Predicates use ordinary `Var` truth. A null predicate raises `<bad-arg>` when
-the first element needs it; an empty search returns `void` without a call.
-Matching zero, false, or NULL remains distinct from absence: test `is void`.
-Searching leaves Array and List storage unchanged and borrows matched values.
-Typed Arrays use native equality for `index` and box `find` results as their
-iterators do.
+Use `index(value)` to find the first equal element's zero-based position. It
+returns `-1` if there is no match. Use `find(predicate)` to get the first
+matching element as a `Var`. Test the result with `is void` because zero,
+false, and NULL can all be matches.
+
+Both `Array` and `List` support these operations. Searching leaves the
+collection unchanged and borrows the matched value. Typed arrays use native
+equality for `index` and box the result of `find` as their iterators do.
+
+`Iter` also provides `find`. Predicates use ordinary `Var` truth. A null
+predicate raises `<bad-arg>` on the first element. On an empty input, `find`
+returns `void` without calling the predicate.
 
 ```x2c
 Array array = [10, 20, 30];
@@ -1124,11 +1150,10 @@ of the C type, and carries the same positional, slicing, searching, and
 the declared type, so `ArrayInt counts = [1, 2, 3];` packs the literal; an
 element that is not a number raises `<no-convert>`.
 
-The bracket is where they differ. `numbers[i]` is native indexing on a
-concrete element pointer: no null test, no bounds test, and no negative-index
-normalization. An index outside the elements is undefined, as it is for the
-equivalent C pointer. The generated code is the same indexed load or store
-that C would use.
+For a packed array, `numbers[i]` compiles to the same indexed load or store
+as a C pointer to the element type. The compiler inserts no null or bounds
+check and does not count negative indices from the end. An index outside the
+array has undefined behavior.
 
 ```x2c
 #include "typed-array.x"
@@ -1286,10 +1311,10 @@ bracket read of a missing key: void
 removed alan=41 remaining=2
 ```
 
-`Map.try_next` performs the traversal. It takes a cursor you own, starting
-at zero, and reports status separately from the key and value it writes, so
-it can yield an entry whose key is raw `Null` without that looking like
-exhaustion.
+To traverse a `Map`, initialize a cursor to zero and pass it to
+`Map.try_next`. The function reports success separately from the key and
+value it writes. This lets you distinguish an entry with a raw `Null` key
+from the end of the traversal.
 
 ```x2c
 Map ages = {"ada": 36, "grace": 45};
@@ -1422,11 +1447,13 @@ s x
 out of range: void
 ```
 
-`Array`, `List`, and `String` accept negative indices, counting from the end.
-An out-of-range `Array` or `List` read returns `void`, and a missing `Map` key
-returns `void` through brackets. An out-of-range `String` read returns `-1`; a
-successful `String` read returns one byte as an `int` between 0 and 255, so
-`-1` means out of range on every platform and a high byte is never negative.
+For `Array`, `List`, and `String`, a negative index counts from the end. An
+out-of-range `Array` or `List` read returns `void`, as does a bracket lookup
+of a missing `Map` key.
+
+A successful `String` read returns one byte as an `int` between 0 and 255.
+This leaves `-1` for an out-of-range read on every platform, even where a
+plain `char` is signed.
 
 The packed numeric `Array`s are the exception on both counts. Their bracket is
 raw native indexing, with no bounds test and no negative-index rule. See

@@ -1,7 +1,7 @@
 # Advanced Topics
 
-These three chapters apply x2c to one specialized task each, with the
-setup each one needs:
+Each chapter shows how to set up an optional package and use it in a
+program.
 
 - [Automatic Differentiation](../guide/autodiff.md) uses the optional autodiff
   package and its compile-time macros to calculate derivatives.

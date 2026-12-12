@@ -43,10 +43,10 @@ printf("%d %lld\n", step < timeout, left.total_milliseconds());
 
 </div>
 
-`Time.now` reads the wall clock, which moves when the system time is set.
-`Time.monotonic` reads a clock that never decreases, as a Duration since an
-unspecified start, so the difference of two readings measures elapsed time.
-`Time.sleep` waits at least the Duration it is given:
+Use `Time.now` for wall time. Setting the system clock can change that
+reading. To measure elapsed time, subtract two readings of `Time.monotonic`.
+Each reading is a Duration since an unspecified starting point and never
+decreases. `Time.sleep` waits at least as long as the Duration you pass in.
 
 ```x2c
 ~#include "time.x"
@@ -88,13 +88,14 @@ Wednesday 28 October 2026, 14:05 UTC
 36h0m0s later it is 2026-10-30T02:05:09Z
 ```
 
-`Time.local` and `Time.format_local` use the C library's local zone, which
-the `TZ` environment variable selects; there is no time zone database
-beyond what the C library reads. A `DateTime` converts to the `Time` its
-fields name wherever a `Time` is expected, and its fields need not be
-normalized, so day 32 of January is February 1. `strftime` names days and
-months in the current C locale, which is English unless the program calls
+`Time.local` and `Time.format_local` use the C library's local time zone.
+Select it with the `TZ` environment variable. The only time zone data
+available is what the C library reads. Day and month names in `strftime`
+follow the current C locale. They are in English unless the program calls
 `setlocale`.
+
+You can pass a `DateTime` wherever a `Time` is expected. The conversion
+normalizes the fields, so January 32 becomes February 1.
 
 ## Random values
 
@@ -171,11 +172,13 @@ e298ba 0
 
 Ill-formed UTF-8 raises `<malformed>` at the offset of the first bad byte.
 
-Base64, hexadecimal, and percent-encoding turn bytes into ASCII text and
-back. Each decoder checks its input and raises `<malformed>` with the
-input offset where decoding stopped. A `String` cannot hold a NUL byte, so the
-decoders that return text reject one; the `_bytes` forms return a `Block`
-of bytes instead, and the `Block` encoders take one:
+Base64, hexadecimal, and percent-encoding convert bytes to ASCII text and
+back. Each decoder checks its input. On failure it raises `<malformed>` with
+the input offset where decoding stopped.
+
+A `String` cannot hold a NUL byte, so decoders that return text reject it.
+For binary data, use the `_bytes` decoders. They return a `Block` of bytes,
+which you can pass to the `Block` encoders.
 
 ```x2c
 ~#include "encoding.x"

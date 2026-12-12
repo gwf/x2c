@@ -1,9 +1,9 @@
 # Symbols and Atoms
 
-In C, a name in data is an `enum` constant or a `char *`. An `enum`
-constant compares quickly and has no text. A `char *` has text, and each
-comparison costs a `strcmp`. x2c adds two name types that have text and
-compare with one machine comparison:
+In C, you might represent a name with an `enum` constant or a `char *`. You
+can compare two constants quickly, but you lose the spelling. With strings
+you keep the spelling and use `strcmp` to test equality. x2c offers two ways
+to keep the text and test equality with one machine comparison.
 
 - A `Symbol` is a short name packed into a 64-bit integer.
 - An `Atom` is an exact name of any length. Equal spellings produce the
@@ -102,11 +102,10 @@ when you need the text.
 
 ## An Atom is an exact name
 
-Use an `Atom` when the spelling must survive intact. `Atom` is a `Var`, and
-`Atom.intern` turns a spelling into one. Interning one spelling twice
-produces identical `Var` bits, so equality is a bit comparison. Interning
-keeps the spelling exactly: it does not fold case or separators, and it does
-not truncate.
+Use an `Atom` when the exact spelling matters. `Atom.intern` preserves case,
+separators, and every character of a long name. The result is a `Var`.
+Intern the same spelling twice and you get identical bits, so you can test
+equality with a single comparison.
 
 ```x2c
 Atom exact = Atom.intern("VeryLongIdentifierName");
@@ -172,14 +171,11 @@ printf("raw bits:  %d\n", left.u64 == right.u64);
 All three print `1`. An equality test is one comparison, even for a long
 name.
 
-Two cautions:
-
-- Equality is exact-spelling equality. `Atom`s differing only in case are
-  different atoms.
-- `compare` orders two long atoms by their spellings and two compact atoms
-  by their decoded text. Between a long atom and a compact atom, the order
-  does not follow the spelling. For a text
-  order over a mixed set, compare `Atom.str` values.
+Two atoms that differ only in case are distinct. To sort a mixture of long
+and compact atoms by spelling, compare their `Atom.str` values. The
+`compare` method orders two long atoms by spelling and two compact atoms by
+decoded text. It gives no such ordering for a long atom paired with a
+compact one.
 
 <a id="where-each-one-belongs"></a>
 
@@ -237,13 +233,14 @@ A `Symbol` literal is a compile-time constant. A `Symbol` needs no
 allocation, table, or lifetime management. `Symbol.str` and `Symbol.repr`
 are its only costly operations.
 
-`Atom.intern` canonicalizes the spelling through the `String` pool (see
-[Scopes and Lifetime](memory.md#bounding-temporary-canonical-lists)): a
-hash, a pool lookup, and an allocation the first time the spelling is seen.
-It then tries the compact encoding. Intern a name once and pass the atom
-around. After interning, equality and identity are one bit comparison.
-Hashing a `String`-backed atom reads the `String`'s cached hash. Interning
-uses the `String` pool and has no separate atom table.
+`Atom.intern` hashes the spelling and looks it up in the [`String`
+pool](memory.md#bounding-temporary-canonical-lists). The first occurrence of
+a spelling requires an allocation. The function then tries the compact
+encoding. There is no separate atom table.
+
+Intern each name once and pass the atom around. Equality and identity each
+take a single comparison. Hashing a `String`-backed atom uses the cached
+hash of the `String`.
 
 Use a `String` for text you slice or concatenate, such as a message or a
 file's contents. Use a name type when the main task is recognizing and

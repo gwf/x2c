@@ -12,9 +12,9 @@ File-scope `module` blocks are spliced before tokenizing; see
 ## Input and output
 
 Input is a NUL-terminated byte sequence. The first NUL ends scanning in
-every mode. There is no global UTF-8 validation pass. Identifiers use ASCII
-classes; quoted text and atoms can contain other bytes subject to their
-own delimiters. The separate `scan_utf8_length` helper is not such a pass.
+every mode. Identifiers use ASCII classes. Quoted text and atoms can contain
+other bytes subject to their own delimiters. Neither the scanner nor the
+separate `scan_utf8_length` helper validates the entire input as UTF-8.
 
 A token is `(type, text, pos, len, line, col)`. `pos` is a zero-based byte
 offset; `len` is a byte count. Lines and columns start at one. LF increments
@@ -396,25 +396,30 @@ This last operation differs from the raw tokenizer's operand-context predicate.
 Here the six atomic literal kinds are `lit-int`, `lit-float`, `lit-char`,
 `lit-char*`, `lit-atom`, and `lit-symbol`.
 
-Directives are not expanded by the tokenizer. Later conditional handling
-hides selected inactive branches and retains conditional structure.
-Lexical failures can therefore occur in inactive branches: scanning precedes
-that selection. Host preprocessing for imported declarations is a separate
-phase. A source shebang is handled by the frontend before ordinary lexing;
-it substitutes the scripting include while retaining subsequent line numbers.
-See [host preprocessing](../language.md#host-preprocessing).
+Before ordinary lexing, the frontend replaces a source shebang with the
+scripting include and preserves subsequent line numbers.
+
+The tokenizer scans directives without expanding them. A later pass hides
+selected inactive branches and retains the conditional structure. Since
+scanning comes first, lexical errors can occur even in inactive branches.
+The compiler uses a separate phase for [host
+preprocessing](../language.md#host-preprocessing) of imported declarations.
 
 ## Failure and implementation edges
 
-Most scanner helpers return a positive matched length, zero for no match,
-or a negative failure, with some prefix preconditions enforced by `Error`.
-The individual interfaces matter: `scan_keyword` and `scan_c_operator` use
-`-1` for an unsupported start; `scan_white_space` also returns `-1` at NUL.
-Status-aware scanners distinguish `incomplete` from `malformed`; wrappers
-without a status preserve only `malformed`. The tokenizer records the first
-failure status and appends zero-width `error` and `eof` at the refused
-position. Physical storage can contain another sentinel pair or tokens after
-that first EOF because failure callbacks return zero to chained dispatch.
+Most scanner helpers return a positive length for a match, zero for no
+match, and a negative value on failure. Some enforce prefix preconditions
+with `Error`. Check the individual interfaces. Both `scan_keyword` and
+`scan_c_operator` return `-1` for an unsupported start. The
+`scan_white_space` helper also returns `-1` at NUL.
+
+Status-aware scanners distinguish `incomplete` from `malformed`. Wrappers
+without a status preserve only `malformed`. At the first failure, the
+tokenizer records the status and appends zero-width `error` and `eof` tokens
+at the failure position.
+
+Failure callbacks return zero to chained dispatch, so physical storage can
+contain another sentinel pair or tokens after the first EOF.
 `Tokenizer.next` stops at the first EOF. Layout failure uses `indent`.
-Consumers must not equate lexical
-success with balanced delimiters or a valid program.
+Successful scanning guarantees neither balanced delimiters nor a valid
+program.

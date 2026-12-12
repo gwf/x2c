@@ -163,12 +163,14 @@ disabled. Allocation ownership, cleanup, finalizers, and diagnostic scope names
 work in either mode. The compiler enables accounting for its `repl` and `lsp`
 commands, which use these counters for statistics and retained-memory limits.
 
-When several operations should allocate in the same scope without passing a
-slot to every call, `Scope.push` makes a slot active and `Scope.pop`
-restores the previous one. `Scope.pop` with no push outstanding raises
-`<bad-state>`. `Scope.destroy` raises the same cause for the current active
-root or a scope named by a slot still on the pushed stack. The scope is left
-intact. Uncaught, `<bad-state>` aborts the program.
+To direct several allocations to one scope without passing its slot to each
+call, use `Scope.push`. When you finish, call `Scope.pop` to restore the
+previous slot.
+
+Calling `Scope.pop` without a matching push raises `<bad-state>`. So does
+trying to destroy the active root or a scope whose slot is still on the
+stack of pushed slots. In that case `Scope.destroy` leaves the scope intact.
+An uncaught `<bad-state>` aborts the program.
 
 The caller must keep a scope alive while open regions or other users
 borrow it. Do not destroy a scope while a region opened on top of it is
@@ -270,14 +272,14 @@ printf("%d\n", counts[2]);
 
 ### Pools and Contexts
 
-A pool bracket frees only canonical values. A `Context` frees more: one
-open `Context` owns a `Scope`, `Error` state, `Match` state,
-and, when it is opened isolated, a canonical-value pool of its own.
-`Context.open_isolated` calls `Pool.open_named` to get that pool, and
-`Context.close` closes it. Use `Pool.open` when only canonical `String` and
-`List` structure must be freed. Use a `Context` when the `Scope`, the
-`Error` state, and the `Match` state must also end with it. See
-[Contexts and Threads](contexts-and-threads.md).
+Use `Pool.open` when you only need to reclaim canonical `String` and `List`
+values. Use a `Context` when you also need to reclaim a `Scope` and discard
+the associated `Error` and `Match` state.
+
+Only an isolated context has a canonical pool of its own.
+`Context.open_isolated` creates that pool with `Pool.open_named`, and
+`Context.close` closes it. See [Contexts and
+Threads](contexts-and-threads.md).
 
 ## Moving a value out of a scope
 
@@ -295,11 +297,12 @@ puts(text);
 Scope.destroy(keep);
 ```
 
-A container is more than one allocation. An `Array`, `Map`, `Block`, or
-`Buffer` is a record that holds separate buffers, so `Scope.move` moves only
-the record and leaves the buffers in the region. Move a container with its
-`move_to` method. It moves the record, the buffers, and any owned contents
-together, and the handle does not change:
+To move an `Array`, `Map`, `Block`, or `Buffer`, call its `move_to` method.
+The record, buffers, and any owned contents all move together. You can keep
+using the same handle.
+
+Calling `Scope.move` on the handle would move only the record. When you
+closed the original scope, you would lose the buffers.
 
 ```x2c
 Scope keep = Scope.new_named("results");
@@ -354,19 +357,23 @@ Feed Feed.open(void) {
 ~}
 ```
 
-The finalizer runs exactly once with the record's pointer: on `Scope.free`,
-on a `Scope.realloc` to size zero, when the owning scope is closed or
-destroyed, or when shutdown destroys its owning root scope. A detached
-`Scope` that is still live at shutdown is reported as a leak, and its
-finalizers do not run. The finalizer follows the record through `Scope.move`,
-and `Scope.realloc` keeps it and passes the resized pointer.
-Records are reclaimed most recent first, so a finalizer can still read older
-records in the same scope.
+The allocator calls the finalizer exactly once with the record's pointer
+when you free the record with `Scope.free`, resize it to zero with
+`Scope.realloc`, or close or destroy the owning scope. This includes
+destruction of the root scope at shutdown. A detached `Scope` left alive at
+shutdown appears in the leak report, and its finalizers do not run.
 
-A finalizer has three rules. The record is already unlinked when its
-finalizer runs, so the finalizer must not free or move the record itself.
-It must not raise. It may allocate into other scopes, and into the scope
-being destroyed only for scratch that the same destruction reclaims.
+`Scope.move` keeps the finalizer with the record. After a resize, the
+finalizer receives the resized pointer. The allocator reclaims the newest
+record first, so a finalizer can still read older records in the same scope.
+
+Observe three rules inside a finalizer.
+
+- Do not free or move the record itself. The allocator has already
+  unlinked it.
+- Do not raise an error.
+- Allocate in another scope unless you need scratch space that the scope
+  being destroyed will reclaim during the same operation.
 
 A wrapper can also release the native handle early. If its own `free`
 method clears the native field, the finalizer has nothing left to do.
@@ -387,17 +394,19 @@ printf("%zu of %zu, last %d\n", ids.len(), ids.capacity(), values[3]);
 ids.free();
 ```
 
-The example reads `values` after the last push. Growth reallocates and
-moves the `bytes` pointer, so a copy taken before an append can be stale
-afterwards. The `Block` handle stays valid across growth, so pass the handle
-around. If you work
-through the raw `Bytes` pointer, use the forms that return the pointer,
-`Bytes.append` and `Bytes.reserve`, or recover the handle with `Bytes.block`.
-`Block.append` and `Block.reserve` raise `<bad-arg>` on a bad argument and
-leave the storage unchanged. Capacity and allocation failures raise
-`<size-limit>` and `<alloc-fail>`. None of these errors returns to the
-call. `Array` is a `Block` whose element width is
-`sizeof(Var)`; see [Strings, Lists, Arrays, and Maps](collections.md).
+Read the `bytes` pointer after the last push, as in the example. When the
+block grows, the buffer can move and an earlier copy of the pointer can
+become stale. The `Block` handle stays valid. If you use a raw `Bytes`
+pointer, keep the pointer returned by `Bytes.append` or `Bytes.reserve`, or
+recover the handle with `Bytes.block`.
+
+For an invalid argument, `Block.append` and `Block.reserve` raise
+`<bad-arg>` and leave the storage unchanged. Capacity failures raise
+`<size-limit>` and allocation failures raise `<alloc-fail>`. None returns to
+the failed call.
+
+An `Array` is a `Block` with element width `sizeof(Var)`. See [Strings,
+Lists, Arrays, and Maps](collections.md).
 
 `Buffer` is a text builder built on `Block`. It rejects an embedded NUL,
 because it builds canonical `String`s, and it tracks the byte position and

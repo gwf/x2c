@@ -68,10 +68,10 @@ meaning in collection syntax: a comma, `$`, `@`, or a redirection such as
 `2>&1`. Inside a string, `$` still interpolates; write `\$` for a literal
 dollar sign.
 
-`job` turns a command into a `Job`, and a command converts to a `Job` where
-one is expected. The first request for a result starts the program, waits for
-it, and records what it did. Every later request reads that same record, so a
-job runs exactly once however many results you take from it.
+Call `job` to turn a command into a `Job`, or pass the command where a `Job`
+is expected. The first time you ask for a result, the runtime starts the
+program, waits for it to finish, and records the results. You can read any
+of those results again without running the program a second time.
 
 ### Reading results
 
@@ -189,12 +189,13 @@ String upper = %(tr a-z A-Z).job().options(input: "quiet").output();
 | `stdout` | `capture` (the default), `inherit`, or a file path |
 | `stderr` | `inherit` (the default), `capture`, `stdout` to merge, or a file path |
 
-Without `input`, the first stage reads the script's standard input, and an
-empty `input` gives it an empty one. `stdout` applies to the last stage of a
-pipeline, and `stderr` to every stage. `live()` is the same as
-`options(stdout: <inherit>)`. An unknown key, such as a misspelled `dir`,
-raises `<bad-arg>`. Changing options or adding a
-stage after the job has started also raises `<bad-arg>`.
+If you omit `input`, the first stage reads the script's standard input. If
+you pass an empty `input`, that stage gets no data. In a pipeline, `stdout`
+applies to the last stage and `stderr` applies to every stage. Calling
+`live()` has the same effect as `options(stdout: <inherit>)`.
+
+An unknown key, such as a misspelling of `dir`, raises `<bad-arg>`. Once the
+job starts, changing an option or adding a stage also raises `<bad-arg>`.
 
 ### Background jobs
 
@@ -216,12 +217,13 @@ while (running.len()) Job.wait_any(running).check();
 ~}
 ```
 
-`kill` sends a signal to every stage still running. A job held with initializer `auto`
-is terminated and reaped if it is still running when its block exits,
-including when an error leaves the block. Each stage receives `SIGTERM`,
-and a stage still running a second later receives `SIGKILL`. A job
-abandoned without initializer `auto` is terminated and reaped the same way when the
-Scope that owns it ends:
+Call `kill` to send a signal to every stage still running.
+
+With initializer `auto`, leaving the block terminates and reaps any job
+still running, even if an error caused the exit. Without initializer `auto`,
+the runtime does the same for an abandoned job when its owning Scope ends.
+In both cases each stage receives `SIGTERM`. Any stage still running one
+second later receives `SIGKILL`.
 
 ```x2c
 ~#include "process.x"
@@ -365,10 +367,12 @@ if (!site) site = "https://x2c-lang.dev";
 
 ## Arguments
 
-`Args.parse` reads an argument `List` against a spec, which is a `List` with
-one row per option or operand, and returns a `Map` from each row's name to
-its value. In a program with `main`, `Args.from_argv` makes that `List` from
-`argc` and `argv`; a script already has it as `args`.
+A script already has its argument `List` in `args`. In a program with
+`main`, use `Args.from_argv` to build the list from `argc` and `argv`.
+
+Pass that list to `Args.parse` along with a second `List` that specifies one
+row per option or operand. The result is a `Map` from each row's name to its
+value.
 
 ```x2c
 ~#include "args.x"
@@ -386,11 +390,13 @@ foreach (String input in options["inputs"])
 ~}
 ```
 
-A row that begins with dashed words is an option with those spellings. Its
-name is the first long spelling without the dashes, or the short spelling
-when it has no long one, so the rows above are named `verbose`, `output`,
-and `include`. A row that begins with any other word is an operand of that
-name. The rest of a row describes it:
+If a row begins with one or more dashed words, each is a spelling of the
+same option. To find the option's name, strip the dashes from the first long
+spelling. If there is no long spelling, use the short one. In the example
+the names are `verbose`, `output`, and `include`.
+
+Any other first word names an operand. The remaining entries describe the
+option or operand.
 
 | Row part | Meaning |
 | --- | --- |
@@ -522,12 +528,14 @@ than a smaller stack allows, raise `<size-limit>`.
 
 ### Matching
 
-`match` returns the first match in the text, or NULL. `match_from` starts
-at a byte offset. `find_all` returns every non-overlapping match as a
-`List`. A `RegexMatch` is indexed by capture number, or by a name as a
-`Symbol` or `String`. The whole match is capture 0. A capture that did not
-take part is NULL, and so is one that matched no bytes, since an empty
-`String` is NULL; `matched` distinguishes the two:
+`match` returns the first match or NULL. To start at a byte offset, use
+`match_from`. To get a `List` of all non-overlapping matches, use
+`find_all`.
+
+Index a `RegexMatch` by capture number or by name, using a `Symbol` or
+`String`. Capture 0 is the whole match. A NULL result can mean that the
+capture did not participate or that it matched an empty `String`, which is
+itself NULL. Use `matched` to tell the two cases apart.
 
 ```x2c
 ~#include "regex.x"
@@ -651,17 +659,19 @@ foreach (Map asset in release["assets"]) printf("  %s\n", asset["name"]);
 ~}
 ```
 
-An integer that fits in an `int` reads as one, then as a `long` or an
-`unsigned long`; every other number is a `double`. A repeated object name
-keeps its last value.
+The parser stores integers as `int` when they fit, then tries `long` or
+`unsigned long`. It stores all other numbers as `double`. If a name occurs
+more than once in an object, the last value wins.
 
-`Var.json` returns compact text, `Var.pretty_json` indents two spaces per
-level, and `Json.write_file` writes the compact form to a file. Object names
-are written in byte order, so equal values always produce the same text, and
-the indented layout is the one Python's `json.dumps` produces with
-`indent=2` and `sort_keys=True`. A bare key in a `{}` literal is an Atom,
-which is written as a string, and `Json.bool` makes a boolean. A `Map` or
-`Array` variable passes to the writers as a `Var`:
+Use `Var.json` for compact text or `Json.write_file` to write that form to a
+file. For two spaces of indentation per level, use `Var.pretty_json`. The
+writers sort object names in byte order, so equal values always produce the
+same text. The indented form matches Python's `json.dumps` with `indent=2`
+and `sort_keys=True`.
+
+A bare key in a `{}` literal is an Atom. The writers convert it to a string.
+Use `Json.bool` to make a boolean. You can pass a `Map` or `Array` variable
+to the writers as a `Var`.
 
 ```x2c
 ~#include "json.x"

@@ -21,22 +21,24 @@ The first item is a compact `Symbol` naming the cause. The remaining items are
 branches on the cause. Put the reporting mechanism and the module that found
 the failure in the details.
 
-The runtime raises 31 *shared causes*; the
-[reference](../reference/language.md#shared-causes) lists them. Prefer
-the most specific shared cause. For example, `<bad-arity>` identifies an
-argument count, `<bad-types>` identifies unsupported dynamic operand types,
-`<not-found>` identifies a missing external resource, and `<invariant>`
-identifies an impossible internal state. A raiser may add any detail keys
-without changing the cause. Detail values must be immutable data: `Null`,
-numbers, enum values, `Symbol`s, `Atom`s, `String`s, and `List`s of those.
-The [reference](../reference/language.md#raise) gives the full
-rule.
+Choose the most specific of the 31 [shared
+causes](../reference/language.md#shared-causes). For example, use
+`<bad-arity>` for an argument count, `<bad-types>` for unsupported dynamic
+operand types, `<not-found>` for a missing external resource, and
+`<invariant>` for an impossible internal state.
 
-Every shared cause aborts by default and never returns to the raising call.
-It can transfer to a matching filtered `catch`, after the cleanup between
-them runs. So a constructor whose preconditions hold returns an initialized
-object, and a failed open, read, write, or format returns no null, `void`,
-or fallback value.
+You can add any detail keys without changing the cause. The values must be
+immutable. You can supply `Null`, numbers, enum values, `Symbol`s, `Atom`s,
+`String`s, and `List`s of these. See the
+[reference](../reference/language.md#raise) for the full rule.
+
+Raising a shared cause never returns control to the failed call. The runtime
+runs the intervening cleanup and transfers control to a matching filtered
+`catch`. Without a handler, the program aborts by default.
+
+If a constructor's preconditions hold and it returns, you have an
+initialized object. A failed open, read, write, or format operation raises
+an error instead of returning null, `void`, or a fallback value.
 
 Return values still carry ordinary results. Clean EOF, a missing `Map` key,
 iterator exhaustion, and numeric text that does not parse are not `Error`s.
@@ -64,13 +66,16 @@ catch:
   report_unknown_error();
 ```
 
-The pattern language and binder rules are the same as `match`. A `?name`
-binder declares a `Var`, a `*name` binder declares a `List`, and arms run in
-source order. `catch:` is an optional default arm and must be last. Filters
-are evaluated once when the `try` is entered. Like a literal pattern written
-at a `match`, each arm's program is prepared once for the life of the
-process; an arm whose pattern interpolates a run-time value with `$` is
-prepared on every entry instead.
+Filters use the patterns and binder rules of `match`. A `?name` binder
+declares a `Var`, and a `*name` binder declares a `List`. The runtime tries
+the arms in source order. If you include a default arm, `catch:`, put it
+last.
+
+The runtime evaluates the filters once each time you enter the `try`. It
+prepares the program for a literal pattern just once for the life of the
+process, as it does for a literal in `match`. If the pattern interpolates a
+runtime value with `$`, the runtime prepares that arm's program on every
+entry.
 
 An automatic local or parameter you assigned directly keeps its value when a
 `raise` transfers control to a `catch`. Your source needs no
@@ -191,16 +196,18 @@ x2c: uncaught <bad-state> in main (config.x:12): operation load-config, path x.t
 
 </div>
 
-The line names the cause, the raising function and source line, and the
-detail pairs. An `Error` raised inside the runtime library shows its detail
-without the runtime's own source location; the `operation` detail names the
-call. A `<log>` entry is rendered as a structured `<err-report>` log event.
-Setting `X2C_DEBUG` in the environment renders uncaught errors as that event
-too, with the complete detail and location. A program that installs its own
-global `Logger`, or adds a sink to the default one, receives the structured
-event for both policies, so a configured log never loses information. After
-rendering, the handler declines, and `Error` transfers control or consumes
-the errors as required.
+The line includes the cause, the function and line that raised the error,
+and the detail pairs. For an error in the runtime library, the line omits
+the library's source location. The `operation` detail identifies the call.
+
+With the `<log>` policy, the handler writes a structured `<err-report>`
+event. Set `X2C_DEBUG` in the environment to see uncaught errors in that
+format too, with the full details and location. If you install your own
+global `Logger` or add a sink to the default one, you receive the full event
+under either policy.
+
+After reporting the error, the handler declines it. The runtime then
+transfers control or consumes the accumulated errors as required.
 
 ## `finally` and `defer`
 
@@ -258,14 +265,14 @@ leaves its frame first. When that body is running for a propagating
 
 ### Raising during cleanup
 
-A `raise` inside a `finally` or `defer` body transfers to the enclosing
-handler, never back into the cleanup that raised it. Cleanup runs at most
-once per exit path. If that cleanup was already running for an `Error`, the
-new `Error` replaces it: the pending one is discarded with its detail, and
-only the replacement reaches a `catch`. With no matching handler anywhere
-outward, the replacement terminates the program like any other unhandled
-`Error`. This is why cleanup is for release, not recovery; handle a failure
-that cleanup code can produce inside that cleanup code.
+If cleanup can fail, handle that failure inside the cleanup code. A `raise`
+in a `finally` or `defer` body transfers control to the enclosing handler.
+Execution never resumes in the cleanup that raised the error. Each cleanup
+runs at most once on an exit path.
+
+If an `Error` was already propagating, the new one replaces it. The runtime
+discards the pending error and its details. Only the replacement reaches a
+`catch`. If no enclosing handler matches, the program terminates.
 
 ### Return expressions run before cleanup
 

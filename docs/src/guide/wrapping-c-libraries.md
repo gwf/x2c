@@ -3,11 +3,10 @@
 Once you know how to [build and import a package](packages.md), you can design
 an x2c API around a C library.
 
-Provide an x2c API for ordinary use, with strings, collections, indexing,
-iteration, `defer`, and `Error` where they simplify the caller's work. Keep the
-pinned C API available under its own names for features the wrapper does not
-expose. The raw header exposes every C function; the wrapper adds x2c types
-and keeps the C names recognizable.
+For common tasks, use x2c strings, collections, indexing, iteration,
+`defer`, and `Error` where they simplify the caller's work. Keep the C names
+recognizable when you add x2c types. Publish the pinned C header so callers
+can still use every C function by its original name.
 
 PCRE2 and yyjson illustrate the choices. Their packages are in
 `packages/pcre2/` and `packages/yyjson/`.
@@ -120,10 +119,10 @@ functions.
 #endif
 ```
 
-Pin it under a versioned name. The generated header for a package unit is named
-after that unit, so a package called `feedparse` already produces
-`feedparse.h`; a vendored header of the same name beside it would be
-unreachable. `pcre2-8.h` and `yyjson-0.12.h` are the two spellings here.
+Give the header a versioned name, such as `pcre2-8.h` or `yyjson-0.12.h`.
+The compiler already generates a header named after each package unit. For
+example, the `feedparse` unit produces `feedparse.h`, which would hide a
+vendored header of the same name beside it.
 
 Publish the shim when a public method takes one of the library's own types.
 The generated header needs that foreign declaration before it can publish a
@@ -193,13 +192,16 @@ Feed Feed.close(Feed feed) {
 
 `Regexp.free` and `JsonDocument.free` are both shaped this way.
 
-`Scope` owns the small x2c record. With `Scope.calloc` it releases the `struct
-Feed` when its scope ends and does not call `feed_close`, so the caller must
-release the native resource. With `Scope.malloc_finalized` the record carries
-a finalizer that calls `feed_close` when the scope reclaims it, so unnamed
-temporaries, such as the results of operator expressions, are released with
-the region. Keep the explicit `free` method either way: it clears the native
-field, so after an early release the finalizer does nothing. See [attaching a
+The `Scope` owns the x2c record. How you allocate the `Feed` record
+determines who closes the native parser.
+
+With `Scope.calloc`, ending the scope frees the `struct Feed`. The caller
+must arrange to call `feed_close` separately. With `Scope.malloc_finalized`,
+a finalizer calls `feed_close` when the scope reclaims the record. This also
+works for unnamed temporaries such as the results of operator expressions.
+
+Keep the explicit `free` method in both cases. It clears the native field,
+so the finalizer does nothing after an early release. See [attaching a
 finalizer](memory.md#attaching-a-finalizer).
 
 For a record that owns one native pointer, include `ffi.x` and write
@@ -269,10 +271,13 @@ static int count_titles(String document) {
 }
 ```
 
-A `defer` in a function that returns the handle closes it before the caller
-receives it. The release belongs to whoever will finish with it. A handle
-whose operations reuse internal state is not reentrant: state that in the
-README. One `Regexp` cannot be shared across threads for this reason.
+If your function returns a handle, leave the release to whoever finishes
+using it. A `defer` inside the function would close the handle before the
+caller receives it.
+
+If the handle's operations reuse internal state, document in the README that
+the handle is not reentrant. This is why two threads cannot share one
+`Regexp`.
 
 ## Copy, borrow, convert, or stay raw
 
@@ -412,10 +417,10 @@ An error helper shared by several callers must take the operation name as an
 argument. Otherwise a failed file write, for example, could be reported as a
 failed string conversion.
 
-Expected absence is not a failure. No match, exhausted iteration, a missing
-key, and a timeout's "no event yet" all stay on the return value. `feed_next`
-returning 0 above ends the loop instead of raising, and `Regexp.match` returns
-an empty result instead of an error.
+Use a return value for expected absences such as a missing key, the end of
+an iteration, a timeout with no event, or a search with no match. In the
+example above, `feed_next` returns 0 to end the loop. Similarly,
+`Regexp.match` returns an empty result when the pattern does not match.
 
 For synchronous callbacks on the calling thread, create a `FfiBoundary`
 with `FfiBoundary.begin()` before the native call. Inside the callback,
@@ -580,9 +585,9 @@ would run with:
 make -C packages/feedparse test
 ```
 
-A test must check the effect rather than a round trip. Writing a document with
-a pretty-print flag and then re-reading and re-serializing it compactly passes
-identically with the flag absent. Assert on the bytes in between.
+Check the bytes that the pretty-printer writes. If you read them back and
+serialize the document in compact form before comparing, the test will pass
+even if you omit the pretty-print flag.
 
 ## Completion checklist
 

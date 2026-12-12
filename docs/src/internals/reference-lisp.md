@@ -1,9 +1,9 @@
 # Literate Lisp in x2c
 
-[The reference interpreter][source] implements x2c Lisp in one source file. It
-implements its reader, environments, closures, special forms, native registry,
-and standard vocabulary. Evaluation recurses over ordinary values; it never
-constructs a Lisp session, calls the production evaluator, or uses its
+[The reference interpreter][source] implements x2c Lisp in one file,
+including the reader, environments, closures, special forms, native
+registry, and standard vocabulary. It evaluates ordinary values recursively
+without creating a Lisp session or calling the production evaluator and its
 call-frame machinery.
 
 Build it from the repository root:
@@ -25,11 +25,11 @@ reads the file requested by the Lisp program.
 
 ## Reading the source
 
-View this example at 120 columns. Top-level block comments explain Lisp;
-these comments stay within 75 columns and code within 79 columns. Terse line comments begin at
-column 81 and explain x2c syntax, conversions, and lifetime rules beside their
-uses. Notes beside the quoted standard library describe its runtime Lisp
-forms. Block comments begin at the left edge.
+View the source at 120 columns. Block comments at the left margin explain
+Lisp in the first 75 columns. The code fits in 79 columns. Short comments
+starting in column 81 explain x2c syntax, conversions, and lifetime rules
+beside the code that uses them. Beside the quoted standard library, those
+notes explain the runtime Lisp forms.
 
 Start with `Interp.eval`, then `Interp.special`. The first reads
 like the evaluation rule: resolve an atom, return a literal, or evaluate a
@@ -138,21 +138,25 @@ implementations; they do not prove identical behavior for every program.
 
 ## Production execution
 
-The production evaluator recurses on the C stack for every nested form and
-every call except a call in tail position, which reuses its caller's frame.
-A self-recursive loop written in tail position therefore runs in constant
-native stack. At each public entry, the evaluator measures the thread's
-remaining stack. It limits nested forms and calls to 6 MB or four fifths of the
-remaining stack, whichever is smaller. Exceeding that limit raises
-`<call-stack>`. Each public entry, such as `Lisp.eval`, also opens a budget of
-40,000,000 calls, tail calls included.
-`Lisp.call_budget` changes it. Exhausting it raises `<call-stack>` with
-reason `"steps"`. Free names resolve through the Lambda's captures and
-then the session globals and reserved names, never through caller locals.
-The production step budget and interruption flag stop evaluation through
-`<call-stack>` and `<interrupt>`. These shared Error causes allow catches,
-but reject returning `ignore`, `log`, or `collect` policies. A later public
-entry opens a fresh budget; the session owner clears its interruption flag.
+The production evaluator uses the C stack for nested forms and calls. A call
+in tail position reuses its caller's frame, so a self-recursive loop in tail
+position uses constant native stack space.
+
+At each public entry, such as `Lisp.eval`, the evaluator measures the
+thread's remaining stack. It allows nested forms and calls to use at most 6
+MB or four fifths of that stack, whichever is smaller. Exceeding the limit
+raises `<call-stack>`.
+
+Each public entry also starts a fresh budget of 40,000,000 calls, including
+tail calls. Change the budget with `Lisp.call_budget`. Exhausting it raises
+`<call-stack>` with reason `"steps"`. Setting the interruption flag stops
+evaluation with `<interrupt>`. The session owner clears that flag. You can
+catch either Error cause, but the returning policies `ignore`, `log`, and
+`collect` are invalid for both.
+
+To resolve a free name, the evaluator searches the Lambda's captures, then
+the session globals and reserved names. It never searches the caller's
+locals.
 
 ## The showcase and comparison
 

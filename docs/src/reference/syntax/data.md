@@ -97,10 +97,10 @@ Predicates record Boolean conditions and token-history operations. Passes
 record ordered transformations and the state they use. `external` marks work
 done by other code.
 
-This is a descriptive operational model. The tool validates named references
-and renders records; it does not interpret every lexical operation. Building
-an executable scanner from these records requires giving each operation an
-implementation and comparing its token streams with the existing tokenizer.
+The tool validates named references and renders the records. It does not
+interpret every lexical operation. To build an executable scanner from these
+records, implement each operation and compare the resulting token streams
+with those of the existing tokenizer.
 
 ## Existing consumers
 
@@ -187,11 +187,11 @@ The specification has three layers:
    reference.
 
 Maintainers write and review this specification by hand. The compiler uses a
-separate parser. Equivalence between the specification and that parser has not
-been proved. Named external
-recognizers cover the macro syntax, which definitions extend, and
-host-specific syntax. The lexical chapter identifies observed implementation
-edges separately from the supported spelling described by the book.
+separate parser. Equivalence between the specification and the parser
+remains unproved. Named external recognizers handle host-specific syntax and
+the macro syntax that definitions can extend. The lexical chapter
+distinguishes supported spellings from behavior observed in the
+implementation.
 
 C translation constraints, preprocessing expressions, type checking,
 ownership, overload/protocol resolution, macro evaluation, AST lowering,

@@ -1,21 +1,21 @@
 # Meta Functions
 
-A meta function is an x2c function that the compiler can run during
-translation; a `$name(...)` call inserts its result into the program. Use one
-when a value or a piece of code can be computed before the program runs.
+A meta function is an x2c function you can call during translation. Write
+`$name(...)` to have the compiler run the function and insert the result
+into your program. Use this form for a value or a piece of code you can
+compute in advance.
 
-A `meta` function uses the x2c backend and the host compiler
-selected by `--meta-cc`. It runs as native code during translation, and its
-body is ordinary x2c: anything the unit can compile, it can run during
-translation. A `$helper(...)` call from program code passes constants,
-captured syntax, or the results of other `$` calls. A meta function can
-return values to another meta function that the compiler cannot insert
-into the program.
+The compiler builds the function as native code with the x2c backend and the
+host compiler selected by `--meta-cc`. Write the body in ordinary x2c. You
+can run anything the unit can compile.
 
-`meta` is not a purity annotation. A body can mutate locals, arrays, maps
-and structs, and pass local addresses to other meta functions. Its
-compile-time objects belong to the compiler; they are not the objects the
-eventual program allocates.
+A `$helper(...)` call in program code can pass constants, captured syntax,
+or the results of other `$` calls. Meta functions can also pass values to
+one another that the compiler cannot insert into a program.
+
+A `meta` function need not be pure. You can modify locals, arrays, maps, and
+structs, and pass local addresses to other meta functions. The compiler owns
+those objects. The finished program gets separate objects.
 
 Start with an ordinary function. This one takes an integer and returns an
 integer, using the same braces, `return`, and arithmetic as C:
@@ -243,14 +243,15 @@ meta static const double pi = 3.1415;
 meta static int compile_counter = 0;
 ```
 
-The emitted program keeps the ordinary C declarations and initializers.
-Compile-time code gets separate per-translation-unit values built from the same
-source initializers, so compile-time mutation never changes the eventual
-program's object. An explicit dollar call reads and writes the compile-time
-values; an ordinary call reads the program's. Each value lives in bytes the
-compile-time session owns, so taking its address and reading or writing through
-a correctly typed pointer has the same aliasing effect as in C. `const`
-prevents compile-time writes.
+The compiler emits the ordinary C declarations and initializers for the
+program. It uses the same initializers to create separate compile-time
+objects for each translation unit. A `$` call reads and writes those
+objects. An ordinary call in the finished program reads the program's own
+copies, unaffected by compile-time changes.
+
+The compile-time session owns the storage for each object. If you take its
+address, reads and writes through a correctly typed pointer follow C's
+aliasing rules. A `const` declaration prevents writes during translation.
 
 `meta` marks functions, values and protocol adoptions, not types.
 Compile-time code can use any type visible to the compiler: scalars, typedefs,
@@ -517,14 +518,14 @@ A module target builds before the targets that load it, and a changed
 module retranslates them. A target binds only the modules it names, even
 when an earlier target in the same build loaded others.
 
-A module's functions bind like the functions the compiler links. The
-prototype's signature must match the one the module was built from, and a
-mismatch is reported at the declaration. A function the compiler links
-takes precedence, and the prototype reports a warning that the compiler's
-own function hides the module's. When two named modules define the same
-name, the one named first supplies it, and the prototype reports a
-warning. Modules named by an option or a manifest come before the modules
-of imported packages.
+The compiler checks the prototype against the signature used to build the
+module. It reports any mismatch at the declaration.
+
+If several definitions have the same name, the compiler prefers a function
+linked into the compiler itself. Otherwise it uses the first module you
+named. Modules listed on the command line or in a manifest come before
+imported packages. In either kind of conflict the compiler warns at the
+prototype.
 
 A module runs inside the compiler and uses the compiler's own runtime, not
 a copy of it. Only the compiler that built a module can load it, so a
@@ -603,14 +604,15 @@ int main(void) {
 `ax` still points into `a` after the assignment, so `*ax` reads 15. `spare`
 changes its own copy and returns 6, and `a.x` is still 15.
 
-A compile-time call frees its locals and parameters when it returns. A
-`meta` function whose body lets the address of one outlive the call is
-rejected where it is defined, with an error at the statement where the
-address leaves: a `return`, a store into a `meta static`, or a store through
-a parameter or through a pointer whose target the compiler cannot identify.
-A local array counts as the address of its first element. The check follows
-the address through pointer locals, either arm of `?:`, and the `meta`
-functions defined before the caller:
+A compile-time call releases its locals and parameters on return. If the
+compiler detects that an address can outlive the call, it rejects the `meta`
+definition. It points to the statement that lets the address escape. This
+can be a `return`, a store into a `meta static`, or a store through a
+parameter or a pointer whose target the compiler cannot identify.
+
+For a local array the checker tracks the address of the first element. It
+follows addresses through local pointers, both arms of `?:`, and calls to
+`meta` functions defined before the caller.
 
 <!-- ignore: the definition of leak is rejected on purpose -->
 ```x2c,ignore
@@ -720,17 +722,21 @@ no Scope allocator returned.
 
 ## How a meta function runs
 
-Before translating any unit, the compiler collects the `meta` functions
-with bodies from the ordinary source modules the inputs reach, whether
-directly, through includes, or through packages. It emits those functions
-and their declarations as C through the ordinary backend. It then compiles
-them with the host C compiler (`--meta-cc`, default `cc`) and links them with
-the host runtime into one helper program, the project meta module. The target
-`--cc` does not select that compiler. Each unit's meta functions form a group
-that uses the unit's included headers, found from its directory and the `-I`
-directories. During translation, the compiler sends each `$` call of one of
-these functions to the helper and inserts the reply. A project whose inputs
-reach no `meta` function builds nothing extra.
+Before translating the first unit, the compiler collects the `meta`
+functions with bodies in your sources, their includes, and their packages.
+If there are none, the compiler builds nothing extra.
+
+The compiler emits the functions and their declarations as C through the
+ordinary backend. It groups functions by translation unit. Each group uses
+its unit's headers, found in the unit's directory and the `-I` directories.
+
+The compiler builds the groups with the host C compiler (`--meta-cc`,
+default `cc`) and links them with the host runtime. The result is one helper
+program, the *project meta module*. The `--cc` option selects the compiler
+for the target and has no effect on this step.
+
+During translation the compiler sends each `$` call to a project meta
+function to the helper and inserts the result.
 
 A call runs with the functions of the file that wrote it. An included
 `.x` file computes its file-scope constants, such as an enumerator or an
@@ -738,23 +744,29 @@ array size, with its own `meta` functions, as its own translation does.
 The including unit also receives nonstatic meta functions and can call them
 at compile time. Static meta functions remain private to their provider.
 
-The helper is kept under the cache directory (`$X2C_CACHE_DIR`,
-`$XDG_CACHE_HOME/x2c`, or `~/.cache/x2c`), named by a hash of the meta
-source paths, the compiler, the C compiler, and the flags, including `-D`
-and `-U`. It is built again when any file its build read changes, x2c
-source or C header; a change to program code alone recompiles the groups
-but keeps the helper when no group object changes. A build that failed
-reports the same failure until such a file changes, unless the C compiler
-stopped at a header it could not find; that build runs again each time. The
-shipped meta code of the compiler's own source modules and of
-`lib/meta.x` is linked into the compiler and runs without a helper. The
-[library playground](repl.md) compiles each submission natively and rejects
-a `meta` declaration at the prompt with
-`load compile-time declarations from a source file`. Its
-[`:load` command](repl.md#load-and-repeat) builds a program from source
-roots with the ordinary compiler, so a loaded file's `meta` functions run
-during that build as they do for `x2c build`. A submission can call such a
-function's runtime form; a `$` call at the prompt is not resolved.
+The compiler caches the helper under `$X2C_CACHE_DIR`,
+`$XDG_CACHE_HOME/x2c`, or `~/.cache/x2c`. The helper's name is a hash of the
+meta source paths, the x2c compiler, the C compiler, and the flags,
+including `-D` and `-U`.
+
+A change to any file the build read, including an x2c source or C header,
+triggers a rebuild. If you change only program code, the compiler recompiles
+the groups but keeps the helper when none of the group objects change.
+
+After a failed build, the compiler reports the same failure until an input
+changes. A missing C header is the exception. If the C compiler stopped
+because it could not find a header, the next build tries again.
+
+The compiler already includes the meta code from its own source modules and
+from `lib/meta.x`. That code runs without a helper.
+
+The [library playground](repl.md) compiles each submission natively. A
+`meta` declaration at the prompt produces the message `load compile-time
+declarations from a source file`. Use [`:load`](repl.md#load-and-repeat) to
+build a program from source roots with the ordinary compiler. Meta functions
+in the loaded files run as they do for `x2c build`. At the prompt you can
+call a function's runtime form, but the playground cannot resolve a `$`
+call.
 
 Inside a `meta` body the whole body runs at compile time, so `$f(x)` there
 is an ordinary call of `f`. `$` keeps its meaning only where program code
@@ -787,19 +799,20 @@ The project meta module needs a C compiler and the runtime headers. If it
 fails to compile, the diagnostic at the call includes the C compiler's first
 error and the directory containing the emitted C.
 
-A raise inside a `meta` body becomes a diagnostic at the `$` call. A body
-that crashes, exits, or overflows the stack ends the helper; the call is
-reported with the function and the reason, and the next call starts a new
-helper. A `$` call that runs longer than 60 seconds is stopped the same
-way; `X2C_META_TIMEOUT` sets another limit in seconds, and `0` turns the
-limit off.
+If a meta function raises an error, the compiler reports it at the `$` call.
+If the function crashes, exits, or overflows the stack, the helper stops.
+The diagnostic names the function and gives the reason. The next call starts
+a new helper.
 
-A process that compile-time code starts ends no later than its helper.
-The helper leads a process group of its own, and everything in that group
-ends when the helper ends, whether it quits, crashes, or passes the
-deadline, and when the translation that started it ends. Since that group
-is not the terminal's, compile-time code that reads the terminal is
-stopped until the call's deadline.
+A call that exceeds 60 seconds stops the helper in the same way. Set
+`X2C_META_TIMEOUT` to a different number of seconds to change the limit, or
+to `0` to disable it.
+
+The helper leads its own process group. When it exits, crashes, or times
+out, or when translation finishes, the entire group terminates. A process
+started by compile-time code therefore cannot outlive the helper. Since the
+helper is outside the terminal's process group, a read from the terminal
+stops compile-time code until the call's deadline.
 
 ### Arguments and results
 
@@ -914,14 +927,16 @@ compiler must construct code representing that value.
 | Union, raw pointer or standalone C `bool` | Diagnosed at the call. |
 | `Func` | No direct materialization of the compiler's object. |
 
-An inserted Array or Map is a snapshot of the compile-time result. It becomes
-an ordinary `[...]` or `{...}` literal, so each runtime execution of the
-expression allocates fresh collections in the active scope, at every depth;
-assigning the result to another variable still aliases it. Array order and
-element types are preserved. Map keys use their ordinary runtime key
-semantics, but reconstruction does not promise the same traversal order.
-A boxed Var may contain the result. Collection items, including Map keys,
-can contain raw `Null`, distinct from the empty List `%()` and `void`.
+When a meta function returns an array or map for insertion, the compiler
+takes a snapshot and emits an ordinary `[...]` or `{...}` literal. Every
+evaluation at run time creates fresh collections in the active scope,
+including any nested collections. Assigning the result to a second variable
+still creates an alias.
+
+Arrays keep their order and element types. Map keys follow the usual runtime
+rules, but traversal order can change. You can box the result in a `Var`.
+Collection items, including map keys, can contain raw `Null`, which differs
+from both the empty list `%()` and `void`.
 
 Scalars, Strings, Symbols, and Lists that hold only those values are
 immutable and are emitted once as constants, as the same values written in
@@ -1068,5 +1083,5 @@ closures, and `eval` are in the
 
 ## Where to go next
 
-- [Generating Code](generating-code.md) builds program code from
-  compile-time values.
+- [Generating Code](generating-code.md) shows how to construct program
+  code from compile-time values.

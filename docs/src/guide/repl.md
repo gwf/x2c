@@ -1,17 +1,14 @@
 # Library Playground
 
-Use the installed compiler to start the playground. In a source checkout,
-run `make commands` and use `./x2c` in place of `x2c`.
+Start `x2c repl` to try a C or x2c library one call at a time. You can load
+a file, list its functions, create an object, and use that same object in
+later calls. In a source checkout, run `make commands` first and use `./x2c`
+in place of `x2c`.
 
-`x2c repl` starts the playground, a persistent command-line session for
-experimenting with C and x2c libraries. Load a source file, discover its
-functions, create an object, and call operations on that object across
-successive submissions.
-
-Executable submissions compile through the ordinary compiler. Prompt objects
-and library objects share one native worker process, so native pointers,
-struct values, aliases, and C callbacks retain their ordinary meaning. The
-terminal client stays alive when the worker exits or crashes.
+The playground compiles each executable submission with the usual x2c
+compiler. Your code and the library run in one native worker process.
+Pointers, structs, aliases, and C callbacks work as they would in a compiled
+program. If the worker exits or crashes, the terminal stays open.
 
 ```sh
 x2c repl
@@ -21,10 +18,10 @@ x2c repl -I include build/libpoints.a include/points.h
 x2c repl --manifest-path x2c.toml --target core
 ```
 
-Native include, define, compiler, linker, package-directory, and explicit
-manifest options use the same spellings as `x2c build`. A header plus a
-matching native library is sufficient; no generated package or `meta`
-annotation is required. Prepare optional packages before using them. The
+For a C library, you need only a header and the matching native library. You
+can skip package generation and `meta` annotations. Use the same options as
+`x2c build` for includes, defines, compiler and linker settings, package
+directories, and explicit manifests. Prepare optional packages first. The
 playground does not install missing dependencies.
 
 ## Create, call, and inspect
@@ -67,14 +64,17 @@ with `x` equal to `6` and `y` equal to `2`. A function can also return a
 struct by value, accept the address of a prompt variable, fill an
 out-parameter, or call a named prompt function through a C function pointer.
 
-Loading a C source file also exposes its file-scope `static` functions and
-objects. Their native linkage and storage stay unchanged. Calls from the
-prompt and from the program use the same objects, including function-local
-static storage. Static declarations from dependency headers stay private.
-Header-only and binary-library loads keep their ordinary public surface.
-If a file-static name conflicts with a name from another loaded source file,
-the load fails with both paths and preserves the active session. Load those
-files in separate sessions when their private names overlap.
+When you load a C source file, you can also use its file-scope `static`
+functions and objects at the prompt. They retain their native linkage and
+storage. Calls from the prompt and the program share the same objects,
+including static variables inside functions.
+
+Static declarations in dependency headers stay private. If you load only a
+header or binary library, you see its usual public interface.
+
+Two loaded source files can have conflicting file-static names. If they do,
+the load fails, the terminal shows both paths, and your current session
+stays intact. Load those files in separate sessions.
 
 For a complete program, run the N-body demo from the checkout root:
 
@@ -144,16 +144,16 @@ For example, `:info point_move` includes parameter names and their types.
 `:members Point` lists its fields and related C functions. Use the ordinary
 C spelling `point_move(...)` to call that function.
 
-Declared x2c methods accept their ordinary `Type.method` spelling in
-inspection. Tab completion offers relevant names in their grammar position,
-including fields and methods on a typed receiver. A second Tab lists grouped
-choices. Colon commands complete arguments, including file paths.
+Use `Type.method` to inspect an x2c method. Press Tab for completions that
+fit the current position, such as fields and methods of a typed receiver.
+Press Tab again to see the choices in groups. Tab also completes arguments
+to colon commands, including file paths.
 
-Source lookup shows the source snapshot used to build the running code. An
-edit on disk does not change `:source` until a successful reload. A native
-library without implementation source shows its available header declaration
-and says that the definition is unavailable. Source lookup does not decompile
-binary code.
+`:source` shows the code the compiler used for the running program. After
+you edit a file, reload it successfully to see your changes. If only a
+native library's header is available, you see the declaration and a notice
+that the definition is unavailable. The playground does not decompile
+binaries.
 
 ## Inspect objects
 
@@ -197,11 +197,13 @@ read can terminate the worker, just as a bad library call can.
 | `:replay "PATH"` | Start fresh and explicitly rerun a saved transcript, stopping at the first failure. |
 | `:quit` | Run session cleanup and leave the playground. |
 
-Every successful load or reload clears **all prompt and library state**. This
-includes loading an additional file or an unchanged file. The playground
-announces the reset. A failed build, link, or candidate initialization keeps
-the previous session. Ctrl-C during candidate preparation cancels the candidate
-and preserves the active session.
+Every successful load or reload clears **all prompt and library state**,
+even if you add just one file or reload a file you haven't changed. The
+terminal reports the reset.
+
+If the new program fails to build, link, or initialize, you keep your
+current session. Press Ctrl-C while the playground prepares the new program
+to cancel the load and keep working.
 
 `:reset` uses the exact retained program and declarations. Editing a source
 or header does not change that snapshot. An explicitly linked shared library
@@ -212,12 +214,15 @@ are rejected. To change a function or type, reset or reload and rerun the
 needed submissions. No native object, saved callback, or apparent address
 survives a session replacement.
 
-Saved `.repl` files contain source instructions and their original path base,
-not serialized heap objects. Replay uses current source dependencies and has
-normal side effects. It is always explicit. The terminal never replays calls
-automatically after a load, crash, or interruption. A failed submission can
-leave partial mutations or external effects that a successful-input script
-cannot reproduce.
+A saved `.repl` file contains source instructions and the original base
+directory for paths. It contains no saved heap objects. You decide when to
+replay it. The terminal never replays calls automatically after a load,
+crash, or interruption.
+
+Replay uses the current source dependencies and repeats the instructions'
+side effects. A failed submission may already have changed an object or
+written a file. A script of successful submissions alone cannot reproduce
+those changes.
 
 ## Lifetimes and cleanup
 
@@ -286,11 +291,11 @@ initializers are not rerun to compile the next expression. Native modules may
 stay loaded until the worker exits. Resetting the session lets it reclaim
 those modules.
 
-Use source/header roots for includes, package imports, and user-authored
-macro/meta/protocol surfaces. Live configuration-changing directives and
-incremental definitions of those surfaces are not supported. The ordinary
-compiler and host C dialect determine which native libraries and calling
-conventions the selected toolchain supports.
+Put includes, package imports, and your own macro, meta function, and
+protocol definitions in the source files or headers you load. You cannot add
+these definitions incrementally or change the configuration with a directive
+at the prompt. The compiler and the host C dialect determine which native
+libraries and calling conventions you can use.
 
 ## Where to go next
 

@@ -40,11 +40,13 @@ compiler stamp before opening the image. Functions run in the host process
 with its privileges and its Scope and Error conventions.
 
 `NativeModule.build` uses the configured x2c installation and C toolchain.
-It caches an image by the source file's contents, path, host and compiler
-stamp, under `X2C_CACHE_DIR` or the user's x2c cache. Changing that source
-creates another image. Each loaded image stays mapped for the lifetime of
-the process. A saved `Func` continues calling its original implementation.
-A subsequent lookup uses the module handle you supply.
+It caches the compiled image under `X2C_CACHE_DIR` or in your x2c cache. The
+cache key includes the source contents, path, host, and compiler stamp.
+
+Changing the source produces a new image. Every image you load stays mapped
+until the process exits. A `Func` you saved before the change still calls
+the original implementation. For a new lookup, the module handle you pass
+determines which implementation you get.
 
 Load modules that register new descriptors before the first successful
 `Thread.start`. After that point, modules can still add functions that use

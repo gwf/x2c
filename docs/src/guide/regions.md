@@ -58,29 +58,30 @@ it recognizes a subsequent straight-line assignment that clears `h`.
 
 ## Exemptions
 
-The pass exempts these ways of leaving a region.
+A pool owns each canonical `String` and `List`, so closing a `Scope` leaves
+them intact. Inside a `Pool.open` region, the checker tracks values created
+in that pool just as it tracks scope allocations. This includes results of
+`String.new` and `String.malloc` and `List` cells returned by a helper.
 
-A canonical-value pool owns each canonical `String` and `List`, so ending a
-`Scope` region does not free it. A value made inside a `Pool.open` bracket
-belongs to that bracket's pool and is tracked like scope-born storage. This
-includes `String.new`, `String.malloc`, and List cells returned by a helper.
-`cons(a, rest)` and `%($a)` retain their arguments in the cell's pool: a value
-from that same pool stays there, while a value from a shorter-lived region
-reports at the store.
+Both `cons(a, rest)` and `%($a)` retain their arguments in the cell's pool.
+An argument from that pool stays there. If an argument comes from a
+shorter-lived region, the checker reports the store.
 
-A container's `move_to`, `Scope.move`, and `Context.export` change the
-storage's owner. After the move, the region the pass was tracking no longer
-holds the allocation, so the allocation survives the end of that region.
-`Scope.move` relinks only the allocation it is given. An `Array`, `Map`,
-`Block`, or `Buffer` keeps its buffers in other allocations, so the pass
-still ties a container given to `Scope.move` to its region; `move_to` moves
-the whole container. The promote family - `String.promote`, `List.promote`,
-and `Atom.promote` - hands the value to an ancestor pool the same way and is
-exempt for the same reason. Moving into a caller's slot is the ordinary way
-to return mutable storage, and the pass stops tracking the value there.
-Moving into a `Scope` local of the same function ties the value to that
-local's storage. After `Scope.destroy`, the pass reports the value when it
-is returned or stored. It reports a plain read of it in strict translation and in the optional audit.
+When you change the owner of storage with `move_to`, `Scope.move`, or
+`Context.export`, the allocation survives the end of its original region.
+The same principle applies when you promote a value to an ancestor pool with
+`String.promote`, `List.promote`, or `Atom.promote`.
+
+For an `Array`, `Map`, `Block`, or `Buffer`, use `move_to` to move the whole
+container. `Scope.move` moves only the allocation you give it. The buffers
+stay behind, so the checker still associates the container with its original
+region.
+
+To return mutable storage, you normally move it into a caller's slot. The
+checker stops tracking the value there. If you move the value into a local
+`Scope` in the same function, the checker tracks it with that scope. After
+`Scope.destroy`, the checker reports a return or store of the value. In
+strict mode and in the optional audit, it also reports a plain read.
 
 A typed conversion copies. Assigning a `Block`, `Buffer`, or `Array` into a
 `String` or `List` declaration produces a new canonical value with its own
@@ -119,14 +120,16 @@ fresh storage of the active region.
 
 ## What the warnings do not cover
 
-For an address into the current function's frame, a raw pointer store into
-an unknown destination or a parameter's object is not an ordinary warning.
-The store may register a temporary borrow that cleanup removes before
-return. The pass does not prove that cleanup; the code must satisfy its C
-lifetime contract. Returned addresses, static stores, known retaining
-operations such as `Array.push`, and already ended regions keep their
-checks. `x2c graph certify`, an experimental graph subcommand, keeps the
-possible-escape finding, and meta functions keep the error.
+Suppose you store an address from the current function's frame through a raw
+pointer. If the destination is unknown or belongs to a parameter's object,
+ordinary translation issues no warning for that store. The code may register
+a temporary borrow and undo it during cleanup. The checker does not prove
+that cleanup occurs. You must still meet the C lifetime contract.
+
+The compiler continues to check returned addresses, static stores, known
+retaining operations such as `Array.push`, and regions that have already
+ended. The experimental `x2c graph certify` command reports the possible
+escape. In a meta function it remains an error.
 
 The check covers lexical regions and the storage it tracks. It does not
 cover:
@@ -254,19 +257,25 @@ general C memory safety or correctness of emitted code.
 
 ## How the check works
 
-Each function gets one summary of two facts: which of Scope and Pool storage
-its result may use (possibly both), and where each parameter is sunk
-(returned by identity, retained in the fresh result, placed into another
-parameter's object or a static, or stored through an unknown pointer). The
-summary distinguishes raw stores from known retaining operations so helper
-calls preserve the ordinary, audit, and meta diagnostic boundary. The
-summaries of a unit's functions are computed to a fixpoint because a caller's
-facts depend on its callees' facts. Each round walks every
-body with a stack of open regions and a map from each binding to its known
-facts: its parameter index, the region it was born in, the local a pointer
-was taken from, and whether a free has already ended it. The first round
-that changes no summary walked every body against final summaries, so its
-warnings are the ones reported.
+The compiler summarizes two facts about each function.
+
+- Can the result use storage from a `Scope`, a `Pool`, or both?
+- Where can each parameter end up? The function can return it directly,
+  retain it in a newly allocated result, store it in another parameter's
+  object or a static, or write it through an unknown pointer.
+
+The compiler distinguishes raw stores from operations known to retain
+values. This keeps calls through helpers subject to the same diagnostic
+rules in ordinary code, audits, and meta functions.
+
+A caller's summary depends on its callees' summaries. The compiler therefore
+checks every function in a unit repeatedly until a full pass changes no
+summary. It reports the warnings from that final pass.
+
+On each pass the compiler keeps a stack of open regions and records what it
+knows about each binding. These facts include its parameter index, the
+region it came from, the local whose address a pointer holds, and whether
+the storage has already been freed.
 
 An address taken with `&` belongs to the storage it names. The address of a
 local, a parameter, or a compound literal belongs to the function's own

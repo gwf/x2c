@@ -2,13 +2,13 @@
 
 This chapter specifies x2c's syntax, behavior, and current limitations.
 
-The runtime API is described in the [standard library
-overview](../library/overview.md), and advice about which construct to use is
-in [idioms](../guide/idioms.md). Flags and the dump options that expose each
-phase are in [compiler options](cli.md). If you have not built the compiler
-yet, [Install a Native Compiler](../guide/installation.md) is the quickest
-route, and [building the compiler](../internals/building.md) covers the
-self-host stages behind it.
+For help choosing a construct, see [idioms](../guide/idioms.md). For the
+runtime API, see the [standard library overview](../library/overview.md). The
+[compiler options](cli.md) include flags to dump the results of each phase.
+
+If you need a compiler, start with [Install a Native
+Compiler](../guide/installation.md). To learn how x2c builds itself in
+stages, see [building the compiler](../internals/building.md).
 
 The [syntax specifications](syntax/index.md) catalog the source rules and
 provide an extracted EBNF grammar and lexical transition specification.
@@ -65,12 +65,15 @@ object has one definition in the generated C and an `extern` declaration in
 the header. An object of an anonymous `struct`, `union`, or `enum` type has no
 repeatable declaration to publish.
 
-A public `inline` function's body cannot name a `static` function or object
-of its unit, because an includer would reach another unit's definition or
-none. That use is a compile error at the statement holding it. A
-`static inline` function has no such limit. Helpers that the compiler
-generates for a public inline body, such as the one behind a `switch` on a
-`String`, have external linkage, so an includer links to them.
+A public `inline` function cannot refer to a `static` function or object in
+its own unit. In a unit that includes the header, the same name could refer
+to a different definition or have no definition at all. The compiler reports
+the error at the statement that uses the name. This restriction does not
+apply to a `static inline` function.
+
+When the compiler generates a helper for a public inline body, it gives the
+helper external linkage so other units can link to it. One example is the
+helper for a `switch` on a `String`.
 
 The compiler names private file-scope declarations `__0`, `__1`, and so on.
 Inside functions it uses `_0`, `_1`, and so on. Support shared across
@@ -130,14 +133,18 @@ uses the package `import` described below.
 
 ### Contextual keywords
 
-C keywords are reserved. x2c's `defer` is reserved in expressions: an
-object or function named `defer` can be declared, but a read or call of it
-is rejected, and `defer(f());` at statement start schedules cleanup. A field
-named `defer` remains usable. The x2c words `associated`,
-`catch`, `delegate`, `finally`, `import`, `protocol`, `raise`, `threaded`, and
-`try` are contextual. They can name objects, functions, parameters, fields,
-typedefs, and labels outside their keyword forms. C's `thread_local` and
-`_Thread_local` remain storage specifiers.
+C keywords are reserved. C's `thread_local` and `_Thread_local` remain
+storage specifiers.
+
+x2c reserves `defer` in expressions. You can declare an object or function
+named `defer`, but the compiler rejects attempts to read the object or call
+the function. At the start of a statement, `defer(f());` schedules cleanup.
+You can still use a field named `defer`.
+
+The words `associated`, `catch`, `delegate`, `finally`, `import`, `protocol`,
+`raise`, `threaded`, and `try` are contextual. Outside their keyword forms,
+you can use them as names for objects, functions, parameters, fields,
+typedefs, and labels.
 
 Each construct recognizes its word at its grammar position. Where an ordinary
 expression or declaration can continue the same prefix, a visible ordinary
@@ -215,22 +222,28 @@ module int counter = 2;
 module int helper(int value) { return value + counter; }
 ```
 
-The block is `module {`, comma-separated string paths with an optional
-trailing comma, and `}`, with no final semicolon. It appears at file scope,
-once per file. Before a file-scope declaration `module` is a storage class,
-described below. Elsewhere it is an ordinary identifier, and
-`struct module {` declares a tag. Each path is relative to the file that holds
-the block. Members may be siblings, descendants, or files elsewhere; no
-same-named companion directory is required. A member that is already being
-spliced, an unreadable member, a malformed block, or a second block is a driver
-error at the block.
+A file may contain one module block at file scope. Begin the block with
+`module {`, list the paths as comma-separated strings, and end with `}`. The
+trailing comma is optional. Do not put a semicolon after the block.
 
-The block is spliced before the unit is collected. Write the block and its
-member paths directly; C macro expansion does not discover module members,
-even with `--cpp`. The limited directive scan can skip an impossible arm
-such as `#if 0`. Other conditional arms count, so blocks in both arms of
-`#ifdef __APPLE__` and `#else` are a second block. The spliced text, including
-each member's own directives, reaches C as one unit in splice order.
+Each path is relative to the file that contains the block. Members may be
+siblings, descendants, or files elsewhere. The directory need not have the
+same name as the entry file. The driver reports an error at the block if the
+block is malformed, if the file has a second block, or if a member is
+unreadable or already being spliced.
+
+Before a file-scope declaration, `module` is a storage class, as described
+below. Elsewhere it is an ordinary identifier. For example, `struct module {`
+declares a tag.
+
+The compiler splices the block into the file before collecting the unit.
+Write the block and its paths directly. Even with `--cpp`, the compiler does
+not expand C macros to find module members.
+
+The directive scan can skip an impossible branch such as `#if 0`. It counts
+blocks in all other branches. For example, a block under `#ifdef __APPLE__`
+and another under `#else` count as two blocks. The compiler emits the spliced
+text, including each member's own directives, as one C unit in splice order.
 
 The entry's syntax mode applies to all spliced text. In a `.xp` entry every
 member is read with indentation layout, and in a `.x` entry with braces, so
@@ -260,42 +273,51 @@ object and function are `static` in the generated C, the type stays private,
 and the unit's header and interface publish none of them. Outside a module
 unit `module` means `static`.
 
-Inside a module unit, `static` keeps its C meaning: the name is visible in the
-file that declares it and in no other file of the unit. That holds for
-objects, functions, `static typedef`, `static class`, and the `struct`,
-`union`, or `enum` tag such a typedef declares. Two members may each declare
-`static int counter` or `static typedef struct Node { ... } Node`, and each
-name is visible only in its declaring file. Enumerators of a
-`static typedef enum` have the same visibility. The
-enumerators of an enum declared without a typedef stay unit-wide, even under
-`static`. A later declaration without `static` refers to the file's static, as
-in C. Examples are the definition after a `static` prototype and a block-scope
-`extern` declaration or prototype. To form the prefix for a file's static
-names, take its path relative to the entry's directory and drop the extension.
-Replace characters that cannot continue a C identifier with `_`. If the
-normalized path starts with a digit, prepend `x` before measuring its length.
-The prefix is `f`, the length, `_`, the normalized path, then `___`. Under the
-entry `parser/parser.x`, a static `advance` in
-`parser/statements/loops.x` emits as `f16_statements_loops___advance`, and one
-in the entry itself as `f6_parser___advance`. Trailing `_` of the path's
-spelling are dropped first, so `a.x` and `a-.x` give one prefix. A package
-prefix ends in `__`, so a package entry's statics stay apart from the
-package's public names. Generated names are compiler details; source never
-spells them, and `--dump-definitions` displays the source name. A static type
-adopted as a class keeps its short name as its Var tag and descriptor name, so
-two files of one unit cannot each adopt a class under the same short name.
-Compile-time declarations, `static macro`, `static protocol`, and `meta`
-functions, keep their unit-wide behavior. Macro free names follow
-[hygiene](#hygiene-and-generated-names).
+Within a module unit, `static` restricts a name to the file that declares it.
+This applies to objects, functions, `static typedef`, `static class`, and any
+`struct`, `union`, or `enum` tag declared by such a typedef. Two members can
+each declare `static int counter` or `static typedef struct Node { ... }
+Node`. Each file sees only its own declaration.
 
-Three cases are errors. Two files whose paths give one prefix, such as
-`a_b.x` and `a/b.x`, or a member named like its entry, are a driver error
-at the block. A `static` object, function, typedef, or tag whose name is a
-`module` name of the same C namespace, in either order of declaration, is a
-parse error at the later declaration, because a `module` name means one
-thing in every file. Two files adopting a class under one short name is a
-parse error at the second. A file-scope typedef named `module` keeps that
-word an identifier.
+The enumerators of a `static typedef enum` also have file scope. If you
+declare an enum without a typedef, its enumerators remain visible throughout
+the unit, even under `static`.
+
+As in C, a later declaration without `static` refers to the file's static
+name. Examples include a definition after a `static` prototype and a
+block-scope `extern` declaration or prototype.
+
+The compiler derives a prefix for static names from the file's path relative
+to the entry's directory. It drops the extension, replaces each character
+that cannot continue a C identifier with `_`, and drops trailing `_`
+characters. Thus `a.x` and `a-.x` yield the same prefix. If the normalized
+path begins with a digit, the compiler prepends `x` before measuring the
+length.
+
+The prefix consists of `f`, the length, `_`, the normalized path, and `___`.
+For the entry `parser/parser.x`, the compiler emits a static `advance` in
+`parser/statements/loops.x` as `f16_statements_loops___advance`. In the entry
+itself, the same name becomes `f6_parser___advance`. A package prefix ends in
+`__`, which distinguishes the package's public names from the entry's static
+names. Always use the source name in x2c code. The generated names are
+compiler details, and `--dump-definitions` shows the source name.
+
+A static type adopted as a class keeps its short name as its Var tag and
+descriptor name. Two files in one unit therefore cannot adopt classes under
+the same short name. Compile-time declarations, including `static macro`,
+`static protocol`, and `meta` functions, still apply throughout the unit.
+Macro free names follow [hygiene](#hygiene-and-generated-names).
+
+If two files yield the same prefix, the driver reports an error at the block.
+This happens with `a_b.x` and `a/b.x` or with a member named like its entry.
+
+Within one C namespace, a `static` object, function, typedef, or tag cannot
+share a name with a `module` declaration. The module name must mean the same
+thing in every file. Whichever declaration comes second causes a parse error.
+The parser also reports an error at the second adoption if two files adopt a
+class under the same short name.
+
+A file-scope typedef named `module` keeps that word an identifier.
 
 A quoted include of a file beside the member includes that file, in
 collection and in the generated C. Any other include resolves as it
@@ -329,9 +351,9 @@ function named `main` at file scope:
   runs. Adding a shebang line turns a program into a script.
 - **Without `main`**, its top-level statements run in order as the program.
 
-A script unit that defines `main` and also has a top-level statement, such
-as an expression, control flow, a `with` statement, or a statement macro, is
-an error.
+If a script defines `main`, it cannot also contain a top-level statement.
+This includes expressions, control flow, `with` statements, and statement
+macros.
 
 In the second form these top-level forms stay at file scope:
 
@@ -346,15 +368,16 @@ In the second form these top-level forms stay at file scope:
 - function definitions, including expression-bodied ones, and prototypes,
   meaning declarations that end with a parameter list.
 
-Every other top-level form is a statement, including declarations with an
-initializer or none, such as `int total = 0;` or `Point p;`. The statements,
-in source order, become the body of a function that the generated `main`
-calls with `argc`, `argv`, and `args`, a `List` of the argument `String`s
-after `argv[0]`. Statements can call the script's functions wherever they
-are defined, and those functions can call one another. The declarations
-among the statements are locals of that body, so functions cannot refer to
-them. Lambdas capture them as usual. Write `static` for a variable that
-functions share.
+The compiler treats every other top-level form as a statement. This includes
+declarations with or without an initializer, such as `int total = 0;` and
+`Point p;`. In source order, these statements form the body of a function.
+The generated `main` calls it with `argc`, `argv`, and `args`. The last
+argument is a `List` of the argument `String`s after `argv[0]`.
+
+Statements can call functions defined anywhere in the script. Those functions
+can call one another, but they cannot refer to variables local to the script
+body. Lambdas can capture those locals as usual. Use `static` for a variable
+that functions share.
 
 A script exits with status 0 when it reaches the end of its statements. An
 explicit `return` sets the exit status. For an uncaught `<cmd-fail>`, the script
@@ -521,15 +544,17 @@ default `Var` tag is the compact `Symbol` for the lowercase prefixed name.
 bare and let the compiler add the prefix. Only a `Symbol`
 literal, a global interned identity, is written out in full.
 
-A package may publish a method on a type it does not define, such as
-`Var.json`, or on a type its own vendored header defines. Imported methods
-take part in [dot-call lookup](#dot-call-lookup). The receiverless form
-`Type.member(...)` and protocol punctuation resolve through the same imported
-names, so a package that adopts one of its own protocols for a foreign type
-gives the consumer that operator. One imported match is callable. More than
-one is an error at the call, with the packages listed by name; imports that
-are never called do not conflict. An alias-qualified function call such as
-`json.Var_json(value)` selects one package explicitly.
+A package can publish a method on a type defined elsewhere, as in `Var.json`,
+or on a type defined in a header the package supplies. Imported methods
+participate in [dot-call lookup](#dot-call-lookup). The compiler searches the
+same imported names for receiverless calls such as `Type.member(...)` and for
+protocol operators. If a package adopts one of its protocols for a foreign
+type, consumers can use that operator on the type.
+
+A call can use a single imported match. If several packages match, the
+compiler lists them in an error at the call. Unused imports do not conflict.
+To select a package explicitly, qualify the function call with its alias, as
+in `json.Var_json(value)`.
 
 A package's own sources are `<dir>/src/**` and the single-file
 `<dir>/<name>.x`. Other files in the package directory, including its tests
@@ -579,16 +604,17 @@ bridge for existing C, enabled with `--cpp`; it is off by default. A macro
 left to the C compiler stays text, which does not follow renamed or
 file-private bindings. See [Preprocessing](#preprocessing).
 
-Member access uses `.` wherever x2c parsed the struct, whether the receiver is
-a value or a pointer, and whether the declaration came from x2c source or from
-a C header x2c reads. `->` remains accepted. It is required in two places.
-One is a pointer to a struct whose layout x2c does not read, such as one from
-a system header or an unresolved third-party header. The other is the body
-of a macro that x2c leaves to the C compiler. A member of an anonymous union
-or struct belongs to its enclosing
-aggregate, and `.` reaches it through a pointer like any other member. `.`
-reaches through one pointer level, so a pointer to a pointer typedef keeps
-`(*pointer).field`.
+When x2c has parsed a struct definition, you can use `.` on either a value or
+a pointer. The definition can come from x2c source or a C header that x2c
+reads. A member of an anonymous union or struct belongs to its enclosing
+aggregate. You can access it through a pointer with `.` like any other
+member. The operator follows one pointer level, so for a pointer to a pointer
+typedef, write `(*pointer).field`.
+
+You can still use `->` for pointers. Two cases require it. Use `->` for a
+pointer to a struct whose layout x2c has not read, as can happen with a
+system header or an unresolved third-party header. Also use it in the body of
+a macro that x2c leaves to the C compiler.
 
 ### Methods and `Self`
 
@@ -670,12 +696,14 @@ body.
 
 ### Statement expressions
 
-x2c accepts the GNU statement expression, which generated C already requires
-a GNU-compatible compiler to compile. `(` followed by `{` begins one when a
-`;` stands at the top level of the braces, outside any nested parentheses,
-brackets, or braces; otherwise the brace keeps its meaning as a braced
-initializer or a Map literal, so `({})`, `({1})`, and `({a: 1})` are
-unchanged:
+x2c accepts GNU statement expressions. Compiling the generated C already
+requires a GNU-compatible compiler.
+
+When `(` precedes `{`, the parser looks for a `;` at the top level inside the
+braces. A semicolon inside nested parentheses, brackets, or braces does not
+count. A top-level semicolon marks a statement expression. Otherwise the
+braces still denote a braced initializer or Map literal, as in `({})`,
+`({1})`, and `({a: 1})`.
 
 ```x2c
 int main(void) {
@@ -803,13 +831,15 @@ callers pass `key, value` pairs the same way. A key without a value raises
 `<bad-arity>`. Generated C receives the fixed parameters followed by one
 ordinary `Map`.
 
-The packed Map is a fresh mutable Map owned by the `Scope` active at the call,
-as a `{...}` literal written in that argument position would be. It outlives
-the callee's return and is freed when that Scope ends, so the callee may
-read, change, or return it, and a change never reaches a spliced Map. Entry
-values are shared, not copied. A call allocates its Map even for an empty
-tail; repeated calls in a long-lived Scope accumulate one Map each until an
-`auto` block or `Scope.close` ends their region.
+Each call allocates a fresh mutable Map in the `Scope` active at the call,
+just as a `{...}` literal in that argument position would. The Map survives
+the return and is freed when that Scope ends. The callee can read, change, or
+return the Map. Changes to its entries leave the spliced Maps intact,
+although the Maps share the values in those entries.
+
+Even a call with no trailing arguments allocates a Map. Repeated calls in a
+long-lived Scope accumulate one Map per call until an `auto` block or
+`Scope.close` ends the region.
 
 ### Reference parameters
 
@@ -853,16 +883,19 @@ static int bump_if_present(int &?value) {
 }
 ```
 
-A direct test is the parameter itself, its negation, or its comparison with
-`NULL` or `0`. A condition joins direct tests with `!`, `&&`, `||`, and
-parentheses. It proves each parameter whose test its outcome requires: a true
-`&&` requires both operands' tests, and a false `||` requires both operands'
-tests. Other outcomes prove nothing, because either operand alone can decide
-them.
+To test a parameter directly, use the parameter itself, negate it, or compare
+it with `NULL` or `0`. You can combine tests with `!`, `&&`, `||`, and
+parentheses.
 
-A condition proves its parameters nonnull in the matching arm of an `if` or
-`?:`, after an `if` whose other arm returns or raises, and in the right operand
-of `&&` or `||` when it is the left operand:
+The compiler infers only what the outcome of the condition requires. If `&&`
+is true, both operands are true. If `||` is false, both operands are false.
+Neither of the other outcomes proves a parameter nonnull because either
+operand alone can decide the result.
+
+When a condition proves a parameter nonnull, you can use its value in the
+corresponding arm of an `if` or `?:`. The proof also holds after an `if` if
+the other arm returns or raises. In `&&` and `||`, a test on the left can
+establish that a parameter is nonnull whenever the right operand runs.
 
 ```x2c
 static int positive(int &?value) => value && value > 0;
@@ -917,14 +950,15 @@ rules for `.` or `->`, addressability, qualifiers, conversions, and null
 values. Delegation emits the field access and direct call; it adds no wrapper,
 temporary, runtime check, symbol, or dispatch table.
 
-Ordinary [dot-call lookup](#dot-call-lookup) runs first. Delegate fields are
-searched only if those lookups fail, and a member
-[rewrite rule](../library/modules/rewrite.md) that a program registers for the
-receiver's own type is tried before them. The search runs only when the
-receiver's aggregate declares a delegate field. It visits marked
-fields in source order to produce consistent diagnostics. One resolving path
-is used; two or more are an ambiguity error, regardless of field order. An
-explicit outer method therefore resolves an otherwise ambiguous pair.
+The compiler first tries ordinary [dot-call lookup](#dot-call-lookup) and any
+member [rewrite rule](../library/modules/rewrite.md) registered for the
+receiver's own type. Only if those fail does it search the aggregate's
+delegate fields.
+
+The compiler visits marked fields in source order for consistent diagnostics.
+Exactly one path must resolve the call. If two or more paths resolve it, the
+call is ambiguous regardless of field order. To resolve the ambiguity, define
+an explicit method on the outer type.
 
 Delegate fields may chain without a numeric depth limit. Lookup tracks the
 aggregate types on the current field path. A cycle is reported only when lookup
@@ -1005,17 +1039,20 @@ that check.
 
 ### Type of an operand
 
-`typeof (operand)`, C23's spelling, and GNU C's `__typeof__` and `__typeof`
-name a type by an operand in any position that takes a type specifier, as a
-GNU macro body such as `({ __typeof__(a) _a = (a); ... })` uses them. A type
-operand names that type, and an expression operand x2c types names the
-expression's type, so `typeof(name) copy = name;` declares `copy` with the
-type of `name`. An operand that only C can type, such as a system header's
-macro, gives a type x2c does not resolve; the generated C spells it
-`__typeof__(operand)`, and C types it. `typeof_unqual` names the same type
-without its qualifiers. In a macro body, an operand that holds a hole is
-typed where the macro expands, so `typeof($value) copy = $value;` declares
-`copy` with the argument's type and `copy.method()` resolves.
+Wherever a type specifier is allowed, you can use C23's `typeof (operand)` or
+GNU C's `__typeof__` and `__typeof`. A typical GNU macro body uses this
+syntax in `({ __typeof__(a) _a = (a); ... })`.
+
+A type operand names the type itself. For an expression, x2c uses the
+expression's type if it can determine it. For example, `typeof(name) copy =
+name;` declares `copy` with the type of `name`. If only the C compiler can
+determine the type, as with some system header macros, x2c emits
+`__typeof__(operand)` and leaves the type unresolved. Use `typeof_unqual` for
+the same type without qualifiers.
+
+If the operand contains a macro hole, the compiler determines its type where
+the macro expands. Thus `typeof($value) copy = $value;` gives `copy` the
+argument's type, so the compiler can resolve `copy.method()`.
 
 ### Alignment, atomic, and complex types
 
@@ -1239,16 +1276,22 @@ a conflicting declaration is an error at its location. A fully public native
 adoption emits its aliases in the header; a local one keeps them in the
 participant's C file.
 
-Participation must be declared; conversion names and matching typedefs do not
-imply it. The compiler then determines the adoption's visibility. An adoption
-resolves in the unit that contains it, so the protocol, participant, required
-converters, native targets, and constraining participant members must be
-visible there. A unit that includes it reuses that conformance from the
-declaring unit's interface; members visible only to the including unit do not
-change it. When no current interface exists, collection resolves the adoption
-from the declaring unit's own declarations, so the result does not depend on
-build order. A declaring unit that imports a package records no conformance. A
-unit that includes it resolves those adoptions from its own visible
+Declare participation explicitly. The compiler cannot infer it from
+conversion names or matching typedefs.
+
+The compiler determines an adoption's visibility and resolves it in the
+declaring unit. That unit must have access to the protocol, participant,
+required converters, native targets, and any participant members that
+constrain the adoption.
+
+An including unit normally reuses the conformance recorded in the declaring
+unit's interface. Members visible only in the including unit have no effect.
+If the interface is missing or out of date, the compiler resolves the
+adoption from the declaring unit's own declarations. Build order therefore
+makes no difference.
+
+If the declaring unit imports a package, it records no conformance. In that
+case, each including unit resolves the adoptions from its own visible
 declarations.
 
 A typedef descendant with no exact adoption may use the nearest visible
@@ -1325,15 +1368,16 @@ participant's static signature.
 
 ### Dot-call lookup
 
-A dot call visits the receiver's static type, then each typedef parent. At
-each type it tries the type's ordinary method, then a method an imported
-package adds to that type, then the member that the type's protocol
-conformance selects. When the nearest adopted conformance, exact or
-inherited, resolves the member as anything other than `implemented`, the
-conformance's member is used, and the type's own method with that name is
-not. When that conformance is inherited from an ancestor, a call that the
-type's own method would otherwise handle is an error: adopt the protocol for
-that type so its own method is selected.
+For a dot call, the compiler searches the receiver's static type and then
+each typedef parent. At each type, it tries the type's own method, then a
+method added by an imported package, then the member selected by protocol
+conformance.
+
+The nearest adopted conformance may be exact or inherited. If it resolves the
+member as anything other than `implemented`, its selection takes precedence
+over the type's own method. If the conformance is inherited and the type's
+own method would otherwise handle the call, the compiler reports an error.
+Adopt the protocol explicitly for that type to select its own method.
 
 ### Conversions required by adapters
 
@@ -1401,14 +1445,17 @@ participant that implements the operator; `images - MEAN` with
 `#define MEAN 0.1307` is a compile-time type error in default mode. Cast the
 macro, `(double) MEAN`, or bind its value to a typed local.
 
-A protocol may declare `void Self.discard(Self)`, which its participant
-implements as `void T.discard(T)`. The compiler calls it on
-an unnamed temporary it made for one operator, such as the product in
-`a * b + c` or the converted `2.0` in `2.0 * x`, immediately after the
-operator that consumes the temporary returns. A value bound to a name is
-never discarded. A handle type whose values own native storage uses this to
-release each intermediate of a long operator chain before the enclosing
-scope ends; a value type needs no such member.
+A protocol can declare `void Self.discard(Self)`. The participant implements
+it as `void T.discard(T)`.
+
+Consider the product in `a * b + c` or the converted `2.0` in `2.0 * x`. Each
+is an unnamed temporary the compiler creates for an operator. As soon as the
+operator that consumes the temporary returns, the compiler calls the discard
+method on the temporary. It never discards a value bound to a name.
+
+A handle type that owns native storage can use this method to release each
+intermediate result in a long operator chain before the enclosing scope ends.
+A value type needs no such method.
 
 A method or function returning a scalar or `void` also discards such arguments
 after the call. An ordinary call returning a pointer or aggregate may borrow
@@ -1417,21 +1464,26 @@ the callee is a known fresh operator or numeric converter, its temporary
 arguments remain alive in their enclosing scope. A temporary argument does not
 make the call's result fresh.
 
-An implemented or native member is eligible. An ordinary base default is also
-eligible because it is an inherited member reached through a total view. An
-empty `Var` descriptor slot is not a resolved static member. If no eligible
-member exists, valid native C behavior still applies; otherwise the compiler
-reports the ordinary operator error. When exactly one operand of a binary
-operator is a struct or union participant with the member, or a handle typedef
-pointing at one, the other operand converts to that type through its declared
-converter, so `meters + 2.0` and `10.0 - meters` resolve when `double.meters`
-exists. A member whose operand parameter is not the participant, such as `long`
-in `T T.add(T, long)`, takes the other operand as an ordinary argument, as a
-direct update does. Scalar pointers and numeric participants keep native C
-behavior for a mixed operand, so `text + 1` remains pointer arithmetic. The
-runtime uses the same rows itself: `String.add` implements `add` for
-`protocol Var(String)`, so `String` `+` and `+=` are ordinary resolved
-punctuation.
+An implemented or native member can implement an operator. An ordinary base
+default also qualifies because the participant inherits it through a total
+view. An empty `Var` descriptor slot supplies no static member. If no member
+qualifies, the compiler uses native C behavior where valid and reports the
+ordinary operator error elsewhere.
+
+Suppose exactly one operand of a binary operator is a struct or union
+participant with that member, or a handle typedef pointing to one. The
+compiler converts the other operand to the participant type using its
+declared converter. For example, `double.meters` permits both `meters + 2.0`
+and `10.0 - meters`. If the member takes a different operand type, such as
+`long` in `T T.add(T, long)`, the compiler treats the other operand as an
+ordinary argument, just as for a direct update.
+
+Scalar pointers and numeric participants retain native C behavior for mixed
+operands. For example, `text + 1` is still pointer arithmetic.
+
+The same rules apply in the runtime. For `protocol Var(String)`, `String.add`
+implements `add`. The compiler therefore resolves `String` `+` and `+=` like
+other protocol operators.
 
 Logical operators preserve C short-circuit evaluation: each operand's `truth`
 method runs only when C would evaluate that operand. Indexed compound and
@@ -1490,19 +1542,22 @@ int main(void) {
 }
 ```
 
-Global definitions are top-level items. A compound statement may instead
-contain a local definition whose name has no `$`. Both forms emit no runtime
-declaration. `macro` is a contextual introducer only when the surrounding
-grammar accepts a definition and a result kind and macro name follow it. It
-remains legal as an ordinary typedef, variable, parameter, field, or function
-name everywhere else. A braced definition places `{ ... }` directly after the
-signature. An expression definition places `=> expression;` after it,
-including the trailing semicolon. A `Stmt` macro may also use the expression
-form; its body is then one statement. That statement is an invocation of a
-`Stmt` macro or a statement decorator, such as `=> $other(args);`, or else
-the expression statement `expression;`. When that expression is a `meta`
-call, the call may return a statement, as described under
-[Macro-visible syntax](#macro-visible-syntax).
+Define a global macro at the top level. Inside a compound statement, you can
+define a local macro whose name contains no `$`. Neither form emits a runtime
+declaration.
+
+The compiler treats `macro` as a keyword only where the grammar permits a
+definition and a result kind and macro name follow. Elsewhere you can use it
+as a typedef, variable, parameter, field, or function name.
+
+After the signature, write either a braced body `{ ... }` or an expression
+body `=> expression;`. The expression form requires the trailing semicolon.
+
+For a `Stmt` macro, the expression form supplies a single statement. You can
+invoke a `Stmt` macro or statement decorator, as in `=> $other(args);`, or
+supply an expression statement `expression;`. If the expression is a `meta`
+call, it can return a statement. See [Macro-visible
+syntax](#macro-visible-syntax).
 
 Here `guarded` returns an `if` statement, which an expression position
 would reject:
@@ -1572,14 +1627,16 @@ macro names. The contextual words above can be local macro names; `with`
 remains unavailable as a local macro name because it introduces
 [temporary assignments](#temporary-assignments-with-with).
 
-A bare `name(...)` selects the innermost local macro before a file-local
-`keyword` alias or an ordinary call or typedef-style cast. A bare `name`
-without parentheses remains an ordinary identifier. `(name)(arguments)` is an
-explicit ordinary call, while `$name(arguments)` selects only a global macro
-or a `meta` function. A local and global definition may therefore share a name
-without ambiguity. A local decorator with no explicit parameters follows the
-[`keyword` alias](#keyword-aliases) spelling instead: `name TARGET`, with no
-parentheses, so `name() { ... }` reads `()` as its target.
+For `name(...)`, the compiler looks for the innermost local macro before
+considering a file-local `keyword` alias, an ordinary call, or a
+typedef-style cast. A bare `name` without parentheses remains an ordinary
+identifier. To force an ordinary call, write `(name)(arguments)`. To select a
+global macro or a `meta` function, write `$name(arguments)`. A local and a
+global definition can therefore share a name.
+
+A local decorator with no explicit parameters uses the [`keyword`
+alias](#keyword-aliases) syntax. Write `name TARGET` without parentheses. In
+`name() { ... }`, the parser takes `()` as the target.
 
 A local definition follows the [hygiene](#hygiene-and-generated-names) rules
 of every macro. `scale` above reads the parameter of `scaled_sum`, where the
@@ -1595,11 +1652,10 @@ visibility and shadowing behavior as a direct one.
 
 ### Holes and sequences
 
-A hole binds parsed syntax, not source tokens. Its kind is normally inferred
-from every position where it appears in the body: an operand needs an
-expression, a cast needs a type, and a declarator needs a name. If those uses
-do not imply exactly one kind, the definition must annotate it in the
-invocation pattern.
+A hole binds parsed syntax, not individual source tokens. The compiler infers
+its kind from all its uses in the body. An operand requires an expression, a
+cast requires a type, and a declarator requires a name. If the uses do not
+identify exactly one kind, specify the kind in the invocation pattern.
 
 Hole kinds, result kinds, and decorator targets are one vocabulary of
 syntactic categories. Each name below selects the same category wherever it
@@ -1709,13 +1765,14 @@ definitions. There is no runtime type argument, erased element representation,
 or parameterized type spelling such as `Box<T>`. A macro generates named
 concrete families such as `IntValue` and `DoubleValue`.
 
-During shallow symbol collection, every file-scope `Unit` macro must expand.
-Collection applies preceding top-level definitions before expanding that
-producer. Its result is retained for the full parse, which binds the
-retained function bodies without running the producer again. Static generated
-declarations stay in their owner; public declarations and protocol rows reach
-includers. A public function definition can follow its prototype inside the
-same expansion.
+During shallow symbol collection, the compiler expands every file-scope
+`Unit` macro after applying the preceding top-level definitions. It saves the
+expansion for the full parse, when it binds the function bodies without
+running the macro again.
+
+Generated static declarations stay with their original owner. Including units
+receive the public declarations and protocol rows. A single expansion can
+contain both a public function prototype and its subsequent definition.
 
 A local `Unit` macro must expand during collection if it contains protocol or
 adoption rows. Other local `Unit` macros are tried. A failed attempt contributes
@@ -1732,11 +1789,12 @@ with generated bodies,
 so a private converter needed only within the defining unit can be generated
 before the adoption.
 
-`@name` is a sequence hole. It captures zero or more arguments of one
-element kind, must be the final argument, and `@name` in the body is the
-splice point. One exception: a final `Entry @rows` hole may follow it. The
-sequence then takes the arguments before the first `key: value` row, and
-the `Entry` hole takes the rows:
+A sequence hole `@name` captures zero or more arguments of the same kind. In
+the body, write `@name` where you want to splice those arguments.
+
+The sequence hole must come last unless a final `Entry @rows` hole follows
+it. In that case the sequence captures the arguments before the first `key:
+value` row. The `Entry` hole captures the rows.
 
 ```x2c
 ~#include "x2c.x"
@@ -1852,16 +1910,17 @@ A macro has one result kind as well as argument kinds:
 | `Declaration` | braced declarations with retained public signatures | file scope |
 | `Decorator` | replacement for its first-parameter target; see [decorators](#decorators) | directly before that target, with no semicolon |
 
-The result kind is required between `macro` and the `$` name. An arrow body
-requires `Expression` or `Stmt`. An anonymous macro's arrow body omits that
-statement's final `;`, as in `macro Stmt(Expr $v) => $again() $hit($v)`.
-Braced bodies require `Stmt`, `Field`, `Entry`, `Enumerator`, `Unit`, or
-`Declaration`. Inside a compound statement, a `Stmt` macro may produce zero or
-more block items. Where the grammar requires one statement, such as an `if`,
-`else`, or loop body, the expansion must contain exactly one statement. An
-explicit `{ ... }` or `do { ... } while (0)` in the production satisfies that
-requirement; the compiler does not add braces. The invocation must occur in
-the matching position:
+Write the result kind between `macro` and the `$` name. For an arrow body,
+use `Expression` or `Stmt`. In an anonymous macro, omit the final `;` of the
+statement in an arrow body, as in `macro Stmt(Expr $v) => $again() $hit($v)`.
+A braced body requires `Stmt`, `Field`, `Entry`, `Enumerator`, `Unit`, or
+`Declaration`.
+
+Invoke the macro in a position that accepts its result. Inside a compound
+statement, a `Stmt` macro can produce zero or more block items. An `if`,
+`else`, or loop body requires exactly one statement. To group several
+statements there, supply an explicit `{ ... }` or `do { ... } while (0)` in
+the expansion. The compiler does not add braces.
 
 ```x2c
 #include "meta.x"
@@ -1988,11 +2047,11 @@ likewise yield exactly one statement. A compound statement may contain the
 captured target plus any additional block items without requiring braces at
 the invocation.
 
-A `Stmt` decorator standing before a file-scope function definition decorates
-that function's body. The body is parsed as usual, and the decorator's
-production replaces it. The same function is then rebuilt around the result.
-Therefore parameters resolve inside the produced items, and a `return` from
-within the body runs the decorator's deferred cleanup before leaving:
+A `Stmt` decorator before a file-scope function definition applies to the
+function body. The compiler parses the body as usual, applies the decorator,
+and uses the result as the new body of the same function. The generated
+statements can refer to the parameters. A `return` in the body runs the
+decorator's deferred cleanup before leaving.
 
 ```x2c
 ~#include "x2c.x"
@@ -2007,11 +2066,10 @@ auto static int total(List values, int bias) {
 An expression body works the same way. A decorator written this way before a
 declaration that is not a function definition is rejected.
 
-Block items the production places *after* the captured target are ordinary
-statements, so a body that returns or that a cause transfers out of never
-reaches them. A decorator with work to do once the body is finished puts that
-work in a `defer` written before the target; `$scope`, `$lock`, and `$time`
-are all written this way.
+Statements that a decorator places *after* the captured target run only if
+control reaches them. A `return` or an error transfer out of the body skips
+them. To run cleanup on exit, place a `defer` before the target, as `$scope`,
+`$lock`, and `$time` do.
 
 An `Expr` decorator has an arrow-expression body and is parsed as a prefix
 unary form. Its target is the following C cast expression, including primary
@@ -2129,13 +2187,15 @@ result positions.
 `Field`, `Unit`, `NamedType`, or `Macro` target. An invocation in the wrong
 position receives the same result or target diagnostic as its direct spelling.
 
-Aliases do not globally reserve their identifiers. A macro or a decorator with
-explicit arguments is recognized only when the next significant token is `(`.
-The same spelling remains available as a type, declaration, field, label, or
-function name, but a direct call or typedef-style cast has the invocation shape
-and is claimed by the alias. A zero-explicit-argument decorator has no
-parenthesized delimiter. Therefore its spelling is claimed at each parser
-position that fits its target kind:
+An alias does not reserve its name globally. You can still use the name for a
+type, declaration, field, label, or function.
+
+For a macro or a decorator with explicit arguments, the parser recognizes the
+alias only if the next significant token is `(`. This includes what would
+otherwise be a direct call or a typedef-style cast.
+
+A decorator with no explicit arguments has no parentheses to mark its use.
+The parser treats the name as a decorator wherever its target kind can occur.
 
 - A bare expression decorator can capture a read of a same-named expression.
 - A bare block or function decorator can overlap a declaration that begins
@@ -2155,13 +2215,17 @@ An alias adds only a spelling.
 
 ### Mapping rows with `expand`
 
-`expand` decorates its following expression, then returns a decorator that
-captures the following macro. The expression must produce a compile-time
-`List`. Each non-List item supplies one argument; each List supplies an
-argument row. A List passed as one argument needs an enclosing one-element
-row. Empty input produces no applications; an empty row invokes a
-zero-argument macro. A trailing sequence parameter receives the row's
-remaining arguments. Incorrect row arity is an error.
+`expand` takes an expression followed by a macro. It decorates the expression
+and returns a decorator that captures the macro. The expression must evaluate
+to a compile-time `List`.
+
+If an item is itself a List, its elements supply one row of arguments. Any
+other item supplies a single argument. To pass a List as one argument,
+enclose it in a one-element row. A trailing sequence parameter receives the
+remaining arguments of each row. An incorrect argument count is an error.
+
+Empty input produces no applications. An empty row invokes a zero-argument
+macro.
 
 ```x2c
 int main(void) {
@@ -2346,14 +2410,16 @@ arguments of a form recognized this way are read as a call's arguments:
 expressions, `key: value` entries, and splices, with a sequence hole taking
 the rest.
 
-A `RECEIVER.NAME(...)` call written in `$T.NAME`'s own template is the
-method `T.NAME`, so a macro can wrap the method it shadows. The rule
-follows where the call is written, not what is expanding. A target or
-argument passed into `$T.NAME`, and the template of any other macro that
-its expansion invokes, still use `$T.NAME`: a template may nest
-`$ui.row (...) { $ui.row (...) $body }`. Two macros whose templates use
-each other's method forms therefore recurse until the macro expansion
-depth limit reports it.
+The location of the call determines which definition the compiler uses.
+Inside the template of `$T.NAME` itself, `RECEIVER.NAME(...)` calls the
+method `T.NAME`. This lets the macro wrap the method it shadows.
+
+Calls in a target or argument passed to `$T.NAME` still invoke `$T.NAME`. So
+do calls written in another macro's template, even if the first macro invokes
+that other macro. For example, a template can nest `$ui.row (...) { $ui.row
+(...) $body }`. If two templates use each other's method forms, they recurse
+until the compiler reports that they have reached the macro expansion depth
+limit.
 
 ```x2c
 ~#include <stdio.h>
@@ -2429,11 +2495,11 @@ receiver type's generated name and then under its source name, so the
 package's macros apply in the package and in every importing file. Method
 forms are recognized only with `.`.
 
-At file scope, a method-form decorator stands where a `$T.NAME(receiver,
-...)` application does, before the same targets. A file-scope item is one
-when it begins with a variable, not a type; its postfix chain ends in
-`.NAME(ARGUMENTS)`; a target follows; and some macro is named `$T.NAME`.
-Any other item is read as a declaration, as before:
+At file scope, you can put a method-form decorator before the same targets as
+`$T.NAME(receiver, ...)`. The compiler recognizes this form if the item
+begins with a variable rather than a type, its postfix chain ends in
+`.NAME(ARGUMENTS)`, a target follows, and a macro named `$T.NAME` exists.
+Otherwise the compiler reads the item as a declaration.
 
 ```x2c
 ~#include "x2c.x"
@@ -2514,18 +2580,21 @@ recognizes a local that another macro renamed for hygiene. A different
 same-spelled binding or a different member does not match. The case captures
 the original binding syntax.
 
-A template can call a `meta` function in a slot and pass it a sequence hole
-written with `$name`; the function receives the captured items as one `List`.
-Written `@name` for a `List @rest` parameter, the items are separate
-arguments, as `$count(@args)` passes each captured argument.
-Applying a macro value with one `List` of syntax as the last argument passes
-that List as the whole trailing sequence, so `outer(head, items)` and
-`outer(head, a, b)` build the same code. A `List` of numbers or Strings, such
-as `%(1 2 3)`, passes the whole sequence too, and each item becomes its
-literal. A `case` on a macro value captures what a spliced slot built. The
-capture is bound to the slot's sequence hole, with one element per statement.
-Each element can then be recognized with a `case` on the macro that built it.
-The pattern a literal macro value derives is prepared once per process.
+When a template calls a `meta` function in a slot, write `$name` to pass the
+captured sequence as one `List`. Write `@name` to pass separate arguments to
+a `List @rest` parameter. For example, `$count(@args)` passes each captured
+argument separately.
+
+When applying a macro value, you can supply the entire trailing sequence as
+one final `List` of syntax. If `items` contains `a` and `b`, then
+`outer(head, items)` and `outer(head, a, b)` build the same code. A `List` of
+numbers or Strings, such as `%(1 2 3)`, also supplies the entire sequence.
+Each item becomes a literal.
+
+A `case` on a macro value captures the result of a spliced slot in the slot's
+sequence hole, one element per statement. You can then recognize each element
+with a `case` on the macro that built it. The compiler prepares the pattern
+derived from a literal macro value once per process.
 
 You can use a pattern derived from a macro wherever a pattern is accepted. In a
 `case`,
@@ -2573,22 +2642,28 @@ invocations. One with a nested pattern among its arguments, such as
 
 ### Quotations
 
-A quotation is an anonymous macro applied where it is written: `$!( expression
-)` for an expression, `$!{ items }` for statements, and `$!Kind{ ... }` for
-another category, such as `$!Unit{ ... }`. Each `$name` in its body refers to
-the visible local `name`. Its first use declares a hole, and the hole's
-position sets its kind. The quotation applies to the locals' values in that
-order. `@name` is a sequence. A local declared `Type`, which `lib/meta.x`
-declares as a `List` of type syntax such as `%(double)`, fills a type hole, so
-`$!{ $type value = $initial; }` declares `value` with the type the local
-holds. Type syntax spells C type keywords and `*` as Symbols and every other
-type name as a String, as in `%(unsigned long)`, `%("String")`, and `%(*
-"Point")`. A type whose name is a Symbol, such as `%(String)`, is an error
-where it fills a type. A `String` local fills an expression hole as a string
-literal and an `int` local as an integer literal. A `$name` that matches no
-local is a macro invocation or a `meta` call, as in a template, so
-`@rows($items)` splices a `meta` function's result where the quotation
-expands.
+A quotation is an anonymous macro applied where you write it. Use `$!(
+expression )` for an expression, `$!{ items }` for statements, and `$!Kind{
+... }` for another category, as in `$!Unit{ ... }`.
+
+Within the quotation, `$name` refers to a visible local `name`. Its first
+occurrence declares a hole, and the position determines the kind of hole. The
+quotation takes the locals' values in order of first use. A sequence uses
+`@name`.
+
+A local of type `Type` fills a type hole. For example, `$!{ $type value =
+$initial; }` declares `value` with the type stored in the local. In
+`lib/meta.x`, `Type` is a `List` of type syntax, such as `%(double)`. Use
+Symbols for C type keywords and `*`, and Strings for all other type names.
+Examples include `%(unsigned long)`, `%("String")`, and `%(* "Point")`.
+Supplying a Symbol such as `%(String)` where the type name requires a String
+is an error.
+
+In an expression hole, a `String` local supplies a string literal and an
+`int` local supplies an integer literal. If no local matches `$name`, the
+compiler reads a macro invocation or a `meta` call, as in a template. For
+example, `@rows($items)` splices a `meta` function's result where the
+quotation expands.
 
 The quotation receives its referenced locals' values when it is built.
 Straight syntax and sequence splices can be constructed at that point.
@@ -2596,30 +2671,34 @@ Binding free names and making private names still happen where the code is
 inserted. Construction preserves supplied code and its stage; it does not
 bind or lower those children again.
 
-A `$(expression)`, with `(` directly after `$`, is a hole whose value
-is an expression of the function that contains the quotation. It means the
-same as a local declared just before the quotation and named with `$`. The
-function evaluates each such expression once, where the quotation is written,
-in the order the holes are written, before the quotation builds its code.
-Names in the parentheses resolve at the quotation; names the body declares are
-not visible there. The expression's declared type gives the hole its kind, as a
-local's type does: a `Type` fills a type, a `String`, `int`, or `Symbol`
-inserts a literal, and a `List` inserts its syntax. `@(expression)` splices a
-`List`. Each `$(...)` or `@(...)` is a separate hole and belongs to the
-innermost quotation, so `$($!( ... ))` inserts a quotation built first. Inside
-a `%(...)`, `%[...]`, `%{...}`, or `%"..."` literal in the body, `$(...)`
-keeps its literal meaning and inserts when the built code runs;
-`$($(expression))` there inserts a value computed at the quotation. For a
-template Array, `%[$(@(items))]` splices a sequence computed while the
-quotation is built. It does not add runtime Array splicing. In a List,
-`@(expression)` retains runtime splicing and does not evaluate during template
-construction. Literal strings such as `"$ @"`, percent strings such as `%"\$
-@"` or `%"$$ @"`, and quoted atom escapes such as `%(\$ \@)` preserve sigils
-as data. After `case`, `$($name(...))` is still a macro pattern. These holes
-exist only in quotations; in a named template's code, `$(a, b)` is an
-evaluated List in the generated code. In a quotation's code, `${key: value}`
-is an evaluated Map in the generated code, not a hole, and a generated List of
-runtime values is written `%( $(a) $(b) )`. See [Quoting
+In a quotation, write `$(expression)` with no space between `$` and `(` to
+take the value of an expression in the enclosing function. This has the same
+effect as declaring a local just before the quotation and referring to it
+with `$`. The function evaluates these expressions once each, in source
+order, before building the code. Names inside the parentheses resolve where
+you write the quotation. Names declared in its body are out of scope there.
+
+The expression's declared type determines the kind of hole. A `Type` supplies
+a type. A `String`, `int`, or `Symbol` supplies a literal. A `List` supplies
+syntax. Use `@(expression)` to splice a `List`. Each `$(...)` or `@(...)` is
+a separate hole in the innermost quotation. For example, `$($!( ... ))`
+builds the inner quotation first and inserts the result.
+
+Inside a `%(...)`, `%[...]`, `%{...}`, or `%"..."` literal in the body,
+`$(...)` inserts a value when the generated code runs. To compute a value
+while building the quotation, write `$($(expression))`. In a template Array,
+`%[$(@(items))]` splices a sequence during construction. Arrays have no
+corresponding runtime splice. In a List, `@(expression)` still splices at
+runtime.
+
+Literal strings such as `"$ @"`, percent strings such as `%"\$ @"` or `%"$$
+@"`, and quoted atom escapes such as `%(\$ \@)` preserve sigils as data.
+After `case`, `$($name(...))` remains a macro pattern.
+
+These expression holes are specific to quotations. In a named template, `$(a,
+b)` produces an evaluated List in the generated code. In a quotation, `${key:
+value}` produces an evaluated Map in the generated code. To generate a List
+of runtime values in a quotation, write `%( $(a) $(b) )`. See [Quoting
 code](../guide/generating-code.md#quoting-code-with-) for an example.
 
 An inferred `Type` can contain `%(unqual "T")`, an unqualified-value
@@ -2695,20 +2774,17 @@ name and the outermost invocation, so units that include one another can
 expand the same macro. A field keeps its spelling, because C scopes it to its
 aggregate, and an anonymous aggregate is a distinct type in each expansion.
 
-A literal name that a body passes to a nested macro's `Name` hole is also
-the body's own name. A declaration the nested macro makes from it belongs to
-this expansion, and the body's other references to that spelling reach it.
-A reference that no such declaration reaches resolves where the expansion
-lands. A local macro or an anonymous macro written inside a body shares the
-body's names the same way: its literal reference reaches a private
-declaration of the enclosing body.
+If the body passes a literal name to a nested macro's `Name` hole, a
+declaration the nested macro makes with that name belongs to the enclosing
+expansion. Other references in the body to that spelling refer to the
+declaration where it is in scope. A local or anonymous macro defined inside
+the body can likewise refer directly to a private declaration in the
+enclosing body.
 
-A name the body reads without declaring resolves where the expansion lands,
-like any name written there: a caller's declaration of that spelling
-supplies it, including a local, and a local macro reads the locals around
-it. A name that nothing declares anywhere is left to C, as a native macro
-such as `errno` is. To read a caller's binding of a name by design, take the
-name as a `Name` argument.
+A free name resolves where the expansion lands. It can refer to a caller's
+local, and a local macro can read surrounding locals. If x2c finds no
+declaration, it leaves the name to C, as it does for a native macro such as
+`errno`. To request a caller's binding explicitly, take a `Name` argument.
 
 ```x2c
 macro Stmt $repeat(Name $i, Expr $count, Expr $value, Name $sum) {
@@ -2768,24 +2844,26 @@ int main(void) {
 6 20 10
 ```
 
-Each listed name is a function, object, or enumerator. A file-scope
-declaration in the macro's file or a header it includes supplies it. A listed
-name may also be a native name, such as a C library function, that no x2c
-declaration supplies. File scope is the whole file, so the declaration may
-follow the macro. The expansion reads the declaration with its type. A
-caller's local of the same spelling receives a separate generated C
-spelling, so the expansion still reaches the file-scope name. Only the
-locals visible where the expansion lands are respelled; locals of other
-scopes keep their C spellings for the native macros that name them. A listed
-name resolves to that declaration in every unit that applies the macro,
-including through a `Macro` value. A name with internal linkage, such as a
-`static` function, is reachable only from its own unit, so a macro applied
-in other units lists nonstatic names, or `module` names within a module
-unit. Type names cannot be listed; a type name in a body resolves where the
-expansion lands, in a declaration, a cast, `sizeof`, and `_Alignof` alike.
+You can list functions, objects, and enumerators. Each name refers to a
+file-scope declaration in the macro's file or a header it includes. The
+declaration can follow the macro. You can also list native names, such as C
+library functions, that have no declaration in x2c.
 
-`using name` keeps a declaration; `using $name` (below) creates a fresh
-private name; a lambda's `using &name` shares a captured local by reference.
+Every unit that applies the macro uses the same declaration and its type,
+even when applying a `Macro` value. If a caller's local would hide the
+declaration, the compiler gives the local a different C spelling. Only locals
+visible where the expansion lands can be renamed this way. Locals in other
+scopes keep their C spellings so native macros can still refer to them.
+
+Names with internal linkage, such as `static` functions, are available only
+in their own unit. For a macro used in other units, list nonstatic names.
+Within a module unit you can list `module` names. You cannot list type names.
+They resolve where the expansion lands, whether in a declaration, a cast,
+`sizeof`, or `_Alignof`.
+
+Use `using name` to retain a declaration and `using $name` to create a fresh
+private name, as described below. In a lambda, `using &name` shares a
+captured local by reference.
 
 An anonymous macro keeps one kind of value from where it is written: a
 `Macro` value that its body applies. Templates compose by value, so a later
@@ -2827,22 +2905,25 @@ receive different bindings. A generated name may not duplicate an argument
 hole or another generated name and takes no kind annotation or `@` prefix. The
 directives must precede all other body items.
 
-A body marks an exact public spelling with a call such as
-`$x2c_ident("Frame")`, which `meta.x` declares. A body that declares a public
-parameter writes the call at the declaration and at each reference, as in
-`int $function(int *$x2c_ident("values"))` with
-`$x2c_ident("values")[0]` in its body. In a
-declarator slot that spelling creates a declaration and is normally rejected if
-it is already bound in the same target scope. The one completion case is a
-function definition produced by a `Unit` macro after a same-scope prototype,
-including one earlier in that expansion. Canonical return and parameter types,
-qualifiers, linkage, and any method owner/member identity must match exactly.
-The definition reuses that prototype's binding once; a mismatch, a second
-definition, or a collision with another binding kind is rejected at the
-invocation. A nested scope may still shadow an outer declaration normally. In
-an identifier expression the spelling resolves to the existing declaration,
-with its type, and an unknown one is rejected. A bare `String`
-does not become a name when returned into a name-capable position.
+To specify an exact public spelling, call `$x2c_ident("Frame")` or its
+equivalent for the desired name. The declaration is in `meta.x`. For a public
+parameter, call it both where you declare the parameter and wherever you use
+it. For example, a function declared with `int $function(int
+*$x2c_ident("values"))` uses `$x2c_ident("values")[0]` in its body.
+
+In a declarator, the spelling declares a name. A nested scope can shadow an
+outer declaration as usual. In the same scope, the only permitted reuse of a
+binding is a function definition produced by a `Unit` macro after a
+prototype. The prototype can appear earlier in the same expansion.
+
+The canonical return and parameter types, qualifiers, linkage, and any method
+owner and member identity must match exactly. The definition reuses the
+prototype's binding once. The compiler rejects a mismatch, a second
+definition, or a collision with another kind of binding at the invocation.
+
+In an identifier expression the spelling refers to an existing declaration
+and retains its type. An unknown name is an error. Returning a bare `String`
+in a position that accepts a name does not turn it into a name.
 
 The compiler parses and types arguments before expanding a macro. It then
 matches syntax, runs its `meta` calls, and binds the generated syntax.
@@ -2991,22 +3072,27 @@ Lines and columns are one-based. For an included macro, they still give the
 caller's location. For example, `$x2c_invocation_line()` produces an integer
 expression for the invocation line.
 
-`Code.name`, `Code.parameter`, and `Code.body` inspect a decorator's captured
-function. `name` returns its free-function or dotted method name as written
-in source, `parameter` resolves a named parameter to bound identifier syntax,
-and `body` returns the block-item sequence for an explicit `@` splice. Use
-`Code.type` on a resolved parameter when its canonical `Type` is needed.
-`Code.native_signature` returns the `Func` signature of the function a
-definition defines or an expression names, in the form `Func.new` takes, such
-as `((func ("Var")) "Var")`.
-`Code.arguments` accepts either a `(params ...)` node or a `List` of
-parameter nodes and returns their bound identifier expressions.
+Use `Code.name`, `Code.parameter`, and `Code.body` to inspect a function
+captured by a decorator. The `name` method returns the free-function or
+dotted method name as written. The `parameter` method resolves a named
+parameter to bound identifier syntax. Apply `Code.type` to the result for its
+canonical `Type`. The `body` method returns the sequence of block items for
+an explicit `@` splice.
+
+Pass a function definition or an expression that names a function to
+`Code.native_signature`. It returns the function's `Func` signature in the
+form accepted by `Func.new`, such as `((func ("Var")) "Var")`.
+
+`Code.arguments` accepts a `(params ...)` node or a `List` of parameter nodes
+and returns their bound identifier expressions.
+
 `Code.named_parameters` accepts function or prototype syntax, a captured
-identifier or binding, an `x2c_ident`, or a function name `String`, and
-returns `((NAME TYPE) ...)` pairs for each parameter in source order. Unnamed
-parameters and `...` use `""` as their name; a `(void)` parameter list or
-unknown/non-function target returns `nil`. These operations do not construct
-or mutate functions.
+identifier or binding, an `x2c_ident`, or a function name `String`. It
+returns `((NAME TYPE) ...)` pairs in parameter order. Unnamed parameters and
+`...` use `""` as their name. A `(void)` parameter list, an unknown target,
+or a target other than a function yields `nil`.
+
+None of these operations constructs or modifies a function.
 
 `x2c_header_declarations` returns the collected declarations from included
 files whose path matches `header_suffix` (either the full path or after a `/`
@@ -3065,18 +3151,25 @@ is rejected.
 `x2c_diagnostic_warn` reports a macro warning at the invocation with `String`
 notes and returns, so expansion continues.
 
-`x2c_enclosing` returns the innermost syntax of one kind around the
-invocation, or `nil` when there is none. `<declarator>` is the initialized
-declarator whose initializer directly holds the invocation, returned as its
-one-declarator declaration `(declare BASE (bindings (bind NAME MODIFIERS)))`;
-`BASE` keeps the storage class, and `Code.type` reads its declared
-type. A block item begun inside that initializer, as in a statement
-expression, hides the declarator. `<statement>` is the enclosing block item,
-returned as its origin anchor `(at N (seq))`, which `x2c_diagnostic_fail_at`
-reports at. `<function>` is the enclosing function definition with the empty
-body `(seq)`, which `Code.name`, `Code.parameter`, and `Code.body` read.
-`<unit>` is a `String` expression holding the unit's path. Another kind is
-rejected.
+`x2c_enclosing` returns the innermost construct of the requested kind that
+surrounds the invocation. It returns `nil` if none exists and rejects any
+kind other than the four below.
+
+`<declarator>` selects the declarator whose initializer directly contains the
+invocation. A block item inside that initializer, as in a statement
+expression, hides the declarator. The result is a declaration with one
+declarator, `(declare BASE (bindings (bind NAME MODIFIERS)))`. The storage
+class stays in `BASE`. Use `Code.type` to read the declared type.
+
+`<statement>` returns the origin anchor `(at N (seq))` of the enclosing block
+item. Use `x2c_diagnostic_fail_at` with this anchor to report an error at
+that item.
+
+`<function>` returns the enclosing function definition with an empty body
+`(seq)`. You can inspect the result with `Code.name`, `Code.parameter`, and
+`Code.body`.
+
+`<unit>` returns a `String` expression containing the unit's path.
 
 `x2c_place` contributes code beyond the expansion's result and returns.
 It applies under the expansion's semantic transaction, as the effects of a
@@ -3191,17 +3284,19 @@ Everywhere else it is an ordinary identifier, including as a file-scope name,
 an assignment target, and a struct field. Types need no marker: compile-time
 code can use any type visible to the compiler.
 
-A bodyless `meta` prototype declares a native function that the compiler
-itself links, such as `meta double sin(double);`. Compile-time code then
-calls the compiler's copy. The declared signature must match that function
-exactly. A `macro Unit` expansion may emit bodyless `meta` prototypes at file
-scope, which register the same way in ordinary collection, interfaces, direct
-`$` calls, and project `meta` helpers. A function the compiler does not link
-can come from a loaded [native module](../guide/meta-functions.md#native-modules).
-A prototype for a function that neither supplies is accepted, and compile-time
-code that calls it is diagnosed. `meta native` before a function definition
-declares that function native in the same way, and its body is compiled only
-for the program. See
+A bodyless `meta` prototype such as `meta double sin(double);` lets
+compile-time code call a native function linked into the compiler. The
+prototype must match the function's signature exactly. A [native
+module](../guide/meta-functions.md#native-modules) can supply a function the
+compiler does not link. If neither supplies it, the compiler accepts the
+prototype but reports an error at a compile-time call.
+
+A `macro Unit` expansion can emit bodyless `meta` prototypes at file scope.
+They register just like handwritten prototypes in ordinary collection,
+interfaces, direct `$` calls, and project `meta` helpers.
+
+Writing `meta native` before a function definition declares the same kind of
+native function. The compiler builds the body only for the program. See
 [native C functions](../guide/meta-functions.md#native-c-functions).
 
 A `meta` protocol adoption, such as `meta protocol Iter(List);`, adopts the
@@ -3267,14 +3362,15 @@ have no such dollar-call representation. See
 [C objects during compilation](../guide/meta-functions.md#c-objects-during-compilation)
 and [result insertion](../guide/meta-functions.md#results-compute-or-insert).
 
-Compile-time objects belong to the compiler. A file-scope variable that a
-`meta` body reads is the compiled group's own instance, initialized from the
-same source initializer; it is never the program's variable. A `meta static`
-value lives in its provider's compiled group, and the helper re-initializes
-it for each translation unit, as described below.
-The project helper runs mutable `meta static` initializers when a compile-time
-call first reaches their provider in each translation unit. Including an
-unused provider does not run those initializers.
+When a `meta` function reads a file-scope variable, it reads the compiled
+group's own instance. The compiler initializes that instance from the same
+source initializer as the program's separate instance.
+
+A `meta static` value belongs to its provider's compiled group. The project
+helper initializes it afresh for each translation unit. For mutable `meta
+static` values, the helper runs the initializers when a compile-time call
+first reaches the provider in that unit. Including a provider without using
+it runs none of those initializers.
 
 A `meta` body runs as native code, with these consequences:
 
@@ -3334,29 +3430,35 @@ Compile-time code operates on the canonical parsed, typed `List` AST used by
 and compared, but their numeric IDs are opaque and must not be forged. Use
 `Code.binding_spelling` when text is required.
 
-The compiler records where syntax was written separately from its AST value.
-`Code.source_text` reads it, as described above. Diagnostics retain the
-definition, invocation, import, and generated ancestry even after a macro
-returns a new `List`. Returned syntax must be valid for its expression, field,
-enumerator, block-item, or translation-unit position. A `meta` call written as
-a whole expression statement holds that statement's block-item or statement
-position, so it may return a statement as well as an expression. This holds in
-an ordinary function and in an expansion alike, such as the body of `macro Stmt
-$same(Stmt $code) => $same_of($code);`. A `meta` call inside a larger
-expression holds an expression position. Inside an expansion every `List`
-result is code. Elsewhere a `List` result is code when it is an expression
-node, a macro application, a quotation, or an identifier; any other `List`
-remains a runtime value. Protocol declarations, macro definitions, preprocessor
-nodes, and other compile-time-only source items are retained at
-translation-unit position and apply their source-order effect. The compiler
-rejects forms that are malformed or invalid in that position. A `meta` function
-may construct canonical AST `List`s directly, including static declarations.
-The compiler accepts a valid structure whether it came from the parser, a
-`Match` capture, a template, or a handwritten `%(...)` literal. It does not
-verify every type or binding annotation in a constructed `List` or reject it
-because of its origin. Like C pointer operations, this metaprogramming is
-unchecked. Prefer literal templates and the contextual `x2c_*` operations when
-you want the compiler to construct syntax for you.
+The compiler records source locations separately from AST values. Use
+`Code.source_text` to read the original spelling. Even if a macro returns a
+new `List`, the compiler retains the history of definitions, invocations,
+imports, and generated code for diagnostics.
+
+The returned syntax must fit its position as an expression, field,
+enumerator, block item, or translation-unit item. A `meta` call that occupies
+a whole expression statement can return either an expression or a statement.
+This rule applies both in ordinary functions and in macro expansions, as in
+`macro Stmt $same(Stmt $code) => $same_of($code);`. A `meta` call inside a
+larger expression must supply an expression.
+
+Inside a macro expansion, the compiler treats every `List` result as code.
+Elsewhere it treats only expression nodes, macro applications, quotations,
+and identifiers as code. Any other `List` remains a runtime value.
+
+At translation-unit scope, the compiler retains protocol declarations, macro
+definitions, preprocessor nodes, and other compile-time-only items and
+applies their effects in source order. It rejects malformed forms and forms
+invalid at that position.
+
+A `meta` function can construct canonical AST `List`s directly, including
+static declarations. The compiler accepts the same structure whether it comes
+from the parser, a `Match` capture, a template, or a handwritten `%(...)`
+literal. The compiler does not verify every type or binding annotation in a
+constructed `List` or reject it because of its origin. Like C pointer
+operations, this form of metaprogramming is unchecked. If you want the
+compiler to construct the syntax, use literal templates and the contextual
+`x2c_*` operations.
 
 ### Named types and declaration production
 
@@ -3444,17 +3546,24 @@ initializers:
   receiver;
 - `void T.init(T, ...)` or `int T.init(T, ...)` for a heap pointer.
 
-That `new` takes the parameters after the receiver. It calls `init` on
-zero-initialized storage, which a heap class obtains from its replaceable
-`T.alloc`. A zero result from an `int` initializer releases that storage and
-makes `new` return NULL. Otherwise flat value fields produce positional
-constructors in declaration order, with unnamed bitfield padding omitted, and
-non-flat or resource-containing aggregates require `init`. Heap defaults
-allocate through Scope and provide early `free`, which accepts NULL and calls
-`void T.drop(T)` first when the class defines it; they do not otherwise own
-fields. Scalar and derived aliases retain their ordinary Var representation.
-Heap classes box identity; aggregate values box a Scope-owned copy and require
-compatible equal/hash operations, generated for supported value fields.
+The generated `new` takes the parameters that follow the receiver. It calls
+`init` on zero-initialized storage. A heap class obtains this storage from
+its replaceable `T.alloc`. If an `int` initializer returns zero, the
+constructor releases the storage and returns NULL.
+
+Without an explicit initializer, flat value fields give the class a
+positional constructor in declaration order. Unnamed bitfield padding is
+omitted. Non-flat aggregates and aggregates containing resources require
+`init`.
+
+The heap defaults allocate through Scope and supply a `free` method for early
+release. It accepts NULL and calls `void T.drop(T)` first if the class
+defines that method. The defaults otherwise assume no ownership of fields.
+
+Scalar and derived aliases keep their ordinary Var representation. Boxing
+preserves a heap object's identity. For an aggregate value, boxing makes a
+Scope-owned copy and requires compatible equal and hash operations. The
+compiler generates those operations for supported value fields.
 
 `str` and `repr` are independently replaceable. Aggregate value str delegates
 to repr; heap str prints identity. Generated repr traverses printable fields
@@ -3591,14 +3700,17 @@ is set and before the method body. This makes calls from the initializer back
 into static helpers in the same translation unit safe. Translation units that
 need only literal caching retain a private synthetic initializer.
 
-When the initializer is defined only inside conditional groups, the non-static
-functions call a private synthetic initializer instead. It repeats the
-conditions around the initializer's definition to call the initializer where
-it is compiled, and otherwise runs the compiler-owned initialization itself.
-It sits before the unit's first function, so a `#define` or `#undef` between
-that function and the initializer's definition that changes those conditions
-makes the two disagree. The initializer's body then never runs, or the
-generated C calls an initializer that was compiled out.
+If a unit defines its initializer only inside conditional groups, non-static
+functions call a private synthetic initializer. The compiler repeats the
+conditions in that synthetic initializer. Where the definition is present,
+the synthetic initializer calls it. Otherwise it runs the compiler's
+initialization code itself.
+
+The compiler places the synthetic initializer before the unit's first
+function. A `#define` or `#undef` between that function and the initializer
+definition can change the conditions. If the conditions disagree at the two
+positions, the initializer body may never run, or the generated C may call an
+initializer the preprocessor omitted.
 
 Other initialization statements and runtime-valued static assignments belong in
 the method body. Eligible file-static percent literals use the generated
@@ -3813,30 +3925,31 @@ value 4294967295.
 
 #### Interpolation
 
-`$name` inserts one identifier expression into a quoted collection.
-`$(expression)` inserts one arbitrary x2c expression, including calls, member
-and index expressions, operators, casts, compound literals, `NULL`, enum
-constants, and comma expressions. `@name` and `@(expression)` splice a `List`
-into a surrounding `List`; Arrays and Maps have no splice form. The inserted
-and spliced expressions of one `%()`, `%[]`, `%{}`, or `%""` literal are
-evaluated once each, left to right in source order. The arguments of an
-ordinary function call keep C's unspecified order. The identifier forms are
-the short versions of the parenthesized expression forms. A `${` inside
-quoted collection data begins an evaluated Map, not an insertion, and an
-unescaped `${` in String text is an error. The
-[collections](../guide/collections.md) chapter walks through building and
-using each one.
+In a quoted collection, `$name` inserts the value of an identifier. Use
+`$(expression)` for any x2c expression, including a call, member or index
+expression, operator, cast, compound literal, `NULL`, enum constant, or comma
+expression. To splice the elements of a `List` into a surrounding `List`, use
+`@name` or `@(expression)`. Arrays and Maps have no splice form. The
+identifier forms abbreviate the parenthesized forms.
 
-Inside `%()`, `%[]`, `%{}`, and `%""`, `$` is the unquoting sigil. It leaves
-the selected literal grammar, parses and evaluates one x2c expression, inserts
-the converted result, and returns to the literal grammar. In `%()`, `@` makes
-the same crossing but splices the evaluated `List`'s elements. Collection
-insertion converts to the representation required by the literal; `String`
-insertion accepts `String`, `Symbol`, declared converters, `Var`, aliases of
-`Var`, and supported numeric values under the ordinary conversion rules. A
-program's rewrite rule for `String.join` receives only the calls the program
-writes, including one inside a `$` insertion, not the join the compiler
-generates for `%""`.
+Inside `%()`, `%[]`, `%{}`, and `%""`, the `$` sigil switches from the
+literal grammar to x2c for one expression. After the converted result is
+inserted, parsing resumes in the literal grammar. In `%()`, `@` makes the
+same switch and splices the elements of the resulting `List`.
+
+Each inserted or spliced expression in one literal runs once, from left to
+right. Ordinary function arguments retain C's unspecified evaluation order.
+An opening `${` in quoted collection data begins an evaluated Map. In String
+text an unescaped `${` is an error.
+
+A collection converts an inserted value to the representation the literal
+requires. Under the ordinary conversion rules, `String` insertion accepts
+`String`, `Symbol`, declared converters, `Var`, its aliases, and supported
+numeric values.
+
+A rewrite rule for `String.join` applies to calls you write, even inside a
+`$` insertion. It does not apply to the join the compiler generates for
+`%""`. See [collections](../guide/collections.md) for examples.
 
 The parentheses are part of the unquote and contain one complete x2c expression,
 including nested calls, indexing, casts, assignments, conditionals, comma
@@ -3900,24 +4013,29 @@ Ordinary C string and character literals instead follow C escape widths,
 including exactly four digits for `\u`, eight for `\U`, and one or more for
 `\x`; an unescaped newline does not continue an ordinary C literal.
 
-Adjacent ordinary C string literals form one expression, including across
-comments or newlines. Their separate escape boundaries are preserved:
-`"\x41" "B"` contains `A` followed by `B`. The result keeps ordinary C string
-typing and converts to `String` when its context requires it. A context whose
-type is a `class` or `typedef` alias reaching `String`, such as
-`class Path String;`, requires the same conversion. A literal used as the
-receiver of a method with no `char *` definition converts to `String` first,
-so `"hello".len()` is `5`. `foreach` iterates such a literal as that
-`String`, and a raise detail accepts it as an immutable `String`. In these
-three positions a parenthesized literal, a `?:` whose arms are both literals,
-and an object-like macro defined to a string literal, `#define NAME "x"`, are
-literals too, so `(ready ? "on" : "off").len()` and `NAME.len()` work. A macro
-name is a literal only while every definition it has is a string literal and
-no `#undef` has dropped it. A name written next to a literal is one of the
-adjacent words when it is such a macro or when this unit cannot resolve it,
-as a header's `PRId64` is, so `printf("%" PRId64 "\n", count)` works. This
-adjacency rule does not combine percent strings or change quoted collection
-syntax.
+Adjacent ordinary C string literals form one expression even across comments
+or newlines. Each literal keeps its own escape boundaries. For example,
+`"\x41" "B"` contains `A` followed by `B`.
+
+The result has the ordinary C string type. It converts to `String` where
+required, including when the destination is a `class` or `typedef` alias of
+`String` such as `class Path String;`.
+
+If a method has no `char *` definition, a literal receiver converts to
+`String` first. For example, `"hello".len()` is `5`. A `foreach` loop
+iterates the literal as a `String`, and a raise detail accepts it as an
+immutable `String`.
+
+In those three positions, the compiler also recognizes a parenthesized
+literal, a `?:` with two literal arms, or an object-like macro defined as a
+string literal, such as `#define NAME "x"`. Both `(ready ? "on" :
+"off").len()` and `NAME.len()` work. A macro name qualifies only while every
+definition is a string literal and no `#undef` has removed it.
+
+A name next to a literal participates in concatenation if it qualifies as
+such a macro or if the unit cannot resolve it. This permits header macros
+such as `PRId64` in `printf("%" PRId64 "\n", count)`. Concatenation does not
+apply to percent strings or change quoted collection syntax.
 
 ### Literal caching
 
@@ -3967,16 +4085,19 @@ source order, and explicit inline tags remain visible at file scope. Native
 macro invocations retain their normal stringizing and token-pasting rules.
 Tags hidden inside an opaque native macro remain subject to native C scope.
 
-A function-local `static` declaration with a runtime-valued initializer runs
-once when control first reaches it. This includes aggregates containing
-`String` or `Var` values, function calls, and values from function arguments.
-Concurrent calls wait for the initializing call to publish the whole object.
-If initialization raises an Error, a later call retries; side effects already
-performed by the initializer remain. Recursive initialization raises
-`bad-state`. This includes a cycle between initializing threads. A `static
-threaded` declaration follows the same rule separately in each thread. Native
-constant initializers retain native C static storage; a function name,
-including a `$x2c.callback.adapt` result, is constant.
+A function-local `static` with a runtime initializer is initialized on first
+use, when control reaches its declaration. This applies to aggregates
+containing `String` or `Var` values, function calls, and values supplied by
+function arguments.
+
+Concurrent calls wait until the initializing call publishes the complete
+object. If initialization raises an Error, a later call retries. The retry
+does not undo earlier side effects. Recursive initialization, including a
+cycle between initializing threads, raises `bad-state`.
+
+Each thread initializes its own `static threaded` objects under the same
+rules. Native constant initializers retain C static storage. A function name,
+including the result of `$x2c.callback.adapt`, is constant.
 
 Runtime-initialized local objects preserve their declared type, qualifiers,
 array shape, and address across calls. Their storage lasts until process
@@ -4067,17 +4188,20 @@ runtime APIs. Supported native source types round-trip through their matching
 widths from those C types. Explicit `i48/u48` tags complete the numeric family
 set. The same names with `*` or `**` identify their pointer families.
 
-Raw `Null` is the all-zero `Var`. A typed empty `String` and `nil`/`List`
-preserve their type tag when boxed. `Array`s and `Map`s instead require
-allocated objects even when empty; boxing a null pointer with either value tag
-is an invariant violation. `void` is the all-ones terminal/tombstone value used
-by APIs for exhaustion or absence. Status-bearing `Iter` and `Map` APIs
-separate success from payload bits. `Iter.next`, `Map.get`, and `Map.del`
-use `void` for exhaustion or absence. Malformed representations, including null
-wide boxes and null `Array` or `Map` values, are rejected. Every accepted
-nonnull pointer must name a live object established by its constructor.
-Collection construction, `Array.push`, and `Map.set` reject `void`; raw
-`Null` is valid collection data.
+Raw `Null` is the all-zero `Var`. Boxing a typed empty `String` or `nil` of
+type `List` preserves the type tag. Empty `Array`s and `Map`s still require
+allocated objects. Boxing a null pointer with either tag violates the
+representation invariant. The runtime rejects malformed representations,
+including null wide boxes and null `Array` or `Map` values. Every nonnull
+pointer must refer to a live object established by its constructor.
+
+The all-ones value `void` serves as a terminal marker or tombstone. The
+status-bearing `Iter` and `Map` APIs report success separately from the
+payload. The simpler calls `Iter.next`, `Map.get`, and `Map.del` return
+`void` for exhaustion or absence.
+
+Collection construction, `Array.push`, and `Map.set` reject `void`.
+Collections can store raw `Null`.
 
 Lowercase `void` is contextual. In a type position it retains C's no-result
 type, including function returns, `(void)` parameter lists, `void *`, casts,
@@ -4254,20 +4378,23 @@ verified numeric tags and renders with `Var.str`. A structurally valid
 nonnumeric `Var` may convert to its own tag unchanged; conversions to other
 tags must be defined separately.
 
-A printf-family call with a static format can also format a `Var`. Numeric
-format specifiers convert it to the required promoted C type through
-`Var.convert`; `%s` uses `Var.str`. The recognized families are `printf`,
-`fprintf`, `sprintf`, `snprintf`, `String.printf`, `File.printf`, and
-`Buffer.printf`. A call with a `Var` variadic argument requires one direct
-static format literal. Automatic lowering covers numeric conversions, `%c`,
-`%s`, `*` width and precision, and the `hh`, `h`, `l`, `ll`, and `L` modifiers.
-Other modifiers, pointer and count conversions, wide strings and characters,
-and positional formats require explicit native arguments. With a static
-format, `%s` reads a `String` value, or the `String` that `Var.str` returns,
-as text that is never null, so the empty `String` prints as no text. A
-`List`, `Array`, `Map`, or `Symbol` value at `%s` is an error; pass its
-`.str()` or `.repr()`. A project can add its own function, such as a logging
-call, to this family with a rewrite rule.
+To pass a `Var` as a variadic argument, supply the format as a single direct
+static literal. This rule applies to `printf`, `fprintf`, `sprintf`,
+`snprintf`, `String.printf`, `File.printf`, and `Buffer.printf`. You can
+extend this family with a rewrite rule for a function such as a project
+logger.
+
+For numeric specifiers the compiler uses `Var.convert` to obtain the required
+promoted C type. For `%s` it uses `Var.str`. Automatic conversion covers
+numeric conversions, `%c`, `%s`, `*` width and precision, and the `hh`, `h`,
+`l`, `ll`, and `L` modifiers. Supply explicit native arguments for other
+modifiers, pointer and count conversions, wide strings and characters, and
+positional formats.
+
+With a static format, `%s` treats a `String` as nonnull text, including a
+`String` returned by `Var.str`. An empty `String` prints nothing. Passing a
+`List`, `Array`, `Map`, or `Symbol` directly to `%s` is an error. Pass the
+result of `.str()` or `.repr()`.
 
 ### Dynamic truthiness and binary operators
 
@@ -4313,19 +4440,25 @@ two aliases of `String`, the operator uses the eligible member of their
 nearest shared ancestor. Equality, identity, and total ordering do not become
 binary-arithmetic operations.
 
-A comparison with a `Var` operand converts both operands to `Var`. A
-comparison of two numeric `Var`s behaves as the same comparison between their
-native values in C, after the usual arithmetic conversions. So `3 == 3L` and
-`-1 == 4294967295u` hold, `-1 < 1u` does not, and a NaN is unequal to and
-unordered with every value. Other `Var` operands compare with `Var.equal`,
-and relational punctuation orders them with `Var.compare`. `===` on `Var`
-operands compares their bits, and two numbers are identical when they have
-the same type and the same bits. So `NaN === NaN` holds and
-`+0.0 === -0.0` does not. `Map` keys compare with `Var.equal` and sorting
-uses `Var.compare`, so both keep numeric types apart; `List.unique` compares
-as `Map` keys do. `List` and `Array` searches compare with `==` instead.
-Given `1.0` or `1L`, `index`, `contains`, `in`, and `Array.count` match an
-element `1`, and `List.assoc` matches a key `1`.
+If either operand of a comparison is a `Var`, both convert to `Var`. Two
+numeric `Var`s compare as their native C values would after the usual
+arithmetic conversions. For example, `3 == 3L` and `-1 == 4294967295u` are
+true, but `-1 < 1u` is false. A NaN is unequal to and unordered with every
+value. For other `Var` operands, the compiler uses `Var.equal` for equality
+and `Var.compare` for ordering.
+
+The `===` operator compares the bits of its `Var` operands. Two numbers are
+identical only if their types and bits match. Thus `NaN === NaN` is true and
+`+0.0 === -0.0` is false.
+
+The choice of comparison matters when searching a collection. A `Map`
+compares keys with `Var.equal`, and sorting uses `Var.compare`. Both
+distinguish numeric types. `List.unique` uses the same comparison as `Map`
+keys.
+
+Searches in a `List` or `Array` use `==`. If you search for `1.0` or `1L`,
+the operations `index`, `contains`, `in`, and `Array.count` match an element
+`1`. Likewise, `List.assoc` matches a key `1`.
 
 For `==`, `!=`, `<`, `>`, `<=`, and `>=`, a C string literal opposite an
 operand of static type `String`, or an alias reaching `String`, converts to
@@ -4452,14 +4585,18 @@ The optional typed families have different indexing rules:
   typedef. Its bracket reads behave as `List` reads, including negative
   indices, and it rejects indexed updates as `List` does.
 
-`Array`, `List`, and `String` support `value[start:stop:step]`. Bounds and step
-may be omitted. A zero step is invalid. A negative `start` counts elements
-from the end. A negative `stop` on a forward step counts endpoints from the
-end: -1 is the length, so `value[:-1]` is the whole value and `value[:-2]`
-omits the last element. With a negative step, a negative `stop` names the
-element the slice stops before, so -1 is the last element. The
-[collections guide](../guide/collections.md#indexing-and-slicing) shows the
-forward rule shared by `Array.setslice` and `Array.remslice`.
+For an `Array`, `List`, or `String`, write `value[start:stop:step]`. You can
+omit either bound and the step. A zero step is invalid. A negative `start`
+counts elements from the end.
+
+The sign of the step determines how to read a negative `stop`. Going forward,
+count endpoints from the end. The endpoint -1 is the length, so `value[:-1]`
+gives the entire value and `value[:-2]` omits the last element. The
+[collections guide](../guide/collections.md#indexing-and-slicing) shows how
+`Array.setslice` and `Array.remslice` use the same rule.
+
+Going backward, a negative `stop` names the element to stop *before*. In this
+case -1 means the last element.
 
 `Array`-level and `Map`-level `+=` are unsupported; update an element
 instead of the container binding.
@@ -4511,35 +4648,43 @@ address to its generated adapter. Value parameters are evaluated once and
 boxed, while reference parameters take the lvalue's address without first
 reading it.
 
-A noncapturing lambda remains a generated C function and can adapt to a
-supported C callback type, including `int (*)(int)`, in an initializer,
-assignment, argument, or return. A local typedef of the callback type has the
-same behavior. Parentheses around the lambda preserve this adaptation.
-Where a `Func` is expected, including a `(Func)` cast, a fixed or rest
-function or function-pointer value converts implicitly when the `Func` conversion supports
-its parameters and result. A lambda after a cast needs its own parentheses,
-as in `(Func) (%!(int a) => a * 13)`, because `%!` after `)` reads as modulo.
-Value parameters and results need a lossless `Var`
-conversion, and reference
-parameters retain their typed lvalue address. A pointer parameter whose type
-has no `Var` tag of its own, such as `const char *` or `struct timespec *`,
-accepts any pointer or `String` argument. A C string argument, such as
-`"localhost"` or a `char *` value, converts to `String` as it does for any
-`Var` destination. A struct parameter taken by value
-receives a `<p48>` pointer to the bytes to copy, and a struct result arrives
-as a `<p48>` pointer to a copy of its bytes in the active `Scope`. Native code
-passes such an address as a `void *`, because a struct pointer has no lossless
-`Var` conversion of its own. A direct function or noncapturing
-lambda has one file-static `Func` handle that every conversion reuses. The
-handle lives for the program; operations such as `Lisp.bind` that take
-ownership of a `Func` leave it in place. A
-function-pointer expression is evaluated once and its exact pointer is copied
-into a new `Func`; later assignment to the source pointer does not retarget it.
-A null function pointer instead produces null `Func` without allocating a
-binding. C `...` functions do not convert implicitly. Rest functions
-convert with their rest calling convention, including any fixed parameters.
-An ordinary List argument remains one rest element through `Func`; explicit
-`@list` or `@(expression)` splices its elements as in a direct call.
+A noncapturing lambda remains a generated C function. In an initializer,
+assignment, argument, or return, it can adapt to a supported C callback type
+such as `int (*)(int)`. This also works with a local typedef for the callback
+type and with parentheses around the lambda.
+
+Where a `Func` is expected, including in a `(Func)` cast, a fixed or rest
+function or function pointer converts implicitly if the conversion supports
+its parameters and result. After a cast, parenthesize the lambda, as in
+`(Func) (%!(int a) => a * 13)`. Without the extra parentheses, the parser
+reads `%!` after `)` as modulo.
+
+Value parameters and results require a lossless `Var` conversion. Reference
+parameters keep the address of the typed lvalue. If a pointer parameter has
+no `Var` tag of its own, as with `const char *` or `struct timespec *`, it
+accepts any pointer or `String` argument. A C string argument such as
+`"localhost"` or a `char *` value converts to `String` as it would for any
+`Var` destination.
+
+A struct parameter passed by value receives a `<p48>` pointer to the bytes to
+copy. A struct result arrives as a `<p48>` pointer to a copy in the active
+`Scope`. Native code passes the address as `void *` because a struct pointer
+has no lossless `Var` conversion of its own.
+
+Every conversion of a direct function or noncapturing lambda reuses one
+file-static `Func` handle. The handle lives for the entire program.
+Operations such as `Lisp.bind` that take ownership of a `Func` leave this
+handle in place.
+
+For a function-pointer expression, the compiler evaluates the expression once
+and copies the exact pointer into a new `Func`. Later assignments to the
+source pointer do not change the copy. A null function pointer yields a null
+`Func` without allocating a binding.
+
+C `...` functions do not convert implicitly. Rest functions retain their
+calling convention, including any fixed parameters. Through `Func`, an
+ordinary List argument still supplies one rest element. Use `@list` or
+`@(expression)` to splice the elements as you would in a direct call.
 
 A capturing lambda has static type `Func`; calling it directly returns `Var`.
 The same is true after a noncapturing lambda converts to `Func`. Successful
@@ -4672,16 +4817,17 @@ saves the value there, registers its restoration, and assigns the new value.
 The assignments of earlier entries take effect before a later entry runs.
 Each entry behaves like a nested single-entry `with`.
 
-Exit restores the destinations in reverse order. Restoration runs on every
-exit from the body: its end, `return`, `break`, `continue`, an outward
-`goto`, and a raise. If a later entry's value raises, the entries already
-assigned are restored.
+When control leaves the body, the runtime restores the destinations in
+reverse order. This applies on reaching the end of the body, on `return`,
+`break`, `continue`, or an outward `goto`, and on a raise. If evaluating a
+later entry's value raises an error, the runtime restores the destinations
+already assigned.
 
-Restoration writes through the address captured at entry, so changes to the
-variables that located the destination do not redirect it. If the body
-assigns a destination again, exit still restores the saved value. A
-destination may appear in more than one entry. Restoration affects only the
-destinations, not other effects of the values or the body.
+Each restoration uses the address saved on entry. Changing the variables used
+to compute that address cannot redirect the write. Even if the body assigns
+the destination again, the runtime restores the saved value on exit. Several
+entries can name the same destination. All other effects of evaluating the
+values or executing the body remain.
 
 A destination must be addressable and assignable, and its storage must
 outlive the body. Ordinary typing rejects a `const` destination. A bit-field
@@ -5024,17 +5170,18 @@ bare `Symbol`, a binder, or any single pattern, so
 optional default and must be last. Every filter expression is evaluated once
 when the `try` is entered.
 
-Selecting a filtered arm consumes the errors accumulated since that arm was
-registered. Control passes through each intervening cleanup frame, running its
-`finally` and `defer` cleanup before entering the selected arm. A `finally`
-body
-may not define a label, because its statements are repeated on each path that
-leaves the region. The transferring registration is removed before the arm
-executes, so raising a replacement `Error` continues outward instead of
-re-entering the same arm. When no arm
-matches, the `Error` continues outward unchanged. Catch bindings are borrowed
-through the selected arm and must be copied with `Error.snapshot` to outlive
-it.
+When a filtered arm matches, it consumes the errors accumulated since its
+registration. Before the arm runs, control passes through each intervening
+cleanup frame and runs its `finally` and `defer` cleanup. A `finally` body
+cannot define a label because the compiler repeats its statements on each
+path out of the region.
+
+The runtime removes the selected arm's registration before entering the arm.
+If the arm raises a replacement `Error`, the search for a handler continues
+outward. If no arm matches, the original `Error` continues outward unchanged.
+
+Catch bindings are borrowed for the duration of the arm. To keep them longer,
+make a copy with `Error.snapshot`.
 
 Even with optimization enabled, generated `Error` transfer preserves changes a
 protected body makes to automatic locals and parameters. This includes direct
@@ -5107,17 +5254,18 @@ unknown and user-defined codes.
 
 #### `defer`
 
-The `defer` statement schedules the statement for the current block exit.
-Multiple `defer` statements unwind in last-in, first-out order. Cleanup runs
-for normal scope exit, `return`, `goto`, and `Error` transfer to a selected
-`catch`, all the way out to the function boundary. It does not run when an
-uncaught `Error` aborts the program, or when native code calls `exit` or
-`longjmp`. `break` and `continue` unwind cleanups only up to the
-innermost enclosing loop or `switch` (whichever the jump targets) and stop
-there; a `defer` or cleanup frame registered outside that boundary is left for
-a later normal exit, `return`, or `Error` transfer to reach. The [errors and
-cleanup](../guide/exceptions.md) chapter shows how `defer` combines with `try`
-and `finally`.
+Use `defer` to run a statement when control leaves the current block.
+Deferred statements run in reverse registration order. Cleanup runs on normal
+exit and as control leaves blocks on a `return`, a `goto`, or an `Error`
+transfer to a selected `catch`, up to the function boundary.
+
+A `break` or `continue` runs cleanup only as far as the enclosing loop or
+`switch` it targets. Any `defer` or cleanup frame registered outside that
+boundary remains in place for a later exit, `return`, or `Error` transfer.
+
+Cleanup does not run if an uncaught `Error` aborts the program or native code
+calls `exit` or `longjmp`. See [errors and cleanup](../guide/exceptions.md)
+for examples of `defer` with `try` and `finally`.
 
 A `return` expression is evaluated and saved before its cleanups run; the
 saved result is returned afterward. A `goto` within the same cleanup ancestry
@@ -5165,19 +5313,21 @@ x2c does not track, such as a pointer difference or a character constant. A
 cast of a C string literal is not reported. The cast keeps the literal native
 where x2c would otherwise promote it to a `String`.
 
-A converter call is reported when its destination would make the same call.
 A converter is a method that takes only its receiver and is named for its
-result, with `str` for `String`. The destinations are the value of an
-initializer, an assignment, a `return`, a declared call argument, an
-interpolation hole, and a `Var` value that a printf-family format consumes.
-So `String name = sym.str();`, `f(x.var())`, and `printf("%s", v.str())` are
-reported. A printf-family value is a destination only where the format is a
-literal the compiler reads; a computed format, such as a `const char *`
-variable or a name an object macro defines, converts nothing.
-The destination makes the same call when either side is `Var`,
-both types share one C type, or the receiver declares the converter. A
-method receiver, an operator operand, and a parameter with a qualifier the
-result lacks, such as `const char *`, are not destinations.
+result type, with `str` for `String`. The compiler warns about an explicit
+call if the destination would make the same call. Examples include `String
+name = sym.str();`, `f(x.var())`, and `printf("%s", v.str())`.
+
+The compiler checks initializers, assignments, `return` values, declared call
+arguments, interpolation holes, and `Var` values consumed by printf-family
+formats. For a printf-family call, the format must be a literal the compiler
+reads. A computed format, such as a `const char *` variable or a name defined
+by an object macro, performs no conversion.
+
+A destination makes the same call if either side is `Var`, both types share
+one C type, or the receiver declares the converter. Method receivers and
+operator operands do not count as destinations here. Neither does a parameter
+with a qualifier the result lacks, as can happen with `const char *`.
 
 These explicit calls differ from the implicit crossing and are not reported:
 
@@ -5242,16 +5392,21 @@ from the source's, because it also passes the same address on unchanged.
 
 ## Preprocessing
 
-Ordinary x2c translation does not expand C macros. It retains directives,
-reads the declaration and layout information needed from native macros, and
-leaves their uses to the C compiler. It hides only a fixed set of arms that C
-never takes. One is the first arm of `#if 0`, or of a group that opens by
-requiring a never-defined name, such as `#ifdef _MSC_VER`. The others follow
-the first arm of a group that opens with `#ifndef` or `#if !defined` of such
-a name. `__cplusplus` and `_MSC_VER` are never defined. A compiler built for a
-host other than Windows also treats `_WIN32`, `_WIN64`, and `__CYGWIN__` as
-never defined. Every other arm parses, including the `#else` arm of `#if 1`,
-so the source must form syntax that x2c can parse.
+In ordinary translation, x2c retains C directives and reads the declaration
+and layout information it needs from native macros. It leaves macro expansion
+to the C compiler.
+
+x2c treats `__cplusplus` and `_MSC_VER` as never defined. A compiler built
+for a host other than Windows also treats `_WIN32`, `_WIN64`, and
+`__CYGWIN__` as never defined.
+
+x2c skips the first branch of `#if 0` and the first branch of any group that
+begins by requiring a never-defined name, such as `#ifdef _MSC_VER`. If the
+group begins with `#ifndef` or `#if !defined` of such a name, x2c skips all
+branches after the first.
+
+The compiler parses every other branch, including the `#else` of `#if 1`.
+Together those branches must form valid x2c syntax.
 
 Use `--cpp` on `translate`, `build`, or `run` when existing C needs macro
 expansion to supply grammar. This enables x2c's C expansion engine before
@@ -5341,18 +5496,24 @@ stdout is never parsed after failure. `--no-cpp` bypasses this discovery pass;
 
 ### Directives in the generated C
 
-Directives remain AST nodes in source order at top
-level and inside compound statements. This includes a trailing directive
-before `}`; a directive between `if (...)`, `else`, `while (...)`, `for
-(...)`, `do`, `switch (...)`, `defer`, `try`, `catch ...:`, `finally`, a match
-arm's `:`, or a statement macro such as `foreach` and the statement that
-follows it; and a directive before the `else`, do-while `while`, `catch`, or
-`finally` that continues a statement. A conditional group opened there also
-takes the statement of each later arm and the closing directive, so `foreach`
-keeps a group of one statement per arm inside its loop. A later statement in
-the same arm follows the governed statement, as in C. Directives between match
-arms stay between those arms, so an arm inside a conditional group is present
-exactly when C compiles the branch that holds it.
+The compiler keeps directives as AST nodes in source order, both at file
+scope and inside compound statements. This includes a directive immediately
+before `}`.
+
+A directive can separate a statement from the construct that governs it. This
+applies after `if (...)`, `else`, `while (...)`, `for (...)`, `do`, `switch
+(...)`, `defer`, `try`, `catch ...:`, `finally`, a match arm's `:`, or a
+statement macro such as `foreach`. Directives can also precede a continuation
+such as `else`, the `while` of a do-while loop, `catch`, or `finally`.
+
+If a conditional group opens at that position, the compiler keeps the
+corresponding statement in each subsequent branch and the closing directive.
+For example, a `foreach` loop keeps a group with one statement per branch
+inside the loop. As in C, any additional statement in a branch follows the
+governed statement.
+
+Directives between match arms stay in place. A conditional arm appears
+exactly when C compiles the branch containing it.
 
 An include that x2c cannot resolve remains in the emitted C. Translation
 without host preprocessing can therefore succeed with an active missing
@@ -5382,33 +5543,39 @@ declarations, and its braces are not emitted. Any string literal is accepted
 as the linkage name. `extern "C"` before a single declaration is read as
 `extern`.
 
-A macro that x2c leaves to the C compiler, because undecided conditional
-groups define it, may still sit before or among a declaration's specifiers
-in a unit or a collected header. The macro's definitions determine what the
-name contributes: nothing for an empty body (`#define RLAPI`), its storage
-class for `static`, `extern`, or `inline` (`#define JSMN_API static`),
-builtin type words for a body such as `signed int`, and, for a body that is
-the name of another prefix macro, that macro's reading. A body of attributes
-alone, as in `#define WEAK __attribute__((weak))`, adds nothing to the type.
-Where such a name stands before a declaration's qualifiers and type, the
-unit's own C keeps it, even when another branch defines it empty:
-`WEAK int weak_value = 5;` keeps `WEAK`, and the generated header declares
-`extern int weak_value;`. A function-like macro whose body is its parameter
-amid such prefixes wraps a type: in `CJSON_PUBLIC(const char *) f(void);` the
-type is the one inside the parentheses, and the macro contributes nothing even
-when its body holds an attribute. A macro whose words are a storage
-class reads as that storage after the type as well, as in
-`int LOCAL f(void)`. Where a name is defined differently in several
-conditional branches, a `static` definition takes precedence, then any
-prefix without a qualifier, then a prefix with one, such as zlib's
-`z_const`, which is `const` in one branch and nothing in another. A name defined to any other text is a typedef name.
-In a collected header, a name with no visible definition directly before a
-builtin type word, qualifier, storage class, or `inline`, as in
-`API int f(void);` with `API` defined only for the C compiler, contributes
-nothing. So does an undeclared name directly before a second name that a
-declarator follows: in `API handle *open(void);` and
-`API bool ready(void);` the second name is the type. A macro that another
-header defines has no visible definition in the header that uses it.
+When a macro has definitions in undecided conditional groups, x2c leaves
+expansion to the C compiler. The macro can still appear before or among
+declaration specifiers in a unit or a collected header.
+
+An empty definition such as `#define RLAPI` contributes nothing. A definition
+of `static`, `extern`, or `inline` supplies its storage class, as in `#define
+JSMN_API static`. A definition such as `signed int` supplies builtin type
+words. If the body names another prefix macro, x2c uses that macro's
+interpretation. A storage class also applies after the type, as in `int LOCAL
+f(void)`.
+
+Attributes alone add nothing to the type. For example, given `#define WEAK
+__attribute__((weak))`, the unit's generated C retains `WEAK` in `WEAK int
+weak_value = 5;` even if another branch defines the macro as empty. The
+generated header declares `extern int weak_value;`.
+
+A function-like macro whose body contains its parameter among such prefixes
+wraps a type. In `CJSON_PUBLIC(const char *) f(void);` the type is the one
+inside the parentheses. The macro adds nothing to the type even if its body
+includes an attribute.
+
+When definitions differ across branches, `static` takes precedence, followed
+by a prefix without a qualifier, then a qualified prefix. For example, zlib
+defines `z_const` as `const` in one branch and as empty in another. x2c
+treats a name defined to any other text as a typedef name.
+
+In a collected header, a name with no visible definition contributes nothing
+immediately before a builtin type word, qualifier, storage class, or
+`inline`. For example, in `API int f(void);`, only the C compiler may know
+the definition of `API`. An undeclared name also contributes nothing before a
+second name followed by a declarator. In `API handle *open(void);` and `API
+bool ready(void);`, the second name is the type. A definition in another
+header is not visible in the header that uses the macro.
 
 A GNU attribute or a function-like attribute macro after a declarator or
 parameter, `int a __attribute__((unused)) = 1, b = 2;` or
@@ -5481,13 +5648,11 @@ live in `lib/lisp-bindings.x`. A bound function stays an ordinary x2c
 function, callable natively and from Lisp. Binding a direct function creates
 a fresh `Func` handle, which the session releases in `Lisp.destroy()`.
 
-Lisp looks up a free name in a `lambda` or `defmacro` body in the lexical
-environment where the body was defined, then in the session's globals. The
-environment the
-call was written in is not part of that chain, so a caller that binds the same
-name changes nothing about what the body reads. A lambda written inside a
-binding form reads that form's bindings and keeps the values it was made with.
-A macro that needs a value from its caller takes it as an argument.
+To resolve a free name in a `lambda` or `defmacro` body, Lisp searches the
+lexical environment of the definition and then the session's globals. A
+binding of the same name at the call site has no effect. A lambda created
+inside a binding form retains the values bound there. If a macro needs a
+value from its caller, pass it as an argument.
 
 A `let` binding is not visible inside its own initializer. A lambda a `let`
 binds therefore cannot call itself by that name, and the self-call reports
@@ -5597,16 +5762,18 @@ entry points, and `char *` parameters. `Lisp.new()` loads these names from
 
 ## Diagnostics
 
-Translation stops a unit after 20 errors by default.
-[Compiler diagnostics](cli.md#compiler-diagnostics) describes `--max-errors`
-and the line that reports the stop. Parsing
-recovers at top-level declarations. A rejected declaration is skipped whole
-and parsing resumes at the next one, so independent errors in separate
-declarations are reported together in source order, and one declaration
-contributes at most one error. Tokenization, symbol collection,
-transformation, generation, and emission stop at their first error. Warnings
-do not count toward the bound, and a report identical to an earlier one is not
-repeated. `--diagnostics-file` writes the same diagnostics as JSON Lines; the
+By default, the compiler stops translating a unit after 20 errors. Warnings
+do not count toward this limit. The compiler suppresses duplicate reports.
+See [Compiler diagnostics](cli.md#compiler-diagnostics) for `--max-errors`
+and the message that reports the stop.
+
+When the parser rejects a top-level declaration, it skips the rest of that
+declaration and resumes at the next one. This lets the compiler report
+independent errors in source order, with at most one parse error per
+declaration. Tokenization, symbol collection, transformation, generation, and
+emission each stop at the first error.
+
+Use `--diagnostics-file` to write the same diagnostics as JSON Lines. The
 [command-line reference](cli.md#compiler-diagnostics) describes the fields.
 
 Locations retain `file`, one-based `line` and `column`, token

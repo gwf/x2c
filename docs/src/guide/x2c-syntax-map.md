@@ -1,12 +1,12 @@
 # What x2c Adds to C Syntax
 
-For a C reader, x2c adds twelve useful syntax families. Most declarations,
-expressions, and control flow keep their familiar shapes. Start with the
-families needed by your program; macros and compile-time code can wait.
+Most C declarations, expressions, and control statements look the same in
+x2c. The table groups the additions into twelve families. Start with the
+forms you need to read the code in front of you.
 
-The [source grammar and lexical specification](../reference/syntax/index.md)
-records these syntax additions. The [language reference](../reference/language.md)
-defines what each construct does.
+For the exact spellings, see the [source grammar and lexical
+specification](../reference/syntax/index.md). The [language
+reference](../reference/language.md) explains what each construct does.
 
 <a id="the-short-list"></a>
 
@@ -31,15 +31,15 @@ defines what each construct does.
 
 <!-- syntax-extensions:end -->
 
-The grammar column identifies added alternatives or contexts. It does not
-classify an entire shared production as non-C. For example, `==` remains C;
-`===` is an addition within the same equality production. An `&` before a
-parameter name is new reference syntax; unary `&value` is ordinary C.
+Read the grammar column as a list of changes to C11 rules. For example, `==`
+and `===` share a grammar rule, but only `===` is new. Likewise, `&` before
+a parameter name declares a reference, while `&value` takes an address as in
+C.
 
-Grammar changes need not introduce tokens. Bare `[a, b]` Arrays and
-`{key: value}` Maps reuse C punctuation in new expression positions.
-Conversely, percent literals change how their contents are tokenized.
-`=>` is a grammar spelling composed of two tokens, not a new lexer token.
+Some additions use familiar punctuation in new places. You can write `[a,
+b]` for an Array or `{key: value}` for a Map. Even `=>` consists of two
+tokens. Percent literals go further and change how the compiler splits their
+contents into tokens.
 
 ## What the list leaves out
 
@@ -73,10 +73,9 @@ resolution, and operators backed by protocols add behavior without always
 adding syntax. `(a, b) = values` also needs its assignment interpretation to
 explain destructuring.
 
-`class` and `foreach` are shipped aliases built on x2c's macro system.
-User macros can add further source forms through the same typed positions.
-Consequently, the short list describes the built-in and shipped language
-surface; it cannot enumerate every future alias or macro invocation.
+The prelude defines `class` and `foreach` as keyword aliases for macros. You
+can define your own macros in the same typed positions. The table covers the
+forms that ship with x2c.
 
 ## Where to go next
 

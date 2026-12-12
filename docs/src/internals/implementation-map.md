@@ -62,15 +62,17 @@ Print the AST after lowering:
    (block ...))))
 ```
 
-The built-in `foreach` macro in `etc/compiler-prelude.x` and its algorithm in
-`src/builtins.x` have replaced `foreach` with declarations and a
-`while` loop that calls `List_try_next`. The loop keeps the List, a cursor,
-and the current element in generated locals; `List_try_next` advances the
-cursor and stores the element through its reference arguments. The later
-transform pass converts the yielded `Var` to `int` before `total += n`,
-and it passes the cursor and element by address.
-Compare `--dump-ast` with `--dump-transforms` to see those changes. The full
-set of dump flags is listed under [compiler options](../reference/cli.md).
+Compare `--dump-ast` with `--dump-transforms`. By the time you see the first
+dump, the built-in `foreach` macro in `etc/compiler-prelude.x` has already
+expanded the loop using the algorithm in `src/builtins.x`. Generated locals
+hold the List, a cursor, and the current element. A `while` loop calls
+`List_try_next`, which advances the cursor and stores the element through
+its reference arguments.
+
+In the second dump, the transform pass has made the addresses of the cursor
+and element explicit. It also converts the yielded `Var` to `int` before
+`total += n`. See [compiler options](../reference/cli.md) for all the dump
+flags.
 
 ## Feature ownership
 
@@ -423,14 +425,15 @@ responsibility.
 
 ## Lisp initialization and builtin macros
 
-`Lisp.new()` loads `etc/init.xlisp`: the evaluator
-primitives, macros, native bindings, and the standard algorithms (list
-traversal, numeric wrappers, selectors, predicates, and pattern helpers).
-The algorithms without callbacks are x2c functions in `lib/lisp-targets/algorithms.x`,
-which that file binds by name; `map`, `filter`, and `foldl` stay in Lisp.
-Those algorithms use fixed primitive operations internally; their public
-Lisp names remain replaceable. In particular, rebinding `car`, `cdr`, or
-`cons` does not change `filter`.
+`Lisp.new()` loads `etc/init.xlisp`, which supplies evaluator primitives,
+macros, native bindings, and standard algorithms for list traversal, numeric
+wrappers, selectors, predicates, and pattern helpers.
+
+For algorithms without callbacks, `etc/init.xlisp` binds x2c functions from
+`lib/lisp-targets/algorithms.x` by name. The implementations of `map`,
+`filter`, and `foldl` stay in Lisp. These algorithms use fixed primitive
+operations internally. You can rebind their public Lisp names, but rebinding
+`car`, `cdr`, or `cons` has no effect on `filter`.
 
 The compiler does not link Lisp. Its built-in macro algorithms are compiler
 functions in `src/builtins.x`, declared as bodyless `meta` prototypes such as

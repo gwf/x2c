@@ -1,28 +1,32 @@
 # The x2c Book
 
-x2c extends C with dynamic values, collections, and compile-time code
-generation. Use the features you need; keep ordinary C where it already
-works. C headers, libraries, data layout, expressions, and native tools remain
-available. x2c compiles to C, and its compiler and runtime are written in x2c.
+x2c adds dynamic values, collections, and compile-time programming to C. It
+translates your program to C, so you can use your usual native tools. We
+wrote both the compiler and the runtime in x2c.
 
-This book explains how to use x2c and specifies its language and library.
-[Install a native compiler](guide/installation.md) explains setup.
+If you already write C, start with a program you know. Keep its data layout,
+expressions, headers, and libraries. Try an array that grows as you add
+elements, or use a macro to generate a family of functions.
+
+This book is a guide to writing x2c programs and a specification of the
+language and library. To get started, [install a native
+compiler](guide/installation.md).
 
 Keep the [cheatsheet (PDF)](../x2c-cheatsheet.pdf) nearby, or
 [download the complete book (PDF)](../x2c-book.pdf) for offline reading.
 
 ## What x2c adds
 
-x2c adds these features to C:
+Here are some of the names you'll encounter in the examples.
 
 - `Var` holds values and pointers with runtime type information, alongside
   ordinary static types.
 - `String` provides immutable text with interpolation. Immutable `List`
-  values share structure and support mapping, filtering, and folding;
-  mutable `Array` and `Map` containers grow automatically and store `Var`s.
+  values share structure and support mapping, filtering, and folding.
+  Mutable `Array` and `Map` containers grow automatically and store `Var`s.
   Instantiate typed arrays, maps, or sets with `$array.of`, `$map.of`,
   or `$set.of`.
-- `Symbol` provides compact named values without declaring an enum;
+- `Symbol` provides compact named values without declaring an enum.
   `SymbolSet` gives those names an explicit order and indexing.
 - `Iter` composes traversal operations, and `foreach` visits collections
   and `File` contents.
@@ -38,11 +42,11 @@ x2c adds these features to C:
   can outlive their storage.
 - `match` selects the first matching case for structured `List` data and
   exposes named captures as local variables.
-- `Thread` runs work on native threads and returns results through `join`;
+- `Thread` runs work on native threads and returns results through `join`.
   `Mutex` coordinates access to shared mutable data. `Channel` passes values
   between threads or `Task`s, which run cooperatively on one thread.
 - `Error` carries structured failures. `try`, `catch`, and `raise` handle
-  them; `finally` and `defer` run cleanup when control leaves a block.
+  them. `finally` and `defer` run cleanup when control leaves a block.
 - `macro` expands to parsed source at compile time. Names that a macro
   template declares stay private to each expansion. `Type`
   holes specialize code for concrete types, including typed collections.
@@ -54,20 +58,20 @@ x2c adds these features to C:
   libraries and their x2c and Lisp bindings. Use typed handles to
   [wrap a C library](guide/wrapping-c-libraries.md), or call functions by
   name from [native modules](guide/native-modules.md).
-- `Lisp` evaluates code inside a running program, for DSLs and configuration.
-  Compile-time code, by contrast, is ordinary x2c.
+- Use `Lisp` to evaluate a configuration file or a domain-specific language
+  at run time. Write compile-time code in ordinary x2c.
 
-The [command-line toolchain](reference/cli.md#commands) ships ten commands:
-`new`, `build`, and `test` for projects, `repl` for interactive work,
-`graph` and `lint` to inspect code, `lsp` for editors, `bind` and `package`
-for C bindings and packages, and `update` for compiler releases.
+The [command-line toolchain](reference/cli.md#commands) includes ten
+commands. Start a project with `new`, then use `build` and `test`. Try
+expressions in `repl`, inspect code with `graph` and `lint`, or connect your
+editor to `lsp`. Use `bind` and `package` to work with C libraries and
+packages. To install a newer compiler release, run `x2c update`.
 
 ## Reading the book
 
-If you know C, most source will look familiar. The guide covers the
-features that replace hand-written tagged unions, adapters, repeated
-declarations, collection allocation, traversal, cleanup, and pattern
-matching.
+If you've written a tagged union by hand, look at `Var` first. If you've
+written the same loop to visit a dozen different containers, start with
+`foreach`.
 
 - The [language guide](guide/from-c.md) shows how to use x2c and when its
   features help.
@@ -83,9 +87,11 @@ current compiler. Samples with expected output produce the output shown.
 
 ### Running the samples
 
-A sample that shows only statements runs inside `main`. To run one as a
-file, wrap it in `int main(void) { ... return 0; }`, or make the file a
-script by starting it with `#!/usr/bin/env -S x2c script`. Then run it with
-`x2c run file.x` or `x2c script file.x`. See [scripting](guide/scripting.md)
-and [Run a script](reference/cli.md#run-a-script). Some samples also hide
-setup lines they need; the code block's expander shows them.
+Some examples omit setup code. Expand the code block to see any hidden lines
+before you copy the example.
+
+If the example contains only statements, put them inside `int main(void) {
+... return 0; }` and run `x2c run file.x`. You can also start the file with
+`#!/usr/bin/env -S x2c script` and run the statements directly with `x2c
+script file.x`. See [scripting](guide/scripting.md) and [Run a
+script](reference/cli.md#run-a-script).

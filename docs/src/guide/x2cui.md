@@ -13,14 +13,14 @@ out, handles the mouse and keyboard, and draws it in a window or into
 pixels. The entry unit is `packages/x2cui/src/x2cui.x`, and every public
 name compiles to `x2cui__*`.
 
-The package is experimental. The pinned revision builds and draws off screen
-on macOS arm64 and Ubuntu 24.04 arm64, and under Node with WebAssembly. The Linux
-windowed path remains untested.
-The package has
-no release bundle, so a program builds it from a checkout. A browser build
-of the gallery also exists. CUI has no accessibility tree, no inline
-input-method composition, and no bidirectional text, and a program draws
-from one thread. [Limits](#limits) lists these with the other limits.
+The package is experimental and has no release bundle. Build it from a
+checkout. The pinned revision builds and renders off screen on macOS arm64
+and Ubuntu 24.04 arm64, and under Node with WebAssembly. We have not tested
+windowed applications on Linux. You can also run the gallery in a browser.
+
+Draw from one thread. CUI has no accessibility tree, inline input-method
+composition, or bidirectional text support. See [Limits](#limits) for the
+remaining restrictions.
 
 ## A first program
 
@@ -75,10 +75,9 @@ Linux also needs the X11 development headers; the package's `PROFILE.md`
 names them. `make -C packages/x2cui bundle` builds a movable bundle, as
 [Packages](packages.md#movable-native-bundles) describes. Its response file resolves the headers inside the bundle.
 
-Do not wrap a frame in an `auto` region. A frame is where a program
-changes its state, for example when a click adds a task. A region would
-free those new objects when the frame ends. Drawing itself leaves nothing
-to free.
+Keep the frame loop body outside an `auto` region. Suppose a click adds a
+task to your list. A region around that frame would free the new task as
+soon as the frame ended. Drawing alone leaves nothing to free.
 
 ## One form for every component
 
@@ -153,12 +152,14 @@ ui.dialog_footer () {
 }
 ```
 
-Text that a component edits is a `TextField`, a buffer of fixed capacity
-made by `TextField.new(96)`, or by `TextField.of("Maya", 96)` to start
-with text. `field.text()` returns its text,
-`field.take()` returns the text and clears the field, and `field.empty()`
-tests it. `ui.input` returns flags. A flag test is not a component
-option, so it spells the CUI constant:
+For editable text, create a fixed-capacity `TextField`. Use
+`TextField.new(96)` for an empty field or `TextField.of("Maya", 96)` to
+supply initial text. Read the contents with `field.text()`, or use
+`field.take()` to read and clear the field in one call. To check whether the
+field is empty, call `field.empty()`.
+
+The result of `ui.input` is a set of flags. Short option names apply only to
+component arguments, so use the CUI constant to test a flag.
 
 <!-- ignore: an import needs the built x2cui package archive. -->
 ```x2c,ignore
@@ -174,13 +175,14 @@ ui.row (gap: 8) {
 
 ## Lists and tables
 
-`ui.each (T x in items, key: expression)` runs its block once for each
-element and declares `x` as `foreach` does. Each pass pushes an id made
-from `key:`, so a row keeps its state when the list is filtered or
-reordered. `ui.item (row, selected: ...)` is an interactive row. It draws
-a quiet fill when selected or hovered, Tab reaches it, and Enter or Space
-clicks it. `row` is a `RowState` with `hovered`, `pressed`, and `clicked`
-for this frame:
+`ui.each (T x in items, key: expression)` declares `x` as `foreach` does and
+runs the block once per element. Each iteration pushes an ID derived from
+`key:`. This lets a row keep its state when you filter or reorder the list.
+
+Use `ui.item (row, selected: ...)` for an interactive row. The row has a
+subtle background when selected or under the pointer. Press Tab to focus it
+and Enter or Space to click it. The `RowState` variable `row` records
+`hovered`, `pressed`, and `clicked` for the current frame.
 
 <!-- ignore: an import needs the built x2cui package archive. -->
 ```x2c,ignore
@@ -201,12 +203,14 @@ An item stacks its children on top of one another, so a row of several
 components puts them in one `ui.column` or `ui.row`. Each arm of
 `m.unread ? medium : body` is a short value for the `font` option.
 
-`ui.table` takes its columns as a Map literal of titles and widths. A width
-is pixels, `fill`, `fit`, or `grow(w)`; `right(w)` and `center(w)` align
-a column, and `unsorted(w)` keeps a column from sorting. `ui.table_row`
-begins a row, and `ui.cell () { ... }` and `ui.cell_text(text)` are its
-cells. Clicking a header writes the column and direction into the
-`cui_table_sort` that `sort:` points to; the program sorts its own rows:
+Pass `ui.table` a Map literal of column titles and widths. Specify a width
+in pixels or use `fill`, `fit`, or `grow(w)`. Use `right(w)` or `center(w)`
+to align a column and `unsorted(w)` to disable sorting for it.
+
+Start a row with `ui.table_row` and add cells with `ui.cell () { ... }` or
+`ui.cell_text(text)`. When you click a sortable header, CUI writes the
+column and direction into the `cui_table_sort` record you pass by pointer to
+`sort:`. Your program sorts the rows.
 
 <!-- ignore: an import needs the built x2cui package archive. -->
 ```x2c,ignore
@@ -328,14 +332,17 @@ and false on unsupported platforms, including WebAssembly. The standard
 native titlebar height remains unchanged. Existing applications keep their
 default title display.
 
-To show toolbar help in a footer, call `ui.set_tooltips_enabled(false)` and
-render `ui.hover_hint()` in a reserved status area. The display switch is
-idempotent and suppresses both standard and passive tooltip bubbles. Help is
-immediate and clears when the pointer leaves or starts an interaction. The
-query can precede late widgets: previous-frame help remains valid only while
-its anchor stays hovered. Newly captured help and disappearance of previously
-queried help request a bounded follow-up frame, then return to idle.
-The default display and tooltip timing remain unchanged for other applications.
+To display toolbar help in a footer, call `ui.set_tooltips_enabled(false)`
+and draw `ui.hover_hint()` in a reserved status area. Repeating the call has
+no further effect. It suppresses both standard and passive tooltip bubbles.
+Help appears immediately and clears when you move the pointer away or start
+an interaction.
+
+You can query the hint before drawing the relevant control. The previous
+frame's hint is valid only while the pointer stays over its anchor. When CUI
+captures a new hint or a previously queried hint disappears, it requests a
+follow-up frame and then returns to idle. Other applications keep the
+default display and tooltip timing.
 
 ## Drawing without a window
 
@@ -457,11 +464,15 @@ application shortcuts. Return true when handled, including an intentionally
 blocked operation, or false for CUI defaults. Unhandled Tab traverses focus.
 The x2c wrapper raises callback Errors after returning safely from CUI.
 
-`ui.input_repeated()` describes repeated downs during routing. Physical held
-state from `ui.key_down(key)` is distinct from default-action eligibility from
-`ui.key_action_down(key)`. Consuming input never suppresses key-release or
-modifier bookkeeping. Consumed and inactive downs cannot activate default held
-behavior until release. Committed text remains separate from physical keys.
+During routing, use `ui.input_repeated()` to identify repeated key-down
+events. `ui.key_down(key)` tells you whether the key is physically down.
+`ui.key_action_down(key)` tells you whether holding it can trigger the
+default action.
+
+If a key-down event was consumed or the component was inactive, the held key
+cannot trigger that action until you release it and press it again. CUI
+still tracks releases and modifiers for consumed events. It handles
+committed text separately from physical keys.
 
 Retain the scoped ID from `ui.make_id(id)`. `ui.request_component_focus(id)`
 resolves against a completed submission and admits only a participating,
@@ -478,13 +489,16 @@ custom components without access to CUI's private vertex storage.
 
 ## Deferred close and quit
 
-An optional `AppExit` class keeps one application's frame loop running while
-its host decides whether to close. Construct it after `App.open` and release
-it before the App. Use `request(<close>)` or `request(<quit>)` for host commands.
-`pending(&request)` reads the request's symbol and token without consuming it.
-Respond to that token with `<accept>` or `<cancel>`. Repeated requests coalesce,
-and quit supersedes a pending close with a fresh token. Stale responses return
-false.
+Use the optional `AppExit` class to keep drawing frames while your
+application decides whether to close. Create it after `App.open` and release
+it before the App.
+
+For a host command, call `request(<close>)` or `request(<quit>)`. Read the
+request's symbol and token with `pending(&request)`. Reading leaves the
+request pending. Answer with the token and either `<accept>` or `<cancel>`.
+
+Repeated requests count as one. A quit request replaces a pending close and
+gets a fresh token. A response with a stale token returns false.
 
 The macOS implementation forwards the existing native delegate and intercepts
 ordinary close and AppKit quit. It supports one window per process with

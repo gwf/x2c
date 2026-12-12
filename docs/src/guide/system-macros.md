@@ -93,16 +93,18 @@ class HeapPoint { int x; int y; } *;
 ~}
 ```
 
-`Point` is a value aggregate; the short braces abbreviate a struct definition.
-`HeapPoint` explicitly names a pointer representation; short braces accept
-the same trailing `*` as an explicit struct declaration. Prefer a value for
-local state without retained identity, and use `Point &` for a method that
-updates the caller's Point. A value may live in a local, a field, an array,
-or allocated storage. Its declaration does not select a storage location.
-`Values` follows the existing Array type chain and constructor; it does not
-acquire a second allocation layout. A forward declaration such as
-`class Point;` reserves the identity
-until its visible definition supplies the representation.
+The short braces in `Point` stand for a struct definition. The trailing `*`
+in `HeapPoint` declares a pointer, just as it would after an explicit struct
+definition.
+
+Choose a value for local state when you have no need to preserve object
+identity. Use `Point &` for a method that updates the caller's point. You
+can store the value in a local, a field, an array, or allocated memory. The
+class declaration leaves that choice to you.
+
+`Values` inherits the existing `Array` type chain, constructor, and
+allocation layout. A forward declaration such as `class Point;` reserves the
+type's identity until its visible definition supplies the representation.
 
 An enum cannot be a class's value representation, because a `Var` has no fixed
 tag for a type whose integer width C leaves to the implementation. Give the
@@ -186,18 +188,19 @@ history.items.push(42);
 ~}
 ```
 
-A heap class's `init` may return `int` instead of `void`. When it returns
-zero, `new` releases the storage with `Scope.free` and returns NULL; `drop` is
-not called, so an `init` that returns zero must first release whatever it
-acquired. A class that replaces `alloc` so the object lives outside its Scope
-allocation also replaces `free`.
+For a heap class, `init` can return `int` or `void`. If `init` returns zero,
+`new` calls `Scope.free` on the storage and returns NULL. It skips `drop`,
+so release any resources you acquired before returning zero. If you replace
+`alloc` to store the object outside its scope allocation, also replace
+`free`.
 
-An explicit `new` replaces the default and may take different arguments. It
-also replaces the default constructor's obligation to call `init`. An explicit
-`free` replaces the default, and with it the call to `drop`. Explicit
-methods can appear later in the owning source; only the selected default or
-explicit method is emitted. Two ordinary definitions still conflict, and an
-importing consumer cannot replace a provider's defaults.
+Your own `new` can take different arguments and need not call `init`. If you
+write your own `free`, you decide whether it calls `drop`.
+
+You can define these methods later in the same source file. The compiler
+emits either your method or the default. Two ordinary definitions still
+conflict. An importing unit cannot replace the defaults in the unit it
+imports.
 
 Derived classes forward an existing parent's constructor with its arguments
 and retain parent cleanup. For example, Array's constructor still chooses
@@ -242,18 +245,22 @@ outside the active path prints fully again. Custom printers that recurse
 outside these operations must manage their own recursion. Readable output
 containing addresses is not a serialization format.
 
-Class boxing uses the existing Var descriptor registry. Every record and heap
-class declares its descriptor at startup, and declaration freezes when worker
-startup freezes registration. A class takes a `Var` row only when a value of
-it is first boxed, which may happen on any thread. The first 30 custom tags
-boxed in a process get direct rows; these include classes and `protocol
-Var(T)` participants. Later heap classes box through a small process-lifetime
-cell, one per class and address, and later records carry their descriptor in
-front of the boxed copy, so a program can box any number of classes. Scalar
-and alias classes declare nothing. Class tags derive from the canonical source
-file and full name, keeping private classes in different files distinct. Tags
-use deterministic compact spellings, while diagnostics retain the full name.
-Tag collisions are errors.
+Every record and heap class declares a descriptor in the `Var` registry at
+startup. Starting workers closes registration. Scalar and alias classes
+declare no descriptors. The compiler derives a compact, deterministic tag
+from the canonical source file and full class name, so private classes in
+different files remain distinct. Diagnostics use the full name. A tag
+collision is an error.
+
+A class first needs a row when a thread boxes a value of that class. The
+first 30 custom tags boxed in the process get direct rows. Classes and other
+`protocol Var(T)` participants share those rows.
+
+The program can keep boxing new classes after all 30 rows are in use. For
+subsequent heap classes the runtime allocates a small cell for each
+combination of class and address. The cell lasts for the life of the
+process. For subsequent record classes the runtime stores the descriptor
+before the boxed copy.
 
 ## Retain or select a Scope
 
@@ -511,19 +518,21 @@ current = replacement;
 ~}
 ```
 
-Both Arrays are cleaned up at block exit. Reassignment neither releases the
-first Array early nor transfers its cleanup to the replacement. Returning or
-storing an alias does not cancel cleanup; the caller must choose an
-appropriate lifetime. A managed local cannot be managed again: initializing
-another managed local from that name is a compile-time error, because the
-value would be released twice. There is no move or recursive ownership system.
-Var itself has no owning cleanup contract, and Pool's `free` operation requires
-a separate allocation argument.
+Both arrays are released at block exit. Reassigning the local leaves the
+first array alive and its cleanup in place. Returning or storing an alias
+also leaves cleanup in place, so choose a lifetime that covers every use.
 
-Only an initialized automatic local that is a compound-statement item accepts
-initializer `auto`. Static or threaded storage, fields, assignment, returns,
-call arguments, for-header declarations, and wrappers nested inside arithmetic
-or conditionals do not supply this enclosing-block lifetime.
+The compiler rejects an attempt to initialize a second managed local from
+the name of the first. Otherwise both cleanups would release the same value.
+There is no implicit move or recursive ownership. `Var` has no owning
+cleanup contract. The `free` method of `Pool` needs a separate allocation
+argument.
+
+Use initializer `auto` only in an initialized automatic local declaration
+directly inside a compound statement. It cannot appear in a declaration of
+static or thread-local storage, a field, or a `for` header. You also cannot
+use it in an assignment, return, call argument, or part of an arithmetic or
+conditional expression.
 
 The `$auto(value)` macro has the same acquired-value cleanup.
 Parentheses and forwarding macros can preserve its complete-initializer
@@ -546,10 +555,10 @@ line:
 
 ### Write indented text without indenting the text
 
-`$dedent` removes the indentation a block of text was written with. The prefix
-is the run of spaces and tabs opening the first content line, after one leading
-LF or CRLF newline is dropped, so indentation past that prefix survives and
-the block renormalizes as a unit:
+Use `$dedent` to indent a text block to match the surrounding code. It drops
+one leading LF or CRLF newline, if present, then takes the spaces and tabs
+at the start of the first content line as the prefix to remove. Any
+indentation beyond that prefix remains.
 
 ```x2c
 ~#include "system-macros.x"
@@ -645,4 +654,4 @@ int main(int argc, char **argv) {
 
 ## Where to go next
 
-- [Compile-time Macros](macros.md) writes new source forms.
+- [Compile-time Macros](macros.md) shows how to define new source forms.
