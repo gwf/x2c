@@ -2,7 +2,7 @@
 /*  run-artifact-atomicity -- translation outputs are complete and repeatable
 
     A translated unit publishes its interface beside its C, a repeated run
-    writes the same bytes, and a failed write replaces no output.
+    writes the same bytes, and planted staging paths cannot redirect writes.
 */
 #include "probe.x"
 
@@ -44,29 +44,38 @@ if (!written.contains("\"ProbeRow\""))
 if (_has_temporary("first"))
   _fail("a temporary interface file survived a successful write");
 
-/* A failed write replaces no output. The shell execs the compiler under its
-   own process id, so a dangling link at the C file's process-specific
-   sibling fails that write after the header's sibling was written. */
+/* An attacker-planted sibling under the former PID spelling is neither
+   followed nor removed. The shell execs the compiler under its own process
+   id, so the planted name matches the old publication scheme exactly. */
 Path partial = build.join("partial");
 partial.join("probe.h").write_text("old header\n");
 partial.join("probe.c").write_text("old source\n");
-String exec = "ln -s \"$1\" \"$2.$$\" && exec \"$3\" translate "
+Path victim = build.join("victim");
+victim.write_text("protected\n");
+String exec = "planted=\"$2.$$\"; ln -s \"$1\" \"$planted\" && "
+              "printf '%s' \"$planted\" >\"$6\" && exec \"$3\" translate "
               "--out-dir \"$4\" \"$5\"";
-Path dangling = build.join("missing/probe.c");
 Path sibling = partial.join("probe.c.tmp");
-Job failed = %(sh -c $exec sh $dangling $sibling $x2c $partial $probe).job()
-  .options(stderr: <capture>);
-if (!failed.status()) _fail("failed output write reported success");
-if (!failed.errors().contains("failed to write generated file"))
-  _fail("failed output write did not report its cause");
-if (partial.join("probe.h").read_text() != "old header\n")
-  _fail("a failed C write replaced the header");
-if (partial.join("probe.c").read_text() != "old source\n")
-  _fail("a failed C write replaced the C file");
-if (partial.join("probe.xi").exists())
-  _fail("a failed C write published the interface");
+Path planted_path = build.join("planted-sibling");
+Job published = %(
+  sh -c $exec sh $victim $sibling $x2c $partial $probe $planted_path);
+published.options(stderr: <capture>);
+if (published.status()) _fail("planted sibling blocked publication");
+if (victim.read_text() != "protected\n")
+  _fail("publication followed the planted sibling");
+Path planted = planted_path.read_text();
+if (!planted.exists()) _fail("publication removed the planted sibling");
+planted.remove_file();
+if (partial.join("probe.h").read_text() !=
+    build.join("first/probe.h").read_text())
+  _fail("safe publication omitted the header");
+if (partial.join("probe.c").read_text() !=
+    build.join("first/probe.c").read_text())
+  _fail("safe publication omitted the C file");
+if (partial.join("probe.xi").read_text() != written)
+  _fail("safe publication omitted the interface");
 if (_has_temporary("partial"))
-  _fail("a temporary output file survived a failed write");
+  _fail("a temporary output file survived safe publication");
 
 /* A failed rename leaves the earlier outputs complete and preserves whatever
    already occupies its destination. A directory in the interface's place
