@@ -42,4 +42,4 @@ title: Loop, there it is!
 ~}
 ```
 
-The same `foreach` walks Array and List elements, Map values, and file lines. Walk the lines and words of a String directly, without first collecting them into another container.
+`foreach` visits the elements of an Array or List, the values in a Map, or the lines in a File. Nest two loops to read a line at a time and process each word as you reach it. You never need to collect the words in a temporary array.

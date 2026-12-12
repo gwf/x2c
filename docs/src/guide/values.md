@@ -1,13 +1,13 @@
 # Values and Var
 
-Most data in an x2c program has an ordinary C type: `int`, `double`, `char *`,
-or a struct you declared.
+Most data in an x2c program has an ordinary C type such as `int`, `double`,
+`char *`, or a struct you declared.
 
-Some code has to hold whatever the caller supplied. The element of a
-heterogeneous list, the value stored behind a map key, `Error` detail, the
-argument to a routine that prints anything: none of those have one static
-type. In plain C you would write a tagged union by hand and a switch for every
-operation. x2c provides that type: `Var`.
+What type would you give the argument to a function that prints anything?
+The same question comes up when you store a value in a map, add an element
+to a heterogeneous list, or supply the detail of an `Error`. In C you could
+write a tagged union and a `switch` for each operation. In x2c you can use
+`Var`.
 
 ## A value that carries its own type
 
@@ -31,14 +31,15 @@ printf("%s %s %s %s\n",
 i32 string symbol list
 ```
 
-Three queries read the tag. `Var.tag` returns the exact family, as above.
-`Var.kind` returns the coarse category: `<integer>`, `<floating>`, `<symbol>`,
-`<object>`, `<pointer>`, `<reference>`, or `<void>`. Use it when a whole group
-of tags is treated alike. `value is i32` tests for one specific tag.
+Use `Var.tag` to find the exact family, as in the example above. If you
+already know which tag to test for, write a comparison such as `value is
+i32`. If you handle several tags alike, use `Var.kind`. It returns one of
+seven categories, `<integer>`, `<floating>`, `<symbol>`, `<object>`,
+`<pointer>`, `<reference>`, or `<void>`.
 
-Every `Var` has the same size and shape whatever it holds, so heterogeneous
-containers work. `List`, `Array`, and `Map` all store `Var`, so a list can mix
-a number, a `String`, and a `Symbol`.
+A `Var` has the same size and layout whatever it holds. That's how a single
+list can contain a number, a `String`, and a `Symbol`. The `List`, `Array`,
+and `Map` types all store `Var` values.
 
 ```x2c
 ~Var count = 42;
@@ -84,14 +85,14 @@ printf("%d %f\n", native, widened);
 42 42.000000
 ```
 
-`Var.convert` performs every numeric conversion, and compiler-inserted
-unboxing calls it before using the target's extractor. `int native = boxed;`
-and an explicit conversion behave the same way.
+In `int native = boxed;`, the compiler inserts a call to `Var.convert`
+before extracting the `int`. An explicit numeric conversion uses the same
+operation.
 
-A `Var` argument unboxes the same way at any call whose prototype x2c has
-parsed. x2c does not read system headers, so the runtime declares the C99
-`<math.h>` functions itself; a `Var` holding a number goes straight into one
-with the ordinary include:
+The compiler also unboxes a `Var` argument when it has parsed the function's
+prototype. Since x2c does not read system headers, the runtime supplies
+declarations for the C99 functions in `<math.h>`. With the usual include,
+you can pass a numeric `Var` directly to those functions.
 
 ```x2c
 #include <math.h>
@@ -129,14 +130,17 @@ payload readers, `Var.integer`, `Var.floating`, and the wide `*_value`
 readers, are silent low-level decoders that return zero for a tag they do
 not handle.
 
-Assigning to `List`, `Map`, `Array`, `Symbol`, or a type with a declared
-`protocol Var(T)` conversion uses that type's exact reader. A wrong tag
-yields NULL. An alias of such a type,
-declared with `class` or `typedef`, uses the reader of its nearest ancestor
-that has one, and a destination spelled `struct T` or `union T` uses the
-reader of the typedef that names that aggregate. A `String` destination
-reads a `String` payload as itself,
-displays any other value through `.str()`, and reads `void` and `Null` as NULL.
+When you assign a `Var` to a `List`, `Map`, `Array`, `Symbol`, or a type
+with a declared `protocol Var(T)` conversion, the compiler selects that
+type's exact reader. If the tag does not match, you get NULL.
+
+For a `class` or `typedef` alias, the compiler selects the nearest ancestor
+that has a reader. For `struct T` or `union T`, it uses the reader of the
+typedef that names the aggregate.
+
+A `String` destination takes a `String` payload unchanged. Both `void` and
+`Null` convert to NULL. For any other value the compiler calls `.str()`.
+
 The explicit readers `.list()`, `.map()`, `.array()`, `.block()`, `.buffer()`,
 `.bytes()`, `.file()`, `.as_iter()`, and `.string()` extract their payload and
 raise `<no-convert>` for any other tag. Their `_payload` forms, such as
@@ -227,10 +231,11 @@ apply to `Var.equal`, `Var.fallback_equal`, `Var.same`, and the four
 comparison operations accepted by `Var.binary`. Display and readable output
 both spell the sentinel `void`.
 
-`void` is what you get from an out-of-range `Array` or `List` read and from
-a missing key in a plain `Map`. A `String` read out of range returns `-1`, a
-packed typed `Array` bracket is unchecked, and a typed `Map` raises
-`<bad-arg>` for a missing key:
+Reading past the end of an `Array` or `List`, or looking up a missing key in
+a plain `Map`, returns `void`. Check the collection type before relying on
+that result. An out-of-range `String` read returns `-1`. A packed typed
+`Array` has unchecked indexing. A typed `Map` raises `<bad-arg>` for a
+missing key.
 
 ```x2c
 List items = %(10 20 30);
@@ -244,8 +249,8 @@ printf("present=%d missing=%d\n", present is void, missing is void);
 present=0 missing=1
 ```
 
-A missing `Map` key reads the same way, but `Map` also offers a status-bearing
-form that keeps presence separate from the payload. Prefer it:
+For a plain `Map`, prefer the lookup that reports whether it found the key
+separately from the value it returns.
 
 ```x2c
 Map settings = {width: 80};
@@ -280,16 +285,16 @@ printf("null=%d void=%d truthy=%d len=%d\n",
 null=1 void=0 truthy=0 len=2
 ```
 
-In a condition, `Null` is false, and a truthiness test on `void` raises
-`<void-op>`. A [matching filtered `catch`](exceptions.md#catching-by-cause)
-receives that error; without one, the default abort terminates the program.
-Do not write `if (maybe_missing)` on a value that might be `void`. Test it
-with `Var.is_void`, or use the status-bearing API and never hold a `void`.
+In a condition, `Null` is false. Testing the truth of `void` raises
+`<void-op>`. You can handle that error with a [matching filtered
+`catch`](exceptions.md#catching-by-cause). Otherwise the program aborts by
+default.
 
-The representation of `void` and its exclusion from collections and iterators
-are consistent. Its meaning in a particular API can vary: missing,
-exhausted, or invalid. Read that API's description before interpreting the
-result.
+If `maybe_missing` could be `void`, test it with `Var.is_void` before using
+it in a condition. You can often avoid the sentinel altogether by calling a
+function that returns a separate status. Collections and iterators never
+carry `void` as a payload. Check the API description to see whether `void`
+means a missing value, an exhausted iterator, or an invalid result.
 
 ## Truthiness
 
@@ -314,12 +319,15 @@ no name
 name=ada
 ```
 
-False: numeric zero, `Symbol` zero, `Null` and null pointers, the canonical
-empty `String` and empty `List`, and empty `Array`, `Map`, `Block`, `Bytes`, or
-`Buffer` values. True: everything else nonzero or nonnull, including NaN and
-the infinities, which are numbers. A nonnull `Iter` is true even when it is
-exhausted. The condition tests the iterator pointer; it does not try to advance
-it.
+The following values are false in a condition.
+
+- Numeric zero, `Symbol` zero, `Null`, and null pointers.
+- The canonical empty `String` and empty `List`.
+- Empty `Array`, `Map`, `Block`, `Bytes`, and `Buffer` values.
+
+All other nonzero or nonnull values are true, including NaN and the
+infinities. Testing an `Iter` checks the pointer without advancing the
+iterator. A nonnull iterator is true even after you exhaust it.
 
 ## Arithmetic on Var
 
@@ -490,16 +498,14 @@ describes the supported operations and conversion rules.
 
 ## When to use Var
 
-Use `Var` when the dynamic type is part of the problem. Use a static type
-otherwise.
+Use `Var` when your program needs to handle different types at run time.
+Common examples include the following.
 
-Use `Var` when:
-
-- the value is heterogeneous: a `List` element, a `Map` key or value, or
-`Error` detail;
-- the tag itself is what your code inspects or reports;
-- you are crossing a boundary with no target type, such as a variadic call or
-  a generic callback signature.
+- A `List` element, a `Map` key or value, or the detail of an `Error`
+  can hold values of different types.
+- Your code inspects or reports the tag itself.
+- A variadic call or a generic callback has no specific target type
+  for the value.
 
 Prefer a plain C or runtime type when:
 

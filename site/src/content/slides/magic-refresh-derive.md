@@ -35,4 +35,4 @@ $derive(Person, <json>, <equal>, <repr>);
 ~}
 ```
 
-Use shipped macros without writing a generator. `$derive` works with value classes and ordinary struct typedefs. Point gets equality and representation from its class declaration; Person requests them explicitly. The generated operations preserve nested fields through Map and JSON conversions.
+A `class` declaration gives `Point` equality and a printable representation. For the ordinary struct `Person`, we ask `$derive` to generate both. The two calls to `equal` check that we recover the same name and coordinates after converting `Person` to a Map and back, then to JSON and back.

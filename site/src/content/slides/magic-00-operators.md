@@ -42,7 +42,4 @@ protocol Map(Set);
 ~}
 ```
 
-Existing collections do the storage work; the new type supplies the
-meaning. `Set.new` reuses `Map` storage. `Set.add` and `Set.mul` define union
-and intersection, and `protocol Map(Set)` connects them to `+` and `*`.
-The operators return new sets, leaving both inputs unchanged.
+`Set.new` stores the members of a set as keys in a Map. The declaration `protocol Map(Set)` connects `+` to `Set.add` for union and `*` to `Set.mul` for intersection. Both operations return a new set and leave the inputs unchanged.

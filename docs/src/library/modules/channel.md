@@ -16,19 +16,19 @@ Var transport and explicit storage handoff.
 | [`Channel.cleanup`](#Channel.cleanup) | Ends the owned lifetime when a managed local leaves its block. |
 | [`Channel.close`](#Channel.close) | Ends sends and wakes waiters; accepted messages remain available to drain. |
 | [`Channel.free`](#Channel.free) | Closes the `Channel` and destroys its storage scope. |
-| [`Channel.iter`](#Channel.iter) | Initializes a borrowed iterator that blocks for each received message. |
+| [`Channel.iter`](#Channel.iter) | Initializes a borrowed iterator that waits for each message. |
 | [`Channel.new`](#Channel.new) | Creates a Channel constrained to an exact Var tag, with capacity zero for rendezvous, a nonnegative integer for bounded buffering, or `<unbounded>`. |
 | [`Channel.receive`](#Channel.receive) | Receives one accepted Var. |
 | [`Channel.recv_case`](#Channel.recv_case) | Constructs a receive alternative for Channel.select. |
 | [`Channel.scope`](#Channel.scope) | Returns the Channel's own storage scope. |
 | [`Channel.select`](#Channel.select) | Commits one ready case and returns its index. |
-| [`Channel.send`](#Channel.send) | Sends non-void representation bits without changing referenced storage ownership. |
+| [`Channel.send`](#Channel.send) | Sends the bits of a non-void value without transferring ownership of any storage it references. |
 | [`Channel.send_case`](#Channel.send_case) | Constructs a borrowed send alternative for Channel.select. |
 | [`Channel.send_owned`](#Channel.send_owned) | Hands off an exclusively owned payload. |
 | [`Channel.send_owned_case`](#Channel.send_owned_case) | Constructs an ownership-transfer alternative for Channel.select. |
-| [`Channel.try_receive`](#Channel.try_receive) | Receives immediately. |
+| [`Channel.try_receive`](#Channel.try_receive) | Tries to receive a message without waiting. |
 | [`Channel.try_send`](#Channel.try_send) | Attempts a send immediately. |
-| [`Channel.try_send_owned`](#Channel.try_send_owned) | Attempts a transfer immediately. |
+| [`Channel.try_send_owned`](#Channel.try_send_owned) | Tries to send an owned payload without waiting. |
 | [`Channel.var`](#Channel.var) | Boxes the borrowed Channel handle without changing its lifetime. |
 | [`Var.channel`](#Var.channel) | Reads a Channel handle with its exact tag. |
 
@@ -72,9 +72,9 @@ Source: `lib/channel.x`
 
 `Iter Channel.iter(Channel c, Iter dest)`
 
-Initializes a borrowed iterator that blocks for each received message.
-Normal close and draining end iteration; cooperative stop raises instead.
-The Channel must outlive traversal.
+Initializes a borrowed iterator that waits for each message. Iteration ends
+when the Channel closes and all accepted messages have been read. A
+cooperative stop raises an error. The Channel must outlive traversal.
 
 Source: `lib/channel.x`
 
@@ -152,9 +152,10 @@ Source: `lib/channel.x`
 
 `void Channel.send(Channel c, Var value)`
 
-Sends non-void representation bits without changing referenced storage
-ownership. Waits for queue capacity or a rendezvous match. Acceptance
-commits under synchronization; later stop cannot retract that send.
+Sends the bits of a non-void value without transferring ownership of any
+storage it references. The call waits for queue space or a rendezvous
+match. The Channel commits the send under synchronization when it accepts
+the value. A later stop cannot retract the send.
 
 **Raises:** `<bad-arg>` for NULL, `<void-op>` for void, `<bad-types>` for a tag
 mismatch, `<bad-state>` for closure or cooperative stop, or `<alloc-fail>`
@@ -209,8 +210,10 @@ Source: `lib/channel.x`
 
 `Symbol Channel.try_receive(Channel c, Var &out)`
 
-Receives immediately. Returns data, empty or closed. An empty queue
-leaves out unchanged. A closed and drained queue sets out to void.
+Tries to receive a message without waiting. On `<data>`, `out` holds the
+received value. An empty open queue returns `<empty>` and leaves `out`
+unchanged. A closed and drained queue returns `<closed>` and sets `out` to
+`void`.
 
 Source: `lib/channel.x`
 
@@ -228,7 +231,8 @@ Source: `lib/channel.x`
 
 `int Channel.try_send_owned(Channel c, Var value)`
 
-Attempts a transfer immediately. A zero result preserves ownership.
+Tries to send an owned payload without waiting. A zero result preserves the
+sender's ownership.
 
 Source: `lib/channel.x`
 
@@ -258,7 +262,7 @@ Source: `lib/channel.x`
 
 | Type | Kind | Summary |
 | --- | --- | --- |
-| [`Channel`](#Channel) | struct | A synchronized non-void Var stream with explicitly managed payload lifetimes. |
+| [`Channel`](#Channel) | struct | A synchronized stream of non-void Var values with explicit payload lifetimes. |
 | [`ChannelCase`](#ChannelCase) | struct | One send or receive alternative. |
 
 <a id="Channel"></a>
@@ -266,11 +270,12 @@ Source: `lib/channel.x`
 
 `typedef struct Channel *Channel`
 
-A synchronized non-void Var stream with explicitly managed payload
-lifetimes. Ordinary send copies bits without ownership changes;
-send_owned explicitly hands off a detached, exclusively owned storage
-subtree. Close ends sends and lets accepted values drain. Every user
-and waiter must finish before the Channel's storage scope is destroyed.
+A synchronized stream of non-void Var values with explicit payload
+lifetimes. Ordinary sends copy the bits and leave ownership unchanged. A
+`send_owned` call transfers a detached storage subtree that the sender owns
+exclusively. Closing the Channel stops further sends. Receivers can still
+drain accepted messages. Wait for all users and waiters to finish before
+destroying the Channel's storage scope.
 
 Source: `lib/channel.x`
 

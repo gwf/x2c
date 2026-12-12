@@ -45,6 +45,4 @@ List simplify(List node) {
 ~}
 ```
 
-`match` selects nested List structures and binds their parts. Templates rebuild the result: `$` inserts a value and `@` splices a sequence.
-
-This small simplifier combines pattern matching and reconstruction without manually indexing every node.
+The first pattern matches an `if` with a negated condition. It binds the condition and both branches to names. We can now drop the negation and swap the branches. In the new List, `$` inserts a single value and `@` splices in a sequence.

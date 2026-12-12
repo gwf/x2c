@@ -6,7 +6,7 @@ import { sitePath } from "../../../site-config.mjs";
 
 const demos = [
   { route: "gallery", image: "gallery.png", title: "Component gallery",
-    description: "Every x2cui component page running live, beside the x2c that draws it." },
+    description: "Try each x2cui component alongside the x2c code that draws it." },
   { route: "stress", image: "stress.png", title: "Drawing stress test",
     description: "Adjust the number of items and compare frame times as the scene redraws.",
     source: "https://github.com/gwf/x2c/blob/main/packages/x2cui/examples/stress.x" },
@@ -24,8 +24,8 @@ const demos = [
   <SiteHeader slot="header" />
   <section class="demos">
     <h1>Interactive demos</h1>
-    <p>These programs compile from the same x2c sources for native and browser
-      builds. The WebAssembly builds use 64-bit memory (Memory64),
+    <p>We build each native app and its browser version from the same x2c
+      source code. The WebAssembly builds use 64-bit memory (Memory64),
       JavaScript Promise Integration (JSPI), and WebGL 2 for drawing.</p>
     <div class="demo-grid">
       {demos.map(demo => (

@@ -33,7 +33,7 @@ Guide: [Commands and Files](../../guide/scripting.md)
 | [`File.printf`](#File.printf) | Formats values into `file`. |
 | [`File.puts`](#File.puts) | Writes a NUL-terminated C string. |
 | [`File.read_into`](#File.read_into) | Reads the remaining stream bytes into caller-owned storage. |
-| [`File.readline_buffer`](#File.readline_buffer) | Reads one line into caller-owned `Buffer` storage without interning. |
+| [`File.readline_buffer`](#File.readline_buffer) | Reads one line into a caller-owned `Buffer` without interning it. |
 | [`File.readline_into`](#File.readline_into) | Reads one raw line into caller-owned byte storage. |
 | [`File.rewind`](#File.rewind) | Calls C's `rewind` on the `File`. |
 | [`File.seek`](#File.seek) | Calls C's `fseek` on the `File`. |
@@ -201,12 +201,12 @@ Source: `lib/file.x`
 
 `FileReadStatus File.read_into(File f, Block dest)`
 
-Reads the remaining stream bytes into caller-owned storage.
-Valid inputs clear `dest` first. Returns `<data>` when bytes were read or
-`<eof>` at clean EOF. `Null` inputs or a `Block` width other than one
-report `<error>` without raising and leave a nonnull `dest`
-unchanged; a read failure transfers instead, leaving its partial bytes in
-`dest`.
+Reads the remaining stream bytes into caller-owned storage. With valid
+inputs, the call clears `dest` before reading. It returns `<data>` if it
+read any bytes or `<eof>` at clean EOF. If either input is `Null` or the
+`Block` width differs from one, the call returns `<error>` without raising
+and leaves a nonnull `dest` unchanged. A read failure transfers control and
+leaves any bytes already read in `dest`.
 
 **Raises:** `<io-fail>` on a stream read error, or the cause reported by
 `Block.append` when the destination cannot grow.
@@ -218,12 +218,12 @@ Source: `lib/file.x`
 
 `FileReadStatus File.readline_buffer(File f, Buffer dest)`
 
-Reads one line into caller-owned `Buffer` storage without interning.
-Valid inputs clear `dest`, then include the newline when one is read.
-Returns `<data>` when bytes were read or `<eof>` at clean EOF. Null
-inputs report `<error>` without raising and leave a nonnull `dest`
-unchanged; a read failure transfers instead, leaving its partial bytes
-in `dest`.
+Reads one line into a caller-owned `Buffer` without interning it. With
+valid inputs, the call clears `dest` before reading and keeps the newline
+if present. It returns `<data>` if it read any bytes or `<eof>` at clean
+EOF. If either input is null, the call returns `<error>` without raising
+and leaves a nonnull `dest` unchanged. A read failure transfers control and
+leaves any bytes already read in `dest`.
 
 **Raises:** `<bad-arg>` on an embedded NUL, `<io-fail>` on a stream read
 error, or `<size-limit>` or `<alloc-fail>` when `dest` cannot grow.
@@ -235,12 +235,12 @@ Source: `lib/file.x`
 
 `FileReadStatus File.readline_into(File f, Block dest)`
 
-Reads one raw line into caller-owned byte storage.
-Valid inputs clear `dest`, then include the newline when one is read.
-Returns `<data>` when bytes were read or `<eof>` at clean EOF.
-`Null` inputs or a `Block` width other than one report `<error>` without
-raising and leave a nonnull `dest` unchanged; a read failure transfers
-instead, leaving its partial bytes in `dest`.
+Reads one raw line into caller-owned byte storage. With valid inputs, the
+call clears `dest` before reading and keeps the newline if present. It
+returns `<data>` if it read any bytes or `<eof>` at clean EOF. If either
+input is `Null` or the `Block` width differs from one, the call returns
+`<error>` without raising and leaves a nonnull `dest` unchanged. A read
+failure transfers control and leaves any bytes already read in `dest`.
 
 **Raises:** `<io-fail>` on a stream read error, or `<size-limit>` or
 `<alloc-fail>` when the destination cannot grow.
@@ -326,7 +326,7 @@ Source: `lib/file.x`
 | [`File.fdopen`](#File.fdopen) | Wraps an open file descriptor in a `File` stream. |
 | [`File.getpos`](#File.getpos) | Calls C's `fgetpos` on the `File`. |
 | [`File.gets`](#File.gets) | Reads a native line into `str` and returns `str`, or NULL at EOF or error. |
-| [`File.getw`](#File.getw) | Reads and returns one native `int`, or EOF when a full word is unavailable. |
+| [`File.getw`](#File.getw) | Reads one native `int`, or returns EOF if a full word is unavailable. |
 | [`File.hash`](#File.hash) | Returns a handle-identity hash consistent with `File.equal`. |
 | [`File.path_error`](#File.path_error) | Raises `<not-found>` when `error` is `ENOENT` and `<io-fail>` otherwise, with `operation`, `path`, and `errno` details. |
 | [`File.pclose`](#File.pclose) | Calls C's `pclose` on the `File`. |
@@ -413,9 +413,9 @@ Source: `lib/file.x`
 
 `inline int File.getw(File file)`
 
-Reads and returns one native `int`, or EOF when a full word is unavailable.
-A stored value equal to EOF is indistinguishable from the sentinel without
-inspecting the stream indicators.
+Reads one native `int`, or returns EOF if a full word is unavailable. If
+the stored value can equal EOF, check the stream indicators to distinguish
+that value from the sentinel.
 
 Source: `lib/file.x`
 

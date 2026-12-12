@@ -34,9 +34,7 @@ Lisp.eval_file(lisp, strategy);
 square = lisp.eval(%(choose-move));
 ```
 
-The binding decorator exposes `empty?` and `wins?` to Lisp.
-`wins?` tries a move and restores the square afterward, so the script
-can ask about the native board without keeping a second copy.
+The binding decorator makes `empty?` and `wins?` available in Lisp. To test a move, `wins?` plays it on the native board, checks for a win, and restores the square.
 
 <section class="code-note" data-code-line="18">
 

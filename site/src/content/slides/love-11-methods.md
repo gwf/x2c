@@ -34,7 +34,4 @@ void Point.move(Point point, int dx, int dy) {
 ~}
 ```
 
-`Point.new` and `Point.move` give a user-defined type the same calling
-style as the built-ins. Type-qualified names let other types define their
-own methods without collisions. Dot notation works for both fields and
-method calls; the compiler supplies the receiver argument.
+Several types can have a `new` method. Write `Point.new(1, 2)` to say which one you want. In `point.move(3, 4)`, the compiler uses the type of `point` to find `Point.move` and passes `point` as its first argument.

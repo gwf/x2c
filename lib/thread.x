@@ -11,19 +11,22 @@
 
 #include "common.x"
 
-/** Computes a result from borrowed start-input bytes, valid during the call.
-    The return copies bits without exporting or transferring storage. Preserve
-    output explicitly before callback exit; temporary storage is then freed.
+/** Computes a result from borrowed input bytes valid for the duration of the
+    call.
+    Returning a result copies its bits without exporting or transferring
+    storage. Preserve any referenced output before returning because temporary
+    storage is then freed.
     Workers start in the shared canonical pool. Explicit private pools retain
-    their own lifetime rules. An escaping Error becomes join-fail at join;
-    policies that resume still resume inside the callback.
+    their own lifetime rules. An Error that escapes the callback becomes
+    join-fail at join. Resumable policies still resume inside the callback.
 */
 typedef Var (*ThreadFn)(const void *input, size_t input_size);
 
-/** Computes a result from borrowed Var input. Thread.start copies the return
-    bits; retained storage must already outlive callback exit. ParallelMap
-    instead keeps callback storage alive through its reducer, which explicitly
-    transfers anything it retains. Input storage stays live through use.
+/** Computes a result from a borrowed Var.
+    Keep input storage alive throughout its use. Thread.start copies the return
+    bits, so any storage you retain must outlive the callback. ParallelMap
+    keeps callback storage alive through the reducer. The reducer must
+    explicitly transfer anything it retains.
 */
 typedef Var (*ThreadValueFn)(Var input);
 
@@ -167,13 +170,14 @@ Thread Thread.start_raw(
   return _start(function, input, input_size, NULL, 0);
 }
 
-/** Starts one worker whose return value is exported out of its callback
-    `Context` before worker cleanup, and into the joiner's active `Scope` on
-    `Thread.join` or `Thread.finish_any`.
-    Input bytes are copied as in `Thread.start_raw`. Export runs on the worker
-    thread before unexported temporaries are reclaimed; `<bad-types>` or
-    allocation failure during export surfaces as `<join-fail>` at join.
-    `void` returns `void`. Discarded joins reclaim the exported result.
+/** Starts a worker that exports its result before callback storage is
+    reclaimed.
+    Input bytes are copied as in `Thread.start_raw`. The worker exports the
+    result from the callback's `Context` before cleanup. A subsequent
+    `Thread.join` or `Thread.finish_any` transfers it into the joining thread's
+    active `Scope`. If export raises `<bad-types>` or allocation fails during
+    export, the join raises `<join-fail>`. A `void` result stays `void`.
+    Discarding the result at join reclaims the exported storage.
     Raises: the same causes as `Thread.start_raw`.
 */
 Thread Thread.start_raw_exported(
@@ -195,13 +199,14 @@ Thread Thread.start(ThreadValueFn function, Var value) {
   return _start_value(function, value, NULL, NULL, 0);
 }
 
-/** Starts one Var-to-Var worker whose return value is exported out of its
-    callback `Context` before worker cleanup, and into the joiner's active
-    `Scope` on `Thread.join` or `Thread.finish_any`.
-    Input borrowing and callback rules follow `Thread.start`. Mutable result
-    graphs, built-in containers, packed containers, wide boxed numbers, and
-    custom classes with `export_context` survive worker exit automatically;
-    unsupported values surface as `<join-fail>` at join.
+/** Starts a Var-to-Var worker that exports its result before cleanup.
+    Input borrowing and callback rules follow `Thread.start`. The worker
+    exports its result from the callback's `Context`. A subsequent
+    `Thread.join` or `Thread.finish_any` transfers it into the joining thread's
+    active `Scope`.
+    Mutable result graphs, built-in containers, packed containers, wide boxed
+    numbers, and custom classes with `export_context` survive worker exit
+    automatically. For an unsupported value, the join raises `<join-fail>`.
     Raises: `<bad-arg>` for a null callback, or `Thread.start_raw` causes.
 */
 Thread Thread.start_exported(ThreadValueFn function, Var value) {
@@ -268,17 +273,19 @@ Var Thread.finish_any(Array pending) {
   return worker.join();
 }
 
-/** Waits for a finished worker, removes its handle from `pending`, and
-    returns it.
-    A null or empty Array returns NULL. If several workers have finished, the
-    first in current Array order wins; completion chronology is not recorded.
-    A failed worker is also ready. This does not join, export results, or free
-    the handle: the caller must still call `Thread.join` and `Thread.free`.
-    `join` reports worker errors as usual.
-    Entries must be unique, valid Thread handles. The caller exclusively owns
-    this Array and its handles throughout the wait; concurrent mutation,
-    joining, or freeing is unsupported. A returned unjoined handle may be
-    added again and selected again. Freed handles must never be supplied.
+/** Waits for a finished worker, removes its handle from `pending`, and returns
+    it.
+    A null or empty Array returns NULL. A failed worker counts as finished. If
+    several workers have finished, the call selects the first in current Array
+    order. The runtime does not record completion order.
+    This call leaves the worker unjoined and its result unexported. You must
+    still call `Thread.join` and `Thread.free`. The `join` operation reports
+    worker errors as usual.
+
+    Supply unique, valid Thread handles. You must own the Array and its handles
+    exclusively throughout the wait. Concurrent mutation, joining, and freeing
+    are unsupported. You can add an unjoined handle back to the Array and
+    select it again. Never supply a freed handle.
     Raises: `<bad-arg>` for a null entry, or `<bad-state>` for a joining or
     joined entry. Native completion synchronization failure aborts.
 */

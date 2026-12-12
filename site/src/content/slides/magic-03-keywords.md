@@ -31,6 +31,6 @@ keyword with_lock $control.with_lock;
 ~}
 ```
 
-Turn locking and cleanup into a statement. The decorator introduces the held lock and its deferred release, so the body can concentrate on the operation being protected.
+By the time the `catch` block runs, the mutex is already unlocked. The decorator locks it before executing the body and uses `defer` to release it on every exit.
 
-`keyword` gives a macro an ordinary word spelling. This is, in fact, how some of the built-ins of the language are implemented. The compiler prelude defines `class` and `foreach` through keyword aliases backed by compiler helpers. Your program can use the same mechanism.
+The `keyword` declaration lets you write `with_lock` in place of the macro name. The prelude uses the same mechanism, with help from the compiler, to define `class` and `foreach`.

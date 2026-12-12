@@ -71,11 +71,11 @@ Buffer String.write_repr(String str, Buffer out) {
 
 // reading escapes
 
-/** Parses one leading single-quoted escaped or literal byte, or returns -1.
-    The opening quote, one decoded byte, and a closing quote are required.
-    Text after that closing quote is ignored. A decoded NUL is returned as
-    zero; malformed and null input returns -1, as does an octal escape above
-    `\377`, which does not fit a byte.
+/** Parses a single-quoted byte at the start of the input. The quotes must
+    enclose one literal or escaped byte. The parser ignores text after the
+    closing quote and returns zero for a decoded NUL. It returns -1 for null or
+    malformed input, including an octal escape above `\377` that does not fit
+    in a byte.
 */
 meta native int String.parse_char(String str) {
   if (!str) return -1;

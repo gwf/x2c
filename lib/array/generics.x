@@ -561,12 +561,12 @@ macro Unit $array.search(Type $array, Type $element, Literal $owner,
   int $array.count($array, $element);
   int $array.equal($array, $array);
 
-  /** Returns the first index whose element is `==` to `value`, or -1.
-      On a boxed `Array`, `==` compares two numbers as their native values
-      do in C, so `1`, `1.0`, and `1L` match; `Map` keys and `List.unique`
-      compare with `Var.equal` instead, which keeps those types apart. A
-      packed element uses its own type's `==`. A null array returns -1; the
-      scan is linear and preserves source order.
+  /** Returns the first index where an element equals `value` under `==`, or -1
+      if none matches. A null array also returns -1. The scan is linear and
+      follows source order. For a boxed `Array`, `==` compares numbers as C
+      compares their native values, so `1`, `1.0`, and `1L` match. For `Map`
+      keys and `List.unique`, `Var.equal` distinguishes all three types. Packed
+      elements use their own type's `==` operator.
       Raises: `<size-limit>` when the length exceeds the integer index domain.
   */
   int $array.index($array array, $element value) {
@@ -609,10 +609,11 @@ macro Unit $array.find(Type $array) {
   Var $array.find($array, Func);
   Iter $array.iter($array, Iter);
 
-  /** Returns the first element accepted by `pred`'s ordinary `Var` truth,
-      or `void` when absent. A null or empty array returns `void` without
-      invoking or checking `pred`. Elements are boxed as in iteration; the
-      array and its storage are unchanged.
+  /** Returns the first element for which `pred` yields a true value, or `void`
+      if none matches. The test uses ordinary `Var` truthiness. For a null or
+      empty array, the call returns `void` without invoking or checking `pred`.
+      It boxes elements as in iteration and leaves the array and its storage
+      unchanged.
       Raises: `<bad-arg>` from `Func.apply` for a null `pred` on a nonempty
       array, or any cause from boxing, `pred`, or its result's truth
       operation.

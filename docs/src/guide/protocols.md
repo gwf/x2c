@@ -1,14 +1,13 @@
 # Protocols
 
-A protocol is a compile-time relationship that lets several concrete types
-answer the same method calls and operators. Use one when values of different
-types should work with the same operations, such as `str` or indexing on a
-`Var`.
+Use a protocol when several types should support the same methods or
+operators. For example, you can let a caller use `str` or indexing on a
+`Var` that holds a value of your type.
 
-A protocol declares methods that other concrete types can adopt. Its *base*
-is the type that declares those methods; a *participant* is a type that
-explicitly adopts them. The compiler selects each participant method or
-adapts a base method by converting its arguments and result.
+The *base* type declares the protocol's methods. A type that explicitly
+adopts the protocol is a *participant*. At compile time, the compiler
+selects a method for each operation. It can use a participant's method
+directly or adapt a base method by converting its arguments and result.
 
 [`Cleanup(T)`](system-macros.md#clean-up-an-initialized-local) declares
 `void T.cleanup(T)` for explicitly owned locals. Classes select their defaults
@@ -86,11 +85,13 @@ protocol Var(Row) as List;
 conversions to and from `Var`. Compatible `List` methods satisfy `Var(Row)`
 directly, without forwarding methods on `Row`.
 
-Boxed values still carry `<list>` and use `List`'s descriptor for dynamic
-calls; no `Row` descriptor is registered. Consequently, `value is Row` and
-`value is List` mean the same thing. This is a compile-time distinction, not
-a new runtime class. The type after `as` must already have a fixed `Var` tag,
-as `List`, `int`, and `void *` do.
+The compiler distinguishes `Row` from `List`, but both types have the tag
+`<list>` when boxed. Dynamic calls use the `List` descriptor. The runtime
+registers no separate descriptor for `Row`, so `value is Row` and `value is
+List` test the same thing.
+
+The type after `as` must already have a fixed `Var` tag. Examples include
+`List`, `int`, and `void *`.
 
 A distinct runtime class whose type name does not encode the desired tag can
 name a shorter custom tag:
@@ -146,12 +147,16 @@ gives the [linkage and visibility rules](../reference/language.md#protocols).
 
 ## Conversions
 
-An adoption needs only the conversions that its generated adapters use. Name
-the forward conversion `Base P.base(P)` and the reverse `P Base.p(Base)`. The
-forward conversion must accept every participant value. The reverse may fail
-for a base value that holds no `P`. `Var(T)` descriptor thunks, the
-generated descriptor entries that call `T`'s methods, both unbox arguments
-and box results, so most object participants need both:
+For a participant `P`, supply only the conversions the generated adapters
+use.
+
+- `Base P.base(P)` converts every participant value to the base type.
+- `P Base.p(Base)` converts in the other direction. This conversion may
+  fail when the base value holds no `P`.
+
+Most object types that adopt `Var(T)` need both conversions. The compiler
+generates functions called thunks for the descriptor. They unbox the
+arguments, call the methods of `T`, and box the results.
 
 ```x2c
 ~typedef struct Vec *Vec;
@@ -339,10 +344,10 @@ int main(void) {
 }
 ```
 
-`bytes.truth()` and truth punctuation select the same ordinary `Block.truth`
-semantics. A scalar that adopts `Var(T)` without implementing truth or
-equality gains no static method, so its native punctuation is not replaced by
-`Var.fallback_truth` or `Var.fallback_equal`.
+Both `bytes.truth()` and a condition that tests `bytes` use `Block.truth`.
+For a scalar that adopts `Var(T)` without implementing truth or equality,
+the compiler keeps the native tests. It does not substitute
+`Var.fallback_truth` or `Var.fallback_equal` for missing static methods.
 
 ## Native protocols
 

@@ -26,4 +26,4 @@ int answer(void) => 42;
 ~}
 ```
 
-A decorator is a macro that receives the declaration, statement, or expression that follows it. Here it adds tracing around a function body. The function keeps its ordinary calling interface while the transformation supplies the repeated entry and exit work.
+A decorator is a macro that takes the declaration, statement, or expression that follows it. Put `$trace()` before the definition of `answer` and every call prints a message on entry and another on exit. You still call `answer()` the same way.

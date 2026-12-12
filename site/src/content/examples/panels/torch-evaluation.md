@@ -25,16 +25,8 @@ static double _accuracy(Module model, Tensor images, Tensor targets) {
 }
 ```
 
-Evaluation runs all 10,000 test images through the trained model. `argmax`
-selects the digit with the highest score; `eq` compares it with the label,
-and `sum` counts the correct answers. Accuracy is that count divided by the
-number of images.
+For each of the 10,000 test images, `argmax` picks the digit with the highest score. We compare each prediction with the correct label using `eq`, count the matches with `sum`, and divide by 10,000 to get the accuracy.
 
-`Torch.no_grad()` disables gradient recording for this scope. There are no
-weight updates during evaluation. Processing 1,000 images at a time also
-bounds the temporary tensors instead of holding every result at once.
+We evaluate 1,000 images at a time. Each pass through the loop releases the temporary tensors for that batch. The weights stay fixed throughout the test.
 
-The nested scopes release each batch's tensors when its iteration finishes.
-The outer scope restores gradient recording when the function returns.
-`eval()` and `train()` select the module's evaluation and training modes;
-those matter when experimenting with layers such as dropout.
+`Torch.no_grad()` turns off gradient recording until the function returns. The calls to `eval()` and `train()` select the module's evaluation and training modes. The distinction matters for layers such as dropout, which behave differently in the two modes.

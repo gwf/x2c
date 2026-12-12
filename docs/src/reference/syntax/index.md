@@ -1,10 +1,10 @@
 # Syntax Specifications
 
-x2c's syntax is specified here as a token grammar plus lexical transition
-rules that describe the parser. The specification data in `etc/syntax/` is
-written by hand, so it may lag behind the parser; the compiler is
-authoritative. The [language reference](../language.md) supplies the
-meaning and constraints of the forms.
+The token grammar and lexical transition rules describe how the compiler
+parses x2c. Maintainers write the specification data in `etc/syntax/` by
+hand, so it may lag behind the parser. The compiler is authoritative. The
+[language reference](../language.md) defines the meaning and constraints of
+each form.
 
 - [Source grammar](grammar.md): EBNF, precedence, contextual decisions, and
   macro extension contracts. The [EBNF file](x2c.ebnf) is the same grammar
@@ -16,10 +16,10 @@ meaning and constraints of the forms.
   grouped for onboarding and linked to the specification data.
 
 The grammar describes source after tokenization and indentation rewriting.
-It is not a claim that a context-free recognizer can decide whether an x2c
-program is valid. Names, types, macro signatures, and preprocessor state
-participate in parsing. The grammar marks these dependencies as external
-recognizers.
+Parsing also depends on names, types, macro signatures, and preprocessor
+state. The grammar marks these dependencies as external recognizers. A
+context-free reading of the grammar alone cannot establish that a program is
+valid.
 
 The [AST grammar](../../internals/ast-grammar.md) separately documents the
 canonical List forms, their fields, and their compiler stages.

@@ -27,8 +27,8 @@ Its operations run at runtime and at compile time.
 | [`Type.canonicalize`](#Type.canonicalize) | Removes non-typedef storage classes, `inline`, type qualifiers, and unqualified-value projections from `type`, retaining typedef identity. |
 | [`Type.declared`](#Type.declared) | Returns the stored declaration `Type` after removing non-typedef storage classes and `inline`. |
 | [`Type.dereference`](#Type.dereference) | Removes one outer pointer-like or array modifier, or returns `NULL`. |
-| [`Type.discards_qualifiers`](#Type.discards_qualifiers) | Returns whether handing a `source` value to a `target` declaration would silently drop a qualifier the target does not keep. |
-| [`Type.function_parts`](#Type.function_parts) | Splits a direct or pointer function `type` into its fixed `params`, which are `NULL` for `(void)`, and its `return_type` when one is asked for. |
+| [`Type.discards_qualifiers`](#Type.discards_qualifiers) | Reports whether assigning a `source` value to a `target` declaration would discard a qualifier. |
+| [`Type.function_parts`](#Type.function_parts) | Extracts the fixed parameters and, on request, the return type from a function type or pointer to a function. |
 | [`Type.integer_literal_magnitude`](#Type.integer_literal_magnitude) | Reads an integer literal of `type` spelled in digits, with any suffix, into `value`. |
 | [`Type.is_aggregate`](#Type.is_aggregate) | Returns whether `type` is any struct or union shape. |
 | [`Type.is_aggregate_tag`](#Type.is_aggregate_tag) | Returns whether `t` is a body-free struct or union tag reference. |
@@ -59,11 +59,11 @@ Its operations run at runtime and at compile time.
 | [`Type.promote`](#Type.promote) | Applies integer promotion to `type`. |
 | [`Type.qualify`](#Type.qualify) | Applies `source`'s outer qualifiers to `type`. |
 | [`Type.reference`](#Type.reference) | Returns the pointer `Type` formed by prefixing `type` with `*`. |
-| [`Type.rest_container`](#Type.rest_container) | Returns the container Type, `("List")` or `("Map")`, that a rest parameter packs its arguments into, or NULL for any other parameter. |
-| [`Type.rest_index`](#Type.rest_index) | Returns the fixed prefix length, or -1 for a callable without a rest parameter. |
+| [`Type.rest_container`](#Type.rest_container) | Returns the container Type for a rest parameter, or NULL for any other parameter. |
+| [`Type.rest_index`](#Type.rest_index) | Returns the number of parameters before the rest parameter, or -1 if there is no rest parameter. |
 | [`Type.scalar`](#Type.scalar) | Returns the normalized builtin scalar spelling, or `NULL` when `t` is not one valid scalar combination. |
 | [`Type.scalar_tag`](#Type.scalar_tag) | Returns the fixed `Var` numeric tag for `type`, or zero when none exists. |
-| [`Type.spelling`](#Type.spelling) | Returns `type` as a declaration spells it without a name, such as `int *`, `struct S`, or `int (*)(int, char *)`, or its `repr` when part of it has no source spelling. |
+| [`Type.spelling`](#Type.spelling) | Returns the spelling of `type` in a declaration without a name. |
 | [`Type.tag`](#Type.tag) | Returns the one-element tag `List` of an enum, struct, or union `Type`. |
 | [`Type.var_numeric_extractor`](#Type.var_numeric_extractor) | Returns the numeric `Var` reader for `type`, or `NULL` when unsupported. |
 | [`Type.var_numeric_update_helper`](#Type.var_numeric_update_helper) | Returns the native numeric update helper for `type`, or `NULL` when the scalar has no registered update helper. |
@@ -196,13 +196,13 @@ Source: `lib/type.x`
 
 `int Type.discards_qualifiers(Type source, Type target)`
 
-Returns whether handing a `source` value to a `target` declaration would
-silently drop a qualifier the target does not keep. The leading
-qualifiers of each type describe the copied value, not what it points
-at, so only the deeper levels are compared. Callers use this where the
-two types are otherwise the same, or where one points at `void`, which
-has no deeper levels to compare; a conversion through a converter
-function copies instead of aliasing.
+Reports whether assigning a `source` value to a `target` declaration would
+discard a qualifier.
+The leading qualifiers describe the value being copied, so the comparison
+starts at the next level. Use this check when the two types are otherwise
+the same or one points to `void`. There are no deeper levels to compare
+beyond `void`. A conversion through a converter function copies the value
+without aliasing it.
 
 Source: `lib/type.x`
 
@@ -211,9 +211,11 @@ Source: `lib/type.x`
 
 `int Type.function_parts(Type type, List &params, Type &?return_type)`
 
-Splits a direct or pointer function `type` into its fixed `params`,
-which are `NULL` for `(void)`, and its `return_type` when one is asked
-for. Returns 0 and leaves both unchanged when `type` is not a function.
+Extracts the fixed parameters and, on request, the return type from a
+function type or pointer to a function.
+For `(void)`, `params` is `NULL`. The call writes `return_type` only if
+requested. If `type` describes neither a function nor a function pointer,
+the call returns 0 and leaves both outputs unchanged.
 
 Source: `lib/type.x`
 
@@ -502,10 +504,11 @@ Source: `lib/type.x`
 
 `Type Type.rest_container(Type type)`
 
-Returns the container Type, `("List")` or `("Map")`, that a rest
-parameter packs its arguments into, or NULL for any other parameter.
-`List @name` has the Type `(.... "List")` and `Map @name` has
-`(.... "Map")`.
+Returns the container Type for a rest parameter, or NULL for any other
+parameter.
+For `List @name`, the parameter Type is `(.... "List")` and the container
+is `("List")`. For `Map @name`, the parameter Type is `(.... "Map")` and
+the container is `("Map")`.
 
 Source: `lib/type.x`
 
@@ -514,8 +517,8 @@ Source: `lib/type.x`
 
 `int Type.rest_index(Type type)`
 
-Returns the fixed prefix length, or -1 for a callable without a rest
-parameter.
+Returns the number of parameters before the rest parameter, or -1 if there
+is no rest parameter.
 
 Source: `lib/type.x`
 
@@ -544,9 +547,10 @@ Source: `lib/type.x`
 
 `String Type.spelling(Type type)`
 
-Returns `type` as a declaration spells it without a name, such as
-`int *`, `struct S`, or `int (*)(int, char *)`, or its `repr` when part
-of it has no source spelling. Storage classes and `inline` are omitted.
+Returns the spelling of `type` in a declaration without a name.
+Examples include `int *`, `struct S`, and `int (*)(int, char *)`. The
+spelling omits storage classes and `inline`. If any part of the type has no
+source spelling, the result is its `repr`.
 
 Source: `lib/type.x`
 

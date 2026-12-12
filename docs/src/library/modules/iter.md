@@ -19,12 +19,12 @@ Single-pass pull iterators.
 | [`Iter.chain`](#Iter.chain) | Returns a lazy iterator over `first` followed by `second`. |
 | [`Iter.count`](#Iter.count) | Returns the number of remaining elements, consuming `iter`. |
 | [`Iter.enumerate`](#Iter.enumerate) | Returns a lazy iterator over `(index value)` `List`s starting at `start`. |
-| [`Iter.filter`](#Iter.filter) | Returns a lazy iterator over elements accepted by `func`'s `Var` truthiness. |
+| [`Iter.filter`](#Iter.filter) | Returns a lazy iterator that yields elements for which `func` returns a true value. |
 | [`Iter.find`](#Iter.find) | Returns the first element accepted by `pred`'s `Var` truthiness, else `void`. |
 | [`Iter.foldl`](#Iter.foldl) | Folds `fn` over `iter` from `seed`, left to right, and returns the final accumulator. |
 | [`Iter.head`](#Iter.head) | Returns a lazy iterator over at most `count` leading source values. |
 | [`Iter.iter`](#Iter.iter) | Returns `iter` unchanged as its own iterator. |
-| [`Iter.map`](#Iter.map) | Returns a lazy iterator over `func` applied to each element of `iter`. |
+| [`Iter.map`](#Iter.map) | Returns a lazy iterator that applies `func` to each element of `iter`. |
 | [`Iter.map2`](#Iter.map2) | Returns a lazy iterator over `fn(left, right)`, requiring `fn`. |
 | [`Iter.max`](#Iter.max) | Returns the largest remaining element, or `void` when there is none. |
 | [`Iter.min`](#Iter.min) | Returns the smallest remaining element, or `void` when there is none. |
@@ -33,7 +33,7 @@ Single-pass pull iterators.
 | [`Iter.repeat`](#Iter.repeat) | Returns a lazy iterator that yields `value` at most `count` times. |
 | [`Iter.scan`](#Iter.scan) | Returns a lazy iterator over every new accumulator of `fn`. |
 | [`Iter.sum`](#Iter.sum) | Returns the sum of the remaining elements, consuming `iter`. |
-| [`Iter.try_next`](#Iter.try_next) | Advances `iter`, writing the next element through `out`. |
+| [`Iter.try_next`](#Iter.try_next) | Writes the next element through `out` and returns nonzero on success. |
 | [`Iter.unique`](#Iter.unique) | Returns a lazy iterator that yields the first occurrence of each value. |
 | [`Iter.zip`](#Iter.zip) | Returns a lazy iterator over canonical `(left right)` `List`s. |
 | [`Iter.zip_with`](#Iter.zip_with) | Returns a lazy iterator over `fn(left, right)`, applied pairwise. |
@@ -142,17 +142,15 @@ Source: `lib/iter.x`
 
 `meta native Iter Iter.filter(Iter iter, Func func, Iter dest)`
 
-Returns a lazy iterator over elements accepted by `func`'s `Var`
-truthiness. The iterator stores the predicate handle in `dest`. The
-caller supplies no separate iterator state. Pulling skips rejected
-elements, so one request can consume several source values.
-
-Elements are passed as values. Both `iter` and its storage, `dest`, and any
-dynamic or captured `func` must remain valid while the result is used.
-
-A null `dest` returns NULL. A null `func` raises `<bad-arg>` on the
-first invocation, after the source element has been consumed.
-An empty source does not invoke or check `func`.
+Returns a lazy iterator that yields elements for which `func` returns a
+true value. The test uses ordinary `Var` truthiness. Each pull skips
+rejected elements, so one pull may consume several source values. Elements
+are passed by value. The iterator stores the predicate handle in `dest`.
+You need no separate iterator state. Keep `iter`, its storage, `dest`, and
+any dynamic or captured `func` valid while using the result. A null `dest`
+returns NULL. A null `func` raises `<bad-arg>` on the first invocation,
+after the source element has been consumed. An empty source never invokes
+or checks `func`.
 
 **Raises:** whatever the source, `Func.apply`, or `func` raises while pulling.
 
@@ -222,14 +220,13 @@ Source: `lib/iter.x`
 
 `meta native Iter Iter.map(Iter iter, Func func, Iter dest)`
 
-Returns a lazy iterator over `func` applied to each element of `iter`.
-`dest` is caller-owned `struct Iter` storage. It and the source iterator's
-storage, plus any dynamic or captured `func`, must remain valid while the
-result is used. Elements are passed as values. Nothing runs until an
-element is pulled, and each pull travels back up the chain for exactly one
-element per stage, so taking two elements from a map over a range calls
-`func` twice. A null `func` raises `<bad-arg>` on the first invocation,
-after the source element has been consumed.
+Returns a lazy iterator that applies `func` to each element of `iter`. The
+caller supplies `struct Iter` storage in `dest`. Keep it, the source
+iterator's storage, and any dynamic or captured `func` valid while using
+the result. Each pull takes one element per stage and passes the element by
+value. Until the first pull, nothing runs. Taking two elements from a map
+over a range calls `func` twice. A null `func` raises `<bad-arg>` on the
+first invocation, after the source element has been consumed.
 
 ```x2c
 ~static Var _square(Var value) {
@@ -406,11 +403,10 @@ Source: `lib/iter.x`
 
 `int Iter.try_next(Iter iter, Var &?out)`
 
-Advances `iter`, writing the next element through `out`.
-Returns nonzero when it produced an element and zero once the iterator
-is exhausted, and writes `out` only in the nonzero case. Prefer this
-form. Status travels separately from the payload, so no value is reserved
-to mean "finished".
+Writes the next element through `out` and returns nonzero on success. Once
+the iterator is exhausted, the call returns zero and leaves `out`
+unchanged. Prefer this form because it reports exhaustion separately,
+without reserving an element value.
 
 An `Iter` is single-pass. There is no rewind, so build a fresh iterator
 when you need a second traversal.
@@ -493,7 +489,7 @@ Source: `lib/iter.x`
 | Function | Summary |
 | --- | --- |
 | [`Iter.init`](#Iter.init) | Initializes caller-supplied iterator storage and returns it. |
-| [`Iter.unzip`](#Iter.unzip) | Returns an iterator over the two column iterators of paired elements. |
+| [`Iter.unzip`](#Iter.unzip) | Returns an iterator that yields the left column iterator, then the right one. |
 
 ### `Iter`
 
@@ -549,20 +545,20 @@ Source: `lib/iter.x`
 
 `Iter Iter.unzip(Iter iter, UnzipShared *shared, Iter dest)`
 
-Returns an iterator over the two column iterators of paired elements.
-Every element of `iter` must be a two-element `List`. The result yields
-two elements, the left column and then the right one, and is exhausted
-after that. Each column arrives as a `Var` holding an iterator embedded in
-`shared`. Passing nonnull storage to `.iter(&storage)` performs the `Var`
-conversion, but `Iter.iter` ignores that storage and returns the embedded
-column; `shared` remains its owner.
+Returns an iterator that yields the left column iterator, then the right
+one. Each element of `iter` must be a two-element `List`. The result is
+exhausted after the two columns. Each column is a `Var` holding an iterator
+embedded in `shared`. Passing nonnull storage to `.iter(&storage)` performs
+the `Var` conversion. The call to `Iter.iter` ignores that storage and
+returns the embedded iterator, which still belongs to `shared`.
 
-The columns are independent, and only the lag between them is buffered.
-Draining one column holds every element the other has not reached yet, so
-interleaving the two costs little and front-loading one costs memory
-proportional to the source. Each column retains fewer consumed slots than
-the larger of 256 and its unread backlog. Compaction leaves its capacity
-unchanged. `shared` owns those buffers and must outlive both columns.
+You can read the columns independently. Only the difference in their
+positions needs buffering. Alternating between columns uses little memory.
+If you finish one column first, the buffer holds every element the other
+column has yet to read, so memory use can grow in proportion to the source.
+Each column retains fewer consumed slots than the larger of 256 and its
+unread backlog. Compaction leaves capacity unchanged. The buffers belong to
+`shared`, which must outlive both columns.
 
 ```x2c
 ~int main(void) {

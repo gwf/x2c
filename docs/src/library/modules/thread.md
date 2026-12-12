@@ -22,9 +22,9 @@ Native workers with explicit result lifetimes.
 | [`Thread.join`](#Thread.join) | Joins a worker and returns its result. |
 | [`Thread.run`](#Thread.run) | Runs zero-argument jobs concurrently and waits for all of them. |
 | [`Thread.start`](#Thread.start) | Starts one Var-to-Var worker. |
-| [`Thread.start_exported`](#Thread.start_exported) | Starts one Var-to-Var worker whose return value is exported out of its callback `Context` before worker cleanup, and into the joiner's active `Scope` on `Thread.join` or `Thread.finish_any`. |
+| [`Thread.start_exported`](#Thread.start_exported) | Starts a Var-to-Var worker that exports its result before cleanup. |
 | [`Thread.start_raw`](#Thread.start_raw) | Starts one worker and returns its heap-owned handle. |
-| [`Thread.start_raw_exported`](#Thread.start_raw_exported) | Starts one worker whose return value is exported out of its callback `Context` before worker cleanup, and into the joiner's active `Scope` on `Thread.join` or `Thread.finish_any`. |
+| [`Thread.start_raw_exported`](#Thread.start_raw_exported) | Starts a worker that exports its result before callback storage is reclaimed. |
 | [`Thread.stop`](#Thread.stop) | Requests cooperative stopping without closing any Channel. |
 | [`Thread.wait_any`](#Thread.wait_any) | Waits for a finished worker, removes its handle from `pending`, and returns it. |
 
@@ -221,13 +221,14 @@ Source: `lib/thread.x`
 
 `Thread Thread.start_exported(ThreadValueFn function, Var value)`
 
-Starts one Var-to-Var worker whose return value is exported out of its
-callback `Context` before worker cleanup, and into the joiner's active
-`Scope` on `Thread.join` or `Thread.finish_any`.
-Input borrowing and callback rules follow `Thread.start`. Mutable result
-graphs, built-in containers, packed containers, wide boxed numbers, and
-custom classes with `export_context` survive worker exit automatically;
-unsupported values surface as `<join-fail>` at join.
+Starts a Var-to-Var worker that exports its result before cleanup.
+Input borrowing and callback rules follow `Thread.start`. The worker
+exports its result from the callback's `Context`. A subsequent
+`Thread.join` or `Thread.finish_any` transfers it into the joining thread's
+active `Scope`.
+Mutable result graphs, built-in containers, packed containers, wide boxed
+numbers, and custom classes with `export_context` survive worker exit
+automatically. For an unsupported value, the join raises `<join-fail>`.
 
 **Raises:** `<bad-arg>` for a null callback, or `Thread.start_raw` causes.
 
@@ -264,13 +265,14 @@ Source: `lib/thread.x`
 
 `Thread Thread.start_raw_exported(ThreadFn function, const void *input, size_t input_size)`
 
-Starts one worker whose return value is exported out of its callback
-`Context` before worker cleanup, and into the joiner's active `Scope` on
-`Thread.join` or `Thread.finish_any`.
-Input bytes are copied as in `Thread.start_raw`. Export runs on the worker
-thread before unexported temporaries are reclaimed; `<bad-types>` or
-allocation failure during export surfaces as `<join-fail>` at join.
-`void` returns `void`. Discarded joins reclaim the exported result.
+Starts a worker that exports its result before callback storage is
+reclaimed.
+Input bytes are copied as in `Thread.start_raw`. The worker exports the
+result from the callback's `Context` before cleanup. A subsequent
+`Thread.join` or `Thread.finish_any` transfers it into the joining thread's
+active `Scope`. If export raises `<bad-types>` or allocation fails during
+export, the join raises `<join-fail>`. A `void` result stays `void`.
+Discarding the result at join reclaims the exported storage.
 
 **Raises:** the same causes as `Thread.start_raw`.
 
@@ -295,17 +297,19 @@ Source: `lib/thread.x`
 
 `Thread Thread.wait_any(Array pending)`
 
-Waits for a finished worker, removes its handle from `pending`, and
-returns it.
-A null or empty Array returns NULL. If several workers have finished, the
-first in current Array order wins; completion chronology is not recorded.
-A failed worker is also ready. This does not join, export results, or free
-the handle: the caller must still call `Thread.join` and `Thread.free`.
-`join` reports worker errors as usual.
-Entries must be unique, valid Thread handles. The caller exclusively owns
-this Array and its handles throughout the wait; concurrent mutation,
-joining, or freeing is unsupported. A returned unjoined handle may be
-added again and selected again. Freed handles must never be supplied.
+Waits for a finished worker, removes its handle from `pending`, and returns
+it.
+A null or empty Array returns NULL. A failed worker counts as finished. If
+several workers have finished, the call selects the first in current Array
+order. The runtime does not record completion order.
+This call leaves the worker unjoined and its result unexported. You must
+still call `Thread.join` and `Thread.free`. The `join` operation reports
+worker errors as usual.
+
+Supply unique, valid Thread handles. You must own the Array and its handles
+exclusively throughout the wait. Concurrent mutation, joining, and freeing
+are unsupported. You can add an unjoined handle back to the Array and
+select it again. Never supply a freed handle.
 
 **Raises:** `<bad-arg>` for a null entry, or `<bad-state>` for a joining or
 joined entry. Native completion synchronization failure aborts.
@@ -464,8 +468,8 @@ Source: `lib/thread.x`
 | --- | --- | --- |
 | [`ParallelMap`](#ParallelMap) | struct | Scope-owned description of a bounded parallel mapping operation. |
 | [`Thread`](#Thread) | struct | A heap-owned native worker handle with one consuming join. |
-| [`ThreadFn`](#ThreadFn) | callback | Computes a result from borrowed start-input bytes, valid during the call. |
-| [`ThreadValueFn`](#ThreadValueFn) | callback | Computes a result from borrowed Var input. |
+| [`ThreadFn`](#ThreadFn) | callback | Computes a result from borrowed input bytes valid for the duration of the call. |
+| [`ThreadValueFn`](#ThreadValueFn) | callback | Computes a result from a borrowed Var. |
 
 <a id="ParallelMap"></a>
 ### ParallelMap
@@ -495,12 +499,14 @@ Source: `lib/thread.x`
 
 `typedef Var (*ThreadFn)(const void *input, size_t input_size)`
 
-Computes a result from borrowed start-input bytes, valid during the call.
-The return copies bits without exporting or transferring storage. Preserve
-output explicitly before callback exit; temporary storage is then freed.
+Computes a result from borrowed input bytes valid for the duration of the
+call.
+Returning a result copies its bits without exporting or transferring
+storage. Preserve any referenced output before returning because temporary
+storage is then freed.
 Workers start in the shared canonical pool. Explicit private pools retain
-their own lifetime rules. An escaping Error becomes join-fail at join;
-policies that resume still resume inside the callback.
+their own lifetime rules. An Error that escapes the callback becomes
+join-fail at join. Resumable policies still resume inside the callback.
 
 Source: `lib/thread.x`
 
@@ -509,10 +515,11 @@ Source: `lib/thread.x`
 
 `typedef Var (*ThreadValueFn)(Var input)`
 
-Computes a result from borrowed Var input. Thread.start copies the return
-bits; retained storage must already outlive callback exit. ParallelMap
-instead keeps callback storage alive through its reducer, which explicitly
-transfers anything it retains. Input storage stays live through use.
+Computes a result from a borrowed Var.
+Keep input storage alive throughout its use. Thread.start copies the return
+bits, so any storage you retain must outlive the callback. ParallelMap
+keeps callback storage alive through the reducer. The reducer must
+explicitly transfer anything it retains.
 
 Source: `lib/thread.x`
 

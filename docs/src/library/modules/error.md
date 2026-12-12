@@ -17,10 +17,10 @@ Handler stack and accumulated errors.
 | [`Error.policy_get`](#Error.policy_get) | Returns the default disposition for `code`. |
 | [`Error.policy_set`](#Error.policy_set) | Sets the default disposition for `code`. |
 | [`Error.pop`](#Error.pop) | Closes the observing handler on top of the handler stack. |
-| [`Error.push`](#Error.push) | Pushes an observing handler and returns its removal handle. |
+| [`Error.push`](#Error.push) | Registers an observing handler and returns a handle for removing it. |
 | [`Error.raise`](#Error.raise) | Raises one cause with optional structured detail. |
 | [`Error.since`](#Error.since) | Returns the accumulated errors at and after `mark`, oldest first. |
-| [`Error.snapshot`](#Error.snapshot) | Copies one admissible error value into the caller's ordinary owners. |
+| [`Error.snapshot`](#Error.snapshot) | Copies an error value so you can use it after a handler or catch arm ends. |
 
 ### `Error`
 
@@ -49,13 +49,12 @@ Source: `lib/error/policy.x`
 
 `void Error.policy_set(Symbol code, Symbol disposition)`
 
-Sets the default disposition for `code`.
-Supported policy values are `<abort>`, `<collect>`, `<log>`, and
-`<ignore>`. Another value raises `<bad-arg>` and leaves the previous policy
-unchanged. Shared non-returning causes accept only `<abort>`; another
-disposition raises `<bad-arg>` and leaves their policy unchanged. The call
-is a no-op while `Error` is unavailable; failure to update `Error`-owned
-storage reaches the non-reentrant error floor.
+Sets the default disposition for `code`. For a shared non-returning cause,
+the only valid policy is `<abort>`. For other causes, use `<abort>`,
+`<collect>`, `<log>`, or `<ignore>`. An invalid policy raises `<bad-arg>`
+and leaves the previous policy unchanged. The call has no effect while
+`Error` is unavailable. Failure to update `Error`-owned storage reaches the
+non-reentrant error floor.
 
 Source: `lib/error/policy.x`
 
@@ -77,16 +76,17 @@ Source: `lib/error/handlers.x`
 
 `ErrorHandler Error.push(ErrorHandlerFn fn, Var data)`
 
-Pushes an observing handler and returns its removal handle.
-The handler sees a borrowed view of errors raised after this registration;
-the view is valid only during the callback. Use `Error.snapshot` for any
-value that must escape. Returning `<handled>` consumes that slice,
-`<declined>` leaves it for outer handlers, and `<fatal>` reaches the error
-floor. For a shared non-returning cause, `<handled>` also reaches the
-floor. A null callback or unavailable runtime returns NULL without
-registering. Raises `<alloc-fail>` if registration storage cannot be
-allocated. `data` is retained by value without copying its referent, so
-any referenced storage must outlive the registration.
+Registers an observing handler and returns a handle for removing it. The
+callback borrows a view of errors raised since registration. The view is
+valid only during the callback. Use `Error.snapshot` to keep a value
+longer. Returning `<handled>` consumes those errors. Returning `<declined>`
+leaves them for outer handlers. Returning `<fatal>` reaches the error
+floor, as does `<handled>` for a shared non-returning cause.
+If the callback is null or the runtime is unavailable, the call returns
+NULL without registering a handler. It raises `<alloc-fail>` if
+registration storage cannot be allocated. The registration retains `data`
+by value without copying its referent. Any referenced storage must outlive
+the registration.
 
 Source: `lib/error/handlers.x`
 
@@ -131,13 +131,13 @@ Source: `lib/error/records.x`
 
 `Var Error.snapshot(Var value)`
 
-Copies one admissible error value into the caller's ordinary owners.
-Handler slices and filtered-catch bindings are borrowed. Snapshot a value
-that must outlive its callback or selected arm; `String`s and `List`s enter
-the caller's outermost canonical pools and wide scalar boxes enter its
-outermost `Scope`, so nested caller brackets may be released safely.
+Copies an error value so you can use it after a handler or catch arm ends.
+Handler slices and filtered-catch bindings are borrowed. `Error.snapshot`
+stores `String`s and `List`s in the caller's outermost canonical pools and
+wide scalar boxes in its outermost `Scope`. The copy remains valid after
+the caller closes nested brackets.
 Invalid or identity-bearing values and failures while copying reach the raw
-error floor; they never re-enter handler dispatch.
+error floor without re-entering handler dispatch.
 
 Source: `lib/error/records.x`
 
@@ -153,7 +153,7 @@ Source: `lib/error/records.x`
 | [`Error.handler_head`](#Error.handler_head) | Returns the current thread's borrowed top `Error`-handler pointer. |
 | [`Error.initialize_raw`](#Error.initialize_raw) | Initializes the current thread's `Error` runtime without lifecycle insertion. |
 | [`Error.note_rendered`](#Error.note_rendered) | Marks the current nested error dispatch as already rendered by `Logger`. |
-| [`Error.policy_adopt`](#Error.policy_adopt) | Adopts a policy capture on the calling thread and releases it. |
+| [`Error.policy_adopt`](#Error.policy_adopt) | Applies a captured policy to the calling thread, then releases the capture. |
 | [`Error.policy_capture`](#Error.policy_capture) | Captures the calling thread's `Error` policy for another thread to adopt. |
 | [`Error.policy_release`](#Error.policy_release) | Releases a policy capture that no thread adopted. |
 | [`Error.raise_at`](#Error.raise_at) | Raises one cause with structured detail and an optional source location. |
@@ -254,12 +254,10 @@ Source: `lib/error/dispatch.x`
 
 `void Error.policy_adopt(void *capture)`
 
-Adopts a policy capture on the calling thread and releases it.
-Each captured code takes its captured disposition; codes the capture does
-not name keep the disposition this thread already has. A NULL capture, or
-one adopted while `Error` is unavailable, is released without effect.
-Failure to update `Error`-owned storage reaches the non-reentrant error
-floor.
+Applies a captured policy to the calling thread, then releases the capture.
+Only codes in the capture change disposition. A NULL capture or one adopted
+while `Error` is unavailable is released without effect. Failure to update
+`Error`-owned storage reaches the non-reentrant error floor.
 
 Source: `lib/error/policy.x`
 
@@ -269,11 +267,12 @@ Source: `lib/error/policy.x`
 `void *Error.policy_capture(void)`
 
 Captures the calling thread's `Error` policy for another thread to adopt.
-Policy is per-thread state, so a worker starts with only the shared
-non-returning causes locked to `<abort>`; a capture carries the starting
-thread's dispositions across. `Error.policy_adopt` consumes the capture and
-`Error.policy_release` discards one that no thread adopted. An unavailable
-`Error` runtime captures nothing and returns NULL.
+Each thread has its own policy. A worker starts with only the shared
+non-returning causes locked to `<abort>`. To copy the starting thread's
+dispositions to the worker, call `Error.policy_adopt` on the worker. That
+call consumes the capture. Use `Error.policy_release` to discard a capture
+that no thread adopted. If the `Error` runtime is unavailable,
+`Error.policy_capture` returns NULL without capturing a policy.
 
 **Raises:** `<alloc-fail>` when the capture cannot be allocated.
 
@@ -625,7 +624,7 @@ Source: `lib/error/records.x`
 | --- | --- | --- |
 | [`Error`](#Error) | struct | Names the structured-error runtime and its static operations. |
 | [`ErrorHandler`](#ErrorHandler) | struct | Identifies one `Error`-owned handler registration. |
-| [`ErrorHandlerFn`](#ErrorHandlerFn) | callback | Handles a borrowed oldest-first `List` of errors raised since registration. |
+| [`ErrorHandlerFn`](#ErrorHandlerFn) | callback | Receives a borrowed `List` of errors raised since registration, oldest first. |
 
 <a id="Error"></a>
 ### Error
@@ -655,12 +654,13 @@ Source: `lib/error/error.x`
 
 `typedef Symbol (*ErrorHandlerFn)(List errors, Var data)`
 
-Handles a borrowed oldest-first `List` of errors raised since registration.
-`Error` invokes callbacks synchronously from innermost registration
-outward. Return `<handled>`, `<declined>`, or `<fatal>`; `<unwind>` is
-reserved for compiler-generated catches. Any other result behaves as
-`<declined>` and continues outward or to policy. The `List` and its
-contents expire on return.
+Receives a borrowed `List` of errors raised since registration, oldest
+first. `Error` calls handlers synchronously, starting with the innermost
+registration and working outward. Each handler borrows the `List` of errors
+and its contents only for the duration of the call. Return `<handled>`,
+`<declined>`, or `<fatal>`. Only compiler-generated catches may return
+`<unwind>`. Any other result counts as `<declined>`, so dispatch continues
+to the next outer handler or to policy.
 
 Source: `lib/error/error.x`
 

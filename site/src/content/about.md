@@ -10,26 +10,24 @@ This is at least the third incarnation, possibly the fourth, depending on
 how you count. A small group of friends has been hearing about it for most
 of that time. Everyone else has been spared until now.
 
-It was what I worked on during vacations, when I was bored, and whenever
-I could steal enough time to get lost in an idea. It had no customers, no
+I worked on x2c during vacations, when I was bored, and whenever I could
+steal enough time to get lost in an idea. It had no customers, no
 release date, and no particular reason to exist beyond the fact that I
 loved making it. For a remarkably long time, it was about ninety percent
 finished.
 
 ## Prehistory
 
-For decades, I had been evolving a personal programming style in C that
-nominally sought to make it more like Lisp. At the same time, I wrote
-Lisp interpreters to make my C code scriptable. The two halves met
-but never quite meshed.
+For decades I'd been trying to make C a little more like Lisp.
+Meanwhile, I kept writing Lisp interpreters so I could script my C
+programs. The two halves met but never quite meshed.
 
 Even so, the combination was sort of a superpower. It was my own
 ham-fisted way of mixing paradigms that are often opposed.
 
 The earliest versions of x2c were clearly a C and a Lisp mashed together.
-To make them one language, the two had to co-evolve. The most important
-concepts from Lisp needed a C-like syntax, and the C-like language needed
-at least some dynamic capability.
+I had to find a C syntax for the ideas I liked best in Lisp. I also had
+to make C a little more dynamic.
 
 Each incarnation got closer to being one language instead of two. The
 compiler was written in its own language, so changing the syntax was often

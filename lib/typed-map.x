@@ -46,12 +46,13 @@ typedef struct MapLongDouble {
 } *MapLongDouble;
 
 /** A mutable, `Scope`-owned map from canonical `String`s to canonical
-    `String`s. The native entry fields borrow the supplied `String` pointers.
-    Exporting a map owned by a `Context` recanonicalizes only `String`s owned
-    by that `Context` in the destination pool before moving the map. Borrowed
-    or outer-owned `String`s retain their existing pool lifetime, which must
-    outlive the map. Compound indexed update supports only concatenation;
-    postfix update is unsupported.
+    `String`s.
+    The native entry fields borrow the supplied `String` pointers. When
+    exporting a map owned by a `Context`, the runtime first recanonicalizes the
+    `String`s owned by that `Context` in the destination pool. It then moves
+    the map. Borrowed or outer-owned `String`s keep their existing pool
+    lifetime and must outlive the map. Concatenation is the only compound
+    indexed update. Postfix updates are unsupported.
 */
 typedef struct MapStringString {
   Scope scope, Bytes hashes, entries;
@@ -87,9 +88,10 @@ $grouped.finder(
   MapStringInt, Substr, struct MapStringIntRecord, find_substr,
   _string_int_key, _equal_substr, 0);
 
-/** Adds count using borrowed bytes for lookup. Only a missing key is
-    converted to a canonical String; the map never retains the view.
-    Integer addition and insertion follow updateindex.
+/** Adds `count` to the value for `key` using the view's borrowed bytes for
+    lookup.
+    Only a missing key requires conversion to a canonical String. The map never
+    retains the view. Integer addition and insertion follow `updateindex`.
 */
 int MapStringInt.add_substr(MapStringInt m, Substr key, int count) {
   if ((void *) m == NULL) x2c_typed_map_error("MapStringInt");

@@ -16,13 +16,12 @@ static typedef struct Render {
   Buffer scratch;
 } Render;
 
-/** Returns the human-readable display spelling.
-    Elements are rendered with their own `str`, so a `String` element appears
-    unquoted. The writer pads inside parentheses and breaks nested structure
-    across lines at about 80 columns. Nil renders as `()`. The canonical
-    result follows the active `String` pool chain, may already be owned by an
-    ancestor, and remains live until its owning pool is released. Use
-    `List.repr` when the text has to read back in.
+/** Returns `lst` as text for display, with `String` elements unquoted.
+    Each element appears in its `str` form. The writer adds spaces inside
+    parentheses and wraps nested lists at about 80 columns. Nil renders as
+    `()`. The canonical result belongs to the active `String` pool or one of
+    its ancestors and remains valid until that pool is released. Use
+    `List.repr` if you need to read the text back in.
     Raises: `<alloc-fail>` or `<size-limit>` while constructing the result.
 */
 String List.str(List lst) {
@@ -44,13 +43,11 @@ Buffer List.write_str(List lst, Buffer out) {
   return out;
 }
 
-/** Returns syntax that can be read back in.
-    This is the `%(...)` spelling of the same data. Elements are rendered with
-    their own `repr`, so `String`s come back quoted and `Atom`s print as bare
-    names, and `nil` renders as `()`. Long nested structure wraps at about 80
-    columns. The canonical result follows the active `String` pool chain, may
-    already be owned by an ancestor, and remains live until that owner is
-    released.
+/** Returns `lst` in a form you can read back in.
+    The `%(...)` syntax uses each element's `repr`. `String`s appear in quotes,
+    `Atom`s as bare names, and `nil` as `()`. Long nested lists wrap at about
+    80 columns. The canonical result belongs to the active `String` pool or one
+    of its ancestors and remains valid until that pool is released.
     Raises: `<alloc-fail>` or `<size-limit>` while constructing the result.
 */
 String List.repr(List lst) {
@@ -59,7 +56,7 @@ String List.repr(List lst) {
   return buf;
 }
 
-/** Appends the re-readable spelling to the existing output. */
+/** Appends the `List.repr` form of `lst` to `out`. */
 Buffer List.write_repr(List lst, Buffer out) {
   Buffer scratch = auto Buffer.new();
   Render r = {out, <repr>, scratch};

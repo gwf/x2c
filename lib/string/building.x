@@ -2,11 +2,10 @@
 
 // building
 
-/** Returns `str` followed by `other`.
-    This implements the `add` row of `protocol Var(String)`, so it is what
-    `+` on two `String`s lowers to, and because the result is interned, `==`
-    on a newly built result is a content comparison. Either operand may be
-    the empty `String`, in which case the other input is canonicalized in
+/** Concatenates `str` and `other` in that order. The compiler translates `+`
+    on two `String`s to this operation, the `add` row of `protocol
+    Var(String)`. The result is interned, so `==` on a newly built result
+    compares content. If either operand is empty, the other is canonicalized in
     the active pool chain.
 
     Every concatenation interns its result, so building text by repeated
@@ -72,14 +71,13 @@ meta native String String.new_fill(char fill, int count) {
 }
 
 /** Joins `strings` into one canonical `String` with `sep` between elements.
-    The receiver is the separator, not the sequence, so this reads
-    `sep.join(parts)`. A null `sep` joins with nothing between elements.
-    Empty elements contribute no bytes but still count as positions, so
-    joining a split result with the same separator reproduces the original
-    text, adjacent separators included. An element that is not a `String`
-    contributes what a `String` destination reads from it: its display text,
-    rendered once, or nothing for `Null`. A null or empty `List` returns
-    NULL, the empty `String`.
+    Call `sep.join(parts)` with the separator as the receiver. A null `sep`
+    adds no bytes between elements. Empty elements still count as positions, so
+    joining a split result with the same separator restores the original text,
+    including adjacent separators. Each non-`String` element contributes what a
+    `String` destination would receive. `Null` contributes nothing. Other
+    values contribute their display text, rendered once. A null or empty `List`
+    returns NULL, the empty `String`.
     Raises: `<size-limit>` when the result cannot fit a `String`,
     `<alloc-fail>` when result storage cannot be allocated, or a cause from
     rendering an element.
@@ -124,13 +122,13 @@ meta native String String.pad_right(String str, int width, char fill) =>
 meta native String String.pad_center(String str, int width, char fill) =>
   _pad(str, width, fill, -1);
 
-/** Formats a canonical `String` from `fmt` and the trailing arguments.
-    The receiver is the format `String`, so format-dependent construction reads
-    `%"%-12s %.2f".printf(name, score)`. Conversions, promotion rules, and
-    argument matching are C's, since the work is done by `vsnprintf`;
-    canonical `String`s are NUL-terminated and satisfy `%s` directly. Prefer
-    `%"$name has $(name.len()) bytes"` when interpolation already says what
-    you want, and `String.format` when the arguments must be checked.
+/** Formats a canonical `String` from `fmt` and the trailing arguments. Call
+    `printf` on the format `String`, as in `%"%-12s %.2f".printf(name, score)`.
+    Formatting uses `vsnprintf`, so C rules govern conversions, promotions, and
+    argument matching. Canonical `String`s are NUL-terminated and work directly
+    with `%s`. Prefer interpolation when it suffices, as in `%"$name has
+    $(name.len()) bytes"`. Use `String.format` when the arguments need
+    checking.
     Raises: `<alloc-fail>` when result storage cannot be allocated. An empty
     `fmt` or formatting error also returns NULL without raising. Arguments
     that do not match the conversions are undefined behavior as in C.

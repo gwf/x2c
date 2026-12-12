@@ -30,4 +30,4 @@ Var twice(Var value) => value + value;
 ~}
 ```
 
-A Var is one 64-bit slot, the size of a double or pointer on supported targets. It holds numbers, text, names, collections, and participating user types. Functions can accept and return Vars, choosing operations from their contents at runtime. Use `is` to test the contained type and `kind()` to inspect its broader group.
+Call `twice(21)` and you get 42. Call `twice("ha")` and you get `"haha"`. In each call, the runtime selects the operation from the value in a single eight-byte `Var`. Use `is` to test its exact type and `kind()` to identify the broader group.

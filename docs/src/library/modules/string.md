@@ -14,24 +14,24 @@ Canonical byte strings and core text operations.
 | Function | Summary |
 | --- | --- |
 | [`Split.iter`](#Split.iter) | Returns an iterator over a lazy `String` cursor. |
-| [`Split.try_next`](#Split.try_next) | Yields the next field and advances a caller-owned position on success. |
-| [`String.add`](#String.add) | Returns `str` followed by `other`. |
+| [`Split.try_next`](#Split.try_next) | Yields the next field and advances the caller's position on success. |
+| [`String.add`](#String.add) | Concatenates `str` and `other` in that order. |
 | [`String.capitalize`](#String.capitalize) | Upper-cases the first byte of `str` and lower-cases the remainder. |
-| [`String.compare`](#String.compare) | Compares `x` and `y` bytewise, returning negative, zero, or positive. |
+| [`String.compare`](#String.compare) | Compares `x` and `y` bytewise, returning a negative number, zero, or a positive number. |
 | [`String.contains`](#String.contains) | Reports whether the bytes of `sub` occur anywhere in `str`. |
 | [`String.contains_digit`](#String.contains_digit) | Reports whether `str` contains a decimal digit. |
-| [`String.count`](#String.count) | Returns the non-overlapping count of `sub` in `str`. |
-| [`String.dedent`](#String.dedent) | Removes the indentation the text was written with. |
+| [`String.count`](#String.count) | Counts non-overlapping occurrences of `sub` in `str`. |
+| [`String.dedent`](#String.dedent) | Removes the first content line's indentation from lines that share it. |
 | [`String.endswith`](#String.endswith) | Reports whether `str` ends with any supplied suffix. |
 | [`String.equal`](#String.equal) | Reports whether `x` and `y` contain the same bytes. |
-| [`String.filter`](#String.filter) | Returns the bytes of `str` accepted by ordinary `Var` truthiness of `fn`. |
+| [`String.filter`](#String.filter) | Returns the bytes for which `fn` returns a true value under ordinary `Var` truthiness. |
 | [`String.find`](#String.find) | Returns the index of the first occurrence of `sub` in `str`, or -1. |
-| [`String.find_all`](#String.find_all) | Returns each non-overlapping starting index at which `sub` occurs. |
+| [`String.find_all`](#String.find_all) | Returns the starting indexes of non-overlapping matches of `sub` in `str`. |
 | [`String.find_within`](#String.find_within) | Returns the first index of `sub` within `str[start:end]`, or -1. |
 | [`String.format`](#String.format) | Formats `values` through a checked, C-style subset of `fmt`. |
 | [`String.getindex`](#String.getindex) | Returns the byte at `index` in `str` as an int, or -1 if out of range. |
 | [`String.getslice`](#String.getslice) | Returns the canonical `String` `s[start:stop:step]`. |
-| [`String.intern_free`](#String.intern_free) | Finalizes an owned `String.malloc` buffer into a canonical `String`. |
+| [`String.intern_free`](#String.intern_free) | Takes ownership of a `String.malloc` buffer and returns a canonical `String`. |
 | [`String.is_alnum`](#String.is_alnum) | Reports whether every byte of nonempty `s` is alphanumeric. |
 | [`String.is_alnum_under`](#String.is_alnum_under) | Reports whether nonempty `s` is alphanumeric or underscore. |
 | [`String.is_alpha`](#String.is_alpha) | Reports whether every byte of nonempty `s` is alphabetic. |
@@ -48,7 +48,7 @@ Canonical byte strings and core text operations.
 | [`String.keep`](#String.keep) | Returns a canonical `String` containing only bytes found in `chars`. |
 | [`String.len`](#String.len) | Returns the byte length of `str`, excluding the terminating NUL. |
 | [`String.lines`](#String.lines) | Returns a lazy cursor over lines in `str`, with endings removed. |
-| [`String.lower`](#String.lower) | Returns `str` with every upper-case byte lowered. |
+| [`String.lower`](#String.lower) | Returns `str` with uppercase bytes converted to lowercase. |
 | [`String.lstrip`](#String.lstrip) | Removes leading bytes that appear in the optional charset argument. |
 | [`String.malloc`](#String.malloc) | Allocates a transient mutable buffer of `len` bytes, not a `String`. |
 | [`String.map`](#String.map) | Returns `str` with `fn` applied to every byte. |
@@ -74,11 +74,11 @@ Canonical byte strings and core text operations.
 | [`String.squeeze`](#String.squeeze) | Collapses adjacent runs of each byte listed in `chars`. |
 | [`String.startswith`](#String.startswith) | Reports whether `str` starts with any supplied prefix. |
 | [`String.strip`](#String.strip) | Returns `str` with leading and trailing bytes in `chars` removed. |
-| [`String.try_double`](#String.try_double) | Parses all of `str` as a floating-point number, writing `out`. |
-| [`String.try_long`](#String.try_long) | Parses all of `str` as an integer, writing it through `out`. |
+| [`String.try_double`](#String.try_double) | Parses the entire string as a floating-point number. |
+| [`String.try_long`](#String.try_long) | Parses the entire string as an integer. |
 | [`String.try_next`](#String.try_next) | Writes the next byte, advances `cursor`, and returns one. |
 | [`String.unescape`](#String.unescape) | Decodes C backslash escapes in `str` into a canonical `String`. |
-| [`String.upper`](#String.upper) | Returns `str` with every lower-case byte raised. |
+| [`String.upper`](#String.upper) | Returns `str` with lowercase bytes converted to uppercase. |
 | [`String.withindex`](#String.withindex) | Returns a canonical copy of `str` with the byte at `index` set. |
 | [`String.words`](#String.words) | Returns a lazy cursor over whitespace-delimited words in `str`. |
 
@@ -109,14 +109,13 @@ Source: `lib/string/cursors.x`
 
 `int Split.try_next(Split split, int &?cursor, String &?out)`
 
-Yields the next field and advances a caller-owned position on success.
-Position must start at zero and thereafter retain only values written by
-this method. Both it and `out` are written only on success, so an empty
-`String` field stays distinct from exhaustion and a walk that has ended
-leaves the last field in place. The position belongs to the caller, so one
-descriptor supports repeated, nested, and concurrent walks, including
-alongside a `Split.iter` iterator over the same descriptor. A yielded
-canonical `String` remains live until its actual owning pool is released.
+Yields the next field and advances the caller's position on success. Start
+the position at zero, then let only this method update it. The call writes
+both the position and `out` only on success. An empty `String` field
+therefore differs from exhaustion, which leaves the last field in place.
+With separate positions you can traverse one descriptor repeatedly, in
+nested loops, or concurrently, even alongside a `Split.iter` iterator. Each
+canonical `String` stays live until its owning pool is released.
 
 ```x2c
 Split words = "ada lovelace".words();
@@ -140,11 +139,10 @@ Source: `lib/string/cursors.x`
 
 `String String.add(String str, String other)`
 
-Returns `str` followed by `other`.
-This implements the `add` row of `protocol Var(String)`, so it is what
-`+` on two `String`s lowers to, and because the result is interned, `==`
-on a newly built result is a content comparison. Either operand may be
-the empty `String`, in which case the other input is canonicalized in
+Concatenates `str` and `other` in that order. The compiler translates `+`
+on two `String`s to this operation, the `add` row of `protocol
+Var(String)`. The result is interned, so `==` on a newly built result
+compares content. If either operand is empty, the other is canonicalized in
 the active pool chain.
 
 Every concatenation interns its result, so building text by repeated
@@ -174,11 +172,12 @@ Source: `lib/string/mapping.x`
 
 `meta native int String.compare(String x, String y)`
 
-Compares `x` and `y` bytewise, returning negative, zero, or positive.
-The ordering is C's `strcmp` on the raw bytes, so it is neither
-locale-aware nor Unicode collation, and only the sign of the result is
-meaningful. The empty `String`, being the null pointer, sorts before
-every non-empty `String`, and two empty `String`s compare equal.
+Compares `x` and `y` bytewise, returning a negative number, zero, or a
+positive number.
+Only the sign matters. The comparison uses C's `strcmp` on the raw bytes,
+without locale or Unicode collation rules. The empty `String` (the null
+pointer) sorts before every nonempty `String`. Two empty `String`s compare
+equal.
 
 Source: `lib/string/storage.x`
 
@@ -209,8 +208,8 @@ Source: `lib/string/classify.x`
 
 `meta native int String.count(String str, String sub)`
 
-Returns the non-overlapping count of `sub` in `str`.
-A null or empty `str` or `sub` returns zero.
+Counts non-overlapping occurrences of `sub` in `str`.
+If either `str` or `sub` is null or empty, the count is zero.
 
 Source: `lib/string/search.x`
 
@@ -219,15 +218,13 @@ Source: `lib/string/search.x`
 
 `meta native String String.dedent(String str)`
 
-Removes the indentation the text was written with.
-After dropping one leading newline, take the run of spaces and tabs
-at the start of the first content line as the prefix. Remove that exact
-prefix from each line that starts with it. Any indentation beyond the
-prefix remains. A line that does not
-carry the prefix, including a blank one, is left alone, except that a
-final line of only spaces and tabs is removed so the closing quote's own
-indentation does not reach the result. `\r\n` is preserved because only
-the prefix after a newline is removed.
+Removes the first content line's indentation from lines that share it.
+After dropping one leading newline, `String.dedent` uses the spaces and
+tabs at the start of the first content line as a prefix. It strips that
+exact prefix from each matching line, preserving any extra indentation.
+Other lines, including blank lines, stay unchanged except for a final line
+of spaces and tabs. Removing that line keeps the closing quote's
+indentation out of the result. Line endings such as `\r\n` stay intact.
 
 **Raises:** `<alloc-fail>` while constructing a changed result. Null input
 returns NULL and text with no prefix is returned as-is.
@@ -240,8 +237,8 @@ Source: `lib/string/splitting.x`
 `meta native int String.endswith(String str, List @suffixes)`
 
 Reports whether `str` ends with any supplied suffix.
-No suffixes returns false. An empty suffix matches every String.
-Matching is bytewise and case-sensitive. Arguments and splices are
+With no suffixes, the result is false. An empty suffix matches every
+String. Matching is bytewise and case-sensitive. Arguments and splices are
 evaluated once in order before matching.
 
 Source: `lib/string/search.x`
@@ -252,11 +249,11 @@ Source: `lib/string/search.x`
 `int String.equal(String x, String y)`
 
 Reports whether `x` and `y` contain the same bytes.
-Interning already makes `x == y` a content test for two canonical
-`String`s, so use this when one side may be a transient
-`String.malloc` buffer or when null has to compare cleanly. Two nulls
-are equal, since the null pointer is the empty `String`, and a null
-equals no non-empty `String`.
+Use this operation if either argument might be null or a transient
+`String.malloc` buffer. The null pointer represents the empty `String`. Two
+nulls compare equal, and a null never equals a nonempty `String`. For
+canonical `String`s in the same active pool chain, `x == y` also compares
+contents.
 
 Source: `lib/string/storage.x`
 
@@ -265,11 +262,11 @@ Source: `lib/string/storage.x`
 
 `String String.filter(String str, Func fn)`
 
-Returns the bytes of `str` accepted by ordinary `Var` truthiness of `fn`.
-Each byte is boxed from `char` and passed by value. A null or empty `str`
-returns `str` without invoking the callback. Otherwise `fn`
-is called once per byte from left to right and is not retained.
-A null `fn` raises `<bad-arg>` on the first invocation.
+Returns the bytes for which `fn` returns a true value under ordinary `Var`
+truthiness. A null or empty `str` is returned unchanged without invoking
+the callback. Otherwise the call boxes each byte from `char` and passes it
+by value to `fn`, once per byte from left to right. The callback is never
+retained. A null `fn` raises `<bad-arg>` on the first invocation.
 
 **Raises:** whatever `Func.apply`, `fn`, or the returned `Var`'s truth
 operation raises, or `<alloc-fail>` when the result cannot be allocated.
@@ -293,10 +290,11 @@ Source: `lib/string/search.x`
 
 `meta native List String.find_all(String str, String sub, int start, int end)`
 
-Returns each non-overlapping starting index at which `sub` occurs.
+Returns the starting indexes of non-overlapping matches of `sub` in `str`.
 The search begins at `start` and uses the same normalized exclusive `end`
-as `String.find_within`. `Null` or empty `str` or `sub` returns `nil`. The
-result is a canonical `List` whose cells follow their owning pools.
+as `String.find_within`. `Null` or empty input for either argument returns
+`nil`. The result is a canonical `List`. Its cells remain valid until their
+owning pools are released.
 
 **Raises:** `<alloc-fail>` or `<size-limit>` while constructing the result.
 
@@ -354,14 +352,13 @@ Source: `lib/string/format.x`
 
 `int String.getindex(String str, int index)`
 
-Returns the byte at `index` in `str` as an int, or -1 if out of range.
-This is what `str[index]` lowers to on a canonical `String`, so indexing
-yields an int byte value. A negative `index` counts from the end, so -1
-is the last byte.
+Returns the byte at `index` in `str` as an int, or -1 if out of range. The
+compiler translates `str[index]` on a canonical `String` to this call.
+Negative indices count from the end, so index -1 selects the last byte.
 
-The byte is unsigned, so the result is 0 through 255 on every platform and
--1 means out of range and nothing else. An `index` at or beyond the length
-is out of range.
+The call treats each byte as unsigned, so valid results range from 0
+through 255 on every platform. Only an out-of-range index returns -1. An
+`index` at or beyond the length is out of range.
 
 Source: `lib/string/editing.x`
 
@@ -393,16 +390,18 @@ Source: `lib/string/editing.x`
 
 `Self String.intern_free(Self string)`
 
-Finalizes an owned `String.malloc` buffer into a canonical `String`.
-This takes ownership. The length and hash are computed from the
-buffer's NUL-terminated contents, then the buffer either becomes the
-canonical `String` for that content or, when an equal canonical `String`
-already exists, is released in favor of the existing one. Either way
-the argument must not be used again; keep the return value. Passing an
-already canonical `String` visible in the active pool chain is a harmless
-no-op that returns it unchanged. The argument and its storage must be
-visible in that chain; a canonical `String` from a detached or sibling pool
-is not valid here because installing its pointer would outlive its storage.
+Takes ownership of a `String.malloc` buffer and returns a canonical
+`String`.
+The call computes the length and hash from the buffer's NUL-terminated
+contents. If an equal canonical `String` already exists, the call releases
+the buffer and returns that `String`. Otherwise the buffer becomes the
+canonical `String`. In either case, keep the return value and never use the
+argument again.
+
+Passing an already canonical `String` visible in the active pool chain
+returns it unchanged. The argument and its storage must be visible in that
+chain. A canonical `String` from a detached or sibling pool is invalid here
+because its pointer could outlive its storage.
 
 ```x2c
 ~String buf = String.malloc(6);
@@ -547,14 +546,13 @@ Source: `lib/string/adapters.x`
 `meta native String String.join(String sep, List strings)`
 
 Joins `strings` into one canonical `String` with `sep` between elements.
-The receiver is the separator, not the sequence, so this reads
-`sep.join(parts)`. A null `sep` joins with nothing between elements.
-Empty elements contribute no bytes but still count as positions, so
-joining a split result with the same separator reproduces the original
-text, adjacent separators included. An element that is not a `String`
-contributes what a `String` destination reads from it: its display text,
-rendered once, or nothing for `Null`. A null or empty `List` returns
-NULL, the empty `String`.
+Call `sep.join(parts)` with the separator as the receiver. A null `sep`
+adds no bytes between elements. Empty elements still count as positions, so
+joining a split result with the same separator restores the original text,
+including adjacent separators. Each non-`String` element contributes what a
+`String` destination would receive. `Null` contributes nothing. Other
+values contribute their display text, rendered once. A null or empty `List`
+returns NULL, the empty `String`.
 
 **Raises:** `<size-limit>` when the result cannot fit a `String`,
 `<alloc-fail>` when result storage cannot be allocated, or a cause from
@@ -580,12 +578,11 @@ Source: `lib/string/mapping.x`
 `int String.len(String str)`
 
 Returns the byte length of `str`, excluding the terminating NUL.
-Constant time: the length is cached in the `String`'s private header.
-Lengths count bytes, so a multibyte UTF-8 sequence counts once per byte.
-On a transient `String.malloc` buffer this reports the writable byte
-count.
-
-The empty `String` is the null pointer, whose length is 0.
+The lookup takes constant time because the length is cached in the
+`String`'s private header. Each byte of a multibyte UTF-8 sequence counts
+separately. For a transient `String.malloc` buffer, the result is the
+number of writable bytes. The empty `String` is the null pointer and has
+length 0.
 
 Source: `lib/string/storage.x`
 
@@ -599,11 +596,11 @@ LF, CR, and CRLF end a line, with CRLF counted as one ending. The yielded
 fields agree with `str.split_lines()`, including empty interior lines and
 the rule that a trailing ending does not add a final empty line.
 
-Each yielded field is a canonical `String`. Distinct fields remain resident
-in the active `String` pool; bracket bulk traversal with `Pool.open` /
-`Pool.close` and promote retained values when that residency should be
-temporary. The cursor borrows `str`, whose actual owning pool must remain
-live through traversal.
+Each yielded field is a canonical `String`. Distinct fields remain in the
+active `String` pool. If you need them only during a large traversal, call
+`Pool.open` before the traversal and `Pool.close` afterward. Promote any
+values you want to keep before closing the pool. The cursor borrows `str`,
+whose actual owning pool must remain live through traversal.
 
 **Raises:** `<alloc-fail>` when the cursor descriptor cannot be allocated.
 An empty `String` produces an exhausted cursor.
@@ -615,11 +612,10 @@ Source: `lib/string/cursors.x`
 
 `meta native String String.lower(String str)`
 
-Returns `str` with every upper-case byte lowered.
-Case mapping runs byte by byte through C's `tolower`, so it covers
-ASCII in the default locale and does not case-fold multibyte text. When
-no byte would change, `str` itself is returned after the unchanged
-temporary buffer is released.
+Returns `str` with uppercase bytes converted to lowercase. The conversion
+calls C's `tolower` once per byte. It covers ASCII in the default locale
+and does not case-fold multibyte text. If no byte changes, the call
+releases the temporary buffer and returns `str` itself.
 
 **Raises:** `<alloc-fail>` while constructing the result.
 
@@ -672,15 +668,15 @@ Source: `lib/string/storage.x`
 
 `String String.map(String str, Func fn)`
 
-Returns `str` with `fn` applied to every byte.
-Each byte is boxed from `char` and passed by value. Each result is
-converted to `int` and truncated to the byte that is stored, and that byte
-is what is checked, so a result such as 256 raises because its stored byte
-would be NUL.
-A null or empty `str` returns `str` without invoking the callback.
-Otherwise `fn` is called once per byte from left to right and is
-not retained. Each result must convert to a non-NUL byte.
-A null `fn` raises `<bad-arg>` on the first invocation.
+Returns `str` with `fn` applied to every byte. A null or empty `str` is
+returned unchanged without invoking the callback. Otherwise the call boxes
+each byte from `char` and passes it by value to `fn`, once per byte from
+left to right. The callback is never retained. A null `fn` raises
+`<bad-arg>` on the first invocation.
+
+Each result is converted to `int` and truncated to one byte. That byte must
+be non-NUL. For example, a result of 256 raises an error because truncation
+would produce NUL.
 
 **Raises:** whatever `Func.apply`, `fn`, or result conversion raises,
 `<bad-result>` when the converted result is zero, or `<alloc-fail>` when
@@ -694,13 +690,12 @@ Source: `lib/string/mapping.x`
 `String String.new(const char *str)`
 
 Returns the canonical `String` holding the bytes of the C string `str`.
-The input is borrowed and copied, so `str` may be a stack buffer and
-mutating it afterwards does not disturb the result. Equal nonempty content
-visible in the active pool chain yields the same pointer, which is why
-`==` on canonical `String`s from that chain is a content comparison. A
-detached or sibling pool may hold a distinct equal pointer. Null or empty
-input canonicalizes to the null pointer, the empty `String`'s only
-representation.
+The call borrows `str` and copies its bytes. You can pass a stack buffer
+and modify it afterwards without changing the result. Equal nonempty
+strings in the active pool chain share a pointer, so `==` compares their
+contents. A detached or sibling pool may store the same bytes at a
+different address. Null or empty input returns the null pointer, the only
+representation of the empty `String`.
 
 **Raises:** `<size-limit>` when `str` is too long for a `String`, or
 `<alloc-fail>` when canonical storage cannot be allocated.
@@ -755,16 +750,14 @@ Source: `lib/string/building.x`
 `meta native List String.partition(String str, String sep)`
 
 Splits `str` at the first `sep` into a three-element `List`.
-The elements are the text before the separator, the separator itself,
-and the text after it. When `sep` does not occur, the result is `str`
-followed by two empty `String`s, so the shape is three elements either
-way and a caller can destructure it without testing for the separator
-first. A leading separator gives an empty first element and a missing
-separator gives two empty trailing elements, so compare the middle element
-against `sep` if you need to tell them apart. The result and any new
-substrings are canonical and follow their owning `List` and `String` pools.
-Unchanged `str` and `sep` elements are borrowed into the result, so a
-transient input must outlive the returned `List`.
+The elements are the text before the separator, the separator itself, and
+the text after it. If `str` starts with `sep`, the first element is empty.
+If `sep` is absent, the result is `str` followed by two empty `String`s.
+You can always unpack three elements and compare the middle one with `sep`
+to check for a match.
+The result and any new substrings are canonical and follow their owning
+`List` and `String` pools. The result borrows any unchanged `str` and `sep`
+elements, so a transient input must outlive the returned `List`.
 
 **Raises:** `<alloc-fail>` or `<size-limit>` while constructing the result.
 
@@ -829,17 +822,15 @@ Source: `lib/string/building.x`
 
 `meta native String String.replace(String str, String old, String replacement, List @limit)`
 
-Returns `str` with occurrences of `old` replaced by `replacement`.
-An optional limit bounds the replacements; omitted or negative means all.
-Scanning runs left to right and matches do not overlap: each one
-resumes after the text it consumed, so replacing `aa` in `aaaa` performs
-two replacements, not three. Replaced text is never rescanned, so a
-`replacement` that contains `old` does not loop. An empty `replacement`
-deletes the matches.
+Returns `str` with occurrences of `old` replaced by `replacement`. Omit the
+optional limit or pass a negative value to replace all matches. Scanning
+proceeds left to right and resumes after each match. Matches never overlap,
+so replacing `aa` in `aaaa` makes two replacements. The scan skips inserted
+text, even when `replacement` contains `old`. An empty `replacement`
+deletes matches.
 
-When there is nothing to replace, `str` itself is returned, so the
-result may be the same pointer as the input. An empty or null `old`
-returns `str`.
+If `old` is null or empty, or there is nothing to replace, the result is
+the original `str` pointer.
 
 **Raises:** `<bad-arity>` for more than one limit, conversion failures,
 or the same causes as `String.replace_n`.
@@ -880,10 +871,9 @@ Source: `lib/string/escape.x`
 `meta native int String.rfind(String str, String sub)`
 
 Returns the index of the last occurrence of `sub` in `str`, or -1.
-Scanning runs backwards from the end, and the returned index still
-measures from the start of `str`. An empty `sub` reports the length of
-`str`, matching after the last byte and mirroring the forward search
-reporting 0.
+The search runs backwards, but the index counts from the start of `str`. An
+empty `sub` matches after the last byte, at the length of `str`. The
+forward search finds an empty `sub` at index 0.
 
 Source: `lib/string/search.x`
 
@@ -989,11 +979,11 @@ Separators are not coalesced, so adjacent separators produce empty
 fields. The yielded fields agree with `str.split(sep)`. A null or empty
 separator yields `str` once, while an empty `str` yields nothing.
 
-Each yielded field is a canonical `String`. Distinct fields remain resident
-in the active `String` pool; bracket bulk traversal with `Pool.open` /
-`Pool.close` and promote retained values when that residency should be
-temporary. The cursor borrows `str` and `sep`; both actual owning pools
-must remain live through traversal.
+Each yielded field is a canonical `String`. Distinct fields remain in the
+active `String` pool. If you need them only during a large traversal, call
+`Pool.open` before the traversal and `Pool.close` afterward. Promote any
+values you want to keep before closing the pool. The cursor borrows `str`
+and `sep`; both actual owning pools must remain live through traversal.
 
 **Raises:** `<alloc-fail>` when the cursor descriptor cannot be allocated.
 
@@ -1018,8 +1008,8 @@ Source: `lib/string/mapping.x`
 `meta native int String.startswith(String str, List @prefixes)`
 
 Reports whether `str` starts with any supplied prefix.
-No prefixes returns false. An empty prefix matches every String.
-Arguments and splices are evaluated once in order before matching.
+With no prefixes, the result is false. An empty prefix matches every
+String. Arguments and splices are evaluated once in order before matching.
 
 Source: `lib/string/search.x`
 
@@ -1048,18 +1038,18 @@ Source: `lib/string/splitting.x`
 
 `meta native int String.try_double(String str, double &?out)`
 
-Parses all of `str` as a floating-point number, writing `out`.
-Returns 1 and writes `out` on success; returns 0 and leaves `out`
-untouched on failure.
+Parses the entire string as a floating-point number. On success the call
+writes the value through `out` and returns 1. On failure it leaves `out`
+unchanged and returns 0.
 
-The whole string must be the number, on the same terms as
-`String.try_long`: leading and trailing whitespace are allowed and any
-other unconsumed character is a failure, so `1.5junk` does not parse.
+As with `String.try_long`, leading and trailing whitespace are allowed. Any
+other unconsumed character causes failure. For example, `1.5junk` fails.
+The integer prefixes `0o` and `0b` also leave unconsumed text, so `0b101`
+fails.
 
-It accepts what C's `strtod` accepts, including hex-float literals such
-as `0x1p4` and the `inf` and `nan` spellings. A value that overflows or
-underflows `double` fails. The integer parser's `0o` and `0b` prefixes
-leave unconsumed text, so `0b101` fails the complete-parse check.
+The parser accepts the forms recognized by C's `strtod`, including
+hexadecimal floating-point literals such as `0x1p4` and the spellings `inf`
+and `nan`. Overflow or underflow of `double` causes failure.
 
 Source: `lib/string/number.x`
 
@@ -1068,15 +1058,14 @@ Source: `lib/string/number.x`
 
 `meta native int String.try_long(String str, long &?out)`
 
-Parses all of `str` as an integer, writing it through `out`.
-Returns 1 and writes `out` on success; returns 0 and leaves `out`
-untouched on failure.
+Parses the entire string as an integer. On success the call writes the
+value through `out` and returns 1. On failure it leaves `out` unchanged and
+returns 0.
 
-The whole string must be the number. Leading and trailing whitespace are
-allowed and any other unconsumed character is a failure, so `42` succeeds
-and `42junk` does not. A `+` or `-` sign is accepted, and the radix
-prefixes `0x`, `0o`, `0b`, and C's leading-zero octal are recognized.
-A value outside the range of `long` fails.
+Leading and trailing whitespace are allowed. Any other unconsumed character
+causes failure, so `42` succeeds and `42junk` fails. The parser accepts a
+`+` or `-` sign, the radix prefixes `0x`, `0o`, and `0b`, and C's
+leading-zero octal notation. The value must fit in a `long`.
 
 ```x2c
 ~long value = 0;
@@ -1122,10 +1111,10 @@ Source: `lib/string/escape.x`
 
 `meta native String String.upper(String str)`
 
-Returns `str` with every lower-case byte raised.
-Like `String.lower`, mapping runs byte by byte through C's `toupper` and
-covers ASCII in the default locale. `str` itself is returned when nothing
-would change.
+Returns `str` with lowercase bytes converted to uppercase. Like
+`String.lower`, the conversion works byte by byte and covers ASCII in the
+default locale. It uses C's `toupper` and returns `str` itself if no byte
+changes.
 
 **Raises:** `<alloc-fail>` while constructing the result.
 
@@ -1165,11 +1154,11 @@ Runs of C `isspace` bytes are coalesced, leading and trailing whitespace
 is ignored, and no empty `String` is yielded. `str.splits(" ")` instead
 preserves empty fields around every explicit separator.
 
-Each yielded field is a canonical `String`. Distinct fields remain resident
-in the active `String` pool; bracket bulk traversal with `Pool.open` /
-`Pool.close` and promote retained values when that residency should be
-temporary. The cursor borrows `str`, whose actual owning pool must remain
-live through traversal.
+Each yielded field is a canonical `String`. Distinct fields remain in the
+active `String` pool. If you need them only during a large traversal, call
+`Pool.open` before the traversal and `Pool.close` afterward. Promote any
+values you want to keep before closing the pool. The cursor borrows `str`,
+whose actual owning pool must remain live through traversal.
 
 **Raises:** `<alloc-fail>` when the cursor descriptor cannot be allocated.
 An empty `String` produces an exhausted cursor.
@@ -1194,7 +1183,7 @@ Source: `lib/string/cursors.x`
 | [`String.new_in`](#String.new_in) | Returns the canonical `String` for at most `length` borrowed bytes in `pool`. |
 | [`String.new_len`](#String.new_len) | Returns the canonical `String` holding at most `len` bytes of `str`. |
 | [`String.parse`](#String.parse) | Returns the canonical unescaped contents of `str`. |
-| [`String.parse_char`](#String.parse_char) | Parses one leading single-quoted escaped or literal byte, or returns -1. |
+| [`String.parse_char`](#String.parse_char) | Parses a single-quoted byte at the start of the input. |
 | [`String.printf`](#String.printf) | Formats a canonical `String` from `fmt` and the trailing arguments. |
 | [`String.promote`](#String.promote) | Moves `str` from the active pool to its parent and returns the same pointer. |
 | [`String.str`](#String.str) | Returns `str` itself as its display `String` without copying or retaining it. |
@@ -1319,12 +1308,12 @@ Source: `lib/string/storage.x`
 `meta native Self String.intern(Self string)`
 
 Returns the canonical `String` for the borrowed bytes of `string`.
-This is `String.new` under another name. The bytes are copied into
-canonical storage and the caller keeps ownership of whatever buffer it
-passed in, so a stack array or a C library return value is a fine
-argument. It is not the finalizer for a `String.malloc` buffer:
-handing one here interns a second copy and leaves the buffer for the
-caller to free. Use `String.intern_free` for an owned buffer.
+This is an alias for `String.new`. It copies the bytes into canonical
+storage, so you can pass a stack array or a C library result. You retain
+ownership of the input buffer.
+Passing a `String.malloc` buffer here interns a separate copy and leaves
+you responsible for freeing the buffer. To finalize an owned buffer, use
+`String.intern_free`.
 
 **Raises:** `<alloc-fail>` when canonical storage cannot be allocated. `Null`
 or empty input returns NULL, the empty `String`, without raising.
@@ -1400,11 +1389,11 @@ Source: `lib/string/escape.x`
 
 `meta native int String.parse_char(String str)`
 
-Parses one leading single-quoted escaped or literal byte, or returns -1.
-The opening quote, one decoded byte, and a closing quote are required.
-Text after that closing quote is ignored. A decoded NUL is returned as
-zero; malformed and null input returns -1, as does an octal escape above
-`\377`, which does not fit a byte.
+Parses a single-quoted byte at the start of the input. The quotes must
+enclose one literal or escaped byte. The parser ignores text after the
+closing quote and returns zero for a decoded NUL. It returns -1 for null or
+malformed input, including an octal escape above `\377` that does not fit
+in a byte.
 
 Source: `lib/string/escape.x`
 
@@ -1413,13 +1402,13 @@ Source: `lib/string/escape.x`
 
 `String String.printf(String fmt, ...)`
 
-Formats a canonical `String` from `fmt` and the trailing arguments.
-The receiver is the format `String`, so format-dependent construction reads
-`%"%-12s %.2f".printf(name, score)`. Conversions, promotion rules, and
-argument matching are C's, since the work is done by `vsnprintf`;
-canonical `String`s are NUL-terminated and satisfy `%s` directly. Prefer
-`%"$name has $(name.len()) bytes"` when interpolation already says what
-you want, and `String.format` when the arguments must be checked.
+Formats a canonical `String` from `fmt` and the trailing arguments. Call
+`printf` on the format `String`, as in `%"%-12s %.2f".printf(name, score)`.
+Formatting uses `vsnprintf`, so C rules govern conversions, promotions, and
+argument matching. Canonical `String`s are NUL-terminated and work directly
+with `%s`. Prefer interpolation when it suffices, as in `%"$name has
+$(name.len()) bytes"`. Use `String.format` when the arguments need
+checking.
 
 **Raises:** `<alloc-fail>` when result storage cannot be allocated. An empty
 `fmt` or formatting error also returns NULL without raising. Arguments

@@ -5,7 +5,6 @@ tab: Threads and channels
 order: 12
 home: false
 ---
-Feed lines from one worker to another through a bounded channel and read the
-result after both workers join.
+Send lines between two workers through a bounded channel. Read the result after both workers finish.
 
 [View source](https://github.com/gwf/x2c/blob/main/examples/tours/language/threads.x).

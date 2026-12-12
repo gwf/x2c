@@ -23,7 +23,7 @@ Include it with `#include "substring.x"`.
 | [`Substring.new`](#Substring.new) | Borrows length bytes at offset. |
 | [`Substring.str`](#Substring.str) | Materializes a canonical String in the active pool. |
 | [`Substring.string`](#Substring.string) | Materializes the same canonical String as str(). |
-| [`Substring.try_next`](#Substring.try_next) | Yields the next word view. |
+| [`Substring.try_next`](#Substring.try_next) | Yields a borrowed view of the next word without allocating. |
 
 ### `String`
 
@@ -107,9 +107,10 @@ Source: `lib/substring.x`
 
 `int Substring.try_next(String source, int &cursor, Substring &out)`
 
-Yields the next word view. Start the caller-owned cursor at zero. The
-source must stay live; exhaustion leaves cursor and out unchanged.
-foreach (Substr word in source) uses this allocation-free cursor.
+Yields a borrowed view of the next word without allocating.
+Initialize the caller-owned `cursor` to zero and keep the source alive. At
+the end of the input, `cursor` and `out` stay unchanged. The loop
+`foreach (Substr word in source)` uses this cursor.
 
 Source: `lib/substring.x`
 
@@ -118,7 +119,7 @@ Source: `lib/substring.x`
 | Type | Kind | Summary |
 | --- | --- | --- |
 | [`Substr`](#Substr) | alias | Short name for the same borrowed view representation as Substring. |
-| [`Substring`](#Substring) | struct | A borrowed immutable range of a String. |
+| [`Substring`](#Substring) | struct | An immutable view of a borrowed byte range in a `String`. |
 
 <a id="Substr"></a>
 ### Substr
@@ -134,10 +135,11 @@ Source: `lib/substring.x`
 
 `typedef struct Substring { String source; int offset, length; } Substring`
 
-A borrowed immutable range of a String. Assignment copies the view and
-allocates nothing. Keep the source alive and unchanged through every use;
-use str() or string() to obtain a canonical String in the active pool.
-Construct views through Substring.new or String.substring.
+An immutable view of a borrowed byte range in a `String`.
+Create a view with `Substring.new` or `String.substring`. Assignment copies
+the view without allocating. Keep the source alive and unchanged while you
+use the view. To obtain a canonical `String` in the active pool, call
+`str()` or `string()`.
 
 Source: `lib/substring.x`
 

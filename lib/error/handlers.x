@@ -22,16 +22,17 @@ static pthread_once_t catch_site_mutex_once =
    is the record count at its registration, so the records above it are the
    errors raised since. */
 
-/** Pushes an observing handler and returns its removal handle.
-    The handler sees a borrowed view of errors raised after this registration;
-    the view is valid only during the callback. Use `Error.snapshot` for any
-    value that must escape. Returning `<handled>` consumes that slice,
-    `<declined>` leaves it for outer handlers, and `<fatal>` reaches the error
-    floor. For a shared non-returning cause, `<handled>` also reaches the
-    floor. A null callback or unavailable runtime returns NULL without
-    registering. Raises `<alloc-fail>` if registration storage cannot be
-    allocated. `data` is retained by value without copying its referent, so
-    any referenced storage must outlive the registration.
+/** Registers an observing handler and returns a handle for removing it. The
+    callback borrows a view of errors raised since registration. The view is
+    valid only during the callback. Use `Error.snapshot` to keep a value
+    longer. Returning `<handled>` consumes those errors. Returning `<declined>`
+    leaves them for outer handlers. Returning `<fatal>` reaches the error
+    floor, as does `<handled>` for a shared non-returning cause.
+    If the callback is null or the runtime is unavailable, the call returns
+    NULL without registering a handler. It raises `<alloc-fail>` if
+    registration storage cannot be allocated. The registration retains `data`
+    by value without copying its referent. Any referenced storage must outlive
+    the registration.
 */
 ErrorHandler Error.push(ErrorHandlerFn fn, Var data) {
   if (!Error.ready() || !fn) return NULL;

@@ -205,7 +205,7 @@ Source: `lib/common.x`
 | [`x2c_initialize_protocols`](#x2c_initialize_protocols) | Runs compiler-generated runtime protocol registration. |
 | [`x2c_normalize_index`](#x2c_normalize_index) | Normalizes one element index against `length`. |
 | [`x2c_normalize_slice`](#x2c_normalize_slice) | Normalizes slice bounds and returns the resulting element count. |
-| [`x2c_slice_bound`](#x2c_slice_bound) | Returns an explicit slice `bound` that `x2c_normalize_slice` cannot read as omitted. |
+| [`x2c_slice_bound`](#x2c_slice_bound) | Protects an explicit slice `bound` from being treated as omitted. |
 | [`x2c_var_add_lane`](#x2c_var_add_lane) | Returns `Var.add(lhs, rhs)`, adding two `<i32>` operands inline. |
 | [`x2c_var_div_lane`](#x2c_var_div_lane) | Returns `Var.div(lhs, rhs)`, dividing two `<i32>` operands inline. |
 | [`x2c_var_equal_lane`](#x2c_var_equal_lane) | Returns `x2c_var_equal(lhs, rhs)`, comparing two `<i32>` operands inline. |
@@ -334,9 +334,10 @@ Source: `lib/common.x`
 
 `int x2c_slice_bound(int bound)`
 
-Returns an explicit slice `bound` that `x2c_normalize_slice` cannot
-read as omitted. INT_MIN becomes INT_MIN + 1, which every collection
-shorter than INT_MAX clamps the same way.
+Protects an explicit slice `bound` from being treated as omitted.
+`x2c_normalize_slice` uses INT_MIN for an omitted bound, so this function
+maps INT_MIN to INT_MIN + 1. For collections shorter than INT_MAX, both
+values clamp to the same endpoint.
 
 Source: `lib/common.x`
 
@@ -687,12 +688,11 @@ Source: `lib/common.x`
 
 `inline int Var.is_row(Var value, unsigned top, unsigned long mask, unsigned long bottom)`
 
-Reports whether `value` occupies the encoding row at `top`/`bottom`.
-`mask` selects the bits the decoder discriminates on within `top`'s
-group, so a caller that already has the row tests it with two
-compares instead of a decode. `var-tags.x` projects the rows that
-qualify; a row whose decoded form carries a validity clause is not one
-of them and must call `Var.is`.
+Reports whether `value` occupies the encoding row at `top`/`bottom`. Within
+the group selected by `top`, `mask` selects the bits that distinguish the
+row. If you already have the row, you can test it with two comparisons
+without decoding the value. `var-tags.x` projects the eligible rows. If the
+decoded form includes a validity clause, use `Var.is` instead.
 
 Source: `lib/common.x`
 
@@ -1154,7 +1154,7 @@ Source: `lib/common.x`
 | [`Buffer`](#Buffer) | struct | Opaque handle to a `Scope`-owned mutable text builder. |
 | [`Bytes`](#Bytes) | alias | Data pointer into `Block`-owned raw element storage. |
 | [`Context`](#Context) | struct | Bounded `Scope`, `Error`, `Match`, and optional canonical-pool state. |
-| [`File`](#File) | alias | Native stdio stream handle whose opener determines close ownership. |
+| [`File`](#File) | alias | A native stdio stream handle. |
 | [`Func`](#Func) | struct | `Scope`-owned generic native-call adapter and optional bound context. |
 | [`Iter`](#Iter) | struct | Mutable traversal state whose sources must outlive its iteration. |
 | [`Map`](#Map) | struct | `Scope`-owned mutable table mapping `Var` keys to `Var` values. |
@@ -1246,7 +1246,8 @@ Source: `lib/common.x`
 
 `typedef FILE *File`
 
-Native stdio stream handle whose opener determines close ownership.
+A native stdio stream handle. How the stream was opened determines who must
+close it.
 
 Source: `lib/common.x`
 

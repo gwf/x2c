@@ -1,15 +1,14 @@
 # AST Grammar
 
-This chapter describes the compiler's canonical List structures. Use it to read
-a literal AST construction, a structural pattern, or an AST dump. The
-[source grammar](../reference/syntax/grammar.md) describes tokens; this
-chapter describes the values those tokens become.
+Use this chapter to read a literal AST construction, a structural pattern,
+or an AST dump. The [source grammar](../reference/syntax/grammar.md)
+describes the tokens the parser reads. Here you can see the canonical Lists
+it builds from them.
 
-This chapter describes the implementation and may lag behind it; the
-compiler source is authoritative. The structures are implementation contracts,
-not a promise that internal representations remain compatible between
-compiler versions. Language meaning remains in the
-[language reference](../reference/language.md).
+These layouts can change between compiler versions. If the documentation
+lags behind the implementation, consult the compiler source for the current
+layout. For the meaning of a language construct, see the [language
+reference](../reference/language.md).
 
 Macro authors should start with [macros](../guide/macros.md),
 [meta functions](../guide/meta-functions.md),
@@ -31,11 +30,10 @@ describe an actual List. Thus `(args EXPR*)` contains an `args` head followed
 by expression children; `(ROW*)` is an untagged List of rows. These repetition
 marks are grammar notation, not Match pattern syntax.
 
-`()` is the empty List, represented by `NULL`. Depending on its field, it means
-absence, an empty sequence, an unspecified type, or an empty operand. It is
-distinct from `(nil)`, the AST content that produces a null List value, and
-from a `Var` holding `void`. Do not assign one meaning to every empty List
-without reading its enclosing production.
+An empty List, `()`, is represented by `NULL`. Read the enclosing production
+to find out whether it means absence, an empty sequence, an unspecified
+type, or an empty operand. Two other forms have distinct meanings. The AST
+content `(nil)` produces a null List value, and a `Var` can hold `void`.
 
 `EXPR` means a typed expression shell. `TYPE` means a semantic Type List;
 `BASE` means declaration specifier syntax. `NODE` means syntax appropriate to
@@ -43,10 +41,10 @@ its position and stage. `VALUE` means an ordinary Var value; it need not be
 syntax. A `BINDING` is the identity record defined below. Source-location,
 macro-context, and registry data are named separately from program syntax.
 
-A field corresponding to source syntax may already contain derived types,
-converted operands, generated declarations, and binding identities. Its source
-origin does not make every descendant source-written. Conversely, constructed
-Lists use the same structural contracts as parsed source.
+Even when a field corresponds to source text, the compiler may already have
+added derived types, converted operands, generated declarations, or binding
+identities. Constructed Lists follow the same structural rules as Lists
+parsed from source.
 
 ### Stages and positions
 
@@ -492,18 +490,20 @@ OPTIONAL-EXPR ::= EXPR | ()
 PREPROCESSOR ::= (preproc TEXT)
 ```
 
-`block` introduces braces/scope; `group` retains governed preprocessor
-structure without adding braces. `seq` splices syntax items at unit/block
-boundaries. It is consumed there during binding/lowering, not emitted as a
-special C statement. A sequence is not automatically legal as one governed
-statement.
+A `block` introduces braces and a scope. A `group` preserves the structure
+of a preprocessor group without adding braces. During binding or lowering,
+the compiler splices the items of a `seq` into a unit or block. It emits no
+special C statement for `seq`. A sequence is not necessarily valid where a
+single governed statement is required.
 
-`(return)` has no value. Bound value returns retain the function's target TYPE,
-as `(return TYPE EXPR)`; lowering converts the operand and removes that field,
-yielding `(return EXPR)`. The same head therefore has three legal layouts. At
-emission only, `stmnt` may also wrap lowered statement content, such as `(stmnt
-(return EXPR))` from a generated callable helper; the emitter appends a
-semicolon.
+The `return` head has three layouts. A bare return is `(return)`. A bound
+return with a value is `(return TYPE EXPR)`, where TYPE is the function's
+result type. Lowering converts the operand to that type, then drops the type
+field to leave `(return EXPR)`.
+
+At emission only, `stmnt` can wrap lowered statement content. For example, a
+generated callable helper can contain `(stmnt (return EXPR))`. The emitter
+appends a semicolon.
 
 Owners: [Compiler.finish_return_statement, Compiler.parse_governed,
 _block_items, _goto_statement][statements]; [_bind_form and control
@@ -785,13 +785,14 @@ production](../reference/language.md#named-types-and-declaration-production).
 
 #### Declaration bundle rows
 
-A `Declaration` macro, or a `NamedType` decorator, produces declarations once
-while the owning source's public declarations are collected. Its result is
-retained for full binding; the producer is not evaluated again to obtain its
-bodies. Nested declaration producers share this rule. Static publication and
-ordinary dependency invalidation apply to the retained result.
-Imported and cached declarations publish the selected signatures of their
-owning source.
+When collecting a source file's public declarations, the compiler runs each
+`Declaration` macro or `NamedType` decorator once. It saves the result for
+full binding, so it can bind the bodies without running the producer again.
+This also applies to nested declaration producers.
+
+The usual rules for static publication and dependency invalidation apply to
+the saved result. Imported and cached declarations publish the signatures
+selected in their own source file.
 
 The canonical container is `(declaration-bundle (rows ITEM ...))`. Rows may
 include ordinary top-level syntax and these constructible forms:
@@ -964,16 +965,18 @@ MATCH-TEST ::= (m-all TEST*) | (m-any TEST*)
              | (m-take LOCAL CURSOR) | (m-bits CURSOR BITS)
 ```
 
-Match lowering writes code that is already lowered. `placed` wraps a lowered
-match switch or arm. The transform lowers only the source parts that the
-active lowering watches inside it and renders the rest as C text; emission
-prints NODE. A bound arm reads its private numeric capture local through
-`m-slot` with the capture index. The match tests are C conditions over List cells. `m-all` and
-`m-any` join two or more tests with `&&` and `||`. `m-next` assigns the `cdr`
-of PRIOR to CURSOR, then evaluates to true. `m-step` makes the same assignment
-and tests the new cursor. `m-take` assigns the `car` of CURSOR to LOCAL, then
-evaluates to true. `m-bits` compares the `u64` bits of the `car` of CURSOR with
-the `uint64_t` literal BITS.
+The `placed` form wraps a match switch or arm that the match component has
+already lowered. The transform lowers only the source parts tracked by the
+active rule and renders the rest as C text. The emitter prints NODE.
+
+A bound arm uses `m-slot` and the capture index to read its private numeric
+capture local. The match tests are C conditions on List cells. Use `m-all`
+to join two or more tests with `&&` and `m-any` to join them with `||`.
+
+Both `m-next` and `m-step` assign the `cdr` of PRIOR to CURSOR. The first
+always evaluates to true. The second tests the new cursor. The `m-take` form
+assigns the `car` of CURSOR to LOCAL and evaluates to true. The `m-bits`
+form compares the `u64` bits of that `car` with the `uint64_t` literal BITS.
 
 Owners: `src/components/pattern-match.x` writes these forms,
 `_placed` in `src/transform/traversal.x` lowers placed code, and
@@ -1350,12 +1353,13 @@ sequences can start with String text, another List, or numeric zero. Argument,
 parameter, arm, capture, initializer-choice, environment, and path rows can be
 untagged. Their enclosing productions determine how to read them.
 
-For example, a pattern `(expr TYPE (call CALLEE (args ...)))` first establishes
-the typed shell, then the call content, then its ordered arguments. A pattern
-on `(return TYPE EXPR)` is recognizing the bound return stage; the lowered
-stage has no type field. A match on `(capture ...)` must know
-whether it is reading a lambda capture or a macro invocation capture. Use this
-chapter's production and stage together when reading such patterns.
+Read each pattern in the context of its production and compiler stage. For
+example, `(expr TYPE (call CALLEE (args ...)))` matches a typed shell, the
+call it contains, and the arguments in order.
+
+A pattern for `(return TYPE EXPR)` matches a bound return. After lowering,
+the type field is gone. For `(capture ...)`, check the enclosing production
+to distinguish a lambda capture from a macro invocation capture.
 
 [binding]: https://github.com/gwf/x2c/blob/main/src/parse/binding.x
 [ast]: https://github.com/gwf/x2c/blob/main/src/ast.x

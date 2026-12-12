@@ -145,19 +145,16 @@ Scope Var.wide_owner(Var v) => v.is_wide() ? Scope.owner(_wide_box(v)) : NULL;
 
 // payload readers
 
-/** Returns `v`'s payload as a `double` when its tag is floating, or 0.0.
-    Handles `<f32>`, `<f64>`, and `<ldouble>`, and reconstructs NaN,
-    `+Inf`, and `-Inf` from their discrete tags. An `<ldouble>` payload is
-    narrowed to `double`; call `Var.long_double_value` to keep the full
+/** Returns the floating-point payload as a `double`, or 0.0 for an unhandled
+    tag. The call reads `<f32>`, `<f64>`, and `<ldouble>` and reconstructs NaN,
+    `+Inf`, and `-Inf` from their discrete tags. It narrows an `<ldouble>`
+    payload to `double`. Use `Var.long_double_value` to keep the full
     precision.
 
-    Like the other raw payload readers this one is silent. An integer, a
-    `String`, or `void` reads as 0.0, and nothing distinguishes that from a
-    stored zero. When the tag is not already known, convert with
-    `Var.convert` in `lib/var/conversion.x`, which raises a conversion failure;
-    the scalar-named readers such as `Var.double` do this for you.
-
-    An unhandled tag yields 0.0.
+    An integer, a `String`, or `void` gives the same result as a stored zero,
+    with no error. If you do not know the tag, use `Var.convert` in
+    `lib/var/conversion.x`. That operation raises on conversion failure. Scalar
+    readers such as `Var.double` call it for you.
 */
 meta native double Var.floating(Var v) {
   switch (v.tag()) {
@@ -223,23 +220,18 @@ meta native long Var.integer(Var v) {
 }
 
 /** Returns the payload of a `<long>` box, or 0 if `v` has a different tag.
-    The test is on the tag, so a `<ulong>`, `<llong>`, or `<i32>` value
-    reads as 0 with no complaint. `Var.integer` accepts any integer family;
-    use this one when the tag is known and the payload must survive intact.
-
-    A tag mismatch yields 0.
+    Even `<ulong>`, `<llong>`, and `<i32>` values return 0 without an error.
+    Use this reader when you know the tag and need the full payload.
+    `Var.integer` accepts every integer family.
 */
 meta native long Var.long_value(Var v) =>
   v is <long> ? _wide_box(v).value.long_value : 0;
 
 /** Returns the payload of a `<ulong>` box, or 0 if `v` has a different tag.
-    Prefer this to `Var.integer` for a `<ulong>`: the general reader casts the
-    payload to `long`, which reinterprets anything above `LONG_MAX` as
-    negative, while this reader returns the unsigned value. A tag that is
-    not `<ulong>` yields 0 silently, so test with `Var.is` when the tag is in
-    doubt.
-
-    A tag mismatch yields 0.
+    Prefer this reader for a `<ulong>` because it preserves the unsigned value.
+    `Var.integer` casts the payload to `long`, so values above `LONG_MAX`
+    become negative. A tag other than `<ulong>` produces no error. If you are
+    unsure of the tag, check it first with `Var.is`.
 */
 meta native unsigned long Var.ulong_value(Var v) =>
   v is <ulong> ? _wide_box(v).value.ulong_value : 0;
@@ -331,11 +323,9 @@ int Var.wide_compare(Var a, Var b) {
 }
 
 /** Returns the payload of an `<ldouble>` box, or 0.0 if `v` has another tag.
-    This is the only reader that preserves a `long double`. Every other
-    floating tag, `<f64>` included, yields 0.0 here instead of being widened.
-    `Var.floating` is the general floating reader.
-
-    A tag mismatch yields 0.0.
+    Only this reader preserves a `long double`. Every other floating tag,
+    including `<f64>`, yields 0.0 without widening. Use `Var.floating` for the
+    general floating-point reader.
 */
 meta native long double Var.long_double_value(Var v) =>
   v is <ldouble> ? _wide_box(v).value.long_double_value : 0.0L;

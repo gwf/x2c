@@ -45,9 +45,7 @@ entry. Access captures by name, then split the message on vertical bars,
 consuming the surrounding whitespace. Lines that do not match, such as
 the log's rotation marker, are skipped.
 
-The first parsed entry appears below. The complete example also counts
-entries in a Map and prints a summary: two from `sshd` and one from
-`cron`.
+The complete example also counts entries by program in a Map. Two entries came from `sshd` and one from `cron`.
 
 First entry's output:
 

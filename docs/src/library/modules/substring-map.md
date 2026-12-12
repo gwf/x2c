@@ -267,9 +267,10 @@ Source: `lib/substring-map.x`
 
 `MapSubInt MapSubInt.new_capacity(unsigned capacity)`
 
-Creates an empty count table with exactly `capacity` buckets in the
-current Scope. Presizing for the expected number of distinct words
-avoids regrowth; the table still grows past three-quarters full.
+Creates an empty count table with exactly `capacity` buckets in the current
+Scope.
+The table grows past three-quarters full. Choose enough buckets for the
+expected number of distinct words to avoid resizing.
 
 **Raises:** `<bad-arg>` unless `capacity` is a power of two of at least two.
 
@@ -279,17 +280,18 @@ Source: `lib/substring-map.x`
 
 | Type | Kind | Summary |
 | --- | --- | --- |
-| [`MapSubInt`](#MapSubInt) | struct | A scope-owned count table that borrows Substr keys. |
+| [`MapSubInt`](#MapSubInt) | struct | A scope-owned table of counts keyed by borrowed `Substr` views. |
 
 <a id="MapSubInt"></a>
 ### MapSubInt
 
 `typedef struct MapSubInt { Scope scope, Bytes hashes, entries; unsigned used, capacity, mask; } *MapSubInt`
 
-A scope-owned count table that borrows Substr keys. Keep every source
-String alive and unchanged until the table's final use. Counting copies
-only the view; strings() materializes each unique key once. Context export
-preserves the table and exports the source Strings used by its views.
+A scope-owned table of counts keyed by borrowed `Substr` views.
+Counting copies only the view. Keep each source `String` alive and
+unchanged until the table's last use. Calling `strings()` creates a
+canonical `String` for each distinct key once. A `Context` export preserves
+the table and exports the source `String`s used by its views.
 
 Source: `lib/substring-map.x`
 

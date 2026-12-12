@@ -48,12 +48,17 @@ description at the `$` call:
  (fields (("x" (int)) ("y" (int)) ("z" (int)))) (methods ()))
 ```
 
-`name` is the type's name, or `""` when it has none. `kind` is `struct`,
-`union`, `enum`, `pointer`, `scalar` or `other`. `type` is the canonical
-type, and `fields` lists the `(name type)` rows of a struct or union's
-named fields in declaration order. `methods` lists the names of the type's
-direct dotted methods. Read a part with `List.assoc`. Pass the same hole twice when a function needs both the code
-and its type, as `shape_reads` does below.
+Use `List.assoc` to read the parts of the type description.
+
+- `name` gives the type's name, or `""` for an unnamed type.
+- `kind` is `struct`, `union`, `enum`, `pointer`, `scalar`, or `other`.
+- `type` is the canonical type.
+- `fields` lists the named fields of a struct or union as `(name type)`
+  rows in declaration order.
+- `methods` lists the names of the type's direct dotted methods.
+
+If a function needs both the code and its type, pass the same hole twice, as
+`shape_reads` does below.
 
 The function's result determines the expansion. A `List` that a
 quotation built represents code. A typed quotation of one value, such as
@@ -256,14 +261,15 @@ intended function scope.
 
 ## Quoting code with `$!`
 
-A template that a `meta` function uses once can be written where it is used.
-`$!( expression )` builds an expression, `$!{ items }` builds statements, and
-`$!Unit{ ... }`, `$!Field{ ... }`, or another category name before the braces
-builds that kind of code. A `$name` inside refers to the function's local
-`name` and inserts its value: syntax where the position takes syntax, and a
-number, String, or Symbol as a literal. `@name` splices a `List` local.
-`$(expression)` inserts any value; see below. Each local's first position
-determines what it fills.
+If a `meta` function uses a template only once, you can write it inline as a
+quotation. Use `$!( expression )` for an expression and `$!{ items }` for
+statements. For other kinds of code, put the category before the braces, as
+in `$!Unit{ ... }` or `$!Field{ ... }`.
+
+Within the quotation, `$name` inserts the value of the local variable
+`name`. Its first use determines what it supplies. A syntax position takes
+syntax. A number, String, or Symbol becomes a literal. Use `@name` to splice
+a local `List` or `$(expression)` to insert a computed value.
 
 <div class="reading-wide">
 
@@ -297,21 +303,26 @@ one
 
 </div>
 
-A quotation is an anonymous macro applied at once to the locals its body
-names, so it follows the same rules as any template: arguments arrive as the
-syntax or values the locals hold, names the body declares are private to the
-expansion, and other names resolve where the code lands. It keeps nothing
-from the function once it has been applied. Inside a `%(...)` List, `$`
-inserts a value, so bind a quotation to a local first and insert the local.
-`$` inserts one value and `@` splices a sequence in templates and
-quotations. Runtime List literals use the same prefixes. Native C varargs
-retain their `...` spelling. An `@name` sequence splices into call arguments
-and braced initializers such as `$!( { @items } )` or `(T){ $first, @rest }`,
-and `%[@items]` Array literals; Map entries splice as `%{$(@rows)}`.
-A quotation expands where code is bound, spliced, or resolved: return it,
-pass it to a slot, or use it as another quotation's hole. A quotation inside
-hand-built expression syntax, such as a call's argument list or a declaration
-initializer, expands when the compiler resolves that expression.
+A quotation works like an anonymous macro applied immediately to the locals
+its body names. The arguments are the syntax or values in those locals.
+Declarations in the body are private to the expansion. Other names resolve
+at the point of insertion. Once applied, the quotation retains nothing from
+the function.
+
+In templates, quotations, and runtime list literals, `$` inserts a single
+value and `@` splices a sequence. To insert a quotation into a `%(...)`
+list, first assign it to a local, then insert the local with `$`. Native C
+varargs still use `...`.
+
+You can splice `@name` into call arguments, braced initializers such as `$!(
+{ @items } )` or `(T){ $first, @rest }`, and array literals such as
+`%[@items]`. For map entries, write `%{$(@rows)}`.
+
+A quotation expands when the compiler binds, splices, or resolves the code.
+You can return it, pass it to a slot, or insert it in another quotation. If
+you build expression syntax by hand, you can put a quotation in a call's
+argument list or a declaration initializer. The compiler expands it when it
+resolves that expression.
 
 A local declared `Type` fills a type position, which lets a quotation
 declare a variable whose type it computes:
@@ -449,11 +460,11 @@ List in the generated code.
 
 ### Code with an explicit type
 
-A quotation is bound where it lands, so until then its code has no type.
-Sometimes the code a function builds must state its type at once: another
-operation reads the type before the code lands, or the code goes where
-nothing binds it again. Write the type between `$!` and the braces that hold
-the expression:
+Normally the compiler determines the type of a quoted expression when it
+binds the code at the point of insertion. You may need the type sooner, or
+you may use the code somewhere the compiler never binds it again. In either
+case, write the type between `$!` and the braces that enclose the
+expression.
 
 <!-- ignore: a meta function fragment without its includes -->
 ```x2c,ignore
@@ -645,16 +656,17 @@ macro body cannot derive it from the code it captured.
 
 ### Source text and location
 
-A parameter declared `Source` receives a
-captured hole together with the text the developer wrote for it:
-`((text T) (file F) (syntax S))`. `Code.source_text` returns that text, and
-`x2c_embed_text` reads the file a captured `String` literal names beside
-the source that wrote it and records it as a translation dependency. Both
-read what the argument carries. `x2c_embed_text` also accepts an
-absolute `String` path.
-`Code.binding_spelling` returns the name a binding was declared with.
-`x2c_invocation_file`, `x2c_invocation_line` and `x2c_invocation_column`
-give the site of the macro invocation.
+A `Source` parameter contains a captured hole and its original text, in the
+form `((text T) (file F) (syntax S))`. Use `Code.source_text` to read the
+text or `Code.binding_spelling` to get the name used in a declaration.
+
+If the capture is a `String` literal naming a file, `x2c_embed_text` reads
+that file and records it as a translation dependency. The path is relative
+to the source file containing the literal. You can also pass an absolute
+`String` path.
+
+To locate the macro call, use `x2c_invocation_file`, `x2c_invocation_line`,
+and `x2c_invocation_column`.
 
 ### Failing with a diagnostic
 
@@ -704,28 +716,36 @@ instead of at the invocation.
 
 ### Placing code beyond the result
 
-`x2c_enclosing` returns the syntax
-around the invocation: the initialized `<declarator>`, the block item
-(`<statement>`), the `<function>`, or the `<unit>`. `x2c_place` adds code
-the result cannot hold: `%(after-statement)` after that declarator or block
-item, `%(block-exit)` on every exit from the block after it, as a `defer`
-there runs, `%(function-entry)` at the entry of the enclosing function
-before its first statement, `%(unit-support KEY)` among the unit's
-file-scope declarations once for each key, and `%(unit-init)` in the
-unit's initialization. Code placed at function entry follows the parameters
-and keeps the order of its placements. A macro in a lambda body places it in
-the function that holds the lambda; a `$rewrite` rule, which runs while the
-body lowers, places it in the lambda's own function. A macro in a `defer`
-finalizer places it in the function that holds the `defer`; a `$rewrite`
-rule that places it while the finalizer lowers is rejected, because the
-finalizer runs as its own callback. A failed expansion leaves none of it
-behind. Placed code that declares a name takes it from
-`x2c_binding_fresh(role)`, which returns a binding the compiler names, so
-the result can refer to the same binding. Code placed once under
-`%(unit-support KEY)` takes its name from `x2c_binding_for(KEY, role)`,
-which returns the same binding for the same key in a unit, so every result
-that refers to it agrees.
-Here the counter runs after each statement that traces a value:
+Use `x2c_enclosing` to get the syntax around a macro invocation. You can
+request the initialized `<declarator>`, the block item (`<statement>`), the
+`<function>`, or the `<unit>`.
+
+Use `x2c_place` when you need to add code outside the expansion result. The
+placement specifies where the code belongs.
+
+- `%(after-statement)` follows the declarator or block item.
+- `%(block-exit)` runs on every subsequent exit from the block, as a
+  `defer` at that point would.
+- `%(function-entry)` follows the parameters and precedes the first
+  statement. Multiple placements keep their original order.
+- `%(unit-support KEY)` adds a file-scope declaration once per key.
+- `%(unit-init)` adds code to the unit's initialization.
+
+In a lambda body, a macro places entry code in the function containing the
+lambda. A `$rewrite` rule that runs while the compiler lowers the lambda
+body places it in the lambda's own function.
+
+In a `defer` finalizer, a macro places entry code in the function containing
+the `defer`. The compiler rejects an attempt to place entry code from a
+`$rewrite` rule while lowering the finalizer, because the finalizer runs as
+a separate callback.
+
+If expansion fails, no placed code remains. To declare a name in placed code
+and use it in the result, call `x2c_binding_fresh(role)`. The compiler names
+the binding. For `%(unit-support KEY)`, use `x2c_binding_for(KEY, role)` so
+that every use of the same key in the unit refers to the same binding.
+
+Here the counter runs after each statement that traces a value.
 
 ```x2c
 #include "meta.x"
@@ -770,25 +790,30 @@ function that bounds the result.
 
 ### Rewriting a function definition
 
-`$rewrite` from `rewrite.x` registers
-a `meta` function as a rule for the code its macro builds. When that macro
-is a `Unit` macro whose body is one function definition, or only its one
-`Function` hole, the rule receives each function definition the program
-writes once, after binding and typing and before the body lowers. A
-definition that the program's own `meta` code places or returns is the
-program's. A `meta` function whose body uses only what the runtime library
-provides also has a runtime form, an ordinary C function in its unit, and
-that definition is the program's, so the rule receives it. A definition
-that the compiler writes while lowering is not offered: a lambda's function,
-a `defer`'s cleanup, a `Func` adapter, a protocol's forwarding member, or
-the compiler's own replacement of a definition. The
-statements such a definition holds from the program still reach the
-program's statement rules. The rule returns the definition unchanged to
-decline, or a replacement definition. The replacement is lowered as written
-and offered to the other rules, but not again to the rule that returned it.
-A pattern that spells its return type, such as `int $name(...)`, is tried
-only on definitions with that return type and storage, before the rules
-whose pattern holds a hole there:
+The `$rewrite` decorator in `rewrite.x` registers a `meta` function as a
+rule for the code its macro builds. To match function definitions, use a
+`Unit` macro whose body is one function definition or a single `Function`
+hole.
+
+The compiler offers each program definition to the rule once, after binding
+and type checking and before lowering the body. This includes definitions
+your own `meta` code places or returns. A `meta` function that uses only the
+runtime library also has a runtime form, an ordinary C function in its unit.
+The rule receives that definition too.
+
+The compiler skips definitions it creates during lowering. These include
+lambda functions, `defer` cleanup functions, `Func` adapters, protocol
+forwarding methods, and the compiler's own replacement definitions.
+Statements from your program inside those functions still reach the
+statement rules.
+
+Return the original definition to decline a match, or return a replacement.
+The compiler offers a replacement to the other rules and lowers it as
+written. It never sends the replacement back to the rule that produced it.
+
+If a pattern specifies a return type, as in `int $name(...)`, the compiler
+tries it only on definitions with that return type and storage. It tries
+these rules before rules with a hole in that position.
 
 ```x2c
 #include "rewrite.x"
@@ -915,5 +940,5 @@ the `meta` functions built `"x, y, z"` and `{ p.x, p.y, p.z }` from them.
 
 ## Where to go next
 
-- [Deriving Record Mappings](deriving-records.md) generates conversions
-  from a struct's fields.
+- [Deriving Record Mappings](deriving-records.md) shows how to generate
+  conversions from a struct's fields.

@@ -25,12 +25,15 @@ with `x2c test`.
 
 ## Assertions and skipped tests
 
-`$expect(condition)` records the expression and its source location if the
-condition is false. Execution continues, so a test can report several
-failures. `$expect_eq(actual, expected)` evaluates each expression once,
-boxes the values, and compares them with `Var.equal`, including its numeric
-type distinctions. On failure, it prints both representations. Differing multiline Strings also produce a unified
-difference, with `expected` first and `actual` second.
+If `condition` is false, `$expect(condition)` records the expression and its
+source location. The test continues, so you can see several failures in one
+run.
+
+`$expect_eq(actual, expected)` evaluates each expression once, boxes the
+results, and compares them with `Var.equal`. Its numeric type distinctions
+apply. On failure, the test prints both representations. For multiline
+Strings it also prints a unified diff with `expected` first and `actual`
+second.
 
 `$expect_raises(cause, statement)` passes only when the statement raises an
 Error with the requested cause. Use a block for a statement sequence:
@@ -73,14 +76,15 @@ test names containing `pop`.
 `x2c test` ships with normal compiler installations and is also available
 in checkout builds.
 
-`x2c test` finds `.x` and `.xp` files whose names start with `test_` or
-whose stems end in `_test`. It also finds both extensions below a `tests/`
-directory. With no operands, it starts at the nearest `x2c.toml`
-project directory, or the current directory when there is no manifest.
-Pass files or directories to select a smaller search. Matching `tests/`
-directories are inside the selected project or search root; an ancestor
-named `tests` does not change discovery. Build directories under
-`.x2c-build/` are excluded.
+By default, `x2c test` searches from the nearest directory with an
+`x2c.toml` manifest. If there is no manifest, it starts in the current
+directory. Pass specific files or directories to narrow the search.
+
+The command finds `.x` and `.xp` files with names that start with `test_` or
+stems that end in `_test`. Within any `tests/` directory under the search
+root, it selects all files with either extension. A directory named `tests`
+above the root has no effect. The search skips build directories under
+`.x2c-build/`.
 
 The command builds and runs each file through the matching compiler's
 `script` command. Each file is a complete program. The script command

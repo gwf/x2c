@@ -16,16 +16,16 @@ Macros as values that build and recognize code.
 | [`Macro_apply`](#Macro_apply) | Applies a macro value to code values. |
 | [`Macro_close`](#Macro_close) | Records the `Macro` values captured when an anonymous macro was created. |
 | [`Macro_pattern`](#Macro_pattern) | Derives the Match pattern that recognizes code this macro builds, capturing each parameter under the given binder. |
-| [`Macro.declared`](#Macro.declared) | Returns the name a typed quotation declares with a Name hole whose local holds `value`: the name form of an `x2c_ident` spelling or a String, or a binding as it is. |
-| [`Macro.inserted`](#Macro.inserted) | Returns what a typed quotation inserts for one use of a hole whose local holds `value`, as a rebuild inserts it. |
-| [`Macro.inserted_items`](#Macro.inserted_items) | Returns the items a typed quotation splices for an expression sequence hole whose local holds `values`: each number, String, or Symbol becomes its literal, as a spliced data List's items do. |
-| [`Macro.matcher`](#Macro.matcher) | Prepares repeated recognition without retaining subject-specific bindings. |
+| [`Macro.declared`](#Macro.declared) | Returns the name declared by a Name hole in a typed quotation. |
+| [`Macro.inserted`](#Macro.inserted) | Returns the syntax to insert at one occurrence of a hole in a typed quotation. |
+| [`Macro.inserted_items`](#Macro.inserted_items) | Returns the items to splice into an expression sequence hole in a typed quotation. |
+| [`Macro.matcher`](#Macro.matcher) | Prepares a macro and its hole patterns for repeated matching. |
 | [`Macro.matches`](#Macro.matches) | Tests complete code against a macro and its hole patterns. |
 | [`Macro.number_literal`](#Macro.number_literal) | Returns the literal expression of type `result` that holds `value`, a number of the scalar type `type`. |
 | [`Macro.number_type`](#Macro.number_type) | Returns the C type of a number's Var family, or NULL when `value` is not a number. |
 | [`Macro.subject`](#Macro.subject) | Returns the table `Macro.use_subject` last set, or void. |
-| [`Macro.typed`](#Macro.typed) | Returns what a typed quotation builds when its code is one hole whose local holds `value`: the inserted expression with the type `type`. |
-| [`Macro.use_subject`](#Macro.use_subject) | Sets the `(SPELLING BINDING)` rows for global references and the `(source-spelling BINDING SPELLING)` rows for renamed local bindings in a compile-time call's syntax arguments. |
+| [`Macro.typed`](#Macro.typed) | Returns the expression for a typed quotation whose code consists of one hole. |
+| [`Macro.use_subject`](#Macro.use_subject) | Records the bindings in the syntax arguments of a compile-time call. |
 | [`MacroMatcher.matches`](#MacroMatcher.matches) | Tests code with the same source views and identity rules as a macro case. |
 
 ### Functions
@@ -67,9 +67,9 @@ Source: `lib/macrovalue/patterns.x`
 
 `Var Macro.declared(Var value)`
 
-Returns the name a typed quotation declares with a Name hole whose local
-holds `value`: the name form of an `x2c_ident` spelling or a String,
-or a binding as it is.
+Returns the name declared by a Name hole in a typed quotation.
+If the local holds an `x2c_ident` spelling or a String, the result is
+the name form of `value`. A binding passes through unchanged.
 
 Source: `lib/macrovalue/construction.x`
 
@@ -78,13 +78,12 @@ Source: `lib/macrovalue/construction.x`
 
 `Var Macro.inserted(Var value, int lifts, int expression)`
 
-Returns what a typed quotation inserts for one use of a hole whose
-local holds `value`, as a rebuild inserts it. An expression hole
-(`lifts`) takes a number, String, or Symbol as its literal. Where the
-code takes an expression (`expression`), a binding, an `x2c_ident`
-spelling, or a Name hole's String becomes an identifier expression;
-in a Name hole's member position, an `x2c_ident` spelling is its
-String.
+Returns the syntax to insert at one occurrence of a hole in a typed
+quotation. Rebuilding the quotation uses `value` from the local. For an
+expression hole (`lifts`), a number, String, or Symbol becomes a literal.
+In expression position (`expression`), a binding, an `x2c_ident` spelling,
+or a Name hole's String becomes an identifier expression. In the member
+position of a Name hole, an `x2c_ident` spelling becomes its String.
 
 Source: `lib/macrovalue/construction.x`
 
@@ -93,9 +92,9 @@ Source: `lib/macrovalue/construction.x`
 
 `List Macro.inserted_items(List values)`
 
-Returns the items a typed quotation splices for an expression sequence
-hole whose local holds `values`: each number, String, or Symbol becomes
-its literal, as a spliced data List's items do.
+Returns the items to splice into an expression sequence hole in a typed
+quotation. Each number, String, or Symbol in the local `values` becomes a
+literal, just as in a spliced data List.
 
 Source: `lib/macrovalue/construction.x`
 
@@ -104,8 +103,8 @@ Source: `lib/macrovalue/construction.x`
 
 `MacroMatcher Macro.matcher(Macro shape, List holes)`
 
-Prepares repeated recognition without retaining subject-specific
-bindings.
+Prepares a macro and its hole patterns for repeated matching.
+The matcher retains no bindings specific to an individual subject.
 
 Source: `lib/macrovalue/recognition.x`
 
@@ -114,8 +113,9 @@ Source: `lib/macrovalue/recognition.x`
 
 `int Macro.matches(Macro t, List code, List holes)`
 
-Tests complete code against a macro and its hole patterns. Repeated
-recognition can retain `Macro.matcher` so the pattern is derived once.
+Tests complete code against a macro and its hole patterns.
+For repeated tests, reuse the result of `Macro.matcher` to avoid deriving
+the same pattern on each call.
 
 Source: `lib/macrovalue/recognition.x`
 
@@ -154,9 +154,10 @@ Source: `lib/macrovalue/patterns.x`
 
 `List Macro.typed(List type, Var value)`
 
-Returns what a typed quotation builds when its code is one hole whose
-local holds `value`: the inserted expression with the type `type`. A
-String typed `String` is a String literal.
+Returns the expression for a typed quotation whose code consists of one
+hole. The inserted expression has type `type`. If the local holds `value`
+as a String and the specified type is `String`, the result is a String
+literal.
 
 Source: `lib/macrovalue/construction.x`
 
@@ -165,12 +166,12 @@ Source: `lib/macrovalue/construction.x`
 
 `void Macro.use_subject(Var rows)`
 
-Sets the `(SPELLING BINDING)` rows for global references and the
-`(source-spelling BINDING SPELLING)` rows for renamed local bindings in
-a compile-time call's syntax arguments. A macro value's free reference
-recognizes only the recorded global binding; with void it recognizes
-any binding of its spelling. The compiler sets these rows for each
-`meta` call and carries them through the helper.
+Records the bindings in the syntax arguments of a compile-time call. Use
+`(SPELLING BINDING)` rows for global references and
+`(source-spelling BINDING SPELLING)` rows for renamed local bindings. A
+free reference in a macro value matches only the recorded global binding.
+With void, it matches any binding with the same spelling. The compiler sets
+these rows for each `meta` call and carries them through the helper.
 
 Source: `lib/macrovalue/patterns.x`
 

@@ -39,4 +39,4 @@ import "x2cui" with App, Ui;
 ~}
 ```
 
-One import brings in a UI notation: block containers, named options, and short option values. The package generates these forms at compile time from CUI's declarations. Your program uses the extension alongside ordinary C control flow; the compiler needs no UI-specific feature.
+Import `x2cui` and you can write a column as a block, set its padding by name, and put a button directly in an `if` condition. The package generates the UI syntax from CUI declarations at compile time. The compiler needs no special knowledge of buttons or columns.

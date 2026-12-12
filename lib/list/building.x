@@ -2,18 +2,18 @@
 
 // conversion
 
-/** Returns a new `List` holding the elements of `arr` in order.
-    Cells are built from the end backwards through `cons`, so the result is
-    canonical and shares whatever tail it already has in common with another
-    `List`. `arr` is neither consumed nor freed.
+/** Returns a new `List` holding the elements of `arr` in order. Building the
+    cells with `cons` from the last element to the first gives a canonical
+    result. Any tail common to this result and another `List` is shared. The
+    call neither consumes nor frees `arr`.
     Raises: `<alloc-fail>` while constructing the result.
 */
 List Array.list(Array arr) => _prepend_array(arr, NULL);
 
-/** Returns a new `Array` holding the elements of `lst` in order.
-    The `Array` is a fresh mutable container the caller owns and should free;
-    the elements are shared, since they are only `Var`s. Convert when you need
-    indexed access or in-place mutation.
+/** Returns a new `Array` holding the elements of `lst` in order. Use the
+    `Array` for indexed access or in-place mutation. You own the new container
+    and should free it. Only the `Var` values are copied, so the elements
+    remain shared.
     Raises: `<alloc-fail>` or `<size-limit>` while constructing the result.
     The partial result is freed.
 */
@@ -49,9 +49,9 @@ List Array.list_free(Array arr) {
   return arr;
 }
 
-/** Drains `iter` into a new `List`.
-    The iterator is consumed to exhaustion, so this is meaningful once and
-    never returns for an infinite source. Elements appear in iteration order.
+/** Collects the remaining elements of `iter` in a new `List` in iteration
+    order. The call exhausts the iterator, so you can collect its elements only
+    once. The call never returns for an infinite source.
     Raises: whatever the iterator's source raises, or `<alloc-fail>` while
     constructing the result.
 */

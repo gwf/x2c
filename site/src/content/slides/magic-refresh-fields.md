@@ -33,4 +33,4 @@ macro Stmt $show(Expr $value) => $show_fields($value, $value);
 ~}
 ```
 
-A `meta` function runs ordinary x2c during translation. It can inspect types and captured syntax, use ordinary runtime operations, and construct the code the compiler inserts. Here, the macro captures an expression and the meta function generates statements from its fields.
+What will `$show(noon)` print if you add a field to `Reading`? During translation, the macro passes the expression and its type information to `show_fields`. This `meta` function runs ordinary x2c code to generate a `printf` statement for each field, including the new one.

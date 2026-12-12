@@ -13,10 +13,10 @@
 #include "x2c.x"
 #include "encoding.x"
 
-/** The components of a URL reference. `host` is written without the
-    brackets of an IPv6 literal, `port` is 0 when the reference names none,
-    and the other components keep their percent-encoding. A relative
-    reference such as `/search?q=x` has no scheme or host.
+/** The components of a URL reference.
+    For an IPv6 literal, `host` omits the brackets. If the reference specifies
+    no port, `port` is 0. The other components keep their percent-encoding. A
+    relative reference such as `/search?q=x` has no scheme or host.
 */
 class Url {
   String scheme, userinfo, host;
@@ -72,10 +72,10 @@ Url Url.parse(String text) {
   return url;
 }
 
-/** Returns `url` as text, in the order RFC 3986 section 5.3 joins the
-    components. The authority is written when `url` has a host, userinfo,
-    or port, or has a scheme and a path that starts with `/`, so `file:/tmp`
-    formats as `file:///tmp`.
+/** Formats `url` as text in the order specified by RFC 3986 section 5.3.
+    The output includes the authority if `url` has a host, userinfo, or port.
+    It also includes the authority if `url` has a scheme and its path starts
+    with `/`, so `file:/tmp` formats as `file:///tmp`.
 */
 String Url.str(Url url) {
   Buffer out = auto Buffer.new();
@@ -92,11 +92,11 @@ String Url.str(Url url) {
 
 // query strings
 
-/** Returns the names and values of the query string `query` as a Map of
-    Strings. Pairs are separated by `&` and split at their first `=`; a
-    pair without one has the value `""`, and empty pairs are skipped. Each
-    `+` becomes a space before percent-decoding, as HTML forms encode. A
-    repeated name keeps its last value.
+/** Parses `query` into a Map of String names and values.
+    The parser splits pairs at `&`, skips empty pairs, and splits each
+    remaining pair at its first `=`. A pair without `=` has the value `""`. As
+    in HTML forms, each `+` becomes a space before percent-decoding. For
+    repeated names, the result contains the last value.
     Raises: `<malformed>` from `String.percent_decode` for an invalid
     escape.
 */
@@ -111,10 +111,10 @@ Map Url.parse_query(String query) {
 }
 $region.effect(Url.parse_query, %(alloc));
 
-/** Returns `fields` as a query string of `name=value` pairs joined by
-    `&`, in byte order of the names, with names and values percent-encoded
-    by `String.percent_encode`. Names and values that are not Strings are
-    written with their `str` form.
+/** Formats `fields` as a query string of `name=value` pairs joined by `&`.
+    Pairs appear in byte order by name. The formatter applies
+    `String.percent_encode` to each name and value. For non-String names and
+    values, it first calls `str`.
 */
 String Url.format_query(Map fields) {
   Array names = auto [];

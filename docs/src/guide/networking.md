@@ -1,9 +1,9 @@
 # Sockets and HTTP
 
-Networking is optional. Include `net.x` for TCP streams and cooperative
-byte I/O, or `http.x` for HTTP/1.1 routing and a server. Both modules ship with the runtime; neither
-enters the implicit prelude or `scripting.x`. Use the libuv package when an
-application needs an event loop.
+Include `net.x` for TCP streams and cooperative byte I/O. Include `http.x`
+for HTTP/1.1 routing and a server. Both optional modules ship with the
+runtime. Neither the implicit prelude nor `scripting.x` includes them. If
+your application needs an event loop, use the libuv package.
 
 ## Open a socket
 
@@ -47,15 +47,18 @@ short transfer. A nonempty read returns zero after the peer sends EOF.
 A zero-size operation returns zero. The socket's receive and send timeouts
 apply; a timeout raises `<io-fail>` with EAGAIN or EWOULDBLOCK.
 
-Choose one buffering owner for the connection, including any duplicated
-descriptor. Use these byte operations throughout a cooperative protocol.
-Using its File streams for payload bytes as well can strand read-ahead
-bytes or reorder buffered writes. The socket owns and closes both original
-File streams. `Socket.shutdown_write` still signals the end of a message
-stream. Keep the socket open for pending operations. The buffering owner
-has exclusive use of the connection's I/O and descriptor status flags.
-On macOS a cooperative write temporarily sets `O_NONBLOCK` for the native
-send call. It restores the flags before another task can run.
+Use the cooperative byte operations throughout the protocol. If you mix them
+with buffered `File` operations, you can lose access to bytes already read
+into a buffer or send writes out of order. Give one buffering mechanism
+exclusive control of I/O and descriptor status flags for the entire
+connection, including any duplicate descriptors.
+
+Keep the socket open until pending operations finish. The socket owns and
+closes both original `File` streams. You can still use
+`Socket.shutdown_write` to signal the end of a message stream.
+
+On macOS a cooperative write sets `O_NONBLOCK` for the native send call and
+restores the flags before another task can run.
 
 ## Accept connections
 
@@ -106,9 +109,10 @@ int main(void) {
 }
 ```
 
-Register routes before starting the server. A handler is an ordinary callable
-with an `HttpRequest` and `HttpResponse`; capturing lambdas carry application
-state. Shared mutable application data still needs application coordination.
+Register routes before starting the server. A handler takes an `HttpRequest`
+and an `HttpResponse`. You can use any ordinary callable, including a lambda
+that captures application state. If handlers share mutable data, coordinate
+access to it.
 
 A route pattern matches path segments. `:name` captures one segment;
 a final `*rest` captures the remainder. Routes match in registration order
@@ -164,25 +168,30 @@ collections and text. Store persistent mutable application data in an owner
 that outlives the request. Follow [storage ownership](storage-ownership.md)
 when sharing or copying values across those lifetimes.
 
-`serve` runs the acceptor on the caller. `start` runs it on a Thread and
-returns; `port()` reports the bound port, including a port selected with zero.
-`stop` requests shutdown: it stops the listener's acceptance and, after
-`start`, joins the background acceptor. The acceptor's `serve` then closes
-the Channel, joins the workers, and closes the listener as it exits.
-Workers finish their current connections before joining, subject to the
-socket idle timeout. Call `close` after `serve` returns to release the
-Channel and its default Logger; for a started server, `close` performs
-`stop` first.
+Use `serve` to run the acceptor on the calling thread. Use `start` to run it
+on a background Thread and return to the caller. If you specified port zero,
+call `port()` to find out which port the host assigned. It reports the bound
+port in either case.
+
+`stop` stops the listener from accepting connections. As `serve` exits, the
+acceptor closes the Channel, joins the workers, and closes the listener.
+Workers finish their current connections before they exit, subject to the
+socket idle timeout. If you used `start`, `stop` waits for the background
+acceptor to finish.
+
+After `serve` returns, call `close` to release the Channel and its default
+Logger. If you used `start`, `close` calls `stop` first.
 
 ## Serve files and deploy
 
-`routes.files("/", "public")` registers a GET route for every path under its
-prefix. Routes match in registration order, so it hides GET routes
-registered after it under that prefix; register it last. The handler
-rejects `..` path segments, serves `index.html` for a directory, and chooses
-a content type from the file extension. A missing file answers 404. Keep
-served files in a dedicated public directory. File responses are buffered
-in memory.
+Register `routes.files("/", "public")` last. It matches every GET request
+under its prefix, so a GET route you register later under the same prefix
+will never run.
+
+Keep the files in a dedicated public directory. The handler rejects `..`
+path segments, serves `index.html` for a directory, and chooses a content
+type from the file extension. It buffers each file response in memory and
+returns 404 for a missing file.
 
 Core networking supplies plain TCP, and `HttpServer` has no TLS hook. Put a
 TLS reverse proxy in front of an HTTP service for deployment.

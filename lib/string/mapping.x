@@ -25,21 +25,20 @@ static macro Stmt $string.remap(
   return _finish(string, length);
 }
 
-/** Returns `str` with every upper-case byte lowered.
-    Case mapping runs byte by byte through C's `tolower`, so it covers
-    ASCII in the default locale and does not case-fold multibyte text. When
-    no byte would change, `str` itself is returned after the unchanged
-    temporary buffer is released.
+/** Returns `str` with uppercase bytes converted to lowercase. The conversion
+    calls C's `tolower` once per byte. It covers ASCII in the default locale
+    and does not case-fold multibyte text. If no byte changes, the call
+    releases the temporary buffer and returns `str` itself.
     Raises: `<alloc-fail>` while constructing the result.
 */
 meta native String String.lower(String str) {
   $string.remap(str, i, ch, tolower(ch));
 }
 
-/** Returns `str` with every lower-case byte raised.
-    Like `String.lower`, mapping runs byte by byte through C's `toupper` and
-    covers ASCII in the default locale. `str` itself is returned when nothing
-    would change.
+/** Returns `str` with lowercase bytes converted to uppercase. Like
+    `String.lower`, the conversion works byte by byte and covers ASCII in the
+    default locale. It uses C's `toupper` and returns `str` itself if no byte
+    changes.
     Raises: `<alloc-fail>` while constructing the result.
 */
 meta native String String.upper(String str) {
@@ -73,11 +72,11 @@ static macro Stmt $string.select(
   return result;
 }
 
-/** Returns the bytes of `str` accepted by ordinary `Var` truthiness of `fn`.
-    Each byte is boxed from `char` and passed by value. A null or empty `str`
-    returns `str` without invoking the callback. Otherwise `fn`
-    is called once per byte from left to right and is not retained.
-    A null `fn` raises `<bad-arg>` on the first invocation.
+/** Returns the bytes for which `fn` returns a true value under ordinary `Var`
+    truthiness. A null or empty `str` is returned unchanged without invoking
+    the callback. Otherwise the call boxes each byte from `char` and passes it
+    by value to `fn`, once per byte from left to right. The callback is never
+    retained. A null `fn` raises `<bad-arg>` on the first invocation.
     Raises: whatever `Func.apply`, `fn`, or the returned `Var`'s truth
     operation raises, or `<alloc-fail>` when the result cannot be allocated.
 */
@@ -86,15 +85,15 @@ String String.filter(String str, Func fn) {
   $string.select(str, i, ch, fn.apply_value((char) ch));
 }
 
-/** Returns `str` with `fn` applied to every byte.
-    Each byte is boxed from `char` and passed by value. Each result is
-    converted to `int` and truncated to the byte that is stored, and that byte
-    is what is checked, so a result such as 256 raises because its stored byte
-    would be NUL.
-    A null or empty `str` returns `str` without invoking the callback.
-    Otherwise `fn` is called once per byte from left to right and is
-    not retained. Each result must convert to a non-NUL byte.
-    A null `fn` raises `<bad-arg>` on the first invocation.
+/** Returns `str` with `fn` applied to every byte. A null or empty `str` is
+    returned unchanged without invoking the callback. Otherwise the call boxes
+    each byte from `char` and passes it by value to `fn`, once per byte from
+    left to right. The callback is never retained. A null `fn` raises
+    `<bad-arg>` on the first invocation.
+
+    Each result is converted to `int` and truncated to one byte. That byte must
+    be non-NUL. For example, a result of 256 raises an error because truncation
+    would produce NUL.
     Raises: whatever `Func.apply`, `fn`, or result conversion raises,
     `<bad-result>` when the converted result is zero, or `<alloc-fail>` when
     the result cannot be allocated.

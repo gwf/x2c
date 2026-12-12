@@ -78,12 +78,11 @@ Var Var.box_record(Symbol tag, const void *record, size_t size) {
 
 // class registration
 
-/** Declares custom boxed-object `tag` and returns 0.
-    Declaring spends no `Var` row; the first box of a value assigns one.
-    Declaring a tag again returns 0; NULL or a built-in tag returns -1 without
-    changing the registry. Declaration must finish before the first successful
-    `Thread.start`; afterward it raises `<bad-state>`. Native registry-mutex
-    failure aborts.
+/** Declares a custom boxed-object `tag`. A new or repeated declaration returns
+    0. Only the first boxing of a value assigns a `Var` row. NULL or a built-in
+    tag returns -1 without changing the registry. Complete registration before
+    the first successful `Thread.start`. Later declarations raise
+    `<bad-state>`. A native registry-mutex failure aborts.
 */
 int Var.register_object_tag(Symbol tag) {
   x2c_descriptor_thread_start_begin();

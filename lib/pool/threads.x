@@ -50,21 +50,23 @@ void Pool.shutdown(void) {
   value_thread.current = NULL;
 }
 
-/** Opens a child of the shared `String` and `List` canonical-value pool.
-    New canonical misses enter the child, while equal ancestor values retain
-    their existing owner. Promote anything that must outlive the bracket with
-    `String.promote` or `List.promote`: unpromoted values are discarded and
-    their identities no longer resolve. Brackets nest. The caller must match
-    this with one `Pool.close` or detach it for transfer.
+/** Opens a child of the shared pool for canonical `String`s and `List`s.
+    The child owns new canonical values. If an equal value already exists in an
+    ancestor, that ancestor keeps ownership. Before closing the child, use
+    `String.promote` or `List.promote` for values you still need. Closing the
+    child discards unpromoted values it owns, and their identities no longer
+    resolve.
+    Brackets nest. Match each open with one `Pool.close` or detach the pool for
+    transfer.
     Raises: `<alloc-fail>` while opening the pool.
     See: Pool.close, Pool.open_named, List.promote
 */
 Pool Pool.open(void) => Pool.open_named(NULL);
 
 /** Opens and returns a named child of the pool active on this thread.
-    New canonical misses enter the child; an equal ancestor value keeps its
-    existing owner and lifetime. The caller must match this with one
-    `Pool.close` or detach it for transfer. The name appears in `Scope`
+    The child owns new canonical values. An equal value already in an ancestor
+    keeps its original owner and lifetime. Match each open with one
+    `Pool.close` or detach the pool for transfer. The name appears in `Scope`
     diagnostics.
     Raises: `<alloc-fail>` while opening the pool.
     See: Pool.open, Pool.close
@@ -145,10 +147,10 @@ void Pool.initialize(void) {
 int Pool.is_permanent(Var value) => value_root && value_root.owns(value);
 
 /** Returns a counter that changes whenever any pool level is destroyed.
-    A cache that borrows canonical identities reads this before trusting an
-    entry: a released level's addresses can be reused, so identities admitted
-    under an earlier value prove nothing. The counter only advances, so a
-    reader needs no lock to tell that something was released.
+    Check the counter before using a cached canonical identity. After a pool
+    level is released, its addresses can be reused, so an identity cached under
+    an earlier count may be stale. The counter only increases. You can detect a
+    release without taking a lock.
 */
 unsigned long Pool.epoch(void) =>
   __atomic_load_n(&value_epoch, __ATOMIC_ACQUIRE);

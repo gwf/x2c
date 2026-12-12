@@ -26,11 +26,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-/** A synchronized non-void Var stream with explicitly managed payload
-    lifetimes. Ordinary send copies bits without ownership changes;
-    send_owned explicitly hands off a detached, exclusively owned storage
-    subtree. Close ends sends and lets accepted values drain. Every user
-    and waiter must finish before the Channel's storage scope is destroyed.
+/** A synchronized stream of non-void Var values with explicit payload
+    lifetimes. Ordinary sends copy the bits and leave ownership unchanged. A
+    `send_owned` call transfers a detached storage subtree that the sender owns
+    exclusively. Closing the Channel stops further sends. Receivers can still
+    drain accepted messages. Wait for all users and waiters to finish before
+    destroying the Channel's storage scope.
 */
 typedef struct Channel *Channel;
 
@@ -165,9 +166,10 @@ Scope Channel.scope(Channel channel) {
 
 // communication
 
-/** Sends non-void representation bits without changing referenced storage
-    ownership. Waits for queue capacity or a rendezvous match. Acceptance
-    commits under synchronization; later stop cannot retract that send.
+/** Sends the bits of a non-void value without transferring ownership of any
+    storage it references. The call waits for queue space or a rendezvous
+    match. The Channel commits the send under synchronization when it accepts
+    the value. A later stop cannot retract the send.
     Raises: `<bad-arg>` for NULL, `<void-op>` for void, `<bad-types>` for a tag
     mismatch, `<bad-state>` for closure or cooperative stop, or `<alloc-fail>`
     for native buffered queue storage. Failure dispatch holds no queue lock.
@@ -227,9 +229,9 @@ Channel Var.channel(Var value) {
   return value.pointer();
 }
 
-/** Initializes a borrowed iterator that blocks for each received message.
-    Normal close and draining end iteration; cooperative stop raises instead.
-    The Channel must outlive traversal.
+/** Initializes a borrowed iterator that waits for each message. Iteration ends
+    when the Channel closes and all accepted messages have been read. A
+    cooperative stop raises an error. The Channel must outlive traversal.
 */
 Iter Channel.iter(Channel c, Iter dest) => dest.init(c, _next, void);
 
@@ -292,14 +294,19 @@ int Channel.try_send(Channel c, Var value) {
   return _select(&arm, 1, 0, "Channel.try_send") == 0;
 }
 
-/** Attempts a transfer immediately. A zero result preserves ownership. */
+/** Tries to send an owned payload without waiting. A zero result preserves the
+    sender's ownership.
+*/
 int Channel.try_send_owned(Channel c, Var value) {
   ChannelCase arm = Channel.send_owned_case(c, value);
   return _select(&arm, 1, 0, "Channel.try_send_owned") == 0;
 }
 
-/** Receives immediately. Returns data, empty or closed. An empty queue
-    leaves out unchanged. A closed and drained queue sets out to void. */
+/** Tries to receive a message without waiting. On `<data>`, `out` holds the
+    received value. An empty open queue returns `<empty>` and leaves `out`
+    unchanged. A closed and drained queue returns `<closed>` and sets `out` to
+    `void`.
+*/
 Symbol Channel.try_receive(Channel c, Var &out) {
   ChannelCase arm = Channel.recv_case(c);
   if (_select(&arm, 1, 0, "Channel.try_receive") < 0) return <empty>;

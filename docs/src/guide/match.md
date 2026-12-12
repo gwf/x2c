@@ -50,12 +50,13 @@ Arm order is also cost order, so put cheap, common shapes first.
 
 ### Typed captures and expression guards
 
-Write `?(typename name)` to capture a value as a native typed local. The
-pattern tests the value's `Var` tag; a different tag fails the pattern without
-converting the value. The tag test precedes the native local declaration. The
-supported types are the same as for `value is typename`. The `?(` opener must
-be adjacent; `? (String text)` remains a wildcard followed by a sublist
-pattern.
+Write `?(typename name)` to capture a value in a local variable of the
+specified native type. The compiler tests the `Var` tag before declaring the
+local. If the tag differs, the pattern fails without a conversion. You can
+use any type that works in `value is typename`.
+
+Keep the `?` and `(` together. With a space, `? (String text)` matches a
+wildcard followed by a sublist pattern.
 
 Inside `?(`, `typename` uses ordinary source type syntax, so write
 `?(String text)` or `?(List payload)`. This is an exception to the pattern's
@@ -95,13 +96,14 @@ Patterns are written in `List`-literal notation, which is described in
 
 ### Literals
 
-A bare spelling in a pattern is an exact `Atom` that must appear in that
-position. Strings compare by value. A number matches only a number of the
-same type and value, so `%(3)` matches `3` but not `3L`, `3.0`, or `3u`, and
-`%(?x ?x)` does not match `%(3 3L)`. This differs from `==` on two numbers,
-which follows C and calls `3` and `3L` equal. `$name` or `$(expression)`
-unquotes a value to compare against by the same rule. A pattern can require
-a `match` with something computed at run time.
+A bare name matches the exact `Atom` at that position. Strings compare by
+value. For numbers, both the type and the value must match. For example,
+`%(3)` matches `3` but rejects `3L`, `3.0`, and `3u`. The same rule explains
+why `%(?x ?x)` fails to match `%(3 3L)` even though C's numeric comparison
+gives `3 == 3L`.
+
+To compare against a value computed at run time, unquote it with `$name` or
+`$(expression)`. The same matching rules apply.
 
 ### Wildcards
 
@@ -239,10 +241,10 @@ match (input) {
 printf("outside the match value is still %d\n", value);
 ```
 
-The same binder name can appear in two different arms, and a binder does not
-exist after the `match` statement ends. There is no
-"result of the `match`" to read afterwards; assign to a variable you declared
-outside if you need to carry something out.
+Different arms can use the same binder name. Each binder goes out of scope
+at the end of its arm. A `match` statement has no result value, so if you
+need a value afterward, assign it to a variable declared outside the
+statement.
 
 Method syntax follows those types:
 
@@ -261,29 +263,34 @@ literal data. The compiler diagnoses a maybe-bound name at the pattern.
 
 ## Lists, Var, and nil
 
-The subject of a `match` is a `List`, so the shapes you can match are `List`
-shapes. `Array`s, `Map`s, and `String`s are not `match` subjects.
+Use `match` on a `List`. You cannot match an `Array`, `Map`, or `String`
+directly.
 
-A `Var` subject works because the compiler inserts the conversion to `List`
-for you. A `Var` whose tag is not `<list>` is not a `List`: it matches no
-`List` pattern, not even `%()` or `%(*rest)`, and reaches the `default` arm
-when there is one. A `Var` holding an empty `List` still matches `%()`. See
-[values and Var](values.md) for the tag rules and
-[symbols and atoms](symbols.md) for what a bare pattern spelling means.
+For a `Var` subject the compiler inserts a conversion to `List`. If the tag
+is `<list>`, even an empty list can match a pattern such as `%()`. With any
+other tag, every list pattern fails, including `%()` and `%(*rest)`.
+Execution continues with the `default` arm if you supplied one. See [values
+and Var](values.md) for the tag rules and [symbols and atoms](symbols.md)
+for the meaning of bare names in patterns.
 
-Nil is typed `List` data, not the absence of a `List`. A null `List` is a legal
-subject, `%(*rest)` matches it and binds an empty `List`, and an explicitly
-stored empty `List` inside a larger structure is a visible node that search can
-find. What is *not* a node is the implicit terminal cdr of a proper `List`.
+A null `List` (`nil`) is a valid subject. The pattern `%(*rest)` matches it
+and binds `rest` to an empty `List`. A search can find an empty list stored
+explicitly inside a larger structure. It skips the implicit terminal cdr of
+a proper list.
 
-A `match` statement binds captured values to arm-local variables. Captured
-values keep their ordinary [lifetime rules](memory.md). The compiler tests a
-pattern written in the source in place: it emits direct checks and captures
-for literals, nested Lists, binders, and every pattern operator. Three kinds
-of pattern use the runtime matcher instead, with the same semantics: a `*` or
-`*name` before the end of its List, which needs a search; a binder that only
-some alternatives of an `!or` set and that the pattern uses again; and a
-pattern with parts known only when the program runs.
+A `match` statement binds captured values to local variables in the arm. The
+values retain their ordinary [lifetimes](memory.md). For most source
+patterns the compiler emits direct tests and captures for literals, nested
+lists, binders, and all the pattern operators.
+
+The compiler uses the runtime matcher in three cases. The matching rules
+stay the same.
+
+- A `*` or `*name` appears before the end of its list, so the matcher
+  must search for a split.
+- Only some alternatives of an `!or` set a binder that appears again
+  later in the pattern.
+- The program computes part of the pattern at run time.
 
 ## break and continue inside an arm
 
@@ -360,17 +367,18 @@ scalar replacement. `search` returns its results in reverse visitation order,
 so do not read the list as document order. [The standard library
 overview](../library/overview.md) has the full API list.
 
-Each of these operations runs a pattern program rather than the pattern value.
-When the pattern argument is a literal written at the call, the compiler gives
-that call its own program, prepared once for the life of the process. A
-pattern computed at run time -- built with `cons`, interpolated with `$`, or
-received as a parameter -- goes through a plan cache instead: the first call
-prepares its program and later calls with the same pattern reuse it, so a loop
-over one computed pattern pays a single preparation. The cache is local to the
-enclosing `Context` and holds a bounded number of recent patterns, so a loop
-that alternates between more distinct patterns than the cache holds prepares
-evicted patterns again. Hoist the pattern out of the loop when that matters.
-The arms of a filtered `catch` get their own per-site program, like a literal.
+The runtime prepares a small program for each pattern. A literal pattern at
+a call site gets its own program, prepared once for the life of the process.
+Each arm of a filtered `catch` works the same way.
+
+For patterns you build with `cons`, interpolate with `$`, or receive as
+arguments, the runtime caches the prepared programs in the enclosing
+`Context`. A loop that uses one computed pattern prepares it on the first
+call and reuses the program on subsequent calls.
+
+The cache holds a limited number of recent patterns. If your loop cycles
+through more patterns than fit, the runtime must prepare evicted patterns
+again. When that cost matters, move the pattern out of the loop.
 
 ## Match for shape, traversal for search
 

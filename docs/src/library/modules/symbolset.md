@@ -14,7 +14,7 @@ Immutable ordered sets of compact `Symbol`s.
 | Function | Summary |
 | --- | --- |
 | [`SymbolSet.contains`](#SymbolSet.contains) | Reports whether `symbol` belongs to `set`. |
-| [`SymbolSet.encode`](#SymbolSet.encode) | Returns the bytes of a `SymbolSet` holding `symbols` in order, in a new byte `Block` owned by the active `Scope`. |
+| [`SymbolSet.encode`](#SymbolSet.encode) | Encodes `symbols` in order as a `SymbolSet` in a new byte `Block`. |
 | [`SymbolSet.getindex`](#SymbolSet.getindex) | Returns the `Symbol` at `index`, or zero when the index is out of range. |
 | [`SymbolSet.index`](#SymbolSet.index) | Returns `symbol`'s source-order index, or -1 when it is absent. |
 | [`SymbolSet.iter`](#SymbolSet.iter) | Initializes `dest` to iterate over the `Symbol`s in source order. |
@@ -36,10 +36,10 @@ Source: `lib/symbolset.x`
 
 `Block SymbolSet.encode(Array symbols)`
 
-Returns the bytes of a `SymbolSet` holding `symbols` in order, in a new
-byte `Block` owned by the active `Scope`. The compiler emits them for each
-`%<...>` literal. Members must be distinct: the table search does not
-end for a repeated `Symbol`.
+Encodes `symbols` in order as a `SymbolSet` in a new byte `Block`.
+The active `Scope` owns the block. The compiler emits these bytes for each
+`%<...>` literal. Supply distinct members. If a `Symbol` occurs twice, the
+table search never terminates.
 
 Source: `lib/symbolset.x`
 

@@ -3,10 +3,9 @@
 // search
 
 /** Returns the index of the last occurrence of `sub` in `str`, or -1.
-    Scanning runs backwards from the end, and the returned index still
-    measures from the start of `str`. An empty `sub` reports the length of
-    `str`, matching after the last byte and mirroring the forward search
-    reporting 0.
+    The search runs backwards, but the index counts from the start of `str`. An
+    empty `sub` matches after the last byte, at the length of `str`. The
+    forward search finds an empty `sub` at index 0.
 */
 meta native int String.rfind(String str, String sub) {
   int n = str.len(), m = sub.len();
@@ -16,10 +15,11 @@ meta native int String.rfind(String str, String sub) {
   return -1;
 }
 
-/** Returns each non-overlapping starting index at which `sub` occurs.
+/** Returns the starting indexes of non-overlapping matches of `sub` in `str`.
     The search begins at `start` and uses the same normalized exclusive `end`
-    as `String.find_within`. `Null` or empty `str` or `sub` returns `nil`. The
-    result is a canonical `List` whose cells follow their owning pools.
+    as `String.find_within`. `Null` or empty input for either argument returns
+    `nil`. The result is a canonical `List`. Its cells remain valid until their
+    owning pools are released.
     Raises: `<alloc-fail>` or `<size-limit>` while constructing the result.
 */
 meta native List String.find_all(String str, String sub, int start, int end) {
@@ -34,8 +34,8 @@ meta native List String.find_all(String str, String sub, int start, int end) {
   return results.list_free();
 }
 
-/** Returns the non-overlapping count of `sub` in `str`.
-    A null or empty `str` or `sub` returns zero.
+/** Counts non-overlapping occurrences of `sub` in `str`.
+    If either `str` or `sub` is null or empty, the count is zero.
 */
 meta native int String.count(String str, String sub) {
   if (!str || !sub) return 0;
@@ -87,8 +87,8 @@ meta native int String.find_within(
 }
 
 /** Reports whether `str` starts with any supplied prefix.
-    No prefixes returns false. An empty prefix matches every String.
-    Arguments and splices are evaluated once in order before matching.
+    With no prefixes, the result is false. An empty prefix matches every
+    String. Arguments and splices are evaluated once in order before matching.
 */
 meta native int String.startswith(String str, List @prefixes) {
   int length = str.len();
@@ -101,8 +101,8 @@ meta native int String.startswith(String str, List @prefixes) {
 }
 
 /** Reports whether `str` ends with any supplied suffix.
-    No suffixes returns false. An empty suffix matches every String.
-    Matching is bytewise and case-sensitive. Arguments and splices are
+    With no suffixes, the result is false. An empty suffix matches every
+    String. Matching is bytewise and case-sensitive. Arguments and splices are
     evaluated once in order before matching.
 */
 meta native int String.endswith(String str, List @suffixes) {

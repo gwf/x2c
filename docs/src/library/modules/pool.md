@@ -18,7 +18,7 @@ Nested interning pools with region-backed object storage.
 | [`Pool.detach`](#Pool.detach) | Removes the innermost open bracket without destroying it. |
 | [`Pool.epoch`](#Pool.epoch) | Returns a counter that changes whenever any pool level is destroyed. |
 | [`Pool.intern_new`](#Pool.intern_new) | Returns the canonical value equal to `object`, installing it in `inner`. |
-| [`Pool.open`](#Pool.open) | Opens a child of the shared `String` and `List` canonical-value pool. |
+| [`Pool.open`](#Pool.open) | Opens a child of the shared pool for canonical `String`s and `List`s. |
 | [`Pool.open_named`](#Pool.open_named) | Opens and returns a named child of the pool active on this thread. |
 | [`Pool.stats`](#Pool.stats) | Returns this level's canonical counts plus process-wide storage counters. |
 
@@ -70,10 +70,10 @@ Source: `lib/pool/threads.x`
 `unsigned long Pool.epoch(void)`
 
 Returns a counter that changes whenever any pool level is destroyed.
-A cache that borrows canonical identities reads this before trusting an
-entry: a released level's addresses can be reused, so identities admitted
-under an earlier value prove nothing. The counter only advances, so a
-reader needs no lock to tell that something was released.
+Check the counter before using a cached canonical identity. After a pool
+level is released, its addresses can be reused, so an identity cached under
+an earlier count may be stale. The counter only increases. You can detect a
+release without taking a lock.
 
 Source: `lib/pool/threads.x`
 
@@ -99,12 +99,14 @@ Source: `lib/pool/interning.x`
 
 `Pool Pool.open(void)`
 
-Opens a child of the shared `String` and `List` canonical-value pool.
-New canonical misses enter the child, while equal ancestor values retain
-their existing owner. Promote anything that must outlive the bracket with
-`String.promote` or `List.promote`: unpromoted values are discarded and
-their identities no longer resolve. Brackets nest. The caller must match
-this with one `Pool.close` or detach it for transfer.
+Opens a child of the shared pool for canonical `String`s and `List`s.
+The child owns new canonical values. If an equal value already exists in an
+ancestor, that ancestor keeps ownership. Before closing the child, use
+`String.promote` or `List.promote` for values you still need. Closing the
+child discards unpromoted values it owns, and their identities no longer
+resolve.
+Brackets nest. Match each open with one `Pool.close` or detach the pool for
+transfer.
 
 **Raises:** `<alloc-fail>` while opening the pool.
 
@@ -119,9 +121,9 @@ Source: `lib/pool/threads.x`
 `Pool Pool.open_named(const char *name)`
 
 Opens and returns a named child of the pool active on this thread.
-New canonical misses enter the child; an equal ancestor value keeps its
-existing owner and lifetime. The caller must match this with one
-`Pool.close` or detach it for transfer. The name appears in `Scope`
+The child owns new canonical values. An equal value already in an ancestor
+keeps its original owner and lifetime. Match each open with one
+`Pool.close` or detach the pool for transfer. The name appears in `Scope`
 diagnostics.
 
 **Raises:** `<alloc-fail>` while opening the pool.

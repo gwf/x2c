@@ -75,10 +75,10 @@ Source: `lib/meta.x`
 | Type | Kind | Summary |
 | --- | --- | --- |
 | [`Code`](#Code) | alias | Captured code parsed from source or produced by a quotation. |
-| [`Macro`](#Macro) | alias | A macro as a value: called to build code, or used in a Match `case` to recognize code and capture its parameters. |
-| [`Source`](#Source) | alias | A `meta` parameter declared `Source` receives, at a `$` call, captured syntax with the source text it came from: `((text T) (file F) (syntax S))`. |
+| [`Macro`](#Macro) | alias | A macro value for building and recognizing code. |
+| [`Source`](#Source) | alias | Pairs captured syntax with its original source text at a `$` call. |
 | [`Type`](#Type) | alias | Semantic type syntax with canonical List-pool lifetime. |
-| [`TypeInfo`](#TypeInfo) | alias | A `meta` parameter declared `TypeInfo` receives, at a `$` call, the description of its argument's type: `((name N) (kind K) (type T) (fields F) (methods M))`. |
+| [`TypeInfo`](#TypeInfo) | alias | Describes an argument's type at a `$` call. |
 
 <a id="Code"></a>
 ### Code
@@ -94,8 +94,9 @@ Source: `lib/meta.x`
 
 `typedef List Macro`
 
-A macro as a value: called to build code, or used in a Match `case` to
-recognize code and capture its parameters.
+A macro value for building and recognizing code. Call the macro to build
+code. Use it in a Match `case` to recognize that code and capture the
+macro's parameters.
 
 Source: `lib/meta.x`
 
@@ -104,9 +105,9 @@ Source: `lib/meta.x`
 
 `typedef List Source`
 
-A `meta` parameter declared `Source` receives, at a `$` call, captured
-syntax with the source text it came from: `((text T) (file F) (syntax
-S))`. `Code.source_text` and `x2c_embed_text` read it directly.
+Pairs captured syntax with its original source text at a `$` call. A `meta`
+parameter declared `Source` receives `((text T) (file F) (syntax S))`. Both
+`Code.source_text` and `x2c_embed_text` read it directly.
 
 Source: `lib/meta.x`
 
@@ -124,9 +125,9 @@ Source: `lib/meta.x`
 
 `typedef List TypeInfo`
 
-A `meta` parameter declared `TypeInfo` receives, at a `$` call, the
-description of its argument's type: `((name N) (kind K) (type T)
-(fields F) (methods M))`. Read a part with `List.assoc`.
+Describes an argument's type at a `$` call. A `meta` parameter declared
+`TypeInfo` receives `((name N) (kind K) (type T) (fields F) (methods M))`.
+Use `List.assoc` to read a part.
 
 Source: `lib/meta.x`
 

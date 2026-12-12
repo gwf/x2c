@@ -67,15 +67,15 @@ Map. `from_map` reads every field, raising `<bad-arg>` with
 Wrong value types raise the conversion's `<no-convert>` error.
 Extra Map keys are ignored.
 
-`write_json` appends compact JSON to a caller-owned Buffer. Field names
-appear in byte order. A nested record with a JSON derivation streams its
-fields directly. A nested record with a Map derivation supplies its Map.
-`json` returns the same bytes as a String. `from_json` reads an object with
-`Json.parse` and passes its Map to `from_map`. JSON writes Symbol fields as
-Strings and List fields as arrays. Parsing
-returns Strings and Arrays, so records with Symbol or List fields do not
-round-trip through these JSON methods. Use the Map methods to preserve
-those field types.
+Use `write_json` to append compact JSON to a caller-owned `Buffer`, or
+`json` to get the same bytes as a `String`. Field names appear in byte
+order. A nested record with a JSON derivation writes its fields directly.
+One with a map derivation supplies its map.
+
+`from_json` parses the object with `Json.parse` and passes the resulting map
+to `from_map`. The JSON methods write symbols as strings and lists as
+arrays. Parsing gives you `String` and `Array` values, so use the map
+methods if you need to recover the original `Symbol` and `List` fields.
 
 `equal` compares numbers and Symbols with `==`, Strings with `String.equal`,
 and Array, List, and Map fields with `Var.equal` when derived alone.
@@ -145,12 +145,13 @@ printf("%s %.1f\n", copy.station, copy.value);
 north 1.5
 ```
 
-These methods depend only on List, so database packages can consume them
-without a dependency from the runtime to a database. For example,
-`insert.bind(@(reading.row()))` binds the record's fields to SQLite parameters.
-The explicit `@(...)` splice passes each row value as one parameter.
-Select columns in declaration order before passing a returned row to
+For example, `insert.bind(@(reading.row()))` binds each field to a separate
+SQLite parameter. The `@(...)` splice supplies one argument per field. When
+you read a row back, select the columns in declaration order before calling
 `Reading.from_row`.
+
+The row methods rely only on `List`, so database packages can use them
+without making the runtime depend on a database.
 
 ## Boxing a record
 
@@ -213,4 +214,4 @@ destination scope.
 
 ## Where to go next
 
-- [Testing Your Project](testing.md) writes and runs tests.
+- [Testing Your Project](testing.md) shows how to write and run tests.

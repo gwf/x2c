@@ -13,14 +13,16 @@
 #pragma once
 #include "x2c.x"
 
-/** A signed span of time in whole nanoseconds. `+`, `-`, unary `-`, and
-    the comparison operators work on two Durations; arithmetic that leaves
-    the 64-bit range raises `<conv-range>`.
+/** A signed span of time in whole nanoseconds.
+    Use `+` and `-` to add or subtract Durations, and unary `-` to negate one.
+    You can also compare two Durations. Arithmetic outside the 64-bit range
+    raises `<conv-range>`.
 */
 class Duration { long long nanoseconds; };
 
-/** An instant, in nanoseconds since 1970-01-01T00:00:00Z without leap
-    seconds, as POSIX counts time. The comparison operators order two Times.
+/** An instant measured in nanoseconds since 1970-01-01T00:00:00Z.
+    As in POSIX time, the count excludes leap seconds. The comparison operators
+    order two Times.
 */
 class Time { long long nanoseconds; };
 
@@ -164,8 +166,9 @@ void Time.sleep(Duration d) {
   while (nanosleep(&pending, &pending) && errno == EINTR) {}
 }
 
-/** Returns the instant `seconds` after the Unix epoch, the count that
-    `Path.modified_time` and C's `time` report.
+/** Returns the instant `seconds` after the Unix epoch.
+    The count uses the same units and origin as `Path.modified_time` and C's
+    `time`.
     Raises: `<conv-range>` when `seconds` is not finite or out of range.
 */
 Time Time.from_unix(double seconds) =>
@@ -180,8 +183,8 @@ double Time.unix_seconds(Time t) => t.nanoseconds / 1e9;
 Time Time.plus(Time t, Duration d) =>
   Time.new(_sum("Time.plus", t.nanoseconds, d.nanoseconds));
 
-/** Returns the Duration from `earlier` to `t`, negative when `earlier` is
-    the later instant.
+/** Returns the elapsed Duration from `earlier` to `t`.
+    The result is negative if `t` precedes `earlier`.
     Raises: `<conv-range>` when the span leaves the 64-bit range.
 */
 Duration Time.since(Time t, Time earlier) =>
@@ -200,11 +203,12 @@ int Time.compare(Time a, Time b) => _order(a.nanoseconds, b.nanoseconds);
 */
 String Time.str(Time t) => t.utc();
 
-/** Returns the instant an RFC 3339 timestamp names, such as
-    `2026-10-28T14:05:09Z` or `2026-10-28 10:05:09.250-04:00`. The date and
-    time may be separated by `T`, `t`, or a space, and the offset is `Z`,
-    `z`, `+hh:mm`, or `-hh:mm`. Digits finer than a nanosecond are dropped.
-    POSIX time has no leap seconds, so a second of 60 is out of range.
+/** Parses an RFC 3339 timestamp and returns the corresponding instant.
+    Examples include `2026-10-28T14:05:09Z` and
+    `2026-10-28 10:05:09.250-04:00`. Separate the date and time with `T`, `t`,
+    or a space. The offset may be `Z`, `z`, `+hh:mm`, or `-hh:mm`. The parser
+    drops digits beyond nanosecond precision. POSIX time excludes leap seconds,
+    so a second of 60 is out of range.
     Raises: `<malformed>` with `reason` and byte `offset` when `text` is not
     such a timestamp or names a day its month does not have, and
     `<conv-range>` when the instant is outside the Time range.
@@ -225,15 +229,16 @@ Time Time.parse(String text) {
   return d;
 }
 
-/** Formats `t` in UTC with the `strftime` conversions in `pattern`, as
-    `t.format("%a, %d %b %Y %H:%M:%S GMT")` writes an HTTP date. A pattern
-    whose output is empty returns `""`.
+/** Formats `t` in UTC using the `strftime` conversions in `pattern`.
+    For example, `t.format("%a, %d %b %Y %H:%M:%S GMT")` writes an HTTP date. A
+    pattern with empty output returns `""`.
 */
 String Time.format(Time t, String pattern) =>
   _strftime(_broken_down(t, gmtime_r), pattern);
 
-/** Formats `t` in the C library's local zone, which the `TZ` environment
-    variable selects, with the `strftime` conversions in `pattern`.
+/** Formats `t` in local time using the `strftime` conversions in `pattern`.
+    The C library uses the `TZ` environment variable to select the local time
+    zone.
 */
 String Time.format_local(Time t, String pattern) {
   tzset();
@@ -243,17 +248,19 @@ String Time.format_local(Time t, String pattern) {
 /** Returns the UTC calendar fields of `t`. */
 DateTime Time.utc(Time t) => _fields(t, _broken_down(t, gmtime_r));
 
-/** Returns the calendar fields of `t` in the C library's local zone, which
-    the `TZ` environment variable selects, with that zone's offset at `t`.
+/** Returns the local calendar fields and UTC offset at `t`.
+    The C library uses the `TZ` environment variable to select the local time
+    zone.
 */
 DateTime Time.local(Time t) {
   tzset();
   return _fields(t, _broken_down(t, localtime_r));
 }
 
-/** Returns the instant that the fields of `d` name at its `utc_offset`;
-    a DateTime converts to a Time this way wherever one is expected. The
-    fields need not be normalized: day 32 of January is February 1.
+/** Converts the calendar fields of `d` and its `utc_offset` to an instant.
+    This conversion also applies wherever a Time is expected and you supply a
+    DateTime. The fields need not be normalized. For example, January 32
+    becomes February 1.
     Raises: `<conv-range>` when the instant is outside the Time range.
 */
 Time DateTime.time(DateTime d) {

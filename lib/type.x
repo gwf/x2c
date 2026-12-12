@@ -151,8 +151,8 @@ Type Type.apply(Type type) {
   return NULL;
 }
 
-/** Returns the fixed prefix length, or -1 for a callable without a rest
-    parameter.
+/** Returns the number of parameters before the rest parameter, or -1 if there
+    is no rest parameter.
 */
 int Type.rest_index(Type type) {
   List parameters = NULL;
@@ -161,9 +161,11 @@ int Type.rest_index(Type type) {
   return parameters.len() - 1;
 }
 
-/** Splits a direct or pointer function `type` into its fixed `params`,
-    which are `NULL` for `(void)`, and its `return_type` when one is asked
-    for. Returns 0 and leaves both unchanged when `type` is not a function.
+/** Extracts the fixed parameters and, on request, the return type from a
+    function type or pointer to a function.
+    For `(void)`, `params` is `NULL`. The call writes `return_type` only if
+    requested. If `type` describes neither a function nor a function pointer,
+    the call returns 0 and leaves both outputs unchanged.
 */
 int Type.function_parts(Type type, List &params, Type &?return_type) {
   if (!type) return 0;
@@ -233,10 +235,11 @@ Type Type.qualify(Type type, Type source) {
   return out.list_free();
 }
 
-/** Returns the container Type, `("List")` or `("Map")`, that a rest
-    parameter packs its arguments into, or NULL for any other parameter.
-    `List @name` has the Type `(.... "List")` and `Map @name` has
-    `(.... "Map")`.
+/** Returns the container Type for a rest parameter, or NULL for any other
+    parameter.
+    For `List @name`, the parameter Type is `(.... "List")` and the container
+    is `("List")`. For `Map @name`, the parameter Type is `(.... "Map")` and
+    the container is `("Map")`.
 */
 Type Type.rest_container(Type type) {
   if (type ~= %(.... ?(String container))) return $(container);
@@ -273,13 +276,13 @@ Type Type.canonicalize(Type type) => _canonical(type, 0);
 */
 Type Type.declared(Type type) => _canonical(type, 1);
 
-/** Returns whether handing a `source` value to a `target` declaration would
-    silently drop a qualifier the target does not keep. The leading
-    qualifiers of each type describe the copied value, not what it points
-    at, so only the deeper levels are compared. Callers use this where the
-    two types are otherwise the same, or where one points at `void`, which
-    has no deeper levels to compare; a conversion through a converter
-    function copies instead of aliasing.
+/** Reports whether assigning a `source` value to a `target` declaration would
+    discard a qualifier.
+    The leading qualifiers describe the value being copied, so the comparison
+    starts at the next level. Use this check when the two types are otherwise
+    the same or one points to `void`. There are no deeper levels to compare
+    beyond `void`. A conversion through a converter function copies the value
+    without aliasing it.
 */
 int Type.discards_qualifiers(Type source, Type target) {
   _x2c_type_qualifiers(source);
@@ -678,9 +681,10 @@ static Type _integer_literal_type(
 
 // source spelling
 
-/** Returns `type` as a declaration spells it without a name, such as
-    `int *`, `struct S`, or `int (*)(int, char *)`, or its `repr` when part
-    of it has no source spelling. Storage classes and `inline` are omitted.
+/** Returns the spelling of `type` in a declaration without a name.
+    Examples include `int *`, `struct S`, and `int (*)(int, char *)`. The
+    spelling omits storage classes and `inline`. If any part of the type has no
+    source spelling, the result is its `repr`.
 */
 String Type.spelling(Type type) {
   String text = _source_text(type);

@@ -19,12 +19,12 @@ Include it with `#include "net.x"`.
 | [`Listener.bind`](#Listener.bind) | Binds a TCP listener. |
 | [`Listener.close`](#Listener.close) | Releases the listener. |
 | [`Listener.port`](#Listener.port) | Returns the actual bound port, including when bind requested port zero. |
-| [`Listener.stop`](#Listener.stop) | Requests stopping from any thread. |
+| [`Listener.stop`](#Listener.stop) | Requests that the listener stop accepting connections. |
 | [`Socket.adopt`](#Socket.adopt) | Takes ownership of fd, including on failure, and creates separate File streams. |
 | [`Socket.close`](#Socket.close) | Closes both streams. |
 | [`Socket.connect`](#Socket.connect) | Connects to host, trying resolved addresses in order. |
 | [`Socket.peer`](#Socket.peer) | Returns numeric host:port text, with IPv6 in brackets. |
-| [`Socket.read_some`](#Socket.read_some) | Reads up to capacity bytes, parking a native Task when data is pending. |
+| [`Socket.read_some`](#Socket.read_some) | Reads up to `capacity` bytes, parking a native Task while it waits for data. |
 | [`Socket.set_timeout`](#Socket.set_timeout) | Sets receive and send timeouts in milliseconds. |
 | [`Socket.shutdown_write`](#Socket.shutdown_write) | Flushes output and sends EOF to the peer while retaining input. |
 | [`Socket.write_some`](#Socket.write_some) | Writes up to size bytes, parking a native Task on backpressure. |
@@ -84,8 +84,9 @@ Source: `lib/net.x`
 
 `void Listener.stop(Listener listener)`
 
-Requests stopping from any thread. A blocked accept returns within one
-poll interval. The listener descriptor remains owned until close.
+Requests that the listener stop accepting connections. You can call this
+from any thread. A blocked accept returns within one poll interval. The
+listener retains its descriptor until close.
 
 **Raises:** `<bad-arg>` for NULL.
 
@@ -111,8 +112,9 @@ Source: `lib/net.x`
 
 `void Socket.close(Socket socket)`
 
-Closes both streams. Repeated calls are harmless. Close, like File.close,
-discards the close result; flush explicitly to report write errors.
+Closes both streams. Repeated calls are harmless. Like File.close, this
+operation discards the close result. To report write errors, flush
+explicitly before closing.
 
 Source: `lib/net.x`
 
@@ -147,10 +149,11 @@ Source: `lib/net.x`
 
 `size_t Socket.read_some(Socket socket, void *bytes, size_t capacity)`
 
-Reads up to capacity bytes, parking a native Task when data is pending.
-A nonempty read returns zero at EOF. The buffering owner uses the byte
-operations throughout the connection, including any duplicate descriptor.
-Positive short reads are valid. Socket.set_timeout applies to this call.
+Reads up to `capacity` bytes, parking a native Task while it waits for
+data. For a nonzero capacity, a zero result means EOF. A positive result
+can be less than `capacity`. The buffering owner uses byte operations for
+the whole connection, including any duplicate descriptor.
+Socket.set_timeout applies to this call.
 
 **Raises:** bad-arg for NULL and io-fail for a host error or timeout.
 

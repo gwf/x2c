@@ -9,15 +9,14 @@
 #include <limits.h>
 #include <stdlib.h>
 
-/** Parses all of `str` as an integer, writing it through `out`.
-    Returns 1 and writes `out` on success; returns 0 and leaves `out`
-    untouched on failure.
+/** Parses the entire string as an integer. On success the call writes the
+    value through `out` and returns 1. On failure it leaves `out` unchanged and
+    returns 0.
 
-    The whole string must be the number. Leading and trailing whitespace are
-    allowed and any other unconsumed character is a failure, so `42` succeeds
-    and `42junk` does not. A `+` or `-` sign is accepted, and the radix
-    prefixes `0x`, `0o`, `0b`, and C's leading-zero octal are recognized.
-    A value outside the range of `long` fails.
+    Leading and trailing whitespace are allowed. Any other unconsumed character
+    causes failure, so `42` succeeds and `42junk` fails. The parser accepts a
+    `+` or `-` sign, the radix prefixes `0x`, `0o`, and `0b`, and C's
+    leading-zero octal notation. The value must fit in a `long`.
 
     ```x2c
     ~long value = 0;
@@ -63,18 +62,18 @@ meta native int String.try_long(String str, long &?out) {
   return 1;
 }
 
-/** Parses all of `str` as a floating-point number, writing `out`.
-    Returns 1 and writes `out` on success; returns 0 and leaves `out`
-    untouched on failure.
+/** Parses the entire string as a floating-point number. On success the call
+    writes the value through `out` and returns 1. On failure it leaves `out`
+    unchanged and returns 0.
 
-    The whole string must be the number, on the same terms as
-    `String.try_long`: leading and trailing whitespace are allowed and any
-    other unconsumed character is a failure, so `1.5junk` does not parse.
+    As with `String.try_long`, leading and trailing whitespace are allowed. Any
+    other unconsumed character causes failure. For example, `1.5junk` fails.
+    The integer prefixes `0o` and `0b` also leave unconsumed text, so `0b101`
+    fails.
 
-    It accepts what C's `strtod` accepts, including hex-float literals such
-    as `0x1p4` and the `inf` and `nan` spellings. A value that overflows or
-    underflows `double` fails. The integer parser's `0o` and `0b` prefixes
-    leave unconsumed text, so `0b101` fails the complete-parse check.
+    The parser accepts the forms recognized by C's `strtod`, including
+    hexadecimal floating-point literals such as `0x1p4` and the spellings `inf`
+    and `nan`. Overflow or underflow of `double` causes failure.
 */
 meta native int String.try_double(String str, double &?out) {
   if (!out) return 0;

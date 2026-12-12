@@ -17,7 +17,7 @@ Include it with `#include "args.x"`.
 | --- | --- |
 | [`Args.from_argv`](#Args.from_argv) | Returns the program arguments that follow `argv[0]` as `String`s. |
 | [`Args.parse`](#Args.parse) | Parses `args` against `spec` and returns a `Map` from each row's name to its value. |
-| [`Args.usage`](#Args.usage) | Returns usage text for `spec` as `Args.parse` reads it: a synopsis for `program`, then each option, then each operand that has help, in spec order. |
+| [`Args.usage`](#Args.usage) | Returns usage text for the same `spec` that `Args.parse` accepts. |
 
 ### `Args`
 
@@ -38,13 +38,14 @@ Source: `lib/args.x`
 Parses `args` against `spec` and returns a `Map` from each row's name
 to its value.
 
-Each row of `spec` is a `List`. A row that begins with dashed words is
-an option spelled by each of them, such as `-p --prefix`, and named by
-its first long spelling without the dashes, or else by its short one. A
-row that begins with any other word is an operand of that name. The rest
-of a row may hold `(value placeholder)`, which makes an option take a
-value; `(default value)`; `(help "text")` for `Args.usage`; `required`;
-and `repeated`.
+Each row of `spec` is a `List`. If the row starts with dashed words, each
+is a spelling of the same option. The first long spelling without its
+dashes gives the option its name. For example, `-p --prefix` names the
+option `prefix`. If there is no long spelling, use the short spelling
+without its dash. Any other initial word names an operand. The rest of the
+row may include `(value placeholder)` to make an option take a value,
+`(default value)`, `(help "text")` for `Args.usage`, `required`, and
+`repeated`.
 
 A long option takes its value as `--name value` or `--name=value`, and a
 short option as `-n value` or `-nvalue`; short flags may share one word.
@@ -52,11 +53,12 @@ Operands may appear between options, and `--` makes every later word an
 operand. Operand rows take operands in spec order, and a `repeated`
 operand takes all that remain.
 
-A flag's value is the number of times it appeared. A `repeated` row's
-value is a `List` of its values. Any other option or operand holds its
-last `String`. A row that was not given holds its default, or else zero
-for a flag, an empty `List` for a `repeated` row, and a NULL `String`
-otherwise, so every name is present and can be tested for truth.
+A flag's value is the number of times it appeared. A `repeated` row
+collects its values in a `List`. Any other option or operand holds its last
+`String`. For an omitted option or operand, `Args.parse` uses the row's
+default if present. Otherwise it uses zero for a flag, an empty `List` for
+a `repeated` row, and a NULL `String` for all other rows. Every name is
+present, so you can test any value for truth.
 
 ```x2c
 ~#include "args.x"
@@ -86,9 +88,10 @@ Source: `lib/args.x`
 
 `String Args.usage(String program, List spec)`
 
-Returns usage text for `spec` as `Args.parse` reads it: a synopsis
-for `program`, then each option, then each operand that has help, in
-spec order. Help text starts at column 30, as in `x2c help`.
+Returns usage text for the same `spec` that `Args.parse` accepts. The
+synopsis for `program` comes first, followed by all options, then the
+operands with help text. Both groups follow spec order. Help text starts at
+column 30, as in `x2c help`.
 
 Source: `lib/args.x`
 
@@ -96,15 +99,15 @@ Source: `lib/args.x`
 
 | Type | Kind | Summary |
 | --- | --- | --- |
-| [`Args`](#Args) | alias | The receiverless owner of `Args.parse` and the other argument operations. |
+| [`Args`](#Args) | alias | Provides `Args.parse` and related operations for command-line arguments. |
 
 <a id="Args"></a>
 ### Args
 
 `typedef Symbol Args`
 
-The receiverless owner of `Args.parse` and the other argument
-operations.
+Provides `Args.parse` and related operations for command-line arguments.
+Call them without a receiver.
 
 Source: `lib/args.x`
 

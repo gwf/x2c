@@ -23,14 +23,14 @@ Memory allocation scope management.
 | [`Scope.contains`](#Scope.contains) | Reports whether `scope` owns `candidate` through lifetime parent links. |
 | [`Scope.malloc_finalized`](#Scope.malloc_finalized) | Allocates `size` uninitialized bytes in the active scope with a finalizer. |
 | [`Scope.malloc_finalized_in`](#Scope.malloc_finalized_in) | Allocates `size` bytes with finalizer `drop` in the scope held by `s`. |
-| [`Scope.new`](#Scope.new) | Creates a detached, unnamed scope and returns it. |
-| [`Scope.new_arena`](#Scope.new_arena) | Creates a detached, unnamed bump-arena scope and returns it. |
+| [`Scope.new`](#Scope.new) | Returns a detached, unnamed scope. |
+| [`Scope.new_arena`](#Scope.new_arena) | Returns a detached, unnamed bump-arena scope. |
 | [`Scope.new_arena_named`](#Scope.new_arena_named) | Creates a detached bump-arena scope carrying a copy of `name`. |
-| [`Scope.open`](#Scope.open) | Opens a new scope in the active slot and makes it the current one. |
+| [`Scope.open`](#Scope.open) | Opens a new scope in the active slot for subsequent allocations. |
 | [`Scope.open_arena`](#Scope.open_arena) | Opens a new bump-arena scope in the active slot and makes it current. |
 | [`Scope.parent`](#Scope.parent) | Returns this scope's lifetime parent, or NULL for a detached scope. |
 | [`Scope.pop`](#Scope.pop) | Restores the slot that was active before the matching `Scope.push`. |
-| [`Scope.push`](#Scope.push) | Makes the scope in `scope` active until a matching `Scope.pop`. |
+| [`Scope.push`](#Scope.push) | Makes a caller-owned slot active until the matching `Scope.pop`. |
 | [`Scope.transfer`](#Scope.transfer) | Reparents this storage scope and its adopted descendants without copying. |
 
 ### Functions
@@ -205,12 +205,12 @@ Source: `lib/scope/allocation.x`
 
 `meta native Scope Scope.new(void)`
 
-Creates a detached, unnamed scope and returns it.
-A detached scope sits in no slot and is not active, so nothing is charged
-to it until you allocate through `Scope.malloc_in` and friends or make it
-active with `Scope.push`. End it with `Scope.destroy`. Prefer
-`Scope.new_named` for anything long-lived; the name appears in the
-exit-time leak report when accounting is enabled.
+Returns a detached, unnamed scope.
+A detached scope starts outside all active slots. To allocate in it, use an
+explicit allocator such as `Scope.malloc_in` or make it active with
+`Scope.push`. Release it with `Scope.destroy`. For long-lived scopes,
+prefer `Scope.new_named` so the name appears in the exit-time leak report
+when accounting is enabled.
 
 **Raises:** `<alloc-fail>` when the scope cannot be allocated. Before `Error`
 initialization it terminates at the error floor.
@@ -222,10 +222,11 @@ Source: `lib/scope/regions.x`
 
 `meta native Scope Scope.new_arena(void)`
 
-Creates a detached, unnamed bump-arena scope and returns it.
-Small unfinalized allocations bump from geometric slabs released on
-`Scope.destroy`; oversized and finalized allocations use the ordinary
-list. Individual arena allocations cannot move to another scope.
+Returns a detached, unnamed bump-arena scope.
+Small allocations without finalizers use space in slabs that grow
+geometrically. `Scope.destroy` releases the slabs. Oversized allocations
+and those with finalizers use the ordinary list. Individual arena
+allocations cannot move to another scope.
 
 **Raises:** `<alloc-fail>` when the scope cannot be allocated. Before `Error`
 initialization it terminates at the error floor.
@@ -252,17 +253,15 @@ Source: `lib/scope/regions.x`
 
 `meta native void Scope.open(void)`
 
-Opens a new scope in the active slot and makes it the current one.
-Allocations that follow are charged to the new scope. The scope that was
-there is linked below it and becomes current again on close, so open
-regions nest. Open a nested region when a group of temporaries should die
-before the surrounding work does. Each `Scope.open` must be paired with
-exactly one `Scope.close`.
+Opens a new scope in the active slot for subsequent allocations.
+The previous scope stays linked below the new one and becomes current again
+when you close it. Use a nested region to reclaim a group of temporaries
+before the surrounding work finishes.
 
-Pair them with `defer`. `Error` transfer does not close a region. A raise
-that jumps past a plain `Scope.close` leaves that region live for the
-rest of the process, so use `defer` in any function that both opens a
-region and can raise.
+Pair each `Scope.open` with exactly one `Scope.close`. Use `defer` in any
+function that opens a region and can raise. An `Error` transfer does not
+close the region. If it skips a plain `Scope.close`, the region stays live
+for the rest of the process.
 
 ```x2c
 ~static void report(int width) {
@@ -294,9 +293,10 @@ Source: `lib/scope/regions.x`
 `meta native void Scope.open_arena(void)`
 
 Opens a new bump-arena scope in the active slot and makes it current.
-Small unfinalized allocations bump from geometric slabs released on
-`Scope.close`; oversized and finalized allocations use the ordinary list.
-Individual arena allocations cannot move to another scope.
+Small allocations without finalizers use space in slabs that grow
+geometrically. `Scope.close` releases the slabs. Oversized allocations and
+those with finalizers use the ordinary list. Individual arena allocations
+cannot move to another scope.
 
 **Raises:** `<alloc-fail>` when the scope or its region record cannot be
 allocated, or `<size-limit>` when that record cannot grow. Before `Error`
@@ -337,11 +337,11 @@ Source: `lib/scope/regions.x`
 
 `meta native void Scope.push(Scope *scope)`
 
-Makes the scope in `scope` active until a matching `Scope.pop`.
-`scope` is the address of a caller-owned `Scope` variable, and it may hold
-NULL: the slot is filled lazily by the first allocation that lands in it.
-Pushing lets several operations share one lifetime without threading a
-slot through every call. Slots stack, and each push needs one pop.
+Makes a caller-owned slot active until the matching `Scope.pop`.
+Pass the address of a `Scope` variable as `scope`. The variable may
+initially contain NULL. In that case, the first allocation in the slot
+fills it. Several operations can then share one lifetime without passing
+the slot to each call. Pushes nest, and each push requires one pop.
 
 ```x2c
 ~int main(void) {
@@ -399,9 +399,9 @@ Source: `lib/scope/regions.x`
 | [`Scope.memdup_in`](#Scope.memdup_in) | Copies `size` bytes from `ptr` into the scope held by `slot`. |
 | [`Scope.move`](#Scope.move) | Relinks one allocation onto the scope held by `slot`. |
 | [`Scope.name`](#Scope.name) | Returns the diagnostic name of `scope`, or NULL if it has none. |
-| [`Scope.new_named`](#Scope.new_named) | Creates a detached scope carrying a copy of `name` for diagnostics. |
+| [`Scope.new_named`](#Scope.new_named) | Creates a detached scope with a copy of `name` for diagnostics. |
 | [`Scope.owner`](#Scope.owner) | Returns the `Scope` that currently owns `ptr`. |
-| [`Scope.realloc`](#Scope.realloc) | Resizes one scope-owned allocation and returns the new pointer. |
+| [`Scope.realloc`](#Scope.realloc) | Resizes a scope-owned allocation and returns the new pointer. |
 | [`Scope.stats`](#Scope.stats) | Returns a snapshot of the allocator's counters. |
 | [`Scope.top`](#Scope.top) | Returns the address of the active scope slot. |
 
@@ -511,10 +511,9 @@ Frees one scope-owned allocation before its scope ends.
 unlinked from whichever scope owns it now, which after a `Scope.move` may
 not be the active one.
 
-Shortening a lifetime this way is normal. Freeing anything else, such as a
-stack address, an interned `String`, or a plain `malloc` result, is
-undefined, as is freeing the same pointer twice. Nothing diagnoses
-either.
+Freeing a pointer twice or passing a pointer from another source is
+undefined behavior. The runtime diagnoses neither case. Invalid pointers
+include stack addresses, interned `String`s, and plain `malloc` results.
 
 A NULL `ptr` does nothing.
 
@@ -562,10 +561,10 @@ Source: `lib/scope/allocation.x`
 `meta native void *Scope.memdup(const void *ptr, size_t size)`
 
 Copies `size` bytes from `ptr` into a new allocation in the active scope.
-The copy is ordinary scope-owned memory, freed by `Scope.free` or by the
-close that ends the region. Nothing about the source is remembered, so
-duplicating a C string means copying its terminator too:
-`xmemdup(text, strlen(text) + 1)`.
+The scope owns the copy and reclaims it on close. Use `Scope.free` to
+release it sooner. The copy retains no information about the source. To
+duplicate a C string, include the terminator as in `xmemdup(text,
+strlen(text) + 1)`.
 
 A NULL `ptr` or a zero `size` returns NULL and allocates nothing.
 
@@ -579,11 +578,10 @@ Source: `lib/scope/allocation.x`
 
 `void *Scope.memdup_in(Scope *slot, const void *ptr, size_t size)`
 
-Copies `size` bytes from `ptr` into the scope held by `slot`.
-The slot-targeted form of `Scope.memdup`, with the same NULL-for-nothing
-rule and the same lazy scope creation as `Scope.malloc_in`. It is the
-usual way to hand a snapshot of caller data to a scope that outlives the
-current region.
+Copies `size` bytes from `ptr` into the scope held by `slot`. Use this form
+of `Scope.memdup` when the copy must outlive the current region. An empty
+slot gets a scope on first allocation, as in `Scope.malloc_in`. A NULL
+source or zero size returns NULL without allocating.
 
 **Raises:** `<bad-arg>` when `slot` is NULL, or `<size-limit>` or
 `<alloc-fail>` from the underlying allocation. A NULL `ptr` or zero
@@ -631,11 +629,9 @@ Source: `lib/scope/allocation.x`
 
 `const char *Scope.name(Scope scope)`
 
-Returns the diagnostic name of `scope`, or NULL if it has none.
-The string belongs to the scope and stays valid until
-the scope is destroyed; do not free it. A scope from `Scope.new`, and one
-the runtime created implicitly for the first allocation into an empty
-slot, both have no name.
+Returns the diagnostic name of `scope`, or NULL if it has none. The scope
+owns the string until destruction. Do not free it. Both `Scope.new` and the
+first allocation into an empty slot create unnamed scopes.
 
 Source: `lib/scope/accounting.x`
 
@@ -644,12 +640,12 @@ Source: `lib/scope/accounting.x`
 
 `meta native Scope Scope.new_named(const char *name)`
 
-Creates a detached scope carrying a copy of `name` for diagnostics.
-The name is copied, so a temporary buffer is fine. `Scope.name` reports
-it in either accounting mode. With accounting enabled, the allocator
-prints it at exit if anything the scope owns is still alive, as a line
-like `scope "request": 3 allocations`. A NULL `name` behaves like
-`Scope.new`.
+Creates a detached scope with a copy of `name` for diagnostics.
+You can pass a temporary buffer. `Scope.name` reports the name in either
+accounting mode. With accounting enabled, the allocator reports any
+remaining allocations at exit in a line such as
+`scope "request": 3 allocations`. Passing NULL for `name` is equivalent to
+calling `Scope.new`.
 
 ```x2c
 ~int main(void) {
@@ -685,14 +681,13 @@ Source: `lib/scope/allocation.x`
 
 `meta native void *Scope.realloc(void *ptr, size_t size)`
 
-Resizes one scope-owned allocation and returns the new pointer.
-Ownership does not change: the allocation stays with the scope that
-already held it, even if that is not the active one. Two edge cases follow
-C's `realloc`: a NULL `ptr` allocates `size` bytes in the active scope, and
-a `size` of zero frees the allocation and returns NULL. A NULL result is
-not by itself a failure.
+Resizes a scope-owned allocation and returns the new pointer. The original
+scope retains ownership even if another scope is active. As with C's
+`realloc`, a NULL `ptr` allocates `size` bytes in the active scope. A
+`size` of zero frees the allocation and returns NULL, so a NULL result
+alone does not indicate failure.
 
-As with C, the old pointer must be treated as dead once a resize succeeds.
+After a successful resize, stop using the old pointer.
 
 **Raises:** `<size-limit>` when the size overflows, or `<alloc-fail>` when
 allocation fails. Before `Error` initialization these failures terminate at
@@ -738,12 +733,11 @@ Source: `lib/scope/accounting.x`
 `Scope *Scope.top(void)`
 
 Returns the address of the active scope slot.
-The result is the slot, not the scope. Pass it to the `_in` allocators to
-name the active slot explicitly. Dereferencing it gives the scope, which
-may be NULL before anything has been allocated into the slot. It names the
-slot that was active at the call; a later `Scope.push`, `Scope.pop`,
-`Scope.open`, or `Scope.close` changes which slot is active, so read
-it again instead of caching it.
+Pass the address to an `_in` allocator to select that slot explicitly.
+Dereference it to get the scope, which may be NULL before the first
+allocation. Call `Scope.top` again after `Scope.push`, `Scope.pop`,
+`Scope.open`, or `Scope.close`. A cached address still refers to the slot
+that was active at the time of the call.
 
 Source: `lib/scope/regions.x`
 

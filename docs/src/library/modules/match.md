@@ -378,10 +378,10 @@ Source: `lib/match/operations.x`
 
 `meta native List List.match_replace(List input, Var pat, Var template)`
 
-Returns the `List` replacement when `input` matches `pat`.
-A miss returns `input` unchanged. A successful scalar replacement cannot
-inhabit the `List` result and returns `nil`. Matching and replacement
-failures follow `List.try_match_replace`.
+Returns the `List` replacement when `input` matches `pat`. A miss returns
+`input` unchanged. If a successful match produces a scalar replacement, the
+call returns `nil` because the result must be a `List`. Matching and
+replacement failures follow `List.try_match_replace`.
 
 Source: `lib/match/operations.x`
 

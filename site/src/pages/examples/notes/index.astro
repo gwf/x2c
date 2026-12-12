@@ -28,14 +28,15 @@ const html = await codeToHtml(source, {
     data-surface="detail">
     <ExampleHeading page={page} sourceUrl="#source" />
     <div class="example-prose">
-      <p>Create a note, attach tags, and search its title and body. The same
-        program serves the browser page and the JSON API. Edit or delete notes
-        from the page, and keep them across restarts in an SQLite database.</p>
+      <p>Create a note, tag it, then search for a word in its title or body.
+        You can edit and delete notes in the browser. The same program serves
+        the page and the JSON API. It saves notes in SQLite so you can find
+        them again after restarting the service.</p>
       <p>The source below contains the handlers, input validation, and database
         queries. Queries bind request values as parameters. The HTTP library
         supplies routing and connection handling.</p>
-      <p>The page, external HTTP checks, and read-load tool live beside the
-        program in the <a
+      <p>You can find the page, the external HTTP checks, and the tool for
+        measuring read performance alongside the program in the <a
         href="https://github.com/gwf/x2c/tree/main/examples/apps/notes">notes
         directory</a>. The server uses plain HTTP. Deploy behind a TLS
         reverse proxy.</p>

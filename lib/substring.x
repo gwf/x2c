@@ -3,10 +3,11 @@
 #pragma once
 #include "string/string.x"
 
-/** A borrowed immutable range of a String. Assignment copies the view and
-    allocates nothing. Keep the source alive and unchanged through every use;
-    use str() or string() to obtain a canonical String in the active pool.
-    Construct views through Substring.new or String.substring.
+/** An immutable view of a borrowed byte range in a `String`.
+    Create a view with `Substring.new` or `String.substring`. Assignment copies
+    the view without allocating. Keep the source alive and unchanged while you
+    use the view. To obtain a canonical `String` in the active pool, call
+    `str()` or `string()`.
 */
 typedef struct Substring {
   String source;
@@ -64,9 +65,10 @@ String Substring.str(Substring view) => view.length
   ? x2c_string_from_bytes(
     (const char *) view.source + view.offset, view.length) : NULL;
 
-/** Yields the next word view. Start the caller-owned cursor at zero. The
-    source must stay live; exhaustion leaves cursor and out unchanged.
-    foreach (Substr word in source) uses this allocation-free cursor.
+/** Yields a borrowed view of the next word without allocating.
+    Initialize the caller-owned `cursor` to zero and keep the source alive. At
+    the end of the input, `cursor` and `out` stay unchanged. The loop
+    `foreach (Substr word in source)` uses this cursor.
 */
 int Substring.try_next(String source, int &cursor, Substring &out) {
   const char *bytes = source, int length = source.len(), index = cursor;

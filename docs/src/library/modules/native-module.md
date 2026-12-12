@@ -17,7 +17,7 @@ Build and load native functions in a host that exports its runtime.
 
 | Function | Summary |
 | --- | --- |
-| [`NativeModule.build`](#NativeModule.build) | Compiles source on a cache miss and loads it. |
+| [`NativeModule.build`](#NativeModule.build) | Loads the module, compiling its source on a cache miss. |
 | [`NativeModule.getindex`](#NativeModule.getindex) | Returns the named function, or NULL when the image exports no such name. |
 | [`NativeModule.load`](#NativeModule.load) | Loads a module built by the host's compiler. |
 | [`NativeModule.names`](#NativeModule.names) | Lists the public names this image exports. |
@@ -29,8 +29,9 @@ Build and load native functions in a host that exports its runtime.
 
 `NativeModule NativeModule.build(Path source)`
 
-Compiles source on a cache miss and loads it. A changed source receives
-a new image. A previous Func continues to call the earlier image.
+Loads the module, compiling its source on a cache miss. If the source
+changes, the compiler builds a new image. Existing Func values continue to
+call the earlier image.
 
 Source: `lib/native-module.x`
 

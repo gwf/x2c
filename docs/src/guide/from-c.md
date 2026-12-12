@@ -1,14 +1,15 @@
 # From C to x2c
 
-This chapter lists where x2c syntax or meaning differs from C. Each section
-links to the chapter that explains it.
+In x2c you can keep the scalars, structs, arrays, pointers, and functions
+you would use in C. The compiler translates your source to C and uses the
+native compiler, linker, object layout, and calling conventions.
 
-x2c translates to C and uses the native compiler, linker, object layout, and
-calling conventions. Scalars, aggregates, pointers, arrays, and ordinary
-functions remain useful representations. Each `.x` unit also loads the
-standard runtime prelude. `Var`, collections, protocols, and closures add
-operations where you use them. Memory ownership is explicit: there is
-no garbage collector or reference counting.
+Each `.x` unit loads the standard runtime prelude. You can use `Var`,
+collections, protocols, and closures wherever they help. You still decide
+who owns the memory. There is no garbage collector or reference counting.
+
+The sections below cover differences in syntax and behavior. Each links to
+the chapter that explains the rules.
 
 ## Files, visibility, and the native build
 
@@ -26,12 +27,15 @@ root, use `./x2c` to select the current development build instead.
 | `x2c build -o app main.x helper.x` | Let x2c own compilation and linking; list the local implementation units |
 | `x2c run main.x -- argument` | Build and execute |
 
-Declarations are public by default. A type that a public declaration needs
-becomes public; its body is published only when the interface needs the
-layout. Including a local `.x` exposes its declarations, and the build must
-also link its implementation. See
-[units and visibility](../reference/language.md#source-files-and-visibility)
-and [type-owned initialization](../reference/language.md#type-owned-initialization).
+Declarations are public by default. If a public declaration requires a type,
+the compiler makes that type public too. It publishes the body only if the
+interface needs the layout.
+
+Including a local `.x` file makes its declarations visible. You must also
+link the implementation. See [units and
+visibility](../reference/language.md#source-files-and-visibility) and
+[type-owned
+initialization](../reference/language.md#type-owned-initialization).
 
 A first-line `#!/usr/bin/env -S x2c script` makes a script unit, whose
 top-level statements form the program body. See [scripting](scripting.md).
@@ -130,11 +134,13 @@ connects a type to boxing and runtime operations. See
 | `Atom` | Exact name of arbitrary length, used by quoted data; compact names use Symbol representation |
 | `Func` | Callable runtime handle, possibly with captures; calls through it return `Var` |
 
-Initializers, assignments, typed arguments, and returns can call converters:
-`Var v = 42;` boxes, and a typed destination unboxes. Some pairs have no
-converter. `NULL`, an empty `String` or `List`, and `void` are three
-different values, and a condition on a runtime value uses its truth
-operation, so an empty `Array` is false. See [values and Var](values.md).
+An initializer, assignment, typed argument, or return can trigger a
+conversion. For example, `Var v = 42;` boxes the integer. Assigning `v` to
+an `int` unboxes it. Only some pairs of types have converters.
+
+Distinguish `NULL`, an empty `String` or `List`, and `void`. In a condition,
+x2c applies the value's truth operation. For example, an empty `Array` is
+false. See [values and Var](values.md).
 
 ## Literals: evaluated expressions versus quoted data
 
@@ -237,11 +243,14 @@ auto {
 ~}
 ```
 
-`auto` opens an allocation region around a statement, and initializer
-`auto` releases the acquired value at block exit. `$lock` and `with` give
-scoped locking and temporary assignment. See
-[classes and system macros](system-macros.md). `defer statement;` runs the
-statement at block exit, in reverse order of registration.
+The two uses of `auto` do different jobs here. The outer `auto` opens a
+region for the block, so leaving the block frees the scratch array. The
+`auto` after `=` arranges to close the file at block exit.
+
+Use `$lock` to hold a lock for a block and `with` to make a temporary
+assignment. See [classes and system macros](system-macros.md). For other
+cleanup, write `defer statement;`. Deferred statements run at block exit in
+reverse order of registration.
 
 ```x2c
 int n = -1;
@@ -293,13 +302,15 @@ each use of `name`. See [macros](macros.md),
 
 ## Before bringing over a C source file
 
-Use `--cpp` when an existing C file needs macros to supply grammar before
-x2c parses it. Expansion is off by default and is a C compatibility bridge,
-not an x2c authoring facility. With the switch, x2c decides a conditional only
-when every name the condition tests is visible to it, so a branch on a platform
-macro such as `__APPLE__` or a feature a system header defines must parse
-together with the other branches of its group, including ones the native
-build disables. A macro such a branch defines stays for the C compiler. See
+If a C file depends on macro expansion to make its syntax parseable, use
+`--cpp`. This compatibility option is off by default. Use x2c macros for new
+x2c code.
+
+Even with `--cpp`, x2c can select a conditional branch only when it can see
+every name the condition tests. Suppose a condition depends on `__APPLE__`
+or a feature defined by a system header that x2c cannot see. All branches in
+that group must parse together, even those the native build disables. The C
+compiler handles macros defined in such branches. See
 [preprocessing](../reference/language.md#preprocessing).
 
 - Use `(void)` for an ordinary no-argument function declaration. Do not assume

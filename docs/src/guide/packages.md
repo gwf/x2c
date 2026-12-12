@@ -1,17 +1,18 @@
 # Packages
 
-x2c has one flat namespace, so an included `.x` library merges its names into
-yours. A package's public names carry its prefix. It is compiled once into an
-archive, and an importing program reaches its names through an alias.
+When you include a library's `.x` file, its names share a single namespace
+with yours. When you build the library as a package, the compiler prefixes
+its public names and compiles the package once into an archive. Programs
+that import the package use an alias to refer to those names.
 
 <a id="what-a-package-looks-like"></a>
 
 ## Package directory layout
 
-A package is a directory named for the package. Only its `src/` directory
-holds package sources; everything else in the directory consumes it like any
-other program. The teaching package in `examples/packages/greet` has the
-whole layout a package with no native dependency needs:
+Put the package sources in `src/` under a directory named for the package.
+Code elsewhere in that directory uses the package the same way any other
+program would. The example in `examples/packages/greet` shows everything you
+need for a package without native dependencies.
 
 ```text
 examples/packages/greet/
@@ -78,13 +79,14 @@ package's own C, such as `--c-include-dir` for the dependency's headers.
 `PACKAGE_LINK` holds the native arguments a consumer needs to link the
 package, such as the dependency's archives and `-l` libraries.
 
-An explicit `--package-dir`, or a target's `package-dirs` in `x2c.toml`,
-selects package ownership when compiling that package's source files. For
-`examples/packages/greet/src/greet.x`, pass `--package-dir examples/packages`;
-its public names then use the `greet__` prefix. `package.mk` supplies this
-directory for you.
-The automatic `<home>/packages` search locates imports; source compilation
-uses explicit package directories.
+When compiling a package's own sources, specify the parent directory of the
+package with `--package-dir` or the target's `package-dirs` in `x2c.toml`.
+This tells the compiler which package owns the sources. The automatic search
+of `<home>/packages` applies only to imports.
+
+For example, when compiling `examples/packages/greet/src/greet.x`, pass
+`--package-dir examples/packages`. The public names then have the prefix
+`greet__`. The shared `package.mk` recipe supplies the directory for you.
 
 `make build` translates the `.x` and `.xp` units in `src/` in package mode.
 For `greet`, the outputs are:
@@ -99,12 +101,14 @@ builds/greet.module      the compile-time part, only for a package that
                          has one
 ```
 
-`make test` builds and runs `tests/test-*.x`, and `make clean` removes
-`builds/`. A package with a pinned native dependency adds a `dependency.json`
-and one more Makefile line, `DEPENDENCY_PREFIX_VAR := GREET_PREFIX`, naming
-the variable that overrides the cache prefix; `make prepare` then fetches and
-builds the dependency into a shared cache outside the checkout and leaves a
-`deps` symlink in the package directory.
+Run `make test` to build and run `tests/test-*.x`. Run `make clean` to
+remove `builds/`.
+
+To pin a native dependency, add `dependency.json` and one line to the
+Makefile. For `greet`, the line is `DEPENDENCY_PREFIX_VAR := GREET_PREFIX`.
+This names the variable you can set to override the cache prefix. The
+command `make prepare` fetches and builds the dependency in a shared cache
+outside the checkout and creates a `deps` symlink in the package directory.
 
 ### Generating a package from an installed C header
 
@@ -234,10 +238,11 @@ prefix.
 
 ## Packages with compile-time parts
 
-A package has a compile-time part when its sources declare a native `meta`
-function, with a `meta native` definition or a bodyless `meta` prototype. Building the package then also builds a
-[native module](meta-functions.md#native-modules) from the package's
-sources, `builds/<name>.module`, and importing the package loads it:
+If the package sources contain a `meta native` definition or a bodyless
+`meta` prototype, the package has a compile-time part. The build also
+compiles the package sources into a [native
+module](meta-functions.md#native-modules) at `builds/<name>.module`.
+Importing the package loads that module.
 
 ```x2c
 meta native int tally_sum(int n) => n * (n + 1) / 2;
@@ -250,18 +255,21 @@ import "tally";
 meta static int ten(void) => tally.tally_sum(4);
 ```
 
-`$ten()` runs the package's `tally_sum` during translation. The import
-alone loads the module; no `--native-module` option or `native-modules`
-entry is needed. A module named by either one is still consulted first. A
-package whose sources declare no native `meta` function builds no module
-and is only linked. `x2c install` builds the module of a source package, and
-`make bundle` carries it in the bundle.
+During translation, `$ten()` calls the package's `tally_sum`. The import
+alone loads the module. If you also specify a module with `--native-module`
+or a `native-modules` entry, the compiler checks that module first.
 
-The consumer's translation records the module as a prerequisite, so
-rebuilding the package retranslates the units that import it. The import
-never builds the package. Only the compiler that built a module loads it,
-so a package with a compile-time part must be rebuilt after the compiler
-changes; until then the import reports:
+For a source package, `x2c install` builds the module. The command `make
+bundle` includes it in the bundle. If the package declares no native `meta`
+functions, the build produces no module and consumers only link the package.
+
+The compiler records the module as a prerequisite of each unit that imports
+it. Rebuilding the package therefore triggers retranslation of those units.
+An import never builds the package.
+
+Only the compiler that built a module can load it. If you change compilers,
+rebuild any package that has a compile-time part. Until you do, the import
+reports the following error.
 
 <div class="reading-wide">
 
@@ -516,22 +524,28 @@ x2c list
 x2c remove pcre2
 ```
 
-A name resolves through the package index, `index.txt` at
-`https://x2c-lang.dev/packages/` unless `--index <url-or-path>` names
-another. Each index row is `name version kind platform url sha256`. The
-compiler takes the bundle row for its own platform, otherwise the source row,
-downloads the archive with `curl`, and rejects it when its digest differs. A
-URL given directly needs `--sha256`.
+When you specify a name, the installer looks it up in `index.txt` at
+`https://x2c-lang.dev/packages/`. To use another index, pass `--index
+<url-or-path>`.
+
+Each index row contains `name version kind platform url sha256`. The
+installer selects a bundle for the compiler's platform if one exists,
+otherwise the source archive. It downloads the archive with `curl` and
+rejects it if the digest differs. If you supply the archive URL directly,
+you must also supply `--sha256`.
 
 A bundle, the output of `make bundle` below, installs as built. Its
 `BUNDLE.json` records the x2c version that built it. Another compiler
 version rejects the bundle unless `--force` is given, because a bundle has no
 stable ABI across releases.
 A source package has a `<name>/src/<name>.x` or `.xp` entry. The installer
-builds the archive in staging and records its origin and available digest in
-`SOURCE.json`. A directory or archive carries no version of its own, so
-installing one over an installed package keeps the version that package
-recorded and a first install records none, which `x2c list` shows as `-`.
+builds the archive in staging and records its origin and any available
+digest in `SOURCE.json`.
+
+A directory or archive has no version of its own. On a first install the
+installer records no version, which `x2c list` displays as `-`. If you
+install over an existing package, the installer keeps the previously
+recorded version.
 For a package with `dependency.json`, installation runs the package
 Makefile's `build` target with the matching compiler and shared package
 recipe. Outside Git, set `X2C_DEPS_DIR` to a persistent dependency cache:
@@ -567,15 +581,17 @@ them. Each entry pins one exact version:
 pcre2 = "10.48"
 ```
 
-`x2c build` and `x2c run` install anything missing through the index before
-planning the build, then write `x2c.lock` beside the manifest recording what
-they resolved. A package can declare its own `[dependencies]` in an
-`x2c.toml` next to its `src` directory. The installer follows these pins
-before building that package. The project lockfile holds one row per package.
-Dependency cycles and conflicting versions stop resolution. Commit that file. A later build whose lockfile is already
-satisfied by the installed packages reads no index, so it works offline, and
-one that has to reinstall a package takes it from the archive the lockfile
-recorded, so every build uses the same archives.
+Before planning a build, `x2c build` and `x2c run` use the index to install
+any missing packages. A package can pin dependencies of its own in the
+`[dependencies]` section of an `x2c.toml` beside its `src` directory. The
+installer follows those pins before building the package. A dependency cycle
+or conflicting versions stop resolution.
+
+The compiler records the result in `x2c.lock` beside the project manifest,
+one row per package. Commit this file. Whenever the installed packages
+satisfy the lockfile, you can build offline because the compiler skips the
+index. If a package needs reinstalling, the compiler uses the archive
+recorded in the lockfile.
 
 To change a version, edit the manifest and build again; the lockfile is
 rewritten. `x2c remove` still deletes an installed package, and the next
@@ -621,14 +637,18 @@ against it records a run-time search path to that directory. The program
 loads libtorch from the installed package, so moving or removing that package
 breaks the program.
 
-Every package carries `builds/<name>.native.rsp`. The compiler reads its
-quoted native arguments, expands the literal `{package}` to the resolved
-package directory, uses explicit `--x-include-dir` paths to read the
-imported package's public declarations, and applies C options during native
-compilation and ordered archives/system options during final linking.
-Arguments remain individual argv values even when an expanded path contains
-spaces. They are not shell commands and `@` does not expand another response
-file. Definitions do not change the preceding x2c source preprocessing.
+Each package supplies native build arguments in `builds/<name>.native.rsp`.
+The compiler reads the quoted arguments and replaces each literal
+`{package}` with the resolved package directory.
+
+The compiler reads public declarations using explicit `--x-include-dir`
+paths. It applies C options during native compilation, then passes archives
+and system options to the linker in order. Definitions in the response file
+have no effect on earlier x2c preprocessing.
+
+Each argument stays a single argv value, even if the expanded path contains
+spaces. The compiler never runs these arguments as shell commands or expands
+another response file at `@`.
 
 `make bundle` works for every package with native inputs. Releases publish
 bundles for PCRE2, yyjson, libcurl, termbox2, libuv, and BLIS on macOS

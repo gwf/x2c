@@ -23,19 +23,19 @@ Dynamic contiguous arrays of `Var` elements.
 | [`Array.copy`](#Array.copy) | Returns a fresh packed copy, or NULL for a null array. |
 | [`Array.count`](#Array.count) | Returns how many elements are `==` to `value`. |
 | [`Array.equal`](#Array.equal) | Reports elementwise native equality. |
-| [`Array.find`](#Array.find) | Returns the first element accepted by `pred`'s ordinary `Var` truth, or `void` when absent. |
+| [`Array.find`](#Array.find) | Returns the first element for which `pred` yields a true value, or `void` if none matches. |
 | [`Array.foldl`](#Array.foldl) | Folds `fn` over `array` from `seed`, front to back. |
 | [`Array.free`](#Array.free) | Releases the `Array` and its backing storage, invalidating every alias. |
 | [`Array.getindex`](#Array.getindex) | Reads `index`, counting negatives from the end. |
 | [`Array.getslice`](#Array.getslice) | Returns a fresh packed array for normalized `[start:end:step]`. |
-| [`Array.index`](#Array.index) | Returns the first index whose element is `==` to `value`, or -1. |
+| [`Array.index`](#Array.index) | Returns the first index where an element equals `value` under `==`, or -1 if none matches. |
 | [`Array.insert`](#Array.insert) | Inserts `value` at normalized `index` and returns it. |
 | [`Array.iter`](#Array.iter) | Initializes `dest` to lazily yield boxed elements in index order. |
 | [`Array.join`](#Array.join) | Joins the elements of `array` into one `String` separated by `separator`. |
 | [`Array.map`](#Array.map) | Returns a new `Array` holding `func` applied to each element of `array`. |
 | [`Array.map2`](#Array.map2) | Maps `func` over corresponding elements up to the shorter `Array`. |
 | [`Array.new`](#Array.new) | Returns a fresh empty array in the active allocation scope. |
-| [`Array.postfixindex`](#Array.postfixindex) | Applies postfix `Array` element increment or decrement. |
+| [`Array.postfixindex`](#Array.postfixindex) | Increments or decrements an `Array` element and returns its original value. |
 | [`Array.push`](#Array.push) | Appends `value` and returns it. |
 | [`Array.remove`](#Array.remove) | Removes and returns the element at normalized `index`. |
 | [`Array.repr`](#Array.repr) | Returns the readable packed-Array representation. |
@@ -46,7 +46,7 @@ Dynamic contiguous arrays of `Var` elements.
 | [`Array.shift`](#Array.shift) | Removes and returns the first element, shifting the remainder left. |
 | [`Array.sort`](#Array.sort) | Sorts `array` in place in ascending order and returns that same `Array`. |
 | [`Array.sort_by`](#Array.sort_by) | Stably sorts `array` by keys produced once per value, returning the Array. |
-| [`Array.sort_with`](#Array.sort_with) | Stably sorts `array` with a borrowed synchronous comparator and returns it. |
+| [`Array.sort_with`](#Array.sort_with) | Sorts `array` in place with a stable sort and returns the same `Array`. |
 | [`Array.splice`](#Array.splice) | Replaces `remove_count` values at normalized `index` and returns them. |
 | [`Array.str`](#Array.str) | Returns the packed-Array display String. |
 | [`Array.take_last`](#Array.take_last) | Removes and returns the last element. |
@@ -130,10 +130,11 @@ Source: `lib/array/array.x`
 
 `Var Array.find(Array array, Func pred)`
 
-Returns the first element accepted by `pred`'s ordinary `Var` truth,
-or `void` when absent. A null or empty array returns `void` without
-invoking or checking `pred`. Elements are boxed as in iteration; the
-array and its storage are unchanged.
+Returns the first element for which `pred` yields a true value, or `void`
+if none matches. The test uses ordinary `Var` truthiness. For a null or
+empty array, the call returns `void` without invoking or checking `pred`.
+It boxes elements as in iteration and leaves the array and its storage
+unchanged.
 
 **Raises:** `<bad-arg>` from `Func.apply` for a null `pred` on a nonempty
 array, or any cause from boxing, `pred`, or its result's truth
@@ -146,14 +147,13 @@ Source: `lib/array/array.x`
 
 `Var Array.foldl(Array array, Var seed, Func fn)`
 
-Folds `fn` over `array` from `seed`, front to back.
-A `void` seed means "no seed": the first element becomes the accumulator
-and the fold starts at the second, so folding an empty `Array` that way
-returns `void`. Elements are passed as values. Input with nothing left to
-fold does not invoke or check `fn`. The callback receives the accumulator
-then the next element and is not retained. It must not structurally mutate
-`array` during the walk. Any cause from `Func.apply` or `fn` propagates
-without changing `array`.
+Folds `fn` over `array` from `seed`, front to back. If `seed` is `void`,
+the first element becomes the accumulator and the fold starts at the second
+element. In that case an empty `Array` returns `void`. If no elements
+remain to fold, `fn` is neither checked nor called. Each call receives the
+accumulator followed by the next element, passed by value. The callback is
+not retained and must not structurally mutate `array` during the fold. Any
+cause from `Func.apply` or `fn` propagates without changing `array`.
 
 Source: `lib/array/array.x`
 
@@ -205,12 +205,12 @@ Source: `lib/array/array.x`
 
 `int Array.index(Array array, Var value)`
 
-Returns the first index whose element is `==` to `value`, or -1.
-On a boxed `Array`, `==` compares two numbers as their native values
-do in C, so `1`, `1.0`, and `1L` match; `Map` keys and `List.unique`
-compare with `Var.equal` instead, which keeps those types apart. A
-packed element uses its own type's `==`. A null array returns -1; the
-scan is linear and preserves source order.
+Returns the first index where an element equals `value` under `==`, or -1
+if none matches. A null array also returns -1. The scan is linear and
+follows source order. For a boxed `Array`, `==` compares numbers as C
+compares their native values, so `1`, `1.0`, and `1L` match. For `Map`
+keys and `List.unique`, `Var.equal` distinguishes all three types. Packed
+elements use their own type's `==` operator.
 
 **Raises:** `<size-limit>` when the length exceeds the integer index domain.
 
@@ -316,9 +316,8 @@ Source: `lib/array/array.x`
 
 `Var Array.postfixindex(Array array, int index, Symbol op)`
 
-Applies postfix `Array` element increment or decrement.
-The returned value is the original element. The slot remains unchanged if
-the index or operation is invalid.
+Increments or decrements an `Array` element and returns its original value.
+An invalid index or operation leaves the element unchanged.
 
 **Raises:** `<bad-arg>` for a null `Array` or invalid index, `<size-limit>`
 when its length cannot be indexed, or any cause from `Var.postfix`.
@@ -475,12 +474,13 @@ Source: `lib/array/array.x`
 
 `Self Array.sort_with(Self array, Func compare)`
 
-Stably sorts `array` with a borrowed synchronous comparator and returns it.
-The callback receives two values; its result converts to `int`, with a
-negative, zero, or positive result ordering the first before, equal to,
-or after the second. It must give a consistent ordering and must not
-mutate this Array. Sorting a different Array inside the callback is valid.
-Null and fewer than two elements return unchanged without a callback.
+Sorts `array` in place with a stable sort and returns the same `Array`. The
+borrowed comparator runs synchronously and receives two values. Its result
+converts to `int`. Return a negative value if the first comes before the
+second, zero if they compare equal, and a positive value otherwise. The
+comparator must order values consistently and must not mutate this Array.
+It may sort a different Array. A null Array or one with fewer than two
+elements returns unchanged without a call to the comparator.
 
 **Raises:** allocation, `Func.apply`, conversion, or callback causes. Failure
 leaves the original Array unchanged; temporary storage is released.
@@ -602,9 +602,9 @@ Source: `lib/array/array.x`
 | --- | --- |
 | [`Array.cleanup`](#Array.cleanup) | Ends the owned lifetime when a managed local leaves its block. |
 | [`Array.compare`](#Array.compare) | Compares packed Arrays lexicographically with the element family's ordering. |
-| [`Array.heap_pop`](#Array.heap_pop) | Removes and returns the smallest element of `heap`, or `void` when it is empty. |
+| [`Array.heap_pop`](#Array.heap_pop) | Removes and returns the smallest element of `heap`, or `void` if empty. |
 | [`Array.heap_push`](#Array.heap_push) | Adds `val` to `heap`, an `Array` maintained as a binary min-heap. |
-| [`Array.heapify`](#Array.heapify) | Rearranges `heap` in place so that it satisfies the min-heap invariant. |
+| [`Array.heapify`](#Array.heapify) | Rearranges `heap` in place to satisfy the min-heap invariant. |
 | [`Array.remslice`](#Array.remslice) | Removes the region `array[start:end]` and returns a fresh packed array. |
 | [`Array.update_n`](#Array.update_n) | Appends exactly `element_count` variadic values to `array`. |
 | [`Array.write_repr`](#Array.write_repr) | Appends the readable packed-Array representation to `out`. |
@@ -636,12 +636,11 @@ Source: `lib/array/array.x`
 
 `meta native Var Array.heap_pop(Array heap)`
 
-Removes and returns the smallest element of `heap`, or `void` when it is
-empty. The remaining elements are re-heaped in O(log n), so repeated calls
-yield ascending order and draining a heap is a sort. An `Array` that never
-satisfied the heap invariant produces a meaningless result instead of an
-error. Call `Array.heapify` first if it was not built with
-`Array.heap_push`.
+Removes and returns the smallest element of `heap`, or `void` if empty.
+Restoring the heap takes O(log n). Repeated calls return the elements in
+ascending order. If you built the `Array` without `Array.heap_push`, call
+`Array.heapify` first. Popping from an `Array` that never satisfied the
+heap invariant gives an unreliable result without reporting an error.
 
 **Raises:** any cause reported by element comparison while restoring the heap.
 The heap may already have removed its root when a catch receives the error.
@@ -685,10 +684,10 @@ Source: `lib/array/array.x`
 
 `meta native void Array.heapify(Array heap)`
 
-Rearranges `heap` in place so that it satisfies the min-heap invariant.
-Use this before the first `Array.heap_pop` on an `Array` that was built by
-`Array.push`, read in from somewhere else, or disturbed by a positional
-operation. It is O(n), cheaper than pushing the same elements one at a
+Rearranges `heap` in place to satisfy the min-heap invariant. Call this
+before `Array.heap_pop` if you loaded the `Array` from another source,
+built it with `Array.push`, or changed it with a positional operation.
+Building the heap takes O(n), less work than pushing the elements one at a
 time.
 
 **Raises:** `<size-limit>` when `heap` exceeds the `INT_MAX` index limit that
@@ -806,21 +805,21 @@ Source: `lib/array/array.x`
 
 | Type | Kind | Summary |
 | --- | --- | --- |
-| [`Array`](#Array) | alias | Holds a mutable identity-bearing sequence of non-`void` `Var` elements. |
+| [`Array`](#Array) | alias | Holds a mutable sequence of non-`void` `Var` elements. |
 
 <a id="Array"></a>
 ### Array
 
 `typedef Block Array`
 
-Holds a mutable identity-bearing sequence of non-`void` `Var` elements.
-`Array` is the same object as its `Block` view. Its handle and backing
-storage belong to the construction-time active Scope. `Array.scope`
-lazily creates a separate scope for explicitly owned contents.
-Assignment aliases it; `Array.copy` creates a new container, but still
-borrows any objects referenced by its elements. `Array.free` destroys
-owned contents and frees its record and backing storage, invalidating
-all aliases.
+Holds a mutable sequence of non-`void` `Var` elements. An `Array` and its
+`Block` view have the same identity. Assignment creates another alias.
+`Array.copy` creates a separate container that still borrows the objects
+its elements reference. The `Scope` active at construction owns the handle
+and backing storage. `Array.scope` creates a separate scope on first use
+for contents the array explicitly owns. `Array.free` destroys those
+contents, frees the record and backing storage, and invalidates all
+aliases.
 
 Source: `lib/array/array.x`
 

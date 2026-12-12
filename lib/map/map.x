@@ -164,11 +164,11 @@ Var Map.postfixindex(Map map, Var key, Symbol op) {
   return old;
 }
 
-/** Returns the value stored under `key`, or `void` when absent, probing with
-    the caller's precomputed `key_hash`.
-    `key_hash` must be `Var.hash` of `key`; another value reports the key as
-    absent. This serves a caller that probes several `Map`s with one key,
-    and is `Map.get` in every other respect. A null `Map` reports absence.
+/** Looks up `key` by its precomputed hash and returns the value or `void` if
+    absent. Use this operation to look up the same key in several `Map`s. Pass
+    the result of `Var.hash` for `key` as `key_hash`. Any other hash reports
+    the key as absent, as does a null `Map`. All other behavior matches
+    `Map.get`.
     Raises: a cause raised by custom key equality. Hashing happens in the
     caller, so a `void` key raises there instead.
 */

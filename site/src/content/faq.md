@@ -7,30 +7,29 @@ less bookkeeping and more room to extend the language.
 
 ## What kinds of programs is it suited for?
 
-x2c is especially well suited to prototyping. You can put an idea together
-quickly, then refine it into production code a piece at a time. Start with
-the built-in types and methods and replace them with more specialized code
-wherever performance or control matters. The prototype can grow into the
-finished program without a rewrite in another language.
+x2c works well for prototyping. Try an idea with the built-in types and
+methods, then replace just the parts where you need more speed or control.
+The prototype can grow into the finished program.
 
-x2c is more versatile than its C ancestry might suggest. x2c is
-comfortable with command-line tools, scripts, graphical applications,
-multithreaded services, and embedded languages, and it can target WebAssembly
-too. I like being able to move among those kinds of programs without
-changing languages or carrying a large toolchain.
+You can write scripts, command-line tools, graphical applications,
+multithreaded services, and embedded languages in x2c. You can also compile
+to WebAssembly. I like being able to move among those kinds of programs
+without changing languages or carrying a large toolchain.
 
 The [examples](../../examples/) are the best place to judge whether it suits
 something you want to build.
 
 ## Which platforms and tooling are supported?
 
-macOS 15 or later and Linux with glibc 2.38 or later, on Apple Silicon/ARM64
-and x86-64. Windows support is through WSL2. There is a
-[VS Code extension](https://marketplace.visualstudio.com/items?itemName=x2c-lang.x2c-syntax)
-and a language server for editors with an LSP client. Native debugging
-uses ordinary C tools, with source mapping back to x2c. See
-[installation](../../docs/guide/installation.html) and
-[editor support](../../docs/reference/cli.html#editors) for the details.
+x2c runs on macOS 15 or later and on Linux with glibc 2.38 or later. Both
+support arm64 and x86-64. On Windows, use WSL2.
+
+There is a [VS Code
+extension](https://marketplace.visualstudio.com/items?itemName=x2c-lang.x2c-syntax)
+and a language server for editors with an LSP client. You can use a C
+debugger to step through your x2c source. See
+[installation](../../docs/guide/installation.html) and [editor
+support](../../docs/reference/cli.html#editors) for details.
 
 ## Which commands come with the compiler?
 
@@ -45,9 +44,10 @@ packages, and `x2c update` updates a release installation. Run
 ## What does x2c add to C?
 
 x2c adds strings, collections, dynamic values, pattern matching, lambdas,
-and closures. `foreach` works across collections and other types that
-support iteration. Scoped allocation, automatic cleanup, exceptions, and
-threads take care of more of the machinery around your code.
+and closures. You can use the same `foreach` loop to visit the elements of a
+collection or the lines of a file. You can also group allocations by
+lifetime, arrange cleanup at block exit, handle exceptions, and run code on
+multiple threads.
 
 It also adds classes, modules with clean namespaces, and package management
 for working with native libraries. Compile-time macros and meta-functions
@@ -59,15 +59,15 @@ fit together.
 
 ## How does Lisp influence x2c?
 
-Lisp's deepest influence is that x2c is its own metalanguage: you can
-metaprogram x2c in x2c. Code is data you can inspect, match, and transform
-using the language itself.
+The idea I borrowed most from Lisp is that you can write a program that
+takes another program apart and puts it back together. In x2c you do that in
+x2c. You can inspect a piece of code as data, match a pattern in it, and
+build new code from the parts you matched.
 
-You don't have to metaprogram to use x2c. I've used that extensibility
-mainly to make ordinary programming simpler: a small set of language
-additions lets the compiler handle conversions and boilerplate that you
-would otherwise write yourself. You benefit from that machinery even if
-you never write a macro.
+I've used that ability mostly to make ordinary programming simpler. For
+instance, when you declare a class, a macro can generate the code to compare
+two instances field by field. You can use that comparison without ever
+writing a macro.
 
 ## Why use x2c instead of C++, Rust, Zig, or Python?
 
@@ -79,12 +79,11 @@ matter more to your project than my preferences.
 
 ## Can I use existing C code, headers, and libraries?
 
-Yes. x2c generates C and uses ordinary C headers and libraries. Existing C
-sources can also be compiled alongside x2c sources. That doesn't mean
-every C codebase will compile unchanged as x2c; preprocessing and
-compiler-specific extensions can need attention. The
-[C library packages](../../#packages) provide examples of practical
-integration.
+Yes. You can include C headers, link against C libraries, and compile C
+files alongside your x2c files. If you want to compile the C source itself
+as x2c, check the preprocessing directives and any compiler-specific
+extensions first. The [C library packages](../../#packages) show how to use
+existing libraries.
 
 ## How does x2c compile programs, and what tools does it require?
 
@@ -96,12 +95,11 @@ C for the bootstrap.
 
 ## How do static types and dynamic values work together?
 
-Ordinary C types stay statically typed. `Var` can hold values of different
-types, and collections can hold those values together. x2c handles boxing,
-unboxing, and conversions at the boundaries. You can keep an inner loop
-statically typed and use dynamic values where they make the surrounding
-program simpler. The [values guide](../../docs/guide/values.html) explains
-the rules.
+You can keep an inner loop statically typed and still pass its result to a
+function that accepts several types. A `Var` stores a value along with its
+type, so a single collection can hold, for example, integers and strings.
+The [values guide](../../docs/guide/values.html) explains when x2c boxes,
+unboxes, and converts values.
 
 ## How does memory management work, and what safety guarantees does x2c provide?
 
@@ -119,20 +117,18 @@ See the [memory guide](../../docs/guide/memory.html) and
 
 ## What can x2c's macros do?
 
-Macros work with parsed program structure, so they can do more than
-substitute text. They can introduce syntax and generate or transform
-expressions and declarations. Compile-time functions are written in x2c,
-using the same language you're extending. Much of x2c's own surface is
-built this way. The [macro guide](../../docs/guide/macros.html) starts with
-small examples.
+A macro can take a declaration apart, inspect its fields, and generate a
+function that uses them. Macros can also introduce syntax and transform
+expressions and declarations. You write the compile-time functions in x2c
+itself. The [macro guide](../../docs/guide/macros.html) starts with small
+examples.
 
 ## How does x2c perform compared with C and other languages?
 
-The generated C gets the benefit of the native compiler's optimizer.
-Dynamic values, allocation, and higher-level operations still have costs.
-There isn't one useful speed ratio for a language. The
-[shootout](../../examples/shootout/) includes programs and measurements
-you can inspect; your own workload is the comparison that matters.
+Your C compiler optimizes the code that x2c generates. The cost of dynamic
+values, allocation, and library calls varies from program to program. The
+[shootout](../../examples/shootout/) includes the source and timings for
+each benchmark. For your own project, time the operations you use most.
 
 ## How mature is x2c, and how much compatibility should I expect between releases?
 
@@ -146,11 +142,11 @@ isn't the same thing as twenty years of production use.
 
 Start with the runnable [examples](../../examples/essentials/), then
 [install the compiler](../../#install) and change a small program. The
-[language walkthrough](../../examples/language/) gives you a broader tour;
-the [book](../../docs/) fills in the details. You don't need macros,
-meta-functions, or any of the fancy stuff to get started. x2c is happy to
-flirt or casually date before you get engaged or married. Use as little or
-as much of the language as you like.
+[language walkthrough](../../examples/language/) gives you a broader tour,
+and the [book](../../docs/) fills in the details.
+
+You can leave macros, meta functions, and the fancy stuff for later. Use as
+little or as much of the language as you like.
 
 ## What role did AI play in building x2c?
 

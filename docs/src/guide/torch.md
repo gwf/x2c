@@ -37,20 +37,22 @@ two examples that need the MNIST files and a Python-scripted model.
 
 ## Tensors
 
-`Tensor.of` copies a List of numbers, or of nested Lists of rows, into a
-tensor of a given shape and dtype. `zeros`, `ones`, `full`, `rand`,
-`randn`, and `arange` build one without a value list, and `Tensor.scalar`
-and `Tensor.scalar_integer` build a zero-dimensional one. The dtype
-constants are `XT_UINT8`, `XT_INT8`, `XT_INT16`, `XT_INT32`, `XT_INT64`,
-`XT_FLOAT16`, `XT_FLOAT32`, `XT_FLOAT64`, and `XT_BOOL`. `rank`, `size`,
-`shape`, `numel`, and `dtype` report a tensor's structure, and
-`Tensor.str` is libtorch's own printed form.
+Use `Tensor.of` to copy a List of numbers or a nested List of rows into a
+tensor with the shape and dtype you specify. To create a tensor without
+supplying the values, use `zeros`, `ones`, `full`, `rand`, `randn`, or
+`arange`. For a zero-dimensional tensor, use `Tensor.scalar` or
+`Tensor.scalar_integer`.
 
-`Tensor.item` returns the one value of a single-element tensor as a `Var`
-tagged by the tensor's dtype, `<long>` for an integer or bool tensor and
-`<f64>` for a floating one, so `t.item().double()` and
-`t.item().integer()` are the usual spellings. `Tensor.to_values` returns
-every element in row-major order as an Array of the same Vars.
+The dtype constants are `XT_UINT8`, `XT_INT8`, `XT_INT16`, `XT_INT32`,
+`XT_INT64`, `XT_FLOAT16`, `XT_FLOAT32`, `XT_FLOAT64`, and `XT_BOOL`. Inspect
+the tensor with `rank`, `size`, `shape`, `numel`, and `dtype`. The method
+`Tensor.str` returns libtorch's printed representation.
+
+For a tensor with one element, `Tensor.item` returns that element as a
+`Var`. An integer or bool tensor gives you a `<long>`, and a floating-point
+tensor gives you an `<f64>`. Use `t.item().integer()` or `t.item().double()`
+to read the value. To read all the elements, call `Tensor.to_values`. It
+returns an Array of the same Vars in row-major order.
 
 An integer dtype never passes through a double, so
 `Tensor.of(%(9007199254740993), %(1), XT_INT64)` round-trips exactly and
@@ -78,14 +80,16 @@ assert(fabs((2.0 * a).sum().item().double() - 20.0) < 1e-12);
 
 ## Indexing
 
-`t[key]` reads three ways: an integer selects along the first dimension,
-a List of integers selects each dimension in turn, so `t[%(1 2)]` is
-`t.select(0, 1).select(0, 2)`, and a bool `Tensor` is a mask.
-`select`, `narrow`, `slice`, `transpose`, `t`, `squeeze`, and `unsqueeze`
-return views that share source storage. `reshape` and `flatten` may share
-storage or copy, depending on the source layout. `index_select`,
-`masked_select`, `cat`, and `stack` allocate result storage. Changes to the
-source therefore affect its views, but not those copies.
+The type of `key` determines what `t[key]` selects. An integer selects along
+the first dimension. A List of integers selects each dimension in turn, so
+`t[%(1 2)]` means `t.select(0, 1).select(0, 2)`. A bool `Tensor` acts as a
+mask.
+
+If you change the source tensor, its views change too. The methods `select`,
+`narrow`, `slice`, `transpose`, `t`, `squeeze`, and `unsqueeze` always
+return views. The source layout determines whether `reshape` and `flatten`
+return a view or a copy. The operations `index_select`, `masked_select`,
+`cat`, and `stack` always allocate separate storage for the result.
 
 <!-- ignore: an import needs the built torch package archive. -->
 ```x2c,ignore
@@ -98,12 +102,14 @@ assert(fabs(m[mask].sum().item().double() - 7.0) < 1e-12);
 
 ## Lifetimes
 
-Every record here, `Tensor`, `Module`, `Optimizer`, `Scheduler`, and
-`JitModule`, owns one libtorch handle and is allocated with a `Scope`
-finalizer, so a value is released with the scope that created it. A
-training step is one `auto { ... }` region around the forward, backward, and
-update, with the model and optimizer in the enclosing scope. `free` releases
-a handle early and returns NULL.
+Keep the model and optimizer in an enclosing scope. For each training step,
+put the forward pass, backward pass, and update together in one `auto { ...
+}` block. Leaving the block releases the step's temporary handles.
+
+Each `Tensor`, `Module`, `Optimizer`, `Scheduler`, and `JitModule` record
+owns one libtorch handle. A finalizer releases it when the `Scope` that
+allocated the record ends. To release a handle early, call `free`. It
+returns NULL.
 
 List results such as `parameters`, `named_parameters`, and generated tuples
 intern their wrapper references in the current List pool. Scope release does
@@ -113,26 +119,31 @@ request Scope before its List pool. Keep stable parameter handles outside that
 bracket when useful. Surviving values still need their ordinary Scope and
 pool ownership; a pool bracket does not extend a Tensor wrapper's lifetime.
 
-An unnamed operator temporary is released sooner. `Tensor` declares the
-`discard` member of the [protocol chapter](protocols.md), so the compiler
-releases the product in `a * b + c` right after the addition has used it,
-and a long chain of operators keeps only its inputs and its result alive.
-A value bound to a name is never discarded, so a loop variable reassigned
-each step keeps its previous value until the scope ends; free it before the
-assignment, or give each step its own scope, when such a chain is long.
+In `a * b + c`, the compiler releases the temporary product as soon as the
+addition finishes. This works because `Tensor` declares the `discard` member
+described in the [protocol chapter](protocols.md). Even a long chain of
+operators keeps only its inputs and result alive.
+
+The compiler never discards a value bound to a name. If you reassign a loop
+variable on every iteration, the old values accumulate until the scope ends.
+For long chains, free the old value before assigning the new one or give
+each iteration its own scope.
 
 ## Autograd
 
-`requires_grad_` marks a leaf that accumulates a gradient, `backward`
-runs the backward pass, `grad` reads the accumulated gradient and raises
-when none has been computed, and `zero_grad` clears it. `add_(b, alpha)`
-is the in-place `a += alpha * b` of a hand-written update.
-`Torch.no_grad` and `Torch.inference_mode` install a guard in the active
-scope, so releasing that scope restores the previous mode, including the
-release a `defer` runs while an Error transfers out. `inference_mode` is
-the stronger of the two: its results carry no autograd metadata at all.
-`Torch.grad_enabled` reports the current mode. From
-`examples/fit-line.x`:
+Call `requires_grad_` on a leaf to accumulate its gradient. Run the backward
+pass with `backward`, then read the gradient with `grad`. If no gradient has
+been computed, `grad` raises an error. Use `zero_grad` to clear the
+gradient. For a hand-written update, `a.add_(b, alpha)` performs
+`a += alpha * b` in place.
+
+Both `Torch.no_grad` and `Torch.inference_mode` install a guard in the
+active scope. Releasing the scope restores the previous mode, even if an
+`Error` transfers control out of the scope and `defer` releases it. Results
+computed in `inference_mode` carry no autograd metadata. Check the current
+mode with `Torch.grad_enabled`.
+
+Here is the update from `examples/fit-line.x`.
 
 <!-- ignore: an import needs the built torch package archive. -->
 ```x2c,ignore
@@ -150,11 +161,11 @@ for (int step = 0; step < 200; step++) auto {
 
 ## Composing a model
 
-A model is a `Module.composed()` root holding children registered under
-names, and its forward is ordinary x2c. That forward never enters C++,
-but libtorch still holds the module tree, so parameter enumeration,
-`zero_grad`, the optimizers, and serialization all work and the names
-match Python's `state_dict()`.
+Create a root with `Module.composed()` and register its children by name.
+Write the root's forward pass in ordinary x2c. The forward pass itself stays
+in x2c, while libtorch stores the module tree. You can still enumerate
+parameters, call `zero_grad`, use optimizers, and serialize the model. The
+names match Python's `state_dict()`.
 
 <!-- ignore: an import needs the built torch package archive. -->
 ```x2c,ignore
@@ -262,11 +273,13 @@ Adam additionally supports explicit Python state-dict exchange through
 
 ## TorchScript inference
 
-`JitModule.load` reads a module Python scripted or traced, `forward`
-takes a List of Tensor and returns a List of Tensor, one entry for a
-tensor result and one per element for a tuple of tensors, and `train` and
-`eval` set the mode. A file that is not TorchScript raises `<bad-state>`.
-From `examples/jit-infer.x`:
+Use `JitModule.load` to read a model you scripted or traced in Python. If
+the file is not a TorchScript model, the call raises `<bad-state>`. Set the
+mode with `train` or `eval`.
+
+Pass a List of tensors to `forward`. The result is also a List. For a single
+tensor it contains one entry. For a tuple of tensors it contains one entry
+per element. Here is an example from `examples/jit-infer.x`.
 
 <!-- ignore: an import needs the built torch package archive. -->
 ```x2c,ignore
@@ -309,15 +322,18 @@ exercises the reader without the download.
 
 ## The generated operator tier
 
-`src/torch-ops.x` is generated by `tools/gen-ops.py` from the pinned operator
-schema in `schema/`, beside `src/torch.x`. It binds 1182 of the 1193 selected
-operators as `Tensor` methods with the schema's own argument structure: `int`
-is `long`, `float` is `double`, a `Scalar` is a `Var` that keeps integer and
-floating values distinct, an absent optional is `Var.null()` or a NULL
-`Tensor`, `int[]` is a `List`, `Tensor[]` is a `List` of tensors, and tuple
-results come back as a `List`. Where the two units share a name, `torch.x`
-takes precedence and the generated overload takes a suffix, so
-`sum.dim_IntList` is `Tensor.sum_dim`.
+Using the pinned schema in `schema/`, `tools/gen-ops.py` generates
+`src/torch-ops.x` alongside `src/torch.x`. The generated file defines
+`Tensor` methods for 1182 of the 1193 selected operators. If a name already
+exists in `torch.x`, that method keeps its name and the generated overload
+takes a suffix. For example, `sum.dim_IntList` becomes `Tensor.sum_dim`.
+
+The methods keep the argument structure from the schema. An `int` becomes a
+`long`, a `float` becomes a `double`, and a `Scalar` becomes a `Var` that
+distinguishes integers from floating-point values. An absent optional
+argument is `Var.null()` or a NULL `Tensor`. For `int[]` pass a `List`, and
+for `Tensor[]` pass a `List` of tensors. Tuple results come back as a
+`List`.
 
 `packages/torch/schema/README.md` records the pinned schema file and its
 checksum, then a table of counts measured by `make gen-ops`: 2666 entries
@@ -435,16 +451,17 @@ make -C packages/torch run-lisp
 make -C packages/torch verify-lifetimes
 ```
 
-`torch-free` releases native resources early and invalidates every alias of
-that object. Wrappers remain in the session Scope until `Lisp.destroy`;
-repeated evaluation therefore has measurable wrapper growth even when native
-handle counts stay flat. Release prediction and loss tensors after each
-training step. Bare no-grad or inference guards are not Lisp bindings because
-their lifetime would otherwise extend to session destruction. The optional
-lifetime check builds isolated instrumented objects through the handle
-hooks. In 128 measured Lisp steps, native handles stayed at four while Scope
-allocations grew from 355 to 2159. Session destruction returned native handles
-to baseline; 64 custom graphs also returned to baseline after each graph.
+Release the prediction and loss tensors after each training step. Calling
+`torch-free` releases the native resources immediately and invalidates every
+alias of that object. The wrappers stay in the session Scope until
+`Lisp.destroy`. The Lisp bindings omit bare no-grad and inference guards
+because those guards would remain active until the session ended.
+
+The optional lifetime check uses the handle hooks to instrument a separate
+set of objects. Over 128 Lisp steps the native handle count held at four,
+while Scope allocations grew from 355 to 2159. Destroying the session
+returned the handle count to its initial value. In a separate check of 64
+custom graphs, the count returned to its initial value after each graph.
 
 ## Performance
 

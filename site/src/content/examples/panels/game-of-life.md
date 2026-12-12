@@ -81,8 +81,7 @@ int main(void) {
 }
 ```
 
-The animation records this program. `_draw` paints each run of adjacent
-living cells with one `fill` call, then presents the frame.
+In the recording, each green `#` represents a live cell. The drawing function `_draw` paints each horizontal run of live cells with one call to `fill`, then displays the frame.
 
 <section class="code-note" data-code-line="6">
 
@@ -92,9 +91,7 @@ Two `ArrayChar` values hold the world: one for the current generation, one
 for the next. A cell survives with two or three living neighbors. An empty
 cell becomes alive with exactly three. Everything else dies or stays empty.
 
-Each update reads only from `cells` and writes only to `next`, so every cell
-update uses the same generation. The main loop swaps the two arrays after an
-update, reusing their storage for the following generation.
+If we changed cells in place, a cell's fate could depend on which of its neighbors we visited first. Instead we read from `cells`, write to `next`, and swap the arrays after each generation. We reuse both arrays.
 
 The modulo expressions wrap both coordinates. A cell on the left edge has
 neighbors on the right, and the top row touches the bottom. There are no
@@ -109,17 +106,11 @@ a sparser starting population.
 
 ### Keep the world running.
 
-Opening the terminal and registering its cleanup sit together:
-`auto` closes the terminal and restores it when the function exits.
-Hiding the cursor keeps it out of the animation.
+The program hides the cursor while it draws. When the function exits, `auto` closes the terminal and restores its settings.
 
-The world takes its dimensions from the terminal. Resizing replaces both
-arrays with fresh random cells at the new size.
+If you resize the terminal, the program creates two arrays to fit the new window and starts over with a random population.
 
-Each frame is drawn before `peek(80)` waits up to 80 milliseconds for input.
-A keypress leaves the loop. Otherwise, the program calculates the next
-generation and swaps the arrays. Lower the timeout for a faster simulation,
-or raise it to watch patterns evolve more slowly.
+After drawing a frame, the program waits up to 80 milliseconds for input with `peek(80)`. Press a key to quit. If the wait expires, the program computes the next generation and swaps the arrays. Lower the timeout to speed up the simulation.
 
 [Package guide](https://github.com/gwf/x2c/blob/main/packages/termbox2/README.md)
 

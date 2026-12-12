@@ -219,11 +219,9 @@ const kickerHtml = await inlineMarkdown(home.kicker);
             <div class="install-code" set:html={await packageBuildCode()} />
           </figure>
           <p class="package-note">
-            Import an installed package by name. To wrap a C library,
-            <a href={local("docs/guide/packages.html#generating-a-package-from-an-installed-c-header")}>
-              generate bindings from its header</a> with <code>x2c bind</code>.
-            A source package can include native <code>.c</code> files alongside
-            its <code>.x</code> files in <code>src/</code>.
+            Use <code>x2c bind</code> to <a href={local("docs/guide/packages.html#generating-a-package-from-an-installed-c-header")}>generate a package from a C header</a>.
+            You can keep <code>.c</code> and <code>.x</code> files together
+            in the package's <code>src/</code> directory.
           </p>
         </div>
       </div>

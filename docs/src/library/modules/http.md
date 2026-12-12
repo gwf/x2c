@@ -25,15 +25,15 @@ Include it with `#include "http.x"`.
 | [`HttpResponse.status`](#HttpResponse.status) | Sets the response status and returns the response. |
 | [`HttpResponse.text`](#HttpResponse.text) | Replaces the body with UTF-8 text. |
 | [`HttpResponse.write`](#HttpResponse.write) | Writes a complete response and flushes once. |
-| [`HttpServer.close`](#HttpServer.close) | Stops and releases native resources. |
+| [`HttpServer.close`](#HttpServer.close) | Stops the server and releases its native resources. |
 | [`HttpServer.new`](#HttpServer.new) | Creates a server for `router` and binds its port immediately. |
 | [`HttpServer.port`](#HttpServer.port) | Reports the bound port. |
-| [`HttpServer.serve`](#HttpServer.serve) | Runs on the caller until stop; closes the queue and joins every worker. |
-| [`HttpServer.start`](#HttpServer.start) | Starts serving on a joined background Thread. |
-| [`HttpServer.stop`](#HttpServer.stop) | Stops accepting and joins the background acceptor when one was started. |
+| [`HttpServer.serve`](#HttpServer.serve) | Runs the acceptor on the calling thread until stopped. |
+| [`HttpServer.start`](#HttpServer.start) | Starts the acceptor on a background Thread that `stop` joins. |
+| [`HttpServer.stop`](#HttpServer.stop) | Stops accepting connections and joins the background acceptor if you started one. |
 | [`Router.delete`](#Router.delete) | Registers `fn` for DELETE requests that match `p`, as `Router.route` does. |
 | [`Router.dispatch`](#Router.dispatch) | Calls the first matching handler; unmatched paths raise 404 or 405. |
-| [`Router.files`](#Router.files) | Serves files below directory, with index.html for directories. |
+| [`Router.files`](#Router.files) | Serves files under `directory` and uses `index.html` for directories. |
 | [`Router.get`](#Router.get) | Registers `fn` for GET requests that match `p`, as `Router.route` does. |
 | [`Router.new`](#Router.new) | Creates a router with no routes. |
 | [`Router.post`](#Router.post) | Registers `fn` for POST requests that match `p`, as `Router.route` does. |
@@ -152,8 +152,9 @@ Source: `lib/http.x`
 
 `void HttpServer.close(HttpServer s)`
 
-Stops and releases native resources.
-Call after synchronous serve returns. Repeated close is harmless.
+Stops the server and releases its native resources. If you called `serve`
+synchronously, wait for it to return before calling `close`. Repeated calls
+to `close` are harmless.
 
 Source: `lib/http.x`
 
@@ -202,7 +203,8 @@ Source: `lib/http.x`
 
 `void HttpServer.serve(HttpServer s)`
 
-Runs on the caller until stop; closes the queue and joins every worker.
+Runs the acceptor on the calling thread until stopped. Before returning, it
+closes the queue and joins every worker.
 
 **Raises:** `<bad-arg>` for NULL.
 
@@ -213,7 +215,7 @@ Source: `lib/http.x`
 
 `void HttpServer.start(HttpServer s)`
 
-Starts serving on a joined background Thread.
+Starts the acceptor on a background Thread that `stop` joins.
 
 **Raises:** `<bad-arg>` for NULL, `<bad-state>` when the server is already
 serving, or the causes of `Thread.start`.
@@ -225,7 +227,8 @@ Source: `lib/http.x`
 
 `void HttpServer.stop(HttpServer s)`
 
-Stops accepting and joins the background acceptor when one was started.
+Stops accepting connections and joins the background acceptor if you
+started one.
 
 **Raises:** `<bad-arg>` for NULL.
 
@@ -259,7 +262,7 @@ Source: `lib/http.x`
 
 `Router Router.files(Router router, String prefix, Path directory)`
 
-Serves files below directory, with index.html for directories.
+Serves files under `directory` and uses `index.html` for directories.
 
 Source: `lib/http.x`
 
@@ -336,7 +339,7 @@ Source: `lib/http.x`
 | --- | --- | --- |
 | [`Http`](#Http) | alias | The receiverless owner of Http.fail. |
 | [`HttpRequest`](#HttpRequest) | class | One request, allocated in the current request Context. |
-| [`HttpResponse`](#HttpResponse) | class | A buffered response. |
+| [`HttpResponse`](#HttpResponse) | class | A buffered response sent only after the handler returns. |
 | [`HttpServer`](#HttpServer) | class | An HTTP acceptor with a bounded queue and Thread or Task workers. |
 | [`Router`](#Router) | class | Routes are tried in registration order within each method. |
 
@@ -363,7 +366,7 @@ Source: `lib/http.x`
 
 `class HttpResponse { int code; Map headers; Buffer body; } *`
 
-A buffered response. Nothing is sent until the handler returns.
+A buffered response sent only after the handler returns.
 
 Source: `lib/http.x`
 

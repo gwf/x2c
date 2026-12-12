@@ -61,15 +61,14 @@ static macro Decorator $lisp.entry(Function $function, Expr $operation) {
   @Code.body($function)
 }
 
-/** Sets how many calls one evaluation of `lisp` may make before it is
-    stopped. `lisp` must be a live session and `budget` must be positive.
-    The default is `LISP_CALL_STEP_MAX`, which is large enough that only a
-    computation that does not end reaches it; a test sets a small one to
-    reach it quickly.
+/** Sets the maximum number of calls per Lisp evaluation. The session `lisp`
+    must be live and `budget` must be positive. The default,
+    `LISP_CALL_STEP_MAX`, is large enough for ordinary evaluations. Tests can
+    set a smaller budget to reach the limit quickly.
 
-    The budget belongs to the public entry. `Lisp.eval`, `Lisp.apply`, and
-    `Lisp.eval_string` each open one, and a call that runs it out does not
-    renew it, so one entry reports a runaway once however many calls follow.
+    Each call to `Lisp.eval`, `Lisp.apply`, or `Lisp.eval_string` starts a
+    fresh budget. Once that budget runs out, later calls within the same
+    evaluation cannot renew it. The evaluation reports the runaway only once.
     Raises: `<bad-arg>` for a null session or a budget that is not positive.
 */
 void Lisp.call_budget(Lisp lisp, long budget) {
@@ -120,17 +119,15 @@ Var Lisp.apply(Lisp lisp, Var callable, List values) {
   return _apply_values(lisp, callable, values);
 }
 
-/** Reads one Lisp form and returns `<value>` or `<eof>`.
-    A nonnull `out` receives the form only for `<value>`; it is otherwise
-    unchanged. New result storage uses the caller's active `Scope` and
-    canonical pools, not the temporary token `Scope`, and remains valid
-    until those owners are released. On success `cursor` advances past the
-    form, at EOF it becomes the source length, and on a reader error it
-    identifies the failing form's first token. A null source or cursor
-    returns `<eof>` without raising. A nonnull cursor must initially hold a
-    byte offset no greater than the source length. Reading needs no session:
-    `lisp` is not consulted and may be null, including before any session has
-    been constructed.
+/** Reads one Lisp form and returns `<value>` or `<eof>`. Only `<value>` writes
+    the form to a nonnull `out`. New result storage belongs to the caller's
+    active `Scope` and canonical pools and stays valid until those owners are
+    released. Releasing the temporary token `Scope` leaves the result intact. A
+    nonnull `cursor` must start at a byte offset no greater than the source
+    length. On success it advances past the form. At EOF it becomes the source
+    length. On a reader error it identifies the first token of the failing
+    form. A null source or cursor returns `<eof>` without raising. You can read
+    before creating a session. The call ignores `lisp`, which may be null.
     Raises: `<incomplete>` for a truncated form, `<malformed>` for invalid
     reader syntax, or `<alloc-fail>`, `<size-limit>`, or `<bad-enc>` while
     tokenizing, constructing, interning, or boxing the form.

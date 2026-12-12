@@ -63,19 +63,19 @@ void Lisp.destroy(Lisp lisp) {
   Scope.destroy(lisp.scope);
 }
 
-/** Makes `lisp` read `parent`'s definitions for names it does not bind.
+/** Looks up names in `parent` when `lisp` has no binding of its own.
 
-    Lisp definitions cannot replace names supplied by an ancestor.
-    `Lisp.set_global` may shadow them in the child. Child writes never
-    reach the parent or another child. The child also takes the parent's
-    special forms in place of its own, because
-    the evaluator recognizes a special form by the identity of the `Func` a
-    name resolves to, and the child resolves reserved names in the parent.
+    A Lisp definition cannot replace a name supplied by an ancestor. Use
+    `Lisp.set_global` to shadow that name in the child. Writes in one child
+    leave the parent and other children unchanged.
+    The child uses the parent's special forms in place of its own. The
+    evaluator identifies a special form by its `Func`, and the child resolves
+    reserved names in the parent.
 
-    The caller keeps `parent` alive for as long as any child names it, and
-    freezes it with `Lisp.freeze` before the first child runs: a child's
-    values belong to a narrower `Context` than the parent's, so nothing a
-    child produces may become reachable from the parent.
+    Keep `parent` alive for as long as any child refers to it. Call
+    `Lisp.freeze` on the parent before the first child runs. A child's values
+    belong to a narrower `Context`, so nothing a child produces may become
+    reachable from the parent.
     Raises: `<bad-arg>` for a null session or parent, or `<alloc-fail>` or
     `<size-limit>` while creating the child's reserved `Map`.
 */
@@ -87,11 +87,9 @@ void Lisp.adopt(Lisp lisp, Lisp parent) {
     lisp.specials[i] = parent.specials[i];
 }
 
-/** Marks `lisp` complete, so nothing produced later may reach it.
-
-    A frozen session rejects `def` and `Lisp.set_global`: a value produced
-    while a narrower `Context` is current would leave the session holding
-    values that die with that `Context`.
+/** Prevents later definitions and global assignments from changing `lisp`.
+    A frozen session rejects `def` and `Lisp.set_global`. Otherwise, a session
+    could retain a value after the narrower `Context` that owns it ends.
     Raises: `<bad-arg>` for a null session.
 */
 void Lisp.freeze(Lisp lisp) {

@@ -1,13 +1,14 @@
 # Iteration
 
-x2c has two ways to walk a collection. `foreach (T name in collection)` covers
-most cases. `Iter` chains combine operations that process
-one element at a time, then collect, aggregate, or loop over the result.
+For most loops, write `foreach (T name in collection)`. To process one
+element at a time through several operations, chain them with `Iter`. You
+can collect the results, compute an aggregate, or use `foreach` to loop over
+them.
 
-An immediately consumed chain uses caller stack storage for every stage.
-Name that storage yourself when the iterator has to stay live between
-expressions. The [storage convention](#the-storage-convention) gives the
-rules.
+If you consume the chain immediately, the compiler supplies space on the
+caller's stack for each stage. If you need the iterator again in another
+expression, declare that storage yourself. See the [storage
+convention](#the-storage-convention).
 
 [The language reference](../reference/language.md) states the `foreach` rules,
 and the [standard library overview](../library/overview.md) links to every
@@ -64,18 +65,23 @@ each output directly to its declared type; iterator outputs use the ordinary
 can traverse a `MapSubInt` without boxing keys or allocating an iterator;
 [lazy String fields](#lazy-string-fields) introduces both types.
 
-A `Map` yields its values, like every other collection. Two binders yield
-the key as well; with native loop types the loop does not allocate. For an
-iterator, `map.iter(&storage)` yields the values, `map.keys(&storage)`
-yields the keys, and `map.enumerate(&storage)` yields `(key value)` `List`s,
-allocating on each pull. For `MapLongDouble`, `keys` also boxes each `long`
-key in the active scope. The generated families in `lib/typed-map.x`
-publish the same three iterators, so a `MapIntInt` iterates as a `Map` does.
-Traversal follows the table's internal slot order, so do not depend on the
-sequence. Inserting or deleting an entry invalidates live traversal state.
-Two binders over a `Var` that holds a `Map` yield its keys and values the
-same way. A `Var` that holds a typed `Map` does not support two binders;
-iterate the typed `Map` itself.
+With one loop variable, `foreach` over a `Map` gives you the values. With
+two, you get the keys and values. The loop allocates nothing when you use
+native types for both variables. Two variables also work with a `Var`
+holding a plain `Map`. A `Var` holding a typed map does not support two loop
+variables. To get both keys and values, iterate over the typed map itself.
+
+To get an iterator, choose what you want to visit.
+
+- `map.iter(&storage)` yields the values.
+- `map.keys(&storage)` yields the keys. For `MapLongDouble` it boxes
+  each `long` key in the active scope.
+- `map.enumerate(&storage)` allocates a `(key value)` `List` on each pull.
+
+The families in `lib/typed-map.x`, including `MapIntInt`, provide the same
+three iterators. Traversal follows the table's internal slot order, so avoid
+depending on the sequence. Inserting or deleting an entry invalidates any
+traversal in progress.
 
 The explicit destination keeps ordinary local traversal allocation-free. When
 an iterator itself must be stored or returned, `Iter.new()` allocates zeroed
@@ -153,14 +159,17 @@ canonical-value pool. For a large input, use `Pool.open()` and
 `Pool.close()` to reclaim temporary fields, and promote the values
 that must survive.
 
-A `Var` is iterated through its descriptor, so a boxed `List` or `Array`
-iterates the way the unboxed value does. A boxed value with no iterator
-adapter produces an already-exhausted iterator, and the loop body runs zero
-times. A receiver without a matching native cursor must have a visible `Iter`
-conformance, from its own adoption or from the nearest typedef ancestor.
-`typedef List Ast;` lets `foreach` over `Ast` reuse `List`'s conformance
-without `protocol Iter(Ast);`. A type with neither is rejected as not
-iterable.
+If the collection is a `Var`, the runtime uses its descriptor. A boxed
+`List` or `Array` iterates just like the original. If the boxed type has no
+iterator adapter, the iterator starts out exhausted and the loop body never
+runs.
+
+For a statically typed collection without a matching native cursor, the
+compiler requires a visible `Iter` adoption. The type can supply its own or
+inherit one from its nearest typedef ancestor. For example, after `typedef
+List Ast;`, you can iterate over an `Ast` using the adoption for `List`. You
+need no separate `protocol Iter(Ast);`. Without either a cursor or an
+adoption, the loop fails to compile.
 
 An `Iter` is itself iterable, so `foreach` can consume a hand-built pipeline.
 That combination appears at the end of this chapter.
@@ -319,19 +328,18 @@ int main(void) {
 }
 ```
 
-x2c inserts a distinct `struct Iter` compound literal for each missing final
-destination. Those objects have automatic storage and remain alive through
-the enclosing block.
-Completion applies only when the chain ends in
-`try_next`, `next`, `list`, `array`, `foldl`, `any`, `all`, `find`, `count`,
-`sum`, `product`, `min`, `max`, `parallel_map`, `parallel_map_in`, or
-`foreach`. A `List` or `Array` destination ends the chain the same way: it
-calls `list` or `array` for you, which is why the chain above needs no
-explicit collector. Iterator destination omission also works in a `meta`
-function body.
+For each omitted destination, the compiler inserts a separate `struct Iter`
+compound literal with automatic storage. Each one lives until the enclosing
+block ends. You can also omit these destinations inside a `meta` function.
 
-It does not apply when an iterator is assigned, returned, or passed as an
-argument. Then declare one `struct Iter` for each stage:
+The chain must end in `try_next`, `next`, `list`, `array`, `foldl`, `any`,
+`all`, `find`, `count`, `sum`, `product`, `min`, `max`, `parallel_map`,
+`parallel_map_in`, or `foreach`. In the example above, the destination type
+supplies the final operation. Assigning to a `List` calls `list`, and
+assigning to an `Array` calls `array`.
+
+If you assign the iterator itself to a variable, return it, or pass it as an
+argument, declare one `struct Iter` for each stage.
 
 ```x2c
 ~static Var double_value(Var value) { return value * 2; }
@@ -361,9 +369,10 @@ is finished. To return a lazy iterator, its source storage, destination
 storage, and any dynamic or captured callback must outlive the returned
 value.
 
-The iterators need no cleanup. A collected `List` or `Array` is scope-owned
-data, so the first example in this section brackets its work with `auto`.
-See [scopes and lifetime](memory.md) for the region lifetime.
+The iterators themselves need no cleanup. In the first example, leaving the
+`auto` block releases the collected `Array`. If you collect a `List`
+instead, a pool owns its cells. In either collection, the elements can have
+lifetimes of their own. See [scopes and lifetime](memory.md).
 
 ## Pipeline operations
 
@@ -379,15 +388,19 @@ parameter is rejected when it is first invoked, and it never receives an
 alias into source storage. An empty source does not invoke or arity-check
 its callback.
 
-`map`, `filter`, `scan`, `map2`, `foldl`, `find`, `any`, and `all` reject a
-null callback only when they invoke it. Lazy stages do not pull the source
-when they are built. Their first pull consumes one source element, or one
-value from each side for `map2`, before a missing callback raises
-`<bad-arg>`. A seeded fold, `find`, `any`, or `all` consumes one element
-before that failure; a seedless fold consumes its seed and the next element.
-Consumed inputs are not restored, just as when a callback itself raises.
-Empty inputs and seedless singleton folds need no invocation, so empty
-`find`, `any`, and `all` calls return `void`, 0, and 1.
+A null callback raises `<bad-arg>` only when the operation tries to call it.
+By then the iterator has already advanced.
+
+- Building a lazy `map`, `filter`, `scan`, or `map2` consumes nothing.
+  The first pull consumes one element, or one from each side for `map2`.
+- A seeded `foldl`, `find`, `any`, or `all` consumes one element.
+- A seedless `foldl` consumes the first element as its seed and the
+  second as the argument to its first call.
+
+The iterator does not restore those elements after an error, even if the
+callback itself raised it. Empty inputs and seedless folds over a single
+element require no call. On an empty input, `find`, `any`, and `all` return
+`void`, 0, and 1 respectively.
 
 - `range(end)`, `range(start, end)`, or `range(start, end, step)`:
   each `int` in the inclusive range.

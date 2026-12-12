@@ -1,15 +1,17 @@
 # Command-Line Interface
 
-After [installation and PATH setup](../guide/installation.md), run the
-compiler as `x2c`. Every invocation begins with a command, and `x2c help`
-lists every command the compiler has. An installed compiler has `translate`,
-`build`, `run`, `new`, `script`, `env`, `install`, `remove`, `list`, `help`,
-`bind`, `graph`, `lint`, `lsp`, `package`, `repl`, `test`, and `update`.
-The driver runs `build`, `run`, and `script` through `x2c-build`. It runs
-`install`, `remove`, `list`, and `package` through `x2c-package`. `new`
-uses driver option parsing before invoking `x2c-new`. The other
-[external commands](#commands) each use a program named `x2c-<command>`:
-`bind`, `graph`, `lint`, `lsp`, `repl`, `test`, and `update`.
+After [installation and PATH setup](../guide/installation.md), run `x2c`
+followed by a command. Use `x2c help` to list the commands available in your
+installation.
+
+The driver handles `translate`, `env`, and `help` directly. It runs `build`,
+`run`, and `script` through `x2c-build` and `install`, `remove`, `list`, and
+`package` through `x2c-package`. For `new`, the driver parses the options
+before it invokes `x2c-new`.
+
+The other [external commands](#commands) each run a program named
+`x2c-<command>`. An installation includes `bind`, `graph`, `lint`, `lsp`,
+`repl`, `test`, and `update`.
 
 This chapter has these sections:
 
@@ -90,15 +92,16 @@ number of workers:
 x2c translate -j 8 --out-dir /tmp/x2c-generated src/*.x
 ```
 
-Exactly one worker translates each unit and writes that unit's files. The
-generated `.c` and `.h` match the output of a serial run byte for byte. A `.d`
-file
-may list more prerequisites than the serial run produces, and never fewer. A
-worker that parses a header records what that parse reads, where a serial run
-replays the header from its process cache. The default limit is the host's
-online processor count, or one job under Make, as for `build` below; `-j 1`
-translates serially in one process. The inspection and dump modes stay
-serial; they write one ordered stream to standard output.
+One worker translates each unit and writes its files. The generated `.c` and
+`.h` files match serial output byte for byte. A worker may parse a header
+that a serial run would reuse from its process cache. The worker records the
+files it reads during that parse, so the `.d` file may list more
+prerequisites than in a serial run, never fewer.
+
+The default worker limit is the host's online processor count, or one job
+under Make, as for `build` below. Use `-j 1` for serial translation in one
+process. Inspection and dump modes always run serially and write one ordered
+stream to standard output.
 
 A serial translation stops at the first unit that fails. In a parallel
 translation, a worker stops at the first failing unit of its share of the
@@ -160,15 +163,17 @@ output. Optimized builds may combine or remove statements, so source mapping
 does not guarantee exact stepping or recovery of
 optimized-away values.
 
-On macOS, mapped executable builds with effective native debug information
-also produce `<output>.dSYM` before removing temporary objects. Move that
-companion directory with the executable to retain native debug information.
-Symbol assembly adds time only to these requested debug links. If symbol
-assembly fails, the build stops and leaves its intermediate files for
-diagnosis. A later `-Xcc -g0`
-overrides an earlier `-g`, including one selected by a project profile.
-Linux builds produce no companion directory. `--build-dir` and `--save-temps`
-retain intermediate files on either platform.
+On macOS, if you enable source mapping and native debug information for an
+executable, the build creates `<output>.dSYM` before removing temporary
+objects. When you move the executable, move this directory with it to keep
+the debug information. Linux builds have no companion directory.
+
+Only these macOS debug links incur the cost of assembling symbols. If that
+step fails, the build stops and keeps the intermediate files for diagnosis.
+Use `--build-dir` or `--save-temps` to keep intermediates on either platform.
+
+A later `-Xcc -g0` overrides an earlier `-g`, even if a project profile
+supplied it.
 
 ### Inspection modes
 
@@ -327,21 +332,24 @@ runtime compiled as position-independent code; a checkout builds it with
 `make runtime-pic`. The [Python package](../guide/python.md) is built this
 way.
 
-`--function-report <file>` applies to `--kind module`. It writes one line
-for each public function: the name, the signature, and either how each
-value crosses a `Func`, result first, or the reason no `Func` can call the
-function. With the report, a function no `Func` can call is left out of
-the module instead of failing the build. A function that takes or returns
-a `bool`, or returns a pointer type with no `Var` tag, is exported through
-a wrapper that passes the `bool` as `int` and returns the pointer as
-`void *`.
+For `--kind module`, use `--function-report <file>` to list public functions.
+Each line gives the name and signature of one function. It then describes how
+a `Func` passes each value, starting with the result, or explains why a
+`Func` cannot call the function. Requesting the report also changes the
+build. The compiler omits functions that no `Func` can call instead of
+failing the build.
 
-`--kind meta-module` builds a native module, whose functions compile-time
-code can call. The module leaves the x2c runtime unresolved and uses the
-loading compiler's copy, which is the whole runtime, and it records that
-compiler's content hash.
-`--native-module <file>` loads a module for `translate`, `build`, `run`, and
-`repl`, and repeats:
+For functions that take or return a `bool` or return a pointer type with no
+`Var` tag, the compiler exports a wrapper. The wrapper passes the `bool` as
+`int` and returns the pointer as `void *`.
+
+Use `--kind meta-module` to build a native module for compile-time calls. The
+module records the content hash of the compiler that built it. It leaves the
+runtime unresolved until the compiler loads the module and supplies its own
+full x2c runtime.
+
+Use `--native-module <file>` with `translate`, `build`, `run`, or `repl` to
+load a module. Repeat the option to load several modules.
 
 ```sh
 x2c build --kind meta-module --output helpers.so src/helpers.x
@@ -360,16 +368,18 @@ Other shared libraries are unsupported: x2c does not build a `.so` or
 platform-specific position-independent code, visibility, runtime linkage,
 library naming, and initialization rules.
 
-`--extension <dir>` links a package's compile-time part into the
-executable being built, which must be the compiler, and repeats. The
-package's `src/*.x` and `src/*.c` become inputs, and a generated unit
-registers its `meta` functions under the package's name. The resulting
-compiler imports the package without loading its module. The build needs
-the compiler's sources, so it runs from a source checkout;
-[Building the Compiler](../internals/building.md#package-extensions) gives
-the command.
-[Native modules](../guide/meta-functions.md#native-modules) explains what
-a module contains.
+When building the compiler from a source checkout, use `--extension <dir>` to
+link a package's compile-time code into the compiler. Repeat the option for
+each package. The option applies only to a compiler build because it requires
+the compiler's sources.
+
+The build includes the package's `src/*.x` and `src/*.c` files. A generated
+unit registers the package's `meta` functions under its name. The resulting
+compiler can import the package without loading its module.
+
+See [Building the Compiler](../internals/building.md#package-extensions) for
+the command and [Native modules](../guide/meta-functions.md#native-modules)
+for the contents of a module.
 
 `-c`, or `--compile-only`, stops after compilation. By default, each input
 writes `<input-stem>.o` into the working directory. One input may name its
@@ -426,17 +436,20 @@ for an editor's C parser.
 x2c run examples/foreach.x -- first -second input.x
 ```
 
-When a build is needed, a direct `run` prints one
-`Built executable PATH in N ms` line and then runs the program. A manifest
-`run` prints `Built target 'NAME' executable PATH in N ms` each time, because
-executables always relink. Use `-v` for phase lines, build receipts,
-and native commands.
-Use `-q` to suppress build progress and receipts while preserving program
-output. With explicit inputs, `run` caches its executable under `runs/` in
-the [script cache](#run-a-script). An unchanged run launches the cached
-executable without a build receipt. The script invalidation rules below
-apply, and `argv[0]` is the first input's absolute path. `--rebuild` runs
-the build again; `--clean` removes that input list's entry without running it.
+With explicit inputs, `run` caches the executable under `runs/` in the
+[script cache](#run-a-script). The script invalidation rules below apply. If
+the inputs are unchanged, `run` launches the cached executable without
+printing a build receipt. If it needs to build, it prints `Built executable
+PATH in N ms` before launching the program. The first input's absolute path
+becomes `argv[0]`.
+
+Use `--rebuild` to force a build or `--clean` to remove the cache entry for
+that input list without running the program.
+
+A manifest `run` always relinks the executable and prints `Built target
+'NAME' executable PATH in N ms`. Use `-v` to see individual phases, build
+receipts, and native commands. Use `-q` to suppress progress and receipts
+while keeping program output.
 
 An explicit `-o`, `--build-dir`, `--save-temps`, `--compile-commands`, or
 a project manifest keeps the ordinary build path. Use `--build-dir <dir>`
@@ -466,32 +479,39 @@ ends in `.x`, or may be any name when the first line is a shebang:
 x2c script tools/report.x -- first --second
 ```
 
-The first run builds an executable into the per-user cache. Later runs
-start that executable directly, in a few milliseconds, until one of these
-changes: the script, a file it includes or imports, a header its generated C
-includes, a package archive it links, a library file that a `-l` option can
-name, the compiler, the runtime archive, the C compiler, the script's
-options, or the `CPATH`, `C_INCLUDE_PATH`, `LIBRARY_PATH`, and `SDKROOT`
-environment variables. The cache also records the directories the build
-searched: include directories, `-L` directories, `LIBRARY_PATH`, the C
-compiler's header and library search paths, and the directory of each file
-the build read. Adding or removing a file in one of them rebuilds the
-script. This covers a header that now shadows an included one, a
-`__has_include` whose result changed, and a `-l` library that now resolves
-elsewhere. A `-l` option that names no library file in those directories,
-such as one found through `-Wl,-L`, rebuilds the script on every run.
-`--rebuild` builds regardless.
+The first run builds an executable in the per-user cache. Later runs start
+that executable directly, usually in a few milliseconds. Use `--rebuild` to
+force a new build.
 
-Options come before the script file, and every word after it is passed to
-the program unchanged, including `--` and words that begin with `-` or `@`.
-A response file given before the script supplies options. Use `--native-module`
-to load a compile-time module.
-`script` accepts the include options `-I`, `--x-include-dir`, `--c-include-dir`,
-`--c-system-dir`, and `--package-dir`; the C compiler and linker options of
-`run`; and `-j`, `--source-map`, `--no-source-map`, `--rebuild`, `--clean`, `-v`, `-###`,
-`--plain`, `--color`, `--debug`, `--strict-regions`, `--max-errors`, and
-`--diagnostics-file`, and `--meta-cc`. `x2c help script` lists them.
-It does not read a project manifest.
+A change to the script, an included or imported file, a header included by
+the generated C, a linked package archive, or a library file selectable with
+`-l` triggers a rebuild. So do changes to the compiler, runtime archive, C
+compiler, script options, or any of `CPATH`, `C_INCLUDE_PATH`,
+`LIBRARY_PATH`, and `SDKROOT`.
+
+The cache records the directories the build searched. It tracks include
+directories, `-L` directories, `LIBRARY_PATH`, the C compiler's header and
+library search paths, and the directory of each file the build read.
+
+Adding or removing a file in any recorded directory triggers a rebuild. For
+example, a new header could shadow an existing one, a `__has_include` test
+could change, or `-l` could select a different library. If a `-l` option
+resolves to no file in those directories, the script rebuilds on every run.
+This can happen with a library found through `-Wl,-L`.
+
+Put options before the script file. A response file before the script
+supplies options. The program receives every word after the file unchanged,
+including `--` and words beginning with `-` or `@`. The `script` command does
+not read a project manifest.
+
+Use `--native-module` to load a compile-time module. The command accepts the
+include options `-I`, `--x-include-dir`, `--c-include-dir`, `--c-system-dir`,
+and `--package-dir`, along with the C compiler and linker options of `run`.
+
+Other supported options include `-j`, `--source-map`, `--no-source-map`,
+`--rebuild`, `--clean`, `-v`, `-###`, `--plain`, `--color`, `--debug`,
+`--strict-regions`, `--max-errors`, `--diagnostics-file`, and `--meta-cc`.
+Run `x2c help script` for the list.
 
 A successful build prints nothing, so the program's output is all that
 appears; build diagnostics still print, and a failed build exits with its
@@ -520,15 +540,17 @@ modules come from their archives instead.
 `env -S` splits the line into words. Where `x2c` has a fixed location, the
 interpreter path works without it: `#!/usr/local/bin/x2c script`.
 
-Scripts build under `scripts/`, and cached `run` programs under `runs/`,
-in the cache root: `X2C_CACHE_DIR` when
-set, otherwise `$XDG_CACHE_HOME/x2c`, otherwise `~/.cache/x2c`.
-`x2c env cache_dir` prints the root. Concurrent runs of one script share its
-build and wait for each other. `x2c script --clean <file>` removes that
-script's entry without running it, and every build removes the entries of
-programs whose first input no longer exists from both directories. Removing
-the cache is always safe. Different ordered input lists have separate
-`run` entries; `script` and `run` never share an executable.
+Run `x2c env cache_dir` to see the cache root. The compiler uses
+`X2C_CACHE_DIR` if set, then `$XDG_CACHE_HOME/x2c`, then `~/.cache/x2c`.
+
+The cache stores scripts in `scripts/` and programs built by `run` in
+`runs/`. Concurrent runs of the same script wait for a single shared build.
+Each ordered list of inputs has its own `run` entry. The commands `script`
+and `run` never share an executable.
+
+Use `x2c script --clean <file>` to remove a script's cache entry without
+running it. Each build removes entries from both directories if their first
+input no longer exists. You can also remove the entire cache safely.
 
 ## Selecting inputs
 
@@ -639,20 +661,21 @@ Static libraries can depend on other static libraries. Each archive holds
 the target's own objects. An executable or module links each reachable
 archive once, before the libraries it uses.
 
-A target may also set defines, C flags, library directories, libraries, link
-flags, package directories, and an output. `kind = "meta-module"` builds a
-native module, and a target's `native-modules` field lists the module
-targets its translation loads. Those build first, like `dependencies`, and a
-changed module retranslates the targets that load it. Command-line target,
-profile, kind, output, build directory, and tool options override the
-corresponding defaults. `--target <name>` builds the named manifest target
-and `--profile <name>` applies the named manifest build profile; both work
-with `build` and `run`. The selected target must define the named profile; a
-dependency target takes it when it defines one and builds with its own
-settings otherwise.
-`--manifest-path`, `--target`, and `--profile` describe a manifest build, so
-each conflicts with explicit input operands, and `-c` needs operands rather
-than a manifest.
+A target can set defines, C flags, library directories, libraries, link
+flags, package directories, and an output. To build a native module, set
+`kind = "meta-module"`. A target's `native-modules` field lists the module
+targets to load during translation. Like `dependencies`, those modules build
+first. If a module changes, x2c retranslates every target that loads it.
+
+Command-line options for target, profile, kind, output, build directory, and
+tools override the corresponding defaults. For both `build` and `run`, use
+`--target <name>` to select a manifest target and `--profile <name>` to apply
+a build profile. The selected target must define that profile. Each
+dependency uses the profile if it defines one with that name. Otherwise it
+keeps its own settings.
+
+You cannot combine explicit input operands with `--manifest-path`,
+`--target`, or `--profile`. The `-c` option requires explicit operands.
 
 ### Pinned packages
 
@@ -679,15 +702,18 @@ Keep that file with the manifest so a later build reproduces the same
 packages. A manifest with no `[dependencies]` section pins nothing, so a
 lockfile left beside it is removed.
 
-If the lockfile covers every package pin and those versions are already
-installed in the x2c home, the build reads no index and makes no network
-request. A pin the lockfile covers but the home does not hold is installed
-from the url and sha256 that lockfile recorded, not from the index, so the
-archive is the one the lockfile pinned however the index has changed. Only a
-pin the lockfile does not cover reaches the index. The lockfile is then
-rewritten to the manifest's pins. A version the index cannot supply stops the
-build with an error that includes both versions. A dry run installs nothing
-and writes no lockfile, and the language server never installs.
+If the lockfile covers every pin and the x2c home already contains those
+versions, the build reads no index and makes no network request.
+
+For a missing package covered by the lockfile, the build uses the recorded
+URL and SHA-256 digest. Changes to the index cannot change which archive it
+installs. The build consults the index only for pins missing from the
+lockfile. If the index cannot supply a requested version, the build stops and
+reports both versions. After resolution the build rewrites the lockfile to
+match the manifest's pins.
+
+A dry run installs nothing and writes no lockfile. The language server never
+installs packages.
 
 ## Include and package directories
 
@@ -733,14 +759,19 @@ rejected. `--rpath <dir>` records `<dir>` in the program as a place to find
 shared libraries when it runs; a package bundle may include it.
 `-framework <name>` links a native framework on macOS.
 
-The C compiler selection order is `--cc`, `X2C_CC`, `CC`, the installed
-toolchain record, then `cc`. The archiver follows `--ar`, `X2C_AR`, `AR`, the
-installed record, then `ar`. Project `meta` code runs inside the compiler's
-host, so it is built by `--meta-cc`, `X2C_META_CC`, `META_CC`, the installed
-record's `META_CC`, then `cc`, never by the target `--cc`; `translate`
-accepts `--meta-cc` too. Omitted optimization, debug, define, and
-undefine options preserve host defaults. `CFLAGS` and `LDFLAGS` are not
-shell-split or implicitly consumed.
+To select the C compiler, x2c checks `--cc`, `X2C_CC`, `CC`, and the
+installed toolchain record in that order, then defaults to `cc`. For the
+archiver it checks `--ar`, `X2C_AR`, `AR`, and the installed record, then
+defaults to `ar`.
+
+Project `meta` code runs on the compiler's host. The host compiler is
+selected separately from the target `--cc`. In order, x2c checks `--meta-cc`,
+`X2C_META_CC`, `META_CC`, and the installed record's `META_CC`, then defaults
+to `cc`. The `translate` command also accepts `--meta-cc`.
+
+Omitting optimization, debug, define, and undefine options preserves host
+defaults. x2c neither splits `CFLAGS` and `LDFLAGS` into shell words nor uses
+them implicitly.
 
 For every C compilation it runs, x2c selects signed plain `char`. The
 runtime requires an eight-bit signed `char`, even on hosts whose C compiler
@@ -813,20 +844,25 @@ compilation, and there is no retained-version rollback command.
 
 ## Environment
 
-`x2c env` prints the resolved home, executable, include directory, runtime
-archive, prelude interface, package roots, C compiler, archiver, and script
-cache root as `name = value` lines. It also reports `libexec`, the directory
-for external commands, and `identity`, the compiler executable's identity.
-The prelude is the runtime `x2c.xi`
-interface the compiler can replay for the runtime declarations. Its compiler
-identity, source and dependency hashes, and include roots must all match.
-An empty value means a missing interface or a source or stage change
-requires reading `lib/x2c.x` from source once per process. `prelude_missing`
-lists the runtime units that prelude includes whose own interface is absent
-or stale; each one is read from source once per process, so a
-converged stage build leaves it empty.
-`x2c env <name>` prints one value; `--package-dir`, `--cc`, and `--ar` show
-their effect on the report.
+Run `x2c env` to see the resolved settings as `name = value` lines. Use `x2c
+env <name>` for one value. The report reflects options such as
+`--package-dir`, `--cc`, and `--ar`.
+
+The report includes the home, executable, include directory, runtime archive,
+prelude interface, package roots, C compiler, archiver, and script cache
+root. The field `libexec` gives the external command directory. The field
+`identity` identifies the compiler executable.
+
+The prelude is the runtime interface `x2c.xi`. The compiler can reuse its
+declarations if the compiler identity, source and dependency hashes, and
+include roots all match. If the prelude field is empty, the interface is
+missing or a source or stage change requires the compiler to read `lib/x2c.x`
+once per process.
+
+The field `prelude_missing` lists runtime units included by the prelude whose
+own interfaces are missing or stale. The compiler reads each of these units
+from source once per process. After the stage builds converge, this field is
+empty.
 
 ```sh
 x2c env
@@ -887,19 +923,22 @@ program's `--help`. Built-in commands retain response-file expansion.
 
 ### x2c bind
 
-`x2c bind` writes the mechanical part of a new package from a C header.
-Run `x2c help bind` for its options. The command names a handle
-type for each opaque struct pointer that a function takes first, forwards
-those functions as inline methods, and adopts `Cleanup` for a release paired
-with an acquisition, such as `close` with `open`. Functions without a handle
-receiver remain C calls through the header. A later run replaces only the
-marked generated region of the package's entry unit. The receiver uses its
-handle initial. Other parameters use the names collected from the C header
-when available. Unnamed parameters and conflicting names use their position,
-such as `arg1`.
-The command does not write the ordinary x2c surface, Error conversion,
-dependency pins, or license files; see
-[Wrapping a C Library](../guide/wrapping-c-libraries.md) for that work.
+Use `x2c bind` to generate package bindings from a C header. Run `x2c help
+bind` for options. If you run the command again, it replaces only the marked
+region in the package's entry unit.
+
+When a function takes an opaque struct pointer as its first parameter, the
+command names a handle type for that pointer and generates an inline method
+that calls the function. For a pair such as `open` and `close`, it adopts
+`Cleanup` for the release operation. Functions without a handle receiver
+remain C calls through the header.
+
+The receiver's name is the initial of the handle type. Other parameters keep
+their names from the C header where available. Unnamed parameters and
+conflicting names take a positional name such as `arg1`.
+
+You supply the ordinary x2c API, Error conversion, dependency pins, and
+license files. See [Wrapping a C Library](../guide/wrapping-c-libraries.md).
 
 ### x2c graph
 
@@ -1002,18 +1041,21 @@ vim.api.nvim_create_autocmd("FileType", { pattern = "x2c",
   end })
 ```
 
-Completion uses the compiler's grammar role and visible symbols. Document
-symbols list authored function and type definitions in the current file.
-Workspace symbols search the definitions indexed so far. The server publishes
-Hints for the language lint rules and the `member-arrow`, `contains-in`,
-`expression-body`, and `plain-string` idioms. A Quick Fix edits the current
-buffer when the original and proposed text produce byte-identical C and
-headers. Native CPP modes require disk sources and omit overlay fixes. References and rename analyze the selected target's
-inputs and build dependencies sequentially, using unsaved buffers. Without a
-manifest, they search
-only the current document. Rename requires a physical definition inside the
-workspace. Syntax coloring comes from the editor's syntax grammar; the server
-does not override it.
+The language server uses the grammar role and visible symbols at the cursor
+for completion. Document symbols list the functions and types you defined in
+the current file. Workspace symbols search the definitions indexed so far.
+The editor's syntax grammar controls coloring.
+
+The server publishes Hints for language lint rules and the `member-arrow`,
+`contains-in`, `expression-body`, and `plain-string` idioms. A Quick Fix
+edits the current buffer only when the proposed text and the original produce
+byte-identical C and headers. Native CPP modes require files on disk and omit
+overlay fixes.
+
+For references and rename, the server analyzes the selected target's inputs
+and build dependencies in sequence, using unsaved buffers. Without a manifest
+it searches only the current document. Rename requires a physical definition
+inside the workspace.
 
 Renaming a type updates related method-owner qualifiers and C spellings.
 A type rename is refused when its defining file is outside the selected source
@@ -1116,11 +1158,12 @@ Eight codes are reported as warnings:
 and what they do not detect. [Scopes and Lifetime](../guide/memory.md) shows
 the patterns that avoid them.
 
-`--strict-regions` (accepted by `translate`, `build`, `run`, and `script`, and
-selectable per file with `#pragma x2c strict-regions`) promotes all region
-diagnostics to hard errors that stop translation before emitting `.c`, `.h`, or
-`.xi` files, and enables the conservative frame-store and ended-region read
-checks. Changing `--strict-regions` invalidates cached outputs in `x2c build`.
+Use `--strict-regions` with `translate`, `build`, `run`, or `script`, or
+write `#pragma x2c strict-regions` in a single translation unit. Strict mode
+enables conservative checks for frame stores and reads after a region ends.
+It treats all region diagnostics as errors and stops translation before
+emitting `.c`, `.h`, or `.xi` files. Changing `--strict-regions` invalidates
+cached outputs in `x2c build`.
 
 `--diagnostics-file <file>` writes the same diagnostics to `<file>` as JSON
 Lines instead of standard error:
@@ -1178,14 +1221,15 @@ progress line. x2c does not enter raw mode, switch screens, or read terminal
 input, and Make recipes show it too. Redirected standard error also uses stable
 newline-delimited receipts and no automatic color.
 
-`--plain` selects stable receipts without terminal rendering or color. `-q`
-and `--quiet` suppress successful progress and receipts without suppressing
-diagnostics or a run program's output.
-`--color=auto|always|never` controls color; `NO_COLOR` disables automatic
-color. `--debug` enables compiler debug logging. It does not enable native
-debug information: use `-g -O0` to debug original x2c source.
-These debugging options also work with `script`. For `build` and `run`, add
-`--save-temps` when inspecting generated C; scripts retain their cached build.
+Use `--plain` for stable receipts without terminal rendering or color. Use
+`-q` or `--quiet` to suppress successful progress and receipts. Diagnostics
+and program output still appear. The option `--color=auto|always|never`
+controls color, and `NO_COLOR` disables automatic color.
+
+Use `--debug` for compiler debug logging. For native debug information that
+lets you debug the original x2c source, use `-g -O0`. These options also work
+with `script`. To inspect generated C after `build` or `run`, add
+`--save-temps`. Scripts retain their cached builds.
 
 `--verbose` prints each command as it runs. `-###` prints the same commands
 without running them. Use them first when checking runtime selection, include

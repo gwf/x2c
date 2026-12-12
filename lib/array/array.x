@@ -28,14 +28,14 @@ module {
 static keyword loop $private.loop;
 #include "common.x"
 
-/** Holds a mutable identity-bearing sequence of non-`void` `Var` elements.
-    `Array` is the same object as its `Block` view. Its handle and backing
-    storage belong to the construction-time active Scope. `Array.scope`
-    lazily creates a separate scope for explicitly owned contents.
-    Assignment aliases it; `Array.copy` creates a new container, but still
-    borrows any objects referenced by its elements. `Array.free` destroys
-    owned contents and frees its record and backing storage, invalidating
-    all aliases.
+/** Holds a mutable sequence of non-`void` `Var` elements. An `Array` and its
+    `Block` view have the same identity. Assignment creates another alias.
+    `Array.copy` creates a separate container that still borrows the objects
+    its elements reference. The `Scope` active at construction owns the handle
+    and backing storage. `Array.scope` creates a separate scope on first use
+    for contents the array explicitly owns. `Array.free` destroys those
+    contents, frees the record and backing storage, and invalidates all
+    aliases.
 */
 typedef Block Array;
 
@@ -152,9 +152,8 @@ Var Array.updateindex(Array array, int index, Symbol op, Var rhs) {
   return Var.update(arr[index], op, rhs);
 }
 
-/** Applies postfix `Array` element increment or decrement.
-    The returned value is the original element. The slot remains unchanged if
-    the index or operation is invalid.
+/** Increments or decrements an `Array` element and returns its original value.
+    An invalid index or operation leaves the element unchanged.
     Raises: `<bad-arg>` for a null `Array` or invalid index, `<size-limit>`
     when its length cannot be indexed, or any cause from `Var.postfix`.
     The element is unchanged on failure.
@@ -199,14 +198,13 @@ Array Array.map2(Array a, Array b, Func func) {
   return result = output;
 }
 
-/** Folds `fn` over `array` from `seed`, front to back.
-    A `void` seed means "no seed": the first element becomes the accumulator
-    and the fold starts at the second, so folding an empty `Array` that way
-    returns `void`. Elements are passed as values. Input with nothing left to
-    fold does not invoke or check `fn`. The callback receives the accumulator
-    then the next element and is not retained. It must not structurally mutate
-    `array` during the walk. Any cause from `Func.apply` or `fn` propagates
-    without changing `array`.
+/** Folds `fn` over `array` from `seed`, front to back. If `seed` is `void`,
+    the first element becomes the accumulator and the fold starts at the second
+    element. In that case an empty `Array` returns `void`. If no elements
+    remain to fold, `fn` is neither checked nor called. Each call receives the
+    accumulator followed by the next element, passed by value. The callback is
+    not retained and must not structurally mutate `array` during the fold. Any
+    cause from `Func.apply` or `fn` propagates without changing `array`.
 */
 Var Array.foldl(Array array, Var seed, Func fn) {
   size_t n = array.len(), i = 0;
@@ -240,12 +238,13 @@ meta native Self Array.sort(Self array) {
   return array;
 }
 
-/** Stably sorts `array` with a borrowed synchronous comparator and returns it.
-    The callback receives two values; its result converts to `int`, with a
-    negative, zero, or positive result ordering the first before, equal to,
-    or after the second. It must give a consistent ordering and must not
-    mutate this Array. Sorting a different Array inside the callback is valid.
-    Null and fewer than two elements return unchanged without a callback.
+/** Sorts `array` in place with a stable sort and returns the same `Array`. The
+    borrowed comparator runs synchronously and receives two values. Its result
+    converts to `int`. Return a negative value if the first comes before the
+    second, zero if they compare equal, and a positive value otherwise. The
+    comparator must order values consistently and must not mutate this Array.
+    It may sort a different Array. A null Array or one with fewer than two
+    elements returns unchanged without a call to the comparator.
     Raises: allocation, `Func.apply`, conversion, or callback causes. Failure
     leaves the original Array unchanged; temporary storage is released.
     Callback side effects are not undone.
@@ -359,12 +358,11 @@ meta native void Array.heap_push(Array heap, Var val) {
   _heap_shift_up(heap, n - 1);
 }
 
-/** Removes and returns the smallest element of `heap`, or `void` when it is
-    empty. The remaining elements are re-heaped in O(log n), so repeated calls
-    yield ascending order and draining a heap is a sort. An `Array` that never
-    satisfied the heap invariant produces a meaningless result instead of an
-    error. Call `Array.heapify` first if it was not built with
-    `Array.heap_push`.
+/** Removes and returns the smallest element of `heap`, or `void` if empty.
+    Restoring the heap takes O(log n). Repeated calls return the elements in
+    ascending order. If you built the `Array` without `Array.heap_push`, call
+    `Array.heapify` first. Popping from an `Array` that never satisfied the
+    heap invariant gives an unreliable result without reporting an error.
     Raises: any cause reported by element comparison while restoring the heap.
     The heap may already have removed its root when a catch receives the error.
 */
@@ -378,10 +376,10 @@ meta native Var Array.heap_pop(Array heap) {
   return root;
 }
 
-/** Rearranges `heap` in place so that it satisfies the min-heap invariant.
-    Use this before the first `Array.heap_pop` on an `Array` that was built by
-    `Array.push`, read in from somewhere else, or disturbed by a positional
-    operation. It is O(n), cheaper than pushing the same elements one at a
+/** Rearranges `heap` in place to satisfy the min-heap invariant. Call this
+    before `Array.heap_pop` if you loaded the `Array` from another source,
+    built it with `Array.push`, or changed it with a positional operation.
+    Building the heap takes O(n), less work than pushing the elements one at a
     time.
     Raises: `<size-limit>` when `heap` exceeds the `INT_MAX` index limit that
     `Array.getindex` describes, or a cause from element comparison. Comparison

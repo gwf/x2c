@@ -1,18 +1,19 @@
 # Standard Library by Task
 
-Every `.x` translation unit receives the x2c runtime prelude. Each section
-below names the type to use for one task. The generated
-[module reference](modules/index.md) lists every signature and its behavior,
-grouped by [API tier](../guide/idioms.md#prefer-the-primary-api-tier).
+The compiler includes the standard library in every `.x` translation unit.
+This implicit prelude gives you access to the types and operations described
+here. Follow the links to the [module reference](modules/index.md) for
+signatures and behavior, grouped by [API
+tier](../guide/idioms.md#prefer-the-primary-api-tier).
 
-The implicit prelude is the standard library. Optional x2c system modules are
-shipped, built, and tested with x2c, and need an explicit include. Runtime
-internals are implementation details. Third-party libraries are under
-`packages/` and use `import`.
+We also ship, build, and test optional system modules with x2c. Include
+those explicitly. Use `import` for third-party libraries under `packages/`.
+Runtime internals are private to the implementation.
 
-Number parsing, number formatting, and case mapping call C's locale
-functions and are specified for the default `C` locale; a program that
-calls `setlocale` changes what they accept and produce.
+The library uses C locale functions to parse and format numbers and to
+convert between upper and lower case. The descriptions here assume the
+default `C` locale. Calling `setlocale` can change the inputs these
+functions accept and the results they produce.
 
 ## Hold a value whose type varies
 
@@ -49,10 +50,10 @@ allocated objects even when empty.
 
 ## Build and transform text
 
-[String](modules/string.md) does interpolation, search, split, replace,
-partition, case conversion, padding, escaping, slicing, joining, and checked
-numeric parsing. Its operations work on bytes; they do not decode Unicode.
-For code points, see [Encode text and parse URLs](#encode-text-and-parse-urls).
+[String](modules/string.md) supports interpolation and checked numeric
+parsing. You can search, split, replace, partition, change case, pad,
+escape, slice, and join strings. These operations work on bytes. For Unicode
+code points, see [Encode text and parse URLs](#encode-text-and-parse-urls).
 
 Use [Buffer](modules/buffer.md) for incremental text:
 
@@ -202,11 +203,11 @@ Every started `Thread` needs one successful `Thread.join`, then
 `Thread.free`. [Contexts and threads](../guide/contexts-and-threads.md#pass-shared-values-to-a-worker)
 gives the sharing and result rules.
 
-A [Channel](modules/channel.md) passes non-void `Var` messages between
-threads. `send` and `receive` block, the sender closes the Channel when no
-more messages will arrive, and `foreach` receives until the closed Channel
-is drained. See [Channels](../guide/channels.md) for capacity, message
-constraints, and storage handoff.
+Use a [Channel](modules/channel.md) to pass non-void `Var` messages between
+threads. Both `send` and `receive` block. The sender closes the channel
+after the last message. A `foreach` loop continues until it has read every
+message and the channel is closed. See [Channels](../guide/channels.md) for
+capacity, message constraints, and storage handoff.
 
 ## Handle absence and failure
 
@@ -238,15 +239,17 @@ Cleanup](../guide/exceptions.md).
 
 ## Bind native functions
 
-[Func](modules/func.md) binds an already-linked native function with a checked
-signature. Construction, binding, conversion, and application failures raise
-their cause through `Error`; none of those causes return to the call. A fixed
-nonvariadic function or function-pointer value with a supported signature
-converts implicitly where a `Func` is expected. Direct conversions reuse a
-file-static binding that lives for the program, so an operation that takes
-ownership of a `Func`, such as `Lisp.bind`, leaves it in place. Pointer
-conversions snapshot the pointer in a binding held by the current `Scope`.
-Call a C function directly when its name is known at compile time.
+If you know a C function's name at compile time, call it directly. To pass
+an already linked native function as a value with a checked signature, use
+[Func](modules/func.md). Construction, binding, conversion, and application
+failures raise an `Error`. None of these failures returns to the call.
+
+Where a `Func` is expected, you can pass a nonvariadic function or function
+pointer with a supported signature. A direct function converts to a
+file-static binding that lasts for the entire program. Even an operation
+that takes ownership, such as `Lisp.bind`, leaves that binding in place.
+Converting a function pointer saves its current value in a binding owned by
+the current `Scope`.
 
 ## Own a C handle or call back into x2c
 
@@ -288,15 +291,16 @@ String result = lisp.eval(%(greet "Ada"));
 ~}
 ```
 
-`Lisp.new()` creates an isolated session and loads `etc/init.xlisp`. That file
-supplies `defun`, short-circuit control, higher-order `List` operations,
-numeric comparisons, basic `String` operations, and the pattern matching
-described in [the language reference][lisp]. `Lisp.kernel()` creates the
-evaluator primitives alone, for hosts that build their own environment.
-The same standard environment includes the core `List`, `Array`, `Map`,
-`String`, `Iter`, `Var`, and `Symbol` operations, plus `read-file`,
-`write-file`, `sort`, `fib`, and `subst`. A host that calls `Lisp.new()`
-needs no additional standard files.
+`Lisp.new()` creates an isolated session and loads `etc/init.xlisp`. That
+single file supplies `defun`, short-circuit control, higher-order `List`
+operations, numeric comparisons, basic `String` operations, and the pattern
+matching described in [the language reference][lisp]. The standard
+environment also includes the core `List`, `Array`, `Map`, `String`, `Iter`,
+`Var`, and `Symbol` operations, plus `read-file`, `write-file`, `sort`,
+`fib`, and `subst`.
+
+To build your own environment from just the evaluator primitives, start with
+`Lisp.kernel()`.
 
 [lisp]: ../reference/language.md#runtime-lisp
 

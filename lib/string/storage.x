@@ -22,12 +22,11 @@ _Static_assert(
 #define STRING_STACK_BYTES 256
 
 /** Returns the byte length of `str`, excluding the terminating NUL.
-    Constant time: the length is cached in the `String`'s private header.
-    Lengths count bytes, so a multibyte UTF-8 sequence counts once per byte.
-    On a transient `String.malloc` buffer this reports the writable byte
-    count.
-
-    The empty `String` is the null pointer, whose length is 0.
+    The lookup takes constant time because the length is cached in the
+    `String`'s private header. Each byte of a multibyte UTF-8 sequence counts
+    separately. For a transient `String.malloc` buffer, the result is the
+    number of writable bytes. The empty `String` is the null pointer and has
+    length 0.
 */
 int String.len(String str) {
   // `!str` also reads the first byte, which a fresh buffer leaves unset.
@@ -53,11 +52,11 @@ meta native unsigned String.hash(String str) {
 }
 
 /** Reports whether `x` and `y` contain the same bytes.
-    Interning already makes `x == y` a content test for two canonical
-    `String`s, so use this when one side may be a transient
-    `String.malloc` buffer or when null has to compare cleanly. Two nulls
-    are equal, since the null pointer is the empty `String`, and a null
-    equals no non-empty `String`.
+    Use this operation if either argument might be null or a transient
+    `String.malloc` buffer. The null pointer represents the empty `String`. Two
+    nulls compare equal, and a null never equals a nonempty `String`. For
+    canonical `String`s in the same active pool chain, `x == y` also compares
+    contents.
 */
 int String.equal(String x, String y) {
   if ((void *) x == (void *) y) return 1;
@@ -65,11 +64,12 @@ int String.equal(String x, String y) {
   return strcmp(x, y) == 0;
 }
 
-/** Compares `x` and `y` bytewise, returning negative, zero, or positive.
-    The ordering is C's `strcmp` on the raw bytes, so it is neither
-    locale-aware nor Unicode collation, and only the sign of the result is
-    meaningful. The empty `String`, being the null pointer, sorts before
-    every non-empty `String`, and two empty `String`s compare equal.
+/** Compares `x` and `y` bytewise, returning a negative number, zero, or a
+    positive number.
+    Only the sign matters. The comparison uses C's `strcmp` on the raw bytes,
+    without locale or Unicode collation rules. The empty `String` (the null
+    pointer) sorts before every nonempty `String`. Two empty `String`s compare
+    equal.
 */
 meta native int String.compare(String x, String y) {
   if ((void *) x == (void *) y) return 0;
@@ -116,25 +116,24 @@ String String.new_in(Pool pool, const char *bytes, int length) {
 }
 
 /** Returns the canonical `String` for the borrowed bytes of `string`.
-    This is `String.new` under another name. The bytes are copied into
-    canonical storage and the caller keeps ownership of whatever buffer it
-    passed in, so a stack array or a C library return value is a fine
-    argument. It is not the finalizer for a `String.malloc` buffer:
-    handing one here interns a second copy and leaves the buffer for the
-    caller to free. Use `String.intern_free` for an owned buffer.
+    This is an alias for `String.new`. It copies the bytes into canonical
+    storage, so you can pass a stack array or a C library result. You retain
+    ownership of the input buffer.
+    Passing a `String.malloc` buffer here interns a separate copy and leaves
+    you responsible for freeing the buffer. To finalize an owned buffer, use
+    `String.intern_free`.
     Raises: `<alloc-fail>` when canonical storage cannot be allocated. `Null`
     or empty input returns NULL, the empty `String`, without raising.
 */
 meta native Self String.intern(Self string) => string.new();
 
 /** Returns the canonical `String` holding the bytes of the C string `str`.
-    The input is borrowed and copied, so `str` may be a stack buffer and
-    mutating it afterwards does not disturb the result. Equal nonempty content
-    visible in the active pool chain yields the same pointer, which is why
-    `==` on canonical `String`s from that chain is a content comparison. A
-    detached or sibling pool may hold a distinct equal pointer. Null or empty
-    input canonicalizes to the null pointer, the empty `String`'s only
-    representation.
+    The call borrows `str` and copies its bytes. You can pass a stack buffer
+    and modify it afterwards without changing the result. Equal nonempty
+    strings in the active pool chain share a pointer, so `==` compares their
+    contents. A detached or sibling pool may store the same bytes at a
+    different address. Null or empty input returns the null pointer, the only
+    representation of the empty `String`.
     Raises: `<size-limit>` when `str` is too long for a `String`, or
     `<alloc-fail>` when canonical storage cannot be allocated.
 */
@@ -185,16 +184,18 @@ String String.malloc(int len) {
   return (String) ((char *) header + sizeof(struct StringHeader));
 }
 
-/** Finalizes an owned `String.malloc` buffer into a canonical `String`.
-    This takes ownership. The length and hash are computed from the
-    buffer's NUL-terminated contents, then the buffer either becomes the
-    canonical `String` for that content or, when an equal canonical `String`
-    already exists, is released in favor of the existing one. Either way
-    the argument must not be used again; keep the return value. Passing an
-    already canonical `String` visible in the active pool chain is a harmless
-    no-op that returns it unchanged. The argument and its storage must be
-    visible in that chain; a canonical `String` from a detached or sibling pool
-    is not valid here because installing its pointer would outlive its storage.
+/** Takes ownership of a `String.malloc` buffer and returns a canonical
+    `String`.
+    The call computes the length and hash from the buffer's NUL-terminated
+    contents. If an equal canonical `String` already exists, the call releases
+    the buffer and returns that `String`. Otherwise the buffer becomes the
+    canonical `String`. In either case, keep the return value and never use the
+    argument again.
+
+    Passing an already canonical `String` visible in the active pool chain
+    returns it unchanged. The argument and its storage must be visible in that
+    chain. A canonical `String` from a detached or sibling pool is invalid here
+    because its pointer could outlive its storage.
 
     ```x2c
     ~String buf = String.malloc(6);

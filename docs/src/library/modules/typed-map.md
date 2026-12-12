@@ -85,7 +85,7 @@ Include it with `#include "typed-map.x"`.
 | [`MapLongDouble.var`](#MapLongDouble.var) | Boxes `map` with its registered typed-map tag without copying it. |
 | [`MapLongDouble.write_repr`](#MapLongDouble.write_repr) | Appends the readable typed-Map representation in bucket order. |
 | [`MapLongDouble.write_str`](#MapLongDouble.write_str) | Appends the typed-Map display text in bucket order. |
-| [`MapStringInt.add_substr`](#MapStringInt.add_substr) | Adds count using borrowed bytes for lookup. |
+| [`MapStringInt.add_substr`](#MapStringInt.add_substr) | Adds `count` to the value for `key` using the view's borrowed bytes for lookup. |
 | [`MapStringInt.cleanup`](#MapStringInt.cleanup) | Releases the record and its backing Blocks, borrowing stored values. |
 | [`MapStringInt.compare`](#MapStringInt.compare) | Compares typed Maps by size and then sorted native key/value contents. |
 | [`MapStringInt.contains`](#MapStringInt.contains) | Returns one when `key` is present, or zero for a null map. |
@@ -342,9 +342,9 @@ Source: `lib/typed-map.x`
 
 `int MapIntInt.getindex(MapIntInt map, int key)`
 
-Returns the value selected by bracket indexing.
-This is the bracket-facing form of `$map.get`, with the same failure
-behavior. Prefer bracket indexing in ordinary code.
+Returns the value selected by bracket indexing. Bracket reads have the
+same failure behavior as `$map.get`. Prefer bracket indexing in ordinary
+code.
 
 Source: `lib/typed-map.x`
 
@@ -410,10 +410,11 @@ Source: `lib/typed-map.x`
 
 `MapIntInt MapIntInt.merge(MapIntInt map, MapIntInt other)`
 
-Copies every entry of `other` into `map` and returns the destination.
-`other` wins conflicts. A null `other` is a no-op; a null destination is
-replaced by a fresh map. When a supplied destination fails partway,
-entries already copied remain; a newly created destination is discarded.
+Copies every entry of `other` into `map` and returns the destination. If
+both maps contain a key, the value from `other` replaces the existing
+value. A null `other` has no effect. A null destination is replaced with
+a fresh map. If copying fails, a supplied destination keeps the entries
+already copied. A newly created destination is discarded on failure.
 
 **Raises:** an allocation, size, or invariant cause while inserting.
 
@@ -531,9 +532,8 @@ Source: `lib/typed-map.x`
 
 `int MapIntInt.setindex(MapIntInt map, int key, int val)`
 
-Stores `val` under `key` and returns `val`.
-This is the bracket-facing form of `$map.set`, with the same cursor
-invalidation and failure behavior.
+Stores `val` under `key` and returns `val`. Bracket assignments follow
+the same rules as `$map.set` for cursor invalidation and failure.
 
 Source: `lib/typed-map.x`
 
@@ -756,9 +756,9 @@ Source: `lib/typed-map.x`
 
 `double MapLongDouble.getindex(MapLongDouble map, long key)`
 
-Returns the value selected by bracket indexing.
-This is the bracket-facing form of `$map.get`, with the same failure
-behavior. Prefer bracket indexing in ordinary code.
+Returns the value selected by bracket indexing. Bracket reads have the
+same failure behavior as `$map.get`. Prefer bracket indexing in ordinary
+code.
 
 Source: `lib/typed-map.x`
 
@@ -824,10 +824,11 @@ Source: `lib/typed-map.x`
 
 `MapLongDouble MapLongDouble.merge(MapLongDouble map, MapLongDouble other)`
 
-Copies every entry of `other` into `map` and returns the destination.
-`other` wins conflicts. A null `other` is a no-op; a null destination is
-replaced by a fresh map. When a supplied destination fails partway,
-entries already copied remain; a newly created destination is discarded.
+Copies every entry of `other` into `map` and returns the destination. If
+both maps contain a key, the value from `other` replaces the existing
+value. A null `other` has no effect. A null destination is replaced with
+a fresh map. If copying fails, a supplied destination keeps the entries
+already copied. A newly created destination is discarded on failure.
 
 **Raises:** an allocation, size, or invariant cause while inserting.
 
@@ -945,9 +946,8 @@ Source: `lib/typed-map.x`
 
 `double MapLongDouble.setindex(MapLongDouble map, long key, double val)`
 
-Stores `val` under `key` and returns `val`.
-This is the bracket-facing form of `$map.set`, with the same cursor
-invalidation and failure behavior.
+Stores `val` under `key` and returns `val`. Bracket assignments follow
+the same rules as `$map.set` for cursor invalidation and failure.
 
 Source: `lib/typed-map.x`
 
@@ -1054,9 +1054,10 @@ Source: `lib/typed-map.x`
 
 `int MapStringInt.add_substr(MapStringInt m, Substr key, int count)`
 
-Adds count using borrowed bytes for lookup. Only a missing key is
-converted to a canonical String; the map never retains the view.
-Integer addition and insertion follow updateindex.
+Adds `count` to the value for `key` using the view's borrowed bytes for
+lookup.
+Only a missing key requires conversion to a canonical String. The map never
+retains the view. Integer addition and insertion follow `updateindex`.
 
 Source: `lib/typed-map.x`
 
@@ -1181,9 +1182,9 @@ Source: `lib/typed-map.x`
 
 `int MapStringInt.getindex(MapStringInt map, String key)`
 
-Returns the value selected by bracket indexing.
-This is the bracket-facing form of `$map.get`, with the same failure
-behavior. Prefer bracket indexing in ordinary code.
+Returns the value selected by bracket indexing. Bracket reads have the
+same failure behavior as `$map.get`. Prefer bracket indexing in ordinary
+code.
 
 Source: `lib/typed-map.x`
 
@@ -1249,10 +1250,11 @@ Source: `lib/typed-map.x`
 
 `MapStringInt MapStringInt.merge(MapStringInt map, MapStringInt other)`
 
-Copies every entry of `other` into `map` and returns the destination.
-`other` wins conflicts. A null `other` is a no-op; a null destination is
-replaced by a fresh map. When a supplied destination fails partway,
-entries already copied remain; a newly created destination is discarded.
+Copies every entry of `other` into `map` and returns the destination. If
+both maps contain a key, the value from `other` replaces the existing
+value. A null `other` has no effect. A null destination is replaced with
+a fresh map. If copying fails, a supplied destination keeps the entries
+already copied. A newly created destination is discarded on failure.
 
 **Raises:** an allocation, size, or invariant cause while inserting.
 
@@ -1370,9 +1372,8 @@ Source: `lib/typed-map.x`
 
 `int MapStringInt.setindex(MapStringInt map, String key, int val)`
 
-Stores `val` under `key` and returns `val`.
-This is the bracket-facing form of `$map.set`, with the same cursor
-invalidation and failure behavior.
+Stores `val` under `key` and returns `val`. Bracket assignments follow
+the same rules as `$map.set` for cursor invalidation and failure.
 
 Source: `lib/typed-map.x`
 
@@ -1595,9 +1596,9 @@ Source: `lib/typed-map.x`
 
 `String MapStringString.getindex(MapStringString map, String key)`
 
-Returns the value selected by bracket indexing.
-This is the bracket-facing form of `$map.get`, with the same failure
-behavior. Prefer bracket indexing in ordinary code.
+Returns the value selected by bracket indexing. Bracket reads have the
+same failure behavior as `$map.get`. Prefer bracket indexing in ordinary
+code.
 
 Source: `lib/typed-map.x`
 
@@ -1663,10 +1664,11 @@ Source: `lib/typed-map.x`
 
 `MapStringString MapStringString.merge(MapStringString map, MapStringString other)`
 
-Copies every entry of `other` into `map` and returns the destination.
-`other` wins conflicts. A null `other` is a no-op; a null destination is
-replaced by a fresh map. When a supplied destination fails partway,
-entries already copied remain; a newly created destination is discarded.
+Copies every entry of `other` into `map` and returns the destination. If
+both maps contain a key, the value from `other` replaces the existing
+value. A null `other` has no effect. A null destination is replaced with
+a fresh map. If copying fails, a supplied destination keeps the entries
+already copied. A newly created destination is discarded on failure.
 
 **Raises:** an allocation, size, or invariant cause while inserting.
 
@@ -1784,9 +1786,8 @@ Source: `lib/typed-map.x`
 
 `String MapStringString.setindex(MapStringString map, String key, String val)`
 
-Stores `val` under `key` and returns `val`.
-This is the bracket-facing form of `$map.set`, with the same cursor
-invalidation and failure behavior.
+Stores `val` under `key` and returns `val`. Bracket assignments follow
+the same rules as `$map.set` for cursor invalidation and failure.
 
 Source: `lib/typed-map.x`
 
@@ -1986,12 +1987,13 @@ Source: `lib/typed-map.x`
 `typedef struct MapStringString { Scope scope, Bytes hashes, entries; unsigned used; unsigned capacity; unsigned mask; } *MapStringString`
 
 A mutable, `Scope`-owned map from canonical `String`s to canonical
-`String`s. The native entry fields borrow the supplied `String` pointers.
-Exporting a map owned by a `Context` recanonicalizes only `String`s owned
-by that `Context` in the destination pool before moving the map. Borrowed
-or outer-owned `String`s retain their existing pool lifetime, which must
-outlive the map. Compound indexed update supports only concatenation;
-postfix update is unsupported.
+`String`s.
+The native entry fields borrow the supplied `String` pointers. When
+exporting a map owned by a `Context`, the runtime first recanonicalizes the
+`String`s owned by that `Context` in the destination pool. It then moves
+the map. Borrowed or outer-owned `String`s keep their existing pool
+lifetime and must outlive the map. Concatenation is the only compound
+indexed update. Postfix updates are unsupported.
 
 Source: `lib/typed-map.x`
 

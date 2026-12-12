@@ -33,8 +33,4 @@ tab: lists
 ~}
 ```
 
-`cons` prepends a value while sharing the original `List` tail. Equal
-Lists share canonical structure, making equality a pointer comparison.
-`List.map`, `List.filter`, and `List.foldl` compose without changing their
-inputs. Nested literals and destructuring keep the resulting data as
-readable as the operations that produce it.
+`cons` adds one cell at the front of a List. The rest of the new List is the original List. Equal Lists share the same cells, so the runtime can test equality by comparing pointers. You can chain `map`, `filter`, and `foldl` without changing the input.

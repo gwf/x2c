@@ -57,10 +57,10 @@ Var Var.new(Symbol tag, ...) {
     the native reader's range, or an `<int>` outside `int` range returns
     `void`, so a parsed numeric zero remains distinguishable from failure.
 
-    `<symbol>` accepts the leading atom or `<...>` `Symbol` literal and ignores
-    trailing text; no recognized leading `Symbol` produces the zero `Symbol`. A
-    kind this function does not handle returns `void`, and a bad character
-    literal gives `<i32>` -1.
+    For `<symbol>`, the parser reads a leading atom or `<...>` `Symbol` literal
+    and ignores trailing text. If it recognizes no leading `Symbol`, the result
+    is the zero `Symbol`. An unsupported kind returns `void`. A bad character
+    literal yields `<i32>` -1.
 
     ```x2c
     ~Var count = Var.parse("42", <int>);

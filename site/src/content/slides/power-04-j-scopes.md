@@ -41,6 +41,6 @@ auto int item_count(void) { // Reclaim on return.
 ~}
 ```
 
-Declaration `auto` cleans up the current value; initializer `auto` cleans up the acquired value. Inferred `auto name = value` and `$auto(value)` provide the same respective cleanups. Raw pointers need a cleanup operation.
+Where you write `auto` matters. Before a declaration, as in `auto name = value`, it cleans up whatever the variable holds at block exit. After `=`, it saves the initial value for cleanup, just like `$auto(value)`. A raw pointer needs a cleanup operation of its own.
 
-Region `auto` reclaims allocations on every exit from a block, statement, or function. For a temporary arena, pair `Scope.open_arena()` with `defer Scope.close()`. `auto (&work)` only selects and restores a destination; the managed `Scope` supplies reclamation.
+Before a block, statement, or function, `auto` opens a region and releases its allocations on exit. For a temporary arena, pair `Scope.open_arena()` with `defer Scope.close()`. In the last example, `auto (&work)` directs allocations to `work`. You can still use `items` after the assignment. The program destroys `work` when it leaves the enclosing block.

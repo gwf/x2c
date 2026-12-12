@@ -1,8 +1,8 @@
 # Building the Compiler
 
-Language users can skip this chapter. It describes how the self-hosting
-repository builds itself from a source checkout and which files each build
-step regenerates.
+If you work on the compiler, use this chapter to build it from a source
+checkout and identify the files each step regenerates. You can skip this
+chapter if you only use x2c to write programs.
 
 A source checkout needs a GCC- or Clang-compatible C compiler, `ar`,
 GNU Make, and `/bin/bash`. Optional package preparation and repository
@@ -16,13 +16,15 @@ From the repository root:
 ./configure
 ```
 
-This reports missing core build tools together, with installation guidance.
-It checks the selected `CC` and `AR`, and `X2C_CC` when set. It does not
-compile anything or write a configuration file. `make configure` runs the
-same report. `tools/integrate-dev.py context` sets `core.hooksPath` to
-`tools/hooks` when it is unset. The relative path lets each worktree run
-its own `tools/hooks/pre-push`. `make build` and `make build-safe` run
-`make configure` automatically before bootstrap work or cleaning.
+The report lists missing tools together with installation guidance. It
+checks the selected `CC` and `AR`, plus `X2C_CC` if set. The check compiles
+nothing and writes no configuration file. Run `make configure` for the same
+report. Both `make build` and `make build-safe` run it automatically before
+bootstrapping or cleaning.
+
+If `core.hooksPath` is unset, `tools/integrate-dev.py context` sets it to
+`tools/hooks`. This relative path lets each worktree run its own
+`tools/hooks/pre-push`.
 
 For optional packages, use `./configure --packages`, or name only the ones
 you intend to build, such as `./configure --packages termbox2`. See the
@@ -245,13 +247,13 @@ is generated from those records.
 
 ## Package extensions
 
-`--extension <dir>` links a package's compile-time part into a compiler that
-`build` makes;
-[build native artifacts](../reference/cli.md#build-native-artifacts)
-describes the option. The compiler's own sources are inputs, so run the
-build from a checkout whose compiler is built. Name every compiler unit and
-both header search roots. In this example, `packages/tally` is the
-package's directory:
+To include a package's compile-time functions in the compiler itself, pass
+`--extension <dir>` to `x2c build`. See [build native
+artifacts](../reference/cli.md#build-native-artifacts) for the option.
+
+Start in a checkout with a working compiler. The build uses the compiler's
+own source files, so list every compiler unit and both header search roots.
+This example uses the package in `packages/tally`.
 
 ```sh
 tools/sources.sh |

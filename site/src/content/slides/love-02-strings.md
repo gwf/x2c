@@ -32,6 +32,6 @@ title: Text me, maybe.
 ~}
 ```
 
-Strings compare by contents with `==`, so literals and independently constructed values agree without `strcmp`. Strip whitespace, change case, and take slices without changing the original. Interpolation puts values and expressions directly into the result.
+Use `==` to compare strings by content. Here, trimming `"  hello  "` and joining `"hel"` to `"lo"` give you the same string. Changing case or taking a slice leaves the original intact. You can interpolate both values and expressions into a string.
 
-Strings interoperate with C functions that read their bytes. Empty Strings are `NULL`, so respect the C function's null-pointer contract. Strings are immutable; never pass one as a writable destination.
+You can pass a nonempty String to a C function such as `strlen` that only reads the bytes. An empty String is `NULL`, so check whether the function accepts a null pointer. Never pass a String to a function that writes to the buffer.

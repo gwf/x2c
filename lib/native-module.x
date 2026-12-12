@@ -61,8 +61,10 @@ NativeModule NativeModule.load(Path path) {
   return module;
 }
 
-/** Compiles source on a cache miss and loads it. A changed source receives
-    a new image. A previous Func continues to call the earlier image. */
+/** Loads the module, compiling its source on a cache miss. If the source
+    changes, the compiler builds a new image. Existing Func values continue to
+    call the earlier image.
+*/
 NativeModule NativeModule.build(Path source) {
   String stamp = _host_stamp();
   if (!source) raise %(bad-arg (operation "NativeModule.build"));

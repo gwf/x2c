@@ -34,4 +34,4 @@ int seats_left(String plan) => plan == "pro" ? 25 : 2;
 ~}
 ```
 
-Lisp uses the same Vars, Strings, Lists, and other values as compiled x2c. No separate data model or conversion layer stands between them. Bind a typed native function, then pass ordinary values through an editable Lisp policy. Here, each policy is a List, and the evaluator calls `seats_left` in the compiled host program. Change the policy without changing the evaluator.
+Twelve guests arrive and you have two seats left. Do you split the party or turn everyone away? Each rule is a Lisp function stored in a List. Both call the same compiled x2c function, `seats_left`. Lisp and x2c share the same values, so you can pass the plan and guest count directly to either rule.

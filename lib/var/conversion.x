@@ -115,14 +115,13 @@ extern const X2CVarNumericInfo x2c_var_numerics[];
 
 // conversion
 
-/** Converts `value` to a numeric `target`, or returns exact-tag identity.
-    All fifteen numeric families cross through the rules in this module.
-    Integer narrowing keeps low bits, floating-to-integer truncates toward
-    zero with a range check, and floating results follow host conversion.
-    Identity returns the original `Var` and preserves its ownership; a newly
-    boxed wide numeric result belongs to the active `Scope`. Converting a
-    discrete `<nan>`, `<-inf>`, or `<+inf>` value to `<f64>` also returns the
-    original `Var`, preserving its discrete tag.
+/** Converts `value` to a numeric `target` or returns the original value if the
+    tags match. All fifteen numeric families follow these rules. Narrowing an
+    integer keeps the low bits. Floating-to-integer conversion truncates toward
+    zero and checks the range. Floating results follow host conversion rules.
+    An exact tag match preserves ownership. A newly boxed wide result belongs
+    to the active `Scope`. Converting a discrete `<nan>`, `<-inf>`, or `<+inf>`
+    to `<f64>` also returns the original `Var` with its discrete tag intact.
 
     Raises: `<bad-enc>` for invalid `Var` bits, `<void-op>` for `void`,
     `<bad-target>` for an unsupported target, `<no-convert>` for a nonnumeric
@@ -337,9 +336,9 @@ long long Var.signed_from_bits(unsigned long long raw, int bits) {
   return value;
 }
 
-/** Returns a mask containing the low `bits` bits.
-    Zero yields zero and a width at least `unsigned long long` yields
-    `ULLONG_MAX`; `bits` must not be negative.
+/** Returns a mask with the requested number of low bits set. The width `bits`
+    must be nonnegative. Zero returns zero. A width at least as large as that
+    of `unsigned long long` returns `ULLONG_MAX`.
 */
 unsigned long long Var.width_mask(int bits) =>
   bits >= (int) (sizeof(unsigned long long) * CHAR_BIT)

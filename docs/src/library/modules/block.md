@@ -23,10 +23,10 @@ Checked dynamic storage for fixed-width elements.
 | [`Block.pop`](#Block.pop) | Removes the final element of `block` when present. |
 | [`Block.push`](#Block.push) | Appends one copied element; storage and failures follow `Block.append`. |
 | [`Block.reserve`](#Block.reserve) | Ensures `block` can hold at least `minimum` elements. |
-| [`Block.scope`](#Block.scope) | Acquires this Block's scope for explicitly owned contents. |
+| [`Block.scope`](#Block.scope) | Returns this Block's scope for explicitly owned contents. |
 | [`Block.truncate`](#Block.truncate) | Shortens `block` to at most `length` elements. |
 | [`Block.truth`](#Block.truth) | Returns nonzero when `block` contains at least one element. |
-| [`Block.try_pop`](#Block.try_pop) | Removes the final element of `b`, copying it to `out` when present. |
+| [`Block.try_pop`](#Block.try_pop) | Removes the last element of `b` and copies it to `out` if `out` is nonnull. |
 | [`Bytes.append`](#Bytes.append) | Appends `count` elements to `bytes` and returns its current base pointer. |
 | [`Bytes.append_fill`](#Bytes.append_fill) | Appends repeated elements to `bytes` and returns its current base pointer. |
 | [`Bytes.block`](#Bytes.block) | Returns the stable `Block` that owns the live `bytes` base pointer. |
@@ -187,10 +187,10 @@ Source: `lib/block.x`
 
 `Scope Block.scope(Block b)`
 
-Acquires this Block's scope for explicitly owned contents.
-The scope is created lazily beneath the handle's allocation owner.
-The handle and backing storage stay outside it; elements remain bytes
-whose references are never adopted automatically. NULL returns NULL.
+Returns this Block's scope for explicitly owned contents. The first call
+creates the scope under the handle's allocation owner. The handle and
+backing storage stay outside it. The Block stores elements as bytes and
+never adopts their references automatically. NULL returns NULL.
 
 **Raises:** `<alloc-fail>` when creating the scope.
 
@@ -219,10 +219,9 @@ Source: `lib/block.x`
 
 `inline int Block.try_pop(Block b, void *out)`
 
-Removes the final element of `b`, copying it to `out` when present.
-Returns zero for an empty `Block` and leaves `out` unchanged.
-Raises `<bad-arg>` for a null Block. A null
-`out` still removes a present element.
+Removes the last element of `b` and copies it to `out` if `out` is nonnull.
+If `out` is null, the call discards the element. An empty `Block` returns
+zero and leaves `out` unchanged. A null Block raises `<bad-arg>`.
 
 Source: `lib/block.x`
 

@@ -34,7 +34,4 @@ tab: maps
 ~}
 ```
 
-`Map` grows as entries are added, with brackets for reads and updates.
-`Map.getdefault` supplies a fallback without inserting; `Map.try_get`
-distinguishes a missing key from a stored zero. Map traversal order is
-unspecified, so this example sorts the keys before printing their values.
+Are we out of sugar, or did we never stock it? `try_get` distinguishes a stored zero from a missing key. Use `getdefault` when you just want a fallback without inserting a new entry. Map iteration order is unspecified, so we sort the keys before printing the stock list.

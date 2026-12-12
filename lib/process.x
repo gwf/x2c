@@ -137,10 +137,11 @@ static typedef struct Failure { Symbol step, int error; } Failure;
 
 // jobs
 
-/** Returns a `Job` for `command`, a command or pipeline, without starting
-    it. The job captures standard output and passes standard error through.
-    Its first result starts it, waits, and records the run. A `Job`
-    destination calls this converter, so the call is usually left implicit.
+/** Returns a `Job` for a command or pipeline without starting it. The job
+    captures standard output and passes standard error through. Requesting the
+    first result starts the job, waits for it to finish, and records the run.
+    The conversion is usually implicit because a `Job` destination calls this
+    converter.
 
     ```x2c
     ~#include "process.x"
@@ -155,10 +156,10 @@ $region.effect(List.job, %(alloc final));
 $region.effect(Job.var, %(wrap));
 $region.effect(Var.job, %(wrap));
 
-/** Adds each command after the last stage of `job`, reading that stage's
-    output, and returns the job. Each command is a List; a pipeline adds
-    each of its stages. Pass several commands or splice a List of commands
-    with `@commands`. With no commands, returns the unchanged job.
+/** Appends commands to the pipeline and returns the job. Each new stage reads
+    the previous stage's output. A command is a List. If you supply a pipeline,
+    the job adds each of its stages. Pass several commands or splice a List of
+    commands with `@commands`. With no commands, the job is unchanged.
     Raises: `<bad-arg>` for NULL or a job that has started.
 */
 Job Job.pipe(Job job, List @commands) {
@@ -171,15 +172,17 @@ Job Job.pipe(Job job, List @commands) {
 
 // options
 
-/** Sets keyword options on `job` and returns it.
-    Splice an existing Map with `@options`. With no options, the job's
-    launch settings are unchanged.
-    The keys are atoms: `dir` names the working directory, `env` is a `Map`
-    of variables added to the inherited environment, and `input` is a
-    `String` given to the first stage's standard input. `stdout` is
-    `capture`, `inherit`, or a file path and applies to the last stage;
-    `stderr` is `inherit`, `capture`, `stdout` to merge, or a file path and
-    applies to every stage. A key set again replaces its earlier value.
+/** Sets the job's launch options and returns the job. Keys are atoms. You can
+    splice an existing Map with `@options`. Setting a key again replaces its
+    earlier value. With no options, the settings remain unchanged.
+
+    Use `dir` for the working directory and `env` for a `Map` of variables to
+    add to the inherited environment. The first stage reads the `input`
+    `String` as standard input.
+
+    The `stdout` option applies to the last stage. Set it to `capture`,
+    `inherit`, or a file path. The `stderr` option applies to every stage. Set
+    it to `inherit`, `capture`, a file path, or `stdout` to merge the streams.
 
     ```x2c
     ~#include "process.x"
@@ -203,8 +206,8 @@ Job Job.options(Job job, Map @options) {
 
 // running jobs
 
-/** Passes standard output through, waits for `job`, and raises when its
-    status is not zero: `live()` followed by `check()`.
+/** Passes standard output through, waits for the job, and raises on a nonzero
+    status. This is equivalent to calling `live()` followed by `check()`.
     Raises: the causes of `Job.live` and `Job.check`.
 */
 void Job.run(Job job) {
@@ -268,9 +271,10 @@ String Job.errors(Job job) {
   return _text(job.errors_text, job.nul_errors, "Job.errors");
 }
 
-/** Returns the status of `job`, starting it and waiting as needed: the exit
-    status, or 128 plus a signal. A stage that never ran because the start
-    raised reports 127. A status that is not zero is an ordinary result here.
+/** Returns the job's status, starting the job and waiting as needed. The
+    result is the exit status or 128 plus the terminating signal number. A
+    stage that never ran because startup raised an error reports 127. A nonzero
+    status is an ordinary result.
     Raises: the start causes of `Job.start`.
 */
 int Job.status(Job job) {

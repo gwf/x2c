@@ -18,17 +18,17 @@ Linked list with `Var` elements.
 | [`cons`](#cons) | Returns the canonical cons cell for `head` and `tail`. |
 | [`Array.list`](#Array.list) | Returns a new `List` holding the elements of `arr` in order. |
 | [`Array.list_free`](#Array.list_free) | Returns `arr.list()` and frees `arr`. |
-| [`Iter.list`](#Iter.list) | Drains `iter` into a new `List`. |
+| [`Iter.list`](#Iter.list) | Collects the remaining elements of `iter` in a new `List` in iteration order. |
 | [`List.all`](#List.all) | True when every element satisfies `pred` by ordinary `Var` truthiness. |
 | [`List.any`](#List.any) | True when at least one element satisfies `pred` by ordinary `Var` truthiness. |
 | [`List.append`](#List.append) | Returns the concatenation of `a` and `b`. |
 | [`List.array`](#List.array) | Returns a new `Array` holding the elements of `lst` in order. |
 | [`List.concat`](#List.concat) | Returns the concatenation of the List arguments in order. |
 | [`List.contains`](#List.contains) | Reports whether `lst` holds an element `==` to `key`. |
-| [`List.equal`](#List.equal) | Reports equality of canonical chains by exact head and tail identity. |
+| [`List.equal`](#List.equal) | Compares canonical `List`s by exact head bits and tail identity. |
 | [`List.filter`](#List.filter) | Returns the elements `pred` accepts by ordinary `Var` truthiness. |
 | [`List.find`](#List.find) | Returns the first element `pred` accepts by ordinary `Var` truthiness, or `void`. |
-| [`List.foldl`](#List.foldl) | Folds `fn` over the elements of `lst` from the left, starting at `seed`. |
+| [`List.foldl`](#List.foldl) | Folds `fn` over `lst` from left to right, starting at `seed`. |
 | [`List.get`](#List.get) | Looks up an integer index or association key in `list`. |
 | [`List.getindex`](#List.getindex) | Returns `list[index]`, or `void` when out of range. |
 | [`List.getslice`](#List.getslice) | Returns `list[start:stop:step]`. |
@@ -37,16 +37,16 @@ Linked list with `Var` elements.
 | [`List.iter`](#List.iter) | Initializes caller-owned `dest` as a forward iterator over `lst`. |
 | [`List.last`](#List.last) | Returns the last value in `lst`, or `void` when it is empty. |
 | [`List.len`](#List.len) | Returns the number of cells in `lst` in O(n) time. |
-| [`List.map`](#List.map) | Returns a canonical `List` holding `fn` applied front to back. |
-| [`List.map2`](#List.map2) | Maps `fn` over aligned pairs from `a` and `b`, requiring `fn`. |
+| [`List.map`](#List.map) | Applies `fn` to each element in order and returns the results as a canonical `List`. |
+| [`List.map2`](#List.map2) | Applies `fn` to successive pairs of elements from `a` and `b`. |
 | [`List.new`](#List.new) | Returns the List packed from the supplied values and explicit splices. |
-| [`List.repr`](#List.repr) | Returns syntax that can be read back in. |
+| [`List.repr`](#List.repr) | Returns `lst` in a form you can read back in. |
 | [`List.reverse`](#List.reverse) | Returns a canonical `List` with `lst`'s elements reversed. |
 | [`List.sort`](#List.sort) | Returns a copy of `lst` ordered by `Var.compare`. |
 | [`List.sort_by`](#List.sort_by) | Returns a stable sorted copy using `Array.sort_by`'s callback contract. |
 | [`List.sort_with`](#List.sort_with) | Returns a stable sorted copy using `Array.sort_with`'s callback contract. |
-| [`List.str`](#List.str) | Returns the human-readable display spelling. |
-| [`List.tail`](#List.tail) | Returns the last `count` elements of `list`. |
+| [`List.str`](#List.str) | Returns `lst` as text for display, with `String` elements unquoted. |
+| [`List.tail`](#List.tail) | Returns the last `count` elements of `list` without allocating. |
 | [`List.try_next`](#List.try_next) | Writes the next element, advances `cursor`, and returns one. |
 | [`List.unique`](#List.unique) | Returns a copy of `lst` with later duplicates removed. |
 | [`List.zip_with`](#List.zip_with) | Combines aligned values from two `List`s with `fn`. |
@@ -95,10 +95,10 @@ Source: `lib/list/cells.x`
 
 `List Array.list(Array arr)`
 
-Returns a new `List` holding the elements of `arr` in order.
-Cells are built from the end backwards through `cons`, so the result is
-canonical and shares whatever tail it already has in common with another
-`List`. `arr` is neither consumed nor freed.
+Returns a new `List` holding the elements of `arr` in order. Building the
+cells with `cons` from the last element to the first gives a canonical
+result. Any tail common to this result and another `List` is shared. The
+call neither consumes nor frees `arr`.
 
 **Raises:** `<alloc-fail>` while constructing the result.
 
@@ -126,9 +126,9 @@ Source: `lib/list/building.x`
 
 `meta native List Iter.list(Iter iter)`
 
-Drains `iter` into a new `List`.
-The iterator is consumed to exhaustion, so this is meaningful once and
-never returns for an infinite source. Elements appear in iteration order.
+Collects the remaining elements of `iter` in a new `List` in iteration
+order. The call exhausts the iterator, so you can collect its elements only
+once. The call never returns for an infinite source.
 
 **Raises:** whatever the iterator's source raises, or `<alloc-fail>` while
 constructing the result.
@@ -185,10 +185,10 @@ Source: `lib/list/building.x`
 
 `Array List.array(List lst)`
 
-Returns a new `Array` holding the elements of `lst` in order.
-The `Array` is a fresh mutable container the caller owns and should free;
-the elements are shared, since they are only `Var`s. Convert when you need
-indexed access or in-place mutation.
+Returns a new `Array` holding the elements of `lst` in order. Use the
+`Array` for indexed access or in-place mutation. You own the new container
+and should free it. Only the `Var` values are copied, so the elements
+remain shared.
 
 **Raises:** `<alloc-fail>` or `<size-limit>` while constructing the result.
 The partial result is freed.
@@ -225,13 +225,13 @@ Source: `lib/list/traversal.x`
 
 `int List.equal(List a, List b)`
 
-Reports equality of canonical chains by exact head and tail identity.
-It matches `List.hash`, so the same elements decide it: content for a
-small number, `Symbol`, `Atom`, canonical `String`, or nested `List`, and
-identity for a wide number boxed in a `Scope`, an `Array`, or a `Map`.
-Two `List`s built from one `long` value hold two boxes and are unequal,
-while `List.compare` reads the values and calls them equal. Use
-`List.compare` where content has to decide.
+Compares canonical `List`s by exact head bits and tail identity. The rules
+match `List.hash`. Small numbers, `Symbol`s, `Atom`s, canonical `String`s,
+and nested `List`s compare by content. Wide numbers boxed in a `Scope`,
+`Array`s, and `Map`s compare by identity. Two `List`s built by boxing the
+same `long` separately are unequal because the boxes differ. Use
+`List.compare` to compare their contents. It compares the numeric values
+and reports equality.
 
 Source: `lib/list/cells.x`
 
@@ -269,15 +269,14 @@ Source: `lib/list/transformations.x`
 
 `Var List.foldl(List lst, Var seed, Func fn)`
 
-Folds `fn` over the elements of `lst` from the left, starting at `seed`.
-`fn` receives the accumulator and then the next element, and returns the
-next accumulator. A `void` seed means "no seed": the first element becomes
-the initial accumulator and the fold starts at the second, and folding
-`nil` that way returns `void`. Empty input and a singleton with a `void`
-seed do not invoke `fn`. A null `fn` raises `<bad-arg>` when combining
-an element with the accumulator.
-
-Any cause raised by `fn` propagates.
+Folds `fn` over `lst` from left to right, starting at `seed`.
+Each call to `fn` takes the accumulator and the next element, in that
+order, and returns the new accumulator. With a `void` seed, the first
+element becomes the accumulator and the fold starts at the second element.
+In that case, folding `nil` returns `void`.
+Empty input requires no call to `fn`. With a `void` seed, a single element
+also requires no call. A null `fn` raises `<bad-arg>` when combining an
+element with the accumulator. Any cause raised by `fn` propagates.
 
 Source: `lib/list/transformations.x`
 
@@ -287,9 +286,10 @@ Source: `lib/list/transformations.x`
 `Var List.get(List list, Var key)`
 
 Looks up an integer index or association key in `list`.
-Integer keys use `List.getindex`, including negative indexes; every other
-key uses `List.assoc`. Either absent form returns `void`, as does an
-integer key outside the `int` index domain, which no `List` can reach.
+For integers, including negative indexes, the lookup uses `List.getindex`.
+For all other keys it uses `List.assoc`. A failed lookup returns `void`. An
+integer outside the `int` range also returns `void` because no `List` can
+have such an index.
 
 Source: `lib/list/traversal.x`
 
@@ -330,9 +330,9 @@ Source: `lib/list/traversal.x`
 `meta native Self List.head(Self list, unsigned count)`
 
 Returns the first `count` elements of `list`.
-When `count` reaches or exceeds the length, `list` itself comes back, the
-same pointer. `List`s are immutable, so sharing it is safe. Otherwise fresh
-canonical cells are built for the prefix.
+If `count` is at least the length of `list`, the result is the original
+pointer. Sharing is safe because `List`s are immutable. A shorter prefix
+uses fresh canonical cells.
 
 **Raises:** `<alloc-fail>` or `<size-limit>` while constructing that prefix.
 
@@ -386,11 +386,12 @@ Source: `lib/list/traversal.x`
 
 `List List.map(List lst, Func fn)`
 
-Returns a canonical `List` holding `fn` applied front to back.
-Elements are passed as values, and mapping `nil` gives `nil` without
-invoking or checking `fn`. A null `fn` on nonempty input raises
-`<bad-arg>`, and a callback result of `void` raises `<void-op>` when the
-result `List` is built.
+Applies `fn` to each element in order and returns the results as a
+canonical `List`.
+Each call passes the element by value. Mapping `nil` returns `nil` without
+checking or calling `fn`. A null `fn` on nonempty input raises `<bad-arg>`.
+If the callback returns `void`, constructing the result `List` raises
+`<void-op>`.
 
 **Raises:** those causes, whatever `Func.apply` or `fn` raises, or
 `<alloc-fail>` or `<size-limit>` while constructing the result.
@@ -402,11 +403,11 @@ Source: `lib/list/transformations.x`
 
 `List List.map2(List a, List b, Func fn)`
 
-Maps `fn` over aligned pairs from `a` and `b`, requiring `fn`.
-The shorter input determines the result length, and an empty input does
-not inspect the callback. `fn` receives the left and right values and is
-invoked front to back. A null `fn` raises `<bad-arg>` from `Func.apply`
-when the first pair forms.
+Applies `fn` to successive pairs of elements from `a` and `b`.
+Each call passes the element from `a` first and the element from `b`
+second. The result is as long as the shorter input. If either input is
+empty, `List.map2` skips the callback check. Otherwise, a null `fn` raises
+`<bad-arg>` from `Func.apply` on the first pair.
 
 **Raises:** whatever `Func.apply`, `fn`, or result canonicalization raises.
 
@@ -428,13 +429,11 @@ Source: `lib/list/cells.x`
 
 `String List.repr(List lst)`
 
-Returns syntax that can be read back in.
-This is the `%(...)` spelling of the same data. Elements are rendered with
-their own `repr`, so `String`s come back quoted and `Atom`s print as bare
-names, and `nil` renders as `()`. Long nested structure wraps at about 80
-columns. The canonical result follows the active `String` pool chain, may
-already be owned by an ancestor, and remains live until that owner is
-released.
+Returns `lst` in a form you can read back in.
+The `%(...)` syntax uses each element's `repr`. `String`s appear in quotes,
+`Atom`s as bare names, and `nil` as `()`. Long nested lists wrap at about
+80 columns. The canonical result belongs to the active `String` pool or one
+of its ancestors and remains valid until that pool is released.
 
 **Raises:** `<alloc-fail>` or `<size-limit>` while constructing the result.
 
@@ -476,12 +475,12 @@ Source: `lib/list/transformations.x`
 `Self List.sort_by(Self lst, Func key)`
 
 Returns a stable sorted copy using `Array.sort_by`'s callback contract.
-The key runs once per element in input order; an empty List invokes none.
-The input List is unchanged.
+Calls `key` once per element in input order and skips the callback for
+empty input. The input List is unchanged.
 
-**Raises:** allocation and the key's ordinary
-causes during key extraction. Key comparisons follow `Array.sort_by`'s
-libc `qsort` exception for nonlocal exits.
+**Raises:** allocation and the key's
+ordinary causes during key extraction. Key comparisons follow
+`Array.sort_by`'s libc `qsort` exception for nonlocal exits.
 
 Source: `lib/list/transformations.x`
 
@@ -503,13 +502,12 @@ Source: `lib/list/transformations.x`
 
 `String List.str(List lst)`
 
-Returns the human-readable display spelling.
-Elements are rendered with their own `str`, so a `String` element appears
-unquoted. The writer pads inside parentheses and breaks nested structure
-across lines at about 80 columns. Nil renders as `()`. The canonical
-result follows the active `String` pool chain, may already be owned by an
-ancestor, and remains live until its owning pool is released. Use
-`List.repr` when the text has to read back in.
+Returns `lst` as text for display, with `String` elements unquoted.
+Each element appears in its `str` form. The writer adds spaces inside
+parentheses and wraps nested lists at about 80 columns. Nil renders as
+`()`. The canonical result belongs to the active `String` pool or one of
+its ancestors and remains valid until that pool is released. Use
+`List.repr` if you need to read the text back in.
 
 **Raises:** `<alloc-fail>` or `<size-limit>` while constructing the result.
 
@@ -520,9 +518,9 @@ Source: `lib/list/rendering.x`
 
 `meta native Self List.tail(Self list, unsigned count)`
 
-Returns the last `count` elements of `list`.
-The result is an existing tail of `list`, so nothing is allocated. When
-`count` reaches or exceeds the length, the whole `list` comes back.
+Returns the last `count` elements of `list` without allocating.
+The result is an existing tail of `list`. If `count` is at least the length
+of `list`, the result is `list` itself.
 
 Source: `lib/list/traversal.x`
 
@@ -604,7 +602,7 @@ Source: `lib/list/building.x`
 | [`List.cons_in`](#List.cons_in) | Returns the canonical cell for `head` and `tail` in `pool`'s chain. |
 | [`List.flatten`](#List.flatten) | Flattens one level of nested `List`s into a canonical result. |
 | [`List.flatten_all`](#List.flatten_all) | Recursively flattens every nested `List` into a canonical result. |
-| [`List.hash`](#List.hash) | Returns the stable hash of `List`'s exact head bits and tail identity. |
+| [`List.hash`](#List.hash) | Returns a stable hash of the exact head bits and tail identity of a `List`. |
 | [`List.list_n`](#List.list_n) | Builds a `List` from exactly `element_count` `Var` arguments. |
 | [`List.nth_cdr`](#List.nth_cdr) | Returns the shared tail beginning `n` cells in. |
 | [`List.promote`](#List.promote) | Moves `lst` out of the innermost interning pool into its parent. |
@@ -612,7 +610,7 @@ Source: `lib/list/building.x`
 | [`List.subseq`](#List.subseq) | Returns every `step`th element from `start` up to exclusive `stop`. |
 | [`List.unpack_n`](#List.unpack_n) | Writes at most `destination_count` elements through `List` pointers. |
 | [`List.unpack_vars_n`](#List.unpack_vars_n) | Writes at most `destination_count` elements through `Var` pointers. |
-| [`List.write_repr`](#List.write_repr) | Appends the re-readable spelling to the existing output. |
+| [`List.write_repr`](#List.write_repr) | Appends the `List.repr` form of `lst` to `out`. |
 | [`List.write_str`](#List.write_str) | Appends the display form using each element's `write_str`. |
 | [`Var.caar`](#Var.caar) | Applies the `caar` selector chain to `Var`. |
 | [`Var.caddr`](#Var.caddr) | Applies the `caddr` selector chain to `Var`. |
@@ -731,11 +729,11 @@ Source: `lib/list/cells.x`
 
 `List List.cons_in(Pool pool, Var head, List tail)`
 
-Returns the canonical cell for `head` and `tail` in `pool`'s chain.
-An ancestor hit keeps that ancestor's ownership; a miss is owned by `pool`.
-A null pool or `void` head returns `nil` without allocating. Any
-pool-managed graph reachable through `head` or `tail` is borrowed and must
-remain live for at least as long as the result.
+Returns the canonical cell for `head` and `tail` in `pool`'s chain. If an
+ancestor pool already owns the cell, it retains ownership. A new cell
+belongs to `pool`. A null pool or `void` head returns `nil` without
+allocating. Any pool-managed graph reachable through `head` or `tail` is
+borrowed and must remain live at least as long as the result.
 
 **Raises:** `<alloc-fail>`, `<size-limit>`, or `<invariant>` while installing a
 new cell.
@@ -772,14 +770,14 @@ Source: `lib/list/transformations.x`
 
 `meta native unsigned List.hash(List lst)`
 
-Returns the stable hash of `List`'s exact head bits and tail identity.
-This is a constant-time hash of one cell, which canonical cells make
-sound. It reaches an element's content only when the `Var` word holds it:
-a small number, a `Symbol`, an `Atom`, a canonical `String`, or a nested
-`List`. An element the word points at hashes by identity, so a wide
-number boxed in a `Scope`, an `Array`, or a `Map` gives two equal-looking
-`List`s two hashes. Mutating an object referenced by the head does not
-change this hash.
+Returns a stable hash of the exact head bits and tail identity of a `List`.
+Because cells are canonical, only one cell needs hashing. This takes
+constant time. The head contributes the bits of a single `Var`. The hash
+reflects content for a small number, a `Symbol`, an `Atom`, a canonical
+`String`, or a nested `List`. For a wide number boxed in a `Scope`, an
+`Array`, or a `Map`, the hash reflects object identity. Two `List`s that
+look alike can therefore have different hashes. Mutating an object
+referenced by the head leaves the hash unchanged.
 
 Source: `lib/list/cells.x`
 
@@ -897,7 +895,7 @@ Source: `lib/list/traversal.x`
 
 `Buffer List.write_repr(List lst, Buffer out)`
 
-Appends the re-readable spelling to the existing output.
+Appends the `List.repr` form of `lst` to `out`.
 
 Source: `lib/list/rendering.x`
 
@@ -1011,17 +1009,17 @@ Source: `lib/list/cells.x`
 
 | Type | Kind | Summary |
 | --- | --- | --- |
-| [`List`](#List) | struct | Names an immutable canonical cons cell, or `nil` as NULL. |
+| [`List`](#List) | struct | A pointer to an immutable canonical cons cell, or NULL for `nil`. |
 
 <a id="List"></a>
 ### List
 
 `typedef struct List { Var car; struct List *cdr; } *List`
 
-Names an immutable canonical cons cell, or `nil` as NULL.
-A nonnull cell is borrowed from the pool that owns its exact car and tail
-identity; callers neither mutate nor free it. The car is never `void`, and
-the tail is `nil` or another live canonical `List`.
+A pointer to an immutable canonical cons cell, or NULL for `nil`. A nonnull
+cell is borrowed from the pool that owns that exact car and tail identity.
+Never modify or free the cell. The car is never `void`. The tail is `nil`
+or another live canonical `List`.
 
 Source: `lib/list/list.x`
 

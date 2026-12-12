@@ -30,14 +30,14 @@ List cons(Var head, List tail) {
 
 // identity
 
-/** Returns the stable hash of `List`'s exact head bits and tail identity.
-    This is a constant-time hash of one cell, which canonical cells make
-    sound. It reaches an element's content only when the `Var` word holds it:
-    a small number, a `Symbol`, an `Atom`, a canonical `String`, or a nested
-    `List`. An element the word points at hashes by identity, so a wide
-    number boxed in a `Scope`, an `Array`, or a `Map` gives two equal-looking
-    `List`s two hashes. Mutating an object referenced by the head does not
-    change this hash.
+/** Returns a stable hash of the exact head bits and tail identity of a `List`.
+    Because cells are canonical, only one cell needs hashing. This takes
+    constant time. The head contributes the bits of a single `Var`. The hash
+    reflects content for a small number, a `Symbol`, an `Atom`, a canonical
+    `String`, or a nested `List`. For a wide number boxed in a `Scope`, an
+    `Array`, or a `Map`, the hash reflects object identity. Two `List`s that
+    look alike can therefore have different hashes. Mutating an object
+    referenced by the head leaves the hash unchanged.
 */
 meta native unsigned List.hash(List lst) {
   if (!lst) return 0;
@@ -63,13 +63,13 @@ meta native int List.compare(List a, List b) {
   return a ? 1 : -1;
 }
 
-/** Reports equality of canonical chains by exact head and tail identity.
-    It matches `List.hash`, so the same elements decide it: content for a
-    small number, `Symbol`, `Atom`, canonical `String`, or nested `List`, and
-    identity for a wide number boxed in a `Scope`, an `Array`, or a `Map`.
-    Two `List`s built from one `long` value hold two boxes and are unequal,
-    while `List.compare` reads the values and calls them equal. Use
-    `List.compare` where content has to decide.
+/** Compares canonical `List`s by exact head bits and tail identity. The rules
+    match `List.hash`. Small numbers, `Symbol`s, `Atom`s, canonical `String`s,
+    and nested `List`s compare by content. Wide numbers boxed in a `Scope`,
+    `Array`s, and `Map`s compare by identity. Two `List`s built by boxing the
+    same `long` separately are unequal because the boxes differ. Use
+    `List.compare` to compare their contents. It compares the numeric values
+    and reports equality.
 */
 int List.equal(List a, List b) {
   if ((void *) a == (void *) b) return 1;

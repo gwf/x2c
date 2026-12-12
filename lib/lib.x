@@ -44,10 +44,10 @@ void DisjointSet.drop(DisjointSet set) {
   xfree(set.size);
 }
 
-/** Merges the components containing `a` and `b` by size.
-    `set` must be live and both elements must be in range. The larger
-    component's root wins unless the sizes tie, when the root of `a` wins.
-    Merging an existing component is a no-op.
+/** Merges the components containing `a` and `b` by size. The set must be live
+    and both elements must be in range. The merged component keeps the larger
+    component's root. If the sizes are equal, it keeps the root of `a`. If both
+    elements already belong to the same component, nothing changes.
 */
 void DisjointSet.union(DisjointSet set, int a, int b) {
   int a_root = set.find(a), b_root = set.find(b);

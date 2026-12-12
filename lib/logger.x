@@ -174,9 +174,9 @@ $logger.global(fatal, log_fatal, <fatal>);
 
 // level filtering
 
-/** Reports whether an event would reach at least one sink.
-    A category names an event rather than filtering it. A NULL category, no
-    sinks, `<off>`, an invalid level, or a filtered level returns zero.
+/** Reports whether at least one sink would receive the event. A category
+    identifies the event and has no filtering role. The call returns zero for a
+    NULL category, no sinks, `<off>`, an invalid level, or a filtered level.
     Raises: `<bad-arg>` for a NULL `Logger`.
 */
 synchronized

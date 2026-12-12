@@ -12,10 +12,11 @@ information.
 | Linux with glibc 2.38 or later | x86_64, aarch64 | release or source |
 | Windows through WSL2 | as for Linux | release or source |
 
-Ubuntu 24.04 and Debian 13 meet the Linux requirement. Every route needs a
-C compiler named `cc`: clang 15 or later, or gcc. On macOS,
-`xcode-select --install` provides one. Native executables and archives run
-only on the platform and architecture that built them.
+Ubuntu 24.04 and Debian 13 meet the Linux requirement. For either
+installation method, you need a C compiler named `cc` (Clang 15 or later, or
+GCC). On macOS, `xcode-select --install` provides one. Native executables
+and archives are specific to the platform and architecture on which you
+build them.
 
 ## Install a release
 
@@ -28,12 +29,15 @@ export PATH="$HOME/.local/x2c/bin:$PATH"
 x2c --version
 ```
 
-Add the `export` line to your shell startup file to keep `x2c` on `PATH`.
-`X2C_PREFIX` or `--prefix <dir>` chooses another prefix, and `--version <n>`
-pins a release; pass options to the script with `sh -s --`. The current
-version comes from `https://x2c-lang.dev/x2c-version.txt`. Releases publish
-the compiler for macOS on arm64 and x86_64 and for Linux on x86_64 and
-aarch64, and every release's downloads stay available.
+To keep `x2c` on your `PATH`, add the `export` line to your shell startup
+file. To install elsewhere, set `X2C_PREFIX` or pass `--prefix <dir>` to the
+installer.
+
+By default the installer reads the current version from
+`https://x2c-lang.dev/x2c-version.txt`. To select a particular release, use
+`--version <n>`. Pass options to the script with `sh -s --`. Downloads for
+earlier releases remain available for all the macOS and Linux architectures
+listed above.
 
 After an official installation, check for and install compiler updates with:
 
@@ -42,20 +46,21 @@ x2c update --check
 x2c update
 ```
 
-The update uses the invoked compiler's installation and recorded release
-source, including a custom prefix. `X2C_HOME` does not redirect it. An ordinary
-update never downgrades; `x2c update --version <n>` explicitly selects a
-version; an explicit version also permits reinstallation. An ordinary update
-to an equal version needs no download. Checking does not change files.
-See [compiler updates](../reference/cli.md#compiler-updates) for compatibility
-and recovery behavior.
+The copy of `x2c` you run determines which installation gets updated. The
+updater uses that installation's recorded release source and prefix, even if
+you set `X2C_HOME` to another directory.
 
-The installer can also be run again. An older installation without recorded
-origin needs one installer run with `--replace-origin` before `x2c update`
-can manage it. A source installation also requires `--replace-origin` to
-convert it to a release.
-Do not use that option to update a personal compiler from a local checkout;
-use `make install` there instead.
+Checking for updates leaves your files alone. An ordinary update never
+downgrades the compiler and skips the download if the versions match. To
+reinstall a release or select an older one, use `x2c update --version <n>`.
+See [compiler updates](../reference/cli.md#compiler-updates) for
+compatibility and recovery instructions.
+
+You can also rerun the installer. If an older installation has no record of
+its origin, run the installer once with `--replace-origin` before using `x2c
+update`. Use that option for a source installation only if you want to
+switch to releases. To keep using your own source, run `make install` in
+your checkout.
 
 To uninstall, remove the prefix directory and the `export` line from your
 shell startup file. Removing the prefix also removes the packages installed
@@ -100,12 +105,12 @@ It does not fetch Git changes. `PREFIX=/another/path` selects a different
 destination. The installation records its source directory; `x2c update`
 shows the corresponding Make command instead of replacing it with a release.
 
-The install command builds the compiler and its commands, then installs the
-compiler, the shipped commands under `libexec/x2c/`, and the matching
-runtime, headers, compiler prelude, runtime Lisp assets, unit interfaces
-written by the installed compiler, runnable examples, an empty package
-directory, and license. [Building the compiler](../internals/building.md)
-describes the build in detail.
+The installer builds the compiler and its commands. It puts the commands in
+`libexec/x2c/` and installs the matching runtime, headers, compiler prelude,
+and Lisp files. The installation also includes unit interfaces written by
+the installed compiler, runnable examples, an empty package directory, and
+the license. See [Building the compiler](../internals/building.md) for
+details.
 
 ## Next steps
 
@@ -159,13 +164,15 @@ x2c build -g -O0 src/main.x -o hello
 lldb ./hello
 ```
 
-Source mapping is on by default. On macOS the build also produces `hello.dSYM`;
-move that directory with the executable. The build removes generated objects;
-pass `--build-dir` to keep and reuse them. Bare `--save-temps` uses
-`.x2c-build` for retained files. `--debug` enables compiler logging, not native
-debug information. [Source mapping](../reference/cli.md#source-mapping) gives
-the location rules. To use a C library through a package, see
-[packages](packages.md).
+Source mapping is on by default. On macOS, keep the generated `hello.dSYM`
+directory with the executable if you move it. The build normally removes
+intermediate objects. Use `--build-dir` to keep and reuse them, or
+`--save-temps` alone to keep them in `.x2c-build`.
+
+Use `-g` for native debug information. The `--debug` flag turns on compiler
+logging. See [Source mapping](../reference/cli.md#source-mapping) for the
+location rules and [packages](packages.md) for instructions on using a C
+library.
 
 ## Set up an editor
 
@@ -196,14 +203,16 @@ An installed prefix and a source checkout share one layout, the x2c home:
 <home>/licenses/         license files (installed prefix)
 ```
 
-The compiler finds its home by walking up from its own executable, then from
-the current directory, to the nearest directory holding `include/` and
-`etc/compiler-prelude.x`. `X2C_HOME` sets the home explicitly and takes
-precedence.
-`x2c env` prints the resolved home, layout, package roots, and host tools;
-`x2c env home` prints one value. Every `import` searches `<home>/packages`
-after the explicit `--package-dir` and manifest directories, so a package
-placed there needs no build flags.
+If you set `X2C_HOME`, the compiler uses that directory. Otherwise it
+searches upward from its executable for the nearest directory containing
+both `include/` and `etc/compiler-prelude.x`. If that search fails, it
+repeats the search from the current directory.
+
+Run `x2c env home` to see which directory the compiler selected. Run `x2c
+env` to see the layout, package roots, and host tools as well. An `import`
+searches the explicit `--package-dir` and manifest directories before
+`<home>/packages`. You need no extra build flags for a package in that last
+directory.
 
 ## Compile C against the x2c runtime
 
@@ -258,17 +267,18 @@ may contain spaces. Quote the compiler path when invoking it:
 "/path with spaces/x2c/bin/x2c" build src/main.x -o hello
 ```
 
-A source upgrade stages a complete payload, replaces files owned by the
-previous installation, and removes obsolete owned files using its inventory.
-It leaves unrelated files alone and does not overwrite an unrelated file
-with the same name. Publication replaces individual files.
+Before you upgrade, make sure no one is compiling against the installation.
+Keep `.x2c-install-manifest` and `.x2c-install-origin` in the prefix. The
+first records which files the installer owns. The second records where the
+installation came from.
 
-A release upgrade replaces the complete compiler tree and moves its packages
-into the new tree. It refuses unrelated files outside `packages/` instead of
-deleting them. Both routes require an idle prefix: do not install while
-programs are compiling against it. Keep `.x2c-install-manifest` and
-`.x2c-install-origin` with the prefix; they record payload ownership and
-installation origin respectively.
+A source upgrade prepares the complete installation, then replaces files one
+at a time. It removes obsolete files listed in the old inventory and leaves
+unrelated files alone, even if a new file would have the same name.
+
+A release upgrade replaces the whole compiler tree and moves the packages
+into the new tree. If the installer finds unrelated files outside
+`packages/`, it refuses the upgrade.
 
 For a packaging staging directory, use `DESTDIR` with the intended prefix:
 
@@ -314,18 +324,21 @@ Native Windows is not supported.
 
 ## Developer workflow
 
-The `main` branch holds released source, and release tags mark published
-versions. The `dev` branch holds current development. A source checkout is
-the development install. After
-`make build-safe` and `make commands`, the checkout is a complete home with
-its own `packages/` directory, and `./x2c` runs the checkout's compiler with
-its commands. `bin/x2c` starts as the bootstrap compiler, so run
-`make build-install` before putting `bin/` on `PATH`. It links `bin/x2c` to a
-copy of the current compiler and copies its shipped commands into
-`libexec/x2c/`. A compiler in the checkout's `bin/` links
-`builds/0/libx2c.a`, the runtime built with the headers in `include/x2c`.
-Select the checkout for one shell with `PATH`, or for one command with
-`X2C_HOME`:
+Use `main` for released source, a release tag for a particular version, or
+`dev` for current development.
+
+After `make build-safe` and `make commands`, the checkout is a complete x2c
+home with its own `packages/` directory. Run `./x2c` to use the compiler and
+commands you just built.
+
+Initially `bin/x2c` is the bootstrap compiler. Before putting `bin/` on your
+`PATH`, run `make build-install`. This links `bin/x2c` to a copy of the
+current compiler and copies the shipped commands into `libexec/x2c/`. A
+compiler in the checkout's `bin/` links against `builds/0/libx2c.a`, the
+runtime built with the headers in `include/x2c`.
+
+Use `PATH` to select the checkout for a shell session or `X2C_HOME` to
+select it for one command.
 
 ```sh
 export PATH="$HOME/src/x2c/bin:$PATH"

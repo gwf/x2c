@@ -27,10 +27,10 @@ static keyword loop $private.loop;
 
 #include "native-scalar-types.x"
 
-/** Represents one isolated embedded `Lisp` session.
-    Create it with `Lisp.new` or `Lisp.kernel` and end it with
-    `Lisp.destroy`. The module header describes its owned and borrowed state.
-    A session is mutable and requires caller serialization.
+/** Represents one isolated embedded `Lisp` session. Create a session with
+    `Lisp.new` or `Lisp.kernel` and end it with `Lisp.destroy`. A session is
+    mutable. Callers must serialize access to it. See the module header for
+    details of the state each session owns or borrows.
 */
 typedef struct Lisp *Lisp;
 

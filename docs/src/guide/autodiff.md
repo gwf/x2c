@@ -11,15 +11,15 @@ The `autodiff` package differentiates ordinary `double` code four ways:
 - `autodiff.x` records a runtime tape for code that the decorators cannot
   transform.
 
-The package implements all four in x2c using macros, a runtime unit,
-protocols, and decorators. The compiler has no derivative support of its own.
-The macros are in `autodiff-macros.x` and the runtime tape is in
-`autodiff.x`. Both files belong to the optional `autodiff` package in
-`packages/autodiff`, which has no native dependency. Install it with
-`x2c install autodiff`. `import "autodiff";` gives a unit the macros and the
-runtime tape, because the package's `autodiff.x` includes its macro module.
-A unit can also include that module directly by its path; the listings below
-write the short name. The
+Install the optional package with `x2c install autodiff`. All four methods
+use ordinary x2c macros, protocols, decorators, and runtime code. The
+compiler has no built-in support for differentiation. The package in
+`packages/autodiff` has no native dependency.
+
+The runtime unit, `autodiff.x`, includes `autodiff-macros.x`. A single
+`import "autodiff";` therefore gives you both the macros and the runtime
+tape. You can also include the macro module directly by path. The examples
+below use its short name. The
 package's [README](https://github.com/gwf/x2c/blob/main/packages/autodiff/README.md)
 lists its files and checks.
 For other specialized capabilities, see [Advanced Topics](../library/advanced-topics.md).
@@ -61,14 +61,16 @@ invocation. Each instantiation adopts `protocol Var`, so `+ - * /`, unary
 operand converts through the generated converter, so `2.0 * x` and
 `x > 1.0` read as they would on scalars.
 
-Each depth of nesting is a distinct C type. A derivative taken inside a
-function that is itself being differentiated must use the next type in
-the family; mixing a `Dual` into a `Dual2` expression is a type error.
-That is a weaker guarantee than tagged perturbations give a dynamically
-typed implementation: the types make an inner and an outer perturbation
-distinct only when the author instantiates one type per level, and a
-nested derivative written with a single `Dual` type exhibits the classic
-perturbation confusion silently.
+Use a different C type for each level of differentiation. If you
+differentiate a function that already takes a derivative, use the next type
+in the family for the inner derivative.
+
+Mixing `Dual` and `Dual2` in one expression is a type error. But if you use
+`Dual` at both levels, the compiler cannot distinguish the inner
+perturbation from the outer one. You can get a wrong result without a
+diagnostic. This problem is called *perturbation confusion*. A dynamically
+typed implementation that tags each perturbation can distinguish the two
+even when they have the same type.
 
 ## Forward mode by transformation
 
@@ -157,16 +159,20 @@ int main(void) {
 }
 ```
 
-The forward sweep runs the original statements. Every assignment first
-pushes the value it overwrites. An `if` records which branch ran when
-either arm has statements to execute on ordinary reverse replay. Each loop
-iteration ends by pushing an exit code: zero when the body completed,
-or the code of the `break` or `continue` that left it. A `return` pushes
-its own code and jumps to the reverse sweep. The reverse sweep pops in
-mirror order, restoring each overwritten value before accumulating the
-adjoints of the assignment that produced it, so every partial derivative
-is evaluated at the values the forward sweep saw. There is no renaming
-into single-assignment form; restoring values makes it unnecessary.
+The forward sweep runs the original statements and records what the reverse
+sweep will need. Before each assignment, it pushes the old value onto the
+tape. If either arm of an `if` has statements to replay in reverse, it
+records which arm ran.
+
+Each loop iteration ends by pushing an exit code. Zero means the loop body
+ran to completion. A `break` or `continue` has its own code. A `return`
+pushes its code and jumps to the reverse sweep.
+
+The reverse sweep pops these records in reverse order. Before accumulating
+the adjoints for each assignment, it restores the value the assignment
+overwrote. Each partial derivative is then evaluated at the same values as
+in the forward sweep. Restoring the values avoids the need to rename
+variables into single-assignment form.
 
 For every exit, the statements that ran before it are known at compile
 time, and the transformation generates the reverse of exactly that prefix. A loop's
@@ -184,15 +190,20 @@ each produces several items.
 
 ## Checkpointing
 
-A recorded loop stores every overwritten value for every iteration, so tape
-memory grows with the trip count. `$ad.checkpoint(K)` is `$ad.reverse()`
-with every loop run twice instead: the forward sweep runs the loop without
-recording and pushes a snapshot of the variables the loop assigns once
-every `K` iterations; the reverse sweep restores each block from its
-snapshot, replays it with recording, and reverses the replay. Tape memory
-is one block's tape plus one snapshot per block, so it still grows with
-the trip count, divided by `K`. `break` and `continue` replay exactly as
-before; a checkpointed loop cannot contain `return`.
+With `$ad.reverse()`, the tape holds every value overwritten in every
+iteration. For a long loop, you can trade a second run of the loop for a
+smaller tape.
+
+`$ad.checkpoint(K)` divides each loop into blocks of `K` iterations. Once
+per block the forward sweep saves a snapshot of the variables the loop
+assigns. It skips the usual recording. During the reverse sweep it restores
+each snapshot, replays the block with recording enabled, then reverses that
+replay.
+
+Only one block's tape is needed at a time. Snapshot storage still grows with
+the number of iterations, at one snapshot per `K` iterations. The replay
+preserves `break` and `continue`. A checkpointed loop cannot contain
+`return`.
 
 <!-- ignore: the macros need the autodiff package source path. -->
 ```x2c,ignore
@@ -334,18 +345,18 @@ and early `return`. Two-level checkpointing is the simplest member of the
 family that Griewank (1992) made logarithmic and that Siskind and
 Pearlmutter (2018) freed from user annotation.
 
-Perturbation confusion is the failure analyzed by Siskind and Pearlmutter
-(2005) and, for higher-order functions, by Manzyuk et al. (2019). The dual
-family here does not tag perturbations; it offers one distinct type per
-nesting level and relies on the author to use them, as described above.
-The runtime tape records closures that push adjoints to their operands,
-which is a Wengert tape with a closure in place of an opcode; it is in
-the spirit of, but not the same construction as, the backpropagators of
-Pearlmutter and Siskind (2008), which are returned functions composed
-without any tape. What that line of work adds beyond this chapter,
-first-class derivative operators applied to arbitrary closures with the
-overhead removed by program analysis, is a compiler feature rather than a
-macro and is not attempted here.
+Siskind and Pearlmutter (2005) analyzed perturbation confusion. Manzyuk et
+al. (2019) studied it for higher-order functions. The dual numbers in this
+package have no perturbation tags. You must use a distinct type at each
+nesting level.
+
+The runtime uses a Wengert tape. In place of an opcode, each entry holds a
+closure that propagates an adjoint to its operands. Pearlmutter and Siskind
+(2008) instead return backpropagator functions that compose without a tape.
+
+That work also treats derivative operators as first-class values that can
+apply to arbitrary closures. Removing the overhead by program analysis
+requires compiler support and is outside the scope of these macros.
 
 - R. E. Wengert. A simple automatic derivative evaluation program.
   *Communications of the ACM* 7(8), 1964.

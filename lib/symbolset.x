@@ -105,10 +105,10 @@ Iter SymbolSet.iter(SymbolSet x, Iter dest) =>
 /** Returns the number of `Symbol`s in `set`, or zero for a null set. */
 size_t SymbolSet.len(SymbolSet x) => x ? _u32(x, 4) : 0;
 
-/** Returns the bytes of a `SymbolSet` holding `symbols` in order, in a new
-    byte `Block` owned by the active `Scope`. The compiler emits them for each
-    `%<...>` literal. Members must be distinct: the table search does not
-    end for a repeated `Symbol`.
+/** Encodes `symbols` in order as a `SymbolSet` in a new byte `Block`.
+    The active `Scope` owns the block. The compiler emits these bytes for each
+    `%<...>` literal. Supply distinct members. If a `Symbol` occurs twice, the
+    table search never terminates.
 */
 Block SymbolSet.encode(Array symbols) {
   Hash h = _hash(symbols);

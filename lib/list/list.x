@@ -20,10 +20,10 @@
 #include "common.x"
 #include "var/var.x"
 
-/** Names an immutable canonical cons cell, or `nil` as NULL.
-    A nonnull cell is borrowed from the pool that owns its exact car and tail
-    identity; callers neither mutate nor free it. The car is never `void`, and
-    the tail is `nil` or another live canonical `List`.
+/** A pointer to an immutable canonical cons cell, or NULL for `nil`. A nonnull
+    cell is borrowed from the pool that owns that exact car and tail identity.
+    Never modify or free the cell. The car is never `void`. The tail is `nil`
+    or another live canonical `List`.
 */
 typedef struct List {
   Var car;
@@ -33,11 +33,11 @@ typedef struct List {
 /* Builds a canonical cell in the given pool without changing the process-wide
    active List pool. Error uses this to keep diagnostic values out of
    application pool brackets. */
-/** Returns the canonical cell for `head` and `tail` in `pool`'s chain.
-    An ancestor hit keeps that ancestor's ownership; a miss is owned by `pool`.
-    A null pool or `void` head returns `nil` without allocating. Any
-    pool-managed graph reachable through `head` or `tail` is borrowed and must
-    remain live for at least as long as the result.
+/** Returns the canonical cell for `head` and `tail` in `pool`'s chain. If an
+    ancestor pool already owns the cell, it retains ownership. A new cell
+    belongs to `pool`. A null pool or `void` head returns `nil` without
+    allocating. Any pool-managed graph reachable through `head` or `tail` is
+    borrowed and must remain live at least as long as the result.
     Raises: `<alloc-fail>`, `<size-limit>`, or `<invariant>` while installing a
     new cell.
 */

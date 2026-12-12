@@ -13,7 +13,7 @@ Typed descriptors for runtime `Var` behavior.
 | --- | --- |
 | [`Var.compare`](#Var.compare) | Compares `a` and `b` by runtime value group and registered ordering. |
 | [`Var.contains`](#Var.contains) | Tests dynamic membership through the receiver's registered protocol row. |
-| [`Var.enumerate`](#Var.enumerate) | Returns an iterator over what a two-name `foreach` destructures. |
+| [`Var.enumerate`](#Var.enumerate) | Returns an iterator for a two-name `foreach`. |
 | [`Var.equal`](#Var.equal) | Applies the registered equality operation for `a` and `b`. |
 | [`Var.fallback_compare`](#Var.fallback_compare) | Compares without consulting a runtime descriptor. |
 | [`Var.fallback_equal`](#Var.fallback_equal) | Applies non-dispatch equality to `a` and `b`. |
@@ -41,9 +41,9 @@ Typed descriptors for runtime `Var` behavior.
 `meta native int Var.compare(Var a, Var b)`
 
 Compares `a` and `b` by runtime value group and registered ordering.
-The order is total, so sorting uses it: numbers order by value, NaN after
-every other number, and equal values of different types by type. The
-relational operators compare two numbers as C does instead.
+Sorting uses this total order. Numbers sort by value, with NaN after all
+other numbers. Type breaks ties between equal values of different types.
+The relational operators use C numeric comparison.
 
 **Raises:** `<void-op>` when either operand is `void`.
 
@@ -66,9 +66,9 @@ Source: `lib/dispatch.x`
 
 `meta native Iter Var.enumerate(Var x, Iter dest)`
 
-Returns an iterator over what a two-name `foreach` destructures.
-A boxed `Map` yields `(key value)` `List`s, as `Map.enumerate` does, and
-any other value yields what `Var.iter` yields.
+Returns an iterator for a two-name `foreach`. For a boxed `Map`, the loop
+unpacks `(key value)` `List`s as in `Map.enumerate`. For other inputs, the
+iterator yields the same values as `Var.iter`.
 
 **Raises:** `<void-op>` for `void`. A null `dest` returns NULL without
 raising.
@@ -80,10 +80,10 @@ Source: `lib/dispatch.x`
 
 `int Var.equal(Var a, Var b)`
 
-Applies the registered equality operation for `a` and `b`.
-Two numbers are equal only with the same tag and the same bits, so this
-agrees with `Var.hash`; Map and Pool keys compare this way. The `==`
-operator compares two numbers as C does instead.
+Applies the registered equality operation for `a` and `b`. Two numbers are
+equal only if their tags and bits match. This rule agrees with `Var.hash`
+and applies to Map and Pool keys. The `==` operator uses C numeric
+comparison.
 
 Source: `lib/dispatch.x`
 
@@ -283,7 +283,7 @@ Source: `lib/dispatch.x`
 | [`x2c_try_register_tagged_descriptor`](#x2c_try_register_tagged_descriptor) | Declares custom `tag` under full type `name` and merges descriptor callbacks. |
 | [`RenderPath.enter`](#RenderPath.enter) | Enters an object's recursive rendering, or returns zero for a cycle. |
 | [`RenderPath.leave`](#RenderPath.leave) | Restores the path after the last successful entry in this execution. |
-| [`Var.as_string`](#Var.as_string) | Returns what a `String` destination reads from `Var`: its `String` payload, the display `String` of any other value, or NULL for `void` and for `Null`, the null pointer. |
+| [`Var.as_string`](#Var.as_string) | Returns the result of assigning a `Var` to a `String`. |
 | [`Var.dispatch_truth`](#Var.dispatch_truth) | Tries the registered truth callback for `value`. |
 | [`Var.hash`](#Var.hash) | Returns the runtime hash of `Var`. |
 | [`Var.pointer_string`](#Var.pointer_string) | Formats the fallback display `String` for a pointer-bearing `Var`. |
@@ -424,9 +424,9 @@ Source: `lib/dispatch.x`
 
 `String Var.as_string(Var v)`
 
-Returns what a `String` destination reads from `Var`: its `String`
-payload, the display `String` of any other value, or NULL for `void`
-and for `Null`, the null pointer.
+Returns the result of assigning a `Var` to a `String`. A `String` yields
+its own payload. Both `void` and `Null` (the null pointer) yield NULL. All
+other values yield their display `String`.
 
 Source: `lib/dispatch.x`
 
@@ -435,10 +435,10 @@ Source: `lib/dispatch.x`
 
 `int Var.dispatch_truth(Var value, int &?handled)`
 
-Tries the registered truth callback for `value`.
-A null `handled`, missing descriptor, or missing callback returns zero.
-Otherwise `handled` is set to one and the synchronous callback result is
-returned; an available `handled` is cleared before lookup.
+Tries the registered truth callback for `value`. If `handled` is null, the
+call returns zero. Otherwise it clears `handled` before lookup. A missing
+descriptor or callback returns zero. If the callback is present, the call
+sets `handled` to one and returns the synchronous callback result.
 
 Source: `lib/dispatch.x`
 

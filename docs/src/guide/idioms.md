@@ -1,10 +1,9 @@
 # Programming Idioms
 
-Use the shipped [classes and system macros](system-macros.md) where they
-express a complete constructor or block lifetime: initializer `auto` for an owned local,
-region `auto` for a region, `with` for saved storage, and `$lock` for a Mutex.
-
-These idioms combine the features introduced in the guide.
+Use the [classes and system macros](system-macros.md) to keep cleanup next
+to the operation that needs it. Use initializer `auto` for an owned value
+and block `auto` for a whole region. Use `with` to change a value
+temporarily and `$lock` to hold a Mutex while a statement runs.
 
 ## Keep native values native
 
@@ -15,8 +14,8 @@ data.
 
 ## Use values for local state and references for updates
 
-Declare a record as a value when it belongs to one operation and needs no
-retained identity. A method that updates that record takes a reference:
+If you need a record only for one operation, declare it as a value. Pass it
+by reference to a method that updates it.
 
 ```x2c
 class Counter { int value; };
@@ -37,10 +36,11 @@ int main(void) {
 5 6
 ```
 
-`counter` holds the record directly; constructing it needs no allocation for
-the record. `step` changes the caller's object, and its call needs no `&` or
-explicit dereference. Copying the record creates a separate Counter. Pass a
-small record by value when reading a copy is the intended contract.
+The record is part of `counter`, so there is no separate allocation. The
+call to `counter.step(3)` changes `counter.value` from 2 to 5. You need
+neither `&` nor an explicit dereference at the call site. Assignment copies
+the record, so `copy.step(1)` changes only the copy. Pass a small record by
+value when the caller wants to keep the original.
 
 `class` adds constructors, boxing, and other methods to the declared
 representation. Use an ordinary value typedef for a context that
@@ -91,13 +91,16 @@ int main(void) {
 0
 ```
 
-Use `T &?` when supplying the object is optional, and test its presence before
-using it. A required reference takes an addressable value, not a pointer or
-NULL. An existing pointer `p` supplies its object as `*p`. Keep pointers for
-buffers and arrays, retained addresses, nullable links, native signatures,
-and callback state. A nested context that borrows its mutable parent needs a
-pointer field so both contexts reach the same parent. See
-[Reference parameters](../reference/language.md#reference-parameters).
+For an optional argument, use `T &?` and check that the caller supplied an
+object before you use it. A required reference takes an addressable value.
+If you already have a pointer `p`, pass `*p`. You cannot pass the pointer
+itself or NULL.
+
+Keep pointers for buffers and arrays, retained addresses, nullable links,
+native signatures, and callback state. If a nested context borrows its
+mutable parent, use a pointer field so both contexts refer to the same
+parent. See [Reference
+parameters](../reference/language.md#reference-parameters).
 
 <a id="adopt-a-protocol-for-one-real-contract"></a>
 
@@ -146,10 +149,10 @@ maintenance cost.
 
 ## Write generated code as the code it builds
 
-A `meta` function that returns code should show that code. A quotation
-shows the C that will land; a `%(...)` List of node tags hides it. Choose the
-first row that fits. [Generating Code](generating-code.md#quoting-code-with-)
-explains each form with examples.
+When a `meta` function generates code, write the code in a quotation so you
+can read it as C. Use a `%(...)` List of node tags for forms you cannot
+write directly. Choose the first row that fits. [Generating
+Code](generating-code.md#quoting-code-with-) gives examples of each form.
 
 | To build | Write |
 | --- | --- |
@@ -157,7 +160,7 @@ explains each form with examples.
 | Code that one function builds | a quotation: `$!( expression )`, `$!{ statements }`, or `$!Unit{ ... }` |
 | Code that uses a field, an element, or a call result | a [`$(expression)` hole](generating-code.md#holes-that-name-an-expression), evaluated once where the quotation is written |
 | Code in which separate quotations share one name | `List name = x2c_ident("total");`, then `$name` in each quotation |
-| An expression whose type is read before it lands | a [typed quotation](generating-code.md#code-that-knows-its-type), such as `$!double{ $value * 2 }` |
+| An expression whose type you need before inserting it | a [typed quotation](generating-code.md#code-that-knows-its-type), such as `$!double{ $value * 2 }` |
 | Code the function inspects before it returns | a typed quotation, which builds the code where it is written |
 | A pattern, a data row, or a form with no source spelling | a `%(...)` List |
 
@@ -291,8 +294,8 @@ if (!map.try_get(key, value))
   printf("missing\n");
 ```
 
-Sentinel-returning adapters are concise only when the sentinel is impossible
-in the result domain and the caller does not need a failure reason.
+Use a sentinel only if it can never be a valid result and the caller has no
+need to know why the operation failed.
 
 ## Put cleanup beside acquisition
 

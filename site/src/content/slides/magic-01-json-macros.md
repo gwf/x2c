@@ -33,6 +33,4 @@ int main(void) {
 }
 ```
 
-The `$json.record` macro adds JSON conversion to a record with Map
-conversion. The program checks that reading the JSON reconstructs the
-original point.
+Once a record can convert to and from a Map, use `$json.record` to add JSON conversion. The program writes a point as JSON, reads it back, and checks that the two points are equal.

@@ -5,16 +5,19 @@ destroying the owner destroys everything it adopted. Use it when nested
 containers or graph nodes should share one lifetime, or when a container's
 storage moves to another thread.
 
-A `Map` or `Array` has a record, the fixed structure its handle points to,
-and backing buffers that hold its entries. Both belong to the scope that was
-active when the container was built, called its allocation owner. Growth
-replaces buffers under that owner without changing the container handle.
+A `Map` or `Array` handle points to a record. Separate buffers hold the
+entries. The scope active when you create the container owns both the record
+and the buffers. As the container grows, it replaces its buffers under the
+same owner and keeps the same handle.
 
-`container.scope()` returns a separate scope for the container's owned
-contents. It creates that scope on first use, beneath the container's
-allocation owner, `Scope.owner(container)`. The container record and buffers
-stay outside it. Ordinary construction, copying, slicing, and insertion do
-not create an owned-content scope or adopt referenced values.
+Call `container.scope()` to get a separate scope for anything the container
+should own. The first call creates this scope as a child of
+`Scope.owner(container)`, the container's allocation owner. The record and
+buffers stay with that owner.
+
+Constructing, copying, or slicing a container and inserting a value all
+leave referenced values with their existing owners. None of these operations
+creates a scope for the contents.
 
 ## Adopt a container
 
@@ -102,19 +105,24 @@ without transferring, cloning, or recursively exporting storage. A parent can
 send one `Map` to several workers, keep it alive, and refrain from writing
 until their reads finish.
 
-`Channel.send_owned` transfers a private value's storage into a detached
-transport `Scope`. Built-in `Map`, `Array`, `Block`, `Bytes`, and `Buffer`
-containers move their record, buffers, and owned contents directly. Values with
-a registered `export_context` (including packed arrays, packed maps, and custom
-`class` exporters) export into a fresh transport `Scope`. A failed send
-restores the original owner. After acceptance, clear a declaration-`auto` local
-(`auto Map p = {}; ch.send_owned(p); p = NULL;`) so block cleanup does not free
-transferred storage. On receipt, built-in containers and exported values move
-into the receiver's active `Scope` and release the empty transport `Scope`.
-Custom non-exporter allocations sent with a caller-prepared scope keep that
-scope as a child of the receiver's active `Scope`. Abandoned payloads are
-destroyed after all `Channel` users finish. See [Channels](channels.md) for the
-transport contract.
+Use `Channel.send_owned` to transfer a private value through a detached
+transport `Scope`. For a built-in `Map`, `Array`, `Block`, `Bytes`, or
+`Buffer`, the operation moves the record, buffers, and owned contents
+directly. For a value with a registered `export_context`, it exports the
+value into a fresh transport scope. This includes packed arrays, packed
+maps, and custom `class` exporters.
+
+A failed send restores the original owner. Once the channel accepts the
+value, clear a local declared with `auto` so that block cleanup skips the
+transferred storage. For example, write `auto Map p = {}; ch.send_owned(p);
+p = NULL;`.
+
+On receipt, built-in containers and exported values move into the receiver's
+active `Scope`. The empty transport scope is then released. For custom
+allocations without an exporter, the scope you prepared becomes a child of
+the receiver's active scope. Cleanup destroys abandoned payloads after all
+channel users finish. See [Channels](channels.md) for the transport
+contract.
 
 For one-shot workers that return a mutable graph without an explicit output
 `Scope`, `Thread.start_exported` and `Thread.start_raw_exported` export the

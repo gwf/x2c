@@ -4,10 +4,11 @@ A `Channel` passes `Var` values between threads or tasks. `send` puts a value
 in. `receive` or `foreach` takes values out until the channel is closed and
 drained.
 
-Plain `send` lends the value: the sender keeps ownership and keeps the value
-alive while receivers use it. `send_owned` hands one container's storage to
-the receiver. The application is responsible for independent nested
-lifetimes, aliases, and coordinated mutable access.
+Use `send` to lend a value. You still own its storage and must keep it alive
+until the receivers finish with it. Use `send_owned` to transfer a
+container's storage to the receiver. In either case, coordinate access to
+mutable data and account for aliases and nested values with independent
+lifetimes.
 
 ## Try a transfer or wait on several channels
 
@@ -20,14 +21,16 @@ null. It returns `<empty>` and leaves `out` untouched when the channel has
 no data yet. After close and drain it returns `<closed>` and sets `out` to
 `void`.
 
-`Channel.select(cases, count, timeout_ms)` waits for one of the alternatives
-constructed by `Channel.recv_case`, `Channel.send_case` or
-`Channel.send_owned_case`. A successful call returns its array index. A
-receive stores the value and the closed flag in that case. A closed send
-raises `<bad-state>`. Each owned payload may appear in one owned case.
-Distinct owned alternatives may use the same storage. The sender reserves a
-ready case before it moves that payload. When several cases are ready, the
-starting index rotates.
+To wait on several channels, build an array of cases with
+`Channel.recv_case`, `Channel.send_case`, or `Channel.send_owned_case`. Pass
+the array to `Channel.select(cases, count, timeout_ms)`. A successful call
+returns the index of the selected case. The starting index rotates when
+several cases are ready.
+
+For a receive, read the value and closed flag from the selected case.
+Sending to a closed channel raises `<bad-state>`. Each owned payload may
+appear in one owned case. Distinct owned alternatives may use the same
+storage. The sender reserves a ready case before moving its payload.
 
 Use zero milliseconds to poll, a positive duration for a monotonic timeout
 or a negative value to wait indefinitely. A timeout returns -1. Both native
@@ -130,18 +133,21 @@ referenced objects. The transport scope stays detached while queued. Do not
 move a payload into `channel.scope()` yourself; that scope is not a shared
 destination for senders.
 
-On failed send, built-in container records, buffers, and owned contents return
-to their original allocation owner, and every owned-content scope (`Map.scope`,
-`Block.lifetime`, and both `Buffer` block lifetimes) regains its exact original
-parent, including a separate or detached owner. Exported values return to their
-original owner and destroy the empty transport `Scope` before the error is
-raised. Failures before preparation leave ownership unchanged.
+If a send fails before preparation, ownership stays unchanged. If it fails
+after preparation, the runtime returns the built-in container's record,
+buffers, and owned contents to their original allocation owner. It restores
+the original parent of each owned-content scope, even a separate or detached
+one. This applies to `Map.scope`, `Block.lifetime`, and both block lifetimes
+in `Buffer`. For exported values, the runtime restores the original owner
+and destroys the empty transport `Scope` before raising the error.
 
-On successful acceptance, the sender relinquishes access and cleanup. A subtree
-must not be sent twice. Clear a declaration-`auto` local (`p = NULL;`) after
-acceptance so block exit skips cleanup; sending cannot disarm initializer
-`auto` or `defer` that is already armed. Unrelated aliases do not disappear
-when ownership changes.
+Once the channel accepts the value, the sender must stop using it and leave
+cleanup to the new owner. Never send the same subtree twice. Any other
+aliases still exist.
+
+If you declared the local with `auto`, clear it after acceptance (`p =
+NULL;`) so block exit skips cleanup. Sending cannot cancel a cleanup you
+already registered with initializer `auto` or `defer`.
 
 Receipt moves built-in container storage and registered-exporter graphs into
 the receiver's active `Scope` and destroys the empty transport `Scope` before
@@ -161,14 +167,17 @@ int *payload = Scope.malloc_in(&transport, sizeof(int));
 results.send_owned(payload);
 ```
 
-Until acceptance the caller owns this prepared scope. Failure restores its
-original parent; a prepared detached scope stays detached and caller-owned.
-After acceptance it belongs to the queue, then becomes a child of the
-receiver's active `Scope`. The value sent must be a live, nonnull pointer
-from a `Scope` allocator, and its allocation owner must be that prepared
-scope. The operation does not discover pointer provenance or validate an
-object graph. Canonical Strings and Lists, ordinary scalars, borrowed
-buffers, and interior pointers do not meet that requirement.
+Send a live, nonnull pointer to an allocation made by a `Scope` allocator.
+The prepared scope must own that allocation. You must establish both the
+pointer's origin and the ownership of the graph yourself. Canonical strings
+and lists, ordinary scalars, borrowed buffers, and interior pointers do not
+qualify.
+
+You own the prepared scope until the channel accepts the value. A failed
+send restores the original parent. If the scope started out detached, it
+stays detached and you still own it. On acceptance the queue takes
+ownership. On receipt the scope becomes a child of the receiver's active
+`Scope`.
 
 Nested mutable values keep independent ownership unless explicitly moved into
 the container's owned contents before handoff. Calling `scope()` creates that

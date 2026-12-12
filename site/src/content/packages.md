@@ -2,11 +2,6 @@
 title: Put packages to work
 ---
 
-Draw a chart, build a desktop or terminal app, query data, or train a model. Below is
-one working example from each of ten packages, with code, its result, and the
-complete source and setup instructions.
+Draw a chart, query a database, or train a model. Each of the ten examples includes the code, the result, and instructions for running the complete program.
 
-Packages give libraries their own namespaces, so you can use them together
-without name collisions. Build once, then import by name. Shims and adapters
-add idiomatic x2c types and methods while keeping the native API available;
-Lisp bindings and decorators can extend the language itself.
+Build a package once and import it by name. Each package has its own namespace, so two libraries can use the same names. You can call the native API directly or use the x2c types and methods that a package supplies. Packages can also define Lisp bindings and decorators.

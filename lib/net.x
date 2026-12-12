@@ -127,8 +127,9 @@ Buffer Listener.write_repr(Listener listener, Buffer out) {
   return out.printf(", port: %d, stopped: %d }", listener.port, stopped);
 }
 
-/** Requests stopping from any thread. A blocked accept returns within one
-    poll interval. The listener descriptor remains owned until close.
+/** Requests that the listener stop accepting connections. You can call this
+    from any thread. A blocked accept returns within one poll interval. The
+    listener retains its descriptor until close.
     Raises: `<bad-arg>` for NULL. */
 void Listener.stop(Listener listener) {
   if (!listener) raise %(bad-arg (operation "Listener.stop"));
@@ -195,10 +196,11 @@ Socket Socket.adopt(int fd) {
   return socket;
 }
 
-/** Reads up to capacity bytes, parking a native Task when data is pending.
-    A nonempty read returns zero at EOF. The buffering owner uses the byte
-    operations throughout the connection, including any duplicate descriptor.
-    Positive short reads are valid. Socket.set_timeout applies to this call.
+/** Reads up to `capacity` bytes, parking a native Task while it waits for
+    data. For a nonzero capacity, a zero result means EOF. A positive result
+    can be less than `capacity`. The buffering owner uses byte operations for
+    the whole connection, including any duplicate descriptor.
+    Socket.set_timeout applies to this call.
     Raises: bad-arg for NULL and io-fail for a host error or timeout. */
 size_t Socket.read_some(Socket socket, void *bytes, size_t capacity) =>
   _transfer(socket, bytes, capacity, POLLIN);
@@ -310,8 +312,10 @@ String Socket.peer(Socket socket) {
   return socket.peer;
 }
 
-/** Closes both streams. Repeated calls are harmless. Close, like File.close,
-    discards the close result; flush explicitly to report write errors. */
+/** Closes both streams. Repeated calls are harmless. Like File.close, this
+    operation discards the close result. To report write errors, flush
+    explicitly before closing.
+*/
 void Socket.close(Socket socket) {
   if (socket) _drop_socket(socket);
 }

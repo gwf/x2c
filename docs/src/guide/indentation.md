@@ -1,10 +1,11 @@
 # Indentation Syntax
 
-x2c can be written without braces or semicolons. Indentation groups the
-statements of a block, a line that opens a block ends with `:`, and a line
-break ends a statement. Name the file `.xp`, or put `#pragma indent` at the
-top of a `.x` file. The two spellings mean the same program, so an indented
-file can include, import, and call brace-form code and the reverse.
+To write x2c without braces or semicolons, use the `.xp` extension or put
+`#pragma indent` at the top of a `.x` file. End a block header with `:` and
+indent the statements in the block. A line break normally ends a statement.
+
+Both forms have the same meaning. You can include, import, and call code
+written in either form from the other.
 
 Here is a small program in brace form:
 
@@ -61,11 +62,13 @@ int main(void):
 12.14
 ```
 
-Conditions need no parentheses, except that a `for` header keeps its
-three clauses in them, and a short body can follow its colon on the same
-line. Use `in` to separate the `foreach` declaration from its collection,
-as in brace form. The enum keeps its commas, and its name after the dedent
-completes the `typedef`.
+You can omit parentheses around conditions. Keep them around the three
+clauses in a `for` header. A short body can follow the colon on the same
+line.
+
+In `foreach`, use `in` between the declaration and the collection, just as
+you would with braces. In the enum, keep the commas and put the typedef name
+back at the original indentation level.
 
 ## Long lines
 
@@ -120,13 +123,17 @@ int main(void):
 
 ## Converting a file
 
-In a source checkout, `tools/indent-convert FILE...` rewrites brace-form files
-in place. It adds `#pragma indent` so each file keeps its name and an
-executable script stays runnable by name. Every block header ends with a
-colon, including when the original body had no braces. The converter compares
-the compiler's AST before and after conversion. It leaves the file unchanged
-if the ASTs differ, for example when indentation changes which statement an
-`else` or a body belongs to. `--check` reports without writing.
+In a source checkout, run `tools/indent-convert --check FILE...` to check
+the conversion without changing files. Omit `--check` to rewrite brace-form
+files in place.
+
+The converter adds `#pragma indent` so files keep their names and executable
+scripts remain runnable by name. It ends each block header with a colon,
+even if the original body had no braces.
+
+The converter compares the compiler's ASTs before and after conversion. If
+they differ, it leaves the file alone. This can happen when the indentation
+would attach an `else` or a body to a different statement.
 
 A `.xp` file writes macros the same way. The
 [language reference](../reference/language.md#indentation-syntax) lists

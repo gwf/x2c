@@ -39,8 +39,4 @@ meta static List squares(int n) {
 ~}
 ```
 
-A `meta` function computes the squares during translation, a literal writes
-`(1 4 9)` out, and direct `cons` calls build the same cells. Runtime Lisp calculates the squares
-on the fly to produce the same List.
-All four results compare equal in constant time because they resolve to the
-exact same object.
+Make the List `(1 4 9)` four ways. Compute the squares in a `meta` function at compile time, write a literal, call `cons` three times, or evaluate a Lisp expression at runtime. All four results point to the same List, so comparing them takes constant time.

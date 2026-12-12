@@ -48,6 +48,6 @@ ui.table_row (row, selected: s.selected == o) {
 }
 ```
 
-x2cui provides an x2c interface to CUI's drawn components. Define table columns with a Map, then compose each row from text, avatars, and badges. The complete orders example sorts columns, selects rows, and draws pagination. This image comes from its off-screen renderer.
+Define the columns in a Map, then build each row from text, avatars, and badges. In the complete orders example you can sort by column, select rows, and page through the results. We rendered this image offscreen with x2cui.
 
 The package is experimental and source-only.

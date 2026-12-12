@@ -136,9 +136,9 @@ Source: `lib/map/map.x`
 
 `Var Map.getindex(Map map, Var key)`
 
-Returns the value selected by bracket indexing.
-This is the bracket-facing form of `Map.get`, with the same failure
-behavior. Prefer bracket indexing in ordinary code.
+Returns the value selected by bracket indexing. Bracket reads have the
+same failure behavior as `Map.get`. Prefer bracket indexing in ordinary
+code.
 
 Source: `lib/map/map.x`
 
@@ -192,10 +192,11 @@ Source: `lib/map/map.x`
 
 `Map Map.merge(Map map, Map other)`
 
-Copies every entry of `other` into `map` and returns the destination.
-`other` wins conflicts. A null `other` is a no-op; a null destination is
-replaced by a fresh map. When a supplied destination fails partway,
-entries already copied remain; a newly created destination is discarded.
+Copies every entry of `other` into `map` and returns the destination. If
+both maps contain a key, the value from `other` replaces the existing
+value. A null `other` has no effect. A null destination is replaced with
+a fresh map. If copying fails, a supplied destination keeps the entries
+already copied. A newly created destination is discarded on failure.
 
 **Raises:** an allocation, size, or invariant cause while inserting.
 
@@ -290,9 +291,8 @@ Source: `lib/map/map.x`
 
 `Var Map.setindex(Map map, Var key, Var val)`
 
-Stores `val` under `key` and returns `val`.
-This is the bracket-facing form of `Map.set`, with the same cursor
-invalidation and failure behavior.
+Stores `val` under `key` and returns `val`. Bracket assignments follow
+the same rules as `Map.set` for cursor invalidation and failure.
 
 Source: `lib/map/map.x`
 
@@ -369,7 +369,7 @@ Source: `lib/map/map.x`
 | --- | --- |
 | [`Map.cleanup`](#Map.cleanup) | Destroys owned contents and frees the Map's record and backing Blocks. |
 | [`Map.compare`](#Map.compare) | Compares typed Maps by size and then sorted native key/value contents. |
-| [`Map.get_hashed`](#Map.get_hashed) | Returns the value stored under `key`, or `void` when absent, probing with the caller's precomputed `key_hash`. |
+| [`Map.get_hashed`](#Map.get_hashed) | Looks up `key` by its precomputed hash and returns the value or `void` if absent. |
 | [`Map.move_to`](#Map.move_to) | Moves the record, backing Blocks, and nullable owned contents together. |
 | [`Map.scope`](#Map.scope) | Acquires the Map's scope for explicitly owned contents. |
 | [`Map.update_n`](#Map.update_n) | Adds exactly `pair_count` key/value pairs to `map` in argument order. |
@@ -411,11 +411,11 @@ Source: `lib/map/map.x`
 
 `meta native Var Map.get_hashed(Map map, Var key, unsigned key_hash)`
 
-Returns the value stored under `key`, or `void` when absent, probing with
-the caller's precomputed `key_hash`.
-`key_hash` must be `Var.hash` of `key`; another value reports the key as
-absent. This serves a caller that probes several `Map`s with one key,
-and is `Map.get` in every other respect. A null `Map` reports absence.
+Looks up `key` by its precomputed hash and returns the value or `void` if
+absent. Use this operation to look up the same key in several `Map`s. Pass
+the result of `Var.hash` for `key` as `key_hash`. Any other hash reports
+the key as absent, as does a null `Map`. All other behavior matches
+`Map.get`.
 
 **Raises:** a cause raised by custom key equality. Hashing happens in the
 caller, so a `void` key raises there instead.
