@@ -1766,7 +1766,7 @@ static Map _lambda_shared(List params, List items) {
 Code lambda_cells(Code node) {
   match (node)
     case %(function ?type
-           (!set ?declarator (bind ? ((fnmod (params *params))))) ?): {
+           (!set ?declarator (bind ? ((fnmod (params *params)) *))) ?): {
       List items = Code.body(node);
       Map cells = _lambda_shared(params, items);
       if (!cells.len()) return node;
