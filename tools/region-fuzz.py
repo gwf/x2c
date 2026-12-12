@@ -47,8 +47,7 @@ SANITIZE = ["-fsigned-char", "-g", "-fno-omit-frame-pointer",
 INCLUDES = ["-iquote", str(ROOT / "include/x2c"),
             "-iquote", str(BUILD / "lib")]
 LIFETIME = {"heap-use-after-free", "use-after-poison",
-            "stack-use-after-return", "stack-use-after-scope",
-            "attempting"}  # "attempting double-free"
+            "stack-use-after-return", "stack-use-after-scope"}
 REGION_CODES = {"region", "after-free", "bad-free"}
 
 SUPPORT = r'''#pragma once
@@ -1202,11 +1201,16 @@ def execute(directory, bits, ids, name="prog"):
         return "invalid", "timeout", ""
     if done.returncode == 0:
         return "clean", None, done.stdout
-    match = re.search(r"AddressSanitizer: ([\w-]+)", done.stderr)
-    if match and match[1] in LIFETIME:
-        kind = "double-free" if match[1] == "attempting" else match[1]
+    match = re.search(r"AddressSanitizer: ([^\n]+)", done.stderr)
+    report = match[1] if match else ""
+    kind = report.split()[0] if report else ""
+    if report.startswith("attempting double-free"):
+        kind = "double-free"
+    elif report.startswith("attempting free on address"):
+        kind = "invalid-free"
+    if kind in LIFETIME | {"double-free", "invalid-free"}:
         return "unsound", kind, done.stderr[:3000]
-    reason = match[1] if match else "exit"
+    reason = kind or "exit"
     return "invalid", reason, done.stderr[-600:]
 
 
