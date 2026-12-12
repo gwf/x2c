@@ -65,8 +65,9 @@ verification check against them. A release publishes these packages:
   all four platforms.
 - A native torch bundle on darwin-arm64 and linux-x86_64, the two platforms
   for which PyTorch ships prebuilt CPU libtorch.
-- A source archive of each package with no dependency manifest under
-  `packages/` and `examples/packages/`, currently autodiff and greet.
+- Source archives of app_update, autodiff, and greet. `tools/gen-package-index`
+  selects packages under `packages/` and `examples/packages/` with a
+  `src/<name>.x` entry and no dependency manifest or `.checkout-only` marker.
 
 raylib and SQLite have no release bundles. Experimental `x2cui`,
 `file_store`, `gpu`, and `gpu/cui` are checkout-only. Build their bundles
