@@ -232,8 +232,12 @@ Var x2c_func_value_argument(
   Var value = argv[i].data.value;
   if (want == <var>) return value;
   if (value is void) $error.arg.void(sig, i);
-  /* A value that already carries `want` converts to itself. */
-  if (value.encoding_valid() && value.tag() == want) return value;
+  if (value.encoding_valid() && value.tag() == want) {
+    // These values have their own tags but are not conversion targets.
+    if (want == <nan> || want == <-inf> || want == <+inf>)
+      return value.convert(want);
+    return value;
+  }
   X2CVarNumericInfo info;
   if (Var.numeric_info(want, info)) {
     if (!info.floating && info.rank <= 4 && value.is_integer())

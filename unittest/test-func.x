@@ -818,6 +818,15 @@ static void func_value_argument_keeps_a_matching_value(void) {
     EXPECT_TRUE(kept.u64 == value.u64);
     EXPECT_TRUE(value.convert(value.tag()).u64 == value.u64);
   }
+
+  Array special = [0.0 / 0.0, -1.0 / 0.0, 1.0 / 0.0];
+  int rejected = 0;
+  foreach (Var value in special) {
+    FuncArg argv[1] = { FuncArg.value(value) };
+    try x2c_func_value_argument(NULL, argv, 0, value.tag());
+    catch %(bad-target *): rejected++;
+  }
+  EXPECT_INT_EQ(rejected, 3);
 }
 
 static void func_value_argument_accepts_null_only_as_a_list(void) {
