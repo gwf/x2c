@@ -106,16 +106,16 @@ static void _caller_exit(void *state) {
     x2c_thread_state_release();
   }
   pthread_mutex_lock(&orphan_mutex);
-  t.next = orphans;
-  orphans = t;
+  t.next = __atomic_load_n(&orphans, __ATOMIC_RELAXED);
+  __atomic_store_n(&orphans, t, __ATOMIC_RELAXED);
   pthread_mutex_unlock(&orphan_mutex);
 }
 
 static void _orphans_release(void) {
   if (!__atomic_load_n(&orphans, __ATOMIC_RELAXED)) return;
   pthread_mutex_lock(&orphan_mutex);
-  Caller t = orphans;
-  orphans = NULL;
+  Caller t = __atomic_load_n(&orphans, __ATOMIC_RELAXED);
+  __atomic_store_n(&orphans, NULL, __ATOMIC_RELAXED);
   pthread_mutex_unlock(&orphan_mutex);
   while (t) {
     Caller next = t.next;
