@@ -2,4 +2,4 @@
 title: Code is Magic
 ---
 
-Ever catch yourself writing the same code for the third time? Write a macro to generate it. A macro can inspect the fields of a struct, add methods to a type, or even give you a new keyword.
+Keep the values. Change how you program. Evaluate Lisp alongside compiled code, use macros to generate repeated definitions, and add constructs that fit your problem. One language. One data model. New ways to program.
