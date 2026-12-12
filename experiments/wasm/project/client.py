@@ -36,7 +36,7 @@ def adapt(client):
     client.write_text(source + "\n" + (HERE / "bridge.x").read_text())
 
 
-def build(work, prefix, helper):
+def build(work, prefix, helper, prepare=None):
     home = work / "home"
     for name in ("lib", "src", "include", "etc"):
         shutil.copytree(ROOT / name, home / name, symlinks=True)
@@ -47,16 +47,19 @@ def build(work, prefix, helper):
     env = dict(os.environ, X2C_HOME=str(home), X2C_CACHE_DIR=str(work / "prep"))
     for key in ("PROJECT_GUEST", "PROJECT_CACHE", "TRACE_REQUESTS", "TRACE_REPLIES"):
         env.pop(key, None)
+    units = [client]
+    if prepare:
+        units.extend(prepare(home / "src"))
     sp.run([STAGE / "x2c", "translate", "-q", "-I", home / "src", "--out-dir",
-            work, client], cwd=work, env=env, check=True)
+            work, *units], cwd=work, env=env, check=True)
 
     src, lib = STAGE / "src", STAGE / "lib"
     objects = sorted(src.glob("*.o")) + sorted(lib.glob("*.o"))
-    objects = [p for p in objects if p.name not in ("lisp.o", "lisp-targets.o",
-                                                    "meta-helper-client.o")]
+    omit = {"lisp", "lisp-targets", *(p.stem for p in units)}
+    objects = [p for p in objects if p.stem not in omit]
     flags = ["-rdynamic"] if sys.platform == "linux" else []
     sp.run(["cc", "-O2", "-pthread", "-fsigned-char", "-iquote", src, "-iquote", lib,
-            "-I", prefix / "include", *flags, HERE / "host.c", work / "meta-helper-client.c",
+            "-I", prefix / "include", *flags, HERE / "host.c", *(work / (p.stem + ".c") for p in units),
             *objects, "-L", prefix / "lib", f"-Wl,-rpath,{prefix}/lib", "-lwasmtime",
             "-lm", "-ldl", "-o", work / "x2c"], check=True)
     # Match the private compiler's identity before measuring translations.

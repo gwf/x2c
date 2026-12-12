@@ -1,5 +1,11 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 4](wave4.md) found a duplicate include option that caused x2c to
+repeat 489 calls per UI example. Removing it in a disposable package
+reduced the median time to build four executables from 8.49 s to 6.88 s.
+We also ran one Mac-built helper on Linux and translated editable x2c
+source inside a browser.
+
 Keep the native paths. In [Wave 3](project/README.md), the compiler
 translated the complete x2cui view unit with a real Memory64 project helper.
 The output matched. Moving the helper into the compiler process gave no
