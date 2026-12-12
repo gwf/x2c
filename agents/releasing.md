@@ -34,9 +34,9 @@ and their costs are unchanged.
 - `stage.yml` uploads the candidate to `gwf/x2c-staging`, deploys its complete
   site, verifies live installation on four platforms, and retains proof.
   Staging uses its own installer defaults, candidate URLs and explicit index.
-- `promote.yml` checks the selected candidate's proof and Gary's main/tag
-  state, uploads exactly the retained archives, publishes the release, deploys
-  the retained production site and verifies it. It builds nothing.
+- `promote.yml` checks the selected candidate's proof and the published
+  main/tag state, uploads the retained archives, publishes the release,
+  deploys the retained production site and verifies it. It builds nothing.
 - `verify.yml` supplies the release-only install/package checks;
   `restore-pages.yml` restores a previously verified production site.
 
