@@ -15,9 +15,11 @@ with tempfile.TemporaryDirectory() as home:
         from test_report_macos import put
         reports = root / "Library/Logs/DiagnosticReports"
         reports.mkdir(parents=True, exist_ok=True)
-        _, image = put(reports, "test-first.ips", 1)
-        run(image)
+        put(reports, "test-tmp.ips", 3, path="/private/tmp/*/Test.app/Contents/MacOS/test")
+        run()
+        _, image = put(reports, "test-first.ips", 1, version="1.0")
+        run(image, "Test 1.0 crashed on 2026-11-01.")
         run()  # Dismissal survives restart.
         _, image = put(reports, "test-next.ips", 2)
-        run(image)
+        run(image, "Test 2.1 crashed on 2026-11-02.")
         run()
