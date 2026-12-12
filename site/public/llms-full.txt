@@ -2,7 +2,7 @@
 
 > x2c adds dynamic values, collections, and compile-time programming to C. It translates your program to C, so you can use your usual native tools. We wrote both the compiler and the runtime in x2c.
 
-These pages describe x2c 0.16.3. x2c is experimental. Install it with `curl -fsSL https://x2c-lang.dev/install.sh | sh`.
+These pages describe x2c 0.17.0. x2c is experimental. Install it with `curl -fsSL https://x2c-lang.dev/install.sh | sh`.
 
 These chapters come from [The x2c Book](https://x2c-lang.dev/docs/).
 Each chapter follows a comment naming its published URL. Samples
@@ -7999,7 +7999,7 @@ compiler installation:
 
 ```sh
 x2c update
-x2c update --version 0.16.3
+x2c update --version 0.17.0
 ```
 
 The command's check option reports the installed and available versions

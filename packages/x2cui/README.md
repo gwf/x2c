@@ -278,9 +278,9 @@ while (app.frame()) draw(app.ui(), state);
 
 Do not wrap the frame in an `auto` region. Drawing is where a program
 changes its state: a click adds a task or replaces a list. A region would
-free those objects when the frame ends. Drawing itself leaves nothing
-behind to free: the to-do example holds 8.4 MB of resident memory after
-500 frames and after 16,000.
+free those objects when the frame ends. In an off-screen run of the to-do example with
+three tasks, resident memory measured 11.8 MiB at both 500 and 16,000
+frames.
 
 Draw on one thread. CUI allows several windows each on their own thread,
 but this package keeps one unlocked table of the arrays it builds for
@@ -713,9 +713,11 @@ A tree takes no icon names, arrays of records, or callbacks, and has no
 form for `ui.each`, tables, dialogs, or menus; write those in x2c. The
 session, the tree, and the view belong to the thread that draws. The view
 is a unit of its own in the package archive, so a program that uses no
-`View` links neither it nor the Lisp runtime. Drawing
-1,251 components from a tree took 0.63 ms a frame where the same calls in
-x2c source took 0.14 ms, off screen on an Apple M4 Max.
+`View` links neither it nor the Lisp runtime. We measured 1,251 components
+off screen on an Apple M4 Max. One column held 250 rows of four text
+labels each. Drawing the tree took 0.48 ms per frame and direct x2c calls
+took 0.28 ms. These are medians of seven 200-frame runs on a 520x640
+surface. Both paths produced identical final images.
 
 ## Examples
 

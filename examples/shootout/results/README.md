@@ -15,32 +15,32 @@ explicitly labeled. Profiles and distributions retain logarithmic scales.
 
 ## Latest local measurement
 
-Run **20261207T223227Z**, measured on **2026-12-07 UTC**, uses the local
-Apple M4 Max profile. All twenty x2c programs passed their official fixtures.
-The harness measured twelve fresh processes per program after one warmup.
-The benchmark sources match revision
-`3c0cd1e68e47a5c6544bb1a3d53c4a08b2d14332`. The receipt lists concurrent
-edits to other examples in the same worktree.
+Run **20261212T205042Z** used the local Apple M4 Max profile on
+**2026-12-12 UTC**. All 75 admitted programs passed the official fixtures.
+Calibration `5721ebf1bf01d133` measured each program in 56 fresh processes
+after one warmup, rotating the order across languages. The measured
+revision was `f376e0aa4f9d75f5298b787a6563593519b22c66`.
 
-Across the eight shared problems, tuned x2c takes **1.18x C elapsed time**
-and **1.00x Rust elapsed time**, using geometric means of matched workload
-ratios. The foreign measurements come from calibration `c19b66401dd2c0c9`.
-Java includes fresh-JVM startup and JIT compilation.
+Across the eight shared problems, tuned x2c took **1.01x C elapsed time**
+and **0.90x Rust elapsed time**. These are geometric means of per-problem
+ratios. Java timings include fresh-JVM startup and JIT compilation.
 
-An additional paired experiment used the same compiler to build the previous
-and current benchmark programs. Each benchmark ran the local profile ten
-times per executable in rotated order on the same machine. The C column gives
-the fresh median wall time. Each ratio divides a tuned median by that C median.
+## Comparing two revisions of the tuned programs
+
+We also compiled both sets of tuned programs with the same x2c compiler.
+For each problem we checked the local input against the C output, then
+timed ten fresh processes per program in rotating order. Each time below
+is a median. The ratios use the C times from this separate experiment.
 
 | Workload | C (ms) | Previous tuned (ms) | Current tuned (ms) | Previous / C | Current / C |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| knucleotide | 10.164 | 16.431 | 13.496 | 1.617 | 1.328 |
-| binarytrees | 37.264 | 9.041 | 8.723 | 0.243 | 0.234 |
-| revcomp | 2.291 | 2.923 | 2.898 | 1.276 | 1.265 |
-| mandelbrot | 3.743 | 4.692 | 3.839 | 1.253 | 1.026 |
-| fasta | 4.649 | 4.836 | 4.904 | 1.040 | 1.055 |
-| fannkuchredux | 4.656 | 4.646 | 4.536 | 0.998 | 0.974 |
-| spectralnorm | 5.692 | 6.651 | 4.600 | 1.168 | 0.808 |
+| knucleotide | 10.412 | 14.958 | 13.665 | 1.437 | 1.312 |
+| binarytrees | 35.000 | 9.482 | 8.779 | 0.271 | 0.251 |
+| revcomp | 2.499 | 3.166 | 3.021 | 1.267 | 1.209 |
+| mandelbrot | 3.858 | 4.758 | 3.989 | 1.233 | 1.034 |
+| fasta | 4.804 | 5.096 | 5.111 | 1.061 | 1.064 |
+| fannkuchredux | 4.511 | 5.147 | 4.706 | 1.141 | 1.043 |
+| spectralnorm | 5.437 | 6.376 | 4.473 | 1.173 | 0.823 |
 
 The previous benchmark sources are from `f1b4452b7`. These timings include
 process startup. Input generation and output comparison precede measurement.

@@ -225,22 +225,23 @@ int main(void) {
 }
 ```
 
-Measured on one 2,000,000-step relaxation loop (the benchmark
-`packages/autodiff/benchmarks/autodiff-checkpoint.x`, one process per variant,
-Apple M-series, `-O2`):
+We measured a 2,000,000-step relaxation loop on an Apple M4 Max on
+2026-12-12. Each variant of
+`packages/autodiff/benchmarks/autodiff-checkpoint.x` ran in a fresh process.
+The table reports peak resident memory and CPU time for the loop.
 
-| Variant | Peak memory | Time |
+| Variant | Peak memory | CPU time |
 | --- | --- | --- |
-| primal only | 1.6 MB | 0.033 s |
-| `$ad.reverse()` | 51.5 MB | 0.053 s |
-| `$ad.checkpoint(16)` | 3.6 MB | 0.068 s |
-| `$ad.checkpoint(64)` | 2.1 MB | 0.065 s |
-| `$ad.checkpoint(256)` | 1.8 MB | 0.066 s |
-| `$ad.checkpoint(1024)` | 1.7 MB | 0.065 s |
+| primal only | 2.2 MiB | 0.028 s |
+| `$ad.reverse()` | 49.2 MiB | 0.060 s |
+| `$ad.checkpoint(16)` | 5.3 MiB | 0.086 s |
+| `$ad.checkpoint(64)` | 2.8 MiB | 0.084 s |
+| `$ad.checkpoint(256)` | 2.5 MiB | 0.084 s |
+| `$ad.checkpoint(1024)` | 2.4 MiB | 0.088 s |
 
-Full recording stores three doubles per iteration. On this benchmark,
-checkpointing takes about a quarter longer than full recording because it
-runs the loop twice. Snapshots account for most of its memory at small `K`.
+Full recording stores three doubles per iteration. Checkpointing runs the
+loop twice. In this run, it used 2.4 to 5.3 MiB and took 0.084 to 0.088 s.
+Snapshots account for most of its memory at small `K`.
 The block tape accounts for most of its memory at large `K`.
 
 This is two-level checkpointing with a fixed block size. The

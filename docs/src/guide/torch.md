@@ -478,60 +478,52 @@ row measures a different amount of work, so compare languages within a row.
 
 | Workload | x2c, 1 thread | Python, 1 | x2c, 4 threads | Python, 4 |
 | --- | --- | --- | --- | --- |
-| Tabular training, native model | 12.86 | 15.62 | 15.00 | 18.78 |
-| Tabular training, explicit operations* | 13.57 | 16.58 | 15.69 | 19.40 |
-| Prediction, batch 1 | 8.46 | 15.01 | 8.46 | 14.94 |
-| Prediction, batch 32 | 9.39 | 13.27 | 9.44 | 13.19 |
-| Prediction, batch 256 | 12.41 | 13.11 | 17.66 | 18.03 |
-| MNIST convolutional training | 14.15 | 14.36 | 9.98 | 10.28 |
-| Sequence training, window 32 | 12.09 | 15.20 | 12.10 | 15.12 |
-| Tensor chain, explicit release | 2.60 | 2.65 | 5.97 | 6.19 |
-| Tensor chain, scope per iteration | 2.70 | 2.67 | 6.10 | 6.24 |
+| Tabular training, native model | 10.62 | 14.24 | 12.54 | 17.09 |
+| Tabular training, explicit operations* | 11.38 | 14.73 | 13.40 | 17.57 |
+| Prediction, batch 1 | 6.77 | 12.81 | 6.73 | 12.82 |
+| Prediction, batch 32 | 8.55 | 12.26 | 8.76 | 12.68 |
+| Prediction, batch 256 | 11.71 | 13.07 | 15.86 | 17.89 |
+| MNIST convolutional training | 11.87 | 11.85 | 8.11 | 8.65 |
+| Sequence training, window 32 | 11.40 | 14.27 | 10.90 | 13.65 |
+| Tensor chain, explicit release | 2.53 | 2.70 | 6.48 | 6.34 |
+| Tensor chain, scope per iteration | 2.53 | 2.63 | 5.96 | 6.67 |
 
-Small-model training took about 18-20% less time, batch-one prediction about
-44% less, and batch-32 prediction about 29% less. This is consistent with
-compiled control code reducing the overhead of frequent calls. Differences
-were small for larger prediction batches, MNIST, and the tensor chains;
-sample variation limits conclusions about those differences. More threads
-did not improve every workload. These results do not measure preprocessing
-or establish a general speedup.
+With one thread, x2c took about 47% less time for batch-one prediction.
+At batch 256 the difference fell to about 10%. The MNIST timings varied
+widely across runs. Increasing the thread count reduced median MNIST
+training time and increased median time for both tensor chains.
 
-The MNIST row uses 50 warmup batches. The chain rows come from a separate
-comparison of the two release styles; the applications were not all rerun
-with them. The
+We ran these tests on 12 December 2026. MNIST used 50 warmup batches.
+We measured the two chain lifetimes separately. The
 [benchmark harness](https://github.com/gwf/x2c/blob/main/packages/torch/benchmarks/README.md)
 describes the workloads, their counts, and how to reproduce them.
 
-\*The stock-PyTorch comparison of explicit tabular training remains a failed
-numerical check: its validation-loss difference was 0.223%, above the 0.1%
-tolerance. The other training configurations passed their tolerances. All
-three applications passed a separate Adam control that follows libtorch's
-operation order; that control measured correctness only.
-The chain checks and accumulated timing results agree exactly as reported to
-12 significant digits, without claiming bitwise equality of every tensor
-element.
+\*Explicit tabular training failed the stock PyTorch numerical check.
+Validation loss was 0.032155268 in x2c and 0.032100752 in Python.
+The relative difference of 0.170% exceeded the 0.1% tolerance. The other
+training configurations passed. All three applications passed a separate
+correctness check using libtorch's Adam operation order on both sides.
+The tensor chain results agreed to 12 significant digits.
 
-Separate startup and checkpoint diagnostics measured these ranges across
-the applications, in milliseconds:
+The startup and checkpoint tests used three samples per configuration.
+The ranges below cover the median times across applications in milliseconds.
 
 | Operation | x2c | Python |
 | --- | --- | --- |
-| Fresh-process startup | 108-113 | 488-504 |
-| Save checkpoint | 0.7-2.6 | 0.8-2.6 |
-| Reload checkpoint | 6.4-8.3 | 0.5-1.2 |
+| Fresh-process startup | 95-103 | 526-555 |
+| Save checkpoint | 0.59-2.20 | 1.00-3.20 |
+| Reload checkpoint | 5.30-7.25 | 0.66-1.26 |
 
-Startup includes imports and native initialization. Checkpoint formats differ
-between languages, so these compare application paths rather than identical
-serialization kernels.
+Startup includes imports and native initialization. Each application uses
+its own checkpoint format.
 
-Memory diagnostics measured about 151 MB for x2c versus 255 MB for Python
-after 400,000 training steps. The sequence-window sweep reached a
-cumulative process peak of 131 MB versus 257 MB. Repeated temporary creation
-with a per-request List pool ended at 143 MB versus 188 MB after 400,000
-requests. Despite that lower total, the pooled run's peak growth above its
-initial footprint was 2.24 times Python's. Native handles and canonical pool
-storage stayed bounded. These observations do not establish
-generally lower memory use.
+Peak process memory during 400,000 training steps was 147 MB for x2c
+and 248 MB for Python. The sequence-window sweep peaked at 99 MB and
+228 MB respectively. With a List pool per request, the x2c process grew
+from 60.3 MB to 147.0 MB over 400,000 requests. Python grew from 155.2 MB
+to 180.5 MB. Peak growth above the initial footprint was 3.43 times as
+large for x2c. Native handle counts and canonical pool storage stayed
+bounded. The cause of the extra growth remains unresolved.
 
 All measurements used one active desktop CPU system. They do not cover GPU
 performance, `torch.compile`, or workloads beyond these comparisons.

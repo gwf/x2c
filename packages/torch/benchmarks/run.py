@@ -122,7 +122,8 @@ def build(lane, counters=False):
 
     # Reuse the package Makefile in a private directory. Package discovery
     # uses canonical paths, so source files must be actual private copies.
-    # Refresh both trees to remove obsolete inputs; copy2 retains timestamps.
+    # Keep benchmark headers with the private package. Headers under the
+    # checkout's package root would pull its archive into the link as well.
     variant = lane + ("-counters" if counters else "")
     packages = os.path.join(common.WORK, "lanes", variant, "packages")
     package = os.path.join(packages, "torch")
@@ -131,7 +132,7 @@ def build(lane, counters=False):
         target = os.path.join(packages, name)
         if not os.path.lexists(target):
             os.symlink(os.path.join(common.ROOT, "packages", name), target)
-    for name in ("src", "generated"):
+    for name in ("src", "generated", "benchmarks"):
         target = os.path.join(package, name)
         if os.path.islink(target):
             os.unlink(target)
@@ -176,8 +177,9 @@ def build(lane, counters=False):
     subprocess.run(["clang", "-O2", "-c", os.path.join(BENCH, "membytes.c"),
                     "-o", membytes_object], check=True)
 
+    bench = os.path.join(package, "benchmarks")
     for app in X_APPS:
-        source = os.path.join(BENCH, f"{app}.x")
+        source = os.path.join(bench, f"{app}.x")
         if not os.path.exists(source):
             print(f"{app}: no source yet, skipped")
             continue
@@ -187,14 +189,14 @@ def build(lane, counters=False):
             "--build-dir", os.path.join(common.BINARIES, f"{app}-build"),
             "--x-include-dir", os.path.join(package, "src"),
             "--x-include-dir", os.path.join(package, "generated"),
-            "--x-include-dir", BENCH,
+            "--x-include-dir", bench,
             "--c-include-dir", os.path.join(package, "src"),
             "--c-include-dir", os.path.join(package, "generated"),
-            "-I", BENCH,
+            "-I", bench,
             "--package-dir", packages,
-            source, os.path.join(BENCH, "bench.x"),
-            os.path.join(BENCH, "membytes.c"),
-            os.path.join(BENCH, "handles.c"),
+            source, os.path.join(bench, "bench.x"),
+            os.path.join(bench, "membytes.c"),
+            os.path.join(bench, "handles.c"),
             *(["-D", "XT_HANDLE_COUNTERS"] if counters else []),
         ], check=True, cwd=common.ROOT)
         print(f"built {output}")

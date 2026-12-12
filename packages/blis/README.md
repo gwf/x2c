@@ -116,14 +116,13 @@ family in its generated header today. Adding packed overloads without an
 application that improves would add parallel copy paths rather than simplify
 either program.
 
-The result is `Array` rather than `List` because it is a representation
-rather than a literal, and because `cons` interns every cell: a
-List-of-Lists read of a 400x400 double result costs 59 ns per element against
-`Array`'s 9.4 ns, and leaves 160,000 numeric cells in the canonical pool. On
-the tuned profile `to_rows` reads a 400x400 result in 0.0015 s against 0.0023 s
-for the `gemm` that produced it; the same read hand-rolled over
-`at(row, column)` costs 0.0033 s. Element access through `at` remains
-available and is the right call for a handful of elements.
+`to_rows` returns an `Array` because `cons` interns every List cell. We
+multiplied a 400x400 double identity matrix by a matrix of distinct values
+on an Apple M4 Max. Across seven fresh processes, median elapsed time was
+2.39 ms for `gemm` and 1.40 ms for `to_rows` (8.7 ns per element).
+Reading each element with `at(row, column)` took 2.23 ms to build Arrays
+and 10.51 ms to build Lists (65.7 ns per element). The latter interns
+160,000 numeric cells. Use `at` to read a handful of elements.
 
 ## Copy and view behavior
 

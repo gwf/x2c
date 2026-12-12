@@ -392,6 +392,32 @@
         "regexredux",
         "pidigits"
       ]
+    },
+    {
+      "baseline_sha256": "5721ebf1bf01d1331dbaf08ffd42304d748d484b6afb6416f6c6cbc136aa1353",
+      "elapsed_over_c": {
+        "c": 1.0,
+        "cpp": 1.6085764833251452,
+        "go": 1.9134661926856613,
+        "idiomatic": 2.077933915315092,
+        "java": 8.381250558888752,
+        "python": 14.113586129993704,
+        "rust": 1.124851103012644,
+        "tuned": 1.0092129056077233
+      },
+      "measured_revision": "f376e0aa4f9d75f5298b787a6563593519b22c66",
+      "profile": "local",
+      "run_id": "20261212T205042Z",
+      "summary_benchmarks": [
+        "nbody",
+        "spectralnorm",
+        "fannkuchredux",
+        "mandelbrot",
+        "fasta",
+        "revcomp",
+        "regexredux",
+        "pidigits"
+      ]
     }
   ],
   "schema": 1

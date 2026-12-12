@@ -1,13 +1,15 @@
 # Benchmarks Game website integration
 
-This document describes a future benchmark page. It does not add a page,
-change site builds, or deploy the website. The
+The
 [suite README](../examples/shootout/README.md) owns current workload,
 parallelism, calibration, and measurement instructions.
 
 ## Select one report
 
-Use one run consistently. `make shoot-update` promotes the selected run to
+Use one run consistently. Run `make shoot-calibrate` to remeasure all
+programs and publish the local report in the checkout. For an x2c-only
+refresh against the existing calibration, run `make shoot-run` first.
+Then use `make shoot-update` to promote that run to
 tracked `examples/shootout/results/current.json` and `current.md`.
 The [current results and charts](../examples/shootout/results/README.md) are
 preserved in dev and included in a pull. Scratch run output stays ignored.
@@ -22,6 +24,7 @@ Render an existing report without running benchmarks:
 python3 examples/shootout/tools/render-charts.py \
   examples/shootout/results/current.json \
   examples/shootout/results/charts
+python3 site/scripts/render-shootout-article.py
 ```
 
 Optional renderer dependencies are pinned in
@@ -30,11 +33,11 @@ The renderer writes summary, profile, and distribution figures in PNG, SVG,
 and PDF, plus measurements, summaries, and provenance. Its labels describe
 the selected report; a chart does not establish a new measurement.
 
-For a future Astro page, copy selected figures and portable data into
-`site/public/benchmarks/<run-id>/`. Exclude machine paths, process listings,
-and private receipts from public data. Keep the original report and its
-identity beside the selected source evidence. Do not hand-edit values in the
-page or duplicate measurement logic in JavaScript.
+The article renderer writes to `site/public/charts/shootout/`. Check that
+both provenance files identify the same run and report SHA-256. Update
+`site/src/components/ShootoutCharts.astro` from that report, including the
+source revision, summary ratios, workload medians and sample count. Exclude
+machine paths, process listings and private receipts from public data.
 
 Respect `import.meta.env.BASE_URL` when constructing asset URLs. Use
 responsive images, an accessible data table or CSV download, and links to
@@ -64,10 +67,5 @@ full-size figures. Keep PDFs as optional downloads.
 - Link specifications and source attribution through
   [THIRD_PARTY.md](../examples/shootout/THIRD_PARTY.md) and the chosen manifest.
 
-A useful page starts with scope and process model, then shows summary charts,
-the complete per-problem table, profiles, and distributions. Keep proposed
-improvements separate from measured results. Provide data and source downloads.
-
-When a page is implemented, use the existing `make site-check` and local
-visual review described in [site/README.md](README.md). Public deployment
-remains a separate action.
+Run `make site-check` and review the charts locally as described in
+[README.md](README.md). Public deployment remains a separate action.

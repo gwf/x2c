@@ -21,3 +21,4 @@ Compare trends only within the same profile, calibration and cohort. Early runs 
 | 20261101T204543Z | 8 | 53fdc5b1230c | 2.69 | 1.11 | 0.95 |
 | 20261112T054633Z | 8 | c19b66401dd2 | 2.82 | 1.20 | 1.02 |
 | 20261207T223227Z | 8 | c19b66401dd2 | 2.63 | 1.18 | 1.00 |
+| 20261212T205042Z | 8 | 5721ebf1bf01 | 2.08 | 1.01 | 0.90 |
