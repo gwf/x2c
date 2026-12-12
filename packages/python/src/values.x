@@ -308,17 +308,13 @@ module PyObject *_handle_new(Var v, String type) {
   handle->value = v;
   handle->type = type;
   handle->live = 1;
-  if (t.lent) {
-    if (PyList_Append(t.lent, object)) {
-      Py_DECREF(object);
-      _python_failed();
-    }
-    return object;
-  }
   int complete = 0;
   defer if (!complete) Py_DECREF(object);
-  handle->home = _frame_home(t);
-  handle->home.refs++;
+  if (t.lent) _lend(t, object);
+  else {
+    handle->home = _frame_home(t);
+    handle->home.refs++;
+  }
   complete = 1;
   return object;
 }
@@ -447,7 +443,7 @@ module String _text(PyObject *o) {
   if (memchr(bytes, 0, length))
     _refuse(PyExc_ValueError, "an x2c String cannot hold a null character");
   _caller().interned += length;
-  return String.new_len(bytes, (int) length);
+  return x2c_string_from_bytes(bytes, (int) length);
 }
 
 module Var _list(PyObject *o) {
@@ -481,14 +477,15 @@ module Var _array(PyObject *o) {
    Python code that changes the dict. */
 module Var _map(PyObject *o) {
   if (!PyDict_Check(o)) _unexpected("dict", o);
-  PyObject *items = _made(PyDict_Items(o));
-  defer Py_DECREF(items);
+  PyObject *keys = _made(PyDict_Keys(o));
+  defer Py_DECREF(keys);
+  PyObject *values = _made(PyDict_Values(o));
+  defer Py_DECREF(values);
   Map out = Map.new();
-  ssize_t count = PyList_Size(items);
+  ssize_t count = PyList_Size(keys);
   for (ssize_t at = 0; at < count; at++) {
-    PyObject *pair = PyList_GetItem(items, at);
-    Var key = _from_py(PyTuple_GetItem(pair, 0));
-    out[key] = _from_py(PyTuple_GetItem(pair, 1));
+    Var key = _from_py(PyList_GetItem(keys, at));
+    out[key] = _from_py(PyList_GetItem(values, at));
   }
   return out;
 }
@@ -627,14 +624,15 @@ module Var _strings(PyObject *o) {
 /* Fills the collection `tag` names from a dict, read from a snapshot. */
 module Var _typed_map(Symbol tag, PyObject *o) {
   if (!PyDict_Check(o)) _unexpected("dict", o);
-  PyObject *items = _made(PyDict_Items(o));
-  defer Py_DECREF(items);
-  ssize_t count = PyList_Size(items);
+  PyObject *keys = _made(PyDict_Keys(o));
+  defer Py_DECREF(keys);
+  PyObject *values = _made(PyDict_Values(o));
+  defer Py_DECREF(values);
+  ssize_t count = PyList_Size(keys);
   Var out = _typed_map_new(tag);
   for (ssize_t at = 0; at < count; at++) {
-    PyObject *pair = PyList_GetItem(items, at);
-    PyObject *key = PyTuple_GetItem(pair, 0);
-    PyObject *value = PyTuple_GetItem(pair, 1);
+    PyObject *key = PyList_GetItem(keys, at);
+    PyObject *value = PyList_GetItem(values, at);
     switch (tag) {
       case <mapintint>: {
         MapIntInt map = out.pointer();

@@ -55,9 +55,11 @@ module typedef struct Caller {
   Frame *frame;
   unsigned calls;
   size_t interned;
-  // A Python exception carried through x2c frames, and the handles lent
-  // to the Python function now running.
-  PyObject *pending, *lent;
+  // A Python exception carried through x2c frames.
+  PyObject *pending;
+  // While the arguments of a Python function convert, where the list of
+  // the handles it is lent goes.
+  PyObject **lent;
   int foreign;
 } *Caller;
 
@@ -110,6 +112,7 @@ static void _caller_exit(void *state) {
 }
 
 static void _orphans_release(void) {
+  if (!__atomic_load_n(&orphans, __ATOMIC_RELAXED)) return;
   pthread_mutex_lock(&orphan_mutex);
   Caller t = orphans;
   orphans = NULL;
