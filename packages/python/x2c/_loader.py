@@ -35,7 +35,7 @@ def fill(module, path, flags=()):
     """Builds `path` and gives `module` its functions."""
     name = module.__name__
     manifest, image = _build.build(path, name.rpartition(".")[2], flags)
-    plans = {function["name"]: tuple(function["crossings"])
+    plans = {function["name"]: tuple(function["plan"])
              for function in manifest["functions"]}
     functions, refused = core().load(image, plans)
     refused = {**manifest["refused"], **refused}

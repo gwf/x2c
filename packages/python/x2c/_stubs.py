@@ -18,6 +18,8 @@ def annotation(crossing, kind, result):
     """The Python type of one value, from its crossing and x2c type."""
     if crossing == "(struct)":
         return "str" if kind in (["Substr"], ["Substring"]) else "Record"
+    if kind in (["bool"], ["_Bool"]):
+        return "bool" if result else "object"
     if crossing in _INTEGERS:
         return "int"
     if crossing in _FLOATS:

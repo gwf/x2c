@@ -10,6 +10,8 @@
 module typedef struct Handle {
   PyObject ob_base;
   Var value;
+  // The declared type of a pointer that has no Var tag, or NULL.
+  String type;
   Home home;
   int live;
 } Handle;
@@ -65,7 +67,8 @@ module PyObject *_to_py(Var v) {
       unsigned long n = v.ulong_value();
       return _made(PyLong_FromUnsignedLong(n));
     }
-    case <f64>: case <f32>: case <ldouble>: {
+    case <f64>: case <f32>: case <ldouble>: case <nan>: case <+inf>:
+    case <-inf>: {
       double d = v.floating();
       return _made(PyFloat_FromDouble(d));
     }
@@ -85,6 +88,12 @@ module PyObject *_to_py(Var v) {
       Block block = Bytes.block(v.pointer());
       return _made(PyBytes_FromStringAndSize(block.bytes, block.length));
     }
+    case <block>: {
+      Block block = v.pointer();
+      if (block && block.width != 1) break;
+      const char *data = block ? block.bytes : NULL;
+      return _made(PyBytes_FromStringAndSize(data, block ? block.length : 0));
+    }
     case <arraychar>: case <arrayshort>: case <arrayint>:
     case <arraylong>: case <arrayfloat>: case <arraydbl>:
       return _numbers_to_py(v.tag(), (Block) v.pointer());
@@ -96,7 +105,7 @@ module PyObject *_to_py(Var v) {
     case <mapstrings>: return _map_to_py((MapStringString) v.pointer());
     case <func>: return _callable_new((Func) v.pointer(), NULL);
   }
-  return _handle_new(v);
+  return _handle_new(v, NULL);
 }
 
 module PyObject *_text_to_py(String text) {
@@ -286,15 +295,17 @@ module void _storage_dealloc(PyObject *self) {
 
 // handles
 
-/* Wraps `v`. During a call the handle joins the call's home. A handle made
-   for a Python function's argument is lent: x2c may free its target when
-   that function returns. */
-module PyObject *_handle_new(Var v) {
+/* Wraps `v`, a pointer declared as `type` when that is known. During a
+   call the handle joins the call's home. A handle made for a Python
+   function's argument is lent: x2c may free its target when that function
+   returns. */
+module PyObject *_handle_new(Var v, String type) {
   Caller t = _caller();
   PyObject *object =
     _made(PyType_GenericAlloc((PyTypeObject *) handle_type, 0));
   Handle *handle = (Handle *) object;
   handle->value = v;
+  handle->type = type;
   handle->live = 1;
   if (t.lent) {
     if (PyList_Append(t.lent, object)) {
@@ -327,10 +338,28 @@ module void _handle_dealloc(PyObject *self) {
 
 module PyObject *_handle_repr(PyObject *self) {
   Handle *handle = (Handle *) self;
-  const char *type = Symbol.str(handle->value.tag());
+  const char *type = handle->type
+    ? handle->type : Symbol.str(handle->value.tag());
   void *target = handle->value.pointer();
   return PyUnicode_FromFormat(
     "<x2c.Handle %s %p%s>", type, target, handle->live ? "" : " ended");
+}
+
+/* Two handles are equal when they hold one x2c object. */
+module PyObject *_handle_compare(PyObject *self, PyObject *other, int op) {
+  if ((op != Py_EQ && op != Py_NE) ||
+      !PyObject_TypeCheck(other, (PyTypeObject *) handle_type))
+    return Py_NewRef(Py_NotImplemented);
+  Handle *a = (Handle *) self, *b = (Handle *) other;
+  int same = a->value.tag() == b->value.tag() &&
+             a->value.pointer() == b->value.pointer();
+  return PyBool_FromLong(same == (op == Py_EQ));
+}
+
+module Py_hash_t _handle_hash(PyObject *self) {
+  void *target = ((Handle *) self)->value.pointer();
+  Py_hash_t hash = (Py_hash_t) ((uintptr_t) target >> 3);
+  return hash == -1 ? -2 : hash;
 }
 
 /* Ends an object's hold on its home. Python may drop the last reference
@@ -463,15 +492,19 @@ module Var _map(PyObject *o) {
   return out;
 }
 
-module Var _bytes(PyObject *o) {
+module Var _bytes(PyObject *o) => Bytes.var(_block(o).bytes);
+
+/* A new Block of the bytes that the buffer `o` exports. */
+module Block _block(PyObject *o) {
   Py_buffer view;
+  if (PyUnicode_Check(o)) _unexpected("bytes", o);
   if (PyObject_GetBuffer(o, &view, PyBUF_SIMPLE)) _python_failed();
   defer PyBuffer_Release(&view);
   const void *data = view.buf;
   ssize_t size = view.len;
   Block block = Block.new(1);
   if (size) block.append(data, size);
-  return Bytes.var(block.bytes);
+  return block;
 }
 
 // typed collections from Python

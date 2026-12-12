@@ -54,3 +54,9 @@ class Error(Exception):
             else:
                 parts.append(repr(item))
         return f"{self.cause!r} " + " ".join(parts)
+
+
+# Tracebacks and pickles name these classes where users import them.
+for _public in (Symbol, Record, Error):
+    _public.__module__ = "x2c"
+del _public

@@ -12,6 +12,9 @@ module typedef struct Slot {
   // A by-value record's type name and its `from_map` function.
   String record;
   Func pack;
+  // The declared type of a pointer that has no Var tag, when the plan
+  // gives it; "void *" takes any such pointer.
+  String type;
 } Slot;
 
 module typedef struct Binding {
@@ -112,7 +115,7 @@ static Func _record_function(Map targets, String record, String suffix) {
 /* Fills `slot` for a value of `type`, whose crossing is item `at` of
    `plan`. Returns why the value has no Python form, or NULL. */
 static String _slot(Slot *slot, PyObject *plan, unsigned at, List type) {
-  Symbol crossing = plan ? _planned(plan, at) : _guessed(type);
+  Symbol crossing = plan ? _planned(slot, plan, at) : _guessed(type);
   slot->tag = crossing;
   switch (crossing) {
     case <struct>: {
@@ -131,11 +134,15 @@ static String _slot(Slot *slot, PyObject *plan, unsigned at, List type) {
     case <ullong>:
       slot->kind = <integer>;
       return NULL;
+    case <bool>:
+      slot->kind = <bool>;
+      slot->tag = <i32>;
+      return NULL;
     case <f32>: case <f64>: case <ldouble>:
       slot->kind = <floating>;
       return NULL;
     case <string>: case <symbol>: case <var>: case <list>: case <array>:
-    case <map>: case <bytes>: case <func>: case <void>:
+    case <map>: case <bytes>: case <block>: case <func>: case <void>:
       slot->kind = crossing;
       return NULL;
     case <arraychar>: case <arrayshort>: case <arrayint>: case <arraylong>:
@@ -171,13 +178,20 @@ static String _slot(Slot *slot, PyObject *plan, unsigned at, List type) {
   return NULL;
 }
 
-/* Item `at` of the report's crossings. A by-value record is `(struct)`
-   there, which no Var tag spells. */
-static Symbol _planned(PyObject *plan, unsigned at) {
+/* Item `at` of the plan: the report's crossing, then for a pointer with
+   no Var tag a space and its declared type. A by-value record is
+   `(struct)` there, which no Var tag spells, and a `bool`, which crosses
+   as an int, is `bool`. */
+static Symbol _planned(Slot *slot, PyObject *plan, unsigned at) {
   PyObject *item = PyTuple_GetItem(plan, at);
   const char *text = item ? PyUnicode_AsUTF8AndSize(item, NULL) : NULL;
   if (!text) _python_failed();
-  return strcmp(text, "(struct)") ? Symbol.new(text) : <struct>;
+  if (!strcmp(text, "(struct)")) return <struct>;
+  if (!strcmp(text, "bool")) return <bool>;
+  const char *type = strchr(text, ' ');
+  if (!type) return Symbol.new(text);
+  slot->type = String.new(type + 1);
+  return Symbol.new_len(text, (int) (type - text));
 }
 
 /* The crossing of a type the bridge knows by its spelling. Any other type
@@ -198,16 +212,27 @@ static Var _argument(Slot *slot, PyObject *o) {
   switch (slot->kind) {
     case <var>: return _from_py(o);
     case <integer>: return _integer(slot->tag, o);
+    case <bool>: {
+      int truth = PyObject_IsTrue(o);
+      if (truth < 0) _python_failed();
+      return truth;
+    }
     case <floating>: return _floating(slot->tag, o);
     case <string>: return _text(o);
     case <symbol>: {
-      Symbol symbol = Symbol.new(_text(o));
+      Symbol symbol;
+      if (!Symbol.try_new(_text(o), symbol))
+        _refuse(PyExc_ValueError, "the text is not an x2c Symbol spelling");
       return symbol;
     }
     case <list>: return _list(o);
     case <array>: return _array(o);
     case <map>: return _map(o);
     case <bytes>: return _bytes(o);
+    case <block>: {
+      if (PyObject_TypeCheck(o, (PyTypeObject *) handle_type)) break;
+      return Var.new(<block>, _block(o));
+    }
     case <text>: {
       String text = _text(o);
       const char *bytes = text ? (const char *) text : "";
@@ -234,13 +259,23 @@ static Var _argument(Slot *slot, PyObject *o) {
   _frame_meets(_caller(), handle->home);
   Var value = _handle_value(o);
   Symbol wanted = slot->kind == <pointer> ? <p48> : slot->tag;
-  if (value.tag() != wanted) {
-    const char *expected = Symbol.str(wanted);
+  if (value.tag() != wanted || !_pointer_fits(slot, handle)) {
+    const char *expected = slot->kind == <pointer> && slot->type
+      ? slot->type : Symbol.str(wanted);
     PyErr_Format(
       PyExc_TypeError, "x2c expected a %s handle, not %R", expected, o);
     _python_failed();
   }
   return value;
+}
+
+/* Whether a pointer parameter may take the handle. A pointer with no Var
+   tag is known only by its declared type, which must be the parameter's;
+   `void *` takes any. */
+static int _pointer_fits(Slot *slot, Handle *handle) {
+  if (slot->kind != <pointer> || !slot->type) return 1;
+  if (slot->type.equal("void *")) return 1;
+  return handle->type && slot->type.equal(handle->type);
 }
 
 /* An int as the exact tag the parameter declares, so the adapter converts
@@ -302,6 +337,10 @@ static Var _floating(Symbol tag, PyObject *o) {
 static PyObject *_result(Binding b, Var value) {
   switch (b.result.kind) {
     case <void>: return Py_NewRef(Py_None);
+    case <bool>: return _made(PyBool_FromLong(value.integer() != 0));
+    case <pointer>:
+      if (value.is_null()) return Py_NewRef(Py_None);
+      return _handle_new(value, b.result.type);
     case <string>: return _text_to_py((String) value.pointer());
     case <list>: return _list_to_py((List) value.pointer());
     case <substr>: return _substr_to_py((Substr *) value.pointer());
@@ -354,15 +393,23 @@ module PyObject *_call(
   try {
     _enter(t, &frame, _call_home(callable, args, count));
     FuncArg argv[count + 1];
+    Var sent[b.fixed + 1];
     for (ssize_t at = 0; at < count; at++) {
       Var value = at < b.fixed
         ? _argument(&b.slots[at], args[at]) : _from_py(args[at]);
+      if (at < b.fixed) sent[at] = value;
       argv[at] = FuncArg.value(value);
     }
-    result = _result(
-      b, b.function.apply((unsigned) count, (const FuncArg *) argv));
+    Var returned =
+      b.function.apply((unsigned) count, (const FuncArg *) argv);
+    result = _result(b, returned);
+    if (frame.home && frame.entered && !frame.claimed)
+      _spend_boxes(t, b, sent, returned);
   }
-  catch %(?code *detail): _fail(t, code, detail);
+  catch %(?code *detail): {
+    Py_CLEAR(result);
+    _fail(t, code, detail);
+  }
   if (t.frame == &frame) {
     try _leave(t, &frame);
     catch %(?code *detail): {
@@ -373,6 +420,22 @@ module PyObject *_call(
   if (!t.frame) Py_CLEAR(t.pending);
   return result;
 }
+
+/* Gives up the boxes that carried wide numbers to and from a typed
+   function. The adapter has unboxed them, so nothing else refers to them.
+   A call in a home needs this, because a home's storage does not end with
+   the call. */
+static void _spend_boxes(Caller t, Binding b, Var *sent, Var returned) {
+  Scope home = t.frame->base;
+  for (unsigned at = 0; at < b.fixed; at++)
+    if (_number_slot(&b.slots[at]) && sent[at].wide_owner() == home)
+      sent[at].move_wide_to(&t.spent);
+  if (_number_slot(&b.result) && returned.wide_owner() == home)
+    returned.move_wide_to(&t.spent);
+}
+
+static int _number_slot(Slot *slot) =>
+  slot->kind == <integer> || slot->kind == <floating>;
 
 /* Sets the Python exception for an Error that reached the boundary: the
    Python exception it carried, or `x2c.Error(cause, detail)`. */

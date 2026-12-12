@@ -35,14 +35,6 @@ def run(*command):
     return done.stdout
 
 
-def setting(x2c, name):
-    for line in run(x2c, "env").splitlines():
-        key, _, value = line.partition(" = ")
-        if key == name:
-            return value
-    sys.exit(f"{x2c} env reports no {name}")
-
-
 def copy(source, target):
     os.makedirs(os.path.dirname(target), exist_ok=True)
     if os.path.isdir(source):
@@ -66,9 +58,17 @@ def stage():
     shipped = os.path.join(HOME, "bin", "x2c")
     if not os.path.exists(shipped):
         sys.exit(__doc__)
-    if setting(checkout, "identity") != setting(shipped, "identity"):
-        sys.exit("builds/home is not this checkout's compiler; "
-                 "run make install again")
+    # The bridge is stamped by the checkout's compiler, and the driver
+    # that builds modules is a separate program; both must be the shipped
+    # ones.
+    built = os.path.join(ROOT, "builds", "0")
+    driver = os.path.join(HOME, "libexec", "x2c", "x2c-build")
+    for ours, theirs in ((os.path.join(built, "x2c"), shipped),
+                         (os.path.join(built, "libexec", "x2c-build"),
+                          driver)):
+        if digest([ours]) != digest([theirs]):
+            sys.exit(f"{theirs} is not this checkout's build; "
+                     "run make install again")
     shutil.rmtree(STAGE, ignore_errors=True)
     package = os.path.join(STAGE, "x2c")
     for part in SHIPPED:
@@ -89,7 +89,7 @@ def stage():
         "--c-system-dir", sysconfig.get_paths()["include"],
         "-o", core, os.path.join(HERE, "src", "python.x"))
     with open(os.path.join(package, "_identity.txt"), "w") as out:
-        out.write(digest([shipped, core, *sources]) + "\n")
+        out.write(digest([shipped, driver, core, *sources]) + "\n")
     return package
 
 

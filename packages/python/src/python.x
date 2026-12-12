@@ -31,6 +31,8 @@ module {
 static PyType_Slot handle_slots[] = {
   { Py_tp_dealloc, _handle_dealloc },
   { Py_tp_repr, _handle_repr },
+  { Py_tp_richcompare, _handle_compare },
+  { Py_tp_hash, _handle_hash },
   { 0, NULL } };
 static PyType_Spec handle_spec = {
   "x2c.Handle", sizeof(Handle), 0,

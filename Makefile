@@ -13,13 +13,14 @@ include etc/build-config.mk
 CORE_TARGETS = build build-safe commands commands-check verify examples \
 	check precommit agent-pr-check sanity-check clean help stats
 BUILD_TARGETS = build-install bootstrap-build bootstrap-refresh \
-	stage-1 stage-2 stage-3 packages runtime-pic wasm-runtime \
+	stage-1 stage-2 stage-3 packages runtime-pic python-wheel wasm-runtime \
 	wasm-runtime-threads \
 	wasm-runtime-tasks
 VERIFY_TARGETS = verify-sanitize verify-fixtures verify-fixtures-update \
 	proof-artifact-atomicity proof-raw-symbols proof-conformance \
 	proof-cold-collection \
-	build-recovery check-native-modules packages-check tools-check
+	build-recovery check-native-modules packages-check tools-check \
+	python-check
 DIFF_TARGETS = stage-diff-0 stage-diff-1 stage-diff-2 stage-diff-3 \
 	stage-diff-all
 DOC_TARGETS = doc-generate doc-check doc-examples doc-outputs doc-build doc-pdf \
@@ -276,6 +277,15 @@ runtime-pic: build					## Build the position-independent runtime for runtime ima
 	    $(wildcard builds/0/lib/*.c))
 	@mv builds/0/libx2c-pic.a.new builds/0/libx2c-pic.a
 
+# The Python wheel ships an installation of this build. Linux links the
+# bridge against the position-independent runtime.
+PYTHON ?= python3
+python-wheel: commands $(if $(filter Darwin,$(shell uname -s)),,runtime-pic)	## Build the Python wheel in packages/python/builds/dist
+	@$(MAKE) --no-print-directory install \
+	  PREFIX=$(CURDIR)/packages/python/builds/home \
+	  >debug/python-install.log 2>&1 || { tail -20 debug/python-install.log; exit 1; }
+	$(PYTHON) packages/python/wheel.py wheel
+
 WASM_CC ?= emcc
 WASM_AR ?= emar
 WASM_CFLAGS ?= -fsigned-char -Os -m64 -sSUPPORT_LONGJMP=emscripten
@@ -354,6 +364,11 @@ proof-conformance: build ## Optional runtime conformance comparison between prel
 check-native-modules: commands			## Build, load, and reject native modules
 	./unittest/probes/run-native-modules.sh
 	./unittest/probes/run-runtime-native-module.sh
+
+# Optional: no gate runs the Python scoreboard. `linux` in place of `run`
+# fills the Linux x86-64 cells from containers.
+python-check: python-wheel				## Optional: run and print the Python scoreboard
+	$(PYTHON) packages/python/harness/scoreboard.py run
 
 # Optional: no gate runs these offline probes of the Python tools. They build
 # nothing and use temporary directories, stubs, and synthetic records.

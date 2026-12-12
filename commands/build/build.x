@@ -511,8 +511,9 @@ CliRequest Build.module_entry(Build b) {
   Path entry = %"$(b.work_dir)/module/x2c_module.x";
   List rows = NULL;
   int runtime = b.request.kind == <run-module>, descriptors = 0;
-  if (runtime) rows = _runtime_rows(b, descriptors);
-  String exports = $source.build.module(stamp);
+  String wrappers = "";
+  if (runtime) rows = _runtime_rows(b, descriptors, wrappers);
+  String exports = wrappers + $source.build.module(stamp);
   if (descriptors)
     exports += "const char x2c_module_descriptors[] = "
                "\"x2c-module-descriptors:1\";\n";
@@ -574,10 +575,13 @@ static int _registers_descriptor(ParsedUnit &unit) {
 /* The target rows of a runtime module: one for each public function of
    its units. With `--function-report`, a function no `Func` can call gets
    no row, and the report lists every function as
-   `(NAME SIGNATURE CROSSINGS)` or `(NAME SIGNATURE REASON)`. */
-static List _runtime_rows(Build b, int &descriptors) {
+   `(NAME SIGNATURE CROSSINGS)` or `(NAME SIGNATURE REASON)`. A function
+   whose only obstacle is a `bool` or a pointer result with no Var tag is
+   called through a wrapper, whose definition is added to `wrappers`. */
+static List _runtime_rows(Build b, int &descriptors, String &wrappers) {
   Frontend frontend = Frontend.new(b.request);
-  Array rows = [], listed = [], String report = b.request.function_report;
+  Array rows = [], listed = [], defined = [];
+  String report = b.request.function_report;
   foreach (String source in b.units) {
     struct ParsedUnit unit = {0};
     if (!frontend.open_reporting(source, unit))
@@ -595,9 +599,19 @@ static List _runtime_rows(Build b, int &descriptors) {
           Type type =
             %(declare $result (bindings $declarator)).type_from_ast();
           List crossings = c.func_crossings(type, refusal);
+          Type carried = NULL;
+          String wrapper =
+            refusal ? _wrapper(c, name, type, carried) : NULL;
+          if (wrapper) {
+            crossings = c.func_crossings(carried, refusal);
+            defined.push(unit.context.export(wrapper));
+            rows.push(unit.context.export(
+              $(%"x2c_wrap_$name", %(as $name))));
+          }
           listed.push(unit.context.export(
             %($name $(c.func_signature(type))
               $(refusal ? (Var) refusal : (Var) crossings))));
+          if (wrapper) continue;
         }
         if (!refusal) rows.push(unit.context.export($(name)));
       }
@@ -609,8 +623,52 @@ static List _runtime_rows(Build b, int &descriptors) {
     try Path.write_text(report, lines);
     catch %(io-fail *detail): Diagnostics.host_error(detail);
   }
+  foreach (String definition in defined) wrappers += definition;
+  defined.free();
   listed.free();
   return rows.list_free();
+}
+
+/* Returns the definition of `x2c_wrap_NAME`, which a `Func` calls in place
+   of the function `name`, and sets `carried` to its type. The wrapper
+   returns a pointer result as `void *`, the one pointer type whose result
+   a `Func` carries untagged, and passes a `bool` as `int`, since `bool`
+   has no Var conversion. Returns NULL when neither applies or a `Func`
+   cannot call the wrapper either. */
+static String _wrapper(Compiler c, String name, Type type, Type &carried) {
+  List params = NULL, Type result = NULL, String refusal = NULL;
+  type.function_parts(params, result);
+  Type resolved = c.sym.resolve_key(result);
+  Type returned = _is_bool(result) ? %(int)
+    : resolved && resolved.is_pointer() ? %(* void) : result;
+  String declared = "", passed = "";
+  Array taken = [];
+  defer taken.free();
+  int at = 0, changed = !(returned === result);
+  foreach (Type parameter in params) {
+    Type given = _is_bool(parameter) ? %(int) : parameter;
+    changed |= !(given === parameter);
+    String spelling = given.spelling();
+    // A function pointer or array type is not spelled before its name.
+    if (spelling.contains("(") || spelling.contains("[")) return NULL;
+    String between = at ? ", " : "";
+    declared += %"$between$spelling a$at";
+    passed += %"$(between)a$at";
+    taken.push(given);
+    at++;
+  }
+  if (!changed) return NULL;
+  carried = cons(at ? $(<func>, taken.list()) : type.car(), returned);
+  if (!c.func_crossings(carried, refusal)) return NULL;
+  String call = returned === %(void) ? "" : "return ";
+  if (!at) declared = "void";
+  String body = %"{ $call$name($passed); }";
+  return %"static $(returned.spelling()) x2c_wrap_$name($declared) $body\n";
+}
+
+static int _is_bool(Type type) {
+  String spelling = type.spelling();
+  return spelling == "bool" || spelling == "_Bool";
 }
 
 /* Writes the entry unit `entry`, which includes each of `units`, defines

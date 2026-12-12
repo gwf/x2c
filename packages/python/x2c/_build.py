@@ -14,7 +14,7 @@ import time
 
 from . import _forms
 
-FORMAT = 1
+FORMAT = 4
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORE = "_core.abi3.so"
 # Record types the bridge maps itself, so they need no map conversion.
@@ -137,6 +137,7 @@ def _rebuild(source, name, flags, entry):
             manifest["functions"].append({
                 "name": function, "signature": _forms.show(signature),
                 "crossings": [_crossing(item) for item in crossing],
+                "plan": plan(row),
                 "display": note.get("display") or function,
                 "doc": note.get("doc") or "",
                 "params": [str(item) for item in note.get("params") or ()],
@@ -184,6 +185,33 @@ def _compile(unit, source, name, flags, work):
 
 def _crossing(item):
     return "(struct)" if isinstance(item, list) else str(item)
+
+
+def plan(row):
+    """What the bridge is told of a bound function: for each value, result
+    first, its crossing, then for a pointer with no Var tag its type."""
+    signature = row[1]
+    kinds = [signature[1:], *signature[0][1]]
+    out = []
+    for crossing, kind in zip(row[2], kinds):
+        text = _crossing(crossing)
+        if kind in (["bool"], ["_Bool"]):
+            text = "bool"
+        elif text == "p48":
+            text += " " + pointer_name(kind)
+        out.append(text)
+    return out
+
+
+def pointer_name(kind):
+    """Spells a pointer type as C does, without `const`: `Stack`,
+    `Point *`, `void *`."""
+    kind = [item for item in kind if item != "const"]
+    if kind[:1] == ["*"]:
+        return pointer_name(kind[1:]) + " *"
+    return " ".join(
+        pointer_name(item) if isinstance(item, list) else str(item)
+        for item in kind)
 
 
 def _record_types(rows):
@@ -245,7 +273,8 @@ def _derive(source, name, flags, work, records):
 def _deps(source, work):
     """Every file the build read outside the toolchain, with its digest."""
     paths = {source}
-    skip = (home() + os.sep, work + os.sep)
+    skip = tuple(os.path.realpath(folder) + os.sep
+                 for folder in (home(), work))
     for folder, _, files in os.walk(os.path.join(work, "build")):
         for file in files:
             if file.endswith(".d"):

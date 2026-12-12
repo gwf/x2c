@@ -41,6 +41,7 @@
 - [Packages](guide/packages.md)
 - [Wrapping a C Library](guide/wrapping-c-libraries.md)
 - [Load native functions](guide/native-modules.md)
+- [Call x2c from Python](guide/python.md)
 - [Commands and Files](guide/scripting.md)
 - [Time, Random Values, and Encodings](guide/time-random-encodings.md)
 - [Sockets and HTTP](guide/networking.md)

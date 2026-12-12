@@ -100,6 +100,7 @@ apps/notes/bench/notes-database|probe|none||-|Shared database support for option
 apps/notes/bench/threaded-notes|probe|none||-|Optional Notes comparison with one database thread.
 apps/native-functions/host|optional|none||-|Build with --export-runtime and pass examples/apps/native-functions/math.x.
 apps/native-functions/math|optional|none||-|Module compiled and loaded by the native-functions host.
+apps/python-import/shop|optional|none||-|Imported by examples/apps/python-import/main.py; needs the wheel from make python-wheel.
 apps/task-gateway|showcase|run||expected/apps-task-gateway.stdout|Serve queued jobs over HTTP and check timeout and shutdown on loopback.
 apps/notes/notes|optional|none||-|SQLite-backed notes server; make -C examples/apps/notes check.
 

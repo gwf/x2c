@@ -23,8 +23,9 @@ int main(void) {
 ```
 
 `module.names()` lists the exported functions. Lookup returns NULL for an
-unknown name. To compile the module separately on macOS, pass the actual
-host to the linker.
+unknown name. To compile the module separately, build it with
+`--kind module`. On macOS, `--loader` names the host, and the linker then
+reports a runtime function that host lacks.
 
 ```sh
 x2c build --export-runtime -o host host.x

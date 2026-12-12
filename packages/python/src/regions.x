@@ -25,7 +25,10 @@ module typedef struct Hold { Shelf shelf; struct Hold *next; } *Hold;
    are joined: the child names its parent, and the root owns the storage. */
 module typedef struct Home {
   struct Home *parent;
-  Scope scope;
+  // The region of the call that made the first handle, and the Scope that
+  // later calls in the home allocate in. The second is not an arena, so a
+  // block in it can be given up before the home ends.
+  Scope scope, work;
   Hold holds;
   long refs;
   // The thread running a call in this home.
@@ -45,6 +48,8 @@ module typedef struct Frame {
 module typedef struct Caller {
   struct Caller *next;
   Shelf shelf;
+  // Boxes of wide numbers that calls in homes have finished with.
+  Scope spent;
   Frame *frame;
   unsigned calls;
   size_t interned;
@@ -108,6 +113,7 @@ static void _orphans_release(void) {
   pthread_mutex_unlock(&orphan_mutex);
   while (t) {
     Caller next = t.next;
+    if (t.spent) Scope.destroy(t.spent);
     _shelf_release(t.shelf);
     free(t);
     t = next;
@@ -152,6 +158,7 @@ module Home _home_root(Home home) {
 module void _home_release(Home home) {
   while (home && !--home.refs) {
     Home parent = home.parent;
+    if (home.work) Scope.destroy(home.work);
     if (home.scope) Scope.destroy(home.scope);
     while (home.holds) {
       Hold hold = home.holds;
@@ -174,7 +181,8 @@ module Home _home_join(Home a, Home b) {
     raise %(bad-state (operation "python-call")
                       (reason "a handle is in use by another call"));
   b.scope.transfer(a.scope);
-  b.scope = NULL;
+  if (b.work) b.work.transfer(a.scope);
+  b.scope = b.work = NULL;
   Hold last = b.holds;
   while (last.next) last = last.next;
   last.next = a.holds;
@@ -205,7 +213,8 @@ module void _enter(Caller t, Frame *f, Home home) {
   if (home) {
     home.user = t;
     f->pool = home.holds.shelf.pool;
-    Scope.push(&home.scope);
+    if (!home.work) home.work = Scope.new_named("python-home");
+    Scope.push(&home.work);
   }
   else {
     f->pool = t.shelf.pool;
@@ -231,7 +240,12 @@ module void _leave(Caller t, Frame *f) {
     else if (!f->home) Scope.destroy(f->scope);
   }
   if (t.frame) return;
-  if (t.shelf.refs > 1 || t.interned > (1 << 18) || !(++t.calls & 63)) {
+  int due = !(++t.calls & 63);
+  if (due && t.spent) {
+    Scope.destroy(t.spent);
+    t.spent = NULL;
+  }
+  if (t.shelf.refs > 1 || t.interned > (1 << 18) || due) {
     _shelf_turn(t);
     t.interned = 0;
   }

@@ -4,6 +4,8 @@ With this package installed, `import name` finds `name.x` on `sys.path`,
 compiles it once, and returns a module whose functions are the public
 functions of that file. An x2c Error arrives as `x2c.Error`.
 """
+import _x2c_hook  # noqa: F401  (the finder, when x2c.pth did not run)
+
 from ._values import Error, Record, Symbol
 from ._build import BuildError
 

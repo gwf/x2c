@@ -1,18 +1,29 @@
 #!/usr/bin/env python3
 """Print the Python front door scoreboard, or run rows that fill it.
 
-    scoreboard.py                 print every row from the recorded results
-    scoreboard.py run [ROW ...]   run rows on this machine, then print
-    scoreboard.py linux [ROW ...] run rows in a Linux x86-64 container
+    scoreboard.py                     print every row from recorded results
+    scoreboard.py run [--scale N] [ROW ...]
+                                      run rows on this machine, then print
+    scoreboard.py linux [--scale N] [ROW ...]
+                                      run rows in Linux x86-64 containers
 
 A row with no recorded result prints "not run". Each row records one JSON
 file per platform under packages/python/builds/scoreboard/.
+
+`run` installs the wheel from packages/python/builds/dist into a fresh
+virtual environment in a temporary directory, copies the rows and their
+x2c sources there, and runs each row with that environment's Python: no
+row imports anything from this checkout. The census row alone reads the
+checkout, whose sources it counts. `--scale` shrinks every count for a
+trial run; a row is green only at scale 1.
 """
 import json
 import os
 import platform
+import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PACKAGE = os.path.dirname(HERE)
@@ -52,17 +63,13 @@ def load(name, where):
         return None
 
 
-def record(name, status, summary, details=None):
-    """Called by a row to store its result for this platform."""
-    where = host_platform()
+def record(name, where, result, python):
+    """Stores a row's result for one platform."""
     os.makedirs(os.path.join(RESULTS, where), exist_ok=True)
-    result = {"row": name, "platform": where, "status": status,
-              "summary": summary, "details": details or {},
-              "python": platform.python_version()}
+    result = dict(result, row=name, platform=where, python=python)
     with open(result_path(name, where), "w") as out:
         json.dump(result, out, indent=1, sort_keys=True)
         out.write("\n")
-    return result
 
 
 def cell(result):
@@ -83,26 +90,180 @@ def show(out=sys.stdout):
                 print(f"      {line}", file=out)
 
 
-def run(names):
-    wanted = names or [name for name, _, _ in ROWS]
-    known = {name for name, _, _ in ROWS}
-    for name in wanted:
+def wheel_for(where):
+    tag = {"macos-arm64": ("macosx", "arm64"),
+           "linux-x86_64": ("linux", "x86_64")}[where]
+    dist = os.path.join(PACKAGE, "builds", "dist")
+    found = [os.path.join(dist, file) for file in sorted(
+        os.listdir(dist) if os.path.isdir(dist) else ())
+        if file.endswith(".whl") and all(part in file for part in tag)]
+    if not found:
+        sys.exit(f"no wheel for {where} in {os.path.relpath(dist, ROOT)}; "
+                 "run make python-wheel")
+    return max(found, key=os.path.getmtime)
+
+
+def options(argv):
+    """`(scale, row names)` from `[--scale N] [ROW ...]`."""
+    scale = "1"
+    if argv[:1] == ["--scale"]:
+        scale, argv = argv[1], argv[2:]
+    known = [name for name, _, _ in ROWS]
+    for name in argv:
         if name not in known:
             sys.exit(f"unknown row: {name}")
-    for name in wanted:
-        script = os.path.join(HERE, "rows", name + ".py")
-        if not os.path.exists(script):
-            print(f"{name}: no runner yet", file=sys.stderr)
-            continue
-        subprocess.run([sys.executable, script], check=False)
+    return scale, argv or known
+
+
+def run(argv):
+    scale, wanted = options(argv)
+    where = host_platform()
+    wheel = wheel_for(where)
+    scratch = tempfile.mkdtemp(prefix="x2c-scoreboard-")
+    try:
+        for part in ("rows", "cases"):
+            shutil.copytree(os.path.join(HERE, part),
+                            os.path.join(scratch, part))
+        python = os.path.join(scratch, "venv", "bin", "python")
+        subprocess.run([sys.executable, "-m", "venv",
+                        os.path.join(scratch, "venv")], check=True)
+        subprocess.run([python, "-m", "pip", "install", "--no-index",
+                        "--no-deps", "--disable-pip-version-check", "-q",
+                        wheel], check=True)
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+               "HOME": os.path.join(scratch, "home"), "LANG": "C.UTF-8",
+               "PYTHONPATH": os.path.join(scratch, "cases"),
+               "X2C_PYTHON_CACHE": os.path.join(scratch, "cache")}
+        os.makedirs(env["HOME"])
+        for name in wanted:
+            # The install row makes its own environments, one for each
+            # CPython on this machine.
+            runner = sys.executable if name == "install" else python
+            out = os.path.join(scratch, name + ".json")
+            print(f"running {name} ...", file=sys.stderr, flush=True)
+            done = subprocess.run(
+                [runner, os.path.join(scratch, "rows", name + ".py"),
+                 "--out", out, "--wheel", wheel, "--root", ROOT,
+                 "--scale", scale],
+                cwd=os.path.join(scratch, "cases"),
+                env=os.environ if name == "install" else env)
+            try:
+                with open(out) as source:
+                    result = json.load(source)
+            except (OSError, ValueError):
+                result = {"status": "red", "summary":
+                          "the row's process ended with status "
+                          f"{done.returncode} and no result", "details": {}}
+            if scale != "1":
+                result["summary"] += f" (trial at scale {scale})"
+            record(name, where, result, platform.python_version())
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
+
+
+# Linux x86-64 runs in containers. One long-lived container holds a copy
+# of this checkout and its build; the install row uses a fresh container
+# of each CPython image with only the wheel mounted.
+CONTAINER = "x2c-linux"
+IMAGES = ("python:3.12-bookworm", "python:3.13-bookworm",
+          "python:3.14-bookworm")
+INSIDE = "/work/x2c"
+BUILD = ("make build BUILD_JOBS=1 && make runtime-pic BUILD_JOBS=8 && "
+         f"make install PREFIX={INSIDE}/packages/python/builds/home && "
+         "python3 packages/python/wheel.py wheel")
+
+
+def docker(*arguments, **more):
+    return subprocess.run(["docker", *arguments], **more)
+
+
+def linux(argv):
+    scale, wanted = options(argv)
+    where = "linux-x86_64"
+    if not shutil.which("docker"):
+        sys.exit("the Linux rows need docker; their cells stay as they are")
+    state = docker("inspect", "-f", "{{.State.Running}}", CONTAINER,
+                   capture_output=True, text=True).stdout.strip()
+    if not state:
+        docker("run", "-d", "--name", CONTAINER, "--platform", "linux/amd64",
+               IMAGES[1], "sleep", "infinity", check=True)
+    elif state != "true":
+        docker("start", CONTAINER, check=True)
+    # Copy the checkout's tracked and new files; the container keeps its
+    # own builds.
+    files = subprocess.run(
+        ["git", "ls-files", "-co", "--exclude-standard", "-z"], cwd=ROOT,
+        capture_output=True, check=True).stdout.split(b"\0")
+    docker("exec", CONTAINER, "mkdir", "-p", INSIDE, check=True)
+    with tempfile.NamedTemporaryFile() as listed:
+        listed.write(b"\0".join(
+            file for file in files if file and os.path.lexists(
+                os.path.join(ROOT.encode(), file))))
+        listed.flush()
+        pack = subprocess.Popen(
+            ["tar", "-c", "--no-xattrs", "--null", "-T", listed.name, "-f", "-"], cwd=ROOT,
+            stdout=subprocess.PIPE,
+            env=dict(os.environ, COPYFILE_DISABLE="1"))
+        unpack = docker("exec", "-i", CONTAINER, "tar", "-x", "-C", INSIDE,
+                        "-f", "-", stdin=pack.stdout)
+        if pack.wait() or unpack.returncode:
+            sys.exit("could not copy the checkout into the container")
+    print("building in the container ...", file=sys.stderr, flush=True)
+    built = docker("exec", "-w", INSIDE, CONTAINER, "sh", "-c",
+                   f"({BUILD}) >/tmp/python-build.log 2>&1")
+    if built.returncode:
+        docker("exec", CONTAINER, "tail", "-30", "/tmp/python-build.log")
+        sys.exit("the Linux build failed; its cells stay as they are")
+    dist = os.path.join(PACKAGE, "builds", "dist")
+    results = os.path.join(RESULTS, where)
+    os.makedirs(results, exist_ok=True)
+    docker("cp", f"{CONTAINER}:{INSIDE}/packages/python/builds/dist/.", dist,
+           check=True)
+    inside = [name for name in wanted if name != "install"]
+    if inside:
+        docker("exec", "-w", INSIDE, CONTAINER, "python3",
+               "packages/python/harness/scoreboard.py", "run", "--scale",
+               scale, *inside, stdout=subprocess.DEVNULL)
+        for name in inside:
+            docker("cp", f"{CONTAINER}:{INSIDE}/packages/python/builds/"
+                   f"scoreboard/{where}/{name}.json", results)
+    if "install" in wanted:
+        linux_install(where, dist, results)
+
+
+def linux_install(where, dist, results):
+    wheel = os.path.basename(wheel_for(where))
+    parts = tempfile.mkdtemp(prefix="install-", dir=results)
+    try:
+        for image in IMAGES:
+            print(f"running install in {image} ...", file=sys.stderr,
+                  flush=True)
+            docker("run", "--rm", "--platform", "linux/amd64",
+                   "-v", f"{dist}:/wheels:ro",
+                   "-v", f"{os.path.join(HERE, 'rows')}:/rows:ro",
+                   "-v", f"{parts}:/out", image, "python3",
+                   "/rows/install.py", "--out",
+                   f"/out/{image.replace(':', '-')}.json", "--wheel",
+                   f"/wheels/{wheel}", "--pythons", "python3")
+        found = sorted(os.path.join(parts, file)
+                       for file in os.listdir(parts))
+        if not found:
+            return
+        merged = os.path.join(parts, "merged")
+        subprocess.run([sys.executable,
+                        os.path.join(HERE, "rows", "install.py"), "--out",
+                        merged, "--merge", *found], check=True)
+        with open(merged) as source:
+            record("install", where, json.load(source), "one per image")
+    finally:
+        shutil.rmtree(parts, ignore_errors=True)
 
 
 def main(argv):
     if argv[:1] == ["run"]:
         run(argv[1:])
     elif argv[:1] == ["linux"]:
-        script = os.path.join(HERE, "linux.sh")
-        subprocess.run([script, *argv[1:]], check=False)
+        linux(argv[1:])
     elif argv:
         sys.exit(__doc__)
     show()
