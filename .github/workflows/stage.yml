@@ -56,7 +56,9 @@ jobs:
           persist-credentials: false
       - id: matrix
         run: python3 tools/release-candidate.py matrix >> "$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@v8
+      # This copy stays under gwf/x2c Actions authority, unlike the release.
+      - name: Recover immutable candidate
+        uses: actions/download-artifact@v8
         with:
           name: candidate
           path: candidate
@@ -119,10 +121,22 @@ jobs:
     needs: verify
     runs-on: ubuntu-24.04
     environment: staging-publication
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Recover immutable attestation subjects
+        uses: actions/download-artifact@v8
+        with:
+          name: candidate
+          path: selected
+          run-id: ${{ inputs.build_run }}
+          github-token: ${{ github.token }}
       - uses: actions/create-github-app-token@v2
         id: staging-token
         with:
@@ -137,8 +151,23 @@ jobs:
         run: |
           python3 tools/release-candidate.py fetch \
             --repository gwf/x2c-staging --identity "$IDENTITY" --output candidate
+          for name in candidate.json site-staging.json site-production.json; do
+            cmp "selected/$name" "candidate/$name"
+          done
           python3 tools/release-candidate.py receipt --candidate candidate \
             --destination staging \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           python3 tools/release-candidate.py publish --candidate candidate \
             --repository gwf/x2c-staging --destination staging
+      - name: Attest exact verified candidate manifest
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: selected/candidate.json
+      - name: Attest exact verified staging site manifest
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: selected/site-staging.json
+      - name: Attest exact verified production site manifest
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: selected/site-production.json
