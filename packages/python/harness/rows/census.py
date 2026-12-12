@@ -68,8 +68,14 @@ def dependency_includes(package, known={}):
         words = expand(values.get("PACKAGE_X_FLAGS", "")).split()
         known[package] = [
             item for flag, path in zip(words, words[1:])
-            if flag == "-I" and os.path.isdir(path) for item in ("-I", path)]
+            if flag == "-I" for item in ("-I", path)]
     return known[package]
+
+
+def headers_missing(extra):
+    """Whether a native header directory the unit reads is not installed."""
+    return any(flag == "-I" and not os.path.isdir(path)
+               for flag, path in zip(extra, extra[1:]))
 
 
 def report(compiler, unit, extra, work):
@@ -129,12 +135,15 @@ def main():
     bound = 0
     refused = collections.Counter()
     types = collections.Counter()
-    unexplained, untranslated = [], []
+    unexplained, untranslated, skipped = [], [], []
     functions = 0
     listed = units(root)
     for unit in listed:
         name = os.path.relpath(unit, root)
         extra = flags(root, unit)
+        if headers_missing(extra):
+            skipped.append(name)
+            continue
         try:
             public = [record for _, record in _forms.functions(
                 _forms.dump(compiler, [unit], extra))]
@@ -172,16 +181,20 @@ def main():
              f"{len(unexplained)} unexplained"]
     lines += [f"refused {count:5,}  {reason}"
               for reason, count in refused.most_common()]
+    lines += [f"skipped {item}: its native headers are not installed here"
+              for item in skipped]
     lines += [f"NOT TRANSLATED {item}" for item in untranslated]
     lines += [f"UNEXPLAINED {item}" for item in unexplained[:20]]
     _common.finish(
         options.out, not unexplained and not untranslated,
         f"{functions:,} functions: {bound:,} bound, "
         f"{sum(refused.values()):,} refused with a reason, "
-        f"{len(unexplained)} unexplained",
+        f"{len(unexplained)} unexplained"
+        + (f"; {len(skipped)} units skipped" if skipped else ""),
         lines, {"bound": bound, "refused": dict(refused),
                 "refused_types": dict(types.most_common(60)),
-                "unexplained": unexplained, "untranslated": untranslated})
+                "unexplained": unexplained, "untranslated": untranslated,
+                "skipped": skipped})
 
 
 if __name__ == "__main__":

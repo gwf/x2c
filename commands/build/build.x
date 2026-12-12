@@ -601,7 +601,7 @@ static List _runtime_rows(Build b, int &descriptors, String &wrappers) {
           List crossings = c.func_crossings(type, refusal);
           Type carried = NULL;
           String wrapper =
-            refusal ? _wrapper(c, name, type, carried) : NULL;
+            refusal ? _wrapper(c, name, type, carried, refusal) : NULL;
           if (wrapper) {
             crossings = c.func_crossings(carried, refusal);
             defined.push(unit.context.export(wrapper));
@@ -634,9 +634,11 @@ static List _runtime_rows(Build b, int &descriptors, String &wrappers) {
    returns a pointer result as `void *`, the one pointer type whose result
    a `Func` carries untagged, and passes a `bool` as `int`, since `bool`
    has no Var conversion. Returns NULL when neither applies or a `Func`
-   cannot call the wrapper either. */
-static String _wrapper(Compiler c, String name, Type type, Type &carried) {
-  List params = NULL, Type result = NULL, String refusal = NULL;
+   cannot call the wrapper either; `refusal` then names what stops the
+   wrapper. */
+static String _wrapper(
+  Compiler c, String name, Type type, Type &carried, String &refusal) {
+  List params = NULL, Type result = NULL, String remaining = NULL;
   type.function_parts(params, result);
   Type resolved = c.sym.resolve_key(result);
   Type returned = _is_bool(result) ? %(int)
@@ -659,7 +661,10 @@ static String _wrapper(Compiler c, String name, Type type, Type &carried) {
   }
   if (!changed) return NULL;
   carried = cons(at ? $(<func>, taken.list()) : type.car(), returned);
-  if (!c.func_crossings(carried, refusal)) return NULL;
+  if (!c.func_crossings(carried, remaining)) {
+    refusal = remaining;
+    return NULL;
+  }
   String call = returned === %(void) ? "" : "return ";
   if (!at) declared = "void";
   String body = %"{ $call$name($passed); }";

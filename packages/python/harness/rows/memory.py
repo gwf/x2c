@@ -45,6 +45,7 @@ def cases():
         "long": lambda: echo.echo_long(1 << 40),
         "int": lambda: echo.echo_int(-7),
         "unsigned long": lambda: echo.echo_ulong((1 << 64) - 1),
+        "bool": lambda: echo.is_even(echo.count_true(True, False, 1)),
         "double": lambda: echo.echo_double(2.5),
         "float": lambda: echo.echo_float(2.5),
         "String": lambda: echo.echo_string("a string of ordinary length"),

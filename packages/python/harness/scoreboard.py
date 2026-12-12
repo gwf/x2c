@@ -44,6 +44,10 @@ ROWS = (
 )
 
 
+# Rows that count the same things at every scale.
+UNSCALED = ("install", "census")
+
+
 def host_platform():
     system = {"Darwin": "macos", "Linux": "linux"}.get(platform.system())
     machine = {"aarch64": "arm64", "AMD64": "x86_64"}.get(
@@ -154,7 +158,7 @@ def run(argv):
                 result = {"status": "red", "summary":
                           "the row's process ended with status "
                           f"{done.returncode} and no result", "details": {}}
-            if scale != "1":
+            if scale != "1" and name not in UNSCALED:
                 result["summary"] += f" (trial at scale {scale})"
             record(name, where, result, platform.python_version())
     finally:
