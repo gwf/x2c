@@ -653,7 +653,8 @@ static void _emit_text(Logger logger, const LogEvent *event, Var data) {
       context.batch.append(out.content.bytes, out.content.length);
       if (++context.pending == context.batch_size || event.level == <error>)
         _flush_text(logger, data);
-    } else {
+    }
+    else {
       context.file.write(out.content.bytes, 1, out.content.length);
       if (context.batch_size == 1) fflush(context.file);
     }
