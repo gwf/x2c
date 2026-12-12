@@ -88,6 +88,7 @@ code:not(pre code) {
 .hero-prose a,
 .section-overview a,
 .section-exit a,
+.package-note a,
 .feature-copy a,
 .docs-copy a:not(.button),
 .deal-copy>p a,
@@ -745,7 +746,8 @@ html:has(.landing-header) {
   color: var(--muted-light);
 }
 
-.section-exit a {
+.section-exit a,
+.package-note a {
   color: inherit;
 }
 
