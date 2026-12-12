@@ -14,20 +14,13 @@ static const size_t ARENA_MAX_ALLOC = 4096;
 
 // block layout
 
-/* Native allocation alignment leaves the low pointer bits clear. At a list
-   head, `prev` stores the owning Scope with bit 0 set; every other `prev` is
-   the untagged preceding ScopeAlloc. Arena allocations store a 16-byte header
-   with bit 1 set in its first word. */
+/* Native allocation alignment leaves the low pointer bits clear. A listed
+   allocation's `prev` is the preceding ScopeAlloc, or NULL at the head. Arena
+   allocations store a 16-byte header with bit 1 set in its first word. */
 static macro Expression $scope.ptr_alloc(Expr $p) =>
   ((ScopeAlloc) ((char *) ($p) - sizeof(struct ScopeAlloc)));
 static macro Expression $scope.alloc_ptr(Expr $a) =>
   ((void *) ((char *) ($a) + sizeof(struct ScopeAlloc)));
-static macro Expression $scope.tag_pointer(Expr $p) =>
-  ((void *) ((uintptr_t) ($p) | (uintptr_t) 1));
-static macro Expression $scope.untag_pointer(Expr $p) =>
-  ((void *) ((uintptr_t) ($p) & ~((uintptr_t) 1)));
-static macro Expression $scope.is_tagged(Expr $p) =>
-  ((uintptr_t) ($p) & (uintptr_t) 1);
 
 static typedef struct ScopeArenaHeader {
   uintptr_t owner_tagged;
@@ -43,17 +36,29 @@ _Static_assert(
 static macro Expression $scope.ptr_arena(Expr $p) =>
   (((ScopeArenaHeader *) ($p)) - 1);
 
-/* Every allocation keeps its requested payload size and optional destructor
-   before the public header. ScopeAlloc remains immediately before the payload
-   and the combined prefix preserves native allocation alignment. */
+/* Every listed allocation keeps its requested payload size and owning Scope
+   before the public header. ScopeAlloc remains immediately before the payload.
+   Owner bit 0 marks an allocation with a ScopeFinalizer before its metadata.
+   The combined prefix preserves native allocation alignment either way. */
 static typedef struct ScopeMetadata {
   size_t requested_size;
-  void (*drop)(void *);
+  uintptr_t owner_tagged;
 } ScopeMetadata;
+
+static typedef struct ScopeFinalizer {
+  void (*drop)(void *), *padding;
+} ScopeFinalizer;
+
+static const size_t ALLOC_PREFIX =
+  sizeof(ScopeMetadata) + sizeof(struct ScopeAlloc);
+static const size_t MAX_ALLOC_SIZE =
+  SIZE_MAX - sizeof(ScopeFinalizer) - sizeof(ScopeMetadata) -
+    sizeof(struct ScopeAlloc);
 
 _Static_assert(
   (sizeof(ScopeMetadata) + sizeof(struct ScopeAlloc)) %
-    _Alignof(max_align_t) == 0,
+    _Alignof(max_align_t) == 0 &&
+  sizeof(ScopeFinalizer) % _Alignof(max_align_t) == 0,
   "Scope allocation prefix must preserve payload alignment");
 
 static macro Expression $scope.alloc_meta(Expr $a) =>
@@ -225,9 +230,7 @@ Scope Scope.owner(void *ptr) {
   uintptr_t word = _header_word(ptr);
   if (__builtin_expect((word & (uintptr_t) 2) != 0, 0))
     return (Scope) (word & ~(uintptr_t) 3);
-  ScopeAlloc alloc = $scope.ptr_alloc(ptr);
-  while (alloc && !$scope.is_tagged(alloc.prev)) alloc = alloc.prev;
-  return alloc ? $scope.untag_pointer(alloc.prev) : NULL;
+  return _owner($scope.ptr_alloc(ptr));
 }
 
 /** Relinks one allocation onto the scope held by `slot`.
@@ -276,8 +279,7 @@ void x2c_scope_check_move(void *ptr, Scope *slot) {
 /** Moves one allocation immediately before another in its owner's list.
     Both pointers must name distinct live Scope allocations under exclusive
     access. This internal storage-replacement operation preserves payloads
-    and finalizers. Ordinary list blocks relink without owner lookup.
-    An arena block can stay with an anchor in the same scope.
+    and finalizers. An arena block can stay with an anchor in the same scope.
     Raises: `<bad-state>` when moving an arena-allocated block to a different
     owner.
 */
@@ -296,6 +298,7 @@ void Scope.move_before(void *ptr, void *anchor) {
   }
   ScopeAlloc before = $scope.ptr_alloc(anchor);
   _detach(alloc);
+  _set_owner(alloc, _owner(before));
   _relink(alloc, before.prev, before);
 }
 
@@ -322,12 +325,12 @@ meta native void *Scope.realloc(void *ptr, size_t size) {
   ScopeAlloc old = $scope.ptr_alloc(ptr), next = old.next, prev = old.prev;
   ScopeMetadata *old_meta = $scope.alloc_meta(old);
   size_t old_size = old_meta.requested_size;
-  if (size > SIZE_MAX - sizeof(ScopeMetadata) - sizeof(struct ScopeAlloc))
-    $scope.fail(<size-limit>, "Scope.realloc");
-  ScopeMetadata *meta = _raw_realloc(
-    old_meta, sizeof(ScopeMetadata) + sizeof(struct ScopeAlloc) + size);
-  meta.requested_size = size;
-  ScopeAlloc replacement = (ScopeAlloc) (meta + 1);
+  if (size > MAX_ALLOC_SIZE) $scope.fail(<size-limit>, "Scope.realloc");
+  char *base = _native_base(old_meta);
+  size_t prefix = (char *) ptr - base;
+  base = _raw_realloc(base, prefix + size);
+  ScopeAlloc replacement = $scope.ptr_alloc(base + prefix);
+  $scope.alloc_meta(replacement).requested_size = size;
   _relink(replacement, prev, next);
   _record_resize(old_size, size);
   return $scope.alloc_ptr(replacement);
@@ -346,7 +349,7 @@ static int _needs_move(void *ptr, Scope *slot) {
 
 static void *_malloc_in(Scope *slot, size_t size, void (*drop)(void *)) {
   if (!slot) $scope.fail(<bad-arg>, "Scope.malloc");
-  if (size > SIZE_MAX - sizeof(ScopeMetadata) - sizeof(struct ScopeAlloc)) {
+  if (size > MAX_ALLOC_SIZE) {
     if (x2c_error_runtime_ready)
       $scope.fail(<size-limit>, "Scope.malloc");
     _raw_fatal("allocation size overflow");
@@ -404,11 +407,13 @@ static void _arena_grow(ScopeArena arena, size_t need) {
 }
 
 static void *_heap_alloc(Scope scope, size_t size, void (*drop)(void *)) {
-  ScopeMetadata *meta = _data_malloc(
-    sizeof(ScopeMetadata) + sizeof(struct ScopeAlloc) + size);
-  meta.requested_size = size;
-  meta.drop = drop;
-  ScopeAlloc alloc = (ScopeAlloc) (meta + 1);
+  size_t prefix = ALLOC_PREFIX + (drop ? sizeof(ScopeFinalizer) : 0);
+  char *base = _data_malloc(prefix + size);
+  if (drop) ((ScopeFinalizer *) base).drop = drop;
+  ScopeAlloc alloc = $scope.ptr_alloc(base + prefix);
+  *$scope.alloc_meta(alloc) = (ScopeMetadata) {
+    .requested_size = size, .owner_tagged = drop != NULL
+  };
   _attach(scope, alloc);
   return $scope.alloc_ptr(alloc);
 }
@@ -451,8 +456,7 @@ static void *_arena_realloc(void *ptr, size_t size) {
     }
     return ptr;
   }
-  if (size > SIZE_MAX - sizeof(ScopeMetadata) - sizeof(struct ScopeAlloc))
-    $scope.fail(<size-limit>, "Scope.realloc");
+  if (size > MAX_ALLOC_SIZE) $scope.fail(<size-limit>, "Scope.realloc");
   int stays_arena = size <= ARENA_MAX_ALLOC;
   void *replacement = stays_arena ? _arena_bump(rec, size)
                                   : _heap_alloc(owner, size, NULL);
@@ -487,10 +491,19 @@ module void _asan_unpoison(void *ptr, size_t size) {
 
 /* New blocks go first, so destruction reclaims the newest block first. */
 static void _attach(Scope scope, ScopeAlloc alloc) {
+  _set_owner(alloc, scope);
   alloc.next = scope.first;
-  alloc.prev = $scope.tag_pointer(scope);
+  alloc.prev = NULL;
   if (scope.first) scope.first.prev = alloc;
   scope.first = alloc;
+}
+
+static Scope _owner(ScopeAlloc alloc) =>
+  (Scope) ($scope.alloc_meta(alloc).owner_tagged & ~(uintptr_t) 1);
+
+static void _set_owner(ScopeAlloc alloc, Scope scope) {
+  ScopeMetadata *meta = $scope.alloc_meta(alloc);
+  meta.owner_tagged = (uintptr_t) scope | (meta.owner_tagged & 1);
 }
 
 module void *_data_malloc(size_t size) {
@@ -524,35 +537,32 @@ static void _free(ScopeAlloc alloc) {
 
 module void _detach(ScopeAlloc alloc) {
   ScopeAlloc next = alloc.next, prev = alloc.prev;
-  _point_to(prev, next);
+  if (prev) prev.next = next;
+  else _owner(alloc).first = next;
   if (next) next.prev = prev;
-}
-
-/* The link before a block is its owner's head when `prev` is the tagged
-   owner, and the preceding block's `next` otherwise. */
-static void _point_to(ScopeAlloc prev, ScopeAlloc alloc) {
-  if ($scope.is_tagged(prev)) {
-    Scope scope = $scope.untag_pointer(prev);
-    scope.first = alloc;
-  }
-  else prev.next = alloc;
 }
 
 /* The block is already unlinked, so a drop that allocates or frees other
    storage sees a consistent list. */
 module void _release(ScopeAlloc alloc) {
   ScopeMetadata *meta = $scope.alloc_meta(alloc);
-  void (*drop)(void *) = meta.drop;
+  void *base = _native_base(meta);
   _record_free(meta.requested_size);
-  if (drop) drop($scope.alloc_ptr(alloc));
-  free(meta);
+  if (base != meta) ((ScopeFinalizer *) base).drop($scope.alloc_ptr(alloc));
+  free(base);
 }
 
-/* Puts `alloc` where a block between `prev` and `next` was. */
+/* A finalized allocation starts at its ScopeFinalizer. */
+static void *_native_base(ScopeMetadata *meta) =>
+  meta.owner_tagged & 1 ? (void *) ((ScopeFinalizer *) meta - 1) : meta;
+
+/* Puts `alloc`, with its owner set, where a block between `prev` and `next`
+   was. */
 static void _relink(
   ScopeAlloc alloc, ScopeAlloc prev, ScopeAlloc next) {
   alloc.next = next;
   alloc.prev = prev;
   if (next) next.prev = alloc;
-  _point_to(prev, alloc);
+  if (prev) prev.next = alloc;
+  else _owner(alloc).first = alloc;
 }
