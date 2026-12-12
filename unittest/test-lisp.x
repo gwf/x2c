@@ -1198,6 +1198,48 @@ static void lisp_datum_reads_valid_string_escapes(void) {
     }
 }
 
+/* Ordinary datum text rejects process addresses before a surrounding
+   collection can use them, and its writer cannot persist one. */
+static void lisp_datum_rejects_token_addresses(void) {
+  foreach (String text, %(
+      "(x2c.token 1)"
+      "(item (x2c.token 1))"
+      "(x2c.array (x2c.token 1))"
+      "(x2c.map ((x2c.token 1) value))"
+      "(x2c.map (key (x2c.token 1)))"
+      "(x2c.quote (x2c.token 1))")) {
+    unsigned cursor = 0;
+    Var value = 73;
+    int caught = 0;
+    try text.read_datum(cursor, value);
+    catch %(malformed (operation "String.read_datum")
+                      (reason "x2c.token requires a private datum frame")):
+      caught++;
+    EXPECT_INT_EQ(caught, 1);
+    EXPECT_VAR_EQ(value, (Var) 73);
+  }
+
+  struct Token token = {.text = "word", .type = <eof>};
+  Buffer out = auto Buffer.new();
+  EXPECT_FALSE(out.write_datum(Token.var(&token), 1));
+  EXPECT_INT_EQ(out.len(), 0);
+}
+
+/* The private framed protocol still restores a live borrowed Token for its
+   trusted process peers. */
+static void lisp_datum_frames_round_trip_token_addresses(void) {
+  struct Token token = {
+    .text = "word", .type = <eof>, .line = 3, .col = 5, .len = 4, .pos = 8};
+  Buffer frame = auto Buffer.new();
+  EXPECT_TRUE(frame.write_datum_frame(Token.var(&token)));
+  size_t used = 0;
+  Var value = void;
+  EXPECT_TRUE(frame.str().read_datum_frame(used, value));
+  EXPECT_INT_EQ(used, frame.len());
+  EXPECT_TRUE(value is <token>);
+  EXPECT_TRUE(value.token() == &token);
+}
+
 /* A Lisp string takes the escapes of an x2c string: `\x`, `\u`, and `\U`
    read one or two hexadecimal digits, and a decoded NUL is dropped. Both
    reader paths and evaluation agree. */
@@ -2328,6 +2370,8 @@ void lisp_suite(void) {
   $test.run(lisp_read_fast_path_matches_token_reader);
   $test.run(lisp_datum_rejects_malformed_string_escapes);
   $test.run(lisp_datum_reads_valid_string_escapes);
+  $test.run(lisp_datum_rejects_token_addresses);
+  $test.run(lisp_datum_frames_round_trip_token_addresses);
   $test.run(lisp_strings_take_x2c_escapes);
   $test.run(lisp_datum_atom_round_trips);
   $test.run(lisp_datum_symbol_round_trips);
