@@ -8,6 +8,9 @@ commands, and packages since the previous release.
 - Installations now include `x2c repl`, `x2c bind`, `x2c lint`, and
   `x2c graph`. Use them to inspect a running session, generate C bindings,
   check source style, and query compiler analysis.
+- Rename identifiers consisting of two underscores followed by digits,
+  such as `__1`. The compiler now reserves these names for private
+  file-scope declarations. Names such as `_1` remain reserved.
 - Libraries can declare region effects across translation units.
   `--strict-regions` makes lifetime findings errors. For short-lived
   allocations, `Scope.open_arena()` opens a slab-backed region.
