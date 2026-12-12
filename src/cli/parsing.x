@@ -113,7 +113,7 @@ module CliOption cli_options[] = {
     "Export the whole runtime for NativeModule", 0,
     CLI_FIELD(<flag>, export_runtime) },
   { <loader>, %<build>, <target>, "--loader", "<host-exe>",
-    "Link a runtime module against this host executable on macOS", 0,
+    "Check a runtime module against this host executable on macOS", 0,
     CLI_FIELD(<text>, loader) },
   { <compile>, %<build>, <target>, "-c",
     NULL, "Produce object files without linking", 0,
@@ -425,10 +425,13 @@ static void _check(CliRequest r) {
   if (r.no_deps && (r.dep_file || r.dep_target || r.no_phony_deps))
     Diagnostics.driver_error(
       "--no-deps conflicts with dependency output options");
-  if (r.export_runtime && (r.compile_only || r.kind != <executable>))
-    Diagnostics.driver_error("--export-runtime requires an executable");
-  if (r.loader && r.kind != <run-module>)
-    Diagnostics.driver_error("--loader requires --kind module");
+  if (r.export_runtime && (r.compile_only ||
+      (r.kind != <executable> && r.kind != <run-module>)))
+    Diagnostics.driver_error(
+      "--export-runtime requires an executable or --kind module");
+  if (r.loader && (r.kind != <run-module> || r.export_runtime))
+    Diagnostics.driver_error(
+      "--loader requires --kind module without --export-runtime");
   if (r.compile_only && r.kind != <executable>)
     Diagnostics.driver_error(
       "--compile-only conflicts with a library target kind");

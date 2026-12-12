@@ -89,7 +89,9 @@ static int _translate_target(CliRequest request, Build b) {
   if (!status && request.command == <script> && !request.dry_run)
     status = _translate_units(request, b, b.script_helpers());
   if (status || request.dry_run) return status;
-  if (request.kind == <module> || request.kind == <run-module>) {
+  /* An image that carries the runtime is a host and has no target table. */
+  int module = request.kind == <module> || request.kind == <run-module>;
+  if (module && !request.export_runtime) {
     CliRequest entry = b.module_entry();
     return _translate_units(entry, b, entry.inputs);
   }
@@ -97,7 +99,7 @@ static int _translate_target(CliRequest request, Build b) {
     CliRequest host = b.host_entry();
     status = _translate_units(host, b, host.inputs);
   }
-  if (status || !request.extensions) return status;
+  if (status || module || !request.extensions) return status;
   CliRequest entry = b.extension_entries();
   return _translate_units(entry, b, entry.inputs);
 }

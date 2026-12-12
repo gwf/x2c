@@ -957,13 +957,10 @@ static ToolAction _final_action(Build b, String output, List inputs) {
   if (b.request.kind == <module>)
     return b.toolchain.module_action(
       output, inputs, Compiler.driver_executable());
-  if (b.request.kind == <run-module>) {
-#ifdef __APPLE__
-    if (!b.request.loader)
-      Diagnostics.driver_error("--kind module requires --loader <host-exe>");
-#endif
-    return b.toolchain.module_action(output, inputs, b.request.loader);
-  }
+  if (b.request.kind == <run-module>)
+    return b.request.export_runtime
+      ? b.toolchain.runtime_image_action(output, inputs, b.output)
+      : b.toolchain.module_action(output, inputs, b.request.loader);
   if (b.request.export_runtime)
     return b.toolchain.runtime_host_action(output, inputs);
   return b.toolchain.link_action(output, inputs);

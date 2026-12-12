@@ -11,11 +11,9 @@ cd "$work"
 "$x2c" build --plain --export-runtime -o host "$src/host.x"
 "$x2c" build --plain -o ordinary "$src/host.x"
 host="$work/host"
-if [[ $(uname) == Darwin ]]; then
-  if "$x2c" build --plain --kind module -o missing.so "$src/functions.x" \
-      >missing.log 2>&1; then exit 1; fi
-  grep -F -- '--loader <host-exe>' missing.log >/dev/null
-fi
+# A module built without a loader binds the runtime when the host loads it.
+"$x2c" build --plain --kind module -o hostless.so "$src/functions.x"
+./host hostless hostless.so
 for name in functions descriptors registered; do
   "$x2c" build --plain --kind module --loader "$host" -o "$name.so" "$src/$name.x"
 done
