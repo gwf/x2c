@@ -22,6 +22,8 @@ void Compiler_refresh_source_collections(void);
 
 void Compiler_forget_provisional_entries(void);
 
+String Compiler_content_hash(String text);
+
 ModuleSource Compiler_module_source(Compiler c, String path, String text);
 
 Map Compiler_collect_symbols(Compiler c, Map globs);

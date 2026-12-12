@@ -609,6 +609,7 @@ static inline unsigned x2c_hash_bytes(unsigned long seed, const void * data, siz
   return x2c_hash_word(mixed);
 }
 
+unsigned x2c_hash_text(const void * text, size_t width);
 static inline unsigned x2c_hash_word(unsigned long word){
   unsigned hash =(unsigned) x2c_mix64(word);  return hash ? hash : - 1;
 }

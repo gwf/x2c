@@ -22,10 +22,10 @@ static inline int Substring_len(Substring view){
   return view.length;
 }
 
-static unsigned x2c_hash_bytes(unsigned long, const void *, size_t);
+unsigned x2c_hash_text(const void *, size_t);
 
 static inline unsigned Substring_hash(Substring view){
-  return view.length ? x2c_hash_bytes(0, (const char *) view.source + view.offset, (size_t) view.length) : 0;
+  return view.length ? x2c_hash_text((const char *) view.source + view.offset, (size_t) view.length) : 0;
 }
 
 static inline int Substring_equal(Substring left, Substring right){

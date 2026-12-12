@@ -309,7 +309,7 @@ static inline StringHeader f7_storage____header(String str){
 }
 
 static unsigned f7_storage____hash_n(const char * str, int length){
-  return x2c_hash_bytes(0, str, (size_t) length);
+  return x2c_hash_text(str, (size_t) length);
 }
 
 String Var_as_string(Var);
