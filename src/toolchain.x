@@ -154,12 +154,48 @@ ToolAction Toolchain.runtime_host_action(
     t, <link>, t.cc, @inputs, @(t.ld_args), @runtime, "-lm", "-o", output);
 }
 
+/** Links a loadable image that carries one exported copy of the whole
+    runtime, for a host process that is not an x2c program. `name` is the
+    published file; its basename becomes the name modules linked against
+    the image record, so a process that already loaded the image resolves
+    them to it. Symbols the image leaves undefined, such as the host's own
+    interface, bind when the host loads it.
+*/
+ToolAction Toolchain.runtime_image_action(
+  Toolchain t, String output, List inputs, String name) {
+  String published = Path.basename(name), runtime = t.image_runtime();
+#ifdef __APPLE__
+  List image = $(
+    "-dynamiclib", "-undefined", "dynamic_lookup",
+    "-install_name", %"@rpath/$published", %"-Wl,-force_load,$runtime");
+#else
+  List image = $(
+    "-shared", "-Wl,-Bsymbolic-functions", %"-Wl,-soname,$published",
+    "-Wl,--whole-archive", runtime, "-Wl,--no-whole-archive", "-ldl");
+#endif
+  return _action(
+    t, <link>, t.cc, @inputs, @(t.ld_args), @image, "-lm", "-o", output);
+}
+
+/** Returns the runtime archive a runtime image links. A shared object
+    needs position-independent code, which macOS always compiles; other
+    hosts keep it in `libx2c-pic.a` beside the ordinary archive.
+*/
+String Toolchain.image_runtime(Toolchain t) {
+#ifdef __APPLE__
+  return t.runtime_lib;
+#else
+  return %"$(t.runtime_lib.remove_suffix(".a"))-pic.a";
+#endif
+}
+
 /** Builds but does not start the link of a native module. The module leaves
     the x2c runtime unresolved and uses the loading process's copy. macOS
     links a bundle against `loader`, so a runtime function that executable
-    lacks fails this link. Other hosts link a shared object whose
+    lacks fails this link. Without a loader, macOS binds the runtime when
+    the image loads, as other hosts do. Other hosts link a shared object whose
     calls to its own functions never bind to a same-named compiler function;
-    a missing runtime function fails when the compiler loads it.
+    a missing runtime function fails when the host loads it.
 
     Raises: `<alloc-fail>` or `<size-limit>` while constructing the action.
 */
@@ -392,7 +428,8 @@ static List _compile_arguments(Toolchain t, List gen_dirs) => $(
 
 static List _module_shape(String loader) {
 #ifdef __APPLE__
-  return %("-bundle" "-bundle_loader" $loader);
+  return loader ? %("-bundle" "-bundle_loader" $loader)
+                : %("-bundle" "-undefined" "dynamic_lookup");
 #else
   return %("-shared" "-Wl,-Bsymbolic-functions");
 #endif

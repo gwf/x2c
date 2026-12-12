@@ -152,6 +152,54 @@ List Compiler.func_signature(Compiler c, Type type) {
   return %((func $parameter_types) @declared_result);
 }
 
+/** Returns how each value of a function of `type` crosses a `Func`
+    adapter, as `(RESULT PARAMETER...)`, or NULL with `refusal` set to why
+    no adapter can call it. A parameter crosses by its Var tag, as
+    `<reference>`, as `<p48>` for a pointer with no tag of its own, or as
+    `(struct)` for a by-value record. A result crosses as `<void>`,
+    `(struct)`, its Var tag, or `<var>` when its converter chooses the tag.
+    It tries the conversions the adapter's argument readers and its result
+    make.
+*/
+List Compiler.func_crossings(Compiler c, Type type, String &refusal) {
+  List params = NULL, Type result = NULL;
+  type.function_parts(params, result);
+  refusal = "variadic parameters";
+  if (_typed_params_variadic(params)) return NULL;
+  Type boxed = %("Var");
+  Array crossings = [];
+  defer crossings.free();
+  result = result.canonicalize();
+  Symbol tag = 0;
+  Type resolved = _address_parameter(c, result, tag);
+  refusal = _unrepresented("result", result);
+  if (result === %(void)) crossings.push(<void>);
+  else if (resolved && resolved.car() == <struct>) crossings.push(%(struct));
+  else if (!c.try_convert(_placeholder(c, result), boxed)) return NULL;
+  else crossings.push(tag ? tag : <var>);
+  foreach (Type declared in params) {
+    Type parameter = _native_parameter(declared);
+    refusal = _unrepresented("parameter", parameter);
+    if (parameter.is_reference()) crossings.push(<reference>);
+    else if ((resolved = _address_parameter(c, parameter, tag))) {
+      if (resolved.is_pointer()) crossings.push(<p48>);
+      else crossings.push(%(struct));
+    }
+    else if (!tag || !c.try_convert(_placeholder(c, boxed), parameter))
+      return NULL;
+    else crossings.push(tag);
+  }
+  refusal = NULL;
+  return crossings;
+}
+
+/* A fresh local read as a `type`, for a conversion nothing emits. */
+static List _placeholder(Compiler c, Type type) =>
+  _func_bound(type, c.sym.introduce(c.fresh_local()));
+
+static String _unrepresented(String role, Type type) =>
+  %"$role type $(type.spelling()) has no Var representation";
+
 // callable adapter construction
 
 static int _is_func_adapter(Compiler c, Type type) {
@@ -289,12 +337,22 @@ static List _read(
   parameter_type = _native_parameter(parameter_type);
   if (parameter_type.is_reference())
     return _reference(r, parameter_type, index, storage_type);
-  Symbol tag = r.c.sym.var_tag_for_type(parameter_type, NULL);
-  Type resolved = r.c.sym.resolve_key(parameter_type);
-  if (!tag && resolved &&
-      (resolved.is_pointer() || resolved.car() == <struct>))
+  Symbol tag = 0;
+  Type resolved = _address_parameter(r.c, parameter_type, tag);
+  if (resolved)
     return _pointer(r, parameter_type, resolved, index, storage_type);
   return _value(r, parameter_type, tag, index, storage_type);
+}
+
+/* The resolved type of a parameter that arrives as an address: a pointer
+   with no Var tag of its own, or a by-value record. `tag` receives the
+   parameter's Var tag. */
+static Type _address_parameter(Compiler c, Type parameter, Symbol &tag) {
+  tag = c.sym.var_tag_for_type(parameter, NULL);
+  Type resolved = c.sym.resolve_key(parameter);
+  return !tag && resolved &&
+         (resolved.is_pointer() || resolved.car() == <struct>)
+    ? resolved : NULL;
 }
 
 static Type _native_parameter(Type parameter) {

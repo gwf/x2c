@@ -169,6 +169,10 @@ static void *_host_symbol(const char *name) {
 #if defined(__EMSCRIPTEN__) || defined(_WIN32) || defined(__CYGWIN__)
   (void) name;
   return NULL;
+#elif defined(__APPLE__)
+  /* The identity is linked into the image that holds this runtime, which a
+     foreign host may have loaded privately. */
+  return dlsym(RTLD_SELF, name);
 #else
   return dlsym(RTLD_DEFAULT, name);
 #endif

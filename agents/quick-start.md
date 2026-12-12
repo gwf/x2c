@@ -263,7 +263,10 @@ them with `make commands` and invoke them through `builds/0/x2c`.
 
 Use `--strict-regions` to make lifetime findings errors. Build a native
 module host with `--export-runtime`. Build a loadable image with
-`--kind module` and name its host with `--loader` on macOS.
+`--kind module`; `--loader` checks it against a host on macOS. Add
+`--export-runtime` to `--kind module` for a runtime image that a process
+other than an x2c program loads, as `packages/python` does. Optional
+`make python-check` builds that package's wheel and prints its scoreboard.
 See the [CLI reference](../docs/src/reference/cli.md).
 
 ## Compile an example

@@ -18,6 +18,8 @@ int main(int argc, char **argv) {
   Path input = String.new(argv[2]);
   if (mode == "ordinary") return !rejected(input, "--export-runtime");
   if (mode == "mismatch") return !rejected(input, "stamp mismatch");
+  if (mode == "hostless")
+    return NativeModule.load(input)["version"]().integer() != 17;
   if (mode == "changed") {
     NativeModule changed = NativeModule.build(input);
     return changed["version"]().integer() != 79;

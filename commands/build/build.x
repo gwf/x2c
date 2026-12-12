@@ -293,8 +293,11 @@ static String _kept_dir(CliRequest request) {
 
 /* An executable links the runtime archive that matches this compiler. */
 static void _check_runtime(Build b) {
-  if (b.request.compile_only || b.request.kind != <executable>) return;
-  String runtime = b.toolchain.runtime_lib;
+  int image = b.request.kind == <run-module> && b.request.export_runtime;
+  if (b.request.compile_only || (b.request.kind != <executable> && !image))
+    return;
+  String runtime = image ? b.toolchain.image_runtime()
+                         : b.toolchain.runtime_lib;
   if (access(runtime, R_OK))
     $fail.build_runtime_missing(runtime);
 }
@@ -508,8 +511,9 @@ CliRequest Build.module_entry(Build b) {
   Path entry = %"$(b.work_dir)/module/x2c_module.x";
   List rows = NULL;
   int runtime = b.request.kind == <run-module>, descriptors = 0;
-  if (runtime) rows = _runtime_rows(b, descriptors);
-  String exports = $source.build.module(stamp);
+  String wrappers = "";
+  if (runtime) rows = _runtime_rows(b, descriptors, wrappers);
+  String exports = wrappers + $source.build.module(stamp);
   if (descriptors)
     exports += "const char x2c_module_descriptors[] = "
                "\"x2c-module-descriptors:1\";\n";
@@ -568,24 +572,108 @@ static int _registers_descriptor(ParsedUnit &unit) {
   return 0;
 }
 
-static List _runtime_rows(Build b, int &descriptors) {
+/* The target rows of a runtime module: one for each public function of
+   its units. With `--function-report`, a function no `Func` can call gets
+   no row, and the report lists every function as
+   `(NAME SIGNATURE CROSSINGS)` or `(NAME SIGNATURE REASON)`. A function
+   whose only obstacle is a `bool` or a pointer result with no Var tag is
+   called through a wrapper, whose definition is added to `wrappers`. */
+static List _runtime_rows(Build b, int &descriptors, String &wrappers) {
   Frontend frontend = Frontend.new(b.request);
-  Array rows = [];
+  Array rows = [], listed = [], defined = [];
+  String report = b.request.function_report;
   foreach (String source in b.units) {
     struct ParsedUnit unit = {0};
     if (!frontend.open_reporting(source, unit))
       Diagnostics.driver_error(%"cannot read module functions in $source");
     defer unit.close();
     if (!descriptors) descriptors = _registers_descriptor(unit);
+    Compiler c = unit.compiler;
     foreach (List item in unit.ast) {
-      match (item) case %(function ? (bind ?binding ?) ?): {
+      match (item) case %(function ?result (!set ?declarator
+                                             (bind ?binding ?)) ?): {
         String name = Ast.binding_spelling(binding);
-        if (unit.compiler.public_native_function(item, name))
-          rows.push(unit.context.export($(name)));
+        if (!c.public_native_function(item, name)) continue;
+        String refusal = NULL;
+        if (report) {
+          Type type =
+            %(declare $result (bindings $declarator)).type_from_ast();
+          List crossings = c.func_crossings(type, refusal);
+          Type carried = NULL;
+          String wrapper =
+            refusal ? _wrapper(c, name, type, carried, refusal) : NULL;
+          if (wrapper) {
+            crossings = c.func_crossings(carried, refusal);
+            defined.push(unit.context.export(wrapper));
+            List row = $(%"x2c_wrap_$name", %(as $name));
+            rows.push(unit.context.export(row));
+          }
+          Var crossing = refusal ? (Var) refusal : (Var) crossings;
+          List line = %($name $(c.func_signature(type)) $crossing);
+          listed.push(unit.context.export(line));
+          if (wrapper) continue;
+        }
+        if (!refusal) rows.push(unit.context.export($(name)));
       }
     }
   }
+  if (report) {
+    String lines = "";
+    foreach (List row in listed) lines += row.repr() + "\n";
+    try Path.write_text(report, lines);
+    catch %(io-fail *detail): Diagnostics.host_error(detail);
+  }
+  foreach (String definition in defined) wrappers += definition;
+  defined.free();
+  listed.free();
   return rows.list_free();
+}
+
+/* Returns the definition of `x2c_wrap_NAME`, which a `Func` calls in place
+   of the function `name`, and sets `carried` to its type. The wrapper
+   returns a pointer result as `void *`, the one pointer type whose result
+   a `Func` carries untagged, and passes a `bool` as `int`, since `bool`
+   has no Var conversion. Returns NULL when neither applies or a `Func`
+   cannot call the wrapper either; `refusal` then names what stops the
+   wrapper. */
+static String _wrapper(
+  Compiler c, String name, Type type, Type &carried, String &refusal) {
+  List params = NULL, Type result = NULL, String remaining = NULL;
+  type.function_parts(params, result);
+  Type resolved = c.sym.resolve_key(result);
+  Type returned = _is_bool(result) ? %(int)
+    : resolved && resolved.is_pointer() ? %(* void) : result;
+  String declared = "", passed = "";
+  Array taken = [];
+  defer taken.free();
+  int at = 0, changed = !(returned === result);
+  foreach (Type parameter in params) {
+    Type given = _is_bool(parameter) ? %(int) : parameter;
+    changed |= !(given === parameter);
+    String spelling = given.spelling();
+    // A function pointer or array type is not spelled before its name.
+    if (spelling.contains("(") || spelling.contains("[")) return NULL;
+    String between = at ? ", " : "";
+    declared += %"$between$spelling a$at";
+    passed += %"$(between)a$at";
+    taken.push(given);
+    at++;
+  }
+  if (!changed) return NULL;
+  carried = cons(at ? $(<func>, taken.list()) : type.car(), returned);
+  if (!c.func_crossings(carried, remaining)) {
+    refusal = remaining;
+    return NULL;
+  }
+  String call = returned === %(void) ? "" : "return ";
+  if (!at) declared = "void";
+  String body = %"{ $call$name($passed); }";
+  return %"static $(returned.spelling()) x2c_wrap_$name($declared) $body\n";
+}
+
+static int _is_bool(Type type) {
+  String spelling = type.spelling();
+  return spelling == "bool" || spelling == "_Bool";
 }
 
 /* Writes the entry unit `entry`, which includes each of `units`, defines
@@ -957,13 +1045,10 @@ static ToolAction _final_action(Build b, String output, List inputs) {
   if (b.request.kind == <module>)
     return b.toolchain.module_action(
       output, inputs, Compiler.driver_executable());
-  if (b.request.kind == <run-module>) {
-#ifdef __APPLE__
-    if (!b.request.loader)
-      Diagnostics.driver_error("--kind module requires --loader <host-exe>");
-#endif
-    return b.toolchain.module_action(output, inputs, b.request.loader);
-  }
+  if (b.request.kind == <run-module>)
+    return b.request.export_runtime
+      ? b.toolchain.runtime_image_action(output, inputs, b.output)
+      : b.toolchain.module_action(output, inputs, b.request.loader);
   if (b.request.export_runtime)
     return b.toolchain.runtime_host_action(output, inputs);
   return b.toolchain.link_action(output, inputs);
