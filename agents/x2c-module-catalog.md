@@ -261,6 +261,7 @@ Public functions:
 `ToolAction.as_program`, `Toolchain.compile_action`,
 `Toolchain.preprocess_action`, `Toolchain.archive_action`,
 `Toolchain.link_action`, `Toolchain.runtime_host_action`,
+`Toolchain.runtime_image_action`, `Toolchain.image_runtime`,
 `Toolchain.module_action`, `ToolAction.new`, `ToolAction.run`,
 `ToolAction.start`, `ToolRun.ready`, `ToolRun.wait`, `Toolchain.preprocess`,
 `Toolchain.search_directories`, `tool_capture`
@@ -321,8 +322,9 @@ Public functions:
 
 `Compiler.capture_environment`, `Compiler.maybe_adapt_func_arg`,
 `Compiler.prepend_setup`, `Compiler.func_parameters`,
-`Compiler.func_signature`, `Compiler.lift_func_expression`,
-`Compiler.lower_typed_adapter_expr`, `Compiler.adapt_lambda_arg`
+`Compiler.func_signature`, `Compiler.func_crossings`,
+`Compiler.lift_func_expression`, `Compiler.lower_typed_adapter_expr`,
+`Compiler.adapt_lambda_arg`
 
 ### [src/cleanup/cleanup.x](../src/cleanup/cleanup.x)
 
@@ -601,7 +603,8 @@ Public functions:
 
 `Compiler.initializer_rows`, `Compiler.initializer_slot`,
 `Compiler.next_initializer_field`, `Compiler.convert_initializer`,
-`Compiler.convert_compound_literal`, `Compiler.initializer_native_types`
+`Compiler.convert_compound_literal`, `Compiler.initializer_native_types`,
+`Compiler.try_convert`
 
 ### [src/literals/literals.x](../src/literals/literals.x)
 

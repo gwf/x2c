@@ -7292,10 +7292,28 @@ x2c build --kind static-library \
 ```
 
 Use `--export-runtime` to build an executable that can load native x2c
-functions. Build its modules with `--kind module`. On macOS, pass
-`--loader <host-exe>` to link against the actual host. See
-[Load native functions](https://x2c-lang.dev/docs/guide/native-modules.html) for the cache and
-reloading rules.
+functions. Build its modules with `--kind module`. A module leaves the
+runtime unresolved and binds it when the host loads the module. On macOS,
+`--loader <host-exe>` instead checks the module against that host at link
+time. See [Load native functions](https://x2c-lang.dev/docs/guide/native-modules.html) for the cache
+and reloading rules.
+
+`--kind module --export-runtime` builds a runtime image: a shared object
+that holds the whole runtime, for a host process that is not an x2c
+program. Modules built without `--loader` bind to the image the process
+loaded. On hosts other than macOS the image links `libx2c-pic.a`, the
+runtime compiled as position-independent code; a checkout builds it with
+`make runtime-pic`. The [Python package](https://x2c-lang.dev/docs/guide/python.html) is built this
+way.
+
+`--function-report <file>` applies to `--kind module`. It writes one line
+for each public function: the name, the signature, and either how each
+value crosses a `Func`, result first, or the reason no `Func` can call the
+function. With the report, a function no `Func` can call is left out of
+the module instead of failing the build. A function that takes or returns
+a `bool`, or returns a pointer type with no `Var` tag, is exported through
+a wrapper that passes the `bool` as `int` and returns the pointer as
+`void *`.
 
 `--kind meta-module` builds a native module, whose functions compile-time
 code can call. The module leaves the x2c runtime unresolved and uses the

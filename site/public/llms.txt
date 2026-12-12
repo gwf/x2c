@@ -49,6 +49,7 @@ These pages describe x2c 0.16.3. x2c is experimental. Install it with `curl -fsS
 - [Packages](https://x2c-lang.dev/docs/guide/packages.html)
 - [Wrapping a C Library](https://x2c-lang.dev/docs/guide/wrapping-c-libraries.html)
 - [Load native functions](https://x2c-lang.dev/docs/guide/native-modules.html)
+- [Call x2c from Python](https://x2c-lang.dev/docs/guide/python.html)
 - [Commands and Files](https://x2c-lang.dev/docs/guide/scripting.html)
 - [Time, Random Values, and Encodings](https://x2c-lang.dev/docs/guide/time-random-encodings.html)
 - [Sockets and HTTP](https://x2c-lang.dev/docs/guide/networking.html)
