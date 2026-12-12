@@ -1,6 +1,8 @@
 # Local crash reports
 
-A native app can offer an OS crash report on its next launch. The optional
+A native app can offer an OS crash report on its next launch. The banner
+shows the crash date and the reported version when available, even after
+an update. For example, “MDEdit 0.2.0 crashed on 2026-12-10.” The optional
 x2cui notice leaves the workspace usable until the user chooses **View
 Report**. The preview, **Copy Report**, and **Open Support Page** are separate
 actions. Opening the support page sends only the configured URL to the host
@@ -38,13 +40,16 @@ A custom input hook yields events for which `notice.owns_input(ui, event)`
 returns true. To build another front end, import `app_crash` with `AppCrash`.
 Create `auto AppCrash report = AppCrash.new(id, executable)` once on startup.
 `phase()` returns `<checking>`, `<available>` or `<none>`. Present
-`text()` verbatim when available. Call `dismiss()` to record the incident
+`message(name)` in the banner and `text()` verbatim in the preview when available. Call `dismiss()` to record the incident
 key. The package stores only that key. The OS owns the original crash file.
 
 ## Available evidence
 
 - **macOS.** The reader matches the bundle ID and executable in the user's
-  DiagnosticReports IPS files. The preview identifies the crashed version,
+  DiagnosticReports IPS files. It skips reports whose executable path is in
+  `/tmp`, `/var/tmp`, or the per-user temporary directory under `/var/folders`,
+  including their `/private` equivalents. Other installations and earlier
+  versions remain eligible. The preview identifies the crashed version,
   build, executable UUID, exception, and available faulting-thread image UUIDs
   and offsets. Match UUIDs against the release dSYM using `dwarfdump --uuid`.
 - **Ubuntu.** The reader checks the current user's Apport report for the

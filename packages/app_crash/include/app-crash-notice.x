@@ -5,14 +5,14 @@ import "x2cui" with Ui;
 // Draw before the normal content so the notice occupies its own row.
 class AppCrashNotice struct {
   AppCrash report;
-  char *message, *support;
+  char *name, *support;
   bool preview;
 } *;
 
 AppCrashNotice AppCrashNotice.new(String id, String executable, String name, String support) {
   AppCrashNotice notice = xcalloc(1, sizeof *notice);
   notice.report = AppCrash.new(id, executable);
-  notice.message = strdup(String.format("%s closed unexpectedly.", name));
+  notice.name = strdup(name);
   if (support && support.startswith("https://")) notice.support = strdup(support);
   return notice;
 }
@@ -20,7 +20,7 @@ AppCrashNotice AppCrashNotice.new(String id, String executable, String name, Str
 void AppCrashNotice.free(AppCrashNotice notice) {
   if (!notice) return;
   notice.report.free();
-  free(notice.message);
+  free(notice.name);
   free(notice.support);
   xfree(notice);
 }
@@ -31,7 +31,7 @@ void AppCrashNotice.draw(AppCrashNotice notice, Ui ui) {
   if (phase != <available>) return;
   bool show = true;
   ui.column (id: "app-crash-notice", width: fill) {
-    if (ui.banner(String.new(notice.message), show, action: "View Report", dismissible: true))
+    if (ui.banner(notice.report.message(String.new(notice.name)), show, action: "View Report", dismissible: true))
       notice.preview = true;
   }
   if (notice.preview) {

@@ -32,20 +32,29 @@ AppCrash AppCrash.new(String id, String executable) {
 Symbol AppCrash.phase(AppCrash report) {
   if (!report.job) return <none>;
   if (!crash_job_done(report.job)) return <checking>;
-  if (*crash_job_key(report.job)) return <available>;
+  const struct crash_report *incident = crash_job_result(report.job);
+  if (*incident.key) return <available>;
   _finish(report);
   return <none>;
 }
 
+/** Identifies the reported incident even after an application update. */
+String AppCrash.message(AppCrash report, String name) {
+  if (report.phase() != <available>) return NULL;
+  const struct crash_report *incident = crash_job_result(report.job);
+  if (!*incident.version) return String.printf("%s crashed on %s.", name, incident.date);
+  return String.printf("%s %s crashed on %s.", name, incident.version, incident.date);
+}
+
 /** Returns the complete, user-shareable preview. */
 String AppCrash.text(AppCrash report) =>
-  report.phase() == <available> ? String.new(crash_job_text(report.job)) : NULL;
+  report.phase() == <available> ? String.new(crash_job_result(report.job).text) : NULL;
 
 /** Records only the incident key. Concurrent windows cannot roll back a
     cursor that another window has advanced. */
 void AppCrash.dismiss(AppCrash report) {
   if (report.phase() != <available>) return;
-  const char *key = crash_job_key(report.job);
+  const char *key = crash_job_result(report.job).key;
   String file = String.new(cursor_file);
   while (true) {
     auto FileOp read = report.store.read(file, 255);
