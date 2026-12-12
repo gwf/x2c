@@ -255,7 +255,7 @@ static int _mutates_compiler(String operation) =>
   operation == "Code_func_parameters";
 
 static void _clear_query_cache(void) {
-  if (!helper_query_cache || !helper_query_cache.len()) return;
+  if (!helper_query_cache) return;
   Array keys = auto [];
   foreach (Var key in helper_query_cache.keys()) keys.push(key);
   foreach (Var key in keys) helper_query_cache.del(key);
@@ -265,15 +265,12 @@ static void _clear_query_cache(void) {
    call the compiler makes while it answers is served first. Pure read-only
    queries memoize within one call. */
 static Var _ask(String operation, List arguments) {
-  int mutates = _mutates_compiler(operation);
   List key = NULL;
-  if (helper_query_cache) {
-    if (mutates) _clear_query_cache();
-    else {
-      key = $(operation, arguments);
-      Var cached;
-      if (helper_query_cache.try_get(key, cached)) return cached;
-    }
+  if (_mutates_compiler(operation)) _clear_query_cache();
+  else if (helper_query_cache != NULL) {
+    key = $(operation, arguments);
+    Var cached;
+    if (helper_query_cache.try_get(key, cached)) return cached;
   }
   if (!_reply(%(query $operation $arguments)))
     _fail(
@@ -283,11 +280,9 @@ static Var _ask(String operation, List arguments) {
   for (;;) {
     Var request = _request(3, helper_input, helper_input_pos);
     match (request) case %(answer ?answer): {
-      if (helper_query_cache) {
-        if (nested) _clear_query_cache();
-        else if (!mutates && answer is not <array> && answer is not <map>)
-          helper_query_cache[key] = answer;
-      }
+      if (nested) _clear_query_cache();
+      else if (key && answer is not <array> && answer is not <map>)
+        helper_query_cache[key] = answer;
       return answer;
     }
     nested = 1;
