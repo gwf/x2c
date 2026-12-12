@@ -61,13 +61,12 @@ line with status and path. Go's standard logger formats this line; the x2c
 Logger uses its own timestamp and field formatter. Their formatting costs
 remain part of their measurements.
 
-The servers use their ordinary language libraries. Go's regular expressions
-use RE2 syntax and Unicode semantics; the x2c regex module is byte-oriented
-and has a smaller supported syntax. Go's JSON encoder escapes HTML-sensitive
+The servers use their ordinary language libraries and match search terms as
+literal title or body substrings. Go's JSON encoder escapes HTML-sensitive
 characters. Its decoder permits strings containing NUL, which x2c's JSON
 reader rejects. Go's URL parser selects the first duplicate query value; x2c's
 query Map keeps the last. Go's standard router and file server also supply
-their normal redirect and directory handling. The shared tests cover the application contract. Compare
-common regex patterns and the same ASCII note values for a read workload;
-a passing application test does not establish identical behavior for every
-parser or transport edge case.
+their normal redirect and directory handling. The shared tests cover the
+application contract. Compare the same search terms and ASCII note values for
+a read workload; a passing application test does not establish identical
+behavior for every parser or transport edge case.

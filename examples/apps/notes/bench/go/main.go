@@ -16,8 +16,8 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
-	"regexp"
 	"strconv"
+	"strings"
 	"sync"
 	"syscall"
 	"time"
@@ -190,17 +190,8 @@ func (a *app) one(w http.ResponseWriter, r *http.Request) {
 
 func (a *app) list(w http.ResponseWriter, r *http.Request) {
 	tag, query := r.URL.Query().Get("tag"), r.URL.Query().Get("q")
-	var pattern *regexp.Regexp
-	var err error
-	if query != "" {
-		pattern, err = regexp.Compile(query)
-		if err != nil {
-			fail(w, 400, "invalid search pattern")
-			return
-		}
-	}
 	notes := make([]note, 0)
-	err = func() error {
+	err := func() error {
 		a.mu.Lock()
 		defer a.mu.Unlock()
 		statement, err := a.db.Prepare(selectAll)
@@ -221,7 +212,9 @@ func (a *app) list(w http.ResponseWriter, r *http.Request) {
 			if tag != "" && !hasTag(n.Tags, tag) {
 				continue
 			}
-			if pattern != nil && !pattern.MatchString(n.Title) && !pattern.MatchString(n.Body) {
+			if query != "" &&
+				!strings.Contains(n.Title, query) &&
+				!strings.Contains(n.Body, query) {
 				continue
 			}
 			notes = append(notes, n)

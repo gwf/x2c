@@ -88,9 +88,9 @@ not timed-request CPU. Latency values are closed-loop round trips measured by
 the common client on the same host.
 
 These are matched ASCII lookup/update workloads. The ordinary Go and x2c
-libraries differ for Unicode regular expressions, escaped NUL, duplicate query
-parameters, and path redirects, as documented with the Go implementation.
-A shared-host application comparison does not isolate intrinsic language speed.
+libraries differ for escaped NUL, duplicate query parameters, and path
+redirects, as documented with the Go implementation. A shared-host application
+comparison does not isolate intrinsic language speed.
 
 The `results/` directory is ignored, so reports stay local. No benchmark is
 added to a gate.

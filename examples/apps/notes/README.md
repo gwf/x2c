@@ -44,7 +44,7 @@ tags while preserving the creation time.
 
 | Method | Route | Result |
 | --- | --- | --- |
-| GET | `/api/notes?tag=work&q=pattern` | Notes matching tag and title/body regex |
+| GET | `/api/notes?tag=work&q=text` | Notes matching tag and title/body text |
 | POST | `/api/notes` | Created note, status 201 |
 | GET | `/api/notes/:id` | One note, or 404 |
 | PUT | `/api/notes/:id` | Updated note, or 404 |
@@ -57,9 +57,9 @@ curl -d '{"title":"First note","body":"Hello","tags":["work"]}' \
 curl 'http://127.0.0.1:8080/api/notes?tag=work&q=Hello'
 ```
 
-Invalid note fields return status 422 with `{"error":"reason"}`. Malformed
-JSON or an invalid search pattern returns status 400. A missing note returns
-status 404.
+Search text is matched literally and case-sensitively. Invalid note fields
+return status 422 with `{"error":"reason"}`. Malformed JSON returns status
+400. A missing note returns status 404.
 
 The server writes its stderr access log in batches of 64 records. An error
 log event flushes pending records immediately. A graceful shutdown writes the final

@@ -131,14 +131,16 @@ def check_api(port):
 
     by_tag = request(port, "GET", "/api/notes?tag=work")
     assert {note["id"] for note in by_tag} == {first["id"], third["id"]}
-    query = urllib.parse.urlencode({"tag": "work", "q": "^Alpha$|needle"})
+    query = urllib.parse.urlencode({"tag": "work", "q": "Alpha"})
     assert [note["id"] for note in request(
         port, "GET", "/api/notes?" + query)] == [first["id"]]
     assert [note["id"] for note in request(
         port, "GET", "/api/notes?q=needle")] == [first["id"]]
     assert request(port, "GET", "/api/notes?q=not-present") == []
-    assert request(port, "GET", "/api/notes?q=(", expected=400) == {
-        "error": "invalid search pattern"}
+    metacharacters = urllib.parse.urlencode({"q": "^Alpha$|needle"})
+    assert request(port, "GET", "/api/notes?" + metacharacters) == []
+    assert [note["id"] for note in request(
+        port, "GET", "/api/notes?q=(")] == [third["id"]]
     notes = request(port, "GET", "/api/notes")
     stats = request(port, "GET", "/api/stats")
     assert stats == {
