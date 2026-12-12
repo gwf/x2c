@@ -17,8 +17,7 @@ endif
 # --c-include-dir is a C-compiler flag. x2c's own collection needs -I to read
 # CUI's headers, which declare every type the package's methods take.
 PACKAGE_X_FLAGS += -I $(CUI_INCLUDE)
-PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir examples --c-include-dir $(CUI_INCLUDE) \
-	-I $(CUI_INCLUDE)
+PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir examples --c-include-dir $(CUI_INCLUDE)
 # CUI's window layer is X11 on Linux, as dependency.json builds it, and
 # Cocoa over OpenGL on macOS.
 PACKAGE_LINK := --x-include-dir $(CUI_INCLUDE) $(CUI_PREFIX)/lib/libcui.a
