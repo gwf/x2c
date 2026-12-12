@@ -26,6 +26,7 @@ class Path String;
 
 #include <dirent.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -520,19 +521,25 @@ static int _class_match(const char *&pattern, unsigned char value) {
   return negate ? !matched : matched;
 }
 
-/* Each entry's paths are released before the next, however large the
+/* Held descriptors keep traversal inside directories opened without following
+   links. Each entry's paths are released before the next, however large the
    tree; only a reported failure's path is kept. */
-static void _remove_entries(Path path, String &failed, int &failure) {
-  DIR *directory = opendir(path);
-  if (!directory) return;
+static void _remove_entries(
+  int descriptor, Path path, String &failed, int &failure) {
+  DIR *directory = fdopendir(descriptor);
+  if (!directory) {
+    close(descriptor);
+    return;
+  }
   struct dirent *entry;
   while ((entry = readdir(directory))) {
     if (!strcmp(entry->d_name, ".") || !strcmp(entry->d_name, "..")) continue;
     Context context = auto Context.open_isolated();
     String child_failed = NULL;
     int child_failure = 0;
-    _remove_tree(
-      path.join(String.new(entry->d_name)), child_failed, child_failure);
+    _remove_entry(dirfd(directory), entry->d_name,
+                  path.join(String.new(entry->d_name)),
+                  child_failed, child_failure);
     if (child_failed && !failed) {
       failed = context.export(child_failed);
       failure = child_failure;
@@ -541,17 +548,45 @@ static void _remove_entries(Path path, String &failed, int &failure) {
   closedir(directory);
 }
 
-static void _remove_tree(Path path, String &failed, int &failure) {
+static void _remove_entry(
+  int parent, const char *name, Path path,
+  String &failed, int &failure) {
+  int descriptor = openat(
+    parent, name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+  if (descriptor >= 0) {
+    struct stat info;
+    int status = fstat(descriptor, &info), error = errno;
+    if (status || !S_ISDIR(info.st_mode)) {
+      close(descriptor);
+      if (!failed) failed = path, failure = status ? error : ENOTDIR;
+      return;
+    }
+    _remove_entries(descriptor, path, failed, failure);
+    if (unlinkat(parent, name, AT_REMOVEDIR) && !failed)
+      failed = path, failure = errno;
+    return;
+  }
+
   struct stat info;
-  if (lstat(path, &info)) {
+  if (fstatat(parent, name, &info, AT_SYMLINK_NOFOLLOW)) {
     if (errno != ENOENT && !failed) failed = path, failure = errno;
     return;
   }
-  if (S_ISDIR(info.st_mode)) {
-    _remove_entries(path, failed, failure);
-    if (rmdir(path) && !failed) failed = path, failure = errno;
+  int flags = S_ISDIR(info.st_mode) ? AT_REMOVEDIR : 0;
+  if (unlinkat(parent, name, flags) && !failed)
+    failed = path, failure = errno;
+}
+
+static void _remove_tree(Path path, String &failed, int &failure) {
+  int parent = open(
+    path.dirname(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+  if (parent < 0) {
+    if (errno != ENOENT && !failed) failed = path, failure = errno;
+    return;
   }
-  else if (unlink(path) && !failed) failed = path, failure = errno;
+  String name = path.basename();
+  _remove_entry(parent, name == "/" ? "." : name, path, failed, failure);
+  close(parent);
 }
 
 static void _copy_tree(Path source, Path target) {
