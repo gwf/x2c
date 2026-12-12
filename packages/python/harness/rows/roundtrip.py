@@ -200,6 +200,10 @@ def functions(cases):
         returned = echo.echo_func(lambda item: (item, item))
         check("func result", returned(sent), (sent, sent))
         n, x = whole(40), whole(40)
+        # The inner call's function outlives the handle that carried it.
+        nested = echo.call_two(lambda a, b: echo.echo_var(b), sent,
+                               lambda item: (item, n))
+        check("function from a nested call", nested(x), (x, n))
         check("x2c func result", echo.adder(n)(x), n + x)
         check("x2c func argument", echo.call_two(echo.add, n, x), n + x)
         counter = echo.Counter.new(n, "c")

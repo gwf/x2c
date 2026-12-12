@@ -35,7 +35,9 @@ module typedef struct Home {
   struct Caller *user;
 } *Home;
 
-/* One call from Python. A call that received no handle owns `scope`. */
+/* One call from Python. A call that received no handle owns `scope`. It
+   holds a reference to `guest`, the home of a handle it met inside another
+   value, because Python may drop that handle before the call ends. */
 module typedef struct Frame {
   struct Frame *outer;
   Home home, guest;
@@ -239,6 +241,8 @@ module void _leave(Caller t, Frame *f) {
     if (f->claimed) _home_release(f->home);
     else if (!f->home) Scope.destroy(f->scope);
   }
+  _home_release(f->guest);
+  f->guest = NULL;
   if (t.frame) return;
   int due = !(++t.calls & 63);
   if (due && t.spent) {
@@ -270,18 +274,23 @@ module Home _frame_home(Caller t) {
     f->claimed = 1;
   }
   if (f->guest) {
+    f->home = _home_join(f->home, f->guest);
     Home guest = f->guest;
     f->guest = NULL;
-    f->home = _home_join(f->home, guest);
+    _home_release(guest);
   }
   return _home_root(f->home);
 }
 
 /* Notes that the running call received a handle of `home` inside another
-   argument. */
+   value: an argument, or the result of a Python function. */
 module void _frame_meets(Caller t, Home home) {
   Frame *f = t.frame;
   if (!f || !home) return;
   if (f->home) f->home = _home_join(f->home, home);
-  else f->guest = f->guest ? _home_join(f->guest, home) : _home_root(home);
+  else if (f->guest) _home_join(f->guest, home);
+  else {
+    f->guest = _home_root(home);
+    f->guest.refs++;
+  }
 }
