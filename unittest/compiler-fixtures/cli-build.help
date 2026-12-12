@@ -14,8 +14,11 @@ Target options:
       --kind <kind>           executable, static-library, meta-module, or
                               module
       --export-runtime        Export the whole runtime for NativeModule
-      --loader <host-exe>     Link a runtime module against this host
+      --loader <host-exe>     Check a runtime module against this host
                               executable on macOS
+      --function-report <file>
+                              List a runtime module's functions and omit those
+                              no Func can call
   -c, --compile-only          Produce object files without linking
   -j, --jobs <count>          Maximum parallel translation and compilation jobs
 
