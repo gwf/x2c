@@ -5,9 +5,8 @@ Use this page for current commands and repository orientation. The root
 
 Everyday integration and requested PR bases target `dev`; fetch and integrate
 `origin/dev` before direct publication. `main` advances only through
-Gary-authorized release promotion. Existing checkouts keep their work; use an
-explicit `HEAD:refs/heads/dev` push destination rather than relying on an old
-upstream.
+Gary-authorized release promotion. For direct publication, use the
+[reviewed candidate procedure](skills/integrate-x2c-prs/SKILL.md#direct-delivery).
 
 ## Choose delivery
 
@@ -15,29 +14,32 @@ Individual sessions and orchestrators submit ready PRs to the shared
 integrator by default. The integrator combines changes and owns broad checks
 and publication. Gary can explicitly select direct delivery for a session.
 
-Agents establish the selected worktree context, for example:
+Use the command for the selected role and delivery. For example, an
+individual submitting a PR uses the first command.
 
 ```sh
-tools/integrate-dev.py context --role individual --delivery direct
 tools/integrate-dev.py context --role individual --delivery pr
+tools/integrate-dev.py context --role individual --delivery direct
 tools/integrate-dev.py context --role orchestrator --delivery pr
 tools/integrate-dev.py context --role worker --delivery private
 tools/integrate-dev.py context --role integrator --delivery direct
 ```
 
-These are alternatives, not a sequence. The explicit session instruction
-persists until changed. Set subordinate worker context in its actual worktree
-before it starts. Worker handoffs stay private even when the parent uses PR
-delivery. An independent working session uses `individual`; `worker` is only
-for subordinate private handoffs; the context command rejects any other
-delivery for a worker. Context is ignored worktree-local state in
-`debug/agent-context.json`; the common Git hook protects shared branches for
-both providers and refuses every push from a worker. Explicit context setup
-sets `core.hooksPath` to the relative `tools/hooks` when it is unset, in the
-repository configuration that every worktree shares. Each worktree therefore
-runs its own checkout's hook. An absolute value would make every worktree run
-that one script. Context setup checks the effective hook path and executable
-hook, and reports incompatible configuration instead of overwriting it.
+Choose one command. Context persists in the worktree's ignored
+`debug/agent-context.json` until changed. Set `worker` and `private` in
+each subordinate's own worktree before it starts. The context command
+rejects any other delivery for workers. Independent sessions use `individual`.
+
+The common hook refuses every push from workers. Without context it
+protects `dev` and `main` in checkouts named `agent-*` and below
+`.codex/worktrees/`. Other unconfigured checkouts remain unrestricted.
+A directory name never authorizes direct delivery.
+
+When `core.hooksPath` is unset, context setup sets `tools/hooks` in the
+shared repository configuration. This relative path runs each checkout's
+hook. An existing absolute path can share one copy. Setup requires the
+effective pre-push hook to be executable and identical to the checkout's
+copy. It reports conflicts without replacing the configured hook.
 Ordinary commands such as `make configure`, `make build`, and `make install`
 leave Git hook configuration unchanged.
 Canonical instructions and skills are shared through the existing discovery
@@ -50,9 +52,6 @@ when dependent work starts from one. Finish and review the authored change,
 run the relevant focused checks, and commit it on a branch based on `dev` or
 the recorded dependency revision. An orchestrator first collects and checks
 its workers' private handoffs into one or more coherent changes.
-
-Use focused checks for the changed behavior. Rebootstrap locally when the
-seed cannot consume a capability needed for development.
 
 Write its reviewed description in `.context/submission/pr-body.md`, then
 create a ready, same-repository PR targeting `dev`. Outside a terminal, `gh`
@@ -134,6 +133,32 @@ Queue management follows the
 
 ## Build and validate
 
+### Command effects and read-only work
+
+`make build` can rewrite tracked `lib/x2c.x`, `src/linked-meta.x`, and
+`etc/meta-queries.x`. This applies through prerequisites, including
+`commands`, `verify`, `verify-fixtures`, `check`, `doc-check`, `doc-outputs`,
+`examples`, and `build-safe`. A check can preserve expectations and still
+refresh those sources. `make build-safe` also cleans the numbered stages.
+`make build-install` replaces the checkout compiler link. `make install`
+writes under `PREFIX`.
+
+For a read-only investigation, use current built tools directly. For example,
+run the two documentation checks with a prepared stage 0 and its dependencies.
+
+```sh
+compiler=builds/0/x2c
+"$compiler" script tools/check-docs
+"$compiler" script tools/gen-llms-txt --check
+```
+
+These commands do not prepare the compiler or run book output samples.
+When a build is needed, use an isolated checkout of the revision under
+review. Account for any relevant uncommitted inputs before comparing results.
+If the request forbids even scratch output, inspect existing evidence only.
+
+### Prepare the compiler
+
 Before using `builds/0` in a fresh worktree, or after integrating a changed
 `bootstrap/`:
 
@@ -161,13 +186,15 @@ required sequence.
 | `make stage-3` | Build through the third self-hosted stage. |
 | `make stage-diff-all` | Compare generated C/H file sets and bytes across stages. |
 | `make proof-cold-collection` | Compare stage 1 with a translation that reads no `.xi` interfaces. |
-| `make check` | Standalone extended non-mutating checks. |
+| `make check` | Run extended checks and stage comparisons. The build can refresh tracked sources. |
 | `make verify-fixtures` | Check exact compiler fixture artifacts without rewriting them. |
 | `make verify-fixtures-update` | Accept an intentional, reviewed fixture-output change. |
 | `make proof-conformance` | Optional runtime protocol conformance comparison between prelude and live symbol modes. |
 | `make check-native-modules` | Optional native module build, load, and rejection checks. |
 | `make examples` | Check the curated executable examples manifest. |
 | `make examples-update` | Accept intentional, reviewed example-output changes. |
+| `make doc-generate` | Rewrite the catalog, API pages, navigation, and site text using stage 0. |
+| `make doc-check` | Build and check documentation drift. |
 | `make doc-examples` | Compile the book's code examples; optional. |
 | `make doc-pdf` | Typeset the complete book with Pandoc and Typst; see [PDF setup](../docs/README.md#pdf). |
 | `make packages-check` | Check packages with their prepared dependency cache; outside `check`. |
