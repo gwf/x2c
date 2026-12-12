@@ -22,6 +22,20 @@ printf 'build -q --output app @@input.x\n' > build.rsp
 ./app
 "$COMMAND" build -q --output direct @@input.x
 ./direct
+
+# A planted legacy PID staging link never receives native tool output.
+mkdir planted-output redirected-stage
+status=0
+sh -c '
+  ln -s "$1" ".$2.tmp.$$"
+  exec "$3" build -q --output "$2" "$4"
+' sh "$BUILD/redirected-stage" planted-output "$COMMAND" '@@input.x' \
+  >planted-output.log 2>&1 || status=$?
+[ "$status" = 1 ]
+[ ! -e redirected-stage/planted-output ]
+rm -f .planted-output.tmp.*
+rmdir planted-output redirected-stage
+
 "$COMMAND" run -q @@input.x
 
 # Explicit runs share the script cache machinery, with their own entries.
