@@ -582,6 +582,7 @@ static List _runtime_rows(Build b, int &descriptors, String &wrappers) {
   Frontend frontend = Frontend.new(b.request);
   Array rows = [], listed = [], defined = [];
   String report = b.request.function_report;
+  Map occupied = report ? _module_names(frontend, b.units) : NULL;
   foreach (String source in b.units) {
     struct ParsedUnit unit = {0};
     if (!frontend.open_reporting(source, unit))
@@ -600,12 +601,14 @@ static List _runtime_rows(Build b, int &descriptors, String &wrappers) {
             %(declare $result (bindings $declarator)).type_from_ast();
           List crossings = c.func_crossings(type, refusal);
           Type carried = NULL;
+          String wrapper_name = refusal ? _wrapper_name(occupied, name) : NULL;
           String wrapper =
-            refusal ? _wrapper(c, name, type, carried, refusal) : NULL;
+            refusal ? _wrapper(c, name, wrapper_name, type, carried, refusal)
+                    : NULL;
           if (wrapper) {
             crossings = c.func_crossings(carried, refusal);
             defined.push(unit.context.export(wrapper));
-            List row = $(%"x2c_wrap_$name", %(as $name));
+            List row = $(wrapper_name, %(as $name));
             rows.push(unit.context.export(row));
           }
           Var crossing = refusal ? (Var) refusal : (Var) crossings;
@@ -629,7 +632,32 @@ static List _runtime_rows(Build b, int &descriptors, String &wrappers) {
   return rows.list_free();
 }
 
-/* Returns the definition of `x2c_wrap_NAME`, which a `Func` calls in place
+/* Reserves every file-scope source spelling before wrapper names are chosen.
+   The generated entry includes these units, so a wrapper must not shadow
+   even a private declaration in one of them. */
+static Map _module_names(Frontend frontend, List units) {
+  Map names = {};
+  foreach (String source in units) {
+    struct ParsedUnit unit = {0};
+    if (!frontend.open_reporting(source, unit))
+      Diagnostics.driver_error(%"cannot read module functions in $source");
+    defer unit.close();
+    foreach (List key in unit.compiler.sym.unit_symbols().keys())
+      foreach (Var part in key)
+        if (part is <string>) names[unit.context.export(part)] = 1;
+  }
+  return names;
+}
+
+static String _wrapper_name(Map occupied, String name) {
+  String stem = %"x2c_wrap_$name", chosen = stem;
+  for (int suffix = 1; chosen in occupied; suffix++)
+    chosen = %"$(stem)_$suffix";
+  occupied[chosen] = 1;
+  return chosen;
+}
+
+/* Returns the definition of `wrapper_name`, which a `Func` calls in place
    of the function `name`, and sets `carried` to its type. The wrapper
    returns a pointer result as `void *`, the one pointer type whose result
    a `Func` carries untagged, and passes a `bool` as `int`, since `bool`
@@ -637,7 +665,8 @@ static List _runtime_rows(Build b, int &descriptors, String &wrappers) {
    cannot call the wrapper either; `refusal` then names what stops the
    wrapper. */
 static String _wrapper(
-  Compiler c, String name, Type type, Type &carried, String &refusal) {
+  Compiler c, String name, String wrapper_name, Type type,
+  Type &carried, String &refusal) {
   List params = NULL, Type result = NULL, String remaining = NULL;
   type.function_parts(params, result);
   Type resolved = c.sym.resolve_key(result);
@@ -668,7 +697,7 @@ static String _wrapper(
   String call = returned === %(void) ? "" : "return ";
   if (!at) declared = "void";
   String body = %"{ $call$name($passed); }";
-  return %"static $(returned.spelling()) x2c_wrap_$name($declared) $body\n";
+  return %"static $(returned.spelling()) $wrapper_name($declared) $body\n";
 }
 
 static int _is_bool(Type type) {

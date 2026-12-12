@@ -94,8 +94,9 @@ is copied unless the table says otherwise.
 | `void` | `None` |
 
 A numeric typed array such as `ArrayDbl` returns as a writable
-`memoryview` over the x2c storage, with no copy. As an argument it takes
-a list of numbers or any buffer of the same element type, such as
+`memoryview`. The bridge uses its x2c storage when the call owns it;
+otherwise it copies the bytes first. As an argument it takes a list of
+numbers or any buffer of the same element type, such as
 `array.array("d")`, and copies it.
 
 A record type needs no declaration beyond its `struct`. The package
