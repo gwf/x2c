@@ -537,9 +537,9 @@ static void _remove_entries(
     Context context = auto Context.open_isolated();
     String child_failed = NULL;
     int child_failure = 0;
-    _remove_entry(dirfd(directory), entry->d_name,
-                  path.join(String.new(entry->d_name)),
-                  child_failed, child_failure);
+    _remove_entry(
+      dirfd(directory), entry->d_name, path.join(String.new(entry->d_name)),
+      child_failed, child_failure);
     if (child_failed && !failed) {
       failed = context.export(child_failed);
       failure = child_failure;
