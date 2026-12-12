@@ -25,22 +25,21 @@ tools/integrate-dev.py context --role worker --delivery private
 tools/integrate-dev.py context --role integrator --delivery direct
 ```
 
-These are alternatives, not a sequence. The explicit session instruction
-persists until changed. Set subordinate worker context in its actual worktree
-before it starts. Worker handoffs stay private even when the parent uses PR
-delivery. An independent working session uses `individual`; `worker` is only
-for subordinate private handoffs; the context command rejects any other
-delivery for a worker. Context is ignored worktree-local state in
-`debug/agent-context.json`; the common Git hook protects shared branches for
-both providers and refuses every push from a worker. Without context, the
-hook permits only work branches in `agent-*` directories and below
+Choose one command. Context persists in the worktree's ignored
+`debug/agent-context.json` until changed. Set `worker` and `private` in
+each subordinate's own worktree before it starts. The context command
+rejects any other delivery for workers. Independent sessions use `individual`.
+
+The common hook refuses every push from workers. Without context it
+protects `dev` and `main` in checkouts named `agent-*` and below
 `.codex/worktrees/`. Other unconfigured checkouts remain unrestricted.
-A directory name never authorizes direct delivery. Explicit context setup
-sets `core.hooksPath` to the relative `tools/hooks` when it is unset, in the
-repository configuration that every worktree shares. Each worktree therefore
-runs its own checkout's hook. An absolute value would make every worktree run
-that one script. Context setup checks the effective hook path and executable
-hook, and reports incompatible configuration instead of overwriting it.
+A directory name never authorizes direct delivery.
+
+When `core.hooksPath` is unset, context setup sets `tools/hooks` in the
+shared repository configuration. This relative path runs each checkout's
+hook. An existing absolute path can share one copy. Setup requires the
+effective pre-push hook to be executable and identical to the checkout's
+copy. It reports conflicts without replacing the configured hook.
 Ordinary commands such as `make configure`, `make build`, and `make install`
 leave Git hook configuration unchanged.
 Canonical instructions and skills are shared through the existing discovery
