@@ -40,7 +40,10 @@ static int run(Map options) {
   }
   request(app, <open>, NULL);
   Router routes = router(app, options["public"]);
-  HttpServer server = HttpServer.new(routes,
+  Logger logger = Logger.new(<info>);
+  defer logger.free();
+  logger.add_batched_file_sink(stderr, 64);
+  HttpServer server = HttpServer.new(routes, logger: logger,
     host: options["host"], port: port, workers: workers);
   defer server.close();
   signal(SIGINT, stop);

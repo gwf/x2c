@@ -9,7 +9,8 @@ python3 examples/apps/notes/bench/run.py
 The runner builds Notes, starts a fresh database, creates one note through
 POST, and drives GET /api/notes/1 over persistent loopback connections.
 Each request performs a prepared SQLite lookup and encodes the returned
-note as JSON. Access logging remains enabled. The default is 64 clients,
+note as JSON. Notes logs every request and flushes its stderr sink every 64
+records, on error, and at shutdown. The default is 64 clients,
 10 seconds per sample, and five samples. The HTTP worker count matches the
 client count because each persistent connection occupies a worker.
 
@@ -68,7 +69,8 @@ normalized lookup, list, stats, and update results from copies of one fixture.
 Recorded runs use 1,000 notes, one database connection, DELETE journaling,
 FULL synchronization, and access logging in both servers. SQL statements are
 prepared per operation. There is no response or statement cache. The logging
-formatters differ, and their cost remains in each application's result.
+formatters differ. Notes batches stderr writes and the Go server writes each
+record directly. Both costs remain in the comparison.
 
 The default matrix is lookup and update at one and 64 persistent clients.
 Each server sample starts from an identical database copy, warms up for one
@@ -107,6 +109,7 @@ thread opens, uses, and closes SQLite. HTTP workers send a request on one
 shared channel and wait on the reply channel carried by that request. The
 HTTP workers construct note Maps and encode responses after receiving the
 copied rows. The ordinary [Notes server](../notes.x) remains the mutex baseline.
+Both x2c servers batch 64 access-log records per write.
 
 Build both against the same optimized runtime and SQLite adapter:
 

@@ -154,6 +154,7 @@ static void logger_null_handle_contract(void) {
   $record_raise(raised, logger.add_sink(capture_emit, NULL, void));
   $record_raise(raised, logger.remove_sink(NULL));
   $record_raise(raised, logger.add_file_sink(stderr));
+  $record_raise(raised, logger.add_batched_file_sink(stderr, 3));
   $record_raise(raised, logger.add_memory_sink(&events));
   $record_raise(raised, logger.add_stderr_sink());
   $record_raise(raised, logger.sink_count());
@@ -172,7 +173,8 @@ static void logger_null_handle_contract(void) {
     "bad-arg Logger.should_log; bad-arg Logger.min_level; "
     "bad-arg Logger.set_min_level; bad-arg Logger.add_sink; "
     "bad-arg Logger.remove_sink; bad-arg Logger.add_file_sink; "
-    "bad-arg Logger.add_memory_sink; bad-arg Logger.add_stderr_sink; "
+    "bad-arg Logger.add_batched_file_sink; bad-arg Logger.add_memory_sink; "
+    "bad-arg Logger.add_stderr_sink; "
     "bad-arg Logger.sink_count; bad-arg Logger.log; bad-arg Logger.log; "
     "bad-arg Logger.log; bad-arg Logger.log; bad-arg Logger.log; "
     "bad-arg Logger.log; bad-arg Logger.log; bad-arg Logger.clear_sinks; "
@@ -311,6 +313,55 @@ static void logger_flush_and_borrowed_file(void) {
   text.free();
   EXPECT_TRUE(file.puts("tail") >= 0);
   file.close();
+}
+
+static off_t visible_size(File file) {
+  struct stat status;
+  file.stat(&status);
+  return status.st_size;
+}
+
+static void logger_batches_each_text_sink_independently(void) {
+  $test.scoped();
+  File immediate = tmpfile(), batched = tmpfile();
+  defer immediate.close();
+  defer batched.close();
+  Logger logger = Logger.new(<trace>);
+  logger.add_batched_file_sink(immediate, 1);
+  LogSink three = logger.add_batched_file_sink(batched, 3);
+  String raised = NULL;
+  $record_raise(raised, logger.add_batched_file_sink(batched, 0));
+  EXPECT_STR_EQ(raised, "bad-arg Logger.add_batched_file_sink; ");
+
+  logger.info(<test>, %(index 1));
+  logger.info(<test>, %(index 2));
+  EXPECT_TRUE(visible_size(immediate) > 0);
+  EXPECT_INT_EQ(visible_size(batched), 0);
+  logger.info(<test>, %(index 3));
+  EXPECT_INT_EQ(visible_size(batched), visible_size(immediate));
+
+  logger.warn(<test>);
+  logger.error(<test>);
+  EXPECT_INT_EQ(visible_size(batched), visible_size(immediate));
+  logger.info(<test>);
+  logger.flush();
+  EXPECT_INT_EQ(visible_size(batched), visible_size(immediate));
+  logger.info(<test>);
+  logger.fatal(<test>);
+  EXPECT_INT_EQ(visible_size(batched), visible_size(immediate));
+
+  logger.info(<test>, %(index 9));
+  EXPECT_TRUE(visible_size(batched) < visible_size(immediate));
+  EXPECT_TRUE(logger.remove_sink(three));
+  EXPECT_INT_EQ(visible_size(batched), visible_size(immediate));
+
+  logger.add_batched_file_sink(batched, 3);
+  logger.info(<test>, %(index 10));
+  EXPECT_TRUE(visible_size(batched) < visible_size(immediate));
+  logger.free();
+  immediate.rewind();
+  batched.rewind();
+  EXPECT_STR_EQ(batched.string(), immediate.string());
 }
 
 static void logger_plain_text_and_per_logger_origin(void) {
@@ -548,6 +599,7 @@ void logger_suite(void) {
   $test.run(logger_fifo_removal_and_clear);
   $test.run(logger_recursion_and_locked_sink_list);
   $test.run(logger_flush_and_borrowed_file);
+  $test.run(logger_batches_each_text_sink_independently);
   $test.run(logger_plain_text_and_per_logger_origin);
   $test.run(logger_stderr_uses_color_on_a_tty);
   $test.run(logger_memory_sink_shape);

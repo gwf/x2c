@@ -1234,11 +1234,11 @@ Public functions:
 `Logger.fatal`, `log_trace`, `log_debug`, `log_info`, `log_warn`, `log_error`,
 `log_fatal`, `Logger.should_log`, `log_should_log`, `Logger.level_priority`,
 `Logger.min_level`, `Logger.set_min_level`, `Logger.add_sink`,
-`Logger.remove_sink`, `Logger.add_file_sink`, `Logger.add_memory_sink`,
-`log_set_global_logger`, `log_event`, `Logger.initialize`,
-`Logger.add_stderr_sink`, `Logger.error_handler`, `Logger.sink_count`,
-`log_get_global_logger`, `Logger.new`, `Logger.shutdown`, `Logger.log`,
-`Logger.free`, `Logger.clear_sinks`, `Logger.flush`
+`Logger.remove_sink`, `Logger.add_file_sink`, `Logger.add_batched_file_sink`,
+`Logger.add_memory_sink`, `log_set_global_logger`, `log_event`,
+`Logger.initialize`, `Logger.add_stderr_sink`, `Logger.error_handler`,
+`Logger.sink_count`, `log_get_global_logger`, `Logger.new`, `Logger.shutdown`,
+`Logger.log`, `Logger.free`, `Logger.clear_sinks`, `Logger.flush`
 
 ### [lib/meta.x](../lib/meta.x)
 

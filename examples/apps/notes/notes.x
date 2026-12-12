@@ -57,7 +57,10 @@ static int run(Options options) {
       )
     "));
   Router routes = router(app, options.public);
-  HttpServer server = HttpServer.new(routes,
+  Logger logger = Logger.new(<info>);
+  defer logger.free();
+  logger.add_batched_file_sink(stderr, 64);
+  HttpServer server = HttpServer.new(routes, logger: logger,
     host: options.host, port: port, workers: workers,
     mode: options.mode == "tasks" ? <tasks> : <threads>);
   defer server.close();
