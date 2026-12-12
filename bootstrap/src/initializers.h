@@ -26,5 +26,7 @@ List Compiler_convert_compound_literal(Compiler c, List value, Type type, Type n
 
 List Compiler_initializer_native_types(Compiler c, Type type);
 
+List Compiler_try_convert(Compiler c, List value, Type type);
+
 
 #endif /* __14701658496155631762 */

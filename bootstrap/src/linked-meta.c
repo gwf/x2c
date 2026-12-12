@@ -15242,7 +15242,7 @@ __attribute__((noinline, cold)) static void __21513(void){
   __12405 = List_var(__12404);
   __12406 = String_new("lib/func/func.x");
   __12407 = String_var(__12406);
-  __12408 = String_new("54814d1d");
+  __12408 = String_new("836cfc17");
   __12409 = String_var(__12408);
   __12410 = cons(__12409, NULL);
   __12411 = cons(__12407, __12410);
@@ -17278,7 +17278,7 @@ __attribute__((noinline, cold)) static void __21517(void){
   __14429 = cons(__1004, __14428);
   __14430 = String_new("lib/native-module.x");
   __14431 = String_var(__14430);
-  __14432 = String_new("7979d3b1");
+  __14432 = String_new("997906fa");
   __14433 = String_var(__14432);
   __14434 = String_new("cwd:./dlfcn.h");
   __14435 = String_var(__14434);
@@ -19286,7 +19286,7 @@ __attribute__((noinline, cold)) static void __21520(void){
   __16428 = List_var(__16427);
   __16429 = String_new("src/callables/adapters.x");
   __16430 = String_var(__16429);
-  __16431 = String_new("cd6c1593");
+  __16431 = String_new("bbe2c1de");
   __16432 = String_var(__16431);
   __16433 = cons(__16432, NULL);
   __16434 = cons(__16430, __16433);
@@ -19537,7 +19537,7 @@ __attribute__((noinline, cold)) static void __21521(void){
   __16676 = cons(__1004, __16675);
   __16677 = String_new("src/cli/cli.x");
   __16678 = String_var(__16677);
-  __16679 = String_new("2bdd475e");
+  __16679 = String_new("d3ce6912");
   __16680 = String_var(__16679);
   __16681 = String_new("cwd:./encoding.x");
   __16682 = String_var(__16681);
@@ -19588,7 +19588,7 @@ __attribute__((noinline, cold)) static void __21521(void){
   __16727 = List_var(__16726);
   __16728 = String_new("src/cli/parsing.x");
   __16729 = String_var(__16728);
-  __16730 = String_new("e6b0cd9b");
+  __16730 = String_new("3940b186");
   __16731 = String_var(__16730);
   __16732 = cons(__16731, NULL);
   __16733 = cons(__16729, __16732);
@@ -21086,7 +21086,7 @@ __attribute__((noinline, cold)) static void __21524(void){
   __18216 = List_var(__18215);
   __18217 = String_new("src/initializers/conversion.x");
   __18218 = String_var(__18217);
-  __18219 = String_new("a1846935");
+  __18219 = String_new("82fbe7db");
   __18220 = String_var(__18219);
   __18221 = cons(__18220, NULL);
   __18222 = cons(__18218, __18221);
@@ -21766,7 +21766,7 @@ __attribute__((noinline, cold)) static void __21525(void){
   __18893 = List_var(__18892);
   __18894 = String_new("src/toolchain.x");
   __18895 = String_var(__18894);
-  __18896 = String_new("c700d12c");
+  __18896 = String_new("62aaa0b4");
   __18897 = String_var(__18896);
   __18898 = cons(__18897, NULL);
   __18899 = cons(__18895, __18898);

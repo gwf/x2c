@@ -56,6 +56,10 @@ ToolAction Toolchain_link_action(Toolchain t, String output, List inputs);
 
 ToolAction Toolchain_runtime_host_action(Toolchain t, String output, List inputs);
 
+ToolAction Toolchain_runtime_image_action(Toolchain t, String output, List inputs, String name);
+
+String Toolchain_image_runtime(Toolchain t);
+
 ToolAction Toolchain_module_action(Toolchain t, String output, List inputs, String loader);
 
 ToolAction ToolAction_new(Symbol phase, List arguments, int verbose, int dry_run);

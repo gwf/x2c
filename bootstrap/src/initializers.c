@@ -1892,6 +1892,11 @@ List zero = f10_conversion____zero_value(type, target);
 return ! List_truth(result) ? f10_conversion____rejected_initializer(type, condition, zero) : f10_conversion____accepted_initializer(result, type, target, condition, zero);
 }
 
+List Compiler_try_convert(Compiler c, List value, Type type){
+  if(! __588) __589();
+  return f10_conversion____speculate(c, value, type, NULL, NULL, NULL);
+}
+
 SymTxn Compiler_begin_semantic_transaction(Compiler);
 
 DiagnosticsHold Diagnostics_hold(Diagnostics);

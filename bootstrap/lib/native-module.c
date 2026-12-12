@@ -511,6 +511,8 @@ static void * _host_symbol(const char * name){
 #if defined(__EMSCRIPTEN__) || defined(_WIN32) || defined(__CYGWIN__)
   (void) name;
   return NULL;
+#elif defined(__APPLE__)
+  return dlsym(RTLD_SELF, name);
 #else
   return dlsym(RTLD_DEFAULT, name);
 #endif

@@ -12,7 +12,7 @@ typedef struct CliRequest{
   List inputs, run_args, include_dirs, package_dirs, cpp_args;
   List cc_args, ld_args, native_modules, extensions;
   Map collection_packages;
-  String out_dir, dep_file, dep_target, manifest, loader;
+  String out_dir, dep_file, dep_target, manifest, loader, function_report;
   String target, profile, output, build_dir, label, state_seed;
   String cc, meta_cc, ar, compile_commands, sha256, index;
   Symbol kind;
