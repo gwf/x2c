@@ -10,12 +10,10 @@ description: >-
 
 # Proposed Module Layout
 
-Produce a concrete module layout that a developer can judge from the proposed
-files, their operations, and their private interfaces. Keep the analysis yours;
-do not ask the user to fill out operation descriptions or hunt through a
-sequence of evidence screens. Source stays unchanged. Save the proposal and
-its reproducible assignment manifest under `.context/` unless the user requests
-another destination. Implementation is a separate task.
+Present the proposed files, operations and private interfaces in the reply.
+Read the code to establish responsibilities. Save the proposal and manifest
+only when requested, under `.context/` unless the user specifies a destination.
+Implementation is a separate task.
 
 ## Establish the source and semantics
 
@@ -132,10 +130,11 @@ Do not claim a source extraction compiled when only the layout was analyzed.
 
 ## Keep the proposal reproducible
 
-Save a versioned JSON manifest with a format version, source revision and
-working-source fingerprints, scope, component IDs/paths/responsibilities,
-canonical function memberships, symbol owners, proposed storage changes with
-consumers and reasons, source evidence, unresolved references, and merge history.
+For a requested artifact, save a JSON manifest with a format version,
+source revision, working-source fingerprints, scope, component IDs, paths,
+responsibilities, canonical function memberships, symbol owners, proposed
+storage changes with consumers and reasons, source evidence, unresolved
+references, and merge history.
 Use a small companion Markdown proposal for the human-facing arrangement.
 Do not require Partition's old manifest schema to express the new semantics.
 

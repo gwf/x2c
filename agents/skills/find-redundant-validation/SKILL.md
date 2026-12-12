@@ -14,8 +14,10 @@ description: >-
 
 Use the validation rules of `x2c lint` to make a review queue, then prove
 each candidate from source, history, and behavior. A finding does not mean
-the check is wrong or estimate how many lines can be deleted. Build the
-command once with `make commands`.
+the check is wrong or estimate how many lines can be deleted. Use a current
+checkout command. If it needs building, see
+[command effects](../../quick-start.md#command-effects-and-read-only-work)
+before running `make commands`.
 
 For a broad compiler audit, start with values produced by one stage and
 silently rejected by a later consumer:

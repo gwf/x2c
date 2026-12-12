@@ -124,7 +124,7 @@ rebuild-from-bootstrap:
 	$(MAKE) -C builds clean
 	$(MAKE) build
 
-commands: build					## Build checkout external commands
+commands: build					## Build checkout external commands; build rewrites stale generated sources
 	@$(MAKE) --no-print-directory command-artifacts
 
 LSP_LINT_SOURCES := $(addprefix commands/lint/,lint.x tokens.x declarations.x idioms.x fix.x)
@@ -173,7 +173,7 @@ packages-check: build					## Test the completed packages
 	$(MAKE) -C examples/packages/http-json-releases test
 	$(MAKE) -C examples/apps/notes check
 
-check: build						## Run extended non-mutating checks
+check: build						## Run extended checks; build rewrites stale generated sources
 	time $(MAKE) doc-check
 	$(MAKE) check-after-precommit
 	$(MAKE) stage-diff-all
@@ -407,7 +407,7 @@ doc-generate:						## Regenerate derived documentation
 	$(STAGE0_X2C) script tools/gen-api-reference --write
 	$(STAGE0_X2C) script tools/gen-llms-txt --write
 
-doc-check: build					## Check documentation for drift with the current compiler
+doc-check: build					## Check documentation drift; build rewrites stale generated sources
 	$(STAGE0_X2C) script tools/check-docs
 	$(STAGE0_X2C) script tools/gen-llms-txt --check
 

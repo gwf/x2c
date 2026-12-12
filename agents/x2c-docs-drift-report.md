@@ -6,7 +6,8 @@
 
 `make doc-check` builds the current compiler, then runs two read-only
 scripts with it: `tools/check-docs` and `tools/gen-llms-txt --check`.
-`tools/check-docs` declares the page lists named below.
+The [build prerequisite](quick-start.md#command-effects-and-read-only-work)
+can refresh tracked sources. `tools/check-docs` declares the page lists below.
 
 `tools/gen-llms-txt --check` verifies that `site/public/llms.txt` and
 `site/public/llms-full.txt` match the book they are generated from.
@@ -34,8 +35,8 @@ scripts with it: `tools/check-docs` and `tools/gen-llms-txt --check`.
 - every example that the example-audited pages cite is executable in the
   manifest harness or labeled with its non-checked manifest category;
 - every stated compiler or runtime module count in a checked page matches the
-  catalog, and the `src/` module lists in `AGENTS.md` and
-  `docs/src/internals/architecture.md` name exactly the compiler units;
+  catalog, and the `src/` module list in
+  `docs/src/internals/architecture.md` names exactly the compiler units;
 - every section under "Partial contracts and open decisions" in
   `agents/x2c-philosophy.md` names a ledger row that is not yet verified.
 

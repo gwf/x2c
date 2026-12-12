@@ -39,8 +39,9 @@ measurement. Keep temporary probes outside tracked source. Record what the
 probe establishes and what it leaves uncertain. If it falsifies the approach,
 revise the design or recommend stopping.
 
-## Record a decision-complete plan
+## Present a decision-complete plan
 
+Present the plan in the reply unless the user requests a file.
 Follow [plans/README.md](../../../plans/README.md). Describe the result,
 settled choices, connected implementation, compatibility, and observable
 validation clearly enough for a fresh implementing session. Include counts or
