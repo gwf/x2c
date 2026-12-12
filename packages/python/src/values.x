@@ -277,8 +277,9 @@ static PyObject *_numbers_copy(Symbol tag, const char *data, ssize_t bytes) {
 
 module int _storage_buffer(PyObject *self, Py_buffer *view, int flags) {
   Storage *storage = (Storage *) self;
-  if (PyBuffer_FillInfo(
-        view, self, storage->data, storage->bytes, 0, flags)) return -1;
+  void *data = storage->data;
+  if (PyBuffer_FillInfo(view, self, data, storage->bytes, 0, flags))
+    return -1;
   view->itemsize = storage->width;
   if (flags & PyBUF_FORMAT) view->format = (char *) storage->format;
   if (flags & PyBUF_ND) view->shape = (Py_ssize_t *) &storage->count;
@@ -494,7 +495,7 @@ module Var _map(PyObject *o) {
 
 module Var _bytes(PyObject *o) => Bytes.var(_block(o).bytes);
 
-/* A new Block of the bytes that the buffer `o` exports. */
+/* Copies the bytes that the buffer `o` exports. */
 module Block _block(PyObject *o) {
   Py_buffer view;
   if (PyUnicode_Check(o)) _unexpected("bytes", o);
@@ -623,7 +624,7 @@ module Var _strings(PyObject *o) {
   return out;
 }
 
-/* A typed map filled from a dict, read from a snapshot. */
+/* Fills the collection `tag` names from a dict, read from a snapshot. */
 module Var _typed_map(Symbol tag, PyObject *o) {
   if (!PyDict_Check(o)) _unexpected("dict", o);
   PyObject *items = _made(PyDict_Items(o));

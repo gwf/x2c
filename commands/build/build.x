@@ -605,12 +605,12 @@ static List _runtime_rows(Build b, int &descriptors, String &wrappers) {
           if (wrapper) {
             crossings = c.func_crossings(carried, refusal);
             defined.push(unit.context.export(wrapper));
-            rows.push(unit.context.export(
-              $(%"x2c_wrap_$name", %(as $name))));
+            List row = $(%"x2c_wrap_$name", %(as $name));
+            rows.push(unit.context.export(row));
           }
-          listed.push(unit.context.export(
-            %($name $(c.func_signature(type))
-              $(refusal ? (Var) refusal : (Var) crossings))));
+          Var crossing = refusal ? (Var) refusal : (Var) crossings;
+          List line = %($name $(c.func_signature(type)) $crossing);
+          listed.push(unit.context.export(line));
           if (wrapper) continue;
         }
         if (!refusal) rows.push(unit.context.export($(name)));

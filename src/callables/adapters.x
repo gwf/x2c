@@ -190,7 +190,7 @@ List Compiler.func_crossings(Compiler c, Type type, String &refusal) {
     else crossings.push(tag);
   }
   refusal = NULL;
-  return crossings.list();
+  return crossings;
 }
 
 /* A fresh local read as a `type`, for a conversion nothing emits. */

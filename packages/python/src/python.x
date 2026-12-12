@@ -83,7 +83,8 @@ static int _types_initialize(PyObject *module) {
 
 // module functions
 
-/* configure(Error, Symbol, Record): the classes results are made of. */
+/* Python passes the classes results are made of: Error, Symbol, and
+   Record. */
 static PyObject *_configure(PyObject *self, PyObject *arguments) {
   PyObject *error, *symbol, *record;
   if (!PyArg_ParseTuple(arguments, "OOO", &error, &symbol, &record))
@@ -144,9 +145,9 @@ static PyObject *_load(PyObject *self, PyObject *arguments) {
    map conversions. */
 static PyObject *_classify(PyObject *self, PyObject *arguments) {
   PyObject *signature, *plan, *records, *answer = NULL;
-  if (!PyArg_ParseTuple(arguments, "OO!O", &signature, &PyTuple_Type,
-                        &plan, &records))
-    return NULL;
+  int parsed = PyArg_ParseTuple(
+    arguments, "OO!O", &signature, &PyTuple_Type, &plan, &records);
+  if (!parsed) return NULL;
   Caller t = _caller();
   Frame frame = {0};
   try {

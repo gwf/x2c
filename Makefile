@@ -263,7 +263,6 @@ stage-2: build						## Build through compiler stage 2
 stage-3: bootstrap-ready				## Clean builds/ and build stages 0 to 3; rewrites no tracked file
 	time $(PARALLEL_MAKE) -C builds stresstest
 
-# Reuse stage zero's runtime C without adding another target to its build.
 # A runtime image is a shared object. Hosts other than macOS need its
 # runtime compiled as position-independent code, kept beside the ordinary
 # archive where `x2c build --kind module --export-runtime` looks for it.
@@ -286,6 +285,7 @@ python-wheel: commands $(if $(filter Darwin,$(shell uname -s)),,runtime-pic)	## 
 	  >debug/python-install.log 2>&1 || { tail -20 debug/python-install.log; exit 1; }
 	$(PYTHON) packages/python/wheel.py wheel
 
+# Reuse stage zero's runtime C without adding another target to its build.
 WASM_CC ?= emcc
 WASM_AR ?= emar
 WASM_CFLAGS ?= -fsigned-char -Os -m64 -sSUPPORT_LONGJMP=emscripten

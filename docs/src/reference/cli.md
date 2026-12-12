@@ -331,9 +331,10 @@ way.
 for each public function: the name, the signature, and either how each
 value crosses a `Func`, result first, or the reason no `Func` can call the
 function. With the report, a function no `Func` can call is left out of
-the module instead of failing the build, and a function that returns a
-pointer type with no `Var` tag is exported through a wrapper that returns
-it as `void *`.
+the module instead of failing the build. A function that takes or returns
+a `bool`, or returns a pointer type with no `Var` tag, is exported through
+a wrapper that passes the `bool` as `int` and returns the pointer as
+`void *`.
 
 `--kind meta-module` builds a native module, whose functions compile-time
 code can call. The module leaves the x2c runtime unresolved and uses the

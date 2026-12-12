@@ -124,7 +124,7 @@ static String _slot(Slot *slot, PyObject *plan, unsigned at, List type) {
         return NULL;
       }
       Var name = type.car();
-      if (!(name is <string>) || type.cdr()) return "unnamed record type";
+      if (name is not <string> || type.cdr()) return "unnamed record type";
       slot->record = (String) name.pointer();
       slot->kind = <record>;
       return NULL;
@@ -560,7 +560,8 @@ static Var _python_call(Func fn, const FuncArg *argv) {
   t.lent = lent;
   arguments = _list_to_py((List) rest.pointer());
   t.lent = outer;
-  PyObject *result = _made(PyObject_CallObject((*callback)->callable, arguments));
+  PyObject *result =
+    _made(PyObject_CallObject((*callback)->callable, arguments));
   defer Py_DECREF(result);
   return _from_py(result);
 }

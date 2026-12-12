@@ -34,6 +34,6 @@ Map url_parts(String text) {
           "port": url.port, "path": url.path, "query": url.query,
           "fragment": url.fragment};
 }
-String url_text(String text) => Url.parse(text).str();
+String url_text(String text) => Url.parse(text);
 Map parse_query(String query) => Url.parse_query(query);
 String format_query(Map fields) => Url.format_query(fields);

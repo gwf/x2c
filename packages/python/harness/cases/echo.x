@@ -7,12 +7,11 @@
 #include "substring-map.x"
 #include "typed-array.x"
 #include "typed-map.x"
+#include <stdbool.h>
 #include <stdint.h>
 
 typedef struct Point { double x, y; } Point;
 typedef struct Named { String name; int count; Point at; } Named;
-
-#include <stdbool.h>
 
 bool echo_bool(bool v) => v;
 bool is_even(long n) => n % 2 == 0;
@@ -153,15 +152,14 @@ Stack Stack.new(void) {
   stack.items = [];
   return stack;
 }
-void Stack.push(Stack stack, Var value) { stack.items.push(value); }
-Var Stack.pop(Stack stack) {
-  Var top = stack.items[-1];
-  stack.items.pop();
+void Stack.push(Stack s, Var value) { s.items.push(value); }
+Var Stack.pop(Stack s) {
+  Var top = s.items[-1];
+  s.items.pop();
   return top;
 }
-long Stack.len(Stack stack) => stack.items.len();
-Stack Stack.find(Stack stack, long size) =>
-  stack.items.len() == size ? stack : NULL;
+long Stack.len(Stack s) => s.items.len();
+Stack Stack.find(Stack s, long size) => s.items.len() == size ? s : NULL;
 
 Cell Cell.new(long value) {
   Cell cell = Scope.malloc(sizeof(struct Cell));

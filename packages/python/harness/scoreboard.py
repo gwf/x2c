@@ -16,9 +16,9 @@ x2c sources there, and runs each row with that environment's Python: no
 row imports anything from this checkout. The census row alone reads the
 checkout, whose sources it counts. `--scale` shrinks every count for a
 trial run; a row is green only at scale 1, and a trial never replaces a
-recorded full-scale result. `--jobs` (4 unless given) is
-the most processes a row runs at once, and the CPU limit of each Linux
-container. The speed row needs an otherwise idle machine.
+recorded full-scale result. `--jobs` (4 unless given) is the most
+processes a row runs at once, and the CPU limit of each Linux container.
+The speed row needs an otherwise idle machine.
 """
 import json
 import os
@@ -34,7 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(PACKAGE))
 RESULTS = os.path.join(PACKAGE, "builds", "scoreboard")
 PLATFORMS = ("macos-arm64", "linux-x86_64")
 
-# name, title, done state, runner module under harness/rows
+# name (its program under harness/rows), title, done state
 ROWS = (
     ("install", "Install matrix",
      "green for at least two CPython minor versions"),

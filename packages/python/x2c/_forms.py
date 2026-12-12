@@ -84,8 +84,6 @@ def functions(forms):
                 "name": field(form, "name"),
                 "display": field(form, "display"),
                 "doc": field(form, "doc", ""),
-                "text": field(form, "text", ""),
-                "type": field(form, "type"),
                 "params": field(form, "params", []),
             }
 

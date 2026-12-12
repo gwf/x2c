@@ -138,8 +138,7 @@ def parse_case(document):
             reason = "NaN and Infinity are not JSON; json.loads accepts them"
         elif "\\u0000" in document.lower():
             reason = "Json.parse refuses \\u0000, which a String cannot hold"
-        elif big_integer(theirs[1]) or ours[0] == "value" and \
-                big_integer(theirs[1], ours[1]):
+        elif big_integer(theirs[1]):
             reason = "an integer beyond unsigned long becomes a double"
         elif "\\ud" in document.lower():
             reason = "Json.parse refuses an unpaired surrogate escape"
@@ -149,7 +148,7 @@ def parse_case(document):
     judge("Json.parse", document, ours, theirs, reason)
 
 
-def big_integer(theirs, ours=None):
+def big_integer(theirs):
     """Whether a document holds an integer no 64-bit type holds."""
     if isinstance(theirs, int) and not isinstance(theirs, bool):
         return not -(1 << 63) <= theirs < (1 << 64)
