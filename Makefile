@@ -267,19 +267,12 @@ stage-3: bootstrap-ready				## Clean builds/ and build stages 0 to 3; rewrites n
 # runtime compiled as position-independent code, kept beside the ordinary
 # archive where `x2c build --kind module --export-runtime` looks for it.
 runtime-pic: build					## Build the position-independent runtime for runtime images
-	@mkdir -p builds/0/lib-pic
-	@ls builds/0/lib/*.c | xargs -P $(BUILD_JOBS) -I{} sh -c \
-	  '$(CC) $(BUILD_CFLAGS) -fPIC -iquote builds/0/lib -iquote include/x2c \
-	    -c "{}" -o "builds/0/lib-pic/$$(basename "{}" .c).o"'
-	$(AR) rcs builds/0/libx2c-pic.a.new \
-	  $(patsubst builds/0/lib/%.c,builds/0/lib-pic/%.o,\
-	    $(wildcard builds/0/lib/*.c))
-	@mv builds/0/libx2c-pic.a.new builds/0/libx2c-pic.a
+	+$(PARALLEL_MAKE) -C builds/0 -f ../stage.mk runtime-pic
 
-# The Python wheel ships an installation of this build. Linux links the
-# bridge against the position-independent runtime.
+# The Python wheel ships an installation of this build.
 PYTHON ?= python3
-python-wheel: commands $(if $(filter Darwin,$(shell uname -s)),,runtime-pic)	## Build the Python wheel in packages/python/builds/dist
+python-wheel:						## Build the Python wheel in packages/python/builds/dist
+	@mkdir -p debug
 	@$(MAKE) --no-print-directory install \
 	  PREFIX=$(CURDIR)/packages/python/builds/home \
 	  >debug/python-install.log 2>&1 || { tail -20 debug/python-install.log; exit 1; }
@@ -635,9 +628,14 @@ clean-all: clean					## Also remove bootstrap objects
 ###############################################################################
 # Installation.
 PREFIX ?= $(HOME)/.local/x2c
+ifeq ($(COMMAND_OS),Linux)
+install dist: runtime-pic
+INSTALL_PIC = --runtime-pic builds/0/libx2c-pic.a
+endif
+
 install: commands					## Install the built toolchain in PREFIX
 	$(STAGE0_X2C) script etc/x2c-payload.x install --prefix "$(PREFIX)" \
-	  --destdir "$(DESTDIR)"
+	  --destdir "$(DESTDIR)" $(INSTALL_PIC)
 
 uninstall: build					## Remove the installation under PREFIX
 	$(STAGE0_X2C) script etc/x2c-payload.x uninstall --prefix "$(PREFIX)"
@@ -648,7 +646,7 @@ DIST_VERSION = $(shell builds/0/x2c --version | cut -d' ' -f2)
 dist: commands						## Package the PREFIX installation under dist/
 	rm -rf dist/stage
 	$(STAGE0_X2C) script etc/x2c-payload.x install --prefix "$(PREFIX)" \
-	  --destdir "$(CURDIR)/dist/stage" --distribution
+	  --destdir "$(CURDIR)/dist/stage" --distribution $(INSTALL_PIC)
 	tar -C "dist/stage$(dir $(PREFIX))" -czf \
 	  "dist/x2c-$(DIST_VERSION)-$(DIST_PLATFORM).tar.gz" \
 	  "$(notdir $(PREFIX))"

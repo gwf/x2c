@@ -15,7 +15,7 @@ $region.effect(keep, %(summary 0 ((0 static))));
 EOF
 cat >consumer.x <<'EOF'
 #include "provider.x"
-void hold(void) { auto { Array values = []; keep(values); } }
+void hold(void) { auto { Array values = []; ((keep))(values); } }
 EOF
 mkdir cold warm serial parallel
 "$compiler" translate -q --no-interfaces --out-dir cold provider.x consumer.x 2>cold.log
@@ -62,8 +62,8 @@ cat >pragma.x <<'EOF'
 void observe(int *);
 void test(void) {
 #pragma x2c strict-regions
-  int *value = xmalloc(sizeof(int));
-  xfree(value);
+  int *value = (xmalloc)(sizeof(int));
+  (xfree)(value);
   observe(value);
 }
 EOF
@@ -96,7 +96,7 @@ void observe(int *);
 void receive(Array);
 $region.effect(receive, %(summary 0 ((0 static))));
 void use(void (*receive)(Array)) {
-  auto { Array values = []; receive(values); }
+  auto { Array values = []; (receive)(values); }
   int *value = xmalloc(sizeof(int));
   xfree(maybe(value));
   observe(value);

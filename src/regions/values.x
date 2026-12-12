@@ -480,9 +480,13 @@ module String _callee_of(Compiler c, Var value, List &arguments) {
 
 module String _direct_name(Compiler c, Var function) {
   if (function is <string>) return function;
-  match (function) case %(expr ?(List type) (ident ?binding))
-    if (type.type().is_function()): return c.emitted_binding_name(binding);
-  return NULL;
+  while (1)
+    match (function) {
+      case %(expr ?(List type) (ident ?binding))
+        if (type.type().is_function()): return c.emitted_binding_name(binding);
+      case %(expr ? $($grouped(?inner))): function = inner;
+      default: return NULL;
+    }
 }
 
 module List _binding_of(Var value) {

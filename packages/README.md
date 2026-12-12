@@ -7,11 +7,14 @@ dependencies and run it from this checkout.
 
 Releases publish prebuilt bundles for PCRE2, yyjson, libcurl, termbox2,
 libuv, and BLIS on macOS (arm64, x86_64) and Linux (arm64, x86_64), and for
-torch on macOS arm64 and Linux x86_64. Autodiff and the
-[greet](../examples/packages/greet/) example are published as source
-packages. SQLite and raylib have no release bundle. Experimental `x2cui`,
-`file_store`, and `gpu` are checkout-only; build them from this checkout.
-`gpu/cui` combines the GPU and x2cui presenters.
+torch on macOS arm64 and Linux x86_64. Releases also include
+[app_update](app_update/README.md), Autodiff, and the
+[greet](../examples/packages/greet/) example as source packages.
+SQLite and raylib have no release bundle. Build experimental `x2cui`,
+`file_store`, and `gpu` from this checkout. `gpu/cui` combines the GPU
+and x2cui presenters. Install the `file_store` bundle before building
+[app_crash](app_crash/README.md). Use `make python-wheel` to build
+the [Python bridge](python/README.md).
 [The package index](https://x2c-lang.dev/packages/index.txt) lists
 each release's archives, and `x2c install <name>` installs one.
 

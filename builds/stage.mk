@@ -211,6 +211,20 @@ $(LIB_BUILD)/%.o: $(LIB_BUILD)/%.c | $(LIB_H_FILES) $(LIB_NATIVE_HEADERS) $(LIB_
 $(LIBRARY): $(LIB_OBJECTS)
 	$(RM) $@
 	$(AR) $(ARFLAGS) $@ $^
+
+# Reuse the ordinary objects' header dependencies. Recreate the archive
+# from this stage's member list even when a unit has been removed.
+lib-pic:
+	mkdir -p $@
+
+lib-pic/%.o: $(LIB_BUILD)/%.c $(LIB_BUILD)/%.o ../stage.mk | lib-pic
+	$(CC) $(CFLAGS) -fPIC -iquote $(LIB_BUILD) -c $< -o $@
+
+.PHONY: runtime-pic
+runtime-pic: $(LIB_OBJECTS:$(LIB_BUILD)/%.o=lib-pic/%.o)
+	$(RM) libx2c-pic.a.new
+	$(AR) rcs libx2c-pic.a.new $^
+	mv libx2c-pic.a.new libx2c-pic.a
 ###############################################################################
 # create binary build directory
 $(BIN_BUILD):
@@ -329,10 +343,10 @@ $(BUILD_COMMAND): $(COMMAND_OBJECTS) $(COMPILER_LIBRARY) $(LIBRARY)
 ###############################################################################
 # clean build directories
 clean:
-	rm -rf $(LIB_BUILD) $(BIN_BUILD) commands libexec
+	rm -rf $(LIB_BUILD) lib-pic $(BIN_BUILD) commands libexec
 # remove all build files
 realclean: clean
-	rm -rf $(LIBRARY) $(BINARY) $(COMPILER_LIBRARY)
+	rm -rf $(LIBRARY) libx2c-pic.a $(BINARY) $(COMPILER_LIBRARY)
 ###############################################################################
 # Include dependency files
 -include $(LIB_X_DEPS) $(LIB_C_DEPS) $(BIN_X_DEPS) $(BIN_C_DEPS) \

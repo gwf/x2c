@@ -364,8 +364,6 @@ static int _select(
     winner = -1;
     raise %(bad-state (operation $operation) (closed 1));
   }
-  if (winner >= 0 && cases[winner].op == <send-owned>)
-    _publish_reserved(&cases[winner], &arms[winner], operation);
   if (winner >= 0 && cases[winner].op == <receive>) {
     ChannelWait w = &arms[winner].wait;
     cases[winner].value = w.owned ? _adopt(w.value, destination) : w.value;
@@ -403,21 +401,20 @@ static int _select_validate(
   return distinct;
 }
 
-/* The selected sender alone prepares the payload, outside every queue
-   lock. Until publication, its buffer slot or receiver remains reserved. */
-static void _publish_reserved(
-  ChannelCase *arm, SelectCase *storage, String operation) {
+/* Prepare outside every queue lock. As in _select_attempt, zero means
+   closed, one accepted and two unavailable (the reserved receiver stopped). */
+static int _publish_reserved(ChannelCase *arm, SelectCase *storage) {
   Channel c = arm.channel;
   OwnedTransfer transfer = {0};
-  int published = 0;
-  defer if (!published) {
+  int status = 0;
+  defer if (status != 1) {
     _undo_transfer(&transfer);
     _lock(&c.monitor.mutex);
     if (c.capacity) c.reserved--;
     else {
       ChannelWait peer = storage.peer;
       peer.reserved = 0;
-      _append_wait(c.receivers, peer);
+      if (status != 2) _append_wait(c.receivers, peer);
       if (peer.select)
         __atomic_store_n(&peer.select.winner, -1, __ATOMIC_RELEASE);
     }
@@ -434,19 +431,28 @@ static void _publish_reserved(
       storage.message.value = transfer.value;
       _put(c, storage.message);
       storage.message = NULL;
+      status = 1;
     }
     else {
       ChannelWait peer = storage.peer;
-      peer.value = transfer.value;
-      peer.owned = 1;
-      peer.committed = 1;
-      peer.reserved = 0;
-      _notify(c);
+      /* The index is already claimed. Order commitment with stop under
+         the receiver's monitor, then release it before _notify. */
+      pthread_mutex_t *mutex = peer.select ? &peer.select.monitor.mutex : NULL;
+      _lock(mutex);
+      if (_stopped(peer.owner, peer.task)) status = 2;
+      else {
+        peer.value = transfer.value;
+        peer.owned = 1;
+        peer.committed = 1;
+        peer.reserved = 0;
+        status = 1;
+      }
+      _unlock(mutex);
+      if (status == 1) _notify(c);
     }
-    published = 1;
   }
   _finish(c, owner);
-  if (!published) raise %(bad-state (operation $operation) (closed 1));
+  return status;
 }
 
 static int _select_wait(
@@ -473,7 +479,10 @@ static int _select_wait(
     if (linked) winner = __atomic_load_n(&state.winner, __ATOMIC_ACQUIRE);
     int reserved = winner >= 0 && arms[winner].wait.reserved;
     if (reserved) state.notified = 0;
-    else if (linked) _select_unlink(cases, arms, count);
+    else if (linked) {
+      _select_unlink(cases, arms, count);
+      linked = 0;
+    }
     int stopped = !entered || _stopped(owner, task);
     if (winner < 0 && !stopped) {
       int i = start;
@@ -500,6 +509,14 @@ static int _select_wait(
       continue;
     }
     if (winner >= 0) {
+      if (!closed && cases[winner].op == <send-owned>) {
+        int status = _publish_reserved(&cases[winner], &arms[winner]);
+        if (status == 2) {
+          if (timeout > 0 && x2c_wait_now() >= deadline) return -1;
+          continue;
+        }
+        closed = !status;
+      }
       cases[winner].closed = closed;
       return winner;
     }

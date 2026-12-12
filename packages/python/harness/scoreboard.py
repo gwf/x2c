@@ -224,7 +224,6 @@ def build_command(jobs):
     wheel. `make install` builds every command at once, each with
     BUILD_JOBS C compilers; 16 apiece has exhausted an 8 GiB container."""
     return (f"make build BUILD_JOBS={jobs} && "
-            f"make runtime-pic BUILD_JOBS={jobs} && "
             "make install BUILD_JOBS=1 "
             f"PREFIX={INSIDE}/packages/python/builds/home && "
             "python3 packages/python/wheel.py wheel")

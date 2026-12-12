@@ -496,10 +496,13 @@ static void process_jobs_wait_kill_and_clean_up(void) {
   $test.scoped();
   Array jobs = [];
   for (int i = 3; i >= 1; i--)
-    jobs.push(%(sh -c $(%"sleep 0.$i; exit $i")).job().start());
-  Array order = [];
-  while (jobs.len()) order.push(Job.wait_any(jobs).status());
-  EXPECT_TRUE(order.equal([1, 2, 3]));
+    jobs.push(%(sh -c $(%"exit $i")).job().start());
+  // When all jobs have finished, wait_any removes them in array order.
+  foreach (Job job in jobs) job.status();
+  for (int i = 3; i >= 1; i--) {
+    EXPECT_INT_EQ(Job.wait_any(jobs).status(), i);
+    EXPECT_INT_EQ(jobs.len(), i - 1);
+  }
   EXPECT_NULL(Job.wait_any(jobs));
   jobs.push(%(true).job());
   int caught = 0;
@@ -512,11 +515,16 @@ static void process_jobs_wait_kill_and_clean_up(void) {
   EXPECT_INT_EQ(jobs.len(), 1);
   jobs.pop();
 
-  Job killed = %(sleep 30);
+  // Keep the first job pending until we kill it, even if the caller pauses.
+  Job killed = %(sh -c $("kill -STOP $$"));
   EXPECT_FALSE(killed.ready());
   killed.start();
   EXPECT_FALSE(killed.ready());
+  jobs.push(killed);
+  jobs.push(%(true).job().start());
+  EXPECT_INT_EQ(Job.wait_any(jobs).status(), 0);
   killed.kill(SIGKILL);
+  EXPECT_TRUE(Job.wait_any(jobs) == killed);
   EXPECT_INT_EQ(killed.status(), 128 + SIGKILL);
   EXPECT_TRUE(killed.ready());
 

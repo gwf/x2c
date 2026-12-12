@@ -237,7 +237,7 @@ static Path make_stage(Path parent) {
   return String.new(buffer);
 }
 
-static void install(Path prefix, Path destdir, int distribution) {
+static void install(Path prefix, Path destdir, int distribution, Path pic) {
   if (!prefix.startswith("/"))
     fail("PREFIX must be an absolute dedicated x2c prefix");
   Path target =
@@ -258,6 +258,7 @@ static void install(Path prefix, Path destdir, int distribution) {
     copy(root.join("tools/app-package/app-package"),
          stage.join("bin/x2c-app-package"));
     copy(root.join("builds/0/libx2c.a"), stage.join("lib/libx2c.a"));
+    if (pic) copy(pic, stage.join("lib/libx2c-pic.a"));
     write_interfaces(stage);
     stage.join("lib/x2c").make_dirs();
     stage.join("lib/x2c/toolchain").write_text($dedent(%"
@@ -320,7 +321,7 @@ root = Path.absolute(argv[0]).dirname().dirname();
 String program = Path.basename(argv[0]);
 List commands = %(
   (install (--prefix (value path) required) (--destdir (value dir))
-           (--distribution))
+           (--distribution) (--runtime-pic (value path)))
   (uninstall (--prefix (value path) required))
   (commands (--prefix (value path) required)));
 String command = args ? args.car().str() : NULL;
@@ -346,7 +347,7 @@ catch %(bad-arg *detail): {
 try {
   if (command == "install")
     install(normal(options["prefix"]), options["destdir"],
-            options["distribution"].int());
+            options["distribution"].int(), options["runtime-pic"]);
   else if (command == "commands")
     copy_shipped_commands(normal(options["prefix"]));
   else uninstall(normal(options["prefix"]));

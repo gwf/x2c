@@ -240,6 +240,15 @@ def functions(cases):
 
 def main():
     options = _common.arguments()
+    for flag in (False, True):
+        expected = "yes" if flag else "no"
+        check("wrapped String", echo.a0(flag), expected)
+        check("wrapped const char *", echo.answer(flag), expected)
+        check("wrapped Array", echo.items(flag), [1] if flag else [2])
+    check("occupied wrapper name", echo.x2c_wrap_a0(5), 12)
+    check("occupied argument name", echo.a2(2, 3, 8), True)
+    check("wrapped pointer", echo.Cell.value(echo.maybe_cell(True)), 7)
+    check("wrapped null", echo.maybe_cell(False), None)
     n = int(24000 * options.scale)
     echoes("long", echo.echo_long, lambda: whole(64), n)
     echoes("int", echo.echo_int, lambda: whole(32), n)
