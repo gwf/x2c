@@ -15500,7 +15500,7 @@ __attribute__((noinline, cold)) static void __21566(void){
   __12663 = cons(__12662, NULL);
   __12664 = cons(__12382, __12663);
   __12665 = cons(__1004, __12664);
-  __12666 = String_new("39f3d455");
+  __12666 = String_new("42f18c66");
   __12667 = String_var(__12666);
   __12668 = String_new("cwd:./pthread.h");
   __12669 = String_var(__12668);
@@ -15568,7 +15568,7 @@ __attribute__((noinline, cold)) static void __21566(void){
   __12731 = cons(__12591, __12730);
   __12732 = cons(__12671, __12731);
   __12733 = List_var(__12732);
-  __12734 = String_new("ba60ca88");
+  __12734 = String_new("fe1b522a");
   __12735 = String_var(__12734);
   __12736 = cons(__12735, NULL);
   __12737 = cons(__12733, __12736);
@@ -20166,7 +20166,7 @@ __attribute__((noinline, cold)) static void __21575(void){
   __17302 = List_var(__17301);
   __17303 = String_new("src/diagnostics.x");
   __17304 = String_var(__17303);
-  __17305 = String_new("90de5d7e");
+  __17305 = String_new("5574f030");
   __17306 = String_var(__17305);
   __17307 = cons(__17306, NULL);
   __17308 = cons(__17304, __17307);
@@ -22748,7 +22748,7 @@ __attribute__((noinline, cold)) static void __21580(void){
   __19869 = List_var(__19868);
   __19870 = String_new("src/regions/values.x");
   __19871 = String_var(__19870);
-  __19872 = String_new("1f2acd10");
+  __19872 = String_new("f4c605cc");
   __19873 = String_var(__19872);
   __19874 = cons(__19873, NULL);
   __19875 = cons(__19871, __19874);
