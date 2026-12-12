@@ -85,6 +85,8 @@ int Logger_remove_sink(Logger logger, LogSink sink);
 
 LogSink Logger_add_file_sink(Logger logger, File file);
 
+LogSink Logger_add_batched_file_sink(Logger logger, File file, int records);
+
 LogSink Logger_add_memory_sink(Logger logger, List * destination);
 
 Logger log_set_global_logger(Logger logger);

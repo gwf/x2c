@@ -16751,7 +16751,7 @@ __attribute__((noinline, cold)) static void __21516(void){
   __13905 = cons(__1004, __13904);
   __13906 = String_new("lib/logger.x");
   __13907 = String_var(__13906);
-  __13908 = String_new("16ea0693");
+  __13908 = String_new("1f2dd25a");
   __13909 = String_var(__13908);
   __13910 = String_new("cwd:./assert.h");
   __13911 = String_var(__13910);
