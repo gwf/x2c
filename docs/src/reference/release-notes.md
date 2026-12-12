@@ -19,9 +19,11 @@ commands, and packages since the previous release.
 - The language server applies incremental edits. New projects include a
   runnable test. The x2cui Lisp view renders component trees and routes
   messages through enclosing blocks.
-- Text of 64 bytes or more hashes faster, up to ten times for long text. Its
-  `String.hash` values change, so a `Map` with such keys can list its entries
-  in a different order.
+- The hash algorithm changes for text of 64 bytes or more. A `Map` with
+  such keys can list entries in a different order. On an Apple M4 Max,
+  128 calls to `Substring.hash` on 1 MiB slices took 38.7 million CPU
+  cycles with the new algorithm and 287.7 million with the previous one.
+  These five-run medians include process startup and result checks.
 - Experimental checkout-only `gpu` renders native and browser WebGPU scenes;
   `gpu/cui` presents x2cui on the same drawable. x2cui also adds `AppMenu`,
   clipboard actions, and frameless Cocoa windows.
