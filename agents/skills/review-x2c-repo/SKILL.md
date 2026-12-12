@@ -21,8 +21,10 @@ cover compiler, runtime, build and tooling, tests, packages and examples,
 documentation and site, and release readiness. Recent changes guide discovery
 but do not replace the requested coverage.
 
-Inspect current `HEAD` and relevant existing validation evidence. Use focused
-non-mutating checks as needed; publication gates are not review baselines.
+Inspect current `HEAD` and relevant existing validation evidence. Choose
+focused checks that preserve the checkout. See
+[command effects](../../quick-start.md#command-effects-and-read-only-work)
+before building. Keep publication gates out of the review baseline.
 For broad work, delegate independent read-only discovery, then reproduce its
 claims yourself. Name anything left unexamined.
 
