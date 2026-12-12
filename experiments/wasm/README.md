@@ -1,8 +1,10 @@
 # Can Wasm replace a compiler helper?
 
-Keep the native paths. Native Lisp can call a Wasmtime export through
-`Func.new_context` and retain the old function across a reload. The
-compiler experiment below compares in-process callbacks with helper pipes.
+Keep the native paths. In [Wave 3](project/README.md), the compiler
+translated the complete x2cui view unit with a real Memory64 project helper.
+The output matched. Moving the helper into the compiler process gave no
+consistent time saving. The separate [Lisp experiment](binding/README.md)
+shows how to call a Wasm export and retain an older version across a reload.
 
 These are opt-in experiments on `codex/wasm-experiments`, based on
 `dev` at `e9b379485`. They do not change the compiler, runtime, build or CI.
@@ -230,9 +232,9 @@ prepare the native helper executable. Only the native runs start it.
 
 These shortcuts favor the guest on serialization and the cached helper
 on repeated questions. The numbers do not isolate the cost of pipes.
-For an adoption decision, measure a real project meta body with equivalent
-caching, variable-size values and the same failure behavior. Keep the
-native paths until that comparison justifies a change.
+The [Wave 3 comparison](project/README.md) runs the generated project
+functions with the same query cache, variable-size values and several
+failure cases.
 
 ### Run the callback comparison
 
