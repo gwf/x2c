@@ -7,7 +7,6 @@
 import "sqlite" with Database, Prepared;
 #include "http.x"
 #include "args.x"
-#include "regex.x"
 #include <signal.h>
 #include <time.h>
 #include <unistd.h>
@@ -100,11 +99,6 @@ static Router router(Notes app, Path public_dir) {
 static void list_notes(Notes app, HttpRequest req, HttpResponse res) {
   String tag = req.query["tag"] is void ? NULL : req.query["tag"];
   String query = req.query["q"] is void ? NULL : req.query["q"];
-  Regex pattern = NULL;
-  if (query) {
-    try pattern = Regex.compile(query);
-    catch %(malformed *): Http.fail(400, "invalid search pattern");
-  }
   Array notes = [];
   $lock(app.mutex) {
     Prepared select = auto app.db.prepare(
@@ -112,8 +106,8 @@ static void list_notes(Notes app, HttpRequest req, HttpResponse res) {
     foreach (List row in select) {
       Map note = note_json(row);
       if (tag && !(tag in note["tags"].array())) continue;
-      if (pattern && !pattern.match(note["title"]) &&
-          !pattern.match(note["body"])) continue;
+      if (query && !note["title"].string().contains(query) &&
+          !note["body"].string().contains(query)) continue;
       notes.push(note);
     }
   }
