@@ -836,8 +836,7 @@ Source: `lib/scope/runtime.x`
 Moves one allocation immediately before another in its owner's list.
 Both pointers must name distinct live Scope allocations under exclusive
 access. This internal storage-replacement operation preserves payloads
-and finalizers. Ordinary list blocks relink without owner lookup.
-An arena block can stay with an anchor in the same scope.
+and finalizers. An arena block can stay with an anchor in the same scope.
 
 **Raises:** `<bad-state>` when moving an arena-allocated block to a different
 owner.

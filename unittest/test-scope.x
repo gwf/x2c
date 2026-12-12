@@ -653,6 +653,10 @@ static void scope_finalizer_order_and_move(void) {
   Scope.move(b, &to);  // middle of the source list
   Scope.move(c, &to);  // head of the source list
   Scope.move(c, &to);  // self-move keeps the finalizer
+  EXPECT_PTR_EQ(Scope.owner(a), from);
+  EXPECT_PTR_EQ(Scope.owner(plain), from);
+  EXPECT_PTR_EQ(Scope.owner(b), to);
+  EXPECT_PTR_EQ(Scope.owner(c), to);
   if (Scope.accounting_enabled())
     EXPECT_INT_EQ(
       Scope.stats().live_requested_bytes, before.live_requested_bytes + 32);
@@ -683,6 +687,7 @@ static void scope_finalizer_realloc_and_scratch(void) {
       Scope.stats().live_requested_bytes,
       before.live_requested_bytes + 8 + 4096 + 8);
   EXPECT_STR_EQ(a, "grow");
+  EXPECT_PTR_EQ(Scope.owner(a), *Scope.top());
   a = xrealloc(a, 8);
   if (Scope.accounting_enabled())
     EXPECT_INT_EQ(
