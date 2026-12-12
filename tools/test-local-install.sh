@@ -10,6 +10,11 @@ make install DESTDIR="$work/staging" >"$work/install.log" 2>&1 || {
   cat "$work/install.log" >&2; exit 1;
 }
 prefix="$work/staging$HOME/.local/x2c"
+set --
+if [ "$(uname -s)" = Linux ]; then
+  set -- --runtime-pic builds/0/libx2c-pic.a
+  cmp builds/0/libx2c-pic.a "$prefix/lib/libx2c-pic.a"
+fi
 test -x "$prefix/bin/x2c"
 "$prefix/bin/x2c-app-package" --help >/dev/null
 cmp etc/app-support.js "$prefix/etc/app-support.js"
@@ -27,13 +32,13 @@ grep -F 'Usage: x2c update' "$work/update-help.log"
 printf 'personal file\n' >"$prefix/personal.txt"
 mkdir -p "$prefix/packages/personal"
 printf 'package\n' >"$prefix/packages/personal/keep.txt"
-builds/0/x2c script etc/x2c-payload.x install --prefix "$prefix" \
+builds/0/x2c script etc/x2c-payload.x install --prefix "$prefix" "$@" \
   >"$work/reinstall.log" 2>&1 || { cat "$work/reinstall.log" >&2; exit 1; }
 grep -Fx 'personal file' "$prefix/personal.txt"
 grep -Fx 'package' "$prefix/packages/personal/keep.txt"
 grep -Fx "source=$root" "$prefix/.x2c-install-origin"
 builds/0/x2c script etc/x2c-payload.x install --prefix "$work/distribution" \
-  --distribution >"$work/dist.log" 2>&1 || {
+  --distribution "$@" >"$work/dist.log" 2>&1 || {
     cat "$work/dist.log" >&2; exit 1;
   }
 test ! -e "$work/distribution/.x2c-install-origin"

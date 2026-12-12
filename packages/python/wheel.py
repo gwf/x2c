@@ -4,9 +4,9 @@
     wheel.py stage    write builds/stage, a directory to put on sys.path
     wheel.py wheel    stage, then write builds/dist/x2c-...whl
 
-Run `make install PREFIX=packages/python/builds/home` at the repository
-root first; the wheel ships that installation's compiler and runtime. On
-Linux, run `make runtime-pic` as well. Nothing here uploads anything.
+Run `make install PREFIX="$PWD/packages/python/builds/home"` at the repository
+root first. The wheel ships that installation's compiler and runtime,
+including the Linux PIC archive. Nothing here uploads anything.
 """
 import base64
 import hashlib
