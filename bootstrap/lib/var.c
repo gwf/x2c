@@ -876,7 +876,7 @@ int Var_register_object_tag(Symbol tag){
     x2c_cleanup_push(& _77);
     {
       if(x2c_descriptor_registration_frozen()){
-        static const X2CErrorSite _128 = {.file = "../../lib/var/classes.x",.function = "Var_register_object_tag",.line = 92,.runtime = 1};
+        static const X2CErrorSite _128 = {.file = "../../lib/var/classes.x",.function = "Var_register_object_tag",.line = 91,.runtime = 1};
         x2c_error_raise_n(& _128, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Var.register_object_tag")), NULL))));
         __builtin_unreachable();
       }
@@ -1553,7 +1553,7 @@ static Var f7_numbers____new_wide(TagId id, f7_numbers___VarWideValue value){
   if((raw & 0x7) != 0 || raw >=(1ul << 48)){
     xfree(box);
     {
-      static const X2CErrorSite _138 = {.file = "../../lib/var/numbers.x",.function = "f7_numbers____new_wide",.line = 350,.runtime = 1};
+      static const X2CErrorSite _138 = {.file = "../../lib/var/numbers.x",.function = "f7_numbers____new_wide",.line = 340,.runtime = 1};
       x2c_error_raise_n(& _138, 4372507526, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Var.box")), NULL))));
       __builtin_unreachable();
     }
@@ -1804,7 +1804,7 @@ Var Var_convert_at(Var value, Symbol target, const X2CErrorSite * site){
   if(! __243) __244();
   Symbol source_tag = f10_conversion____source_tag(value, target, site);
   if(! target || ! Var_known_tag(target) || target == 1473096 || target == 28764 || target == 2050956 || target == 1854348){
-    static const X2CErrorSite _148 = {.file = "../../lib/var/conversion.x",.function = "Var_convert_at",.line = 146,.runtime = 1};
+    static const X2CErrorSite _148 = {.file = "../../lib/var/conversion.x",.function = "Var_convert_at",.line = 145,.runtime = 1};
     x2c_error_raise_n(& _148, 143279306979688, 1, Symbol_var(1345468776), Symbol_var(target));
     __builtin_unreachable();
   }
@@ -1822,28 +1822,28 @@ Var Var_convert_at(Var value, Symbol target, const X2CErrorSite * site){
 
 void Var_numeric_decode(Var value, X2CVarNumeric * out){
   if(! out){
-    static const X2CErrorSite _149 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 168,.runtime = 1};
+    static const X2CErrorSite _149 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 167,.runtime = 1};
     x2c_error_raise_n(& _149, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Var.numeric_decode")), NULL))));
     __builtin_unreachable();
   }
   if(! Var_encoding_valid(value)){
     unsigned long bits = value.u64;
     {
-      static const X2CErrorSite _150 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 171,.runtime = 1};
+      static const X2CErrorSite _150 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 170,.runtime = 1};
       x2c_error_raise_n(& _150, 4372507526, 1, Symbol_var(46228810), Var_box_ulong(bits));
       __builtin_unreachable();
     }
 
   }
   if(Var_is_void(value)){
-    static const X2CErrorSite _151 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 173,.runtime = 1};
+    static const X2CErrorSite _151 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 172,.runtime = 1};
     x2c_error_raise_n(& _151, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Var.numeric_decode")), NULL))));
     __builtin_unreachable();
   }
   X2CVarNumericInfo info;
   Symbol tag = Var_tag(value);
   if(! Var_numeric_info(tag, &(info))){
-    static const X2CErrorSite _152 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 176,.runtime = 1};
+    static const X2CErrorSite _152 = {.file = "../../lib/var/conversion.x",.function = "Var_numeric_decode",.line = 175,.runtime = 1};
     x2c_error_raise_n(& _152, 4477479911782, 1, Symbol_var(1307939018), Symbol_var(tag));
     __builtin_unreachable();
   }
@@ -1889,7 +1889,7 @@ long long Var_signed_from_bits(unsigned long long raw, int bits);
 Var Var_integer_box(Symbol target, unsigned long long raw){
   X2CVarNumericInfo info;
   if(! Var_numeric_info(target, &(info)) || info.floating){
-    static const X2CErrorSite _153 = {.file = "../../lib/var/conversion.x",.function = "Var_integer_box",.line = 249,.runtime = 1};
+    static const X2CErrorSite _153 = {.file = "../../lib/var/conversion.x",.function = "Var_integer_box",.line = 248,.runtime = 1};
     x2c_error_raise_n(& _153, 143279306979688, 1, Symbol_var(1345468776), Symbol_var(target));
     __builtin_unreachable();
   }
@@ -1910,7 +1910,7 @@ Var Var_integer_box(Symbol target, unsigned long long raw){
     case 1435270030 : return Var_box_ulong_long(raw);
   }
   {
-    static const X2CErrorSite _154 = {.file = "../../lib/var/conversion.x",.function = "Var_integer_box",.line = 266,.runtime = 1};
+    static const X2CErrorSite _154 = {.file = "../../lib/var/conversion.x",.function = "Var_integer_box",.line = 265,.runtime = 1};
     x2c_error_raise_n(& _154, 143279306979688, 1, Symbol_var(1345468776), Symbol_var(target));
     __builtin_unreachable();
   }
@@ -1972,7 +1972,7 @@ static Symbol f10_conversion____source_tag(Var value, Symbol target, const X2CEr
   if(! Var_encoding_valid(value)){
     unsigned long bits = value.u64;
     {
-      static const X2CErrorSite _155 = {.file = "../../lib/var/conversion.x",.function = "f10_conversion____source_tag",.line = 353,.runtime = 1};
+      static const X2CErrorSite _155 = {.file = "../../lib/var/conversion.x",.function = "f10_conversion____source_tag",.line = 352,.runtime = 1};
       x2c_error_raise_n(& _155, 4372507526, 1, Symbol_var(46228810), Var_box_ulong(bits));
       __builtin_unreachable();
     }
@@ -2043,7 +2043,7 @@ static unsigned long long f10_conversion____integer_bits(X2CVarNumeric * source,
 _Noreturn static void f10_conversion____out_of_range(X2CVarNumeric * source, Symbol target){
   Symbol source_tag =(* source).tag;
   {
-    static const X2CErrorSite _156 = {.file = "../../lib/var/conversion.x",.function = "f10_conversion____out_of_range",.line = 422,.runtime = 1};
+    static const X2CErrorSite _156 = {.file = "../../lib/var/conversion.x",.function = "f10_conversion____out_of_range",.line = 421,.runtime = 1};
     x2c_error_raise_n(& _156, 245103016899018, 2, Symbol_var(1307939018), Symbol_var(source_tag), Symbol_var(1345468776), Symbol_var(target));
     __builtin_unreachable();
   }
@@ -2061,7 +2061,7 @@ static Var f10_conversion____convert_to_float(X2CVarNumeric * source, Symbol tar
     case 3356265 : return Var_box_f64(X2CVarNumeric_f64(&((* source))));
     case 26071077642 : return Var_box_long_double(X2CVarNumeric_ldouble(&((* source))));
     default:{
-      static const X2CErrorSite _157 = {.file = "../../lib/var/conversion.x",.function = "f10_conversion____convert_to_float",.line = 436,.runtime = 1};
+      static const X2CErrorSite _157 = {.file = "../../lib/var/conversion.x",.function = "f10_conversion____convert_to_float",.line = 435,.runtime = 1};
       x2c_error_raise_n(& _157, 143279306979688, 1, Symbol_var(1345468776), Symbol_var(target));
       __builtin_unreachable();
     }
@@ -2410,7 +2410,7 @@ int Var_truth(Var value){
 int Var_fallback_truth(Var value){
   f9_operators____valid_operand(value);
   if(Var_is_void(value)){
-    static const X2CErrorSite _176 = {.file = "../../lib/var/operators.x",.function = "Var_fallback_truth",.line = 180,.runtime = 1};
+    static const X2CErrorSite _176 = {.file = "../../lib/var/operators.x",.function = "Var_fallback_truth",.line = 181,.runtime = 1};
     x2c_error_raise_n(& _176, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Var.truth")), NULL))));
     __builtin_unreachable();
   }
@@ -2424,7 +2424,7 @@ int Var_fallback_truth(Var value){
     Var _120 = Symbol_var(source);
     Var _121 = String_var(String_join(NULL, cons(String_var(String_new("truthy")), NULL)));
     {
-      static const X2CErrorSite _177 = {.file = "../../lib/var/operators.x",.function = "Var_fallback_truth",.line = 188,.runtime = 1};
+      static const X2CErrorSite _177 = {.file = "../../lib/var/operators.x",.function = "Var_fallback_truth",.line = 189,.runtime = 1};
       x2c_error_raise_n(& _177, 4477479911782, 2, Symbol_var(1307939018), _120, Symbol_var(34096809266140), _121);
       __builtin_unreachable();
     }
@@ -2450,13 +2450,13 @@ Var Var_postfix(Var * lhs, Symbol op){
 Var x2c_var_postfix_volatile(volatile Var * lhs, Symbol op){
   if(! __243) __244();
   if(! lhs){
-    static const X2CErrorSite _178 = {.file = "../../lib/var/operators.x",.function = "x2c_var_postfix_volatile",.line = 222,.runtime = 1};
+    static const X2CErrorSite _178 = {.file = "../../lib/var/operators.x",.function = "x2c_var_postfix_volatile",.line = 223,.runtime = 1};
     x2c_error_raise_n(& _178, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Var.postfix")), NULL))));
     __builtin_unreachable();
   }
   f9_operators____valid_operand((* lhs));
   if(Var_is_void((* lhs))){
-    static const X2CErrorSite _179 = {.file = "../../lib/var/operators.x",.function = "x2c_var_postfix_volatile",.line = 224,.runtime = 1};
+    static const X2CErrorSite _179 = {.file = "../../lib/var/operators.x",.function = "x2c_var_postfix_volatile",.line = 225,.runtime = 1};
     x2c_error_raise_n(& _179, 48270474208, 1, Symbol_var(992), Symbol_var(op));
     __builtin_unreachable();
   }
@@ -2464,7 +2464,7 @@ Var x2c_var_postfix_volatile(volatile Var * lhs, Symbol op){
   if(op == 1848) binary_op = 56;
   else if(op == 2046) binary_op = 62;
   else{
-    static const X2CErrorSite _180 = {.file = "../../lib/var/operators.x",.function = "x2c_var_postfix_volatile",.line = 228,.runtime = 1};
+    static const X2CErrorSite _180 = {.file = "../../lib/var/operators.x",.function = "x2c_var_postfix_volatile",.line = 229,.runtime = 1};
     x2c_error_raise_n(& _180, 136641504, 1, Symbol_var(992), Symbol_var(op));
     __builtin_unreachable();
   }
@@ -2478,18 +2478,18 @@ Var Var_binary(Var lhs, Symbol op, Var rhs);
 Var x2c_var_update_volatile(volatile Var * lhs, Symbol op, Var rhs){
   if(! __243) __244();
   if(! lhs){
-    static const X2CErrorSite _181 = {.file = "../../lib/var/operators.x",.function = "x2c_var_update_volatile",.line = 239,.runtime = 1};
+    static const X2CErrorSite _181 = {.file = "../../lib/var/operators.x",.function = "x2c_var_update_volatile",.line = 240,.runtime = 1};
     x2c_error_raise_n(& _181, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Var.update")), NULL))));
     __builtin_unreachable();
   }
   f9_operators____valid_operands((* lhs), rhs);
   if(Var_is_void((* lhs)) || Var_is_void(rhs)){
-    static const X2CErrorSite _182 = {.file = "../../lib/var/operators.x",.function = "x2c_var_update_volatile",.line = 241,.runtime = 1};
+    static const X2CErrorSite _182 = {.file = "../../lib/var/operators.x",.function = "x2c_var_update_volatile",.line = 242,.runtime = 1};
     x2c_error_raise_n(& _182, 48270474208, 1, Symbol_var(992), Symbol_var(op));
     __builtin_unreachable();
   }
   if(! f9_operators____numeric_operator(op)){
-    static const X2CErrorSite _183 = {.file = "../../lib/var/operators.x",.function = "x2c_var_update_volatile",.line = 242,.runtime = 1};
+    static const X2CErrorSite _183 = {.file = "../../lib/var/operators.x",.function = "x2c_var_update_volatile",.line = 243,.runtime = 1};
     x2c_error_raise_n(& _183, 136641504, 1, Symbol_var(992), Symbol_var(op));
     __builtin_unreachable();
   }
@@ -2526,7 +2526,7 @@ Var Var_binary(Var lhs, Symbol op, Var rhs){
     case 1097083 : return Var_box_i32_bits((unsigned)(! x2c_var_identical(lhs, rhs)));
   }
   if(Var_is_void(lhs) || Var_is_void(rhs)){
-    static const X2CErrorSite _184 = {.file = "../../lib/var/operators.x",.function = "Var_binary",.line = 284,.runtime = 1};
+    static const X2CErrorSite _184 = {.file = "../../lib/var/operators.x",.function = "Var_binary",.line = 285,.runtime = 1};
     x2c_error_raise_n(& _184, 48270474208, 1, Symbol_var(992), Symbol_var(op));
     __builtin_unreachable();
   }
@@ -2539,7 +2539,7 @@ Var Var_binary(Var lhs, Symbol op, Var rhs){
     case 77 : case 249 : case 189 : case 15481 : case 15997 : return f9_operators____general_numeric_binary(op, lhs, rhs);
   }
   {
-    static const X2CErrorSite _185 = {.file = "../../lib/var/operators.x",.function = "Var_binary",.line = 294,.runtime = 1};
+    static const X2CErrorSite _185 = {.file = "../../lib/var/operators.x",.function = "Var_binary",.line = 295,.runtime = 1};
     x2c_error_raise_n(& _185, 136641504, 1, Symbol_var(992), Symbol_var(op));
     __builtin_unreachable();
   }
@@ -2571,7 +2571,7 @@ static Var f9_operators____protocol_arithmetic(Var lhs, Symbol member, Symbol op
   if(result.u64 != VAR_VOID_BITS) return result;
   f9_operators____valid_operands(lhs, rhs);
   if(Var_is_void(lhs) || Var_is_void(rhs)){
-    static const X2CErrorSite _186 = {.file = "../../lib/var/operators.x",.function = "f9_operators____protocol_arithmetic",.line = 340,.runtime = 1};
+    static const X2CErrorSite _186 = {.file = "../../lib/var/operators.x",.function = "f9_operators____protocol_arithmetic",.line = 341,.runtime = 1};
     x2c_error_raise_n(& _186, 48270474208, 1, Symbol_var(992), Symbol_var(op));
     __builtin_unreachable();
   }
@@ -2581,7 +2581,7 @@ static Var f9_operators____protocol_arithmetic(Var lhs, Symbol member, Symbol op
   if(Var_kind(lhs) == 1011493096){
     Symbol tag = Var_tag(lhs);
     {
-      static const X2CErrorSite _187 = {.file = "../../lib/var/operators.x",.function = "f9_operators____protocol_arithmetic",.line = 350,.runtime = 1};
+      static const X2CErrorSite _187 = {.file = "../../lib/var/operators.x",.function = "f9_operators____protocol_arithmetic",.line = 351,.runtime = 1};
       x2c_error_raise_n(& _187, 31884573479268, 2, Symbol_var(41038), Symbol_var(tag), Symbol_var(883757412), Symbol_var(member));
       __builtin_unreachable();
     }
@@ -2640,7 +2640,7 @@ static inline Symbol f9_operators____fast_numeric_tag(Var lhs, Var rhs){
 
 static Var f9_operators____fast_i32(Symbol op, unsigned a, unsigned b, int unsigned_value){
   if((op == 15481 || op == 15997) && b >= 32){
-    static const X2CErrorSite _188 = {.file = "../../lib/var/operators.x",.function = "f9_operators____fast_i32",.line = 418,.runtime = 1};
+    static const X2CErrorSite _188 = {.file = "../../lib/var/operators.x",.function = "f9_operators____fast_i32",.line = 419,.runtime = 1};
     x2c_error_raise_n(& _188, 4477476686248, 3, Symbol_var(992), Symbol_var(op), Symbol_var(7318440), unsigned_var(b), Symbol_var(48833808), int_var(32));
     __builtin_unreachable();
   }
@@ -2654,19 +2654,19 @@ static Var f9_operators____general_numeric_binary(Symbol op, Var lhs, Var rhs){
   Var_numeric_decode(rhs, &(right));
   switch(op){
     case 15481 : case 15997 : if(left.floating || right.floating){
-      static const X2CErrorSite _189 = {.file = "../../lib/var/operators.x",.function = "f9_operators____general_numeric_binary",.line = 431,.runtime = 1};
+      static const X2CErrorSite _189 = {.file = "../../lib/var/operators.x",.function = "f9_operators____general_numeric_binary",.line = 432,.runtime = 1};
       x2c_error_raise_n(& _189, 4477479911782, 1, Symbol_var(992), Symbol_var(op));
       __builtin_unreachable();
     }
     return f9_operators____shift_binary(op, left, right);
     case 75 : case 77 : case 249 : case 189 : if(left.floating || right.floating){
-      static const X2CErrorSite _190 = {.file = "../../lib/var/operators.x",.function = "f9_operators____general_numeric_binary",.line = 434,.runtime = 1};
+      static const X2CErrorSite _190 = {.file = "../../lib/var/operators.x",.function = "f9_operators____general_numeric_binary",.line = 435,.runtime = 1};
       x2c_error_raise_n(& _190, 4477479911782, 1, Symbol_var(992), Symbol_var(op));
       __builtin_unreachable();
     }
     return f9_operators____integer_binary(op, left, right);
     case 129 :{
-      static const X2CErrorSite _191 = {.file = "../../lib/var/operators.x",.function = "f9_operators____general_numeric_binary",.line = 436,.runtime = 1};
+      static const X2CErrorSite _191 = {.file = "../../lib/var/operators.x",.function = "f9_operators____general_numeric_binary",.line = 437,.runtime = 1};
       x2c_error_raise_n(& _191, 136641504, 1, Symbol_var(992), Symbol_var(op));
       __builtin_unreachable();
     }
@@ -2703,7 +2703,7 @@ static Var f9_operators____shift_binary(Symbol op, X2CVarNumeric lhs, X2CVarNume
   f9_operators____promote_integer(&(rhs));
   unsigned long long count = f9_operators____extended(&(rhs));
   if(! rhs.unsigned_value &&(long long) count < 0){
-    static const X2CErrorSite _192 = {.file = "../../lib/var/operators.x",.function = "f9_operators____shift_binary",.line = 480,.runtime = 1};
+    static const X2CErrorSite _192 = {.file = "../../lib/var/operators.x",.function = "f9_operators____shift_binary",.line = 481,.runtime = 1};
     x2c_error_raise_n(& _192, 4477476686248, 1, Symbol_var(992), Symbol_var(op));
     __builtin_unreachable();
   }
@@ -2711,7 +2711,7 @@ static Var f9_operators____shift_binary(Symbol op, X2CVarNumeric lhs, X2CVarNume
     Var _122 = Symbol_var(op);
     Var _123 = Var_box_ulong_long(count);
     {
-      static const X2CErrorSite _193 = {.file = "../../lib/var/operators.x",.function = "f9_operators____shift_binary",.line = 482,.runtime = 1};
+      static const X2CErrorSite _193 = {.file = "../../lib/var/operators.x",.function = "f9_operators____shift_binary",.line = 483,.runtime = 1};
       x2c_error_raise_n(& _193, 4477476686248, 3, Symbol_var(992), _122, Symbol_var(7318440), _123, Symbol_var(48833808), int_var(lhs.bits));
       __builtin_unreachable();
     }
@@ -2768,7 +2768,7 @@ _Noreturn static void f9_operators____bad_side(Var value, Symbol side){
   {
     Var _124 = Var_box_ulong(bits);
     {
-      static const X2CErrorSite _194 = {.file = "../../lib/var/operators.x",.function = "f9_operators____bad_side",.line = 537,.runtime = 1};
+      static const X2CErrorSite _194 = {.file = "../../lib/var/operators.x",.function = "f9_operators____bad_side",.line = 538,.runtime = 1};
       x2c_error_raise_n(& _194, 4372507526, 2, Symbol_var(46228810), _124, Symbol_var(1263882), String_var(text));
       __builtin_unreachable();
     }
@@ -2784,7 +2784,7 @@ static inline void f9_operators____valid_operand(Var value){
 _Noreturn static void f9_operators____bad_bits(Var value){
   unsigned long bits = value.u64;
   {
-    static const X2CErrorSite _195 = {.file = "../../lib/var/operators.x",.function = "f9_operators____bad_bits",.line = 553,.runtime = 1};
+    static const X2CErrorSite _195 = {.file = "../../lib/var/operators.x",.function = "f9_operators____bad_bits",.line = 554,.runtime = 1};
     x2c_error_raise_n(& _195, 4372507526, 1, Symbol_var(46228810), Var_box_ulong(bits));
     __builtin_unreachable();
   }

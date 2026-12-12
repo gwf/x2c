@@ -285,7 +285,7 @@ NativeModule NativeModule_build(Path source){
   if(! __37) __38();
   String stamp = _host_stamp();
   if(! String_truth(source)){
-    static const X2CErrorSite _68 = {.file = "../../lib/native-module.x",.function = "NativeModule_build",.line = 68,.runtime = 1};
+    static const X2CErrorSite _68 = {.file = "../../lib/native-module.x",.function = "NativeModule_build",.line = 70,.runtime = 1};
     x2c_error_raise_n(& _68, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("NativeModule.build")), NULL))));
     __builtin_unreachable();
   }
@@ -294,7 +294,7 @@ NativeModule NativeModule_build(Path source){
     Var _24 = String_var(String_join(NULL, cons(String_var(String_new("NativeModule.build")), NULL)));
     Var _25 = String_var(String_join(NULL, cons(String_var(String_new("cannot locate the host executable")), NULL)));
     {
-      static const X2CErrorSite _69 = {.file = "../../lib/native-module.x",.function = "NativeModule_build",.line = 71,.runtime = 1};
+      static const X2CErrorSite _69 = {.file = "../../lib/native-module.x",.function = "NativeModule_build",.line = 73,.runtime = 1};
       x2c_error_raise_n(& _69, 4477477457162, 2, Symbol_var(34096809266140), _24, Symbol_var(1218550748), _25);
       __builtin_unreachable();
     }
@@ -374,7 +374,7 @@ static int _compile(Path input, String digest, Path host, Path directory, Path o
             Var _34 = String_var(input);
             Var _35 = String_var(Job_errors(job));
             {
-              static const X2CErrorSite _70 = {.file = "../../lib/native-module.x",.function = "_compile",.line = 100,.runtime = 1};
+              static const X2CErrorSite _70 = {.file = "../../lib/native-module.x",.function = "_compile",.line = 102,.runtime = 1};
               x2c_error_raise_n(& _70, 20399393368, 3, Symbol_var(34096809266140), _33, Symbol_var(1051920), _34, Symbol_var(1218550748), _35);
               __builtin_unreachable();
             }
@@ -498,7 +498,7 @@ static String _host_stamp(void){
     Var _44 = String_var(String_join(NULL, cons(String_var(String_new("NativeModule")), NULL)));
     Var _45 = String_var(String_join(NULL, cons(String_var(String_new("build the host with --export-runtime")), NULL)));
     {
-      static const X2CErrorSite _71 = {.file = "../../lib/native-module.x",.function = "_host_stamp",.line = 163,.runtime = 1};
+      static const X2CErrorSite _71 = {.file = "../../lib/native-module.x",.function = "_host_stamp",.line = 165,.runtime = 1};
       x2c_error_raise_n(& _71, 4477477457162, 2, Symbol_var(34096809266140), _44, Symbol_var(1218550748), _45);
       __builtin_unreachable();
     }

@@ -178,7 +178,7 @@ FuncArg FuncArg_splice_map(Map entries){
 Var Func_apply(Func f, unsigned argc, const FuncArg * argv){
   if(! __14) __15();
   if(! f ||(argc && ! argv)){
-    static const X2CErrorSite _24 = {.file = "../../lib/func/func.x",.function = "Func_apply",.line = 166,.runtime = 1};
+    static const X2CErrorSite _24 = {.file = "../../lib/func/func.x",.function = "Func_apply",.line = 165,.runtime = 1};
     x2c_error_raise_n(& _24, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Func.apply")), NULL))));
     __builtin_unreachable();
   }
@@ -187,7 +187,7 @@ Var Func_apply(Func f, unsigned argc, const FuncArg * argv){
       List sig = f -> sig;
       unsigned expected = f -> nparams;
       {
-        static const X2CErrorSite _25 = {.file = "../../lib/func/func.x",.function = "Func_apply",.line = 171,.runtime = 1};
+        static const X2CErrorSite _25 = {.file = "../../lib/func/func.x",.function = "Func_apply",.line = 170,.runtime = 1};
         x2c_error_raise_n(& _25, 4477439593778, 3, Symbol_var(39502), List_var(sig), Symbol_var(396221456712), unsigned_var(expected), Symbol_var(74754136), unsigned_var(argc));
         __builtin_unreachable();
       }
@@ -202,7 +202,7 @@ List x2c_func_reference_type(Func fn, unsigned argc, unsigned index){
   if(! fn || index >= argc){
     Var _1 = String_var(String_join(NULL, cons(String_var(String_new("Func.apply")), NULL)));
     {
-      static const X2CErrorSite _26 = {.file = "../../lib/func/func.x",.function = "x2c_func_reference_type",.line = 203,.runtime = 1};
+      static const X2CErrorSite _26 = {.file = "../../lib/func/func.x",.function = "x2c_func_reference_type",.line = 202,.runtime = 1};
       x2c_error_raise_n(& _26, 4372499598, 2, Symbol_var(34096809266140), _1, Symbol_var(19800432), unsigned_var(index));
       __builtin_unreachable();
     }
@@ -213,7 +213,7 @@ List x2c_func_reference_type(Func fn, unsigned argc, unsigned index){
   if(fn -> rest ? argc < fixed : argc != fixed){
     List sig = fn -> sig;
     {
-      static const X2CErrorSite _27 = {.file = "../../lib/func/func.x",.function = "x2c_func_reference_type",.line = 208,.runtime = 1};
+      static const X2CErrorSite _27 = {.file = "../../lib/func/func.x",.function = "x2c_func_reference_type",.line = 207,.runtime = 1};
       x2c_error_raise_n(& _27, 4477439593778, 3, Symbol_var(39502), List_var(sig), Symbol_var(396221456712), unsigned_var(fixed), Symbol_var(74754136), unsigned_var(argc));
       __builtin_unreachable();
     }
@@ -226,14 +226,14 @@ List x2c_func_reference_type(Func fn, unsigned argc, unsigned index){
 Var x2c_func_value_argument(Func fn, const FuncArg * argv, unsigned i, Symbol want){
   List sig = fn ? fn -> sig : NULL;
   if(List_truth(argv[i].reference_type)){
-    static const X2CErrorSite _28 = {.file = "../../lib/func/func.x",.function = "x2c_func_value_argument",.line = 231,.runtime = 1};
+    static const X2CErrorSite _28 = {.file = "../../lib/func/func.x",.function = "x2c_func_value_argument",.line = 230,.runtime = 1};
     x2c_error_raise_n(& _28, 4477479911782, 3, Symbol_var(39502), List_var(sig), Symbol_var(19800432), unsigned_var(i), Symbol_var(1510312), Symbol_var(46228810));
     __builtin_unreachable();
   }
   Var value = argv[i].data.value;
   if(want == 45156) return value;
   if(Var_is_void(value)){
-    static const X2CErrorSite _29 = {.file = "../../lib/func/func.x",.function = "x2c_func_value_argument",.line = 234,.runtime = 1};
+    static const X2CErrorSite _29 = {.file = "../../lib/func/func.x",.function = "x2c_func_value_argument",.line = 233,.runtime = 1};
     x2c_error_raise_n(& _29, 48270474208, 2, Symbol_var(39502), List_var(sig), Symbol_var(19800432), unsigned_var(i));
     __builtin_unreachable();
   }
@@ -277,7 +277,7 @@ Var x2c_func_value_argument(Func fn, const FuncArg * argv, unsigned i, Symbol wa
               {
                 Symbol _2 = Var_symbol(code);
                 {
-                  static const X2CErrorSite _30 = {.file = "../../lib/func/func.x",.function = "x2c_func_value_argument",.line = 252,.runtime = 1};
+                  static const X2CErrorSite _30 = {.file = "../../lib/func/func.x",.function = "x2c_func_value_argument",.line = 251,.runtime = 1};
                   x2c_error_raise_n(& _30, _2, 4, Symbol_var(39502), List_var(sig), Symbol_var(19800432), unsigned_var(i), Symbol_var(1510312), Symbol_var(want), Symbol_var(6401226), List_var(lower));
                 }
 
@@ -307,7 +307,7 @@ Var x2c_func_value_argument(Func fn, const FuncArg * argv, unsigned i, Symbol wa
     Var _4 = unsigned_var(i);
     Var _5 = Symbol_var(Var_tag(value));
     {
-      static const X2CErrorSite _31 = {.file = "../../lib/func/func.x",.function = "x2c_func_value_argument",.line = 258,.runtime = 1};
+      static const X2CErrorSite _31 = {.file = "../../lib/func/func.x",.function = "x2c_func_value_argument",.line = 257,.runtime = 1};
       x2c_error_raise_n(& _31, 4477479911782, 4, Symbol_var(39502), _3, Symbol_var(19800432), _4, Symbol_var(74754136), _5, Symbol_var(1510312), Symbol_var(want));
       __builtin_unreachable();
     }
@@ -326,7 +326,7 @@ void * x2c_func_pointer_argument(Func fn, const FuncArg * argv, unsigned i){
       Var _12 = unsigned_var(i);
       Var _13 = Symbol_var(Var_tag(value));
       {
-        static const X2CErrorSite _32 = {.file = "../../lib/func/func.x",.function = "x2c_func_pointer_argument",.line = 275,.runtime = 1};
+        static const X2CErrorSite _32 = {.file = "../../lib/func/func.x",.function = "x2c_func_pointer_argument",.line = 274,.runtime = 1};
         x2c_error_raise_n(& _32, 4477479911782, 4, Symbol_var(39502), _11, Symbol_var(19800432), _12, Symbol_var(74754136), _13, Symbol_var(1510312), Symbol_var(35386204516));
         __builtin_unreachable();
       }
@@ -340,7 +340,7 @@ void * x2c_func_pointer_argument(Func fn, const FuncArg * argv, unsigned i){
 _Noreturn FuncArg x2c_func_unrepresentable_argument(Func fn, unsigned i, List source){
   List sig = fn ? fn -> sig : NULL;
   {
-    static const X2CErrorSite _33 = {.file = "../../lib/func/func.x",.function = "x2c_func_unrepresentable_argument",.line = 286,.runtime = 1};
+    static const X2CErrorSite _33 = {.file = "../../lib/func/func.x",.function = "x2c_func_unrepresentable_argument",.line = 285,.runtime = 1};
     x2c_error_raise_n(& _33, 4477479911782, 4, Symbol_var(39502), List_var(sig), Symbol_var(19800432), unsigned_var(i), Symbol_var(1307939018), List_var(source), Symbol_var(1510312), Symbol_var(46228810));
     __builtin_unreachable();
   }
@@ -383,7 +383,7 @@ Func x2c_func_shared(FuncAdapter adapter, List signature){
 
 List Func_signature(Func function){
   if(! function){
-    static const X2CErrorSite _34 = {.file = "../../lib/func/func.x",.function = "Func_signature",.line = 380,.runtime = 1};
+    static const X2CErrorSite _34 = {.file = "../../lib/func/func.x",.function = "Func_signature",.line = 376,.runtime = 1};
     x2c_error_raise_n(& _34, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Func.signature")), NULL))));
     __builtin_unreachable();
   }
@@ -392,7 +392,7 @@ List Func_signature(Func function){
 
 const void * Func_context(Func function){
   if(! function){
-    static const X2CErrorSite _35 = {.file = "../../lib/func/func.x",.function = "Func_context",.line = 390,.runtime = 1};
+    static const X2CErrorSite _35 = {.file = "../../lib/func/func.x",.function = "Func_context",.line = 386,.runtime = 1};
     x2c_error_raise_n(& _35, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Func.context")), NULL))));
     __builtin_unreachable();
   }
@@ -409,7 +409,7 @@ Var Func_var(Func function){
 
 Func Var_func(Var v){
   if(! Var_is_row(v, 9, 7, 1)){
-    static const X2CErrorSite _36 = {.file = "../../lib/func/func.x",.function = "Var_func",.line = 415,.runtime = 1};
+    static const X2CErrorSite _36 = {.file = "../../lib/func/func.x",.function = "Var_func",.line = 411,.runtime = 1};
     x2c_error_raise_n(& _36, 4477479911782, 2, Symbol_var(1510312), Symbol_var(437126), Symbol_var(74754136), Symbol_var(Var_tag(v)));
     __builtin_unreachable();
   }
@@ -418,14 +418,14 @@ Func Var_func(Var v){
 
 static void f4_func____check_splice(Func fn, unsigned index, int rest){
   if(! fn){
-    static const X2CErrorSite _37 = {.file = "../../lib/func/func.x",.function = "f4_func____check_splice",.line = 421,.runtime = 1};
+    static const X2CErrorSite _37 = {.file = "../../lib/func/func.x",.function = "f4_func____check_splice",.line = 417,.runtime = 1};
     x2c_error_raise_n(& _37, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Func.apply")), NULL))));
     __builtin_unreachable();
   }
   if(fn -> rest != rest || index < fn -> nparams - 1){
     List sig = fn -> sig;
     {
-      static const X2CErrorSite _38 = {.file = "../../lib/func/func.x",.function = "f4_func____check_splice",.line = 424,.runtime = 1};
+      static const X2CErrorSite _38 = {.file = "../../lib/func/func.x",.function = "f4_func____check_splice",.line = 420,.runtime = 1};
       x2c_error_raise_n(& _38, 4477479911782, 3, Symbol_var(39502), List_var(sig), Symbol_var(19800432), unsigned_var(index), Symbol_var(1510312), Symbol_var(46228810));
       __builtin_unreachable();
     }
@@ -437,7 +437,7 @@ static void f4_func____check_splice(Func fn, unsigned index, int rest){
 static Var f4_func____apply_rest(Func f, unsigned argc, const FuncArg * argv){
   unsigned fixed = f -> nparams - 1;
   if(argc < fixed){
-    static const X2CErrorSite _39 = {.file = "../../lib/func/func.x",.function = "f4_func____apply_rest",.line = 431,.runtime = 1};
+    static const X2CErrorSite _39 = {.file = "../../lib/func/func.x",.function = "f4_func____apply_rest",.line = 427,.runtime = 1};
     x2c_error_raise_n(& _39, 4477439593778, 3, Symbol_var(39502), List_var(f -> sig), Symbol_var(396221456712), unsigned_var(fixed), Symbol_var(74754136), unsigned_var(argc));
     __builtin_unreachable();
   }
@@ -471,7 +471,7 @@ static Map f4_func____map_tail(List sig, unsigned fixed, unsigned argc, const Fu
       Var _14 = List_var(sig);
       Var _15 = unsigned_var(argc + 1);
       {
-        static const X2CErrorSite _40 = {.file = "../../lib/func/func.x",.function = "f4_func____map_tail",.line = 462,.runtime = 1};
+        static const X2CErrorSite _40 = {.file = "../../lib/func/func.x",.function = "f4_func____map_tail",.line = 458,.runtime = 1};
         x2c_error_raise_n(& _40, 4477439593778, 3, Symbol_var(39502), _14, Symbol_var(396221456712), _15, Symbol_var(74754136), unsigned_var(argc));
         __builtin_unreachable();
       }
@@ -485,13 +485,13 @@ static Map f4_func____map_tail(List sig, unsigned fixed, unsigned argc, const Fu
 
 static Var f4_func____tail_value(List sig, const FuncArg * argv, unsigned index){
   if(List_truth(argv[index].reference_type)){
-    static const X2CErrorSite _41 = {.file = "../../lib/func/func.x",.function = "f4_func____tail_value",.line = 471,.runtime = 1};
+    static const X2CErrorSite _41 = {.file = "../../lib/func/func.x",.function = "f4_func____tail_value",.line = 467,.runtime = 1};
     x2c_error_raise_n(& _41, 4477479911782, 3, Symbol_var(39502), List_var(sig), Symbol_var(19800432), unsigned_var(index), Symbol_var(1510312), Symbol_var(46228810));
     __builtin_unreachable();
   }
   Var value = argv[index].data.value;
   if(Var_is_void(value)){
-    static const X2CErrorSite _42 = {.file = "../../lib/func/func.x",.function = "f4_func____tail_value",.line = 473,.runtime = 1};
+    static const X2CErrorSite _42 = {.file = "../../lib/func/func.x",.function = "f4_func____tail_value",.line = 469,.runtime = 1};
     x2c_error_raise_n(& _42, 48270474208, 2, Symbol_var(39502), List_var(sig), Symbol_var(19800432), unsigned_var(index));
     __builtin_unreachable();
   }
@@ -516,7 +516,7 @@ static void * f4_func____reference_argument(Func fn, const FuncArg * argv, unsig
   if(! List_truth(source) ||(! argv[i].data.reference && ! x2c_var_equal_lane(List_car(declared), Symbol_var(33330008396))) || ! signature_reference || ! List_truth(want) || ! List_equal(target, declared_target) ||(! f4_func____reference_type_accepts(want, source) && ! f4_func____reference_type_accepts(declared_target, source))){
     List sig = fn ? fn -> sig : NULL;
     {
-      static const X2CErrorSite _43 = {.file = "../../lib/func/func.x",.function = "f4_func____reference_argument",.line = 509,.runtime = 1};
+      static const X2CErrorSite _43 = {.file = "../../lib/func/func.x",.function = "f4_func____reference_argument",.line = 505,.runtime = 1};
       x2c_error_raise_n(& _43, 4477479911782, 4, Symbol_var(39502), List_var(sig), Symbol_var(19800432), unsigned_var(i), Symbol_var(1307939018), List_var(source), Symbol_var(1510312), List_var(want));
       __builtin_unreachable();
     }
@@ -533,7 +533,7 @@ static int f4_func____reference_type_accepts(Type target, Type source){
 
 static Func f4_func____new(FuncAdapter adapter, List signature, int rest, const void * context, size_t context_size){
   if(! adapter){
-    static const X2CErrorSite _44 = {.file = "../../lib/func/func.x",.function = "f4_func____new",.line = 530,.runtime = 1};
+    static const X2CErrorSite _44 = {.file = "../../lib/func/func.x",.function = "f4_func____new",.line = 526,.runtime = 1};
     x2c_error_raise_n(& _44, 4372535886, 1, Symbol_var(39502), List_var(signature));
     __builtin_unreachable();
   }
@@ -550,12 +550,12 @@ static Func f4_func____new(FuncAdapter adapter, List signature, int rest, const 
 
 }
 if(! List_truth(params)){
-  static const X2CErrorSite _45 = {.file = "../../lib/func/func.x",.function = "f4_func____new",.line = 534,.runtime = 1};
+  static const X2CErrorSite _45 = {.file = "../../lib/func/func.x",.function = "f4_func____new",.line = 530,.runtime = 1};
   x2c_error_raise_n(& _45, 4372535886, 1, Symbol_var(39502), List_var(signature));
   __builtin_unreachable();
 }
 if(context_size && ! context){
-  static const X2CErrorSite _46 = {.file = "../../lib/func/func.x",.function = "f4_func____new",.line = 536,.runtime = 1};
+  static const X2CErrorSite _46 = {.file = "../../lib/func/func.x",.function = "f4_func____new",.line = 532,.runtime = 1};
   x2c_error_raise_n(& _46, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Func.new_context")), NULL))));
   __builtin_unreachable();
 }
@@ -564,7 +564,7 @@ if(context_size > SIZE_MAX - context_offset){
   Var _22 = String_var(String_join(NULL, cons(String_var(String_new("Func.new_context")), NULL)));
   Var _23 = Var_box_ulong(context_size);
   {
-    static const X2CErrorSite _47 = {.file = "../../lib/func/func.x",.function = "f4_func____new",.line = 539,.runtime = 1};
+    static const X2CErrorSite _47 = {.file = "../../lib/func/func.x",.function = "f4_func____new",.line = 535,.runtime = 1};
     x2c_error_raise_n(& _47, 1358596898646632, 2, Symbol_var(34096809266140), _22, Symbol_var(1265290), _23);
     __builtin_unreachable();
   }
@@ -574,7 +574,7 @@ Var last = List_last(params);
 if(x2c_var_equal_lane(last, List_var(__7))) rest = 1;
 else if(x2c_var_equal_lane(last, List_var(__11))) rest = 2;
 else if(rest && ! x2c_var_equal_lane(last, List_var(__6))){
-  static const X2CErrorSite _48 = {.file = "../../lib/func/func.x",.function = "f4_func____new",.line = 544,.runtime = 1};
+  static const X2CErrorSite _48 = {.file = "../../lib/func/func.x",.function = "f4_func____new",.line = 540,.runtime = 1};
   x2c_error_raise_n(& _48, 4372535886, 1, Symbol_var(39502), List_var(signature));
   __builtin_unreachable();
 }

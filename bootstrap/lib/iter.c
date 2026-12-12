@@ -460,7 +460,7 @@ int Iter_try_next(Iter iter, Var * out){
     return 0;
   }
   if(Var_is_void((* out))){
-    static const X2CErrorSite _53 = {.file = "../../lib/iter.x",.function = "Iter_try_next",.line = 665,.runtime = 1};
+    static const X2CErrorSite _53 = {.file = "../../lib/iter.x",.function = "Iter_try_next",.line = 661,.runtime = 1};
     x2c_error_raise_n(& _53, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Iter.try_next")), NULL))));
     __builtin_unreachable();
   }
@@ -490,7 +490,7 @@ static int _range_down_next(Iter iter, Var * out){
 static int _range_general_next(Iter iter, Var * out){
   int stop = _range_raw_high(iter -> obj);
   int step = _range_raw_value(iter -> obj);
-  int current = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _54 = {.file = "../../lib/iter.x",.function = "_range_general_next",.line = 694,.runtime = 1}; & _54; })));
+  int current = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _54 = {.file = "../../lib/iter.x",.function = "_range_general_next",.line = 690,.runtime = 1}; & _54; })));
   if((step > 0 && current > stop) ||(step < 0 && current < stop)) return 0;
   * out = int_var(current);
   long long next =(long long) current + step;
@@ -597,7 +597,7 @@ static int _enumerate_next(Iter iter, Var * out){
   Iter source = Var_iter_payload(iter -> obj);
   Var value;
   if(! Iter_try_next(source, &(value))) return 0;
-  int index = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _55 = {.file = "../../lib/iter.x",.function = "_enumerate_next",.line = 790,.runtime = 1}; & _55; })));
+  int index = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _55 = {.file = "../../lib/iter.x",.function = "_enumerate_next",.line = 786,.runtime = 1}; & _55; })));
   iter -> state = int_var(index + 1);
   * out = List_var(cons(int_var(index), cons(value, NULL)));
   return 1;
@@ -614,7 +614,7 @@ static int _chain_next(Iter iter, Var * out){
 
 static int _head_next(Iter iter, Var * out){
   Iter source = Var_iter_payload(iter -> obj);
-  int remaining = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _56 = {.file = "../../lib/iter.x",.function = "_head_next",.line = 809,.runtime = 1}; & _56; })));
+  int remaining = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _56 = {.file = "../../lib/iter.x",.function = "_head_next",.line = 805,.runtime = 1}; & _56; })));
   if(remaining <= 0) return 0;
   if(! Iter_try_next(source, &(* out))) return 0;
   iter -> state = int_var(remaining - 1);
@@ -622,7 +622,7 @@ static int _head_next(Iter iter, Var * out){
 }
 
 static int _repeat_next(Iter iter, Var * out){
-  int remaining = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _57 = {.file = "../../lib/iter.x",.function = "_repeat_next",.line = 817,.runtime = 1}; & _57; })));
+  int remaining = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _57 = {.file = "../../lib/iter.x",.function = "_repeat_next",.line = 813,.runtime = 1}; & _57; })));
   if(remaining <= 0) return 0;
   iter -> state = int_var(remaining - 1);
   * out = iter -> obj;
@@ -661,7 +661,7 @@ static void _unzip_shared_init(UnzipShared * u, Iter source){
 
 static int _unzip_next(Iter iter, Var * out){
   UnzipSharedRef shared = Var_unzipsharedref(iter -> obj);
-  int stage = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _58 = {.file = "../../lib/iter.x",.function = "_unzip_next",.line = 858,.runtime = 1}; & _58; })));
+  int stage = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _58 = {.file = "../../lib/iter.x",.function = "_unzip_next",.line = 854,.runtime = 1}; & _58; })));
   if(stage >= 2) return 0;
   Iter child = & shared -> column_iters[stage];
   iter -> state = int_var(stage + 1);
@@ -696,7 +696,7 @@ static void _unzip_buffer_push(UnzipShared * shared, Var pair){
     Var _47 = String_var(String_join(NULL, cons(String_var(String_new("Iter.unzip")), NULL)));
     Var _48 = String_var(String_join(NULL, cons(String_var(String_new("two-element List")), NULL)));
     {
-      static const X2CErrorSite _59 = {.file = "../../lib/iter.x",.function = "_unzip_buffer_push",.line = 890,.runtime = 1};
+      static const X2CErrorSite _59 = {.file = "../../lib/iter.x",.function = "_unzip_buffer_push",.line = 886,.runtime = 1};
       x2c_error_raise_n(& _59, 4477479911782, 3, Symbol_var(34096809266140), _47, Symbol_var(1510312), _48, Symbol_var(46228810), pair);
       __builtin_unreachable();
     }
@@ -707,7 +707,7 @@ static void _unzip_buffer_push(UnzipShared * shared, Var pair){
     Var _49 = String_var(String_join(NULL, cons(String_var(String_new("Iter.unzip")), NULL)));
     Var _50 = String_var(String_join(NULL, cons(String_var(String_new("two-element List")), NULL)));
     {
-      static const X2CErrorSite _60 = {.file = "../../lib/iter.x",.function = "_unzip_buffer_push",.line = 894,.runtime = 1};
+      static const X2CErrorSite _60 = {.file = "../../lib/iter.x",.function = "_unzip_buffer_push",.line = 890,.runtime = 1};
       x2c_error_raise_n(& _60, 4372499598, 3, Symbol_var(34096809266140), _49, Symbol_var(1510312), _50, Symbol_var(46228810), pair);
       __builtin_unreachable();
     }

@@ -425,7 +425,7 @@ List List_append(List, List);
 Job Job_pipe(Job job, List commands){
   if(! __26) __27();
   if(! job){
-    static const X2CErrorSite _135 = {.file = "../../lib/process.x",.function = "Job_pipe",.line = 165,.runtime = 1};
+    static const X2CErrorSite _135 = {.file = "../../lib/process.x",.function = "Job_pipe",.line = 166,.runtime = 1};
     x2c_error_raise_n(& _135, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Job.pipe")), NULL))));
     __builtin_unreachable();
   }
@@ -451,7 +451,7 @@ int Var_is(Var, Symbol);
 Job Job_options(Job job, Map options){
   if(! __26) __27();
   if(! job){
-    static const X2CErrorSite _136 = {.file = "../../lib/process.x",.function = "Job_options",.line = 195,.runtime = 1};
+    static const X2CErrorSite _136 = {.file = "../../lib/process.x",.function = "Job_options",.line = 198,.runtime = 1};
     x2c_error_raise_n(& _136, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Job.options")), NULL))));
     __builtin_unreachable();
   }
@@ -470,7 +470,7 @@ Job Job_options(Job job, Map options){
           Var _93 = String_var(String_join(NULL, cons(String_var(String_new("Job.options")), NULL)));
           Var _94 = String_var(String_join(NULL, cons(String_var(String_new("option keys are atoms")), NULL)));
           {
-            static const X2CErrorSite _137 = {.file = "../../lib/process.x",.function = "Job_options",.line = 198,.runtime = 1};
+            static const X2CErrorSite _137 = {.file = "../../lib/process.x",.function = "Job_options",.line = 201,.runtime = 1};
             x2c_error_raise_n(& _137, 4372499598, 2, Symbol_var(34096809266140), _93, Symbol_var(1218550748), _94);
             __builtin_unreachable();
           }
@@ -497,7 +497,7 @@ void Job_run(Job job){
 Job Job_live(Job job){
   if(! __26) __27();
   if(! job){
-    static const X2CErrorSite _138 = {.file = "../../lib/process.x",.function = "Job_live",.line = 219,.runtime = 1};
+    static const X2CErrorSite _138 = {.file = "../../lib/process.x",.function = "Job_live",.line = 222,.runtime = 1};
     x2c_error_raise_n(& _138, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Job.live")), NULL))));
     __builtin_unreachable();
   }
@@ -540,22 +540,22 @@ Job Job_check(Job job){
   int captured = job -> launch.capture_output;
   int logged = job -> launch.capture_errors;
   if(captured && logged){
-    static const X2CErrorSite _139 = {.file = "../../lib/process.x",.function = "Job_check",.line = 253,.runtime = 1};
+    static const X2CErrorSite _139 = {.file = "../../lib/process.x",.function = "Job_check",.line = 256,.runtime = 1};
     x2c_error_raise_n(& _139, 234409560664, 4, Symbol_var(7477201800), List_var(command), Symbol_var(1317119334), int_var(status), Symbol_var(1052018024), String_var(output), Symbol_var(374504614), String_var(errors));
     __builtin_unreachable();
   }
   if(captured){
-    static const X2CErrorSite _140 = {.file = "../../lib/process.x",.function = "Job_check",.line = 255,.runtime = 1};
+    static const X2CErrorSite _140 = {.file = "../../lib/process.x",.function = "Job_check",.line = 258,.runtime = 1};
     x2c_error_raise_n(& _140, 234409560664, 3, Symbol_var(7477201800), List_var(command), Symbol_var(1317119334), int_var(status), Symbol_var(1052018024), String_var(output));
     __builtin_unreachable();
   }
   if(logged){
-    static const X2CErrorSite _141 = {.file = "../../lib/process.x",.function = "Job_check",.line = 257,.runtime = 1};
+    static const X2CErrorSite _141 = {.file = "../../lib/process.x",.function = "Job_check",.line = 260,.runtime = 1};
     x2c_error_raise_n(& _141, 234409560664, 3, Symbol_var(7477201800), List_var(command), Symbol_var(1317119334), int_var(status), Symbol_var(374504614), String_var(errors));
     __builtin_unreachable();
   }
   {
-    static const X2CErrorSite _142 = {.file = "../../lib/process.x",.function = "Job_check",.line = 258,.runtime = 1};
+    static const X2CErrorSite _142 = {.file = "../../lib/process.x",.function = "Job_check",.line = 261,.runtime = 1};
     x2c_error_raise_n(& _142, 234409560664, 2, Symbol_var(7477201800), List_var(command), Symbol_var(1317119334), int_var(status));
     __builtin_unreachable();
   }
@@ -581,7 +581,7 @@ int Job_status(Job job){
 Job Job_start(Job job){
   if(! __26) __27();
   if(! job){
-    static const X2CErrorSite _143 = {.file = "../../lib/process.x",.function = "Job_start",.line = 290,.runtime = 1};
+    static const X2CErrorSite _143 = {.file = "../../lib/process.x",.function = "Job_start",.line = 294,.runtime = 1};
     x2c_error_raise_n(& _143, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Job.start")), NULL))));
     __builtin_unreachable();
   }
@@ -597,7 +597,7 @@ void Job_cleanup(Job job){
 
 void Job_kill(Job job, int signal){
   if(! job){
-    static const X2CErrorSite _144 = {.file = "../../lib/process.x",.function = "Job_kill",.line = 309,.runtime = 1};
+    static const X2CErrorSite _144 = {.file = "../../lib/process.x",.function = "Job_kill",.line = 313,.runtime = 1};
     x2c_error_raise_n(& _144, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Job.kill")), NULL))));
     __builtin_unreachable();
   }
@@ -622,7 +622,7 @@ Job Job_wait_any(Array jobs){
       job = Var_job(_33);
       {
         if(! job){
-          static const X2CErrorSite _145 = {.file = "../../lib/process.x",.function = "Job_wait_any",.line = 320,.runtime = 1};
+          static const X2CErrorSite _145 = {.file = "../../lib/process.x",.function = "Job_wait_any",.line = 324,.runtime = 1};
           x2c_error_raise_n(& _145, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Job.wait_any")), NULL))));
           __builtin_unreachable();
         }
@@ -630,7 +630,7 @@ Job Job_wait_any(Array jobs){
           Var _95 = String_var(String_join(NULL, cons(String_var(String_new("Job.wait_any")), NULL)));
           Var _96 = String_var(String_join(NULL, cons(String_var(String_new("a job has not started")), NULL)));
           {
-            static const X2CErrorSite _146 = {.file = "../../lib/process.x",.function = "Job_wait_any",.line = 321,.runtime = 1};
+            static const X2CErrorSite _146 = {.file = "../../lib/process.x",.function = "Job_wait_any",.line = 325,.runtime = 1};
             x2c_error_raise_n(& _146, 4372499598, 2, Symbol_var(34096809266140), _95, Symbol_var(1218550748), _96);
             __builtin_unreachable();
           }
@@ -654,7 +654,7 @@ Job Job_wait_any(Array jobs){
 
 int Job_ready(Job job){
   if(! job){
-    static const X2CErrorSite _147 = {.file = "../../lib/process.x",.function = "Job_ready",.line = 338,.runtime = 1};
+    static const X2CErrorSite _147 = {.file = "../../lib/process.x",.function = "Job_ready",.line = 342,.runtime = 1};
     x2c_error_raise_n(& _147, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Job.ready")), NULL))));
     __builtin_unreachable();
   }
@@ -736,7 +736,7 @@ static Job _unstarted(Job job, String operation){
     Var _97 = String_var(operation);
     Var _98 = String_var(String_join(NULL, cons(String_var(String_new("the job has started")), NULL)));
     {
-      static const X2CErrorSite _148 = {.file = "../../lib/process.x",.function = "_unstarted",.line = 420,.runtime = 1};
+      static const X2CErrorSite _148 = {.file = "../../lib/process.x",.function = "_unstarted",.line = 424,.runtime = 1};
       x2c_error_raise_n(& _148, 4372499598, 2, Symbol_var(34096809266140), _97, Symbol_var(1218550748), _98);
       __builtin_unreachable();
     }
@@ -765,7 +765,7 @@ static void _set(JobLaunch * l, Symbol name, Var value){
     default:{
       Var _99 = String_var(String_join(NULL, cons(String_var(String_new("Job.options")), NULL)));
       {
-        static const X2CErrorSite _149 = {.file = "../../lib/process.x",.function = "_set",.line = 431,.runtime = 1};
+        static const X2CErrorSite _149 = {.file = "../../lib/process.x",.function = "_set",.line = 435,.runtime = 1};
         x2c_error_raise_n(& _149, 4372499598, 2, Symbol_var(34096809266140), _99, Symbol_var(1041517532), Symbol_var(name));
         __builtin_unreachable();
       }
@@ -929,7 +929,7 @@ static void _open_table(Job job){
   int count = List_len(job -> stages);
   job -> pids = calloc(count + 1, sizeof(long) + sizeof(int));
   if(! job -> pids){
-    static const X2CErrorSite _150 = {.file = "../../lib/process.x",.function = "_open_table",.line = 493,.runtime = 1};
+    static const X2CErrorSite _150 = {.file = "../../lib/process.x",.function = "_open_table",.line = 497,.runtime = 1};
     x2c_error_raise_n(& _150, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Job.start")), NULL))));
     __builtin_unreachable();
   }
@@ -1077,7 +1077,7 @@ static char * * _argv(List stage){
     Var _122 = String_var(String_join(NULL, cons(String_var(String_new("Job.start")), NULL)));
     Var _123 = String_var(String_join(NULL, cons(String_var(String_new("empty command")), NULL)));
     {
-      static const X2CErrorSite _151 = {.file = "../../lib/process.x",.function = "_argv",.line = 577,.runtime = 1};
+      static const X2CErrorSite _151 = {.file = "../../lib/process.x",.function = "_argv",.line = 581,.runtime = 1};
       x2c_error_raise_n(& _151, 4372499598, 2, Symbol_var(34096809266140), _122, Symbol_var(1218550748), _123);
       __builtin_unreachable();
     }
@@ -1155,7 +1155,7 @@ _Noreturn static void _child_failed(Failure failure, String dir, char * * argv){
   if(error == ENOENT){
     Var _124 = String_var(String_join(NULL, cons(String_var(String_new("Job.start")), NULL)));
     {
-      static const X2CErrorSite _152 = {.file = "../../lib/process.x",.function = "_child_failed",.line = 633,.runtime = 1};
+      static const X2CErrorSite _152 = {.file = "../../lib/process.x",.function = "_child_failed",.line = 637,.runtime = 1};
       x2c_error_raise_n(& _152, 31862161386376, 3, Symbol_var(34096809266140), _124, Symbol_var(35599650906), String_var(program), Symbol_var(11703198), int_var(error));
       __builtin_unreachable();
     }
@@ -1164,7 +1164,7 @@ _Noreturn static void _child_failed(Failure failure, String dir, char * * argv){
   {
     Var _125 = String_var(String_join(NULL, cons(String_var(String_new("Job.start")), NULL)));
     {
-      static const X2CErrorSite _153 = {.file = "../../lib/process.x",.function = "_child_failed",.line = 634,.runtime = 1};
+      static const X2CErrorSite _153 = {.file = "../../lib/process.x",.function = "_child_failed",.line = 638,.runtime = 1};
       x2c_error_raise_n(& _153, 20399393368, 3, Symbol_var(34096809266140), _125, Symbol_var(35599650906), String_var(program), Symbol_var(11703198), int_var(error));
       __builtin_unreachable();
     }
@@ -1187,7 +1187,7 @@ static int _open_output(String path){
     {
       Var _126 = String_var(String_join(NULL, cons(String_var(String_new("Job.start")), NULL)));
       {
-        static const X2CErrorSite _154 = {.file = "../../lib/process.x",.function = "_open_output",.line = 650,.runtime = 1};
+        static const X2CErrorSite _154 = {.file = "../../lib/process.x",.function = "_open_output",.line = 654,.runtime = 1};
         x2c_error_raise_n(& _154, 20399393368, 3, Symbol_var(34096809266140), _126, Symbol_var(1051920), String_var(path), Symbol_var(11703198), int_var(error));
         __builtin_unreachable();
       }
@@ -1217,7 +1217,7 @@ _Noreturn static void _io_fail(int error){
   {
     Var _127 = String_var(String_join(NULL, cons(String_var(String_new("Job.start")), NULL)));
     {
-      static const X2CErrorSite _155 = {.file = "../../lib/process.x",.function = "_io_fail",.line = 671,.runtime = 1};
+      static const X2CErrorSite _155 = {.file = "../../lib/process.x",.function = "_io_fail",.line = 675,.runtime = 1};
       x2c_error_raise_n(& _155, 20399393368, 2, Symbol_var(34096809266140), _127, Symbol_var(11703198), int_var(error));
       __builtin_unreachable();
     }
@@ -1301,7 +1301,7 @@ static String _text(String text, int nul, String operation){
     Var _133 = String_var(operation);
     Var _134 = String_var(String_join(NULL, cons(String_var(String_new("embedded NUL")), NULL)));
     {
-      static const X2CErrorSite _156 = {.file = "../../lib/process.x",.function = "_text",.line = 698,.runtime = 1};
+      static const X2CErrorSite _156 = {.file = "../../lib/process.x",.function = "_text",.line = 702,.runtime = 1};
       x2c_error_raise_n(& _156, 4372499598, 2, Symbol_var(34096809266140), _133, Symbol_var(1218550748), _134);
       __builtin_unreachable();
     }

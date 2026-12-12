@@ -376,7 +376,7 @@ String String_hex_encode(String s){
 
 String Block_hex_encode(Block b){
   if(b == NULL){
-    static const X2CErrorSite _74 = {.file = "../../lib/encoding.x",.function = "Block_hex_encode",.line = 200,.runtime = 1};
+    static const X2CErrorSite _74 = {.file = "../../lib/encoding.x",.function = "Block_hex_encode",.line = 199,.runtime = 1};
     x2c_error_raise_n(& _74, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Block.hex_encode")), NULL))));
     __builtin_unreachable();
   }
@@ -514,7 +514,7 @@ static int _decode_point(const unsigned char * at, int length){
 
 _Noreturn static void _malformed(String operation, String reason, int offset){
   {
-    static const X2CErrorSite _75 = {.file = "../../lib/encoding.x",.function = "_malformed",.line = 275,.runtime = 1};
+    static const X2CErrorSite _75 = {.file = "../../lib/encoding.x",.function = "_malformed",.line = 272,.runtime = 1};
     x2c_error_raise_n(& _75, 28682226919752, 3, Symbol_var(34096809266140), String_var(operation), Symbol_var(1218550748), String_var(reason), Symbol_var(1019648360), int_var(offset));
     __builtin_unreachable();
   }
@@ -524,7 +524,7 @@ _Noreturn static void _malformed(String operation, String reason, int offset){
 String Var_as_string(Var);
 
 static int _next_point(Iter iter, Var * out){
-  int cursor = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _76 = {.file = "../../lib/encoding.x",.function = "_next_point",.line = 280,.runtime = 1}; & _76; }))), point;
+  int cursor = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _76 = {.file = "../../lib/encoding.x",.function = "_next_point",.line = 277,.runtime = 1}; & _76; }))), point;
   if(! String_try_next_code_point(Var_as_string(iter -> obj), &(cursor), &(point))) return 0;
   iter -> state = int_var(cursor);
   * out = int_var(point);

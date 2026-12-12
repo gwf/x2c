@@ -491,7 +491,7 @@ String String_join(String, List);
 
 String Regex_pattern(Regex regex){
   if(! regex){
-    static const X2CErrorSite _116 = {.file = "../../lib/regex.x",.function = "Regex_pattern",.line = 138,.runtime = 1};
+    static const X2CErrorSite _116 = {.file = "../../lib/regex.x",.function = "Regex_pattern",.line = 139,.runtime = 1};
     x2c_error_raise_n(& _116, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Regex.pattern")), NULL))));
     __builtin_unreachable();
   }
@@ -500,7 +500,7 @@ String Regex_pattern(Regex regex){
 
 int Regex_capture_count(Regex regex){
   if(! regex){
-    static const X2CErrorSite _117 = {.file = "../../lib/regex.x",.function = "Regex_capture_count",.line = 144,.runtime = 1};
+    static const X2CErrorSite _117 = {.file = "../../lib/regex.x",.function = "Regex_capture_count",.line = 145,.runtime = 1};
     x2c_error_raise_n(& _117, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Regex.capture_count")), NULL))));
     __builtin_unreachable();
   }
@@ -509,7 +509,7 @@ int Regex_capture_count(Regex regex){
 
 List Regex_capture_names(Regex regex){
   if(! regex){
-    static const X2CErrorSite _118 = {.file = "../../lib/regex.x",.function = "Regex_capture_names",.line = 152,.runtime = 1};
+    static const X2CErrorSite _118 = {.file = "../../lib/regex.x",.function = "Regex_capture_names",.line = 153,.runtime = 1};
     x2c_error_raise_n(& _118, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Regex.capture_names")), NULL))));
     __builtin_unreachable();
   }
@@ -562,7 +562,7 @@ String Regex_escape(String literal){
 
 RegexMatch Regex_match_from(Regex r, String subject, int offset){
   if(! r){
-    static const X2CErrorSite _119 = {.file = "../../lib/regex.x",.function = "Regex_match_from",.line = 176,.runtime = 1};
+    static const X2CErrorSite _119 = {.file = "../../lib/regex.x",.function = "Regex_match_from",.line = 177,.runtime = 1};
     x2c_error_raise_n(& _119, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Regex.match_from")), NULL))));
     __builtin_unreachable();
   }
@@ -571,7 +571,7 @@ RegexMatch Regex_match_from(Regex r, String subject, int offset){
 
 RegexMatch Regex_match(Regex r, String subject){
   if(! r){
-    static const X2CErrorSite _120 = {.file = "../../lib/regex.x",.function = "Regex_match",.line = 183,.runtime = 1};
+    static const X2CErrorSite _120 = {.file = "../../lib/regex.x",.function = "Regex_match",.line = 184,.runtime = 1};
     x2c_error_raise_n(& _120, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Regex.match")), NULL))));
     __builtin_unreachable();
   }
@@ -590,7 +590,7 @@ List Array_list(Array);
 
 List Regex_find_all(Regex r, String subject){
   if(! r){
-    static const X2CErrorSite _121 = {.file = "../../lib/regex.x",.function = "Regex_find_all",.line = 191,.runtime = 1};
+    static const X2CErrorSite _121 = {.file = "../../lib/regex.x",.function = "Regex_find_all",.line = 192,.runtime = 1};
     x2c_error_raise_n(& _121, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Regex.find_all")), NULL))));
     __builtin_unreachable();
   }
@@ -630,7 +630,7 @@ int RegexCapture_end(RegexCapture capture);
 
 List Regex_split(Regex regex, String subject){
   if(! regex){
-    static const X2CErrorSite _122 = {.file = "../../lib/regex.x",.function = "Regex_split",.line = 203,.runtime = 1};
+    static const X2CErrorSite _122 = {.file = "../../lib/regex.x",.function = "Regex_split",.line = 205,.runtime = 1};
     x2c_error_raise_n(& _122, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Regex.split")), NULL))));
     __builtin_unreachable();
   }
@@ -672,7 +672,7 @@ List Regex_split(Regex regex, String subject){
 String Regex_replace(Regex regex, String subject, String replacement){
   if(! __46) __47();
   if(! regex){
-    static const X2CErrorSite _123 = {.file = "../../lib/regex.x",.function = "Regex_replace",.line = 222,.runtime = 1};
+    static const X2CErrorSite _123 = {.file = "../../lib/regex.x",.function = "Regex_replace",.line = 224,.runtime = 1};
     x2c_error_raise_n(& _123, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Regex.replace")), NULL))));
     __builtin_unreachable();
   }
@@ -682,7 +682,7 @@ String Regex_replace(Regex regex, String subject, String replacement){
 String Regex_replace_all(Regex regex, String subject, String replacement){
   if(! __46) __47();
   if(! regex){
-    static const X2CErrorSite _124 = {.file = "../../lib/regex.x",.function = "Regex_replace_all",.line = 230,.runtime = 1};
+    static const X2CErrorSite _124 = {.file = "../../lib/regex.x",.function = "Regex_replace_all",.line = 232,.runtime = 1};
     x2c_error_raise_n(& _124, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Regex.replace_all")), NULL))));
     __builtin_unreachable();
   }
@@ -692,7 +692,7 @@ String Regex_replace_all(Regex regex, String subject, String replacement){
 String Regex_replace_fn(Regex regex, String subject, Func fn){
   if(! __46) __47();
   if(! regex){
-    static const X2CErrorSite _125 = {.file = "../../lib/regex.x",.function = "Regex_replace_fn",.line = 240,.runtime = 1};
+    static const X2CErrorSite _125 = {.file = "../../lib/regex.x",.function = "Regex_replace_fn",.line = 243,.runtime = 1};
     x2c_error_raise_n(& _125, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Regex.replace_fn")), NULL))));
     __builtin_unreachable();
   }
@@ -727,7 +727,7 @@ int String_equal(String, String);
 String RegexCapture_name(RegexCapture capture);
 
 RegexCapture RegexMatch_capture(RegexMatch found, Var key){
-  int numbered = Var_is_integer(key), number = Var_int(Var_convert_at(numbered ? key : int_var(- 1), 3453797, ({ static const X2CErrorSite _126 = {.file = "../../lib/regex.x",.function = "RegexMatch_capture",.line = 258,.runtime = 1}; & _126; })));
+  int numbered = Var_is_integer(key), number = Var_int(Var_convert_at(numbered ? key : int_var(- 1), 3453797, ({ static const X2CErrorSite _126 = {.file = "../../lib/regex.x",.function = "RegexMatch_capture",.line = 261,.runtime = 1}; & _126; })));
   String name = numbered ?(String) NULL : Var_str(key);
   {
     RegexCapture capture;
@@ -1110,7 +1110,7 @@ _Noreturn static void _fail(Parser * p, String why){
     Var _87 = String_var((* p).regex -> pattern);
     Var _88 = int_var((* p).pos);
     {
-      static const X2CErrorSite _127 = {.file = "../../lib/regex.x",.function = "_fail",.line = 617,.runtime = 1};
+      static const X2CErrorSite _127 = {.file = "../../lib/regex.x",.function = "_fail",.line = 620,.runtime = 1};
       x2c_error_raise_n(& _127, 28682226919752, 4, Symbol_var(34096809266140), _85, Symbol_var(1218550748), _86, Symbol_var(34470112412), _87, Symbol_var(1019648360), _88);
       __builtin_unreachable();
     }
@@ -1126,7 +1126,7 @@ _Noreturn static void _too_nested(Parser * p){
     Var _91 = String_var(String_join(NULL, cons(String_var(String_new("a group nested more deeply than one pattern allows")), NULL)));
     Var _92 = int_var((* p).depth);
     {
-      static const X2CErrorSite _128 = {.file = "../../lib/regex.x",.function = "_too_nested",.line = 621,.runtime = 1};
+      static const X2CErrorSite _128 = {.file = "../../lib/regex.x",.function = "_too_nested",.line = 624,.runtime = 1};
       x2c_error_raise_n(& _128, 1358596898646632, 4, Symbol_var(34096809266140), _89, Symbol_var(34470112412), _90, Symbol_var(1218550748), _91, Symbol_var(25782888), _92);
       __builtin_unreachable();
     }
@@ -1362,7 +1362,7 @@ _Noreturn static void _too_deep(Matcher * m){
     Var _102 = String_var(String_join(NULL, cons(String_var(String_new("a group repeated more times than one match allows")), NULL)));
     Var _103 = int_var((* m).depth);
     {
-      static const X2CErrorSite _129 = {.file = "../../lib/regex.x",.function = "_too_deep",.line = 834,.runtime = 1};
+      static const X2CErrorSite _129 = {.file = "../../lib/regex.x",.function = "_too_deep",.line = 837,.runtime = 1};
       x2c_error_raise_n(& _129, 1358596898646632, 4, Symbol_var(34096809266140), _100, Symbol_var(34470112412), _101, Symbol_var(1218550748), _102, Symbol_var(25782888), _103);
       __builtin_unreachable();
     }

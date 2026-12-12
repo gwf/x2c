@@ -52,7 +52,7 @@ Substring Substring_new(String source, int offset, int length){
   if(offset < 0 || length < 0 || offset > String_len(source) || length > String_len(source) - offset){
     Var _0 = String_var(String_join(NULL, cons(String_var(String_new("Substring.new")), NULL)));
     {
-      static const X2CErrorSite _1 = {.file = "../../lib/substring.x",.function = "Substring_new",.line = 27,.runtime = 1};
+      static const X2CErrorSite _1 = {.file = "../../lib/substring.x",.function = "Substring_new",.line = 28,.runtime = 1};
       x2c_error_raise_n(& _1, 4372499598, 3, Symbol_var(34096809266140), _0, Symbol_var(1019648360), int_var(offset), Symbol_var(816725264), int_var(length));
       __builtin_unreachable();
     }

@@ -665,7 +665,7 @@ Buffer Listener_write_repr(Listener listener, Buffer out){
 void Listener_stop(Listener listener){
   if(! __43) __44();
   if(! listener){
-    static const X2CErrorSite _106 = {.file = "../../lib/net.x",.function = "Listener_stop",.line = 134,.runtime = 1};
+    static const X2CErrorSite _106 = {.file = "../../lib/net.x",.function = "Listener_stop",.line = 135,.runtime = 1};
     x2c_error_raise_n(& _106, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Listener.stop")), NULL))));
     __builtin_unreachable();
   }
@@ -683,7 +683,7 @@ Socket Socket_connect(String host, int port, int timeout_ms){
   if(! __43) __44();
   _port(port, __30);
   if(! String_truth(host) || timeout_ms < 0){
-    static const X2CErrorSite _107 = {.file = "../../lib/net.x",.function = "Socket_connect",.line = 155,.runtime = 1};
+    static const X2CErrorSite _107 = {.file = "../../lib/net.x",.function = "Socket_connect",.line = 156,.runtime = 1};
     x2c_error_raise_n(& _107, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Socket.connect")), NULL))));
     __builtin_unreachable();
   }
@@ -799,7 +799,7 @@ static size_t _transfer(Socket socket, void * bytes, size_t size, short events){
   int writing = events == POLLOUT;
   String operation = writing ? __32 : __33;
   if(! socket ||(! bytes && size)){
-    static const X2CErrorSite _108 = {.file = "../../lib/net.x",.function = "_transfer",.line = 217,.runtime = 1};
+    static const X2CErrorSite _108 = {.file = "../../lib/net.x",.function = "_transfer",.line = 219,.runtime = 1};
     x2c_error_raise_n(& _108, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }
@@ -867,7 +867,7 @@ static long long _io_deadline(Socket socket, int writing, String operation){
 void Socket_set_timeout(Socket s, int ms){
   if(! __43) __44();
   if(! s || ms < 0){
-    static const X2CErrorSite _109 = {.file = "../../lib/net.x",.function = "Socket_set_timeout",.line = 289,.runtime = 1};
+    static const X2CErrorSite _109 = {.file = "../../lib/net.x",.function = "Socket_set_timeout",.line = 291,.runtime = 1};
     x2c_error_raise_n(& _109, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Socket.set_timeout")), NULL))));
     __builtin_unreachable();
   }
@@ -881,7 +881,7 @@ void Socket_set_timeout(Socket s, int ms){
 void Socket_shutdown_write(Socket s){
   if(! __43) __44();
   if(! s){
-    static const X2CErrorSite _110 = {.file = "../../lib/net.x",.function = "Socket_shutdown_write",.line = 301,.runtime = 1};
+    static const X2CErrorSite _110 = {.file = "../../lib/net.x",.function = "Socket_shutdown_write",.line = 303,.runtime = 1};
     x2c_error_raise_n(& _110, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Socket.shutdown_write")), NULL))));
     __builtin_unreachable();
   }
@@ -892,7 +892,7 @@ void Socket_shutdown_write(Socket s){
 String Socket_peer(Socket socket){
   if(! __43) __44();
   if(! socket){
-    static const X2CErrorSite _111 = {.file = "../../lib/net.x",.function = "Socket_peer",.line = 309,.runtime = 1};
+    static const X2CErrorSite _111 = {.file = "../../lib/net.x",.function = "Socket_peer",.line = 311,.runtime = 1};
     x2c_error_raise_n(& _111, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Socket.peer")), NULL))));
     __builtin_unreachable();
   }
@@ -1004,7 +1004,7 @@ static void _drop_socket(void * ptr){
 
 static void _port(int port, String operation){
   if(port < 0 || port > 65535){
-    static const X2CErrorSite _112 = {.file = "../../lib/net.x",.function = "_port",.line = 432,.runtime = 1};
+    static const X2CErrorSite _112 = {.file = "../../lib/net.x",.function = "_port",.line = 436,.runtime = 1};
     x2c_error_raise_n(& _112, 4372499598, 2, Symbol_var(34096809266140), String_var(operation), Symbol_var(1080488), int_var(port));
     __builtin_unreachable();
   }
@@ -1025,7 +1025,7 @@ static struct addrinfo * _resolve(String host, int port, int flags){
   if(status){
     Var _102 = String_var(String_join(NULL, cons(String_var(String_new("getaddrinfo")), NULL)));
     {
-      static const X2CErrorSite _113 = {.file = "../../lib/net.x",.function = "_resolve",.line = 446,.runtime = 1};
+      static const X2CErrorSite _113 = {.file = "../../lib/net.x",.function = "_resolve",.line = 450,.runtime = 1};
       x2c_error_raise_n(& _113, 31862161386376, 2, Symbol_var(34096809266140), _102, Symbol_var(556264), String_var(host));
       __builtin_unreachable();
     }

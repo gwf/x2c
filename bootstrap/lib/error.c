@@ -455,7 +455,7 @@ void Error_policy_set(Symbol code, Symbol disposition){
   if(disposition != 2260136 && disposition != 25550 && disposition != 7475046632 && disposition != 619609226){
     Var _11 = String_var(String_join(NULL, cons(String_var(String_new("Error.policy_set")), NULL)));
     {
-      static const X2CErrorSite _17 = {.file = "../../lib/error/policy.x",.function = "Error_policy_set",.line = 34,.runtime = 1};
+      static const X2CErrorSite _17 = {.file = "../../lib/error/policy.x",.function = "Error_policy_set",.line = 33,.runtime = 1};
       x2c_error_raise_n(& _17, 4372499598, 2, Symbol_var(34096809266140), _11, Symbol_var(1106004210), Symbol_var(disposition));
       __builtin_unreachable();
     }
@@ -464,7 +464,7 @@ void Error_policy_set(Symbol code, Symbol disposition){
   if(_never_returns(code) && disposition != 2260136){
     Var _12 = String_var(String_join(NULL, cons(String_var(String_new("Error.policy_set")), NULL)));
     {
-      static const X2CErrorSite _18 = {.file = "../../lib/error/policy.x",.function = "Error_policy_set",.line = 36,.runtime = 1};
+      static const X2CErrorSite _18 = {.file = "../../lib/error/policy.x",.function = "Error_policy_set",.line = 35,.runtime = 1};
       x2c_error_raise_n(& _18, 4372499598, 3, Symbol_var(34096809266140), _12, Symbol_var(227594), Symbol_var(code), Symbol_var(1106004210), Symbol_var(disposition));
       __builtin_unreachable();
     }
@@ -913,7 +913,7 @@ ErrorHandler x2c_error_catch_site_push(void * target, ErrorCatchSite * site, Var
     {
       Var _13 = String_var(String_join(NULL, cons(String_var(String_new("catch")), NULL)));
       {
-        static const X2CErrorSite _20 = {.file = "../../lib/error/handlers.x",.function = "x2c_error_catch_site_push",.line = 132,.runtime = 1};
+        static const X2CErrorSite _20 = {.file = "../../lib/error/handlers.x",.function = "x2c_error_catch_site_push",.line = 133,.runtime = 1};
         x2c_error_raise_n(& _20, 1358596898646632, 3, Symbol_var(34096809266140), _13, Symbol_var(3226), int_var(arm), Symbol_var(12939466), String_var(fence));
         __builtin_unreachable();
       }

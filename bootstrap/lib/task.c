@@ -470,7 +470,7 @@ void Task_run(Array jobs, Func completed){
     Var _11 = String_var(String_join(NULL, cons(String_var(String_new("Task.run")), NULL)));
     Var _12 = String_var(String_join(NULL, cons(String_var(String_new("native task backend unavailable")), NULL)));
     {
-      static const X2CErrorSite _44 = {.file = "../../lib/task.x",.function = "Task_run",.line = 96,.runtime = 1};
+      static const X2CErrorSite _44 = {.file = "../../lib/task.x",.function = "Task_run",.line = 100,.runtime = 1};
       x2c_error_raise_n(& _44, 4477477457162, 2, Symbol_var(34096809266140), _11, Symbol_var(1218550748), _12);
       __builtin_unreachable();
     }
@@ -480,7 +480,7 @@ void Task_run(Array jobs, Func completed){
     Var _13 = String_var(String_join(NULL, cons(String_var(String_new("Task.run")), NULL)));
     Var _14 = String_var(String_join(NULL, cons(String_var(String_new("nested task batches are unsupported")), NULL)));
     {
-      static const X2CErrorSite _45 = {.file = "../../lib/task.x",.function = "Task_run",.line = 99,.runtime = 1};
+      static const X2CErrorSite _45 = {.file = "../../lib/task.x",.function = "Task_run",.line = 103,.runtime = 1};
       x2c_error_raise_n(& _45, 4477477457162, 2, Symbol_var(34096809266140), _13, Symbol_var(1218550748), _14);
       __builtin_unreachable();
     }
@@ -541,7 +541,7 @@ void Task_run(Array jobs, Func completed){
                 {
                   run.jobs = x2c_task_jobs_new(run.count * sizeof(struct TaskJob));
                   if(! run.jobs){
-                    static const X2CErrorSite _46 = {.file = "../../lib/task.x",.function = "Task_run",.line = 115,.runtime = 1};
+                    static const X2CErrorSite _46 = {.file = "../../lib/task.x",.function = "Task_run",.line = 119,.runtime = 1};
                     x2c_error_raise_n(& _46, 97614135954008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Task.run")), NULL))));
                     __builtin_unreachable();
                   }
@@ -560,7 +560,7 @@ void Task_run(Array jobs, Func completed){
                     if(! Var_is_void(job -> errors)){
                       Var errors = Context_export_scope(run.error_scope, run.pool, job -> errors);
                       {
-                        static const X2CErrorSite _47 = {.file = "../../lib/task.x",.function = "Task_run",.line = 130,.runtime = 1};
+                        static const X2CErrorSite _47 = {.file = "../../lib/task.x",.function = "Task_run",.line = 134,.runtime = 1};
                         x2c_error_raise_n(& _47, 23041356991064, 1, Symbol_var(374504614), errors);
                         __builtin_unreachable();
                       }
@@ -838,7 +838,7 @@ static Symbol _capture_errors(List errors, Var value){
   if(Error_policy_get(code) != 2260136) return 285842436424;
   job -> errors = Error_snapshot_in(List_var(errors), & job -> run -> error_scope, job -> run -> pool);
   {
-    static const X2CErrorSite _48 = {.file = "../../lib/task.x",.function = "_capture_errors",.line = 260,.runtime = 1};
+    static const X2CErrorSite _48 = {.file = "../../lib/task.x",.function = "_capture_errors",.line = 264,.runtime = 1};
     x2c_error_raise_n(& _48, 23041356991064, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Task callback")), NULL))));
     __builtin_unreachable();
   }
@@ -904,7 +904,7 @@ static void _prepare(TaskRun run, TaskJob job, Func function){
   job -> parked = 1;
   run -> prepared ++;
   if(! function){
-    static const X2CErrorSite _49 = {.file = "../../lib/task.x",.function = "_prepare",.line = 298,.runtime = 1};
+    static const X2CErrorSite _49 = {.file = "../../lib/task.x",.function = "_prepare",.line = 302,.runtime = 1};
     x2c_error_raise_n(& _49, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Task.run")), NULL))));
     __builtin_unreachable();
   }
@@ -919,7 +919,7 @@ static void _prepare(TaskRun run, TaskJob job, Func function){
     {
       Var _37 = String_var(String_join(NULL, cons(String_var(String_new("Task stack")), NULL)));
       {
-        static const X2CErrorSite _50 = {.file = "../../lib/task.x",.function = "_prepare",.line = 307,.runtime = 1};
+        static const X2CErrorSite _50 = {.file = "../../lib/task.x",.function = "_prepare",.line = 311,.runtime = 1};
         x2c_error_raise_n(& _50, 97614135954008, 2, Symbol_var(34096809266140), _37, Symbol_var(11703198), int_var(error));
         __builtin_unreachable();
       }
@@ -937,7 +937,7 @@ static size_t _stack_size(void){
   errno = 0;
   unsigned long long size = strtoull(setting, & end, 10);
   if(! * setting || * setting == '-' || * end || errno || size < 32768 || size > SIZE_MAX - 65536){
-    static const X2CErrorSite _51 = {.file = "../../lib/task.x",.function = "_stack_size",.line = 323,.runtime = 1};
+    static const X2CErrorSite _51 = {.file = "../../lib/task.x",.function = "_stack_size",.line = 327,.runtime = 1};
     x2c_error_raise_n(& _51, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Task stack capacity")), NULL))));
     __builtin_unreachable();
   }

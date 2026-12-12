@@ -337,8 +337,8 @@ static int _myers(Script * s){
           {
             List _41 = step;
             Symbol kind = Var_symbol(List_getindex(_41, 0));
-            int i = Var_int(Var_convert_at(List_getindex(_41, 1), 3453797, ({ static const X2CErrorSite _49 = {.file = "../../lib/diff.x",.function = "_myers",.line = 114,.runtime = 1}; & _49; })));
-            int j = Var_int(Var_convert_at(List_getindex(_41, 2), 3453797, ({ static const X2CErrorSite _50 = {.file = "../../lib/diff.x",.function = "_myers",.line = 114,.runtime = 1}; & _50; })));
+            int i = Var_int(Var_convert_at(List_getindex(_41, 1), 3453797, ({ static const X2CErrorSite _49 = {.file = "../../lib/diff.x",.function = "_myers",.line = 116,.runtime = 1}; & _49; })));
+            int j = Var_int(Var_convert_at(List_getindex(_41, 2), 3453797, ({ static const X2CErrorSite _50 = {.file = "../../lib/diff.x",.function = "_myers",.line = 116,.runtime = 1}; & _50; })));
             _emit(&((* s)), kind, Var_as_string(kind == 634596520 ? Array_getindex((* s).new, (* s).lo + j) : Array_getindex((* s).old, (* s).lo + i)));
           }
 

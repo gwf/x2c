@@ -494,7 +494,7 @@ __attribute__((constructor, noinline, cold)) static void __283(void){
   __203 = cons(__199, __202);
   __204 = List_var(__203);
   __205 = Symbol_var(805770);
-  __206 = int_var(143);
+  __206 = int_var(146);
   __207 = cons(__206, NULL);
   __208 = cons(__205, __207);
   __209 = List_var(__208);
@@ -507,7 +507,7 @@ __attribute__((constructor, noinline, cold)) static void __283(void){
   __216 = cons(__213, __215);
   __217 = List_var(__216);
   __218 = Symbol_var(1133019155420);
-  __219 = int_var(4568);
+  __219 = int_var(4625);
   __220 = cons(__219, NULL);
   __221 = cons(__218, __220);
   __222 = List_var(__221);
@@ -724,12 +724,12 @@ Thread Thread_wait_any(Array pending){
       thread = Var_pointer(_12);
       {
         if(! thread){
-          static const X2CErrorSite _134 = {.file = "../../lib/thread.x",.function = "Thread_wait_any",.line = 288,.runtime = 1};
+          static const X2CErrorSite _134 = {.file = "../../lib/thread.x",.function = "Thread_wait_any",.line = 295,.runtime = 1};
           x2c_error_raise_n(& _134, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.wait_any")), NULL))));
           __builtin_unreachable();
         }
         if(__atomic_load_n(& thread -> state, __ATOMIC_SEQ_CST) != 40094288782){
-          static const X2CErrorSite _135 = {.file = "../../lib/thread.x",.function = "Thread_wait_any",.line = 290,.runtime = 1};
+          static const X2CErrorSite _135 = {.file = "../../lib/thread.x",.function = "Thread_wait_any",.line = 297,.runtime = 1};
           x2c_error_raise_n(& _135, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.wait_any")), NULL))));
           __builtin_unreachable();
         }
@@ -754,7 +754,7 @@ ParallelMap Iter_parallel_map(Iter i, ThreadValueFn function, int workers){
 ParallelMap Iter_parallel_map_in(Iter i, Pool pool, ThreadValueFn function, int workers){
   if(! __282) __283();
   if(! pool){
-    static const X2CErrorSite _136 = {.file = "../../lib/thread.x",.function = "Iter_parallel_map_in",.line = 322,.runtime = 1};
+    static const X2CErrorSite _136 = {.file = "../../lib/thread.x",.function = "Iter_parallel_map_in",.line = 329,.runtime = 1};
     x2c_error_raise_n(& _136, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Iter.parallel_map_in")), NULL))));
     __builtin_unreachable();
   }
@@ -799,7 +799,7 @@ Var ParallelMap_foldl(ParallelMap map, Var seed, Func accumulate){
         Var item = _read_result(worker, 0);
         active --;
         if(Var_is_void(item)){
-          static const X2CErrorSite _137 = {.file = "../../lib/thread.x",.function = "ParallelMap_foldl",.line = 368,.runtime = 1};
+          static const X2CErrorSite _137 = {.file = "../../lib/thread.x",.function = "ParallelMap_foldl",.line = 375,.runtime = 1};
           x2c_error_raise_n(& _137, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("ParallelMap.foldl")), NULL))));
           __builtin_unreachable();
         }
@@ -924,7 +924,7 @@ int x2c_thread_channel_leave(Thread owner, X2CChannelMonitor * monitor){
 _Noreturn void x2c_thread_cancel(void){
   if(! __282) __283();
   {
-    static const X2CErrorSite _138 = {.file = "../../lib/thread.x",.function = "x2c_thread_cancel",.line = 490,.runtime = 1};
+    static const X2CErrorSite _138 = {.file = "../../lib/thread.x",.function = "x2c_thread_cancel",.line = 497,.runtime = 1};
     x2c_error_raise_n(& _138, 4477477457162, 2, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.stop")), NULL))), Symbol_var(6696066638152), int_var(1));
     __builtin_unreachable();
   }
@@ -945,7 +945,7 @@ void x2c_task_wake_poll(X2CChannelMonitor * monitor){
 void Thread_stop(Thread t){
   if(! __282) __283();
   if(! t){
-    static const X2CErrorSite _139 = {.file = "../../lib/thread.x",.function = "Thread_stop",.line = 508,.runtime = 1};
+    static const X2CErrorSite _139 = {.file = "../../lib/thread.x",.function = "Thread_stop",.line = 515,.runtime = 1};
     x2c_error_raise_n(& _139, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.stop")), NULL))));
     __builtin_unreachable();
   }
@@ -1038,7 +1038,7 @@ void Thread_finish_all(Array pending){
     return;
   }
   {
-    static const X2CErrorSite _140 = {.file = "../../lib/thread.x",.function = "Thread_finish_all",.line = 577,.runtime = 1};
+    static const X2CErrorSite _140 = {.file = "../../lib/thread.x",.function = "Thread_finish_all",.line = 584,.runtime = 1};
     x2c_error_raise_n(& _140, 23041356991064, 1, Symbol_var(374504614), List_var(List_reverse(failures)));
     __builtin_unreachable();
   }
@@ -1054,7 +1054,7 @@ void Thread_free(Thread t){
   if(! __282) __283();
   if(! t) return;
   if(__atomic_load_n(& t -> state, __ATOMIC_SEQ_CST) != 703164744){
-    static const X2CErrorSite _141 = {.file = "../../lib/thread.x",.function = "Thread_free",.line = 603,.runtime = 1};
+    static const X2CErrorSite _141 = {.file = "../../lib/thread.x",.function = "Thread_free",.line = 610,.runtime = 1};
     x2c_error_raise_n(& _141, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.free")), NULL))));
     __builtin_unreachable();
   }
@@ -1064,7 +1064,7 @@ void Thread_free(Thread t){
 static Thread _start(ThreadFn function, const void * input, size_t input_size, ParallelRun parallel, int export_result){
   String operation = export_result ? __32 : __33;
   if(! function ||(input_size && ! input)){
-    static const X2CErrorSite _142 = {.file = "../../lib/thread.x",.function = "_start",.line = 629,.runtime = 1};
+    static const X2CErrorSite _142 = {.file = "../../lib/thread.x",.function = "_start",.line = 636,.runtime = 1};
     x2c_error_raise_n(& _142, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }
@@ -1112,7 +1112,7 @@ static Thread _start(ThreadFn function, const void * input, size_t input_size, P
 static Thread _new_handle(ThreadFn function, const void * input, size_t input_size, String operation){
   size_t input_offset = _input_offset();
   if(input_size > SIZE_MAX - input_offset){
-    static const X2CErrorSite _143 = {.file = "../../lib/thread.x",.function = "_new_handle",.line = 658,.runtime = 1};
+    static const X2CErrorSite _143 = {.file = "../../lib/thread.x",.function = "_new_handle",.line = 665,.runtime = 1};
     x2c_error_raise_n(& _143, 1358596898646632, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }
@@ -1121,7 +1121,7 @@ static Thread _new_handle(ThreadFn function, const void * input, size_t input_si
   if(! thread){
     Error_policy_release(policy);
     {
-      static const X2CErrorSite _144 = {.file = "../../lib/thread.x",.function = "_new_handle",.line = 663,.runtime = 1};
+      static const X2CErrorSite _144 = {.file = "../../lib/thread.x",.function = "_new_handle",.line = 670,.runtime = 1};
       x2c_error_raise_n(& _144, 97614135954008, 1, Symbol_var(34096809266140), String_var(operation));
       __builtin_unreachable();
     }
@@ -1334,7 +1334,7 @@ static Symbol _capture_errors(List errors, Var data){
   if(Error_policy_get(code) != 2260136) return 285842436424;
   thread -> errors = Error_snapshot_in(List_var(errors), & thread -> error_scope, thread -> error_pool);
   {
-    static const X2CErrorSite _145 = {.file = "../../lib/thread.x",.function = "_capture_errors",.line = 803,.runtime = 1};
+    static const X2CErrorSite _145 = {.file = "../../lib/thread.x",.function = "_capture_errors",.line = 810,.runtime = 1};
     x2c_error_raise_n(& _145, 23041356991064, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread callback")), NULL))));
     __builtin_unreachable();
   }
@@ -1374,7 +1374,7 @@ static void _completion_check(int error){
 static Thread _start_value(ThreadValueFn function, Var value, ParallelRun parallel, Pool pool, int export_result){
   String operation = export_result ? __35 : __36;
   if(! function){
-    static const X2CErrorSite _146 = {.file = "../../lib/thread.x",.function = "_start_value",.line = 850,.runtime = 1};
+    static const X2CErrorSite _146 = {.file = "../../lib/thread.x",.function = "_start_value",.line = 857,.runtime = 1};
     x2c_error_raise_n(& _146, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }
@@ -1430,14 +1430,14 @@ static int _wait_any(Array pending){
 
 static Var _join(Thread t, int discard){
   if(! t){
-    static const X2CErrorSite _147 = {.file = "../../lib/thread.x",.function = "_join",.line = 876,.runtime = 1};
+    static const X2CErrorSite _147 = {.file = "../../lib/thread.x",.function = "_join",.line = 883,.runtime = 1};
     x2c_error_raise_n(& _147, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.join")), NULL))));
     __builtin_unreachable();
   }
   Symbol expected = 40094288782;
   if(! __atomic_compare_exchange_n(& t -> state, & expected, 22501280654, 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST)){
     {
-      static const X2CErrorSite _148 = {.file = "../../lib/thread.x",.function = "_join",.line = 881,.runtime = 1};
+      static const X2CErrorSite _148 = {.file = "../../lib/thread.x",.function = "_join",.line = 888,.runtime = 1};
       x2c_error_raise_n(& _148, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Thread.join")), NULL))));
       __builtin_unreachable();
     }
@@ -1481,7 +1481,7 @@ static Var _read_result(Thread t, int discard){
     Var errors = Context_export_scope(t -> error_scope, t -> error_pool, t -> errors);
     t -> errors =((void) 0, Void);
     {
-      static const X2CErrorSite _149 = {.file = "../../lib/thread.x",.function = "_read_result",.line = 900,.runtime = 1};
+      static const X2CErrorSite _149 = {.file = "../../lib/thread.x",.function = "_read_result",.line = 907,.runtime = 1};
       x2c_error_raise_n(& _149, 23041356991064, 1, Symbol_var(374504614), errors);
       __builtin_unreachable();
     }
@@ -1560,7 +1560,7 @@ static ParallelMap _parallel_map(Iter i, Pool pool, ThreadValueFn function, int 
   if(! function || workers <= 0){
     String operation = pool ? __38 : __39;
     {
-      static const X2CErrorSite _150 = {.file = "../../lib/thread.x",.function = "_parallel_map",.line = 944,.runtime = 1};
+      static const X2CErrorSite _150 = {.file = "../../lib/thread.x",.function = "_parallel_map",.line = 951,.runtime = 1};
       x2c_error_raise_n(& _150, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
       __builtin_unreachable();
     }

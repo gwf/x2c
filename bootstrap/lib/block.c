@@ -242,7 +242,7 @@ Bytes Bytes_new(size_t width){
 
 Block Block_new(size_t width){
   if(! width){
-    static const X2CErrorSite _29 = {.file = "../../lib/block.x",.function = "Block_new",.line = 242,.runtime = 1};
+    static const X2CErrorSite _29 = {.file = "../../lib/block.x",.function = "Block_new",.line = 241,.runtime = 1};
     x2c_error_raise_n(& _29, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Block.new")), NULL))));
     __builtin_unreachable();
   }
@@ -256,7 +256,7 @@ Block Block_new(size_t width){
     Var _15 = String_var(String_join(NULL, cons(String_var(String_new("Block.new")), NULL)));
     Var _16 = Var_box_ulong(width);
     {
-      static const X2CErrorSite _30 = {.file = "../../lib/block.x",.function = "Block_new",.line = 246,.runtime = 1};
+      static const X2CErrorSite _30 = {.file = "../../lib/block.x",.function = "Block_new",.line = 245,.runtime = 1};
       x2c_error_raise_n(& _30, 1358596898646632, 2, Symbol_var(34096809266140), _15, Symbol_var(48833808), _16);
       __builtin_unreachable();
     }
@@ -341,7 +341,7 @@ static void _append_growing(Block b, const void * source, size_t count){
       Var _18 = Var_box_ulong(width);
       Var _19 = Var_box_ulong(count);
       {
-        static const X2CErrorSite _31 = {.file = "../../lib/block.x",.function = "_append_growing",.line = 348,.runtime = 1};
+        static const X2CErrorSite _31 = {.file = "../../lib/block.x",.function = "_append_growing",.line = 347,.runtime = 1};
         x2c_error_raise_n(& _31, 1358596898646632, 3, Symbol_var(34096809266140), _17, Symbol_var(48833808), _18, Symbol_var(7318440), _19);
         __builtin_unreachable();
       }
@@ -354,7 +354,7 @@ static void _append_growing(Block b, const void * source, size_t count){
     Var _20 = String_var(String_join(NULL, cons(String_var(String_new("Block.append")), NULL)));
     Var _21 = Var_box_ulong(count);
     {
-      static const X2CErrorSite _32 = {.file = "../../lib/block.x",.function = "_append_growing",.line = 353,.runtime = 1};
+      static const X2CErrorSite _32 = {.file = "../../lib/block.x",.function = "_append_growing",.line = 352,.runtime = 1};
       x2c_error_raise_n(& _32, 4372499598, 2, Symbol_var(34096809266140), _20, Symbol_var(7318440), _21);
       __builtin_unreachable();
     }
@@ -375,7 +375,7 @@ _Noreturn void x2c_block_bad_arg(Symbol action){
   if(! __2) __3();
   String operation = action == 44212126688 ? __0 : String_add(__1, Symbol_str(action));
   {
-    static const X2CErrorSite _33 = {.file = "../../lib/block.x",.function = "x2c_block_bad_arg",.line = 368,.runtime = 1};
+    static const X2CErrorSite _33 = {.file = "../../lib/block.x",.function = "x2c_block_bad_arg",.line = 367,.runtime = 1};
     x2c_error_raise_n(& _33, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }

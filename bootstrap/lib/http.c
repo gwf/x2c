@@ -1742,7 +1742,7 @@ Thread Thread_start(ThreadValueFn, Var);
 void HttpServer_serve(HttpServer s){
   if(! __218) __219();
   if(! s){
-    static const X2CErrorSite _369 = {.file = "../../lib/http.x",.function = "HttpServer_serve",.line = 378,.runtime = 1};
+    static const X2CErrorSite _369 = {.file = "../../lib/http.x",.function = "HttpServer_serve",.line = 379,.runtime = 1};
     x2c_error_raise_n(& _369, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.serve")), NULL))));
     __builtin_unreachable();
   }
@@ -1871,12 +1871,12 @@ static void _accept_loop(HttpServer s){
 void HttpServer_start(HttpServer s){
   if(! __218) __219();
   if(! s){
-    static const X2CErrorSite _370 = {.file = "../../lib/http.x",.function = "HttpServer_start",.line = 411,.runtime = 1};
+    static const X2CErrorSite _370 = {.file = "../../lib/http.x",.function = "HttpServer_start",.line = 412,.runtime = 1};
     x2c_error_raise_n(& _370, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.start")), NULL))));
     __builtin_unreachable();
   }
   if(s -> acceptor || s -> running){
-    static const X2CErrorSite _371 = {.file = "../../lib/http.x",.function = "HttpServer_start",.line = 413,.runtime = 1};
+    static const X2CErrorSite _371 = {.file = "../../lib/http.x",.function = "HttpServer_start",.line = 414,.runtime = 1};
     x2c_error_raise_n(& _371, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.start")), NULL))));
     __builtin_unreachable();
   }
@@ -1887,7 +1887,7 @@ Var Thread_join(Thread);
 
 void HttpServer_stop(HttpServer s){
   if(! s){
-    static const X2CErrorSite _372 = {.file = "../../lib/http.x",.function = "HttpServer_stop",.line = 421,.runtime = 1};
+    static const X2CErrorSite _372 = {.file = "../../lib/http.x",.function = "HttpServer_stop",.line = 423,.runtime = 1};
     x2c_error_raise_n(& _372, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("HttpServer.stop")), NULL))));
     __builtin_unreachable();
   }
@@ -2247,7 +2247,7 @@ static Var _worker(Var value){
     );
     Var _98;
     while(Iter_try_next(_97, &(_98))){
-      fd = Var_int(Var_convert_at(_98, 3453797, ({ static const X2CErrorSite _373 = {.file = "../../lib/http.x",.function = "_worker",.line = 625,.runtime = 1}; & _373; })));
+      fd = Var_int(Var_convert_at(_98, 3453797, ({ static const X2CErrorSite _373 = {.file = "../../lib/http.x",.function = "_worker",.line = 629,.runtime = 1}; & _373; })));
       {
         Context connection = Context_open_isolated_named("connection");
         const Context _94 = connection;

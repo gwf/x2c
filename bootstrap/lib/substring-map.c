@@ -35,7 +35,7 @@ static inline unsigned _record_hash(struct MapSubIntRecord * _9);
 
 static inline void _remember_hash(struct MapSubIntRecord * _10, unsigned _11);
 
-struct __17869680542657833218{
+struct __16322161972811898186{
   unsigned deleted;
   unsigned * hashes;
 }
@@ -205,7 +205,7 @@ _Noreturn static void _reinsert_error(unsigned _1){
   {
     Var _183 = String_var(String_new("MapSubInt.reinsert"));
     {
-      static const X2CErrorSite _225 = {.file = "../../lib/substring-map.x",.function = "_reinsert_error",.line = 20,.runtime = 1};
+      static const X2CErrorSite _225 = {.file = "../../lib/substring-map.x",.function = "_reinsert_error",.line = 21,.runtime = 1};
       x2c_error_raise_n(& _225, 20800632064936, 2, Symbol_var(34096809266140), _183, Symbol_var(209381969202), unsigned_var(_1));
       __builtin_unreachable();
     }
@@ -218,7 +218,7 @@ _Noreturn static void _insert_error(unsigned _2){
   {
     Var _184 = String_var(String_new("MapSubInt.insert"));
     {
-      static const X2CErrorSite _226 = {.file = "../../lib/substring-map.x",.function = "_insert_error",.line = 20,.runtime = 1};
+      static const X2CErrorSite _226 = {.file = "../../lib/substring-map.x",.function = "_insert_error",.line = 21,.runtime = 1};
       x2c_error_raise_n(& _226, 20800632064936, 2, Symbol_var(34096809266140), _184, Symbol_var(209381969202), unsigned_var(_2));
       __builtin_unreachable();
     }
@@ -279,7 +279,7 @@ static Bytes MapSubInt_new_controls(MapSubInt _16, unsigned _17){
   (void) _16;
   unsigned _18 = __0(_17);
   size_t _19 =(size_t) _18 + sizeof(unsigned);
-  if(__1(_17)) _19 = _18 + sizeof(struct __17869680542657833218);
+  if(__1(_17)) _19 = _18 + sizeof(struct __16322161972811898186);
   else if(0) _19 +=(size_t) _17 * sizeof(unsigned);
   Bytes _20 = Bytes_new(_19);
   {
@@ -299,7 +299,7 @@ static Bytes MapSubInt_new_controls(MapSubInt _16, unsigned _17){
       if(__1(_17)){
         Block _21 = Bytes_block(_20);
         (void) Block_scope(_21);
-        struct __17869680542657833218 * _22 =(void *) &((unsigned char *) _20)[_18];
+        struct __16322161972811898186 * _22 =(void *) &((unsigned char *) _20)[_18];
         _22 -> hashes = Scope_calloc_in(& _21 -> lifetime, _17, sizeof(unsigned));
       }
       Bytes _23 = _20;
@@ -320,7 +320,7 @@ static Bytes MapSubInt_new_controls(MapSubInt _16, unsigned _17){
 }
 
 static inline unsigned * MapSubInt_full_hashes(MapSubInt _24){
-  if(__1(_24 -> capacity)) return((struct __17869680542657833218 *) __2(_24)) -> hashes;
+  if(__1(_24 -> capacity)) return((struct __16322161972811898186 *) __2(_24)) -> hashes;
   return __2(_24) + 1;
 }
 
@@ -533,7 +533,7 @@ static int * MapSubInt_get_or_insert(MapSubInt _66, Substr * _67, int * _68, int
       if(_66 -> used + _85 >=(unsigned long) _86 * 3 / 4){
         if(! _85 || _85 < _86 / 8){
           if(_86 > ~ 0u / 2){
-            static const X2CErrorSite _227 = {.file = "../../lib/substring-map.x",.function = "MapSubInt_get_or_insert",.line = 30,.runtime = 1};
+            static const X2CErrorSite _227 = {.file = "../../lib/substring-map.x",.function = "MapSubInt_get_or_insert",.line = 31,.runtime = 1};
             x2c_error_raise_n(& _227, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_86));
             __builtin_unreachable();
           }
@@ -742,7 +742,7 @@ int MapSubInt_try_next(MapSubInt map, unsigned * cursor, Substr * word, int * co
 
 static int __6(Iter _144, Substr * _145, int * _146){
   MapSubInt _147 = Var_mapsubint(_144 -> obj);
-  unsigned _148 = Var_uint(Var_convert_at(_144 -> state, 3847013, ({ static const X2CErrorSite _228 = {.file = "../../lib/substring-map.x",.function = "__6",.line = 37,.runtime = 1}; & _228; })));
+  unsigned _148 = Var_uint(Var_convert_at(_144 -> state, 3847013, ({ static const X2CErrorSite _228 = {.file = "../../lib/substring-map.x",.function = "__6",.line = 38,.runtime = 1}; & _228; })));
   if(! MapSubInt_try_next(_147, &(_148), &((* _145)), &((* _146)))) return 0;
   _144 -> state = unsigned_var(_148);
   return 1;
@@ -862,7 +862,7 @@ MapSubInt MapSubInt_new_capacity(unsigned capacity){
   if(capacity < 2 || capacity &(capacity - 1)){
     Var _224 = String_var(String_join(NULL, cons(String_var(String_new("MapSubInt.new_capacity")), NULL)));
     {
-      static const X2CErrorSite _229 = {.file = "../../lib/substring-map.x",.function = "MapSubInt_new_capacity",.line = 54,.runtime = 1};
+      static const X2CErrorSite _229 = {.file = "../../lib/substring-map.x",.function = "MapSubInt_new_capacity",.line = 56,.runtime = 1};
       x2c_error_raise_n(& _229, 4372499598, 2, Symbol_var(34096809266140), _224, Symbol_var(209381969202), unsigned_var(capacity));
       __builtin_unreachable();
     }
@@ -894,7 +894,7 @@ int MapSubInt_get(MapSubInt map, Substr key){
   int out;
   if(MapSubInt_try_get(map, key, &(out))) return out;
   {
-    static const X2CErrorSite _230 = {.file = "../../lib/substring-map.x",.function = "MapSubInt_get",.line = 83,.runtime = 1};
+    static const X2CErrorSite _230 = {.file = "../../lib/substring-map.x",.function = "MapSubInt_get",.line = 85,.runtime = 1};
     x2c_error_raise_n(& _230, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("MapSubInt")), NULL))));
     __builtin_unreachable();
   }

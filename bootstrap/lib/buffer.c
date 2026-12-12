@@ -383,7 +383,7 @@ Buffer Buffer_new(List padding){
     Var _15 = String_var(String_join(NULL, cons(String_var(String_new("Buffer.new")), NULL)));
     Var _16 = int_var(List_len(padding));
     {
-      static const X2CErrorSite _34 = {.file = "../../lib/buffer.x",.function = "Buffer_new",.line = 292,.runtime = 1};
+      static const X2CErrorSite _34 = {.file = "../../lib/buffer.x",.function = "Buffer_new",.line = 291,.runtime = 1};
       x2c_error_raise_n(& _34, 4477439593778, 3, Symbol_var(34096809266140), _15, Symbol_var(28035345754), int_var(1), Symbol_var(74754136), _16);
       __builtin_unreachable();
     }
@@ -400,7 +400,7 @@ Buffer Buffer_new(List padding){
 
 Buffer Buffer_reserve(Buffer buf, size_t minimum){
   if(buf == NULL){
-    static const X2CErrorSite _35 = {.file = "../../lib/buffer.x",.function = "Buffer_reserve",.line = 312,.runtime = 1};
+    static const X2CErrorSite _35 = {.file = "../../lib/buffer.x",.function = "Buffer_reserve",.line = 311,.runtime = 1};
     x2c_error_raise_n(& _35, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.reserve")), NULL))));
     __builtin_unreachable();
   }
@@ -410,7 +410,7 @@ Buffer Buffer_reserve(Buffer buf, size_t minimum){
 
 Buffer Buffer_clear(Buffer buf){
   if(buf == NULL){
-    static const X2CErrorSite _36 = {.file = "../../lib/buffer.x",.function = "Buffer_clear",.line = 319,.runtime = 1};
+    static const X2CErrorSite _36 = {.file = "../../lib/buffer.x",.function = "Buffer_clear",.line = 318,.runtime = 1};
     x2c_error_raise_n(& _36, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.clear")), NULL))));
     __builtin_unreachable();
   }
@@ -438,12 +438,12 @@ void Buffer_free(Buffer buf){
 
 static Buffer _write_char(Buffer buf, char value){
   if(buf == NULL){
-    static const X2CErrorSite _37 = {.file = "../../lib/buffer.x",.function = "_write_char",.line = 374,.runtime = 1};
+    static const X2CErrorSite _37 = {.file = "../../lib/buffer.x",.function = "_write_char",.line = 373,.runtime = 1};
     x2c_error_raise_n(& _37, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_char")), NULL))));
     __builtin_unreachable();
   }
   if(! value){
-    static const X2CErrorSite _38 = {.file = "../../lib/buffer.x",.function = "_write_char",.line = 376,.runtime = 1};
+    static const X2CErrorSite _38 = {.file = "../../lib/buffer.x",.function = "_write_char",.line = 375,.runtime = 1};
     x2c_error_raise_n(& _38, 4372499598, 2, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Buffer.write_char")), NULL))), Symbol_var(46228810), int_var(0));
     __builtin_unreachable();
   }

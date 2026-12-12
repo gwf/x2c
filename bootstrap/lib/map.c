@@ -58,7 +58,7 @@ static inline unsigned f3_map____record_hash(struct MapRecord * _20);
 
 static inline void f3_map____remember_hash(struct MapRecord * _21, unsigned _22);
 
-struct __11672789286330978023{
+struct __17440180393512708999{
   unsigned deleted;
   unsigned * hashes;
 }
@@ -315,7 +315,7 @@ static Bytes f3_map___Map_new_controls(Map _27, unsigned _28){
   (void) _27;
   unsigned _29 = __0(_28);
   size_t _30 =(size_t) _29 + sizeof(unsigned);
-  if(__1(_28)) _30 = _29 + sizeof(struct __11672789286330978023);
+  if(__1(_28)) _30 = _29 + sizeof(struct __17440180393512708999);
   else if(1) _30 +=(size_t) _28 * sizeof(unsigned);
   Bytes _31 = Bytes_new(_30);
   {
@@ -335,7 +335,7 @@ static Bytes f3_map___Map_new_controls(Map _27, unsigned _28){
       if(__1(_28)){
         Block _32 = Bytes_block(_31);
         (void) Block_scope(_32);
-        struct __11672789286330978023 * _33 =(void *) &((unsigned char *) _31)[_29];
+        struct __17440180393512708999 * _33 =(void *) &((unsigned char *) _31)[_29];
         _33 -> hashes = Scope_calloc_in(& _32 -> lifetime, _28, sizeof(unsigned));
       }
       Bytes _34 = _31;
@@ -356,7 +356,7 @@ static Bytes f3_map___Map_new_controls(Map _27, unsigned _28){
 }
 
 static inline unsigned * f3_map___Map_full_hashes(Map _35){
-  if(__1(_35 -> capacity)) return((struct __11672789286330978023 *) __2(_35)) -> hashes;
+  if(__1(_35 -> capacity)) return((struct __17440180393512708999 *) __2(_35)) -> hashes;
   return __2(_35) + 1;
 }
 

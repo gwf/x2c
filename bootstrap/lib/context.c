@@ -715,12 +715,12 @@ void Context_initialize(void);
 Var Context_export(Context c, Var value){
   if(! __24) Context_initialize();
   if(! c){
-    static const X2CErrorSite _198 = {.file = "../../lib/context.x",.function = "Context_export",.line = 92,.runtime = 1};
+    static const X2CErrorSite _198 = {.file = "../../lib/context.x",.function = "Context_export",.line = 90,.runtime = 1};
     x2c_error_raise_n(& _198, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.export")), NULL))));
     __builtin_unreachable();
   }
   if(current_context != c){
-    static const X2CErrorSite _199 = {.file = "../../lib/context.x",.function = "Context_export",.line = 93,.runtime = 1};
+    static const X2CErrorSite _199 = {.file = "../../lib/context.x",.function = "Context_export",.line = 91,.runtime = 1};
     x2c_error_raise_n(& _199, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.export")), NULL))));
     __builtin_unreachable();
   }
@@ -737,7 +737,7 @@ Var Context_export_scope(Scope source_scope, Pool pool, Var value){
 Var Context_export_into(Scope source_scope, Pool pool, Scope * dest_scope, Pool dest_pool, Var value){
   if(! __24) Context_initialize();
   if(! dest_scope ||(pool && ! dest_pool)){
-    static const X2CErrorSite _200 = {.file = "../../lib/context.x",.function = "Context_export_into",.line = 136,.runtime = 1};
+    static const X2CErrorSite _200 = {.file = "../../lib/context.x",.function = "Context_export_into",.line = 134,.runtime = 1};
     x2c_error_raise_n(& _200, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.export_into")), NULL))));
     __builtin_unreachable();
   }
@@ -766,7 +766,7 @@ Var Context_export_nested(Context c, Var value){
 Scope * Context_export_destination(Context c){
   if(! __24) Context_initialize();
   if(! c){
-    static const X2CErrorSite _201 = {.file = "../../lib/context.x",.function = "Context_export_destination",.line = 183,.runtime = 1};
+    static const X2CErrorSite _201 = {.file = "../../lib/context.x",.function = "Context_export_destination",.line = 181,.runtime = 1};
     x2c_error_raise_n(& _201, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.export_destination")), NULL))));
     __builtin_unreachable();
   }
@@ -792,7 +792,7 @@ void Context_move_block(Context c, Block block){
 int Context_owns(Context context, void * allocation){
   if(! __24) Context_initialize();
   if(! context){
-    static const X2CErrorSite _202 = {.file = "../../lib/context.x",.function = "Context_owns",.line = 221,.runtime = 1};
+    static const X2CErrorSite _202 = {.file = "../../lib/context.x",.function = "Context_owns",.line = 219,.runtime = 1};
     x2c_error_raise_n(& _202, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.owns")), NULL))));
     __builtin_unreachable();
   }
@@ -854,7 +854,7 @@ void Context_close(Context c){
   if(! __24) Context_initialize();
   if(! c) return;
   if(current_context != c){
-    static const X2CErrorSite _203 = {.file = "../../lib/context.x",.function = "Context_close",.line = 309,.runtime = 1};
+    static const X2CErrorSite _203 = {.file = "../../lib/context.x",.function = "Context_close",.line = 307,.runtime = 1};
     x2c_error_raise_n(& _203, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.close")), NULL))));
     __builtin_unreachable();
   }
@@ -950,7 +950,7 @@ static Var _export_value(Context c, Var v){
   {
     Var _179 = String_var(String_join(NULL, cons(String_var(String_new("Context.export")), NULL)));
     {
-      static const X2CErrorSite _204 = {.file = "../../lib/context.x",.function = "_export_value",.line = 393,.runtime = 1};
+      static const X2CErrorSite _204 = {.file = "../../lib/context.x",.function = "_export_value",.line = 391,.runtime = 1};
       x2c_error_raise_n(& _204, 4477479911782, 2, Symbol_var(34096809266140), _179, Symbol_var(41038), Symbol_var(tag));
       __builtin_unreachable();
     }

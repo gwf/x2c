@@ -763,14 +763,14 @@ static Var long_var(long);
 void Lisp_call_budget(Lisp lisp, long budget){
   if(! __291) __292();
   if(! lisp){
-    static const X2CErrorSite _561 = {.file = "../../lib/lisp/evaluate.x",.function = "Lisp_call_budget",.line = 76,.runtime = 1};
+    static const X2CErrorSite _561 = {.file = "../../lib/lisp/evaluate.x",.function = "Lisp_call_budget",.line = 75,.runtime = 1};
     x2c_error_raise_n(& _561, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.call_budget")));
     __builtin_unreachable();
   }
   if(budget <= 0){
     Var _168 = String_var(String_join(NULL, cons(String_var(String_new("Lisp.call_budget")), NULL)));
     {
-      static const X2CErrorSite _562 = {.file = "../../lib/lisp/evaluate.x",.function = "Lisp_call_budget",.line = 78,.runtime = 1};
+      static const X2CErrorSite _562 = {.file = "../../lib/lisp/evaluate.x",.function = "Lisp_call_budget",.line = 77,.runtime = 1};
       x2c_error_raise_n(& _562, 4372499598, 2, Symbol_var(34096809266140), _168, Symbol_var(74754136), long_var(budget));
       __builtin_unreachable();
     }
@@ -992,7 +992,7 @@ String File_string(File);
 Var Lisp_eval_file(Lisp l, File source){
   if(! __291) __292();
   if(! source){
-    static const X2CErrorSite _563 = {.file = "../../lib/lisp/evaluate.x",.function = "Lisp_eval_file",.line = 181,.runtime = 1};
+    static const X2CErrorSite _563 = {.file = "../../lib/lisp/evaluate.x",.function = "Lisp_eval_file",.line = 178,.runtime = 1};
     x2c_error_raise_n(& _563, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Lisp.eval_file")), NULL))));
     __builtin_unreachable();
   }
@@ -1010,7 +1010,7 @@ Var lisp_source_function(Var callable){
     Var _206 = String_var(String_join(NULL, cons(String_var(String_new("Lambda")), NULL)));
     Var _207 = Symbol_var(Var_kind(callable));
     {
-      static const X2CErrorSite _564 = {.file = "../../lib/lisp/evaluate.x",.function = "lisp_source_function",.line = 188,.runtime = 1};
+      static const X2CErrorSite _564 = {.file = "../../lib/lisp/evaluate.x",.function = "lisp_source_function",.line = 185,.runtime = 1};
       x2c_error_raise_n(& _564, 4477479911782, 3, Symbol_var(34096809266140), _205, Symbol_var(1510312), _206, Symbol_var(74754136), _207);
       __builtin_unreachable();
     }
@@ -1036,14 +1036,14 @@ static List List_cdr(List);
 
 static Var f8_evaluate____eval(Lisp lisp, Var expr, LispEnv env){
   if(Var_is_void(expr)){
-    static const X2CErrorSite _565 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____eval",.line = 201,.runtime = 1};
+    static const X2CErrorSite _565 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____eval",.line = 198,.runtime = 1};
     x2c_error_raise_n(& _565, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("eval")), NULL))));
     __builtin_unreachable();
   }
   if(Var_is_atom(expr)){
     Var value;
     if(! f8_evaluate____lookup(lisp, env, expr, &(value))){
-      static const X2CErrorSite _566 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____eval",.line = 204,.runtime = 1};
+      static const X2CErrorSite _566 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____eval",.line = 201,.runtime = 1};
       x2c_error_raise_n(& _566, 46041901960, 1, Symbol_var(920394), expr);
       __builtin_unreachable();
     }
@@ -1051,7 +1051,7 @@ static Var f8_evaluate____eval(Lisp lisp, Var expr, LispEnv env){
   }
   if(! Var_is_row(expr, 9, 7, 4) || Var_is_nil(expr)) return expr;
   if(_x2c_stack_below(lisp -> stack_floor)){
-    static const X2CErrorSite _567 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____eval",.line = 208,.runtime = 1};
+    static const X2CErrorSite _567 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____eval",.line = 205,.runtime = 1};
     x2c_error_raise_n(& _567, 214157780846806, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("eval")), NULL))));
     __builtin_unreachable();
   }
@@ -1083,7 +1083,7 @@ void x2c_exception_landed(ExceptionFrame *);
 static Var f8_evaluate____apply(Lisp lisp, Var callable, List raw, LispEnv env){
   if(Var_is_row(callable, 9, 7, 3)) return f8_evaluate____apply_lambda(lisp, Var_lambda(callable), raw, env);
   if(! Var_is_row(callable, 9, 7, 1)){
-    static const X2CErrorSite _568 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____apply",.line = 220,.runtime = 1};
+    static const X2CErrorSite _568 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____apply",.line = 217,.runtime = 1};
     x2c_error_raise_n(& _568, 995692317464, 1, Symbol_var(74754136), Symbol_var(Var_kind(callable)));
     __builtin_unreachable();
   }
@@ -1152,7 +1152,7 @@ static Var _apply_values(Lisp lisp, Var callable, List values){
     return f8_evaluate____call_lambda(lisp, lambda, values);
   }
   if(! Var_is_row(callable, 9, 7, 1)){
-    static const X2CErrorSite _569 = {.file = "../../lib/lisp/evaluate.x",.function = "_apply_values",.line = 242,.runtime = 1};
+    static const X2CErrorSite _569 = {.file = "../../lib/lisp/evaluate.x",.function = "_apply_values",.line = 239,.runtime = 1};
     x2c_error_raise_n(& _569, 995692317464, 1, Symbol_var(74754136), Symbol_var(Var_kind(callable)));
     __builtin_unreachable();
   }
@@ -1194,7 +1194,7 @@ static Var f8_evaluate____special_def(Lisp lisp, List args, LispEnv env){
     {
       Var _212 = String_var(String_join(NULL, cons(String_var(String_new("def")), NULL)));
       {
-        static const X2CErrorSite _570 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____special_def",.line = 277,.runtime = 1};
+        static const X2CErrorSite _570 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____special_def",.line = 274,.runtime = 1};
         x2c_error_raise_n(& _570, 4477439593778, 4, Symbol_var(34096809266140), _212, Symbol_var(396221456712), int_var(2), Symbol_var(74754136), int_var(actual), Symbol_var(46228810), List_var(args));
         __builtin_unreachable();
       }
@@ -1206,7 +1206,7 @@ static Var f8_evaluate____special_def(Lisp lisp, List args, LispEnv env){
     Var _213 = String_var(String_join(NULL, cons(String_var(String_new("def")), NULL)));
     Var _214 = String_var(String_join(NULL, cons(String_var(String_new("inherited")), NULL)));
     {
-      static const X2CErrorSite _571 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____special_def",.line = 280,.runtime = 1};
+      static const X2CErrorSite _571 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____special_def",.line = 277,.runtime = 1};
       x2c_error_raise_n(& _571, 4477477457162, 3, Symbol_var(34096809266140), _213, Symbol_var(1218550748), _214, Symbol_var(920394), name);
       __builtin_unreachable();
     }
@@ -1216,7 +1216,7 @@ static Var f8_evaluate____special_def(Lisp lisp, List args, LispEnv env){
     Var _215 = String_var(String_join(NULL, cons(String_var(String_new("def")), NULL)));
     Var _216 = String_var(String_join(NULL, cons(String_var(String_new("frozen")), NULL)));
     {
-      static const X2CErrorSite _572 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____special_def",.line = 285,.runtime = 1};
+      static const X2CErrorSite _572 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____special_def",.line = 282,.runtime = 1};
       x2c_error_raise_n(& _572, 4477477457162, 3, Symbol_var(34096809266140), _215, Symbol_var(1218550748), _216, Symbol_var(920394), name);
       __builtin_unreachable();
     }
@@ -1241,7 +1241,7 @@ Var lisp_truth(Var value);
 
 static Var f8_evaluate____cond_select(Lisp lisp, List args, LispEnv env){
   if(! List_truth(args)){
-    static const X2CErrorSite _573 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____cond_select",.line = 301,.runtime = 1};
+    static const X2CErrorSite _573 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____cond_select",.line = 298,.runtime = 1};
     x2c_error_raise_n(& _573, 4477439593778, 3, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("cond")), NULL))), Symbol_var(396221456712), int_var(1), Symbol_var(74754136), int_var(0));
     __builtin_unreachable();
   }
@@ -1290,7 +1290,7 @@ static Func f8_evaluate____special_bind(Lisp lisp, List args, LispEnv env){
   if(! Var_is_row(signature, 9, 7, 4)){
     Var _219 = String_var(String_join(NULL, cons(String_var(String_new("bind")), NULL)));
     {
-      static const X2CErrorSite _574 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____special_bind",.line = 330,.runtime = 1};
+      static const X2CErrorSite _574 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____special_bind",.line = 327,.runtime = 1};
       x2c_error_raise_n(& _574, 4372535886, 2, Symbol_var(34096809266140), _219, Symbol_var(46228810), signature);
       __builtin_unreachable();
     }
@@ -1300,7 +1300,7 @@ static Func f8_evaluate____special_bind(Lisp lisp, List args, LispEnv env){
   List native_signature = Var_list_payload(signature);
   Func fn = _native_target(native_name);
   if(! fn){
-    static const X2CErrorSite _575 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____special_bind",.line = 333,.runtime = 1};
+    static const X2CErrorSite _575 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____special_bind",.line = 330,.runtime = 1};
     x2c_error_raise_n(& _575, 31885018076120, 2, Symbol_var(920394), String_var(native_name), Symbol_var(39502), List_var(native_signature));
     __builtin_unreachable();
   }
@@ -1358,7 +1358,7 @@ List Var_cons(Var, List);
 static Var f8_evaluate____qq(Lisp l, Var expr, LispEnv env, int depth){
   if(! Var_is_row(expr, 9, 7, 4) || Var_is_nil(expr)) return expr;
   if(_x2c_stack_below(l -> stack_floor)){
-    static const X2CErrorSite _576 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____qq",.line = 364,.runtime = 1};
+    static const X2CErrorSite _576 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____qq",.line = 361,.runtime = 1};
     x2c_error_raise_n(& _576, 214157780846806, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("eval")), NULL))));
     __builtin_unreachable();
   }
@@ -1369,7 +1369,7 @@ static Var f8_evaluate____qq(Lisp l, Var expr, LispEnv env, int depth){
   if(List_len(form) != 2){
     Var _227 = String_var(String_join(NULL, cons(String_var(String_new("quasiquote")), NULL)));
     {
-      static const X2CErrorSite _577 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____qq",.line = 372,.runtime = 1};
+      static const X2CErrorSite _577 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____qq",.line = 369,.runtime = 1};
       x2c_error_raise_n(& _577, 4477439593778, 2, Symbol_var(34096809266140), _227, Symbol_var(46228810), expr);
       __builtin_unreachable();
     }
@@ -1381,7 +1381,7 @@ static Var f8_evaluate____qq(Lisp l, Var expr, LispEnv env, int depth){
     Var _228 = String_var(String_join(NULL, cons(String_var(String_new("quasiquote-splice")), NULL)));
     Var _229 = Symbol_var(Var_kind(expr));
     {
-      static const X2CErrorSite _578 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____qq",.line = 376,.runtime = 1};
+      static const X2CErrorSite _578 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____qq",.line = 373,.runtime = 1};
       x2c_error_raise_n(& _578, 4477479911782, 2, Symbol_var(34096809266140), _228, Symbol_var(74754136), _229);
       __builtin_unreachable();
     }
@@ -1456,7 +1456,7 @@ static List f8_evaluate____splice(Lisp lisp, Var expr, LispEnv env){
   if(List_len(form) != 2){
     Var _236 = String_var(String_join(NULL, cons(String_var(String_new("quasiquote")), NULL)));
     {
-      static const X2CErrorSite _579 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____splice",.line = 394,.runtime = 1};
+      static const X2CErrorSite _579 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____splice",.line = 391,.runtime = 1};
       x2c_error_raise_n(& _579, 4477439593778, 2, Symbol_var(34096809266140), _236, Symbol_var(46228810), expr);
       __builtin_unreachable();
     }
@@ -1467,7 +1467,7 @@ static List f8_evaluate____splice(Lisp lisp, Var expr, LispEnv env){
     Var _237 = String_var(String_join(NULL, cons(String_var(String_new("quasiquote-splice")), NULL)));
     Var _238 = Symbol_var(Var_kind(value));
     {
-      static const X2CErrorSite _580 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____splice",.line = 397,.runtime = 1};
+      static const X2CErrorSite _580 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____splice",.line = 394,.runtime = 1};
       x2c_error_raise_n(& _580, 4477479911782, 2, Symbol_var(34096809266140), _237, Symbol_var(74754136), _238);
       __builtin_unreachable();
     }
@@ -1880,7 +1880,7 @@ static Var f8_evaluate____call_rest(Func fn, const FuncArg * args){
     Var _289 = String_var(String_new("Lisp callback"));
     Var _290 = String_var(String_join(NULL, cons(String_var(String_new("wrong session")), NULL)));
     {
-      static const X2CErrorSite _581 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____call_rest",.line = 562,.runtime = 1};
+      static const X2CErrorSite _581 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____call_rest",.line = 559,.runtime = 1};
       x2c_error_raise_n(& _581, 4477477457162, 2, Symbol_var(34096809266140), _289, Symbol_var(1218550748), _290);
       __builtin_unreachable();
     }
@@ -1900,7 +1900,7 @@ static List f8_evaluate____cond_clause(Var clause){
     Var _292 = clause;
     Var _293 = String_var(String_join(NULL, cons(String_var(String_new("List")), NULL)));
     {
-      static const X2CErrorSite _582 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____cond_clause",.line = 574,.runtime = 1};
+      static const X2CErrorSite _582 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____cond_clause",.line = 571,.runtime = 1};
       x2c_error_raise_n(& _582, 4477479911782, 3, Symbol_var(34096809266140), _291, Symbol_var(46228810), _292, Symbol_var(1510312), _293);
       __builtin_unreachable();
     }
@@ -1912,7 +1912,7 @@ static List f8_evaluate____cond_clause(Var clause){
     {
       Var _294 = String_var(String_join(NULL, cons(String_var(String_new("cond-clause")), NULL)));
       {
-        static const X2CErrorSite _583 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____cond_clause",.line = 578,.runtime = 1};
+        static const X2CErrorSite _583 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____cond_clause",.line = 575,.runtime = 1};
         x2c_error_raise_n(& _583, 4477439593778, 4, Symbol_var(34096809266140), _294, Symbol_var(396221456712), int_var(2), Symbol_var(74754136), int_var(actual), Symbol_var(46228810), clause);
         __builtin_unreachable();
       }
@@ -1933,7 +1933,7 @@ static Var f8_evaluate____make_lambda(Lisp lisp, List args, LispEnv env, int mac
   if(List_len(args) != 2 || ! Var_is_row(List_car(args), 9, 7, 4)){
     Symbol operation = macro ? 27335838 : 808259842;
     {
-      static const X2CErrorSite _584 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____make_lambda",.line = 596,.runtime = 1};
+      static const X2CErrorSite _584 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____make_lambda",.line = 593,.runtime = 1};
       x2c_error_raise_n(& _584, 4372535886, 2, Symbol_var(34096809266140), Symbol_var(operation), Symbol_var(46228810), List_var(args));
       __builtin_unreachable();
     }
@@ -2016,7 +2016,7 @@ static void f8_evaluate____free_form(f8_evaluate___FreeNames * f, Var form, List
   List items = Var_list_payload(form);
   if(! List_truth(items)) return;
   if(_x2c_stack_below((* f).lisp -> stack_floor)){
-    static const X2CErrorSite _585 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____free_form",.line = 629,.runtime = 1};
+    static const X2CErrorSite _585 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____free_form",.line = 626,.runtime = 1};
     x2c_error_raise_n(& _585, 214157780846806, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("eval")), NULL))));
     __builtin_unreachable();
   }
@@ -2118,7 +2118,7 @@ static List f8_evaluate____value_list(const Var * values, int count){
     if(Var_is_void(values[i])){
       Var _305 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
       {
-        static const X2CErrorSite _586 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____value_list",.line = 707,.runtime = 1};
+        static const X2CErrorSite _586 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____value_list",.line = 704,.runtime = 1};
         x2c_error_raise_n(& _586, 48270474208, 2, Symbol_var(34096809266140), _305, Symbol_var(19800432), int_var(i));
         __builtin_unreachable();
       }
@@ -2141,7 +2141,7 @@ static void f8_evaluate____bind_params(Scope * frame, Lambda lambda, List args, 
       if(! List_truth(List_cdr(p))){
         Var _306 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
         {
-          static const X2CErrorSite _587 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 721,.runtime = 1};
+          static const X2CErrorSite _587 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 718,.runtime = 1};
           x2c_error_raise_n(& _587, 4372535886, 2, Symbol_var(34096809266140), _306, Symbol_var(46228810), body);
           __builtin_unreachable();
         }
@@ -2153,7 +2153,7 @@ static void f8_evaluate____bind_params(Scope * frame, Lambda lambda, List args, 
     if(! List_truth(args)){
       Var _307 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
       {
-        static const X2CErrorSite _588 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 725,.runtime = 1};
+        static const X2CErrorSite _588 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 722,.runtime = 1};
         x2c_error_raise_n(& _588, 4477439593778, 2, Symbol_var(34096809266140), _307, Symbol_var(46228810), body);
         __builtin_unreachable();
       }
@@ -2165,7 +2165,7 @@ static void f8_evaluate____bind_params(Scope * frame, Lambda lambda, List args, 
   if(List_truth(args)){
     Var _308 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
     {
-      static const X2CErrorSite _589 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 729,.runtime = 1};
+      static const X2CErrorSite _589 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_params",.line = 726,.runtime = 1};
       x2c_error_raise_n(& _589, 4477439593778, 2, Symbol_var(34096809266140), _308, Symbol_var(46228810), body);
       __builtin_unreachable();
     }
@@ -2178,7 +2178,7 @@ static void f8_evaluate____bind_values(LispEnv local, Lambda lambda, const Var *
   if(count != List_len(lambda -> params)){
     Var _309 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
     {
-      static const X2CErrorSite _590 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_values",.line = 735,.runtime = 1};
+      static const X2CErrorSite _590 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bind_values",.line = 732,.runtime = 1};
       x2c_error_raise_n(& _590, 4477439593778, 2, Symbol_var(34096809266140), _309, Symbol_var(46228810), lambda -> body);
       __builtin_unreachable();
     }
@@ -2209,7 +2209,7 @@ static int f8_evaluate____local_lookup(LispEnv env, Var name, Var * out){
 static void f8_evaluate____spend_call(Lisp lisp){
   if(lisp -> call_exhausted || ++ lisp -> call_steps > lisp -> call_step_max){
     if(lisp -> interrupted){
-      static const X2CErrorSite _591 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____spend_call",.line = 783,.runtime = 1};
+      static const X2CErrorSite _591 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____spend_call",.line = 780,.runtime = 1};
       x2c_error_raise_n(& _591, 20796606164008, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL))));
       __builtin_unreachable();
     }
@@ -2218,7 +2218,7 @@ static void f8_evaluate____spend_call(Lisp lisp){
       Var _310 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
       Var _311 = String_var(String_join(NULL, cons(String_var(String_new("steps")), NULL)));
       {
-        static const X2CErrorSite _592 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____spend_call",.line = 785,.runtime = 1};
+        static const X2CErrorSite _592 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____spend_call",.line = 782,.runtime = 1};
         x2c_error_raise_n(& _592, 214157780846806, 2, Symbol_var(34096809266140), _310, Symbol_var(1218550748), _311);
         __builtin_unreachable();
       }
@@ -2233,7 +2233,7 @@ static void f8_evaluate____check_stack(Lisp lisp, Lambda lambda){
   if(_x2c_stack_below(lisp -> stack_floor)){
     Var _312 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
     {
-      static const X2CErrorSite _593 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____check_stack",.line = 790,.runtime = 1};
+      static const X2CErrorSite _593 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____check_stack",.line = 787,.runtime = 1};
       x2c_error_raise_n(& _593, 214157780846806, 2, Symbol_var(34096809266140), _312, Symbol_var(46228810), lambda -> body);
       __builtin_unreachable();
     }
@@ -2259,7 +2259,7 @@ static void f8_evaluate____open_call_budget(Lisp lisp){
 static void f8_evaluate____arity(List args, int expected, String operation){
   int actual = List_len(args);
   if(actual != expected){
-    static const X2CErrorSite _594 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____arity",.line = 818,.runtime = 1};
+    static const X2CErrorSite _594 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____arity",.line = 815,.runtime = 1};
     x2c_error_raise_n(& _594, 4477439593778, 3, Symbol_var(34096809266140), String_var(operation), Symbol_var(396221456712), int_var(expected), Symbol_var(74754136), int_var(actual));
     __builtin_unreachable();
   }
@@ -2272,7 +2272,7 @@ static void f8_evaluate____string_argument(Var value, String operation){
     Var _314 = Symbol_var(Var_kind(value));
     Var _315 = String_var(String_join(NULL, cons(String_var(String_new("String")), NULL)));
     {
-      static const X2CErrorSite _595 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____string_argument",.line = 823,.runtime = 1};
+      static const X2CErrorSite _595 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____string_argument",.line = 820,.runtime = 1};
       x2c_error_raise_n(& _595, 4477479911782, 3, Symbol_var(34096809266140), _313, Symbol_var(74754136), _314, Symbol_var(1510312), _315);
       __builtin_unreachable();
     }
@@ -2287,7 +2287,7 @@ static List f8_evaluate____list_argument(Var values){
     Var _317 = Symbol_var(Var_kind(values));
     Var _318 = String_var(String_join(NULL, cons(String_var(String_new("List")), NULL)));
     {
-      static const X2CErrorSite _596 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____list_argument",.line = 829,.runtime = 1};
+      static const X2CErrorSite _596 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____list_argument",.line = 826,.runtime = 1};
       x2c_error_raise_n(& _596, 4477479911782, 3, Symbol_var(34096809266140), _316, Symbol_var(74754136), _317, Symbol_var(1510312), _318);
       __builtin_unreachable();
     }
@@ -2301,7 +2301,7 @@ _Noreturn static void f8_evaluate____not_procedure(Var callable){
     Var _319 = String_var(String_join(NULL, cons(String_var(String_new("apply")), NULL)));
     Var _320 = Symbol_var(Var_kind(callable));
     {
-      static const X2CErrorSite _597 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____not_procedure",.line = 834,.runtime = 1};
+      static const X2CErrorSite _597 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____not_procedure",.line = 831,.runtime = 1};
       x2c_error_raise_n(& _597, 995692317464, 2, Symbol_var(34096809266140), _319, Symbol_var(74754136), _320);
       __builtin_unreachable();
     }
@@ -2312,7 +2312,7 @@ _Noreturn static void f8_evaluate____not_procedure(Var callable){
 
 _Noreturn static Var f8_evaluate____bad_session(String operation){
   {
-    static const X2CErrorSite _598 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bad_session",.line = 844,.runtime = 1};
+    static const X2CErrorSite _598 = {.file = "../../lib/lisp/evaluate.x",.function = "f8_evaluate____bad_session",.line = 841,.runtime = 1};
     x2c_error_raise_n(& _598, 4372499598, 1, Symbol_var(34096809266140), String_var(operation));
     __builtin_unreachable();
   }
@@ -2767,7 +2767,7 @@ void Lisp_adopt(Lisp lisp, Lisp parent){
 void Lisp_freeze(Lisp lisp){
   if(! __291) __292();
   if(! lisp){
-    static const X2CErrorSite _602 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_freeze",.line = 98,.runtime = 1};
+    static const X2CErrorSite _602 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_freeze",.line = 96,.runtime = 1};
     x2c_error_raise_n(& _602, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.freeze")));
     __builtin_unreachable();
   }
@@ -2777,7 +2777,7 @@ void Lisp_freeze(Lisp lisp){
 int Lisp_try_get(Lisp lisp, String name, Var * out){
   if(! __291) __292();
   if(! lisp){
-    static const X2CErrorSite _603 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_try_get",.line = 111,.runtime = 1};
+    static const X2CErrorSite _603 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_try_get",.line = 109,.runtime = 1};
     x2c_error_raise_n(& _603, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.try_get")));
     __builtin_unreachable();
   }
@@ -2789,7 +2789,7 @@ Var Map_del(Map, Var);
 void Lisp_remove_global(Lisp lisp, String name){
   if(! __291) __292();
   if(! lisp || ! String_truth(name)){
-    static const X2CErrorSite _604 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_remove_global",.line = 124,.runtime = 1};
+    static const X2CErrorSite _604 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_remove_global",.line = 122,.runtime = 1};
     x2c_error_raise_n(& _604, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.remove_global")));
     __builtin_unreachable();
   }
@@ -2797,7 +2797,7 @@ void Lisp_remove_global(Lisp lisp, String name){
     Var _534 = String_var(String_new("Lisp.remove_global"));
     Var _535 = String_var(String_join(NULL, cons(String_var(String_new("frozen")), NULL)));
     {
-      static const X2CErrorSite _605 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_remove_global",.line = 126,.runtime = 1};
+      static const X2CErrorSite _605 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_remove_global",.line = 124,.runtime = 1};
       x2c_error_raise_n(& _605, 4477477457162, 2, Symbol_var(34096809266140), _534, Symbol_var(1218550748), _535);
       __builtin_unreachable();
     }
@@ -2811,7 +2811,7 @@ void Lisp_set_global(Lisp l, String name, Var value);
 void Lisp_bind(Lisp lisp, String name, Func function){
   if(! __291) __292();
   if(! lisp || ! String_truth(name) || ! function){
-    static const X2CErrorSite _606 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_bind",.line = 144,.runtime = 1};
+    static const X2CErrorSite _606 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_bind",.line = 142,.runtime = 1};
     x2c_error_raise_n(& _606, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Lisp.bind")), NULL))));
     __builtin_unreachable();
   }
@@ -2822,7 +2822,7 @@ void Lisp_bind(Lisp lisp, String name, Func function){
 void Lisp_set_global(Lisp l, String name, Var value){
   if(! __291) __292();
   if(! l || ! String_truth(name)){
-    static const X2CErrorSite _607 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_set_global",.line = 161,.runtime = 1};
+    static const X2CErrorSite _607 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_set_global",.line = 159,.runtime = 1};
     x2c_error_raise_n(& _607, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Lisp.set_global")), NULL))));
     __builtin_unreachable();
   }
@@ -2830,7 +2830,7 @@ void Lisp_set_global(Lisp l, String name, Var value){
     Var _536 = String_var(String_new("Lisp.set_global"));
     Var _537 = String_var(String_join(NULL, cons(String_var(String_new("frozen")), NULL)));
     {
-      static const X2CErrorSite _608 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_set_global",.line = 163,.runtime = 1};
+      static const X2CErrorSite _608 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_set_global",.line = 161,.runtime = 1};
       x2c_error_raise_n(& _608, 4477477457162, 2, Symbol_var(34096809266140), _536, Symbol_var(1218550748), _537);
       __builtin_unreachable();
     }
@@ -2867,7 +2867,7 @@ void Scope_move(void *, Scope *);
 void Lisp_own(Lisp lisp, void * ptr){
   if(! __291) __292();
   if(! lisp){
-    static const X2CErrorSite _609 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_own",.line = 177,.runtime = 1};
+    static const X2CErrorSite _609 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_own",.line = 175,.runtime = 1};
     x2c_error_raise_n(& _609, 4372499598, 1, Symbol_var(34096809266140), String_var(String_new("Lisp.own")));
     __builtin_unreachable();
   }
@@ -2875,7 +2875,7 @@ void Lisp_own(Lisp lisp, void * ptr){
     Var _540 = String_var(String_new("Lisp.own"));
     Var _541 = String_var(String_join(NULL, cons(String_var(String_new("frozen")), NULL)));
     {
-      static const X2CErrorSite _610 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_own",.line = 178,.runtime = 1};
+      static const X2CErrorSite _610 = {.file = "../../lib/lisp/sessions.x",.function = "Lisp_own",.line = 176,.runtime = 1};
       x2c_error_raise_n(& _610, 4477477457162, 2, Symbol_var(34096809266140), _540, Symbol_var(1218550748), _541);
       __builtin_unreachable();
     }
@@ -3417,7 +3417,7 @@ static int f10_primitives____is_lisp_number(Var value){
 static Var f10_primitives____chain(List values, String operation, int want, int expect){
   int actual = List_len(values);
   if(actual < 2){
-    static const X2CErrorSite _618 = {.file = "../../lib/lisp/primitives.x",.function = "f10_primitives____chain",.line = 281,.runtime = 1};
+    static const X2CErrorSite _618 = {.file = "../../lib/lisp/primitives.x",.function = "f10_primitives____chain",.line = 282,.runtime = 1};
     x2c_error_raise_n(& _618, 4477439593778, 3, Symbol_var(34096809266140), String_var(operation), Symbol_var(396221456712), int_var(2), Symbol_var(74754136), int_var(actual));
     __builtin_unreachable();
   }
@@ -3426,7 +3426,7 @@ static Var f10_primitives____chain(List values, String operation, int want, int 
     List _557 = p;
     left = List_getindex(_557, 0);
     right = List_getindex(_557, 1);
-    int order = Var_int(Var_convert_at(lisp_compare(left, right), 3453797, ({ static const X2CErrorSite _619 = {.file = "../../lib/lisp/primitives.x",.function = "f10_primitives____chain",.line = 284,.runtime = 1}; & _619; })));
+    int order = Var_int(Var_convert_at(lisp_compare(left, right), 3453797, ({ static const X2CErrorSite _619 = {.file = "../../lib/lisp/primitives.x",.function = "f10_primitives____chain",.line = 285,.runtime = 1}; & _619; })));
     if(expect ? order != want : order == want) return f10_primitives____bool(0);
   }
   return f10_primitives____bool(1);

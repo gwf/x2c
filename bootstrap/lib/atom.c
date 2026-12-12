@@ -126,7 +126,7 @@ String Atom_str(Atom atom){
 Atom Atom_intern(String spelling){
   if(! __1) Atom_initialize();
   if(! String_truth(spelling) || ! * spelling){
-    static const X2CErrorSite _7 = {.file = "../../lib/atom.x",.function = "Atom_intern",.line = 144,.runtime = 1};
+    static const X2CErrorSite _7 = {.file = "../../lib/atom.x",.function = "Atom_intern",.line = 143,.runtime = 1};
     x2c_error_raise_n(& _7, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Atom.intern")), NULL))));
     __builtin_unreachable();
   }

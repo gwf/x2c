@@ -2350,7 +2350,7 @@ Pool Pool_open_named(const char * name){
 void Pool_close(void){
   if(! __53) Pool_initialize();
   if(! Pool_current() -> up){
-    static const X2CErrorSite _344 = {.file = "../../lib/pool/threads.x",.function = "Pool_close",.line = 85,.runtime = 1};
+    static const X2CErrorSite _344 = {.file = "../../lib/pool/threads.x",.function = "Pool_close",.line = 87,.runtime = 1};
     x2c_error_raise_n(& _344, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Pool.close")), NULL))));
     __builtin_unreachable();
   }
@@ -2361,7 +2361,7 @@ Pool Pool_detach(void){
   if(! __53) Pool_initialize();
   Pool detached = Pool_current();
   if(! detached -> up){
-    static const X2CErrorSite _345 = {.file = "../../lib/pool/threads.x",.function = "Pool_detach",.line = 98,.runtime = 1};
+    static const X2CErrorSite _345 = {.file = "../../lib/pool/threads.x",.function = "Pool_detach",.line = 100,.runtime = 1};
     x2c_error_raise_n(& _345, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Pool.detach")), NULL))));
     __builtin_unreachable();
   }

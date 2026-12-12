@@ -651,7 +651,7 @@ _Noreturn static void _bad_option(String why, String option){
   {
     Var _65 = String_var(String_join(NULL, cons(String_var(String_new("Args.parse")), NULL)));
     {
-      static const X2CErrorSite _70 = {.file = "../../lib/args.x",.function = "_bad_option",.line = 310,.runtime = 1};
+      static const X2CErrorSite _70 = {.file = "../../lib/args.x",.function = "_bad_option",.line = 313,.runtime = 1};
       x2c_error_raise_n(& _70, 4372499598, 3, Symbol_var(34096809266140), _65, Symbol_var(1218550748), String_var(why), Symbol_var(1041517532), String_var(option));
       __builtin_unreachable();
     }
@@ -664,7 +664,7 @@ _Noreturn static void _bad_operand(String why, String operand){
   {
     Var _66 = String_var(String_join(NULL, cons(String_var(String_new("Args.parse")), NULL)));
     {
-      static const X2CErrorSite _71 = {.file = "../../lib/args.x",.function = "_bad_operand",.line = 314,.runtime = 1};
+      static const X2CErrorSite _71 = {.file = "../../lib/args.x",.function = "_bad_operand",.line = 317,.runtime = 1};
       x2c_error_raise_n(& _71, 4372499598, 3, Symbol_var(34096809266140), _66, Symbol_var(1218550748), String_var(why), Symbol_var(33297664904), String_var(operand));
       __builtin_unreachable();
     }
@@ -677,7 +677,7 @@ _Noreturn static void _bad_spec(String why, Var entry){
   {
     Var _67 = String_var(String_join(NULL, cons(String_var(String_new("Args.parse")), NULL)));
     {
-      static const X2CErrorSite _72 = {.file = "../../lib/args.x",.function = "_bad_spec",.line = 319,.runtime = 1};
+      static const X2CErrorSite _72 = {.file = "../../lib/args.x",.function = "_bad_spec",.line = 322,.runtime = 1};
       x2c_error_raise_n(& _72, 4372499598, 3, Symbol_var(34096809266140), _67, Symbol_var(1218550748), String_var(why), Symbol_var(1278278), entry);
       __builtin_unreachable();
     }

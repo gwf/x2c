@@ -693,7 +693,7 @@ Var Array_updateindex(Array array, int index, Symbol op, Var rhs){
 
 Var Array_postfixindex(Array array, int index, Symbol op){
   if(array == NULL){
-    static const X2CErrorSite _298 = {.file = "../../lib/array/array.x",.function = "Array_postfixindex",.line = 163,.runtime = 1};
+    static const X2CErrorSite _298 = {.file = "../../lib/array/array.x",.function = "Array_postfixindex",.line = 162,.runtime = 1};
     x2c_error_raise_n(& _298, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Array.postfixindex")), NULL))));
     __builtin_unreachable();
   }
@@ -702,7 +702,7 @@ Var Array_postfixindex(Array array, int index, Symbol op){
   if(index < 0){
     Var _224 = String_var(String_join(NULL, cons(String_var(String_new("Array.postfixindex")), NULL)));
     {
-      static const X2CErrorSite _299 = {.file = "../../lib/array/array.x",.function = "Array_postfixindex",.line = 167,.runtime = 1};
+      static const X2CErrorSite _299 = {.file = "../../lib/array/array.x",.function = "Array_postfixindex",.line = 166,.runtime = 1};
       x2c_error_raise_n(& _299, 4372499598, 2, Symbol_var(34096809266140), _224, Symbol_var(19800432), int_var(requested));
       __builtin_unreachable();
     }
@@ -876,7 +876,7 @@ Array Array_sort_with(Array array, Func compare){
 
 void Array_resize(Array arr, size_t size){
   if(size > INT_MAX){
-    static const X2CErrorSite _300 = {.file = "../../lib/array/array.x",.function = "Array_resize",.line = 285,.runtime = 1};
+    static const X2CErrorSite _300 = {.file = "../../lib/array/array.x",.function = "Array_resize",.line = 284,.runtime = 1};
     x2c_error_raise_n(& _300, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(size));
     __builtin_unreachable();
   }
@@ -1016,7 +1016,7 @@ void Array_cleanup(Array value){
 _Noreturn static void f5_array____size_limit(String owner, size_t size){
   (void) owner;
   {
-    static const X2CErrorSite _301 = {.file = "../../lib/array/array.x",.function = "f5_array____size_limit",.line = 431,.runtime = 1};
+    static const X2CErrorSite _301 = {.file = "../../lib/array/array.x",.function = "f5_array____size_limit",.line = 429,.runtime = 1};
     x2c_error_raise_n(& _301, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(size));
     __builtin_unreachable();
   }
@@ -1027,7 +1027,7 @@ static int f5_array____int_length(Array array){
   if(array -> length > INT_MAX){
     size_t size = array -> length;
     {
-      static const X2CErrorSite _302 = {.file = "../../lib/array/array.x",.function = "f5_array____int_length",.line = 437,.runtime = 1};
+      static const X2CErrorSite _302 = {.file = "../../lib/array/array.x",.function = "f5_array____int_length",.line = 435,.runtime = 1};
       x2c_error_raise_n(& _302, 1358596898646632, 1, Symbol_var(1265290), Var_box_ulong(size));
       __builtin_unreachable();
     }
@@ -1042,7 +1042,7 @@ static int f5_array____sort_compare(const void * ap, const void * bp){
 }
 
 static int f5_array____sort_order(Func compare, Var left, Var right){
-  return Var_int(Var_convert_at(Func_apply_values(compare, left, right), 3453797, ({ static const X2CErrorSite _303 = {.file = "../../lib/array/array.x",.function = "f5_array____sort_order",.line = 448,.runtime = 1}; & _303; })));
+  return Var_int(Var_convert_at(Func_apply_values(compare, left, right), 3453797, ({ static const X2CErrorSite _303 = {.file = "../../lib/array/array.x",.function = "f5_array____sort_order",.line = 446,.runtime = 1}; & _303; })));
 }
 
 static int f5_array____sort_key_compare(const void * ap, const void * bp){
@@ -1083,7 +1083,7 @@ _Noreturn static void f5_array____bad_operation(String owner, Symbol operation){
   {
     Var _263 = String_var(String_join(NULL, cons(String_var(String_new("Array")), NULL)));
     {
-      static const X2CErrorSite _304 = {.file = "../../lib/array/array.x",.function = "f5_array____bad_operation",.line = 479,.runtime = 1};
+      static const X2CErrorSite _304 = {.file = "../../lib/array/array.x",.function = "f5_array____bad_operation",.line = 477,.runtime = 1};
       x2c_error_raise_n(& _304, 4372499598, 2, Symbol_var(34096809266140), _263, Symbol_var(74730460), Symbol_var(operation));
       __builtin_unreachable();
     }
@@ -1099,7 +1099,7 @@ _Noreturn static void f5_array____bad_index(String owner, int index, size_t size
     Var _265 = int_var(index);
     Var _266 = Var_box_ulong(size);
     {
-      static const X2CErrorSite _305 = {.file = "../../lib/array/array.x",.function = "f5_array____bad_index",.line = 484,.runtime = 1};
+      static const X2CErrorSite _305 = {.file = "../../lib/array/array.x",.function = "f5_array____bad_index",.line = 482,.runtime = 1};
       x2c_error_raise_n(& _305, 4372499598, 3, Symbol_var(34096809266140), _264, Symbol_var(19800432), _265, Symbol_var(1265290), _266);
       __builtin_unreachable();
     }
@@ -1113,7 +1113,7 @@ _Noreturn static void f5_array____bad_step(String owner, int step){
   {
     Var _267 = String_var(String_join(NULL, cons(String_var(String_new("Array.getslice")), NULL)));
     {
-      static const X2CErrorSite _306 = {.file = "../../lib/array/array.x",.function = "f5_array____bad_step",.line = 489,.runtime = 1};
+      static const X2CErrorSite _306 = {.file = "../../lib/array/array.x",.function = "f5_array____bad_step",.line = 487,.runtime = 1};
       x2c_error_raise_n(& _306, 4372499598, 2, Symbol_var(34096809266140), _267, Symbol_var(1286496), int_var(step));
       __builtin_unreachable();
     }
@@ -1132,7 +1132,7 @@ _Noreturn void x2c_packed_bad_index(String owner, int index, size_t size){
     Var _269 = int_var(index);
     Var _270 = Var_box_ulong(size);
     {
-      static const X2CErrorSite _307 = {.file = "../../lib/array/array.x",.function = "x2c_packed_bad_index",.line = 509,.runtime = 1};
+      static const X2CErrorSite _307 = {.file = "../../lib/array/array.x",.function = "x2c_packed_bad_index",.line = 507,.runtime = 1};
       x2c_error_raise_n(& _307, 4372499598, 3, Symbol_var(34096809266140), _268, Symbol_var(19800432), _269, Symbol_var(1265290), _270);
       __builtin_unreachable();
     }
@@ -1143,7 +1143,7 @@ _Noreturn void x2c_packed_bad_index(String owner, int index, size_t size){
 
 _Noreturn void x2c_packed_bad_operation(String owner, Symbol operation){
   {
-    static const X2CErrorSite _308 = {.file = "../../lib/array/array.x",.function = "x2c_packed_bad_operation",.line = 514,.runtime = 1};
+    static const X2CErrorSite _308 = {.file = "../../lib/array/array.x",.function = "x2c_packed_bad_operation",.line = 512,.runtime = 1};
     x2c_error_raise_n(& _308, 4372499598, 2, Symbol_var(34096809266140), String_var(owner), Symbol_var(74730460), Symbol_var(operation));
     __builtin_unreachable();
   }
@@ -1155,7 +1155,7 @@ _Noreturn void x2c_packed_size_limit(String owner, size_t size){
     Var _271 = String_var(owner);
     Var _272 = Var_box_ulong(size);
     {
-      static const X2CErrorSite _309 = {.file = "../../lib/array/array.x",.function = "x2c_packed_size_limit",.line = 519,.runtime = 1};
+      static const X2CErrorSite _309 = {.file = "../../lib/array/array.x",.function = "x2c_packed_size_limit",.line = 517,.runtime = 1};
       x2c_error_raise_n(& _309, 1358596898646632, 2, Symbol_var(34096809266140), _271, Symbol_var(1265290), _272);
       __builtin_unreachable();
     }
@@ -1166,7 +1166,7 @@ _Noreturn void x2c_packed_size_limit(String owner, size_t size){
 
 _Noreturn void x2c_packed_bad_step(String owner, int step){
   {
-    static const X2CErrorSite _310 = {.file = "../../lib/array/array.x",.function = "x2c_packed_bad_step",.line = 524,.runtime = 1};
+    static const X2CErrorSite _310 = {.file = "../../lib/array/array.x",.function = "x2c_packed_bad_step",.line = 522,.runtime = 1};
     x2c_error_raise_n(& _310, 4372499598, 2, Symbol_var(34096809266140), String_var(owner), Symbol_var(1286496), int_var(step));
     __builtin_unreachable();
   }

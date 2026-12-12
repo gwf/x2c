@@ -265,7 +265,7 @@ String String_join(String sep, List strings);
 
 String String_new(const char * str){
   if(! str || ! * str) return NULL;  size_t length = strlen(str);  if(length > INT_MAX - 1){
-    static const X2CErrorSite _127 = {.file = "../../lib/string/storage.x",.function = "String_new",.line = 144,.runtime = 1};  x2c_error_raise_n(& _127, 1358596898646632, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.new")), NULL))));  __builtin_unreachable();
+    static const X2CErrorSite _127 = {.file = "../../lib/string/storage.x",.function = "String_new",.line = 143,.runtime = 1};  x2c_error_raise_n(& _127, 1358596898646632, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.new")), NULL))));  __builtin_unreachable();
   }
   return x2c_string_from_bytes(str, (int) length);
 }
@@ -315,7 +315,7 @@ static unsigned f7_storage____hash_n(const char * str, int length){
 String Var_as_string(Var);
 static String f7_storage____from_bytes_in(Pool pool, const char * bytes, int length){
   if(! pool || ! bytes || length <= 0) return NULL;  if(length > INT_MAX - 1){
-    static const X2CErrorSite _128 = {.file = "../../lib/string/storage.x",.function = "f7_storage____from_bytes_in",.line = 288,.runtime = 1};  x2c_error_raise_n(& _128, 1358596898646632, 1, Symbol_var(1265290), int_var(length));  __builtin_unreachable();
+    static const X2CErrorSite _128 = {.file = "../../lib/string/storage.x",.function = "f7_storage____from_bytes_in",.line = 289,.runtime = 1};  x2c_error_raise_n(& _128, 1358596898646632, 1, Symbol_var(1265290), int_var(length));  __builtin_unreachable();
   }
   unsigned hash = f7_storage____hash_n(bytes, length);  if(length <= STRING_STACK_BYTES){
     String existing = x2c_pool_lookup_string(pool, bytes, length, hash);  if(String_truth(existing)) return existing;
@@ -423,7 +423,7 @@ String String_replace(String str, String old, String replacement, List limit){
 
 String String_replace_n(String str, String old, String replacement, int max_replacements){
   if(! String_truth(str) || ! String_truth(old) || ! * old || max_replacements == 0) return _canonical(str);  if(String_equal(old, replacement)) return _canonical(str);  int str_len = String_len(str), old_len = String_len(old);  int replacement_len = String_len(replacement);  int count = _count_matches(str, old, max_replacements);  if(count == 0) return _canonical(str);  int length = f7_editing____replaced_length(str_len, count, old_len, replacement_len);  if(length < 0){
-    static const X2CErrorSite _129 = {.file = "../../lib/string/editing.x",.function = "String_replace_n",.line = 40,.runtime = 1};  x2c_error_raise_n(& _129, 1358596898646632, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.replace_n")), NULL))));  __builtin_unreachable();
+    static const X2CErrorSite _129 = {.file = "../../lib/string/editing.x",.function = "String_replace_n",.line = 38,.runtime = 1};  x2c_error_raise_n(& _129, 1358596898646632, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.replace_n")), NULL))));  __builtin_unreachable();
   }
   String string = String_malloc(length + 1);  char * dst = string;  int copied = 0, replaced = 0;  while(copied <= str_len - old_len && replaced < count){
     const char * found = _find_bytes(str + copied, str_len - copied, old, old_len);  int prefix_len = found -(str + copied);  memcpy(dst, str + copied, prefix_len);  dst += prefix_len;  if(replacement_len){
@@ -445,7 +445,7 @@ String String_getslice(String s, int start, int stop, int step){
 String String_withindex(String str, int index, char value){
   if(! String_truth(str) || ! * str) return _canonical(str);  if(value == '\0'){
     Var _58 = String_var(String_join(NULL, cons(String_var(String_new("String.withindex")), NULL))); {
-      static const X2CErrorSite _130 = {.file = "../../lib/string/editing.x",.function = "String_withindex",.line = 123,.runtime = 1};  x2c_error_raise_n(& _130, 4372499598, 2, Symbol_var(34096809266140), _58, Symbol_var(19800432), int_var(index));  __builtin_unreachable();
+      static const X2CErrorSite _130 = {.file = "../../lib/string/editing.x",.function = "String_withindex",.line = 120,.runtime = 1};  x2c_error_raise_n(& _130, 4372499598, 2, Symbol_var(34096809266140), _58, Symbol_var(19800432), int_var(index));  __builtin_unreachable();
     }
 
   }
@@ -461,7 +461,7 @@ static int f7_editing____replaced_length(int length, int count, int old_len, int
 
 String String_add(String str, String other){
   if(! String_truth(other)) return _canonical(str);  if(! String_truth(str)) return _canonical(other);  int left_len = String_len(str), right_len = String_len(other);  size_t length =(size_t) left_len +(size_t) right_len;  if(length > INT_MAX - 1){
-    static const X2CErrorSite _131 = {.file = "../../lib/string/building.x",.function = "String_add",.line = 23,.runtime = 1};  x2c_error_raise_n(& _131, 1358596898646632, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.add")), NULL))));  __builtin_unreachable();
+    static const X2CErrorSite _131 = {.file = "../../lib/string/building.x",.function = "String_add",.line = 22,.runtime = 1};  x2c_error_raise_n(& _131, 1358596898646632, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.add")), NULL))));  __builtin_unreachable();
   }
   if(length <= STRING_STACK_BYTES){
     char bytes[STRING_STACK_BYTES];  memcpy(bytes, str, left_len);  memcpy(bytes + left_len, other, right_len);  return x2c_string_from_bytes(bytes, (int) length);
@@ -472,7 +472,7 @@ String String_add(String str, String other){
 String String_repeat(String str, int count){
   if(! String_truth(str) || ! * str || count <= 0) return NULL;  if(count == 1) return _canonical(str);  int n = String_len(str);  if((size_t) n >(size_t)(INT_MAX - 1) /(size_t) count){
     Var _59 = String_var(String_join(NULL, cons(String_var(String_new("String.repeat")), NULL))); {
-      static const X2CErrorSite _132 = {.file = "../../lib/string/building.x",.function = "String_repeat",.line = 48,.runtime = 1};  x2c_error_raise_n(& _132, 1358596898646632, 2, Symbol_var(34096809266140), _59, Symbol_var(7318440), int_var(count));  __builtin_unreachable();
+      static const X2CErrorSite _132 = {.file = "../../lib/string/building.x",.function = "String_repeat",.line = 47,.runtime = 1};  x2c_error_raise_n(& _132, 1358596898646632, 2, Symbol_var(34096809266140), _59, Symbol_var(7318440), int_var(count));  __builtin_unreachable();
     }
 
   }
@@ -484,11 +484,11 @@ String String_repeat(String str, int count){
 
 String String_new_fill(char fill, int count){
   if(count <= 0) return NULL;  if(fill == '\0'){
-    static const X2CErrorSite _133 = {.file = "../../lib/string/building.x",.function = "String_new_fill",.line = 66,.runtime = 1};  x2c_error_raise_n(& _133, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.new_fill")), NULL))));  __builtin_unreachable();
+    static const X2CErrorSite _133 = {.file = "../../lib/string/building.x",.function = "String_new_fill",.line = 65,.runtime = 1};  x2c_error_raise_n(& _133, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.new_fill")), NULL))));  __builtin_unreachable();
   }
   if(count == INT_MAX){
     Var _60 = String_var(String_join(NULL, cons(String_var(String_new("String.new_fill")), NULL))); {
-      static const X2CErrorSite _134 = {.file = "../../lib/string/building.x",.function = "String_new_fill",.line = 68,.runtime = 1};  x2c_error_raise_n(& _134, 1358596898646632, 2, Symbol_var(34096809266140), _60, Symbol_var(7318440), int_var(count));  __builtin_unreachable();
+      static const X2CErrorSite _134 = {.file = "../../lib/string/building.x",.function = "String_new_fill",.line = 67,.runtime = 1};  x2c_error_raise_n(& _134, 1358596898646632, 2, Symbol_var(34096809266140), _60, Symbol_var(7318440), int_var(count));  __builtin_unreachable();
     }
 
   }
@@ -530,7 +530,7 @@ String String_printf(String fmt, ...){
 static int f8_building____join_length(List strings, int sep_len){
   size_t total = 0;  for(List cell = strings;  List_truth(cell);  cell = List_cdr(cell)){
     Var item = List_car(cell);  if(! Var_is_row(item, 11, 7, 1)) return - 1;  total +=(size_t) String_len(Var_string_payload(item));  if(List_truth(List_cdr(cell))) total +=(size_t) sep_len;  if(total > INT_MAX - 1){
-      static const X2CErrorSite _135 = {.file = "../../lib/string/building.x",.function = "f8_building____join_length",.line = 176,.runtime = 1};  x2c_error_raise_n(& _135, 1358596898646632, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.join")), NULL))));  __builtin_unreachable();
+      static const X2CErrorSite _135 = {.file = "../../lib/string/building.x",.function = "f8_building____join_length",.line = 174,.runtime = 1};  x2c_error_raise_n(& _135, 1358596898646632, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.join")), NULL))));  __builtin_unreachable();
     }
 
   }
@@ -577,11 +577,11 @@ static void f8_building____join_into(char * out, List strings, String sep, int s
 
 static String f8_building____pad(String str, int width, char fill, int side){
   if(fill == '\0'){
-    static const X2CErrorSite _136 = {.file = "../../lib/string/building.x",.function = "f8_building____pad",.line = 211,.runtime = 1};  x2c_error_raise_n(& _136, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.pad")), NULL))));  __builtin_unreachable();
+    static const X2CErrorSite _136 = {.file = "../../lib/string/building.x",.function = "f8_building____pad",.line = 209,.runtime = 1};  x2c_error_raise_n(& _136, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("String.pad")), NULL))));  __builtin_unreachable();
   }
   int length = String_len(str);  if(width <= length) return _canonical(str);  if(width == INT_MAX){
     Var _67 = String_var(String_join(NULL, cons(String_var(String_new("String.pad")), NULL))); {
-      static const X2CErrorSite _137 = {.file = "../../lib/string/building.x",.function = "f8_building____pad",.line = 215,.runtime = 1};  x2c_error_raise_n(& _137, 1358596898646632, 2, Symbol_var(34096809266140), _67, Symbol_var(48833808), int_var(width));  __builtin_unreachable();
+      static const X2CErrorSite _137 = {.file = "../../lib/string/building.x",.function = "f8_building____pad",.line = 213,.runtime = 1};  x2c_error_raise_n(& _137, 1358596898646632, 2, Symbol_var(34096809266140), _67, Symbol_var(48833808), int_var(width));  __builtin_unreachable();
     }
 
   }
@@ -626,7 +626,7 @@ static int f9_splitting____newline_width(String str){
 
 static Var _optional(List values, Var fallback, String operation){
   if(List_truth(values) && List_truth(List_cdr(values))){
-    static const X2CErrorSite _138 = {.file = "../../lib/string/splitting.x",.function = "_optional",.line = 162,.runtime = 1};  x2c_error_raise_n(& _138, 4477439593778, 1, Symbol_var(34096809266140), String_var(operation));  __builtin_unreachable();
+    static const X2CErrorSite _138 = {.file = "../../lib/string/splitting.x",.function = "_optional",.line = 158,.runtime = 1};  x2c_error_raise_n(& _138, 4477439593778, 1, Symbol_var(34096809266140), String_var(operation));  __builtin_unreachable();
   }
   return List_truth(values) ? List_car(values) : fallback;
 }
@@ -700,9 +700,9 @@ String String_map(String str, Func fn){
     }
     ;  x2c_cleanup_push(& _80); {
       char * out = string;  const char * src = str;  for(int i = 0;  i < n;  i ++){
-        char ch = Var_char(Var_convert_at(Func_apply_value(fn, char_var(src[i])), 26993, ({ static const X2CErrorSite _139 = {.file = "../../lib/string/mapping.x",.function = "String_map",.line = 109,.runtime = 1}; & _139; })));  if(! ch){
+        char ch = Var_char(Var_convert_at(Func_apply_value(fn, char_var(src[i])), 26993, ({ static const X2CErrorSite _139 = {.file = "../../lib/string/mapping.x",.function = "String_map",.line = 108,.runtime = 1}; & _139; })));  if(! ch){
           Var _79 = String_var(String_join(NULL, cons(String_var(String_new("String.map")), NULL))); {
-            static const X2CErrorSite _140 = {.file = "../../lib/string/mapping.x",.function = "String_map",.line = 110,.runtime = 1};  x2c_error_raise_n(& _140, 143279181245224, 2, Symbol_var(34096809266140), _79, Symbol_var(19800432), int_var(i));  __builtin_unreachable();
+            static const X2CErrorSite _140 = {.file = "../../lib/string/mapping.x",.function = "String_map",.line = 109,.runtime = 1};  x2c_error_raise_n(& _140, 143279181245224, 2, Symbol_var(34096809266140), _79, Symbol_var(19800432), int_var(i));  __builtin_unreachable();
           }
 
         }
@@ -1662,7 +1662,7 @@ static int f7_cursors____splits_next(Split split, int * cursor, String * out){
 
 static int f7_cursors____iter_next(Iter iter, Var * out){
   Split split = Var_split(iter -> obj);
-  int cursor = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _147 = {.file = "../../lib/string/cursors.x",.function = "f7_cursors____iter_next",.line = 274,.runtime = 1}; & _147; })));
+  int cursor = Var_int(Var_convert_at(iter -> state, 3453797, ({ static const X2CErrorSite _147 = {.file = "../../lib/string/cursors.x",.function = "f7_cursors____iter_next",.line = 273,.runtime = 1}; & _147; })));
   String value;
   if(! Split_try_next(split, &(cursor), &(value))) return 0;
   iter -> state = int_var(cursor);
