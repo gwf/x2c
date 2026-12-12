@@ -415,8 +415,7 @@ static PyObject *_run(
       at < b.fixed ? _argument(&b.slots[at], args[at]) : _from_py(args[at]));
   Var returned = b.function.apply((unsigned) count, argv);
   Frame *f = t.frame;
-  if (f->home && f->entered && !f->claimed)
-    _spend_boxes(t, b, argv, returned);
+  if (f->home && f->entered && !f->claimed) _spend_boxes(t, b, argv, returned);
   return _result(b, returned);
 }
 
