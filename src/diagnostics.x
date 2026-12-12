@@ -510,9 +510,16 @@ void Compiler.dump_tokens(Compiler compiler) {
   }
 }
 
-/** Prints every entry in `map` to stdout in `Map` iteration order. */
+/** Prints every entry in `map` to stdout in `Map` iteration order. A retained
+    declaration production omits its binding facts: each one holds the Map
+    that the whole unit shares.
+*/
 void Compiler.dump_symbol_table(Compiler compiler, Map map) {
-  foreach (Var (key, value) in map) printf("%s ==>\n%s\n", key, value);
+  foreach (Var (key, value) in map) {
+    if (value ~= %(declaration-source ?end ?syntax ?))
+      value = %(declaration-source $end $syntax);
+    printf("%s ==>\n%s\n", key, value);
+  }
 }
 
 /** Prints each cached numeric identifier and its key to stdout. */
