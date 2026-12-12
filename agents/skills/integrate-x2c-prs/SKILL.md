@@ -112,11 +112,12 @@ Repeat this loop without routine user approval:
    about revisions outside this batch. Evidence remains advisory under that
    policy; missing measurements must not become an indefinite publication hold.
 5. State the selected members and exclusions using the queue selection rule.
-   Run `tools/integrate-dev.py land <batch-id>`. Follow the command through
-   completion. `review` means upstream was integrated before a gate started;
-   review only the new delta and its interactions, then resume the same batch.
-   `gated` means validation completed. Review generated changes as they become
-   available; do not repeat completed review without an affected change.
+   Run `tools/integrate-dev.py land <batch-id>`. Read the JSON state even
+   after a zero exit. Both forms of `land` can return `review` after upstream
+   movement. Review the new delta and its interactions, then resume the batch.
+   At `gated`, review the generated changes. A failed gate or publish attempt
+   exits nonzero and reports `needs-attention`. Inspect the retained attempt
+   log and [recover](#recover-validation-and-retire-candidates) as applicable.
    Prepare stage 0 with `make build-safe` only when this candidate needs it.
    Do not run broad gate components separately.
 6. Once the required evidence and generated review are complete, immediately
@@ -124,8 +125,9 @@ Repeat this loop without routine user approval:
    next action, not another round of investigation. A new concern blocks it
    only if it identifies a concrete correctness or agreed performance problem
    in this candidate. Cosmetics and new arrivals belong to later work.
-7. Observe the publish result. Confirm remote ancestry and PR reconciliation
-   before reporting delivery. A launched command is not a successful push.
+7. Check for `landed`, remote ancestry and `reconciled: true` before
+   reporting delivery. If `land` recovered proof and returned `gated`, review
+   any outstanding generated changes before invoking `--publish` again.
    Finish reconciliation after a confirmed push without repeating validation.
    Return to waiting; do not end the session with an unobserved command or an
    actionable active batch.
@@ -290,59 +292,58 @@ no daemon or scheduler; stopped sessions leave records for the next integrator.
 
 ## Validate publication
 
-Before publishing, fetch and integrate current `origin/dev`, review the
-resulting diff and generated changes, and run `git diff --check`. Commit
-subjects are short, lower-case, and present tense. Choose validation from the
-change being delivered, compared with current `origin/dev`, not from unrelated
-code brought in by that integration. Validate the final tree:
+Fetch and integrate current `origin/dev`. Review the combined authored diff
+and run `git diff --check` against that base. Use short, lower-case,
+present-tense commit subjects. Choose the gate from the net changes against
+that base. The coordinator chooses it for a queued batch.
 
-- Code, runtime, build, test, tool, executable-example, or generated-artifact
-  changes: `tools/gate-state.py ensure agent-pr-check`.
-- Documentation-only changes, meaning ordinary Markdown and website sources
-  under `site/src/`: `tools/gate-state.py ensure doc-check`.
+- Use `doc-check` for ordinary Markdown outside `commands/`, ordinary
+  `site/src/` files, `site/public/llms.txt` and `site/public/llms-full.txt`.
+  The gate does not render the website.
+- Use `agent-pr-check` for all other changes, including executable files,
+  symlinks and command fixtures.
 
-For example, after rebasing a plans-only edit onto a newer `dev` that changed
-compiler code, run `doc-check`; do not run `agent-pr-check` just because the
-worktree now contains those upstream commits. If a merge obscures this
-boundary, replay the authored documentation commit on current `origin/dev`
-and verify that its diff contains only documentation.
+Both paths use `tools/land-dev` to regenerate outputs and run
+`tools/gate-state.py ensure` for the selected gate. The code gate includes
+`precommit`, bootstrap refresh, safe rebuild and self-host comparison.
+Do not run its components separately for publication. The helper retries
+one `stage-diff-0` failure for bootstrap convergence. See
+[validation reuse](#preserve-evidence-when-upstream-moves) when inputs change.
 
-The code command reuses valid evidence or runs `precommit` and the remaining
-extended checks. It owns bootstrap refresh, safe rebuild, and self-host
-comparison; do not run its broad components separately merely to publish.
-Review every resulting artifact delta. Edits, regeneration, or integration that
-change the validated tree require ensuring the command again. The helper
-retains compiler validation when only ordinary Markdown, website sources, or
-independent external commands changed, and runs their applicable existing
-checks. Upstream movement alone is not a reason to repeat compiler validation.
-Shared build/toolchain, compiler, runtime, bootstrap, and built-in
-build-command changes still require the full gate. A commit, review, push, or
-elapsed time does not invalidate an unchanged result.
+Review every generated change. Perform applicable
+[performance checkpoints](../../performance-checkpoints.md) separately.
+A failed check stops publication. Preserve changes and logs, diagnose the
+cause with focused checks and resolve it before retrying. Report unresolved
+failures or consequential design choices.
 
-Performance evidence stays outside these correctness gates. Follow
-[performance checkpoints](../../performance-checkpoints.md) for the
-nightly `dev` snapshot and before publishing a coherent batch that can affect
-compiler throughput, generated-code performance, runtime hot paths, or build
-orchestration. Do not require it for documentation, tests-only work,
-generated-only refreshes, or plainly non-hot-path changes.
+### Direct delivery
 
-A failed required check stops publication. Preserve the changes and full log,
-isolate the cause with focused checks, and report the failing command when
-work cannot continue within scope. Escalate an increase in failures or an
-unresolved consequential design choice rather than hiding it in output.
+When Gary explicitly selects direct delivery, the session owns integration,
+review and publication. Use the existing two-step procedure. A bare
+`tools/land-dev` can push before generated review.
 
-When Gary explicitly selects direct delivery, the session owns integration
-and publication validation. Network actions needed for the selected delivery
-are authorized by the task. Use the explicit destination:
+1. Record the full SHA of the integrated `origin/dev` as `base`. Set `gate`
+   to the selected gate. From a clean, committed tree, run
 
-```sh
-git push origin HEAD:refs/heads/dev
-```
+   ```sh
+   tools/land-dev --expected-dev "$base" --gate "$gate" --review-stop \
+     "refresh generated bootstrap"
+   ```
 
-If the push is rejected because `dev` advanced, fetch, integrate, review,
-and validate the new tree before retrying. Never force-push `dev` or `main`.
-Do not advance `main` as ordinary delivery; a release that Gary requests
-does that under [releasing](../../releasing.md).
+2. Inspect the generated commits and the final diff against `base`. Record
+   the reviewed full SHA as `candidate`. Publish that revision with
+
+   ```sh
+   tools/land-dev --expected-dev "$base" --gate "$gate" \
+     --publish-reviewed "$candidate"
+   ```
+
+3. Confirm the candidate is on remote `dev`. If `dev` advanced before the
+   push, integrate, review the delta and repeat from the new base. Reuse
+   valid proof. Never force-push `dev` or `main`. A requested
+   [release](../../releasing.md) alone advances `main`.
+
+### Requested draft PR
 
 For a requested draft PR review stop, push the workspace branch to the same-named
 remote branch and use `dev` as the base:
