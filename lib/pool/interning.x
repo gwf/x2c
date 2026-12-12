@@ -28,7 +28,7 @@ $map.grouped.storage.family(
   _record_hash, _remember_hash, 0, 1, 0);
 
 /** Finds an existing nonempty String from borrowed NUL-free bytes and their
-    x2c_hash_bytes content hash, searching inner and its ancestors.
+    x2c_hash_text content hash, searching inner and its ancestors.
     Returns NULL on a miss and allocates nothing. Native comparisons cannot
     raise, so each acquired pool lock is released directly.
 */

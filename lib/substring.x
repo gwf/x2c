@@ -34,8 +34,8 @@ inline int Substring.len(Substring view) => view.length;
 
 /** Hashes the referenced bytes, independent of their source or offset. */
 inline unsigned Substring.hash(Substring view) => view.length
-  ? x2c_hash_bytes(
-    0, (const char *) view.source + view.offset, (size_t) view.length) : 0;
+  ? x2c_hash_text(
+    (const char *) view.source + view.offset, (size_t) view.length) : 0;
 
 /** Compares contents without materializing either view. */
 inline int Substring.equal(Substring left, Substring right) =>

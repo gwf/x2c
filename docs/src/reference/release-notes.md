@@ -19,6 +19,9 @@ commands, and packages since the previous release.
 - The language server applies incremental edits. New projects include a
   runnable test. The x2cui Lisp view renders component trees and routes
   messages through enclosing blocks.
+- Text of 64 bytes or more hashes faster, up to ten times for long text. Its
+  `String.hash` values change, so a `Map` with such keys can list its entries
+  in a different order.
 - Experimental checkout-only `gpu` renders native and browser WebGPU scenes;
   `gpu/cui` presents x2cui on the same drawable. x2cui also adds `AppMenu`,
   clipboard actions, and frameless Cocoa windows.

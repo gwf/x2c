@@ -229,6 +229,9 @@ Linked providers retain one source hash and their direct dependency hashes.
 Imported functions refer to that provider record. The collector checks the
 dependency graph once per translation process, using its recorded source
 hashes. A changed provider or dependency requires rebuilding its meta code.
+`Compiler.content_hash` computes these stored hashes. It stays separate from
+`String.hash`, because a compiler must reproduce the hashes that the compiler
+which built it stored.
 
 The public `x2c_meta_definition_hashes()` query returns String hashes for
 definitions parsed so far. A compiler-private native query reads their

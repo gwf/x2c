@@ -276,7 +276,7 @@ int String.is_permanent(String str) {
 static inline StringHeader _header(String str) => (StringHeader) str - 1;
 
 static unsigned _hash_n(const char *str, int length) =>
-  x2c_hash_bytes(0, str, (size_t) length);
+  x2c_hash_text(str, (size_t) length);
 
 /* A short `String` probes the whole ancestor chain from borrowed bytes before
    anything is allocated, and a miss is installed in `pool`. A long one is

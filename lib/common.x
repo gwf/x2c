@@ -484,6 +484,35 @@ inline unsigned x2c_hash_bytes(
   return x2c_hash_word(mixed);
 }
 
+/** Hashes the content of a `String` or `Substring`.
+    Text under 64 bytes has its `x2c_hash_bytes` hash. Longer text is read 32
+    bytes at a time in four independent lanes, which a processor runs side by
+    side. Each lane takes one word with the round of XXH64, and
+    `x2c_hash_bytes` then hashes the bytes that remain.
+*/
+unsigned x2c_hash_text(const void *text, size_t width) {
+  if (width < 64) return x2c_hash_bytes(0, text, width);
+  const unsigned char *bytes = text;
+  unsigned long mixed = x2c_mix64((unsigned long) width);
+  unsigned long lanes[4] = {
+    mixed, mixed + 0x9e3779b185ebca87ul,
+    mixed + 0xc2b2ae3d27d4eb4ful, mixed - 0x9e3779b185ebca87ul
+  };
+  for (; width >= sizeof lanes; width -= sizeof lanes, bytes += sizeof lanes)
+    for (int i = 0; i < 4; i++) {
+      unsigned long word;
+      memcpy(&word, bytes + i * sizeof word, sizeof word);
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+      word = __builtin_bswap64(word);
+#endif
+      word = lanes[i] + word * 0xc2b2ae3d27d4eb4ful;
+      lanes[i] = (word << 31 | word >> 33) * 0x9e3779b185ebca87ul;
+    }
+  mixed = lanes[0];
+  for (int i = 1; i < 4; i++) mixed = x2c_mix64(mixed) ^ lanes[i];
+  return x2c_hash_bytes(x2c_mix64(mixed), bytes, width);
+}
+
 /** Narrows a mixed word to the nonzero 32-bit hash the tables expect.
     The root Pool index reserves zero for an empty slot, so it maps to all
     ones; grouped Map storage marks occupancy in control bytes instead.
