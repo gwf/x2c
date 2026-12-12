@@ -374,7 +374,10 @@ static Buffer _write_char(Buffer buf, char value) {
   if (buf == NULL) raise %(bad-arg (operation "Buffer.write_char"));
   if (!value)
     raise %(bad-arg (operation "Buffer.write_char") (value 0));
-  buf.content.append(&value, 1);
+  Block content = buf.content;
+  if (content.length < content.cap)
+    ((char *) content.bytes)[content.length++] = value;
+  else content.append(&value, 1);
   _advance(buf, value, 1);
   return buf;
 }
