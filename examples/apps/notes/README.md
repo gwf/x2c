@@ -61,6 +61,10 @@ Invalid note fields return status 422 with `{"error":"reason"}`. Malformed
 JSON or an invalid search pattern returns status 400. A missing note returns
 status 404.
 
+The server writes its stderr access log in batches of 64 records. An error
+log event flushes pending records immediately. A graceful shutdown writes the final
+partial batch.
+
 ## Source and checks
 
 [notes.x](notes.x) contains the request handlers, validation, and database

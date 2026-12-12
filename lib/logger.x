@@ -91,7 +91,7 @@ static struct Logger {
 };
 
 static typedef struct LogTextSink {
-  File file, Block scratch, int color, flush_each, depth;
+  File file, Block scratch, batch, int color, batch_size, pending, depth;
 } *LogTextSink;
 
 static typedef struct LogMemorySink {
@@ -267,6 +267,22 @@ synchronized
 LogSink Logger.add_file_sink(Logger logger, File file) {
   if (!logger) raise %(bad-arg (operation "Logger.add_file_sink"));
   return _add_text_sink(logger, file, 0, 0);
+}
+
+/** Adds a text sink that writes and flushes every `records` events.
+    An error or fatal event flushes the batch including that event. Explicit
+    flush, sink removal, and logger shutdown or destruction drain a partial
+    batch. Between flushes, records remain in memory.
+    Borrows `file` until the sink is removed. Uses color for an interactive
+    stderr. A NULL file returns NULL.
+    Raises: `<bad-arg>` for a NULL logger or fewer than one record.
+*/
+synchronized
+LogSink Logger.add_batched_file_sink(Logger logger, File file, int records) {
+  if (!logger || records < 1)
+    raise %(bad-arg (operation "Logger.add_batched_file_sink"));
+  int color = file == stderr && isatty(fileno(stderr));
+  return _add_text_sink(logger, file, color, records);
 }
 
 /* memory sinks
@@ -607,7 +623,7 @@ static void _retire_sink(LogSink sink) {
 }
 
 static LogSink _add_text_sink(
-  Logger logger, File file, int color, int flush_each) {
+  Logger logger, File file, int color, int batch_size) {
   if (!file) return NULL;
   LogTextSink context = Scope.calloc_in(
     &logger.storage, 1, sizeof(struct LogTextSink));
@@ -616,9 +632,10 @@ static LogSink _add_text_sink(
   defer if (!handed_off) _destroy_text(data);
   context.file = file;
   context.color = color;
-  context.flush_each = flush_each;
+  context.batch_size = batch_size;
   auto (&logger.storage) {
     context.scratch = Block.new(sizeof(Buffer));
+    if (batch_size > 1) context.batch = Block.new(1);
   }
   handed_off = 1;
   return _new_sink(logger, _emit_text, _flush_text, data, _destroy_text);
@@ -632,8 +649,14 @@ static void _emit_text(Logger logger, const LogEvent *event, Var data) {
   Buffer out = buffers[context.depth].clear();
   with (context.depth = context.depth + 1) {
     _render_text(out, event, context.color);
-    context.file.write(out.content.bytes, 1, out.content.length);
-    if (context.flush_each) fflush(context.file);
+    if (context.batch != NULL) {
+      context.batch.append(out.content.bytes, out.content.length);
+      if (++context.pending == context.batch_size || event.level == <error>)
+        _flush_text(logger, data);
+    } else {
+      context.file.write(out.content.bytes, 1, out.content.length);
+      if (context.batch_size == 1) fflush(context.file);
+    }
   }
 }
 
@@ -650,13 +673,20 @@ static void _add_scratch(Logger logger, LogTextSink context) {
 
 static void _flush_text(Logger logger, Var data) {
   LogTextSink context = data;
-  if (context && context.file) fflush(context.file);
+  if (!context || !context.file) return;
+  if (context.pending) {
+    context.file.write(context.batch.bytes, 1, context.batch.length);
+    context.batch.clear();
+    context.pending = 0;
+  }
+  fflush(context.file);
 }
 
 static void _destroy_text(Var data) {
   LogTextSink context = data;
   if (!context) return;
-  if (context.file) fflush(context.file);
+  _flush_text(NULL, data);
+  if (context.batch != NULL) context.batch.free();
   if (context.scratch != NULL) {
     Buffer *buffers = context.scratch.bytes;
     for (size_t i = 0; i < context.scratch.length; i++) buffers[i].free();

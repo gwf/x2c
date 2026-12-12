@@ -11,9 +11,26 @@ Owned structured event delivery.
 
 | Function | Summary |
 | --- | --- |
+| [`Logger.add_batched_file_sink`](#Logger.add_batched_file_sink) | Adds a text sink that writes and flushes every `records` events. |
 | [`Logger.new`](#Logger.new) | Creates a `Logger` in the active `Scope`, filtering below `min_level`. |
 
 ### `Logger`
+
+<a id="Logger.add_batched_file_sink"></a>
+#### Logger.add_batched_file_sink
+
+`LogSink Logger.add_batched_file_sink(Logger logger, File file, int records)`
+
+Adds a text sink that writes and flushes every `records` events.
+An error or fatal event flushes the batch including that event. Explicit
+flush, sink removal, and logger shutdown or destruction drain a partial
+batch. Between flushes, records remain in memory.
+Borrows `file` until the sink is removed. Uses color for an interactive
+stderr. A NULL file returns NULL.
+
+**Raises:** `<bad-arg>` for a NULL logger or fewer than one record.
+
+Source: `lib/logger.x`
 
 <a id="Logger.new"></a>
 #### Logger.new
