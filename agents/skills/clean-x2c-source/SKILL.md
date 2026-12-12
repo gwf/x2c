@@ -1,13 +1,10 @@
 ---
 name: clean-x2c-source
 description: >-
-  Audit and revise one or more hand-authored x2c source files for consistency
-  with the repository coding style while preserving behavior, public
-  contracts, representation details, and generated-file boundaries. Use for
-  source cleanup, comment compaction, header normalization, readability
-  passes, style migrations, comment audits that find and rank narrating,
-  repetitive, or misplaced comments, or requests to make files under src/ or
-  lib/ conform to agents/x2c-code-standard.md.
+  Audit or fix x2c spelling, comments, headers, layout, and local style
+  without changing behavior. Use for comment audits and local cleanup.
+  Use order-x2c-functions for ordering alone, beautify-x2c-source for
+  function reshaping, or simplify-x2c-source for removing machinery.
 ---
 
 # Clean x2c source
@@ -27,10 +24,11 @@ unclear. Order-only reviews and revisions belong in
 belongs in `beautify-x2c-source`, and structural redesign in
 `simplify-x2c-source`, when authorized.
 
-Optional discovery commands, from the repository root:
+For optional discovery use a current checkout linter. If it needs building,
+check [command effects](../../quick-start.md#command-effects-and-read-only-work)
+before running `make commands`.
 
 ```sh
-make commands
 builds/0/x2c lint --all path/to/file.x
 ```
 
@@ -43,12 +41,14 @@ and `--rule CODE` selects one. Apply LY, ST, EX, CM, and NM from
 ## Audit comments
 
 Apply CM and FI-2 from the standard. Findings start at a comment's first
-line. To rank files for a comment audit, count findings per file:
+line. Select the comment and module-header rule IDs from the second field
+of each diagnostic before counting by path. Check lint errors separately.
 
 ```sh
-builds/0/x2c lint --all $(tools/sources.sh --area src) \
+builds/0/x2c lint --all $(tools/sources.sh --area src | grep -v '^src/linked-meta.x$') \
   $(tools/sources.sh --area lib | grep -v '^lib/x2c.x$') |
-  cut -d: -f1 | sort | uniq -c | sort -rn | head
+  awk -F ': ' '$2 ~ / (CM-[0-9]+|FI-2)$/ { sub(/:[0-9]+$/, "", $1); print $1 }' |
+  sort | uniq -c | sort -rn | head
 ```
 
 For each leading file, read the comment with its code. Apply CM-1 to CM-8,
