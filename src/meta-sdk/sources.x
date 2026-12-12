@@ -47,7 +47,7 @@ String x2c_embed_text(Var requested) {
     fail_embed_path_empty;
   String path = _embed_path(c, source_file, requested_path);
   String text = c.sources ? _embed_source(c, path) : _embed_file(c, path);
-  c.deps.merge_translation_dependency(path, "%08x".printf(text.hash()));
+  c.deps.merge_translation_dependency(path, Compiler.content_hash(text));
   return text;
 }
 

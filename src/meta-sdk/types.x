@@ -155,7 +155,7 @@ Symbol Type.tag_name(String name) {
   String file = active.expander.source_path(active.expander.filename);
   file = active.expander.display_path(file);
   String identity = %"$file:$name";
-  unsigned hash = identity.hash();
+  unsigned hash = x2c_hash_bytes(0, identity, (size_t) identity.len());
   const char *alphabet = "abcdefghijklmnopqrstuvwxyz*+?!-";
   char encoded[9] = { 'c' };
   for (int i = 1; i < 8; i++) {

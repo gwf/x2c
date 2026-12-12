@@ -22,7 +22,7 @@ int Compiler.linked_meta_definitions_current(Compiler c, String path) {
       if (!part.map().try_get(
         %("source-node" (meta-hashes $provider 0)), value)) continue;
       Map hashes = value.list().caddr();
-      return _content_hash(_stored_meta_hashes(hashes)) == definitions;
+      return Compiler.content_hash(_stored_meta_hashes(hashes)) == definitions;
     }
   }
   return 0;
@@ -93,7 +93,7 @@ void Compiler.add_linked_meta_provider_hashes(Compiler c, Map rows) {
     foreach (String name in hashes.keys()) {
       if (!(name in c.project_meta) && !(name in c.meta_calls)) continue;
       proof = proof.append(
-        $(_content_hash(_stored_meta_hashes(hashes))));
+        $(Compiler.content_hash(_stored_meta_hashes(hashes))));
       break;
     }
     rows[provider] = proof;

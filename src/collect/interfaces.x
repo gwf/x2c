@@ -379,7 +379,7 @@ static String _source_hash(Compiler c, String path) {
   if (cached is not void) return cached;
   String text = NULL;
   if (!c.read_source(path, text)) return NULL;
-  String hash = _content_hash(text);
+  String hash = Compiler.content_hash(text);
   _retain(path);
   _retain(hash);
   source_hashes[path] = hash;

@@ -720,7 +720,7 @@ module void _merge_rows(Compiler c, Map globs, Map rows) {
 static String _walked_hash(Compiler c, String target, String canonical) {
   Var walked = _process_cache()[canonical];
   if (walked is void)
-    return _content_hash(_include_text(c, target, canonical));
+    return Compiler.content_hash(_include_text(c, target, canonical));
   return walked.list().cadr();
 }
 
@@ -841,7 +841,7 @@ static int _produces(FileWalk &w) {
    as a unit whose text the prelude already covered, does not replace an
    entry that other units may already have replayed. */
 static void _publish(FileWalk &w) {
-  String hash = _content_hash(w.module ? w.module.own : w.text);
+  String hash = Compiler.content_hash(w.module ? w.module.own : w.text);
   if (w.unit) {
     Map metadata = _cache_map();
     String provider = Compiler.portable_path(w.path);

@@ -30,6 +30,21 @@ static void substring_ranges_and_canonical_strings(void) {
   EXPECT_STR_EQ(String.new_len("ab\0cd", 5), "ab");
 }
 
+/* Text of 64 bytes or more is hashed in lanes of 32 bytes. A view and the
+   String with its content must agree at each length, and each byte counts. */
+static void substring_hash_agrees_with_string_at_lane_boundaries(void) {
+  String source = "abcdefghijklmnopqrstuvwxyz".repeat(8);
+  for (int length = 1; length <= 200; length++) {
+    Substr view = source.substring(3, length);
+    EXPECT_INT_EQ(view.hash(), view.str().hash());
+    EXPECT_TRUE(view.hash() != source.substring(4, length).hash());
+    EXPECT_TRUE(view.hash() != source.substring(3, length + 1).hash());
+  }
+  String text = source.getslice(0, 131, 1);
+  for (int at = 0; at < text.len(); at++)
+    EXPECT_TRUE(text.withindex(at, '-').hash() != text.hash());
+}
+
 static void substring_foreach_borrows_without_allocating(void) {
   String source = " \talpha  beta\ngamma\r\n";
   ScopeStats scope = Scope.stats();
@@ -208,6 +223,7 @@ static void substring_map_lookup_parity(void) {
 
 void substring_suite(void) {
   $test.run(substring_ranges_and_canonical_strings);
+  $test.run(substring_hash_agrees_with_string_at_lane_boundaries);
   $test.run(substring_foreach_borrows_without_allocating);
   $test.run(substring_map_exports_sources_and_grows);
   $test.run(substring_string_map_updates_only_materialize_misses);

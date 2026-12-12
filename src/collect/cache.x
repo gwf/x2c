@@ -103,7 +103,11 @@ module List _entry(Compiler c, String canonical) {
   return _interface_read(c, canonical);
 }
 
-module String _content_hash(String text) => "%08x".printf(text.hash());
+/** The hash a compiler stores for source text. It is not `String.hash`,
+    because the next compiler must compute the value that this one wrote.
+*/
+String Compiler.content_hash(String text) => "%08x".printf(
+  text ? x2c_hash_bytes(0, text, (size_t) text.len()) : 0);
 
 module void _cache_dependencies(Map dependencies, Map additions) {
   foreach ((String path, Var hash) in additions)

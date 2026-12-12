@@ -83,7 +83,7 @@ static void _member(Splice &s, String spelling, Token site) {
     $fail.collect_module_cycle(s.c, site, spelling, resolved);
   if (!s.c.read_source(path, text))
     $fail.collect_module_read(s.c, site, path);
-  s.members[_canonical_path(path)] = _content_hash(text);
+  s.members[_canonical_path(path)] = Compiler.content_hash(text);
   String prefix = s.prefix ? Path.join(s.prefix, spelling) : spelling;
   String relative = _relative_member(s.root, resolved);
   String own = _file_prefix(
