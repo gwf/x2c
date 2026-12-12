@@ -265,7 +265,7 @@ def pool_task(pair):
     return good, bad
 
 
-def pools(count):
+def pools(count, jobs):
     """Calls x2c from worker processes started every way Python offers."""
     import x2c
     import echo
@@ -278,14 +278,14 @@ def pools(count):
     pairs = [(n, n + 1) for n in range(share)]
     for method in methods:
         context = multiprocessing.get_context(method)
-        with context.Pool(4) as pool:
+        with context.Pool(jobs) as pool:
             # The function itself crosses to the workers by pickle.
             sums = pool.starmap_async(
                 echo.add, pairs, chunksize=256).get(timeout=300)
             both = pool.map_async(
                 pool_task, pairs, chunksize=256).get(timeout=300)
         with concurrent.futures.ProcessPoolExecutor(
-                4, mp_context=context) as executor:
+                jobs, mp_context=context) as executor:
             again = list(executor.map(echo.add, *zip(*pairs), chunksize=256,
                                       timeout=300))
             try:
@@ -308,7 +308,7 @@ def main():
     options = _common.arguments()
     total = int(1_040_000 * options.scale)
     in_pools = total // 16
-    workers = 8
+    workers = max(1, options.jobs)
     share = (total - in_pools) // workers
     here = os.path.abspath(__file__)
     scratch = os.path.dirname(os.path.abspath(options.out))
@@ -352,7 +352,7 @@ def main():
         broken += result["notes"]
     _common.note("process pools by each start method")
     try:
-        result = pools(in_pools)
+        result = pools(in_pools, min(4, workers))
         calls += result["calls"]
         tally.update(result["tally"])
         broken += result["notes"]

@@ -17,6 +17,7 @@ def arguments():
     parser.add_argument("--wheel")
     parser.add_argument("--root")
     parser.add_argument("--scale", type=float, default=1.0)
+    parser.add_argument("--jobs", type=int, default=4)
     options = parser.parse_args()
     global _note
     _note = shared(options.out + ".last", NOTE_SIZE)

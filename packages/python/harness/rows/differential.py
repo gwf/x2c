@@ -407,7 +407,7 @@ def main():
               for reason, count in explained.most_common()]
     lines += [f"UNEXPLAINED {item}" for item in unexplained[:12]]
     _common.finish(
-        options.out, not unexplained and options.scale >= 1,
+        options.out, not unexplained,
         f"{cases:,} cases, {sum(explained.values()):,} explained "
         f"disagreements, {len(unexplained)} unexplained", lines,
         {"agreed": dict(agreed), "explained": dict(explained),

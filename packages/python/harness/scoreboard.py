@@ -2,9 +2,9 @@
 """Print the Python front door scoreboard, or run rows that fill it.
 
     scoreboard.py                     print every row from recorded results
-    scoreboard.py run [--scale N] [ROW ...]
+    scoreboard.py run [--scale N] [--jobs N] [ROW ...]
                                       run rows on this machine, then print
-    scoreboard.py linux [--scale N] [ROW ...]
+    scoreboard.py linux [--scale N] [--jobs N] [ROW ...]
                                       run rows in Linux x86-64 containers
 
 A row with no recorded result prints "not run". Each row records one JSON
@@ -15,7 +15,10 @@ virtual environment in a temporary directory, copies the rows and their
 x2c sources there, and runs each row with that environment's Python: no
 row imports anything from this checkout. The census row alone reads the
 checkout, whose sources it counts. `--scale` shrinks every count for a
-trial run; a row is green only at scale 1.
+trial run; a row is green only at scale 1, and a trial never replaces a
+recorded full-scale result. `--jobs` (4 unless given) is
+the most processes a row runs at once, and the CPU limit of each Linux
+container. The speed row needs an otherwise idle machine.
 """
 import json
 import os
@@ -79,7 +82,11 @@ def record(name, where, result, python):
 def cell(result):
     if not result:
         return "not run"
-    return f"{result['status'].upper()}: {result['summary']}"
+    status = result["status"].upper()
+    # A row is green only at scale 1.
+    if status == "GREEN" and "(trial at scale" in result["summary"]:
+        status = "TRIAL PASSED"
+    return f"{status}: {result['summary']}"
 
 
 def show(out=sys.stdout):
@@ -108,19 +115,21 @@ def wheel_for(where):
 
 
 def options(argv):
-    """`(scale, row names)` from `[--scale N] [ROW ...]`."""
-    scale = "1"
-    if argv[:1] == ["--scale"]:
-        scale, argv = argv[1], argv[2:]
+    """`(scale, jobs, row names)` from `[--scale N] [--jobs N] [ROW ...]`."""
+    chosen = {"--scale": "1", "--jobs": "4"}
+    while argv[:1] and argv[0] in chosen and len(argv) > 1:
+        chosen[argv[0]], argv = argv[1], argv[2:]
+    if not chosen["--jobs"].isdigit() or int(chosen["--jobs"]) < 1:
+        sys.exit("--jobs needs a count of 1 or more")
     known = [name for name, _, _ in ROWS]
     for name in argv:
         if name not in known:
             sys.exit(f"unknown row: {name}")
-    return scale, argv or known
+    return chosen["--scale"], chosen["--jobs"], argv or known
 
 
 def run(argv):
-    scale, wanted = options(argv)
+    scale, jobs, wanted = options(argv)
     where = host_platform()
     wheel = wheel_for(where)
     scratch = tempfile.mkdtemp(prefix="x2c-scoreboard-")
@@ -150,7 +159,7 @@ def run(argv):
                 done = subprocess.run(
                     [runner, os.path.join(scratch, "rows", name + ".py"),
                      "--out", out, "--wheel", wheel, "--root", ROOT,
-                     "--scale", scale],
+                     "--scale", scale, "--jobs", jobs],
                     cwd=os.path.join(scratch, "cases"),
                     env=os.environ if name == "install" else env,
                     stdout=errors, stderr=subprocess.STDOUT)
@@ -161,6 +170,12 @@ def run(argv):
                 result = ended_early(done.returncode, out, log)
             if scale != "1" and name not in UNSCALED:
                 result["summary"] += f" (trial at scale {scale})"
+                kept = load(name, where)
+                if kept and "(trial at scale" not in kept["summary"]:
+                    print("    a trial does not replace the recorded "
+                          f"full-scale result; it was {cell(result)}",
+                          file=sys.stderr)
+                    continue
             record(name, where, result, platform.python_version())
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
@@ -191,12 +206,17 @@ CONTAINER = "x2c-linux"
 IMAGES = ("python:3.12-bookworm", "python:3.13-bookworm",
           "python:3.14-bookworm")
 INSIDE = "/work/x2c"
-# `make install` builds every command at once, each with BUILD_JOBS C
-# compilers; more than one apiece has exhausted an 8 GiB container.
-BUILD = ("make build BUILD_JOBS=1 && make runtime-pic BUILD_JOBS=4 && "
-         "make install BUILD_JOBS=1 "
-         f"PREFIX={INSIDE}/packages/python/builds/home && "
-         "python3 packages/python/wheel.py wheel")
+
+
+def build_command(jobs):
+    """Builds the compiler, the PIC runtime, an installation, and the
+    wheel. `make install` builds every command at once, each with
+    BUILD_JOBS C compilers; 16 apiece has exhausted an 8 GiB container."""
+    return (f"make build BUILD_JOBS={jobs} && "
+            f"make runtime-pic BUILD_JOBS={jobs} && "
+            "make install BUILD_JOBS=1 "
+            f"PREFIX={INSIDE}/packages/python/builds/home && "
+            "python3 packages/python/wheel.py wheel")
 
 
 def docker(*arguments, **more):
@@ -204,7 +224,7 @@ def docker(*arguments, **more):
 
 
 def linux(argv):
-    scale, wanted = options(argv)
+    scale, jobs, wanted = options(argv)
     where = "linux-x86_64"
     if not shutil.which("docker"):
         sys.exit("the Linux rows need docker; their cells stay as they are")
@@ -215,6 +235,9 @@ def linux(argv):
                IMAGES[1], "sleep", "infinity", check=True)
     elif state != "true":
         docker("start", CONTAINER, check=True)
+    # An emulated build at full width takes the whole machine.
+    docker("update", "--cpus", jobs, CONTAINER, check=True,
+           stdout=subprocess.DEVNULL)
     # Copy the checkout's tracked and new files; the container keeps its
     # own builds.
     files = subprocess.run(
@@ -236,7 +259,7 @@ def linux(argv):
             sys.exit("could not copy the checkout into the container")
     print("building in the container ...", file=sys.stderr, flush=True)
     built = docker("exec", "-w", INSIDE, CONTAINER, "sh", "-c",
-                   f"({BUILD}) >/tmp/python-build.log 2>&1")
+                   f"({build_command(jobs)}) >/tmp/python-build.log 2>&1")
     if built.returncode:
         docker("exec", CONTAINER, "tail", "-30", "/tmp/python-build.log")
         sys.exit("the Linux build failed; its cells stay as they are")
@@ -249,7 +272,8 @@ def linux(argv):
     if inside:
         ran = docker("exec", "-w", INSIDE, CONTAINER, "python3",
                      "packages/python/harness/scoreboard.py", "run",
-                     "--scale", scale, *inside, stdout=subprocess.DEVNULL)
+                     "--scale", scale, "--jobs", jobs, *inside,
+                     stdout=subprocess.DEVNULL)
         for name in inside:
             copied = docker(
                 "cp", f"{CONTAINER}:{INSIDE}/packages/python/builds/"
@@ -260,10 +284,10 @@ def linux(argv):
                       f"ended with status {ran.returncode}; its cell stays "
                       "as it is", file=sys.stderr)
     if "install" in wanted:
-        linux_install(where, dist, results)
+        linux_install(where, dist, results, jobs)
 
 
-def linux_install(where, dist, results):
+def linux_install(where, dist, results, jobs):
     wheel = os.path.basename(wheel_for(where))
     parts = tempfile.mkdtemp(prefix="install-", dir=results)
     try:
@@ -272,7 +296,7 @@ def linux_install(where, dist, results):
                   flush=True)
             part = os.path.join(parts, image.replace(":", "-") + ".json")
             done = docker(
-                "run", "--rm", "--platform", "linux/amd64",
+                "run", "--rm", "--platform", "linux/amd64", "--cpus", jobs,
                 "-v", f"{dist}:/wheels:ro",
                 "-v", f"{os.path.join(HERE, 'rows')}:/rows:ro",
                 "-v", f"{parts}:/out", image, "python3",

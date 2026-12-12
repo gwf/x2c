@@ -86,8 +86,9 @@ def report(compiler, unit, extra, work):
     # The report is written before any C is compiled, so the C compiler
     # is replaced by a program that does nothing.
     done = subprocess.run(
-        [compiler, "build", "-q", "--kind", "module", "--function-report",
-         target, "--cc", shutil.which("true"), "--build-dir",
+        [compiler, "build", "-q", "-j", "1", "--kind", "module",
+         "--function-report", target, "--cc", shutil.which("true"),
+         "--build-dir",
          os.path.join(work, "build"), "-o", os.path.join(work, "out.so"),
          "--c-system-dir", sysconfig.get_paths()["include"], *extra, unit],
         capture_output=True, text=True)

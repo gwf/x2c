@@ -39,7 +39,18 @@ python3 packages/python/harness/scoreboard.py run --scale 0.02 hostile
 directory and runs each row there. `linux` copies the checkout into a
 container, builds it, runs the rows inside, and runs the install row in a
 fresh container of each CPython image. `--scale` shrinks every count for a
-trial; a row is green only at scale 1.
+trial; a row is green only at scale 1, and a trial never replaces a recorded
+full-scale result.
+
+`--jobs N` (4 unless given) is the most processes a row runs at once and the
+CPU limit of each Linux container. The emulated Linux build is slow and
+takes every CPU it is allowed. Run the speed row on an otherwise idle
+machine; its numbers are wrong under load.
+
+A row whose process ends without a result is red. Its cell gives the exit
+reason, the last case the row recorded, and the end of its output. A
+hostile worker that dies is reported with its signal and the call each of
+its threads had begun.
 
 ## Layout
 
