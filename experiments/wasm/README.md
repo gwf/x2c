@@ -1,8 +1,8 @@
 # Can Wasm replace a compiler helper?
 
-Keep the native paths. Test an optional Wasmtime binding next. The C host
-can repeatedly call a real x2c function without a child process. We have
-yet to measure a round trip from Wasm back into a running compiler.
+Keep the native paths. Native Lisp can call a Wasmtime export through
+`Func.new_context` and retain the old function across a reload. The
+compiler experiment below compares in-process callbacks with helper pipes.
 
 These are opt-in experiments on `codex/wasm-experiments`, based on
 `dev` at `e9b379485`. They do not change the compiler, runtime, build or CI.
@@ -160,12 +160,91 @@ Run `experiments/wasm/reactor.sh --compare` separately. On the tested
 versions it exits 1 after collecting the two standalone failures in
 each memory mode. Both reactor checks should still print -41 and 44.
 
-## Next comparison
+## Wave 2. Native Lisp calling Wasm
 
-Try a scalar Wasm export through [`Func.new_context`](../../lib/func/func.x#L352)
-in native Lisp. Test a retained function across a reload. Then measure a
-guest calling back into the host with realistic compiler queries. Compare
-equal outputs and whole translation times against both native baselines.
-Include startup, copying and error handling. Keep the native process
-boundary until nested calls, failure handling and timeouts have an
-equivalent design.
+The [binding test](binding/README.md) passes a store and an exported
+function to a native adapter through [`Func.new_context`](../../lib/func/func.x#L352).
+Lisp calls version 1, then binds version 2 under the same name. The retained
+version 1 function still advances its own counter. Version 2 raises a
+catchable error on a deliberate trap and succeeds on the next call.
+
+| Median of three processes | Native Func | Wasm Func |
+| --- | ---: | ---: |
+| Mac, final binding test | 64.7 ns/call | 129.0 ns/call |
+| Linux, initial scalar test | 142.0 ns/call | 304.6 ns/call |
+
+Each process checks 200,000 results per path, including values above
+32 bits. The loops use the same direct call site and exclude setup and
+Lisp evaluation. The initial Linux test used Wasmtime's direct instance
+constructor. The final Mac test used its linker to support both guests.
+The small Wasm module took 0.886 ms to prepare on the Mac for version 1
+and 0.304 ms for version 2, including engine creation.
+
+On the Mac the same adapter also called the original x2c Memory64 reactor
+from native Lisp. The test keeps both stores alive explicitly until the
+session ends. It establishes neither automatic ownership of a store by
+an escaping function nor safe concurrent reloading.
+
+## Wave 2. Wasm calling the compiler
+
+The [driver](callbacks/run.py) relinks a private stage zero compiler under
+`/tmp`. It redirects only [`score`](callbacks/score.x). The two native
+variants run the actual project meta function through the helper pipes.
+The [Wasm guest](callbacks/score.wat) asks the live compiler the same
+`Type.is_text` questions through an import. Each question uses the same
+invocation token and compiler as the surrounding translation.
+
+Four calls ask whether `Name` and `Size` are text types. The first call
+asks once per type. Each subsequent call repeats the pair 128 times.
+The driver compares generated C and headers, compiles every output and
+checks the exact stdout. All 24 translations per run passed. Separate
+traces checked the request and answer bytes outside the timing runs.
+
+| Mac, 770 logical queries | Original helper | PR helper | Wasm |
+| --- | ---: | ---: | ---: |
+| Actual compiler queries | 770 | 8 | 770 |
+| Query and answer bytes with framing | 37,730 | 392 | 37,730 |
+| First call including startup | 3.628 ms | 3.632 ms | 1.389 ms |
+| Next three calls together | 7.846 ms | 0.210 ms | 1.473 ms |
+| Whole warm translation | 170.890 ms | 158.040 ms | 157.002 ms |
+
+The medians cover six warm translations, one for each order of the three
+variants. The Mac run used the exact helper from commit `25dd13792`.
+On Linux the initial two-guard change gave the same query counts. The
+three repeated calls took 111.260 ms originally, 2.836 ms with caching
+and 5.644 ms in Wasm. Compare variants within one machine.
+
+With `--pairs 1`, each path sent eight queries in total. On the Mac the
+last three calls took 0.136 ms originally, 0.157 ms with caching and
+0.019 ms in Wasm. Whole translation medians were 155.583 ms, 155.074 ms
+and 152.568 ms, respectively. These short operations have small absolute
+costs. Warm translation times overlap in both workloads.
+
+### What the comparison leaves out
+
+The guest uses hand-written Wasm with 32-bit memory, two pre-encoded
+questions and a fixed offset for the Boolean answer. The host decodes
+each request and serializes each reply. The outer call passes one integer
+each way. The guest has no query cache. Both the guest and native runs
+prepare the native helper executable. Only the native runs start it.
+
+These shortcuts favor the guest on serialization and the cached helper
+on repeated questions. The numbers do not isolate the cost of pipes.
+For an adoption decision, measure a real project meta body with equivalent
+caching, variable-size values and the same failure behavior. Keep the
+native paths until that comparison justifies a change.
+
+### Run the callback comparison
+
+Use the Wasmtime C API prefix and stage zero build from above. The default
+cached baseline uses the temporary two-guard change. To reproduce the PR
+comparison, supply the helper file from the separate fix branch. The
+`git show` command requires the [fix commit](https://github.com/gwf/x2c/commit/25dd137927028f092daf330614756924b97b94d5)
+in the local repository.
+
+```sh
+python3 -B experiments/wasm/callbacks/run.py "$api"
+git show 25dd13792:etc/meta-helper.x >"$d/cached.x"
+python3 -B experiments/wasm/callbacks/run.py "$api" --helper "$d/cached.x"
+python3 -B experiments/wasm/callbacks/run.py "$api" --helper "$d/cached.x" --pairs 1
+```
