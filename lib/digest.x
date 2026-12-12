@@ -101,7 +101,7 @@ static void _absorb(_Sha256 &sha, const unsigned char *bytes, size_t count) {
 }
 
 static void _compress(_Sha256 &sha, const unsigned char *block) {
-  uint32_t w[64], s[8];
+  uint32_t w[64];
   for (int i = 0; i < 16; i++)
     w[i] = (uint32_t) block[4 * i] << 24 | (uint32_t) block[4 * i + 1] << 16 |
            (uint32_t) block[4 * i + 2] << 8 | (uint32_t) block[4 * i + 3];
@@ -110,18 +110,17 @@ static void _compress(_Sha256 &sha, const unsigned char *block) {
            (_rotate(w[i - 15], 7) ^ _rotate(w[i - 15], 18) ^
             w[i - 15] >> 3) +
            (_rotate(w[i - 2], 17) ^ _rotate(w[i - 2], 19) ^ w[i - 2] >> 10);
-  memcpy(s, sha.state, sizeof(s));
+  uint32_t *s = sha.state, a = s[0], b = s[1], c = s[2], d = s[3];
+  uint32_t e = s[4], f = s[5], g = s[6], h = s[7];
   for (int i = 0; i < 64; i++) {
-    uint32_t e = s[4], a = s[0];
-    uint32_t t1 = s[7] + (_rotate(e, 6) ^ _rotate(e, 11) ^ _rotate(e, 25)) +
-                  ((e & s[5]) ^ (~e & s[6])) + _ROUND[i] + w[i];
+    uint32_t t1 = h + (_rotate(e, 6) ^ _rotate(e, 11) ^ _rotate(e, 25)) +
+                  ((e & f) ^ (~e & g)) + _ROUND[i] + w[i];
     uint32_t t2 = (_rotate(a, 2) ^ _rotate(a, 13) ^ _rotate(a, 22)) +
-                  ((a & s[1]) ^ (a & s[2]) ^ (s[1] & s[2]));
-    memmove(s + 1, s, 7 * sizeof(uint32_t));
-    s[4] += t1;
-    s[0] = t1 + t2;
+                  ((a & b) ^ (a & c) ^ (b & c));
+    h = g; g = f; f = e; e = d + t1; d = c; c = b; b = a; a = t1 + t2;
   }
-  for (int i = 0; i < 8; i++) sha.state[i] += s[i];
+  s[0] += a; s[1] += b; s[2] += c; s[3] += d;
+  s[4] += e; s[5] += f; s[6] += g; s[7] += h;
 }
 
 static inline uint32_t _rotate(uint32_t x, int n) =>

@@ -548,18 +548,18 @@ static inline void _check_depth(int depth, unsigned long floor) {
 
 static void _write_value(Writer &w, Var value, int depth) {
   _check_depth(depth, w.floor);
-  if (value.is_null()) w.out.write("null");
-  else if (value is <jsonbool>) w.out.write(value.jsonbool().str());
-  else if (value is <string> || value.is_atom())
-    _write_string(w.out, value.str());
-  else if (value.is_integer()) _write_integer(w.out, value);
-  else if (value.is_floating()) _write_double(w.out, value.floating());
-  else if (value is <array> || value is <list>) _elements(w, value, depth);
-  else if (value is <map>) _members(w, value, depth);
-  else {
-    Symbol tag = value.tag();
-    $error.write.type(tag);
+  if (value.is_null()) { w.out.write("null"); return; }
+  Symbol tag = value.tag();
+  switch (tag) {
+    case <jsonbool>: w.out.write(value.jsonbool().str()); return;
+    case <string>: _write_string(w.out, value); return;
+    case <symbol>: case <lsym>: _write_string(w.out, value.str()); return;
+    case <array>: case <list>: _elements(w, value, depth); return;
+    case <map>: _members(w, value, depth); return;
   }
+  if (value.is_integer()) _write_integer(w.out, value);
+  else if (value.is_floating()) _write_double(w.out, value.floating());
+  else $error.write.type(tag);
 }
 
 static void _elements(Writer &w, Var sequence, int depth) {
@@ -612,6 +612,10 @@ static void _write_string(Buffer out, String text) {
   out.write_char('"');
   for (int at = 0; at < length;) {
     int byte = bytes[at];
+    if (byte >= ' ' && byte < 0x80 && byte != '"' && byte != '\\') {
+      at++;
+      continue;
+    }
     const char *escape = NULL;
     switch (byte) {
       case '"':  escape = "\\\""; break;
