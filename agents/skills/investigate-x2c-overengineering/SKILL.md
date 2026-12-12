@@ -4,14 +4,14 @@ description: >-
   Deeply adjudicate one current x2c src/ or lib/ overengineering candidate by
   tracing its behavior, consumers, ownership, history, and session provenance.
   Use after a bounded audit identifies a specific mechanism. This skill proves
-  or rejects the candidate and records the result; it never removes source.
+  or rejects the candidate. Record the result only when requested.
 ---
 
 # Investigate one x2c overengineering candidate
 
-Resolve one named row from `plans/overengineering-candidates.md` or one exact
-region produced by `find-x2c-overengineering`. Do not broaden the assignment to
-neighboring subsystems or implement a deletion.
+Resolve one named mechanism, a row from `plans/overengineering-candidates.md`,
+or a region selected by `find-x2c-overengineering`. Stay within that scope. Do
+not implement a deletion.
 
 Read [the adjudication checklist](references/adjudication.md). Trace the full
 connected mechanism: producers, consumers, ownership and lifetime, errors,
@@ -34,10 +34,10 @@ Choose exactly one disposition:
 Use `open` for one bounded uncertainty about purpose or retained behavior.
 Apply PR-10 before treating absent in-tree callers as evidence.
 
-Update the candidate row with exact current lines, evidence, the strongest
-counterargument, confidence, and next proof. Add the investigation to the
-originating external run's `report.md`, or create a small adjudication run with
-the discovery script when the original run is unavailable.
+Report the disposition, exact current lines, evidence, strongest
+counterargument, confidence, and next proof. Update the tracked row or
+external report only when the request authorizes that record. If the
+original run is unavailable, give the evidence in the reply.
 
 A `confirmed` result is a recommendation, not authorization. Hand an approved
 removal to `simplify-x2c-source`. Never edit `src/`, `lib/`, generated output,

@@ -5,16 +5,16 @@
     Usage: overengineering scan [--budget N] [--state-root DIR]
            overengineering trace-deletion COMMIT
 
-    `scan` scores every function and private struct or enum the compiler
-    says `src/*.x` and `lib/*.x` define, reads history for a short list, and
-    records a run of at most `--budget` regions not yet attempted at the same
+    `scan` scores authored functions and large private structs and enums
+    in src/ and lib/, reads history for a shortlist, and
+    records a run of at most `--budget` regions not yet reviewed at the same
     source digest. Scores select source for human review; they are not
     findings. `trace-deletion` attributes the parent-side lines a commit
     deleted from `src/` and `lib/` to their last commits.
 */
 #include "system-macros.x"
 #include "json.x"
-#include "../../../../tools/definitions.x"
+#include "datum-reader.x"
 #include <ctype.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -121,20 +121,21 @@ static Map _structure_points(Path x2c, List paths):
     List fields = line.split(": ")
     if fields.len() < 3: continue
     String path = fields.car().string().split(":").car()
-    String kind = fields.cadr(), message = String.join(": ", fields.cddr())
+    String code = fields.cadr().string().split(" ").cadr()
+    String message = String.join(": ", fields.cddr())
     Array names = []
     int weight = 0
-    if kind.endswith("struct-copy"):
+    if code == "struct-copy":
       weight = 2 * atoi(message) + 5 * _number_after(message, "and ")
       names.push(message.split(" in ").last())
-    else if kind.endswith("manual-bookkeeping"):
+    else if code == "manual-bookkeeping":
       weight = atoi(message) / 5 + _number_after(message, "and ") / 5
       names.push(message.split(" in ").last())
-    else if kind.endswith("repeated-routes"):
+    else if code == "repeated-routes":
       weight = 3 * (atoi(message) - 1)
       String group = message.split("tokens: ").last()
       foreach String name in group.split(", "): names.push(name)
-    else if kind.endswith("duplicate-function-body"):
+    else if code == "duplicate-function-body":
       weight = 3 * (atoi(message) - 1)
       names.push(message.split("same body as ").last())
     int award = weight / 2 < 15 ? weight / 2 : 15
@@ -148,8 +149,8 @@ static Map _structure_points(Path x2c, List paths):
    commits, lines last touched by repair-like commits, the share of the most
    common commit, and whether three or more commits landed within a week. */
 static Map _history(String path, int start, int end):
-  String blame = _try_run(%(git blame --line-porcelain "-L$start,$end" HEAD --
-                        $path))
+  List command = %(git blame --line-porcelain "-L$start,$end" -- $path)
+  String blame = _try_run(command)
   Array commits = []
   Map subjects = {}, times = {}, counts = {}
   String current = NULL
@@ -159,6 +160,7 @@ static Map _history(String path, int start, int end):
     if head && head.len() >= 8 && head.len() <= 41 &&
        strspn(head, "0123456789abcdef^") == head.len() && words.len() >= 3:
       current = head.lstrip("^")
+      if strspn(current, "0") == current.len(): continue
       commits.push(current)
       counts[current] = (current in counts ? counts[current].integer() : 0) + 1
     else if current && line.startswith("summary "):
@@ -192,65 +194,75 @@ static Map _history(String path, int start, int end):
           "commit_count": counts.len(), "concentration": (double) most / total,
           "rapid_churn": Json.bool(rapid)}
 
-static Map _region(String path, String symbol, String kind, int start,
-                   int end, int public, String body, int score, Array signals):
-  return {"candidate_id": %"$path:$symbol", "path": path, "symbol": symbol,
-          "kind": kind, "start": start, "end": end, "lines": end - start + 1,
-          "public": Json.bool(public), "production_call_sites": NULL,
-          "test_name_references": NULL, "source_digest": body.sha256(),
-          "score": score, "signals": signals}
+static int _function_score(
+  String body, String key, String name, int lines, Map structure, Array signals):
+  int score = 0
+  int terms = 0
+  foreach String word in machinery_words: terms += _words(body, word)
+  if terms:
+    score += terms + 2 < 12 ? terms + 2 : 12
+    signals.push(%"$terms machinery terms")
+  int writes = _bookkeeping(body)
+  if writes >= 2:
+    score += writes < 10 ? writes : 10
+    signals.push(%"$writes bookkeeping operations")
+  if name.startswith("_") && lines >= 30:
+    score += 3 + lines / 40 < 9 ? 3 + lines / 40 : 9
+    signals.push(%"private $lines-line function")
+  if key in structure:
+    int overlap = structure[key].integer()
+    score += overlap
+    signals.push(%"structure-rule overlap +$overlap")
+  if !signals.len(): signals.push("no mechanical signal")
+  return score
 
-/* Every region of `units`, scored. */
-static Array _regions(List units, Map texts, Map structure):
+/* Use the checkout compiler's frontend to map its definition spans before
+   slicing the authored files. No compiler state escapes the helper. */
+static Job _definitions(Path x2c, List sources):
+  Job job = %($x2c run -q --plain --x-include-dir . --x-include-dir src
+              --c-include-dir builds/0/src
+              agents/skills/find-x2c-overengineering/scripts/regions.x
+              builds/0/commands/identity.x builds/0/libx2c-dev.a -- @sources)
+  return job.options(dir: root, env: {X2C: x2c}).start()
+
+static Array _regions(Job definitions, Map texts, Map structure, Array gaps):
+  String text = definitions.output()
+  unsigned cursor = 0
+  Var rows = void
+  String.read_lisp_form(%"($text)", cursor, rows)
+
+  Map seen = {}
   Array regions = []
-  foreach Unit unit in units:
-    String path = unit["path"], raw = texts[path]
-    foreach Map row in unit["functions"].array():
-      if row["origin"] != <source>: continue
-      List span = row["span"]
-      int from = span.car().int(), to = span.cadr().int()
-      String name = row["display"]
-      String body = String.new_len(raw + from, to - from)
-      int start = row["line"].integer(), end = _line_at(raw, to - 1)
-      int lines = end - start + 1, score = 0
-      Array signals = []
-      int terms = 0
-      foreach String word in machinery_words: terms += _words(body, word)
-      if terms:
-        score += terms + 2 < 12 ? terms + 2 : 12
-        signals.push(%"$terms machinery terms")
-      int writes = _bookkeeping(body)
-      if writes >= 2:
-        score += writes < 10 ? writes : 10
-        signals.push(%"$writes bookkeeping operations")
-      if name.startswith("_") && lines >= 30:
-        score += 3 + lines / 40 < 9 ? 3 + lines / 40 : 9
-        signals.push(%"private $lines-line function")
-      String key = %"$path:$name"
-      int overlap = key in structure ? structure[key].integer() : 0
-      if overlap:
-        score += overlap
-        signals.push(%"structure-rule overlap +$overlap")
-      if !signals.len(): signals.push("no mechanical signal")
-      int public = !row["static"].integer()
-      regions.push(_region(path, name, "function", start, end, public, body,
-                           score, signals))
-    foreach Map row in unit["types"].array():
-      String text = row["text"], kind = row["kind"].str()
-      if !text || !text.startswith("static ") ||
-         kind != "struct" && kind != "enum":
-        continue
-      List span = row["span"]
-      int from = span.car().int(), to = span.cadr().int()
-      String name = row["name"], body = String.new_len(raw + from, to - from)
-      int fields = kind == "struct" ? body.count(";") : body.count(",") + 1
-      if fields < 5: continue
-      int start = _line_at(raw, from), end = _line_at(raw, to - 1)
-      Map region = _region(path, name, kind, start, end, 0, body,
-                           5 + fields < 15 ? 5 + fields : 15,
-                           [%"private $kind with $fields members"])
-      region["production_call_sites"] = _words(raw, name) - 1
-      regions.push(region)
+  foreach List row in rows.list():
+    match row:
+      case %(file ?(String file)):
+        if !(file in texts): texts[file] = root.join(file).read_text()
+      case %(unlocated ?unit ?name ?kind):
+        gaps.push({"unit": unit, "symbol": name, "kind": kind})
+      case %(region ?(String path) ?(String name) ?(String kind) ?public
+             ?(int from) ?(int to) ?(int fields)):
+        String key = %"$path:$name"
+        if key in seen: continue
+        String raw = texts[path]
+        if from < 0 || from >= to || to > raw.len():
+          gaps.push({"path": path, "symbol": name, "kind": kind})
+          continue
+        String body = raw[from:to]
+        int start = _line_at(raw, from), end = _line_at(raw, to - 1)
+        int lines = end - start + 1, score
+        Array signals = []
+        if kind == "function":
+          score = _function_score(body, key, name, lines, structure, signals)
+        else:
+          score = 5 + fields < 15 ? 5 + fields : 15
+          signals.push(%"private $kind with $fields members")
+        seen[key] = 1
+        regions.push({
+          "candidate_id": key, "path": path, "symbol": name, "kind": kind,
+          "start": start, "end": end, "lines": lines, "span": [from, to],
+          "public": Json.bool(public.int()), "production_call_sites": NULL,
+          "test_name_references": NULL, "source_digest": body.sha256(),
+          "score": score, "signals": signals})
   return regions
 
 static List _by_score(Array regions) =>
@@ -288,22 +300,25 @@ static void _enrich(Array regions, Map texts):
       region["score"] = region["score"].integer() + 4
       signals.push("three or more line origins landed within seven days")
 
-/* The regions already attempted, as `candidate_id:digest` keys. */
-static Map _attempted(Path base):
-  Map attempted = {}
-  foreach Path selection in base.join("runs/*/selection.json").glob():
-    Var data = Json.read_file(selection)
-    foreach Map item in data.map()["selected"].array():
-      attempted[%"$(item["candidate_id"]):$(item["source_digest"])"] = 1
-  return attempted
+/* A completed review, even in an older run, covers only that physical
+   definition at the exact reviewed digest. Selection alone proves nothing. */
+static Map _reviewed(Path base):
+  Map reviewed = {}
+  foreach Path log in base.join("runs/*/attempts.jsonl").glob():
+    foreach String line in log.read_text().split_lines():
+      if !line: continue
+      Map item = Json.parse(line)
+      if item["outcome"] in %("candidate" "empty" "refuted"):
+        reviewed[%"$(item["candidate_id"]):$(item["source_digest"])"] = 1
+  return reviewed
 
-/* At most `budget` private regions not yet attempted, each more than 80
+/* At most `budget` private regions not yet reviewed, each more than 80
    lines from the others in its file. */
-static Array _select(List regions, Map attempted, int budget):
+static Array _select(List regions, Map reviewed, int budget):
   Array selected = []
   foreach Map item in regions:
     String key = %"$(item["candidate_id"]):$(item["source_digest"])"
-    if item["public"].truth() || key in attempted: continue
+    if item["public"].truth() || key in reviewed: continue
     int near = 0
     foreach Map prior in selected:
       if prior["path"].str() == item["path"].str() &&
@@ -316,45 +331,40 @@ static Array _select(List regions, Map attempted, int budget):
   return selected
 
 static int _scan(Path x2c, int budget, Path base):
-  Array paths = []
-  foreach String pattern in %("src/*.x" "src/*/*.x" "lib/*.x" "lib/*/*.x"):
-    foreach Path source in root.join(pattern).glob():
-      String path = source
-      path = path[root.len() + 1:]
-      if source.dirname().basename() != "src" &&
-         source.dirname().basename() != "lib" &&
-         source.dirname().basename() != "components" &&
-         source.stem() != source.dirname().basename(): continue
-      if path != "lib/x2c.x": paths.push(path)
-  List sources = paths
+  Array entries = [], gaps = []
+  foreach String area in %("src" "lib"):
+    foreach String file in _run(%(tools/sources.sh --area $area)).split_lines():
+      if file != "src/linked-meta.x" && file != "lib/x2c.x": entries.push(file)
+  List sources = entries.list_free()
   Map texts = {}
-  foreach String path in sources: texts[path] = root.join(path).read_text()
-  Array regions = _regions(Unit.load(x2c, root, sources), texts,
-                           _structure_points(x2c, sources))
+  Job definitions = auto _definitions(x2c, sources)
+  Map structure = _structure_points(x2c, sources)
+  Array regions = _regions(definitions, texts, structure, gaps)
+  List paths = texts.keys().list().sort()
   _enrich(regions, texts)
   List ranked = regions.list().sort_by(%!(Map item) =>
     $(-item["score"].integer(), item["candidate_id"]))
   String digests = ""
-  foreach String path in sources:
+  foreach String path in paths:
     String text = texts[path]
-    digests += %"$path\0$(text.sha256())"
+    digests += %"$path:$(text.sha256())\n"
   String head = _run(%(git rev-parse HEAD)).strip(NULL)
-  Map inventory = {"format_version": 1, "head": head,
-                   "source_digest": digests.sha256(), "paths": sources,
-                   "regions": ranked}
-  Map attempted = _attempted(base)
+  Map inventory = {"format_version": 2, "head": head,
+                   "source_digest": digests.sha256(), "paths": paths,
+                   "unlocated": gaps, "regions": ranked}
+  Map reviewed = _reviewed(base)
   int eligible = 0
   foreach Map item in ranked:
     String key = %"$(item["candidate_id"]):$(item["source_digest"])"
-    if !item["public"].truth() && !(key in attempted): eligible++
-  Array selected = _select(ranked, attempted, budget)
+    if !item["public"].truth() && !(key in reviewed): eligible++
+  Array selected = _select(ranked, reviewed, budget)
   String stamp = _run(%(date -u +%Y%m%dT%H%M%SZ)).strip(NULL)
   Path run = base.join(%"runs/$stamp-$(head[:12])")
   for (int suffix = 2; run.exists(); suffix++):
     run = base.join(%"runs/$stamp-$(head[:12])-$suffix")
   run.make_dirs()
   run.join("inventory.json").write_text(inventory.var().pretty_json() + "\n")
-  Map selection = {"format_version": 1, "budget": budget, "selected": selected,
+  Map selection = {"format_version": 2, "budget": budget, "selected": selected,
                    "eligible_count": eligible}
   run.join("selection.json").write_text(selection.var().pretty_json() + "\n")
   run.join("attempts.jsonl").write_text("")
@@ -366,6 +376,8 @@ static int _scan(Path x2c, int budget, Path base):
 
     Head: `$head`
     Source digest: `$(inventory["source_digest"])`
+
+    Unlocated definitions: $(gaps.len()) (see inventory.json)
 
     ## Selected regions
   ")]
@@ -473,7 +485,7 @@ if budget < 1:
   fputs("--budget must be positive\n", stderr)
   return 2
 if !x2c.exists():
-  fputs("builds/0/x2c is missing; run 'make build' first\n", stderr)
+  fputs("builds/0/x2c is missing; run 'make commands' first\n", stderr)
   return 1
 if !base:
   String common = _run(%(git rev-parse --git-common-dir)).strip(NULL)
