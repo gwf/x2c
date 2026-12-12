@@ -1,0 +1,1108 @@
+{
+  "metric_id": "c2x2c-child-cpu-over-native-c/v1",
+  "status": "complete",
+  "source_commit": "d101348b1b09ea7d3e720a3335cb3146149070d8",
+  "source_sha256": {
+    "tools/c2x2c-benchmark.py": "ee2f4e2b77f5166aef4fba811c9fbd451ee9de646d4287f456803fbae88a5c85",
+    "examples/c2x2c/frequencies.x": "805e186b0916431843772a3d013b693870ed657afa900cd25355c4e8df8940e3",
+    "examples/c2x2c/words-v1.x": "3ba98ac4a016e6567ebdd4a74ddd796cfc8198e6a30e487bd39803eb69b88403",
+    "examples/c2x2c/words-v2.x": "004d6b9ab0604f3f563f42854a3bc386dbb2a626d0b4ac282ee2adf8883b56d1",
+    "examples/c2x2c/words-v3.x": "2e03a1047c121f7ebe00a53ef340394d936f8b922b205af0a1bb922d2a08d303",
+    "examples/c2x2c/words-v4.x": "063d95fde37f605eb220b0171949825205ecc58755da448c2f6203aba1784c68",
+    "examples/c2x2c/words-v5.x": "1971a6790f9efe653772fee189411e5e5ebf2807d1de750597f7f58a4a6bf0e6",
+    "examples/c2x2c/words-v6.x": "91f1f4c14b2068e63e6d82a5b7defec9aa95cdfe00cec098e40575b142f4faeb",
+    "examples/c2x2c/words-v7.x": "49809c85592a7bdd0be894b3505b02fcadc8ad79afc3a79f6aded991eda79214",
+    "examples/c2x2c/words-v8.x": "38eb41eeee8509c3006b8ca7114e50fa6e527caf228d7e772a6470dfafa2450f",
+    "examples/c2x2c/words-v0-aggregate.c": "b9287f7950e8f382e85b2abc8a77e3dc72c15d5a21779b74fbf7a78c90b8ad2b",
+    "examples/c2x2c/words-v0.c": "c321c1f952bce332539f0b751e58d24a210c740a13619823daecaa4fa94d66b9",
+    "examples/c2x2c/bench-directory.sh": "36f41968822c432d7736993e9e11e4a9479c121db899abc839077b247bf2c2a5"
+  },
+  "compiler_sha256": "f3bdf73e49580adc50b1068337dde0ca11d2a4e673473434b65750e43c5feb6c",
+  "runtime_sha256": "f3a7824b8a451ae5c91081672e2d4025a82fd7d5611b8b771aa10c0516ce0f4a",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "cc_version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "inputs": {
+    "file": {
+      "files": 1,
+      "bytes": 390084,
+      "sha256": {
+        "file.txt": "f4293871af399c0f6b9879f00ab8d442cc168511afeb681df660d812e31c2478"
+      }
+    },
+    "directory": {
+      "files": 115,
+      "bytes": 2359489,
+      "sha256": {
+        "directory/SUMMARY.md": "e80272de5a1598db409066e1fbff7ee00bc2c2831082ede5d976615fd32a3c57",
+        "directory/index.md": "b950ca0d41625ffe617cb0c20b5a0a4f02b6bf9e502bba4e8a354a2512787edd",
+        "directory/guide/autodiff.md": "16ada45542b0c8cdc830f8fad2ff4d2b3bd55a04e398404023385c89c0ac1b48",
+        "directory/guide/channels.md": "83291bb00d729a4e6f5b63d0b0b0f9818de8246ddbfd417e43ee2de1335e2ab3",
+        "directory/guide/collections.md": "7fa0654a2214f17ebdc0b501ac46a33becd6b2feaaf468565abe4aba93f0f707",
+        "directory/guide/contexts-and-threads.md": "2a74fe84f5c461ef4a832e8af7365191fde0968a992aa489bef8c30db0fad62a",
+        "directory/guide/deriving-records.md": "0e566fc2c1704476f73c1063812b9de579127c9009e876dc2cce6e44e9d8fefd",
+        "directory/guide/exceptions.md": "25f7e1b064b358adc43caf145446e6192572a7cc1bd590a8b984824c66dd127b",
+        "directory/guide/from-c.md": "03a9567a3bb238696c9fe21c5426099c73882b1c40b36265c739a08f7c10a71e",
+        "directory/guide/generating-code.md": "fecf9112da6ee9c42d756dd1315dbac903d8480fc1bbbf68722e97c7c649da98",
+        "directory/guide/idioms.md": "6f92c3cfaa17519842dd161f7f64188e69fc4a2ab5837a68c08fe3d4116b068b",
+        "directory/guide/indentation.md": "27b31d9fee6ba8efa6012cf8f4b8b100ab8535cc0a6377c99bc2942913df462a",
+        "directory/guide/installation.md": "34991f6d98aa344282732ffee24c4ed587b940127068c0ec108c9ac8ad5257da",
+        "directory/guide/iteration.md": "6916601bf04b5daff2b23d7a7e7245470207552e01c2548210b0a86de3c231fa",
+        "directory/guide/macros.md": "15a8bd494855ec9544843b61b142428fffe804d0eed4fa10abda4a68fc1662fb",
+        "directory/guide/match.md": "a835d8dc6dd618beae75e3369791bf46cb2df033708f0f2d4f79739e768cec4d",
+        "directory/guide/memory.md": "f2b27964b2946e4992047136fc1f21646ff886558a1d3e1ad1a4b6b699d3964b",
+        "directory/guide/meta-functions.md": "22309d41d2a3e40f293d519e088fbb9fcdadc30254a3a9c35fdf06abb447c93c",
+        "directory/guide/native-modules.md": "3f9ced8ef656e53f9cd045bf4d9531bd245afbfe3b507e09f13de0e4b81f8e69",
+        "directory/guide/networking.md": "fff65194f70c1c74c4d7d276e360b5fbee1b776c4a27162838a7777b244e1c33",
+        "directory/guide/packages.md": "d0e877d890e6ea5307064666164116a47dba022fe22c31cbe2649e4f55396037",
+        "directory/guide/protocols.md": "c7f4017d0af1abdd71e25c1af958520e0252edfe8ffc39185a6ff7e04fa45c86",
+        "directory/guide/python.md": "e00f295eef04b89097faa10e3ff08b7d301047d2bbb9d778d4880bbb1c1a5a4f",
+        "directory/guide/regions.md": "f4a9a34dbaf49e76ef959cec27432de8a747388a33b0d4cce2a824cd633814a7",
+        "directory/guide/repl.md": "75b9215e83f5d15a5b75fcde456eb3303b812d995b79a105e0a565ed145d7b97",
+        "directory/guide/scripting.md": "17e9b6ac881f8ccc1f4ed6937a7d77571fc3f396802e5840701dcd5c2c611ab5",
+        "directory/guide/storage-ownership.md": "c24f1e73ddd1747baec375154b835609bb7ba2c572f5e77f52f792721a5a0fcb",
+        "directory/guide/symbols.md": "0b89819075b01595a70b6111b226db456a25e000d5767c7121b6bced259dfcd7",
+        "directory/guide/system-macros.md": "62e054fe272ede4478b9f69d6a151bae38c6b39f8a5d8d3f0ac57e7846a8d1c2",
+        "directory/guide/testing.md": "343da40901ee1cf7e73784e863e7251abb53c03d74d1cdee52a417bd370071b3",
+        "directory/guide/time-random-encodings.md": "72e9705f5e86b70086e69d75e7bd45a8b2da82e74320ea13137a6e0a78b9e40f",
+        "directory/guide/torch.md": "13b455121c3c2372fe6c38da33ed88ef252434900d61b1c0cb5a7c3aad568615",
+        "directory/guide/values.md": "30830a8b18da07378d13e8043f5aa75f7f3af0d40c8dd31ebefe8625e46107af",
+        "directory/guide/wrapping-c-libraries.md": "065223f7485b7a531929dd1e44c6983d25f4a2d236fdce7b53649e1592365af9",
+        "directory/guide/x2c-syntax-map.md": "e1af1db1b9577ce89ee02691c828ae6a74c7e849818e55497cfad0b608dddf70",
+        "directory/guide/x2cui.md": "7a87245efbe8c7b8bc5437453b71a1dde44e2777e0ad423f3dfeea63657d7618",
+        "directory/internals/architecture.md": "97821f7d9c31f45b9d686178bdd4b2b9a0c0f807372913f07d9e82ebeab44c88",
+        "directory/internals/ast-grammar.md": "0b65373a44380932886584ab8db3af7b233585f8f01494f201c2f2ece16df6af",
+        "directory/internals/building.md": "781eec4c614679af6348f681c75e77eebd3ac116037eee5047feb6b51d2fd928",
+        "directory/internals/implementation-map.md": "92ea1f38c18561f852cd7e5b30dca748e0b72eb120ecdaa4c2a9f434855c2638",
+        "directory/internals/reference-lisp.md": "17869519989d5b7dedadc0e21210499d2445147c7f61aa45e64eed0c47a0b392",
+        "directory/internals/compiler-api/index.md": "573b47eee15b646cfea5b8d1ed31e03886e66b47acb916adca9e12a1d1661b92",
+        "directory/library/advanced-topics.md": "8437359188b0ec12ebcbf6cdfeffa06a79d3d984bec81125e4e73559507e2794",
+        "directory/library/index.md": "823693d33c62a518078fb410324be739df58c9f06337cf097067ed743d0918c7",
+        "directory/library/overview.md": "d66ae6c79db2b45092206013d3ddb56a302fb5b769ff4e1810d112e74e01c9cc",
+        "directory/library/modules/args.md": "b80392e908b6840f39c844505d2242609451297a7e7963dc4bb36f46bdd5012a",
+        "directory/library/modules/array.md": "f87dadfe0bef05e2df8d00c08498b2645e0b896329760b3917450b9376d5e3fe",
+        "directory/library/modules/atom.md": "1a19f71e3911a5e45601ace6620c3e67a0ddfd26f5e6a480ceee61681e94f561",
+        "directory/library/modules/block.md": "55fb13f15b6542f013b478cb00abd0ef84e8d58ed019fc9ae90cbfb339c2079d",
+        "directory/library/modules/buffer.md": "f9e6dd0ccf5316a24f13d8f5cf064091cea828bc2d610384b39908846bee1ee7",
+        "directory/library/modules/channel.md": "891f6e8216e1d1d4c7a1d456504eff575dcc5a971ce3811ae09fff958c9cb249",
+        "directory/library/modules/common-types.md": "1e2db5ab8da9c9c165eeb2ab5ccd7e5327db2d026aa2183a2017f54999fd67bd",
+        "directory/library/modules/common.md": "03d64585fd86297de1bf17abd0d38eec23e477ff09e122ae8be5b3f75cc4942c",
+        "directory/library/modules/context.md": "c3ebe7c6ac215ff57568f0564812cca1071b1fb88c89b1cdcc5d464e5dcfc051",
+        "directory/library/modules/derive.md": "2e7e0b912ca84ce742dcda1b66bf62ad739d79349436c1333d22f1b21c551b51",
+        "directory/library/modules/diff.md": "15635de29ec30a4896b6df44c85aff6d22d2d0185f3ab5e8d85e869c104ad66e",
+        "directory/library/modules/digest.md": "20f9105ba0820da81e1e1f50b0d6b27840c6cabfc9bc21442a9c6407d2bce494",
+        "directory/library/modules/dispatch.md": "54cda7218ea430c39946d02270091418f727703baad7b982f4d1f02a84ca0929",
+        "directory/library/modules/encoding.md": "09173cbf90917abc24cbd32bbd1683333bbfc9aaef347a8ef89795160a0e3d39",
+        "directory/library/modules/error.md": "47799f9727d66184412397248732370418e62b7e93be7dede984ed41ac50ddb3",
+        "directory/library/modules/exception.md": "568eb1ac83e116d7ffebc85743bafab41e9d5880aa07a733c5649041b2a645de",
+        "directory/library/modules/ffi.md": "0c228383e8de24211fecef5655f361f975cc60d761f0c173ae7e82f9228b6169",
+        "directory/library/modules/file.md": "0f2bb3c4b14f05f6be1b62198010172113635a45e1902d1f7f7db88aa7f56916",
+        "directory/library/modules/func.md": "7784433bea9369b18496178529c040b153c0330bb1a87f5e91a94d6cda0a76f0",
+        "directory/library/modules/http.md": "d04b5dd4cca82b6e016556bf37d88384c9522a6a19cdea4e0204ec01802f40e8",
+        "directory/library/modules/index.md": "70983115d2baa59cd52b8a930c2cfc465edbd3e8cc81587c6f2a154eb85ef9d5",
+        "directory/library/modules/iter.md": "5b03506f9ae45969dcc55b20aa16551e53cfa462a482726aad9ecab0a033a840",
+        "directory/library/modules/json.md": "4e214e8c8e1df93ef0deeefa5a5a4049e99540ed35b325a4b19330890a4c0899",
+        "directory/library/modules/lib.md": "eecc8ac3b87f2085f1df0339189f7817aaca745a35061dd030cb6d7a5985d29e",
+        "directory/library/modules/lisp-bindings.md": "0ed2e1259f57f85b03253f71cf78f4c1db108eea15595df949e19cb9440154e1",
+        "directory/library/modules/lisp.md": "1b0d417037dfa2319b88e7a78d8abad467936bd9a310bed4b5f65d4e3e81d103",
+        "directory/library/modules/list-selectors.md": "efd86be7b20051f7cc2b425477cfb6811e83a072aa40b8a208405e76be72d16c",
+        "directory/library/modules/list.md": "384785125b37f109a3645633ed30d7951c99ffbb24a360432afe87a2c3518d7d",
+        "directory/library/modules/logger.md": "f4bc1caa8082b20774f2ef51fdca194271fb5fd645976849ef1ba25320692f29",
+        "directory/library/modules/macrovalue.md": "c24841cb076b79d952852bc42d8277306280183d0ffd4bcb8e859ec2efa63e30",
+        "directory/library/modules/map.md": "f28dc3fa70b1027273b4d1ad726ff2e48e14c60d7a865419518d3d8bab2d52f1",
+        "directory/library/modules/match.md": "f68deebb386642609ca5bc6e5dd5d85d6eac4b21c200f0ebcf4e083bd72ba757",
+        "directory/library/modules/meta.md": "045f30cd32a3680ac6471f7f11ffab8d93fe8ec38ffbdd89ffc3590233b24f44",
+        "directory/library/modules/mutex.md": "4e507e894d456fe620ea6de43fa36fb2f36820f5bdbb0801d23144a318262f63",
+        "directory/library/modules/native-module.md": "ad6c24ab484b0c93935ab2783bc8f766a59d1cd88d4d2bdf18f5e471c89dbdfd",
+        "directory/library/modules/net.md": "a6537b0050c4b0b1e332e63cc141e5d3d7f6db68eaf014cf1651c6430df1ceaa",
+        "directory/library/modules/path.md": "9ba7e042eb42a9eceb658ea4595047887cfedc21e1327ded869346bd5d3bf23d",
+        "directory/library/modules/pool.md": "b4b9427475db3069adb6a5f24ae0e7a8ba774de14cffee1a7acc2d98d38e0fda",
+        "directory/library/modules/process.md": "2a23482bfb7d5023cad1ac5198a8f01b727596432824c10cc064cff9fcc3140f",
+        "directory/library/modules/random.md": "d38d7b279c16dac16a4f7352ff8d7a1df2d1618f8e4c2578ca0d539c390ef667",
+        "directory/library/modules/regex.md": "0d1c0ef26490641a740d28c97ffe663e440edcdc71547603ab753d7185d61240",
+        "directory/library/modules/rewrite.md": "030af8ae33609052f2431cefb2bb88bed50c45c7b883437d2492ca21f46c6090",
+        "directory/library/modules/scope.md": "a43227dc106637e1ca95dbaa26b671de48e495fc56154bffbf1e8da35965d2e8",
+        "directory/library/modules/scripting.md": "b606e632375d8b39a6d2115fb48d35e0e22342a3f01e12eed1bb0d4da106c16b",
+        "directory/library/modules/string.md": "650807586e1e46adb44f6bd1846bc06305fad84319248855d4f746f76d338004",
+        "directory/library/modules/substring-map.md": "c6cb16d66d145f23bc2713beddc99a86088101693411380c4b80447c17d19daf",
+        "directory/library/modules/substring.md": "aa4a443e766ebfb1d7d5c2f47cd75c9e877c167c3ee2c26190de25a457c5a644",
+        "directory/library/modules/symbol.md": "fefb551400731b327a21c6b297bcf82ba6bab279ed6c0b617fbfc833ec351ab9",
+        "directory/library/modules/symbolset.md": "b2362949a90e2d8057910b348de7eccf2e5056c2b2dea9eba1d8652d47419376",
+        "directory/library/modules/system-macros.md": "a7019018005e24048285988bdb3aaa41d4329bf5bd657a3a203da0a3ccdff79f",
+        "directory/library/modules/task.md": "bcced8daeaa4be6675211b26b220cb86d6a484ddc7894920972b63d68df82d61",
+        "directory/library/modules/test.md": "70d6bfe2f9d58a2d98cb3641c877b91760df57f941515ab54208c82bde5bd3e9",
+        "directory/library/modules/thread.md": "5442378b2645fa2f05f23ca75b6d0bd7a162eff279eab96d06062875a570940e",
+        "directory/library/modules/time.md": "92adccbaca73e1204e23b2e9c0dea62de1ce1542a8233449168912bb81b348ee",
+        "directory/library/modules/type.md": "ab9083a608ea0438a52a22202c6de504a13408c4df175ae5a8f77b1b964decf9",
+        "directory/library/modules/typed-array.md": "68e72b2d1a6f65c8d0bfbfb52e05920e43e9552f9cdecae7b5f88198c28687b4",
+        "directory/library/modules/typed-list.md": "3b5c99b67ea1b2b3d88ad0f3ed1abdf5e3a192b10f7c9b19038b92d44ebace09",
+        "directory/library/modules/typed-map.md": "1050bdcd6e17ccaa50af1694d0366b01f03f023602e691d873a4d6254b85b9f7",
+        "directory/library/modules/url.md": "42b57a4fbcb540d64c1f2722b81210db936b58c3361c599d7f8c9f10a7fb49bc",
+        "directory/library/modules/var.md": "c77fa9876efb546ec5eaed206af215c491b7ad2b3d25af3146677a31c49e6323",
+        "directory/library/modules/x2c-c-api.md": "306ba8522f33c82c22470b65c7a3e8d7aa179114e7a6b134651e7706258e81c4",
+        "directory/reference/cli.md": "0912e4e5b1434bc20a35c564601521c375e9e29b0e2938a81a55b7d555ec0b90",
+        "directory/reference/language.md": "fafaee763788b959015c96f4336b0d1e31cebe9b8761d5625068a715b0f7e824",
+        "directory/reference/release-notes.md": "f895d678770d5d3c662a9516e95ca6e0b88cf6e80c1f4b5ad7f08933b6279291",
+        "directory/reference/syntax/data.md": "53565b6178c594465f85498e12261a096048dfa0e42a96edf29b9cbe7d8799a8",
+        "directory/reference/syntax/grammar.md": "6dd4606796eb96bef23c1afc046a96f9153ca85d5574283e633bd5e0b49fe1b0",
+        "directory/reference/syntax/index.md": "e4e0041a398082818ef435bb3fae2f8420f04ad63da5c28331dba86d48942b1a",
+        "directory/reference/syntax/lexical-data.md": "bd5bd1061cc24c6b82b5390a80ea9e4b81590eae09beab6950a02fc4931f9ff6",
+        "directory/reference/syntax/lexical.md": "8116eb081268b76ff4b4bd2f6336c0bc4660d5d9673c08ff61eeebebf1237b42",
+        "directory/reference/syntax/x2c.ebnf": "899ed9d75635d376b17396b7efda5a41cc09514af62e60d5e667d007bda75973"
+      }
+    }
+  },
+  "summary": [
+    {
+      "workload": "file",
+      "version": 0,
+      "cpu_s": 0.004745999999999999,
+      "wall_s": 0.006235333974473178,
+      "peak_rss_mib": 2.28125,
+      "cpu_score": 1.0,
+      "wall_ratio": 1.0
+    },
+    {
+      "workload": "file",
+      "version": 1,
+      "cpu_s": 0.005162,
+      "wall_s": 0.006688499939627945,
+      "peak_rss_mib": 3.03125,
+      "cpu_score": 1.087652760219132,
+      "wall_ratio": 1.0726770958877234
+    },
+    {
+      "workload": "file",
+      "version": 2,
+      "cpu_s": 0.00516,
+      "wall_s": 0.006508540944196284,
+      "peak_rss_mib": 3.890625,
+      "cpu_score": 1.0872313527180784,
+      "wall_ratio": 1.0438159320481608
+    },
+    {
+      "workload": "file",
+      "version": 3,
+      "cpu_s": 0.004647,
+      "wall_s": 0.0060432079480960965,
+      "peak_rss_mib": 3.890625,
+      "cpu_score": 0.979140328697851,
+      "wall_ratio": 0.9691875323497304
+    },
+    {
+      "workload": "file",
+      "version": 4,
+      "cpu_s": 0.004586,
+      "wall_s": 0.006047458969987929,
+      "peak_rss_mib": 3.84375,
+      "cpu_score": 0.9662873999157185,
+      "wall_ratio": 0.9698692956537066
+    },
+    {
+      "workload": "file",
+      "version": 5,
+      "cpu_s": 0.004443,
+      "wall_s": 0.005722375004552305,
+      "peak_rss_mib": 3.859375,
+      "cpu_score": 0.936156763590392,
+      "wall_ratio": 0.9177335212482803
+    },
+    {
+      "workload": "file",
+      "version": 6,
+      "cpu_s": 0.005567999999999999,
+      "wall_s": 0.006845000083558261,
+      "peak_rss_mib": 4.484375,
+      "cpu_score": 1.1731984829329962,
+      "wall_ratio": 1.0977760151390437
+    },
+    {
+      "workload": "file",
+      "version": 7,
+      "cpu_s": 0.005452,
+      "wall_s": 0.006799291935749352,
+      "peak_rss_mib": 4.453125,
+      "cpu_score": 1.1487568478718924,
+      "wall_ratio": 1.0904455099895145
+    },
+    {
+      "workload": "file",
+      "version": 8,
+      "cpu_s": 0.0054529999999999995,
+      "wall_s": 0.006741125020198524,
+      "peak_rss_mib": 4.484375,
+      "cpu_score": 1.148967551622419,
+      "wall_ratio": 1.0811169133515546
+    },
+    {
+      "workload": "directory",
+      "version": 0,
+      "cpu_s": 0.031136999999999998,
+      "wall_s": 0.033149083028547466,
+      "peak_rss_mib": 3.71875,
+      "cpu_score": 1.0,
+      "wall_ratio": 1.0
+    },
+    {
+      "workload": "directory",
+      "version": 6,
+      "cpu_s": 0.023985999999999997,
+      "wall_s": 0.02554479194805026,
+      "peak_rss_mib": 12.875,
+      "cpu_score": 0.7703375405466165,
+      "wall_ratio": 0.770603275090641
+    },
+    {
+      "workload": "directory",
+      "version": 7,
+      "cpu_s": 0.029664999999999997,
+      "wall_s": 0.013242957997135818,
+      "peak_rss_mib": 13.4375,
+      "cpu_score": 0.952725053794521,
+      "wall_ratio": 0.399496963030054
+    },
+    {
+      "workload": "directory",
+      "version": 8,
+      "cpu_s": 0.030316,
+      "wall_s": 0.014285041019320488,
+      "peak_rss_mib": 13.5625,
+      "cpu_score": 0.9736326556829495,
+      "wall_ratio": 0.4309332178817265
+    }
+  ],
+  "date": "2026-12-12",
+  "machine": "Apple M4 Max",
+  "samples_per_version": 7,
+  "flags": [
+    "-O2",
+    "-DNDEBUG",
+    "-fsigned-char",
+    "-pthread"
+  ],
+  "corpora": {
+    "file": "site/public/llms-full.txt",
+    "directory": "docs/src"
+  },
+  "note": "Local working-tree snapshot; source hashes identify the measured files. Compilation excluded. Runtime uses the existing builds/0 configuration. Every timed run passed the top-ten oracle; this does not compare all internal counts.",
+  "samples": [
+    {
+      "cpu_s": 0.0046890000000000005,
+      "wall_s": 0.006619082996621728,
+      "peak_rss_mib": 2.28125,
+      "workload": "file",
+      "version": 0,
+      "sample": 1,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005475,
+      "wall_s": 0.006814582971855998,
+      "peak_rss_mib": 3.09375,
+      "workload": "file",
+      "version": 1,
+      "sample": 1,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.00516,
+      "wall_s": 0.006525708013214171,
+      "peak_rss_mib": 3.875,
+      "workload": "file",
+      "version": 2,
+      "sample": 1,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004749,
+      "wall_s": 0.0060432079480960965,
+      "peak_rss_mib": 3.890625,
+      "workload": "file",
+      "version": 3,
+      "sample": 1,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004569,
+      "wall_s": 0.005961791961453855,
+      "peak_rss_mib": 3.84375,
+      "workload": "file",
+      "version": 4,
+      "sample": 1,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004406,
+      "wall_s": 0.005560375051572919,
+      "peak_rss_mib": 3.859375,
+      "workload": "file",
+      "version": 5,
+      "sample": 1,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005625999999999999,
+      "wall_s": 0.006845000083558261,
+      "peak_rss_mib": 4.484375,
+      "workload": "file",
+      "version": 6,
+      "sample": 1,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005549999999999999,
+      "wall_s": 0.007011666079051793,
+      "peak_rss_mib": 4.6875,
+      "workload": "file",
+      "version": 7,
+      "sample": 1,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005731,
+      "wall_s": 0.006958625046536326,
+      "peak_rss_mib": 4.5,
+      "workload": "file",
+      "version": 8,
+      "sample": 1,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.030435,
+      "wall_s": 0.03191154100932181,
+      "peak_rss_mib": 3.765625,
+      "workload": "directory",
+      "version": 0,
+      "sample": 1,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.023228,
+      "wall_s": 0.024711541016586125,
+      "peak_rss_mib": 12.875,
+      "workload": "directory",
+      "version": 6,
+      "sample": 1,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.027832,
+      "wall_s": 0.012476625037379563,
+      "peak_rss_mib": 13.5,
+      "workload": "directory",
+      "version": 7,
+      "sample": 1,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.026448,
+      "wall_s": 0.011913208058103919,
+      "peak_rss_mib": 13.484375,
+      "workload": "directory",
+      "version": 8,
+      "sample": 1,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004815,
+      "wall_s": 0.006235333974473178,
+      "peak_rss_mib": 2.328125,
+      "workload": "file",
+      "version": 0,
+      "sample": 2,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005234999999999999,
+      "wall_s": 0.006334332982078195,
+      "peak_rss_mib": 4.703125,
+      "workload": "file",
+      "version": 8,
+      "sample": 2,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005403,
+      "wall_s": 0.006563249975442886,
+      "peak_rss_mib": 4.4375,
+      "workload": "file",
+      "version": 7,
+      "sample": 2,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005254,
+      "wall_s": 0.006685708067379892,
+      "peak_rss_mib": 4.46875,
+      "workload": "file",
+      "version": 6,
+      "sample": 2,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004307999999999999,
+      "wall_s": 0.005722375004552305,
+      "peak_rss_mib": 3.84375,
+      "workload": "file",
+      "version": 5,
+      "sample": 2,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004219,
+      "wall_s": 0.005727791925892234,
+      "peak_rss_mib": 3.84375,
+      "workload": "file",
+      "version": 4,
+      "sample": 2,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004326,
+      "wall_s": 0.005279790959320962,
+      "peak_rss_mib": 3.90625,
+      "workload": "file",
+      "version": 3,
+      "sample": 2,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004849,
+      "wall_s": 0.006281333975493908,
+      "peak_rss_mib": 3.890625,
+      "workload": "file",
+      "version": 2,
+      "sample": 2,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.0050279999999999995,
+      "wall_s": 0.0061575829749926925,
+      "peak_rss_mib": 3.03125,
+      "workload": "file",
+      "version": 1,
+      "sample": 2,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.029054,
+      "wall_s": 0.030646709026768804,
+      "peak_rss_mib": 3.515625,
+      "workload": "directory",
+      "version": 0,
+      "sample": 2,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.027909,
+      "wall_s": 0.012677542050369084,
+      "peak_rss_mib": 13.46875,
+      "workload": "directory",
+      "version": 8,
+      "sample": 2,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.029664999999999997,
+      "wall_s": 0.013242957997135818,
+      "peak_rss_mib": 13.453125,
+      "workload": "directory",
+      "version": 7,
+      "sample": 2,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.023828000000000002,
+      "wall_s": 0.02554479194805026,
+      "peak_rss_mib": 12.796875,
+      "workload": "directory",
+      "version": 6,
+      "sample": 2,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005004999999999999,
+      "wall_s": 0.00643437507096678,
+      "peak_rss_mib": 3.921875,
+      "workload": "file",
+      "version": 2,
+      "sample": 3,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004372,
+      "wall_s": 0.00555358303245157,
+      "peak_rss_mib": 3.890625,
+      "workload": "file",
+      "version": 3,
+      "sample": 3,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.003922,
+      "wall_s": 0.005388957913964987,
+      "peak_rss_mib": 3.828125,
+      "workload": "file",
+      "version": 4,
+      "sample": 3,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004443,
+      "wall_s": 0.0056523330276831985,
+      "peak_rss_mib": 3.8125,
+      "workload": "file",
+      "version": 5,
+      "sample": 3,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005076999999999999,
+      "wall_s": 0.006214916007593274,
+      "peak_rss_mib": 4.484375,
+      "workload": "file",
+      "version": 6,
+      "sample": 3,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005131,
+      "wall_s": 0.006549375015310943,
+      "peak_rss_mib": 4.453125,
+      "workload": "file",
+      "version": 7,
+      "sample": 3,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.0051389999999999995,
+      "wall_s": 0.006513500004075468,
+      "peak_rss_mib": 4.484375,
+      "workload": "file",
+      "version": 8,
+      "sample": 3,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004386,
+      "wall_s": 0.005600832984782755,
+      "peak_rss_mib": 2.28125,
+      "workload": "file",
+      "version": 0,
+      "sample": 3,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005214999999999999,
+      "wall_s": 0.00703566602896899,
+      "peak_rss_mib": 3.03125,
+      "workload": "file",
+      "version": 1,
+      "sample": 3,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.027995,
+      "wall_s": 0.012275207904167473,
+      "peak_rss_mib": 13.421875,
+      "workload": "directory",
+      "version": 7,
+      "sample": 3,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.026649,
+      "wall_s": 0.011945915990509093,
+      "peak_rss_mib": 13.484375,
+      "workload": "directory",
+      "version": 8,
+      "sample": 3,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.028346999999999997,
+      "wall_s": 0.030324417049996555,
+      "peak_rss_mib": 3.71875,
+      "workload": "directory",
+      "version": 0,
+      "sample": 3,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.023693,
+      "wall_s": 0.025156165938824415,
+      "peak_rss_mib": 12.90625,
+      "workload": "directory",
+      "version": 6,
+      "sample": 3,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.00535,
+      "wall_s": 0.006920458050444722,
+      "peak_rss_mib": 3.953125,
+      "workload": "file",
+      "version": 2,
+      "sample": 4,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005305,
+      "wall_s": 0.006740791955962777,
+      "peak_rss_mib": 3.109375,
+      "workload": "file",
+      "version": 1,
+      "sample": 4,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004823999999999999,
+      "wall_s": 0.006329291965812445,
+      "peak_rss_mib": 2.28125,
+      "workload": "file",
+      "version": 0,
+      "sample": 4,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005656,
+      "wall_s": 0.00712720793671906,
+      "peak_rss_mib": 4.46875,
+      "workload": "file",
+      "version": 8,
+      "sample": 4,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005452,
+      "wall_s": 0.00681475002784282,
+      "peak_rss_mib": 4.453125,
+      "workload": "file",
+      "version": 7,
+      "sample": 4,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005567999999999999,
+      "wall_s": 0.0076564589980989695,
+      "peak_rss_mib": 4.46875,
+      "workload": "file",
+      "version": 6,
+      "sample": 4,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.0045520000000000005,
+      "wall_s": 0.006228083977475762,
+      "peak_rss_mib": 3.890625,
+      "workload": "file",
+      "version": 5,
+      "sample": 4,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004586,
+      "wall_s": 0.007205083034932613,
+      "peak_rss_mib": 3.84375,
+      "workload": "file",
+      "version": 4,
+      "sample": 4,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004647,
+      "wall_s": 0.006434625014662743,
+      "peak_rss_mib": 3.90625,
+      "workload": "file",
+      "version": 3,
+      "sample": 4,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.03445,
+      "wall_s": 0.019300500047393143,
+      "peak_rss_mib": 13.296875,
+      "workload": "directory",
+      "version": 7,
+      "sample": 4,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.02484,
+      "wall_s": 0.026394334039650857,
+      "peak_rss_mib": 12.921875,
+      "workload": "directory",
+      "version": 6,
+      "sample": 4,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.031814999999999996,
+      "wall_s": 0.03344270901288837,
+      "peak_rss_mib": 3.5625,
+      "workload": "directory",
+      "version": 0,
+      "sample": 4,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.030316,
+      "wall_s": 0.014296666020527482,
+      "peak_rss_mib": 13.65625,
+      "workload": "directory",
+      "version": 8,
+      "sample": 4,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.00464,
+      "wall_s": 0.006222500000149012,
+      "peak_rss_mib": 3.875,
+      "workload": "file",
+      "version": 4,
+      "sample": 5,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004661,
+      "wall_s": 0.006179791991598904,
+      "peak_rss_mib": 3.890625,
+      "workload": "file",
+      "version": 5,
+      "sample": 5,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005920999999999999,
+      "wall_s": 0.007524208049289882,
+      "peak_rss_mib": 4.65625,
+      "workload": "file",
+      "version": 6,
+      "sample": 5,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005542999999999999,
+      "wall_s": 0.006799291935749352,
+      "peak_rss_mib": 4.6875,
+      "workload": "file",
+      "version": 7,
+      "sample": 5,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005575,
+      "wall_s": 0.006977207958698273,
+      "peak_rss_mib": 4.53125,
+      "workload": "file",
+      "version": 8,
+      "sample": 5,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004745999999999999,
+      "wall_s": 0.005838042008690536,
+      "peak_rss_mib": 2.28125,
+      "workload": "file",
+      "version": 0,
+      "sample": 5,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004921,
+      "wall_s": 0.006041709100827575,
+      "peak_rss_mib": 3.015625,
+      "workload": "file",
+      "version": 1,
+      "sample": 5,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.0050539999999999995,
+      "wall_s": 0.006410791072994471,
+      "peak_rss_mib": 3.84375,
+      "workload": "file",
+      "version": 2,
+      "sample": 5,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.00464,
+      "wall_s": 0.005812290939502418,
+      "peak_rss_mib": 3.890625,
+      "workload": "file",
+      "version": 3,
+      "sample": 5,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.031136999999999998,
+      "wall_s": 0.033149083028547466,
+      "peak_rss_mib": 3.765625,
+      "workload": "directory",
+      "version": 0,
+      "sample": 5,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.026621,
+      "wall_s": 0.02881012496072799,
+      "peak_rss_mib": 12.90625,
+      "workload": "directory",
+      "version": 6,
+      "sample": 5,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.034060999999999994,
+      "wall_s": 0.015692041954025626,
+      "peak_rss_mib": 13.4375,
+      "workload": "directory",
+      "version": 7,
+      "sample": 5,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.031257,
+      "wall_s": 0.019582874956540763,
+      "peak_rss_mib": 13.5625,
+      "workload": "directory",
+      "version": 8,
+      "sample": 5,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005012,
+      "wall_s": 0.006808624952100217,
+      "peak_rss_mib": 3.90625,
+      "workload": "file",
+      "version": 4,
+      "sample": 6,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004664,
+      "wall_s": 0.0061023751040920615,
+      "peak_rss_mib": 3.890625,
+      "workload": "file",
+      "version": 3,
+      "sample": 6,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005218,
+      "wall_s": 0.006677167024463415,
+      "peak_rss_mib": 3.90625,
+      "workload": "file",
+      "version": 2,
+      "sample": 6,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005162,
+      "wall_s": 0.006688499939627945,
+      "peak_rss_mib": 3.015625,
+      "workload": "file",
+      "version": 1,
+      "sample": 6,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005082,
+      "wall_s": 0.006446375045925379,
+      "peak_rss_mib": 2.28125,
+      "workload": "file",
+      "version": 0,
+      "sample": 6,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.0054529999999999995,
+      "wall_s": 0.006708499975502491,
+      "peak_rss_mib": 4.484375,
+      "workload": "file",
+      "version": 8,
+      "sample": 6,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005948,
+      "wall_s": 0.007384874974377453,
+      "peak_rss_mib": 4.671875,
+      "workload": "file",
+      "version": 7,
+      "sample": 6,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005563,
+      "wall_s": 0.0069676670245826244,
+      "peak_rss_mib": 4.484375,
+      "workload": "file",
+      "version": 6,
+      "sample": 6,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004705,
+      "wall_s": 0.0061239589704200625,
+      "peak_rss_mib": 3.828125,
+      "workload": "file",
+      "version": 5,
+      "sample": 6,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.032521999999999995,
+      "wall_s": 0.0346419169800356,
+      "peak_rss_mib": 3.5625,
+      "workload": "directory",
+      "version": 0,
+      "sample": 6,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.031528,
+      "wall_s": 0.01459937496110797,
+      "peak_rss_mib": 13.5625,
+      "workload": "directory",
+      "version": 8,
+      "sample": 6,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.029052999999999995,
+      "wall_s": 0.013183541945181787,
+      "peak_rss_mib": 13.4375,
+      "workload": "directory",
+      "version": 7,
+      "sample": 6,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.023985999999999997,
+      "wall_s": 0.025472417008131742,
+      "peak_rss_mib": 12.828125,
+      "workload": "directory",
+      "version": 6,
+      "sample": 6,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005572,
+      "wall_s": 0.006832416984252632,
+      "peak_rss_mib": 4.703125,
+      "workload": "file",
+      "version": 6,
+      "sample": 7,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.00545,
+      "wall_s": 0.006655875011347234,
+      "peak_rss_mib": 4.40625,
+      "workload": "file",
+      "version": 7,
+      "sample": 7,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005320999999999999,
+      "wall_s": 0.006741125020198524,
+      "peak_rss_mib": 4.46875,
+      "workload": "file",
+      "version": 8,
+      "sample": 7,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004639,
+      "wall_s": 0.005778332939371467,
+      "peak_rss_mib": 2.28125,
+      "workload": "file",
+      "version": 0,
+      "sample": 7,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.0049369999999999995,
+      "wall_s": 0.006448457948863506,
+      "peak_rss_mib": 3.140625,
+      "workload": "file",
+      "version": 1,
+      "sample": 7,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.005199,
+      "wall_s": 0.006508540944196284,
+      "peak_rss_mib": 3.875,
+      "workload": "file",
+      "version": 2,
+      "sample": 7,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004873,
+      "wall_s": 0.006240666029043496,
+      "peak_rss_mib": 3.9375,
+      "workload": "file",
+      "version": 3,
+      "sample": 7,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004595,
+      "wall_s": 0.006047458969987929,
+      "peak_rss_mib": 3.84375,
+      "workload": "file",
+      "version": 4,
+      "sample": 7,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.004391,
+      "wall_s": 0.005527124973013997,
+      "peak_rss_mib": 3.875,
+      "workload": "file",
+      "version": 5,
+      "sample": 7,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.033506999999999995,
+      "wall_s": 0.0161532920319587,
+      "peak_rss_mib": 13.4375,
+      "workload": "directory",
+      "version": 7,
+      "sample": 7,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.032306999999999995,
+      "wall_s": 0.014285041019320488,
+      "peak_rss_mib": 13.578125,
+      "workload": "directory",
+      "version": 8,
+      "sample": 7,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.032626999999999996,
+      "wall_s": 0.034515000064857304,
+      "peak_rss_mib": 3.734375,
+      "workload": "directory",
+      "version": 0,
+      "sample": 7,
+      "oracle_top10_match": true
+    },
+    {
+      "cpu_s": 0.025908,
+      "wall_s": 0.027527542086318135,
+      "peak_rss_mib": 12.859375,
+      "workload": "directory",
+      "version": 6,
+      "sample": 7,
+      "oracle_top10_match": true
+    }
+  ]
+}
