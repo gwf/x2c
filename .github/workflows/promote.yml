@@ -1,4 +1,4 @@
-# Gary advances main and creates the annotated tag before dispatch.
+# For a full release, run tools/release-main before dispatch.
 # This workflow never builds compiler/package/site output or modifies branches.
 name: promote verified candidate
 on:

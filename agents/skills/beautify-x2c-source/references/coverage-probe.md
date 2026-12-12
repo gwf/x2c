@@ -7,7 +7,8 @@ attributes clang source-based coverage to `.x` lines. `llvm-cov` reports
 physical lines of the generated C and ignores `#line` markers, so an awk
 program applies the markers.
 
-Run the commands from the repository root after `make build-safe`. The host
+Run this optional workload in an isolated checkout after `make build-safe`.
+It replaces unit-test products and writes coverage data. The host
 C compiler must be clang; on Linux, drop `xcrun`. On a 16-core Mac the build
 takes about 15 seconds, and the workload and attribution about 3 minutes.
 
@@ -35,9 +36,9 @@ that links the instrumented runtime also needs the profile runtime. The
 `cc` wrapper adds it to meta helper links, `BUILD_CFLAGS` adds it to fixture
 program links and puts `builds/9` ahead of stage 0, and `STAGE=9` links the
 unit suites against `builds/9`. `X2C_CACHE_DIR` keeps the instrumented meta
-helpers out of the shared cache. Expect one fixture failure:
-`var-chain-stack` limits the stack to 256 KB, and the instrumented compiler
-overflows it. Removing `unittest/test-all` makes the next unit build relink
+helpers out of the shared cache. An earlier instrumented run exceeded the
+256 KB stack in `var-chain-stack`. Inspect any failures and report the
+missing coverage. Removing `unittest/test-all` makes the next unit build relink
 it against stage 0.
 
 ```sh
@@ -58,8 +59,8 @@ X2C=$x2c FIXTURE_BUILD=$cov/fixtures FIXTURE_TIMEOUT_SECONDS=600 \
 make -C unittest -j"$(getconf _NPROCESSORS_ONLN)" STAGE=9 \
   BUILD="$cov/unittest" BUILD_LDFLAGS='-pthread -fprofile-instr-generate' \
   COMPILER_OBJECTS="$(printf '../builds/9/src/%s.o ' \
-    ast operator-ledger diagnostics report sourceview)" test-all
-(cd unittest && ./test-all)
+    ast operator-ledger diagnostics report)" test-all
+(cd unittest && X2C_SCOPE_ACCOUNTING=1 ./test-all)
 rm -f unittest/test-all
 unset LLVM_PROFILE_FILE X2C_META_CC X2C_CACHE_DIR
 ```

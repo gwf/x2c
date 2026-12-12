@@ -40,11 +40,7 @@ against the authored changes that explain them.
 
 ## Deliver
 
-Follow the root delivery selection: submit a ready PR with focused evidence
-to the shared integrator by default. The integrator owns broad checks and
-publication. Subordinate workers give private handoffs to their orchestrator.
-Review-held PRs and local-only requests retain their boundaries.
-The work is complete when the requested behavior works and the authorized
-delivery is verified. Production promotion and advancement of `main` require
-Gary's separate release authorization. Report whether the result was published,
-submitted, or retained locally, its verification, and any remaining limitation.
+Follow the [delivery selection](../../../AGENTS.md#select-integration-ownership).
+Submit a ready PR with focused evidence by default. Subordinate workers
+return private handoffs. Verify the authorized delivery and report its
+state, the observed behavior, the checks run and any remaining limitation.

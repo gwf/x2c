@@ -1,15 +1,11 @@
 ---
 name: beautify-x2c-source
 description: >-
-  Rewrite one hand-authored x2c source file to the Shape standard in
-  agents/x2c-code-standard.md while keeping its behavior, algorithms,
-  and data structures: split long functions into named steps, make each
-  dispatch action one line, group shared context into records, call existing
-  owners instead of repeating their work, give incidental work one place,
-  rename with the glossary, and put the file in reading order. Use for any
-  request to make a src/ or lib/ file readable at the function and file
-  level. Use clean-x2c-source for comment and spelling cleanup alone, and
-  simplify-x2c-source for removing machinery across files.
+  Reshape functions in one hand-authored x2c file while preserving
+  behavior, algorithms, and data structures. Split long functions into
+  named steps and organize dispatch, naming, and reading order. Use
+  order-x2c-functions for ordering alone, clean-x2c-source for local
+  style, or simplify-x2c-source for removing connected machinery.
 ---
 
 # Beautify x2c source

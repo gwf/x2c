@@ -48,7 +48,7 @@ The compiler-owned `$x2c.callback.adapt` is the strongest current example.
 It produces a typed thunk for a fixed callback boundary while the source
 method remains the behavior owner. See
 `docs/src/reference/language.md` under "Typed callback adapters" and
-`unittest/compiler-fixtures/callback-adapt.x:20`.
+the `callbacks` table in `unittest/compiler-fixtures/callback-adapt.x`.
 
 A private record stored in `Var` is another direct adapter boundary. Define
 the private conversion pair, declare `protocol Var(PrivateRecord);`, and let
@@ -123,8 +123,9 @@ campaign.
 
 Current proven shapes include:
 
-- Uniform method or function families in `lib/logger.x:739-744` and `755-760`
-  and in `lib/common.x:592-601`. Names and types vary; behavior does not.
+- In `lib/logger.x`, `$logger.method` generates the level methods and
+  `$logger.global` generates the global functions. Each family varies the
+  names and level while sharing its delivery path.
 - Private pointer conversion pairs in `lib/iter.x`. The tagged
   form preserves `Var.new` and `Var.pointer`; the raw form preserves the
   direct `p64` store and load used by iterator callbacks.
@@ -133,8 +134,8 @@ Current proven shapes include:
 - Local resource setup in `$match.machine` in `lib/match/match.x` and
   `$match.plan` in `lib/match/cache.x`. The macro hides stack-storage
   mechanics while release and fallback policy stay visible.
-- Test registration in `unittest/test-macros.x:1`. The macro removes a
-  mechanical name-to-registration conversion.
+- Test registration with `$test.run` in `unittest/test-macros.x`. This removes
+  a mechanical name-to-registration conversion.
 - One ledger in `lib/var-tags.x` with mechanical projections in
   `lib/var-ledger.x` and `src/type-ledger.x`. One row supplies the tag
   tables, the decoder table, the `TagId` check, and the compiler's lookups.
@@ -466,7 +467,8 @@ Limits or counterexample: the family does not adopt `protocol Var`. A typed
 list already boxes as `<list>` through the typedef chain, so adopting would
 declare one custom tag per family to gain only bracket indexing,
 which is a linear walk on a cons chain. There is no `long` family, and
-`lib/typed-list.x:14-18` says why: `Var.box_long` allocates a Scope-owned box,
+the opening comment of `lib/typed-list.x` explains why.
+`Var.box_long` allocates a Scope-owned box,
 so a cell outliving that scope would hold a dangling car, and `List.equal`
 compares car bits, so two boxes of one number differ and every `cons` would
 miss the interning table and grow it without bound.
