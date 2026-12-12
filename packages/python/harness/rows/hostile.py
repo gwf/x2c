@@ -39,20 +39,25 @@ class Slot:
     def mark(self, function, arguments):
         self.count += 1
         kinds = ", ".join(type(item).__name__ for item in arguments[:12])
-        text = f"{function.__name__}({kinds})".encode()[:SLOT - 9]
+        self.write(f"{function.__name__}({kinds})")
+
+    def rest(self):
+        """The thread has no call in progress."""
+        self.write("")
+
+    def write(self, text):
         struct.pack_into(f"q{SLOT - 8}s", self.beat, self.at, self.count,
-                         text)
+                         text.encode("ascii", "replace")[:SLOT - 9])
 
 
 def slots(path):
-    """`(calls begun, text)` for each used slot of a beat file."""
-    out = []
+    """`(calls begun, call in progress)` for each slot of a beat file."""
     with open(path, "rb") as source:
         data = source.read()
+    out = []
     for number in range(SLOTS):
         count, text = struct.unpack_from(f"q{SLOT - 8}s", data, number * SLOT)
-        if count:
-            out.append((count, text.split(b"\0")[0].decode()))
+        out.append((count, text.split(b"\0")[0].decode("ascii", "replace")))
     return out
 
 
@@ -209,6 +214,7 @@ def worker(seed, count, beat_path):
     first = Slot(beat, 0)
     for _ in range(single):
         one_call(R, functions, pick, tally, good, first)
+    first.rest()
     # Threads: shared handles, shared callables, and threads that end.
     made = [0]
     lock = threading.Lock()
@@ -219,6 +225,7 @@ def worker(seed, count, beat_path):
         local = Tally()
         for _ in range(share):
             one_call(mine, functions, pick, local, good, slot)
+        slot.rest()
         with lock:
             tally.update(local)
             made[0] += share
@@ -331,9 +338,11 @@ def main():
             begun = slots(beat)
             calls += sum(count for count, _ in begun)
             lines.append(f"DEATH worker seed {1000 + index}: "
-                         f"{_common.exit_reason(status)}")
-            lines += [f"    during its call {count:,}: {text}"
-                      for count, text in begun]
+                         f"{_common.exit_reason(status)} after it began "
+                         f"{sum(count for count, _ in begun):,} calls")
+            lines += [f"    {'first thread' if not number else 'a thread'}"
+                      f" was in its call {count:,}: {text}"
+                      for number, (count, text) in enumerate(begun) if text]
             lines += [f"    output: {line}"
                       for line in _common.tail(log, 4)]
             continue
