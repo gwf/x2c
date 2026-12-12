@@ -1,42 +1,60 @@
 # The Region Model
 
-The region check looks for values that can remain reachable after the region
-that allocated them ends.
+Suppose you allocate a buffer with `xmalloc` inside an `auto` block.
+What happens if you return a pointer to the buffer? Leaving the block
+frees the buffer before the caller can use it. The compiler checks for
+cases like this when it translates your program.
 
 ## The invariant
 
-A value allocated inside a region must not be reachable after that region
-ends. Four kinds of place outlive a region: the function's result, storage
-declared outside the region (an outer local, an object a parameter points
-at, or a static), an object owned by an outer or sibling region, and any
-pointer whose target the compiler cannot identify, including a pointer that
-a called function stores into for the caller.
+A value allocated in a region must not be reachable after that region
+ends.
 
-A region is an `auto` block, a `Scope.open` and `Scope.close` pair, a
-an `auto (&slot)` push, a `Pool.open` bracket, a local with a deferred release, the
-storage of a `Scope` local that `Scope.destroy` ends, or the function's own
-locals and parameters, whose storage ends when the function returns.
-The compiler checks these forms before it lowers them, so a region is the call
-that opens it and the `defer` beside it that closes it.
+An `auto` block is one kind of region. A pair of calls to `Scope.open`
+and `Scope.close` is another. The compiler checks for regions before
+lowering the code, while it can still see the opening call alongside
+the `defer` that closes the region.
 
-For a handle with a release contract, declaration `auto T h = acquire();`
-cleans up the value that `h` holds at block exit. In straight-line code,
-save the value in another local and clear `h` at the same block depth.
-The checker permits returning the saved value if its allocating Scope
-still lives and no other cleanup owns it.
-Initializer `T h = auto acquire();` saves the original value for cleanup,
-so clearing `h` leaves that cleanup armed.
+The checker also tracks scopes selected with `auto (&slot)` and pools
+opened with `Pool.open`. A local with a deferred release forms a region,
+as does the storage a local `Scope` owns until you call `Scope.destroy`.
+The function's own locals and parameters form a region that ends when
+the function returns.
 
-When a branch assigns to an outer binding, the checker keeps both handles
-as possible cleanup targets. A clear in one arm leaves the old handle
-owned on the other path. Strict mode can reject a return of the old handle
-even when both arms clear or replace it, or when the only arm that kept it
-has already returned.
+The checker looks for four ways a reference can outlive its region.
 
-A forward `goto` can skip a clear before its target label. Strict mode can
-reject a return immediately after that clear on the fallthrough path.
-Once the checker reaches all outstanding targets, it recognizes a
-straight-line clear after the label.
+- The function returns the reference.
+- The program saves it in storage declared outside the region, such as
+  an outer local, a static variable, or an object a parameter points to.
+- The program saves it in an object that belongs to an outer or sibling
+  region.
+- The program stores it through a pointer whose target the compiler
+  cannot identify. This includes a store through a pointer you pass to
+  another function.
+
+For a handle with a release contract, the position of `auto` determines
+which value gets released.
+
+- `auto T h = acquire();` releases whatever `h` holds at block exit.
+- `T h = auto acquire();` saves the original handle for release at block
+  exit. Clearing `h` leaves that release in effect.
+
+With the first form, you can save the handle in another local and clear
+`h`. In straight-line code at the same block depth, the checker then
+permits you to return the saved handle if the allocating scope remains
+alive and no other cleanup owns the handle.
+
+A branch complicates the check. Suppose one arm replaces `h`, which you
+declared outside the branch. The checker treats both the old and the new
+handle as possible targets of the cleanup. If one arm clears `h`, the
+other can still leave the old handle in place. In strict mode the compiler
+can reject a return of the old handle even if both arms clear or replace
+it, or if the only arm that kept it has already returned.
+
+A forward `goto` can skip the assignment that clears `h`. Even on the path
+that executes the assignment, strict mode can reject a return immediately
+after it. Once the checker has reached all the outstanding target labels,
+it recognizes a subsequent straight-line assignment that clears `h`.
 
 ## Exemptions
 

@@ -1,8 +1,8 @@
-A word-frequency program has a short job description: read some text, count the words, and print the ten most frequent. In C, that also means choosing storage for the words, growing a hash table, sorting its entries, and releasing everything afterward.
+Which ten words occur most often in a file?
 
-We will start with a working C implementation and rewrite it in eight steps. The first five count one file. The last three add directories, parallel work, and a reusable API.
+Our C program answers that question in 183 lines. By the fifth step of the rewrite, the whole program fits in 42 lines of x2c. Both counts include comments and blank lines.
 
-Here's the direction that we're going:
+Here is the entire counting function from version 5.
 
 ```x2c
 ~#include "substring-map.x"
@@ -16,27 +16,23 @@ static MapSubInt count_words(String filename) {
 }
 ```
 
-This is the core of the word-counting algorithm rewritten in x2c: read a file, remove punctuation, lowercase the text, and count each word. It returns the counts; the rest of the program selects and prints the ten most frequent. By V5, the complete single-file program takes 42 lines, including comments and blank lines, down from the C baseline's 183.
+After stripping out punctuation and converting the text to lowercase, we use each word as a key in a map. A separate function takes the map, picks the ten most frequent words, and prints them.
+
+We'll rewrite the C program in eight steps. The first five take us as far as the function above. In the last three we'll count words across a directory, process files in parallel, and turn the counter into a library.
 
 <h2 id="baseline">V0: Start with a working program</h2>
 
-The baseline reads one file with `getline`. It splits each line into whitespace-separated words, removes punctuation, and lowercases what remains. A chained hash table stores one copied string and an integer count for each distinct word. Finally, the program gathers pointers to all entries, sorts them with `qsort`, prints ten, and frees its storage.
+[The C program](https://github.com/gwf/x2c/blob/main/examples/c2x2c/words-v0.c) reads one line at a time with `getline`. It splits the line at whitespace, removes punctuation from each word, and converts the remaining letters to lowercase. So `don't` and `dont` count as the same word, and `well-known` counts as `wellknown`.
 
-Those 183 lines include two structures and ten helper functions, handling allocation, hashing, table growth, normalization, comparison, errors, and cleanup. [Read the C baseline.](https://github.com/gwf/x2c/blob/main/examples/c2x2c/words-v0.c)
+For each distinct word, we keep a copy of the word and a count in a chained hash table. Each count must fit in an `int`, even when we combine counts from several files. To rank the words, we collect pointers to all the entries in an array, sort it with `qsort`, and print up to ten results.
 
-These are whitespace-delimited words with punctuation removed, not linguistic tokens. `don't` becomes `dont`; `well-known` becomes `wellknown`. Every aggregate count must fit in an `int`.
+The C program defines two structs and ten helper functions. One of those functions does nothing but take the hash table apart.
 
-<h2 id="v1">V1: Stop writing the cleanup walk</h2>
+<h2 id="v1">V1: Free the table in one operation</h2>
 
-In C, allocating the word table also commits us to writing its cleanup: walk every bucket, visit every entry, free each copied word, free each entry, and finally free the buckets. Add another allocation, and we must remember to add its matching cleanup.
+After we print the answer, `free_counts` visits every bucket again. It walks each chain, frees each word and its entry, then frees the bucket array. If a read fails halfway through the file, we have to call `free_counts` on the partial table, too.
 
-**Switch to x2c's replacement allocators, and that bookkeeping is done for us.** `xmalloc` and `xcalloc` record each allocation. `xrealloc` keeps track of a block when it is resized or moved. The runtime can then release the entire group in one operation, without our program walking its data structures to find everything it allocated.
-
-x2c calls that group a **Scope**. If we need the memory released before the program ends, we can bracket the work with `Scope.open()` and `Scope.close()`. The close call releases every allocation still in that group. Writing `auto { ... }` is the block form of that same open-and-close pair: it opens the group on entry and closes it automatically when execution leaves the block, including on an early return or error.
-
-V1 uses the default group, which the runtime cleans up at shutdown, so it does not even need those two calls.
-
-The allocation sites remain familiar:
+Since we finish with the words and the table at the same time, we can put all those allocations in one **Scope** and release them together. Here's how we allocate an entry and copy its word in V1.
 
 <!-- ignore: excerpt from examples/c2x2c/words-v1.x; it needs that program's declarations. -->
 ```x2c,ignore
@@ -44,18 +40,24 @@ Entry *entry = xcalloc(1, sizeof(*entry));
 entry.word = xmemdup(word, strlen(word) + 1);
 ```
 
-That is why we can delete `free_counts`, the function that walked and freed the table. We can also delete the separate cleanup for the sorting array. The table, copied words, and sorting array are all recorded already. We still use `xfree` to release an obsolete bucket array early when the table grows; the runtime removes that allocation from its records.
+The runtime records each allocation we make with `xcalloc`, `xmemdup`, or `xmalloc` in the active scope. If `xrealloc` resizes or moves a block, the runtime updates that record.
 
-C library allocations are still C library allocations. `getline` allocates its own buffer, so we keep its native `free`, but put it beside the declaration instead of at the far end of the function:
+V1 uses the default scope. At shutdown the runtime frees the table, the words, and the array we used for sorting. We can delete `free_counts` and the separate call to free the sorting array.
+
+We still call `xfree` when the table grows. That releases the old bucket array immediately and removes it from the scope.
+
+In a longer-running program, we might want to release all the counts before we start the next file. We could open a scope with `Scope.open()` and close it with `Scope.close()`. The shorter spelling, `auto { ... }`, also closes the scope if we leave the block early with a return or an error.
+
+We still need the C library's `free` for the buffer that `getline` allocates. In V1 we put the call right beside the declaration.
 
 ```x2c
 char *line = NULL;
 defer free(line);
 ```
 
-`defer` runs that cleanup when the function leaves. The resource and the promise to release it now appear together.
+`defer` runs `free(line)` when we leave the block. By then `getline` may have resized the buffer several times. We free whatever pointer `line` holds at the end.
 
-The hash table and counting algorithm have not changed. The program drops from **183 to 143 lines**, because it no longer has to remember and free its own allocation graph. The total reduction also includes smaller changes to declarations, error reporting, and the allocation wrapper. Allocation failures already raise an error, so a local wrapper that checks every allocation is unnecessary.
+V1 uses the same hash table and counting algorithm as V0. The program has gone from **183 lines to 143**. Some of the savings come from simpler declarations and error reporting. We also dropped our allocation wrapper because the x2c allocators already raise an error on failure.
 
 <h2 id="v2">V2: Read once, borrow the words</h2>
 

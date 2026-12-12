@@ -1,28 +1,23 @@
 # Scopes and Lifetime
 
-x2c has no garbage collector and no reference counting. As in C, you
-decide when each allocation is freed. x2c storage is of three kinds:
+If you build a table of word counts, you may allocate a little memory for
+each distinct word. When you finish with the table, you can free all that
+memory at once. In x2c you do this by grouping the allocations in a *scope*.
 
-- Small values stored inside a `Var` allocate nothing.
-- Canonical `String` and `List` values belong to an interning pool. By
-  default they last until the process exits.
-- Mutable storage belongs to a *scope*. A scope frees its allocations
-  together.
-
-A *region* is a stretch of code whose allocations end together, such as an
-`auto` block; [The Region Model](regions.md) lists every form. The [system
-macros](system-macros.md) provide `auto` for an open region, `auto (pointer)`
-for a temporary destination, and initializer `auto` for an explicitly owned
-local. Classes can also supply early `free` operations. The [standard library
-overview](../library/overview.md) links to the detailed API reference.
+As in C, you decide when to free the memory. x2c uses neither garbage
+collection nor reference counting.
 
 ## Where each value is stored
 
-A `Var` is eight bytes. Integers that fit, doubles, pointers, `Symbol`s,
-`Null`, and `void` are stored in those bytes and allocate nothing. The wide
-scalars do not fit alongside a tag: `long`, `unsigned long`, `long long`,
-`unsigned long long`, and `long double`. Those go in an immutable box
-allocated in the active scope, and the `Var` holds its address:
+A `Var` takes eight bytes, including a tag that identifies the type of
+value it holds. Most values fit in those eight bytes. Storing a small
+integer, a `double`, a pointer, a `Symbol`, `Null`, or `void` in a `Var`
+requires no allocation.
+
+Five scalar types need more room than the tag leaves available. They are
+`long`, `unsigned long`, `long long`, `unsigned long long`, and `long double`.
+For these types, the runtime allocates an immutable *box* in the active
+scope, puts the value in the box, and stores its address in the `Var`.
 
 ```x2c
 Var small = 42;
@@ -31,29 +26,33 @@ Var boxed = huge;
 printf("%ld %ld\n", small.integer(), boxed.integer());
 ```
 
-Both `Var`s are eight bytes; only the second one allocated. A boxed `Var`
-is valid while the scope that allocated the box is alive. See
-[Values and Var](values.md) for the encoding itself.
+Both `small` and `boxed` take eight bytes. A copy of `small` contains 42.
+A copy of `boxed` points to the same box as the original. Once you close
+the scope that owns the box, you can no longer use either pointer.
+See [Values and Var](values.md) for details of the encoding.
 
-A non-empty `String` and every `List` cell built by `cons` are interned:
-equal content becomes one canonical pointer. An interning pool holds these
-values. By default they stay valid for the rest of the process.
-You do not free them, and you do not keep a scope alive to hold them. A
-canonical `List` does not extend the lifetime of a mutable object stored
-inside it. The
-`Pool` calls described below give temporary `String` and `List` structure a
-shorter lifetime.
+Nonempty `String` values and `List` cells made with `cons` live in an
+*interning pool*. Within a pool, equal values share a single pointer.
+By default, the pool lasts until the process exits. You can close a scope
+and keep using a string you created while that scope was open. You never
+free the string yourself.
 
-All other storage is mutable and belongs to a scope: `Block`, `Array`,
-`Map`, `Buffer`, wide `Var` boxes, and anything you request with
-`Scope.malloc`, `Scope.calloc`, or `Scope.memdup`.
+A list can outlive its elements. For example, if you put an `Array` in a
+list and close the scope that owns the array, the list cell survives
+but the array does not. You can also give the
+cells and strings themselves a shorter lifetime with the `Pool` operations
+described below.
+
+A scope owns the storage for mutable objects such as `Block`, `Array`,
+`Map`, and `Buffer`. It also owns the boxes for wide scalars and the
+memory you allocate with `Scope.malloc`, `Scope.calloc`, or `Scope.memdup`.
 
 ## A scope is a group of allocations
 
-The public C-style names `xmalloc`, `xcalloc`, `xrealloc`, `xfree`, and
-`xmemdup` alias `Scope.malloc`, `Scope.calloc`, `Scope.realloc`, `Scope.free`,
-and `Scope.memdup`. They have the same signatures, error behavior, and
-compile-time availability. They are available through the standard prelude:
+The standard prelude defines `xmalloc`, `xcalloc`, `xrealloc`, `xfree`, and
+`xmemdup` as aliases for the corresponding `Scope` methods. For example,
+`xrealloc` is another name for `Scope.realloc`. Each alias has the same
+signature, error behavior, and compile-time availability as the method.
 
 ```x2c
 char *word = xmemdup("first", 6);
@@ -63,10 +62,13 @@ puts(word);
 xfree(word);
 ```
 
-New allocations belong to the active scope. A nested open region
-or pushed scope becomes the destination for new allocations. Resizing an
-existing block preserves its owner. Allocations left in a scope are reclaimed
-when that scope ends; the default root ends at thread or process shutdown.
+The active scope owns the copy of `"first"`. Opening a nested region or
+pushing another scope changes where new allocations go. Resizing `word`
+with `xrealloc` preserves its original owner, even if the block moves.
+
+Here we free `word` as soon as we finish with it. If we omit `xfree`, the
+runtime frees the block when its scope ends. The default root scope ends
+at thread or process shutdown.
 
 `xmalloc(0)` and zero-sized `xcalloc` requests return distinct managed
 pointers. `xmemdup(NULL, size)` and `xmemdup(ptr, 0)` return NULL.
@@ -75,18 +77,14 @@ pointers. `xmemdup(NULL, size)` and `xmemdup(ptr, 0)` return NULL.
 does nothing. Size overflow and allocation failure follow the corresponding
 `Scope` operation's errors.
 
-Keep native allocations with their native allocator. For example, a buffer
-allocated by `getline` must use native `free`. Passing that buffer to `xfree`
-or `xrealloc`, or passing managed memory to native `free` or `realloc`, is
-undefined behavior.
+Use the allocator that owns the memory. For example, `getline` allocates
+its buffer with the C library, so call `free` on that buffer. Passing it
+to `xfree` or `xrealloc` has undefined behavior. The same applies if you
+pass scope-managed memory to C's `free` or `realloc`.
 
-A *scope slot* is a variable of type `Scope`. New allocations go to the
-scope held by the active slot. Each thread starts with one active slot;
-`Scope.push`, described below, selects another. `Scope.open` stores a new
-scope in the active slot, linked to the scope the slot held, and so opens a
-region;
-`Scope.close` frees everything allocated inside it and restores the earlier
-scope. Between them, the allocation calls go into the open region:
+To release temporary storage before the surrounding work finishes, open
+a new scope. The stretch of code between `Scope.open` and `Scope.close`
+is an allocation *region*.
 
 ```x2c
 Scope.open();
@@ -96,21 +94,34 @@ puts(line);
 Scope.close();
 ```
 
-Open regions nest. Each `Scope.open` must be paired with exactly one
-`Scope.close`. Use a nested region to free temporaries before the
-surrounding work finishes.
+Here `Scope.close` frees the buffer and restores the previous scope.
+Regions can nest. Pair each `Scope.open` with exactly one `Scope.close`,
+even if you allocate nothing in between.
 
-The runtime checks each close against the active slot. An empty open
-region closes normally. An extra close, or a close from a different
-pushed slot, raises `<bad-state>` and leaves the open region intact.
-A matching `catch` can handle the error. Without one, the default policy
-aborts the program.
+A *scope slot* is a variable of type `Scope`. Each thread starts with
+one active slot. New allocations go to the scope in that slot.
+`Scope.open` puts a new scope in the slot and links it to the previous
+one. `Scope.close` follows that link to restore the previous scope. You
+can select a different slot with `Scope.push`, as described below.
 
-These calls return managed memory. `Scope.realloc` resizes it and may return
-a different pointer. `Scope.free` frees it before the close. Most storage
-does not need `Scope.free`, because the close frees the whole region. Pass a
-function to `Scope.malloc_finalized` to run it when the allocator reclaims
-the storage. See [attaching a finalizer](#attaching-a-finalizer).
+You must close a region with the same slot active as when you opened it.
+If you close it from another slot or call `Scope.close` once too often,
+the runtime raises `<bad-state>` and leaves any open region intact.
+You can handle the error with a matching `catch`. Otherwise the default
+policy aborts the program.
+
+An `auto` block opens a region and closes it on exit. With `auto (pointer)`
+you can temporarily direct allocations to an existing slot. The [system
+macros](system-macros.md) chapter explains both forms and how to use
+`auto` in a declaration or initializer. [The Region Model](regions.md)
+lists the regions the compiler checks.
+
+You can resize a block with `Scope.realloc`, which may return a different
+pointer, or release it early with `Scope.free`. Some classes also provide
+a `free` method. To run a function when the allocator reclaims a block,
+pass it to `Scope.malloc_finalized`. See [attaching a
+finalizer](#attaching-a-finalizer) and the [standard library
+overview](../library/overview.md) for the API reference.
 
 For storage that must outlive the current region, hold a scope in a variable
 of type `Scope` and allocate into it directly. `Scope.malloc_in`,
