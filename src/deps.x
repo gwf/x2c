@@ -28,12 +28,13 @@ static macro Stmt $report.deps_write(Expr $path, Expr $error) =>
     depfile's parent directory must exist. Disabled dependency output and
     inspection requests return one without writing. Otherwise prerequisites
     are unique and sorted; the target is `request.dep_target` or the generated
-    C and header pair, followed by optional phony rules. A process-specific
-    sibling is written and closed before rename, so handled open, write, close,
-    or rename failures preserve any existing depfile, report to stderr, and
-    return zero. Cleanup attempts to unlink an opened sibling but does not
-    report an unlink failure. Allocation failure transfers through ordinary
-    runtime `Error` handling instead of returning zero.
+    C and header pair, followed by optional phony rules. An unpredictable,
+    exclusively created sibling is written and closed before rename, so
+    handled open, write, close, or rename failures preserve any existing
+    depfile, report to stderr, and return zero. Cleanup attempts to unlink an
+    opened sibling but does not report an unlink failure. Allocation failure
+    transfers through ordinary runtime `Error` handling instead of returning
+    zero.
 */
 int Compiler.write_depfile(
   Compiler compiler, CliRequest request, String input, String output_dir,

@@ -13,6 +13,7 @@
 #include "logger.x"
 #include "path.x"
 #include "process.x"
+#include "random.x"
 #include "report.x"
 #include "sourceview.x"
 
@@ -383,6 +384,12 @@ String Path.identifier_hash(String filename) {
 
 // locked and replaced files
 
+static typedef struct Publication {
+  int directory;
+  Path target;
+  String name, temporary;
+} Publication;
+
 /** Locks the file `p`, creating it, and returns a descriptor that holds the
     lock until it is closed or the process exits. Returns -1 when `wait` is
     zero and another process holds the lock or `p` cannot be opened.
@@ -401,24 +408,71 @@ int Path.lock_file(Path p, int wait) {
 }
 
 /** Replaces each file named in `outputs`, a List of alternating paths and
-    texts. Every text is written and closed in a process-specific sibling of
-    its path before the first rename, so a failed write replaces no
-    destination. The renames then run in order: each destination holds its
-    old contents or its new ones, and a failed rename leaves the earlier
-    destinations replaced.
+    texts. Every text is written and closed in an exclusively created,
+    unpredictable sibling of its path before the first rename, so a failed
+    write replaces no destination. The renames then run in order: each
+    destination holds its old contents or its new ones, and a failed rename
+    leaves the earlier destinations replaced.
     Raises: `<not-found>` or `<io-fail>`, after removing the siblings.
 */
 void Path.publish_files(List outputs) {
-  String suffix = ".tmp.%ld".printf((long) getpid());
-  defer for (List rest = outputs; rest; rest = rest.cddr())
-    Path.remove_file(%"$(rest.car())$suffix");
-  for (List rest = outputs; rest; rest = rest.cddr())
-    Path.write_text(%"$(rest.car())$suffix", rest.cadr());
+  long capacity = outputs.len() / 2;
+  if (!capacity) return;
+  Publication *files = xcalloc(capacity, sizeof(Publication));
+  long count = 0;
+  defer _discard_publications(files, count);
   for (List rest = outputs; rest; rest = rest.cddr()) {
-    String target = rest.car();
-    if (rename(%"$target$suffix", target))
-      File.path_error(<rename>, target, errno);
+    files[count].directory = -1;
+    files[count].target = rest.car();
+    count++;
+    _stage_publication(files[count - 1], rest.cadr());
   }
+  for (long i = 0; i < count; i++)
+    _publish_staged(files[i]);
+}
+
+static void _stage_publication(Publication &file, String text) {
+  Path parent = Path.dirname(file.target);
+  file.directory = open(parent, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+  if (file.directory < 0)
+    File.path_error("Path.publish_files", file.target, errno);
+  file.name = Path.basename(file.target);
+  String temporary = %"$(file.name).tmp.$(Uuid.v4())";
+  int descriptor = openat(
+    file.directory, temporary,
+    O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
+  if (descriptor < 0)
+    File.path_error("Path.publish_files", file.target, errno);
+  file.temporary = temporary;
+  File output = fdopen(descriptor, "w");
+  if (!output) {
+    int error = errno;
+    close(descriptor);
+    File.path_error("Path.publish_files", file.target, error);
+  }
+  defer if (output) output.close();
+  output.write_all(text, text.len());
+  if (output.flush())
+    File.path_error("Path.publish_files", file.target, errno);
+  int closed = output.close();
+  output = NULL;
+  if (closed) File.path_error("Path.publish_files", file.target, errno);
+}
+
+static void _publish_staged(Publication &file) {
+  if (renameat(file.directory, file.temporary, file.directory, file.name))
+    File.path_error(<rename>, file.target, errno);
+  file.temporary = NULL;
+}
+
+static void _discard_publications(Publication *files, long count) {
+  for (long i = 0; i < count; i++) {
+    if (files[i].directory < 0) continue;
+    if (files[i].temporary)
+      unlinkat(files[i].directory, files[i].temporary, 0);
+    close(files[i].directory);
+  }
+  xfree(files);
 }
 
 // driver errors
