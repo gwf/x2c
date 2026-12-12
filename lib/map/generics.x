@@ -189,9 +189,9 @@ macro Unit $map.typed.operations(
     return $zero;
   }
 
-  /** Returns the value selected by bracket indexing.
-      This is the bracket-facing form of `$map.get`, with the same failure
-      behavior. Prefer bracket indexing in ordinary code.
+  /** Returns the value selected by bracket indexing. Bracket reads have the
+      same failure behavior as `$map.get`. Prefer bracket indexing in ordinary
+      code.
   */
   $value $map.getindex($map map, $key key) {
     return map.get(key);
@@ -238,9 +238,8 @@ macro Unit $map.typed.operations(
     map.set_entry(&key, &val);
   }
 
-  /** Stores `val` under `key` and returns `val`.
-      This is the bracket-facing form of `$map.set`, with the same cursor
-      invalidation and failure behavior.
+  /** Stores `val` under `key` and returns `val`. Bracket assignments follow
+      the same rules as `$map.set` for cursor invalidation and failure.
   */
   $value $map.setindex($map map, $key key, $value val) {
     map.set(key, val);
@@ -276,10 +275,11 @@ macro Unit $map.typed.operations(
     return map.copy_entries();
   }
 
-  /** Copies every entry of `other` into `map` and returns the destination.
-      `other` wins conflicts. A null `other` is a no-op; a null destination is
-      replaced by a fresh map. When a supplied destination fails partway,
-      entries already copied remain; a newly created destination is discarded.
+  /** Copies every entry of `other` into `map` and returns the destination. If
+      both maps contain a key, the value from `other` replaces the existing
+      value. A null `other` has no effect. A null destination is replaced with
+      a fresh map. If copying fails, a supplied destination keeps the entries
+      already copied. A newly created destination is discarded on failure.
       Raises: an allocation, size, or invariant cause while inserting.
   */
   $map $map.merge($map map, $map other) {

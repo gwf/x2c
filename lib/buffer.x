@@ -257,10 +257,9 @@ String Buffer.str(Buffer buf) {
   return String.new_len(buf.content.bytes, (int) buf.content.length);
 }
 
-/** Returns `buf.str()` and frees `buf`.
-    `Buffer.str` performs the conversion, so the result is a canonical `String`
-    copied out of the `Buffer`. Its storage is not adopted. `buf` is released
-    on success and when the conversion transfers an `Error`.
+/** Returns `buf.str()` and frees `buf`. `Buffer.str` copies the text into a
+    canonical `String` without taking ownership of the `Buffer` storage. The
+    call frees `buf` whether the conversion succeeds or transfers an `Error`.
     Raises: the same causes as `Buffer.str`.
 */
 String Buffer.str_free(Buffer buf) {

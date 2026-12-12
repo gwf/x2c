@@ -160,10 +160,10 @@ void *Scope.calloc_in(Scope *slot, size_t count, size_t size) {
 }
 
 /** Copies `size` bytes from `ptr` into a new allocation in the active scope.
-    The copy is ordinary scope-owned memory, freed by `Scope.free` or by the
-    close that ends the region. Nothing about the source is remembered, so
-    duplicating a C string means copying its terminator too:
-    `xmemdup(text, strlen(text) + 1)`.
+    The scope owns the copy and reclaims it on close. Use `Scope.free` to
+    release it sooner. The copy retains no information about the source. To
+    duplicate a C string, include the terminator as in `xmemdup(text,
+    strlen(text) + 1)`.
 
     A NULL `ptr` or a zero `size` returns NULL and allocates nothing.
     Raises: `<size-limit>` or `<alloc-fail>` from the underlying allocation.
@@ -174,11 +174,10 @@ meta native void *Scope.memdup(const void *ptr, size_t size) {
   return _memdup_in(_thread().active, ptr, size);
 }
 
-/** Copies `size` bytes from `ptr` into the scope held by `slot`.
-    The slot-targeted form of `Scope.memdup`, with the same NULL-for-nothing
-    rule and the same lazy scope creation as `Scope.malloc_in`. It is the
-    usual way to hand a snapshot of caller data to a scope that outlives the
-    current region.
+/** Copies `size` bytes from `ptr` into the scope held by `slot`. Use this form
+    of `Scope.memdup` when the copy must outlive the current region. An empty
+    slot gets a scope on first allocation, as in `Scope.malloc_in`. A NULL
+    source or zero size returns NULL without allocating.
     Raises: `<bad-arg>` when `slot` is NULL, or `<size-limit>` or
     `<alloc-fail>` from the underlying allocation. A NULL `ptr` or zero
     `size` returns NULL without raising.
@@ -196,10 +195,9 @@ void *Scope.memdup_in(Scope *slot, const void *ptr, size_t size) {
     unlinked from whichever scope owns it now, which after a `Scope.move` may
     not be the active one.
 
-    Shortening a lifetime this way is normal. Freeing anything else, such as a
-    stack address, an interned `String`, or a plain `malloc` result, is
-    undefined, as is freeing the same pointer twice. Nothing diagnoses
-    either.
+    Freeing a pointer twice or passing a pointer from another source is
+    undefined behavior. The runtime diagnoses neither case. Invalid pointers
+    include stack addresses, interned `String`s, and plain `malloc` results.
 
     A NULL `ptr` does nothing.
 */
@@ -299,14 +297,13 @@ void Scope.move_before(void *ptr, void *anchor) {
   _relink(alloc, before.prev, before);
 }
 
-/** Resizes one scope-owned allocation and returns the new pointer.
-    Ownership does not change: the allocation stays with the scope that
-    already held it, even if that is not the active one. Two edge cases follow
-    C's `realloc`: a NULL `ptr` allocates `size` bytes in the active scope, and
-    a `size` of zero frees the allocation and returns NULL. A NULL result is
-    not by itself a failure.
+/** Resizes a scope-owned allocation and returns the new pointer. The original
+    scope retains ownership even if another scope is active. As with C's
+    `realloc`, a NULL `ptr` allocates `size` bytes in the active scope. A
+    `size` of zero frees the allocation and returns NULL, so a NULL result
+    alone does not indicate failure.
 
-    As with C, the old pointer must be treated as dead once a resize succeeds.
+    After a successful resize, stop using the old pointer.
     Raises: `<size-limit>` when the size overflows, or `<alloc-fail>` when
     allocation fails. Before `Error` initialization these failures terminate at
     the error floor.

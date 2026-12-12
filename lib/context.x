@@ -70,19 +70,17 @@ static pthread_once_t context_shutdown_once =
 
 // export
 
-/** Exports `value` into the parent of the current `Context`.
-    Values may belong to an open region of that `Context`; export them
-    while live, before closing their `Scope` or the `Context`.
-    Built-in movable families preserve identity. A custom exact-descriptor
-    exporter defines its returned value, including identity. Export can
-    return a different canonical pointer for an immutable built-in value
-    from the source's private pool. Use the returned value. Inherited or
-    borrowed built-ins are unchanged. `void` exports as `void` because it
-    owns no storage.
+/** Exports `value` into the parent of the current `Context`. You can export
+    values from an open region of that `Context` while they are still live.
+    Export them before closing their `Scope` or the `Context`. Use the returned
+    value. For an immutable built-in value from the private pool, the canonical
+    pointer may change. Movable built-ins keep their identity. Inherited or
+    borrowed built-ins stay unchanged. A custom exporter for an exact
+    descriptor determines the result and its identity. `void` owns no storage
+    and exports as `void`.
 
-    Built-in `Array` and `Map` export restores the container's source ownership
-    if recursive export fails, but nested exports already completed are not
-    rolled back.
+    If recursive export of a built-in `Array` or `Map` fails, the original
+    owner regains the container. Completed nested exports remain in effect.
 
     Raises: `<bad-arg>` for NULL, `<bad-state>` unless `c` is current,
     `<bad-types>` for an unsupported value without a registered exporter, or
@@ -235,9 +233,9 @@ void Context.move_scope(Context c, Scope storage) {
 
 // lifecycle
 
-/** Opens and makes current a `Context` using the active canonical-value pool.
-    Close it before its parent; its `Scope` owns subsequent mutable
-    allocations.
+/** Opens a `Context` that shares the active canonical-value pool. The new
+    `Context` becomes current and its `Scope` owns subsequent mutable
+    allocations. Close it before closing its parent.
 
     Raises: `<alloc-fail>` or `<size-limit>` while constructing nested state.
     Failed construction restores the parent's `Scope`, canonical pool, `Error`,
@@ -245,9 +243,9 @@ void Context.move_scope(Context c, Scope storage) {
 */
 meta native Context Context.open(void) => _open(NULL, 0);
 
-/** Opens and makes current a named `Context` that inherits immutable values.
-    The diagnostic name is copied, and the `Context` must close before its
-    parent.
+/** Opens a named `Context` that inherits immutable values. The new `Context`
+    becomes current and gets a copy of the diagnostic name. Close it before
+    closing its parent.
 
     Raises: `<alloc-fail>` or `<size-limit>` while constructing nested state.
     Failed construction restores the parent's `Scope`, canonical pool, `Error`,
@@ -255,8 +253,9 @@ meta native Context Context.open(void) => _open(NULL, 0);
 */
 Context Context.open_named(const char *name) => _open(name, 0);
 
-/** Opens and makes current a `Context` with a private canonical-value pool.
-    Export surviving immutable values before closing the `Context`.
+/** Opens a `Context` with a private canonical-value pool. The new `Context`
+    becomes current. Before closing it, export any immutable values you need to
+    keep.
 
     Raises: `<alloc-fail>` or `<size-limit>` while constructing nested state.
     Failed construction restores the parent's `Scope`, canonical pool, `Error`,
@@ -264,9 +263,9 @@ Context Context.open_named(const char *name) => _open(name, 0);
 */
 Context Context.open_isolated(void) => _open(NULL, 1);
 
-/** Opens and makes current a named `Context` with a private canonical pool.
-    The diagnostic name is copied; export survivors before closing the
-    `Context`.
+/** Opens a named `Context` with a private canonical pool. The new `Context`
+    becomes current and gets a copy of the diagnostic name. Before closing it,
+    export any values you need to keep.
 
     Raises: `<alloc-fail>` or `<size-limit>` while constructing nested state.
     Failed construction restores the parent's `Scope`, canonical pool, `Error`,
@@ -296,10 +295,9 @@ void Context.initialize(void) {
     "Context: could not register shutdown");
 }
 
-/** Closes the current `Context`, reclaims unexported state, and restores
-    parent.
-    The `Context` must be current; all pointers into its remaining `Scope` or
-    private canonical pool become invalid. NULL does nothing.
+/** Closes the current `Context` and restores its parent. Closing reclaims
+    unexported state and invalidates all pointers into the remaining `Scope` or
+    private canonical pool. NULL does nothing.
 
     Raises: `<bad-state>` for a noncurrent `Context`, or while its `Match`
     cache has an active lease. The failure leaves the `Context` active.

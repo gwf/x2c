@@ -195,10 +195,9 @@ inline void Block.pop(Block block) {
   block.try_pop(NULL);
 }
 
-/** Removes the final element of `b`, copying it to `out` when present.
-    Returns zero for an empty `Block` and leaves `out` unchanged.
-    Raises `<bad-arg>` for a null Block. A null
-    `out` still removes a present element.
+/** Removes the last element of `b` and copies it to `out` if `out` is nonnull.
+    If `out` is null, the call discards the element. An empty `Block` returns
+    zero and leaves `out` unchanged. A null Block raises `<bad-arg>`.
 */
 inline int Block.try_pop(Block b, void *out) {
   if (b == NULL) x2c_block_bad_arg(<try-pop>);
@@ -211,10 +210,10 @@ inline int Block.try_pop(Block b, void *out) {
 
 // lifecycle
 
-/** Acquires this Block's scope for explicitly owned contents.
-    The scope is created lazily beneath the handle's allocation owner.
-    The handle and backing storage stay outside it; elements remain bytes
-    whose references are never adopted automatically. NULL returns NULL.
+/** Returns this Block's scope for explicitly owned contents. The first call
+    creates the scope under the handle's allocation owner. The handle and
+    backing storage stay outside it. The Block stores elements as bytes and
+    never adopts their references automatically. NULL returns NULL.
     Raises: `<alloc-fail>` when creating the scope.
 */
 Scope Block.scope(Block b) {

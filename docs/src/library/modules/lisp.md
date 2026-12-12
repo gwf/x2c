@@ -25,14 +25,14 @@ The Lisp runtime: reader, session, and evaluator.
 | [`lisp_string_strip`](#lisp_string_strip) | Trims the bytes in `chars`, using whitespace when omitted or nil. |
 | [`lisp_truth`](#lisp_truth) | Returns Lisp true for every value except nil and `void`. |
 | [`lisp_values`](#lisp_values) | Returns the values in the Map's traversal order. |
-| [`Lisp.adopt`](#Lisp.adopt) | Makes `lisp` read `parent`'s definitions for names it does not bind. |
+| [`Lisp.adopt`](#Lisp.adopt) | Looks up names in `parent` when `lisp` has no binding of its own. |
 | [`Lisp.apply`](#Lisp.apply) | Applies `callable` to already evaluated `values`. |
 | [`Lisp.bind`](#Lisp.bind) | Installs `function` as `name` and transfers its storage to `lisp`. |
-| [`Lisp.call_budget`](#Lisp.call_budget) | Sets how many calls one evaluation of `lisp` may make before it is stopped. |
+| [`Lisp.call_budget`](#Lisp.call_budget) | Sets the maximum number of calls per Lisp evaluation. |
 | [`Lisp.eval`](#Lisp.eval) | Evaluates one Lisp form in `lisp`. |
 | [`Lisp.eval_file`](#Lisp.eval_file) | Reads and evaluates every form from `source`. |
 | [`Lisp.eval_string`](#Lisp.eval_string) | Reads and evaluates every form in `source`. |
-| [`Lisp.freeze`](#Lisp.freeze) | Marks `lisp` complete, so nothing produced later may reach it. |
+| [`Lisp.freeze`](#Lisp.freeze) | Prevents later definitions and global assignments from changing `lisp`. |
 | [`Lisp.kernel`](#Lisp.kernel) | Creates an isolated embedded `Lisp` session with only evaluator primitives. |
 | [`Lisp.new`](#Lisp.new) | Creates an isolated session with the standard Lisp environment loaded. |
 | [`Lisp.own`](#Lisp.own) | Transfers a live Scope allocation to the session. |
@@ -103,10 +103,11 @@ Source: `lib/lisp/primitives.x`
 
 `Var lisp_match_replace(List input, Var pat, Var template)`
 
-Returns the instantiated `template` when `input` matches `pat`.
-`List.match_replace` returns a `List`, so a template that is a bare binder
-loses a scalar result. Lisp sees the replacement itself. A miss, malformed
-pattern, cache pressure, or machine error returns `input` unchanged.
+Returns the instantiated `template` when `input` matches `pat`. If the
+template is a bare binder, the replacement can be a scalar. This operation
+returns the replacement itself. The `List` result of `List.match_replace`
+cannot represent a scalar. A miss, malformed pattern, cache pressure, or
+machine error returns `input` unchanged.
 
 Source: `lib/lisp/primitives.x`
 
@@ -165,19 +166,19 @@ Source: `lib/lisp/primitives.x`
 
 `void Lisp.adopt(Lisp lisp, Lisp parent)`
 
-Makes `lisp` read `parent`'s definitions for names it does not bind.
+Looks up names in `parent` when `lisp` has no binding of its own.
 
-Lisp definitions cannot replace names supplied by an ancestor.
-`Lisp.set_global` may shadow them in the child. Child writes never
-reach the parent or another child. The child also takes the parent's
-special forms in place of its own, because
-the evaluator recognizes a special form by the identity of the `Func` a
-name resolves to, and the child resolves reserved names in the parent.
+A Lisp definition cannot replace a name supplied by an ancestor. Use
+`Lisp.set_global` to shadow that name in the child. Writes in one child
+leave the parent and other children unchanged.
+The child uses the parent's special forms in place of its own. The
+evaluator identifies a special form by its `Func`, and the child resolves
+reserved names in the parent.
 
-The caller keeps `parent` alive for as long as any child names it, and
-freezes it with `Lisp.freeze` before the first child runs: a child's
-values belong to a narrower `Context` than the parent's, so nothing a
-child produces may become reachable from the parent.
+Keep `parent` alive for as long as any child refers to it. Call
+`Lisp.freeze` on the parent before the first child runs. A child's values
+belong to a narrower `Context`, so nothing a child produces may become
+reachable from the parent.
 
 **Raises:** `<bad-arg>` for a null session or parent, or `<alloc-fail>` or
 `<size-limit>` while creating the child's reserved `Map`.
@@ -229,15 +230,14 @@ Source: `lib/lisp/sessions.x`
 
 `void Lisp.call_budget(Lisp lisp, long budget)`
 
-Sets how many calls one evaluation of `lisp` may make before it is
-stopped. `lisp` must be a live session and `budget` must be positive.
-The default is `LISP_CALL_STEP_MAX`, which is large enough that only a
-computation that does not end reaches it; a test sets a small one to
-reach it quickly.
+Sets the maximum number of calls per Lisp evaluation. The session `lisp`
+must be live and `budget` must be positive. The default,
+`LISP_CALL_STEP_MAX`, is large enough for ordinary evaluations. Tests can
+set a smaller budget to reach the limit quickly.
 
-The budget belongs to the public entry. `Lisp.eval`, `Lisp.apply`, and
-`Lisp.eval_string` each open one, and a call that runs it out does not
-renew it, so one entry reports a runaway once however many calls follow.
+Each call to `Lisp.eval`, `Lisp.apply`, or `Lisp.eval_string` starts a
+fresh budget. Once that budget runs out, later calls within the same
+evaluation cannot renew it. The evaluation reports the runaway only once.
 
 **Raises:** `<bad-arg>` for a null session or a budget that is not positive.
 
@@ -300,11 +300,9 @@ Source: `lib/lisp/evaluate.x`
 
 `void Lisp.freeze(Lisp lisp)`
 
-Marks `lisp` complete, so nothing produced later may reach it.
-
-A frozen session rejects `def` and `Lisp.set_global`: a value produced
-while a narrower `Context` is current would leave the session holding
-values that die with that `Context`.
+Prevents later definitions and global assignments from changing `lisp`.
+A frozen session rejects `def` and `Lisp.set_global`. Otherwise, a session
+could retain a value after the narrower `Context` that owns it ends.
 
 **Raises:** `<bad-arg>` for a null session.
 
@@ -416,17 +414,15 @@ Source: `lib/lisp/sessions.x`
 
 `Symbol Lisp.read(Lisp lisp, String source, unsigned &?cursor, Var &?out)`
 
-Reads one Lisp form and returns `<value>` or `<eof>`.
-A nonnull `out` receives the form only for `<value>`; it is otherwise
-unchanged. New result storage uses the caller's active `Scope` and
-canonical pools, not the temporary token `Scope`, and remains valid
-until those owners are released. On success `cursor` advances past the
-form, at EOF it becomes the source length, and on a reader error it
-identifies the failing form's first token. A null source or cursor
-returns `<eof>` without raising. A nonnull cursor must initially hold a
-byte offset no greater than the source length. Reading needs no session:
-`lisp` is not consulted and may be null, including before any session has
-been constructed.
+Reads one Lisp form and returns `<value>` or `<eof>`. Only `<value>` writes
+the form to a nonnull `out`. New result storage belongs to the caller's
+active `Scope` and canonical pools and stays valid until those owners are
+released. Releasing the temporary token `Scope` leaves the result intact. A
+nonnull `cursor` must start at a byte offset no greater than the source
+length. On success it advances past the form. At EOF it becomes the source
+length. On a reader error it identifies the first token of the failing
+form. A null source or cursor returns `<eof>` without raising. You can read
+before creating a session. The call ignores `lisp`, which may be null.
 
 **Raises:** `<incomplete>` for a truncated form, `<malformed>` for invalid
 reader syntax, or `<alloc-fail>`, `<size-limit>`, or `<bad-enc>` while
@@ -806,10 +802,10 @@ Source: `lib/lisp/sessions.x`
 
 `typedef struct Lisp *Lisp`
 
-Represents one isolated embedded `Lisp` session.
-Create it with `Lisp.new` or `Lisp.kernel` and end it with
-`Lisp.destroy`. The module header describes its owned and borrowed state.
-A session is mutable and requires caller serialization.
+Represents one isolated embedded `Lisp` session. Create a session with
+`Lisp.new` or `Lisp.kernel` and end it with `Lisp.destroy`. A session is
+mutable. Callers must serialize access to it. See the module header for
+details of the state each session owns or borrows.
 
 Source: `lib/lisp/lisp.x`
 

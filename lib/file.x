@@ -131,12 +131,12 @@ String File.string_close(File file) {
 
 // raw reads
 
-/** Reads the remaining stream bytes into caller-owned storage.
-    Valid inputs clear `dest` first. Returns `<data>` when bytes were read or
-    `<eof>` at clean EOF. `Null` inputs or a `Block` width other than one
-    report `<error>` without raising and leave a nonnull `dest`
-    unchanged; a read failure transfers instead, leaving its partial bytes in
-    `dest`.
+/** Reads the remaining stream bytes into caller-owned storage. With valid
+    inputs, the call clears `dest` before reading. It returns `<data>` if it
+    read any bytes or `<eof>` at clean EOF. If either input is `Null` or the
+    `Block` width differs from one, the call returns `<error>` without raising
+    and leaves a nonnull `dest` unchanged. A read failure transfers control and
+    leaves any bytes already read in `dest`.
     Raises: `<io-fail>` on a stream read error, or the cause reported by
     `Block.append` when the destination cannot grow.
 */
@@ -253,12 +253,12 @@ int Buffer.try_next(File file, int &cursor, Buffer &out) {
   return 1;
 }
 
-/** Reads one raw line into caller-owned byte storage.
-    Valid inputs clear `dest`, then include the newline when one is read.
-    Returns `<data>` when bytes were read or `<eof>` at clean EOF.
-    `Null` inputs or a `Block` width other than one report `<error>` without
-    raising and leave a nonnull `dest` unchanged; a read failure transfers
-    instead, leaving its partial bytes in `dest`.
+/** Reads one raw line into caller-owned byte storage. With valid inputs, the
+    call clears `dest` before reading and keeps the newline if present. It
+    returns `<data>` if it read any bytes or `<eof>` at clean EOF. If either
+    input is `Null` or the `Block` width differs from one, the call returns
+    `<error>` without raising and leaves a nonnull `dest` unchanged. A read
+    failure transfers control and leaves any bytes already read in `dest`.
     Raises: `<io-fail>` on a stream read error, or `<size-limit>` or
     `<alloc-fail>` when the destination cannot grow.
 */
@@ -270,12 +270,12 @@ FileReadStatus File.readline_into(File f, Block dest) {
   return dest.length ? <data> : <eof>;
 }
 
-/** Reads one line into caller-owned `Buffer` storage without interning.
-    Valid inputs clear `dest`, then include the newline when one is read.
-    Returns `<data>` when bytes were read or `<eof>` at clean EOF. Null
-    inputs report `<error>` without raising and leave a nonnull `dest`
-    unchanged; a read failure transfers instead, leaving its partial bytes
-    in `dest`.
+/** Reads one line into a caller-owned `Buffer` without interning it. With
+    valid inputs, the call clears `dest` before reading and keeps the newline
+    if present. It returns `<data>` if it read any bytes or `<eof>` at clean
+    EOF. If either input is null, the call returns `<error>` without raising
+    and leaves a nonnull `dest` unchanged. A read failure transfers control and
+    leaves any bytes already read in `dest`.
     Raises: `<bad-arg>` on an embedded NUL, `<io-fail>` on a stream read
     error, or `<size-limit>` or `<alloc-fail>` when `dest` cannot grow.
 */
@@ -315,9 +315,9 @@ $region.effect(File.puts, %(summary 0 ()));
 inline int File.putw(File file, int w) =>
   fwrite(&w, sizeof(w), 1, file) == 1 ? w : EOF;
 
-/** Reads and returns one native `int`, or EOF when a full word is unavailable.
-    A stored value equal to EOF is indistinguishable from the sentinel without
-    inspecting the stream indicators.
+/** Reads one native `int`, or returns EOF if a full word is unavailable. If
+    the stored value can equal EOF, check the stream indicators to distinguish
+    that value from the sentinel.
 */
 inline int File.getw(File file) {
   int word;

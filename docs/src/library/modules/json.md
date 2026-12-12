@@ -18,7 +18,7 @@ Include it with `#include "json.x"`.
 | [`Json.bool`](#Json.bool) | Returns the JSON boolean for the truth of `value`. |
 | [`Json.boolean`](#Json.boolean) | Returns 1 for JSON `true` and 0 for JSON `false`. |
 | [`Json.is_bool`](#Json.is_bool) | Reports whether `value` is a JSON boolean. |
-| [`Json.parse`](#Json.parse) | Returns the x2c value of the JSON text `source`. |
+| [`Json.parse`](#Json.parse) | Parses JSON text and returns the corresponding x2c value. |
 | [`Json.read_file`](#Json.read_file) | Returns the x2c value of the JSON file at `path`, as `Json.parse` does. |
 | [`Json.write_file`](#Json.write_file) | Replaces the file at `path` with `value` as compact JSON text. |
 | [`JsonBool.repr`](#JsonBool.repr) | Returns `true` or `false`. |
@@ -64,12 +64,13 @@ Source: `lib/json.x`
 
 `meta native Var Json.parse(String source)`
 
-Returns the x2c value of the JSON text `source`.
-Objects become `Map`s, arrays `Array`s, and strings `String`s. A number
-without a fraction or exponent is an `int` `Var` when it fits, then a
-`long`, then an `unsigned long`; any other number is a `double`. JSON
-null is the all-zero `Var`, and true and false are `JsonBool`s. A
-repeated object name keeps its last value.
+Parses JSON text and returns the corresponding x2c value. Objects become
+`Map`s, arrays become `Array`s, and strings become `String`s. If an object
+name occurs more than once, the parser keeps the last value. For a number
+without a fraction or exponent, the parser uses the first `Var`
+representation that fits, trying `int`, `long`, then `unsigned long`. All
+other numbers become `double`s. JSON null becomes the all-zero `Var`, and
+true and false become `JsonBool`s.
 
 **Raises:** `<malformed>` with `reason`, `offset`, `line`, and `column` details
 when `source` is not one JSON value surrounded only by whitespace, nests
@@ -138,13 +139,12 @@ Source: `lib/json.x`
 
 `String Var.json(Var value)`
 
-Returns `value` as compact JSON text.
-`Map` names are written in byte order and must be `String`s or
-`Symbol`s with distinct spellings; a `Symbol` value is written as a
-string. A `List` is written as an array. A `double` is written with the
-fewest digits that read back to the same value. Each maximal ill-formed
-UTF-8 subsequence in a string is written as U+FFFD, as Python and
-JavaScript decoders replace it.
+Returns `value` as compact JSON text. The encoder writes `Map` names in
+byte order. Names must be `String`s or `Symbol`s with distinct spellings.
+It writes a `Symbol` value as a string and a `List` as an array. For a
+`double`, it uses the fewest digits that read back to the same value. As in
+Python and JavaScript decoding, each maximal ill-formed UTF-8 subsequence
+in a string becomes U+FFFD.
 
 **Raises:** `<bad-types>` for a value or name JSON cannot hold, `<bad-arg>`
 for a `String` and a `Symbol` name with the same spelling,

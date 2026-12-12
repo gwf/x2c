@@ -20,7 +20,7 @@ Variant type for dynamic typing.
 | [`Var.block`](#Var.block) | Extracts the `Block` payload of `value`. |
 | [`Var.buffer`](#Var.buffer) | Extracts the `Buffer` payload of `value`. |
 | [`Var.bytes`](#Var.bytes) | Extracts the `Bytes` payload of `value`. |
-| [`Var.convert`](#Var.convert) | Converts `value` to a numeric `target`, or returns exact-tag identity. |
+| [`Var.convert`](#Var.convert) | Converts `value` to a numeric `target` or returns the original value if the tags match. |
 | [`Var.div`](#Var.div) | Divides dynamic values through numeric or registered `div` behavior. |
 | [`Var.file`](#Var.file) | Extracts the `File` payload of `value`. |
 | [`Var.is`](#Var.is) | Reports whether `var` has the requested runtime tag. |
@@ -46,7 +46,7 @@ Variant type for dynamic typing.
 | [`Var.string`](#Var.string) | Extracts the `String` payload of `value`. |
 | [`Var.sub`](#Var.sub) | Subtracts dynamic values through numeric or registered `sub` behavior. |
 | [`Var.tag`](#Var.tag) | Returns the `Symbol` naming the exact family of `v`'s payload. |
-| [`Var.truth`](#Var.truth) | Returns dynamic truthiness through registered dispatch or built-in rules. |
+| [`Var.truth`](#Var.truth) | Returns the truth value from a registered callback or the built-in rules. |
 | [`Var.update`](#Var.update) | Applies a failure-atomic dynamic compound update and returns the new value. |
 
 ### `Var`
@@ -158,14 +158,13 @@ Source: `lib/var/conversion.x`
 
 `meta native Var Var.convert(Var value, Symbol target)`
 
-Converts `value` to a numeric `target`, or returns exact-tag identity.
-All fifteen numeric families cross through the rules in this module.
-Integer narrowing keeps low bits, floating-to-integer truncates toward
-zero with a range check, and floating results follow host conversion.
-Identity returns the original `Var` and preserves its ownership; a newly
-boxed wide numeric result belongs to the active `Scope`. Converting a
-discrete `<nan>`, `<-inf>`, or `<+inf>` value to `<f64>` also returns the
-original `Var`, preserving its discrete tag.
+Converts `value` to a numeric `target` or returns the original value if the
+tags match. All fifteen numeric families follow these rules. Narrowing an
+integer keeps the low bits. Floating-to-integer conversion truncates toward
+zero and checks the range. Floating results follow host conversion rules.
+An exact tag match preserves ownership. A newly boxed wide result belongs
+to the active `Scope`. Converting a discrete `<nan>`, `<-inf>`, or `<+inf>`
+to `<f64>` also returns the original `Var` with its discrete tag intact.
 
 **Raises:** `<bad-enc>` for invalid `Var` bits, `<void-op>` for `void`,
 `<bad-target>` for an unsupported target, `<no-convert>` for a nonnumeric
@@ -306,17 +305,17 @@ Source: `lib/var/encoding.x`
 
 `int Var.is_void(Var v)`
 
-Reports whether `v` is the absence sentinel `void`.
-An API returns `void` to say there is nothing here. It is excluded from
-every collection and iterator value domain: it cannot be pushed into an
-`Array` or stored in a `Map`. Equality and identity still inspect it. Two
-sentinels compare equal and identical, while one sentinel and one
-ordinary value compare unequal. Truthiness, hashing, ordering, conversion,
-and iteration on `void` raise to a matching catch or terminate.
+Reports whether `v` is the absence sentinel `void`. Collections and
+iterators exclude `void` from their values. For example, you cannot push it
+into an `Array` or store it in a `Map`. Equality and identity tests accept
+`void`. Two sentinels are equal and identical. A sentinel and an ordinary
+value compare unequal. Using `void` for a truth test, hash, ordering,
+conversion, or iteration raises an error. Control transfers to a matching
+catch or the program terminates.
 
-`Null` is the all-zero `Var`: legal collection data and false in a
-condition. A `void` result may mean missing, exhausted, or invalid;
-each API documents its meaning.
+Each API defines what a `void` result means, such as a missing value, an
+exhausted iterator, or invalid input. `Null`, the all-zero `Var`, is legal
+collection data and tests false in a condition.
 
 ```x2c
 ~Var raw = (Var) { .u64 = 0 };
@@ -480,10 +479,10 @@ surrounding whitespace. Malformed input, trailing text, a value outside
 the native reader's range, or an `<int>` outside `int` range returns
 `void`, so a parsed numeric zero remains distinguishable from failure.
 
-`<symbol>` accepts the leading atom or `<...>` `Symbol` literal and ignores
-trailing text; no recognized leading `Symbol` produces the zero `Symbol`. A
-kind this function does not handle returns `void`, and a bad character
-literal gives `<i32>` -1.
+For `<symbol>`, the parser reads a leading atom or `<...>` `Symbol` literal
+and ignores trailing text. If it recognizes no leading `Symbol`, the result
+is the zero `Symbol`. An unsupported kind returns `void`. A bad character
+literal yields `<i32>` -1.
 
 ```x2c
 ~Var count = Var.parse("42", <int>);
@@ -567,12 +566,13 @@ Source: `lib/var/encoding.x`
 
 `meta native int Var.truth(Var value)`
 
-Returns dynamic truthiness through registered dispatch or built-in rules.
-Numeric and `Symbol` zero and null unhandled pointer-bearing values are
-false; their nonzero or nonnull counterparts are true. A registered truth
-callback supplies its own result, including for a custom object, so it may
-return false independently of object state. The call does not retain
-`value` or inspect the contents of an iterator itself.
+Returns the truth value from a registered callback or the built-in rules. A
+registered callback supplies its own result, even for a custom object, and
+can return false regardless of the object's state. Under the built-in
+rules, numeric and `Symbol` zeros are false and nonzero values are true.
+For unhandled pointer-bearing values, null is false and nonnull is true.
+The call neither retains `value` nor inspects the contents of an iterator
+itself.
 
 **Raises:** `<bad-enc>` for invalid `Var` bits, `<void-op>` for `void`, or
 `<bad-types>` when no truthiness rule exists, plus any cause raised by a
@@ -633,11 +633,11 @@ Source: `lib/var/operators.x`
 | [`Var.box_ulong_long`](#Var.box_ulong_long) | Boxes a native unsigned long-long value without losing precision. |
 | [`Var.encoding_valid`](#Var.encoding_valid) | Reports whether `value` has a valid structural `Var` encoding. |
 | [`Var.fallback_truth`](#Var.fallback_truth) | Returns built-in truthiness without consulting a registered descriptor. |
-| [`Var.floating`](#Var.floating) | Returns `v`'s payload as a `double` when its tag is floating, or 0.0. |
+| [`Var.floating`](#Var.floating) | Returns the floating-point payload as a `double`, or 0.0 for an unhandled tag. |
 | [`Var.integer`](#Var.integer) | Returns `v`'s payload as a `long` when its tag is integral, or 0. |
 | [`Var.integer_box`](#Var.integer_box) | Boxes the low target-width bits of `raw` using integer `target`. |
 | [`Var.integer_compare`](#Var.integer_compare) | Orders the integer payloads of `a` and `b`, returning -1, 0, or 1. |
-| [`Var.integer_floating_compare`](#Var.integer_floating_compare) | Orders an integer-kinded `integer` against a floating `floating`. |
+| [`Var.integer_floating_compare`](#Var.integer_floating_compare) | Compares an integer with a floating-point value. |
 | [`Var.integer_tag`](#Var.integer_tag) | Returns the integer tag selected by `rank` and signedness. |
 | [`Var.known_tag`](#Var.known_tag) | Reports whether `tag` has a built-in encoding or declared custom class. |
 | [`Var.long_at`](#Var.long_at) | Returns `value` as a native `long` under the `Var.convert` rules. |
@@ -649,7 +649,7 @@ Source: `lib/var/operators.x`
 | [`Var.numeric_decode`](#Var.numeric_decode) | Decodes a numeric `value` into caller-owned `out` storage. |
 | [`Var.numeric_info`](#Var.numeric_info) | Writes numeric-family metadata for `tag` and returns nonzero. |
 | [`Var.pointer`](#Var.pointer) | Returns the raw address stored in `v`, or NULL if it holds no address. |
-| [`Var.register_object_tag`](#Var.register_object_tag) | Declares custom boxed-object `tag` and returns 0. |
+| [`Var.register_object_tag`](#Var.register_object_tag) | Declares a custom boxed-object `tag`. |
 | [`Var.signed_from_bits`](#Var.signed_from_bits) | Interprets the low `bits` of `raw` as a two's-complement signed value. |
 | [`Var.tag_bottom`](#Var.tag_bottom) | Returns the bottom encoding field of built-in `tag`. |
 | [`Var.tag_top`](#Var.tag_top) | Returns the top encoding field of built-in `tag`. |
@@ -660,7 +660,7 @@ Source: `lib/var/operators.x`
 | [`Var.wide_compare`](#Var.wide_compare) | Orders two wide boxes carrying the same tag, returning -1, 0, or 1. |
 | [`Var.wide_equal`](#Var.wide_equal) | Reports content equality for supported wide scalar boxes. |
 | [`Var.wide_hash`](#Var.wide_hash) | Returns a supported wide scalar box's content hash, excluding ABI padding, or 0 otherwise. |
-| [`Var.width_mask`](#Var.width_mask) | Returns a mask containing the low `bits` bits. |
+| [`Var.width_mask`](#Var.width_mask) | Returns a mask with the requested number of low bits set. |
 | [`X2CVarNumeric.f32`](#X2CVarNumeric.f32) | Converts a decoded numeric value to native `float` without boxing. |
 | [`X2CVarNumeric.f64`](#X2CVarNumeric.f64) | Converts a decoded numeric value to native `double` without boxing. |
 | [`X2CVarNumeric.ldouble`](#X2CVarNumeric.ldouble) | Converts a decoded numeric value to native `long double` without boxing. |
@@ -1138,19 +1138,16 @@ Source: `lib/var/operators.x`
 
 `meta native double Var.floating(Var v)`
 
-Returns `v`'s payload as a `double` when its tag is floating, or 0.0.
-Handles `<f32>`, `<f64>`, and `<ldouble>`, and reconstructs NaN,
-`+Inf`, and `-Inf` from their discrete tags. An `<ldouble>` payload is
-narrowed to `double`; call `Var.long_double_value` to keep the full
+Returns the floating-point payload as a `double`, or 0.0 for an unhandled
+tag. The call reads `<f32>`, `<f64>`, and `<ldouble>` and reconstructs NaN,
+`+Inf`, and `-Inf` from their discrete tags. It narrows an `<ldouble>`
+payload to `double`. Use `Var.long_double_value` to keep the full
 precision.
 
-Like the other raw payload readers this one is silent. An integer, a
-`String`, or `void` reads as 0.0, and nothing distinguishes that from a
-stored zero. When the tag is not already known, convert with
-`Var.convert` in `lib/var/conversion.x`, which raises a conversion failure;
-the scalar-named readers such as `Var.double` do this for you.
-
-An unhandled tag yields 0.0.
+An integer, a `String`, or `void` gives the same result as a stored zero,
+with no error. If you do not know the tag, use `Var.convert` in
+`lib/var/conversion.x`. That operation raises on conversion failure. Scalar
+readers such as `Var.double` call it for you.
 
 Source: `lib/var/numbers.x`
 
@@ -1220,7 +1217,7 @@ Source: `lib/var/ordering.x`
 
 `int Var.integer_floating_compare(Var integer, Var floating)`
 
-Orders an integer-kinded `integer` against a floating `floating`.
+Compares an integer with a floating-point value.
 Returns -1, 0, or 1 for less, equal, and greater. The integer is never
 converted to floating point, so a large `<ullong>` and a nearby `double`
 order by their true values. A floating value with a fractional part is
@@ -1289,11 +1286,9 @@ Source: `lib/var/conversion.x`
 `meta native long double Var.long_double_value(Var v)`
 
 Returns the payload of an `<ldouble>` box, or 0.0 if `v` has another tag.
-This is the only reader that preserves a `long double`. Every other
-floating tag, `<f64>` included, yields 0.0 here instead of being widened.
-`Var.floating` is the general floating reader.
-
-A tag mismatch yields 0.0.
+Only this reader preserves a `long double`. Every other floating tag,
+including `<f64>`, yields 0.0 without widening. Use `Var.floating` for the
+general floating-point reader.
 
 Source: `lib/var/numbers.x`
 
@@ -1324,11 +1319,9 @@ Source: `lib/var/numbers.x`
 `meta native long Var.long_value(Var v)`
 
 Returns the payload of a `<long>` box, or 0 if `v` has a different tag.
-The test is on the tag, so a `<ulong>`, `<llong>`, or `<i32>` value
-reads as 0 with no complaint. `Var.integer` accepts any integer family;
-use this one when the tag is known and the payload must survive intact.
-
-A tag mismatch yields 0.
+Even `<ulong>`, `<llong>`, and `<i32>` values return 0 without an error.
+Use this reader when you know the tag and need the full payload.
+`Var.integer` accepts every integer family.
 
 Source: `lib/var/numbers.x`
 
@@ -1386,12 +1379,11 @@ Source: `lib/var/classes.x`
 
 `int Var.register_object_tag(Symbol tag)`
 
-Declares custom boxed-object `tag` and returns 0.
-Declaring spends no `Var` row; the first box of a value assigns one.
-Declaring a tag again returns 0; NULL or a built-in tag returns -1 without
-changing the registry. Declaration must finish before the first successful
-`Thread.start`; afterward it raises `<bad-state>`. Native registry-mutex
-failure aborts.
+Declares a custom boxed-object `tag`. A new or repeated declaration returns
+0. Only the first boxing of a value assigns a `Var` row. NULL or a built-in
+tag returns -1 without changing the registry. Complete registration before
+the first successful `Thread.start`. Later declarations raise
+`<bad-state>`. A native registry-mutex failure aborts.
 
 Source: `lib/var/classes.x`
 
@@ -1463,13 +1455,10 @@ Source: `lib/var/numbers.x`
 `meta native unsigned long Var.ulong_value(Var v)`
 
 Returns the payload of a `<ulong>` box, or 0 if `v` has a different tag.
-Prefer this to `Var.integer` for a `<ulong>`: the general reader casts the
-payload to `long`, which reinterprets anything above `LONG_MAX` as
-negative, while this reader returns the unsigned value. A tag that is
-not `<ulong>` yields 0 silently, so test with `Var.is` when the tag is in
-doubt.
-
-A tag mismatch yields 0.
+Prefer this reader for a `<ulong>` because it preserves the unsigned value.
+`Var.integer` casts the payload to `long`, so values above `LONG_MAX`
+become negative. A tag other than `<ulong>` produces no error. If you are
+unsure of the tag, check it first with `Var.is`.
 
 Source: `lib/var/numbers.x`
 
@@ -1524,9 +1513,9 @@ Source: `lib/var/numbers.x`
 
 `unsigned long long Var.width_mask(int bits)`
 
-Returns a mask containing the low `bits` bits.
-Zero yields zero and a width at least `unsigned long long` yields
-`ULLONG_MAX`; `bits` must not be negative.
+Returns a mask with the requested number of low bits set. The width `bits`
+must be nonnegative. Zero returns zero. A width at least as large as that
+of `unsigned long long` returns `ULLONG_MAX`.
 
 Source: `lib/var/conversion.x`
 

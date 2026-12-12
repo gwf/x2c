@@ -19,12 +19,12 @@ Include it with `#include "random.x"`.
 | [`Random.choice`](#Random.choice) | Returns an element of `items` chosen uniformly. |
 | [`Random.double`](#Random.double) | Returns a double drawn uniformly from [0, 1), with 53 random bits. |
 | [`Random.from_entropy`](#Random.from_entropy) | Returns a generator seeded from `Random.secure_fill`, so each call starts a different sequence. |
-| [`Random.new`](#Random.new) | Returns a generator whose sequence `seed` fixes: equal seeds yield equal sequences. |
+| [`Random.new`](#Random.new) | Returns a generator that produces the same sequence for the same `seed`. |
 | [`Random.next`](#Random.next) | Returns the next 64 random bits and advances `r`. |
 | [`Random.secure_fill`](#Random.secure_fill) | Fills `count` bytes at `bytes` from the operating system's cryptographic generator, suitable for keys, tokens, and nonces. |
-| [`Random.shuffle`](#Random.shuffle) | Puts the elements of `items` in a uniformly random order, in place, with the Fisher-Yates shuffle. |
+| [`Random.shuffle`](#Random.shuffle) | Shuffles `items` in place with the Fisher-Yates algorithm. |
 | [`Uuid.is_valid`](#Uuid.is_valid) | Reports whether `text` is a UUID that `Uuid.parse` accepts. |
-| [`Uuid.parse`](#Uuid.parse) | Returns the UUID `text` spells in its canonical lowercase form. |
+| [`Uuid.parse`](#Uuid.parse) | Parses `text` and returns the UUID in canonical lowercase form. |
 | [`Uuid.v4`](#Uuid.v4) | Returns a new random version 4 UUID in its canonical form: 36 lowercase characters such as `9f6e2c1a-0b7d-4e3f-a2c5-6d8e9f0a1b2c`. |
 
 ### `Random`
@@ -79,8 +79,8 @@ Source: `lib/random.x`
 
 `Random Random.new(uint64_t seed)`
 
-Returns a generator whose sequence `seed` fixes: equal seeds yield equal
-sequences. SplitMix64 expands the seed into the state.
+Returns a generator that produces the same sequence for the same `seed`.
+SplitMix64 expands the seed into the initial state.
 
 Source: `lib/random.x`
 
@@ -110,8 +110,8 @@ Source: `lib/random.x`
 
 `void Random.shuffle(Random &r, Array items)`
 
-Puts the elements of `items` in a uniformly random order, in place,
-with the Fisher-Yates shuffle.
+Shuffles `items` in place with the Fisher-Yates algorithm.
+Each permutation is equally likely.
 
 Source: `lib/random.x`
 
@@ -131,9 +131,9 @@ Source: `lib/random.x`
 
 `String Uuid.parse(String text)`
 
-Returns the UUID `text` spells in its canonical lowercase form. `text`
-must be 32 hexadecimal digits of either case, grouped 8-4-4-4-12 by
-hyphens; any version and variant is accepted.
+Parses `text` and returns the UUID in canonical lowercase form.
+Use 32 hexadecimal digits in either case, grouped 8-4-4-4-12 with hyphens.
+Any version and variant are valid.
 
 **Raises:** `<malformed>` with `reason` and byte `offset` when it is not.
 

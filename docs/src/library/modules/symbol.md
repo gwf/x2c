@@ -130,12 +130,12 @@ Source: `lib/symbol.x`
 `Symbol Symbol.new_len(const char *str, int len)`
 
 Encodes at most `len` bytes of `str` as a compact `Symbol`.
-A null `str` or nonpositive `len` returns zero. All `len` readable bytes
-select the encoding before the result is truncated to ten restricted or
-seven general bytes. The restricted encoding folds ASCII case and treats
-underscore as hyphen; the general encoding retains each low seven bits,
-including embedded NUL. `String` and `Buffer` conversions stop at the first
-decoded NUL.
+A null `str` or nonpositive `len` returns zero. The encoder uses all `len`
+readable bytes to choose the encoding before truncating the result to ten
+restricted bytes or seven general bytes. The restricted encoding folds
+ASCII case and treats an underscore as a hyphen. The general encoding
+preserves the low seven bits of each byte, including embedded NUL. `String`
+and `Buffer` conversions stop at the first decoded NUL.
 
 Source: `lib/symbol.x`
 
@@ -189,8 +189,9 @@ Source: `lib/symbol.x`
 `Buffer Symbol.write_repr(Symbol symbol, Buffer out)`
 
 Appends the readable representation of `symbol` to `out`.
-Zero writes `<>`; restricted values use a bare angled spelling and general
-values use a quoted angled spelling, escaping backslash and double quote.
+Zero appears as `<>`. Restricted values appear unquoted inside angle
+brackets. General values appear in double quotes inside the brackets, with
+backslashes and double quotes escaped.
 
 **Raises:** `<size-limit>` or `<alloc-fail>` when `out` cannot grow.
 

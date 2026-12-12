@@ -24,7 +24,7 @@ int Var.integer_compare(Var a, Var b) {
   return ap.magnitude < bp.magnitude ? -1 : 1;
 }
 
-/** Orders an integer-kinded `integer` against a floating `floating`.
+/** Compares an integer with a floating-point value.
     Returns -1, 0, or 1 for less, equal, and greater. The integer is never
     converted to floating point, so a large `<ullong>` and a nearby `double`
     order by their true values. A floating value with a fractional part is

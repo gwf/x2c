@@ -117,11 +117,11 @@ meta native List String.split_lines(String str, List @options) {
     is ignored, and no empty `String` is yielded. `str.splits(" ")` instead
     preserves empty fields around every explicit separator.
 
-    Each yielded field is a canonical `String`. Distinct fields remain resident
-    in the active `String` pool; bracket bulk traversal with `Pool.open` /
-    `Pool.close` and promote retained values when that residency should be
-    temporary. The cursor borrows `str`, whose actual owning pool must remain
-    live through traversal.
+    Each yielded field is a canonical `String`. Distinct fields remain in the
+    active `String` pool. If you need them only during a large traversal, call
+    `Pool.open` before the traversal and `Pool.close` afterward. Promote any
+    values you want to keep before closing the pool. The cursor borrows `str`,
+    whose actual owning pool must remain live through traversal.
     Raises: `<alloc-fail>` when the cursor descriptor cannot be allocated.
     An empty `String` produces an exhausted cursor.
 */
@@ -132,11 +132,11 @@ meta native Split String.words(String str) => _new(str, NULL, _words_next);
     fields agree with `str.split_lines()`, including empty interior lines and
     the rule that a trailing ending does not add a final empty line.
 
-    Each yielded field is a canonical `String`. Distinct fields remain resident
-    in the active `String` pool; bracket bulk traversal with `Pool.open` /
-    `Pool.close` and promote retained values when that residency should be
-    temporary. The cursor borrows `str`, whose actual owning pool must remain
-    live through traversal.
+    Each yielded field is a canonical `String`. Distinct fields remain in the
+    active `String` pool. If you need them only during a large traversal, call
+    `Pool.open` before the traversal and `Pool.close` afterward. Promote any
+    values you want to keep before closing the pool. The cursor borrows `str`,
+    whose actual owning pool must remain live through traversal.
     Raises: `<alloc-fail>` when the cursor descriptor cannot be allocated.
     An empty `String` produces an exhausted cursor.
 */
@@ -147,11 +147,11 @@ meta native Split String.lines(String str) => _new(str, NULL, _lines_next);
     fields. The yielded fields agree with `str.split(sep)`. A null or empty
     separator yields `str` once, while an empty `str` yields nothing.
 
-    Each yielded field is a canonical `String`. Distinct fields remain resident
-    in the active `String` pool; bracket bulk traversal with `Pool.open` /
-    `Pool.close` and promote retained values when that residency should be
-    temporary. The cursor borrows `str` and `sep`; both actual owning pools
-    must remain live through traversal.
+    Each yielded field is a canonical `String`. Distinct fields remain in the
+    active `String` pool. If you need them only during a large traversal, call
+    `Pool.open` before the traversal and `Pool.close` afterward. Promote any
+    values you want to keep before closing the pool. The cursor borrows `str`
+    and `sep`; both actual owning pools must remain live through traversal.
     Raises: `<alloc-fail>` when the cursor descriptor cannot be allocated.
 */
 meta native Split String.splits(String str, String sep) =>
@@ -173,14 +173,13 @@ meta native Split String.splits(String str, String sep) =>
 Iter Split.iter(Split split, Iter dest) =>
   dest.init((void *) split, split ? _iter_next : NULL, 0);
 
-/** Yields the next field and advances a caller-owned position on success.
-    Position must start at zero and thereafter retain only values written by
-    this method. Both it and `out` are written only on success, so an empty
-    `String` field stays distinct from exhaustion and a walk that has ended
-    leaves the last field in place. The position belongs to the caller, so one
-    descriptor supports repeated, nested, and concurrent walks, including
-    alongside a `Split.iter` iterator over the same descriptor. A yielded
-    canonical `String` remains live until its actual owning pool is released.
+/** Yields the next field and advances the caller's position on success. Start
+    the position at zero, then let only this method update it. The call writes
+    both the position and `out` only on success. An empty `String` field
+    therefore differs from exhaustion, which leaves the last field in place.
+    With separate positions you can traverse one descriptor repeatedly, in
+    nested loops, or concurrently, even alongside a `Split.iter` iterator. Each
+    canonical `String` stays live until its owning pool is released.
 
     ```x2c
     Split words = "ada lovelace".words();

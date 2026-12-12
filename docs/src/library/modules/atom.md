@@ -53,7 +53,7 @@ Source: `lib/atom.x`
 | [`Atom.intern`](#Atom.intern) | Returns the canonical `Atom` with the supplied exact spelling. |
 | [`Atom.promote`](#Atom.promote) | Promotes a long `Atom` spelling into its parent `String` pool. |
 | [`Atom.str`](#Atom.str) | Returns the exact spelling of `atom` as a `String`. |
-| [`Atom.write_repr`](#Atom.write_repr) | Writes the escaped readable spelling of `atom` to `out`. |
+| [`Atom.write_repr`](#Atom.write_repr) | Writes the escaped spelling of `atom` to `out`. |
 
 ### `Atom`
 
@@ -144,9 +144,8 @@ Source: `lib/atom.x`
 
 `Buffer Atom.write_repr(Atom value, Buffer out)`
 
-Writes the escaped readable spelling of `atom` to `out`.
-The escaping makes the result readable as the same exact `Atom`. An invalid
-`Atom` appends nothing.
+Writes the escaped spelling of `atom` to `out`. Reading that spelling
+produces the exact same `Atom`. An invalid `Atom` appends nothing.
 
 **Raises:** `<alloc-fail>` while decoding a compact `Atom`, or `<size-limit>`
 or `<alloc-fail>` when `out` cannot grow.

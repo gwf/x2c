@@ -94,11 +94,11 @@ double Path.modified_time(Path path) {
 
 // listing and walking
 
-/** Returns a lazy iterator over every path below the directory `root`,
-    parents before their contents and siblings sorted. Symbolic links to
-    directories are listed but not followed, and a directory that cannot be
-    read is listed without its contents. Only the paths not yet visited are
-    held; the yielded paths live in the active pool.
+/** Returns a lazy iterator over all paths below `root`. Each directory comes
+    before its contents, and siblings appear in sorted order. The iterator
+    lists symbolic links to directories without following them. It lists
+    unreadable directories without their contents. It holds only unvisited
+    paths. Yielded paths live in the active pool.
 
     ```x2c
     ~#include "path.x"
@@ -121,13 +121,13 @@ Iter Path.walk(Path root, Iter dest) {
 
 // globbing
 
-/** Returns the existing paths that match the glob `pattern`, sorted.
-    The walk starts at the longest leading directory without a wildcard,
-    spelled as the pattern spells it, and descends only as deep as the
-    pattern can match. As in a shell, a name that begins with a dot matches
-    only where the pattern spells the dot, and a pattern that ends with a
-    slash matches only directories, each returned with a trailing slash.
-    No match returns an empty `List`.
+/** Returns the existing paths that match the glob `pattern`, in sorted order.
+    The search starts at the longest directory prefix without a wildcard,
+    preserving its spelling in the pattern. It descends only as far as the
+    pattern can match. As in a shell, a leading dot in a name matches only an
+    explicit dot in the pattern. A trailing slash restricts matches to
+    directories and appears on each returned path. If nothing matches, the
+    result is an empty `List`.
 */
 List Path.glob(Path pattern) {
   if (!pattern) return NULL;
@@ -188,8 +188,9 @@ void Path.remove_tree(Path path) {
                       (path $failed) (errno $failure));
 }
 
-/** Copies `source` to `target`: a directory recursively, a symbolic link as
-    a link, and a regular file with `Path.copy_file`.
+/** Copies `source` to `target`. The operation copies directories recursively,
+    preserves symbolic links as links, and uses `Path.copy_file` for regular
+    files.
     Raises: `<not-found>` or `<io-fail>`, with `EINVAL` when `source` is a
     directory and `target` is that directory or inside it.
 */

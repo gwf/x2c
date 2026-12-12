@@ -72,9 +72,9 @@ static pthread_once_t descriptor_mutex_once =
   (pthread_once_t) PTHREAD_ONCE_INIT;
 static int descriptor_registration_frozen;
 
-/** Returns what a `String` destination reads from `Var`: its `String`
-    payload, the display `String` of any other value, or NULL for `void`
-    and for `Null`, the null pointer.
+/** Returns the result of assigning a `Var` to a `String`. A `String` yields
+    its own payload. Both `void` and `Null` (the null pointer) yield NULL. All
+    other values yield their display `String`.
 */
 String Var.as_string(Var v) {
   String text = v.string_payload();
@@ -256,10 +256,10 @@ unsigned Var.fallback_hash(Var v) {
   return _default_hash(v);
 }
 
-/** Applies the registered equality operation for `a` and `b`.
-    Two numbers are equal only with the same tag and the same bits, so this
-    agrees with `Var.hash`; Map and Pool keys compare this way. The `==`
-    operator compares two numbers as C does instead.
+/** Applies the registered equality operation for `a` and `b`. Two numbers are
+    equal only if their tags and bits match. This rule agrees with `Var.hash`
+    and applies to Map and Pool keys. The `==` operator uses C numeric
+    comparison.
 */
 int Var.equal(Var a, Var b) {
   if (a.u64 == b.u64) return 1;
@@ -303,9 +303,9 @@ meta native inline int Var.same(Var a, Var b) => a.u64 == b.u64;
    lexicographically by element. */
 
 /** Compares `a` and `b` by runtime value group and registered ordering.
-    The order is total, so sorting uses it: numbers order by value, NaN after
-    every other number, and equal values of different types by type. The
-    relational operators compare two numbers as C does instead.
+    Sorting uses this total order. Numbers sort by value, with NaN after all
+    other numbers. Type breaks ties between equal values of different types.
+    The relational operators use C numeric comparison.
     Raises: `<void-op>` when either operand is `void`.
 */
 meta native int Var.compare(Var a, Var b) {
@@ -338,9 +338,9 @@ int Var.fallback_compare(Var a, Var b) {
 
 // iteration
 
-/** Returns an iterator over what a two-name `foreach` destructures.
-    A boxed `Map` yields `(key value)` `List`s, as `Map.enumerate` does, and
-    any other value yields what `Var.iter` yields.
+/** Returns an iterator for a two-name `foreach`. For a boxed `Map`, the loop
+    unpacks `(key value)` `List`s as in `Map.enumerate`. For other inputs, the
+    iterator yields the same values as `Var.iter`.
     Raises: `<void-op>` for `void`. A null `dest` returns NULL without
     raising.
 */
@@ -456,10 +456,10 @@ meta native Var Var.postfixindex(Var value, Var key, Symbol op) {
 
 // optional callbacks
 
-/** Tries the registered truth callback for `value`.
-    A null `handled`, missing descriptor, or missing callback returns zero.
-    Otherwise `handled` is set to one and the synchronous callback result is
-    returned; an available `handled` is cleared before lookup.
+/** Tries the registered truth callback for `value`. If `handled` is null, the
+    call returns zero. Otherwise it clears `handled` before lookup. A missing
+    descriptor or callback returns zero. If the callback is present, the call
+    sets `handled` to one and returns the synchronous callback result.
 */
 int Var.dispatch_truth(Var value, int &?handled) {
   if (!handled) return 0;

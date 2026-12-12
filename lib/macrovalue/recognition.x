@@ -74,8 +74,8 @@ int Macro_case_view(Var value, List &cursor) {
   return 1;
 }
 
-/** Prepares repeated recognition without retaining subject-specific
-    bindings.
+/** Prepares a macro and its hole patterns for repeated matching.
+    The matcher retains no bindings specific to an individual subject.
 */
 MacroMatcher Macro.matcher(Macro shape, List holes) {
   Var previous = Macro.subject();
@@ -86,8 +86,9 @@ MacroMatcher Macro.matcher(Macro shape, List holes) {
   return (MacroMatcher){shape, holes, macro_subject_used ? NULL : pattern};
 }
 
-/** Tests complete code against a macro and its hole patterns. Repeated
-    recognition can retain `Macro.matcher` so the pattern is derived once.
+/** Tests complete code against a macro and its hole patterns.
+    For repeated tests, reuse the result of `Macro.matcher` to avoid deriving
+    the same pattern on each call.
 */
 int Macro.matches(Macro t, List code, List holes) {
   MacroMatcher matcher = {t, holes, NULL};

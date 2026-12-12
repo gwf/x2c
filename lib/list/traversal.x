@@ -102,9 +102,10 @@ meta native Self List.nth_cdr(Self list, int n) {
 }
 
 /** Looks up an integer index or association key in `list`.
-    Integer keys use `List.getindex`, including negative indexes; every other
-    key uses `List.assoc`. Either absent form returns `void`, as does an
-    integer key outside the `int` index domain, which no `List` can reach.
+    For integers, including negative indexes, the lookup uses `List.getindex`.
+    For all other keys it uses `List.assoc`. A failed lookup returns `void`. An
+    integer outside the `int` range also returns `void` because no `List` can
+    have such an index.
 */
 Var List.get(List list, Var key) {
   if (key.kind() != <integer>) return list.assoc(key);
@@ -150,9 +151,9 @@ inline int List.try_next(List lst, List &?cursor, Var &?out) {
 }
 
 /** Returns the first `count` elements of `list`.
-    When `count` reaches or exceeds the length, `list` itself comes back, the
-    same pointer. `List`s are immutable, so sharing it is safe. Otherwise fresh
-    canonical cells are built for the prefix.
+    If `count` is at least the length of `list`, the result is the original
+    pointer. Sharing is safe because `List`s are immutable. A shorter prefix
+    uses fresh canonical cells.
     Raises: `<alloc-fail>` or `<size-limit>` while constructing that prefix.
 */
 meta native Self List.head(Self list, unsigned count) {
@@ -165,9 +166,9 @@ meta native Self List.head(Self list, unsigned count) {
   return values;
 }
 
-/** Returns the last `count` elements of `list`.
-    The result is an existing tail of `list`, so nothing is allocated. When
-    `count` reaches or exceeds the length, the whole `list` comes back.
+/** Returns the last `count` elements of `list` without allocating.
+    The result is an existing tail of `list`. If `count` is at least the length
+    of `list`, the result is `list` itself.
 */
 meta native Self List.tail(Self list, unsigned count) {
   List lead = list;

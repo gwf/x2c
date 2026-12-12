@@ -19,21 +19,21 @@ Include it with `#include "encoding.x"`.
 | [`Block.base64url_encode`](#Block.base64url_encode) | Returns the bytes of `bytes` in URL-safe base64 without padding. |
 | [`Block.hex_encode`](#Block.hex_encode) | Returns the bytes of `b` in lowercase hexadecimal; each element contributes all of its bytes. |
 | [`Buffer.write_code_point`](#Buffer.write_code_point) | Appends the UTF-8 encoding of `point` to `out` and returns `out`. |
-| [`String.base64_decode`](#String.base64_decode) | Returns the text that the padded standard base64 `text` encodes. |
-| [`String.base64_decode_bytes`](#String.base64_decode_bytes) | Returns the bytes that the padded standard base64 `text` encodes, as a `Block` of 1-byte elements owned by the active `Scope`. |
+| [`String.base64_decode`](#String.base64_decode) | Decodes padded standard base64 into text. |
+| [`String.base64_decode_bytes`](#String.base64_decode_bytes) | Decodes padded standard base64 into a `Block` of 1-byte elements. |
 | [`String.base64_encode`](#String.base64_encode) | Returns the bytes of `text` in standard base64, from RFC 4648 section 4, with `=` padding. |
-| [`String.base64url_decode`](#String.base64url_decode) | Returns the text that the URL-safe base64 `text` encodes; `=` padding is optional. |
-| [`String.base64url_decode_bytes`](#String.base64url_decode_bytes) | Returns the bytes that the URL-safe base64 `text` encodes, as a `Block` of 1-byte elements owned by the active `Scope`. |
-| [`String.base64url_encode`](#String.base64url_encode) | Returns the bytes of `text` in the URL-safe base64 alphabet of RFC 4648 section 5, which writes `-` and `_` for `+` and `/`, without padding. |
+| [`String.base64url_decode`](#String.base64url_decode) | Decodes URL-safe base64 into text. |
+| [`String.base64url_decode_bytes`](#String.base64url_decode_bytes) | Decodes URL-safe base64 into a `Block` of 1-byte elements. |
+| [`String.base64url_encode`](#String.base64url_encode) | Encodes the bytes of `text` in URL-safe base64 without padding. |
 | [`String.code_point_count`](#String.code_point_count) | Returns the number of code points that `text` encodes in UTF-8. |
-| [`String.code_points`](#String.code_points) | Initializes `dest` as a lazy iterator over the code points of `s`, each yielded as an `int`, so `foreach (int point in s.code_points())` walks them. |
+| [`String.code_points`](#String.code_points) | Initializes `dest` as a lazy iterator over the code points of `s`. |
 | [`String.from_code_point`](#String.from_code_point) | Returns the `String` that encodes the one code point `point` in UTF-8. |
-| [`String.hex_decode`](#String.hex_decode) | Returns the text that the hexadecimal `text` encodes, in digits of either case. |
-| [`String.hex_decode_bytes`](#String.hex_decode_bytes) | Returns the bytes that the hexadecimal `text` encodes, as a `Block` of 1-byte elements owned by the active `Scope`. |
+| [`String.hex_decode`](#String.hex_decode) | Decodes hexadecimal digits of either case into text. |
+| [`String.hex_decode_bytes`](#String.hex_decode_bytes) | Decodes hexadecimal input into a `Block` of 1-byte elements. |
 | [`String.hex_encode`](#String.hex_encode) | Returns the bytes of `s` in lowercase hexadecimal, two digits per byte. |
-| [`String.is_utf8`](#String.is_utf8) | Reports whether `text` is well-formed UTF-8, with no overlong form, surrogate, or code point above U+10FFFF. |
-| [`String.percent_decode`](#String.percent_decode) | Returns `text` with each `%` and the two hexadecimal digits after it replaced by the byte they name. |
-| [`String.percent_encode`](#String.percent_encode) | Returns `s` with each byte outside the RFC 3986 unreserved set `A-Z a-z 0-9 - . _ ~` written as `%` and two uppercase hexadecimal digits, so the result can be one path segment, query name, or query value. |
+| [`String.is_utf8`](#String.is_utf8) | Reports whether `text` is well-formed UTF-8. |
+| [`String.percent_decode`](#String.percent_decode) | Decodes each `%` and the two hexadecimal digits that follow it in `text` as one byte. |
+| [`String.percent_encode`](#String.percent_encode) | Percent-encodes `s` for use as one path segment, query name, or query value. |
 
 ### `Block`
 
@@ -87,7 +87,7 @@ Source: `lib/encoding.x`
 
 `String String.base64_decode(String text)`
 
-Returns the text that the padded standard base64 `text` encodes.
+Decodes padded standard base64 into text.
 
 **Raises:** `<malformed>` when `text` is not padded standard base64 or
 decodes to a NUL byte; `String.base64_decode_bytes` returns such bytes.
@@ -99,8 +99,8 @@ Source: `lib/encoding.x`
 
 `Block String.base64_decode_bytes(String text)`
 
-Returns the bytes that the padded standard base64 `text` encodes, as a
-`Block` of 1-byte elements owned by the active `Scope`.
+Decodes padded standard base64 into a `Block` of 1-byte elements. The
+active `Scope` owns the result.
 
 **Raises:** `<malformed>` when `text` is not padded standard base64.
 
@@ -121,8 +121,7 @@ Source: `lib/encoding.x`
 
 `String String.base64url_decode(String text)`
 
-Returns the text that the URL-safe base64 `text` encodes; `=` padding
-is optional.
+Decodes URL-safe base64 into text. The input may include `=` padding.
 
 **Raises:** `<malformed>` when `text` is not URL-safe base64 or decodes to
 a NUL byte.
@@ -134,8 +133,8 @@ Source: `lib/encoding.x`
 
 `Block String.base64url_decode_bytes(String text)`
 
-Returns the bytes that the URL-safe base64 `text` encodes, as a `Block`
-of 1-byte elements owned by the active `Scope`.
+Decodes URL-safe base64 into a `Block` of 1-byte elements. The active
+`Scope` owns the result.
 
 **Raises:** `<malformed>` when `text` is not URL-safe base64.
 
@@ -146,8 +145,8 @@ Source: `lib/encoding.x`
 
 `String String.base64url_encode(String text)`
 
-Returns the bytes of `text` in the URL-safe base64 alphabet of RFC 4648
-section 5, which writes `-` and `_` for `+` and `/`, without padding.
+Encodes the bytes of `text` in URL-safe base64 without padding. The
+alphabet in RFC 4648 section 5 uses `-` and `_` in place of `+` and `/`.
 
 Source: `lib/encoding.x`
 
@@ -167,9 +166,9 @@ Source: `lib/encoding.x`
 
 `Iter String.code_points(String s, Iter dest)`
 
-Initializes `dest` as a lazy iterator over the code points of `s`,
-each yielded as an `int`, so `foreach (int point in s.code_points())`
-walks them. The iterator borrows `s`.
+Initializes `dest` as a lazy iterator over the code points of `s`. The
+iterator borrows `s` and yields each code point as an `int`. Use `foreach
+(int point in s.code_points())` to visit them.
 
 **Raises:** `<malformed>` from the pull that reaches bytes that are not
 well-formed UTF-8.
@@ -192,8 +191,7 @@ Source: `lib/encoding.x`
 
 `String String.hex_decode(String text)`
 
-Returns the text that the hexadecimal `text` encodes, in digits of
-either case.
+Decodes hexadecimal digits of either case into text.
 
 **Raises:** `<malformed>` when `text` has an odd length or a character that
 is not a hexadecimal digit, or decodes to a NUL byte.
@@ -205,8 +203,8 @@ Source: `lib/encoding.x`
 
 `Block String.hex_decode_bytes(String text)`
 
-Returns the bytes that the hexadecimal `text` encodes, as a `Block` of
-1-byte elements owned by the active `Scope`.
+Decodes hexadecimal input into a `Block` of 1-byte elements. The active
+`Scope` owns the result.
 
 **Raises:** `<malformed>` when `text` has an odd length or a character that
 is not a hexadecimal digit.
@@ -228,8 +226,8 @@ Source: `lib/encoding.x`
 
 `int String.is_utf8(String text)`
 
-Reports whether `text` is well-formed UTF-8, with no overlong form,
-surrogate, or code point above U+10FFFF. The empty `String` is.
+Reports whether `text` is well-formed UTF-8. The empty `String` is valid.
+Overlong forms, surrogates, and code points above U+10FFFF are invalid.
 
 Source: `lib/encoding.x`
 
@@ -238,9 +236,8 @@ Source: `lib/encoding.x`
 
 `String String.percent_decode(String text)`
 
-Returns `text` with each `%` and the two hexadecimal digits after it
-replaced by the byte they name. Every other byte, `+` included, is
-kept.
+Decodes each `%` and the two hexadecimal digits that follow it in `text` as
+one byte. Every other byte, including `+`, stays unchanged.
 
 **Raises:** `<malformed>` for a `%` without two hexadecimal digits after
 it, or for `%00`.
@@ -252,10 +249,10 @@ Source: `lib/encoding.x`
 
 `String String.percent_encode(String s)`
 
-Returns `s` with each byte outside the RFC 3986 unreserved set
-`A-Z a-z 0-9 - . _ ~` written as `%` and two uppercase hexadecimal
-digits, so the result can be one path segment, query name, or query
-value.
+Percent-encodes `s` for use as one path segment, query name, or query
+value. Bytes in the RFC 3986 unreserved set `A-Z a-z 0-9 - . _ ~` pass
+through unchanged. Each other byte becomes `%` followed by two uppercase
+hexadecimal digits.
 
 Source: `lib/encoding.x`
 
@@ -263,7 +260,7 @@ Source: `lib/encoding.x`
 
 | Function | Summary |
 | --- | --- |
-| [`String.try_next_code_point`](#String.try_next_code_point) | Decodes the code point that starts at byte `cursor` of `text` into `point`, advances `cursor` past it, and returns one. |
+| [`String.try_next_code_point`](#String.try_next_code_point) | Decodes one UTF-8 code point starting at byte `cursor` of `text`. |
 
 ### `String`
 
@@ -272,10 +269,10 @@ Source: `lib/encoding.x`
 
 `int String.try_next_code_point(String text, int &cursor, int &point)`
 
-Decodes the code point that starts at byte `cursor` of `text` into
-`point`, advances `cursor` past it, and returns one. At the end of
-`text`, or for a negative `cursor`, it returns zero and changes
-nothing.
+Decodes one UTF-8 code point starting at byte `cursor` of `text`. On
+success the call stores the result in `point`, advances `cursor` past the
+code point, and returns one. At the end of `text` or for a negative
+`cursor`, the call returns zero and changes nothing.
 
 ```x2c
 ~#include "encoding.x"

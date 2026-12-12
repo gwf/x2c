@@ -15,8 +15,8 @@ Include it with `#include "diff.x"`.
 
 | Function | Summary |
 | --- | --- |
-| [`Diff.lines`](#Diff.lines) | Returns the line edits that turn `old` into `new`: a `List` of `(same line)`, `(delete line)`, and `(insert line)` forms in order, with each line's ending removed. |
-| [`Diff.unified`](#Diff.unified) | Returns the unified difference between `old` and `new`, as `diff -u` prints it with `old_name` and `new_name` in the header and three lines of context, or NULL when the texts are equal line for line. |
+| [`Diff.lines`](#Diff.lines) | Returns the line edits that turn `old` into `new`. |
+| [`Diff.unified`](#Diff.unified) | Returns a unified diff of `old` and `new`, or NULL if all lines match. |
 
 ### `Diff`
 
@@ -25,11 +25,11 @@ Include it with `#include "diff.x"`.
 
 `meta native List Diff.lines(String old, String new)`
 
-Returns the line edits that turn `old` into `new`: a `List` of
+Returns the line edits that turn `old` into `new`. The `List` contains
 `(same line)`, `(delete line)`, and `(insert line)` forms in order, with
-each line's ending removed. Two equal texts give only `same` forms.
-Past 2,000 edits the differing middle is one run of deletions followed
-by one run of insertions.
+line endings removed. Equal texts produce only `same` forms. If the
+difference exceeds 2,000 edits, the differing middle becomes one run of
+deletions followed by one run of insertions.
 
 Source: `lib/diff.x`
 
@@ -38,9 +38,9 @@ Source: `lib/diff.x`
 
 `meta native String Diff.unified(String old, String new, String old_name, String new_name)`
 
-Returns the unified difference between `old` and `new`, as `diff -u`
-prints it with `old_name` and `new_name` in the header and three lines
-of context, or NULL when the texts are equal line for line.
+Returns a unified diff of `old` and `new`, or NULL if all lines match. The
+output follows `diff -u` format with `old_name` and `new_name` in the
+header and three lines of context.
 
 Source: `lib/diff.x`
 
@@ -48,14 +48,15 @@ Source: `lib/diff.x`
 
 | Type | Kind | Summary |
 | --- | --- | --- |
-| [`Diff`](#Diff) | alias | The receiverless owner of the difference operations. |
+| [`Diff`](#Diff) | alias | Provides line-by-line comparisons of two texts. |
 
 <a id="Diff"></a>
 ### Diff
 
 `typedef Symbol Diff`
 
-The receiverless owner of the difference operations.
+Provides line-by-line comparisons of two texts. Call these operations
+without a receiver.
 
 Source: `lib/diff.x`
 

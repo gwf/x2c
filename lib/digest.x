@@ -54,8 +54,8 @@ String String.sha256(String text) {
   return _finish(sha);
 }
 
-/** Returns the SHA-256 digest of the bytes from the current position of
-    `file` to its end, leaving the stream at end of file and open.
+/** Returns the SHA-256 digest of the remaining bytes in `file`. Reading starts
+    at the current position and leaves the stream open at EOF.
     Raises: `<io-fail>` on a stream read error.
 */
 String File.sha256(File file) {

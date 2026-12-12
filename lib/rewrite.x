@@ -11,11 +11,12 @@ meta Code register_rewrite(Code function, Code pattern, List holes) {
   return function.register_rewrite(shape, patterns.list_free());
 }
 
-/** Tests the full pattern, a macro with its hole patterns or a Match
-    pattern, at the compiler operations its form selects, as
-    `Code.register_rewrite` describes. User translators run in registration
-    order before builtin defaults. Returning void, null, or the input itself
-    declines the rewrite.
+/** Registers a translator for a macro with its hole patterns or for a Match
+    pattern.
+    The compiler tests the full pattern at the operations selected by its form,
+    as described in `Code.register_rewrite`. User translators run in
+    registration order before builtin defaults. To decline a rewrite, return
+    void, null, or the input itself.
 */
 macro Decorator $rewrite(Unit $function, Expr $pattern, Expr @holes) {
   @register_rewrite($function, $pattern, $holes)

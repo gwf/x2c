@@ -16,7 +16,7 @@ Include it with `#include "time.x"`.
 | Function | Summary |
 | --- | --- |
 | [`DateTime.str`](#DateTime.str) | Returns `d` as an RFC 3339 timestamp with its offset, or `Z` for UTC, as in `2026-10-28T10:05:09-04:00`. |
-| [`DateTime.time`](#DateTime.time) | Returns the instant that the fields of `d` name at its `utc_offset`; a DateTime converts to a Time this way wherever one is expected. |
+| [`DateTime.time`](#DateTime.time) | Converts the calendar fields of `d` and its `utc_offset` to an instant. |
 | [`DateTime.weekday`](#DateTime.weekday) | Returns the day of the week of `d`, from 0 for Sunday to 6 for Saturday, as `strftime`'s `%w` numbers it. |
 | [`Duration.add`](#Duration.add) | Returns the sum of two Durations; `a + b` calls it. |
 | [`Duration.compare`](#Duration.compare) | Orders two Durations: negative, zero, or positive as `a` is shorter, equal, or longer. |
@@ -30,15 +30,15 @@ Include it with `#include "time.x"`.
 | [`Duration.total_milliseconds`](#Duration.total_milliseconds) | Returns `d` in whole milliseconds, truncated toward zero. |
 | [`Duration.total_seconds`](#Duration.total_seconds) | Returns `d` in seconds, with its fraction. |
 | [`Time.compare`](#Time.compare) | Orders two instants: negative, zero, or positive as `a` is earlier, the same, or later. |
-| [`Time.format`](#Time.format) | Formats `t` in UTC with the `strftime` conversions in `pattern`, as `t.format("%a, %d %b %Y %H:%M:%S GMT")` writes an HTTP date. |
-| [`Time.format_local`](#Time.format_local) | Formats `t` in the C library's local zone, which the `TZ` environment variable selects, with the `strftime` conversions in `pattern`. |
-| [`Time.from_unix`](#Time.from_unix) | Returns the instant `seconds` after the Unix epoch, the count that `Path.modified_time` and C's `time` report. |
-| [`Time.local`](#Time.local) | Returns the calendar fields of `t` in the C library's local zone, which the `TZ` environment variable selects, with that zone's offset at `t`. |
+| [`Time.format`](#Time.format) | Formats `t` in UTC using the `strftime` conversions in `pattern`. |
+| [`Time.format_local`](#Time.format_local) | Formats `t` in local time using the `strftime` conversions in `pattern`. |
+| [`Time.from_unix`](#Time.from_unix) | Returns the instant `seconds` after the Unix epoch. |
+| [`Time.local`](#Time.local) | Returns the local calendar fields and UTC offset at `t`. |
 | [`Time.monotonic`](#Time.monotonic) | Returns the monotonic clock's reading as the Duration since an unspecified starting point. |
 | [`Time.now`](#Time.now) | Returns the current wall-clock time from `CLOCK_REALTIME`. |
-| [`Time.parse`](#Time.parse) | Returns the instant an RFC 3339 timestamp names, such as `2026-10-28T14:05:09Z` or `2026-10-28 10:05:09.250-04:00`. |
+| [`Time.parse`](#Time.parse) | Parses an RFC 3339 timestamp and returns the corresponding instant. |
 | [`Time.plus`](#Time.plus) | Returns the instant `d` after `t`; a negative `d` moves earlier. |
-| [`Time.since`](#Time.since) | Returns the Duration from `earlier` to `t`, negative when `earlier` is the later instant. |
+| [`Time.since`](#Time.since) | Returns the elapsed Duration from `earlier` to `t`. |
 | [`Time.sleep`](#Time.sleep) | Suspends the current task or calling thread for at least `d`. |
 | [`Time.str`](#Time.str) | Returns `t` as an RFC 3339 timestamp in UTC, such as `2026-10-28T14:05:09.25Z`. |
 | [`Time.unix_seconds`](#Time.unix_seconds) | Returns `t` in seconds since the Unix epoch, with its fraction. |
@@ -61,9 +61,10 @@ Source: `lib/time.x`
 
 `Time DateTime.time(DateTime d)`
 
-Returns the instant that the fields of `d` name at its `utc_offset`;
-a DateTime converts to a Time this way wherever one is expected. The
-fields need not be normalized: day 32 of January is February 1.
+Converts the calendar fields of `d` and its `utc_offset` to an instant.
+This conversion also applies wherever a Time is expected and you supply a
+DateTime. The fields need not be normalized. For example, January 32
+becomes February 1.
 
 **Raises:** `<conv-range>` when the instant is outside the Time range.
 
@@ -216,9 +217,9 @@ Source: `lib/time.x`
 
 `String Time.format(Time t, String pattern)`
 
-Formats `t` in UTC with the `strftime` conversions in `pattern`, as
-`t.format("%a, %d %b %Y %H:%M:%S GMT")` writes an HTTP date. A pattern
-whose output is empty returns `""`.
+Formats `t` in UTC using the `strftime` conversions in `pattern`.
+For example, `t.format("%a, %d %b %Y %H:%M:%S GMT")` writes an HTTP date. A
+pattern with empty output returns `""`.
 
 Source: `lib/time.x`
 
@@ -227,8 +228,9 @@ Source: `lib/time.x`
 
 `String Time.format_local(Time t, String pattern)`
 
-Formats `t` in the C library's local zone, which the `TZ` environment
-variable selects, with the `strftime` conversions in `pattern`.
+Formats `t` in local time using the `strftime` conversions in `pattern`.
+The C library uses the `TZ` environment variable to select the local time
+zone.
 
 Source: `lib/time.x`
 
@@ -237,8 +239,9 @@ Source: `lib/time.x`
 
 `Time Time.from_unix(double seconds)`
 
-Returns the instant `seconds` after the Unix epoch, the count that
-`Path.modified_time` and C's `time` report.
+Returns the instant `seconds` after the Unix epoch.
+The count uses the same units and origin as `Path.modified_time` and C's
+`time`.
 
 **Raises:** `<conv-range>` when `seconds` is not finite or out of range.
 
@@ -249,8 +252,9 @@ Source: `lib/time.x`
 
 `DateTime Time.local(Time t)`
 
-Returns the calendar fields of `t` in the C library's local zone, which
-the `TZ` environment variable selects, with that zone's offset at `t`.
+Returns the local calendar fields and UTC offset at `t`.
+The C library uses the `TZ` environment variable to select the local time
+zone.
 
 Source: `lib/time.x`
 
@@ -291,11 +295,12 @@ Source: `lib/time.x`
 
 `Time Time.parse(String text)`
 
-Returns the instant an RFC 3339 timestamp names, such as
-`2026-10-28T14:05:09Z` or `2026-10-28 10:05:09.250-04:00`. The date and
-time may be separated by `T`, `t`, or a space, and the offset is `Z`,
-`z`, `+hh:mm`, or `-hh:mm`. Digits finer than a nanosecond are dropped.
-POSIX time has no leap seconds, so a second of 60 is out of range.
+Parses an RFC 3339 timestamp and returns the corresponding instant.
+Examples include `2026-10-28T14:05:09Z` and
+`2026-10-28 10:05:09.250-04:00`. Separate the date and time with `T`, `t`,
+or a space. The offset may be `Z`, `z`, `+hh:mm`, or `-hh:mm`. The parser
+drops digits beyond nanosecond precision. POSIX time excludes leap seconds,
+so a second of 60 is out of range.
 
 **Raises:** `<malformed>` with `reason` and byte `offset` when `text` is not
 such a timestamp or names a day its month does not have, and
@@ -319,8 +324,8 @@ Source: `lib/time.x`
 
 `Duration Time.since(Time t, Time earlier)`
 
-Returns the Duration from `earlier` to `t`, negative when `earlier` is
-the later instant.
+Returns the elapsed Duration from `earlier` to `t`.
+The result is negative if `t` precedes `earlier`.
 
 **Raises:** `<conv-range>` when the span leaves the 64-bit range.
 
@@ -372,7 +377,7 @@ Source: `lib/time.x`
 | --- | --- | --- |
 | [`DateTime`](#DateTime) | class | The calendar fields of an instant in one zone. |
 | [`Duration`](#Duration) | class | A signed span of time in whole nanoseconds. |
-| [`Time`](#Time) | class | An instant, in nanoseconds since 1970-01-01T00:00:00Z without leap seconds, as POSIX counts time. |
+| [`Time`](#Time) | class | An instant measured in nanoseconds since 1970-01-01T00:00:00Z. |
 
 <a id="DateTime"></a>
 ### DateTime
@@ -390,9 +395,10 @@ Source: `lib/time.x`
 
 `class Duration { long long nanoseconds; }`
 
-A signed span of time in whole nanoseconds. `+`, `-`, unary `-`, and
-the comparison operators work on two Durations; arithmetic that leaves
-the 64-bit range raises `<conv-range>`.
+A signed span of time in whole nanoseconds.
+Use `+` and `-` to add or subtract Durations, and unary `-` to negate one.
+You can also compare two Durations. Arithmetic outside the 64-bit range
+raises `<conv-range>`.
 
 Source: `lib/time.x`
 
@@ -401,8 +407,9 @@ Source: `lib/time.x`
 
 `class Time { long long nanoseconds; }`
 
-An instant, in nanoseconds since 1970-01-01T00:00:00Z without leap
-seconds, as POSIX counts time. The comparison operators order two Times.
+An instant measured in nanoseconds since 1970-01-01T00:00:00Z.
+As in POSIX time, the count excludes leap seconds. The comparison operators
+order two Times.
 
 Source: `lib/time.x`
 

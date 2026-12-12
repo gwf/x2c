@@ -12,7 +12,7 @@ The types the compiler prelude declares first.
 | Type | Kind | Summary |
 | --- | --- | --- |
 | [`List`](#List) | struct | Immutable canonical cons chain; NULL is `nil`. |
-| [`Mutex`](#Mutex) | struct | A native mutex allocated in the active `Scope` without recursive locking. |
+| [`Mutex`](#Mutex) | struct | A nonrecursive native mutex allocated in the active `Scope`. |
 | [`Var`](#Var) | union | Eight-byte tagged runtime value for immediate scalars and encoded handles. |
 
 <a id="List"></a>
@@ -30,9 +30,9 @@ Source: `lib/common-types.x`
 
 `typedef struct Mutex *Mutex`
 
-A native mutex allocated in the active `Scope` without recursive locking.
-Its `Scope` and handle must outlive every user and waiter. Destroy it only
-while unlocked, and do not use the handle or its storage after that.
+A nonrecursive native mutex allocated in the active `Scope`. Its `Scope`
+and handle must outlive every user and waiter. Destroy it only while
+unlocked, and do not use the handle or its storage after that.
 
 Source: `lib/common-types.x`
 

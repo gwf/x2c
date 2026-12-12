@@ -2,17 +2,15 @@
 
 // replacement
 
-/** Returns `str` with occurrences of `old` replaced by `replacement`.
-    An optional limit bounds the replacements; omitted or negative means all.
-    Scanning runs left to right and matches do not overlap: each one
-    resumes after the text it consumed, so replacing `aa` in `aaaa` performs
-    two replacements, not three. Replaced text is never rescanned, so a
-    `replacement` that contains `old` does not loop. An empty `replacement`
-    deletes the matches.
+/** Returns `str` with occurrences of `old` replaced by `replacement`. Omit the
+    optional limit or pass a negative value to replace all matches. Scanning
+    proceeds left to right and resumes after each match. Matches never overlap,
+    so replacing `aa` in `aaaa` makes two replacements. The scan skips inserted
+    text, even when `replacement` contains `old`. An empty `replacement`
+    deletes matches.
 
-    When there is nothing to replace, `str` itself is returned, so the
-    result may be the same pointer as the input. An empty or null `old`
-    returns `str`.
+    If `old` is null or empty, or there is nothing to replace, the result is
+    the original `str` pointer.
     Raises: `<bad-arity>` for more than one limit, conversion failures,
     or the same causes as `String.replace_n`.
 */
@@ -59,14 +57,13 @@ meta native String String.replace_n(
 
 // indexing and slicing
 
-/** Returns the byte at `index` in `str` as an int, or -1 if out of range.
-    This is what `str[index]` lowers to on a canonical `String`, so indexing
-    yields an int byte value. A negative `index` counts from the end, so -1
-    is the last byte.
+/** Returns the byte at `index` in `str` as an int, or -1 if out of range. The
+    compiler translates `str[index]` on a canonical `String` to this call.
+    Negative indices count from the end, so index -1 selects the last byte.
 
-    The byte is unsigned, so the result is 0 through 255 on every platform and
-    -1 means out of range and nothing else. An `index` at or beyond the length
-    is out of range.
+    The call treats each byte as unsigned, so valid results range from 0
+    through 255 on every platform. Only an out-of-range index returns -1. An
+    `index` at or beyond the length is out of range.
 */
 int String.getindex(String str, int index) {
   index = x2c_normalize_index(index, str.len());

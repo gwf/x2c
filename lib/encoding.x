@@ -32,8 +32,8 @@ static const Alphabet _URL = {
 
 // UTF-8 code points
 
-/** Reports whether `text` is well-formed UTF-8, with no overlong form,
-    surrogate, or code point above U+10FFFF. The empty `String` is.
+/** Reports whether `text` is well-formed UTF-8. The empty `String` is valid.
+    Overlong forms, surrogates, and code points above U+10FFFF are invalid.
 */
 int String.is_utf8(String text) {
   for (const unsigned char *at = (const unsigned char *) text; at && *at;) {
@@ -53,10 +53,10 @@ int String.code_point_count(String text) {
   return count;
 }
 
-/** Decodes the code point that starts at byte `cursor` of `text` into
-    `point`, advances `cursor` past it, and returns one. At the end of
-    `text`, or for a negative `cursor`, it returns zero and changes
-    nothing.
+/** Decodes one UTF-8 code point starting at byte `cursor` of `text`. On
+    success the call stores the result in `point`, advances `cursor` past the
+    code point, and returns one. At the end of `text` or for a negative
+    `cursor`, the call returns zero and changes nothing.
 
     ```x2c
     ~#include "encoding.x"
@@ -83,9 +83,9 @@ int String.try_next_code_point(String text, int &cursor, int &point) {
   return 1;
 }
 
-/** Initializes `dest` as a lazy iterator over the code points of `s`,
-    each yielded as an `int`, so `foreach (int point in s.code_points())`
-    walks them. The iterator borrows `s`.
+/** Initializes `dest` as a lazy iterator over the code points of `s`. The
+    iterator borrows `s` and yields each code point as an `int`. Use `foreach
+    (int point in s.code_points())` to visit them.
     Raises: `<malformed>` from the pull that reaches bytes that are not
     well-formed UTF-8.
 */
@@ -136,7 +136,7 @@ String Block.base64_encode(Block bytes) {
   return _base64(_STANDARD, bytes.bytes, bytes.len() * bytes.width);
 }
 
-/** Returns the text that the padded standard base64 `text` encodes.
+/** Decodes padded standard base64 into text.
     Raises: `<malformed>` when `text` is not padded standard base64 or
     decodes to a NUL byte; `String.base64_decode_bytes` returns such bytes.
 */
@@ -146,16 +146,16 @@ String String.base64_decode(String text) {
   return _text(bytes, operation, 6);
 }
 
-/** Returns the bytes that the padded standard base64 `text` encodes, as a
-    `Block` of 1-byte elements owned by the active `Scope`.
+/** Decodes padded standard base64 into a `Block` of 1-byte elements. The
+    active `Scope` owns the result.
     Raises: `<malformed>` when `text` is not padded standard base64.
 */
 Block String.base64_decode_bytes(String text) =>
   _unbase64(_STANDARD, text, "String.base64_decode_bytes");
 $region.effect(String.base64_decode_bytes, %(alloc));
 
-/** Returns the bytes of `text` in the URL-safe base64 alphabet of RFC 4648
-    section 5, which writes `-` and `_` for `+` and `/`, without padding.
+/** Encodes the bytes of `text` in URL-safe base64 without padding. The
+    alphabet in RFC 4648 section 5 uses `-` and `_` in place of `+` and `/`.
 */
 String String.base64url_encode(String text) =>
   _base64(_URL, (const unsigned char *) text, text.len());
@@ -166,8 +166,7 @@ String Block.base64url_encode(Block bytes) {
   return _base64(_URL, bytes.bytes, bytes.len() * bytes.width);
 }
 
-/** Returns the text that the URL-safe base64 `text` encodes; `=` padding
-    is optional.
+/** Decodes URL-safe base64 into text. The input may include `=` padding.
     Raises: `<malformed>` when `text` is not URL-safe base64 or decodes to
     a NUL byte.
 */
@@ -177,8 +176,8 @@ String String.base64url_decode(String text) {
   return _text(bytes, operation, 6);
 }
 
-/** Returns the bytes that the URL-safe base64 `text` encodes, as a `Block`
-    of 1-byte elements owned by the active `Scope`.
+/** Decodes URL-safe base64 into a `Block` of 1-byte elements. The active
+    `Scope` owns the result.
     Raises: `<malformed>` when `text` is not URL-safe base64.
 */
 Block String.base64url_decode_bytes(String text) =>
@@ -201,8 +200,7 @@ String Block.hex_encode(Block b) {
   return _hex(b.bytes, b.len() * b.width);
 }
 
-/** Returns the text that the hexadecimal `text` encodes, in digits of
-    either case.
+/** Decodes hexadecimal digits of either case into text.
     Raises: `<malformed>` when `text` has an odd length or a character that
     is not a hexadecimal digit, or decodes to a NUL byte.
 */
@@ -212,8 +210,8 @@ String String.hex_decode(String text) {
   return _text(bytes, operation, 4);
 }
 
-/** Returns the bytes that the hexadecimal `text` encodes, as a `Block` of
-    1-byte elements owned by the active `Scope`.
+/** Decodes hexadecimal input into a `Block` of 1-byte elements. The active
+    `Scope` owns the result.
     Raises: `<malformed>` when `text` has an odd length or a character that
     is not a hexadecimal digit.
 */
@@ -223,10 +221,10 @@ $region.effect(String.hex_decode_bytes, %(alloc));
 
 // percent-encoding
 
-/** Returns `s` with each byte outside the RFC 3986 unreserved set
-    `A-Z a-z 0-9 - . _ ~` written as `%` and two uppercase hexadecimal
-    digits, so the result can be one path segment, query name, or query
-    value.
+/** Percent-encodes `s` for use as one path segment, query name, or query
+    value. Bytes in the RFC 3986 unreserved set `A-Z a-z 0-9 - . _ ~` pass
+    through unchanged. Each other byte becomes `%` followed by two uppercase
+    hexadecimal digits.
 */
 String String.percent_encode(String s) {
   Buffer out = auto Buffer.new();
@@ -238,9 +236,8 @@ String String.percent_encode(String s) {
   return out;
 }
 
-/** Returns `text` with each `%` and the two hexadecimal digits after it
-    replaced by the byte they name. Every other byte, `+` included, is
-    kept.
+/** Decodes each `%` and the two hexadecimal digits that follow it in `text` as
+    one byte. Every other byte, including `+`, stays unchanged.
     Raises: `<malformed>` for a `%` without two hexadecimal digits after
     it, or for `%00`.
 */

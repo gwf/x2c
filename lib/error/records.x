@@ -55,13 +55,13 @@ List Error.since_in(int mark, Scope *values, Pool pool) {
 */
 int Error.count(void) => Error.ready() ? (int) _thread().stack.length : 0;
 
-/** Copies one admissible error value into the caller's ordinary owners.
-    Handler slices and filtered-catch bindings are borrowed. Snapshot a value
-    that must outlive its callback or selected arm; `String`s and `List`s enter
-    the caller's outermost canonical pools and wide scalar boxes enter its
-    outermost `Scope`, so nested caller brackets may be released safely.
+/** Copies an error value so you can use it after a handler or catch arm ends.
+    Handler slices and filtered-catch bindings are borrowed. `Error.snapshot`
+    stores `String`s and `List`s in the caller's outermost canonical pools and
+    wide scalar boxes in its outermost `Scope`. The copy remains valid after
+    the caller closes nested brackets.
     Invalid or identity-bearing values and failures while copying reach the raw
-    error floor; they never re-enter handler dispatch.
+    error floor without re-entering handler dispatch.
 */
 Var Error.snapshot(Var value) {
   ErrorThreadState state = _thread();

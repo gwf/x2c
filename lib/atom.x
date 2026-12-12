@@ -96,9 +96,8 @@ Buffer Atom.write_str(Atom atom, Buffer out) {
   return out;
 }
 
-/** Writes the escaped readable spelling of `atom` to `out`.
-    The escaping makes the result readable as the same exact `Atom`. An invalid
-    `Atom` appends nothing.
+/** Writes the escaped spelling of `atom` to `out`. Reading that spelling
+    produces the exact same `Atom`. An invalid `Atom` appends nothing.
     Raises: `<alloc-fail>` while decoding a compact `Atom`, or `<size-limit>`
     or `<alloc-fail>` when `out` cannot grow.
 */

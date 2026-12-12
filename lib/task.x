@@ -73,23 +73,27 @@ static threaded int task_batch_active;
 macro Expression $task.run.jobs(Expr $jobs) => Task.run($jobs);
 
 /** Runs zero-argument jobs cooperatively on the calling thread.
-    Channel waits and native Listener.accept park a job. The optional
-    completed callback receives each successful result after job cleanup,
-    under restored caller state, and
-    must not wait for participant progress. Results retain ordinary owners.
+    A Channel wait or a native `Listener.accept` suspends only the waiting job.
+    A blocking native call blocks all jobs. Jobs never migrate between threads.
+    After each successful job, the runtime cleans up the job, restores the
+    caller's state, and passes the result to `completed` if supplied. The
+    callback must not wait for another job to make progress. Result ownership
+    stays unchanged.
+
     Jobs borrow the caller's active `Scope` and `Pool` until `Task.run`
     returns. Each job starts without a current `Context` and copies the
-    caller's effective `Error` policies and limit on accumulated errors.
-    Lisp callback and recursive rendering activations start fresh.
-    Every exit finishes all jobs; failure stops unfinished participants.
-    Thread.stop on the owner requests cooperative batch cancellation.
-    Cleanup bodies must not suspend. Blocking native calls block all jobs.
-    X2C_TASK_STACK_BYTES selects usable capacity before the call; the default
-    is 256 KiB, rounded up to a native page on native builds. No job migrates
-    between threads. Raises: bad-state for nested execution or an unsupported
-    target, bad-arg for invalid capacity/jobs, allocation/setup causes,
-    join-fail for escaping job Errors, or completion-callback and owner-stop
-    causes.
+    caller's effective `Error` policies and limit on accumulated errors. Each
+    job starts with fresh state for Lisp callbacks and recursive rendering.
+
+    All jobs finish before exit. A failure stops unfinished jobs. Calling
+    `Thread.stop` on the owner requests cooperative cancellation of the batch.
+    Cleanup bodies must not suspend.
+
+    Set `X2C_TASK_STACK_BYTES` before the call to select the usable stack size.
+    The default is 256 KiB, rounded up to a native page on native builds.
+    Raises: bad-state for nested execution or an unsupported target, bad-arg
+    for invalid capacity/jobs, allocation/setup causes, join-fail for escaping
+    job Errors, or completion-callback and owner-stop causes.
 */
 void Task.run(Array jobs, Func completed) {
   if (!x2c_task_stack_supported())

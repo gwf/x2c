@@ -19,11 +19,9 @@ static atomic_size_t scope_requested_bytes, scope_largest_request;
 static atomic_size_t scope_live_requested_bytes;
 static atomic_size_t scope_peak_live_requested_bytes;
 
-/** Returns the diagnostic name of `scope`, or NULL if it has none.
-    The string belongs to the scope and stays valid until
-    the scope is destroyed; do not free it. A scope from `Scope.new`, and one
-    the runtime created implicitly for the first allocation into an empty
-    slot, both have no name.
+/** Returns the diagnostic name of `scope`, or NULL if it has none. The scope
+    owns the string until destruction. Do not free it. Both `Scope.new` and the
+    first allocation into an empty slot create unnamed scopes.
 */
 const char *Scope.name(Scope scope) {
   _require_running();

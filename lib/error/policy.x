@@ -19,13 +19,12 @@ static typedef struct ErrorPolicyCapture {
   int count, Symbol *pairs;
 } *ErrorPolicyCapture;
 
-/** Sets the default disposition for `code`.
-    Supported policy values are `<abort>`, `<collect>`, `<log>`, and
-    `<ignore>`. Another value raises `<bad-arg>` and leaves the previous policy
-    unchanged. Shared non-returning causes accept only `<abort>`; another
-    disposition raises `<bad-arg>` and leaves their policy unchanged. The call
-    is a no-op while `Error` is unavailable; failure to update `Error`-owned
-    storage reaches the non-reentrant error floor.
+/** Sets the default disposition for `code`. For a shared non-returning cause,
+    the only valid policy is `<abort>`. For other causes, use `<abort>`,
+    `<collect>`, `<log>`, or `<ignore>`. An invalid policy raises `<bad-arg>`
+    and leaves the previous policy unchanged. The call has no effect while
+    `Error` is unavailable. Failure to update `Error`-owned storage reaches the
+    non-reentrant error floor.
 */
 void Error.policy_set(Symbol code, Symbol disposition) {
   if (!Error.ready()) return;
@@ -71,11 +70,12 @@ void Error.bound_set(int bound) {
 }
 
 /** Captures the calling thread's `Error` policy for another thread to adopt.
-    Policy is per-thread state, so a worker starts with only the shared
-    non-returning causes locked to `<abort>`; a capture carries the starting
-    thread's dispositions across. `Error.policy_adopt` consumes the capture and
-    `Error.policy_release` discards one that no thread adopted. An unavailable
-    `Error` runtime captures nothing and returns NULL.
+    Each thread has its own policy. A worker starts with only the shared
+    non-returning causes locked to `<abort>`. To copy the starting thread's
+    dispositions to the worker, call `Error.policy_adopt` on the worker. That
+    call consumes the capture. Use `Error.policy_release` to discard a capture
+    that no thread adopted. If the `Error` runtime is unavailable,
+    `Error.policy_capture` returns NULL without capturing a policy.
     Raises: `<alloc-fail>` when the capture cannot be allocated.
 */
 void *Error.policy_capture(void) {
@@ -94,12 +94,10 @@ void *Error.policy_capture(void) {
   return capture;
 }
 
-/** Adopts a policy capture on the calling thread and releases it.
-    Each captured code takes its captured disposition; codes the capture does
-    not name keep the disposition this thread already has. A NULL capture, or
-    one adopted while `Error` is unavailable, is released without effect.
-    Failure to update `Error`-owned storage reaches the non-reentrant error
-    floor.
+/** Applies a captured policy to the calling thread, then releases the capture.
+    Only codes in the capture change disposition. A NULL capture or one adopted
+    while `Error` is unavailable is released without effect. Failure to update
+    `Error`-owned storage reaches the non-reentrant error floor.
 */
 void Error.policy_adopt(void *capture) {
   ErrorPolicyCapture adopted = capture;

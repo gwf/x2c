@@ -2,11 +2,12 @@
 
 // callbacks
 
-/** Returns a canonical `List` holding `fn` applied front to back.
-    Elements are passed as values, and mapping `nil` gives `nil` without
-    invoking or checking `fn`. A null `fn` on nonempty input raises
-    `<bad-arg>`, and a callback result of `void` raises `<void-op>` when the
-    result `List` is built.
+/** Applies `fn` to each element in order and returns the results as a
+    canonical `List`.
+    Each call passes the element by value. Mapping `nil` returns `nil` without
+    checking or calling `fn`. A null `fn` on nonempty input raises `<bad-arg>`.
+    If the callback returns `void`, constructing the result `List` raises
+    `<void-op>`.
     Raises: those causes, whatever `Func.apply` or `fn` raises, or
     `<alloc-fail>` or `<size-limit>` while constructing the result.
 */
@@ -31,15 +32,14 @@ Self List.filter(Self lst, Func pred) {
   return values;
 }
 
-/** Folds `fn` over the elements of `lst` from the left, starting at `seed`.
-    `fn` receives the accumulator and then the next element, and returns the
-    next accumulator. A `void` seed means "no seed": the first element becomes
-    the initial accumulator and the fold starts at the second, and folding
-    `nil` that way returns `void`. Empty input and a singleton with a `void`
-    seed do not invoke `fn`. A null `fn` raises `<bad-arg>` when combining
-    an element with the accumulator.
-
-    Any cause raised by `fn` propagates.
+/** Folds `fn` over `lst` from left to right, starting at `seed`.
+    Each call to `fn` takes the accumulator and the next element, in that
+    order, and returns the new accumulator. With a `void` seed, the first
+    element becomes the accumulator and the fold starts at the second element.
+    In that case, folding `nil` returns `void`.
+    Empty input requires no call to `fn`. With a `void` seed, a single element
+    also requires no call. A null `fn` raises `<bad-arg>` when combining an
+    element with the accumulator. Any cause raised by `fn` propagates.
 */
 Var List.foldl(List lst, Var seed, Func fn) {
   struct Iter storage;
@@ -82,11 +82,11 @@ int List.all(List lst, Func pred) {
   return lst.iter(&storage).all(pred);
 }
 
-/** Maps `fn` over aligned pairs from `a` and `b`, requiring `fn`.
-    The shorter input determines the result length, and an empty input does
-    not inspect the callback. `fn` receives the left and right values and is
-    invoked front to back. A null `fn` raises `<bad-arg>` from `Func.apply`
-    when the first pair forms.
+/** Applies `fn` to successive pairs of elements from `a` and `b`.
+    Each call passes the element from `a` first and the element from `b`
+    second. The result is as long as the shorter input. If either input is
+    empty, `List.map2` skips the callback check. Otherwise, a null `fn` raises
+    `<bad-arg>` from `Func.apply` on the first pair.
     Raises: whatever `Func.apply`, `fn`, or result canonicalization raises.
 */
 List List.map2(List a, List b, Func fn) {
@@ -137,10 +137,10 @@ Self List.sort_with(Self lst, Func compare) {
 }
 
 /** Returns a stable sorted copy using `Array.sort_by`'s callback contract.
-    The key runs once per element in input order; an empty List invokes none.
-    The input List is unchanged. Raises: allocation and the key's ordinary
-    causes during key extraction. Key comparisons follow `Array.sort_by`'s
-    libc `qsort` exception for nonlocal exits.
+    Calls `key` once per element in input order and skips the callback for
+    empty input. The input List is unchanged. Raises: allocation and the key's
+    ordinary causes during key extraction. Key comparisons follow
+    `Array.sort_by`'s libc `qsort` exception for nonlocal exits.
 */
 Self List.sort_by(Self lst, Func key) {
   if (!lst) return lst;

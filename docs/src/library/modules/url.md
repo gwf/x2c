@@ -15,10 +15,10 @@ Include it with `#include "url.x"`.
 
 | Function | Summary |
 | --- | --- |
-| [`Url.format_query`](#Url.format_query) | Returns `fields` as a query string of `name=value` pairs joined by `&`, in byte order of the names, with names and values percent-encoded by `String.percent_encode`. |
+| [`Url.format_query`](#Url.format_query) | Formats `fields` as a query string of `name=value` pairs joined by `&`. |
 | [`Url.parse`](#Url.parse) | Returns the components of the URL or relative reference `text`. |
-| [`Url.parse_query`](#Url.parse_query) | Returns the names and values of the query string `query` as a Map of Strings. |
-| [`Url.str`](#Url.str) | Returns `url` as text, in the order RFC 3986 section 5.3 joins the components. |
+| [`Url.parse_query`](#Url.parse_query) | Parses `query` into a Map of String names and values. |
+| [`Url.str`](#Url.str) | Formats `url` as text in the order specified by RFC 3986 section 5.3. |
 
 ### `Url`
 
@@ -27,10 +27,10 @@ Include it with `#include "url.x"`.
 
 `String Url.format_query(Map fields)`
 
-Returns `fields` as a query string of `name=value` pairs joined by
-`&`, in byte order of the names, with names and values percent-encoded
-by `String.percent_encode`. Names and values that are not Strings are
-written with their `str` form.
+Formats `fields` as a query string of `name=value` pairs joined by `&`.
+Pairs appear in byte order by name. The formatter applies
+`String.percent_encode` to each name and value. For non-String names and
+values, it first calls `str`.
 
 Source: `lib/url.x`
 
@@ -68,11 +68,11 @@ Source: `lib/url.x`
 
 `Map Url.parse_query(String query)`
 
-Returns the names and values of the query string `query` as a Map of
-Strings. Pairs are separated by `&` and split at their first `=`; a
-pair without one has the value `""`, and empty pairs are skipped. Each
-`+` becomes a space before percent-decoding, as HTML forms encode. A
-repeated name keeps its last value.
+Parses `query` into a Map of String names and values.
+The parser splits pairs at `&`, skips empty pairs, and splits each
+remaining pair at its first `=`. A pair without `=` has the value `""`. As
+in HTML forms, each `+` becomes a space before percent-decoding. For
+repeated names, the result contains the last value.
 
 **Raises:** `<malformed>` from `String.percent_decode` for an invalid
 escape.
@@ -84,10 +84,10 @@ Source: `lib/url.x`
 
 `String Url.str(Url url)`
 
-Returns `url` as text, in the order RFC 3986 section 5.3 joins the
-components. The authority is written when `url` has a host, userinfo,
-or port, or has a scheme and a path that starts with `/`, so `file:/tmp`
-formats as `file:///tmp`.
+Formats `url` as text in the order specified by RFC 3986 section 5.3.
+The output includes the authority if `url` has a host, userinfo, or port.
+It also includes the authority if `url` has a scheme and its path starts
+with `/`, so `file:/tmp` formats as `file:///tmp`.
 
 Source: `lib/url.x`
 
@@ -102,10 +102,10 @@ Source: `lib/url.x`
 
 `class Url { String scheme, userinfo, host; int port; String path, query, fragment; }`
 
-The components of a URL reference. `host` is written without the
-brackets of an IPv6 literal, `port` is 0 when the reference names none,
-and the other components keep their percent-encoding. A relative
-reference such as `/search?q=x` has no scheme or host.
+The components of a URL reference.
+For an IPv6 literal, `host` omits the brackets. If the reference specifies
+no port, `port` is 0. The other components keep their percent-encoding. A
+relative reference such as `/search?q=x` has no scheme or host.
 
 Source: `lib/url.x`
 

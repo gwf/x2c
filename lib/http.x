@@ -21,7 +21,7 @@ class HttpRequest {
   int keep_alive;
 } *;
 
-/** A buffered response. Nothing is sent until the handler returns. */
+/** A buffered response sent only after the handler returns. */
 class HttpResponse {
   int code;
   Map headers;
@@ -266,7 +266,7 @@ Router Router.put(Router r, String p, Func fn) => r.route(<put>, p, fn);
 */
 Router Router.delete(Router r, String p, Func fn) => r.route(<delete>, p, fn);
 
-/** Serves files below directory, with index.html for directories. */
+/** Serves files under `directory` and uses `index.html` for directories. */
 Router Router.files(Router router, String prefix, Path directory) {
   String pattern = String.format(
     "%s%s*rest", prefix, prefix.endswith("/") ? "" : "/");
@@ -371,7 +371,8 @@ int HttpServer.port(HttpServer s) {
   return s.listener.port();
 }
 
-/** Runs on the caller until stop; closes the queue and joins every worker.
+/** Runs the acceptor on the calling thread until stopped. Before returning, it
+    closes the queue and joins every worker.
     Raises: `<bad-arg>` for NULL.
 */
 void HttpServer.serve(HttpServer s) {
@@ -403,7 +404,7 @@ static void _accept_loop(HttpServer s) {
   }
 }
 
-/** Starts serving on a joined background Thread.
+/** Starts the acceptor on a background Thread that `stop` joins.
     Raises: `<bad-arg>` for NULL, `<bad-state>` when the server is already
     serving, or the causes of `Thread.start`.
 */
@@ -414,7 +415,8 @@ void HttpServer.start(HttpServer s) {
   s.acceptor = Thread.start(_accept, Var.new(<p48>, s));
 }
 
-/** Stops accepting and joins the background acceptor when one was started.
+/** Stops accepting connections and joins the background acceptor if you
+    started one.
     Raises: `<bad-arg>` for NULL.
 */
 void HttpServer.stop(HttpServer s) {
@@ -427,8 +429,10 @@ void HttpServer.stop(HttpServer s) {
   }
 }
 
-/** Stops and releases native resources.
-    Call after synchronous serve returns. Repeated close is harmless. */
+/** Stops the server and releases its native resources. If you called `serve`
+    synchronously, wait for it to return before calling `close`. Repeated calls
+    to `close` are harmless.
+*/
 void HttpServer.close(HttpServer s) {
   if (!s || !s.channel) return;
   s.stop(); s.listener.close(); s.channel.free(); s.channel = NULL;

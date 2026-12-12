@@ -89,7 +89,9 @@ typedef struct Func *Func;
     Its lifetime follows its owning `String` pool, which may be an ancestor.
 */
 typedef char *String;
-/** Native stdio stream handle whose opener determines close ownership. */
+/** A native stdio stream handle. How the stream was opened determines who must
+    close it.
+*/
 typedef FILE *File;
 /** Mutable traversal state whose sources must outlive its iteration. */
 typedef struct Iter *Iter;
@@ -641,12 +643,11 @@ inline Var    long.var(long x)           => Var.box_long(x);
 
 // Var to builtins
 
-/** Reports whether `value` occupies the encoding row at `top`/`bottom`.
-    `mask` selects the bits the decoder discriminates on within `top`'s
-    group, so a caller that already has the row tests it with two
-    compares instead of a decode. `var-tags.x` projects the rows that
-    qualify; a row whose decoded form carries a validity clause is not one
-    of them and must call `Var.is`.
+/** Reports whether `value` occupies the encoding row at `top`/`bottom`. Within
+    the group selected by `top`, `mask` selects the bits that distinguish the
+    row. If you already have the row, you can test it with two comparisons
+    without decoding the value. `var-tags.x` projects the eligible rows. If the
+    decoded form includes a validity clause, use `Var.is` instead.
 */
 inline int Var.is_row(
   Var value, unsigned top, unsigned long mask, unsigned long bottom) =>
@@ -948,9 +949,10 @@ int x2c_normalize_index(int index, int length) {
   return index;
 }
 
-/** Returns an explicit slice `bound` that `x2c_normalize_slice` cannot
-    read as omitted. INT_MIN becomes INT_MIN + 1, which every collection
-    shorter than INT_MAX clamps the same way.
+/** Protects an explicit slice `bound` from being treated as omitted.
+    `x2c_normalize_slice` uses INT_MIN for an omitted bound, so this function
+    maps INT_MIN to INT_MIN + 1. For collections shorter than INT_MAX, both
+    values clamp to the same endpoint.
 */
 int x2c_slice_bound(int bound) => bound == INT_MIN ? bound + 1 : bound;
 

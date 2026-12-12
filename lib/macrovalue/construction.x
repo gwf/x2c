@@ -16,24 +16,25 @@ List Macro_apply(Macro t, List values) =>
 
 // typed quotations
 
-/** Returns the name a typed quotation declares with a Name hole whose local
-    holds `value`: the name form of an `x2c_ident` spelling or a String,
-    or a binding as it is.
+/** Returns the name declared by a Name hole in a typed quotation.
+    If the local holds an `x2c_ident` spelling or a String, the result is
+    the name form of `value`. A binding passes through unchanged.
 */
 Var Macro.declared(Var value) {
   Var spelling = _spelling(value);
   return spelling is <string> ? $(spelling).var() : value;
 }
 
-/** Returns the items a typed quotation splices for an expression sequence
-    hole whose local holds `values`: each number, String, or Symbol becomes
-    its literal, as a spliced data List's items do.
+/** Returns the items to splice into an expression sequence hole in a typed
+    quotation. Each number, String, or Symbol in the local `values` becomes a
+    literal, just as in a spliced data List.
 */
 List Macro.inserted_items(List values) => _expr_values(values);
 
-/** Returns what a typed quotation builds when its code is one hole whose
-    local holds `value`: the inserted expression with the type `type`. A
-    String typed `String` is a String literal.
+/** Returns the expression for a typed quotation whose code consists of one
+    hole. The inserted expression has type `type`. If the local holds `value`
+    as a String and the specified type is `String`, the result is a String
+    literal.
 */
 List Macro.typed(List type, Var value) {
   if (value is <list> && value.list_payload().car().is_match_op())
@@ -45,13 +46,12 @@ List Macro.typed(List type, Var value) {
   return %(expr $type @(expression.cddr()));
 }
 
-/** Returns what a typed quotation inserts for one use of a hole whose
-    local holds `value`, as a rebuild inserts it. An expression hole
-    (`lifts`) takes a number, String, or Symbol as its literal. Where the
-    code takes an expression (`expression`), a binding, an `x2c_ident`
-    spelling, or a Name hole's String becomes an identifier expression;
-    in a Name hole's member position, an `x2c_ident` spelling is its
-    String.
+/** Returns the syntax to insert at one occurrence of a hole in a typed
+    quotation. Rebuilding the quotation uses `value` from the local. For an
+    expression hole (`lifts`), a number, String, or Symbol becomes a literal.
+    In expression position (`expression`), a binding, an `x2c_ident` spelling,
+    or a Name hole's String becomes an identifier expression. In the member
+    position of a Name hole, an `x2c_ident` spelling becomes its String.
 */
 Var Macro.inserted(Var value, int lifts, int expression) {
   match (value) case %(expr *): return value;

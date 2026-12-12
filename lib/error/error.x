@@ -32,12 +32,13 @@ typedef struct Error *Error;
 */
 typedef struct ErrorHandler *ErrorHandler;
 
-/** Handles a borrowed oldest-first `List` of errors raised since registration.
-    `Error` invokes callbacks synchronously from innermost registration
-    outward. Return `<handled>`, `<declined>`, or `<fatal>`; `<unwind>` is
-    reserved for compiler-generated catches. Any other result behaves as
-    `<declined>` and continues outward or to policy. The `List` and its
-    contents expire on return.
+/** Receives a borrowed `List` of errors raised since registration, oldest
+    first. `Error` calls handlers synchronously, starting with the innermost
+    registration and working outward. Each handler borrows the `List` of errors
+    and its contents only for the duration of the call. Return `<handled>`,
+    `<declined>`, or `<fatal>`. Only compiler-generated catches may return
+    `<unwind>`. Any other result counts as `<declined>`, so dispatch continues
+    to the next outer handler or to policy.
 */
 typedef Symbol (*ErrorHandlerFn)(List errors, Var data);
 

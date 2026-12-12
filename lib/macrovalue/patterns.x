@@ -15,12 +15,12 @@ static List _instantiate(Macro t, List values);
 /** Returns the table `Macro.use_subject` last set, or void. */
 Var Macro.subject(void) => macro_subject;
 
-/** Sets the `(SPELLING BINDING)` rows for global references and the
-    `(source-spelling BINDING SPELLING)` rows for renamed local bindings in
-    a compile-time call's syntax arguments. A macro value's free reference
-    recognizes only the recorded global binding; with void it recognizes
-    any binding of its spelling. The compiler sets these rows for each
-    `meta` call and carries them through the helper.
+/** Records the bindings in the syntax arguments of a compile-time call. Use
+    `(SPELLING BINDING)` rows for global references and
+    `(source-spelling BINDING SPELLING)` rows for renamed local bindings. A
+    free reference in a macro value matches only the recorded global binding.
+    With void, it matches any binding with the same spelling. The compiler sets
+    these rows for each `meta` call and carries them through the helper.
 */
 void Macro.use_subject(Var rows) { macro_subject = rows; }
 

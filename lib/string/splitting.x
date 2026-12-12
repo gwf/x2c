@@ -58,15 +58,13 @@ String String.rstrip(String str, List @chars) {
   return String.new_len(str, len);
 }
 
-/** Removes the indentation the text was written with.
-    After dropping one leading newline, take the run of spaces and tabs
-    at the start of the first content line as the prefix. Remove that exact
-    prefix from each line that starts with it. Any indentation beyond the
-    prefix remains. A line that does not
-    carry the prefix, including a blank one, is left alone, except that a
-    final line of only spaces and tabs is removed so the closing quote's own
-    indentation does not reach the result. `\r\n` is preserved because only
-    the prefix after a newline is removed.
+/** Removes the first content line's indentation from lines that share it.
+    After dropping one leading newline, `String.dedent` uses the spaces and
+    tabs at the start of the first content line as a prefix. It strips that
+    exact prefix from each matching line, preserving any extra indentation.
+    Other lines, including blank lines, stay unchanged except for a final line
+    of spaces and tabs. Removing that line keeps the closing quote's
+    indentation out of the result. Line endings such as `\r\n` stay intact.
     Raises: `<alloc-fail>` while constructing a changed result. Null input
     returns NULL and text with no prefix is returned as-is.
 */
@@ -107,16 +105,14 @@ meta native String String.remove_suffix(String str, String suffix) {
 }
 
 /** Splits `str` at the first `sep` into a three-element `List`.
-    The elements are the text before the separator, the separator itself,
-    and the text after it. When `sep` does not occur, the result is `str`
-    followed by two empty `String`s, so the shape is three elements either
-    way and a caller can destructure it without testing for the separator
-    first. A leading separator gives an empty first element and a missing
-    separator gives two empty trailing elements, so compare the middle element
-    against `sep` if you need to tell them apart. The result and any new
-    substrings are canonical and follow their owning `List` and `String` pools.
-    Unchanged `str` and `sep` elements are borrowed into the result, so a
-    transient input must outlive the returned `List`.
+    The elements are the text before the separator, the separator itself, and
+    the text after it. If `str` starts with `sep`, the first element is empty.
+    If `sep` is absent, the result is `str` followed by two empty `String`s.
+    You can always unpack three elements and compare the middle one with `sep`
+    to check for a match.
+    The result and any new substrings are canonical and follow their owning
+    `List` and `String` pools. The result borrows any unchanged `str` and `sep`
+    elements, so a transient input must outlive the returned `List`.
     Raises: `<alloc-fail>` or `<size-limit>` while constructing the result.
 */
 meta native List String.partition(String str, String sep) {

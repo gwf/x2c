@@ -15,10 +15,11 @@
 
 typedef struct _RegexNode *_RegexNode;
 
-/** A compiled pattern. `Regex.compile` makes one; the scope that made it
-    frees it. A `RegexMatch` is the `List` of `RegexCapture`s of one match,
-    indexed by capture number or name; each capture is the `List` of its
-    index, name, whether it took part, text, start, and end.
+/** A compiled pattern owned by the scope in which you call `Regex.compile`.
+    That scope frees the pattern. Each `RegexMatch` is a `List` of
+    `RegexCapture`s for one match, indexed by capture number or name. Each
+    capture is a `List` containing its index, name, whether it participated,
+    text, start, and end.
 */
 class Regex struct {
   String pattern;
@@ -196,8 +197,9 @@ List Regex.find_all(Regex r, String subject) {
   return found;
 }
 
-/** Returns the text of `subject` between the matches of `regex`, keeping
-    an empty field where two matches touch or a match sits at either end.
+/** Splits `subject` into the fields between matches of `regex`.
+    Adjacent matches leave an empty field between them. A match at the start or
+    end of the subject leaves an empty field there.
 */
 List Regex.split(Regex regex, String subject) {
   if (!regex) raise %(bad-arg (operation "Regex.split"));
@@ -231,9 +233,10 @@ String Regex.replace_all(Regex regex, String subject, String replacement) {
   return _rebuild(regex, subject, 1, NULL, replacement, 0);
 }
 
-/** Returns `subject` with every match of `regex` replaced by what `fn`
-    returns for its `RegexMatch`, inserted as is.
-    A null callback raises `<bad-arg>` when a match invokes it.
+/** Returns `subject` with each match of `regex` replaced by the result of
+    `fn`.
+    The callback receives the `RegexMatch`. Its return value is inserted
+    unchanged. A null callback raises `<bad-arg>` when a match invokes it.
     Raises: whatever `Func.apply` or `fn` raises.
 */
 String Regex.replace_fn(Regex regex, String subject, Func fn) {

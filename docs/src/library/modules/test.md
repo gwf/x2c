@@ -21,8 +21,8 @@ describes them.
 | --- | --- |
 | [`Test.check`](#Test.check) | Records a failed condition with its source text and location. |
 | [`Test.compare`](#Test.compare) | Compares boxed values and records their representations on failure. |
-| [`Test.main`](#Test.main) | Runs registered tests, returning 1 on failure or 2 for an unmatched filter. |
-| [`Test.register`](#Test.register) | Registers a function, its name, and the location of its decoration. |
+| [`Test.main`](#Test.main) | Runs registered tests and returns 1 on failure or 2 if no test matches the filters. |
+| [`Test.register`](#Test.register) | Registers a test function, its name, and the location of its decorator. |
 | [`Test.skip`](#Test.skip) | Marks the running test skipped and stops its body. |
 
 ### `Test`
@@ -42,7 +42,8 @@ Source: `lib/test.x`
 `void Test.compare(Var actual, Var expected, String file, int line)`
 
 Compares boxed values and records their representations on failure.
-Two differing multiline Strings also produce a unified difference.
+If both values are multiline Strings and they differ, the failure report
+also includes a unified diff.
 
 Source: `lib/test.x`
 
@@ -51,10 +52,12 @@ Source: `lib/test.x`
 
 `int Test.main(int argc, char **argv)`
 
-Runs registered tests, returning 1 on failure or 2 for an unmatched
-filter. `--filter TEXT` is repeatable and selects names containing any
-filter; `--list` prints selected names; `--quiet` omits passing lines.
-Unmatched filters print a zero-test summary, including with `--list`.
+Runs registered tests and returns 1 on failure or 2 if no test matches the
+filters.
+Repeat `--filter TEXT` to select names containing any of the supplied
+strings. Use `--list` to print the selected names and `--quiet` to omit
+passing tests from the output. If no test matches, the output includes a
+zero-test summary even with `--list`.
 
 Source: `lib/test.x`
 
@@ -63,8 +66,8 @@ Source: `lib/test.x`
 
 `void Test.register(const char *name, TestFunction function, const char *file, int line)`
 
-Registers a function, its name, and the location of its decoration.
-`$test` calls this before main, preserving declaration order.
+Registers a test function, its name, and the location of its decorator.
+`$test` calls this before main in declaration order.
 
 Source: `lib/test.x`
 
@@ -81,7 +84,7 @@ Source: `lib/test.x`
 
 | Type | Kind | Summary |
 | --- | --- | --- |
-| [`Test`](#Test) | alias | The receiverless owner of registered tests and their assertions. |
+| [`Test`](#Test) | alias | Operations for registering tests and checking assertions without a receiver. |
 | [`TestFunction`](#TestFunction) | callback | A registered test has no arguments and returns no value. |
 
 <a id="Test"></a>
@@ -89,7 +92,8 @@ Source: `lib/test.x`
 
 `typedef Symbol Test`
 
-The receiverless owner of registered tests and their assertions.
+Operations for registering tests and checking assertions without a
+receiver.
 
 Source: `lib/test.x`
 

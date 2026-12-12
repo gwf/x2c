@@ -11,8 +11,8 @@ Generic native function binding.
 
 | Function | Summary |
 | --- | --- |
-| [`x2c_func_pointer_argument`](#x2c_func_pointer_argument) | Returns the address value argument `i` carries. |
-| [`x2c_func_record_result`](#x2c_func_record_result) | Boxes a record result as a `<p48>` to a copy of its `size` bytes in the active `Scope`. |
+| [`x2c_func_pointer_argument`](#x2c_func_pointer_argument) | Returns the address stored in argument `i`. |
+| [`x2c_func_record_result`](#x2c_func_record_result) | Copies a record result into the active `Scope` and boxes the pointer as `<p48>`. |
 | [`x2c_func_reference_argument`](#x2c_func_reference_argument) | Checks a reference argument whose stored pointee matches `want` exactly. |
 | [`x2c_func_value_argument`](#x2c_func_value_argument) | Checks and converts value argument `i`, reporting its position. |
 | [`Func.apply`](#Func.apply) | Invokes a bound native function synchronously and returns its boxed result. |
@@ -35,11 +35,11 @@ Generic native function binding.
 
 `void *x2c_func_pointer_argument(Func fn, const FuncArg *argv, unsigned i)`
 
-Returns the address value argument `i` carries. Generated adapters use it
-for a pointer parameter with no `Var` tag of its own, such as
-`const char *` or `struct timespec *`, and for a record passed by value,
-whose bytes the adapter copies. Any pointer, reference, or `String`
-argument is accepted, as C converts it to the parameter's pointer type.
+Returns the address stored in argument `i`. Generated adapters use it for
+pointer parameters without a `Var` tag of their own, such as `const char *`
+or `struct timespec *`. For a record passed by value, the adapter copies
+the bytes at that address. Any pointer, reference, or `String` argument is
+accepted. C converts it to the pointer type of the parameter.
 
 **Raises:** `<bad-types>` for any other argument.
 
@@ -49,8 +49,8 @@ Source: `lib/func/func.x`
 
 `Var x2c_func_record_result(const void *bytes, size_t size)`
 
-Boxes a record result as a `<p48>` to a copy of its `size` bytes in the
-active `Scope`.
+Copies a record result into the active `Scope` and boxes the pointer as
+`<p48>`. The copy contains all `size` bytes.
 
 Source: `lib/func/func.x`
 
@@ -116,10 +116,9 @@ Source: `lib/func/func.x`
 
 `inline Var Func.apply_value(Func fn, Var value)`
 
-Applies `fn` to one argument passed by value.
-`value` travels as `FuncArg.value` carries it, so a callback with a
-reference parameter raises `<bad-types>`. Returns, owns, and raises as
-`Func.apply` does.
+Applies `fn` to one argument passed by value. The call passes `value` using
+`FuncArg.value`. A callback with a reference parameter raises
+`<bad-types>`. Results, ownership, and failures follow `Func.apply`.
 
 Source: `lib/func/func.x`
 
@@ -128,9 +127,9 @@ Source: `lib/func/func.x`
 
 `inline Var Func.apply_values(Func fn, Var left, Var right)`
 
-Applies `fn` to two arguments passed by value, `left` then `right`.
-Each travels as `Func.apply_value` carries its argument. Returns, owns,
-and raises as `Func.apply` does.
+Applies `fn` to two arguments passed by value, `left` then `right`. Each
+argument is passed as in `Func.apply_value`. Results, ownership, and
+failures follow `Func.apply`.
 
 Source: `lib/func/func.x`
 
@@ -152,15 +151,14 @@ Source: `lib/func/func.x`
 
 `Func Func.new(FuncAdapter adapter, List signature)`
 
-Builds a native-function binding in the current `Scope`.
-A final `(.... "List")` or `(.... "Map")` signature parameter, the Type
-of a `List @name` or `Map @name` parameter, selects rest calling
-semantics.
-A direct function expression is compiler-adapted; an expression already
-typed `FuncAdapter` is stored as supplied. The canonical `signature` and
-adapter code are borrowed for the `Func` lifetime. Only the signature's
-outer shape is checked here, so a hand-written adapter must agree with its
-parameter count and types.
+Builds a native-function binding in the current `Scope`. A final `List
+@name` or `Map @name` parameter selects rest calling semantics. Its Type in
+the signature is `(.... "List")` or `(.... "Map")`, respectively. The
+compiler adapts a direct function expression and stores an expression
+already typed `FuncAdapter` as supplied. The binding borrows the canonical
+`signature` and adapter code for the `Func` lifetime. Only the outer shape
+of the signature is checked here. If you write an adapter, match its
+parameter count and types to the signature.
 
 **Raises:** `<bad-sig>` for a null adapter or a malformed signature, and
 `<alloc-fail>` when binding storage cannot be allocated.
@@ -172,15 +170,14 @@ Source: `lib/func/func.x`
 
 `Func Func.new_context(FuncAdapter adapter, List signature, const void *context, size_t context_size)`
 
-Builds a binding with copied context in the current `Scope`.
-A final `(.... "List")` or `(.... "Map")` signature parameter, the Type
-of a `List @name` or `Map @name` parameter, selects rest calling
-semantics.
-The max_align_t-aligned bytes share the `Func` allocation. The byte copy is
-shallow: changing the source bytes does not change the binding, while any
-pointers inside them keep their original targets and lifetimes. A zero
-size may use NULL storage. The canonical `signature` and adapter code are
-borrowed for the `Func` lifetime.
+Builds a binding with copied context in the current `Scope`. A final `List
+@name` or `Map @name` parameter selects rest calling semantics. Its Type in
+the signature is `(.... "List")` or `(.... "Map")`, respectively. The copy
+shares the `Func` allocation and has max_align_t alignment. Changing the
+source bytes leaves the copy unchanged. Pointers in the copy retain their
+original targets and lifetimes. A zero size allows NULL storage. The
+binding borrows the canonical `signature` and adapter code for the `Func`
+lifetime.
 
 **Raises:** `<bad-arg>` when a nonzero size has no source, `<size-limit>` when
 the allocation size overflows, `<bad-sig>` for a null adapter or malformed
@@ -193,13 +190,12 @@ Source: `lib/func/func.x`
 
 `Func Func.new_rest(FuncAdapter adapter, List signature)`
 
-Builds a native binding with fixed parameters and a List rest tail.
-The signature ends in `List` or `(.... "List")`. The adapter receives
-fixed arguments followed by a List containing the remaining values in
-order.
-A signature with only one List parameter retains the zero-prefix behavior.
-The canonical signature and adapter code are borrowed for the Func
-lifetime. The result belongs to the current Scope.
+Builds a native binding with fixed parameters and a List rest tail. The
+signature ends in `List` or `(.... "List")`. The adapter receives the fixed
+arguments followed by a List of the remaining values in order. If the
+signature has only one List parameter, the List contains all the arguments.
+The binding belongs to the current Scope and borrows the canonical
+signature and adapter code for the Func lifetime.
 
 **Raises:** `<bad-sig>` for a null adapter, malformed signature, or a final
 parameter other than List or `(.... "List")`, and `<alloc-fail>` for

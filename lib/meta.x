@@ -31,8 +31,9 @@
 #include "symbol.x"
 #include "symbolset.x"
 
-/** A macro as a value: called to build code, or used in a Match `case` to
-    recognize code and capture its parameters.
+/** A macro value for building and recognizing code. Call the macro to build
+    code. Use it in a Match `case` to recognize that code and capture the
+    macro's parameters.
 */
 typedef List Macro;
 
@@ -67,15 +68,15 @@ typedef List Code;
 
 // meta parameter types
 
-/** A `meta` parameter declared `TypeInfo` receives, at a `$` call, the
-   description of its argument's type: `((name N) (kind K) (type T)
-   (fields F) (methods M))`. Read a part with `List.assoc`.
+/** Describes an argument's type at a `$` call. A `meta` parameter declared
+    `TypeInfo` receives `((name N) (kind K) (type T) (fields F) (methods M))`.
+    Use `List.assoc` to read a part.
 */
 typedef List TypeInfo;
 
-/** A `meta` parameter declared `Source` receives, at a `$` call, captured
-   syntax with the source text it came from: `((text T) (file F) (syntax
-   S))`. `Code.source_text` and `x2c_embed_text` read it directly.
+/** Pairs captured syntax with its original source text at a `$` call. A `meta`
+    parameter declared `Source` receives `((text T) (file F) (syntax S))`. Both
+    `Code.source_text` and `x2c_embed_text` read it directly.
 */
 typedef List Source;
 
@@ -87,10 +88,10 @@ typedef List Source;
    code only refers to. */
 
 /** Returns the canonical semantic type of captured code in the current
-    expansion. Unbound expressions, name values, and untyped quotations are
-    resolved in that expansion. The type omits the qualifiers of the value
-    itself and keeps those of what a pointer points at and of what a
-    function returns.
+    expansion. The compiler resolves unbound expressions, name values, and
+    untyped quotations in that expansion. It drops qualifiers on the value
+    itself and preserves qualifiers on a pointer's target or a function's
+    return type.
 */
 meta Type Code.type(Code value);
 
@@ -99,36 +100,35 @@ meta Type Code.type(Code value);
 */
 meta Var Code.value(Code code);
 
-/** Returns the source text the developer wrote for `syntax`, exactly as it
-    appears in the file: the text a `Source` argument carries. Fails the
-    expansion when the captured syntax is incomplete.
+/** Returns the original source text of `syntax` exactly as it appears in the
+    file. This is the text carried by a `Source` argument. Incomplete syntax
+    causes the expansion to fail.
 */
 meta String Code.source_text(Var syntax);
 
-/** Returns the spelling of the binding `syntax` names: an identifier
-    `String`, or identifier or binding syntax. Fails the expansion when
-    `syntax` is neither or names an unknown binding.
+/** Returns the spelling of a binding. Pass an identifier `String`, identifier
+    syntax, or binding syntax. Any other input or an unknown binding causes the
+    expansion to fail.
 */
 meta String Code.binding_spelling(Var syntax);
 
-/** Returns the spelling of the function `function` defines. */
+/** Returns the function name as spelled in its definition. */
 meta String Code.name(Code function);
 
-/** Returns the `Func` signature of the function `value` defines or names,
-    the form `Func.new` takes, as `((func ("Var")) "Var")`.
+/** Returns the `Func` signature for a function definition or name. The result
+    has the form that `Func.new` accepts, such as `((func ("Var")) "Var")`.
 */
 meta List Code.native_signature(Code value);
 
-/** Returns the expression reading the parameter of `function` spelled
-    `name`. Fails the expansion when `function` has no such parameter.
+/** Returns an expression that reads the parameter named `name`. If the
+    function has no such parameter, the expansion fails.
 */
 meta Code Code.parameter(Code function, String name);
 
-/** Returns the `(NAME TYPE)` parameter rows of the function `function`
-    defines, declares, or names: function or prototype syntax, a captured
-    identifier or binding, an `x2c_ident`, or a function name `String`.
-    Unnamed parameters and `...` use `""` as their name. A `(void)`
-    parameter list or non-function returns NULL.
+/** Returns a function's parameters as `(NAME TYPE)` rows. Pass function or
+    prototype syntax, a captured identifier or binding, an `x2c_ident`, or a
+    function name `String`. The name is `""` for unnamed parameters and `...`.
+    The result is NULL for a `(void)` parameter list or a non-function.
 */
 meta List Code.named_parameters(Var function);
 
@@ -141,15 +141,14 @@ meta List Code.body(Code function);
 */
 meta List Code.arguments(Code parameters);
 
-/** Tests whether control cannot reach the end of the statement
-    `statement`, because it ends in a `return` or in a raise or call that
-    does not return.
+/** Tests whether a statement ends in a `return`, a non-returning raise,
+    or a call that never returns.
 */
 meta int Code.exits(Code statement);
 
-/** Returns the C spelling of the static string literal `value` holds as a
-    printf-family format, or NULL when the format is not known until the
-    program runs. A `String` literal's text is spelled as a C literal.
+/** Returns the C spelling of a static printf-family format string. A `String`
+    literal becomes a C literal. If the format is known only at runtime, the
+    result is NULL.
 */
 meta String Code.format(Code value);
 
@@ -168,89 +167,97 @@ meta Var Code.pattern_value(Code pattern);
    What a translator returns: code converted, promoted, or called as the
    compiler would, marked as lowered code, which binding keeps as it is. */
 
-/** Returns the expression `value` converted to `target` as a destination of
-    that type converts it.
+/** Returns the expression with the conversion a destination of type `target`
+    would apply.
 */
 meta Code Code.convert(Code value, Type target);
 
-/** Returns `value` as a `String` when it is a C string literal, or one in
-    parentheses or in both arms of a conditional, as a method receiver,
-    a `foreach` collection, or a raise detail converts one; returns any
-    other `value` itself.
+/** Promotes a C string literal to a `String` and returns other values
+    unchanged. The same promotion applies to a parenthesized literal or a
+    conditional with literals in both arms. This is the conversion used for
+    method receivers, `foreach` collections, and raise details.
 */
 meta Code Code.promoted(Code value);
 
-/** Returns a `type` expression that calls the protocol member `member`
-    with `arguments`, each converted to its parameter and evaluated once,
-    in order, before the call.
+/** Returns an expression of type `type` that calls the protocol member. Before
+    the call, each argument is evaluated once in order and converted to its
+    parameter type.
 */
 meta Code Code.call_in_order(Code member, List arguments, Type type);
 
-/** Returns `code`, which is already bound and typed, marked so that
-    binding keeps it as it is and does not search it for a leftover binder.
-    The transform still lowers it as written, with the code around it; the
-    source parts of a rewrite's input that it holds lower in place, outside
-    the rule that returned it. Each of `effects` applies first, in order; a
-    `(cleanup TOKEN PLACED)` row replaces TOKEN in `code` with the lowered
-    statements PLACED and marks the unit as needing exception support.
-    Supply effect rows as separate arguments, or omit them for no effects.
+/** Marks bound, typed code so the binder preserves it and skips the search for
+    leftover binders. The transform still lowers the code as written, along
+    with the surrounding code. Any parts of the original input embedded in the
+    rewrite are lowered in place, outside the rule that returned them.
+
+    The compiler first applies the effects in order. A `(cleanup TOKEN PLACED)`
+    row replaces TOKEN in `code` with the lowered statements PLACED and marks
+    the unit as needing exception support. Pass each effect row as a separate
+    argument, or omit them all.
 */
 meta Code Code.lowered(Code code, List @effects);
 
-/** Returns `code`, which is already bound and typed, marked so that a
-    translator's result or placed code is lowered without being bound
-    again. Each of `effects` applies first, in order; a
-    `(new-name TOKEN ROLE)` row replaces TOKEN in `code` with a fresh
-    binding. Supply effect rows as separate arguments, or omit them.
+/** Marks bound, typed code for lowering without another binding pass. Use this
+    for a translator's result or for placed code. The compiler first applies
+    the effects in order. A `(new-name TOKEN ROLE)` row replaces TOKEN in
+    `code` with a fresh binding. Pass each effect row as a separate argument,
+    or omit them all.
 */
 meta Code Code.bound(Code code, List @effects);
 
-/** Returns `(SIGNATURE (TYPE READ)...)` for a `Func` adapter of a `Var`
-    function that takes `parameters`, a lambda's parameters: its signature
-    as a constant `List`, and for each parameter, the expression that reads
-    its argument from `argv`, the argument vector of the `Func` `fn`, with
-    the type of the local that holds it, a pointer for a reference.
+/** Returns the signature and argument reads for a `Func` adapter to a `Var`
+    function with the lambda's parameters. The result has the form
+    `(SIGNATURE (TYPE READ)...)`. SIGNATURE is a constant `List`. For each
+    parameter, READ is the expression that reads its argument from `argv`, the
+    argument vector of the `Func` `fn`. TYPE is the local variable's type, a
+    pointer for a reference.
 */
 meta List Code.func_parameters(Code parameters, Code fn, Code argv);
 
 /* registering translators */
 
-/** Registers a translator for the code `pattern` recognizes: a macro with
-    optional hole patterns, whose recognition uses the source views and
-    binding identity rules of a macro-valued case, or a Match pattern.
+/** Registers a translator for code that matches `pattern`. Supply a Match
+    pattern or a macro with optional hole patterns. For a macro, recognition
+    follows the source views and binding identity rules of a macro-valued case.
     NULL holes use the macro's named captures.
 
-    The pattern's form selects the operations that test it: an indexed
-    access, assignment, binary, unary or postfix operator, a member call
-    by receiver type, a call by callee spelling, a collection, string or
-    lambda literal, or a destructuring assignment. Statement rules cover
-    `if`, `while`, `do`, `for`, `return`, blocks, expression statements,
-    `switch`, `try`, `raise`, `match`, destructuring declarations and
-    protocol conformance. A function pattern matches definitions.
-    An operator the pattern writes as `(!or OP...)`
-    registers it for each operator. An operator pattern that types the
-    operation or an operand `Var`, or an alias of it, takes the dynamic
-    operations instead: those with an operand of `Var` identity that no
-    protocol member resolved, each
-    presented typed `Var`. A member call whose receiver pattern is
-    `(expr MARK *)`, with a field keyword Symbol for its type, takes the
-    calls that find no member on a receiver whose aggregate declares a field
-    with that keyword, such as `delegate`.
+    The compiler tests the pattern against operations of the corresponding
+    form. Expression forms include indexed access, assignment, binary, unary
+    and postfix operators, member calls by receiver type, calls by callee
+    spelling, collection, string and lambda literals, and destructuring
+    assignments. Statement rules cover `if`, `while`, `do`, `for`, `return`,
+    blocks, expression statements, `switch`, `try`, `raise`, `match`,
+    destructuring declarations and protocol conformance. A function pattern
+    matches definitions.
 
-    A `Unit` macro whose body is one function definition, or only its one
-    `Function` hole, registers a function rule. The compiler offers each
-    program function definition to the function rules once, bound and typed,
-    before its body lowers. Compiler-written definitions, including lifted
-    lambda bodies, bypass program function rules. So does the code a
-    shipped component writes, such as the `String.join` call of an
-    interpolated String or the `Map.update_n` call of a Map literal; the
-    program's expressions it holds still reach program rules.
-    Rules keyed by the return type and storage the pattern spells come
-    before rules whose pattern holds a hole there. A rule declines by
-    returning its input, void, or null, and then costs only its match and
-    call. A replacement is a function definition to bind, or a bound or
-    lowered code-value carrier; it is lowered as written and offered to
-    the other rules, but not again to the rule that returned it.
+    Writing `(!or OP...)` in an operator pattern registers the rule for each
+    listed operator. If the pattern gives the operation or an operand the type
+    `Var` or an alias of it, the rule applies to dynamic operations. These have
+    an operand with `Var` identity and no resolution through a protocol member.
+    The compiler presents each operation with type `Var`.
+
+    For a member call, the receiver pattern `(expr MARK *)` can use a field
+    keyword Symbol as its type. The rule applies when member lookup fails and
+    the receiver's aggregate declares a field with that keyword, such as
+    `delegate`.
+
+    A `Unit` macro registers a function rule if its body consists of one
+    function definition or just its one `Function` hole. The compiler applies
+    function rules to each program function definition once, after binding and
+    typing it and before lowering its body. It skips compiler-generated
+    definitions, including lifted lambda bodies.
+
+    Program rules also skip code generated by shipped components, such as the
+    `String.join` call for an interpolated String or the `Map.update_n` call
+    for a Map literal. The compiler still applies program rules to the
+    program's expressions inside that code.
+
+    The compiler tries rules with explicit return type and storage before rules
+    with holes in those positions. To decline a match, return the input, void,
+    or null. The only cost then is the match and the call. A replacement can be
+    a function definition to bind or a bound or lowered code-value carrier. The
+    compiler lowers the replacement as written and tries the other rules on it.
+    It skips the rule that produced the replacement.
 */
 meta Code Code.register_rewrite(Code function, List pattern, List holes);
 
@@ -279,7 +286,7 @@ meta int Type.is_text(Type type);
 */
 meta int Type.is_value(Type type);
 
-/** Returns the type the type key `type` resolves to through its typedefs. */
+/** Returns the underlying type after resolving typedefs. */
 meta Type Type.resolve(Type type);
 
 /** Returns `(BASE MODIFIERS)`, the declaration parts that spell `type` in
@@ -287,7 +294,7 @@ meta Type Type.resolve(Type type);
 */
 meta List Type.parts(Type type);
 
-/** Returns the type the pointer or array `type` refers to. */
+/** Returns the type a pointer points to or the element type of an array. */
 meta Type Type.element(Type type);
 
 /** Returns the parameter types of the function `type`, or of the function
@@ -309,14 +316,14 @@ meta Type Type.aggregate(Type type);
 */
 meta List Type.fields(Type type);
 
-/** Returns the `(NAME TYPE)` layout rows of the type `type` resolves to,
-    including its unnamed members.
+/** Returns the resolved type's layout as `(NAME TYPE)` rows, including unnamed
+    members.
 */
 meta List Type.layout(Type type);
 
-/** Returns the `(NAME TYPE)` layout rows of the fields of the aggregate tag
-    `aggregate` declared with the field keyword `mark`, such as `delegate`,
-    in declaration order.
+/** Returns the fields declared with a given field keyword, such as `delegate`.
+    The result lists the matching fields of the aggregate tag as `(NAME TYPE)`
+    rows in declaration order.
 */
 meta List Type.marked_fields(Type aggregate, Symbol mark);
 
@@ -326,11 +333,11 @@ meta List Type.marked_fields(Type aggregate, Symbol mark);
 */
 meta List Type.members(Type type);
 
-/** Returns how ordinary member lookup selects `name` on a `type` receiver
-    with `.`: `(field ACCESS TYPE)`, `(method BINDING SIGNATURE)`,
-    `(ambiguous PACKAGE...)` when imported packages each provide the method,
-    or NULL. Methods are selected only when `call` is nonzero, as for a
-    call.
+/** Returns the result of ordinary `.` lookup for `name` on a receiver of type
+    `type`. A field gives `(field ACCESS TYPE)` and a method gives
+    `(method BINDING SIGNATURE)`. If several imported packages provide the
+    method, the result is `(ambiguous PACKAGE...)`. A failed lookup returns
+    NULL. Lookup selects methods only when `call` is nonzero, as for a call.
 */
 meta List Type.resolve_member(Type type, String name, int call);
 
@@ -339,13 +346,14 @@ meta List Type.resolve_member(Type type, String name, int call);
 */
 meta Code Type.protocol_member(Type type, String name);
 
-/** Returns the callable a bracket read on a `type` value calls: its own
-    `getindex`, else the selected protocol member, or null.
+/** Returns the callable used for a bracket read. Lookup checks the type's own
+    `getindex` first, then the selected protocol member. If neither is
+    available, the result is null.
 */
 meta Code Type.getter(Type type);
 
-/** Returns the runtime helper that applies a dynamic update to a `type`
-    lvalue, a numeric scalar, or null for any other type.
+/** Returns the runtime helper for a dynamic update to a numeric scalar lvalue.
+    For any other type, the result is null.
 */
 meta String Type.update_helper(Type type);
 
@@ -371,17 +379,15 @@ meta String Type.reverse_name(String base, String participant);
 */
 meta List x2c_ident(String spelling);
 
-/** Returns a new binding for the identifier role `role`, so that code
-    a meta function places can
-    declare it and its result can refer to it. Fails the expansion when
-    `role` is not an identifier.
+/** Creates a binding that a meta function can declare in placed code and
+    reference in its result. The expansion fails if `role` is not an
+    identifier.
 */
 meta List x2c_binding_fresh(String role);
 
-/** Returns the binding the unit gave `key`, or the first time a new one
-    for `role`, so that code placed once for `key` and
-    each result that refers to it agree. Fails the expansion when `role`
-    is not an identifier.
+/** Returns the unit's binding for `key`, creating one for `role` on first use.
+    Code placed once for that key and every result that refers to it use the
+    same binding. The expansion fails if `role` is not an identifier.
 */
 meta List x2c_binding_for(Var key, String role);
 
@@ -400,19 +406,19 @@ meta int x2c_invocation_line(void);
 /** Returns the column the macro invocation begins at. */
 meta int x2c_invocation_column(void);
 
-/** Returns the text of the file at `path`, a `String` or a `Source`
-    holding a `String` literal, resolved against the source that named it,
-    and records it as a translation dependency. Fails the expansion when it
-    cannot be read.
+/** Reads a file as text and records it as a translation dependency. Pass a
+    `String` or a `Source` containing a `String` literal. The compiler resolves
+    the path relative to the source file that named it. If the file cannot be
+    read, the expansion fails.
 */
 meta String x2c_embed_text(Var path);
 
-/** Returns the collected declarations of any included file whose path ends
-    with `header_suffix` (on a `/` path boundary or exact match), in
-    deterministic order as `(KIND NAME TYPE)` rows where `KIND` is
-    `<function>`, `<typedef>`, `<struct>`, `<union>`, `<enum>`,
-    `<enumerator>`, or `<variable>`. Returns NULL when no matching file
-    was collected.
+/** Returns the collected declarations from included files whose paths end in
+    `header_suffix`. The suffix must match the whole path or start at a `/`
+    boundary. The result contains `(KIND NAME TYPE)` rows in deterministic
+    order. Each `KIND` is `<function>`, `<typedef>`, `<struct>`, `<union>`,
+    `<enum>`, `<enumerator>`, or `<variable>`. If no matching file was
+    collected, the result is NULL.
 */
 meta List x2c_header_declarations(String header_suffix);
 
@@ -421,33 +427,44 @@ meta List x2c_header_declarations(String header_suffix);
    A macro that contributes code beyond its own result asks where it
    stands and places that code where the compiler finishes it. */
 
-/** Returns the innermost `what` around the invocation, or nothing when
-    there is none. `<declarator>` returns the initialized declarator whose
-    initializer directly holds the invocation, as its one-declarator
-    declaration; `<statement>` the enclosing block item, or while lowering
-    the item being lowered, as its origin anchor for
-    `x2c_diagnostic_fail_at`; `<function>` the enclosing function
-    definition, whose body is still the empty `(seq)`; and `<unit>` a
-    `String` expression of the unit's path.
+/** Returns the innermost enclosing construct of the requested kind, or nothing
+    if there is none.
+
+    Use `<declarator>` for the initialized declarator whose initializer
+    directly contains the invocation. The result is a declaration with just
+    that declarator.
+
+    Use `<statement>` for the enclosing block item or, during lowering, the
+    item being lowered. The result is its origin anchor for
+    `x2c_diagnostic_fail_at`.
+
+    Use `<function>` for the enclosing function definition. Its body is still
+    the empty `(seq)`. Use `<unit>` for a `String` expression of the unit's
+    path.
 */
 meta Code x2c_enclosing(Symbol what);
 
-/** Places `code` under the expansion's transaction. `where` is
-    `%(after-statement)`, after the enclosing block item or the
-    initialized declarator whose initializer holds the invocation;
-    `%(block-exit)`, run on every transfer that leaves the enclosing block
-    after that item or declarator, as `defer code` written after it runs;
-    `%(function-entry)`, at the entry of the enclosing function
-    definition, after its parameters bind and before its first statement,
-    in placement order, at parse or transform time; while parsing, code in
-    a lambda body enters the definition that holds the lambda, and while
-    lowering, the lambda's own lifted function;
-    `%(unit-support)` among the unit's file-scope support declarations, or
-    `%(unit-support KEY)` once for each KEY; or `%(unit-init)` in the
-    unit's initialization, or `%(unit-init AREA)` in its `protocol`,
-    `prepare`, `statics`, or `finish` area. Code placed after a declarator
-    requires the expansion's result to be that declarator's complete
+/** Places `code` as part of the expansion's transaction.
+
+    Use `%(after-statement)` to place code after the enclosing block item or
+    the initialized declarator whose initializer contains the invocation. To
+    place code after a declarator, the expansion must supply the complete
     initializer.
+
+    Use `%(block-exit)` to run code on every transfer out of the enclosing
+    block after that item or declarator. This has the effect of writing
+    `defer code` immediately after it.
+
+    Use `%(function-entry)` at parse or transform time to insert code at the
+    entry of the enclosing function. The code runs in placement order after the
+    parameters bind and before the first statement. For an invocation in a
+    lambda body, placement during parsing targets the function containing the
+    lambda. Placement during lowering targets the lambda's own lifted function.
+
+    Use `%(unit-support)` for file-scope support declarations or
+    `%(unit-support KEY)` to place them once per KEY. Use `%(unit-init)` for
+    unit initialization or `%(unit-init AREA)` to select the `protocol`,
+    `prepare`, `statics`, or `finish` area.
 */
 meta void x2c_place(List where, Code code);
 
@@ -462,18 +479,19 @@ meta void x2c_place(List where, Code code);
 */
 meta void x2c_diagnostic_fail(String message, List @notes);
 
-/** Reports `message` with `notes` under `category`, such as `<parse>` or
-    `<type>`, at `node`, syntax the macro received, and fails the
-    expansion. The position is the first one recorded in or around `node`,
-    such as a captured statement's; a node without one reports at the macro
-    invocation. This does not return.
+/** Reports a diagnostic at syntax received by the macro and fails the
+    expansion. The diagnostic includes `message` and `notes` under `category`,
+    such as `<parse>` or `<type>`. The compiler uses the first position
+    recorded in or around `node`, such as a captured statement's position. If
+    no position is available, it reports at the macro invocation. This call
+    never returns.
 */
 meta void x2c_diagnostic_fail_at(
   Var node, Symbol category, String message, List @notes);
 
-/** Reports `message` with `notes` under `category` at `node`, located as
-    `x2c_diagnostic_fail_at` locates it, and returns so the expansion
-    continues. The translation fails when it finishes.
+/** Reports an error at `node` and lets the expansion continue. The compiler
+    locates `node` as in `x2c_diagnostic_fail_at` and reports `message` with
+    `notes` under `category`. The translation fails when it finishes.
 */
 meta void x2c_diagnostic_error_at(
   Var node, Symbol category, String message, List @notes);
@@ -485,11 +503,11 @@ meta void x2c_diagnostic_warn(String message, List @notes);
 
 // definition hashes
 
-/** Returns a `Map` from each function or initialized file-static value the
-    unit has defined so far to its definition's String hash, from the first
-    token after any `meta` marker to the end of its body or initializer.
-    The compiler links copies of shipped `meta` code and binds a definition
-    to its copy only when these hashes agree.
+/** Returns a `Map` of definition hashes for functions and initialized
+    file-static values defined so far in the unit. Each definition maps to a
+    String hash. Hashing starts at the first token after any `meta` marker and
+    ends with the body or initializer. The compiler links copies of shipped
+    `meta` code and binds a definition to its copy only when the hashes agree.
 */
 meta Map x2c_meta_definition_hashes(void);
 

@@ -25,8 +25,8 @@ Include it with `#include "regex.x"`.
 | [`Regex.pattern`](#Regex.pattern) | Returns the text `regex` was compiled from. |
 | [`Regex.replace`](#Regex.replace) | Returns `subject` with the first match of `regex` replaced. |
 | [`Regex.replace_all`](#Regex.replace_all) | Returns `subject` with every match of `regex` replaced, expanding `replacement` as `replace` does. |
-| [`Regex.replace_fn`](#Regex.replace_fn) | Returns `subject` with every match of `regex` replaced by what `fn` returns for its `RegexMatch`, inserted as is. |
-| [`Regex.split`](#Regex.split) | Returns the text of `subject` between the matches of `regex`, keeping an empty field where two matches touch or a match sits at either end. |
+| [`Regex.replace_fn`](#Regex.replace_fn) | Returns `subject` with each match of `regex` replaced by the result of `fn`. |
+| [`Regex.split`](#Regex.split) | Splits `subject` into the fields between matches of `regex`. |
 | [`RegexCapture.end`](#RegexCapture.end) | Returns the byte offset after the capture, or -1. |
 | [`RegexCapture.index`](#RegexCapture.index) | Returns the capture number, with 0 for the whole match. |
 | [`RegexCapture.matched`](#RegexCapture.matched) | Reports whether the capture took part in the match. |
@@ -146,9 +146,10 @@ Source: `lib/regex.x`
 
 `String Regex.replace_fn(Regex regex, String subject, Func fn)`
 
-Returns `subject` with every match of `regex` replaced by what `fn`
-returns for its `RegexMatch`, inserted as is.
-A null callback raises `<bad-arg>` when a match invokes it.
+Returns `subject` with each match of `regex` replaced by the result of
+`fn`.
+The callback receives the `RegexMatch`. Its return value is inserted
+unchanged. A null callback raises `<bad-arg>` when a match invokes it.
 
 **Raises:** whatever `Func.apply` or `fn` raises.
 
@@ -159,8 +160,9 @@ Source: `lib/regex.x`
 
 `List Regex.split(Regex regex, String subject)`
 
-Returns the text of `subject` between the matches of `regex`, keeping
-an empty field where two matches touch or a match sits at either end.
+Splits `subject` into the fields between matches of `regex`.
+Adjacent matches leave an empty field between them. A match at the start or
+end of the subject leaves an empty field there.
 
 Source: `lib/regex.x`
 
@@ -266,7 +268,7 @@ Source: `lib/regex.x`
 
 | Type | Kind | Summary |
 | --- | --- | --- |
-| [`Regex`](#Regex) | class | A compiled pattern. |
+| [`Regex`](#Regex) | class | A compiled pattern owned by the scope in which you call `Regex.compile`. |
 | [`RegexCapture`](#RegexCapture) | alias | One capture of a match: index, name, matched, text, start, end. |
 | [`RegexMatch`](#RegexMatch) | alias | The captures of one match, with the whole match at index 0. |
 
@@ -275,10 +277,11 @@ Source: `lib/regex.x`
 
 `class Regex struct { String pattern; _RegexNode program; int capture_count; List capture_names; int caseless, multiline, dotall; } *`
 
-A compiled pattern. `Regex.compile` makes one; the scope that made it
-frees it. A `RegexMatch` is the `List` of `RegexCapture`s of one match,
-indexed by capture number or name; each capture is the `List` of its
-index, name, whether it took part, text, start, and end.
+A compiled pattern owned by the scope in which you call `Regex.compile`.
+That scope frees the pattern. Each `RegexMatch` is a `List` of
+`RegexCapture`s for one match, indexed by capture number or name. Each
+capture is a `List` containing its index, name, whether it participated,
+text, start, and end.
 
 Source: `lib/regex.x`
 

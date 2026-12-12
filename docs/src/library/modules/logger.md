@@ -77,7 +77,7 @@ Source: `lib/logger.x`
 | [`Logger.min_level`](#Logger.min_level) | Returns `logger`'s minimum enabled level. |
 | [`Logger.remove_sink`](#Logger.remove_sink) | Removes and invalidates `sink`, returning one when it belonged to `logger`. |
 | [`Logger.set_min_level`](#Logger.set_min_level) | Sets the minimum enabled level and returns one. |
-| [`Logger.should_log`](#Logger.should_log) | Reports whether an event would reach at least one sink. |
+| [`Logger.should_log`](#Logger.should_log) | Reports whether at least one sink would receive the event. |
 | [`Logger.shutdown`](#Logger.shutdown) | Shuts down process-wide `Logger` integration. |
 | [`Logger.sink_count`](#Logger.sink_count) | Returns the number of configured sinks. |
 | [`Logger.trace`](#Logger.trace) | Logs borrowed `fields` synchronously at trace level under `category`. |
@@ -417,9 +417,9 @@ Source: `lib/logger.x`
 
 `int Logger.should_log(Logger logger, Symbol level, Symbol category)`
 
-Reports whether an event would reach at least one sink.
-A category names an event rather than filtering it. A NULL category, no
-sinks, `<off>`, an invalid level, or a filtered level returns zero.
+Reports whether at least one sink would receive the event. A category
+identifies the event and has no filtering role. The call returns zero for a
+NULL category, no sinks, `<off>`, an invalid level, or a filtered level.
 
 **Raises:** `<bad-arg>` for a NULL `Logger`.
 

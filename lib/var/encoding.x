@@ -142,17 +142,17 @@ meta native Symbol Var.kind(Var v) {
   return x2c_var_taginfo[decoded.valid ? decoded.id : _f64_].kind;
 }
 
-/** Reports whether `v` is the absence sentinel `void`.
-    An API returns `void` to say there is nothing here. It is excluded from
-    every collection and iterator value domain: it cannot be pushed into an
-    `Array` or stored in a `Map`. Equality and identity still inspect it. Two
-    sentinels compare equal and identical, while one sentinel and one
-    ordinary value compare unequal. Truthiness, hashing, ordering, conversion,
-    and iteration on `void` raise to a matching catch or terminate.
+/** Reports whether `v` is the absence sentinel `void`. Collections and
+    iterators exclude `void` from their values. For example, you cannot push it
+    into an `Array` or store it in a `Map`. Equality and identity tests accept
+    `void`. Two sentinels are equal and identical. A sentinel and an ordinary
+    value compare unequal. Using `void` for a truth test, hash, ordering,
+    conversion, or iteration raises an error. Control transfers to a matching
+    catch or the program terminates.
 
-    `Null` is the all-zero `Var`: legal collection data and false in a
-    condition. A `void` result may mean missing, exhausted, or invalid;
-    each API documents its meaning.
+    Each API defines what a `void` result means, such as a missing value, an
+    exhausted iterator, or invalid input. `Null`, the all-zero `Var`, is legal
+    collection data and tests false in a condition.
 
     ```x2c
     ~Var raw = (Var) { .u64 = 0 };

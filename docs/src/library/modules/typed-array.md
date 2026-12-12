@@ -30,10 +30,10 @@ Include it with `#include "typed-array.x"`.
 | [`ArrayChar.copy`](#ArrayChar.copy) | Returns a fresh packed copy, or NULL for a null array. |
 | [`ArrayChar.count`](#ArrayChar.count) | Returns how many elements are `==` to `value`. |
 | [`ArrayChar.equal`](#ArrayChar.equal) | Reports elementwise native equality. |
-| [`ArrayChar.find`](#ArrayChar.find) | Returns the first element accepted by `pred`'s ordinary `Var` truth, or `void` when absent. |
+| [`ArrayChar.find`](#ArrayChar.find) | Returns the first element for which `pred` yields a true value, or `void` if none matches. |
 | [`ArrayChar.getindex`](#ArrayChar.getindex) | Reads raw `index` with the bounds and null preconditions of a C pointer. |
 | [`ArrayChar.getslice`](#ArrayChar.getslice) | Returns a fresh packed array for normalized `[start:end:step]`. |
-| [`ArrayChar.index`](#ArrayChar.index) | Returns the first index whose element is `==` to `value`, or -1. |
+| [`ArrayChar.index`](#ArrayChar.index) | Returns the first index where an element equals `value` under `==`, or -1 if none matches. |
 | [`ArrayChar.insert`](#ArrayChar.insert) | Inserts `value` at normalized `index` and returns it. |
 | [`ArrayChar.iter`](#ArrayChar.iter) | Initializes `dest` to lazily yield boxed elements in index order. |
 | [`ArrayChar.new`](#ArrayChar.new) | Returns a fresh empty array in the active allocation scope. |
@@ -65,10 +65,10 @@ Include it with `#include "typed-array.x"`.
 | [`ArrayDbl.copy`](#ArrayDbl.copy) | Returns a fresh packed copy, or NULL for a null array. |
 | [`ArrayDbl.count`](#ArrayDbl.count) | Returns how many elements are `==` to `value`. |
 | [`ArrayDbl.equal`](#ArrayDbl.equal) | Reports elementwise native equality. |
-| [`ArrayDbl.find`](#ArrayDbl.find) | Returns the first element accepted by `pred`'s ordinary `Var` truth, or `void` when absent. |
+| [`ArrayDbl.find`](#ArrayDbl.find) | Returns the first element for which `pred` yields a true value, or `void` if none matches. |
 | [`ArrayDbl.getindex`](#ArrayDbl.getindex) | Reads raw `index` with the bounds and null preconditions of a C pointer. |
 | [`ArrayDbl.getslice`](#ArrayDbl.getslice) | Returns a fresh packed array for normalized `[start:end:step]`. |
-| [`ArrayDbl.index`](#ArrayDbl.index) | Returns the first index whose element is `==` to `value`, or -1. |
+| [`ArrayDbl.index`](#ArrayDbl.index) | Returns the first index where an element equals `value` under `==`, or -1 if none matches. |
 | [`ArrayDbl.insert`](#ArrayDbl.insert) | Inserts `value` at normalized `index` and returns it. |
 | [`ArrayDbl.iter`](#ArrayDbl.iter) | Initializes `dest` to lazily yield boxed elements in index order. |
 | [`ArrayDbl.new`](#ArrayDbl.new) | Returns a fresh empty array in the active allocation scope. |
@@ -100,10 +100,10 @@ Include it with `#include "typed-array.x"`.
 | [`ArrayFloat.copy`](#ArrayFloat.copy) | Returns a fresh packed copy, or NULL for a null array. |
 | [`ArrayFloat.count`](#ArrayFloat.count) | Returns how many elements are `==` to `value`. |
 | [`ArrayFloat.equal`](#ArrayFloat.equal) | Reports elementwise native equality. |
-| [`ArrayFloat.find`](#ArrayFloat.find) | Returns the first element accepted by `pred`'s ordinary `Var` truth, or `void` when absent. |
+| [`ArrayFloat.find`](#ArrayFloat.find) | Returns the first element for which `pred` yields a true value, or `void` if none matches. |
 | [`ArrayFloat.getindex`](#ArrayFloat.getindex) | Reads raw `index` with the bounds and null preconditions of a C pointer. |
 | [`ArrayFloat.getslice`](#ArrayFloat.getslice) | Returns a fresh packed array for normalized `[start:end:step]`. |
-| [`ArrayFloat.index`](#ArrayFloat.index) | Returns the first index whose element is `==` to `value`, or -1. |
+| [`ArrayFloat.index`](#ArrayFloat.index) | Returns the first index where an element equals `value` under `==`, or -1 if none matches. |
 | [`ArrayFloat.insert`](#ArrayFloat.insert) | Inserts `value` at normalized `index` and returns it. |
 | [`ArrayFloat.iter`](#ArrayFloat.iter) | Initializes `dest` to lazily yield boxed elements in index order. |
 | [`ArrayFloat.new`](#ArrayFloat.new) | Returns a fresh empty array in the active allocation scope. |
@@ -135,10 +135,10 @@ Include it with `#include "typed-array.x"`.
 | [`ArrayInt.copy`](#ArrayInt.copy) | Returns a fresh packed copy, or NULL for a null array. |
 | [`ArrayInt.count`](#ArrayInt.count) | Returns how many elements are `==` to `value`. |
 | [`ArrayInt.equal`](#ArrayInt.equal) | Reports elementwise native equality. |
-| [`ArrayInt.find`](#ArrayInt.find) | Returns the first element accepted by `pred`'s ordinary `Var` truth, or `void` when absent. |
+| [`ArrayInt.find`](#ArrayInt.find) | Returns the first element for which `pred` yields a true value, or `void` if none matches. |
 | [`ArrayInt.getindex`](#ArrayInt.getindex) | Reads raw `index` with the bounds and null preconditions of a C pointer. |
 | [`ArrayInt.getslice`](#ArrayInt.getslice) | Returns a fresh packed array for normalized `[start:end:step]`. |
-| [`ArrayInt.index`](#ArrayInt.index) | Returns the first index whose element is `==` to `value`, or -1. |
+| [`ArrayInt.index`](#ArrayInt.index) | Returns the first index where an element equals `value` under `==`, or -1 if none matches. |
 | [`ArrayInt.insert`](#ArrayInt.insert) | Inserts `value` at normalized `index` and returns it. |
 | [`ArrayInt.iter`](#ArrayInt.iter) | Initializes `dest` to lazily yield boxed elements in index order. |
 | [`ArrayInt.new`](#ArrayInt.new) | Returns a fresh empty array in the active allocation scope. |
@@ -170,10 +170,10 @@ Include it with `#include "typed-array.x"`.
 | [`ArrayLong.copy`](#ArrayLong.copy) | Returns a fresh packed copy, or NULL for a null array. |
 | [`ArrayLong.count`](#ArrayLong.count) | Returns how many elements are `==` to `value`. |
 | [`ArrayLong.equal`](#ArrayLong.equal) | Reports elementwise native equality. |
-| [`ArrayLong.find`](#ArrayLong.find) | Returns the first element accepted by `pred`'s ordinary `Var` truth, or `void` when absent. |
+| [`ArrayLong.find`](#ArrayLong.find) | Returns the first element for which `pred` yields a true value, or `void` if none matches. |
 | [`ArrayLong.getindex`](#ArrayLong.getindex) | Reads raw `index` with the bounds and null preconditions of a C pointer. |
 | [`ArrayLong.getslice`](#ArrayLong.getslice) | Returns a fresh packed array for normalized `[start:end:step]`. |
-| [`ArrayLong.index`](#ArrayLong.index) | Returns the first index whose element is `==` to `value`, or -1. |
+| [`ArrayLong.index`](#ArrayLong.index) | Returns the first index where an element equals `value` under `==`, or -1 if none matches. |
 | [`ArrayLong.insert`](#ArrayLong.insert) | Inserts `value` at normalized `index` and returns it. |
 | [`ArrayLong.iter`](#ArrayLong.iter) | Initializes `dest` to lazily yield boxed elements in index order. |
 | [`ArrayLong.new`](#ArrayLong.new) | Returns a fresh empty array in the active allocation scope. |
@@ -205,10 +205,10 @@ Include it with `#include "typed-array.x"`.
 | [`ArrayShort.copy`](#ArrayShort.copy) | Returns a fresh packed copy, or NULL for a null array. |
 | [`ArrayShort.count`](#ArrayShort.count) | Returns how many elements are `==` to `value`. |
 | [`ArrayShort.equal`](#ArrayShort.equal) | Reports elementwise native equality. |
-| [`ArrayShort.find`](#ArrayShort.find) | Returns the first element accepted by `pred`'s ordinary `Var` truth, or `void` when absent. |
+| [`ArrayShort.find`](#ArrayShort.find) | Returns the first element for which `pred` yields a true value, or `void` if none matches. |
 | [`ArrayShort.getindex`](#ArrayShort.getindex) | Reads raw `index` with the bounds and null preconditions of a C pointer. |
 | [`ArrayShort.getslice`](#ArrayShort.getslice) | Returns a fresh packed array for normalized `[start:end:step]`. |
-| [`ArrayShort.index`](#ArrayShort.index) | Returns the first index whose element is `==` to `value`, or -1. |
+| [`ArrayShort.index`](#ArrayShort.index) | Returns the first index where an element equals `value` under `==`, or -1 if none matches. |
 | [`ArrayShort.insert`](#ArrayShort.insert) | Inserts `value` at normalized `index` and returns it. |
 | [`ArrayShort.iter`](#ArrayShort.iter) | Initializes `dest` to lazily yield boxed elements in index order. |
 | [`ArrayShort.new`](#ArrayShort.new) | Returns a fresh empty array in the active allocation scope. |
@@ -240,10 +240,10 @@ Include it with `#include "typed-array.x"`.
 | [`ArrayString.copy`](#ArrayString.copy) | Returns a fresh packed copy, or NULL for a null array. |
 | [`ArrayString.count`](#ArrayString.count) | Returns how many elements are `==` to `value`. |
 | [`ArrayString.equal`](#ArrayString.equal) | Reports elementwise native equality. |
-| [`ArrayString.find`](#ArrayString.find) | Returns the first element accepted by `pred`'s ordinary `Var` truth, or `void` when absent. |
+| [`ArrayString.find`](#ArrayString.find) | Returns the first element for which `pred` yields a true value, or `void` if none matches. |
 | [`ArrayString.getindex`](#ArrayString.getindex) | Reads raw `index` with the bounds and null preconditions of a C pointer. |
 | [`ArrayString.getslice`](#ArrayString.getslice) | Returns a fresh packed array for normalized `[start:end:step]`. |
-| [`ArrayString.index`](#ArrayString.index) | Returns the first index whose element is `==` to `value`, or -1. |
+| [`ArrayString.index`](#ArrayString.index) | Returns the first index where an element equals `value` under `==`, or -1 if none matches. |
 | [`ArrayString.insert`](#ArrayString.insert) | Inserts `value` at normalized `index` and returns it. |
 | [`ArrayString.iter`](#ArrayString.iter) | Initializes `dest` to lazily yield boxed elements in index order. |
 | [`ArrayString.new`](#ArrayString.new) | Returns a fresh empty array in the active allocation scope. |
@@ -465,10 +465,11 @@ Source: `lib/typed-array.x`
 
 `Var ArrayChar.find(ArrayChar array, Func pred)`
 
-Returns the first element accepted by `pred`'s ordinary `Var` truth,
-or `void` when absent. A null or empty array returns `void` without
-invoking or checking `pred`. Elements are boxed as in iteration; the
-array and its storage are unchanged.
+Returns the first element for which `pred` yields a true value, or `void`
+if none matches. The test uses ordinary `Var` truthiness. For a null or
+empty array, the call returns `void` without invoking or checking `pred`.
+It boxes elements as in iteration and leaves the array and its storage
+unchanged.
 
 **Raises:** `<bad-arg>` from `Func.apply` for a null `pred` on a nonempty
 array, or any cause from boxing, `pred`, or its result's truth
@@ -510,12 +511,12 @@ Source: `lib/typed-array.x`
 
 `int ArrayChar.index(ArrayChar array, char value)`
 
-Returns the first index whose element is `==` to `value`, or -1.
-On a boxed `Array`, `==` compares two numbers as their native values
-do in C, so `1`, `1.0`, and `1L` match; `Map` keys and `List.unique`
-compare with `Var.equal` instead, which keeps those types apart. A
-packed element uses its own type's `==`. A null array returns -1; the
-scan is linear and preserves source order.
+Returns the first index where an element equals `value` under `==`, or -1
+if none matches. A null array also returns -1. The scan is linear and
+follows source order. For a boxed `Array`, `==` compares numbers as C
+compares their native values, so `1`, `1.0`, and `1L` match. For `Map`
+keys and `List.unique`, `Var.equal` distinguishes all three types. Packed
+elements use their own type's `==` operator.
 
 **Raises:** `<size-limit>` when the length exceeds the integer index domain.
 
@@ -911,10 +912,11 @@ Source: `lib/typed-array.x`
 
 `Var ArrayDbl.find(ArrayDbl array, Func pred)`
 
-Returns the first element accepted by `pred`'s ordinary `Var` truth,
-or `void` when absent. A null or empty array returns `void` without
-invoking or checking `pred`. Elements are boxed as in iteration; the
-array and its storage are unchanged.
+Returns the first element for which `pred` yields a true value, or `void`
+if none matches. The test uses ordinary `Var` truthiness. For a null or
+empty array, the call returns `void` without invoking or checking `pred`.
+It boxes elements as in iteration and leaves the array and its storage
+unchanged.
 
 **Raises:** `<bad-arg>` from `Func.apply` for a null `pred` on a nonempty
 array, or any cause from boxing, `pred`, or its result's truth
@@ -956,12 +958,12 @@ Source: `lib/typed-array.x`
 
 `int ArrayDbl.index(ArrayDbl array, double value)`
 
-Returns the first index whose element is `==` to `value`, or -1.
-On a boxed `Array`, `==` compares two numbers as their native values
-do in C, so `1`, `1.0`, and `1L` match; `Map` keys and `List.unique`
-compare with `Var.equal` instead, which keeps those types apart. A
-packed element uses its own type's `==`. A null array returns -1; the
-scan is linear and preserves source order.
+Returns the first index where an element equals `value` under `==`, or -1
+if none matches. A null array also returns -1. The scan is linear and
+follows source order. For a boxed `Array`, `==` compares numbers as C
+compares their native values, so `1`, `1.0`, and `1L` match. For `Map`
+keys and `List.unique`, `Var.equal` distinguishes all three types. Packed
+elements use their own type's `==` operator.
 
 **Raises:** `<size-limit>` when the length exceeds the integer index domain.
 
@@ -1355,10 +1357,11 @@ Source: `lib/typed-array.x`
 
 `Var ArrayFloat.find(ArrayFloat array, Func pred)`
 
-Returns the first element accepted by `pred`'s ordinary `Var` truth,
-or `void` when absent. A null or empty array returns `void` without
-invoking or checking `pred`. Elements are boxed as in iteration; the
-array and its storage are unchanged.
+Returns the first element for which `pred` yields a true value, or `void`
+if none matches. The test uses ordinary `Var` truthiness. For a null or
+empty array, the call returns `void` without invoking or checking `pred`.
+It boxes elements as in iteration and leaves the array and its storage
+unchanged.
 
 **Raises:** `<bad-arg>` from `Func.apply` for a null `pred` on a nonempty
 array, or any cause from boxing, `pred`, or its result's truth
@@ -1400,12 +1403,12 @@ Source: `lib/typed-array.x`
 
 `int ArrayFloat.index(ArrayFloat array, float value)`
 
-Returns the first index whose element is `==` to `value`, or -1.
-On a boxed `Array`, `==` compares two numbers as their native values
-do in C, so `1`, `1.0`, and `1L` match; `Map` keys and `List.unique`
-compare with `Var.equal` instead, which keeps those types apart. A
-packed element uses its own type's `==`. A null array returns -1; the
-scan is linear and preserves source order.
+Returns the first index where an element equals `value` under `==`, or -1
+if none matches. A null array also returns -1. The scan is linear and
+follows source order. For a boxed `Array`, `==` compares numbers as C
+compares their native values, so `1`, `1.0`, and `1L` match. For `Map`
+keys and `List.unique`, `Var.equal` distinguishes all three types. Packed
+elements use their own type's `==` operator.
 
 **Raises:** `<size-limit>` when the length exceeds the integer index domain.
 
@@ -1799,10 +1802,11 @@ Source: `lib/typed-array.x`
 
 `Var ArrayInt.find(ArrayInt array, Func pred)`
 
-Returns the first element accepted by `pred`'s ordinary `Var` truth,
-or `void` when absent. A null or empty array returns `void` without
-invoking or checking `pred`. Elements are boxed as in iteration; the
-array and its storage are unchanged.
+Returns the first element for which `pred` yields a true value, or `void`
+if none matches. The test uses ordinary `Var` truthiness. For a null or
+empty array, the call returns `void` without invoking or checking `pred`.
+It boxes elements as in iteration and leaves the array and its storage
+unchanged.
 
 **Raises:** `<bad-arg>` from `Func.apply` for a null `pred` on a nonempty
 array, or any cause from boxing, `pred`, or its result's truth
@@ -1844,12 +1848,12 @@ Source: `lib/typed-array.x`
 
 `int ArrayInt.index(ArrayInt array, int value)`
 
-Returns the first index whose element is `==` to `value`, or -1.
-On a boxed `Array`, `==` compares two numbers as their native values
-do in C, so `1`, `1.0`, and `1L` match; `Map` keys and `List.unique`
-compare with `Var.equal` instead, which keeps those types apart. A
-packed element uses its own type's `==`. A null array returns -1; the
-scan is linear and preserves source order.
+Returns the first index where an element equals `value` under `==`, or -1
+if none matches. A null array also returns -1. The scan is linear and
+follows source order. For a boxed `Array`, `==` compares numbers as C
+compares their native values, so `1`, `1.0`, and `1L` match. For `Map`
+keys and `List.unique`, `Var.equal` distinguishes all three types. Packed
+elements use their own type's `==` operator.
 
 **Raises:** `<size-limit>` when the length exceeds the integer index domain.
 
@@ -2245,10 +2249,11 @@ Source: `lib/typed-array.x`
 
 `Var ArrayLong.find(ArrayLong array, Func pred)`
 
-Returns the first element accepted by `pred`'s ordinary `Var` truth,
-or `void` when absent. A null or empty array returns `void` without
-invoking or checking `pred`. Elements are boxed as in iteration; the
-array and its storage are unchanged.
+Returns the first element for which `pred` yields a true value, or `void`
+if none matches. The test uses ordinary `Var` truthiness. For a null or
+empty array, the call returns `void` without invoking or checking `pred`.
+It boxes elements as in iteration and leaves the array and its storage
+unchanged.
 
 **Raises:** `<bad-arg>` from `Func.apply` for a null `pred` on a nonempty
 array, or any cause from boxing, `pred`, or its result's truth
@@ -2290,12 +2295,12 @@ Source: `lib/typed-array.x`
 
 `int ArrayLong.index(ArrayLong array, long value)`
 
-Returns the first index whose element is `==` to `value`, or -1.
-On a boxed `Array`, `==` compares two numbers as their native values
-do in C, so `1`, `1.0`, and `1L` match; `Map` keys and `List.unique`
-compare with `Var.equal` instead, which keeps those types apart. A
-packed element uses its own type's `==`. A null array returns -1; the
-scan is linear and preserves source order.
+Returns the first index where an element equals `value` under `==`, or -1
+if none matches. A null array also returns -1. The scan is linear and
+follows source order. For a boxed `Array`, `==` compares numbers as C
+compares their native values, so `1`, `1.0`, and `1L` match. For `Map`
+keys and `List.unique`, `Var.equal` distinguishes all three types. Packed
+elements use their own type's `==` operator.
 
 **Raises:** `<size-limit>` when the length exceeds the integer index domain.
 
@@ -2691,10 +2696,11 @@ Source: `lib/typed-array.x`
 
 `Var ArrayShort.find(ArrayShort array, Func pred)`
 
-Returns the first element accepted by `pred`'s ordinary `Var` truth,
-or `void` when absent. A null or empty array returns `void` without
-invoking or checking `pred`. Elements are boxed as in iteration; the
-array and its storage are unchanged.
+Returns the first element for which `pred` yields a true value, or `void`
+if none matches. The test uses ordinary `Var` truthiness. For a null or
+empty array, the call returns `void` without invoking or checking `pred`.
+It boxes elements as in iteration and leaves the array and its storage
+unchanged.
 
 **Raises:** `<bad-arg>` from `Func.apply` for a null `pred` on a nonempty
 array, or any cause from boxing, `pred`, or its result's truth
@@ -2736,12 +2742,12 @@ Source: `lib/typed-array.x`
 
 `int ArrayShort.index(ArrayShort array, short value)`
 
-Returns the first index whose element is `==` to `value`, or -1.
-On a boxed `Array`, `==` compares two numbers as their native values
-do in C, so `1`, `1.0`, and `1L` match; `Map` keys and `List.unique`
-compare with `Var.equal` instead, which keeps those types apart. A
-packed element uses its own type's `==`. A null array returns -1; the
-scan is linear and preserves source order.
+Returns the first index where an element equals `value` under `==`, or -1
+if none matches. A null array also returns -1. The scan is linear and
+follows source order. For a boxed `Array`, `==` compares numbers as C
+compares their native values, so `1`, `1.0`, and `1L` match. For `Map`
+keys and `List.unique`, `Var.equal` distinguishes all three types. Packed
+elements use their own type's `==` operator.
 
 **Raises:** `<size-limit>` when the length exceeds the integer index domain.
 
@@ -3137,10 +3143,11 @@ Source: `lib/typed-array.x`
 
 `Var ArrayString.find(ArrayString array, Func pred)`
 
-Returns the first element accepted by `pred`'s ordinary `Var` truth,
-or `void` when absent. A null or empty array returns `void` without
-invoking or checking `pred`. Elements are boxed as in iteration; the
-array and its storage are unchanged.
+Returns the first element for which `pred` yields a true value, or `void`
+if none matches. The test uses ordinary `Var` truthiness. For a null or
+empty array, the call returns `void` without invoking or checking `pred`.
+It boxes elements as in iteration and leaves the array and its storage
+unchanged.
 
 **Raises:** `<bad-arg>` from `Func.apply` for a null `pred` on a nonempty
 array, or any cause from boxing, `pred`, or its result's truth
@@ -3182,12 +3189,12 @@ Source: `lib/typed-array.x`
 
 `int ArrayString.index(ArrayString array, String value)`
 
-Returns the first index whose element is `==` to `value`, or -1.
-On a boxed `Array`, `==` compares two numbers as their native values
-do in C, so `1`, `1.0`, and `1L` match; `Map` keys and `List.unique`
-compare with `Var.equal` instead, which keeps those types apart. A
-packed element uses its own type's `==`. A null array returns -1; the
-scan is linear and preserves source order.
+Returns the first index where an element equals `value` under `==`, or -1
+if none matches. A null array also returns -1. The scan is linear and
+follows source order. For a boxed `Array`, `==` compares numbers as C
+compares their native values, so `1`, `1.0`, and `1L` match. For `Map`
+keys and `List.unique`, `Var.equal` distinguishes all three types. Packed
+elements use their own type's `==` operator.
 
 **Raises:** `<size-limit>` when the length exceeds the integer index domain.
 

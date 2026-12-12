@@ -36,8 +36,8 @@ typedef Symbol Uuid;
 
 // generators
 
-/** Returns a generator whose sequence `seed` fixes: equal seeds yield equal
-    sequences. SplitMix64 expands the seed into the state.
+/** Returns a generator that produces the same sequence for the same `seed`.
+    SplitMix64 expands the seed into the initial state.
 */
 Random Random.new(uint64_t seed) {
   Random r;
@@ -84,8 +84,8 @@ long Random.below(Random &r, long bound) {
 /** Returns a double drawn uniformly from [0, 1), with 53 random bits. */
 double Random.double(Random &r) => (r.next() >> 11) / 9007199254740992.0;
 
-/** Puts the elements of `items` in a uniformly random order, in place,
-    with the Fisher-Yates shuffle.
+/** Shuffles `items` in place with the Fisher-Yates algorithm.
+    Each permutation is equally likely.
 */
 void Random.shuffle(Random &r, Array items) {
   for (long i = (long) items.len() - 1; i > 0; i--) {
@@ -151,9 +151,9 @@ String Uuid.v4(void) {
   return _canonical(bytes);
 }
 
-/** Returns the UUID `text` spells in its canonical lowercase form. `text`
-    must be 32 hexadecimal digits of either case, grouped 8-4-4-4-12 by
-    hyphens; any version and variant is accepted.
+/** Parses `text` and returns the UUID in canonical lowercase form.
+    Use 32 hexadecimal digits in either case, grouped 8-4-4-4-12 with hyphens.
+    Any version and variant are valid.
     Raises: `<malformed>` with `reason` and byte `offset` when it is not.
 */
 String Uuid.parse(String text) {

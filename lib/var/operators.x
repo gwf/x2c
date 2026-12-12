@@ -147,12 +147,13 @@ double x2c_var_order(Var a, Var b) {
 
 // truthiness
 
-/** Returns dynamic truthiness through registered dispatch or built-in rules.
-    Numeric and `Symbol` zero and null unhandled pointer-bearing values are
-    false; their nonzero or nonnull counterparts are true. A registered truth
-    callback supplies its own result, including for a custom object, so it may
-    return false independently of object state. The call does not retain
-    `value` or inspect the contents of an iterator itself.
+/** Returns the truth value from a registered callback or the built-in rules. A
+    registered callback supplies its own result, even for a custom object, and
+    can return false regardless of the object's state. Under the built-in
+    rules, numeric and `Symbol` zeros are false and nonzero values are true.
+    For unhandled pointer-bearing values, null is false and nonnull is true.
+    The call neither retains `value` nor inspects the contents of an iterator
+    itself.
     Raises: `<bad-enc>` for invalid `Var` bits, `<void-op>` for `void`, or
     `<bad-types>` when no truthiness rule exists, plus any cause raised by a
     selected descriptor callback.
