@@ -571,23 +571,45 @@ static int _registers_descriptor(ParsedUnit &unit) {
   return 0;
 }
 
+/* The target rows of a runtime module: one for each public function of
+   its units. With `--function-report`, a function no `Func` can call gets
+   no row, and the report lists every function as
+   `(NAME SIGNATURE CROSSINGS)` or `(NAME SIGNATURE REASON)`. */
 static List _runtime_rows(Build b, int &descriptors) {
   Frontend frontend = Frontend.new(b.request);
-  Array rows = [];
+  Array rows = [], listed = [], String report = b.request.function_report;
   foreach (String source in b.units) {
     struct ParsedUnit unit = {0};
     if (!frontend.open_reporting(source, unit))
       Diagnostics.driver_error(%"cannot read module functions in $source");
     defer unit.close();
     if (!descriptors) descriptors = _registers_descriptor(unit);
+    Compiler c = unit.compiler;
     foreach (List item in unit.ast) {
-      match (item) case %(function ? (bind ?binding ?) ?): {
+      match (item) case %(function ?result (!set ?declarator
+                                             (bind ?binding ?)) ?): {
         String name = Ast.binding_spelling(binding);
-        if (unit.compiler.public_native_function(item, name))
-          rows.push(unit.context.export($(name)));
+        if (!c.public_native_function(item, name)) continue;
+        String refusal = NULL;
+        if (report) {
+          Type type =
+            %(declare $result (bindings $declarator)).type_from_ast();
+          List crossings = c.func_crossings(type, refusal);
+          listed.push(unit.context.export(
+            %($name $(c.func_signature(type))
+              $(refusal ? (Var) refusal : (Var) crossings))));
+        }
+        if (!refusal) rows.push(unit.context.export($(name)));
       }
     }
   }
+  if (report) {
+    String lines = "";
+    foreach (List row in listed) lines += row.repr() + "\n";
+    try Path.write_text(report, lines);
+    catch %(io-fail *detail): Diagnostics.host_error(detail);
+  }
+  listed.free();
   return rows.list_free();
 }
 

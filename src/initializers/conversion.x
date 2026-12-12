@@ -184,6 +184,13 @@ static List _convert_alternative(
     : _accepted_initializer(result, type, target, condition, zero);
 }
 
+/** Returns the conversion of `value` to `type`, or NULL when the conversion
+    reports a type error. A refused conversion leaves no diagnostic, binding,
+    or name behind.
+*/
+List Compiler.try_convert(Compiler c, List value, Type type) =>
+  _speculate(c, value, type, NULL, NULL, NULL);
+
 /* The conversion of a native-dependent alternative, or NULL when it reports
    a type error. The transaction owns binding and name rollback while
    conversion may also append literal and adapter data. */
