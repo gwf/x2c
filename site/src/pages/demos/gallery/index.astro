@@ -12,10 +12,10 @@ import { galleryGroups, galleryPages } from "../../../lib/x2cui-gallery";
   <section class="landing">
     <p class="trail"><a href={sitePath("/demos/")}>Demos</a></p>
     <h1>Component gallery</h1>
-    <p class="lede">{`x2cui draws interfaces from x2c with CUI. Each of these
-      ${galleryPages.length} pages runs live in your browser, compiled to
-      WebAssembly from the same source as the native app, and shows that
-      source beside it.`}</p>
+    <p class="lede">{`Try the controls on any of the ${galleryPages.length} pages and read
+      the x2c code beside them. Each page uses x2cui to draw CUI components.
+      We compile the same source to WebAssembly for the browser and to
+      native code for the desktop.`}</p>
     <p class="app"><a href={sitePath("/demos/gallery/app/")}>Open the whole
       gallery as one app <span aria-hidden="true">&rarr;</span></a></p>
     {galleryGroups.map(group => (

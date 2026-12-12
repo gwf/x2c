@@ -24,10 +24,7 @@ guide: docs/guide/torch.html
 
 ## A complete training program.
 
-The full example loads the training and test sets with `Torch.mnist`, creates
-its model, trains it, and reports test accuracy. The code above is excerpted
-from that program; the source link includes dataset loading and progress
-reporting as well.
+In the complete program, `Torch.mnist` loads the training and test sets. You can follow the code from the first batch of training images through the final accuracy check. The source also includes the progress reports omitted above.
 
 MNIST contains 60,000 training images and 10,000 test images, each 28 by 28
 pixels. This program makes one pass through 937 complete batches of 64,
@@ -44,16 +41,9 @@ loop, and evaluation here are x2c.
 
 ## How it compares with PyTorch.
 
-On an Apple M4 Max CPU using the same libtorch 2.10.0 backend, the measured
-MNIST training workloads took about the same time in x2c and PyTorch.
-Small-model training and prediction used less time in x2c. Tensor chains
-were also close when each iteration explicitly released replaced tensors
-or used a scope to release them.
+We timed x2c and PyTorch on an Apple M4 Max CPU. Both used libtorch 2.10.0. The MNIST training times were similar. Training and prediction took less time in x2c for the small model. Chains of tensor operations took about the same time when we released the tensors we replaced on each iteration, either explicitly or by closing a scope.
 
-The [performance comparison](../../docs/guide/torch.html#performance)
-includes repeated timings, correctness results, memory limitations, and
-reproduction reports. These are specific CPU workloads on one desktop;
-they do not establish a general or GPU speed advantage.
+The [performance comparison](../../docs/guide/torch.html#performance) includes repeated timings, correctness checks, memory limits, and instructions for reproducing the tests. These measurements cover specific CPU workloads on one desktop. They tell us little about other workloads or GPU performance.
 
 ## Run with the native backend.
 
@@ -63,6 +53,4 @@ CUDA is not supported. The shared libraries are required at runtime. The
 preparation step downloads the pinned library; the recipe below separately
 downloads the four MNIST files.
 
-Try adding another convolution, increasing the number of channels, or
-training for more than one pass. Compare the result on the test set rather
-than the images the model learned from.
+Try adding another convolution, increasing the number of channels, or training for another pass. Use the separate test set to see whether the model gets better at recognizing handwriting it hasn't seen.

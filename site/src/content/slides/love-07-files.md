@@ -37,6 +37,6 @@ title: Smooth pickup lines.
 ~}
 ```
 
-Read the whole file and close it with `string_close()`, or iterate through its lines. In the example, the loop splits each line into words and sums the numbers. The File iterator handles line scanning and buffering.
+Use `string_close()` to read the whole file and close it in one call. To add up the numbers, we can also read one line at a time. The outer loop reads the lines, the inner loop splits each line into words, and `auto` closes the file when we leave the block.
 
-Once the text is a String, filtering, transforming, slicing, and joining are method calls. You can also iterate through its bytes when character-oriented work calls for it. These operations avoid manual C buffers and scanning loops.
+With the text in a String, you can call methods to filter, transform, slice, or join it. You can also iterate over the individual bytes.

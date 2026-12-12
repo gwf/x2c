@@ -59,11 +59,7 @@ int main(void) {
 }
 ```
 
-Fit a growth model to observations by adjusting its growth rate and maximum
-population. The `loss` function simulates the population over 4,000 small
-time steps and measures its squared error at ten observation points. This
-example generates those observations from a known model, so there is a
-specific answer to recover: a rate of 0.9 and a capacity of 50.
+Can we recover a growth rate and a maximum population from ten observations? We know the answer because we generated the observations with a rate of 0.9 and a capacity of 50. For each pair of estimates, `loss` simulates 4,000 time steps and measures the squared error at those ten points.
 
 `$ad.checkpoint(64)` is a decorator implemented with x2c `meta` functions.
 It reads the typed syntax tree and generates `loss_grad` beside the original
@@ -76,11 +72,9 @@ the error. The compiler itself has no differentiation code.
 
 ### Improve the fit.
 
-The outer loop uses the gradient to improve the parameter estimates over
-200 iterations. Checkpointing saves the simulation state every 64 steps
-and replays each block when calculating derivatives, reducing the amount
-of intermediate state it needs to retain. Starting from 0.5 and 30, the
-fit reaches approximately 0.9006 and 49.9922.
+The outer loop adjusts the two estimates 200 times. Starting from 0.5 and 30, it reaches approximately 0.9006 and 49.9922.
+
+To save memory, the generated code keeps a checkpoint every 64 simulation steps. When it needs intermediate values to compute derivatives, it replays that block of steps from the checkpoint.
 
 The full program also compares the generated gradient with finite
 differences before fitting.

@@ -20,7 +20,7 @@ const ms = (seconds: number) => (seconds * 1000).toFixed(2);
       <header class="example-heading" id="overview">
         <p class="example-eyebrow">A program, rewritten</p>
         <h1>From C to x2c</h1>
-        <p class="example-premise">A word counter gets shorter as the library takes over its bookkeeping.</p>
+        <p class="example-premise">Eight steps from a C program for one file to a library that counts words across a directory.</p>
       </header>
       <div class="example-prose"><Content /></div>
       <section id="performance" class="example-prose">
@@ -55,9 +55,10 @@ const ms = (seconds: number) => (seconds * 1000).toFixed(2);
             </tr>)}</tbody>
           </table>
         </div>
-        <p>V8 reduces elapsed time from C's 29.80 milliseconds to 12.47, while using more
-          total CPU time: 30.94 milliseconds against 29.05. Peak resident memory rises
-          from 3.12 MiB to 14.73 MiB. Parallel counting trades resources for latency.</p>
+        <p>The C program took 29.80 milliseconds to count the directory. V8 finished in
+          12.47 milliseconds, but used more CPU time across all threads
+          (30.94 milliseconds versus 29.05 for C). Peak resident memory rose
+          from 3.12 MiB to 14.73 MiB.</p>
         <p>The runner freezes both inputs before timing. Native and generated C use
           <code>-O2 -DNDEBUG</code>; compilation is excluded. The runtime uses the existing
           build configuration. All 91 timed runs passed an independent top-ten check,
@@ -84,7 +85,7 @@ const ms = (seconds: number) => (seconds * 1000).toFixed(2);
       </section>
       <section id="compare" class="example-prose article-resources">
         <h2>Follow a change into the source.</h2>
-        <p>The article shows the decisions; the full comparison shows every edit.
+        <p>Compare any two versions to see exactly which lines changed.
           <a href={local("examples/from-c/viewer/index.html")}>Open the version comparison</a>,
           or read the <a href={repository}>complete programs and behavior notes</a>.</p>
       </section>

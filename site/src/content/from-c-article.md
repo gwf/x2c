@@ -61,7 +61,9 @@ V1 uses the same hash table and counting algorithm as V0. The program has gone f
 
 <h2 id="v2">V2: Read once, borrow the words</h2>
 
-The next step removes another set of chores: managing a growable line buffer, checking how the read loop ended, and remembering to close the file. We ask the library to read the text instead:
+In V1 we read a line, count its words, then reuse the buffer for the next
+line. That explains why we needed a copy of each word. What if we kept the
+whole file in memory?
 
 <!-- ignore: excerpt from examples/c2x2c/words-v2.x; it needs that program's declarations. -->
 ```x2c,ignore
@@ -69,7 +71,10 @@ auto File input = File.open(argv[1], "r");
 count_words(counts, input.string());
 ```
 
-`auto` closes the file when execution leaves the surrounding block, including when an error leaves it. Reading failures raise an error instead of requiring a separate end-of-file check. Inside `count_words`, the library also handles removing punctuation, lowercasing, and finding each word:
+A read failure raises an error, so we can drop the separate check for end of
+file. On either success or failure, `auto` closes the file when we leave the
+block. Inside `count_words` we strip punctuation and convert the text to
+lowercase before splitting it into words.
 
 <!-- ignore: excerpt from examples/c2x2c/words-v2.x; it needs that program's declarations. -->
 ```x2c,ignore
@@ -78,15 +83,23 @@ foreach (Substr word in text)
   count_word(counts, word);
 ```
 
-We also stop allocating a separate copy of each word. A `Substr` identifies where a word begins and ends in the text we already read. The table stores that small view; hashing and comparison read the original bytes. Keeping the original text alive and unchanged makes those copies unnecessary.
+A `Substr` records where a word begins and ends in the normalized text. We
+store that view in the table and read the bytes in place for hashing and
+comparison. As long as the text stays alive and unchanged, we never have to
+copy a word.
 
-The manual token scanner, normalization loop, and hash function disappear. The explicit hash table remains. The program is now 108 lines.
+We still have our hash table. With the scanner, normalization loop, and hash
+function gone, the program is down to 108 lines.
 
-This changes the storage tradeoff: the program reads and normalizes the whole file instead of streaming one line at a time. It also uses a fixed ASCII punctuation set; the C baseline uses `ispunct` in the current locale.
+V2 now needs room for the whole file. The definition of punctuation has
+changed too. V2 removes a fixed set of ASCII characters, whereas the C
+program uses `ispunct` in the current locale.
 
 <h2 id="v3">V3: Rank only the candidates we need</h2>
 
-We want ten results, but the previous versions allocate a sorting array for every distinct word. V3 replaces that array and its comparator with a min-heap of `(count word)` pairs:
+A file with a million distinct words costs us a million pointers just to
+sort the results. We only print ten. In V3 we replace the sorting array and
+its comparator with a min-heap of `(count word)` pairs.
 
 <!-- ignore: excerpt from examples/c2x2c/words-v3.x; it needs that program's declarations. -->
 ```x2c,ignore
@@ -95,9 +108,10 @@ ranked.heap_push($(entry.count, entry.word.str()));
 if (ranked.len() > 10) ranked.heap_pop();
 ```
 
-The smallest retained pair is at the front. Lower counts cannot qualify once ten candidates exist. The heap retains ten pairs and briefly holds eleven.
-
-Only the retained pairs are sorted for output:
+Once the heap holds ten pairs, the smallest pair at the front tells us which
+words we can skip. If a word has a lower count, it cannot make the top ten.
+Otherwise we insert the pair and remove the smallest of the eleven. At the
+end we sort just the pairs we kept.
 
 <!-- ignore: excerpt from examples/c2x2c/words-v3.x; it needs that program's declarations. -->
 ```x2c,ignore
@@ -105,13 +119,18 @@ foreach ((int count, String word) in ranked.sort())
   printf("%d\t%s\n", count, word);
 ```
 
-The count table still contains every distinct word; only ranking storage is bounded. The source is now 101 lines.
+The count table still needs an entry for every distinct word. Only the space
+we use for ranking has a fixed limit. The program now takes 101 lines.
 
-This step deliberately changes ordering. V0-V2 print descending counts with ascending word ties. V3 onward retain the largest `(count word)` pairs and print them in ascending order. A tie at the tenth-place boundary can therefore select different words.
+The order changes here. V0 through V2 print the highest count first and
+break ties alphabetically. Starting with V3, we keep the largest `(count
+word)` pairs and print them in ascending order. If several words tie for
+tenth place, a different word can make the cut.
 
 <h2 id="v4">V4: Remove the application's hash table</h2>
 
-Our custom hash table is now doing a standard job: associate each word with a count. A library map can do that job, so we no longer need to maintain bucket sizes, resolve collisions, or move entries when the table grows:
+Each time we see a word, we look it up in the table and add one to its
+count. A library map can do both in one call.
 
 ```x2c
 ~#include "substring-map.x"
@@ -132,19 +151,28 @@ foreach ((Substr word, int count) in counts) {
 }
 ```
 
-The `Entry` and `Counts` structures disappear, along with table growth and collision handling. The map uses the runtime's existing table operations. The program drops from 101 to 44 lines.
+We can delete `Entry`, `Counts`, and the code that resolves collisions and
+grows the table. The runtime already does that work. V4 takes 44 lines, down
+from 101.
 
 <h2 id="v5">V5: Make counting one operation</h2>
 
-This brings us to `count_words`, the function in the [opening example](#overview). V5 gathers file reading, normalization, and counting into one operation that takes a filename and returns a map of word counts. The caller no longer needs to arrange those steps or manage the intermediate text.
+We can now write the [opening example](#overview). Give `count_words` a
+filename and it returns a map of counts. Reading the file, normalizing the
+text, and counting the words all happen inside the function.
 
-The driver can now say `print_top_ten(count_words(argv[1]))`: count, then print. Separating counting from ranking lets us reuse the same function for each file when we add directory support in V6. The one-line forwarding helper disappears, and output uses interpolation: `puts(%"$count\t$word")`.
+For one file, the driver needs only `print_top_ten(count_words(argv[1]))`.
+We can drop a one-line forwarding function and print each result with string
+interpolation, `puts(%"$count\t$word")`.
 
-At 42 lines, V5 is the shortest complete program in this sequence. It still reads one file and prints ten results. Next, we extend what it can do.
+At 42 lines, V5 is the shortest complete program in the series. Keeping the
+ranking code out of `count_words` will pay off when we count more than one
+file.
 
 <h2 id="v6">V6: Count a directory</h2>
 
-We already know how to count one file. To count a directory, we can reuse that function for each file and add the results. The library handles walking the directory and passing files through those steps, so we do not need to write a recursive directory walker:
+To count a directory, walk the tree, call `count_words` on each file, and
+add the counts. The library handles the recursion.
 
 <!-- ignore: excerpt from examples/c2x2c/words-v6.x; it needs that program's declarations. -->
 ```x2c,ignore
@@ -152,7 +180,8 @@ return root.walk().filter(Path.is_file).map(count_words)
   .foldl(MapStringInt.new(), accumulate);
 ```
 
-The per-file maps keep their borrowed word views. The total uses String keys, because its words must remain usable after each per-file table is released:
+Each per-file map borrows its keys from the file's text. The totals must
+survive after we release that map, so we use String keys for the totals.
 
 <!-- ignore: excerpt from examples/c2x2c/words-v6.x; it needs that program's declarations. -->
 ```x2c,ignore
@@ -167,7 +196,8 @@ Traversal follows file symlinks, skips unreadable child directories, and does no
 
 <h2 id="v7">V7: Run file counting in parallel</h2>
 
-Files can be counted independently. We can keep the counting function and the merging step, and ask the library to run up to four file counts at once:
+We can count up to four files at a time with one change to the way we
+traverse the directory.
 
 <!-- ignore: excerpt from examples/c2x2c/words-v7.x; it needs that program's declarations. -->
 ```x2c,ignore
@@ -175,23 +205,36 @@ return root.walk().filter(Path.is_file).parallel_map(count_words, 4)
   .foldl(MapStringInt.new(), accumulate);
 ```
 
-The consuming fold starts up to four worker threads and reuses them across files. Each worker counts into its own map. The caller merges results as they become ready, while each worker keeps its result alive until the merge finishes.
+When we call `foldl`, the library starts up to four worker threads and
+reuses them across files. Each worker counts into its own map. As results
+arrive, the caller merges them into the total. Each worker keeps its map
+alive until the caller finishes merging it.
 
-The library handles starting and joining workers, handing out files, and keeping results alive until they have been merged. We do not write a work queue or thread-management code. The callback adopts the `Var` signature required by `parallel_map`; single-file input still runs directly. The program remains 59 lines.
+The library distributes the files and joins the workers. We adapt the
+callback to the `Var` signature that `parallel_map` requires. A single file
+still takes the direct route. V7 is the same length as V6, 59 lines.
 
-Four workers do not promise a fourfold speedup. Directory size, file sizes, merging, and shared String storage all affect the result. We will measure elapsed time and total CPU time separately.
+How much time does that save? It depends on how many files we have, how
+large they are, and how much time goes into merging and shared String
+storage. We'll measure both elapsed time and total CPU time.
 
 <h2 id="v8">V8: Return a result another program can use</h2>
 
-So far, counting ends by printing to the terminal. Another program might instead want to display the results, save them, or ask for a different number of words. The final rewrite returns a usable result and lets the caller decide what happens next:
+Suppose another program wants the top twenty words, or wants to save the
+results in a database. Let's return the counts and let the caller decide
+what to do with them.
 
 ```x2c
 ~#include "typed-map.x"
 class Frequencies MapStringInt;
 ```
 
-`Path.frequencies()` counts a file or directory. `Frequencies.top(k)` returns up to `k` pairs instead of printing them. The driver shown at the start can choose ten results, format them, and report errors.
+`Path.frequencies()` counts a file or directory. `Frequencies.top(k)`
+returns up to `k` pairs. Our driver asks for ten, formats them, and reports
+any errors.
 
-This step grows the code: a 27-line driver plus a 76-line module. A reusable operation cannot keep all of its temporary file contents until program shutdown. The module now releases that working storage before returning, while keeping the final counts and words available to its caller. Invalid paths report an error to the caller instead of terminating the process.
-
-The extra lines define a reusable operation and its result lifetime, rather than relying on program shutdown for cleanup.
+V8 has a 27-line driver and a 76-line module. The extra code lets a caller
+count files repeatedly in a long-running program. Before returning, the
+module releases the temporary file contents and preserves the words and
+counts the caller needs. An invalid path returns control to the caller with
+an error.

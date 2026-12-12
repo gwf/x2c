@@ -41,23 +41,15 @@ for (long batch = 0; batch < batches; batch++) auto {
 }
 ```
 
-The network starts with random weights. Eight convolution filters learn
-features from the pixels; pooling reduces their size, and a linear layer
-turns them into ten scores, one for each possible digit.
+We start with random weights. Eight convolution filters extract features from the image. Pooling shrinks the resulting feature maps, and a linear layer assigns a score to each of the ten digits.
 
 <section class="code-note" data-code-line="19">
 
 ### Train on labeled images.
 
-Each batch compares those scores with the correct labels. `backward()`
-computes gradients through the network, and Adam uses them to update its
-weights. The surrounding loop chooses the images and advances the learning
-rate schedule in ordinary x2c.
+For each batch, we compare the scores with the correct labels. The call to `backward()` computes the gradients that Adam uses to update the weights. The x2c loop selects the images and adjusts the learning rate.
 
-This run scored 93.23% on the 10,000 test images after one training pass.
-The image shows the first twelve test cases, including a 5 it mistakes for
-a 6. Predictions were recorded from the x2c program; none of these images
-were used to update its weights. Results can vary across machines.
+Look at the first twelve predictions. The model mistook a 5 for a 6. After one training pass, the x2c program classified 93.23% of the 10,000 test images correctly. We kept all the test images out of training. Results can vary across machines.
 
 
 </section>

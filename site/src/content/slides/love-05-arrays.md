@@ -31,8 +31,4 @@ tab: arrays
 ~}
 ```
 
-`Array` combines indexed access, growth, slicing, and functional
-operations. `Array.copy` creates a separate sequence; `Array.sort` and
-`Array.reverse` mutate it. Assignment shares the object, `==` compares
-contents, and `===` compares identity. Copies and slices are shallow:
-nested objects remain shared.
+Assign an Array to another variable and both names refer to the same object. Sort or reverse it through either name and you'll see the change through both. Use `Array.copy` for a separate sequence. Copies and slices still share nested objects. Compare contents with `==` and identity with `===`.

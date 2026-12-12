@@ -35,9 +35,7 @@ Read a JSON file into ordinary Maps and Arrays, then use the same
 indexing and iteration as any other x2c collection. Each service supplies
 a name, port, and health flag; the report marks it `ok` or `DOWN`.
 
-Collect the unhealthy names in a new Array and write it back as JSON.
-Here, only `release-worker` needs attention. The saved file contains that
-single name, ready for another program to read.
+Write the names of the services marked `DOWN` to a JSON array. In this run only `release-worker` failed the health check.
 
 Full example output:
 

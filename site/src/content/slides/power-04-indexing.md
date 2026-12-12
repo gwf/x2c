@@ -43,4 +43,4 @@ Array Index.find(Index index, String word)
 ~}
 ```
 
-Collect document words into an index, then combine the indexed results. Maps, Arrays, and iterator operations make the useful structure visible in the program.
+Store each document name once and give it a number. For each word, keep an Array of the document numbers where it occurs. The call to `unique()` ensures that even if a word occurs a hundred times in one document, its number appears just once.

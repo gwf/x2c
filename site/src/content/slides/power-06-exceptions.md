@@ -57,4 +57,4 @@ String read_text(String path) {
 ~}
 ```
 
-A failed read can leave a block without leaving its file open. Cleanup stays beside the resource; the caller handles the failure where it can decide what to do next.
+If `input.string()` encounters a NUL byte, it raises an error. By the time `preview` catches the error and chooses a message, `auto` has already closed the file.

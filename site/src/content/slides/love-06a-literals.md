@@ -53,4 +53,4 @@ title: Just my types.
 ~}
 ```
 
-Describe nested data directly with collection literals. The punctuation shows how the pieces fit together, and expressions supply the values that vary.
+The workshop is a Map. Its `hosts` entry holds an Array of Maps, one per host. Each host has a List of skills. You can nest these literals as deeply as you need and use expressions wherever a value varies.

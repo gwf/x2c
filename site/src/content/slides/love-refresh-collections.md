@@ -33,4 +33,4 @@ title: Array of sunshine.
 ~}
 ```
 
-C's native arrays do not grow, and keyed lookup needs a separate data structure. x2c supplies Lists, growable Arrays, and Maps with literals and common operations. Their Var elements can mix value kinds. Lists share immutable tails; Arrays grow and change in place; Maps find values by key.
+Use a List to share an immutable sequence, an Array to grow or change a sequence in place, and a Map to look up values by key. All three have literal syntax and store `Var` values, so you can mix types in one collection.

@@ -37,7 +37,4 @@ static void _draw(Termbox terminal, ArrayChar cells,
 }
 ```
 
-Conway's Game of Life fills the terminal with a changing world. The
-drawing function paints adjacent living cells in one call, then presents
-the frame. The complete program starts with random cells, advances each
-generation, handles resizing, and exits on a keypress.
+In this terminal version of Conway's Game of Life, `_draw` scans each row and draws a whole run of live cells with one call to `fill`. The program starts with a random population, advances one generation at a time, and handles window resizing. Press any key to quit.

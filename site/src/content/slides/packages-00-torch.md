@@ -56,5 +56,4 @@ trained  loss 0.024875
 reloaded loss 0.024875
 ```
 
-Uses PyTorch's libtorch: CPU or MPS on macOS arm64, CPU on Linux x86_64.
-The prepared libraries are required at runtime.
+This example requires PyTorch's libtorch libraries at runtime. Use the CPU or MPS on macOS arm64, or the CPU on Linux x86_64.

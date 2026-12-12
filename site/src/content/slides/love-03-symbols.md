@@ -30,4 +30,4 @@ title: Symbol pleasures.
 ~}
 ```
 
-Symbols are named values that need no enum declaration. The same literal spelling gives the same value in every context. Reuse names without qualifying C identifiers or declaring constants that conflict with other declarations.
+The job and the network can both be `<ready>`. The same spelling gives you the same Symbol wherever you use it. You can use `<ready>` in a C `switch` without declaring an enum, and you're still free to call a variable `ready`.

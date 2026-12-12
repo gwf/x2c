@@ -38,4 +38,4 @@ title: Lazy does it.
 ~}
 ```
 
-Iterators select, merge, and enumerate values as they are consumed. Compose the operations around the task, then collect or reduce the result where you need it.
+How many squares do we need to compute to find the first one over 70? Just nine. The call to `find` stops at 81. Likewise, `head(4)` takes the two urgent jobs and just the first two routine jobs.

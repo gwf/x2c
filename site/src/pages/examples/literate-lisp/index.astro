@@ -35,13 +35,13 @@ const html = await codeToHtml(source, {
     data-section="magic" data-surface="detail">
     <ExampleHeading page={page} sourceUrl="#source" />
     <div class="reading-intro example-prose">
-      <p>A Lisp interpreter can be small enough to read in one sitting. This one
-        fits in about 1,000 lines, including the explanations: how names acquire values,
-        how closures retain bindings, and how macros construct new expressions.</p>
-      <p>Read down the left for the language being built. Read across to the margin
-        for the <span class="x2c-wordmark">x2c</span> features used to build it: patterns, dynamic values,
-        compile-time macros, and ordinary C pointers. The code, commentary, and
-        diagrams below are the complete source file.</p>
+      <p>You can read this Lisp interpreter in one sitting. Its roughly 1,000
+        lines include explanations of how names acquire values, how closures
+        retain bindings, and how macros construct new expressions.</p>
+      <p>Follow the left column to see how the interpreter evaluates Lisp.
+        The margin notes explain where we used <span class="x2c-wordmark">x2c</span>
+        patterns, dynamic values, compile-time macros, and C pointers.
+        The source file includes the commentary and diagrams.</p>
       <p>The interpreter is independent of <span class="x2c-wordmark">x2c</span>'s built-in Lisp implementation and
         functionally equivalent to its runtime word-code machine. Here, evaluation
         follows the expression tree through recursive calls.</p>

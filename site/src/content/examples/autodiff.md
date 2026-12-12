@@ -16,10 +16,7 @@ guide: docs/guide/autodiff.html
 
 ## Fitting a growth curve.
 
-The excerpt above shows the loss function and fitting loop from
-`autodiff-fit.x`. The observations are generated from the analytic solution
-of the model. The fitted simulation uses Euler integration, so even the
-correct parameters produce a small numerical error.
+The observations come from the analytic solution of the growth equation. In `autodiff-fit.x`, the loss function above simulates the same growth one step at a time with Euler integration. That approximation introduces a small error even when you supply the exact parameters.
 
 The full program first checks its gradient against central finite differences,
 then takes 200 gradient-descent steps toward the model's rate of 0.9 and

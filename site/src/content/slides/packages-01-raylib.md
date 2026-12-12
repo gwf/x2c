@@ -38,11 +38,7 @@ chart.resize(1440, 640);
 chart.export(output);
 ```
 
-Turn seven daily temperatures into a PNG with ordinary vectors, Lists,
-and drawing methods. Each temperature becomes a point; lines join the
-points over a pale filled area, and labels mark the days and highs. The complete program
-draws this chart into an image and exports it as a PNG. It initializes a small
-window before loading the font.
+Plot a week's high temperatures and save the chart as a PNG. The program joins the seven points with lines, shades the area underneath, and labels each day and its high. It opens a small window before loading the font.
 
 raylib has no release bundle. Build it from a checkout with
 `make -C packages/raylib run`.

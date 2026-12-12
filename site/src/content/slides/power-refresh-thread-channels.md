@@ -33,5 +33,4 @@ int main(void) {
 }
 ```
 
-`Thread.run` joins two workers. A bounded channel carries text to the
-consumer, which counts words after the producer closes the channel.
+One worker sends lines through a bounded channel. The other counts words as it reads each line. The producer closes the channel after the last line, and `Thread.run` waits for both workers before returning.

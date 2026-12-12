@@ -46,4 +46,4 @@ protocol Map(Set);
 ~}
 ```
 
-A Set built on a Map gains union and intersection through operators. The type is a `typedef Map Set`: it reuses Map storage and operations while giving the result a vocabulary of its own.
+The keys of a Map make a useful set. With `typedef Map Set` we keep the Map operations and can define what `+` and `*` mean for sets. Here, `fruit + lunch` contains three items. Only the pear belongs to both sets.

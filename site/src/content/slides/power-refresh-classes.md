@@ -33,4 +33,4 @@ class Color { int red, green, blue; };
 ~}
 ```
 
-Declare three fields. Construction, fieldwise equality, hashing, and printing come free. Use a Color as a Map key: an independently constructed equal color finds the same entry. Store Color values in Arrays, too. No custom methods are needed.
+Declare the three fields of `Color` and the compiler generates a constructor, equality tests, hashing, and a printable representation. Make two colors with the same red, green, and blue values. You can store a name under one color in a Map and retrieve it with the other.
