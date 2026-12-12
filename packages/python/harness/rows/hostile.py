@@ -4,12 +4,17 @@ Every call must return or raise a Python exception. The calls run in
 child processes, so a process that dies is seen and counted. A
 SystemError or MemoryError counts as a failure: it means the bridge
 broke its contract with the interpreter.
+
+Each worker records the call it is about to make in a shared file, one
+slot for each of its threads, and writes its result to a file. Its
+standard output belongs to the hostile callables, which include `print`,
+and carries no result. When a worker dies, the row reports its exit
+reason, those calls, and the end of its standard error.
 """
 import array
 import collections
 import concurrent.futures
 import json
-import mmap
 import multiprocessing
 import os
 import random
@@ -20,6 +25,35 @@ import threading
 import time
 
 BROKEN = ("SystemError", "MemoryError")
+# A worker's beat file: slot 0 for its first thread, then one for each
+# thread of a wave.
+SLOT, SLOTS = 256, 9
+
+
+class Slot:
+    """Where one thread records each call before making it."""
+
+    def __init__(self, beat, number):
+        self.beat, self.at, self.count = beat, number * SLOT, 0
+
+    def mark(self, function, arguments):
+        self.count += 1
+        kinds = ", ".join(type(item).__name__ for item in arguments[:12])
+        text = f"{function.__name__}({kinds})".encode()[:SLOT - 9]
+        struct.pack_into(f"q{SLOT - 8}s", self.beat, self.at, self.count,
+                         text)
+
+
+def slots(path):
+    """`(calls begun, text)` for each used slot of a beat file."""
+    out = []
+    with open(path, "rb") as source:
+        data = source.read()
+    for number in range(SLOTS):
+        count, text = struct.unpack_from(f"q{SLOT - 8}s", data, number * SLOT)
+        if count:
+            out.append((count, text.split(b"\0")[0].decode()))
+    return out
 
 
 def targets():
@@ -123,7 +157,7 @@ def arity(function):
     return len([name for name in inside.split(",") if name.strip()])
 
 
-def one_call(R, functions, pick, tally, good):
+def one_call(R, functions, pick, tally, good, slot):
     """Calls one function with hostile arguments.
 
     Most calls have the right number of arguments, and many change one
@@ -141,6 +175,7 @@ def one_call(R, functions, pick, tally, good):
         count = arity(function) if choice < 0.85 else R.choice(
             (0, 1, 2, 3, 4, 7, 300))
         arguments = [pick() for _ in range(count)]
+    slot.mark(function, arguments)
     try:
         function(*arguments)
         tally["returned"] += 1
@@ -158,50 +193,51 @@ class Tally(collections.Counter):
 
 
 def worker(seed, count, beat_path):
-    """Makes `count` hostile calls; the beat file holds the calls begun."""
+    """Makes `count` hostile calls, each recorded in the beat file first."""
     import x2c
     import echo
+    import _common
     R = random.Random(seed)
     functions = targets()
     state = {"kept": []}
     pick = nasty(R, echo, x2c, state)
     tally = Tally()
     tally.notes = []
-    with open(beat_path, "r+b") as beat_file:
-        beat = mmap.mmap(beat_file.fileno(), 8)
-        single = count * 3 // 4
-        good = {}
-        for index in range(single):
-            struct.pack_into("q", beat, 0, index)
-            one_call(R, functions, pick, tally, good)
-        # Threads: shared handles, shared callables, and threads that end.
-        made = [0]
-        lock = threading.Lock()
+    beat = _common.shared(beat_path, SLOT * SLOTS)
+    single = count * 3 // 4
+    good = {}
+    first = Slot(beat, 0)
+    for _ in range(single):
+        one_call(R, functions, pick, tally, good, first)
+    # Threads: shared handles, shared callables, and threads that end.
+    made = [0]
+    lock = threading.Lock()
+    shared = [Slot(beat, 1 + n) for n in range(SLOTS - 1)]
 
-        def run(share, thread_seed):
-            mine = random.Random(thread_seed)
-            local = Tally()
-            for _ in range(share):
-                one_call(mine, functions, pick, local, good)
-            with lock:
-                tally.update(local)
-                made[0] += share
+    def run(share, thread_seed, slot):
+        mine = random.Random(thread_seed)
+        local = Tally()
+        for _ in range(share):
+            one_call(mine, functions, pick, local, good, slot)
+        with lock:
+            tally.update(local)
+            made[0] += share
 
-        rest = count - single
-        waves, at = 0, 0
-        while made[0] < rest:
-            width = 8 if waves % 2 else 3
-            share = max(1, min(200 if waves % 2 else 2000,
-                               (rest - made[0]) // width))
-            threads = [threading.Thread(target=run, args=(share, seed + at + n))
-                       for n in range(width)]
-            at += width
-            for thread in threads:
-                thread.start()
-            for thread in threads:
-                thread.join()
-            struct.pack_into("q", beat, 0, single + made[0])
-            waves += 1
+    rest = count - single
+    waves, at = 0, 0
+    while made[0] < rest:
+        width = 8 if waves % 2 else 3
+        share = max(1, min(200 if waves % 2 else 2000,
+                           (rest - made[0]) // width))
+        threads = [threading.Thread(
+            target=run, args=(share, seed + at + n, shared[n]))
+            for n in range(width)]
+        at += width
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        waves += 1
     # The module must still work after everything above.
     assert echo.add(2, 3) == 5 and echo.echo_var(("a", 1)) == ("a", 1)
     assert echo.Counter.next(echo.Counter.new(1, "end")) == 2
@@ -270,33 +306,42 @@ def main():
     here = os.path.abspath(__file__)
     scratch = os.path.dirname(os.path.abspath(options.out))
     running = []
+    _common.note(f"{workers} worker processes of {share:,} hostile calls")
     for index in range(workers):
-        beat = os.path.join(scratch, f"hostile-beat-{index}")
-        with open(beat, "wb") as out:
-            out.write(bytes(8))
-        running.append((index, beat, subprocess.Popen(
-            [sys.executable, here, "--worker", str(1000 + index),
-             str(share), beat], stdout=subprocess.PIPE, text=True)))
+        paths = [os.path.join(scratch, f"hostile-{part}-{index}")
+                 for part in ("beat", "result", "log")]
+        # Hostile callables print whatever they are given, so standard
+        # output is dropped; the log keeps what the worker says as it dies.
+        with open(paths[2], "wb") as log:
+            running.append((index, paths, subprocess.Popen(
+                [sys.executable, "-W", "ignore", here, "--worker",
+                 str(1000 + index), str(share), paths[0], paths[1]],
+                stdout=subprocess.DEVNULL, stderr=log)))
     calls, deaths, lines = 0, 0, []
     tally = collections.Counter()
     broken = []
-    for index, beat, process in running:
-        output, _ = process.communicate()
+    for index, (beat, answer, log), process in running:
+        status = process.wait()
         try:
-            result = json.loads(output.strip().splitlines()[-1])
-            assert process.returncode == 0
-        except (ValueError, IndexError, AssertionError):
-            with open(beat, "rb") as source:
-                begun = struct.unpack("q", source.read(8))[0]
+            with open(answer) as source:
+                result = json.load(source)
+            assert status == 0
+        except (OSError, ValueError, AssertionError):
             deaths += 1
-            calls += begun
-            lines.append(f"DEATH worker seed {1000 + index}: exit status "
-                         f"{process.returncode} during call {begun}")
+            begun = slots(beat)
+            calls += sum(count for count, _ in begun)
+            lines.append(f"DEATH worker seed {1000 + index}: "
+                         f"{_common.exit_reason(status)}")
+            lines += [f"    during its call {count:,}: {text}"
+                      for count, text in begun]
+            lines += [f"    output: {line}"
+                      for line in _common.tail(log, 4)]
             continue
         calls += result["calls"]
         tally.update(result["tally"])
         tally["threads started"] += result["threads"]
         broken += result["notes"]
+    _common.note("process pools by each start method")
     try:
         result = pools(in_pools)
         calls += result["calls"]
@@ -325,7 +370,8 @@ def main():
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--worker"]:
-        print(json.dumps(worker(int(sys.argv[2]), int(sys.argv[3]),
-                                sys.argv[4])))
+        done = worker(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
+        with open(sys.argv[5], "w") as out:
+            json.dump(done, out)
     else:
         main()

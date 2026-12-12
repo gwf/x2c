@@ -145,24 +145,43 @@ def run(argv):
             runner = sys.executable if name == "install" else python
             out = os.path.join(scratch, name + ".json")
             print(f"running {name} ...", file=sys.stderr, flush=True)
-            done = subprocess.run(
-                [runner, os.path.join(scratch, "rows", name + ".py"),
-                 "--out", out, "--wheel", wheel, "--root", ROOT,
-                 "--scale", scale],
-                cwd=os.path.join(scratch, "cases"),
-                env=os.environ if name == "install" else env)
+            log = os.path.join(scratch, name + ".log")
+            with open(log, "wb") as errors:
+                done = subprocess.run(
+                    [runner, os.path.join(scratch, "rows", name + ".py"),
+                     "--out", out, "--wheel", wheel, "--root", ROOT,
+                     "--scale", scale],
+                    cwd=os.path.join(scratch, "cases"),
+                    env=os.environ if name == "install" else env,
+                    stdout=errors, stderr=subprocess.STDOUT)
             try:
                 with open(out) as source:
                     result = json.load(source)
             except (OSError, ValueError):
-                result = {"status": "red", "summary":
-                          "the row's process ended with status "
-                          f"{done.returncode} and no result", "details": {}}
+                result = ended_early(done.returncode, out, log)
             if scale != "1" and name not in UNSCALED:
                 result["summary"] += f" (trial at scale {scale})"
             record(name, where, result, platform.python_version())
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
+
+
+def ended_early(status, out, log):
+    """The result of a row whose process left none: why the process
+    ended, the case it had reached, and the end of what it printed."""
+    sys.path.insert(0, os.path.join(HERE, "rows"))
+    import _common
+    reason = _common.exit_reason(status)
+    last = _common.read_note(out + ".last")
+    lines = [f"exit reason: {reason}",
+             f"last case: {last or 'none recorded'}"]
+    lines += [f"output: {line}" for line in _common.tail(log)]
+    for line in lines:
+        print(f"    {line}", file=sys.stderr)
+    return {"status": "red",
+            "summary": f"the row's process ended early ({reason}) with no "
+                       f"result; last case: {last or 'none recorded'}",
+            "details": {"lines": lines}}
 
 
 # Linux x86-64 runs in containers. One long-lived container holds a copy
@@ -172,8 +191,11 @@ CONTAINER = "x2c-linux"
 IMAGES = ("python:3.12-bookworm", "python:3.13-bookworm",
           "python:3.14-bookworm")
 INSIDE = "/work/x2c"
-BUILD = ("make build BUILD_JOBS=1 && make runtime-pic BUILD_JOBS=8 && "
-         f"make install PREFIX={INSIDE}/packages/python/builds/home && "
+# `make install` builds every command at once, each with BUILD_JOBS C
+# compilers; more than one apiece has exhausted an 8 GiB container.
+BUILD = ("make build BUILD_JOBS=1 && make runtime-pic BUILD_JOBS=4 && "
+         "make install BUILD_JOBS=1 "
+         f"PREFIX={INSIDE}/packages/python/builds/home && "
          "python3 packages/python/wheel.py wheel")
 
 
@@ -225,12 +247,18 @@ def linux(argv):
            check=True)
     inside = [name for name in wanted if name != "install"]
     if inside:
-        docker("exec", "-w", INSIDE, CONTAINER, "python3",
-               "packages/python/harness/scoreboard.py", "run", "--scale",
-               scale, *inside, stdout=subprocess.DEVNULL)
+        ran = docker("exec", "-w", INSIDE, CONTAINER, "python3",
+                     "packages/python/harness/scoreboard.py", "run",
+                     "--scale", scale, *inside, stdout=subprocess.DEVNULL)
         for name in inside:
-            docker("cp", f"{CONTAINER}:{INSIDE}/packages/python/builds/"
-                   f"scoreboard/{where}/{name}.json", results)
+            copied = docker(
+                "cp", f"{CONTAINER}:{INSIDE}/packages/python/builds/"
+                f"scoreboard/{where}/{name}.json", results,
+                stderr=subprocess.DEVNULL)
+            if copied.returncode:
+                print(f"{name}: no result from the container, whose run "
+                      f"ended with status {ran.returncode}; its cell stays "
+                      "as it is", file=sys.stderr)
     if "install" in wanted:
         linux_install(where, dist, results)
 
@@ -242,17 +270,24 @@ def linux_install(where, dist, results):
         for image in IMAGES:
             print(f"running install in {image} ...", file=sys.stderr,
                   flush=True)
-            docker("run", "--rm", "--platform", "linux/amd64",
-                   "-v", f"{dist}:/wheels:ro",
-                   "-v", f"{os.path.join(HERE, 'rows')}:/rows:ro",
-                   "-v", f"{parts}:/out", image, "python3",
-                   "/rows/install.py", "--out",
-                   f"/out/{image.replace(':', '-')}.json", "--wheel",
-                   f"/wheels/{wheel}", "--pythons", "python3")
+            part = os.path.join(parts, image.replace(":", "-") + ".json")
+            done = docker(
+                "run", "--rm", "--platform", "linux/amd64",
+                "-v", f"{dist}:/wheels:ro",
+                "-v", f"{os.path.join(HERE, 'rows')}:/rows:ro",
+                "-v", f"{parts}:/out", image, "python3",
+                "/rows/install.py", "--out",
+                f"/out/{os.path.basename(part)}", "--wheel",
+                f"/wheels/{wheel}", "--pythons", "python3")
+            if not os.path.exists(part):
+                with open(part, "w") as out:
+                    json.dump({"details": {"lines": [
+                        f"{image}: FAILED: its container ended with status "
+                        f"{done.returncode} and no result"],
+                        "data": {"verdicts": [False]}}}, out)
         found = sorted(os.path.join(parts, file)
-                       for file in os.listdir(parts))
-        if not found:
-            return
+                       for file in os.listdir(parts)
+                       if file.endswith(".json"))
         merged = os.path.join(parts, "merged")
         subprocess.run([sys.executable,
                         os.path.join(HERE, "rows", "install.py"), "--out",

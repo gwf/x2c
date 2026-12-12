@@ -117,6 +117,7 @@ def main():
     flat, kept = cases()
     lines, grew, data = [], [], {}
     for label in [*flat, *kept]:
+        _common.note(f"{label}: {calls:,} calls in a child process")
         done = subprocess.run(
             [sys.executable, __file__, "--case", label, str(calls)],
             capture_output=True, text=True)
@@ -124,7 +125,8 @@ def main():
             growth = json.loads(done.stdout)["growth"]
         except (ValueError, KeyError):
             grew.append(label)
-            lines.append(f"FAILED {label}: exit status {done.returncode}")
+            lines.append(f"FAILED {label}: "
+                         f"{_common.exit_reason(done.returncode)}")
             continue
         data[label] = growth
         if label in kept:

@@ -397,9 +397,9 @@ def url_cases(count):
 def main():
     options = _common.arguments()
     n = int(20000 * options.scale)
-    json_cases(n)
-    encoding_cases(n)
-    url_cases(n)
+    for cases in (json_cases, encoding_cases, url_cases):
+        _common.note(f"{cases.__name__}: {n:,} rounds")
+        cases(n)
     cases = sum(agreed.values()) + sum(explained.values()) + len(unexplained)
     lines = [f"{cases:,} cases over {len(agreed)} library calls; "
              f"{sum(agreed.values()):,} agree"]

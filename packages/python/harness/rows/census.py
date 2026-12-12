@@ -140,6 +140,7 @@ def main():
     listed = units(root)
     for unit in listed:
         name = os.path.relpath(unit, root)
+        _common.note(f"unit {name}")
         extra = flags(root, unit)
         if headers_missing(extra):
             skipped.append(name)

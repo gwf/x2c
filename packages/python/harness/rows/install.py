@@ -189,6 +189,8 @@ def main():
             f"python3.{minor}" for minor in range(10, 17)]
         root = os.path.realpath(options.root) if options.root else None
         for python in found(names):
+            with open(options.out + ".last", "w") as last:
+                last.write(f"interpreter {python}")
             line, verdict = tried(python, os.path.abspath(options.wheel),
                                   root)
             lines.append(line)

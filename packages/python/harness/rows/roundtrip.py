@@ -129,9 +129,16 @@ def check(label, got, expected):
         mismatches.append(f"{label}: sent {expected!r}, got {got!r}")
 
 
+def begin(label, sent):
+    """Notes the case about to run, for a process that dies in it."""
+    _common.note(f"{label}, case {counts[label] + 1:,} of its kind: "
+                 + ascii(sent)[:160])
+
+
 def echoes(label, function, make, cases):
     for _ in range(cases):
         sent = make()
+        begin(label, sent)
         check(label, function(sent), sent)
 
 
@@ -141,6 +148,7 @@ def numbers(label, function, code, make, cases):
         values = [make() for _ in range(R.randrange(40))]
         packed = array.array(code, values)
         sent = (values, packed, memoryview(packed))[at % 3]
+        begin(label, values)
         got = function(sent)
         counts[label] += 1
         if not (isinstance(got, memoryview) and got.format == code
@@ -155,7 +163,8 @@ def record():
 
 
 def computed(cases):
-    for _ in range(cases):
+    for at in range(cases):
+        _common.note(f"computed functions, round {at + 1:,}")
         a, b = whole(62), whole(62)
         check("add", echo.add(a, b), a + b)
         words = [plain(8) + "w"
@@ -181,8 +190,10 @@ def computed(cases):
 
 
 def functions(cases):
-    for _ in range(cases):
+    for at in range(cases):
         sent = value()
+        _common.note(f"callbacks and handles, round {at + 1:,}: "
+                     + ascii(sent)[:160])
         check("call python", echo.call(lambda item: item, sent), sent)
         check("call two", echo.call_two(lambda a, b: (b, a), sent, 7),
               (7, sent))

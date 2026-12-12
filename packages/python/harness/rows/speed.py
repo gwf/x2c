@@ -161,6 +161,7 @@ def main():
     options = _common.arguments()
     lines, table, wrong = [], [], []
     calls = int(1_000_000 * options.scale)
+    _common.note("call overhead")
     idle = best(empty(calls))[0]
     ours = (best(loop(bench.add, calls))[0] - idle) / calls * 1e9
     theirs = (best(loop(py_add, calls))[0] - idle) / calls * 1e9
@@ -168,6 +169,7 @@ def main():
                  f"function {theirs:.0f} ns, prototype {PROTOTYPE_NS} ns")
     lines.append(f"{'workload':52} {'x2c ms':>9} {'Python ms':>10}  result")
     for name, x2c_side, python_side, agree in workloads(options.scale):
+        _common.note(f"workload: {name}")
         mine, got = best(x2c_side)
         other, expected = best(python_side)
         if not (agree(got, expected) if agree else got == expected):
