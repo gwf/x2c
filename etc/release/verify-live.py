@@ -25,6 +25,15 @@ def download(url, path):
     subprocess.run(["curl", "-fsSL", "--retry", "3", url, "-o", str(path)], check=True)
 
 
+def verify_app_packaging(prefix, version):
+    # Restored releases before 0.17.0 did not ship the app packaging tools.
+    if tuple(map(int, version.split("."))) < (0, 17, 0):
+        return
+    subprocess.run([str(prefix / "bin/x2c-app-package"), "--help"], check=True,
+                   stdout=subprocess.DEVNULL)
+    assert (prefix / "etc/app-support.js").is_file()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--identity", required=True)
@@ -91,9 +100,7 @@ def main():
         x2c = str(prefix / "bin/x2c")
         reported = subprocess.check_output([x2c, "--version"], text=True).strip()
         assert reported == "x2c " + version
-        subprocess.run([str(prefix / "bin/x2c-app-package"), "--help"], check=True,
-                       stdout=subprocess.DEVNULL)
-        assert (prefix / "etc/app-support.js").is_file()
+        verify_app_packaging(prefix, version)
         source_url = f"https://raw.githubusercontent.com/gwf/x2c/{manifest['source_sha']}"
         commands = work / "commands.txt"
         download(source_url + "/commands/manifest.txt", commands)

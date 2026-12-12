@@ -49,13 +49,35 @@ class StagingAPI(unittest.TestCase):
 
 
 class Candidates(unittest.TestCase):
+    verifier = Path(__file__).resolve().parents[1] / 'etc/release/verify-live.py'
+
     def test_live_verifier_starts_outside_tools_directory(self):
-        verifier = Path(__file__).resolve().parents[1] / 'etc/release/verify-live.py'
         with tempfile.TemporaryDirectory() as directory:
-            result = subprocess.run([sys.executable, '-I', str(verifier), '--help'],
+            result = subprocess.run([sys.executable, '-I', str(self.verifier), '--help'],
                                     cwd=directory, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('--identity', result.stdout)
+
+    def test_live_app_packaging_by_release_version(self):
+        spec = importlib.util.spec_from_file_location('live', self.verifier)
+        live = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(live)
+        prefix = self.directory
+        live.verify_app_packaging(prefix, '0.9.0')
+        live.verify_app_packaging(prefix, '0.16.3')
+        tool = prefix / 'bin/x2c-app-package'
+        support = prefix / 'etc/app-support.js'
+        tool.parent.mkdir()
+        support.parent.mkdir()
+        tool.write_text('#!/bin/sh\ntest "$*" = --help\n')
+        tool.chmod(0o755)
+        with self.assertRaises(AssertionError):
+            live.verify_app_packaging(prefix, '0.17.0')
+        support.touch()
+        live.verify_app_packaging(prefix, '0.17.0')
+        tool.unlink()
+        with self.assertRaises(FileNotFoundError):
+            live.verify_app_packaging(prefix, '0.17.0')
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
