@@ -310,15 +310,18 @@ make -C packages/torch run-mnist TORCH_MNIST=/path/to/mnist
 ```
 
 ```text
-mnist /tmp/mnist-real  train 60000  test 10000
+mnist /path/to/mnist  train 60000  test 10000
+device cpu
+epoch 1 of 1
 batch    0  loss 2.335118  lr 0.001000
 batch  900  loss 0.337217  lr 0.000103
-test accuracy 0.9323
+test accuracy 0.9323; checkpoint reload 0.9323
 ```
 
-That run used the published files, in 3.8 seconds. The
-tests build a 10,000-row synthetic IDX set instead, so `make test`
-exercises the reader without the download.
+On an Apple M4 Max with PyTorch 2.10.0, the CPU example took 3.93 seconds
+including startup, one epoch on the published files and the checkpoint
+check. The package tests build a 10,000-row synthetic IDX set, so
+`make -C packages/torch test` exercises the reader without the download.
 
 ## The generated operator tier
 

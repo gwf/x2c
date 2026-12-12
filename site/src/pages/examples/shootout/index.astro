@@ -46,9 +46,6 @@ const examples = await Promise.all(shootoutExamples.map(async problem => ({
           <a href={`${repository}/results/README.md`}>Recorded results</a>
         </nav>
       </header>
-      <p class="snapshot-note">Recorded on an Apple M4 Max, 7 December 2026 UTC.
-        The suite measured twelve fresh x2c processes per program on local inputs.
-        Other-language results come from an earlier local calibration.</p>
       <Charts />
       <section id="programs" class="example-prose">
         <h2>Read the complete programs.</h2>
@@ -106,7 +103,6 @@ python3 examples/shootout/tools/shootout.py check --profile quick \\\n  --only m
 </BaseLayout>
 <style>
   .shootout-page { --reading-width: 720px; }
-  .snapshot-note { color: var(--muted-dark); font-size: 13px; line-height: 1.6; margin: 0 0 32px; }
   a { text-underline-offset: 3px; }
   .problem { border-top: 1px solid #c9c3bb; margin-top: 50px; padding-top: 28px; scroll-margin-top: 100px; min-width: 0; }
   .problem-heading { margin-bottom: 24px; }
