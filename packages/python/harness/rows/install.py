@@ -174,6 +174,7 @@ def main():
     parser.add_argument("--wheel")
     parser.add_argument("--root")
     parser.add_argument("--scale")
+    parser.add_argument("--jobs")
     parser.add_argument("--pythons")
     parser.add_argument("--merge", nargs="+")
     options = parser.parse_args()
