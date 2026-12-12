@@ -103,21 +103,10 @@ context, pushes only a draft PR branch, and stays unenrolled until review is
 complete. Local-only work stays local.
 Report submitted revisions rather than claiming they landed.
 
-In direct mode, publish the collected batch:
-
-1. Run `tools/land-dev "<bootstrap refresh message>"`. It integrates `dev`,
-   regenerates docs, runs the final gate, commits generated changes when
-   needed, and pushes only when the gate passes and the tree is clean.
-   Use `--gate doc-check` for a documentation-only batch under root scope rules.
-   A rejected push requires integration and validation of the resulting tree.
-   Its review-stop and publish-reviewed options allow generated artifact
-   review before the push without rebuilding the unchanged gated candidate.
-2. A failed gate stops that attempt. Read its reported log path, fix the cause
-   with focused checks, and then run `tools/land-dev` again. Each attempt keeps
-   its own logs and a latest-attempt pointer. Preserve the failed tree and
-   logs; do not discard generated changes or blindly rerun the full gate.
-   A change to emitted C needs a second bootstrap round; `tools/land-dev`
-   reruns the gate once when `stage-diff-0` fails, so no manual round is needed.
+In direct mode, follow the
+[publication procedure](../integrate-x2c-prs/SKILL.md#validate-publication).
+Stop before the push to review generated changes against the collected
+batch. Publish only the revision you reviewed.
 
 ## Capabilities
 

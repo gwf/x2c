@@ -384,7 +384,8 @@ class IntegrationProbe(unittest.TestCase):
         self.write(hook, '#!/bin/sh\nif git diff --cached --name-only | '
                    'grep -q bootstrap; then exit 1; fi\n', executable=True)
         self.git('config', 'core.hooksPath', str(hooks))
-        self.cli('land', batch)
+        failed = self.cli('land', batch, ok=False)
+        self.assertNotEqual(failed.returncode, 0)
         self.assertEqual(self.record(batch)['state'], 'needs-attention')
         self.assertFalse((candidate / 'debug' / 'land-dev-review.json').exists())
         before = self.state()
@@ -962,11 +963,39 @@ if hasattr(lock,'close'): lock.close()
         self.pr(1); self.state(gate_failure='ordinary')
         batch=self.prepare()
         result=self.cli('land',batch,ok=False)
+        self.assertNotEqual(result.returncode,0)
         self.assertEqual(json.loads(result.stdout)['state'],'needs-attention')
         self.assertEqual(self.tip(),self.base)
         self.assertNotEqual(self.cli('land',batch,'--publish',ok=False).returncode,0)
         self.assertEqual(self.tip(),self.base)
         self.assertEqual(len(self.state().get('gates',[])),1)
+
+    def test_publish_failure_keeps_attempt_and_signals_error(self):
+        self.pr(1)
+        batch = self.prepare()
+        self.cli('land', batch)
+        hook = self.remote / 'hooks' / 'pre-receive'
+        self.write(hook, '#!/bin/sh\nexit 1\n', executable=True)
+        failed = self.cli('land', batch, '--publish', ok=False)
+        self.assertNotEqual(failed.returncode, 0)
+        record = json.loads(failed.stdout)
+        self.assertEqual(record['state'], 'needs-attention')
+        self.assertEqual(record['attempts'], self.record(batch)['attempts'])
+        self.assertEqual(record['attempts'][-1]['phase'], 'publish')
+        self.assertNotEqual(record['attempts'][-1]['returncode'], 0)
+        self.assertEqual(self.tip(), self.base)
+
+    def test_direct_review_pins_generated_changes_and_reuses_gate(self):
+        self.cli('context', '--role', 'orchestrator', '--delivery', 'direct')
+        land = [str(self.root / 'tools' / 'land-dev'), '--expected-dev', self.base]
+        self.command([*land, '--review-stop', 'refresh fixture'])
+        self.assertEqual(self.tip(), self.base)
+        review = json.loads((self.root / 'debug' / 'land-dev-review.json').read_text())
+        self.assertEqual(review['upstream'], self.base)
+        self.assertNotEqual(review['candidate'], self.base)
+        self.command([*land, '--publish-reviewed', review['candidate']])
+        self.assertEqual(self.tip(), review['candidate'])
+        self.assertEqual(len(self.state()['gates']), 1)
 
     def test_bootstrap_second_round_is_bounded(self):
         self.pr(1); self.state(gate_failure='bootstrap_once')
@@ -1158,7 +1187,9 @@ if hasattr(lock,'close'): lock.close()
     def test_gate_cannot_silently_commit_unexpected_authored_changes(self):
         self.pr(1); self.state(authored_mutation=True)
         batch=self.prepare()
-        result=json.loads(self.cli('land',batch).stdout)
+        failed=self.cli('land',batch,ok=False)
+        self.assertNotEqual(failed.returncode,0)
+        result=json.loads(failed.stdout)
         self.assertEqual(result['state'],'needs-attention')
         self.assertEqual(self.tip(),self.base)
         candidate=self.checkout(result)
@@ -1279,6 +1310,19 @@ if hasattr(lock,'close'): lock.close()
         self.assertFalse(value['timed_out'])
         state=self.state()
         self.assertEqual(sum('fetch' in call for call in state['git_calls']),1)
+
+    def test_missing_context_limits_managed_agent_worktrees_only(self):
+        policy = str(self.root / 'tools' / 'agent_context.py')
+        for name, expected in [('agent-task', 'work'),
+                               ('.codex/worktrees/1234/x2c', 'work'),
+                               ('worktrees/task/x2c', 'all'),
+                               ('x2c', 'all')]:
+            with self.subTest(name=name):
+                checkout = self.directory / name
+                checkout.mkdir(parents=True)
+                result = self.command([sys.executable, policy, 'pushes',
+                                       '--root', '.'], cwd=checkout)
+                self.assertEqual(result.stdout.strip(), expected)
 
     def test_provider_neutral_push_guard(self):
         hook=str(self.root/'tools'/'hooks'/'pre-push')

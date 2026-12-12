@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Validate and publish to dev, optionally stopping for generated review.
 
-Direct use keeps the current upstream integration and bounded retry sequence.
-Queued publication pins --expected-dev and uses --review-stop, followed by
---publish-reviewed SHA after artifact review. Logs remain under debug/.
+For agent delivery pin --expected-dev and use --review-stop, followed by
+--publish-reviewed SHA after artifact review. A bare invocation integrates,
+validates and pushes automatically. Logs remain under debug/.
 """
 
 from __future__ import annotations
@@ -175,7 +175,7 @@ def prepare(args: argparse.Namespace, run: Path) -> None:
         verify(candidate, base, args.gate, logs)
         if args.review_stop:
             save_review(candidate, base, args.gate, run)
-            print(f"land-dev: reviewed candidate {candidate}; stopped before push")
+            print(f"land-dev: candidate {candidate} ready for review; stopped before push")
             return
         if args.expected_dev:
             upstream(args.expected_dev, logs)
