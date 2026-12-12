@@ -11,6 +11,7 @@ The `Var` encoding every runtime module shares.
 
 | Function | Summary |
 | --- | --- |
+| [`x2c_hash_text`](#x2c_hash_text) | Hashes the content of a `String` or `Substring`. |
 | [`Var.char`](#Var.char) | Returns `x` as a native `char` under the `Var.convert` rules. |
 | [`Var.double`](#Var.double) | Returns `x` as a native `double` under the `Var.convert` rules. |
 | [`Var.float`](#Var.float) | Returns `x` as a native `float` under the `Var.convert` rules. |
@@ -25,6 +26,20 @@ The `Var` encoding every runtime module shares.
 | [`Var.ulong_long`](#Var.ulong_long) | Returns `x` as a native `unsigned long long` under the `Var.convert` rules. |
 | [`Var.unsigned`](#Var.unsigned) | Returns `x` as a native `unsigned` under the `Var.convert` rules. |
 | [`Var.ushort`](#Var.ushort) | Returns `x` as a native `ushort` under the `Var.convert` rules. |
+
+### Functions
+
+#### x2c_hash_text
+
+`unsigned x2c_hash_text(const void *text, size_t width)`
+
+Hashes the content of a `String` or `Substring`.
+Text under 64 bytes has its `x2c_hash_bytes` hash. Longer text is read 32
+bytes at a time in four independent lanes, which a processor runs side by
+side. Each lane takes one word with the round of XXH64, and
+`x2c_hash_bytes` then hashes the bytes that remain.
+
+Source: `lib/common.x`
 
 ### `Var`
 

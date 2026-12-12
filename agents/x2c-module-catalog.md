@@ -356,7 +356,7 @@ source-ordered shallow symbol collection and replay.
 Public functions:
 
 `Compiler.refresh_source_collections`, `Compiler.forget_provisional_entries`,
-`Compiler.module_source`, `Compiler.collect_symbols`,
+`Compiler.content_hash`, `Compiler.module_source`, `Compiler.collect_symbols`,
 `Compiler.prelude_dependencies`, `Compiler.is_prelude_source`,
 `Compiler.in_runtime_library`, `Compiler.is_runtime_source`,
 `Compiler.install_syntax_prelude`, `Compiler.configure_package`,
@@ -963,7 +963,7 @@ the `Var` encoding every runtime module shares.
 Public functions:
 
 `Iter.truth`, `List.truth`, `String.truth`, `x2c_string_text`,
-`x2c_hash_bytes`, `x2c_hash_word`, `x2c_mix64`, `Var.is_wide`,
+`x2c_hash_bytes`, `x2c_hash_text`, `x2c_hash_word`, `x2c_mix64`, `Var.is_wide`,
 `Var.decode_f32`, `Var.payload32`, `Var.decode_f64`, `Var.box_i8`,
 `Var.box_u8`, `Var.box_i16`, `Var.box_u16`, `Var.box_i32_bits`, `Var.box_u32`,
 `Var.box_f32`, `Var.box_f64`, `Array.var`, `Block.var`, `Buffer.var`,

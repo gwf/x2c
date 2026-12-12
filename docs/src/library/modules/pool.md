@@ -147,7 +147,7 @@ Source: `lib/pool/storage.x`
 
 | Function | Summary |
 | --- | --- |
-| [`x2c_pool_lookup_string`](#x2c_pool_lookup_string) | Finds an existing nonempty String from borrowed NUL-free bytes and their x2c_hash_bytes content hash, searching inner and its ancestors. |
+| [`x2c_pool_lookup_string`](#x2c_pool_lookup_string) | Finds an existing nonempty String from borrowed NUL-free bytes and their x2c_hash_text content hash, searching inner and its ancestors. |
 | [`Pool.release`](#Pool.release) | Destroys one pool and returns its parent, or returns NULL for NULL input. |
 | [`Pool.retain`](#Pool.retain) | Returns an unnamed child of `inner`, without making it thread-active. |
 | [`Pool.retain_named`](#Pool.retain_named) | Returns a new named child of `inner` without making it thread-active. |
@@ -160,7 +160,7 @@ Source: `lib/pool/storage.x`
 `String x2c_pool_lookup_string(Pool inner, const char *bytes, int length, unsigned hash)`
 
 Finds an existing nonempty String from borrowed NUL-free bytes and their
-x2c_hash_bytes content hash, searching inner and its ancestors.
+x2c_hash_text content hash, searching inner and its ancestors.
 Returns NULL on a miss and allocates nothing. Native comparisons cannot
 raise, so each acquired pool lock is released directly.
 

@@ -62,6 +62,7 @@ prefix.
 | [`x2c_get_executable`](native-module.md#x2c_get_executable) | `lib/native-module.x` | `String x2c_get_executable(void)` |
 | `x2c_get_root` | `src/utils.x` | `String x2c_get_root(void)` |
 | [`x2c_hash_bytes`](common.md#x2c_hash_bytes) | `lib/common.x` | `inline unsigned x2c_hash_bytes(unsigned long seed, const void *data, size_t width)` |
+| [`x2c_hash_text`](common.md#x2c_hash_text) | `lib/common.x` | `unsigned x2c_hash_text(const void *text, size_t width)` |
 | [`x2c_hash_word`](common.md#x2c_hash_word) | `lib/common.x` | `inline unsigned x2c_hash_word(unsigned long word)` |
 | [`x2c_image_entry`](native-module.md#x2c_image_entry) | `lib/native-module.x` | `X2CModuleEntry x2c_image_entry(String path, String &failure)` |
 | [`x2c_image_stamp`](native-module.md#x2c_image_stamp) | `lib/native-module.x` | `int x2c_image_stamp(String path, String expected, int &descriptors)` |
@@ -173,4 +174,4 @@ prefix.
 
 </div>
 
-Total: 155 functions.
+Total: 156 functions.
