@@ -1205,7 +1205,7 @@ static void lisp_datum_rejects_token_addresses(void) {
       "(x2c.array (x2c.token 1))"
       "(x2c.map ((x2c.token 1) value))"
       "(x2c.map (key (x2c.token 1)))"
-      "(x2c.quote (x2c.token 1))")) {
+      "(x2c.quote (item (x2c.token 1)))")) {
     unsigned cursor = 0;
     Var value = 73;
     int caught = 0;
@@ -1221,6 +1221,15 @@ static void lisp_datum_rejects_token_addresses(void) {
   Buffer out = auto Buffer.new();
   EXPECT_FALSE(out.write_datum(Token.var(&token), 1));
   EXPECT_INT_EQ(out.len(), 0);
+
+  // Quoting preserves the tag itself as ordinary list data.
+  String quoted = "(x2c.quote (x2c.token 1))";
+  unsigned cursor = 0;
+  Var literal = void;
+  EXPECT_TRUE(quoted.read_datum(cursor, literal));
+  EXPECT_TRUE(literal is <list>);
+  EXPECT_TRUE(out.write_datum(literal, 1));
+  EXPECT_STR_EQ(out.str(), quoted);
 }
 
 /* The private framed protocol still restores a live borrowed Token for its
