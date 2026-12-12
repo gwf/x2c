@@ -11,6 +11,24 @@ spec.loader.exec_module(metrics)
 
 
 class SourceInventory(unittest.TestCase):
+    def test_harness_inventory_counts_each_canonical_file_once(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            files = {"AGENTS.md", "agents/AGENTS.md", "agents/README.md",
+                     "agents/x2c-module-catalog.md", "plans/HISTORY.md", "plans/open.md",
+                     "agents/skills/a/SKILL.md", "agents/skills/a/scripts/check",
+                     "agents/skills/a/references/example.md", "agents/skills/a/agents/ui.yaml"}
+            for name in files:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("line\n")
+            (root / "agents/CLAUDE.md").symlink_to("AGENTS.md")
+            report = metrics.harness_inventory(files | {"agents/CLAUDE.md"}, root)
+            self.assertEqual(sum(group["lines"] for group in report.values()), len(files))
+            self.assertEqual(report["instructions"]["files"], 2)
+            for name in report.keys() - {"instructions"}:
+                self.assertEqual(report[name]["lines"], 1, name)
+
     def test_nested_modules_and_command_tests(self):
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)

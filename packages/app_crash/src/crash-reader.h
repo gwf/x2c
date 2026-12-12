@@ -1,7 +1,10 @@
 #pragma once
-#include <stddef.h>
 
-// Read a newer OS incident for this application. Results contain only
-// display-safe fields. The opaque key orders incidents within this app.
+// A single OS incident. Only the opaque key is persisted. Date and version
+// identify the crashed build in the local banner, separate from the preview.
+struct crash_report {
+    char key[256], date[11], version[128], text[16384];
+};
+
 int app_crash_read(const char *id, const char *executable, const char *seen,
-                   char *key, size_t key_size, char *text, size_t size);
+                   struct crash_report *result);

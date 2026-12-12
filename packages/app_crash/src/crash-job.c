@@ -1,5 +1,4 @@
 #include "crash-job.h"
-#include "crash-reader.h"
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdlib.h>
@@ -9,14 +8,13 @@ struct crash_job {
     pthread_t thread;
     atomic_int done;
     char *id, *executable, *seen;
-    char key[256], text[16384];
+    struct crash_report result;
 };
 
 static void *read_report(void *arg) {
     struct crash_job *job = arg;
-    if (!app_crash_read(job->id, job->executable, job->seen, job->key,
-                        sizeof job->key, job->text, sizeof job->text))
-        job->key[0] = '\0';
+    if (!app_crash_read(job->id, job->executable, job->seen, &job->result))
+        job->result.key[0] = '\0';
     atomic_store(&job->done, 1);
     return NULL;
 }
@@ -44,8 +42,7 @@ struct crash_job *crash_job_open(const char *id, const char *executable, const c
 }
 
 int crash_job_done(struct crash_job *job) { return atomic_load(&job->done); }
-const char *crash_job_key(struct crash_job *job) { return job->key; }
-const char *crash_job_text(struct crash_job *job) { return job->text; }
+const struct crash_report *crash_job_result(struct crash_job *job) { return &job->result; }
 
 void crash_job_close(struct crash_job *job) {
     if (!job) return;

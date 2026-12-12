@@ -306,22 +306,19 @@ examples are excerpts from current source.
      initializer ? $!{ $type $binding = $initializer; } : $!{ $type $binding; };
    ```
 
-   A declared name is private to one quotation. When separately built
-   quotations must share a name, put `x2c_ident(...)` in a local and use it
-   as the hole in each. `_fields_hash` in `src/builtins.x`:
+   For a private binding shared by several quotations, create it once and
+   insert the same binding in each quotation. See `_fields_hash` in
+   `src/builtins.x`.
 
    ```x2c
-   List hash = x2c_ident("hash");
+   List hash = x2c_binding_fresh("hash");
    Array body = [$!{ unsigned $hash = 0; }];
-   foreach (List field, fields)
-     body.push($!{
-       $hash = x2c_hash_word($hash ^ Var_hash((Var)$(_field_value(field))));
-     });
+   foreach (List field in fields)
+     body.push(
+       $!{ $hash = x2c_hash_word(
+         $hash ^ Var_hash((Var)$(_field_value(field)))); });
    body.push($!{ return $hash; });
    ```
-
-   A name that must not collide with user names is a fresh binding from
-   `c.sym.introduce(c.fresh_name(...))`, used the same way.
 
 3. **Expression holes.** `$(expr)` inserts a field, an element, or a call
    result without a local, and `@(expr)` splices a List. The function
@@ -356,11 +353,12 @@ examples are excerpts from current source.
    applications. `rebuild_statement` returns a `seq`; take its `.cdr()` or
    `.cadr()`. `rebuild_expression` applies a named template such as
    `$called`; for a one-off expression, a typed quotation does the same
-   work. `Compiler.run_once_body` in `src/generate/generate.x`:
+   work. `Compiler.run_once_body` in `src/generate/initialization.x`:
 
    ```x2c
    List flag = $!int{ $guard };
-   return c.rebuild_statement($!{ if ($flag) return; $flag = 1; }).cdr();
+   List test = c.rebuild_statement($!{ if ($flag) return; $flag = 1; }).cdr();
+   return List.concat(before, test, after);
    ```
 
    A declaration of a bound name rebuilds the same way, so

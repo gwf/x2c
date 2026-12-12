@@ -86,7 +86,7 @@ is copied unless the table says otherwise.
 | `Array` | `list` as a result; `list` or `tuple` as an argument |
 | `Map` and typed maps | `dict` |
 | `Bytes`, a `Block` of bytes | `bytes`; any buffer as an argument |
-| typed numeric arrays | `memoryview` of the array's own storage |
+| typed numeric arrays | `memoryview`; see below |
 | `ArrayString` | `list` of `str` |
 | a record passed by value | `x2c.Record`, a `dict` with attributes |
 | `Func` | a callable in both directions |
@@ -95,9 +95,9 @@ is copied unless the table says otherwise.
 | `void` | `None` |
 
 When an x2c function returns a typed numeric array such as `ArrayDbl`,
-Python receives a writable `memoryview`. If the call owns the array, the
-view refers directly to its x2c storage. Otherwise the bridge copies the
-bytes first.
+Python receives a writable `memoryview`. If the function allocates a large
+array and returns it directly, the view takes ownership of the array's
+storage. In all other cases, the bridge copies the data.
 
 When you pass an array to x2c, the bridge always makes a copy. Supply a list
 of numbers or a buffer with the same element type, such as

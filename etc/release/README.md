@@ -160,9 +160,10 @@ conflicting upload, receipt retry, and restoration-proof cases. Run
 (`tools/check-install-script.sh`) covers same-version candidate selection as
 well as production defaults. Run `actionlint` against the source workflows.
 Validate the `staging-pages.yml` template in a temporary workflow tree as
-needed. None of these adds a gate. Finish a change to the release workflows
-or helpers with `tools/gate-state.py ensure agent-pr-check`; in a sandboxed
-checkout, set `X2C_CACHE_DIR` to a writable scratch directory.
+needed. None of these adds a gate. Submit release workflow and helper
+changes with focused evidence. The [integration owner](../../AGENTS.md#validate-publication)
+runs `agent-pr-check` on the combined tree. In a sandboxed checkout, set
+`X2C_CACHE_DIR` to a writable scratch directory.
 
 ## Website-only updates
 

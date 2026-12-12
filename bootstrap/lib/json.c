@@ -786,11 +786,11 @@ int Var_is_null(Var);
 
 Buffer Buffer_write(Buffer, const char *);
 
-static int Var_is_row(Var, unsigned, unsigned long, unsigned long);
-
-int Var_is_atom(Var);
+String Var_as_string(Var);
 
 String Var_str(Var);
+
+static Map Var_map_payload(Var);
 
 int Var_is_integer(Var);
 
@@ -798,27 +798,33 @@ int Var_is_floating(Var);
 
 double Var_floating(Var);
 
-static Map Var_map_payload(Var);
-
 static void _write_value(Writer * w, Var value, int depth){
   _check_depth(depth, (* w).floor);
-  if(Var_is_null(value)) Buffer_write((* w).out, "null");
-  else if(Var_is(value, 729033112536)) Buffer_write((* w).out, JsonBool_str(Var_jsonbool(value)));
-  else if(Var_is_row(value, 11, 7, 1) || Var_is_atom(value)) _write_string((* w).out, Var_str(value));
-  else if(Var_is_integer(value)) _write_integer((* w).out, value);
+  if(Var_is_null(value)){
+    Buffer_write((* w).out, "null");
+    return;
+  }
+  Symbol tag = Var_tag(value);
+  switch(tag){
+    case 729033112536 : Buffer_write((* w).out, JsonBool_str(Var_jsonbool(value)));
+    return;
+    case 1318210446 : _write_string((* w).out, Var_as_string(value));
+    return;
+    case 1328354264 : case 826970 : _write_string((* w).out, Var_str(value));
+    return;
+    case 3313778 : case 806120 : _elements(&((* w)), value, depth);
+    return;
+    case 26720 : _members(&((* w)), Var_map_payload(value), depth);
+    return;
+  }
+  if(Var_is_integer(value)) _write_integer((* w).out, value);
   else if(Var_is_floating(value)) _write_double((* w).out, Var_floating(value));
-  else if(Var_is(value, 3313778) || Var_is_row(value, 9, 7, 4)) _elements(&((* w)), value, depth);
-  else if(Var_is(value, 26720)) _members(&((* w)), Var_map_payload(value), depth);
   else{
-    Symbol tag = Var_tag(value);
+    Var _53 = String_var(String_join(NULL, cons(String_var(String_new("Var.json")), NULL)));
     {
-      Var _53 = String_var(String_join(NULL, cons(String_var(String_new("Var.json")), NULL)));
-      {
-        static const X2CErrorSite _74 = {.file = "../../lib/json.x",.function = "_write_value",.line = 561,.runtime = 1};
-        x2c_error_raise_n(& _74, 4477479911782, 2, Symbol_var(34096809266140), _53, Symbol_var(41038), Symbol_var(tag));
-        __builtin_unreachable();
-      }
-
+      static const X2CErrorSite _74 = {.file = "../../lib/json.x",.function = "_write_value",.line = 562,.runtime = 1};
+      x2c_error_raise_n(& _74, 4477479911782, 2, Symbol_var(34096809266140), _53, Symbol_var(41038), Symbol_var(tag));
+      __builtin_unreachable();
     }
 
   }
@@ -855,6 +861,10 @@ static void _elements(Writer * w, Var sequence, int depth){
 }
 
 int Map_try_next(Map, unsigned *, Var *, Var *);
+
+static int Var_is_row(Var, unsigned, unsigned long, unsigned long);
+
+int Var_is_atom(Var);
 
 Array Array_sort_by(Array, Func);
 
@@ -968,6 +978,10 @@ static void _write_string(Buffer out, String text){
   Buffer_write_char(out, '"');
   for(int at = 0;  at < length; ){
     int byte = bytes[at];
+    if(byte >= ' ' && byte < 0x80 && byte != '"' && byte != '\\'){
+      at ++;
+      continue;
+    }
     const char * escape = NULL;
     switch(byte){
       case '"' : escape = "\\\"";
@@ -1022,7 +1036,7 @@ static void _write_double(Buffer out, double number){
     Var _66 = String_var(String_join(NULL, cons(String_var(String_new("Var.json")), NULL)));
     Var _67 = String_var(String_join(NULL, cons(String_var(String_new("JSON has no NaN or infinity")), NULL)));
     {
-      static const X2CErrorSite _77 = {.file = "../../lib/json.x",.function = "_write_double",.line = 653,.runtime = 1};
+      static const X2CErrorSite _77 = {.file = "../../lib/json.x",.function = "_write_double",.line = 657,.runtime = 1};
       x2c_error_raise_n(& _77, 245103016899018, 2, Symbol_var(34096809266140), _66, Symbol_var(1218550748), _67);
       __builtin_unreachable();
     }

@@ -35,10 +35,9 @@ separate. Cover distinct affected behavior with meaningful regression checks.
 Prefer actual diagnostics and runtime behavior when those are what failed;
 inspect generated C or ABI details when they are the relevant behavior.
 
-Remove temporary instrumentation. Routine authorized repairs use the session's root delivery selection: ready PR submission with
-focused evidence by default, or private handoff when acting as a subordinate
-worker. Requested review stops remain held. A submission uses focused
-evidence, without a publication gate.
+Remove temporary instrumentation. Follow the [delivery selection](../../../AGENTS.md#select-integration-ownership)
+for an authorized repair. Submit focused evidence with the PR by default.
+Subordinate workers return private handoffs.
 
 For an investigation, report the reproduced cause, consequence, and proposed
 repair without edits. For a completed fix, report the changed behavior and the

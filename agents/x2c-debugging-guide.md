@@ -140,35 +140,36 @@ as an ordinary filesystem/include problem, not escaped as command text.
 
 ## 4a. Probing a failure inside the compiler itself
 
-A translation that fails during `make build` is the work of `bin/x2c`, the
-prebuilt bootstrap binary. Two facts about it decide where a probe has to go,
-and each costs an hour to rediscover.
+Read the failing command in the build log. Stage 0 normally translates
+with `bin/x2c`. Check its link target because `make build-install` can
+select a development build.
 
-`make build` does not always relink `bin/x2c`. A `fprintf` added to a file
-under `lib/` reaches the compiler that is failing only after
-`make build-safe`, which rebuilds the bootstrap chain. Check the binary's
-timestamp against the file you edited before trusting a probe that prints
-nothing.
+`make build-safe` compiles the checked-in C from `bootstrap/lib/` and
+`bootstrap/src/` into the bootstrap compiler. That binary then translates
+the current `lib/` and `src/` to build `builds/0/x2c`. A probe added to
+either set of x2c sources reaches stage 0. Recompiling the same bootstrap
+C cannot put that probe into the bootstrap binary. `make bootstrap-refresh`
+copies generated C and headers into `bootstrap/` and is unnecessary here.
 
-`bin/x2c` takes its compiler logic from the checked-in C under `bootstrap/`,
-which is never hand-edited, so a probe added to `src/` does not reach it at
-all. To probe compiler logic, build a stage-0 compiler on a tree **without**
-the change, then run its `builds/0/x2c` against a tree **with** it. Build
-the probe compiler in a separate worktree, or set the change aside in a WIP
-commit. Do not use `git stash`: every worktree shares one stash, so another
-session can pop your entry.
+If the failing change prevents a stage-0 build, use a separate checkout of
+the last buildable revision. Add the probe there and run that compiler
+against the failing input in the original tree. Avoid stashing shared work.
+
+For example, add a distinctive `fprintf(stderr, ...)` at the start of
+`main` in `src/main.x` or `Scope.initialize` in `lib/scope/runtime.x`.
+From the probe checkout, build and compare the two translators on a
+known input before reproducing the failure.
 
 ```sh
-git worktree add /tmp/probe-tree HEAD   # a detached tree without the change
-# add the probe under /tmp/probe-tree/src/, then build its stage 0
-make -C /tmp/probe-tree build-safe
-/tmp/probe-tree/builds/0/x2c translate --out-dir /tmp/x2c-debug lib/var/var.x
-git worktree remove -f /tmp/probe-tree
+mkdir -p debug && make build-safe >debug/bootstrap.log 2>&1
+out=$(mktemp -d /tmp/x2c-probe.XXXXXXXX) || exit 1
+bin/x2c translate --out-dir "$out" lib/var/var.x
+builds/0/x2c translate --out-dir "$out" lib/var/var.x
 ```
 
-The same asymmetry explains a diagnostic that looks less informative than the
-code that writes it: the message comes from the bootstrap compiler, so it
-reports what the checked-in C reported, not what the working tree would.
+Only the second translation should print the probe. Preserve the failing
+command's working directory, options, and inputs when substituting the
+absolute path of the instrumented translator.
 
 ---
 

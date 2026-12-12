@@ -99,8 +99,10 @@ make doc-generate
 make doc-check
 ```
 
-`make doc-generate` rewrites `agents/x2c-module-catalog.md`; `make doc-check`
-is read-only. Compile complete examples with `builds/0/x2c`. Mark fragments as
+`make doc-generate` rewrites the catalog, API pages, navigation and site text.
+`make doc-check` runs two read-only scripts after a build that can rewrite
+tracked sources. See [command effects](quick-start.md#command-effects-and-read-only-work).
+Compile complete examples with `builds/0/x2c`. Mark fragments as
 illustrative or pseudo instead of presenting them as standalone programs.
 
 ## Performance work

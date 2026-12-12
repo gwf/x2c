@@ -27,10 +27,11 @@ a test, the call registers one skipped test.
 
 - Test-only helpers stay under `unittest/`; do not add public runtime surface
   solely for a test.
-- A newly exposed production defect is recorded in `unittest/STATUS.md` and
-  handled in a focused follow-up unless the current goal authorizes the fix.
+- Report a newly exposed production defect. Record it in `unittest/STATUS.md`
+  only when authorized to update the record. Fix it within the requested
+  scope or leave it for a focused follow-up.
 - Temporary outputs belong in `unittest/build/` or `/tmp`; never commit them.
-- Update `STATUS.md` when a skip, gap, or harness contract changes.
+- When changing a skip, gap, or harness contract, update `STATUS.md`.
 - A new probe under `probes/` is either wired into a Make target or
   labelled optional in its header. `make verify` runs `run-suite-coverage`,
   `run-scope-shutdown`, `run-error-floor`, and `run-varops-fatal.sh`, and,

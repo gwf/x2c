@@ -143,18 +143,27 @@ def echoes(label, function, make, cases):
 
 
 def numbers(label, function, code, make, cases):
-    """A typed array arrives as a memoryview of the same elements."""
+    """A typed array arrives as a memoryview of the same elements.
+
+    Every fiftieth array is long enough for its view to take over the
+    array's storage. That view is checked again fifty calls later."""
+    held, expected = b"", b""
     for at in range(cases):
         values = [make() for _ in range(R.randrange(40))]
+        if at % 50 == 0:
+            values *= 2048
         packed = array.array(code, values)
         sent = (values, packed, memoryview(packed))[at % 3]
-        begin(label, values)
+        begin(label, values[:40])
         got = function(sent)
         counts[label] += 1
-        if not (isinstance(got, memoryview) and got.format == code
-                and got.tobytes() == packed.tobytes()) \
-                and len(mismatches) < 20:
-            mismatches.append(f"{label}: sent {values!r}")
+        good = (isinstance(got, memoryview) and got.format == code
+                and got.tobytes() == packed.tobytes())
+        if at % 50 == 0:
+            good = good and bytes(held) == expected
+            held, expected = got, packed.tobytes()
+        if not good and len(mismatches) < 20:
+            mismatches.append(f"{label}: sent {values[:40]!r}")
 
 
 def record():

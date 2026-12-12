@@ -14,14 +14,17 @@ description: >-
 
 Use the validation rules of `x2c lint` to make a review queue, then prove
 each candidate from source, history, and behavior. A finding does not mean
-the check is wrong or estimate how many lines can be deleted. Build the
-command once with `make commands`.
+the check is wrong or estimate how many lines can be deleted. Use a current
+checkout command. If it needs building, see
+[command effects](../../quick-start.md#command-effects-and-read-only-work)
+before running `make commands`.
 
 For a broad compiler audit, start with values produced by one stage and
 silently rejected by a later consumer:
 
 ```sh
-builds/0/x2c lint --rule silent-shape-guard $(tools/sources.sh --area src) \
+builds/0/x2c lint --rule silent-shape-guard \
+  $(tools/sources.sh --area src | grep -v '^src/linked-meta.x$') \
   $(tools/sources.sh --area lib | grep -v '^lib/x2c.x$')
 ```
 
@@ -44,7 +47,8 @@ For a parser, AST, or source-quality audit, list static method matches that
 construct a binding List only to read it locally with `assoc`:
 
 ```sh
-builds/0/x2c lint --rule static-match-capture $(tools/sources.sh --area src) \
+builds/0/x2c lint --rule static-match-capture \
+  $(tools/sources.sh --area src | grep -v '^src/linked-meta.x$') \
   $(tools/sources.sh --area lib | grep -v '^lib/x2c.x$')
 ```
 
@@ -58,7 +62,8 @@ binding List crosses the local branch.
 builds/0/x2c lint --rule return-after-report-error --rule return-after-raise \
   --rule fallback-shared-cause --rule fresh-literal-null-guard \
   --rule growth-check --rule shape-diagnostics --rule recursive-validator \
-  --rule validator-diagnostics $(tools/sources.sh --area src) \
+  --rule validator-diagnostics \
+  $(tools/sources.sh --area src | grep -v '^src/linked-meta.x$') \
   $(tools/sources.sh --area lib | grep -v '^lib/x2c.x$')
 ```
 

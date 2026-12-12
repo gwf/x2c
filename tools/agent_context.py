@@ -49,10 +49,13 @@ def push_policy(root: str | Path) -> str:
     A worker hands its commits to its orchestrator, so it pushes nothing.
     Other contexts that do not deliver directly push only work branches.
     """
-    root = Path(root)
+    root = Path(root).resolve()
     context = read_context(root)
     if context is None:
-        return "work" if root.name.startswith("agent-") else "all"
+        # A managed checkout can have the repository name as its basename.
+        managed = any(path.name == "worktrees" and path.parent.name == ".codex"
+                      for path in root.parents)
+        return "work" if managed or root.name.startswith("agent-") else "all"
     if context["role"] == "worker":
         return "none"
     return "all" if context["delivery"] == "direct" else "work"

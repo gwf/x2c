@@ -11,6 +11,7 @@ int main(int argc, char **argv) {
   }
   if (argc == 1) return phase != <none>;
   if (phase != <available> || !strstr(report.text(), argv[1])) return 1;
+  if (argc != 3 || strcmp(report.message("Test"), argv[2])) return 1;
   report.dismiss();
   return report.phase() != <none>;
 }

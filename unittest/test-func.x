@@ -1,6 +1,10 @@
 /*  test-func.x -- unit tests for the generic native Func binder */
 
+#include <float.h>
+#include <limits.h>
+
 #include "test-support.x"
+#include "test-macros.x"
 
 #include "../lib/error-private.x"
 $error.private.types();
@@ -792,14 +796,55 @@ static void func_adapter_readers_stop_at_first_failure(void) {
   }
 }
 
+static void func_value_argument_keeps_a_matching_value(void) {
+  $test.scoped();
+  String text = "text";
+  Array array = [];
+  long number = 1;
+  Var values[] = {
+    Var.new(<i8>, -1), Var.new(<u8>, 255), Var.new(<i16>, -1),
+    Var.new(<u16>, 65535), Var.new(<i32>, -1), Var.new(<u32>, 1u),
+    Var.new(<i48>, -1l), Var.new(<u48>, 1ul), Var.box_long(LONG_MIN),
+    Var.box_ulong(ULONG_MAX), Var.box_long_long(LLONG_MIN),
+    Var.box_ulong_long(ULLONG_MAX), Var.new(<f32>, 1.5f), -0.0,
+    Var.new(<f64>, -DBL_MAX), Var.box_long_double(1.5L), text, array, %(a), %(), <symbol>,
+    Var.new(<p48>, &number), Var.new(<p48>, NULL), Var.new(<u8*>, &number),
+    Var.new(<string*>, &text)
+  };
+  for (unsigned i = 0; i < sizeof(values) / sizeof(*values); i++) {
+    Var value = values[i];
+    FuncArg argv[1] = { FuncArg.value(value) };
+    Var kept = x2c_func_value_argument(NULL, argv, 0, value.tag());
+    EXPECT_TRUE(kept.u64 == value.u64);
+    EXPECT_TRUE(value.convert(value.tag()).u64 == value.u64);
+  }
+
+  Array special = [0.0 / 0.0, -1.0 / 0.0, 1.0 / 0.0];
+  int rejected = 0;
+  foreach (Var value in special) {
+    FuncArg argv[1] = { FuncArg.value(value) };
+    try x2c_func_value_argument(NULL, argv, 0, value.tag());
+    catch %(bad-target *): rejected++;
+  }
+  EXPECT_INT_EQ(rejected, 3);
+}
+
+static void func_value_argument_accepts_null_only_as_a_list(void) {
+  Var null = Var.null();
+  FuncArg argv[1] = { FuncArg.value(null) };
+  EXPECT_TRUE(x2c_func_value_argument(NULL, argv, 0, <list>).is_null());
+  int caught = 0;
+  try x2c_func_value_argument(NULL, argv, 0, <string>);
+  catch %(bad-types *): caught = 1;
+  EXPECT_TRUE(caught);
+}
+
 static void func_var_boxes_as_func_tag(void) {
   Func fn = Func.new(_add_longs, %((func ((long) (long))) long));
   Var boxed = Func.var(fn);
   EXPECT_TRUE(boxed is <func>);
   EXPECT_PTR_EQ(boxed.pointer(), fn);
 }
-
-#include "test-macros.x"
 
 void func_suite(void) {
   $test.run(func_new_direct_pointer);
@@ -838,5 +883,7 @@ void func_suite(void) {
   $test.run(func_nested_targets_share_one_transfer);
   $test.run(func_catch_retains_complete_error_slice);
   $test.run(func_adapter_readers_stop_at_first_failure);
+  $test.run(func_value_argument_keeps_a_matching_value);
+  $test.run(func_value_argument_accepts_null_only_as_a_list);
   $test.run(func_var_boxes_as_func_tag);
 }

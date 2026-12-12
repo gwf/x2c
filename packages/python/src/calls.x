@@ -343,6 +343,8 @@ static PyObject *_result(Binding b, Var value) {
       return _handle_new(value, b.result.type);
     case <string>: return _text_to_py((String) value.pointer());
     case <list>: return _list_to_py((List) value.pointer());
+    case <numbers>:
+      return _numbers_to_py(b.result.tag, (Block) value.pointer());
     case <substr>: return _substr_to_py((Substr *) value.pointer());
     case <record>: {
       FuncArg record[1] = { FuncArg.value(value) };
@@ -392,44 +394,49 @@ module PyObject *_call(
   PyObject *result = NULL;
   try {
     _enter(t, &frame, _call_home(callable, args, count));
-    FuncArg argv[count + 1];
-    Var sent[b.fixed + 1];
-    for (ssize_t at = 0; at < count; at++) {
-      Var value = at < b.fixed
-        ? _argument(&b.slots[at], args[at]) : _from_py(args[at]);
-      if (at < b.fixed) sent[at] = value;
-      argv[at] = FuncArg.value(value);
-    }
-    Var returned =
-      b.function.apply((unsigned) count, (const FuncArg *) argv);
-    result = _result(b, returned);
-    if (frame.home && frame.entered && !frame.claimed)
-      _spend_boxes(t, b, sent, returned);
+    result = _run(t, b, args, count);
+    _leave(t, &frame);
   }
   catch %(?code *detail): {
     Py_CLEAR(result);
     _fail(t, code, detail);
   }
-  if (t.frame == &frame) {
-    try _leave(t, &frame);
-    catch %(?code *detail): {
-      Py_CLEAR(result);
-      _fail(t, code, detail);
-    }
-  }
+  if (t.frame == &frame) _abandon(t, &frame);
   if (!t.frame) Py_CLEAR(t.pending);
   return result;
 }
 
+/* Converts the arguments, calls the function, and converts its result. */
+static PyObject *_run(
+  Caller t, Binding b, PyObject *const *args, ssize_t count) {
+  FuncArg argv[count + 1];
+  for (ssize_t at = 0; at < count; at++)
+    argv[at] = FuncArg.value(
+      at < b.fixed ? _argument(&b.slots[at], args[at]) : _from_py(args[at]));
+  Var returned = b.function.apply((unsigned) count, argv);
+  Frame *f = t.frame;
+  if (f->home && f->entered && !f->claimed) _spend_boxes(t, b, argv, returned);
+  return _result(b, returned);
+}
+
+/* Ends a call that an Error stopped, whose exception is already set. */
+static void _abandon(Caller t, Frame *f) {
+  try _leave(t, f);
+  catch %(?code *detail): _fail(t, code, detail);
+}
+
 /* Gives up the boxes that carried wide numbers to and from a typed
-   function. The adapter has unboxed them, so nothing else refers to them.
-   A call in a home needs this, because a home's storage does not end with
-   the call. */
-static void _spend_boxes(Caller t, Binding b, Var *sent, Var returned) {
+   function. The adapter has unboxed them, and the result's box lasts until
+   the call ends. A call in a home needs this, because a home's storage does
+   not end with the call. */
+static void _spend_boxes(
+  Caller t, Binding b, const FuncArg *argv, Var returned) {
   Scope home = t.frame->base;
-  for (unsigned at = 0; at < b.fixed; at++)
-    if (_number_slot(&b.slots[at]) && sent[at].wide_owner() == home)
-      sent[at].move_wide_to(&t.spent);
+  for (unsigned at = 0; at < b.fixed; at++) {
+    Var sent = argv[at].data.value;
+    if (_number_slot(&b.slots[at]) && sent.wide_owner() == home)
+      sent.move_wide_to(&t.spent);
+  }
   if (_number_slot(&b.result) && returned.wide_owner() == home)
     returned.move_wide_to(&t.spent);
 }
@@ -486,9 +493,7 @@ module PyObject *_callable_new(Func function, Binding binding) {
   if (!owned) return object;
   int complete = 0;
   defer if (!complete) Py_DECREF(object);
-  if (t.lent) {
-    if (PyList_Append(t.lent, object)) _python_failed();
-  }
+  if (t.lent) _lend(t, object);
   else if (t.frame) {
     callable->home = _frame_home(t);
     callable->home.refs++;
@@ -548,22 +553,26 @@ static Var _python_call(Func fn, const FuncArg *argv) {
   if (!t || !t.frame)
     raise %(bad-state (operation "python-function")
                       (reason "called outside a call from Python"));
-  Var rest = x2c_func_value_argument(fn, argv, 0, <list>);
-  PyObject *outer = t.lent, *lent = _made(PyList_New(0));
-  PyObject *arguments = NULL;
+  PyObject **outer = t.lent, *lent = NULL, *arguments = NULL;
   defer {
     t.lent = outer;
-    _lent_end(lent);
-    Py_DECREF(lent);
+    if (lent) _lent_end(lent);
     Py_XDECREF(arguments);
   }
-  t.lent = lent;
-  arguments = _list_to_py((List) rest.pointer());
+  t.lent = &lent;
+  arguments = _list_to_py((List) argv[0].data.value.pointer());
   t.lent = outer;
   PyObject *result =
     _made(PyObject_CallObject((*callback)->callable, arguments));
   defer Py_DECREF(result);
   return _from_py(result);
+}
+
+/* Adds `object` to what the Python function about to run is lent. */
+module void _lend(Caller t, PyObject *object) {
+  PyObject **lent = t.lent;
+  if (!*lent) *lent = _made(PyList_New(0));
+  if (PyList_Append(*lent, object)) _python_failed();
 }
 
 static void _lent_end(PyObject *lent) {
@@ -578,4 +587,5 @@ static void _lent_end(PyObject *lent) {
       callable->binding = NULL;
     }
   }
+  Py_DECREF(lent);
 }

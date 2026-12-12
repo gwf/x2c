@@ -15214,7 +15214,7 @@ __attribute__((noinline, cold)) static void __21513(void){
   __12377 = List_var(__12376);
   __12378 = String_new("lib/buffer.x");
   __12379 = String_var(__12378);
-  __12380 = String_new("a57e1488");
+  __12380 = String_new("385c2c34");
   __12381 = String_var(__12380);
   __12382 = cons(__12381, NULL);
   __12383 = cons(__12379, __12382);
@@ -15242,7 +15242,7 @@ __attribute__((noinline, cold)) static void __21513(void){
   __12405 = List_var(__12404);
   __12406 = String_new("lib/func/func.x");
   __12407 = String_var(__12406);
-  __12408 = String_new("836cfc17");
+  __12408 = String_new("91cb79a7");
   __12409 = String_var(__12408);
   __12410 = cons(__12409, NULL);
   __12411 = cons(__12407, __12410);
@@ -15755,7 +15755,7 @@ __attribute__((noinline, cold)) static void __21514(void){
   __12915 = List_var(__12914);
   __12916 = String_new("lib/json.x");
   __12917 = String_var(__12916);
-  __12918 = String_new("2dc5a20a");
+  __12918 = String_new("1514e4fc");
   __12919 = String_var(__12918);
   __12920 = cons(__12919, NULL);
   __12921 = cons(__12917, __12920);
@@ -15777,7 +15777,7 @@ __attribute__((noinline, cold)) static void __21514(void){
   __12937 = cons(__1004, __12936);
   __12938 = String_new("lib/digest.x");
   __12939 = String_var(__12938);
-  __12940 = String_new("b3e3e18b");
+  __12940 = String_new("fbb963f9");
   __12941 = String_var(__12940);
   __12942 = String_new("cwd:./errno.h");
   __12943 = String_var(__12942);

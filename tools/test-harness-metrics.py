@@ -180,6 +180,47 @@ class HarnessMetricsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             metrics.boundary("2026-10-01T00:00:00")
 
+    def test_make_goals_and_skill_path_observations(self):
+        command = ("make -j 8 -o build verify 'doc-check' FOO=1 install docs; "
+                   "make -C unittest test-all; make -f alternate check; "
+                   "cat agents/skills/fix-x2c-bug/SKILL.md")
+        nested = 'await tools.exec_command({cmd: "make sanity-check build-safe safely"})'
+        path = self.write("commands.jsonl", [meta(),
+            item("response_item", {"type": "function_call", "name": "exec_command",
+                "arguments": json.dumps({"cmd": command})}),
+            item("response_item", {"type": "custom_tool_call", "name": "exec",
+                                    "input": nested})])
+        sessions, _ = self.scan([(path, "codex")])
+        self.assertEqual(set(sessions[0]["targets"]), {
+            "verify", "doc-check", "install", "docs", "test-all", "check",
+            "sanity-check", "build-safe", "safely"})
+        report = metrics.summarize(sessions)
+        self.assertEqual(report["counts"]["make_gate_requests"], 3)
+        self.assertEqual(report["counts"]["make_canonical"], 5)
+        self.assertEqual(report["counts"]["make_alias"], 1)
+        self.assertEqual(report["counts"]["make_other"], 3)
+        self.assertEqual(report["skill_paths"], {"fix-x2c-bug": 1})
+        self.assertEqual(report["skills"], {})
+        self.assertIn("skill_project", report["unavailable_fields"])
+
+    def test_literal_orchestrated_commands_only(self):
+        source = """[{cmd: 'make check'}, {cmd: `make verify`}, {cmd: `make ${goal}`}]"""
+        self.assertEqual(list(metrics.codex_commands(source)), ["make check", "make verify"])
+
+    def test_explicit_skill_call_and_command_mention_are_distinct(self):
+        path = self.write("x2c/session.jsonl", [{"type": "assistant", "timestamp": DAY,
+            "sessionId": "terminal", "message": {"content": [
+                {"type": "tool_use", "name": "Skill",
+                 "input": {"skill": "fix-x2c-bug"}},
+                {"type": "tool_use", "name": "Bash",
+                 "input": {"command": "cat agents/skills/review-x2c-repo/SKILL.md"}}]}}])
+        sessions, _ = self.scan([(path, "claude")])
+        report = metrics.summarize(sessions)
+        self.assertEqual(report["skills"], {"fix-x2c-bug": 1})
+        self.assertEqual(report["skill_paths"], {"review-x2c-repo": 1})
+        self.assertEqual(report["counts"]["skill_project"], 1)
+        self.assertEqual(report["counts"]["skill_other"], 0)
+
     def test_skills_come_from_frontmatter_not_directory_names(self):
         root = self.root / "skills"
         path = root / "new-directory/SKILL.md"

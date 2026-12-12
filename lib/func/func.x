@@ -231,12 +231,15 @@ Var x2c_func_value_argument(
   Var value = argv[i].data.value;
   if (want == <var>) return value;
   if (value is void) $error.arg.void(sig, i);
+  if (value.encoding_valid() && value.tag() == want) {
+    // These values have their own tags but are not conversion targets.
+    if (want == <nan> || want == <-inf> || want == <+inf>)
+      return value.convert(want);
+    return value;
+  }
   X2CVarNumericInfo info;
   if (Var.numeric_info(want, info)) {
-    /* A value that already carries `want` converts to itself. */
-    if (value.encoding_valid() &&
-        (value.tag() == want ||
-         (!info.floating && info.rank <= 4 && value.is_integer())))
+    if (!info.floating && info.rank <= 4 && value.is_integer())
       return value.convert(want);
     Var converted = void;
     try {
@@ -250,7 +253,7 @@ Var x2c_func_value_argument(
     return converted;
   }
   /* Object parameters require their declared tag, but nil is a legal List. */
-  if (value is not want && !(want == <list> && value.is_null()))
+  if (want != <list> || !value.is_null())
     $error.arg.type(sig, i, value.tag(), want);
   return value;
 }

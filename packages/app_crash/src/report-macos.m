@@ -34,9 +34,19 @@ static NSString *uuid(id value) {
     return [[[NSUUID alloc] initWithUUIDString:value] UUIDString];
 }
 
+// macOS can redact the bundle directory as "*" in procPath. Only match
+// temporary roots, so moves and upgrades of installed apps still qualify.
+static BOOL temporary_install(id path) {
+    if (![path isKindOfClass:NSString.class]) return NO;
+    if ([path hasPrefix:@"/private/"]) path = [path substringFromIndex:[@"/private" length]];
+    if ([path hasPrefix:@"/tmp/"] || [path hasPrefix:@"/var/tmp/"]) return YES;
+    return [path hasPrefix:@"/var/folders/"] && [path containsString:@"/T/"];
+}
+
 static NSString *summary(NSDictionary *header, NSDictionary *crash, NSString *exe) {
     NSDictionary *reason = dictionary(crash[@"exception"]);
-    if (!reason || ![exe isEqual:crash[@"procName"]]) return nil;
+    if (!reason || ![exe isEqual:crash[@"procName"]] || temporary_install(crash[@"procPath"]))
+        return nil;
     NSString *imageID = uuid(header[@"slice_uuid"]);
     NSString *version = token(header[@"app_version"]);
     NSString *build = token(header[@"build_version"]);
@@ -67,8 +77,8 @@ static NSString *summary(NSDictionary *header, NSDictionary *crash, NSString *ex
 
 /* A .ips contains two JSON documents. Read only the metadata line until
    the identity and date qualify this particular record. */
-static NSString *read_record(FILE *stream, size_t length, NSString *bundleID, NSString *exe,
-                             NSDateFormatter *dates, NSString **latest) {
+static NSDictionary *read_record(FILE *stream, size_t length, NSString *bundleID, NSString *exe,
+                                 NSDateFormatter *dates, NSString *latest) {
     char line[8192];
     if (!fgets(line, sizeof(line), stream) || !strchr(line, '\n')) return nil;
     size_t count = strlen(line);
@@ -78,41 +88,45 @@ static NSString *read_record(FILE *stream, size_t length, NSString *bundleID, NS
         || ![@"309" isEqual:header[@"bug_type"]]) return nil;
 
     NSString *incident = uuid(header[@"incident_id"]);
-    if (!incident || ![header[@"timestamp"] isKindOfClass:NSString.class]) return nil;
-    NSDate *date = [dates dateFromString:header[@"timestamp"]];
-    if (!date) return nil;
+    NSString *stamp = header[@"timestamp"];
+    if (!incident || ![stamp isKindOfClass:NSString.class]) return nil;
+    NSDate *date = [dates dateFromString:stamp];
+    // Use the calendar day at the incident's original UTC offset.
+    if (!date || [stamp rangeOfString:@"^[0-9]{4}-[0-9]{2}-[0-9]{2} "
+                       options:NSRegularExpressionSearch].location == NSNotFound) return nil;
     NSString *key = [NSString stringWithFormat:@"%016lld-%@",
                      llround(date.timeIntervalSince1970 * 1000), incident];
-    if ([key compare:*latest] != NSOrderedDescending || count >= length) return nil;
+    if ([key compare:latest] != NSOrderedDescending || count >= length) return nil;
 
     NSMutableData *body = [NSMutableData dataWithLength:length - count];
     if (fread(body.mutableBytes, 1, body.length, stream) != body.length) return nil;
     NSDictionary *crash = dictionary([NSJSONSerialization JSONObjectWithData:body options:0 error:NULL]);
     NSString *text = summary(header, crash, exe);
-    if (text) *latest = key;
-    return text;
+    if (!text) return nil;
+    return @{@"key": key, @"text": text, @"date": [stamp substringToIndex:10],
+             @"version": header[@"app_version"]};
 }
 
-static NSString *candidate(NSURL *file, NSString *bundleID, NSString *exe,
-                           NSDateFormatter *dates, NSString **latest) {
+static NSDictionary *candidate(NSURL *file, NSString *bundleID, NSString *exe,
+                               NSDateFormatter *dates, NSString *latest) {
     int fd = open(file.fileSystemRepresentation, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
     if (fd < 0) return nil;
     FILE *stream = fdopen(fd, "rb");
     if (!stream) { close(fd); return nil; }
     struct stat st;
-    NSString *text = nil;
+    NSDictionary *record = nil;
     if (!fstat(fd, &st) && S_ISREG(st.st_mode) && st.st_size > 0 && st.st_size <= 64*1024*1024)
-        text = read_record(stream, (size_t)st.st_size, bundleID, exe, dates, latest);
+        record = read_record(stream, (size_t)st.st_size, bundleID, exe, dates, latest);
     fclose(stream);
-    return text;
+    return record;
 }
 
 int app_crash_read(const char *id, const char *executable, const char *seen,
-                   char *key, size_t key_size, char *text, size_t size) {
+                   struct crash_report *result) {
     @autoreleasepool {
         NSString *exe = @(executable), *bundleID = @(id);
-        NSString *latest = seen ? @(seen) : @"";
-        NSString *output = nil;
+        NSString *cursor = seen ? @(seen) : @"";
+        NSDictionary *output = nil;
         NSString *prefix = [exe stringByAppendingString:@"-"];
         NSURL *directory = [NSURL fileURLWithPath:[NSHomeDirectory()
             stringByAppendingPathComponent:@"Library/Logs/DiagnosticReports"] isDirectory:YES];
@@ -123,10 +137,12 @@ int app_crash_read(const char *id, const char *executable, const char *seen,
         dates.dateFormat = @"yyyy-MM-dd HH:mm:ss.SSS Z";
         for (NSURL *file in files) {
             if (![file.lastPathComponent hasPrefix:prefix] || ![file.pathExtension isEqual:@"ips"]) continue;
-            NSString *found = candidate(file, bundleID, exe, dates, &latest);
+            NSDictionary *found = candidate(file, bundleID, exe, dates, output[@"key"] ?: cursor);
             if (found) output = found;
         }
-        return output && [output getCString:text maxLength:size encoding:NSUTF8StringEncoding]
-               && [latest getCString:key maxLength:key_size encoding:NSUTF8StringEncoding];
+        return output && [output[@"key"] getCString:result->key maxLength:sizeof result->key encoding:NSUTF8StringEncoding]
+            && [output[@"date"] getCString:result->date maxLength:sizeof result->date encoding:NSUTF8StringEncoding]
+            && [output[@"version"] getCString:result->version maxLength:sizeof result->version encoding:NSUTF8StringEncoding]
+            && [output[@"text"] getCString:result->text maxLength:sizeof result->text encoding:NSUTF8StringEncoding];
     }
 }

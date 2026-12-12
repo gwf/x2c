@@ -90,18 +90,16 @@ them a publication gate. Establish regression thresholds only after at least
 one to two weeks of fixed-host observations. Confirm a suspected regression
 with a same-host rerun before treating it as real.
 
-Compare only converged trees. Before 2026-10-28, an incremental `make
-build` left stage 0 with runtime interfaces only the bootstrap compiler
-could replay, so every translation walked the prelude source; on 2026-09-30
-that made two good changes look 32% and 50% slower. Stage 0 now rewrites
-those interfaces with its own compiler. Run `make bootstrap-refresh && make
-build-safe` in each tree and check that `builds/0/x2c env` prints a
-non-empty `prelude` and an empty `prelude_missing`. The report validates
-source and dependency hashes as replay does; a listed stale or missing unit
-is read from source in every process, as the runtime module units were from
-2026-10-23 to 2026-10-25 when the interface reader did not look where the
-stage build wrote them. Then compare instruction counts from alternating runs
-of the same inputs.
+Compare only converged trees. Reuse an already converged baseline and
+candidate. If the publication gate establishes convergence, measure after
+validation and before publication. To prepare a baseline without a converged
+build, run `make bootstrap-refresh && make build-safe` in an isolated
+measurement checkout. These commands can rewrite tracked outputs.
+
+Check that `builds/0/x2c env` prints a non-empty `prelude` and an empty
+`prelude_missing` in each tree. A missing or stale interface forces source
+reads in every process and can make an otherwise equivalent build look
+slower. Compare instruction counts from alternating runs of the same inputs.
 
 Specialized full Map campaigns and the Match-cache acceptance benchmarks
 remain change-triggered. They are not part of the nightly snapshot.

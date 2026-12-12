@@ -20,6 +20,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+// x2c reads the type here, so a `defer` that releases an object needs no
+// `setjmp` frame.
+typedef struct _object PyObject;
+
 module {
   "regions.x",
   "values.x",

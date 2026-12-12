@@ -651,11 +651,9 @@ class Queue:
         record = self.read(args.batch)
         upstream = self.fetch_dev()
         if self.recover_gate(record):
-            output(record)
-            return
+            return record
         if self.reconcile(record, upstream):
-            output(record)
-            return
+            return record
         if record["state"] == "parked":
             raise ValueError("parked batch requires explicit retry")
         tree = Path(record["worktree"])
@@ -670,8 +668,7 @@ class Queue:
                           reason="dev advanced; review the combined diff again")
             record.pop("gated", None)
             self.save(record)
-            output(record)
-            return
+            return record
         # One paginated snapshot replaces one request per frozen PR. A missing
         # entry is closed or no longer targets dev, and cannot be published.
         pulls = {pull["number"]: pull for pull in self.open_pulls()}
@@ -697,8 +694,7 @@ class Queue:
                     record.get("gate") == gate and not command(
                         [str(tree / "tools" / "gate-state.py"), "check", gate],
                         tree, check=False).returncode):
-                output(record)
-                return
+                return record
             entries, pending = self.ready(list(pulls.values()))
             exclusions = record.get("exclusions", []) + self.exclusions(args.exclude_file)
             for parked in self.records():
@@ -730,7 +726,7 @@ class Queue:
                        returncode=result.returncode)
         if result.returncode:
             record.update(state="needs-attention",
-                          reason=f"publication failed; see {attempt['log']}")
+                          reason=f"{attempt['phase']} failed; see {attempt['log']}")
         elif args.publish:
             self.save(record)
             self.reconcile(record, self.fetch_dev())
@@ -738,7 +734,7 @@ class Queue:
             record.update(state="gated", gated=git(tree, "rev-parse", "HEAD"))
             record.pop("reason", None)
         self.save(record)
-        output(record)
+        return record
 
     def retire(self, args):
         self.integrator()
@@ -866,7 +862,10 @@ def main():
                 "--timeout", type=float, default=60,
                 help="overall wait/I/O budget (0-60 seconds); 0 polls once "
                      "with a maximum 60-second I/O budget")
-    land = commands.add_parser("land", help="gate, or publish a reviewed gated batch")
+    land = commands.add_parser(
+        "land", help="gate, or publish a reviewed gated batch",
+        description="Read the JSON state for the next step. A failed gate or "
+                    "publish attempt prints needs-attention and exits nonzero.")
     land.add_argument("batch")
     land.add_argument("--publish", action="store_true")
     land.add_argument("--exclude-file", help="pinned exclusions JSON")
@@ -915,7 +914,10 @@ def main():
                         raise ValueError("batch size must be positive and window nonnegative")
                     queue.prepare(args)
                 elif args.operation == "land":
-                    queue.land(args)
+                    record = queue.land(args)
+                    output(record)
+                    if record["state"] == "needs-attention":
+                        return 1
                 elif args.operation == "release":
                     queue.release(args)
                 elif args.operation == "retire":

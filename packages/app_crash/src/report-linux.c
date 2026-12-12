@@ -110,7 +110,7 @@ static int read_fields(FILE *stream, const char *path, const char *slug, struct 
 }
 
 int app_crash_read(const char *id, const char *executable, const char *seen,
-                   char *key, size_t key_size, char *text, size_t size) {
+                   struct crash_report *result) {
     char path[PATH_MAX];
     ssize_t len = readlink("/proc/self/exe", path, sizeof path);
     if (len <= 0 || (size_t)len >= sizeof path) return 0;
@@ -124,14 +124,16 @@ int app_crash_read(const char *id, const char *executable, const char *seen,
     fclose(stream);
     if (!ok || !report.crash || !report.path_matches || !*report.date ||
         report.wrong_package || report.signal <= 0 || report.signal >= NSIG) return 0;
-    int n = snprintf(key, key_size, "%s/%010u", report.date, report.pid);
-    if (n < 0 || (size_t)n >= key_size || strcmp(key, seen) <= 0) return 0;
+    int n = snprintf(result->key, sizeof result->key, "%s/%010u", report.date, report.pid);
+    if (n < 0 || (size_t)n >= sizeof result->key || strcmp(result->key, seen) <= 0) return 0;
     const char *signal_name = sigabbrev_np(report.signal);
-    n = snprintf(text, size,
+    snprintf(result->date, sizeof result->date, "%.10s", report.date);
+    strcpy(result->version, report.version);
+    n = snprintf(result->text, sizeof result->text,
         "%s\nPackage version: %s\nApplication ID: %s\nBuild/revision: unavailable in Apport\n"
         "Platform: Ubuntu Linux (%s)\nSignal: %s%s (%d)\nStack:%s",
         executable, *report.version ? report.version : "unavailable in Apport", id, *report.architecture ? report.architecture : "unknown",
         signal_name ? "SIG" : "", signal_name ? signal_name : "unknown",
         report.signal, *report.stack ? report.stack : " unavailable in Apport");
-    return n > 0 && (size_t)n < size;
+    return n > 0 && (size_t)n < sizeof result->text;
 }

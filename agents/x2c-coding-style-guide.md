@@ -140,7 +140,7 @@ static int _compile_bind_and_leaf(MatchLower m,
 }
 ```
 
-Example:
+Prefer the same wrapping for calls.
 
 ```x2c
 c.report_error(
@@ -148,17 +148,14 @@ c.report_error(
   "participant:", participant, "member:", member);
 ```
 
-Example:
+Avoid aligning arguments under the opening parenthesis or putting the
+closer on a line of its own when each argument fits on one line.
 
 ```x2c
 c.report_error(<protocol>, message, declaration_token,
                "participant:", participant,
                "member:", member);
-```
 
-Example:
-
-```x2c
 c.report_error(
   <protocol>, message, declaration_token,
   "participant:", participant,
