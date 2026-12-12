@@ -163,19 +163,30 @@ ToolAction Toolchain.runtime_host_action(
 */
 ToolAction Toolchain.runtime_image_action(
   Toolchain t, String output, List inputs, String name) {
-  String published = Path.basename(name);
+  String published = Path.basename(name), runtime = t.image_runtime();
 #ifdef __APPLE__
   List image = $(
     "-dynamiclib", "-undefined", "dynamic_lookup",
-    "-install_name", %"@rpath/$published",
-    %"-Wl,-force_load,$(t.runtime_lib)");
+    "-install_name", %"@rpath/$published", %"-Wl,-force_load,$runtime");
 #else
   List image = $(
     "-shared", "-Wl,-Bsymbolic-functions", %"-Wl,-soname,$published",
-    "-Wl,--whole-archive", t.runtime_lib, "-Wl,--no-whole-archive", "-ldl");
+    "-Wl,--whole-archive", runtime, "-Wl,--no-whole-archive", "-ldl");
 #endif
   return _action(
     t, <link>, t.cc, @inputs, @(t.ld_args), @image, "-lm", "-o", output);
+}
+
+/** Returns the runtime archive a runtime image links. A shared object
+    needs position-independent code, which macOS always compiles; other
+    hosts keep it in `libx2c-pic.a` beside the ordinary archive.
+*/
+String Toolchain.image_runtime(Toolchain t) {
+#ifdef __APPLE__
+  return t.runtime_lib;
+#else
+  return %"$(t.runtime_lib.remove_suffix(".a"))-pic.a";
+#endif
 }
 
 /** Builds but does not start the link of a native module. The module leaves

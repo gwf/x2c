@@ -293,8 +293,11 @@ static String _kept_dir(CliRequest request) {
 
 /* An executable links the runtime archive that matches this compiler. */
 static void _check_runtime(Build b) {
-  if (b.request.compile_only || b.request.kind != <executable>) return;
-  String runtime = b.toolchain.runtime_lib;
+  int image = b.request.kind == <run-module> && b.request.export_runtime;
+  if (b.request.compile_only || (b.request.kind != <executable> && !image))
+    return;
+  String runtime = image ? b.toolchain.image_runtime()
+                         : b.toolchain.runtime_lib;
   if (access(runtime, R_OK))
     $fail.build_runtime_missing(runtime);
 }

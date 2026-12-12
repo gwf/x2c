@@ -13,7 +13,8 @@ include etc/build-config.mk
 CORE_TARGETS = build build-safe commands commands-check verify examples \
 	check precommit agent-pr-check sanity-check clean help stats
 BUILD_TARGETS = build-install bootstrap-build bootstrap-refresh \
-	stage-1 stage-2 stage-3 packages wasm-runtime wasm-runtime-threads \
+	stage-1 stage-2 stage-3 packages runtime-pic wasm-runtime \
+	wasm-runtime-threads \
 	wasm-runtime-tasks
 VERIFY_TARGETS = verify-sanitize verify-fixtures verify-fixtures-update \
 	proof-artifact-atomicity proof-raw-symbols proof-conformance \
@@ -262,6 +263,19 @@ stage-3: bootstrap-ready				## Clean builds/ and build stages 0 to 3; rewrites n
 	time $(PARALLEL_MAKE) -C builds stresstest
 
 # Reuse stage zero's runtime C without adding another target to its build.
+# A runtime image is a shared object. Hosts other than macOS need its
+# runtime compiled as position-independent code, kept beside the ordinary
+# archive where `x2c build --kind module --export-runtime` looks for it.
+runtime-pic: build					## Build the position-independent runtime for runtime images
+	@mkdir -p builds/0/lib-pic
+	@ls builds/0/lib/*.c | xargs -P $(BUILD_JOBS) -I{} sh -c \
+	  '$(CC) $(BUILD_CFLAGS) -fPIC -iquote builds/0/lib -iquote include/x2c \
+	    -c "{}" -o "builds/0/lib-pic/$$(basename "{}" .c).o"'
+	$(AR) rcs builds/0/libx2c-pic.a.new \
+	  $(patsubst builds/0/lib/%.c,builds/0/lib-pic/%.o,\
+	    $(wildcard builds/0/lib/*.c))
+	@mv builds/0/libx2c-pic.a.new builds/0/libx2c-pic.a
+
 WASM_CC ?= emcc
 WASM_AR ?= emar
 WASM_CFLAGS ?= -fsigned-char -Os -m64 -sSUPPORT_LONGJMP=emscripten
