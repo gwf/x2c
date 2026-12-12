@@ -124,7 +124,10 @@ def summary(report, rows, output, logarithmic=False):
             y = geometric_mean(r["time_ratio"] for r in group)
             means.append((x, y))
             ax.scatter(x, y, color=color, marker=marker, s=100, zorder=4, label=label, clip_on=False)
-            offsets = {"c": (-8, 9), "tuned": (8, 0), "go": (8, 3)}
+            offsets = {"c": (-8, 10), "tuned": (8, 8),
+                       "idiomatic": (-8, 8), "go": (8, -6)}
+            if metric == "loc_ratio":
+                offsets.update(c=(8, 9), tuned=(-8, 9), go=(8, 3))
             offset = offsets.get(key, (8, 0))
             if not logarithmic:
                 continue

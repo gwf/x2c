@@ -95,8 +95,8 @@ def frontier(points):
 # Each panel places every implementation by source size and elapsed time.
 # The line joins the implementations nothing else beats on both.
 fig, axes = plt.subplots(1, 2, figsize=(9, 5.4), sharey=True)
-offsets = {'c': (-9, -3, 'right'), 'tuned': (9, 8, 'left'), 'idiomatic': (9, 8, 'left'),
-           'go': (9, 6, 'left'), 'cpp': (9, -4, 'left')}
+offsets = {'c': (0, -10, 'center'), 'tuned': (-6, 15, 'left'), 'idiomatic': (8, 11, 'left'),
+           'go': (9, -3, 'left'), 'cpp': (9, -4, 'left')}
 for ax, metric, title in zip(axes, ['loc_ratio', 'gzip_ratio'],
                              ['Source lines / Python', 'Compressed source / Python']):
     style(ax)

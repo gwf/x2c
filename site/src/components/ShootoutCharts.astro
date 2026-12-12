@@ -4,7 +4,7 @@ import grammar from "../../../etc/vsc-extension/syntaxes/x2c.tmLanguage.json";
 import { x2cDarkTheme } from "../../shiki-x2c-theme.mjs";
 const x2cLang = { ...grammar, name: "x2c" };
 const local = (path: string) => `${import.meta.env.BASE_URL}${path}`;
-const measured = "3c0cd1e68e47a5c6544bb1a3d53c4a08b2d14332";
+const measured = "f376e0aa4f9d75f5298b787a6563593519b22c66";
 const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/benchmarks`;
 ---
 <div class="example-prose shootout-story">
@@ -15,7 +15,7 @@ const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/
   <figcaption>Geometric means across the eight shared problems, on log scales. Down is faster and left is shorter. The red line joins the implementations that no other implementation beats on both time and size.</figcaption>
 </figure>
 
-<p>The chart uses geometric means so each workload contributes equally. Measured in source lines, both x2c programs are on the line: no other implementation is both faster and shorter. Idiomatic x2c takes 2.63× the C elapsed time in 1.11× the Python source lines. Tuned x2c takes 1.18× the C time in 1.29× the lines. Rust is as fast, at 1.17×, but uses 1.80× the lines.</p>
+<p>The chart uses geometric means so each workload contributes equally. Both x2c versions sit on the red line for source lines. Idiomatic x2c took 2.08× the C elapsed time in 1.11× the Python source lines. Tuned x2c took 1.01× the C time in 1.29× the lines. Rust took 1.12× the C time in 1.80× the lines.</p>
 
 <p>If we measure size in compressed bytes, idiomatic x2c stays on the line. Tuned x2c falls just behind it because the C programs run faster and take fewer bytes after gzip compression.</p>
 
@@ -23,7 +23,7 @@ const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/
 
 <p>This experiment starts with ten Computer Language Benchmarks Game problems. Each has two x2c implementations: an <strong>idiomatic</strong> version built with ordinary collections and APIs, and a <strong>tuned</strong> version that specializes the work where it matters. The question is what changes when we move between those styles, and how much code that change needs.</p>
 
-<p>On the eight problems shared by all eight implementations, divide each tuned x2c program's median elapsed time by the C program's median. The <strong>arithmetic mean of those ratios is 1.20×</strong> and the <strong>median is 1.15×</strong>. The chart below shows each workload separately.</p>
+<p>On the eight problems shared by all eight implementations, divide each tuned x2c program's median elapsed time by the C program's median. The <strong>arithmetic mean of those ratios is 1.01×</strong> and the <strong>median is 1.03×</strong>. The chart below shows each workload separately.</p>
 
 <h2 id="charts">Start with the individual problems</h2>
 
@@ -34,31 +34,31 @@ const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/
   <figcaption>Ten problems; lower is faster. The dashed line is the C time for each problem. Ratios use a logarithmic scale.</figcaption>
 </figure>
 
-<p>For k-nucleotide, the idiomatic x2c program takes 87.6 ms and the tuned program takes 13.2 ms. FASTA falls from 20.7 ms to 4.6 ms, and reverse-complement from 8.4 ms to 2.8 ms.</p>
+<p>For k-nucleotide, the idiomatic x2c program took 84.7 ms and the tuned program took 13.2 ms. FASTA fell from 18.7 ms to 4.8 ms, and reverse-complement from 6.5 ms to 2.8 ms.</p>
 
-<p>Binary trees takes 30.0 ms in idiomatic x2c, 8.7 ms in tuned x2c, and 24.6 ms in C. The tuned program builds temporary trees in arenas. Each worker calls <code>Scope.open_arena()</code> and uses <code>defer Scope.close()</code> to release a tree's nodes together after checking it.</p>
+<p>Binary trees takes 27.7 ms in idiomatic x2c, 8.7 ms in tuned x2c, and 32.3 ms in C. The tuned program builds temporary trees in arenas. Each worker calls <code>Scope.open_arena()</code> and uses <code>defer Scope.close()</code> to release a tree's nodes together after checking it.</p>
 
-<p>On these local inputs, tuned x2c takes <strong>0.35×</strong> the C elapsed time for binary trees, <strong>0.93×</strong> for spectral norm, and <strong>1.02×</strong> for both n-body and pi digits. The C programs for n-body and pi digits take 32.8 ms and 263.4 ms respectively.</p>
+<p>On these local inputs, tuned x2c took <strong>0.27×</strong> the C elapsed time for binary trees, <strong>0.83×</strong> for spectral norm and <strong>0.92×</strong> for n-body. For pi digits the medians were close, at 266.7 ms for tuned x2c and 267.9 ms for C.</p>
 
 <h2 id="representation">Put the representation where the work is</h2>
 
 <p>The n-body simulation keeps five bodies moving under mutual gravity. The idiomatic implementation uses heap objects and an Array of body pairs. The tuned version keeps the five bodies in a native array of structs and visits each pair with two loops. It still uses Vec3 methods and required reference parameters for the physics.</p>
 
-<p>On this input, n-body goes from <strong>72.7 ms in 102 source lines</strong> to <strong>33.5 ms in 82 lines</strong>. The tuned program can visit the pairs directly because it stores the five bodies together.</p>
+<p>On this input, n-body goes from <strong>70.3 ms in 102 source lines</strong> to <strong>34.4 ms in 82 lines</strong>. The tuned program can visit the pairs directly because it stores the five bodies together.</p>
 
 <p>K-nucleotide counts the windows of each requested length. The idiomatic version uses a string slice as a map key. The tuned program encodes each base in two bits and uses a typed map with integer keys and counts.</p>
 
 <Code code={"$map.of(KmerCounts, ulong, int, hash: _kmer_hash);"} lang={x2cLang} theme={x2cDarkTheme} />
 
-<p>Shifting the integer key by two bits makes room for the next base. A mask drops the oldest base as the window advances. The program increments the count for that integer key. The tuned program takes 13.2 ms against the C program's 9.3 ms.</p>
+<p>Shifting the integer key by two bits makes room for the next base. A mask drops the oldest base as the window advances. The program increments the count for that integer key. The tuned program takes 13.2 ms against the C program's 10.0 ms.</p>
 
 <h2 id="buffers">Move bytes in batches</h2>
 
-<p>The idiomatic reverse-complement program reads FASTA lines into a Buffer and writes its output one line at a time. The tuned program reads 16 KiB chunks with <code>fread</code>. Each worker builds an output buffer for one record, applying a complement lookup as it reads the sequence backwards.</p>
+<p>The idiomatic reverse-complement program reads FASTA lines into a Buffer and writes up to 256 lines at a time. The tuned program reads 16 KiB chunks with <code>fread</code>. Each worker builds an output buffer for one record, applying a complement lookup as it reads the sequence backwards.</p>
 
-<p>The main thread writes the completed records in input order. This version grows from <strong>38 to 84 source lines</strong> as its measured time falls from <strong>8.4 to 2.8 ms</strong>.</p>
+<p>The main thread writes the completed records in input order. This version grows from <strong>38 to 84 source lines</strong> as its measured time falls from <strong>6.5 to 2.8 ms</strong>.</p>
 
-<p>FASTA also batches its output. The ordinary version builds lines with a Buffer and stores probability choices as objects. The tuned version stores the cumulative probabilities in an array of doubles and writes batches from a native character buffer. It grows from 73 to 76 lines and drops from 20.7 to 4.6 ms.</p>
+<p>FASTA also batches its output. The ordinary version builds lines with a Buffer and stores probability choices as objects. The tuned version stores the cumulative probabilities in an array of doubles and writes batches from a native character buffer. It grows from 73 to 76 lines and drops from 18.7 to 4.8 ms.</p>
 
 <h2 id="source-size">Speed does not have one source-size cost</h2>
 
@@ -69,7 +69,7 @@ const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/
   <figcaption>The same ten problems in the same order. Counts exclude blank lines and comments; the axis is linear.</figcaption>
 </figure>
 
-<p>Tuned n-body uses 20 fewer lines than its idiomatic counterpart. Tuned spectral norm grows from 51 to 73 lines, and regex-redux grows from 59 to 95. The tuned regex-redux program borrows PCRE2 match data and uses typed buffers for substitutions. Its elapsed time falls from 26.5 to 13.4 ms.</p>
+<p>Tuned n-body uses 20 fewer lines than its idiomatic counterpart. Tuned spectral norm grows from 51 to 73 lines, and regex-redux grows from 59 to 95. The tuned regex-redux program borrows PCRE2 match data and uses typed buffers for substitutions. Its elapsed time falls from 24.3 to 13.2 ms.</p>
 
 <p>Pi digits already delegates arbitrary-precision arithmetic to GMP in both versions. The tuned version uses fused multiply-add and multiply-subtract operations to avoid intermediate products; it retains both extracts required by the problem. This is a smaller change, and the measured difference is smaller too.</p>
 
@@ -83,7 +83,7 @@ const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/
 
 <h2 id="method">What was measured</h2>
 
-<p>Run <code>20261207T223227Z</code> used the <strong>local</strong> input profile on an <strong>Apple M4 Max</strong> on <strong>7 December 2026 UTC</strong>. Each x2c time is the median of twelve fresh processes after one warmup. The foreign-language measurements come from the earlier calibration <code>c19b66401dd2c0c9</code>.</p>
+<p>Run <code>20261212T205042Z</code> used the <strong>local</strong> input profile on an <strong>Apple M4 Max</strong> on <strong>12 December 2026 UTC</strong>. Calibration <code>5721ebf1bf01d133</code> covered all 75 programs. Each time is the median of 56 fresh processes after one warmup. We rotated the order of the programs for each problem.</p>
 
 <p>The report records a hash for each source file. All twenty x2c files match the benchmark programs at revision <code>{measured.slice(0, 10)}</code>.</p>
 

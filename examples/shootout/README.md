@@ -216,10 +216,11 @@ make shoot-update
 Calibration builds, checks, and measures every available implementation together.
 It rotates their order across complete Latin cycles after one process
 warmup. The default sample count is the smallest balanced count of at least
-twelve samples for every coverage group (16 for eight- and four-column rows).
-It replaces `baseline.json` and ignored
-`examples/build/shootout/results/current.*` only when every
-build, check, and measurement succeeds. Run calibration in a quiet window.
+twelve samples for every coverage group. The current groups have eight,
+seven, and four programs, so each program runs 56 times. After all builds,
+checks, and measurements succeed, calibration replaces `baseline.json` and
+promotes the report to `results/current.json` and `results/current.md`.
+Run calibration in a quiet window.
 
 An ordinary run rebuilds and measures the two x2c programs against the
 pinned C, Python, Rust, C++, Go, and Java statistics. Update explicitly promotes its report.
