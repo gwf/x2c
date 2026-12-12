@@ -160,9 +160,7 @@ static String _unit_file(String directory, String unit, String suffix) =>
 static String _state_path(Build b, String kind, String path) =>
   %"$(b.state_root)/$kind-$(_key(path))";
 
-/* The suffix of one process's private sibling of a shared artifact path.
-   Concurrent builds in one project write through these and publish with
-   rename, so no destination is ever absent or half written. */
+/* The suffix of one process's private sibling of a shared intermediate. */
 static String _process_suffix(void) => "tmp.%ld".printf((long) getpid());
 
 // preparing a build
@@ -887,17 +885,22 @@ static String _input_noun(Symbol phase, int count) {
   return count == 1 ? "input" : "inputs";
 }
 
-/* The tool writes the output in a private sibling directory, and rename
-   puts it in place; the fingerprint and the receipts use the output's own
-   path. The staged file keeps the output's basename, which a linker may
-   record in the file (the macOS ad-hoc signature does), so its bytes carry
-   no process-specific name. Returns -1 when a relinked module is
-   unchanged, and reports and returns 1 when the output's directory cannot
-   hold the staging directory. */
+/* The tool writes the output in an exclusively created private sibling
+   directory, and rename puts it in place; the fingerprint and the receipts
+   use the output's own path. The staged file keeps the output's basename,
+   which a linker may record in the file (the macOS ad-hoc signature does),
+   so its bytes carry no process-specific name. Returns -1 when a relinked
+   module is unchanged, and reports and returns 1 when the output's directory
+   cannot hold the staging directory. */
 static int _publish(Build b, List inputs) {
-  String name = Path.basename(b.output);
-  String staging = %"$(Path.dirname(b.output))/.$name.$(_process_suffix())";
-  try Path.make_dirs(staging);
+  String name = Path.basename(b.output), parent = Path.dirname(b.output);
+  String template = Path.join(parent, %".$name.tmp.XXXXXX");
+  char *buffer = xmemdup(template, template.len() + 1);
+  String staging = NULL;
+  try {
+    if (!mkdtemp(buffer)) File.path_error("build temporary", parent, errno);
+    staging = String.new(buffer);
+  }
   catch %((!or not-found io-fail) *detail): {
     long error = detail.assoc(<"errno">);
     $report.build_output_unwritable(b.output, strerror((int) error));
