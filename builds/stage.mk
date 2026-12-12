@@ -89,7 +89,7 @@ LIB_NATIVE_HEADERS = $(LIB_BUILD)/group-match.h
 LIB_C_FILES  = $(patsubst %.x,$(LIB_BUILD)/%.c,$(LIB_X_NAMES))
 LIB_XI_FILES = $(patsubst %.x,$(LIB_BUILD)/%.xi,$(LIB_X_NAMES))
 LIB_OBJECTS  = $(patsubst %.x,$(LIB_BUILD)/%.o,$(LIB_X_NAMES))
-LIB_OBJECTS += $(LIB_BUILD)/task-native.o
+LIB_OBJECTS += $(LIB_BUILD)/digest-native.o $(LIB_BUILD)/task-native.o
 LIB_X_DEPS   = $(patsubst %.x,$(LIB_BUILD)/%.d,$(LIB_X_NAMES))
 LIB_C_DEPS   = $(patsubst %.x,$(LIB_BUILD)/%.c.d,$(LIB_X_NAMES))
 ###############################################################################
@@ -190,6 +190,9 @@ LIB-FORCE-TRANSLATE:
 endif
 # compile library object files
 $(LIB_BUILD)/group-match.h: $(LIB_SOURCE)/map/group-match.h | $(LIB_BUILD)
+	cp $< $@
+
+$(LIB_BUILD)/digest-native.c: $(LIB_SOURCE)/digest/sha256.c | $(LIB_BUILD)
 	cp $< $@
 
 $(LIB_BUILD)/task-native.c: $(LIB_SOURCE)/task/stack.c | $(LIB_BUILD)
