@@ -119,7 +119,7 @@ jobs:
             ${{ inputs.update_book && '--update-book' || '' }}
           cd source
           node site/scripts/check-built-site.mjs
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@67018539274d69449ef7c02e8e71183d1719ab42 # v2.1.4
         id: staging-token
         with:
           app-id: ${{ vars.STAGING_APP_ID }}

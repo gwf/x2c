@@ -86,7 +86,7 @@ jobs:
           PY
           python3 tools/release-candidate.py verify \
             --candidate candidate --identity "$IDENTITY"
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@67018539274d69449ef7c02e8e71183d1719ab42 # v2.1.4
         id: staging-token
         with:
           app-id: ${{ vars.STAGING_APP_ID }}
@@ -137,7 +137,7 @@ jobs:
           path: selected
           run-id: ${{ inputs.build_run }}
           github-token: ${{ github.token }}
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@67018539274d69449ef7c02e8e71183d1719ab42 # v2.1.4
         id: staging-token
         with:
           app-id: ${{ vars.STAGING_APP_ID }}
