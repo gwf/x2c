@@ -30,6 +30,8 @@ BUNDLES = {**{package: tuple(PLATFORMS) for package in
               ('pcre2', 'yyjson', 'libcurl', 'termbox2', 'libuv', 'blis')},
            'torch': ('darwin-arm64', 'linux-x86_64')}
 REPOSITORIES = {'staging': 'gwf/x2c-staging', 'production': 'gwf/x2c'}
+STAGING_SIGNER_WORKFLOW = \
+    'gwf/x2c/.github/workflows/stage.yml@refs/heads/dev'
 SITES = {'staging': 'https://staging.x2c-lang.dev',
          'production': 'https://x2c-lang.dev'}
 PRODUCTION_NOTES = """\
@@ -239,7 +241,7 @@ def verify(candidate, expected_sha=None, expected_identity=None,
         if (candidate / f'site-{destination}.json').exists():
             site_archive(candidate, destination)
     if require_staging:
-        receipts(candidate, 'staging')
+        staging_attestation(candidate)
     return manifest
 
 
@@ -353,7 +355,7 @@ def receipt(args):
 
 
 def assets(candidate, destination):
-    manifest = verify(candidate, require_staging=(destination == 'production'))
+    manifest = verify(candidate)
     result = {name: candidate / name for name in manifest['assets']}
     # Preserve both named index variants verbatim; index.txt is only an alias.
     # The same manifest therefore verifies assets at either destination.
@@ -440,24 +442,34 @@ def fetch(args):
 
 
 def proof(candidate, destination):
+    if destination == 'staging':
+        verify(candidate, require_staging=True)
+        return
     verify(candidate)
     successful = False
-    workflow = 'stage' if destination == 'staging' else 'promote'
     for _, proof in receipts(candidate, destination):
         run_id = proof['run_url'].rsplit('/', 1)[-1]
         metadata = json.loads(run('gh', 'api',
             f"repos/gwf/x2c/actions/runs/{run_id}/attempts/{proof['attempt']}"))
         if metadata['conclusion'] == 'success' and \
                 metadata['event'] == 'workflow_dispatch' and \
-                metadata['path'] == f'.github/workflows/{workflow}.yml':
+                metadata['path'] == '.github/workflows/promote.yml':
             successful = True
     if not successful:
         raise ValueError(f'no successful {destination} workflow attempt proves this candidate')
 
 
+def staging_attestation(candidate):
+    """Require GitHub-signed staging provenance for every release manifest."""
+    candidate = Path(candidate)
+    for name in ('candidate.json', 'site-staging.json', 'site-production.json'):
+        run('gh', 'attestation', 'verify', str(candidate / name),
+            '--repo', REPOSITORIES['production'],
+            '--signer-workflow', STAGING_SIGNER_WORKFLOW)
+
+
 def guard(candidate):
     manifest = verify(candidate, require_staging=True)
-    proof(candidate, 'staging')
     repo = 'repos/gwf/x2c'
     main = json.loads(run('gh', 'api', f'{repo}/git/ref/heads/main'))['object']['sha']
     obj = json.loads(run('gh', 'api', f"{repo}/git/ref/tags/v{manifest['version']}"))['object']

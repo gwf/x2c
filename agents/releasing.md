@@ -32,11 +32,13 @@ and their costs are unchanged.
   from compiler version. A rebuild creates a new identity and requires fresh
   verification, even when its version is unchanged.
 - `stage.yml` uploads the candidate to `gwf/x2c-staging`, deploys its complete
-  site, verifies live installation on four platforms, and retains proof.
-  Staging uses its own installer defaults, candidate URLs and explicit index.
-- `promote.yml` checks the selected candidate's proof and Gary's main/tag
-  state, uploads exactly the retained archives, publishes the release, deploys
-  the retained production site and verifies it. It builds nothing.
+  site, verifies live installation on four platforms, and attests the exact
+  candidate and site manifests from the immutable build artifact. Staging uses
+  its own installer defaults, candidate URLs and explicit index.
+- `promote.yml` checks the selected candidate's GitHub-signed staging
+  attestations and Gary's main/tag state, uploads exactly the retained archives,
+  publishes the release, deploys the retained production site and verifies it.
+  It builds nothing.
 - `verify.yml` supplies the release-only install/package checks;
   `restore-pages.yml` restores a previously verified production site.
 
@@ -48,8 +50,10 @@ libraries.
 version, sizes and hashes. Site and verification receipts bind destination
 output to that manifest. Named staging/production indexes preserve their
 separate URLs; the site publishes its selected index as `packages/index.txt`.
-Version, index, installer and site deploy together. They are no longer release
-pointer commits on `main`.
+The successful `stage.yml` run attests the candidate manifest and both site
+receipts in `gwf/x2c`, outside staging release authority; promotion accepts
+only those signed digests. Version, index, installer and site deploy together.
+They are no longer release pointer commits on `main`.
 
 ## Released packages
 

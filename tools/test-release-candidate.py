@@ -160,28 +160,40 @@ class Candidates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'site receipt mismatch'):
             c.extract(args)
 
-    def test_promotion_requires_staging_verification(self):
+    def test_self_consistent_replacement_needs_signed_attestation(self):
+        name = 'x2c-1.2.3-linux-x86_64.tar.gz'
+        (self.candidate / name).write_bytes(b'substituted candidate')
+        (self.candidate / (name + '.sha256')).write_text(
+            c.digest(self.candidate / name) + '  ' + name + '\n')
+        self.freeze()
         self.sites()
-        with self.assertRaisesRegex(ValueError, 'no staging verification'):
-            c.assets(self.candidate, 'production')
+        c.receipt(argparse.Namespace(candidate=self.candidate, destination='staging',
+            run_url='https://github.com/gwf/x2c/actions/runs/456', attempt='1'))
+        error = subprocess.CalledProcessError(1, ['gh', 'attestation', 'verify'])
+        with patch.object(c, 'run', side_effect=error):
+            with self.assertRaises(subprocess.CalledProcessError):
+                c.verify(self.candidate, require_staging=True)
 
-    def test_failed_verification_attempt_does_not_poison_retry(self):
+    def test_receipt_retry_preserves_attempts(self):
         self.sites()
         for attempt in ('1', '2'):
             c.receipt(argparse.Namespace(candidate=self.candidate, destination='staging',
                 run_url='https://github.com/gwf/x2c/actions/runs/456', attempt=attempt))
         self.assertEqual(len(c.receipts(self.candidate, 'staging')), 2)
-        def metadata(*args):
-            return json.dumps({'conclusion': 'success' if args[-1].endswith('/2') else 'failure',
-                               'event': 'workflow_dispatch',
-                               'path': '.github/workflows/stage.yml'})
-        with patch.object(c, 'run', side_effect=metadata):
+
+    def test_staging_proof_checks_each_attested_manifest(self):
+        self.sites()
+        with patch.object(c, 'run', return_value='') as run:
             c.proof(self.candidate, 'staging')
-        with patch.object(c, 'run', return_value=json.dumps({
-                'conclusion': 'failure', 'event': 'workflow_dispatch',
-                'path': '.github/workflows/stage.yml'})):
-            with self.assertRaisesRegex(ValueError, 'no successful staging'):
-                c.proof(self.candidate, 'staging')
+        self.assertEqual(run.call_count, 3)
+        self.assertEqual(
+            [Path(call.args[3]).name for call in run.call_args_list],
+            ['candidate.json', 'site-staging.json', 'site-production.json'])
+        for call in run.call_args_list:
+            self.assertEqual(call.args[:3], ('gh', 'attestation', 'verify'))
+            self.assertEqual(call.args[call.args.index('--repo') + 1], 'gwf/x2c')
+            self.assertEqual(call.args[call.args.index('--signer-workflow') + 1],
+                             'gwf/x2c/.github/workflows/stage.yml@refs/heads/dev')
 
     def test_restore_proof_never_requires_or_changes_main(self):
         self.sites()
