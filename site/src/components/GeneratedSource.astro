@@ -20,7 +20,7 @@ const highlighted = await Promise.all(views.map(view => codeToHtml(view.code, {
   theme: x2cDarkTheme,
 })));
 ---
-<div class="source-preview reading-wide" data-source-preview={path}>
+<div class="source-preview" data-source-preview={path}>
   <fieldset aria-label={`Source view for ${path}`}>
     {views.map(view => <label>
       <input type="radio" name={path} value={view.extension} checked={view.extension === "x"} />
@@ -51,8 +51,7 @@ const highlighted = await Promise.all(views.map(view => codeToHtml(view.code, {
   .source-preview:has([value=h]:checked) .pane-h { display: block; }
   @media (min-width: 900px) {
     .source-preview:has(.compare input:checked) {
-      width: calc(50% + min(50vw, 720px) - var(--reading-offset) / 2 - var(--reading-gutter));
-      max-width: none;
+      width: max(100%, var(--reading-frame-width));
     }
     .compare { display: inline-block; }
     .source-preview:has(.compare input:checked) .pane-x :global(pre) { max-height: 70vh; overflow: auto; }
