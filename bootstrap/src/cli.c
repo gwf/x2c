@@ -1245,7 +1245,7 @@ __attribute__((constructor, noinline, cold)) static void __235(void){
   __220 = String_new("runtime module");
   __221 = String_new("shared-library");
   __222 = String_new("shared-library is not supported by this compiler");
-  __223 = String_new("x2c 0.16.3");
+  __223 = String_new("x2c 0.17.0");
   __224 = String_new("input is a directory: ");
   __225 = String_new("input is not a regular file: ");
   __226 = String_new("input does not exist: ");
