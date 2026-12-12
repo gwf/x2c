@@ -3,7 +3,7 @@
 Each section summarizes what changed for a user of the compiler, runtime,
 commands, and packages since the previous release.
 
-## 0.17.0 (unreleased)
+## 0.17.0 (2026-12-12)
 
 - Installations now include `x2c repl`, `x2c bind`, `x2c lint`, and
   `x2c graph`. Use them to inspect a running session, generate C bindings,
