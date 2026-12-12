@@ -6,8 +6,10 @@
 The record describes size and shape only. Compare records to track changes;
 the website also consumes the concise summary when it builds.
 
-The detailed record is derived from tracked files alone, so the same commit
-always produces the same record on any machine. The concise summary measures
+The detailed record uses the current contents of tracked files. Harness
+inventory v2 counts each canonical path once and includes skill companions.
+Recompute earlier totals for comparison. This is an inventory, not a record
+of what a session read. The concise summary measures
 the current src/, lib/, commands/, etc/, unittest/, and examples/ files.
 
     tools/repo-metrics.py                 # human-readable table
@@ -68,12 +70,17 @@ SOURCE_GROUPS = [
     ("tools", "tools/*.py", "tool"),
 ]
 
-# The agent-facing instruction surface. Growth here adds reading for every
-# session, so it is tracked next to the code it describes.
+# Assign each file to its first matching group. Keep history and generated
+# material apart from the authored guides and active work.
 HARNESS_GROUPS = [
     ("instructions", "**/AGENTS.md", "file"),
     ("skills", "agents/skills/*/SKILL.md", "skill"),
-    ("guides", "agents/*.md", "guide"),
+    ("references", "agents/skills/*/references/**/*.md", "reference"),
+    ("scripts", "agents/skills/*/scripts/**", "script"),
+    ("metadata", "agents/skills/*/agents/*.yaml", "description"),
+    ("generated", "agents/x2c-module-catalog.md", "catalog"),
+    ("guides", ("agents/*.md", "agents/skills/README.md", "plans/README.md"), "guide"),
+    ("history", "plans/HISTORY.md", "record"),
     ("plans", "plans/*.md", "record"),
 ]
 
@@ -130,13 +137,12 @@ def source_paths(
     )
 
 
-def measure(groups, files: set[str]) -> dict:
+def measure(groups, files: set[str], root=ROOT) -> dict:
     result = {}
+    remaining = files.copy()
     for name, pattern, _unit in groups:
-        paths = [
-            p
-            for p in source_paths(pattern, files)
-        ]
+        paths = source_paths(pattern, remaining, root)
+        remaining.difference_update(str(p.relative_to(root)) for p in paths)
         result[name] = {
             "files": len(paths),
             "lines": sum(lines_of(p) for p in paths),
@@ -199,15 +205,23 @@ def commit() -> dict:
     }
 
 
+def harness_inventory(files, root=ROOT):
+    guidance = {p for p in files
+                if (p.startswith(("agents/", "plans/")) or p.endswith("AGENTS.md"))
+                and not (root / p).is_symlink()}
+    return measure(HARNESS_GROUPS, guidance, root)
+
+
 def collect() -> dict:
     files = tracked()
     source = measure(SOURCE_GROUPS, files)
-    harness = measure(HARNESS_GROUPS, files)
+    harness = harness_inventory(files)
     return {
         "commit": commit(),
         "source": source,
         "fixtures": fixtures(files),
         "harness": harness,
+        "harness_version": 2,
         "totals": {
             "tracked_files": len(files),
             "make_targets": make_targets(),

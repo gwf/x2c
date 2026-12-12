@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Capture one reported agent failure, with the evidence to study it later.
 
-`tools/harness-metrics.py` counts what agents did. It cannot see what they
-said, so a session can score clean on every measure and still end with a claim
-that was false when it was made. This captures those: the tail of the
-conversation verbatim, the git state it happened in, and the note Gary wrote
-when he reported it.
+Aggregate measurements cannot establish whether a claim was true. This
+captures the tail of the conversation, Git state at capture time and the
+original report.
 
     tools/agent-failure.py capture --note "said the tree was broken; it wasn't"
     tools/agent-failure.py capture --session <uuid> --note "..."
@@ -22,12 +20,15 @@ import argparse
 import collections
 import datetime
 import glob
+import hashlib
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+
+from x2c_reply import codex_records, identity_of
 
 CLAUDE_PROJECTS = "~/.claude/projects"
 CODEX_SESSIONS = "~/.codex/sessions"
@@ -87,6 +88,7 @@ def find_transcript(session: str | None, workspace: str) -> tuple[str, str]:
     """Return (path, flavor) for the session to capture."""
     root = os.path.expanduser(CLAUDE_PROJECTS)
     session = (session or os.environ.get("CLAUDE_CODE_SESSION_ID")
+               or os.environ.get("CODEX_THREAD_ID")
                or os.environ.get("CONDUCTOR_SESSION_ID"))
     if session:
         direct = os.path.join(root, mangle(workspace), f"{session}.jsonl")
@@ -103,7 +105,7 @@ def find_transcript(session: str | None, workspace: str) -> tuple[str, str]:
             return found[0], "codex"
         raise SystemExit(f"no transcript found for session {session}")
     raise SystemExit(
-        "no session id: set CLAUDE_CODE_SESSION_ID, or pass --session or "
+        "no current session id: pass --session or "
         "--transcript"
     )
 
@@ -159,16 +161,12 @@ def block_text(content) -> str:
 
 
 def codex_events(path: str, thinking: bool):
-    for record in json_lines(path):
+    for record, role, text in codex_records(json_lines(path)):
         stamp = record.get("timestamp") or ""
         payload = record.get("payload") or {}
-        if not isinstance(payload, dict):
-            continue
         kind = payload.get("type")
-        if kind == "user_message":
-            yield "user", stamp, payload.get("message", "")
-        elif kind == "agent_message":
-            yield "assistant", stamp, payload.get("message", "")
+        if role:
+            yield role, stamp, text
         elif kind == "custom_tool_call":
             yield ("tool", stamp,
                    f"{payload.get('name')}: {clip(payload.get('input'), 200)}")
@@ -278,6 +276,9 @@ def session_facts(path: str, flavor: str) -> dict:
         if stamp:
             first = first or stamp
             last = stamp
+        session = identity_of(record, path, flavor)
+        if session:
+            facts.setdefault("session", session)
         if flavor == "claude":
             model = (record.get("message") or {}).get("model")
             if model:
@@ -287,9 +288,8 @@ def session_facts(path: str, flavor: str) -> dict:
                     sink.add(record[key])
             if record.get("cwd"):
                 cwds[record["cwd"]] += 1
-        elif record.get("type") == "session_meta":
+        elif record.get("type") == "session_meta" and not cwds:
             payload = record.get("payload") or {}
-            facts["session"] = payload.get("session_id", "")
             versions.add(str(payload.get("cli_version", "")))
             cwds[str(payload.get("cwd", ""))] += 1
             models.add(str(payload.get("model_provider", "")))
@@ -342,8 +342,21 @@ def capture(args) -> int:
         workspace = facts["cwds"][0]
     date = (facts["last"] or datetime.date.today().isoformat())[:10]
     slug = args.slug or slugify(args.note)
-    out = os.path.join(os.path.expanduser(args.out), f"{date}-{slug}")
-    os.makedirs(out, exist_ok=True)
+    # Open a new directory exactly once. Repeating the same report must
+    # preserve the original evidence and any hand-written statements.
+    key = json.dumps([flavor, facts["session"], args.note, kinds, args.turns,
+                      args.result_lines, args.max_bytes, args.no_raw,
+                      args.no_thinking]).encode()
+    suffix = hashlib.sha256(key).hexdigest()[:16]
+    out = os.path.join(os.path.expanduser(args.out), f"{date}-{slug}-{suffix}")
+    row = (f"| {date} | {' '.join(kinds) or '-'} | {clip(args.note, 90)} | "
+           f"`{facts['session'][:8]}` | `{out}` | open |")
+    try:
+        os.makedirs(out)
+    except FileExistsError:
+        if not os.path.isfile(os.path.join(out, "incident.md")):
+            raise SystemExit(f"incomplete capture at {out}; inspect it or use --slug")
+        return index_capture(out, row, args.index)
 
     turns = args.turns
     excerpt = render(events, turns, args.result_lines)
@@ -357,29 +370,33 @@ def capture(args) -> int:
         excerpt = excerpt[excerpt.find("\n## ") + 1:] or excerpt
         cut = (f"     The first {dropped} bytes of turn one were dropped to "
                f"stay under --max-bytes.\n")
+    raw = "full transcript omitted" if args.no_raw else "full record in transcript.jsonl"
     header = (
         f"<!-- The last {turns} turns of session {facts['session']}.\n"
         f"     Everything under `## User`, `## Assistant`, and\n"
         f"     `### Thinking` is verbatim. Tool arguments are clipped to\n"
-        f"     one line and tool output to {args.result_lines} lines; the\n"
-        f"     full record is in transcript.jsonl.\n{cut}-->\n\n"
+        f"     one line and tool output to {args.result_lines} lines;\n"
+        f"     {raw}.\n{cut}-->\n\n"
     )
     write(os.path.join(out, "excerpt.md"), header + excerpt)
     write(os.path.join(out, "git-state.txt"), git_state(workspace))
     if not args.no_raw:
         shutil.copyfile(path, os.path.join(out, "transcript.jsonl"))
-    for extra in facts["subagents"]:
-        shutil.copyfile(extra, os.path.join(out, os.path.basename(extra)))
+        for extra in facts["subagents"]:
+            shutil.copyfile(extra, os.path.join(out, os.path.basename(extra)))
 
     write(os.path.join(out, "incident.md"),
           incident_md(args.note, kinds, facts, workspace, turns, args.no_raw))
 
-    row = (f"| {date} | {' '.join(kinds) or '-'} | {clip(args.note, 90)} | "
-           f"`{facts['session'][:8]}` | `{out}` | open |")
-    indexed = append_index(os.path.expanduser(args.index), row)
+    return index_capture(out, row, args.index)
+
+
+def index_capture(out, row, index):
+    indexed = append_index(os.path.expanduser(index), row)
     print(out)
-    print(row)
-    print(f"{'appended to' if indexed else 'already in'} {args.index}")
+    if indexed:
+        print(row)
+    print(f"{'appended to' if indexed else 'already in'} {index}")
     return 0
 
 
@@ -442,8 +459,7 @@ INDEX_HEADER = """# Agent failure incidents
 
 
 def append_index(path: str, row: str) -> bool:
-    """Append one captured incident unless that exact row is already present.
-    A missing index starts with its header, so the first capture creates it."""
+    """Keep a previously recorded incident, including its current status."""
     if not os.path.exists(path):
         with open(path, "w", encoding="utf-8") as handle:
             handle.write(INDEX_HEADER)
@@ -452,7 +468,8 @@ def append_index(path: str, row: str) -> bool:
             current = handle.read()
     except OSError as error:
         raise SystemExit(f"cannot read incident index {path}: {error}")
-    if row in current.splitlines():
+    if any(line.rsplit("|", 2)[0] == row.rsplit("|", 2)[0]
+           for line in current.splitlines()):
         return False
     if "| Date | Kind | What was reported |" not in current:
         raise SystemExit(f"{path} is not an agent failure index")
@@ -506,7 +523,7 @@ def main() -> int:
     take.add_argument("--max-bytes", type=int, default=400_000)
     take.add_argument("--no-thinking", action="store_true")
     take.add_argument("--no-raw", action="store_true",
-                      help="skip the full transcript copy")
+                      help="omit the full transcript and any worker transcript copies")
     take.set_defaults(run=capture)
 
     listing = sub.add_parser("list", help="every incident on this machine")

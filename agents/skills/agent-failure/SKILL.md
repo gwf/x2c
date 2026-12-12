@@ -23,12 +23,16 @@ tools/agent-failure.py capture --note '<his words>' --kind <kinds>
 
 `--kind` accepts `communication`, `compliance`, and `diligence`, comma
 separated. Omit it if none fits. The default is the current session and
-workspace; use `--session <uuid>` for another session or `--transcript <path>`
-for an exported transcript. `--turns N` widens the default twelve-turn window.
+workspace when the environment supplies a session ID. Use `--session <uuid>`
+or `--transcript <path>` to identify a session explicitly. `--turns N` changes
+the default twelve-turn window. `--no-raw` omits full transcript copies,
+including worker files. `--no-thinking` omits reasoning from the excerpt.
 
 The command writes the incident directory, appends its row to
-`plans/agent-failures.md`, and prints both. Repeating a capture does not append
-the same row twice.
+`plans/agent-failures.md`, and prints both. Repeating a capture on the same
+date with the same session, report and options preserves the original evidence
+and index status. Use a distinct `--slug` for another occurrence of the same
+report. Leave completed statements intact when revisiting a capture.
 
 ## Record the statements
 

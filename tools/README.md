@@ -67,6 +67,6 @@ describes its options.
 - `hooks/pre-push` applies the delivery context to pushes.
 - `agent-failure.py` records one reported agent failure with its evidence.
 - `harness-metrics.py` summarizes agent sessions from local transcripts.
-- `x2c_reply.py` measures agent replies for `harness-metrics.py`.
+- `x2c_reply.py` interprets transcript records for incident capture and metrics.
 
 [Agent guidance](../agents/README.md) describes these workflows.
