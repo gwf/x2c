@@ -99,13 +99,14 @@ static Caller _caller_new(int foreign) {
    next call to release it. */
 static void _caller_exit(void *state) {
   Caller t = state;
+  if (t.foreign) {
+    Error.shutdown_raw();
+    x2c_thread_state_release();
+  }
   pthread_mutex_lock(&orphan_mutex);
   t.next = orphans;
   orphans = t;
   pthread_mutex_unlock(&orphan_mutex);
-  if (!t.foreign) return;
-  Error.shutdown_raw();
-  x2c_thread_state_release();
 }
 
 static void _orphans_release(void) {
@@ -201,7 +202,7 @@ module Home _home_join(Home a, Home b) {
    A home this thread already runs in, reached again through a Python
    function, keeps the Scope and pool x2c has active. */
 module void _enter(Caller t, Frame *f, Home home) {
-  if (orphans) _orphans_release();
+  _orphans_release();
   *f = (Frame) { .outer = t.frame };
   if (home) {
     home = _home_root(home);

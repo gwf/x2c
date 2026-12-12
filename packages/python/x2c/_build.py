@@ -117,8 +117,10 @@ def _rebuild(source, name, flags, entry):
             rows = _compile(_companion(source, derived, work), source, name,
                             flags, work)
         deps = _deps(source, work)
-        stamp = hashlib.sha256(
-            "".join(sorted(item[2] for item in deps.values())).encode())
+        # A loaded image stays in the process; changed flags need a new path.
+        stamp = hashlib.sha256(json.dumps(
+            [sorted(item[2] for item in deps.values()), flags],
+            separators=(",", ":")).encode())
         image = f"{name}-{stamp.hexdigest()[:16]}.so"
         manifest = {
             "format": FORMAT, "source": source, "flags": flags,
