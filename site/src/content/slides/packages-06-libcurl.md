@@ -1,6 +1,9 @@
 ---
 slug: libcurl
 section: packages
+run: |
+  (cd packages/libcurl &&
+    make builds/page-titles && python3 tools/run-fixture.py builds/page-titles)
 tab: libcurl
 title: Page turners.
 links:

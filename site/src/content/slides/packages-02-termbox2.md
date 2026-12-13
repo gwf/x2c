@@ -1,6 +1,9 @@
 ---
 slug: game-of-life
 section: packages
+run: |
+  (cd packages/termbox2 &&
+    make builds/game-of-life && ./builds/game-of-life)
 tab: termbox2
 title: Terminal velocity.
 image: packages/game-of-life.gif
@@ -37,4 +40,4 @@ static void _draw(Termbox terminal, ArrayChar cells,
 }
 ```
 
-In this terminal version of Conway's Game of Life, `_draw` scans each row and draws a whole run of live cells with one call to `fill`. The program starts with a random population, advances one generation at a time, and handles window resizing. Press any key to quit.
+In this terminal version of Conway's Game of Life, `_draw` scans each row and draws a whole run of live cells with one call to `fill`. The program starts with a random population, advances one generation at a time, and handles window resizing. Run it in an interactive terminal. The live cells appear as green `#` characters. Press any key to quit.

@@ -1,6 +1,9 @@
 ---
 slug: libuv
 section: packages
+run: |
+  (cd packages/libuv &&
+    make builds/process-report && ./builds/process-report)
 tab: libuv
 title: Spawn to be wild.
 links:

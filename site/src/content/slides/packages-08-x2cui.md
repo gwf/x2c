@@ -1,6 +1,9 @@
 ---
 slug: x2cui
 section: packages
+run: |
+  (cd packages/x2cui &&
+    make builds/orders && ./builds/orders --shot builds/orders.png)
 tab: x2cui
 title: UI complete me.
 image: packages/x2cui-orders.png
@@ -48,6 +51,10 @@ ui.table_row (row, selected: s.selected == o) {
 }
 ```
 
-Define the columns in a Map, then build each row from text, avatars, and badges. In the complete orders example you can sort by column, select rows, and page through the results. We rendered this image offscreen with x2cui.
+Define the columns in a Map, then build each row from text, avatars, and badges. In the complete orders example you can sort by column, select rows, and page through the results. Use `--shot` to render the table offscreen. The path is relative to `packages/x2cui`.
+
+```text
+builds/orders.png: 38 draw commands
+```
 
 The package is experimental and source-only.

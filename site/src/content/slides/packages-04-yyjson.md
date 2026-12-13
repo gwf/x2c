@@ -1,6 +1,9 @@
 ---
 slug: yyjson
 section: packages
+run: |
+  (cd packages/yyjson &&
+    make builds/service-health && ./builds/service-health)
 tab: yyjson
 title: JSON and the Autobots.
 links:
@@ -37,7 +40,7 @@ a name, port, and health flag; the report marks it `ok` or `DOWN`.
 
 Write the names of the services marked `DOWN` to a JSON array. In this run only `release-worker` failed the health check.
 
-Full example output:
+The program writes `/tmp/unhealthy.json`, replacing any previous file at that path.
 
 ```text
 region us-west, 3 services

@@ -1,6 +1,9 @@
 ---
 slug: pcre2
 section: packages
+run: |
+  (cd packages/pcre2 &&
+    make builds/parse-log && ./builds/parse-log)
 tab: PCRE2
 title: Matchmaker, matchmaker.
 links:
@@ -47,11 +50,18 @@ the log's rotation marker, are skipped.
 
 The complete example also counts entries by program in a Map. Two entries came from `sshd` and one from `cron`.
 
-First entry's output:
-
 ```text
 09:14:02 sshd
     accepted key
     user=ada
     port=22
+09:14:07 cron
+    ran backup
+    status=ok
+09:15:31 sshd
+    refused password
+    user=root
+    port=22
+lines from sshd: 2
+lines from cron: 1
 ```
