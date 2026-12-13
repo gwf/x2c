@@ -1083,6 +1083,10 @@ index, or `setindex`, `push`, `unshift`, or `insert` on a null `Array`.
 
 ### Generate a packed array
 
+Choose an element type `T` that requires at most pointer alignment.
+On each target, `_Alignof(T) <= _Alignof(Block)` must hold. A record can
+be larger than a pointer and still meet this requirement.
+
 ```x2c
 typedef struct Coordinate { int x, y; } Coordinate;
 $array.of(Coordinates, Coordinate);
