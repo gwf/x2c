@@ -7,11 +7,11 @@ typedef struct Duration{
 }
 Duration;
 
-static String __79, __78, __77, __76, __75, __74, __73, __72, __71, __70, __69, __68, __67, __66, __65, __64, __63, __62, __61, __60;
+static String __81, __80, __79, __78, __77, __76, __75, __74, __73, __72, __71, __70, __69, __68, __67, __66, __65, __64, __63, __62;
 
-static int __80 = 0;
+static int __82 = 0;
 
-__attribute__((constructor, noinline, cold)) static void __81(void);
+__attribute__((constructor, noinline, cold)) static void __83(void);
 
 typedef struct Time{
   long long nanoseconds;
@@ -88,176 +88,183 @@ static int _month_days(int year, int month);
 
 _Noreturn static void _malformed(Reader * r, String reason);
 
-static inline String __0(Var _51);
+static inline String __0(Var _52);
 
-static inline String __1(Var _53);
+static inline String __1(Var _54);
 
-static inline Buffer __2(Var _55, Buffer _56);
+static inline Buffer __2(Var _56, Buffer _57);
 
-static inline Buffer __3(Var _58, Buffer _59);
+static inline Buffer __3(Var _59, Buffer _60);
 
-static inline unsigned __4(Var _61);
+static inline unsigned __4(Var _62);
 
-static inline int __5(Var _62, Var _63);
+static inline int __5(Var _63, Var _64);
 
 static VarMethods __6;
 
-static inline String __7(Var _64);
+static inline String __7(Var _65);
 
-static inline String __8(Var _66);
+static inline String __8(Var _67);
 
-static inline Buffer __9(Var _68, Buffer _69);
+static inline Buffer __9(Var _69, Buffer _70);
 
-static inline Buffer __10(Var _71, Buffer _72);
+static inline Buffer __10(Var _72, Buffer _73);
 
-static inline unsigned __11(Var _74);
+static inline unsigned __11(Var _75);
 
-static inline int __12(Var _75, Var _76);
+static inline int __12(Var _76, Var _77);
 
-static inline int __13(Var _77, Var _78);
+static inline int __13(Var _78, Var _79);
 
-static inline Var __14(Var _79, Var _80);
+static inline Var __14(Var _80, Var _81);
 
-static inline Var __15(Var _81, Var _82);
+static inline Var __15(Var _82, Var _83);
 
-static inline Var __16(Var _83);
+static inline Var __16(Var _84);
 
 static VarMethods __17;
 
-static inline String __18(Var _84);
+static inline String __18(Var _85);
 
-static inline String __19(Var _86);
+static inline String __19(Var _87);
 
-static inline Buffer __20(Var _88, Buffer _89);
+static inline Buffer __20(Var _89, Buffer _90);
 
-static inline Buffer __21(Var _91, Buffer _92);
+static inline Buffer __21(Var _92, Buffer _93);
 
-static inline unsigned __22(Var _94);
+static inline unsigned __22(Var _95);
 
-static inline int __23(Var _95, Var _96);
+static inline int __23(Var _96, Var _97);
 
-static inline int __24(Var _97, Var _98);
+static inline int __24(Var _98, Var _99);
 
 static VarMethods __25;
 
 typedef struct __26{
-  const void * _99;
+  const void * _100;
 }
 __26;
 
-static void __27(void * _101);
+static void __27(void * _102);
 
 typedef struct __28{
-  const void * _105;
+  const void * _106;
 }
 __28;
 
-static void __29(void * _107);
+static void __29(void * _108);
 
 typedef struct __30{
-  const void * _111;
+  const void * _112;
 }
 __30;
 
-static void __31(void * _113);
+static void __31(void * _114);
 
 typedef struct __32{
-  const void * _117;
+  const void * _118;
 }
 __32;
 
-static void __33(void * _119);
+static void __33(void * _120);
 
 typedef struct __34{
-  const void * _123;
+  const void * _124;
 }
 __34;
 
-static void __35(void * _125);
+static void __35(void * _126);
 
 typedef struct __36{
-  const void * _134;
+  const void * _132;
 }
 __36;
 
-static void __37(void * _136);
+static void __37(void * _134);
 
 typedef struct __38{
-  const void * _140;
+  const void * _142;
 }
 __38;
 
-static void __39(void * _142);
+static void __39(void * _144);
 
 typedef struct __40{
-  const void * _146;
+  const void * _148;
 }
 __40;
 
-static void __41(void * _148);
+static void __41(void * _150);
 
 typedef struct __42{
-  const void * _152;
+  const void * _154;
 }
 __42;
 
-static void __43(void * _154);
+static void __43(void * _156);
 
 typedef struct __44{
-  const void * _158;
+  const void * _160;
 }
 __44;
 
-static void __45(void * _160);
+static void __45(void * _162);
 
 typedef struct __46{
-  const void * _164;
+  const void * _166;
 }
 __46;
 
-static void __47(void * _166);
+static void __47(void * _168);
 
 typedef struct __48{
-  const void * _170;
+  const void * _172;
 }
 __48;
 
-static void __49(void * _172);
+static void __49(void * _174);
 
 typedef struct __50{
-  const void * _176;
+  const void * _178;
 }
 __50;
 
-static void __51(void * _178);
+static void __51(void * _180);
 
 typedef struct __52{
-  const void * _182;
+  const void * _184;
 }
 __52;
 
-static void __53(void * _184);
+static void __53(void * _186);
 
 typedef struct __54{
-  const void * _188;
+  const void * _190;
 }
 __54;
 
-static void __55(void * _190);
+static void __55(void * _192);
 
 typedef struct __56{
-  const void * _194;
+  const void * _196;
 }
 __56;
 
-static void __57(void * _196);
+static void __57(void * _198);
 
 typedef struct __58{
-  const void * _200;
+  const void * _202;
 }
 __58;
 
-static void __59(void * _202);
+static void __59(void * _204);
+
+typedef struct __60{
+  const void * _208;
+}
+__60;
+
+static void __61(void * _210);
 
 void x2c_register_tagged_descriptor(Symbol, String, VarMethods);
 
@@ -266,10 +273,10 @@ void x2c_register_tagged_descriptor(Symbol, String, VarMethods);
 
 
 
-__attribute__((constructor, noinline, cold)) static void __81(void){
+__attribute__((constructor, noinline, cold)) static void __83(void){
   x2c_initialize_protocols();
-  if(__80) return;
-  __80 = 1;
+  if(__82) return;
+  __82 = 1;
   __6 =(VarMethods){
     .str = __0, .repr = __1, .write_str = __2, .write_repr = __3, .hash = __4, .equal = __5
   }
@@ -285,26 +292,26 @@ __attribute__((constructor, noinline, cold)) static void __81(void){
   }
   ;
   x2c_register_tagged_descriptor(269044329284, String_new("Time"), __25);
-  __60 = String_new("Duration.seconds");
-  __61 = String_new("Duration.milliseconds");
-  __62 = String_new("Duration.microseconds");
-  __63 = String_new("Duration.add");
-  __64 = String_new("Duration.sub");
-  __65 = String_new("Duration.neg");
-  __66 = String_new("Duration.scale");
-  __67 = String_new("0s");
-  __68 = String_new("Time.from_unix");
-  __69 = String_new("Time.plus");
-  __70 = String_new("Time.since");
-  __71 = String_new("expected 'T' between the date and the time");
-  __72 = String_new("unexpected text after the offset");
-  __73 = String_new("DateTime.time");
-  __74 = String_new("");
-  __75 = String_new("expected 'Z' or a numeric offset");
-  __76 = String_new("expected a digit");
-  __77 = String_new("expected '-'");
-  __78 = String_new("expected ':'");
-  __79 = String_new("field out of range");
+  __62 = String_new("Duration.seconds");
+  __63 = String_new("Duration.milliseconds");
+  __64 = String_new("Duration.microseconds");
+  __65 = String_new("Duration.add");
+  __66 = String_new("Duration.sub");
+  __67 = String_new("Duration.neg");
+  __68 = String_new("Duration.scale");
+  __69 = String_new("0s");
+  __70 = String_new("Time.from_unix");
+  __71 = String_new("Time.plus");
+  __72 = String_new("Time.since");
+  __73 = String_new("expected 'T' between the date and the time");
+  __74 = String_new("unexpected text after the offset");
+  __75 = String_new("DateTime.time");
+  __76 = String_new("");
+  __77 = String_new("expected 'Z' or a numeric offset");
+  __78 = String_new("expected a digit");
+  __79 = String_new("expected '-'");
+  __80 = String_new("expected ':'");
+  __81 = String_new("field out of range");
 }
 
 Duration Duration_new(long long _1){
@@ -349,7 +356,7 @@ Buffer Buffer_write(Buffer, const char *);
 String Duration_str(Duration d);
 
 Buffer Duration_write_str(Duration _8, Buffer _9){
-  if(! __80) __81();
+  if(! __82) __83();
   return Buffer_write(_9, Duration_str(_8));
 }
 
@@ -373,29 +380,29 @@ void x2c_cleanup_leave(X2CCleanup *);
 String Duration_repr(Duration _12){
   Buffer _46 = Buffer_new(NULL);
   {
-    __26 _104 ={
+    __26 _105 ={
       0
     }
     ;
-    _104._99 =(const void *) & _46;
-    X2CCleanup _102 ={
-      .fn = __27, .env = & _104
+    _105._100 =(const void *) & _46;
+    X2CCleanup _103 ={
+      .fn = __27, .env = & _105
     }
     ;
-    x2c_cleanup_push(& _102);
+    x2c_cleanup_push(& _103);
     {
       Duration_write_repr(_12, _46);
       {
-        String _103 = Buffer_str(_46);
+        String _104 = Buffer_str(_46);
         {
-          x2c_cleanup_leave(& _102);
-          return _103;
+          x2c_cleanup_leave(& _103);
+          return _104;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _102);
+    x2c_cleanup_leave(& _103);
   }
 
 }
@@ -443,29 +450,29 @@ Buffer Time_write_repr(Time _23, Buffer _24){
 String Time_repr(Time _25){
   Buffer _47 = Buffer_new(NULL);
   {
-    __28 _110 ={
+    __28 _111 ={
       0
     }
     ;
-    _110._105 =(const void *) & _47;
-    X2CCleanup _108 ={
-      .fn = __29, .env = & _110
+    _111._106 =(const void *) & _47;
+    X2CCleanup _109 ={
+      .fn = __29, .env = & _111
     }
     ;
-    x2c_cleanup_push(& _108);
+    x2c_cleanup_push(& _109);
     {
       Time_write_repr(_25, _47);
       {
-        String _109 = Buffer_str(_47);
+        String _110 = Buffer_str(_47);
         {
-          x2c_cleanup_leave(& _108);
-          return _109;
+          x2c_cleanup_leave(& _109);
+          return _110;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _108);
+    x2c_cleanup_leave(& _109);
   }
 
 }
@@ -550,46 +557,46 @@ Buffer DateTime_write_repr(DateTime _43, Buffer _44){
 String DateTime_repr(DateTime _45){
   Buffer _48 = Buffer_new(NULL);
   {
-    __30 _116 ={
+    __30 _117 ={
       0
     }
     ;
-    _116._111 =(const void *) & _48;
-    X2CCleanup _114 ={
-      .fn = __31, .env = & _116
+    _117._112 =(const void *) & _48;
+    X2CCleanup _115 ={
+      .fn = __31, .env = & _117
     }
     ;
-    x2c_cleanup_push(& _114);
+    x2c_cleanup_push(& _115);
     {
       DateTime_write_repr(_45, _48);
       {
-        String _115 = Buffer_str(_48);
+        String _116 = Buffer_str(_48);
         {
-          x2c_cleanup_leave(& _114);
-          return _115;
+          x2c_cleanup_leave(& _115);
+          return _116;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _114);
+    x2c_cleanup_leave(& _115);
   }
 
 }
 
 Duration Duration_seconds(double seconds){
-  if(! __80) __81();
-  return Duration_new(_from_seconds(__60, seconds));
+  if(! __82) __83();
+  return Duration_new(_from_seconds(__62, seconds));
 }
 
 Duration Duration_milliseconds(long long count){
-  if(! __80) __81();
-  return Duration_new(_product(__61, count, 1000000));
+  if(! __82) __83();
+  return Duration_new(_product(__63, count, 1000000));
 }
 
 Duration Duration_microseconds(long long count){
-  if(! __80) __81();
-  return Duration_new(_product(__62, count, 1000));
+  if(! __82) __83();
+  return Duration_new(_product(__64, count, 1000));
 }
 
 double Duration_total_seconds(Duration d){
@@ -601,25 +608,25 @@ long long Duration_total_milliseconds(Duration d){
 }
 
 Duration Duration_add(Duration a, Duration b){
-  if(! __80) __81();
-  return Duration_new(_sum(__63, a.nanoseconds, b.nanoseconds));
+  if(! __82) __83();
+  return Duration_new(_sum(__65, a.nanoseconds, b.nanoseconds));
 }
 
 Duration Duration_sub(Duration a, Duration b){
-  if(! __80) __81();
-  return Duration_new(_difference(__64, a.nanoseconds, b.nanoseconds));
+  if(! __82) __83();
+  return Duration_new(_difference(__66, a.nanoseconds, b.nanoseconds));
 }
 
 Duration Duration_neg(Duration d){
-  if(! __80) __81();
-  return Duration_new(_difference(__65, 0, d.nanoseconds));
+  if(! __82) __83();
+  return Duration_new(_difference(__67, 0, d.nanoseconds));
 }
 
 double trunc(double);
 
 Duration Duration_scale(Duration d, double factor){
-  if(! __80) __81();
-  if(factor >= - 0x1p63 && factor < 0x1p63 && trunc(factor) == factor) return Duration_new(_product(__66, d.nanoseconds, (long long) factor));
+  if(! __82) __83();
+  if(factor >= - 0x1p63 && factor < 0x1p63 && trunc(factor) == factor) return Duration_new(_product(__68, d.nanoseconds, (long long) factor));
   return Duration_new(_scale_fraction(d.nanoseconds, factor));
 }
 
@@ -632,21 +639,21 @@ Buffer Buffer_write_char(Buffer, char);
 Buffer Buffer_printf(Buffer, const char *, ...);
 
 String Duration_str(Duration d){
-  if(! __80) __81();
-  if(! d.nanoseconds) return __67;
+  if(! __82) __83();
+  if(! d.nanoseconds) return __69;
   Buffer out = Buffer_new(NULL);
   const Buffer _49 = out;
   {
-    __32 _122 ={
+    __32 _123 ={
       0
     }
     ;
-    _122._117 =(const void *) & _49;
-    X2CCleanup _120 ={
-      .fn = __33, .env = & _122
+    _123._118 =(const void *) & _49;
+    X2CCleanup _121 ={
+      .fn = __33, .env = & _123
     }
     ;
-    x2c_cleanup_push(& _120);
+    x2c_cleanup_push(& _121);
     {
       unsigned long long size = d.nanoseconds;
       if(d.nanoseconds < 0){
@@ -658,16 +665,16 @@ String Duration_str(Duration d){
       else if(size < NANOS) _fixed(out, size, 1000000, "ms");
       else _clock(out, size);
       {
-        String _121 = Buffer_str(out);
+        String _122 = Buffer_str(out);
         {
-          x2c_cleanup_leave(& _120);
-          return _121;
+          x2c_cleanup_leave(& _121);
+          return _122;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _120);
+    x2c_cleanup_leave(& _121);
   }
 
 }
@@ -701,8 +708,8 @@ void Time_sleep(Duration d){
 }
 
 Time Time_from_unix(double seconds){
-  if(! __80) __81();
-  return Time_new(_from_seconds(__68, seconds));
+  if(! __82) __83();
+  return Time_new(_from_seconds(__70, seconds));
 }
 
 double Time_unix_seconds(Time t){
@@ -710,13 +717,13 @@ double Time_unix_seconds(Time t){
 }
 
 Time Time_plus(Time t, Duration d){
-  if(! __80) __81();
-  return Time_new(_sum(__69, t.nanoseconds, d.nanoseconds));
+  if(! __82) __83();
+  return Time_new(_sum(__71, t.nanoseconds, d.nanoseconds));
 }
 
 Duration Time_since(Time t, Time earlier){
-  if(! __80) __81();
-  return Duration_new(_difference(__70, t.nanoseconds, earlier.nanoseconds));
+  if(! __82) __83();
+  return Duration_new(_difference(__72, t.nanoseconds, earlier.nanoseconds));
 }
 
 int Time_compare(Time a, Time b){
@@ -734,7 +741,7 @@ static int String_truth(String);
 Time DateTime_time(DateTime d);
 
 Time Time_parse(String text){
-  if(! __80) __81();
+  if(! __82) __83();
   Reader r ={
     .text = String_truth(text) ? text : ""
   }
@@ -746,23 +753,23 @@ Time Time_parse(String text){
   d.year = _digits(&(r), 4);
   d.month = _field(&(r), '-', 1, 12);
   d.day = _field(&(r), '-', 1, _month_days(d.year, d.month));
-  _expect(&(r), "Tt ", __71);
+  _expect(&(r), "Tt ", __73);
   d.hour = _digits_within(&(r), 0, 23);
   d.minute = _field(&(r), ':', 0, 59);
   d.second = _field(&(r), ':', 0, 59);
   d.nanosecond = _nanoseconds(&(r));
   d.utc_offset = _zone(&(r));
-  if(r.text[r.at]) _malformed(&(r), __72);
+  if(r.text[r.at]) _malformed(&(r), __74);
   return DateTime_time(d);
 }
 
 String Time_format(Time t, String pattern){
-  if(! __80) __81();
+  if(! __82) __83();
   return _strftime(_broken_down(t, gmtime_r), pattern);
 }
 
 String Time_format_local(Time t, String pattern){
-  if(! __80) __81();
+  if(! __82) __83();
   tzset();
   return _strftime(_broken_down(t, localtime_r), pattern);
 }
@@ -777,13 +784,13 @@ DateTime Time_local(Time t){
 }
 
 Time DateTime_time(DateTime d){
-  if(! __80) __81();
+  if(! __82) __83();
   long long months = d.year * 12LL + d.month - 1;
   long long year = months >= 0 ? months / 12 :(months - 11) / 12;
   int month =(int)(months - year * 12 + 1);
   long long days = _days_from_civil(year, month) + d.day - 1;
   long long seconds = days * 86400 + d.hour * 3600LL + d.minute * 60LL + d.second - d.utc_offset;
-  return Time_new(_combine_seconds(__73, seconds, d.nanosecond));
+  return Time_new(_combine_seconds(__75, seconds, d.nanosecond));
 }
 
 int DateTime_weekday(DateTime d){
@@ -797,16 +804,16 @@ String DateTime_str(DateTime d){
   Buffer out = Buffer_new(NULL);
   const Buffer _50 = out;
   {
-    __34 _128 ={
+    __34 _129 ={
       0
     }
     ;
-    _128._123 =(const void *) & _50;
-    X2CCleanup _126 ={
-      .fn = __35, .env = & _128
+    _129._124 =(const void *) & _50;
+    X2CCleanup _127 ={
+      .fn = __35, .env = & _129
     }
     ;
-    x2c_cleanup_push(& _126);
+    x2c_cleanup_push(& _127);
     {
       Buffer_printf(out, "%04d-%02d-%02dT%02d:%02d:%02d", d.year, d.month, d.day, d.hour, d.minute, d.second);
       _fraction(out, d.nanosecond, NANOS);
@@ -816,16 +823,16 @@ String DateTime_str(DateTime d){
         Buffer_printf(out, "%c%02d:%02d", d.utc_offset < 0 ? '-' : '+', size / 3600, size / 60 % 60);
       }
       {
-        String _127 = Buffer_str(out);
+        String _128 = Buffer_str(out);
         {
-          x2c_cleanup_leave(& _126);
-          return _127;
+          x2c_cleanup_leave(& _127);
+          return _128;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _126);
+    x2c_cleanup_leave(& _127);
   }
 
 }
@@ -850,8 +857,8 @@ double round(double);
 static long long _from_seconds(String operation, double seconds){
   double whole = floor(seconds);
   if(!(fabs(whole) < 1e10)){
-    static const X2CErrorSite _206 = {.file = "../../lib/time.x",.function = "_from_seconds",.line = 311,.runtime = 1};
-    x2c_error_raise_n(& _206, 245103016899018, 2, Symbol_var(34096809266140), String_var(operation), Symbol_var(46228810), double_var(seconds));
+    static const X2CErrorSite _214 = {.file = "../../lib/time.x",.function = "_from_seconds",.line = 311,.runtime = 1};
+    x2c_error_raise_n(& _214, 245103016899018, 2, Symbol_var(34096809266140), String_var(operation), Symbol_var(46228810), double_var(seconds));
     __builtin_unreachable();
   }
   long long fraction =(long long) round((seconds - whole) * 1e9);
@@ -878,7 +885,7 @@ double ldexp(double, int);
 double frexp(double, int *);
 
 static long long _scale_fraction(long long count, double factor){
-  if(! isfinite(factor)) _out_of_range(__66);
+  if(! isfinite(factor)) _out_of_range(__68);
   if(! count || ! factor) return 0;
   int negative =(count < 0) !=(factor < 0), exponent;
   unsigned long long magnitude = count;
@@ -895,11 +902,11 @@ static long long _scale_fraction(long long count, double factor){
   int shift = 53 - exponent, round_up = 0;
   unsigned long long result;
   if(shift <= 0){
-    if(high || - shift >= 64 || low >(limit >> - shift)) _out_of_range(__66);
+    if(high || - shift >= 64 || low >(limit >> - shift)) _out_of_range(__68);
     result = low << - shift;
   }
   else if(shift < 64){
-    if(high >> shift) _out_of_range(__66);
+    if(high >> shift) _out_of_range(__68);
     result =(high <<(64 - shift)) |(low >> shift);
     round_up =(low >>(shift - 1)) & 1;
   }
@@ -912,7 +919,7 @@ static long long _scale_fraction(long long count, double factor){
     round_up =(high >>(shift - 65)) & 1;
   }
   else result = 0;
-  if(result > limit ||(round_up && result == limit)) _out_of_range(__66);
+  if(result > limit ||(round_up && result == limit)) _out_of_range(__68);
   result += round_up;
   if(! result) return 0;
   return negative ? -(long long)(result - 1) - 1 :(long long) result;
@@ -940,11 +947,11 @@ String String_join(String, List);
 
 _Noreturn static void _out_of_range(String operation){
   {
-    Var _129 = String_var(operation);
-    Var _130 = String_var(String_join(NULL, cons(String_var(String_new("outside the 64-bit nanosecond range")), NULL)));
+    Var _130 = String_var(operation);
+    Var _131 = String_var(String_join(NULL, cons(String_var(String_new("outside the 64-bit nanosecond range")), NULL)));
     {
-      static const X2CErrorSite _207 = {.file = "../../lib/time.x",.function = "_out_of_range",.line = 400,.runtime = 1};
-      x2c_error_raise_n(& _207, 245103016899018, 2, Symbol_var(34096809266140), _129, Symbol_var(1218550748), _130);
+      static const X2CErrorSite _215 = {.file = "../../lib/time.x",.function = "_out_of_range",.line = 400,.runtime = 1};
+      x2c_error_raise_n(& _215, 245103016899018, 2, Symbol_var(34096809266140), _130, Symbol_var(1218550748), _131);
       __builtin_unreachable();
     }
 
@@ -1006,18 +1013,59 @@ static long long _floor_seconds(Time t){
   return t.nanoseconds % NANOS < 0 ? seconds - 1 : seconds;
 }
 
-int String_len(String);
-
 String String_new_len(const char *, int);
 
+Block Block_new(size_t);
+
+int String_len(String);
+
+void Block_reserve(Block, size_t);
+
 static String _strftime(struct tm fields, String pattern){
-  if(! String_truth(pattern)) return __74;
-  for(size_t size = 64;  size <= 64 *(size_t)(String_len(pattern) + 1);  size *= 2){
-    char bytes[size];
-    size_t length = strftime(bytes, size, pattern, & fields);
-    if(length) return String_new_len(bytes, length);
+  if(! String_truth(pattern)) return __76;
+  char local[256];
+  size_t length = strftime(local, sizeof(local), pattern, & fields);
+  if(length) return String_new_len(local, length);
+  Block scratch = Block_new(1);
+  const Block _51 = scratch;
+  {
+    __36 _138 ={
+      0
+    }
+    ;
+    _138._132 =(const void *) & _51;
+    X2CCleanup _135 ={
+      .fn = __37, .env = & _138
+    }
+    ;
+    x2c_cleanup_push(& _135);
+    {
+      for(size_t size = 2 * sizeof(local);  size <= 64 *(String_len(pattern) + 1UL);  size *= 2){
+        Block_reserve(scratch, size);
+        length = strftime((char *) scratch -> bytes, size, pattern, & fields);
+        if(length){
+          String _136 = String_new_len((char *) scratch -> bytes, length);
+          {
+            x2c_cleanup_leave(& _135);
+            return _136;
+          }
+
+        }
+
+      }
+      {
+        String _137 = __76;
+        {
+          x2c_cleanup_leave(& _135);
+          return _137;
+        }
+
+      }
+
+    }
+    x2c_cleanup_leave(& _135);
   }
-  return __74;
+
 }
 
 static long long _days_from_civil(long long year, int month){
@@ -1035,7 +1083,7 @@ static int _zone(Reader * r){
     (* r).at ++;
     return 0;
   }
-  _expect(&((* r)), "+-", __75);
+  _expect(&((* r)), "+-", __77);
   int hours = _digits_within(&((* r)), 0, 23), minutes = _field(&((* r)), ':', 0, 59);
   return(sign == '-' ? - 1 : 1) *(hours * 3600 + minutes * 60);
 }
@@ -1048,12 +1096,12 @@ static int _nanoseconds(Reader * r){
     value +=((* r).text[(* r).at] - '0') * scale;
     scale /= 10;
   }
-  if(! digits) _malformed(&((* r)), __76);
+  if(! digits) _malformed(&((* r)), __78);
   return value;
 }
 
 static int _field(Reader * r, char separator, int low, int high){
-  if((* r).text[(* r).at] != separator) _malformed(&((* r)), separator == '-' ? __77 : __78);
+  if((* r).text[(* r).at] != separator) _malformed(&((* r)), separator == '-' ? __79 : __80);
   (* r).at ++;
   return _digits_within(&((* r)), low, high);
 }
@@ -1062,7 +1110,7 @@ static int _digits_within(Reader * r, int low, int high){
   int start =(* r).at, value = _digits(&((* r)), 2);
   if(value < low || value > high){
     (* r).at = start;
-    _malformed(&((* r)), __79);
+    _malformed(&((* r)), __81);
   }
   return value;
 }
@@ -1071,7 +1119,7 @@ static int _digits(Reader * r, int width){
   int value = 0;
   for(int i = 0;  i < width;  i ++, (* r).at ++){
     int digit =(* r).text[(* r).at] - '0';
-    if(digit < 0 || digit > 9) _malformed(&((* r)), __76);
+    if(digit < 0 || digit > 9) _malformed(&((* r)), __78);
     value = value * 10 + digit;
   }
   return value;
@@ -1093,12 +1141,12 @@ static int _month_days(int year, int month){
 
 _Noreturn static void _malformed(Reader * r, String reason){
   {
-    Var _131 = String_var(String_join(NULL, cons(String_var(String_new("Time.parse")), NULL)));
-    Var _132 = String_var(reason);
-    Var _133 = int_var((* r).at);
+    Var _139 = String_var(String_join(NULL, cons(String_var(String_new("Time.parse")), NULL)));
+    Var _140 = String_var(reason);
+    Var _141 = int_var((* r).at);
     {
-      static const X2CErrorSite _208 = {.file = "../../lib/time.x",.function = "_malformed",.line = 564,.runtime = 1};
-      x2c_error_raise_n(& _208, 28682226919752, 3, Symbol_var(34096809266140), _131, Symbol_var(1218550748), _132, Symbol_var(1019648360), _133);
+      static const X2CErrorSite _216 = {.file = "../../lib/time.x",.function = "_malformed",.line = 568,.runtime = 1};
+      x2c_error_raise_n(& _216, 28682226919752, 3, Symbol_var(34096809266140), _139, Symbol_var(1218550748), _140, Symbol_var(1019648360), _141);
       __builtin_unreachable();
     }
 
@@ -1110,498 +1158,505 @@ int RenderPath_enter(RenderPath *, const void *);
 
 String Var_pointer_string(Var);
 
-static inline String __0(Var _51){
-  RenderPath _52;
-  if(! RenderPath_enter(& _52, Var_pointer(_51))) return Var_pointer_string(_51);
+static inline String __0(Var _52){
+  RenderPath _53;
+  if(! RenderPath_enter(& _53, Var_pointer(_52))) return Var_pointer_string(_52);
   {
-    __36 _139 ={
+    __38 _147 ={
       0
     }
     ;
-    _139._134 =(const void *) & _52;
-    X2CCleanup _137 ={
-      .fn = __37, .env = & _139
+    _147._142 =(const void *) & _53;
+    X2CCleanup _145 ={
+      .fn = __39, .env = & _147
     }
     ;
-    x2c_cleanup_push(& _137);
+    x2c_cleanup_push(& _145);
     {
       {
-        String _138 = DateTime_str(Var_datetime(_51));
+        String _146 = DateTime_str(Var_datetime(_52));
         {
-          x2c_cleanup_leave(& _137);
-          return _138;
+          x2c_cleanup_leave(& _145);
+          return _146;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _137);
+    x2c_cleanup_leave(& _145);
   }
 
 }
 
-static inline String __1(Var _53){
-  RenderPath _54;
-  if(! RenderPath_enter(& _54, Var_pointer(_53))) return Var_pointer_string(_53);
+static inline String __1(Var _54){
+  RenderPath _55;
+  if(! RenderPath_enter(& _55, Var_pointer(_54))) return Var_pointer_string(_54);
   {
-    __38 _145 ={
+    __40 _153 ={
       0
     }
     ;
-    _145._140 =(const void *) & _54;
-    X2CCleanup _143 ={
-      .fn = __39, .env = & _145
+    _153._148 =(const void *) & _55;
+    X2CCleanup _151 ={
+      .fn = __41, .env = & _153
     }
     ;
-    x2c_cleanup_push(& _143);
+    x2c_cleanup_push(& _151);
     {
       {
-        String _144 = DateTime_repr(Var_datetime(_53));
+        String _152 = DateTime_repr(Var_datetime(_54));
         {
-          x2c_cleanup_leave(& _143);
-          return _144;
+          x2c_cleanup_leave(& _151);
+          return _152;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _143);
+    x2c_cleanup_leave(& _151);
   }
 
 }
 
 Buffer Var_write_pointer_repr(Var, Buffer);
 
-static inline Buffer __2(Var _55, Buffer _56){
-  RenderPath _57;
-  if(! RenderPath_enter(& _57, Var_pointer(_55))) return Var_write_pointer_repr(_55, _56);
+static inline Buffer __2(Var _56, Buffer _57){
+  RenderPath _58;
+  if(! RenderPath_enter(& _58, Var_pointer(_56))) return Var_write_pointer_repr(_56, _57);
   {
-    __40 _151 ={
+    __42 _159 ={
       0
     }
     ;
-    _151._146 =(const void *) & _57;
-    X2CCleanup _149 ={
-      .fn = __41, .env = & _151
+    _159._154 =(const void *) & _58;
+    X2CCleanup _157 ={
+      .fn = __43, .env = & _159
     }
     ;
-    x2c_cleanup_push(& _149);
+    x2c_cleanup_push(& _157);
     {
       {
-        Buffer _150 = DateTime_write_str(Var_datetime(_55), _56);
+        Buffer _158 = DateTime_write_str(Var_datetime(_56), _57);
         {
-          x2c_cleanup_leave(& _149);
-          return _150;
+          x2c_cleanup_leave(& _157);
+          return _158;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _149);
+    x2c_cleanup_leave(& _157);
   }
 
 }
 
-static inline Buffer __3(Var _58, Buffer _59){
-  RenderPath _60;
-  if(! RenderPath_enter(& _60, Var_pointer(_58))) return Var_write_pointer_repr(_58, _59);
+static inline Buffer __3(Var _59, Buffer _60){
+  RenderPath _61;
+  if(! RenderPath_enter(& _61, Var_pointer(_59))) return Var_write_pointer_repr(_59, _60);
   {
-    __42 _157 ={
+    __44 _165 ={
       0
     }
     ;
-    _157._152 =(const void *) & _60;
-    X2CCleanup _155 ={
-      .fn = __43, .env = & _157
+    _165._160 =(const void *) & _61;
+    X2CCleanup _163 ={
+      .fn = __45, .env = & _165
     }
     ;
-    x2c_cleanup_push(& _155);
+    x2c_cleanup_push(& _163);
     {
       {
-        Buffer _156 = DateTime_write_repr(Var_datetime(_58), _59);
+        Buffer _164 = DateTime_write_repr(Var_datetime(_59), _60);
         {
-          x2c_cleanup_leave(& _155);
-          return _156;
+          x2c_cleanup_leave(& _163);
+          return _164;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _155);
+    x2c_cleanup_leave(& _163);
   }
 
 }
 
-static inline unsigned __4(Var _61){
-  return DateTime_hash(Var_datetime(_61));
+static inline unsigned __4(Var _62){
+  return DateTime_hash(Var_datetime(_62));
 }
 
-static inline int __5(Var _62, Var _63){
-  return DateTime_equal(Var_datetime(_62), Var_datetime(_63));
+static inline int __5(Var _63, Var _64){
+  return DateTime_equal(Var_datetime(_63), Var_datetime(_64));
 }
 
-static inline String __7(Var _64){
-  RenderPath _65;
-  if(! RenderPath_enter(& _65, Var_pointer(_64))) return Var_pointer_string(_64);
+static inline String __7(Var _65){
+  RenderPath _66;
+  if(! RenderPath_enter(& _66, Var_pointer(_65))) return Var_pointer_string(_65);
   {
-    __44 _163 ={
+    __46 _171 ={
       0
     }
     ;
-    _163._158 =(const void *) & _65;
-    X2CCleanup _161 ={
-      .fn = __45, .env = & _163
+    _171._166 =(const void *) & _66;
+    X2CCleanup _169 ={
+      .fn = __47, .env = & _171
     }
     ;
-    x2c_cleanup_push(& _161);
+    x2c_cleanup_push(& _169);
     {
       {
-        String _162 = Duration_str(Var_duration(_64));
+        String _170 = Duration_str(Var_duration(_65));
         {
-          x2c_cleanup_leave(& _161);
-          return _162;
+          x2c_cleanup_leave(& _169);
+          return _170;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _161);
+    x2c_cleanup_leave(& _169);
   }
 
 }
 
-static inline String __8(Var _66){
-  RenderPath _67;
-  if(! RenderPath_enter(& _67, Var_pointer(_66))) return Var_pointer_string(_66);
+static inline String __8(Var _67){
+  RenderPath _68;
+  if(! RenderPath_enter(& _68, Var_pointer(_67))) return Var_pointer_string(_67);
   {
-    __46 _169 ={
+    __48 _177 ={
       0
     }
     ;
-    _169._164 =(const void *) & _67;
-    X2CCleanup _167 ={
-      .fn = __47, .env = & _169
+    _177._172 =(const void *) & _68;
+    X2CCleanup _175 ={
+      .fn = __49, .env = & _177
     }
     ;
-    x2c_cleanup_push(& _167);
+    x2c_cleanup_push(& _175);
     {
       {
-        String _168 = Duration_repr(Var_duration(_66));
+        String _176 = Duration_repr(Var_duration(_67));
         {
-          x2c_cleanup_leave(& _167);
-          return _168;
+          x2c_cleanup_leave(& _175);
+          return _176;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _167);
+    x2c_cleanup_leave(& _175);
   }
 
 }
 
-static inline Buffer __9(Var _68, Buffer _69){
-  RenderPath _70;
-  if(! RenderPath_enter(& _70, Var_pointer(_68))) return Var_write_pointer_repr(_68, _69);
+static inline Buffer __9(Var _69, Buffer _70){
+  RenderPath _71;
+  if(! RenderPath_enter(& _71, Var_pointer(_69))) return Var_write_pointer_repr(_69, _70);
   {
-    __48 _175 ={
+    __50 _183 ={
       0
     }
     ;
-    _175._170 =(const void *) & _70;
-    X2CCleanup _173 ={
-      .fn = __49, .env = & _175
+    _183._178 =(const void *) & _71;
+    X2CCleanup _181 ={
+      .fn = __51, .env = & _183
     }
     ;
-    x2c_cleanup_push(& _173);
+    x2c_cleanup_push(& _181);
     {
       {
-        Buffer _174 = Duration_write_str(Var_duration(_68), _69);
+        Buffer _182 = Duration_write_str(Var_duration(_69), _70);
         {
-          x2c_cleanup_leave(& _173);
-          return _174;
+          x2c_cleanup_leave(& _181);
+          return _182;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _173);
+    x2c_cleanup_leave(& _181);
   }
 
 }
 
-static inline Buffer __10(Var _71, Buffer _72){
-  RenderPath _73;
-  if(! RenderPath_enter(& _73, Var_pointer(_71))) return Var_write_pointer_repr(_71, _72);
+static inline Buffer __10(Var _72, Buffer _73){
+  RenderPath _74;
+  if(! RenderPath_enter(& _74, Var_pointer(_72))) return Var_write_pointer_repr(_72, _73);
   {
-    __50 _181 ={
+    __52 _189 ={
       0
     }
     ;
-    _181._176 =(const void *) & _73;
-    X2CCleanup _179 ={
-      .fn = __51, .env = & _181
+    _189._184 =(const void *) & _74;
+    X2CCleanup _187 ={
+      .fn = __53, .env = & _189
     }
     ;
-    x2c_cleanup_push(& _179);
+    x2c_cleanup_push(& _187);
     {
       {
-        Buffer _180 = Duration_write_repr(Var_duration(_71), _72);
+        Buffer _188 = Duration_write_repr(Var_duration(_72), _73);
         {
-          x2c_cleanup_leave(& _179);
-          return _180;
+          x2c_cleanup_leave(& _187);
+          return _188;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _179);
+    x2c_cleanup_leave(& _187);
   }
 
 }
 
-static inline unsigned __11(Var _74){
-  return Duration_hash(Var_duration(_74));
+static inline unsigned __11(Var _75){
+  return Duration_hash(Var_duration(_75));
 }
 
-static inline int __12(Var _75, Var _76){
-  return Duration_equal(Var_duration(_75), Var_duration(_76));
+static inline int __12(Var _76, Var _77){
+  return Duration_equal(Var_duration(_76), Var_duration(_77));
 }
 
-static inline int __13(Var _77, Var _78){
-  return Duration_compare(Var_duration(_77), Var_duration(_78));
+static inline int __13(Var _78, Var _79){
+  return Duration_compare(Var_duration(_78), Var_duration(_79));
 }
 
-static inline Var __14(Var _79, Var _80){
-  return Duration_var(Duration_add(Var_duration(_79), Var_duration(_80)));
+static inline Var __14(Var _80, Var _81){
+  return Duration_var(Duration_add(Var_duration(_80), Var_duration(_81)));
 }
 
-static inline Var __15(Var _81, Var _82){
-  return Duration_var(Duration_sub(Var_duration(_81), Var_duration(_82)));
+static inline Var __15(Var _82, Var _83){
+  return Duration_var(Duration_sub(Var_duration(_82), Var_duration(_83)));
 }
 
-static inline Var __16(Var _83){
-  return Duration_var(Duration_neg(Var_duration(_83)));
+static inline Var __16(Var _84){
+  return Duration_var(Duration_neg(Var_duration(_84)));
 }
 
-static inline String __18(Var _84){
-  RenderPath _85;
-  if(! RenderPath_enter(& _85, Var_pointer(_84))) return Var_pointer_string(_84);
+static inline String __18(Var _85){
+  RenderPath _86;
+  if(! RenderPath_enter(& _86, Var_pointer(_85))) return Var_pointer_string(_85);
   {
-    __52 _187 ={
+    __54 _195 ={
       0
     }
     ;
-    _187._182 =(const void *) & _85;
-    X2CCleanup _185 ={
-      .fn = __53, .env = & _187
+    _195._190 =(const void *) & _86;
+    X2CCleanup _193 ={
+      .fn = __55, .env = & _195
     }
     ;
-    x2c_cleanup_push(& _185);
+    x2c_cleanup_push(& _193);
     {
       {
-        String _186 = Time_str(Var_time(_84));
+        String _194 = Time_str(Var_time(_85));
         {
-          x2c_cleanup_leave(& _185);
-          return _186;
+          x2c_cleanup_leave(& _193);
+          return _194;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _185);
+    x2c_cleanup_leave(& _193);
   }
 
 }
 
-static inline String __19(Var _86){
-  RenderPath _87;
-  if(! RenderPath_enter(& _87, Var_pointer(_86))) return Var_pointer_string(_86);
+static inline String __19(Var _87){
+  RenderPath _88;
+  if(! RenderPath_enter(& _88, Var_pointer(_87))) return Var_pointer_string(_87);
   {
-    __54 _193 ={
+    __56 _201 ={
       0
     }
     ;
-    _193._188 =(const void *) & _87;
-    X2CCleanup _191 ={
-      .fn = __55, .env = & _193
+    _201._196 =(const void *) & _88;
+    X2CCleanup _199 ={
+      .fn = __57, .env = & _201
     }
     ;
-    x2c_cleanup_push(& _191);
+    x2c_cleanup_push(& _199);
     {
       {
-        String _192 = Time_repr(Var_time(_86));
+        String _200 = Time_repr(Var_time(_87));
         {
-          x2c_cleanup_leave(& _191);
-          return _192;
+          x2c_cleanup_leave(& _199);
+          return _200;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _191);
+    x2c_cleanup_leave(& _199);
   }
 
 }
 
-static inline Buffer __20(Var _88, Buffer _89){
-  RenderPath _90;
-  if(! RenderPath_enter(& _90, Var_pointer(_88))) return Var_write_pointer_repr(_88, _89);
+static inline Buffer __20(Var _89, Buffer _90){
+  RenderPath _91;
+  if(! RenderPath_enter(& _91, Var_pointer(_89))) return Var_write_pointer_repr(_89, _90);
   {
-    __56 _199 ={
+    __58 _207 ={
       0
     }
     ;
-    _199._194 =(const void *) & _90;
-    X2CCleanup _197 ={
-      .fn = __57, .env = & _199
+    _207._202 =(const void *) & _91;
+    X2CCleanup _205 ={
+      .fn = __59, .env = & _207
     }
     ;
-    x2c_cleanup_push(& _197);
+    x2c_cleanup_push(& _205);
     {
       {
-        Buffer _198 = Time_write_str(Var_time(_88), _89);
+        Buffer _206 = Time_write_str(Var_time(_89), _90);
         {
-          x2c_cleanup_leave(& _197);
-          return _198;
+          x2c_cleanup_leave(& _205);
+          return _206;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _197);
+    x2c_cleanup_leave(& _205);
   }
 
 }
 
-static inline Buffer __21(Var _91, Buffer _92){
-  RenderPath _93;
-  if(! RenderPath_enter(& _93, Var_pointer(_91))) return Var_write_pointer_repr(_91, _92);
+static inline Buffer __21(Var _92, Buffer _93){
+  RenderPath _94;
+  if(! RenderPath_enter(& _94, Var_pointer(_92))) return Var_write_pointer_repr(_92, _93);
   {
-    __58 _205 ={
+    __60 _213 ={
       0
     }
     ;
-    _205._200 =(const void *) & _93;
-    X2CCleanup _203 ={
-      .fn = __59, .env = & _205
+    _213._208 =(const void *) & _94;
+    X2CCleanup _211 ={
+      .fn = __61, .env = & _213
     }
     ;
-    x2c_cleanup_push(& _203);
+    x2c_cleanup_push(& _211);
     {
       {
-        Buffer _204 = Time_write_repr(Var_time(_91), _92);
+        Buffer _212 = Time_write_repr(Var_time(_92), _93);
         {
-          x2c_cleanup_leave(& _203);
-          return _204;
+          x2c_cleanup_leave(& _211);
+          return _212;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _203);
+    x2c_cleanup_leave(& _211);
   }
 
 }
 
-static inline unsigned __22(Var _94){
-  return Time_hash(Var_time(_94));
+static inline unsigned __22(Var _95){
+  return Time_hash(Var_time(_95));
 }
 
-static inline int __23(Var _95, Var _96){
-  return Time_equal(Var_time(_95), Var_time(_96));
+static inline int __23(Var _96, Var _97){
+  return Time_equal(Var_time(_96), Var_time(_97));
 }
 
-static inline int __24(Var _97, Var _98){
-  return Time_compare(Var_time(_97), Var_time(_98));
+static inline int __24(Var _98, Var _99){
+  return Time_compare(Var_time(_98), Var_time(_99));
 }
 
 void Buffer_cleanup(Buffer);
 
-static void __27(void * _101){
-  __26 * _100 =(__26 *) _101;
-  Buffer_cleanup((*(Buffer *) _100->_99));
+static void __27(void * _102){
+  __26 * _101 =(__26 *) _102;
+  Buffer_cleanup((*(Buffer *) _101->_100));
 }
 
-static void __29(void * _107){
-  __28 * _106 =(__28 *) _107;
-  Buffer_cleanup((*(Buffer *) _106->_105));
+static void __29(void * _108){
+  __28 * _107 =(__28 *) _108;
+  Buffer_cleanup((*(Buffer *) _107->_106));
 }
 
-static void __31(void * _113){
-  __30 * _112 =(__30 *) _113;
-  Buffer_cleanup((*(Buffer *) _112->_111));
+static void __31(void * _114){
+  __30 * _113 =(__30 *) _114;
+  Buffer_cleanup((*(Buffer *) _113->_112));
 }
 
-static void __33(void * _119){
-  __32 * _118 =(__32 *) _119;
-  Buffer_cleanup((*(const Buffer *) _118->_117));
+static void __33(void * _120){
+  __32 * _119 =(__32 *) _120;
+  Buffer_cleanup((*(const Buffer *) _119->_118));
 }
 
-static void __35(void * _125){
-  __34 * _124 =(__34 *) _125;
-  Buffer_cleanup((*(const Buffer *) _124->_123));
+static void __35(void * _126){
+  __34 * _125 =(__34 *) _126;
+  Buffer_cleanup((*(const Buffer *) _125->_124));
+}
+
+void Block_cleanup(Block);
+
+static void __37(void * _134){
+  __36 * _133 =(__36 *) _134;
+  Block_cleanup((*(const Block *) _133->_132));
 }
 
 void RenderPath_leave(RenderPath *);
 
-static void __37(void * _136){
-  __36 * _135 =(__36 *) _136;
-  RenderPath_leave(&(*(RenderPath *) _135->_134));
+static void __39(void * _144){
+  __38 * _143 =(__38 *) _144;
+  RenderPath_leave(&(*(RenderPath *) _143->_142));
 }
 
-static void __39(void * _142){
-  __38 * _141 =(__38 *) _142;
-  RenderPath_leave(&(*(RenderPath *) _141->_140));
+static void __41(void * _150){
+  __40 * _149 =(__40 *) _150;
+  RenderPath_leave(&(*(RenderPath *) _149->_148));
 }
 
-static void __41(void * _148){
-  __40 * _147 =(__40 *) _148;
-  RenderPath_leave(&(*(RenderPath *) _147->_146));
+static void __43(void * _156){
+  __42 * _155 =(__42 *) _156;
+  RenderPath_leave(&(*(RenderPath *) _155->_154));
 }
 
-static void __43(void * _154){
-  __42 * _153 =(__42 *) _154;
-  RenderPath_leave(&(*(RenderPath *) _153->_152));
+static void __45(void * _162){
+  __44 * _161 =(__44 *) _162;
+  RenderPath_leave(&(*(RenderPath *) _161->_160));
 }
 
-static void __45(void * _160){
-  __44 * _159 =(__44 *) _160;
-  RenderPath_leave(&(*(RenderPath *) _159->_158));
+static void __47(void * _168){
+  __46 * _167 =(__46 *) _168;
+  RenderPath_leave(&(*(RenderPath *) _167->_166));
 }
 
-static void __47(void * _166){
-  __46 * _165 =(__46 *) _166;
-  RenderPath_leave(&(*(RenderPath *) _165->_164));
+static void __49(void * _174){
+  __48 * _173 =(__48 *) _174;
+  RenderPath_leave(&(*(RenderPath *) _173->_172));
 }
 
-static void __49(void * _172){
-  __48 * _171 =(__48 *) _172;
-  RenderPath_leave(&(*(RenderPath *) _171->_170));
+static void __51(void * _180){
+  __50 * _179 =(__50 *) _180;
+  RenderPath_leave(&(*(RenderPath *) _179->_178));
 }
 
-static void __51(void * _178){
-  __50 * _177 =(__50 *) _178;
-  RenderPath_leave(&(*(RenderPath *) _177->_176));
+static void __53(void * _186){
+  __52 * _185 =(__52 *) _186;
+  RenderPath_leave(&(*(RenderPath *) _185->_184));
 }
 
-static void __53(void * _184){
-  __52 * _183 =(__52 *) _184;
-  RenderPath_leave(&(*(RenderPath *) _183->_182));
+static void __55(void * _192){
+  __54 * _191 =(__54 *) _192;
+  RenderPath_leave(&(*(RenderPath *) _191->_190));
 }
 
-static void __55(void * _190){
-  __54 * _189 =(__54 *) _190;
-  RenderPath_leave(&(*(RenderPath *) _189->_188));
+static void __57(void * _198){
+  __56 * _197 =(__56 *) _198;
+  RenderPath_leave(&(*(RenderPath *) _197->_196));
 }
 
-static void __57(void * _196){
-  __56 * _195 =(__56 *) _196;
-  RenderPath_leave(&(*(RenderPath *) _195->_194));
+static void __59(void * _204){
+  __58 * _203 =(__58 *) _204;
+  RenderPath_leave(&(*(RenderPath *) _203->_202));
 }
 
-static void __59(void * _202){
-  __58 * _201 =(__58 *) _202;
-  RenderPath_leave(&(*(RenderPath *) _201->_200));
+static void __61(void * _210){
+  __60 * _209 =(__60 *) _210;
+  RenderPath_leave(&(*(RenderPath *) _209->_208));
 }
 

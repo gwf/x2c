@@ -90,84 +90,133 @@ static Var int_var(int);
 long long Var_signed_from_bits(unsigned long long, int);
 
 static inline char ArrayChar_updateindex(ArrayChar _183, int _184, Symbol _185, char _186){
-  char * _1579 =((char *) _183 -> bytes) + _184, _1580 = _186;
-  Symbol _1581 = _185;
-  int _1582 = sizeof(char) > sizeof(int) ? 64 : 32;
-  unsigned long long _1583 = _1582 == 64 ? ~ 0ull : 0xFFFFFFFFull, _1584;
-  if((_1581 == 15481 || _1581 == 15997) &&((unsigned long long) _1580 >=(unsigned) _1582)){
-    long long _1585 = _1580;
+  char * _1566 =((char *) _183 -> bytes) + _184, _1567 = _186;
+  unsigned long long _1568;
+  Symbol _1569 = _185;
+  int _1570 = sizeof(char) > sizeof(int) ? 64 : 32;
+  unsigned long long _1571 = _1570 == 64 ? ~ 0ull : 0xFFFFFFFFull;
+  if((_1569 == 15481 || _1569 == 15997) &&((unsigned long long) _1567 >=(unsigned) _1570)){
+    long long _1572 = _1567;
     {
-      Var _1922 = Symbol_var(_1581);
-      Var _1923 = Var_box_long_long(_1585);
+      Var _1909 = Symbol_var(_1569);
+      Var _1910 = Var_box_long_long(_1572);
       {
-        static const X2CErrorSite _2198 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 62,.runtime = 1};
-        x2c_error_raise_n(& _2198, 4477476686248, 3, Symbol_var(992), _1922, Symbol_var(7318440), _1923, Symbol_var(48833808), int_var(_1582));
+        static const X2CErrorSite _2289 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 62,.runtime = 1};
+        x2c_error_raise_n(& _2289, 4477476686248, 3, Symbol_var(992), _1909, Symbol_var(7318440), _1910, Symbol_var(48833808), int_var(_1570));
         __builtin_unreachable();
       }
 
     }
 
   }
-  Symbol _1586 = _1581;
-  unsigned long long _1587 =(unsigned long long) _1579[0] & _1583, _1588 =(unsigned long long) _1580 & _1583;
-  int _1589 = _1582, _1590 = sizeof(char) >= sizeof(int) &&(char) - 1 > 0;
-  unsigned long long _1591 = _1589 < 64 ?(1ull << _1589) - 1 : ~ 0ull;
-  switch(_1586){
-    case 56 : _1584 = _1587 + _1588;
+  Symbol _1573 = _1569;
+  unsigned long long _1574 =(unsigned long long) _1566[0] & _1571, _1575 =(unsigned long long) _1567 & _1571;
+  int _1576 = _1570, _1577 = sizeof(char) >= sizeof(int) &&(char) - 1 > 0;
+  unsigned long long _1578 = _1576 < 64 ?(1ull << _1576) - 1 : ~ 0ull;
+  switch(_1573){
+    case 56 : _1568 = _1574 + _1575;
     break;
-    case 62 : _1584 = _1587 - _1588;
+    case 62 : _1568 = _1574 - _1575;
     break;
-    case 54 : _1584 = _1587 * _1588;
+    case 54 : _1568 = _1574 * _1575;
     break;
-    case 77 : _1584 = _1587 & _1588;
+    case 77 : _1568 = _1574 & _1575;
     break;
-    case 249 : _1584 = _1587 | _1588;
+    case 249 : _1568 = _1574 | _1575;
     break;
-    case 189 : _1584 = _1587 ^ _1588;
+    case 189 : _1568 = _1574 ^ _1575;
     break;
-    case 95 : case 75 : if(! _1588){
-      static const X2CErrorSite _2199 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 62,.runtime = 1};
-      x2c_error_raise_n(& _2199, 295748381854, 1, Symbol_var(992), Symbol_var(_1586));
+    case 95 : case 75 : if(! _1575){
+      static const X2CErrorSite _2290 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 62,.runtime = 1};
+      x2c_error_raise_n(& _2290, 295748381854, 1, Symbol_var(992), Symbol_var(_1573));
       __builtin_unreachable();
     }
-    if(_1590) _1584 = _1586 == 95 ? _1587 / _1588 : _1587 % _1588;
+    if(_1577) _1568 = _1573 == 95 ? _1574 / _1575 : _1574 % _1575;
     else{
-      long long _1592 = Var_signed_from_bits(_1587, _1589);
-      long long _1593 = Var_signed_from_bits(_1588, _1589);
-      unsigned long long _1594 = 1ull <<(_1589 - 1);
-      if(_1587 == _1594 && _1588 == _1591) _1584 = _1586 == 95 ? _1594 : 0;
-      else _1584 = _1586 == 95 ?(unsigned long long)(_1592 / _1593) :(unsigned long long)(_1592 % _1593);
+      long long _1579 = Var_signed_from_bits(_1574, _1576);
+      long long _1580 = Var_signed_from_bits(_1575, _1576);
+      unsigned long long _1581 = 1ull <<(_1576 - 1);
+      if(_1574 == _1581 && _1575 == _1578) _1568 = _1573 == 95 ? _1581 : 0;
+      else _1568 = _1573 == 95 ?(unsigned long long)(_1579 / _1580) :(unsigned long long)(_1579 % _1580);
     }
     break;
-    case 15481 : _1584 = _1587 << _1588;
+    case 15481 : _1568 = _1574 << _1575;
     break;
-    case 15997 : _1584 = _1587 >> _1588;
-    if(! _1590 && _1588 &&(_1587 &(1ull <<(_1589 - 1)))) _1584 |= _1591 <<(_1589 - _1588);
+    case 15997 : _1568 = _1574 >> _1575;
+    if(! _1577 && _1575 &&(_1574 &(1ull <<(_1576 - 1)))) _1568 |= _1578 <<(_1576 - _1575);
     break;
     default:{
-      static const X2CErrorSite _2200 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 62,.runtime = 1};
-      x2c_error_raise_n(& _2200, 136641504, 1, Symbol_var(992), Symbol_var(_1586));
+      static const X2CErrorSite _2291 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_updateindex",.line = 62,.runtime = 1};
+      x2c_error_raise_n(& _2291, 136641504, 1, Symbol_var(992), Symbol_var(_1573));
       __builtin_unreachable();
     }
 
   }
-  _1584 &= _1591;
-  return _1579[0] =(char) _1584;
+  _1568 &= _1578;
+  return _1566[0] =(char) _1568;
 }
 
 static inline char ArrayChar_postfixindex(ArrayChar _187, int _188, Symbol _189){
   char _190 = ArrayChar_getindex(_187, _188);
   if(_189 == 1848)({
-    ArrayChar _1924 = _187;  int _1925 = _188;  Symbol _1926 = 56;  int _1927 = 1;  ArrayChar_updateindex(_1924, _1925, _1926, _1927);
+    Block _1913 =(Block) _187;  int _1914 = _188;  int _1912 = 1;  char * _1911 =((char *) _1913 -> bytes) + _1914; ({
+      unsigned long long _1915;  int _1916 = 8 *(0 ? sizeof(_1911[0] + 0) : sizeof(_1911[0] + _1912));  Symbol _1917 = 56;  int _1918 = _1916;  unsigned long long _1919 = _1918 == 64 ? ~ 0ull : 0xFFFFFFFFull;  if((_1917 == 15481 || _1917 == 15997) &&((unsigned long long) _1912 >=(unsigned) _1918)){
+        long long _1920 = _1912; {
+          Var _1930 = Symbol_var(_1917);  Var _1931 = Var_box_long_long(_1920); {
+            static const X2CErrorSite _2292 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_postfixindex",.line = 62,.runtime = 1};  x2c_error_raise_n(& _2292, 4477476686248, 3, Symbol_var(992), _1930, Symbol_var(7318440), _1931, Symbol_var(48833808), int_var(_1918));  __builtin_unreachable();
+          }
+
+        }
+
+      }
+      Symbol _1921 = _1917;  unsigned long long _1922 =(unsigned long long) _1911[0] & _1919, _1923 =(unsigned long long) _1912 & _1919;  int _1924 = _1918, _1925 = ! 0 &&(char) 0 +(int) 0 - 1 > 0;  unsigned long long _1926 = _1924 < 64 ?(1ull << _1924) - 1 : ~ 0ull;  switch(_1921){
+        case 56 : _1915 = _1922 + _1923;  break;  case 62 : _1915 = _1922 - _1923;  break;  case 54 : _1915 = _1922 * _1923;  break;  case 77 : _1915 = _1922 & _1923;  break;  case 249 : _1915 = _1922 | _1923;  break;  case 189 : _1915 = _1922 ^ _1923;  break;  case 95 : case 75 : if(! _1923){
+          static const X2CErrorSite _2293 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_postfixindex",.line = 62,.runtime = 1};  x2c_error_raise_n(& _2293, 295748381854, 1, Symbol_var(992), Symbol_var(_1921));  __builtin_unreachable();
+        }
+        if(_1925) _1915 = _1921 == 95 ? _1922 / _1923 : _1922 % _1923;  else{
+          long long _1927 = Var_signed_from_bits(_1922, _1924);  long long _1928 = Var_signed_from_bits(_1923, _1924);  unsigned long long _1929 = 1ull <<(_1924 - 1);  if(_1922 == _1929 && _1923 == _1926) _1915 = _1921 == 95 ? _1929 : 0;  else _1915 = _1921 == 95 ?(unsigned long long)(_1927 / _1928) :(unsigned long long)(_1927 % _1928);
+        }
+        break;  case 15481 : _1915 = _1922 << _1923;  break;  case 15997 : _1915 = _1922 >> _1923;  if(! _1925 && _1923 &&(_1922 &(1ull <<(_1924 - 1)))) _1915 |= _1926 <<(_1924 - _1923);  break;  default:{
+          static const X2CErrorSite _2294 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_postfixindex",.line = 62,.runtime = 1};  x2c_error_raise_n(& _2294, 136641504, 1, Symbol_var(992), Symbol_var(_1921));  __builtin_unreachable();
+        }
+
+      }
+      _1915 &= _1926;  _1911[0] =(char) _1915;
+    }
+    );
   }
   );
   else if(_189 == 2046)({
-    ArrayChar _1928 = _187;  int _1929 = _188;  Symbol _1930 = 62;  int _1931 = 1;  ArrayChar_updateindex(_1928, _1929, _1930, _1931);
+    Block _1934 =(Block) _187;  int _1935 = _188;  int _1933 = 1;  char * _1932 =((char *) _1934 -> bytes) + _1935; ({
+      unsigned long long _1936;  int _1937 = 8 *(0 ? sizeof(_1932[0] + 0) : sizeof(_1932[0] + _1933));  Symbol _1938 = 62;  int _1939 = _1937;  unsigned long long _1940 = _1939 == 64 ? ~ 0ull : 0xFFFFFFFFull;  if((_1938 == 15481 || _1938 == 15997) &&((unsigned long long) _1933 >=(unsigned) _1939)){
+        long long _1941 = _1933; {
+          Var _1951 = Symbol_var(_1938);  Var _1952 = Var_box_long_long(_1941); {
+            static const X2CErrorSite _2295 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_postfixindex",.line = 62,.runtime = 1};  x2c_error_raise_n(& _2295, 4477476686248, 3, Symbol_var(992), _1951, Symbol_var(7318440), _1952, Symbol_var(48833808), int_var(_1939));  __builtin_unreachable();
+          }
+
+        }
+
+      }
+      Symbol _1942 = _1938;  unsigned long long _1943 =(unsigned long long) _1932[0] & _1940, _1944 =(unsigned long long) _1933 & _1940;  int _1945 = _1939, _1946 = ! 0 &&(char) 0 +(int) 0 - 1 > 0;  unsigned long long _1947 = _1945 < 64 ?(1ull << _1945) - 1 : ~ 0ull;  switch(_1942){
+        case 56 : _1936 = _1943 + _1944;  break;  case 62 : _1936 = _1943 - _1944;  break;  case 54 : _1936 = _1943 * _1944;  break;  case 77 : _1936 = _1943 & _1944;  break;  case 249 : _1936 = _1943 | _1944;  break;  case 189 : _1936 = _1943 ^ _1944;  break;  case 95 : case 75 : if(! _1944){
+          static const X2CErrorSite _2296 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_postfixindex",.line = 62,.runtime = 1};  x2c_error_raise_n(& _2296, 295748381854, 1, Symbol_var(992), Symbol_var(_1942));  __builtin_unreachable();
+        }
+        if(_1946) _1936 = _1942 == 95 ? _1943 / _1944 : _1943 % _1944;  else{
+          long long _1948 = Var_signed_from_bits(_1943, _1945);  long long _1949 = Var_signed_from_bits(_1944, _1945);  unsigned long long _1950 = 1ull <<(_1945 - 1);  if(_1943 == _1950 && _1944 == _1947) _1936 = _1942 == 95 ? _1950 : 0;  else _1936 = _1942 == 95 ?(unsigned long long)(_1948 / _1949) :(unsigned long long)(_1948 % _1949);
+        }
+        break;  case 15481 : _1936 = _1943 << _1944;  break;  case 15997 : _1936 = _1943 >> _1944;  if(! _1946 && _1944 &&(_1943 &(1ull <<(_1945 - 1)))) _1936 |= _1947 <<(_1945 - _1944);  break;  default:{
+          static const X2CErrorSite _2297 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_postfixindex",.line = 62,.runtime = 1};  x2c_error_raise_n(& _2297, 136641504, 1, Symbol_var(992), Symbol_var(_1942));  __builtin_unreachable();
+        }
+
+      }
+      _1936 &= _1947;  _1932[0] =(char) _1936;
+    }
+    );
   }
   );
   else{
-    static const X2CErrorSite _2201 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_postfixindex",.line = 62,.runtime = 1};
-    x2c_error_raise_n(& _2201, 136641504, 1, Symbol_var(992), Symbol_var(_189));
+    static const X2CErrorSite _2298 = {.file = "../../lib/typed-array.x",.function = "ArrayChar_postfixindex",.line = 62,.runtime = 1};
+    x2c_error_raise_n(& _2298, 136641504, 1, Symbol_var(992), Symbol_var(_189));
     __builtin_unreachable();
   }
   return _190;
@@ -195,958 +244,1057 @@ ArrayChar Array_arraychar(Array _203);
 
 void ArrayChar_free(ArrayChar);
 
-Iter ArrayChar_iter(ArrayChar _220, Iter _221);
+Iter ArrayChar_iter(ArrayChar _218, Iter _219);
 
-Var ArrayChar_find(ArrayChar _222, Func _223);
+Var ArrayChar_find(ArrayChar _220, Func _221);
 
 ArrayShort ArrayShort_new(void);
 
-int ArrayShort_try_next(ArrayShort _306, int * _307, short * _308);
+int ArrayShort_try_next(ArrayShort _304, int * _305, short * _306);
 
-short ArrayShort_push(ArrayShort _309, short _310);
+short ArrayShort_push(ArrayShort _307, short _308);
 
-int ArrayShort_try_take_last(ArrayShort _311, short * _312);
+int ArrayShort_try_take_last(ArrayShort _309, short * _310);
 
-short ArrayShort_take_last(ArrayShort _313);
+short ArrayShort_take_last(ArrayShort _311);
 
-short ArrayShort_shift(ArrayShort _315);
+short ArrayShort_shift(ArrayShort _313);
 
-short ArrayShort_unshift(ArrayShort _317, short _318);
+short ArrayShort_unshift(ArrayShort _315, short _316);
 
-short ArrayShort_insert(ArrayShort _319, int _320, short _321);
+short ArrayShort_insert(ArrayShort _317, int _318, short _319);
 
-short ArrayShort_remove(ArrayShort _322, int _323);
+short ArrayShort_remove(ArrayShort _320, int _321);
 
-ArrayShort ArrayShort_copy(ArrayShort _325);
+ArrayShort ArrayShort_copy(ArrayShort _323);
 
-ArrayShort ArrayShort_getslice(ArrayShort _326, int _327, int _328, int _329);
+ArrayShort ArrayShort_getslice(ArrayShort _324, int _325, int _326, int _327);
 
-ArrayShort ArrayShort_setslice(ArrayShort _330, int _331, int _332, ArrayShort _333);
+ArrayShort ArrayShort_setslice(ArrayShort _328, int _329, int _330, ArrayShort _331);
 
-ArrayShort ArrayShort_remslice(ArrayShort _334, int _335, int _336);
+ArrayShort ArrayShort_remslice(ArrayShort _332, int _333, int _334);
 
-ArrayShort ArrayShort_splice(ArrayShort _337, int _338, int _339, ArrayShort _340);
+ArrayShort ArrayShort_splice(ArrayShort _335, int _336, int _337, ArrayShort _338);
 
-ArrayShort ArrayShort_concat(ArrayShort _341, ArrayShort _342);
+ArrayShort ArrayShort_concat(ArrayShort _339, ArrayShort _340);
 
-ArrayShort ArrayShort_reverse(ArrayShort _343);
+ArrayShort ArrayShort_reverse(ArrayShort _341);
 
-int ArrayShort_try_get(ArrayShort _344, int _345, short * _346);
+int ArrayShort_try_get(ArrayShort _342, int _343, short * _344);
 
-static inline short ArrayShort_getindex(ArrayShort _347, int _348){
-  return((short *) _347 -> bytes)[_348];
+static inline short ArrayShort_getindex(ArrayShort _345, int _346){
+  return((short *) _345 -> bytes)[_346];
 }
 
-static inline short ArrayShort_setindex(ArrayShort _349, int _350, short _351){
-  return((short *) _349 -> bytes)[_350] = _351;
+static inline short ArrayShort_setindex(ArrayShort _347, int _348, short _349){
+  return((short *) _347 -> bytes)[_348] = _349;
 }
 
-int ArrayShort_index(ArrayShort _371, short _372);
+int ArrayShort_index(ArrayShort _369, short _370);
 
-int ArrayShort_contains(ArrayShort _373, short _374);
+int ArrayShort_contains(ArrayShort _371, short _372);
 
-int ArrayShort_count(ArrayShort _375, short _376);
+int ArrayShort_count(ArrayShort _373, short _374);
 
-int ArrayShort_equal(ArrayShort _377, ArrayShort _378);
+int ArrayShort_equal(ArrayShort _375, ArrayShort _376);
 
-int ArrayShort_compare(ArrayShort _381, ArrayShort _382);
+int ArrayShort_compare(ArrayShort _379, ArrayShort _380);
 
-Buffer ArrayShort_write_repr(ArrayShort _383, Buffer _384);
+Buffer ArrayShort_write_repr(ArrayShort _381, Buffer _382);
 
-Buffer ArrayShort_write_str(ArrayShort _385, Buffer _386);
+Buffer ArrayShort_write_str(ArrayShort _383, Buffer _384);
 
-String ArrayShort_str(ArrayShort _387);
+String ArrayShort_str(ArrayShort _385);
 
-String ArrayShort_repr(ArrayShort _389);
+String ArrayShort_repr(ArrayShort _387);
 
-static inline short ArrayShort_updateindex(ArrayShort _408, int _409, Symbol _410, short _411){
-  short * _1595 =((short *) _408 -> bytes) + _409, _1596 = _411;
-  Symbol _1597 = _410;
-  int _1598 = sizeof(short) > sizeof(int) ? 64 : 32;
-  unsigned long long _1599 = _1598 == 64 ? ~ 0ull : 0xFFFFFFFFull, _1600;
-  if((_1597 == 15481 || _1597 == 15997) &&((unsigned long long) _1596 >=(unsigned) _1598)){
-    long long _1601 = _1596;
+static inline short ArrayShort_updateindex(ArrayShort _406, int _407, Symbol _408, short _409){
+  short * _1582 =((short *) _406 -> bytes) + _407, _1583 = _409;
+  unsigned long long _1584;
+  Symbol _1585 = _408;
+  int _1586 = sizeof(short) > sizeof(int) ? 64 : 32;
+  unsigned long long _1587 = _1586 == 64 ? ~ 0ull : 0xFFFFFFFFull;
+  if((_1585 == 15481 || _1585 == 15997) &&((unsigned long long) _1583 >=(unsigned) _1586)){
+    long long _1588 = _1583;
     {
-      Var _1964 = Symbol_var(_1597);
-      Var _1965 = Var_box_long_long(_1601);
+      Var _1985 = Symbol_var(_1585);
+      Var _1986 = Var_box_long_long(_1588);
       {
-        static const X2CErrorSite _2202 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 63,.runtime = 1};
-        x2c_error_raise_n(& _2202, 4477476686248, 3, Symbol_var(992), _1964, Symbol_var(7318440), _1965, Symbol_var(48833808), int_var(_1598));
+        static const X2CErrorSite _2299 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 63,.runtime = 1};
+        x2c_error_raise_n(& _2299, 4477476686248, 3, Symbol_var(992), _1985, Symbol_var(7318440), _1986, Symbol_var(48833808), int_var(_1586));
         __builtin_unreachable();
       }
 
     }
 
   }
-  Symbol _1602 = _1597;
-  unsigned long long _1603 =(unsigned long long) _1595[0] & _1599, _1604 =(unsigned long long) _1596 & _1599;
-  int _1605 = _1598, _1606 = sizeof(short) >= sizeof(int) &&(short) - 1 > 0;
-  unsigned long long _1607 = _1605 < 64 ?(1ull << _1605) - 1 : ~ 0ull;
-  switch(_1602){
-    case 56 : _1600 = _1603 + _1604;
+  Symbol _1589 = _1585;
+  unsigned long long _1590 =(unsigned long long) _1582[0] & _1587, _1591 =(unsigned long long) _1583 & _1587;
+  int _1592 = _1586, _1593 = sizeof(short) >= sizeof(int) &&(short) - 1 > 0;
+  unsigned long long _1594 = _1592 < 64 ?(1ull << _1592) - 1 : ~ 0ull;
+  switch(_1589){
+    case 56 : _1584 = _1590 + _1591;
     break;
-    case 62 : _1600 = _1603 - _1604;
+    case 62 : _1584 = _1590 - _1591;
     break;
-    case 54 : _1600 = _1603 * _1604;
+    case 54 : _1584 = _1590 * _1591;
     break;
-    case 77 : _1600 = _1603 & _1604;
+    case 77 : _1584 = _1590 & _1591;
     break;
-    case 249 : _1600 = _1603 | _1604;
+    case 249 : _1584 = _1590 | _1591;
     break;
-    case 189 : _1600 = _1603 ^ _1604;
+    case 189 : _1584 = _1590 ^ _1591;
     break;
-    case 95 : case 75 : if(! _1604){
-      static const X2CErrorSite _2203 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 63,.runtime = 1};
-      x2c_error_raise_n(& _2203, 295748381854, 1, Symbol_var(992), Symbol_var(_1602));
+    case 95 : case 75 : if(! _1591){
+      static const X2CErrorSite _2300 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 63,.runtime = 1};
+      x2c_error_raise_n(& _2300, 295748381854, 1, Symbol_var(992), Symbol_var(_1589));
       __builtin_unreachable();
     }
-    if(_1606) _1600 = _1602 == 95 ? _1603 / _1604 : _1603 % _1604;
+    if(_1593) _1584 = _1589 == 95 ? _1590 / _1591 : _1590 % _1591;
     else{
-      long long _1608 = Var_signed_from_bits(_1603, _1605);
-      long long _1609 = Var_signed_from_bits(_1604, _1605);
-      unsigned long long _1610 = 1ull <<(_1605 - 1);
-      if(_1603 == _1610 && _1604 == _1607) _1600 = _1602 == 95 ? _1610 : 0;
-      else _1600 = _1602 == 95 ?(unsigned long long)(_1608 / _1609) :(unsigned long long)(_1608 % _1609);
+      long long _1595 = Var_signed_from_bits(_1590, _1592);
+      long long _1596 = Var_signed_from_bits(_1591, _1592);
+      unsigned long long _1597 = 1ull <<(_1592 - 1);
+      if(_1590 == _1597 && _1591 == _1594) _1584 = _1589 == 95 ? _1597 : 0;
+      else _1584 = _1589 == 95 ?(unsigned long long)(_1595 / _1596) :(unsigned long long)(_1595 % _1596);
     }
     break;
-    case 15481 : _1600 = _1603 << _1604;
+    case 15481 : _1584 = _1590 << _1591;
     break;
-    case 15997 : _1600 = _1603 >> _1604;
-    if(! _1606 && _1604 &&(_1603 &(1ull <<(_1605 - 1)))) _1600 |= _1607 <<(_1605 - _1604);
+    case 15997 : _1584 = _1590 >> _1591;
+    if(! _1593 && _1591 &&(_1590 &(1ull <<(_1592 - 1)))) _1584 |= _1594 <<(_1592 - _1591);
     break;
     default:{
-      static const X2CErrorSite _2204 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 63,.runtime = 1};
-      x2c_error_raise_n(& _2204, 136641504, 1, Symbol_var(992), Symbol_var(_1602));
+      static const X2CErrorSite _2301 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_updateindex",.line = 63,.runtime = 1};
+      x2c_error_raise_n(& _2301, 136641504, 1, Symbol_var(992), Symbol_var(_1589));
       __builtin_unreachable();
     }
 
   }
-  _1600 &= _1607;
-  return _1595[0] =(short) _1600;
+  _1584 &= _1594;
+  return _1582[0] =(short) _1584;
 }
 
-static inline short ArrayShort_postfixindex(ArrayShort _412, int _413, Symbol _414){
-  short _415 = ArrayShort_getindex(_412, _413);
-  if(_414 == 1848)({
-    ArrayShort _1966 = _412;  int _1967 = _413;  Symbol _1968 = 56;  int _1969 = 1;  ArrayShort_updateindex(_1966, _1967, _1968, _1969);
+static inline short ArrayShort_postfixindex(ArrayShort _410, int _411, Symbol _412){
+  short _413 = ArrayShort_getindex(_410, _411);
+  if(_412 == 1848)({
+    Block _1989 =(Block) _410;  int _1990 = _411;  int _1988 = 1;  short * _1987 =((short *) _1989 -> bytes) + _1990; ({
+      unsigned long long _1991;  int _1992 = 8 *(0 ? sizeof(_1987[0] + 0) : sizeof(_1987[0] + _1988));  Symbol _1993 = 56;  int _1994 = _1992;  unsigned long long _1995 = _1994 == 64 ? ~ 0ull : 0xFFFFFFFFull;  if((_1993 == 15481 || _1993 == 15997) &&((unsigned long long) _1988 >=(unsigned) _1994)){
+        long long _1996 = _1988; {
+          Var _2006 = Symbol_var(_1993);  Var _2007 = Var_box_long_long(_1996); {
+            static const X2CErrorSite _2302 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_postfixindex",.line = 63,.runtime = 1};  x2c_error_raise_n(& _2302, 4477476686248, 3, Symbol_var(992), _2006, Symbol_var(7318440), _2007, Symbol_var(48833808), int_var(_1994));  __builtin_unreachable();
+          }
+
+        }
+
+      }
+      Symbol _1997 = _1993;  unsigned long long _1998 =(unsigned long long) _1987[0] & _1995, _1999 =(unsigned long long) _1988 & _1995;  int _2000 = _1994, _2001 = ! 0 &&(short) 0 +(int) 0 - 1 > 0;  unsigned long long _2002 = _2000 < 64 ?(1ull << _2000) - 1 : ~ 0ull;  switch(_1997){
+        case 56 : _1991 = _1998 + _1999;  break;  case 62 : _1991 = _1998 - _1999;  break;  case 54 : _1991 = _1998 * _1999;  break;  case 77 : _1991 = _1998 & _1999;  break;  case 249 : _1991 = _1998 | _1999;  break;  case 189 : _1991 = _1998 ^ _1999;  break;  case 95 : case 75 : if(! _1999){
+          static const X2CErrorSite _2303 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_postfixindex",.line = 63,.runtime = 1};  x2c_error_raise_n(& _2303, 295748381854, 1, Symbol_var(992), Symbol_var(_1997));  __builtin_unreachable();
+        }
+        if(_2001) _1991 = _1997 == 95 ? _1998 / _1999 : _1998 % _1999;  else{
+          long long _2003 = Var_signed_from_bits(_1998, _2000);  long long _2004 = Var_signed_from_bits(_1999, _2000);  unsigned long long _2005 = 1ull <<(_2000 - 1);  if(_1998 == _2005 && _1999 == _2002) _1991 = _1997 == 95 ? _2005 : 0;  else _1991 = _1997 == 95 ?(unsigned long long)(_2003 / _2004) :(unsigned long long)(_2003 % _2004);
+        }
+        break;  case 15481 : _1991 = _1998 << _1999;  break;  case 15997 : _1991 = _1998 >> _1999;  if(! _2001 && _1999 &&(_1998 &(1ull <<(_2000 - 1)))) _1991 |= _2002 <<(_2000 - _1999);  break;  default:{
+          static const X2CErrorSite _2304 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_postfixindex",.line = 63,.runtime = 1};  x2c_error_raise_n(& _2304, 136641504, 1, Symbol_var(992), Symbol_var(_1997));  __builtin_unreachable();
+        }
+
+      }
+      _1991 &= _2002;  _1987[0] =(short) _1991;
+    }
+    );
   }
   );
-  else if(_414 == 2046)({
-    ArrayShort _1970 = _412;  int _1971 = _413;  Symbol _1972 = 62;  int _1973 = 1;  ArrayShort_updateindex(_1970, _1971, _1972, _1973);
+  else if(_412 == 2046)({
+    Block _2010 =(Block) _410;  int _2011 = _411;  int _2009 = 1;  short * _2008 =((short *) _2010 -> bytes) + _2011; ({
+      unsigned long long _2012;  int _2013 = 8 *(0 ? sizeof(_2008[0] + 0) : sizeof(_2008[0] + _2009));  Symbol _2014 = 62;  int _2015 = _2013;  unsigned long long _2016 = _2015 == 64 ? ~ 0ull : 0xFFFFFFFFull;  if((_2014 == 15481 || _2014 == 15997) &&((unsigned long long) _2009 >=(unsigned) _2015)){
+        long long _2017 = _2009; {
+          Var _2027 = Symbol_var(_2014);  Var _2028 = Var_box_long_long(_2017); {
+            static const X2CErrorSite _2305 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_postfixindex",.line = 63,.runtime = 1};  x2c_error_raise_n(& _2305, 4477476686248, 3, Symbol_var(992), _2027, Symbol_var(7318440), _2028, Symbol_var(48833808), int_var(_2015));  __builtin_unreachable();
+          }
+
+        }
+
+      }
+      Symbol _2018 = _2014;  unsigned long long _2019 =(unsigned long long) _2008[0] & _2016, _2020 =(unsigned long long) _2009 & _2016;  int _2021 = _2015, _2022 = ! 0 &&(short) 0 +(int) 0 - 1 > 0;  unsigned long long _2023 = _2021 < 64 ?(1ull << _2021) - 1 : ~ 0ull;  switch(_2018){
+        case 56 : _2012 = _2019 + _2020;  break;  case 62 : _2012 = _2019 - _2020;  break;  case 54 : _2012 = _2019 * _2020;  break;  case 77 : _2012 = _2019 & _2020;  break;  case 249 : _2012 = _2019 | _2020;  break;  case 189 : _2012 = _2019 ^ _2020;  break;  case 95 : case 75 : if(! _2020){
+          static const X2CErrorSite _2306 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_postfixindex",.line = 63,.runtime = 1};  x2c_error_raise_n(& _2306, 295748381854, 1, Symbol_var(992), Symbol_var(_2018));  __builtin_unreachable();
+        }
+        if(_2022) _2012 = _2018 == 95 ? _2019 / _2020 : _2019 % _2020;  else{
+          long long _2024 = Var_signed_from_bits(_2019, _2021);  long long _2025 = Var_signed_from_bits(_2020, _2021);  unsigned long long _2026 = 1ull <<(_2021 - 1);  if(_2019 == _2026 && _2020 == _2023) _2012 = _2018 == 95 ? _2026 : 0;  else _2012 = _2018 == 95 ?(unsigned long long)(_2024 / _2025) :(unsigned long long)(_2024 % _2025);
+        }
+        break;  case 15481 : _2012 = _2019 << _2020;  break;  case 15997 : _2012 = _2019 >> _2020;  if(! _2022 && _2020 &&(_2019 &(1ull <<(_2021 - 1)))) _2012 |= _2023 <<(_2021 - _2020);  break;  default:{
+          static const X2CErrorSite _2307 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_postfixindex",.line = 63,.runtime = 1};  x2c_error_raise_n(& _2307, 136641504, 1, Symbol_var(992), Symbol_var(_2018));  __builtin_unreachable();
+        }
+
+      }
+      _2012 &= _2023;  _2008[0] =(short) _2012;
+    }
+    );
   }
   );
   else{
-    static const X2CErrorSite _2205 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_postfixindex",.line = 63,.runtime = 1};
-    x2c_error_raise_n(& _2205, 136641504, 1, Symbol_var(992), Symbol_var(_414));
+    static const X2CErrorSite _2308 = {.file = "../../lib/typed-array.x",.function = "ArrayShort_postfixindex",.line = 63,.runtime = 1};
+    x2c_error_raise_n(& _2308, 136641504, 1, Symbol_var(992), Symbol_var(_412));
     __builtin_unreachable();
   }
-  return _415;
+  return _413;
 }
 
-Array ArrayShort_array(ArrayShort _419);
+Array ArrayShort_array(ArrayShort _417);
 
-static inline Var ArrayShort_var(ArrayShort _425){
-  return Var_new(111191978966184, _425);
+static inline Var ArrayShort_var(ArrayShort _423){
+  return Var_new(111191978966184, _423);
 }
 
-static inline Block ArrayShort_block(ArrayShort _426){
-  return(Block) _426;
+static inline Block ArrayShort_block(ArrayShort _424){
+  return(Block) _424;
 }
 
-static inline ArrayShort Var_arrayshort(Var _427){
-  return(ArrayShort) Var_pointer(_427);
+static inline ArrayShort Var_arrayshort(Var _425){
+  return(ArrayShort) Var_pointer(_425);
 }
 
-ArrayShort Array_arrayshort(Array _428);
+ArrayShort Array_arrayshort(Array _426);
 
 void ArrayShort_free(ArrayShort);
 
-Iter ArrayShort_iter(ArrayShort _445, Iter _446);
+Iter ArrayShort_iter(ArrayShort _441, Iter _442);
 
-Var ArrayShort_find(ArrayShort _447, Func _448);
+Var ArrayShort_find(ArrayShort _443, Func _444);
 
 ArrayInt ArrayInt_new(void);
 
-int ArrayInt_try_next(ArrayInt _531, int * _532, int * _533);
+int ArrayInt_try_next(ArrayInt _527, int * _528, int * _529);
 
-int ArrayInt_push(ArrayInt _534, int _535);
+int ArrayInt_push(ArrayInt _530, int _531);
 
-int ArrayInt_try_take_last(ArrayInt _536, int * _537);
+int ArrayInt_try_take_last(ArrayInt _532, int * _533);
 
-int ArrayInt_take_last(ArrayInt _538);
+int ArrayInt_take_last(ArrayInt _534);
 
-int ArrayInt_shift(ArrayInt _540);
+int ArrayInt_shift(ArrayInt _536);
 
-int ArrayInt_unshift(ArrayInt _542, int _543);
+int ArrayInt_unshift(ArrayInt _538, int _539);
 
-int ArrayInt_insert(ArrayInt _544, int _545, int _546);
+int ArrayInt_insert(ArrayInt _540, int _541, int _542);
 
-int ArrayInt_remove(ArrayInt _547, int _548);
+int ArrayInt_remove(ArrayInt _543, int _544);
 
-ArrayInt ArrayInt_copy(ArrayInt _550);
+ArrayInt ArrayInt_copy(ArrayInt _546);
 
-ArrayInt ArrayInt_getslice(ArrayInt _551, int _552, int _553, int _554);
+ArrayInt ArrayInt_getslice(ArrayInt _547, int _548, int _549, int _550);
 
-ArrayInt ArrayInt_setslice(ArrayInt _555, int _556, int _557, ArrayInt _558);
+ArrayInt ArrayInt_setslice(ArrayInt _551, int _552, int _553, ArrayInt _554);
 
-ArrayInt ArrayInt_remslice(ArrayInt _559, int _560, int _561);
+ArrayInt ArrayInt_remslice(ArrayInt _555, int _556, int _557);
 
-ArrayInt ArrayInt_splice(ArrayInt _562, int _563, int _564, ArrayInt _565);
+ArrayInt ArrayInt_splice(ArrayInt _558, int _559, int _560, ArrayInt _561);
 
-ArrayInt ArrayInt_concat(ArrayInt _566, ArrayInt _567);
+ArrayInt ArrayInt_concat(ArrayInt _562, ArrayInt _563);
 
-ArrayInt ArrayInt_reverse(ArrayInt _568);
+ArrayInt ArrayInt_reverse(ArrayInt _564);
 
-int ArrayInt_try_get(ArrayInt _569, int _570, int * _571);
+int ArrayInt_try_get(ArrayInt _565, int _566, int * _567);
 
-static inline int ArrayInt_getindex(ArrayInt _572, int _573){
-  return((int *) _572 -> bytes)[_573];
+static inline int ArrayInt_getindex(ArrayInt _568, int _569){
+  return((int *) _568 -> bytes)[_569];
 }
 
-static inline int ArrayInt_setindex(ArrayInt _574, int _575, int _576){
-  return((int *) _574 -> bytes)[_575] = _576;
+static inline int ArrayInt_setindex(ArrayInt _570, int _571, int _572){
+  return((int *) _570 -> bytes)[_571] = _572;
 }
 
-int ArrayInt_index(ArrayInt _596, int _597);
+int ArrayInt_index(ArrayInt _592, int _593);
 
-int ArrayInt_contains(ArrayInt _598, int _599);
+int ArrayInt_contains(ArrayInt _594, int _595);
 
-int ArrayInt_count(ArrayInt _600, int _601);
+int ArrayInt_count(ArrayInt _596, int _597);
 
-int ArrayInt_equal(ArrayInt _602, ArrayInt _603);
+int ArrayInt_equal(ArrayInt _598, ArrayInt _599);
 
-int ArrayInt_compare(ArrayInt _606, ArrayInt _607);
+int ArrayInt_compare(ArrayInt _602, ArrayInt _603);
 
-Buffer ArrayInt_write_repr(ArrayInt _608, Buffer _609);
+Buffer ArrayInt_write_repr(ArrayInt _604, Buffer _605);
 
-Buffer ArrayInt_write_str(ArrayInt _610, Buffer _611);
+Buffer ArrayInt_write_str(ArrayInt _606, Buffer _607);
 
-String ArrayInt_str(ArrayInt _612);
+String ArrayInt_str(ArrayInt _608);
 
-String ArrayInt_repr(ArrayInt _614);
+String ArrayInt_repr(ArrayInt _610);
 
-static inline int ArrayInt_updateindex(ArrayInt _633, int _634, Symbol _635, int _636){
-  int * _1611 =((int *) _633 -> bytes) + _634, _1612 = _636;
-  Symbol _1613 = _635;
-  int _1614 = sizeof(int) > sizeof(int) ? 64 : 32;
-  unsigned long long _1615 = _1614 == 64 ? ~ 0ull : 0xFFFFFFFFull, _1616;
-  if((_1613 == 15481 || _1613 == 15997) &&((unsigned long long) _1612 >=(unsigned) _1614)){
-    long long _1617 = _1612;
+static inline int ArrayInt_updateindex(ArrayInt _629, int _630, Symbol _631, int _632){
+  int * _1598 =((int *) _629 -> bytes) + _630, _1599 = _632;
+  unsigned long long _1600;
+  Symbol _1601 = _631;
+  int _1602 = sizeof(int) > sizeof(int) ? 64 : 32;
+  unsigned long long _1603 = _1602 == 64 ? ~ 0ull : 0xFFFFFFFFull;
+  if((_1601 == 15481 || _1601 == 15997) &&((unsigned long long) _1599 >=(unsigned) _1602)){
+    long long _1604 = _1599;
     {
-      Var _2006 = Symbol_var(_1613);
-      Var _2007 = Var_box_long_long(_1617);
+      Var _2061 = Symbol_var(_1601);
+      Var _2062 = Var_box_long_long(_1604);
       {
-        static const X2CErrorSite _2206 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 64,.runtime = 1};
-        x2c_error_raise_n(& _2206, 4477476686248, 3, Symbol_var(992), _2006, Symbol_var(7318440), _2007, Symbol_var(48833808), int_var(_1614));
+        static const X2CErrorSite _2309 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 64,.runtime = 1};
+        x2c_error_raise_n(& _2309, 4477476686248, 3, Symbol_var(992), _2061, Symbol_var(7318440), _2062, Symbol_var(48833808), int_var(_1602));
         __builtin_unreachable();
       }
 
     }
 
   }
-  Symbol _1618 = _1613;
-  unsigned long long _1619 =(unsigned long long) _1611[0] & _1615, _1620 =(unsigned long long) _1612 & _1615;
-  int _1621 = _1614, _1622 = sizeof(int) >= sizeof(int) &&(int) - 1 > 0;
-  unsigned long long _1623 = _1621 < 64 ?(1ull << _1621) - 1 : ~ 0ull;
-  switch(_1618){
-    case 56 : _1616 = _1619 + _1620;
+  Symbol _1605 = _1601;
+  unsigned long long _1606 =(unsigned long long) _1598[0] & _1603, _1607 =(unsigned long long) _1599 & _1603;
+  int _1608 = _1602, _1609 = sizeof(int) >= sizeof(int) &&(int) - 1 > 0;
+  unsigned long long _1610 = _1608 < 64 ?(1ull << _1608) - 1 : ~ 0ull;
+  switch(_1605){
+    case 56 : _1600 = _1606 + _1607;
     break;
-    case 62 : _1616 = _1619 - _1620;
+    case 62 : _1600 = _1606 - _1607;
     break;
-    case 54 : _1616 = _1619 * _1620;
+    case 54 : _1600 = _1606 * _1607;
     break;
-    case 77 : _1616 = _1619 & _1620;
+    case 77 : _1600 = _1606 & _1607;
     break;
-    case 249 : _1616 = _1619 | _1620;
+    case 249 : _1600 = _1606 | _1607;
     break;
-    case 189 : _1616 = _1619 ^ _1620;
+    case 189 : _1600 = _1606 ^ _1607;
     break;
-    case 95 : case 75 : if(! _1620){
-      static const X2CErrorSite _2207 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 64,.runtime = 1};
-      x2c_error_raise_n(& _2207, 295748381854, 1, Symbol_var(992), Symbol_var(_1618));
+    case 95 : case 75 : if(! _1607){
+      static const X2CErrorSite _2310 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 64,.runtime = 1};
+      x2c_error_raise_n(& _2310, 295748381854, 1, Symbol_var(992), Symbol_var(_1605));
       __builtin_unreachable();
     }
-    if(_1622) _1616 = _1618 == 95 ? _1619 / _1620 : _1619 % _1620;
+    if(_1609) _1600 = _1605 == 95 ? _1606 / _1607 : _1606 % _1607;
     else{
-      long long _1624 = Var_signed_from_bits(_1619, _1621);
-      long long _1625 = Var_signed_from_bits(_1620, _1621);
-      unsigned long long _1626 = 1ull <<(_1621 - 1);
-      if(_1619 == _1626 && _1620 == _1623) _1616 = _1618 == 95 ? _1626 : 0;
-      else _1616 = _1618 == 95 ?(unsigned long long)(_1624 / _1625) :(unsigned long long)(_1624 % _1625);
+      long long _1611 = Var_signed_from_bits(_1606, _1608);
+      long long _1612 = Var_signed_from_bits(_1607, _1608);
+      unsigned long long _1613 = 1ull <<(_1608 - 1);
+      if(_1606 == _1613 && _1607 == _1610) _1600 = _1605 == 95 ? _1613 : 0;
+      else _1600 = _1605 == 95 ?(unsigned long long)(_1611 / _1612) :(unsigned long long)(_1611 % _1612);
     }
     break;
-    case 15481 : _1616 = _1619 << _1620;
+    case 15481 : _1600 = _1606 << _1607;
     break;
-    case 15997 : _1616 = _1619 >> _1620;
-    if(! _1622 && _1620 &&(_1619 &(1ull <<(_1621 - 1)))) _1616 |= _1623 <<(_1621 - _1620);
+    case 15997 : _1600 = _1606 >> _1607;
+    if(! _1609 && _1607 &&(_1606 &(1ull <<(_1608 - 1)))) _1600 |= _1610 <<(_1608 - _1607);
     break;
     default:{
-      static const X2CErrorSite _2208 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 64,.runtime = 1};
-      x2c_error_raise_n(& _2208, 136641504, 1, Symbol_var(992), Symbol_var(_1618));
+      static const X2CErrorSite _2311 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_updateindex",.line = 64,.runtime = 1};
+      x2c_error_raise_n(& _2311, 136641504, 1, Symbol_var(992), Symbol_var(_1605));
       __builtin_unreachable();
     }
 
   }
-  _1616 &= _1623;
-  return _1611[0] =(int) _1616;
+  _1600 &= _1610;
+  return _1598[0] =(int) _1600;
 }
 
-static inline int ArrayInt_postfixindex(ArrayInt _637, int _638, Symbol _639){
-  int _640 = ArrayInt_getindex(_637, _638);
-  if(_639 == 1848)({
-    ArrayInt _2008 = _637;  int _2009 = _638;  Symbol _2010 = 56;  int _2011 = 1;  ArrayInt_updateindex(_2008, _2009, _2010, _2011);
+static inline int ArrayInt_postfixindex(ArrayInt _633, int _634, Symbol _635){
+  int _636 = ArrayInt_getindex(_633, _634);
+  if(_635 == 1848)({
+    ArrayInt _2063 = _633;  int _2064 = _634;  Symbol _2065 = 56;  int _2066 = 1;  ArrayInt_updateindex(_2063, _2064, _2065, _2066);
   }
   );
-  else if(_639 == 2046)({
-    ArrayInt _2012 = _637;  int _2013 = _638;  Symbol _2014 = 62;  int _2015 = 1;  ArrayInt_updateindex(_2012, _2013, _2014, _2015);
+  else if(_635 == 2046)({
+    ArrayInt _2067 = _633;  int _2068 = _634;  Symbol _2069 = 62;  int _2070 = 1;  ArrayInt_updateindex(_2067, _2068, _2069, _2070);
   }
   );
   else{
-    static const X2CErrorSite _2209 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_postfixindex",.line = 64,.runtime = 1};
-    x2c_error_raise_n(& _2209, 136641504, 1, Symbol_var(992), Symbol_var(_639));
+    static const X2CErrorSite _2312 = {.file = "../../lib/typed-array.x",.function = "ArrayInt_postfixindex",.line = 64,.runtime = 1};
+    x2c_error_raise_n(& _2312, 136641504, 1, Symbol_var(992), Symbol_var(_635));
     __builtin_unreachable();
   }
-  return _640;
+  return _636;
 }
 
-Array ArrayInt_array(ArrayInt _644);
+Array ArrayInt_array(ArrayInt _640);
 
-static inline Var ArrayInt_var(ArrayInt _650){
-  return Var_new(108585896872, _650);
+static inline Var ArrayInt_var(ArrayInt _646){
+  return Var_new(108585896872, _646);
 }
 
-static inline Block ArrayInt_block(ArrayInt _651){
-  return(Block) _651;
+static inline Block ArrayInt_block(ArrayInt _647){
+  return(Block) _647;
 }
 
-static inline ArrayInt Var_arrayint(Var _652){
-  return(ArrayInt) Var_pointer(_652);
+static inline ArrayInt Var_arrayint(Var _648){
+  return(ArrayInt) Var_pointer(_648);
 }
 
-ArrayInt Array_arrayint(Array _653);
+ArrayInt Array_arrayint(Array _649);
 
 void ArrayInt_free(ArrayInt);
 
-Iter ArrayInt_iter(ArrayInt _670, Iter _671);
+Iter ArrayInt_iter(ArrayInt _664, Iter _665);
 
-Var ArrayInt_find(ArrayInt _672, Func _673);
+Var ArrayInt_find(ArrayInt _666, Func _667);
 
 ArrayLong ArrayLong_new(void);
 
-int ArrayLong_try_next(ArrayLong _756, int * _757, long * _758);
+int ArrayLong_try_next(ArrayLong _750, int * _751, long * _752);
 
-long ArrayLong_push(ArrayLong _759, long _760);
+long ArrayLong_push(ArrayLong _753, long _754);
 
-int ArrayLong_try_take_last(ArrayLong _761, long * _762);
+int ArrayLong_try_take_last(ArrayLong _755, long * _756);
 
-long ArrayLong_take_last(ArrayLong _763);
+long ArrayLong_take_last(ArrayLong _757);
 
-long ArrayLong_shift(ArrayLong _765);
+long ArrayLong_shift(ArrayLong _759);
 
-long ArrayLong_unshift(ArrayLong _767, long _768);
+long ArrayLong_unshift(ArrayLong _761, long _762);
 
-long ArrayLong_insert(ArrayLong _769, int _770, long _771);
+long ArrayLong_insert(ArrayLong _763, int _764, long _765);
 
-long ArrayLong_remove(ArrayLong _772, int _773);
+long ArrayLong_remove(ArrayLong _766, int _767);
 
-ArrayLong ArrayLong_copy(ArrayLong _775);
+ArrayLong ArrayLong_copy(ArrayLong _769);
 
-ArrayLong ArrayLong_getslice(ArrayLong _776, int _777, int _778, int _779);
+ArrayLong ArrayLong_getslice(ArrayLong _770, int _771, int _772, int _773);
 
-ArrayLong ArrayLong_setslice(ArrayLong _780, int _781, int _782, ArrayLong _783);
+ArrayLong ArrayLong_setslice(ArrayLong _774, int _775, int _776, ArrayLong _777);
 
-ArrayLong ArrayLong_remslice(ArrayLong _784, int _785, int _786);
+ArrayLong ArrayLong_remslice(ArrayLong _778, int _779, int _780);
 
-ArrayLong ArrayLong_splice(ArrayLong _787, int _788, int _789, ArrayLong _790);
+ArrayLong ArrayLong_splice(ArrayLong _781, int _782, int _783, ArrayLong _784);
 
-ArrayLong ArrayLong_concat(ArrayLong _791, ArrayLong _792);
+ArrayLong ArrayLong_concat(ArrayLong _785, ArrayLong _786);
 
-ArrayLong ArrayLong_reverse(ArrayLong _793);
+ArrayLong ArrayLong_reverse(ArrayLong _787);
 
-int ArrayLong_try_get(ArrayLong _794, int _795, long * _796);
+int ArrayLong_try_get(ArrayLong _788, int _789, long * _790);
 
-static inline long ArrayLong_getindex(ArrayLong _797, int _798){
-  return((long *) _797 -> bytes)[_798];
+static inline long ArrayLong_getindex(ArrayLong _791, int _792){
+  return((long *) _791 -> bytes)[_792];
 }
 
-static inline long ArrayLong_setindex(ArrayLong _799, int _800, long _801){
-  return((long *) _799 -> bytes)[_800] = _801;
+static inline long ArrayLong_setindex(ArrayLong _793, int _794, long _795){
+  return((long *) _793 -> bytes)[_794] = _795;
 }
 
-int ArrayLong_index(ArrayLong _821, long _822);
+int ArrayLong_index(ArrayLong _815, long _816);
 
-int ArrayLong_contains(ArrayLong _823, long _824);
+int ArrayLong_contains(ArrayLong _817, long _818);
 
-int ArrayLong_count(ArrayLong _825, long _826);
+int ArrayLong_count(ArrayLong _819, long _820);
 
-int ArrayLong_equal(ArrayLong _827, ArrayLong _828);
+int ArrayLong_equal(ArrayLong _821, ArrayLong _822);
 
-int ArrayLong_compare(ArrayLong _831, ArrayLong _832);
+int ArrayLong_compare(ArrayLong _825, ArrayLong _826);
 
-Buffer ArrayLong_write_repr(ArrayLong _833, Buffer _834);
+Buffer ArrayLong_write_repr(ArrayLong _827, Buffer _828);
 
-Buffer ArrayLong_write_str(ArrayLong _835, Buffer _836);
+Buffer ArrayLong_write_str(ArrayLong _829, Buffer _830);
 
-String ArrayLong_str(ArrayLong _837);
+String ArrayLong_str(ArrayLong _831);
 
-String ArrayLong_repr(ArrayLong _839);
+String ArrayLong_repr(ArrayLong _833);
 
-static inline long ArrayLong_updateindex(ArrayLong _858, int _859, Symbol _860, long _861){
-  long * _1627 =((long *) _858 -> bytes) + _859, _1628 = _861;
-  Symbol _1629 = _860;
-  int _1630 = sizeof(long) > sizeof(int) ? 64 : 32;
-  unsigned long long _1631 = _1630 == 64 ? ~ 0ull : 0xFFFFFFFFull, _1632;
-  if((_1629 == 15481 || _1629 == 15997) &&((unsigned long long) _1628 >=(unsigned) _1630)){
-    long long _1633 = _1628;
+static inline long ArrayLong_updateindex(ArrayLong _852, int _853, Symbol _854, long _855){
+  long * _1614 =((long *) _852 -> bytes) + _853, _1615 = _855;
+  unsigned long long _1616;
+  Symbol _1617 = _854;
+  int _1618 = sizeof(long) > sizeof(int) ? 64 : 32;
+  unsigned long long _1619 = _1618 == 64 ? ~ 0ull : 0xFFFFFFFFull;
+  if((_1617 == 15481 || _1617 == 15997) &&((unsigned long long) _1615 >=(unsigned) _1618)){
+    long long _1620 = _1615;
     {
-      Var _2048 = Symbol_var(_1629);
-      Var _2049 = Var_box_long_long(_1633);
+      Var _2103 = Symbol_var(_1617);
+      Var _2104 = Var_box_long_long(_1620);
       {
-        static const X2CErrorSite _2210 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 65,.runtime = 1};
-        x2c_error_raise_n(& _2210, 4477476686248, 3, Symbol_var(992), _2048, Symbol_var(7318440), _2049, Symbol_var(48833808), int_var(_1630));
+        static const X2CErrorSite _2313 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 65,.runtime = 1};
+        x2c_error_raise_n(& _2313, 4477476686248, 3, Symbol_var(992), _2103, Symbol_var(7318440), _2104, Symbol_var(48833808), int_var(_1618));
         __builtin_unreachable();
       }
 
     }
 
   }
-  Symbol _1634 = _1629;
-  unsigned long long _1635 =(unsigned long long) _1627[0] & _1631, _1636 =(unsigned long long) _1628 & _1631;
-  int _1637 = _1630, _1638 = sizeof(long) >= sizeof(int) &&(long) - 1 > 0;
-  unsigned long long _1639 = _1637 < 64 ?(1ull << _1637) - 1 : ~ 0ull;
-  switch(_1634){
-    case 56 : _1632 = _1635 + _1636;
+  Symbol _1621 = _1617;
+  unsigned long long _1622 =(unsigned long long) _1614[0] & _1619, _1623 =(unsigned long long) _1615 & _1619;
+  int _1624 = _1618, _1625 = sizeof(long) >= sizeof(int) &&(long) - 1 > 0;
+  unsigned long long _1626 = _1624 < 64 ?(1ull << _1624) - 1 : ~ 0ull;
+  switch(_1621){
+    case 56 : _1616 = _1622 + _1623;
     break;
-    case 62 : _1632 = _1635 - _1636;
+    case 62 : _1616 = _1622 - _1623;
     break;
-    case 54 : _1632 = _1635 * _1636;
+    case 54 : _1616 = _1622 * _1623;
     break;
-    case 77 : _1632 = _1635 & _1636;
+    case 77 : _1616 = _1622 & _1623;
     break;
-    case 249 : _1632 = _1635 | _1636;
+    case 249 : _1616 = _1622 | _1623;
     break;
-    case 189 : _1632 = _1635 ^ _1636;
+    case 189 : _1616 = _1622 ^ _1623;
     break;
-    case 95 : case 75 : if(! _1636){
-      static const X2CErrorSite _2211 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 65,.runtime = 1};
-      x2c_error_raise_n(& _2211, 295748381854, 1, Symbol_var(992), Symbol_var(_1634));
+    case 95 : case 75 : if(! _1623){
+      static const X2CErrorSite _2314 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 65,.runtime = 1};
+      x2c_error_raise_n(& _2314, 295748381854, 1, Symbol_var(992), Symbol_var(_1621));
       __builtin_unreachable();
     }
-    if(_1638) _1632 = _1634 == 95 ? _1635 / _1636 : _1635 % _1636;
+    if(_1625) _1616 = _1621 == 95 ? _1622 / _1623 : _1622 % _1623;
     else{
-      long long _1640 = Var_signed_from_bits(_1635, _1637);
-      long long _1641 = Var_signed_from_bits(_1636, _1637);
-      unsigned long long _1642 = 1ull <<(_1637 - 1);
-      if(_1635 == _1642 && _1636 == _1639) _1632 = _1634 == 95 ? _1642 : 0;
-      else _1632 = _1634 == 95 ?(unsigned long long)(_1640 / _1641) :(unsigned long long)(_1640 % _1641);
+      long long _1627 = Var_signed_from_bits(_1622, _1624);
+      long long _1628 = Var_signed_from_bits(_1623, _1624);
+      unsigned long long _1629 = 1ull <<(_1624 - 1);
+      if(_1622 == _1629 && _1623 == _1626) _1616 = _1621 == 95 ? _1629 : 0;
+      else _1616 = _1621 == 95 ?(unsigned long long)(_1627 / _1628) :(unsigned long long)(_1627 % _1628);
     }
     break;
-    case 15481 : _1632 = _1635 << _1636;
+    case 15481 : _1616 = _1622 << _1623;
     break;
-    case 15997 : _1632 = _1635 >> _1636;
-    if(! _1638 && _1636 &&(_1635 &(1ull <<(_1637 - 1)))) _1632 |= _1639 <<(_1637 - _1636);
+    case 15997 : _1616 = _1622 >> _1623;
+    if(! _1625 && _1623 &&(_1622 &(1ull <<(_1624 - 1)))) _1616 |= _1626 <<(_1624 - _1623);
     break;
     default:{
-      static const X2CErrorSite _2212 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 65,.runtime = 1};
-      x2c_error_raise_n(& _2212, 136641504, 1, Symbol_var(992), Symbol_var(_1634));
+      static const X2CErrorSite _2315 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_updateindex",.line = 65,.runtime = 1};
+      x2c_error_raise_n(& _2315, 136641504, 1, Symbol_var(992), Symbol_var(_1621));
       __builtin_unreachable();
     }
 
   }
-  _1632 &= _1639;
-  return _1627[0] =(long) _1632;
+  _1616 &= _1626;
+  return _1614[0] =(long) _1616;
 }
 
-static inline long ArrayLong_postfixindex(ArrayLong _862, int _863, Symbol _864){
-  long _865 = ArrayLong_getindex(_862, _863);
-  if(_864 == 1848)({
-    ArrayLong _2050 = _862;  int _2051 = _863;  Symbol _2052 = 56;  int _2053 = 1;  ArrayLong_updateindex(_2050, _2051, _2052, _2053);
+static inline long ArrayLong_postfixindex(ArrayLong _856, int _857, Symbol _858){
+  long _859 = ArrayLong_getindex(_856, _857);
+  if(_858 == 1848)({
+    Block _2107 =(Block) _856;  int _2108 = _857;  int _2106 = 1;  long * _2105 =((long *) _2107 -> bytes) + _2108; ({
+      unsigned long long _2109;  int _2110 = 8 *(0 ? sizeof(_2105[0] + 0) : sizeof(_2105[0] + _2106));  Symbol _2111 = 56;  int _2112 = _2110;  unsigned long long _2113 = _2112 == 64 ? ~ 0ull : 0xFFFFFFFFull;  if((_2111 == 15481 || _2111 == 15997) &&((unsigned long long) _2106 >=(unsigned) _2112)){
+        long long _2114 = _2106; {
+          Var _2124 = Symbol_var(_2111);  Var _2125 = Var_box_long_long(_2114); {
+            static const X2CErrorSite _2316 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_postfixindex",.line = 65,.runtime = 1};  x2c_error_raise_n(& _2316, 4477476686248, 3, Symbol_var(992), _2124, Symbol_var(7318440), _2125, Symbol_var(48833808), int_var(_2112));  __builtin_unreachable();
+          }
+
+        }
+
+      }
+      Symbol _2115 = _2111;  unsigned long long _2116 =(unsigned long long) _2105[0] & _2113, _2117 =(unsigned long long) _2106 & _2113;  int _2118 = _2112, _2119 = ! 0 &&(long) 0 +(int) 0 - 1 > 0;  unsigned long long _2120 = _2118 < 64 ?(1ull << _2118) - 1 : ~ 0ull;  switch(_2115){
+        case 56 : _2109 = _2116 + _2117;  break;  case 62 : _2109 = _2116 - _2117;  break;  case 54 : _2109 = _2116 * _2117;  break;  case 77 : _2109 = _2116 & _2117;  break;  case 249 : _2109 = _2116 | _2117;  break;  case 189 : _2109 = _2116 ^ _2117;  break;  case 95 : case 75 : if(! _2117){
+          static const X2CErrorSite _2317 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_postfixindex",.line = 65,.runtime = 1};  x2c_error_raise_n(& _2317, 295748381854, 1, Symbol_var(992), Symbol_var(_2115));  __builtin_unreachable();
+        }
+        if(_2119) _2109 = _2115 == 95 ? _2116 / _2117 : _2116 % _2117;  else{
+          long long _2121 = Var_signed_from_bits(_2116, _2118);  long long _2122 = Var_signed_from_bits(_2117, _2118);  unsigned long long _2123 = 1ull <<(_2118 - 1);  if(_2116 == _2123 && _2117 == _2120) _2109 = _2115 == 95 ? _2123 : 0;  else _2109 = _2115 == 95 ?(unsigned long long)(_2121 / _2122) :(unsigned long long)(_2121 % _2122);
+        }
+        break;  case 15481 : _2109 = _2116 << _2117;  break;  case 15997 : _2109 = _2116 >> _2117;  if(! _2119 && _2117 &&(_2116 &(1ull <<(_2118 - 1)))) _2109 |= _2120 <<(_2118 - _2117);  break;  default:{
+          static const X2CErrorSite _2318 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_postfixindex",.line = 65,.runtime = 1};  x2c_error_raise_n(& _2318, 136641504, 1, Symbol_var(992), Symbol_var(_2115));  __builtin_unreachable();
+        }
+
+      }
+      _2109 &= _2120;  _2105[0] =(long) _2109;
+    }
+    );
   }
   );
-  else if(_864 == 2046)({
-    ArrayLong _2054 = _862;  int _2055 = _863;  Symbol _2056 = 62;  int _2057 = 1;  ArrayLong_updateindex(_2054, _2055, _2056, _2057);
+  else if(_858 == 2046)({
+    Block _2128 =(Block) _856;  int _2129 = _857;  int _2127 = 1;  long * _2126 =((long *) _2128 -> bytes) + _2129; ({
+      unsigned long long _2130;  int _2131 = 8 *(0 ? sizeof(_2126[0] + 0) : sizeof(_2126[0] + _2127));  Symbol _2132 = 62;  int _2133 = _2131;  unsigned long long _2134 = _2133 == 64 ? ~ 0ull : 0xFFFFFFFFull;  if((_2132 == 15481 || _2132 == 15997) &&((unsigned long long) _2127 >=(unsigned) _2133)){
+        long long _2135 = _2127; {
+          Var _2145 = Symbol_var(_2132);  Var _2146 = Var_box_long_long(_2135); {
+            static const X2CErrorSite _2319 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_postfixindex",.line = 65,.runtime = 1};  x2c_error_raise_n(& _2319, 4477476686248, 3, Symbol_var(992), _2145, Symbol_var(7318440), _2146, Symbol_var(48833808), int_var(_2133));  __builtin_unreachable();
+          }
+
+        }
+
+      }
+      Symbol _2136 = _2132;  unsigned long long _2137 =(unsigned long long) _2126[0] & _2134, _2138 =(unsigned long long) _2127 & _2134;  int _2139 = _2133, _2140 = ! 0 &&(long) 0 +(int) 0 - 1 > 0;  unsigned long long _2141 = _2139 < 64 ?(1ull << _2139) - 1 : ~ 0ull;  switch(_2136){
+        case 56 : _2130 = _2137 + _2138;  break;  case 62 : _2130 = _2137 - _2138;  break;  case 54 : _2130 = _2137 * _2138;  break;  case 77 : _2130 = _2137 & _2138;  break;  case 249 : _2130 = _2137 | _2138;  break;  case 189 : _2130 = _2137 ^ _2138;  break;  case 95 : case 75 : if(! _2138){
+          static const X2CErrorSite _2320 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_postfixindex",.line = 65,.runtime = 1};  x2c_error_raise_n(& _2320, 295748381854, 1, Symbol_var(992), Symbol_var(_2136));  __builtin_unreachable();
+        }
+        if(_2140) _2130 = _2136 == 95 ? _2137 / _2138 : _2137 % _2138;  else{
+          long long _2142 = Var_signed_from_bits(_2137, _2139);  long long _2143 = Var_signed_from_bits(_2138, _2139);  unsigned long long _2144 = 1ull <<(_2139 - 1);  if(_2137 == _2144 && _2138 == _2141) _2130 = _2136 == 95 ? _2144 : 0;  else _2130 = _2136 == 95 ?(unsigned long long)(_2142 / _2143) :(unsigned long long)(_2142 % _2143);
+        }
+        break;  case 15481 : _2130 = _2137 << _2138;  break;  case 15997 : _2130 = _2137 >> _2138;  if(! _2140 && _2138 &&(_2137 &(1ull <<(_2139 - 1)))) _2130 |= _2141 <<(_2139 - _2138);  break;  default:{
+          static const X2CErrorSite _2321 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_postfixindex",.line = 65,.runtime = 1};  x2c_error_raise_n(& _2321, 136641504, 1, Symbol_var(992), Symbol_var(_2136));  __builtin_unreachable();
+        }
+
+      }
+      _2130 &= _2141;  _2126[0] =(long) _2130;
+    }
+    );
   }
   );
   else{
-    static const X2CErrorSite _2213 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_postfixindex",.line = 65,.runtime = 1};
-    x2c_error_raise_n(& _2213, 136641504, 1, Symbol_var(992), Symbol_var(_864));
+    static const X2CErrorSite _2322 = {.file = "../../lib/typed-array.x",.function = "ArrayLong_postfixindex",.line = 65,.runtime = 1};
+    x2c_error_raise_n(& _2322, 136641504, 1, Symbol_var(992), Symbol_var(_858));
     __builtin_unreachable();
   }
-  return _865;
+  return _859;
 }
 
-Array ArrayLong_array(ArrayLong _869);
+Array ArrayLong_array(ArrayLong _863);
 
-static inline Var ArrayLong_var(ArrayLong _875){
-  return Var_new(3474748898190, _875);
+static inline Var ArrayLong_var(ArrayLong _869){
+  return Var_new(3474748898190, _869);
 }
 
-static inline Block ArrayLong_block(ArrayLong _876){
-  return(Block) _876;
+static inline Block ArrayLong_block(ArrayLong _870){
+  return(Block) _870;
 }
 
-static inline ArrayLong Var_arraylong(Var _877){
-  return(ArrayLong) Var_pointer(_877);
+static inline ArrayLong Var_arraylong(Var _871){
+  return(ArrayLong) Var_pointer(_871);
 }
 
-ArrayLong Array_arraylong(Array _878);
+ArrayLong Array_arraylong(Array _872);
 
 void ArrayLong_free(ArrayLong);
 
-Iter ArrayLong_iter(ArrayLong _895, Iter _896);
+Iter ArrayLong_iter(ArrayLong _887, Iter _888);
 
-Var ArrayLong_find(ArrayLong _897, Func _898);
+Var ArrayLong_find(ArrayLong _889, Func _890);
 
 ArrayFloat ArrayFloat_new(void);
 
-int ArrayFloat_try_next(ArrayFloat _981, int * _982, float * _983);
+int ArrayFloat_try_next(ArrayFloat _973, int * _974, float * _975);
 
-float ArrayFloat_push(ArrayFloat _984, float _985);
+float ArrayFloat_push(ArrayFloat _976, float _977);
 
-int ArrayFloat_try_take_last(ArrayFloat _986, float * _987);
+int ArrayFloat_try_take_last(ArrayFloat _978, float * _979);
 
-float ArrayFloat_take_last(ArrayFloat _988);
+float ArrayFloat_take_last(ArrayFloat _980);
 
-float ArrayFloat_shift(ArrayFloat _990);
+float ArrayFloat_shift(ArrayFloat _982);
 
-float ArrayFloat_unshift(ArrayFloat _992, float _993);
+float ArrayFloat_unshift(ArrayFloat _984, float _985);
 
-float ArrayFloat_insert(ArrayFloat _994, int _995, float _996);
+float ArrayFloat_insert(ArrayFloat _986, int _987, float _988);
 
-float ArrayFloat_remove(ArrayFloat _997, int _998);
+float ArrayFloat_remove(ArrayFloat _989, int _990);
 
-ArrayFloat ArrayFloat_copy(ArrayFloat _1000);
+ArrayFloat ArrayFloat_copy(ArrayFloat _992);
 
-ArrayFloat ArrayFloat_getslice(ArrayFloat _1001, int _1002, int _1003, int _1004);
+ArrayFloat ArrayFloat_getslice(ArrayFloat _993, int _994, int _995, int _996);
 
-ArrayFloat ArrayFloat_setslice(ArrayFloat _1005, int _1006, int _1007, ArrayFloat _1008);
+ArrayFloat ArrayFloat_setslice(ArrayFloat _997, int _998, int _999, ArrayFloat _1000);
 
-ArrayFloat ArrayFloat_remslice(ArrayFloat _1009, int _1010, int _1011);
+ArrayFloat ArrayFloat_remslice(ArrayFloat _1001, int _1002, int _1003);
 
-ArrayFloat ArrayFloat_splice(ArrayFloat _1012, int _1013, int _1014, ArrayFloat _1015);
+ArrayFloat ArrayFloat_splice(ArrayFloat _1004, int _1005, int _1006, ArrayFloat _1007);
 
-ArrayFloat ArrayFloat_concat(ArrayFloat _1016, ArrayFloat _1017);
+ArrayFloat ArrayFloat_concat(ArrayFloat _1008, ArrayFloat _1009);
 
-ArrayFloat ArrayFloat_reverse(ArrayFloat _1018);
+ArrayFloat ArrayFloat_reverse(ArrayFloat _1010);
 
-int ArrayFloat_try_get(ArrayFloat _1019, int _1020, float * _1021);
+int ArrayFloat_try_get(ArrayFloat _1011, int _1012, float * _1013);
 
-static inline float ArrayFloat_getindex(ArrayFloat _1022, int _1023){
-  return((float *) _1022 -> bytes)[_1023];
+static inline float ArrayFloat_getindex(ArrayFloat _1014, int _1015){
+  return((float *) _1014 -> bytes)[_1015];
 }
 
-static inline float ArrayFloat_setindex(ArrayFloat _1024, int _1025, float _1026){
-  return((float *) _1024 -> bytes)[_1025] = _1026;
+static inline float ArrayFloat_setindex(ArrayFloat _1016, int _1017, float _1018){
+  return((float *) _1016 -> bytes)[_1017] = _1018;
 }
 
-int ArrayFloat_index(ArrayFloat _1046, float _1047);
+int ArrayFloat_index(ArrayFloat _1038, float _1039);
 
-int ArrayFloat_contains(ArrayFloat _1048, float _1049);
+int ArrayFloat_contains(ArrayFloat _1040, float _1041);
 
-int ArrayFloat_count(ArrayFloat _1050, float _1051);
+int ArrayFloat_count(ArrayFloat _1042, float _1043);
 
-int ArrayFloat_equal(ArrayFloat _1052, ArrayFloat _1053);
+int ArrayFloat_equal(ArrayFloat _1044, ArrayFloat _1045);
 
-int ArrayFloat_compare(ArrayFloat _1056, ArrayFloat _1057);
+int ArrayFloat_compare(ArrayFloat _1048, ArrayFloat _1049);
 
-Buffer ArrayFloat_write_repr(ArrayFloat _1058, Buffer _1059);
+Buffer ArrayFloat_write_repr(ArrayFloat _1050, Buffer _1051);
 
-Buffer ArrayFloat_write_str(ArrayFloat _1060, Buffer _1061);
+Buffer ArrayFloat_write_str(ArrayFloat _1052, Buffer _1053);
 
-String ArrayFloat_str(ArrayFloat _1062);
+String ArrayFloat_str(ArrayFloat _1054);
 
-String ArrayFloat_repr(ArrayFloat _1064);
+String ArrayFloat_repr(ArrayFloat _1056);
 
-static inline float ArrayFloat_updateindex(ArrayFloat _1083, int _1084, Symbol _1085, float _1086){
-  float * _1643 =((float *) _1083 -> bytes) + _1084, _1644 = _1086;
-  Symbol _1645 = _1085;
-  switch(_1645){
-    case 56 : return _1643[0] += _1644;
-    case 62 : return _1643[0] -= _1644;
-    case 54 : return _1643[0] *= _1644;
-    case 95 : return _1643[0] /= _1644;
+static inline float ArrayFloat_updateindex(ArrayFloat _1075, int _1076, Symbol _1077, float _1078){
+  float * _1630 =((float *) _1075 -> bytes) + _1076, _1631 = _1078;
+  Symbol _1632 = _1077;
+  switch(_1632){
+    case 56 : return _1630[0] += _1631;
+    case 62 : return _1630[0] -= _1631;
+    case 54 : return _1630[0] *= _1631;
+    case 95 : return _1630[0] /= _1631;
     case 75 : case 77 : case 249 : case 189 : case 15481 : case 15997 :{
-      static const X2CErrorSite _2214 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_updateindex",.line = 66,.runtime = 1};
-      x2c_error_raise_n(& _2214, 4477479911782, 1, Symbol_var(992), Symbol_var(_1645));
+      static const X2CErrorSite _2323 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_updateindex",.line = 66,.runtime = 1};
+      x2c_error_raise_n(& _2323, 4477479911782, 1, Symbol_var(992), Symbol_var(_1632));
       __builtin_unreachable();
     }
 
   }
   {
-    static const X2CErrorSite _2215 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_updateindex",.line = 66,.runtime = 1};
-    x2c_error_raise_n(& _2215, 136641504, 1, Symbol_var(992), Symbol_var(_1645));
+    static const X2CErrorSite _2324 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_updateindex",.line = 66,.runtime = 1};
+    x2c_error_raise_n(& _2324, 136641504, 1, Symbol_var(992), Symbol_var(_1632));
     __builtin_unreachable();
   }
 
 }
 
-static inline float ArrayFloat_postfixindex(ArrayFloat _1087, int _1088, Symbol _1089){
-  float _1090 = ArrayFloat_getindex(_1087, _1088);
-  if(_1089 == 1848)({
-    ArrayFloat _2090 = _1087;  int _2091 = _1088;  Symbol _2092 = 56;  int _2093 = 1;  ArrayFloat_updateindex(_2090, _2091, _2092, _2093);
+static inline float ArrayFloat_postfixindex(ArrayFloat _1079, int _1080, Symbol _1081){
+  float _1082 = ArrayFloat_getindex(_1079, _1080);
+  if(_1081 == 1848)({
+    Block _2181 =(Block) _1079;  int _2182 = _1080;  int _2180 = 1;  float * _2179 =((float *) _2181 -> bytes) + _2182;  _2179[0] += _2180;
   }
   );
-  else if(_1089 == 2046)({
-    ArrayFloat _2094 = _1087;  int _2095 = _1088;  Symbol _2096 = 62;  int _2097 = 1;  ArrayFloat_updateindex(_2094, _2095, _2096, _2097);
+  else if(_1081 == 2046)({
+    Block _2185 =(Block) _1079;  int _2186 = _1080;  int _2184 = 1;  float * _2183 =((float *) _2185 -> bytes) + _2186;  _2183[0] -= _2184;
   }
   );
   else{
-    static const X2CErrorSite _2216 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_postfixindex",.line = 66,.runtime = 1};
-    x2c_error_raise_n(& _2216, 136641504, 1, Symbol_var(992), Symbol_var(_1089));
+    static const X2CErrorSite _2325 = {.file = "../../lib/typed-array.x",.function = "ArrayFloat_postfixindex",.line = 66,.runtime = 1};
+    x2c_error_raise_n(& _2325, 136641504, 1, Symbol_var(992), Symbol_var(_1081));
     __builtin_unreachable();
   }
-  return _1090;
+  return _1082;
 }
 
-Array ArrayFloat_array(ArrayFloat _1094);
+Array ArrayFloat_array(ArrayFloat _1086);
 
-static inline Var ArrayFloat_var(ArrayFloat _1100){
-  return Var_new(111191951964264, _1100);
+static inline Var ArrayFloat_var(ArrayFloat _1092){
+  return Var_new(111191951964264, _1092);
 }
 
-static inline Block ArrayFloat_block(ArrayFloat _1101){
-  return(Block) _1101;
+static inline Block ArrayFloat_block(ArrayFloat _1093){
+  return(Block) _1093;
 }
 
-static inline ArrayFloat Var_arrayfloat(Var _1102){
-  return(ArrayFloat) Var_pointer(_1102);
+static inline ArrayFloat Var_arrayfloat(Var _1094){
+  return(ArrayFloat) Var_pointer(_1094);
 }
 
-ArrayFloat Array_arrayfloat(Array _1103);
+ArrayFloat Array_arrayfloat(Array _1095);
 
 void ArrayFloat_free(ArrayFloat);
 
-Iter ArrayFloat_iter(ArrayFloat _1120, Iter _1121);
+Iter ArrayFloat_iter(ArrayFloat _1110, Iter _1111);
 
-Var ArrayFloat_find(ArrayFloat _1122, Func _1123);
+Var ArrayFloat_find(ArrayFloat _1112, Func _1113);
 
 ArrayDbl ArrayDbl_new(void);
 
-int ArrayDbl_try_next(ArrayDbl _1206, int * _1207, double * _1208);
+int ArrayDbl_try_next(ArrayDbl _1196, int * _1197, double * _1198);
 
-double ArrayDbl_push(ArrayDbl _1209, double _1210);
+double ArrayDbl_push(ArrayDbl _1199, double _1200);
 
-int ArrayDbl_try_take_last(ArrayDbl _1211, double * _1212);
+int ArrayDbl_try_take_last(ArrayDbl _1201, double * _1202);
 
-double ArrayDbl_take_last(ArrayDbl _1213);
+double ArrayDbl_take_last(ArrayDbl _1203);
 
-double ArrayDbl_shift(ArrayDbl _1215);
+double ArrayDbl_shift(ArrayDbl _1205);
 
-double ArrayDbl_unshift(ArrayDbl _1217, double _1218);
+double ArrayDbl_unshift(ArrayDbl _1207, double _1208);
 
-double ArrayDbl_insert(ArrayDbl _1219, int _1220, double _1221);
+double ArrayDbl_insert(ArrayDbl _1209, int _1210, double _1211);
 
-double ArrayDbl_remove(ArrayDbl _1222, int _1223);
+double ArrayDbl_remove(ArrayDbl _1212, int _1213);
 
-ArrayDbl ArrayDbl_copy(ArrayDbl _1225);
+ArrayDbl ArrayDbl_copy(ArrayDbl _1215);
 
-ArrayDbl ArrayDbl_getslice(ArrayDbl _1226, int _1227, int _1228, int _1229);
+ArrayDbl ArrayDbl_getslice(ArrayDbl _1216, int _1217, int _1218, int _1219);
 
-ArrayDbl ArrayDbl_setslice(ArrayDbl _1230, int _1231, int _1232, ArrayDbl _1233);
+ArrayDbl ArrayDbl_setslice(ArrayDbl _1220, int _1221, int _1222, ArrayDbl _1223);
 
-ArrayDbl ArrayDbl_remslice(ArrayDbl _1234, int _1235, int _1236);
+ArrayDbl ArrayDbl_remslice(ArrayDbl _1224, int _1225, int _1226);
 
-ArrayDbl ArrayDbl_splice(ArrayDbl _1237, int _1238, int _1239, ArrayDbl _1240);
+ArrayDbl ArrayDbl_splice(ArrayDbl _1227, int _1228, int _1229, ArrayDbl _1230);
 
-ArrayDbl ArrayDbl_concat(ArrayDbl _1241, ArrayDbl _1242);
+ArrayDbl ArrayDbl_concat(ArrayDbl _1231, ArrayDbl _1232);
 
-ArrayDbl ArrayDbl_reverse(ArrayDbl _1243);
+ArrayDbl ArrayDbl_reverse(ArrayDbl _1233);
 
-int ArrayDbl_try_get(ArrayDbl _1244, int _1245, double * _1246);
+int ArrayDbl_try_get(ArrayDbl _1234, int _1235, double * _1236);
 
-static inline double ArrayDbl_getindex(ArrayDbl _1247, int _1248){
-  return((double *) _1247 -> bytes)[_1248];
+static inline double ArrayDbl_getindex(ArrayDbl _1237, int _1238){
+  return((double *) _1237 -> bytes)[_1238];
 }
 
-static inline double ArrayDbl_setindex(ArrayDbl _1249, int _1250, double _1251){
-  return((double *) _1249 -> bytes)[_1250] = _1251;
+static inline double ArrayDbl_setindex(ArrayDbl _1239, int _1240, double _1241){
+  return((double *) _1239 -> bytes)[_1240] = _1241;
 }
 
-int ArrayDbl_index(ArrayDbl _1271, double _1272);
+int ArrayDbl_index(ArrayDbl _1261, double _1262);
 
-int ArrayDbl_contains(ArrayDbl _1273, double _1274);
+int ArrayDbl_contains(ArrayDbl _1263, double _1264);
 
-int ArrayDbl_count(ArrayDbl _1275, double _1276);
+int ArrayDbl_count(ArrayDbl _1265, double _1266);
 
-int ArrayDbl_equal(ArrayDbl _1277, ArrayDbl _1278);
+int ArrayDbl_equal(ArrayDbl _1267, ArrayDbl _1268);
 
-int ArrayDbl_compare(ArrayDbl _1281, ArrayDbl _1282);
+int ArrayDbl_compare(ArrayDbl _1271, ArrayDbl _1272);
 
-Buffer ArrayDbl_write_repr(ArrayDbl _1283, Buffer _1284);
+Buffer ArrayDbl_write_repr(ArrayDbl _1273, Buffer _1274);
 
-Buffer ArrayDbl_write_str(ArrayDbl _1285, Buffer _1286);
+Buffer ArrayDbl_write_str(ArrayDbl _1275, Buffer _1276);
 
-String ArrayDbl_str(ArrayDbl _1287);
+String ArrayDbl_str(ArrayDbl _1277);
 
-String ArrayDbl_repr(ArrayDbl _1289);
+String ArrayDbl_repr(ArrayDbl _1279);
 
-static inline double ArrayDbl_updateindex(ArrayDbl _1308, int _1309, Symbol _1310, double _1311){
-  double * _1646 =((double *) _1308 -> bytes) + _1309, _1647 = _1311;
-  Symbol _1648 = _1310;
-  switch(_1648){
-    case 56 : return _1646[0] += _1647;
-    case 62 : return _1646[0] -= _1647;
-    case 54 : return _1646[0] *= _1647;
-    case 95 : return _1646[0] /= _1647;
+static inline double ArrayDbl_updateindex(ArrayDbl _1298, int _1299, Symbol _1300, double _1301){
+  double * _1633 =((double *) _1298 -> bytes) + _1299, _1634 = _1301;
+  Symbol _1635 = _1300;
+  switch(_1635){
+    case 56 : return _1633[0] += _1634;
+    case 62 : return _1633[0] -= _1634;
+    case 54 : return _1633[0] *= _1634;
+    case 95 : return _1633[0] /= _1634;
     case 75 : case 77 : case 249 : case 189 : case 15481 : case 15997 :{
-      static const X2CErrorSite _2217 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_updateindex",.line = 67,.runtime = 1};
-      x2c_error_raise_n(& _2217, 4477479911782, 1, Symbol_var(992), Symbol_var(_1648));
+      static const X2CErrorSite _2326 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_updateindex",.line = 67,.runtime = 1};
+      x2c_error_raise_n(& _2326, 4477479911782, 1, Symbol_var(992), Symbol_var(_1635));
       __builtin_unreachable();
     }
 
   }
   {
-    static const X2CErrorSite _2218 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_updateindex",.line = 67,.runtime = 1};
-    x2c_error_raise_n(& _2218, 136641504, 1, Symbol_var(992), Symbol_var(_1648));
+    static const X2CErrorSite _2327 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_updateindex",.line = 67,.runtime = 1};
+    x2c_error_raise_n(& _2327, 136641504, 1, Symbol_var(992), Symbol_var(_1635));
     __builtin_unreachable();
   }
 
 }
 
-static inline double ArrayDbl_postfixindex(ArrayDbl _1312, int _1313, Symbol _1314){
-  double _1315 = ArrayDbl_getindex(_1312, _1313);
-  if(_1314 == 1848)({
-    ArrayDbl _2130 = _1312;  int _2131 = _1313;  Symbol _2132 = 56;  int _2133 = 1;  ArrayDbl_updateindex(_2130, _2131, _2132, _2133);
+static inline double ArrayDbl_postfixindex(ArrayDbl _1302, int _1303, Symbol _1304){
+  double _1305 = ArrayDbl_getindex(_1302, _1303);
+  if(_1304 == 1848)({
+    Block _2221 =(Block) _1302;  int _2222 = _1303;  int _2220 = 1;  double * _2219 =((double *) _2221 -> bytes) + _2222;  _2219[0] += _2220;
   }
   );
-  else if(_1314 == 2046)({
-    ArrayDbl _2134 = _1312;  int _2135 = _1313;  Symbol _2136 = 62;  int _2137 = 1;  ArrayDbl_updateindex(_2134, _2135, _2136, _2137);
+  else if(_1304 == 2046)({
+    Block _2225 =(Block) _1302;  int _2226 = _1303;  int _2224 = 1;  double * _2223 =((double *) _2225 -> bytes) + _2226;  _2223[0] -= _2224;
   }
   );
   else{
-    static const X2CErrorSite _2219 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_postfixindex",.line = 67,.runtime = 1};
-    x2c_error_raise_n(& _2219, 136641504, 1, Symbol_var(992), Symbol_var(_1314));
+    static const X2CErrorSite _2328 = {.file = "../../lib/typed-array.x",.function = "ArrayDbl_postfixindex",.line = 67,.runtime = 1};
+    x2c_error_raise_n(& _2328, 136641504, 1, Symbol_var(992), Symbol_var(_1304));
     __builtin_unreachable();
   }
-  return _1315;
+  return _1305;
 }
 
-Array ArrayDbl_array(ArrayDbl _1319);
+Array ArrayDbl_array(ArrayDbl _1309);
 
-static inline Var ArrayDbl_var(ArrayDbl _1325){
-  return Var_new(108585885848, _1325);
+static inline Var ArrayDbl_var(ArrayDbl _1315){
+  return Var_new(108585885848, _1315);
 }
 
-static inline Block ArrayDbl_block(ArrayDbl _1326){
-  return(Block) _1326;
+static inline Block ArrayDbl_block(ArrayDbl _1316){
+  return(Block) _1316;
 }
 
-static inline ArrayDbl Var_arraydbl(Var _1327){
-  return(ArrayDbl) Var_pointer(_1327);
+static inline ArrayDbl Var_arraydbl(Var _1317){
+  return(ArrayDbl) Var_pointer(_1317);
 }
 
-ArrayDbl Array_arraydbl(Array _1328);
+ArrayDbl Array_arraydbl(Array _1318);
 
 void ArrayDbl_free(ArrayDbl);
 
-Iter ArrayDbl_iter(ArrayDbl _1345, Iter _1346);
+Iter ArrayDbl_iter(ArrayDbl _1333, Iter _1334);
 
-Var ArrayDbl_find(ArrayDbl _1347, Func _1348);
+Var ArrayDbl_find(ArrayDbl _1335, Func _1336);
 
 ArrayString ArrayString_new(void);
 
-int ArrayString_try_next(ArrayString _1431, int * _1432, String * _1433);
+int ArrayString_try_next(ArrayString _1419, int * _1420, String * _1421);
 
-String ArrayString_push(ArrayString _1434, String _1435);
+String ArrayString_push(ArrayString _1422, String _1423);
 
-int ArrayString_try_take_last(ArrayString _1436, String * _1437);
+int ArrayString_try_take_last(ArrayString _1424, String * _1425);
 
-String ArrayString_take_last(ArrayString _1438);
+String ArrayString_take_last(ArrayString _1426);
 
-String ArrayString_shift(ArrayString _1440);
+String ArrayString_shift(ArrayString _1428);
 
-String ArrayString_unshift(ArrayString _1442, String _1443);
+String ArrayString_unshift(ArrayString _1430, String _1431);
 
-String ArrayString_insert(ArrayString _1444, int _1445, String _1446);
+String ArrayString_insert(ArrayString _1432, int _1433, String _1434);
 
-String ArrayString_remove(ArrayString _1447, int _1448);
+String ArrayString_remove(ArrayString _1435, int _1436);
 
-ArrayString ArrayString_copy(ArrayString _1450);
+ArrayString ArrayString_copy(ArrayString _1438);
 
-ArrayString ArrayString_getslice(ArrayString _1451, int _1452, int _1453, int _1454);
+ArrayString ArrayString_getslice(ArrayString _1439, int _1440, int _1441, int _1442);
 
-ArrayString ArrayString_setslice(ArrayString _1455, int _1456, int _1457, ArrayString _1458);
+ArrayString ArrayString_setslice(ArrayString _1443, int _1444, int _1445, ArrayString _1446);
 
-ArrayString ArrayString_remslice(ArrayString _1459, int _1460, int _1461);
+ArrayString ArrayString_remslice(ArrayString _1447, int _1448, int _1449);
 
-ArrayString ArrayString_splice(ArrayString _1462, int _1463, int _1464, ArrayString _1465);
+ArrayString ArrayString_splice(ArrayString _1450, int _1451, int _1452, ArrayString _1453);
 
-ArrayString ArrayString_concat(ArrayString _1466, ArrayString _1467);
+ArrayString ArrayString_concat(ArrayString _1454, ArrayString _1455);
 
-ArrayString ArrayString_reverse(ArrayString _1468);
+ArrayString ArrayString_reverse(ArrayString _1456);
 
-int ArrayString_try_get(ArrayString _1469, int _1470, String * _1471);
+int ArrayString_try_get(ArrayString _1457, int _1458, String * _1459);
 
-static inline String ArrayString_getindex(ArrayString _1472, int _1473){
-  return((String *) _1472 -> bytes)[_1473];
+static inline String ArrayString_getindex(ArrayString _1460, int _1461){
+  return((String *) _1460 -> bytes)[_1461];
 }
 
-static inline String ArrayString_setindex(ArrayString _1474, int _1475, String _1476){
-  return((String *) _1474 -> bytes)[_1475] = _1476;
+static inline String ArrayString_setindex(ArrayString _1462, int _1463, String _1464){
+  return((String *) _1462 -> bytes)[_1463] = _1464;
 }
 
-int ArrayString_index(ArrayString _1496, String _1497);
+int ArrayString_index(ArrayString _1484, String _1485);
 
-int ArrayString_contains(ArrayString _1498, String _1499);
+int ArrayString_contains(ArrayString _1486, String _1487);
 
-int ArrayString_count(ArrayString _1500, String _1501);
+int ArrayString_count(ArrayString _1488, String _1489);
 
-int ArrayString_equal(ArrayString _1502, ArrayString _1503);
+int ArrayString_equal(ArrayString _1490, ArrayString _1491);
 
-int ArrayString_compare(ArrayString _1506, ArrayString _1507);
+int ArrayString_compare(ArrayString _1494, ArrayString _1495);
 
-Buffer ArrayString_write_repr(ArrayString _1508, Buffer _1509);
+Buffer ArrayString_write_repr(ArrayString _1496, Buffer _1497);
 
-Buffer ArrayString_write_str(ArrayString _1510, Buffer _1511);
+Buffer ArrayString_write_str(ArrayString _1498, Buffer _1499);
 
-String ArrayString_str(ArrayString _1512);
+String ArrayString_str(ArrayString _1500);
 
-String ArrayString_repr(ArrayString _1514);
+String ArrayString_repr(ArrayString _1502);
 
 String String_add(String, String);
 
-static inline String ArrayString_updateindex(ArrayString _1533, int _1534, Symbol _1535, String _1536){
-  String * _1649 =((String *) _1533 -> bytes) + _1534;
-  Symbol _1650 = _1535;
-  if(_1650 != 56){
-    static const X2CErrorSite _2220 = {.file = "../../lib/typed-array.x",.function = "ArrayString_updateindex",.line = 68,.runtime = 1};
-    x2c_error_raise_n(& _2220, 136641504, 1, Symbol_var(992), Symbol_var(_1650));
+static inline String ArrayString_updateindex(ArrayString _1521, int _1522, Symbol _1523, String _1524){
+  String * _1636 =((String *) _1521 -> bytes) + _1522;
+  Symbol _1637 = _1523;
+  if(_1637 != 56){
+    static const X2CErrorSite _2329 = {.file = "../../lib/typed-array.x",.function = "ArrayString_updateindex",.line = 68,.runtime = 1};
+    x2c_error_raise_n(& _2329, 136641504, 1, Symbol_var(992), Symbol_var(_1637));
     __builtin_unreachable();
   }
-  String _1651 = String_add(_1649[0], _1536);
-  return _1649[0] = _1651;
+  String _1638 = String_add(_1636[0], _1524);
+  return _1636[0] = _1638;
 }
 
-static _Noreturn inline String ArrayString_postfixindex(ArrayString _1537, int _1538, Symbol _1539){
-  (void) _1537;
-  (void) _1538;
+static _Noreturn inline String ArrayString_postfixindex(ArrayString _1525, int _1526, Symbol _1527){
+  (void) _1525;
+  (void) _1526;
   {
-    static const X2CErrorSite _2221 = {.file = "../../lib/typed-array.x",.function = "ArrayString_postfixindex",.line = 68,.runtime = 1};
-    x2c_error_raise_n(& _2221, 136641504, 1, Symbol_var(992), Symbol_var(_1539));
+    static const X2CErrorSite _2330 = {.file = "../../lib/typed-array.x",.function = "ArrayString_postfixindex",.line = 68,.runtime = 1};
+    x2c_error_raise_n(& _2330, 136641504, 1, Symbol_var(992), Symbol_var(_1527));
     __builtin_unreachable();
   }
 
 }
 
-Array ArrayString_array(ArrayString _1548);
+Array ArrayString_array(ArrayString _1537);
 
-static inline Var ArrayString_var(ArrayString _1554){
-  return Var_new(108585917732, _1554);
+static inline Var ArrayString_var(ArrayString _1543){
+  return Var_new(108585917732, _1543);
 }
 
-static inline Block ArrayString_block(ArrayString _1555){
-  return(Block) _1555;
+static inline Block ArrayString_block(ArrayString _1544){
+  return(Block) _1544;
 }
 
-static inline ArrayString Var_arraystring(Var _1556){
-  return(ArrayString) Var_pointer(_1556);
+static inline ArrayString Var_arraystring(Var _1545){
+  return(ArrayString) Var_pointer(_1545);
 }
 
-ArrayString Array_arraystring(Array _1557);
+ArrayString Array_arraystring(Array _1546);
 
 void ArrayString_free(ArrayString);
 
-Iter ArrayString_iter(ArrayString _1574, Iter _1575);
+Iter ArrayString_iter(ArrayString _1561, Iter _1562);
 
-Var ArrayString_find(ArrayString _1576, Func _1577);
+Var ArrayString_find(ArrayString _1563, Func _1564);
 
-void ArrayChar_clear(ArrayChar _1652);
+void ArrayChar_clear(ArrayChar _1639);
 
-size_t ArrayChar_len(ArrayChar _1653);
+size_t ArrayChar_len(ArrayChar _1640);
 
-size_t ArrayChar_capacity(ArrayChar _1654);
+size_t ArrayChar_capacity(ArrayChar _1641);
 
-int ArrayChar_truth(ArrayChar _1655);
+int ArrayChar_truth(ArrayChar _1642);
 
-void ArrayChar_pop(ArrayChar _1656);
+void ArrayChar_pop(ArrayChar _1643);
 
-void ArrayChar_free(ArrayChar _1657);
+void ArrayChar_free(ArrayChar _1644);
 
-void ArrayChar_truncate(ArrayChar _1658, size_t _1659);
+void ArrayChar_truncate(ArrayChar _1645, size_t _1646);
 
-void ArrayDbl_clear(ArrayDbl _1660);
+void ArrayDbl_clear(ArrayDbl _1647);
 
-size_t ArrayDbl_len(ArrayDbl _1661);
+size_t ArrayDbl_len(ArrayDbl _1648);
 
-size_t ArrayDbl_capacity(ArrayDbl _1662);
+size_t ArrayDbl_capacity(ArrayDbl _1649);
 
-int ArrayDbl_truth(ArrayDbl _1663);
+int ArrayDbl_truth(ArrayDbl _1650);
 
-void ArrayDbl_pop(ArrayDbl _1664);
+void ArrayDbl_pop(ArrayDbl _1651);
 
-void ArrayDbl_free(ArrayDbl _1665);
+void ArrayDbl_free(ArrayDbl _1652);
 
-void ArrayDbl_truncate(ArrayDbl _1666, size_t _1667);
+void ArrayDbl_truncate(ArrayDbl _1653, size_t _1654);
 
-void ArrayFloat_clear(ArrayFloat _1668);
+void ArrayFloat_clear(ArrayFloat _1655);
 
-size_t ArrayFloat_len(ArrayFloat _1669);
+size_t ArrayFloat_len(ArrayFloat _1656);
 
-size_t ArrayFloat_capacity(ArrayFloat _1670);
+size_t ArrayFloat_capacity(ArrayFloat _1657);
 
-int ArrayFloat_truth(ArrayFloat _1671);
+int ArrayFloat_truth(ArrayFloat _1658);
 
-void ArrayFloat_pop(ArrayFloat _1672);
+void ArrayFloat_pop(ArrayFloat _1659);
 
-void ArrayFloat_free(ArrayFloat _1673);
+void ArrayFloat_free(ArrayFloat _1660);
 
-void ArrayFloat_truncate(ArrayFloat _1674, size_t _1675);
+void ArrayFloat_truncate(ArrayFloat _1661, size_t _1662);
 
-void ArrayInt_clear(ArrayInt _1676);
+void ArrayInt_clear(ArrayInt _1663);
 
-size_t ArrayInt_len(ArrayInt _1677);
+size_t ArrayInt_len(ArrayInt _1664);
 
-size_t ArrayInt_capacity(ArrayInt _1678);
+size_t ArrayInt_capacity(ArrayInt _1665);
 
-int ArrayInt_truth(ArrayInt _1679);
+int ArrayInt_truth(ArrayInt _1666);
 
-void ArrayInt_pop(ArrayInt _1680);
+void ArrayInt_pop(ArrayInt _1667);
 
-void ArrayInt_free(ArrayInt _1681);
+void ArrayInt_free(ArrayInt _1668);
 
-void ArrayInt_truncate(ArrayInt _1682, size_t _1683);
+void ArrayInt_truncate(ArrayInt _1669, size_t _1670);
 
-void ArrayLong_clear(ArrayLong _1684);
+void ArrayLong_clear(ArrayLong _1671);
 
-size_t ArrayLong_len(ArrayLong _1685);
+size_t ArrayLong_len(ArrayLong _1672);
 
-size_t ArrayLong_capacity(ArrayLong _1686);
+size_t ArrayLong_capacity(ArrayLong _1673);
 
-int ArrayLong_truth(ArrayLong _1687);
+int ArrayLong_truth(ArrayLong _1674);
 
-void ArrayLong_pop(ArrayLong _1688);
+void ArrayLong_pop(ArrayLong _1675);
 
-void ArrayLong_free(ArrayLong _1689);
+void ArrayLong_free(ArrayLong _1676);
 
-void ArrayLong_truncate(ArrayLong _1690, size_t _1691);
+void ArrayLong_truncate(ArrayLong _1677, size_t _1678);
 
-void ArrayShort_clear(ArrayShort _1692);
+void ArrayShort_clear(ArrayShort _1679);
 
-size_t ArrayShort_len(ArrayShort _1693);
+size_t ArrayShort_len(ArrayShort _1680);
 
-size_t ArrayShort_capacity(ArrayShort _1694);
+size_t ArrayShort_capacity(ArrayShort _1681);
 
-int ArrayShort_truth(ArrayShort _1695);
+int ArrayShort_truth(ArrayShort _1682);
 
-void ArrayShort_pop(ArrayShort _1696);
+void ArrayShort_pop(ArrayShort _1683);
 
-void ArrayShort_free(ArrayShort _1697);
+void ArrayShort_free(ArrayShort _1684);
 
-void ArrayShort_truncate(ArrayShort _1698, size_t _1699);
+void ArrayShort_truncate(ArrayShort _1685, size_t _1686);
 
-void ArrayString_clear(ArrayString _1700);
+void ArrayString_clear(ArrayString _1687);
 
-size_t ArrayString_len(ArrayString _1701);
+size_t ArrayString_len(ArrayString _1688);
 
-size_t ArrayString_capacity(ArrayString _1702);
+size_t ArrayString_capacity(ArrayString _1689);
 
-int ArrayString_truth(ArrayString _1703);
+int ArrayString_truth(ArrayString _1690);
 
-void ArrayString_pop(ArrayString _1704);
+void ArrayString_pop(ArrayString _1691);
 
-void ArrayString_free(ArrayString _1705);
+void ArrayString_free(ArrayString _1692);
 
-void ArrayString_truncate(ArrayString _1706, size_t _1707);
+void ArrayString_truncate(ArrayString _1693, size_t _1694);
 
 int ArrayChar_truth(ArrayChar);
 

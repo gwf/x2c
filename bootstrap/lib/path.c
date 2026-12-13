@@ -294,6 +294,7 @@ void File_path_error(Var, String, int);
 
 void Path_remove_file(Path path){
   if(! __34) __35();
+  if(! String_truth(path)) return;
   if(unlink(path) && errno != ENOENT) File_path_error(String_var(__17), path, errno);
 }
 
@@ -322,13 +323,14 @@ static Var int_var(int);
 
 void Path_remove_tree(Path path){
   if(! __34) __35();
+  if(! String_truth(path)) return;
   String failed = NULL;
   int failure = 0;
   _remove_tree(path, &(failed), &(failure));
   if(String_truth(failed)){
     Var _52 = String_var(String_join(NULL, cons(String_var(String_new("Path.remove_tree")), NULL)));
     {
-      static const X2CErrorSite _78 = {.file = "../../lib/path.x",.function = "Path_remove_tree",.line = 188,.runtime = 1};
+      static const X2CErrorSite _78 = {.file = "../../lib/path.x",.function = "Path_remove_tree",.line = 190,.runtime = 1};
       x2c_error_raise_n(& _78, 20399393368, 3, Symbol_var(34096809266140), _52, Symbol_var(1051920), String_var(failed), Symbol_var(11703198), int_var(failure));
       __builtin_unreachable();
     }
@@ -359,7 +361,7 @@ Path Path_dirname(Path path);
 Path Path_absolute(Path path){
   if(! __34) __35();
   char buffer[PATH_MAX];
-  if(realpath(path, buffer)) return String_new(buffer);
+  if(String_truth(path) && realpath(path, buffer)) return String_new(buffer);
   if(! String_startswith(path, cons(String_var(__12), NULL))){
     if(! getcwd(buffer, sizeof(buffer))) File_path_error(String_var(__21), path, errno);
     path = Path_join(String_new(buffer), cons(String_var(path), NULL));
@@ -396,6 +398,7 @@ List Array_list_free(Array);
 
 List Path_list_dir(Path path){
   if(! __34) __35();
+  if(! String_truth(path)) File_path_error(String_var(__23), path, ENOENT);
   DIR * directory = opendir(path);
   if(! directory) File_path_error(String_var(__23), path, errno);
   Array names = Array_new();
@@ -407,6 +410,7 @@ List Path_list_dir(Path path){
 
 void Path_make_dirs(Path p){
   if(! __34) __35();
+  if(! String_truth(p)) File_path_error(String_var(__24), p, ENOENT);
   if(Path_is_dir(p)) return;
   Path parent = Path_dirname(p);
   if(! String_equal(parent, p)) Path_make_dirs(parent);
@@ -598,6 +602,7 @@ static int _mode(Path p){
 
 static struct stat _stat(String operation, String path){
   struct stat info;
+  if(! String_truth(path)) File_path_error(String_var(operation), path, ENOENT);
   if(stat(path, & info)) File_path_error(String_var(operation), path, errno);
   return info;
 }
@@ -876,6 +881,7 @@ static void _copy_tree(Path source, Path target){
 }
 
 static File _open(String operation, Path path, const char * mode){
+  if(! String_truth(path)) File_path_error(String_var(operation), path, ENOENT);
   File file = fopen(path, mode);
   if(! file) File_path_error(String_var(operation), path, errno);
   struct stat info;

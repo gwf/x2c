@@ -1279,7 +1279,7 @@ static String f12_declarations____declared_spelling(List key){
 
 static void f12_declarations____check_spelling(Compiler c, String spelling){
   if(c -> script && String_equal(c -> script -> body_name, spelling) && Sym_at_file_scope(c -> sym) && c -> token && c -> token -> type == 247 && ! c -> token -> len) return;
-  if(! c -> shallow && f12_declarations____is_reserved_spelling(spelling)) Compiler_report_error(c, 33658058, String_join(NULL, cons(String_var(__55), cons(String_var(spelling), cons(String_var(__59), NULL)))), c -> token, NULL);
+  if((! c -> shallow || List_truth(c -> macro_stack)) && f12_declarations____is_reserved_spelling(spelling)) Compiler_report_error(c, 33658058, String_join(NULL, cons(String_var(__55), cons(String_var(spelling), cons(String_var(__59), NULL)))), c -> token, NULL);
   String owner = f12_declarations____package_reserved_owner(c, spelling);
   if(String_truth(owner)) Compiler_report_error(c, 33658058, String_join(NULL, cons(String_var(__55), cons(String_var(spelling), cons(String_var(__60), cons(String_var(owner), cons(String_var(__55), NULL)))))), c -> token, NULL);
 }

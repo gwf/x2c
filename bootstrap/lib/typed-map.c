@@ -50,11 +50,11 @@ struct MapIntIntRecord{
 }
 ;
 
-static String __288, __287, __286, __285, __284;
+static String __292, __291, __290, __289, __288;
 
-static int __289 = 0;
+static int __293 = 0;
 
-__attribute__((constructor, noinline, cold)) static void __290(void);
+__attribute__((constructor, noinline, cold)) static void __294(void);
 
 static unsigned __0(int * _0);
 
@@ -162,15 +162,15 @@ static Var __27(int _283);
 
 static MapIntInt __28(MapIntInt _284, Context _285);
 
-static int __29(Iter _294, int * _295, int * _296);
+static int __29(Iter _295, int * _296, int * _297);
 
-static int __30(Iter _299, Var * _300);
+static int __30(Iter _300, Var * _301);
 
-static int __31(Iter _303, Var * _304);
+static int __31(Iter _304, Var * _305);
 
-static int __32(Iter _307, Var * _308);
+static int __32(Iter _308, Var * _309);
 
-static MapIntInt MapIntInt_export_context(MapIntInt _319, Context _320);
+static MapIntInt MapIntInt_export_context(MapIntInt _320, Context _321);
 
 struct MapLongDoubleRecord{
   long key;
@@ -284,15 +284,15 @@ static Var __60(double _614);
 
 static MapLongDouble __61(MapLongDouble _615, Context _616);
 
-static int __62(Iter _625, long * _626, double * _627);
+static int __62(Iter _626, long * _627, double * _628);
 
-static int __63(Iter _630, Var * _631);
+static int __63(Iter _631, Var * _632);
 
-static int __64(Iter _634, Var * _635);
+static int __64(Iter _635, Var * _636);
 
-static int __65(Iter _638, Var * _639);
+static int __65(Iter _639, Var * _640);
 
-static MapLongDouble MapLongDouble_export_context(MapLongDouble _650, Context _651);
+static MapLongDouble MapLongDouble_export_context(MapLongDouble _651, Context _652);
 
 struct MapStringStringRecord{
   String key;
@@ -406,15 +406,15 @@ static Var __93(String _945);
 
 static MapStringString __94(MapStringString _946, Context _947);
 
-static int __95(Iter _956, String * _957, String * _958);
+static int __95(Iter _957, String * _958, String * _959);
 
-static int __96(Iter _961, Var * _962);
+static int __96(Iter _962, Var * _963);
 
-static int __97(Iter _965, Var * _966);
+static int __97(Iter _966, Var * _967);
 
-static int __98(Iter _969, Var * _970);
+static int __98(Iter _970, Var * _971);
 
-static MapStringString MapStringString_export_context(MapStringString _981, Context _982);
+static MapStringString MapStringString_export_context(MapStringString _982, Context _983);
 
 struct MapStringIntRecord{
   String key;
@@ -529,15 +529,15 @@ static Var __126(int _1276);
 
 static MapStringInt __127(MapStringInt _1277, Context _1278);
 
-static int __128(Iter _1287, String * _1288, int * _1289);
+static int __128(Iter _1288, String * _1289, int * _1290);
 
-static int __129(Iter _1292, Var * _1293);
+static int __129(Iter _1293, Var * _1294);
 
-static int __130(Iter _1296, Var * _1297);
+static int __130(Iter _1297, Var * _1298);
 
-static int __131(Iter _1300, Var * _1301);
+static int __131(Iter _1301, Var * _1302);
 
-static MapStringInt MapStringInt_export_context(MapStringInt _1312, Context _1313);
+static MapStringInt MapStringInt_export_context(MapStringInt _1313, Context _1314);
 
 static String * _string_int_key(MapStringInt m, unsigned index);
 
@@ -737,275 +737,283 @@ __209;
 
 static void __210(void * _1574);
 
-typedef struct __211{
-  const void * _1578;
+static void __211(void * _1575);
+
+typedef struct __212{
+  const void * _1580;
 }
-__211;
+__212;
 
-static void __212(void * _1580);
+static void __213(void * _1582);
 
-typedef struct __213{
-  const void * _1584;
-  const void * _1585;
+typedef struct __214{
+  const void * _1586;
+  const void * _1587;
 }
-__213;
+__214;
 
-static void __214(void * _1587);
+static void __215(void * _1589);
 
-typedef struct __215{
-  const void * _1596;
+typedef struct __216{
+  const void * _1598;
 }
-__215;
+__216;
 
-static void __216(void * _1598);
+static void __217(void * _1600);
 
-static void __217(void * _1602);
+static void __218(void * _1604);
 
-typedef struct __218{
-  const void * _1603;
+typedef struct __219{
+  const void * _1605;
 }
-__218;
+__219;
 
-static void __219(void * _1605);
+static void __220(void * _1607);
 
-typedef struct __220{
-  const void * _1606;
+typedef struct __221{
+  const void * _1608;
 }
-__220;
+__221;
 
-static void __221(void * _1608);
+static void __222(void * _1610);
 
-typedef struct __222{
-  const void * _1614;
-  const void * _1615;
+typedef struct __223{
+  const void * _1616;
+  const void * _1617;
 }
-__222;
+__223;
 
-static void __223(void * _1617);
+static void __224(void * _1619);
 
-typedef struct __224{
-  const void * _1621;
-  const void * _1622;
+typedef struct __225{
   const void * _1623;
+  const void * _1624;
+  const void * _1625;
 }
-__224;
+__225;
 
-static void __225(void * _1625);
+static void __226(void * _1627);
 
-typedef struct __226{
-  const void * _1630;
+typedef struct __227{
+  const void * _1632;
 }
-__226;
+__227;
 
-static void __227(void * _1632);
+static void __228(void * _1634);
 
-typedef struct __228{
-  const void * _1637;
+typedef struct __229{
+  const void * _1639;
 }
-__228;
+__229;
 
-static void __229(void * _1639);
+static void __230(void * _1641);
 
-typedef struct __230{
-  const void * _1643;
-  const void * _1644;
+typedef struct __231{
+  const void * _1645;
+  const void * _1646;
 }
-__230;
+__231;
 
-static void __231(void * _1646);
+static void __232(void * _1648);
 
-typedef struct __232{
-  const void * _1650;
-  const void * _1651;
+typedef struct __233{
+  const void * _1652;
+  const void * _1653;
 }
-__232;
+__233;
 
-static void __233(void * _1653);
+static void __234(void * _1655);
 
-typedef struct __234{
-  const void * _1657;
-}
-__234;
-
-static void __235(void * _1659);
+static void __235(void * _1656);
 
 typedef struct __236{
-  const void * _1663;
-  const void * _1664;
+  const void * _1661;
 }
 __236;
 
-static void __237(void * _1666);
+static void __237(void * _1663);
 
 typedef struct __238{
-  const void * _1675;
+  const void * _1667;
+  const void * _1668;
 }
 __238;
 
-static void __239(void * _1677);
+static void __239(void * _1670);
 
-static void __240(void * _1681);
-
-typedef struct __241{
-  const void * _1682;
+typedef struct __240{
+  const void * _1679;
 }
-__241;
+__240;
 
-static void __242(void * _1684);
+static void __241(void * _1681);
+
+static void __242(void * _1685);
 
 typedef struct __243{
-  const void * _1685;
+  const void * _1686;
 }
 __243;
 
-static void __244(void * _1687);
+static void __244(void * _1688);
 
 typedef struct __245{
-  const void * _1693;
-  const void * _1694;
+  const void * _1689;
 }
 __245;
 
-static void __246(void * _1696);
+static void __246(void * _1691);
 
 typedef struct __247{
-  const void * _1700;
-  const void * _1701;
-  const void * _1702;
+  const void * _1697;
+  const void * _1698;
 }
 __247;
 
-static void __248(void * _1704);
+static void __248(void * _1700);
 
 typedef struct __249{
-  const void * _1709;
+  const void * _1704;
+  const void * _1705;
+  const void * _1706;
 }
 __249;
 
-static void __250(void * _1711);
+static void __250(void * _1708);
 
 typedef struct __251{
-  const void * _1716;
+  const void * _1713;
 }
 __251;
 
-static void __252(void * _1718);
+static void __252(void * _1715);
 
 typedef struct __253{
-  const void * _1722;
-  const void * _1723;
+  const void * _1720;
 }
 __253;
 
-static void __254(void * _1725);
+static void __254(void * _1722);
 
 typedef struct __255{
-  const void * _1729;
-  const void * _1730;
+  const void * _1726;
+  const void * _1727;
 }
 __255;
 
-static void __256(void * _1732);
+static void __256(void * _1729);
 
 typedef struct __257{
-  const void * _1736;
+  const void * _1733;
+  const void * _1734;
 }
 __257;
 
-static void __258(void * _1738);
+static void __258(void * _1736);
 
-typedef struct __259{
+static void __259(void * _1737);
+
+typedef struct __260{
   const void * _1742;
-  const void * _1743;
 }
-__259;
+__260;
 
-static void __260(void * _1745);
+static void __261(void * _1744);
 
-typedef struct __261{
-  const void * _1754;
+typedef struct __262{
+  const void * _1748;
+  const void * _1749;
 }
-__261;
+__262;
 
-static void __262(void * _1756);
-
-static void __263(void * _1760);
+static void __263(void * _1751);
 
 typedef struct __264{
-  const void * _1761;
+  const void * _1760;
 }
 __264;
 
-static void __265(void * _1763);
+static void __265(void * _1762);
 
-typedef struct __266{
-  const void * _1764;
+static void __266(void * _1766);
+
+typedef struct __267{
+  const void * _1767;
 }
-__266;
+__267;
 
-static void __267(void * _1766);
+static void __268(void * _1769);
 
-typedef struct __268{
-  const void * _1772;
-  const void * _1773;
+typedef struct __269{
+  const void * _1770;
 }
-__268;
+__269;
 
-static void __269(void * _1775);
+static void __270(void * _1772);
 
-typedef struct __270{
+typedef struct __271{
+  const void * _1778;
   const void * _1779;
-  const void * _1780;
-  const void * _1781;
 }
-__270;
+__271;
 
-static void __271(void * _1783);
+static void __272(void * _1781);
 
-typedef struct __272{
-  const void * _1790;
+typedef struct __273{
+  const void * _1785;
+  const void * _1786;
+  const void * _1787;
 }
-__272;
+__273;
 
-static void __273(void * _1792);
+static void __274(void * _1789);
 
-typedef struct __274{
-  const void * _1797;
+typedef struct __275{
+  const void * _1796;
 }
-__274;
+__275;
 
-static void __275(void * _1799);
+static void __276(void * _1798);
 
-typedef struct __276{
+typedef struct __277{
   const void * _1803;
-  const void * _1804;
 }
-__276;
+__277;
 
-static void __277(void * _1806);
+static void __278(void * _1805);
 
-typedef struct __278{
+typedef struct __279{
+  const void * _1809;
   const void * _1810;
-  const void * _1811;
 }
-__278;
+__279;
 
-static void __279(void * _1813);
+static void __280(void * _1812);
 
-typedef struct __280{
+typedef struct __281{
+  const void * _1816;
   const void * _1817;
 }
-__280;
+__281;
 
-static void __281(void * _1819);
+static void __282(void * _1819);
 
-typedef struct __282{
-  const void * _1823;
-  const void * _1824;
+static void __283(void * _1820);
+
+typedef struct __284{
+  const void * _1825;
 }
-__282;
+__284;
 
-static void __283(void * _1826);
+static void __285(void * _1827);
+
+typedef struct __286{
+  const void * _1831;
+  const void * _1832;
+}
+__286;
+
+static void __287(void * _1834);
 
 void x2c_register_tagged_descriptor(Symbol, String, VarMethods);
 
@@ -1014,10 +1022,10 @@ void x2c_register_tagged_descriptor(Symbol, String, VarMethods);
 
 
 
-__attribute__((constructor, noinline, cold)) static void __290(void){
+__attribute__((constructor, noinline, cold)) static void __294(void){
   x2c_initialize_protocols();
-  if(__289) return;
-  __289 = 1;
+  if(__293) return;
+  __293 = 1;
   __146 =(VarMethods){
     .str = __132, .repr = __133, .write_str = __134, .write_repr = __135, .equal = __136, .compare = __137, .truth = __138, .iter = __139, .contains = __140, .getindex = __141, .setindex = __142, .updateindex = __143, .postfixindex = __144, .export_context = __145
   }
@@ -1038,11 +1046,11 @@ __attribute__((constructor, noinline, cold)) static void __290(void){
   }
   ;
   x2c_register_tagged_descriptor(918134391927270, String_new("MapStringString"), __191);
-  __284 = String_new("MapIntInt");
-  __285 = String_new("MapLongDouble");
-  __286 = String_new("MapStringString");
-  __287 = String_new("");
-  __288 = String_new("MapStringInt");
+  __288 = String_new("MapIntInt");
+  __289 = String_new("MapLongDouble");
+  __290 = String_new("MapStringString");
+  __291 = String_new("");
+  __292 = String_new("MapStringInt");
 }
 
 static unsigned x2c_hash_word(unsigned long);
@@ -1078,8 +1086,8 @@ _Noreturn static void __6(unsigned _11){
   {
     Var _1513 = String_var(String_new("MapIntInt.reinsert"));
     {
-      static const X2CErrorSite _1835 = {.file = "../../lib/typed-map.x",.function = "__6",.line = 77,.runtime = 1};
-      x2c_error_raise_n(& _1835, 20800632064936, 2, Symbol_var(34096809266140), _1513, Symbol_var(209381969202), unsigned_var(_11));
+      static const X2CErrorSite _1843 = {.file = "../../lib/typed-map.x",.function = "__6",.line = 77,.runtime = 1};
+      x2c_error_raise_n(& _1843, 20800632064936, 2, Symbol_var(34096809266140), _1513, Symbol_var(209381969202), unsigned_var(_11));
       __builtin_unreachable();
     }
 
@@ -1091,8 +1099,8 @@ _Noreturn static void __7(unsigned _12){
   {
     Var _1514 = String_var(String_new("MapIntInt.insert"));
     {
-      static const X2CErrorSite _1836 = {.file = "../../lib/typed-map.x",.function = "__7",.line = 77,.runtime = 1};
-      x2c_error_raise_n(& _1836, 20800632064936, 2, Symbol_var(34096809266140), _1514, Symbol_var(209381969202), unsigned_var(_12));
+      static const X2CErrorSite _1844 = {.file = "../../lib/typed-map.x",.function = "__7",.line = 77,.runtime = 1};
+      x2c_error_raise_n(& _1844, 20800632064936, 2, Symbol_var(34096809266140), _1514, Symbol_var(209381969202), unsigned_var(_12));
       __builtin_unreachable();
     }
 
@@ -1409,8 +1417,8 @@ static int * MapIntInt_get_or_insert(MapIntInt _73, int * _74, int * _75, int * 
       if(_73 -> used + _92 >=(unsigned long) _93 * 3 / 4){
         if(! _92 || _92 < _93 / 8){
           if(_93 > ~ 0u / 2){
-            static const X2CErrorSite _1837 = {.file = "../../lib/typed-map.x",.function = "MapIntInt_get_or_insert",.line = 77,.runtime = 1};
-            x2c_error_raise_n(& _1837, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_93));
+            static const X2CErrorSite _1845 = {.file = "../../lib/typed-map.x",.function = "MapIntInt_get_or_insert",.line = 77,.runtime = 1};
+            x2c_error_raise_n(& _1845, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_93));
             __builtin_unreachable();
           }
           _93 *= 2;
@@ -1621,18 +1629,18 @@ static inline int __17(int * _149){
 String String_join(String, List);
 
 MapIntInt MapIntInt_new_capacity(unsigned _162){
-  if(! __289) __290();
+  if(! __293) __294();
   if(! x2c_typed_map_capacity(_162)){
     if(0){
       Var _1548 = String_var(String_join(NULL, cons(String_var(String_new("Map.new_capacity")), NULL)));
       {
-        static const X2CErrorSite _1838 = {.file = "../../lib/typed-map.x",.function = "MapIntInt_new_capacity",.line = 77,.runtime = 1};
-        x2c_error_raise_n(& _1838, 4372499598, 2, Symbol_var(34096809266140), _1548, Symbol_var(209381969202), unsigned_var(_162));
+        static const X2CErrorSite _1846 = {.file = "../../lib/typed-map.x",.function = "MapIntInt_new_capacity",.line = 77,.runtime = 1};
+        x2c_error_raise_n(& _1846, 4372499598, 2, Symbol_var(34096809266140), _1548, Symbol_var(209381969202), unsigned_var(_162));
         __builtin_unreachable();
       }
 
     }
-    (void) x2c_typed_map_error(__284);
+    (void) x2c_typed_map_error(__288);
   }
   MapIntInt _163 = 0;
   return MapIntInt_new_table(_163, _162);
@@ -1652,7 +1660,7 @@ int MapIntInt_try_get(MapIntInt _166, int _167, int * _168){
 }
 
 int MapIntInt_get(MapIntInt _169, int _170){
-  if(! __289) __290();
+  if(! __293) __294();
   int _171 =(int){
     0
   }
@@ -1662,7 +1670,7 @@ int MapIntInt_get(MapIntInt _169, int _170){
     0
   }
   ;
-  (void) x2c_typed_map_error(__284);
+  (void) x2c_typed_map_error(__288);
   return(int){
     0
   }
@@ -1670,7 +1678,7 @@ int MapIntInt_get(MapIntInt _169, int _170){
 }
 
 int MapIntInt_getindex(MapIntInt _172, int _173){
-  if(! __289) __290();
+  if(! __293) __294();
   return MapIntInt_get(_172, _173);
 }
 
@@ -1680,11 +1688,11 @@ int MapIntInt_getdefault(MapIntInt _174, int _175, int _176){
 }
 
 int MapIntInt_setdefault(MapIntInt _178, int _179, int _180){
-  if(! __289) __290();
-  if((void *) _178 == 0)(void) x2c_typed_map_error(__284);
+  if(! __293) __294();
+  if((void *) _178 == 0)(void) x2c_typed_map_error(__288);
   if(__16(& _179)){
-    static const X2CErrorSite _1839 = {.file = "../../lib/typed-map.x",.function = "MapIntInt_setdefault",.line = 77,.runtime = 1};
-    x2c_error_raise_n(& _1839, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapIntInt")));
+    static const X2CErrorSite _1847 = {.file = "../../lib/typed-map.x",.function = "MapIntInt_setdefault",.line = 77,.runtime = 1};
+    x2c_error_raise_n(& _1847, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapIntInt")));
     __builtin_unreachable();
   }
   int _181;
@@ -1697,18 +1705,18 @@ int MapIntInt_contains(MapIntInt _183, int _184){
 }
 
 void MapIntInt_set(MapIntInt _185, int _186, int _187){
-  if(! __289) __290();
-  if((void *) _185 == 0)(void) x2c_typed_map_error(__284);
+  if(! __293) __294();
+  if((void *) _185 == 0)(void) x2c_typed_map_error(__288);
   if(__16(& _186) || __17(& _187)){
-    static const X2CErrorSite _1840 = {.file = "../../lib/typed-map.x",.function = "MapIntInt_set",.line = 77,.runtime = 1};
-    x2c_error_raise_n(& _1840, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapIntInt")));
+    static const X2CErrorSite _1848 = {.file = "../../lib/typed-map.x",.function = "MapIntInt_set",.line = 77,.runtime = 1};
+    x2c_error_raise_n(& _1848, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapIntInt")));
     __builtin_unreachable();
   }
   MapIntInt_set_entry(_185, & _186, & _187);
 }
 
 int MapIntInt_setindex(MapIntInt _188, int _189, int _190){
-  if(! __289) __290();
+  if(! __293) __294();
   MapIntInt_set(_188, _189, _190);
   return _190;
 }
@@ -1718,7 +1726,7 @@ int MapIntInt_try_del(MapIntInt _191, int _192, int * _193){
 }
 
 int MapIntInt_del(MapIntInt _194, int _195){
-  if(! __289) __290();
+  if(! __293) __294();
   int _196 =(int){
     0
   }
@@ -1728,7 +1736,7 @@ int MapIntInt_del(MapIntInt _194, int _195){
     0
   }
   ;
-  (void) x2c_typed_map_error(__284);
+  (void) x2c_typed_map_error(__288);
 }
 
 MapIntInt MapIntInt_copy(MapIntInt _197){
@@ -1757,68 +1765,69 @@ long long Var_signed_from_bits(unsigned long long, int);
 
 static int __18(int * _207, Symbol _208, int _209){
   int * _1337 = _207, _1338 = _209;
-  Symbol _1339 = _208;
-  int _1340 = sizeof(int) > sizeof(int) ? 64 : 32;
-  unsigned long long _1341 = _1340 == 64 ? ~ 0ull : 0xFFFFFFFFull, _1342;
-  if((_1339 == 15481 || _1339 == 15997) &&((unsigned long long) _1338 >=(unsigned) _1340)){
+  unsigned long long _1339;
+  Symbol _1340 = _208;
+  int _1341 = sizeof(int) > sizeof(int) ? 64 : 32;
+  unsigned long long _1342 = _1341 == 64 ? ~ 0ull : 0xFFFFFFFFull;
+  if((_1340 == 15481 || _1340 == 15997) &&((unsigned long long) _1338 >=(unsigned) _1341)){
     long long _1343 = _1338;
     {
-      Var _1549 = Symbol_var(_1339);
+      Var _1549 = Symbol_var(_1340);
       Var _1550 = Var_box_long_long(_1343);
       {
-        static const X2CErrorSite _1841 = {.file = "../../lib/typed-map.x",.function = "__18",.line = 77,.runtime = 1};
-        x2c_error_raise_n(& _1841, 4477476686248, 3, Symbol_var(992), _1549, Symbol_var(7318440), _1550, Symbol_var(48833808), int_var(_1340));
+        static const X2CErrorSite _1849 = {.file = "../../lib/typed-map.x",.function = "__18",.line = 77,.runtime = 1};
+        x2c_error_raise_n(& _1849, 4477476686248, 3, Symbol_var(992), _1549, Symbol_var(7318440), _1550, Symbol_var(48833808), int_var(_1341));
         __builtin_unreachable();
       }
 
     }
 
   }
-  Symbol _1344 = _1339;
-  unsigned long long _1345 =(unsigned long long) _1337[0] & _1341, _1346 =(unsigned long long) _1338 & _1341;
-  int _1347 = _1340, _1348 = sizeof(int) >= sizeof(int) &&(int) - 1 > 0;
+  Symbol _1344 = _1340;
+  unsigned long long _1345 =(unsigned long long) _1337[0] & _1342, _1346 =(unsigned long long) _1338 & _1342;
+  int _1347 = _1341, _1348 = sizeof(int) >= sizeof(int) &&(int) - 1 > 0;
   unsigned long long _1349 = _1347 < 64 ?(1ull << _1347) - 1 : ~ 0ull;
   switch(_1344){
-    case 56 : _1342 = _1345 + _1346;
+    case 56 : _1339 = _1345 + _1346;
     break;
-    case 62 : _1342 = _1345 - _1346;
+    case 62 : _1339 = _1345 - _1346;
     break;
-    case 54 : _1342 = _1345 * _1346;
+    case 54 : _1339 = _1345 * _1346;
     break;
-    case 77 : _1342 = _1345 & _1346;
+    case 77 : _1339 = _1345 & _1346;
     break;
-    case 249 : _1342 = _1345 | _1346;
+    case 249 : _1339 = _1345 | _1346;
     break;
-    case 189 : _1342 = _1345 ^ _1346;
+    case 189 : _1339 = _1345 ^ _1346;
     break;
     case 95 : case 75 : if(! _1346){
-      static const X2CErrorSite _1842 = {.file = "../../lib/typed-map.x",.function = "__18",.line = 77,.runtime = 1};
-      x2c_error_raise_n(& _1842, 295748381854, 1, Symbol_var(992), Symbol_var(_1344));
+      static const X2CErrorSite _1850 = {.file = "../../lib/typed-map.x",.function = "__18",.line = 77,.runtime = 1};
+      x2c_error_raise_n(& _1850, 295748381854, 1, Symbol_var(992), Symbol_var(_1344));
       __builtin_unreachable();
     }
-    if(_1348) _1342 = _1344 == 95 ? _1345 / _1346 : _1345 % _1346;
+    if(_1348) _1339 = _1344 == 95 ? _1345 / _1346 : _1345 % _1346;
     else{
       long long _1350 = Var_signed_from_bits(_1345, _1347);
       long long _1351 = Var_signed_from_bits(_1346, _1347);
       unsigned long long _1352 = 1ull <<(_1347 - 1);
-      if(_1345 == _1352 && _1346 == _1349) _1342 = _1344 == 95 ? _1352 : 0;
-      else _1342 = _1344 == 95 ?(unsigned long long)(_1350 / _1351) :(unsigned long long)(_1350 % _1351);
+      if(_1345 == _1352 && _1346 == _1349) _1339 = _1344 == 95 ? _1352 : 0;
+      else _1339 = _1344 == 95 ?(unsigned long long)(_1350 / _1351) :(unsigned long long)(_1350 % _1351);
     }
     break;
-    case 15481 : _1342 = _1345 << _1346;
+    case 15481 : _1339 = _1345 << _1346;
     break;
-    case 15997 : _1342 = _1345 >> _1346;
-    if(! _1348 && _1346 &&(_1345 &(1ull <<(_1347 - 1)))) _1342 |= _1349 <<(_1347 - _1346);
+    case 15997 : _1339 = _1345 >> _1346;
+    if(! _1348 && _1346 &&(_1345 &(1ull <<(_1347 - 1)))) _1339 |= _1349 <<(_1347 - _1346);
     break;
     default:{
-      static const X2CErrorSite _1843 = {.file = "../../lib/typed-map.x",.function = "__18",.line = 77,.runtime = 1};
-      x2c_error_raise_n(& _1843, 136641504, 1, Symbol_var(992), Symbol_var(_1344));
+      static const X2CErrorSite _1851 = {.file = "../../lib/typed-map.x",.function = "__18",.line = 77,.runtime = 1};
+      x2c_error_raise_n(& _1851, 136641504, 1, Symbol_var(992), Symbol_var(_1344));
       __builtin_unreachable();
     }
 
   }
-  _1342 &= _1349;
-  return _1337[0] =(int) _1342;
+  _1339 &= _1349;
+  return _1337[0] =(int) _1339;
 }
 
 static int * __19(MapIntInt _210, unsigned _211){
@@ -1827,14 +1836,14 @@ static int * __19(MapIntInt _210, unsigned _211){
 
 static __attribute__((noinline)) int __20(MapIntInt _214, int _215, Symbol _216, int _217){
   long _218 = MapIntInt_find_index(_214, & _215);
-  if(_218 < 0)(void) x2c_typed_map_error(__284);
+  if(_218 < 0)(void) x2c_typed_map_error(__288);
   int * _219 = __19(_214, (unsigned) _218);
   return __18(_219, _216, _217);
 }
 
 int MapIntInt_updateindex(MapIntInt _220, int _221, Symbol _222, int _223){
-  if(! __289) __290();
-  if((void *) _220 == 0)(void) x2c_typed_map_error(__284);
+  if(! __293) __294();
+  if((void *) _220 == 0)(void) x2c_typed_map_error(__288);
   if(_222 != 56) return __20(_220, _221, _222, _223);
   int _224;
   int * _225 = MapIntInt_get_or_insert(_220, & _221, & _223, & _224);
@@ -1843,10 +1852,10 @@ int MapIntInt_updateindex(MapIntInt _220, int _221, Symbol _222, int _223){
 }
 
 int MapIntInt_postfixindex(MapIntInt _226, int _227, Symbol _228){
-  if(! __289) __290();
-  if((void *) _226 == 0)(void) x2c_typed_map_error(__284);
+  if(! __293) __294();
+  if((void *) _226 == 0)(void) x2c_typed_map_error(__288);
   long _229 = MapIntInt_find_index(_226, & _227);
-  if(_229 < 0)(void) x2c_typed_map_error(__284);
+  if(_229 < 0)(void) x2c_typed_map_error(__288);
   int * _230 = __19(_226, (unsigned) _229);
   int _231 = _230[0];
   if(! 1)(void) x2c_typed_map_bad_op(_228);
@@ -2083,76 +2092,95 @@ Pool Context_pool(Context);
 static MapIntInt __28(MapIntInt _284, Context _285){
   if(! 0 && ! 0) return NULL;
   if(! 0 && ! 0 && ! Context_pool(_285)) return NULL;
-  MapIntInt _286 = MapIntInt_new_table(_284, _284 -> capacity), _287 = NULL;
+  Scope _286 = Scope_owner(_284);
+  MapIntInt _287, _288 = NULL;
   {
-    __209 _1577 ={
+    Scope_push(& _286);
+    {
+      {
+        X2CCleanup _1576 ={
+          .fn = __211, .env = 0
+        }
+        ;
+        x2c_cleanup_push(& _1576);
+        {
+          _287 = MapIntInt_new_table(_284, _284 -> capacity);
+        }
+        x2c_cleanup_leave(& _1576);
+      }
+
+    }
+
+  }
+  {
+    __209 _1579 ={
       0
     }
     ;
-    _1577._1571 =(const void *) & _287;
-    _1577._1572 =(const void *) & _286;
-    X2CCleanup _1575 ={
-      .fn = __210, .env = & _1577
+    _1579._1571 =(const void *) & _288;
+    _1579._1572 =(const void *) & _287;
+    X2CCleanup _1577 ={
+      .fn = __210, .env = & _1579
     }
     ;
-    x2c_cleanup_push(& _1575);
+    x2c_cleanup_push(& _1577);
     {
-      unsigned _288 = 0;
-      int _289;
+      unsigned _289 = 0;
       int _290;
-      while(MapIntInt_try_next(_284, &(_288), &(_289), &(_290))){
-        _289 = _289;
+      int _291;
+      while(MapIntInt_try_next(_284, &(_289), &(_290), &(_291))){
         _290 = _290;
-        MapIntInt_set(_286, _289, _290);
+        _291 = _291;
+        MapIntInt_set(_287, _290, _291);
       }
       {
-        MapIntInt _1576 = _287 = _286;
+        MapIntInt _1578 = _288 = _287;
         {
-          x2c_cleanup_leave(& _1575);
-          return _1576;
+          x2c_cleanup_leave(& _1577);
+          return _1578;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1575);
+    x2c_cleanup_leave(& _1577);
   }
 
 }
 
 Var Var_new(Symbol, ...);
 
-Var MapIntInt_var(MapIntInt _291){
-  return Var_new(28691016207272, _291);
+Var MapIntInt_var(MapIntInt _292){
+  return Var_new(28691016207272, _292);
 }
 
 void * Var_pointer(Var);
 
-MapIntInt Var_mapintint(Var _292){
-  return(MapIntInt) Var_pointer(_292);
+MapIntInt Var_mapintint(Var _293){
+  return(MapIntInt) Var_pointer(_293);
 }
 
-static int __29(Iter _294, int * _295, int * _296){
-  MapIntInt _297 = Var_mapintint(_294 -> obj);
-  unsigned _298 = Var_uint(Var_convert_at(_294 -> state, 3847013, ({ static const X2CErrorSite _1844 = {.file = "../../lib/typed-map.x",.function = "__29",.line = 77,.runtime = 1}; & _1844; })));
-  if(! MapIntInt_try_next(_297, &(_298), &((* _295)), &((* _296)))) return 0;
-  _294 -> state = unsigned_var(_298);
+static int __29(Iter _295, int * _296, int * _297){
+  MapIntInt _298 = Var_mapintint(_295 -> obj);
+  unsigned _299 = Var_uint(Var_convert_at(_295 -> state, 3847013, ({ static const X2CErrorSite _1852 = {.file = "../../lib/typed-map.x",.function = "__29",.line = 77,.runtime = 1}; & _1852; })));
+  if(! MapIntInt_try_next(_298, &(_299), &((* _296)), &((* _297)))) return 0;
+  _295 -> state = unsigned_var(_299);
   return 1;
 }
 
-static int __30(Iter _299, Var * _300){
-  int _301;
+static int __30(Iter _300, Var * _301){
   int _302;
-  if(! __29(_299, &(_301), &(_302))) return 0;
-  * _300 = __27(_302);
+  int _303;
+  if(! __29(_300, &(_302), &(_303))) return 0;
+  * _301 = __27(_303);
   return 1;
 }
 
-static int __31(Iter _303, Var * _304){
-  int _305;
+static int __31(Iter _304, Var * _305){
   int _306;
-  if(! __29(_303, &(_305), &(_306))) return 0;
-  * _304 = __26(_305);
+  int _307;
+  if(! __29(_304, &(_306), &(_307))) return 0;
+  * _305 = __26(_306);
   return 1;
 }
 
@@ -2160,30 +2188,30 @@ static Var List_var(List);
 
 List cons(Var, List);
 
-static int __32(Iter _307, Var * _308){
-  int _309;
+static int __32(Iter _308, Var * _309){
   int _310;
-  if(! __29(_307, &(_309), &(_310))) return 0;
-  Var _311 = __26(_309), _312 = __27(_310);
-  * _308 = List_var(cons(_311, cons(_312, NULL)));
+  int _311;
+  if(! __29(_308, &(_310), &(_311))) return 0;
+  Var _312 = __26(_310), _313 = __27(_311);
+  * _309 = List_var(cons(_312, cons(_313, NULL)));
   return 1;
 }
 
 Iter Iter_init(Iter, Var, IterNextFn, Var);
 
-Iter MapIntInt_iter(MapIntInt _313, Iter _314){
-  if((void *) _313 == 0) return Iter_init(_314, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_314, MapIntInt_var(_313), __30, int_var(0));
+Iter MapIntInt_iter(MapIntInt _314, Iter _315){
+  if((void *) _314 == 0) return Iter_init(_315, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_315, MapIntInt_var(_314), __30, int_var(0));
 }
 
-Iter MapIntInt_keys(MapIntInt _315, Iter _316){
-  if((void *) _315 == 0) return Iter_init(_316, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_316, MapIntInt_var(_315), __31, int_var(0));
+Iter MapIntInt_keys(MapIntInt _316, Iter _317){
+  if((void *) _316 == 0) return Iter_init(_317, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_317, MapIntInt_var(_316), __31, int_var(0));
 }
 
-Iter MapIntInt_enumerate(MapIntInt _317, Iter _318){
-  if((void *) _317 == 0) return Iter_init(_318, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_318, MapIntInt_var(_317), __32, int_var(0));
+Iter MapIntInt_enumerate(MapIntInt _318, Iter _319){
+  if((void *) _318 == 0) return Iter_init(_319, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_319, MapIntInt_var(_318), __32, int_var(0));
 }
 
 int Context_owns(Context, void *);
@@ -2194,100 +2222,97 @@ void Context_move_block(Context, Block);
 
 void Context_move_scope(Context, Scope);
 
-static MapIntInt MapIntInt_export_context(MapIntInt _319, Context _320){
-  if((void *) _319 == 0 || ! Context_owns(_320, _319)) return _319;
-  MapIntInt _321 = __28(_319, _320);
+static MapIntInt MapIntInt_export_context(MapIntInt _320, Context _321){
+  if((void *) _320 == 0 || ! Context_owns(_321, _320)) return _320;
+  MapIntInt _322 = __28(_320, _321);
   {
-    __211 _1583 ={
+    __212 _1585 ={
       0
     }
     ;
-    _1583._1578 =(const void *) & _321;
-    X2CCleanup _1581 ={
-      .fn = __212, .env = & _1583
+    _1585._1580 =(const void *) & _322;
+    X2CCleanup _1583 ={
+      .fn = __213, .env = & _1585
     }
     ;
-    x2c_cleanup_push(& _1581);
+    x2c_cleanup_push(& _1583);
     {
-      if((void *) _321 != 0){
-        Bytes _322 = _319 -> hashes, _323 = _319 -> entries;
-        Scope _324 = Scope_owner(_319);
-        Block_move_to(Bytes_block(_321 -> hashes), & _324);
-        Block_move_to(Bytes_block(_321 -> entries), & _324);
-        _319 -> hashes = _321 -> hashes;
-        _319 -> entries = _321 -> entries;
-        _319 -> used = _321 -> used;
-        _319 -> capacity = _321 -> capacity;
-        _319 -> mask = _321 -> mask;
-        Bytes_free(_322);
+      if((void *) _322 != 0){
+        Bytes _323 = _320 -> hashes, _324 = _320 -> entries;
+        _320 -> hashes = _322 -> hashes;
+        _320 -> entries = _322 -> entries;
+        _320 -> used = _322 -> used;
+        _320 -> capacity = _322 -> capacity;
+        _320 -> mask = _322 -> mask;
         Bytes_free(_323);
-        _321 -> hashes = 0;
-        _321 -> entries = 0;
-        MapIntInt_free_table(_321);
-        _321 = NULL;
+        Bytes_free(_324);
+        _322 -> hashes = 0;
+        _322 -> entries = 0;
+        MapIntInt_free_table(_322);
+        _322 = NULL;
       }
-      Context_move_allocation(_320, _319);
-      Context_move_block(_320, Bytes_block(_319 -> hashes));
-      Context_move_block(_320, Bytes_block(_319 -> entries));
-      Context_move_scope(_320, _319 -> scope);
+      Context_move_allocation(_321, _320);
+      Context_move_block(_321, Bytes_block(_320 -> hashes));
+      Context_move_block(_321, Bytes_block(_320 -> entries));
+      Context_move_scope(_321, _320 -> scope);
       {
-        MapIntInt _1582 = _319;
+        MapIntInt _1584 = _320;
         {
-          x2c_cleanup_leave(& _1581);
-          return _1582;
+          x2c_cleanup_leave(& _1583);
+          return _1584;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1581);
+    x2c_cleanup_leave(& _1583);
   }
 
 }
 
-void MapIntInt_cleanup(MapIntInt _293){
-  MapIntInt_free_table(_293);
+void MapIntInt_cleanup(MapIntInt _294){
+  MapIntInt_free_table(_294);
 }
 
 MapIntInt Map_mapintint(Map _325){
-  if(! __289) __290();
+  if(! __293) __294();
   if((void *) _325 == 0) return 0;
   MapIntInt _326 = 0;
   _326 = MapIntInt_new_table(_326, 2);
   MapIntInt _327 = 0;
   {
-    __213 _1593 ={
+    __214 _1595 ={
       0
     }
     ;
-    _1593._1584 =(const void *) & _327;
-    _1593._1585 =(const void *) & _326;
-    X2CCleanup _1591 ={
-      .fn = __214, .env = & _1593
+    _1595._1586 =(const void *) & _327;
+    _1595._1587 =(const void *) & _326;
+    X2CCleanup _1593 ={
+      .fn = __215, .env = & _1595
     }
     ;
-    x2c_cleanup_push(& _1591);
+    x2c_cleanup_push(& _1593);
     {
       unsigned _328 = 0;
       Var _329, _330;
       while(Map_try_next(_325, &(_328), &(_329), &(_330)))({
-        MapIntInt _1588 = _326;  int _1589 = Var_int(Var_convert_at(_329, 3453797, ({ static const X2CErrorSite _1845 = {.file = "../../lib/typed-map.x",.function = "Map_mapintint",.line = 77,.runtime = 1}; & _1845; })));
-        int _1590 = Var_int(Var_convert_at(_330, 3453797, ({ static const X2CErrorSite _1846 = {.file = "../../lib/typed-map.x",.function = "Map_mapintint",.line = 77,.runtime = 1}; & _1846; })));
-        MapIntInt_setindex(_1588, _1589, _1590);
+        MapIntInt _1590 = _326;  int _1591 = Var_int(Var_convert_at(_329, 3453797, ({ static const X2CErrorSite _1853 = {.file = "../../lib/typed-map.x",.function = "Map_mapintint",.line = 77,.runtime = 1}; & _1853; })));
+        int _1592 = Var_int(Var_convert_at(_330, 3453797, ({ static const X2CErrorSite _1854 = {.file = "../../lib/typed-map.x",.function = "Map_mapintint",.line = 77,.runtime = 1}; & _1854; })));
+        MapIntInt_setindex(_1590, _1591, _1592);
       }
       );
       _327 = _326;
       {
-        MapIntInt _1592 = _326;
+        MapIntInt _1594 = _326;
         {
-          x2c_cleanup_leave(& _1591);
-          return _1592;
+          x2c_cleanup_leave(& _1593);
+          return _1594;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1591);
+    x2c_cleanup_leave(& _1593);
   }
 
 }
@@ -2310,10 +2335,10 @@ static void __36(double * _336){
 
 _Noreturn static void __39(unsigned _342){
   {
-    Var _1594 = String_var(String_new("MapLongDouble.reinsert"));
+    Var _1596 = String_var(String_new("MapLongDouble.reinsert"));
     {
-      static const X2CErrorSite _1847 = {.file = "../../lib/typed-map.x",.function = "__39",.line = 78,.runtime = 1};
-      x2c_error_raise_n(& _1847, 20800632064936, 2, Symbol_var(34096809266140), _1594, Symbol_var(209381969202), unsigned_var(_342));
+      static const X2CErrorSite _1855 = {.file = "../../lib/typed-map.x",.function = "__39",.line = 78,.runtime = 1};
+      x2c_error_raise_n(& _1855, 20800632064936, 2, Symbol_var(34096809266140), _1596, Symbol_var(209381969202), unsigned_var(_342));
       __builtin_unreachable();
     }
 
@@ -2323,10 +2348,10 @@ _Noreturn static void __39(unsigned _342){
 
 _Noreturn static void __40(unsigned _343){
   {
-    Var _1595 = String_var(String_new("MapLongDouble.insert"));
+    Var _1597 = String_var(String_new("MapLongDouble.insert"));
     {
-      static const X2CErrorSite _1848 = {.file = "../../lib/typed-map.x",.function = "__40",.line = 78,.runtime = 1};
-      x2c_error_raise_n(& _1848, 20800632064936, 2, Symbol_var(34096809266140), _1595, Symbol_var(209381969202), unsigned_var(_343));
+      static const X2CErrorSite _1856 = {.file = "../../lib/typed-map.x",.function = "__40",.line = 78,.runtime = 1};
+      x2c_error_raise_n(& _1856, 20800632064936, 2, Symbol_var(34096809266140), _1597, Symbol_var(209381969202), unsigned_var(_343));
       __builtin_unreachable();
     }
 
@@ -2377,16 +2402,16 @@ static Bytes MapLongDouble_new_controls(MapLongDouble _354, unsigned _355){
   else if(0) _357 +=(size_t) _355 * sizeof(unsigned);
   Bytes _358 = Bytes_new(_357);
   {
-    __215 _1601 ={
+    __216 _1603 ={
       0
     }
     ;
-    _1601._1596 =(const void *) & _358;
-    X2CCleanup _1599 ={
-      .fn = __216, .env = & _1601
+    _1603._1598 =(const void *) & _358;
+    X2CCleanup _1601 ={
+      .fn = __217, .env = & _1603
     }
     ;
-    x2c_cleanup_push(& _1599);
+    x2c_cleanup_push(& _1601);
     {
       _358 = Bytes_append(_358, 0, 1);
       memset(_358, 128, _356);
@@ -2399,16 +2424,16 @@ static Bytes MapLongDouble_new_controls(MapLongDouble _354, unsigned _355){
       Bytes _361 = _358;
       _358 = NULL;
       {
-        Bytes _1600 = _361;
+        Bytes _1602 = _361;
         {
-          x2c_cleanup_leave(& _1599);
-          return _1600;
+          x2c_cleanup_leave(& _1601);
+          return _1602;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1599);
+    x2c_cleanup_leave(& _1601);
   }
 
 }
@@ -2503,44 +2528,44 @@ static void __47(MapLongDouble _387, unsigned _388){
   Scope _393 = Scope_owner(Bytes_block(_387 -> hashes));
   Bytes _394 = NULL;
   {
-    __220 _1613 ={
+    __221 _1615 ={
       0
     }
     ;
-    _1613._1606 =(const void *) & _394;
-    X2CCleanup _1609 ={
-      .fn = __221, .env = & _1613
+    _1615._1608 =(const void *) & _394;
+    X2CCleanup _1611 ={
+      .fn = __222, .env = & _1615
     }
     ;
-    x2c_cleanup_push(& _1609);
+    x2c_cleanup_push(& _1611);
     {
       Bytes _395 = NULL;
       {
-        __218 _1612 ={
+        __219 _1614 ={
           0
         }
         ;
-        _1612._1603 =(const void *) & _395;
-        X2CCleanup _1610 ={
-          .fn = __219, .env = & _1612
+        _1614._1605 =(const void *) & _395;
+        X2CCleanup _1612 ={
+          .fn = __220, .env = & _1614
         }
         ;
-        x2c_cleanup_push(& _1610);
+        x2c_cleanup_push(& _1612);
         {
           {
             Scope_push(& _393);
             {
-              X2CCleanup _1611 ={
-                .fn = __217, .env = 0
+              X2CCleanup _1613 ={
+                .fn = __218, .env = 0
               }
               ;
-              x2c_cleanup_push(& _1611);
+              x2c_cleanup_push(& _1613);
               {
                 _394 = MapLongDouble_new_controls(_387, _388);
                 _395 = Bytes_new(sizeof(struct MapLongDoubleRecord));
                 _395 = Bytes_append(_395, 0, _388);
               }
-              x2c_cleanup_leave(& _1611);
+              x2c_cleanup_leave(& _1613);
             }
 
           }
@@ -2567,11 +2592,11 @@ static void __47(MapLongDouble _387, unsigned _388){
           Bytes_free((Bytes) _389);
           Bytes_free((Bytes) _390);
         }
-        x2c_cleanup_leave(& _1610);
+        x2c_cleanup_leave(& _1612);
       }
 
     }
-    x2c_cleanup_leave(& _1609);
+    x2c_cleanup_leave(& _1611);
   }
 
 }
@@ -2611,8 +2636,8 @@ static double * MapLongDouble_get_or_insert(MapLongDouble _404, long * _405, dou
       if(_404 -> used + _423 >=(unsigned long) _424 * 3 / 4){
         if(! _423 || _423 < _424 / 8){
           if(_424 > ~ 0u / 2){
-            static const X2CErrorSite _1849 = {.file = "../../lib/typed-map.x",.function = "MapLongDouble_get_or_insert",.line = 78,.runtime = 1};
-            x2c_error_raise_n(& _1849, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_424));
+            static const X2CErrorSite _1857 = {.file = "../../lib/typed-map.x",.function = "MapLongDouble_get_or_insert",.line = 78,.runtime = 1};
+            x2c_error_raise_n(& _1857, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_424));
             __builtin_unreachable();
           }
           _424 *= 2;
@@ -2689,30 +2714,30 @@ static MapLongDouble MapLongDouble_copy_entries(MapLongDouble _447){
   if(MapLongDouble_truth(_447)) while(_447 -> used >(unsigned long) _448 * 3 / 4) _448 *= 2;
   MapLongDouble _449 = MapLongDouble_new_table(_447, _448), _450 = 0;
   {
-    __222 _1620 ={
+    __223 _1622 ={
       0
     }
     ;
-    _1620._1614 =(const void *) & _450;
-    _1620._1615 =(const void *) & _449;
-    X2CCleanup _1618 ={
-      .fn = __223, .env = & _1620
+    _1622._1616 =(const void *) & _450;
+    _1622._1617 =(const void *) & _449;
+    X2CCleanup _1620 ={
+      .fn = __224, .env = & _1622
     }
     ;
-    x2c_cleanup_push(& _1618);
+    x2c_cleanup_push(& _1620);
     {
       __48(_449, _447);
       {
-        MapLongDouble _1619 = _450 = _449;
+        MapLongDouble _1621 = _450 = _449;
         {
-          x2c_cleanup_leave(& _1618);
-          return _1619;
+          x2c_cleanup_leave(& _1620);
+          return _1621;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1618);
+    x2c_cleanup_leave(& _1620);
   }
 
 }
@@ -2726,31 +2751,31 @@ static MapLongDouble MapLongDouble_merge_entries(MapLongDouble _451, MapLongDoub
   }
   MapLongDouble _454 = 0;
   {
-    __224 _1628 ={
+    __225 _1630 ={
       0
     }
     ;
-    _1628._1621 =(const void *) & _453;
-    _1628._1622 =(const void *) & _454;
-    _1628._1623 =(const void *) & _451;
-    X2CCleanup _1626 ={
-      .fn = __225, .env = & _1628
+    _1630._1623 =(const void *) & _453;
+    _1630._1624 =(const void *) & _454;
+    _1630._1625 =(const void *) & _451;
+    X2CCleanup _1628 ={
+      .fn = __226, .env = & _1630
     }
     ;
-    x2c_cleanup_push(& _1626);
+    x2c_cleanup_push(& _1628);
     {
       __48(_451, _452);
       {
-        MapLongDouble _1627 = _454 = _451;
+        MapLongDouble _1629 = _454 = _451;
         {
-          x2c_cleanup_leave(& _1626);
-          return _1627;
+          x2c_cleanup_leave(& _1628);
+          return _1629;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1626);
+    x2c_cleanup_leave(& _1628);
   }
 
 }
@@ -2811,18 +2836,18 @@ static inline int __50(double * _480){
 }
 
 MapLongDouble MapLongDouble_new_capacity(unsigned _493){
-  if(! __289) __290();
+  if(! __293) __294();
   if(! x2c_typed_map_capacity(_493)){
     if(0){
-      Var _1629 = String_var(String_join(NULL, cons(String_var(String_new("Map.new_capacity")), NULL)));
+      Var _1631 = String_var(String_join(NULL, cons(String_var(String_new("Map.new_capacity")), NULL)));
       {
-        static const X2CErrorSite _1850 = {.file = "../../lib/typed-map.x",.function = "MapLongDouble_new_capacity",.line = 78,.runtime = 1};
-        x2c_error_raise_n(& _1850, 4372499598, 2, Symbol_var(34096809266140), _1629, Symbol_var(209381969202), unsigned_var(_493));
+        static const X2CErrorSite _1858 = {.file = "../../lib/typed-map.x",.function = "MapLongDouble_new_capacity",.line = 78,.runtime = 1};
+        x2c_error_raise_n(& _1858, 4372499598, 2, Symbol_var(34096809266140), _1631, Symbol_var(209381969202), unsigned_var(_493));
         __builtin_unreachable();
       }
 
     }
-    (void) x2c_typed_map_error(__285);
+    (void) x2c_typed_map_error(__289);
   }
   MapLongDouble _494 = 0;
   return MapLongDouble_new_table(_494, _493);
@@ -2842,7 +2867,7 @@ int MapLongDouble_try_get(MapLongDouble _497, long _498, double * _499){
 }
 
 double MapLongDouble_get(MapLongDouble _500, long _501){
-  if(! __289) __290();
+  if(! __293) __294();
   double _502 =(double){
     0
   }
@@ -2852,7 +2877,7 @@ double MapLongDouble_get(MapLongDouble _500, long _501){
     0
   }
   ;
-  (void) x2c_typed_map_error(__285);
+  (void) x2c_typed_map_error(__289);
   return(double){
     0
   }
@@ -2860,7 +2885,7 @@ double MapLongDouble_get(MapLongDouble _500, long _501){
 }
 
 double MapLongDouble_getindex(MapLongDouble _503, long _504){
-  if(! __289) __290();
+  if(! __293) __294();
   return MapLongDouble_get(_503, _504);
 }
 
@@ -2870,11 +2895,11 @@ double MapLongDouble_getdefault(MapLongDouble _505, long _506, double _507){
 }
 
 double MapLongDouble_setdefault(MapLongDouble _509, long _510, double _511){
-  if(! __289) __290();
-  if((void *) _509 == 0)(void) x2c_typed_map_error(__285);
+  if(! __293) __294();
+  if((void *) _509 == 0)(void) x2c_typed_map_error(__289);
   if(__49(& _510)){
-    static const X2CErrorSite _1851 = {.file = "../../lib/typed-map.x",.function = "MapLongDouble_setdefault",.line = 78,.runtime = 1};
-    x2c_error_raise_n(& _1851, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapLongDouble")));
+    static const X2CErrorSite _1859 = {.file = "../../lib/typed-map.x",.function = "MapLongDouble_setdefault",.line = 78,.runtime = 1};
+    x2c_error_raise_n(& _1859, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapLongDouble")));
     __builtin_unreachable();
   }
   int _512;
@@ -2887,18 +2912,18 @@ int MapLongDouble_contains(MapLongDouble _514, long _515){
 }
 
 void MapLongDouble_set(MapLongDouble _516, long _517, double _518){
-  if(! __289) __290();
-  if((void *) _516 == 0)(void) x2c_typed_map_error(__285);
+  if(! __293) __294();
+  if((void *) _516 == 0)(void) x2c_typed_map_error(__289);
   if(__49(& _517) || __50(& _518)){
-    static const X2CErrorSite _1852 = {.file = "../../lib/typed-map.x",.function = "MapLongDouble_set",.line = 78,.runtime = 1};
-    x2c_error_raise_n(& _1852, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapLongDouble")));
+    static const X2CErrorSite _1860 = {.file = "../../lib/typed-map.x",.function = "MapLongDouble_set",.line = 78,.runtime = 1};
+    x2c_error_raise_n(& _1860, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapLongDouble")));
     __builtin_unreachable();
   }
   MapLongDouble_set_entry(_516, & _517, & _518);
 }
 
 double MapLongDouble_setindex(MapLongDouble _519, long _520, double _521){
-  if(! __289) __290();
+  if(! __293) __294();
   MapLongDouble_set(_519, _520, _521);
   return _521;
 }
@@ -2908,7 +2933,7 @@ int MapLongDouble_try_del(MapLongDouble _522, long _523, double * _524){
 }
 
 double MapLongDouble_del(MapLongDouble _525, long _526){
-  if(! __289) __290();
+  if(! __293) __294();
   double _527 =(double){
     0
   }
@@ -2918,7 +2943,7 @@ double MapLongDouble_del(MapLongDouble _525, long _526){
     0
   }
   ;
-  (void) x2c_typed_map_error(__285);
+  (void) x2c_typed_map_error(__289);
 }
 
 MapLongDouble MapLongDouble_copy(MapLongDouble _528){
@@ -2950,15 +2975,15 @@ static double __51(double * _538, Symbol _539, double _540){
     case 54 : return _1354[0] *= _1355;
     case 95 : return _1354[0] /= _1355;
     case 75 : case 77 : case 249 : case 189 : case 15481 : case 15997 :{
-      static const X2CErrorSite _1853 = {.file = "../../lib/typed-map.x",.function = "__51",.line = 78,.runtime = 1};
-      x2c_error_raise_n(& _1853, 4477479911782, 1, Symbol_var(992), Symbol_var(_1356));
+      static const X2CErrorSite _1861 = {.file = "../../lib/typed-map.x",.function = "__51",.line = 78,.runtime = 1};
+      x2c_error_raise_n(& _1861, 4477479911782, 1, Symbol_var(992), Symbol_var(_1356));
       __builtin_unreachable();
     }
 
   }
   {
-    static const X2CErrorSite _1854 = {.file = "../../lib/typed-map.x",.function = "__51",.line = 78,.runtime = 1};
-    x2c_error_raise_n(& _1854, 136641504, 1, Symbol_var(992), Symbol_var(_1356));
+    static const X2CErrorSite _1862 = {.file = "../../lib/typed-map.x",.function = "__51",.line = 78,.runtime = 1};
+    x2c_error_raise_n(& _1862, 136641504, 1, Symbol_var(992), Symbol_var(_1356));
     __builtin_unreachable();
   }
 
@@ -2970,14 +2995,14 @@ static double * __52(MapLongDouble _541, unsigned _542){
 
 static __attribute__((noinline)) double __53(MapLongDouble _545, long _546, Symbol _547, double _548){
   long _549 = MapLongDouble_find_index(_545, & _546);
-  if(_549 < 0)(void) x2c_typed_map_error(__285);
+  if(_549 < 0)(void) x2c_typed_map_error(__289);
   double * _550 = __52(_545, (unsigned) _549);
   return __51(_550, _547, _548);
 }
 
 double MapLongDouble_updateindex(MapLongDouble _551, long _552, Symbol _553, double _554){
-  if(! __289) __290();
-  if((void *) _551 == 0)(void) x2c_typed_map_error(__285);
+  if(! __293) __294();
+  if((void *) _551 == 0)(void) x2c_typed_map_error(__289);
   if(_553 != 56) return __53(_551, _552, _553, _554);
   int _555;
   double * _556 = MapLongDouble_get_or_insert(_551, & _552, & _554, & _555);
@@ -2986,10 +3011,10 @@ double MapLongDouble_updateindex(MapLongDouble _551, long _552, Symbol _553, dou
 }
 
 double MapLongDouble_postfixindex(MapLongDouble _557, long _558, Symbol _559){
-  if(! __289) __290();
-  if((void *) _557 == 0)(void) x2c_typed_map_error(__285);
+  if(! __293) __294();
+  if((void *) _557 == 0)(void) x2c_typed_map_error(__289);
   long _560 = MapLongDouble_find_index(_557, & _558);
-  if(_560 < 0)(void) x2c_typed_map_error(__285);
+  if(_560 < 0)(void) x2c_typed_map_error(__289);
   double * _561 = __52(_557, (unsigned) _560);
   double _562 = _561[0];
   if(! 1)(void) x2c_typed_map_bad_op(_559);
@@ -3037,16 +3062,16 @@ static int MapLongDouble_compare_entries(MapLongDouble _574, MapLongDouble _575)
   Scope _578 = Scope_new();
   const Scope _1357 = _578;
   {
-    __226 _1636 ={
+    __227 _1638 ={
       0
     }
     ;
-    _1636._1630 =(const void *) & _1357;
-    X2CCleanup _1633 ={
-      .fn = __227, .env = & _1636
+    _1638._1632 =(const void *) & _1357;
+    X2CCleanup _1635 ={
+      .fn = __228, .env = & _1638
     }
     ;
-    x2c_cleanup_push(& _1633);
+    x2c_cleanup_push(& _1635);
     {
       struct MapLongDoubleRecord * _579 = Scope_malloc_in(& _578, _576 * sizeof(struct MapLongDoubleRecord));
       struct MapLongDoubleRecord * _580 = Scope_malloc_in(& _578, _577 * sizeof(struct MapLongDoubleRecord));
@@ -3068,26 +3093,26 @@ static int MapLongDouble_compare_entries(MapLongDouble _574, MapLongDouble _575)
       for(unsigned _585 = 0;  _585 < _576;  _585 ++){
         int _586 = __58(_579 + _585, _580 + _585);
         if(_586){
-          int _1634 = _586;
+          int _1636 = _586;
           {
-            x2c_cleanup_leave(& _1633);
-            return _1634;
+            x2c_cleanup_leave(& _1635);
+            return _1636;
           }
 
         }
 
       }
       {
-        int _1635 = 0;
+        int _1637 = 0;
         {
-          x2c_cleanup_leave(& _1633);
-          return _1635;
+          x2c_cleanup_leave(& _1635);
+          return _1637;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1633);
+    x2c_cleanup_leave(& _1635);
   }
 
 }
@@ -3096,16 +3121,16 @@ static Buffer MapLongDouble_write_entries(MapLongDouble _587, Buffer _588, Symbo
   RenderPath _590;
   if(! RenderPath_enter(&(_590), _587)) return Buffer_printf(_588, "<map: 0x%012lX>", (long) _587);
   {
-    __228 _1642 ={
+    __229 _1644 ={
       0
     }
     ;
-    _1642._1637 =(const void *) & _590;
-    X2CCleanup _1640 ={
-      .fn = __229, .env = & _1642
+    _1644._1639 =(const void *) & _590;
+    X2CCleanup _1642 ={
+      .fn = __230, .env = & _1644
     }
     ;
-    x2c_cleanup_push(& _1640);
+    x2c_cleanup_push(& _1642);
     {
       Buffer_write(_588, "{ ");
       unsigned _591 = 0;
@@ -3128,16 +3153,16 @@ static Buffer MapLongDouble_write_entries(MapLongDouble _587, Buffer _588, Symbo
         _594 = 0;
       }
       {
-        Buffer _1641 = Buffer_write(_588, " }");
+        Buffer _1643 = Buffer_write(_588, " }");
         {
-          x2c_cleanup_leave(& _1640);
-          return _1641;
+          x2c_cleanup_leave(& _1642);
+          return _1643;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1640);
+    x2c_cleanup_leave(& _1642);
   }
 
 }
@@ -3171,17 +3196,17 @@ Map MapLongDouble_map(MapLongDouble _607){
   if(_607 == NULL) return NULL;
   Map _608 = Map_new(), _609 = NULL;
   {
-    __230 _1649 ={
+    __231 _1651 ={
       0
     }
     ;
-    _1649._1643 =(const void *) & _609;
-    _1649._1644 =(const void *) & _608;
-    X2CCleanup _1647 ={
-      .fn = __231, .env = & _1649
+    _1651._1645 =(const void *) & _609;
+    _1651._1646 =(const void *) & _608;
+    X2CCleanup _1649 ={
+      .fn = __232, .env = & _1651
     }
     ;
-    x2c_cleanup_push(& _1647);
+    x2c_cleanup_push(& _1649);
     {
       unsigned _610 = 0;
       long _611;
@@ -3189,16 +3214,16 @@ Map MapLongDouble_map(MapLongDouble _607){
       while(MapLongDouble_try_next(_607, &(_610), &(_611), &(_612))) Map_setindex(_608, __54(_611), __55(_612));
       _609 = _608;
       {
-        Map _1648 = _608;
+        Map _1650 = _608;
         {
-          x2c_cleanup_leave(& _1647);
-          return _1648;
+          x2c_cleanup_leave(& _1649);
+          return _1650;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1647);
+    x2c_cleanup_leave(& _1649);
   }
 
 }
@@ -3214,193 +3239,209 @@ static Var __60(double _614){
 static MapLongDouble __61(MapLongDouble _615, Context _616){
   if(! 0 && ! 0) return NULL;
   if(! 0 && ! 0 && ! Context_pool(_616)) return NULL;
-  MapLongDouble _617 = MapLongDouble_new_table(_615, _615 -> capacity), _618 = NULL;
+  Scope _617 = Scope_owner(_615);
+  MapLongDouble _618, _619 = NULL;
   {
-    __232 _1656 ={
+    Scope_push(& _617);
+    {
+      {
+        X2CCleanup _1657 ={
+          .fn = __235, .env = 0
+        }
+        ;
+        x2c_cleanup_push(& _1657);
+        {
+          _618 = MapLongDouble_new_table(_615, _615 -> capacity);
+        }
+        x2c_cleanup_leave(& _1657);
+      }
+
+    }
+
+  }
+  {
+    __233 _1660 ={
       0
     }
     ;
-    _1656._1650 =(const void *) & _618;
-    _1656._1651 =(const void *) & _617;
-    X2CCleanup _1654 ={
-      .fn = __233, .env = & _1656
+    _1660._1652 =(const void *) & _619;
+    _1660._1653 =(const void *) & _618;
+    X2CCleanup _1658 ={
+      .fn = __234, .env = & _1660
     }
     ;
-    x2c_cleanup_push(& _1654);
+    x2c_cleanup_push(& _1658);
     {
-      unsigned _619 = 0;
-      long _620;
-      double _621;
-      while(MapLongDouble_try_next(_615, &(_619), &(_620), &(_621))){
-        _620 = _620;
+      unsigned _620 = 0;
+      long _621;
+      double _622;
+      while(MapLongDouble_try_next(_615, &(_620), &(_621), &(_622))){
         _621 = _621;
-        MapLongDouble_set(_617, _620, _621);
+        _622 = _622;
+        MapLongDouble_set(_618, _621, _622);
       }
       {
-        MapLongDouble _1655 = _618 = _617;
+        MapLongDouble _1659 = _619 = _618;
         {
-          x2c_cleanup_leave(& _1654);
-          return _1655;
+          x2c_cleanup_leave(& _1658);
+          return _1659;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1654);
+    x2c_cleanup_leave(& _1658);
   }
 
 }
 
-Var MapLongDouble_var(MapLongDouble _622){
-  return Var_new(918119015457770, _622);
+Var MapLongDouble_var(MapLongDouble _623){
+  return Var_new(918119015457770, _623);
 }
 
-MapLongDouble Var_maplongdouble(Var _623){
-  return(MapLongDouble) Var_pointer(_623);
+MapLongDouble Var_maplongdouble(Var _624){
+  return(MapLongDouble) Var_pointer(_624);
 }
 
-static int __62(Iter _625, long * _626, double * _627){
-  MapLongDouble _628 = Var_maplongdouble(_625 -> obj);
-  unsigned _629 = Var_uint(Var_convert_at(_625 -> state, 3847013, ({ static const X2CErrorSite _1855 = {.file = "../../lib/typed-map.x",.function = "__62",.line = 78,.runtime = 1}; & _1855; })));
-  if(! MapLongDouble_try_next(_628, &(_629), &((* _626)), &((* _627)))) return 0;
-  _625 -> state = unsigned_var(_629);
+static int __62(Iter _626, long * _627, double * _628){
+  MapLongDouble _629 = Var_maplongdouble(_626 -> obj);
+  unsigned _630 = Var_uint(Var_convert_at(_626 -> state, 3847013, ({ static const X2CErrorSite _1863 = {.file = "../../lib/typed-map.x",.function = "__62",.line = 78,.runtime = 1}; & _1863; })));
+  if(! MapLongDouble_try_next(_629, &(_630), &((* _627)), &((* _628)))) return 0;
+  _626 -> state = unsigned_var(_630);
   return 1;
 }
 
-static int __63(Iter _630, Var * _631){
-  long _632;
-  double _633;
-  if(! __62(_630, &(_632), &(_633))) return 0;
-  * _631 = __60(_633);
+static int __63(Iter _631, Var * _632){
+  long _633;
+  double _634;
+  if(! __62(_631, &(_633), &(_634))) return 0;
+  * _632 = __60(_634);
   return 1;
 }
 
-static int __64(Iter _634, Var * _635){
-  long _636;
-  double _637;
-  if(! __62(_634, &(_636), &(_637))) return 0;
-  * _635 = __59(_636);
+static int __64(Iter _635, Var * _636){
+  long _637;
+  double _638;
+  if(! __62(_635, &(_637), &(_638))) return 0;
+  * _636 = __59(_637);
   return 1;
 }
 
-static int __65(Iter _638, Var * _639){
-  long _640;
-  double _641;
-  if(! __62(_638, &(_640), &(_641))) return 0;
-  Var _642 = __59(_640), _643 = __60(_641);
-  * _639 = List_var(cons(_642, cons(_643, NULL)));
+static int __65(Iter _639, Var * _640){
+  long _641;
+  double _642;
+  if(! __62(_639, &(_641), &(_642))) return 0;
+  Var _643 = __59(_641), _644 = __60(_642);
+  * _640 = List_var(cons(_643, cons(_644, NULL)));
   return 1;
 }
 
-Iter MapLongDouble_iter(MapLongDouble _644, Iter _645){
-  if((void *) _644 == 0) return Iter_init(_645, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_645, MapLongDouble_var(_644), __63, int_var(0));
+Iter MapLongDouble_iter(MapLongDouble _645, Iter _646){
+  if((void *) _645 == 0) return Iter_init(_646, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_646, MapLongDouble_var(_645), __63, int_var(0));
 }
 
-Iter MapLongDouble_keys(MapLongDouble _646, Iter _647){
-  if((void *) _646 == 0) return Iter_init(_647, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_647, MapLongDouble_var(_646), __64, int_var(0));
+Iter MapLongDouble_keys(MapLongDouble _647, Iter _648){
+  if((void *) _647 == 0) return Iter_init(_648, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_648, MapLongDouble_var(_647), __64, int_var(0));
 }
 
-Iter MapLongDouble_enumerate(MapLongDouble _648, Iter _649){
-  if((void *) _648 == 0) return Iter_init(_649, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_649, MapLongDouble_var(_648), __65, int_var(0));
+Iter MapLongDouble_enumerate(MapLongDouble _649, Iter _650){
+  if((void *) _649 == 0) return Iter_init(_650, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_650, MapLongDouble_var(_649), __65, int_var(0));
 }
 
-static MapLongDouble MapLongDouble_export_context(MapLongDouble _650, Context _651){
-  if((void *) _650 == 0 || ! Context_owns(_651, _650)) return _650;
-  MapLongDouble _652 = __61(_650, _651);
+static MapLongDouble MapLongDouble_export_context(MapLongDouble _651, Context _652){
+  if((void *) _651 == 0 || ! Context_owns(_652, _651)) return _651;
+  MapLongDouble _653 = __61(_651, _652);
   {
-    __234 _1662 ={
+    __236 _1666 ={
       0
     }
     ;
-    _1662._1657 =(const void *) & _652;
-    X2CCleanup _1660 ={
-      .fn = __235, .env = & _1662
+    _1666._1661 =(const void *) & _653;
+    X2CCleanup _1664 ={
+      .fn = __237, .env = & _1666
     }
     ;
-    x2c_cleanup_push(& _1660);
+    x2c_cleanup_push(& _1664);
     {
-      if((void *) _652 != 0){
-        Bytes _653 = _650 -> hashes, _654 = _650 -> entries;
-        Scope _655 = Scope_owner(_650);
-        Block_move_to(Bytes_block(_652 -> hashes), & _655);
-        Block_move_to(Bytes_block(_652 -> entries), & _655);
-        _650 -> hashes = _652 -> hashes;
-        _650 -> entries = _652 -> entries;
-        _650 -> used = _652 -> used;
-        _650 -> capacity = _652 -> capacity;
-        _650 -> mask = _652 -> mask;
-        Bytes_free(_653);
+      if((void *) _653 != 0){
+        Bytes _654 = _651 -> hashes, _655 = _651 -> entries;
+        _651 -> hashes = _653 -> hashes;
+        _651 -> entries = _653 -> entries;
+        _651 -> used = _653 -> used;
+        _651 -> capacity = _653 -> capacity;
+        _651 -> mask = _653 -> mask;
         Bytes_free(_654);
-        _652 -> hashes = 0;
-        _652 -> entries = 0;
-        MapLongDouble_free_table(_652);
-        _652 = NULL;
+        Bytes_free(_655);
+        _653 -> hashes = 0;
+        _653 -> entries = 0;
+        MapLongDouble_free_table(_653);
+        _653 = NULL;
       }
-      Context_move_allocation(_651, _650);
-      Context_move_block(_651, Bytes_block(_650 -> hashes));
-      Context_move_block(_651, Bytes_block(_650 -> entries));
-      Context_move_scope(_651, _650 -> scope);
+      Context_move_allocation(_652, _651);
+      Context_move_block(_652, Bytes_block(_651 -> hashes));
+      Context_move_block(_652, Bytes_block(_651 -> entries));
+      Context_move_scope(_652, _651 -> scope);
       {
-        MapLongDouble _1661 = _650;
+        MapLongDouble _1665 = _651;
         {
-          x2c_cleanup_leave(& _1660);
-          return _1661;
+          x2c_cleanup_leave(& _1664);
+          return _1665;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1660);
+    x2c_cleanup_leave(& _1664);
   }
 
 }
 
-void MapLongDouble_cleanup(MapLongDouble _624){
-  MapLongDouble_free_table(_624);
+void MapLongDouble_cleanup(MapLongDouble _625){
+  MapLongDouble_free_table(_625);
 }
 
 MapLongDouble Map_maplongdouble(Map _656){
-  if(! __289) __290();
+  if(! __293) __294();
   if((void *) _656 == 0) return 0;
   MapLongDouble _657 = 0;
   _657 = MapLongDouble_new_table(_657, 2);
   MapLongDouble _658 = 0;
   {
-    __236 _1672 ={
+    __238 _1676 ={
       0
     }
     ;
-    _1672._1663 =(const void *) & _658;
-    _1672._1664 =(const void *) & _657;
-    X2CCleanup _1670 ={
-      .fn = __237, .env = & _1672
+    _1676._1667 =(const void *) & _658;
+    _1676._1668 =(const void *) & _657;
+    X2CCleanup _1674 ={
+      .fn = __239, .env = & _1676
     }
     ;
-    x2c_cleanup_push(& _1670);
+    x2c_cleanup_push(& _1674);
     {
       unsigned _659 = 0;
       Var _660, _661;
       while(Map_try_next(_656, &(_659), &(_660), &(_661)))({
-        MapLongDouble _1667 = _657;  long _1668 = Var_long_at(_660, ({ static const X2CErrorSite _1856 = {.file = "../../lib/typed-map.x",.function = "Map_maplongdouble",.line = 78,.runtime = 1}; & _1856; }));
-        double _1669 = Var_floating(Var_convert_at(_661, 3356265, ({ static const X2CErrorSite _1857 = {.file = "../../lib/typed-map.x",.function = "Map_maplongdouble",.line = 78,.runtime = 1}; & _1857; })));
-        MapLongDouble_setindex(_1667, _1668, _1669);
+        MapLongDouble _1671 = _657;  long _1672 = Var_long_at(_660, ({ static const X2CErrorSite _1864 = {.file = "../../lib/typed-map.x",.function = "Map_maplongdouble",.line = 78,.runtime = 1}; & _1864; }));
+        double _1673 = Var_floating(Var_convert_at(_661, 3356265, ({ static const X2CErrorSite _1865 = {.file = "../../lib/typed-map.x",.function = "Map_maplongdouble",.line = 78,.runtime = 1}; & _1865; })));
+        MapLongDouble_setindex(_1671, _1672, _1673);
       }
       );
       _658 = _657;
       {
-        MapLongDouble _1671 = _657;
+        MapLongDouble _1675 = _657;
         {
-          x2c_cleanup_leave(& _1670);
-          return _1671;
+          x2c_cleanup_leave(& _1674);
+          return _1675;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1670);
+    x2c_cleanup_leave(& _1674);
   }
 
 }
@@ -3430,10 +3471,10 @@ static void __69(String * _667){
 
 _Noreturn static void __72(unsigned _673){
   {
-    Var _1673 = String_var(String_new("MapStringString.reinsert"));
+    Var _1677 = String_var(String_new("MapStringString.reinsert"));
     {
-      static const X2CErrorSite _1858 = {.file = "../../lib/typed-map.x",.function = "__72",.line = 79,.runtime = 1};
-      x2c_error_raise_n(& _1858, 20800632064936, 2, Symbol_var(34096809266140), _1673, Symbol_var(209381969202), unsigned_var(_673));
+      static const X2CErrorSite _1866 = {.file = "../../lib/typed-map.x",.function = "__72",.line = 79,.runtime = 1};
+      x2c_error_raise_n(& _1866, 20800632064936, 2, Symbol_var(34096809266140), _1677, Symbol_var(209381969202), unsigned_var(_673));
       __builtin_unreachable();
     }
 
@@ -3443,10 +3484,10 @@ _Noreturn static void __72(unsigned _673){
 
 _Noreturn static void __73(unsigned _674){
   {
-    Var _1674 = String_var(String_new("MapStringString.insert"));
+    Var _1678 = String_var(String_new("MapStringString.insert"));
     {
-      static const X2CErrorSite _1859 = {.file = "../../lib/typed-map.x",.function = "__73",.line = 79,.runtime = 1};
-      x2c_error_raise_n(& _1859, 20800632064936, 2, Symbol_var(34096809266140), _1674, Symbol_var(209381969202), unsigned_var(_674));
+      static const X2CErrorSite _1867 = {.file = "../../lib/typed-map.x",.function = "__73",.line = 79,.runtime = 1};
+      x2c_error_raise_n(& _1867, 20800632064936, 2, Symbol_var(34096809266140), _1678, Symbol_var(209381969202), unsigned_var(_674));
       __builtin_unreachable();
     }
 
@@ -3497,16 +3538,16 @@ static Bytes MapStringString_new_controls(MapStringString _685, unsigned _686){
   else if(0) _688 +=(size_t) _686 * sizeof(unsigned);
   Bytes _689 = Bytes_new(_688);
   {
-    __238 _1680 ={
+    __240 _1684 ={
       0
     }
     ;
-    _1680._1675 =(const void *) & _689;
-    X2CCleanup _1678 ={
-      .fn = __239, .env = & _1680
+    _1684._1679 =(const void *) & _689;
+    X2CCleanup _1682 ={
+      .fn = __241, .env = & _1684
     }
     ;
-    x2c_cleanup_push(& _1678);
+    x2c_cleanup_push(& _1682);
     {
       _689 = Bytes_append(_689, 0, 1);
       memset(_689, 128, _687);
@@ -3519,16 +3560,16 @@ static Bytes MapStringString_new_controls(MapStringString _685, unsigned _686){
       Bytes _692 = _689;
       _689 = NULL;
       {
-        Bytes _1679 = _692;
+        Bytes _1683 = _692;
         {
-          x2c_cleanup_leave(& _1678);
-          return _1679;
+          x2c_cleanup_leave(& _1682);
+          return _1683;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1678);
+    x2c_cleanup_leave(& _1682);
   }
 
 }
@@ -3623,44 +3664,44 @@ static void __80(MapStringString _718, unsigned _719){
   Scope _724 = Scope_owner(Bytes_block(_718 -> hashes));
   Bytes _725 = NULL;
   {
-    __243 _1692 ={
+    __245 _1696 ={
       0
     }
     ;
-    _1692._1685 =(const void *) & _725;
-    X2CCleanup _1688 ={
-      .fn = __244, .env = & _1692
+    _1696._1689 =(const void *) & _725;
+    X2CCleanup _1692 ={
+      .fn = __246, .env = & _1696
     }
     ;
-    x2c_cleanup_push(& _1688);
+    x2c_cleanup_push(& _1692);
     {
       Bytes _726 = NULL;
       {
-        __241 _1691 ={
+        __243 _1695 ={
           0
         }
         ;
-        _1691._1682 =(const void *) & _726;
-        X2CCleanup _1689 ={
-          .fn = __242, .env = & _1691
+        _1695._1686 =(const void *) & _726;
+        X2CCleanup _1693 ={
+          .fn = __244, .env = & _1695
         }
         ;
-        x2c_cleanup_push(& _1689);
+        x2c_cleanup_push(& _1693);
         {
           {
             Scope_push(& _724);
             {
-              X2CCleanup _1690 ={
-                .fn = __240, .env = 0
+              X2CCleanup _1694 ={
+                .fn = __242, .env = 0
               }
               ;
-              x2c_cleanup_push(& _1690);
+              x2c_cleanup_push(& _1694);
               {
                 _725 = MapStringString_new_controls(_718, _719);
                 _726 = Bytes_new(sizeof(struct MapStringStringRecord));
                 _726 = Bytes_append(_726, 0, _719);
               }
-              x2c_cleanup_leave(& _1690);
+              x2c_cleanup_leave(& _1694);
             }
 
           }
@@ -3687,11 +3728,11 @@ static void __80(MapStringString _718, unsigned _719){
           Bytes_free((Bytes) _720);
           Bytes_free((Bytes) _721);
         }
-        x2c_cleanup_leave(& _1689);
+        x2c_cleanup_leave(& _1693);
       }
 
     }
-    x2c_cleanup_leave(& _1688);
+    x2c_cleanup_leave(& _1692);
   }
 
 }
@@ -3731,8 +3772,8 @@ static String * MapStringString_get_or_insert(MapStringString _735, String * _73
       if(_735 -> used + _754 >=(unsigned long) _755 * 3 / 4){
         if(! _754 || _754 < _755 / 8){
           if(_755 > ~ 0u / 2){
-            static const X2CErrorSite _1860 = {.file = "../../lib/typed-map.x",.function = "MapStringString_get_or_insert",.line = 79,.runtime = 1};
-            x2c_error_raise_n(& _1860, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_755));
+            static const X2CErrorSite _1868 = {.file = "../../lib/typed-map.x",.function = "MapStringString_get_or_insert",.line = 79,.runtime = 1};
+            x2c_error_raise_n(& _1868, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_755));
             __builtin_unreachable();
           }
           _755 *= 2;
@@ -3809,30 +3850,30 @@ static MapStringString MapStringString_copy_entries(MapStringString _778){
   if(MapStringString_truth(_778)) while(_778 -> used >(unsigned long) _779 * 3 / 4) _779 *= 2;
   MapStringString _780 = MapStringString_new_table(_778, _779), _781 = 0;
   {
-    __245 _1699 ={
+    __247 _1703 ={
       0
     }
     ;
-    _1699._1693 =(const void *) & _781;
-    _1699._1694 =(const void *) & _780;
-    X2CCleanup _1697 ={
-      .fn = __246, .env = & _1699
+    _1703._1697 =(const void *) & _781;
+    _1703._1698 =(const void *) & _780;
+    X2CCleanup _1701 ={
+      .fn = __248, .env = & _1703
     }
     ;
-    x2c_cleanup_push(& _1697);
+    x2c_cleanup_push(& _1701);
     {
       __81(_780, _778);
       {
-        MapStringString _1698 = _781 = _780;
+        MapStringString _1702 = _781 = _780;
         {
-          x2c_cleanup_leave(& _1697);
-          return _1698;
+          x2c_cleanup_leave(& _1701);
+          return _1702;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1697);
+    x2c_cleanup_leave(& _1701);
   }
 
 }
@@ -3846,31 +3887,31 @@ static MapStringString MapStringString_merge_entries(MapStringString _782, MapSt
   }
   MapStringString _785 = 0;
   {
-    __247 _1707 ={
+    __249 _1711 ={
       0
     }
     ;
-    _1707._1700 =(const void *) & _784;
-    _1707._1701 =(const void *) & _785;
-    _1707._1702 =(const void *) & _782;
-    X2CCleanup _1705 ={
-      .fn = __248, .env = & _1707
+    _1711._1704 =(const void *) & _784;
+    _1711._1705 =(const void *) & _785;
+    _1711._1706 =(const void *) & _782;
+    X2CCleanup _1709 ={
+      .fn = __250, .env = & _1711
     }
     ;
-    x2c_cleanup_push(& _1705);
+    x2c_cleanup_push(& _1709);
     {
       __81(_782, _783);
       {
-        MapStringString _1706 = _785 = _782;
+        MapStringString _1710 = _785 = _782;
         {
-          x2c_cleanup_leave(& _1705);
-          return _1706;
+          x2c_cleanup_leave(& _1709);
+          return _1710;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1705);
+    x2c_cleanup_leave(& _1709);
   }
 
 }
@@ -3931,18 +3972,18 @@ static inline int __83(String * _811){
 }
 
 MapStringString MapStringString_new_capacity(unsigned _824){
-  if(! __289) __290();
+  if(! __293) __294();
   if(! x2c_typed_map_capacity(_824)){
     if(0){
-      Var _1708 = String_var(String_join(NULL, cons(String_var(String_new("Map.new_capacity")), NULL)));
+      Var _1712 = String_var(String_join(NULL, cons(String_var(String_new("Map.new_capacity")), NULL)));
       {
-        static const X2CErrorSite _1861 = {.file = "../../lib/typed-map.x",.function = "MapStringString_new_capacity",.line = 79,.runtime = 1};
-        x2c_error_raise_n(& _1861, 4372499598, 2, Symbol_var(34096809266140), _1708, Symbol_var(209381969202), unsigned_var(_824));
+        static const X2CErrorSite _1869 = {.file = "../../lib/typed-map.x",.function = "MapStringString_new_capacity",.line = 79,.runtime = 1};
+        x2c_error_raise_n(& _1869, 4372499598, 2, Symbol_var(34096809266140), _1712, Symbol_var(209381969202), unsigned_var(_824));
         __builtin_unreachable();
       }
 
     }
-    (void) x2c_typed_map_error(__286);
+    (void) x2c_typed_map_error(__290);
   }
   MapStringString _825 = 0;
   return MapStringString_new_table(_825, _824);
@@ -3962,7 +4003,7 @@ int MapStringString_try_get(MapStringString _828, String _829, String * _830){
 }
 
 String MapStringString_get(MapStringString _831, String _832){
-  if(! __289) __290();
+  if(! __293) __294();
   String _833 =(String){
     0
   }
@@ -3972,7 +4013,7 @@ String MapStringString_get(MapStringString _831, String _832){
     0
   }
   ;
-  (void) x2c_typed_map_error(__286);
+  (void) x2c_typed_map_error(__290);
   return(String){
     0
   }
@@ -3980,7 +4021,7 @@ String MapStringString_get(MapStringString _831, String _832){
 }
 
 String MapStringString_getindex(MapStringString _834, String _835){
-  if(! __289) __290();
+  if(! __293) __294();
   return MapStringString_get(_834, _835);
 }
 
@@ -3990,11 +4031,11 @@ String MapStringString_getdefault(MapStringString _836, String _837, String _838
 }
 
 String MapStringString_setdefault(MapStringString _840, String _841, String _842){
-  if(! __289) __290();
-  if((void *) _840 == 0)(void) x2c_typed_map_error(__286);
+  if(! __293) __294();
+  if((void *) _840 == 0)(void) x2c_typed_map_error(__290);
   if(__82(& _841)){
-    static const X2CErrorSite _1862 = {.file = "../../lib/typed-map.x",.function = "MapStringString_setdefault",.line = 79,.runtime = 1};
-    x2c_error_raise_n(& _1862, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapStringString")));
+    static const X2CErrorSite _1870 = {.file = "../../lib/typed-map.x",.function = "MapStringString_setdefault",.line = 79,.runtime = 1};
+    x2c_error_raise_n(& _1870, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapStringString")));
     __builtin_unreachable();
   }
   int _843;
@@ -4007,18 +4048,18 @@ int MapStringString_contains(MapStringString _845, String _846){
 }
 
 void MapStringString_set(MapStringString _847, String _848, String _849){
-  if(! __289) __290();
-  if((void *) _847 == 0)(void) x2c_typed_map_error(__286);
+  if(! __293) __294();
+  if((void *) _847 == 0)(void) x2c_typed_map_error(__290);
   if(__82(& _848) || __83(& _849)){
-    static const X2CErrorSite _1863 = {.file = "../../lib/typed-map.x",.function = "MapStringString_set",.line = 79,.runtime = 1};
-    x2c_error_raise_n(& _1863, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapStringString")));
+    static const X2CErrorSite _1871 = {.file = "../../lib/typed-map.x",.function = "MapStringString_set",.line = 79,.runtime = 1};
+    x2c_error_raise_n(& _1871, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapStringString")));
     __builtin_unreachable();
   }
   MapStringString_set_entry(_847, & _848, & _849);
 }
 
 String MapStringString_setindex(MapStringString _850, String _851, String _852){
-  if(! __289) __290();
+  if(! __293) __294();
   MapStringString_set(_850, _851, _852);
   return _852;
 }
@@ -4028,7 +4069,7 @@ int MapStringString_try_del(MapStringString _853, String _854, String * _855){
 }
 
 String MapStringString_del(MapStringString _856, String _857){
-  if(! __289) __290();
+  if(! __293) __294();
   String _858 =(String){
     0
   }
@@ -4038,7 +4079,7 @@ String MapStringString_del(MapStringString _856, String _857){
     0
   }
   ;
-  (void) x2c_typed_map_error(__286);
+  (void) x2c_typed_map_error(__290);
 }
 
 MapStringString MapStringString_copy(MapStringString _859){
@@ -4067,8 +4108,8 @@ static String __84(String * _869, Symbol _870, String _871){
   String * _1359 = _869;
   Symbol _1360 = _870;
   if(_1360 != 56){
-    static const X2CErrorSite _1864 = {.file = "../../lib/typed-map.x",.function = "__84",.line = 79,.runtime = 1};
-    x2c_error_raise_n(& _1864, 136641504, 1, Symbol_var(992), Symbol_var(_1360));
+    static const X2CErrorSite _1872 = {.file = "../../lib/typed-map.x",.function = "__84",.line = 79,.runtime = 1};
+    x2c_error_raise_n(& _1872, 136641504, 1, Symbol_var(992), Symbol_var(_1360));
     __builtin_unreachable();
   }
   String _1361 = String_add(_1359[0], _871);
@@ -4081,14 +4122,14 @@ static String * __85(MapStringString _872, unsigned _873){
 
 static __attribute__((noinline)) String __86(MapStringString _876, String _877, Symbol _878, String _879){
   long _880 = MapStringString_find_index(_876, & _877);
-  if(_880 < 0)(void) x2c_typed_map_error(__286);
+  if(_880 < 0)(void) x2c_typed_map_error(__290);
   String * _881 = __85(_876, (unsigned) _880);
   return __84(_881, _878, _879);
 }
 
 String MapStringString_updateindex(MapStringString _882, String _883, Symbol _884, String _885){
-  if(! __289) __290();
-  if((void *) _882 == 0)(void) x2c_typed_map_error(__286);
+  if(! __293) __294();
+  if((void *) _882 == 0)(void) x2c_typed_map_error(__290);
   if(_884 != 56) return __86(_882, _883, _884, _885);
   int _886;
   String * _887 = MapStringString_get_or_insert(_882, & _883, & _885, & _886);
@@ -4097,15 +4138,15 @@ String MapStringString_updateindex(MapStringString _882, String _883, Symbol _88
 }
 
 String MapStringString_postfixindex(MapStringString _888, String _889, Symbol _890){
-  if(! __289) __290();
-  if((void *) _888 == 0)(void) x2c_typed_map_error(__286);
+  if(! __293) __294();
+  if((void *) _888 == 0)(void) x2c_typed_map_error(__290);
   long _891 = MapStringString_find_index(_888, & _889);
-  if(_891 < 0)(void) x2c_typed_map_error(__286);
+  if(_891 < 0)(void) x2c_typed_map_error(__290);
   String * _892 = __85(_888, (unsigned) _891);
   String _893 = _892[0];
   if(! 0)(void) x2c_typed_map_bad_op(_890);
-  if(_890 == 1848) __84(_892, 56, __287);
-  else if(_890 == 2046) __84(_892, 62, __287);
+  if(_890 == 1848) __84(_892, 56, __291);
+  else if(_890 == 2046) __84(_892, 62, __291);
   else(void) x2c_typed_map_bad_op(_890);
   return _893;
 }
@@ -4144,16 +4185,16 @@ static int MapStringString_compare_entries(MapStringString _905, MapStringString
   Scope _909 = Scope_new();
   const Scope _1362 = _909;
   {
-    __249 _1715 ={
+    __251 _1719 ={
       0
     }
     ;
-    _1715._1709 =(const void *) & _1362;
-    X2CCleanup _1712 ={
-      .fn = __250, .env = & _1715
+    _1719._1713 =(const void *) & _1362;
+    X2CCleanup _1716 ={
+      .fn = __252, .env = & _1719
     }
     ;
-    x2c_cleanup_push(& _1712);
+    x2c_cleanup_push(& _1716);
     {
       struct MapStringStringRecord * _910 = Scope_malloc_in(& _909, _907 * sizeof(struct MapStringStringRecord));
       struct MapStringStringRecord * _911 = Scope_malloc_in(& _909, _908 * sizeof(struct MapStringStringRecord));
@@ -4175,26 +4216,26 @@ static int MapStringString_compare_entries(MapStringString _905, MapStringString
       for(unsigned _916 = 0;  _916 < _907;  _916 ++){
         int _917 = __91(_910 + _916, _911 + _916);
         if(_917){
-          int _1713 = _917;
+          int _1717 = _917;
           {
-            x2c_cleanup_leave(& _1712);
-            return _1713;
+            x2c_cleanup_leave(& _1716);
+            return _1717;
           }
 
         }
 
       }
       {
-        int _1714 = 0;
+        int _1718 = 0;
         {
-          x2c_cleanup_leave(& _1712);
-          return _1714;
+          x2c_cleanup_leave(& _1716);
+          return _1718;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1712);
+    x2c_cleanup_leave(& _1716);
   }
 
 }
@@ -4203,16 +4244,16 @@ static Buffer MapStringString_write_entries(MapStringString _918, Buffer _919, S
   RenderPath _921;
   if(! RenderPath_enter(&(_921), _918)) return Buffer_printf(_919, "<map: 0x%012lX>", (long) _918);
   {
-    __251 _1721 ={
+    __253 _1725 ={
       0
     }
     ;
-    _1721._1716 =(const void *) & _921;
-    X2CCleanup _1719 ={
-      .fn = __252, .env = & _1721
+    _1725._1720 =(const void *) & _921;
+    X2CCleanup _1723 ={
+      .fn = __254, .env = & _1725
     }
     ;
-    x2c_cleanup_push(& _1719);
+    x2c_cleanup_push(& _1723);
     {
       Buffer_write(_919, "{ ");
       unsigned _922 = 0;
@@ -4235,16 +4276,16 @@ static Buffer MapStringString_write_entries(MapStringString _918, Buffer _919, S
         _925 = 0;
       }
       {
-        Buffer _1720 = Buffer_write(_919, " }");
+        Buffer _1724 = Buffer_write(_919, " }");
         {
-          x2c_cleanup_leave(& _1719);
-          return _1720;
+          x2c_cleanup_leave(& _1723);
+          return _1724;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1719);
+    x2c_cleanup_leave(& _1723);
   }
 
 }
@@ -4278,17 +4319,17 @@ Map MapStringString_map(MapStringString _938){
   if(_938 == NULL) return NULL;
   Map _939 = Map_new(), _940 = NULL;
   {
-    __253 _1728 ={
+    __255 _1732 ={
       0
     }
     ;
-    _1728._1722 =(const void *) & _940;
-    _1728._1723 =(const void *) & _939;
-    X2CCleanup _1726 ={
-      .fn = __254, .env = & _1728
+    _1732._1726 =(const void *) & _940;
+    _1732._1727 =(const void *) & _939;
+    X2CCleanup _1730 ={
+      .fn = __256, .env = & _1732
     }
     ;
-    x2c_cleanup_push(& _1726);
+    x2c_cleanup_push(& _1730);
     {
       unsigned _941 = 0;
       String _942;
@@ -4296,16 +4337,16 @@ Map MapStringString_map(MapStringString _938){
       while(MapStringString_try_next(_938, &(_941), &(_942), &(_943))) Map_setindex(_939, __87(_942), __88(_943));
       _940 = _939;
       {
-        Map _1727 = _939;
+        Map _1731 = _939;
         {
-          x2c_cleanup_leave(& _1726);
-          return _1727;
+          x2c_cleanup_leave(& _1730);
+          return _1731;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1726);
+    x2c_cleanup_leave(& _1730);
   }
 
 }
@@ -4325,137 +4366,49 @@ Var Context_export_nested(Context, Var);
 static MapStringString __94(MapStringString _946, Context _947){
   if(! 1 && ! 1) return NULL;
   if(! 0 && ! 0 && ! Context_pool(_947)) return NULL;
-  MapStringString _948 = MapStringString_new_table(_946, _946 -> capacity), _949 = NULL;
+  Scope _948 = Scope_owner(_946);
+  MapStringString _949, _950 = NULL;
   {
-    __255 _1735 ={
-      0
-    }
-    ;
-    _1735._1729 =(const void *) & _949;
-    _1735._1730 =(const void *) & _948;
-    X2CCleanup _1733 ={
-      .fn = __256, .env = & _1735
-    }
-    ;
-    x2c_cleanup_push(& _1733);
+    Scope_push(& _948);
     {
-      unsigned _950 = 0;
-      String _951;
-      String _952;
-      while(MapStringString_try_next(_946, &(_950), &(_951), &(_952))){
-        _951 = Var_as_string(Context_export_nested(_947, String_var(_951)));
-        _952 = Var_as_string(Context_export_nested(_947, String_var(_952)));
-        MapStringString_set(_948, _951, _952);
-      }
       {
-        MapStringString _1734 = _949 = _948;
-        {
-          x2c_cleanup_leave(& _1733);
-          return _1734;
+        X2CCleanup _1738 ={
+          .fn = __259, .env = 0
         }
-
+        ;
+        x2c_cleanup_push(& _1738);
+        {
+          _949 = MapStringString_new_table(_946, _946 -> capacity);
+        }
+        x2c_cleanup_leave(& _1738);
       }
 
     }
-    x2c_cleanup_leave(& _1733);
+
   }
-
-}
-
-Var MapStringString_var(MapStringString _953){
-  return Var_new(918134391927270, _953);
-}
-
-MapStringString Var_mapstringstring(Var _954){
-  return(MapStringString) Var_pointer(_954);
-}
-
-static int __95(Iter _956, String * _957, String * _958){
-  MapStringString _959 = Var_mapstringstring(_956 -> obj);
-  unsigned _960 = Var_uint(Var_convert_at(_956 -> state, 3847013, ({ static const X2CErrorSite _1865 = {.file = "../../lib/typed-map.x",.function = "__95",.line = 79,.runtime = 1}; & _1865; })));
-  if(! MapStringString_try_next(_959, &(_960), &((* _957)), &((* _958)))) return 0;
-  _956 -> state = unsigned_var(_960);
-  return 1;
-}
-
-static int __96(Iter _961, Var * _962){
-  String _963;
-  String _964;
-  if(! __95(_961, &(_963), &(_964))) return 0;
-  * _962 = __93(_964);
-  return 1;
-}
-
-static int __97(Iter _965, Var * _966){
-  String _967;
-  String _968;
-  if(! __95(_965, &(_967), &(_968))) return 0;
-  * _966 = __92(_967);
-  return 1;
-}
-
-static int __98(Iter _969, Var * _970){
-  String _971;
-  String _972;
-  if(! __95(_969, &(_971), &(_972))) return 0;
-  Var _973 = __92(_971), _974 = __93(_972);
-  * _970 = List_var(cons(_973, cons(_974, NULL)));
-  return 1;
-}
-
-Iter MapStringString_iter(MapStringString _975, Iter _976){
-  if((void *) _975 == 0) return Iter_init(_976, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_976, MapStringString_var(_975), __96, int_var(0));
-}
-
-Iter MapStringString_keys(MapStringString _977, Iter _978){
-  if((void *) _977 == 0) return Iter_init(_978, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_978, MapStringString_var(_977), __97, int_var(0));
-}
-
-Iter MapStringString_enumerate(MapStringString _979, Iter _980){
-  if((void *) _979 == 0) return Iter_init(_980, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_980, MapStringString_var(_979), __98, int_var(0));
-}
-
-static MapStringString MapStringString_export_context(MapStringString _981, Context _982){
-  if((void *) _981 == 0 || ! Context_owns(_982, _981)) return _981;
-  MapStringString _983 = __94(_981, _982);
   {
     __257 _1741 ={
       0
     }
     ;
-    _1741._1736 =(const void *) & _983;
+    _1741._1733 =(const void *) & _950;
+    _1741._1734 =(const void *) & _949;
     X2CCleanup _1739 ={
       .fn = __258, .env = & _1741
     }
     ;
     x2c_cleanup_push(& _1739);
     {
-      if((void *) _983 != 0){
-        Bytes _984 = _981 -> hashes, _985 = _981 -> entries;
-        Scope _986 = Scope_owner(_981);
-        Block_move_to(Bytes_block(_983 -> hashes), & _986);
-        Block_move_to(Bytes_block(_983 -> entries), & _986);
-        _981 -> hashes = _983 -> hashes;
-        _981 -> entries = _983 -> entries;
-        _981 -> used = _983 -> used;
-        _981 -> capacity = _983 -> capacity;
-        _981 -> mask = _983 -> mask;
-        Bytes_free(_984);
-        Bytes_free(_985);
-        _983 -> hashes = 0;
-        _983 -> entries = 0;
-        MapStringString_free_table(_983);
-        _983 = NULL;
+      unsigned _951 = 0;
+      String _952;
+      String _953;
+      while(MapStringString_try_next(_946, &(_951), &(_952), &(_953))){
+        _952 = Var_as_string(Context_export_nested(_947, String_var(_952)));
+        _953 = Var_as_string(Context_export_nested(_947, String_var(_953)));
+        MapStringString_set(_949, _952, _953);
       }
-      Context_move_allocation(_982, _981);
-      Context_move_block(_982, Bytes_block(_981 -> hashes));
-      Context_move_block(_982, Bytes_block(_981 -> entries));
-      Context_move_scope(_982, _981 -> scope);
       {
-        MapStringString _1740 = _981;
+        MapStringString _1740 = _950 = _949;
         {
           x2c_cleanup_leave(& _1739);
           return _1740;
@@ -4469,47 +4422,151 @@ static MapStringString MapStringString_export_context(MapStringString _981, Cont
 
 }
 
-void MapStringString_cleanup(MapStringString _955){
-  MapStringString_free_table(_955);
+Var MapStringString_var(MapStringString _954){
+  return Var_new(918134391927270, _954);
 }
 
-MapStringString Map_mapstringstring(Map _987){
-  if(! __289) __290();
-  if((void *) _987 == 0) return 0;
-  MapStringString _988 = 0;
-  _988 = MapStringString_new_table(_988, 2);
-  MapStringString _989 = 0;
+MapStringString Var_mapstringstring(Var _955){
+  return(MapStringString) Var_pointer(_955);
+}
+
+static int __95(Iter _957, String * _958, String * _959){
+  MapStringString _960 = Var_mapstringstring(_957 -> obj);
+  unsigned _961 = Var_uint(Var_convert_at(_957 -> state, 3847013, ({ static const X2CErrorSite _1873 = {.file = "../../lib/typed-map.x",.function = "__95",.line = 79,.runtime = 1}; & _1873; })));
+  if(! MapStringString_try_next(_960, &(_961), &((* _958)), &((* _959)))) return 0;
+  _957 -> state = unsigned_var(_961);
+  return 1;
+}
+
+static int __96(Iter _962, Var * _963){
+  String _964;
+  String _965;
+  if(! __95(_962, &(_964), &(_965))) return 0;
+  * _963 = __93(_965);
+  return 1;
+}
+
+static int __97(Iter _966, Var * _967){
+  String _968;
+  String _969;
+  if(! __95(_966, &(_968), &(_969))) return 0;
+  * _967 = __92(_968);
+  return 1;
+}
+
+static int __98(Iter _970, Var * _971){
+  String _972;
+  String _973;
+  if(! __95(_970, &(_972), &(_973))) return 0;
+  Var _974 = __92(_972), _975 = __93(_973);
+  * _971 = List_var(cons(_974, cons(_975, NULL)));
+  return 1;
+}
+
+Iter MapStringString_iter(MapStringString _976, Iter _977){
+  if((void *) _976 == 0) return Iter_init(_977, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_977, MapStringString_var(_976), __96, int_var(0));
+}
+
+Iter MapStringString_keys(MapStringString _978, Iter _979){
+  if((void *) _978 == 0) return Iter_init(_979, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_979, MapStringString_var(_978), __97, int_var(0));
+}
+
+Iter MapStringString_enumerate(MapStringString _980, Iter _981){
+  if((void *) _980 == 0) return Iter_init(_981, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_981, MapStringString_var(_980), __98, int_var(0));
+}
+
+static MapStringString MapStringString_export_context(MapStringString _982, Context _983){
+  if((void *) _982 == 0 || ! Context_owns(_983, _982)) return _982;
+  MapStringString _984 = __94(_982, _983);
   {
-    __259 _1751 ={
+    __260 _1747 ={
       0
     }
     ;
-    _1751._1742 =(const void *) & _989;
-    _1751._1743 =(const void *) & _988;
-    X2CCleanup _1749 ={
-      .fn = __260, .env = & _1751
+    _1747._1742 =(const void *) & _984;
+    X2CCleanup _1745 ={
+      .fn = __261, .env = & _1747
     }
     ;
-    x2c_cleanup_push(& _1749);
+    x2c_cleanup_push(& _1745);
     {
-      unsigned _990 = 0;
-      Var _991, _992;
-      while(Map_try_next(_987, &(_990), &(_991), &(_992)))({
-        MapStringString _1746 = _988;  String _1747 = Var_as_string(_991);  String _1748 = Var_as_string(_992);  MapStringString_setindex(_1746, _1747, _1748);
+      if((void *) _984 != 0){
+        Bytes _985 = _982 -> hashes, _986 = _982 -> entries;
+        _982 -> hashes = _984 -> hashes;
+        _982 -> entries = _984 -> entries;
+        _982 -> used = _984 -> used;
+        _982 -> capacity = _984 -> capacity;
+        _982 -> mask = _984 -> mask;
+        Bytes_free(_985);
+        Bytes_free(_986);
+        _984 -> hashes = 0;
+        _984 -> entries = 0;
+        MapStringString_free_table(_984);
+        _984 = NULL;
       }
-      );
-      _989 = _988;
+      Context_move_allocation(_983, _982);
+      Context_move_block(_983, Bytes_block(_982 -> hashes));
+      Context_move_block(_983, Bytes_block(_982 -> entries));
+      Context_move_scope(_983, _982 -> scope);
       {
-        MapStringString _1750 = _988;
+        MapStringString _1746 = _982;
         {
-          x2c_cleanup_leave(& _1749);
-          return _1750;
+          x2c_cleanup_leave(& _1745);
+          return _1746;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1749);
+    x2c_cleanup_leave(& _1745);
+  }
+
+}
+
+void MapStringString_cleanup(MapStringString _956){
+  MapStringString_free_table(_956);
+}
+
+MapStringString Map_mapstringstring(Map _987){
+  if(! __293) __294();
+  if((void *) _987 == 0) return 0;
+  MapStringString _988 = 0;
+  _988 = MapStringString_new_table(_988, 2);
+  MapStringString _989 = 0;
+  {
+    __262 _1757 ={
+      0
+    }
+    ;
+    _1757._1748 =(const void *) & _989;
+    _1757._1749 =(const void *) & _988;
+    X2CCleanup _1755 ={
+      .fn = __263, .env = & _1757
+    }
+    ;
+    x2c_cleanup_push(& _1755);
+    {
+      unsigned _990 = 0;
+      Var _991, _992;
+      while(Map_try_next(_987, &(_990), &(_991), &(_992)))({
+        MapStringString _1752 = _988;  String _1753 = Var_as_string(_991);  String _1754 = Var_as_string(_992);  MapStringString_setindex(_1752, _1753, _1754);
+      }
+      );
+      _989 = _988;
+      {
+        MapStringString _1756 = _988;
+        {
+          x2c_cleanup_leave(& _1755);
+          return _1756;
+        }
+
+      }
+
+    }
+    x2c_cleanup_leave(& _1755);
   }
 
 }
@@ -4535,10 +4592,10 @@ static void __102(int * _998){
 
 _Noreturn static void __105(unsigned _1004){
   {
-    Var _1752 = String_var(String_new("MapStringInt.reinsert"));
+    Var _1758 = String_var(String_new("MapStringInt.reinsert"));
     {
-      static const X2CErrorSite _1866 = {.file = "../../lib/typed-map.x",.function = "__105",.line = 80,.runtime = 1};
-      x2c_error_raise_n(& _1866, 20800632064936, 2, Symbol_var(34096809266140), _1752, Symbol_var(209381969202), unsigned_var(_1004));
+      static const X2CErrorSite _1874 = {.file = "../../lib/typed-map.x",.function = "__105",.line = 80,.runtime = 1};
+      x2c_error_raise_n(& _1874, 20800632064936, 2, Symbol_var(34096809266140), _1758, Symbol_var(209381969202), unsigned_var(_1004));
       __builtin_unreachable();
     }
 
@@ -4548,10 +4605,10 @@ _Noreturn static void __105(unsigned _1004){
 
 _Noreturn static void __106(unsigned _1005){
   {
-    Var _1753 = String_var(String_new("MapStringInt.insert"));
+    Var _1759 = String_var(String_new("MapStringInt.insert"));
     {
-      static const X2CErrorSite _1867 = {.file = "../../lib/typed-map.x",.function = "__106",.line = 80,.runtime = 1};
-      x2c_error_raise_n(& _1867, 20800632064936, 2, Symbol_var(34096809266140), _1753, Symbol_var(209381969202), unsigned_var(_1005));
+      static const X2CErrorSite _1875 = {.file = "../../lib/typed-map.x",.function = "__106",.line = 80,.runtime = 1};
+      x2c_error_raise_n(& _1875, 20800632064936, 2, Symbol_var(34096809266140), _1759, Symbol_var(209381969202), unsigned_var(_1005));
       __builtin_unreachable();
     }
 
@@ -4602,16 +4659,16 @@ static Bytes MapStringInt_new_controls(MapStringInt _1016, unsigned _1017){
   else if(0) _1019 +=(size_t) _1017 * sizeof(unsigned);
   Bytes _1020 = Bytes_new(_1019);
   {
-    __261 _1759 ={
+    __264 _1765 ={
       0
     }
     ;
-    _1759._1754 =(const void *) & _1020;
-    X2CCleanup _1757 ={
-      .fn = __262, .env = & _1759
+    _1765._1760 =(const void *) & _1020;
+    X2CCleanup _1763 ={
+      .fn = __265, .env = & _1765
     }
     ;
-    x2c_cleanup_push(& _1757);
+    x2c_cleanup_push(& _1763);
     {
       _1020 = Bytes_append(_1020, 0, 1);
       memset(_1020, 128, _1018);
@@ -4624,16 +4681,16 @@ static Bytes MapStringInt_new_controls(MapStringInt _1016, unsigned _1017){
       Bytes _1023 = _1020;
       _1020 = NULL;
       {
-        Bytes _1758 = _1023;
+        Bytes _1764 = _1023;
         {
-          x2c_cleanup_leave(& _1757);
-          return _1758;
+          x2c_cleanup_leave(& _1763);
+          return _1764;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1757);
+    x2c_cleanup_leave(& _1763);
   }
 
 }
@@ -4728,44 +4785,44 @@ static void __113(MapStringInt _1049, unsigned _1050){
   Scope _1055 = Scope_owner(Bytes_block(_1049 -> hashes));
   Bytes _1056 = NULL;
   {
-    __266 _1771 ={
+    __269 _1777 ={
       0
     }
     ;
-    _1771._1764 =(const void *) & _1056;
-    X2CCleanup _1767 ={
-      .fn = __267, .env = & _1771
+    _1777._1770 =(const void *) & _1056;
+    X2CCleanup _1773 ={
+      .fn = __270, .env = & _1777
     }
     ;
-    x2c_cleanup_push(& _1767);
+    x2c_cleanup_push(& _1773);
     {
       Bytes _1057 = NULL;
       {
-        __264 _1770 ={
+        __267 _1776 ={
           0
         }
         ;
-        _1770._1761 =(const void *) & _1057;
-        X2CCleanup _1768 ={
-          .fn = __265, .env = & _1770
+        _1776._1767 =(const void *) & _1057;
+        X2CCleanup _1774 ={
+          .fn = __268, .env = & _1776
         }
         ;
-        x2c_cleanup_push(& _1768);
+        x2c_cleanup_push(& _1774);
         {
           {
             Scope_push(& _1055);
             {
-              X2CCleanup _1769 ={
-                .fn = __263, .env = 0
+              X2CCleanup _1775 ={
+                .fn = __266, .env = 0
               }
               ;
-              x2c_cleanup_push(& _1769);
+              x2c_cleanup_push(& _1775);
               {
                 _1056 = MapStringInt_new_controls(_1049, _1050);
                 _1057 = Bytes_new(sizeof(struct MapStringIntRecord));
                 _1057 = Bytes_append(_1057, 0, _1050);
               }
-              x2c_cleanup_leave(& _1769);
+              x2c_cleanup_leave(& _1775);
             }
 
           }
@@ -4792,11 +4849,11 @@ static void __113(MapStringInt _1049, unsigned _1050){
           Bytes_free((Bytes) _1051);
           Bytes_free((Bytes) _1052);
         }
-        x2c_cleanup_leave(& _1768);
+        x2c_cleanup_leave(& _1774);
       }
 
     }
-    x2c_cleanup_leave(& _1767);
+    x2c_cleanup_leave(& _1773);
   }
 
 }
@@ -4836,8 +4893,8 @@ static int * MapStringInt_get_or_insert(MapStringInt _1066, String * _1067, int 
       if(_1066 -> used + _1085 >=(unsigned long) _1086 * 3 / 4){
         if(! _1085 || _1085 < _1086 / 8){
           if(_1086 > ~ 0u / 2){
-            static const X2CErrorSite _1868 = {.file = "../../lib/typed-map.x",.function = "MapStringInt_get_or_insert",.line = 80,.runtime = 1};
-            x2c_error_raise_n(& _1868, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_1086));
+            static const X2CErrorSite _1876 = {.file = "../../lib/typed-map.x",.function = "MapStringInt_get_or_insert",.line = 80,.runtime = 1};
+            x2c_error_raise_n(& _1876, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_1086));
             __builtin_unreachable();
           }
           _1086 *= 2;
@@ -4914,30 +4971,30 @@ static MapStringInt MapStringInt_copy_entries(MapStringInt _1109){
   if(MapStringInt_truth(_1109)) while(_1109 -> used >(unsigned long) _1110 * 3 / 4) _1110 *= 2;
   MapStringInt _1111 = MapStringInt_new_table(_1109, _1110), _1112 = 0;
   {
-    __268 _1778 ={
+    __271 _1784 ={
       0
     }
     ;
-    _1778._1772 =(const void *) & _1112;
-    _1778._1773 =(const void *) & _1111;
-    X2CCleanup _1776 ={
-      .fn = __269, .env = & _1778
+    _1784._1778 =(const void *) & _1112;
+    _1784._1779 =(const void *) & _1111;
+    X2CCleanup _1782 ={
+      .fn = __272, .env = & _1784
     }
     ;
-    x2c_cleanup_push(& _1776);
+    x2c_cleanup_push(& _1782);
     {
       __114(_1111, _1109);
       {
-        MapStringInt _1777 = _1112 = _1111;
+        MapStringInt _1783 = _1112 = _1111;
         {
-          x2c_cleanup_leave(& _1776);
-          return _1777;
+          x2c_cleanup_leave(& _1782);
+          return _1783;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1776);
+    x2c_cleanup_leave(& _1782);
   }
 
 }
@@ -4951,31 +5008,31 @@ static MapStringInt MapStringInt_merge_entries(MapStringInt _1113, MapStringInt 
   }
   MapStringInt _1116 = 0;
   {
-    __270 _1786 ={
+    __273 _1792 ={
       0
     }
     ;
-    _1786._1779 =(const void *) & _1115;
-    _1786._1780 =(const void *) & _1116;
-    _1786._1781 =(const void *) & _1113;
-    X2CCleanup _1784 ={
-      .fn = __271, .env = & _1786
+    _1792._1785 =(const void *) & _1115;
+    _1792._1786 =(const void *) & _1116;
+    _1792._1787 =(const void *) & _1113;
+    X2CCleanup _1790 ={
+      .fn = __274, .env = & _1792
     }
     ;
-    x2c_cleanup_push(& _1784);
+    x2c_cleanup_push(& _1790);
     {
       __114(_1113, _1114);
       {
-        MapStringInt _1785 = _1116 = _1113;
+        MapStringInt _1791 = _1116 = _1113;
         {
-          x2c_cleanup_leave(& _1784);
-          return _1785;
+          x2c_cleanup_leave(& _1790);
+          return _1791;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1784);
+    x2c_cleanup_leave(& _1790);
   }
 
 }
@@ -5036,18 +5093,18 @@ static inline int __116(int * _1142){
 }
 
 MapStringInt MapStringInt_new_capacity(unsigned _1155){
-  if(! __289) __290();
+  if(! __293) __294();
   if(! x2c_typed_map_capacity(_1155)){
     if(0){
-      Var _1787 = String_var(String_join(NULL, cons(String_var(String_new("Map.new_capacity")), NULL)));
+      Var _1793 = String_var(String_join(NULL, cons(String_var(String_new("Map.new_capacity")), NULL)));
       {
-        static const X2CErrorSite _1869 = {.file = "../../lib/typed-map.x",.function = "MapStringInt_new_capacity",.line = 80,.runtime = 1};
-        x2c_error_raise_n(& _1869, 4372499598, 2, Symbol_var(34096809266140), _1787, Symbol_var(209381969202), unsigned_var(_1155));
+        static const X2CErrorSite _1877 = {.file = "../../lib/typed-map.x",.function = "MapStringInt_new_capacity",.line = 80,.runtime = 1};
+        x2c_error_raise_n(& _1877, 4372499598, 2, Symbol_var(34096809266140), _1793, Symbol_var(209381969202), unsigned_var(_1155));
         __builtin_unreachable();
       }
 
     }
-    (void) x2c_typed_map_error(__288);
+    (void) x2c_typed_map_error(__292);
   }
   MapStringInt _1156 = 0;
   return MapStringInt_new_table(_1156, _1155);
@@ -5067,7 +5124,7 @@ int MapStringInt_try_get(MapStringInt _1159, String _1160, int * _1161){
 }
 
 int MapStringInt_get(MapStringInt _1162, String _1163){
-  if(! __289) __290();
+  if(! __293) __294();
   int _1164 =(int){
     0
   }
@@ -5077,7 +5134,7 @@ int MapStringInt_get(MapStringInt _1162, String _1163){
     0
   }
   ;
-  (void) x2c_typed_map_error(__288);
+  (void) x2c_typed_map_error(__292);
   return(int){
     0
   }
@@ -5085,7 +5142,7 @@ int MapStringInt_get(MapStringInt _1162, String _1163){
 }
 
 int MapStringInt_getindex(MapStringInt _1165, String _1166){
-  if(! __289) __290();
+  if(! __293) __294();
   return MapStringInt_get(_1165, _1166);
 }
 
@@ -5095,11 +5152,11 @@ int MapStringInt_getdefault(MapStringInt _1167, String _1168, int _1169){
 }
 
 int MapStringInt_setdefault(MapStringInt _1171, String _1172, int _1173){
-  if(! __289) __290();
-  if((void *) _1171 == 0)(void) x2c_typed_map_error(__288);
+  if(! __293) __294();
+  if((void *) _1171 == 0)(void) x2c_typed_map_error(__292);
   if(__115(& _1172)){
-    static const X2CErrorSite _1870 = {.file = "../../lib/typed-map.x",.function = "MapStringInt_setdefault",.line = 80,.runtime = 1};
-    x2c_error_raise_n(& _1870, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapStringInt")));
+    static const X2CErrorSite _1878 = {.file = "../../lib/typed-map.x",.function = "MapStringInt_setdefault",.line = 80,.runtime = 1};
+    x2c_error_raise_n(& _1878, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapStringInt")));
     __builtin_unreachable();
   }
   int _1174;
@@ -5112,18 +5169,18 @@ int MapStringInt_contains(MapStringInt _1176, String _1177){
 }
 
 void MapStringInt_set(MapStringInt _1178, String _1179, int _1180){
-  if(! __289) __290();
-  if((void *) _1178 == 0)(void) x2c_typed_map_error(__288);
+  if(! __293) __294();
+  if((void *) _1178 == 0)(void) x2c_typed_map_error(__292);
   if(__115(& _1179) || __116(& _1180)){
-    static const X2CErrorSite _1871 = {.file = "../../lib/typed-map.x",.function = "MapStringInt_set",.line = 80,.runtime = 1};
-    x2c_error_raise_n(& _1871, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapStringInt")));
+    static const X2CErrorSite _1879 = {.file = "../../lib/typed-map.x",.function = "MapStringInt_set",.line = 80,.runtime = 1};
+    x2c_error_raise_n(& _1879, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("MapStringInt")));
     __builtin_unreachable();
   }
   MapStringInt_set_entry(_1178, & _1179, & _1180);
 }
 
 int MapStringInt_setindex(MapStringInt _1181, String _1182, int _1183){
-  if(! __289) __290();
+  if(! __293) __294();
   MapStringInt_set(_1181, _1182, _1183);
   return _1183;
 }
@@ -5133,7 +5190,7 @@ int MapStringInt_try_del(MapStringInt _1184, String _1185, int * _1186){
 }
 
 int MapStringInt_del(MapStringInt _1187, String _1188){
-  if(! __289) __290();
+  if(! __293) __294();
   int _1189 =(int){
     0
   }
@@ -5143,7 +5200,7 @@ int MapStringInt_del(MapStringInt _1187, String _1188){
     0
   }
   ;
-  (void) x2c_typed_map_error(__288);
+  (void) x2c_typed_map_error(__292);
 }
 
 MapStringInt MapStringInt_copy(MapStringInt _1190){
@@ -5168,68 +5225,69 @@ int MapStringInt_equal(MapStringInt _1198, MapStringInt _1199){
 
 static int __117(int * _1200, Symbol _1201, int _1202){
   int * _1364 = _1200, _1365 = _1202;
-  Symbol _1366 = _1201;
-  int _1367 = sizeof(int) > sizeof(int) ? 64 : 32;
-  unsigned long long _1368 = _1367 == 64 ? ~ 0ull : 0xFFFFFFFFull, _1369;
-  if((_1366 == 15481 || _1366 == 15997) &&((unsigned long long) _1365 >=(unsigned) _1367)){
+  unsigned long long _1366;
+  Symbol _1367 = _1201;
+  int _1368 = sizeof(int) > sizeof(int) ? 64 : 32;
+  unsigned long long _1369 = _1368 == 64 ? ~ 0ull : 0xFFFFFFFFull;
+  if((_1367 == 15481 || _1367 == 15997) &&((unsigned long long) _1365 >=(unsigned) _1368)){
     long long _1370 = _1365;
     {
-      Var _1788 = Symbol_var(_1366);
-      Var _1789 = Var_box_long_long(_1370);
+      Var _1794 = Symbol_var(_1367);
+      Var _1795 = Var_box_long_long(_1370);
       {
-        static const X2CErrorSite _1872 = {.file = "../../lib/typed-map.x",.function = "__117",.line = 80,.runtime = 1};
-        x2c_error_raise_n(& _1872, 4477476686248, 3, Symbol_var(992), _1788, Symbol_var(7318440), _1789, Symbol_var(48833808), int_var(_1367));
+        static const X2CErrorSite _1880 = {.file = "../../lib/typed-map.x",.function = "__117",.line = 80,.runtime = 1};
+        x2c_error_raise_n(& _1880, 4477476686248, 3, Symbol_var(992), _1794, Symbol_var(7318440), _1795, Symbol_var(48833808), int_var(_1368));
         __builtin_unreachable();
       }
 
     }
 
   }
-  Symbol _1371 = _1366;
-  unsigned long long _1372 =(unsigned long long) _1364[0] & _1368, _1373 =(unsigned long long) _1365 & _1368;
-  int _1374 = _1367, _1375 = sizeof(int) >= sizeof(int) &&(int) - 1 > 0;
+  Symbol _1371 = _1367;
+  unsigned long long _1372 =(unsigned long long) _1364[0] & _1369, _1373 =(unsigned long long) _1365 & _1369;
+  int _1374 = _1368, _1375 = sizeof(int) >= sizeof(int) &&(int) - 1 > 0;
   unsigned long long _1376 = _1374 < 64 ?(1ull << _1374) - 1 : ~ 0ull;
   switch(_1371){
-    case 56 : _1369 = _1372 + _1373;
+    case 56 : _1366 = _1372 + _1373;
     break;
-    case 62 : _1369 = _1372 - _1373;
+    case 62 : _1366 = _1372 - _1373;
     break;
-    case 54 : _1369 = _1372 * _1373;
+    case 54 : _1366 = _1372 * _1373;
     break;
-    case 77 : _1369 = _1372 & _1373;
+    case 77 : _1366 = _1372 & _1373;
     break;
-    case 249 : _1369 = _1372 | _1373;
+    case 249 : _1366 = _1372 | _1373;
     break;
-    case 189 : _1369 = _1372 ^ _1373;
+    case 189 : _1366 = _1372 ^ _1373;
     break;
     case 95 : case 75 : if(! _1373){
-      static const X2CErrorSite _1873 = {.file = "../../lib/typed-map.x",.function = "__117",.line = 80,.runtime = 1};
-      x2c_error_raise_n(& _1873, 295748381854, 1, Symbol_var(992), Symbol_var(_1371));
+      static const X2CErrorSite _1881 = {.file = "../../lib/typed-map.x",.function = "__117",.line = 80,.runtime = 1};
+      x2c_error_raise_n(& _1881, 295748381854, 1, Symbol_var(992), Symbol_var(_1371));
       __builtin_unreachable();
     }
-    if(_1375) _1369 = _1371 == 95 ? _1372 / _1373 : _1372 % _1373;
+    if(_1375) _1366 = _1371 == 95 ? _1372 / _1373 : _1372 % _1373;
     else{
       long long _1377 = Var_signed_from_bits(_1372, _1374);
       long long _1378 = Var_signed_from_bits(_1373, _1374);
       unsigned long long _1379 = 1ull <<(_1374 - 1);
-      if(_1372 == _1379 && _1373 == _1376) _1369 = _1371 == 95 ? _1379 : 0;
-      else _1369 = _1371 == 95 ?(unsigned long long)(_1377 / _1378) :(unsigned long long)(_1377 % _1378);
+      if(_1372 == _1379 && _1373 == _1376) _1366 = _1371 == 95 ? _1379 : 0;
+      else _1366 = _1371 == 95 ?(unsigned long long)(_1377 / _1378) :(unsigned long long)(_1377 % _1378);
     }
     break;
-    case 15481 : _1369 = _1372 << _1373;
+    case 15481 : _1366 = _1372 << _1373;
     break;
-    case 15997 : _1369 = _1372 >> _1373;
-    if(! _1375 && _1373 &&(_1372 &(1ull <<(_1374 - 1)))) _1369 |= _1376 <<(_1374 - _1373);
+    case 15997 : _1366 = _1372 >> _1373;
+    if(! _1375 && _1373 &&(_1372 &(1ull <<(_1374 - 1)))) _1366 |= _1376 <<(_1374 - _1373);
     break;
     default:{
-      static const X2CErrorSite _1874 = {.file = "../../lib/typed-map.x",.function = "__117",.line = 80,.runtime = 1};
-      x2c_error_raise_n(& _1874, 136641504, 1, Symbol_var(992), Symbol_var(_1371));
+      static const X2CErrorSite _1882 = {.file = "../../lib/typed-map.x",.function = "__117",.line = 80,.runtime = 1};
+      x2c_error_raise_n(& _1882, 136641504, 1, Symbol_var(992), Symbol_var(_1371));
       __builtin_unreachable();
     }
 
   }
-  _1369 &= _1376;
-  return _1364[0] =(int) _1369;
+  _1366 &= _1376;
+  return _1364[0] =(int) _1366;
 }
 
 static int * __118(MapStringInt _1203, unsigned _1204){
@@ -5238,14 +5296,14 @@ static int * __118(MapStringInt _1203, unsigned _1204){
 
 static __attribute__((noinline)) int __119(MapStringInt _1207, String _1208, Symbol _1209, int _1210){
   long _1211 = MapStringInt_find_index(_1207, & _1208);
-  if(_1211 < 0)(void) x2c_typed_map_error(__288);
+  if(_1211 < 0)(void) x2c_typed_map_error(__292);
   int * _1212 = __118(_1207, (unsigned) _1211);
   return __117(_1212, _1209, _1210);
 }
 
 int MapStringInt_updateindex(MapStringInt _1213, String _1214, Symbol _1215, int _1216){
-  if(! __289) __290();
-  if((void *) _1213 == 0)(void) x2c_typed_map_error(__288);
+  if(! __293) __294();
+  if((void *) _1213 == 0)(void) x2c_typed_map_error(__292);
   if(_1215 != 56) return __119(_1213, _1214, _1215, _1216);
   int _1217;
   int * _1218 = MapStringInt_get_or_insert(_1213, & _1214, & _1216, & _1217);
@@ -5254,10 +5312,10 @@ int MapStringInt_updateindex(MapStringInt _1213, String _1214, Symbol _1215, int
 }
 
 int MapStringInt_postfixindex(MapStringInt _1219, String _1220, Symbol _1221){
-  if(! __289) __290();
-  if((void *) _1219 == 0)(void) x2c_typed_map_error(__288);
+  if(! __293) __294();
+  if((void *) _1219 == 0)(void) x2c_typed_map_error(__292);
   long _1222 = MapStringInt_find_index(_1219, & _1220);
-  if(_1222 < 0)(void) x2c_typed_map_error(__288);
+  if(_1222 < 0)(void) x2c_typed_map_error(__292);
   int * _1223 = __118(_1219, (unsigned) _1222);
   int _1224 = _1223[0];
   if(! 1)(void) x2c_typed_map_bad_op(_1221);
@@ -5299,16 +5357,16 @@ static int MapStringInt_compare_entries(MapStringInt _1236, MapStringInt _1237){
   Scope _1240 = Scope_new();
   const Scope _1380 = _1240;
   {
-    __272 _1796 ={
+    __275 _1802 ={
       0
     }
     ;
-    _1796._1790 =(const void *) & _1380;
-    X2CCleanup _1793 ={
-      .fn = __273, .env = & _1796
+    _1802._1796 =(const void *) & _1380;
+    X2CCleanup _1799 ={
+      .fn = __276, .env = & _1802
     }
     ;
-    x2c_cleanup_push(& _1793);
+    x2c_cleanup_push(& _1799);
     {
       struct MapStringIntRecord * _1241 = Scope_malloc_in(& _1240, _1238 * sizeof(struct MapStringIntRecord));
       struct MapStringIntRecord * _1242 = Scope_malloc_in(& _1240, _1239 * sizeof(struct MapStringIntRecord));
@@ -5330,26 +5388,26 @@ static int MapStringInt_compare_entries(MapStringInt _1236, MapStringInt _1237){
       for(unsigned _1247 = 0;  _1247 < _1238;  _1247 ++){
         int _1248 = __124(_1241 + _1247, _1242 + _1247);
         if(_1248){
-          int _1794 = _1248;
+          int _1800 = _1248;
           {
-            x2c_cleanup_leave(& _1793);
-            return _1794;
+            x2c_cleanup_leave(& _1799);
+            return _1800;
           }
 
         }
 
       }
       {
-        int _1795 = 0;
+        int _1801 = 0;
         {
-          x2c_cleanup_leave(& _1793);
-          return _1795;
+          x2c_cleanup_leave(& _1799);
+          return _1801;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1793);
+    x2c_cleanup_leave(& _1799);
   }
 
 }
@@ -5358,16 +5416,16 @@ static Buffer MapStringInt_write_entries(MapStringInt _1249, Buffer _1250, Symbo
   RenderPath _1252;
   if(! RenderPath_enter(&(_1252), _1249)) return Buffer_printf(_1250, "<map: 0x%012lX>", (long) _1249);
   {
-    __274 _1802 ={
+    __277 _1808 ={
       0
     }
     ;
-    _1802._1797 =(const void *) & _1252;
-    X2CCleanup _1800 ={
-      .fn = __275, .env = & _1802
+    _1808._1803 =(const void *) & _1252;
+    X2CCleanup _1806 ={
+      .fn = __278, .env = & _1808
     }
     ;
-    x2c_cleanup_push(& _1800);
+    x2c_cleanup_push(& _1806);
     {
       Buffer_write(_1250, "{ ");
       unsigned _1253 = 0;
@@ -5390,16 +5448,16 @@ static Buffer MapStringInt_write_entries(MapStringInt _1249, Buffer _1250, Symbo
         _1256 = 0;
       }
       {
-        Buffer _1801 = Buffer_write(_1250, " }");
+        Buffer _1807 = Buffer_write(_1250, " }");
         {
-          x2c_cleanup_leave(& _1800);
-          return _1801;
+          x2c_cleanup_leave(& _1806);
+          return _1807;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1800);
+    x2c_cleanup_leave(& _1806);
   }
 
 }
@@ -5433,17 +5491,17 @@ Map MapStringInt_map(MapStringInt _1269){
   if(_1269 == NULL) return NULL;
   Map _1270 = Map_new(), _1271 = NULL;
   {
-    __276 _1809 ={
+    __279 _1815 ={
       0
     }
     ;
-    _1809._1803 =(const void *) & _1271;
-    _1809._1804 =(const void *) & _1270;
-    X2CCleanup _1807 ={
-      .fn = __277, .env = & _1809
+    _1815._1809 =(const void *) & _1271;
+    _1815._1810 =(const void *) & _1270;
+    X2CCleanup _1813 ={
+      .fn = __280, .env = & _1815
     }
     ;
-    x2c_cleanup_push(& _1807);
+    x2c_cleanup_push(& _1813);
     {
       unsigned _1272 = 0;
       String _1273;
@@ -5451,16 +5509,16 @@ Map MapStringInt_map(MapStringInt _1269){
       while(MapStringInt_try_next(_1269, &(_1272), &(_1273), &(_1274))) Map_setindex(_1270, __120(_1273), __121(_1274));
       _1271 = _1270;
       {
-        Map _1808 = _1270;
+        Map _1814 = _1270;
         {
-          x2c_cleanup_leave(& _1807);
-          return _1808;
+          x2c_cleanup_leave(& _1813);
+          return _1814;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1807);
+    x2c_cleanup_leave(& _1813);
   }
 
 }
@@ -5476,192 +5534,208 @@ static Var __126(int _1276){
 static MapStringInt __127(MapStringInt _1277, Context _1278){
   if(! 1 && ! 0) return NULL;
   if(! 0 && ! 0 && ! Context_pool(_1278)) return NULL;
-  MapStringInt _1279 = MapStringInt_new_table(_1277, _1277 -> capacity), _1280 = NULL;
+  Scope _1279 = Scope_owner(_1277);
+  MapStringInt _1280, _1281 = NULL;
   {
-    __278 _1816 ={
+    Scope_push(& _1279);
+    {
+      {
+        X2CCleanup _1821 ={
+          .fn = __283, .env = 0
+        }
+        ;
+        x2c_cleanup_push(& _1821);
+        {
+          _1280 = MapStringInt_new_table(_1277, _1277 -> capacity);
+        }
+        x2c_cleanup_leave(& _1821);
+      }
+
+    }
+
+  }
+  {
+    __281 _1824 ={
       0
     }
     ;
-    _1816._1810 =(const void *) & _1280;
-    _1816._1811 =(const void *) & _1279;
-    X2CCleanup _1814 ={
-      .fn = __279, .env = & _1816
+    _1824._1816 =(const void *) & _1281;
+    _1824._1817 =(const void *) & _1280;
+    X2CCleanup _1822 ={
+      .fn = __282, .env = & _1824
     }
     ;
-    x2c_cleanup_push(& _1814);
+    x2c_cleanup_push(& _1822);
     {
-      unsigned _1281 = 0;
-      String _1282;
-      int _1283;
-      while(MapStringInt_try_next(_1277, &(_1281), &(_1282), &(_1283))){
-        _1282 = Var_as_string(Context_export_nested(_1278, String_var(_1282)));
-        _1283 = _1283;
-        MapStringInt_set(_1279, _1282, _1283);
+      unsigned _1282 = 0;
+      String _1283;
+      int _1284;
+      while(MapStringInt_try_next(_1277, &(_1282), &(_1283), &(_1284))){
+        _1283 = Var_as_string(Context_export_nested(_1278, String_var(_1283)));
+        _1284 = _1284;
+        MapStringInt_set(_1280, _1283, _1284);
       }
       {
-        MapStringInt _1815 = _1280 = _1279;
+        MapStringInt _1823 = _1281 = _1280;
         {
-          x2c_cleanup_leave(& _1814);
-          return _1815;
+          x2c_cleanup_leave(& _1822);
+          return _1823;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1814);
+    x2c_cleanup_leave(& _1822);
   }
 
 }
 
-Var MapStringInt_var(MapStringInt _1284){
-  return Var_new(28691699747752, _1284);
+Var MapStringInt_var(MapStringInt _1285){
+  return Var_new(28691699747752, _1285);
 }
 
-MapStringInt Var_mapstringint(Var _1285){
-  return(MapStringInt) Var_pointer(_1285);
+MapStringInt Var_mapstringint(Var _1286){
+  return(MapStringInt) Var_pointer(_1286);
 }
 
-static int __128(Iter _1287, String * _1288, int * _1289){
-  MapStringInt _1290 = Var_mapstringint(_1287 -> obj);
-  unsigned _1291 = Var_uint(Var_convert_at(_1287 -> state, 3847013, ({ static const X2CErrorSite _1875 = {.file = "../../lib/typed-map.x",.function = "__128",.line = 80,.runtime = 1}; & _1875; })));
-  if(! MapStringInt_try_next(_1290, &(_1291), &((* _1288)), &((* _1289)))) return 0;
-  _1287 -> state = unsigned_var(_1291);
+static int __128(Iter _1288, String * _1289, int * _1290){
+  MapStringInt _1291 = Var_mapstringint(_1288 -> obj);
+  unsigned _1292 = Var_uint(Var_convert_at(_1288 -> state, 3847013, ({ static const X2CErrorSite _1883 = {.file = "../../lib/typed-map.x",.function = "__128",.line = 80,.runtime = 1}; & _1883; })));
+  if(! MapStringInt_try_next(_1291, &(_1292), &((* _1289)), &((* _1290)))) return 0;
+  _1288 -> state = unsigned_var(_1292);
   return 1;
 }
 
-static int __129(Iter _1292, Var * _1293){
-  String _1294;
-  int _1295;
-  if(! __128(_1292, &(_1294), &(_1295))) return 0;
-  * _1293 = __126(_1295);
+static int __129(Iter _1293, Var * _1294){
+  String _1295;
+  int _1296;
+  if(! __128(_1293, &(_1295), &(_1296))) return 0;
+  * _1294 = __126(_1296);
   return 1;
 }
 
-static int __130(Iter _1296, Var * _1297){
-  String _1298;
-  int _1299;
-  if(! __128(_1296, &(_1298), &(_1299))) return 0;
-  * _1297 = __125(_1298);
+static int __130(Iter _1297, Var * _1298){
+  String _1299;
+  int _1300;
+  if(! __128(_1297, &(_1299), &(_1300))) return 0;
+  * _1298 = __125(_1299);
   return 1;
 }
 
-static int __131(Iter _1300, Var * _1301){
-  String _1302;
-  int _1303;
-  if(! __128(_1300, &(_1302), &(_1303))) return 0;
-  Var _1304 = __125(_1302), _1305 = __126(_1303);
-  * _1301 = List_var(cons(_1304, cons(_1305, NULL)));
+static int __131(Iter _1301, Var * _1302){
+  String _1303;
+  int _1304;
+  if(! __128(_1301, &(_1303), &(_1304))) return 0;
+  Var _1305 = __125(_1303), _1306 = __126(_1304);
+  * _1302 = List_var(cons(_1305, cons(_1306, NULL)));
   return 1;
 }
 
-Iter MapStringInt_iter(MapStringInt _1306, Iter _1307){
-  if((void *) _1306 == 0) return Iter_init(_1307, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_1307, MapStringInt_var(_1306), __129, int_var(0));
+Iter MapStringInt_iter(MapStringInt _1307, Iter _1308){
+  if((void *) _1307 == 0) return Iter_init(_1308, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_1308, MapStringInt_var(_1307), __129, int_var(0));
 }
 
-Iter MapStringInt_keys(MapStringInt _1308, Iter _1309){
-  if((void *) _1308 == 0) return Iter_init(_1309, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_1309, MapStringInt_var(_1308), __130, int_var(0));
+Iter MapStringInt_keys(MapStringInt _1309, Iter _1310){
+  if((void *) _1309 == 0) return Iter_init(_1310, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_1310, MapStringInt_var(_1309), __130, int_var(0));
 }
 
-Iter MapStringInt_enumerate(MapStringInt _1310, Iter _1311){
-  if((void *) _1310 == 0) return Iter_init(_1311, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_1311, MapStringInt_var(_1310), __131, int_var(0));
+Iter MapStringInt_enumerate(MapStringInt _1311, Iter _1312){
+  if((void *) _1311 == 0) return Iter_init(_1312, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_1312, MapStringInt_var(_1311), __131, int_var(0));
 }
 
-static MapStringInt MapStringInt_export_context(MapStringInt _1312, Context _1313){
-  if((void *) _1312 == 0 || ! Context_owns(_1313, _1312)) return _1312;
-  MapStringInt _1314 = __127(_1312, _1313);
+static MapStringInt MapStringInt_export_context(MapStringInt _1313, Context _1314){
+  if((void *) _1313 == 0 || ! Context_owns(_1314, _1313)) return _1313;
+  MapStringInt _1315 = __127(_1313, _1314);
   {
-    __280 _1822 ={
+    __284 _1830 ={
       0
     }
     ;
-    _1822._1817 =(const void *) & _1314;
-    X2CCleanup _1820 ={
-      .fn = __281, .env = & _1822
+    _1830._1825 =(const void *) & _1315;
+    X2CCleanup _1828 ={
+      .fn = __285, .env = & _1830
     }
     ;
-    x2c_cleanup_push(& _1820);
+    x2c_cleanup_push(& _1828);
     {
-      if((void *) _1314 != 0){
-        Bytes _1315 = _1312 -> hashes, _1316 = _1312 -> entries;
-        Scope _1317 = Scope_owner(_1312);
-        Block_move_to(Bytes_block(_1314 -> hashes), & _1317);
-        Block_move_to(Bytes_block(_1314 -> entries), & _1317);
-        _1312 -> hashes = _1314 -> hashes;
-        _1312 -> entries = _1314 -> entries;
-        _1312 -> used = _1314 -> used;
-        _1312 -> capacity = _1314 -> capacity;
-        _1312 -> mask = _1314 -> mask;
-        Bytes_free(_1315);
+      if((void *) _1315 != 0){
+        Bytes _1316 = _1313 -> hashes, _1317 = _1313 -> entries;
+        _1313 -> hashes = _1315 -> hashes;
+        _1313 -> entries = _1315 -> entries;
+        _1313 -> used = _1315 -> used;
+        _1313 -> capacity = _1315 -> capacity;
+        _1313 -> mask = _1315 -> mask;
         Bytes_free(_1316);
-        _1314 -> hashes = 0;
-        _1314 -> entries = 0;
-        MapStringInt_free_table(_1314);
-        _1314 = NULL;
+        Bytes_free(_1317);
+        _1315 -> hashes = 0;
+        _1315 -> entries = 0;
+        MapStringInt_free_table(_1315);
+        _1315 = NULL;
       }
-      Context_move_allocation(_1313, _1312);
-      Context_move_block(_1313, Bytes_block(_1312 -> hashes));
-      Context_move_block(_1313, Bytes_block(_1312 -> entries));
-      Context_move_scope(_1313, _1312 -> scope);
+      Context_move_allocation(_1314, _1313);
+      Context_move_block(_1314, Bytes_block(_1313 -> hashes));
+      Context_move_block(_1314, Bytes_block(_1313 -> entries));
+      Context_move_scope(_1314, _1313 -> scope);
       {
-        MapStringInt _1821 = _1312;
+        MapStringInt _1829 = _1313;
         {
-          x2c_cleanup_leave(& _1820);
-          return _1821;
+          x2c_cleanup_leave(& _1828);
+          return _1829;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1820);
+    x2c_cleanup_leave(& _1828);
   }
 
 }
 
-void MapStringInt_cleanup(MapStringInt _1286){
-  MapStringInt_free_table(_1286);
+void MapStringInt_cleanup(MapStringInt _1287){
+  MapStringInt_free_table(_1287);
 }
 
 MapStringInt Map_mapstringint(Map _1318){
-  if(! __289) __290();
+  if(! __293) __294();
   if((void *) _1318 == 0) return 0;
   MapStringInt _1319 = 0;
   _1319 = MapStringInt_new_table(_1319, 2);
   MapStringInt _1320 = 0;
   {
-    __282 _1832 ={
+    __286 _1840 ={
       0
     }
     ;
-    _1832._1823 =(const void *) & _1320;
-    _1832._1824 =(const void *) & _1319;
-    X2CCleanup _1830 ={
-      .fn = __283, .env = & _1832
+    _1840._1831 =(const void *) & _1320;
+    _1840._1832 =(const void *) & _1319;
+    X2CCleanup _1838 ={
+      .fn = __287, .env = & _1840
     }
     ;
-    x2c_cleanup_push(& _1830);
+    x2c_cleanup_push(& _1838);
     {
       unsigned _1321 = 0;
       Var _1322, _1323;
       while(Map_try_next(_1318, &(_1321), &(_1322), &(_1323)))({
-        MapStringInt _1827 = _1319;  String _1828 = Var_as_string(_1322);  int _1829 = Var_int(Var_convert_at(_1323, 3453797, ({ static const X2CErrorSite _1876 = {.file = "../../lib/typed-map.x",.function = "Map_mapstringint",.line = 80,.runtime = 1}; & _1876; })));
-        MapStringInt_setindex(_1827, _1828, _1829);
+        MapStringInt _1835 = _1319;  String _1836 = Var_as_string(_1322);  int _1837 = Var_int(Var_convert_at(_1323, 3453797, ({ static const X2CErrorSite _1884 = {.file = "../../lib/typed-map.x",.function = "Map_mapstringint",.line = 80,.runtime = 1}; & _1884; })));
+        MapStringInt_setindex(_1835, _1836, _1837);
       }
       );
       _1320 = _1319;
       {
-        MapStringInt _1831 = _1319;
+        MapStringInt _1839 = _1319;
         {
-          x2c_cleanup_leave(& _1830);
-          return _1831;
+          x2c_cleanup_leave(& _1838);
+          return _1839;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1830);
+    x2c_cleanup_leave(& _1838);
   }
 
 }
@@ -5693,8 +5767,8 @@ static long MapStringInt_find_substr(MapStringInt _1324, Substr * _1325, unsigne
 }
 
 int MapStringInt_add_substr(MapStringInt m, Substr key, int count){
-  if(! __289) __290();
-  if((void *) m == NULL) x2c_typed_map_error(__288);
+  if(! __293) __294();
+  if((void *) m == NULL) x2c_typed_map_error(__292);
   unsigned hash = Substring_hash(key);
   if(! hash) hash = - 1;
   long index = MapStringInt_find_substr(m, & key, hash);
@@ -5711,68 +5785,69 @@ static int _equal_substr(String * stored, Substr * key){
 
 static int _update_int(int * slot, Symbol op, int rhs){
   int * _1381 = slot, _1382 = rhs;
-  Symbol _1383 = op;
-  int _1384 = sizeof(int) > sizeof(int) ? 64 : 32;
-  unsigned long long _1385 = _1384 == 64 ? ~ 0ull : 0xFFFFFFFFull, _1386;
-  if((_1383 == 15481 || _1383 == 15997) &&((unsigned long long) _1382 >=(unsigned) _1384)){
+  unsigned long long _1383;
+  Symbol _1384 = op;
+  int _1385 = sizeof(int) > sizeof(int) ? 64 : 32;
+  unsigned long long _1386 = _1385 == 64 ? ~ 0ull : 0xFFFFFFFFull;
+  if((_1384 == 15481 || _1384 == 15997) &&((unsigned long long) _1382 >=(unsigned) _1385)){
     long long _1387 = _1382;
     {
-      Var _1833 = Symbol_var(_1383);
-      Var _1834 = Var_box_long_long(_1387);
+      Var _1841 = Symbol_var(_1384);
+      Var _1842 = Var_box_long_long(_1387);
       {
-        static const X2CErrorSite _1877 = {.file = "../../lib/typed-map.x",.function = "_update_int",.line = 113,.runtime = 1};
-        x2c_error_raise_n(& _1877, 4477476686248, 3, Symbol_var(992), _1833, Symbol_var(7318440), _1834, Symbol_var(48833808), int_var(_1384));
+        static const X2CErrorSite _1885 = {.file = "../../lib/typed-map.x",.function = "_update_int",.line = 113,.runtime = 1};
+        x2c_error_raise_n(& _1885, 4477476686248, 3, Symbol_var(992), _1841, Symbol_var(7318440), _1842, Symbol_var(48833808), int_var(_1385));
         __builtin_unreachable();
       }
 
     }
 
   }
-  Symbol _1388 = _1383;
-  unsigned long long _1389 =(unsigned long long) _1381[0] & _1385, _1390 =(unsigned long long) _1382 & _1385;
-  int _1391 = _1384, _1392 = sizeof(int) >= sizeof(int) &&(int) - 1 > 0;
+  Symbol _1388 = _1384;
+  unsigned long long _1389 =(unsigned long long) _1381[0] & _1386, _1390 =(unsigned long long) _1382 & _1386;
+  int _1391 = _1385, _1392 = sizeof(int) >= sizeof(int) &&(int) - 1 > 0;
   unsigned long long _1393 = _1391 < 64 ?(1ull << _1391) - 1 : ~ 0ull;
   switch(_1388){
-    case 56 : _1386 = _1389 + _1390;
+    case 56 : _1383 = _1389 + _1390;
     break;
-    case 62 : _1386 = _1389 - _1390;
+    case 62 : _1383 = _1389 - _1390;
     break;
-    case 54 : _1386 = _1389 * _1390;
+    case 54 : _1383 = _1389 * _1390;
     break;
-    case 77 : _1386 = _1389 & _1390;
+    case 77 : _1383 = _1389 & _1390;
     break;
-    case 249 : _1386 = _1389 | _1390;
+    case 249 : _1383 = _1389 | _1390;
     break;
-    case 189 : _1386 = _1389 ^ _1390;
+    case 189 : _1383 = _1389 ^ _1390;
     break;
     case 95 : case 75 : if(! _1390){
-      static const X2CErrorSite _1878 = {.file = "../../lib/typed-map.x",.function = "_update_int",.line = 113,.runtime = 1};
-      x2c_error_raise_n(& _1878, 295748381854, 1, Symbol_var(992), Symbol_var(_1388));
+      static const X2CErrorSite _1886 = {.file = "../../lib/typed-map.x",.function = "_update_int",.line = 113,.runtime = 1};
+      x2c_error_raise_n(& _1886, 295748381854, 1, Symbol_var(992), Symbol_var(_1388));
       __builtin_unreachable();
     }
-    if(_1392) _1386 = _1388 == 95 ? _1389 / _1390 : _1389 % _1390;
+    if(_1392) _1383 = _1388 == 95 ? _1389 / _1390 : _1389 % _1390;
     else{
       long long _1394 = Var_signed_from_bits(_1389, _1391);
       long long _1395 = Var_signed_from_bits(_1390, _1391);
       unsigned long long _1396 = 1ull <<(_1391 - 1);
-      if(_1389 == _1396 && _1390 == _1393) _1386 = _1388 == 95 ? _1396 : 0;
-      else _1386 = _1388 == 95 ?(unsigned long long)(_1394 / _1395) :(unsigned long long)(_1394 % _1395);
+      if(_1389 == _1396 && _1390 == _1393) _1383 = _1388 == 95 ? _1396 : 0;
+      else _1383 = _1388 == 95 ?(unsigned long long)(_1394 / _1395) :(unsigned long long)(_1394 % _1395);
     }
     break;
-    case 15481 : _1386 = _1389 << _1390;
+    case 15481 : _1383 = _1389 << _1390;
     break;
-    case 15997 : _1386 = _1389 >> _1390;
-    if(! _1392 && _1390 &&(_1389 &(1ull <<(_1391 - 1)))) _1386 |= _1393 <<(_1391 - _1390);
+    case 15997 : _1383 = _1389 >> _1390;
+    if(! _1392 && _1390 &&(_1389 &(1ull <<(_1391 - 1)))) _1383 |= _1393 <<(_1391 - _1390);
     break;
     default:{
-      static const X2CErrorSite _1879 = {.file = "../../lib/typed-map.x",.function = "_update_int",.line = 113,.runtime = 1};
-      x2c_error_raise_n(& _1879, 136641504, 1, Symbol_var(992), Symbol_var(_1388));
+      static const X2CErrorSite _1887 = {.file = "../../lib/typed-map.x",.function = "_update_int",.line = 113,.runtime = 1};
+      x2c_error_raise_n(& _1887, 136641504, 1, Symbol_var(992), Symbol_var(_1388));
       __builtin_unreachable();
     }
 
   }
-  _1386 &= _1393;
-  return _1381[0] =(int) _1386;
+  _1383 &= _1393;
+  return _1381[0] =(int) _1383;
 }
 
 static inline String __132(Var _1397){
@@ -5808,23 +5883,23 @@ static inline Iter __139(Var _1408, Iter _1409){
 }
 
 static inline int __140(Var _1410, Var _1411){
-  return MapIntInt_contains(Var_mapintint(_1410), Var_int(Var_convert_at(_1411, 3453797, ({ static const X2CErrorSite _1880 = {.file = "../../lib/typed-map.x",.function = "__140",.line = 0,.runtime = 1}; & _1880; }))));
+  return MapIntInt_contains(Var_mapintint(_1410), Var_int(Var_convert_at(_1411, 3453797, ({ static const X2CErrorSite _1888 = {.file = "../../lib/typed-map.x",.function = "__140",.line = 0,.runtime = 1}; & _1888; }))));
 }
 
 static inline Var __141(Var _1412, Var _1413){
-  return int_var(MapIntInt_getindex(Var_mapintint(_1412), Var_int(Var_convert_at(_1413, 3453797, ({ static const X2CErrorSite _1881 = {.file = "../../lib/typed-map.x",.function = "__141",.line = 0,.runtime = 1}; & _1881; })))));
+  return int_var(MapIntInt_getindex(Var_mapintint(_1412), Var_int(Var_convert_at(_1413, 3453797, ({ static const X2CErrorSite _1889 = {.file = "../../lib/typed-map.x",.function = "__141",.line = 0,.runtime = 1}; & _1889; })))));
 }
 
 static inline Var __142(Var _1414, Var _1415, Var _1416){
-  return int_var(MapIntInt_setindex(Var_mapintint(_1414), Var_int(Var_convert_at(_1415, 3453797, ({ static const X2CErrorSite _1882 = {.file = "../../lib/typed-map.x",.function = "__142",.line = 0,.runtime = 1}; & _1882; }))), Var_int(Var_convert_at(_1416, 3453797, ({ static const X2CErrorSite _1883 = {.file = "../../lib/typed-map.x",.function = "__142",.line = 0,.runtime = 1}; & _1883; })))));
+  return int_var(MapIntInt_setindex(Var_mapintint(_1414), Var_int(Var_convert_at(_1415, 3453797, ({ static const X2CErrorSite _1890 = {.file = "../../lib/typed-map.x",.function = "__142",.line = 0,.runtime = 1}; & _1890; }))), Var_int(Var_convert_at(_1416, 3453797, ({ static const X2CErrorSite _1891 = {.file = "../../lib/typed-map.x",.function = "__142",.line = 0,.runtime = 1}; & _1891; })))));
 }
 
 static inline Var __143(Var _1417, Var _1418, Symbol _1419, Var _1420){
-  return int_var(MapIntInt_updateindex(Var_mapintint(_1417), Var_int(Var_convert_at(_1418, 3453797, ({ static const X2CErrorSite _1884 = {.file = "../../lib/typed-map.x",.function = "__143",.line = 0,.runtime = 1}; & _1884; }))), _1419, Var_int(Var_convert_at(_1420, 3453797, ({ static const X2CErrorSite _1885 = {.file = "../../lib/typed-map.x",.function = "__143",.line = 0,.runtime = 1}; & _1885; })))));
+  return int_var(MapIntInt_updateindex(Var_mapintint(_1417), Var_int(Var_convert_at(_1418, 3453797, ({ static const X2CErrorSite _1892 = {.file = "../../lib/typed-map.x",.function = "__143",.line = 0,.runtime = 1}; & _1892; }))), _1419, Var_int(Var_convert_at(_1420, 3453797, ({ static const X2CErrorSite _1893 = {.file = "../../lib/typed-map.x",.function = "__143",.line = 0,.runtime = 1}; & _1893; })))));
 }
 
 static inline Var __144(Var _1421, Var _1422, Symbol _1423){
-  return int_var(MapIntInt_postfixindex(Var_mapintint(_1421), Var_int(Var_convert_at(_1422, 3453797, ({ static const X2CErrorSite _1886 = {.file = "../../lib/typed-map.x",.function = "__144",.line = 0,.runtime = 1}; & _1886; }))), _1423));
+  return int_var(MapIntInt_postfixindex(Var_mapintint(_1421), Var_int(Var_convert_at(_1422, 3453797, ({ static const X2CErrorSite _1894 = {.file = "../../lib/typed-map.x",.function = "__144",.line = 0,.runtime = 1}; & _1894; }))), _1423));
 }
 
 static inline Var __145(Var _1424, Context _1425){
@@ -5864,23 +5939,23 @@ static inline Iter __154(Var _1437, Iter _1438){
 }
 
 static inline int __155(Var _1439, Var _1440){
-  return MapLongDouble_contains(Var_maplongdouble(_1439), Var_long_at(_1440, ({ static const X2CErrorSite _1887 = {.file = "../../lib/typed-map.x",.function = "__155",.line = 0,.runtime = 1}; & _1887; })));
+  return MapLongDouble_contains(Var_maplongdouble(_1439), Var_long_at(_1440, ({ static const X2CErrorSite _1895 = {.file = "../../lib/typed-map.x",.function = "__155",.line = 0,.runtime = 1}; & _1895; })));
 }
 
 static inline Var __156(Var _1441, Var _1442){
-  return double_var(MapLongDouble_getindex(Var_maplongdouble(_1441), Var_long_at(_1442, ({ static const X2CErrorSite _1888 = {.file = "../../lib/typed-map.x",.function = "__156",.line = 0,.runtime = 1}; & _1888; }))));
+  return double_var(MapLongDouble_getindex(Var_maplongdouble(_1441), Var_long_at(_1442, ({ static const X2CErrorSite _1896 = {.file = "../../lib/typed-map.x",.function = "__156",.line = 0,.runtime = 1}; & _1896; }))));
 }
 
 static inline Var __157(Var _1443, Var _1444, Var _1445){
-  return double_var(MapLongDouble_setindex(Var_maplongdouble(_1443), Var_long_at(_1444, ({ static const X2CErrorSite _1889 = {.file = "../../lib/typed-map.x",.function = "__157",.line = 0,.runtime = 1}; & _1889; })), Var_floating(Var_convert_at(_1445, 3356265, ({ static const X2CErrorSite _1890 = {.file = "../../lib/typed-map.x",.function = "__157",.line = 0,.runtime = 1}; & _1890; })))));
+  return double_var(MapLongDouble_setindex(Var_maplongdouble(_1443), Var_long_at(_1444, ({ static const X2CErrorSite _1897 = {.file = "../../lib/typed-map.x",.function = "__157",.line = 0,.runtime = 1}; & _1897; })), Var_floating(Var_convert_at(_1445, 3356265, ({ static const X2CErrorSite _1898 = {.file = "../../lib/typed-map.x",.function = "__157",.line = 0,.runtime = 1}; & _1898; })))));
 }
 
 static inline Var __158(Var _1446, Var _1447, Symbol _1448, Var _1449){
-  return double_var(MapLongDouble_updateindex(Var_maplongdouble(_1446), Var_long_at(_1447, ({ static const X2CErrorSite _1891 = {.file = "../../lib/typed-map.x",.function = "__158",.line = 0,.runtime = 1}; & _1891; })), _1448, Var_floating(Var_convert_at(_1449, 3356265, ({ static const X2CErrorSite _1892 = {.file = "../../lib/typed-map.x",.function = "__158",.line = 0,.runtime = 1}; & _1892; })))));
+  return double_var(MapLongDouble_updateindex(Var_maplongdouble(_1446), Var_long_at(_1447, ({ static const X2CErrorSite _1899 = {.file = "../../lib/typed-map.x",.function = "__158",.line = 0,.runtime = 1}; & _1899; })), _1448, Var_floating(Var_convert_at(_1449, 3356265, ({ static const X2CErrorSite _1900 = {.file = "../../lib/typed-map.x",.function = "__158",.line = 0,.runtime = 1}; & _1900; })))));
 }
 
 static inline Var __159(Var _1450, Var _1451, Symbol _1452){
-  return double_var(MapLongDouble_postfixindex(Var_maplongdouble(_1450), Var_long_at(_1451, ({ static const X2CErrorSite _1893 = {.file = "../../lib/typed-map.x",.function = "__159",.line = 0,.runtime = 1}; & _1893; })), _1452));
+  return double_var(MapLongDouble_postfixindex(Var_maplongdouble(_1450), Var_long_at(_1451, ({ static const X2CErrorSite _1901 = {.file = "../../lib/typed-map.x",.function = "__159",.line = 0,.runtime = 1}; & _1901; })), _1452));
 }
 
 static inline Var __160(Var _1453, Context _1454){
@@ -5928,11 +6003,11 @@ static inline Var __171(Var _1470, Var _1471){
 }
 
 static inline Var __172(Var _1472, Var _1473, Var _1474){
-  return int_var(MapStringInt_setindex(Var_mapstringint(_1472), Var_as_string(_1473), Var_int(Var_convert_at(_1474, 3453797, ({ static const X2CErrorSite _1894 = {.file = "../../lib/typed-map.x",.function = "__172",.line = 0,.runtime = 1}; & _1894; })))));
+  return int_var(MapStringInt_setindex(Var_mapstringint(_1472), Var_as_string(_1473), Var_int(Var_convert_at(_1474, 3453797, ({ static const X2CErrorSite _1902 = {.file = "../../lib/typed-map.x",.function = "__172",.line = 0,.runtime = 1}; & _1902; })))));
 }
 
 static inline Var __173(Var _1475, Var _1476, Symbol _1477, Var _1478){
-  return int_var(MapStringInt_updateindex(Var_mapstringint(_1475), Var_as_string(_1476), _1477, Var_int(Var_convert_at(_1478, 3453797, ({ static const X2CErrorSite _1895 = {.file = "../../lib/typed-map.x",.function = "__173",.line = 0,.runtime = 1}; & _1895; })))));
+  return int_var(MapStringInt_updateindex(Var_mapstringint(_1475), Var_as_string(_1476), _1477, Var_int(Var_convert_at(_1478, 3453797, ({ static const X2CErrorSite _1903 = {.file = "../../lib/typed-map.x",.function = "__173",.line = 0,.runtime = 1}; & _1903; })))));
 }
 
 static inline Var __174(Var _1479, Var _1480, Symbol _1481){
@@ -6056,190 +6131,206 @@ static void __210(void * _1574){
   if((*(MapIntInt *) _1573->_1571) == NULL) MapIntInt_free_table((*(MapIntInt *) _1573->_1572));
 }
 
-static void __212(void * _1580){
-  __211 * _1579 =(__211 *) _1580;
-  MapIntInt_cleanup((*(MapIntInt *) _1579->_1578));
-}
-
-static void __214(void * _1587){
-  __213 * _1586 =(__213 *) _1587;
-  if((void *)(*(MapIntInt *) _1586->_1584) == 0) MapIntInt_free_table((*(MapIntInt *) _1586->_1585));
-}
-
-static void __216(void * _1598){
-  __215 * _1597 =(__215 *) _1598;
-  Bytes_cleanup((*(Bytes *) _1597->_1596));
-}
-
-static void __217(void * _1602){
+static void __211(void * _1575){
   Scope_pop();
 }
 
-static void __219(void * _1605){
-  __218 * _1604 =(__218 *) _1605;
-  Bytes_cleanup((*(Bytes *) _1604->_1603));
+static void __213(void * _1582){
+  __212 * _1581 =(__212 *) _1582;
+  MapIntInt_cleanup((*(MapIntInt *) _1581->_1580));
 }
 
-static void __221(void * _1608){
-  __220 * _1607 =(__220 *) _1608;
-  Bytes_cleanup((*(Bytes *) _1607->_1606));
+static void __215(void * _1589){
+  __214 * _1588 =(__214 *) _1589;
+  if((void *)(*(MapIntInt *) _1588->_1586) == 0) MapIntInt_free_table((*(MapIntInt *) _1588->_1587));
 }
 
-static void __223(void * _1617){
-  __222 * _1616 =(__222 *) _1617;
-  if((void *)(*(MapLongDouble *) _1616->_1614) == 0) MapLongDouble_free_table((*(MapLongDouble *) _1616->_1615));
+static void __217(void * _1600){
+  __216 * _1599 =(__216 *) _1600;
+  Bytes_cleanup((*(Bytes *) _1599->_1598));
 }
 
-static void __225(void * _1625){
-  __224 * _1624 =(__224 *) _1625;
-  if((*(int *) _1624->_1621) && ! MapLongDouble_truth((*(MapLongDouble *) _1624->_1622))) MapLongDouble_free_table((*(MapLongDouble *) _1624->_1623));
-}
-
-static void __227(void * _1632){
-  __226 * _1631 =(__226 *) _1632;
-  Scope_cleanup((*(const Scope *) _1631->_1630));
-}
-
-static void __229(void * _1639){
-  __228 * _1638 =(__228 *) _1639;
-  RenderPath_leave(&((*(RenderPath *) _1638->_1637)));
-}
-
-static void __231(void * _1646){
-  __230 * _1645 =(__230 *) _1646;
-  if((void *)(*(Map *) _1645->_1643) == 0) Map_cleanup((*(Map *) _1645->_1644));
-}
-
-static void __233(void * _1653){
-  __232 * _1652 =(__232 *) _1653;
-  if((*(MapLongDouble *) _1652->_1650) == NULL) MapLongDouble_free_table((*(MapLongDouble *) _1652->_1651));
-}
-
-static void __235(void * _1659){
-  __234 * _1658 =(__234 *) _1659;
-  MapLongDouble_cleanup((*(MapLongDouble *) _1658->_1657));
-}
-
-static void __237(void * _1666){
-  __236 * _1665 =(__236 *) _1666;
-  if((void *)(*(MapLongDouble *) _1665->_1663) == 0) MapLongDouble_free_table((*(MapLongDouble *) _1665->_1664));
-}
-
-static void __239(void * _1677){
-  __238 * _1676 =(__238 *) _1677;
-  Bytes_cleanup((*(Bytes *) _1676->_1675));
-}
-
-static void __240(void * _1681){
+static void __218(void * _1604){
   Scope_pop();
 }
 
-static void __242(void * _1684){
-  __241 * _1683 =(__241 *) _1684;
-  Bytes_cleanup((*(Bytes *) _1683->_1682));
+static void __220(void * _1607){
+  __219 * _1606 =(__219 *) _1607;
+  Bytes_cleanup((*(Bytes *) _1606->_1605));
 }
 
-static void __244(void * _1687){
-  __243 * _1686 =(__243 *) _1687;
-  Bytes_cleanup((*(Bytes *) _1686->_1685));
+static void __222(void * _1610){
+  __221 * _1609 =(__221 *) _1610;
+  Bytes_cleanup((*(Bytes *) _1609->_1608));
 }
 
-static void __246(void * _1696){
-  __245 * _1695 =(__245 *) _1696;
-  if((void *)(*(MapStringString *) _1695->_1693) == 0) MapStringString_free_table((*(MapStringString *) _1695->_1694));
+static void __224(void * _1619){
+  __223 * _1618 =(__223 *) _1619;
+  if((void *)(*(MapLongDouble *) _1618->_1616) == 0) MapLongDouble_free_table((*(MapLongDouble *) _1618->_1617));
 }
 
-static void __248(void * _1704){
-  __247 * _1703 =(__247 *) _1704;
-  if((*(int *) _1703->_1700) && ! MapStringString_truth((*(MapStringString *) _1703->_1701))) MapStringString_free_table((*(MapStringString *) _1703->_1702));
+static void __226(void * _1627){
+  __225 * _1626 =(__225 *) _1627;
+  if((*(int *) _1626->_1623) && ! MapLongDouble_truth((*(MapLongDouble *) _1626->_1624))) MapLongDouble_free_table((*(MapLongDouble *) _1626->_1625));
 }
 
-static void __250(void * _1711){
-  __249 * _1710 =(__249 *) _1711;
-  Scope_cleanup((*(const Scope *) _1710->_1709));
+static void __228(void * _1634){
+  __227 * _1633 =(__227 *) _1634;
+  Scope_cleanup((*(const Scope *) _1633->_1632));
 }
 
-static void __252(void * _1718){
-  __251 * _1717 =(__251 *) _1718;
-  RenderPath_leave(&((*(RenderPath *) _1717->_1716)));
+static void __230(void * _1641){
+  __229 * _1640 =(__229 *) _1641;
+  RenderPath_leave(&((*(RenderPath *) _1640->_1639)));
 }
 
-static void __254(void * _1725){
-  __253 * _1724 =(__253 *) _1725;
-  if((void *)(*(Map *) _1724->_1722) == 0) Map_cleanup((*(Map *) _1724->_1723));
+static void __232(void * _1648){
+  __231 * _1647 =(__231 *) _1648;
+  if((void *)(*(Map *) _1647->_1645) == 0) Map_cleanup((*(Map *) _1647->_1646));
 }
 
-static void __256(void * _1732){
-  __255 * _1731 =(__255 *) _1732;
-  if((*(MapStringString *) _1731->_1729) == NULL) MapStringString_free_table((*(MapStringString *) _1731->_1730));
+static void __234(void * _1655){
+  __233 * _1654 =(__233 *) _1655;
+  if((*(MapLongDouble *) _1654->_1652) == NULL) MapLongDouble_free_table((*(MapLongDouble *) _1654->_1653));
 }
 
-static void __258(void * _1738){
-  __257 * _1737 =(__257 *) _1738;
-  MapStringString_cleanup((*(MapStringString *) _1737->_1736));
-}
-
-static void __260(void * _1745){
-  __259 * _1744 =(__259 *) _1745;
-  if((void *)(*(MapStringString *) _1744->_1742) == 0) MapStringString_free_table((*(MapStringString *) _1744->_1743));
-}
-
-static void __262(void * _1756){
-  __261 * _1755 =(__261 *) _1756;
-  Bytes_cleanup((*(Bytes *) _1755->_1754));
-}
-
-static void __263(void * _1760){
+static void __235(void * _1656){
   Scope_pop();
 }
 
-static void __265(void * _1763){
-  __264 * _1762 =(__264 *) _1763;
-  Bytes_cleanup((*(Bytes *) _1762->_1761));
+static void __237(void * _1663){
+  __236 * _1662 =(__236 *) _1663;
+  MapLongDouble_cleanup((*(MapLongDouble *) _1662->_1661));
 }
 
-static void __267(void * _1766){
-  __266 * _1765 =(__266 *) _1766;
-  Bytes_cleanup((*(Bytes *) _1765->_1764));
+static void __239(void * _1670){
+  __238 * _1669 =(__238 *) _1670;
+  if((void *)(*(MapLongDouble *) _1669->_1667) == 0) MapLongDouble_free_table((*(MapLongDouble *) _1669->_1668));
 }
 
-static void __269(void * _1775){
-  __268 * _1774 =(__268 *) _1775;
-  if((void *)(*(MapStringInt *) _1774->_1772) == 0) MapStringInt_free_table((*(MapStringInt *) _1774->_1773));
+static void __241(void * _1681){
+  __240 * _1680 =(__240 *) _1681;
+  Bytes_cleanup((*(Bytes *) _1680->_1679));
 }
 
-static void __271(void * _1783){
-  __270 * _1782 =(__270 *) _1783;
-  if((*(int *) _1782->_1779) && ! MapStringInt_truth((*(MapStringInt *) _1782->_1780))) MapStringInt_free_table((*(MapStringInt *) _1782->_1781));
+static void __242(void * _1685){
+  Scope_pop();
 }
 
-static void __273(void * _1792){
-  __272 * _1791 =(__272 *) _1792;
-  Scope_cleanup((*(const Scope *) _1791->_1790));
+static void __244(void * _1688){
+  __243 * _1687 =(__243 *) _1688;
+  Bytes_cleanup((*(Bytes *) _1687->_1686));
 }
 
-static void __275(void * _1799){
-  __274 * _1798 =(__274 *) _1799;
-  RenderPath_leave(&((*(RenderPath *) _1798->_1797)));
+static void __246(void * _1691){
+  __245 * _1690 =(__245 *) _1691;
+  Bytes_cleanup((*(Bytes *) _1690->_1689));
 }
 
-static void __277(void * _1806){
-  __276 * _1805 =(__276 *) _1806;
-  if((void *)(*(Map *) _1805->_1803) == 0) Map_cleanup((*(Map *) _1805->_1804));
+static void __248(void * _1700){
+  __247 * _1699 =(__247 *) _1700;
+  if((void *)(*(MapStringString *) _1699->_1697) == 0) MapStringString_free_table((*(MapStringString *) _1699->_1698));
 }
 
-static void __279(void * _1813){
-  __278 * _1812 =(__278 *) _1813;
-  if((*(MapStringInt *) _1812->_1810) == NULL) MapStringInt_free_table((*(MapStringInt *) _1812->_1811));
+static void __250(void * _1708){
+  __249 * _1707 =(__249 *) _1708;
+  if((*(int *) _1707->_1704) && ! MapStringString_truth((*(MapStringString *) _1707->_1705))) MapStringString_free_table((*(MapStringString *) _1707->_1706));
 }
 
-static void __281(void * _1819){
-  __280 * _1818 =(__280 *) _1819;
-  MapStringInt_cleanup((*(MapStringInt *) _1818->_1817));
+static void __252(void * _1715){
+  __251 * _1714 =(__251 *) _1715;
+  Scope_cleanup((*(const Scope *) _1714->_1713));
 }
 
-static void __283(void * _1826){
-  __282 * _1825 =(__282 *) _1826;
-  if((void *)(*(MapStringInt *) _1825->_1823) == 0) MapStringInt_free_table((*(MapStringInt *) _1825->_1824));
+static void __254(void * _1722){
+  __253 * _1721 =(__253 *) _1722;
+  RenderPath_leave(&((*(RenderPath *) _1721->_1720)));
+}
+
+static void __256(void * _1729){
+  __255 * _1728 =(__255 *) _1729;
+  if((void *)(*(Map *) _1728->_1726) == 0) Map_cleanup((*(Map *) _1728->_1727));
+}
+
+static void __258(void * _1736){
+  __257 * _1735 =(__257 *) _1736;
+  if((*(MapStringString *) _1735->_1733) == NULL) MapStringString_free_table((*(MapStringString *) _1735->_1734));
+}
+
+static void __259(void * _1737){
+  Scope_pop();
+}
+
+static void __261(void * _1744){
+  __260 * _1743 =(__260 *) _1744;
+  MapStringString_cleanup((*(MapStringString *) _1743->_1742));
+}
+
+static void __263(void * _1751){
+  __262 * _1750 =(__262 *) _1751;
+  if((void *)(*(MapStringString *) _1750->_1748) == 0) MapStringString_free_table((*(MapStringString *) _1750->_1749));
+}
+
+static void __265(void * _1762){
+  __264 * _1761 =(__264 *) _1762;
+  Bytes_cleanup((*(Bytes *) _1761->_1760));
+}
+
+static void __266(void * _1766){
+  Scope_pop();
+}
+
+static void __268(void * _1769){
+  __267 * _1768 =(__267 *) _1769;
+  Bytes_cleanup((*(Bytes *) _1768->_1767));
+}
+
+static void __270(void * _1772){
+  __269 * _1771 =(__269 *) _1772;
+  Bytes_cleanup((*(Bytes *) _1771->_1770));
+}
+
+static void __272(void * _1781){
+  __271 * _1780 =(__271 *) _1781;
+  if((void *)(*(MapStringInt *) _1780->_1778) == 0) MapStringInt_free_table((*(MapStringInt *) _1780->_1779));
+}
+
+static void __274(void * _1789){
+  __273 * _1788 =(__273 *) _1789;
+  if((*(int *) _1788->_1785) && ! MapStringInt_truth((*(MapStringInt *) _1788->_1786))) MapStringInt_free_table((*(MapStringInt *) _1788->_1787));
+}
+
+static void __276(void * _1798){
+  __275 * _1797 =(__275 *) _1798;
+  Scope_cleanup((*(const Scope *) _1797->_1796));
+}
+
+static void __278(void * _1805){
+  __277 * _1804 =(__277 *) _1805;
+  RenderPath_leave(&((*(RenderPath *) _1804->_1803)));
+}
+
+static void __280(void * _1812){
+  __279 * _1811 =(__279 *) _1812;
+  if((void *)(*(Map *) _1811->_1809) == 0) Map_cleanup((*(Map *) _1811->_1810));
+}
+
+static void __282(void * _1819){
+  __281 * _1818 =(__281 *) _1819;
+  if((*(MapStringInt *) _1818->_1816) == NULL) MapStringInt_free_table((*(MapStringInt *) _1818->_1817));
+}
+
+static void __283(void * _1820){
+  Scope_pop();
+}
+
+static void __285(void * _1827){
+  __284 * _1826 =(__284 *) _1827;
+  MapStringInt_cleanup((*(MapStringInt *) _1826->_1825));
+}
+
+static void __287(void * _1834){
+  __286 * _1833 =(__286 *) _1834;
+  if((void *)(*(MapStringInt *) _1833->_1831) == 0) MapStringInt_free_table((*(MapStringInt *) _1833->_1832));
 }
 

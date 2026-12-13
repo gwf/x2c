@@ -931,6 +931,7 @@ static int _stopped(Listener listener){
 
 static void _drop_listener(void * ptr){
   Listener listener = ptr;
+  Listener_stop(listener);
   if(listener -> fd >= 0) close(listener -> fd);
   listener -> fd = - 1;
 }
@@ -1004,7 +1005,7 @@ static void _drop_socket(void * ptr){
 
 static void _port(int port, String operation){
   if(port < 0 || port > 65535){
-    static const X2CErrorSite _112 = {.file = "../../lib/net.x",.function = "_port",.line = 436,.runtime = 1};
+    static const X2CErrorSite _112 = {.file = "../../lib/net.x",.function = "_port",.line = 437,.runtime = 1};
     x2c_error_raise_n(& _112, 4372499598, 2, Symbol_var(34096809266140), String_var(operation), Symbol_var(1080488), int_var(port));
     __builtin_unreachable();
   }
@@ -1025,7 +1026,7 @@ static struct addrinfo * _resolve(String host, int port, int flags){
   if(status){
     Var _102 = String_var(String_join(NULL, cons(String_var(String_new("getaddrinfo")), NULL)));
     {
-      static const X2CErrorSite _113 = {.file = "../../lib/net.x",.function = "_resolve",.line = 450,.runtime = 1};
+      static const X2CErrorSite _113 = {.file = "../../lib/net.x",.function = "_resolve",.line = 451,.runtime = 1};
       x2c_error_raise_n(& _113, 31862161386376, 2, Symbol_var(34096809266140), _102, Symbol_var(556264), String_var(host));
       __builtin_unreachable();
     }

@@ -9,7 +9,7 @@
 typedef struct ArmScan{
   Compiler c;
   List open;
-  Map layout;
+  Map layout, strings;
   Array stack;
   int hidden, serial;
 }
@@ -41,7 +41,9 @@ static size_t _note_attribute(ArmScan * s, size_t index);
 
 static void _mark_layout(ArmScan * s, size_t index, int packed);
 
-static void _note_layout_macro(ArmScan * s, String content);
+static void _note_string_definition(ArmScan * s, Token directive, Token name, int undefined);
+
+static void _note_macro(ArmScan * s, Token directive);
 
 static int _attribute_layout(Token token);
 
@@ -217,6 +219,7 @@ void Compiler_scan_conditionals(Compiler c){
           }
           ;
           if(stack != NULL) c -> arm_stacks = Map_new();
+          c -> string_definitions = NULL;
           c -> layout_marks = Array_new();
           c -> packed_marks = Array_new();
           for(size_t i = 0;  i < Bytes_len(c -> tokenizer -> tokens);  i ++){
@@ -404,7 +407,7 @@ static void _directive(ArmScan * s, Token token, size_t i){
     (* s).open = Var_list_payload(open);
     (* s).hidden = Compiler_hidden_group((* s).open);
   }
-  else if(!(* s).hidden) _note_layout_macro(&((* s)), token -> text);
+  else if(!(* s).hidden) _note_macro(&((* s)), token);
 }
 
 static void _plain_directive(ArmScan * s, Token token, size_t i){
@@ -426,7 +429,7 @@ static void _plain_directive(ArmScan * s, Token token, size_t i){
     )));
   }
   else if(kind == 7109834 && Array_len((* s).stack)) Array_take_last((* s).stack);
-  else if(!(* s).hidden) _note_layout_macro(&((* s)), token -> text);
+  else if(!(* s).hidden) _note_macro(&((* s)), token);
   if(! conditional) return;
   (* s).open = Array_list((* s).stack);
   Map_setindex((* s).c -> arm_stacks, long_var((long) i), List_var((* s).open));
@@ -474,10 +477,30 @@ static void _mark_layout(ArmScan * s, size_t index, int packed){
   Array_push(c -> packed_marks, long_var((long) index + 1));
 }
 
-static void _note_layout_macro(ArmScan * s, String content){
+static void _note_string_definition(ArmScan * s, Token directive, Token name, int undefined){
+  Token body = Token_skip_trivia(name + 1);
+  Var previous;
+  List rows = Var_list_payload(Map_truth((* s).strings) && Map_try_get((* s).strings, String_var(name -> text), &(previous)) ? previous : Var_null());
+  if(! List_truth(rows) &&(undefined || body -> type != 27051791223990)) return;
+  String spelling = NULL;
+  if(! undefined && ! List_truth((* s).open) && body -> type == 27051791223990){
+    Array words = Array_new();
+    while(body -> type == 27051791223990){
+      Array_push(words, String_var(body -> text));
+      body = Token_skip_trivia(body + 1);
+    }
+    if(body -> type == 11212) spelling = String_join(__42, Array_list_free(words));
+  }
+  if(! Map_truth((* s).strings))(* s).strings = Map_new();
+  Map_setindex((* s).strings, String_var(name -> text), List_var(cons(List_var(cons(int_var(directive -> pos), cons(String_var(spelling), NULL))), rows)));
+  if(List_truth(rows))(* s).c -> string_definitions =(* s).strings;
+}
+
+static void _note_macro(ArmScan * s, Token directive){
   int undefined;
-  Token name = Compiler_macro_directive(content, &(undefined));
+  Token name = Compiler_macro_directive(directive -> text, &(undefined));
   if(! name || name -> type != 19147688) return;
+  _note_string_definition(&((* s)), directive, name, undefined);
   Map layout =(* s).layout;
   if(! List_truth((* s).open)) Map_del(layout, String_var(name -> text));
   if(undefined) return;
@@ -488,7 +511,7 @@ static void _note_layout_macro(ArmScan * s, String content){
     if(token -> type != 19147688) continue;
     int level = 0;
     if(String_equal(token -> text, __43)) level = _attribute_layout(token);
-    else if(Map_contains(layout, String_var(token -> text))) level = Var_int(Var_convert_at(Map_getindex(layout, String_var(token -> text)), 3453797, ({ static const X2CErrorSite _61 = {.file = "../../src/preprocess.x",.function = "_note_layout_macro",.line = 380}; & _61; })));
+    else if(Map_contains(layout, String_var(token -> text))) level = Var_int(Var_convert_at(Map_getindex(layout, String_var(token -> text)), 3453797, ({ static const X2CErrorSite _61 = {.file = "../../src/preprocess.x",.function = "_note_macro",.line = 407}; & _61; })));
     if(level > value) value = level;
   }
   if(value &&(!(Map_contains(layout, String_var(name -> text))) || x2c_var_order_lane(Map_getindex(layout, String_var(name -> text)), int_var(value)) < 0)) Map_setindex(layout, String_var(name -> text), int_var(value));

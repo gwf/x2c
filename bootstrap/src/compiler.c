@@ -101,6 +101,7 @@ typedef struct Compiler{
   Map key_ids, macros, kw_aliases;
   List binding_rows, binding_sealed;
   Map object_macros;
+  Map string_definitions;
   Cpp cpp;
   int cpp_expansion;
   List command_macros;
@@ -912,7 +913,7 @@ __attribute__((constructor, noinline, cold)) static void __514(void){
   __333 = String_var(__332);
   __334 = List_var(NULL);
   __335 = Symbol_var(106239471489226);
-  __336 = int_var(2402);
+  __336 = int_var(2405);
   __337 = String_new("");
   __338 = String_var(__337);
   __339 = Atom_intern(String_new("macro-param"));

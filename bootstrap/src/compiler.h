@@ -92,6 +92,7 @@ typedef struct Compiler{
   Map key_ids, macros, kw_aliases;
   List binding_rows, binding_sealed;
   Map object_macros;
+  Map string_definitions;
   Cpp cpp;
   int cpp_expansion;
   List command_macros;

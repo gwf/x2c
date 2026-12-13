@@ -1352,45 +1352,80 @@ static Region _birth(Walk * w, Var value, Type type, int * born, Region * other,
       break; }}} if(! _270){static MatchCaptureSite _275; if(x2c_match_site_try_capture(& _275, _269, List_var(__418), & _272)){List _209 =(Var_list_payload(_273[0]));{{
         List rows;  rows = _209;  return f6_values____active(&((* w)));
       }
-      break; }}} if(! _270){if(_269 && _269 ->car.u64 == 9224505593647287562ULL) if(_value_class(&((* w)), List_truth(Type_list(type)) ? type : List_type(_expression_type(value))) == 7659271582052){
-        return f6_values____active(&((* w)));  break;
+      break; }}} if(! _270){List _276, _277, _278, _279, _280; Var _209; if(_269 && _269 ->car.u64 == 9224505593647287562ULL &&(_276 = _269 ->cdr) &&(Var_is(_276 -> car, 806120) &&(_277 = Var_list_payload(_276 -> car), 1)) && _277 && _277 ->car.u64 == 9224497936995280998ULL &&(_278 = _277 ->cdr) &&(_209 = _278 ->car, 1) && !(_279 = _278 ->cdr) && !(_280 = _276 ->cdr)){
+        Var item;  item = _209;  if(_empty(item)){
+          break;  break;
+        }
+
+      }
+      } if(! _270){if(_269 && _269 ->car.u64 == 9224505593647287562ULL) if(_value_class(&((* w)), List_truth(Type_list(type)) ? type : List_type(_expression_type(value))) == 7659271582052){
+        return f6_values____active(&((* w)));
+        break;
       }
       } if(! _270){List _276, _277, _278, _279, _280, _281, _282; Var _209; if(_269 && _269 ->car.u64 == 9224497936802269386ULL &&(_276 = _269 ->cdr) &&(Var_is(_276 -> car, 806120) &&(_277 = Var_list_payload(_276 -> car), 1)) && _277 && _277 ->car.u64 == 9224497936761996324ULL &&(_278 = _277 ->cdr) &&(Var_is(_278 -> car, 806120) &&(_279 = Var_list_payload(_278 -> car), 1)) && _279 &&(_209 = _279 ->car, 1) && Var_is(_279 -> car, 1318210446) && !(_280 = _279 ->cdr) &&(_281 = _278 ->cdr) && !(_282 = _281 ->cdr)){{
-        Var name;  name = _209; {
-          Var _20 = name; {
-            String name = Var_as_string(_20);  return f6_values____summary_birth(&((* w)), String_join(NULL, cons(String_var(name), cons(String_var(__419), NULL))), &((* born)), &((* other)));
+        Var name;
+        name = _209;
+        {
+          Var _20 = name;
+          {
+            String name = Var_as_string(_20);
+            return f6_values____summary_birth(&((* w)), String_join(NULL, cons(String_var(name), cons(String_var(__419), NULL))), &((* born)), &((* other)));
           }
 
         }
 
       }
-      break; }}
+      break;
+      }}
     }
 
   }
-  if(String_truth(callee)) return f6_values____summary_birth(&((* w)), callee, &((* born)), &((* other))); (* born) = 0;  return NULL;
+  if(String_truth(callee)) return f6_values____summary_birth(&((* w)), callee, &((* born)), &((* other)));
+  (* born) = 0;
+  return NULL;
 }
 
 static Region f6_values____summary_birth(Walk * w, String callee, int * born, Region * other){
-  int owner = Var_int(List_car(_summary(&((* w)), callee)));  if(owner == 3){
-    (* born) = owner; (* other) = _innermost(&((* w)), 1080280);  return f6_values____active(&((* w)));
+  int owner = Var_int(List_car(_summary(&((* w)), callee)));
+  if(owner == 3){
+    (* born) = owner;
+    (* other) = _innermost(&((* w)), 1080280);
+    return f6_values____active(&((* w)));
   }
-  if(owner & 2) return f6_values____pooled(&((* w)), &((* born)));  if(owner & 1) return f6_values____active(&((* w))); (* born) = 0;  return NULL;
+  if(owner & 2) return f6_values____pooled(&((* w)), &((* born)));
+  if(owner & 1) return f6_values____active(&((* w)));
+  (* born) = 0;
+  return NULL;
 }
 
 static Region f6_values____pooled(Walk * w, int * born){
-  Region pool = _innermost(&((* w)), 1080280); (* born) = 2;  return pool;
+  Region pool = _innermost(&((* w)), 1080280);
+  (* born) = 2;
+  return pool;
 }
 
 static Region f6_values____captured_birth(Walk * w, List captures, int * born, Region * other, Acquired * acquired){
   {
-    List capture;  List _24 = captures;  List _25 = _24;  Var _26;  while(List_try_next(_24, &(_25), &(_26))){
-      capture = Var_list_payload(_26); {
-        List _284 = capture;  switch(_284 ? _284 -> car.u64 : 0){
+    List capture;
+    List _24 = captures;
+    List _25 = _24;
+    Var _26;
+    while(List_try_next(_24, &(_25), &(_26))){
+      capture = Var_list_payload(_26);
+      {
+        List _284 = capture;
+        switch(_284 ? _284 -> car.u64 : 0){
           case 9224497943306087562ULL :{List _285, _286, _287, _288; Var _209; if(_284 && _284 ->car.u64 == 9224497943306087562ULL &&(_285 = _284 ->cdr) &&(_286 = _285 ->cdr) &&(_287 = _286 ->cdr) &&(_209 = _287 ->car, 1) && !(_288 = _287 ->cdr)){{
-            Var captured;  captured = _209; {
-              Var place = _address_of(captured);  Fact fact = _fact_of(&((* w)), Var_is_void(place) ? captured : place, NULL);  if(fact &&(fact -> born || fact -> region || fact -> other || _cleanup(fact -> acquired))){
-                if(fact -> born)(* born) = fact -> born; (* other) = fact -> other; (* acquired) = fact -> acquired;  return fact -> region;
+            Var captured;
+            captured = _209;
+            {
+              Var place = _address_of(captured);
+              Fact fact = _fact_of(&((* w)), Var_is_void(place) ? captured : place, NULL);
+              if(fact &&(fact -> born || fact -> region || fact -> other || _cleanup(fact -> acquired))){
+                if(fact -> born)(* born) = fact -> born;
+                (* other) = fact -> other;
+                (* acquired) = fact -> acquired;
+                return fact -> region;
               }
 
             }
@@ -1408,17 +1443,35 @@ static Region f6_values____captured_birth(Walk * w, List captures, int * born, R
 }
 
 static Fact _received(Walk * w, Var value, Type type, List * named){
-  if(f6_values____boxes(&((* w)), type, value)) return f6_values____box(&((* w)));  Fact fact = _value_fact(&((* w)), value, named);  return fact ? fact : f6_values____returned_argument(&((* w)), value, named);
+  if(f6_values____boxes(&((* w)), type, value)) return f6_values____box(&((* w)));
+  Fact fact = _value_fact(&((* w)), value, named);
+  return fact ? fact : f6_values____returned_argument(&((* w)), value, named);
 }
 
 List Compiler_resolve_protocol_member(Compiler, Type, String);
+
 static Fact f6_values____returned_argument(Walk * w, Var value, List * named){
-  List arguments = NULL;  String callee = _callee_of((* w).c, value, &(arguments));  List types = _parameter_types(value); {
-    Var _294 = _unwrap(value);  int _290 = ! Var_is(_294, 806120);  List _289 = Var_list_payload(_294);  switch(_289 ? _289 -> car.u64 : 0){
+  List arguments = NULL;
+  String callee = _callee_of((* w).c, value, &(arguments));
+  List types = _parameter_types(value);
+  {
+    Var _294 = _unwrap(value);
+    int _290 = ! Var_is(_294, 806120);
+    List _289 = Var_list_payload(_294);
+    switch(_289 ? _289 -> car.u64 : 0){
       case 9224498429897351536ULL : if(! _290){List _291, _292, _293; Var _209, _210; if(_289 && _289 ->car.u64 == 9224498429897351536ULL &&(_291 = _289 ->cdr) &&(_209 = _291 ->car, 1) &&(_292 = _291 ->cdr) &&(_210 = _292 ->car, 1) && !(_293 = _292 ->cdr)){{
-        Var base;  base = _209;  Var index;  index = _210; {
-          Type receiver = List_type(_expression_type(base));  List resolved = Compiler_resolve_protocol_member((* w).c, receiver, __420);  if(List_truth(resolved)){
-            callee = Ast_binding_spelling(Var_list_payload(List_car(resolved)));  arguments = cons(base, cons(index, NULL));  Type signature = Var_type(List_cadr(resolved));  types = Var_list_payload(List_cadr(Var_list(List_car(Type_list(signature)))));
+        Var base;
+        base = _209;
+        Var index;
+        index = _210;
+        {
+          Type receiver = List_type(_expression_type(base));
+          List resolved = Compiler_resolve_protocol_member((* w).c, receiver, __420);
+          if(List_truth(resolved)){
+            callee = Ast_binding_spelling(Var_list_payload(List_car(resolved)));
+            arguments = cons(base, cons(index, NULL));
+            Type signature = Var_type(List_cadr(resolved));
+            types = Var_list_payload(List_cadr(Var_list(List_car(Type_list(signature)))));
           }
 
         }
@@ -1428,13 +1481,27 @@ static Fact f6_values____returned_argument(Walk * w, Var value, List * named){
     }
 
   }
-  if(! String_truth(callee)) return NULL; {
-    List row;  Iter _27 = Var_iter(List_cadr(_summary(&((* w)), callee)), &(struct Iter){
+  if(! String_truth(callee)) return NULL;
+  {
+    List row;
+    Iter _27 = Var_iter(List_cadr(_summary(&((* w)), callee)), &(struct Iter){
       int_var(0)
     }
-    );  Var _28;  while(Iter_try_next(_27, &(_28))){
-      row = Var_list_payload(_28); {
-        List _295 = row;  Var source = List_getindex(_295, 0);  Var target = List_getindex(_295, 1);  int elements = 0, index = _argument_index(source, &(elements));  if(! x2c_var_equal_lane(target, Symbol_var(1219800220)) || index >= List_len(arguments)) continue;  Type type = NULL;  Var argument = _passed(types, arguments, index, &(type));  Fact fact = f6_values____boxes(&((* w)), type, argument) ? f6_values____box(&((* w))) : _fact_of(&((* w)), argument, named);  if(fact && elements) return _element_fact(&((* w)), fact);  if(fact &&(fact -> param >= 0 || fact -> born || fact -> region || fact -> other || _cleanup(fact -> acquired))) return fact;
+    );
+    Var _28;
+    while(Iter_try_next(_27, &(_28))){
+      row = Var_list_payload(_28);
+      {
+        List _295 = row;
+        Var source = List_getindex(_295, 0);
+        Var target = List_getindex(_295, 1);
+        int elements = 0, index = _argument_index(source, &(elements));
+        if(! x2c_var_equal_lane(target, Symbol_var(1219800220)) || index >= List_len(arguments)) continue;
+        Type type = NULL;
+        Var argument = _passed(types, arguments, index, &(type));
+        Fact fact = f6_values____boxes(&((* w)), type, argument) ? f6_values____box(&((* w))) : _fact_of(&((* w)), argument, named);
+        if(fact && elements) return _element_fact(&((* w)), fact);
+        if(fact &&(fact -> param >= 0 || fact -> born || fact -> region || fact -> other || _cleanup(fact -> acquired))) return fact;
       }
 
     }
@@ -1444,17 +1511,26 @@ static Fact f6_values____returned_argument(Walk * w, Var value, List * named){
 }
 
 static Fact _element_fact(Walk * w, Fact fact){
-  if(fact -> element) return fact;  Fact element = _new_fact(&((* w)), NULL, fact -> param);  * element = * fact;  element -> element = 1;  element -> region = fact -> allocation;  element -> acquired = NULL;  return element;
+  if(fact -> element) return fact;
+  Fact element = _new_fact(&((* w)), NULL, fact -> param);
+  * element = * fact;
+  element -> element = 1;
+  element -> region = fact -> allocation;
+  element -> acquired = NULL;
+  return element;
 }
 
 static int _argument_index(Var source, int * elements){
   {
-    Var _300 = source;  int _297 = ! Var_is(_300, 806120);  List _296 = Var_list_payload(_300);  if(! _297){List _298, _299; Var _209; if(_296 && _296 ->car.u64 == 9224497948315691944ULL &&(_298 = _296 ->cdr) &&(_209 = _298 ->car, 1) && !(_299 = _298 ->cdr)){
+    Var _300 = source;
+    int _297 = ! Var_is(_300, 806120);
+    List _296 = Var_list_payload(_300);
+    if(! _297){List _298, _299; Var _209; if(_296 && _296 ->car.u64 == 9224497948315691944ULL &&(_298 = _296 ->cdr) &&(_209 = _298 ->car, 1) && !(_299 = _298 ->cdr)){
       Var index;
       index = _209;
       {
         (* elements) = 1;
-        return Var_int(Var_convert_at(index, 3453797, ({ static const X2CErrorSite _712 = {.file = "../../src/regions/values.x",.function = "_argument_index",.line = 172}; & _712; })));
+        return Var_int(Var_convert_at(index, 3453797, ({ static const X2CErrorSite _712 = {.file = "../../src/regions/values.x",.function = "_argument_index",.line = 174}; & _712; })));
       }
 
     }
@@ -1462,7 +1538,7 @@ static int _argument_index(Var source, int * elements){
   }
 
 }
-return Var_int(Var_convert_at(source, 3453797, ({ static const X2CErrorSite _713 = {.file = "../../src/regions/values.x",.function = "_argument_index",.line = 174}; & _713; })));
+return Var_int(Var_convert_at(source, 3453797, ({ static const X2CErrorSite _713 = {.file = "../../src/regions/values.x",.function = "_argument_index",.line = 176}; & _713; })));
 }
 
 static Fact f6_values____box(Walk * w){

@@ -667,7 +667,7 @@ static void _stage_publication(Publication * file, String text){
     Var _58 = String_var((* file).name);  Var _59 = String_var(Uuid_v4());  String_join(NULL, cons(_58, cons(String_var(__57), cons(_59, NULL))));
   }
   );
-  int descriptor = openat((* file).directory, temporary, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
+  int descriptor = openat((* file).directory, temporary, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0666);
   if(descriptor < 0) File_path_error(String_var(__56), (* file).target, errno);
   (* file).temporary = temporary;
   File output = fdopen(descriptor, "w");

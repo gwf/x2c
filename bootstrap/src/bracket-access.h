@@ -9,5 +9,6 @@
 #include "rewrite.h"
 #include "grammar.h"
 #include "compiler-meta.h"
+#include "integer-ops.h"
 
 #endif /* __18062463866336987841 */

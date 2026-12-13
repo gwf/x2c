@@ -110,17 +110,17 @@ String MapIntInt_repr(MapIntInt _274);
 
 Map MapIntInt_map(MapIntInt _276);
 
-Var MapIntInt_var(MapIntInt _291);
+Var MapIntInt_var(MapIntInt _292);
 
-MapIntInt Var_mapintint(Var _292);
+MapIntInt Var_mapintint(Var _293);
 
-Iter MapIntInt_iter(MapIntInt _313, Iter _314);
+Iter MapIntInt_iter(MapIntInt _314, Iter _315);
 
-Iter MapIntInt_keys(MapIntInt _315, Iter _316);
+Iter MapIntInt_keys(MapIntInt _316, Iter _317);
 
-Iter MapIntInt_enumerate(MapIntInt _317, Iter _318);
+Iter MapIntInt_enumerate(MapIntInt _318, Iter _319);
 
-void MapIntInt_cleanup(MapIntInt _293);
+void MapIntInt_cleanup(MapIntInt _294);
 
 MapIntInt Map_mapintint(Map _325);
 
@@ -186,17 +186,17 @@ String MapLongDouble_repr(MapLongDouble _605);
 
 Map MapLongDouble_map(MapLongDouble _607);
 
-Var MapLongDouble_var(MapLongDouble _622);
+Var MapLongDouble_var(MapLongDouble _623);
 
-MapLongDouble Var_maplongdouble(Var _623);
+MapLongDouble Var_maplongdouble(Var _624);
 
-Iter MapLongDouble_iter(MapLongDouble _644, Iter _645);
+Iter MapLongDouble_iter(MapLongDouble _645, Iter _646);
 
-Iter MapLongDouble_keys(MapLongDouble _646, Iter _647);
+Iter MapLongDouble_keys(MapLongDouble _647, Iter _648);
 
-Iter MapLongDouble_enumerate(MapLongDouble _648, Iter _649);
+Iter MapLongDouble_enumerate(MapLongDouble _649, Iter _650);
 
-void MapLongDouble_cleanup(MapLongDouble _624);
+void MapLongDouble_cleanup(MapLongDouble _625);
 
 MapLongDouble Map_maplongdouble(Map _656);
 
@@ -262,17 +262,17 @@ String MapStringString_repr(MapStringString _936);
 
 Map MapStringString_map(MapStringString _938);
 
-Var MapStringString_var(MapStringString _953);
+Var MapStringString_var(MapStringString _954);
 
-MapStringString Var_mapstringstring(Var _954);
+MapStringString Var_mapstringstring(Var _955);
 
-Iter MapStringString_iter(MapStringString _975, Iter _976);
+Iter MapStringString_iter(MapStringString _976, Iter _977);
 
-Iter MapStringString_keys(MapStringString _977, Iter _978);
+Iter MapStringString_keys(MapStringString _978, Iter _979);
 
-Iter MapStringString_enumerate(MapStringString _979, Iter _980);
+Iter MapStringString_enumerate(MapStringString _980, Iter _981);
 
-void MapStringString_cleanup(MapStringString _955);
+void MapStringString_cleanup(MapStringString _956);
 
 MapStringString Map_mapstringstring(Map _987);
 
@@ -339,17 +339,17 @@ String MapStringInt_repr(MapStringInt _1267);
 
 Map MapStringInt_map(MapStringInt _1269);
 
-Var MapStringInt_var(MapStringInt _1284);
+Var MapStringInt_var(MapStringInt _1285);
 
-MapStringInt Var_mapstringint(Var _1285);
+MapStringInt Var_mapstringint(Var _1286);
 
-Iter MapStringInt_iter(MapStringInt _1306, Iter _1307);
+Iter MapStringInt_iter(MapStringInt _1307, Iter _1308);
 
-Iter MapStringInt_keys(MapStringInt _1308, Iter _1309);
+Iter MapStringInt_keys(MapStringInt _1309, Iter _1310);
 
-Iter MapStringInt_enumerate(MapStringInt _1310, Iter _1311);
+Iter MapStringInt_enumerate(MapStringInt _1311, Iter _1312);
 
-void MapStringInt_cleanup(MapStringInt _1286);
+void MapStringInt_cleanup(MapStringInt _1287);
 
 MapStringInt Map_mapstringint(Map _1318);
 

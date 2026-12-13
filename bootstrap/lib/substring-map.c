@@ -115,62 +115,62 @@ static Substr Var_substr(Var value);
 
 static MapSubInt _prepare_export(MapSubInt map, Context source);
 
-static inline Iter __10(Var _175, Iter _176);
+static inline Iter __10(Var _174, Iter _175);
 
-static inline int __11(Var _177, Var _178);
+static inline int __11(Var _176, Var _177);
 
-static inline Var __12(Var _179, Var _180);
+static inline Var __12(Var _178, Var _179);
 
-static inline Var __13(Var _181, Context _182);
+static inline Var __13(Var _180, Context _181);
 
 static VarMethods __14;
 
 typedef struct __15{
-  const void * _185;
+  const void * _184;
 }
 __15;
 
-static void __16(void * _187);
+static void __16(void * _186);
 
-static void __17(void * _191);
+static void __17(void * _190);
 
 typedef struct __18{
-  const void * _192;
+  const void * _191;
 }
 __18;
 
-static void __19(void * _194);
+static void __19(void * _193);
 
 typedef struct __20{
-  const void * _195;
+  const void * _194;
 }
 __20;
 
-static void __21(void * _197);
+static void __21(void * _196);
 
 typedef struct __22{
+  const void * _202;
   const void * _203;
-  const void * _204;
 }
 __22;
 
-static void __23(void * _206);
+static void __23(void * _205);
 
 typedef struct __24{
+  const void * _209;
   const void * _210;
   const void * _211;
-  const void * _212;
 }
 __24;
 
-static void __25(void * _214);
+static void __25(void * _213);
 
 typedef struct __26{
-  const void * _218;
+  const void * _217;
 }
 __26;
 
-static void __27(void * _220);
+static void __27(void * _219);
 
 void x2c_register_tagged_descriptor(Symbol, String, VarMethods);
 
@@ -203,10 +203,10 @@ static Var unsigned_var(unsigned);
 
 _Noreturn static void _reinsert_error(unsigned _1){
   {
-    Var _183 = String_var(String_new("MapSubInt.reinsert"));
+    Var _182 = String_var(String_new("MapSubInt.reinsert"));
     {
-      static const X2CErrorSite _225 = {.file = "../../lib/substring-map.x",.function = "_reinsert_error",.line = 21,.runtime = 1};
-      x2c_error_raise_n(& _225, 20800632064936, 2, Symbol_var(34096809266140), _183, Symbol_var(209381969202), unsigned_var(_1));
+      static const X2CErrorSite _224 = {.file = "../../lib/substring-map.x",.function = "_reinsert_error",.line = 21,.runtime = 1};
+      x2c_error_raise_n(& _224, 20800632064936, 2, Symbol_var(34096809266140), _182, Symbol_var(209381969202), unsigned_var(_1));
       __builtin_unreachable();
     }
 
@@ -216,10 +216,10 @@ _Noreturn static void _reinsert_error(unsigned _1){
 
 _Noreturn static void _insert_error(unsigned _2){
   {
-    Var _184 = String_var(String_new("MapSubInt.insert"));
+    Var _183 = String_var(String_new("MapSubInt.insert"));
     {
-      static const X2CErrorSite _226 = {.file = "../../lib/substring-map.x",.function = "_insert_error",.line = 21,.runtime = 1};
-      x2c_error_raise_n(& _226, 20800632064936, 2, Symbol_var(34096809266140), _184, Symbol_var(209381969202), unsigned_var(_2));
+      static const X2CErrorSite _225 = {.file = "../../lib/substring-map.x",.function = "_insert_error",.line = 21,.runtime = 1};
+      x2c_error_raise_n(& _225, 20800632064936, 2, Symbol_var(34096809266140), _183, Symbol_var(209381969202), unsigned_var(_2));
       __builtin_unreachable();
     }
 
@@ -283,16 +283,16 @@ static Bytes MapSubInt_new_controls(MapSubInt _16, unsigned _17){
   else if(0) _19 +=(size_t) _17 * sizeof(unsigned);
   Bytes _20 = Bytes_new(_19);
   {
-    __15 _190 ={
+    __15 _189 ={
       0
     }
     ;
-    _190._185 =(const void *) & _20;
-    X2CCleanup _188 ={
-      .fn = __16, .env = & _190
+    _189._184 =(const void *) & _20;
+    X2CCleanup _187 ={
+      .fn = __16, .env = & _189
     }
     ;
-    x2c_cleanup_push(& _188);
+    x2c_cleanup_push(& _187);
     {
       _20 = Bytes_append(_20, 0, 1);
       memset(_20, 128, _18);
@@ -305,16 +305,16 @@ static Bytes MapSubInt_new_controls(MapSubInt _16, unsigned _17){
       Bytes _23 = _20;
       _20 = NULL;
       {
-        Bytes _189 = _23;
+        Bytes _188 = _23;
         {
-          x2c_cleanup_leave(& _188);
-          return _189;
+          x2c_cleanup_leave(& _187);
+          return _188;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _188);
+    x2c_cleanup_leave(& _187);
   }
 
 }
@@ -425,44 +425,44 @@ static void __4(MapSubInt _49, unsigned _50){
   Scope _55 = Scope_owner(Bytes_block(_49 -> hashes));
   Bytes _56 = NULL;
   {
-    __20 _202 ={
+    __20 _201 ={
       0
     }
     ;
-    _202._195 =(const void *) & _56;
-    X2CCleanup _198 ={
-      .fn = __21, .env = & _202
+    _201._194 =(const void *) & _56;
+    X2CCleanup _197 ={
+      .fn = __21, .env = & _201
     }
     ;
-    x2c_cleanup_push(& _198);
+    x2c_cleanup_push(& _197);
     {
       Bytes _57 = NULL;
       {
-        __18 _201 ={
+        __18 _200 ={
           0
         }
         ;
-        _201._192 =(const void *) & _57;
-        X2CCleanup _199 ={
-          .fn = __19, .env = & _201
+        _200._191 =(const void *) & _57;
+        X2CCleanup _198 ={
+          .fn = __19, .env = & _200
         }
         ;
-        x2c_cleanup_push(& _199);
+        x2c_cleanup_push(& _198);
         {
           {
             Scope_push(& _55);
             {
-              X2CCleanup _200 ={
+              X2CCleanup _199 ={
                 .fn = __17, .env = 0
               }
               ;
-              x2c_cleanup_push(& _200);
+              x2c_cleanup_push(& _199);
               {
                 _56 = MapSubInt_new_controls(_49, _50);
                 _57 = Bytes_new(sizeof(struct MapSubIntRecord));
                 _57 = Bytes_append(_57, 0, _50);
               }
-              x2c_cleanup_leave(& _200);
+              x2c_cleanup_leave(& _199);
             }
 
           }
@@ -489,11 +489,11 @@ static void __4(MapSubInt _49, unsigned _50){
           Bytes_free((Bytes) _51);
           Bytes_free((Bytes) _52);
         }
-        x2c_cleanup_leave(& _199);
+        x2c_cleanup_leave(& _198);
       }
 
     }
-    x2c_cleanup_leave(& _198);
+    x2c_cleanup_leave(& _197);
   }
 
 }
@@ -533,8 +533,8 @@ static int * MapSubInt_get_or_insert(MapSubInt _66, Substr * _67, int * _68, int
       if(_66 -> used + _85 >=(unsigned long) _86 * 3 / 4){
         if(! _85 || _85 < _86 / 8){
           if(_86 > ~ 0u / 2){
-            static const X2CErrorSite _227 = {.file = "../../lib/substring-map.x",.function = "MapSubInt_get_or_insert",.line = 31,.runtime = 1};
-            x2c_error_raise_n(& _227, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_86));
+            static const X2CErrorSite _226 = {.file = "../../lib/substring-map.x",.function = "MapSubInt_get_or_insert",.line = 31,.runtime = 1};
+            x2c_error_raise_n(& _226, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_86));
             __builtin_unreachable();
           }
           _86 *= 2;
@@ -609,30 +609,30 @@ static MapSubInt MapSubInt_copy_entries(MapSubInt _109){
   if(_109) while(_109 -> used >(unsigned long) _110 * 3 / 4) _110 *= 2;
   MapSubInt _111 = MapSubInt_new_table(_109, _110), _112 = 0;
   {
-    __22 _209 ={
+    __22 _208 ={
       0
     }
     ;
-    _209._203 =(const void *) & _112;
-    _209._204 =(const void *) & _111;
-    X2CCleanup _207 ={
-      .fn = __23, .env = & _209
+    _208._202 =(const void *) & _112;
+    _208._203 =(const void *) & _111;
+    X2CCleanup _206 ={
+      .fn = __23, .env = & _208
     }
     ;
-    x2c_cleanup_push(& _207);
+    x2c_cleanup_push(& _206);
     {
       __5(_111, _109);
       {
-        MapSubInt _208 = _112 = _111;
+        MapSubInt _207 = _112 = _111;
         {
-          x2c_cleanup_leave(& _207);
-          return _208;
+          x2c_cleanup_leave(& _206);
+          return _207;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _207);
+    x2c_cleanup_leave(& _206);
   }
 
 }
@@ -646,31 +646,31 @@ static MapSubInt MapSubInt_merge_entries(MapSubInt _113, MapSubInt _114){
   }
   MapSubInt _116 = 0;
   {
-    __24 _217 ={
+    __24 _216 ={
       0
     }
     ;
-    _217._210 =(const void *) & _115;
-    _217._211 =(const void *) & _116;
-    _217._212 =(const void *) & _113;
-    X2CCleanup _215 ={
-      .fn = __25, .env = & _217
+    _216._209 =(const void *) & _115;
+    _216._210 =(const void *) & _116;
+    _216._211 =(const void *) & _113;
+    X2CCleanup _214 ={
+      .fn = __25, .env = & _216
     }
     ;
-    x2c_cleanup_push(& _215);
+    x2c_cleanup_push(& _214);
     {
       __5(_113, _114);
       {
-        MapSubInt _216 = _116 = _113;
+        MapSubInt _215 = _116 = _113;
         {
-          x2c_cleanup_leave(& _215);
-          return _216;
+          x2c_cleanup_leave(& _214);
+          return _215;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _215);
+    x2c_cleanup_leave(& _214);
   }
 
 }
@@ -742,7 +742,7 @@ int MapSubInt_try_next(MapSubInt map, unsigned * cursor, Substr * word, int * co
 
 static int __6(Iter _144, Substr * _145, int * _146){
   MapSubInt _147 = Var_mapsubint(_144 -> obj);
-  unsigned _148 = Var_uint(Var_convert_at(_144 -> state, 3847013, ({ static const X2CErrorSite _228 = {.file = "../../lib/substring-map.x",.function = "__6",.line = 38,.runtime = 1}; & _228; })));
+  unsigned _148 = Var_uint(Var_convert_at(_144 -> state, 3847013, ({ static const X2CErrorSite _227 = {.file = "../../lib/substring-map.x",.function = "__6",.line = 38,.runtime = 1}; & _227; })));
   if(! MapSubInt_try_next(_147, &(_148), &((* _145)), &((* _146)))) return 0;
   _144 -> state = unsigned_var(_148);
   return 1;
@@ -800,22 +800,19 @@ static MapSubInt MapSubInt_export_context(MapSubInt _169, Context _170){
   if((void *) _169 == 0 || ! Context_owns(_170, _169)) return _169;
   MapSubInt _171 = _prepare_export(_169, _170);
   {
-    __26 _223 ={
+    __26 _222 ={
       0
     }
     ;
-    _223._218 =(const void *) & _171;
-    X2CCleanup _221 ={
-      .fn = __27, .env = & _223
+    _222._217 =(const void *) & _171;
+    X2CCleanup _220 ={
+      .fn = __27, .env = & _222
     }
     ;
-    x2c_cleanup_push(& _221);
+    x2c_cleanup_push(& _220);
     {
       if((void *) _171 != 0){
         Bytes _172 = _169 -> hashes, _173 = _169 -> entries;
-        Scope _174 = Scope_owner(_169);
-        Block_move_to(Bytes_block(_171 -> hashes), & _174);
-        Block_move_to(Bytes_block(_171 -> entries), & _174);
         _169 -> hashes = _171 -> hashes;
         _169 -> entries = _171 -> entries;
         _169 -> used = _171 -> used;
@@ -833,16 +830,16 @@ static MapSubInt MapSubInt_export_context(MapSubInt _169, Context _170){
       Context_move_block(_170, Bytes_block(_169 -> entries));
       Context_move_scope(_170, _169 -> scope);
       {
-        MapSubInt _222 = _169;
+        MapSubInt _221 = _169;
         {
-          x2c_cleanup_leave(& _221);
-          return _222;
+          x2c_cleanup_leave(& _220);
+          return _221;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _221);
+    x2c_cleanup_leave(& _220);
   }
 
 }
@@ -860,10 +857,10 @@ String String_join(String, List);
 
 MapSubInt MapSubInt_new_capacity(unsigned capacity){
   if(capacity < 2 || capacity &(capacity - 1)){
-    Var _224 = String_var(String_join(NULL, cons(String_var(String_new("MapSubInt.new_capacity")), NULL)));
+    Var _223 = String_var(String_join(NULL, cons(String_var(String_new("MapSubInt.new_capacity")), NULL)));
     {
-      static const X2CErrorSite _229 = {.file = "../../lib/substring-map.x",.function = "MapSubInt_new_capacity",.line = 56,.runtime = 1};
-      x2c_error_raise_n(& _229, 4372499598, 2, Symbol_var(34096809266140), _224, Symbol_var(209381969202), unsigned_var(capacity));
+      static const X2CErrorSite _228 = {.file = "../../lib/substring-map.x",.function = "MapSubInt_new_capacity",.line = 56,.runtime = 1};
+      x2c_error_raise_n(& _228, 4372499598, 2, Symbol_var(34096809266140), _223, Symbol_var(209381969202), unsigned_var(capacity));
       __builtin_unreachable();
     }
 
@@ -894,8 +891,8 @@ int MapSubInt_get(MapSubInt map, Substr key){
   int out;
   if(MapSubInt_try_get(map, key, &(out))) return out;
   {
-    static const X2CErrorSite _230 = {.file = "../../lib/substring-map.x",.function = "MapSubInt_get",.line = 85,.runtime = 1};
-    x2c_error_raise_n(& _230, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("MapSubInt")), NULL))));
+    static const X2CErrorSite _229 = {.file = "../../lib/substring-map.x",.function = "MapSubInt_get",.line = 85,.runtime = 1};
+    x2c_error_raise_n(& _229, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("MapSubInt")), NULL))));
     __builtin_unreachable();
   }
 
@@ -984,57 +981,57 @@ static MapSubInt _prepare_export(MapSubInt map, Context source){
   return NULL;
 }
 
-static inline Iter __10(Var _175, Iter _176){
-  return MapSubInt_iter(Var_mapsubint(_175), _176);
+static inline Iter __10(Var _174, Iter _175){
+  return MapSubInt_iter(Var_mapsubint(_174), _175);
 }
 
-static inline int __11(Var _177, Var _178){
-  return MapSubInt_contains(Var_mapsubint(_177), Var_substr(_178));
+static inline int __11(Var _176, Var _177){
+  return MapSubInt_contains(Var_mapsubint(_176), Var_substr(_177));
 }
 
-static inline Var __12(Var _179, Var _180){
-  return int_var(MapSubInt_getindex(Var_mapsubint(_179), Var_substr(_180)));
+static inline Var __12(Var _178, Var _179){
+  return int_var(MapSubInt_getindex(Var_mapsubint(_178), Var_substr(_179)));
 }
 
-static inline Var __13(Var _181, Context _182){
-  return MapSubInt_var(MapSubInt_export_context(Var_mapsubint(_181), _182));
+static inline Var __13(Var _180, Context _181){
+  return MapSubInt_var(MapSubInt_export_context(Var_mapsubint(_180), _181));
 }
 
 void Bytes_cleanup(Bytes);
 
-static void __16(void * _187){
-  __15 * _186 =(__15 *) _187;
-  Bytes_cleanup((*(Bytes *) _186->_185));
+static void __16(void * _186){
+  __15 * _185 =(__15 *) _186;
+  Bytes_cleanup((*(Bytes *) _185->_184));
 }
 
 void Scope_pop(void);
 
-static void __17(void * _191){
+static void __17(void * _190){
   Scope_pop();
 }
 
-static void __19(void * _194){
-  __18 * _193 =(__18 *) _194;
-  Bytes_cleanup((*(Bytes *) _193->_192));
+static void __19(void * _193){
+  __18 * _192 =(__18 *) _193;
+  Bytes_cleanup((*(Bytes *) _192->_191));
 }
 
-static void __21(void * _197){
-  __20 * _196 =(__20 *) _197;
-  Bytes_cleanup((*(Bytes *) _196->_195));
+static void __21(void * _196){
+  __20 * _195 =(__20 *) _196;
+  Bytes_cleanup((*(Bytes *) _195->_194));
 }
 
-static void __23(void * _206){
-  __22 * _205 =(__22 *) _206;
-  if((void *)(*(MapSubInt *) _205->_203) == 0) MapSubInt_free_table((*(MapSubInt *) _205->_204));
+static void __23(void * _205){
+  __22 * _204 =(__22 *) _205;
+  if((void *)(*(MapSubInt *) _204->_202) == 0) MapSubInt_free_table((*(MapSubInt *) _204->_203));
 }
 
-static void __25(void * _214){
-  __24 * _213 =(__24 *) _214;
-  if((*(int *) _213->_210) && !(*(MapSubInt *) _213->_211)) MapSubInt_free_table((*(MapSubInt *) _213->_212));
+static void __25(void * _213){
+  __24 * _212 =(__24 *) _213;
+  if((*(int *) _212->_209) && !(*(MapSubInt *) _212->_210)) MapSubInt_free_table((*(MapSubInt *) _212->_211));
 }
 
-static void __27(void * _220){
-  __26 * _219 =(__26 *) _220;
-  MapSubInt_cleanup((*(MapSubInt *) _219->_218));
+static void __27(void * _219){
+  __26 * _218 =(__26 *) _219;
+  MapSubInt_cleanup((*(MapSubInt *) _218->_217));
 }
 

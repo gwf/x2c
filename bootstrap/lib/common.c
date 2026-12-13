@@ -1003,7 +1003,7 @@ int x2c_normalize_slice(int * start, int * stop, int step, int length){
     }
 
   }
-  if((* stop) < - 1)(* stop) = - 1;  if((* stop) > length)(* stop) = length;  long long newlen = 0;  if(step < 0 &&(* start) >(* stop)) newlen =((long long)(* start) -(* stop) - 1) / -(long long) step + 1;  else if(step > 0 &&(* start) <(* stop)) newlen =((long long)(* stop) -(* start) - 1) / step + 1;  return newlen;
+  if((* stop) < 0)(* stop) = step < 0 ? - 1 : 0;  if((* stop) > length)(* stop) = length;  long long newlen = 0;  if(step < 0 &&(* start) >(* stop)) newlen =((long long)(* start) -(* stop) - 1) / -(long long) step + 1;  else if(step > 0 &&(* start) <(* stop)) newlen =((long long)(* stop) -(* start) - 1) / step + 1;  return newlen;
 }
 
 _Noreturn void x2c_fatal(const char * message){
@@ -1016,7 +1016,7 @@ void x2c_native_check(int error, const char * failure){
 
 _Noreturn void x2c_io_fail(Var operation, int error){
   if(! __78) __79(); {
-    static const X2CErrorSite _169 = {.file = "../../lib/common.x",.function = "x2c_io_fail",.line = 1062,.runtime = 1};  x2c_error_raise_n(& _169, 20399393368, 2, Symbol_var(34096809266140), operation, Symbol_var(11703198), int_var(error));  __builtin_unreachable();
+    static const X2CErrorSite _169 = {.file = "../../lib/common.x",.function = "x2c_io_fail",.line = 1063,.runtime = 1};  x2c_error_raise_n(& _169, 20399393368, 2, Symbol_var(34096809266140), operation, Symbol_var(11703198), int_var(error));  __builtin_unreachable();
   }
 
 }
