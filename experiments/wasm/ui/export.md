@@ -18,6 +18,11 @@ runtime, UI libraries, fonts and tools. It contains no compiler or editor.
 Use trusted programs. The default file requires Memory64, JSPI, WebGL 2,
 gzip decompression and Uint8Array base64 decoding.
 
+[Wave 14](apple/README.md) updates the Memory64 bindings for Safari 27.3
+and adds an Xcode project for either format. Rebuild the UI package and
+export again to get the updated bindings. The measurements below describe
+the earlier files.
+
 ## Wave 13. Run on WebKit without Memory64
 
 For an exported file from this checkout, run the optional conversion at

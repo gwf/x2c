@@ -72,7 +72,9 @@ function bindings() {
   execFileSync('make', ['wasm-runtime'], {cwd:root, stdio:'inherit'});
   execFileSync('make', ['builds/web/counter.rsp'], {cwd:pkg, stdio:'inherit'});
   execFileSync('tools/wasm-cc', ['-O0', '-g2', '@builds/web/counter.rsp', '-o', join(work, 'host.mjs'),
-    ...(lower ? ['-sMEMORY64=2'] : []),
+    // Safari 27.3 on iPhone compiled the Memory64 program. Emscripten
+    // 6.0.13 otherwise rejects every Safari version before startup.
+    lower ? '-sMEMORY64=2' : '-sMIN_SAFARI_VERSION=270300',
     '-sALLOW_MEMORY_GROWTH=1', '-sEXIT_RUNTIME=1', '-sINITIAL_MEMORY=64MB', '-sMAXIMUM_MEMORY=1GB',
     '-sSTACK_SIZE=8MB', '-sMODULARIZE=1', '-sEXPORT_ES6=1', '-sENVIRONMENT=web',
     '-sJSPI', '-sASYNCIFY_IGNORE_INDIRECT=1', '-sMIN_WEBGL_VERSION=2', '-sMAX_WEBGL_VERSION=2',

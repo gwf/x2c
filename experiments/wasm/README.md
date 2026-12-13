@@ -1,5 +1,10 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 14](ui/apple/README.md) ran the edited counter in Safari on a
+physical iPhone with both Memory64 and the converted program. It also
+packages the exported HTML in a SwiftUI app for Mac and iPhone.
+The native app ran in a Mac test harness. The iPhone build is unsigned.
+
 [Waves 12 and 13](ui/export.md) export an edited x2cui application as
 one offline HTML file. A separate local conversion ran the counter in
 macOS WKWebView with Memory64 disabled.

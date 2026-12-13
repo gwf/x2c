@@ -124,22 +124,27 @@ try {
     assert.equal(download.suggestedFilename(), "counter.html");
     assert.ok(requests.slice(before).every(url => url.includes("/try/ui/")));
     const dir = mkdtempSync("/tmp/x2c-export.");
-    const app = await browser.newPage({offline:true});
-    const network = [];
-    app.on("request", request => {
-      if (/^https?:/.test(request.url())) network.push(request.url());
-    });
     try {
       await download.saveAs(dir + "/counter.html");
-      await app.goto(pathToFileURL(dir + "/counter.html").href);
-      await app.waitForFunction(() => document.querySelector("canvas")?.height > 150);
-      await app.locator("canvas").click({position:{x:60, y:82}, delay:80});
-      await app.locator("#status").filter({hasText:"Count 7"}).waitFor();
-      assert.equal(await app.locator("#status").textContent(), "Count 7\n");
-      assert.match(await app.locator("details").textContent(), /emscripten\/LICENSE/);
-      assert.deepEqual(network, []);
+      // Both runs use Chromium. The second exercises Emscripten's Safari version check.
+      for (const userAgent of [undefined, "Version/27.3 Mobile/15E148 Safari/604.1"]) {
+        const app = await browser.newPage({offline:true, userAgent});
+        const network = [];
+        app.on("request", request => {
+          if (/^https?:/.test(request.url())) network.push(request.url());
+        });
+        await app.goto(pathToFileURL(dir + "/counter.html").href);
+        await app.waitForFunction(() => document.querySelector("#status").textContent !== "Starting application...");
+        assert.equal(await app.locator("#status").textContent(), "");
+        await app.waitForFunction(() => document.querySelector("canvas")?.height > 150);
+        await app.locator("canvas").click({position:{x:60, y:82}, delay:80});
+        await app.locator("#status").filter({hasText:"Count 7"}).waitFor();
+        assert.equal(await app.locator("#status").textContent(), "Count 7\n");
+        assert.match(await app.locator("details").textContent(), /emscripten\/LICENSE/);
+        assert.deepEqual(network, []);
+        await app.close();
+      }
     } finally {
-      await app.close();
       rmSync(dir, {recursive:true, force:true});
     }
     console.log("Standalone HTML started with fresh state and accepted input offline");
