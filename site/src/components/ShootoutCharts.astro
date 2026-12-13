@@ -21,6 +21,22 @@ const suite = `https://github.com/gwf/x2c/blob/${measured}/examples/shootout`;
 
 <p>These ratios apply to the small local inputs. Starting a process and its workers can take much of a short run. At larger input sizes, the time spent computing the result matters more and the ratios can change substantially.</p>
 
+<div class="article-table scale">
+  <table>
+    <caption>Small and large inputs on the same Mac. Each time is the median in milliseconds, including startup, from a separate run.</caption>
+    <thead><tr><th scope="col">Problem</th><th scope="col">Input</th><th scope="col">C</th><th scope="col">Tuned x2c</th><th scope="col">x2c / C</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Mandelbrot</th><td>512</td><td>3.95</td><td>4.17</td><td>1.06×</td></tr>
+      <tr><th scope="row">Mandelbrot</th><td>16,000</td><td>249.97</td><td>1,290.59</td><td>5.16×</td></tr>
+      <tr><th scope="row">Fannkuch-redux</th><td>9</td><td>5.34</td><td>5.45</td><td>1.02×</td></tr>
+      <tr><th scope="row">Fannkuch-redux</th><td>12</td><td>1,442.01</td><td>3,714.27</td><td>2.58×</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Mandelbrot input is the image width and height in pixels. Fannkuch-redux input is the number of elements to permute. C and x2c produced identical output at each size.</p>
+<p>The table uses the default OpenMP thread count for C. The tuned Mandelbrot program uses six workers. Limiting C to six OpenMP threads at 16,000 pixels gave 521.75 ms for C and 1,291.77 ms for x2c (2.48×). <a href="#input-check">See how we measured these runs.</a></p>
+
 <p>If we measure size in compressed bytes, idiomatic x2c stays on the line. Tuned x2c falls just behind it because the C programs run faster and take fewer bytes after gzip compression.</p>
 
 <p>A numerical loop may spend most of its time on arithmetic. A program that processes DNA sequences may spend it creating strings, looking up keys, and copying bytes between buffers. To see where the time goes, compare the programs one problem at a time.</p>
@@ -41,6 +57,8 @@ const suite = `https://github.com/gwf/x2c/blob/${measured}/examples/shootout`;
 <p>For k-nucleotide, the idiomatic x2c program took 84.7 ms and the tuned program took 13.2 ms. FASTA fell from 18.7 ms to 4.8 ms, and reverse-complement from 6.5 ms to 2.8 ms.</p>
 
 <p>For binary trees at depth 14, the medians were 27.7 ms in idiomatic x2c, 8.7 ms in tuned x2c, and 32.3 ms in C. The C program calls <code>malloc</code> for each node. The tuned program uses <code>Scope.open_arena()</code> to allocate nodes in batches. The run disabled the macOS nano allocator, so the chart cannot tell us how these programs compare with the default allocator.</p>
+
+<p>We repeated depth 14 in the <a href="#input-check">separate run</a>. With the nano allocator disabled, C took 36.90 ms and tuned x2c took 9.97 ms. With the default allocator, C took 14.42 ms and tuned x2c took 10.25 ms.</p>
 
 <p>On these local inputs, tuned x2c took <strong>0.83×</strong> the C elapsed time for spectral norm and <strong>0.92×</strong> for n-body. For pi digits the medians were close, at 266.7 ms for tuned x2c and 267.9 ms for C.</p>
 
@@ -99,6 +117,12 @@ const suite = `https://github.com/gwf/x2c/blob/${measured}/examples/shootout`;
 
 <p>The report records a hash for each source file. All twenty x2c files match the benchmark programs at revision <code>{measured.slice(0, 10)}</code>.</p>
 
+<p>We used the default region checks. With the 0.17.0 compiler at <code>793d225fb</code>, eight of the twenty programs warn about closure lifetimes and fail translation with <code>--strict-regions</code>. These are both versions of Mandelbrot, fannkuch-redux and regex-redux, plus tuned binary trees and spectral norm.</p>
+
+<h3 id="input-check">Input size and allocator checks</h3>
+<p>On 13 December 2026 we retimed the same C and tuned sources on the M4 Max with x2c <a href="https://github.com/gwf/x2c/commit/793d225fb82ebe918157094ab2aa6867793da723">793d225fb</a> and Apple Clang 21. We compiled both with <code>-O2 -DNDEBUG</code> and the suite's per-program flags. We kept <code>MallocNanoZone=0</code> except for the default allocator test.</p>
+<p>After comparing the output of one warmup per program, we alternated which program ran first in each pair. We timed 15 pairs at each small input and five at each larger input. The <a href={local("benchmarks/shootout-inputs-2026-12-13.csv")}>individual times (CSV)</a> are separate from the chart data and the eight-problem average.</p>
+
 <p>Open a problem below to read its idiomatic and tuned implementations side by side.</p>
 <p class="story-links"><a href={`https://github.com/gwf/x2c/tree/${measured}/examples/shootout/benchmarks`}>Measured benchmark sources</a>
   <a href={`${suite}/THIRD_PARTY.md`}>Contributors and source attribution</a>
@@ -111,6 +135,11 @@ const suite = `https://github.com/gwf/x2c/blob/${measured}/examples/shootout`;
   .story-chart { margin: 28px 0 32px; }
   .story-chart a { display: block; }
   .story-chart img { display: block; width: 100%; height: auto; }
+  .scale { container-type: inline-size; }
+  @container (max-width: 440px) {
+    .scale table { font-size: 12px; }
+    .scale tr > * { white-space: normal; padding: 8px 3px; }
+  }
   .story-chart figcaption { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--muted-dark); }
   .story-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; }
 </style>
