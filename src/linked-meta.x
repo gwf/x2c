@@ -207,8 +207,10 @@ List _derive_methods(
   if (keyed) methods.push(hash(type));
   if (<compare> in kinds) methods.push(compare(type, keyed));
   if (<export> in kinds) methods.push(export_value(type));
-  if (<var> in kinds)
-    methods.push(box(type, x2c_ident(type.car().str().lower())));
+  if (<var> in kinds) {
+    String name = type.car().str();
+    methods.push(box(type, x2c_ident(name.lower()), name));
+  }
   return methods.list_free();
 }
 
@@ -517,6 +519,11 @@ List _derive_export_fields(Type type, List value, List source) {
 
 /* --- lib/ffi.x ----------------------------------------------------------- */
 
+static List _ffi_payload_name(Type type) =>
+  x2c_ident("Var_" + type.car().str().lower() + "_payload");
+
+static List _ffi_owner(Type type) => $!( $(type.car().str()) );
+
 List _ffi_handle_methods(
   String name, Type native, Code release, List boxing) {
   List args = $($(name), native, release, x2c_binding_for(%(ffi-drop $name), "drop"));
@@ -575,6 +582,11 @@ static List _selector_units(List middles, Macro car, Macro cdr) {
 }
 
 /* --- lib/map/map.x ------------------------------------------------------- */
+
+static List _set_payload_name(Type type) =>
+  x2c_ident("Var_" + type.car().str().lower() + "_payload");
+
+static List _set_owner(Type type) => $!( $(type.car().str()) );
 
 String _map_option(List options, String name) {
   Code op = _container_option(options, name);
@@ -3335,6 +3347,8 @@ Map linked_meta_targets(void) {
   $linked.row(rows, "_derive_hash_fields", _derive_hash_fields);
   $linked.row(rows, "_derive_compare_fields", _derive_compare_fields);
   $linked.row(rows, "_derive_export_fields", _derive_export_fields);
+  $linked.row(rows, "_ffi_payload_name", _ffi_payload_name);
+  $linked.row(rows, "_ffi_owner", _ffi_owner);
   $linked.row(rows, "_ffi_handle_methods", _ffi_handle_methods);
   $linked.row(rows, "_lisp_binding_callable", _lisp_binding_callable);
   $linked.row(rows, "_lisp_native_declarations", _lisp_native_declarations);
@@ -3343,6 +3357,8 @@ Map linked_meta_targets(void) {
   $linked.row(rows, "_selector_middles", _selector_middles);
   $linked.row(rows, "_selector_double", _selector_double);
   $linked.row(rows, "_selector_units", _selector_units);
+  $linked.row(rows, "_set_payload_name", _set_payload_name);
+  $linked.row(rows, "_set_owner", _set_owner);
   $linked.row(rows, "_map_option", _map_option);
   $linked.row(rows, "_map_hash", _map_hash);
   $linked.row(rows, "_map_binary", _map_binary);
