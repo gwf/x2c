@@ -1,5 +1,9 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 15](phone/README.md) packages a Safari test for building an edited
+x2cui counter on the phone. It records each compiler stage and checks
+touch and submitted text. The physical iPhone test is pending.
+
 [Wave 14](ui/apple/README.md) ran the edited counter in Safari on a
 physical iPhone with both Memory64 and the converted program. It also
 packages the exported HTML in a SwiftUI app for Mac and iPhone.
