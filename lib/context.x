@@ -43,6 +43,9 @@ static int _same_identity(Var *a, Var *b) => a->u64 == b->u64;
 static void _accept_key(Var *key) { (void) key; }
 $map.entry_slots(ExportMemo, ExportEntry, Var, Var, key, _key_at, _value_at,
   _reinsert_error, _insert_error, "Context.export", "Context.export");
+
+#include "group-match.h"
+
 $map.grouped.rehashed.records(
   ExportEntry, _identity_hash, _record_hash, _remember_hash);
 $map.grouped.storage.family(

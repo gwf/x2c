@@ -84,6 +84,8 @@ static String *_string_int_key(MapStringInt m, unsigned index) {
   return &records[index].key;
 }
 
+#include "group-match.h"
+
 $grouped.finder(
   MapStringInt, Substr, struct MapStringIntRecord, find_substr,
   _string_int_key, _equal_substr, 0);
