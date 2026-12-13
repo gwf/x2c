@@ -87,6 +87,11 @@ meta static List _string_cases(
     node, child, _string_cases(child, indices, labels, site));
 }
 
+/* Return a known integer directly. This return belongs to the helper,
+   outside the program statements that its rewrite rules see. */
+meta static Code _string_case_return(int index) =>
+  Code.bound(%(return $($!int{ $index })));
+
 /* The helper shared by switches on `type` with the same `labels`, with
    external linkage when a public inline function holds the switch. */
 meta static Code _string_switch_helper(Type type, List labels) {
@@ -99,10 +104,12 @@ meta static Code _string_switch_helper(Type type, List labels) {
   Array tests = [];
   int index = 0;
   foreach (List label in labels)
-    tests.push($!{ if ($s == $label) return $(++index); });
+    tests.push($!{ if ($s == $label) $(_string_case_return(++index)) });
   x2c_place(
     %(unit-support $key),
-    $!Unit{ $declared $name($type $s) { @(tests.list_free()) return 0; } });
+    $!Unit{ $declared $name($type $s) {
+      @(tests.list_free()) $(_string_case_return(0))
+    } });
   Type callable = %((func ($type)) int);
   return $!($callable){ $name };
 }
