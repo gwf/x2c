@@ -9,6 +9,7 @@
 #include "rewrite.x"
 #include "grammar.x"
 #include "compiler-meta.x"
+#include "integer-ops.x"
 
 /* diagnostics
 
@@ -127,10 +128,13 @@ meta static Code _packed_update(
     // Shifts promote only the left operand. Other operations use the
     // width and signedness of the usual arithmetic conversions.
     int shift = op == <"<<"> || op == <">>">;
-    update = $!( $slot[0] = ($element) x2c_packed_integer_result(
-      $op, $slot[0], $rhs,
-      8 * ($shift ? sizeof($slot[0] + 0) : sizeof($slot[0] + $rhs)),
-      !$shift && ($element) 0 + ($operand) 0 - 1 > 0) );
+    update = $!(({
+      unsigned long long raw;
+      int bits = 8 * ($shift ? sizeof($slot[0] + 0) : sizeof($slot[0] + $rhs));
+      $integer.checked_step(raw, $op, $slot[0], $rhs, bits,
+        !$shift && ($element) 0 + ($operand) 0 - 1 > 0);
+      $slot[0] = ($element) raw;
+    }));
   }
   return $!(({
     Block array = (Block) $base;

@@ -59,18 +59,6 @@ typedef Block ArrayDbl;
 */
 typedef Block ArrayString;
 
-/** Computes the promoted integer result for a mixed packed array update.
-    Both arguments carry their original bits. The caller converts the
-    result to the element type only after the operation succeeds.
-*/
-inline unsigned long long x2c_packed_integer_result(
-  Symbol op, unsigned long long lhs, unsigned long long rhs, int bits,
-  int unsigned_value) {
-  unsigned long long raw;
-  $integer.checked_step(raw, op, lhs, rhs, bits, unsigned_value);
-  return raw;
-}
-
 $array.builtin(ArrayChar, char, tag: <arraychar>);
 $array.builtin(ArrayShort, short, tag: <arrayshort>);
 $array.builtin(ArrayInt, int, tag: <arrayint>);
