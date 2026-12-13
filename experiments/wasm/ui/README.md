@@ -35,7 +35,7 @@ For the optional browser checks, run
 `node site/tests/try-browser.mjs http://127.0.0.1:PORT/` with the printed
 port. Omit the package command for the console editor and Lisp alone.
 A normal site build omits the editor. The UI files add 7.57 MB to the
-119 MB tool directory. Selecting an example loads no compiler or SDK.
+[89 MB tool directory](../wave11.md). Selecting an example loads no compiler or SDK.
 
 ## What the browser builds
 

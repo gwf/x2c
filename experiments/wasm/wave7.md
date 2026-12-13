@@ -79,7 +79,7 @@ calls to `(square x)` with 500 interleaved unbound-name errors. Its
 linear memory stayed at the initial 64 MiB. This test repeats the same
 forms. Distinct forms and retained values can grow the heap.
 
-Use trusted input. The local build packages about 119 MB of tools.
+Use trusted input. The [current build](wave11.md) packages about 89 MB of tools.
 Review the browser distribution and third-party notices before any
 public deployment. This experiment changes no production compiler,
 runtime, package, release or CI files.

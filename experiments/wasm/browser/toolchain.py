@@ -37,9 +37,15 @@ def stage(work, site, meta):
             "--no-audit", "--no-fund", "--no-save", CLANG], cwd=work, check=True)
     tools = work / "node_modules/@yowasp/clang/gen"
     (site / "clang").mkdir(exist_ok=True)
-    assets = sorted(p for p in tools.iterdir() if p.suffix in (".wasm", ".tar", ".js"))
+    assets = sorted(site / "clang" / p.name for p in tools.iterdir()
+                    if p.suffix in (".wasm", ".tar", ".js"))
     for asset in assets:
-        shutil.copyfile(asset, site / "clang" / asset.name)
+        if asset.name == "llvm-resources.tar":
+            # YoWASP always opens this archive. Supply an empty tar because
+            # we provide the wasm64 headers and libraries in sysroot.gz.
+            asset.write_bytes(bytes(1024))
+        else:
+            shutil.copyfile(tools / asset.name, asset)
     for name in ("engine.mjs", "execute.mjs"):
         shutil.copyfile(HERE / name, site / name)
     if meta:

@@ -1,5 +1,8 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 11](wave11.md) removes the unused LLVM resource files from the
+browser toolchain and measures the transfer with Brotli enabled.
+
 [Wave 10](wave10.md) packages the x2cui helper once for all four graphical
 examples. The first **Run** can use it. **Run All** builds it from source.
 

@@ -69,7 +69,8 @@ for Memory64. [toolchain.py](toolchain.py) downloads the pinned
 the Wasm compiler and linker beside the page. It also packs the runtime,
 a subset of SDK headers and the standalone Emscripten libraries.
 The original Wave 5 directory totaled 122,436,924 bytes, including 104,399,981
-bytes for the YoWASP files. No binaries are checked in.
+bytes for the YoWASP files. [Wave 11](../wave11.md) reduced the YoWASP
+files to 74,766,445 bytes. No binaries are checked in.
 
 At run time [the controller](editor.js) starts a fresh x2c worker per
 translation. A second [worker](execute.mjs) reuses the compiler resources
