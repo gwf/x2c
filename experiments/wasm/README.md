@@ -1,5 +1,9 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 16](wave16.md) packages the runtime and x2cui interfaces with
+the browser compiler. For the edited phone counter in desktop Chromium,
+x2c linear memory fell from 265.5 to 144 MiB.
+
 [Wave 15](phone/README.md) packages a Safari test for building an edited
 x2cui counter on the phone. It records each compiler stage and checks
 touch and submitted text. The physical iPhone test is pending.

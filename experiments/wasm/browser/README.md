@@ -1,6 +1,7 @@
 # Run x2c programs in a browser
 
 For the opt-in site editor and stateful Lisp REPL, see [Wave 7](../wave7.md).
+The site build also prepares [unit interfaces](../wave16.md) with Node.
 For user-defined meta functions in a standalone playground, use the
 [Wave 6 build](meta.md).
 

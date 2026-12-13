@@ -1,4 +1,4 @@
-# Wave 15. Build a counter on an iPhone
+# Waves 15 and 16. Build a counter on an iPhone
 
 This experiment runs the x2c translator, project helper, Clang, LLD and
 the resulting app in the browser. The Mac serves the files and records
@@ -73,7 +73,20 @@ uses the complete URL printed in Terminal.
 node site/tests/phone-browser.mjs 'http://127.0.0.1:PORT/TOKEN/'
 ```
 
-## Local evidence
+## Wave 16 results on the Mac
+
+The updated kit includes the unit interfaces written by the Wasm compiler.
+In Chromium the translator check used 48 MiB of linear memory, down from
+184.38 MiB. The edited counter used 144 MiB, down from 265.50 MiB.
+The separate helper still used 64 MiB. The counter made 232 compiler
+queries, down from 3,575. The generated C and header matched Wave 15.
+
+On the phone, compare the numbers under **Wasm memory and build details**.
+If the interface archive is unavailable, x2c can still read the sources.
+That route used more memory and made the original 3,575 queries on the Mac.
+Physical iPhone results for these builds are still pending.
+
+## Wave 15 results on the Mac
 
 Chromium at 390 by 844 with touch emulation built both edited counters.
 It passed the tap, keyboard, stop, edit, diagnostic and reset checks.

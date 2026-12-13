@@ -13,7 +13,7 @@ try {
   const page = await browser.newPage();
   const requests = [];
   page.on("request", request => {
-    if (/compiler\.wasm|translate\.mjs|sysroot\.gz|\/clang\/|\/try\/ui\//.test(request.url()))
+    if (/compiler\.wasm|translate\.mjs|interfaces\.gz|sysroot\.gz|\/clang\/|\/try\/ui\//.test(request.url()))
       requests.push(request.url());
   });
   await page.goto(new URL("try/", process.argv[2]).href);
@@ -32,6 +32,7 @@ try {
   assert.ok(items.some(([, id]) => id === "magic/fields"));
   assert.deepEqual(requests, []);
   await action("go", /^Generated C/);
+  assert.ok(requests.some(url => url.endsWith("/try/interfaces.gz")));
   await action("compile", /^Ready to run.*Reused C/);
   await action("run", /^Exit 0.*Reused executable/);
   assert.equal(await output.textContent(), read(expected.get("magic/fields")));
@@ -156,7 +157,14 @@ try {
     await action("run", /^x2cui running.*Reused helper.*Compiler queries [1-9].*Compile.*Link/);
     await clickCounter("Count 9\n");
     const incremental = await generated();
+    const queries = async () => Number((await status.textContent()).match(/Compiler queries (\d+)/)[1]);
+    const replayed = await queries();
+    // Force a source walk for the same edit. Compare the C and header below.
+    const missing = "**/ui/interfaces.gz";
+    await page.route(missing, route => route.fulfill({status:404}));
     await action("all", /^x2cui running.*Built helper/);
+    await page.unroute(missing);
+    assert.ok(await queries() > replayed);
     assert.equal(downloads(), 1);
     await clickCounter("Count 9\n");
     assert.deepEqual(await generated(), incremental);

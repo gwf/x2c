@@ -33,7 +33,8 @@ def build_compiler(work, meta, stage_root=ROOT):
     sp.run([*compiler(stage_root), "-iquote", src,
             *units.values(), work / "runtime.a",
             "-sMODULARIZE", "-sEXPORT_ES6", "-sENVIRONMENT=worker", "-sINVOKE_RUN=0",
-            "-sALLOW_MEMORY_GROWTH", "-sINITIAL_MEMORY=128MB", "-sSTACK_SIZE=16MB",
+            "-sALLOW_MEMORY_GROWTH", "-sINITIAL_MEMORY=48MB", "-sMEMORY_GROWTH_LINEAR_STEP=8MB",
+            "-sSTACK_SIZE=16MB",
             "-sFORCE_FILESYSTEM", "-sEXPORTED_RUNTIME_METHODS=FS,ENV,callMain",
             "--embed-file", "x@/x", "-o", "compiler.mjs"], cwd=work, check=True)
 
@@ -53,6 +54,7 @@ def build(work, output, playground, meta, *, site=False):
             (output / "compiler.wasm").write_bytes(module)
             (output / "translate.mjs").write_text(loader + "\n" + worker)
             (output / "editor.js").write_text(editor)
+            sp.run(["node", HERE / "interfaces.mjs", output], check=True)
             return
         output = output / "index.html"
         examples.extend(["magic/runtime.x", "magic/macros.x", "magic/templates.x",

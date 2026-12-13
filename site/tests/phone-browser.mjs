@@ -54,12 +54,9 @@ try {
   await el("reset").click();
   assert.equal(await el("source").inputValue(), source);
   assert.equal(events.filter(([, event]) => event === "matched").length, 2);
+  for (const path of ["try/interfaces.gz", "try/ui/interfaces.gz"])
+    assert.ok(requests.some(req => req.url() === new URL(path, url).href));
   for (const req of requests) {
-    // The translator instantiates compiler.wasm through a local Blob URL.
-    if (new URL(req.url()).protocol === "blob:") {
-      assert.equal(new URL(req.url()).origin, url.origin);
-      continue;
-    }
     assert.ok(req.url().startsWith(url.href));
     if (req.method() === "GET") continue;
     assert.equal(req.url(), new URL("result", url).href);

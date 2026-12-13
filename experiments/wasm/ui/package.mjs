@@ -6,6 +6,7 @@ import {resolve, dirname, join} from 'node:path';
 import {gunzipSync, gzipSync} from 'node:zlib';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {application} from './export.mjs';
+import {packageInterfaces} from '../browser/interfaces.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../..');
@@ -49,10 +50,10 @@ async function buildHelper(site, pack) {
   globalThis.fetch = (url, ...args) => url.protocol === 'file:'
     ? Promise.resolve(new Response(read(url))) : fetch(url, ...args);
   try {
+    await packageInterfaces(site, true);
     let helper;
     const result = await translate({
       input, source:read(join(root, input)).toString(), ui:true,
-      bytes:read(join(site, 'compiler.wasm')),
       host:pathToFileURL(join(site, 'project.mjs')).href
     }, item => { helper = item; });
     if (result.error || !helper) throw Error(result.error || 'No x2cui project helper');

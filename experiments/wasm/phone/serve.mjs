@@ -22,6 +22,7 @@ function add(url, file) {
 for (const file of ['index.html','phone.mjs','worker.mjs','memory.mjs','counter.x','app.html'])
   add(file === 'index.html' ? '' : file, resolve(here, file));
 for (const file of ['compiler.wasm','translate.mjs','project.mjs','engine.mjs','execute.mjs','sysroot.gz',
+  'interfaces.gz','ui/interfaces.gz',
   'clang/bundle.js','clang/llvm-resources.tar','clang/llvm.core.wasm','clang/llvm.core2.wasm',
   'clang/llvm.core3.wasm','clang/llvm.core4.wasm','ui/toolchain.mjs','ui/host.mjs',
   'ui/notices.txt','ui/headers.gz','ui/libraries.gz','ui/helper.gz'])
