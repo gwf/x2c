@@ -365,6 +365,7 @@ int Job.decode_wait_status(int raw, int &?signal) {
     instead.
 */
 String Env.get(String name) {
+  if (!name) return NULL;
   const char *value = getenv(name);
   return value ? String.new(value) : NULL;
 }

@@ -551,6 +551,7 @@ static void process_jobs_wait_kill_and_clean_up(void) {
 
 static void process_env_reads_the_calling_process(void) {
   $test.scoped();
+  EXPECT_NULL(Env.get(""));
   String name = "X2C_TEST_ENVIRONMENT_VALUE";
   EXPECT_NULL(Env.get(name));
   setenv(name, "present", 1);

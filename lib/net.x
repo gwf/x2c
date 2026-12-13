@@ -72,7 +72,7 @@ Listener Listener.bind(String host, int port) {
   return listener;
 }
 
-/** Accepts a connection, or returns NULL after Listener.stop. Thread.stop
+/** Accepts a connection, or returns NULL after stop or close. Thread.stop
     transfers its cooperative cancellation cause, like a Channel wait.
     Raises: `<bad-arg>` for NULL, or `<io-fail>` on a native accept or poll
     failure. */
@@ -367,6 +367,7 @@ static int _stopped(Listener listener) {
 
 static void _drop_listener(void *ptr) {
   Listener listener = ptr;
+  listener.stop();
   if (listener.fd >= 0) close(listener.fd);
   listener.fd = -1;
 }

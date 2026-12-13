@@ -161,6 +161,7 @@ int Path.glob_match(Path pattern, Path path) =>
     Raises: `<io-fail>` when it exists and cannot be removed.
 */
 void Path.remove_file(Path path) {
+  if (!path) return;
   if (unlink(path) && errno != ENOENT)
     File.path_error("Path.remove_file", path, errno);
 }
@@ -182,6 +183,7 @@ void Path.move_to(Path source, Path target) {
     Raises: `<io-fail>` naming the first path that could not be removed.
 */
 void Path.remove_tree(Path path) {
+  if (!path) return;
   String failed = NULL;
   int failure = 0;
   _remove_tree(path, failed, failure);
@@ -212,7 +214,7 @@ void Path.copy_tree(Path source, Path target) {
 */
 Self Path.absolute(Self path) {
   char buffer[PATH_MAX];
-  if (realpath(path, buffer)) return String.new(buffer);
+  if (path && realpath(path, buffer)) return String.new(buffer);
   if (!path.startswith("/")) {
     if (!getcwd(buffer, sizeof(buffer)))
       File.path_error("Path.absolute", path, errno);
@@ -235,6 +237,7 @@ Self Path.absolute(Self path) {
     Raises: `<not-found>` or `<io-fail>`.
 */
 List Path.list_dir(Path path) {
+  if (!path) File.path_error("Path.list_dir", path, ENOENT);
   DIR *directory = opendir(path);
   if (!directory) File.path_error("Path.list_dir", path, errno);
   Array names = [], struct dirent *entry;
@@ -251,6 +254,7 @@ List Path.list_dir(Path path) {
     existing non-directory, or `<not-found>`.
 */
 void Path.make_dirs(Path p) {
+  if (!p) File.path_error("Path.make_dirs", p, ENOENT);
   if (p.is_dir()) return;
   Path parent = p.dirname();
   if (parent != p) parent.make_dirs();
@@ -374,6 +378,7 @@ static int _mode(Path p) {
 
 static struct stat _stat(String operation, String path) {
   struct stat info;
+  if (!path) File.path_error(operation, path, ENOENT);
   if (stat(path, &info)) File.path_error(operation, path, errno);
   return info;
 }
@@ -614,6 +619,7 @@ static void _copy_tree(Path source, Path target) {
 /* A directory opens for reading, and its first read would raise without the
    path. */
 static File _open(String operation, Path path, const char *mode) {
+  if (!path) File.path_error(operation, path, ENOENT);
   File file = fopen(path, mode);
   if (!file) File.path_error(operation, path, errno);
   struct stat info;

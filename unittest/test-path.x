@@ -177,6 +177,10 @@ static void path_failures_raise_with_details(void) {
   $test.scoped();
   Path root = Path.temp_dir(), missing = root.join("missing");
   int caught = 0;
+  try Path.list_dir("");
+  catch %(not-found (operation "Path.list_dir") *): caught++;
+  try Path.read_text("");
+  catch %(not-found (operation "Path.read_text") *): caught++;
   try missing.list_dir();
   catch %(not-found *detail): {
     caught++;
@@ -216,7 +220,7 @@ static void path_failures_raise_with_details(void) {
     EXPECT_STR_EQ(detail.assoc(<path>).string(), dir);
   }
   EXPECT_FALSE(target.exists());
-  EXPECT_INT_EQ(caught, 9);
+  EXPECT_INT_EQ(caught, 11);
   root.remove_tree();
 }
 

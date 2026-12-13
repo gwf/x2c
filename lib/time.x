@@ -474,11 +474,15 @@ static long long _floor_seconds(Time t) {
    the buffer grows until the output must be empty. */
 static String _strftime(struct tm fields, String pattern) {
   if (!pattern) return "";
-  for (size_t size = 64; size <= 64 * (size_t) (pattern.len() + 1);
+  char local[256];
+  size_t length = strftime(local, sizeof(local), pattern, &fields);
+  if (length) return String.new_len(local, length);
+  Block scratch = auto Block.new(1);
+  for (size_t size = 2 * sizeof(local); size <= 64 * (pattern.len() + 1UL);
        size *= 2) {
-    char bytes[size];
-    size_t length = strftime(bytes, size, pattern, &fields);
-    if (length) return String.new_len(bytes, length);
+    scratch.reserve(size);
+    length = strftime((char *) scratch.bytes, size, pattern, &fields);
+    if (length) return String.new_len((char *) scratch.bytes, length);
   }
   return "";
 }
