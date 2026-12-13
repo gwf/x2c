@@ -42,8 +42,15 @@ slices took 38.7 million CPU cycles with the new algorithm and 287.7 million
 with the previous one. These five-run medians include process startup and
 result checks.
 
+Translating a small program takes more work because the compiler reads
+larger Array and Map interfaces. On Arm64, only C files that implement
+grouped hash tables need the vector header for table lookups.
+
 ### Language and runtime
 
+- Compound assignments to numeric typed arrays and maps keep the right
+  operand's numeric type through the arithmetic. For example, multiplying
+  an `int` entry of `100` by `1.5` now stores `150`.
 - Libraries can declare region effects across translation units.
   `--strict-regions` makes lifetime findings errors.
   `Scope.open_arena()` opens a slab-backed region.
