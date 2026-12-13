@@ -153,14 +153,21 @@ cover:
 - a release inside a branch, which leaves the region open for the
   statements after that branch.
 
-The checker can miss the backing storage of typed collections and the
-borrowed captures of a closure when you use `Scope.move` on the handle.
-That operation moves only one allocation. Use the collection's `move_to`
-method where available and keep borrowed captures alive for every call.
+The checker can miss the backing storage of a typed collection when you
+use `Scope.move` on its handle. That call moves only one allocation.
+If `output` points to the caller's `Scope`, move a packed Array with
+`values.block().move_to(output)`. For a typed Map or Set, use
+`values.move_to(output)`. Keep any borrowed elements alive separately.
+
+Moving a closure with `Scope.move` leaves the cell for a reference capture
+such as `using &count` in its original region. The checker can miss that
+dependency. Keep the cell and all other borrowed captures alive for every
+call to the closure.
 
 The checker can also miss a replacement of an `auto` local through a
-reference parameter. Cleanup acts on the value in the local at scope exit,
-even when a helper wrote that value.
+reference parameter. If you declare `auto T h = acquire();` and a helper
+replaces `h` through `T &slot`, cleanup releases the replacement at block
+exit. A second local holding that same handle does not extend its lifetime.
 
 The checker visits statements in source order. A backward jump can
 carry a new cleanup owner to an earlier return without a diagnostic.
