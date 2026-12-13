@@ -5324,8 +5324,9 @@ formats. For a printf-family call, the format must be a literal the compiler
 reads. A computed format, such as a `const char *` variable or a name defined
 by an object macro, performs no conversion.
 
-A destination makes the same call if either side is `Var`, both types share
-one C type, or the receiver declares the converter. Method receivers and
+The destination must select the same converter. For example, an explicit
+converter to a typedef of `Var` can differ from the boxing operation a
+`Var` destination performs, even with the same C result type. Receivers and
 operator operands do not count as destinations here. Neither does a parameter
 with a qualifier the result lacks, as can happen with `const char *`.
 

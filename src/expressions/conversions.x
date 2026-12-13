@@ -8,9 +8,8 @@ static keyword loop $private.loop;
    performs draws a warning. */
 
 /** Reports `parsed` when it is the explicit converter call resolved last
-    and `target` converts its receiver on its own: either side is Var, the
-    types share one C type, or the receiver declares a converter to the
-    target. The call then changes nothing but the spelling. `context` is 0
+    and `target` performs the same conversion on its receiver. Sharing the
+    C type of the result does not select the same method. `context` is 0
     for a typed destination, 1 for an interpolation hole, which displays
     every value through `Var.str`, and 2 for a printf-family value, which
     the format converts when it is a Var.
@@ -158,7 +157,7 @@ static void _check_noted_converter(
   if (call != parsed) return;
   // A qualified target, such as `const char *`, is a different crossing.
   if (target.declared() != target.canonicalize() ||
-      c.sym.resolve_key(call.cadr()) != c.sym.resolve_key(target))
+      call.cadr().type().canonicalize() != target.canonicalize())
     return;
   List receiver = NULL;
   match (call) case %(expr ? $($called(?, %(?first *)))): receiver = first;
