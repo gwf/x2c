@@ -2,7 +2,7 @@
 
     Array and Map mutation uses typed helpers. Packed array updates preserve
     mixed numeric operands. Other participants use indexing members. Each
-    operand is evaluated once, in order. Getter resolution remains with admission.
+    operand is evaluated once, in order. Admission resolves the getter.
 */
 
 #pragma once

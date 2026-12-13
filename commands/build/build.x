@@ -475,7 +475,8 @@ static void _link_package(Build b, String package) {
         Diagnostics.driver_error(%"invalid source package receipt: $receipt");
     }
     if (record is <map> && record["package"] == name &&
-        record["source"] is <string> && record["x2c_version"] != Compiler.version())
+        record["source"] is <string> &&
+        record["x2c_version"] != Compiler.version())
       Diagnostics.driver_error(
         %"source package '$name' was built by another compiler; reinstall it");
   }

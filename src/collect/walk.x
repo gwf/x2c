@@ -556,7 +556,8 @@ module List _walk_cold(
   /* The symbol copy already contains the runtime declarations. Install
      their macro effects in the provider too, just as an explicit include
      would. Do not inherit macros from the including file. */
-  if (Path.is_x2c_source(canonical) && !Compiler.is_runtime_source(canonical)) {
+  if (Path.is_x2c_source(canonical) &&
+      !Compiler.is_runtime_source(canonical)) {
     String runtime = _canonical_path(%"$(x2c_get_root())/lib/x2c.x");
     if (visited[runtime] == 1)
       with (file.builtin_defs = 1) {
