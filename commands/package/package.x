@@ -51,10 +51,10 @@ static macro Stmt $report.install.bundle_version_missing(Expr $name) =>
   _error(%"bundle $($name) has no readable BUNDLE.json version");
 
 static macro Stmt $report.install.bundle_version_wrong(
-  Expr $name, Expr $built, Expr $current) =>
+  Expr $name, Expr $built, Expr $current, Expr $advice) =>
   _error(
     %"bundle $($name) was built for '$($built)', not '$(
-      $current)'; use --force");
+      $current)'; $($advice)");
 
 static macro Stmt $report.install.bundle_archive_missing(Expr $name) =>
   _error(%"bundle $($name) has no builds/lib$($name).a");
@@ -248,7 +248,7 @@ static void _install_package(Install &i, Resolution &pins, List parents) {
   _require_pins(
     i, pins, ProjectBuild.package_pins(staged), cons(name, parents));
   if (_installed_kind(staged) == "bundle")
-    _check_bundle(i.request, staged, name);
+    _check_bundle(i, staged, name, pins.locked);
   else {
     _build_source(staged, name, i.spec);
     _mark_source(i, staged, name);
@@ -302,13 +302,16 @@ static void _publish(String staged, String packages, String name) {
 
 // bundles and source packages
 
-static void _check_bundle(
-  PackageOptions request, String package, String name) {
+static void _check_bundle(Install &i, String package, String name, List locked) {
   String built = _marker_string(%"$package/BUNDLE.json", "x2c_version");
   String current = Compiler.version();
   if (!built) $report.install.bundle_version_missing(name);
-  if (built != current && !request.force)
-    $report.install.bundle_version_wrong(name, built, current);
+  if (built != current && !i.request.force) {
+    String advice = %"use a bundle built for '$current'";
+    if (_locked_row(locked, name, i.version))
+      advice = %"remove the $name bundle row from $(i.request.lock) and rebuild";
+    $report.install.bundle_version_wrong(name, built, current, advice);
+  }
   if (!Path.is_file(%"$package/builds/lib$name.a"))
     $report.install.bundle_archive_missing(name);
 }
