@@ -6,7 +6,6 @@ typedef struct Map * Map;
 
 #include "common.h"
 #include "iter.h"
-#include "group-match.h"
 #include "meta.h"
 #include "integer-ops.h"
 static String __33, __31;
@@ -58,11 +57,12 @@ static int f3_map____value_equal(Var * _17, Var * _18);
 
 static void f3_map____value_valid(Var * _19);
 
+#include "group-match.h"
 static inline unsigned f3_map____record_hash(struct MapRecord * _20);
 
 static inline void f3_map____remember_hash(struct MapRecord * _21, unsigned _22);
 
-struct __15406136289068180230{
+struct __16049636468870978994{
   unsigned deleted;
   unsigned * hashes;
 }
@@ -244,7 +244,7 @@ _Noreturn static void f3_map____reinsert_error(unsigned _1){
   {
     Var _286 = String_var(String_new("Map.reinsert"));
     {
-      static const X2CErrorSite _349 = {.file = "../../lib/map/map.x",.function = "f3_map____reinsert_error",.line = 68,.runtime = 1};
+      static const X2CErrorSite _349 = {.file = "../../lib/map/map.x",.function = "f3_map____reinsert_error",.line = 67,.runtime = 1};
       x2c_error_raise_n(& _349, 20800632064936, 2, Symbol_var(34096809266140), _286, Symbol_var(209381969202), unsigned_var(_1));
       __builtin_unreachable();
     }
@@ -257,7 +257,7 @@ _Noreturn static void f3_map____insert_error(unsigned _2){
   {
     Var _287 = String_var(String_new("Map.insert"));
     {
-      static const X2CErrorSite _350 = {.file = "../../lib/map/map.x",.function = "f3_map____insert_error",.line = 68,.runtime = 1};
+      static const X2CErrorSite _350 = {.file = "../../lib/map/map.x",.function = "f3_map____insert_error",.line = 67,.runtime = 1};
       x2c_error_raise_n(& _350, 20800632064936, 2, Symbol_var(34096809266140), _287, Symbol_var(209381969202), unsigned_var(_2));
       __builtin_unreachable();
     }
@@ -298,7 +298,7 @@ static int f3_map____value_equal(Var * _17, Var * _18){
 
 static void f3_map____value_valid(Var * _19){
   if(Var_is_void(_19[0])){
-    static const X2CErrorSite _351 = {.file = "../../lib/map/map.x",.function = "f3_map____value_valid",.line = 73,.runtime = 1};
+    static const X2CErrorSite _351 = {.file = "../../lib/map/map.x",.function = "f3_map____value_valid",.line = 72,.runtime = 1};
     x2c_error_raise_n(& _351, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map")), NULL))));
     __builtin_unreachable();
   }
@@ -334,7 +334,7 @@ static Bytes f3_map___Map_new_controls(Map _27, unsigned _28){
   (void) _27;
   unsigned _29 = __0(_28);
   size_t _30 =(size_t) _29 + sizeof(unsigned);
-  if(__1(_28)) _30 = _29 + sizeof(struct __15406136289068180230);
+  if(__1(_28)) _30 = _29 + sizeof(struct __16049636468870978994);
   else if(1) _30 +=(size_t) _28 * sizeof(unsigned);
   Bytes _31 = Bytes_new(_30);
   {
@@ -354,7 +354,7 @@ static Bytes f3_map___Map_new_controls(Map _27, unsigned _28){
       if(__1(_28)){
         Block _32 = Bytes_block(_31);
         (void) Block_scope(_32);
-        struct __15406136289068180230 * _33 =(void *) &((unsigned char *) _31)[_29];
+        struct __16049636468870978994 * _33 =(void *) &((unsigned char *) _31)[_29];
         _33 -> hashes = Scope_calloc_in(& _32 -> lifetime, _28, sizeof(unsigned));
       }
       Bytes _34 = _31;
@@ -375,7 +375,7 @@ static Bytes f3_map___Map_new_controls(Map _27, unsigned _28){
 }
 
 static inline unsigned * f3_map___Map_full_hashes(Map _35){
-  if(__1(_35 -> capacity)) return((struct __15406136289068180230 *) __2(_35)) -> hashes;
+  if(__1(_35 -> capacity)) return((struct __16049636468870978994 *) __2(_35)) -> hashes;
   return __2(_35) + 1;
 }
 
@@ -572,7 +572,7 @@ static Var * f3_map___Map_get_or_insert(Map _77, Var * _78, Var * _79, int * _80
       if(_77 -> used + _96 >=(unsigned long) _97 * 3 / 4){
         if(! _96 || _96 < _97 / 8){
           if(_97 > ~ 0u / 2){
-            static const X2CErrorSite _352 = {.file = "../../lib/map/map.x",.function = "f3_map___Map_get_or_insert",.line = 80,.runtime = 1};
+            static const X2CErrorSite _352 = {.file = "../../lib/map/map.x",.function = "f3_map___Map_get_or_insert",.line = 81,.runtime = 1};
             x2c_error_raise_n(& _352, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_97));
             __builtin_unreachable();
           }
@@ -767,7 +767,7 @@ Map Map_new_capacity(unsigned _162){
     if(1){
       Var _321 = String_var(String_join(NULL, cons(String_var(String_new("Map.new_capacity")), NULL)));
       {
-        static const X2CErrorSite _353 = {.file = "../../lib/map/map.x",.function = "Map_new_capacity",.line = 88,.runtime = 1};
+        static const X2CErrorSite _353 = {.file = "../../lib/map/map.x",.function = "Map_new_capacity",.line = 89,.runtime = 1};
         x2c_error_raise_n(& _353, 4372499598, 2, Symbol_var(34096809266140), _321, Symbol_var(209381969202), unsigned_var(_162));
         __builtin_unreachable();
       }
@@ -815,7 +815,7 @@ Var Map_setdefault(Map _178, Var _179, Var _180){
   if(! __34) __35();
   if((void *) _178 == 0)(void) f3_map____bad_arg(__33);
   if(f3_map____var_void(& _179)){
-    static const X2CErrorSite _354 = {.file = "../../lib/map/map.x",.function = "Map_setdefault",.line = 88,.runtime = 1};
+    static const X2CErrorSite _354 = {.file = "../../lib/map/map.x",.function = "Map_setdefault",.line = 89,.runtime = 1};
     x2c_error_raise_n(& _354, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("Map")));
     __builtin_unreachable();
   }
@@ -832,7 +832,7 @@ void Map_set(Map _185, Var _186, Var _187){
   if(! __34) __35();
   if((void *) _185 == 0)(void) f3_map____bad_arg(__33);
   if(f3_map____var_void(& _186) || f3_map____var_void(& _187)){
-    static const X2CErrorSite _355 = {.file = "../../lib/map/map.x",.function = "Map_set",.line = 88,.runtime = 1};
+    static const X2CErrorSite _355 = {.file = "../../lib/map/map.x",.function = "Map_set",.line = 89,.runtime = 1};
     x2c_error_raise_n(& _355, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("Map")));
     __builtin_unreachable();
   }
@@ -1027,7 +1027,7 @@ String Map_repr(Map _243){
 
 static int __7(Iter _245, Var * _246, Var * _247){
   Map _248 = Var_map(_245 -> obj);
-  unsigned _249 = Var_uint(Var_convert_at(_245 -> state, 3847013, ({ static const X2CErrorSite _356 = {.file = "../../lib/map/map.x",.function = "__7",.line = 104,.runtime = 1}; & _356; })));
+  unsigned _249 = Var_uint(Var_convert_at(_245 -> state, 3847013, ({ static const X2CErrorSite _356 = {.file = "../../lib/map/map.x",.function = "__7",.line = 105,.runtime = 1}; & _356; })));
   if(! Map_try_next(_248, &(_249), &((* _246)), &((* _247)))) return 0;
   _245 -> state = unsigned_var(_249);
   return 1;
@@ -1101,14 +1101,14 @@ Map Map_merge_with(Map map, Map other, Func combine){
 
 Var Map_updateindex(Map map, Var key, Symbol op, Var rhs){
   if(map == NULL){
-    static const X2CErrorSite _357 = {.file = "../../lib/map/map.x",.function = "Map_updateindex",.line = 138,.runtime = 1};
+    static const X2CErrorSite _357 = {.file = "../../lib/map/map.x",.function = "Map_updateindex",.line = 139,.runtime = 1};
     x2c_error_raise_n(& _357, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map.updateindex")), NULL))));
     __builtin_unreachable();
   }
   X2CVarNumericInfo info;
   int insert = Var_encoding_valid(rhs) && Var_numeric_info(Var_tag(rhs), &(info));
   if(Var_is_void(key) || Var_is_void(rhs)){
-    static const X2CErrorSite _358 = {.file = "../../lib/map/map.x",.function = "Map_updateindex",.line = 142,.runtime = 1};
+    static const X2CErrorSite _358 = {.file = "../../lib/map/map.x",.function = "Map_updateindex",.line = 143,.runtime = 1};
     x2c_error_raise_n(& _358, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map.updateindex")), NULL))));
     __builtin_unreachable();
   }
@@ -1122,7 +1122,7 @@ Var Map_updateindex(Map map, Var key, Symbol op, Var rhs){
   if(index < 0){
     Var _335 = String_var(String_join(NULL, cons(String_var(String_new("Map.updateindex")), NULL)));
     {
-      static const X2CErrorSite _359 = {.file = "../../lib/map/map.x",.function = "Map_updateindex",.line = 150,.runtime = 1};
+      static const X2CErrorSite _359 = {.file = "../../lib/map/map.x",.function = "Map_updateindex",.line = 151,.runtime = 1};
       x2c_error_raise_n(& _359, 4372499598, 2, Symbol_var(34096809266140), _335, Symbol_var(22898), key);
       __builtin_unreachable();
     }
@@ -1134,12 +1134,12 @@ Var Map_updateindex(Map map, Var key, Symbol op, Var rhs){
 
 Var Map_postfixindex(Map map, Var key, Symbol op){
   if(map == NULL){
-    static const X2CErrorSite _360 = {.file = "../../lib/map/map.x",.function = "Map_postfixindex",.line = 162,.runtime = 1};
+    static const X2CErrorSite _360 = {.file = "../../lib/map/map.x",.function = "Map_postfixindex",.line = 163,.runtime = 1};
     x2c_error_raise_n(& _360, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map.postfixindex")), NULL))));
     __builtin_unreachable();
   }
   if(Var_is_void(key)){
-    static const X2CErrorSite _361 = {.file = "../../lib/map/map.x",.function = "Map_postfixindex",.line = 163,.runtime = 1};
+    static const X2CErrorSite _361 = {.file = "../../lib/map/map.x",.function = "Map_postfixindex",.line = 164,.runtime = 1};
     x2c_error_raise_n(& _361, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map.postfixindex")), NULL))));
     __builtin_unreachable();
   }
@@ -1147,7 +1147,7 @@ Var Map_postfixindex(Map map, Var key, Symbol op){
   if(index < 0){
     Var _336 = String_var(String_join(NULL, cons(String_var(String_new("Map.postfixindex")), NULL)));
     {
-      static const X2CErrorSite _362 = {.file = "../../lib/map/map.x",.function = "Map_postfixindex",.line = 165,.runtime = 1};
+      static const X2CErrorSite _362 = {.file = "../../lib/map/map.x",.function = "Map_postfixindex",.line = 166,.runtime = 1};
       x2c_error_raise_n(& _362, 4372499598, 2, Symbol_var(34096809266140), _336, Symbol_var(22898), key);
       __builtin_unreachable();
     }
@@ -1282,7 +1282,7 @@ static int f3_map____capacity_valid(unsigned n){
 
 _Noreturn static void f3_map____bad_arg(String owner){
   {
-    static const X2CErrorSite _363 = {.file = "../../lib/map/map.x",.function = "f3_map____bad_arg",.line = 264,.runtime = 1};
+    static const X2CErrorSite _363 = {.file = "../../lib/map/map.x",.function = "f3_map____bad_arg",.line = 265,.runtime = 1};
     x2c_error_raise_n(& _363, 4372499598, 1, Symbol_var(34096809266140), String_var(owner));
     __builtin_unreachable();
   }
@@ -1303,7 +1303,7 @@ int x2c_typed_map_equal_keys(Var a, Var b){
 
 _Noreturn void x2c_typed_map_error(String owner){
   {
-    static const X2CErrorSite _364 = {.file = "../../lib/map/map.x",.function = "x2c_typed_map_error",.line = 418,.runtime = 1};
+    static const X2CErrorSite _364 = {.file = "../../lib/map/map.x",.function = "x2c_typed_map_error",.line = 425,.runtime = 1};
     x2c_error_raise_n(& _364, 4372499598, 1, Symbol_var(34096809266140), String_var(owner));
     __builtin_unreachable();
   }
@@ -1312,7 +1312,7 @@ _Noreturn void x2c_typed_map_error(String owner){
 
 _Noreturn void x2c_typed_map_bad_op(Symbol op){
   {
-    static const X2CErrorSite _365 = {.file = "../../lib/map/map.x",.function = "x2c_typed_map_bad_op",.line = 421,.runtime = 1};
+    static const X2CErrorSite _365 = {.file = "../../lib/map/map.x",.function = "x2c_typed_map_bad_op",.line = 428,.runtime = 1};
     x2c_error_raise_n(& _365, 136641504, 1, Symbol_var(992), Symbol_var(op));
     __builtin_unreachable();
   }

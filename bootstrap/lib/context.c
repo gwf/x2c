@@ -45,11 +45,12 @@ static Var * _key_at(ExportMemo _2, unsigned _3);
 
 static Var * _value_at(ExportMemo _5, unsigned _6);
 
+#include "group-match.h"
 static inline unsigned _record_hash(ExportEntry * _8);
 
 static inline void _remember_hash(ExportEntry * _9, unsigned _10);
 
-struct __16090113942110490255{
+struct __18182664041047202589{
   unsigned deleted;
   unsigned * hashes;
 }
@@ -306,7 +307,7 @@ static Bytes ExportMemo_new_controls(ExportMemo _15, unsigned _16){
   (void) _15;
   unsigned _17 = __0(_16);
   size_t _18 =(size_t) _17 + sizeof(unsigned);
-  if(__1(_16)) _18 = _17 + sizeof(struct __16090113942110490255);
+  if(__1(_16)) _18 = _17 + sizeof(struct __18182664041047202589);
   else if(0) _18 +=(size_t) _16 * sizeof(unsigned);
   Bytes _19 = Bytes_new(_18);
   {
@@ -326,7 +327,7 @@ static Bytes ExportMemo_new_controls(ExportMemo _15, unsigned _16){
       if(__1(_16)){
         Block _20 = Bytes_block(_19);
         (void) Block_scope(_20);
-        struct __16090113942110490255 * _21 =(void *) &((unsigned char *) _19)[_17];
+        struct __18182664041047202589 * _21 =(void *) &((unsigned char *) _19)[_17];
         _21 -> hashes = Scope_calloc_in(& _20 -> lifetime, _16, sizeof(unsigned));
       }
       Bytes _22 = _19;
@@ -347,7 +348,7 @@ static Bytes ExportMemo_new_controls(ExportMemo _15, unsigned _16){
 }
 
 static inline unsigned * ExportMemo_full_hashes(ExportMemo _23){
-  if(__1(_23 -> capacity)) return((struct __16090113942110490255 *) __2(_23)) -> hashes;
+  if(__1(_23 -> capacity)) return((struct __18182664041047202589 *) __2(_23)) -> hashes;
   return __2(_23) + 1;
 }
 
@@ -371,8 +372,6 @@ static ExportMemo ExportMemo_new_table(ExportMemo _25, unsigned _26){
   _27 -> used = 0;
   return _27;
 }
-
-unsigned x2c_map_group_match(const unsigned char *, unsigned char);
 
 static long ExportMemo_find_hashed(ExportMemo _124, Var * _125, unsigned _126){
   unsigned char * _127 = _124 -> hashes;
@@ -546,7 +545,7 @@ static Var * ExportMemo_get_or_insert(ExportMemo _65, Var * _66, Var * _67, int 
       if(_65 -> used + _84 >=(unsigned long) _85 * 3 / 4){
         if(! _84 || _84 < _85 / 8){
           if(_85 > ~ 0u / 2){
-            static const X2CErrorSite _197 = {.file = "../../lib/context.x",.function = "ExportMemo_get_or_insert",.line = 48,.runtime = 1};
+            static const X2CErrorSite _197 = {.file = "../../lib/context.x",.function = "ExportMemo_get_or_insert",.line = 51,.runtime = 1};
             x2c_error_raise_n(& _197, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_85));
             __builtin_unreachable();
           }
@@ -715,12 +714,12 @@ void Context_initialize(void);
 Var Context_export(Context c, Var value){
   if(! __24) Context_initialize();
   if(! c){
-    static const X2CErrorSite _198 = {.file = "../../lib/context.x",.function = "Context_export",.line = 90,.runtime = 1};
+    static const X2CErrorSite _198 = {.file = "../../lib/context.x",.function = "Context_export",.line = 93,.runtime = 1};
     x2c_error_raise_n(& _198, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.export")), NULL))));
     __builtin_unreachable();
   }
   if(current_context != c){
-    static const X2CErrorSite _199 = {.file = "../../lib/context.x",.function = "Context_export",.line = 91,.runtime = 1};
+    static const X2CErrorSite _199 = {.file = "../../lib/context.x",.function = "Context_export",.line = 94,.runtime = 1};
     x2c_error_raise_n(& _199, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.export")), NULL))));
     __builtin_unreachable();
   }
@@ -737,7 +736,7 @@ Var Context_export_scope(Scope source_scope, Pool pool, Var value){
 Var Context_export_into(Scope source_scope, Pool pool, Scope * dest_scope, Pool dest_pool, Var value){
   if(! __24) Context_initialize();
   if(! dest_scope ||(pool && ! dest_pool)){
-    static const X2CErrorSite _200 = {.file = "../../lib/context.x",.function = "Context_export_into",.line = 134,.runtime = 1};
+    static const X2CErrorSite _200 = {.file = "../../lib/context.x",.function = "Context_export_into",.line = 137,.runtime = 1};
     x2c_error_raise_n(& _200, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.export_into")), NULL))));
     __builtin_unreachable();
   }
@@ -766,7 +765,7 @@ Var Context_export_nested(Context c, Var value){
 Scope * Context_export_destination(Context c){
   if(! __24) Context_initialize();
   if(! c){
-    static const X2CErrorSite _201 = {.file = "../../lib/context.x",.function = "Context_export_destination",.line = 181,.runtime = 1};
+    static const X2CErrorSite _201 = {.file = "../../lib/context.x",.function = "Context_export_destination",.line = 184,.runtime = 1};
     x2c_error_raise_n(& _201, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.export_destination")), NULL))));
     __builtin_unreachable();
   }
@@ -792,7 +791,7 @@ void Context_move_block(Context c, Block block){
 int Context_owns(Context context, void * allocation){
   if(! __24) Context_initialize();
   if(! context){
-    static const X2CErrorSite _202 = {.file = "../../lib/context.x",.function = "Context_owns",.line = 219,.runtime = 1};
+    static const X2CErrorSite _202 = {.file = "../../lib/context.x",.function = "Context_owns",.line = 222,.runtime = 1};
     x2c_error_raise_n(& _202, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.owns")), NULL))));
     __builtin_unreachable();
   }
@@ -854,7 +853,7 @@ void Context_close(Context c){
   if(! __24) Context_initialize();
   if(! c) return;
   if(current_context != c){
-    static const X2CErrorSite _203 = {.file = "../../lib/context.x",.function = "Context_close",.line = 307,.runtime = 1};
+    static const X2CErrorSite _203 = {.file = "../../lib/context.x",.function = "Context_close",.line = 310,.runtime = 1};
     x2c_error_raise_n(& _203, 4477477457162, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Context.close")), NULL))));
     __builtin_unreachable();
   }
@@ -950,7 +949,7 @@ static Var _export_value(Context c, Var v){
   {
     Var _179 = String_var(String_join(NULL, cons(String_var(String_new("Context.export")), NULL)));
     {
-      static const X2CErrorSite _204 = {.file = "../../lib/context.x",.function = "_export_value",.line = 391,.runtime = 1};
+      static const X2CErrorSite _204 = {.file = "../../lib/context.x",.function = "_export_value",.line = 394,.runtime = 1};
       x2c_error_raise_n(& _204, 4477479911782, 2, Symbol_var(34096809266140), _179, Symbol_var(41038), Symbol_var(tag));
       __builtin_unreachable();
     }

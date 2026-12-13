@@ -43,11 +43,11 @@ typedef struct Scan{
 }
 Scan;
 
-static List __166, __164, __163, __161, __159, __156, __154, __153, __151, __149, __136, __135, __130, __92, __91, __90, __53, __52, __51;
+static List __166, __164, __163, __161, __159, __156, __154, __153, __151, __149, __136, __135, __130, __93, __92, __91, __53, __52, __51;
 
-static String __157, __147, __145, __144, __143, __142, __133, __131, __128, __126, __125, __124, __123, __122, __121, __120, __119, __117, __115, __114, __113, __112, __111, __110, __109, __108, __107, __106, __105, __104, __103, __102, __101, __100, __99, __98, __97, __96, __95, __94, __93, __88, __86, __84, __83, __82, __81, __80, __79, __78, __77, __76, __75, __74, __73, __72, __71, __70, __69, __68, __67, __66, __65, __64, __63, __62, __61, __60, __59, __58, __57, __56, __55, __54, __49, __47, __45, __44, __43, __42, __41, __40, __39, __38, __37, __36, __35, __34, __33;
+static String __157, __147, __145, __144, __143, __142, __133, __131, __128, __126, __125, __124, __123, __122, __121, __120, __119, __117, __115, __114, __113, __112, __111, __110, __109, __108, __107, __106, __105, __104, __103, __102, __101, __100, __99, __98, __97, __96, __95, __94, __89, __87, __85, __84, __83, __82, __81, __80, __79, __78, __77, __76, __75, __74, __73, __72, __71, __70, __69, __68, __67, __66, __65, __64, __63, __62, __61, __60, __59, __58, __57, __56, __55, __54, __49, __47, __45, __44, __43, __42, __41, __40, __39, __38, __37, __36, __35, __34, __33;
 
-static Var __165, __162, __160, __158, __155, __152, __150, __148, __146, __141, __140, __139, __138, __137, __134, __132, __129, __127, __118, __116, __89, __87, __85, __50, __48, __46;
+static Var __165, __162, __160, __158, __155, __152, __150, __148, __146, __141, __140, __139, __138, __137, __134, __132, __129, __127, __118, __116, __90, __88, __86, __50, __48, __46;
 
 static int __169 = 0;
 
@@ -343,34 +343,34 @@ __attribute__((constructor, noinline, cold)) static void __170(void){
   __80 = String_new("expand-cpp");
   __81 = String_new("source");
   __82 = String_new("\n");
-  __83 = String_new("\n");
-  __84 = String_new("/meta/project-");
-  __85 = String_var(__35);
-  __86 = String_new(".deps");
-  __87 = String_var(__86);
-  __88 = String_new(".failure");
-  __89 = String_var(__88);
-  __90 = cons(__89, NULL);
-  __91 = cons(__87, __90);
-  __92 = cons(__85, __91);
-  __93 = String_new("its unit did not translate: ");
-  __94 = String_new(".d");
-  __95 = String_new("search:absent");
-  __96 = String_new("-MD");
-  __97 = String_new("-MF");
-  __98 = String_new("-c");
-  __99 = String_new("-o");
-  __100 = String_new("x2c: error: cannot run \'");
-  __101 = String_new("\': ");
-  __102 = String_new("/group-");
-  __103 = String_new("/meta_group_");
-  __104 = String_new(".h");
-  __105 = String_new("/tables.c");
-  __106 = String_new("the helper did not link: ");
-  __107 = String_new("; ");
-  __108 = String_new("cannot read the helper's loop sources");
-  __109 = String_new("/meta-helper.o");
-  __110 = String_new("");
+  __83 = String_new("");
+  __84 = String_new("\n");
+  __85 = String_new("/meta/project-");
+  __86 = String_var(__35);
+  __87 = String_new(".deps");
+  __88 = String_var(__87);
+  __89 = String_new(".failure");
+  __90 = String_var(__89);
+  __91 = cons(__90, NULL);
+  __92 = cons(__88, __91);
+  __93 = cons(__86, __92);
+  __94 = String_new("its unit did not translate: ");
+  __95 = String_new(".d");
+  __96 = String_new("search:absent");
+  __97 = String_new("-MD");
+  __98 = String_new("-MF");
+  __99 = String_new("-c");
+  __100 = String_new("-o");
+  __101 = String_new("x2c: error: cannot run \'");
+  __102 = String_new("\': ");
+  __103 = String_new("/group-");
+  __104 = String_new("/meta_group_");
+  __105 = String_new(".h");
+  __106 = String_new("/tables.c");
+  __107 = String_new("the helper did not link: ");
+  __108 = String_new("; ");
+  __109 = String_new("cannot read the helper's loop sources");
+  __110 = String_new("/meta-helper.o");
   __111 = String_new("/etc/meta-helper.x");
   __112 = String_new("/etc/meta-queries.x");
   __113 = String_new("/meta-helper.x");
@@ -1201,7 +1201,7 @@ static String _identify(Helper * h, String stamp, String compiler){
   )), String_join(NULL, cons(String_var(List_repr(_digests((* h).deps))), cons(String_var(__82), NULL)))), String_join(NULL, cons(String_var(List_repr((* h).frontend -> request -> package_dirs)), cons(String_var(__82), NULL)))), String_join(NULL, cons(String_var(List_repr(List_sort(Iter_list(Map_keys((* h).packages, &(struct Iter){
     int_var(0)
   }
-  ))))), cons(String_var(__82), NULL)))), (String_truth(loop) ? String_sha256(loop) : ""));
+  ))))), cons(String_var(__82), NULL)))), (String_truth(loop) ? String_sha256(loop) : __83));
 }
 
 static String _directory(String root, String identity, Array owners){
@@ -1218,7 +1218,7 @@ static String _directory(String root, String identity, Array owners){
 
   }
   return({
-    Var _281 = String_var(root);  Var _282 = String_var(String_sha256(String_join(__83, Array_list(key))));  String_join(NULL, cons(_281, cons(String_var(__84), cons(_282, NULL))));
+    Var _281 = String_var(root);  Var _282 = String_var(String_sha256(String_join(__84, Array_list(key))));  String_join(NULL, cons(_281, cons(String_var(__85), cons(_282, NULL))));
   }
   );
 }
@@ -1230,7 +1230,7 @@ void Path_remove_file(Path);
 static void _clear(String base){
   {
     String suffix;
-    List _125 = __92;
+    List _125 = __93;
     List _126 = _125;
     Var _127;
     while(List_try_next(_125, &(_126), &(_127))){
@@ -1341,7 +1341,7 @@ static void _parse_source(Helper * h, Frontend f, String path, int index){
         }
         if(List_truth(entry) && ! x2c_var_equal_lane(List_assoc(entry, Symbol_var(227594)), Symbol_var(927167433253220))){
           String failure = Compiler_meta_diagnostic_line(entry);
-          Path_write_text(String_join(NULL, cons(String_var(_base(&((* h)), index)), cons(String_var(__88), NULL))), String_join(NULL, cons(String_var(__93), cons(String_var(failure), NULL))));
+          Path_write_text(String_join(NULL, cons(String_var(_base(&((* h)), index)), cons(String_var(__89), NULL))), String_join(NULL, cons(String_var(__94), cons(String_var(failure), NULL))));
         }
 
       }
@@ -1386,13 +1386,13 @@ static void _compile_groups(Helper * h, int count){
     {
       for(int index = 1;  index < count;  index ++){
         String base = _base(&((* h)), index);
-        if(! Path_is_file(String_join(NULL, cons(String_var(base), cons(String_var(__86), NULL))))) continue;
-        if(Path_is_file(String_join(NULL, cons(String_var(base), cons(String_var(__88), NULL))))){
-          Map_setindex(results, int_var(index), String_var(Path_read_text(String_join(NULL, cons(String_var(base), cons(String_var(__88), NULL))))));
+        if(! Path_is_file(String_join(NULL, cons(String_var(base), cons(String_var(__87), NULL))))) continue;
+        if(Path_is_file(String_join(NULL, cons(String_var(base), cons(String_var(__89), NULL))))){
+          Map_setindex(results, int_var(index), String_var(Path_read_text(String_join(NULL, cons(String_var(base), cons(String_var(__89), NULL))))));
           continue;
         }
         if(_group_clean(&((* h)), index)){
-          _add_depfile(String_join(NULL, cons(String_var(base), cons(String_var(__94), NULL))), (* h).deps);
+          _add_depfile(String_join(NULL, cons(String_var(base), cons(String_var(__95), NULL))), (* h).deps);
           continue;
         }
         Array_push(dirty, int_var(index));
@@ -1427,11 +1427,11 @@ static void _compile_groups(Helper * h, int count){
 
 static int _group_clean(Helper * h, int index){
   String base = _base(&((* h)), index);
-  if(! Map_len((* h).prev_deps) || ! Path_is_file(String_join(NULL, cons(String_var(base), cons(String_var(__34), NULL)))) || ! Path_is_file(String_join(NULL, cons(String_var(base), cons(String_var(__94), NULL))))) return 0;
+  if(! Map_len((* h).prev_deps) || ! Path_is_file(String_join(NULL, cons(String_var(base), cons(String_var(__34), NULL)))) || ! Path_is_file(String_join(NULL, cons(String_var(base), cons(String_var(__95), NULL))))) return 0;
   Var prev_c, prev_h;
   String cur_c = _digest(String_join(NULL, cons(String_var(base), cons(String_var(__35), NULL)))), cur_h = _digest(_header(&((* h)), index));
-  if(! String_truth(cur_c) || String_equal(cur_c, __95) || ! Map_try_get((* h).before_c, int_var(index), &(prev_c)) || ! x2c_var_equal_lane(String_var(cur_c), prev_c) || ! Map_try_get((* h).before_h, int_var(index), &(prev_h)) || ! x2c_var_equal_lane(String_var(cur_h), prev_h)) return 0;
-  List deps = translation_depfile_parse(Path_read_text(String_join(NULL, cons(String_var(base), cons(String_var(__94), NULL)))));
+  if(! String_truth(cur_c) || String_equal(cur_c, __96) || ! Map_try_get((* h).before_c, int_var(index), &(prev_c)) || ! x2c_var_equal_lane(String_var(cur_c), prev_c) || ! Map_try_get((* h).before_h, int_var(index), &(prev_h)) || ! x2c_var_equal_lane(String_var(cur_h), prev_h)) return 0;
+  List deps = translation_depfile_parse(Path_read_text(String_join(NULL, cons(String_var(base), cons(String_var(__95), NULL)))));
   if(! List_truth(deps)) return 0;
   {
     String dependency;
@@ -1456,7 +1456,7 @@ static List _compile_command(Helper * h, int index, String unit){
   String base = _base(&((* h)), index);
   Toolchain t =(* h).toolchain;
   return({
-    Var _299 = String_var(t -> cc);  List _300 = _cc_flags();  Var _301 = String_var((* h).directory);  Var _302 = String_var(Path_dirname(unit));  Var _303 = String_var((* h).include);  List _304 =(* h).flags;  Var _305 = String_var(String_join(NULL, cons(String_var(base), cons(String_var(__94), NULL))));  Var _306 = String_var(String_join(NULL, cons(String_var(base), cons(String_var(__35), NULL))));  Var _307 = String_var(String_join(NULL, cons(String_var(base), cons(String_var(__34), NULL))));  cons(_299, List_append(_300, cons(String_var(__57), cons(_301, cons(String_var(__57), cons(_302, cons(String_var(__57), cons(_303, List_append(_304, cons(String_var(__96), cons(String_var(__97), cons(_305, cons(String_var(__98), cons(_306, cons(String_var(__99), cons(_307, NULL))))))))))))))));
+    Var _299 = String_var(t -> cc);  List _300 = _cc_flags();  Var _301 = String_var((* h).directory);  Var _302 = String_var(Path_dirname(unit));  Var _303 = String_var((* h).include);  List _304 =(* h).flags;  Var _305 = String_var(String_join(NULL, cons(String_var(base), cons(String_var(__95), NULL))));  Var _306 = String_var(String_join(NULL, cons(String_var(base), cons(String_var(__35), NULL))));  Var _307 = String_var(String_join(NULL, cons(String_var(base), cons(String_var(__34), NULL))));  cons(_299, List_append(_300, cons(String_var(__57), cons(_301, cons(String_var(__57), cons(_302, cons(String_var(__57), cons(_303, List_append(_304, cons(String_var(__97), cons(String_var(__98), cons(_305, cons(String_var(__99), cons(_306, cons(String_var(__100), cons(_307, NULL))))))))))))))));
   }
   );
 }
@@ -1464,7 +1464,7 @@ static List _compile_command(Helper * h, int index, String unit){
 String Compiler_meta_cc_run(List, String);
 
 static String _compile(Helper * h, int index, String unit){
-  String depfile = String_join(NULL, cons(String_var(_base(&((* h)), index)), cons(String_var(__94), NULL)));
+  String depfile = String_join(NULL, cons(String_var(_base(&((* h)), index)), cons(String_var(__95), NULL)));
   if(Path_exists(depfile)) Path_remove_file(depfile);
   String failure = Compiler_meta_cc_run(_compile_command(&((* h)), index, unit), (* h).directory);
   return _finish_compile(&((* h)), index, failure);
@@ -1550,7 +1550,7 @@ Job List_job(List);
 Job Job_start(Job);
 
 static Job _start_compile(Helper * h, int index, String unit, String * failure){
-  String depfile = String_join(NULL, cons(String_var(_base(&((* h)), index)), cons(String_var(__94), NULL)));
+  String depfile = String_join(NULL, cons(String_var(_base(&((* h)), index)), cons(String_var(__95), NULL)));
   if(Path_exists(depfile)) Path_remove_file(depfile);
   List command = _compile_command(&((* h)), index, unit);
   Job job = Job_options(List_job(command), Map_update_n(Map_new(), 2, Symbol_var(1317305704), Symbol_var(6544469130), Symbol_var(1317285028), Symbol_var(6544469130)));
@@ -1589,7 +1589,7 @@ static Job _start_compile(Helper * h, int index, String unit, String * failure){
           {
             long error = Var_long_at(List_assoc(detail, Symbol_var(11703198)), ({ static const X2CErrorSite _392 = {.file = "../../src/meta-project.x",.function = "_start_compile",.line = 676}; & _392; }));
             String reason =({
-              Var _319 = String_var(Var_str(List_car(command)));  Var _320 = String_var(String_new(strerror((int) error)));  String_join(NULL, cons(String_var(__100), cons(_319, cons(String_var(__101), cons(_320, NULL)))));
+              Var _319 = String_var(Var_str(List_car(command)));  Var _320 = String_var(String_new(strerror((int) error)));  String_join(NULL, cons(String_var(__101), cons(_319, cons(String_var(__102), cons(_320, NULL)))));
             }
             );
             (* failure) = Compiler_meta_cc_failure(reason, (* h).directory);
@@ -1632,7 +1632,7 @@ static int _find_slot(GroupJob * slots, int count, Job target){
 }
 
 static String _finish_compile(Helper * h, int index, String failure){
-  String depfile = String_join(NULL, cons(String_var(_base(&((* h)), index)), cons(String_var(__94), NULL)));
+  String depfile = String_join(NULL, cons(String_var(_base(&((* h)), index)), cons(String_var(__95), NULL)));
   if(String_truth(failure) && ! Path_is_file(depfile))(* h).uncovered = 1;
   _add_depfile(depfile, (* h).deps);
   return failure;
@@ -1656,7 +1656,7 @@ static void _add_depfile(String path, Map deps){
 
 static void _record(Helper * h, int index, String failure){
   String base = _base(&((* h)), index);
-  if(! Path_is_file(String_join(NULL, cons(String_var(base), cons(String_var(__86), NULL))))) return;
+  if(! Path_is_file(String_join(NULL, cons(String_var(base), cons(String_var(__87), NULL))))) return;
   Array_push((* h).groups, int_var(index));
   if(String_truth(failure)) Array_push((* h).failures, List_var(cons(int_var(index), cons(String_var(failure), NULL))));
   else{
@@ -1669,14 +1669,14 @@ static void _record(Helper * h, int index, String failure){
 
 static String _base(Helper * h, int index){
   return({
-    Var _328 = String_var((* h).directory);  String_join(NULL, cons(_328, cons(String_var(__102), cons(String_var(int_str(index)), NULL))));
+    Var _328 = String_var((* h).directory);  String_join(NULL, cons(_328, cons(String_var(__103), cons(String_var(int_str(index)), NULL))));
   }
   );
 }
 
 static String _header(Helper * h, int index){
   return({
-    Var _329 = String_var((* h).directory);  String_join(NULL, cons(_329, cons(String_var(__103), cons(String_var(int_str(index)), cons(String_var(__104), NULL)))));
+    Var _329 = String_var((* h).directory);  String_join(NULL, cons(_329, cons(String_var(__104), cons(String_var(int_str(index)), cons(String_var(__105), NULL)))));
   }
   );
 }
@@ -1690,7 +1690,7 @@ static String _link(Helper * h, int count){
     (* h).uncovered = 1;
     return failure;
   }
-  String tables = String_join(NULL, cons(String_var((* h).directory), cons(String_var(__105), NULL))), table = _tables((* h).built, count);
+  String tables = String_join(NULL, cons(String_var((* h).directory), cons(String_var(__106), NULL))), table = _tables((* h).built, count);
   String helper = String_join(NULL, cons(String_var((* h).directory), cons(String_var(__37), NULL)));
   if(!(* h).changed && Path_is_file(tables) && String_equal(Path_read_text(tables), table) && Path_is_file(helper)) return NULL;
   Path_write_text(tables, table);
@@ -1714,14 +1714,14 @@ static String _link_failure(Helper * h, String failure){
     }
 
   }
-  Array_push(reasons, String_var(String_join(NULL, cons(String_var(__106), cons(String_var(failure), NULL)))));
-  return String_join(__107, Array_list_free(reasons));
+  Array_push(reasons, String_var(String_join(NULL, cons(String_var(__107), cons(String_var(failure), NULL)))));
+  return String_join(__108, Array_list_free(reasons));
 }
 
 static String _support(Helper * h, String * failure){
   String text = _loop_text();
   if(! String_truth(text)){
-    (* failure) = __108;
+    (* failure) = __109;
     return NULL;
   }
   String key = String_sha256(({
@@ -1732,7 +1732,7 @@ static String _support(Helper * h, String * failure){
     Var _335 = String_var(Compiler_cache_root());  String_join(NULL, cons(_335, cons(String_var(__36), cons(String_var(key), NULL))));
   }
   );
-  String object = String_join(NULL, cons(String_var(directory), cons(String_var(__109), NULL)));
+  String object = String_join(NULL, cons(String_var(directory), cons(String_var(__110), NULL)));
   if(Path_is_file(object)) return object;
   Path_make_dirs(directory);
   int lock = Path_lock_file(String_join(NULL, cons(String_var(directory), cons(String_var(__33), NULL))), 1);
@@ -1773,7 +1773,7 @@ static String _support(Helper * h, String * failure){
 }
 
 static String _loop_text(void){
-  String text = __110;
+  String text = __83;
   {
     String path;
     List _186 = _loop_sources();
@@ -1812,7 +1812,7 @@ static String _compile_support(Helper * h, String text, String directory, String
   Toolchain t =(* h).toolchain;
   String include =(* h).include, output = _temporary(object);
   String failure = Compiler_meta_cc_run(({
-    Var _347 = String_var(t -> cc);  List _348 = _cc_flags();  Var _349 = String_var(directory);  Var _350 = String_var(include);  Var _351 = String_var(String_join(NULL, cons(String_var(directory), cons(String_var(__121), NULL))));  cons(_347, List_append(_348, cons(String_var(__57), cons(_349, cons(String_var(__57), cons(_350, cons(String_var(__98), cons(_351, cons(String_var(__99), cons(String_var(output), NULL))))))))));
+    Var _347 = String_var(t -> cc);  List _348 = _cc_flags();  Var _349 = String_var(directory);  Var _350 = String_var(include);  Var _351 = String_var(String_join(NULL, cons(String_var(directory), cons(String_var(__121), NULL))));  cons(_347, List_append(_348, cons(String_var(__57), cons(_349, cons(String_var(__57), cons(_350, cons(String_var(__99), cons(_351, cons(String_var(__100), cons(String_var(output), NULL))))))))));
   }
   ), NULL);
   if(! String_truth(failure)) Path_move_to(output, object);
@@ -1888,7 +1888,7 @@ void Path_write_buffer(Path, Buffer);
 
 static List _write_manifest(Helper * h, String failure){
   List manifest =({
-    Var _358 = List_var(cons(__137, cons(List_var(Array_list((* h).groups)), NULL)));  Var _359 = List_var(cons(__138, cons(List_var(Array_list((* h).failures)), NULL)));  Var _360 = List_var(cons(__139, cons(String_truth(failure) ? String_var(failure) : String_var(__110), NULL)));  Var _361 = List_var(cons(__140, cons(List_var(_digests((* h).deps)), NULL)));  Var _362 = List_var(cons(__141, cons(int_var(!(* h).uncovered), NULL)));  cons(_358, cons(_359, cons(_360, cons(_361, cons(_362, NULL)))));
+    Var _358 = List_var(cons(__137, cons(List_var(Array_list((* h).groups)), NULL)));  Var _359 = List_var(cons(__138, cons(List_var(Array_list((* h).failures)), NULL)));  Var _360 = List_var(cons(__139, cons(String_truth(failure) ? String_var(failure) : String_var(__83), NULL)));  Var _361 = List_var(cons(__140, cons(List_var(_digests((* h).deps)), NULL)));  Var _362 = List_var(cons(__141, cons(int_var(!(* h).uncovered), NULL)));  cons(_358, cons(_359, cons(_360, cons(_361, cons(_362, NULL)))));
   }
   );
   Buffer out = Buffer_new(NULL);
@@ -2058,7 +2058,7 @@ int SourceView_exists(SourceView, String);
 
 static String _digest(String path){
   if(String_startswith(path, cons(String_var(__143), NULL))) path = String_getslice(path, 4, (-2147483647 - 1), 1);
-  if(! SourceView_exists(NULL, path)) return __95;
+  if(! SourceView_exists(NULL, path)) return __96;
   File input = fopen(path, "rb");
   {
     __31 _385 ={
