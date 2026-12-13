@@ -22,21 +22,21 @@ struct MapSubIntRecord{
 }
 ;
 
-Scope MapSubInt_scope(MapSubInt _138);
+Scope MapSubInt_scope(MapSubInt _144);
 
-void MapSubInt_move_to(MapSubInt _139, Scope * _140);
+void MapSubInt_move_to(MapSubInt _145, Scope * _146);
 
-Var MapSubInt_var(MapSubInt _141);
+Var MapSubInt_var(MapSubInt _147);
 
-MapSubInt Var_mapsubint(Var _142);
+MapSubInt Var_mapsubint(Var _148);
 
-Iter MapSubInt_iter(MapSubInt _163, Iter _164);
+Iter MapSubInt_iter(MapSubInt _169, Iter _170);
 
-Iter MapSubInt_keys(MapSubInt _165, Iter _166);
+Iter MapSubInt_keys(MapSubInt _171, Iter _172);
 
-Iter MapSubInt_enumerate(MapSubInt _167, Iter _168);
+Iter MapSubInt_enumerate(MapSubInt _173, Iter _174);
 
-void MapSubInt_cleanup(MapSubInt _143);
+void MapSubInt_cleanup(MapSubInt _149);
 
 MapSubInt MapSubInt_new(void);
 

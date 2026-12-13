@@ -54,77 +54,77 @@ struct MapIntIntRecord{
 }
 ;
 
-Scope MapIntInt_scope(MapIntInt _145);
+Scope MapIntInt_scope(MapIntInt _151);
 
-void MapIntInt_move_to(MapIntInt _146, Scope * _147);
+void MapIntInt_move_to(MapIntInt _152, Scope * _153);
 
-MapIntInt MapIntInt_new_capacity(unsigned _162);
+MapIntInt MapIntInt_new_capacity(unsigned _168);
 
 MapIntInt MapIntInt_new(void);
 
-unsigned MapIntInt_len(MapIntInt _165);
+unsigned MapIntInt_len(MapIntInt _171);
 
-int MapIntInt_try_get(MapIntInt _166, int _167, int * _168);
+int MapIntInt_try_get(MapIntInt _172, int _173, int * _174);
 
-int MapIntInt_get(MapIntInt _169, int _170);
+int MapIntInt_get(MapIntInt _175, int _176);
 
-int MapIntInt_getindex(MapIntInt _172, int _173);
+int MapIntInt_getindex(MapIntInt _178, int _179);
 
-int MapIntInt_getdefault(MapIntInt _174, int _175, int _176);
+int MapIntInt_getdefault(MapIntInt _180, int _181, int _182);
 
-int MapIntInt_setdefault(MapIntInt _178, int _179, int _180);
+int MapIntInt_setdefault(MapIntInt _184, int _185, int _186);
 
-int MapIntInt_contains(MapIntInt _183, int _184);
+int MapIntInt_contains(MapIntInt _189, int _190);
 
-void MapIntInt_set(MapIntInt _185, int _186, int _187);
+void MapIntInt_set(MapIntInt _191, int _192, int _193);
 
-int MapIntInt_setindex(MapIntInt _188, int _189, int _190);
+int MapIntInt_setindex(MapIntInt _194, int _195, int _196);
 
-int MapIntInt_try_del(MapIntInt _191, int _192, int * _193);
+int MapIntInt_try_del(MapIntInt _197, int _198, int * _199);
 
-int MapIntInt_del(MapIntInt _194, int _195);
+int MapIntInt_del(MapIntInt _200, int _201);
 
-MapIntInt MapIntInt_copy(MapIntInt _197);
+MapIntInt MapIntInt_copy(MapIntInt _203);
 
-MapIntInt MapIntInt_merge(MapIntInt _198, MapIntInt _199);
+MapIntInt MapIntInt_merge(MapIntInt _204, MapIntInt _205);
 
-int MapIntInt_try_next(MapIntInt _200, unsigned * _201, int * _202, int * _203);
+int MapIntInt_try_next(MapIntInt _206, unsigned * _207, int * _208, int * _209);
 
-int MapIntInt_truth(MapIntInt _204);
+int MapIntInt_truth(MapIntInt _210);
 
-int MapIntInt_equal(MapIntInt _205, MapIntInt _206);
+int MapIntInt_equal(MapIntInt _211, MapIntInt _212);
 
-int * MapIntInt__x2c_update_slot(MapIntInt _210, int _211, int * _212);
+int * MapIntInt__x2c_update_slot(MapIntInt _217, int _218, int * _219, Var * _220);
 
-int MapIntInt_updateindex(MapIntInt _225, int _226, Symbol _227, int _228);
+int MapIntInt_updateindex(MapIntInt _233, int _234, Symbol _235, int _236);
 
-int MapIntInt_postfixindex(MapIntInt _231, int _232, Symbol _233);
+int MapIntInt_postfixindex(MapIntInt _239, int _240, Symbol _241);
 
-int MapIntInt_compare(MapIntInt _271, MapIntInt _272);
+int MapIntInt_compare(MapIntInt _279, MapIntInt _280);
 
-Buffer MapIntInt_write_repr(MapIntInt _273, Buffer _274);
+Buffer MapIntInt_write_repr(MapIntInt _281, Buffer _282);
 
-Buffer MapIntInt_write_str(MapIntInt _275, Buffer _276);
+Buffer MapIntInt_write_str(MapIntInt _283, Buffer _284);
 
-String MapIntInt_str(MapIntInt _277);
+String MapIntInt_str(MapIntInt _285);
 
-String MapIntInt_repr(MapIntInt _279);
+String MapIntInt_repr(MapIntInt _287);
 
-Map MapIntInt_map(MapIntInt _281);
+Map MapIntInt_map(MapIntInt _289);
 
-Var MapIntInt_var(MapIntInt _297);
+Var MapIntInt_var(MapIntInt _305);
 
-MapIntInt Var_mapintint(Var _298);
+MapIntInt Var_mapintint(Var _306);
 
-Iter MapIntInt_iter(MapIntInt _319, Iter _320);
+Iter MapIntInt_iter(MapIntInt _327, Iter _328);
 
-Iter MapIntInt_keys(MapIntInt _321, Iter _322);
+Iter MapIntInt_keys(MapIntInt _329, Iter _330);
 
-Iter MapIntInt_enumerate(MapIntInt _323, Iter _324);
+Iter MapIntInt_enumerate(MapIntInt _331, Iter _332);
 
-void MapIntInt_cleanup(MapIntInt _299);
+void MapIntInt_cleanup(MapIntInt _307);
 
-MapIntInt Map_mapintint(Map _330);
+MapIntInt Map_mapintint(Map _338);
 
 struct MapLongDoubleRecord{
   long key;
@@ -132,77 +132,77 @@ struct MapLongDoubleRecord{
 }
 ;
 
-Scope MapLongDouble_scope(MapLongDouble _481);
+Scope MapLongDouble_scope(MapLongDouble _495);
 
-void MapLongDouble_move_to(MapLongDouble _482, Scope * _483);
+void MapLongDouble_move_to(MapLongDouble _496, Scope * _497);
 
-MapLongDouble MapLongDouble_new_capacity(unsigned _498);
+MapLongDouble MapLongDouble_new_capacity(unsigned _512);
 
 MapLongDouble MapLongDouble_new(void);
 
-unsigned MapLongDouble_len(MapLongDouble _501);
+unsigned MapLongDouble_len(MapLongDouble _515);
 
-int MapLongDouble_try_get(MapLongDouble _502, long _503, double * _504);
+int MapLongDouble_try_get(MapLongDouble _516, long _517, double * _518);
 
-double MapLongDouble_get(MapLongDouble _505, long _506);
+double MapLongDouble_get(MapLongDouble _519, long _520);
 
-double MapLongDouble_getindex(MapLongDouble _508, long _509);
+double MapLongDouble_getindex(MapLongDouble _522, long _523);
 
-double MapLongDouble_getdefault(MapLongDouble _510, long _511, double _512);
+double MapLongDouble_getdefault(MapLongDouble _524, long _525, double _526);
 
-double MapLongDouble_setdefault(MapLongDouble _514, long _515, double _516);
+double MapLongDouble_setdefault(MapLongDouble _528, long _529, double _530);
 
-int MapLongDouble_contains(MapLongDouble _519, long _520);
+int MapLongDouble_contains(MapLongDouble _533, long _534);
 
-void MapLongDouble_set(MapLongDouble _521, long _522, double _523);
+void MapLongDouble_set(MapLongDouble _535, long _536, double _537);
 
-double MapLongDouble_setindex(MapLongDouble _524, long _525, double _526);
+double MapLongDouble_setindex(MapLongDouble _538, long _539, double _540);
 
-int MapLongDouble_try_del(MapLongDouble _527, long _528, double * _529);
+int MapLongDouble_try_del(MapLongDouble _541, long _542, double * _543);
 
-double MapLongDouble_del(MapLongDouble _530, long _531);
+double MapLongDouble_del(MapLongDouble _544, long _545);
 
-MapLongDouble MapLongDouble_copy(MapLongDouble _533);
+MapLongDouble MapLongDouble_copy(MapLongDouble _547);
 
-MapLongDouble MapLongDouble_merge(MapLongDouble _534, MapLongDouble _535);
+MapLongDouble MapLongDouble_merge(MapLongDouble _548, MapLongDouble _549);
 
-int MapLongDouble_try_next(MapLongDouble _536, unsigned * _537, long * _538, double * _539);
+int MapLongDouble_try_next(MapLongDouble _550, unsigned * _551, long * _552, double * _553);
 
-int MapLongDouble_truth(MapLongDouble _540);
+int MapLongDouble_truth(MapLongDouble _554);
 
-int MapLongDouble_equal(MapLongDouble _541, MapLongDouble _542);
+int MapLongDouble_equal(MapLongDouble _555, MapLongDouble _556);
 
-double * MapLongDouble__x2c_update_slot(MapLongDouble _546, long _547, int * _548);
+double * MapLongDouble__x2c_update_slot(MapLongDouble _561, long _562, int * _563, Var * _564);
 
-double MapLongDouble_updateindex(MapLongDouble _561, long _562, Symbol _563, double _564);
+double MapLongDouble_updateindex(MapLongDouble _577, long _578, Symbol _579, double _580);
 
-double MapLongDouble_postfixindex(MapLongDouble _567, long _568, Symbol _569);
+double MapLongDouble_postfixindex(MapLongDouble _583, long _584, Symbol _585);
 
-int MapLongDouble_compare(MapLongDouble _607, MapLongDouble _608);
+int MapLongDouble_compare(MapLongDouble _623, MapLongDouble _624);
 
-Buffer MapLongDouble_write_repr(MapLongDouble _609, Buffer _610);
+Buffer MapLongDouble_write_repr(MapLongDouble _625, Buffer _626);
 
-Buffer MapLongDouble_write_str(MapLongDouble _611, Buffer _612);
+Buffer MapLongDouble_write_str(MapLongDouble _627, Buffer _628);
 
-String MapLongDouble_str(MapLongDouble _613);
+String MapLongDouble_str(MapLongDouble _629);
 
-String MapLongDouble_repr(MapLongDouble _615);
+String MapLongDouble_repr(MapLongDouble _631);
 
-Map MapLongDouble_map(MapLongDouble _617);
+Map MapLongDouble_map(MapLongDouble _633);
 
-Var MapLongDouble_var(MapLongDouble _633);
+Var MapLongDouble_var(MapLongDouble _649);
 
-MapLongDouble Var_maplongdouble(Var _634);
+MapLongDouble Var_maplongdouble(Var _650);
 
-Iter MapLongDouble_iter(MapLongDouble _655, Iter _656);
+Iter MapLongDouble_iter(MapLongDouble _671, Iter _672);
 
-Iter MapLongDouble_keys(MapLongDouble _657, Iter _658);
+Iter MapLongDouble_keys(MapLongDouble _673, Iter _674);
 
-Iter MapLongDouble_enumerate(MapLongDouble _659, Iter _660);
+Iter MapLongDouble_enumerate(MapLongDouble _675, Iter _676);
 
-void MapLongDouble_cleanup(MapLongDouble _635);
+void MapLongDouble_cleanup(MapLongDouble _651);
 
-MapLongDouble Map_maplongdouble(Map _666);
+MapLongDouble Map_maplongdouble(Map _682);
 
 struct MapStringStringRecord{
   String key;
@@ -210,75 +210,75 @@ struct MapStringStringRecord{
 }
 ;
 
-Scope MapStringString_scope(MapStringString _817);
+Scope MapStringString_scope(MapStringString _839);
 
-void MapStringString_move_to(MapStringString _818, Scope * _819);
+void MapStringString_move_to(MapStringString _840, Scope * _841);
 
-MapStringString MapStringString_new_capacity(unsigned _834);
+MapStringString MapStringString_new_capacity(unsigned _856);
 
 MapStringString MapStringString_new(void);
 
-unsigned MapStringString_len(MapStringString _837);
+unsigned MapStringString_len(MapStringString _859);
 
-int MapStringString_try_get(MapStringString _838, String _839, String * _840);
+int MapStringString_try_get(MapStringString _860, String _861, String * _862);
 
-String MapStringString_get(MapStringString _841, String _842);
+String MapStringString_get(MapStringString _863, String _864);
 
-String MapStringString_getindex(MapStringString _844, String _845);
+String MapStringString_getindex(MapStringString _866, String _867);
 
-String MapStringString_getdefault(MapStringString _846, String _847, String _848);
+String MapStringString_getdefault(MapStringString _868, String _869, String _870);
 
-String MapStringString_setdefault(MapStringString _850, String _851, String _852);
+String MapStringString_setdefault(MapStringString _872, String _873, String _874);
 
-int MapStringString_contains(MapStringString _855, String _856);
+int MapStringString_contains(MapStringString _877, String _878);
 
-void MapStringString_set(MapStringString _857, String _858, String _859);
+void MapStringString_set(MapStringString _879, String _880, String _881);
 
-String MapStringString_setindex(MapStringString _860, String _861, String _862);
+String MapStringString_setindex(MapStringString _882, String _883, String _884);
 
-int MapStringString_try_del(MapStringString _863, String _864, String * _865);
+int MapStringString_try_del(MapStringString _885, String _886, String * _887);
 
-String MapStringString_del(MapStringString _866, String _867);
+String MapStringString_del(MapStringString _888, String _889);
 
-MapStringString MapStringString_copy(MapStringString _869);
+MapStringString MapStringString_copy(MapStringString _891);
 
-MapStringString MapStringString_merge(MapStringString _870, MapStringString _871);
+MapStringString MapStringString_merge(MapStringString _892, MapStringString _893);
 
-int MapStringString_try_next(MapStringString _872, unsigned * _873, String * _874, String * _875);
+int MapStringString_try_next(MapStringString _894, unsigned * _895, String * _896, String * _897);
 
-int MapStringString_truth(MapStringString _876);
+int MapStringString_truth(MapStringString _898);
 
-int MapStringString_equal(MapStringString _877, MapStringString _878);
+int MapStringString_equal(MapStringString _899, MapStringString _900);
 
-String MapStringString_updateindex(MapStringString _892, String _893, Symbol _894, String _895);
+String MapStringString_updateindex(MapStringString _914, String _915, Symbol _916, String _917);
 
-String MapStringString_postfixindex(MapStringString _898, String _899, Symbol _900);
+String MapStringString_postfixindex(MapStringString _920, String _921, Symbol _922);
 
-int MapStringString_compare(MapStringString _938, MapStringString _939);
+int MapStringString_compare(MapStringString _960, MapStringString _961);
 
-Buffer MapStringString_write_repr(MapStringString _940, Buffer _941);
+Buffer MapStringString_write_repr(MapStringString _962, Buffer _963);
 
-Buffer MapStringString_write_str(MapStringString _942, Buffer _943);
+Buffer MapStringString_write_str(MapStringString _964, Buffer _965);
 
-String MapStringString_str(MapStringString _944);
+String MapStringString_str(MapStringString _966);
 
-String MapStringString_repr(MapStringString _946);
+String MapStringString_repr(MapStringString _968);
 
-Map MapStringString_map(MapStringString _948);
+Map MapStringString_map(MapStringString _970);
 
-Var MapStringString_var(MapStringString _964);
+Var MapStringString_var(MapStringString _986);
 
-MapStringString Var_mapstringstring(Var _965);
+MapStringString Var_mapstringstring(Var _987);
 
-Iter MapStringString_iter(MapStringString _986, Iter _987);
+Iter MapStringString_iter(MapStringString _1008, Iter _1009);
 
-Iter MapStringString_keys(MapStringString _988, Iter _989);
+Iter MapStringString_keys(MapStringString _1010, Iter _1011);
 
-Iter MapStringString_enumerate(MapStringString _990, Iter _991);
+Iter MapStringString_enumerate(MapStringString _1012, Iter _1013);
 
-void MapStringString_cleanup(MapStringString _966);
+void MapStringString_cleanup(MapStringString _988);
 
-MapStringString Map_mapstringstring(Map _997);
+MapStringString Map_mapstringstring(Map _1019);
 
 struct MapStringIntRecord{
   String key;
@@ -287,77 +287,77 @@ struct MapStringIntRecord{
 }
 ;
 
-Scope MapStringInt_scope(MapStringInt _1148);
+Scope MapStringInt_scope(MapStringInt _1176);
 
-void MapStringInt_move_to(MapStringInt _1149, Scope * _1150);
+void MapStringInt_move_to(MapStringInt _1177, Scope * _1178);
 
-MapStringInt MapStringInt_new_capacity(unsigned _1165);
+MapStringInt MapStringInt_new_capacity(unsigned _1193);
 
 MapStringInt MapStringInt_new(void);
 
-unsigned MapStringInt_len(MapStringInt _1168);
+unsigned MapStringInt_len(MapStringInt _1196);
 
-int MapStringInt_try_get(MapStringInt _1169, String _1170, int * _1171);
+int MapStringInt_try_get(MapStringInt _1197, String _1198, int * _1199);
 
-int MapStringInt_get(MapStringInt _1172, String _1173);
+int MapStringInt_get(MapStringInt _1200, String _1201);
 
-int MapStringInt_getindex(MapStringInt _1175, String _1176);
+int MapStringInt_getindex(MapStringInt _1203, String _1204);
 
-int MapStringInt_getdefault(MapStringInt _1177, String _1178, int _1179);
+int MapStringInt_getdefault(MapStringInt _1205, String _1206, int _1207);
 
-int MapStringInt_setdefault(MapStringInt _1181, String _1182, int _1183);
+int MapStringInt_setdefault(MapStringInt _1209, String _1210, int _1211);
 
-int MapStringInt_contains(MapStringInt _1186, String _1187);
+int MapStringInt_contains(MapStringInt _1214, String _1215);
 
-void MapStringInt_set(MapStringInt _1188, String _1189, int _1190);
+void MapStringInt_set(MapStringInt _1216, String _1217, int _1218);
 
-int MapStringInt_setindex(MapStringInt _1191, String _1192, int _1193);
+int MapStringInt_setindex(MapStringInt _1219, String _1220, int _1221);
 
-int MapStringInt_try_del(MapStringInt _1194, String _1195, int * _1196);
+int MapStringInt_try_del(MapStringInt _1222, String _1223, int * _1224);
 
-int MapStringInt_del(MapStringInt _1197, String _1198);
+int MapStringInt_del(MapStringInt _1225, String _1226);
 
-MapStringInt MapStringInt_copy(MapStringInt _1200);
+MapStringInt MapStringInt_copy(MapStringInt _1228);
 
-MapStringInt MapStringInt_merge(MapStringInt _1201, MapStringInt _1202);
+MapStringInt MapStringInt_merge(MapStringInt _1229, MapStringInt _1230);
 
-int MapStringInt_try_next(MapStringInt _1203, unsigned * _1204, String * _1205, int * _1206);
+int MapStringInt_try_next(MapStringInt _1231, unsigned * _1232, String * _1233, int * _1234);
 
-int MapStringInt_truth(MapStringInt _1207);
+int MapStringInt_truth(MapStringInt _1235);
 
-int MapStringInt_equal(MapStringInt _1208, MapStringInt _1209);
+int MapStringInt_equal(MapStringInt _1236, MapStringInt _1237);
 
-int * MapStringInt__x2c_update_slot(MapStringInt _1213, String _1214, int * _1215);
+int * MapStringInt__x2c_update_slot(MapStringInt _1242, String _1243, int * _1244, Var * _1245);
 
-int MapStringInt_updateindex(MapStringInt _1228, String _1229, Symbol _1230, int _1231);
+int MapStringInt_updateindex(MapStringInt _1258, String _1259, Symbol _1260, int _1261);
 
-int MapStringInt_postfixindex(MapStringInt _1234, String _1235, Symbol _1236);
+int MapStringInt_postfixindex(MapStringInt _1264, String _1265, Symbol _1266);
 
-int MapStringInt_compare(MapStringInt _1274, MapStringInt _1275);
+int MapStringInt_compare(MapStringInt _1304, MapStringInt _1305);
 
-Buffer MapStringInt_write_repr(MapStringInt _1276, Buffer _1277);
+Buffer MapStringInt_write_repr(MapStringInt _1306, Buffer _1307);
 
-Buffer MapStringInt_write_str(MapStringInt _1278, Buffer _1279);
+Buffer MapStringInt_write_str(MapStringInt _1308, Buffer _1309);
 
-String MapStringInt_str(MapStringInt _1280);
+String MapStringInt_str(MapStringInt _1310);
 
-String MapStringInt_repr(MapStringInt _1282);
+String MapStringInt_repr(MapStringInt _1312);
 
-Map MapStringInt_map(MapStringInt _1284);
+Map MapStringInt_map(MapStringInt _1314);
 
-Var MapStringInt_var(MapStringInt _1300);
+Var MapStringInt_var(MapStringInt _1330);
 
-MapStringInt Var_mapstringint(Var _1301);
+MapStringInt Var_mapstringint(Var _1331);
 
-Iter MapStringInt_iter(MapStringInt _1322, Iter _1323);
+Iter MapStringInt_iter(MapStringInt _1352, Iter _1353);
 
-Iter MapStringInt_keys(MapStringInt _1324, Iter _1325);
+Iter MapStringInt_keys(MapStringInt _1354, Iter _1355);
 
-Iter MapStringInt_enumerate(MapStringInt _1326, Iter _1327);
+Iter MapStringInt_enumerate(MapStringInt _1356, Iter _1357);
 
-void MapStringInt_cleanup(MapStringInt _1302);
+void MapStringInt_cleanup(MapStringInt _1332);
 
-MapStringInt Map_mapstringint(Map _1333);
+MapStringInt Map_mapstringint(Map _1363);
 
 int MapStringInt_add_substr(MapStringInt m, Substr key, int count);
 

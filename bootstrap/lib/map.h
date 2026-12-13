@@ -21,61 +21,61 @@ typedef struct Map{
 }
 * Map;
 
-Scope Map_scope(Map _149);
+Scope Map_scope(Map _155);
 
-void Map_move_to(Map _150, Scope * _151);
+void Map_move_to(Map _156, Scope * _157);
 
-Map Map_new_capacity(unsigned _162);
+Map Map_new_capacity(unsigned _168);
 
 Map Map_new(void);
 
-unsigned Map_len(Map _165);
+unsigned Map_len(Map _171);
 
-int Map_try_get(Map _166, Var _167, Var * _168);
+int Map_try_get(Map _172, Var _173, Var * _174);
 
-Var Map_get(Map _169, Var _170);
+Var Map_get(Map _175, Var _176);
 
-Var Map_getindex(Map _172, Var _173);
+Var Map_getindex(Map _178, Var _179);
 
-Var Map_getdefault(Map _174, Var _175, Var _176);
+Var Map_getdefault(Map _180, Var _181, Var _182);
 
-Var Map_setdefault(Map _178, Var _179, Var _180);
+Var Map_setdefault(Map _184, Var _185, Var _186);
 
-int Map_contains(Map _183, Var _184);
+int Map_contains(Map _189, Var _190);
 
-void Map_set(Map _185, Var _186, Var _187);
+void Map_set(Map _191, Var _192, Var _193);
 
-Var Map_setindex(Map _188, Var _189, Var _190);
+Var Map_setindex(Map _194, Var _195, Var _196);
 
-int Map_try_del(Map _191, Var _192, Var * _193);
+int Map_try_del(Map _197, Var _198, Var * _199);
 
-Var Map_del(Map _194, Var _195);
+Var Map_del(Map _200, Var _201);
 
-Map Map_copy(Map _197);
+Map Map_copy(Map _203);
 
-Map Map_merge(Map _198, Map _199);
+Map Map_merge(Map _204, Map _205);
 
-int Map_try_next(Map _200, unsigned * _201, Var * _202, Var * _203);
+int Map_try_next(Map _206, unsigned * _207, Var * _208, Var * _209);
 
-int Map_truth(Map _204);
+int Map_truth(Map _210);
 
-int Map_equal(Map _205, Map _206);
+int Map_equal(Map _211, Map _212);
 
-int Map_compare(Map _235, Map _236);
+int Map_compare(Map _241, Map _242);
 
-Buffer Map_write_repr(Map _237, Buffer _238);
+Buffer Map_write_repr(Map _243, Buffer _244);
 
-Buffer Map_write_str(Map _239, Buffer _240);
+Buffer Map_write_str(Map _245, Buffer _246);
 
-String Map_str(Map _241);
+String Map_str(Map _247);
 
-String Map_repr(Map _243);
+String Map_repr(Map _249);
 
-Iter Map_iter(Map _264, Iter _265);
+Iter Map_iter(Map _270, Iter _271);
 
-Iter Map_keys(Map _266, Iter _267);
+Iter Map_keys(Map _272, Iter _273);
 
-Iter Map_enumerate(Map _268, Iter _269);
+Iter Map_enumerate(Map _274, Iter _275);
 
 Map Map_merge_with(Map map, Map other, Func combine);
 

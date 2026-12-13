@@ -62,7 +62,7 @@ static inline unsigned f3_map____record_hash(struct MapRecord * _20);
 
 static inline void f3_map____remember_hash(struct MapRecord * _21, unsigned _22);
 
-struct __16049636468870978994{
+struct __14828286019533584374{
   unsigned deleted;
   unsigned * hashes;
 }
@@ -84,7 +84,7 @@ static void f3_map___Map_free_table(Map _36);
 
 static Map f3_map___Map_new_table(Map _37, unsigned _38);
 
-static long f3_map___Map_find_hashed(Map _136, Var * _137, unsigned _138);
+static long f3_map___Map_find_hashed(Map _142, Var * _143, unsigned _144);
 
 static long f3_map___Map_find_index(Map _41, Var * _42);
 
@@ -98,39 +98,41 @@ static __attribute__((noinline)) Var * f3_map___Map_grow_and_insert(Map _72, Var
 
 static Var * f3_map___Map_get_or_insert(Map _77, Var * _78, Var * _79, int * _80);
 
-static void f3_map___Map_set_entry(Map _98, Var * _99, Var * _100);
+static inline __attribute__((always_inline)) Var * f3_map___Map_get_or_initialize(Map _81, Var * _82, Var * _83, int * _84, Var * _85, Var(* _86)(Var));
 
-static int f3_map___Map_try_del_entry(Map _103, Var * _104, Var * _105);
+static void f3_map___Map_set_entry(Map _104, Var * _105, Var * _106);
 
-static int f3_map___Map_try_next_entry(Map _109, unsigned * _110, Var * _111, Var * _112);
+static int f3_map___Map_try_del_entry(Map _109, Var * _110, Var * _111);
 
-static void __5(Map _115, Map _116);
+static int f3_map___Map_try_next_entry(Map _115, unsigned * _116, Var * _117, Var * _118);
 
-static Map f3_map___Map_copy_entries(Map _120);
+static void __5(Map _121, Map _122);
 
-static Map f3_map___Map_merge_entries(Map _124, Map _125);
+static Map f3_map___Map_copy_entries(Map _126);
 
-static void f3_map___Map_clear_entries(Map _128);
+static Map f3_map___Map_merge_entries(Map _130, Map _131);
 
-static int f3_map___Map_has_entries(Map _129);
+static void f3_map___Map_clear_entries(Map _134);
 
-static int f3_map___Map_equal_entries(Map _130, Map _131);
+static int f3_map___Map_has_entries(Map _135);
+
+static int f3_map___Map_equal_entries(Map _136, Map _137);
 
 static int f3_map____var_void(Var * v);
 
-static int __6(const void * _207, const void * _208);
+static int __6(const void * _213, const void * _214);
 
-static int f3_map___Map_compare_entries(Map _212, Map _213);
+static int f3_map___Map_compare_entries(Map _218, Map _219);
 
-static Buffer f3_map___Map_write_entries(Map _225, Buffer _226, Symbol _227);
+static Buffer f3_map___Map_write_entries(Map _231, Buffer _232, Symbol _233);
 
-static int __7(Iter _245, Var * _246, Var * _247);
+static int __7(Iter _251, Var * _252, Var * _253);
 
-static int __8(Iter _250, Var * _251);
+static int __8(Iter _256, Var * _257);
 
-static int __9(Iter _254, Var * _255);
+static int __9(Iter _260, Var * _261);
 
-static int __10(Iter _258, Var * _259);
+static int __10(Iter _264, Var * _265);
 
 static int f3_map____capacity_valid(unsigned n);
 
@@ -141,74 +143,74 @@ static Var f3_map____box_var(Var value);
 static int f3_map____compare_var(Var a, Var b);
 
 typedef struct __11{
-  const void * _288;
+  const void * _294;
 }
 __11;
 
-static void __12(void * _290);
+static void __12(void * _296);
 
-static void __13(void * _294);
+static void __13(void * _300);
 
 typedef struct __14{
-  const void * _295;
+  const void * _301;
 }
 __14;
 
-static void __15(void * _297);
+static void __15(void * _303);
 
 typedef struct __16{
-  const void * _298;
+  const void * _304;
 }
 __16;
 
-static void __17(void * _300);
+static void __17(void * _306);
 
 typedef struct __18{
-  const void * _306;
-  const void * _307;
+  const void * _312;
+  const void * _313;
 }
 __18;
 
-static void __19(void * _309);
+static void __19(void * _315);
 
 typedef struct __20{
-  const void * _313;
-  const void * _314;
-  const void * _315;
+  const void * _319;
+  const void * _320;
+  const void * _321;
 }
 __20;
 
-static void __21(void * _317);
+static void __21(void * _323);
 
 typedef struct __22{
-  const void * _322;
+  const void * _328;
 }
 __22;
 
-static void __23(void * _324);
+static void __23(void * _330);
 
 typedef struct __24{
-  const void * _329;
+  const void * _335;
 }
 __24;
 
-static void __25(void * _331);
+static void __25(void * _337);
 
-static void __26(void * _337);
+static void __26(void * _343);
 
 typedef struct __27{
-  const void * _338;
+  const void * _344;
 }
 __27;
 
-static void __28(void * _340);
+static void __28(void * _346);
 
 typedef struct __29{
-  const void * _341;
+  const void * _347;
 }
 __29;
 
-static void __30(void * _343);
+static void __30(void * _349);
 
 #include "exception.h"
 
@@ -230,7 +232,7 @@ Var Macro_inserted(Var, int, int);
 
 static List _set_owner(Type type){
   return({
-    String _270 = Var_str(List_car(type));  cons(__32, Var_list_payload(Macro_inserted(String_var(_270), 1, 1)));
+    String _276 = Var_str(List_car(type));  cons(__32, Var_list_payload(Macro_inserted(String_var(_276), 1, 1)));
   }
   );
 }
@@ -242,10 +244,10 @@ static List _set_owner(Type type){
 
 _Noreturn static void f3_map____reinsert_error(unsigned _1){
   {
-    Var _286 = String_var(String_new("Map.reinsert"));
+    Var _292 = String_var(String_new("Map.reinsert"));
     {
-      static const X2CErrorSite _349 = {.file = "../../lib/map/map.x",.function = "f3_map____reinsert_error",.line = 67,.runtime = 1};
-      x2c_error_raise_n(& _349, 20800632064936, 2, Symbol_var(34096809266140), _286, Symbol_var(209381969202), unsigned_var(_1));
+      static const X2CErrorSite _355 = {.file = "../../lib/map/map.x",.function = "f3_map____reinsert_error",.line = 67,.runtime = 1};
+      x2c_error_raise_n(& _355, 20800632064936, 2, Symbol_var(34096809266140), _292, Symbol_var(209381969202), unsigned_var(_1));
       __builtin_unreachable();
     }
 
@@ -255,10 +257,10 @@ _Noreturn static void f3_map____reinsert_error(unsigned _1){
 
 _Noreturn static void f3_map____insert_error(unsigned _2){
   {
-    Var _287 = String_var(String_new("Map.insert"));
+    Var _293 = String_var(String_new("Map.insert"));
     {
-      static const X2CErrorSite _350 = {.file = "../../lib/map/map.x",.function = "f3_map____insert_error",.line = 67,.runtime = 1};
-      x2c_error_raise_n(& _350, 20800632064936, 2, Symbol_var(34096809266140), _287, Symbol_var(209381969202), unsigned_var(_2));
+      static const X2CErrorSite _356 = {.file = "../../lib/map/map.x",.function = "f3_map____insert_error",.line = 67,.runtime = 1};
+      x2c_error_raise_n(& _356, 20800632064936, 2, Symbol_var(34096809266140), _293, Symbol_var(209381969202), unsigned_var(_2));
       __builtin_unreachable();
     }
 
@@ -298,8 +300,8 @@ static int f3_map____value_equal(Var * _17, Var * _18){
 
 static void f3_map____value_valid(Var * _19){
   if(Var_is_void(_19[0])){
-    static const X2CErrorSite _351 = {.file = "../../lib/map/map.x",.function = "f3_map____value_valid",.line = 72,.runtime = 1};
-    x2c_error_raise_n(& _351, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map")), NULL))));
+    static const X2CErrorSite _357 = {.file = "../../lib/map/map.x",.function = "f3_map____value_valid",.line = 72,.runtime = 1};
+    x2c_error_raise_n(& _357, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map")), NULL))));
     __builtin_unreachable();
   }
 
@@ -334,48 +336,48 @@ static Bytes f3_map___Map_new_controls(Map _27, unsigned _28){
   (void) _27;
   unsigned _29 = __0(_28);
   size_t _30 =(size_t) _29 + sizeof(unsigned);
-  if(__1(_28)) _30 = _29 + sizeof(struct __16049636468870978994);
+  if(__1(_28)) _30 = _29 + sizeof(struct __14828286019533584374);
   else if(1) _30 +=(size_t) _28 * sizeof(unsigned);
   Bytes _31 = Bytes_new(_30);
   {
-    __11 _293 ={
+    __11 _299 ={
       0
     }
     ;
-    _293._288 =(const void *) & _31;
-    X2CCleanup _291 ={
-      .fn = __12, .env = & _293
+    _299._294 =(const void *) & _31;
+    X2CCleanup _297 ={
+      .fn = __12, .env = & _299
     }
     ;
-    x2c_cleanup_push(& _291);
+    x2c_cleanup_push(& _297);
     {
       _31 = Bytes_append(_31, 0, 1);
       memset(_31, 128, _29);
       if(__1(_28)){
         Block _32 = Bytes_block(_31);
         (void) Block_scope(_32);
-        struct __16049636468870978994 * _33 =(void *) &((unsigned char *) _31)[_29];
+        struct __14828286019533584374 * _33 =(void *) &((unsigned char *) _31)[_29];
         _33 -> hashes = Scope_calloc_in(& _32 -> lifetime, _28, sizeof(unsigned));
       }
       Bytes _34 = _31;
       _31 = NULL;
       {
-        Bytes _292 = _34;
+        Bytes _298 = _34;
         {
-          x2c_cleanup_leave(& _291);
-          return _292;
+          x2c_cleanup_leave(& _297);
+          return _298;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _291);
+    x2c_cleanup_leave(& _297);
   }
 
 }
 
 static inline unsigned * f3_map___Map_full_hashes(Map _35){
-  if(__1(_35 -> capacity)) return((struct __16049636468870978994 *) __2(_35)) -> hashes;
+  if(__1(_35 -> capacity)) return((struct __14828286019533584374 *) __2(_35)) -> hashes;
   return __2(_35) + 1;
 }
 
@@ -400,23 +402,23 @@ static Map f3_map___Map_new_table(Map _37, unsigned _38){
   return _39;
 }
 
-static long f3_map___Map_find_hashed(Map _136, Var * _137, unsigned _138){
-  unsigned char * _139 = _136 -> hashes;
-  struct MapRecord * _140 = _136 -> entries;
-  unsigned * _141 = 1 ? f3_map___Map_full_hashes(_136) : NULL;
-  unsigned _142 = _136 -> mask >> 4, _143 = _138 & _142;
-  unsigned char _144 = _138 >> 25;
-  for(unsigned _145 = 0;  _145 <= _142;  _145 ++){
-    unsigned _146 = _143 * 16;
-    unsigned _147 = x2c_map_group_match(_139 + _146, _144);
-    if(_147) __builtin_prefetch(_140 + _146, 0, 3);
-    while(_147){
-      unsigned _148 = _146 + __builtin_ctz(_147);
-      if((! 1 || _141[_148] == _138) && f3_map____key_equal(f3_map____record_key(_136, _148), _137)) return(long) _148;
-      _147 &= _147 - 1;
+static long f3_map___Map_find_hashed(Map _142, Var * _143, unsigned _144){
+  unsigned char * _145 = _142 -> hashes;
+  struct MapRecord * _146 = _142 -> entries;
+  unsigned * _147 = 1 ? f3_map___Map_full_hashes(_142) : NULL;
+  unsigned _148 = _142 -> mask >> 4, _149 = _144 & _148;
+  unsigned char _150 = _144 >> 25;
+  for(unsigned _151 = 0;  _151 <= _148;  _151 ++){
+    unsigned _152 = _149 * 16;
+    unsigned _153 = x2c_map_group_match(_145 + _152, _150);
+    if(_153) __builtin_prefetch(_146 + _152, 0, 3);
+    while(_153){
+      unsigned _154 = _152 + __builtin_ctz(_153);
+      if((! 1 || _147[_154] == _144) && f3_map____key_equal(f3_map____record_key(_142, _154), _143)) return(long) _154;
+      _153 &= _153 - 1;
     }
-    if(x2c_map_group_match(_139 + _146, 128)) return - 1;
-    _143 =(_143 + _145 + 1) & _142;
+    if(x2c_map_group_match(_145 + _152, 128)) return - 1;
+    _149 =(_149 + _151 + 1) & _148;
   }
   return - 1;
 }
@@ -464,44 +466,44 @@ static void __4(Map _60, unsigned _61){
   Scope _66 = Scope_owner(Bytes_block(_60 -> hashes));
   Bytes _67 = NULL;
   {
-    __16 _305 ={
+    __16 _311 ={
       0
     }
     ;
-    _305._298 =(const void *) & _67;
-    X2CCleanup _301 ={
-      .fn = __17, .env = & _305
+    _311._304 =(const void *) & _67;
+    X2CCleanup _307 ={
+      .fn = __17, .env = & _311
     }
     ;
-    x2c_cleanup_push(& _301);
+    x2c_cleanup_push(& _307);
     {
       Bytes _68 = NULL;
       {
-        __14 _304 ={
+        __14 _310 ={
           0
         }
         ;
-        _304._295 =(const void *) & _68;
-        X2CCleanup _302 ={
-          .fn = __15, .env = & _304
+        _310._301 =(const void *) & _68;
+        X2CCleanup _308 ={
+          .fn = __15, .env = & _310
         }
         ;
-        x2c_cleanup_push(& _302);
+        x2c_cleanup_push(& _308);
         {
           {
             Scope_push(& _66);
             {
-              X2CCleanup _303 ={
+              X2CCleanup _309 ={
                 .fn = __13, .env = 0
               }
               ;
-              x2c_cleanup_push(& _303);
+              x2c_cleanup_push(& _309);
               {
                 _67 = f3_map___Map_new_controls(_60, _61);
                 _68 = Bytes_new(sizeof(struct MapRecord));
                 _68 = Bytes_append(_68, 0, _61);
               }
-              x2c_cleanup_leave(& _303);
+              x2c_cleanup_leave(& _309);
             }
 
           }
@@ -528,11 +530,11 @@ static void __4(Map _60, unsigned _61){
           Bytes_free((Bytes) _62);
           Bytes_free((Bytes) _63);
         }
-        x2c_cleanup_leave(& _302);
+        x2c_cleanup_leave(& _308);
       }
 
     }
-    x2c_cleanup_leave(& _301);
+    x2c_cleanup_leave(& _307);
   }
 
 }
@@ -543,92 +545,100 @@ static __attribute__((noinline)) Var * f3_map___Map_grow_and_insert(Map _72, Var
 }
 
 static Var * f3_map___Map_get_or_insert(Map _77, Var * _78, Var * _79, int * _80){
+  return f3_map___Map_get_or_initialize(_77, _78, _79, _80, NULL, NULL);
+}
+
+static inline __attribute__((always_inline)) Var * f3_map___Map_get_or_initialize(Map _81, Var * _82, Var * _83, int * _84, Var * _85, Var(* _86)(Var)){
   retry :;
-  unsigned _81 = f3_map____key_hash(_78);
-  unsigned char _82 = _81 >> 25;
-  unsigned char * _83 = _77 -> hashes;
-  struct MapRecord * _84 = _77 -> entries;
-  unsigned * _85 = 1 ? f3_map___Map_full_hashes(_77) : NULL;
-  unsigned _86 = _77 -> mask >> 4, _87 = _81 & _86;
-  unsigned _88 = __3(_77 -> capacity), _89 = ~ 0u;
-  for(unsigned _90 = 0;  _90 <= _86;  _90 ++){
-    unsigned _91 = _87 * 16;
-    unsigned _92 = x2c_map_group_match(_83 + _91, _82) & _88;
-    if(_92) __builtin_prefetch(_84 + _91, 0, 3);
-    while(_92){
-      unsigned _93 = _91 + __builtin_ctz(_92);
-      if((! 1 || _85[_93] == _81) && f3_map____key_equal(f3_map____record_key(_77, _93), _78)){
-        * _80 = 0;
-        return f3_map____record_value(_77, _93);
+  unsigned _87 = f3_map____key_hash(_82);
+  unsigned char _88 = _87 >> 25;
+  unsigned char * _89 = _81 -> hashes;
+  struct MapRecord * _90 = _81 -> entries;
+  unsigned * _91 = 1 ? f3_map___Map_full_hashes(_81) : NULL;
+  unsigned _92 = _81 -> mask >> 4, _93 = _87 & _92;
+  unsigned _94 = __3(_81 -> capacity), _95 = ~ 0u;
+  for(unsigned _96 = 0;  _96 <= _92;  _96 ++){
+    unsigned _97 = _93 * 16;
+    unsigned _98 = x2c_map_group_match(_89 + _97, _88) & _94;
+    if(_98) __builtin_prefetch(_90 + _97, 0, 3);
+    while(_98){
+      unsigned _99 = _97 + __builtin_ctz(_98);
+      if((! 1 || _91[_99] == _87) && f3_map____key_equal(f3_map____record_key(_81, _99), _82)){
+        * _84 = 0;
+        return f3_map____record_value(_81, _99);
       }
-      _92 &= _92 - 1;
+      _98 &= _98 - 1;
     }
-    unsigned _94 = x2c_map_group_match(_83 + _91, 254) & _88;
-    if(_89 == ~ 0u && _94) _89 = _91 + __builtin_ctz(_94);
-    unsigned _95 = x2c_map_group_match(_83 + _91, 128) & _88;
-    if(_95){
-      (void) f3_map____value_valid(_79);
-      unsigned _96 = * __2(_77), _97 = _77 -> capacity;
-      if(_77 -> used + _96 >=(unsigned long) _97 * 3 / 4){
-        if(! _96 || _96 < _97 / 8){
-          if(_97 > ~ 0u / 2){
-            static const X2CErrorSite _352 = {.file = "../../lib/map/map.x",.function = "f3_map___Map_get_or_insert",.line = 81,.runtime = 1};
-            x2c_error_raise_n(& _352, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_97));
+    unsigned _100 = x2c_map_group_match(_89 + _97, 254) & _94;
+    if(_95 == ~ 0u && _100) _95 = _97 + __builtin_ctz(_100);
+    unsigned _101 = x2c_map_group_match(_89 + _97, 128) & _94;
+    if(_101){
+      if(_85){
+        * _83 = _86(* _85);
+        _85 = NULL;
+      }
+      (void) f3_map____value_valid(_83);
+      unsigned _102 = * __2(_81), _103 = _81 -> capacity;
+      if(_81 -> used + _102 >=(unsigned long) _103 * 3 / 4){
+        if(! _102 || _102 < _103 / 8){
+          if(_103 > ~ 0u / 2){
+            static const X2CErrorSite _358 = {.file = "../../lib/map/map.x",.function = "f3_map___Map_get_or_initialize",.line = 81,.runtime = 1};
+            x2c_error_raise_n(& _358, 1358596898646632, 1, Symbol_var(1265290), unsigned_var(_103));
             __builtin_unreachable();
           }
-          _97 *= 2;
+          _103 *= 2;
         }
-        if(1) return f3_map___Map_grow_and_insert(_77, _78, _79, _80, _97);
-        __4(_77, _97);
+        if(1) return f3_map___Map_grow_and_insert(_81, _82, _83, _84, _103);
+        __4(_81, _103);
         goto retry;
       }
-      if(_89 == ~ 0u) _89 = _91 + __builtin_ctz(_95);
-      if(_83[_89] == 254)(* __2(_77)) --;
-      _84[_89].key = * _78;
-      * f3_map____record_value(_77, _89) = * _79;
-      if(1) _85[_89] = _81;
-      else f3_map____remember_hash(& _84[_89], _81);
-      _83[_89] = _82;
-      _77 -> used ++;
-      * _80 = 1;
-      return f3_map____record_value(_77, _89);
+      if(_95 == ~ 0u) _95 = _97 + __builtin_ctz(_101);
+      if(_89[_95] == 254)(* __2(_81)) --;
+      _90[_95].key = * _82;
+      * f3_map____record_value(_81, _95) = * _83;
+      if(1) _91[_95] = _87;
+      else f3_map____remember_hash(& _90[_95], _87);
+      _89[_95] = _88;
+      _81 -> used ++;
+      * _84 = 1;
+      return f3_map____record_value(_81, _95);
     }
-    _87 =(_87 + _90 + 1) & _86;
+    _93 =(_93 + _96 + 1) & _92;
   }
-  (void) f3_map____insert_error(_77 -> capacity);
+  (void) f3_map____insert_error(_81 -> capacity);
 }
 
-static void f3_map___Map_set_entry(Map _98, Var * _99, Var * _100){
-  int _101;
-  Var * _102 = f3_map___Map_get_or_insert(_98, _99, _100, & _101);
-  if(! _101) * _102 = * _100;
+static void f3_map___Map_set_entry(Map _104, Var * _105, Var * _106){
+  int _107;
+  Var * _108 = f3_map___Map_get_or_insert(_104, _105, _106, & _107);
+  if(! _107) * _108 = * _106;
 }
 
-static int f3_map___Map_try_del_entry(Map _103, Var * _104, Var * _105){
-  if((void *) _103 == NULL || ! _105) return 0;
-  long _106 = f3_map___Map_find_index(_103, _104);
-  if(_106 < 0) return 0;
-  unsigned char * _107 = _103 -> hashes;
-  struct MapRecord * _108 = _103 -> entries;
-  * _105 = * f3_map____record_value(_103, (unsigned) _106);
-  _107[_106] = 254;
-  _108[_106] =(struct MapRecord){
+static int f3_map___Map_try_del_entry(Map _109, Var * _110, Var * _111){
+  if((void *) _109 == NULL || ! _111) return 0;
+  long _112 = f3_map___Map_find_index(_109, _110);
+  if(_112 < 0) return 0;
+  unsigned char * _113 = _109 -> hashes;
+  struct MapRecord * _114 = _109 -> entries;
+  * _111 = * f3_map____record_value(_109, (unsigned) _112);
+  _113[_112] = 254;
+  _114[_112] =(struct MapRecord){
     int_var(0)
   }
   ;
-  _103 -> used --;
-  (* __2(_103)) ++;
+  _109 -> used --;
+  (* __2(_109)) ++;
   return 1;
 }
 
-static int f3_map___Map_try_next_entry(Map _109, unsigned * _110, Var * _111, Var * _112){
-  if((void *) _109 == NULL || ! _110 || ! _111 || ! _112) return 0;
-  unsigned char * _113 = _109 -> hashes;
-  while(* _110 < _109 -> capacity){
-    unsigned _114 =(* _110) ++;
-    if(_113[_114] < 128){
-      * _111 = * f3_map____record_key(_109, _114);
-      * _112 = * f3_map____record_value(_109, _114);
+static int f3_map___Map_try_next_entry(Map _115, unsigned * _116, Var * _117, Var * _118){
+  if((void *) _115 == NULL || ! _116 || ! _117 || ! _118) return 0;
+  unsigned char * _119 = _115 -> hashes;
+  while(* _116 < _115 -> capacity){
+    unsigned _120 =(* _116) ++;
+    if(_119[_120] < 128){
+      * _117 = * f3_map____record_key(_115, _120);
+      * _118 = * f3_map____record_value(_115, _120);
       return 1;
     }
 
@@ -636,441 +646,441 @@ static int f3_map___Map_try_next_entry(Map _109, unsigned * _110, Var * _111, Va
   return 0;
 }
 
-static void __5(Map _115, Map _116){
-  unsigned _117 = 0;
-  Var _118;
-  Var _119;
-  while(f3_map___Map_try_next_entry(_116, & _117, & _118, & _119)) f3_map___Map_set_entry(_115, & _118, & _119);
+static void __5(Map _121, Map _122){
+  unsigned _123 = 0;
+  Var _124;
+  Var _125;
+  while(f3_map___Map_try_next_entry(_122, & _123, & _124, & _125)) f3_map___Map_set_entry(_121, & _124, & _125);
 }
 
-int Map_truth(Map _204);
+int Map_truth(Map _210);
 
-static Map f3_map___Map_copy_entries(Map _120){
-  unsigned _121 = 2;
-  if(Map_truth(_120)) while(_120 -> used >(unsigned long) _121 * 3 / 4) _121 *= 2;
-  Map _122 = f3_map___Map_new_table(_120, _121), _123 = 0;
+static Map f3_map___Map_copy_entries(Map _126){
+  unsigned _127 = 2;
+  if(Map_truth(_126)) while(_126 -> used >(unsigned long) _127 * 3 / 4) _127 *= 2;
+  Map _128 = f3_map___Map_new_table(_126, _127), _129 = 0;
   {
-    __18 _312 ={
+    __18 _318 ={
       0
     }
     ;
-    _312._306 =(const void *) & _123;
-    _312._307 =(const void *) & _122;
-    X2CCleanup _310 ={
-      .fn = __19, .env = & _312
+    _318._312 =(const void *) & _129;
+    _318._313 =(const void *) & _128;
+    X2CCleanup _316 ={
+      .fn = __19, .env = & _318
     }
     ;
-    x2c_cleanup_push(& _310);
+    x2c_cleanup_push(& _316);
     {
-      __5(_122, _120);
+      __5(_128, _126);
       {
-        Map _311 = _123 = _122;
+        Map _317 = _129 = _128;
         {
-          x2c_cleanup_leave(& _310);
-          return _311;
+          x2c_cleanup_leave(& _316);
+          return _317;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _310);
+    x2c_cleanup_leave(& _316);
   }
 
 }
 
-static Map f3_map___Map_merge_entries(Map _124, Map _125){
-  if(! Map_truth(_125)) return _124;
-  int _126 = 0;
-  if((void *) _124 == 0){
-    _124 = f3_map___Map_new_table(_124, 2);
-    _126 = 1;
+static Map f3_map___Map_merge_entries(Map _130, Map _131){
+  if(! Map_truth(_131)) return _130;
+  int _132 = 0;
+  if((void *) _130 == 0){
+    _130 = f3_map___Map_new_table(_130, 2);
+    _132 = 1;
   }
-  Map _127 = 0;
+  Map _133 = 0;
   {
-    __20 _320 ={
+    __20 _326 ={
       0
     }
     ;
-    _320._313 =(const void *) & _126;
-    _320._314 =(const void *) & _127;
-    _320._315 =(const void *) & _124;
-    X2CCleanup _318 ={
-      .fn = __21, .env = & _320
+    _326._319 =(const void *) & _132;
+    _326._320 =(const void *) & _133;
+    _326._321 =(const void *) & _130;
+    X2CCleanup _324 ={
+      .fn = __21, .env = & _326
     }
     ;
-    x2c_cleanup_push(& _318);
+    x2c_cleanup_push(& _324);
     {
-      __5(_124, _125);
+      __5(_130, _131);
       {
-        Map _319 = _127 = _124;
+        Map _325 = _133 = _130;
         {
-          x2c_cleanup_leave(& _318);
-          return _319;
+          x2c_cleanup_leave(& _324);
+          return _325;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _318);
+    x2c_cleanup_leave(& _324);
   }
 
 }
 
-static void f3_map___Map_clear_entries(Map _128){
-  if(! Map_truth(_128) || ! _128 -> used) return;
-  memset(_128 -> hashes, 128, __0(_128 -> capacity));
-  * __2(_128) = 0;
-  _128 -> used = 0;
+static void f3_map___Map_clear_entries(Map _134){
+  if(! Map_truth(_134) || ! _134 -> used) return;
+  memset(_134 -> hashes, 128, __0(_134 -> capacity));
+  * __2(_134) = 0;
+  _134 -> used = 0;
 }
 
-static int f3_map___Map_has_entries(Map _129){
-  return(void *) _129 != 0 && _129 -> used != 0;
+static int f3_map___Map_has_entries(Map _135){
+  return(void *) _135 != 0 && _135 -> used != 0;
 }
 
-static int f3_map___Map_equal_entries(Map _130, Map _131){
-  if((void *) _130 ==(void *) _131) return 1;
-  if((void *) _130 == 0 ||(void *) _131 == 0) return 0;
-  if(_130 -> used != _131 -> used) return 0;
-  unsigned _132 = 0;
-  Var _133;
-  Var _134, _135;
-  while(f3_map___Map_try_next_entry(_130, & _132, & _133, & _134)) if(! f3_map___Map_try_get_entry(_131, & _133, & _135) || ! f3_map____value_equal(& _134, & _135)) return 0;
+static int f3_map___Map_equal_entries(Map _136, Map _137){
+  if((void *) _136 ==(void *) _137) return 1;
+  if((void *) _136 == 0 ||(void *) _137 == 0) return 0;
+  if(_136 -> used != _137 -> used) return 0;
+  unsigned _138 = 0;
+  Var _139;
+  Var _140, _141;
+  while(f3_map___Map_try_next_entry(_136, & _138, & _139, & _140)) if(! f3_map___Map_try_get_entry(_137, & _139, & _141) || ! f3_map____value_equal(& _140, & _141)) return 0;
   return 1;
 }
 
-Scope Map_scope(Map _149){
-  if((void *) _149 == 0) return NULL;
-  if(! _149 -> scope){
-    _149 -> scope = Scope_new();
-    Scope_transfer(_149 -> scope, Scope_owner(_149));
+Scope Map_scope(Map _155){
+  if((void *) _155 == 0) return NULL;
+  if(! _155 -> scope){
+    _155 -> scope = Scope_new();
+    Scope_transfer(_155 -> scope, Scope_owner(_155));
   }
-  return _149 -> scope;
+  return _155 -> scope;
 }
 
-void Map_move_to(Map _150, Scope * _151){
-  if((void *) _150 == 0) return;
-  x2c_scope_check_move(_150, _151);
-  x2c_block_check_move(Bytes_block(_150 -> entries), _151);
-  Block_move_to(Bytes_block(_150 -> hashes), _151);
-  Block_move_to(Bytes_block(_150 -> entries), _151);
-  Scope_move(_150, _151);
-  Scope_transfer(_150 -> scope, * _151);
+void Map_move_to(Map _156, Scope * _157){
+  if((void *) _156 == 0) return;
+  x2c_scope_check_move(_156, _157);
+  x2c_block_check_move(Bytes_block(_156 -> entries), _157);
+  Block_move_to(Bytes_block(_156 -> hashes), _157);
+  Block_move_to(Bytes_block(_156 -> entries), _157);
+  Scope_move(_156, _157);
+  Scope_transfer(_156 -> scope, * _157);
 }
 
 static int f3_map____var_void(Var * v){
   return Var_is_void((* v));
 }
 
-Map Map_new_capacity(unsigned _162){
+Map Map_new_capacity(unsigned _168){
   if(! __34) __35();
-  if(! f3_map____capacity_valid(_162)){
+  if(! f3_map____capacity_valid(_168)){
     if(1){
-      Var _321 = String_var(String_join(NULL, cons(String_var(String_new("Map.new_capacity")), NULL)));
+      Var _327 = String_var(String_join(NULL, cons(String_var(String_new("Map.new_capacity")), NULL)));
       {
-        static const X2CErrorSite _353 = {.file = "../../lib/map/map.x",.function = "Map_new_capacity",.line = 89,.runtime = 1};
-        x2c_error_raise_n(& _353, 4372499598, 2, Symbol_var(34096809266140), _321, Symbol_var(209381969202), unsigned_var(_162));
+        static const X2CErrorSite _359 = {.file = "../../lib/map/map.x",.function = "Map_new_capacity",.line = 89,.runtime = 1};
+        x2c_error_raise_n(& _359, 4372499598, 2, Symbol_var(34096809266140), _327, Symbol_var(209381969202), unsigned_var(_168));
         __builtin_unreachable();
       }
 
     }
     (void) f3_map____bad_arg(__33);
   }
-  Map _163 = 0;
-  return f3_map___Map_new_table(_163, _162);
+  Map _169 = 0;
+  return f3_map___Map_new_table(_169, _168);
 }
 
 Map Map_new(void){
-  Map _164 = 0;
-  return f3_map___Map_new_table(_164, 2);
+  Map _170 = 0;
+  return f3_map___Map_new_table(_170, 2);
 }
 
-unsigned Map_len(Map _165){
-  return Map_truth(_165) ? _165 -> used : 0;
+unsigned Map_len(Map _171){
+  return Map_truth(_171) ? _171 -> used : 0;
 }
 
-int Map_try_get(Map _166, Var _167, Var * _168){
-  return f3_map___Map_try_get_entry(_166, & _167, _168);
+int Map_try_get(Map _172, Var _173, Var * _174){
+  return f3_map___Map_try_get_entry(_172, & _173, _174);
 }
 
-Var Map_get(Map _169, Var _170){
+Var Map_get(Map _175, Var _176){
   if(! __34) __35();
-  Var _171 =((void) 0, Void);
-  if(Map_try_get(_169, _170, &(_171))) return _171;
+  Var _177 =((void) 0, Void);
+  if(Map_try_get(_175, _176, &(_177))) return _177;
   if(1) return((void) 0, Void);
   (void) f3_map____bad_arg(__33);
   return((void) 0, Void);
 }
 
-Var Map_getindex(Map _172, Var _173){
+Var Map_getindex(Map _178, Var _179){
   if(! __34) __35();
-  return Map_get(_172, _173);
+  return Map_get(_178, _179);
 }
 
-Var Map_getdefault(Map _174, Var _175, Var _176){
-  Var _177;
-  return Map_try_get(_174, _175, &(_177)) ? _177 : _176;
+Var Map_getdefault(Map _180, Var _181, Var _182){
+  Var _183;
+  return Map_try_get(_180, _181, &(_183)) ? _183 : _182;
 }
 
-Var Map_setdefault(Map _178, Var _179, Var _180){
+Var Map_setdefault(Map _184, Var _185, Var _186){
   if(! __34) __35();
-  if((void *) _178 == 0)(void) f3_map____bad_arg(__33);
-  if(f3_map____var_void(& _179)){
-    static const X2CErrorSite _354 = {.file = "../../lib/map/map.x",.function = "Map_setdefault",.line = 89,.runtime = 1};
-    x2c_error_raise_n(& _354, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("Map")));
+  if((void *) _184 == 0)(void) f3_map____bad_arg(__33);
+  if(f3_map____var_void(& _185)){
+    static const X2CErrorSite _360 = {.file = "../../lib/map/map.x",.function = "Map_setdefault",.line = 89,.runtime = 1};
+    x2c_error_raise_n(& _360, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("Map")));
     __builtin_unreachable();
   }
-  int _181;
-  Var * _182 = f3_map___Map_get_or_insert(_178, & _179, & _180, & _181);
-  return _182[0];
+  int _187;
+  Var * _188 = f3_map___Map_get_or_insert(_184, & _185, & _186, & _187);
+  return _188[0];
 }
 
-int Map_contains(Map _183, Var _184){
-  return Map_truth(_183) && f3_map___Map_find_index(_183, & _184) >= 0;
+int Map_contains(Map _189, Var _190){
+  return Map_truth(_189) && f3_map___Map_find_index(_189, & _190) >= 0;
 }
 
-void Map_set(Map _185, Var _186, Var _187){
+void Map_set(Map _191, Var _192, Var _193){
   if(! __34) __35();
-  if((void *) _185 == 0)(void) f3_map____bad_arg(__33);
-  if(f3_map____var_void(& _186) || f3_map____var_void(& _187)){
-    static const X2CErrorSite _355 = {.file = "../../lib/map/map.x",.function = "Map_set",.line = 89,.runtime = 1};
-    x2c_error_raise_n(& _355, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("Map")));
+  if((void *) _191 == 0)(void) f3_map____bad_arg(__33);
+  if(f3_map____var_void(& _192) || f3_map____var_void(& _193)){
+    static const X2CErrorSite _361 = {.file = "../../lib/map/map.x",.function = "Map_set",.line = 89,.runtime = 1};
+    x2c_error_raise_n(& _361, 48270474208, 1, Symbol_var(34096809266140), String_var(String_new("Map")));
     __builtin_unreachable();
   }
-  f3_map___Map_set_entry(_185, & _186, & _187);
+  f3_map___Map_set_entry(_191, & _192, & _193);
 }
 
-Var Map_setindex(Map _188, Var _189, Var _190){
+Var Map_setindex(Map _194, Var _195, Var _196){
   if(! __34) __35();
-  Map_set(_188, _189, _190);
-  return _190;
+  Map_set(_194, _195, _196);
+  return _196;
 }
 
-int Map_try_del(Map _191, Var _192, Var * _193){
-  return f3_map___Map_try_del_entry(_191, & _192, _193);
+int Map_try_del(Map _197, Var _198, Var * _199){
+  return f3_map___Map_try_del_entry(_197, & _198, _199);
 }
 
-Var Map_del(Map _194, Var _195){
+Var Map_del(Map _200, Var _201){
   if(! __34) __35();
-  Var _196 =((void) 0, Void);
-  if(Map_try_del(_194, _195, &(_196))) return _196;
+  Var _202 =((void) 0, Void);
+  if(Map_try_del(_200, _201, &(_202))) return _202;
   if(1) return((void) 0, Void);
   (void) f3_map____bad_arg(__33);
 }
 
-Map Map_copy(Map _197){
-  return f3_map___Map_copy_entries(_197);
+Map Map_copy(Map _203){
+  return f3_map___Map_copy_entries(_203);
 }
 
-Map Map_merge(Map _198, Map _199){
-  return f3_map___Map_merge_entries(_198, _199);
+Map Map_merge(Map _204, Map _205){
+  return f3_map___Map_merge_entries(_204, _205);
 }
 
-int Map_try_next(Map _200, unsigned * _201, Var * _202, Var * _203){
-  return f3_map___Map_try_next_entry(_200, _201, _202, _203);
+int Map_try_next(Map _206, unsigned * _207, Var * _208, Var * _209){
+  return f3_map___Map_try_next_entry(_206, _207, _208, _209);
 }
 
-int Map_truth(Map _204){
-  return f3_map___Map_has_entries(_204);
+int Map_truth(Map _210){
+  return f3_map___Map_has_entries(_210);
 }
 
-int Map_equal(Map _205, Map _206){
-  return f3_map___Map_equal_entries(_205, _206);
+int Map_equal(Map _211, Map _212){
+  return f3_map___Map_equal_entries(_211, _212);
 }
 
-static int __6(const void * _207, const void * _208){
-  const struct MapRecord * _209 = _207, * _210 = _208;
-  int _211 = f3_map____compare_var(_209 -> key, _210 -> key);
-  return _211 ? _211 : f3_map____compare_var(_209 -> val, _210 -> val);
+static int __6(const void * _213, const void * _214){
+  const struct MapRecord * _215 = _213, * _216 = _214;
+  int _217 = f3_map____compare_var(_215 -> key, _216 -> key);
+  return _217 ? _217 : f3_map____compare_var(_215 -> val, _216 -> val);
 }
 
-static int f3_map___Map_compare_entries(Map _212, Map _213){
-  if((void *) _212 ==(void *) _213) return 0;
-  if(_212 == NULL) return - 1;
-  if(_213 == NULL) return 1;
-  unsigned _214 = _212 -> used, _215 = _213 -> used;
-  if(_214 != _215) return _214 < _215 ? - 1 : 1;
-  if(! _214) return 0;
-  Scope _216 = Scope_new();
-  const Scope _271 = _216;
+static int f3_map___Map_compare_entries(Map _218, Map _219){
+  if((void *) _218 ==(void *) _219) return 0;
+  if(_218 == NULL) return - 1;
+  if(_219 == NULL) return 1;
+  unsigned _220 = _218 -> used, _221 = _219 -> used;
+  if(_220 != _221) return _220 < _221 ? - 1 : 1;
+  if(! _220) return 0;
+  Scope _222 = Scope_new();
+  const Scope _277 = _222;
   {
-    __22 _328 ={
+    __22 _334 ={
       0
     }
     ;
-    _328._322 =(const void *) & _271;
-    X2CCleanup _325 ={
-      .fn = __23, .env = & _328
+    _334._328 =(const void *) & _277;
+    X2CCleanup _331 ={
+      .fn = __23, .env = & _334
     }
     ;
-    x2c_cleanup_push(& _325);
+    x2c_cleanup_push(& _331);
     {
-      struct MapRecord * _217 = Scope_malloc_in(& _216, _214 * sizeof(struct MapRecord));
-      struct MapRecord * _218 = Scope_malloc_in(& _216, _215 * sizeof(struct MapRecord));
-      unsigned _219 = 0, _220 = 0;
-      Var _221;
-      Var _222;
-      while(Map_try_next(_212, &(_219), &(_221), &(_222))) _217[_220 ++] =(struct MapRecord){
-        .key = _221, .val = _222
+      struct MapRecord * _223 = Scope_malloc_in(& _222, _220 * sizeof(struct MapRecord));
+      struct MapRecord * _224 = Scope_malloc_in(& _222, _221 * sizeof(struct MapRecord));
+      unsigned _225 = 0, _226 = 0;
+      Var _227;
+      Var _228;
+      while(Map_try_next(_218, &(_225), &(_227), &(_228))) _223[_226 ++] =(struct MapRecord){
+        .key = _227, .val = _228
       }
       ;
-      _219 = 0;
-      _220 = 0;
-      while(Map_try_next(_213, &(_219), &(_221), &(_222))) _218[_220 ++] =(struct MapRecord){
-        .key = _221, .val = _222
+      _225 = 0;
+      _226 = 0;
+      while(Map_try_next(_219, &(_225), &(_227), &(_228))) _224[_226 ++] =(struct MapRecord){
+        .key = _227, .val = _228
       }
       ;
-      qsort(_217, _214, sizeof(struct MapRecord), __6);
-      qsort(_218, _215, sizeof(struct MapRecord), __6);
-      for(unsigned _223 = 0;  _223 < _214;  _223 ++){
-        int _224 = __6(_217 + _223, _218 + _223);
-        if(_224){
-          int _326 = _224;
+      qsort(_223, _220, sizeof(struct MapRecord), __6);
+      qsort(_224, _221, sizeof(struct MapRecord), __6);
+      for(unsigned _229 = 0;  _229 < _220;  _229 ++){
+        int _230 = __6(_223 + _229, _224 + _229);
+        if(_230){
+          int _332 = _230;
           {
-            x2c_cleanup_leave(& _325);
-            return _326;
+            x2c_cleanup_leave(& _331);
+            return _332;
           }
 
         }
 
       }
       {
-        int _327 = 0;
+        int _333 = 0;
         {
-          x2c_cleanup_leave(& _325);
-          return _327;
-        }
-
-      }
-
-    }
-    x2c_cleanup_leave(& _325);
-  }
-
-}
-
-Buffer Var_write_repr(Var, Buffer);
-
-static Buffer f3_map___Map_write_entries(Map _225, Buffer _226, Symbol _227){
-  RenderPath _228;
-  if(! RenderPath_enter(&(_228), _225)) return Buffer_printf(_226, "<map: 0x%012lX>", (long) _225);
-  {
-    __24 _334 ={
-      0
-    }
-    ;
-    _334._329 =(const void *) & _228;
-    X2CCleanup _332 ={
-      .fn = __25, .env = & _334
-    }
-    ;
-    x2c_cleanup_push(& _332);
-    {
-      Buffer_write(_226, "{ ");
-      unsigned _229 = 0;
-      Var _230;
-      Var _231;
-      int _232 = 1;
-      while(Map_try_next(_225, &(_229), &(_230), &(_231))){
-        if(! _232) Buffer_write(_226, ", ");
-        Var _233 = f3_map____box_var(_230), _234 = f3_map____box_var(_231);
-        if(_227 == 40228){
-          Var_write_str(_233, _226);
-          Buffer_write(_226, ": ");
-          Var_write_str(_234, _226);
-        }
-        else{
-          Var_write_repr(_233, _226);
-          Buffer_write(_226, ": ");
-          Var_write_repr(_234, _226);
-        }
-        _232 = 0;
-      }
-      {
-        Buffer _333 = Buffer_write(_226, " }");
-        {
-          x2c_cleanup_leave(& _332);
+          x2c_cleanup_leave(& _331);
           return _333;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _332);
+    x2c_cleanup_leave(& _331);
   }
 
 }
 
-int Map_compare(Map _235, Map _236){
-  return f3_map___Map_compare_entries(_235, _236);
+Buffer Var_write_repr(Var, Buffer);
+
+static Buffer f3_map___Map_write_entries(Map _231, Buffer _232, Symbol _233){
+  RenderPath _234;
+  if(! RenderPath_enter(&(_234), _231)) return Buffer_printf(_232, "<map: 0x%012lX>", (long) _231);
+  {
+    __24 _340 ={
+      0
+    }
+    ;
+    _340._335 =(const void *) & _234;
+    X2CCleanup _338 ={
+      .fn = __25, .env = & _340
+    }
+    ;
+    x2c_cleanup_push(& _338);
+    {
+      Buffer_write(_232, "{ ");
+      unsigned _235 = 0;
+      Var _236;
+      Var _237;
+      int _238 = 1;
+      while(Map_try_next(_231, &(_235), &(_236), &(_237))){
+        if(! _238) Buffer_write(_232, ", ");
+        Var _239 = f3_map____box_var(_236), _240 = f3_map____box_var(_237);
+        if(_233 == 40228){
+          Var_write_str(_239, _232);
+          Buffer_write(_232, ": ");
+          Var_write_str(_240, _232);
+        }
+        else{
+          Var_write_repr(_239, _232);
+          Buffer_write(_232, ": ");
+          Var_write_repr(_240, _232);
+        }
+        _238 = 0;
+      }
+      {
+        Buffer _339 = Buffer_write(_232, " }");
+        {
+          x2c_cleanup_leave(& _338);
+          return _339;
+        }
+
+      }
+
+    }
+    x2c_cleanup_leave(& _338);
+  }
+
 }
 
-Buffer Map_write_repr(Map _237, Buffer _238){
-  return f3_map___Map_write_entries(_237, _238, 1190948);
+int Map_compare(Map _241, Map _242){
+  return f3_map___Map_compare_entries(_241, _242);
 }
 
-Buffer Map_write_str(Map _239, Buffer _240){
-  if(! Map_truth(_239)) return Buffer_write(_240, "{ }");
-  return f3_map___Map_write_entries(_239, _240, 40228);
+Buffer Map_write_repr(Map _243, Buffer _244){
+  return f3_map___Map_write_entries(_243, _244, 1190948);
 }
 
-String Map_str(Map _241){
-  Buffer _242 = Buffer_new(NULL);
-  Map_write_str(_241, _242);
-  return Buffer_str_free(_242);
+Buffer Map_write_str(Map _245, Buffer _246){
+  if(! Map_truth(_245)) return Buffer_write(_246, "{ }");
+  return f3_map___Map_write_entries(_245, _246, 40228);
 }
 
-String Map_repr(Map _243){
-  Buffer _244 = Buffer_new(NULL);
-  Map_write_repr(_243, _244);
-  return Buffer_str_free(_244);
+String Map_str(Map _247){
+  Buffer _248 = Buffer_new(NULL);
+  Map_write_str(_247, _248);
+  return Buffer_str_free(_248);
 }
 
-static int __7(Iter _245, Var * _246, Var * _247){
-  Map _248 = Var_map(_245 -> obj);
-  unsigned _249 = Var_uint(Var_convert_at(_245 -> state, 3847013, ({ static const X2CErrorSite _356 = {.file = "../../lib/map/map.x",.function = "__7",.line = 105,.runtime = 1}; & _356; })));
-  if(! Map_try_next(_248, &(_249), &((* _246)), &((* _247)))) return 0;
-  _245 -> state = unsigned_var(_249);
+String Map_repr(Map _249){
+  Buffer _250 = Buffer_new(NULL);
+  Map_write_repr(_249, _250);
+  return Buffer_str_free(_250);
+}
+
+static int __7(Iter _251, Var * _252, Var * _253){
+  Map _254 = Var_map(_251 -> obj);
+  unsigned _255 = Var_uint(Var_convert_at(_251 -> state, 3847013, ({ static const X2CErrorSite _362 = {.file = "../../lib/map/map.x",.function = "__7",.line = 105,.runtime = 1}; & _362; })));
+  if(! Map_try_next(_254, &(_255), &((* _252)), &((* _253)))) return 0;
+  _251 -> state = unsigned_var(_255);
   return 1;
 }
 
-static int __8(Iter _250, Var * _251){
-  Var _252;
-  Var _253;
-  if(! __7(_250, &(_252), &(_253))) return 0;
-  * _251 = f3_map____box_var(_253);
+static int __8(Iter _256, Var * _257){
+  Var _258;
+  Var _259;
+  if(! __7(_256, &(_258), &(_259))) return 0;
+  * _257 = f3_map____box_var(_259);
   return 1;
 }
 
-static int __9(Iter _254, Var * _255){
-  Var _256;
-  Var _257;
-  if(! __7(_254, &(_256), &(_257))) return 0;
-  * _255 = f3_map____box_var(_256);
+static int __9(Iter _260, Var * _261){
+  Var _262;
+  Var _263;
+  if(! __7(_260, &(_262), &(_263))) return 0;
+  * _261 = f3_map____box_var(_262);
   return 1;
 }
 
-static int __10(Iter _258, Var * _259){
-  Var _260;
-  Var _261;
-  if(! __7(_258, &(_260), &(_261))) return 0;
-  Var _262 = f3_map____box_var(_260), _263 = f3_map____box_var(_261);
-  * _259 = List_var(cons(_262, cons(_263, NULL)));
+static int __10(Iter _264, Var * _265){
+  Var _266;
+  Var _267;
+  if(! __7(_264, &(_266), &(_267))) return 0;
+  Var _268 = f3_map____box_var(_266), _269 = f3_map____box_var(_267);
+  * _265 = List_var(cons(_268, cons(_269, NULL)));
   return 1;
 }
 
-Iter Map_iter(Map _264, Iter _265){
-  if((void *) _264 == 0) return Iter_init(_265, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_265, Map_var(_264), __8, int_var(0));
+Iter Map_iter(Map _270, Iter _271){
+  if((void *) _270 == 0) return Iter_init(_271, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_271, Map_var(_270), __8, int_var(0));
 }
 
-Iter Map_keys(Map _266, Iter _267){
-  if((void *) _266 == 0) return Iter_init(_267, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_267, Map_var(_266), __9, int_var(0));
+Iter Map_keys(Map _272, Iter _273){
+  if((void *) _272 == 0) return Iter_init(_273, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_273, Map_var(_272), __9, int_var(0));
 }
 
-Iter Map_enumerate(Map _268, Iter _269){
-  if((void *) _268 == 0) return Iter_init(_269, ((void) 0, Void), NULL, int_var(0));
-  return Iter_init(_269, Map_var(_268), __10, int_var(0));
+Iter Map_enumerate(Map _274, Iter _275){
+  if((void *) _274 == 0) return Iter_init(_275, ((void) 0, Void), NULL, int_var(0));
+  return Iter_init(_275, Map_var(_274), __10, int_var(0));
 }
 
 static Var Func_apply_values(Func, Var, Var);
@@ -1080,13 +1090,13 @@ Map Map_merge_with(Map map, Map other, Func combine){
   if(! Map_truth(map) || ! Map_truth(other)) return Map_merge(map, other);
   {
     Var key, value;
-    Map _275 = other;
-    unsigned _276 = 0;
-    Var _277;
-    Var _278;
-    while(Map_try_next(_275, &(_276), &(_277), &(_278))){
-      key = _277;
-      value = _278;
+    Map _281 = other;
+    unsigned _282 = 0;
+    Var _283;
+    Var _284;
+    while(Map_try_next(_281, &(_282), &(_283), &(_284))){
+      key = _283;
+      value = _284;
       {
         Var previous = Map_getindex(map, key);
         if(! Var_is_void(previous)) value = Func_apply_values(combine, previous, value);
@@ -1101,15 +1111,15 @@ Map Map_merge_with(Map map, Map other, Func combine){
 
 Var Map_updateindex(Map map, Var key, Symbol op, Var rhs){
   if(map == NULL){
-    static const X2CErrorSite _357 = {.file = "../../lib/map/map.x",.function = "Map_updateindex",.line = 139,.runtime = 1};
-    x2c_error_raise_n(& _357, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map.updateindex")), NULL))));
+    static const X2CErrorSite _363 = {.file = "../../lib/map/map.x",.function = "Map_updateindex",.line = 139,.runtime = 1};
+    x2c_error_raise_n(& _363, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map.updateindex")), NULL))));
     __builtin_unreachable();
   }
   X2CVarNumericInfo info;
   int insert = Var_encoding_valid(rhs) && Var_numeric_info(Var_tag(rhs), &(info));
   if(Var_is_void(key) || Var_is_void(rhs)){
-    static const X2CErrorSite _358 = {.file = "../../lib/map/map.x",.function = "Map_updateindex",.line = 143,.runtime = 1};
-    x2c_error_raise_n(& _358, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map.updateindex")), NULL))));
+    static const X2CErrorSite _364 = {.file = "../../lib/map/map.x",.function = "Map_updateindex",.line = 143,.runtime = 1};
+    x2c_error_raise_n(& _364, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map.updateindex")), NULL))));
     __builtin_unreachable();
   }
   if(op == 56 && insert){
@@ -1120,10 +1130,10 @@ Var Map_updateindex(Map map, Var key, Symbol op, Var rhs){
   }
   long index = f3_map___Map_find_index(map, & key);
   if(index < 0){
-    Var _335 = String_var(String_join(NULL, cons(String_var(String_new("Map.updateindex")), NULL)));
+    Var _341 = String_var(String_join(NULL, cons(String_var(String_new("Map.updateindex")), NULL)));
     {
-      static const X2CErrorSite _359 = {.file = "../../lib/map/map.x",.function = "Map_updateindex",.line = 151,.runtime = 1};
-      x2c_error_raise_n(& _359, 4372499598, 2, Symbol_var(34096809266140), _335, Symbol_var(22898), key);
+      static const X2CErrorSite _365 = {.file = "../../lib/map/map.x",.function = "Map_updateindex",.line = 151,.runtime = 1};
+      x2c_error_raise_n(& _365, 4372499598, 2, Symbol_var(34096809266140), _341, Symbol_var(22898), key);
       __builtin_unreachable();
     }
 
@@ -1134,21 +1144,21 @@ Var Map_updateindex(Map map, Var key, Symbol op, Var rhs){
 
 Var Map_postfixindex(Map map, Var key, Symbol op){
   if(map == NULL){
-    static const X2CErrorSite _360 = {.file = "../../lib/map/map.x",.function = "Map_postfixindex",.line = 163,.runtime = 1};
-    x2c_error_raise_n(& _360, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map.postfixindex")), NULL))));
+    static const X2CErrorSite _366 = {.file = "../../lib/map/map.x",.function = "Map_postfixindex",.line = 163,.runtime = 1};
+    x2c_error_raise_n(& _366, 4372499598, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map.postfixindex")), NULL))));
     __builtin_unreachable();
   }
   if(Var_is_void(key)){
-    static const X2CErrorSite _361 = {.file = "../../lib/map/map.x",.function = "Map_postfixindex",.line = 164,.runtime = 1};
-    x2c_error_raise_n(& _361, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map.postfixindex")), NULL))));
+    static const X2CErrorSite _367 = {.file = "../../lib/map/map.x",.function = "Map_postfixindex",.line = 164,.runtime = 1};
+    x2c_error_raise_n(& _367, 48270474208, 1, Symbol_var(34096809266140), String_var(String_join(NULL, cons(String_var(String_new("Map.postfixindex")), NULL))));
     __builtin_unreachable();
   }
   long index = f3_map___Map_find_index(map, & key);
   if(index < 0){
-    Var _336 = String_var(String_join(NULL, cons(String_var(String_new("Map.postfixindex")), NULL)));
+    Var _342 = String_var(String_join(NULL, cons(String_var(String_new("Map.postfixindex")), NULL)));
     {
-      static const X2CErrorSite _362 = {.file = "../../lib/map/map.x",.function = "Map_postfixindex",.line = 166,.runtime = 1};
-      x2c_error_raise_n(& _362, 4372499598, 2, Symbol_var(34096809266140), _336, Symbol_var(22898), key);
+      static const X2CErrorSite _368 = {.file = "../../lib/map/map.x",.function = "Map_postfixindex",.line = 166,.runtime = 1};
+      x2c_error_raise_n(& _368, 4372499598, 2, Symbol_var(34096809266140), _342, Symbol_var(22898), key);
       __builtin_unreachable();
     }
 
@@ -1185,39 +1195,39 @@ void Map_export_to(Map map, Context source, VarExportContextFn export_value, Sco
   Scope owner = Scope_owner(map);
   Bytes rebuilt_hashes = NULL;
   {
-    __29 _348 ={
+    __29 _354 ={
       0
     }
     ;
-    _348._341 =(const void *) & rebuilt_hashes;
-    X2CCleanup _344 ={
-      .fn = __30, .env = & _348
+    _354._347 =(const void *) & rebuilt_hashes;
+    X2CCleanup _350 ={
+      .fn = __30, .env = & _354
     }
     ;
-    x2c_cleanup_push(& _344);
+    x2c_cleanup_push(& _350);
     {
       Bytes rebuilt_entries = NULL;
       {
-        __27 _347 ={
+        __27 _353 ={
           0
         }
         ;
-        _347._338 =(const void *) & rebuilt_entries;
-        X2CCleanup _345 ={
-          .fn = __28, .env = & _347
+        _353._344 =(const void *) & rebuilt_entries;
+        X2CCleanup _351 ={
+          .fn = __28, .env = & _353
         }
         ;
-        x2c_cleanup_push(& _345);
+        x2c_cleanup_push(& _351);
         {
           {
             Scope_push(& owner);
             {
               {
-                X2CCleanup _346 ={
+                X2CCleanup _352 ={
                   .fn = __26, .env = 0
                 }
                 ;
-                x2c_cleanup_push(& _346);
+                x2c_cleanup_push(& _352);
                 {
                   {
                     rebuilt_hashes = f3_map___Map_new_controls(map, map -> capacity);
@@ -1226,7 +1236,7 @@ void Map_export_to(Map map, Context source, VarExportContextFn export_value, Sco
                   }
 
                 }
-                x2c_cleanup_leave(& _346);
+                x2c_cleanup_leave(& _352);
               }
 
             }
@@ -1238,13 +1248,13 @@ void Map_export_to(Map map, Context source, VarExportContextFn export_value, Sco
           exported.used = 0;
           {
             Var key, val;
-            Map _282 = map;
-            unsigned _283 = 0;
-            Var _284;
-            Var _285;
-            while(Map_try_next(_282, &(_283), &(_284), &(_285))){
-              key = _284;
-              val = _285;
+            Map _288 = map;
+            unsigned _289 = 0;
+            Var _290;
+            Var _291;
+            while(Map_try_next(_288, &(_289), &(_290), &(_291))){
+              key = _290;
+              val = _291;
               {
                 struct MapRecord record ={
                   .key = export_value(key, source), .val = export_value(val, source)
@@ -1263,11 +1273,11 @@ void Map_export_to(Map map, Context source, VarExportContextFn export_value, Sco
           Bytes_free(old_hashes);
           Bytes_free(old_entries);
         }
-        x2c_cleanup_leave(& _345);
+        x2c_cleanup_leave(& _351);
       }
 
     }
-    x2c_cleanup_leave(& _344);
+    x2c_cleanup_leave(& _350);
   }
 
 }
@@ -1282,8 +1292,8 @@ static int f3_map____capacity_valid(unsigned n){
 
 _Noreturn static void f3_map____bad_arg(String owner){
   {
-    static const X2CErrorSite _363 = {.file = "../../lib/map/map.x",.function = "f3_map____bad_arg",.line = 265,.runtime = 1};
-    x2c_error_raise_n(& _363, 4372499598, 1, Symbol_var(34096809266140), String_var(owner));
+    static const X2CErrorSite _369 = {.file = "../../lib/map/map.x",.function = "f3_map____bad_arg",.line = 265,.runtime = 1};
+    x2c_error_raise_n(& _369, 4372499598, 1, Symbol_var(34096809266140), String_var(owner));
     __builtin_unreachable();
   }
 
@@ -1303,8 +1313,8 @@ int x2c_typed_map_equal_keys(Var a, Var b){
 
 _Noreturn void x2c_typed_map_error(String owner){
   {
-    static const X2CErrorSite _364 = {.file = "../../lib/map/map.x",.function = "x2c_typed_map_error",.line = 425,.runtime = 1};
-    x2c_error_raise_n(& _364, 4372499598, 1, Symbol_var(34096809266140), String_var(owner));
+    static const X2CErrorSite _370 = {.file = "../../lib/map/map.x",.function = "x2c_typed_map_error",.line = 425,.runtime = 1};
+    x2c_error_raise_n(& _370, 4372499598, 1, Symbol_var(34096809266140), String_var(owner));
     __builtin_unreachable();
   }
 
@@ -1312,8 +1322,8 @@ _Noreturn void x2c_typed_map_error(String owner){
 
 _Noreturn void x2c_typed_map_bad_op(Symbol op){
   {
-    static const X2CErrorSite _365 = {.file = "../../lib/map/map.x",.function = "x2c_typed_map_bad_op",.line = 428,.runtime = 1};
-    x2c_error_raise_n(& _365, 136641504, 1, Symbol_var(992), Symbol_var(op));
+    static const X2CErrorSite _371 = {.file = "../../lib/map/map.x",.function = "x2c_typed_map_bad_op",.line = 428,.runtime = 1};
+    x2c_error_raise_n(& _371, 136641504, 1, Symbol_var(992), Symbol_var(op));
     __builtin_unreachable();
   }
 
@@ -1323,56 +1333,56 @@ int x2c_typed_map_capacity(unsigned capacity){
   return capacity >= 2 && !(capacity &(capacity - 1));
 }
 
-static void __12(void * _290){
-  __11 * _289 =(__11 *) _290;
-  Bytes_cleanup((*(Bytes *) _289->_288));
+static void __12(void * _296){
+  __11 * _295 =(__11 *) _296;
+  Bytes_cleanup((*(Bytes *) _295->_294));
 }
 
-static void __13(void * _294){
+static void __13(void * _300){
   Scope_pop();
 }
 
-static void __15(void * _297){
-  __14 * _296 =(__14 *) _297;
-  Bytes_cleanup((*(Bytes *) _296->_295));
+static void __15(void * _303){
+  __14 * _302 =(__14 *) _303;
+  Bytes_cleanup((*(Bytes *) _302->_301));
 }
 
-static void __17(void * _300){
-  __16 * _299 =(__16 *) _300;
-  Bytes_cleanup((*(Bytes *) _299->_298));
+static void __17(void * _306){
+  __16 * _305 =(__16 *) _306;
+  Bytes_cleanup((*(Bytes *) _305->_304));
 }
 
-static void __19(void * _309){
-  __18 * _308 =(__18 *) _309;
-  if((void *)(*(Map *) _308->_306) == 0) f3_map___Map_free_table((*(Map *) _308->_307));
+static void __19(void * _315){
+  __18 * _314 =(__18 *) _315;
+  if((void *)(*(Map *) _314->_312) == 0) f3_map___Map_free_table((*(Map *) _314->_313));
 }
 
-static void __21(void * _317){
-  __20 * _316 =(__20 *) _317;
-  if((*(int *) _316->_313) && ! Map_truth((*(Map *) _316->_314))) f3_map___Map_free_table((*(Map *) _316->_315));
+static void __21(void * _323){
+  __20 * _322 =(__20 *) _323;
+  if((*(int *) _322->_319) && ! Map_truth((*(Map *) _322->_320))) f3_map___Map_free_table((*(Map *) _322->_321));
 }
 
-static void __23(void * _324){
-  __22 * _323 =(__22 *) _324;
-  Scope_cleanup((*(const Scope *) _323->_322));
+static void __23(void * _330){
+  __22 * _329 =(__22 *) _330;
+  Scope_cleanup((*(const Scope *) _329->_328));
 }
 
-static void __25(void * _331){
-  __24 * _330 =(__24 *) _331;
-  RenderPath_leave(&((*(RenderPath *) _330->_329)));
+static void __25(void * _337){
+  __24 * _336 =(__24 *) _337;
+  RenderPath_leave(&((*(RenderPath *) _336->_335)));
 }
 
-static void __26(void * _337){
+static void __26(void * _343){
   Scope_pop();
 }
 
-static void __28(void * _340){
-  __27 * _339 =(__27 *) _340;
-  Bytes_cleanup((*(Bytes *) _339->_338));
+static void __28(void * _346){
+  __27 * _345 =(__27 *) _346;
+  Bytes_cleanup((*(Bytes *) _345->_344));
 }
 
-static void __30(void * _343){
-  __29 * _342 =(__29 *) _343;
-  Bytes_cleanup((*(Bytes *) _342->_341));
+static void __30(void * _349){
+  __29 * _348 =(__29 *) _349;
+  Bytes_cleanup((*(Bytes *) _348->_347));
 }
 
