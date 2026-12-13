@@ -224,7 +224,7 @@ int Json.boolean(Var value) {
     when `source` is not one JSON value surrounded only by whitespace, nests
     arrays and objects more than 512 deep or deeper than the stack allows, or
     contains a number too large for a `double`, an unpaired surrogate escape,
-    or `\u0000`. Raises `<alloc-fail>` if the C numeric locale cannot be created.
+    or `\u0000`. Raises `<alloc-fail>` if creating the C numeric locale fails.
 */
 meta native Var Json.parse(String source) => _parse(source, NULL);
 

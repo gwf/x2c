@@ -464,7 +464,8 @@ static String _literal_at_use(Compiler c, String text, List &native) {
   for (Token token = Compiler.scan_directive(text); token.type != <eof>;
        token = Token.skip_trivia(token + 1))
     words.push(
-      token.type == <ident> ? _literal_word(c, token.text, native) : token.text);
+      token.type == <ident> ? _literal_word(c, token.text, native)
+                            : token.text);
   return " ".join(words.list_free());
 }
 

@@ -709,8 +709,8 @@ static void _native_input(Compiler c, List row, int header) {
       (int offset, String spelling, int conditional) = definition;
       if (spelling) {
         List at = %(native-definition $header $offset);
-        c.set_fact(at, $(%"#undef $name", %"#define $name $spelling",
-                         @(c.fact(at))));
+        c.set_fact(
+          at, $(%"#undef $name", %"#define $name $spelling", @(c.fact(at))));
       }
       if (!conditional) break;
     }

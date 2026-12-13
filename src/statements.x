@@ -307,7 +307,8 @@ static int _arm_directives(
    and whether one ended any of its branches; `saw_default` is the state of
    the current branch. */
 static int _default_after_directive(Array groups, int saw_default, List d) {
-  Symbol kind = Compiler.preproc_conditional_kind(Ast.without_origin(d).cadr());
+  Symbol kind = Compiler.preproc_conditional_kind(
+    Ast.without_origin(d).cadr());
   if (kind == <open>) groups.push($(saw_default, saw_default));
   else if (kind && groups.len()) {
     (int before, int any) = groups.take_last();
