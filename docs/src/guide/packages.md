@@ -685,8 +685,11 @@ A consumer links each imported archive before its providers, including imports
 used only by a private implementation unit. Declaring a package in
 `[dependencies]` installs and pins it. Only an import adds its archive to the link.
 
-Libcurl bundles include its pinned OpenSSL static inputs in link order. Host
-libcurl uses the host's system certificate bundle.
+The libcurl bundle links OpenSSL statically. By default, libcurl reads the
+host's CA certificate bundle. You can select another trust store with
+`CURLOPT_CAINFO` or `CURLOPT_CAPATH`. The bundled OpenSSL uses
+`/etc/x2c/openssl` for configuration and looks for engines and modules under
+`/opt/x2c-openssl/lib`. Ordinary HTTPS requests need no files there.
 
 Raylib publishes the path to its native type declarations in its response
 file. A consumer can build with `x2c build --package-dir native-packages

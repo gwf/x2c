@@ -25,6 +25,9 @@ commands, and packages since the previous release.
    version, `x2c build` now reports the digest conflict. Remove that
    package and rebuild to use the pinned archive. Local path overrides
    still apply.
+   If your application links `libcurl` directly or through another package,
+   rebuild it with the new bundle. The executable contains a static copy of
+   OpenSSL. Its default directories no longer point to the build machine.
 4. Review [region diagnostics](../guide/regions.md) in existing code.
    Rename identifiers consisting of two underscores followed by digits,
    such as `__1`. This includes locals, parameters and members as well
