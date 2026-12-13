@@ -76,10 +76,13 @@ when needed.
 
 ## libtorch OpenMP runtime
 
-The pinned libtorch 2.10.0 Linux CPU bundle includes the unmodified libgomp
-runtime, licensed under GPL-3.0-or-later with the GCC Runtime Library
-Exception 3.1. That runtime, in the recorded torch profile, is the one
-exception to the default screen; it does not admit GPL libraries generally.
-Its GPL text and runtime exception travel in `packages/torch/LICENSES/`. The
-macOS libomp runtime keeps its LLVM OpenMP terms there too. Upstream runtime
-terms, source-distribution obligations, and required notices still apply.
+The pinned upstream libtorch 2.10.0 Linux CPU archive includes libgomp,
+licensed under GPL-3.0-or-later with the GCC Runtime Library Exception 3.1.
+The project approved this runtime for the torch profile on 2026-11-02.
+For 0.17.0 the Linux bundle uses the host's `libgomp.so.1` and excludes the
+upstream copy. The exception remains specific to this profile.
+
+`packages/torch/LICENSES/` retains the GPL and exception texts and the
+LLVM OpenMP terms for the bundled macOS libomp. Upstream terms, required
+notices and any source-distribution obligations for earlier bundles still
+apply.

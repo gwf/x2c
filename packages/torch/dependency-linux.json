@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "torch",
   "version": "2.10.0",
-  "profile": "libtorch-linux-x86_64-cpu-cxx11",
+  "profile": "libtorch-linux-x86_64-cpu-cxx11-system-gomp",
   "sources": [
     {
       "name": "libtorch",
@@ -25,9 +25,16 @@
       "cwd": "{work}",
       "argv": [
         "cp",
-        "-R",
-        "{source_libtorch}/lib/.",
+        "{source_libtorch}/lib/libtorch.so",
+        "{source_libtorch}/lib/libtorch_cpu.so",
+        "{source_libtorch}/lib/libc10.so",
         "{prefix}/lib"
+      ]
+    },
+    {
+      "argv": [
+        "patchelf", "--replace-needed", "libgomp-98b21ff3.so.1", "libgomp.so.1",
+        "{prefix}/lib/libtorch_cpu.so"
       ]
     }
   ],
@@ -49,10 +56,6 @@
       {
         "from": "{prefix}/lib/libc10.so",
         "to": "native/lib/libc10.so"
-      },
-      {
-        "from": "{prefix}/lib/libgomp-98b21ff3.so.1",
-        "to": "native/lib/libgomp-98b21ff3.so.1"
       },
       {
         "from": "{package}/generated/xt_ops.h",
