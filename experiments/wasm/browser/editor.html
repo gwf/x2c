@@ -32,7 +32,6 @@
   pre { color:#b7c9db }
   pre.error { color:#ffb8a1 }
   footer { border-top:1px solid #38404b; justify-content:space-between; color:#bac3cf; font-size:13px }
-  button:disabled { opacity:.45; cursor:default }
   pre.console { color:#a3edcb }
   #reset { margin-left:auto }
   @media(max-width:760px) { main { grid-template-columns:1fr; grid-template-rows:1fr 1fr }
@@ -64,12 +63,16 @@
 <script type="text/plain" id="binary">COMPILER_BYTES</script>
 <script type="text/plain" id="worker">
 COMPILER_LOADER
-onmessage = async ({data:{input, source, bytes}}) => {
+onmessage = async ({data:{input, source, bytes, host}}) => {
   const log = [];
   try {
     const print = line => log.push(line);
     const wasm = URL.createObjectURL(new Blob([bytes], {type:'application/wasm'}));
     const m = await Module({thisProgram:'/x2c', print, printErr:print, locateFile:() => wasm});
+    if (host) {
+      const {project} = await import(host);
+      m.project = await project();
+    }
     m.ENV.X2C_HOME = '/x';
     m.FS.writeFile('/x2c', bytes);
     m.FS.chdir('/x');
@@ -79,7 +82,7 @@ onmessage = async ({data:{input, source, bytes}}) => {
     if (rc) throw Error('Translation failed');
     const name = input.split('/').pop().slice(0, -2);
     const read = ext => m.FS.readFile('/out/' + name + ext, {encoding:'utf8'});
-    postMessage({name, c:read('.c'), h:read('.h')});
+    postMessage({name, c:read('.c'), h:read('.h'), stats:m.project?.stats});
   } catch (e) {
     postMessage({error:log.join('\n') || String(e)});
   }
@@ -88,10 +91,11 @@ onmessage = async ({data:{input, source, bytes}}) => {
 <script>
 const get = id => document.getElementById(id);
 const canRun = CAN_EXECUTE;
+const host = WITH_META ? new URL('./project.mjs', location.href).href : null;
 const editor = get('source'), go = get('go'), run = get('run'), output = get('output');
 const statusLine = get('status');
 const sample = get('sample'), sources = EXAMPLE_SOURCES, edits = {};
-for (const path of Object.keys(sources)) sample.add(new Option('examples/' + path, path));
+for (const path of Object.keys(sources)) sample.add(new Option(path, path));
 editor.value = sources[sample.value];
 const url = URL.createObjectURL(new Blob([get('worker').textContent], {type:'text/javascript'}));
 const encoded = get('binary').textContent;
@@ -100,8 +104,8 @@ const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(encoded) :
 let tab = 'c', result = {}, translator, runner;
 const actions = get('actions'), cancel = get('stop');
 if (canRun) {
-  document.title = 'x2c | Local playground';
-  get('title').textContent = 'Local playground';
+  get('title').textContent = host ? 'Meta playground' : 'Local playground';
+  document.title = 'x2c | ' + get('title').textContent;
   get('kind').textContent = 'Memory64 / Clang + LLD / Local';
   get('console').hidden = false;
 } else {
@@ -115,7 +119,7 @@ function show(ext) {
   const error = result.error || (tab === 'console' && result.runError);
   output.className = error ? 'error' : tab === 'console' ? 'console' : '';
   output.textContent = error || result[tab] || '';
-  output.scrollTop = 0;
+  output.scrollTo(0, 0);
 }
 function finish(message) {
   actions.hidden = false;
@@ -204,13 +208,17 @@ function start(action) {
     translator = null;
     record('Translate');
     result = data;
+    if (data.stats?.bytes) {
+      times.push('Helper ' + data.stats.bytes.toLocaleString() + ' bytes');
+      times.push('Compiler queries ' + data.stats.queries);
+    }
     if (data.error) return done('Translation failed');
     if (action === 'translate') return done('Generated C and header');
     buildOrRun();
   }
   translator.onmessage = e => translated(e.data);
   translator.onerror = e => translated({error:e.message || 'The translator worker could not start.'});
-  translator.postMessage({input:'examples/' + sample.value, source:editor.value, bytes});
+  translator.postMessage({input:sample.value, source:editor.value, bytes, host});
 }
 for (const key of ['c','h','console']) get(key).onclick = () => show(key);
 function clearResult() {
@@ -221,7 +229,7 @@ function clearResult() {
 }
 function loadExample() {
   editor.value = edits[sample.value] ?? sources[sample.value];
-  editor.scrollTop = 0;
+  editor.scrollTo(0, 0);
   clearResult();
 }
 sample.onchange = loadExample;

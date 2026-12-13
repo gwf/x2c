@@ -1,4 +1,6 @@
-# Wave 5. Run x2c programs in a browser
+# Run x2c programs in a browser
+
+For user-defined meta functions, use the [Wave 6 build](meta.md).
 
 The playground translates one x2c source file, compiles the generated C,
 links a Memory64 executable and runs it. All four steps run in browser
@@ -79,7 +81,7 @@ explicit imports that trap if called. Other unresolved symbols still
 produce link errors. Use trusted, single-file examples. The host provides
 no general filesystem, network access, native libraries or subprocesses.
 
-## Observations on 2026-12-12
+## Wave 5 observations on 2026-12-12
 
 In headless Chromium on macOS arm64, 14 of the 16 repository examples
 tested end to end matched the files in [examples/expected](../../../examples/expected)
@@ -111,7 +113,5 @@ worker. Both then matched their expected output. A separate Linux run
 also compiled and linked natively translated `magic/compile-time.x`
 using YoWASP under Node 24.
 
-The next question is whether the browser can build and call a project
-helper during translation while preserving compiler queries and errors.
-The [Wave 3 experiment](../project/README.md) used a prepared helper.
-It did not build one inside a browser.
+The [Wave 6 experiment](meta.md) builds a project helper inside the
+browser. Both examples now run with that option.

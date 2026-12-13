@@ -31,7 +31,7 @@ def headers(root, paths):
     return tree
 
 
-def stage(work, site):
+def stage(work, site, meta):
     sp.run(["npm", "install", "--prefix", str(work), "--ignore-scripts",
             "--no-audit", "--no-fund", "--no-save", CLANG], cwd=work, check=True)
     tools = work / "node_modules/@yowasp/clang/gen"
@@ -39,7 +39,10 @@ def stage(work, site):
     for asset in tools.iterdir():
         if asset.suffix in (".wasm", ".tar", ".js"):
             shutil.copyfile(asset, site / "clang" / asset.name)
-    shutil.copyfile(HERE / "execute.mjs", site / "execute.mjs")
+    for name in ("engine.mjs", "execute.mjs"):
+        shutil.copyfile(HERE / name, site / name)
+    if meta:
+        shutil.copyfile(HERE / "project.mjs", site / "project.mjs")
 
     # The generated C uses the same ABI as the runtime. YoWASP's bundled
     # wasm32 WASI headers and startup objects do not have that ABI.
@@ -64,6 +67,8 @@ def stage(work, site):
     archives = [work / "runtime.a", lib / "crt1.o", lib / "libstandalonewasm-nocatch.a",
                 lib / "libstubs.a", lib / "libc.a", lib / "libdlmalloc.a",
                 lib / "libclang_rt.builtins-wasmsjlj.a", lib / "libsockets.a"]
+    if meta:
+        archives.extend([work / "loop.o", work / "guest.o", lib / "crt1_reactor.o"])
     objects = {p.name: b64encode(p.read_bytes()).decode() for p in archives}
     with gzip.open(site / "sysroot.gz", "wt") as out:
         json.dump(dict(includes=includes, objects=objects), out)

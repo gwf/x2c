@@ -1,9 +1,11 @@
 # Can Wasm replace a compiler helper?
 
-[Wave 5](browser/README.md) runs editable x2c programs in a browser.
-The playground uses WebAssembly builds of x2c, Clang and LLD. It runs
-the Lisp interpreter with typed x2c bindings. User-defined meta functions
-that require a project helper still stop during browser translation.
+[Wave 6](browser/meta.md) builds project helpers during translation in a
+browser. A helper can ask the live compiler about the user's types. The
+browser runs both instances in one worker, with separate Wasm memories.
+The two examples that stopped in [Wave 5](browser/README.md) now run.
+The ordinary playground also supports separate translation, compilation,
+execution of a saved module and a complete rebuild with Run All.
 
 [Wave 4](wave4.md) found a duplicate include option that caused x2c to
 repeat 489 calls per UI example. Removing it in a disposable package
