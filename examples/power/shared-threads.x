@@ -25,8 +25,8 @@ int main(void) {
 
   Work alpha = { "alpha", 1000, &counter, mutex };
   Work beta = { "beta", 1000, &counter, mutex };
-  Thread alpha_thread = Thread.start_raw_exported(count, &alpha, sizeof(alpha));
-  Thread beta_thread = Thread.start_raw_exported(count, &beta, sizeof(beta));
+  Thread alpha_thread = Thread.start_raw_exported(count, &alpha, sizeof alpha);
+  Thread beta_thread = Thread.start_raw_exported(count, &beta, sizeof beta);
 
   Map alpha_result = alpha_thread.join();
   Map beta_result = beta_thread.join();

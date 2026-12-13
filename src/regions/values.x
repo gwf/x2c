@@ -114,8 +114,7 @@ static Region _captured_birth(
   }
   /* Keep the captured value's cleanup first at equal depth. Give the
      closure its own list so it adds no cleanup to that value. */
-  if (cells)
-    acquired = acquired.append($(Scope.memdup(&cells, sizeof cells)));
+  if (cells) acquired = acquired.append($(Scope.memdup(&cells, sizeof cells)));
   return first ? first.region : _active(w);
 }
 
