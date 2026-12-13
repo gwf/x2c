@@ -20,6 +20,12 @@
 
 #include "integer-ops.x"
 
+/* The same raw index selects the element for mixed and native updates. */
+macro Unit $array.typed.numeric(Type $family, Type $element) {
+  inline $element *$family._x2c_update_slot($family array, int index) =>
+    (($element *) array.bytes) + index;
+}
+
 /*  Generates `postfixindex` for an element family whose `updateindex`
     applies `+` and `-`.
 */
@@ -45,6 +51,7 @@ macro Unit $array.typed.postfix(Type $array, Type $element) {
     through `$integer.update`.
 */
 macro Unit $array.typed.update.integer(Type $family, Type $element) {
+  $array.typed.numeric($family, $element);
   inline $element $family.updateindex($family, int, Symbol, $element);
 
   /** Applies integer `op` to raw element `index` and returns the stored value.
@@ -57,7 +64,7 @@ macro Unit $array.typed.update.integer(Type $family, Type $element) {
   */
   inline $element $family.updateindex(
     $family array, int index, Symbol op, $element rhs) {
-    $integer.update($element, (($element *) array.bytes) + index, op, rhs);
+    $integer.update($element, array._x2c_update_slot(index), op, rhs);
   }
 
   $array.typed.postfix($family, $element);
@@ -67,6 +74,7 @@ macro Unit $array.typed.update.integer(Type $family, Type $element) {
     through `$floating.update`.
 */
 macro Unit $array.typed.update.floating(Type $family, Type $element) {
+  $array.typed.numeric($family, $element);
   inline $element $family.updateindex($family, int, Symbol, $element);
 
   /** Applies a floating arithmetic `op` and returns the stored value.
@@ -77,7 +85,7 @@ macro Unit $array.typed.update.floating(Type $family, Type $element) {
   */
   inline $element $family.updateindex(
     $family array, int index, Symbol op, $element rhs) {
-    $floating.update($element, (($element *) array.bytes) + index, op, rhs);
+    $floating.update($element, array._x2c_update_slot(index), op, rhs);
   }
 
   $array.typed.postfix($family, $element);

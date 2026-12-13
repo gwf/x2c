@@ -1,6 +1,6 @@
 /*  bracket-access.x -- bracket access policy
 
-    Array and Map mutation uses typed helpers. Packed array updates preserve
+    Array and Map mutation uses typed helpers. Generated families preserve
     mixed numeric operands. Other participants use indexing members. Each
     operand is evaluated once, in order. Admission resolves the getter.
 */
@@ -104,45 +104,71 @@ meta static Code _participant_store(
   return setter.call_in_order($(base, key, value), code.cadr());
 }
 
-/* The packed array member takes an element as its last argument. For
-   mixed arithmetic keep the original operand until after the operation.
-   Read the backing pointer only after evaluating all three operands. */
-meta static Code _packed_update(
-  Type element, Type operand, Code base, Code key, Symbol op, Code value) {
-  List slot = x2c_binding_fresh("slot"), rhs = x2c_binding_fresh("rhs");
-  Code update;
+/* Arithmetic uses the original operand type. Only the stored result
+   converts to the element type. */
+meta static Code _numeric_result(
+  Type element, Type operand, Symbol op, List slot, List rhs) {
   if (<float> in element || <double> in element ||
       <float> in operand || <double> in operand) {
     switch (op) {
-      case <+>: update = $!( $slot[0] += $rhs ); break;
-      case <->: update = $!( $slot[0] -= $rhs ); break;
-      case <*>: update = $!( $slot[0] *= $rhs ); break;
-      case </>: update = $!( $slot[0] /= $rhs ); break;
-      default: update = $!(({
+      case <+>: return $!( $slot[0] + $rhs );
+      case <->: return $!( $slot[0] - $rhs );
+      case <*>: return $!( $slot[0] * $rhs );
+      case </>: return $!( $slot[0] / $rhs );
+      default: return $!(({
         raise %(bad-types (op $($op)));
         $slot[0];
       }));
     }
   }
-  else {
-    // Shifts promote only the left operand. Other operations use the
-    // width and signedness of the usual arithmetic conversions.
-    int shift = op == <"<<"> || op == <">>">;
-    update = $!(({
-      unsigned long long raw;
-      int bits = 8 * ($shift ? sizeof($slot[0] + 0) : sizeof($slot[0] + $rhs));
-      $integer.checked_step(raw, $op, $slot[0], $rhs, bits,
-        !$shift && ($element) 0 + ($operand) 0 - 1 > 0);
-      $slot[0] = ($element) raw;
+  // A shift promotes only its left operand. Other operations use the
+  // width and signedness of the usual arithmetic conversions.
+  Type promoted = op == <"<<"> || op == <">>"> ? %(int) : operand;
+  return $!(({
+    unsigned long long raw;
+    int bits = 8 * sizeof($slot[0] + ($promoted) 0);
+    $integer.checked_step(raw, $op, $slot[0], $rhs, bits,
+      ($element) 0 + ($promoted) 0 - 1 > 0);
+    raw;
+  }));
+}
+
+/* Only a generated updateindex and its own slot operation opt in. An
+   alias can override updateindex while inheriting the slot operation.
+   Evaluate every operand before the array or map can return a pointer. */
+meta static Code _mixed_update(
+  Type signature, Type element, Code base, Code key, Symbol op, Code value) {
+  // A typedef can supply its own getter with a different result type.
+  if (signature.return_type() != element) return NULL;
+  Type scalar = element.numeric(), operand = value.type().numeric();
+  if (!scalar || !operand || operand == scalar) return NULL;
+  List params = signature.parameters();
+  Type family = params.car(), index = params.cadr();
+  int map = !family.is_named("Block");
+  List args = map ? $(family, index, %(* int)) : $(family, index);
+  if (family.resolve_member("_x2c_update_slot", 1) ~=
+      %(method ?at ((func $args) * @element))) {
+    List slot = x2c_binding_fresh("slot"), rhs = x2c_binding_fresh("rhs");
+    Code result = _numeric_result(scalar, operand, op, slot, rhs);
+    if (map && op == <+>)
+      return $!(({
+        $family target = $base;
+        $index i = $key;
+        $operand $rhs = $value;
+        int inserted;
+        $element *$slot = $at(target, i, &inserted);
+        $slot[0] = inserted ? ($element) $rhs : ($element) $result;
+      }));
+    List extra = map ? $($!(NULL)) : NULL;
+    return $!(({
+      $family target = $base;
+      $index i = $key;
+      $operand $rhs = $value;
+      $element *$slot = $at(target, i, @extra);
+      $slot[0] = ($element) $result;
     }));
   }
-  return $!(({
-    Block array = (Block) $base;
-    int index = $key;
-    $operand $rhs = $value;
-    $element *$slot = (($element *) array.bytes) + index;
-    $update;
-  }));
+  return NULL;
 }
 
 /* Updates through the participant's `updateindex` member, or through
@@ -153,15 +179,10 @@ meta static Code _participant_update(
   Code member = type.protocol_member(value ? "updateindex" : "postfixindex");
   if (!member)
     $fail.access_update(NULL, type, value);
-  if (value && type.is_named("Block") &&
-      member.type().parameters().car() ~=
-        %((!or "ArrayChar" "ArrayShort" "ArrayInt" "ArrayLong"
-               "ArrayFloat" "ArrayDbl"))) {
-    // A typedef can supply its own getter with a different result type.
-    Type element = member.type().return_type();
-    Type operand = value.type().numeric();
-    if (element == code.cadr() && operand && operand != element)
-      return _packed_update(element, operand, base, key, op, value);
+  if (value) {
+    Code update = _mixed_update(
+      member.type(), code.cadr(), base, key, op, value);
+    if (update) return update;
   }
   List operation = $!Symbol{ $op };
   List arguments = value
