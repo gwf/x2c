@@ -30,6 +30,14 @@ the platform. Linux uses `dependency-linux.json`, installs OpenSSL libraries und
 and links the system threading and dynamic-loader libraries. Both profiles
 use the same pinned upstream sources and protocol options.
 
+Both recipes configure OpenSSL with `--prefix=/opt/x2c-openssl` and
+`--openssldir=/etc/x2c/openssl`. The configuration directory and the
+engine and module directories under `/opt/x2c-openssl/lib` belong to the
+target system. Neither building nor installing the package creates them.
+OpenSSL stages its files under `DESTDIR` in the dependency cache. The
+recipes copy them into the build prefix and use the staging directory as
+the `pkg-config` sysroot while configuring curl.
+
 OpenSSL 3.6.4 is Apache-2.0; the exact license file hash is pinned by
 `make verify-profile`. libcurl retains its curl license. Both terms are under
 `LICENSES/`. No dependency source or binary is vendored in Git; fetched sources and libraries stay in the shared dependency cache.

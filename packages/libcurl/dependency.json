@@ -21,7 +21,7 @@
     {
       "cwd": "{source_openssl}",
       "argv": [
-        "./config", "--prefix={prefix}", "--openssldir={prefix}/ssl",
+        "./config", "--prefix=/opt/x2c-openssl", "--openssldir=/etc/x2c/openssl",
         "no-shared", "no-tests"
       ]
     },
@@ -31,14 +31,18 @@
     },
     {
       "cwd": "{source_openssl}",
-      "argv": ["make", "install_sw"]
+      "argv": ["make", "DESTDIR={work}", "install_sw"]
+    },
+    {
+      "argv": ["cp", "-R", "{work}/opt/x2c-openssl/.", "{prefix}"]
     },
     {
       "cwd": "{source_curl}",
       "env": {
         "CPPFLAGS": "-I{prefix}/include",
         "LDFLAGS": "-L{prefix}/lib",
-        "PKG_CONFIG_PATH": "{prefix}/lib/pkgconfig"
+        "PKG_CONFIG_PATH": "{prefix}/lib/pkgconfig",
+        "PKG_CONFIG_SYSROOT_DIR": "{work}"
       },
       "argv": [
         "./configure", "--prefix={prefix}", "--disable-shared",
