@@ -23,9 +23,9 @@
 /* One scan of a unit's tokens. `open` holds the conditional
    groups open at the scan, as `(id arm state)` rows. `layout` maps each
    macro whose body can change a struct's layout to 1, or to 2 when the
-   body packs. */
+   body packs. `strings` holds native string definitions, newest first. */
 static typedef struct ArmScan {
-  Compiler c, List open, Map layout, Array stack;
+  Compiler c, List open, Map layout, strings, Array stack;
   int hidden, serial;
 } ArmScan;
 
@@ -98,6 +98,7 @@ void Compiler.scan_conditionals(Compiler c) {
   Array stack = auto (c.arm_stacks == NULL ? Array.new() : NULL);
   ArmScan scan = {.c = c, .layout = layout, .stack = stack};
   if (stack != NULL) c.arm_stacks = {};
+  c.string_definitions = NULL;
   c.layout_marks = [];
   c.packed_marks = [];
   for (size_t i = 0; i < c.tokenizer.tokens.len(); i++) {
@@ -275,7 +276,7 @@ static void _directive(ArmScan &s, Token token, size_t i) {
     s.open = open;
     s.hidden = Compiler.hidden_group(s.open);
   }
-  else if (!s.hidden) _note_layout_macro(s, token.text);
+  else if (!s.hidden) _note_macro(s, token);
 }
 
 /* Ordinary source only hides literal false and impossible host arms. It does
@@ -291,7 +292,7 @@ static void _plain_directive(ArmScan &s, Token token, size_t i) {
       state == 1 || state == 3 ? 3 : 0);
   }
   else if (kind == <close> && s.stack.len()) s.stack.take_last();
-  else if (!s.hidden) _note_layout_macro(s, token.text);
+  else if (!s.hidden) _note_macro(s, token);
   if (!conditional) return;
   s.open = s.stack;
   s.c.arm_stacks[(long) i] = s.open;
@@ -357,16 +358,42 @@ static void _mark_layout(ArmScan &s, size_t index, int packed) {
   c.packed_marks.push((long) index + 1);
 }
 
+/* Keep the spelling of a literal definition for promotions moved to the
+   unit initializer. A conditional definition still needs C to select it.
+   Other macro uses, including printf formats, keep their source spelling. */
+static void _note_string_definition(
+  ArmScan &s, Token directive, Token name, int undefined) {
+  Token body = Token.skip_trivia(name + 1);
+  Var previous;
+  List rows = s.strings && s.strings.try_get(name.text, previous)
+              ? previous : NULL;
+  if (!rows && (undefined || body.type != <lit-char*>)) return;
+  String spelling = NULL;
+  if (!undefined && !s.open && body.type == <lit-char*>) {
+    Array words = [];
+    while (body.type == <lit-char*>) {
+      words.push(body.text);
+      body = Token.skip_trivia(body + 1);
+    }
+    if (body.type == <eof>) spelling = " ".join(words.list_free());
+  }
+  if (!s.strings) s.strings = {};
+  s.strings[name.text] = cons($(directive.pos, spelling), rows);
+  // A unit with no changed definitions needs no lookups at conversion.
+  if (rows) s.c.string_definitions = s.strings;
+}
+
 /* Tracks in `layout` the macros whose body holds an attribute that can
    change a struct's layout, written out or through another such macro. A
    use of one is marked as the attribute it expands to would be. As with
    layout, a macro that any arm defines with such an attribute stays in
    `layout`; only an `#undef` or definition outside every conditional group
    removes it. */
-static void _note_layout_macro(ArmScan &s, String content) {
+static void _note_macro(ArmScan &s, Token directive) {
   int undefined;
-  Token name = Compiler.macro_directive(content, undefined);
+  Token name = Compiler.macro_directive(directive.text, undefined);
   if (!name || name.type != <ident>) return;
+  _note_string_definition(s, directive, name, undefined);
   Map layout = s.layout;
   if (!s.open) layout.del(name.text);
   if (undefined) return;

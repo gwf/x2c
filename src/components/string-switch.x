@@ -60,7 +60,9 @@ meta static List _string_case_index(
     return label;
   }
   if (!(key in indices)) {
-    labels.push(label);
+    // Capture a native macro before the helper moves its comparison.
+    Code value = label;
+    labels.push(value.format() ? value : value.convert(%("String")));
     indices[key] = labels.len();
   }
   int index = indices[key];

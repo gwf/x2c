@@ -433,13 +433,46 @@ static List _convert_known_value(
   return NULL;
 }
 
+/* A native macro may have several spellings in one unit. Read the one
+   at the use, before a cached literal or a switch helper moves it. */
+static String _literal_word(Compiler c, String word) {
+  Var stored;
+  if (!c.string_definitions.try_get(word, stored)) return word;
+  List rows = stored;
+  if (!rows.cdr()) return word;
+  List location = c.origin_location(c.origin);
+  int position = location ? location.assoc(<position>) : c.token.pos;
+  foreach (List row in rows) {
+    (int offset, String spelling) = row;
+    if (offset <= position) return spelling ? spelling : word;
+  }
+  return word;
+}
+
+static String _literal_at_use(Compiler c, String text) {
+  if (text[0] == '"' && scan_c_string(text) == text.len()) return text;
+  if (text.is_identifier()) return _literal_word(c, text);
+  // Preserve every escape boundary in an adjacent string literal.
+  Array words = [];
+  for (Token token = Compiler.scan_directive(text); token.type != <eof>;
+       token = Token.skip_trivia(token + 1))
+    words.push(token.type == <ident> ? _literal_word(c, token.text)
+                                    : token.text);
+  return " ".join(words.list_free());
+}
+
 /* Promote raw string expressions while caching only exact literal leaves.
    Parentheses and conditional arms retain their evaluation structure; a
    dynamic leaf still calls String_new each time it is selected. */
 static List _raw_string_to_string(Compiler c, List expr) {
   match (expr) {
     case %(expr (!or (* char) ((dim *) char))
-        (literal (!or (* char) ((dim *) char)) ?)): {
+        (literal (!or (* char) ((dim *) char)) ?text)): {
+      if (c.string_definitions) {
+        String spelling = _literal_at_use(c, text);
+        if (spelling != text)
+          expr = %(expr (* char) (literal (* char) $spelling));
+      }
       List value = %(expr ("String") (call "String_new" (args $expr)));
       if (c.runtime_literals) return value;
       return %(expr ("String") $(c.cache(%(string $value))));
