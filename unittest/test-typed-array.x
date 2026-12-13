@@ -686,6 +686,22 @@ $array.of(Coordinates, PackedCoordinate);
 $array.of(NativeCounts, unsigned);
 $array.of(TaggedCounts, int, tag: <tagcounts>);
 $array.of(BoxedCounts, unsigned, box: 1);
+$array.of(BoxedRows, Array, box: 1);
+
+static void generated_arrays_export_nested_elements(void) {
+  $test.scoped();
+  Context source = Context.open_isolated();
+  BoxedRows rows = BoxedRows.new();
+  Array items = [String.new("row")];
+  rows.push(items);
+  rows.push(items);
+  BoxedRows copy = source.export(rows);
+  EXPECT_FALSE(source.owns(copy));
+  EXPECT_FALSE(source.owns(copy[0]));
+  EXPECT_TRUE((void *) copy[0] == (void *) copy[1]);
+  source.close();
+  EXPECT_STR_EQ(copy[0][0].string(), "row");
+}
 
 static void generated_arrays_keep_native_elements(void) {
   $test.scoped();
@@ -734,6 +750,7 @@ static void generated_arrays_keep_native_elements(void) {
 }
 
 void typed_array_suite(void) {
+  $test.run(generated_arrays_export_nested_elements);
   $test.run(generated_arrays_keep_native_elements);
   $test.run(typed_array_keeps_array_unchanged);
   $test.run(typed_array_packs_array_literals);

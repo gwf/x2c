@@ -634,7 +634,9 @@ meta List _packed_array(String name, Type element, List options, int builtin) {
   if (boxed) {
     List unbox = x2c_ident(name.lower());
     List prepare = x2c_binding_for(%(array-export $name), "prepare");
-    if (kind == <string> || kind == <var> || kind == <record>) {
+    if (kind == <string> || kind == <var> || kind == <record> ||
+        element.is_named("Array") || element.is_named("Map") ||
+        element.is_named("List")) {
       List args = $(family, element, prepare, kind == <string>);
       methods.push(_container_call("array.packed.prepared", args));
     }
