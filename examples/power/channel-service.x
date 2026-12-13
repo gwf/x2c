@@ -2,12 +2,12 @@
 
 #include "task.x"
 
-static void _service(int tasks) {
-  Channel requests = auto Channel.new(2);
-  Channel first_reply = auto Channel.new();
-  Channel second_reply = auto Channel.new();
-  Array answers = auto [];
-  Array jobs = auto [];
+auto static void _service(int tasks) {
+  Channel requests = Channel.new(2);
+  Channel first_reply = Channel.new();
+  Channel second_reply = Channel.new();
+  Array answers = [];
+  Array jobs = [];
   int remaining_clients = 2;
 
   jobs.push(%!(void) => {
