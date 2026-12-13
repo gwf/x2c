@@ -11,6 +11,26 @@ typedef struct FfiBoundary{
 }
 FfiBoundary;
 
+static String __0;
+
+static Var __1;
+
+static int __2 = 0;
+
+__attribute__((constructor, noinline, cold)) static void __3(void);
+
+static List _ffi_owner(Type type);
+
+static Var String_var(String);
+
+__attribute__((constructor, noinline, cold)) static void __3(void){
+  x2c_initialize_protocols();
+  if(__2) return;
+  __2 = 1;
+  __0 = String_new("x2c.quoted");
+  __1 = String_var(__0);
+}
+
 Scope * Scope_top(void);
 
 Scope Scope_new(void);
@@ -30,5 +50,20 @@ Symbol Error_raise(Symbol, List);
 
 void FfiBoundary_reraise(FfiBoundary * boundary){
   if((* boundary).cause) Error_raise((* boundary).cause, (* boundary).detail);
+}
+
+String Var_str(Var);
+
+static Var List_car(List);
+
+static List Var_list_payload(Var);
+
+Var Macro_inserted(Var, int, int);
+
+static List _ffi_owner(Type type){
+  return({
+    String _0 = Var_str(List_car(type));  cons(__1, Var_list_payload(Macro_inserted(String_var(_0), 1, 1)));
+  }
+  );
 }
 

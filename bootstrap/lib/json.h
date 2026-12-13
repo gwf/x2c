@@ -16,6 +16,10 @@ typedef struct JsonBool * JsonBool;
 #include "meta.h"
 #include <errno.h>
 #include <limits.h>
+#include <locale.h>
+#ifdef __APPLE__
+#include <xlocale.h>
+#endif
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>

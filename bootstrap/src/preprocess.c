@@ -60,18 +60,18 @@ static int _is_annotation(Compiler c, String word);
 static int _prefix_rank(Var v);
 
 typedef struct __0{
-  const void * _43;
+  const void * _49;
 }
 __0;
 
-static void __1(void * _45);
+static void __1(void * _51);
 
 typedef struct __2{
-  const void * _46;
+  const void * _52;
 }
 __2;
 
-static void __3(void * _48);
+static void __3(void * _54);
 
 #include "exception.h"
 
@@ -189,30 +189,30 @@ void Compiler_scan_conditionals(Compiler c){
   Map layout = Map_new();
   const Map _6 = layout;
   {
-    __2 _52 ={
+    __2 _58 ={
       0
     }
     ;
-    _52._46 =(const void *) & _6;
-    X2CCleanup _49 ={
-      .fn = __3, .env = & _52
+    _58._52 =(const void *) & _6;
+    X2CCleanup _55 ={
+      .fn = __3, .env = & _58
     }
     ;
-    x2c_cleanup_push(& _49);
+    x2c_cleanup_push(& _55);
     {
       Array stack =(c -> arm_stacks == NULL ? Array_new() : NULL);
       const Array _7 = stack;
       {
-        __0 _51 ={
+        __0 _57 ={
           0
         }
         ;
-        _51._43 =(const void *) & _7;
-        X2CCleanup _50 ={
-          .fn = __1, .env = & _51
+        _57._49 =(const void *) & _7;
+        X2CCleanup _56 ={
+          .fn = __1, .env = & _57
         }
         ;
-        x2c_cleanup_push(& _50);
+        x2c_cleanup_push(& _56);
         {
           ArmScan scan ={
             .c = c, .layout = layout, .stack = stack
@@ -230,11 +230,11 @@ void Compiler_scan_conditionals(Compiler c){
           }
 
         }
-        x2c_cleanup_leave(& _50);
+        x2c_cleanup_leave(& _56);
       }
 
     }
-    x2c_cleanup_leave(& _49);
+    x2c_cleanup_leave(& _55);
   }
 
 }
@@ -307,7 +307,7 @@ List Compiler_preproc_track_arms(List arms, String text){
   if(kind == 1016156) return cons(List_var(cons(List_var(cons(__18, cons(String_var(text), NULL))), NULL)), arms);
   if(! List_truth(arms)) return arms;
   if(kind == 172060880) return cons(List_var(({
-    List _53 = Var_list_payload(List_car(arms));  Var _54 = List_var(cons(__18, cons(String_var(text), NULL)));  List_append(_53, cons(_54, NULL));
+    List _59 = Var_list_payload(List_car(arms));  Var _60 = List_var(cons(__18, cons(String_var(text), NULL)));  List_append(_59, cons(_60, NULL));
   }
   )), List_cdr(arms));
   return kind == 7109834 ? List_cdr(arms) : arms;
@@ -388,7 +388,7 @@ static List _leading_preproc(Compiler c, int located){
       if(Compiler_is_strict_regions_pragma(token -> text)) continue;
       List directive = cons(__18, cons(String_var(token -> text), NULL));
       int angle = 0;
-      if(located && String_truth(Compiler_preproc_include_target(token -> text, &(angle)))) directive = Compiler_anchor_origin(c, directive, token);
+      if((located && String_truth(Compiler_preproc_include_target(token -> text, &(angle)))) ||(Map_truth(c -> string_definitions) && Map_contains(c -> string_definitions, int_var(token -> pos)))) directive = Compiler_anchor_origin(c, directive, token);
       noncode = cons(List_var(directive), noncode);
     }
     else if(token -> type != 40896714 && token -> type != 7477210024) break;
@@ -414,17 +414,17 @@ static void _plain_directive(ArmScan * s, Token token, size_t i){
   Symbol kind = Compiler_preproc_conditional_kind(token -> text);
   int conditional = kind == 1016156 ||(kind && Array_len((* s).stack));
   if(kind == 1016156) Array_push((* s).stack, List_var(({
-    Var _55 = int_var(++(* s).serial);  Var _56 = int_var(_plain_open_state(token -> text));  cons(_55, cons(int_var(0), cons(_56, NULL)));
+    Var _61 = int_var(++(* s).serial);  Var _62 = int_var(_plain_open_state(token -> text));  cons(_61, cons(int_var(0), cons(_62, NULL)));
   }
   )));
   else if(kind == 172060880 && Array_len((* s).stack)){
     Var id, arm, state;
-    List _57 = Var_list_payload(Array_getindex((* s).stack, - 1));
-    id = List_getindex(_57, 0);
-    arm = List_getindex(_57, 1);
-    state = List_getindex(_57, 2);
+    List _63 = Var_list_payload(Array_getindex((* s).stack, - 1));
+    id = List_getindex(_63, 0);
+    arm = List_getindex(_63, 1);
+    state = List_getindex(_63, 2);
     Array_setindex((* s).stack, - 1, List_var(({
-      Var _58 = id;  Var _59 = long_var(Var_integer(arm) + 1);  Var _60 = int_var(x2c_var_equal_lane(state, int_var(1)) || x2c_var_equal_lane(state, int_var(3)) ? 3 : 0);  cons(_58, cons(_59, cons(_60, NULL)));
+      Var _64 = id;  Var _65 = long_var(Var_integer(arm) + 1);  Var _66 = int_var(x2c_var_equal_lane(state, int_var(1)) || x2c_var_equal_lane(state, int_var(3)) ? 3 : 0);  cons(_64, cons(_65, cons(_66, NULL)));
     }
     )));
   }
@@ -477,13 +477,17 @@ static void _mark_layout(ArmScan * s, size_t index, int packed){
   Array_push(c -> packed_marks, long_var((long) index + 1));
 }
 
+static Var Var_cadddr(Var);
+
+static Var List_cadddr(List);
+
 static void _note_string_definition(ArmScan * s, Token directive, Token name, int undefined){
   Token body = Token_skip_trivia(name + 1);
   Var previous;
   List rows = Var_list_payload(Map_truth((* s).strings) && Map_try_get((* s).strings, String_var(name -> text), &(previous)) ? previous : Var_null());
   if(! List_truth(rows) &&(undefined || body -> type != 27051791223990)) return;
   String spelling = NULL;
-  if(! undefined && ! List_truth((* s).open) && body -> type == 27051791223990){
+  if(! undefined && body -> type == 27051791223990){
     Array words = Array_new();
     while(body -> type == 27051791223990){
       Array_push(words, String_var(body -> text));
@@ -492,7 +496,27 @@ static void _note_string_definition(ArmScan * s, Token directive, Token name, in
     if(body -> type == 11212) spelling = String_join(__42, Array_list_free(words));
   }
   if(! Map_truth((* s).strings))(* s).strings = Map_new();
-  Map_setindex((* s).strings, String_var(name -> text), List_var(cons(List_var(cons(int_var(directive -> pos), cons(String_var(spelling), NULL))), rows)));
+  int changed = undefined ||(List_truth(rows) && Var_int(Var_cadddr(List_car(rows))));
+  if(undefined){
+    List row;
+    List _35 = rows;
+    List _36 = _35;
+    Var _37;
+    while(List_try_next(_35, &(_36), &(_37))){
+      row = Var_list_payload(_37);
+      {
+        if(Var_int(List_cadddr(row))) break;
+        if(Var_truth(List_cadr(row))) Map_setindex((* s).strings, List_car(row), int_var(1));
+      }
+
+    }
+
+  }
+  if(changed && String_truth(spelling)) Map_setindex((* s).strings, int_var(directive -> pos), int_var(1));
+  Map_setindex((* s).strings, String_var(name -> text), List_var(cons(List_var(({
+    Var _67 = int_var(directive -> pos);  Var _68 = String_var(spelling);  Var _69 = int_var((* s).open != NULL);  cons(_67, cons(_68, cons(_69, cons(int_var(changed), NULL))));
+  }
+  )), rows)));
   if(List_truth(rows))(* s).c -> string_definitions =(* s).strings;
 }
 
@@ -511,7 +535,7 @@ static void _note_macro(ArmScan * s, Token directive){
     if(token -> type != 19147688) continue;
     int level = 0;
     if(String_equal(token -> text, __43)) level = _attribute_layout(token);
-    else if(Map_contains(layout, String_var(token -> text))) level = Var_int(Var_convert_at(Map_getindex(layout, String_var(token -> text)), 3453797, ({ static const X2CErrorSite _61 = {.file = "../../src/preprocess.x",.function = "_note_macro",.line = 407}; & _61; })));
+    else if(Map_contains(layout, String_var(token -> text))) level = Var_int(Var_convert_at(Map_getindex(layout, String_var(token -> text)), 3453797, ({ static const X2CErrorSite _70 = {.file = "../../src/preprocess.x",.function = "_note_macro",.line = 419}; & _70; })));
     if(level > value) value = level;
   }
   if(value &&(!(Map_contains(layout, String_var(name -> text))) || x2c_var_order_lane(Map_getindex(layout, String_var(name -> text)), int_var(value)) < 0)) Map_setindex(layout, String_var(name -> text), int_var(value));
@@ -575,13 +599,13 @@ static Var _macro_prefix(Compiler c, Token token, String param){
     else if(! Var_is_row(definition, 9, 7, 4)) return int_var(1);
     else{
       Symbol item;
-      Iter _32 = Var_iter(definition, &(struct Iter){
+      Iter _38 = Var_iter(definition, &(struct Iter){
         int_var(0)
       }
       );
-      Var _33;
-      while(Iter_try_next(_32, &(_33))){
-        item = Var_symbol(_33);
+      Var _39;
+      while(Iter_try_next(_38, &(_39))){
+        item = Var_symbol(_39);
         Array_push(words, Symbol_var(item));
       }
 
@@ -616,11 +640,11 @@ static int _prefix_rank(Var v){
   if(List_contains(words, Symbol_var(1317118534))) return 5;
   {
     Symbol word;
-    List _40 = words;
-    List _41 = _40;
-    Var _42;
-    while(List_try_next(_40, &(_41), &(_42))){
-      word = Var_symbol(_42);
+    List _46 = words;
+    List _47 = _46;
+    Var _48;
+    while(List_try_next(_46, &(_47), &(_48))){
+      word = Var_symbol(_48);
       if(Symbol_is_type_qualifier(word)) return 1;
     }
 
@@ -628,13 +652,13 @@ static int _prefix_rank(Var v){
   return List_truth(words) ? 4 : 2;
 }
 
-static void __1(void * _45){
-  __0 * _44 =(__0 *) _45;
-  Array_cleanup((*(const Array *) _44->_43));
+static void __1(void * _51){
+  __0 * _50 =(__0 *) _51;
+  Array_cleanup((*(const Array *) _50->_49));
 }
 
-static void __3(void * _48){
-  __2 * _47 =(__2 *) _48;
-  Map_cleanup((*(const Map *) _47->_46));
+static void __3(void * _54){
+  __2 * _53 =(__2 *) _54;
+  Map_cleanup((*(const Map *) _53->_52));
 }
 

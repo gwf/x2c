@@ -647,13 +647,15 @@ static int _arm_directives(Compiler c, Array cases, Array groups, int saw_defaul
 
 Symbol Compiler_preproc_conditional_kind(String);
 
+Ast Ast_without_origin(Ast);
+
 static int _default_after_directive(Array groups, int saw_default, List d){
-  Symbol kind = Compiler_preproc_conditional_kind(Var_as_string(List_cadr(d)));
+  Symbol kind = Compiler_preproc_conditional_kind(Var_as_string(List_cadr(Ast_without_origin(d))));
   if(kind == 1016156) Array_push(groups, List_var(cons(int_var(saw_default), cons(int_var(saw_default), NULL))));
   else if(kind && Array_len(groups)){
     List _77 = Var_list_payload(Array_take_last(groups));
-    int before = Var_int(Var_convert_at(List_getindex(_77, 0), 3453797, ({ static const X2CErrorSite _152 = {.file = "../../src/statements.x",.function = "_default_after_directive",.line = 313}; & _152; })));
-    int any = Var_int(Var_convert_at(List_getindex(_77, 1), 3453797, ({ static const X2CErrorSite _153 = {.file = "../../src/statements.x",.function = "_default_after_directive",.line = 313}; & _153; })));
+    int before = Var_int(Var_convert_at(List_getindex(_77, 0), 3453797, ({ static const X2CErrorSite _152 = {.file = "../../src/statements.x",.function = "_default_after_directive",.line = 314}; & _152; })));
+    int any = Var_int(Var_convert_at(List_getindex(_77, 1), 3453797, ({ static const X2CErrorSite _153 = {.file = "../../src/statements.x",.function = "_default_after_directive",.line = 314}; & _153; })));
     any |= saw_default;
     if(kind == 7109834) return any;
     Array_push(groups, List_var(cons(int_var(before), cons(int_var(any), NULL))));
@@ -1241,7 +1243,7 @@ static int _take_directives(Compiler c, Array items){
       directive = Var_list_payload(_36);
       {
         Array_push(items, List_var(directive));
-        depth += _group_step(Var_as_string(List_cadr(directive)));
+        depth += _group_step(Var_as_string(List_cadr(Ast_without_origin(directive))));
       }
 
     }
@@ -1276,7 +1278,8 @@ static Symbol _arm_end(List run){
     while(List_try_next(_40, &(_41), &(_42))){
       directive = Var_list_payload(_42);
       {
-        Symbol kind = Compiler_preproc_conditional_kind(Var_as_string(List_cadr(directive)));
+        String text = Var_as_string(List_cadr(Ast_without_origin(directive)));
+        Symbol kind = Compiler_preproc_conditional_kind(text);
         if(kind == 1016156) level ++;
         else if(! kind) continue;
         else if(! level) end = kind;

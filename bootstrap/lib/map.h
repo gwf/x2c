@@ -5,10 +5,9 @@
 #ifndef __17405371295400542599
 #define __17405371295400542599
 
+#include "error-macros.h"
 typedef struct Map * Map;
 
-#include "integer-ops.h"
-#include "error-macros.h"
 #include "common.h"
 #include "iter.h"
 #include "group-match.h"
@@ -23,14 +22,6 @@ typedef struct Map{
 }
 * Map;
 
-#include <stdlib.h>
-#include <stdarg.h>
-#include <stdio.h>
-#include "var/var.h"
-#include "exception.h"
-#include "scope/scope.h"
-#include "block.h"
-#include "buffer.h"
 Scope Map_scope(Map _149);
 
 void Map_move_to(Map _150, Scope * _151);

@@ -29,15 +29,15 @@ enum{
 }
 ;
 
-static List __354, __351, __330, __327, __323, __318, __314, __313, __312, __311, __310, __309, __308, __292, __286, __285, __283, __282, __281, __280, __274, __273, __272, __267, __266, __263, __262, __261, __256, __254, __253, __251, __250, __249, __236, __200, __163, __162, __148, __131, __130, __129, __127, __126, __125, __120, __112, __94, __93, __90, __83, __68, __31, __30, __28, __27, __26;
+static List __355, __352, __331, __328, __324, __319, __315, __314, __313, __312, __311, __310, __309, __293, __287, __286, __284, __283, __282, __281, __275, __274, __273, __268, __267, __264, __263, __262, __257, __255, __254, __252, __251, __250, __237, __201, __164, __163, __149, __132, __131, __130, __128, __127, __126, __121, __113, __94, __93, __90, __83, __68, __31, __30, __28, __27, __26;
 
-static String __352, __348, __347, __346, __345, __344, __343, __342, __341, __340, __338, __337, __336, __335, __334, __333, __332, __331, __328, __325, __324, __321, __320, __319, __316, __315, __306, __304, __302, __300, __298, __296, __294, __293, __290, __288, __287, __268, __264, __257, __244, __243, __242, __241, __240, __239, __238, __234, __232, __230, __228, __226, __224, __222, __220, __218, __216, __214, __212, __210, __208, __206, __204, __202, __198, __196, __194, __192, __190, __188, __186, __184, __182, __180, __178, __176, __174, __172, __170, __168, __166, __165, __164, __160, __158, __156, __155, __153, __151, __150, __149, __146, __144, __143, __142, __140, __138, __136, __135, __134, __132, __123, __110, __108, __107, __106, __105, __104, __103, __102, __99, __97, __95, __91, __88, __86, __84, __81, __79, __77, __75, __73, __71, __69, __66, __64, __63, __62, __61, __60, __59, __58, __57, __56, __55, __54, __53, __52, __51, __50, __49, __48, __47, __46, __45, __44, __43, __42, __41, __40, __39, __38, __37, __36, __35, __34, __33, __32, __22, __21, __20, __19, __18, __17, __16, __15, __14, __13;
+static String __353, __349, __348, __347, __346, __345, __344, __343, __342, __341, __339, __338, __337, __336, __335, __334, __333, __332, __329, __326, __325, __322, __321, __320, __317, __316, __307, __305, __303, __301, __299, __297, __295, __294, __291, __289, __288, __269, __265, __258, __245, __244, __243, __242, __241, __240, __239, __235, __233, __231, __229, __227, __225, __223, __221, __219, __217, __215, __213, __211, __209, __207, __205, __203, __199, __197, __195, __193, __191, __189, __187, __185, __183, __181, __179, __177, __175, __173, __171, __169, __167, __166, __165, __161, __159, __157, __156, __154, __152, __151, __150, __147, __145, __144, __143, __141, __139, __137, __136, __135, __133, __124, __111, __109, __108, __107, __106, __104, __103, __102, __99, __97, __95, __91, __88, __86, __84, __81, __79, __77, __75, __73, __71, __69, __66, __64, __63, __62, __61, __60, __59, __58, __57, __56, __55, __54, __53, __52, __51, __50, __49, __48, __47, __46, __45, __44, __43, __42, __41, __40, __39, __38, __37, __36, __35, __34, __33, __32, __22, __21, __20, __19, __18, __17, __16, __15, __14, __13;
 
-static Var __353, __350, __349, __339, __329, __326, __322, __317, __307, __305, __303, __301, __299, __297, __295, __291, __289, __284, __279, __278, __277, __276, __275, __271, __270, __269, __265, __260, __259, __258, __255, __252, __248, __247, __246, __245, __237, __235, __233, __231, __229, __227, __225, __223, __221, __219, __217, __215, __213, __211, __209, __207, __205, __203, __201, __199, __197, __195, __193, __191, __189, __187, __185, __183, __181, __179, __177, __175, __173, __171, __169, __167, __161, __159, __157, __154, __152, __147, __145, __141, __139, __137, __133, __128, __124, __122, __121, __119, __118, __117, __116, __115, __114, __113, __111, __109, __101, __100, __98, __96, __92, __89, __87, __85, __82, __80, __78, __76, __74, __72, __70, __67, __65, __29, __25, __24, __23;
+static Var __354, __351, __350, __340, __330, __327, __323, __318, __308, __306, __304, __302, __300, __298, __296, __292, __290, __285, __280, __279, __278, __277, __276, __272, __271, __270, __266, __261, __260, __259, __256, __253, __249, __248, __247, __246, __238, __236, __234, __232, __230, __228, __226, __224, __222, __220, __218, __216, __214, __212, __210, __208, __206, __204, __202, __200, __198, __196, __194, __192, __190, __188, __186, __184, __182, __180, __178, __176, __174, __172, __170, __168, __162, __160, __158, __155, __153, __148, __146, __142, __140, __138, __134, __129, __125, __123, __122, __120, __119, __118, __117, __116, __115, __114, __112, __110, __105, __101, __100, __98, __96, __92, __89, __87, __85, __82, __80, __78, __76, __74, __72, __70, __67, __65, __29, __25, __24, __23;
 
-static int __355 = 0;
+static int __356 = 0;
 
-__attribute__((constructor, noinline, cold)) static void __356(void);
+__attribute__((constructor, noinline, cold)) static void __357(void);
 
 static void _write(Emitter * e, List parts);
 
@@ -268,10 +268,10 @@ static void __12(void * _358);
 
 
 
-__attribute__((constructor, noinline, cold)) static void __356(void){
+__attribute__((constructor, noinline, cold)) static void __357(void){
   x2c_initialize_protocols();
-  if(__355) return;
-  __355 = 1;
+  if(__356) return;
+  __356 = 1;
   __13 = String_new("#include \"exception.h\"\n#include <string.h>");
   __14 = String_new("#undef ");
   __15 = String_new(", ");
@@ -364,260 +364,261 @@ __attribute__((constructor, noinline, cold)) static void __356(void){
   __102 = String_new("__");
   __103 = String_new("<unknown>");
   __104 = String_new("\"");
-  __105 = String_new(".");
-  __106 = String_new("#include \"");
-  __107 = String_new(".h\"");
-  __108 = String_new("(");
-  __109 = String_var(__108);
-  __110 = String_new(")");
-  __111 = String_var(__110);
-  __112 = cons(__111, NULL);
-  __113 = Symbol_var(377892);
-  __114 = List_var(NULL);
-  __115 = Symbol_var(20287107160);
-  __116 = Symbol_var(102886);
-  __117 = Symbol_var(199448);
-  __118 = Symbol_var(199912);
-  __119 = Symbol_var(19368);
-  __120 = cons(__119, NULL);
-  __121 = List_var(__120);
-  __122 = Symbol_var(26416091224);
-  __123 = String_new("0");
-  __124 = String_var(__123);
-  __125 = cons(__124, NULL);
-  __126 = cons(__121, __125);
+  __105 = Atom_intern(String_new("native-definition"));
+  __106 = String_new(".");
+  __107 = String_new("#include \"");
+  __108 = String_new(".h\"");
+  __109 = String_new("(");
+  __110 = String_var(__109);
+  __111 = String_new(")");
+  __112 = String_var(__111);
+  __113 = cons(__112, NULL);
+  __114 = Symbol_var(377892);
+  __115 = List_var(NULL);
+  __116 = Symbol_var(20287107160);
+  __117 = Symbol_var(102886);
+  __118 = Symbol_var(199448);
+  __119 = Symbol_var(199912);
+  __120 = Symbol_var(19368);
+  __121 = cons(__120, NULL);
+  __122 = List_var(__121);
+  __123 = Symbol_var(26416091224);
+  __124 = String_new("0");
+  __125 = String_var(__124);
+  __126 = cons(__125, NULL);
   __127 = cons(__122, __126);
-  __128 = List_var(__127);
-  __129 = cons(__128, NULL);
-  __130 = cons(__121, __129);
-  __131 = cons(__113, __130);
-  __132 = String_new("__builtin_choose_expr(");
-  __133 = String_var(__132);
-  __134 = String_new("");
-  __135 = String_new(" =");
-  __136 = String_new("[");
-  __137 = String_var(__136);
-  __138 = String_new("]");
-  __139 = String_var(__138);
-  __140 = String_new(".");
-  __141 = String_var(__140);
-  __142 = String_new("place the declaration before the switch " "or within one case block");
-  __143 = String_new("switch cannot bypass dynamic static initialization");
-  __144 = String_new("typedef");
-  __145 = String_var(__144);
-  __146 = String_new(";");
-  __147 = String_var(__146);
-  __148 = cons(__147, NULL);
-  __149 = String_new("static _Thread_local");
-  __150 = String_new("static");
-  __151 = String_new("=");
-  __152 = String_var(__151);
-  __153 = String_new("typedef __typeof__(");
-  __154 = String_var(__153);
-  __155 = String_new("&");
-  __156 = String_new("_Static_assert(__builtin_constant_p(sizeof(");
-  __157 = String_var(__156);
-  __158 = String_new(")),");
-  __159 = String_var(__158);
-  __160 = String_new("\"static object size must be constant\");");
-  __161 = String_var(__160);
-  __162 = cons(__161, NULL);
-  __163 = cons(__159, __162);
-  __164 = String_new("1");
-  __165 = String_new("0");
-  __166 = String_new("X2CStatic");
-  __167 = String_var(__166);
-  __168 = String_new("= {0};");
-  __169 = String_var(__168);
-  __170 = String_new("*");
-  __171 = String_var(__170);
-  __172 = String_new("if (x2c_static_acquire(&");
-  __173 = String_var(__172);
-  __174 = String_new(", sizeof(");
-  __175 = String_var(__174);
-  __176 = String_new("),");
-  __177 = String_var(__176);
-  __178 = String_new("_Alignof(");
-  __179 = String_var(__178);
-  __180 = String_new(")) {");
-  __181 = String_var(__180);
-  __182 = String_new(".payload;");
-  __183 = String_var(__182);
-  __184 = String_new("X2CCleanup");
-  __185 = String_var(__184);
-  __186 = String_new("= { .fn = x2c_static_abort,");
-  __187 = String_var(__186);
-  __188 = String_new(".env = &");
-  __189 = String_var(__188);
-  __190 = String_new("x2c_cleanup_push(&");
-  __191 = String_var(__190);
-  __192 = String_new("x2c_static_commit(&");
-  __193 = String_var(__192);
-  __194 = String_new("x2c_cleanup_leave(&");
-  __195 = String_var(__194);
-  __196 = String_new("(void)(");
-  __197 = String_var(__196);
-  __198 = String_new(".payload);");
-  __199 = String_var(__198);
-  __200 = cons(__199, NULL);
-  __201 = Symbol_var(19826024);
-  __202 = String_new("if (_Generic((");
-  __203 = String_var(__202);
-  __204 = String_new("*)0, volatile");
-  __205 = String_var(__204);
-  __206 = String_new("*: 1, default: 0)) {");
-  __207 = String_var(__206);
-  __208 = String_new("const volatile unsigned char *");
-  __209 = String_var(__208);
-  __210 = String_new("(const volatile unsigned char *)");
-  __211 = String_var(__210);
-  __212 = String_new("for (size_t");
-  __213 = String_var(__212);
-  __214 = String_new("= 0;");
-  __215 = String_var(__214);
-  __216 = String_new("< sizeof(");
-  __217 = String_var(__216);
-  __218 = String_new("++)");
-  __219 = String_var(__218);
-  __220 = String_new("((unsigned char *)");
-  __221 = String_var(__220);
-  __222 = String_new(".payload)[");
-  __223 = String_var(__222);
-  __224 = String_new("] =");
-  __225 = String_var(__224);
-  __226 = String_new("];");
-  __227 = String_var(__226);
-  __228 = String_new("} else memcpy(");
-  __229 = String_var(__228);
-  __230 = String_new(".payload, (const void *)");
-  __231 = String_var(__230);
-  __232 = String_new("sizeof(");
-  __233 = String_var(__232);
-  __234 = String_new("));");
-  __235 = String_var(__234);
-  __236 = cons(__235, NULL);
-  __237 = Symbol_var(458361162716);
-  __238 = String_new("\n");
-  __239 = String_new("\\\n");
-  __240 = String_new("initializer:");
-  __241 = String_new(":");
-  __242 = String_new("expanded:");
-  __243 = String_new("#define ");
-  __244 = String_new(") ");
-  __245 = Symbol_var(357722);
-  __246 = Symbol_var(8932560010);
-  __247 = Symbol_var(157714837990);
-  __248 = Symbol_var(150408);
-  __249 = cons(__114, NULL);
-  __250 = cons(__114, __249);
-  __251 = cons(__248, __250);
-  __252 = List_var(__251);
-  __253 = cons(__252, NULL);
-  __254 = cons(__247, __253);
-  __255 = List_var(__254);
-  __256 = cons(__255, NULL);
-  __257 = String_new("_Generic(");
-  __258 = Atom_intern(String_new("association"));
-  __259 = Symbol_var(8938171176);
-  __260 = Symbol_var(1992385866);
-  __261 = cons(__260, NULL);
-  __262 = cons(__259, __261);
-  __263 = cons(__258, __262);
-  __264 = String_new("default");
-  __265 = Symbol_var(62180362);
-  __266 = cons(__265, __261);
-  __267 = cons(__258, __266);
-  __268 = String_new("sizeof");
-  __269 = Symbol_var(62436);
-  __270 = Atom_intern(String_new("binding-name"));
-  __271 = Atom_intern(String_new("binding-global"));
-  __272 = cons(__271, NULL);
-  __273 = cons(__270, __272);
-  __274 = cons(__269, __273);
-  __275 = List_var(__274);
-  __276 = Symbol_var(62054);
-  __277 = Symbol_var(65112065723278);
-  __278 = Symbol_var(1362954);
-  __279 = Symbol_var(1318210446);
-  __280 = cons(__279, NULL);
-  __281 = cons(__278, __280);
-  __282 = cons(__277, __281);
-  __283 = cons(__276, __282);
-  __284 = List_var(__283);
-  __285 = cons(__284, NULL);
-  __286 = cons(__275, __285);
-  __287 = String_new("(*");
-  __288 = String_new("({ static MatchCaptureSite ");
-  __289 = String_var(__288);
-  __290 = String_new("(&");
-  __291 = String_var(__290);
-  __292 = cons(__65, NULL);
-  __293 = String_new("); })");
-  __294 = String_new("List_match");
-  __295 = String_var(__294);
-  __296 = String_new("List_try_match");
-  __297 = String_var(__296);
-  __298 = String_new("List_search");
-  __299 = String_var(__298);
-  __300 = String_new("List_try_search");
-  __301 = String_var(__300);
-  __302 = String_new("List_match_replace");
-  __303 = String_var(__302);
-  __304 = String_new("List_try_match_replace");
-  __305 = String_var(__304);
-  __306 = String_new("List_search_replace");
-  __307 = String_var(__306);
-  __308 = cons(__307, NULL);
-  __309 = cons(__305, __308);
-  __310 = cons(__303, __309);
-  __311 = cons(__301, __310);
-  __312 = cons(__299, __311);
-  __313 = cons(__297, __312);
-  __314 = cons(__295, __313);
-  __315 = String_new("x2c_match_site_");
-  __316 = String_new("Var");
-  __317 = String_var(__316);
-  __318 = cons(__317, NULL);
-  __319 = String_new("void");
-  __320 = String_new("((void) 0, Void)");
-  __321 = String_new("String");
-  __322 = String_var(__321);
-  __323 = cons(__322, NULL);
-  __324 = String_new("String_new");
-  __325 = String_new("Symbol");
-  __326 = String_var(__325);
-  __327 = cons(__326, NULL);
-  __328 = String_new("Atom");
-  __329 = String_var(__328);
-  __330 = cons(__329, NULL);
-  __331 = String_new("L");
-  __332 = String_new("LL");
-  __333 = String_new("(-");
-  __334 = String_new(" - 1");
-  __335 = String_new("-");
-  __336 = String_new("Symbol_var(Symbol_new(");
-  __337 = String_new("))");
-  __338 = String_new("Atom_intern(String_new(");
-  __339 = Symbol_var(292894421269412);
-  __340 = String_new("native alias ");
-  __341 = String_new(" does not match ");
-  __342 = String_new(" ");
-  __343 = String_new("\");");
-  __344 = String_new("#ifndef X2CCPP");
-  __345 = String_new("_Generic(&");
-  __346 = String_new(": 1, default: 0), ");
-  __347 = String_new("#endif");
-  __348 = String_new("typedef");
-  __349 = Symbol_var(30723082);
-  __350 = String_var(__241);
-  __351 = cons(__139, NULL);
-  __352 = String_new("[]");
-  __353 = String_var(__352);
-  __354 = cons(__353, NULL);
+  __128 = cons(__123, __127);
+  __129 = List_var(__128);
+  __130 = cons(__129, NULL);
+  __131 = cons(__122, __130);
+  __132 = cons(__114, __131);
+  __133 = String_new("__builtin_choose_expr(");
+  __134 = String_var(__133);
+  __135 = String_new("");
+  __136 = String_new(" =");
+  __137 = String_new("[");
+  __138 = String_var(__137);
+  __139 = String_new("]");
+  __140 = String_var(__139);
+  __141 = String_new(".");
+  __142 = String_var(__141);
+  __143 = String_new("place the declaration before the switch " "or within one case block");
+  __144 = String_new("switch cannot bypass dynamic static initialization");
+  __145 = String_new("typedef");
+  __146 = String_var(__145);
+  __147 = String_new(";");
+  __148 = String_var(__147);
+  __149 = cons(__148, NULL);
+  __150 = String_new("static _Thread_local");
+  __151 = String_new("static");
+  __152 = String_new("=");
+  __153 = String_var(__152);
+  __154 = String_new("typedef __typeof__(");
+  __155 = String_var(__154);
+  __156 = String_new("&");
+  __157 = String_new("_Static_assert(__builtin_constant_p(sizeof(");
+  __158 = String_var(__157);
+  __159 = String_new(")),");
+  __160 = String_var(__159);
+  __161 = String_new("\"static object size must be constant\");");
+  __162 = String_var(__161);
+  __163 = cons(__162, NULL);
+  __164 = cons(__160, __163);
+  __165 = String_new("1");
+  __166 = String_new("0");
+  __167 = String_new("X2CStatic");
+  __168 = String_var(__167);
+  __169 = String_new("= {0};");
+  __170 = String_var(__169);
+  __171 = String_new("*");
+  __172 = String_var(__171);
+  __173 = String_new("if (x2c_static_acquire(&");
+  __174 = String_var(__173);
+  __175 = String_new(", sizeof(");
+  __176 = String_var(__175);
+  __177 = String_new("),");
+  __178 = String_var(__177);
+  __179 = String_new("_Alignof(");
+  __180 = String_var(__179);
+  __181 = String_new(")) {");
+  __182 = String_var(__181);
+  __183 = String_new(".payload;");
+  __184 = String_var(__183);
+  __185 = String_new("X2CCleanup");
+  __186 = String_var(__185);
+  __187 = String_new("= { .fn = x2c_static_abort,");
+  __188 = String_var(__187);
+  __189 = String_new(".env = &");
+  __190 = String_var(__189);
+  __191 = String_new("x2c_cleanup_push(&");
+  __192 = String_var(__191);
+  __193 = String_new("x2c_static_commit(&");
+  __194 = String_var(__193);
+  __195 = String_new("x2c_cleanup_leave(&");
+  __196 = String_var(__195);
+  __197 = String_new("(void)(");
+  __198 = String_var(__197);
+  __199 = String_new(".payload);");
+  __200 = String_var(__199);
+  __201 = cons(__200, NULL);
+  __202 = Symbol_var(19826024);
+  __203 = String_new("if (_Generic((");
+  __204 = String_var(__203);
+  __205 = String_new("*)0, volatile");
+  __206 = String_var(__205);
+  __207 = String_new("*: 1, default: 0)) {");
+  __208 = String_var(__207);
+  __209 = String_new("const volatile unsigned char *");
+  __210 = String_var(__209);
+  __211 = String_new("(const volatile unsigned char *)");
+  __212 = String_var(__211);
+  __213 = String_new("for (size_t");
+  __214 = String_var(__213);
+  __215 = String_new("= 0;");
+  __216 = String_var(__215);
+  __217 = String_new("< sizeof(");
+  __218 = String_var(__217);
+  __219 = String_new("++)");
+  __220 = String_var(__219);
+  __221 = String_new("((unsigned char *)");
+  __222 = String_var(__221);
+  __223 = String_new(".payload)[");
+  __224 = String_var(__223);
+  __225 = String_new("] =");
+  __226 = String_var(__225);
+  __227 = String_new("];");
+  __228 = String_var(__227);
+  __229 = String_new("} else memcpy(");
+  __230 = String_var(__229);
+  __231 = String_new(".payload, (const void *)");
+  __232 = String_var(__231);
+  __233 = String_new("sizeof(");
+  __234 = String_var(__233);
+  __235 = String_new("));");
+  __236 = String_var(__235);
+  __237 = cons(__236, NULL);
+  __238 = Symbol_var(458361162716);
+  __239 = String_new("\n");
+  __240 = String_new("\\\n");
+  __241 = String_new("initializer:");
+  __242 = String_new(":");
+  __243 = String_new("expanded:");
+  __244 = String_new("#define ");
+  __245 = String_new(") ");
+  __246 = Symbol_var(357722);
+  __247 = Symbol_var(8932560010);
+  __248 = Symbol_var(157714837990);
+  __249 = Symbol_var(150408);
+  __250 = cons(__115, NULL);
+  __251 = cons(__115, __250);
+  __252 = cons(__249, __251);
+  __253 = List_var(__252);
+  __254 = cons(__253, NULL);
+  __255 = cons(__248, __254);
+  __256 = List_var(__255);
+  __257 = cons(__256, NULL);
+  __258 = String_new("_Generic(");
+  __259 = Atom_intern(String_new("association"));
+  __260 = Symbol_var(8938171176);
+  __261 = Symbol_var(1992385866);
+  __262 = cons(__261, NULL);
+  __263 = cons(__260, __262);
+  __264 = cons(__259, __263);
+  __265 = String_new("default");
+  __266 = Symbol_var(62180362);
+  __267 = cons(__266, __262);
+  __268 = cons(__259, __267);
+  __269 = String_new("sizeof");
+  __270 = Symbol_var(62436);
+  __271 = Atom_intern(String_new("binding-name"));
+  __272 = Atom_intern(String_new("binding-global"));
+  __273 = cons(__272, NULL);
+  __274 = cons(__271, __273);
+  __275 = cons(__270, __274);
+  __276 = List_var(__275);
+  __277 = Symbol_var(62054);
+  __278 = Symbol_var(65112065723278);
+  __279 = Symbol_var(1362954);
+  __280 = Symbol_var(1318210446);
+  __281 = cons(__280, NULL);
+  __282 = cons(__279, __281);
+  __283 = cons(__278, __282);
+  __284 = cons(__277, __283);
+  __285 = List_var(__284);
+  __286 = cons(__285, NULL);
+  __287 = cons(__276, __286);
+  __288 = String_new("(*");
+  __289 = String_new("({ static MatchCaptureSite ");
+  __290 = String_var(__289);
+  __291 = String_new("(&");
+  __292 = String_var(__291);
+  __293 = cons(__65, NULL);
+  __294 = String_new("); })");
+  __295 = String_new("List_match");
+  __296 = String_var(__295);
+  __297 = String_new("List_try_match");
+  __298 = String_var(__297);
+  __299 = String_new("List_search");
+  __300 = String_var(__299);
+  __301 = String_new("List_try_search");
+  __302 = String_var(__301);
+  __303 = String_new("List_match_replace");
+  __304 = String_var(__303);
+  __305 = String_new("List_try_match_replace");
+  __306 = String_var(__305);
+  __307 = String_new("List_search_replace");
+  __308 = String_var(__307);
+  __309 = cons(__308, NULL);
+  __310 = cons(__306, __309);
+  __311 = cons(__304, __310);
+  __312 = cons(__302, __311);
+  __313 = cons(__300, __312);
+  __314 = cons(__298, __313);
+  __315 = cons(__296, __314);
+  __316 = String_new("x2c_match_site_");
+  __317 = String_new("Var");
+  __318 = String_var(__317);
+  __319 = cons(__318, NULL);
+  __320 = String_new("void");
+  __321 = String_new("((void) 0, Void)");
+  __322 = String_new("String");
+  __323 = String_var(__322);
+  __324 = cons(__323, NULL);
+  __325 = String_new("String_new");
+  __326 = String_new("Symbol");
+  __327 = String_var(__326);
+  __328 = cons(__327, NULL);
+  __329 = String_new("Atom");
+  __330 = String_var(__329);
+  __331 = cons(__330, NULL);
+  __332 = String_new("L");
+  __333 = String_new("LL");
+  __334 = String_new("(-");
+  __335 = String_new(" - 1");
+  __336 = String_new("-");
+  __337 = String_new("Symbol_var(Symbol_new(");
+  __338 = String_new("))");
+  __339 = String_new("Atom_intern(String_new(");
+  __340 = Symbol_var(292894421269412);
+  __341 = String_new("native alias ");
+  __342 = String_new(" does not match ");
+  __343 = String_new(" ");
+  __344 = String_new("\");");
+  __345 = String_new("#ifndef X2CCPP");
+  __346 = String_new("_Generic(&");
+  __347 = String_new(": 1, default: 0), ");
+  __348 = String_new("#endif");
+  __349 = String_new("typedef");
+  __350 = Symbol_var(30723082);
+  __351 = String_var(__242);
+  __352 = cons(__140, NULL);
+  __353 = String_new("[]");
+  __354 = String_var(__353);
+  __355 = cons(__354, NULL);
 }
 
 Array Compiler_emit(Compiler c, List ast, Map cache_bindings){
-  if(! __355) __356();
+  if(! __356) __357();
   Emitter e ={
     .c = c, .origin = 0, .native_macros = Array_new(), .out = Array_new(), .cache_bindings = cache_bindings
   }
@@ -647,7 +648,7 @@ Array Compiler_emit(Compiler c, List ast, Map cache_bindings){
 }
 
 List Compiler_render_placed(Compiler c, List code, Map held){
-  if(! __355) __356();
+  if(! __356) __357();
   Scope_open_arena();
   {
     X2CCleanup _121 ={
@@ -1410,16 +1411,25 @@ static String f8_dispatch____c_string_literal(String value){
   return String_join(NULL, cons(String_var(__104), cons(String_var(String_escape(value)), cons(String_var(__104), NULL))));
 }
 
+List Compiler_fact(Compiler, Var);
+
 String Compiler_preproc_include_target(String, int *);
 
 int Path_is_x2c_source(String);
 
 static List f8_dispatch____preproc(Emitter * e, List ast){
+  if(Map_truth((* e).c -> string_definitions) &&(* e).origin){
+    List where = Compiler_origin_location((* e).c, (* e).origin);
+    int header =(* e).cache_bindings == NULL;
+    Var offset = List_assoc(where, Symbol_var(1133019155420));
+    List definitions = Compiler_fact((* e).c, List_var(cons(__105, cons(int_var(header), cons(offset, NULL)))));
+    if(List_truth(definitions)) return cons(List_cadr(ast), definitions);
+  }
   int angle = 0;
   String target = Compiler_preproc_include_target(Var_as_string(List_cadr(ast)), &(angle));
   if(! String_truth(target) || ! Path_is_x2c_source(target)) return List_cdr(ast);
-  String stem = String_getslice(target, (-2147483647 - 1), x2c_slice_bound(String_rfind(target, __105)), 1);
-  String out = String_join(NULL, cons(String_var(__106), cons(String_var(stem), cons(String_var(__107), NULL))));
+  String stem = String_getslice(target, (-2147483647 - 1), x2c_slice_bound(String_rfind(target, __106)), 1);
+  String out = String_join(NULL, cons(String_var(__107), cons(String_var(stem), cons(String_var(__108), NULL))));
   return cons(String_var(out), NULL);
 }
 
@@ -1447,7 +1457,7 @@ static List _commas(List items){
 }
 
 static List _parens(List decl){
-  return cons(__109, List_append(decl, __112));
+  return cons(__110, List_append(decl, __113));
 }
 
 static List Type_list(Type);
@@ -1456,12 +1466,12 @@ static List _initializer_value(Emitter * e, List ast){
   List source = NULL;
   List functions = Ast_initializer_functions(ast, &(source));
   if(List_truth(functions)) return _tokens(&((* e)), List_var(({
-    Var _150 = List_var(cons(__113, cons(__114, cons(List_var(cons(__115, functions)), NULL))));  Var _151 = List_var(cons(__116, cons(List_var(source), NULL)));  cons(__117, cons(_150, cons(_151, NULL)));
+    Var _150 = List_var(cons(__114, cons(__115, cons(List_var(cons(__116, functions)), NULL))));  Var _151 = List_var(cons(__117, cons(List_var(source), NULL)));  cons(__118, cons(_150, cons(_151, NULL)));
   }
   )));
   List input = NULL;
   List cases = Ast_initializer_cases(ast, &(input));
-  if(List_truth(input)) return _initializer_macro(&((* e)), input, cons(__115, cases));
+  if(List_truth(input)) return _initializer_macro(&((* e)), input, cons(__116, cases));
   List result = NULL;
   {
     List choice;
@@ -1480,9 +1490,9 @@ static List _initializer_value(Emitter * e, List ast){
           List _153 = value;
           {List _154, _155, _156, _157; if(_153 && _153 ->car.u64 == 9224497936761996324ULL &&(_154 = _153 ->cdr) &&(_155 = _154 ->cdr) &&(Var_is(_155 -> car, 806120) &&(_156 = Var_list_payload(_155 -> car), 1)) && _156 && _156 ->car.u64 == 9224505593647287562ULL && !(_157 = _155 ->cdr)){
             value = List_truth(Type_list(type)) ?({
-              Var _158 = List_var(type);  Var _159 = List_var(cons(__118, cons(List_var(type), cons(List_var(value), NULL))));  cons(__113, cons(_158, cons(_159, NULL)));
+              Var _158 = List_var(type);  Var _159 = List_var(cons(__119, cons(List_var(type), cons(List_var(value), NULL))));  cons(__114, cons(_158, cons(_159, NULL)));
             }
-            ) : __131;
+            ) : __132;
           }
 
         }
@@ -1492,7 +1502,7 @@ static List _initializer_value(Emitter * e, List ast){
       if(! List_truth(result) || ! List_truth(condition)) result = emitted;
       else{
         List test = _tokens(&((* e)), List_var(condition));
-        result = cons(__133, List_append(test, cons(__65, List_append(emitted, cons(__65, List_append(result, __112))))));
+        result = cons(__134, List_append(test, cons(__65, List_append(emitted, cons(__65, List_append(result, __113))))));
       }
 
     }
@@ -1504,17 +1514,17 @@ return result;
 }
 
 static List _index_init(Emitter * e, Var index, List value){
-  String assign = x2c_var_equal_lane(List_car(value), Symbol_var(9639129704)) || x2c_var_equal_lane(List_car(value), Symbol_var(20762258403944)) ? __134 : __135;
+  String assign = x2c_var_equal_lane(List_car(value), Symbol_var(9639129704)) || x2c_var_equal_lane(List_car(value), Symbol_var(20762258403944)) ? __135 : __136;
   return({
-    List _160 = _tokens(&((* e)), index);  Var _161 = String_var(assign);  List _162 = _tokens(&((* e)), List_var(value));  cons(__137, List_append(_160, cons(__139, cons(_161, _162))));
+    List _160 = _tokens(&((* e)), index);  Var _161 = String_var(assign);  List _162 = _tokens(&((* e)), List_var(value));  cons(__138, List_append(_160, cons(__140, cons(_161, _162))));
   }
   );
 }
 
 static List _dot_init(Emitter * e, Var field, List value){
-  String assign = x2c_var_equal_lane(List_car(value), Symbol_var(9639129704)) || x2c_var_equal_lane(List_car(value), Symbol_var(20762258403944)) ? __134 : __34;
+  String assign = x2c_var_equal_lane(List_car(value), Symbol_var(9639129704)) || x2c_var_equal_lane(List_car(value), Symbol_var(20762258403944)) ? __135 : __34;
   return({
-    List _163 = _tokens(&((* e)), field);  Var _164 = String_var(assign);  List _165 = _tokens(&((* e)), List_var(value));  cons(__141, List_append(_163, cons(_164, _165)));
+    List _163 = _tokens(&((* e)), field);  Var _164 = String_var(assign);  List _165 = _tokens(&((* e)), List_var(value));  cons(__142, List_append(_163, cons(_164, _165)));
   }
   );
 }
@@ -1533,8 +1543,8 @@ static List _local_static(Emitter * e, List declaration, List body){
   if(f14_initialization____static_case_entry(body)){
     (* e).c -> origin =(* e).origin;
     {
-      String _48 = __142;
-      Compiler_report_error((* e).c, 354920, __143, NULL, cons(String_var(_48), NULL));
+      String _48 = __143;
+      Compiler_report_error((* e).c, 354920, __144, NULL, cons(String_var(_48), NULL));
     }
 
   }
@@ -1546,8 +1556,8 @@ static List _local_static(Emitter * e, List declaration, List body){
   String base_name = Compiler_fresh_local((* e).c);
   List base_decl = _semantic_name(&((* e)), Type_declared(declared_base), base_name);
   Array output = Array_new();
-  Array_push(output, List_var(cons(__145, List_append(base_decl, __148))));
-  String storage = Type_is_threaded(declared_base) ? __149 : __150;
+  Array_push(output, List_var(cons(__146, List_append(base_decl, __149))));
+  String storage = Type_is_threaded(declared_base) ? __150 : __151;
   {
     List binding;
     List _52 = List_cdr(bindings);
@@ -1644,8 +1654,8 @@ static void f14_initialization____static_binding(Emitter * e, List binding, Type
   }
   if(! List_truth(initial) || ! Compiler_static_value_is_runtime((* e).c, initial, (* e).static_objects)){
     List native = _semantic_name(&((* e)), type, spelling);
-    List value = List_truth(initial) ? cons(__152, _tokens(&((* e)), List_var(initial))) : NULL;
-    Array_push(output, List_var(cons(String_var(storage), List_append(native, List_append(value, __148)))));
+    List value = List_truth(initial) ? cons(__153, _tokens(&((* e)), List_var(initial))) : NULL;
+    Array_push(output, List_var(cons(String_var(storage), List_append(native, List_append(value, __149)))));
     return;
   }
   (* e).static_support = 1;
@@ -1682,13 +1692,13 @@ static void f14_initialization____prepare(f14_initialization___StaticRuntime * r
     (* r).slot = Compiler_fresh_local((*(* r).e).c);
     (* r).formal = Compiler_fresh_local((*(* r).e).c);
     List probe_decl = _semantic_name(&((*(* r).e)), Type_reference((* r).type), (* r).slot);
-    Array_push((* r).output, List_var(List_append(probe_decl, __148)));
+    Array_push((* r).output, List_var(List_append(probe_decl, __149)));
     Map_setindex((* r).e -> static_objects, List_var((* r).name), String_var((* r).slot));
     (* r).prefix =({
-      Var _185 = String_var((* r).formal);  Var _186 = String_var((* r).alias);  cons(__154, cons(_185, cons(__111, cons(_186, __148))));
+      Var _185 = String_var((* r).formal);  Var _186 = String_var((* r).alias);  cons(__155, cons(_185, cons(__112, cons(_186, __149))));
     }
     );
-    (* r).source = cons(String_var(__155), cons(String_var((* r).formal), NULL));
+    (* r).source = cons(String_var(__156), cons(String_var((* r).formal), NULL));
     (* r).object =(* r).alias;
     return;
   }
@@ -1696,32 +1706,32 @@ static void f14_initialization____prepare(f14_initialization___StaticRuntime * r
   Map_setindex((* r).e -> static_objects, List_var((* r).name), String_var((* r).pointer));
   List value = _tokens(&((*(* r).e)), List_var((* r).initial));
   (* r).prefix =({
-    List _187 = alias_decl;  Var _188 = String_var((* r).alias);  cons(__145, List_append(_187, cons(__147, cons(__157, cons(_188, __163)))));
+    List _187 = alias_decl;  Var _188 = String_var((* r).alias);  cons(__146, List_append(_187, cons(__148, cons(__158, cons(_188, __164)))));
   }
   );
   (* r).initial_copy =({
-    Var _189 = String_var((* r).alias);  Var _190 = String_var((* r).temporary);  cons(_189, cons(_190, cons(__152, List_append(value, __148))));
+    Var _189 = String_var((* r).alias);  Var _190 = String_var((* r).temporary);  cons(_189, cons(_190, cons(__153, List_append(value, __149))));
   }
   );
-  (* r).source = cons(String_var(__155), cons(String_var((* r).temporary), NULL));
+  (* r).source = cons(String_var(__156), cons(String_var((* r).temporary), NULL));
 }
 
 static void f14_initialization____static(f14_initialization___StaticRuntime * r){
-  String threaded_flag = Type_is_threaded((* r).declared_base) ? __164 : __165;
+  String threaded_flag = Type_is_threaded((* r).declared_base) ? __165 : __166;
   List copy = f14_initialization____static_copy(&((*(* r).e)), (* r).alias, (* r).guard, (* r).source, (* r).object);
   List acquisition =({
-    List _191 =(* r).prefix;  Var _192 = String_var((* r).storage);  Var _193 = String_var((* r).guard);  Var _194 = String_var((* r).alias);  Var _195 = String_var((* r).pointer);  Var _196 = String_var((* r).guard);  Var _197 = String_var((* r).alias);  Var _198 = String_var((* r).alias);  Var _199 = String_var(threaded_flag);  Var _200 = String_var((* r).slot);  Var _201 = String_var((* r).guard);  Var _202 = String_var((* r).cleanup);  Var _203 = String_var((* r).guard);  Var _204 = String_var((* r).cleanup);  List _205 =(* r).initial_copy;  List _206 = copy;  Var _207 = String_var((* r).guard);  Var _208 = String_var((* r).cleanup);  Var _209 = String_var((* r).pointer);  Var _210 = String_var((* r).guard);  List_append(_191, cons(_192, cons(__167, cons(_193, cons(__169, cons(_194, cons(__171, cons(_195, cons(__147, cons(__173, cons(_196, cons(__175, cons(_197, cons(__177, cons(__179, cons(_198, cons(__177, cons(_199, cons(__181, cons(_200, cons(__152, cons(_201, cons(__183, cons(__185, cons(_202, cons(__187, cons(__189, cons(_203, cons(__76, cons(__191, cons(_204, cons(__80, List_append(_205, List_append(_206, cons(__193, cons(_207, cons(__80, cons(__195, cons(_208, cons(__80, cons(__82, cons(__197, cons(_209, cons(__152, cons(_210, __200)))))))))))))))))))))))))))))))))))))))))))));
+    List _191 =(* r).prefix;  Var _192 = String_var((* r).storage);  Var _193 = String_var((* r).guard);  Var _194 = String_var((* r).alias);  Var _195 = String_var((* r).pointer);  Var _196 = String_var((* r).guard);  Var _197 = String_var((* r).alias);  Var _198 = String_var((* r).alias);  Var _199 = String_var(threaded_flag);  Var _200 = String_var((* r).slot);  Var _201 = String_var((* r).guard);  Var _202 = String_var((* r).cleanup);  Var _203 = String_var((* r).guard);  Var _204 = String_var((* r).cleanup);  List _205 =(* r).initial_copy;  List _206 = copy;  Var _207 = String_var((* r).guard);  Var _208 = String_var((* r).cleanup);  Var _209 = String_var((* r).pointer);  Var _210 = String_var((* r).guard);  List_append(_191, cons(_192, cons(__168, cons(_193, cons(__170, cons(_194, cons(__172, cons(_195, cons(__148, cons(__174, cons(_196, cons(__176, cons(_197, cons(__178, cons(__180, cons(_198, cons(__178, cons(_199, cons(__182, cons(_200, cons(__153, cons(_201, cons(__184, cons(__186, cons(_202, cons(__188, cons(__190, cons(_203, cons(__76, cons(__192, cons(_204, cons(__80, List_append(_205, List_append(_206, cons(__194, cons(_207, cons(__80, cons(__196, cons(_208, cons(__80, cons(__82, cons(__198, cons(_209, cons(__153, cons(_210, __201)))))))))))))))))))))))))))))))))))))))))))));
   }
   );
   if((* r).inferred){
     List operand =({
       Var _213 = List_var((* r).type);  Var _214 = List_var(({
-        Var _211 = List_var((* r).type);  Var _212 = List_var((* r).initial);  cons(__118, cons(_211, cons(_212, NULL)));
+        Var _211 = List_var((* r).type);  Var _212 = List_var((* r).initial);  cons(__119, cons(_211, cons(_212, NULL)));
       }
-      ));  cons(__113, cons(_213, cons(_214, NULL)));
+      ));  cons(__114, cons(_213, cons(_214, NULL)));
     }
     );
-    acquisition = _initializer_macro(&((*(* r).e)), cons(__201, cons(List_var(({
+    acquisition = _initializer_macro(&((*(* r).e)), cons(__202, cons(List_var(({
       Var _215 = String_var((* r).formal);  cons(_215, cons(List_var(operand), NULL));
     }
     )), NULL)), acquisition);
@@ -1733,7 +1743,7 @@ static void f14_initialization____static(f14_initialization___StaticRuntime * r)
 static List f14_initialization____static_copy(Emitter * e, String alias, String guard, List source, String object){
   String data = Compiler_fresh_local((* e).c);
   String index = Compiler_fresh_local((* e).c);
-  return cons(__203, cons(String_var(alias), cons(__205, cons(String_var(alias), cons(__207, cons(__209, cons(String_var(data), cons(__152, cons(__211, List_append(source, cons(__147, cons(__213, cons(String_var(index), cons(__215, cons(String_var(index), cons(__217, cons(String_var(object), cons(__80, cons(String_var(index), cons(__219, cons(__221, cons(String_var(guard), cons(__223, cons(String_var(index), cons(__225, cons(String_var(data), cons(__137, cons(String_var(index), cons(__227, cons(__229, cons(String_var(guard), cons(__231, List_append(source, cons(__65, cons(__233, cons(String_var(object), __236))))))))))))))))))))))))))))))))))));
+  return cons(__204, cons(String_var(alias), cons(__206, cons(String_var(alias), cons(__208, cons(__210, cons(String_var(data), cons(__153, cons(__212, List_append(source, cons(__148, cons(__214, cons(String_var(index), cons(__216, cons(String_var(index), cons(__218, cons(String_var(object), cons(__80, cons(String_var(index), cons(__220, cons(__222, cons(String_var(guard), cons(__224, cons(String_var(index), cons(__226, cons(String_var(data), cons(__138, cons(String_var(index), cons(__228, cons(__230, cons(String_var(guard), cons(__232, List_append(source, cons(__65, cons(__234, cons(String_var(object), __237))))))))))))))))))))))))))))))))))));
 }
 
 static List _source_initializer(Emitter * e, List function){
@@ -1745,10 +1755,10 @@ static List _source_initializer(Emitter * e, List function){
   Array inputs = Array_new(), declarations = Array_new();
   body = f14_initialization____capture_source(&((* e)), body, inputs, declarations);
   List emitted =({
-    List _217 = Array_list_free(declarations);  Var _218 = List_var(cons(__237, cons(List_var(type), cons(List_var(binding), cons(List_var(body), NULL)))));  List_append(_217, cons(_218, NULL));
+    List _217 = Array_list_free(declarations);  Var _218 = List_var(cons(__238, cons(List_var(type), cons(List_var(binding), cons(List_var(body), NULL)))));  List_append(_217, cons(_218, NULL));
   }
   );
-  return _initializer_macro(&((* e)), cons(__201, Array_list_free(inputs)), emitted);
+  return _initializer_macro(&((* e)), cons(__202, Array_list_free(inputs)), emitted);
 }
 
 static List _initializer_macro(Emitter * e, List input, List body){
@@ -1790,7 +1800,7 @@ static List _initializer_macro(Emitter * e, List input, List body){
         {
           Array tokens = _captured(&((* e)), List_var(body));
           String formatted = String_new(Compiler_code_pretty_string((* e).c, tokens, NULL));
-          replacement = String_replace(String_rstrip(formatted, cons(String_var(__238), NULL)), __238, __239, NULL);
+          replacement = String_replace(String_rstrip(formatted, cons(String_var(__239), NULL)), __239, __240, NULL);
         }
 
       }
@@ -1799,14 +1809,14 @@ static List _initializer_macro(Emitter * e, List input, List body){
 
   }
   String key =({
-    Var _223 = String_var((* e).c -> filename);  Var _224 = String_var(Compiler_fresh_global((* e).c));  String_join(NULL, cons(String_var(__240), cons(_223, cons(String_var(__241), cons(_224, NULL)))));
+    Var _223 = String_var((* e).c -> filename);  Var _224 = String_var(Compiler_fresh_global((* e).c));  String_join(NULL, cons(String_var(__241), cons(_223, cons(String_var(__242), cons(_224, NULL)))));
   }
   );
   String name = Compiler_stable_global((* e).c, key);
-  String expanded = Compiler_stable_global((* e).c, String_join(NULL, cons(String_var(__242), cons(String_var(key), NULL))));
-  String definition = String_join(NULL, cons(String_var(__243), cons(String_var(expanded), cons(String_var(__108), cons(String_var(formal), cons(String_var(__244), cons(String_var(replacement), NULL)))))));
+  String expanded = Compiler_stable_global((* e).c, String_join(NULL, cons(String_var(__243), cons(String_var(key), NULL))));
+  String definition = String_join(NULL, cons(String_var(__244), cons(String_var(expanded), cons(String_var(__109), cons(String_var(formal), cons(String_var(__245), cons(String_var(replacement), NULL)))))));
   Array_push((* e).native_macros, List_var(cons(String_var(expanded), cons(String_var(definition), NULL))));
-  String forwarding = String_join(NULL, cons(String_var(__243), cons(String_var(name), cons(String_var(__108), cons(String_var(formal), cons(String_var(__244), cons(String_var(expanded), cons(String_var(__108), cons(String_var(formal), cons(String_var(__110), NULL))))))))));
+  String forwarding = String_join(NULL, cons(String_var(__244), cons(String_var(name), cons(String_var(__109), cons(String_var(formal), cons(String_var(__245), cons(String_var(expanded), cons(String_var(__109), cons(String_var(formal), cons(String_var(__111), NULL))))))))));
   Array_push((* e).native_macros, List_var(cons(String_var(name), cons(String_var(forwarding), NULL))));
   Array arguments = Array_new();
   {
@@ -1818,14 +1828,14 @@ static List _initializer_macro(Emitter * e, List input, List body){
       argument = Var_list_payload(_74);
       {
         List emitted = _tokens(&((* e)), List_cadr(argument));
-        Array_push(arguments, List_var(cons(__109, List_append(emitted, __112))));
+        Array_push(arguments, List_var(cons(__110, List_append(emitted, __113))));
       }
 
     }
 
   }
   return({
-    Var _225 = String_var(name);  List _226 = _commas(Array_list_free(arguments));  cons(_225, cons(__109, List_append(_226, __112)));
+    Var _225 = String_var(name);  List _226 = _commas(Array_list_free(arguments));  cons(_225, cons(__110, List_append(_226, __113)));
   }
   );
 }
@@ -1854,7 +1864,7 @@ static List f14_initialization____capture_source(Emitter * e, List node, Array i
         content = _131;
         {
           List captured = f14_initialization____capture_source(&((* e)), Var_list_payload(content), inputs, declarations);
-          return cons(__113, cons(type, cons(List_var(captured), NULL)));
+          return cons(__114, cons(type, cons(List_var(captured), NULL)));
         }
 
       }
@@ -1881,10 +1891,10 @@ static List f14_initialization____capture_source(Emitter * e, List node, Array i
         if(opaque || ! f14_initialization____source_type_definition(Var_list_payload(content))){
           String formal = Compiler_fresh_local((* e).c);
           Array_push(inputs, List_var(cons(String_var(formal), cons(List_var(node), NULL))));
-          return cons(__113, cons(type, cons(String_var(formal), NULL)));
+          return cons(__114, cons(type, cons(String_var(formal), NULL)));
         }
         List captured = f14_initialization____capture_source(&((* e)), Var_list_payload(content), inputs, declarations);
-        return cons(__113, cons(type, cons(List_var(captured), NULL)));
+        return cons(__114, cons(type, cons(List_var(captured), NULL)));
       }
 
     }
@@ -1896,7 +1906,7 @@ static List f14_initialization____capture_source(Emitter * e, List node, Array i
       arguments = _131;
       {
         List captured = f14_initialization____capture_source(&((* e)), Var_list_payload(arguments), inputs, declarations);
-        return cons(__117, cons(callee, cons(List_var(captured), NULL)));
+        return cons(__118, cons(callee, cons(List_var(captured), NULL)));
       }
 
     }
@@ -1921,22 +1931,22 @@ static List f14_initialization____capture_definition(Emitter * e, List node, Arr
         body = _126;
         {
           String name = Compiler_fresh_global((* e).c);
-          definition = List_type(cons(__245, cons(String_var(name), cons(body, NULL))));
-          reference = List_type(cons(__245, cons(String_var(name), NULL)));
+          definition = List_type(cons(__246, cons(String_var(name), cons(body, NULL))));
+          reference = List_type(cons(__246, cons(String_var(name), NULL)));
         }
 
       }
       break;}}{List _253, _254, _255; Var _126; if(_252 && _252 ->car.u64 == 9224497936761976154ULL &&(_253 = _252 ->cdr) &&(_126 = _253 ->car, 1) &&(_254 = _253 ->cdr) && !(_255 = _254 ->cdr)){{
         Var tag;
         tag = _126;
-        reference = List_type(cons(__245, cons(tag, NULL)));
+        reference = List_type(cons(__246, cons(tag, NULL)));
       }
       break;}} default: break;
     }
 
   }
   definition = List_type(f14_initialization____capture_children(&((* e)), Type_list(definition), inputs, declarations));
-  Array_push(declarations, List_var(cons(__246, cons(List_var(definition), __256))));
+  Array_push(declarations, List_var(cons(__247, cons(List_var(definition), __257))));
   return Type_list(reference);
 }
 
@@ -2073,7 +2083,7 @@ static void _postfix(Emitter * e, Symbol operator, Var argument){
 }
 
 static void _generic(Emitter * e, Var control, List associations){
-  _put(&((* e)), String_var(__257));
+  _put(&((* e)), String_var(__258));
   _node(&((* e)), control);
   _put(&((* e)), String_var(__15));
   int first = 1;
@@ -2090,17 +2100,17 @@ static void _generic(Emitter * e, Var control, List associations){
         {
           List _274 = association;
           switch(0){
-            default:{List _275, _276, _277; Var _126; if(_274 && Var_equal(_274 -> car, __263 -> car) &&(_275 = _274 ->cdr) && _275 ->car.u64 == 9224497945699789608ULL &&(_276 = _275 ->cdr) &&(_126 = _276 ->car, 1) && !(_277 = _276 ->cdr)){{
+            default:{List _275, _276, _277; Var _126; if(_274 && Var_equal(_274 -> car, __264 -> car) &&(_275 = _274 ->cdr) && _275 ->car.u64 == 9224497945699789608ULL &&(_276 = _275 ->cdr) &&(_126 = _276 ->car, 1) && !(_277 = _276 ->cdr)){{
               Var value;
               value = _126;
               {
-                _put(&((* e)), String_var(__264));
+                _put(&((* e)), String_var(__265));
                 _put(&((* e)), String_var(__19));
                 _node(&((* e)), value);
               }
 
             }
-            break;}}{List _275, _276, _277; Var _126, _131; if(_274 && Var_equal(_274 -> car, __267 -> car) &&(_275 = _274 ->cdr) &&(_126 = _275 ->car, 1) &&(_276 = _275 ->cdr) &&(_131 = _276 ->car, 1) && !(_277 = _276 ->cdr)){{
+            break;}}{List _275, _276, _277; Var _126, _131; if(_274 && Var_equal(_274 -> car, __268 -> car) &&(_275 = _274 ->cdr) &&(_126 = _275 ->car, 1) &&(_276 = _275 ->cdr) &&(_131 = _276 ->car, 1) && !(_277 = _276 ->cdr)){{
               Var type;
               type = _126;
               Var value;
@@ -2131,7 +2141,7 @@ static void _unary(Emitter * e, Symbol operator, Var argument){
 }
 
 static void _sizeof(Emitter * e, Var operand){
-  _put(&((* e)), String_var(__268));
+  _put(&((* e)), String_var(__269));
   _operand(&((* e)), operand, EMIT_UNARY);
 }
 
@@ -2250,7 +2260,7 @@ static void _ident(Emitter * e, Var binding){
     Var _310 = binding;
     int _307 = ! Var_is(_310, 806120);
     List _306 = Var_list_payload(_310);
-    if(! _307){List _308, _309; Var _126; if(_306 &&(Var_equal(_306 -> car, Var_list_payload(__286 -> car) -> cdr -> car) || Var_equal(_306 -> car, Var_list_payload(__286 -> car) -> cdr -> cdr -> car)) &&(_308 = _306 ->cdr) &&(_126 = _308 ->car, 1) && Var_is(_308 -> car, 1318210446) && !(_309 = _308 ->cdr)){
+    if(! _307){List _308, _309; Var _126; if(_306 &&(Var_equal(_306 -> car, Var_list_payload(__287 -> car) -> cdr -> car) || Var_equal(_306 -> car, Var_list_payload(__287 -> car) -> cdr -> cdr -> car)) &&(_308 = _306 ->cdr) &&(_126 = _308 ->car, 1) && Var_is(_308 -> car, 1318210446) && !(_309 = _308 ->cdr)){
       Var spelling;  spelling = _126;  Var _102 = spelling; {
         String spelling = Var_as_string(_102); {
           _put(&((* e)), String_var(spelling));  return;
@@ -2264,7 +2274,7 @@ static void _ident(Emitter * e, Var binding){
 
 }
 Var pointer;  if(Map_truth((* e).static_objects) && Map_try_get((* e).static_objects, binding, &(pointer))){
-  _put(&((* e)), String_var(__287));  _put(&((* e)), pointer);  _put(&((* e)), String_var(__17));  return;
+  _put(&((* e)), String_var(__288));  _put(&((* e)), pointer);  _put(&((* e)), String_var(__17));  return;
 }
 _node(&((* e)), binding);
 }
@@ -2324,9 +2334,9 @@ static int f11_expressions____match_site_call(Emitter * e, Var function, Var arg
       pattern = _126;
       if(Var_is_row(pattern, 9, 7, 4)) if(Compiler_match_pattern_is_static((* e).c, Var_list_payload(pattern))){
         String site = Compiler_fresh_local((* e).c);
-        _put_all(&((* e)), cons(__289, cons(String_var(site), cons(__147, cons(String_var(entry), cons(__291, cons(String_var(site), __292)))))));
+        _put_all(&((* e)), cons(__290, cons(String_var(site), cons(__148, cons(String_var(entry), cons(__292, cons(String_var(site), __293)))))));
         _node(&((* e)), arguments);
-        _put(&((* e)), String_var(__293));
+        _put(&((* e)), String_var(__294));
         return 1;
       }
 
@@ -2339,7 +2349,7 @@ return 0;
 }
 
 static String f11_expressions____match_site_entry(String name){
-  return String_truth(name) && List_contains(__314, String_var(name)) ? String_add(__315, String_getslice(name, 5, (-2147483647 - 1), 1)) :(String) NULL;
+  return String_truth(name) && List_contains(__315, String_var(name)) ? String_add(__316, String_getslice(name, 5, (-2147483647 - 1), 1)) :(String) NULL;
 }
 
 int Type_integer_literal_magnitude(Type, String, unsigned long long *);
@@ -2351,22 +2361,22 @@ static void _literal(Emitter * e, List ast){
   List type = Var_list_payload(List_getindex(_331, 0));
   String text = Var_as_string(List_getindex(_331, 1));
   Var value = List_getindex(_331, 2);
-  if(type == __318 && String_equal(text, __319)){
-    _put(&((* e)), String_var(__320));
+  if(type == __319 && String_equal(text, __320)){
+    _put(&((* e)), String_var(__321));
     return;
   }
-  if(type == __323){
-    _put(&((* e)), String_var(__324));
+  if(type == __324){
+    _put(&((* e)), String_var(__325));
     _put(&((* e)), String_var(__16));
     _put(&((* e)), String_var(String_join(NULL, cons(String_var(__104), cons(String_var(String_escape(text)), cons(String_var(__104), NULL))))));
     _put(&((* e)), String_var(__17));
     return;
   }
-  if(type == __327){
+  if(type == __328){
     Symbol symbol = Var_symbol(value);
     text = String_join(NULL, cons(String_var(long_str((long) symbol)), NULL));
   }
-  if(type == __330){
+  if(type == __331){
     _put(&((* e)), String_var(f11_expressions____atom_intern(text)));
     return;
   }
@@ -2375,38 +2385,38 @@ static void _literal(Emitter * e, List ast){
     unsigned long long magnitude;
     if(Type_integer_literal_magnitude(numeric, String_new(text + 1), &(magnitude))){
       unsigned long long limit = 0;
-      String suffix = __134;
+      String suffix = __135;
       switch(Type_scalar_tag(numeric)){
         case 3453797 : limit = INT_MAX;
         break;
         case 818062 : limit = LONG_MAX;
-        suffix = __331;
+        suffix = __332;
         break;
         case 25983886 : limit = LLONG_MAX;
-        suffix = __332;
+        suffix = __333;
         break;
       }
       if(limit && magnitude == limit + 1) text =({
-        Var _332 = String_var(Var_str(Var_box_ulong_long(limit)));  String_join(NULL, cons(String_var(__333), cons(_332, cons(String_var(suffix), cons(String_var(__334), cons(String_var(suffix), cons(String_var(__110), NULL)))))));
+        Var _332 = String_var(Var_str(Var_box_ulong_long(limit)));  String_join(NULL, cons(String_var(__334), cons(_332, cons(String_var(suffix), cons(String_var(__335), cons(String_var(suffix), cons(String_var(__111), NULL)))))));
       }
       );
       else if(limit) text =({
-        Var _333 = String_var(Var_str(Var_box_ulong_long(magnitude)));  String_join(NULL, cons(String_var(__335), cons(_333, cons(String_var(suffix), NULL))));
+        Var _333 = String_var(Var_str(Var_box_ulong_long(magnitude)));  String_join(NULL, cons(String_var(__336), cons(_333, cons(String_var(suffix), NULL))));
       }
       );
     }
 
   }
   int digits = String_getindex(text, 0) == '-' || String_getindex(text, 0) == '+';
-  if(String_getindex(text, digits) == '0' &&(String_getindex(text, digits + 1) == 'o' || String_getindex(text, digits + 1) == 'O')) text = String_add(String_add(String_getslice(text, (-2147483647 - 1), x2c_slice_bound(digits), 1), __165), String_new(text + digits + 2));
+  if(String_getindex(text, digits) == '0' &&(String_getindex(text, digits + 1) == 'o' || String_getindex(text, digits + 1) == 'O')) text = String_add(String_add(String_getslice(text, (-2147483647 - 1), x2c_slice_bound(digits), 1), __166), String_new(text + digits + 2));
   _put(&((* e)), String_var(text));
 }
 
 static String f11_expressions____atom_intern(String spelling){
   String text = String_join(NULL, cons(String_var(__104), cons(String_var(String_escape(spelling)), cons(String_var(__104), NULL))));
   Atom atom = Atom_intern(spelling);
-  if(Var_is(atom, 1328354264)) return String_join(NULL, cons(String_var(__336), cons(String_var(text), cons(String_var(__337), NULL))));
-  return String_join(NULL, cons(String_var(__338), cons(String_var(text), cons(String_var(__337), NULL))));
+  if(Var_is(atom, 1328354264)) return String_join(NULL, cons(String_var(__337), cons(String_var(text), cons(String_var(__338), NULL))));
+  return String_join(NULL, cons(String_var(__339), cons(String_var(text), cons(String_var(__338), NULL))));
 }
 
 static void _args(Emitter * e, List ast){
@@ -2474,7 +2484,7 @@ static void _function(Emitter * e, List type, List bindings, List body){
   List function_binding = Var_list_payload(List_cadr(bindings));
   (* e).fn_name = Ast_binding_spelling(function_binding);
   Var defer_owner;
-  if(Map_try_get(Compiler_semantic_binding_facts((* e).c), List_var(cons(__339, cons(List_var(function_binding), NULL))), &(defer_owner)))(* e).fn_name = Var_as_string(defer_owner);
+  if(Map_try_get(Compiler_semantic_binding_facts((* e).c), List_var(cons(__340, cons(List_var(function_binding), NULL))), &(defer_owner)))(* e).fn_name = Var_as_string(defer_owner);
   _node(&((* e)), List_var(type));
   {
     Map * _109 = &(* e).static_objects;
@@ -2515,16 +2525,16 @@ static List _foreign_alias(Emitter * e, List declaration, List target, List nati
   List native = _tokens(&((* e)), List_var(native_binding));
   String target_name = Compiler_emitted_binding_name((* e).c, target);
   String native_name = Compiler_emitted_binding_name((* e).c, native_binding);
-  String message = String_join(NULL, cons(String_var(__340), cons(String_var(target_name), cons(String_var(__341), cons(String_var(native_name), NULL)))));
-  String define = String_join(NULL, cons(String_var(__243), cons(String_var(target_name), cons(String_var(__342), cons(String_var(native_name), NULL)))));
+  String message = String_join(NULL, cons(String_var(__341), cons(String_var(target_name), cons(String_var(__342), cons(String_var(native_name), NULL)))));
+  String define = String_join(NULL, cons(String_var(__244), cons(String_var(target_name), cons(String_var(__343), cons(String_var(native_name), NULL)))));
   return({
-    List _346 = native;  List _347 = pointer;  Var _348 = String_var(String_join(NULL, cons(String_var(__104), cons(String_var(message), cons(String_var(__343), NULL)))));  cons(String_var(__344), cons(String_var(__41), cons(String_var(__345), List_append(_346, cons(String_var(__15), List_append(_347, cons(String_var(__346), cons(_348, cons(String_var(__347), cons(String_var(define), NULL))))))))));
+    List _346 = native;  List _347 = pointer;  Var _348 = String_var(String_join(NULL, cons(String_var(__104), cons(String_var(message), cons(String_var(__344), NULL)))));  cons(String_var(__345), cons(String_var(__41), cons(String_var(__346), List_append(_346, cons(String_var(__15), List_append(_347, cons(String_var(__347), cons(_348, cons(String_var(__348), cons(String_var(define), NULL))))))))));
   }
   );
 }
 
 static void _typedef(Emitter * e, List ast){
-  _put(&((* e)), String_var(__348));
+  _put(&((* e)), String_var(__349));
   _emit(&((* e)), List_cdr(ast));
   _put(&((* e)), String_var(__44));
   {
@@ -2542,7 +2552,7 @@ static void _typedef(Emitter * e, List ast){
           {
             List binding = Var_list_payload(List_cadr(declarator));
             Var type;
-            if(Map_try_get(Compiler_semantic_binding_facts((* e).c), List_var(cons(__349, cons(List_var(binding), NULL))), &(type)))(* e).native_aliases = cons(List_var(cons(type, cons(List_var(binding), NULL))), (* e).native_aliases);
+            if(Map_try_get(Compiler_semantic_binding_facts((* e).c), List_var(cons(__350, cons(List_var(binding), NULL))), &(type)))(* e).native_aliases = cons(List_var(cons(type, cons(List_var(binding), NULL))), (* e).native_aliases);
           }
 
         }
@@ -2656,7 +2666,7 @@ static List f12_declarations____list_declarator(Emitter * e, List decl, Type mod
   );
   if(Type_is_array(mod)) return f12_declarations____array_declarator(&((* e)), decl, Var_list_payload(List_cadr(Type_list(mod))));
   return({
-    List _366 = decl;  List _367 = _tokens(&((* e)), List_cadr(Type_list(mod)));  List_append(_366, cons(__350, _367));
+    List _366 = decl;  List _367 = _tokens(&((* e)), List_cadr(Type_list(mod)));  List_append(_366, cons(__351, _367));
   }
   );
 }
@@ -2682,13 +2692,13 @@ int Type_is_pointer(Type);
 static List f12_declarations____array_declarator(Emitter * e, List decl, List dimension){
   if(Type_is_pointer(List_type(decl))) decl = _parens(decl);
   List size = _tokens(&((* e)), List_var(dimension));
-  return List_truth(size) ? List_append(decl, cons(__137, List_append(size, __351))) : List_append(decl, __354);
+  return List_truth(size) ? List_append(decl, cons(__138, List_append(size, __352))) : List_append(decl, __355);
 }
 
 static List f12_declarations____function_declarator(Emitter * e, List decl, List parameters){
   if(Type_is_pointer(List_type(decl))) decl = _parens(decl);
   return({
-    List _369 = decl;  List _370 = _tokens(&((* e)), List_var(parameters));  List_append(_369, cons(__109, List_append(_370, __112)));
+    List _369 = decl;  List _370 = _tokens(&((* e)), List_var(parameters));  List_append(_369, cons(__110, List_append(_370, __113)));
   }
   );
 }
