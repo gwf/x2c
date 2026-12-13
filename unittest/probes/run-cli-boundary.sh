@@ -95,7 +95,7 @@ if grep -Fq 'note:' "$BUILD/unknown.stderr"; then
 fi
 
 # An omitted output directory writes beside the invocation, not the source.
-(cd "$BUILD" && "$X2C" translate "$BUILD/space dir/quoted.x")
+(cd "$BUILD" && umask 022 && "$X2C" translate "$BUILD/space dir/quoted.x")
 cmp "$BUILD/quoted.c" "$BUILD/out/quoted.c"
 cmp "$BUILD/quoted.h" "$BUILD/out/quoted.h"
 [[ -f "$BUILD/quoted.d" ]] || exit 1
@@ -108,6 +108,9 @@ import sys
 from pathlib import Path
 
 compiler, build = sys.argv[1], Path(sys.argv[2])
+for suffix in ('c', 'h', 'd', 'xi'):
+    output = build / ('quoted.' + suffix)
+    assert output.stat().st_mode & 0o777 == 0o644, output
 for command, option in [('build', '--output'), ('translate', '--out-dir')]:
     for value in [[option + '='], [option, '']]:
         result = subprocess.run(

@@ -552,7 +552,19 @@ module List _walk_cold(
   Map own_visited = {};
   foreach ((String path, Var state) in visited)
     if (state is <array>) own_visited[path] = state;
-  _walk_apart(file, canonical, text, globs.copy(), own_visited);
+  Map base = globs.copy();
+  /* The symbol copy already contains the runtime declarations. Install
+     their macro effects in the provider too, just as an explicit include
+     would. Do not inherit macros from the including file. */
+  if (Path.is_x2c_source(canonical) && !Compiler.is_runtime_source(canonical)) {
+    String runtime = _canonical_path(%"$(x2c_get_root())/lib/x2c.x");
+    if (visited[runtime] == 1)
+      with (file.builtin_defs = 1) {
+        _replay_included(
+          file, base, runtime, own_visited, NULL, NULL, NULL, NULL);
+      }
+  }
+  _walk_apart(file, canonical, text, base, own_visited);
   c.merge_translation_dependencies(file.deps);
   c.declaration_produced |= file.declaration_produced;
   return _process_cache()[canonical];

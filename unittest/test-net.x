@@ -165,6 +165,7 @@ static void net_refused_connection_reports_errno(void) {
   Listener listener = auto Listener.bind("127.0.0.1", 0);
   int port = listener.port();
   listener.close();
+  EXPECT_NULL(listener.accept());
   int caught = 0;
   try Socket.connect("127.0.0.1", port, 100);
   catch %(io-fail *detail): {

@@ -1,5 +1,4 @@
 #include "system-macros.x"
-#include "task.x"
 
 static Var make_report(Var n) => {count: n};
 
@@ -26,7 +25,7 @@ int main(void) {
   Thread worker = auto Thread.start_exported(make_report, total);
   Map report = worker.join();
   Channel reports = auto Channel.new(), stop = auto Channel.new();
-  Task.run([
+  Thread.run([
     %!(void) => { reports.send_owned(report); },
     %!(void) => {
       ChannelCase inputs[] = {Channel.recv_case(reports), Channel.recv_case(stop)};
@@ -35,6 +34,6 @@ int main(void) {
         puts(%"Delivered count: $(received[<count>])");
       }
     }
-  ], NULL);
+  ]);
   return 0;
 }

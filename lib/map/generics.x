@@ -552,9 +552,6 @@ macro Unit $map.export_table(Type $family, Name $prepare_export) {
 
     if ((void *) staged != 0) {
       Bytes old_hashes = map.hashes, old_entries = map.entries;
-      Scope owner = Scope_owner(map);
-      staged.hashes.block().move_to(&owner);
-      staged.entries.block().move_to(&owner);
       map.hashes = staged.hashes;
       map.entries = staged.entries;
       map.used = staged.used;

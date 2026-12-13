@@ -1019,7 +1019,8 @@ int x2c_normalize_slice(int &start, int &stop, int step, int length) {
         stop += length;  // explicit negative stop is relative to len
     }
   }
-  if (stop < -1) stop = -1;
+  // Only reverse slices have a sentinel before the first element.
+  if (stop < 0) stop = step < 0 ? -1 : 0;
   if (stop > length) stop = length;
   /* The span must be strictly positive before it is counted. C division
      truncates toward zero, so an empty or reversed range would otherwise

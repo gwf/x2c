@@ -559,17 +559,18 @@ The recipe verifies the pinned upstream archive and prepares its headers and
 libraries. Keep the cache available while using the installed source package.
 Use a native bundle to distribute the selected headers and libraries together.
 
-Installed packages are not owned by the compiler's install inventory, so a
-compiler upgrade keeps them and `x2c remove` is the way to delete one. A
-directory under `<home>/packages` without `BUNDLE.json` or `SOURCE.json` is
-never replaced or removed. Installs and removals in one home run one at a
-time. A second one waits until the first finishes and, unless `-q` is given,
-prints a message while it waits.
+Before upgrading, run `x2c list` and note how to reinstall each package.
+Use `x2c remove <name>` for both native bundles and source packages built
+by the old compiler. Both contain compiled code. The release installer
+keeps compatible packages and stops if it finds an incompatible receipt.
+An older updater can leave a stale source package behind. Reinstall that
+package with the new compiler before linking it.
 
 Upgrade x2c before installing packages by name. Each release publishes the
-index that `x2c install <name>` reads, which lists the bundles built by that
-release's compiler. A bundle built by a different compiler version installs
-only with `--force`.
+index that `x2c install <name>` reads, with bundles built by that compiler.
+The installer leaves directories without an install receipt alone. Only
+one install or removal runs at a time in a home. A second one waits and,
+unless you specify `-q`, prints a message while it waits.
 
 ## Pin packages in a project
 
@@ -592,6 +593,12 @@ one row per package. Commit this file. Whenever the installed packages
 satisfy the lockfile, you can build offline because the compiler skips the
 index. If a package needs reinstalling, the compiler uses the archive
 recorded in the lockfile.
+
+After a compiler upgrade, remove the old `bundle` rows from `x2c.lock`.
+Keep the `source` rows. Run `x2c build` to resolve the native bundles
+again and rebuild the missing source packages from their pinned archives.
+Check the new rows and commit the lockfile. Deleting the entire file can
+change unrelated source pins.
 
 To change a version, edit the manifest and build again; the lockfile is
 rewritten. `x2c remove` still deletes an installed package, and the next

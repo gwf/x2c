@@ -1,6 +1,9 @@
 ---
 slug: sqlite
 section: packages
+run: |
+  (cd packages/sqlite &&
+    make builds/observations && ./builds/observations)
 tab: SQLite
 title: A SELECT few.
 links:
@@ -30,6 +33,13 @@ import "sqlite" with Database, Prepared;
 Bind the latency threshold as an integer. Each matching row contains a
 copy of the selected values. At block exit, `auto` finalizes the prepared
 statements before closing the database.
+
+The complete program lists the slow and failed requests in descending order of latency.
+
+```text
+/source: HTTP 200, 3100000 us
+/reference: HTTP 503, 40000 us
+```
 
 To wrap another C library, use `x2c bind --package NAME --header FILE` to
 generate its raw bindings. SQLite itself is a source package. See the

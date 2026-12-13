@@ -1,6 +1,9 @@
 ---
 slug: blis
 section: packages
+run: |
+  (cd packages/blis &&
+    make builds/page-rank && ./builds/page-rank)
 tab: BLIS
 title: Rank you very much.
 links:

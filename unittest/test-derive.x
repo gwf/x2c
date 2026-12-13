@@ -177,7 +177,7 @@ $derive(DerivedReading, <json>, <args>, <var>, <compare>, <export>,
 $derive(DerivedEnvelope, <json>);
 
 typedef struct CollectionKey { Array items; Map values; Var discriminator; } CollectionKey;
-$derive(CollectionKey, <var>, <compare>);
+$derive(CollectionKey, <var>, <compare>, <export>);
 
 static void derived_record_keys_keep_container_identity(void) {
   $test.scoped();
@@ -228,6 +228,16 @@ static void derived_defaults_and_streamed_json(void) {
   Map readings = {};
   readings[minus] = 9;
   EXPECT_INT_EQ(readings[plus].int(), 9);
+
+  DerivedReading nan = {"mm", 0.0 / 0.0};
+  EXPECT_TRUE(nan.equal(nan));
+  EXPECT_INT_EQ(nan.compare(nan), 0);
+  readings[nan] = 1;
+  readings[nan] = 2;
+  EXPECT_INT_EQ(readings.len(), 2);
+  EXPECT_INT_EQ(readings[nan].int(), 2);
+  DeriveOptions plain = {.scale = nan.value};
+  EXPECT_FALSE(plain.equal(plain));
 }
 
 static void derived_boxes_follow_export_destination(void) {
@@ -235,6 +245,10 @@ static void derived_boxes_follow_export_destination(void) {
   Context source = Context.open_isolated();
   DerivedReading original = {String.new("child unit"), 3.0};
   Var boxed = source.export(original);
+  CollectionKey key = {[1], {}, [2]};
+  CollectionKey copy = source.export(key);
+  EXPECT_FALSE(source.owns(copy.items));
+  EXPECT_FALSE(source.owns(copy.discriminator.array()));
   source.close();
   DerivedReading owned = boxed;
   EXPECT_STR_EQ(owned.unit, "child unit");

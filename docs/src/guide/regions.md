@@ -153,7 +153,16 @@ cover:
 - a release inside a branch, which leaves the region open for the
   statements after that branch.
 
-The checker also visits statements in source order. A backward jump can
+The checker can miss the backing storage of typed collections and the
+borrowed captures of a closure when you use `Scope.move` on the handle.
+That operation moves only one allocation. Use the collection's `move_to`
+method where available and keep borrowed captures alive for every call.
+
+The checker can also miss a replacement of an `auto` local through a
+reference parameter. Cleanup acts on the value in the local at scope exit,
+even when a helper wrote that value.
+
+The checker visits statements in source order. A backward jump can
 carry a new cleanup owner to an earlier return without a diagnostic.
 When a `?:` initializer selects between two handles for cleanup, the checker
 can miss one of those owners.

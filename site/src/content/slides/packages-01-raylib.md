@@ -1,6 +1,9 @@
 ---
 slug: raylib
 section: packages
+run: |
+  (cd packages/raylib &&
+    make builds/climate-trends && ./builds/climate-trends)
 tab: raylib
 title: Plot twist.
 image: packages/climate-trends.png
@@ -38,7 +41,10 @@ chart.resize(1440, 640);
 chart.export(output);
 ```
 
-Plot a week's high temperatures and save the chart as a PNG. The program joins the seven points with lines, shades the area underneath, and labels each day and its high. It opens a small window before loading the font.
+Plot a week's high temperatures and save the chart as a PNG. The program joins the seven points with lines, shades the area underneath, and labels each day and its high. The checkout build renders the chart in memory. There is no release bundle for raylib.
 
-raylib has no release bundle. Build it from a checkout with
-`make -C packages/raylib run`.
+The last line gives the output path relative to `packages/raylib`.
+
+```text
+wrote builds/climate-trends.png from 7 daily highs
+```

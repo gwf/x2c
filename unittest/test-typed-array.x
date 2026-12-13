@@ -357,6 +357,7 @@ static void typed_array_common_capabilities_keep_null_and_float_order(void) {
   EXPECT_INT_EQ(positive_zero.compare(negative_zero),
                 Var.compare(0.0f, -0.0f));
   ArrayDbl nan = [0.0 / 0.0], infinity = [1.0 / 0.0];
+  EXPECT_FALSE(nan.equal(nan.copy()));
   EXPECT_INT_EQ(nan.compare(infinity),
                 Var.compare(0.0 / 0.0, 1.0 / 0.0));
 }
@@ -640,6 +641,43 @@ static void typed_array_narrow_update_truncates(void) {
   EXPECT_INT_EQ(caught, 1);
 }
 
+static void typed_array_mixed_updates_keep_the_operand(void) {
+  $test.scoped();
+  ArrayChar bytes = [12];
+  int order = 0, divisor = 257;
+  char result = (order = order * 10 + 1, bytes)[(order = order * 10 + 2, 0)] /=
+    (order = order * 10 + 3, divisor);
+  EXPECT_INT_EQ(order, 123);
+  EXPECT_INT_EQ(result, 0);
+  EXPECT_INT_EQ(bytes[0], 0);
+  bytes[0] = 12;
+  EXPECT_INT_EQ(bytes[0] /= -2, (char) -6);
+
+  ArrayInt ints = [12];
+  EXPECT_INT_EQ(ints[0] *= 1.5, 18);
+  int original = -12;
+  ints[0] = original;
+  EXPECT_INT_EQ(ints[0] /= 2u, original / 2u);
+  ArrayFloat floats = [1.0f];
+  EXPECT_TRUE((floats[0] -= 1.00000001) < 0);
+
+  int caught = 0;
+  bytes[0] = 3;
+  try bytes[0] <<= divisor;
+  catch %(bad-shift *detail): {
+    caught++;
+    EXPECT_INT_EQ(detail.assoc(<count>).integer(), 257);
+    EXPECT_INT_EQ(detail.assoc(<width>).integer(), 32);
+  }
+  try bytes[0] %= 2.5;
+  catch %(bad-types *detail): {
+    caught++;
+    EXPECT_TRUE(detail.assoc(<op>).symbol() == <%>);
+  }
+  EXPECT_INT_EQ(caught, 2);
+  EXPECT_INT_EQ(bytes[0], 3);
+}
+
 static void typed_array_update_faults_transfer(void) {
   $test.scoped();
   ArrayInt values = ArrayInt.new();
@@ -686,6 +724,22 @@ $array.of(Coordinates, PackedCoordinate);
 $array.of(NativeCounts, unsigned);
 $array.of(TaggedCounts, int, tag: <tagcounts>);
 $array.of(BoxedCounts, unsigned, box: 1);
+$array.of(BoxedRows, Array, box: 1);
+
+static void generated_arrays_export_nested_elements(void) {
+  $test.scoped();
+  Context source = Context.open_isolated();
+  BoxedRows rows = BoxedRows.new();
+  Array items = [String.new("row")];
+  rows.push(items);
+  rows.push(items);
+  BoxedRows copy = source.export(rows);
+  EXPECT_FALSE(source.owns(copy));
+  EXPECT_FALSE(source.owns(copy[0]));
+  EXPECT_TRUE((void *) copy[0] == (void *) copy[1]);
+  source.close();
+  EXPECT_STR_EQ(copy[0][0].string(), "row");
+}
 
 static void generated_arrays_keep_native_elements(void) {
   $test.scoped();
@@ -734,6 +788,7 @@ static void generated_arrays_keep_native_elements(void) {
 }
 
 void typed_array_suite(void) {
+  $test.run(generated_arrays_export_nested_elements);
   $test.run(generated_arrays_keep_native_elements);
   $test.run(typed_array_keeps_array_unchanged);
   $test.run(typed_array_packs_array_literals);
@@ -755,5 +810,6 @@ void typed_array_suite(void) {
   $test.run(typed_array_double_raise_paths_transfer);
   $test.run(typed_array_compound_update_is_native);
   $test.run(typed_array_narrow_update_truncates);
+  $test.run(typed_array_mixed_updates_keep_the_operand);
   $test.run(typed_array_update_faults_transfer);
 }

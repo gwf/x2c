@@ -440,7 +440,7 @@ static void _stage_publication(Publication &file, String text) {
   String temporary = %"$(file.name).tmp.$(Uuid.v4())";
   int descriptor = openat(
     file.directory, temporary,
-    O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
+    O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0666);
   if (descriptor < 0)
     File.path_error("Path.publish_files", file.target, errno);
   file.temporary = temporary;

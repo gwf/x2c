@@ -827,16 +827,12 @@ macro Unit $array.typed.publish(Type $array, Type $element, Name $unbox,
 
   static $array $array.export_context($array array, Context source) {
     if (array == NULL || !source.owns(array)) return array;
-    auto $array staged = $prepare_export(array, source);
-    if (staged == NULL) {
-      source.move_block(array);
-      return array;
-    }
-
     source.move_block(array);
-    Scope owner = Scope.owner(array), temporary = Scope.owner(staged);
-    Scope.move((unsigned char *) staged.bytes - sizeof(Block), &owner);
-    Scope.move((unsigned char *) array.bytes - sizeof(Block), &temporary);
+    auto $array staged = $prepare_export(array, source);
+    if (staged == NULL) return array;
+
+    // Both Blocks were allocated in the same owner. Root export commits
+    // the move after this swap, including the new backing storage.
     Bytes old_bytes = array.bytes;
     size_t old_length = array.length, old_cap = array.cap;
     array.bytes = staged.bytes;
@@ -938,7 +934,9 @@ macro Unit $array.packed.prepared(Type $family, Type $element,
 ) {
   static $family $prepare($family array, Context source) {
     if ($canonical_only && !source.pool()) return NULL;
-    $family staged = ($family) Block_new(sizeof($element)), result = NULL;
+    Scope owner = Scope_owner(array);
+    $family staged, result = NULL;
+    auto (&owner) staged = ($family) Block_new(sizeof($element));
     defer if (result == NULL) staged.free();
     ((Block) staged).reserve(array.cap);
     $element *data = array.bytes;

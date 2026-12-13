@@ -90,12 +90,12 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
             aria-label={`Source of ${page.file}`} set:html={html} />
         </div>
       </div>
-      <p class="origin">
+      <p class="origin source-links">
         <code>packages/x2cui/examples/gallery/{page.file}</code>
         <a href={sourceUrl}>View on GitHub</a>
       </p>
       <p class="origin">Every page draws its headings with <code>section(ui,
-        title, description)</code>, a short helper in
+        title, description)</code>, a short helper in{" "}
         <a href={`${sourceRoot}/state.x`}>state.x</a>.</p>
       <nav class="turn" aria-label="Previous and next pages">
         <a href={sitePath(`/demos/gallery/${previous.slug}/`)} rel="prev">
@@ -200,7 +200,8 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
   .code:focus-visible { outline: 2px solid var(--red-text); outline-offset: -2px; }
   .code :global(pre) { margin: 0; padding: 20px; width: max-content; min-width: 100%;
                        box-sizing: border-box; font: 11px/1.7 "JetBrains Mono", monospace; }
-  .origin { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .88rem; color: var(--nav-muted); }
+  .source-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+  .origin { font-size: .88rem; color: var(--nav-muted); }
   .origin a { color: inherit; }
   .turn { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem;
           border-top: 1px solid var(--hairline); padding-top: 1.25rem; }

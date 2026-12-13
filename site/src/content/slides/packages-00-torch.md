@@ -1,6 +1,9 @@
 ---
 slug: torch
 section: packages
+run: |
+  (cd packages/torch &&
+    make builds/mlp && ./builds/mlp)
 tab: torch
 title: Weight for it.
 links:
@@ -49,11 +52,11 @@ with Adam. Each step releases its temporary tensors. Save the named
 weights and biases for Python to read with `torch.load`.
 
 The complete example supplies training data and checks that reloading
-preserves the result:
+preserves the result. Look for matching losses. The final digits can vary.
 
 ```text
-trained  loss 0.024875
-reloaded loss 0.024875
+trained  loss 0.024876
+reloaded loss 0.024876
 ```
 
-This example requires PyTorch's libtorch libraries at runtime. Use the CPU or MPS on macOS arm64, or the CPU on Linux x86_64.
+The checkout build needs a C++17 compiler and downloads the pinned libtorch libraries. Use the CPU or MPS on macOS arm64, or the CPU on Linux x86_64.

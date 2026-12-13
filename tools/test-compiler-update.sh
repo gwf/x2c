@@ -77,6 +77,14 @@ printf '{}\n' >"$PREFIX/packages/local/BUNDLE.json"
 reject sh "$INSTALL" --update --prefix "$PREFIX" --version 1.10.0
 grep -q 'unknown compiler' "$WORK/err"
 rm "$PREFIX/packages/local/BUNDLE.json"
+# Lowercase metadata is not a bundle. Compiled source also pins its compiler.
+printf '{}\n' >"$PREFIX/packages/local/bundle.json"
+printf '{"x2c_version":"x2c 1.2.3"}\n' >"$PREFIX/packages/local/SOURCE.json"
+sh "$INSTALL" --update --prefix "$PREFIX" --version 1.2.3 >"$WORK/out"
+reject sh "$INSTALL" --update --prefix "$PREFIX" --version 1.10.0
+grep -q 'source package local' "$WORK/err"
+[ "$("$PREFIX/bin/x2c" --version)" = 'x2c 1.2.3' ]
+rm "$PREFIX/packages/local/SOURCE.json" "$PREFIX/packages/local/bundle.json"
 # Origin is explicit; source and legacy installations are never guessed.
 printf 'kind=source\nsource=/a checkout/it\047s source\n' >"$PREFIX/.x2c-install-origin"
 reject sh "$INSTALL" --update --prefix "$PREFIX"

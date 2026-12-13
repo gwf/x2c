@@ -5,9 +5,11 @@ import { x2cDarkTheme } from "../../shiki-x2c-theme.mjs";
 const x2cLang = { ...grammar, name: "x2c" };
 const local = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 const measured = "f376e0aa4f9d75f5298b787a6563593519b22c66";
-const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/benchmarks`;
+const suite = `https://github.com/gwf/x2c/blob/${measured}/examples/shootout`;
 ---
 <div class="example-prose shootout-story">
+<p>We timed the <a href="#method">local inputs</a> on an Apple M4 Max with macOS 27.2.1 and <code>MallocNanoZone=0</code>. Each sample includes process startup. On short runs, startup and worker creation can account for much of the elapsed time. The ratios can change with larger inputs.</p>
+<p>Select any chart to open it at full size.</p>
 <figure class="story-chart">
   <a href={local("charts/shootout/summary.svg")} aria-label="Open full-size chart: Eight implementations placed by elapsed time relative to C and source size relative to Python, with the line of implementations that nothing else beats on both.">
     <img src={local("charts/shootout/summary.svg")} alt="Eight implementations placed by elapsed time relative to C and source size relative to Python, with the line of implementations that nothing else beats on both." loading="eager" width="900" height="540" />
@@ -15,7 +17,7 @@ const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/
   <figcaption>Geometric means across the eight shared problems, on log scales. Down is faster and left is shorter. The red line joins the implementations that no other implementation beats on both time and size.</figcaption>
 </figure>
 
-<p>The chart uses geometric means so each workload contributes equally. Both x2c versions sit on the red line for source lines. Idiomatic x2c took 2.08× the C elapsed time in 1.11× the Python source lines. Tuned x2c took 1.01× the C time in 1.29× the lines. Rust took 1.12× the C time in 1.80× the lines.</p>
+<p>The chart uses geometric means so each workload contributes equally. Both x2c versions sit on the red line for source lines. Idiomatic x2c took 2.08× the C elapsed time in 1.11× the Python source lines. On this local profile, tuned x2c took 1.01× the C time in 1.29× the lines. Rust took 1.12× the C time in 1.80× the lines.</p>
 
 <p>If we measure size in compressed bytes, idiomatic x2c stays on the line. Tuned x2c falls just behind it because the C programs run faster and take fewer bytes after gzip compression.</p>
 
@@ -36,9 +38,9 @@ const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/
 
 <p>For k-nucleotide, the idiomatic x2c program took 84.7 ms and the tuned program took 13.2 ms. FASTA fell from 18.7 ms to 4.8 ms, and reverse-complement from 6.5 ms to 2.8 ms.</p>
 
-<p>Binary trees takes 27.7 ms in idiomatic x2c, 8.7 ms in tuned x2c, and 32.3 ms in C. The tuned program builds temporary trees in arenas. Each worker calls <code>Scope.open_arena()</code> and uses <code>defer Scope.close()</code> to release a tree's nodes together after checking it.</p>
+<p>For binary trees at depth 14, the medians were 27.7 ms in idiomatic x2c, 8.7 ms in tuned x2c, and 32.3 ms in C. The C program calls <code>malloc</code> for each node. The tuned program uses <code>Scope.open_arena()</code> to allocate nodes in batches. The run disabled the macOS nano allocator, so the chart cannot tell us how these programs compare with the default allocator.</p>
 
-<p>On these local inputs, tuned x2c took <strong>0.27×</strong> the C elapsed time for binary trees, <strong>0.83×</strong> for spectral norm and <strong>0.92×</strong> for n-body. For pi digits the medians were close, at 266.7 ms for tuned x2c and 267.9 ms for C.</p>
+<p>On these local inputs, tuned x2c took <strong>0.83×</strong> the C elapsed time for spectral norm and <strong>0.92×</strong> for n-body. For pi digits the medians were close, at 266.7 ms for tuned x2c and 267.9 ms for C.</p>
 
 <h2 id="representation">Put the representation where the work is</h2>
 
@@ -77,7 +79,7 @@ const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/
 
 <h2 id="caveats">Read the comparison with care</h2>
 
-<p>These are selected implementations, not rankings of what each language can do. The source choices, libraries, process model, and input sizes all matter. Java starts a fresh JVM for each sample, including startup and JIT compilation; the warmup process does not warm the next JVM. Its number is not a steady-state server measurement.</p>
+<p>The Computer Language Benchmarks Game has neither published nor endorsed these local results. They describe the selected programs, libraries, process models and input sizes. Each Java sample starts a fresh JVM. The time includes startup and JIT compilation. Warming up a separate process leaves the measured JVM cold.</p>
 
 <p>We had no Rust, C++, Go, or Java entry for k-nucleotide in this environment and no Python entry for binary trees. We show the individual results above and omit both problems from the eight-way comparison.</p>
 
@@ -85,18 +87,28 @@ const recorded = `https://github.com/gwf/x2c/tree/${measured}/examples/shootout/
 
 <p>Run <code>20261212T205042Z</code> used the <strong>local</strong> input profile on an <strong>Apple M4 Max</strong> on <strong>12 December 2026 UTC</strong>. Calibration <code>5721ebf1bf01d133</code> covered all 75 programs. Each time is the median of 56 fresh processes after one warmup. We rotated the order of the programs for each problem.</p>
 
+<p>The local profile used these inputs.</p>
+<ul>
+  <li>N-body ran for 1,000,000 steps. Spectral norm used a matrix of order 500.</li>
+  <li>Fannkuch-redux used 9 elements. Mandelbrot rendered 512 by 512 pixels.</li>
+  <li>FASTA ran with <code>n = 100000</code>. We used the output at that size as input for k-nucleotide, reverse-complement and regex-redux.</li>
+  <li>Binary trees used depth 14. Pi digits computed 10,000 digits.</li>
+</ul>
+
 <p>The report records a hash for each source file. All twenty x2c files match the benchmark programs at revision <code>{measured.slice(0, 10)}</code>.</p>
 
 <p>Open a problem below to read its idiomatic and tuned implementations side by side.</p>
-<p class="story-links"><a href={recorded}>Measured benchmark sources</a>
+<p class="story-links"><a href={`https://github.com/gwf/x2c/tree/${measured}/examples/shootout/benchmarks`}>Measured benchmark sources</a>
+  <a href={`${suite}/THIRD_PARTY.md`}>Contributors and source attribution</a>
+  <a href={`${suite}/benchmarks.json`}>Problem specifications and input profiles</a>
   <a href={local("charts/shootout/provenance.json")}>Figure provenance</a>
   <a href="https://github.com/gwf/x2c/blob/main/examples/shootout/results/current.md">Release results and inputs</a>
   <a href="https://github.com/gwf/x2c/blob/main/examples/shootout/results/charts/measurements.csv">Recorded measurements (CSV)</a></p>
 </div>
 <style>
   .story-chart { margin: 28px 0 32px; }
-  .story-chart a { display: block; overflow-x: auto; }
-  .story-chart img { display: block; width: 100%; min-width: 560px; height: auto; }
+  .story-chart a { display: block; }
+  .story-chart img { display: block; width: 100%; height: auto; }
   .story-chart figcaption { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--muted-dark); }
   .story-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; }
 </style>

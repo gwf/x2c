@@ -304,12 +304,16 @@ using the same handle.
 Calling `Scope.move` on the handle would move only the record. When you
 closed the original scope, you would lose the buffers.
 
+Move the array before assigning it to a variable outside the `auto` block.
+The outer variable then refers to storage that belongs to `keep`.
+
 ```x2c
 Scope keep = Scope.new_named("results");
 Array values;
 auto {
-  values = [1, 2, 3];
-  values.move_to(&keep);
+  Array local = [1, 2, 3];
+  local.move_to(&keep);
+  values = local;
 }
 printf("%s\n", values.repr());
 Scope.destroy(keep);

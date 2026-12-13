@@ -169,6 +169,9 @@ typedef struct Compiler {
      prefixes, else 1. A name the preprocessor expands never reaches the
      parser, so only the names it leaves to C are read as prefixes. */
   Map object_macros;
+  // Native string macro definitions in this source, newest first. The
+  // unit initializer can precede the definition in force at a use.
+  Map string_definitions;
   /* The preprocessor state the next expansion starts from, or NULL for
      the macros visible before the file's first line, and sorted
      `(name value)` macro rows: the `Compiler.command_macros` rows of the

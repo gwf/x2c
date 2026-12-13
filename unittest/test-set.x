@@ -5,6 +5,20 @@
 
 $set.of(IntSet, int);
 $set.of(TextSet, String, tag: <textset>);
+$set.of(FloatSet, float);
+
+static void set_float_keys_preserve_nan_identity(void) {
+  auto FloatSet values = FloatSet.new();
+  float a = __builtin_nanf("1"), b = __builtin_nanf("2");
+  EXPECT_TRUE(values.insert(a));
+  EXPECT_FALSE(values.insert(a));
+  EXPECT_TRUE(values.insert(b));
+  EXPECT_TRUE(values.insert(0.0f));
+  EXPECT_FALSE(values.insert(-0.0f));
+  auto FloatSet copy = values.copy();
+  EXPECT_TRUE(copy.equal(values));
+  EXPECT_TRUE(copy.del(a) && copy.contains(b));
+}
 
 static void set_storage_and_ownership(void) {
   EXPECT_TRUE(sizeof(struct IntSetEntry) == sizeof(int));
@@ -55,5 +69,6 @@ static void set_storage_and_ownership(void) {
 }
 
 void set_suite(void) {
+  $test.run(set_float_keys_preserve_nan_identity);
   $test.run(set_storage_and_ownership);
 }

@@ -58,5 +58,12 @@ int main(void) {
   printf("%s", out.str());
   out.free();
   (void)boxed; (void)holes;
+  int n = 2;
+  Var a = n.packed();
+  if (a.int() != 102) return 1;
   return 0;
 }
+
+// The Var destination boxes n without applying this converter.
+typedef Var Packed;
+Packed int.packed(int n) => (n + 100).var();

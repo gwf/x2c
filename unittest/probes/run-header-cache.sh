@@ -347,6 +347,7 @@ cmp -s "$FAKE/extout/uses-ext-twice.c" "$FAKE/extwarm/uses-ext-twice.c" ||
 # Case 4a: collection records the functions an included Unit macro
 # generates, so an including unit types their calls from a cold walk and
 # from the owner's interface alike. A generated static stays in its unit.
+# The owner uses one Unit macro from the implicit runtime prelude.
 mkdir -p "$FAKE/gencold" "$FAKE/genwarm"
 cat >"$FAKE/src/gen.x" <<'EOF'
 macro Unit $gen(Type $type, name $next) {
@@ -357,10 +358,12 @@ EOF
 cat >"$FAKE/src/gen-owner.x" <<'EOF'
 #include "gen.x"
 $gen(long, gen_next);
+$map.of(CacheScores, String, unsigned);
 EOF
 cat >"$FAKE/src/gen-use.x" <<'EOF'
 #include "gen-owner.x"
 Var gen_boxed(void) { return gen_next(1); }
+CacheScores scores(void) { return CacheScores.new(); }
 EOF
 (cd "$FAKE" && ./builds/0/x2c translate --out-dir gencold src/gen-use.x)
 (cd "$FAKE" && ./builds/0/x2c translate --out-dir genwarm src/gen-owner.x)

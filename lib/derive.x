@@ -186,6 +186,8 @@ meta List _derive_equal(Type type, List a, List b, int keyed) {
       e = $!( (void *) $a.$f == (void *) $b.$f );
     else if (keyed && member_type.is_named("Var"))
       e = $!( x2c_derive_key_equal($a.$f, $b.$f) );
+    else if (keyed && _container_kind(member_type) == <float>)
+      e = $!( $a.$f == $b.$f || Var.same($a.$f, $b.$f) );
     else switch ((Symbol) field.caddr()) {
       case <struct>: case <string>: e = $!( $a.$f.equal($b.$f) ); break;
       case <value>: e = $!( ((Var) $a.$f).equal((Var) $b.$f) ); break;
@@ -420,14 +422,12 @@ meta List _derive_export_fields(Type type, List value, List source) {
   Array statements = [];
   foreach (List field in _derive_fields(type, <export>)) {
     List name = x2c_ident(field.car()), member = $!( $value.$name );
-    switch ((Symbol) field.caddr()) {
-      case <struct>:
-        statements.push($!{ $member = $member.export_context($source); });
-        break;
-      case <string>: case <value>:
-        statements.push($!{ $member = $source.export_nested($member); });
-        break;
-    }
+    Type member_type = field.cadr();
+    Symbol kind = field.caddr();
+    if (kind == <struct>)
+      statements.push($!{ $member = $member.export_context($source); });
+    else if (kind == <string> || kind == <value> || member_type.is_named("Var"))
+      statements.push($!{ $member = $source.export_nested($member); });
   }
   return statements.list_free();
 }

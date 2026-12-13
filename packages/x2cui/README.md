@@ -733,12 +733,24 @@ menu. `examples/orders.x` is a table of recent orders with a Map of
 columns, sorted by the header clicked. `mail --shot IMAGE.png` and
 `orders --shot IMAGE.png` draw them off screen.
 
-`examples/live.x` draws a window from a List that a Lisp session holds,
-and reads Lisp forms from the terminal while the window runs. `make
-run-lisp` draws it off screen and clicks its button.
+`examples/live.x` draws a counter from a List in a Lisp session. Run
+`make run-lisp` in `packages/x2cui` to click **Add one** twice off screen.
+The program prints `Clicked 2 times.` and writes `builds/live.png`.
 
-The [builder in x2c-ux](https://github.com/gwf/x2c-ux/tree/main/builder)
-edits a tree by pointing at it. Open it with `make -C builder run` in x2c-ux.
+Run `./builds/live` to open a window. Enter these forms in the terminal,
+one per line, to edit the heading and the count while the window is open.
+
+```lisp
+(def ui (ui-replace ui 'title '(heading ((id title)) "Renamed" 2)))
+(def clicks 40)
+```
+
+<details>
+<summary>For maintainers with access to the private View builder</summary>
+
+The optional visual editor lives in a separate, private repository.
+The public examples work without it.
+In `x2c-ux`, open the editor with `make -C builder run`.
 Its entry, `builder.x`, splices the other files of the directory into one
 unit with a module block. Given no file, it opens a notes window laid out
 after md-edit (`notebook.x`), with a textarea in place of md-edit's own
@@ -805,6 +817,8 @@ The builder compiles the supplied source with `NativeModule.build` and binds
 its public functions by name after loading the document's Lisp definitions.
 An `(on-click bump)` option then calls the native `bump` if the source
 defines it. Run `make check-native` to click that button off screen.
+
+</details>
 
 `examples/gallery.x` is the broader application (`make example`). It is
 a port of CUI's own gallery, `examples/gallery_ui.c` and
