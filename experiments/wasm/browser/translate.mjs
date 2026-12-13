@@ -1,4 +1,4 @@
-onmessage = async ({data:{input, source, bytes, host}}) => {
+onmessage = async ({data:{input, source, bytes, host, ui}}) => {
   const log = [];
   try {
     if (!bytes) {
@@ -9,16 +9,19 @@ onmessage = async ({data:{input, source, bytes, host}}) => {
     const print = line => log.push(line);
     const wasm = URL.createObjectURL(new Blob([bytes], {type:'application/wasm'}));
     const m = await Module({thisProgram:'/x2c', print, printErr:print, locateFile:() => wasm});
+    const sdk = ui && await import('./ui/toolchain.mjs');
+    const headers = sdk ? await sdk.headers() : null;
     if (host) {
       const {project} = await import(host);
-      m.project = await project();
+      m.project = await project(headers?.extend);
     }
     m.ENV.X2C_HOME = '/x';
     m.FS.writeFile('/x2c', bytes);
     m.FS.chdir('/x');
+    const options = headers ? headers.mount(m.FS) : [];
     m.FS.mkdirTree(input.slice(0, input.lastIndexOf('/')));
     m.FS.writeFile(input, source);
-    const rc = m.callMain(['translate', '-q', '-j', '1', '--out-dir', '/out', input]);
+    const rc = m.callMain(['translate', '-q', '-j', '1', '--out-dir', '/out', ...options, input]);
     if (rc) throw Error('Translation failed');
     const name = input.split('/').pop().slice(0, -2);
     const read = ext => m.FS.readFile('/out/' + name + ext, {encoding:'utf8'});

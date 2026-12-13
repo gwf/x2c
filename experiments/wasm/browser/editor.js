@@ -5,6 +5,9 @@ function openEditor({sources, canRun, meta, lispPath}) {
   const statusLine = get('status'), actions = get('actions'), cancel = get('stop');
   const sample = get('sample'), edits = {}, form = get('repl'), line = get('expression');
   const isLisp = () => sample.value === lispPath;
+  const screen = get('screen');
+  const isUI = () => !!sample.selectedOptions[0]?.hasAttribute('data-ui');
+  const tabs = screen ? ['app','c','h','console'] : ['c','h','console'];
   const embedded = get('binary');
   let url = './translate.mjs', bytes;
   if (embedded) {
@@ -29,7 +32,11 @@ function openEditor({sources, canRun, meta, lispPath}) {
   let position = 0, draft = '';
   function show(ext) {
     tab = ext;
-    for (const key of ['c','h','console']) get(key).setAttribute('aria-pressed', String(tab === key));
+    for (const key of tabs) get(key).setAttribute('aria-pressed', String(tab === key));
+    if (screen) {
+      screen.hidden = tab !== 'app';
+      output.hidden = !screen.hidden;
+    }
     const error = result.error || (tab === 'console' && result.runError);
     output.className = error ? 'error' : tab === 'console' ? 'console' : '';
     output.textContent = error || result[tab] || '';
@@ -43,6 +50,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
   function busy(active) {
     actions.hidden = active;
     cancel.hidden = !active && !session;
+    if (screen) get('app').hidden = !isUI() || !session;
     if (form) {
       form.hidden = !isLisp();
       line.disabled = get('send').disabled = !session || active;
@@ -54,7 +62,31 @@ function openEditor({sources, canRun, meta, lispPath}) {
     statusLine.textContent = message;
     show(tab);
   }
+  function closeApp() {
+    screen?.replaceChildren();
+    if (tab === 'app') show('console');
+  }
+  function startApp(report) {
+    const frame = document.createElement('iframe');
+    frame.title = 'x2cui application';
+    frame.srcdoc = '<!doctype html><style>body{margin:0}canvas{display:block;max-width:100%;max-height:100vh;margin:auto}</style>' +
+      '<canvas id="canvas" tabindex="0"></canvas><script type="module" src="./ui/display.mjs"><\/script>';
+    const send = data => {
+      if (frame.isConnected) report({data});
+    };
+    frame.onload = async () => {
+      if (!frame.isConnected) return;
+      try {
+        await frame.contentWindow.launch(result, send);
+      } catch (e) {
+        send({error:String(e)});
+      }
+    };
+    screen.replaceChildren(frame);
+    show('app');
+  }
   function stop() {
+    closeApp();
     translator?.terminate();
     translator = null;
     runner?.terminate();
@@ -80,6 +112,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
       finish([message, ...times].join(' / '));
     }
     function fail(message) {
+      closeApp();
       session = false;
       result.runError = (result.console || '') + message;
       show('console');
@@ -96,6 +129,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
       function runProgram() {
         result.console = result.diagnostics;
         statusLine.textContent = 'Running...';
+        if (isUI()) return startApp(runner.onmessage);
         runner.postMessage({module:result.module, lisp:isLisp()});
       }
       runner.onmessage = ({data}) => {
@@ -114,11 +148,17 @@ function openEditor({sources, canRun, meta, lispPath}) {
         } else if (data.ready || evaluating) {
           session = true;
           record(evaluating ? 'Evaluate' : 'Run');
+          if (isUI()) {
+            show('app');
+            return done('x2cui running');
+          }
           append(data.ready ? 'Lisp is ready. Enter an expression below.\n' : data.value + '\n');
           done('Lisp session');
           line.focus({preventScroll:true});
         } else {
           record('Run');
+          closeApp();
+          session = false;
           result.console ||= '(no output)';
           done('Exit ' + data.code + ' / ' + result.bytes.toLocaleString() + ' bytes');
         }
@@ -134,7 +174,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
       }
       delete result.module;
       statusLine.textContent = 'Loading Clang...';
-      runner.postMessage({name:result.name, c:result.c, h:result.h, lisp:isLisp()});
+      runner.postMessage({name:result.name, c:result.c, h:result.h, ui:isUI(), lisp:isLisp()});
     }
     if (evaluating) return buildOrRun();
     if (result.c && (action === 'compile' || action === 'run')) {
@@ -162,15 +202,16 @@ function openEditor({sources, canRun, meta, lispPath}) {
     }
     translator.onmessage = e => translated(e.data);
     translator.onerror = e => translated({error:e.message || 'The translator worker could not start.'});
-    translator.postMessage({input:sample.value, source:editor.value, bytes, host});
+    translator.postMessage({input:sample.value, source:editor.value, bytes, host, ui:isUI()});
   }
-  for (const key of ['c','h','console']) get(key).onclick = () => show(key);
+  for (const key of tabs) get(key).onclick = () => show(key);
   function clearResult() {
     if (actions.hidden || session) stop();
     result = {};
     show(canRun ? 'console' : 'c');
     busy(false);
-    statusLine.textContent = isLisp() ? 'Run All starts a new Lisp session.' :
+    statusLine.textContent = isUI() ? 'Ready. Run All builds and opens the application.' :
+      isLisp() ? 'Run All starts a new Lisp session.' :
       canRun ? 'Ready. Run All builds and runs from scratch.' : 'Ready to translate.';
   }
   function loadExample() {

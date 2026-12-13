@@ -1,13 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "./SiteHeader.astro";
-import { editable, exampleEntries, exampleRoute } from "../lib/example-catalog";
+import { editable, exampleEntries, exampleRoute, uiPrograms } from "../lib/example-catalog";
 import lisp from "../../../experiments/wasm/browser/lisp.x?raw";
 
 const base = import.meta.env.BASE_URL;
 const entries = exampleEntries.filter(editable);
 const lispPath = "experiments/wasm/browser/lisp.x";
-const sources = Object.fromEntries(entries.map(entry => [entry.path, entry.source]));
+const sources = Object.fromEntries([...entries, ...uiPrograms].map(entry => [entry.path, entry.source]));
 sources[lispPath] = lisp;
 ---
 <BaseLayout title="Try x2c" description="Edit a program, inspect the generated C and run it locally in your browser.">
@@ -16,15 +16,23 @@ sources[lispPath] = lisp;
     <div class="intro">
       <h1>Try x2c</h1>
       <p>Edit the source and inspect the C. Everything runs in your browser.</p>
-      <button id="switch">Open Lisp REPL &rarr;</button>
+      <div class="shortcuts">
+        {uiPrograms.length > 0 && <button id="open-ui">Open x2cui &rarr;</button>}
+        <button id="switch">Open Lisp REPL &rarr;</button>
+      </div>
     </div>
     <div class="tools">
       <div class="choices">
         <label for="sample">Example</label>
         <select id="sample">
+          {uiPrograms.length > 0 && <optgroup label="x2cui">
+            {uiPrograms.map(entry => <option data-ui="" value={entry.path} data-id={entry.id} data-link={entry.link}>
+              {entry.id}.x
+            </option>)}
+          </optgroup>}
+          <option value={lispPath} data-id="lisp">Lisp REPL</option>
           {entries.map(entry =>
             <option value={entry.path} data-id={entry.id} data-link={`${base}examples/${exampleRoute(entry)}`} selected={entry.id === "magic/fields"}>{entry.id}.x</option>)}
-          <option value={lispPath} data-id="lisp">Lisp REPL</option>
         </select>
         <button id="reset">Reset</button>
       </div>
@@ -48,10 +56,12 @@ sources[lispPath] = lisp;
       </section>
       <section>
         <div class="bar">
+          <button id="app" hidden aria-pressed="false">App</button>
           <button id="console" aria-pressed="true">Output</button>
           <button id="c" aria-pressed="false">Generated C</button>
           <button id="h" aria-pressed="false">Header</button>
         </div>
+        <div id="screen" hidden></div>
         <pre id="output" tabindex="0" aria-label="Build results"></pre>
         <form id="repl" hidden>
           <label for="expression">&gt;</label>
@@ -75,12 +85,17 @@ sources[lispPath] = lisp;
         <b>Run</b> reuses it or builds any missing steps. <b>Run All</b> repeats every step.
         Use Command or Ctrl + Enter in the editor to run.</p>
       <p>On first use, the browser downloads about 119 MB of tools. Your source stays in this tab.
-        Use a browser with WebAssembly Memory64 and exception handling. This experiment supports
-        single-file programs with console output. Standard input returns EOF.</p>
+        Use a browser with WebAssembly Memory64 and exception handling.
+        Console programs use one source file. Standard input returns EOF.</p>
       <p>In the Lisp REPL, enter one or more complete forms per line. The interpreter retains definitions until
         you edit the source, switch examples, restart or stop. Use the up and down arrows for input history.
         Long sessions can use more memory.
         Stop ends the worker, even during an infinite loop.</p>
+      {uiPrograms.length > 0 && <p>Choose an x2cui example to edit a window. The first build downloads
+        about 7 MB more. Use a browser with WebGL 2 and WebAssembly JSPI.
+        Each app gets a temporary filesystem. Closing the app discards its files.
+        Keep calling <code>app.frame()</code> so the browser can process input.
+        A loop that never yields can freeze the tab, including Stop. Use trusted code.</p>}
     </details>
   </section>
   <script is:inline src="./editor.js"></script>
@@ -107,14 +122,23 @@ sources[lispPath] = lisp;
     }
     choose(new URL(location.href).searchParams.get("example"));
     openEditor({sources, canRun:true, meta:true, lispPath});
+    const openUI = document.getElementById("open-ui");
+    if (openUI) openUI.onclick = () => {
+      choose("x2cui/counter");
+      sample.dispatchEvent(new Event("change"));
+    };
     function describe() {
-      const {id, link} = sample.selectedOptions[0].dataset;
+      const {id, link, ui} = sample.selectedOptions[0].dataset;
       const lisp = id === "lisp";
+      if (openUI) openUI.hidden = ui !== undefined;
       read.hidden = !link;
       if (link) read.href = link;
       shortcut.textContent = lisp ? "Back to programs \u2192" : "Open Lisp REPL \u2192";
       forms.hidden = !lisp;
       tip.textContent = lisp ? "Run All starts Lisp. Choose an expression, then press Enter." :
+        id === "x2cui/counter" ? "Change clicks++ to clicks += 7. Press Run All, then click Add one." :
+        id === "x2cui/todo" ? "Enter a task and press Enter. Closing the app discards the list." :
+        ui !== undefined ? "Run All opens the app. Restart clears its state. Stop closes the window." :
         id === "magic/fields" ? "Rename gusts to wind. Press Run All and look for the new field name in the output." :
         "Run reuses the last build. Edit the source to build a new version.";
       renumber();
@@ -181,6 +205,8 @@ sources[lispPath] = lisp;
     font-variant-ligatures: none; white-space: pre; margin: 0; padding: 16px; overflow: auto; tab-size: 2; }
   textarea, input { min-width: 0; flex: 1; resize: none; padding-left: 10px; outline-offset: -2px; }
   #numbers { overflow: hidden; text-align: right; color: #888; padding-right: 6px; user-select: none; }
+  #screen { flex: 1; min-height: 0; background: white; }
+  #screen :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
   #output { color: #dad7d0; }
   #output.console { color: #b2e5c4; }
   #output.error { color: #ffad97; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -195,8 +221,13 @@ sources[lispPath] = lisp;
   #forms { display: flex; gap: 6px; flex-wrap: wrap; }
   #forms button { height: auto; padding: 6px 8px; border: 1px solid var(--line); font: 12px var(--mono); }
   #forms button:hover { border-color: currentColor; }
-  #switch { padding: 0; margin-left: auto; color: var(--red-text); }
-  #switch:hover { color: var(--dark); }
+  .shortcuts { display: flex; gap: 22px; margin-left: auto; }
+  .shortcuts button { padding: 0; color: var(--red-text); }
+  .shortcuts button:hover { color: var(--dark); }
+  @media (min-width: 881px) {
+    .panes:has(#screen:not([hidden])) { grid-template-columns: 50% 50%; }
+    .panes:has(#screen:not([hidden])) section { height: clamp(380px, 100vh - 320px, 684px); }
+  }
   details { font-size: 14px; padding-top: 18px; }
   summary { cursor: pointer; }
   details p { margin-top: 12px; max-width: 80ch; }
@@ -207,6 +238,7 @@ sources[lispPath] = lisp;
     .panes { grid-template-columns: 1fr; }
     .panes section { height: 40vh; min-height: 240px; }
     .panes section + section { height: 33vh; border: 0; }
+    .panes section:has(#screen:not([hidden])) { height: clamp(425px, 70vh, 684px); }
     .tools { padding-top: 16px; }
     .buttons, #actions { flex-wrap: wrap; }
     button { padding-inline: 10px; font-size: 13px; }

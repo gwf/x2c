@@ -1,5 +1,9 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 8](ui/README.md) lets you edit, build and run four x2cui programs
+in the browser. The translator sees the complete package. Each application
+links against prebuilt UI libraries. The extra tools load on demand.
+
 [Wave 7](wave7.md) adds an opt-in website editor, a stateful Lisp REPL,
 a [bootstrap experiment](bootstrap/README.md) and an
 [x2cui counter](ui/README.md). The bootstrap test rebuilds the compiler.

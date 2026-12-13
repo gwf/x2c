@@ -1,6 +1,6 @@
 import {instantiate, prepare} from './engine.mjs';
 
-let build, session;
+let build, buildUI, session;
 const limit = 1024 * 1024;
 const decoder = new TextDecoder();
 let pending = '', sent = 0, size = 0;
@@ -35,7 +35,7 @@ function evaluate(source) {
   return {value};
 }
 
-self.onmessage = async ({data:{name, c, h, module, lisp, expression}}) => {
+self.onmessage = async ({data:{name, c, h, module, lisp, ui, expression}}) => {
   let stage = 'Execution';
   size = sent = 0;
   try {
@@ -52,9 +52,11 @@ self.onmessage = async ({data:{name, c, h, module, lisp, expression}}) => {
       return;
     }
     stage = 'Loading Clang';
-    build ??= await prepare();
+    if (ui) buildUI ??= await (await import('./ui/toolchain.mjs')).prepareUI();
+    else build ??= await prepare();
     const files = {[name + '.c']:c, [name + '.h']:h};
-    postMessage(build(files, [name + '.c'], lisp && 'lisp', name => {
+    const compile = ui ? buildUI : build;
+    postMessage(compile(files, [name + '.c'], lisp && 'lisp', name => {
       stage = name;
       postMessage({stage});
     }));

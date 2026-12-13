@@ -9,8 +9,9 @@ The original Run action on an example page still uses the prebuilt module.
 The [bootstrap proof](bootstrap/README.md) ran entirely in Chromium
 after initial packaging. Both browser-built compilers were byte-identical.
 The [x2cui experiment](ui/README.md) used Wasm build tools under Node
-and ran the resulting counter in Chromium. It required a reduced package
-interface and prebuilt UI libraries.
+and ran the resulting counter in Chromium. That test used a reduced package
+interface and prebuilt UI libraries. [Wave 8](ui/README.md) uses the full
+package and builds edited programs in the browser.
 
 ## Build a local preview
 

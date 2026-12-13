@@ -1,4 +1,4 @@
-// Optional Wave 7 check against a local build with X2C_TRY_DIR.
+// Optional check against a local build with X2C_TRY_DIR.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
@@ -12,7 +12,7 @@ try {
   const page = await browser.newPage();
   const requests = [];
   page.on("request", request => {
-    if (/compiler\.wasm|translate\.mjs|sysroot\.gz|\/clang\//.test(request.url()))
+    if (/compiler\.wasm|translate\.mjs|sysroot\.gz|\/clang\/|\/try\/ui\//.test(request.url()))
       requests.push(request.url());
   });
   await page.goto(new URL("try/", process.argv[2]).href);
@@ -26,7 +26,7 @@ try {
     await button("run").waitFor();
     assert.match(await status.textContent(), pattern, (await output.textContent()).slice(0, 200));
   };
-  const items = await sample.locator("option").evaluateAll(options =>
+  const items = await sample.locator("option:not([data-ui])").evaluateAll(options =>
     options.map(option => [option.value, option.dataset.id]));
   assert.ok(items.some(([, id]) => id === "magic/fields"));
   assert.deepEqual(requests, []);
@@ -65,6 +65,50 @@ try {
   await action("stop", /^Stopped/);
   assert.ok(await line.isDisabled());
   console.log("Streaming, Stop, Lisp state, error recovery and restart passed");
+
+  assert.ok(!requests.some(url => url.includes("/try/ui/")));
+  if (await button("open-ui").count()) {
+    await button("open-ui").click();
+    const counter = await source.inputValue();
+    assert.match(counter, /A tiny counter/);
+    await source.fill(counter.replace("A tiny counter", "Browser counter")
+      .replace("Add one", "Add seven")
+      .replace("clicks++;", '{ clicks += 7; printf("Count %d\\n", clicks); }'));
+    await action("go", /^Generated C.*Compiler queries [1-9]/);
+    assert.match(await output.textContent(), /Browser counter/);
+    await action("compile", /^Ready to run.*Reused C/);
+    assert.equal(await page.locator("iframe").count(), 0);
+    const canvas = page.frameLocator("#screen iframe").locator("canvas");
+    const drawn = () => page.waitForFunction(() =>
+      document.querySelector("#screen iframe")?.contentDocument.querySelector("canvas")?.height > 150);
+    async function clickCounter(expected) {
+      await drawn();
+      await canvas.click({position:{x:60, y:82}, delay:80});
+      await button("console").click();
+      await output.filter({hasText:expected}).waitFor();
+      assert.equal(await output.textContent(), expected);
+      await button("app").click();
+    }
+    await action("run", /^x2cui running.*Reused executable/);
+    await clickCounter("Count 7\n");
+    await clickCounter("Count 7\nCount 14\n");
+    await action("run", /^x2cui running.*Reused executable/);
+    await clickCounter("Count 7\n");
+    await action("stop", /^Stopped/);
+    assert.equal(await page.locator("#screen iframe").count(), 0);
+    for (const name of ["orders", "mail", "todo"]) {
+      await sample.selectOption(`packages/x2cui/examples/${name}.x`);
+      await action("all", /^x2cui running.*Translate.*Compile.*Link.*Run /);
+      await drawn();
+      assert.ok(await canvas.isVisible());
+    }
+    await source.fill("int main(");
+    assert.equal(await page.locator("#screen iframe").count(), 0);
+    await action("all", /^Translation failed/);
+    assert.ok((await output.textContent()).length > 0);
+    assert.ok(!requests.some(url => url.endsWith("host.wasm")));
+    console.log("Edited x2cui counter, input, restart, Stop, orders, mail, todo and diagnostics passed");
+  }
 } finally {
   await browser.close();
 }

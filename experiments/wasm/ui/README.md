@@ -1,16 +1,88 @@
-# Wave 7. Rebuild the x2cui counter with Wasm tools
+# Wave 8. Edit and run x2cui in the browser
 
-The [counter](../../../packages/x2cui/examples/counter.x) ran in Chromium
-after changing its heading to "Edited in Wasm". Clicking **Add one**
-changed the count from zero to one. Both versions logged the same
-Emscripten main loop timing error on startup.
+Open `/try/?example=x2cui/counter`. Press **Run All** and click **Add one**.
+Change `clicks++` to `clicks += 7` and rename the button. Run again.
+Switch between **App**, **Output**, **Generated C** and **Header** while
+the program runs. **Restart** creates a new window from the cached module.
+**Stop**, editing the source or changing examples closes the window.
 
-Node hosted the [Wave 6](../browser/meta.md) Wasm translator, project
-helper, Clang and LLD. Chromium ran the resulting program with the
-original counter's JavaScript and a real WebGL canvas. The native tools
-built the SDK and original counter once. The edit used only Wasm tools.
+The selector also includes [orders](../../../packages/x2cui/examples/orders.x),
+[mail](../../../packages/x2cui/examples/mail.x) and
+[todo](../../../packages/x2cui/examples/todo.x). Try sorting a column,
+selecting a message or adding a task. The app's filesystem lasts only
+until its window closes.
 
-## Reproduce
+## Build the local experiment
+
+Use the [Wave 7 prerequisites](../wave7.md) and the
+[x2cui web dependencies](../../../packages/x2cui/README.md). Use a
+fresh stage zero. Run these commands at the repository root.
+
+```sh
+d=$(mktemp -d /tmp/x2c-ui.XXXXXXXX)
+python3 -B experiments/wasm/browser/build.py --site "$d/assets"
+node experiments/wasm/ui/package.mjs "$d/assets"
+X2C_TRY_DIR="$d/assets" make site-check
+python3 -B -m http.server 0 --bind 127.0.0.1 --directory site/dist
+```
+
+For the optional browser checks, run
+`node site/tests/try-browser.mjs http://127.0.0.1:PORT/` with the printed
+port. Omit the package command for the console editor and Lisp alone.
+A normal site build omits the editor. The UI files add 7.25 MB to the
+119 MB tool directory. Selecting an example loads no compiler or SDK.
+
+## What the browser builds
+
+- [package.mjs](package.mjs) builds the web libraries and uses the stock
+  counter to generate Emscripten's JavaScript bindings. It packages headers,
+  x2cui sources, archives and the binding information. The reference
+  executable stays in the temporary build directory and is discarded.
+- The [translator](../browser/translate.mjs) mounts all eight x2cui units.
+  The compiler selected helper groups 1, 2, 3 and 5 for the counter.
+  Four other groups had deferred errors. The old browser adapter picked up
+  their partial C files, including a reference to an undefined `TextField`.
+  The [adapter](../browser/meta.py) now uses the same `h.built` list as
+  the compiler's dispatch table. It keeps all generated headers.
+- Clang and LLD run as Wasm in workers. The project helper uses Wasm
+  exceptions. The [application](toolchain.mjs) uses Emscripten longjmp
+  to match the shipped web library ABI. Only the edited application
+  compiles against the UI archives. Rebuilding the libraries still
+  requires the native toolchain.
+- [display.mjs](display.mjs) runs each linked module in a fresh frame.
+  Clang exports `main` or `__main_argc_argv` depending on the signature.
+  Both receive zero command-line arguments. SDL embeds JavaScript calls
+  at addresses that can move when a string changes. The host verifies
+  the section bytes and adjusts those addresses by the difference
+  between the two section bases. Different bindings require a new SDK.
+
+## Browser observations on 2026-12-12
+
+Chromium displayed all four applications. Editing the counter's heading,
+button and handler gave 7 and 14 on successive clicks. Clicking once after
+Restart gave 7. Two further builds printed strings of 64 and 1,024 bytes.
+Both counters responded to input. Selecting a message marked it read.
+Entering a task and pressing Enter added it to the list.
+
+One local edited build took 6,912 ms to translate, 537 ms to compile,
+104 ms to link and 14 ms to start the runtime. Restart took 19 ms.
+These are individual measurements, excluding time to paint. The helper
+made 3,561 queries. The initial build includes compiling the helper.
+
+Use trusted examples in a browser with Memory64, exception handling,
+JSPI and WebGL 2. Compilation runs in workers. The UI shares the page
+thread. A loop that never yields through `app.frame()` can prevent
+**Stop** from responding. The reference and edited programs both log
+an Emscripten main-loop timing error at startup. Input and rendering
+worked in the tested programs. Other imports and arbitrary packages
+remain untested.
+
+## Earlier Node comparison
+
+Wave 7 used a reduced x2cui interface and changed the heading to
+"Edited in Wasm". The Node probe now loads all units. The resulting
+2,243,821-byte program matched the earlier build byte for byte. The
+probe compares the names and kinds of 400 imports and 29 exports.
 
 Use the Wave 6 prerequisites and a fresh stage zero. Set `site` to the
 absolute directory produced by the Wave 6 build with `--meta`. Run these
@@ -39,21 +111,3 @@ python3 -m http.server 0 --bind 127.0.0.1 --directory "$out"
 Open `/?base` to see "A tiny counter". Open `/` for the edited program.
 Click the button several times. The script also writes the changed x2c
 source and its generated C to the temporary directory.
-
-## Limits
-
-- The translator sees a reduced interface. It omits the menu and view
-  units and retains only the `App.open` macro from the exit unit. The SDK
-  contains the full libraries. Set `FULL_UI=1` on the Node command to
-  reproduce the failure with all sources. Clang rejected `TextField` and
-  `Ui` in the project helper's `group-6.c`. Its included header defined
-  `x2cui__TextField` and `x2cui__Ui`. Native stage zero translated the same
-  edited source with all units. The C differed only in the numeric guard.
-- The helper made 3,382 queries. The object measured 2,769 bytes and the
-  linked program 2,243,821 bytes. The script compares names and kinds of
-  all 400 imports and 29 exports against the unoptimized original. A
-  different program can need additional JavaScript imports. Using the
-  optimized wrapper left one unmatched import, `invoke_i`, in an earlier
-  trial.
-- The next useful test is to resolve the full package helper failure.
-  Browser-side compilation and general SDK packaging remain untested.

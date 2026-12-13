@@ -22,31 +22,49 @@ const unsupported = [
   'readlinkat', 'renameat', 'symlinkat', 'unlinkat'
 ].map(name => '__syscall_' + name);
 
-export async function prepare() {
-  const response = await fetch(new URL('sysroot.gz', import.meta.url));
-  if (!response.ok) throw Error('Unable to load the C headers and runtime.');
+export async function archive(path) {
+  const response = await fetch(new URL(path, import.meta.url));
+  if (!response.ok) throw Error('Unable to load ' + path);
   const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
-  const {includes, objects} = await new Response(stream).json();
-  for (const [name, data] of Object.entries(objects)) {
-    objects[name] = Uint8Array.fromBase64 ? Uint8Array.fromBase64(data) :
-      Uint8Array.from(atob(data), c => c.charCodeAt(0));
-  }
+  return new Response(stream).json();
+}
+
+export const decode = data => Uint8Array.fromBase64 ? Uint8Array.fromBase64(data) :
+  Uint8Array.from(atob(data), c => c.charCodeAt(0));
+
+export async function sysroot(extend) {
+  const {includes, objects} = await archive('sysroot.gz');
+  extend?.(includes);
   await runLLVM(null, {}, {fetchProgress:() => {}});
+  return {includes, objects};
+}
+
+// Project helpers must answer synchronously. YoWASP supports synchronous
+// calls after loading its resources. Collect diagnostics for one build.
+export function tools() {
+  let diagnostics = '';
+  const decoder = new TextDecoder();
+  function llvm(args, tree) {
+    try {
+      return runLLVM(args, tree, {synchronously:true, decodeASCII:false,
+        stderr:chunk => { diagnostics += decoder.decode(chunk || undefined, {stream:!!chunk}); }});
+    } catch (e) {
+      throw Error(diagnostics || String(e));
+    }
+  }
+  function executable(program) {
+    return {module:new WebAssembly.Module(program), diagnostics, bytes:program.length};
+  }
+  return {llvm, executable};
+}
+
+export async function prepare(extend) {
+  const {includes, objects} = await sysroot(extend);
+  for (const [name, data] of Object.entries(objects)) objects[name] = decode(data);
   const {'loop.o':loop, 'guest.o':guest, 'crt1_reactor.o':crt, 'crt1.o':start, ...libs} = objects;
 
-  // x2c must receive an answer before its synchronous meta call returns.
-  // YoWASP supports synchronous calls after the resources have loaded.
   return function build(files, sources, reactor, progress = () => {}) {
-    let diagnostics = '';
-    const decoder = new TextDecoder();
-    function llvm(args, tree) {
-      try {
-        return runLLVM(args, tree, {synchronously:true, decodeASCII:false,
-          stderr:chunk => { diagnostics += decoder.decode(chunk || undefined, {stream:!!chunk}); }});
-      } catch (e) {
-        throw Error(diagnostics || String(e));
-      }
-    }
+    const {llvm, executable} = tools();
     progress('Compiling C');
     const inputs = {};
     for (const name of sources) {
@@ -63,8 +81,7 @@ export async function prepare() {
     if (reactor === 'lisp') flags.push('--export=malloc', '--export=free', '--export=lisp_eval');
     const linked = llvm([...link, ...flags, ...Object.keys(inputs)],
       {...inputs, 'unsupported.txt':unsupported.join('\n')});
-    const program = linked['main.wasm'];
-    return {module:new WebAssembly.Module(program), diagnostics, bytes:program.length};
+    return executable(linked['main.wasm']);
   };
 }
 

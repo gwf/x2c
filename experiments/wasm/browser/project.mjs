@@ -2,8 +2,8 @@ import {prepare, instantiate} from './engine.mjs';
 
 // One fresh compiler worker per translation. Only the protocol loop is
 // precompiled. Every project source and table comes from this translation.
-export async function project() {
-  const build = await prepare();
+export async function project(extend) {
+  const build = await prepare(extend);
   let guest, exchange;
   const stats = {queries:0, bytes:0};
   const queryFailure = {};

@@ -43,7 +43,9 @@ with zero queries because x2c passes the type description as an argument.
 2. At translation time the browser worker loads the Wasm toolchain. The
    x2c compiler scans the source, emits group C and headers, and writes
    the normal dispatch table into its in-memory filesystem. The private
-   builder defers native group compilation and linking.
+   builder records the source files for that table and defers compilation
+   and linking. A group with a deferred error can leave partial C in the
+   directory. Compiling every C file broke [x2cui](../ui/README.md).
 3. On the first helper request [project.mjs](project.mjs) reads these
    files. The [shared toolchain](engine.mjs) runs Clang and LLD
    synchronously after preloading YoWASP. It links the project objects

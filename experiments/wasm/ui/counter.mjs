@@ -40,11 +40,6 @@ function stage(dir, entries) {
 }
 stage('/include/cui', includes.sys.cui);
 const units = files(ui + '/src', /\.[xh]$/);
-if (!process.env.FULL_UI) {
-  // Only expose the counter's interface. All implementations are in the SDK.
-  for (const name of ['menu', 'view', 'view-generate']) delete units['x2cui-' + name + '.x'];
-  units['x2cui-exit.x'] = units['x2cui-exit.x'].match(/macro Expression \$App\.open[^;]*;/)[0];
-}
 stage('/x/packages/x2cui/src', units);
 const source = text(ui + '/examples/counter.x')
   .replace('A tiny counter', 'Edited in Wasm');
