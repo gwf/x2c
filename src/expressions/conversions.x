@@ -79,6 +79,10 @@ List Compiler.convert_expression(Compiler c, List expr, Type target) {
     return _compound_literal(c, expr, target);
   List conditional = _convert_conditional_arms(c, expr, declared_target);
   if (conditional) return conditional;
+  if (expr ~= %(expr ? (!or (parens ?) (commas *) (op ? ? ? ?))) &&
+      c.sym.is_string_type(type) &&
+      (target_is_var || c.sym.is_string_type(target)))
+    expr = _convert_string_conditionals(c, expr);
   _check_null_reference(c, expr, target);
   if (!type) return _convert_untyped(c, expr, declared_target, target_is_var);
   _check_qualifiers(c, type, target, declared_source, declared_target);
@@ -296,6 +300,44 @@ module int _is_raw_string_literal(List expr) {
   }
   return 0;
 }
+
+/* Follow the value of a String expression to a mixed conditional. Its
+   raw literal still needs String storage at a String or Var destination.
+   Leave preceding side effects and native C destinations alone. */
+static List _convert_string_conditionals(Compiler c, List expr) {
+  match (expr) {
+    case %(expr ?type (op ?op ?condition ?ontrue ?onfalse)): {
+      List yes = _convert_string_arm(c, ontrue, type);
+      List no = _convert_string_arm(c, onfalse, type);
+      if (yes != ontrue || no != onfalse)
+        return %(expr $type (op $op $condition $yes $no));
+    }
+    case %(expr ?type $($grouped(?inner))): {
+      List value = Ast.without_origin(inner);
+      List converted = _convert_string_conditionals(c, value);
+      if (converted != value)
+        return %(expr $type (parens $(Ast.rewrap_origin(inner, converted))));
+    }
+    case %(expr ?type (commas *before ?last)): {
+      List converted = _convert_string_conditionals(c, last);
+      if (converted != last) return %(expr $type (commas @before $converted));
+    }
+    case %(block *before ?last): {
+      match (Ast.without_origin(last)) case %(stmnt ?value): {
+        List converted = _convert_string_conditionals(c, value);
+        if (converted != value) {
+          List tail = Ast.rewrap_origin(last, %(stmnt $converted));
+          return %(block @before $tail);
+        }
+      }
+    }
+  }
+  return expr;
+}
+
+static List _convert_string_arm(Compiler c, List arm, Type type) =>
+  _is_raw_string_literal(arm) ? c.convert_expression(arm, type)
+                              : _convert_string_conditionals(c, arm);
 
 /* Only one conditional arm runs; convert each arm when C cannot convert
    the result as a whole. */

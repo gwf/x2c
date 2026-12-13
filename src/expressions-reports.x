@@ -216,8 +216,10 @@ macro Expression $note.expressions_untyped_identifier(Expr $expression) =>
       $expression, %(expr () (ident ?)), found, bindings);
     String name = untyped
       ? Ast.binding_spelling(((List) found).caddr().cadr()) : NULL;
-    name ? %"give '$name' a declared x2c type before boxing it"
-         : "give the expression a declared x2c type before boxing it";
+    String note = name
+      ? %"give '$name' a declared x2c type before boxing it"
+      : "give the expression a declared x2c type before boxing it";
+    note;
   });
 
 macro Stmt $fail.expressions_var_unresolved(

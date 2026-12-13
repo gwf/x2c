@@ -23,7 +23,6 @@ meta int narrow(int choose) {
 }
 
 int main(int argc, char **argv) {
-  (void) argv;
   printf("narrow %d %d %d\n", $narrow(1), narrow(1), narrow(argc));
   unsigned char a = 1, b = 2;
   auto byte = argc ? a : b;
@@ -72,5 +71,25 @@ int main(int argc, char **argv) {
     (argc ? text : "").split("/").len(), label_left.width());
   String empty = NULL;
   printf("empty [%s] [%s]\n", empty ? empty : "", argc ? "" : empty);
+  auto label_right = argc ? "right" : label;
+  printf("literals %d %s %d %d\n", (argc > 1 ? text : "abc").len(),
+    (argc ? "abc" : text).upper(), label_right.width(),
+    ((argc ? ("xy") : label)).width());
+  String grouped = (argc ? "group" : text);
+  Var boxed = (argc > 1 ? text : "box");
+  printf("converted %d %s %d\n", grouped.len(), boxed,
+    (argc ? (argc ? "abc" : text) : text).len());
+  int visits = 0;
+  int block = ({ visits++; argc > 1 ? text : "abc"; }).len();
+  int comma = (visits++, argc ? "xy" : text).len();
+  const char *fallback = empty ? empty : "";
+  const char *reverse = (visits++, argc ? "" : empty);
+  const char *native = ({ visits++; empty ? empty : ""; });
+  printf("tails %d %d %d\n", block, comma, visits);
+  auto cast = argc ? (char *) "" : empty;
+  auto raw = argc ? "" : "other";
+  auto pointer = argc ? argv[0] : empty;
+  printf("native %d %d %d %d %d %d\n", fallback != NULL, reverse != NULL,
+    native != NULL, cast != NULL, raw != NULL, pointer === argv[0]);
   return 0;
 }

@@ -7,3 +7,7 @@ nominal 1 nominal
 symbol ok
 handles 6 1 5
 empty [] []
+literals 3 ABC 5 2
+converted 5 box 3
+tails 3 2 4
+native 1 1 1 1 1 1
