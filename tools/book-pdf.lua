@@ -37,6 +37,10 @@ local function prose(block)
 end
 
 function Pandoc()
+  -- The PDF job runs from a source checkout without a built compiler.
+  local version = assert(read('../../src/cli/requests.x'):match(
+    'Compiler%.version%(void%)%s*=>%s*"x2c ([^"]+)"'),
+    'src/cli/requests.x defines no Compiler.version')
   local entries, pages = {}, {}
   for line in read('SUMMARY.md'):gmatch('[^\n]+') do
     local part = line:match('^# (.+)')
@@ -101,6 +105,9 @@ function Pandoc()
           path = path == '' and page or relative(page, path)
           if pages[path] then
             link.target = '#' .. label(path, fragment)
+          elseif path == '../x2c-cheatsheet.pdf' or path == '../x2c-book.pdf' then
+            -- The site publishes these generated downloads at its root.
+            link.target = 'https://x2c-lang.dev/' .. pandoc.path.filename(path)
           else
             -- Repository files outside the book remain useful online links.
             local repo_path = normalized('docs/src/' .. path)
@@ -120,5 +127,5 @@ function Pandoc()
       end
     end
   end
-  return pandoc.Pandoc(blocks)
+  return pandoc.Pandoc(blocks, {version = version})
 end
