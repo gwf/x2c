@@ -117,7 +117,7 @@ const suite = `https://github.com/gwf/x2c/blob/${measured}/examples/shootout`;
 
 <p>The report records a hash for each source file. All twenty x2c files match the benchmark programs at revision <code>{measured.slice(0, 10)}</code>.</p>
 
-<p>We used the default region checks. With the 0.17.0 compiler at <code>793d225fb</code>, eight of the twenty programs warn about closure lifetimes and fail translation with <code>--strict-regions</code>. These are both versions of Mandelbrot, fannkuch-redux and regex-redux, plus tuned binary trees and spectral norm.</p>
+<p>We used the default region checks. With the 0.17.0 compiler at <code>793d225fb</code>, eight of the twenty programs produce lifetime warnings and fail translation with <code>--strict-regions</code>. These are both versions of Mandelbrot, fannkuch-redux and regex-redux, plus tuned binary trees and spectral norm. The warnings concern closures in seven programs and the lifetime of a work chunk in idiomatic fannkuch-redux.</p>
 
 <h3 id="input-check">Input size and allocator checks</h3>
 <p>On 13 December 2026 we retimed the same C and tuned sources on the M4 Max with x2c <a href="https://github.com/gwf/x2c/commit/793d225fb82ebe918157094ab2aa6867793da723">793d225fb</a> and Apple Clang 21. We compiled both with <code>-O2 -DNDEBUG</code> and the suite's per-program flags. We kept <code>MallocNanoZone=0</code> except for the default allocator test.</p>
