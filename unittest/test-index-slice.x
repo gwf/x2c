@@ -83,6 +83,12 @@ static void normalization_extreme_integer_domain(void) {
   EXPECT_INT_EQ(stop, -1);
   start = 1; stop = 3;
   EXPECT_INT_EQ(x2c_normalize_slice(start, stop, INT_MAX, 3), 1);
+  start = 0; stop = -99;
+  EXPECT_INT_EQ(x2c_normalize_slice(start, stop, 1, 3), 0);
+  EXPECT_INT_EQ(stop, 0);
+  start = 2; stop = -99;
+  EXPECT_INT_EQ(x2c_normalize_slice(start, stop, -1, 3), 3);
+  EXPECT_INT_EQ(stop, -1);
 }
 
 static void collection_index_boundaries(void) {
