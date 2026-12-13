@@ -19,8 +19,13 @@ const editor = "https://flake.org/apps/mdedit/app.html?welcome";
       We use the same x2c source for this WebAssembly app, the native macOS
       and Linux apps, and the <code>md_edit</code> component you can embed
       in an x2cui program.</p>
-    <iframe src={editor} title="MDEdit Markdown editor"
-      allow="clipboard-write"></iframe>
+    <a class="preview" href={editor}>
+      <img src={sitePath("/demos/mdedit.jpg")} width="1240" height="820"
+        alt="MDEdit with a note open beside the sidebar" />
+      Open MDEdit
+    </a>
+    <iframe hidden title="MDEdit Markdown editor" allow="clipboard-write"></iframe>
+    <p class="narrow">Turn your phone sideways for more room to edit with the sidebar open.</p>
     <p class="hint">Open a note from the sidebar, or select text and press
       Command-B. Notes stay in this browser until you save them elsewhere.</p>
     <p class="links">
@@ -31,15 +36,37 @@ const editor = "https://flake.org/apps/mdedit/app.html?welcome";
   <SiteFooter slot="footer" />
 </BaseLayout>
 
+<script>
+  // The hosted editor takes focus when it loads. Wait until the reader opens it.
+  const preview = document.querySelector<HTMLAnchorElement>(".mdedit .preview")!;
+  const editor = document.querySelector<HTMLIFrameElement>(".mdedit iframe")!;
+  preview.addEventListener("click", event => {
+    // Give the sidebar and editor the full window on small screens.
+    if (matchMedia("(max-width: 48rem)").matches ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    editor.src = preview.href;
+    editor.hidden = false;
+    preview.hidden = true;
+  });
+</script>
+
 <style>
   .mdedit { max-width: 72rem; margin: auto; padding: clamp(2rem, 6vw, 5rem) 1.5rem; }
   .trail { margin: 0; font-size: .9rem; color: var(--nav-muted); }
   .trail a { color: inherit; }
   h1 { font: 400 clamp(3rem, 7vw, 5.5rem)/1 "Instrument Serif", Georgia, serif; margin: .3rem 0 1rem; }
   .lede { max-width: 64ch; line-height: 1.6; margin: 0 0 2rem; }
-  iframe { display: block; width: 100%; aspect-ratio: 3 / 2; min-height: 28rem; border: 0;
-           border-radius: 8px; background: #121212; }
-  .hint { margin: .75rem 0 0; font-size: .9rem; color: var(--nav-muted); }
+  iframe, .preview img { width: 100%; height: auto; border-radius: 8px; }
+  iframe { aspect-ratio: 3 / 2; min-height: 28rem; border: 0; }
+  .preview { color: var(--red-text); font-weight: 600; }
+  .preview img { display: block; margin-bottom: 1rem; }
+  .hint, .narrow { margin: .75rem 0 0; font-size: .9rem; color: var(--nav-muted); }
+  .narrow { display: none; }
+  @media (max-width: 48rem) {
+    .hint { display: none; }
+    .narrow { display: block; }
+  }
   .links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.5rem 0 0; }
   .links a { color: var(--red-text); font-weight: 600; }
 </style>
