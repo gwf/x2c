@@ -5973,8 +5973,14 @@ The optional typed families have different indexing rules:
   `$array.of` and `$map.of`, a compound assignment keeps the right operand's
   numeric type until the arithmetic is complete. The result converts to
   the stored type. With an `int` value of `100`, `scores[key] *= 1.5`
-  stores and returns `150`. An explicit call to `updateindex` still converts
-  each argument to its declared parameter type before the call.
+  stores and returns `150`. The same applies when `1.5` comes from a `Var`,
+  including an element of an `Array` or `Map`. With a `Var` right operand,
+  the update uses the scalar element type's dynamic arithmetic. A failed
+  operation or conversion leaves the element unchanged. For an absent map
+  key, `+=` converts the initial value before inserting it.
+- An explicit call to `updateindex` converts each argument to its declared
+  parameter type before the call. A custom `updateindex` still handles
+  bracket updates for its type.
 - A typed cons chain from `typed-list.x`, such as `ListInt`, is a `List`
   typedef. Its bracket reads behave as `List` reads, including negative
   indices, and it rejects indexed updates as `List` does.
