@@ -518,6 +518,28 @@ static void typed_map_common_capabilities_cover_every_family(void) {
 
 $map.of(DoubleCounts, double, int, box: 1);
 
+/* Exercise the generated key hash on native storage even when long double
+   needs more alignment than a packed record can provide. */
+typedef long double WideKey;
+
+static macro Expression $test.key_hash(Type $type, Expr $ptr) =>
+  $_map_hash($type, "", $ptr);
+
+static void typed_map_long_double_keys_preserve_precision(void) {
+  $test.scoped();
+  WideKey a = 1.25L, b = 1.75L, negative = -1.25L;
+  WideKey adjacent = a + LDBL_EPSILON, zero = 0.0L, minus_zero = -0.0L;
+  EXPECT_INT_EQ(
+    $test.key_hash(long double, &a), Var.box_long_double(a).hash());
+  EXPECT_INT_EQ($test.key_hash(WideKey, &b), Var.box_long_double(b).hash());
+  EXPECT_INT_EQ(
+    $test.key_hash(WideKey, &negative), Var.box_long_double(negative).hash());
+  EXPECT_INT_EQ(
+    $test.key_hash(WideKey, &adjacent), Var.box_long_double(adjacent).hash());
+  EXPECT_INT_EQ(
+    $test.key_hash(WideKey, &zero), $test.key_hash(WideKey, &minus_zero));
+}
+
 static void typed_map_common_capabilities_keep_null_and_float_order(void) {
   $test.scoped();
   MapIntInt missing = NULL, empty = MapIntInt.new();
@@ -675,6 +697,7 @@ void typed_map_suite(void) {
   $test.run(typed_map_iterates_values_keys_and_pairs);
   $test.run(typed_map_empty_brace_is_fresh);
   $test.run(typed_map_common_capabilities_cover_every_family);
+  $test.run(typed_map_long_double_keys_preserve_precision);
   $test.run(typed_map_common_capabilities_keep_null_and_float_order);
   $test.run(typed_map_packs_map_literals);
   $test.run(typed_map_empty_native_layout_and_zero_data);

@@ -18,10 +18,6 @@ static typedef struct VarWideBox {
   VarWideValue value;
 } *VarWideBox;
 
-/* x87 stores ten value bytes followed by ABI padding. */
-static alias _ldouble_bytes to
-  (LDBL_MANT_DIG == 64 && LDBL_MAX_EXP == 16384 ? 10 : sizeof(long double));
-
 // wide scalars
 
 /** Boxes a `long` into a scope-owned `<long>` value.
@@ -262,7 +258,7 @@ unsigned Var.wide_hash(Var v) {
     case <ulong>:   return _hash_wide(tag, value, sizeof(unsigned long));
     case <llong>:   return _hash_wide(tag, value, sizeof(long long));
     case <ullong>:  return _hash_wide(tag, value, sizeof(unsigned long long));
-    case <ldouble>: return _hash_wide(tag, value, _ldouble_bytes);
+    case <ldouble>: return _hash_wide(tag, value, $var.ldouble.bytes());
   }
   return 0;
 }
@@ -293,7 +289,7 @@ int Var.wide_equal(Var a, Var b) {
       return abox.value.ulong_long_value == bbox.value.ulong_long_value;
     case <ldouble>: return !memcmp(
       &abox.value.long_double_value, &bbox.value.long_double_value,
-      _ldouble_bytes);
+      $var.ldouble.bytes());
   }
   return 0;
 }
@@ -318,7 +314,7 @@ int Var.wide_compare(Var a, Var b) {
   if (av > bv) return 1;
   int cmp = memcmp(
     &_wide_box(a).value.long_double_value,
-    &_wide_box(b).value.long_double_value, _ldouble_bytes);
+    &_wide_box(b).value.long_double_value, $var.ldouble.bytes());
   return cmp < 0 ? -1 : cmp > 0 ? 1 : 0;
 }
 

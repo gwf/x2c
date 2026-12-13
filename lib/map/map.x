@@ -288,6 +288,9 @@ meta Code _map_hash(Type key, String custom, Code ptr) {
   if (key.is_named("Var") || key.is_named("List") ||
       key.is_named("Array") || key.is_named("Map"))
     return $!( ((Var) $ptr[0]).hash() );
+  if (key.numeric() ~= %(long double))
+    return $!( $ptr[0] == 0 ? x2c_hash_word(0) :
+      x2c_hash_bytes((unsigned) (<ldouble>), $ptr, $var.ldouble.bytes()) );
   Symbol kind = _container_kind(key);
   if (kind == <int>)
     return $!( x2c_hash_word(
