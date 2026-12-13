@@ -225,6 +225,13 @@ macro Unit $map.grouped.storage.family(
 
   static $value *$map.get_or_insert(
     $map map, $key *key, $value *value, int *inserted) {
+    return map.get_or_initialize(key, value, inserted, NULL, NULL);
+  }
+
+  // Specialize the probe so ordinary inserts have no seed check or callback.
+  __attribute__((always_inline)) static inline $value *$map.get_or_initialize(
+    $map map, $key *key, $value *value, int *inserted, Var *seed,
+    $value (*unbox)(Var)) {
   retry:;
     unsigned key_hash = $hash(key);
     unsigned char fingerprint = key_hash >> 25;
@@ -252,6 +259,11 @@ macro Unit $map.grouped.storage.family(
         available = start + __builtin_ctz(deleted);
       unsigned empty = x2c_map_group_match(controls + start, 128) & lanes;
       if (empty) {
+        // Convert a missing key's initial value before growth or mutation.
+        if (seed) {
+          *value = unbox(*seed);
+          seed = NULL;
+        }
         (void) $value_valid(value);
         unsigned dead = *_deleted(map), capacity = map.capacity;
         if (map.used + dead >= (unsigned long) capacity * 3 / 4) {
@@ -466,14 +478,18 @@ macro Unit $table.updates(
 }
 
 /* Mixed updates select the value in one lookup. Only += can insert.
-   The caller stores its original operand after a successful insertion. */
+   A native caller stores the original operand on insertion. A Var seed
+   can fail conversion, so the probe converts it only on a miss. */
 macro Unit $table.numeric(
   Type $family, Type $key, Type $value, Literal $owner) {
-  $value *$family._x2c_update_slot($family map, $key key, int *inserted) {
+  static $value _seed(Var rhs) => rhs;
+
+  $value *$family._x2c_update_slot(
+    $family map, $key key, int *inserted, Var *rhs) {
     if ((void *) map == 0) x2c_typed_map_error($owner);
     if (inserted) {
-      $value zero = 0;
-      return map.get_or_insert(&key, &zero, inserted);
+      $value initial = 0;
+      return map.get_or_initialize(&key, &initial, inserted, rhs, _seed);
     }
     long index = map.find_index(&key);
     if (index < 0) x2c_typed_map_error($owner);

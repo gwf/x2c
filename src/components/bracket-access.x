@@ -140,32 +140,52 @@ meta static Code _mixed_update(
   Type signature, Type element, Code base, Code key, Symbol op, Code value) {
   // A typedef can supply its own getter with a different result type.
   if (signature.return_type() != element) return NULL;
-  Type scalar = element.numeric(), operand = value.type().numeric();
-  if (!scalar || !operand || operand == scalar) return NULL;
+  Type input = value.type();
+  Type scalar = element.numeric(), operand = input.numeric();
+  if (!scalar || operand == scalar) return NULL;
+  String helper = !operand && input.is_named("Var")
+    ? scalar.update_helper() : NULL;
+  if (!operand && !helper) return NULL;
   List params = signature.parameters();
   Type family = params.car(), index = params.cadr();
   int map = !family.is_named("Block");
-  List args = map ? $(family, index, %(* int)) : $(family, index);
+  List args = map ? $(family, index, %(* int), %(* "Var")) : $(family, index);
   if (family.resolve_member("_x2c_update_slot", 1) ~=
       %(method ?at ((func $args) * @element))) {
     List slot = x2c_binding_fresh("slot"), rhs = x2c_binding_fresh("rhs");
-    Code result = _numeric_result(scalar, operand, op, slot, rhs);
-    if (map && op == <+>)
+    Code update;
+    // The scalar Var helper converts and stores only the completed result.
+    if (helper) {
+      operand = %("Var");
+      Code apply = x2c_ident(helper);
+      update = $!($element){ $apply($slot, $op, $rhs) };
+    }
+    else {
+      Code result = _numeric_result(scalar, operand, op, slot, rhs);
+      update = $!( $slot[0] = ($element) $result );
+    }
+    if (map && op == <+>) {
+      // A missing key already holds the converted Var seed. Assigning the
+      // conditional to an element preserves narrow and typedef result types.
+      Code seed = helper ? $!( &$rhs ) : $!( NULL );
+      Code first = helper ? $!( $slot[0] ) : $!( $slot[0] = ($element) $rhs );
       return $!(({
         $family target = $base;
         $index i = $key;
         $operand $rhs = $value;
         int inserted;
-        $element *$slot = $at(target, i, &inserted);
-        $slot[0] = inserted ? ($element) $rhs : ($element) $result;
+        $element *$slot = $at(target, i, &inserted, $seed);
+        $element result;
+        result = inserted ? ($first) : ($update);
       }));
-    List extra = map ? $($!(NULL)) : NULL;
+    }
+    List extra = map ? $($!(NULL), $!(NULL)) : NULL;
     return $!(({
       $family target = $base;
       $index i = $key;
       $operand $rhs = $value;
       $element *$slot = $at(target, i, @extra);
-      $slot[0] = ($element) $result;
+      $update;
     }));
   }
   return NULL;
