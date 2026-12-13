@@ -44,7 +44,8 @@ equal 0 Person{ age: 42, name: "Ada", score: 1.5, home: Point{ x: 3, y: 9 }, tag
 
 Each requested kind is a Symbol literal. `<json>`, `<args>`, and `<row>`
 also generate `<map>`, so the caller does not need to repeat it.
-Request each kind once per type.
+Request each kind once per type. For [record keys](#record-keys), request
+`<hash>` and `<equal>` in the same call.
 
 | Kind | Generated methods |
 | --- | --- |
@@ -209,21 +210,56 @@ The default expression runs when the key is missing or its value is JSON
 An explicit empty string keeps its value. An unknown field in `defaults:`
 produces a compile-time diagnostic.
 
-`<compare>` compares fields in declaration order. `<var>` boxes a record
-copy and supplies `<equal>` and `<hash>` automatically. Records with
-derived hashing compare Array and Map fields by handle identity. A record
-stays usable as a Map key when those containers change. A Var field uses
-its tag when comparing numeric keys, so `7` and `7.0` are distinct.
-For a record with derived hashing, `float` and `double` fields use the
+With `<export>`, `Context.export` exports the fields and allocates the
+resulting box in the destination scope.
+
+## Record keys
+
+For a Map or Set key, generate `<hash>` and `<equal>` in one `$derive` call.
+The `<var>` option boxes a record copy and supplies both methods.
+To compare fields in declaration order, add `<compare>` to the same call.
+For example, use `$derive(Key, <var>, <compare>);` for a boxed key.
+
+Separate calls can compile. Only the call that requests `<hash>` or `<var>`
+uses the key rules. A separate `<equal>` compares arrays and maps by
+content. Equal records can then have different hashes, and a lookup can
+miss a matching key. A separate `<compare>` can return zero for distinct
+keys with Array, Map, or Var fields.
+
+When several files use a key, derive its methods once in the file that
+defines the record. Include that file in the other units.
+
+```x2c
+#include "derive.x"
+typedef struct Key { Array tags; } Key;
+$derive(Key, <hash>, <equal>, <compare>);
+$set.of(Keys, Key);
+~int main(void) {
+Key a = { [1] }, b = { [1, 2] };
+auto Keys keys = Keys.new();
+keys.insert(a);
+a.tags.push(2);
+printf("%d %d\n", a in keys, b in keys);
+~return 0;
+~}
+```
+
+```text
+1 0
+```
+
+Both arrays now contain `1` and `2`. Only `a` has the original handle.
+Key comparisons use handle identity for Array and Map fields, so changing
+their contents preserves the key. A Var field also uses identity for these
+containers and for custom handles that hash by identity. For a numeric Var
+field, the tag distinguishes `7` from `7.0`.
+
+For `float` and `double` fields, key equality uses the
 [same comparison as generated keys](collections.md#generate-a-native-map-or-set).
 Two `float` NaNs with different payloads can distinguish records. All
 `double` NaNs match because they have the same `Var` representation.
-Deriving `<equal>` alone keeps ordinary floating-point comparison.
-
-Built-in mutable containers and custom handles that hash by identity also
-compare by identity in a Var field. With `<export>`,
-`Context.export` exports the fields and allocates the resulting box in the
-destination scope.
+A separate `<equal>` keeps ordinary floating-point comparison. A key with a
+NaN field can then fail to match itself immediately after insertion.
 
 ## Where to go next
 

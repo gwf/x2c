@@ -1144,7 +1144,9 @@ A set stores each key once. `insert(key)` and `del(key)` report whether
 membership changed. `a.unite(b)` adds the members of `b` to `a`.
 `a.intersect(b)` and `a.difference(b)` return new sets.
 `a.is_subset(b)` checks whether every key in `a` also appears in `b`.
-Native record keys supply `hash` and `equal` methods.
+Native record keys supply `hash` and `equal` methods. If you
+[derive these methods](deriving-records.md#record-keys), request both in
+one `$derive` call.
 
 For generated maps and sets, the default comparison matches `float` and
 `double` keys if they compare equal numerically or have the same `Var`
