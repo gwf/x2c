@@ -831,9 +831,8 @@ macro Unit $array.typed.publish(Type $array, Type $element, Name $unbox,
     auto $array staged = $prepare_export(array, source);
     if (staged == NULL) return array;
 
-    Scope owner = Scope.owner(array), temporary = Scope.owner(staged);
-    Scope.move((unsigned char *) staged.bytes - sizeof(Block), &owner);
-    Scope.move((unsigned char *) array.bytes - sizeof(Block), &temporary);
+    // Both Blocks were allocated in the same owner. Root export commits
+    // the move after this swap, including the new backing storage.
     Bytes old_bytes = array.bytes;
     size_t old_length = array.length, old_cap = array.cap;
     array.bytes = staged.bytes;
