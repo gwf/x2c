@@ -6704,8 +6704,9 @@ formats. For a printf-family call, the format must be a literal the compiler
 reads. A computed format, such as a `const char *` variable or a name defined
 by an object macro, performs no conversion.
 
-A destination makes the same call if either side is `Var`, both types share
-one C type, or the receiver declares the converter. Method receivers and
+The destination must select the same converter. For example, an explicit
+converter to a typedef of `Var` can differ from the boxing operation a
+`Var` destination performs, even with the same C result type. Receivers and
 operator operands do not count as destinations here. Neither does a parameter
 with a qualifier the result lacks, as can happen with `const char *`.
 
@@ -8020,11 +8021,12 @@ Source installations report the `make install` command for their checkout.
 Unknown-origin installations require an explicit reinstall to establish their
 origin. A release update does not switch a source installation to releases.
 
-Stop builds and other installation work before updating. Native packages built
-for a different compiler version block replacement; remove those packages with
-`x2c remove`, update, and reinstall compatible packages. Source packages are
-retained. Unrelated files outside `packages/` also block release replacement.
-Move those files outside the prefix before retrying.
+Stop builds and other installation work before updating. Native bundles and
+source packages built for another compiler version block replacement.
+Use `x2c list` and `x2c remove NAME` before updating. Reinstall the packages
+with the new compiler and [update native pins](https://x2c-lang.dev/docs/guide/packages.html#pin-packages-in-a-project).
+Move any unrelated files outside the prefix. The installer rejects
+unexpected files outside `packages/`.
 
 The installer stages and checks the replacement before changing the prefix.
 It excludes concurrent installers and restores the old prefix after a handled

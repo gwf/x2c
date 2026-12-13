@@ -549,14 +549,11 @@ owned-content scope moves after recursion.
 
 A failure while staging leaves the `Map`'s original records, backing
 storage, and recorded `Scope` unchanged. Effects of callbacks that
-already completed, including nested exports, are not rolled back. Any
-failure while moving the rebuilt `Block`s occurs after the table has
-replaced the original. A null `Map`, callback, or `Scope` pointer does
-nothing.
+already completed, including nested exports, are not rolled back.
+A null `Map`, callback, or `Scope` pointer does nothing.
 
-**Raises:** `<alloc-fail>`, `<size-limit>`, or `<invariant>` while
-rebuilding, or any cause from export, key hashing, or moving the rebuilt
-`Block`s.
+**Raises:** `<alloc-fail>`, `<size-limit>`, or `<invariant>` while rebuilding,
+or any cause from export or key hashing.
 
 Source: `lib/map/map.x`
 

@@ -114,7 +114,9 @@ List _packed_array(String name, Type element, List options, int builtin) {
   if (boxed) {
     List unbox = x2c_ident(name.lower());
     List prepare = x2c_binding_for(%(array-export $name), "prepare");
-    if (kind == <string> || kind == <var> || kind == <record>) {
+    if (kind == <string> || kind == <var> || kind == <record> ||
+        element.is_named("Array") || element.is_named("Map") ||
+        element.is_named("List")) {
       List args = $(family, element, prepare, kind == <string>);
       methods.push(_container_call("array.packed.prepared", args));
     }
@@ -335,6 +337,8 @@ List _derive_equal(Type type, List a, List b, int keyed) {
       e = $!( (void *) $a.$f == (void *) $b.$f );
     else if (keyed && member_type.is_named("Var"))
       e = $!( x2c_derive_key_equal($a.$f, $b.$f) );
+    else if (keyed && _container_kind(member_type) == <float>)
+      e = $!( $a.$f == $b.$f || Var.same($a.$f, $b.$f) );
     else switch ((Symbol) field.caddr()) {
       case <struct>: case <string>: e = $!( $a.$f.equal($b.$f) ); break;
       case <value>: e = $!( ((Var) $a.$f).equal((Var) $b.$f) ); break;
@@ -501,14 +505,12 @@ List _derive_export_fields(Type type, List value, List source) {
   Array statements = [];
   foreach (List field in _derive_fields(type, <export>)) {
     List name = x2c_ident(field.car()), member = $!( $value.$name );
-    switch ((Symbol) field.caddr()) {
-      case <struct>:
-        statements.push($!{ $member = $member.export_context($source); });
-        break;
-      case <string>: case <value>:
-        statements.push($!{ $member = $source.export_nested($member); });
-        break;
-    }
+    Type member_type = field.cadr();
+    Symbol kind = field.caddr();
+    if (kind == <struct>)
+      statements.push($!{ $member = $member.export_context($source); });
+    else if (kind == <string> || kind == <value> || member_type.is_named("Var"))
+      statements.push($!{ $member = $source.export_nested($member); });
   }
   return statements.list_free();
 }
@@ -621,6 +623,8 @@ Code _map_binary(
 Code _map_equal_ptr(Type type, String custom, int key, Code a, Code b) {
   if (key && !custom && type.is_named("Var"))
     return $!(x2c_typed_map_equal_keys($a[0], $b[0]));
+  if (key && !custom && _container_kind(type) == <float>)
+    return $!($a[0] == $b[0] || Var.same($a[0], $b[0]));
   if (key && !custom && (type.is_named("Array") || type.is_named("Map")))
     return $!((void *) $a[0] == (void *) $b[0]);
   return _map_binary(type, custom, "equal", $!($a[0]), $!($b[0]));
@@ -897,12 +901,60 @@ static Code _participant_store(
   return setter.call_in_order($(base, key, value), code.cadr());
 }
 
+static Code _packed_update(
+  Type element, Type operand, Code base, Code key, Symbol op, Code value) {
+  List slot = x2c_binding_fresh("slot"), rhs = x2c_binding_fresh("rhs");
+  Code update;
+  if (<float> in element || <double> in element ||
+      <float> in operand || <double> in operand) {
+    switch (op) {
+      case <+>: update = $!( $slot[0] += $rhs ); break;
+      case <->: update = $!( $slot[0] -= $rhs ); break;
+      case <*>: update = $!( $slot[0] *= $rhs ); break;
+      case </>: update = $!( $slot[0] /= $rhs ); break;
+      default: update = $!(({
+        raise %(bad-types (op $($op)));
+        $slot[0];
+      }));
+    }
+  }
+  else {
+    // Shifts promote only the left operand. Other operations use the
+    // width and signedness of the usual arithmetic conversions.
+    int shift = op == <"<<"> || op == <">>">;
+    update = $!(({
+      unsigned long long raw;
+      int bits = 8 * ($shift ? sizeof($slot[0] + 0) : sizeof($slot[0] + $rhs));
+      $integer.checked_step(raw, $op, $slot[0], $rhs, bits,
+        !$shift && ($element) 0 + ($operand) 0 - 1 > 0);
+      $slot[0] = ($element) raw;
+    }));
+  }
+  return $!(({
+    Block array = (Block) $base;
+    int index = $key;
+    $operand $rhs = $value;
+    $element *$slot = (($element *) array.bytes) + index;
+    $update;
+  }));
+}
+
 static Code _participant_update(
   Code code, Code base, Code key, Symbol op, Code value) {
   Type type = base.cadr();
   Code member = type.protocol_member(value ? "updateindex" : "postfixindex");
   if (!member)
     $fail.access_update(NULL, type, value);
+  if (value && type.is_named("Block") &&
+      member.type().parameters().car() ~=
+        %((!or "ArrayChar" "ArrayShort" "ArrayInt" "ArrayLong"
+               "ArrayFloat" "ArrayDbl"))) {
+    // A typedef can supply its own getter with a different result type.
+    Type element = member.type().return_type();
+    Type operand = value.type().numeric();
+    if (element == code.cadr() && operand && operand != element)
+      return _packed_update(element, operand, base, key, op, value);
+  }
   List operation = $!Symbol{ $op };
   List arguments = value
     ? $(base, key, operation, value) : $(base, key, operation);
@@ -1450,8 +1502,9 @@ static Var _lambda_rebuild(Var ast, List none, Map cells, Map declaring) {
             rebuilt.cdr(), node.cdr(), declaring);
           result = cons(<block>, kept);
         }
-        if (result ~= %(expr ? (parens (!set ?block (block *)))))
-          result = %(expr () (parens $block));
+        if (result ~= %(expr ? (!set ?content
+                                 (!or (parens (block *)) (matches ? ? ? ?)))))
+          result = %(expr () $content);
         declaring[result] = 1;
       }
       done.push(result);
@@ -1487,11 +1540,13 @@ static List _lambda_returning(List items, List none) {
 }
 
 static List _lambda_items(Code body) {
+  // A bare return is a source statement. The implicit fallthrough is
+  // already lowered, so a program's return rule sees only the former.
+  List none = Ast.return_none(), fallback = %(return $(none.caddr()));
   if (body ~= %(block *items))
-    return $(
-      @(_lambda_returning(items, Ast.return_none())), Ast.return_none());
+    return $(@(_lambda_returning(items, none)), fallback);
   List items = body ~= %(expr (void) ?)
-    ? %((stmnt $body) $(Ast.return_none()))
+    ? %((stmnt $body) $fallback)
     : %((stmnt (return $(body.convert(%("Var"))))));
   if (x2c_enclosing(<statement>) ~= %(at ?origin ?))
     return %((at $origin $(items.car())) @(items.cdr()));
@@ -3003,7 +3058,9 @@ static List _string_case_index(
     return label;
   }
   if (!(key in indices)) {
-    labels.push(label);
+    // Capture a native macro before the helper moves its comparison.
+    Code value = label;
+    labels.push(value.format() ? value : value.convert(%("String")));
     indices[key] = labels.len();
   }
   int index = indices[key];
@@ -3026,6 +3083,9 @@ static List _string_cases(
     node, child, _string_cases(child, indices, labels, site));
 }
 
+static Code _string_case_return(int index) =>
+  Code.bound(%(return $($!int{ $index })));
+
 static Code _string_switch_helper(Type type, List labels) {
   String role = _x2c_public_inline_role("string_switch");
   int public = !!role;
@@ -3036,10 +3096,12 @@ static Code _string_switch_helper(Type type, List labels) {
   Array tests = [];
   int index = 0;
   foreach (List label in labels)
-    tests.push($!{ if ($s == $label) return $(++index); });
+    tests.push($!{ if ($s == $label) $(_string_case_return(++index)) });
   x2c_place(
     %(unit-support $key),
-    $!Unit{ $declared $name($type $s) { @(tests.list_free()) return 0; } });
+    $!Unit{ $declared $name($type $s) {
+      @(tests.list_free()) $(_string_case_return(0))
+    } });
   Type callable = %((func ($type)) int);
   return $!($callable){ $name };
 }
@@ -3315,6 +3377,7 @@ Map linked_meta_targets(void) {
   $linked.row(rows, "_collection_family", _collection_family);
   $linked.row(rows, "access_read", access_read);
   $linked.row(rows, "_participant_store", _participant_store);
+  $linked.row(rows, "_packed_update", _packed_update);
   $linked.row(rows, "_participant_update", _participant_update);
   $linked.row(rows, "access_store", access_store);
   $linked.row(rows, "_access_update", _access_update);
@@ -3453,6 +3516,7 @@ Map linked_meta_targets(void) {
   $linked.row(rows, "_string_case_key", _string_case_key);
   $linked.row(rows, "_string_case_index", _string_case_index);
   $linked.row(rows, "_string_cases", _string_cases);
+  $linked.row(rows, "_string_case_return", _string_case_return);
   $linked.row(rows, "_string_switch_helper", _string_switch_helper);
   $linked.row(rows, "string_switch_lowering", string_switch_lowering);
   $linked.row(rows, "_try_arm_exits", _try_arm_exits);

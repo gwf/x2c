@@ -15,7 +15,7 @@ Include it with `#include "net.x"`.
 
 | Function | Summary |
 | --- | --- |
-| [`Listener.accept`](#Listener.accept) | Accepts a connection, or returns NULL after Listener.stop. |
+| [`Listener.accept`](#Listener.accept) | Accepts a connection, or returns NULL after stop or close. |
 | [`Listener.bind`](#Listener.bind) | Binds a TCP listener. |
 | [`Listener.close`](#Listener.close) | Releases the listener. |
 | [`Listener.port`](#Listener.port) | Returns the actual bound port, including when bind requested port zero. |
@@ -36,7 +36,7 @@ Include it with `#include "net.x"`.
 
 `Socket Listener.accept(Listener listener)`
 
-Accepts a connection, or returns NULL after Listener.stop. Thread.stop
+Accepts a connection, or returns NULL after stop or close. Thread.stop
 transfers its cooperative cancellation cause, like a Channel wait.
 
 **Raises:** `<bad-arg>` for NULL, or `<io-fail>` on a native accept or poll
