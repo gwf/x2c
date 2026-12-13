@@ -1,5 +1,8 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 10](wave10.md) packages the x2cui helper once for all four graphical
+examples. The first **Run** can use it. **Run All** builds it from source.
+
 [Wave 9](wave9.md) reuses one compiled helper across browser edits.
 x2c checks its existing dependency manifest. Each translation still runs
 in a fresh worker with new compiler and helper instances.

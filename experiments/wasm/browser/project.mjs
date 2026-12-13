@@ -2,11 +2,13 @@ import {prepare, instantiate, sysroot} from './engine.mjs';
 
 // Restore only the manifest. x2c chooses the directory and checks the
 // dependencies in _current. A rebuild writes a new sources file in _link.
-export async function project(fs, headers, previous) {
+export async function project(fs, headers, previous, saveHelper) {
   const sdk = await sysroot(headers?.extend);
   const stamp = headers ? sdk.stamp + ':' + headers.stamp : sdk.stamp;
-  if (!sdk.stamp || (headers && !headers.stamp) || previous?.stamp !== stamp)
-    previous = null;
+  const current = sdk.stamp && (!headers || headers.stamp);
+  if (!current || previous?.stamp !== stamp) previous = null;
+  const packaged = !previous && current && headers?.packaged;
+  if (packaged) previous = await packaged(stamp);
   if (previous) {
     fs.mkdirTree(previous.dir);
     fs.writeFile(previous.dir + '/manifest', previous.manifest);
@@ -22,13 +24,16 @@ export async function project(fs, headers, previous) {
     const files = {};
     for (const name of [...sources, ...names.filter(n => n.endsWith('.h'))])
       files[name] = fs.readFile(dir + '/' + name);
-    const {module, bytes} = build(files, sources, 'project');
-    return {dir, stamp, manifest:fs.readFile(dir + '/manifest'), module, bytes};
+    const binary = build(files, sources, 'project');
+    const manifest = fs.readFile(dir + '/manifest');
+    saveHelper?.({dir, stamp, manifest, binary});
+    return {dir, stamp, manifest, module:new WebAssembly.Module(binary), bytes:binary.length};
   }
   function link(path) {
     const dir = path.slice(0, path.lastIndexOf('/'));
     const names = fs.readdir(dir);
     stats.reused = previous?.dir === dir && !names.includes('sources');
+    stats.packaged = stats.reused && !!packaged;
     helper = stats.reused ? previous : compile(dir, names);
     stats.bytes = helper.bytes;
     // Each translation owns fresh globals, memory and compiler queries.

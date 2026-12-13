@@ -1,14 +1,15 @@
 # Wave 8. Edit and run x2cui in the browser
 
-Open `/try/?example=x2cui/counter`. Press **Run All** and click **Add one**.
+Open `/try/?example=x2cui/counter`. Press **Run** and click **Add one**.
 Change `clicks++` to `clicks += 7` and rename the button. Run again.
 Switch between **App**, **Output**, **Generated C** and **Header** while
 the program runs. **Restart** creates a new window from the cached module.
 **Stop**, editing the source or changing examples closes the window.
 
-With [Wave 9](../wave9.md), press **Run** after changing the heading or
-the increment. The footer shows **Reused helper** when x2c confirms that
-the package dependencies are unchanged. **Run All** rebuilds the helper.
+[Wave 10](../wave10.md) supplies the compiled helper for the first run.
+Look for **Packaged helper** in the footer. Press **Run** after changing
+the heading or increment. The footer shows **Reused helper** when x2c
+accepts the [saved helper](../wave9.md). **Run All** rebuilds the helper.
 
 The selector also includes [orders](../../../packages/x2cui/examples/orders.x),
 [mail](../../../packages/x2cui/examples/mail.x) and
@@ -33,14 +34,15 @@ python3 -B -m http.server 0 --bind 127.0.0.1 --directory site/dist
 For the optional browser checks, run
 `node site/tests/try-browser.mjs http://127.0.0.1:PORT/` with the printed
 port. Omit the package command for the console editor and Lisp alone.
-A normal site build omits the editor. The UI files add 7.25 MB to the
+A normal site build omits the editor. The UI files add 7.57 MB to the
 119 MB tool directory. Selecting an example loads no compiler or SDK.
 
 ## What the browser builds
 
 - [package.mjs](package.mjs) builds the web libraries and uses the stock
   counter to generate Emscripten's JavaScript bindings. It packages headers,
-  x2cui sources, archives and the binding information. The reference
+  x2cui sources, archives, the binding information and a separate
+  `helper.gz` with the Wasm helper and its manifest. The reference
   executable stays in the temporary build directory and is discarded.
 - The [translator](../browser/translate.mjs) mounts all eight x2cui units.
   The compiler selected helper groups 1, 2, 3 and 5 for the counter.
@@ -71,7 +73,7 @@ Entering a task and pressing Enter added it to the list.
 One local edited build took 6,912 ms to translate, 537 ms to compile,
 104 ms to link and 14 ms to start the runtime. Restart took 19 ms.
 These are individual measurements, excluding time to paint. The helper
-made 3,561 queries. The initial build includes compiling the helper.
+made 3,561 queries. This initial build included compiling the helper.
 
 Use trusted examples in a browser with Memory64, exception handling,
 JSPI and WebGL 2. Compilation runs in workers. The UI shares the page

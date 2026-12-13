@@ -89,7 +89,10 @@ try {
     await source.fill(counter.replace("A tiny counter", "Browser counter")
       .replace("Add one", "Add seven")
       .replace("clicks++;", '{ clicks += 7; printf("Count %d\\n", clicks); }'));
-    await action("go", /^Generated C.*Compiler queries [1-9]/);
+    const downloads = () => requests.filter(url => url.endsWith("/ui/helper.gz")).length;
+    assert.equal(downloads(), 0);
+    await action("go", /^Generated C.*Packaged helper.*Compiler queries [1-9]/);
+    assert.equal(downloads(), 1);
     assert.match(await output.textContent(), /Browser counter/);
     await action("compile", /^Ready to run.*Reused C/);
     assert.equal(await page.locator("iframe").count(), 0);
@@ -120,10 +123,15 @@ try {
     await clickCounter("Count 9\n");
     const incremental = await generated();
     await action("all", /^x2cui running.*Built helper/);
+    assert.equal(downloads(), 1);
     await clickCounter("Count 9\n");
     assert.deepEqual(await generated(), incremental);
     await action("stop", /^Stopped/);
     assert.equal(await page.locator("#screen iframe").count(), 0);
+    await button("reset").click();
+    await page.route("**/ui/helper.gz", route => route.fulfill({status:404}));
+    await action("go", /^Generated C.*Built helper.*Compiler queries [1-9]/);
+    assert.equal(downloads(), 2);
     for (const name of ["orders", "mail", "todo"]) {
       await sample.selectOption(`packages/x2cui/examples/${name}.x`);
       await action("run", /^x2cui running.*Translate.*Reused helper.*Compile.*Link.*Run /);

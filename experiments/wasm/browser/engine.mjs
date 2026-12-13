@@ -81,7 +81,8 @@ export async function prepare(sdk) {
     if (reactor === 'lisp') flags.push('--export=malloc', '--export=free', '--export=lisp_eval');
     const linked = llvm([...link, ...flags, ...Object.keys(inputs)],
       {...inputs, 'unsupported.txt':unsupported.join('\n')});
-    return executable(linked['main.wasm']);
+    const binary = linked['main.wasm'];
+    return reactor === 'project' ? binary : executable(binary);
   };
 }
 

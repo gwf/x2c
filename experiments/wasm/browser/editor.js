@@ -194,7 +194,8 @@ function openEditor({sources, canRun, meta, lispPath}) {
       helper = next;
       result = data;
       if (data.stats?.bytes) {
-        const label = data.stats.reused ? 'Reused helper' : 'Built helper';
+        const label = data.stats.packaged ? 'Packaged helper' :
+          data.stats.reused ? 'Reused helper' : 'Built helper';
         times.push(label + ' ' + data.stats.bytes.toLocaleString() + ' bytes');
         times.push('Compiler queries ' + data.stats.queries);
       }
@@ -205,7 +206,8 @@ function openEditor({sources, canRun, meta, lispPath}) {
     translator.onmessage = e => translated(e.data);
     translator.onerror = e => translated({error:e.message || 'The translator worker could not start.'});
     if (action === 'all') helper = null;
-    translator.postMessage({input:sample.value, source:editor.value, bytes, host, ui:isUI(), helper});
+    translator.postMessage({input:sample.value, source:editor.value, bytes, host,
+      ui:isUI(), helper, packaged:action !== 'all'});
   }
   for (const key of tabs) get(key).onclick = () => show(key);
   function clearResult() {

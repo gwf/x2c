@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {resolve, dirname, join} from 'node:path';
 import {gzipSync} from 'node:zlib';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../..');
@@ -19,9 +19,36 @@ function files(path, pattern) {
     .map(f => [f, read(join(path, f)).toString()]));
 }
 
+// Use the packaged compiler and the browser's virtual paths. This also
+// gives the helper the same compiler identity and dependency manifest.
+async function buildHelper() {
+  const site = dirname(dir);
+  const {translate} = await import(pathToFileURL(join(site, 'translate.mjs')));
+  const input = 'packages/x2cui/examples/counter.x';
+  const fetch = globalThis.fetch;
+  globalThis.fetch = (url, ...args) => url.protocol === 'file:'
+    ? Promise.resolve(new Response(read(url))) : fetch(url, ...args);
+  try {
+    let helper;
+    const result = await translate({
+      input, source:read(join(root, input)).toString(), ui:true,
+      bytes:read(join(site, 'compiler.wasm')),
+      host:pathToFileURL(join(site, 'project.mjs')).href
+    }, item => { helper = item; });
+    if (result.error || !helper) throw Error(result.error || 'No x2cui project helper');
+    const {dir, stamp, manifest, binary} = helper;
+    pack('helper.gz', {dir, stamp,
+      manifest:Buffer.from(manifest).toString('base64'),
+      binary:Buffer.from(binary).toString('base64')});
+    console.log('Packaged x2cui helper', result.stats);
+  } finally {
+    globalThis.fetch = fetch;
+  }
+}
+
 try {
   // Keep the package's own build flags and archive order. Use the stock
-  // counter solely to generate the SDL, WebGL and JSPI bindings.
+  // counter executable to generate the SDL, WebGL and JSPI bindings.
   execFileSync('make', ['wasm-runtime'], {cwd:root, stdio:'inherit'});
   execFileSync('make', ['builds/web/counter.rsp'], {cwd:pkg, stdio:'inherit'});
   const prefix = execFileSync('python3', ['-B', 'packages/tools/deps.py', 'path',
@@ -70,6 +97,7 @@ try {
   });
   copyFileSync(join(work, 'host.mjs'), join(dir, 'host.mjs'));
   for (const name of ['toolchain.mjs', 'display.mjs']) copyFileSync(join(here, name), join(dir, name));
+  await buildHelper();
 } finally {
   rmSync(work, {recursive:true, force:true});
 }

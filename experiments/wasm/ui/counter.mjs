@@ -25,7 +25,7 @@ globalThis.fetch = (url, ...args) => String(url).endsWith('/sysroot.gz')
 
 const html = text(site + '/index.html');
 const bytes = Buffer.from(html.split('id="binary">')[1].split('</script>')[0], 'base64');
-const loader = html.split('id="worker">')[1].split('onmessage = async')[0];
+const loader = html.split('id="worker">')[1].split('</script>')[0];
 write(out + '/loader.mjs', loader);
 const {default: Module} = await import(out + '/loader.mjs');
 const wasm = URL.createObjectURL(new Blob([bytes], {type:'application/wasm'}));

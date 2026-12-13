@@ -62,8 +62,8 @@ The two paths also agreed for Orders, Mail and To Do.
 
 The second row sums the four editor timings per run before taking the
 median. It excludes painting. Totals ranged from 8,002 to 10,538 ms for
-full builds and 3,450 to 4,682 ms with reuse. The first build still
-requires the entire helper. These measurements apply to the browser.
+full builds and 3,450 to 4,682 ms with reuse. These measurements preceded
+the [packaged helper](wave10.md) for the first browser build.
 
 An earlier prototype kept the translation worker alive. After six
 heading translations and four seconds idle, its Chromium child processes

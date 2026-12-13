@@ -2,10 +2,11 @@ import {archive, decode, sysroot, tools} from '../engine.mjs';
 
 // The translator reads x2c sources. Both C compilations use the package
 // headers, but only the final application links against SDL and WebGL.
-export async function headers() {
+export async function headers(usePackaged = false) {
   const {units, headers, cui, stamp} = await archive('ui/headers.gz');
   return {
     stamp,
+    packaged:usePackaged && packagedHelper,
     extend(includes) {
       includes.sys.cui = cui;
       Object.assign(includes.runtime, headers);
@@ -23,6 +24,20 @@ export async function headers() {
         '-I', '/include', '--x-include-dir', 'packages/x2cui/examples'];
     }
   };
+}
+
+// A missing or stale package only costs a helper rebuild. x2c still
+// checks the manifest against the actual inputs in its new filesystem.
+async function packagedHelper(stamp) {
+  try {
+    const item = await archive('ui/helper.gz');
+    if (item.stamp !== stamp || !item.dir) return null;
+    const binary = decode(item.binary);
+    return {dir:item.dir, stamp, manifest:decode(item.manifest),
+      module:new WebAssembly.Module(binary), bytes:binary.length};
+  } catch {
+    return null;
+  }
 }
 
 export async function prepareUI() {

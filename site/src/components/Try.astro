@@ -86,15 +86,16 @@ sources[lispPath] = lisp;
         it can reuse the compiled helper that runs your metaprogram. Each translation starts
         with fresh state. <b>Run All</b> rebuilds everything, including the helper.
         Use Command or Ctrl + Enter in the editor to run.</p>
-      <p>On first use, the browser downloads about 119 MB of tools. Your source stays in this tab.
+      <p>The tools occupy about 119 MB before web compression. Your source stays in this tab.
         Use a browser with WebAssembly Memory64 and exception handling.
         Console programs use one source file. Standard input returns EOF.</p>
       <p>In the Lisp REPL, enter one or more complete forms per line. The interpreter retains definitions until
         you edit the source, switch examples, restart or stop. Use the up and down arrows for input history.
         Long sessions can use more memory.
         Stop ends the worker, even during an infinite loop.</p>
-      {uiPrograms.length > 0 && <p>Choose an x2cui example to edit a window. The first build downloads
-        about 7 MB more. Use a browser with WebGL 2 and WebAssembly JSPI.
+      {uiPrograms.length > 0 && <p>Choose an x2cui example to edit a window. The UI tools add about 8 MB.
+        <b>Run</b> can use the packaged helper on the first build.
+        Use a browser with WebGL 2 and WebAssembly JSPI.
         Each app gets a temporary filesystem. Closing the app discards its files.
         Keep calling <code>app.frame()</code> so the browser can process input.
         A loop that never yields can freeze the tab, including Stop. Use trusted code.</p>}
