@@ -214,9 +214,11 @@ copy and supplies `<equal>` and `<hash>` automatically. Records with
 derived hashing compare Array and Map fields by handle identity. A record
 stays usable as a Map key when those containers change. A Var field uses
 its tag when comparing numeric keys, so `7` and `7.0` are distinct.
-For a record with derived hashing, two floating-point fields match if they
-compare equal numerically or hold the same NaN representation. Deriving
-`<equal>` alone keeps ordinary floating-point comparison.
+For a record with derived hashing, `float` and `double` fields use the
+[same comparison as generated keys](collections.md#generate-a-native-map-or-set).
+Two `float` NaNs with different payloads can distinguish records. All
+`double` NaNs match because they have the same `Var` representation.
+Deriving `<equal>` alone keeps ordinary floating-point comparison.
 
 Built-in mutable containers and custom handles that hash by identity also
 compare by identity in a Var field. With `<export>`,

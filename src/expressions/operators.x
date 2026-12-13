@@ -143,6 +143,11 @@ static Type _conditional_pointer(Compiler c, List lhs, List rhs) {
      complete pointer result. A widened pointee cannot use that handle. */
   Type lhs_type = _x2c_type_unqualified(lhs.cadr().type().declared());
   if (lhs_type.is_bare_typedef_name() && left == joined) return lhs_type;
+  /* Retain the String handle in the reverse order too. Only a String or
+     Var destination converts the literal. Native text ? text : "" stays C. */
+  if (right == joined && c.sym.is_string_type(rhs.cadr()) &&
+      _is_raw_string_literal(lhs))
+    return _x2c_type_unqualified(rhs.cadr().type().declared());
   return joined;
 }
 

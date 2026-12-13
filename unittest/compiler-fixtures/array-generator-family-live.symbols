@@ -1,4 +1,5 @@
 ( ProbeArrayInt ) ==> ( typedef ProbeArrayInt )
+( ProbeArrayInt__x2c_update_slot ) ==> (( func (( ProbeArrayInt ) ( int ))) * int )
 ( ProbeArrayInt_array ) ==> (( func (( ProbeArrayInt ))) Array )
 ( ProbeArrayInt_block ) ==> (( func (( ProbeArrayInt ))) Block )
 ( ProbeArrayInt_compare ) ==> (( func (( ProbeArrayInt ) ( ProbeArrayInt ))) int )
@@ -38,6 +39,7 @@
 ( ProbeArrayInt_write_elements ) ==> (( func (( ProbeArrayInt ) ( Buffer ) ( Symbol ))) Buffer )
 ( ProbeArrayInt_write_repr ) ==> (( func (( ProbeArrayInt ) ( Buffer ))) Buffer )
 ( ProbeArrayInt_write_str ) ==> (( func (( ProbeArrayInt ) ( Buffer ))) Buffer )
+( function-inline ProbeArrayInt__x2c_update_slot ) ==> ( inline )
 ( function-inline ProbeArrayInt_block ) ==> ( inline )
 ( function-inline ProbeArrayInt_getindex ) ==> ( inline )
 ( function-inline ProbeArrayInt_postfixindex ) ==> ( inline )

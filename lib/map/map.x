@@ -17,7 +17,6 @@
 #include "error-macros.x"
 #include "common.x"
 #include "iter.x"
-#include "group-match.h"
 #include "meta.x"
 #include "integer-ops.x"
 
@@ -72,6 +71,8 @@ $map.scaffold(
 
 $map.var.family(
   _key_hash, _key_equal, _value_equal, _value_valid);
+
+#include "group-match.h"
 
 /* Full hashes filter lookups and avoid custom callbacks during growth.
    Rebuilds stage both Blocks; deletion leaves a tombstone. */
@@ -288,6 +289,9 @@ meta Code _map_hash(Type key, String custom, Code ptr) {
   if (key.is_named("Var") || key.is_named("List") ||
       key.is_named("Array") || key.is_named("Map"))
     return $!( ((Var) $ptr[0]).hash() );
+  if (key.numeric() ~= %(long double))
+    return $!( $ptr[0] == 0 ? x2c_hash_word(0) :
+      x2c_hash_bytes((unsigned) (<ldouble>), $ptr, $var.ldouble.bytes()) );
   Symbol kind = _container_kind(key);
   if (kind == <int>)
     return $!( x2c_hash_word(
@@ -383,6 +387,9 @@ meta List _map_family(
     x2c_ident(set ? "key" : "val"), cached, tail,
     name + ".reinsert", name + ".insert");
   methods.push(_container_call("map.family.core", core));
+  /* A late include stays in the C file before the function bodies.
+     typed-map.x includes it once for all built-in families. */
+  if (!builtin) methods.push(%(preproc "#include \"group-match.h\""));
   methods.push(_container_call(group + "ops", $(family, key, value, name)));
   if (!set) {
     Symbol kind = _container_kind(value);

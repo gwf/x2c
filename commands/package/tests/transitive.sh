@@ -77,9 +77,16 @@ printf '[dependencies]\nmiddle = "1"\n' >"$home/packages/leaf/x2c.toml"
 if "$x2c" build -q 2>failure; then exit 1; else test "$?" = 2; fi
 grep -Fq "package dependency cycle reaches 'middle'" failure
 cmp good.lock x2c.lock
-"$x2c" remove -q leaf
 awk '$1=="leaf" {$6="0000000000000000000000000000000000000000000000000000000000000000"} {print}' good.lock >bad.lock
 cp bad.lock x2c.lock
+# The installed archive has the right version but a different digest.
+# Refuse it before visiting its own dependencies. Keep both sides intact.
+cp "$home/packages/leaf/SOURCE.json" installed.json
+if "$x2c" build -q --index "$scratch/index" 2>failure; then exit 1; else test "$?" = 2; fi
+grep -Fq "pinned SHA-256. Run 'x2c remove leaf' and rebuild" failure
+cmp installed.json "$home/packages/leaf/SOURCE.json"
+cmp bad.lock x2c.lock
+"$x2c" remove -q leaf
 if "$x2c" build -q --index "$scratch/index" 2>failure; then exit 1; else test "$?" = 2; fi
 grep -Fq 'sha256 mismatch' failure
 cmp bad.lock x2c.lock

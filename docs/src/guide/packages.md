@@ -594,6 +594,13 @@ satisfy the lockfile, you can build offline because the compiler skips the
 index. If a package needs reinstalling, the compiler uses the archive
 recorded in the lockfile.
 
+Two source archives can have the same package name and version. If the
+installed archive's recorded SHA-256 differs from the selected digest,
+the build stops. Run `x2c remove NAME` and rebuild to install the pinned
+archive. Removal affects every project using that installation. A source
+package installed explicitly from a local path keeps its role as a local
+override at the recorded version.
+
 After a compiler upgrade, remove the old `bundle` rows from `x2c.lock`.
 Keep the `source` rows. Run `x2c build` to resolve the native bundles
 again and rebuild the missing source packages from their pinned archives.

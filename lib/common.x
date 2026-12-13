@@ -312,6 +312,10 @@ Var Var.box_long_long(long long value);
 Var Var.box_ulong_long(unsigned long long value);
 Var Var.box_long_double(long double value);
 
+/* x87 stores ten value bytes followed by ABI padding. */
+macro Expression $var.ldouble.bytes() =>
+  LDBL_MANT_DIG == 64 && LDBL_MAX_EXP == 16384 ? 10 : sizeof(long double);
+
 String Var.str(Var v);
 String Var.repr(Var v);
 String Var.fallback_str(Var v);

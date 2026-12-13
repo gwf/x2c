@@ -465,8 +465,25 @@ macro Unit $table.updates(
     _slot, $one, $postfix, $owner);
 }
 
+/* Mixed updates select the value in one lookup. Only += can insert.
+   The caller stores its original operand after a successful insertion. */
+macro Unit $table.numeric(
+  Type $family, Type $key, Type $value, Literal $owner) {
+  $value *$family._x2c_update_slot($family map, $key key, int *inserted) {
+    if ((void *) map == 0) x2c_typed_map_error($owner);
+    if (inserted) {
+      $value zero = 0;
+      return map.get_or_insert(&key, &zero, inserted);
+    }
+    long index = map.find_index(&key);
+    if (index < 0) x2c_typed_map_error($owner);
+    return map.value_slot((unsigned) index);
+  }
+}
+
 macro Unit $table.int(
   Type $family, Type $key, Type $value, Literal $owner) {
+  $table.numeric($family, $key, $value, $owner);
   static $value _update($value *slot, Symbol op, $value rhs) {
     $integer.update($value, slot, op, rhs);
   }
@@ -474,6 +491,7 @@ macro Unit $table.int(
 }
 macro Unit $table.float(
   Type $family, Type $key, Type $value, Literal $owner) {
+  $table.numeric($family, $key, $value, $owner);
   static $value _update($value *slot, Symbol op, $value rhs) {
     $floating.update($value, slot, op, rhs);
   }

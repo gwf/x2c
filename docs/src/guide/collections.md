@@ -1119,6 +1119,10 @@ destination context. A raw pointer still refers to the original storage.
 
 ### Generate a native map or set
 
+As with packed arrays, choose key and value types that require at most
+pointer alignment. For each type `T`, check that
+`_Alignof(T) <= _Alignof(Block)` on each target.
+
 ```x2c
 $map.of(Scores, String, unsigned);
 $set.of(Names, String);
@@ -1142,11 +1146,13 @@ membership changed. `a.unite(b)` adds the members of `b` to `a`.
 `a.is_subset(b)` checks whether every key in `a` also appears in `b`.
 Native record keys supply `hash` and `equal` methods.
 
-For generated maps and sets, the default floating-point key comparison
-treats two NaNs with the same representation as the same key. Inserting
-that key twice updates one entry. Different NaN payloads remain distinct.
-Positive and negative zero name the same key. Floating-point array elements
-and map values still use ordinary numeric equality.
+For generated maps and sets, the default comparison matches `float` and
+`double` keys if they compare equal numerically or have the same `Var`
+representation. Positive and negative zero name the same key. A `Var`
+preserves the bits of a `float`, so distinct `float` NaN payloads can name
+different keys. Boxing a `double` maps all NaNs to one representation.
+Inserting a second `double` NaN therefore updates the same map entry.
+Array elements and map values still use ordinary floating-point equality.
 
 New map and set families support the same `box: 1` and `tag:` options
 as generated arrays. Two statically typed containers compare by content.

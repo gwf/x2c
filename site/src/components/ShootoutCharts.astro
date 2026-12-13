@@ -8,7 +8,7 @@ const measured = "f376e0aa4f9d75f5298b787a6563593519b22c66";
 const suite = `https://github.com/gwf/x2c/blob/${measured}/examples/shootout`;
 ---
 <div class="example-prose shootout-story">
-<p>We timed the <a href="#method">local inputs</a> on an Apple M4 Max with macOS 27.2.1 and <code>MallocNanoZone=0</code>. Each sample includes process startup. On short runs, startup and worker creation can account for much of the elapsed time. The ratios can change with larger inputs.</p>
+<p>We timed the <a href="#method">local inputs</a> on an Apple M4 Max with macOS 27.2.1 and <code>MallocNanoZone=0</code>. Each sample includes process startup.</p>
 <p>Select any chart to open it at full size.</p>
 <figure class="story-chart">
   <a href={local("charts/shootout/summary.svg")} aria-label="Open full-size chart: Eight implementations placed by elapsed time relative to C and source size relative to Python, with the line of implementations that nothing else beats on both.">
@@ -18,6 +18,8 @@ const suite = `https://github.com/gwf/x2c/blob/${measured}/examples/shootout`;
 </figure>
 
 <p>The chart uses geometric means so each workload contributes equally. Both x2c versions sit on the red line for source lines. Idiomatic x2c took 2.08× the C elapsed time in 1.11× the Python source lines. On this local profile, tuned x2c took 1.01× the C time in 1.29× the lines. Rust took 1.12× the C time in 1.80× the lines.</p>
+
+<p>These ratios apply to the small local inputs. Starting a process and its workers can take much of a short run. At larger input sizes, the time spent computing the result matters more and the ratios can change substantially.</p>
 
 <p>If we measure size in compressed bytes, idiomatic x2c stays on the line. Tuned x2c falls just behind it because the C programs run faster and take fewer bytes after gzip compression.</p>
 

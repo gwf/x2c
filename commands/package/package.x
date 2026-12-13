@@ -35,6 +35,11 @@ static macro Stmt $report.install.version_pinned(
   Expr $name, Expr $resolved, Expr $version) =>
   _error(%"the index has $($name) $($resolved), not the pinned $($version)");
 
+static macro Stmt $report.install.source_conflict(Expr $name) =>
+  _error(%"installed source package '$(
+    $name)' differs from the pinned SHA-256. Run 'x2c remove $(
+    $name)' and rebuild");
+
 static macro Stmt $report.install.spec_unknown(Expr $spec) =>
   _error(%"unknown package spec '$($spec)'");
 
@@ -51,10 +56,10 @@ static macro Stmt $report.install.bundle_version_missing(Expr $name) =>
   _error(%"bundle $($name) has no readable BUNDLE.json version");
 
 static macro Stmt $report.install.bundle_version_wrong(
-  Expr $name, Expr $built, Expr $current) =>
+  Expr $name, Expr $built, Expr $current, Expr $advice) =>
   _error(
     %"bundle $($name) was built for '$($built)', not '$(
-      $current)'; use --force");
+      $current)'; $($advice)");
 
 static macro Stmt $report.install.bundle_archive_missing(Expr $name) =>
   _error(%"bundle $($name) has no builds/lib$($name).a");
@@ -248,7 +253,7 @@ static void _install_package(Install &i, Resolution &pins, List parents) {
   _require_pins(
     i, pins, ProjectBuild.package_pins(staged), cons(name, parents));
   if (_installed_kind(staged) == "bundle")
-    _check_bundle(i.request, staged, name);
+    _check_bundle(i, staged, name, pins.locked);
   else {
     _build_source(staged, name, i.spec);
     _mark_source(i, staged, name);
@@ -276,7 +281,7 @@ static String _unpacked(Install &i) {
    next build back to the index. */
 static void _mark_source(Install &i, String staged, String name) {
   String version = i.version;
-  if (!version) version = _installed_version(%"$(i.packages)/$name");
+  if (!version) version = _installed_version(%"$(i.packages)/$name", NULL);
   Map record = {
     "package": name, "source": i.url ? i.url : Path.absolute(i.spec),
     "x2c_version": Compiler.version()
@@ -303,12 +308,18 @@ static void _publish(String staged, String packages, String name) {
 // bundles and source packages
 
 static void _check_bundle(
-  PackageOptions request, String package, String name) {
-  String built = _marker_string(%"$package/BUNDLE.json", "x2c_version");
+  Install &i, String package, String name, List locked) {
+  Var record = _marker(%"$package/BUNDLE.json");
+  String built = _marker_string(record, "x2c_version");
   String current = Compiler.version();
   if (!built) $report.install.bundle_version_missing(name);
-  if (built != current && !request.force)
-    $report.install.bundle_version_wrong(name, built, current);
+  if (built != current && !i.request.force) {
+    String advice = %"use a bundle built for '$current'";
+    if (_locked_row(locked, name, i.version))
+      advice = %"remove the $name bundle row from $(
+        i.request.lock) and rebuild";
+    $report.install.bundle_version_wrong(name, built, current, advice);
+  }
   if (!Path.is_file(%"$package/builds/lib$name.a"))
     $report.install.bundle_archive_missing(name);
 }
@@ -399,12 +410,16 @@ static int _native_meta(String builds, String name) {
 
 // installed packages
 
-static String _installed_version(String package) {
+/* A local path overrides the installed version's source, even if the
+   installer verified a digest supplied for a local archive. */
+static String _installed_version(String package, String *archive_sha) {
   String kind = _installed_kind(package);
   if (!kind) return NULL;
-  return _marker_string(
-    %"$package/$(kind.upper()).json",
-    kind == "bundle" ? "dependency_version" : "version");
+  Var record = _marker(%"$package/$(kind.upper()).json");
+  if (kind == "bundle") return _marker_string(record, "dependency_version");
+  if (archive_sha && _remote(_marker_string(record, "source")))
+    *archive_sha = _marker_string(record, "sha256");
+  return _marker_string(record, "version");
 }
 
 /* `bundle` or `source` for an installed package, or NULL for a directory
@@ -417,19 +432,22 @@ static String _installed_kind(String package) {
   if ("SOURCE.json" in names) return "source";
   // A case-insensitive install can write the receipt through source.json.
   Path receipt = Path.join(package, "SOURCE.json");
-  if (receipt.is_file() &&
-      _marker_string(receipt, "package") == Path.basename(package) &&
-      _marker_string(receipt, "source")) return "source";
+  if (receipt.is_file()) {
+    Var record = _marker(receipt);
+    if (_marker_string(record, "package") == Path.basename(package) &&
+        _marker_string(record, "source")) return "source";
+  }
   return NULL;
 }
 
-/* The string `field` of the JSON object at `path`, or NULL when the file is
-   absent, is not readable JSON, is not an object, or records no such string.
-   A damaged marker refuses its command instead of aborting it. */
-static String _marker_string(String path, String field) {
-  Var marker = NULL;
-  try marker = Json.read_file(path);
+/* Read each receipt once for all its fields. A damaged receipt refuses
+   its command instead of aborting it. */
+static Var _marker(String path) {
+  try return Json.read_file(path);
   catch: return NULL;
+}
+
+static String _marker_string(Var marker, String field) {
   if (marker is not <map>) return NULL;
   Var value = marker[field];
   return value is <string> ? value : NULL;
@@ -580,7 +598,7 @@ int PackageOptions.list_packages(PackageOptions request) {
   foreach (String name, Path.is_dir(packages) ? _entries(packages) : NULL) {
     String package = %"$packages/$name", kind = _installed_kind(package);
     if (!kind) continue;
-    String version = _installed_version(package);
+    String version = _installed_version(package, NULL);
     printf("%s %s %s\n", name, version ? version : "-", kind);
     listed++;
   }
@@ -639,7 +657,8 @@ static int _require_pin(
     .packages = parent.packages};
   Path installed = %"$(i.packages)/$name";
   List row = _locked_row(pins.locked, name, version);
-  int present = _installed_version(installed) == version;
+  String archive_sha = NULL;
+  int present = _installed_version(installed, &archive_sha) == version;
   if (!row || !present) {
     if (_packages_lock < 0) return 0;
     if (!_staging) _work_directory(i.packages);
@@ -650,6 +669,9 @@ static int _require_pin(
   String resolved = row[1];
   if (resolved != version)
     $report.install.version_pinned(name, resolved, version);
+  if (present && i.request.lock && row[2] == "source" && archive_sha &&
+      archive_sha.lower() != ((String) row[5]).lower())
+    $report.install.source_conflict(name);
   pins.rows.push(row);
   if (present)
     return _require_pins(

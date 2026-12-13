@@ -32,7 +32,7 @@ completeExample: power/tasks
 ```
 
 A channel can connect cooperative tasks or native threads. In the
-[task example](/examples/language/#tours-language-threads), `Task.run`
+[task example](/examples/power/#power-tasks), `Task.run`
 runs both jobs on one thread. The producer transfers its Map, and the
 consumer waits for a report or a stop signal. The
 [thread example](/examples/power/#power-channels) sends strings between

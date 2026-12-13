@@ -21,9 +21,14 @@ commands, and packages since the previous release.
    the missing rows and compile source dependencies. Commit the updated
    lockfile. Reinstall other packages with `x2c install`. If you already
    upgraded, reinstall any source packages compiled with 0.16.3.
+   If another project installed a different source archive at the same
+   version, `x2c build` now reports the digest conflict. Remove that
+   package and rebuild to use the pinned archive. Local path overrides
+   still apply.
 4. Review [region diagnostics](../guide/regions.md) in existing code.
-   Rename file-scope identifiers consisting of two underscores followed
-   by digits, such as `__1`. Names such as `_1` remain reserved.
+   Rename identifiers consisting of two underscores followed by digits,
+   such as `__1`. This includes locals, parameters and members as well
+   as file-scope names. Names such as `_1` remain reserved.
 5. For values with a registered exporter, pass the value directly to
    [`send_owned`](../guide/channels.md#borrow-or-hand-off-storage).
    The channel creates a transport scope. Preparing another one as in
@@ -37,8 +42,15 @@ slices took 38.7 million CPU cycles with the new algorithm and 287.7 million
 with the previous one. These five-run medians include process startup and
 result checks.
 
+Translating a small program takes more work because the compiler reads
+larger Array and Map interfaces. On Arm64, only C files that implement
+grouped hash tables need the vector header for table lookups.
+
 ### Language and runtime
 
+- Compound assignments to numeric typed arrays and maps keep the right
+  operand's numeric type through the arithmetic. For example, multiplying
+  an `int` entry of `100` by `1.5` now stores `150`.
 - Libraries can declare region effects across translation units.
   `--strict-regions` makes lifetime findings errors.
   `Scope.open_arena()` opens a slab-backed region.
@@ -67,7 +79,8 @@ result checks.
 - Install the new `app_update` package with `x2c install app_update`.
   `x2c-app-package` packages native and browser applications from a
   manifest. The [Python bridge](../guide/python.md) lets Python programs
-  import x2c source files as modules.
+  import x2c source files as modules. Build the wheel from a checkout
+  with `make python-wheel`.
 - Two new experimental packages require a checkout. `file_store` provides
   named files and application settings through `FileStore.preferences`.
   `gpu` renders native and browser WebGPU scenes. `gpu/cui` presents
