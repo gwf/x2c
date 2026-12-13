@@ -182,16 +182,7 @@ static Ast _sequence_item(Compiler c, Ast value, int value_tail) {
       case %(defer ?): lowered = value;
       default: lowered = _step(c, value);
     }
-    if (!c.fn_name) {
-      lowered = c.lower_cleanup(lowered);
-      // Keep a conditional macro input at its function or static initializer.
-      if (c.string_definitions) {
-        Var owner = site.pos;
-        if (value ~= %(function ? (bind ?name ?) ?)) owner = name;
-        List inputs = c.fact(%(native-inputs $owner));
-        if (inputs) return %(seq @inputs $lowered);
-      }
-    }
+    if (!c.fn_name) lowered = c.lower_cleanup(lowered);
     return lowered;
   }
 }

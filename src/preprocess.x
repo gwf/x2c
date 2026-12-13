@@ -23,7 +23,8 @@
 /* One scan of a unit's tokens. `open` holds the conditional
    groups open at the scan, as `(id arm state)` rows. `layout` maps each
    macro whose body can change a struct's layout to 1, or to 2 when the
-   body packs. `strings` holds native string definitions, newest first. */
+   body packs. `strings` holds native string definitions, newest first,
+   and marks the offsets of literal definitions affected by an #undef. */
 static typedef struct ArmScan {
   Compiler c, List open, Map layout, strings, Array stack;
   int hidden, serial;
@@ -148,8 +149,8 @@ Token Compiler.scan_directive(String text) {
 List Compiler.leading_preproc(Compiler c) => _leading_preproc(c, 0);
 
 /** Returns preceding directives with source-mapped include locations.
-    Analysis callers use `leading_preproc` for unwrapped directive nodes.
-    Source includes reuse the ordinary `at` origin through C emission.
+    Both forms retain the locations of redefined string macros so C can
+    select their spellings at the original directives.
 */
 List Compiler.located_preproc(Compiler c) =>
   _leading_preproc(c, c.source_map);
@@ -253,7 +254,8 @@ static List _leading_preproc(Compiler c, int located) {
       if (Compiler.is_strict_regions_pragma(token.text)) continue;
       List directive = %(preproc $(token.text));
       int angle = 0;
-      if (located && Compiler.preproc_include_target(token.text, angle))
+      if ((located && Compiler.preproc_include_target(token.text, angle)) ||
+          (c.string_definitions && token.pos in c.string_definitions))
         directive = c.anchor_origin(directive, token);
       noncode = cons(directive, noncode);
     }
@@ -369,7 +371,7 @@ static void _note_string_definition(
               ? previous : NULL;
   if (!rows && (undefined || body.type != <lit-char*>)) return;
   String spelling = NULL;
-  if (!undefined && !s.open && body.type == <lit-char*>) {
+  if (!undefined && body.type == <lit-char*>) {
     Array words = [];
     while (body.type == <lit-char*>) {
       words.push(body.text);
@@ -378,10 +380,17 @@ static void _note_string_definition(
     if (body.type == <eof>) spelling = " ".join(words.list_free());
   }
   if (!s.strings) s.strings = {};
-  // Keep the last #undef with each definition that follows it. The
-  // first literal precedes every recorded #undef, so zero means none.
-  int reset = undefined ? directive.pos : rows ? rows.car().caddr().int() : 0;
-  s.strings[name.text] = cons($(directive.pos, spelling, reset), rows);
+  int changed = undefined || (rows && rows.car().cadddr().int());
+  // An adjacent literal can use this word before or after its #undef.
+  // Mark earlier definitions at the first #undef, then each later one.
+  if (undefined)
+    foreach (List row in rows) {
+      if (row.cadddr().int()) break;
+      if (row.cadr()) s.strings[row.car()] = 1;
+    }
+  if (changed && spelling) s.strings[directive.pos] = 1;
+  s.strings[name.text] =
+    cons($(directive.pos, spelling, s.open != NULL, changed), rows);
   // A unit with no changed definitions needs no lookups at conversion.
   if (rows) s.c.string_definitions = s.strings;
 }
