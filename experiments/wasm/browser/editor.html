@@ -18,24 +18,35 @@
   button { color:inherit; font:500 14px system-ui; background:none; border:0;
            padding:7px 12px; border-radius:5px; cursor:pointer }
   button:hover, button[aria-pressed=true] { background:#37414e }
-  #go { margin-left:auto }
-  #run, #go:last-child { background:#8be4bd; color:#132d24; font-weight:650 }
+  header { flex-wrap:wrap; gap:8px }
+  #actions[hidden] { display:none }
+  #actions { margin-left:auto; display:flex; gap:4px }
+  #status { font-variant-numeric:tabular-nums }
+  #status, #kind { line-height:1.6 }
+  #kind { white-space:nowrap }
+  #stop { margin-left:auto; background:#ffd9a3; color:#3c2100 }
+  #all, #go:only-child { background:#8be4bd; color:#132d24; font-weight:650 }
   pre, textarea { flex:1; margin:0; padding:20px; overflow:auto; border:0;
     white-space:pre; font:14px/1.6 ui-monospace,monospace; tab-size:2; background:none }
   textarea { color:#f2f3f5; resize:none; outline-offset:-2px }
   pre { color:#b7c9db }
   pre.error { color:#ffb8a1 }
   footer { border-top:1px solid #38404b; justify-content:space-between; color:#bac3cf; font-size:13px }
-  #run[hidden], #console[hidden] { display:none }
-  #run:disabled { opacity:.45; cursor:default }
+  button:disabled { opacity:.45; cursor:default }
   pre.console { color:#a3edcb }
   #reset { margin-left:auto }
   @media(max-width:760px) { main { grid-template-columns:1fr; grid-template-rows:1fr 1fr }
     header, nav, footer { padding:8px 12px; gap:4px }
-    button { padding:6px 8px } #kind { display:none } pre,textarea { padding:12px } }
+    #actions { flex-wrap:wrap } button { padding:6px 8px } #kind { display:none } pre,textarea { padding:12px } }
 </style>
 <header><strong>x2c</strong> <span id="title">Local translator</span>
-  <button id="go">Translate</button><button id="run" hidden>Run</button>
+  <div id="actions">
+    <button id="go" title="Translate x2c to C and a header">Translate</button>
+    <button id="compile" title="Compile and link without running. Reuse the current C.">Compile</button>
+    <button id="run" title="Run the current executable. Build only missing steps.">Run</button>
+    <button id="all" title="Translate, compile, link and run from scratch">Run All</button>
+  </div>
+  <button id="stop" hidden>Stop</button>
 </header>
 <main>
   <section>
@@ -86,14 +97,15 @@ const url = URL.createObjectURL(new Blob([get('worker').textContent], {type:'tex
 const encoded = get('binary').textContent;
 const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(encoded) :
   Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
-let tab = 'c', result = {}, translator, runner, busy = false;
+let tab = 'c', result = {}, translator, runner;
+const actions = get('actions'), cancel = get('stop');
 if (canRun) {
   document.title = 'x2c | Local playground';
   get('title').textContent = 'Local playground';
   get('kind').textContent = 'Memory64 / Clang + LLD / Local';
-  get('console').hidden = run.hidden = false;
+  get('console').hidden = false;
 } else {
-  run.remove();
+  actions.replaceChildren(go);
   sample.replaceWith(document.createTextNode(sample.selectedOptions[0].text));
 }
 
@@ -106,9 +118,8 @@ function show(ext) {
   output.scrollTop = 0;
 }
 function finish(message) {
-  busy = false;
-  go.textContent = 'Translate';
-  run.disabled = false;
+  actions.hidden = false;
+  cancel.hidden = true;
   statusLine.textContent = message;
   show(tab);
 }
@@ -119,75 +130,121 @@ function stop() {
   runner = null;
   finish('Stopped');
 }
-function execute(start) {
-  show('console');
-  statusLine.textContent = 'Loading Clang...';
-  if (!runner) runner = new Worker('./execute.mjs', {type:'module'});
-  runner.onerror = e => {
-    result.runError = e.message || 'Unable to start the Clang worker. Open the local HTTP link.';
-    runner.terminate();
-    runner = null;
-    finish('Compiler unavailable');
-  };
-  runner.onmessage = ({data}) => {
-    if (data.stage) {
-      statusLine.textContent = data.stage + '...';
-      return;
+
+// Each action can consume the previous stage's result for this source.
+function start(action) {
+  if (actions.hidden) return;
+  actions.hidden = true;
+  cancel.hidden = false;
+  const times = [];
+  let since = performance.now();
+  function record(label) {
+    const now = performance.now();
+    times.push(label + ' ' + (now - since).toFixed(1) + ' ms');
+    since = now;
+  }
+  function done(message) {
+    finish([message, ...times].join(' / '));
+  }
+  function fail(message) {
+    result.runError = message;
+    show('console');
+    done(message.split('\n')[0]);
+  }
+  function buildOrRun() {
+    show('console');
+    if (!runner) runner = new Worker('./execute.mjs', {type:'module'});
+    runner.onerror = e => {
+      runner.terminate();
+      runner = null;
+      fail(e.message || 'Unable to start the playground worker.');
+    };
+    function runProgram() {
+      statusLine.textContent = 'Running...';
+      runner.postMessage({module:result.module});
     }
-    if (data.error) {
-      result.runError = data.error;
-      finish('Run failed');
-      return;
+    runner.onmessage = ({data}) => {
+      if (data.error) return fail(data.error);
+      if (data.stage) {
+        if (data.stage === 'Linking') record('Compile');
+        statusLine.textContent = data.stage + '...';
+      } else if (data.module) {
+        record('Link');
+        Object.assign(result, data);
+        result.console = data.diagnostics + 'Compiled and linked ' +
+          data.bytes.toLocaleString() + ' bytes. Press Run to execute.';
+        if (action === 'compile') return done('Ready to run');
+        runProgram();
+      } else {
+        record('Run');
+        result.console = result.diagnostics + (data.output || '(no output)');
+        done('Exit ' + data.code + ' / ' + result.bytes.toLocaleString() + ' bytes');
+      }
+    };
+    if (result.module && action === 'run') {
+      times.push('Reused executable');
+      return runProgram();
     }
-    result.console = data.diagnostics + data.output;
-    if (!result.console) result.console = '(no output)';
-    const ms = Math.round(performance.now() - start);
-    finish('Exit ' + data.code + ' / ' + ms + ' ms / ' + data.bytes.toLocaleString() + ' bytes');
-  };
-  runner.postMessage(result);
-}
-function translate(andRun) {
-  if (busy) stop();
-  const source = editor.value, start = performance.now();
-  busy = true;
-  statusLine.textContent = 'Translating...';
-  go.textContent = 'Stop';
-  run.disabled = true;
+    delete result.module;
+    statusLine.textContent = 'Loading Clang...';
+    runner.postMessage({name:result.name, c:result.c, h:result.h});
+  }
+  if (result.c && (action === 'compile' || action === 'run')) {
+    delete result.runError;
+    delete result.console;
+    if (!result.module || action === 'compile') times.push('Reused C');
+    return buildOrRun();
+  }
   result = {};
-  show(andRun ? 'console' : 'c');
+  show('c');
+  statusLine.textContent = 'Translating...';
   translator = new Worker(url, {type:'module'});
   function translated(data) {
     translator.terminate();
     translator = null;
+    record('Translate');
     result = data;
-    if (data.error) return finish('Translation failed');
-    if (andRun) return execute(start);
-    finish('Translated in ' + Math.round(performance.now() - start) + ' ms');
+    if (data.error) return done('Translation failed');
+    if (action === 'translate') return done('Generated C and header');
+    buildOrRun();
   }
   translator.onmessage = e => translated(e.data);
   translator.onerror = e => translated({error:e.message || 'The translator worker could not start.'});
-  translator.postMessage({input:'examples/' + sample.value, source, bytes});
+  translator.postMessage({input:'examples/' + sample.value, source:editor.value, bytes});
 }
 for (const key of ['c','h','console']) get(key).onclick = () => show(key);
+function clearResult() {
+  if (actions.hidden) stop();
+  result = {};
+  show(canRun ? 'console' : 'c');
+  statusLine.textContent = canRun ? 'Ready. Run All builds and runs from scratch.' : 'Ready to translate.';
+}
 function loadExample() {
   editor.value = edits[sample.value] ?? sources[sample.value];
   editor.scrollTop = 0;
-  translate(canRun);
+  clearResult();
 }
 sample.onchange = loadExample;
 get('reset').onclick = () => { delete edits[sample.value]; loadExample(); };
 editor.oninput = () => {
-  if (busy) stop();
   edits[sample.value] = editor.value;
-  result = {};
-  show(tab);
-  statusLine.textContent = canRun ? 'Source changed. Run again.' : 'Source changed. Translate again.';
+  clearResult();
 };
 editor.onkeydown = e => {
-  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); translate(canRun); }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+    e.preventDefault();
+    start(canRun ? 'run' : 'translate');
+  }
 };
-go.onclick = () => busy ? stop() : translate(false);
-run.onclick = () => translate(true);
-translate(canRun);
+cancel.onclick = stop;
+go.onclick = () => start('translate');
+if (canRun) {
+  get('compile').onclick = () => start('compile');
+  run.onclick = () => start('run');
+  get('all').onclick = () => start('all');
+  clearResult();
+} else {
+  start('translate');
+}
 </script>
 </html>

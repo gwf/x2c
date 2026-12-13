@@ -29,13 +29,23 @@ python3 -m http.server 0 --bind 127.0.0.1 --directory "$d/site"
 ```
 
 Open the HTTP address that Python prints. Keep the server running for
-page reloads and worker restarts. The first example runs automatically.
+page reloads and worker restarts. Selecting or resetting an example
+loads its source and waits for your next action.
 
-- **Run** or Command/Ctrl+Enter translates and runs the selected source.
-- **Translate** produces only the C and header. Both remain available
-  after a compile, link or execution error.
+- **Translate** generates the C and header. Inspect either with the tabs.
+- **Compile** uses the current C, translating first if necessary. It
+  compiles and links a Wasm module and stops before execution.
+- **Run** or Command/Ctrl+Enter executes the current module in a fresh
+  instance. It builds any missing stages first.
+- **Run All** always translates, compiles, links and runs from scratch.
 - **Stop** terminates the workers. **Reset** restores the selected
   example. Edits survive switching examples until the page reloads.
+
+The footer shows elapsed time for each step performed by the last
+action. Compile includes loading the toolchain on first use. Link includes
+preparing the WebAssembly module. Run includes instantiation and delivery
+of output. Editing, switching or resetting the example clears both the
+translation and the module. The compiler resources stay in the worker.
 
 To build the smaller [Wave 4 translator](../wave4.md) without npm, omit
 `--playground` and supply an HTML filename instead of a directory.
@@ -52,7 +62,7 @@ for Memory64. [toolchain.py](toolchain.py) downloads the pinned
 `@yowasp/clang@22.0.0-git20695-13` into temporary storage. It stages
 the Wasm compiler and linker beside the page. It also packs the runtime,
 a subset of SDK headers and the standalone Emscripten libraries.
-The local directory totaled 122,436,924 bytes, including 104,399,981
+The original Wave 5 directory totaled 122,436,924 bytes, including 104,399,981
 bytes for the YoWASP files. No binaries are checked in.
 
 At run time [the editor](editor.html) starts a fresh x2c worker per

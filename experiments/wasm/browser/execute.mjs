@@ -36,7 +36,7 @@ async function load() {
 
 // Standalone Emscripten passes 64-bit addresses and sizes, including the
 // two fields of each iovec. These programs have no files or environment.
-async function execute(bytes) {
+async function execute(module) {
   let instance, code = 0, size = 0;
   const exit = {};
   const output = new Uint8Array(1024 * 1024);
@@ -81,7 +81,6 @@ async function execute(bytes) {
       return 0;
     }
   };
-  const module = await WebAssembly.compile(bytes);
   const env = {};
   for (const name of unsupported) {
     env[name] = () => { throw Error('Unsupported in the playground: ' + name); };
@@ -96,7 +95,12 @@ async function execute(bytes) {
 }
 
 let tools;
-self.onmessage = async ({data:{name, c, h}}) => {
+self.onmessage = async ({data:{name, c, h, module}}) => {
+  if (module) {
+    try { postMessage(await execute(module)); }
+    catch (e) { postMessage({error:'Execution failed\n' + String(e)}); }
+    return;
+  }
   let diagnostics = '';
   const decoder = new TextDecoder();
   const options = {decodeASCII:false, fetchProgress:() => {},
@@ -115,10 +119,8 @@ self.onmessage = async ({data:{name, c, h}}) => {
     progress('Linking');
     const linked = await runLLVM([...link, ...Object.keys(objects)],
       {...objects, 'main.o':compiled['main.o'], 'unsupported.txt':unsupported.join('\n')}, options);
-    progress('Running');
     const program = linked['main.wasm'];
-    const result = await execute(program);
-    postMessage({...result, diagnostics, bytes:program.length});
+    postMessage({module:await WebAssembly.compile(program), diagnostics, bytes:program.length});
   } catch (e) {
     postMessage({error:stage + ' failed\n' + diagnostics + (e.message || String(e))});
   }
