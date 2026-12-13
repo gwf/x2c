@@ -31,3 +31,7 @@ Var other_tag(void) {
   value.buffer_payload().free();
   return value;
 }
+
+// A zero-initialized result slot does not allocate a fresh element.
+$array.of(Rows, Array);
+$map.of(RowsByKey, int, Array);

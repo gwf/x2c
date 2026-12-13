@@ -53,6 +53,8 @@ module Region _birth(
       return _active(w);
     case $($map_value(*rows)):
       return _active(w);
+    // A native (Array){0} initializes a null handle. Empty braces allocate.
+    case %(composite (commas ?item)) if (_empty(item)): break;
     case %(composite *)
       if (_value_class(w, type ? type : _expression_type(value)) ==
           <container>):
