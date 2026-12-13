@@ -23,5 +23,11 @@ int main(void) {
   int yes = choose("z");
   int no = choose("x");
   printf("%d %d %d\n", yes, no, returns);
+  Func empty = %!() => {};
+  Func bare = %!() => { return; };
+  empty();
+  int before = returns;
+  bare();
+  printf("%d %d\n", before, returns);
   return 0;
 }

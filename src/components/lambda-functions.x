@@ -259,11 +259,13 @@ meta static List _lambda_returning(List items, List none) {
    expression body keeps the origin of the item that holds the lambda, so
    lowering it later reports there. */
 meta static List _lambda_items(Code body) {
+  // A bare return is a source statement. The implicit fallthrough is
+  // already lowered, so a program's return rule sees only the former.
+  List none = Ast.return_none(), fallback = %(return $(none.caddr()));
   if (body ~= %(block *items))
-    return $(
-      @(_lambda_returning(items, Ast.return_none())), Ast.return_none());
+    return $(@(_lambda_returning(items, none)), fallback);
   List items = body ~= %(expr (void) ?)
-    ? %((stmnt $body) $(Ast.return_none()))
+    ? %((stmnt $body) $fallback)
     : %((stmnt (return $(body.convert(%("Var"))))));
   if (x2c_enclosing(<statement>) ~= %(at ?origin ?))
     return %((at $origin $(items.car())) @(items.cdr()));
