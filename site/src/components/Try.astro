@@ -82,7 +82,9 @@ sources[lispPath] = lisp;
     <details>
       <summary>How the editor works</summary>
       <p><b>Translate</b> produces C and a header. <b>Compile</b> builds a WebAssembly executable.
-        <b>Run</b> reuses it or builds any missing steps. <b>Run All</b> repeats every step.
+        <b>Run</b> reuses it or builds any missing steps. After an edit, x2c checks whether
+        it can reuse the compiled helper that runs your metaprogram. Each translation starts
+        with fresh state. <b>Run All</b> rebuilds everything, including the helper.
         Use Command or Ctrl + Enter in the editor to run.</p>
       <p>On first use, the browser downloads about 119 MB of tools. Your source stays in this tab.
         Use a browser with WebAssembly Memory64 and exception handling.
@@ -136,9 +138,9 @@ sources[lispPath] = lisp;
       shortcut.textContent = lisp ? "Back to programs \u2192" : "Open Lisp REPL \u2192";
       forms.hidden = !lisp;
       tip.textContent = lisp ? "Run All starts Lisp. Choose an expression, then press Enter." :
-        id === "x2cui/counter" ? "Change clicks++ to clicks += 7. Press Run All, then click Add one." :
+        id === "x2cui/counter" ? "Change clicks++ to clicks += 7. Press Run, then click Add one." :
         id === "x2cui/todo" ? "Enter a task and press Enter. Closing the app discards the list." :
-        ui !== undefined ? "Run All opens the app. Restart clears its state. Stop closes the window." :
+        ui !== undefined ? "Run opens the app. Restart clears its state. Stop closes the window." :
         id === "magic/fields" ? "Rename gusts to wind. Press Run All and look for the new field name in the output." :
         "Run reuses the last build. Edit the source to build a new version.";
       renumber();

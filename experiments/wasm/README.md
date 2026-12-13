@@ -1,5 +1,9 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 9](wave9.md) reuses one compiled helper across browser edits.
+x2c checks its existing dependency manifest. Each translation still runs
+in a fresh worker with new compiler and helper instances.
+
 [Wave 8](ui/README.md) lets you edit, build and run four x2cui programs
 in the browser. The translator sees the complete package. Each application
 links against prebuilt UI libraries. The extra tools load on demand.

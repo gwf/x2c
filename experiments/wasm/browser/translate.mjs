@@ -1,4 +1,4 @@
-onmessage = async ({data:{input, source, bytes, host, ui}}) => {
+onmessage = async ({data:{input, source, bytes, host, ui, helper}}) => {
   const log = [];
   try {
     if (!bytes) {
@@ -13,7 +13,7 @@ onmessage = async ({data:{input, source, bytes, host, ui}}) => {
     const headers = sdk ? await sdk.headers() : null;
     if (host) {
       const {project} = await import(host);
-      m.project = await project(headers?.extend);
+      m.project = await project(m.FS, headers, helper);
     }
     m.ENV.X2C_HOME = '/x';
     m.FS.writeFile('/x2c', bytes);
@@ -25,7 +25,7 @@ onmessage = async ({data:{input, source, bytes, host, ui}}) => {
     if (rc) throw Error('Translation failed');
     const name = input.split('/').pop().slice(0, -2);
     const read = ext => m.FS.readFile('/out/' + name + ext, {encoding:'utf8'});
-    postMessage({name, c:read('.c'), h:read('.h'), stats:m.project?.stats});
+    postMessage({name, c:read('.c'), h:read('.h'), stats:m.project?.stats, helper:m.project?.helper});
   } catch (e) {
     postMessage({error:log.join('\n') || String(e)});
   }

@@ -42,6 +42,21 @@ try {
   }
   console.log(`${items.length - 1} editable examples matched expected output`);
 
+  // A second translation must see fresh meta globals. A same-length
+  // change to an owner must invalidate the helper in the same directory.
+  const fixture = "../unittest/compiler-fixtures/meta-globals";
+  const globals = read(fixture + ".x");
+  await source.fill(globals);
+  await action("run", /^Exit 0.*Built helper/);
+  assert.equal(await output.textContent(), read(fixture + ".stdout"));
+  await action("go", /^Generated C.*Reused helper/);
+  await action("run", /^Exit 0.*Reused C/);
+  assert.equal(await output.textContent(), read(fixture + ".stdout"));
+  await source.fill(globals.replace("mg_counter = 10", "mg_counter = 20"));
+  await action("run", /^Exit 0.*Built helper/);
+  assert.equal(await output.textContent(), "3.25 21 22 23 3.25 21 7\n");
+  console.log("Fresh meta globals and same-length helper edits passed");
+
   await source.fill('int main(void) { puts("working"); fflush(stdout); volatile int n=1; while(n){} return 0; }');
   await button("all").click();
   await output.filter({hasText:"working"}).waitFor();
@@ -89,16 +104,29 @@ try {
       assert.equal(await output.textContent(), expected);
       await button("app").click();
     }
+    async function generated() {
+      await button("c").click();
+      const c = await output.textContent();
+      await button("h").click();
+      return [c, await output.textContent()];
+    }
     await action("run", /^x2cui running.*Reused executable/);
     await clickCounter("Count 7\n");
     await clickCounter("Count 7\nCount 14\n");
     await action("run", /^x2cui running.*Reused executable/);
     await clickCounter("Count 7\n");
+    await source.fill((await source.inputValue()).replace("clicks += 7", "clicks += 9"));
+    await action("run", /^x2cui running.*Reused helper.*Compiler queries [1-9].*Compile.*Link/);
+    await clickCounter("Count 9\n");
+    const incremental = await generated();
+    await action("all", /^x2cui running.*Built helper/);
+    await clickCounter("Count 9\n");
+    assert.deepEqual(await generated(), incremental);
     await action("stop", /^Stopped/);
     assert.equal(await page.locator("#screen iframe").count(), 0);
     for (const name of ["orders", "mail", "todo"]) {
       await sample.selectOption(`packages/x2cui/examples/${name}.x`);
-      await action("all", /^x2cui running.*Translate.*Compile.*Link.*Run /);
+      await action("run", /^x2cui running.*Translate.*Reused helper.*Compile.*Link.*Run /);
       await drawn();
       assert.ok(await canvas.isVisible());
     }

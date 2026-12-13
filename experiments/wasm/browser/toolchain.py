@@ -1,6 +1,7 @@
 """Assemble a local browser toolchain. No package install in the checkout."""
 from base64 import b64encode
 import gzip
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -36,9 +37,9 @@ def stage(work, site, meta):
             "--no-audit", "--no-fund", "--no-save", CLANG], cwd=work, check=True)
     tools = work / "node_modules/@yowasp/clang/gen"
     (site / "clang").mkdir(exist_ok=True)
-    for asset in tools.iterdir():
-        if asset.suffix in (".wasm", ".tar", ".js"):
-            shutil.copyfile(asset, site / "clang" / asset.name)
+    assets = sorted(p for p in tools.iterdir() if p.suffix in (".wasm", ".tar", ".js"))
+    for asset in assets:
+        shutil.copyfile(asset, site / "clang" / asset.name)
     for name in ("engine.mjs", "execute.mjs"):
         shutil.copyfile(HERE / name, site / name)
     if meta:
@@ -70,5 +71,14 @@ def stage(work, site, meta):
     if meta:
         archives.extend([work / "loop.o", work / "guest.o", lib / "crt1_reactor.o"])
     objects = {p.name: b64encode(p.read_bytes()).decode() for p in archives}
+    sdk = dict(includes=includes, objects=objects)
+    if meta:
+        # The native manifest covers the compiler and project sources.
+        # Identify the browser-only build inputs once, at packaging time.
+        stamp = sha256(json.dumps(sdk).encode())
+        for path in [HERE / "engine.mjs", HERE / "project.mjs", HERE / "translate.mjs", *assets]:
+            stamp.update(path.name.encode())
+            stamp.update(sha256(path.read_bytes()).digest())
+        sdk["stamp"] = stamp.hexdigest()
     with gzip.open(site / "sysroot.gz", "wt") as out:
-        json.dump(dict(includes=includes, objects=objects), out)
+        json.dump(sdk, out)

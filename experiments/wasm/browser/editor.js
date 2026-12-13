@@ -27,7 +27,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
     }
   }
 
-  let tab, result = {}, translator, runner, session = false;
+  let tab, result = {}, translator, runner, helper, session = false;
   const commands = [];
   let position = 0, draft = '';
   function show(ext) {
@@ -187,13 +187,15 @@ function openEditor({sources, canRun, meta, lispPath}) {
     show('c');
     statusLine.textContent = 'Translating...';
     translator = new Worker(url, {type:'module'});
-    function translated(data) {
+    function translated({helper:next, ...data}) {
       translator.terminate();
       translator = null;
       record('Translate');
+      helper = next;
       result = data;
       if (data.stats?.bytes) {
-        times.push('Helper ' + data.stats.bytes.toLocaleString() + ' bytes');
+        const label = data.stats.reused ? 'Reused helper' : 'Built helper';
+        times.push(label + ' ' + data.stats.bytes.toLocaleString() + ' bytes');
         times.push('Compiler queries ' + data.stats.queries);
       }
       if (data.error) return done('Translation failed');
@@ -202,7 +204,8 @@ function openEditor({sources, canRun, meta, lispPath}) {
     }
     translator.onmessage = e => translated(e.data);
     translator.onerror = e => translated({error:e.message || 'The translator worker could not start.'});
-    translator.postMessage({input:sample.value, source:editor.value, bytes, host, ui:isUI()});
+    if (action === 'all') helper = null;
+    translator.postMessage({input:sample.value, source:editor.value, bytes, host, ui:isUI(), helper});
   }
   for (const key of tabs) get(key).onclick = () => show(key);
   function clearResult() {
@@ -210,7 +213,9 @@ function openEditor({sources, canRun, meta, lispPath}) {
     result = {};
     show(canRun ? 'console' : 'c');
     busy(false);
-    statusLine.textContent = isUI() ? 'Ready. Run All builds and opens the application.' :
+    statusLine.textContent = helper && sample.value in edits ?
+      'Run checks for reusable helper code. Run All rebuilds everything.' :
+      isUI() ? 'Ready. Run builds and opens the application.' :
       isLisp() ? 'Run All starts a new Lisp session.' :
       canRun ? 'Ready. Run All builds and runs from scratch.' : 'Ready to translate.';
   }
@@ -224,7 +229,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
     clearResult();
   }
   sample.onchange = loadExample;
-  get('reset').onclick = () => { delete edits[sample.value]; loadExample(); };
+  get('reset').onclick = () => { helper = null; delete edits[sample.value]; loadExample(); };
   editor.oninput = () => {
     edits[sample.value] = editor.value;
     clearResult();

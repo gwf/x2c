@@ -55,7 +55,7 @@ void browser_push(Exchange *x, size_t offset, size_t length) {
 }
 
 EM_JS(int, invoke, (const char *path, Exchange *x), {
-  return Module['project'].invoke(UTF8ToString(Number(path)), FS,
+  return Module['project'].invoke(UTF8ToString(Number(path)),
     (offset, n) => Module['_browser_pull'](x, offset, n),
     (offset, n) => Module['_browser_push'](x, offset, n));
 });

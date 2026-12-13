@@ -42,6 +42,8 @@ loads its source and waits for your next action.
 - **Run** or Command/Ctrl+Enter executes the current module in a fresh
   instance. It builds any missing stages first.
 - **Run All** always translates, compiles, links and runs from scratch.
+  In the [meta playground](meta.md) and site editor this also forces a
+  [new build of the project helper](../wave9.md) when one is needed.
 - **Stop** terminates the workers. **Reset** restores the selected
   example. Edits survive switching examples until the page reloads.
 
@@ -49,7 +51,7 @@ The footer shows elapsed time for each step performed by the last
 action. Compile includes loading the toolchain on first use. Link includes
 preparing the WebAssembly module. Run includes instantiation and delivery
 of output. Editing, switching or resetting the example clears both the
-translation and the module. The compiler resources stay in the worker.
+translation and the executable. Reset also drops the cached helper.
 
 To build the smaller [Wave 4 translator](../wave4.md) without npm, omit
 `--playground` and supply an HTML filename instead of a directory.

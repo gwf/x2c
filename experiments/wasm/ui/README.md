@@ -6,6 +6,10 @@ Switch between **App**, **Output**, **Generated C** and **Header** while
 the program runs. **Restart** creates a new window from the cached module.
 **Stop**, editing the source or changing examples closes the window.
 
+With [Wave 9](../wave9.md), press **Run** after changing the heading or
+the increment. The footer shows **Reused helper** when x2c confirms that
+the package dependencies are unchanged. **Run All** rebuilds the helper.
+
 The selector also includes [orders](../../../packages/x2cui/examples/orders.x),
 [mail](../../../packages/x2cui/examples/mail.x) and
 [todo](../../../packages/x2cui/examples/todo.x). Try sorting a column,

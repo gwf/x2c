@@ -3,8 +3,9 @@ import {archive, decode, sysroot, tools} from '../engine.mjs';
 // The translator reads x2c sources. Both C compilations use the package
 // headers, but only the final application links against SDL and WebGL.
 export async function headers() {
-  const {units, headers, cui} = await archive('ui/headers.gz');
+  const {units, headers, cui, stamp} = await archive('ui/headers.gz');
   return {
+    stamp,
     extend(includes) {
       includes.sys.cui = cui;
       Object.assign(includes.runtime, headers);

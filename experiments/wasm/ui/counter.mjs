@@ -31,7 +31,7 @@ const {default: Module} = await import(out + '/loader.mjs');
 const wasm = URL.createObjectURL(new Blob([bytes], {type:'application/wasm'}));
 const m = await Module({thisProgram:'/x2c', locateFile:() => wasm});
 const {project} = await import(site + '/project.mjs');
-m.project = await project();
+m.project = await project(m.FS);
 m.ENV.X2C_HOME = '/x';
 m.FS.writeFile('/x2c', bytes);
 function stage(dir, entries) {

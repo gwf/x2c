@@ -1,5 +1,6 @@
 // Extend a local --site directory with the x2cui package and its web SDK.
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {resolve, dirname, join} from 'node:path';
 import {gzipSync} from 'node:zlib';
@@ -54,11 +55,14 @@ try {
     [name, read(path).toString('base64')]));
 
   mkdirSync(dir, {recursive:true});
-  pack('headers.gz', {
+  const headers = {
     units:files(join(pkg, 'src'), /\.[xh]$/),
     headers:files(join(pkg, 'builds'), /\.h$/),
     cui:files(join(prefix, 'include/cui'), /\.h$/)
-  });
+  };
+  headers.stamp = createHash('sha256').update(read(join(here, 'toolchain.mjs')))
+    .update(JSON.stringify(headers)).digest('hex');
+  pack('headers.gz', headers);
   pack('libraries.gz', {
     imports:imports.map(i => i.name),
     exports:exports.filter(e => e.kind === 'function' || /^__(start|stop)_/.test(e.name)).map(e => e.name),

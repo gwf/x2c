@@ -41,13 +41,15 @@ with zero queries because x2c passes the type description as an argument.
    the original source layout for generated header guards. It precompiles
    the helper loop, query wrappers and [transport](../project/guest.c).
 2. At translation time the browser worker loads the Wasm toolchain. The
-   x2c compiler scans the source, emits group C and headers, and writes
-   the normal dispatch table into its in-memory filesystem. The private
+   x2c compiler scans the source. [Wave 9](../wave9.md) lets it validate
+   the previous helper's manifest. When a build is necessary, x2c emits
+   group C and headers and writes the normal dispatch table. The private
    builder records the source files for that table and defers compilation
    and linking. A group with a deferred error can leave partial C in the
    directory. Compiling every C file broke [x2cui](../ui/README.md).
-3. On the first helper request [project.mjs](project.mjs) reads these
-   files. The [shared toolchain](engine.mjs) runs Clang and LLD
+3. On the first helper request [project.mjs](project.mjs) uses the
+   compiled module if x2c accepted the manifest. Otherwise the
+   [shared toolchain](engine.mjs) runs Clang and LLD
    synchronously after preloading YoWASP. It links the project objects
    with the prepared loop, runtime and reactor startup object. The worker
    initializes the helper once for that translation.

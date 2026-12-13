@@ -33,10 +33,10 @@ export const decode = data => Uint8Array.fromBase64 ? Uint8Array.fromBase64(data
   Uint8Array.from(atob(data), c => c.charCodeAt(0));
 
 export async function sysroot(extend) {
-  const {includes, objects} = await archive('sysroot.gz');
-  extend?.(includes);
+  const sdk = await archive('sysroot.gz');
+  extend?.(sdk.includes);
   await runLLVM(null, {}, {fetchProgress:() => {}});
-  return {includes, objects};
+  return sdk;
 }
 
 // Project helpers must answer synchronously. YoWASP supports synchronous
@@ -58,8 +58,8 @@ export function tools() {
   return {llvm, executable};
 }
 
-export async function prepare(extend) {
-  const {includes, objects} = await sysroot(extend);
+export async function prepare(sdk) {
+  const {includes, objects} = sdk ?? await sysroot();
   for (const [name, data] of Object.entries(objects)) objects[name] = decode(data);
   const {'loop.o':loop, 'guest.o':guest, 'crt1_reactor.o':crt, 'crt1.o':start, ...libs} = objects;
 
