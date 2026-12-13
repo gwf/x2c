@@ -130,7 +130,7 @@ meta static Code _packed_update(
     update = $!( $slot[0] = ($element) x2c_packed_integer_result(
       $op, $slot[0], $rhs,
       8 * ($shift ? sizeof($slot[0] + 0) : sizeof($slot[0] + $rhs)),
-      !$shift && ($element) -1 + ($operand) 0 > 0) );
+      !$shift && ($element) 0 + ($operand) 0 - 1 > 0) );
   }
   return $!(({
     Block array = (Block) $base;

@@ -650,6 +650,8 @@ static void typed_array_mixed_updates_keep_the_operand(void) {
   EXPECT_INT_EQ(order, 123);
   EXPECT_INT_EQ(result, 0);
   EXPECT_INT_EQ(bytes[0], 0);
+  bytes[0] = 12;
+  EXPECT_INT_EQ(bytes[0] /= -2, (char) -6);
 
   ArrayInt ints = [12];
   EXPECT_INT_EQ(ints[0] *= 1.5, 18);
