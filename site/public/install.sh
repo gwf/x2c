@@ -9,7 +9,7 @@
 # directory that --prefix names. Updates use a sibling lock and backup;
 # no shell profile is edited.
 #
-# To upgrade, run the script again; installed packages are kept. To
+# To upgrade, remove incompatible packages and run the script again. To
 # uninstall, remove the prefix directory and the PATH line that names it.
 usage() {
   if [ "${update:-0}" = 1 ]; then
@@ -42,7 +42,7 @@ selects the download base; it defaults to the GitHub release assets.
 X2C_RELEASE_TAG selects the release tag to download (default vVERSION).
 X2C_VERSION_URL names the file holding the latest version; it defaults to
 the one the site publishes. Re-running the script upgrades in place and keeps
-installed packages.
+compatible packages.
 EOF_USAGE
 }
 set -eu
@@ -265,11 +265,23 @@ if [ -d "$prefix" ]; then
   unowned="$(comm -23 "$work/files" "$work/owned" | head -n 1)"
   [ -z "$unowned" ] || fail "unowned file $prefix/$unowned; move it outside the installation before updating"
 fi
-for bundle in "$prefix"/packages/*/BUNDLE.json; do
-  [ -f "$bundle" ] || continue
-  built="$(grep -o '"x2c_version"[[:space:]]*:[[:space:]]*"[^"]*"' "$bundle" |
+# Match the actual directory entry. On macOS an explicit BUNDLE.json
+# path can open app_update's unrelated bundle.json.
+for receipt in "$prefix"/packages/*/*.json; do
+  [ -f "$receipt" ] || continue
+  case "${receipt##*/}" in
+    BUNDLE.json) kind=native ;;
+    SOURCE.json) kind=source ;;
+    source.json)
+      # A source install can write its receipt through an existing alias.
+      [ "$receipt" -ef "${receipt%/*}/SOURCE.json" ] || continue
+      grep -q '"x2c_version"' "$receipt" || continue
+      kind=source ;;
+    *) continue ;;
+  esac
+  built="$(grep -o '"x2c_version"[[:space:]]*:[[:space:]]*"[^"]*"' "$receipt" |
     sed 's/^[^:]*:[[:space:]]*"//; s/"$//')"
-  [ "$built" = "x2c $version" ] || fail "native package $(basename "$(dirname "$bundle")") was built for ${built:-an unknown compiler}; remove it with x2c remove, update, then reinstall or rebuild it for $version"
+  [ "$built" = "x2c $version" ] || fail "$kind package $(basename "${receipt%/*}") was built for ${built:-an unknown compiler}; remove it with x2c remove, update, then reinstall or rebuild it for $version"
 done
 
 echo "x2c: downloading $asset"
@@ -282,7 +294,7 @@ actual="$(cd "$work" && $sha "$asset" | cut -d' ' -f1)"
 [ "$expected" = "$actual" ] || fail "checksum mismatch for $asset"
 
 mkdir -p "$work/tree"
-tar -xzf "$work/$asset" -C "$work/tree"
+tar --no-same-owner -xzf "$work/$asset" -C "$work/tree"
 extracted="$(find "$work/tree" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
 [ -f "$extracted/.x2c-install-manifest" ] ||
   fail "$asset is not an x2c installation"

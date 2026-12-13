@@ -464,6 +464,21 @@ static void _link_package(Build b, String package) {
   String builds = %"$package/builds";
   if (!(package in b.packages)) _package_headers(b, package);
   String name = package.split("/").last();
+  // Older updaters could leave a compiled source archive in the new home.
+  Path receipt = %"$package/SOURCE.json";
+  if (receipt.is_file()) {
+    // An unrelated source.json can alias the receipt on a case-folding disk.
+    Var record = NULL;
+    try record = Json.read_file(receipt);
+    catch %(malformed *): {
+      if ("SOURCE.json" in Path.list_dir(package))
+        Diagnostics.driver_error(%"invalid source package receipt: $receipt");
+    }
+    if (record is <map> && record["package"] == name && record["source"] is <string> &&
+        record["x2c_version"] != Compiler.version())
+      Diagnostics.driver_error(
+        %"source package '$name' was built by another compiler; reinstall it");
+  }
   String response = %"$builds/$name.native.rsp";
   CliRequest native = NULL;
   if (!access(response, F_OK)) {
