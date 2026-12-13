@@ -420,14 +420,12 @@ meta List _derive_export_fields(Type type, List value, List source) {
   Array statements = [];
   foreach (List field in _derive_fields(type, <export>)) {
     List name = x2c_ident(field.car()), member = $!( $value.$name );
-    switch ((Symbol) field.caddr()) {
-      case <struct>:
-        statements.push($!{ $member = $member.export_context($source); });
-        break;
-      case <string>: case <value>:
-        statements.push($!{ $member = $source.export_nested($member); });
-        break;
-    }
+    Type member_type = field.cadr();
+    Symbol kind = field.caddr();
+    if (kind == <struct>)
+      statements.push($!{ $member = $member.export_context($source); });
+    else if (kind == <string> || kind == <value> || member_type.is_named("Var"))
+      statements.push($!{ $member = $source.export_nested($member); });
   }
   return statements.list_free();
 }
