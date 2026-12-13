@@ -153,6 +153,9 @@ static String _render(Var node, String declarator):
                    declarator)
   Var head = parts.car()
   List rest = parts.cdr()
+  // A pointer return puts the function specifiers after the pointer.
+  if head == <inline> || head == <static> || head == <extern>:
+    return _render(_target(rest), declarator)
   if head == <*>:
     String inner = "*" + declarator
     Var target = _target(rest)
@@ -180,9 +183,6 @@ static String _render(Var node, String declarator):
 String Unit.signature(String display, List type, List names):
   List form = type.car(), parameters = form.cadr()
   List tail = type.cdr()
-  while tail.car() == <inline> || tail.car() == <static> ||
-        tail.car() == <extern>:
-    tail = tail.cdr()
   Array spelled = []
   List name = names
   foreach Var parameter in parameters:

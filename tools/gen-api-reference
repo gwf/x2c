@@ -190,8 +190,9 @@ static Map _item(List definition, String tier, String label):
   item["summary"] = _first_sentence(item["doc"])
   return item
 
+/* Apply the double underscore rule to the C spelling of a method. */
 static int _future_public(String name) =>
-  !name.startswith("_") && !name.contains("__")
+  !name.startswith("_") && !name.replace(".", "_").contains("__")
 
 /* The native alias members that `unit`'s own source declares, such as
    `File.close` for `fclose`, as callable definitions. The compiler reports
