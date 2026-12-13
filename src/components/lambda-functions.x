@@ -216,8 +216,9 @@ meta static Var _lambda_rebuild(Var ast, List none, Map cells, Map declaring) {
             rebuilt.cdr(), node.cdr(), declaring);
           result = cons(<block>, kept);
         }
-        if (result ~= %(expr ? (parens (!set ?block (block *)))))
-          result = %(expr () (parens $block));
+        if (result ~= %(expr ? (!set ?content
+                                 (!or (parens (block *)) (matches ? ? ? ?)))))
+          result = %(expr () $content);
         declaring[result] = 1;
       }
       done.push(result);

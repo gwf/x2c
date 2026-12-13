@@ -128,6 +128,12 @@ static List _content(Resolve &r, List content) {
     case %(literal *): return r.input;
     case %(matches ?subject ?pattern ?types):
       return r.c.bind_match_condition(subject, pattern, types, r.origin);
+    // Bind a shared cell added to a resolved condition's declaration block.
+    // Keep the original pattern bindings visible in the guarded statement.
+    case %(matches ?subject ?pattern ?body ?bindings): {
+      List declared = r.c.bind_syntax(body, <block>, r.c.return_type);
+      return %(expr (int) (matches $subject $pattern $declared $bindings));
+    }
     case %(tpl-call *): return r.input;
     case %(macro-value ?form): return r.c.capture_macro_value(form);
     case %(meta-call ? (args *)): return _meta_call(r);
