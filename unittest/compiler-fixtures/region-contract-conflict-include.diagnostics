@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/region-contract-conflict-include.x:2:1: parse: conflicting region effect for 'store_values'
+  $region.effect(store_values, %(summary 0 ()));
+  ^
+  note: prior: (summary 0 ((0 static))), declared: (summary 0 ())
+

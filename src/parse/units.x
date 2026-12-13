@@ -867,21 +867,22 @@ module List _bind_region_effect(Compiler c, Var target, Var effect) {
   Var datum = _region_effect_datum(c, effect_expr);
   if (!Compiler.valid_region_effect(datum))
     $fail.parse_region_effect_invalid(c, site, datum);
-  Var existing;
-  if (c.region_effects.try_get(name, existing) && existing != datum)
-    $fail.parse_region_effect_conflict(c, site, name, existing, datum);
-  c.region_effects[name] = datum;
-  if (!c.shallow) c.region_effect_origins[name] = c.record_origin(site);
   int is_static = c.source_private > 0 ||
                   $(spelling) in c.sym.file_statics() ||
                   %(function $spelling) in c.sym.file_statics();
+  List key = is_static ? NULL : %("source-node" (region-effect $name));
+  // Included units publish their contracts through the collected symbols.
+  Var existing = c.region_effects[name];
+  if (existing is void && key && c.sym.get(key) ~= %(region-effect ? ?prior))
+    existing = prior;
+  if (existing is not void && existing != datum)
+    $fail.parse_region_effect_conflict(c, site, name, existing, datum);
+  c.region_effects[name] = datum;
+  if (!c.shallow) c.region_effect_origins[name] = c.record_origin(site);
   /* The owning unit replays a private declaration after collection.
      Public contracts also arrive through its collected symbols. */
   if (is_static && c.shallow) return %(region-effect $target $effect);
-  if (!is_static)
-    c.sym.set(
-      %("source-node" (region-effect $name)),
-      %(region-effect $name $datum));
+  if (key) c.sym.set(key, %(region-effect $name $datum));
   return %(seq);
 }
 
