@@ -207,12 +207,10 @@ Self Map.update_n(Self map, unsigned pair_count, ...) {
 
     A failure while staging leaves the `Map`'s original records, backing
     storage, and recorded `Scope` unchanged. Effects of callbacks that
-    already completed, including nested exports, are not rolled back. Any
-    failure while moving the rebuilt `Block`s occurs after the table has
-    replaced the original. A null `Map`, callback, or `Scope` pointer does
-    nothing. Raises: `<alloc-fail>`, `<size-limit>`, or `<invariant>` while
-    rebuilding, or any cause from export, key hashing, or moving the rebuilt
-    `Block`s.
+    already completed, including nested exports, are not rolled back.
+    A null `Map`, callback, or `Scope` pointer does nothing.
+    Raises: `<alloc-fail>`, `<size-limit>`, or `<invariant>` while rebuilding,
+    or any cause from export or key hashing.
 */
 void Map.export_to(
   Map map, Context source, VarExportContextFn export_value, Scope *scope) {
@@ -222,9 +220,13 @@ void Map.export_to(
   /* Stage both arrays without publishing either one. A transfer frees the
      staged Blocks and leaves the original table installed; callback effects
      that happened before it remain the caller's responsibility. */
-  auto Bytes rebuilt_hashes = map.new_controls(map.capacity);
-  auto Bytes rebuilt_entries = Bytes.new(sizeof(struct MapRecord));
-  rebuilt_entries = rebuilt_entries.append(NULL, map.capacity);
+  Scope owner = Scope.owner(map);
+  auto Bytes rebuilt_hashes = NULL, rebuilt_entries = NULL;
+  auto (&owner) {
+    rebuilt_hashes = map.new_controls(map.capacity);
+    rebuilt_entries = Bytes.new(sizeof(struct MapRecord));
+    rebuilt_entries = rebuilt_entries.append(NULL, map.capacity);
+  }
   struct Map exported = *map;
   exported.hashes = rebuilt_hashes;
   exported.entries = rebuilt_entries;
@@ -242,10 +244,6 @@ void Map.export_to(
   rebuilt_entries = NULL;
   old_hashes.free();
   old_entries.free();
-
-  Scope owner = Scope.owner(map);
-  map.hashes.block().move_to(&owner);
-  map.entries.block().move_to(&owner);
 }
 
 /** Destroys owned contents and frees the Map's record and backing Blocks.
@@ -497,7 +495,9 @@ macro Unit $map.family.publish(
     if (!$_map_type_exports($key) && !$_map_type_exports($value)) return NULL;
     if (!$_map_exports_without_pool($key) &&
         !$_map_exports_without_pool($value) && !source.pool()) return NULL;
-    $family staged = map.new_table(map.capacity), result = NULL;
+    Scope owner = Scope_owner(map);
+    $family staged, result = NULL;
+    auto (&owner) staged = map.new_table(map.capacity);
     defer if (result == NULL) staged.free_table();
     unsigned cursor = 0;
     $key key;

@@ -390,6 +390,29 @@ static void context_staged_arena_backing_preserves_handle_on_move(void) {
   values.free();
 }
 
+static void context_export_stages_tables_with_the_record_owner(void) {
+  Scope source = auto Scope.new(), destination = auto Scope.new();
+  Map map = NULL;
+  MapStringString table = NULL;
+  auto (&source) {
+    map = {"key": 42};
+    table = MapStringString.new();
+    table.set("key", "value");
+  }
+
+  Pool pool = Pool.current();
+  Scope.open_arena();
+  defer Scope.close();
+  map = Context.export_into(source, pool, &destination, pool, map);
+  table = Context.export_into(source, pool, &destination, pool, table);
+  EXPECT_PTR_EQ(Scope.owner(map.hashes.block()), destination);
+  EXPECT_PTR_EQ(Scope.owner(map.entries.block()), destination);
+  EXPECT_PTR_EQ(Scope.owner(table.hashes.block()), destination);
+  EXPECT_PTR_EQ(Scope.owner(table.entries.block()), destination);
+  EXPECT_INT_EQ(map["key"].int(), 42);
+  EXPECT_STR_EQ(table.get("key"), "value");
+}
+
 static void context_staged_arena_map_preserves_both_tables_on_move(void) {
   Scope arena = auto Scope.new_arena(), destination = auto Scope.new();
   MapStringString table = NULL;
@@ -586,6 +609,7 @@ void context_suite(void) {
   $test.run(context_exports_all_packed_containers);
   $test.run(context_leaves_borrowed_packed_containers_untouched);
   $test.run(context_staged_arena_backing_preserves_handle_on_move);
+  $test.run(context_export_stages_tables_with_the_record_owner);
   $test.run(context_staged_arena_map_preserves_both_tables_on_move);
   $test.run(context_string_array_staging_failure_preserves_storage);
   $test.run(context_string_map_collapse_uses_later_bucket);

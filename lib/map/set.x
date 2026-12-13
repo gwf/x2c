@@ -173,7 +173,9 @@ macro Unit $set.family.publish(
 
   static $family _prepare_keys($family set, Context source) {
     if (!$exports || ($pool_only && !source.pool())) return NULL;
-    $family staged = set.new_table(set.capacity), result = NULL;
+    Scope owner = Scope_owner(set);
+    $family staged, result = NULL;
+    auto (&owner) staged = set.new_table(set.capacity);
     defer if ((void *) result == NULL) staged.free_table();
     foreach ($key key in set) staged.insert(source.export_nested(key));
     return result = staged;
