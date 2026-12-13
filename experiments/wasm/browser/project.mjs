@@ -9,12 +9,12 @@ export async function project() {
   const queryFailure = {};
   function link(path, fs) {
     const dir = path.slice(0, path.lastIndexOf('/'));
-    const files = {}, sources = [];
-    for (const name of fs.readdir(dir)) {
-      if (name === 'tables.c' || /^group-\d+\.c$/.test(name)) sources.push(name);
-      else if (!name.endsWith('.h')) continue;
+    // A deferred parse failure can leave partial C. Link exactly the groups
+    // the compiler selected for its dispatch table, retaining all headers.
+    const sources = fs.readFile(dir + '/sources', {encoding:'utf8'}).split('\n');
+    const files = {};
+    for (const name of [...sources, ...fs.readdir(dir).filter(n => n.endsWith('.h'))])
       files[name] = fs.readFile(dir + '/' + name);
-    }
     const result = build(files, sources, 'project');
     stats.bytes = result.bytes;
     return instantiate(result.module, {

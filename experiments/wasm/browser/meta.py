@@ -27,7 +27,10 @@ def prepare(work):
     # project diagnostics. Compile the generated files on first call.
     for signature, body in [
         ("static String _compile(Helper &h, int index, String unit)", "  return NULL;"),
-        ("static String _link(Helper &h, int count)", """
+        ("static String _link(Helper &h, int count)", r"""
+  Array sources = ["tables.c"];
+  foreach (int i in h.built) sources.push(%"group-$i.c");
+  Path.write_text(%"$(h.directory)/sources", "\n".join(sources));
   Path.write_text(%"$(h.directory)/tables.c", _tables(h.built, count));
   return NULL;"""),
     ]:
