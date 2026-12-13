@@ -1,0 +1,69 @@
+"""Assemble a local browser toolchain. No package install in the checkout."""
+from base64 import b64encode
+import gzip
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess as sp
+
+from guest import LIB, compiler
+
+HERE = Path(__file__).resolve().parent
+CLANG = "@yowasp/clang@22.0.0-git20695-13"
+
+
+def headers(root, paths):
+    tree = {}
+    for src in paths:
+        parts = src.relative_to(root).parts
+        folder = tree
+        for name in parts[:-1]:
+            folder = folder.setdefault(name, {})
+        body = src.read_text()
+        # The virtual filesystem treats the parent in x2c's one-line
+        # forwarding headers differently. Supply the target at both paths.
+        if root == LIB:
+            forward = re.fullmatch(r'#include "(\.\./[^/]+\.h)"\s*', body)
+            if forward:
+                body = (src.parent / forward[1]).read_text()
+        folder[src.name] = body
+    return tree
+
+
+def stage(work, site):
+    sp.run(["npm", "install", "--prefix", str(work), "--ignore-scripts",
+            "--no-audit", "--no-fund", "--no-save", CLANG], cwd=work, check=True)
+    tools = work / "node_modules/@yowasp/clang/gen"
+    (site / "clang").mkdir(exist_ok=True)
+    for asset in tools.iterdir():
+        if asset.suffix in (".wasm", ".tar", ".js"):
+            shutil.copyfile(asset, site / "clang" / asset.name)
+    shutil.copyfile(HERE / "execute.mjs", site / "execute.mjs")
+
+    # The generated C uses the same ABI as the runtime. YoWASP's bundled
+    # wasm32 WASI headers and startup objects do not have that ABI.
+    def locate(flag):
+        return Path(sp.check_output([*compiler()[:2], flag], text=True).strip())
+
+    lib = locate("--print-file-name=libc.a").parent
+    system = lib.parents[1] / "include"
+    builtin = locate("-print-resource-dir") / "include"
+    allowed = {"bits", "sys", "wasi", "emscripten", "compat", "netinet", "arpa", "net"}
+    includes = {
+        "runtime": headers(LIB, LIB.rglob("*.h")),
+        "sys": headers(system, (p for p in system.rglob("*.h")
+                                if p.parent == system or p.relative_to(system).parts[0] in allowed)),
+        "builtin": headers(builtin, (p for p in builtin.glob("*.h")
+                                     if p.name.startswith(("std", "__std", "float", "__float"))
+                                     or p.name in ("limits.h", "inttypes.h"))),
+    }
+    # Link a tiny program once to populate the SDK's standalone library cache.
+    (work / "probe.c").write_text("int main(void) { return 0; }\n")
+    sp.run([*compiler(), "probe.c", "-o", "probe.wasm"], cwd=work, check=True)
+    archives = [work / "runtime.a", lib / "crt1.o", lib / "libstandalonewasm-nocatch.a",
+                lib / "libstubs.a", lib / "libc.a", lib / "libdlmalloc.a",
+                lib / "libclang_rt.builtins-wasmsjlj.a", lib / "libsockets.a"]
+    objects = {p.name: b64encode(p.read_bytes()).decode() for p in archives}
+    with gzip.open(site / "sysroot.gz", "wt") as out:
+        json.dump(dict(includes=includes, objects=objects), out)

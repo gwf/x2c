@@ -1,7 +1,7 @@
-"""Pack the stage-zero translator and its source files into an offline HTML file."""
+"""Build a single-file translator or a local playground with Clang and LLD."""
 import argparse
 from base64 import b64encode
-from html import escape
+import json
 from pathlib import Path
 import shutil
 import subprocess as sp
@@ -14,7 +14,7 @@ sys.path.insert(0, str(HERE.parent / "project"))
 from guest import build_runtime, compiler
 
 
-def build(work, output):
+def build(work, output, playground):
     # Only include language sources and headers, never a checkout or a cache.
     home = work / "x"
     paths = sp.check_output(["git", "ls-files", "lib", "src", "etc"], cwd=ROOT, text=True)
@@ -32,9 +32,18 @@ def build(work, output):
             "--embed-file", "x@/x", "-o", "compiler.mjs"], cwd=work, check=True)
     module = (work / "compiler.wasm").read_bytes()
     loader = (work / "compiler.mjs").read_text()
+    examples = ["foreach.x"]
+    if playground:
+        from toolchain import stage
+        output.mkdir(parents=True, exist_ok=True)
+        stage(work, output)
+        output = output / "index.html"
+        examples.extend(["magic/runtime.x", "magic/macros.x", "magic/templates.x",
+                         "power/iterators.x", "power/match.x"])
     page = (HERE / "editor.html").read_text()
-    sample = (ROOT / "examples/foreach.x").read_text()
-    output.write_text(page.replace("EXAMPLE_SOURCE", escape(sample))
+    sources = {name: (ROOT / "examples" / name).read_text() for name in examples}
+    output.write_text(page.replace("EXAMPLE_SOURCES", json.dumps(sources).replace("<", "\\u003c"))
+                      .replace("CAN_EXECUTE", "true" if playground else "false")
                       .replace("COMPILER_BYTES", b64encode(module).decode())
                       .replace("COMPILER_LOADER", loader.replace("</script", "<\\/script")))
     print(len(module), "Wasm bytes,", output.stat().st_size, "HTML bytes", output)
@@ -42,7 +51,9 @@ def build(work, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", type=Path, help="HTML file or playground directory")
+    parser.add_argument("--playground", action="store_true",
+                        help="include the WebAssembly Clang toolchain from npm")
     args = parser.parse_args()
     with TemporaryDirectory(dir="/tmp") as tmp:
-        build(Path(tmp), args.output)
+        build(Path(tmp), args.output.absolute(), args.playground)

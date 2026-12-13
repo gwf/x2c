@@ -13,37 +13,47 @@
   section { display:flex; flex-direction:column; min-width:0; min-height:0 }
   section+section { border-left:1px solid #38404b; background:#121519 }
   nav { background:#20252d; height:32px; gap:6px }
+  select { min-width:0; color:inherit; background:#20252d; font:inherit;
+           padding:5px; border:1px solid #495362; border-radius:5px }
   button { color:inherit; font:500 14px system-ui; background:none; border:0;
            padding:7px 12px; border-radius:5px; cursor:pointer }
   button:hover, button[aria-pressed=true] { background:#37414e }
-  #go { background:#8be4bd; color:#132d24; font-weight:650; margin-left:auto }
+  #go { margin-left:auto }
+  #run, #go:last-child { background:#8be4bd; color:#132d24; font-weight:650 }
   pre, textarea { flex:1; margin:0; padding:20px; overflow:auto; border:0;
     white-space:pre; font:14px/1.6 ui-monospace,monospace; tab-size:2; background:none }
   textarea { color:#f2f3f5; resize:none; outline-offset:-2px }
   pre { color:#b7c9db }
   pre.error { color:#ffb8a1 }
   footer { border-top:1px solid #38404b; justify-content:space-between; color:#bac3cf; font-size:13px }
+  #run[hidden], #console[hidden] { display:none }
+  #run:disabled { opacity:.45; cursor:default }
+  pre.console { color:#a3edcb }
   #reset { margin-left:auto }
   @media(max-width:760px) { main { grid-template-columns:1fr; grid-template-rows:1fr 1fr }
-    header, nav, footer { padding:8px 12px } pre,textarea { padding:12px } }
+    header, nav, footer { padding:8px 12px; gap:4px }
+    button { padding:6px 8px } #kind { display:none } pre,textarea { padding:12px } }
 </style>
-<header><strong>x2c</strong> Local translator <button id="go">Translate</button></header>
+<header><strong>x2c</strong> <span id="title">Local translator</span>
+  <button id="go">Translate</button><button id="run" hidden>Run</button>
+</header>
 <main>
   <section>
-    <nav><label for="source">examples/foreach.x</label><button id="reset">Reset</button></nav>
-    <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off">EXAMPLE_SOURCE</textarea>
+    <nav><select id="sample" aria-label="Example"></select><button id="reset">Reset</button></nav>
+    <textarea id="source" aria-label="x2c source" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
   </section>
   <section>
-    <nav><button id="c" aria-pressed="true">Generated C</button>
+    <nav><button id="console" hidden>Output</button>
+      <button id="c" aria-pressed="true">Generated C</button>
       <button id="h" aria-pressed="false">Header</button></nav>
     <pre id="output" tabindex="0"></pre>
   </section>
 </main>
-<footer><span id="status" role="status"></span><span>Memory64 / Offline / Translation only</span></footer>
+<footer><span id="status" role="status"></span><span id="kind">Memory64 / Offline / Translation only</span></footer>
 <script type="text/plain" id="binary">COMPILER_BYTES</script>
 <script type="text/plain" id="worker">
 COMPILER_LOADER
-onmessage = async ({data:{source, bytes}}) => {
+onmessage = async ({data:{input, source, bytes}}) => {
   const log = [];
   try {
     const print = line => log.push(line);
@@ -52,13 +62,13 @@ onmessage = async ({data:{source, bytes}}) => {
     m.ENV.X2C_HOME = '/x';
     m.FS.writeFile('/x2c', bytes);
     m.FS.chdir('/x');
-    m.FS.mkdirTree('examples');
-    const input = 'examples/foreach.x';
+    m.FS.mkdirTree(input.slice(0, input.lastIndexOf('/')));
     m.FS.writeFile(input, source);
     const rc = m.callMain(['translate', '-q', '-j', '1', '--out-dir', '/out', input]);
     if (rc) throw Error('Translation failed');
-    const read = ext => m.FS.readFile('/out/foreach.' + ext, {encoding:'utf8'});
-    postMessage({c:read('c'), h:read('h')});
+    const name = input.split('/').pop().slice(0, -2);
+    const read = ext => m.FS.readFile('/out/' + name + ext, {encoding:'utf8'});
+    postMessage({name, c:read('.c'), h:read('.h')});
   } catch (e) {
     postMessage({error:log.join('\n') || String(e)});
   }
@@ -66,54 +76,118 @@ onmessage = async ({data:{source, bytes}}) => {
 </script>
 <script>
 const get = id => document.getElementById(id);
-const editor = get('source'), run = get('go'), output = get('output');
+const canRun = CAN_EXECUTE;
+const editor = get('source'), go = get('go'), run = get('run'), output = get('output');
+const statusLine = get('status');
+const sample = get('sample'), sources = EXAMPLE_SOURCES, edits = {};
+for (const path of Object.keys(sources)) sample.add(new Option('examples/' + path, path));
+editor.value = sources[sample.value];
 const url = URL.createObjectURL(new Blob([get('worker').textContent], {type:'text/javascript'}));
 const encoded = get('binary').textContent;
 const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(encoded) :
   Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
-let tab = 'c', result = {}, active;
+let tab = 'c', result = {}, translator, runner, busy = false;
+if (canRun) {
+  document.title = 'x2c | Local playground';
+  get('title').textContent = 'Local playground';
+  get('kind').textContent = 'Memory64 / Clang + LLD / Local';
+  get('console').hidden = run.hidden = false;
+} else {
+  run.remove();
+  sample.replaceWith(document.createTextNode(sample.selectedOptions[0].text));
+}
+
 function show(ext) {
   tab = ext;
-  for (const key of ['c','h']) get(key).setAttribute('aria-pressed', String(tab === key));
-  output.classList.toggle('error', !!result.error);
-  output.textContent = result.error || result[tab] || '';
+  for (const key of ['c','h','console']) get(key).setAttribute('aria-pressed', String(tab === key));
+  const error = result.error || (tab === 'console' && result.runError);
+  output.className = error ? 'error' : tab === 'console' ? 'console' : '';
+  output.textContent = error || result[tab] || '';
+  output.scrollTop = 0;
+}
+function finish(message) {
+  busy = false;
+  go.textContent = 'Translate';
+  run.disabled = false;
+  statusLine.textContent = message;
+  show(tab);
 }
 function stop() {
-  active?.terminate();
-  active = null;
-  run.textContent = 'Translate';
+  translator?.terminate();
+  translator = null;
+  runner?.terminate();
+  runner = null;
+  finish('Stopped');
 }
-function translate() {
-  stop();
+function execute(start) {
+  show('console');
+  statusLine.textContent = 'Loading Clang...';
+  if (!runner) runner = new Worker('./execute.mjs', {type:'module'});
+  runner.onerror = e => {
+    result.runError = e.message || 'Unable to start the Clang worker. Open the local HTTP link.';
+    runner.terminate();
+    runner = null;
+    finish('Compiler unavailable');
+  };
+  runner.onmessage = ({data}) => {
+    if (data.stage) {
+      statusLine.textContent = data.stage + '...';
+      return;
+    }
+    if (data.error) {
+      result.runError = data.error;
+      finish('Run failed');
+      return;
+    }
+    result.console = data.diagnostics + data.output;
+    if (!result.console) result.console = '(no output)';
+    const ms = Math.round(performance.now() - start);
+    finish('Exit ' + data.code + ' / ' + ms + ' ms / ' + data.bytes.toLocaleString() + ' bytes');
+  };
+  runner.postMessage(result);
+}
+function translate(andRun) {
+  if (busy) stop();
   const source = editor.value, start = performance.now();
-  get('status').textContent = 'Translating...';
-  run.textContent = 'Stop';
+  busy = true;
+  statusLine.textContent = 'Translating...';
+  go.textContent = 'Stop';
+  run.disabled = true;
+  result = {};
+  show(andRun ? 'console' : 'c');
+  translator = new Worker(url, {type:'module'});
+  function translated(data) {
+    translator.terminate();
+    translator = null;
+    result = data;
+    if (data.error) return finish('Translation failed');
+    if (andRun) return execute(start);
+    finish('Translated in ' + Math.round(performance.now() - start) + ' ms');
+  }
+  translator.onmessage = e => translated(e.data);
+  translator.onerror = e => translated({error:e.message || 'The translator worker could not start.'});
+  translator.postMessage({input:'examples/' + sample.value, source, bytes});
+}
+for (const key of ['c','h','console']) get(key).onclick = () => show(key);
+function loadExample() {
+  editor.value = edits[sample.value] ?? sources[sample.value];
+  editor.scrollTop = 0;
+  translate(canRun);
+}
+sample.onchange = loadExample;
+get('reset').onclick = () => { delete edits[sample.value]; loadExample(); };
+editor.oninput = () => {
+  if (busy) stop();
+  edits[sample.value] = editor.value;
   result = {};
   show(tab);
-  function finish(data) {
-    stop();
-    result = data;
-    show(tab);
-    const ms = Math.round(performance.now() - start);
-    get('status').textContent = source !== editor.value ? 'Source changed. Translate again.' :
-      data.error ? 'Translation failed' : 'Translated in ' + ms + ' ms';
-  }
-  active = new Worker(url, {type:'module'});
-  active.onmessage = e => finish(e.data);
-  active.onerror = e => finish({error:e.message || 'The compiler worker could not start.'});
-  active.postMessage({source, bytes});
-}
-for (const key of ['c','h']) get(key).onclick = () => show(key);
-get('reset').onclick = () => { editor.value = editor.defaultValue; translate(); };
-editor.oninput = () => { get('status').textContent = 'Source changed. Translate again.'; };
+  statusLine.textContent = canRun ? 'Source changed. Run again.' : 'Source changed. Translate again.';
+};
 editor.onkeydown = e => {
-  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); translate(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); translate(canRun); }
 };
-run.onclick = () => {
-  if (!active) return translate();
-  stop();
-  get('status').textContent = 'Stopped';
-};
-translate();
+go.onclick = () => busy ? stop() : translate(false);
+run.onclick = () => translate(true);
+translate(canRun);
 </script>
 </html>
