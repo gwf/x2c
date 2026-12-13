@@ -151,12 +151,14 @@ static int _region_call(Walk &w, String callee, List arguments) {
   return 1;
 }
 
-/* Scope.move relinks the one allocation it is given, so a container keeps
-   its buffers in the region that allocated them; `move_to` moves them
-   all. */
-static int _moves_whole(Walk &w, String callee, Var value) =>
-  callee != "Scope_move" ||
-  _value_class(w, _expression_type(value)) != <container>;
+/* Scope.move relinks only the record. A packed array is a Block even
+   when the family supplies its own Var tag. Its buffers stay behind. */
+static int _moves_whole(Walk &w, String callee, Var value) {
+  if (callee != "Scope_move") return 1;
+  Type type = _expression_type(value);
+  return _value_class(w, type) != <container> &&
+         !w.c.sym.is_named_value_type(type, "Block");
+}
 
 // defers and restored places
 

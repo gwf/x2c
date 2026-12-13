@@ -75,7 +75,10 @@ The same principle applies when you promote a value to an ancestor pool with
 For an `Array`, `Map`, `Block`, or `Buffer`, use `move_to` to move the whole
 container. `Scope.move` moves only the allocation you give it. The buffers
 stay behind, so the checker still associates the container with its original
-region.
+region. This includes packed arrays such as `ArrayInt` and families you
+declare with `$array.of`. If `output` points to the caller's `Scope`, move
+the packed array and its storage with `values.block().move_to(output)`.
+Keep any borrowed elements alive separately.
 
 To return mutable storage, you normally move it into a caller's slot. The
 checker stops tracking the value there. If you move the value into a local
@@ -92,9 +95,14 @@ gets no exemption.
 
 Every region a function opens ends before the function's own storage. The
 address of a local can therefore be stored into another local, or into an
-object of a region the function opens, without a warning. A reference
-capture, `using &name`, moves the local into a cell of the active region, so
-the closure holds that cell, which the active region owns.
+object of a region the function opens, without a warning.
+
+A closure that captures a local with `using &name` shares a cell in the
+`Scope` active where you declared the local. Moving the `Func` with
+`Scope.move` leaves that cell in its original scope. The checker reports a
+return that would let the closure outlive the cell. A scalar captured by
+value moves with the closure. A reference parameter already aliases the
+caller's object. Keep that object alive for every call.
 
 A store into a place that an earlier `defer` in the same block writes
 back, as `with` does, is undone before the block ends and is not reported.
@@ -153,16 +161,14 @@ cover:
 - a release inside a branch, which leaves the region open for the
   statements after that branch.
 
-The checker can miss the backing storage of a typed collection when you
-use `Scope.move` on its handle. That call moves only one allocation.
-If `output` points to the caller's `Scope`, move a packed Array with
-`values.block().move_to(output)`. For a typed Map or Set, use
-`values.move_to(output)`. Keep any borrowed elements alive separately.
+The checker can miss the backing storage of a typed Map or Set when you
+use `Scope.move` on its handle. Use `values.move_to(output)` to move the
+whole collection into the caller's `Scope`. Keep any borrowed elements
+alive separately.
 
-Moving a closure with `Scope.move` leaves the cell for a reference capture
-such as `using &count` in its original region. The checker can miss that
-dependency. Keep the cell and all other borrowed captures alive for every
-call to the closure.
+If a closure captures several values, the checker can miss a borrowed
+value even when it tracks the shared cells. Keep all borrowed captures
+alive for every call to the closure.
 
 The checker can also miss a replacement of an `auto` local through a
 reference parameter. If you declare `auto T h = acquire();` and a helper

@@ -21,39 +21,41 @@ static Path example_data(String name) {
 
 static Map directory_count(Path root) {
   Map counts = {};
-  Channel files = auto Channel.new(4);
-  Channel results = auto Channel.new(4);
-  Array jobs = auto [];
-  int remaining_workers = 4;
+  auto {
+    Channel files = Channel.new(4);
+    Channel results = Channel.new(4);
+    Array jobs = [];
+    int remaining_workers = 4;
 
-  jobs.push(%!(void) => {
-    foreach (Path filename in root.walk().filter(Path.is_file))
-      files.send(filename);
-    files.close();
-    return <producer>;
-  });
-
-  for (int i = 0; i < remaining_workers; ++i)
     jobs.push(%!(void) => {
-      foreach (Path filename in files) {
-        Map part = word_count(filename);
-        results.send_owned(part);
-      }
-      return <worker>;
+      foreach (Path filename in root.walk().filter(Path.is_file))
+        files.send(filename);
+      files.close();
+      return <producer>;
     });
 
-  jobs.push(%!(void) => {
-    foreach (Map part in results) {
-      counts.merge_with(part, %!(int a, int b) => a + b);
-      part.cleanup();
-    }
-    return <consumer>;
-  });
+    for (int i = 0; i < remaining_workers; ++i)
+      jobs.push(%!(void) => {
+        foreach (Path filename in files) {
+          Map part = word_count(filename);
+          results.send_owned(part);
+        }
+        return <worker>;
+      });
 
-  Thread.run(jobs, %!(Var completed) using &remaining_workers => {
-    if (completed == <worker> && --remaining_workers == 0)
-      results.close();
-  });
+    jobs.push(%!(void) => {
+      foreach (Map part in results) {
+        counts.merge_with(part, %!(int a, int b) => a + b);
+        part.cleanup();
+      }
+      return <consumer>;
+    });
+
+    Thread.run(jobs, %!(Var completed) using &remaining_workers => {
+      if (completed == <worker> && --remaining_workers == 0)
+        results.close();
+    });
+  }
   return counts;
 }
 
