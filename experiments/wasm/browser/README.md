@@ -1,6 +1,8 @@
 # Run x2c programs in a browser
 
-For user-defined meta functions, use the [Wave 6 build](meta.md).
+For the opt-in site editor and stateful Lisp REPL, see [Wave 7](../wave7.md).
+For user-defined meta functions in a standalone playground, use the
+[Wave 6 build](meta.md).
 
 The playground translates one x2c source file, compiles the generated C,
 links a Memory64 executable and runs it. All four steps run in browser
@@ -67,7 +69,7 @@ a subset of SDK headers and the standalone Emscripten libraries.
 The original Wave 5 directory totaled 122,436,924 bytes, including 104,399,981
 bytes for the YoWASP files. No binaries are checked in.
 
-At run time [the editor](editor.html) starts a fresh x2c worker per
+At run time [the controller](editor.js) starts a fresh x2c worker per
 translation. A second [worker](execute.mjs) reuses the compiler resources
 across runs. It calls Clang's frontend with `wasm64-unknown-emscripten`
 and LLD with `-mwasm64`. This keeps the generated code compatible with

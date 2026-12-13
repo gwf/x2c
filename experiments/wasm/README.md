@@ -1,5 +1,11 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 7](wave7.md) adds an opt-in website editor, a stateful Lisp REPL,
+a [bootstrap experiment](bootstrap/README.md) and an
+[x2cui counter](ui/README.md). The bootstrap test rebuilds the compiler.
+The editor uses a separate translation worker with the project helper
+support from Wave 6.
+
 [Wave 6](browser/meta.md) builds project helpers during translation in a
 browser. A helper can ask the live compiler about the user's types. The
 browser runs both instances in one worker, with separate Wasm memories.

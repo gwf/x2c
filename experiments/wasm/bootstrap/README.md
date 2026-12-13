@@ -1,5 +1,54 @@
 # Can the Wasm compiler regenerate x2c?
 
+## Rebuild in a browser
+
+Follow the [local preview instructions](../wave7.md). Open
+`/bootstrap/` and click **Start rebuild**. The browser uses a separate
+worker, so Stop can interrupt the run. Use a desktop browser with
+Memory64, Wasm exception handling, Uint8Array base64 and hex conversion,
+and gzip decompression. The Chromium test used version 159.
+
+[Packaging](package.py) uses host Emscripten once to turn the checked-in
+C and headers into a seed and reusable JavaScript bindings. It supplies
+the source tree, include links, system libraries, file lists, reference
+outputs and the files Make normally stages. The page also loads the
+preview's YoWASP distribution and system headers.
+
+After that preparation, [the worker](cycle.mjs) runs two generations.
+The server only serves static files.
+
+1. The seed translates 81 runtime and 64 compiler units. The worker
+   compares the 290 generated C and header files to the checked-in
+   bootstrap. It adds 48 forwarding headers and four native files.
+2. Wasm Clang compiles 147 C files, including both native C inputs.
+   Wasm LLD links a new compiler with the supplied system archives.
+3. The worker instantiates that new compiler and repeats both steps.
+   It compares the two new Wasm modules directly and prints their hashes.
+
+On December 12, 2026, Chromium on macOS arm64 completed the first
+generation in 68.1 seconds and the second in 65.7 seconds. These are
+elapsed times from one loopback run. Both browser-built compilers
+measured 6,271,081 bytes and had the same SHA-256 digest.
+
+```text
+74d68070f434ad93dc39c1f98aa59d42005cb69ef3ad89ea7cf4e7dfc8b3e299
+```
+
+The browser compiler uses the same JavaScript bindings across generations.
+This tests the self-hosting source and C toolchain. It does not regenerate
+Emscripten, LLVM, the JavaScript bindings or system libraries. The seed
+has different compiler flags from the two browser-built modules.
+The procedure uses the ordinary compiler sources. The playground's
+private project-helper adaptations are separate.
+
+Clang writes the final object to stdout. The YoWASP virtual filesystem
+allocates and copies a file for each write, which made patching the
+large object for `linked-meta.c` expensive. A separate Node comparison
+produced the same 2,980,266 bytes by both routes. The worker yields
+between translation units to allow reclamation of previous instances.
+
+## Rebuild with host Emscripten
+
 Run from a checkout with Git, Make, Python 3, Node with Memory64, and
 Emscripten (`emcc` and `emar`). The probe uses a temporary build directory.
 
