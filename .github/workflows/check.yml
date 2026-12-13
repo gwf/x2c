@@ -21,6 +21,9 @@ on:
         description: Also probe Windows install routes (WSL2 check, MSYS2 build attempt)
         type: boolean
         default: false
+      wsl2_candidate:
+        description: Also check WSL2 and verify this staged candidate identity
+        type: string
 
 permissions:
   contents: read
@@ -90,32 +93,55 @@ jobs:
   # end to end with the install script, and a source build under the MSYS2
   # POSIX layer. Advisory only.
   wsl-install:
-    if: inputs.windows_spike
-    runs-on: windows-latest
+    if: inputs.windows_spike || inputs.wsl2_candidate != ''
+    runs-on: windows-2025
+    timeout-minutes: 30
     steps:
       # Ubuntu 22.04 ships clang 14, which rejects two generated static
       # initializers as non-constant; 24.04 ships clang 18, as the Linux
       # release job uses.
-      - uses: Vampire/setup-wsl@v3
+      - uses: Vampire/setup-wsl@4c48163d9f981914dd8caa0fc335fe19cca5bff4 # v7.2.0
         with:
           distribution: Ubuntu-24.04
+          wsl-version: '2'
+          use-cache: 'false'
           additional-packages: clang make python3 curl git ca-certificates
+      - name: Show the active WSL distribution and version
+        shell: pwsh
+        run: wsl.exe --list --verbose
       - name: Build from a Linux-filesystem clone and check the install script
         shell: wsl-bash {0}
-        # The WSL shell does not receive the step's env, so values are inlined.
+        env:
+          WSLENV: GITHUB_REPOSITORY/u:GITHUB_SHA/u
         run: |
-          set -eu
+          set -euo pipefail
+          uname -a
+          uname -sr | grep -qi '^Linux .*WSL2'
           mkdir -p /tmp/x2c-clang
           ln -sf "$(command -v clang)" /tmp/x2c-clang/cc
-          export PATH="/tmp/x2c-clang:$PATH"
-          git clone --quiet --depth 1 --branch "${{ github.ref_name }}" \
-            "https://github.com/${{ github.repository }}" "$HOME/x2c"
+          export PATH="/tmp/x2c-clang:$PATH" CC=clang
+          git init -q "$HOME/x2c"
           cd "$HOME/x2c"
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q --detach "$GITHUB_SHA"
+          git rev-parse HEAD
           mkdir -p debug
           make build-safe >debug/bootstrap.log 2>&1 || {
             tail -n 40 debug/bootstrap.log; exit 1; }
           tools/check-install-script.sh "$HOME/install-check"
           "$HOME/install-check/prefix/bin/x2c" env
+      - name: Install, reinstall and run the staged candidate
+        if: inputs.wsl2_candidate != ''
+        shell: wsl-bash {0}
+        env:
+          WSLENV: X2C_CANDIDATE/u
+          X2C_CANDIDATE: ${{ inputs.wsl2_candidate }}
+        run: |
+          set -euo pipefail
+          cd "$HOME/x2c"
+          export PATH="/tmp/x2c-clang:$PATH" CC=clang
+          python3 etc/release/verify-live.py \
+            --identity "$X2C_CANDIDATE" --destination staging
 
   msys2-build:
     if: inputs.windows_spike
