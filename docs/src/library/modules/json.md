@@ -69,14 +69,15 @@ Parses JSON text and returns the corresponding x2c value. Objects become
 name occurs more than once, the parser keeps the last value. For a number
 without a fraction or exponent, the parser uses the first `Var`
 representation that fits, trying `int`, `long`, then `unsigned long`. All
-other numbers become `double`s. JSON null becomes the all-zero `Var`, and
-true and false become `JsonBool`s.
+other numbers become `double`s. A decimal point is always a period,
+regardless of the caller's numeric locale. JSON null becomes the all-zero
+`Var`, and true and false become `JsonBool`s.
 
 **Raises:** `<malformed>` with `reason`, `offset`, `line`, and `column` details
 when `source` is not one JSON value surrounded only by whitespace, nests
 arrays and objects more than 512 deep or deeper than the stack allows, or
 contains a number too large for a `double`, an unpaired surrogate escape,
-or `\u0000`.
+or `\u0000`. Raises `<alloc-fail>` if creating the C numeric locale fails.
 
 Source: `lib/json.x`
 
@@ -142,13 +143,15 @@ Source: `lib/json.x`
 Returns `value` as compact JSON text. The encoder writes `Map` names in
 byte order. Names must be `String`s or `Symbol`s with distinct spellings.
 It writes a `Symbol` value as a string and a `List` as an array. For a
-`double`, it uses the fewest digits that read back to the same value. As in
-Python and JavaScript decoding, each maximal ill-formed UTF-8 subsequence
-in a string becomes U+FFFD.
+`double`, it uses the fewest digits that read back to the same value.
+A decimal point is always a period, regardless of the numeric locale.
+As in Python and JavaScript decoding, each maximal ill-formed UTF-8
+subsequence in a string becomes U+FFFD.
 
 **Raises:** `<bad-types>` for a value or name JSON cannot hold, `<bad-arg>`
 for a `String` and a `Symbol` name with the same spelling,
-`<conv-range>` for NaN or an infinity, or `<size-limit>` for nesting
+`<conv-range>` for NaN or an infinity, `<alloc-fail>` if the C numeric
+locale cannot be created, or `<size-limit>` for nesting
 deeper than 512 levels or than the stack allows.
 
 Source: `lib/json.x`
