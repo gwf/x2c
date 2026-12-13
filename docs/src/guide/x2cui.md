@@ -560,8 +560,6 @@ C type. `(eval form)` is evaluated on every frame, `(bind name)` keeps the
 value a component edits in a global, and `(on-click form)` runs after the
 frame when the component reports its event. The package README lists the
 components and the functions `ViewLisp.install` binds.
-`packages/x2cui/examples/live.x` reads Lisp forms from the terminal while
-its window runs.
 
 ### Messages and cards
 
@@ -575,16 +573,19 @@ An event handler can select another child with `(go 'name)`.
 
 ### Edit a live View
 
-The [builder in x2c-ux](https://github.com/gwf/x2c-ux/tree/main/builder) edits the same Lisp tree
-that a View loads. Select a component on the canvas, drag to reorder it
-within the flow layout, or use the inspector to edit its options. Switch
-to Run mode to exercise its handlers. Save the document and load it in
-your application with `view.load(text)`.
+From the root of an x2c checkout, run `make -C packages/x2cui run-lisp`.
+This builds `packages/x2cui/examples/live.x` and draws the counter off screen.
+The program clicks **Add one** twice, prints `Clicked 2 times.`, and saves
+`packages/x2cui/builds/live.png`.
 
-In the x2c-ux `builder/` directory, run `make check` to exercise the editor off
-screen. To use native handlers, build `make builds/builder-native`, then
-run `builds/builder-native --handlers handlers.x FILE`. Public functions
-in the loaded module are available by name to the document.
+Run `packages/x2cui/builds/live` to open the same counter in a window.
+Enter these forms in the terminal, one per line, to change the heading
+and set the count to 40 while the window is open.
+
+```lisp
+(def ui (ui-replace ui 'title '(heading ((id title)) "Renamed" 2)))
+(def clicks 40)
+```
 
 ## Limits
 

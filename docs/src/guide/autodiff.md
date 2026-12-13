@@ -16,10 +16,9 @@ use ordinary x2c macros, protocols, decorators, and runtime code. The
 compiler has no built-in support for differentiation. The package in
 `packages/autodiff` has no native dependency.
 
-The runtime unit, `autodiff.x`, includes `autodiff-macros.x`. A single
-`import "autodiff";` therefore gives you both the macros and the runtime
-tape. You can also include the macro module directly by path. The examples
-below use its short name. The
+Use `import "autodiff";` for the macros in the first four examples.
+To use the runtime tape, import its types with
+`import "autodiff" with AdTape, AdNode;`. The
 package's [README](https://github.com/gwf/x2c/blob/main/packages/autodiff/README.md)
 lists its files and checks.
 For other specialized capabilities, see [Advanced Topics](../library/advanced-topics.md).
@@ -30,10 +29,10 @@ Declare a struct with `value` and `tangent` fields and let `$ad.dual`
 generate its arithmetic. The scalar type and the primitives it lifts are
 holes, so the same family nests:
 
-<!-- ignore: the macros need the autodiff package source path. -->
+<!-- ignore: an import needs the built autodiff package archive. -->
 ```x2c,ignore
-~#include <math.h>
-#include "autodiff-macros.x"
+#include <math.h>
+import "autodiff";
 
 typedef struct Dual { double value; double tangent; } Dual;
 typedef struct Dual2 { Dual value; Dual tangent; } Dual2;
@@ -80,10 +79,10 @@ tangent. The function returns the directional derivative.
 
 <div class="reading-wide">
 
-<!-- ignore: the macros need the autodiff package source path. -->
+<!-- ignore: an import needs the built autodiff package archive. -->
 ```x2c,ignore
-~#include <math.h>
-#include "autodiff-macros.x"
+#include <math.h>
+import "autodiff";
 
 $ad.forward()
 static double scale(double a, int k) => a * (double) k;
@@ -129,14 +128,13 @@ tangent against zero before multiplying, so an infinite partial such as
 `$ad.reverse()` emits `NAME_grad`. The original parameters are followed by
 one `double *` output per `double` parameter, in parameter order. The
 function returns the primal value and writes its partials to those outputs.
-The unit must include `typed-array.x` because the generated function records
-a tape on an `ArrayDbl`.
+The generated function records a tape on an `ArrayDbl`. The package
+already includes `typed-array.x`.
 
-<!-- ignore: the macros need the autodiff package source path. -->
+<!-- ignore: an import needs the built autodiff package archive. -->
 ```x2c,ignore
-~#include "typed-array.x"
-~#include <math.h>
-#include "autodiff-macros.x"
+#include <math.h>
+import "autodiff";
 
 $ad.reverse()
 static double model(double x, double y, int n) {
@@ -205,11 +203,10 @@ the number of iterations, at one snapshot per `K` iterations. The replay
 preserves `break` and `continue`. A checkpointed loop cannot contain
 `return`.
 
-<!-- ignore: the macros need the autodiff package source path. -->
+<!-- ignore: an import needs the built autodiff package archive. -->
 ```x2c,ignore
-~#include "typed-array.x"
-~#include <math.h>
-#include "autodiff-macros.x"
+#include <math.h>
+import "autodiff";
 
 $ad.checkpoint(64)
 static double relax(double x, double y, int steps) {
