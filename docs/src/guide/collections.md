@@ -1144,7 +1144,9 @@ A set stores each key once. `insert(key)` and `del(key)` report whether
 membership changed. `a.unite(b)` adds the members of `b` to `a`.
 `a.intersect(b)` and `a.difference(b)` return new sets.
 `a.is_subset(b)` checks whether every key in `a` also appears in `b`.
-Native record keys supply `hash` and `equal` methods.
+Native record keys supply `hash` and `equal` methods. If you
+[derive these methods](deriving-records.md#record-keys), request both in
+one `$derive` call.
 
 For generated maps and sets, the default comparison matches `float` and
 `double` keys if they compare equal numerically or have the same `Var`
@@ -1241,7 +1243,7 @@ Packed `Array`s cross a `Context` or `Thread` boundary like other values;
 [Contexts and Threads](contexts-and-threads.md#use-a-context-for-bounded-work)
 gives the export rules.
 
-Compound update is native as well. `values[i] += 1`, `values[i] <<= 2`, and
+With native operands, `values[i] += 1`, `values[i] <<= 2`, and
 `values[i]++` compute as C does for the element type and compile to the one
 instruction the operator names. The element promotes, overflow wraps, a
 narrow element truncates a result too wide for it, and a signed right shift
@@ -1250,7 +1252,12 @@ into something you can catch: integer `/= 0` and `%= 0` raise `<div-zero>`,
 a shift count outside the promoted width (`int`, or `long` for `ArrayLong`)
 raises `<bad-shift>`, and `%` or a bitwise operator on a float element
 raises `<bad-types>`. Each raises before storing, so a failed update leaves
-the element as it was. These are the rules a `Var` update follows.
+the element as it was.
+
+With a `Var` right operand, a numeric element follows the same rules as a
+scalar of its type. For example, if `factor` is a `Var` holding `1.5`,
+`values[i] *= factor` changes an `int` element from `12` to `18`. The
+conversion to `int` applies to the product.
 
 An `ArrayChar` *store* loop has an extra cost: it cannot keep the element base
 in a register, because a byte store may alias any object, including that base.
@@ -1433,11 +1440,13 @@ label=x2c
 
 These types adopt `protocol Var`, so their `getindex`, `setindex`,
 `updateindex`, and `postfixindex` members also provide bracket reads, writes,
-compound updates, and numeric postfix updates. The numeric families update
-with native arithmetic, and so does `MapStringInt`'s `int` value. For
-`MapStringString`, `<+>` concatenates, and both postfix operators raise
+compound updates, and numeric postfix updates. Numeric values use native
+arithmetic with native operands. A `Var` right operand follows the same
+rules as for a packed `Array`. For `MapStringString`, `<+>` concatenates,
+and both postfix operators raise
 `<bad-op>`. In all four families `<+>` initializes an absent key from the
-right-hand side, and every other update requires an existing one.
+right-hand side, and every other update requires an existing one. If a
+numeric `+=` cannot convert the initial value, the key stays absent.
 
 Packed `Map`s cross a `Context` or `Thread` boundary under the same
 [export rules](contexts-and-threads.md#use-a-context-for-bounded-work).

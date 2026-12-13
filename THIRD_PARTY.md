@@ -19,9 +19,9 @@ Dependency terms are governed by
 [`packages/LICENSE-POLICY.md`](packages/LICENSE-POLICY.md) and each
 package's README.
 
-The torch package's Linux native bundle includes the unmodified libgomp
-OpenMP runtime from the pinned libtorch distribution, under GPL-3.0 with
-the GCC Runtime Library Exception 3.1. Its macOS bundle includes libomp
+The torch package's Linux native bundle links to the host's GNU OpenMP
+runtime, `libgomp.so.1`, under GPL-3.0 with the GCC Runtime Library
+Exception 3.1. Its macOS bundle includes libomp
 under the LLVM OpenMP license. Those texts and PyTorch's notices are in
 [`packages/torch/LICENSES/`](packages/torch/LICENSES/), and
 [`packages/torch/PROFILE.md`](packages/torch/PROFILE.md) records their

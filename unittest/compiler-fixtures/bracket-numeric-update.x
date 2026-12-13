@@ -56,5 +56,32 @@ int main(void) {
   unsigned custom = adjusted[0] *= factor;
   counts[0] = ~0u;
   printf("%u %u %u\n", scaled, custom, counts[0] >>= 31);
+  Var multiplier = 1.5, limit = 32768.0;
+  Array fractions = [0.5, -1.25];
+  Map factors = {"scale": 1.5};
+  auto ArrayInt packed = ArrayInt.new();
+  packed.push(12);
+  counts[0] = 12;
+  printf("%d %d %d %u\n", numbers[1] *= multiplier,
+         names["a"] *= factors["scale"], packed[0] /= fractions[0],
+         counts[0] *= multiplier);
+  printf("%d %u\n", numbers.updateindex(1, <*>, multiplier),
+         adjusted[0] *= multiplier);
+
+  order = hashes = comparisons = 0;
+  result = (order = order * 10 + 1, scores)[(order = order * 10 + 2, 7)]
+    += (order = order * 10 + 3, fractions[1]);
+  printf("%d %d %d %d\n", result, order, hashes, comparisons);
+
+  // The operand alone exceeds short's range. The sum can still fit.
+  caught = 0;
+  try scores[7] += limit;
+  catch %(conv-range *): caught++;
+  try scores[8] += limit;
+  catch %(conv-range *): caught++;
+  printf("%d %d %d\n", caught, scores[7], scores.contains(8));
+  first = scores[8] += fractions[1];
+  second = scores[8] += limit;
+  printf("%d %d\n", first, second);
   return 0;
 }

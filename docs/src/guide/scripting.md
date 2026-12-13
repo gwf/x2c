@@ -23,7 +23,7 @@ in order as the program:
 
 ```x2c
 #!/usr/bin/env -S x2c script
-String branch = %(git rev-parse --abbrev-ref HEAD).job().output();
+String branch = %(git rev-parse --abbrev-ref HEAD).job().output().strip();
 foreach (String file in %(git diff --name-only).job().lines())
   printf("%s: %s\n", branch, file);
 ```

@@ -36,12 +36,17 @@ x2c build --output fit-line fit-line.x
 
 Platforms: macOS arm64 (CPU and MPS) and Linux x86_64 (CPU).
 
-The bundle contains `libtorch`, `libtorch_cpu`, `libc10`, and the OpenMP
-runtime, plus the shim compiled into the package archive, so a consumer needs
-no libtorch download and no C++ compiler. A program built against it loads
-those shared libraries from the installed package at run time.
+The bundle contains `libtorch`, `libtorch_cpu`, `libc10`, and the compiled
+shim. A program loads those shared libraries from the installed package.
+Using the bundle requires neither a separate libtorch download nor a C++
+compiler.
 
-From a checkout, prepare the package and run its examples:
+The macOS bundle includes its OpenMP runtime. On Linux, install the system
+GNU OpenMP runtime (`libgomp.so.1`) on each machine that builds or runs the
+program. Ubuntu and Debian provide it in `libgomp1`.
+
+For a checkout build, install `patchelf` on Linux to select the system
+runtime. Then prepare the package and run its examples.
 
 ```sh
 make -C packages/torch prepare build test run

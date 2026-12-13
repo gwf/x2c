@@ -12,8 +12,9 @@ commands, and packages since the previous release.
    using `x2c remove NAME`, including source packages such as `autodiff`.
    The 0.16.3 updater can leave their compiled archives behind.
 2. [Update the compiler](../guide/installation.md#install-a-release)
-   before installing packages by name. The release index supplies native
-   bundles for the new compiler. Rebuild local packages and C consumers
+   before installing packages by name. If 0.16.3 suggests `--force` for an
+   incompatible bundle, upgrade the compiler instead. The release index
+   supplies bundles for the new compiler. Rebuild local packages and C consumers
    with the matching headers and runtime. The layout of
    `X2CChannelMonitor` changed.
 3. In each project, remove the old native `bundle` rows from `x2c.lock`.
@@ -28,11 +29,15 @@ commands, and packages since the previous release.
    If your application links `libcurl` directly or through another package,
    rebuild it with the new bundle. The executable contains a static copy of
    OpenSSL. Its default directories no longer point to the build machine.
+   On Linux x86_64, the [torch bundle](../guide/torch.md) now uses the
+   system's `libgomp.so.1`. Install `libgomp1` on Ubuntu or Debian wherever
+   you build or run a torch program.
 4. Review [region diagnostics](../guide/regions.md) in existing code.
    Rename identifiers consisting of two underscores followed by digits,
    such as `__1`. This includes locals, parameters and members as well
    as file-scope names. Names such as `_1` remain reserved.
-5. For values with a registered exporter, pass the value directly to
+5. Pass `Map`, `Array`, `Block`, `Bytes`, `Buffer` and values with a
+   registered exporter directly to
    [`send_owned`](../guide/channels.md#borrow-or-hand-off-storage).
    The channel creates a transport scope. Preparing another one as in
    0.16.3 can leave that scope alive. Raw pointers and custom allocations
@@ -53,15 +58,20 @@ grouped hash tables need the vector header for table lookups.
 
 - Compound assignments to numeric typed arrays and maps keep the right
   operand's numeric type through the arithmetic. For example, multiplying
-  an `int` entry of `100` by `1.5` now stores `150`.
+  an `int` entry of `100` by `1.5` now stores `150`, including when
+  a `Var` holds the multiplier.
 - Libraries can declare region effects across translation units.
   `--strict-regions` makes lifetime findings errors.
   `Scope.open_arena()` opens a slab-backed region.
 - [Typed collection generators](../guide/collections.md) build arrays,
   maps and sets. [`$derive`](../guide/deriving-records.md) adds
   `<hash>`, `<compare>`, `<var>`, `<export>` and `defaults:`. It now
-  rejects unknown operation names. `$ffi.handle` wraps a native resource
-  with cleanup. Rewrite rules can match statements and operators.
+  rejects unknown operation names. For record keys, derive hashing and
+  equality in one call, as in `$derive(R, <hash>, <equal>)`. Separate
+  calls can give equal records different hashes. Include `<compare>`
+  in the same call if you need ordering.
+- `$ffi.handle` wraps a native resource with cleanup. Rewrite rules can
+  match statements and operators.
 - [Channels](../guide/channels.md) add `try_send`, `try_receive` and
   `Channel.select`. [Tasks](../guide/contexts-and-threads.md) can call
   `Task.sleep` and `Task.yield`. The [HTTP server](../guide/networking.md)

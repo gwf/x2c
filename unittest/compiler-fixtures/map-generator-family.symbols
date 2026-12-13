@@ -16,6 +16,7 @@
 ( ProbeMapShortLong_free_table ) ==> (( func (( ProbeMapShortLong ))) void )
 ( ProbeMapShortLong_full_hashes ) ==> (( func (( ProbeMapShortLong ))) * unsigned )
 ( ProbeMapShortLong_get ) ==> (( func (( ProbeMapShortLong ) ( short ))) long )
+( ProbeMapShortLong_get_or_initialize ) ==> (( func (( ProbeMapShortLong ) ( * short )           ( * long ) ( * int ) ( * Var ) ( * ( func (( Var ))) long )))   * ( __attribute__((always_inline))) long )
 ( ProbeMapShortLong_get_or_insert ) ==> (( func (( ProbeMapShortLong ) ( * short ) ( * long ) ( * int ))) * long )
 ( ProbeMapShortLong_getdefault ) ==> (( func (( ProbeMapShortLong ) ( short ) ( long ))) long )
 ( ProbeMapShortLong_getindex ) ==> (( func (( ProbeMapShortLong ) ( short ))) long )

@@ -18,14 +18,20 @@ rpath into the prepared prefix, so it depends on that prefix at run time.
 Python code and are not available here; x2c runs a TorchScript model but
 cannot produce one.
 
-A released compiler installs the package's bundle, which exists for macOS
-arm64 and Linux x86_64:
+The release bundle supports macOS arm64 and Linux x86_64. On Linux, install
+the GNU OpenMP runtime (`libgomp.so.1`) on each machine that builds or runs
+the program. On Ubuntu and Debian the package is `libgomp1`. The macOS
+bundle includes its OpenMP runtime.
+
+Install the bundle with the released compiler.
 
 ```sh
 x2c install torch
 ```
 
-From a checkout:
+For a checkout build, install `patchelf` on Linux. The preparation step
+uses it to select the host's OpenMP runtime. Then run the package tests
+and examples.
 
 ```sh
 make -C packages/torch prepare build test run

@@ -161,6 +161,16 @@ cover:
 - a release inside a branch, which leaves the region open for the
   statements after that branch.
 
+Even with `--strict-regions`, the checker can miss a store through an
+output parameter. Suppose a helper allocates an `Array` inside the caller's
+`auto` block and assigns it to an outer local through `Array *out`. The
+`Array` expires when the block ends. Allocate it in a scope that covers
+every use.
+
+The checker can also miss uses of borrowed `catch` details after the arm
+ends. To keep a copy, call [`Error.snapshot`](exceptions.md#catching-by-cause)
+inside the arm.
+
 The checker can miss the backing storage of a typed Map or Set when you
 use `Scope.move` on its handle. Use `values.move_to(output)` to move the
 whole collection into the caller's `Scope`. Keep any borrowed elements

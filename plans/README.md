@@ -18,7 +18,7 @@ forbid a different design or a new workload-supported investigation.
 ## Current work
 
 The [0.17.0 mitigation plan](0.17.0-mitigation.md) tracks the three
-pre-publication reviews, verification and outstanding decisions.
+initial reviews, two follow-up reviews, verification and deferrals.
 
 The [release and development history](HISTORY.md#016-releases-and-subsequent-development)
 records the published 0.16 series, installed-package evidence, and completed

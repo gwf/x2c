@@ -32,7 +32,7 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = Linux ]; then
             sudo apt-get update
-            sudo apt-get install -y clang make
+            sudo apt-get install -y clang make ${{ runner.arch == 'X64' && 'libgomp1' || '' }}
           fi
       - name: Verify installed commands and package programs
         env:
