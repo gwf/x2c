@@ -1149,6 +1149,12 @@ as generated arrays. Two statically typed containers compare by content.
 Boxed containers from these new families compare and hash by identity, so
 a boxed handle remains a valid Map key when its contents change.
 
+With `$set.of(Names, String, box: 1);`, assigning a `Var` to `Names` uses
+`.names_payload()`. A different tag gives you NULL, which indicates an
+absent set. The explicit reader `.names()` raises `<no-convert>` for a
+different tag. An empty `Names.new()` tests false but has storage and
+accepts new members.
+
 ### Packed typed Arrays
 
 `typed-array.x` declares seven `Array`s whose elements use a concrete field

@@ -7,6 +7,31 @@ $set.of(IntSet, int);
 $set.of(TextSet, String, tag: <textset>);
 $set.of(FloatSet, float);
 
+static void set_readers_distinguish_empty_from_absent(void) {
+  $test.scoped();
+  auto TextSet empty = TextSet.new();
+  Var boxed = empty;
+  TextSet copy = boxed;
+  EXPECT_FALSE(copy.truth());
+  EXPECT_NOT_NULL(copy);
+  EXPECT_PTR_EQ(copy, empty);
+  EXPECT_PTR_EQ(boxed.textset(), empty);
+  copy.insert("first");
+  EXPECT_TRUE("first" in empty);
+
+  Var other = [];
+  TextSet absent = other;
+  EXPECT_NULL(absent);
+  EXPECT_NULL(other.textset_payload());
+  Var missing = void;
+  absent = missing;
+  EXPECT_NULL(absent);
+  int caught = 0;
+  try other.textset();
+  catch %(no-convert (source array) (target "TextSet")): caught++;
+  EXPECT_INT_EQ(caught, 1);
+}
+
 static void set_float_keys_preserve_nan_identity(void) {
   auto FloatSet values = FloatSet.new();
   float a = __builtin_nanf("1"), b = __builtin_nanf("2");
@@ -69,6 +94,7 @@ static void set_storage_and_ownership(void) {
 }
 
 void set_suite(void) {
+  $test.run(set_readers_distinguish_empty_from_absent);
   $test.run(set_float_keys_preserve_nan_identity);
   $test.run(set_storage_and_ownership);
 }

@@ -130,9 +130,19 @@ payload readers, `Var.integer`, `Var.floating`, and the wide `*_value`
 readers, are silent low-level decoders that return zero for a tag they do
 not handle.
 
-When you assign a `Var` to a `List`, `Map`, `Array`, `Symbol`, or a type
-with a declared `protocol Var(T)` conversion, the compiler selects that
-type's exact reader. If the tag does not match, you get NULL.
+When you assign a `Var` to a `List`, `Map`, or `Array`, a mismatched tag
+gives you NULL. A `Symbol` destination receives zero on a mismatch.
+
+For a custom type that adopts `protocol Var(T)`, the compiler uses its
+`_payload` reader for assignment when one is available. Otherwise it uses
+the declared reverse converter. The reader determines which tags it accepts.
+
+For a boxed `$ffi.handle` or `$set.of` type, assignment returns NULL on a
+tag mismatch. Calling the explicit reader raises `<no-convert>` for the
+same mismatch. For example, a boxed handle named `Parser` has the readers
+`.parser_payload()` and `.parser()`. An allocated handle can still wrap a
+null native pointer. A [derived record](deriving-records.md#boxing-a-record)
+has no null value, so both forms raise `<no-convert>` for a mismatched tag.
 
 For a `class` or `typedef` alias, the compiler selects the nearest ancestor
 that has a reader. For `struct T` or `union T`, it uses the reader of the

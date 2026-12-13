@@ -155,16 +155,24 @@ without making the runtime depend on a database.
 
 ## Boxing a record
 
-Derivation adopts `Var` when you request `<var>`. To choose a different
-runtime tag or unboxing policy, derive the other methods and define the
-`Var` conversion explicitly:
+Derivation adopts `Var` when you request `<var>`. For a record named
+`Reading`, both `Reading copy = boxed;` and `boxed.reading()` check the
+tag before copying the record. Both raise `<no-convert>` if the tag does
+not match. A record whose fields are all zero is still a valid record.
+
+To choose a different runtime tag or unboxing policy, derive the other
+methods and define the `Var` conversion explicitly.
 
 ```x2c
 ~#include "derive.x"
 ~typedef struct Reading { int count; String label; } Reading;
 ~$derive(Reading, <map>, <equal>, <repr>);
 Var Reading.var(Reading value) => Var.new(<reading>, value.to_map());
-Reading Var.reading(Var value) => Reading.from_map((Map) value.pointer());
+Reading Var.reading(Var value) {
+  if (value is not <reading>)
+    raise %(no-convert (source $(value.tag())) (target "Reading"));
+  return Reading.from_map((Map) value.pointer());
+}
 protocol Var(Reading);
 ~int main(void) {
 ~Reading value = { 3, "ok" };

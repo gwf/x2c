@@ -32,8 +32,10 @@ meta List _derive_methods(
   if (keyed) methods.push(hash(type));
   if (<compare> in kinds) methods.push(compare(type, keyed));
   if (<export> in kinds) methods.push(export_value(type));
-  if (<var> in kinds)
-    methods.push(box(type, x2c_ident(type.car().str().lower())));
+  if (<var> in kinds) {
+    String name = type.car().str();
+    methods.push(box(type, x2c_ident(name.lower()), name));
+  }
   return methods.list_free();
 }
 
@@ -458,10 +460,15 @@ static macro Unit $derive.export(Type $type) {
   }
 }
 
-static macro Unit $derive.box(Type $type, Name $unbox) {
+static macro Unit $derive.box(Type $type, Name $unbox, Literal $owner) {
   Var $type.var($type value) =>
     Var.box_record($var.tag($type), &value, sizeof($type));
-  $type Var.$unbox(Var value) => *(($type *) value.pointer());
+  $type Var.$unbox(Var value) {
+    Symbol source = value.tag();
+    if (source != $var.tag($type))
+      raise %(no-convert (source $source) (target $($owner)));
+    return *(($type *) value.pointer());
+  }
   protocol Var($type);
 }
 

@@ -14,17 +14,23 @@
 
 #pragma once
 
-module {
-  "generics.x",
-  "grouped.x",
-  "set.x",
-}
 #include "error-macros.x"
 #include "common.x"
 #include "iter.x"
 #include "group-match.h"
 #include "meta.x"
 #include "integer-ops.x"
+
+meta static List _set_payload_name(Type type) =>
+  x2c_ident("Var_" + type.car().str().lower() + "_payload");
+
+meta static List _set_owner(Type type) => $!( $(type.car().str()) );
+
+module {
+  "generics.x",
+  "grouped.x",
+  "set.x",
+}
 
 /** Mutable hash table whose record and backing Blocks share one owner.
     `Map.scope` lazily creates a separate scope for explicitly owned contents.
