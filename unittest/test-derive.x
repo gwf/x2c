@@ -228,6 +228,16 @@ static void derived_defaults_and_streamed_json(void) {
   Map readings = {};
   readings[minus] = 9;
   EXPECT_INT_EQ(readings[plus].int(), 9);
+
+  DerivedReading nan = {"mm", 0.0 / 0.0};
+  EXPECT_TRUE(nan.equal(nan));
+  EXPECT_INT_EQ(nan.compare(nan), 0);
+  readings[nan] = 1;
+  readings[nan] = 2;
+  EXPECT_INT_EQ(readings.len(), 2);
+  EXPECT_INT_EQ(readings[nan].int(), 2);
+  DeriveOptions plain = {.scale = nan.value};
+  EXPECT_FALSE(plain.equal(plain));
 }
 
 static void derived_boxes_follow_export_destination(void) {

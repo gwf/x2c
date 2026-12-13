@@ -357,6 +357,7 @@ static void typed_array_common_capabilities_keep_null_and_float_order(void) {
   EXPECT_INT_EQ(positive_zero.compare(negative_zero),
                 Var.compare(0.0f, -0.0f));
   ArrayDbl nan = [0.0 / 0.0], infinity = [1.0 / 0.0];
+  EXPECT_FALSE(nan.equal(nan.copy()));
   EXPECT_INT_EQ(nan.compare(infinity),
                 Var.compare(0.0 / 0.0, 1.0 / 0.0));
 }

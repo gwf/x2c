@@ -516,6 +516,8 @@ static void typed_map_common_capabilities_cover_every_family(void) {
   EXPECT_INT_EQ(string_int_map["alpha"].integer(), 1);
 }
 
+$map.of(DoubleCounts, double, int, box: 1);
+
 static void typed_map_common_capabilities_keep_null_and_float_order(void) {
   $test.scoped();
   MapIntInt missing = NULL, empty = MapIntInt.new();
@@ -535,6 +537,20 @@ static void typed_map_common_capabilities_keep_null_and_float_order(void) {
   MapLongDouble infinity = {1L: 1.0 / 0.0};
   EXPECT_INT_EQ(nan.compare(infinity),
                 Var.compare(0.0 / 0.0, 1.0 / 0.0));
+  EXPECT_FALSE(nan.equal(nan.copy()));
+
+  DoubleCounts counts = DoubleCounts.new();
+  double key = 0.0 / 0.0;
+  counts[key] = 1;
+  counts[key] = 2;
+  counts[0.0] = 3;
+  counts[-0.0] = 4;
+  EXPECT_INT_EQ(counts.len(), 2);
+  EXPECT_INT_EQ(counts[key], 2);
+  EXPECT_INT_EQ(counts[0.0], 4);
+  DoubleCounts copy = counts.copy();
+  EXPECT_TRUE(copy.equal(counts));
+  EXPECT_INT_EQ(copy.compare(counts), 0);
 }
 
 /* A generated family iterates the same three ways the Var Map does, and a

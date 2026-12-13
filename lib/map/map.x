@@ -313,6 +313,8 @@ meta Code _map_binary(
 meta Code _map_equal_ptr(Type type, String custom, int key, Code a, Code b) {
   if (key && !custom && type.is_named("Var"))
     return $!(x2c_typed_map_equal_keys($a[0], $b[0]));
+  if (key && !custom && _container_kind(type) == <float>)
+    return $!($a[0] == $b[0] || Var.same($a[0], $b[0]));
   if (key && !custom && (type.is_named("Array") || type.is_named("Map")))
     return $!((void *) $a[0] == (void *) $b[0]);
   return _map_binary(type, custom, "equal", $!($a[0]), $!($b[0]));

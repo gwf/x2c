@@ -186,6 +186,8 @@ meta List _derive_equal(Type type, List a, List b, int keyed) {
       e = $!( (void *) $a.$f == (void *) $b.$f );
     else if (keyed && member_type.is_named("Var"))
       e = $!( x2c_derive_key_equal($a.$f, $b.$f) );
+    else if (keyed && _container_kind(member_type) == <float>)
+      e = $!( $a.$f == $b.$f || Var.same($a.$f, $b.$f) );
     else switch ((Symbol) field.caddr()) {
       case <struct>: case <string>: e = $!( $a.$f.equal($b.$f) ); break;
       case <value>: e = $!( ((Var) $a.$f).equal((Var) $b.$f) ); break;
