@@ -12,6 +12,7 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
   const requests = [];
+  const toolRequests = () => requests.filter(url => /\/clang\/|\/sysroot\.gz$/.test(url)).length;
   page.on("request", request => {
     if (/compiler\.wasm|translate\.mjs|interfaces\.gz|sysroot\.gz|\/clang\/|\/try\/ui\//.test(request.url()))
       requests.push(request.url());
@@ -31,7 +32,13 @@ try {
     options.map(option => [option.value, option.dataset.id]));
   assert.ok(items.some(([, id]) => id === "magic/fields"));
   assert.deepEqual(requests, []);
+  const initial = await source.inputValue();
+  await source.fill('int main(void) { List a = %(1 2); return 0; }');
   await action("go", /^Generated C/);
+  assert.equal(toolRequests(), 0);
+  await source.fill(initial);
+  await action("go", /^Generated C/);
+  assert.ok(toolRequests() > 0);
   assert.ok(requests.some(url => url.endsWith("/try/interfaces.gz")));
   await action("compile", /^Ready to run.*Reused C/);
   await action("run", /^Exit 0.*Reused executable/);
@@ -51,11 +58,14 @@ try {
   await source.fill(globals);
   await action("run", /^Exit 0.*Built helper/);
   assert.equal(await output.textContent(), read(fixture + ".stdout"));
+  const afterBuild = toolRequests();
   await action("go", /^Generated C.*Reused helper/);
+  assert.equal(toolRequests(), afterBuild);
   await action("run", /^Exit 0.*Reused C/);
   assert.equal(await output.textContent(), read(fixture + ".stdout"));
   await source.fill(globals.replace("mg_counter = 10", "mg_counter = 20"));
   await action("run", /^Exit 0.*Built helper/);
+  assert.ok(toolRequests() > afterBuild);
   assert.equal(await output.textContent(), "3.25 21 22 23 3.25 21 7\n");
   console.log("Fresh meta globals and same-length helper edits passed");
 
@@ -95,10 +105,13 @@ try {
       .replace("clicks++;", '{ clicks += 7; printf("Count %d\\n", clicks); }'));
     const downloads = () => requests.filter(url => url.endsWith("/ui/helper.gz")).length;
     assert.equal(downloads(), 0);
+    const beforeTranslate = toolRequests();
     await action("go", /^Generated C.*Packaged helper.*Compiler queries [1-9]/);
+    assert.equal(toolRequests(), beforeTranslate);
     assert.equal(downloads(), 1);
     assert.match(await output.textContent(), /Browser counter/);
     await action("compile", /^Ready to run.*Reused C/);
+    assert.ok(toolRequests() > beforeTranslate);
     assert.equal(await page.locator("iframe").count(), 0);
     assert.ok(await save.isEnabled());
     const canvas = page.frameLocator("#screen iframe").locator("canvas");

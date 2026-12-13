@@ -8,12 +8,13 @@ import {gzipSync} from 'node:zlib';
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 
 export async function packageInterfaces(site, ui = false) {
-  const {openCompiler} = await import(pathToFileURL(join(site, 'translate.mjs')));
+  const {loadCompiler} = await import(pathToFileURL(join(site, 'translate.mjs')));
   const bytes = readFileSync(join(site, 'compiler.wasm'));
   const files = {};
 
   async function collect(dir, inputs, host) {
-    const {m, options} = await openCompiler({bytes, ui, host}, console.error);
+    const open = await loadCompiler({bytes, ui, host}, console.error);
+    const {m, options} = await open();
     const fs = m.FS;
     fs.writeFile('etc/init.xlisp', readFileSync(join(root, 'etc/init.xlisp')));
     for (const [path, text] of Object.entries(files)) fs.writeFile(path, text);

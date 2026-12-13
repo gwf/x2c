@@ -1,6 +1,4 @@
 // Shared by the execution worker and the optional project helper host.
-import {runLLVM} from './clang/bundle.js';
-
 const compile = [
   'clang', '-cc1', '-triple', 'wasm64-unknown-emscripten', '-Os', '-emit-obj',
   '-target-feature', '+exception-handling', '-target-feature', '+multivalue',
@@ -33,15 +31,16 @@ export const decode = data => Uint8Array.fromBase64 ? Uint8Array.fromBase64(data
   Uint8Array.from(atob(data), c => c.charCodeAt(0));
 
 export async function sysroot(extend) {
+  const {runLLVM} = await import('./clang/bundle.js');
   const sdk = await archive('sysroot.gz');
   extend?.(sdk.includes);
   await runLLVM(null, {}, {fetchProgress:() => {}});
-  return sdk;
+  return {...sdk, runLLVM};
 }
 
 // Project helpers must answer synchronously. YoWASP supports synchronous
 // calls after loading its resources. Collect diagnostics for one build.
-export function tools() {
+export function tools(runLLVM) {
   let diagnostics = '';
   const decoder = new TextDecoder();
   function llvm(args, tree) {
@@ -58,13 +57,13 @@ export function tools() {
   return {llvm, executable};
 }
 
-export async function prepare(sdk) {
-  const {includes, objects} = sdk ?? await sysroot();
+export async function prepare(extend) {
+  const {includes, objects, runLLVM} = await sysroot(extend);
   for (const [name, data] of Object.entries(objects)) objects[name] = decode(data);
   const {'loop.o':loop, 'guest.o':guest, 'crt1_reactor.o':crt, 'crt1.o':start, ...libs} = objects;
 
   return function build(files, sources, reactor, progress = () => {}) {
-    const {llvm, executable} = tools();
+    const {llvm, executable} = tools(runLLVM);
     progress('Compiling C');
     const inputs = {};
     for (const name of sources) {

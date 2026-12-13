@@ -41,13 +41,13 @@ async function packagedHelper(stamp) {
 }
 
 export async function prepareUI() {
-  const {includes} = await sysroot((await headers()).extend);
+  const {includes, runLLVM} = await sysroot((await headers()).extend);
   const sdk = await archive('ui/libraries.gz');
   const {archives, libraries, imports, exports, offset} = sdk;
   for (const [name, data] of Object.entries(archives)) archives[name] = decode(data);
   const asm = decode(sdk.asm);
   return (files, [source], reactor, progress) => {
-    const {llvm, executable} = tools();
+    const {llvm, executable} = tools(runLLVM);
     // x2cui's web archives use Emscripten longjmp. The project helper
     // and ordinary console programs use Wasm exceptions.
     progress('Compiling C');

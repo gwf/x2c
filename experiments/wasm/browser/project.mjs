@@ -1,23 +1,27 @@
-import {prepare, instantiate, sysroot} from './engine.mjs';
+import {prepare, instantiate} from './engine.mjs';
 
 // Restore only the manifest. x2c chooses the directory and checks the
 // dependencies in _current. A rebuild writes a new sources file in _link.
-export async function project(fs, headers, previous, saveHelper) {
-  const sdk = await sysroot(headers?.extend);
-  const stamp = headers ? sdk.stamp + ':' + headers.stamp : sdk.stamp;
-  const current = sdk.stamp && (!headers || headers.stamp);
+export async function project(fs, headers, previous, saveHelper, needTools) {
+  // toolchain.py writes toolchainStamp into this module when staging the SDK.
+  const stamp = headers ? toolchainStamp + ':' + headers.stamp : toolchainStamp;
+  const current = !headers || headers.stamp;
   if (!current || previous?.stamp !== stamp) previous = null;
-  const packaged = !previous && current && headers?.packaged;
+  const packaged = needTools && !previous && current && headers?.packaged;
   if (packaged) previous = await packaged(stamp);
   if (previous) {
     fs.mkdirTree(previous.dir);
     fs.writeFile(previous.dir + '/manifest', previous.manifest);
   }
-  const build = await prepare(sdk);
+  // When a UI helper is absent, prepare for a build on the first pass.
+  // Ordinary source often needs no project helper at all.
+  const defer = needTools && (previous || !headers);
+  const build = defer ? null : await prepare(headers?.extend);
   let guest, exchange, helper;
   const stats = {queries:0, bytes:0};
   const queryFailure = {};
   function compile(dir, names) {
+    if (!build) throw needTools;
     // A deferred parse failure can leave partial C. Link exactly the groups
     // the compiler selected for its dispatch table, retaining all headers.
     const sources = fs.readFile(dir + '/sources', {encoding:'utf8'}).split('\n');

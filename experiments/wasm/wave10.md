@@ -24,8 +24,9 @@ The browser loads this file only for an x2cui translation without a
 current saved helper. **Run All** bypasses both. The [project host](browser/project.mjs)
 applies the [Wave 9 checks](wave9.md). x2c still selects the directory
 and verifies the dependencies. Each translation instantiates the helper
-afresh and resolves queries against the edited source. The browser still
-loads Clang and LLD for synchronous fallback and application builds.
+afresh and resolves queries against the edited source. Wave 10 loaded
+Clang and LLD before translation. [Wave 17](wave17.md) defers that work
+when the compiler accepts the helper.
 
 ## First run on December 13, 2026
 

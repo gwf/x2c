@@ -40,7 +40,7 @@ with zero queries because x2c passes the type description as an argument.
    project builder and [Wave 3 client](../project/client.py). It keeps
    the original source layout for generated header guards. It precompiles
    the helper loop, query wrappers and [transport](../project/guest.c).
-2. At translation time the browser worker loads the Wasm toolchain. The
+2. At translation time the browser worker loads the Wasm translator. The
    x2c compiler scans the source. [Wave 9](../wave9.md) lets it validate
    the previous helper's manifest. When a build is necessary, x2c emits
    group C and headers and writes the normal dispatch table. The private
@@ -48,9 +48,10 @@ with zero queries because x2c passes the type description as an argument.
    and linking. A group with a deferred error can leave partial C in the
    directory. Compiling every C file broke [x2cui](../ui/README.md).
 3. On the first helper request [project.mjs](project.mjs) uses the
-   compiled module if x2c accepted the manifest. Otherwise the
-   [shared toolchain](engine.mjs) runs Clang and LLD
-   synchronously after preloading YoWASP. It links the project objects
+   compiled module if x2c accepted the manifest. [Wave 17](../wave17.md)
+   defers loading the C tools on that path. When a build is required,
+   the [shared toolchain](engine.mjs) runs Clang and LLD synchronously
+   after loading YoWASP. It links the project objects
    with the prepared loop, runtime and reactor startup object. The worker
    initializes the helper once for that translation.
 4. [host.c](host.c) copies framed calls and answers across the two
@@ -95,9 +96,9 @@ Additional checks covered the following behavior.
 ## Limits
 
 Use trusted single-file examples. The page runs serial translation and
-one helper per translation. Each new translation loads compiler resources
-in its own worker, even for a source with no project calls. The program
-worker retains its own compiler resources. Stop terminates workers.
+one helper per translation. Each new translation loads x2c in its own
+worker. The program worker retains its own compiler resources.
+Stop terminates workers.
 There is no automatic native-style interruption of a spinning helper.
 The experiment does not implement project-wide caching, package builds
 or native library dependencies. Native x2c and its helper are unchanged.

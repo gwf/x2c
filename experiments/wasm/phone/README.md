@@ -1,4 +1,4 @@
-# Waves 15 and 16. Build a counter on an iPhone
+# Build a counter on an iPhone
 
 This experiment runs the x2c translator, project helper, Clang, LLD and
 the resulting app in the browser. The Mac serves the files and records
@@ -38,8 +38,8 @@ program and keep the link private.
 - `browser` reports support for Memory64, JSPI, WebGL 2, gzip and base64
   decoding in that order. One means available.
 - `probe` runs x2c alone on a two-element List. A fresh worker translates
-  the edited counter with the packaged helper. Translation includes loading
-  the project tools. A third worker compiles and links the application.
+  the edited counter with the packaged helper. In Wave 17, the third
+  worker loads the C toolchain to compile and link the application.
 - Each completed stage reports elapsed milliseconds followed by exported
   Wasm linear memory sizes in bytes. The page displays MiB. These sizes
   exclude JavaScript and native allocations. They measure neither peak
@@ -72,6 +72,14 @@ uses the complete URL printed in Terminal.
 ```sh
 node site/tests/phone-browser.mjs 'http://127.0.0.1:PORT/TOKEN/'
 ```
+
+## What changed in Wave 17
+
+For the supplied counter, the first two steps use only the translator,
+its interfaces, the UI headers and the packaged helper. **Compile C**
+now includes the first download of the C toolchain. Compare all five
+times when assessing **Build and run**. A helper rebuild can still
+require the tools during translation.
 
 ## Wave 16 results on the Mac
 

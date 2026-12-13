@@ -1,5 +1,9 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 17](wave17.md) lets the browser translate ordinary examples and
+use packaged or saved helpers without fetching the C toolchain. Building
+a new helper or compiling a program still loads Clang and LLD.
+
 [Wave 16](wave16.md) packages the runtime and x2cui interfaces with
 the browser compiler. For the edited phone counter in desktop Chromium,
 x2c linear memory fell from 265.5 to 144 MiB.

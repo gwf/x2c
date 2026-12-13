@@ -2,6 +2,8 @@
 
 For the opt-in site editor and stateful Lisp REPL, see [Wave 7](../wave7.md).
 The site build also prepares [unit interfaces](../wave16.md) with Node.
+With [Wave 17](../wave17.md), **Translate** skips the C toolchain when
+the source needs no helper or x2c can use an existing one.
 For user-defined meta functions in a standalone playground, use the
 [Wave 6 build](meta.md).
 

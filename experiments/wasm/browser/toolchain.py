@@ -48,8 +48,6 @@ def stage(work, site, meta):
             shutil.copyfile(tools / asset.name, asset)
     for name in ("engine.mjs", "execute.mjs"):
         shutil.copyfile(HERE / name, site / name)
-    if meta:
-        shutil.copyfile(HERE / "project.mjs", site / "project.mjs")
 
     # The generated C uses the same ABI as the runtime. YoWASP's bundled
     # wasm32 WASI headers and startup objects do not have that ABI.
@@ -85,6 +83,8 @@ def stage(work, site, meta):
         for path in [HERE / "engine.mjs", HERE / "project.mjs", HERE / "translate.mjs", *assets]:
             stamp.update(path.name.encode())
             stamp.update(sha256(path.read_bytes()).digest())
-        sdk["stamp"] = stamp.hexdigest()
+        # A worker can identify a saved helper without loading the C SDK.
+        (site / "project.mjs").write_text(
+            f"const toolchainStamp = '{stamp.hexdigest()}';\n" + (HERE / "project.mjs").read_text())
     with gzip.open(site / "sysroot.gz", "wt") as out:
         json.dump(sdk, out)
