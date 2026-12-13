@@ -21,6 +21,10 @@ commands, and packages since the previous release.
    the missing rows and compile source dependencies. Commit the updated
    lockfile. Reinstall other packages with `x2c install`. If you already
    upgraded, reinstall any source packages compiled with 0.16.3.
+   If another project installed a different source archive at the same
+   version, `x2c build` now reports the digest conflict. Remove that
+   package and rebuild to use the pinned archive. Local path overrides
+   still apply.
 4. Review [region diagnostics](../guide/regions.md) in existing code.
    Rename identifiers consisting of two underscores followed by digits,
    such as `__1`. This includes locals, parameters and members as well

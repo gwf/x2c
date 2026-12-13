@@ -704,6 +704,12 @@ lockfile left beside it is removed.
 
 If the lockfile covers every pin and the x2c home already contains those
 versions, the build reads no index and makes no network request.
+For a source archive, the build compares the SHA-256 in `SOURCE.json`
+with the digest in the selected row. A conflict stops the build before
+reuse. The build leaves the installation and the lockfile in place.
+An explicit local path overrides the archive at the recorded version.
+The check compares recorded digests when available. It does not hash
+the installed source tree.
 
 For a missing package covered by the lockfile, the build uses the recorded
 URL and SHA-256 digest. Changes to the index cannot change which archive it
