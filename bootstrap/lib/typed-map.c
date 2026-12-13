@@ -539,9 +539,9 @@ static int __131(Iter _1316, Var * _1317);
 
 static MapStringInt MapStringInt_export_context(MapStringInt _1328, Context _1329);
 
+#include "group-match.h"
 static String * _string_int_key(MapStringInt m, unsigned index);
 
-#include "group-match.h"
 static long MapStringInt_find_substr(MapStringInt _1339, Substr * _1340, unsigned _1341);
 
 static int _equal_substr(String * stored, Substr * key);
