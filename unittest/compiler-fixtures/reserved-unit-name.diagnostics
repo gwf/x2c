@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/reserved-unit-name.x:2:1: parse: '__1' is reserved for compiler-generated names
+  $decl(__1);
+  ^
+  note: in expansion of 'decl' defined at unittest/compiler-fixtures/reserved-unit-name.x:1:1
+

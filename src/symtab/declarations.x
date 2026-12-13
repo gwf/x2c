@@ -238,13 +238,13 @@ static String _declared_spelling(List key) {
 }
 
 /* A source declaration may not take a compiler-generated spelling or one
-   in an imported package's space. A shallow parse reads emitted C, whose
-   generated spellings are the compiler's own output. */
+   in an imported package's space. Shallow parsing can read generated C,
+   but exact names declared by a macro already bind during collection. */
 static void _check_spelling(Compiler c, String spelling) {
   // The script parser places the body function before its zero-length brace.
   if (c.script && c.script.body_name == spelling && c.sym.at_file_scope() &&
       c.token && c.token.type == <"{"> && !c.token.len) return;
-  if (!c.shallow && _is_reserved_spelling(spelling))
+  if ((!c.shallow || c.macro_stack) && _is_reserved_spelling(spelling))
     $fail.symbols_name_reserved(c, c.token, spelling);
   String owner = _package_reserved_owner(c, spelling);
   if (owner)
