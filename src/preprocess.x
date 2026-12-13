@@ -378,7 +378,10 @@ static void _note_string_definition(
     if (body.type == <eof>) spelling = " ".join(words.list_free());
   }
   if (!s.strings) s.strings = {};
-  s.strings[name.text] = cons($(directive.pos, spelling), rows);
+  // Keep the last #undef with each definition that follows it. The
+  // first literal precedes every recorded #undef, so zero means none.
+  int reset = undefined ? directive.pos : rows ? rows.car().caddr().int() : 0;
+  s.strings[name.text] = cons($(directive.pos, spelling, reset), rows);
   // A unit with no changed definitions needs no lookups at conversion.
   if (rows) s.c.string_definitions = s.strings;
 }

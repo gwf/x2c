@@ -177,6 +177,13 @@ static List _entries(HeaderCache &h, List header, List prelude) {
     node = _cache_refs(node, h.bindings, replaced);
     int captured = node.car() == <sourceinit>;
     List function = captured ? node.cadr() : node;
+    // Only an input of a reachable header cache needs a header definition.
+    if (h.c.string_definitions && function ~= %(function ? (bind ?name ?) ?))
+      foreach (List row in h.c.fact(%(header-inputs $name))) {
+        (List value, List declaration) = row;
+        if (value ~= %(expr ? (cache ?id)) && id in h.bindings)
+          output.push(declaration);
+      }
     if (function ~= %(function ? ? (block *)) && replaced) {
       foreach (List item in prelude) output.push(item);
       prelude = NULL;

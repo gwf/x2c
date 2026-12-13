@@ -435,7 +435,7 @@ static List _convert_known_value(
 
 /* A native macro may have several spellings in one unit. Read the one
    at the use, before a cached literal or a switch helper moves it. */
-static String _literal_word(Compiler c, String word) {
+static String _literal_word(Compiler c, String word, int &reset) {
   Var stored;
   if (!c.string_definitions.try_get(word, stored)) return word;
   List rows = stored;
@@ -443,22 +443,64 @@ static String _literal_word(Compiler c, String word) {
   List location = c.origin_location(c.origin);
   int position = location ? location.assoc(<position>) : c.token.pos;
   foreach (List row in rows) {
-    (int offset, String spelling) = row;
-    if (offset <= position) return spelling ? spelling : word;
+    (int offset, String spelling, int after) = row;
+    if (offset > position) continue;
+    if (!spelling && after > reset) reset = after;
+    return spelling ? spelling : word;
   }
   return word;
 }
 
-static String _literal_at_use(Compiler c, String text) {
+static String _literal_at_use(Compiler c, String text, int &reset) {
   if (text[0] == '"' && scan_c_string(text) == text.len()) return text;
-  if (text.is_identifier()) return _literal_word(c, text);
+  if (text.is_identifier()) return _literal_word(c, text, reset);
   // Preserve every escape boundary in an adjacent string literal.
   Array words = [];
   for (Token token = Compiler.scan_directive(text); token.type != <eof>;
        token = Token.skip_trivia(token + 1))
     words.push(
-      token.type == <ident> ? _literal_word(c, token.text) : token.text);
+      token.type == <ident> ? _literal_word(c, token.text, reset) : token.text);
   return " ".join(words.list_free());
+}
+
+/* A conditional redefinition needs C to choose the literal at its use.
+   Keep that input beside the definition that reads it. The ordinary static
+   forward declaration lets the eager initializer read it from above. */
+static List _native_string_input(Compiler c, List literal, int reset) {
+  Var owner = c.token.pos;
+  int published = 0;
+  if (c.enclosing(<function>) ~= %(function ?(Type type) (bind ?name ?) ?)) {
+    published = type.is_inline() && !type.is_static();
+    owner = name;
+  }
+  List key = %(native-input $reset $literal);
+  List row = c.fact(key);
+  if (!row) {
+    String path = Compiler.portable_path(c.canonical_path(c.filename));
+    String spelling = c.stable_global(%($path $key).repr());
+    List input = c.sym.introduce(spelling);
+    List declaration = %(declare (static const char)
+      (bindings (op = (bind $input (const *)) $literal)));
+    List before = %(native-inputs $owner);
+    c.set_fact(before, cons(declaration, c.fact(before)));
+    List value = %(expr (* const char) (ident $input));
+    List stored = _string_value(c, value);
+    row = $(stored, declaration);
+    c.set_fact(key, row);
+  }
+  // An inline definition also has a private cache in the header.
+  if (published && !c.fact(%(header-input $key))) {
+    List before = %(header-inputs $owner);
+    c.set_fact(before, cons(row, c.fact(before)));
+    c.set_fact(%(header-input $key), before);
+  }
+  return row.car();
+}
+
+static List _string_value(Compiler c, List expr) {
+  List value = %(expr ("String") (call "String_new" (args $expr)));
+  if (c.runtime_literals) return value;
+  return %(expr ("String") $(c.cache(%(string $value))));
 }
 
 /* Promote raw string expressions while caching only exact literal leaves.
@@ -469,13 +511,14 @@ static List _raw_string_to_string(Compiler c, List expr) {
     case %(expr (!or (* char) ((dim *) char))
         (literal (!or (* char) ((dim *) char)) ?text)): {
       if (c.string_definitions) {
-        String spelling = _literal_at_use(c, text);
+        int reset = 0;
+        String spelling = _literal_at_use(c, text, reset);
         if (spelling != text)
           expr = %(expr (* char) (literal (* char) $spelling));
+        if (reset && !c.runtime_literals && !c.shallow)
+          return _native_string_input(c, expr, reset);
       }
-      List value = %(expr ("String") (call "String_new" (args $expr)));
-      if (c.runtime_literals) return value;
-      return %(expr ("String") $(c.cache(%(string $value))));
+      return _string_value(c, expr);
     }
     case %(expr (!or (* char) ((dim *) char))
         $($grouped(?inner))):
