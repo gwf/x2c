@@ -41,9 +41,6 @@ module Region _birth(
     case %(free pool): return _pooled(w, born);
   }
   match (_under_casts(value)) {
-    /* A closure holds what it captures, so it lives no longer than they. A
-       reference capture moves its local into a cell of the active region,
-       so the closure holds the local's value, not its address. */
     case $lambda_captured(?body, *captures, *params):
       return _captured_birth(w, captures, born, other, acquired);
   }
@@ -90,23 +87,36 @@ static Region _pooled(Walk &w, int &born) {
   return pool;
 }
 
-/* A closure keeps the first captured value with an owner; an address
-   capture keeps the place it names. */
+/* Keep the first captured value with an owner. A reference to a local
+   also borrows its cell. Moving the Func leaves each cell where the
+   local was declared, even when another capture supplied the owner. */
 static Region _captured_birth(
   Walk &w, List captures, int &born, Region &other, Acquired &acquired) {
+  Fact first = NULL;
+  List cells = NULL;
   foreach (List capture in captures)
-    match (capture) case %(capture ? ? ?captured): {
+    match (capture) case %(capture ? ?(Type type) ?captured): {
       Var place = _address_of(captured);
       Fact fact = _fact_of(w, place is void ? captured : place, NULL);
-      if (fact && (fact.born || fact.region || fact.other ||
-                   _cleanup(fact.acquired))) {
-        if (fact.born) born = fact.born;
-        other = fact.other;
-        acquired = fact.acquired;
-        return fact.region;
+      if (!fact) continue;
+      if (type.is_reference() && place is not void) {
+        Region cell = _storage(w, fact.declared);
+        if (cell) cells = cons((void *) cell, cells);
       }
+      if (!first && (fact.born || fact.region || fact.other ||
+                     _cleanup(fact.acquired)))
+        first = fact;
     }
-  return _active(w);
+  if (first) {
+    if (first.born) born = first.born;
+    other = first.other;
+    acquired = first.acquired;
+  }
+  /* Keep the captured value's cleanup first at equal depth. Give the
+     closure its own list so it adds no cleanup to that value. */
+  if (cells)
+    acquired = acquired.append($(Scope.memdup(&cells, sizeof cells)));
+  return first ? first.region : _active(w);
 }
 
 /* What a destination of `type` receives from `value`: fresh storage when it
@@ -327,7 +337,10 @@ module List _root(Var place) {
 module Fact _new_fact(Walk &w, List binding, int param) {
   Fact fact = xmalloc(sizeof(struct Fact));
   *fact = (struct Fact) {.depth = w.depth, .origin = w.origin, .param = param};
-  if (binding) w.facts[binding] = fact;
+  if (binding) {
+    fact.declared = _current_scope(w);
+    w.facts[binding] = fact;
+  }
   return fact;
 }
 
@@ -388,18 +401,22 @@ module Region _innermost(Walk &w, Symbol kind) {
   return region;
 }
 
-/* The region an allocation goes into: the innermost open scope, or the
-   storage of the Scope a pushed slot names. A Scope local with initializer
-   auto is not active, so what is allocated beside it belongs to the region
-   around it. */
-static Region _active(Walk &w) {
+/* Recording a declaration beside a pushed slot does not fill the slot.
+   Only an allocation, including a shared cell, uses its storage. */
+static Region _current_scope(Walk &w) {
   Region region = w.open;
   while (region && (region.closed ||
          (region.kind != <scope> && region.kind != <slot>)))
     region = region.outer;
+  return region;
+}
+
+static Region _storage(Walk &w, Region region) {
   return region && region.kind == <slot>
     ? _allocate_in(w, region.slot) : region;
 }
+
+static Region _active(Walk &w) => _storage(w, _current_scope(w));
 
 /* An allocation fills an empty Scope slot. A deferred destroy may already
    own that slot, but a copy of its earlier NULL did not acquire this Scope. */

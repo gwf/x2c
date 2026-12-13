@@ -71,7 +71,9 @@ module typedef struct Region {
    result, including when the allocation has no local region. `allocation`
    records the owner for element reads. Taking a local's address borrows its
    frame without making the frame own its elements. A mutable binding's
-   `release` reads the value in that binding at block exit.
+   `release` reads the value in that binding at block exit. `declared`
+   records the active Scope at the declaration of a local. A reference
+   capture shares a cell there even if the local is assigned again.
    `element` distinguishes a parameter element from the parameter handle
    when a function summary records its uses. `constant`
    marks a stable cleanup target; `empty` distinguishes a NULL handle from
@@ -79,7 +81,7 @@ module typedef struct Region {
 module typedef struct Fact {
   int depth, origin, param, born, constant, empty, element;
   Symbol dead, ending;
-  struct Region *region, *other, *owner, *allocation, *release;
+  struct Region *region, *other, *owner, *allocation, *release, *declared;
   struct Fact *points;
   List place;
   Acquired acquired;

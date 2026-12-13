@@ -13,3 +13,18 @@ unittest/compiler-fixtures/region-scope-move-container.x:26:5: warning: region: 
       ^^^^^^
   note: region opened at line 23
 
+unittest/compiler-fixtures/region-scope-move-container.x:50:5: warning: region: 'ints' can outlive the region it was allocated in when returned
+      return ints;
+      ^^^^^^
+  note: region opened at line 47
+
+unittest/compiler-fixtures/region-scope-move-container.x:59:5: warning: region: 'counts' can outlive the region it was allocated in when returned
+      return counts;
+      ^^^^^^
+  note: region opened at line 56
+
+unittest/compiler-fixtures/region-scope-move-container.x:79:5: warning: region: 'bump' can outlive the region it was allocated in when returned
+      return bump;
+      ^^^^^^
+  note: region opened at line 75
+
