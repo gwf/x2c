@@ -14,7 +14,7 @@ sys.path.insert(0, str(HERE.parent / "project"))
 from guest import build_runtime, compiler
 
 
-def build(work, output, playground, meta):
+def build_compiler(work, meta, stage_root=ROOT):
     # Only include language sources and headers, never a checkout or a cache.
     home = work / "x"
     paths = sp.check_output(["git", "ls-files", "lib", "src", "etc"], cwd=ROOT, text=True)
@@ -22,20 +22,24 @@ def build(work, output, playground, meta):
         if path.endswith((".x", ".h")):
             (home / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, home / path)
-    shutil.copytree(ROOT / "include/x2c", home / "include/x2c")
-    build_runtime(work)
-    src = ROOT / "builds/0/src"
+    shutil.copytree(stage_root / "include/x2c", home / "include/x2c")
+    build_runtime(work, stage_root)
+    src = stage_root / "builds/0/src"
     units = {p.name: p for p in sorted(src.glob("*.c"))}
     if meta:
         from meta import prepare
         for p in prepare(work):
             units[p.name] = p
-    sp.run([*compiler(), "-iquote", src,
+    sp.run([*compiler(stage_root), "-iquote", src,
             *units.values(), work / "runtime.a",
             "-sMODULARIZE", "-sEXPORT_ES6", "-sENVIRONMENT=worker", "-sINVOKE_RUN=0",
             "-sALLOW_MEMORY_GROWTH", "-sINITIAL_MEMORY=128MB", "-sSTACK_SIZE=16MB",
             "-sFORCE_FILESYSTEM", "-sEXPORTED_RUNTIME_METHODS=FS,ENV,callMain",
             "--embed-file", "x@/x", "-o", "compiler.mjs"], cwd=work, check=True)
+
+
+def build(work, output, playground, meta):
+    build_compiler(work, meta)
     module = (work / "compiler.wasm").read_bytes()
     loader = (work / "compiler.mjs").read_text()
     examples = ["foreach.x"]

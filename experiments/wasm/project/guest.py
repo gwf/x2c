@@ -9,19 +9,24 @@ ROOT = HERE.parents[2]
 LIB = ROOT / "builds/0/lib"
 
 
-def compiler():
-    return [os.environ.get("WASM_CC", "emcc"), "-m64",
-            os.environ.get("GUEST_OPT", "-Os"), "-fsigned-char",
-            "-sSUPPORT_LONGJMP=wasm", "-sWASM_LEGACY_EXCEPTIONS=0",
-            "-iquote", LIB, "-iquote", ROOT / "include/x2c"]
+def compiler(stage_root=ROOT):
+    flags = [os.environ.get("WASM_CC", "emcc"), "-m64",
+             os.environ.get("GUEST_OPT", "-Os"), "-fsigned-char",
+             "-sSUPPORT_LONGJMP=wasm", "-sWASM_LEGACY_EXCEPTIONS=0",
+             "-iquote", stage_root / "builds/0/lib", "-iquote", stage_root / "include/x2c"]
+    if stage_root != ROOT:
+        # Match stage.mk's stable spelling of __FILE__ across private builds.
+        flags.append(f"-fmacro-prefix-map={stage_root}/builds/0/=")
+    return flags
 
 
-def build_runtime(work: Path):
+def build_runtime(work: Path, stage_root=ROOT):
     """Build once for all projects in this work directory."""
     work.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=work) as tmp:
         objects = Path(tmp)
-        sp.run([*compiler(), "-c", *sorted(LIB.glob("*.c"))], cwd=tmp, check=True)
+        sources = sorted((stage_root / "builds/0/lib").glob("*.c"))
+        sp.run([*compiler(stage_root), "-c", *sources], cwd=tmp, check=True)
         archive = objects / "runtime.a"
         sp.run([os.environ.get("WASM_AR", "emar"), "rcs", archive,
                 *sorted(objects.glob("*.o"))], check=True)
