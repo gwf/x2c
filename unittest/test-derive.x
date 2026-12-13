@@ -179,6 +179,25 @@ $derive(DerivedEnvelope, <json>);
 typedef struct CollectionKey { Array items; Map values; Var discriminator; } CollectionKey;
 $derive(CollectionKey, <var>, <compare>, <export>);
 
+static void derived_record_readers_require_the_record_tag(void) {
+  $test.scoped();
+  DerivedReading zero = {"", 0.0};
+  Var boxed = zero;
+  DerivedReading copy = boxed;
+  EXPECT_TRUE(copy.equal(zero));
+  EXPECT_TRUE(boxed.derivedreading().equal(zero));
+
+  int caught = 0;
+  Var other = 0;
+  try copy = other;
+  catch %(no-convert (source i32) (target "DerivedReading")): caught++;
+  other = [];
+  try other.derivedreading();
+  catch %(no-convert (source array) (target "DerivedReading")): caught++;
+  EXPECT_INT_EQ(caught, 2);
+  EXPECT_TRUE(copy.equal(zero));
+}
+
 static void derived_record_keys_keep_container_identity(void) {
   $test.scoped();
   Array left = [7], right = [7];
@@ -266,6 +285,7 @@ static void derived_json_counts_the_enclosing_record(void) {
 }
 
 void derive_suite(void) {
+  $test.run(derived_record_readers_require_the_record_tag);
   $test.run(derived_defaults_and_streamed_json);
   $test.run(derived_record_keys_keep_container_identity);
   $test.run(derived_boxes_follow_export_destination);

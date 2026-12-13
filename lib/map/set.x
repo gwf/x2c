@@ -130,7 +130,14 @@ macro Unit $set.family.publish(
   $family Var.$unbox(Var);
 
   Var $family.var($family set) => Var_new($tag, set);
-  $family Var.$unbox(Var value) => ($family) value.pointer();
+  $family $_set_payload_name($family)(Var value) =>
+    value.tag() == $tag ? ($family) value.pointer() : NULL;
+  $family Var.$unbox(Var value) {
+    Symbol source = value.tag();
+    if (source != $tag)
+      raise %(no-convert (source $source) (target $($_set_owner($family))));
+    return ($family) value.pointer();
+  }
 
   static int _next_key(Iter iter, Var *out) {
     $family set = iter.obj.$unbox();
@@ -186,6 +193,7 @@ macro Unit $set.family.publish(
   protocol Var($family) tag $tag;
 
   $region.effect($family.var, %(wrap));
+  $region.effect($_set_payload_name($family), %(wrap));
   $region.effect(Var.$unbox, %(wrap));
   $region.effect($family.iter, %(summary 0 ((0 (param 1)) (1 return))));
   $region.effect($family.write_str, %(summary 0 ((1 return))));

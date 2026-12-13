@@ -5,6 +5,10 @@
 #include "test-support.x"
 #include "test-macros.x"
 #include <limits.h>
+#include <locale.h>
+#ifdef __APPLE__
+#include <xlocale.h>
+#endif
 #include <math.h>
 
 /* Returns the `<malformed>` details for `text`, or NULL if it parsed. */
@@ -111,6 +115,28 @@ static void json_numbers_follow_the_grammar(void) {
   }
   _expect_rejected("[1e999]", "number out of range");
   _expect_rejected("-1e400", "number out of range");
+}
+
+static void json_decimal_point_is_independent_of_locale(void) {
+  $test.scoped();
+  locale_t comma = newlocale(LC_NUMERIC_MASK, "de_DE.UTF-8", NULL);
+  if (!comma) {
+    TestHarness_skip("json_decimal_point_is_independent_of_locale",
+                     "German numeric locale unavailable");
+    return;
+  }
+  defer freelocale(comma);
+  locale_t previous = uselocale(comma);
+  defer uselocale(previous);
+
+  Var numbers = Json.parse("[1.5,2.5e-7,-0.0]");
+  EXPECT_PTR_EQ(uselocale(NULL), comma);
+  EXPECT_TRUE(numbers[0].floating() == 1.5);
+  EXPECT_TRUE(numbers[1].floating() == 2.5e-7);
+  EXPECT_STR_EQ(numbers.json(), "[1.5,2.5e-07,-0.0]");
+  EXPECT_PTR_EQ(uselocale(NULL), comma);
+  _expect_rejected("1e400", "number out of range");
+  EXPECT_PTR_EQ(uselocale(NULL), comma);
 }
 
 static void json_strings_decode_escapes(void) {
@@ -340,6 +366,7 @@ void json_suite(void) {
   $test.run(json_booleans_stay_distinct_from_numbers);
   $test.run(json_booleans_cross_contexts);
   $test.run(json_numbers_follow_the_grammar);
+  $test.run(json_decimal_point_is_independent_of_locale);
   $test.run(json_strings_decode_escapes);
   $test.run(json_rejects_malformed_text_with_position);
   $test.run(json_nesting_is_limited_to_512_levels);

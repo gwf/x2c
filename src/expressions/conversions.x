@@ -435,30 +435,59 @@ static List _convert_known_value(
 
 /* A native macro may have several spellings in one unit. Read the one
    at the use, before a cached literal or a switch helper moves it. */
-static String _literal_word(Compiler c, String word) {
+static String _literal_word(Compiler c, String word, List &native) {
   Var stored;
   if (!c.string_definitions.try_get(word, stored)) return word;
   List rows = stored;
   if (!rows.cdr()) return word;
   List location = c.origin_location(c.origin);
   int position = location ? location.assoc(<position>) : c.token.pos;
-  foreach (List row in rows) {
-    (int offset, String spelling) = row;
-    if (offset <= position) return spelling ? spelling : word;
+  for (; rows; rows = rows.cdr()) {
+    (int offset, String spelling, int conditional) = rows.car();
+    if (offset > position) continue;
+    if (!conditional) return spelling ? spelling : word;
+    if (c.runtime_literals || c.shallow || !(offset in c.string_definitions))
+      return word;
+    String path = Compiler.portable_path(c.canonical_path(c.filename));
+    String name = c.stable_global(%(literal $path $offset $word).repr());
+    if (native.assoc(name) is void) native = cons($(name, rows), native);
+    return name;
   }
   return word;
 }
 
-static String _literal_at_use(Compiler c, String text) {
+static String _literal_at_use(Compiler c, String text, List &native) {
   if (text[0] == '"' && scan_c_string(text) == text.len()) return text;
-  if (text.is_identifier()) return _literal_word(c, text);
+  if (text.is_identifier()) return _literal_word(c, text, native);
   // Preserve every escape boundary in an adjacent string literal.
   Array words = [];
   for (Token token = Compiler.scan_directive(text); token.type != <eof>;
        token = Token.skip_trivia(token + 1))
     words.push(
-      token.type == <ident> ? _literal_word(c, token.text) : token.text);
+      token.type == <ident> ? _literal_word(c, token.text, native) : token.text);
   return " ".join(words.list_free());
+}
+
+/* The cache reads a private constant. Its definition follows the native
+   directives, after C has selected every word of the literal. */
+static List _native_string_input(Compiler c, List literal, List native) {
+  List key = %(native-input $literal);
+  List stored = c.fact(key);
+  if (stored) return stored;
+  List input = c.sym.introduce(c.stable_global(key.repr()));
+  List declaration = %(declare (static const char)
+    (bindings (op = (bind $input (const *)) $literal)));
+  stored = _string_value(c, %(expr (* const char) (ident $input)));
+  c.set_fact(key, stored);
+  if (stored ~= %(expr ? (cache ?id)))
+    c.set_fact(%(native-initializer $id), $(declaration, native));
+  return stored;
+}
+
+static List _string_value(Compiler c, List expr) {
+  List value = %(expr ("String") (call "String_new" (args $expr)));
+  if (c.runtime_literals) return value;
+  return %(expr ("String") $(c.cache(%(string $value))));
 }
 
 /* Promote raw string expressions while caching only exact literal leaves.
@@ -469,13 +498,13 @@ static List _raw_string_to_string(Compiler c, List expr) {
     case %(expr (!or (* char) ((dim *) char))
         (literal (!or (* char) ((dim *) char)) ?text)): {
       if (c.string_definitions) {
-        String spelling = _literal_at_use(c, text);
+        List native = NULL;
+        String spelling = _literal_at_use(c, text, native);
         if (spelling != text)
           expr = %(expr (* char) (literal (* char) $spelling));
+        if (native) return _native_string_input(c, expr, native);
       }
-      List value = %(expr ("String") (call "String_new" (args $expr)));
-      if (c.runtime_literals) return value;
-      return %(expr ("String") $(c.cache(%(string $value))));
+      return _string_value(c, expr);
     }
     case %(expr (!or (* char) ((dim *) char))
         $($grouped(?inner))):

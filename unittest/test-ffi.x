@@ -8,6 +8,29 @@ static void _release(int *calls) { ++*calls; }
 
 $ffi.handle(FfiTestHandle, int *, _release, 1);
 
+static void ffi_handle_readers_check_the_tag(void) {
+  $test.scoped();
+  FfiTestHandle handle = FfiTestHandle.wrap(NULL);
+  Var boxed = handle;
+  FfiTestHandle copy = boxed;
+  EXPECT_NOT_NULL(copy);
+  EXPECT_PTR_EQ(copy, handle);
+  EXPECT_PTR_EQ(boxed.ffitesthandle(), handle);
+  EXPECT_NULL(copy.native());
+
+  Var other = [];
+  FfiTestHandle absent = other;
+  EXPECT_NULL(absent);
+  EXPECT_NULL(other.ffitesthandle_payload());
+  Var missing = void;
+  absent = missing;
+  EXPECT_NULL(absent);
+  int caught = 0;
+  try other.ffitesthandle();
+  catch %(no-convert (source array) (target "FfiTestHandle")): caught++;
+  EXPECT_INT_EQ(caught, 1);
+}
+
 static void ffi_releases_each_native_handle_once(void) {
   int calls = 0;
   Scope.open();
@@ -49,6 +72,7 @@ static void ffi_delivers_errors_after_the_native_call(void) {
 }
 
 void ffi_suite(void) {
+  $test.run(ffi_handle_readers_check_the_tag);
   $test.run(ffi_releases_each_native_handle_once);
   $test.run(ffi_delivers_errors_after_the_native_call);
 }

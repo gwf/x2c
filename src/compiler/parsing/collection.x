@@ -134,8 +134,7 @@ static void _shallow_parse_loop(Compiler c) {
   }
   /* Definitions after the last declaration, as before an include, still
      define macros for the segments that follow. */
-  foreach (List directive in c.leading_preproc())
-    c.note_object_macro(directive.cadr());
+  c.note_preprocessor_macros(c.leading_preproc());
   c.shallow = 0;
 }
 

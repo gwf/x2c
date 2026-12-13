@@ -692,10 +692,41 @@ static List _slot_declarations(Compiler c, ArrayInt ids, Map bindings) {
   return declarations.list_free();
 }
 
+/* Mirror only definitions a reachable cache needs, in their original
+   conditional arms. A later #undef of the source name leaves the selected
+   private spelling available to initialize the constant at the end. */
+static void _native_input(Compiler c, List row, int header) {
+  (List declaration, List words) = row;
+  List key = %(native-declarations $header);
+  List names = %(native-inputs $header);
+  List inputs = $(declaration);
+  foreach (List part in words) {
+    (String name, List rows) = part;
+    inputs = %((preproc "#ifdef $name") @inputs (preproc "#endif"));
+    if (name in c.fact(names)) continue;
+    c.set_fact(names, cons(name, c.fact(names)));
+    foreach (List definition in rows) {
+      (int offset, String spelling, int conditional) = definition;
+      if (spelling) {
+        List at = %(native-definition $header $offset);
+        c.set_fact(at, $(%"#undef $name", %"#define $name $spelling",
+                         @(c.fact(at))));
+      }
+      if (!conditional) break;
+    }
+  }
+  c.set_fact(key, inputs.append(c.fact(key)));
+}
+
 static List _cache_initializer(Compiler c, int id, Map bindings, int header) {
   match (c.id_keys[id]) {
-    case %(string ?value):
+    case %(string ?value): {
+      if (c.string_definitions) {
+        List row = c.fact(%(native-initializer $id));
+        if (row) _native_input(c, row, header);
+      }
       return _cache_assignment(c, id, value, %("String"), bindings, header);
+    }
     case %(var ?value):
       return _cache_assignment(c, id, value, %("Var"), bindings, header);
     case %(!set ?value (cons *)):

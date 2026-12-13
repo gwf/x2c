@@ -433,8 +433,15 @@ static String _c_string_literal(String value) {
   return %"\"$(value.escape())\"";
 }
 
-// Normalize #include directives to reference generated headers.
+// Mirror selected native definitions and normalize generated includes.
 static List _preproc(Emitter &e, List ast) {
+  if (e.c.string_definitions && e.origin) {
+    List where = e.c.origin_location(e.origin);
+    int header = e.cache_bindings == NULL;
+    Var offset = where.assoc(<position>);
+    List definitions = e.c.fact(%(native-definition $header $offset));
+    if (definitions) return cons(ast.cadr(), definitions);
+  }
   int angle = 0;
   String target = Compiler.preproc_include_target(ast.cadr(), angle);
   if (!target || !Path.is_x2c_source(target)) return ast.cdr();

@@ -125,6 +125,10 @@ static macro Stmt $error.read.range(Expr $reader) =>
 
 #include <errno.h>
 #include <limits.h>
+#include <locale.h>
+#ifdef __APPLE__
+#include <xlocale.h>
+#endif
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -213,13 +217,14 @@ int Json.boolean(Var value) {
     name occurs more than once, the parser keeps the last value. For a number
     without a fraction or exponent, the parser uses the first `Var`
     representation that fits, trying `int`, `long`, then `unsigned long`. All
-    other numbers become `double`s. JSON null becomes the all-zero `Var`, and
-    true and false become `JsonBool`s.
+    other numbers become `double`s. A decimal point is always a period,
+    regardless of the caller's numeric locale. JSON null becomes the all-zero
+    `Var`, and true and false become `JsonBool`s.
     Raises: `<malformed>` with `reason`, `offset`, `line`, and `column` details
     when `source` is not one JSON value surrounded only by whitespace, nests
     arrays and objects more than 512 deep or deeper than the stack allows, or
     contains a number too large for a `double`, an unpaired surrogate escape,
-    or `\u0000`.
+    or `\u0000`. Raises `<alloc-fail>` if the C numeric locale cannot be created.
 */
 meta native Var Json.parse(String source) => _parse(source, NULL);
 
@@ -258,12 +263,14 @@ $region.effect(Buffer.write_json, %(summary 0 ((0 return))));
 /** Returns `value` as compact JSON text. The encoder writes `Map` names in
     byte order. Names must be `String`s or `Symbol`s with distinct spellings.
     It writes a `Symbol` value as a string and a `List` as an array. For a
-    `double`, it uses the fewest digits that read back to the same value. As in
-    Python and JavaScript decoding, each maximal ill-formed UTF-8 subsequence
-    in a string becomes U+FFFD.
+    `double`, it uses the fewest digits that read back to the same value.
+    A decimal point is always a period, regardless of the numeric locale.
+    As in Python and JavaScript decoding, each maximal ill-formed UTF-8
+    subsequence in a string becomes U+FFFD.
     Raises: `<bad-types>` for a value or name JSON cannot hold, `<bad-arg>`
     for a `String` and a `Symbol` name with the same spelling,
-    `<conv-range>` for NaN or an infinity, or `<size-limit>` for nesting
+    `<conv-range>` for NaN or an infinity, `<alloc-fail>` if the C numeric
+    locale cannot be created, or `<size-limit>` for nesting
     deeper than 512 levels or than the stack allows.
 */
 String Var.json(Var value) => _json(value, 0);
@@ -454,6 +461,19 @@ static long _hex4(Reader &r) {
   return unit;
 }
 
+/* Share one immutable C locale. Select it only for the native conversions
+   on this thread, restoring the caller's locale before any Error transfer. */
+static locale_t _numeric_locale(void) {
+  locale_t locale = newlocale(LC_NUMERIC_MASK, "C", NULL);
+  if (!locale) raise %(alloc-fail (operation "JSON numeric locale"));
+  return locale;
+}
+
+static locale_t _enter_numeric(void) {
+  static locale_t numeric = _numeric_locale();
+  return uselocale(numeric);
+}
+
 /* The grammar check runs first, so strtol, strtoul, and strtod stop exactly
    at `r.at`: none of them sees a sign, radix prefix, or suffix JSON lacks. */
 static Var _number(Reader &r) {
@@ -489,7 +509,9 @@ static Var _number(Reader &r) {
       if (!errno) return Var.box_ulong(positive);
     }
   }
+  locale_t previous = _enter_numeric();
   double number = strtod(spelling, NULL);
+  uselocale(previous);
   if (isinf(number)) {
     r.at = start;
     $error.read.range(r);
@@ -655,6 +677,7 @@ static void _write_integer(Buffer out, Var value) {
    text reads back as a `double`. */
 static void _write_double(Buffer out, double number) {
   if (!isfinite(number)) $error.write.nonfinite();
+  locale_t previous = _enter_numeric();
   char text[32];
   int precision = 0;
   do snprintf(text, sizeof(text), "%.*e", precision++, number);
@@ -664,6 +687,7 @@ static void _write_double(Buffer out, double number) {
     decimals = precision - 1 - exponent;
     snprintf(text, sizeof(text), "%.*f", decimals > 0 ? decimals : 0, number);
   }
+  uselocale(previous);
   out.write(text);
   if (!strpbrk(text, ".e")) out.write(".0");
 }

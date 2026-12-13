@@ -307,7 +307,7 @@ static int _arm_directives(
    and whether one ended any of its branches; `saw_default` is the state of
    the current branch. */
 static int _default_after_directive(Array groups, int saw_default, List d) {
-  Symbol kind = Compiler.preproc_conditional_kind(d.cadr());
+  Symbol kind = Compiler.preproc_conditional_kind(Ast.without_origin(d).cadr());
   if (kind == <open>) groups.push($(saw_default, saw_default));
   else if (kind && groups.len()) {
     (int before, int any) = groups.take_last();
@@ -669,7 +669,7 @@ static int _take_directives(Compiler c, Array items) {
   int depth = 0;
   foreach (List directive in c.leading_preproc()) {
     items.push(directive);
-    depth += _group_step(directive.cadr());
+    depth += _group_step(Ast.without_origin(directive).cadr());
   }
   return depth;
 }
@@ -702,7 +702,8 @@ static Symbol _arm_end(List run) {
   int level = 0;
   Symbol end = 0;
   foreach (List directive in run) {
-    Symbol kind = Compiler.preproc_conditional_kind(directive.cadr());
+    String text = Ast.without_origin(directive).cadr();
+    Symbol kind = Compiler.preproc_conditional_kind(text);
     if (kind == <open>) level++;
     else if (!kind) continue;
     else if (!level) end = kind;

@@ -23,6 +23,10 @@ module List _forward_declarations(
     .c = c, .declared = {}, .statics = {}, .out = []};
   if (c.runtime_inc && source_includes)
     c.runtime_function_declarations(f.declared);
+  if (c.string_definitions) {
+    List inputs = c.fact(%(native-declarations $(!source_includes)));
+    if (inputs) source = source.append(inputs);
+  }
   _source_declarations(source, f.statics);
   foreach (List node in source) {
     node = _inline_prototype(c, node);
@@ -38,6 +42,9 @@ module List _forward_declarations(
     _dependencies(f, node);
     f.out.push(node);
   }
+  if (c.string_definitions)
+    foreach (String name in c.fact(%(native-inputs $(!source_includes))))
+      f.out.push(%(preproc "#undef $name"));
   return f.out.list_free();
 }
 

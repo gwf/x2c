@@ -75,11 +75,24 @@ macro Unit $ffi.methods(
   $region.effect($name.cleanup, %(free));
 }
 
+meta static List _ffi_payload_name(Type type) =>
+  x2c_ident("Var_" + type.car().str().lower() + "_payload");
+
+meta static List _ffi_owner(Type type) => $!( $(type.car().str()) );
+
 macro Unit $ffi.box(Type $name, Name $unbox) {
   Var $name.var($name handle) => Var.new($var.tag($name), handle);
-  $name Var.$unbox(Var value) => ($name) value.pointer();
+  $name $_ffi_payload_name($name)(Var value) =>
+    value.tag() == $var.tag($name) ? ($name) value.pointer() : NULL;
+  $name Var.$unbox(Var value) {
+    Symbol source = value.tag();
+    if (source != $var.tag($name))
+      raise %(no-convert (source $source) (target $($_ffi_owner($name))));
+    return ($name) value.pointer();
+  }
   protocol Var($name);
   $region.effect($name.var, %(wrap));
+  $region.effect($_ffi_payload_name($name), %(wrap));
   $region.effect(Var.$unbox, %(wrap));
 }
 
