@@ -20,6 +20,13 @@ build them.
 
 ## Install a release
 
+On Apple silicon, check `uname -m` before installing. Under Rosetta it
+prints `x86_64`, so the installer selects the Intel archive. Linking fails
+if `cc` targets `arm64`. For a native installation, start an `arm64` shell
+with `arch -arm64 /bin/zsh` and install there. If you already installed
+the Intel release, choose a fresh `--prefix` and put its `bin` directory
+first on `PATH`.
+
 The release installer needs `curl`, `tar`, `shasum` or `sha256sum`, and
 `cc`:
 

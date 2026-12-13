@@ -86,6 +86,24 @@ function Pandoc()
           if span then return pandoc.Plain({span}) end
         end,
         RawInline = anchor,
+        Table = function(t)
+          if page ~= 'library/modules/x2c-c-api.md' then return end
+          -- The signature already names the function. Keep its link there
+          -- so the signature and source path fit side by side in print.
+          t.colspecs = {{'AlignLeft'}, {'AlignLeft'}}
+          local head = t.head.rows[1].cells
+          head[1] = table.remove(head)
+          for _, row in ipairs(t.bodies[1].body) do
+            local signature = table.remove(row.cells)
+            local name = row.cells[1].contents[1].content[1]
+            if name.t == 'Link' then
+              name.content = signature.contents[1].content
+            else
+              row.cells[1] = signature
+            end
+          end
+          return t
+        end,
         CodeBlock = function(code)
           local lang = (code.classes[1] or ''):match('^[^,]+')
           if lang == 'x2c' then
