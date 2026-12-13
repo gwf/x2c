@@ -69,6 +69,25 @@ macro Unit $integer.raw(Name $name) {
   }
 }
 
+/* Check the original shift count before reducing either operand to the
+   promoted width. Both operands have already been evaluated. */
+macro Stmt $integer.checked_step(
+  Name $raw, Expr $operator, Expr $lhs, Expr $rhs, Expr $width,
+  Expr $unsigned_value
+) {
+  Symbol op = $operator;
+  int bits = $width;
+  unsigned long long mask = bits == 64 ? ~0ull : 0xFFFFFFFFull;
+  if ((op == <"<<"> || op == <">>">) &&
+      ((unsigned long long) $rhs >= (unsigned) bits)) {
+    long long count = $rhs;
+    raise %(bad-shift (op $op) (count $count) (width $bits));
+  }
+  $integer.step(
+    $raw, op, (unsigned long long) $lhs & mask,
+    (unsigned long long) $rhs & mask, bits, $unsigned_value);
+}
+
 /*  Applies integer `$operator` to the integer `$type` element at `$slot`.
     The operation runs at the C-promoted width, `int` or a wider `$type`,
     and the result converts back to `$type` as a native compound assignment
@@ -78,17 +97,9 @@ macro Stmt $integer.update(
   Type $type, Expr $slot, Expr $operator, Expr $rhs
 ) {
   $type *slot = $slot, rhs = $rhs;
-  Symbol op = $operator;
-  int bits = sizeof($type) > sizeof(int) ? 64 : 32;
-  unsigned long long mask = bits == 64 ? ~0ull : 0xFFFFFFFFull, raw;
-  if ((op == <"<<"> || op == <">>">) &&
-      ((unsigned long long) rhs >= (unsigned) bits)) {
-    long long count = rhs;
-    raise %(bad-shift (op $op) (count $count) (width $bits));
-  }
-  $integer.step(
-    raw, op, (unsigned long long) slot[0] & mask,
-    (unsigned long long) rhs & mask, bits,
+  unsigned long long raw;
+  $integer.checked_step(
+    raw, $operator, slot[0], rhs, sizeof($type) > sizeof(int) ? 64 : 32,
     sizeof($type) >= sizeof(int) && ($type) -1 > 0);
   return slot[0] = ($type) raw;
 }

@@ -641,6 +641,41 @@ static void typed_array_narrow_update_truncates(void) {
   EXPECT_INT_EQ(caught, 1);
 }
 
+static void typed_array_mixed_updates_keep_the_operand(void) {
+  $test.scoped();
+  ArrayChar bytes = [12];
+  int order = 0, divisor = 257;
+  char result = (order = order * 10 + 1, bytes)[(order = order * 10 + 2, 0)] /=
+    (order = order * 10 + 3, divisor);
+  EXPECT_INT_EQ(order, 123);
+  EXPECT_INT_EQ(result, 0);
+  EXPECT_INT_EQ(bytes[0], 0);
+
+  ArrayInt ints = [12];
+  EXPECT_INT_EQ(ints[0] *= 1.5, 18);
+  int original = -12;
+  ints[0] = original;
+  EXPECT_INT_EQ(ints[0] /= 2u, original / 2u);
+  ArrayFloat floats = [1.0f];
+  EXPECT_TRUE((floats[0] -= 1.00000001) < 0);
+
+  int caught = 0;
+  bytes[0] = 3;
+  try bytes[0] <<= divisor;
+  catch %(bad-shift *detail): {
+    caught++;
+    EXPECT_INT_EQ(detail.assoc(<count>).integer(), 257);
+    EXPECT_INT_EQ(detail.assoc(<width>).integer(), 32);
+  }
+  try bytes[0] %= 2.5;
+  catch %(bad-types *detail): {
+    caught++;
+    EXPECT_TRUE(detail.assoc(<op>).symbol() == <%>);
+  }
+  EXPECT_INT_EQ(caught, 2);
+  EXPECT_INT_EQ(bytes[0], 3);
+}
+
 static void typed_array_update_faults_transfer(void) {
   $test.scoped();
   ArrayInt values = ArrayInt.new();
@@ -773,5 +808,6 @@ void typed_array_suite(void) {
   $test.run(typed_array_double_raise_paths_transfer);
   $test.run(typed_array_compound_update_is_native);
   $test.run(typed_array_narrow_update_truncates);
+  $test.run(typed_array_mixed_updates_keep_the_operand);
   $test.run(typed_array_update_faults_transfer);
 }
