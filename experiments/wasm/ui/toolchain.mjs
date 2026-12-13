@@ -69,6 +69,7 @@ export async function prepareUI() {
       'app.o', 'libx2cui.a', '--whole-archive', 'libx2c.a', '--no-whole-archive',
       'libcui.a', ...libraries
     ], {...archives, 'imports.txt':imports.join('\n'), 'app.o':object})['app.wasm'];
-    return {...executable(linked), offset, asm};
+    // WebAssembly.Module has no API to recover bytes for a later export.
+    return {...executable(linked), binary:linked, offset, asm};
   };
 }

@@ -73,6 +73,8 @@ sources[lispPath] = lisp;
     <div id="status" role="status"></div>
     <div class="guide">
       <p id="tip"></p>
+      {uiPrograms.length > 0 && <button id="export" hidden disabled
+        title="Compile or run the app first, then save it as a standalone HTML file">Export Application</button>}
       <div id="forms" hidden>
         <button>(defun square (x) (* x x))</button>
         <button>(square 7)</button>
@@ -95,6 +97,8 @@ sources[lispPath] = lisp;
         Stop ends the worker, even during an infinite loop.</p>
       {uiPrograms.length > 0 && <p>Choose an x2cui example to edit a window. The UI tools add about 8 MB.
         <b>Run</b> can use the packaged helper on the first build.
+        After <b>Compile</b> or <b>Run</b>, <b>Export Application</b> saves an HTML file
+        that runs offline. Opening the file starts a fresh copy of the program.
         Use a browser with WebGL 2 and WebAssembly JSPI.
         Each app gets a temporary filesystem. Closing the app discards its files.
         Keep calling <code>app.frame()</code> so the browser can process input.
@@ -221,6 +225,9 @@ sources[lispPath] = lisp;
   form button:disabled { color: var(--muted-light); }
   #status { padding: 10px 16px; min-height: 39px; font: 12px/1.6 var(--mono); background: #292928; color: var(--code-ink); overflow-wrap: anywhere; }
   .guide { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  #export { border: 1px solid currentColor; color: var(--red-text); }
+  #export:hover { color: var(--dark); }
+  #export:disabled { color: var(--muted-dark); border-color: var(--line); cursor: default; }
   #forms { display: flex; gap: 6px; flex-wrap: wrap; }
   #forms button { height: auto; padding: 6px 8px; border: 1px solid var(--line); font: 12px var(--mono); }
   #forms button:hover { border-color: currentColor; }

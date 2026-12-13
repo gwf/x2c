@@ -6,6 +6,10 @@ Switch between **App**, **Output**, **Generated C** and **Header** while
 the program runs. **Restart** creates a new window from the cached module.
 **Stop**, editing the source or changing examples closes the window.
 
+After **Compile** or **Run**, click **Export Application** below the
+output pane to save the current build. See [standalone applications](export.md)
+for offline use and the optional conversion for macOS WebKit.
+
 [Wave 10](../wave10.md) supplies the compiled helper for the first run.
 Look for **Packaged helper** in the footer. Press **Run** after changing
 the heading or increment. The footer shows **Reused helper** when x2c
@@ -34,7 +38,7 @@ python3 -B -m http.server 0 --bind 127.0.0.1 --directory site/dist
 For the optional browser checks, run
 `node site/tests/try-browser.mjs http://127.0.0.1:PORT/` with the printed
 port. Omit the package command for the console editor and Lisp alone.
-A normal site build omits the editor. The UI files add 7.57 MB to the
+A normal site build omits the editor. The UI files add 7.67 MB to the
 [89 MB tool directory](../wave11.md). Selecting an example loads no compiler or SDK.
 
 ## What the browser builds

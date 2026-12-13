@@ -1,7 +1,5 @@
-// A fresh frame owns one SDL event loop and its canvas. Closing the
-// frame discards the application without disturbing the editor.
-import start from './host.mjs';
-
+// package.mjs appends this to the Emscripten module for both the
+// editor frame and the standalone HTML application.
 window.launch = async ({module, offset, asm}, report) => {
   const canvas = document.querySelector('canvas');
   if (!WebAssembly.Suspending) throw Error('x2cui requires WebAssembly JSPI.');
@@ -27,7 +25,7 @@ window.launch = async ({module, offset, asm}, report) => {
     ready(e.main ? instance : {exports:{...e, main:e.__main_argc_argv}});
   }
   canvas.onpointerdown = () => canvas.focus();
-  await start({canvas, instantiateWasm,
+  await Module({canvas, instantiateWasm,
     print:line => report({stdout:line + '\n'}),
     onRuntimeInitialized:() => report({ready:true}),
     onAbort:message => report({error:String(message)}),

@@ -1,28 +1,48 @@
-// Extend a local --site directory with the x2cui package and its web SDK.
+// Extend a local --site directory or adapt an exported x2cui application.
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {resolve, dirname, join} from 'node:path';
-import {gzipSync} from 'node:zlib';
+import {gunzipSync, gzipSync} from 'node:zlib';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {application} from './export.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../..');
 const pkg = join(root, 'packages/x2cui');
-const dir = resolve(process.argv[2], 'ui');
+const [target, input, output] = process.argv.slice(2);
+const lower = target === '--lower';
+if (!target || (lower ? !input || !output : input))
+  throw Error('Usage: node package.mjs SITE_DIR | --lower INPUT.html OUTPUT.html');
 const cc = process.env.WASM_CC || 'emcc';
 const work = mkdtempSync('/tmp/x2cui-sdk.');
 const read = path => readFileSync(path);
-const pack = (name, data) => writeFileSync(join(dir, name), gzipSync(JSON.stringify(data)));
+const config = key => execFileSync('em-config', [key], {encoding:'utf8'}).trim();
 function files(path, pattern) {
   return Object.fromEntries(readdirSync(path).filter(f => pattern.test(f))
     .map(f => [f, read(join(path, f)).toString()]));
 }
 
+// Include the same Emscripten notices as tools/app-package/app-package.
+function notices() {
+  const sdk = config('EMSCRIPTEN_ROOT');
+  const licenses = existsSync(join(sdk, 'LICENSE')) ? sdk : dirname(sdk);
+  const entries = {
+    'x2c/LICENSE':read(join(root, 'LICENSE')),
+    'x2c/NOTICE':read(join(root, 'NOTICE')),
+    ...files(join(root, 'LICENSES'), /\.txt$/),
+    ...files(join(pkg, 'LICENSES'), /\.txt$/),
+    'emscripten/LICENSE':read(join(licenses, 'LICENSE')),
+    'emscripten/AUTHORS':read(join(licenses, 'AUTHORS'))
+  };
+  for (const name of ['compiler-rt/LICENSE.TXT', 'libc/musl/COPYRIGHT', 'llvm-libc/LICENSE.TXT'])
+    entries[name] = read(join(sdk, 'system/lib', name));
+  return Object.entries(entries).map(([name, text]) => name + '\n' + text).join('\n\n');
+}
+
 // Use the packaged compiler and the browser's virtual paths. This also
 // gives the helper the same compiler identity and dependency manifest.
-async function buildHelper() {
-  const site = dirname(dir);
+async function buildHelper(site, pack) {
   const {translate} = await import(pathToFileURL(join(site, 'translate.mjs')));
   const input = 'packages/x2cui/examples/counter.x';
   const fetch = globalThis.fetch;
@@ -46,17 +66,13 @@ async function buildHelper() {
   }
 }
 
-try {
+function bindings() {
   // Keep the package's own build flags and archive order. Use the stock
   // counter executable to generate the SDL, WebGL and JSPI bindings.
   execFileSync('make', ['wasm-runtime'], {cwd:root, stdio:'inherit'});
   execFileSync('make', ['builds/web/counter.rsp'], {cwd:pkg, stdio:'inherit'});
-  const prefix = execFileSync('python3', ['-B', 'packages/tools/deps.py', 'path',
-    'packages/x2cui/dependency-wasm.json', 'prefix'], {
-    cwd:root, env:{...process.env, CC:cc, AR:'emar'}, encoding:'utf8'
-  }).trim();
-  const lib = dirname(execFileSync(cc, ['-m64', '--print-file-name=libc.a'], {encoding:'utf8'}).trim());
   execFileSync('tools/wasm-cc', ['-O0', '-g2', '@builds/web/counter.rsp', '-o', join(work, 'host.mjs'),
+    ...(lower ? ['-sMEMORY64=2'] : []),
     '-sALLOW_MEMORY_GROWTH=1', '-sEXIT_RUNTIME=1', '-sINITIAL_MEMORY=64MB', '-sMAXIMUM_MEMORY=1GB',
     '-sSTACK_SIZE=8MB', '-sMODULARIZE=1', '-sEXPORT_ES6=1', '-sENVIRONMENT=web',
     '-sJSPI', '-sASYNCIFY_IGNORE_INDIRECT=1', '-sMIN_WEBGL_VERSION=2', '-sMAX_WEBGL_VERSION=2',
@@ -70,6 +86,33 @@ try {
   const {exports:e} = new WebAssembly.Instance(base, stubs);
   const offset = Number(e.__start_em_asm.value);
   const asm = Buffer.from(e.memory.buffer, offset, Number(e.__stop_em_asm.value) - offset);
+  const host = read(join(work, 'host.mjs')) + '\n' + read(join(here, 'display.mjs'));
+  return {host, offset, asm, imports, exports};
+}
+
+// Only change the final program. The 32-bit table and memory require
+// matching Emscripten bindings for callbacks and memory growth.
+async function lowerApplication() {
+  const data = read(input).toString().match(/<script id="program" type="application\/gzip">([^<]+)<\/script>/);
+  if (!data) throw Error('Expected an exported x2cui application');
+  const wasm = gunzipSync(Buffer.from(data[1], 'base64'));
+  const opt = join(config('BINARYEN_ROOT'), 'bin', 'wasm-opt');
+  const binary = execFileSync(opt, ['-', '--memory64-lowering', '-o', '-'],
+    {input:wasm, maxBuffer:Infinity});
+  const {host, offset, asm} = bindings();
+  const html = await application({binary, offset, asm}, host, notices());
+  writeFileSync(output, await html.text(), {flag:'wx'});
+}
+
+async function packageSDK(site) {
+  const dir = join(site, 'ui');
+  const pack = (name, data) => writeFileSync(join(dir, name), gzipSync(JSON.stringify(data)));
+  const {host, offset, asm, imports, exports} = bindings();
+  const prefix = execFileSync('python3', ['-B', 'packages/tools/deps.py', 'path',
+    'packages/x2cui/dependency-wasm.json', 'prefix'], {
+    cwd:root, env:{...process.env, CC:cc, AR:'emar'}, encoding:'utf8'
+  }).trim();
+  const lib = dirname(execFileSync(cc, ['-m64', '--print-file-name=libc.a'], {encoding:'utf8'}).trim());
   const libraries = ['SDL2', 'GL-webgl2-getprocaddr', 'al', 'html5', 'stubs-debug',
     'c-debug', 'dlmalloc-debug', 'clang_rt.builtins', 'sockets'].map(s => 'lib' + s + '.a');
   const paths = {
@@ -95,9 +138,15 @@ try {
     exports:exports.filter(e => e.kind === 'function' || /^__(start|stop)_/.test(e.name)).map(e => e.name),
     archives, libraries, offset, asm:asm.toString('base64')
   });
-  copyFileSync(join(work, 'host.mjs'), join(dir, 'host.mjs'));
-  for (const name of ['toolchain.mjs', 'display.mjs']) copyFileSync(join(here, name), join(dir, name));
-  await buildHelper();
+  writeFileSync(join(dir, 'host.mjs'), host);
+  writeFileSync(join(dir, 'notices.txt'), notices());
+  for (const name of ['toolchain.mjs', 'export.mjs']) copyFileSync(join(here, name), join(dir, name));
+  await buildHelper(site, pack);
+}
+
+try {
+  if (lower) await lowerApplication();
+  else await packageSDK(resolve(target));
 } finally {
   rmSync(work, {recursive:true, force:true});
 }

@@ -1,5 +1,9 @@
 # Can Wasm replace a compiler helper?
 
+[Waves 12 and 13](ui/export.md) export an edited x2cui application as
+one offline HTML file. A separate local conversion ran the counter in
+macOS WKWebView with Memory64 disabled.
+
 [Wave 11](wave11.md) removes the unused LLVM resource files from the
 browser toolchain and measures the transfer with Brotli enabled.
 

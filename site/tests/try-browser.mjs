@@ -1,6 +1,7 @@
 // Optional check against a local build with X2C_TRY_DIR.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 
 const examples = new URL("../../examples/", import.meta.url);
@@ -84,6 +85,8 @@ try {
   assert.ok(!requests.some(url => url.includes("/try/ui/")));
   if (await button("open-ui").count()) {
     await button("open-ui").click();
+    const save = button("export");
+    assert.ok(await save.isDisabled());
     const counter = await source.inputValue();
     assert.match(counter, /A tiny counter/);
     await source.fill(counter.replace("A tiny counter", "Browser counter")
@@ -96,6 +99,7 @@ try {
     assert.match(await output.textContent(), /Browser counter/);
     await action("compile", /^Ready to run.*Reused C/);
     assert.equal(await page.locator("iframe").count(), 0);
+    assert.ok(await save.isEnabled());
     const canvas = page.frameLocator("#screen iframe").locator("canvas");
     const drawn = () => page.waitForFunction(() =>
       document.querySelector("#screen iframe")?.contentDocument.querySelector("canvas")?.height > 150);
@@ -115,10 +119,35 @@ try {
     }
     await action("run", /^x2cui running.*Reused executable/);
     await clickCounter("Count 7\n");
+    const before = requests.length;
+    const [download] = await Promise.all([page.waitForEvent("download"), save.click()]);
+    assert.equal(download.suggestedFilename(), "counter.html");
+    assert.ok(requests.slice(before).every(url => url.includes("/try/ui/")));
+    const dir = mkdtempSync("/tmp/x2c-export.");
+    const app = await browser.newPage({offline:true});
+    const network = [];
+    app.on("request", request => {
+      if (/^https?:/.test(request.url())) network.push(request.url());
+    });
+    try {
+      await download.saveAs(dir + "/counter.html");
+      await app.goto(pathToFileURL(dir + "/counter.html").href);
+      await app.waitForFunction(() => document.querySelector("canvas")?.height > 150);
+      await app.locator("canvas").click({position:{x:60, y:82}, delay:80});
+      await app.locator("#status").filter({hasText:"Count 7"}).waitFor();
+      assert.equal(await app.locator("#status").textContent(), "Count 7\n");
+      assert.match(await app.locator("details").textContent(), /emscripten\/LICENSE/);
+      assert.deepEqual(network, []);
+    } finally {
+      await app.close();
+      rmSync(dir, {recursive:true, force:true});
+    }
+    console.log("Standalone HTML started with fresh state and accepted input offline");
     await clickCounter("Count 7\nCount 14\n");
     await action("run", /^x2cui running.*Reused executable/);
     await clickCounter("Count 7\n");
     await source.fill((await source.inputValue()).replace("clicks += 7", "clicks += 9"));
+    assert.ok(await save.isDisabled());
     await action("run", /^x2cui running.*Reused helper.*Compiler queries [1-9].*Compile.*Link/);
     await clickCounter("Count 9\n");
     const incremental = await generated();

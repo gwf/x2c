@@ -50,7 +50,8 @@ SHA-256 matched for the generated C and headers, 51 application modules
 and 10 helper builds. Independent packages can embed different temporary
 paths for `private/loop.x` in `loop.o` and its linked helpers.
 
-With the empty archive, both browser bootstrap generations reproduced
-the recorded 6,271,081-byte compiler. The checks cover the current x2c
-inputs and command lines. Tools relying on YoWASP's own sysroot need
-the original distribution.
+With the empty archive, I ran the browser bootstrap with the vendor
+module and again with the optimized module. Both generations in each
+run reproduced the recorded 6,271,081-byte compiler. The checks cover
+the current x2c inputs and command lines. Tools relying on YoWASP's
+own sysroot need the original distribution.

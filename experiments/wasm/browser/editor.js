@@ -5,7 +5,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
   const statusLine = get('status'), actions = get('actions'), cancel = get('stop');
   const sample = get('sample'), edits = {}, form = get('repl'), line = get('expression');
   const isLisp = () => sample.value === lispPath;
-  const screen = get('screen');
+  const screen = get('screen'), save = get('export');
   const isUI = () => !!sample.selectedOptions[0]?.hasAttribute('data-ui');
   const tabs = screen ? ['app','c','h','console'] : ['c','h','console'];
   const embedded = get('binary');
@@ -51,6 +51,10 @@ function openEditor({sources, canRun, meta, lispPath}) {
     actions.hidden = active;
     cancel.hidden = !active && !session;
     if (screen) get('app').hidden = !isUI() || !session;
+    if (save) {
+      save.hidden = !isUI();
+      save.disabled = active || !result.binary;
+    }
     if (form) {
       form.hidden = !isLisp();
       line.disabled = get('send').disabled = !session || active;
@@ -70,7 +74,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
     const frame = document.createElement('iframe');
     frame.title = 'x2cui application';
     frame.srcdoc = '<!doctype html><style>body{margin:0}canvas{display:block;max-width:100%;max-height:100vh;margin:auto}</style>' +
-      '<canvas id="canvas" tabindex="0"></canvas><script type="module" src="./ui/display.mjs"><\/script>';
+      '<canvas id="canvas" tabindex="0"></canvas><script type="module" src="./ui/host.mjs"><\/script>';
     const send = data => {
       if (frame.isConnected) report({data});
     };
@@ -173,6 +177,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
         return runProgram();
       }
       delete result.module;
+      delete result.binary;
       statusLine.textContent = 'Loading Clang...';
       runner.postMessage({name:result.name, c:result.c, h:result.h, ui:isUI(), lisp:isLisp()});
     }
@@ -210,6 +215,24 @@ function openEditor({sources, canRun, meta, lispPath}) {
       ui:isUI(), helper, packaged:action !== 'all'});
   }
   for (const key of tabs) get(key).onclick = () => show(key);
+  if (save) save.onclick = async () => {
+    const app = result;
+    save.disabled = true;
+    try {
+      const {application} = await import('./ui/export.mjs');
+      const file = await application(app);
+      if (app !== result || !app.binary) return;
+      const link = document.createElement('a');
+      link.download = app.name + '.html';
+      link.href = URL.createObjectURL(file);
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    } catch (error) {
+      if (app === result) statusLine.textContent = 'Export failed. ' + error.message;
+    } finally {
+      if (app === result) save.disabled = actions.hidden || !app.binary;
+    }
+  };
   function clearResult() {
     if (actions.hidden || session) stop();
     result = {};
