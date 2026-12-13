@@ -33,6 +33,7 @@ const language = { ...grammar, name: "x2c" };
   <div class="hero-copy">
     <Fragment set:html={await render(introduction)} />
     <Fragment set:html={examples.at(-1)!.closing} />
+    {process.env.X2C_TRY_DIR && <p><a href={`${import.meta.env.BASE_URL}try/`}>Try x2c in your browser &rarr;</a></p>}
   </div>
   <aside class="hero-ideas" aria-labelledby="hero-ideas-title">
     <h2 id="hero-ideas-title">x2c's values expressed in code</h2>

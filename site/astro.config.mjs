@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
+import { cpSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
@@ -48,11 +49,26 @@ const translateExamples = () => {
   execFileSync(process.execPath, [script], { stdio: "inherit" });
 };
 
+// Only the local preview opts in to the experimental toolchain.
+const tryDir = process.env.X2C_TRY_DIR;
 export default defineConfig({
   integrations: [{
     name: "x2c-generated-examples",
     hooks: { "astro:build:start": translateExamples, "astro:server:setup": translateExamples },
-  }],
+  }, tryDir && {
+    name: "x2c-try",
+    hooks: {
+      "astro:config:setup"({ injectRoute }) {
+        injectRoute({
+          pattern: "/try",
+          entrypoint: fileURLToPath(new URL("./src/components/Try.astro", import.meta.url))
+        });
+      },
+      "astro:build:done"({ dir }) {
+        cpSync(tryDir, new URL("try/", dir), { recursive: true });
+      }
+    }
+  }].filter(Boolean),
   site: siteUrl,
   base: siteBase,
   output: "static",

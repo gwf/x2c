@@ -59,6 +59,7 @@ const taglines = [
     </div>
     <nav class="landing-nav" aria-label="Primary navigation">
       <div class="landing-site-nav">
+        {process.env.X2C_TRY_DIR && <a href={local("try/")} aria-current={currentPage === "try" ? "page" : undefined}>try x2c</a>}
         <a href={section("install")} data-header-section="install">install</a>
         <a href={section("packages")} data-header-section="packages">packages</a>
         <a href={local("cheatsheet/")} aria-current={currentPage === "cheatsheet" ? "page" : undefined}>cheatsheet</a>

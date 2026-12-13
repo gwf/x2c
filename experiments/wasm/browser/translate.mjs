@@ -1,0 +1,29 @@
+onmessage = async ({data:{input, source, bytes, host}}) => {
+  const log = [];
+  try {
+    if (!bytes) {
+      const file = await fetch(new URL('./compiler.wasm', import.meta.url));
+      if (!file.ok) throw Error('Cannot load the x2c compiler.');
+      bytes = new Uint8Array(await file.arrayBuffer());
+    }
+    const print = line => log.push(line);
+    const wasm = URL.createObjectURL(new Blob([bytes], {type:'application/wasm'}));
+    const m = await Module({thisProgram:'/x2c', print, printErr:print, locateFile:() => wasm});
+    if (host) {
+      const {project} = await import(host);
+      m.project = await project();
+    }
+    m.ENV.X2C_HOME = '/x';
+    m.FS.writeFile('/x2c', bytes);
+    m.FS.chdir('/x');
+    m.FS.mkdirTree(input.slice(0, input.lastIndexOf('/')));
+    m.FS.writeFile(input, source);
+    const rc = m.callMain(['translate', '-q', '-j', '1', '--out-dir', '/out', input]);
+    if (rc) throw Error('Translation failed');
+    const name = input.split('/').pop().slice(0, -2);
+    const read = ext => m.FS.readFile('/out/' + name + ext, {encoding:'utf8'});
+    postMessage({name, c:read('.c'), h:read('.h'), stats:m.project?.stats});
+  } catch (e) {
+    postMessage({error:log.join('\n') || String(e)});
+  }
+};

@@ -1,0 +1,224 @@
+function openEditor({sources, canRun, meta, lispPath}) {
+  const get = id => document.getElementById(id);
+  const host = meta ? new URL('./project.mjs', location.href).href : null;
+  const editor = get('source'), go = get('go'), run = get('run'), output = get('output');
+  const statusLine = get('status'), actions = get('actions'), cancel = get('stop');
+  const sample = get('sample'), edits = {}, form = get('repl'), line = get('expression');
+  const isLisp = () => sample.value === lispPath;
+  const embedded = get('binary');
+  let url = './translate.mjs', bytes;
+  if (embedded) {
+    for (const path of Object.keys(sources)) sample.add(new Option(path, path));
+    url = URL.createObjectURL(new Blob([get('worker').textContent], {type:'text/javascript'}));
+    const encoded = embedded.textContent;
+    bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(encoded) :
+      Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+    if (canRun) {
+      get('title').textContent = meta ? 'Meta playground' : 'Local playground';
+      document.title = 'x2c | ' + get('title').textContent;
+      get('kind').textContent = 'Memory64 / Clang + LLD / Local';
+      get('console').hidden = false;
+    } else {
+      actions.replaceChildren(go);
+      sample.replaceWith(document.createTextNode(sample.selectedOptions[0].text));
+    }
+  }
+
+  let tab, result = {}, translator, runner, session = false;
+  const commands = [];
+  let position = 0, draft = '';
+  function show(ext) {
+    tab = ext;
+    for (const key of ['c','h','console']) get(key).setAttribute('aria-pressed', String(tab === key));
+    const error = result.error || (tab === 'console' && result.runError);
+    output.className = error ? 'error' : tab === 'console' ? 'console' : '';
+    output.textContent = error || result[tab] || '';
+    output.scrollTop = tab === 'console' ? output.scrollHeight : 0;
+    output.scrollLeft = 0;
+  }
+  function append(text) {
+    result.console = ((result.console || '') + text).slice(-1024 * 1024);
+    if (tab === 'console') show(tab);
+  }
+  function busy(active) {
+    actions.hidden = active;
+    cancel.hidden = !active && !session;
+    if (form) {
+      form.hidden = !isLisp();
+      line.disabled = get('send').disabled = !session || active;
+      run.textContent = session ? 'Restart' : 'Run';
+    }
+  }
+  function finish(message) {
+    busy(false);
+    statusLine.textContent = message;
+    show(tab);
+  }
+  function stop() {
+    translator?.terminate();
+    translator = null;
+    runner?.terminate();
+    runner = null;
+    session = false;
+    finish('Stopped');
+  }
+
+  // Keep generated C and the executable only while the input is unchanged.
+  function start(action, expression) {
+    if (actions.hidden) return;
+    const evaluating = expression !== undefined;
+    if (session && !evaluating) stop();
+    busy(true);
+    const times = [];
+    let since = performance.now();
+    function record(label) {
+      const now = performance.now();
+      times.push(label + ' ' + (now - since).toFixed(1) + ' ms');
+      since = now;
+    }
+    function done(message) {
+      finish([message, ...times].join(' / '));
+    }
+    function fail(message) {
+      session = false;
+      result.runError = (result.console || '') + message;
+      show('console');
+      done(message.split('\n')[0]);
+    }
+    function buildOrRun() {
+      show('console');
+      if (!runner) runner = new Worker('./execute.mjs', {type:'module'});
+      runner.onerror = e => {
+        runner.terminate();
+        runner = null;
+        fail(e.message || 'Unable to start the playground worker.');
+      };
+      function runProgram() {
+        result.console = result.diagnostics;
+        statusLine.textContent = 'Running...';
+        runner.postMessage({module:result.module, lisp:isLisp()});
+      }
+      runner.onmessage = ({data}) => {
+        if (data.error) return fail(data.error);
+        if (data.stdout) return append(data.stdout);
+        if (data.stage) {
+          if (data.stage === 'Linking') record('Compile');
+          statusLine.textContent = data.stage + '...';
+        } else if (data.module) {
+          record('Link');
+          Object.assign(result, data);
+          result.console = data.diagnostics + 'Compiled and linked ' +
+            data.bytes.toLocaleString() + ' bytes. Press Run to execute.';
+          if (action === 'compile') return done('Ready to run');
+          runProgram();
+        } else if (data.ready || evaluating) {
+          session = true;
+          record(evaluating ? 'Evaluate' : 'Run');
+          append(data.ready ? 'Lisp is ready. Enter an expression below.\n' : data.value + '\n');
+          done('Lisp session');
+          line.focus({preventScroll:true});
+        } else {
+          record('Run');
+          result.console ||= '(no output)';
+          done('Exit ' + data.code + ' / ' + result.bytes.toLocaleString() + ' bytes');
+        }
+      };
+      if (evaluating) {
+        append('> ' + expression + '\n');
+        statusLine.textContent = 'Evaluating...';
+        return runner.postMessage({expression});
+      }
+      if (result.module && action === 'run') {
+        times.push('Reused executable');
+        return runProgram();
+      }
+      delete result.module;
+      statusLine.textContent = 'Loading Clang...';
+      runner.postMessage({name:result.name, c:result.c, h:result.h, lisp:isLisp()});
+    }
+    if (evaluating) return buildOrRun();
+    if (result.c && (action === 'compile' || action === 'run')) {
+      delete result.runError;
+      delete result.console;
+      if (!result.module || action === 'compile') times.push('Reused C');
+      return buildOrRun();
+    }
+    result = {};
+    show('c');
+    statusLine.textContent = 'Translating...';
+    translator = new Worker(url, {type:'module'});
+    function translated(data) {
+      translator.terminate();
+      translator = null;
+      record('Translate');
+      result = data;
+      if (data.stats?.bytes) {
+        times.push('Helper ' + data.stats.bytes.toLocaleString() + ' bytes');
+        times.push('Compiler queries ' + data.stats.queries);
+      }
+      if (data.error) return done('Translation failed');
+      if (action === 'translate') return done('Generated C and header');
+      buildOrRun();
+    }
+    translator.onmessage = e => translated(e.data);
+    translator.onerror = e => translated({error:e.message || 'The translator worker could not start.'});
+    translator.postMessage({input:sample.value, source:editor.value, bytes, host});
+  }
+  for (const key of ['c','h','console']) get(key).onclick = () => show(key);
+  function clearResult() {
+    if (actions.hidden || session) stop();
+    result = {};
+    show(canRun ? 'console' : 'c');
+    busy(false);
+    statusLine.textContent = isLisp() ? 'Run All starts a new Lisp session.' :
+      canRun ? 'Ready. Run All builds and runs from scratch.' : 'Ready to translate.';
+  }
+  function loadExample() {
+    editor.value = edits[sample.value] ?? sources[sample.value];
+    editor.scrollTo(0, 0);
+    if (line) {
+      line.value = draft = '';
+      commands.length = position = 0;
+    }
+    clearResult();
+  }
+  sample.onchange = loadExample;
+  get('reset').onclick = () => { delete edits[sample.value]; loadExample(); };
+  editor.oninput = () => {
+    edits[sample.value] = editor.value;
+    clearResult();
+  };
+  editor.onkeydown = e => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+      e.preventDefault();
+      start(canRun ? 'run' : 'translate');
+    }
+  };
+  if (form) {
+    line.onkeydown = e => {
+      if (!['ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      if (position === commands.length) draft = line.value;
+      position = Math.min(commands.length, Math.max(0, position + (e.key === 'ArrowUp' ? -1 : 1)));
+      line.value = commands[position] ?? draft;
+    };
+    form.onsubmit = e => {
+      e.preventDefault();
+      if (!session || !line.value.trim()) return;
+      commands.push(line.value);
+      if (commands.length > 100) commands.shift();
+      position = commands.length;
+      start('evaluate', line.value);
+      line.value = draft = '';
+    };
+  }
+  cancel.onclick = stop;
+  go.onclick = () => start('translate');
+  if (canRun) {
+    get('compile').onclick = () => start('compile');
+    run.onclick = () => start('run');
+    get('all').onclick = () => start('all');
+  }
+  loadExample();
+  if (!canRun) start('translate');
+}

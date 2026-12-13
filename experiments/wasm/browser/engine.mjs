@@ -53,11 +53,14 @@ export async function prepare() {
       const object = llvm([...compile, name], {...includes, ...files});
       inputs[name + '.o'] = object['main.o'];
     }
-    if (reactor) Object.assign(inputs, {'loop.o':loop, 'guest.o':guest, 'crt1_reactor.o':crt});
+    if (reactor === 'project') Object.assign(inputs, {'loop.o':loop, 'guest.o':guest});
+    if (reactor) inputs['crt1_reactor.o'] = crt;
     else inputs['crt1.o'] = start;
     Object.assign(inputs, libs);
     progress('Linking');
-    const flags = reactor ? ['--no-entry', '--export=run', '--export=_initialize'] : [];
+    const flags = reactor ? ['--no-entry', '--export=_initialize'] : [];
+    if (reactor === 'project') flags.push('--export=run');
+    if (reactor === 'lisp') flags.push('--export=malloc', '--export=free', '--export=lisp_eval');
     const linked = llvm([...link, ...flags, ...Object.keys(inputs)],
       {...inputs, 'unsupported.txt':unsupported.join('\n')});
     const program = linked['main.wasm'];
@@ -67,10 +70,10 @@ export async function prepare() {
 
 // Standalone Emscripten passes 64-bit addresses and sizes, including the
 // two fields of each iovec. These programs have no files or environment.
-export function instantiate(module, env = {}) {
+export function instantiate(module, env = {}, write) {
   let instance, code = 0, size = 0;
   const exit = {};
-  const output = new Uint8Array(1024 * 1024);
+  const output = write ? null : new Uint8Array(1024 * 1024);
   const memory = () => new DataView(instance.exports.memory.buffer);
   const put = (p, value) => memory().setBigUint64(Number(p), BigInt(value), true);
   const wasi = {
@@ -104,8 +107,12 @@ export function instantiate(module, env = {}) {
       for (let i = 0, p = Number(iov); i < count; i++, p += 16) {
         const offset = Number(view.getBigUint64(p, true));
         const length = Number(view.getBigUint64(p + 8, true));
-        if (length > output.length - size) throw Error('Output exceeded 1 MiB.');
-        output.set(new Uint8Array(view.buffer, offset, length), size);
+        const bytes = new Uint8Array(view.buffer, offset, length);
+        if (write) write(bytes);
+        else {
+          if (length > output.length - size) throw Error('Output exceeded 1 MiB.');
+          output.set(bytes, size);
+        }
         size += length;
       }
       put(n, size - start);
@@ -116,7 +123,7 @@ export function instantiate(module, env = {}) {
     env[name] = () => { throw Error('Unsupported in the playground: ' + name); };
   }
   instance = new WebAssembly.Instance(module, {env, wasi_snapshot_preview1: wasi});
-  const text = () => new TextDecoder().decode(output.subarray(0, size));
+  const text = () => output ? new TextDecoder().decode(output.subarray(0, size)) : '';
   if (instance.exports._initialize) {
     instance.exports._initialize();
     return instance.exports;

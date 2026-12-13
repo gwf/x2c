@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import gallery from "../../../examples/gallery.json";
 import { slides, articles, playgroundExamples } from "./examples";
-import { galleryExampleId, nativeReason } from "../../scripts/playground-examples.mjs";
+import { embeddedData, galleryExampleId, nativeReason } from "../../scripts/playground-examples.mjs";
 
 type ExampleMarkdown = MarkdownInstance<Record<string, any>>;
 const published = new Map(playgroundExamples.map(entry => [entry.id, entry]));
@@ -93,3 +93,8 @@ export const exampleRoutes = {
   "tours/essentials": "essentials/",
   "tours/language": "language/",
 };
+
+// The editor builds one translation unit with no input files or threads.
+export const editable = (entry: typeof exampleEntries[number]) =>
+  Boolean(process.env.X2C_TRY_DIR) && entry.program && !entry.nativeReason &&
+  entry.profile !== "threads" && embeddedData(entry.source).length === 0;

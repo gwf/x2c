@@ -15,7 +15,7 @@ export async function project() {
       else if (!name.endsWith('.h')) continue;
       files[name] = fs.readFile(dir + '/' + name);
     }
-    const result = build(files, sources, true);
+    const result = build(files, sources, 'project');
     stats.bytes = result.bytes;
     return instantiate(result.module, {
       push:(offset, n) => exchange.push(offset, n),

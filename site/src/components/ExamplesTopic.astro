@@ -1,6 +1,6 @@
 ---
 import GeneratedSource from "./GeneratedSource.astro";
-import { exampleEntries, tourSections } from "../lib/example-catalog";
+import { editable, exampleEntries, tourSections } from "../lib/example-catalog";
 const { topic = "love" } = Astro.props;
 const cards = import.meta.glob<string>("../../assets/social/*.svg", { query: "?url", import: "default", eager: true });
 const entries = exampleEntries.filter(entry => entry.section === topic && topic !== "programs" && !entry.article);
@@ -60,7 +60,9 @@ const notes = await Promise.all(entries.map(async entry => {
       <div><h3>Expected output</h3><pre aria-label="Expected output">{entry.output || "No console output."}</pre></div>
     </section>
   </> : <>
-    <div class="reading-run"><button type="button" data-run hidden>Run</button><button type="button" data-stop hidden>Stop</button>{["love/files", "power/counting"].includes(entry.id) && <label>Input file <input type="file" data-input-file multiple /></label>}<span data-status role="status"></span></div>
+    <div class="reading-run"><button type="button" data-run hidden>Run</button><button type="button" data-stop hidden>Stop</button>
+      {editable(entry) && <a href={`${import.meta.env.BASE_URL}try/?example=${entry.id}`}>Edit and run</a>}
+      {["love/files", "power/counting"].includes(entry.id) && <label>Input file <input type="file" data-input-file multiple /></label>}<span data-status role="status"></span></div>
     <div data-downloads></div>
     <section class="reading-output" data-output-comparison aria-label="Program results">
       <div><h3 data-output-title>Actual output</h3><pre data-output role="log" aria-label="Actual output"></pre></div>

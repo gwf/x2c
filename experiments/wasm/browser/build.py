@@ -38,15 +38,22 @@ def build_compiler(work, meta, stage_root=ROOT):
             "--embed-file", "x@/x", "-o", "compiler.mjs"], cwd=work, check=True)
 
 
-def build(work, output, playground, meta):
+def build(work, output, playground, meta, *, site=False):
     build_compiler(work, meta)
     module = (work / "compiler.wasm").read_bytes()
     loader = (work / "compiler.mjs").read_text()
+    worker = (HERE / "translate.mjs").read_text()
+    editor = (HERE / "editor.js").read_text()
     examples = ["foreach.x"]
     if playground:
         from toolchain import stage
         output.mkdir(parents=True, exist_ok=True)
         stage(work, output, meta)
+        if site:
+            (output / "compiler.wasm").write_bytes(module)
+            (output / "translate.mjs").write_text(loader + "\n" + worker)
+            (output / "editor.js").write_text(editor)
+            return
         output = output / "index.html"
         examples.extend(["magic/runtime.x", "magic/macros.x", "magic/templates.x",
                          "power/iterators.x", "power/match.x"])
@@ -61,6 +68,8 @@ def build(work, output, playground, meta):
     output.write_text(page.replace("EXAMPLE_SOURCES", json.dumps(sources).replace("<", "\\u003c"))
                       .replace("WITH_META", "true" if meta else "false")
                       .replace("CAN_EXECUTE", "true" if playground else "false")
+                      .replace("WORKER_CODE", worker)
+                      .replace("EDITOR_CODE", editor)
                       .replace("COMPILER_BYTES", b64encode(module).decode())
                       .replace("COMPILER_LOADER", loader.replace("</script", "<\\/script")))
     print(len(module), "Wasm bytes,", output.stat().st_size, "HTML bytes", output)
@@ -73,6 +82,9 @@ if __name__ == "__main__":
                         help="include the WebAssembly Clang toolchain from npm")
     parser.add_argument("--meta", action="store_true",
                         help="build the playground with browser project helpers")
+    parser.add_argument("--site", action="store_true",
+                        help="write the meta playground as separate, on-demand site assets")
     args = parser.parse_args()
     with TemporaryDirectory(dir="/tmp") as tmp:
-        build(Path(tmp), args.output.absolute(), args.playground or args.meta, args.meta)
+        meta = args.meta or args.site
+        build(Path(tmp), args.output.absolute(), args.playground or meta, meta, site=args.site)
