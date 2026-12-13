@@ -22,8 +22,10 @@ after one warmup, rotating the order across languages. The measured
 revision was `f376e0aa4f9d75f5298b787a6563593519b22c66`.
 
 Across the eight shared problems, tuned x2c took **1.01x C elapsed time**
-and **0.90x Rust elapsed time**. These are geometric means of per-problem
-ratios. Java timings include fresh-JVM startup and JIT compilation.
+and **0.90x Rust elapsed time**. These geometric means apply to the small
+local inputs. Process and worker startup can account for much of a short
+run. The ratios can change substantially at larger input sizes. Java
+timings include fresh-JVM startup and JIT compilation.
 
 ## Comparing two revisions of the tuned programs
 

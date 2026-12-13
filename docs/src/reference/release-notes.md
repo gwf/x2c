@@ -22,8 +22,9 @@ commands, and packages since the previous release.
    lockfile. Reinstall other packages with `x2c install`. If you already
    upgraded, reinstall any source packages compiled with 0.16.3.
 4. Review [region diagnostics](../guide/regions.md) in existing code.
-   Rename file-scope identifiers consisting of two underscores followed
-   by digits, such as `__1`. Names such as `_1` remain reserved.
+   Rename identifiers consisting of two underscores followed by digits,
+   such as `__1`. This includes locals, parameters and members as well
+   as file-scope names. Names such as `_1` remain reserved.
 5. For values with a registered exporter, pass the value directly to
    [`send_owned`](../guide/channels.md#borrow-or-hand-off-storage).
    The channel creates a transport scope. Preparing another one as in
@@ -67,7 +68,8 @@ result checks.
 - Install the new `app_update` package with `x2c install app_update`.
   `x2c-app-package` packages native and browser applications from a
   manifest. The [Python bridge](../guide/python.md) lets Python programs
-  import x2c source files as modules.
+  import x2c source files as modules. Build the wheel from a checkout
+  with `make python-wheel`.
 - Two new experimental packages require a checkout. `file_store` provides
   named files and application settings through `FileStore.preferences`.
   `gpu` renders native and browser WebGPU scenes. `gpu/cui` presents
