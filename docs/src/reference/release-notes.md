@@ -5,33 +5,76 @@ commands, and packages since the previous release.
 
 ## 0.17.0 (2026-12-12)
 
-- Installations now include `x2c repl`, `x2c bind`, `x2c lint`, and
-  `x2c graph`. Use them to inspect a running session, generate C bindings,
-  check source style, and query compiler analysis.
-- Rename identifiers consisting of two underscores followed by digits,
-  such as `__1`. The compiler now reserves these names for private
-  file-scope declarations. Names such as `_1` remain reserved.
+### Upgrading from 0.16.3
+
+1. Stop builds and run `x2c list`. Record the packages and any local
+   sources you will need to reinstall. Remove packages built with 0.16.3
+   using `x2c remove NAME`, including source packages such as `autodiff`.
+   The 0.16.3 updater can leave their compiled archives behind.
+2. [Update the compiler](../guide/installation.md#install-a-release)
+   before installing packages by name. The release index supplies native
+   bundles for the new compiler. Rebuild local packages and C consumers
+   with the matching headers and runtime. The layout of
+   `X2CChannelMonitor` changed.
+3. In each project, remove the old native `bundle` rows from `x2c.lock`.
+   Keep the `source` rows to preserve their pins. Run `x2c build` to resolve
+   the missing rows and compile source dependencies. Commit the updated
+   lockfile. Reinstall other packages with `x2c install`. If you already
+   upgraded, reinstall any source packages compiled with 0.16.3.
+4. Review [region diagnostics](../guide/regions.md) in existing code.
+   Rename file-scope identifiers consisting of two underscores followed
+   by digits, such as `__1`. Names such as `_1` remain reserved.
+5. For values with a registered exporter, pass the value directly to
+   [`send_owned`](../guide/channels.md#borrow-or-hand-off-storage).
+   The channel creates a transport scope. Preparing another one as in
+   0.16.3 can leave that scope alive. Raw pointers and custom allocations
+   without an exporter still need a dedicated scope.
+
+`String.hash` and `Substring.hash` changed for text of 64 bytes or more.
+Recompute any saved hashes. A `Map` with these keys can list entries in a
+different order. On an Apple M4 Max, 128 calls to `Substring.hash` on 1 MiB
+slices took 38.7 million CPU cycles with the new algorithm and 287.7 million
+with the previous one. These five-run medians include process startup and
+result checks.
+
+### Language and runtime
+
 - Libraries can declare region effects across translation units.
-  `--strict-regions` makes lifetime findings errors. For short-lived
-  allocations, `Scope.open_arena()` opens a slab-backed region.
-- Typed collection generators build arrays, maps, and sets. `$derive`
-  supplies record operations, and `$ffi.handle` wraps a native resource
-  with cleanup. Rewrite rules can match statement and operator forms.
+  `--strict-regions` makes lifetime findings errors.
+  `Scope.open_arena()` opens a slab-backed region.
+- [Typed collection generators](../guide/collections.md) build arrays,
+  maps and sets. [`$derive`](../guide/deriving-records.md) adds
+  `<hash>`, `<compare>`, `<var>`, `<export>` and `defaults:`. It now
+  rejects unknown operation names. `$ffi.handle` wraps a native resource
+  with cleanup. Rewrite rules can match statements and operators.
+- [Channels](../guide/channels.md) add `try_send`, `try_receive` and
+  `Channel.select`. [Tasks](../guide/contexts-and-threads.md) can call
+  `Task.sleep` and `Task.yield`. The [HTTP server](../guide/networking.md)
+  accepts `mode: <tasks>` to run workers on one OS thread.
+- Ordinary datum input rejects `x2c.token` addresses. Only private
+  compiler frames can carry them. Translation and linking use exclusive
+  temporary outputs. Recursive directory removal does not follow links.
+
+### Commands and packages
+
+- Installations now include `x2c repl`, `x2c bind`, `x2c lint` and
+  `x2c graph`. The language server applies incremental edits.
+  New projects include a runnable test.
 - A host built with `--export-runtime` can load functions built with
-  `--kind module`. Package consumers now link transitive archive imports.
-- The language server applies incremental edits. New projects include a
-  runnable test. The x2cui Lisp view renders component trees and routes
-  messages through enclosing blocks.
-- The hash algorithm changes for text of 64 bytes or more. A `Map` with
-  such keys can list entries in a different order. On an Apple M4 Max,
-  128 calls to `Substring.hash` on 1 MiB slices took 38.7 million CPU
-  cycles with the new algorithm and 287.7 million with the previous one.
-  These five-run medians include process startup and result checks.
-- Experimental checkout-only `gpu` renders native and browser WebGPU scenes;
-  `gpu/cui` presents x2cui on the same drawable. x2cui also adds `AppMenu`,
-  clipboard actions, and frameless Cocoa windows.
-- `file_store` adds application settings through `FileStore.preferences`.
-  `x2c-app-package` packages native and browser applications from a manifest.
+  `--kind module`. Consumers link transitive archive imports.
+  [Package installation](../guide/packages.md#install-packages) can build
+  source packages with a `dependency.json` manifest.
+- Install the new `app_update` package with `x2c install app_update`.
+  `x2c-app-package` packages native and browser applications from a
+  manifest. The [Python bridge](../guide/python.md) lets Python programs
+  import x2c source files as modules.
+- Two new experimental packages require a checkout. `file_store` provides
+  named files and application settings through `FileStore.preferences`.
+  `gpu` renders native and browser WebGPU scenes. `gpu/cui` presents
+  x2cui on the same drawable.
+- The x2cui Lisp view renders component trees and routes messages through
+  enclosing blocks. x2cui also adds `AppMenu`, clipboard actions and
+  frameless Cocoa windows.
 
 ## 0.16.3 (2026-11-23)
 

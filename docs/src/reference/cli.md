@@ -829,11 +829,12 @@ Source installations report the `make install` command for their checkout.
 Unknown-origin installations require an explicit reinstall to establish their
 origin. A release update does not switch a source installation to releases.
 
-Stop builds and other installation work before updating. Native packages built
-for a different compiler version block replacement; remove those packages with
-`x2c remove`, update, and reinstall compatible packages. Source packages are
-retained. Unrelated files outside `packages/` also block release replacement.
-Move those files outside the prefix before retrying.
+Stop builds and other installation work before updating. Native bundles and
+source packages built for another compiler version block replacement.
+Use `x2c list` and `x2c remove NAME` before updating. Reinstall the packages
+with the new compiler and [update native pins](../guide/packages.md#pin-packages-in-a-project).
+Move any unrelated files outside the prefix. The installer rejects
+unexpected files outside `packages/`.
 
 The installer stages and checks the replacement before changing the prefix.
 It excludes concurrent installers and restores the old prefix after a handled

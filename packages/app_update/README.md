@@ -6,7 +6,14 @@ macOS replaces the app bundle. Ubuntu installs the Debian package through
 APT and asks for authorization through polkit. The running session continues
 until the user quits and opens the new build.
 
-Build and install the package with the compiler used for the app:
+Install the source package with the compiler used for the app.
+
+```sh
+x2c install app_update
+```
+
+To build a native bundle from an x2c checkout instead, set `X2C_HOME`
+to the compiler installation and run these commands at the repository root.
 
 ```sh
 make -C packages/app_update X2C="$X2C_HOME/bin/x2c" bundle

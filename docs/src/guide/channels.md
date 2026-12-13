@@ -128,6 +128,11 @@ pool, `ArrayString`, `MapStringString`, and `MapStringInt` move in O(1); from
 an isolated `Context` or nested pool, private canonical strings are
 recanonicalized into the process root pool during the send.
 
+When upgrading from 0.16.3, remove any scope you created solely to
+transport a value with a registered exporter. Pass the value directly to
+`send_owned`. Otherwise the original scope can remain open after delivery.
+Keep a dedicated scope for raw allocations without an exporter.
+
 Built-in container movement is physical, not a traversal of keys, elements, or
 referenced objects. The transport scope stays detached while queued. Do not
 move a payload into `channel.scope()` yourself; that scope is not a shared

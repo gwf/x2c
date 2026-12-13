@@ -1109,6 +1109,10 @@ family tag by default and can still convert to a boxed Block. Request
 `box: 1` for a family tag and converters, or `tag: <name>` to select
 the tag. Boxing requires a conversion to Var for the element type.
 
+When you export a boxed array, the runtime also exports nested `Array`,
+`Map`, `List`, `String`, `Var` and exportable record elements into the
+destination context. A raw pointer still refers to the original storage.
+
 ### Generate a native map or set
 
 ```x2c
@@ -1133,6 +1137,12 @@ membership changed. `a.unite(b)` adds the members of `b` to `a`.
 `a.intersect(b)` and `a.difference(b)` return new sets.
 `a.is_subset(b)` checks whether every key in `a` also appears in `b`.
 Native record keys supply `hash` and `equal` methods.
+
+For generated maps and sets, the default floating-point key comparison
+treats two NaNs with the same representation as the same key. Inserting
+that key twice updates one entry. Different NaN payloads remain distinct.
+Positive and negative zero name the same key. Floating-point array elements
+and map values still use ordinary numeric equality.
 
 New map and set families support the same `box: 1` and `tag:` options
 as generated arrays. Two statically typed containers compare by content.

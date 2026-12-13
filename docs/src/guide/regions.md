@@ -141,6 +141,13 @@ cover:
   out is not followed;
 - callbacks and function pointers, including entry points a Lisp binding
   calls;
+- backing storage of typed collections or a closure's borrowed captures
+  when you use `Scope.move` on the handle. That operation moves only one
+  allocation. Use the collection's `move_to` method where available and
+  keep borrowed captures alive for every call;
+- a replacement of an `auto` local through a reference parameter. Cleanup
+  acts on the value in the local at scope exit, even when a helper wrote
+  that value;
 - calls into functions defined in other units that do not declare a
   `$region.effect` contract; such a call is assumed to keep none of its
   arguments and to return no tracked storage;
