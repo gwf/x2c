@@ -79,12 +79,12 @@ $map.builtin(MapLongDouble, long, double, tag: <maplongdou>);
 $map.builtin(MapStringString, String, String, tag: <mapstrings>, grow_tail: 1);
 $map.builtin(MapStringInt, String, int, tag: <mapstrint>, cached_hash: 1);
 
+#include "group-match.h"
+
 static String *_string_int_key(MapStringInt m, unsigned index) {
   struct MapStringIntRecord *records = m.entries;
   return &records[index].key;
 }
-
-#include "group-match.h"
 
 $grouped.finder(
   MapStringInt, Substr, struct MapStringIntRecord, find_substr,
