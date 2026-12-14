@@ -171,6 +171,10 @@ The checker can also miss uses of borrowed `catch` details after the arm
 ends. To keep a copy, call [`Error.snapshot`](exceptions.md#catching-by-cause)
 inside the arm.
 
+When you use `Scope.transfer` to attach a scope to a new parent, destroying
+the parent also destroys the attached subtree. Even with
+`--strict-regions`, the checker can miss a later use of that storage.
+
 The checker can miss the backing storage of a typed Map or Set when you
 use `Scope.move` on its handle. Use `values.move_to(output)` to move the
 whole collection into the caller's `Scope`. Keep any borrowed elements

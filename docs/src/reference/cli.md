@@ -699,8 +699,11 @@ index, the same way [`x2c install <name>`](#packages) does, and `--index`
 selects another index. The resolution is then written to `x2c.lock` beside
 the manifest, one `name version kind platform url sha256` row per package.
 Keep that file with the manifest so a later build reproduces the same
-packages. A manifest with no `[dependencies]` section pins nothing, so a
-lockfile left beside it is removed.
+packages. Native `bundle` rows are platform-specific. Before building on
+another platform, [remove incompatible
+rows](../guide/packages.md#pin-packages-in-a-project).
+A manifest with no `[dependencies]` section pins nothing, so a lockfile
+left beside it is removed.
 
 If the lockfile covers every pin and the x2c home already contains those
 versions, the build reads no index and makes no network request.

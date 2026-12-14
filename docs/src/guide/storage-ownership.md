@@ -82,13 +82,14 @@ Object references may form cycles. The lifetime hierarchy must not.
 ```x2c
 Scope graph = auto Scope.new();
 Array first = [], second = [];
-first.move_to(&graph);
-second.move_to(&graph);
 first.push(second);
 second.push(first);
+first.move_to(&graph);
+second.move_to(&graph);
 ```
 
-Both vertices belong to `graph`. Its cleanup destroys both vertices without
+Each `push` stores a reference. The two `move_to` calls give both vertices
+the same owner, `graph`. Its cleanup destroys both vertices without
 following their edges. Neither vertex individually owns the other. To add a
 sibling later, move a new vertex to `Scope.owner(first)`. A node reference
 alone does not grant authority to destroy the common owner.

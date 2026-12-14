@@ -1255,9 +1255,13 @@ raises `<bad-types>`. Each raises before storing, so a failed update leaves
 the element as it was.
 
 With a `Var` right operand, a numeric element follows the same rules as a
-scalar of its type. For example, if `factor` is a `Var` holding `1.5`,
-`values[i] *= factor` changes an `int` element from `12` to `18`. The
+scalar of its type. For example, if `values` is an `ArrayInt` and `factor`
+is a `Var` holding `1.5`, `values[i] *= factor` changes `12` to `18`. The
 conversion to `int` applies to the product.
+
+In 0.17.0, keep the array in a variable of its declared type for this
+update. If a `Var` named `v` holds the array, `v[i] *= factor` converts
+`1.5` to `1` before multiplying and leaves `12` unchanged.
 
 An `ArrayChar` *store* loop has an extra cost: it cannot keep the element base
 in a register, because a byte store may alias any object, including that base.
@@ -1441,10 +1445,11 @@ label=x2c
 These types adopt `protocol Var`, so their `getindex`, `setindex`,
 `updateindex`, and `postfixindex` members also provide bracket reads, writes,
 compound updates, and numeric postfix updates. Numeric values use native
-arithmetic with native operands. A `Var` right operand follows the same
-rules as for a packed `Array`. For `MapStringString`, `<+>` concatenates,
-and both postfix operators raise
-`<bad-op>`. In all four families `<+>` initializes an absent key from the
+arithmetic with native operands. For a `Var` operand or receiver, numeric
+maps follow the [packed array rules](#packed-typed-arrays), including the
+limitation on updates through a `Var` receiver. For `MapStringString`,
+`<+>` concatenates, and both postfix operators raise `<bad-op>`.
+In all four families `<+>` initializes an absent key from the
 right-hand side, and every other update requires an existing one. If a
 numeric `+=` cannot convert the initial value, the key stays absent.
 

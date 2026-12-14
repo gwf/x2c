@@ -191,6 +191,11 @@ with the arguments in `greet.native.rsp`. It never rebuilds the package, so
 consumers can use a read-only package tree. A target in `x2c.toml` can set
 `package-dirs` instead of passing the flag.
 
+If you import both a package and one of its dependencies, import the
+dependency first. For example, if `gamma` imports `alpha`, import `alpha`
+before `gamma` in your program. In the reverse order, the compiler can
+report that a public name in `alpha` is missing.
+
 `as` is optional; `import "greet";` binds the alias `greet`. The alias is
 only a way to spell names. The generated C always uses the package's own
 prefix.
@@ -594,6 +599,14 @@ satisfy the lockfile, you can build offline because the compiler skips the
 index. If a package needs reinstalling, the compiler uses the archive
 recorded in the lockfile.
 
+Each native `bundle` row pins an archive for one operating system and
+architecture. On a different platform, the build can install that same
+archive and fail at link time. Before building there, remove the `bundle`
+rows for other platforms from your local copy of `x2c.lock`. Keep the
+`source` rows. If you already installed a bundle for the wrong platform,
+run `x2c remove NAME` for that package. Run `x2c build` to select bundles
+for this machine.
+
 Two source archives can have the same package name and version. If the
 installed archive's recorded SHA-256 differs from the selected digest,
 the build stops. Run `x2c remove NAME` and rebuild to install the pinned
@@ -602,10 +615,14 @@ package installed explicitly from a local path keeps its role as a local
 override at the recorded version.
 
 After a compiler upgrade, remove the old `bundle` rows from `x2c.lock`.
-Keep the `source` rows. Run `x2c build` to resolve the native bundles
-again and rebuild the missing source packages from their pinned archives.
-Check the new rows and commit the lockfile. Deleting the entire file can
-change unrelated source pins.
+Keep the `source` rows for archives you want to reuse. Run `x2c build` to
+resolve the native bundles and rebuild missing source packages.
+
+To switch to a new source archive at the same version, delete only that
+package's `source` row. If the old package is still installed, run
+`x2c remove NAME`. Run `x2c build` to select the archive from the current
+index. Check the new rows and commit the lockfile. Deleting the entire
+file can change unrelated source pins.
 
 To change a version, edit the manifest and build again; the lockfile is
 rewritten. `x2c remove` still deletes an installed package, and the next
