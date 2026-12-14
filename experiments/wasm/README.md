@@ -1,5 +1,9 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 18](ui/web-app.md) exports an x2cui program as an installable
+web app. Pocket Counter saves a file on each device, starts offline
+after installation and keeps its count across program updates.
+
 [Wave 17](wave17.md) lets the browser translate ordinary examples and
 use packaged or saved helpers without fetching the C toolchain. Building
 a new helper or compiling a program still loads Clang and LLD.

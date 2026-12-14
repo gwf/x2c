@@ -1,11 +1,11 @@
 // Extend a local --site directory or adapt an exported x2cui application.
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {resolve, dirname, join} from 'node:path';
 import {gunzipSync, gzipSync} from 'node:zlib';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {application} from './export.mjs';
+import {application, offlineWorker} from './export.mjs';
 import {packageInterfaces} from '../browser/interfaces.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -14,7 +14,7 @@ const pkg = join(root, 'packages/x2cui');
 const [target, input, output] = process.argv.slice(2);
 const lower = target === '--lower';
 if (!target || (lower ? !input || !output : input))
-  throw Error('Usage: node package.mjs SITE_DIR | --lower INPUT.html OUTPUT.html');
+  throw Error('Usage: node package.mjs SITE_DIR | --lower INPUT.html OUTPUT.html | --lower APP_DIR NEW_DIR');
 const cc = process.env.WASM_CC || 'emcc';
 const work = mkdtempSync('/tmp/x2cui-sdk.');
 const read = path => readFileSync(path);
@@ -67,12 +67,11 @@ async function buildHelper(site, pack) {
   }
 }
 
-function bindings() {
+function bindings(web = false) {
   // Keep the package's own build flags and archive order. Use the stock
   // counter executable to generate the SDL, WebGL and JSPI bindings.
-  execFileSync('make', ['wasm-runtime'], {cwd:root, stdio:'inherit'});
-  execFileSync('make', ['builds/web/counter.rsp'], {cwd:pkg, stdio:'inherit'});
   execFileSync('tools/wasm-cc', ['-O0', '-g2', '@builds/web/counter.rsp', '-o', join(work, 'host.mjs'),
+    ...(web ? ['-lidbfs.js', '-sEXPORTED_RUNTIME_METHODS=FS,IDBFS,callMain'] : []),
     // Safari 27.3 on iPhone compiled the Memory64 program. Emscripten
     // 6.0.13 otherwise rejects every Safari version before startup.
     lower ? '-sMEMORY64=2' : '-sMIN_SAFARI_VERSION=270300',
@@ -81,6 +80,7 @@ function bindings() {
     '-sJSPI', '-sASYNCIFY_IGNORE_INDIRECT=1', '-sMIN_WEBGL_VERSION=2', '-sMAX_WEBGL_VERSION=2',
     '-sGL_ENABLE_GET_PROC_ADDRESS=1'], {cwd:pkg, stdio:'inherit'});
 
+  const host = read(join(work, 'host.mjs')) + '\n' + read(join(here, 'display.mjs'));
   const base = new WebAssembly.Module(read(join(work, 'host.wasm')));
   const imports = WebAssembly.Module.imports(base);
   const exports = WebAssembly.Module.exports(base);
@@ -89,22 +89,29 @@ function bindings() {
   const {exports:e} = new WebAssembly.Instance(base, stubs);
   const offset = Number(e.__start_em_asm.value);
   const asm = Buffer.from(e.memory.buffer, offset, Number(e.__stop_em_asm.value) - offset);
-  const host = read(join(work, 'host.mjs')) + '\n' + read(join(here, 'display.mjs'));
-  return {host, offset, asm, imports, exports};
+  return {host:web ? host + '\n' + read(join(here, 'web-runtime.mjs')) : host, offset, asm, imports, exports};
 }
 
 // Only change the final program. The 32-bit table and memory require
 // matching Emscripten bindings for callbacks and memory growth.
 async function lowerApplication() {
-  const data = read(input).toString().match(/<script id="program" type="application\/gzip">([^<]+)<\/script>/);
+  const web = statSync(input).isDirectory();
+  const source = read(web ? join(input, 'index.html') : input).toString();
+  const data = source.match(/<script id="program" type="application\/gzip">([^<]+)<\/script>/);
   if (!data) throw Error('Expected an exported x2cui application');
   const wasm = gunzipSync(Buffer.from(data[1], 'base64'));
   const opt = join(config('BINARYEN_ROOT'), 'bin', 'wasm-opt');
   const binary = execFileSync(opt, ['-', '--memory64-lowering', '-o', '-'],
     {input:wasm, maxBuffer:Infinity});
-  const {host, offset, asm} = bindings();
-  const html = await application({binary, offset, asm}, host, notices());
-  writeFileSync(output, await html.text(), {flag:'wx'});
+  const {host, offset, asm} = bindings(web);
+  const manifest = web && read(join(input, 'app.webmanifest'));
+  const html = await application({binary, offset, asm}, host, notices(), web && JSON.parse(manifest).name);
+  if (!web) return writeFileSync(output, await html.text(), {flag:'wx'});
+  const files = {'index.html':Buffer.from(await html.arrayBuffer()), 'app.webmanifest':manifest};
+  for (const icon of ['icon-192.png', 'icon-512.png']) files[icon] = read(join(input, icon));
+  files['worker.js'] = await offlineWorker(files, read(join(here, 'worker.js')));
+  mkdirSync(output);
+  for (const [path, bytes] of Object.entries(files)) writeFileSync(join(output, path), bytes);
 }
 
 async function packageSDK(site) {
@@ -142,12 +149,22 @@ async function packageSDK(site) {
     archives, libraries, offset, asm:asm.toString('base64')
   });
   writeFileSync(join(dir, 'host.mjs'), host);
+  writeFileSync(join(dir, 'web-host.mjs'), bindings(true).host);
   writeFileSync(join(dir, 'notices.txt'), notices());
-  for (const name of ['toolchain.mjs', 'export.mjs']) copyFileSync(join(here, name), join(dir, name));
+  for (const name of ['toolchain.mjs', 'export.mjs', 'web-app.mjs', 'worker.js'])
+    copyFileSync(join(here, name), join(dir, name));
+  // Only the editor needs the ZIP writer. Keep it out of exported apps.
+  execFileSync('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--no-save',
+    '--prefix', work, 'fflate@0.8.2'], {cwd:work});
+  const zip = join(work, 'node_modules/fflate');
+  writeFileSync(join(dir, 'zip.mjs'), '/*\n' + read(join(zip, 'LICENSE')) + '*/\n' +
+    read(join(zip, 'esm/browser.js')));
   await buildHelper(site, pack);
 }
 
 try {
+  execFileSync('make', ['wasm-runtime'], {cwd:root, stdio:'inherit'});
+  execFileSync('make', ['builds/web/counter.rsp'], {cwd:pkg, stdio:'inherit'});
   if (lower) await lowerApplication();
   else await packageSDK(resolve(target));
 } finally {

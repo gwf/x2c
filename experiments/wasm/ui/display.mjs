@@ -1,6 +1,6 @@
 // package.mjs appends this to the Emscripten module for both the
 // editor frame and the standalone HTML application.
-window.launch = async ({module, offset, asm}, report) => {
+window.launch = async ({module, offset, asm}, report, restore) => {
   const canvas = document.querySelector('canvas');
   if (!WebAssembly.Suspending) throw Error('x2cui requires WebAssembly JSPI.');
   if (!canvas.getContext('webgl2')) throw Error('x2cui requires WebGL 2.');
@@ -25,10 +25,15 @@ window.launch = async ({module, offset, asm}, report) => {
     ready(e.main ? instance : {exports:{...e, main:e.__main_argc_argv}});
   }
   canvas.onpointerdown = () => canvas.focus();
-  await Module({canvas, instantiateWasm,
+  const runtime = await Module({canvas, instantiateWasm, noInitialRun:!!restore,
     print:line => report({stdout:line + '\n'}),
-    onRuntimeInitialized:() => report({ready:true}),
+    onRuntimeInitialized:() => { if (!restore) report({ready:true}); },
     onAbort:message => report({error:String(message)}),
     onExit:code => report({code})
   });
+  if (restore) {
+    await restore(runtime);
+    report({ready:true});
+    await runtime.callMain();
+  }
 };

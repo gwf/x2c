@@ -5,7 +5,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
   const statusLine = get('status'), actions = get('actions'), cancel = get('stop');
   const sample = get('sample'), edits = {}, form = get('repl'), line = get('expression');
   const isLisp = () => sample.value === lispPath;
-  const screen = get('screen'), save = get('export');
+  const screen = get('screen'), save = get('export'), web = get('export-web');
   const isUI = () => !!sample.selectedOptions[0]?.hasAttribute('data-ui');
   const tabs = screen ? ['app','c','h','console'] : ['c','h','console'];
   const embedded = get('binary');
@@ -52,8 +52,8 @@ function openEditor({sources, canRun, meta, lispPath}) {
     cancel.hidden = !active && !session;
     if (screen) get('app').hidden = !isUI() || !session;
     if (save) {
-      save.hidden = !isUI();
-      save.disabled = active || !result.binary;
+      save.hidden = web.hidden = !isUI();
+      save.disabled = web.disabled = active || !result.binary;
     }
     if (form) {
       form.hidden = !isLisp();
@@ -215,24 +215,41 @@ function openEditor({sources, canRun, meta, lispPath}) {
       ui:isUI(), helper, packaged:action !== 'all'});
   }
   for (const key of tabs) get(key).onclick = () => show(key);
-  if (save) save.onclick = async () => {
+  async function download(name) {
     const app = result;
-    save.disabled = true;
+    const binary = app.binary;
+    save.disabled = web.disabled = true;
     try {
-      const {application} = await import('./ui/export.mjs');
-      const file = await application(app);
-      if (app !== result || !app.binary) return;
+      const file = name ? await (await import('./ui/web-app.mjs')).webApp(app, name) :
+        await (await import('./ui/export.mjs')).application(app);
+      if (app !== result || app.binary !== binary) return;
       const link = document.createElement('a');
-      link.download = app.name + '.html';
+      link.download = app.name + (name ? '.zip' : '.html');
       link.href = URL.createObjectURL(file);
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      if (name) statusLine.textContent = 'Exported ' + link.download + '. Serve the unzipped folder over HTTPS.';
     } catch (error) {
       if (app === result) statusLine.textContent = 'Export failed. ' + error.message;
     } finally {
-      if (app === result) save.disabled = actions.hidden || !app.binary;
+      if (app === result) save.disabled = web.disabled = actions.hidden || !app.binary;
     }
-  };
+  }
+  if (save) {
+    save.onclick = () => download();
+    const dialog = get('web-dialog'), name = get('web-name');
+    web.onclick = () => {
+      name.value = result.name.replaceAll('-', ' ').replace(/\b\w/g, c => c.toUpperCase());
+      dialog.showModal();
+      name.select();
+    };
+    get('web-cancel').onclick = () => dialog.close();
+    get('web-form').onsubmit = event => {
+      event.preventDefault();
+      dialog.close();
+      download(name.value.trim());
+    };
+  }
   function clearResult() {
     if (actions.hidden || session) stop();
     result = {};

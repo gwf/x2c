@@ -3,11 +3,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "./SiteHeader.astro";
 import { editable, exampleEntries, exampleRoute, uiPrograms } from "../lib/example-catalog";
 import lisp from "../../../experiments/wasm/browser/lisp.x?raw";
+import pocket from "../../../experiments/wasm/ui/pocket-counter.x?raw";
 
 const base = import.meta.env.BASE_URL;
 const entries = exampleEntries.filter(editable);
 const lispPath = "experiments/wasm/browser/lisp.x";
-const sources = Object.fromEntries([...entries, ...uiPrograms].map(entry => [entry.path, entry.source]));
+const apps = uiPrograms.length ? [...uiPrograms, {path:"experiments/wasm/ui/pocket-counter.x",
+  id:"x2cui/pocket-counter", source:pocket, link:""}] : [];
+const sources = Object.fromEntries([...entries, ...apps].map(entry => [entry.path, entry.source]));
 sources[lispPath] = lisp;
 ---
 <BaseLayout title="Try x2c" description="Edit a program, inspect the generated C and run it locally in your browser.">
@@ -26,7 +29,7 @@ sources[lispPath] = lisp;
         <label for="sample">Example</label>
         <select id="sample">
           {uiPrograms.length > 0 && <optgroup label="x2cui">
-            {uiPrograms.map(entry => <option data-ui="" value={entry.path} data-id={entry.id} data-link={entry.link}>
+            {apps.map(entry => <option data-ui="" value={entry.path} data-id={entry.id} data-link={entry.link}>
               {entry.id}.x
             </option>)}
           </optgroup>}
@@ -73,14 +76,33 @@ sources[lispPath] = lisp;
     <div id="status" role="status"></div>
     <div class="guide">
       <p id="tip"></p>
-      {uiPrograms.length > 0 && <button id="export" hidden disabled
-        title="Compile or run the app first, then save it as a standalone HTML file">Export Application</button>}
+      {apps.length > 0 && <div class="exports">
+        <button id="export" hidden disabled
+          title="Save a single HTML file with temporary storage">Export Application</button>
+        <button id="export-web" hidden disabled
+          title="Download a ZIP for installation from an HTTPS site">Export Web App</button>
+      </div>}
       <div id="forms" hidden>
         <button>(defun square (x) (* x x))</button>
         <button>(square 7)</button>
         <button>(print "hello")</button>
       </div>
     </div>
+    {apps.length > 0 && <dialog id="web-dialog" aria-labelledby="web-heading">
+      <form id="web-form" method="dialog">
+        <h2 id="web-heading">Export Web App</h2>
+        <label for="web-name">Home Screen name</label>
+        <input id="web-name" required maxlength="40" pattern=".*\S.*" autofocus />
+        <p>Unzip the download into its own folder on an HTTPS site.
+          Open the folder in Safari and choose <b>Share &rarr; Add to Home Screen</b>.</p>
+        <p>The app can save files on each device. The ZIP contains the compiled
+          program and starts with no user data.</p>
+        <div>
+          <button type="button" id="web-cancel">Cancel</button>
+          <button type="submit" id="web-download">Download ZIP</button>
+        </div>
+      </form>
+    </dialog>}
     <details>
       <summary>How the editor works</summary>
       <p><b>Translate</b> produces C and a header. <b>Compile</b> builds a WebAssembly executable.
@@ -100,7 +122,9 @@ sources[lispPath] = lisp;
         After <b>Compile</b> or <b>Run</b>, <b>Export Application</b> saves an HTML file
         that runs offline. Opening the file starts a fresh copy of the program.
         Use a browser with WebGL 2 and WebAssembly JSPI.
-        Each app gets a temporary filesystem. Closing the app discards its files.
+        The editor and standalone HTML use temporary files. <b>Export Web App</b> saves a
+        folder for HTTPS hosting with offline access and local file storage.
+        Try <b>x2cui/pocket-counter.x</b> to save the count across launches.
         Keep calling <code>app.frame()</code> so the browser can process input.
         A loop that never yields can freeze the tab, including Stop. Use trusted code.</p>}
     </details>
@@ -144,6 +168,7 @@ sources[lispPath] = lisp;
       forms.hidden = !lisp;
       tip.textContent = lisp ? "Run All starts Lisp. Choose an expression, then press Enter." :
         id === "x2cui/counter" ? "Change clicks++ to clicks += 7. Press Run, then click Add one." :
+        id === "x2cui/pocket-counter" ? "Compile, then Export Web App. The installed app keeps your count." :
         id === "x2cui/todo" ? "Enter a task and press Enter. Closing the app discards the list." :
         ui !== undefined ? "Run opens the app. Restart clears its state. Stop closes the window." :
         id === "magic/fields" ? "Rename gusts to wind. Press Run All and look for the new field name in the output." :
@@ -225,9 +250,21 @@ sources[lispPath] = lisp;
   form button:disabled { color: var(--muted-light); }
   #status { padding: 10px 16px; min-height: 39px; font: 12px/1.6 var(--mono); background: #292928; color: var(--code-ink); overflow-wrap: anywhere; }
   .guide { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-  #export { border: 1px solid currentColor; color: var(--red-text); }
-  #export:hover { color: var(--dark); }
-  #export:disabled { color: var(--muted-dark); border-color: var(--line); cursor: default; }
+  .exports { display: flex; flex-wrap: wrap; gap: 8px; }
+  .exports button { border: 1px solid currentColor; color: var(--red-text); }
+  .exports button:hover { color: var(--dark); }
+  .exports button:disabled { color: var(--muted-dark); border-color: var(--line); cursor: default; }
+  dialog { max-width: min(440px, 92vw); color: var(--dark); padding: 0; border: 1px solid var(--line); }
+  dialog::backdrop { background: #15151588; }
+  #web-form { display: block; padding: 24px; color: inherit; background: white; font-size: 15px; }
+  #web-form label { color: inherit; font-weight: 600; }
+  #web-cancel { color: var(--red-text); }
+  #web-heading { margin: 0 0 20px; font: 400 36px/1 "Instrument Serif", Georgia, serif; }
+  #web-name { display: block; margin-top: 6px; width: 100%; border: 1px solid var(--line-strong);
+    padding: 8px; outline-offset: 2px; font: inherit; font-size: 16px; }
+  #web-form p { margin-top: 12px; }
+  #web-form div { display: flex; justify-content: flex-end; gap: 12px; margin-top: 22px; }
+  #web-download { color: white; background: var(--red-text); }
   #forms { display: flex; gap: 6px; flex-wrap: wrap; }
   #forms button { height: auto; padding: 6px 8px; border: 1px solid var(--line); font: 12px var(--mono); }
   #forms button:hover { border-color: currentColor; }

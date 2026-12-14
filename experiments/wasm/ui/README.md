@@ -9,6 +9,8 @@ the program runs. **Restart** creates a new window from the cached module.
 After **Compile** or **Run**, click **Export Application** below the
 output pane to save the current build. See [standalone applications](export.md)
 for offline use and the optional conversion for macOS WebKit.
+Use **Export Web App** for [Home Screen installation](web-app.md),
+offline startup from a URL and saved files. Try **x2cui/pocket-counter.x**.
 
 [Wave 10](../wave10.md) supplies the compiled helper for the first run.
 Look for **Packaged helper** in the footer. Press **Run** after changing
@@ -38,8 +40,8 @@ python3 -B -m http.server 0 --bind 127.0.0.1 --directory site/dist
 For the optional browser checks, run
 `node site/tests/try-browser.mjs http://127.0.0.1:PORT/` with the printed
 port. Omit the package command for the console editor and Lisp alone.
-A normal site build omits the editor. The UI files add 7.67 MB to the
-[89 MB tool directory](../wave11.md). Selecting an example loads no compiler or SDK.
+A normal site build omits the editor. The Wave 18 UI files occupy
+8.73 MB of the 98.43 MB SDK. Selecting an example loads no compiler or SDK.
 
 ## What the browser builds
 
