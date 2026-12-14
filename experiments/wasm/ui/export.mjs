@@ -7,14 +7,15 @@ export async function text(path) {
 
 // Both the browser ZIP and the optional WebKit conversion must describe
 // the exact bytes served at the destination, including the worker logic.
-export async function offlineWorker(files, worker) {
+export async function offlineWorker(files, worker, {singleDocument = true} = {}) {
   const encode = value => new TextEncoder().encode(value);
   async function hash(bytes) {
     return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)).toBase64();
   }
   const digests = {};
   for (const [path, bytes] of Object.entries(files)) digests[path] = 'sha256-' + await hash(bytes);
-  const script = 'const files = ' + JSON.stringify(digests) + ';\n' + worker;
+  const script = 'const files = ' + JSON.stringify(digests) + ';\n' +
+    'const singleDocument = ' + singleDocument + ';\n' + worker;
   return encode('const revision = "' + await hash(encode(script)) + '";\n' + script);
 }
 

@@ -1,5 +1,9 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 19](mset/README.md) packages the compiled MSet viewer for
+Home Screen use. It restores the camera and palette and renders
+offline in desktop Chromium and macOS WebKit.
+
 [Wave 18](ui/web-app.md) exports an x2cui program as an installable
 web app. Pocket Counter saves a file on each device, starts offline
 after installation and keeps its count across program updates.

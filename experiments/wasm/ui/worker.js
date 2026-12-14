@@ -1,4 +1,4 @@
-// web-app.mjs prepends the file digests and revision. Keep installations
+// offlineWorker prepends the file digests and revision. Keep installations
 // independent even when an origin hosts several apps in adjacent folders.
 const prefix = 'x2c:' + encodeURIComponent(self.registration.scope) + ':';
 const cacheName = prefix + revision;
@@ -9,9 +9,9 @@ self.oninstall = event => event.waitUntil((async () => {
   // A partial upload must not replace a working offline copy.
   await cache.addAll(Object.entries(files).map(([name, integrity]) =>
     new Request(url(name), {cache:'reload', integrity})));
-  // The running document already contains its entire program. Activate
-  // the next copy before the user closes and immediately reopens the app.
-  await self.skipWaiting();
+  // An embedded program needs no more files. A multi-file viewer can
+  // still start workers, so keep its matching files until it closes.
+  if (singleDocument) await self.skipWaiting();
 })());
 
 self.onactivate = event => event.waitUntil((async () => {
@@ -24,6 +24,7 @@ self.onfetch = event => {
   if (event.request.method !== 'GET') return;
   const target = new URL(event.request.url);
   target.search = '';
+  target.hash = '';
   if (target.href === self.registration.scope) target.pathname += 'index.html';
   if (!Object.keys(files).some(name => url(name) === target.href)) return;
   event.respondWith((async () => {

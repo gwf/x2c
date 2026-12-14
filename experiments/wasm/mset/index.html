@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101112">
+<meta name="description" content="Explore the Mandelbrot set. Pan, pinch to zoom, and return to your last view offline.">
+<title>MSet</title>
+<link rel="icon" href="./app-icon.png">
+<link rel="apple-touch-icon" href="./app-icon.png">
+<link rel="manifest" href="./app.webmanifest">
+<style>
+  :root { color-scheme: dark; font: 15px/1.45 system-ui,sans-serif; background: #101112; color: #fafafa; }
+  body { margin: 0; overflow: hidden; }
+  iframe { display: block; width: 100%; height: 100dvh; border: 0; }
+  button, a { color: inherit; font: inherit; }
+  button { background: transparent; border: 0; cursor: pointer; }
+  #menu, #options { background: #101112ef; border: 1px solid #ffffff36; box-shadow: 0 3px 16px #0002; }
+  #menu { position: fixed; left: 12px; top: 12px; padding: 0 13px 0 8px; border-radius: 24px;
+    display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
+  #menu img { border-radius: 7px; }
+  #menu:has(+ :popover-open) svg { transform: rotate(180deg); }
+  #options { inset: 62px auto auto 12px; margin: 0; padding: 6px;
+    max-height: calc(100dvh - 94px); width: min(284px, 100vw - 40px); border-radius: 16px; }
+  #options button, #options a { display: flex; align-items: center; text-align: left;
+    box-sizing: border-box; width: 100%; border-radius: 10px; padding: 0 12px; min-height: 44px; text-decoration: none; }
+  #options button:hover, #options a:hover { background: #ffffff1f; }
+  button:disabled { opacity: .55; }
+  #options p { margin: 6px 12px; color: #dbdfdf; font-size: 14px; }
+  #options output { display: block; color: #9df2bf; padding: 10px 12px; font-size: 14px; }
+  #options footer { border-top: 1px solid #ffffff33; margin-top: 4px; padding-top: 6px; }
+  #options footer a { font-size: 14px; color: #dbdfdf; text-decoration: underline; }
+  #options #warning:empty { display: none; }
+  @media (display-mode: standalone) { #install { display: none; } }
+</style>
+<iframe id="viewer" title="Mandelbrot explorer" allow="fullscreen; clipboard-write; web-share" allowfullscreen></iframe>
+<button id="menu" popovertarget="options" aria-label="MSet menu">
+  <img src="./app-icon.png" alt="" width="27" height="27">MSet
+  <svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8">
+    <path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  </svg>
+</button>
+<section id="options" popover aria-label="View and installation">
+  <output id="offline">Preparing offline access...</output>
+  <p id="warning" role="alert"></p>
+  <button id="home">Reset view and palette</button>
+  <button id="snapshot" disabled>Download snapshot</button>
+  <footer>
+    <p>Drag to pan. Pinch or scroll to zoom. Tap the lower edge to change colors.</p>
+    <p id="install">On iPhone, choose <b>Share</b> in Safari, then <b>Add to Home Screen</b>. Open the icon once while online.</p>
+    <a href="./notices.txt" target="_blank" rel="noopener">Licenses and notices</a>
+  </footer>
+</section>
+<script type="module" src="./app.js"></script>
+</html>
