@@ -1,5 +1,9 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 20](mdedit/README.md) adapts MDEdit for offline writing.
+The installed app keeps local drafts and exchanges Markdown files
+with desktop editors. Physical iPhone testing is pending.
+
 [Wave 19](mset/README.md) packages the compiled MSet viewer for
 Home Screen use. It restores the camera and palette and renders
 offline in desktop Chromium and macOS WebKit.

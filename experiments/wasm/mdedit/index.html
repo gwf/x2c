@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#191b20" media="(prefers-color-scheme:dark)">
+<meta name="description" content="Write Markdown offline. Keep drafts here or take a copy to another device.">
+<title>MDEdit</title>
+<link rel="icon" href="app-icon.png">
+<link rel="apple-touch-icon" href="app-icon.png">
+<link rel="manifest" href="app.webmanifest">
+<style>
+  :root { color-scheme:light dark; font:16px/1.4 system-ui,sans-serif;
+    --sheet:light-dark(#f6f7fa,#191b20); --line:light-dark(#d9dfe8,#3b414b);
+    --ink:light-dark(#212531,#f5f6fa); --muted:light-dark(#596475,#b9c2d3);
+    --accent:light-dark(#2056b6,#a8c8ff); background:var(--sheet); color:var(--ink); }
+  * { box-sizing:border-box; }
+  body { margin:0; overflow:hidden; }
+  main { position:absolute; top:0; width:100%; height:100dvh; display:grid; grid-template-rows:minmax(0,1fr) auto; }
+  canvas { display:block; width:100%; height:100%; touch-action:none; outline:none; }
+  #notice:not([hidden]) { position:absolute; inset:0; padding:32px; background:var(--sheet); overflow:auto; }
+  #notice textarea { width:100%; }
+  footer { display:flex; align-items:center; justify-content:space-between; padding:3px 8px; gap:4px; border-top:1px solid var(--line); }
+  button,a,input { color:inherit; font:inherit; }
+  button,a { border:0; background:none; display:flex; justify-content:center; align-items:center; gap:.45em;
+    padding:0 10px; min-height:44px; min-width:44px; border-radius:10px; text-decoration:none; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  button:active,a:active { background:#8088952b; }
+  @media (hover:hover) { button:hover,a:hover { background:#80889522; } }
+  footer button, .primary { color:var(--accent); font-weight:600; }
+  #files img { border-radius:6px; }
+  #draft { font-size:13px; color:var(--muted); text-align:center; }
+  #keyboard[aria-pressed=true] { background:var(--accent); color:var(--sheet); }
+  #paste { font-size:14px; }
+  #draft[data-state="3"], #alert { color:light-dark(#a02d20,#ffa58a); }
+  dialog { border:1px solid var(--line); border-radius:20px; width:min(354px,94vw);
+    max-height:92dvh; color:inherit; padding:14px; background:var(--sheet); box-shadow:0 12px 50px #0002; }
+  dialog::backdrop { background:#141b286b; }
+  header { display:flex; justify-content:space-between; align-items:center; padding-left:10px; gap:4px; }
+  h1 { margin:0; font-size:19px; }
+  section { border-block:1px solid var(--line); margin:6px 0; padding:6px 0; }
+  section button,section a { width:100%; justify-content:flex-start; }
+  p, label { display:block; margin:10px; font-size:14px; color:var(--muted); overflow-wrap:anywhere; }
+  #offline { display:block; font-size:14px; margin:12px 10px 4px; font-weight:600; }
+  #licenses { justify-content:start; color:var(--accent); font-size:14px; }
+  #title { display:block; box-sizing:border-box; padding:10px; width:100%; font-size:16px;
+    border:1px solid var(--line); border-radius:8px; margin-top:6px; }
+  #keys { position:absolute; bottom:4px; right:5px; width:1px; height:1px; opacity:0; font-size:16px; padding:0; pointer-events:none; }
+  [hidden], #alert:empty { display:none; }
+  @media (display-mode:standalone) { #install { display:none; } }
+</style>
+<main>
+  <canvas id="canvas" tabindex="0" aria-label="Markdown editor"></canvas>
+  <div id="notice" role="status">Opening MDEdit...</div>
+  <footer>
+    <button id="files" aria-haspopup="dialog" disabled><img alt="" src="app-icon.png" width="24" height="24">Files</button>
+    <output id="draft">Opening...</output>
+    <button id="paste" hidden>Paste</button>
+    <button id="keyboard" disabled aria-label="Keyboard" aria-pressed="false">
+      <svg width="27" height="23" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="1" y="3" width="26" height="17" rx="3"/>
+        <path stroke-linecap="round" d="M5 8h.5m4 0h.5m4 0h.5m4 0h.5m4 0h.5M5 12h.5m4 0h.5m4 0h.5m4 0h.5m4 0h.5M9 16h10"/>
+      </svg>
+    </button>
+  </footer>
+  <textarea id="keys" tabindex="-1" aria-label="Type in the editor" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+</main>
+<dialog id="actions" aria-labelledby="heading">
+  <header><h1 id="heading">Files</h1><button id="done" class="primary">Done</button></header>
+  <div id="menu">
+    <section>
+      <button id="new">New note</button>
+      <button id="import">Import a copy...</button>
+      <input type="file" id="picker" accept=".md,.markdown,.txt,text/plain,text/markdown" hidden>
+      <button id="save">Save note</button>
+      <button id="export">Export Markdown...</button>
+    </section>
+    <output id="offline">Preparing offline access...</output>
+    <p>Notes stay in this browser or installed app. Export a copy before clearing website data.</p>
+    <p id="install">On iPhone, use Share, then Add to Home Screen. Open the new icon once while online.</p>
+    <a id="licenses" href="./notices.txt" target="_blank" rel="noopener">Licenses and notices</a>
+  </div>
+  <form id="create" hidden>
+    <label>Note name<input id="title" maxlength="120" required autocomplete="off"></label>
+    <p id="details"></p>
+    <button type="submit" class="primary">Create note</button>
+  </form>
+  <div id="copy" hidden>
+    <p id="filename"></p>
+    <section>
+      <a id="download" class="primary" download>Download Markdown</a>
+      <button id="share" hidden>Share file...</button>
+    </section>
+    <p>This copy includes your latest edits. It leaves the original file and the local draft unchanged.</p>
+  </div>
+  <p id="alert" role="alert"></p>
+</dialog>
+<script type="module" src="app.js"></script>
+</html>

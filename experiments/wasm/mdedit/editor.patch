@@ -1,0 +1,243 @@
+--- a/app-release.json
++++ b/app-release.json
+@@ -1,4 +1,4 @@
+ {
+-  "id": "org.flake.mdedit",
++  "id": "org.flake.mdedit.offline",
+   "slug": "mdedit",
+   "name": "MDEdit",
+@@ -8,5 +8,5 @@
+   "version": "0.2.6",
+   "commit": "1188ae07c7057956cc22d1640367cce26a3d189a",
+-  "homepage": "https://flake.org/apps/mdedit/",
++  "homepage": "https://flake.org/apps/mdedit-offline/",
+   "description": "Markdown editor that formats as you type\nEdit plain Markdown files with formatting shown in place.",
+   "linux": {
+--- a/document.x
++++ b/document.x
+@@ -34,5 +34,5 @@
+   file.snapshot = md_copy(file.text.buffer);
+   file.backend = Symbol.new(md_storage_backend());
+-  file.directory.set(md_browser() ? "MDEdit.documents.v1" : Path.absolute("."));
++  file.directory.set(md_browser() ? "MDEdit.offline.documents.v1" : Path.absolute("."));
+   MdFile result = file;
+   file = NULL;
+--- a/session-storage.c
++++ b/session-storage.c
+@@ -118,5 +118,5 @@
+     };
+     try {
+-        const request = indexedDB.open(trash ? 'MDEdit.trash.v1' : pins ? 'MDEdit.pins.v1' : 'MDEdit.sessions.v1', 1);
++        const request = indexedDB.open(trash ? 'MDEdit.offline.trash.v1' : pins ? 'MDEdit.offline.pins.v1' : 'MDEdit.offline.sessions.v1', 1);
+         request.onblocked = () => complete(4);
+         request.onupgradeneeded = () => {
+--- a/style-storage.c
++++ b/style-storage.c
+@@ -7,5 +7,5 @@
+ EM_JS(char *, read_browser_styles, (int *status), {
+     try {
+-        const text = localStorage.getItem('md-edit.styles.v1');
++        const text = localStorage.getItem('md-edit.offline.styles.v1');
+         HEAP32[Number(status) >> 2] = text === null ? 0 : 1;
+         return text === null ? 0n : BigInt(stringToNewUTF8(text));
+--- a/packages/md_edit/web/md-host.js
++++ b/packages/md_edit/web/md-host.js
+@@ -3,7 +3,4 @@
+ export function missingFeature() {
+   if (typeof WebAssembly !== 'object') return 'WebAssembly';
+-  // A module that declares one 64-bit memory validates only with Memory64.
+-  const memory64 = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 5, 3, 1, 4, 1]);
+-  if (!WebAssembly.validate(memory64)) return 'WebAssembly Memory64';
+   if (typeof WebAssembly.Suspending !== 'function' ||
+       typeof WebAssembly.promising !== 'function')
+--- a/platform.h
++++ b/platform.h
+@@ -42,3 +42,7 @@
+ #endif
+ }
++
++void md_mobile_frame(cui_ctx *ui, const char *name, const char *text, int status);
++char *md_import_name(void);
++char *md_import_source(void);
+ #endif
+--- a/document-platform.c
++++ b/document-platform.c
+@@ -6,13 +6,5 @@
+ EM_JS_DEPS(md_browser_route, "$UTF8ToString");
+ EM_JS(void, md_browser_route, (const char *name, const char *session), {
+-    const file = name ? UTF8ToString(Number(name)) : null;
+-    const sessionId = session ? UTF8ToString(Number(session)) : null;
+-    const url = new URL(window.location.href);
+-    if (url.searchParams.get('file') === file && url.searchParams.get('session') === sessionId) return;
+-    if (file) url.searchParams.set('file', file);
+-    else url.searchParams.delete('file');
+-    if (sessionId) url.searchParams.set('session', sessionId);
+-    else url.searchParams.delete('session');
+-    history.replaceState(null, "", url);
++    Module['mobile'].route(session ? UTF8ToString(Number(session)) : null);
+ });
+ void md_document_route(const char *name, const char *session) { md_browser_route(name, session); }
+@@ -20,2 +12,43 @@
+ void md_document_route(const char *name, const char *session) { (void)name; (void)session; }
+ #endif
++
++#ifdef __EMSCRIPTEN__
++EM_JS_DEPS(md_mobile, "$UTF8ToString,$stringToNewUTF8");
++#include <stdlib.h>
++#include <SDL.h>
++EMSCRIPTEN_KEEPALIVE
++void md_mobile_input(cui_ctx *ui, char *text, int action) {
++    if (text) {
++        cui_input_text(ui, text);
++        free(text);
++    } else if (action) {
++        cui_key key = action == 1 ? CUI_KEY_ENTER : action == 2 ? CUI_KEY_BACKSPACE : CUI_KEY_S;
++        cui_input_key(ui, key, true, action == 3 ? CUI_MOD_PRIMARY : 0);
++        cui_input_key(ui, key, false, 0);
++    }
++    // The app can already be asleep in SDL_WaitEvent.
++    SDL_Event wake = {.type = SDL_USEREVENT};
++    SDL_PushEvent(&wake);
++    cui_request_redraw(ui);
++}
++EM_JS(void, md_mobile_frame, (cui_ctx *ui, const char *name, const char *text, int status), {
++    const mobile = Module['mobile'];
++    if (!mobile.input) {
++        mobile.input = (action, text) =>
++            _md_mobile_input(ui, text ? BigInt(stringToNewUTF8(text)) : 0n, action);
++    }
++    mobile.status(status);
++    if (mobile.exporting)
++        mobile.snapshot(name ? UTF8ToString(Number(name)) : 'Untitled.md', UTF8ToString(Number(text)));
++});
++EM_JS(char *, md_import_name, (void), {
++    const entry = Module['mobile']?.incoming;
++    return entry ? BigInt(stringToNewUTF8(entry.name)) : 0n;
++});
++EM_JS(char *, md_import_source, (void), {
++    const mobile = Module['mobile'];
++    const text = mobile.incoming.text;
++    mobile.incoming = null;
++    return BigInt(stringToNewUTF8(text));
++});
++#endif
+--- a/app.x
++++ b/app.x
+@@ -1,5 +1,5 @@
+ import "x2cui" with App, Ui, Offscreen, TextField, AppExit, AppExitRequest, AppExitSupport, AppMenu;
+ import "file_store" with FileStore, FileStoreOptions, FileOp, FileResult, FileVersion;
+-import "md_edit" with MdEditor, MdEditorOptions, MdEditorResult, MdReviewMenu, MdInput, MdFileMenu, MdSettingsSection, MdHeading,
++import "md_edit" with MdDocument, MdEditor, MdEditorOptions, MdEditorResult, MdReviewMenu, MdInput, MdFileMenu, MdSettingsSection, MdHeading,
+   MD_SOURCE_CAP, MD_FULL_BLEED, MdAppearance, MdAppearancePreset, MdPresetCatalog,
+   MdPresetRequest, MD_PRESET_NAME_SIZE, MD_PRESET_NONE, MD_PRESET_SELECT,
+@@ -85,4 +85,5 @@
+   // Opens the first example even when the library already has notes.
+   bool open_welcome;
++  char *import_text;
+ } *;
+
+@@ -106,4 +107,5 @@
+ void MdApp.close(MdApp state) {
+   if (!state) return;
++  free(state.import_text);
+   state.editor.close();
+   state.notes.close();
+@@ -558,5 +560,4 @@
+
+ static void MdApp.show_library(MdApp state) {
+-  state.notes.open = true;
+   if (state.notes.library.root) {
+     free(state.notes.library.pending_folder);
+@@ -702,4 +703,5 @@
+
+ static void MdApp.session_error(MdApp state, const char *message) {
++  free(state.import_text); state.import_text = NULL;
+   state.pending_visit = 0;
+   md_session_close(state.session_op); state.session_op = NULL;
+@@ -770,5 +772,11 @@
+   state.staged_file.directory.set(state.file.directory.text());
+   state.session_phase = <load-file>;
+-  if (action == <create>) state.staged_file.create_note(location, name);
++  if (action == <create>) {
++    state.staged_file.create_note(location, name);
++    if (state.import_text) {
++      state.staged_file.text.set(String.new(state.import_text));
++      free(state.import_text); state.import_text = NULL;
++    }
++  }
+   else if (action == <open> || action == <fresh>) {
+     MdApp.open_staged_file(state, location, name);
+@@ -874,5 +882,4 @@
+     state.notes.can_trash = true;
+     state.file.protect_save = true;
+-    if (state.sessions) state.notes.open = true;
+   } else {
+     state.sessions_enabled = false;
+@@ -943,5 +950,6 @@
+       }
+     } else if (file.dialog) {
+-      const char *status = file.status && *file.status ? file.status : "Could not open that note.";
++      const char *status = file.dialog == <replace> ? "That name is already in use. Choose a different name." :
++        file.status && *file.status ? file.status : "Could not open that note.";
+       String message = String.new(status);
+       MdApp.session_error(state, message);
+@@ -1022,5 +1030,4 @@
+   state.checkpoint_due = state.checkpoint_first = 0;
+   state.session_phase = state.session_action = 0;
+-  state.editor.request_focus();
+ }
+
+@@ -1229,4 +1236,5 @@
+ void MdApp.draw(MdApp state, Ui ui) {
+   state.poll();
++  bool opened = state.session_phase == <ready>;
+   state.install_session();
+   state.finish_visit();
+@@ -1319,5 +1327,5 @@
+   }
+   if (navigation != state.notes.open) ui.request_redraw();
+-  if (replaced) state.editor.request_focus();
++  if (opened || replaced) state.editor.request_focus();
+   state.draw_file_dialog(ui);
+   state.notes.draw_picker(ui);
+@@ -1326,5 +1334,39 @@
+   if (state.file.busy() || state.example_operation || state.style_operation || state.proof.settings.op) ui.request_wakeup(0.02);
+   if (state.sessions_enabled) state.schedule_checkpoint(ui, now);
+-  if (state.window) state.publish_title();
++  if (state.window) {
++    state.publish_title();
++    MdApp.mobile(state, ui);
++  }
+   if (state.exit) state.exit.set_unsaved(state.exit_pending_changes());
++}
++
++// Transfer plain Markdown only. Session changes still pass through the editor.
++static void MdApp.mobile(MdApp state, Ui ui) {
++  MdFile file = state.file;
++  bool waiting = state.session_action || state.session_phase || file.busy() || state.example_operation;
++  bool pending = state.session_needs_checkpoint();
++  int status = !state.sessions_enabled || (pending && state.checkpoint_failed) ? 3 : waiting ? 1 :
++    pending && !session_small(state.editor) ? 3 : pending ? 1 : file.dirty() ? 2 : 0;
++  md_mobile_frame(ui, file.name, file.text.buffer, status);
++  if (waiting) return;
++  char *name = md_import_name();
++  if (!name) return;
++  defer free(name);
++  char *source = md_import_source();
++  if (file.dialog || !state.sessions_enabled) {
++    free(source);
++    file.message(<error>, "Close the dialog and check that draft storage is available.");
++    return;
++  }
++  String target = md_note_name(String.new(name));
++  auto MdDocument document = MdDocument.new();
++  if (!target || !document.load(String.new(source))) {
++    free(source);
++    file.message(<error>, "Invalid note name or Markdown exceeds the editor's limits.");
++    file.dialog = <error>;
++    return;
++  }
++  state.import_text = source;
++  state.session_target(<create>, file.directory.text(), target, NULL);
++  ui.request_redraw();
+ }
