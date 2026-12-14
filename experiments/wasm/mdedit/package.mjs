@@ -1,7 +1,7 @@
 // Package the browser build made from the MDEdit offline experiment.
-import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {offlineWorker} from '../ui/export.mjs';
+import {writeApp} from '../app/package.mjs';
 
 const [site, output] = process.argv.slice(2);
 if (!output) throw Error('Use package.mjs PUBLIC_DIR NEW_DIRECTORY');
@@ -15,11 +15,5 @@ for (const name of ['app-icon.png','app-support.js','app-identity.js','md-host.j
 if (!files['app-identity.js'].includes('org.flake.mdedit.offline'))
   throw Error('Use the experimental build with separate note storage.');
 const manifest = JSON.parse(readFileSync(join(site, 'app.webmanifest')));
-delete manifest.id;
-manifest.scope = manifest.start_url = './';
 manifest.background_color = '#f6f7fa';
-files['app.webmanifest'] = Buffer.from(JSON.stringify(manifest, null, 2) + '\n');
-files['worker.js'] = await offlineWorker(files, source('../ui/worker.js'), {singleDocument:false});
-mkdirSync(output);
-for (const [name, bytes] of Object.entries(files)) writeFileSync(join(output, name), bytes);
-console.log(Object.keys(files).length, 'files,', Object.values(files).reduce((n, v) => n + v.length, 0), 'bytes');
+await writeApp(output, files, manifest);

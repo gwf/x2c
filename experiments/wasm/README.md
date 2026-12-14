@@ -1,5 +1,9 @@
 # Can Wasm replace a compiler helper?
 
+[Wave 21](app/README.md) packages an already built app for installation
+from Safari. One packager serves Pocket Counter, MSet, MDEdit and a
+small x2c calculation with a browser interface.
+
 [Wave 20](mdedit/README.md) adapts MDEdit for offline writing.
 The installed app keeps local drafts and exchanges Markdown files
 with desktop editors. Physical iPhone testing is pending.

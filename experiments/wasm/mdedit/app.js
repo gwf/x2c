@@ -177,22 +177,3 @@ startEditor('./mdedit.js', {
     notice.textContent = 'Reload to reopen MDEdit.';
   }
 });
-
-async function install() {
-  const registration = await navigator.serviceWorker.register('./worker.js', {updateViaCache:'none'});
-  const status = byId('offline');
-  function report() {
-    if (registration.waiting && registration.active)
-      status.textContent = 'Update ready. Close all MDEdit windows and reopen.';
-    else if (registration.active) status.textContent = 'Ready offline';
-    else if (!registration.installing) status.textContent = 'Offline setup failed. Reopen while online.';
-  }
-  registration.onupdatefound = () => {
-    if (registration.installing) registration.installing.onstatechange = report;
-    report();
-  };
-  registration.onupdatefound();
-  await navigator.serviceWorker.ready;
-  report();
-}
-install().catch(() => { byId('offline').textContent = 'Offline access unavailable.'; });

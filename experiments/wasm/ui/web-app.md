@@ -48,7 +48,7 @@ Only the web export action loads the ZIP writer.
 The [exporter](web-app.mjs) includes the compiled program, display code
 and notices in `index.html`. The web manifest requests standalone display
 and uses the app directory as its start URL and scope. Icons are 192 and
-512 pixels square. The [service worker](worker.js) caches the HTML,
+512 pixels square. The [service worker](../app/worker.js) caches the HTML,
 manifest and icons. It serves only those resources and the directory
 entry. The browser manages the worker script itself.
 

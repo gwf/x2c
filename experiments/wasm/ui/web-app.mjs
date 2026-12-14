@@ -1,5 +1,7 @@
-import {application, offlineWorker, text} from './export.mjs';
-import {zipSync, strToU8} from './zip.mjs';
+import {application, text} from './export.mjs';
+// package.mjs stages the shared packager beside the ZIP writer.
+import {bundle} from './bundle.mjs';
+import {zipSync} from './zip.mjs';
 
 async function icon(name, size) {
   const canvas = document.createElement('canvas');
@@ -27,16 +29,13 @@ export async function webApp(app, name) {
   const icons = [192, 512].map(size => ({
     src:'icon-' + size + '.png', sizes:size + 'x' + size, type:'image/png'
   }));
-  const manifest = {name, start_url:'./', scope:'./', display:'standalone',
-    background_color:'#ffffff', theme_color:'#ffffff', icons};
-  const [html, worker] = await Promise.all([
-    application(app, text('web-host.mjs'), undefined, name), text('worker.js')
+  const manifest = {name, background_color:'#ffffff', theme_color:'#ffffff', icons};
+  const [html, install, worker] = await Promise.all([
+    application(app, text('web-host.mjs'), undefined, name),
+    text('./install.js'), text('./worker.js')
   ]);
-  const files = {
-    'index.html':new Uint8Array(await html.arrayBuffer()),
-    'app.webmanifest':strToU8(JSON.stringify(manifest, null, 2))
-  };
-  for (const {src, sizes} of icons) files[src] = await icon(name, parseInt(sizes));
-  files['worker.js'] = await offlineWorker(files, worker);
+  const assets = {'index.html':new Uint8Array(await html.arrayBuffer())};
+  for (const {src, sizes} of icons) assets[src] = await icon(name, parseInt(sizes));
+  const files = await bundle(assets, manifest, {install, worker, singleDocument:true});
   return new Blob([zipSync(files, {level:3})], {type:'application/zip'});
 }

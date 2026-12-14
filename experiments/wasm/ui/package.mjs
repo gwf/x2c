@@ -5,7 +5,8 @@ import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirS
 import {resolve, dirname, join} from 'node:path';
 import {gunzipSync, gzipSync} from 'node:zlib';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {application, offlineWorker} from './export.mjs';
+import {application} from './export.mjs';
+import {writeApp} from '../app/package.mjs';
 import {packageInterfaces} from '../browser/interfaces.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -104,14 +105,12 @@ async function lowerApplication() {
   const binary = execFileSync(opt, ['-', '--memory64-lowering', '-o', '-'],
     {input:wasm, maxBuffer:Infinity});
   const {host, offset, asm} = bindings(web);
-  const manifest = web && read(join(input, 'app.webmanifest'));
-  const html = await application({binary, offset, asm}, host, notices(), web && JSON.parse(manifest).name);
+  const manifest = web && JSON.parse(read(join(input, 'app.webmanifest')));
+  const html = await application({binary, offset, asm}, host, notices(), web && manifest.name);
   if (!web) return writeFileSync(output, await html.text(), {flag:'wx'});
-  const files = {'index.html':Buffer.from(await html.arrayBuffer()), 'app.webmanifest':manifest};
-  for (const icon of ['icon-192.png', 'icon-512.png']) files[icon] = read(join(input, icon));
-  files['worker.js'] = await offlineWorker(files, read(join(here, 'worker.js')));
-  mkdirSync(output);
-  for (const [path, bytes] of Object.entries(files)) writeFileSync(join(output, path), bytes);
+  const files = {'index.html':Buffer.from(await html.arrayBuffer())};
+  for (const src of ['icon-192.png', 'icon-512.png']) files[src] = read(join(input, src));
+  await writeApp(output, files, manifest, {singleDocument:true});
 }
 
 async function packageSDK(site) {
@@ -151,8 +150,10 @@ async function packageSDK(site) {
   writeFileSync(join(dir, 'host.mjs'), host);
   writeFileSync(join(dir, 'web-host.mjs'), bindings(true).host);
   writeFileSync(join(dir, 'notices.txt'), notices());
-  for (const name of ['toolchain.mjs', 'export.mjs', 'web-app.mjs', 'worker.js'])
+  for (const name of ['toolchain.mjs', 'export.mjs', 'web-app.mjs'])
     copyFileSync(join(here, name), join(dir, name));
+  for (const name of ['bundle.mjs', 'install.js', 'worker.js'])
+    copyFileSync(join(here, '../app', name), join(dir, name));
   // Only the editor needs the ZIP writer. Keep it out of exported apps.
   execFileSync('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--no-save',
     '--prefix', work, 'fflate@0.8.2'], {cwd:work});

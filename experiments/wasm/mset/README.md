@@ -76,7 +76,7 @@ at its own HTTPS path, or use localhost for a local test. Publish
   imports into one module. The page reuses the same module. Only a
   [worker](renderer.mjs) starts the job loop.
 - The [app](app.js) uses the viewer's existing messages, URL format
-  and PNG export. The [service worker](../ui/worker.js) verifies each
+  and PNG export. The [service worker](../app/worker.js) verifies each
   resource against its digest. It ignores the query and view fragment
   for cache lookup. An update waits for open MSet windows to close so
   new rendering workers use the same version as the page. Each app

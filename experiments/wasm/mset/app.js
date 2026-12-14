@@ -3,7 +3,6 @@ import {viewerURL} from './share.js';
 const viewer = document.getElementById('viewer');
 const snapshot = document.getElementById('snapshot');
 const options = document.getElementById('options');
-const offline = document.getElementById('offline');
 const warning = document.getElementById('warning');
 const key = 'mset:' + new URL('./', location.href).pathname;
 let saved = '', timer;
@@ -51,23 +50,3 @@ snapshot.onclick = () => {
   options.hidePopover();
   viewer.contentDocument.getElementById('download-image').click();
 };
-
-async function install() {
-  if (!navigator.serviceWorker) throw Error('Use HTTPS or localhost.');
-  const registration = await navigator.serviceWorker.register('./worker.js', {updateViaCache:'none'});
-  function report() {
-    if (registration.waiting && registration.active)
-      offline.textContent = 'Update ready. Close all MSet windows and reopen.';
-    else if (registration.active) offline.textContent = 'Ready offline';
-    else if (!registration.installing) offline.textContent = 'Offline setup failed. Reopen while online.';
-  }
-  function watch() {
-    if (registration.installing) registration.installing.onstatechange = report;
-    report();
-  }
-  registration.onupdatefound = watch;
-  watch();
-  await navigator.serviceWorker.ready;
-  report();
-}
-install().catch(error => { offline.textContent = 'Offline access unavailable. ' + error.message; });

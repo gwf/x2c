@@ -5,20 +5,6 @@ export async function text(path) {
   return response.text();
 }
 
-// Both the browser ZIP and the optional WebKit conversion must describe
-// the exact bytes served at the destination, including the worker logic.
-export async function offlineWorker(files, worker, {singleDocument = true} = {}) {
-  const encode = value => new TextEncoder().encode(value);
-  async function hash(bytes) {
-    return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)).toBase64();
-  }
-  const digests = {};
-  for (const [path, bytes] of Object.entries(files)) digests[path] = 'sha256-' + await hash(bytes);
-  const script = 'const files = ' + JSON.stringify(digests) + ';\n' +
-    'const singleDocument = ' + singleDocument + ';\n' + worker;
-  return encode('const revision = "' + await hash(encode(script)) + '";\n' + script);
-}
-
 export async function application({binary, offset, asm}, bindings = text('host.mjs'), credits = text('notices.txt'), name) {
   const compressed = new Blob([binary]).stream().pipeThrough(new CompressionStream('gzip'));
   const [host, notices, program] = await Promise.all([
@@ -28,9 +14,7 @@ export async function application({binary, offset, asm}, bindings = text('host.m
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${name ? name.replaceAll('&','&amp;').replaceAll('<','&lt;') : 'x2cui application'}</title>
-${name ? `<link rel="manifest" href="./app.webmanifest">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="icon" href="./icon-192.png">
+${name ? `<!-- home-screen -->
 <meta name="theme-color" content="#ffffff">` : ''}
 <style>
   body { margin: auto; width: fit-content; max-width: 100%; font: 14px system-ui, sans-serif; }
@@ -39,11 +23,11 @@ ${name ? `<link rel="manifest" href="./app.webmanifest">
   details { border-top: 1px solid #ddd; padding-top: 1em; }
   pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   summary { cursor: pointer; color: #555; }
-  #offline { display: block; text-align: center; padding: 12px; color: #305d4e; }
+  #offline:not([hidden]), #saving:not([hidden]) { display: block; text-align: center; padding: 12px; color: #305d4e; }
 </style>
 <canvas id="canvas" tabindex="0"></canvas>
 <pre id="status" role="status">Starting application...</pre>
-${name ? '<output id="offline">Preparing offline access...</output>' : ''}
+${name ? '<output id="offline">Preparing offline access...</output><output id="saving" hidden>Saving files...</output>' : ''}
 <details><summary>Licenses and notices</summary><pre>${notices.replaceAll('&','&amp;').replaceAll('<','&lt;')}</pre></details>
 <script id="program" type="application/gzip">${new Uint8Array(program).toBase64()}</script>
 <script type="module">

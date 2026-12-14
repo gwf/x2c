@@ -62,7 +62,7 @@ apps, file picking and the share sheet still need a physical iPhone test.
   An existing name prevents replacement. Export takes the current
   Markdown, including unsaved edits. **Save note** updates the local
   copy. It does not write back to the original file in Files.
-- [package.mjs](package.mjs) reuses the [offline worker](../ui/worker.js)
+- [package.mjs](package.mjs) reuses the [offline worker](../app/worker.js)
   and the release icon and notices. The worker checks each file digest.
   Updates wait for open windows to close. The worker caches app files
   separately from the note databases.
