@@ -5978,6 +5978,12 @@ The optional typed families have different indexing rules:
   the update uses the scalar element type's dynamic arithmetic. A failed
   operation or conversion leaves the element unchanged. For an absent map
   key, `+=` converts the initial value before inserting it.
+- In 0.17.0, an indexed update through a `Var` holding the collection
+  can convert the right operand to the element type before arithmetic.
+  For example, suppose `scores` is a `MapIntInt` and a `Var` named `v`
+  holds the same map. Then `v[key] *= 1.5` converts `1.5` to `1` and
+  leaves `100` unchanged.
+  Use `scores[key]` directly to preserve the multiplier.
 - An explicit call to `updateindex` converts each argument to its declared
   parameter type before the call. A custom `updateindex` still handles
   bracket updates for its type.
@@ -7911,8 +7917,11 @@ index, the same way [`x2c install <name>`](https://x2c-lang.dev/docs/reference/c
 selects another index. The resolution is then written to `x2c.lock` beside
 the manifest, one `name version kind platform url sha256` row per package.
 Keep that file with the manifest so a later build reproduces the same
-packages. A manifest with no `[dependencies]` section pins nothing, so a
-lockfile left beside it is removed.
+packages. Native `bundle` rows are platform-specific. Before building on
+another platform, [remove incompatible
+rows](https://x2c-lang.dev/docs/guide/packages.html#pin-packages-in-a-project).
+A manifest with no `[dependencies]` section pins nothing, so a lockfile
+left beside it is removed.
 
 If the lockfile covers every pin and the x2c home already contains those
 versions, the build reads no index and makes no network request.

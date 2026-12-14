@@ -4598,6 +4598,12 @@ The optional typed families have different indexing rules:
   the update uses the scalar element type's dynamic arithmetic. A failed
   operation or conversion leaves the element unchanged. For an absent map
   key, `+=` converts the initial value before inserting it.
+- In 0.17.0, an indexed update through a `Var` holding the collection
+  can convert the right operand to the element type before arithmetic.
+  For example, suppose `scores` is a `MapIntInt` and a `Var` named `v`
+  holds the same map. Then `v[key] *= 1.5` converts `1.5` to `1` and
+  leaves `100` unchanged.
+  Use `scores[key]` directly to preserve the multiplier.
 - An explicit call to `updateindex` converts each argument to its declared
   parameter type before the call. A custom `updateindex` still handles
   bracket updates for its type.

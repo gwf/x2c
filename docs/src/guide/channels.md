@@ -128,16 +128,26 @@ pool, `ArrayString`, `MapStringString`, and `MapStringInt` move in O(1); from
 an isolated `Context` or nested pool, private canonical strings are
 recanonicalized into the process root pool during the send.
 
-When upgrading from 0.16.3, remove any scope you created solely to transport
-a `Map`, `Array`, `Block`, `Bytes`, `Buffer`, or a value with a registered
-exporter. Pass the value directly to `send_owned`. Otherwise the original
-scope can remain open after delivery. Keep a dedicated scope for raw
-allocations without an exporter.
+When upgrading from 0.16.3, check what your transport scope owns. If it
+holds only storage that `send_owned` moves automatically, omit that scope
+and send the value directly. An automatic transfer leaves any separate
+scope you created open.
 
-Built-in container movement is physical, not a traversal of keys, elements, or
-referenced objects. The transport scope stays detached while queued. Do not
-move a payload into `channel.scope()` yourself; that scope is not a shared
-destination for senders.
+For built-in containers, `send_owned` does not follow references in keys
+or elements. For example, if you send a `Map` returned by `Json.parse`,
+the nested arrays and maps keep their original owners. If the worker
+owns them, they can expire when the worker exits.
+
+Keep each owner alive until the receiver finishes using its values, or
+[adopt nested containers](storage-ownership.md#adopt-a-container) before
+sending. Use `move_to` to move each nested container's complete storage.
+Calling `scope()` alone does not move the record or buffers.
+For a [worker returning one
+result](contexts-and-threads.md#pass-shared-values-to-a-worker), use
+`Thread.start_exported` to export the graph before worker cleanup.
+
+The transport scope stays detached while queued. Do not move a payload
+into `channel.scope()` yourself. Senders cannot share that destination.
 
 If a send fails before preparation, ownership stays unchanged. If it fails
 after preparation, the runtime returns the built-in container's record,
@@ -185,14 +195,9 @@ stays detached and you still own it. On acceptance the queue takes
 ownership. On receipt the scope becomes a child of the receiver's active
 `Scope`.
 
-Nested mutable values keep independent ownership unless explicitly moved into
-the container's owned contents before handoff. Calling `scope()` creates that
-owned-content scope lazily; it does not group the record or buffers. Move a
-nested container's complete storage with `move_to`, rather than moving only its
-content scope. Private-pool String keys do not become safe when their `Map`
-moves. Shared process-pool `String` values stay borrowable; see [Interned
-values outlive
-workers](contexts-and-threads.md#interned-values-outlive-workers).
+Moving a `Map` does not extend the lifetime of keys in a private pool.
+Shared process-pool `String` values stay borrowable. See [Interned values
+outlive workers](contexts-and-threads.md#interned-values-outlive-workers).
 
 `channel.scope()` returns the `Channel`'s own storage scope, which owns its
 native mutex and condition. A native thread that waits on a `Channel` blocks.

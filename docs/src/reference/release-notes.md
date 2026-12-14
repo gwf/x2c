@@ -18,14 +18,16 @@ commands, and packages since the previous release.
    with the matching headers and runtime. The layout of
    `X2CChannelMonitor` changed.
 3. In each project, remove the old native `bundle` rows from `x2c.lock`.
-   Keep the `source` rows to preserve their pins. Run `x2c build` to resolve
-   the missing rows and compile source dependencies. Commit the updated
-   lockfile. Reinstall other packages with `x2c install`. If you already
-   upgraded, reinstall any source packages compiled with 0.16.3.
-   If another project installed a different source archive at the same
-   version, `x2c build` now reports the digest conflict. Remove that
-   package and rebuild to use the pinned archive. Local path overrides
-   still apply.
+   Keep each `source` row to reuse its pinned archive. To adopt the new
+   archive for `autodiff` or `greet`, remove that package's `source` row
+   too. Both releases list these packages at version `0`. Run `x2c build`
+   and commit the updated lockfile. Reinstall other packages with
+   `x2c install`. If you already upgraded, reinstall any source packages
+   compiled with 0.16.3.
+   If `x2c build` reports a digest conflict, [choose which archive to
+   keep](../guide/packages.md#pin-packages-in-a-project). To restore the
+   pinned archive, run `x2c remove NAME` and rebuild. Removal affects every
+   project using that installation. Local path overrides still apply.
    If your application links `libcurl` directly or through another package,
    rebuild it with the new bundle. The executable contains a static copy of
    OpenSSL. Its default directories no longer point to the build machine.
@@ -36,11 +38,14 @@ commands, and packages since the previous release.
    Rename identifiers consisting of two underscores followed by digits,
    such as `__1`. This includes locals, parameters and members as well
    as file-scope names. Names such as `_1` remain reserved.
-5. Pass `Map`, `Array`, `Block`, `Bytes`, `Buffer` and values with a
-   registered exporter directly to
-   [`send_owned`](../guide/channels.md#borrow-or-hand-off-storage).
-   The channel creates a transport scope. Preparing another one as in
-   0.16.3 can leave that scope alive. Raw pointers and custom allocations
+5. Before removing a scope used with
+   [`send_owned`](../guide/channels.md#borrow-or-hand-off-storage),
+   check what it owns. The channel creates a transport scope for `Map`,
+   `Array`, `Block`, `Bytes`, `Buffer` and values with a registered exporter.
+   Skip your own scope only if all its storage moves with the payload.
+   Sending a built-in container moves its record, buffers and owned
+   contents. Keep independently owned nested values alive until the
+   receiver finishes using them. Raw pointers and custom allocations
    without an exporter still need a dedicated scope.
 
 `String.hash` and `Substring.hash` changed for text of 64 bytes or more.
@@ -59,7 +64,9 @@ grouped hash tables need the vector header for table lookups.
 - Compound assignments to numeric typed arrays and maps keep the right
   operand's numeric type through the arithmetic. For example, multiplying
   an `int` entry of `100` by `1.5` now stores `150`, including when
-  a `Var` holds the multiplier.
+  a `Var` holds the multiplier. If a `Var` holds the collection instead,
+  the update can [truncate the multiplier](language.md#indexing-and-slicing)
+  before multiplying.
 - Libraries can declare region effects across translation units.
   `--strict-regions` makes lifetime findings errors.
   `Scope.open_arena()` opens a slab-backed region.
