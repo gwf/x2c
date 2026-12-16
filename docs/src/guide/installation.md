@@ -314,17 +314,22 @@ The iPhone must be able to reach it. On the phone, `localhost` refers to
 the phone itself. Plain HTTP at the machine's LAN address cannot provide
 the secure context required for offline installation.
 
-Use a valid HTTPS site certificate with that IP address in its Subject
-Alternative Name. The iPhone must already trust the issuing authority for
-TLS. Trust on the development machine alone is insufficient. See the
-[certificate and host instructions](https://github.com/gwf/x2c/blob/dev/tools/app-package/README.md#host-a-package-for-an-iphone-on-the-lan).
+The local host needs [mkcert](https://github.com/FiloSottile/mkcert) on
+the development machine and an existing certificate authority that the
+phone already trusts for TLS. Otherwise, use a static HTTPS site the phone
+trusts. The host does not install certificates or change trust settings.
 
-On the development machine, substitute your address and paths to the PEM
-certificate chain and its matching private key.
+On the development machine, run the following command.
 
 ```sh
-node tools/app-package/home-screen/host.mjs release 192.168.1.23 site.pem site-key.pem
+node tools/app-package/home-screen/host.mjs release
 ```
+
+The host selects the private IPv4 address if there is only one. It uses
+mkcert to issue a temporary site certificate for that address. If several
+addresses are available, supply the Wi-Fi address explicitly, for example
+`node tools/app-package/home-screen/host.mjs release 192.168.1.23`.
+See the [certificate and host instructions](https://github.com/gwf/x2c/blob/dev/tools/app-package/README.md#host-a-package-for-an-iphone-on-the-lan).
 
 Anyone who can reach this port can read the packaged files. Leave the
 machine awake and the command running during setup.
@@ -343,7 +348,8 @@ machine awake and the command running during setup.
 Keep the same scheme, address, port and app path. A different port or
 address creates a different origin. A local installation does not move
 to a public site or transfer its saved data there. Use a separate port
-for each app with this host. You can append a port number to the command.
+for each app with this host. Provide the address followed by the port,
+for example `192.168.1.23 8444`.
 
 Package the replacement into a new directory. Restart the host with that
 directory at the original URL. Open the installed app online to let the

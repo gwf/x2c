@@ -1,22 +1,37 @@
 // Serve one packaged snapshot. Never resolve request paths against the filesystem.
-import {createHash, X509Certificate} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {existsSync, mkdtempSync, readFileSync, rmSync} from 'node:fs';
 import {createServer} from 'node:https';
 import {isIPv4} from 'node:net';
-import {extname} from 'node:path';
+import {networkInterfaces, tmpdir} from 'node:os';
+import {extname, join, resolve} from 'node:path';
 import {readPublic} from './package.mjs';
 
-const [dir, ip, certFile, keyFile, port = '8443', extra] = process.argv.slice(2);
-if (!keyFile || extra !== undefined || !/^[1-9]\d{0,4}$/.test(port) || +port > 65535)
-  throw Error('Usage: node host.mjs RELEASE LOCAL_IPV4 CERT.pem KEY.pem [PORT]');
-if (!isIPv4(ip) || !/^(10|192\.168|172\.(1[6-9]|2\d|3[01])|127)\./.test(ip))
-  throw Error('Use a private LAN IPv4 address or loopback for machine-only tests.');
+const [dir, address, port = '8443', extra] = process.argv.slice(2);
+if (!dir || extra !== undefined || !/^[1-9]\d{0,4}$/.test(port) || +port > 65535)
+  throw Error('Usage: node host.mjs RELEASE [LOCAL_IPV4 [PORT]]');
 
-const cert = readFileSync(certFile);
-const leaf = new X509Certificate(cert);
-if (!leaf.checkIP(ip)) throw Error('Site certificate does not cover ' + ip);
-if (Date.now() < leaf.validFromDate || Date.now() > leaf.validToDate)
-  throw Error('Site certificate is outside its validity period.');
+const lan = Object.values(networkInterfaces()).flat().map(entry => entry.address)
+  .filter(ip => isIPv4(ip) && /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(ip));
+const ip = address ?? (lan.length === 1 ? lan[0] : undefined);
+if (ip !== '127.0.0.1' && !lan.includes(ip))
+  throw Error('Choose a local private IPv4 address: ' + [...lan, '127.0.0.1 (this machine only)'].join(', '));
+
+function credentials() {
+  // mkcert would create an untrusted CA if none existed.
+  const ca = resolve(execFileSync('mkcert', ['-CAROOT'], {encoding:'utf8'}).trim());
+  if (!['rootCA.pem', 'rootCA-key.pem'].every(name => existsSync(join(ca, name))))
+    throw Error('Local hosting needs an existing mkcert CA trusted by the phone. No CA was created.');
+  const temp = mkdtempSync(join(tmpdir(), 'x2c-site-'));
+  try {
+    execFileSync('mkcert', ['-cert-file', 'site.pem', '-key-file', 'key.pem', ip],
+      {cwd:temp, env:{...process.env, CAROOT:ca}, stdio:'pipe'});
+    return {cert:readFileSync(join(temp, 'site.pem')), key:readFileSync(join(temp, 'key.pem'))};
+  } finally {
+    rmSync(temp, {recursive:true, force:true});
+  }
+}
 
 const origin = new URL('https://' + ip + ':' + port);
 // Use the asset list emitted by bundle.mjs, without executing the worker.
@@ -36,7 +51,7 @@ const types = {
   '.wasm':'application/wasm', '.png':'image/png', '.svg':'image/svg+xml', '.jpg':'image/jpeg',
   '.webp':'image/webp', '.woff2':'font/woff2', '.txt':'text/plain; charset=utf-8'
 };
-createServer({cert, key:readFileSync(keyFile)}, (req, res) => {
+createServer(credentials(), (req, res) => {
   if (req.headers.host !== origin.host) return res.writeHead(400).end();
   if (!['GET','HEAD'].includes(req.method)) return res.writeHead(405).end();
   const path = req.url.split('?')[0];

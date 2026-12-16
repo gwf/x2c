@@ -164,51 +164,43 @@ Anyone who can reach that address can read the public files. Use a trusted
 private network and a package you control. Keep keys outside both the
 input and release directories.
 
-**Before starting**
-
-1. Connect the developer machine and iPhone to the same trusted Wi-Fi.
-   The phone must be able to reach the machine on the chosen port.
-2. Find the machine's private LAN IPv4 address in its network settings.
-   On a Mac with Wi-Fi on en0, use `ipconfig getifaddr en0`. Substitute
-   that address for the example below. On the phone, localhost and
-   127.0.0.1 refer to the phone. Plain HTTP at a LAN IP does not provide
-   the [secure context](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts)
-   required for offline installation.
-3. Obtain a valid TLS server certificate for that exact IP address.
-   Its Subject Alternative Name must include the IP as an IP address.
-   Use a PEM file with the site certificate first, followed by any
-   required intermediates, and a matching unencrypted PEM private key.
-   Keep the key private on the developer machine. Never supply a CA key.
-4. The iPhone must already trust the issuing CA for TLS. Trust on the
-   developer machine alone is insufficient. A manually installed profile
-   alone does not establish TLS trust. See [Apple's certificate trust
-   guidance](https://support.apple.com/en-us/102390). If trust is missing,
-   stop and obtain an appropriate certificate from your administrator.
-
-For example, if [mkcert](https://github.com/FiloSottile/mkcert) is already
-configured with an existing CA trusted by the phone, you can issue a site
-certificate on the developer machine. Use a new private directory outside
-the app. Skip this step if you already have the certificate and key.
-
-```sh
-mkdir -m 700 "$HOME/x2c-test-tls" &&
-  mkcert -cert-file "$HOME/x2c-test-tls/site.pem" -key-file "$HOME/x2c-test-tls/site-key.pem" 192.168.1.23
-```
-
 **Start the host**
 
-From the x2c checkout, run this command with your package and credentials.
+Use a machine with [mkcert](https://github.com/FiloSottile/mkcert) already
+configured. The iPhone must already trust the same certificate authority
+(CA) for TLS. If it does not, use a static HTTPS site with a certificate
+the phone trusts. Do not bypass a Safari certificate warning.
+
+Connect both devices to the same trusted Wi-Fi. From the checkout root,
+run the following command on the developer machine.
 
 ```sh
-node tools/app-package/home-screen/host.mjs release 192.168.1.23 \
-  "$HOME/x2c-test-tls/site.pem" "$HOME/x2c-test-tls/site-key.pem"
+node tools/app-package/home-screen/host.mjs release
 ```
 
-The optional last argument sets the port (default 8443). The host checks
-the site certificate's IP and dates. It cannot check the phone's trust.
-It reads a snapshot into memory and serves the generated worker and the
-assets listed in it. Keep the machine awake and the command running.
-Press Control-C to stop.
+The host selects the machine's private LAN IPv4 address when there is
+exactly one. It asks mkcert to issue a site certificate for that IP
+using its existing CA. It loads the certificate and private key into
+memory and removes the temporary files. It does not install certificates
+or change trust settings. It cannot check the phone's trust. A manually
+installed profile alone does not establish TLS trust. See
+[Apple's certificate trust guidance](https://support.apple.com/en-us/102390).
+
+If several addresses are available, specify the one reachable from the
+iPhone. You can also choose a port instead of the default 8443.
+
+```sh
+node tools/app-package/home-screen/host.mjs release 192.168.1.23 8444
+```
+
+For a test on the developer machine alone, use `127.0.0.1` as the address.
+On the iPhone, localhost refers to the phone. Plain HTTP at a LAN IP
+does not provide the [secure context](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts)
+required for offline installation.
+
+The host reads a snapshot into memory and serves the generated worker
+and the assets listed in it. Keep the machine awake and the command
+running. Press Control-C to stop.
 
 **Install and test**
 
@@ -239,9 +231,8 @@ to allow update discovery. The previous version may run during that visit.
 After installation, close all windows using the old version and reopen.
 A stopped host cannot deliver updates.
 
-The optional `node tools/app-package/test-host.mjs` check uses OpenSSL
-with `req -addext` and a temporary loopback certificate. Only the test
-client uses that certificate as a trust anchor.
+The optional `node tools/app-package/test-host.mjs` check uses mkcert
+with a disposable CA. Only the loopback test client trusts that CA.
 
 ## Stage a tagged release for review
 
