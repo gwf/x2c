@@ -263,6 +263,97 @@ A web host can copy `etc/app-support.js` from the installed prefix and call
 `showAppFailure(element, appIdentity, message, error)` when its module
 fails to load or aborts. The user can copy the report or select it manually.
 
+### Install a web app on an iPhone
+
+You can distribute a finished web app from a static HTTPS server. Build the
+app on your development machine. The iPhone runs the packaged files and
+does not need the compiler. The following commands use Node 26 and the
+scripts in an x2c source checkout.
+
+#### Package the public files
+
+Put the app in `public/`. Include `index.html`, a local PNG icon,
+`app.webmanifest`, license notices and every asset needed offline.
+Use relative URLs. Keep private files and keys outside this directory.
+The packager supplies `worker.js`.
+
+For example, if the icon is a 512 by 512 PNG named `icon.png`, use this
+manifest.
+
+```json
+{
+  "name": "My notes",
+  "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]
+}
+```
+
+Put `<!-- home-screen -->` once in the head of `index.html` in place of
+the manifest and icon links. To show setup progress independently of
+the app, include this element in the body.
+
+```html
+<output id="offline" data-transient hidden></output>
+```
+
+From the checkout root, package the files into a new directory.
+
+```sh
+node tools/app-package/home-screen/package.mjs public release
+```
+
+The packager sets the start URL and scope to the package directory.
+It adds the installer and records the digest of each asset for the
+service worker. You can serve `release/` unchanged at a stable HTTPS URL
+ending in a slash. Serve JavaScript and WebAssembly with their correct
+media types and allow the inline installer to run.
+
+#### Try the app over Wi-Fi
+
+On a trusted network, use the development machine's private IPv4 address.
+The iPhone must be able to reach it. On the phone, `localhost` refers to
+the phone itself. Plain HTTP at the machine's LAN address cannot provide
+the secure context required for offline installation.
+
+Use a valid HTTPS site certificate with that IP address in its Subject
+Alternative Name. The iPhone must already trust the issuing authority for
+TLS. Trust on the development machine alone is insufficient. See the
+[certificate and host instructions](https://github.com/gwf/x2c/blob/dev/tools/app-package/README.md#host-a-package-for-an-iphone-on-the-lan).
+
+On the development machine, substitute your address and paths to the PEM
+certificate chain and its matching private key.
+
+```sh
+node tools/app-package/home-screen/host.mjs release 192.168.1.23 site.pem site-key.pem
+```
+
+Anyone who can reach this port can read the packaged files. Leave the
+machine awake and the command running during setup.
+
+1. Open the printed URL in Safari on the iPhone, for example
+   `https://192.168.1.23:8443/`. Stop if Safari displays a certificate warning.
+2. Tap Share directly or through Page Menu. Choose Add to Home Screen.
+3. Enable Open as Web App if offered, then tap Add.
+4. Launch from the icon while online. Wait for **Ready offline** if you
+   included the status element.
+5. Close the app. Stop the host with Control-C and reopen from the icon
+   to check the cached files.
+
+#### Update the installation
+
+Keep the same scheme, address, port and app path. A different port or
+address creates a different origin. A local installation does not move
+to a public site or transfer its saved data there. Use a separate port
+for each app with this host. You can append a port number to the command.
+
+Package the replacement into a new directory. Restart the host with that
+directory at the original URL. Open the installed app online to let the
+browser discover the update. A missing or incorrect asset prevents
+installation of the replacement. After the update is ready, close all
+windows using the old version and reopen the app.
+
+Offline access depends on retained browser storage. The app still needs
+to save its own data. Network services still require a connection.
+
 ## Packaging and relocation
 
 The `PREFIX` given to `make install` must be absolute and dedicated to x2c.
