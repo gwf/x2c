@@ -109,6 +109,53 @@ Retain the archive with the release tag. Each archive includes the app ID,
 version, build and configured source revision. Keep private archives outside
 the public web directory and the manifest's download list.
 
+## Prepare a Home Screen app from a public directory
+
+Build the application on the developer's machine. The optional
+[Home Screen packager](home-screen/package.mjs) takes the finished public files
+of any browser application. It runs under Node 26 without npm dependencies.
+The phone needs only a browser and the assets on a static HTTPS host.
+
+1. Collect the public files, including notices and every asset needed
+   offline. Use the declared icon and manifest from the web archive when
+   available. Keep private files and symbols out of this directory.
+2. Include an `index.html` and an `app.webmanifest` with a name and a local
+   PNG icon. Use relative URLs. Put a single `<!-- home-screen -->` marker
+   inside the document head in place of manifest and icon links. Reserve
+   `worker.js` for the generated service worker.
+3. For independent installation feedback, place the following element
+   in the body. The inline installer can display it before the app starts.
+
+   ```html
+   <output id="offline" data-transient hidden></output>
+   ```
+
+4. From the x2c checkout, choose a new output directory.
+
+   ```sh
+   node tools/app-package/home-screen/package.mjs public release
+   ```
+
+The packager copies regular files, skips hidden paths and rejects symbolic
+links. Serve the result unchanged at a stable directory URL ending in a
+slash. The installer needs permission to run inline JavaScript and the
+worker must be served as JavaScript. The resolved start URL identifies the
+installation. Its scope and cache are specific to that directory. Storage
+such as `localStorage` and IndexedDB is still shared by origin. The app owns
+its keys, persistence and recovery.
+
+Open the URL in Safari and use Share > Add to Home Screen. Let the initial
+installation finish online. To update, publish the whole replacement at
+the same URL. The worker checks each asset against its digest before
+installation succeeds. A missing or incorrect file leaves the previous
+worker active. An installed update waits for windows using the old files
+to close. Reopen after activation to use the new files. A saved offline
+copy depends on retained browser storage.
+
+For a local example, run `node site/tests/home-screen-browser.mjs` with
+the site's Playwright dependencies installed. The test uses loopback and
+disposable data.
+
 ## Stage a tagged release for review
 
 The app must provide a `make web-dist` target that produces
