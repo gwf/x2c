@@ -156,6 +156,93 @@ For a local example, run `node site/tests/home-screen-browser.mjs` with
 the site's Playwright dependencies installed. The test uses loopback and
 disposable data.
 
+### Host a package for an iPhone on the LAN
+
+Run [host.mjs](home-screen/host.mjs) on the developer machine with Node 26.
+It serves one finished package at the root of a dedicated HTTPS origin.
+Anyone who can reach that address can read the public files. Use a trusted
+private network and a package you control. Keep keys outside both the
+input and release directories.
+
+**Before starting**
+
+1. Connect the developer machine and iPhone to the same trusted Wi-Fi.
+   The phone must be able to reach the machine on the chosen port.
+2. Find the machine's private LAN IPv4 address in its network settings.
+   On a Mac with Wi-Fi on en0, use `ipconfig getifaddr en0`. Substitute
+   that address for the example below. On the phone, localhost and
+   127.0.0.1 refer to the phone. Plain HTTP at a LAN IP does not provide
+   the [secure context](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts)
+   required for offline installation.
+3. Obtain a valid TLS server certificate for that exact IP address.
+   Its Subject Alternative Name must include the IP as an IP address.
+   Use a PEM file with the site certificate first, followed by any
+   required intermediates, and a matching unencrypted PEM private key.
+   Keep the key private on the developer machine. Never supply a CA key.
+4. The iPhone must already trust the issuing CA for TLS. Trust on the
+   developer machine alone is insufficient. A manually installed profile
+   alone does not establish TLS trust. See [Apple's certificate trust
+   guidance](https://support.apple.com/en-us/102390). If trust is missing,
+   stop and obtain an appropriate certificate from your administrator.
+
+For example, if [mkcert](https://github.com/FiloSottile/mkcert) is already
+configured with an existing CA trusted by the phone, you can issue a site
+certificate on the developer machine. Use a new private directory outside
+the app. Skip this step if you already have the certificate and key.
+
+```sh
+mkdir -m 700 "$HOME/x2c-test-tls" &&
+  mkcert -cert-file "$HOME/x2c-test-tls/site.pem" -key-file "$HOME/x2c-test-tls/site-key.pem" 192.168.1.23
+```
+
+**Start the host**
+
+From the x2c checkout, run this command with your package and credentials.
+
+```sh
+node tools/app-package/home-screen/host.mjs release 192.168.1.23 \
+  "$HOME/x2c-test-tls/site.pem" "$HOME/x2c-test-tls/site-key.pem"
+```
+
+The optional last argument sets the port (default 8443). The host checks
+the site certificate's IP and dates. It cannot check the phone's trust.
+It reads a snapshot into memory and serves the generated worker and the
+assets listed in it. Keep the machine awake and the command running.
+Press Control-C to stop.
+
+**Install and test**
+
+1. On the iPhone, open the printed URL in Safari, for example
+   `https://192.168.1.23:8443/`. Stop on any certificate warning.
+2. Tap Share directly or through Page Menu. Tap Add to Home Screen.
+   Turn on Open as Web App if offered and tap Add.
+   See [Apple's Safari instructions](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios).
+3. Launch from the icon while online. Wait for Ready offline if the app
+   includes the status element above. Loading the Safari tab alone does
+   not confirm installation in the Home Screen app.
+4. Close the app, stop the host and reopen from the icon to test cached
+   files. Network services still require connectivity. Clearing or losing
+   browser storage can remove cached files or saved data.
+
+**Updates and identity**
+
+Reserve the same scheme, address and port for this app. A different IP
+or port creates a [different origin](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy).
+Changing the IP also requires a certificate covering the new IP. A local
+installation does not follow a move to a public site. Do not reuse its
+origin for another app. This host uses the root path for the start URL
+and worker scope. Give each app its own stable port.
+
+For an update, package into a new directory. Restart the host with that
+directory at the original address and port. Open the installed app online
+to allow update discovery. The previous version may run during that visit.
+After installation, close all windows using the old version and reopen.
+A stopped host cannot deliver updates.
+
+The optional `node tools/app-package/test-host.mjs` check uses OpenSSL
+with `req -addext` and a temporary loopback certificate. Only the test
+client uses that certificate as a trust anchor.
+
 ## Stage a tagged release for review
 
 The app must provide a `make web-dist` target that produces
