@@ -61,7 +61,7 @@ import WebKit
                         const f = document.querySelector('iframe')?.contentWindow;
                         const error = f?.document.querySelector('#viewer-error')?.textContent;
                         if (error) throw Error(error);
-                        if (document.querySelector('#offline')?.textContent === 'Ready offline' &&
+                        if (navigator.serviceWorker.controller?.state === 'activated' &&
                             f?.performance.getEntriesByName('shared-done').length > \(count) &&
                             f.location.hash === location.hash) return location.hash;
                     })()

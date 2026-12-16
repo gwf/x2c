@@ -18,7 +18,8 @@ async function launch(offline) {
   const response = await page.goto(base);
   assert.ok(response.ok());
   if (offline) assert.ok(response.fromServiceWorker());
-  await page.waitForFunction(() => document.querySelector('#offline').textContent === 'Ready offline');
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+  if (!offline) await page.waitForFunction(() => document.querySelector('#offline').dataset.state === 'ready');
   return page;
 }
 
@@ -26,16 +27,24 @@ async function settled(page, after = 0) {
   const frame = await (await page.locator('#viewer').elementHandle()).contentFrame();
   await frame.waitForFunction(n => performance.getEntriesByName('shared-done').length > n,
     after, {timeout:60000});
-  await page.waitForFunction(() => !document.querySelector('#snapshot').disabled &&
-    location.hash && location.hash === document.querySelector('#viewer').contentWindow.location.hash);
+  await page.waitForFunction(() => location.hash &&
+    location.hash === document.querySelector('#viewer').contentWindow.location.hash &&
+    location.hash === localStorage.getItem('mset:' + location.pathname));
   assert.equal(await frame.locator('#viewer-error').textContent(), '');
   assert.equal(await page.locator('#warning').textContent(), '');
   return new URL(page.url()).hash;
 }
 
+async function openMenu(page) {
+  await page.touchscreen.tap(368, 22);
+  const frame = page.frameLocator('#viewer');
+  await frame.locator('#info[aria-expanded="true"]').waitFor({state:'attached'});
+  await frame.locator('#info').evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+}
+
 async function snapshot(page) {
-  await page.locator('#menu').tap();
-  const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#snapshot').tap()]);
+  await openMenu(page);
+  const [download] = await Promise.all([page.waitForEvent('download'), page.touchscreen.tap(151, 331)]);
   const bytes = readFileSync(await download.path());
   assert.equal(bytes.toString('ascii', 1, 4), 'PNG');
   assert.equal(bytes.readUInt32BE(16), 780);
@@ -74,8 +83,8 @@ try {
   const link = '#view=-0.7,0.1,4' + home.slice(home.indexOf('&palette='));
   await restarted.goto(base + '?full' + link);
   assert.equal(await settled(restarted), link);
-  await restarted.locator('#menu').tap();
-  await restarted.locator('#home').tap();
+  await openMenu(restarted);
+  await restarted.touchscreen.tap(151, 400);
   await restarted.waitForFunction(hash => location.hash === hash, home);
   assert.equal(await settled(restarted), home);
   assert.deepEqual(errors, []);

@@ -1,8 +1,6 @@
-import {viewerURL} from './share.js';
+import {replaceViewURL, viewerURL} from './share.js';
 
 const viewer = document.getElementById('viewer');
-const snapshot = document.getElementById('snapshot');
-const options = document.getElementById('options');
 const warning = document.getElementById('warning');
 const key = 'mset:' + new URL('./', location.href).pathname;
 let saved = '', timer;
@@ -16,16 +14,15 @@ function save() {
   timer = undefined;
   const hash = viewer.contentWindow.location.hash;
   if (!hash.startsWith('#view=')) return;
-  if (hash !== location.hash) history.replaceState(null, '', hash);
   if (hash !== saved) {
     try { localStorage.setItem(key, hash); saved = hash; }
     catch { warning.textContent = 'This browser cannot save your view.'; }
   }
+  replaceViewURL(hash);
 }
 window.addEventListener('message', event => {
   if (event.source !== viewer.contentWindow || event.origin !== location.origin) return;
-  if (event.data?.snapshotReady) snapshot.disabled = false;
-  else if (!event.data?.view) return;
+  if (!event.data?.view && !event.data?.snapshotReady) return;
   clearTimeout(timer);
   timer = setTimeout(save, 200);
 });
@@ -35,18 +32,4 @@ window.addEventListener('hashchange', () => {
   if (location.hash.startsWith('#view=') && location.hash !== viewer.contentWindow.location.hash)
     location.reload();
 });
-viewer.onload = () => viewer.contentDocument.addEventListener('pointerdown', () => options.hidePopover());
 viewer.src = viewerURL(location.hash.startsWith('#view=') ? location.hash : saved);
-
-document.getElementById('home').onclick = () => {
-  clearTimeout(timer);
-  timer = undefined;
-  options.hidePopover();
-  snapshot.disabled = true;
-  history.replaceState(null, '', location.pathname);
-  viewer.contentWindow.location.replace(viewerURL(''));
-};
-snapshot.onclick = () => {
-  options.hidePopover();
-  viewer.contentDocument.getElementById('download-image').click();
-};
