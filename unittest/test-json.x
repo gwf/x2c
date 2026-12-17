@@ -227,6 +227,21 @@ static void json_repeated_names_keep_the_last_value(void) {
     EXPECT_STR_EQ(detail.assoc(<name>).string(), "a");
   }
   EXPECT_INT_EQ(caught, 1);
+
+  // The colliding keys need not be adjacent in raw byte order.
+  Map bytes = {"\x80": 1, "\xc3\xa9": 2, "\xff": 3};
+  try Var.json(bytes);
+  catch %(bad-arg *detail): {
+    caught++;
+    EXPECT_STR_EQ(detail.assoc(<name>).string(), "\xef\xbf\xbd");
+  }
+  EXPECT_INT_EQ(caught, 2);
+  Map collision = {"\xe2\x82": 1, "\xef\xbf\xbd": 2};
+  try Var.pretty_json(collision);
+  catch %(bad-arg *): caught++;
+  EXPECT_INT_EQ(caught, 3);
+  EXPECT_STR_EQ(Var.json({"\x80": 1, "\xc3\xa9": 2}),
+                "{\"\xc3\xa9\":2,\"\xef\xbf\xbd\":1}");
 }
 
 static void json_writes_compact_and_pretty_text(void) {
@@ -252,10 +267,12 @@ static void json_writes_compact_and_pretty_text(void) {
     "[\"averyverylongsymbolname\"]");
 
   const double doubles[] = {
+    0x1p-24, -0x1p-24,
     0.1, 1.0, -0.0, 1e16, 1e15, 1e-5, 0.0001, 123456789.125, 5e-324,
     1.7976931348623157e308, 100000000.0, 1.0 / 3.0
   };
   const char *spellings[] = {
+    "5.960464477539063e-08", "-5.960464477539063e-08",
     "0.1", "1.0", "-0.0", "1e+16", "1000000000000000.0", "1e-05", "0.0001",
     "123456789.125", "5e-324", "1.7976931348623157e+308", "100000000.0",
     "0.3333333333333333"

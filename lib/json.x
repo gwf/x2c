@@ -268,7 +268,7 @@ $region.effect(Buffer.write_json, %(summary 0 ((0 return))));
     As in Python and JavaScript decoding, each maximal ill-formed UTF-8
     subsequence in a string becomes U+FFFD.
     Raises: `<bad-types>` for a value or name JSON cannot hold, `<bad-arg>`
-    for a `String` and a `Symbol` name with the same spelling,
+    for two names with the same spelling after UTF-8 replacement,
     `<conv-range>` for NaN or an infinity, `<alloc-fail>` if the C numeric
     locale cannot be created, or `<size-limit>` for nesting
     deeper than 512 levels or than the stack allows.
@@ -596,6 +596,25 @@ static void _elements(Writer &w, Var sequence, int depth) {
   w.out.write_char(']');
 }
 
+/* Order and compare the names a reader will see. Retain original keys for
+   lookup, and allocate replacement text only for ill-formed names. */
+static String _object_name(String text) {
+  const unsigned char *bytes = (const unsigned char *) text;
+  if (text.is_utf8()) return text;
+  Buffer repaired = auto Buffer.new();
+  int run = 0;
+  for (int at = 0; at < text.len();) {
+    int sequence = scan_utf8_length(bytes + at);
+    if (sequence > 0) {
+      at += sequence;
+      continue;
+    }
+    repaired.write_len(text + run, at - run).write_code_point(0xFFFD);
+    run = at -= sequence;
+  }
+  return repaired.write_len(text + run, text.len() - run);
+}
+
 static void _members(Writer &w, Map object, int depth) {
   auto Array names = [];
   foreach (Var (name, member) in object) {
@@ -605,13 +624,12 @@ static void _members(Writer &w, Map object, int depth) {
     }
     names.push(name);
   }
-  names.sort_by(%!(name) => name.str());
+  names.sort_by(%!(name) => _object_name(name.str()));
   int count = 0;
   String previous = NULL;
   w.out.write_char('{');
   foreach (Var name in names) {
-    String text = name.str();
-    // A String and a Symbol with the same spelling would write one name twice.
+    String text = _object_name(name.str());
     if (count && text == previous) $error.write.duplicate(text);
     previous = text;
     if (count++) w.out.write_char(',');
@@ -671,7 +689,25 @@ static void _write_integer(Buffer out, Var value) {
   else out.printf("%ld", value.integer());
 }
 
-/* The shortest `%e` spelling that reads back exactly supplies the digits;
+/* At a power of two the rounding interval extends farther away from
+   zero. The next decimal can round back even when the nearest misses.
+   Carry past the leading digit would be a one-digit power of ten, which
+   the first precision already tried. */
+static int _next_significand(char *text, char *end) {
+  while (end > text) {
+    end--;
+    if (*end == '.') continue;
+    if (*end == '-') break;
+    if (*end != '9') {
+      (*end)++;
+      return 1;
+    }
+    *end = '0';
+  }
+  return 0;
+}
+
+/* The shortest decimal that reads back exactly supplies the digits;
    positional notation is used for decimal exponents from -4 through 15, as
    Python's `repr` does, and a fraction or exponent is always present so the
    text reads back as a `double`. */
@@ -679,13 +715,22 @@ static void _write_double(Buffer out, double number) {
   if (!isfinite(number)) $error.write.nonfinite();
   locale_t previous = _enter_numeric();
   char text[32];
-  int precision = 0;
-  do snprintf(text, sizeof(text), "%.*e", precision++, number);
-  while (strtod(text, NULL) != number);
+  int power, precision = 0;
+  int asymmetric = frexp(fabs(number), &power) == 0.5;
+  loop {
+    snprintf(text, sizeof(text), "%.*e", precision++, number);
+    double back = strtod(text, NULL);
+    if (back == number) break;
+    if (asymmetric && fabs(back) < fabs(number) &&
+        _next_significand(text, strchr(text, 'e')) &&
+        strtod(text, NULL) == number) break;
+  }
   int exponent = atoi(strchr(text, 'e') + 1), decimals;
   if (exponent >= -4 && exponent < 16) {
     decimals = precision - 1 - exponent;
     snprintf(text, sizeof(text), "%.*f", decimals > 0 ? decimals : 0, number);
+    if (asymmetric && strtod(text, NULL) != number)
+      _next_significand(text, text + strlen(text));
   }
   uselocale(previous);
   out.write(text);

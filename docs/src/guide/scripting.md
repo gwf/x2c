@@ -670,6 +670,8 @@ same text. The indented form matches Python's `json.dumps` with `indent=2`
 and `sort_keys=True`.
 
 A bare key in a `{}` literal is an Atom. The writers convert it to a string.
+The writers replace ill-formed UTF-8 with U+FFFD before sorting names.
+If two keys then spell the same name, the writer raises `<bad-arg>`.
 Use `Json.bool` to make a boolean. You can pass a `Map` or `Array` variable
 to the writers as a `Var`.
 
