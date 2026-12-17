@@ -105,9 +105,10 @@ def main():
         commands = work / "commands.txt"
         download(source_url + "/commands/manifest.txt", commands)
         # A restored release has the command inventory from its own revision.
-        rows = commands.read_text().splitlines()
-        for name in ("bind", "graph", "lint", "lsp", "new", "package", "repl", "test", "update"):
-            if any(row.startswith(f"{name}|shipped|") for row in rows):
+        for row in commands.read_text().splitlines():
+            name, _, details = row.partition("|")
+            # The package examples exercise build below.
+            if details.startswith("shipped|") and name != "build":
                 subprocess.run([x2c, name, "--help"], check=True, cwd=work)
         smoke = prefix / "examples/foreach.x"
         subprocess.run([x2c, "run", str(smoke)], check=True, cwd=work)
