@@ -67,13 +67,14 @@ def stage(work, site, meta):
                                      if p.name.startswith(("std", "__std", "float", "__float"))
                                      or p.name in ("limits.h", "inttypes.h"))),
     }
-    # Link a tiny program once to populate the SDK's standalone library cache.
+    # Emscripten caches different startup objects for programs and reactors.
     (work / "probe.c").write_text("int main(void) { return 0; }\n")
     sp.run([*compiler(), "probe.c", "-o", "probe.wasm"], cwd=work, check=True)
     archives = [work / "runtime.a", lib / "crt1.o", lib / "libstandalonewasm-nocatch.a",
                 lib / "libstubs.a", lib / "libc.a", lib / "libdlmalloc.a",
                 lib / "libclang_rt.builtins-wasmsjlj.a", lib / "libsockets.a"]
     if meta:
+        sp.run([*compiler(), "--no-entry", "probe.c", "-o", "reactor.wasm"], cwd=work, check=True)
         archives.extend([work / "loop.o", work / "guest.o", lib / "crt1_reactor.o"])
     objects = {p.name: b64encode(p.read_bytes()).decode() for p in archives}
     sdk = dict(includes=includes, objects=objects)
