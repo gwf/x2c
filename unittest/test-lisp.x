@@ -1645,14 +1645,18 @@ static Var _nested_sum(int depth) {
 static void lisp_nested_forms_stop_at_the_stack_limit(void) {
   Lisp lisp = _boot_session();
   EXPECT_INT_EQ(Var.integer(lisp.eval(_nested_sum(1000))), 1000);
-  Var deep = _nested_sum(100000);
+  // Bound the available stack so even small optimized capture frames reach it.
+  unsigned long low = (unsigned long) __builtin_frame_address(0) - (256UL << 10);
+  Var deep = _nested_sum(20000);
   List forms =
     %($deep (quasiquote $deep) ((lambda (x) (lambda () $deep)) 1));
-  foreach (Var form in forms) {
-    int limited = 0;
-    try lisp.eval(form);
-    catch %(call-stack (operation "eval")): limited = 1;
-    EXPECT_INT_EQ(limited, 1);
+  with (x2c_execution_stack_low = low) {
+    foreach (Var form in forms) {
+      int limited = 0;
+      try lisp.eval(form);
+      catch %(call-stack (operation "eval")): limited = 1;
+      EXPECT_INT_EQ(limited, 1);
+    }
   }
   EXPECT_INT_EQ(Var.integer(lisp.eval(_nested_sum(10))), 10);
   lisp.destroy();
