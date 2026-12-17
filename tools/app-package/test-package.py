@@ -1,4 +1,5 @@
 """Focused tests for artifact layout and tagged site staging."""
+import io
 import json
 import tarfile
 import hashlib
@@ -178,7 +179,18 @@ class PackageTest(unittest.TestCase):
     def test_deb(self):
         self.manifest["description"] = "Sample application  \n  A longer description.  \n  \n"
         self.save_manifest()
-        self.invoke(TOOL, "deb", "/bin/true", "licenses", "out/sample.deb")
+        (self.app / "licenses/example/LICENSE").chmod(0o600)
+        previous = os.umask(0o077)
+        try:
+            self.invoke(TOOL, "deb", "/bin/true", "licenses", "out/sample.deb")
+        finally:
+            os.umask(previous)
+        payload = subprocess.check_output(
+            ["dpkg-deb", "--fsys-tarfile", self.app / "out/sample.deb"])
+        with tarfile.open(fileobj=io.BytesIO(payload)) as archive:
+            for member in archive:
+                mode = 0o755 if member.isdir() or member.name == "./usr/bin/sample" else 0o644
+                self.assertEqual(member.mode, mode, member.name)
         self.assertEqual(self.invoke("dpkg-deb", "-f", "out/sample.deb", "Version").strip(), "2.1")
         description = self.invoke("dpkg-deb", "-f", "out/sample.deb", "Description")
         self.assertIn("A longer description.", description)

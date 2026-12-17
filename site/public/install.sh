@@ -47,7 +47,7 @@ EOF_USAGE
 }
 set -eu
 
-prefix="${X2C_PREFIX:-$HOME/.local/x2c}"
+prefix="${X2C_PREFIX:-}"
 releases="${X2C_RELEASES:-https://github.com/gwf/x2c/releases/download}"
 version_url="${X2C_VERSION_URL:-https://x2c-lang.dev/x2c-version.txt}"
 version="${X2C_VERSION:-latest}"
@@ -100,6 +100,10 @@ compare_versions() {
   }'
 }
 
+if [ "$prefix_seen" = 0 ] && [ -z "$prefix" ]; then
+  [ -n "${HOME:-}" ] || fail "set HOME or specify --prefix"
+  prefix="$HOME/.local/x2c"
+fi
 case "$prefix" in
   /*) ;;
   *) fail "the prefix must be an absolute path: $prefix" ;;

@@ -647,9 +647,9 @@ dist: commands						## Package the PREFIX installation under dist/
 	rm -rf dist/stage
 	$(STAGE0_X2C) script etc/x2c-payload.x install --prefix "$(PREFIX)" \
 	  --destdir "$(CURDIR)/dist/stage" --distribution $(INSTALL_PIC)
-	tar -C "dist/stage$(dir $(PREFIX))" -czf \
+	tar -C "dist/stage$$(dirname "$(PREFIX)")" -czf \
 	  "dist/x2c-$(DIST_VERSION)-$(DIST_PLATFORM).tar.gz" \
-	  "$(notdir $(PREFIX))"
+	  "$$(basename "$(PREFIX)")"
 	cd dist && shasum -a 256 "x2c-$(DIST_VERSION)-$(DIST_PLATFORM).tar.gz" \
 	  >"x2c-$(DIST_VERSION)-$(DIST_PLATFORM).tar.gz.sha256"
 
