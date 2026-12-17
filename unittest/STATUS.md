@@ -1,5 +1,13 @@
 # Status
 
+## Resolved symbolic-bound array rows, 2026-12-17
+
+A native bound condition turned a braced array row into an array expression.
+C rejected the expression in a local initializer and the assignment to a
+whole row in deferred file-scope initialization. Conversion now keeps the
+braces and applies the condition to the elements. `initializer-symbolic`
+covers both scopes and a typedef for an array of Strings.
+
 ## Symbolic-bound pointer arrays at file scope, 2026-11-26
 
 A deferred file-scope array whose bound is a constant expression, such as an
@@ -9,11 +17,6 @@ declaration specifiers, so a pointer element emitted `(* char){0}`. The
 compound literal now casts to the element Type directly.
 `initializer-symbolic-pointers` checks string, const string, address, and
 designated elements.
-
-Open: a two-dimensional symbolic-bound file-scope array, such as
-`static int v[COUNT][2] = {{1, 2}, {3, 4}};`, still emits an assignment to
-an array element row. clang rejects it as "array type is not assignable".
-Before this repair it failed earlier, on a raw `dim` spelling.
 
 ## CPP arithmetic and Linux REPL providers, 2026-11-15
 
