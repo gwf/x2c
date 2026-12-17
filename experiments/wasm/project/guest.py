@@ -14,9 +14,8 @@ def compiler(stage_root=ROOT):
              os.environ.get("GUEST_OPT", "-Os"), "-fsigned-char",
              "-sSUPPORT_LONGJMP=wasm", "-sWASM_LEGACY_EXCEPTIONS=0",
              "-iquote", stage_root / "builds/0/lib", "-iquote", stage_root / "include/x2c"]
-    if stage_root != ROOT:
-        # Match stage.mk's stable spelling of __FILE__ across private builds.
-        flags.append(f"-fmacro-prefix-map={stage_root}/builds/0/=")
+    # Keep __FILE__ independent of the checkout in every browser build.
+    flags.append(f"-fmacro-prefix-map={stage_root}/builds/0/=")
     return flags
 
 

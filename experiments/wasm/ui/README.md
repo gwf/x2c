@@ -29,7 +29,14 @@ Use the [Wave 7 prerequisites](../wave7.md) and the
 [x2cui web dependencies](../../../packages/x2cui/README.md). Use a
 fresh stage zero. Run these commands at the repository root.
 
+Use a fresh Git checkout with the site dependencies available. The SDK
+and bootstrap scripts use `git ls-files`. A source archive alone will fail.
+If the gallery reports that another compiler built `autodiff`, the package
+build below uses the checkout's stage-zero compiler. Run the sequence in
+a separate clone to leave existing package builds untouched.
+
 ```sh
+make -C packages/autodiff build
 d=$(mktemp -d /tmp/x2c-ui.XXXXXXXX)
 python3 -B experiments/wasm/browser/build.py --site "$d/assets"
 node experiments/wasm/ui/package.mjs "$d/assets"

@@ -25,9 +25,16 @@ Use the [Wave 6 prerequisites](browser/meta.md) and the
 [site prerequisites](../../site/README.md). From a fresh worktree, run
 the following commands at the root. Use an absolute path for the assets.
 
+Use a fresh Git checkout with the site dependencies available. The SDK
+and bootstrap scripts use `git ls-files`. A source archive alone will fail.
+If the gallery reports that another compiler built `autodiff`, the package
+build below uses the checkout's stage-zero compiler. Run the sequence in
+a separate clone to leave existing package builds untouched.
+
 ```sh
 mkdir -p debug
 make build-safe >debug/bootstrap.log 2>&1
+make -C packages/autodiff build
 d=$(mktemp -d /tmp/x2c-preview.XXXXXXXX)
 python3 -B experiments/wasm/browser/build.py --site "$d/assets"
 (cd site && X2C_TRY_DIR="$d/assets" node_modules/.bin/astro build --outDir "$d/preview")
