@@ -1,0 +1,6 @@
+{
+  "name": "Pace Card",
+  "theme_color": "#143e36",
+  "background_color": "#faf9f2",
+  "icons": [{"src":"app-icon.png", "sizes":"180x180", "type":"image/png"}]
+}

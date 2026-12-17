@@ -957,6 +957,9 @@ To test on this machine only, specify `127.0.0.1`. For example, run
 See [Install a web app on an iPhone](../guide/installation.md#install-a-web-app-on-an-iphone)
 for the input layout, certificate requirements and offline updates.
 
+Both servers can also [serve an ordinary guide alongside an app](../guide/installation.md#serve-an-ordinary-guide-alongside-an-app)
+on the same origin.
+
 ### x2c bind
 
 Use `x2c bind` to generate package bindings from a C header. Run `x2c help

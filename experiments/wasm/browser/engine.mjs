@@ -1,0 +1,153 @@
+// Shared by the execution worker and the optional project helper host.
+const compile = [
+  'clang', '-cc1', '-triple', 'wasm64-unknown-emscripten', '-Os', '-emit-obj',
+  '-target-feature', '+exception-handling', '-target-feature', '+multivalue',
+  '-target-feature', '+reference-types', '-exception-model=wasm',
+  '-mllvm', '-wasm-enable-sjlj', '-mllvm', '-wasm-use-legacy-eh=0',
+  '-fgnuc-version=4.2.1', '-iquote', 'runtime', '-isystem', 'builtin',
+  '-isystem', 'sys', '-ferror-limit', '6', '-o', 'main.o', '-x', 'c'
+];
+const link = [
+  'wasm-ld', '-mwasm64', '--strip-debug', '-z', 'stack-size=8388608',
+  '--initial-memory=67108864', '--no-stack-first', '--extra-features=extended-const',
+  '--allow-undefined-file=unsupported.txt', '-o', 'main.wasm'
+];
+
+// The Lisp bindings pull these Emscripten libc references into even a
+// pure expression. Trap on use. Keep link errors for unknown symbols.
+const unsupported = [
+  'faccessat', 'chdir', 'chmod', 'dup3', 'getcwd', 'pipe2', 'getdents64',
+  'readlinkat', 'renameat', 'symlinkat', 'unlinkat'
+].map(name => '__syscall_' + name);
+
+export async function archive(path) {
+  const response = await fetch(new URL(path, import.meta.url));
+  if (!response.ok) throw Error('Unable to load ' + path);
+  const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).json();
+}
+
+export const decode = data => Uint8Array.fromBase64 ? Uint8Array.fromBase64(data) :
+  Uint8Array.from(atob(data), c => c.charCodeAt(0));
+
+export async function sysroot(extend) {
+  const {runLLVM} = await import('./clang/bundle.js');
+  const sdk = await archive('sysroot.gz');
+  extend?.(sdk.includes);
+  await runLLVM(null, {}, {fetchProgress:() => {}});
+  return {...sdk, runLLVM};
+}
+
+// Project helpers must answer synchronously. YoWASP supports synchronous
+// calls after loading its resources. Collect diagnostics for one build.
+export function tools(runLLVM) {
+  let diagnostics = '';
+  const decoder = new TextDecoder();
+  function llvm(args, tree) {
+    try {
+      return runLLVM(args, tree, {synchronously:true, decodeASCII:false,
+        stderr:chunk => { diagnostics += decoder.decode(chunk || undefined, {stream:!!chunk}); }});
+    } catch (e) {
+      throw Error(diagnostics || String(e));
+    }
+  }
+  function executable(program) {
+    return {module:new WebAssembly.Module(program), diagnostics, bytes:program.length};
+  }
+  return {llvm, executable};
+}
+
+export async function prepare(extend) {
+  const {includes, objects, runLLVM} = await sysroot(extend);
+  for (const [name, data] of Object.entries(objects)) objects[name] = decode(data);
+  const {'loop.o':loop, 'guest.o':guest, 'crt1_reactor.o':crt, 'crt1.o':start, ...libs} = objects;
+
+  return function build(files, sources, reactor, progress = () => {}) {
+    const {llvm, executable} = tools(runLLVM);
+    progress('Compiling C');
+    const inputs = {};
+    for (const name of sources) {
+      const object = llvm([...compile, name], {...includes, ...files});
+      inputs[name + '.o'] = object['main.o'];
+    }
+    if (reactor === 'project') Object.assign(inputs, {'loop.o':loop, 'guest.o':guest});
+    if (reactor) inputs['crt1_reactor.o'] = crt;
+    else inputs['crt1.o'] = start;
+    Object.assign(inputs, libs);
+    progress('Linking');
+    const flags = reactor ? ['--no-entry', '--export=_initialize'] : [];
+    if (reactor === 'project') flags.push('--export=run');
+    if (reactor === 'lisp') flags.push('--export=malloc', '--export=free', '--export=lisp_eval');
+    const linked = llvm([...link, ...flags, ...Object.keys(inputs)],
+      {...inputs, 'unsupported.txt':unsupported.join('\n')});
+    const binary = linked['main.wasm'];
+    return reactor === 'project' ? binary : executable(binary);
+  };
+}
+
+// Standalone Emscripten passes 64-bit addresses and sizes, including the
+// two fields of each iovec. These programs have no files or environment.
+export function instantiate(module, env = {}, write) {
+  let instance, code = 0, size = 0;
+  const exit = {};
+  const output = write ? null : new Uint8Array(1024 * 1024);
+  const memory = () => new DataView(instance.exports.memory.buffer);
+  const put = (p, value) => memory().setBigUint64(Number(p), BigInt(value), true);
+  const wasi = {
+    proc_exit(status) { code = status; throw exit; },
+    environ_sizes_get(count, length) { put(count, 0); put(length, 0); return 0; },
+    environ_get() { return 0; },
+    args_sizes_get(count, length) { put(count, 0); put(length, 0); return 0; },
+    args_get() { return 0; },
+    random_get(address, length) {
+      const bytes = new Uint8Array(memory().buffer, Number(address), Number(length));
+      for (let i = 0; i < bytes.length; i += 65536)
+        crypto.getRandomValues(bytes.subarray(i, i + 65536));
+      return 0;
+    },
+    clock_time_get(id, precision, address) {
+      const ns = id === 0 ? BigInt(Date.now()) * 1000000n : BigInt(Math.floor(performance.now() * 1e6));
+      put(address, ns);
+      return 0;
+    },
+    fd_close() { return 8; },
+    fd_fdstat_get() { return 8; },
+    fd_seek() { return 8; },
+    fd_read(fd, iov, count, n) {
+      if (fd !== 0) return 8;
+      put(n, 0);
+      return 0;
+    },
+    fd_write(fd, iov, count, n) {
+      if (fd !== 1 && fd !== 2) return 8;
+      const view = memory(), start = size;
+      for (let i = 0, p = Number(iov); i < count; i++, p += 16) {
+        const offset = Number(view.getBigUint64(p, true));
+        const length = Number(view.getBigUint64(p + 8, true));
+        const bytes = new Uint8Array(view.buffer, offset, length);
+        if (write) write(bytes);
+        else {
+          if (length > output.length - size) throw Error('Output exceeded 1 MiB.');
+          output.set(bytes, size);
+        }
+        size += length;
+      }
+      put(n, size - start);
+      return 0;
+    }
+  };
+  for (const name of unsupported) {
+    env[name] = () => { throw Error('Unsupported in the playground: ' + name); };
+  }
+  instance = new WebAssembly.Instance(module, {env, wasi_snapshot_preview1: wasi});
+  const text = () => output ? new TextDecoder().decode(output.subarray(0, size)) : '';
+  if (instance.exports._initialize) {
+    instance.exports._initialize();
+    return instance.exports;
+  }
+  try { instance.exports._start(); }
+  catch (e) {
+    if (e !== exit) throw Error(text() + String(e));
+  }
+  return {code, output:text()};
+}

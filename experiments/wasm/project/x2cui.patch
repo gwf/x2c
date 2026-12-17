@@ -1,0 +1,10 @@
+--- a/packages/x2cui/Makefile
++++ b/packages/x2cui/Makefile
+@@ -18,6 +18,5 @@
+ # CUI's headers, which declare every type the package's methods take.
+ PACKAGE_X_FLAGS += -I $(CUI_INCLUDE)
+-PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir examples --c-include-dir $(CUI_INCLUDE) \
+-	-I $(CUI_INCLUDE)
++PACKAGE_C_FLAGS := --c-include-dir src --c-include-dir examples --c-include-dir $(CUI_INCLUDE)
+ # CUI's window layer is X11 on Linux, as dependency.json builds it, and
+ # Cocoa over OpenGL on macOS.

@@ -1,16 +1,18 @@
 // Serve one packaged snapshot. Never resolve request paths against the filesystem.
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {existsSync, mkdtempSync, readFileSync, rmSync} from 'node:fs';
+import {existsSync, lstatSync, mkdtempSync, readFileSync, rmSync} from 'node:fs';
 import {createServer} from 'node:https';
 import {isIPv4} from 'node:net';
 import {networkInterfaces, tmpdir} from 'node:os';
-import {extname, join, resolve} from 'node:path';
+import {basename, extname, join, resolve} from 'node:path';
 import {qr} from './qr.mjs';
-import {pack, readPublic} from './package.mjs';
+import {pack, packFiles, readPublic} from './package.mjs';
 
 const preview = process.argv[2] === '--preview';
-const [dir, address, port = '8443', extra] = process.argv.slice(preview ? 3 : 2);
+const args = process.argv.slice(preview ? 3 : 2);
+const paired = args[0] === '--pair';
+const [dir, address, port = '8443', extra] = args.slice(paired ? 1 : 0);
 if (!dir || extra !== undefined || !/^[1-9]\d{0,4}$/.test(port) || +port > 65535)
   throw Error('Specify a directory and a port between 1 and 65535. See x2c help web.');
 
@@ -51,10 +53,36 @@ function readRelease(dir) {
 }
 
 const origin = new URL('https://' + ip + ':' + port);
-const files = preview ? await pack(dir) : readRelease(dir);
 const assets = new Map();
-for (const [name, bytes] of Object.entries(files))
-  assets.set(new URL(name, origin).pathname, bytes);
+function mount(prefix, files) {
+  for (const [name, bytes] of Object.entries(files))
+    assets.set(new URL(prefix + name, origin).pathname, bytes);
+}
+
+let guide;
+if (paired) {
+  const root = resolve(dir);
+  const slug = basename(root);
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(slug))
+    throw Error('Use a simple guide directory name such as counter.');
+  const index = join(root, 'index.html');
+  const demo = join(root, 'demo');
+  const release = root + '-offline';
+  if (!lstatSync(root).isDirectory() || !lstatSync(index).isFile() ||
+      !lstatSync(demo).isDirectory() || (!preview && !lstatSync(release).isDirectory()))
+    throw Error('Expected regular guide and package paths without symlinks.');
+  const raw = readPublic(demo);
+  const files = preview ? await packFiles({...raw}) : readRelease(release);
+  guide = '/' + slug + '/';
+  mount(guide, {'index.html':readFileSync(index)});
+  // Serve only demo names also in the package, never the installer worker.
+  if (!raw['index.html']) throw Error('Missing demo/index.html');
+  mount(guide + 'demo/', Object.fromEntries(Object.entries(raw)
+    .filter(([name]) => name !== 'worker.js' && Object.hasOwn(files, name))));
+  mount('/' + slug + '-offline/', files);
+} else {
+  mount('/', preview ? await pack(dir) : readRelease(dir));
+}
 const types = {
   '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript',
   '.css':'text/css', '.webmanifest':'application/manifest+json', '.json':'application/json',
@@ -65,7 +93,9 @@ createServer(credentials(), (req, res) => {
   if (req.headers.host !== origin.host) return res.writeHead(400).end();
   if (!['GET','HEAD'].includes(req.method)) return res.writeHead(405).end();
   const path = req.url.split('?')[0];
-  const name = path === '/' ? '/index.html' : path;
+  if (paired && path === '/')
+    return res.writeHead(302, {Location:guide, 'Cache-Control':'no-store'}).end();
+  const name = path === '/' || (paired && path.endsWith('/')) ? path + 'index.html' : path;
   const bytes = assets.get(name);
   if (!bytes) return res.writeHead(404).end();
   res.writeHead(200, {'Content-Type':types[extname(name)] || 'application/octet-stream',

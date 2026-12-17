@@ -366,6 +366,51 @@ windows using the old version and reopen the app.
 Offline access depends on retained browser storage. The app still needs
 to save its own data. Network services still require a connection.
 
+### Serve an ordinary guide alongside an app
+
+Use `--pair GUIDE` with either server. The first argument `--pair` is
+reserved. To serve a single directory literally named `--pair`, pass
+`./--pair` as its path.
+
+For example, prepare
+`counter/index.html` as the guide and `counter/demo/` as the finished
+public app. The guide embeds `demo/` and links to the manifest and icons
+in `../counter-offline/`. Use a guide directory name starting with a letter
+or digit and containing only ASCII letters, digits, underscores and hyphens.
+
+```sh
+x2c web preview --pair counter 127.0.0.1 8444
+```
+
+Preview packages the demo in memory. To try a saved release instead, stop
+preview, pack into a new sibling directory and restart on the same origin.
+
+```sh
+x2c web pack counter/demo counter-offline
+x2c web host --pair counter 127.0.0.1 8444
+```
+
+The printed URL and QR code open the origin root, which redirects to
+`/counter/`. The host serves the guide at `/counter/` and matching
+demo files under `/counter/demo/`. Only the package at `/counter-offline/` supplies
+a worker. The guide and demo must not register workers. An uncached guide
+cannot launch the app offline. Keep the installed start URL and scope at
+the offline directory. Use a fresh port if a previous worker controls
+the root. Keep that port and both paths stable for subsequent updates.
+
+Use only trusted public inputs. Preview includes all non-hidden demo files.
+Host checks package digests and limits demo files to matching package names,
+excluding the worker. It does not check whether the guide or demo contents
+match the release. Restart after changes. Keep keys outside these trees.
+The two paths share browser storage and anyone who can reach the server
+can read its responses. This server has no authentication.
+
+Loopback works only on the developer machine. For a phone test replace
+`127.0.0.1` with a reachable private address on a trusted LAN. The phone
+must already trust the HTTPS certificate. Stop on warnings. Verify the
+installed icon, start URL, standalone launch, offline restart and update
+on the device. Local storage does not move to another origin.
+
 ## Packaging and relocation
 
 The `PREFIX` given to `make install` must be absolute and dedicated to x2c.

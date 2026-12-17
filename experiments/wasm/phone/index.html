@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x2c | iPhone test</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0 auto; padding: 20px 16px 44px; max-width: 580px; color: #201e1b;
+         background: #f8f6ef; font: 16px/1.45 system-ui, sans-serif; }
+  header, .row, li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  header { padding-bottom: 12px; border-bottom: 2px solid; }
+  header strong { font: 700 26px/1 monospace; letter-spacing: -2px; }
+  small, dt, header span, summary, code, label { font: 13px/1.4 ui-monospace, monospace; }
+  header span, label { text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
+  h1 { font: 42px/1 Georgia, serif; letter-spacing: -1.7px; margin: 20px 0 12px; }
+  p { margin: 8px 0 16px; }
+  summary { cursor: pointer; padding-block: 10px; }
+  button { background: #b72c16; padding: 11px 18px; min-height: 44px; color: white;
+           font: 600 16px system-ui; border: 0; cursor: pointer; }
+  #reset { font: 500 14px system-ui; background: transparent; color: #972511; padding: 8px; }
+  #run { width: 100%; }
+  button:disabled { opacity: .55; }
+  textarea { display: block; resize: vertical; width: 100%; height: 148px; padding: 12px;
+             font: 16px/1.45 ui-monospace, monospace; color: #fff7eb; background: #201f1d;
+             border: 0; border-radius: 0; }
+  #hint, small { color: #635b51; }
+  #hint { font-size: 14px; margin-bottom: 0; }
+  ol { list-style: none; padding: 0; margin: 14px 0; }
+  li { border-bottom: 1px solid #d9d4ca; padding: 7px 0; }
+  li span { display: flex; align-items: center; gap: 10px; }
+  li span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #c2bbb0; }
+  li.done span::before { background: #197456; }
+  li.busy span::before, li.failed span::before { background: #bd3118; }
+  li.busy, li.failed, #error { color: #ac2a13; }
+  output { font: 13px ui-monospace, monospace; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  iframe { display: block; width: 100%; height: 405px; background: white; border: 0; }
+  #result { font: 600 16px system-ui; color: #156449; }
+  #app { scroll-margin-top: 8px; }
+  details { border-top: 1px solid #d9d4ca; margin-top: 18px; }
+  dt, dd { display: inline-block; margin: 0; padding-block: 3px; }
+  dt { width: 52%; } dd { width: 48%; font-variant-numeric: tabular-nums; text-align: right; }
+</style>
+<header><strong>x2c</strong><span>iPhone test / 17</span></header>
+<main>
+  <h1>Build a counter</h1>
+  <p>Change <code>step</code> from 7 to 9. Build the app here in Safari, then tap its Add button.</p>
+  <div class="row"><label for="source">counter.x</label><button id="reset" disabled>Reset source</button></div>
+  <textarea id="source" wrap="off" autocorrect="off" autocapitalize="off" autocomplete="off"
+            spellcheck="false" disabled></textarea>
+  <button id="run" disabled>Build and run</button>
+  <pre id="error" role="alert"></pre>
+  <p id="hint">First run downloads the tools over Wi-Fi. Source and typed text stay on this device.</p>
+  <ol aria-live="polite">
+    <li id="probe"><span>Translator check</span><output></output></li>
+    <li id="translate"><span>Translate counter</span><output></output></li>
+    <li id="compile"><span>Compile C</span><output></output></li>
+    <li id="link"><span>Link Wasm</span><output></output></li>
+    <li id="start"><span>Start app</span><output></output></li>
+  </ol>
+  <div id="app"></div>
+  <p id="result" role="status"></p>
+  <details>
+    <summary>Wasm memory and build details</summary>
+    <dl id="metrics"></dl>
+    <small>Each size is the linear memory at a stage boundary. Safari and the device use additional memory.</small>
+  </details>
+  <p><small id="report">Only test outcomes, timings and sizes go to your Mac.</small></p>
+  <small><a href="./try/ui/notices.txt">Licenses and notices</a></small>
+</main>
+<script type="module" src="./phone.mjs"></script>
+</html>

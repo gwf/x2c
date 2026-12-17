@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Counter</title>
+<style>
+  body { margin: 0; font: 15px system-ui; }
+  canvas { display: block; margin: auto; max-width: 100%; }
+  label { display: block; padding: 8px 16px; }
+  input { display: block; font: 16px system-ui; width: 100%; box-sizing: border-box;
+          border: 1px solid #999; border-radius: 6px; padding: 10px; margin: 6px 0; }
+</style>
+<canvas id="canvas" tabindex="0"></canvas>
+<form>
+<label>Then type <b>x2c</b> below and press Return.
+  <input id="keyboard" autocomplete="off" autocapitalize="off" autocorrect="off"
+         spellcheck="false" maxlength="7" enterkeyhint="done" placeholder="Open keyboard">
+</label>
+</form>
+<script type="module">
+  import {sample} from './memory.mjs';
+  import './try/ui/host.mjs';
+  window.start = (app, send) => window.launch(app, result => {
+    if (result.ready) result.memory = sample();
+    send(result);
+  });
+
+  // Only for this single-field experiment. Let the browser handle edits
+  // and composition. CUI processes Backspace before text within a frame,
+  // so deliver the committed line to SDL once, in submission order.
+  const field = document.querySelector('input');
+  const canvas = document.querySelector('canvas');
+  for (const type of ['keydown', 'keypress', 'keyup'])
+    field.addEventListener(type, e => e.stopPropagation());
+  field.form.onsubmit = event => {
+    event.preventDefault();
+    for (const ch of field.value) canvas.dispatchEvent(new KeyboardEvent('keypress',
+      {bubbles:true, key:ch, charCode:ch.codePointAt(0)}));
+    for (const type of ['keydown', 'keyup'])
+      canvas.dispatchEvent(new KeyboardEvent(type, {bubbles:true, code:'Enter', key:'Enter', keyCode:13}));
+    field.blur();
+  };
+</script>

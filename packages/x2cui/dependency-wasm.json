@@ -43,6 +43,10 @@
     {
       "path": "patches/external-present.patch",
       "sha256": "afa7074634c463025e071c8426c13acb28a7f03a0ad3d36b6ba2c6a0b7a42286"
+    },
+    {
+      "path": "patches/web-zero-size.patch",
+      "sha256": "b6f6afd7ea0e0309e06dd99499d5ed3364dc622f0d28556ef0e199c03c1cf4b7"
     }
   ],
   "steps": [
@@ -116,6 +120,15 @@
         "-p1",
         "-i",
         "{package}/patches/external-present.patch"
+      ]
+    },
+    {
+      "cwd": "{source_cui}",
+      "argv": [
+        "patch",
+        "-p1",
+        "-i",
+        "{package}/patches/web-zero-size.patch"
       ]
     },
     {
