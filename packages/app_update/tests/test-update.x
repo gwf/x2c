@@ -18,16 +18,24 @@ static bool expect(AppUpdate update, Symbol actual, Symbol expected) {
 
 int main(int argc, char **argv) {
   if (argc != 3) return 2;
+  String scenario = String.new(argv[2]);
+  String installed = scenario == "shorter" || scenario == "available" ? "1.10.0" : "1.10";
   auto AppUpdate update = AppUpdate.new("org.example.probe", "probe", String.new(argv[1]),
-          "1.10", "4", "1111111111111111111111111111111111111111");
+          installed, "4", "1111111111111111111111111111111111111111");
   update.install();
   if (!expect(update, update.phase(), <idle>)) return 1;
   update.check();
   update.check();
-  String scenario = String.new(argv[2]);
   if (scenario == "close-during-check") return 0;
   if (scenario == "current" || scenario == "older" || scenario == "older-build")
     return !expect(update, finish(update), <current>);
+  if (scenario == "shorter") {
+#ifdef __linux__
+    return !expect(update, finish(update), <failed>) || !strstr(update.message(), "downgrade");
+#else
+    return !expect(update, finish(update), <available>);
+#endif
+  }
   if (scenario == "available" || scenario == "refresh" || scenario == "higher-build")
     return !expect(update, finish(update), <available>);
   if (scenario == "tampered" || scenario == "download-redirect") {
