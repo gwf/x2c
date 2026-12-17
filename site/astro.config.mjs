@@ -1,6 +1,8 @@
 import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
-import { cpSync } from "node:fs";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
+import { cpSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
@@ -65,7 +67,19 @@ export default defineConfig({
         });
       },
       "astro:build:done"({ dir }) {
-        cpSync(tryDir, new URL("try/", dir), { recursive: true });
+        const target = new URL("try/", dir);
+        const core = join(tryDir, "clang/llvm.core.wasm");
+        cpSync(tryDir, target, { recursive: true, filter: path => path !== core });
+
+        // Keep the LLVM module below the staging Git blob upload limit.
+        const bundle = new URL("clang/bundle.js", target);
+        const loader = readFileSync(bundle, "utf8");
+        const request = 'fetch3(new URL("./llvm.core.wasm", import.meta.url))';
+        if (!loader.includes(request)) throw new Error("Unexpected YoWASP LLVM loader");
+        writeFileSync(new URL("clang/llvm.core.wasm.gz", target), gzipSync(readFileSync(core)));
+        writeFileSync(bundle, loader.replace(request,
+          'fetch3(new URL("./llvm.core.wasm.gz", import.meta.url)).then(r => new Response(' +
+          'r.body.pipeThrough(new DecompressionStream("gzip")), {headers: {"Content-Type": "application/wasm"}}))'));
       }
     }
   }].filter(Boolean),
