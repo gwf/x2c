@@ -59,7 +59,8 @@ meta static List _string_case_index(
   else {
     if (site) literal = %(at $(site.cadr()) $literal);
     value = literal.convert(%("String"));
-    key = value;
+    if (value.format()) key = value.value().repr();
+    else key = value;
   }
   if (!(key in indices)) {
     labels.push(value);
