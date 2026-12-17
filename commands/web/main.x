@@ -13,15 +13,20 @@ int main(int argc, char **argv) {
   String op = argc > 1 ? String.new(argv[1]) : NULL;
   int help = op == "--help" || op == "-h";
   int serve = op == "host" || op == "preview";
-  if (!(op == "pack" && argc == 4) && !(serve && argc >= 3 && argc <= 5)) {
+  int paired = serve && argc > 2 && !strcmp(argv[2], "--pair");
+  if (!(op == "pack" && argc == 4) && !(serve && argc >= 3 + paired && argc <= 5 + paired)) {
     puts($dedent(%"
       Usage:
         x2c web pack PUBLIC RELEASE
         x2c web host RELEASE [LOCAL_IPV4 [PORT]]
         x2c web preview PUBLIC [LOCAL_IPV4 [PORT]]
+        x2c web host --pair GUIDE [LOCAL_IPV4 [PORT]]
+        x2c web preview --pair GUIDE [LOCAL_IPV4 [PORT]]
 
       Pack a finished web app into a new directory, serve a release over
       HTTPS, or preview the public files without writing a release.
+      With --pair, serve GUIDE/index.html and GUIDE/demo alongside
+      GUIDE-offline (host) or a package built from GUIDE/demo (preview).
       Requires Node 26. Hosting uses an existing mkcert CA trusted by the
       phone. The default port is 8443. Use 127.0.0.1 for loopback only."));
     return help ? 0 : 2;

@@ -156,10 +156,82 @@ For a local example, run `node site/tests/home-screen-browser.mjs` with
 the site's Playwright dependencies installed. The test uses loopback and
 disposable data.
 
+### Offer installation from an ordinary page
+
+The [counter example](paired/index.html) embeds a working app in a guide.
+The guide links to a separate Home Screen package for the same app.
+The example uses plain HTML and JavaScript. You can substitute a finished
+web app with its own runtime. Installation from the guide still needs
+verification on a physical iPhone.
+
+From the repository root, use an installed x2c with Node 26 and Python 3.
+Keep the server running while you try the two paths.
+
+```sh
+example=tools/app-package/paired
+out=$(mktemp -d /tmp/counter.XXXXXXXX)
+mkdir -p "$out/counter/demo"
+cp "$example/index.html" "$out/counter/"
+cp "$example/public/"* "$out/counter/demo/"
+cp site/public/apple-touch-icon.png "$out/counter/demo/icon.png"
+x2c web pack "$out/counter/demo" "$out/counter-offline"
+python3 -m http.server 18444 --bind 127.0.0.1 --directory "$out"
+```
+
+1. Open `http://127.0.0.1:18444/counter/` on the developer machine.
+   Tap Count, choose Full screen, then use Back or Return to guide.
+   The same iframe expands below the return button. Browser controls
+   remain available. For a direct visit to `/counter/#demo`, choose
+   Return to guide. Back can leave the site. The guide and its unpackaged
+   demo register no worker.
+2. Open `http://127.0.0.1:18444/counter-offline/` online. The packaged
+   counter starts separately. Tap Count and wait for Ready offline.
+3. Stop the server. Restart the same browser profile and open the second
+   URL again. Check the saved count. Only the packaged path has offline
+   support. The two counters use separate keys in the same origin's storage.
+   If storage fails, the counter reports that changes are temporary.
+
+The guide links to the packaged manifest and icons. Relative to that
+manifest, `./` resolves to `/counter-offline/` for the start URL, default
+identity and scope. The worker controls that directory. If a device opens
+the guide in standalone mode, the top-level guide replaces itself with the
+app. If the device starts at an uncached guide while offline, the
+redirect cannot run. Keep the app at a stable
+scheme, host, port and path. Check for older workers covering either path
+before adapting an existing site.
+
+For an update, rebuild into a fresh directory. Serve the replacement at
+the same URLs with correct cache validators. Reopen online to check for
+updates. Close all clients of the old package before testing the new
+version offline. Browser storage can be cleared or evicted.
+
+If you have the local HTTPS prerequisites below, you can serve the pair
+without a separate static server. Stop the Python server first. Run
+`x2c web preview --pair "$out/counter" 127.0.0.1 8444` to package the demo
+in memory, or `x2c web host --pair "$out/counter" 127.0.0.1 8444` to use
+the saved sibling release. The root redirects to the guide. Use a fresh
+port if an older worker controls the root. Keep the port stable for updates.
+
+Loopback works only on the developer machine. For an iPhone test, use a
+reachable private address instead of loopback. Serve the entire pair at one
+HTTPS origin reachable from the phone with a certificate the phone trusts.
+Open the guide in Safari, choose Share > Add to Home Screen and check the
+name and artwork. Launch online and verify standalone display and the
+actual start URL. Wait for Ready offline, close the app and relaunch
+with all networking off. Check saved state and repeat after an online
+update.
+
+For an optional automated check, run `node site/tests/paired-home-screen.mjs`
+from the repository root with `x2c` on PATH and the site's Playwright and
+Chromium available. The test creates fresh packages, a browser profile and
+a loopback server on an available port. It simulates standalone signals and
+requests updates explicitly. It does not measure automatic update timing,
+install an app or verify screen reader speech.
+
 ### Host a package for an iPhone on the LAN
 
 Run `x2c web host` on the developer machine with Node 26.
-It serves one finished package at the root of a dedicated HTTPS origin.
+By default it serves one package at the root of a dedicated HTTPS origin.
 Anyone who can reach that address can read the public files. Use a trusted
 private network and a package you control. Keep keys outside both the
 input and release directories.
@@ -224,8 +296,9 @@ Reserve the same scheme, address and port for this app. A different IP
 or port creates a [different origin](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy).
 Changing the IP also requires a certificate covering the new IP. A local
 installation does not follow a move to a public site. Do not reuse its
-origin for another app. This host uses the root path for the start URL
-and worker scope. Give each app its own stable port.
+origin for another app. The default start URL and worker scope use the
+root path. With `--pair counter`, both use `/counter-offline/`. Keep the
+directory name stable and give each app its own port.
 
 For an update, package into a new directory. Restart the host with that
 directory at the original address and port. Open the installed app online

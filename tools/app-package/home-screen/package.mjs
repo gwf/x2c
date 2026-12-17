@@ -40,7 +40,10 @@ export function readPublic(input) {
 }
 
 export function pack(input, output) {
-  const files = readPublic(input);
+  return packFiles(readPublic(input), output);
+}
+
+export function packFiles(files, output) {
   if (!files['app.webmanifest']) throw Error('Missing app.webmanifest in the public directory.');
   const manifest = JSON.parse(files['app.webmanifest']);
   delete files['app.webmanifest'];

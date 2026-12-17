@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counter</title>
+  <!-- home-screen -->
+  <style>
+    body { font: 1rem system-ui; margin: 0; background: #edf5ff; display: grid;
+           min-height: 100dvh; place-content: center; text-align: center; gap: 1rem; }
+    button { font: inherit; padding: 1rem; }
+  </style>
+</head>
+<body>
+  <button>Count</button>
+  <output id="count" aria-label="Current count">0</output>
+  <div role="status" id="saving"></div>
+  <output id="offline"></output>
+  <script>
+    const count = document.querySelector('#count');
+    const key = 'counter:' + new URL('.', location.href).pathname;
+    function unsaved() {
+      document.querySelector('#saving').textContent = 'Changes only last until you leave this page.';
+    }
+    let storage;
+    try {
+      const saved = localStorage.getItem(key);
+      count.value = saved || '0';
+      storage = localStorage;
+    } catch {
+      unsaved();
+    }
+    document.querySelector('button').onclick = () => {
+      count.value = Number(count.value) + 1;
+      try {
+        storage?.setItem(key, count.value);
+      } catch {
+        storage = null;
+        unsaved();
+      }
+    };
+  </script>
+</body>
+</html>
