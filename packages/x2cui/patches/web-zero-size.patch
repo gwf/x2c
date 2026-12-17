@@ -1,0 +1,17 @@
+--- a/src/platform/cui_app.c
++++ b/src/platform/cui_app.c
+@@ -244,6 +244,14 @@
++#ifdef __EMSCRIPTEN__
++#include <emscripten/emscripten.h>
++#endif
+ bool cui_app_frame(cui_app *app) {
+     if (app->in_frame) {
+         cui__app_render(app);
++#ifdef __EMSCRIPTEN__
++        const cui_draw_data *draw = cui_get_draw_data(app->ui);
++        if (draw->width_px <= 0 || draw->height_px <= 0)
++            emscripten_sleep(0);
++#endif
+         if (app->screenshot_path && ++app->frames >= app->screenshot_frames) {
+             const cui_draw_data *dd = cui_get_draw_data(app->ui);
+             int w = dd->width_px, h = dd->height_px;
