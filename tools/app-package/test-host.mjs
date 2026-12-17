@@ -1,15 +1,16 @@
 // Optional loopback check. Only this HTTPS client trusts the temporary certificate.
 import assert from 'node:assert/strict';
 import {execFileSync, spawn} from 'node:child_process';
+import {createInterface} from 'node:readline';
 import {once} from 'node:events';
 import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {request} from 'node:https';
 import {createServer} from 'node:net';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join, resolve} from 'node:path';
 
 const work = mkdtempSync(join(tmpdir(), 'x2c-host-'));
-const tool = name => join(import.meta.dirname, 'home-screen', name + '.mjs');
+const x2c = resolve(process.argv[2] ?? join(import.meta.dirname, '../../builds/0/x2c'));
 const ip = '127.0.0.1';
 const env = {...process.env, CAROOT:work};
 const run = (cmd, ...args) => execFileSync(cmd, args, {cwd:work, env, stdio:'pipe'});
@@ -20,49 +21,60 @@ try {
   writeFileSync(work + '/public/index.html', '<!doctype html><head><!-- home-screen --></head>');
   writeFileSync(work + '/public/app.webmanifest', '{"name":"Test","icons":[{"src":"icon.png"}]}');
   writeFileSync(work + '/public/data/test file.wasm', Buffer.from([0,97,115,109,1,0,0,0]));
-  run(process.execPath, tool('package'), 'public', 'release');
+  run(x2c, 'web', 'pack', 'public', 'release');
   writeFileSync(work + '/release/extra.txt', 'not packaged');
-  const args = [tool('host'), 'release', ip];
-  assert.throws(() => run(process.execPath, ...args), /existing mkcert CA/);
+  const args = ['web', 'host', 'release', ip];
+  assert.throws(() => run(x2c, ...args), /existing mkcert CA/);
   assert.ok(!existsSync(work + '/rootCA.pem'));
   // Initialize a disposable CA without installing it anywhere.
   run('mkcert', ip);
-  const socket = createServer().listen(0, ip);
-  await once(socket, 'listening');
-  const port = socket.address().port;
-  socket.close();
-  await once(socket, 'close');
-  host = spawn(process.execPath, [...args, String(port)], {cwd:work, env, stdio:['ignore','pipe','inherit']});
-  const [line] = await once(host.stdout, 'data', {signal:AbortSignal.timeout(5000)});
-  const url = line.toString().trim();
-  assert.equal(url, 'https://' + ip + ':' + port + '/');
-  const ca = readFileSync(work + '/rootCA.pem');
-  function get(path, method = 'GET') {
-    return new Promise((resolve, reject) => {
-      request(url + path, {ca, method}, res => {
-        const chunks = [];
-        res.on('data', chunk => chunks.push(chunk));
-        res.on('end', () => resolve({code:res.statusCode, type:res.headers['content-type'], body:Buffer.concat(chunks)}));
-      }).on('error', reject).end();
-    });
+  for (const [op, dir] of [['host', 'release'], ['preview', 'public']]) {
+    const socket = createServer().listen(0, ip);
+    await once(socket, 'listening');
+    const port = socket.address().port;
+    socket.close();
+    await once(socket, 'close');
+    host = spawn(x2c, ['web', op, dir, ip, String(port)], {cwd:work, env, stdio:['ignore','pipe','inherit']});
+    const lines = createInterface({input:host.stdout});
+    const startup = [];
+    const timeout = setTimeout(() => host.kill(), 10000);
+    for await (const line of lines) {
+      if (line.startsWith('Press Ctrl+C')) break;
+      startup.push(line);
+    }
+    clearTimeout(timeout);
+    const [url, ...qr] = startup.slice(0, -1);
+    assert.equal(url, 'https://' + ip + ':' + port + '/');
+    assert.equal(qr.length, 33);
+    assert.ok(qr[4].includes('\u2588'));
+    const ca = readFileSync(work + '/rootCA.pem');
+    function get(path, method = 'GET') {
+      return new Promise((resolve, reject) => {
+        request(url + path, {ca, method}, res => {
+          const chunks = [];
+          res.on('data', chunk => chunks.push(chunk));
+          res.on('end', () => resolve({code:res.statusCode, type:res.headers['content-type'], body:Buffer.concat(chunks)}));
+        }).on('error', reject).end();
+      });
+    }
+    for (const [name, type] of Object.entries({'index.html':'text/html; charset=utf-8',
+         'worker.js':'text/javascript', 'app.webmanifest':'application/manifest+json',
+         'icon.png':'image/png', 'data/test file.wasm':'application/wasm'})) {
+      const response = await get(name === 'index.html' ? '?launch' : name);
+      assert.equal(response.code, 200);
+      assert.equal(response.type, type);
+      assert.deepEqual(response.body, readFileSync(work + '/release/' + name));
+    }
+    assert.equal((await get('', 'HEAD')).body.length, 0);
+    assert.equal((await get('', 'POST')).code, 405);
+    for (const name of ['extra.txt','rootCA-key.pem','data/']) assert.equal((await get(name)).code, 404);
+    host.kill();
+    await once(host, 'exit');
+    host = null;
   }
-  for (const [name, type] of Object.entries({'index.html':'text/html; charset=utf-8',
-       'worker.js':'text/javascript', 'app.webmanifest':'application/manifest+json',
-       'icon.png':'image/png', 'data/test file.wasm':'application/wasm'})) {
-    const response = await get(name === 'index.html' ? '?launch' : name);
-    assert.equal(response.code, 200);
-    assert.equal(response.type, type);
-    assert.deepEqual(response.body, readFileSync(work + '/release/' + name));
-  }
-  assert.equal((await get('', 'HEAD')).body.length, 0);
-  assert.equal((await get('', 'POST')).code, 405);
-  for (const name of ['extra.txt','rootCA-key.pem','data/']) assert.equal((await get(name)).code, 404);
-  host.kill();
-  await once(host, 'exit');
-  host = null;
-  assert.throws(() => run(process.execPath, tool('host'), 'release', '0.0.0.0'), /local private/);
+  assert.throws(() => run(x2c, 'web', 'host', 'release', '0.0.0.0'), /local private/);
   writeFileSync(work + '/release/index.html', 'changed');
-  assert.throws(() => run(process.execPath, ...args), /changed package asset/);
+  assert.throws(() => run(x2c, ...args), /changed package asset/);
   console.log('HTTPS package, types, file boundaries, address and digest checks passed.');
 } finally {
   host?.kill();

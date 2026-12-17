@@ -926,10 +926,36 @@ program's `--help`. Built-in commands retain response-file expansion.
   or get [help](#help-version-and-status). Generate bindings with [`bind`](#x2c-bind),
   inspect code with [`graph`](#x2c-graph) and [`lint`](#x2c-lint), connect
   an editor with [`lsp`](#language-server), try the [`repl`](../guide/repl.md),
-  or run [`test`](#x2c-test).
+  run [`test`](#x2c-test), or preview a [web application](#x2c-web).
 - **Packages & Updates**. Manage [packages](#packages) with `install`, `remove`,
   `list`, or `package`. Check for [compiler updates](#compiler-updates)
   with `update`.
+
+### x2c web
+
+Use `x2c web` with an already built browser application. Run these
+commands in your own project. Paths are relative to the current directory.
+
+```sh
+x2c web preview public
+x2c web pack public release
+x2c web host release
+```
+
+- `preview PUBLIC [LOCAL_IPV4 [PORT]]` packages the public files in memory
+  and serves them over HTTPS. Restart after changing the files.
+- `pack PUBLIC RELEASE` writes the installable files to a new directory.
+  You can deploy that directory unchanged on a static HTTPS host.
+- `host RELEASE [LOCAL_IPV4 [PORT]]` serves a saved package. It checks the
+  files against the digests in its service worker before listening.
+
+All three operations use Node 26. Both servers use an existing mkcert CA,
+print a URL and QR code, and stop on Control-C. The default port is 8443.
+To test on this machine only, specify `127.0.0.1`. For example, run
+`x2c web preview public 127.0.0.1 8444`.
+
+See [Install a web app on an iPhone](../guide/installation.md#install-a-web-app-on-an-iphone)
+for the input layout, certificate requirements and offline updates.
 
 ### x2c bind
 

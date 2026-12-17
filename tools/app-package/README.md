@@ -130,10 +130,10 @@ The phone needs only a browser and the assets on a static HTTPS host.
    <output id="offline" data-transient hidden></output>
    ```
 
-4. From the x2c checkout, choose a new output directory.
+4. In your project, choose a new output directory.
 
    ```sh
-   node tools/app-package/home-screen/package.mjs public release
+   x2c web pack public release
    ```
 
 The packager copies regular files, skips hidden paths and rejects symbolic
@@ -158,7 +158,7 @@ disposable data.
 
 ### Host a package for an iPhone on the LAN
 
-Run [host.mjs](home-screen/host.mjs) on the developer machine with Node 26.
+Run `x2c web host` on the developer machine with Node 26.
 It serves one finished package at the root of a dedicated HTTPS origin.
 Anyone who can reach that address can read the public files. Use a trusted
 private network and a package you control. Keep keys outside both the
@@ -171,11 +171,13 @@ configured. The iPhone must already trust the same certificate authority
 (CA) for TLS. If it does not, use a static HTTPS site with a certificate
 the phone trusts. Do not bypass a Safari certificate warning.
 
-Connect both devices to the same trusted Wi-Fi. From the checkout root,
-run the following command on the developer machine.
+Connect both devices to the same trusted Wi-Fi. For a one-step preview,
+run `x2c web preview public` in the application directory. This packages
+a snapshot in memory. Restart to pick up changes. To serve an existing
+release instead, run the following command.
 
 ```sh
-node tools/app-package/home-screen/host.mjs release
+x2c web host release
 ```
 
 The host selects the machine's private LAN IPv4 address when there is
@@ -190,7 +192,7 @@ If several addresses are available, specify the one reachable from the
 iPhone. You can also choose a port instead of the default 8443.
 
 ```sh
-node tools/app-package/home-screen/host.mjs release 192.168.1.23 8444
+x2c web host release 192.168.1.23 8444
 ```
 
 For a test on the developer machine alone, use `127.0.0.1` as the address.
@@ -204,7 +206,7 @@ running. Press Control-C to stop.
 
 **Install and test**
 
-1. On the iPhone, open the printed URL in Safari, for example
+1. Scan the QR code with the iPhone Camera or open the URL in Safari, for example
    `https://192.168.1.23:8443/`. Stop on any certificate warning.
 2. Tap Share directly or through Page Menu. Tap Add to Home Screen.
    Turn on Open as Web App if offered and tap Add.
@@ -231,7 +233,8 @@ to allow update discovery. The previous version may run during that visit.
 After installation, close all windows using the old version and reopen.
 A stopped host cannot deliver updates.
 
-The optional `node tools/app-package/test-host.mjs` check uses mkcert
+After `make commands`, the optional `node tools/app-package/test-host.mjs`
+check exercises all three commands. It uses mkcert
 with a disposable CA. Only the loopback test client trusts that CA.
 
 ## Stage a tagged release for review

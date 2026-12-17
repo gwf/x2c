@@ -5,10 +5,7 @@ import {dirname, join} from 'node:path';
 import {bundle} from './bundle.mjs';
 
 export async function writeApp(output, assets, manifest, {singleDocument = false} = {}) {
-  const source = name => readFileSync(new URL(name, import.meta.url), 'utf8');
-  const files = await bundle(assets, manifest, {
-    install:source('install.js'), worker:source('worker.js'), singleDocument
-  });
+  const files = await prepare(assets, manifest, singleDocument);
   mkdirSync(output);
   let size = 0;
   for (const [name, bytes] of Object.entries(files)) {
@@ -18,6 +15,13 @@ export async function writeApp(output, assets, manifest, {singleDocument = false
     size += bytes.length;
   }
   console.log(Object.keys(files).length, 'files,', size, 'bytes');
+}
+
+function prepare(assets, manifest, singleDocument) {
+  const source = name => readFileSync(new URL(name, import.meta.url), 'utf8');
+  return bundle(assets, manifest, {
+    install:source('install.js'), worker:source('worker.js'), singleDocument
+  });
 }
 
 export function readPublic(input) {
@@ -35,12 +39,16 @@ export function readPublic(input) {
   return files;
 }
 
-if (import.meta.main) {
-  const [input, output, extra] = process.argv.slice(2);
-  if (!output || extra) throw Error('Usage: node package.mjs PUBLIC_DIR NEW_DIR');
+export function pack(input, output) {
   const files = readPublic(input);
   if (!files['app.webmanifest']) throw Error('Missing app.webmanifest in the public directory.');
   const manifest = JSON.parse(files['app.webmanifest']);
   delete files['app.webmanifest'];
-  await writeApp(output, files, manifest);
+  return output ? writeApp(output, files, manifest) : prepare(files, manifest, false);
+}
+
+if (import.meta.main) {
+  const [input, output, extra] = process.argv.slice(2);
+  if (!output || extra) throw Error('Usage: node package.mjs PUBLIC_DIR NEW_DIR');
+  await pack(input, output);
 }

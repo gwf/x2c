@@ -6,11 +6,13 @@ import {createServer} from 'node:https';
 import {isIPv4} from 'node:net';
 import {networkInterfaces, tmpdir} from 'node:os';
 import {extname, join, resolve} from 'node:path';
-import {readPublic} from './package.mjs';
+import {qr} from './qr.mjs';
+import {pack, readPublic} from './package.mjs';
 
-const [dir, address, port = '8443', extra] = process.argv.slice(2);
+const preview = process.argv[2] === '--preview';
+const [dir, address, port = '8443', extra] = process.argv.slice(preview ? 3 : 2);
 if (!dir || extra !== undefined || !/^[1-9]\d{0,4}$/.test(port) || +port > 65535)
-  throw Error('Usage: node host.mjs RELEASE [LOCAL_IPV4 [PORT]]');
+  throw Error('Specify a directory and a port between 1 and 65535. See x2c help web.');
 
 const lan = Object.values(networkInterfaces()).flat().map(entry => entry.address)
   .filter(ip => isIPv4(ip) && /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(ip));
@@ -33,18 +35,26 @@ function credentials() {
   }
 }
 
-const origin = new URL('https://' + ip + ':' + port);
-// Use the asset list emitted by bundle.mjs, without executing the worker.
-const files = readPublic(dir);
-const list = files['worker.js']?.toString().match(/^const files = (\[.*\]);$/m);
-if (!list) throw Error('Expected a Home Screen package with a generated worker.js');
-const assets = new Map([['/worker.js', files['worker.js']]]);
-for (const [name, digest] of JSON.parse(list[1])) {
-  const bytes = files[name];
-  if (!bytes || 'sha256-' + createHash('sha256').update(bytes).digest('base64') !== digest)
-    throw Error('Missing or changed package asset: ' + name);
-  assets.set(new URL(name, origin).pathname, bytes);
+// On disk, expose only the files recorded by the generated worker.
+function readRelease(dir) {
+  const files = readPublic(dir);
+  const list = files['worker.js']?.toString().match(/^const files = (\[.*\]);$/m);
+  if (!list) throw Error('Expected a Home Screen package with a generated worker.js');
+  const release = {'worker.js':files['worker.js']};
+  for (const [name, digest] of JSON.parse(list[1])) {
+    const bytes = files[name];
+    if (!bytes || 'sha256-' + createHash('sha256').update(bytes).digest('base64') !== digest)
+      throw Error('Missing or changed package asset: ' + name);
+    release[name] = bytes;
+  }
+  return release;
 }
+
+const origin = new URL('https://' + ip + ':' + port);
+const files = preview ? await pack(dir) : readRelease(dir);
+const assets = new Map();
+for (const [name, bytes] of Object.entries(files))
+  assets.set(new URL(name, origin).pathname, bytes);
 const types = {
   '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript',
   '.css':'text/css', '.webmanifest':'application/manifest+json', '.json':'application/json',
@@ -60,4 +70,9 @@ createServer(credentials(), (req, res) => {
   if (!bytes) return res.writeHead(404).end();
   res.writeHead(200, {'Content-Type':types[extname(name)] || 'application/octet-stream',
     'Cache-Control':'no-store', 'Content-Length':bytes.length}).end(bytes);
-}).listen(+port, ip, () => console.log(origin.href));
+}).listen(+port, ip, () => {
+  console.log(origin.href);
+  console.log(qr(origin.href));
+  console.log(ip === '127.0.0.1' ? 'Loopback only.' : 'Open in Safari and choose Share > Add to Home Screen.');
+  console.log('Press Ctrl+C to stop.');
+});

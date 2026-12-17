@@ -202,6 +202,7 @@ An installed prefix and a source checkout share one layout, the x2c home:
 <home>/lib/              the runtime archive and unit interfaces
 <home>/etc/              compiler prelude and runtime Lisp assets
 <home>/etc/app-support.js  browser application support
+<home>/etc/web/           x2c web scripts (installed prefix)
 <home>/libexec/x2c/      external commands (installed prefix)
 <home>/packages/         installed packages, one directory each
 <home>/examples/         runnable examples (installed prefix)
@@ -267,8 +268,8 @@ fails to load or aborts. The user can copy the report or select it manually.
 
 You can distribute a finished web app from a static HTTPS server. Build the
 app on your development machine. The iPhone runs the packaged files and
-does not need the compiler. The following commands use Node 26 and the
-scripts in an x2c source checkout.
+does not need the compiler. The installed [`x2c web` command](../reference/cli.md#x2c-web)
+uses Node 26 on the development machine. Run `x2c help web` for usage.
 
 #### Package the public files
 
@@ -295,10 +296,10 @@ the app, include this element in the body.
 <output id="offline" data-transient hidden></output>
 ```
 
-From the checkout root, package the files into a new directory.
+In your project, package the files into a new directory.
 
 ```sh
-node tools/app-package/home-screen/package.mjs public release
+x2c web pack public release
 ```
 
 The packager sets the start URL and scope to the package directory.
@@ -319,22 +320,27 @@ the development machine and an existing certificate authority that the
 phone already trusts for TLS. Otherwise, use a static HTTPS site the phone
 trusts. The host does not install certificates or change trust settings.
 
-On the development machine, run the following command.
+For a quick test, run `x2c web preview public`. This packages and hosts
+a snapshot in memory. You can skip the separate pack step. Restart
+the preview to pick up edits.
+
+To test the exact files you packaged in `release/`, run this instead.
 
 ```sh
-node tools/app-package/home-screen/host.mjs release
+x2c web host release
 ```
 
 The host selects the private IPv4 address if there is only one. It uses
 mkcert to issue a temporary site certificate for that address. If several
 addresses are available, supply the Wi-Fi address explicitly, for example
-`node tools/app-package/home-screen/host.mjs release 192.168.1.23`.
+`x2c web host release 192.168.1.23`.
 See the [certificate and host instructions](https://github.com/gwf/x2c/blob/dev/tools/app-package/README.md#host-a-package-for-an-iphone-on-the-lan).
 
 Anyone who can reach this port can read the packaged files. Leave the
 machine awake and the command running during setup.
 
-1. Open the printed URL in Safari on the iPhone, for example
+1. Scan the terminal QR code with the iPhone Camera or open the printed
+   URL in Safari, for example
    `https://192.168.1.23:8443/`. Stop if Safari displays a certificate warning.
 2. Tap Share directly or through Page Menu. Choose Add to Home Screen.
 3. Enable Open as Web App if offered, then tap Add.

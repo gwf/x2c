@@ -84,6 +84,7 @@ static void copy_support(Path destination) {
     ("src" ("grammar.x") ("src"))
     ("src/components" ("*.x") ("src/components"))
     ("builds/0/lib" ("*.h") ("include/x2c"))
+    ("tools/app-package/home-screen" ("*.mjs" "*.js") ("etc/web"))
     ("etc" ("*.xlisp" "*.x") ("etc"))
     ("packages" ("package.mk" "dependency.mk") ("etc"))
     ("packages/tools" ("bundle" "deps.py") ("etc/tools"))
