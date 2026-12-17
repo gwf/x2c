@@ -187,7 +187,8 @@ int main(void){
   if(! __52) __53();
   String built = __23;
   File_printf(Stdout, "%s %s %s\n", x2c_string_text(classify(__24)), x2c_string_text(classify(built)), x2c_string_text(classify(__25)));
-  File_printf(Stdout, "%s %s calls=%d\n", x2c_string_text(classify(__7)), x2c_string_text(classify(NULL)), calls);
+  File_printf(Stdout, "%s %s ", x2c_string_text(classify(__7)), x2c_string_text(classify(NULL)));
+  File_printf(Stdout, "calls=%d\n", calls);
   File_printf(Stdout, "%d %d %d %d %d\n", tone(__26), tone(__27), tone(__28), shade(__27), shade(__28));
   File_printf(Stdout, "%s %s %s\n", x2c_string_text(nested(__29, __28, 0)), x2c_string_text(nested(__29, __30, 0)), x2c_string_text(nested(__29, __31, 0)));
   File_printf(Stdout, "%s %s %s %s %s\n", x2c_string_text(nested(__19, __32, 1)), x2c_string_text(nested(__19, __17, 0)), x2c_string_text(nested(__19, __32, 0)), x2c_string_text(nested(__33, __32, 0)), x2c_string_text(nested(__34, __32, 0)));
