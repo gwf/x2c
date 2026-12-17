@@ -31,12 +31,17 @@ If the gallery reports that another compiler built `autodiff`, the package
 build below uses the checkout's stage-zero compiler. Run the sequence in
 a separate clone to leave existing package builds untouched.
 
+The editor lists console examples from the precompiled program manifest.
+Require precompilation so missing tools stop the build before Astro runs.
+
 ```sh
 mkdir -p debug
 make build-safe >debug/bootstrap.log 2>&1
 make -C packages/autodiff build
 d=$(mktemp -d /tmp/x2c-preview.XXXXXXXX)
 python3 -B experiments/wasm/browser/build.py --site "$d/assets"
+make wasm-runtime
+(cd site && PLAYGROUND_REQUIRED=1 node scripts/playground-programs.mjs compile) &&
 (cd site && X2C_TRY_DIR="$d/assets" node_modules/.bin/astro build --outDir "$d/preview")
 python3 -B experiments/wasm/bootstrap/package.py "$d/preview/bootstrap"
 python3 -B -m http.server 0 --bind 127.0.0.1 --directory "$d/preview"
