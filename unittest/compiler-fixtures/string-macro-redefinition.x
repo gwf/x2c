@@ -86,6 +86,23 @@ int inside_test(String word) {
 #undef SHADE
 }
 
+// Each case takes the definition at its own label, even on the first
+// use of the name in the switch.
+#define WORD "one"
+#define OTHER "old"
+int changed_labels(String word) {
+  switch (word) {
+    case WORD: return 1;
+#undef WORD
+#define WORD "two"
+#undef OTHER
+#define OTHER "new"
+    case WORD: return 2;
+    case OTHER: return 3;
+    default: return 0;
+  }
+}
+
 int main(void) {
   String a = first(), b = second(), conditional = CONDITIONAL;
   printf("%s %s %s %s %s\n", a, b, pre(), post(), conditional);
@@ -96,5 +113,7 @@ int main(void) {
          third_test("red"), last(), native_last());
   printf("%s %s %d %d\n", base(), inside(), inside_test("blue"),
          inside_test("green"));
+  printf("%d %d %d %d\n", changed_labels("one"), changed_labels("two"),
+         changed_labels("old"), changed_labels("new"));
   return 0;
 }

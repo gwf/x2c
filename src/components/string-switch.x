@@ -31,19 +31,12 @@ meta static int _string_case_text(Type type) =>
   type ~= %((!or (dim *) (!quote *)) char) ||
   type ~= %((!or (dim *) (!quote *)) const char);
 
-/* A label's content: the bytes its literals spell, in quotes, or the name
-   of a native macro x2c types as a string literal. NULL for any other
-   label. */
-meta static String _string_case_key(List label) {
+/* Strip grouping and give literal spellings the type Code.format reads. */
+meta static Code _string_case_literal(List label) {
   match (label) {
-    case %(expr ? $($grouped(?inner))): return _string_case_key(inner);
-    case %(expr ? (literal ?type ?text)): {
-      String spelling = text;
-      if (_string_case_text(type)) {
-        Code text = %(expr (* char) (literal (* char) $spelling));
-        return text.format() ? text.value().repr() : spelling;
-      }
-    }
+    case %(expr ? $($grouped(?inner))): return _string_case_literal(inner);
+    case %(expr ? (literal ?type ?text)) if (_string_case_text(type)):
+      return %(expr (* char) (literal (* char) $text));
   }
   return NULL;
 }
@@ -54,15 +47,22 @@ meta static String _string_case_key(List label) {
    the rest. */
 meta static List _string_case_index(
   List label, Map indices, Array labels, List site) {
-  String key = _string_case_key(label);
-  if (!key) {
+  Code literal = _string_case_literal(label);
+  if (!literal) {
     $report.string_switch_case(site);
     return label;
   }
+  // Capture a native macro at the case before comparing or moving it.
+  Code value = label;
+  Var key;
+  if (literal.format()) key = literal.value().repr();
+  else {
+    if (site) literal = %(at $(site.cadr()) $literal);
+    value = literal.convert(%("String"));
+    key = value;
+  }
   if (!(key in indices)) {
-    // Capture a native macro before the helper moves its comparison.
-    Code value = label;
-    labels.push(value.format() ? value : value.convert(%("String")));
+    labels.push(value);
     indices[key] = labels.len();
   }
   int index = indices[key];

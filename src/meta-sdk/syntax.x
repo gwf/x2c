@@ -93,7 +93,11 @@ int Code.exits(Code statement) {
 /** Implements `Code.convert`, declared in `lib/meta.x`. */
 Code Code.convert(Code value, Type target) {
   _require_expansion("Code.convert");
-  return active.expander.convert_expression(value, target);
+  Compiler c = active.expander;
+  // A moved expression still reads native definitions at its source site.
+  if (value ~= %(at ?(int origin) ?inner))
+    with (c.origin = origin) { return c.convert_expression(inner, target); }
+  return c.convert_expression(value, target);
 }
 
 /** Implements `Code.format`, declared in `lib/meta.x`. */
