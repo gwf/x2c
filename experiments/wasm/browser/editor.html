@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>x2c | Local translator</title>
+<style>
+  :root { color-scheme:dark; font:15px system-ui; background:#16191e; color:#f2f3f5 }
+  body { margin:0; display:flex; flex-direction:column; height:100dvh }
+  header, footer, nav { display:flex; align-items:center; gap:14px; padding:12px 20px }
+  header { border-bottom:1px solid #38404b }
+  strong { font:700 23px ui-monospace, monospace; color:#8be4bd }
+  main { flex:1; display:grid; grid-template-columns:1fr 1fr; min-height:0 }
+  section { display:flex; flex-direction:column; min-width:0; min-height:0 }
+  section+section { border-left:1px solid #38404b; background:#121519 }
+  nav { background:#20252d; height:32px; gap:6px }
+  select { min-width:0; color:inherit; background:#20252d; font:inherit;
+           padding:5px; border:1px solid #495362; border-radius:5px }
+  button { color:inherit; font:500 14px system-ui; background:none; border:0;
+           padding:7px 12px; border-radius:5px; cursor:pointer }
+  button:hover, button[aria-pressed=true] { background:#37414e }
+  header { flex-wrap:wrap; gap:8px }
+  #actions[hidden] { display:none }
+  #actions { margin-left:auto; display:flex; gap:4px }
+  #status { font-variant-numeric:tabular-nums }
+  #status, #kind { line-height:1.6 }
+  #kind { white-space:nowrap }
+  #stop { margin-left:auto; background:#ffd9a3; color:#3c2100 }
+  #all, #go:only-child { background:#8be4bd; color:#132d24; font-weight:650 }
+  pre, textarea { flex:1; margin:0; padding:20px; overflow:auto; border:0;
+    white-space:pre; font:14px/1.6 ui-monospace,monospace; tab-size:2; background:none }
+  textarea { color:#f2f3f5; resize:none; outline-offset:-2px }
+  pre { color:#b7c9db }
+  pre.error { color:#ffb8a1 }
+  footer { border-top:1px solid #38404b; justify-content:space-between; color:#bac3cf; font-size:13px }
+  pre.console { color:#a3edcb }
+  #reset { margin-left:auto }
+  @media(max-width:760px) { main { grid-template-columns:1fr; grid-template-rows:1fr 1fr }
+    header, nav, footer { padding:8px 12px; gap:4px }
+    #actions { flex-wrap:wrap } button { padding:6px 8px } #kind { display:none } pre,textarea { padding:12px } }
+</style>
+<header><strong>x2c</strong> <span id="title">Local translator</span>
+  <div id="actions">
+    <button id="go" title="Translate x2c to C and a header">Translate</button>
+    <button id="compile" title="Compile and link without running. Reuse the current C.">Compile</button>
+    <button id="run" title="Run the current executable. Build only missing steps.">Run</button>
+    <button id="all" title="Translate, compile, link and run from scratch">Run All</button>
+  </div>
+  <button id="stop" hidden>Stop</button>
+</header>
+<main>
+  <section>
+    <nav><select id="sample" aria-label="Example"></select><button id="reset">Reset</button></nav>
+    <textarea id="source" aria-label="x2c source" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+  </section>
+  <section>
+    <nav><button id="console" hidden>Output</button>
+      <button id="c" aria-pressed="true">Generated C</button>
+      <button id="h" aria-pressed="false">Header</button></nav>
+    <pre id="output" tabindex="0"></pre>
+  </section>
+</main>
+<footer><span id="status" role="status"></span><span id="kind">Memory64 / Offline / Translation only</span></footer>
+<script type="text/plain" id="binary">COMPILER_BYTES</script>
+<script type="text/plain" id="worker">
+COMPILER_LOADER
+WORKER_CODE
+</script>
+<script>
+EDITOR_CODE
+openEditor({sources:EXAMPLE_SOURCES, canRun:CAN_EXECUTE, meta:WITH_META});
+</script>
+</html>

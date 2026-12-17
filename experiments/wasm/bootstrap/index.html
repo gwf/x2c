@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>x2c | Bootstrap experiment</title>
+<style>
+  body { background:#f4f1ec; color:#171717; margin:0; border-top:4px solid #da291c;
+    font:16px/1.55 system-ui,sans-serif }
+  main { max-width:820px; margin:5vh auto; padding:20px }
+  h1 { margin:20px 0 0; font:normal clamp(38px,6vw,64px)/1.1 Georgia,serif }
+  a { color:#c82217 }
+  button { color:white; background:#c82217; border:none; padding:10px 16px; font:inherit; cursor:pointer }
+  pre { padding:18px; background:#171717; color:#e9e5df; white-space:pre-wrap; overflow-wrap:anywhere;
+    font:14px/1.7 ui-monospace,monospace; min-height:12em }
+</style>
+<main>
+  <a href="../try/">Try x2c</a>
+  <h1>Rebuild x2c in the browser</h1>
+  <p>Start with a Wasm compiler. Translate the runtime and compiler, verify the generated C and headers,
+     then compile and link the next compiler. Repeat and compare the two new Wasm binaries.</p>
+  <p>Use a desktop browser. This experiment downloads more than 120 MB, uses several gigabytes
+     of memory and can take several minutes.</p>
+  <button id="action">Start rebuild</button>
+  <pre id="log" role="log">Ready.</pre>
+</main>
+<script>
+  const action = document.querySelector('#action'), log = document.querySelector('#log');
+  let worker;
+  function finish(message) {
+    log.textContent += message + '\n';
+    worker.terminate();
+    worker = null;
+    action.textContent = 'Start rebuild';
+  }
+  action.onclick = () => {
+    if (worker) return finish('Stopped.');
+    log.textContent = 'Loading the compiler and toolchain...\n';
+    worker = new Worker('./cycle.mjs', { type:'module' });
+    action.textContent = 'Stop';
+    worker.onerror = e => finish(e.message || 'The worker could not start.');
+    worker.onmessage = ({data}) => {
+      if (data.done) finish(data.done);
+      else log.textContent += data.line + '\n';
+    };
+  };
+</script>
+</html>

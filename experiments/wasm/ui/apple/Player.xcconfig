@@ -1,0 +1,19 @@
+SDKROOT = auto
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator macosx
+IPHONEOS_DEPLOYMENT_TARGET = 26.0
+MACOSX_DEPLOYMENT_TARGET = 26.0
+TARGETED_DEVICE_FAMILY = 1
+SWIFT_VERSION = 6.0
+ALWAYS_SEARCH_USER_PATHS = NO
+
+PRODUCT_NAME = x2cui Player
+PRODUCT_BUNDLE_IDENTIFIER = org.example.x2cui.Player
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*] = YES
+INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*] = YES
+INFOPLIST_KEY_UISupportedInterfaceOrientations[sdk=iphone*] = UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+ENABLE_APP_SANDBOX[sdk=macosx*] = YES
+// macOS 27.2 WebKit also needed this entitlement for in-memory HTML.
+ENABLE_OUTGOING_NETWORK_CONNECTIONS[sdk=macosx*] = YES

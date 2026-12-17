@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>x2cui counter</title>
+<style>body { margin: 0 } canvas { display: block; width: 360px; height: 240px; outline: none }</style>
+<canvas id="canvas" tabindex="0" aria-label="Counter"></canvas>
+<script type="module">
+import start from './base.mjs';
+const canvas = document.querySelector('canvas');
+canvas.focus();
+await start({canvas, locateFile:() => location.search === '?base' ? 'base.wasm' : 'edited.wasm'});
+</script>

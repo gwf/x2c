@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143e36">
+<title>Pace Card</title>
+<!-- home-screen -->
+<style>
+  body { margin:0; color:#143e36; background:#faf9f2; font:17px system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+  header { background:#143e36; color:#faf9f2; }
+  section, main { max-width:26rem; margin:auto; padding:24px; }
+  h1 { margin:0 0 28px; font-size:21px; letter-spacing:-.04em; }
+  h1::before { content:""; display:inline-block; width:20px; height:14px; margin-right:12px;
+    transform:skew(-25deg); background:repeating-linear-gradient(90deg,#d2fc87 0 4px,transparent 4px 8px); }
+  label { display:block; text-align:center; }
+  #time { display:block; font-weight:650; font-size:clamp(60px,20vw,84px); line-height:1.15; letter-spacing:-.05em; color:#d2fc87; }
+  div, p { display:flex; align-items:center; gap:16px; }
+  div { margin-top:20px; }
+  button { font:24px system-ui; width:48px; height:48px; border:1px solid #ffffff80; border-radius:50%; color:inherit; background:none; }
+  button:active { background:#ffffff22; }
+  input { flex:1; min-width:0; height:44px; accent-color:#d2fc87; }
+  h2 { font-size:17px; margin:2px 0 12px; }
+  p { justify-content:space-between; border-bottom:1px solid #143e362b; margin:0; padding:14px 0; }
+  b { font-size:24px; letter-spacing:-.04em; }
+  #offline { display:block; margin-top:22px; color:#4d665b; font-size:14px; }
+</style>
+</head>
+<body>
+<header><section>
+  <h1>Pace Card</h1>
+  <label for="pace"><output id="time" for="pace">--:--</output>minutes per kilometer</label>
+  <div>
+    <button id="minus" aria-label="Subtract five seconds">&minus;</button>
+    <input type="range" id="pace" min="180" max="600" step="5" value="330">
+    <button id="plus" aria-label="Add five seconds">+</button>
+  </div>
+</section></header>
+<main>
+  <h2>Time at this pace</h2>
+  <p>5 km <b data-meters="5000"></b></p>
+  <p>10 km <b data-meters="10000"></b></p>
+  <p>15 km <b data-meters="15000"></b></p>
+  <p>Marathon <b data-meters="42195"></b></p>
+  <output id="offline">Preparing offline access...</output>
+</main>
+<script type="module">
+const pace = document.querySelector('#pace');
+const time = document.querySelector('#time');
+function clock(seconds) {
+  const timer = new Date(seconds * 1000).toISOString();
+  return timer.slice(seconds < 3600 ? 14 : 11, 19).replace(/^0/, '');
+}
+try {
+  const {instance} = await WebAssembly.instantiateStreaming(fetch('./calc/pace.wasm'));
+  const render = () => {
+    const value = pace.valueAsNumber;
+    time.textContent = clock(value);
+    pace.setAttribute('aria-valuetext', clock(value) + ' per kilometer');
+    for (const row of document.querySelectorAll('[data-meters]'))
+      row.textContent = clock(instance.exports.finish_seconds(value, Number(row.dataset.meters)));
+  };
+  pace.oninput = render;
+  document.querySelector('#minus').onclick = () => { pace.stepDown(); render(); };
+  document.querySelector('#plus').onclick = () => { pace.stepUp(); render(); };
+  render();
+} catch (error) {
+  document.querySelector('main').textContent = 'Cannot load the pace calculator. ' + error.message;
+}
+</script>
+</body>
+</html>

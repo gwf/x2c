@@ -1,0 +1,90 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    objectVersion = 77;
+    objects = {
+        630000000000000000000001 = {
+            isa = PBXProject;
+            buildConfigurationList = 630000000000000000000010;
+            developmentRegion = en;
+            knownRegions = (en, Base);
+            mainGroup = 630000000000000000000002;
+            preferredProjectObjectVersion = 77;
+            productRefGroup = 630000000000000000000004;
+            targets = (630000000000000000000006);
+        };
+        630000000000000000000002 = {
+            isa = PBXGroup;
+            children = (630000000000000000000003, 630000000000000000000009, 630000000000000000000004);
+            sourceTree = "<group>";
+        };
+        630000000000000000000003 = {
+            isa = PBXFileSystemSynchronizedRootGroup;
+            path = App;
+            sourceTree = "<group>";
+        };
+        630000000000000000000004 = {
+            isa = PBXGroup;
+            children = (630000000000000000000005);
+            name = Products;
+            sourceTree = "<group>";
+        };
+        630000000000000000000005 = {
+            isa = PBXFileReference;
+            explicitFileType = wrapper.application;
+            path = "x2cui Player.app";
+            sourceTree = BUILT_PRODUCTS_DIR;
+        };
+        630000000000000000000006 = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = 630000000000000000000013;
+            buildPhases = (630000000000000000000007, 630000000000000000000008);
+            fileSystemSynchronizedGroups = (630000000000000000000003);
+            name = Player;
+            productName = "x2cui Player";
+            productReference = 630000000000000000000005;
+            productType = "com.apple.product-type.application";
+        };
+        630000000000000000000007 = {isa = PBXSourcesBuildPhase; files = ();};
+        630000000000000000000008 = {isa = PBXResourcesBuildPhase; files = ();};
+        630000000000000000000009 = {
+            isa = PBXFileReference;
+            lastKnownFileType = text.xcconfig;
+            path = Player.xcconfig;
+            sourceTree = "<group>";
+        };
+        630000000000000000000010 = {
+            isa = XCConfigurationList;
+            buildConfigurations = (630000000000000000000011, 630000000000000000000012);
+            defaultConfigurationName = Release;
+        };
+        630000000000000000000011 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {SWIFT_OPTIMIZATION_LEVEL = "-Onone";};
+            name = Debug;
+        };
+        630000000000000000000012 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {SWIFT_COMPILATION_MODE = wholemodule;};
+            name = Release;
+        };
+        630000000000000000000013 = {
+            isa = XCConfigurationList;
+            buildConfigurations = (630000000000000000000014, 630000000000000000000015);
+            defaultConfigurationName = Release;
+        };
+        630000000000000000000014 = {
+            isa = XCBuildConfiguration;
+            baseConfigurationReference = 630000000000000000000009;
+            buildSettings = {};
+            name = Debug;
+        };
+        630000000000000000000015 = {
+            isa = XCBuildConfiguration;
+            baseConfigurationReference = 630000000000000000000009;
+            buildSettings = {};
+            name = Release;
+        };
+    };
+    rootObject = 630000000000000000000001;
+}
