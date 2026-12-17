@@ -282,9 +282,12 @@ int DateTime.weekday(DateTime d) {
 }
 
 /** Returns `d` as an RFC 3339 timestamp with its offset, or `Z` for UTC,
-    as in `2026-10-28T10:05:09-04:00`.
+    as in `2026-10-28T10:05:09-04:00`. For historical offsets that include
+    seconds, writes the same instant in UTC because RFC 3339 only permits
+    whole minutes in an offset.
 */
 String DateTime.str(DateTime d) {
+  if (d.utc_offset % 60) d = d.time().utc();
   Buffer out = auto Buffer.new();
   out.printf(
     "%04d-%02d-%02dT%02d:%02d:%02d", d.year, d.month, d.day,

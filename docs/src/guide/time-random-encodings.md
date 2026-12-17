@@ -95,7 +95,9 @@ follow the current C locale. They are in English unless the program calls
 `setlocale`.
 
 You can pass a `DateTime` wherever a `Time` is expected. The conversion
-normalizes the fields, so January 32 becomes February 1.
+normalizes the fields, so January 32 becomes February 1. Some historical
+local offsets include seconds. `DateTime.str` writes those instants in UTC
+because RFC 3339 expresses offsets in whole minutes.
 
 ## Random values
 
