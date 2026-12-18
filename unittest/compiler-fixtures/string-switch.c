@@ -94,7 +94,7 @@ __attribute__((constructor, noinline, cold)) static void __53(void){
   __47 = String_new("two" "!");
   __48 = String_new("a\0tail");
   __49 = String_new("\x025i");
-  __50 = String_new("pre" CASE_WORD "post");
+  __50 = String_new("pre" "word" "post");
   __51();
 }
 

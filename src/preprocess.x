@@ -108,6 +108,7 @@ void Compiler.scan_conditionals(Compiler c) {
     if (token.type == <preproc>) _directive(scan, token, i);
     else i = _code(scan, token, i);
   }
+  c.string_definitions = scan.strings;
 }
 
 /** Returns the name token of the `#define` or `#undef` directive
@@ -391,8 +392,6 @@ static void _note_string_definition(
   if (changed && spelling) s.strings[directive.pos] = 1;
   s.strings[name.text] =
     cons($(directive.pos, spelling, s.open != NULL, changed), rows);
-  // A unit with no changed definitions needs no lookups at conversion.
-  if (rows) s.c.string_definitions = s.strings;
 }
 
 /* Tracks in `layout` the macros whose body holds an attribute that can
