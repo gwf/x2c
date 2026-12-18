@@ -972,7 +972,7 @@ on the same origin.
 
 #### Build a terminal program
 
-`x2c web build [--termbox2] [--embed-file FILE@/PATH] SOURCE... PUBLIC`
+`x2c web build [--embed-file FILE@/PATH] SOURCE... PUBLIC`
 compiles one or more x2c units into a single WebAssembly program. Each
 unit needs a distinct basename. Use a fresh output directory for each
 build. Edit the generated app name and icon before packaging.
@@ -989,12 +989,14 @@ For full-screen programs, the virtual terminal supports ANSI sequences,
 raw input, timed polling and window size queries. Native libraries and
 operating system services need WebAssembly equivalents.
 
+The web builder uses the native build command to identify imported packages
+from the translated units. It links termbox2 when a unit imports it.
 To use the termbox2 package, run `x2c install termbox2` in an installed
 toolchain. In a checkout, run `make -C packages/termbox2 prepare`.
 For example, supply a log file at the path the program opens.
 
 ```sh
-x2c web build --termbox2 --embed-file incidents.log@/examples/incidents.log incident-filter.x public
+x2c web build --embed-file incidents.log@/examples/incidents.log incident-filter.x public
 ```
 
 Repeat `--embed-file` for additional files. Anyone who downloads the app
