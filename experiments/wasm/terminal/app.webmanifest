@@ -1,0 +1,6 @@
+{
+  "name": "x2c terminal",
+  "theme_color": "#101416",
+  "background_color": "#101416",
+  "icons": [{"src":"app-icon.png", "sizes":"180x180", "type":"image/png"}]
+}

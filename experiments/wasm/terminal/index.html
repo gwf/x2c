@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x2c terminal</title>
+<!-- home-screen -->
+<style>
+  * { box-sizing:border-box }
+  body { background:#e9eee9; color:#192720; font:16px system-ui,sans-serif;
+    max-width:1120px; margin:auto; padding:clamp(12px,4vw,48px) }
+  h1 { margin:0; font-size:clamp(26px,4vw,40px); letter-spacing:-.045em; font-weight:600 }
+  h1 span { color:#216e50; font-family:monospace }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin:24px 0 12px }
+  button { font:inherit; font-weight:500; font-size:14px; cursor:pointer; padding:8px 12px;
+    border:0; border-radius:6px; background:transparent; color:inherit }
+  button:hover { background:#d6e2da }
+  [aria-pressed=true], [aria-pressed=true]:hover { background:#205d46; color:white }
+  x2c-terminal { height:clamp(320px,65dvh,760px); border-radius:10px; overflow:hidden;
+    box-shadow:0 12px 28px #122b211c; resize:vertical; min-height:220px }
+  p { line-height:1.55; font-size:15px; color:#345145 }
+</style>
+</head>
+<body>
+<output id="offline" data-transient hidden></output>
+<h1><span>x2c</span> terminal</h1>
+<nav aria-label="Program">
+  <button data-app="incident-filter" aria-pressed="true">Incident filter</button>
+  <button data-app="game-of-life">Game of Life</button>
+  <button data-app="hello">Greetings</button>
+  <button data-app="raw">Raw input</button>
+</nav>
+<x2c-terminal></x2c-terminal>
+<p></p>
+<script type="module">
+  import './terminal.mjs';
+  const terminal = document.querySelector('x2c-terminal');
+  const hints = {
+    'incident-filter': 'Type to filter. Click a row to select it. Press Escape to see the result.',
+    'game-of-life': 'Resize the terminal to start a new population. Press any key to finish.',
+    raw: "Move @ with w, a, s and d. Resize the terminal to see its dimensions. Press q to quit.",
+    hello: 'Enter a name at the prompt. Submit a blank line to finish.'
+  };
+  function select(app) {
+    for (const button of document.querySelectorAll('nav button'))
+      button.setAttribute('aria-pressed', button.dataset.app === app);
+    document.querySelector('p').textContent = hints[app];
+    terminal.run('./' + app + '.mjs', app === 'incident-filter' ? ['/incidents.log'] : []);
+  }
+  for (const button of document.querySelectorAll('nav button'))
+    button.onclick = () => select(button.dataset.app);
+  select('incident-filter');
+</script>
+</html>

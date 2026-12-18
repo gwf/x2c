@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x2c terminal</title>
+<!-- home-screen -->
+<style>
+  body { margin:0; background:#101416 }
+  x2c-terminal { height:100dvh }
+</style>
+</head>
+<body>
+<output id="offline" data-transient hidden></output>
+<script type="module" src="./terminal.mjs"></script>
+<x2c-terminal src="./program.mjs" autoplay></x2c-terminal>
+</html>
