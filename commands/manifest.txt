@@ -8,4 +8,4 @@ package|shipped|Install, remove, and list packages
 repl|shipped|Explore C and x2c libraries in a native playground
 test|shipped|Build and run project tests
 update|shipped|Check for and install compiler releases
-web|shipped|Package, host, and preview web applications
+web|shipped|Build, package, host, and preview web applications

@@ -6,16 +6,18 @@ program, terminal and worker. No compiler or remote shell runs on the site.
 
 ## Build a program
 
-Run from the x2c root. Use a prepared stage zero (see the repository
+For an installed compiler, run `x2c web build program.x public`.
+See [the command reference](../../../docs/src/reference/cli.md#x2c-web).
+The commands below use the checkout compiler from the x2c root.
+Use a prepared stage zero (see the repository
 [quick start](../../../agents/quick-start.md)), Python 3, npm and Emscripten
 with emcc and emar on PATH. The proof of concept used Emscripten 6.0.13.
 Use a fresh public directory for each app. Keep private files outside it.
 
 ```sh
 t=experiments/wasm/terminal
-npm ci --ignore-scripts --prefix "$t"
 d=$(mktemp -d /tmp/x2c-terminal.XXXXXXXX)
-python3 -B "$t/build.py" "$d/public" --source "$t/raw.x"
+builds/0/x2c web build "$t/raw.x" "$d/public"
 python3 -m http.server 8000 --bind 127.0.0.1 --directory "$d/public"
 ```
 
@@ -30,18 +32,20 @@ x2c runtime. For termbox2, prepare its pinned header and add --termbox2.
 For example, build the existing incident filter with its default input file.
 
 ```sh
-make -C packages/termbox2 build
+make -C packages/termbox2 prepare
 examples=packages/termbox2/examples
-python3 -B "$t/build.py" "$d/filter" --termbox2 \
-  --source "$examples/incident-filter.x" \
-  --embed-file "$examples/incidents.log@/examples/incidents.log"
+builds/0/x2c web build --termbox2 \
+  --embed-file "$examples/incidents.log@/examples/incidents.log" \
+  "$examples/incident-filter.x" "$d/filter"
 ```
 
-Repeat --embed-file for additional public files. --stage selects another
+Repeat --embed-file for additional public files. The checkout helper
+`build.py` also builds the component and the demo. Its --stage selects another
 prepared x2c checkout. --headers selects the directory containing the pinned
 termbox2.h. Build the four examples together with the following command.
 
 ```sh
+npm ci --ignore-scripts --prefix "$t"
 python3 -B "$t/build.py" "$d/demo" --demo
 ```
 
@@ -86,7 +90,7 @@ Removing the element also stops it. Listen for `terminal-state` on the
 element. The event's `detail.state` is loading, running, exited, stopped
 or error. Exits include `detail.code` and failures include `detail.error`.
 
-For a component-only directory omit both --source and --demo. The worker
+For a component-only directory use `python3 -B "$t/build.py" "$d/component"` after npm ci. The worker
 imports a trusted Emscripten ES module with its matching Wasm binary.
 Use the link settings in [build.py](build.py), including the xterm-pty
 JS library, JSPI, filesystem, EXIT_RUNTIME and exported ENV. A bare Wasm
