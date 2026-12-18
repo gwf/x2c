@@ -415,14 +415,27 @@ void Build.add_generated(Build b, String input, String directory) {
   b.c_sources.push(source);
   b.units.push(input);
   if (!(directory in b.gen_dirs)) b.gen_dirs.push(directory);
-  _collect_packages(b, input, directory);
+  long first = b.packages.len();
+  _collect_packages(b.request, input, directory, b.packages);
+  for (long i = first; i < b.packages.len(); i++)
+    _package_headers(b, b.packages[i]);
+}
+
+/* The web builder translates before choosing which package sources to
+   compile for Wasm. Report package identifiers without native link setup. */
+void report_translated_packages(CliRequest request) {
+  Array packages = [];
+  foreach (String input, request.inputs)
+    _collect_packages(request, input, request.build_dir, packages);
+  foreach (Path package in packages) puts(package.basename());
 }
 
 /* Imported packages reach the build through the unit's recorded
    dependencies. Only an import pulls a package file into a consumer, and
    the record is present even when the translation result was reused. */
-static void _collect_packages(Build b, String input, String directory) {
-  List roots = b.request.package_roots();
+static void _collect_packages(
+  CliRequest request, String input, String directory, Array packages) {
+  List roots = request.package_roots();
   if (!roots) return;
   String self = Path.absolute(input);
   String depfile = _unit_file(directory, input, ".d");
@@ -433,10 +446,9 @@ static void _collect_packages(Build b, String input, String directory) {
         dependency == input)
       continue;
     String package = Compiler.package_directory(roots, dependency);
-    if (!package || package in b.packages || _package_built_here(b, roots, package))
+    if (!package || package in packages || _package_built_here(request, roots, package))
       continue;
-    b.packages.push(package);
-    _package_headers(b, package);
+    packages.push(package);
   }
 }
 
@@ -444,9 +456,9 @@ static void _collect_packages(Build b, String input, String directory) {
    own sources, and a module built from them, link no archive of their own;
    a test or example inside the package directory imports the package like
    any consumer. */
-static int _package_built_here(Build b, List roots, String package) {
+static int _package_built_here(CliRequest request, List roots, String package) {
   /* A nonnull target package makes an absent lookup a mismatch. */
-  foreach (String input, b.request.inputs)
+  foreach (String input, request.inputs)
     if (Compiler.package_directory(roots, input) == package &&
         Compiler.is_package_source(package, Path.absolute(input))) return 1;
   return 0;

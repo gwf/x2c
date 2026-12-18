@@ -28,13 +28,14 @@ tcgetattr, cfmakeraw, tcsetattr, poll, read, TIOCGWINSZ and ANSI sequences.
 
 Replace the source with your own program. Pass additional x2c translation
 units after the first, each with a distinct basename. The build links the
-x2c runtime. For termbox2, prepare its pinned header and add --termbox2.
+x2c runtime. For termbox2, prepare its pinned header.
+The native builder identifies the package from the translation dependencies.
 For example, build the existing incident filter with its default input file.
 
 ```sh
 make -C packages/termbox2 prepare
 examples=packages/termbox2/examples
-builds/0/x2c web build --termbox2 \
+builds/0/x2c web build \
   --embed-file "$examples/incidents.log@/examples/incidents.log" \
   "$examples/incident-filter.x" "$d/filter"
 ```

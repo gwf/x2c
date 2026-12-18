@@ -30,7 +30,7 @@ int main(int argc, char **argv) {
   if (!(op == "pack" && argc == 4) && !(serve && argc >= 3 + paired && argc <= 5 + paired)) {
     puts($dedent(%"
       Usage:
-        x2c web build [--termbox2] [--embed-file FILE@/PATH] SOURCE... PUBLIC
+        x2c web build [--embed-file FILE@/PATH] SOURCE... PUBLIC
         x2c web pack PUBLIC RELEASE
         x2c web host RELEASE [LOCAL_IPV4 [PORT]]
         x2c web preview PUBLIC [LOCAL_IPV4 [PORT]]

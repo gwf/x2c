@@ -22,10 +22,15 @@ int main(int argc, char **argv) {
   if (!arguments) arguments = CliRequest.read_arguments(argc, argv);
   String operation = arguments.len() ? arguments[0] : NULL;
   int prerequisites = operation == "test-prerequisites";
-  if (prerequisites) arguments[0] = "build";
+  int packages = operation == "translated-packages";
+  if (prerequisites || packages) arguments[0] = "build";
   else if (operation != "build" && operation != "run" && operation != "script")
     Diagnostics.driver_error("expected build, run, or script");
   CliRequest request = CliRequest.parse_arguments(arguments);
+  if (packages) {
+    report_translated_packages(request);
+    return 0;
+  }
   if (!Compiler.driver_executable())
     Diagnostics.driver_error("matching x2c compiler is unavailable");
   Build.initialize();

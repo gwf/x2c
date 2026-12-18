@@ -33,37 +33,49 @@ def build(out, args, npm):
     stage = args.stage.resolve()
     driver = os.environ["X2C"] if args.web else stage / "builds/0/x2c"
     headers = args.headers.resolve()
-    # Each program consists of source units, optional termbox2 and data files.
-    programs = {"program": (args.source, args.termbox2, args.embed_file)}
+    builder = ROOT / "libexec/x2c/x2c-build" if INSTALLED else Path(driver).parent / "libexec/x2c-build"
+    programs = {"program": (args.source, args.embed_file)}
     if args.demo:
         examples = BOX / "examples"
         programs = {
-            "hello": ([HERE / "hello.x"], False, []),
-            "raw": ([HERE / "raw.x"], False, []),
-            "game-of-life": ([examples / "game-of-life.x"], True, []),
-            "incident-filter": ([examples / "incident-filter.x"], True,
+            "hello": ([HERE / "hello.x"], []),
+            "raw": ([HERE / "raw.x"], []),
+            "game-of-life": ([examples / "game-of-life.x"], []),
+            "incident-filter": ([examples / "incident-filter.x"],
                                 [str(examples / "incidents.log") + "@/incidents.log"]),
         }
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        sources = [source.resolve() for units, _, _ in programs.values() for source in units]
-        use_box = any(box for _, box, _ in programs.values())
-        translate = [driver, "translate", "--out-dir", work]
-        if use_box:
-            if not (headers / "termbox2.h").is_file():
-                action = "x2c install termbox2" if INSTALLED else "make -C packages/termbox2 build"
-                raise SystemExit(f"Missing termbox2.h. Run {action}.")
-            sources += [BOX / "src/termbox2.x", BOX / "src/termbox2-errors.x"]
-            translate += ["--package-dir", ROOT / "packages", "-I", headers]
+        sources = [source.resolve() for units, _ in programs.values() for source in units]
         if len({source.stem for source in sources}) != len(sources):
             raise SystemExit("Each source unit must have a distinct basename.")
+        roots = ["--package-dir", ROOT / "packages"]
+        translate = [driver, "translate", "--out-dir", work, *roots]
         subprocess.run([*translate, *sources], check=True)
+
+        # Ask the native builder about each target's resolved dependencies.
+        # The demos share a translation directory but link independently.
+        uses_box = set()
+        for name, (units, _) in programs.items():
+            packages = subprocess.check_output(
+                [builder, "--driver-arguments", "translated-packages", "--build-dir", work,
+                 *roots, *(unit.resolve() for unit in units)], text=True)
+            if "termbox2" in packages.splitlines():
+                uses_box.add(name)
+        if uses_box:
+            if not (headers / "termbox2.h").is_file():
+                action = "x2c install termbox2" if INSTALLED else "make -C packages/termbox2 prepare"
+                raise SystemExit(f"Missing termbox2.h. Run {action}.")
+            box_units = [BOX / "src/termbox2.x", BOX / "src/termbox2-errors.x"]
+            if {s.stem for s in sources} & {s.stem for s in box_units}:
+                raise SystemExit("Each source unit must have a distinct basename.")
+            subprocess.run([*translate, "-I", headers, *box_units], check=True)
         build_runtime(work, stage, installed_runtime(work, driver) if INSTALLED else None)
-        for name, (units, box, files) in programs.items():
+        for name, (units, files) in programs.items():
             inputs = [work / (unit.stem + ".c") for unit in units]
             for unit in units:
                 inputs += ["-iquote", unit.resolve().parent]
-            if box:
+            if name in uses_box:
                 inputs += ["-I", headers, "-iquote", BOX / "src", work / "termbox2.c",
                            work / "termbox2-errors.c", BOX / "src/termbox2.c"]
             for file in files:
@@ -77,7 +89,7 @@ def build(out, args, npm):
     copy(HERE / "app.webmanifest", out)
     copy(HERE / "apple-touch-icon.png" if INSTALLED else ROOT / "site/public/apple-touch-icon.png", out / "app-icon.png")
     copy(ROOT / ("licenses/LICENSE" if INSTALLED else "LICENSE"), out / "x2c-LICENSE.txt")
-    if use_box:
+    if uses_box:
         for path in (BOX / "LICENSES").glob("*.txt"):
             copy(path, out)
 
@@ -113,7 +125,6 @@ def main():
         mode.add_argument("--source", nargs="+", type=Path, help="x2c units for one program")
         parser.add_argument("--stage", type=Path, default=ROOT)
         parser.add_argument("--headers", type=Path, default=BOX / "deps/include")
-    parser.add_argument("--termbox2", action="store_true", help="link the termbox2 package")
     parser.add_argument("--embed-file", action="append", default=[], metavar="FILE@/PATH",
                         help="include a public file in the virtual filesystem (repeatable)")
     args = parser.parse_args(sys.argv[2:] if web else sys.argv[1:])
