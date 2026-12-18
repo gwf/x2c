@@ -942,6 +942,9 @@ x2c web build program.x public
 x2c web preview public
 ```
 
+See [Build a terminal program](../guide/installation.md#build-a-terminal-program)
+for prerequisites, multiple source files, termbox2 and embedded data.
+
 Press Control-C to stop the preview. You can serve `public/` unchanged on
 a static website. To save an offline package and host it, run the
 following commands. If you already have a browser app, start with its
@@ -969,38 +972,6 @@ for the input layout, certificate requirements and offline updates.
 
 Both servers can also [serve an ordinary guide alongside an app](../guide/installation.md#serve-an-ordinary-guide-alongside-an-app)
 on the same origin.
-
-#### Build a terminal program
-
-`x2c web build [--embed-file FILE@/PATH] SOURCE... PUBLIC`
-compiles one or more x2c units into a single WebAssembly program. Each
-unit needs a distinct basename. Use a fresh output directory for each
-build. Edit the generated app name and icon before packaging.
-
-Install Python 3, npm and Emscripten with `emcc` and `emar` on PATH.
-The build uses npm to retrieve the pinned terminal libraries in a
-temporary directory. It can use cached packages. The browser needs
-Memory64, WebAssembly exceptions, JavaScript Promise Integration (JSPI)
-and module workers. Test on the intended browser before distributing
-a Home Screen app.
-
-Use ordinary standard input and output. Flush prompts before reading.
-For full-screen programs, the virtual terminal supports ANSI sequences,
-raw input, timed polling and window size queries. Native libraries and
-operating system services need WebAssembly equivalents.
-
-The web builder uses the native build command to identify imported packages
-from the translated units. It links termbox2 when a unit imports it.
-To use the termbox2 package, run `x2c install termbox2` in an installed
-toolchain. In a checkout, run `make -C packages/termbox2 prepare`.
-For example, supply a log file at the path the program opens.
-
-```sh
-x2c web build --embed-file incidents.log@/examples/incidents.log incident-filter.x public
-```
-
-Repeat `--embed-file` for additional files. Anyone who downloads the app
-can read those files. Each run starts with a fresh virtual filesystem.
 
 ### x2c bind
 

@@ -46,7 +46,7 @@ def build(out, args, npm):
         }
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        sources = [source.resolve() for units, _ in programs.values() for source in units]
+        sources = [source for units, _ in programs.values() for source in units]
         if len({source.stem for source in sources}) != len(sources):
             raise SystemExit("Each source unit must have a distinct basename.")
         roots = ["--package-dir", ROOT / "packages"]
@@ -59,7 +59,7 @@ def build(out, args, npm):
         for name, (units, _) in programs.items():
             packages = subprocess.check_output(
                 [builder, "--driver-arguments", "translated-packages", "--build-dir", work,
-                 *roots, *(unit.resolve() for unit in units)], text=True)
+                 *roots, *units], text=True)
             if "termbox2" in packages.splitlines():
                 uses_box.add(name)
         if uses_box:
@@ -74,7 +74,7 @@ def build(out, args, npm):
         for name, (units, files) in programs.items():
             inputs = [work / (unit.stem + ".c") for unit in units]
             for unit in units:
-                inputs += ["-iquote", unit.resolve().parent]
+                inputs += ["-iquote", unit.parent]
             if name in uses_box:
                 inputs += ["-I", headers, "-iquote", BOX / "src", work / "termbox2.c",
                            work / "termbox2-errors.c", BOX / "src/termbox2.c"]
@@ -129,6 +129,8 @@ def main():
                         help="include a public file in the virtual filesystem (repeatable)")
     args = parser.parse_args(sys.argv[2:] if web else sys.argv[1:])
     args.web = web
+    if args.source:
+        args.source = [path.resolve() for path in args.source]
     out = args.out.absolute()
     if not web:
         out.mkdir(parents=True, exist_ok=True)

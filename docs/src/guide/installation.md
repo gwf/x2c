@@ -264,6 +264,38 @@ A web host can copy `etc/app-support.js` from the installed prefix and call
 `showAppFailure(element, appIdentity, message, error)` when its module
 fails to load or aborts. The user can copy the report or select it manually.
 
+### Build a terminal program
+
+`x2c web build [--embed-file FILE@/PATH] SOURCE... PUBLIC`
+compiles one or more x2c units into a single WebAssembly program. Each
+unit needs a distinct basename. Use a fresh output directory for each
+build. Edit the generated app name and icon before packaging.
+
+Install Python 3, npm and Emscripten with `emcc` and `emar` on PATH.
+The build uses npm to retrieve the pinned terminal libraries in a
+temporary directory. It can use cached packages. The browser needs
+Memory64, WebAssembly exceptions, JavaScript Promise Integration (JSPI)
+and module workers. Test on the intended browser before distributing
+a Home Screen app.
+
+Use ordinary standard input and output. Flush prompts before reading.
+For full-screen programs, the virtual terminal supports ANSI sequences,
+raw input, timed polling and window size queries. Native libraries and
+operating system services need WebAssembly equivalents.
+
+The web builder uses the native build command to identify imported packages
+from the translated units. It links termbox2 when a unit imports it.
+To use the termbox2 package, run `x2c install termbox2` in an installed
+toolchain. In a checkout, run `make -C packages/termbox2 prepare`.
+For example, supply a log file at the path the program opens.
+
+```sh
+x2c web build --embed-file incidents.log@/examples/incidents.log incident-filter.x public
+```
+
+Repeat `--embed-file` for additional files. Anyone who downloads the app
+can read those files. Each run starts with a fresh virtual filesystem.
+
 ### Install a web app on an iPhone
 
 You can distribute a finished web app from a static HTTPS server. Build the
