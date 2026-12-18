@@ -926,18 +926,28 @@ program's `--help`. Built-in commands retain response-file expansion.
   or get [help](#help-version-and-status). Generate bindings with [`bind`](#x2c-bind),
   inspect code with [`graph`](#x2c-graph) and [`lint`](#x2c-lint), connect
   an editor with [`lsp`](#language-server), try the [`repl`](../guide/repl.md),
-  run [`test`](#x2c-test), or preview a [web application](#x2c-web).
+  run [`test`](#x2c-test), or build and preview a [web application](#x2c-web).
 - **Packages & Updates**. Manage [packages](#packages) with `install`, `remove`,
   `list`, or `package`. Check for [compiler updates](#compiler-updates)
   with `update`.
 
 ### x2c web
 
-Use `x2c web` with an already built browser application. Run these
-commands in your own project. Paths are relative to the current directory.
+Build a terminal program on your development machine. The last argument
+names a new directory for the public files. All paths are relative to
+your current directory.
 
 ```sh
+x2c web build program.x public
 x2c web preview public
+```
+
+Press Control-C to stop the preview. You can serve `public/` unchanged on
+a static website. To save an offline package and host it, run the
+following commands. If you already have a browser app, start with its
+public directory and skip the build.
+
+```sh
 x2c web pack public release
 x2c web host release
 ```
@@ -949,7 +959,7 @@ x2c web host release
 - `host RELEASE [LOCAL_IPV4 [PORT]]` serves a saved package. It checks the
   files against the digests in its service worker before listening.
 
-All three operations use Node 26. Both servers use an existing mkcert CA,
+Preview, pack and host use Node 26. Both servers use an existing mkcert CA,
 print a URL and QR code, and stop on Control-C. The default port is 8443.
 To test on this machine only, specify `127.0.0.1`. For example, run
 `x2c web preview public 127.0.0.1 8444`.
@@ -959,6 +969,36 @@ for the input layout, certificate requirements and offline updates.
 
 Both servers can also [serve an ordinary guide alongside an app](../guide/installation.md#serve-an-ordinary-guide-alongside-an-app)
 on the same origin.
+
+#### Build a terminal program
+
+`x2c web build [--termbox2] [--embed-file FILE@/PATH] SOURCE... PUBLIC`
+compiles one or more x2c units into a single WebAssembly program. Each
+unit needs a distinct basename. Use a fresh output directory for each
+build. Edit the generated app name and icon before packaging.
+
+Install Python 3, npm and Emscripten with `emcc` and `emar` on PATH.
+The build uses npm to retrieve the pinned terminal libraries in a
+temporary directory. It can use cached packages. The browser needs
+Memory64, WebAssembly exceptions, JavaScript Promise Integration (JSPI)
+and module workers. Test on the intended browser before distributing
+a Home Screen app.
+
+Use ordinary standard input and output. Flush prompts before reading.
+For full-screen programs, the virtual terminal supports ANSI sequences,
+raw input, timed polling and window size queries. Native libraries and
+operating system services need WebAssembly equivalents.
+
+To use the termbox2 package, run `x2c install termbox2` in an installed
+toolchain. In a checkout, run `make -C packages/termbox2 prepare`.
+For example, supply a log file at the path the program opens.
+
+```sh
+x2c web build --termbox2 --embed-file incidents.log@/examples/incidents.log incident-filter.x public
+```
+
+Repeat `--embed-file` for additional files. Anyone who downloads the app
+can read those files. Each run starts with a fresh virtual filesystem.
 
 ### x2c bind
 
