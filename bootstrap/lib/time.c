@@ -7,11 +7,11 @@ typedef struct Duration{
 }
 Duration;
 
-static String __81, __80, __79, __78, __77, __76, __75, __74, __73, __72, __71, __70, __69, __68, __67, __66, __65, __64, __63, __62;
+static String __82, __81, __80, __79, __78, __77, __76, __75, __74, __73, __72, __71, __70, __69, __68, __67, __66, __65, __64, __63, __62;
 
-static int __82 = 0;
+static int __83 = 0;
 
-__attribute__((constructor, noinline, cold)) static void __83(void);
+__attribute__((constructor, noinline, cold)) static void __84(void);
 
 typedef struct Time{
   long long nanoseconds;
@@ -35,6 +35,8 @@ typedef struct Reader{
   int at;
 }
 Reader;
+
+static long long _utc_seconds(DateTime d);
 
 static long long _from_seconds(String operation, double seconds);
 
@@ -62,7 +64,7 @@ static long long _read_clock(clockid_t clock);
 
 struct tm;
 
-static DateTime _fields(Time t, struct tm fields);
+static DateTime _fields(long long nanoseconds, struct tm fields);
 
 static struct tm _broken_down(Time t, struct tm *(* convert)(const time_t *, struct tm *));
 
@@ -273,10 +275,10 @@ void x2c_register_tagged_descriptor(Symbol, String, VarMethods);
 
 
 
-__attribute__((constructor, noinline, cold)) static void __83(void){
+__attribute__((constructor, noinline, cold)) static void __84(void){
   x2c_initialize_protocols();
-  if(__82) return;
-  __82 = 1;
+  if(__83) return;
+  __83 = 1;
   __6 =(VarMethods){
     .str = __0, .repr = __1, .write_str = __2, .write_repr = __3, .hash = __4, .equal = __5
   }
@@ -306,12 +308,13 @@ __attribute__((constructor, noinline, cold)) static void __83(void){
   __73 = String_new("expected 'T' between the date and the time");
   __74 = String_new("unexpected text after the offset");
   __75 = String_new("DateTime.time");
-  __76 = String_new("");
-  __77 = String_new("expected 'Z' or a numeric offset");
-  __78 = String_new("expected a digit");
-  __79 = String_new("expected '-'");
-  __80 = String_new("expected ':'");
-  __81 = String_new("field out of range");
+  __76 = String_new("DateTime.str");
+  __77 = String_new("");
+  __78 = String_new("expected 'Z' or a numeric offset");
+  __79 = String_new("expected a digit");
+  __80 = String_new("expected '-'");
+  __81 = String_new("expected ':'");
+  __82 = String_new("field out of range");
 }
 
 Duration Duration_new(long long _1){
@@ -356,7 +359,7 @@ Buffer Buffer_write(Buffer, const char *);
 String Duration_str(Duration d);
 
 Buffer Duration_write_str(Duration _8, Buffer _9){
-  if(! __82) __83();
+  if(! __83) __84();
   return Buffer_write(_9, Duration_str(_8));
 }
 
@@ -437,6 +440,7 @@ unsigned Time_hash(Time _20){
 String Time_str(Time t);
 
 Buffer Time_write_str(Time _21, Buffer _22){
+  if(! __83) __84();
   return Buffer_write(_22, Time_str(_21));
 }
 
@@ -523,6 +527,7 @@ unsigned DateTime_hash(DateTime _40){
 String DateTime_str(DateTime d);
 
 Buffer DateTime_write_str(DateTime _41, Buffer _42){
+  if(! __83) __84();
   return Buffer_write(_42, DateTime_str(_41));
 }
 
@@ -585,17 +590,17 @@ String DateTime_repr(DateTime _45){
 }
 
 Duration Duration_seconds(double seconds){
-  if(! __82) __83();
+  if(! __83) __84();
   return Duration_new(_from_seconds(__62, seconds));
 }
 
 Duration Duration_milliseconds(long long count){
-  if(! __82) __83();
+  if(! __83) __84();
   return Duration_new(_product(__63, count, 1000000));
 }
 
 Duration Duration_microseconds(long long count){
-  if(! __82) __83();
+  if(! __83) __84();
   return Duration_new(_product(__64, count, 1000));
 }
 
@@ -608,24 +613,24 @@ long long Duration_total_milliseconds(Duration d){
 }
 
 Duration Duration_add(Duration a, Duration b){
-  if(! __82) __83();
+  if(! __83) __84();
   return Duration_new(_sum(__65, a.nanoseconds, b.nanoseconds));
 }
 
 Duration Duration_sub(Duration a, Duration b){
-  if(! __82) __83();
+  if(! __83) __84();
   return Duration_new(_difference(__66, a.nanoseconds, b.nanoseconds));
 }
 
 Duration Duration_neg(Duration d){
-  if(! __82) __83();
+  if(! __83) __84();
   return Duration_new(_difference(__67, 0, d.nanoseconds));
 }
 
 double trunc(double);
 
 Duration Duration_scale(Duration d, double factor){
-  if(! __82) __83();
+  if(! __83) __84();
   if(factor >= - 0x1p63 && factor < 0x1p63 && trunc(factor) == factor) return Duration_new(_product(__68, d.nanoseconds, (long long) factor));
   return Duration_new(_scale_fraction(d.nanoseconds, factor));
 }
@@ -639,7 +644,7 @@ Buffer Buffer_write_char(Buffer, char);
 Buffer Buffer_printf(Buffer, const char *, ...);
 
 String Duration_str(Duration d){
-  if(! __82) __83();
+  if(! __83) __84();
   if(! d.nanoseconds) return __69;
   Buffer out = Buffer_new(NULL);
   const Buffer _49 = out;
@@ -708,7 +713,7 @@ void Time_sleep(Duration d){
 }
 
 Time Time_from_unix(double seconds){
-  if(! __82) __83();
+  if(! __83) __84();
   return Time_new(_from_seconds(__70, seconds));
 }
 
@@ -717,12 +722,12 @@ double Time_unix_seconds(Time t){
 }
 
 Time Time_plus(Time t, Duration d){
-  if(! __82) __83();
+  if(! __83) __84();
   return Time_new(_sum(__71, t.nanoseconds, d.nanoseconds));
 }
 
 Duration Time_since(Time t, Time earlier){
-  if(! __82) __83();
+  if(! __83) __84();
   return Duration_new(_difference(__72, t.nanoseconds, earlier.nanoseconds));
 }
 
@@ -733,6 +738,7 @@ int Time_compare(Time a, Time b){
 DateTime Time_utc(Time t);
 
 String Time_str(Time t){
+  if(! __83) __84();
   return DateTime_str(Time_utc(t));
 }
 
@@ -741,7 +747,7 @@ static int String_truth(String);
 Time DateTime_time(DateTime d);
 
 Time Time_parse(String text){
-  if(! __82) __83();
+  if(! __83) __84();
   Reader r ={
     .text = String_truth(text) ? text : ""
   }
@@ -764,33 +770,36 @@ Time Time_parse(String text){
 }
 
 String Time_format(Time t, String pattern){
-  if(! __82) __83();
+  if(! __83) __84();
   return _strftime(_broken_down(t, gmtime_r), pattern);
 }
 
 String Time_format_local(Time t, String pattern){
-  if(! __82) __83();
+  if(! __83) __84();
   tzset();
   return _strftime(_broken_down(t, localtime_r), pattern);
 }
 
 DateTime Time_utc(Time t){
-  return _fields(t, _broken_down(t, gmtime_r));
+  return _fields(t.nanoseconds, _broken_down(t, gmtime_r));
 }
 
 DateTime Time_local(Time t){
   tzset();
-  return _fields(t, _broken_down(t, localtime_r));
+  return _fields(t.nanoseconds, _broken_down(t, localtime_r));
 }
 
 Time DateTime_time(DateTime d){
-  if(! __82) __83();
+  if(! __83) __84();
+  return Time_new(_combine_seconds(__75, _utc_seconds(d), d.nanosecond));
+}
+
+static long long _utc_seconds(DateTime d){
   long long months = d.year * 12LL + d.month - 1;
   long long year = months >= 0 ? months / 12 :(months - 11) / 12;
   int month =(int)(months - year * 12 + 1);
   long long days = _days_from_civil(year, month) + d.day - 1;
-  long long seconds = days * 86400 + d.hour * 3600LL + d.minute * 60LL + d.second - d.utc_offset;
-  return Time_new(_combine_seconds(__75, seconds, d.nanosecond));
+  return days * 86400 + d.hour * 3600LL + d.minute * 60LL + d.second - d.utc_offset;
 }
 
 int DateTime_weekday(DateTime d){
@@ -801,6 +810,13 @@ int DateTime_weekday(DateTime d){
 int abs(int);
 
 String DateTime_str(DateTime d){
+  if(! __83) __84();
+  if(d.utc_offset % 60){
+    time_t seconds = _utc_seconds(d);
+    struct tm fields;
+    if(! gmtime_r(& seconds, & fields)) _out_of_range(__76);
+    d = _fields(d.nanosecond, fields);
+  }
   Buffer out = Buffer_new(NULL);
   const Buffer _50 = out;
   {
@@ -857,7 +873,7 @@ double round(double);
 static long long _from_seconds(String operation, double seconds){
   double whole = floor(seconds);
   if(!(fabs(whole) < 1e10)){
-    static const X2CErrorSite _214 = {.file = "../../lib/time.x",.function = "_from_seconds",.line = 311,.runtime = 1};
+    static const X2CErrorSite _214 = {.file = "../../lib/time.x",.function = "_from_seconds",.line = 322,.runtime = 1};
     x2c_error_raise_n(& _214, 245103016899018, 2, Symbol_var(34096809266140), String_var(operation), Symbol_var(46228810), double_var(seconds));
     __builtin_unreachable();
   }
@@ -950,7 +966,7 @@ _Noreturn static void _out_of_range(String operation){
     Var _130 = String_var(operation);
     Var _131 = String_var(String_join(NULL, cons(String_var(String_new("outside the 64-bit nanosecond range")), NULL)));
     {
-      static const X2CErrorSite _215 = {.file = "../../lib/time.x",.function = "_out_of_range",.line = 400,.runtime = 1};
+      static const X2CErrorSite _215 = {.file = "../../lib/time.x",.function = "_out_of_range",.line = 411,.runtime = 1};
       x2c_error_raise_n(& _215, 245103016899018, 2, Symbol_var(34096809266140), _130, Symbol_var(1218550748), _131);
       __builtin_unreachable();
     }
@@ -997,8 +1013,8 @@ static long long _read_clock(clockid_t clock){
   return now.tv_sec * NANOS + now.tv_nsec;
 }
 
-static DateTime _fields(Time t, struct tm fields){
-  return DateTime_new(fields.tm_year + 1900, fields.tm_mon + 1, fields.tm_mday, fields.tm_hour, fields.tm_min, fields.tm_sec, (int)((t.nanoseconds % NANOS + NANOS) % NANOS), (int) fields.tm_gmtoff);
+static DateTime _fields(long long nanoseconds, struct tm fields){
+  return DateTime_new(fields.tm_year + 1900, fields.tm_mon + 1, fields.tm_mday, fields.tm_hour, fields.tm_min, fields.tm_sec, (int)((nanoseconds % NANOS + NANOS) % NANOS), (int) fields.tm_gmtoff);
 }
 
 static struct tm _broken_down(Time t, struct tm *(* convert)(const time_t *, struct tm *)){
@@ -1022,7 +1038,7 @@ int String_len(String);
 void Block_reserve(Block, size_t);
 
 static String _strftime(struct tm fields, String pattern){
-  if(! String_truth(pattern)) return __76;
+  if(! String_truth(pattern)) return __77;
   char local[256];
   size_t length = strftime(local, sizeof(local), pattern, & fields);
   if(length) return String_new_len(local, length);
@@ -1054,7 +1070,7 @@ static String _strftime(struct tm fields, String pattern){
 
       }
       {
-        String _137 = __76;
+        String _137 = __77;
         {
           x2c_cleanup_leave(& _135);
           return _137;
@@ -1083,7 +1099,7 @@ static int _zone(Reader * r){
     (* r).at ++;
     return 0;
   }
-  _expect(&((* r)), "+-", __77);
+  _expect(&((* r)), "+-", __78);
   int hours = _digits_within(&((* r)), 0, 23), minutes = _field(&((* r)), ':', 0, 59);
   return(sign == '-' ? - 1 : 1) *(hours * 3600 + minutes * 60);
 }
@@ -1096,12 +1112,12 @@ static int _nanoseconds(Reader * r){
     value +=((* r).text[(* r).at] - '0') * scale;
     scale /= 10;
   }
-  if(! digits) _malformed(&((* r)), __78);
+  if(! digits) _malformed(&((* r)), __79);
   return value;
 }
 
 static int _field(Reader * r, char separator, int low, int high){
-  if((* r).text[(* r).at] != separator) _malformed(&((* r)), separator == '-' ? __79 : __80);
+  if((* r).text[(* r).at] != separator) _malformed(&((* r)), separator == '-' ? __80 : __81);
   (* r).at ++;
   return _digits_within(&((* r)), low, high);
 }
@@ -1110,7 +1126,7 @@ static int _digits_within(Reader * r, int low, int high){
   int start =(* r).at, value = _digits(&((* r)), 2);
   if(value < low || value > high){
     (* r).at = start;
-    _malformed(&((* r)), __81);
+    _malformed(&((* r)), __82);
   }
   return value;
 }
@@ -1119,7 +1135,7 @@ static int _digits(Reader * r, int width){
   int value = 0;
   for(int i = 0;  i < width;  i ++, (* r).at ++){
     int digit =(* r).text[(* r).at] - '0';
-    if(digit < 0 || digit > 9) _malformed(&((* r)), __78);
+    if(digit < 0 || digit > 9) _malformed(&((* r)), __79);
     value = value * 10 + digit;
   }
   return value;
@@ -1145,7 +1161,7 @@ _Noreturn static void _malformed(Reader * r, String reason){
     Var _140 = String_var(reason);
     Var _141 = int_var((* r).at);
     {
-      static const X2CErrorSite _216 = {.file = "../../lib/time.x",.function = "_malformed",.line = 568,.runtime = 1};
+      static const X2CErrorSite _216 = {.file = "../../lib/time.x",.function = "_malformed",.line = 579,.runtime = 1};
       x2c_error_raise_n(& _216, 28682226919752, 3, Symbol_var(34096809266140), _139, Symbol_var(1218550748), _140, Symbol_var(1019648360), _141);
       __builtin_unreachable();
     }

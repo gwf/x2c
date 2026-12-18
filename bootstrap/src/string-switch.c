@@ -7,7 +7,30 @@
 #include "grammar.h"
 #include "ast-rewrite.h"
 #include "compiler-meta.h"
+static List __4, __3;
+
+static Var __6, __5, __2, __1, __0;
+
+static int __7 = 0;
+
+__attribute__((constructor, noinline, cold)) static void __8(void);
+
 static int _string_case_text(Type type);
+
+static Code _string_case_literal(List label);
+
+__attribute__((constructor, noinline, cold)) static void __8(void){
+  x2c_initialize_protocols();
+  if(__7) return;
+  __7 = 1;
+  __0 = Symbol_var(377892);
+  __1 = Symbol_var(54);
+  __2 = Symbol_var(213092);
+  __3 = cons(__2, NULL);
+  __4 = cons(__1, __3);
+  __5 = List_var(__4);
+  __6 = Symbol_var(26416091224);
+}
 
 static int _string_case_text(Type type){
   return({
@@ -33,5 +56,33 @@ static int _string_case_text(Type type){
 _20;
 }
 );
+}
+
+static Code _string_case_literal(List label){
+  {
+    List _26 = label;
+    switch(_26 ? _26 -> car.u64 : 0){
+      case 9224497936761996324ULL :{List _27, _28, _29, _30, _31, _32, _33, _34, _35, _36, _37, _38, _39; Var _40; if(_26 && _26 ->car.u64 == 9224497936761996324ULL &&(_27 = _26 ->cdr) &&(_28 = _27 ->cdr) &&((Var_is(_28 -> car, 806120) &&(_29 = Var_list_payload(_28 -> car), 1)) && _29 && _29 ->car.u64 == 9224497936761996324ULL &&(_30 = _29 ->cdr) &&(_31 = _30 ->cdr) &&(Var_is(_31 -> car, 806120) &&(_32 = Var_list_payload(_31 -> car), 1)) && _32 && _32 ->car.u64 == 9224497937838648230ULL &&(_33 = _32 ->cdr) &&(_40 = _33 ->car, 1) && !(_34 = _33 ->cdr) && !(_35 = _31 ->cdr) ||(Var_is(_28 -> car, 806120) &&(_36 = Var_list_payload(_28 -> car), 1)) && _36 && _36 ->car.u64 == 9224497937838648230ULL &&(_37 = _36 ->cdr) &&(_40 = _37 ->car, 1) && !(_38 = _37 ->cdr)) && !(_39 = _28 ->cdr)){{
+        Var inner;
+        inner = _40;
+        return _string_case_literal(Var_list_payload(inner));
+      }
+      break;
+      }}{List _27, _28, _29, _30, _31, _32, _33; Var _40, _41; if(_26 && _26 ->car.u64 == 9224497936761996324ULL &&(_27 = _26 ->cdr) &&(_28 = _27 ->cdr) &&(Var_is(_28 -> car, 806120) &&(_29 = Var_list_payload(_28 -> car), 1)) && _29 && _29 ->car.u64 == 9224497963177709656ULL &&(_30 = _29 ->cdr) &&(_40 = _30 ->car, 1) &&(_31 = _30 ->cdr) &&(_41 = _31 ->car, 1) && !(_32 = _31 ->cdr) && !(_33 = _28 ->cdr)){
+        Var type;
+        type = _40;
+        Var text;
+        text = _41;
+        if(_string_case_text(Var_list_payload(type))){
+          return cons(__0, cons(__5, cons(List_var(cons(__6, cons(__5, cons(text, NULL)))), NULL)));
+          break;
+        }
+
+      }
+      } default: break;
+    }
+
+  }
+  return NULL;
 }
 

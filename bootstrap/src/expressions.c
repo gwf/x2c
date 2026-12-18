@@ -8286,14 +8286,13 @@ static String f11_conversions____literal_word(Compiler c, String word, List * na
   Var stored;
   if(! Map_try_get(c -> string_definitions, String_var(word), &(stored))) return word;
   List rows = Var_list_payload(stored);
-  if(! List_truth(List_cdr(rows))) return word;
   List location = Compiler_origin_location(c, c -> origin);
-  int position = Var_int(Var_convert_at(List_truth(location) ? List_assoc(location, Symbol_var(1133019155420)) : int_var(c -> token -> pos), 3453797, ({ static const X2CErrorSite _1695 = {.file = "../../src/expressions/conversions.x",.function = "f11_conversions____literal_word",.line = 486}; & _1695; })));
+  int position = Var_int(Var_convert_at(List_truth(location) ? List_assoc(location, Symbol_var(1133019155420)) : int_var(c -> token -> pos), 3453797, ({ static const X2CErrorSite _1695 = {.file = "../../src/expressions/conversions.x",.function = "f11_conversions____literal_word",.line = 485}; & _1695; })));
   for(;  List_truth(rows);  rows = List_cdr(rows)){
     List _1500 = Var_list_payload(List_car(rows));
-    int offset = Var_int(Var_convert_at(List_getindex(_1500, 0), 3453797, ({ static const X2CErrorSite _1696 = {.file = "../../src/expressions/conversions.x",.function = "f11_conversions____literal_word",.line = 488}; & _1696; })));
+    int offset = Var_int(Var_convert_at(List_getindex(_1500, 0), 3453797, ({ static const X2CErrorSite _1696 = {.file = "../../src/expressions/conversions.x",.function = "f11_conversions____literal_word",.line = 487}; & _1696; })));
     String spelling = Var_as_string(List_getindex(_1500, 1));
-    int conditional = Var_int(Var_convert_at(List_getindex(_1500, 2), 3453797, ({ static const X2CErrorSite _1697 = {.file = "../../src/expressions/conversions.x",.function = "f11_conversions____literal_word",.line = 488}; & _1697; })));
+    int conditional = Var_int(Var_convert_at(List_getindex(_1500, 2), 3453797, ({ static const X2CErrorSite _1697 = {.file = "../../src/expressions/conversions.x",.function = "f11_conversions____literal_word",.line = 487}; & _1697; })));
     if(offset > position) continue;
     if(! conditional) return String_truth(spelling) ? spelling : word;
     if(c -> runtime_literals || c -> shallow || !(Map_contains(c -> string_definitions, int_var(offset)))) return word;

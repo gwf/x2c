@@ -228,7 +228,7 @@ void Compiler_scan_conditionals(Compiler c){
             if(token -> type == 35579270086) _directive(&(scan), token, i);
             else i = _code(&(scan), token, i);
           }
-
+          c -> string_definitions = scan.strings;
         }
         x2c_cleanup_leave(& _56);
       }
@@ -517,7 +517,6 @@ static void _note_string_definition(ArmScan * s, Token directive, Token name, in
     Var _67 = int_var(directive -> pos);  Var _68 = String_var(spelling);  Var _69 = int_var((* s).open != NULL);  cons(_67, cons(_68, cons(_69, cons(int_var(changed), NULL))));
   }
   )), rows)));
-  if(List_truth(rows))(* s).c -> string_definitions =(* s).strings;
 }
 
 static void _note_macro(ArmScan * s, Token directive){
@@ -535,7 +534,7 @@ static void _note_macro(ArmScan * s, Token directive){
     if(token -> type != 19147688) continue;
     int level = 0;
     if(String_equal(token -> text, __43)) level = _attribute_layout(token);
-    else if(Map_contains(layout, String_var(token -> text))) level = Var_int(Var_convert_at(Map_getindex(layout, String_var(token -> text)), 3453797, ({ static const X2CErrorSite _70 = {.file = "../../src/preprocess.x",.function = "_note_macro",.line = 419}; & _70; })));
+    else if(Map_contains(layout, String_var(token -> text))) level = Var_int(Var_convert_at(Map_getindex(layout, String_var(token -> text)), 3453797, ({ static const X2CErrorSite _70 = {.file = "../../src/preprocess.x",.function = "_note_macro",.line = 418}; & _70; })));
     if(level > value) value = level;
   }
   if(value &&(!(Map_contains(layout, String_var(name -> text))) || x2c_var_order_lane(Map_getindex(layout, String_var(name -> text)), int_var(value)) < 0)) Map_setindex(layout, String_var(name -> text), int_var(value));
