@@ -95,17 +95,26 @@ try {
 
   assert.ok(!requests.some(url => url.includes("/try/ui/")));
   if (await button("open-ui").count()) {
+    // A saved console helper must not suppress the UI import warmup.
+    await sample.selectOption("examples/magic/fields.x");
+    await action("go", /^Generated C.*Built helper/);
     await button("open-ui").click();
     const save = button("export");
     assert.ok(await save.isDisabled());
     const counter = await source.inputValue();
+    const translators = [];
+    page.on("worker", worker => {
+      if (worker.url().endsWith("/translate.mjs")) translators.push(worker);
+    });
     assert.match(counter, /A tiny counter/);
-    await source.fill(counter.replace("A tiny counter", "Browser counter")
-      .replace("Add one", "Add seven")
-      .replace("clicks++;", '{ clicks += 7; printf("Count %d\\n", clicks); }'));
     const downloads = () => requests.filter(url => url.endsWith("/ui/helper.gz")).length;
     assert.equal(downloads(), 0);
     const beforeTranslate = toolRequests();
+    const warming = page.waitForRequest("**/ui/helper.gz");
+    await source.fill(counter.replace("A tiny counter", "Browser counter")
+      .replace("Add one", "Add seven")
+      .replace("clicks++;", '{ clicks += 7; printf("Count %d\\n", clicks); }'));
+    await warming;
     await action("go", /^Generated C.*Packaged helper.*Compiler queries [1-9]/);
     assert.equal(toolRequests(), beforeTranslate);
     assert.equal(downloads(), 1);
@@ -172,11 +181,26 @@ try {
     const incremental = await generated();
     const queries = async () => Number((await status.textContent()).match(/Compiler queries (\d+)/)[1]);
     const replayed = await queries();
+    // One UI worker must see declaration changes and removals, even when
+    // the new text has the same length. Compare the restored unit below.
+    const edited = await source.inputValue();
+    for (const name of ["first", "other"]) {
+      await source.fill(edited.replace("int main", `int ${name}(void) { return 1; }\nint main`));
+      await action("go", /^Generated C.*Reused helper/);
+      const [, header] = await generated();
+      assert.ok(header.includes(name + "(void)"));
+      assert.ok(!header.includes((name === "first" ? "other" : "first") + "(void)"));
+    }
+    await source.fill(edited);
+    await action("go", /^Generated C.*Reused helper/);
+    assert.deepEqual(await generated(), incremental);
+    assert.equal(translators.length, 1);
     // Force a source walk for the same edit. Compare the C and header below.
     const missing = "**/ui/interfaces.gz";
     await page.route(missing, route => route.fulfill({status:404}));
     await action("all", /^x2cui running.*Built helper/);
     await page.unroute(missing);
+    assert.equal(translators.length, 2);
     assert.ok(await queries() > replayed);
     assert.equal(downloads(), 1);
     await clickCounter("Count 9\n");

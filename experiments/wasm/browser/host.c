@@ -4,6 +4,8 @@
 
 extern List answer_guest(void *call);
 
+EM_JS(int, browser_editor, (void), { return !!Module['editor']; });
+
 int in_process(void) { return 1; }
 void elapsed_call(double start) {}
 void record_bytes(int reply, const void *bytes, size_t size) {}

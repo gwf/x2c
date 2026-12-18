@@ -27,7 +27,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
     }
   }
 
-  let tab, result = {}, translator, runner, helper, session = false;
+  let tab, result = {}, translator, runner, helper, helperUI, session = false;
   const commands = [];
   let position = 0, draft = '';
   function show(ext) {
@@ -89,10 +89,19 @@ function openEditor({sources, canRun, meta, lispPath}) {
     screen.replaceChildren(frame);
     show('app');
   }
-  function stop() {
-    closeApp();
+  function discardTranslator() {
     translator?.terminate();
     translator = null;
+  }
+  // The UI runs in the frame. Both compiler workers are idle after launch.
+  function endSession() {
+    if (!screen?.firstChild) return stop();
+    closeApp();
+    session = false;
+  }
+  function stop() {
+    closeApp();
+    discardTranslator();
     runner?.terminate();
     runner = null;
     session = false;
@@ -103,7 +112,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
   function start(action, expression) {
     if (actions.hidden) return;
     const evaluating = expression !== undefined;
-    if (session && !evaluating) stop();
+    if (session && !evaluating) endSession();
     busy(true);
     const times = [];
     let since = performance.now();
@@ -191,12 +200,20 @@ function openEditor({sources, canRun, meta, lispPath}) {
     result = {};
     show('c');
     statusLine.textContent = 'Translating...';
-    translator = new Worker(url, {type:'module'});
+    if (action === 'all') {
+      discardTranslator();
+      helper = null;
+    }
+    if (!runner && isUI() && (action === 'run' || action === 'compile')) {
+      runner = new Worker('./execute.mjs?ui', {type:'module'});
+      runner.onerror = () => { runner = null; };
+    }
+    translator ??= new Worker(url, {type:'module'});
     function translated({helper:next, ...data}) {
-      translator.terminate();
-      translator = null;
+      if (data.error || !isUI() || !data.stats?.reused) discardTranslator();
       record('Translate');
       helper = next;
+      helperUI = isUI();
       result = data;
       if (data.stats?.bytes) {
         const label = data.stats.packaged ? 'Packaged helper' :
@@ -210,7 +227,6 @@ function openEditor({sources, canRun, meta, lispPath}) {
     }
     translator.onmessage = e => translated(e.data);
     translator.onerror = e => translated({error:e.message || 'The translator worker could not start.'});
-    if (action === 'all') helper = null;
     translator.postMessage({input:sample.value, source:editor.value, bytes, host,
       ui:isUI(), helper, packaged:action !== 'all'});
   }
@@ -251,7 +267,8 @@ function openEditor({sources, canRun, meta, lispPath}) {
     };
   }
   function clearResult() {
-    if (actions.hidden || session) stop();
+    if (actions.hidden) stop();
+    else if (session) endSession();
     result = {};
     show(canRun ? 'console' : 'c');
     busy(false);
@@ -262,6 +279,10 @@ function openEditor({sources, canRun, meta, lispPath}) {
       canRun ? 'Ready. Run All builds and runs from scratch.' : 'Ready to translate.';
   }
   function loadExample() {
+    discardTranslator();
+    // Console and UI helpers use different SDKs. A console helper must
+    // not suppress the first UI edit's import warmup.
+    if (helperUI !== isUI()) helper = null;
     editor.value = edits[sample.value] ?? sources[sample.value];
     editor.scrollTo(0, 0);
     if (line) {
@@ -275,6 +296,11 @@ function openEditor({sources, canRun, meta, lispPath}) {
   editor.oninput = () => {
     edits[sample.value] = editor.value;
     clearResult();
+    if (isUI() && host && !translator && !helper) {
+      translator = new Worker(url, {type:'module'});
+      translator.onerror = discardTranslator;
+      translator.postMessage({warm:true, input:sample.value, host, ui:true, packaged:true});
+    }
   };
   editor.onkeydown = e => {
     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {

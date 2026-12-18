@@ -12,13 +12,9 @@ export async function loadCompiler({bytes, host, ui, packaged}, print, saveHelpe
   const headers = sdk ? await sdk.headers(packaged) : null;
   const files = await pendingInterfaces;
 
-  return async function open(helper, needTools) {
+  async function create() {
     const m = await Module({thisProgram:'/x2c', print, printErr:print,
       instantiateWasm:(imports, ready) => ready(new WebAssembly.Instance(code, imports))});
-    if (host) {
-      const {project} = await import(host);
-      m.project = await project(m.FS, headers, helper, saveHelper, needTools);
-    }
     m.ENV.X2C_HOME = '/x';
     // x2c reads its identity from the executable. Give MEMFS the existing bytes.
     m.FS.writeFile('/x2c', bytes, {canOwn:true});
@@ -26,9 +22,21 @@ export async function loadCompiler({bytes, host, ui, packaged}, print, saveHelpe
     const options = headers ? headers.mount(m.FS) : [];
     if (files) {
       if (ui) m.FS.mkdirTree('packages/x2cui/builds');
-      for (const [name, text] of Object.entries(files)) m.FS.writeFile(name, text);
+      const encoder = new TextEncoder();
+      for (const [name, text] of Object.entries(files))
+        m.FS.writeFile(name, encoder.encode(text), {canOwn:true});
     }
     return {m, options};
+  }
+
+  return async function open(helper, needTools, previous) {
+    const unit = previous ?? await create();
+    const {m} = unit;
+    if (host) {
+      const {project} = await import(host);
+      m.project = await project(m.FS, headers, helper, saveHelper, needTools);
+    }
+    return unit;
   };
 }
 
@@ -46,22 +54,36 @@ async function interfaces(ui) {
 function run({m, options}, {input, source}) {
   m.FS.mkdirTree(input.slice(0, input.lastIndexOf('/')));
   m.FS.writeFile(input, source);
-  const rc = m.callMain(['translate', '-q', '-j', '1', '--out-dir', '/out', ...options, input]);
+  const rc = m.callMain(['translate', '--no-deps', '-q', '-j', '1', '--out-dir', '/out', ...options, input]);
   if (rc) throw Error('Translation failed');
   const name = input.split('/').pop().slice(0, -2);
-  const read = ext => m.FS.readFile('/out/' + name + ext, {encoding:'utf8'});
+  const read = ext => {
+    const path = '/out/' + name + ext;
+    const text = m.FS.readFile(path, {encoding:'utf8'});
+    m.FS.unlink(path);
+    return text;
+  };
   return {name, c:read('.c'), h:read('.h'), stats:m.project?.stats, helper:m.project?.helper};
 }
 
-export async function translate(request, saveHelper) {
-  const log = [];
+export async function translate(request, saveHelper, session) {
+  const log = session?.log ?? [];
+  log.length = 0;
   try {
-    const open = await loadCompiler(request, line => log.push(line), saveHelper);
+    const open = session?.open ?? await loadCompiler(request, line => log.push(line), saveHelper);
     if (request.host && (request.packaged || request.helper)) {
       // A helper call is synchronous. Only a miss before the first call can
       // restart with fresh state and LLVM ready, exactly as Run All does.
-      const needTools = {};
-      try { return run(await open(request.helper, needTools), request); }
+      const needTools = {primed:session?.unit?.m.project.helper};
+      try {
+        const unit = await open(request.helper, needTools, session?.unit);
+        if (session) {
+          unit.m.editor = true;
+          session.open = open;
+          session.unit = unit;
+        }
+        return run(unit, request);
+      }
       catch (e) {
         if (e !== needTools) throw e;
         log.length = 0;
@@ -73,5 +95,48 @@ export async function translate(request, saveHelper) {
   }
 }
 
-if (typeof self !== 'undefined')
-  self.onmessage = async ({data}) => postMessage(await translate(data));
+// Collect only the fixed SDK import. Never execute the user's edits here.
+async function warm(request, session) {
+  const open = await loadCompiler(request, line => session.log.push(line));
+  session.open = open;
+  // An immediate Run can use the loader directly without a second pass.
+  if (!session.pending) return;
+  const unit = await open(null, {warm:true});
+  const {m, options} = unit;
+  m.FS.writeFile('prime.x', 'import "x2cui";');
+  const rc = m.callMain(['translate', '-q', '-j', '1', '--out-dir', '/out',
+    '--dump-tokens', ...options, 'prime.x']);
+  m.FS.unlink('prime.x');
+  if (!rc) session.unit = unit;
+}
+
+if (typeof self !== 'undefined') {
+  // Only the single-file UI editor has immutable dependencies. Recreate
+  // the helper guest on every request and discard failed or rebuilt state.
+  let session;
+  self.onmessage = async ({data}) => {
+    if (data.ui && data.packaged && data.host) {
+      if (session?.input !== data.input)
+        session = {input:data.input, log:[], uses:0};
+    } else session = null;
+    if (data.warm && session) {
+      // A failed speculative load leaves the normal request to retry.
+      session.pending = warm(data, session).catch(() => {});
+      return;
+    }
+    if (session?.pending) {
+      const pending = session.pending;
+      session.pending = null;
+      await pending;
+    }
+    const result = await translate(data, undefined, session);
+    // Removing a collection entry leaves its backing rows in the process
+    // scope. Bound their lifetime while keeping the compiled Wasm module.
+    if (!result.stats?.reused) session = null;
+    else if (session && ++session.uses === 32) {
+      session.unit = null;
+      session.uses = 0;
+    }
+    postMessage(result);
+  };
+}

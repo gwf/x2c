@@ -8,7 +8,8 @@ export async function project(fs, headers, previous, saveHelper, needTools) {
   const current = !headers || headers.stamp;
   if (!current || previous?.stamp !== stamp) previous = null;
   const packaged = needTools && !previous && current && headers?.packaged;
-  if (packaged) previous = await packaged(stamp);
+  if (packaged) previous = needTools.primed ?? await packaged(stamp);
+  if (needTools?.warm && !previous) throw needTools;
   if (previous) {
     fs.mkdirTree(previous.dir);
     fs.writeFile(previous.dir + '/manifest', previous.manifest);
