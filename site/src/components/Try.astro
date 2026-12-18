@@ -108,7 +108,7 @@ sources[lispPath] = lisp;
       <p><b>Translate</b> produces C and a header. <b>Compile</b> builds a WebAssembly executable.
         <b>Run</b> reuses it or builds any missing steps. After an edit, x2c checks whether
         it can reuse the compiled helper that runs your metaprogram. Each translation starts
-        with fresh state. <b>Run All</b> rebuilds everything, including the helper.
+        with fresh helper state. <b>Run All</b> rebuilds everything, including the helper.
         Use Command or Ctrl + Enter in the editor to run.</p>
       <p>The tools occupy about 89 MB before web compression. Your source stays in this tab.
         Use a browser with WebAssembly Memory64 and exception handling.
@@ -118,6 +118,7 @@ sources[lispPath] = lisp;
         Long sessions can use more memory.
         Stop ends the worker, even during an infinite loop.</p>
       {uiPrograms.length > 0 && <p>Choose an x2cui example to edit a window. The UI tools add about 8 MB.
+        On the first edit the editor can load the x2cui import in the background.
         <b>Run</b> can use the packaged helper on the first build.
         After <b>Compile</b> or <b>Run</b>, <b>Export Application</b> saves an HTML file
         that runs offline. Opening the file starts a fresh copy of the program.

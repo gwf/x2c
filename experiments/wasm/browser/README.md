@@ -51,7 +51,8 @@ loads its source and waits for your next action.
   example. Edits survive switching examples until the page reloads.
 
 The footer shows elapsed time for each step performed by the last
-action. Compile includes loading the toolchain on first use. Link includes
+action. Compile includes any time still needed to load the toolchain
+after translation. Link includes
 preparing the WebAssembly module. Run includes instantiation and delivery
 of output. Editing, switching or resetting the example clears both the
 translation and the executable. Reset also drops the cached helper.
@@ -75,9 +76,27 @@ The original Wave 5 directory totaled 122,436,924 bytes, including 104,399,981
 bytes for the YoWASP files. [Wave 11](../wave11.md) reduced the YoWASP
 files to 74,766,445 bytes. No binaries are checked in.
 
-At run time [the controller](editor.js) starts a fresh x2c worker per
-translation. A second [worker](execute.mjs) reuses the compiler resources
-across runs. It calls Clang's frontend with `wasm64-unknown-emscripten`
+On the first edit of an x2cui example with no saved helper, the editor
+starts collecting a fixed `import "x2cui";` in the translator worker.
+The edited source stays in the page until a build is requested. A request
+during compiler loading skips the extra collection. A request during
+collection waits for it. Clang preparation still starts on Compile or Run.
+
+For a single x2cui example, [the controller](editor.js) keeps the x2c
+worker across edits when the helper was reused. The only mutable source
+is the editor input. The private browser compiler drops its collection
+entry and source hash after emission, keeping the SDK declarations. The
+editor consumes only C and H. SDK packaging still writes interfaces.
+Each translation gets a fresh helper instance. A failed translation,
+helper rebuild, example change, Reset, Stop or Run All discards that
+worker. After 32 successful translations the worker replaces the compiler
+instance to release retained collection storage. It keeps the compiled
+Wasm module. Other examples use a fresh x2c worker per translation.
+
+The [program worker](execute.mjs) can start preparing Clang alongside
+UI translation on Run or Compile. It stays idle while the application
+runs in its frame, so an edit can close the frame and keep Clang ready.
+It calls Clang's frontend with `wasm64-unknown-emscripten`
 and LLD with `-mwasm64`. This keeps the generated code compatible with
 the x2c runtime. Each executable gets a fresh Wasm instance.
 
