@@ -41,7 +41,7 @@ def main(binary):
                                downloads=[origin + '/downloads/probe/' + name])
                 if scenario == 'refresh':
                     release.update(version='1.10.0', build='4')
-                elif scenario == 'higher-build':
+                elif scenario in ('higher-build', 'shorter'):
                     release.update(version='1.10', build='15')
                 elif scenario == 'current':
                     release.update(version='1.10.0', build='04', commit='1' * 40)
@@ -88,7 +88,7 @@ def main(binary):
             thread.start()
             try:
                 for scenario in ['current', 'available', 'refresh', 'older', 'older-build',
-                                 'higher-build', 'wrong-id', 'wrong-home', 'invalid-json', 'redirect',
+                                 'higher-build', 'shorter', 'wrong-id', 'wrong-home', 'invalid-json', 'redirect',
                                  'bad-version', 'wrong-origin', 'missing-digest', 'bad-digest',
                                  'download-redirect', 'tampered', 'close-during-check']:
                     hits.clear()

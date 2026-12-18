@@ -105,7 +105,8 @@ int main(void) {
   String built = "pl" + "um";
   Stdout.printf("%s %s %s\n", classify("apple"), classify(built),
                 classify("kiwi"));
-  Stdout.printf("%s %s calls=%d\n", classify(""), classify(NULL), calls);
+  Stdout.printf("%s %s ", classify(""), classify(NULL));
+  Stdout.printf("calls=%d\n", calls);
   Stdout.printf("%d %d %d %d %d\n", tone("red"), tone("blue"), tone("x"),
                 shade("blue"), shade("x"));
   Stdout.printf("%s %s %s\n", nested("a", "x", 0), nested("a", "y", 0),

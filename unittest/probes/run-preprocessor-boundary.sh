@@ -262,4 +262,23 @@ printf '%s\n' '#include "x2c.x"' '#ifdef ENABLE' \
   -D INITIAL=7 "$BUILD/later-directives.x" >"$BUILD/later-directives.stdout"
 grep -Fxq '1 7 42' "$BUILD/later-directives.stdout"
 
+# A single native definition and an equivalent literal share a case index.
+cat >"$BUILD/duplicate-string-case.x" <<'EOF'
+#define WORD "wo" "rd"
+int main(void) {
+  String s = "word";
+  switch (s) {
+    case WORD: return 1;
+    case "word": return 2;
+  }
+  return 0;
+}
+EOF
+if "$X2C" build --no-cpp -o "$BUILD/duplicate-string-case" \
+    "$BUILD/duplicate-string-case.x" >"$BUILD/duplicate.stdout" 2>"$BUILD/duplicate.stderr"; then
+  echo "duplicate String case compiled" >&2
+  exit 1
+fi
+grep -Fq 'duplicate case' "$BUILD/duplicate.stderr"
+
 echo "Preprocessor and toolchain boundary probes passed"

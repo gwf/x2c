@@ -45,6 +45,11 @@ of the same version, or a different commit under the same version and build
 identifies an available release. Older versions and builds cannot replace
 newer ones. The commit must be the full lowercase Git object ID.
 
+On Ubuntu, keep trailing zero components when publishing a new build of
+the same version. For example, Debian considers 1.10 a downgrade from
+1.10.0 even with a higher build number. The check reports this conflict
+as `<failed>` before offering the download.
+
 The updater fetches only the current platform's archive from the fixed Pages
 download directory on that origin. It requires the SHA-256 recorded by the
 same publisher, rejects redirects, and verifies the downloaded bytes before

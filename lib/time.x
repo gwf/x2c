@@ -246,7 +246,7 @@ String Time.format_local(Time t, String pattern) {
 }
 
 /** Returns the UTC calendar fields of `t`. */
-DateTime Time.utc(Time t) => _fields(t, _broken_down(t, gmtime_r));
+DateTime Time.utc(Time t) => _fields(t.nanoseconds, _broken_down(t, gmtime_r));
 
 /** Returns the local calendar fields and UTC offset at `t`.
     The C library uses the `TZ` environment variable to select the local time
@@ -254,7 +254,7 @@ DateTime Time.utc(Time t) => _fields(t, _broken_down(t, gmtime_r));
 */
 DateTime Time.local(Time t) {
   tzset();
-  return _fields(t, _broken_down(t, localtime_r));
+  return _fields(t.nanoseconds, _broken_down(t, localtime_r));
 }
 
 /** Converts the calendar fields of `d` and its `utc_offset` to an instant.
@@ -263,14 +263,17 @@ DateTime Time.local(Time t) {
     becomes February 1.
     Raises: `<conv-range>` when the instant is outside the Time range.
 */
-Time DateTime.time(DateTime d) {
+Time DateTime.time(DateTime d) =>
+  Time.new(_combine_seconds("DateTime.time", _utc_seconds(d), d.nanosecond));
+
+/* Calendar dates can lie outside the range of a nanosecond count. */
+static long long _utc_seconds(DateTime d) {
   long long months = d.year * 12LL + d.month - 1;
   long long year = months >= 0 ? months / 12 : (months - 11) / 12;
   int month = (int) (months - year * 12 + 1);
   long long days = _days_from_civil(year, month) + d.day - 1;
-  long long seconds = days * 86400 + d.hour * 3600LL + d.minute * 60LL +
-                      d.second - d.utc_offset;
-  return Time.new(_combine_seconds("DateTime.time", seconds, d.nanosecond));
+  return days * 86400 + d.hour * 3600LL + d.minute * 60LL +
+         d.second - d.utc_offset;
 }
 
 /** Returns the day of the week of `d`, from 0 for Sunday to 6 for
@@ -282,9 +285,17 @@ int DateTime.weekday(DateTime d) {
 }
 
 /** Returns `d` as an RFC 3339 timestamp with its offset, or `Z` for UTC,
-    as in `2026-10-28T10:05:09-04:00`.
+    as in `2026-10-28T10:05:09-04:00`. For historical offsets that include
+    seconds, writes the same instant in UTC because RFC 3339 only permits
+    whole minutes in an offset.
 */
 String DateTime.str(DateTime d) {
+  if (d.utc_offset % 60) {
+    time_t seconds = _utc_seconds(d);
+    struct tm fields;
+    if (!gmtime_r(&seconds, &fields)) _out_of_range("DateTime.str");
+    d = _fields(d.nanosecond, fields);
+  }
   Buffer out = auto Buffer.new();
   out.printf(
     "%04d-%02d-%02dT%02d:%02d:%02d", d.year, d.month, d.day,
@@ -448,11 +459,11 @@ static long long _read_clock(clockid_t clock) {
 
 // calendar conversion
 
-static DateTime _fields(Time t, struct tm fields) =>
+static DateTime _fields(long long nanoseconds, struct tm fields) =>
   DateTime.new(
     fields.tm_year + 1900, fields.tm_mon + 1, fields.tm_mday,
     fields.tm_hour, fields.tm_min, fields.tm_sec,
-    (int) ((t.nanoseconds % NANOS + NANOS) % NANOS),
+    (int) ((nanoseconds % NANOS + NANOS) % NANOS),
     (int) fields.tm_gmtoff);
 
 /* The `struct tm` of `t` from `gmtime_r` or `localtime_r`, which convert

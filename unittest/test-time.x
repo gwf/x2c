@@ -233,6 +233,15 @@ static void time_calendar_fields_convert_back(void) {
   EXPECT_INT_EQ(d.utc_offset, 0);
   EXPECT_INT_EQ(d.weekday(), 3);
   EXPECT_TRUE(d.time() == t);
+  // Calendar formatting does not require a Time-sized nanosecond count.
+  DateTime early = DateTime.new(1600, 1, 1, 0, 0, 1, 0, 1);
+  EXPECT_STR_EQ(early.str(), "1600-01-01T00:00:00Z");
+  DateTime late = DateTime.new(2399, 12, 31, 23, 59, 59, 42, -1);
+  EXPECT_STR_EQ(late.str(), "2400-01-01T00:00:00.000000042Z");
+  DateTime paris = DateTime.new(1900, 1, 1, 0, 9, 21, 0, 561);
+  EXPECT_STR_EQ(paris.str(), "1900-01-01T00:00:00Z");
+  DateTime west = DateTime.new(1969, 12, 31, 23, 59, 59, 1, -1);
+  EXPECT_STR_EQ(west.str(), "1970-01-01T00:00:00.000000001Z");
   Time normalized = DateTime.new(2026, 1, 32, 0, 0, 0, 0, 0);
   EXPECT_STR_EQ(normalized.str(), "2026-02-01T00:00:00Z");
   EXPECT_STR_EQ(DateTime.new(2026, 13, 1, 0, 0, 0, 0, -3600).time().str(),

@@ -39,7 +39,7 @@ grep -q 'already up to date' "$WORK/out"
 mv "$WORK/releases/hidden" "$WORK/releases/v1.2.3"
 # Check mode reads only the pointer, even if no archive exists.
 printf '2.0.0\n' >"$WORK/latest"
-sh "$INSTALL" --update --prefix "$PREFIX" --check >"$WORK/out"
+env -u HOME -u X2C_PREFIX sh "$INSTALL" --update --prefix "$PREFIX" --check >"$WORK/out"
 grep -q '2.0.0 is available' "$WORK/out"
 [ ! -e "$PREFIX.update-lock" ]
 [ "$("$PREFIX/bin/x2c" --version)" = 'x2c 1.2.3' ]

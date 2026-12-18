@@ -481,7 +481,6 @@ static String _literal_word(Compiler c, String word, List &native) {
   Var stored;
   if (!c.string_definitions.try_get(word, stored)) return word;
   List rows = stored;
-  if (!rows.cdr()) return word;
   List location = c.origin_location(c.origin);
   int position = location ? location.assoc(<position>) : c.token.pos;
   for (; rows; rows = rows.cdr()) {

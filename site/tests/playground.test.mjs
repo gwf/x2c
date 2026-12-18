@@ -3,7 +3,6 @@ import { spawnSync } from "node:child_process";
 import {
   existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 } from "node:fs";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test, { after } from "node:test";
@@ -25,7 +24,8 @@ function render(env) {
     "scripts/playground-programs.mjs", "compile",
   ], { cwd: site, env: { ...process.env, ...env }, encoding: "utf8" });
   assert.equal(prepared.status, 0, prepared.stdout + prepared.stderr);
-  const destination = mkdtempSync(join(tmpdir(), "x2c-playground-render-"));
+  // Astro renames prerendered assets from .astro into the output directory.
+  const destination = mkdtempSync(join(site, ".x2c-playground-render-"));
   try {
     const result = spawnSync(process.execPath, [
       "node_modules/astro/bin/astro.mjs", "build", "--outDir", destination,

@@ -142,12 +142,19 @@ static void _read(AppUpdate u, Map release) {
   }
   if (!_numeric(version) || !_numeric(build) || !_revision(commit))
     raise %(bad-arg (operation "update release identity"));
-  int order = _compare(version, u.version);
-  if (!order) order = _compare(build, u.build);
+  int version_order = _compare(version, u.version);
+  int order = version_order ? version_order : _compare(build, u.build);
   if (order < 0 || (!order && !strcmp(commit, u.commit))) {
     _set(u, <current>, "You are up to date.");
     return;
   }
+#ifdef __linux__
+  // For equal dotted numbers, Debian sorts a missing trailing .0 before a present one.
+  if (!version_order && version.count(".") < String.new(u.version).count(".")) {
+    _set(u, <failed>, String.printf("Ubuntu would treat version %s as a downgrade from %s.", version, u.version));
+    return;
+  }
+#endif
   String name = String.new(u.slug) + String.new(x2c_update_asset_suffix());
   String target = _origin(home) + "/downloads/" + String.new(u.slug) + "/" + name;
   Array files = release["downloads"];

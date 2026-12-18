@@ -161,8 +161,17 @@ static List _convert_homogeneous_row(
   List slot = c.initializer_slot(native_target, selected.path);
   List condition = _condition_and(
     row_condition, selected.excess ? selected.applicable : NULL);
-  List converted = !selected.type ? value
-    : _convert_alternative(
+  if (!selected.type) return original;
+  // C needs braces for an array row. Guard the elements inside it so
+  // deferred initialization can walk the same subobjects.
+  List converted;
+  if (condition && value ~= %(expr ? (composite ?payload)) &&
+      c.sym.resolve_key(selected.type).is_array())
+    converted = _convert_composite(
+      c, payload.cdr(), selected.type.canonicalize(), slot, condition,
+      native_used);
+  else
+    converted = _convert_alternative(
       c, value, selected.type, condition, slot, native_used);
   return _replace_value(original, converted);
 }

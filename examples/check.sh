@@ -226,7 +226,7 @@ done <"$manifest"
 if ((${#work[@]})); then
   printf '%s\n' "${work[@]}" | \
     xargs -P "${BUILD_JOBS:-1}" -n 1 \
-      "$example_dir/check.sh" "$mode" --one || true
+      "$example_dir/check.sh" "$mode" --one
 fi
 
 for name in ${work[@]+"${work[@]}"}; do
