@@ -18,7 +18,8 @@ meta static List show_fields(List receiver, TypeInfo type) {
   foreach (List field in type.assoc(<fields>)) {
     String name = field.car();
     List label = $!String{ $name };
-    lines.push($!Stmt{ printf("%s = %s\n", $label, (Var) $receiver.$name); });
+    List value = $!Expr{ (Var) $receiver.$name };
+    lines.push($!Stmt{ printf("%s = %s\n", $label, $value); });
   }
   return $!Stmt{ { @(lines.list_free()) } };
 }

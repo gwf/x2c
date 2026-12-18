@@ -1,14 +1,15 @@
 // Optional check against a local build with X2C_TRY_DIR.
+// Append --webkit to use a Memory64-capable Playwright WebKit build.
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { chromium } from "playwright";
+import { chromium, webkit } from "playwright";
 
 const examples = new URL("../../examples/", import.meta.url);
 const read = path => readFileSync(new URL(path, examples), "utf8");
 const expected = new Map(read("manifest.txt").split("\n")
   .map(line => line.split("|")).map(row => [row[0], row[4]]));
-const browser = await chromium.launch();
+const browser = await (process.argv[3] === "--webkit" ? webkit : chromium).launch();
 try {
   const page = await browser.newPage();
   const requests = [];
@@ -42,7 +43,13 @@ try {
   assert.ok(requests.some(url => url.endsWith("/try/interfaces.gz")));
   await action("compile", /^Ready to run.*Reused C/);
   await action("run", /^Exit 0.*Reused executable/);
-  assert.equal(await output.textContent(), read(expected.get("magic/fields")));
+  const fields = read(expected.get("magic/fields"));
+  assert.equal(await output.textContent(), fields);
+  // Exercise the suggested edit with a fresh meta helper, including on WebKit.
+  await source.fill(initial.replace("int gusts;", "int wind;"));
+  await action("all", /^Exit 0.*Built helper/);
+  assert.equal(await output.textContent(), fields.replace("gusts", "wind"));
+  await source.fill(initial);
   for (const [path, id] of items) {
     if (id === "lisp") continue;
     await sample.selectOption(path);
