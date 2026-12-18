@@ -184,10 +184,17 @@ try {
     // One UI worker must see declaration changes and removals, even when
     // the new text has the same length. Compare the restored unit below.
     const edited = await source.inputValue();
-    for (const name of ["first", "other"]) {
+    // Translate and the edited Run used the first two translations.
+    // Compare both outputs on the last use and after replacement at 33.
+    let other;
+    for (let use = 3; use <= 32; ++use) {
+      const name = use % 2 ? "first" : "other";
       await source.fill(edited.replace("int main", `int ${name}(void) { return 1; }\nint main`));
       await action("go", /^Generated C.*Reused helper/);
-      const [, header] = await generated();
+      const files = await generated();
+      if (use === 4) other = files;
+      if (use === 32) assert.deepEqual(files, other);
+      const [, header] = files;
       assert.ok(header.includes(name + "(void)"));
       assert.ok(!header.includes((name === "first" ? "other" : "first") + "(void)"));
     }
