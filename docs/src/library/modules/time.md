@@ -52,7 +52,9 @@ Include it with `#include "time.x"`.
 `String DateTime.str(DateTime d)`
 
 Returns `d` as an RFC 3339 timestamp with its offset, or `Z` for UTC,
-as in `2026-10-28T10:05:09-04:00`.
+as in `2026-10-28T10:05:09-04:00`. For historical offsets that include
+seconds, writes the same instant in UTC because RFC 3339 only permits
+whole minutes in an offset.
 
 Source: `lib/time.x`
 

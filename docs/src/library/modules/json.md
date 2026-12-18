@@ -149,7 +149,7 @@ As in Python and JavaScript decoding, each maximal ill-formed UTF-8
 subsequence in a string becomes U+FFFD.
 
 **Raises:** `<bad-types>` for a value or name JSON cannot hold, `<bad-arg>`
-for a `String` and a `Symbol` name with the same spelling,
+for two names with the same spelling after UTF-8 replacement,
 `<conv-range>` for NaN or an infinity, `<alloc-fail>` if the C numeric
 locale cannot be created, or `<size-limit>` for nesting
 deeper than 512 levels or than the stack allows.
