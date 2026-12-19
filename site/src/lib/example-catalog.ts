@@ -11,9 +11,10 @@ const read = (path: string) =>
   readFileSync(join(import.meta.env.X2C_REPOSITORY_ROOT, path), "utf8");
 
 // The manifest names each example's expected stdout relative to examples/.
-const expected = new Map(read("examples/manifest.txt").split("\n")
+const manifest = read("examples/manifest.txt").split("\n")
   .filter((line) => line && !line.startsWith("#"))
-  .map((line) => line.split("|"))
+  .map((line) => line.split("|"));
+const expected = new Map(manifest
   .filter((row) => row[4] && row[4] !== "-")
   .map((row) => [`examples/${row[0]}.x`, `examples/${row[4]}`]));
 const outputFor = (path: string, fallback?: string) => {
@@ -103,6 +104,14 @@ export const uiPrograms = uiNames.map(name => {
   return {path, id:`x2cui/${name}`, source:article?.source ?? read(path),
     link:article ? `${import.meta.env.BASE_URL}examples/${exampleRoute(article)}` : ""};
 });
+
+// Preserve the order of the standalone CBN programs in the examples manifest.
+export const cbnPrograms = uiNames.length ? manifest
+  .filter(([name]) => name.startsWith("cbn/"))
+  .map(([name]) => {
+    const path = `examples/${name}.x`;
+    return {path, source:read(path)};
+  }) : [];
 
 // Console examples use one translation unit with no input files or threads.
 export const editable = (entry: typeof exampleEntries[number]) =>

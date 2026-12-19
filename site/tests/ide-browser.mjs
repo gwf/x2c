@@ -50,10 +50,9 @@ try {
     await page.waitForFunction(i => runs[i]?.exit !== undefined, index);
     assert.deepEqual(await page.evaluate(i => runs[i], index), {text:expected, exit:0});
   }
-  const nature = await page.locator("#canvas").evaluate(c =>
-    JSON.parse(c.dataset.programs).filter((path, i) => i % 2 === 0 && path.startsWith("examples/cbn/")).length);
-  const graphics = nature > 0;
-  const foreach = 136 + (graphics ? (nature + 1) * 34 : 0);
+  const graphics = await page.locator("#canvas").evaluate(c =>
+    JSON.parse(c.dataset.programs).some(path => path.startsWith("examples/cbn/")));
+  const foreach = graphics ? 170 : 136;
   if (graphics) {
     const app = page.locator('iframe[title="Program output"]');
     const canvas = page.frameLocator('iframe[title="Program output"]').locator("canvas");
@@ -88,6 +87,7 @@ try {
     await play();
     await canvas.waitFor();
     assert.equal(await page.evaluate(() => builds.at(-1)), "examples/cbn/lorenz.x");
+    await click(75, 99); // Fold Beauty of Nature before choosing console files.
     await click(130, foreach); // foreach.x
     await app.waitFor({state:"detached"});
     console.log("Graphical demos, expand, failed build, reuse, Stop and switch passed");

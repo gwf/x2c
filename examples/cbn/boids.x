@@ -192,6 +192,8 @@ int main(void) {
             "n", count, 4, MAX_BIRDS, step: 4, label: "Birds", width: 120))
             reset = true;
           ui.checkbox("Trails", scene.trails);
+          Pool.open();
+          defer Pool.close();
           ui.text(%"Step $(scene.flock.step)");
         }
         ui.row (width: fill, gap: 6, pad: 4) {

@@ -217,6 +217,8 @@ int main(void) {
       int errors = 0;
       for (int i = 0; i < COUNT; i++)
         if (net.recall[i] != 2 * pixel(letter, i) - 1) errors++;
+      Pool.open();
+      defer Pool.close();
       ui.textf("Updates %d    Different pixels %d", t, errors);
     }
   }

@@ -160,6 +160,8 @@ int main(void) {
             label: "Steps / frame");
         }
         if (ui.checkbox("Show walkers", show)) recolor = true;
+        Pool.open();
+        defer Pool.close();
         ui.text(%"Deposits $(world.deposits)");
       }
       cui_vec2 screen = ui.viewport_size();

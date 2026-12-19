@@ -186,6 +186,8 @@ int main(void) {
         ui.request_wakeup(due - ui.time());
       }
       if (options && last) {
+        Pool.open();
+        defer Pool.close();
         List names = %("All C" "Tit for tat" "Random" "Pavlov" "All D");
         ui.text("Last contest: players and mean score");
         ui.row (width: fill, wrap: true, gap: 2) {

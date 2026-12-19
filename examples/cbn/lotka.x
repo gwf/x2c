@@ -1,3 +1,6 @@
+/* Copyright (c) 1995 Gary W. Flake -- Permission granted for any use
+   provided that this comment remains unaltered. No warranty is given */
+
 // Lotka-Volterra. Gary William Flake, The Computational Beauty of Nature.
 // https://github.com/gwf/CBofN/blob/master/src/lotka.c
 import "x2cui" with App, Ui, Vec2s;

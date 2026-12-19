@@ -138,6 +138,8 @@ int main(void) {
       for (int i = 0; i < SIDE; i++)
         if (rows[i] != 1 || cols[i] != 1) valid = false;
       ui.canvas("matrix", fill, fill, paint, &net, sizeof net);
+      Pool.open();
+      defer Pool.close();
       ui.textf("Step %d    Cost %d    %s", t, total,
         valid ? "One per row and column" : "Unassigned or conflicting");
     }

@@ -188,6 +188,8 @@ int main(void) {
           if (ui.select("pattern", names, index, width: fill)) reset = true;
           if (ui.checkbox("Wrap", wrap)) reset = true;
         }
+        Pool.open();
+        defer Pool.close();
         ui.text(%"Generation $generation");
       }
       cui_vec2 screen = ui.viewport_size();
