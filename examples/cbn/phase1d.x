@@ -91,27 +91,23 @@ int main(void) {
           settings, size: lg, selected: options, tooltip: "Settings"))
           options = !options;
       }
-      if (options) ui.column (width: fill, pad: 4, gap: 4) {
-        ui.row (width: fill, gap: 6) {
-          ui.number(
-            "r", orbit.r, 0, 1, step: 0.01, decimals: 3, label: "Rate",
-            width: fill);
-          ui.number(
-            "start", orbit.start, 0, 0.9, step: 0.01, decimals: 6,
-            label: "Start", width: fill);
-        }
-        ui.row (width: fill, gap: 6) {
-          ui.number(
-            "count", orbit.count, 1, 60, label: "Points", width: fill);
-          ui.number(
-            "skip", orbit.skip, 0, 2000, label: "Skip", width: fill);
-        }
+      if (options) ui.row (width: fill, pad: 4, gap: 6, wrap: true) {
+        ui.number(
+          "r", orbit.r, 0, 1, step: 0.01, decimals: 3, label: "Rate",
+          width: 148);
+        ui.number(
+          "start", orbit.start, 0, 0.9, step: 0.01, decimals: 6,
+          label: "Start", width: 148);
+        ui.number(
+          "count", orbit.count, 1, 60, label: "Points", width: 148);
+        ui.number(
+          "skip", orbit.skip, 0, 2000, label: "Skip", width: 148);
         if (orbit.map.kind >= 2) ui.number(
           "aux", orbit.map.aux, 0.1, 50, step: 0.1, decimals: 1, label: "Aux",
-          width: fill);
+          width: 148);
         ui.number(
           "dx", orbit.dx, 0, 0.1, step: 0.001, decimals: 5,
-          label: "Second orbit offset", width: fill);
+          label: "Orbit offset", width: 148);
       }
       ui.canvas("plot", fill, fill, paint, &orbit, sizeof orbit);
       ui.textf("Steps %d    Rate %.3f", (int)orbit.count, orbit.r);

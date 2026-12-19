@@ -100,23 +100,19 @@ int main(void) {
           settings, size: lg, selected: options, tooltip: "Settings"))
           options = !options;
       }
-      if (options) ui.column (width: fill, pad: 4, gap: 4) {
-        ui.row (width: fill, gap: 6) {
-          if (ui.number(
-            "a", p.a, 1, 2, decimals: 2, step: 0.05,
-            label: "Growth", width: fill)) changed = true;
-          if (ui.number(
-            "b", p.b, 1, 2, decimals: 2, step: 0.05,
-            label: "Feeding", width: fill)) changed = true;
-        }
-        ui.row (width: fill, gap: 6) {
-          if (ui.number(
-            "c", p.c, 0.25, 1, decimals: 2, step: 0.05,
-            label: "Nutrition", width: fill)) changed = true;
-          if (ui.number(
-            "d", p.d, 1, 2, decimals: 2, step: 0.05,
-            label: "Death", width: fill)) changed = true;
-        }
+      if (options) ui.row (width: fill, pad: 4, gap: 6, wrap: true) {
+        if (ui.number(
+          "a", p.a, 1, 2, decimals: 2, step: 0.05,
+          label: "Growth", width: 148)) changed = true;
+        if (ui.number(
+          "b", p.b, 1, 2, decimals: 2, step: 0.05,
+          label: "Feeding", width: 148)) changed = true;
+        if (ui.number(
+          "c", p.c, 0.25, 1, decimals: 2, step: 0.05,
+          label: "Nutrition", width: 148)) changed = true;
+        if (ui.number(
+          "d", p.d, 1, 2, decimals: 2, step: 0.05,
+          label: "Death", width: 148)) changed = true;
       }
       if (changed) {
         trace.count = span ? POINTS : 250;

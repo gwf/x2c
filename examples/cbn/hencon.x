@@ -1,6 +1,6 @@
 // Controlling chaos. Gary William Flake, The Computational Beauty of Nature.
 // https://github.com/gwf/CBofN/blob/master/src/hencon.c
-import "x2cui" with App, Ui, Vec2s;
+import "x2cui" with App, Ui;
 #include <math.h>
 
 enum { SKIP = 100, POINTS = 300 };
@@ -63,19 +63,19 @@ static void paint(cui_ctx *ctx, cui_rect box, void *data) {
   ui.draw_line(
     (cui_vec2){cursor, top}, (cui_vec2){cursor, top + height}, 1,
     (cui_color){168, 183, 210, 255});
-  static Vec2s path = Vec2s.of([]);
   for (int k = 0; k < 2; k++) {
     cui_color ink = k ? (cui_color){255, 200, 85, 255}
                       : (cui_color){54, 202, 236, 255};
-    path.clear();
+    cui_vec2 last = {0};
     for (int i = 0; i < POINTS; i++) {
       Sample s = trace.series[i];
       double y = k ? 0.84 - 0.15 * s.p / c.limit : 0.33 - 0.18 * s.x;
       cui_vec2 point = {left + dx * i, top + height * y};
+      // Near-vertical reversals need independent segments on small screens.
+      if (i) ui.draw_line(last, point, k ? 1.5 : fmin(dx * 0.6, 1.5), ink);
       if (i == trace.cursor) ui.draw_circle(point, 4, ink);
-      path.push(point);
+      last = point;
     }
-    ui.draw_polyline(path, 1.5, ink, false);
   }
 }
 
@@ -107,23 +107,19 @@ int main(void) {
           settings, size: lg, selected: options, tooltip: "Settings"))
           options = !options;
       }
-      if (options) ui.column (width: fill, pad: 4, gap: 4) {
-        ui.row (width: fill, gap: 6) {
-          if (ui.number(
-            "on", c.on, 0, c.off, step: 5, label: "On", width: fill))
-            changed = true;
-          if (ui.number(
-            "off", c.off, c.on, c.again, step: 5, label: "Off", width: fill))
-            changed = true;
-        }
-        ui.row (width: fill, gap: 6) {
-          if (ui.number(
-            "again", c.again, c.off, POINTS, step: 5, label: "On again",
-            width: fill)) changed = true;
-          if (ui.number(
-            "limit", c.limit, 0.01, 0.4, step: 0.01, decimals: 2,
-            label: "Limit", width: fill)) changed = true;
-        }
+      if (options) ui.row (width: fill, pad: 4, gap: 6, wrap: true) {
+        if (ui.number(
+          "on", c.on, 0, c.off, step: 5, label: "On", width: 148))
+          changed = true;
+        if (ui.number(
+          "off", c.off, c.on, c.again, step: 5, label: "Off", width: 148))
+          changed = true;
+        if (ui.number(
+          "again", c.again, c.off, POINTS, step: 5, label: "On again",
+          width: 148)) changed = true;
+        if (ui.number(
+          "limit", c.limit, 0.01, 0.4, step: 0.01, decimals: 2,
+          label: "Limit", width: 148)) changed = true;
       }
       if (changed) {
         trace.control = c;

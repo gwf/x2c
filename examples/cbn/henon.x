@@ -73,17 +73,15 @@ int main(void) {
           settings, size: lg, selected: options, tooltip: "Settings"))
           options = !options;
       }
-      if (options) ui.column (width: fill, pad: 4, gap: 4) {
-        ui.row (width: fill, gap: 6) {
-          if (ui.number(
-            "a", map.a, 1.1, 1.4, decimals: 2, step: 0.01,
-            label: "A", width: fill)) changed = true;
-          if (ui.number(
-            "b", map.b, 0.1, 0.3, decimals: 2, step: 0.01,
-            label: "B", width: fill)) changed = true;
-        }
+      if (options) ui.row (width: fill, pad: 4, gap: 6, wrap: true) {
         if (ui.number(
-          "delay", map.delay, 1, HISTORY, label: "Delay", width: fill))
+          "a", map.a, 1.1, 1.4, decimals: 2, step: 0.01,
+          label: "A", width: 148)) changed = true;
+        if (ui.number(
+          "b", map.b, 0.1, 0.3, decimals: 2, step: 0.01,
+          label: "B", width: 148)) changed = true;
+        if (ui.number(
+          "delay", map.delay, 1, HISTORY, label: "Delay", width: 148))
           changed = true;
       }
 
