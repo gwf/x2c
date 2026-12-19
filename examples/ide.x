@@ -181,6 +181,7 @@ static void result_pane(Ui ui) {
     if (live) {
       ui.row (width: fill, align: center) {
         ui.box (width: fill) ui.text("OUTPUT", size: 11, color: text_secondary);
+        if (ui.button("Host", size: sm)) ide_host();
         if (ui.button(expanded ? "Split" : "Expand", size: sm, variant: ghost))
           expanded = !expanded;
       }

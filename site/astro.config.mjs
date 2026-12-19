@@ -79,6 +79,9 @@ export default defineConfig({
           "-f", "../../examples/ide/build.mk", "ide", "PUBLIC=" + fileURLToPath(dir)],
           { cwd: new URL("../", import.meta.url), stdio: "inherit" });
 
+        execFileSync(process.execPath, ["site/scripts/ide-apps.mjs", fileURLToPath(target)],
+          { cwd: new URL("../", import.meta.url), stdio: "inherit" });
+
         // Keep the LLVM module below the staging Git blob upload limit.
         const bundle = new URL("clang/bundle.js", target);
         const loader = readFileSync(bundle, "utf8");
