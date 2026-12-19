@@ -3,10 +3,16 @@ import { uiPrograms } from "../lib/example-catalog";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import hp from "../../../examples/cbn/hp.x?raw";
 import lorenz from "../../../examples/cbn/lorenz.x?raw";
+import mandel from "../../../examples/cbn/mandel.x?raw";
+import lsys from "../../../examples/cbn/lsys.x?raw";
+import boids from "../../../examples/cbn/boids.x?raw";
 
 const graphics = uiPrograms.length ? [
   {path:"examples/cbn/hp.x", source:hp},
   {path:"examples/cbn/lorenz.x", source:lorenz},
+  {path:"examples/cbn/mandel.x", source:mandel},
+  {path:"examples/cbn/lsys.x", source:lsys},
+  {path:"examples/cbn/boids.x", source:boids},
   ...uiPrograms
 ] : [];
 ---

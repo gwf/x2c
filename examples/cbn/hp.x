@@ -2,54 +2,65 @@
 // https://github.com/gwf/CBofN/blob/master/src/hp.c
 import "x2cui" with App, Ui;
 #include <stdbool.h>
+#include <math.h>
 
-enum { WIDTH = 320, HEIGHT = 200, CELLS = WIDTH * HEIGHT, ILL = 99 };
+enum { CAPACITY = 240000, ILL = 99 };
 typedef struct { double g, k1, k2; } Rule;
-typedef struct { unsigned char cells[CELLS]; } World;
+typedef struct { int infected, ill, sum; } Neighbors;
+typedef struct {
+  int width, height;
+  unsigned char *cells, *next;
+} World;
 
 // Try returning 1 instead of 0 when an ill cell recovers.
-static int Rule.next(Rule rule, int cell, int infected, int ill, int sum) {
+static int Rule.next(Rule rule, int cell, Neighbors n) {
   if (cell == ILL) return 0;
   int value = cell == 0
-    ? (int)(infected / rule.k1) + (int)(ill / rule.k2)
-    : (cell + sum) / (infected + 1) + rule.g;
+    ? (int)(n.infected / rule.k1) + (int)(n.ill / rule.k2)
+    : (cell + n.sum) / (n.infected + 1) + rule.g;
   return value < ILL ? value : ILL;
+}
+
+static inline void Neighbors.add(Neighbors &n, int cell) {
+  n.sum += cell;
+  n.ill += cell == ILL;
+  n.infected += cell > 0 && cell < ILL;
 }
 
 // All eight neighbors wrap around the edges. Read only the old generation.
 static void World.step(World &world, Rule rule) {
-  World next;
-  for (int y = 0; y < HEIGHT; y++) {
-    for (int x = 0; x < WIDTH; x++) {
-      int infected = 0, ill = 0, sum = 0;
-      for (int dy = -1; dy <= 1; dy++) {
-        int row = (y + dy + HEIGHT) % HEIGHT;
-        for (int dx = -1; dx <= 1; dx++) {
-          if (dx == 0 && dy == 0) continue;
-          int col = (x + dx + WIDTH) % WIDTH;
-          int cell = world.cells[row * WIDTH + col];
-          sum += cell;
-          if (cell == ILL) ill++;
-          else if (cell > 0) infected++;
-        }
-      }
-      int i = y * WIDTH + x;
-      next.cells[i] = rule.next(world.cells[i], infected, ill, sum);
+  int w = world.width, h = world.height;
+  for (int y = 0; y < h; y++) {
+    unsigned char *above = world.cells + (y ? y - 1 : h - 1) * w;
+    unsigned char *row = world.cells + y * w;
+    unsigned char *below = world.cells + (y + 1 < h ? y + 1 : 0) * w;
+    for (int x = 0; x < w; x++) {
+      int left = x ? x - 1 : w - 1, right = x + 1 < w ? x + 1 : 0;
+      Neighbors n = {0};
+      n.add(above[left]); n.add(above[x]); n.add(above[right]);
+      n.add(row[left]);                    n.add(row[right]);
+      n.add(below[left]); n.add(below[x]); n.add(below[right]);
+      world.next[y * w + x] = rule.next(row[x], n);
     }
   }
-  world = next;
+  unsigned char *old = world.cells;
+  world.cells = world.next;
+  world.next = old;
 }
 
 // Use the same initial conditions to compare different rules.
-static void World.seed(World &world) {
+static void World.seed(World &world, int width, int height) {
+  world.width = width;
+  world.height = height;
   unsigned seed = 73;
-  for (int i = 0; i < CELLS; i++) {
+  for (int i = 0; i < world.width * world.height; i++) {
     seed = 1664525 * seed + 1013904223;
     world.cells[i] = (seed >> 8) % ILL;
   }
 }
 
-static void paint(const World &world, bool violet, cui_color *pixels) {
+static void paint(
+  const World &world, bool violet, bool rotate, cui_color *pixels) {
   cui_color colors[ILL + 1];
   for (int i = 0; i <= ILL; i++) {
     float t = i / (float)ILL;
@@ -59,66 +70,91 @@ static void paint(const World &world, bool violet, cui_color *pixels) {
           10 + 237 * t * t * t, 24 + 201 * t, 38 + 632 * t * (1 - t), 255
         };
   }
-  for (int i = 0; i < CELLS; i++) pixels[i] = colors[world.cells[i]];
+  int w = world.width, h = world.height;
+  for (int y = 0; y < h; y++)
+    for (int x = 0; x < w; x++) {
+      int i = y * w + x;
+      pixels[rotate ? x * h + h - 1 - y : i] = colors[world.cells[i]];
+    }
 }
 
 int main(void) {
   App app = auto App.open(
-    title: "Hodgepodge machine", width: 760, height: 600);
+    title: "Hodgepodge machine", min_width: 320, min_height: 240);
   Ui ui = app.ui();
+  ui.set_theme(CUI_THEME_DARK);
   Rule rule = {34, 2, 3};
-  static World world;
-  static cui_color pixels[CELLS];
+  static unsigned char cells[CAPACITY], next[CAPACITY];
+  World world = {.cells = cells, .next = next};
+  static cui_color pixels[CAPACITY];
   cui_image_view view = {0};
   cui_texture image = 0;
-  bool running = true, violet = false;
+  bool running = true, violet = false, show_options = false, rotated = false;
   int generation = 0;
   double due = 0;
 
   while (app.frame()) {
-    bool step, restart, recolor;
-    ui.column (width: fill, height: fill, pad: 12, gap: 10) {
-      ui.row (gap: 8, width: fill, wrap: true, align: center) {
-        if (ui.button(running ? "Pause" : "Play", variant: primary))
+    bool step, reset, recolor;
+    ui.column (width: fill, height: fill) {
+      ui.row (width: fill, pad_y: 4, gap: 1, align: center, wrap: true) {
+        if (ui.button(
+          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
           running = !running;
-        step = ui.button("Step");
+        step = ui.button("Step", size: lg);
         if (step) running = false;
-        restart = ui.button("Restart") || !image;
-        recolor = ui.button("Palette");
-        if (ui.button("Fit")) view = (cui_image_view){0};
+        reset = ui.button("Reset", size: lg) || !image;
+        recolor = ui.icon_button(palette, size: lg, tooltip: "Palette");
+        if (ui.icon_button(
+          settings, size: lg, selected: show_options, tooltip: "Settings"))
+          show_options = !show_options;
       }
-      ui.row (gap: 10, width: fill, wrap: true, align: center) {
-        ui.number("g", rule.g, 0, 99, label: "Growth (g)", width: 112);
-        ui.number(
-          "k1", rule.k1, 0.5, 10, label: "Infected (k1)", width: 112,
-          step: 0.1, decimals: 1);
-        ui.number(
-          "k2", rule.k2, 0.5, 10, label: "Ill (k2)", width: 112,
-          step: 0.1, decimals: 1);
+      if (show_options) {
+        ui.row (width: fill, pad: 4, gap: 4) {
+          ui.number("g", rule.g, 0, 99, label: "Growth", width: fill);
+          ui.number(
+            "k1", rule.k1, 0.5, 10, label: "Infected", width: fill,
+            step: 0.1, decimals: 1);
+          ui.number(
+            "k2", rule.k2, 0.5, 10, label: "Ill", width: fill,
+            step: 0.1, decimals: 1);
+        }
+        ui.text(%"Generation $generation");
       }
-      // One snapshot of the controls and at most one generation per frame.
+
+      // Size the world once per run. Rotating a phone only turns the image.
+      cui_vec2 screen = ui.viewport_size();
+      double w = fmax(1, screen.x), h = fmax(1, screen.y - 52);
       bool advance = step || (running && ui.time() >= due);
-      if (restart) {
-        world.seed();
+      if (reset) {
+        double scale = sqrt(CAPACITY / (w * h));
+        world.seed(w * scale, h * scale);
         generation = 0;
       }
       else if (advance) {
         world.step(rule);
         generation++;
       }
-      if (restart || advance) due = ui.time() + 1.0 / 60;
+      if (reset || advance) due = fmax(due + 1.0 / 60, ui.time());
       if (recolor) violet = !violet;
-      if (restart || advance || recolor) {
-        paint(world, violet, pixels);
-        if (!image) image = ui.image_create(WIDTH, HEIGHT, pixels);
-        else cui_image_update(ui, image, 0, 0, WIDTH, HEIGHT, pixels, 0);
+      bool rotate = (w < h) != (world.width < world.height);
+      if (reset || rotate != rotated) {
+        rotated = rotate;
+        view = (cui_image_view){0};
+        if (image) ui.image_destroy(image);
+        image = 0;
+      }
+      int cols = rotate ? world.height : world.width;
+      int rows = rotate ? world.width : world.height;
+      if (!image || advance || recolor) {
+        paint(world, violet, rotate, pixels);
+        if (!image) image = ui.image_create(cols, rows, pixels);
+        else cui_image_update(ui, image, 0, 0, cols, rows, pixels, 0);
       }
       ui.image_viewer(
-        "world", image, WIDTH, HEIGHT, view, width: fill, height: fill,
-        no_toolbar: true);
-      ui.text(%"Generation $generation    Drag to pan, scroll to zoom.");
+        "world", image, cols, rows, view, width: fill, height: fill,
+        no_toolbar: !show_options);
     }
-    if (running) ui.request_wakeup(due - ui.time());
+    if (running) ui.request_redraw();
   }
   if (image) ui.image_destroy(image);
   return 0;

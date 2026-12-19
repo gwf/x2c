@@ -54,7 +54,8 @@ typedef struct {
   Trace *trace;
   double yaw, pitch;
   float zoom;
-  bool delay;
+  int plane;
+  bool dragging;
 } Camera;
 
 static void paint(cui_ctx *ctx, cui_rect area, void *data) {
@@ -63,32 +64,53 @@ static void paint(cui_ctx *ctx, cui_rect area, void *data) {
   Trace *trace = camera.trace;
   double cy = cos(camera.yaw), sy = sin(camera.yaw);
   double cp = cos(camera.pitch), sp = sin(camera.pitch);
-  double scale = 0.47 * fmin(area.w, area.h) * camera.zoom / trace.radius;
-  double mid_x = area.x + area.w / 2, mid_y = area.y + area.h / 2;
   ui.draw_rect(area, (cui_corners){0}, (cui_color){9, 20, 30, 255});
 
-  // Draw eight segments at a time, sharing the endpoint between runs.
-  static Vec2s line = Vec2s.of([]);
-  line.clear();
+  // Fit the projected trace. Only the free 3D view turns with the screen.
+  static Vec3 points[POINTS + 1];
+  double left = 0, right = 0, top = 0, bottom = 0;
   for (int i = DELAY; i <= DELAY + POINTS; i++) {
     Vec3 p = trace.path[i];
     double z = p.z - trace.center_z;
     double depth = p.x * sy + p.y * cy;
     double x = p.x * cy - p.y * sy, y = z * cp - depth * sp;
     double light = 0.5 + 0.5 * (depth * cp + z * sp) / trace.radius;
-    double t = (i - DELAY) / (double)POINTS;
-    if (camera.delay) {
+    if (camera.plane == 4) {
       x = p.x;
       y = trace.path[i - DELAY].x;
-      light = t;
+      light = (i - DELAY) / (double)POINTS;
     }
-    cui_vec2 at = {mid_x + x * scale, mid_y - y * scale};
+    else if (camera.plane == 0 && area.h > area.w) {
+      double tmp = x;
+      x = -y;
+      y = tmp;
+    }
+    points[i - DELAY] = Vec3.new(x, y, light);
+    left = fmin(left, x);
+    right = fmax(right, x);
+    top = fmax(top, y);
+    bottom = fmin(bottom, y);
+  }
+  double scale = 0.94 * camera.zoom * fmin(
+    area.w / fmax(1e-9, right - left), area.h / fmax(1e-9, top - bottom));
+  double cx = area.x + (area.w - (left + right) * scale) / 2;
+  double cy_screen = area.y + (area.h + (top + bottom) * scale) / 2;
+
+  // Share the endpoint between successive polylines.
+  static Vec2s line = Vec2s.of([]);
+  line.clear();
+  // Show a lighter preview while dragging. Restore every point on release.
+  int stride = camera.dragging ? 4 : 1;
+  for (int i = 0; i <= POINTS; i += stride) {
+    Vec3 p = points[i];
+    cui_vec2 at = {cx + p.x * scale, cy_screen - p.y * scale};
     line.push(at);
-    if (line.len() == 9 || i == DELAY + POINTS) {
+    if (line.len() == 17 || i == POINTS) {
+      double t = i / (double)POINTS, light = p.z;
       cui_color color = {
         39 + 202 * t * t, 146 + 93 * light, 244 - 147 * t, 110 + 143 * light
       };
-      ui.draw_polyline(line, 0.85 + 1.35 * light, color, false);
+      ui.draw_polyline(line, 0.7 + 1.1 * light, color, false);
       line.clear();
       line.push(at);
     }
@@ -96,27 +118,38 @@ static void paint(cui_ctx *ctx, cui_rect area, void *data) {
 }
 
 int main(void) {
-  App app = auto App.open(title: "Lorenz attractor", width: 760, height: 600);
+  App app = auto App.open(
+    title: "Lorenz attractor", min_width: 320, min_height: 240);
   Ui ui = app.ui();
+  ui.set_theme(CUI_THEME_DARK);
   Lorenz flow = {5, 15, 1, 0.02};
   static Trace trace;
   draw(trace, flow);
-  Camera home = {&trace, -0.37, 0.215, 1, false};
-  Camera view = home;
   double quarter = acos(0);
-  bool dragging = false;
+  Camera home = {&trace, -0.37, 0.215, 1, 0}, view = home;
+  bool options = false;
   cui_vec2 last = {0};
 
   while (app.frame()) {
-    ui.column (width: fill, height: fill, pad: 12, gap: 10) {
-      ui.row (gap: 8, width: fill, wrap: true, align: center) {
-        if (ui.button("3D", variant: primary)) view = home;
-        if (ui.button("XY")) view = (Camera){&trace, 0, -quarter, 1, false};
-        if (ui.button("XZ")) view = (Camera){&trace, 0, 0, 1, false};
-        if (ui.button("YZ")) view = (Camera){&trace, -quarter, 0, 1, false};
-        if (ui.button("Delay")) view = (Camera){&trace, 0, 0, 1, true};
+    ui.column (width: fill, height: fill) {
+      ui.row (width: fill, pad: 4, gap: 2, align: center, wrap: true) {
+        if (ui.select(
+          "view", %("3D" "XY" "XZ" "YZ" "Delay"), view.plane, width: 96)) {
+          view.zoom = 1;
+          view.yaw = view.plane == 3 ? -quarter : 0;
+          view.pitch = view.plane == 1 ? -quarter : 0;
+          if (!view.plane) view = home;
+        }
+        if (ui.button("Reset", size: lg)) view = home;
+        if (ui.icon_button(minus, size: lg, tooltip: "Zoom out"))
+          view.zoom = fmax(0.5, view.zoom / 1.25);
+        if (ui.icon_button(plus, size: lg, tooltip: "Zoom in"))
+          view.zoom = fmin(3, view.zoom * 1.25);
+        if (ui.icon_button(
+          settings, size: lg, selected: options, tooltip: "Settings"))
+          options = !options;
       }
-      ui.row (gap: 16, width: fill, align: center) {
+      if (options) ui.row (width: fill, pad: 6, gap: 12, align: center) {
         if (ui.number(
           "b", flow.b, 14, 32, step: 0.5, decimals: 1,
           label: "Parameter b", width: 124))
@@ -126,15 +159,19 @@ int main(void) {
       }
       cui_canvas_result hit = ui.canvas(
         "orbit", fill, fill, paint, &view, sizeof view);
-      if (hit.pressed && dragging && !view.delay) {
-        view.yaw += (hit.mouse.x - last.x) * 0.01;
-        view.pitch += (hit.mouse.y - last.y) * 0.01;
+      bool dragging = hit.pressed && view.plane != 4;
+      if (dragging && view.dragging) {
+        double dx = hit.mouse.x - last.x, dy = hit.mouse.y - last.y;
+        bool tall = hit.rect.h > hit.rect.w;
+        if (dx || dy) view.plane = 0;
+        view.yaw += (tall ? -dy : dx) * 0.01;
+        view.pitch += (tall ? dx : dy) * 0.01;
         ui.request_redraw();
       }
-      dragging = hit.pressed;
+      if (view.dragging != dragging) ui.request_redraw();
+      view.dragging = dragging;
       last = hit.mouse;
-      if (view.delay) ui.text(%"x(t) against x(t - $DELAY steps)");
-      else ui.text("Drag to rotate. Select 3D to reset.");
+      if (view.plane == 4) ui.text(%"x(t) against x(t - $DELAY steps)");
     }
   }
   return 0;

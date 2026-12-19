@@ -106,6 +106,9 @@ apps/task-gateway|showcase|run||expected/apps-task-gateway.stdout|Serve queued j
 apps/notes/notes|optional|none||-|SQLite-backed notes server; make -C examples/apps/notes check.
 cbn/hp|optional|none||-|Explore the hodgepodge machine with x2cui.
 cbn/lorenz|optional|none||-|Rotate a Lorenz trajectory with x2cui.
+cbn/mandel|optional|none||-|Explore the Mandelbrot set with x2cui.
+cbn/lsys|optional|none||-|Edit L-system rules and draw their paths with x2cui.
+cbn/boids|optional|none||-|Change the four steering rules of a flock with x2cui.
 
 love/two-kinds|showcase|run||expected/love-two-kinds.stdout|Gallery: canonical values versus objects with identity.
 love/collections|showcase|run||expected/love-collections.stdout|Gallery: shared List tails, growable Arrays, and keyed Map lookup.
