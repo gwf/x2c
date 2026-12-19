@@ -82,20 +82,25 @@ The edited source stays in the page until a build is requested. A request
 during compiler loading skips the extra collection. A request during
 collection waits for it. Clang preparation still starts on Compile or Run.
 
-For a single x2cui example, [the controller](editor.js) keeps the x2c
-worker across edits when the helper was reused. The only mutable source
-is the editor input. The private browser compiler drops its collection
-entry and source hash after emission, keeping the SDK declarations. The
-editor consumes only C and H. SDK packaging still writes interfaces.
-Each translation gets a fresh helper instance. A failed translation,
-helper rebuild, example change, Reset, Stop or Run All discards that
-worker. After 32 successful translations the worker replaces the compiler
-instance to release retained collection storage. It keeps the compiled
-Wasm module. Other examples use a fresh x2c worker per translation.
+The [site editor](editor.js) keeps the translator across edits to a
+single console example without a project helper. For x2cui it keeps
+the translator when x2c reuses the helper. The private browser compiler
+drops the edited file's collection entry and source hash after emission.
+It keeps SDK declarations. SDK packaging still writes interfaces.
 
-The [program worker](execute.mjs) can start preparing Clang alongside
-UI translation on Run or Compile. It stays idle while the application
-runs in its frame, so an edit can close the frame and keep Clang ready.
+A console helper can depend on the edited file. The editor restores its
+manifest in a fresh filesystem and x2c checks the dependencies again.
+Each translation gets a fresh helper instance. A failed translation,
+helper rebuild, example change, Reset, Stop or Run All discards the
+translator worker. After 32 successful translations the worker replaces
+the compiler instance to release retained collection storage. It keeps
+the compiled Wasm module.
+
+On Run or Compile the [program worker](execute.mjs) starts preparing
+Clang alongside translation for both console and UI programs. This can
+load Clang even if translation fails. Translate alone still loads Clang
+only to build a missing or changed project helper. The worker encodes
+the SDK headers once per toolchain and reuses the bytes across builds.
 It calls Clang's frontend with `wasm64-unknown-emscripten`
 and LLD with `-mwasm64`. This keeps the generated code compatible with
 the x2c runtime. Each executable gets a fresh Wasm instance.

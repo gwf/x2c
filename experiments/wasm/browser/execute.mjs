@@ -2,8 +2,11 @@ import {instantiate, prepare} from './engine.mjs';
 
 let build, buildUI, session;
 const prepareUI = () => import('./ui/toolchain.mjs').then(m => m.prepareUI());
-if (new URL(import.meta.url).searchParams.has('ui'))
+const preload = new URL(import.meta.url).search;
+if (preload === '?ui')
   buildUI = prepareUI().catch(() => null);
+if (preload === '?console')
+  build = prepare().catch(() => null);
 const limit = 1024 * 1024;
 const decoder = new TextDecoder();
 let pending = '', sent = 0, size = 0;
@@ -56,7 +59,7 @@ self.onmessage = async ({data:{name, c, h, module, lisp, ui, expression}}) => {
     }
     stage = 'Loading Clang';
     if (ui) buildUI = await buildUI ?? await prepareUI();
-    else build ??= await prepare();
+    else build = await build ?? await prepare();
     const files = {[name + '.c']:c, [name + '.h']:h};
     const compile = ui ? buildUI : build;
     postMessage(compile(files, [name + '.c'], lisp && 'lisp', name => {

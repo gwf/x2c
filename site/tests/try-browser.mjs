@@ -15,7 +15,7 @@ try {
   const requests = [];
   const toolRequests = () => requests.filter(url => /\/clang\/|\/sysroot\.gz$/.test(url)).length;
   page.on("request", request => {
-    if (/compiler\.wasm|translate\.mjs|interfaces\.gz|sysroot\.gz|\/clang\/|\/try\/ui\//.test(request.url()))
+    if (/compiler\.wasm|translate\.mjs|execute\.mjs|interfaces\.gz|sysroot\.gz|\/clang\/|\/try\/ui\//.test(request.url()))
       requests.push(request.url());
   });
   await page.goto(new URL("try/", process.argv[2]).href);
@@ -29,17 +29,43 @@ try {
     await button("run").waitFor();
     assert.match(await status.textContent(), pattern, (await output.textContent()).slice(0, 200));
   };
+  async function generated() {
+    await button("c").click();
+    const c = await output.textContent();
+    await button("h").click();
+    return [c, await output.textContent()];
+  }
   const items = await sample.locator("option:not([data-ui])").evaluateAll(options =>
     options.map(option => [option.value, option.dataset.id]));
   assert.ok(items.some(([, id]) => id === "magic/fields"));
   assert.deepEqual(requests, []);
+  const translators = [];
+  page.on("worker", worker => {
+    if (worker.url().endsWith("/translate.mjs")) translators.push(worker);
+  });
   const initial = await source.inputValue();
   await source.fill('int main(void) { List a = %(1 2); return 0; }');
   await action("go", /^Generated C/);
   assert.equal(toolRequests(), 0);
+  // Keep the same compiler across edits. Changing the declaration must
+  // remove the old name, even when the source length stays the same.
+  for (const name of ["first", "other"]) {
+    await source.fill(`int ${name}(void) { return 3; }\nint main(void) { return ${name}() - 3; }`);
+    await action("go", /^Generated C/);
+    const [, header] = await generated();
+    assert.ok(header.includes(name + "(void)"));
+    assert.ok(!header.includes((name === "first" ? "other" : "first") + "(void)"));
+  }
+  assert.equal(toolRequests(), 0);
+  await source.fill('int main(void) { puts("edited"); return 0; }');
+  await action("run", /^Exit 0.*Translate.*Compile.*Link/);
+  assert.equal(await output.textContent(), "edited\n");
+  assert.ok(requests.some(url => url.endsWith("/execute.mjs?console")));
+  assert.equal(translators.length, 1);
+  const beforeHelper = toolRequests();
   await source.fill(initial);
-  await action("go", /^Generated C/);
-  assert.ok(toolRequests() > 0);
+  await action("go", /^Generated C.*Built helper/);
+  assert.ok(toolRequests() > beforeHelper);
   assert.ok(requests.some(url => url.endsWith("/try/interfaces.gz")));
   await action("compile", /^Ready to run.*Reused C/);
   await action("run", /^Exit 0.*Reused executable/);
@@ -109,10 +135,7 @@ try {
     const save = button("export");
     assert.ok(await save.isDisabled());
     const counter = await source.inputValue();
-    const translators = [];
-    page.on("worker", worker => {
-      if (worker.url().endsWith("/translate.mjs")) translators.push(worker);
-    });
+    translators.length = 0;
     assert.match(counter, /A tiny counter/);
     const downloads = () => requests.filter(url => url.endsWith("/ui/helper.gz")).length;
     assert.equal(downloads(), 0);
@@ -140,12 +163,6 @@ try {
       await output.filter({hasText:expected}).waitFor();
       assert.equal(await output.textContent(), expected);
       await button("app").click();
-    }
-    async function generated() {
-      await button("c").click();
-      const c = await output.textContent();
-      await button("h").click();
-      return [c, await output.textContent()];
     }
     await action("run", /^x2cui running.*Reused executable/);
     await clickCounter("Count 7\n");
@@ -225,8 +242,10 @@ try {
     await page.route("**/ui/helper.gz", route => route.fulfill({status:404}));
     await action("go", /^Generated C.*Built helper.*Compiler queries [1-9]/);
     assert.equal(downloads(), 2);
-    for (const name of ["orders", "mail", "todo"]) {
-      await sample.selectOption(`packages/x2cui/examples/${name}.x`);
+    const remaining = await sample.locator("option[data-ui]:not(:checked)").evaluateAll(options =>
+      options.map(option => option.value));
+    for (const path of remaining) {
+      await sample.selectOption(path);
       await action("run", /^x2cui running.*Translate.*Reused helper.*Compile.*Link.*Run /);
       await drawn();
       assert.ok(await canvas.isVisible());
@@ -236,7 +255,7 @@ try {
     await action("all", /^Translation failed/);
     assert.ok((await output.textContent()).length > 0);
     assert.ok(!requests.some(url => url.endsWith("host.wasm")));
-    console.log("Edited x2cui counter, input, restart, Stop, orders, mail, todo and diagnostics passed");
+    console.log("Edited x2cui counter, input, restart, Stop, remaining UI examples and diagnostics passed");
   }
 } finally {
   await browser.close();

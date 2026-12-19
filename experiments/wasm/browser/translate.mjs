@@ -111,11 +111,11 @@ async function warm(request, session) {
 }
 
 if (typeof self !== 'undefined') {
-  // Only the single-file UI editor has immutable dependencies. Recreate
-  // the helper guest on every request and discard failed or rebuilt state.
+  // Only the site has a fixed SDK and a single mutable input. Console
+  // helpers can belong to that input. Restore them in a fresh filesystem.
   let session;
   self.onmessage = async ({data}) => {
-    if (data.ui && data.packaged && data.host) {
+    if (data.packaged && data.host && !data.bytes && (data.ui || !data.helper)) {
       if (session?.input !== data.input)
         session = {input:data.input, log:[], uses:0};
     } else session = null;
@@ -132,11 +132,11 @@ if (typeof self !== 'undefined') {
     const result = await translate(data, undefined, session);
     // Removing a collection entry leaves its backing rows in the process
     // scope. Bound their lifetime while keeping the compiled Wasm module.
-    if (!result.stats?.reused) session = null;
+    if (result.error || (data.ui ? !result.stats?.reused : result.stats?.bytes)) session = null;
     else if (session && ++session.uses === 32) {
       session.unit = null;
       session.uses = 0;
     }
-    postMessage(result);
+    postMessage({...result, reusable:!!session});
   };
 }
