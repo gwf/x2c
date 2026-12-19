@@ -109,15 +109,17 @@ int main(void) {
           show_options = !show_options;
       }
       if (show_options) {
-        ui.row (width: fill, pad: 4, gap: 4) {
-          ui.number("g", rule.g, 0, 99, label: "Growth", width: fill);
+        ui.row (width: fill, pad: 4, gap: 4, wrap: true) {
+          ui.number("g", rule.g, 0, 99, label: "Growth", width: 144);
           ui.number(
-            "k1", rule.k1, 0.5, 10, label: "Infected", width: fill,
+            "k1", rule.k1, 0.5, 10, label: "Infected", width: 144,
             step: 0.1, decimals: 1);
           ui.number(
-            "k2", rule.k2, 0.5, 10, label: "Ill", width: fill,
+            "k2", rule.k2, 0.5, 10, label: "Ill", width: 144,
             step: 0.1, decimals: 1);
         }
+        Pool.open();
+        defer Pool.close();
         ui.text(%"Generation $generation");
       }
 

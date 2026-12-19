@@ -109,6 +109,40 @@ cbn/lorenz|optional|none||-|Rotate a Lorenz trajectory with x2cui.
 cbn/mandel|optional|none||-|Explore the Mandelbrot set with x2cui.
 cbn/lsys|optional|none||-|Edit L-system rules and draw their paths with x2cui.
 cbn/boids|optional|none||-|Change the four steering rules of a flock with x2cui.
+cbn/julia|optional|none||-|Explore quadratic Julia sets with different constants.
+cbn/spider|optional|none||-|Vary the memory of a moving complex parameter.
+cbn/ifs|optional|none||-|Grow an affine fractal by sampling a sequence of maps.
+cbn/mrcm|optional|none||-|Copy a marked square recursively with affine maps.
+cbn/rossler|optional|none||-|Rotate the Rossler attractor and compare projections.
+cbn/predprey|optional|none||-|Trace interacting populations in three dimensions.
+cbn/mg|optional|none||-|Explore delay in the Mackey-Glass equation.
+cbn/lotka|optional|none||-|Track fish and shark populations over time.
+cbn/gen1d|optional|none||-|Inspect successive values of a one-dimensional map.
+cbn/phase1d|optional|none||-|Draw a cobweb diagram for a one-dimensional map.
+cbn/bifur1d|optional|none||-|Plot the attractors of four maps as a parameter changes.
+cbn/henon|optional|none||-|Explore the Henon attractor in the plane.
+cbn/henwarp|optional|none||-|Watch the Henon map fold a colored square.
+cbn/henbif|optional|none||-|Sweep either parameter of the Henon map.
+cbn/hencon|optional|none||-|Compare the Henon orbit with and without feedback control.
+cbn/ca|optional|none||-|Edit a totalistic cellular automaton.
+cbn/life|optional|none||-|Follow Life patterns with different boundaries.
+cbn/vants|optional|none||-|Change the turning rule of virtual ants.
+cbn/termites|optional|none||-|Watch termites collect chips into piles.
+cbn/diffuse|optional|none||-|Grow a cluster by diffusion-limited aggregation.
+cbn/gsw|optional|none||-|Simulate a grass, sheep and wolf ecosystem.
+cbn/sipd|optional|none||-|Follow strategies on a spatial prisoner's dilemma grid.
+cbn/eipd|optional|none||-|Compare population shares of competing strategies.
+cbn/gaipd|optional|none||-|Evolve strategies for the iterated prisoner's dilemma.
+cbn/gastring|optional|none||-|Evolve a target string.
+cbn/gabump|optional|none||-|Find the peak of a Gaussian with a genetic algorithm.
+cbn/gasurf|optional|none||-|Search a landscape with nine peaks.
+cbn/gatask|optional|none||-|Evolve an assignment of workers to tasks.
+cbn/hopfield|optional|none||-|Solve an assignment problem with a Hopfield network.
+cbn/assoc|optional|none||-|Recall a letter from a damaged cue.
+cbn/mlp|optional|none||-|Train a multilayer perceptron on four datasets.
+cbn/zcs|optional|none||-|Learn rules for finding food in two periodic terrains.
+cbn/zcscup|optional|none||-|Learn to pick up two cups with one bit of memory.
+cbn/stutter|optional|none||-|Evaluate Lisp programs in the Stutter interpreter.
 
 love/two-kinds|showcase|run||expected/love-two-kinds.stdout|Gallery: canonical values versus objects with identity.
 love/collections|showcase|run||expected/love-collections.stdout|Gallery: shared List tails, growable Arrays, and keyed Map lookup.
