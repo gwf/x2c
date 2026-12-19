@@ -12,12 +12,14 @@ static Document samples[] = {
   { "examples/foreach.x", "foreach.x" },
   { "examples/power/iterators.x", "iterators.x" },
   { "examples/power/match.x", "match.x" },
-  { "examples/magic/fields.x", "fields.x" }
+  { "examples/magic/fields.x", "fields.x" },
+  { "wasm/terminal/hello.x", "hello.x" }
 };
 enum { CONSOLE_COUNT = sizeof samples / sizeof samples[0] };
 static Document *docs;
 static int count, graphics_start;
-static bool live, expanded;
+static bool live, expanded, waiting;
+static TextField input;
 static int selected, line, column, problem, problem_column;
 static bool edited_since_run;
 static bool explorer = true, panel = true, busy, jump;
@@ -28,6 +30,8 @@ static cui_terminal_line entries[512], rows[8192];
 
 static void stop(void) {
   ide_stop();
+  waiting = false;
+  input.set("");
   live = expanded = false;
   busy = false;
   logbook.printf("Stopped\n");
@@ -62,11 +66,16 @@ static void play(void) {
 }
 
 // Matches compiler.mjs. Only a new launch replaces the previous output.
-enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED };
+enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED, INPUT };
 
 static void receive(void) {
   int event;
   while ((event = ide_poll(message, sizeof message))) {
+    if (event == INPUT) {
+      waiting = true;
+      status = "Waiting for input";
+      continue;
+    }
     if (event == OUTPUT) {
       cui_terminal_write(&output, message, -1);
       continue;
@@ -113,7 +122,7 @@ static void files(Ui ui, int first, int end) {
 
 static void sidebar(Ui ui) {
   static bool basics = true, power = true, magic = true;
-  static bool nature = true, graphics = true;
+  static bool terminal = true, nature = true, graphics = true;
   ui.column (width: 190, height: fill, bg: surface, pad: 12, gap: 6) {
     ui.text("EXPLORER", size: 11, color: text_secondary);
     ui.scroll (id: "projects", height: fill, width: fill, gap: 6) {
@@ -121,7 +130,8 @@ static void sidebar(Ui ui) {
         ui.tree ("Beauty of Nature", nature) files(ui, CONSOLE_COUNT, graphics_start);
       ui.tree ("Basics", basics) files(ui, 0, 1);
       ui.tree ("Power", power) files(ui, 1, 3);
-      ui.tree ("Magic", magic) files(ui, 3, CONSOLE_COUNT);
+      ui.tree ("Magic", magic) files(ui, 3, 4);
+      ui.tree ("Terminal", terminal) files(ui, 4, CONSOLE_COUNT);
       if (count > graphics_start)
         ui.tree ("Graphics", graphics) files(ui, graphics_start, count);
     }
@@ -182,6 +192,18 @@ static void result_pane(Ui ui) {
     } else {
       ui.text("OUTPUT", size: 11, color: text_secondary);
       ui.terminal("output", output, height: -1, size: 15, no_input: true);
+      if (waiting) ui.row (width: fill, gap: 4) {
+        int typed = ui.input("stdin", input, placeholder: "Enter a line", width: fill);
+        bool send = ui.button("Send", size: sm, variant: primary);
+        bool eof = ui.button("EOF", size: sm);
+        if (send || eof || (typed & CUI_SUBMITTED)) {
+          ide_send(eof ? NULL : input.buffer);
+          if (!eof) output.printf("%s\n", input.buffer);
+          input.set("");
+          waiting = false;
+          status = "Running";
+        }
+      }
     }
   }
 }
@@ -260,6 +282,7 @@ int main(int argc, char **argv) {
     graphics_start++;
   if (graphics_start > CONSOLE_COUNT) selected = CONSOLE_COUNT;
   docs[selected].opened = true;
+  input = TextField.of("", 4096);
   cui_terminal_init(&logbook, history, sizeof history, entries, 512);
   cui_terminal_init(&output, transcript, sizeof transcript, rows, 8192);
   logbook.printf(ide_available() ? "Press Run to build the selected example.\n" :

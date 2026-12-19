@@ -12,6 +12,7 @@ try {
     window.runs = [];
     window.builds = [];
     window.errors = [];
+    window.reads = 0;
     window.Worker = class extends Worker {
       postMessage(data, ...args) {
         if (data.source !== undefined) builds.push(data.input);
@@ -21,6 +22,7 @@ try {
       constructor(...args) {
         super(...args);
         this.addEventListener("message", ({data}) => {
+          if (data.input) reads++;
           if (data.error) errors.push(data.error);
           if (data.stdout) runs.at(-1).text += data.stdout;
           if (data.code !== undefined) runs.at(-1).exit = data.code;
@@ -48,7 +50,10 @@ try {
     await page.waitForFunction(i => runs[i]?.exit !== undefined, index);
     assert.deepEqual(await page.evaluate(i => runs[i], index), {text:expected, exit:0});
   }
-  const graphics = await page.locator("#canvas").evaluate(c => JSON.parse(c.dataset.programs).length > 0);
+  const nature = await page.locator("#canvas").evaluate(c =>
+    JSON.parse(c.dataset.programs).filter((path, i) => i % 2 === 0 && path.startsWith("examples/cbn/")).length);
+  const graphics = nature > 0;
+  const foreach = 136 + (graphics ? (nature + 1) * 34 : 0);
   if (graphics) {
     const app = page.locator('iframe[title="Program output"]');
     const canvas = page.frameLocator('iframe[title="Program output"]').locator("canvas");
@@ -73,11 +78,17 @@ try {
     assert.equal(await page.evaluate(() => builds.length), 2);
     await click(1145, 26); // Stop the running application.
     await app.waitFor({state:"detached"});
+    // The app never calls App.frame(). Stop must still reach the IDE.
+    await edit('import "x2cui" with App;\nint main(void) { App app = auto App.open(title: "Loop", width: 320, height: 200); for (;;) {} }');
+    await play();
+    await canvas.waitFor();
+    await click(1145, 26);
+    await app.waitFor({state:"detached"});
     await click(130, 168); // lorenz.x
     await play();
     await canvas.waitFor();
     assert.equal(await page.evaluate(() => builds.at(-1)), "examples/cbn/lorenz.x");
-    await click(130, 239); // foreach.x
+    await click(130, foreach); // foreach.x
     await app.waitFor({state:"detached"});
     console.log("Graphical demos, expand, failed build, reuse, Stop and switch passed");
   }
@@ -91,8 +102,8 @@ try {
   assert.match(await page.evaluate(() => errors[0]), /foreach\.x:1:/);
   await edit('int main(void) { puts("edited"); }');
   await run(2, "edited\n");
-  await click(128, graphics ? 310 : 208);
-  await click(128, graphics ? 239 : 136);
+  await click(128, foreach + 72);
+  await click(128, foreach);
   await run(3, "edited\n");
   await edit("int main(void) { for (;;) {} }");
   await play();
@@ -100,6 +111,46 @@ try {
   await play();
   await click(1140, 26);
   await run(5, original);
+  await click(128, foreach + 244); // Terminal/hello.x
+  async function reading(n) {
+    await page.waitForFunction(i => reads === i, n);
+    await page.waitForTimeout(200);
+  }
+  await play();
+  await reading(1);
+  assert.match(await page.evaluate(() => runs[6].text), /Name\? $/);
+  await click(960, 739);
+  await page.keyboard.type("Ada", {delay:60});
+  await page.keyboard.press("Enter", {delay:100});
+  await reading(2);
+  assert.match(await page.evaluate(() => runs[6].text), /Hello, Ada!\nName\? $/);
+  await click(1195, 739); // Send an empty line.
+  await page.waitForFunction(() => runs[6].exit === 0);
+  assert.match(await page.evaluate(() => runs[6].text), /Goodbye\.\n$/);
+  await play();
+  await reading(3);
+  await play(); // Stop while suspended in fd_read.
+  await play();
+  await reading(4);
+  await click(1249, 739); // EOF
+  await page.waitForFunction(() => runs[8].exit === 0);
+  assert.equal(await page.evaluate(() => runs[7].exit), undefined);
+  // Force a short read across a UTF-8 code point and check sticky EOF.
+  await edit('#include <unistd.h>\nint main(void) { char c; while (read(0, &c, 1) == 1) putchar(c); return read(0, &c, 1); }');
+  await play();
+  await reading(5);
+  await click(960, 739);
+  await page.keyboard.type("caf", {delay:60});
+  // The canvas listens for keypress. insertText only edits DOM fields.
+  await page.locator("#canvas").dispatchEvent("keypress", {
+    key:"\u00e9", charCode:233, which:233, bubbles:true
+  });
+  await click(1195, 739);
+  await reading(6);
+  await click(1249, 739);
+  await page.waitForFunction(() => runs[9].exit !== undefined);
+  assert.deepEqual(await page.evaluate(() => runs[9]), {text:"caf\u00e9\n", exit:0});
+  console.log("Interactive stdin, empty line, Stop, rerun, short reads and EOF passed");
   await page.getByRole("link", {name:"Classic editor"}).click();
   await page.locator("#sample").waitFor();
   assert.ok(page.url().includes("/try/classic/"));

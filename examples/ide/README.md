@@ -1,7 +1,7 @@
 # x2c Playground
 
 The [workspace](../ide.x) uses x2cui for the explorer, tabs, source editor,
-splitters, build log and output. Each file is a separate console program.
+splitters, build log and output. Each file is a separate program.
 Select a file and press Run. Run again without editing to reuse its module.
 Stop cancels a build or terminates execution. Restore replaces the selected
 draft with its original source. Drafts survive switching files until reload.
@@ -47,11 +47,27 @@ node site/tests/ide-browser.mjs http://127.0.0.1:8000/
 node site/tests/try-browser.mjs http://127.0.0.1:8000/
 ```
 
+## Terminal input
+
+Run **Terminal / hello.x**. When a console program reads stdin, type a
+line below the output and press Enter or **Send**. An empty line sends
+a newline. **EOF** closes stdin for the rest of the run. Stop also works
+during a read. Run again for a fresh input stream.
+
+Flush prompts before reading. The IDE sends UTF-8 lines and echoes them
+locally. It does not support raw keyboard input or terminal control
+operations such as termios and window-size queries.
+
 ## Limits
 
 The editor uses C syntax colors. Each draft has room for 65,535 UTF-8
-bytes. The console displays stdout and has no interactive input. Graphical
-programs use the same browser thread as the IDE and must yield through
-`App.frame()`. A program that blocks that thread can prevent Stop from
-responding. Open the classic editor for the full original catalog, Lisp,
+bytes. Graphical programs share the IDE browser thread. For IDE builds
+only, Clang inserts checks in the application code. After about 50 ms of
+continuous work, the program yields at a checkpoint so the browser can
+process Stop, even inside a loop without `App.frame()`. The checks add
+work to tight loops. They do not interrupt a call blocked inside a
+prebuilt library or the browser. Long synchronous callbacks or startup
+code where JSPI cannot suspend can fail with a suspension error.
+
+Open the classic editor for the full original catalog, Lisp,
 generated C and exports. An existing `/try/?example=...` link opens that editor.
