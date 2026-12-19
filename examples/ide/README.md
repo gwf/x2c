@@ -58,6 +58,37 @@ Flush prompts before reading. The IDE sends UTF-8 lines and echoes them
 locally. It does not support raw keyboard input or terminal control
 operations such as termios and window-size queries.
 
+## Host a running graphical app
+
+Press **Host** in Output. The QR code describes the executable in the
+visible frame, including its last successful edits. The current editor
+draft, runtime memory and files do not travel with it.
+
+1. Scan the code and open the HTTPS link in Safari.
+2. Tap Share, then Add to Home Screen. Enable Open as Web App and tap Add.
+3. Open the new icon online. For an edited link, tap **Build and open**
+   only if you trust the sender. The first build downloads the compiler.
+   Safari and the installed app can have separate storage.
+4. For a file transfer, click **Save running build** in the IDE and send
+   the Wasm file to Files on the phone. Choose it in the installed app.
+   This also works if the compiler cannot reproduce an older build.
+
+The site serves the player and precompiled catalog apps. No upload
+service receives edits. An edited link carries a compressed source
+replacement in its fragment. Anyone with that link can read those edits.
+A replacement over 900 compressed bytes needs the file transfer.
+The player checks the SHA-256 of the linked Wasm against the running
+build before launching. The digest does not authenticate the author.
+A catalog or SDK change can prevent an old link from rebuilding.
+
+The player uses an isolated frame and a temporary filesystem. It caches
+the verified program on this device. Wait for offline setup to finish.
+Clearing website data or browser eviction can remove the installation.
+The SDK requires Memory64, JSPI and WebGL 2. Its generated bindings set
+a Safari minimum of 27.3. Run the optional Chromium check with
+`node site/tests/ide-host-browser.mjs http://127.0.0.1:8000/`. Check
+installation on a physical iPhone separately.
+
 ## Limits
 
 The editor uses C syntax colors. Each draft has room for 65,535 UTF-8

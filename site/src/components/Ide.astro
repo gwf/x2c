@@ -15,6 +15,25 @@ const graphics = uiPrograms.length ? [
           id="canvas" tabindex="0" aria-label="x2c Playground"></canvas>
   <div id="notice" role="status">Opening x2c Playground...</div>
   <a href="./classic/">Classic editor</a>
+  <dialog id="host-app">
+    <form method="dialog"><button>Close</button></form>
+    <h2>Install on iPhone</h2>
+    <div id="qr"></div>
+    <a id="open-app" target="_blank" rel="noopener noreferrer"></a>
+    <p id="transfer"></p>
+    <ol>
+      <li>Scan the code and open the link in Safari.</li>
+      <li>Tap Share, then Add to Home Screen.</li>
+      <li>Turn on Open as Web App and tap Add.</li>
+      <li>Open the icon online to finish setup.</li>
+    </ol>
+    <a id="save-app">Save running build</a>
+    <p id="network"></p>
+  </dialog>
+  <script>
+    import { showHost } from "../../scripts/ide-host.mjs";
+    document.addEventListener("host-app", (event) => showHost((event as CustomEvent).detail));
+  </script>
   <script is:inline type="module">
     // Existing links select from the complete catalog, including Lisp and x2cui.
     const url = new URL(location.href);
@@ -45,5 +64,15 @@ const graphics = uiPrograms.length ? [
   :global(body) { margin: 0; background: #17181c; color: white; overflow: hidden }
   canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; outline: none }
   #notice { position: fixed; inset: 2rem; pointer-events: none }
-  a { position: fixed; bottom: 13px; left: 42%; color: #b6cff2; font: 12px system-ui }
+  a[href="./classic/"] { position: fixed; bottom: 13px; left: 42%; color: #b6cff2; font: 12px system-ui }
+  dialog { width:min(25rem,85vw); border:1px solid #43454c; border-radius:14px; padding:20px;
+    color:white; background:#202126; font:15px/1.45 system-ui; }
+  dialog::backdrop {background:#000a}
+  dialog button {float:right; padding:.4rem .8rem; border:0; border-radius:6px; cursor:pointer}
+  dialog h2 {margin:0 0 1rem; font-size:20px}
+  dialog a {color:#a7ceff}
+  dialog ol {padding-left:1.3rem}
+  #qr {max-width: min(36vh, 100%);margin:0 auto 1rem}
+  #qr :global(svg) {display:block; width:100%; height:auto; shape-rendering:crispEdges}
+  #network {color:#ffd899}
 </style>

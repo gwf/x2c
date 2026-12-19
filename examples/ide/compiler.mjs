@@ -34,6 +34,7 @@ export function compiler() {
       if (data.ready) {
         frame?.remove();
         frame = next;
+        frame.program = program;
         pending = null;
         events.push([READY, "Application running"]);
       } else if (data.stdout) {
@@ -104,7 +105,7 @@ export function compiler() {
       if (data.input) return events.push([INPUT, ""]);
       if (data.stdout) return events.push([OUTPUT, data.stdout]);
       if (data.module) {
-        executable = {source, module:data.module, offset:data.offset, asm:data.asm};
+        executable = {input, source, binary:data.binary, module:data.module, offset:data.offset, asm:data.asm};
         stage("Built in " + elapsed());
         return launch();
       }
@@ -133,5 +134,9 @@ export function compiler() {
     };
     translator.postMessage({input, source, host, helper, ui, packaged:true});
   }
-  return {events, run, stop, place, send:line => runner.postMessage({line})};
+  function hostApp() {
+    // A failed build can leave an older program running.
+    if (frame) document.dispatchEvent(new CustomEvent("host-app", {detail:frame.program}));
+  }
+  return {events, run, stop, place, hostApp, send:line => runner.postMessage({line})};
 }

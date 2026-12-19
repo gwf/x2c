@@ -1,0 +1,102 @@
+// Optional check against the SDK-enabled site on localhost or HTTPS.
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readFile} from "node:fs/promises";
+import {chromium} from "playwright";
+
+const browser = await chromium.launch();
+try {
+  const editor = await browser.newPage({viewport:{width:1280, height:800}});
+  await editor.goto(new URL("try/", process.argv[2]).href);
+  await editor.locator("#notice").waitFor({state:"hidden"});
+  await editor.waitForTimeout(500);
+  async function click(x, y) {
+    await editor.mouse.click(x, y, {delay:100});
+    await editor.waitForTimeout(250);
+  }
+  async function host() {
+    await click(1180, 65);
+    await editor.locator("#qr svg").waitFor();
+    const link = new URL(await editor.locator("#open-app").getAttribute("href"));
+    assert.equal(link.origin, new URL(editor.url()).origin);
+    const download = editor.waitForEvent("download");
+    await editor.click("#save-app");
+    const bytes = await readFile(await (await download).path());
+    const hash = createHash("sha256").update(bytes).digest("base64url");
+    assert.equal(link.searchParams.get("build"), hash);
+    await editor.click("#host-app button");
+    return {link, bytes};
+  }
+  const phone = async () => browser.newPage({
+    viewport:{width:390, height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true
+  });
+  async function running(page, bytes) {
+    await page.locator("main").waitFor({state:"hidden"});
+    const key = new URL("./saved/" + new URL(page.url()).searchParams.get("build"), page.url()).href;
+    await page.waitForFunction(async url => !!(await caches.match(url)), key);
+    const hash = await page.evaluate(async url => {
+      const saved = await (await caches.match(url)).arrayBuffer();
+      return new Uint8Array(await crypto.subtle.digest("SHA-256", saved)).toBase64();
+    }, key);
+    assert.equal(hash, createHash("sha256").update(bytes).digest("base64"));
+    await page.frameLocator("iframe").locator("canvas").waitFor();
+  }
+  await click(1235, 26);
+  const canvas = editor.frameLocator("iframe").locator("canvas");
+  await canvas.waitFor();
+  const original = await host();
+  assert.equal(original.link.hash, "");
+  const stock = await phone();
+  await stock.goto(original.link.href);
+  await running(stock, original.bytes);
+  await stock.close();
+
+  await click(415, 130);
+  await editor.keyboard.press("Control+a", {delay:100});
+  await editor.keyboard.type('import "x2cui" with App, Ui;\nint main(void) { App app = auto App.open(title: "Edited", width: 360, height: 240); while (app.frame()) { Ui ui = app.ui(); ui.heading("My exact build", 2); } return 0; }', {delay:40});
+  const first = await editor.locator("iframe").elementHandle();
+  await click(1235, 26);
+  await first.waitForElementState("hidden");
+  await canvas.waitFor();
+  await click(415, 130);
+  await editor.keyboard.type("unsaved", {delay:60});
+  const {link, bytes} = await host();
+  assert.ok(link.hash.startsWith("#H4s"));
+  assert.notDeepEqual(original.bytes, bytes);
+  await editor.close();
+
+  const page = await phone();
+  await page.goto(link.href);
+  const session = await page.context().newCDPSession(page);
+  const {data, errors} = await session.send("Page.getAppManifest");
+  assert.deepEqual(errors, []);
+  assert.equal(JSON.parse(data).start_url, link.href);
+  assert.equal(JSON.parse(data).display, "standalone");
+  await page.click("#build");
+  await running(page, bytes);
+  await page.waitForFunction(() => navigator.serviceWorker.controller);
+  await page.context().setOffline(true);
+  await page.reload();
+  await running(page, bytes);
+  const output = page.frameLocator("iframe").locator("canvas");
+  for (const [width, height] of [[390,844], [844,390]]) {
+    await page.setViewportSize({width, height});
+    await page.waitForTimeout(700);
+    assert.deepEqual(await output.evaluate(c => [c.width,c.height]), [width*2,height*2]);
+  }
+  await page.close();
+  console.log("Stock and edited builds, manifest, offline restart and rotation passed");
+
+  const files = await phone();
+  link.hash = "file";
+  await files.goto(link.href);
+  const pick = buffer => files.locator("input").setInputFiles({name:"test.wasm", mimeType:"application/wasm", buffer});
+  await pick(original.bytes);
+  await files.getByText(/differs from the running app/).waitFor();
+  assert.equal(await files.locator("iframe").count(), 0);
+  await pick(bytes);
+  await running(files, bytes);
+  console.log("Wrong build rejected and matching file launched");
+} finally {
+  await browser.close();
+}

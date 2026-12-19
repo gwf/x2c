@@ -1,0 +1,118 @@
+const params = new URLSearchParams(location.search);
+const name = params.get("app");
+const id = params.get("build");
+const status = document.querySelector("#status");
+const button = document.querySelector("#build");
+const file = document.querySelector("#file");
+const key = new URL("./saved/" + id, location.href);
+const digest = async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))
+  .toBase64({alphabet:"base64url", omitPadding:true});
+
+function fail(error) {
+  status.textContent = error.message || String(error);
+  file.hidden = false;
+}
+
+// Do not give a shared program the site's origin or access to stored builds.
+async function run(bytes) {
+  if (await digest(bytes) !== id) throw Error("This build differs from the running app. Use the original file.");
+  const {asm, offset} = await (await fetch("./bindings.json")).json();
+  const host = await (await fetch("./host.mjs")).text();
+  const frame = document.createElement("iframe");
+  frame.title = name;
+  frame.sandbox = "allow-scripts";
+  frame.srcdoc = `<!doctype html><style>body{margin:0;overflow:hidden}
+    canvas{display:block;width:100vw;height:100dvh;touch-action:none;outline:none}</style>
+    <canvas tabindex="0" id="canvas"></canvas><script type="module">
+    ${host.replaceAll(/<\/script/gi, "<\\/script")}
+    window.onmessage = async ({data, source}) => {
+      if (source !== parent) return;
+      const report = ({ready, error, code}) => parent.postMessage({ready, error, code}, "*");
+      try { await window.launch({...data, module:await WebAssembly.compile(data.bytes)}, report); }
+      catch (e) { report({error:String(e)}); }
+    };</script>`;
+  frame.onload = () => frame.contentWindow.postMessage({
+    bytes, offset, asm:Uint8Array.fromBase64(asm), interruptible:true
+  }, "*");
+  window.onmessage = ({source, data}) => {
+    if (source !== frame.contentWindow) return;
+    if (data.ready) {
+      document.querySelector("main").hidden = true;
+      caches.open("ide-builds").then(cache => cache.put(key, new Response(bytes)))
+        .catch(() => {
+          document.querySelector("#offline").hidden = false;
+          document.querySelector("#offline").textContent = "Could not save this build.";
+        });
+    } else if (data.error || data.code !== undefined) {
+      frame.remove();
+      document.querySelector("main").hidden = false;
+      fail(Error(data.error || "Exit " + data.code));
+    }
+  };
+  document.body.append(frame);
+}
+
+async function worker(path, data) {
+  const w = new Worker(new URL(path, import.meta.url), {type:"module"});
+  try {
+    return await new Promise((resolve, reject) => {
+      w.onerror = e => reject(Error(e.message));
+      w.onmessage = ({data}) => {
+        if (data.stage) status.textContent = data.stage;
+        else if (data.error) reject(Error(data.error));
+        else resolve(data);
+      };
+      w.postMessage(data);
+    });
+  } finally { w.terminate(); }
+}
+
+async function rebuild() {
+  button.hidden = true;
+  status.textContent = "Downloading compiler and building...";
+  const {input, source} = await (await fetch(name + ".json")).json();
+  if (location.hash.length > 1201) throw Error("This link is too long. Use the saved file.");
+  const packed = Uint8Array.fromBase64(location.hash.slice(1), {alphabet:"base64url"});
+  const stream = new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const [start, end, edit] = JSON.parse(await new Response(stream).text());
+  const app = await worker("../translate.mjs", {
+    input, source:source.slice(0, start) + edit + source.slice(end),
+    host:new URL("../project.mjs", location.href).href, ui:true, packaged:true
+  });
+  const result = await worker("../execute.mjs", {name:app.name, c:app.c, h:app.h, ui:true, interactive:true});
+  await run(result.binary);
+}
+
+async function open() {
+  if (!/^[a-z0-9_-]+$/.test(name || "") || !/^[\w-]{43}$/.test(id || ""))
+    throw Error("Open a build link from the IDE.");
+  document.title = document.querySelector("h1").textContent = name;
+  // A Home Screen app has its own storage. Preserve the transfer URL.
+  const manifest = {name, display:"standalone", start_url:location.href,
+    scope:new URL("./", location.href).href,
+    icons:[{src:new URL("./icon.png", location.href).href, sizes:"180x180", type:"image/png"}]};
+  document.querySelector('link[rel="manifest"]').href =
+    "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
+  if (!WebAssembly.Suspending) throw Error("This app requires WebAssembly JSPI. Update Safari and iOS.");
+  const saved = await caches.match(key).catch(() => null);
+  if (saved) return run(await saved.arrayBuffer());
+  if (!location.hash) {
+    const response = await fetch(name + ".wasm.gz");
+    if (!response.ok) throw Error("The original build is unavailable.");
+    return run(await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+  }
+  file.hidden = false;
+  if (location.hash === "#file") {
+    status.textContent = "Select the build from Files after opening the Home Screen icon.";
+    return;
+  }
+  status.textContent = "Only build edits from someone you trust. The first build downloads the compiler and checks the result against the original.";
+  button.hidden = false;
+  button.onclick = () => rebuild().catch(fail);
+}
+
+file.querySelector("input").onchange = async event => {
+  const chosen = event.target.files[0];
+  if (chosen) chosen.arrayBuffer().then(run).catch(fail);
+};
+open().catch(fail);

@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "astro": "7.4.7",
+    "html-escaper": "^3.0.3",
+    "qrcode-generator": "^2.0.4",
     "satteri": "0.9.5",
     "shiki": "4.4.1"
   },
