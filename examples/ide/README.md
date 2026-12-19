@@ -87,7 +87,9 @@ draft, runtime memory and files do not travel with it.
    the Wasm file to Files on the phone. Choose it in the installed app.
    This also works if the compiler cannot reproduce an older build.
 
-The Home Screen launch address includes the program name and build ID.
+Look for the program's name, such as **Mandelbrot** or **L-systems**, on
+the Home Screen. Edited builds append the first four characters of the
+build ID. The launch address includes the program name and full build ID.
 If an older icon opens the generic x2c player, scan the program's QR code
 again and add a new icon. The generic address cannot identify a saved build.
 

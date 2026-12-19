@@ -49,7 +49,19 @@ try {
     assert.deepEqual(errors, []);
     assert.equal(await tab.evaluate(() => window.firstManifest), url);
     const manifest = JSON.parse(data);
-    assert.equal(manifest.name, link.searchParams.get("app"));
+    const title = link.hash ? "Hodgepodge " + link.searchParams.get("build").slice(0, 4) : "Hodgepodge";
+    assert.equal(manifest.name, title);
+    assert.equal(manifest.short_name, title);
+    assert.equal(await tab.title(), title);
+    assert.equal(await tab.locator('meta[name="apple-mobile-web-app-title"]').getAttribute("content"), title);
+    const icon = await tab.locator('link[rel="apple-touch-icon"]').evaluate(el => el.href);
+    assert.equal(manifest.icons[0].src, icon);
+    assert.deepEqual(await tab.evaluate(async url => {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      return [image.naturalWidth, image.naturalHeight];
+    }, icon), [180, 180]);
     assert.equal(manifest.start_url, link.href);
     assert.equal(manifest.display, "standalone");
     await tab.close();

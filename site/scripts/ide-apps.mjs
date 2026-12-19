@@ -5,6 +5,7 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {gunzipSync, gzipSync} from "node:zlib";
 import {unescape} from "html-escaper";
+import sharp from "sharp";
 import {finalizeDestination} from "../release-destination.mjs";
 import {writeApp} from "../../tools/app-package/home-screen/package.mjs";
 
@@ -15,14 +16,14 @@ const {translate} = await import(sdk("translate.mjs"));
 const {prepareUI} = await import(sdk("ui/toolchain.mjs"));
 const {asm, offset} = JSON.parse(gunzipSync(read(join(target, "ui/libraries.gz"))));
 const app = join(target, "app");
-const image = {src:"icon.png", sizes:"180x180", type:"image/png"};
+const image = {src:"app-icon.png", sizes:"180x180", type:"image/png"};
 await writeApp(app, {
   "index.html":Buffer.from(finalizeDestination(read("examples/ide/app/index.html", "utf8"))),
   "player.js":read("examples/ide/app/player.js"),
   "host.mjs":read(join(target, "ui/host.mjs")),
   "bindings.json":Buffer.from(JSON.stringify({asm, offset})),
   "notices.txt":read(join(target, "ui/notices.txt")),
-  "icon.png":read("site/public/apple-touch-icon.png")
+  [image.src]:await sharp("examples/ide/app/icon.svg").removeAlpha().png().toBuffer()
 }, {name:"x2c", icons:[image]}, {dynamicManifest:true});
 
 const fetch = globalThis.fetch;
