@@ -5,6 +5,7 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {gunzipSync, gzipSync} from "node:zlib";
 import {unescape} from "html-escaper";
+import {finalizeDestination} from "../release-destination.mjs";
 import {writeApp} from "../../tools/app-package/home-screen/package.mjs";
 
 const target = process.argv[2];
@@ -16,7 +17,7 @@ const {asm, offset} = JSON.parse(gunzipSync(read(join(target, "ui/libraries.gz")
 const app = join(target, "app");
 const image = {src:"icon.png", sizes:"180x180", type:"image/png"};
 await writeApp(app, {
-  "index.html":read("examples/ide/app/index.html"),
+  "index.html":Buffer.from(finalizeDestination(read("examples/ide/app/index.html", "utf8"))),
   "player.mjs":read("examples/ide/app/player.mjs"),
   "host.mjs":read(join(target, "ui/host.mjs")),
   "bindings.json":Buffer.from(JSON.stringify({asm, offset})),
