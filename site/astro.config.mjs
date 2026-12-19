@@ -63,6 +63,10 @@ export default defineConfig({
       "astro:config:setup"({ injectRoute }) {
         injectRoute({
           pattern: "/try",
+          entrypoint: fileURLToPath(new URL("./src/components/Ide.astro", import.meta.url))
+        });
+        injectRoute({
+          pattern: "/try/classic",
           entrypoint: fileURLToPath(new URL("./src/components/Try.astro", import.meta.url))
         });
       },
@@ -70,6 +74,10 @@ export default defineConfig({
         const target = new URL("try/", dir);
         const core = join(tryDir, "clang/llvm.core.wasm");
         cpSync(tryDir, target, { recursive: true, filter: path => path !== core });
+
+        execFileSync("make", ["-C", "packages/x2cui", "-f", "Makefile",
+          "-f", "../../examples/ide/build.mk", "ide", "PUBLIC=" + fileURLToPath(dir)],
+          { cwd: new URL("../", import.meta.url), stdio: "inherit" });
 
         // Keep the LLVM module below the staging Git blob upload limit.
         const bundle = new URL("clang/bundle.js", target);

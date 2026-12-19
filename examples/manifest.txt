@@ -1,5 +1,6 @@
 # name|category|check|arguments|stdout|note
 foreach|showcase|run||expected/foreach.stdout|Iterate over a List; the first program to run.
+ide|optional|none||-|Build the x2cui playground with examples/ide/build.mk.
 love/arrays|showcase|run||expected/love-arrays.stdout|Update scores, copy and rank them, then fold a slice.
 love/basic-literals|showcase|run||expected/love-basic-literals.stdout|Runtime collection and String literals.
 love/conversions|showcase|run||expected/love-conversions.stdout|Verified numeric and typed nonnumeric Var crossings.

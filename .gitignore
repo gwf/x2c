@@ -34,6 +34,8 @@ examples/*
 !examples/*.[xch]
 !examples/*.x[ch]
 !examples/*.xlisp
+!examples/ide/
+!examples/ide/**
 !examples/love/
 !examples/love/**
 !examples/power/

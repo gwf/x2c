@@ -18,7 +18,7 @@ try {
     if (/compiler\.wasm|translate\.mjs|execute\.mjs|interfaces\.gz|sysroot\.gz|\/clang\/|\/try\/ui\//.test(request.url()))
       requests.push(request.url());
   });
-  await page.goto(new URL("try/", process.argv[2]).href);
+  await page.goto(new URL("try/classic/", process.argv[2]).href);
   const sample = page.locator("#sample");
   const source = page.locator("#source");
   const status = page.locator("#status");

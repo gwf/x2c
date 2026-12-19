@@ -1,0 +1,15 @@
+#include "host.h"
+#include <emscripten.h>
+
+int ide_available(void) { return 1; }
+
+EM_JS(void, ide_run, (const char *path, const char *source), {
+  Module.ide.run(UTF8ToString(Number(path)), UTF8ToString(Number(source)));
+});
+EM_JS(void, ide_stop, (void), { Module.ide.stop(); });
+EM_JS(int, ide_poll, (char *text, int capacity), {
+  const event = Module.ide.events.shift();
+  if (!event) return 0;
+  stringToUTF8(event[1], Number(text), capacity);
+  return event[0];
+});

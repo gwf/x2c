@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Try x2c" description="Edit, compile and run x2c examples in your browser.">
+  <canvas id="canvas" tabindex="0" aria-label="x2c Playground"></canvas>
+  <div id="notice" role="status">Opening x2c Playground...</div>
+  <a href="./classic/">Classic editor</a>
+  <script is:inline type="module">
+    // Existing links select from the complete catalog, including Lisp and x2cui.
+    const url = new URL(location.href);
+    if (url.searchParams.has("example")) {
+      location.replace("./classic/" + url.search + url.hash);
+    } else {
+      const canvas = document.querySelector("#canvas");
+      const notice = document.querySelector("#notice");
+      try {
+        if (!WebAssembly.Suspending || !canvas.getContext("webgl2"))
+          throw Error("This editor requires JSPI and WebGL 2.");
+        const {default:start} = await import("./ide.js");
+        const {compiler} = await import("./compiler.mjs");
+        canvas.focus();
+        canvas.onpointerdown = () => canvas.focus();
+        await start({canvas, ide:compiler(), onRuntimeInitialized() { notice.hidden = true; }});
+      } catch (error) {
+        notice.hidden = false;
+        notice.textContent = String(error);
+      }
+    }
+  </script>
+</BaseLayout>
+<style>
+  :global(body) { margin: 0; background: #17181c; color: white; overflow: hidden }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; outline: none }
+  #notice { position: fixed; inset: 2rem; pointer-events: none }
+  a { position: fixed; bottom: 13px; left: 42%; color: #b6cff2; font: 12px system-ui }
+</style>

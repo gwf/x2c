@@ -1,0 +1,19 @@
+# Invoke from packages/x2cui alongside its Makefile.
+vpath examples/%.x ../..
+IDE := ../../examples/ide
+SAMPLES := foreach.x power/iterators.x power/match.x magic/fields.x
+builds/ide builds/web/ide.rsp: $(IDE)/host.h
+builds/web/ide.js: WEB_NATIVE := builds/web/ide-host.o
+builds/web/ide.js: WASM_LINK += $(foreach file,$(SAMPLES),--embed-file ../../examples/$(file)@examples/$(file))
+builds/web/ide.js: builds/web/ide-host.o $(addprefix ../../examples/,$(SAMPLES))
+builds/web/ide-host.o: $(IDE)/host.c $(IDE)/host.h | builds/web
+	$(WASM_CC) -Os -c $< -o $@
+builds/ide: PACKAGE_C_FLAGS += --c-include-dir ../../examples
+builds/web/ide.rsp: export CPATH := $(abspath ../../examples)
+
+.PHONY: ide
+ide: builds/web/ide.js
+	@test -n "$(PUBLIC)" && test -f "$(PUBLIC)/try/translate.mjs" || \
+	  { echo "Set PUBLIC to a local site with the /try compiler assets."; exit 1; }
+	mkdir -p "$(PUBLIC)/try"
+	cp $(IDE)/compiler.mjs builds/web/ide.js builds/web/ide.wasm "$(PUBLIC)/try/"
