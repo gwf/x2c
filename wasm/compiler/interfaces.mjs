@@ -5,7 +5,7 @@ import {join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {gzipSync} from 'node:zlib';
 
-const root = fileURLToPath(new URL('../../../', import.meta.url));
+const root = fileURLToPath(new URL('../../', import.meta.url));
 
 export async function packageInterfaces(site, ui = false) {
   const {loadCompiler} = await import(pathToFileURL(join(site, 'translate.mjs')));

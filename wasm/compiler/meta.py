@@ -1,13 +1,14 @@
-"""Build a private translator with the Wave 3 client and a browser host."""
+"""Build a private translator with synchronous browser project helpers."""
 import os
-from pathlib import Path
 import shutil
 import subprocess as sp
 
-from client import HERE as PROJECT, ROOT, STAGE, adapt
-from guest import compiler, guest_loop
+from helpers.client import adapt
+from helpers.guest import guest_loop
+from runtime.wasm_runtime import ROOT, compiler
 
-HERE = Path(__file__).resolve().parent
+STAGE = ROOT / "builds/0"
+HELPERS = ROOT / "wasm/helpers"
 
 
 def prepare(work):
@@ -64,7 +65,7 @@ String Compiler.interface_text(Compiler c) {
     for inputs in ([client, project, collect], [loop]):
         sp.run([STAGE / "x2c", "translate", "-q", "-j", "1", "-I", home / "src",
                 "--out-dir", private, *inputs], cwd=work, env=env, check=True)
-    sp.run([*compiler(), "-c", private / "loop.c", PROJECT / "guest.c"],
+    sp.run([*compiler(), "-c", private / "loop.c", HELPERS / "guest.c"],
            cwd=work, check=True)
     return [private / "meta-helper-client.c", private / "meta-project.c",
-            private / "collect.c", HERE / "host.c"]
+            private / "collect.c", HELPERS / "host.c"]

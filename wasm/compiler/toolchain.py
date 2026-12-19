@@ -8,9 +8,11 @@ import re
 import shutil
 import subprocess as sp
 
-from guest import LIB, compiler
+from runtime.wasm_runtime import ROOT, compiler
 
-HERE = Path(__file__).resolve().parent
+LIB = ROOT / "builds/0/lib"
+EDITOR = ROOT / "wasm/editor"
+PROJECT = ROOT / "wasm/helpers/project.mjs"
 CLANG = "https://registry.npmjs.org/@yowasp/clang/-/clang-22.0.0-git20695-13.tgz"
 
 
@@ -48,7 +50,7 @@ def stage(work, site, meta):
         else:
             shutil.copyfile(tools / asset.name, asset)
     for name in ("engine.mjs", "execute.mjs"):
-        shutil.copyfile(HERE / name, site / name)
+        shutil.copyfile(EDITOR / name, site / name)
 
     # The generated C uses the same ABI as the runtime. YoWASP's bundled
     # wasm32 WASI headers and startup objects do not have that ABI.
@@ -82,11 +84,11 @@ def stage(work, site, meta):
         # The native manifest covers the compiler and project sources.
         # Identify the browser-only build inputs once, at packaging time.
         stamp = sha256(json.dumps(sdk).encode())
-        for path in [HERE / "engine.mjs", HERE / "project.mjs", HERE / "translate.mjs", *assets]:
+        for path in [EDITOR / "engine.mjs", PROJECT, EDITOR / "translate.mjs", *assets]:
             stamp.update(path.name.encode())
             stamp.update(sha256(path.read_bytes()).digest())
         # A worker can identify a saved helper without loading the C SDK.
         (site / "project.mjs").write_text(
-            f"const toolchainStamp = '{stamp.hexdigest()}';\n" + (HERE / "project.mjs").read_text())
+            f"const toolchainStamp = '{stamp.hexdigest()}';\n" + PROJECT.read_text())
     with gzip.open(site / "sysroot.gz", "wt") as out:
         json.dump(sdk, out)

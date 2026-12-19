@@ -6,11 +6,11 @@ import {resolve, dirname, join} from 'node:path';
 import {gunzipSync, gzipSync} from 'node:zlib';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {application} from './export.mjs';
-import {writeApp} from '../../../tools/app-package/home-screen/package.mjs';
-import {packageInterfaces} from '../browser/interfaces.mjs';
+import {writeApp} from '../../tools/app-package/home-screen/package.mjs';
+import {packageInterfaces} from '../compiler/interfaces.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const root = resolve(here, '../../..');
+const root = resolve(here, '../..');
 const pkg = join(root, 'packages/x2cui');
 const [target, input, output] = process.argv.slice(2);
 const lower = target === '--lower';

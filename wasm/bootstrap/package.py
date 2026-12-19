@@ -9,7 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from prove import HERE, ROOT, stage_home
-from guest import compiler
+from runtime.wasm_runtime import compiler
 
 
 def package(work, output):

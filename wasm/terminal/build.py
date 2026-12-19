@@ -9,10 +9,10 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 INSTALLED = HERE.parent.name == "web"
-ROOT = HERE.parents[2]
+ROOT = HERE.parents[2] if INSTALLED else HERE.parents[1]
 BOX = ROOT / "packages/termbox2"
 if not INSTALLED:
-    sys.path.insert(0, str(HERE.parent / "project"))
+    sys.path.insert(0, str(HERE.parent / "runtime"))
 from wasm_runtime import build_runtime, compiler
 
 

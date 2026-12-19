@@ -6,8 +6,8 @@ import sys
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-sys.path.insert(0, str(HERE.parent / "browser"))
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE.parent / "compiler"))
 from build import build_compiler
 
 

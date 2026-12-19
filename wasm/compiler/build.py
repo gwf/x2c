@@ -9,9 +9,10 @@ import sys
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-sys.path.insert(0, str(HERE.parent / "project"))
-from guest import build_runtime, compiler
+ROOT = HERE.parents[1]
+EDITOR = HERE.parent / "editor"
+sys.path.insert(0, str(HERE.parent))
+from runtime.wasm_runtime import build_runtime, compiler
 
 
 def build_compiler(work, meta, stage_root=ROOT):
@@ -43,8 +44,8 @@ def build(work, output, playground, meta, *, site=False):
     build_compiler(work, meta)
     module = (work / "compiler.wasm").read_bytes()
     loader = (work / "compiler.mjs").read_text()
-    worker = (HERE / "translate.mjs").read_text()
-    editor = (HERE / "editor.js").read_text()
+    worker = (EDITOR / "translate.mjs").read_text()
+    editor = (EDITOR / "editor.js").read_text()
     examples = ["foreach.x"]
     if playground:
         from toolchain import stage
@@ -62,11 +63,11 @@ def build(work, output, playground, meta, *, site=False):
     if meta:
         examples = ["magic/compile-time.x", "magic/ways-to-agree.x",
                     "magic/meta-functions.x", "magic/fields.x", *examples]
-    page = (HERE / "editor.html").read_text()
+    page = (EDITOR / "editor.html").read_text()
     sources = {"examples/" + name: (ROOT / "examples" / name).read_text() for name in examples}
     if meta:
-        for name in ("callbacks/score.x", "project/cases/view.x"):
-            sources["experiments/wasm/" + name] = (HERE.parent / name).read_text()
+        for name in ("score.x", "view.x"):
+            sources["wasm/examples/" + name] = (HERE.parent / "examples" / name).read_text()
     output.write_text(page.replace("EXAMPLE_SOURCES", json.dumps(sources).replace("<", "\\u003c"))
                       .replace("WITH_META", "true" if meta else "false")
                       .replace("CAN_EXECUTE", "true" if playground else "false")

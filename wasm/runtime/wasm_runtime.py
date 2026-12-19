@@ -5,7 +5,7 @@ import subprocess as sp
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
+ROOT = HERE.parents[1]
 
 
 def compiler(stage_root=ROOT):

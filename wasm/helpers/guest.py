@@ -1,16 +1,3 @@
-"""Build a Memory64 reactor from one native project helper cache."""
-import os
-from pathlib import Path
-import subprocess as sp
-from tempfile import TemporaryDirectory
-
-from wasm_runtime import build_runtime, compiler
-
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-LIB = ROOT / "builds/0/lib"
-
-
 def guest_loop(source):
     """Replace pipe I/O and process startup in a private x2c source copy."""
     source = source.replace("read(in, bytes, sizeof bytes)", "pull(bytes, sizeof bytes)")
@@ -35,20 +22,3 @@ void run(void) {
   if (helper_input == NULL) setup_helper();
   _serve(_request(3, helper_input, helper_input_pos));
 """ + source[end:])
-
-
-def build_guest(work: Path, cache: Path, output: Path):
-    """Compile exactly the groups that made it into the native helper."""
-    project, = (cache / "meta").glob("project-*")
-    helper, = (cache / "meta").glob("support-*/meta-helper.x")
-    groups = [obj.with_suffix(".c") for obj in sorted(project.glob("group-*.o"))]
-    with TemporaryDirectory(dir=work) as tmp:
-        source = Path(tmp) / "loop.x"
-        source.write_text(guest_loop(helper.read_text()))
-        sp.run([ROOT / "builds/0/x2c", "translate", "-q", "--out-dir", tmp, source],
-               env=dict(os.environ, X2C_CACHE_DIR=str(work / "support")), check=True)
-        sp.run([*compiler(), "-iquote", project, HERE / "guest.c",
-                source.with_suffix(".c"), *groups, project / "tables.c",
-                HERE.parent / "empty-environment.c", work / "runtime.a",
-                "-sINITIAL_MEMORY=64MB", "-sSTACK_SIZE=8MB", "--no-entry",
-                "-sEXPORTED_FUNCTIONS=_run", "-o", output], check=True)
