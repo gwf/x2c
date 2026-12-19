@@ -14,9 +14,21 @@ an x2c source error. Generated C locations stay in the log.
 ## Graphical examples
 
 With the optional [x2cui SDK](../../wasm/ui/README.md), the explorer opens
-**Beauty of Nature**. Run `hp.x` for the hodgepodge machine or `lorenz.x`
-for the Lorenz attractor. The Graphics folder contains the existing x2cui
-samples. Without the SDK, the explorer opens the console examples.
+**Beauty of Nature**. Each example is one editable program.
+
+- [hp.x](../cbn/hp.x) shows the hodgepodge machine. Pause and step through
+  generations, switch palettes or adjust the infection rule in Settings.
+- [lorenz.x](../cbn/lorenz.x) plots the Lorenz attractor. Drag to rotate
+  the trajectory or select a plane or a time-delay plot.
+- [mandel.x](../cbn/mandel.x) draws the Mandelbrot set. Tap or drag a box
+  to zoom, use Back to retrace your steps or try Spiral for a close-up.
+- [lsys.x](../cbn/lsys.x) draws twelve L-system presets. Open Rules to
+  edit the axiom and replacements. Reset restores the selected preset.
+- [boids.x](../cbn/boids.x) shows a flock. Color indicates heading.
+  Open Settings to change the four steering weights as the birds fly.
+
+The Graphics folder contains the x2cui samples. Without the SDK, the
+explorer opens the console examples.
 
 Use **Expand** to give the running program the workspace. **Split** restores
 the source pane without restarting the program. Editing and failed builds
