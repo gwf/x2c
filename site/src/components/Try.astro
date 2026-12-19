@@ -18,6 +18,7 @@ sources[lispPath] = lisp;
   <section class="workspace">
     <div class="intro">
       <h1>Try x2c</h1>
+      <a href="../">Open the IDE</a>
       <p>Edit the source and inspect the C. Everything runs in your browser.</p>
       <div class="shortcuts">
         {uiPrograms.length > 0 && <button id="open-ui">Open x2cui &rarr;</button>}
@@ -130,7 +131,7 @@ sources[lispPath] = lisp;
         A loop that never yields can freeze the tab, including Stop. Use trusted code.</p>}
     </details>
   </section>
-  <script is:inline src="./editor.js"></script>
+  <script is:inline src="../editor.js"></script>
   <script is:inline define:vars={{sources, lispPath}}>
     const sample = document.getElementById("sample");
     const editor = document.getElementById("source");
@@ -153,7 +154,7 @@ sources[lispPath] = lisp;
       if (item) sample.value = item.value;
     }
     choose(new URL(location.href).searchParams.get("example"));
-    openEditor({sources, canRun:true, meta:true, lispPath});
+    openEditor({sources, canRun:true, meta:true, lispPath, assets:"../"});
     const openUI = document.getElementById("open-ui");
     if (openUI) openUI.onclick = () => {
       choose("x2cui/counter");

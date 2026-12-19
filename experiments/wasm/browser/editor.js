@@ -1,6 +1,6 @@
-function openEditor({sources, canRun, meta, lispPath}) {
+function openEditor({sources, canRun, meta, lispPath, assets = './'}) {
   const get = id => document.getElementById(id);
-  const host = meta ? new URL('./project.mjs', location.href).href : null;
+  const host = meta ? new URL(assets + 'project.mjs', location.href).href : null;
   const editor = get('source'), go = get('go'), run = get('run'), output = get('output');
   const statusLine = get('status'), actions = get('actions'), cancel = get('stop');
   const sample = get('sample'), edits = {}, form = get('repl'), line = get('expression');
@@ -9,7 +9,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
   const isUI = () => !!sample.selectedOptions[0]?.hasAttribute('data-ui');
   const tabs = screen ? ['app','c','h','console'] : ['c','h','console'];
   const embedded = get('binary');
-  let url = './translate.mjs', bytes;
+  let url = assets + 'translate.mjs', bytes;
   if (embedded) {
     for (const path of Object.keys(sources)) sample.add(new Option(path, path));
     url = URL.createObjectURL(new Blob([get('worker').textContent], {type:'text/javascript'}));
@@ -74,7 +74,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
     const frame = document.createElement('iframe');
     frame.title = 'x2cui application';
     frame.srcdoc = '<!doctype html><style>body{margin:0}canvas{display:block;max-width:100%;max-height:100vh;margin:auto}</style>' +
-      '<canvas id="canvas" tabindex="0"></canvas><script type="module" src="./ui/host.mjs"><\/script>';
+      '<canvas id="canvas" tabindex="0"></canvas><script type="module" src="' + assets + 'ui/host.mjs"><\/script>';
     const send = data => {
       if (frame.isConnected) report({data});
     };
@@ -133,7 +133,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
     }
     function buildOrRun() {
       show('console');
-      if (!runner) runner = new Worker('./execute.mjs', {type:'module'});
+      if (!runner) runner = new Worker(assets + 'execute.mjs', {type:'module'});
       runner.onerror = e => {
         runner.terminate();
         runner = null;
@@ -205,7 +205,7 @@ function openEditor({sources, canRun, meta, lispPath}) {
       helper = null;
     }
     if (!runner && (action === 'run' || action === 'compile')) {
-      runner = new Worker(isUI() ? './execute.mjs?ui' : './execute.mjs?console', {type:'module'});
+      runner = new Worker(assets + (isUI() ? 'execute.mjs?ui' : 'execute.mjs?console'), {type:'module'});
       runner.onerror = () => { runner = null; };
     }
     translator ??= new Worker(url, {type:'module'});

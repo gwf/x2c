@@ -60,6 +60,15 @@ files. A line with both code and a comment counts as code. The detailed
 `tools/repo-metrics.py --json` inventory instead reports physical lines,
 including comments and blanks, from tracked files.
 
+## Browser editors
+
+Set `X2C_TRY_DIR` to the prepared browser compiler directory for a static
+build. The site installs the [x2cui IDE](../examples/ide/README.md) at
+`/try/` and the classic editor at `/try/classic/`. Both use the same
+compiler workers under `/try/`. Links with an `example` parameter open
+the full classic catalog. Without the compiler directory, neither route
+is built.
+
 ## Public interface demos
 
 `/demos/` links to the component gallery, frame timing stress test, MDEdit,
