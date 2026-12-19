@@ -1,3 +1,5 @@
+"use strict";
+
 const params = new URLSearchParams(location.search);
 const name = params.get("app");
 const id = params.get("build");
@@ -5,6 +7,21 @@ const status = document.querySelector("#status");
 const button = document.querySelector("#build");
 const file = document.querySelector("#file");
 const key = new URL("./saved/" + id, location.href);
+// Keep Home Screen labels short. The source stem still selects the build.
+const labels = {
+  assoc:"Recall", bifur1d:"Bifurcation", boids:"Boids", ca:"Automata",
+  counter:"Counter", diffuse:"DLA", eipd:"IPD Ecology", gabump:"Peak",
+  gaipd:"IPD Genes", gastring:"Evolve Text", gasurf:"Nine Peaks",
+  gatask:"GA Tasks", gen1d:"1D Map", gsw:"Sheep & Wolf", henbif:"Henon Bif.",
+  hencon:"Henon Ctrl", henon:"Henon", henwarp:"Henon Warp",
+  hopfield:"Hopfield", hp:"Hodgepodge", ifs:"IFS", julia:"Julia",
+  life:"Life", lorenz:"Lorenz", lotka:"Lotka", lsys:"L-systems",
+  mail:"Mail", mandel:"Mandelbrot", mg:"Mackey-Glass", mlp:"Backprop",
+  mrcm:"MRCM", orders:"Orders", phase1d:"Cobweb", predprey:"Predators",
+  rossler:"Rossler", sipd:"Spatial IPD", spider:"Spider", stutter:"Stutter",
+  termites:"Termites", todo:"To Do", vants:"Virtual Ants",
+  zcs:"ZCS Woods", zcscup:"ZCS Cups"
+};
 const digest = async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))
   .toBase64({alphabet:"base64url", omitPadding:true});
 
@@ -19,7 +36,7 @@ async function run(bytes) {
   const {asm, offset} = await (await fetch("./bindings.json")).json();
   const host = await (await fetch("./host.mjs")).text();
   const frame = document.createElement("iframe");
-  frame.title = name;
+  frame.title = document.title;
   frame.sandbox = "allow-scripts";
   frame.srcdoc = `<!doctype html><style>body{margin:0;overflow:hidden}
     canvas{display:block;width:100vw;height:100dvh;touch-action:none;outline:none}</style>
@@ -53,7 +70,7 @@ async function run(bytes) {
 }
 
 async function worker(path, data) {
-  const w = new Worker(new URL(path, import.meta.url), {type:"module"});
+  const w = new Worker(new URL(path, location.href), {type:"module"});
   try {
     return await new Promise((resolve, reject) => {
       w.onerror = e => reject(Error(e.message));
@@ -83,16 +100,25 @@ async function rebuild() {
   await run(result.binary);
 }
 
-async function open() {
-  if (!/^[a-z0-9_-]+$/.test(name || "") || !/^[\w-]{43}$/.test(id || ""))
-    throw Error("Open a build link from the IDE.");
-  document.title = document.querySelector("h1").textContent = name;
-  // A Home Screen app has its own storage. Preserve the transfer URL.
-  const manifest = {name, display:"standalone", start_url:location.href,
+async function openBuild() {
+  if (!/^[a-z0-9_-]+$/.test(name || "") || !/^[\w-]{43}$/.test(id || "")) {
+    status.textContent = "This link is missing a valid app or build ID. Run the app in the IDE, select Host and scan the new code. Add it to your Home Screen again.";
+    document.querySelector("#install").hidden = true;
+    return;
+  }
+  const label = Object.hasOwn(labels, name) ? labels[name] : name;
+  const title = location.hash ? label + " " + id.slice(0, 4) : label;
+  document.title = document.querySelector("h1").textContent = title;
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').content = title;
+  // WebKit keeps the first manifest. Include the exact build and any edit.
+  const icon = document.querySelector('link[rel="apple-touch-icon"]').href;
+  const manifest = {name:title, short_name:title, display:"standalone", start_url:location.href,
     scope:new URL("./", location.href).href,
-    icons:[{src:new URL("./icon.png", location.href).href, sizes:"180x180", type:"image/png"}]};
-  document.querySelector('link[rel="manifest"]').href =
-    "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
+    icons:[{src:icon, sizes:"180x180", type:"image/png"}]};
+  const link = document.createElement("link");
+  link.rel = "manifest";
+  link.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
+  document.head.append(link);
   if (!WebAssembly.Suspending) throw Error("This app requires WebAssembly JSPI. Update Safari and iOS.");
   const saved = await caches.match(key).catch(() => null);
   if (saved) return run(await saved.arrayBuffer());
@@ -115,4 +141,4 @@ file.querySelector("input").onchange = async event => {
   const chosen = event.target.files[0];
   if (chosen) chosen.arrayBuffer().then(run).catch(fail);
 };
-open().catch(fail);
+openBuild().catch(fail);

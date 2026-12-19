@@ -6,7 +6,9 @@ async function hash(bytes) {
   return btoa(String.fromCharCode(...digest));
 }
 
-export async function bundle(assets, manifest, {install, worker, singleDocument = false}) {
+export async function bundle(assets, manifest, {
+  install, worker, singleDocument = false, dynamicManifest = false
+}) {
   const files = {...assets};
   // Each path must address exactly one file relative to this installation.
   for (const path of Object.keys(files)) {
@@ -32,12 +34,17 @@ export async function bundle(assets, manifest, {install, worker, singleDocument 
   const parts = html.split('<!-- home-screen -->');
   if (parts.length !== 2)
     throw Error('Place <!-- home-screen --> once in the head of index.html.');
-  files['index.html'] = encode(parts[0] + `<link rel="manifest" href="./app.webmanifest">
+  // A player that builds a manifest for each launch URL supplies its own link.
+  let link = '';
+  if (!dynamicManifest) {
+    link = '<link rel="manifest" href="./app.webmanifest">';
+    files['app.webmanifest'] = encode(JSON.stringify(app, null, 2) + '\n');
+  }
+  files['index.html'] = encode(parts[0] + `${link}
 <link rel="apple-touch-icon" href="${icon}">
 <link rel="icon" href="${icon}">
 <script type="module">
 ${install}</script>` + parts[1]);
-  files['app.webmanifest'] = encode(JSON.stringify(app, null, 2) + '\n');
 
   // Sort paths so ZIP order and filesystem traversal do not trigger updates.
   const digests = [];

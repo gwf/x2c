@@ -30,6 +30,46 @@ try {
   const phone = async () => browser.newPage({
     viewport:{width:390, height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true
   });
+  async function install(link) {
+    const tab = await phone();
+    // WebKit can retain the first manifest even if a script replaces it.
+    await tab.addInitScript(() => {
+      const observer = new MutationObserver(() => {
+        const first = document.querySelector('link[rel="manifest"]');
+        if (first) {
+          window.firstManifest = first.href;
+          observer.disconnect();
+        }
+      });
+      observer.observe(document, {childList:true, subtree:true});
+    });
+    await tab.goto(link.href);
+    const session = await tab.context().newCDPSession(tab);
+    const {url, data, errors} = await session.send("Page.getAppManifest");
+    assert.deepEqual(errors, []);
+    assert.equal(await tab.evaluate(() => window.firstManifest), url);
+    const manifest = JSON.parse(data);
+    const title = link.hash ? "Hodgepodge " + link.searchParams.get("build").slice(0, 4) : "Hodgepodge";
+    assert.equal(manifest.name, title);
+    assert.equal(manifest.short_name, title);
+    assert.equal(await tab.title(), title);
+    assert.equal(await tab.locator('meta[name="apple-mobile-web-app-title"]').getAttribute("content"), title);
+    const icon = await tab.locator('link[rel="apple-touch-icon"]').evaluate(el => el.href);
+    assert.equal(manifest.icons[0].src, icon);
+    assert.deepEqual(await tab.evaluate(async url => {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      return [image.naturalWidth, image.naturalHeight];
+    }, icon), [180, 180]);
+    assert.equal(manifest.start_url, link.href);
+    assert.equal(manifest.display, "standalone");
+    await tab.close();
+    // Open the installed URL with a fresh storage partition.
+    const app = await phone();
+    await app.goto(manifest.start_url);
+    return app;
+  }
   async function running(page, bytes) {
     await page.locator("main").waitFor({state:"hidden"});
     const key = new URL("./saved/" + new URL(page.url()).searchParams.get("build"), page.url()).href;
@@ -46,8 +86,7 @@ try {
   await canvas.waitFor();
   const original = await host();
   assert.equal(original.link.hash, "");
-  const stock = await phone();
-  await stock.goto(original.link.href);
+  const stock = await install(original.link);
   await running(stock, original.bytes);
   await stock.close();
 
@@ -65,13 +104,7 @@ try {
   assert.notDeepEqual(original.bytes, bytes);
   await editor.close();
 
-  const page = await phone();
-  await page.goto(link.href);
-  const session = await page.context().newCDPSession(page);
-  const {data, errors} = await session.send("Page.getAppManifest");
-  assert.deepEqual(errors, []);
-  assert.equal(JSON.parse(data).start_url, link.href);
-  assert.equal(JSON.parse(data).display, "standalone");
+  const page = await install(link);
   await page.click("#build");
   await running(page, bytes);
   await page.waitForFunction(() => navigator.serviceWorker.controller);
@@ -87,9 +120,8 @@ try {
   await page.close();
   console.log("Stock and edited builds, manifest, offline restart and rotation passed");
 
-  const files = await phone();
   link.hash = "file";
-  await files.goto(link.href);
+  const files = await install(link);
   const pick = buffer => files.locator("input").setInputFiles({name:"test.wasm", mimeType:"application/wasm", buffer});
   await pick(original.bytes);
   await files.getByText(/differs from the running app/).waitFor();
@@ -97,6 +129,10 @@ try {
   await pick(bytes);
   await running(files, bytes);
   console.log("Wrong build rejected and matching file launched");
+  await files.goto(new URL("./", link).href);
+  await files.getByText(/scan the new code/).waitFor();
+  assert.equal(await files.locator("#file").isVisible(), false);
+  assert.equal(await files.locator('link[rel="manifest"]').count(), 0);
 } finally {
   await browser.close();
 }

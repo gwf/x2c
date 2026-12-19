@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="">
 <title>x2c app</title>
 <!-- home-screen -->
 <style>
@@ -25,11 +26,12 @@
   <p id="status" role="status">Opening app...</p>
   <button id="build" hidden>Build and open</button>
   <p id="file" hidden>Or select the matching .wasm file saved from the IDE.<br><input type="file" aria-label="Choose build"></p>
-  <p>In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add.
+  <p id="install">In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add.
   Open the icon once while online.</p>
   <a href="./notices.txt">Licenses and notices</a>
 </main>
 <output id="offline" data-transient hidden></output>
-<script type="module" src="./player.mjs"></script>
+<!-- Publish the manifest during parsing, before WebKit records the launch URL. -->
+<script src="./player.js"></script>
 </body>
 </html>
