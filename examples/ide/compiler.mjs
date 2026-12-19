@@ -1,7 +1,7 @@
 // The IDE owns the draft. Keep one successful executable and the browser
 // objects that cannot cross into its Wasm memory here.
 const STAGE = 1, OUTPUT = 2, LAUNCH = 3, EXITED = 4, FAILED = 5, LOCATION = 6,
-  READY = 7, CLOSED = 8;
+  READY = 7, CLOSED = 8, INPUT = 9;
 
 export function compiler() {
   const events = [];
@@ -88,9 +88,9 @@ export function compiler() {
       if (match) events.push([LOCATION, match[1] + ":" + match[2]]);
     }
     function launch() {
-      if (ui) return openApp(executable);
+      if (ui) return openApp({...executable, interruptible:true});
       events.push([LAUNCH, "Running"]);
-      runner.postMessage({module:executable.module});
+      runner.postMessage({module:executable.module, interactive:true});
     }
     runner ??= new Worker(new URL(ui ? "./execute.mjs?ui" : "./execute.mjs?console", import.meta.url), {type:"module"});
     runner.onerror = event => {
@@ -101,6 +101,7 @@ export function compiler() {
     runner.onmessage = ({data}) => {
       if (data.error) return fail(data.error);
       if (data.stage) return stage(data.stage);
+      if (data.input) return events.push([INPUT, ""]);
       if (data.stdout) return events.push([OUTPUT, data.stdout]);
       if (data.module) {
         executable = {source, module:data.module, offset:data.offset, asm:data.asm};
@@ -128,9 +129,9 @@ export function compiler() {
       if (data.error) return fail(data.error);
       helper = data.helper;
       const {name, c, h} = data;
-      runner.postMessage({name, c, h, ui});
+      runner.postMessage({name, c, h, ui, interactive:true});
     };
     translator.postMessage({input, source, host, helper, ui, packaged:true});
   }
-  return {events, run, stop, place};
+  return {events, run, stop, place, send:line => runner.postMessage({line})};
 }

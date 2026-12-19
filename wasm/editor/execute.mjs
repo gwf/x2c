@@ -25,6 +25,24 @@ function write(bytes) {
   if (!sent || performance.now() - sent >= 40) flush();
 }
 
+// Keep partial lines and EOF local to a single execution.
+function stdin() {
+  let bytes = new Uint8Array(), eof = false;
+  return async target => {
+    if (!bytes.length && !eof) {
+      flush();
+      postMessage({input:true});
+      const {data} = await new Promise(resolve => self.addEventListener('message', resolve, {once:true}));
+      if (data.line === null) eof = true;
+      else bytes = new TextEncoder().encode(data.line + '\n');
+    }
+    const n = Math.min(bytes.length, target.length);
+    target.set(bytes.subarray(0, n));
+    bytes = bytes.subarray(n);
+    return n;
+  };
+}
+
 function evaluate(source) {
   const bytes = new TextEncoder().encode(source + '\0');
   const ptr = session.malloc(BigInt(bytes.length));
@@ -41,7 +59,8 @@ function evaluate(source) {
   return {value};
 }
 
-self.onmessage = async ({data:{name, c, h, module, lisp, ui, expression}}) => {
+self.onmessage = async ({data:{name, c, h, module, lisp, ui, expression, interactive, line}}) => {
+  if (line !== undefined) return;
   let stage = 'Execution';
   size = sent = 0;
   try {
@@ -51,7 +70,7 @@ self.onmessage = async ({data:{name, c, h, module, lisp, ui, expression}}) => {
       else if (lisp) {
         session = instantiate(module, {}, write);
         result = {ready:true};
-      } else result = instantiate(module, {}, write);
+      } else result = await instantiate(module, {}, write, interactive ? stdin() : null);
       pending += decoder.decode();
       flush();
       postMessage(result);
@@ -65,7 +84,7 @@ self.onmessage = async ({data:{name, c, h, module, lisp, ui, expression}}) => {
     postMessage(compile(files, [name + '.c'], lisp && 'lisp', name => {
       stage = name;
       postMessage({stage});
-    }));
+    }, interactive));
   } catch (e) {
     session = null;
     pending += decoder.decode();

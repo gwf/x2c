@@ -16,3 +16,7 @@ EM_JS(int, ide_poll, (char *text, int capacity), {
   stringToUTF8(event[1], Number(text), capacity);
   return event[0];
 });
+
+EM_JS(void, ide_send, (const char *line), {
+  Module.ide.send(line ? UTF8ToString(Number(line)) : null);
+});

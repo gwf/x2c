@@ -97,7 +97,7 @@ export async function prepare(extend) {
 
 // Standalone Emscripten passes 64-bit addresses and sizes, including the
 // two fields of each iovec. These programs have no files or environment.
-export function instantiate(module, env = {}, write) {
+export function instantiate(module, env = {}, write, read) {
   let instance, code = 0, size = 0;
   const exit = {};
   const output = write ? null : new Uint8Array(1024 * 1024);
@@ -146,6 +146,23 @@ export function instantiate(module, env = {}, write) {
       return 0;
     }
   };
+  if (read) {
+    // A short read into the first nonempty vector is sufficient. Leave the
+    // synchronous EOF implementation in place for helpers and classic runs.
+    wasi.fd_read = new WebAssembly.Suspending(async (fd, iov, count, n) => {
+      if (fd !== 0) return 8;
+      const view = memory();
+      for (let i = 0, p = Number(iov); i < count; i++, p += 16) {
+        const length = Number(view.getBigUint64(p + 8, true));
+        if (!length) continue;
+        const offset = Number(view.getBigUint64(p, true));
+        put(n, await read(new Uint8Array(view.buffer, offset, length)));
+        return 0;
+      }
+      put(n, 0);
+      return 0;
+    });
+  }
   for (const name of unsupported) {
     env[name] = () => { throw Error('Unsupported in the playground: ' + name); };
   }
@@ -154,6 +171,11 @@ export function instantiate(module, env = {}, write) {
   if (instance.exports._initialize) {
     instance.exports._initialize();
     return instance.exports;
+  }
+  if (read) {
+    return WebAssembly.promising(instance.exports._start)().catch(e => {
+      if (e !== exit) throw e;
+    }).then(() => ({code, output:text()}));
   }
   try { instance.exports._start(); }
   catch (e) {

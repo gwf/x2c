@@ -1,6 +1,6 @@
 // package.mjs appends this to the Emscripten module for both the
 // editor frame and the standalone HTML application.
-window.launch = async ({module, offset, asm}, report, restore) => {
+window.launch = async ({module, offset, asm, interruptible}, report, restore) => {
   const canvas = document.querySelector('canvas');
   if (!WebAssembly.Suspending) throw Error('x2cui requires WebAssembly JSPI.');
   if (!canvas.getContext('webgl2')) throw Error('x2cui requires WebGL 2.');
@@ -11,6 +11,21 @@ window.launch = async ({module, offset, asm}, report, restore) => {
     for (const [name, fn] of Object.entries(imports.env)) {
       if (name.startsWith('emscripten_asm_const_'))
         imports.env[name] = (address, ...rest) => fn(address - shift, ...rest);
+    }
+    if (interruptible) {
+      // Only suspend after a long uninterrupted task. Normal frame yields
+      // let the timer clear the deadline. Synchronous constructors cannot
+      // call JSPI, even if the import would return without suspending.
+      let deadline;
+      imports.env.__ide_poll = () => {
+        if (!deadline) {
+          deadline = performance.now() + 50;
+          setTimeout(() => { deadline = 0; }, 0);
+        }
+        return performance.now() >= deadline;
+      };
+      imports.env.__ide_yield = new WebAssembly.Suspending(() =>
+        new Promise(resolve => setTimeout(resolve, 0)));
     }
     const instance = new WebAssembly.Instance(module, imports);
     const e = instance.exports;
