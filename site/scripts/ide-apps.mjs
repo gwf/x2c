@@ -18,12 +18,12 @@ const app = join(target, "app");
 const image = {src:"icon.png", sizes:"180x180", type:"image/png"};
 await writeApp(app, {
   "index.html":Buffer.from(finalizeDestination(read("examples/ide/app/index.html", "utf8"))),
-  "player.mjs":read("examples/ide/app/player.mjs"),
+  "player.js":read("examples/ide/app/player.js"),
   "host.mjs":read(join(target, "ui/host.mjs")),
   "bindings.json":Buffer.from(JSON.stringify({asm, offset})),
   "notices.txt":read(join(target, "ui/notices.txt")),
   "icon.png":read("site/public/apple-touch-icon.png")
-}, {name:"x2c", icons:[image]});
+}, {name:"x2c", icons:[image]}, {dynamicManifest:true});
 
 const fetch = globalThis.fetch;
 globalThis.fetch = (url, ...args) => url.protocol === "file:"

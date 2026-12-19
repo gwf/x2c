@@ -25,11 +25,12 @@
   <p id="status" role="status">Opening app...</p>
   <button id="build" hidden>Build and open</button>
   <p id="file" hidden>Or select the matching .wasm file saved from the IDE.<br><input type="file" aria-label="Choose build"></p>
-  <p>In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add.
+  <p id="install">In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add.
   Open the icon once while online.</p>
   <a href="./notices.txt">Licenses and notices</a>
 </main>
 <output id="offline" data-transient hidden></output>
-<script type="module" src="./player.mjs"></script>
+<!-- Publish the manifest during parsing, before WebKit records the launch URL. -->
+<script src="./player.js"></script>
 </body>
 </html>

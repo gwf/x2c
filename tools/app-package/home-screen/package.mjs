@@ -4,8 +4,8 @@ import {mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {bundle} from './bundle.mjs';
 
-export async function writeApp(output, assets, manifest, {singleDocument = false} = {}) {
-  const files = await prepare(assets, manifest, singleDocument);
+export async function writeApp(output, assets, manifest, options) {
+  const files = await prepare(assets, manifest, options);
   mkdirSync(output);
   let size = 0;
   for (const [name, bytes] of Object.entries(files)) {
@@ -17,10 +17,10 @@ export async function writeApp(output, assets, manifest, {singleDocument = false
   console.log(Object.keys(files).length, 'files,', size, 'bytes');
 }
 
-function prepare(assets, manifest, singleDocument) {
+function prepare(assets, manifest, options) {
   const source = name => readFileSync(new URL(name, import.meta.url), 'utf8');
   return bundle(assets, manifest, {
-    install:source('install.js'), worker:source('worker.js'), singleDocument
+    ...options, install:source('install.js'), worker:source('worker.js')
   });
 }
 
@@ -47,7 +47,7 @@ export function packFiles(files, output) {
   if (!files['app.webmanifest']) throw Error('Missing app.webmanifest in the public directory.');
   const manifest = JSON.parse(files['app.webmanifest']);
   delete files['app.webmanifest'];
-  return output ? writeApp(output, files, manifest) : prepare(files, manifest, false);
+  return output ? writeApp(output, files, manifest) : prepare(files, manifest);
 }
 
 if (import.meta.main) {

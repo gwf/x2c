@@ -1,3 +1,5 @@
+"use strict";
+
 const params = new URLSearchParams(location.search);
 const name = params.get("app");
 const id = params.get("build");
@@ -53,7 +55,7 @@ async function run(bytes) {
 }
 
 async function worker(path, data) {
-  const w = new Worker(new URL(path, import.meta.url), {type:"module"});
+  const w = new Worker(new URL(path, location.href), {type:"module"});
   try {
     return await new Promise((resolve, reject) => {
       w.onerror = e => reject(Error(e.message));
@@ -83,16 +85,21 @@ async function rebuild() {
   await run(result.binary);
 }
 
-async function open() {
-  if (!/^[a-z0-9_-]+$/.test(name || "") || !/^[\w-]{43}$/.test(id || ""))
-    throw Error("Open a build link from the IDE.");
+async function openBuild() {
+  if (!/^[a-z0-9_-]+$/.test(name || "") || !/^[\w-]{43}$/.test(id || "")) {
+    status.textContent = "This link is missing a valid app or build ID. Run the app in the IDE, select Host and scan the new code. Add it to your Home Screen again.";
+    document.querySelector("#install").hidden = true;
+    return;
+  }
   document.title = document.querySelector("h1").textContent = name;
-  // A Home Screen app has its own storage. Preserve the transfer URL.
+  // WebKit keeps the first manifest. Include the exact build and any edit.
   const manifest = {name, display:"standalone", start_url:location.href,
     scope:new URL("./", location.href).href,
     icons:[{src:new URL("./icon.png", location.href).href, sizes:"180x180", type:"image/png"}]};
-  document.querySelector('link[rel="manifest"]').href =
-    "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
+  const link = document.createElement("link");
+  link.rel = "manifest";
+  link.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
+  document.head.append(link);
   if (!WebAssembly.Suspending) throw Error("This app requires WebAssembly JSPI. Update Safari and iOS.");
   const saved = await caches.match(key).catch(() => null);
   if (saved) return run(await saved.arrayBuffer());
@@ -115,4 +122,4 @@ file.querySelector("input").onchange = async event => {
   const chosen = event.target.files[0];
   if (chosen) chosen.arrayBuffer().then(run).catch(fail);
 };
-open().catch(fail);
+openBuild().catch(fail);
