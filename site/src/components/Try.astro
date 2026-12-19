@@ -2,13 +2,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "./SiteHeader.astro";
 import { editable, exampleEntries, exampleRoute, uiPrograms } from "../lib/example-catalog";
-import lisp from "../../../experiments/wasm/browser/lisp.x?raw";
-import pocket from "../../../experiments/wasm/ui/pocket-counter.x?raw";
+import lisp from "../../../wasm/examples/lisp.x?raw";
+import pocket from "../../../wasm/examples/pocket-counter.x?raw";
 
 const base = import.meta.env.BASE_URL;
 const entries = exampleEntries.filter(editable);
-const lispPath = "experiments/wasm/browser/lisp.x";
-const apps = uiPrograms.length ? [...uiPrograms, {path:"experiments/wasm/ui/pocket-counter.x",
+const lispPath = "wasm/examples/lisp.x";
+const apps = uiPrograms.length ? [...uiPrograms, {path:"wasm/examples/pocket-counter.x",
   id:"x2cui/pocket-counter", source:pocket, link:""}] : [];
 const sources = Object.fromEntries([...entries, ...apps].map(entry => [entry.path, entry.source]));
 sources[lispPath] = lisp;

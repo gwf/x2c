@@ -86,10 +86,10 @@ static void copy_support(Path destination) {
     ("src/components" ("*.x") ("src/components"))
     ("builds/0/lib" ("*.h") ("include/x2c"))
     ("tools/app-package/home-screen" ("*.mjs" "*.js") ("etc/web"))
-    ("experiments/wasm/terminal"
+    ("wasm/terminal"
       ("build.py" "package*.json" "program.html" "app.webmanifest" "terminal*.mjs")
       ("etc/web/terminal"))
-    ("experiments/wasm/project" ("wasm_runtime.py") ("etc/web/terminal"))
+    ("wasm/runtime" ("wasm_runtime.py") ("etc/web/terminal"))
     ("site/public" ("apple-touch-icon.png") ("etc/web/terminal"))
     ("builds/0/lib" ("digest-native.c" "task-native.c") ("etc/web/terminal"))
     ("etc" ("*.xlisp" "*.x") ("etc"))

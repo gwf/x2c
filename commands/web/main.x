@@ -14,7 +14,7 @@ int main(int argc, char **argv) {
   Path tools = Path.join(x2c_get_root(), "etc/web");
   if (op == "build") {
     Path terminal = tools.is_dir() ? tools.join("terminal") :
-      Path.join(x2c_get_root(), "experiments/wasm/terminal");
+      Path.join(x2c_get_root(), "wasm/terminal");
     char **args = xcalloc(argc + 3, sizeof(char *));
     args[0] = "python3";
     args[1] = "-B";
