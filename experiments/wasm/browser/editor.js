@@ -204,13 +204,13 @@ function openEditor({sources, canRun, meta, lispPath}) {
       discardTranslator();
       helper = null;
     }
-    if (!runner && isUI() && (action === 'run' || action === 'compile')) {
-      runner = new Worker('./execute.mjs?ui', {type:'module'});
+    if (!runner && (action === 'run' || action === 'compile')) {
+      runner = new Worker(isUI() ? './execute.mjs?ui' : './execute.mjs?console', {type:'module'});
       runner.onerror = () => { runner = null; };
     }
     translator ??= new Worker(url, {type:'module'});
-    function translated({helper:next, ...data}) {
-      if (data.error || !isUI() || !data.stats?.reused) discardTranslator();
+    function translated({helper:next, reusable, ...data}) {
+      if (!reusable) discardTranslator();
       record('Translate');
       helper = next;
       helperUI = isUI();

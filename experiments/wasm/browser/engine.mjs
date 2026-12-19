@@ -34,6 +34,16 @@ export async function sysroot(extend) {
   const {runLLVM} = await import('./clang/bundle.js');
   const sdk = await archive('sysroot.gz');
   extend?.(sdk.includes);
+  // YoWASP encodes string files on every invocation. Encode the fixed
+  // header tree once, including any package headers added above.
+  const encoder = new TextEncoder();
+  function encodeHeaders(dir) {
+    for (const [name, entry] of Object.entries(dir)) {
+      if (typeof entry === 'string') dir[name] = encoder.encode(entry);
+      else encodeHeaders(entry);
+    }
+  }
+  encodeHeaders(sdk.includes);
   await runLLVM(null, {}, {fetchProgress:() => {}});
   return {...sdk, runLLVM};
 }
