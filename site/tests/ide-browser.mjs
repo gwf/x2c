@@ -10,11 +10,11 @@ try {
   // Observe the existing protocol without adding a test API to the application.
   await page.addInitScript(() => {
     window.runs = [];
-    window.builds = 0;
+    window.builds = [];
     window.errors = [];
     window.Worker = class extends Worker {
       postMessage(data, ...args) {
-        if (data.source !== undefined) builds++;
+        if (data.source !== undefined) builds.push(data.input);
         if (data.module) runs.push({text:""});
         super.postMessage(data, ...args);
       }
@@ -48,18 +48,51 @@ try {
     await page.waitForFunction(i => runs[i]?.exit !== undefined, index);
     assert.deepEqual(await page.evaluate(i => runs[i], index), {text:expected, exit:0});
   }
+  const graphics = await page.locator("#canvas").evaluate(c => JSON.parse(c.dataset.programs).length > 0);
+  if (graphics) {
+    const app = page.locator('iframe[title="Program output"]');
+    const canvas = page.frameLocator('iframe[title="Program output"]').locator("canvas");
+    await play();
+    await canvas.waitFor();
+    assert.equal(await page.evaluate(() => builds.at(-1)), "examples/cbn/hp.x");
+    const first = await app.elementHandle();
+    const width = (await app.boundingBox()).width;
+    await canvas.click({position:{x:40,y:28}, delay:100});
+    await click(1235, 64); // Expand, then return to the split view.
+    await page.waitForFunction(w => document.querySelector("iframe").clientWidth > w, width + 100);
+    await click(1240, 64);
+    await edit("int main(");
+    await play();
+    await page.waitForFunction(() => errors.length);
+    assert.match(await page.evaluate(() => errors.pop()), /hp\.x:1:/);
+    assert.ok(await first.evaluate(frame => frame.isConnected));
+    await click(1050, 26); // Restore the original and reuse its executable.
+    await play();
+    await first.waitForElementState("hidden");
+    await canvas.waitFor();
+    assert.equal(await page.evaluate(() => builds.length), 2);
+    await click(1145, 26); // Stop the running application.
+    await app.waitFor({state:"detached"});
+    await click(130, 168); // lorenz.x
+    await play();
+    await canvas.waitFor();
+    assert.equal(await page.evaluate(() => builds.at(-1)), "examples/cbn/lorenz.x");
+    await click(130, 239); // foreach.x
+    await app.waitFor({state:"detached"});
+    console.log("Graphical demos, expand, failed build, reuse, Stop and switch passed");
+  }
   const original = "v = 1\nv = 2\nv = 3\n";
   await run(0, original);
   await run(1, original);
-  assert.equal(await page.evaluate(() => builds), 1);
+  assert.equal(await page.evaluate(() => builds.filter(file => file.endsWith("foreach.x")).length), 1);
   await edit("int main(void) { return 1 }");
   await play();
   await page.waitForFunction(() => errors.length);
   assert.match(await page.evaluate(() => errors[0]), /foreach\.x:1:/);
   await edit('int main(void) { puts("edited"); }');
   await run(2, "edited\n");
-  await click(128, 208);
-  await click(128, 136);
+  await click(128, graphics ? 310 : 208);
+  await click(128, graphics ? 239 : 136);
   await run(3, "edited\n");
   await edit("int main(void) { for (;;) {} }");
   await play();

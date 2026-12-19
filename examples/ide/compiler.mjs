@@ -1,6 +1,7 @@
 // The IDE owns the draft. Keep one successful executable and the browser
 // objects that cannot cross into its Wasm memory here.
-const STAGE = 1, OUTPUT = 2, LAUNCH = 3, EXITED = 4, FAILED = 5, LOCATION = 6;
+const STAGE = 1, OUTPUT = 2, LAUNCH = 3, EXITED = 4, FAILED = 5, LOCATION = 6,
+  READY = 7, CLOSED = 8;
 
 export function compiler() {
   const events = [];
@@ -8,7 +9,62 @@ export function compiler() {
   let translator, runner, executable, helper, path;
   const stage = text => events.push([STAGE, text]);
 
+  // Keep the previous app visible until its replacement initializes.
+  let frame, pending;
+  function place(x, y, width, height) {
+    if (!frame || width <= 0 || height <= 0) return;
+    Object.assign(frame.style, {
+      left:x * 100 + "%", top:y * 100 + "%",
+      width:width * 100 + "%", height:height * 100 + "%", visibility:"visible"
+    });
+  }
+
+  function openApp(program) {
+    const next = document.createElement("iframe");
+    pending = next;
+    next.title = "Program output";
+    next.style.cssText = "position:fixed;border:0;visibility:hidden";
+    next.srcdoc = `<!doctype html><style>
+      body {margin:0; overflow:hidden}
+      canvas {display:block; width:100vw; height:100vh; outline:none}
+      </style><canvas tabindex="0" id="canvas"></canvas>
+      <script type="module" src="./ui/host.mjs"></script>`;
+    function report(data) {
+      if (!next.isConnected) return;
+      if (data.ready) {
+        frame?.remove();
+        frame = next;
+        pending = null;
+        events.push([READY, "Application running"]);
+      } else if (data.stdout) {
+        stage(data.stdout.trimEnd());
+      } else {
+        next.remove();
+        const detail = data.error || "Exit " + data.code;
+        if (pending === next) {
+          pending = null;
+          events.push([FAILED, detail]);
+        } else {
+          frame = null;
+          events.push([CLOSED, detail]);
+        }
+      }
+    }
+    next.onload = async () => {
+      if (!next.isConnected) return;
+      try {
+        await next.contentWindow.launch(program, report);
+      } catch (error) {
+        report({error:String(error)});
+      }
+    };
+    document.body.append(next);
+  }
+
   function stop() {
+    pending?.remove();
+    frame?.remove();
+    frame = pending = null;
     for (const worker of [translator, runner]) {
       if (!worker) continue;
       worker.onmessage = worker.onerror = null;
@@ -18,7 +74,7 @@ export function compiler() {
     events.length = 0;
   }
 
-  function run(input, source) {
+  function run(input, source, ui) {
     const start = performance.now();
     const elapsed = () => Math.round(performance.now() - start) + " ms";
     if (path !== input) {
@@ -32,10 +88,11 @@ export function compiler() {
       if (match) events.push([LOCATION, match[1] + ":" + match[2]]);
     }
     function launch() {
+      if (ui) return openApp(executable);
       events.push([LAUNCH, "Running"]);
       runner.postMessage({module:executable.module});
     }
-    runner ??= new Worker(new URL("./execute.mjs?console", import.meta.url), {type:"module"});
+    runner ??= new Worker(new URL(ui ? "./execute.mjs?ui" : "./execute.mjs?console", import.meta.url), {type:"module"});
     runner.onerror = event => {
       runner.terminate();
       runner = null;
@@ -46,7 +103,7 @@ export function compiler() {
       if (data.stage) return stage(data.stage);
       if (data.stdout) return events.push([OUTPUT, data.stdout]);
       if (data.module) {
-        executable = {source, module:data.module};
+        executable = {source, module:data.module, offset:data.offset, asm:data.asm};
         stage("Built in " + elapsed());
         return launch();
       }
@@ -71,9 +128,9 @@ export function compiler() {
       if (data.error) return fail(data.error);
       helper = data.helper;
       const {name, c, h} = data;
-      runner.postMessage({name, c, h});
+      runner.postMessage({name, c, h, ui});
     };
-    translator.postMessage({input, source, host, helper, packaged:true});
+    translator.postMessage({input, source, host, helper, ui, packaged:true});
   }
-  return {events, run, stop};
+  return {events, run, stop, place};
 }

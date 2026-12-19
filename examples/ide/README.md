@@ -11,6 +11,19 @@ workers outside the IDE's memory. A new launch clears the output. A failed
 build leaves the previous output visible. Use the build panel to jump to
 an x2c source error. Generated C locations stay in the log.
 
+## Graphical examples
+
+With the optional [x2cui SDK](../../wasm/ui/README.md), the explorer opens
+**Beauty of Nature**. Run `hp.x` for the hodgepodge machine or `lorenz.x`
+for the Lorenz attractor. The Graphics folder contains the existing x2cui
+samples. Without the SDK, the explorer opens the console examples.
+
+Use **Expand** to give the running program the workspace. **Split** restores
+the source pane without restarting the program. Editing and failed builds
+leave the current app running. **Run** launches a fresh instance after a
+successful build. **Stop** or selecting another file closes the app.
+Graphical programs write their text output to the build log.
+
 ## Build
 
 Use a checkout with stage zero and the x2cui prerequisites. From the root,
@@ -37,6 +50,8 @@ node site/tests/try-browser.mjs http://127.0.0.1:8000/
 ## Limits
 
 The editor uses C syntax colors. Each draft has room for 65,535 UTF-8
-bytes. The output terminal displays stdout and has no interactive input.
-Open the classic editor for the full catalog, Lisp, generated C, graphical
-apps and exports. An existing `/try/?example=...` link opens that editor.
+bytes. The console displays stdout and has no interactive input. Graphical
+programs use the same browser thread as the IDE and must yield through
+`App.frame()`. A program that blocks that thread can prevent Stop from
+responding. Open the classic editor for the full original catalog, Lisp,
+generated C and exports. An existing `/try/?example=...` link opens that editor.

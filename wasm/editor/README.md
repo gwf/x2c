@@ -89,7 +89,8 @@ python3 -B -m http.server 0 --bind 127.0.0.1 --directory "$d/preview"
 For the graphical examples, use the [UI build](../ui/README.md#build-the-ui-editor).
 Without `X2C_TRY_DIR`, the site build omits the editor.
 
-Open `/try/` on the printed server. Change `gusts` to `wind` and click
+Open `/try/` on the printed server for the [x2cui IDE](../../examples/ide/README.md).
+Open `/try/classic/` for the original editor. Change `gusts` to `wind` and click
 **Run All**. The output changes because the meta function reads the struct
 fields during translation. Opening an example loads only its source.
 

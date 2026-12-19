@@ -3,18 +3,21 @@ import "x2cui" with App, Offscreen, TextField, Ui;
 
 // Each sample is an independent, single-source project.
 typedef struct Document {
-  String path, name;
+  String path, name, original;
   TextField source;
   bool opened, changed;
 } Document;
 
-static Document docs[] = {
+static Document samples[] = {
   { "examples/foreach.x", "foreach.x" },
   { "examples/power/iterators.x", "iterators.x" },
   { "examples/power/match.x", "match.x" },
   { "examples/magic/fields.x", "fields.x" }
 };
-enum { COUNT = sizeof docs / sizeof docs[0] };
+enum { CONSOLE_COUNT = sizeof samples / sizeof samples[0] };
+static Document *docs;
+static int count, graphics_start;
+static bool live, expanded;
 static int selected, line, column, problem, problem_column;
 static bool edited_since_run;
 static bool explorer = true, panel = true, busy, jump;
@@ -25,6 +28,7 @@ static cui_terminal_line entries[512], rows[8192];
 
 static void stop(void) {
   ide_stop();
+  live = expanded = false;
   busy = false;
   logbook.printf("Stopped\n");
   status = "Stopped";
@@ -54,11 +58,11 @@ static void play(void) {
   status = "Building";
   cui_terminal_clear(&logbook);
   logbook.printf("Run %s\n", d.path);
-  ide_run(d.path, d.source.buffer);
+  ide_run(d.path, d.source.buffer, selected >= CONSOLE_COUNT);
 }
 
 // Matches compiler.mjs. Only a new launch replaces the previous output.
-enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION };
+enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED };
 
 static void receive(void) {
   int event;
@@ -77,11 +81,21 @@ static void receive(void) {
         cui_terminal_clear(&output);
         status = "Running";
         break;
+      case READY:
+        live = true;
+        busy = false;
+        status = "Running";
+        break;
+      case CLOSED:
+        live = expanded = false;
+        if (!busy) status = "Closed";
+        break;
       case EXITED:
         busy = false;
         status = "Finished";
         break;
       case FAILED:
+        expanded = false;
         busy = false;
         panel = true;
         status = "Failed";
@@ -99,18 +113,25 @@ static void files(Ui ui, int first, int end) {
 
 static void sidebar(Ui ui) {
   static bool basics = true, power = true, magic = true;
+  static bool nature = true, graphics = true;
   ui.column (width: 190, height: fill, bg: surface, pad: 12, gap: 6) {
     ui.text("EXPLORER", size: 11, color: text_secondary);
-    ui.tree ("Basics", basics) files(ui, 0, 1);
-    ui.tree ("Power", power) files(ui, 1, 3);
-    ui.tree ("Magic", magic) files(ui, 3, COUNT);
+    ui.scroll (id: "projects", height: fill, width: fill, gap: 6) {
+      if (graphics_start > CONSOLE_COUNT)
+        ui.tree ("Beauty of Nature", nature) files(ui, CONSOLE_COUNT, graphics_start);
+      ui.tree ("Basics", basics) files(ui, 0, 1);
+      ui.tree ("Power", power) files(ui, 1, 3);
+      ui.tree ("Magic", magic) files(ui, 3, CONSOLE_COUNT);
+      if (count > graphics_start)
+        ui.tree ("Graphics", graphics) files(ui, graphics_start, count);
+    }
   }
 }
 
 static void edit(Ui ui) {
   ui.column (width: fill, height: fill, gap: 4) {
-    ui.row (gap: 2, align: center, width: fill) {
-      for (int i = 0; i < COUNT; i++) if (docs[i].opened) ui.id (i) {
+    ui.row (gap: 2, wrap: true, align: center, width: fill) {
+      for (int i = 0; i < count; i++) if (docs[i].opened) ui.id (i) {
         if (ui.button(docs[i].name, size: sm, variant: i == selected ?
                       CUI_BUTTON_SECONDARY : CUI_BUTTON_GHOST)) choose(i);
         if (docs[i].changed) ui.text("*", color: accent);
@@ -145,6 +166,26 @@ static void build_panel(Ui ui) {
   }
 }
 
+static void result_pane(Ui ui) {
+  ui.column (width: fill, height: fill, gap: 8) {
+    if (live) {
+      ui.row (width: fill, align: center) {
+        ui.box (width: fill) ui.text("OUTPUT", size: 11, color: text_secondary);
+        if (ui.button(expanded ? "Split" : "Expand", size: sm, variant: ghost))
+          expanded = !expanded;
+      }
+      ui.box (id: "guest", width: fill, height: fill) {}
+      cui_rect r = ui.get_rect(ui.make_id("guest"));
+      cui_vec2 view = ui.viewport_size();
+      if (view.x > 0 && view.y > 0)
+        ide_place(r.x / view.x, r.y / view.y, r.w / view.x, r.h / view.y);
+    } else {
+      ui.text("OUTPUT", size: 11, color: text_secondary);
+      ui.terminal("output", output, height: -1, size: 15, no_input: true);
+    }
+  }
+}
+
 static void draw(Ui ui) {
   static float horizontal = 0.63f, vertical = 0.74f;
   receive();
@@ -156,16 +197,18 @@ static void draw(Ui ui) {
       ui.text("Playground", font: medium);
       ui.box (width: fill) ui.text(docs[selected].path, color: text_muted);
       if (ui.button("Restore", icon: rotate_ccw, variant: ghost, size: sm)) {
-        docs[selected].source.set(docs[selected].path.open("r").string_close());
+        docs[selected].source.set(docs[selected].original);
         docs[selected].changed = false;
         edited_since_run = true;
         problem = 0;
       }
+      if (live && !busy && ui.button("Stop", icon: square, variant: ghost)) stop();
       if (ui.button(busy ? "Stop" : "Run", variant: primary,
                     disabled: !ide_available(),
                     icon: busy ? CUI_ICON_SQUARE : CUI_ICON_PLAY)) run = true;
     }
-    ui.row (width: fill, height: fill, gap: 6) {
+    if (expanded) result_pane(ui);
+    else ui.row (width: fill, height: fill, gap: 6) {
       ui.column (gap: 8, justify: start, height: fill) {
         if (ui.icon_button(folder, tooltip: "Explorer")) explorer = !explorer;
         if (ui.icon_button(terminal, tooltip: "Build log")) panel = !panel;
@@ -181,15 +224,12 @@ static void draw(Ui ui) {
           }
         } else edit(ui);
         ui.split_next();
-        ui.column (width: fill, height: fill, gap: 8) {
-          ui.text("OUTPUT", size: 11, color: text_secondary);
-          ui.terminal("output", output, height: -1, size: 15, no_input: true);
-        }
+        result_pane(ui);
       }
     }
     ui.row (width: fill, bg: accent_subtle, pad: 5, gap: 16) {
       ui.box (width: fill)
-        ui.text(edited_since_run && status == "Finished" ?
+        ui.text(edited_since_run && (status == "Finished" || status == "Running") ?
                 "Edited since last run" : status, size: 12);
       ui.textf("Ln %d, Col %d", line, column);
       ui.text("x2c");
@@ -197,12 +237,29 @@ static void draw(Ui ui) {
   }
   if (run) play();
   if (busy || jump) ui.request_redraw();
+  else if (live) ui.request_wakeup(0.1f);
 }
 
 int main(int argc, char **argv) {
-  for (int i = 0; i < COUNT; i++)
-    docs[i].source = TextField.of(docs[i].path.open("r").string_close(), 65536);
-  docs[0].opened = true;
+  // The web host supplies path/source pairs from the site's graphical catalog.
+  count = CONSOLE_COUNT + (ide_available() ? (argc - 1) / 2 : 0);
+  docs = xcalloc(count, sizeof *docs);
+  for (int i = 0; i < CONSOLE_COUNT; i++) {
+    docs[i] = samples[i];
+    docs[i].original = docs[i].path.open("r").string_close();
+  }
+  for (int i = CONSOLE_COUNT, arg = 1; i < count; i++) {
+    docs[i].path = argv[arg++];
+    docs[i].name = strrchr(docs[i].path, '/') + 1;
+    docs[i].original = argv[arg++];
+  }
+  for (int i = 0; i < count; i++)
+    docs[i].source = TextField.of(docs[i].original, 65536);
+  graphics_start = CONSOLE_COUNT;
+  while (graphics_start < count && docs[graphics_start].path.startswith("examples/cbn/"))
+    graphics_start++;
+  if (graphics_start > CONSOLE_COUNT) selected = CONSOLE_COUNT;
+  docs[selected].opened = true;
   cui_terminal_init(&logbook, history, sizeof history, entries, 512);
   cui_terminal_init(&output, transcript, sizeof transcript, rows, 8192);
   logbook.printf(ide_available() ? "Press Run to build the selected example.\n" :
