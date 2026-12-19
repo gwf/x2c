@@ -3,8 +3,11 @@
 
 int ide_available(void) { return 1; }
 
-EM_JS(void, ide_run, (const char *path, const char *source), {
-  Module.ide.run(UTF8ToString(Number(path)), UTF8ToString(Number(source)));
+EM_JS(void, ide_run, (const char *path, const char *source, int graphics), {
+  Module.ide.run(UTF8ToString(Number(path)), UTF8ToString(Number(source)), !!graphics);
+});
+EM_JS(void, ide_place, (float x, float y, float w, float h), {
+  Module.ide.place(x, y, w, h);
 });
 EM_JS(void, ide_stop, (void), { Module.ide.stop(); });
 EM_JS(int, ide_poll, (char *text, int capacity), {
