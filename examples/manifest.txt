@@ -104,6 +104,8 @@ apps/native-functions/math|optional|none||-|Module compiled and loaded by the na
 apps/python-import/shop|optional|none||-|Imported by examples/apps/python-import/main.py; needs the wheel from make python-wheel.
 apps/task-gateway|showcase|run||expected/apps-task-gateway.stdout|Serve queued jobs over HTTP and check timeout and shutdown on loopback.
 apps/notes/notes|optional|none||-|SQLite-backed notes server; make -C examples/apps/notes check.
+cbn/hp|optional|none||-|Explore the hodgepodge machine with x2cui.
+cbn/lorenz|optional|none||-|Rotate a Lorenz trajectory with x2cui.
 
 love/two-kinds|showcase|run||expected/love-two-kinds.stdout|Gallery: canonical values versus objects with identity.
 love/collections|showcase|run||expected/love-collections.stdout|Gallery: shared List tails, growable Arrays, and keyed Map lookup.
