@@ -102,7 +102,7 @@ async function rebuild() {
 
 async function openBuild() {
   if (!/^[a-z0-9_-]+$/.test(name || "") || !/^[\w-]{43}$/.test(id || "")) {
-    status.textContent = "This link is missing a valid app or build ID. Run the app in the IDE, select Host and scan the new code. Add it to your Home Screen again.";
+    status.textContent = "This link is missing a valid app or build ID. Run the app in the IDE, select Install and scan the new code. Add it to your Home Screen again.";
     document.querySelector("#install").hidden = true;
     return;
   }

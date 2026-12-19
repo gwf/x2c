@@ -72,9 +72,9 @@ Flush prompts before reading. The IDE sends UTF-8 lines and echoes them
 locally. It does not support raw keyboard input or terminal control
 operations such as termios and window-size queries.
 
-## Host a running graphical app
+## Install a running graphical app
 
-Press **Host** in Output. The QR code describes the executable in the
+Press **Install** in Output. The QR code describes the executable in the
 visible frame, including its last successful edits. The current editor
 draft, runtime memory and files do not travel with it.
 
