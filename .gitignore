@@ -50,6 +50,8 @@ examples/*
 !examples/apps/**
 !examples/c2x2c/
 !examples/c2x2c/**
+!examples/cbn/
+!examples/cbn/*.x
 !examples/README.md
 !examples/check.sh
 !examples/manifest.txt
