@@ -2,7 +2,8 @@
 // embedded x2cui document can switch versions with a window still open.
 const encode = text => new TextEncoder().encode(text);
 async function hash(bytes) {
-  return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)).toBase64();
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  return btoa(String.fromCharCode(...digest));
 }
 
 export async function bundle(assets, manifest, {install, worker, singleDocument = false}) {
