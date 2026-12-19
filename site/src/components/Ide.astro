@@ -1,11 +1,12 @@
 ---
 import { cbnPrograms, uiPrograms } from "../lib/example-catalog";
+import { destination } from "../../release-destination.mjs";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const graphics = [...cbnPrograms, ...uiPrograms];
 ---
 <BaseLayout title="Try x2c" description="Edit, compile and run x2c examples in your browser.">
-  <canvas data-programs={JSON.stringify(graphics.flatMap(p => [p.path, p.source]))}
+  <canvas data-revision={destination.sourceRef} data-programs={JSON.stringify(graphics.flatMap(p => [p.path, p.source]))}
           id="canvas" tabindex="0" aria-label="x2c Playground"></canvas>
   <div id="notice" role="status">Opening x2c Playground...</div>
   <a href="./classic/">Classic editor</a>
@@ -39,11 +40,14 @@ const graphics = [...cbnPrograms, ...uiPrograms];
       try {
         if (!WebAssembly.Suspending || !canvas.getContext("webgl2"))
           throw Error("This editor requires JSPI and WebGL 2.");
-        const {default:start} = await import("./ide.js");
-        const {compiler} = await import("./compiler.mjs");
+        // The JS imports and Wasm module must come from the same build.
+        const asset = name => "./" + name + "?v=" + canvas.dataset.revision;
+        const {default:start} = await import(asset("ide.js"));
+        const {compiler} = await import(asset("compiler.mjs"));
         canvas.focus();
         canvas.onpointerdown = () => canvas.focus();
         await start({
+          locateFile:asset,
           canvas, arguments:JSON.parse(canvas.dataset.programs), ide:compiler(),
           onRuntimeInitialized() { notice.hidden = true; }
         });
