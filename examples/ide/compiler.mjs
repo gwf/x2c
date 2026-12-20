@@ -45,7 +45,7 @@ export function compiler() {
 
   // Keep the previous app visible until its replacement initializes.
   let frame, pending, submitted, terminalSource, generated;
-  function forget() { generated = null; }
+  function forget() { generated = executable = null; }
   function generatedText(header) { return header ? generated.h : generated.c; }
   function current(source) { return generated?.source === source; }
   function matches(source, attempt) {
