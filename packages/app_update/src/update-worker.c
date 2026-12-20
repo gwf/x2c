@@ -3,6 +3,7 @@
 #include "update-worker.h"
 #include "install-platform.h"
 
+#include <errno.h>
 #include <limits.h>
 #include <pthread.h>
 #include <stdatomic.h>
@@ -14,6 +15,8 @@
 #include <unistd.h>
 #ifdef __APPLE__
 #include <mach-o/dyld.h>
+#include <spawn.h>
+#include <crt_externs.h>
 #endif
 
 
@@ -121,7 +124,9 @@ static void process_job(struct x2c_update_job *job) {
                         job->current_version, job->current_build, job->current_commit, job->next_commit,
                         job->error, sizeof job->error) && !job->error[0])
             snprintf(job->error, sizeof job->error, "The operating system could not install the package.");
-        free(path);
+        /* Keep the original absolute name. After replacement /proc/self/exe
+           can point at a deleted inode and the old bundle can be gone. */
+        job->result = path;
     }
     unlink(file);
     rmdir(directory);
@@ -189,3 +194,18 @@ struct x2c_update_job *x2c_update_apply(const char *url, const char *hash, const
 bool x2c_update_done(struct x2c_update_job *job) { return atomic_load(&job->done); }
 const char *x2c_update_result(struct x2c_update_job *job) { return job->result; }
 const char *x2c_update_error(struct x2c_update_job *job) { return job->error; }
+
+int x2c_update_launch(char *path, char *argument) {
+    char *args[] = {path, argument, NULL};
+#ifdef __APPLE__
+    /* Give AppKit a fresh process after the previous window has closed. */
+    pid_t child;
+    int error = posix_spawn(&child, path, NULL, NULL, args, *_NSGetEnviron());
+    if (!error) return 0;
+    errno = error;
+#else
+    execv(path, args);
+#endif
+    perror("Update installed but restart failed. Reopen the application");
+    return 1;
+}

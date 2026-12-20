@@ -2,10 +2,12 @@
 #include "x2c.x"
 #include "json.x"
 #include "update-worker.h"
+#include <unistd.h>
 
 class AppUpdate struct {
   const char *id, *slug, *home, *version, *build, *commit;
   const char *next_version, *next_build, *next_commit, *asset, *hash, *detail;
+  char *installed_path;
   Symbol state;
   struct x2c_update_job *job;
 } *;
@@ -57,7 +59,10 @@ Symbol AppUpdate.phase(AppUpdate u) {
     defer Pool.close();
     try { _read(u, Json.parse(String.new(x2c_update_result(job)))); }
     catch %(*): { _set(u, <failed>, "The release site returned an invalid release record."); }
-  } else _set(u, <installed>, "Update installed. Quit and reopen the app to use it.");
+  } else {
+    u.installed_path = strdup(x2c_update_result(job));
+    _set(u, <installed>, "Update installed. Quit and reopen the app to use it.");
+  }
   return u.state;
 }
 
@@ -72,6 +77,7 @@ AppUpdate AppUpdate.close(AppUpdate u) {
   free((void *)u.id); free((void *)u.slug); free((void *)u.home);
   free((void *)u.version); free((void *)u.build); free((void *)u.commit);
   free((void *)u.detail);
+  free(u.installed_path);
   xfree(u);
   return NULL;
 }
@@ -165,4 +171,27 @@ static void _read(AppUpdate u, Map release) {
   u.asset = strdup(target); u.hash = strdup(hash);
   u.next_version = strdup(version); u.next_build = strdup(build); u.next_commit = strdup(commit);
   _set(u, <available>, String.printf("Version %s (build %s, %.8s) is available.", version, build, commit));
+}
+
+// One handoff on the UI thread, surviving destruction of the window and client.
+static char *restart_path, *restart_argument;
+
+/** Arm only after the application accepts shutdown. Copy the optional resume argument. */
+bool AppUpdate.restart(AppUpdate u, String argument) {
+  if (u.state != <installed> || restart_path || !u.installed_path || access(u.installed_path, X_OK))
+    return false;
+  if (argument && !(restart_argument = strdup(argument))) return false;
+  restart_path = u.installed_path;
+  u.installed_path = NULL;
+  return true;
+}
+
+/** Launch the installed executable after normal cleanup. No shell or replay of original arguments. */
+int AppUpdate.relaunch(void) {
+  if (!restart_path) return 0;
+  int status = x2c_update_launch(restart_path, restart_argument);
+  free(restart_path);
+  free(restart_argument);
+  restart_path = restart_argument = NULL;
+  return status;
 }
