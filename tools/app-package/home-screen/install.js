@@ -70,7 +70,10 @@ async function ready() {
     }
     status.removeAttribute('data-await-build');
   }
-  if (!transient || preparing) show('Ready offline', 'ready');
+  if (transient && control && !standalone()) {
+    status.hidden = true;
+    status.dataset.state = 'saved';
+  } else if (!transient || preparing) show('Ready offline', 'ready');
   preparing = false;
 }
 status?.addEventListener('build-ready', ready, {once:true});
@@ -106,19 +109,21 @@ async function install() {
   registration.onupdatefound = watch;
   watch();
 }
-start();
-
 // The page chooses placement. Embedded guests leave installation to their host.
 const control = document.querySelector('[data-x2c-install]');
+const mode = matchMedia('(display-mode: standalone)');
+const standalone = () => navigator.standalone || mode.matches;
+start();
 if (control && window.top === window) {
-  const mode = matchMedia('(display-mode: standalone)');
-  const visible = () => { control.hidden = navigator.standalone || mode.matches; };
+  const title = document.title;
+  const visible = () => { control.hidden = standalone(); };
   visible();
   mode.addEventListener?.('change', visible);
   let prompt;
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
     prompt = event;
+    if (control.textContent === 'Install on iPhone') control.textContent = 'Install';
   });
   window.addEventListener('appinstalled', () => { control.hidden = true; });
   control.addEventListener('click', () => {
@@ -159,7 +164,7 @@ if (control && window.top === window) {
       <small>Inside another app? Open this page in Safari first.</small>
       <form method="dialog"><button>Done</button></form>`;
     sheet.querySelector('img').src = document.querySelector('link[rel="apple-touch-icon"]').href;
-    sheet.querySelector('span').textContent = document.title;
+    sheet.querySelector('span').textContent = title;
     document.body.append(sheet);
     sheet.onclose = () => sheet.remove();
     sheet.showModal();
