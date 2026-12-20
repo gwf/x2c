@@ -1,7 +1,7 @@
 # IDE for The Computational Beauty of Nature
 
 > Status: Private browser review on codex/try-workspace-pass1. The compact
-> workspace, execution changes and Passes 3 and 4 are ready for review. Physical
+> workspace and editing passes through Pass 5 are ready for review. Physical
 > device checks remain open. No publication or landing-page work here.
 > The review record below supersedes the original staging proposals.
 
@@ -82,7 +82,10 @@ and output was about 410 pixels wide. At 390 x 844 the editor had about
 4. **Pass 4, editing (I7 and I10).** Inspect generated C and headers,
    navigate diagnostics, improve Find and keyboard editing. Route only
    reproduced shared issues to U1-U3. C1 remains independent.
-5. **Install experience last.** The separate install session owns the
+5. **Pass 5, fit and finish.** Independently review the running workspace,
+   mobile layouts and editing behavior. Correct IDE issues and verify the
+   live build offered through Install. Stop for private review.
+6. **Install experience last.** The separate install session owns the
    dialog, transfer instructions, setup, player and standard wrapper UX
    after the IDE and app work settle. Preserve the host-app event and
    running program identity for that handoff. I6 and landing-page work
@@ -140,6 +143,22 @@ and output was about 410 pixels wide. At 390 x 844 the editor had about
   5,918,364 with C and 6,063,260 with the header. These are three snapshots
   with a live guest. They do not isolate the cost of the views or measure
   device memory. The IDE allocates one generated text buffer on demand.
+- **Pass 5.** Three independent reviews covered desktop CUI composition,
+  narrow screens and keyboard behavior. Reproduced and corrected clipped
+  Cancel labels and hidden carets when the viewport shrinks. At 320 x 280,
+  the caret on line 17 remained visible before the next keystroke. Below
+  360 px a cross cancels a pending build. Long filenames can truncate in
+  the heading. The menu gives the full name.
+- **Editor checks.** Aligned menu labels and suppressed tooltips over open
+  controls. Go to line shows the valid range and rejects malformed text.
+  Refining a query after Enter edits Find. Escape returns to the source.
+  Browser editing uses x2cui AppMenu commands without another visible menu.
+  In isolated Chromium, selecting, cutting and pasting the entire HP source
+  preserved all 6,716 bytes. Verified undo, redo, indent and outdent.
+- **Install boundary.** Confirmed the event offers the same running program
+  after failure and restoration. The Install session owns the later wiring
+  of draftDiffers and buildFailed. Keep event.detail identical to the live
+  frame.program. No dialog, wrapper or transfer changes in Pass 5.
 - **Checks.** Used the optional IDE and host browser exercises and native
   offscreen build. Additional Chromium probes delayed translation and
   guest startup, simulated a launch error and old guest exit, checked

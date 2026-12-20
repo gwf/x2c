@@ -4,6 +4,7 @@ void ide_forget(void);
 int ide_current(const char *source);
 int ide_generated(int header, char *dest, int capacity);
 int ide_available(void);
+int ide_mac(void);
 void ide_prepare(const char *path, int edited);
 void ide_run(const char *path, const char *source, int graphics);
 void ide_host(void);
@@ -18,6 +19,11 @@ static inline void ide_forget(void) {}
 static inline int ide_current(const char *source) { return 0; }
 static inline int ide_generated(int header, char *dest, int capacity) { return 0; }
 static inline int ide_available(void) { return 0; }
+#ifdef __APPLE__
+static inline int ide_mac(void) { return 1; }
+#else
+static inline int ide_mac(void) { return 0; }
+#endif
 static inline void ide_prepare(const char *path, int edited) {}
 static inline void ide_run(const char *path, const char *source, int graphics) {}
 static inline void ide_host(void) {}

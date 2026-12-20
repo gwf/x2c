@@ -80,11 +80,15 @@ try {
     await key("Enter");
     await key("Enter");
     await key("Shift+Enter");
+    // Refining Find after Enter must leave the draft untouched.
+    await page.keyboard.type("World", {delay:60});
+    await key("Enter");
     await click(219, 54);
     await click(295, 91);
-    await page.keyboard.type("ILLabc", {delay:60});
+    await page.keyboard.type("Worldabc", {delay:60});
     await click(694, 91);
-    await key("Control+z");
+    const primary = await page.evaluate(() => /Mac/.test(navigator.platform) ? "Meta" : "Control");
+    await key(primary + "+z");
     await key("Escape");
     assert.equal(await page.evaluate(() => builds.length), 0);
     await key("Control+Enter");
@@ -162,16 +166,21 @@ try {
     await page.waitForFunction(() => errors.length);
     assert.match(await page.evaluate(() => errors.pop()), /hp\.x:1:/);
     assert.ok(await first.evaluate(frame => frame.isConnected));
-    // Check the actual handoff after the translator has reported failure.
-    await first.evaluate(frame => {
-      document.addEventListener("host-app", e => {
-        window.offeredRunningBuild = e.detail === frame.program;
-      }, {once:true});
-    });
-    await click(1234, 18);
-    assert.equal(await page.evaluate(() => window.offeredRunningBuild), true);
-    await page.click("#host-app button");
+    // Both a failed draft and its restoration must offer the same live build.
+    async function checkOffer() {
+      await first.evaluate(frame => {
+        window.offeredRunningBuild = false;
+        document.addEventListener("host-app", e => {
+          window.offeredRunningBuild = e.detail === frame.program;
+        }, {once:true});
+      });
+      await click(1234, 18);
+      assert.equal(await page.evaluate(() => window.offeredRunningBuild), true);
+      await page.click("#host-app button");
+    }
+    await checkOffer();
     await click(487, 18); // Restore the original and reuse its executable.
+    await checkOffer();
     await play(); // Stop the previous version before running it again.
     const workerCount = workers.length;
     await play();

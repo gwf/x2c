@@ -1,4 +1,4 @@
-import "x2cui" with App, Offscreen, TextField, Ui;
+import "x2cui" with App, AppMenu, Offscreen, TextField, Ui;
 #include "ide/host.h"
 #include <ctype.h>
 #include <strings.h>
@@ -325,10 +325,12 @@ static void sidebar(Ui ui, float width) {
 
 static bool run, halt;
 static void execution(Ui ui, bool compact) {
-  bool narrow = ui.viewport_size().x < 390;
+  bool narrow = compact || ui.viewport_size().x < 390;
   if (building) {
-    if (ui.toolbar_button(narrow ? NULL : CUI_ICON_X, label: "Cancel",
-                          tooltip: "Cancel this build")) run = true;
+    if (ui.viewport_size().x < 360) {
+      if (ui.toolbar_button(CUI_ICON_X, tooltip: "Cancel build")) run = true;
+    } else if (ui.button("Cancel", size: sm, variant: ghost, icon: narrow ? NULL : CUI_ICON_X,
+                         width: narrow ? 64 : 84)) run = true;
   } else if (console_running || (live && !previous)) {
     if (ui.toolbar_button(narrow ? NULL : CUI_ICON_SQUARE, label: "Stop")) halt = true;
   } else if (ui.toolbar_primary(narrow ? NULL : CUI_ICON_PLAY,
@@ -371,8 +373,14 @@ static void font_control(Ui ui) {
   }
 }
 
-static bool exact_case, whole_word, opening, shortcuts, run_key;
-static int repeat_search, search_session;
+static bool exact_case, whole_word, opening, refocus, shortcuts, run_key, mac;
+static int search_session;
+static cui_key_combo edit_command;
+
+static void press_key(Ui ui, cui_key key, int mods) {
+  ui.input_key(key, true, mods);
+  ui.input_key(key, false, 0);
+}
 
 static void open_bar(int mode) {
   page = CODE_VIEW;
@@ -384,9 +392,14 @@ static void open_bar(int mode) {
 // Route only editor shortcuts. Leave the guest, filter and terminal alone.
 static bool editor_key(Ui ui, const cui_input_event *event, void *user) {
   if (!editing || shortcuts || event.kind != CUI_INPUT_KEY || !event.down) return false;
-  if (caret.focused && (bar == FIND || bar == REPLACE) && event.key == CUI_KEY_ENTER &&
-      (event.mods == 0 || event.mods == CUI_MOD_SHIFT) && caret.cursor != caret.anchor) {
-    repeat_search = event.mods ? -1 : 1;
+  // A browser edit command can arrive and release its modifier between frames.
+  int primary = event.mods & ~CUI_MOD_SHIFT;
+  if (ide_available() && (primary == CUI_MOD_CTRL || primary == CUI_MOD_SUPER) &&
+      (event.key == CUI_KEY_0 || event.key == CUI_KEY_PERIOD ||
+       event.key == CUI_KEY_A || event.key == CUI_KEY_Z || event.key == CUI_KEY_Y ||
+       event.key == CUI_KEY_C || event.key == CUI_KEY_X || event.key == CUI_KEY_V)) {
+    edit_command.key = event.key;
+    edit_command.mods = CUI_MOD_PRIMARY | (event.mods & CUI_MOD_SHIFT);
     return true;
   }
   if (event.mods == (CUI_MOD_SUPER | CUI_MOD_ALT) && event.key == CUI_KEY_F && !view_kind)
@@ -403,8 +416,8 @@ static bool editor_key(Ui ui, const cui_input_event *event, void *user) {
 static void editor_menu(Ui ui, float width) {
   String name = view_kind == SOURCE ? docs[selected].name : view_kind == HEADER ? generated_h : generated_c;
   ui.box (width: fill, clip: true) {
-    if (ui.button(name, variant: ghost, size: sm, icon: width < 360 ? NULL : view_kind ? CUI_ICON_LOCK : CUI_ICON_CODE,
-                  icon_right: chevron_down, tooltip: "Source, generated files and editor commands"))
+    if (ui.button(name, variant: ghost, size: sm, icon: width < 410 ? NULL : view_kind ? CUI_ICON_LOCK : CUI_ICON_CODE,
+                  icon_right: chevron_down, tooltip: ui.popover_is_open("editor-menu") ? NULL : "Files and editor commands"))
       ui.popover_toggle("editor-menu");
     ui.popover ("editor-menu", placement: bottom_start, width: 232, pad: 5)
     ui.scroll (id: "commands", width: fill, height: fminf(ui.viewport_size().y - 60, generated_c ? 338 : 302))
@@ -415,19 +428,19 @@ static void editor_menu(Ui ui, float width) {
         if (ui.menu_item(generated_h, icon: lock, checked: view_kind == HEADER)) change_view(HEADER);
       } else ui.menu_label("Run to generate C and header");
       ui.menu_separator();
-      if (ui.menu_item("Find", icon: search, shortcut: "Ctrl+F")) open_bar(FIND);
-      if (ui.menu_item("Replace", icon: pencil, shortcut: "Ctrl+H", disabled: view_kind != SOURCE))
+      if (ui.menu_item("Find", icon: search, shortcut: mac ? "Cmd+F" : "Ctrl+F")) open_bar(FIND);
+      if (ui.menu_item("Replace", icon: pencil, shortcut: mac ? "Cmd+Opt+F" : "Ctrl+H", disabled: view_kind != SOURCE))
         open_bar(REPLACE);
-      if (ui.menu_item("Go to line", icon: hash, shortcut: "Ctrl+G")) open_bar(GO);
+      if (ui.menu_item("Go to line", icon: hash, shortcut: mac ? "Cmd+G" : "Ctrl+G")) open_bar(GO);
       ui.menu_separator();
-      if (ui.menu_item("Line numbers", checked: !hide_numbers)) hide_numbers = !hide_numbers;
-      if (ui.menu_item(%"Tab width: $tab_width", shortcut: tab_width == 4 ? "Use 2" : "Use 4"))
+      if (ui.menu_item("Line numbers", icon: list, checked: !hide_numbers)) hide_numbers = !hide_numbers;
+      if (ui.menu_item(%"Tab width: $tab_width spaces", icon: align_left))
         tab_width = tab_width == 4 ? 2 : 4;
       if (ui.menu_item("Reset layout", icon: rotate_ccw)) reset_layout = true;
       if (ui.menu_item("Keyboard shortcuts", icon: keyboard)) shortcuts = true;
     }
   }
-  if (width >= 470 && ui.toolbar_button(search, tooltip: "Find in file")) open_bar(FIND);
+  if (width >= 470 && ui.toolbar_button(search, tooltip: bar ? NULL : "Find in file")) open_bar(FIND);
 }
 
 static void binding(Ui ui, String command, String keys) {
@@ -442,12 +455,12 @@ static void keyboard_help(Ui ui) {
   ui.dialog ("Keyboard shortcuts", shortcuts, width: 310) {
     ui.scroll (id: "bindings", width: fill, height: fminf(190, ui.viewport_size().y - 144))
     ui.column (width: fill, gap: 10) {
-      binding(ui, "Run / stop", "Ctrl+Enter / Ctrl+.");
-      binding(ui, "Find", "Ctrl+F or Cmd+F");
-      binding(ui, "Replace", "Ctrl+H or Cmd+Opt+F");
-      binding(ui, "Go to line", "Ctrl+G or Cmd+G");
+      binding(ui, "Run / stop", mac ? "Cmd+Enter / Cmd+." : "Ctrl+Enter / Ctrl+.");
+      binding(ui, "Find", mac ? "Cmd+F" : "Ctrl+F");
+      binding(ui, "Replace", mac ? "Cmd+Opt+F" : "Ctrl+H");
+      binding(ui, "Go to line", mac ? "Cmd+G" : "Ctrl+G");
       binding(ui, "Next / previous", "Enter / Shift+Enter");
-      binding(ui, "Undo / redo", "Ctrl+Z / Ctrl+Shift+Z");
+      binding(ui, "Undo / redo", mac ? "Cmd+Z / Cmd+Shift+Z" : "Ctrl+Z / Ctrl+Shift+Z");
       binding(ui, "Indent / outdent", "Tab / Shift+Tab");
     }
     ui.dialog_footer () {
@@ -462,7 +475,7 @@ static void editor_tools(Ui ui, String id, TextField field) {
   if (!bar) return;
   int a = caret.anchor < caret.cursor ? caret.anchor : caret.cursor;
   int b = caret.anchor > caret.cursor ? caret.anchor : caret.cursor;
-  if (opening && bar != GO && b > a && b - a < (int)query.capacity &&
+  if (opening && !refocus && bar != GO && b > a && b - a < (int)query.capacity &&
       b <= (int)strlen(field.buffer) && !memchr(field.buffer + a, '\n', b - a)) {
     memcpy(query.buffer, field.buffer + a, b - a);
     query.buffer[b - a] = 0;
@@ -474,19 +487,27 @@ static void editor_tools(Ui ui, String id, TextField field) {
     if (bar == GO) {
       if (opening) line_number.set("");
       int flags = ui.input(%"line-$search_session", line_number, placeholder: "Line number", size: sm, autofocus: true, width: fill);
-      if (ui.button("Go", size: sm, variant: ghost) || (flags & CUI_SUBMITTED)) {
-        int n = atoi(line_number.buffer);
-        if (n > 0) {
-          target_line = n;
-          target_column = 1;
-          jump = true;
-          bar = CLOSED_BAR;
-        }
+      int lines = 1;
+      for (const char *p = field.buffer; *p; p++) if (*p == '\n') lines++;
+      char *end;
+      long n = strtol(line_number.buffer, &end, 10);
+      bool valid = n >= 1 && n <= lines && !*end && isdigit((unsigned char)line_number.buffer[0]);
+      ui.box (pad_x: 6) {
+        if (valid || line_number.empty()) ui.text(%"1-$lines", size: 12, color: text_secondary);
+        else ui.text(%"1-$lines", size: 12, color: danger);
+      }
+      if (ui.button("Go", size: sm, variant: ghost, disabled: !valid) || (valid && (flags & CUI_SUBMITTED))) {
+        target_line = n;
+        target_column = 1;
+        jump = true;
+        bar = CLOSED_BAR;
       }
     } else {
       if (!view_kind && ui.icon_button(bar == REPLACE ? CUI_ICON_CHEVRON_DOWN : CUI_ICON_CHEVRON_RIGHT,
                                       variant: ghost, size: sm, tooltip: "Toggle replace"))
         bar = bar == REPLACE ? FIND : REPLACE;
+      // Select the prefilled query so the first keystroke replaces it.
+      if (opening && !query.empty()) press_key(ui, CUI_KEY_A, CUI_MOD_PRIMARY);
       int flags = ui.search(%"find-$search_session", query, placeholder: "Find", size: sm, autofocus: true, width: fill);
       if (ui.button("Aa", size: sm, variant: ghost, selected: exact_case, tooltip: "Match case"))
         exact_case = !exact_case;
@@ -505,21 +526,19 @@ static void editor_tools(Ui ui, String id, TextField field) {
         last = i;
         i += m - 1;
       }
-      ui.text(%"$index/$total", size: 12, nowrap: true);
+      if (query.empty()) ui.box (width: 24) {}
+      else if (!total) ui.text("None", size: 12, color: text_secondary);
+      else ui.text(index ? %"$index/$total" : %"$total", size: 12, nowrap: true);
       prev = ui.icon_button(chevron_up, size: sm, variant: ghost, disabled: !total, tooltip: "Previous");
       next = ui.icon_button(chevron_down, size: sm, variant: ghost, disabled: !total, tooltip: "Next");
-      if (repeat_search) {
-        prev = repeat_search < 0;
-        next = repeat_search > 0;
-        repeat_search = 0;
-      } else if (flags & CUI_SUBMITTED) {
+      if (flags & CUI_SUBMITTED) {
         if (ui.key_mods() & CUI_MOD_SHIFT) prev = true;
         else next = true;
       }
     }
     if (ui.icon_button(CUI_ICON_X, size: sm, variant: ghost, tooltip: "Close")) close = true;
   }
-  opening = false;
+  opening = refocus = false;
   if (bar == REPLACE) ui.row (width: fill, height: 36, gap: 4, pad_x: 6, align: center, bg: surface_muted) {
     int flags = ui.input("replacement", replacement, placeholder: "Replace with", size: sm, width: fill);
     apply = ui.button("Replace", size: sm, variant: ghost, disabled: !total) || (flags & CUI_SUBMITTED);
@@ -543,12 +562,12 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
     ui.toolbar ("source") {
       if (!sidebar_visible) {
         navigate(ui, false, false);
-        if (width >= 390) ui.toolbar_separator();
+        if (!compact) ui.toolbar_separator();
       }
       editor_menu(ui, width);
       if (!single) restore(ui, false);
       font_control(ui);
-      if (width >= 360) ui.toolbar_separator();
+      if (!compact) ui.toolbar_separator();
       if (!single && hide_output && ui.toolbar_button(chevron_left, tooltip: "Show output"))
         hide_output = false;
       execution(ui, compact);
@@ -573,6 +592,15 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
         back = ui.button("Back to source", size: sm, variant: ghost);
       }
     }
+    // CUI uses the last frame's editor geometry to reveal the selection.
+    static float viewport_height;
+    static bool reveal_caret;
+    float height = ui.viewport_size().y;
+    if (reveal_caret && caret.focused && !jump && !bar)
+      ui.code_editor_select(id, caret.anchor, caret.cursor);
+    reveal_caret = height < viewport_height && caret.focused;
+    viewport_height = height;
+    if (reveal_caret) ui.request_redraw();
     if (jump) {
       ui.code_editor_goto(id, target_line, target_column);
       jump = false;
@@ -586,11 +614,14 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
     editor_tools(ui, id, field);
     if (end) {
       ui.code_editor_select(id, start, end);
-      if (apply && field == d.source) {
-        if (replacement.empty()) {
-          ui.input_key(CUI_KEY_DELETE, true, 0);
-          ui.input_key(CUI_KEY_DELETE, false, 0);
-        } else ui.input_text(replacement.buffer);
+      if (!apply) {
+        // Selection gives the editor focus. Return it to Find on the next frame.
+        refocus = true;
+        open_bar(bar);
+        ui.request_redraw();
+      } else if (field == d.source) {
+        if (replacement.empty()) press_key(ui, CUI_KEY_DELETE, 0);
+        else ui.input_text(replacement.buffer);
       }
     }
     cui_theme *theme = ui.theme_get();
@@ -842,6 +873,10 @@ static void workspace(Ui ui, float width, float height, bool visible, bool stack
 
 static void draw(Ui ui) {
   editing = false;
+  if (edit_command.key) {
+    press_key(ui, edit_command.key, edit_command.mods);
+    edit_command.key = CUI_KEY_NONE;
+  }
   run = !shortcuts && ide_available() && (run_key || ui.shortcut(CUI_MOD_PRIMARY, CUI_KEY_ENTER));
   run_key = false;
   cui_vec2 view = ui.viewport_size();
@@ -978,8 +1013,11 @@ int main(int argc, char **argv) {
   app.ui().set_theme(CUI_THEME_DARK);
   app.ui().set_accent(CUI_ACCENT_BLUE);
   app.ui().set_input_hook(editor_key, NULL);
+  mac = ide_mac();
   bool first = true;
-  while (app.frame()) {
+  // Use the standard browser Edit commands without adding a second menubar.
+  auto AppMenu commands = ide_available() ? AppMenu.open(app, "x2c Playground", "", false) : NULL;
+  while (commands ? commands.frame() : app.frame()) {
     draw(app.ui());
     if (first && selected >= CONSOLE_COUNT) ide_prepare(docs[selected].path, false);
     first = false;

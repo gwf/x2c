@@ -2,6 +2,7 @@
 #include <emscripten.h>
 
 int ide_available(void) { return 1; }
+EM_JS(int, ide_mac, (void), { return /Mac|iPhone|iPad/.test(navigator.platform); });
 
 EM_JS(void, ide_forget, (void), { Module.ide.forget(); });
 EM_JS(int, ide_current, (const char *source), {

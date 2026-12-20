@@ -13,7 +13,8 @@ The line and column appear at the right end of the bar below the editor.
 Open the filename menu for Find, Replace, Go to line, line numbers, tab
 width, layout reset and keyboard shortcuts. Find starts with a single-line
 selection. Use Aa for case and ab for whole words. Enter and Shift+Enter
-move through matches. Expand the row to replace one match at a time.
+move through matches and keep Find active. Type to replace the query.
+Go to line shows the valid range. Expand Find to replace one match at a time.
 Undo reverses each replacement. Escape returns to the editor.
 
 After Run translates the draft, the same menu lists the generated C and
@@ -35,7 +36,8 @@ position. Build shows the full diagnostics and generated C errors.
 Short landscape windows start with Build collapsed.
 
 Select a file and press Run. Run again without editing to reuse its module.
-Cancel abandons the pending build or startup. The running app stays open.
+Cancel abandons the pending build or startup. Below 360 px, use the
+cross in the Run position to cancel. The running app stays open.
 Stop ends execution and any pending build. With the IDE focused, Cmd+Period
 or Ctrl+Period also stops execution. Restore replaces the draft with its
 original source. Drafts survive switching files until reload.
