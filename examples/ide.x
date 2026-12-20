@@ -739,7 +739,7 @@ static void result_pane(Ui ui, float width, bool single, bool stacked) {
         if (previous ? ui.toolbar_button(download,
                                          label: width < 390 ? "Install previous" : "Install running build",
                                          tooltip: "Install the running version without the latest edits") :
-                       ui.toolbar_primary(download, label: "Install")) ide_host();
+                       ui.toolbar_primary(download, label: "Install")) ide_host(previous, status == "Failed");
         if (!footer && ui.toolbar_button(expanded ? CUI_ICON_MINIMIZE_2 : CUI_ICON_MAXIMIZE_2,
                                          tooltip: expanded ? "Split" : "Expand"))
           expanded = !expanded;

@@ -7,7 +7,7 @@ int ide_available(void);
 int ide_mac(void);
 void ide_prepare(const char *path, int edited);
 void ide_run(const char *path, const char *source, int graphics);
-void ide_host(void);
+void ide_host(int draft_differs, int build_failed);
 int ide_matches(const char *source, int attempt);
 void ide_cancel(void);
 void ide_stop(void);
@@ -26,7 +26,7 @@ static inline int ide_mac(void) { return 0; }
 #endif
 static inline void ide_prepare(const char *path, int edited) {}
 static inline void ide_run(const char *path, const char *source, int graphics) {}
-static inline void ide_host(void) {}
+static inline void ide_host(int draft_differs, int build_failed) {}
 static inline int ide_matches(const char *source, int attempt) { return 0; }
 static inline void ide_cancel(void) {}
 static inline void ide_stop(void) {}

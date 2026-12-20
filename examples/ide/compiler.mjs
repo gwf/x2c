@@ -215,9 +215,11 @@ export function compiler() {
     };
     translator.postMessage({input, source, host, helper, ui, packaged:true});
   }
-  function hostApp() {
-    // A failed build can leave an older program running.
-    if (frame) document.dispatchEvent(new CustomEvent("host-app", {detail:frame.program}));
+  function hostApp(draftDiffers, buildFailed) {
+    if (!frame) return;
+    // The editor state describes this request. The running program stays unchanged.
+    const event = new CustomEvent("host-app", {detail:frame.program});
+    document.dispatchEvent(Object.assign(event, {draftDiffers, buildFailed}));
   }
   return {events, forget, generatedText, current, prepare, run, cancel, stop, matches, place, hostApp, send:line => runner.postMessage({line})};
 }

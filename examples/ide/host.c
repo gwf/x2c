@@ -23,7 +23,9 @@ EM_JS(void, ide_run, (const char *path, const char *source, int graphics), {
 EM_JS(void, ide_place, (float x, float y, float w, float h, int footer), {
   Module.ide.place(x, y, w, h, footer);
 });
-EM_JS(void, ide_host, (void), { Module.ide.hostApp(); });
+EM_JS(void, ide_host, (int draft_differs, int build_failed), {
+  Module.ide.hostApp(!!draft_differs, !!build_failed);
+});
 EM_JS(int, ide_matches, (const char *source, int attempt), {
   return Module.ide.matches(UTF8ToString(Number(source)), attempt);
 });
