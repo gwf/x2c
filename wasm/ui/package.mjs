@@ -72,7 +72,8 @@ function bindings(web = false) {
   // Keep the package's own build flags and archive order. Use the stock
   // counter executable to generate the SDL, WebGL and JSPI bindings.
   execFileSync('tools/wasm-cc', ['-O0', '-g2', '@builds/web/counter.rsp', '-o', join(work, 'host.mjs'),
-    ...(web ? ['-lidbfs.js', '-sEXPORTED_RUNTIME_METHODS=FS,IDBFS,callMain'] : []),
+    ...(web ? ['-lidbfs.js', '-sEXPORTED_RUNTIME_METHODS=ENV,FS,IDBFS,callMain']
+            : ['-sEXPORTED_RUNTIME_METHODS=ENV']),
     // Safari 27.3 on iPhone compiled the Memory64 program. Emscripten
     // 6.0.13 otherwise rejects every Safari version before startup.
     lower ? '-sMEMORY64=2' : '-sMIN_SAFARI_VERSION=270300',

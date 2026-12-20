@@ -83,6 +83,7 @@ export async function prepareUI() {
       '--initial-memory=67108864', '--no-entry', '--stack-first', '--table-base=1',
       '--extra-features=extended-const', '-mllvm', '-enable-emscripten-sjlj',
       '--export-if-defined=main', '--export-if-defined=__main_argc_argv',
+      '--export-if-defined=x2c_embed_keys',
       ...exports.filter(name => name !== 'main').map(name => '--export=' + name),
       'app.o', 'libx2cui.a', '--whole-archive', 'libx2c.a', '--no-whole-archive',
       'libcui.a', ...libraries

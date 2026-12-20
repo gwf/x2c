@@ -42,7 +42,10 @@ is one editable program. Try any of these five first.
 
 - [hp.x](../cbn/hp.x) shows the hodgepodge machine. Pause and step through
   generations, drag the speed slider or adjust the rule in Parameters.
-  Use the lower-right corners button to expand or restore the app.
+  Use the lower-right button to expand or restore the app.
+  With the canvas focused, press F6 to reach that button or Tab past
+  Next palette. Enter and Space activate it. Escape closes a panel
+  first. Press Escape again to restore the previous size.
 - [lorenz.x](../cbn/lorenz.x) plots the Lorenz attractor. Drag to rotate
   the trajectory or select a plane or a time-delay plot.
 - [mandel.x](../cbn/mandel.x) draws the Mandelbrot set. Tap or drag a box
@@ -65,8 +68,8 @@ Graphical programs write their text output to the build log.
 
 Run the original Hodgepodge program. Use Install to copy its player URL
 including the app and build parameters. Copy [expand.mjs](expand.mjs)
-beside the embedding page. Give the slot a height and at least 320 CSS
-pixels of width. Replace the placeholder with the copied URL.
+beside the embedding page. Give the slot at least 320 CSS pixels of
+width and 240 CSS pixels of height. Replace the placeholder with the copied URL.
 
 ```html
 <div id="hp" style="height: 520px"></div>

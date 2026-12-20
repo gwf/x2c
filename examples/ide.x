@@ -18,7 +18,7 @@ static Document samples[] = {
 enum { CONSOLE_COUNT = sizeof samples / sizeof samples[0] };
 static Document *docs;
 static int count, graphics_start;
-static bool live, expanded, waiting;
+static bool live, expanded, waiting, footer;
 static TextField input, filter;
 static Array visits = [];
 static int visit;
@@ -86,7 +86,7 @@ static void play(void) {
 }
 
 // Matches compiler.mjs. Only a new launch replaces the previous output.
-enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED, INPUT, TOGGLE_SIZE };
+enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED, INPUT, TOGGLE_SIZE, FOOTER_READY };
 
 static void diagnostic(void) {
   if (edited_since_run) return;
@@ -135,6 +135,8 @@ static void receive(void) {
         status = "Running";
         break;
       case READY:
+      case FOOTER_READY:
+        footer = event == FOOTER_READY;
         page = OUTPUT_VIEW;
         live = true;
         busy = false;
@@ -388,14 +390,13 @@ static void build_panel(Ui ui, bool single, bool compact, float height) {
 
 static void result_pane(Ui ui, float width, bool single, bool stacked) {
   ui.column (width: fill, height: fill) {
-    bool footer = docs[selected].path == "examples/cbn/hp.x";
     bool previous = edited_since_run || busy || status == "Failed";
     ui.toolbar ("output-tools") {
       if (!expanded && !single && ui.toolbar_button(chevron_right, tooltip: "Hide output"))
         hide_output = true;
       ui.box (width: fill) ui.text(!live ? "Output" :
           previous && width < 480 ? "Previous build" :
-          footer ? "Hodgepodge" : docs[selected].name, font: medium, nowrap: true);
+          docs[selected].path == "examples/cbn/hp.x" ? "Hodgepodge" : docs[selected].name, font: medium, nowrap: true);
       if (live && previous && width >= 480)
         ui.text("Previous build", size: 13, color: text_secondary);
       if (expanded || (single && (live || busy))) execution(ui, false);

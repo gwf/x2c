@@ -15,7 +15,9 @@ try {
     await editor.waitForTimeout(250);
   }
   async function host() {
-    await click(1234, 18);
+    const output = editor.frameLocator("iframe");
+    const footer = await output.getByRole("button", {name:"Expand app"}).count();
+    await click(footer ? 1234 : 1204, 18);
     await editor.locator("#qr svg").waitFor();
     const link = new URL(await editor.locator("#open-app").getAttribute("href"));
     assert.equal(link.origin, new URL(editor.url()).origin);

@@ -30,6 +30,14 @@ function fail(error) {
   file.hidden = false;
 }
 
+// The embedding page supplies a private return path for keyboard requests.
+const embedded = parent !== window && params.get("embed") === "1";
+let keys;
+if (embedded) window.addEventListener("message", event => {
+  if (event.source === parent && event.data === "embed-keys")
+    keys = event.ports[0];
+});
+
 // Do not give a shared program the site's origin or access to stored builds.
 async function run(bytes) {
   if (await digest(bytes) !== id) throw Error("This build differs from the running app. Use the original file.");
@@ -44,16 +52,19 @@ async function run(bytes) {
     ${host.replaceAll(/<\/script/gi, "<\\/script")}
     window.onmessage = async ({data, source}) => {
       if (source !== parent) return;
-      const report = ({ready, error, code}) => parent.postMessage({ready, error, code}, "*");
+      const report = ({ready, error, code, embedKey}) =>
+        parent.postMessage({ready, error, code, embedKey}, "*");
       try { await window.launch({...data, module:await WebAssembly.compile(data.bytes)}, report); }
       catch (e) { report({error:String(e)}); }
     };</script>`;
   frame.onload = () => frame.contentWindow.postMessage({
-    bytes, offset, asm:Uint8Array.fromBase64(asm), interruptible:true
+    bytes, offset, asm:Uint8Array.fromBase64(asm), interruptible:true, embedded
   }, "*");
   window.onmessage = ({source, data}) => {
     if (source !== frame.contentWindow) return;
-    if (data.ready) {
+    if (data.embedKey === "focus" || data.embedKey === "restore") {
+      keys?.postMessage(data.embedKey);
+    } else if (data.ready) {
       document.querySelector("main").hidden = true;
       caches.open("ide-builds").then(cache => cache.put(key, new Response(bytes)))
         .catch(() => {
