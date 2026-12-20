@@ -14,6 +14,7 @@ export const socialImagePath = "/x2c-social.png";
 export const unindexedHtmlFiles = new Set([
   "404.html",
   "app/index.html",
+  "flight/index.html",
   "try/app/index.html",
   "playground/index.html",
   "examples/from-c/viewer/index.html",

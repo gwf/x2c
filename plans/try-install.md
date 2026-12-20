@@ -1,8 +1,8 @@
 # Install x2c web apps on iPhone
 
 > Status: Initial flow staged at `928963a75`, installed IDE handoff at
-> `cbbbb1358`. Pass 2 implemented for staging and physical iPhone review.
-> Independent offline installation remains a pass 3 experiment.
+> `cbbbb1358`. Offline development reached staging at `76195b8db`.
+> Pass 3 adds a staging-only experiment. The physical iPhone result is open.
 
 ## Installed IDE on iPhone
 
@@ -57,6 +57,34 @@ icon. Keep that check. My apps provides offline launch inside the IDE.
 Install can save the binary offline for later online setup.
 
 ### Pass 3. Test independent installation without connectivity
+
+The staged `/flight/` scope contains the existing sandboxed player and a
+separate setup page state. Preparing that state in Safari registers the
+worker and checks the cached player files. It does not add an icon or
+select a build. The IDE and Safari can have separate storage.
+
+1. Online, open Offline tools in the installed IDE. Prepare or update it,
+   then close and reopen the IDE if prompted. In regular Safari, open
+   `/flight/` and wait for Safari player ready. Leave the tab open.
+2. Turn on airplane mode and turn off Wi-Fi. Create a uniquely named app,
+   change its greeting, run it and note its eight-character build number
+   under Install. Save the binary in Files under On My iPhone. Use Share
+   file if supported. Tap Copy link.
+3. Paste into the prepared tab. Continue to file creates a local launch
+   URL with the exact build ID. Select the matching binary. The player
+   checks all digest bytes before running it. Tap Test offline reload.
+4. Confirm the custom greeting. Use Safari Share, Add to Home Screen with
+   Open as Web App enabled. Close Safari and the IDE. Open the new icon
+   twice, closing it between launches. Keep both radios off throughout.
+5. Record iOS version, build number, whether the system offered Add, and
+   the first and second launch results. Look for the Home Screen label,
+   the matching number and the custom greeting. A Safari tab, a blank
+   icon launch or another file prompt is a distinct outcome. If prompted,
+   test a second file import as recovery and record it separately.
+
+In Chromium a prepared store reopened the saved build. A fresh disconnected
+store could not fetch the shell. This control does not establish which
+storage iOS will expose. No remote telemetry or upload is required.
 
 - Use a minimal device experiment. Prepare the IDE online, disconnect,
   then build a previously unseen app. Test Safari handoff, Add to Home

@@ -133,7 +133,8 @@ async function writePublicationFiles() {
   const files = await htmlFiles(siteOutput);
   for (const file of files) {
     // ide-apps.mjs finalizes the player before hashing it for offline use.
-    if (file === path.join("try", "app", "index.html") || file === path.join("app", "index.html")) continue;
+    if (file === path.join("try", "app", "index.html") ||
+        file === path.join("app", "index.html") || file === path.join("flight", "index.html")) continue;
     const filename = path.join(siteOutput, file);
     const html = await readFile(filename, "utf8");
     await writeFile(filename, finalizeDestination(html));

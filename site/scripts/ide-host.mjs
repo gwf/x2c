@@ -19,6 +19,10 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
   const link = document.querySelector("#open-app");
   const save = document.querySelector("#save-app");
   const share = dialog.querySelector("#share-app");
+  const shareFile = dialog.querySelector("#share-file");
+  if (shareFile) shareFile.hidden = true;
+  const steps = dialog.querySelector("#steps");
+  steps.hidden = false;
   const copy = dialog.querySelector("#copy-app");
   const handoff = dialog.querySelector("#handoff");
   const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
@@ -69,9 +73,10 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
     qr.innerHTML = code.createSvgTag({cellSize:6, scalable:true});
     link.href = url.href;
     link.textContent = "Open app";
-    if (standalone) {
+    const trial = shareFile && index < 0;
+    if (standalone || trial) {
       handoff.textContent = "To install in Safari, copy the link and paste it into the address bar.";
-      share.hidden = !navigator.share;
+      share.hidden = !navigator.share || trial;
       copy.hidden = false;
       share.onclick = async () => {
         try {
@@ -84,7 +89,9 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
       copy.onclick = async () => {
         try {
           await navigator.clipboard.writeText(url.href);
-          if (save.href === file) handoff.textContent = "Link copied. Paste it into Safari.";
+          if (save.href === file) handoff.textContent = trial
+            ? "Link copied. Paste it into the prepared Safari tab."
+            : "Link copied. Paste it into Safari.";
         } catch {
           if (save.href === file) handoff.textContent = "Touch and hold Open app to copy the link.";
         }
@@ -97,6 +104,23 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
       ? "Save this build to Files on your iPhone first. While online, open the setup link and choose the saved file from the Home Screen app."
       : url.hash ? "The link contains your edits. Share only with people you trust. Choose Build and open from the Home Screen while online."
       : "Open the running catalog build on your iPhone.";
+    if (trial) {
+      const files = [new File([binary], save.download, {type:"application/wasm"})];
+      message.textContent = "Save the build to Files under On My iPhone.";
+      handoff.textContent = "For the airplane mode test, copy the link and paste it into the prepared Safari tab. For regular setup, open the app online.";
+      steps.hidden = true;
+      if (navigator.canShare?.({files})) {
+        shareFile.hidden = false;
+        shareFile.onclick = async () => {
+          try {
+            await navigator.share({files});
+          } catch (error) {
+            if (save.href === file && error.name !== "AbortError")
+              handoff.textContent = "Could not share the file. Try Save build.";
+          }
+        };
+      }
+    }
   } catch (error) {
     if (save.href === file) message.textContent = "Could not prepare the link. " + error.message;
   }
