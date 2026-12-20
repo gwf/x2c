@@ -5,9 +5,9 @@ build log and output. Each file is a separate program. Filter by filename.
 Enter selects the first match. Escape clears Filter. Back and Forward
 revisit files even with the sidebar hidden. Switching files stops execution.
 
-Drag the font size beside Run or click the number and type a size in
-pixels. Cmd+0 or Ctrl+0 restores 15 px. The editor keeps the size across
-files until you reload the page.
+Use minus and plus beside Run to change the editor font size.
+Click the number or press Cmd+0 or Ctrl+0 to restore 15 px.
+The editor keeps the size across files until you reload the page.
 The line and column appear at the right end of the bar below the editor.
 
 Drag a divider or click it and use the arrow keys to resize the panes.

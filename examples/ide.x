@@ -269,18 +269,18 @@ static void restore(Ui ui, bool single) {
 }
 
 enum { DEFAULT_FONT_SIZE = 15 };
-static float font_size = DEFAULT_FONT_SIZE;
+static int font_size = DEFAULT_FONT_SIZE;
 
-static void font_control(Ui ui, bool compact) {
-  // Scrub uses the medium control height even in a small toolbar.
-  cui_theme *theme = ui.theme_get();
-  float height = theme.control_md;
-  defer theme.control_md = height;
-  theme.control_md = theme.control_sm;
-  ui.scrub("Editor font size", font_size, 10, 32, step: 1, icon: CUI_ICON_TYPE,
-           suffix: compact ? NULL : "px", width: compact ? 76 : 100);
-  ui.tooltip("Editor font size. Drag or type a value. Cmd/Ctrl+0 resets to 15 px.");
-  if (ui.shortcut(CUI_MOD_PRIMARY, CUI_KEY_0)) font_size = DEFAULT_FONT_SIZE;
+static void font_control(Ui ui) {
+  ui.row (gap: 0, align: center) {
+    if (ui.icon_button(minus, variant: ghost, size: sm, disabled: font_size <= 10,
+                       tooltip: "Decrease editor font size")) font_size--;
+    if (ui.button(%"$font_size###font-size", variant: ghost, size: sm,
+                  tooltip: "Reset editor font size to 15 px") ||
+        ui.shortcut(CUI_MOD_PRIMARY, CUI_KEY_0)) font_size = DEFAULT_FONT_SIZE;
+    if (ui.icon_button(plus, variant: ghost, size: sm, disabled: font_size >= 32,
+                       tooltip: "Increase editor font size")) font_size++;
+  }
 }
 
 static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
@@ -295,7 +295,7 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
       ui.box (width: fill, pad_x: 4, clip: true)
         ui.text(docs[selected].name, font: medium, nowrap: true);
       if (!single) restore(ui, false);
-      font_control(ui, compact);
+      font_control(ui);
       ui.toolbar_separator();
       if (!single && hide_output && ui.toolbar_button(chevron_left, tooltip: "Show output"))
         hide_output = false;
