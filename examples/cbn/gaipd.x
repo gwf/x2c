@@ -1,6 +1,7 @@
 // Evolve strategies. Gary William Flake, The Computational Beauty of Nature.
 // https://github.com/gwf/CBofN/blob/master/src/gaipd.c
 import "x2cui" with App, Ui;
+module { "chrome.x" }
 #include "random.x"
 #include <math.h>
 
@@ -128,64 +129,53 @@ int main(void) {
   ui.set_theme(CUI_THEME_DARK);
   static Population p = {.memory = 1, .rounds = 20};
   Population *display = &p;
-  double count = 100, crossover = 0.25, mutation = 0.001, due = 0;
-  bool running = true, options = false;
+  double count = 100, crossover = 0.25, mutation = 0.001;
+  bool running = true;
+  chrome_generations = true;
+  chrome_rate(5, 5, 1);
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool step, reset;
-    ui.column (width: fill, height: fill, pad_x: 6, gap: 3) {
-      ui.row (width: fill, pad_y: 4, gap: 2, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg) || !p.size;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) {
-        ui.row (width: fill, gap: 4, wrap: true) {
-          if (ui.number(
-            "history", p.memory, 1, 2, label: "Memory", width: 144))
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_play(ui, running, step, reset);
+        chrome_panel(ui, "Strategies") {
+          if (chrome_reset) {
+            p.memory = 1;
+            p.rounds = 20;
+            p.noise = 0;
+            count = 100;
+            crossover = 0.25;
+            mutation = 0.001;
             reset = true;
-          if (ui.number(
-            "rounds", p.rounds, 1, 20, label: "Rounds", width: 144))
+          }
+          if (chrome_scrub(ui, "Memory", p.memory, 1, 2, 1, 0)) reset = true;
+          if (chrome_scrub(ui, "Rounds", p.rounds, 1, 20, 1, 0)) reset = true;
+          if (chrome_scrub(ui, "Noise", p.noise, 0, 1, 0.01, 2)) reset = true;
+          if (chrome_scrub(ui, "Population", count, 2, LIMIT, 2, 0)) {
+            count = 2 * ceil(count / 2);
             reset = true;
-          if (ui.number(
-            "noise", p.noise, 0, 1, label: "Noise", width: 144,
-            step: 0.01, decimals: 2)) reset = true;
-          if (ui.number(
-            "n", count, 2, LIMIT, label: "Population", step: 2, width: 144))
-            reset = true;
-          ui.number(
-            "cross", crossover, 0, 1, label: "Crossover", width: 144,
-            step: 0.05, decimals: 2);
-          ui.number(
-            "mut", mutation, 0, 1, label: "Mutation", width: 144,
-            step: 0.001, decimals: 3);
+          }
+          chrome_scrub(ui, "Crossover", crossover, 0, 1, 0.05, 2);
+          chrome_scrub(ui, "Mutation", mutation, 0, 1, 0.001, 3);
         }
+        chrome_more(ui, running, step, reset, "Each row is a strategy. Blue C cooperates and orange D defects. Try two rounds of memory.");
       }
-      if (reset) p.reset(count);
-      else if (step || (running && ui.time() >= due))
-        p.step(crossover, mutation);
-      if (reset || ui.time() >= due) due = ui.time() + 1.0 / 5;
-
-      // CUI copies each label. Reclaim the temporary strings every frame.
-      Pool.open();
-      defer Pool.close();
-      char best[LENGTH + 1] = {0};
-      for (int i = 0; i < p.length; i++)
-        best[i] = 'C' + p.pool[p.best].gene[i];
-      ui.textf("Gen %d    Best %.3f    Mean %.3f",
-        p.generation, p.score[p.best], p.average);
-      ui.text(%"Best $(String.new(best))", font: mono);
-      ui.text("Blue C = cooperate, orange D = defect", size: 12);
-      ui.text(p.length == 5 ? "Rows show opening move, then CC, CD, DC, DD"
-        : "Rows show opening move and two rounds of replies", size: 12);
-      ui.canvas("population", fill, fill, paint, &display, sizeof display);
+      int steps = chrome_steps(ui, running, step);
+      if (reset || !p.size) p.reset(count);
+      else if (steps) p.step(crossover, mutation);
+      ui.column (width: fill, height: fill, pad: 6, gap: 3) {
+        char best[LENGTH + 1] = {0};
+        for (int i = 0; i < p.length; i++) best[i] = 'C' + p.pool[p.best].gene[i];
+        ui.textf("Best %.3f    Mean %.3f", p.score[p.best], p.average);
+        ui.text(%"Best $(String.new(best))", font: mono);
+        ui.text(p.length == 5 ? "Opening move, then CC, CD, DC, DD"
+          : "Opening move, then two rounds of replies", size: 12);
+        ui.canvas("population", fill, fill, paint, &display, sizeof display);
+      }
+      chrome_footer(ui, String.format("Generation %d", p.generation));
     }
-    if (running) ui.request_wakeup(due - ui.time());
   }
   return 0;
 }

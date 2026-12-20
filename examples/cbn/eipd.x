@@ -1,6 +1,7 @@
 // Strategy ecology. Gary William Flake, The Computational Beauty of Nature.
 // https://github.com/gwf/CBofN/blob/master/src/eipd.c
 import "x2cui" with App, Ui;
+module { "chrome.x" }
 #include "random.x"
 #include <math.h>
 
@@ -106,46 +107,35 @@ int main(void) {
   ui.set_theme(CUI_THEME_DARK);
   static Population p = {.rounds = 10, .cooperation = 0.5};
   Population *display = &p;
-  double due = 0;
-  bool running = true, options = false;
+  bool running = true;
   p.reset();
+  chrome_rate(5, 5, 1);
   while (app.frame()) {
-    ui.column (width: fill, height: fill, pad_x: 6, gap: 3) {
-      ui.row (width: fill, pad_y: 4, gap: 2, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        bool step = ui.button("Step", size: lg);
-        if (step) running = false;
-        if (ui.button("Reset", size: lg)) {
-          p.reset();
-          due = ui.time() + 0.2;
+    Pool.open();
+    defer Pool.close();
+    bool step, reset;
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_play(ui, running, step, reset);
+        chrome_panel(ui, "Strategy ecology") {
+          if (chrome_reset) {
+            p.rounds = 10;
+            p.noise = 0;
+            p.cooperation = 0.5;
+          }
+          chrome_scrub(ui, "Rounds", p.rounds, 1, 100, 1, 0);
+          chrome_scrub(ui, "Noise", p.noise, 0, 1, 0.01, 2);
+          chrome_scrub(ui, "Random C", p.cooperation, 0, 1, 0.05, 2);
         }
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-        if (step || (running && ui.time() >= due)) {
-          p.step();
-          due = ui.time() + 0.2;
-        }
+        chrome_more(ui, running, step, reset, "C means cooperate, D means defect. Each band tracks a strategy over time. Try fewer rounds.");
       }
-      if (options) {
-        ui.row (width: fill, gap: 4, wrap: true) {
-          ui.number("rounds", p.rounds, 1, 100, label: "Rounds", width: 144);
-          ui.number("noise", p.noise, 0, 1, label: "Noise", width: 144,
-            step: 0.01, decimals: 2);
-          ui.number("rcp", p.cooperation, 0, 1, label: "Random C",
-            width: fill, step: 0.05, decimals: 2);
-        }
-      }
-      // CUI copies each label. Reclaim the temporary strings every frame.
-      Pool.open();
-      defer Pool.close();
-      ui.textf("Step %d    Population shares over time", p.generation);
-      ui.text("C = cooperate, D = defect", size: 12);
-      ui.canvas("history", fill, fill, paint, &display, sizeof display);
+      int steps = chrome_steps(ui, running, step);
+      if (reset) p.reset();
+      else if (steps) p.step();
+      ui.box (width: fill, height: fill, pad: 6)
+        ui.canvas("history", fill, fill, paint, &display, sizeof display);
+      chrome_footer(ui, String.format("Step %d   Population shares", p.generation));
     }
-    if (running) ui.request_wakeup(due - ui.time());
   }
   return 0;
 }

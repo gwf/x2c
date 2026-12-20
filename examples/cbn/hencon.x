@@ -2,6 +2,7 @@
 // https://github.com/gwf/CBofN/blob/master/src/hencon.c
 import "x2cui" with App, Ui;
 #include <math.h>
+module { "chrome.x" }
 
 enum { SKIP = 100, POINTS = 300 };
 typedef struct {
@@ -87,39 +88,30 @@ int main(void) {
   Control home = {50, 100, 200, 0.2, true}, c = home;
   Trace trace = {.control = home};
   trace.sample(1.29, 0.3);
-  bool options = false;
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool changed = false;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad: 4, gap: 2, align: center, wrap: true) {
-        if (ui.button("Control", size: lg, selected: c.enabled)) {
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        if (ui.button("Control", size: chrome_size, selected: c.enabled, variant: ghost)) {
           c.enabled = !c.enabled;
           changed = true;
         }
-        if (ui.button("Step", size: lg))
+        if (chrome_action(ui, CUI_ICON_SKIP_FORWARD, "Next point"))
           trace.cursor = (trace.cursor + 1) % POINTS;
-        if (ui.button("Reset", size: lg)) {
-          c = home;
-          trace.cursor = 0;
-          changed = true;
+        chrome_panel(ui, "Feedback") {
+          if (chrome_reset) {
+            c = home;
+            trace.cursor = 0;
+            changed = true;
+          }
+          if (chrome_scrub(ui, "On", c.on, 0, c.off, 5, 0)) changed = true;
+          if (chrome_scrub(ui, "Off", c.off, c.on, c.again, 5, 0)) changed = true;
+          if (chrome_scrub(ui, "On again", c.again, c.off, POINTS, 5, 0)) changed = true;
+          if (chrome_scrub(ui, "Force limit", c.limit, 0.01, 0.4, 0.01, 2)) changed = true;
         }
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) ui.row (width: fill, pad: 4, gap: 6, wrap: true) {
-        if (ui.number(
-          "on", c.on, 0, c.off, step: 5, label: "On", width: 148))
-          changed = true;
-        if (ui.number(
-          "off", c.off, c.on, c.again, step: 5, label: "Off", width: 148))
-          changed = true;
-        if (ui.number(
-          "again", c.again, c.off, POINTS, step: 5, label: "On again",
-          width: 148)) changed = true;
-        if (ui.number(
-          "limit", c.limit, 0.01, 0.4, step: 0.01, decimals: 2,
-          label: "Limit", width: 148)) changed = true;
+        chrome_help(ui, "Shading marks control intervals. Drag to inspect x (blue) and force (gold). Toggle Control to compare.");
       }
       if (changed) {
         trace.control = c;
@@ -133,13 +125,8 @@ int main(void) {
         ui.request_redraw();
       }
       Sample s = trace.series[trace.cursor];
-      ui.row (width: fill, pad: 4, gap: 6, align: center, wrap: true) {
-        ui.textf("t %d", trace.cursor + 1);
-        ui.text("x", color: 0x36caec);
-        ui.textf("%.5f", s.x);
-        ui.text("Force", color: 0xffc855);
-        ui.textf("%.5f", s.p);
-      }
+      chrome_footer(ui, String.format("t %d   x %.5f   Force %.5f",
+        trace.cursor + 1, s.x, s.p));
     }
   }
   return 0;

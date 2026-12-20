@@ -1,5 +1,5 @@
 // The containing page owns the size. Keep the control over the reserved
-// corner of the Hodgepodge footer, including for cross-origin embeds.
+// corner of the app footer, including for cross-origin embeds.
 export function sizeButton(container, toggle) {
   const button = container.ownerDocument.createElement("button");
   button.type = "button";
@@ -50,11 +50,11 @@ export function sizeButton(container, toggle) {
 
 // The slot keeps its place in the article. The browser promotes the live
 // wrapper to the top layer without reparenting or reloading its iframe.
-export function embedHodgepodge(slot, url) {
+export function embedApp(slot, url, title = "Application") {
   const panel = document.createElement("div");
   panel.style.cssText = "position:relative;width:100%;height:100%;border:0;padding:0;margin:0";
   const frame = document.createElement("iframe");
-  frame.title = "Hodgepodge machine";
+  frame.title = title;
   const player = new URL(url, document.baseURI);
   player.searchParams.set("embed", "1");
   frame.src = player.href;
@@ -91,4 +91,9 @@ export function embedHodgepodge(slot, url) {
     }
   };
   slot.append(panel);
+}
+
+// Keep existing Hodgepodge embeds working.
+export function embedHodgepodge(slot, url) {
+  embedApp(slot, url, "Hodgepodge machine");
 }

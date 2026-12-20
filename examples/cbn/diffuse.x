@@ -3,6 +3,7 @@
 import "x2cui" with App, Ui;
 #include <math.h>
 #include <string.h>
+module { "chrome.x" }
 
 enum { CAPACITY = 90000, MAX_WALKERS = 80 };
 typedef struct { int x, y; } Point;
@@ -94,14 +95,18 @@ static inline void tile(
       pixels[start + j * stride + k] = color;
 }
 
+static cui_color ink(double t) {
+  if (chrome_index == 1)
+    return (cui_color){95 + 156 * t, 54 + 91 * t, 250 - 93 * t, 255};
+  return chrome_color(t, (cui_color){36 + 217 * t, 220 - 36 * t, 251 - 178 * t, 255});
+}
+
 static void paint(
-  const World &w, bool rotate, cui_color *pixels, bool violet, bool show) {
+  const World &w, bool rotate, cui_color *pixels, bool show) {
   cui_color colors[256] = {{5, 15, 31, 255}};
   for (int i = 1; i < 256; i++) {
     double t = 0.5 + 0.5 * cos(i * 0.025);
-    colors[i] = violet
-      ? (cui_color){95 + 156 * t, 54 + 91 * t, 250 - 93 * t, 255}
-      : (cui_color){36 + 217 * t, 220 - 36 * t, 251 - 178 * t, 255};
+    colors[i] = ink(t);
   }
   int width = w.width, height = w.height;
   int stride = SCALE * (rotate ? height : width);
@@ -127,45 +132,44 @@ int main(void) {
   static World world;
   static cui_color pixels[CAPACITY * SCALE * SCALE];
   cui_image_view view = {0};
+  bool zoom_controls = false;
   cui_texture image = 0;
-  bool running = true, rotated = false, options = false;
+  bool running = true, rotated = false;
   double due = 0;
   double count = 20, speed = 360;
-  bool show = true, violet = false, done = false;
+  bool show = true, done = false;
 
+  chrome_colors();
+  for (int i = 0; i < 100; i++) chrome_palette.colors[i] = ink(i / 99.0);
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
+    if (chrome_recolor && chrome_index < 2)
+      for (int i = 0; i < 100; i++) chrome_palette.colors[i] = ink(i / 99.0);
     bool step, reset, recolor;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad_y: 4, gap: 1, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg) || !image;
-        recolor = ui.icon_button(palette, size: lg, tooltip: "Palette");
-        if (recolor) violet = !violet;
-        if (done && (step || running)) reset = true;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) {
-        ui.row (width: fill, pad: 4, gap: 4) {
-          if (ui.number(
-            "n", count, 1, MAX_WALKERS, width: fill, label: "Walkers"))
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_transport(ui, running, step, reset);
+        recolor = chrome_recolor;
+        chrome_panel(ui, "Walkers") {
+          if (chrome_reset) {
+            zoom_controls = false;
+            count = 20;
+            speed = 360;
+            show = true;
             reset = true;
-          ui.number(
-            "speed", speed, 1, 600, step: 20, width: fill,
-            label: "Steps / frame");
+          }
+          if (chrome_scrub(ui, "Walkers", count, 1, MAX_WALKERS, 1, 0)) reset = true;
+          chrome_scrub(ui, "Steps per frame", speed, 1, 600, 1, 0);
+          if (ui.checkbox("Show walkers", show)) recolor = true;
+          ui.checkbox("Show zoom controls", zoom_controls);
         }
-        if (ui.checkbox("Show walkers", show)) recolor = true;
-        Pool.open();
-        defer Pool.close();
-        ui.text(%"Deposits $(world.deposits)");
+        chrome_help(ui, "White walkers move at random and stick when they touch the cluster. "
+                         "Try one walker and slow it down to follow its path.");
       }
+      if (!image || (done && (step || running))) reset = true;
       cui_vec2 screen = ui.viewport_size();
-      double w = fmax(1, screen.x), h = fmax(1, screen.y - 52);
+      double w = fmax(1, screen.x), h = fmax(1, screen.y - 2 * chrome_bar_height);
       bool advance = step || (running && ui.time() >= due);
       if (reset) {
         double aspect = fmin(3, fmax(1.0 / 3, w / h));
@@ -196,13 +200,15 @@ int main(void) {
       int cols = SCALE * (rotate ? world.height : world.width);
       int rows = SCALE * (rotate ? world.width : world.height);
       if (!image || advance || recolor) {
-        paint(world, rotate, pixels, violet, show);
+        paint(world, rotate, pixels, show);
         if (!image) image = ui.image_create(cols, rows, pixels);
         else cui_image_update(ui, image, 0, 0, cols, rows, pixels, 0);
       }
       ui.image_viewer(
         "world", image, cols, rows, view, width: fill, height: fill,
-        no_toolbar: !options);
+        no_toolbar: !zoom_controls);
+      chrome_footer(ui, String.format(chrome_width < 490 ? "%d stuck" : "%d deposits",
+                                     world.deposits));
     }
   }
   if (image) ui.image_destroy(image);

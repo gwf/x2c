@@ -14,7 +14,11 @@ export function compiler() {
   // Keep the previous app visible until its replacement initializes.
   let frame, pending;
   function place(x, y, width, height, footer) {
-    if (!frame || width <= 0 || height <= 0) return;
+    if (!frame) return;
+    if (width <= 0 || height <= 0) {
+      frame.style.visibility = "hidden";
+      return;
+    }
     if (footer >= 0) frame.size.show(!!footer);
     Object.assign(frame.style, {
       left:x * 100 + "%", top:y * 100 + "%",
@@ -96,11 +100,7 @@ export function compiler() {
       if (match) events.push([LOCATION, match[1] + ":" + match[2]]);
     }
     function launch() {
-      if (ui) {
-        const embedded = WebAssembly.Module.exports(executable.module)
-          .some(e => e.kind === "global" && e.name === "x2c_embed_keys");
-        return openApp({...executable, interruptible:true, embedded});
-      }
+      if (ui) return openApp({...executable, interruptible:true, embedded:true});
       events.push([LAUNCH, "Running"]);
       runner.postMessage({module:executable.module, interactive:true});
     }

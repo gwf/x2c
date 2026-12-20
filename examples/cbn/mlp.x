@@ -1,6 +1,7 @@
 // Backpropagation. Gary William Flake, The Computational Beauty of Nature.
 // https://github.com/gwf/CBofN/blob/master/src/mlp.c
 import "x2cui" with App, Ui;
+module { "chrome.x" }
 #include "random.x"
 #include <math.h>
 
@@ -181,66 +182,60 @@ int main(void) {
   ui.set_theme(CUI_THEME_DARK);
   static Network n = {.momentum = 0.5};
   Network *display = &n;
-  double hidden = 2, due = 0;
-  bool running = true, options = false;
+  double hidden = 2;
+  bool running = true;
   n.samples();
   n.reset();
+  chrome_rate(3072, 3072, 128);
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool step, reset;
-    ui.column (width: fill, height: fill, pad_x: 6, gap: 3) {
-      ui.row (width: fill, pad_y: 4, gap: 2, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg);
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      ui.row (align: center, gap: 6) {
-        if (ui.select(
-          "data", %("XOR" "Logistic" "Henon" "Compress"),
-          n.task, width: 112)) {
-          n.samples();
-          hidden = n.hidden;
-          reset = true;
-        }
-        ui.textf("%d in, %d hidden, %d out", n.inputs, n.hidden, n.outputs);
-      }
-      if (options) {
-        ui.row (width: fill, gap: 4, wrap: true) {
-          if (ui.number(
-            "hidden", hidden, 1, HIDDEN, label: "Hidden", width: 144)) {
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_play(ui, running, step, reset);
+        chrome_panel(ui, "Backpropagation") {
+          if (chrome_reset) {
+            n.task = XOR;
+            n.momentum = 0.5;
+            n.samples();
+            hidden = n.hidden;
+            reset = true;
+          }
+          if (ui.select("data", %("XOR" "Logistic" "Henon" "Compress"),
+                        n.task, label: "Data", width: fill)) {
+            n.samples();
+            hidden = n.hidden;
+            reset = true;
+          }
+          if (chrome_scrub(ui, "Hidden units", hidden, 1, HIDDEN, 1, 0)) {
             n.hidden = hidden;
             reset = true;
           }
-          ui.number("rate", n.rate, 0.01, n.linear ? 0.15 : 0.5,
-            label: "Rate", step: 0.01, decimals: 2, width: 144);
-          ui.number("moment", n.momentum, 0, 0.9, label: "Momentum",
-            step: 0.05, decimals: 2, width: 144);
+          chrome_scrub(ui, "Learning rate", n.rate, 0.01, n.linear ? 0.15 : 0.5, 0.01, 2);
+          chrome_scrub(ui, "Momentum", n.momentum, 0, 0.9, 0.05, 2);
         }
+        chrome_more(ui, running, step, reset, "Blue predictions learn to match gold targets. Try a different data set and watch RMS error.");
       }
+      int steps = chrome_steps(ui, running, step);
       if (reset) n.reset();
-      else if (step || (running && ui.time() >= due)) {
-        int batch = step ? 1 : 128;
-        for (int i = 0; i < batch; i++) n.train(n.data[n.rng.below(n.count)]);
+      else if (steps) {
+        for (int i = 0; i < steps; i++) n.train(n.data[n.rng.below(n.count)]);
         n.measure();
       }
-      if (reset || ui.time() >= due) due = ui.time() + 1.0 / 24;
-      // CUI copies each label. Reclaim the temporary strings every frame.
-      Pool.open();
-      defer Pool.close();
-      ui.textf("%d updates    RMS error %.5f", n.updates, n.rms);
-      ui.text(n.task == COMPRESS
-        ? "Left is 0, right is 1. The first bit is noise."
-        : n.linear ? "Next value vs. previous" : "Output for each pair",
-        size: 12);
-      ui.text("Gold = target    Blue = prediction", size: 12);
-      ui.canvas("outputs", fill, fill, paint, &display, sizeof display);
+      ui.column (width: fill, height: fill, pad: 6, gap: 3) {
+        List names = %("XOR" "Logistic" "Henon" "Compress");
+        ui.textf("%s   %d in, %d hidden, %d out",
+          names[n.task], n.inputs, n.hidden, n.outputs);
+        ui.text(n.task == COMPRESS
+          ? "Left is 0, right is 1. The first bit is noise."
+          : n.linear ? "Next value vs. previous" : "Output for each pair",
+          size: 12);
+        ui.text("Gold = target    Blue = prediction", size: 12);
+        ui.canvas("outputs", fill, fill, paint, &display, sizeof display);
+      }
+      chrome_footer(ui, String.format("%d updates   RMS %.5f", n.updates, n.rms));
     }
-    if (running) ui.request_wakeup(due - ui.time());
   }
   return 0;
 }

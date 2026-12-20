@@ -3,6 +3,7 @@
 import "x2cui" with App, Ui, TextField;
 #include <math.h>
 #include <string.h>
+module { "chrome.x" }
 
 enum { CAPACITY = 90000, MAX_RULE = 22 }; // 4 states, radius 3.
 typedef struct {
@@ -123,52 +124,51 @@ int main(void) {
     {246, 188, 78, 255}, {218, 97, 215, 255}
   };
   cui_image_view view = {0};
+  bool zoom_controls = false;
   cui_texture image = 0;
-  bool running = true, options = false, wrap = true, scatter = false;
+  bool running = true, wrap = true, scatter = false;
   TextField rule = TextField.of("0110", MAX_RULE + 1);
-  double states = 2, radius = 1, target = 0.5;
+  double batch = 2, states = 2, radius = 1, target = 0.5;
   unsigned seed = 73;
 
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool step, reset;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad_y: 4, gap: 1, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg) || !image;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) {
-        bool shuffle = false;
-        ui.row (width: fill, pad: 4, gap: 4, wrap: true, align: center) {
-          if (ui.number("k", states, 2, 4, label: "States", width: 144))
-            shuffle = true;
-          if (ui.number("r", radius, 1, 3, label: "Radius", width: 144))
-            shuffle = true;
-          ui.number(
-            "l", target, 0, 1, step: 0.05, decimals: 2, label: "Lambda",
-            width: 144);
-          if (ui.button("Generate") || shuffle) {
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_transport(ui, running, step, reset);
+        chrome_panel(ui, "Cell rule") {
+          if (chrome_reset) {
+            zoom_controls = false;
+            states = batch = 2;
+            radius = 1;
+            target = 0.5;
+            rule.set("0110");
+            wrap = true;
+            scatter = false;
+            reset = true;
+          }
+          bool shuffle = chrome_scrub(ui, "States", states, 2, 4, 1, 0);
+          if (chrome_scrub(ui, "Radius", radius, 1, 3, 1, 0)) shuffle = true;
+          chrome_scrub(ui, "Lambda", target, 0, 1, 0.05, 2);
+          if (ui.button("Generate", icon: CUI_ICON_SHUFFLE, size: chrome_size) || shuffle) {
             rule.set(generate(seed, states, radius, target));
             reset = true;
           }
+          if (ui.input("rule", rule, prefix: "Rule", width: fill) & CUI_CHANGED) reset = true;
+          ui.row (gap: 14) {
+            if (ui.checkbox("Wrap", wrap)) reset = true;
+            if (ui.checkbox("Scatter", scatter)) reset = true;
+          }
+          chrome_scrub(ui, "Rows per frame", batch, 1, 2, 1, 0);
+          ui.checkbox("Show zoom controls", zoom_controls);
         }
-        ui.row (width: fill, pad: 4, gap: 6, align: center) {
-          ui.text("Rule");
-          if (ui.input("rule", rule, width: fill)) reset = true;
-        }
-        ui.row (width: fill, pad: 4, gap: 6, align: center) {
-          if (ui.checkbox("Wrap", wrap)) reset = true;
-          if (ui.checkbox("Scatter", scatter)) reset = true;
-        }
+        chrome_help(ui, "Each row follows the one above. Rule digits give the next state "
+                         "for each sum, starting at zero. Lambda sets the target for Generate.");
       }
       bool done = world.rows == world.height;
-      if (done && (step || running)) reset = true;
+      if (!image || (done && (step || running))) reset = true;
       int length = ((int)states - 1) * (2 * (int)radius + 1) + 1;
       if (!valid(rule.text(), states, length)) {
         ui.text(%"Rule needs $length digits from 0 to $((int)states - 1)");
@@ -176,7 +176,7 @@ int main(void) {
       }
       if (reset) {
         cui_vec2 screen = ui.viewport_size();
-        double ratio = screen.x / fmax(1, screen.y - 52);
+        double ratio = screen.x / fmax(1, screen.y - 2 * chrome_bar_height);
         int width = sqrt(CAPACITY * fmin(3, fmax(1.0 / 3, ratio)));
         world.seed(width, CAPACITY / width, radius, states,
           rule.text(), wrap, scatter);
@@ -188,7 +188,7 @@ int main(void) {
 
       int first = reset ? 0 : world.rows;
       if (!reset && (running || step)) {
-        for (int i = 0; i < (step ? 1 : 2) && world.rows < world.height; i++)
+        for (int i = 0; i < (step ? 1 : batch) && world.rows < world.height; i++)
           world.step();
         if (world.rows == world.height) running = false;
       }
@@ -202,7 +202,8 @@ int main(void) {
           pixels + first * cols, 0);
       ui.image_viewer(
         "rows", image, cols, world.height, view, width: fill, height: fill,
-        no_toolbar: !options);
+        no_toolbar: !zoom_controls);
+      chrome_footer(ui, String.format("Row %d / %d    %.0f states", world.rows, world.height, states));
     }
   }
   if (image) ui.image_destroy(image);

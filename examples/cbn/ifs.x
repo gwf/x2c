@@ -2,6 +2,7 @@
 // https://github.com/gwf/CBofN/blob/master/src/ifs.c
 import "x2cui" with App, Ui;
 #include <math.h>
+module { "chrome.x" }
 
 typedef struct { double x, y; } Point;
 typedef struct { double a, b, c, d, e, f; } Map2;
@@ -114,6 +115,12 @@ static Frame fit(Orbit o, const System &s, int w, int h) {
 
 enum { PIXELS = 1200000, SAMPLES = 800000 };
 
+static cui_color ink(double t) {
+  if (chrome_index == 1)
+    return (cui_color){108 + 142 * t, 93 + 109 * t, 238 - 103 * t, 255};
+  return chrome_color(t, (cui_color){35 + 199 * t * t, 152 + 100 * t, 212 - 137 * t, 255});
+}
+
 int main(void) {
   App app = auto App.open(
     title: "Iterated maps", min_width: 320, min_height: 240);
@@ -125,66 +132,87 @@ int main(void) {
   cui_texture image = 0;
   cui_image_view view = {0};
   int index = 0, w = 0, h = 0, count = 0;
-  bool running = true, violet = false;
+  bool running = true;
+  double batch = 10000;
+  chrome_colors();
+  for (int i = 0; i < 100; i++) chrome_palette.colors[i] = ink(i / 99.0);
   Frame frame;
   Orbit orbit;
 
   while (app.frame()) {
-    ui.column (width: fill, height: fill) {
-      bool reset;
-      ui.row (width: fill, pad: 4, gap: 2, align: center, wrap: true) {
-        reset = ui.select("maps", names, index, width: 104);
-        if (ui.button(
-          running ? "Pause" : "Play", size: lg, width: 84, variant: primary))
-          running = !running;
-        if (ui.button("Reset", size: lg)) reset = true;
-        if (ui.icon_button(palette, size: lg, tooltip: "Palette")) {
-          violet = !violet;
-          reset = true;
+    Pool.open();
+    defer Pool.close();
+    if (chrome_recolor && chrome_index < 2)
+      for (int i = 0; i < 100; i++) chrome_palette.colors[i] = ink(i / 99.0);
+    bool step, reset;
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_transport(ui, running, step, reset);
+        chrome_panel(ui, "Iterated maps") {
+          if (chrome_reset) {
+            index = 0;
+            batch = 10000;
+            reset = true;
+          }
+          if (ui.select("maps", names, index, width: fill)) reset = true;
+          chrome_scrub(ui, "Points per frame", batch, 1, 10000, 100, 0);
         }
+        chrome_help(ui, "Switch maps in Parameters. Each point comes from a random "
+                         "transformation of the previous one. Step adds one point.");
       }
       cui_vec2 size = ui.viewport_size();
-      double height = fmax(1, size.y - 52);
+      double height = fmax(1, size.y - 2 * chrome_bar_height);
       double dpi = fmin(ui.dpi_scale(), sqrt(PIXELS / (size.x * height)));
       int cols = size.x * dpi, rows = height * dpi;
+      if (reset || (count == SAMPLES && (running || step))) {
+        count = 0;
+        view = (cui_image_view){0};
+        running = !step;
+        reset = true;
+      }
+      int end = count + (step ? 1 : running ? (int)batch : 0);
+      if (end > SAMPLES) end = SAMPLES;
+      const System *s = &systems[index];
       if (cols != w || rows != h) {
         if (image) ui.image_destroy(image);
         image = 0;
         w = cols;
         h = rows;
-        reset = true;
       }
-      const System *s = &systems[index];
-      if (reset || (count == SAMPLES && running)) {
+      // Reproject exactly the same prefix on resize, even while paused.
+      if (reset || !image) {
         orbit = start(*s);
         for (int i = 0; i < 50; i++) orbit.step(*s);
         frame = fit(orbit, *s, w, h);
-        for (int i = 0; i < w * h; i++)
-          pixels[i] = (cui_color){7, 17, 32, 255};
-        view = (cui_image_view){0};
+        for (int i = 0; i < w * h; i++) pixels[i] = (cui_color){7, 17, 32, 255};
         count = 0;
-        running = true;
       }
-      if (running) {
-        int end = count + 10000;
-        for (; count < end && count < SAMPLES; count++) {
+      if (chrome_recolor) {
+        for (int y = 0; y < h; y++) {
+          cui_color color = ink(1.0 - (double)y / h);
+          for (int x = 0; x < w; x++) {
+            cui_color *pixel = &pixels[y * w + x];
+            if (pixel->r != 7 || pixel->g != 17 || pixel->b != 32) *pixel = color;
+          }
+        }
+      }
+      if (!image || reset || chrome_recolor || count < end) {
+        for (; count < end; count++) {
           Point p = orbit.step(*s);
           int x = frame.x + frame.scale * p.x;
           int y = frame.y - frame.scale * p.y;
           if (x < 0 || y < 0 || x >= w || y >= h) continue;
-          double t = 1.0 - (double)y / h;
-          pixels[y * w + x] = violet
-            ? (cui_color){108 + 142 * t, 93 + 109 * t, 238 - 103 * t, 255}
-            : (cui_color){35 + 199 * t * t, 152 + 100 * t, 212 - 137 * t, 255};
+          pixels[y * w + x] = ink(1.0 - (double)y / h);
         }
         if (image) cui_image_update(ui, image, 0, 0, w, h, pixels, 0);
         else image = ui.image_create(w, h, pixels);
-        running = count < SAMPLES;
-        ui.request_redraw();
       }
+      if (count == SAMPLES) running = false;
+      if (running) ui.request_redraw();
       ui.image_viewer(
         "orbit", image, w, h, view, width: fill, height: fill,
         no_toolbar: true);
+      chrome_footer(ui, String.format(chrome_width < 500 ? "%d pts" : "%d points", count));
     }
   }
   if (image) ui.image_destroy(image);

@@ -31,7 +31,18 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
     const e = instance.exports;
     // Opted-in apps publish one byte at the end of each frame. Read it
     // before SDL handles the key, without re-entering suspended Wasm.
-    if (embedded && e.x2c_embed_keys instanceof WebAssembly.Global) {
+    if (embedded && !(e.x2c_embed_keys instanceof WebAssembly.Global)) {
+      // A conventional app uses its entire canvas. Reserve a separate
+      // strip for the containing page and leave app-specific keys alone.
+      document.body.style.background = '#191919';
+      canvas.style.height = 'calc(100dvh - ' + (navigator.maxTouchPoints > 0 ? 52 : 44) + 'px)';
+      window.addEventListener('keydown', event => {
+        if (event.target !== canvas || event.key !== 'F6') return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (!event.repeat) report({embedKey:'focus'});
+      }, true);
+    } else if (embedded) {
       const address = Number(e.x2c_embed_keys.value);
       window.addEventListener('keydown', event => {
         if (event.target !== canvas || event.ctrlKey || event.metaKey || event.altKey) return;

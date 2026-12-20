@@ -2,6 +2,7 @@
 // https://github.com/gwf/CBofN/blob/master/src/mrcm.c
 import "x2cui" with App, Ui;
 #include <math.h>
+module { "chrome.x" }
 
 typedef struct { double x, y; } Point;
 typedef struct { double a, b, c, d, e, f; } Map2;
@@ -130,17 +131,31 @@ int main(void) {
   Paper paper = {.mark = true, .pixels = pixels};
   cui_texture image = 0;
   cui_image_view view = {0};
+  bool zoom_controls = false;
   while (app.frame()) {
-    ui.column (width: fill, height: fill) {
-      bool changed;
-      ui.row (width: fill, pad: 4, gap: 4, align: center, wrap: true) {
-        changed = ui.select("maps", names, index, width: 110);
-        if (ui.number("depth", depth, 0, 6, width: 110))
-          changed = true;
-        if (ui.checkbox("L", paper.mark)) changed = true;
+    Pool.open();
+    defer Pool.close();
+    bool changed;
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        changed = ui.select("maps", names, index, width: 118);
+        if (chrome_action(ui, CUI_ICON_HOUSE, "Fit")) view = (cui_image_view){0};
+        chrome_panel(ui, "Copies") {
+          if (chrome_reset) {
+            zoom_controls = false;
+            depth = 3;
+            paper.mark = true;
+            changed = true;
+          }
+          if (chrome_scrub(ui, "Depth", depth, 0, 6, 1, 0)) changed = true;
+          if (ui.checkbox("Show orientation mark", paper.mark)) changed = true;
+          ui.checkbox("Show zoom controls", zoom_controls);
+        }
+        chrome_help(ui, "Each step shrinks and copies the entire figure. "
+                         "Increase Depth and track rotation with the white L.");
       }
       cui_vec2 size = ui.viewport_size();
-      double side = fmin(size.x, size.y - 52);
+      double side = fmin(size.x, size.y - 2 * chrome_bar_height);
       int n = fmin(MAX_SIDE, fmax(2, ui.dpi_scale()) * side);
       if (n <= 0) continue;
       if (changed || n != paper.side) {
@@ -153,7 +168,10 @@ int main(void) {
         image = ui.image_create(n, n, pixels);
         view = (cui_image_view){0};
       }
-      ui.image_viewer("tiles", image, n, n, view, width: fill, height: fill);
+      ui.image_viewer("tiles", image, n, n, view, width: fill, height: fill,
+                      no_toolbar: !zoom_controls);
+      chrome_footer(ui, String.format("Depth %.0f    %.0f copies", depth,
+                                     pow(systems[index].count, depth)));
     }
   }
   if (image) ui.image_destroy(image);

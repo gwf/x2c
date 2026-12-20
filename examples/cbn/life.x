@@ -1,6 +1,7 @@
 // Life. Gary William Flake, The Computational Beauty of Nature.
 // https://github.com/gwf/CBofN/blob/master/src/life.c
 import "x2cui" with App, Ui;
+module { "chrome.x" }
 #include <math.h>
 #include <string.h>
 
@@ -134,11 +135,14 @@ static void World.seed(World &w, int width, int height, Pattern p, bool wrap) {
 enum { SCALE = 6 };
 
 static void paint(
-  const World &w, bool rotate, cui_color *pixels, bool violet) {
+  const World &w, bool rotate, cui_color *pixels) {
   cui_color colors[] = {
-    {7, 18, 30, 255}, violet ? (cui_color){251, 128, 184, 255}
-                            : (cui_color){67, 230, 202, 255}
+    chrome_index == 1 ? (cui_color){7, 18, 30, 255}
+                      : chrome_color(0, (cui_color){7, 18, 30, 255}),
+    chrome_index == 1 ? (cui_color){251, 128, 184, 255}
+                      : chrome_color(1, (cui_color){67, 230, 202, 255})
   };
+  for (int i = 0; i < 100; i++) chrome_palette.colors[i] = colors[i >= 50];
   int width = w.width, height = w.height;
   int stride = SCALE * (rotate ? height : width);
   for (int y = 0; y < height; y++)
@@ -161,56 +165,53 @@ int main(void) {
   static cui_color pixels[CAPACITY * SCALE * SCALE];
   cui_image_view view = {0};
   cui_texture image = 0;
-  bool running = true, rotated = false, options = false;
-  double due = 0;
+  bool running = true, rotated = false;
   int index = 0, generation = 0;
-  bool wrap = true, violet = false;
+  bool wrap = true;
   List names = %("P8" "Glider" "R-pentomino" "12 gliders" "Glider gun");
-
+  int population = 0;
+  chrome_colors();
+  chrome_generations = true;
+  chrome_rate(15, 15, 1);
+  bool zoom_controls = false;
   while (app.frame()) {
-    bool step, reset, recolor;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad_y: 4, gap: 1, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg) || !image;
-        recolor = ui.icon_button(palette, size: lg, tooltip: "Palette");
-        if (recolor) violet = !violet;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) {
-        ui.row (width: fill, pad: 4, gap: 8, align: center) {
-          if (ui.select("pattern", names, index, width: fill)) reset = true;
-          if (ui.checkbox("Wrap", wrap)) reset = true;
+    Pool.open();
+    defer Pool.close();
+    bool step, reset;
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_play(ui, running, step, reset);
+        chrome_panel(ui, "Life patterns") {
+          if (chrome_reset) {
+            zoom_controls = false;
+            index = 0;
+            wrap = true;
+            reset = true;
+          }
+          if (ui.select("pattern", names, index, width: fill, label: "Pattern")) reset = true;
+          if (ui.checkbox("Wrap edges", wrap)) reset = true;
+          ui.checkbox("Show zoom controls", zoom_controls);
         }
-        Pool.open();
-        defer Pool.close();
-        ui.text(%"Generation $generation");
+        chrome_more(ui, running, step, reset, "Three neighbors bring a cell to life. Two or three keep it alive. Try a glider with Wrap off.");
       }
+      int steps = chrome_steps(ui, running, step);
       cui_vec2 screen = ui.viewport_size();
-      double w = fmax(1, screen.x), h = fmax(1, screen.y - 52);
-      bool advance = step || (running && ui.time() >= due);
-      if (reset) {
+      double w = fmax(1, screen.x), h = fmax(1, screen.y - 2 * chrome_bar_height);
+      if (reset || !image) {
         double aspect = fmin(3, fmax(1.0 / 3, w / h));
         int area = index == 0 ? 2900 : 7000;
         int width = sqrt(area * aspect);
         world.seed(width, area / width, patterns[index], wrap);
         generation = 0;
       }
-      else if (advance) {
+      else if (steps) {
         world.step(wrap);
         generation++;
       }
-      if (running) {
-        if (reset || advance) due = fmax(due + 1.0 / 15, ui.time());
-        ui.request_wakeup(due - ui.time());
+      if (reset || !image || steps) {
+        population = 0;
+        for (int i = 0; i < world.width * world.height; i++) population += world.cells[i];
       }
-
       // Rotate the image without changing the simulation.
       bool rotate = (w < h) != (world.width < world.height);
       if (reset || rotate != rotated) {
@@ -221,14 +222,16 @@ int main(void) {
       }
       int cols = SCALE * (rotate ? world.height : world.width);
       int rows = SCALE * (rotate ? world.width : world.height);
-      if (!image || advance || recolor) {
-        paint(world, rotate, pixels, violet);
+      if (!image || steps || chrome_recolor) {
+        paint(world, rotate, pixels);
         if (!image) image = ui.image_create(cols, rows, pixels);
         else cui_image_update(ui, image, 0, 0, cols, rows, pixels, 0);
       }
       ui.image_viewer(
         "world", image, cols, rows, view, width: fill, height: fill,
-        no_toolbar: !options);
+        no_toolbar: !zoom_controls);
+      chrome_footer(ui, chrome_width < 500 ? String.format("Gen %d", generation)
+        : String.format("Gen %d   %d alive", generation, population));
     }
   }
   if (image) ui.image_destroy(image);

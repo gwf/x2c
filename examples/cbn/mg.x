@@ -3,6 +3,7 @@
 import "x2cui" with App, Ui, Vec2s;
 #include <math.h>
 #include <stdbool.h>
+module { "chrome.x" }
 
 class Vec3 { double x, y, z; };
 
@@ -55,6 +56,9 @@ typedef struct {
   bool dragging;
 } Camera;
 
+static cui_color trace_color(double t, double light) =>
+  (cui_color){39 + 202 * t * t, 146 + 93 * light, 244 - 147 * t, 110 + 143 * light};
+
 static void paint(cui_ctx *ctx, cui_rect area, void *data) {
   Ui ui = ctx;
   Camera *camera = data;
@@ -99,9 +103,7 @@ static void paint(cui_ctx *ctx, cui_rect area, void *data) {
     line.push(at);
     if (line.len() == 17 || i + stride >= trace.count) {
       double t = i / (double)trace.count, light = p.z;
-      cui_color color = {
-        39 + 202 * t * t, 146 + 93 * light, 244 - 147 * t, 110 + 143 * light
-      };
+      cui_color color = chrome_color(t, trace_color(t, light));
       ui.draw_polyline(line, 0.7 + 1.1 * light, color, false);
       line.clear();
       line.push(at);
@@ -115,39 +117,46 @@ int main(void) {
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
   Feedback flow = {0.2, 0.1, 0.1, 17, 6};
+  Feedback defaults = flow;
   static Trace trace;
   draw(trace, flow);
   double quarter = acos(0);
   Camera home = {&trace, 0.72, 0.49, 1, 0}, view = home;
-  bool options = false;
   cui_vec2 last = {0};
 
+  chrome_colors();
   while (app.frame()) {
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad: 4, gap: 2, align: center, wrap: true) {
+    Pool.open();
+    defer Pool.close();
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
         if (ui.select(
-          "view", %("3D" "XY" "XZ" "YZ"), view.plane, width: 96)) {
+          "view", %("3D" "XY" "XZ" "YZ"), view.plane, width: 88)) {
           view.zoom = 1;
           view.yaw = view.plane == 3 ? -quarter : 0;
           view.pitch = view.plane == 1 ? -quarter : 0;
           if (!view.plane) view = home;
         }
-        if (ui.button("Reset", size: lg)) view = home;
-        if (ui.icon_button(minus, size: lg, tooltip: "Zoom out"))
-          view.zoom = fmax(0.5, view.zoom / 1.25);
-        if (ui.icon_button(plus, size: lg, tooltip: "Zoom in"))
-          view.zoom = fmin(3, view.zoom * 1.25);
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) ui.row (width: fill, pad: 6, gap: 12, align: center) {
-        if (ui.number(
-          "tau", flow.tau, 10, 30, label: "Feedback lag", width: fill))
-          draw(trace, flow);
-        if (ui.number(
-          "lag", flow.delay, 1, 16, label: "Plot lag", width: fill))
-          draw(trace, flow);
+        if (chrome_action(ui, CUI_ICON_HOUSE, "Home")) view = home;
+        if (chrome_width >= 5 * chrome_button + 124) {
+          if (chrome_action(ui, CUI_ICON_MINUS, "Zoom out"))
+            view.zoom = fmax(0.5, view.zoom / 1.25);
+          if (chrome_action(ui, CUI_ICON_PLUS, "Zoom in"))
+            view.zoom = fmin(3, view.zoom * 1.25);
+        }
+        chrome_panel(ui, "Orbit") {
+          if (chrome_reset) {
+            flow = defaults;
+            view.zoom = 1;
+            draw(trace, flow);
+          }
+          if (chrome_scrub(ui, "Feedback lag", flow.tau, 10, 30, 1, 0))
+            draw(trace, flow);
+          if (chrome_scrub(ui, "Plot lag", flow.delay, 1, 16, 1, 0))
+            draw(trace, flow);
+          ui.scrub("Zoom", view.zoom, 0.5, 3, step: 0.01, format: "%.2f", width: fill);
+        }
+        chrome_help(ui, "Drag to rotate the trace. Feedback lag changes the signal. Plot lag spaces the three samples on each axis.");
       }
       cui_canvas_result hit = ui.canvas(
         "orbit", fill, fill, paint, &view, sizeof view);
@@ -163,6 +172,10 @@ int main(void) {
       if (view.dragging != dragging) ui.request_redraw();
       view.dragging = dragging;
       last = hit.mouse;
+      // Show the time ramp at a fixed depth.
+      if (!chrome_index)
+        for (int i = 0; i < 100; i++) chrome_palette.colors[i] = trace_color(i / 99.0, 1);
+      chrome_footer(ui, String.format("Lags %.0f / %.0f", flow.tau, flow.delay));
     }
   }
   return 0;

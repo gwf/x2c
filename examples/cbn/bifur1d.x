@@ -3,6 +3,7 @@
 import "x2cui" with App, Ui;
 #include "time.x"
 #include <math.h>
+module { "chrome.x" }
 
 // Try changing one recurrence, then run the same starting point again.
 typedef struct { int kind; double aux; } Map1D;
@@ -56,42 +57,43 @@ int main(void) {
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
   Map1D home = {0, 1}, map = home;
-  bool detail = false, options = false;
+  bool detail = false;
   static Diagram d;
   cui_texture image = 0;
   cui_image_view view = {0};
+  bool zoom_controls = false;
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool changed = false;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad: 4, gap: 2, align: center, wrap: true) {
-        if (ui.select(
-          "map", %("Logistic" "Tent" "Sine" "Gaussian"), map.kind,
-          width: 112)) {
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        if (ui.select("map", %("Logistic" "Tent" "Sine" "Gaussian"),
+                      map.kind, width: 112)) {
           map.aux = map.kind == 3 ? 30 : 1;
           changed = true;
         }
-        if (ui.button("Detail", size: lg, selected: detail)) {
+        if (ui.button("Detail", size: chrome_size, variant: ghost, selected: detail)) {
           detail = !detail;
           changed = true;
         }
-        if (ui.button("Reset", size: lg)) {
-          map = home;
-          detail = false;
-          changed = true;
+        chrome_panel(ui, "Rate sweep") {
+          if (chrome_reset) {
+            map = home;
+            zoom_controls = false;
+            detail = false;
+            changed = true;
+          }
+          if (map.kind >= 2 &&
+              chrome_scrub(ui, map.kind == 2 ? "Frequency" : "Concentration",
+                           map.aux, 0.1, 50, 0.1, 1)) changed = true;
+          ui.checkbox("Zoom controls", zoom_controls);
         }
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
+        chrome_help(ui, "Each column samples one rate. Gold marks frequent returns. Detail narrows the range to the right edge.");
       }
       double low = detail ? 0.84 : 0, high = 1;
-      if (options) ui.row (width: fill, pad: 4, align: center, gap: 8) {
-        ui.textf("Rate %.2f to %.2f", low, high);
-        if (map.kind >= 2 && ui.number(
-          "aux", map.aux, 0.1, 50, step: 0.1, decimals: 1, label: "Aux",
-          width: fill)) changed = true;
-      }
       cui_vec2 size = ui.viewport_size();
-      double w = size.x, h = fmax(1, size.y - 52);
+      double w = size.x, h = fmax(1, size.y - 2 * chrome_bar_height);
       double scale = fmin(ui.dpi_scale(), sqrt(PIXELS / (w * h)));
       int cols = w * scale, rows = h * scale;
       if (cols < 2 || rows < 2) continue;
@@ -123,8 +125,9 @@ int main(void) {
       }
       ui.image_viewer(
         "plot", image, cols, rows, view, width: fill, height: fill,
-        no_toolbar: !options);
+        no_toolbar: !zoom_controls);
       if (d.column < cols) ui.request_redraw();
+      chrome_footer(ui, String.format("Rate %.2f to %.2f", low, high));
     }
   }
   if (image) ui.image_destroy(image);
