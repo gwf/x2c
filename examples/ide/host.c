@@ -17,6 +17,9 @@ EM_JS(int, ide_generated, (int header, char *dest, int capacity), {
 EM_JS(void, ide_prepare, (const char *path, int edited), {
   Module.ide.prepare(UTF8ToString(Number(path)), !!edited);
 });
+EM_JS(void, ide_name, (int open, const char *error), {
+  Module.ide.nameApp(!!open, UTF8ToString(Number(error)));
+});
 EM_JS(void, ide_offline, (void), { Module.ide.offline(); });
 EM_JS(int, ide_save, (const char *path, const char *source), {
   return Module.ide.save(UTF8ToString(Number(path)), UTF8ToString(Number(source)));

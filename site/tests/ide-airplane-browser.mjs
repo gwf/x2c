@@ -38,8 +38,14 @@ try {
   await editor.waitForTimeout(800);
   await tap(130,18);
   await tap(170,60);
-  await editor.keyboard.type("flighttest",{delay:60});
-  await tap(285,510);
+  const name = editor.getByRole("textbox", {name:"App name"});
+  await name.waitFor();
+  assert.ok(await name.evaluate(el => el === document.activeElement));
+  await name.tap();
+  await editor.keyboard.insertText("flighttest");
+  await editor.getByRole("button", {name:"Create", exact:true}).tap();
+  await name.waitFor({state:"hidden"});
+  await editor.waitForTimeout(350);
   await tap(350,18);
   await editor.frameLocator("iframe").locator("canvas").waitFor();
   await tap(350,18);

@@ -64,8 +64,15 @@ try {
   await start(true);
   await tap(130, 18);
   await tap(165, 60);
+  const name = page.getByRole("textbox", {name:"App name"});
+  await name.waitFor();
+  assert.ok(await name.evaluate(el => el === document.activeElement && getComputedStyle(el).userSelect === "text"));
+  assert.ok(await name.evaluate(el => el.dispatchEvent(new ClipboardEvent("paste", {bubbles:true, cancelable:true}))));
   await page.keyboard.type("pocket", {delay:60});
-  await tap(285, 510);
+  assert.equal(await name.inputValue(), "pocket");
+  await page.keyboard.press("Enter");
+  await name.waitFor({state:"hidden"});
+  await page.waitForTimeout(350);
   const original = await draft();
   assert.match(original, /Hello, pocket!/);
   await tap(353, 18);
