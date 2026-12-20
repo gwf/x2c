@@ -249,10 +249,10 @@ static void sidebar(Ui ui, float width) {
 }
 
 static bool run;
-static void execution(Ui ui) {
+static void execution(Ui ui, bool compact) {
   if (busy || (live && !edited_since_run)) {
     if (ui.toolbar_button(square, label: "Stop")) run = true;
-  } else if (ui.toolbar_primary(CUI_ICON_PLAY, label: edited_since_run ? "Run changes" : "Run",
+  } else if (ui.toolbar_primary(CUI_ICON_PLAY, label: edited_since_run && !compact ? "Run changes" : "Run",
                                 disabled: !ide_available())) run = true;
 }
 
@@ -271,32 +271,35 @@ static void restore(Ui ui, bool single) {
 enum { DEFAULT_FONT_SIZE = 15 };
 static float font_size = DEFAULT_FONT_SIZE;
 
-static void font_controls(Ui ui) {
-  if (ui.toolbar_button(CUI_ICON_TYPE, tooltip: "Editor font size"))
-    ui.popover_toggle("font-size");
-  ui.popover ("font-size", placement: bottom_end, width: 218, pad: 12) {
-    ui.row (align: center, width: fill, gap: 8) {
-      ui.scrub("Size", font_size, 10, 32, step: 1, suffix: "px", width: fill);
-      if (ui.icon_button(rotate_ccw, variant: ghost, size: sm, tooltip: "Reset to 15 px"))
-        font_size = DEFAULT_FONT_SIZE;
-    }
-  }
+static void font_control(Ui ui, bool compact) {
+  // Scrub uses the medium control height even in a small toolbar.
+  cui_theme *theme = ui.theme_get();
+  float height = theme.control_md;
+  defer theme.control_md = height;
+  theme.control_md = theme.control_sm;
+  ui.scrub("Editor font size", font_size, 10, 32, step: 1, icon: CUI_ICON_TYPE,
+           suffix: compact ? NULL : "px", width: compact ? 76 : 100);
+  ui.tooltip("Editor font size. Drag or type a value. Cmd/Ctrl+0 resets to 15 px.");
+  if (ui.shortcut(CUI_MOD_PRIMARY, CUI_KEY_0)) font_size = DEFAULT_FONT_SIZE;
 }
 
-static void edit(Ui ui, bool sidebar_visible, bool single) {
+static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
+  bool compact = !sidebar_visible && width < 480;
   ui.column (width: fill, height: fill) {
     ui.toolbar ("source") {
       if (!sidebar_visible) {
         navigate(ui, false, false);
         ui.toolbar_separator();
       }
-      ui.box (width: fill) ui.text(docs[selected].name, font: medium, nowrap: true);
+      ui.icon(code, 16, text_secondary);
+      ui.box (width: fill, pad_x: 4, clip: true)
+        ui.text(docs[selected].name, font: medium, nowrap: true);
       if (!single) restore(ui, false);
-      font_controls(ui);
+      font_control(ui, compact);
       ui.toolbar_separator();
       if (!single && hide_output && ui.toolbar_button(chevron_left, tooltip: "Show output"))
         hide_output = false;
-      execution(ui);
+      execution(ui, compact);
     }
     Document d = docs[selected];
     if (jump) {
@@ -395,7 +398,7 @@ static void result_pane(Ui ui, float width, bool single, bool stacked) {
           footer ? "Hodgepodge" : docs[selected].name, font: medium, nowrap: true);
       if (live && previous && width >= 480)
         ui.text("Previous build", size: 13, color: text_secondary);
-      if (expanded || (single && (live || busy))) execution(ui);
+      if (expanded || (single && (live || busy))) execution(ui, false);
       if (live) {
         if (expanded || single) ui.toolbar_separator();
         if (previous ? ui.toolbar_button(download, label: "Install") :
@@ -478,11 +481,11 @@ static float divider_keys(Ui ui, String name, bool vertical, float first,
   return fmaxf(minimum, fminf(first, maximum));
 }
 
-static void source_pane(Ui ui, float height, bool visible) {
+static void source_pane(Ui ui, float width, float height, bool visible) {
   bool compact = height < 460;
   if (!(compact ? short_panel : panel)) {
     ui.column (width: fill, height: fill) {
-      edit(ui, visible, false);
+      edit(ui, width, visible, false);
       build_panel(ui, false, compact, 0);
     }
     return;
@@ -495,7 +498,7 @@ static void source_pane(Ui ui, float height, bool visible) {
   float before = ratio;
   ui.split ("build-size", ratio, vertical: true, width: fill, height: height,
             min_first: available * .5f, min_second: minimum) {
-    edit(ui, visible, false);
+    edit(ui, width, visible, false);
     ui.split_next();
     build_panel(ui, false, compact, (1 - ratio) * available);
   }
@@ -506,7 +509,7 @@ static void source_pane(Ui ui, float height, bool visible) {
 
 static void workspace(Ui ui, float width, float height, bool visible, bool stacked) {
   if (hide_output) {
-    source_pane(ui, height, visible);
+    source_pane(ui, width, height, visible);
     return;
   }
   float available = (stacked ? height : width) - 1;
@@ -517,7 +520,7 @@ static void workspace(Ui ui, float width, float height, bool visible, bool stack
   ui.split ("output-size", ratio, vertical: stacked, width: width, height: height,
             min_first: minimum, min_second: stacked ? 276 : OUTPUT_MIN) {
     size = (1 - ratio) * available;
-    source_pane(ui, stacked ? available - size : height, visible);
+    source_pane(ui, stacked ? width : available - size, stacked ? available - size : height, visible);
     ui.split_next();
     result_pane(ui, stacked ? width : size, false, stacked);
   }
@@ -559,7 +562,7 @@ static void draw(Ui ui) {
         ui.column (width: fill, height: fill) {
           if (page == OUTPUT_VIEW) result_pane(ui, view.x, true, false);
           else if (page == BUILD_VIEW) build_panel(ui, true, false, view.y - 36);
-          else edit(ui, false, true);
+          else edit(ui, view.x, false, true);
         }
         ui.row (width: fill, height: 36, pad_x: 6, align: center, gap: 4, bg: surface) {
           ui.segmented("page", %("Code" "Output" "Build"), page, size: sm);
