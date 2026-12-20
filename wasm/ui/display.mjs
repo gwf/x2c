@@ -41,6 +41,10 @@ window.launch = async ({module, offset, asm, interruptible}, report, restore) =>
   }
   canvas.onpointerdown = () => canvas.focus();
   const runtime = await Module({canvas, instantiateWasm, noInitialRun:!!restore,
+    // Report touchscreen availability at startup, including on hybrid laptops.
+    preRun: [({ENV}) => {
+      if (navigator.maxTouchPoints > 0) ENV.X2C_TOUCH = '1';
+    }],
     print:line => report({stdout:line + '\n'}),
     onRuntimeInitialized:() => { if (!restore) report({ready:true}); },
     onAbort:message => report({error:String(message)}),

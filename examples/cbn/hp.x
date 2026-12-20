@@ -2,6 +2,7 @@
 // https://github.com/gwf/CBofN/blob/master/src/hp.c
 import "x2cui" with App, Ui;
 #include <stdbool.h>
+#include <stdlib.h>
 #include <math.h>
 #include "random.x"
 
@@ -138,24 +139,27 @@ int main(void) {
   int generation = 0;
   double due = 0;
 
+  enum { FOOTER = 44 };
+  bool touch = getenv("X2C_TOUCH") != NULL;
+  int toolbar = touch ? 44 : 36;
+  cui_control_size button_size = touch ? CUI_SIZE_LG : CUI_SIZE_MD;
   while (app.frame()) {
     cui_vec2 screen = ui.viewport_size();
     bool compact = screen.x < 390;
     bool inline_help = screen.x < 370;
-    enum { BAR = 44 };
     bool step, reset;
     ui.column (width: fill, height: fill, gap: 0) {
-      ui.row (width: fill, height: BAR, gap: 0, align: center, bg: surface) {
+      ui.row (width: fill, height: toolbar, gap: 0, align: center, bg: surface) {
         if (ui.icon_button(running ? CUI_ICON_PAUSE : CUI_ICON_PLAY,
-                           size: lg, tooltip: running ? "Pause" : "Play",
+                           size: button_size, tooltip: running ? "Pause" : "Play",
                            variant: ghost, selected: running)) {
           running = !running;
           due = ui.time();
         }
-        step = ui.icon_button(skip_forward, size: lg, variant: ghost,
+        step = ui.icon_button(skip_forward, size: button_size, variant: ghost,
                               tooltip: "Step one generation");
         if (step) running = false;
-        reset = ui.icon_button(rotate_ccw, size: lg, variant: ghost,
+        reset = ui.icon_button(rotate_ccw, size: button_size, variant: ghost,
                                tooltip: "Restart") || !image;
         ui.box (width: fill, max_width: 260)
           if (ui.slider("##speed", speed, 1, 60, step: 1))
@@ -163,7 +167,7 @@ int main(void) {
         ui.tooltip("Generations per second");
         ui.box (width: 66, align: center) ui.textf("%.0f gen/s", speed);
         if (screen.x >= 600) ui.spacer();
-        if (ui.icon_button(sliders_horizontal, size: lg, variant: ghost,
+        if (ui.icon_button(sliders_horizontal, size: button_size, variant: ghost,
                            tooltip: "Parameters"))
           ui.popover_toggle("parameters");
         ui.popover ("parameters", width: 296, placement: bottom_end) {
@@ -175,7 +179,7 @@ int main(void) {
           if (inline_help) explain(ui);
         }
         if (!inline_help) {
-          if (ui.icon_button(circle_help, size: lg, variant: ghost,
+          if (ui.icon_button(circle_help, size: button_size, variant: ghost,
                              tooltip: "About Hodgepodge"))
             ui.popover_toggle("help");
           ui.popover ("help", width: 280, placement: bottom_end) {
@@ -186,7 +190,7 @@ int main(void) {
       }
 
       // A layout change rotates the image without restarting the world.
-      double w = fmax(1, screen.x), h = fmax(1, screen.y - 2 * BAR);
+      double w = fmax(1, screen.x), h = fmax(1, screen.y - toolbar - FOOTER);
       bool advance = step || (running && ui.time() >= due);
       if (!image) {
         double scale = sqrt(CAPACITY / (w * h));
@@ -224,13 +228,13 @@ int main(void) {
       ui.image_viewer(
         "world", image, cols, rows, view, width: fill, height: fill,
         no_toolbar: true);
-      ui.row (width: fill, height: BAR, pad_x: 6, gap: 0, align: center, bg: surface) {
+      ui.row (width: fill, height: FOOTER, pad_x: 6, gap: 0, align: center, bg: surface) {
         ui.textf(compact ? "Gen %d" : "Generation %d", generation);
         ui.spacer();
         bool back = ui.icon_button(chevron_left, size: lg, variant: ghost,
                                    disabled: !palette.index, tooltip: "Previous palette");
         cui_canvas_result strip = ui.canvas(
-          "palette", compact ? 76 : 128, BAR, ramp, &palette, sizeof palette);
+          "palette", compact ? 76 : 128, FOOTER, ramp, &palette, sizeof palette);
         ui.tooltip("Next palette");
         bool forward = ui.icon_button(chevron_right, size: lg, variant: ghost,
                                       tooltip: "Next palette");
@@ -244,7 +248,7 @@ int main(void) {
         ui.spacer();
         if (screen.x >= 480) ui.text(running ? "Running" : "Paused", size: 12);
         // The embedding page places its size button here.
-        ui.box (width: BAR) {}
+        ui.box (width: FOOTER) {}
       }
     }
     if (running) ui.request_wakeup(fmax(0, due - ui.time()));

@@ -72,7 +72,10 @@ A normal site build omits the editor. Selecting an example loads no compiler or 
   requires the native toolchain.
 - [display.mjs](display.mjs) runs each linked module in a fresh frame.
   Clang exports `main` or `__main_argc_argv` depending on the signature.
-  Both receive zero command-line arguments. SDL embeds JavaScript calls
+  Both receive zero command-line arguments. At startup the host sets
+  `X2C_TOUCH=1` if the browser reports touch support and leaves it unset
+  otherwise. A touchscreen laptop reports touch even with a mouse attached.
+  SDL embeds JavaScript calls
   at addresses that can move when a string changes. The host verifies
   the section bytes and adjusts those addresses by the difference
   between the two section bases. Different bindings require a new SDK.
