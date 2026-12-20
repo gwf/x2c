@@ -18,8 +18,10 @@ int main(void) {
   Ui ui = app.ui();
   while (host.menu.frame()) {
     host.menu.draw();
-    host.notice(ui);
-    ui.text("Content");
+    ui.box (dir: stack, width: fill, height: fill) {
+      ui.column (width: fill, height: fill) ui.text("Content");
+      host.notice(ui);
+    }
     host.dialogs(ui);
   }
   return 0;
@@ -29,8 +31,8 @@ int main(void) {
 The macro reads the application identity at the call site. Pass true to
 offer Settings and handle the request returned by `host.menu.draw()`.
 The application owns the window, frame loop and exit policy. Release the
-host before the window. Draw the crash notice before content and the update
-dialog after content on each UI submission. Only the update command starts
+host before the window. Draw the notice last in a full-size stack so the workspace keeps its size.
+Draw the update dialog after the stack on each UI submission. Only the update command starts
 a check.
 
 Custom input handlers should yield when `host.owns_input(ui, event)` is

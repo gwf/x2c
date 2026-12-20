@@ -43,7 +43,16 @@ macro Expression $native_app(Expr $app, Expr $settings) =>
     String.new(APP_AUTHOR), String.new(APP_HOMEPAGE), String.new(APP_BUILT_WITH),
     String.new(APP_COMMIT), String.new(APP_SUPPORT));
 
-void NativeApp.notice(NativeApp host, Ui ui) => host.crash.draw(ui);
+/** Place the notice over the workspace, above the bottom controls. */
+void NativeApp.notice(NativeApp host, Ui ui) {
+  Symbol phase = host.crash.report.phase();
+  if (phase == <checking>) ui.request_wakeup(0.1);
+  else if (phase == <available>) {
+    ui.column (width: fill, height: fill, align: end, justify: end, pad_x: 12, pad_bottom: 52)
+      ui.column (width: fill, max_width: 440, elevation: floating)
+        host.crash.draw(ui);
+  }
+}
 void NativeApp.dialogs(NativeApp host, Ui ui) => host.updates.draw(host.menu, ui);
 
 bool NativeApp.owns_input(NativeApp host, Ui ui, const cui_input_event *event) =>

@@ -26,8 +26,10 @@ static void exercise(App app, bool settings) {
   assert(host.menu.frame());
   host.menu.settings = settings;
   assert(host.menu.draw() == settings);
-  host.notice(ui);
-  ui.text("Content");
+  ui.box (dir: stack, width: fill, height: fill) {
+    ui.column (width: fill, height: fill) ui.text("Content");
+    host.notice(ui);
+  }
   host.dialogs(ui);
   ui.end_frame();
 
