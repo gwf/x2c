@@ -3,6 +3,7 @@
 import "x2cui" with App, Ui, TextField;
 #include <string.h>
 #include <stdio.h>
+module { "chrome.x" }
 
 // A value is an atom number, a pair index or a negative primitive.
 // nil doubles as the empty list. Only atoms compare equal.
@@ -761,36 +762,40 @@ int main(void) {
   reset();
   run(source.buffer);
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     if (running) advance();
-    ui.column (width: fill, height: fill, gap: 4, pad: 4) {
-      ui.row (width: fill, gap: 4, align: center) {
-        if (ui.select("sample", names, index, width: 128)) {
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        if (ui.select("sample", names, index, width: 126)) {
           reset();
           source.set(programs[index]);
           run(source.buffer);
         }
-        if (ui.button(
-          running ? "Stop" : "Run", variant: primary, size: lg, width: 76)) {
+        if (chrome_action(ui, running ? CUI_ICON_SQUARE : CUI_ICON_PLAY,
+                          running ? "Stop" : "Evaluate")) {
           if (running) stop();
           else run(source.buffer);
         }
-        if (ui.button("Reset", size: lg)) {
+        if (chrome_action(ui, CUI_ICON_ROTATE_CCW, "Reset")) {
           reset();
           source.set(programs[index]);
         }
+        ui.spacer();
+        chrome_help(ui, "Edit the Lisp program and press Evaluate. Newest results appear first. "
+                        "Reset restores the sample and clears bindings.");
       }
-      ui.textarea("program", source, width: fill,
-                  height: ui.viewport_size().y * 0.42);
-      Pool.open();
-      defer Pool.close();
-      ui.textf("Results %d    Collections %d", lines, collections);
-      ui.scroll (id: "results", height: fill, width: fill, gap: 6) {
-        for (int i = 0; i < HISTORY && i < lines; i++) {
-          int n = lines - i - 1;
-          ui.text(
-            String.new(results[n % HISTORY]), width: fill, font: mono);
+      ui.column (width: fill, height: fill, gap: 6, pad: 6) {
+        ui.textarea("program", source, width: fill,
+                    height: (ui.viewport_size().y - 2 * chrome_bar_height) * 0.48);
+        ui.scroll (id: "results", height: fill, width: fill, gap: 6) {
+          for (int i = 0; i < HISTORY && i < lines; i++) {
+            int n = lines - i - 1;
+            ui.text(String.new(results[n % HISTORY]), width: fill, font: mono);
+          }
         }
       }
+      chrome_footer(ui, String.format("Results %d    Collections %d", lines, collections));
     }
     if (running) ui.request_redraw();
   }

@@ -1,6 +1,7 @@
 // Find the peak. Gary William Flake, The Computational Beauty of Nature.
 // https://github.com/gwf/CBofN/blob/master/src/gabump.c
 import "x2cui" with App, Ui, Vec2s;
+module { "chrome.x" }
 #include "random.x"
 #include <math.h>
 
@@ -115,56 +116,47 @@ int main(void) {
   ui.set_theme(CUI_THEME_DARK);
   static Population p = {.target = 0.5, .variance = 0.05};
   Population *display = &p;
-  double count = 10, crossover = 0.25, mutation = 0.01, due = 0;
-  bool running = true, options = false;
+  double count = 10, crossover = 0.25, mutation = 0.01;
+  bool running = true;
+  chrome_generations = true;
+  chrome_rate(7, 7, 1);
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool step, reset;
-    ui.column (width: fill, height: fill, pad_x: 6, gap: 3) {
-      ui.row (width: fill, pad_y: 4, gap: 2, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg) || !p.size;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) {
-        ui.row (width: fill, gap: 4, wrap: true) {
-          if (ui.number(
-            "x", p.target, 0, 1, step: 0.05, decimals: 2,
-            label: "Target", width: 144)) reset = true;
-          if (ui.number(
-            "v", p.variance, 0.01, 1, step: 0.01, decimals: 2,
-            label: "Variance", width: 144)) reset = true;
-          if (ui.number(
-            "n", count, 2, LIMIT, label: "Population", step: 2, width: 144))
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_play(ui, running, step, reset);
+        chrome_panel(ui, "Fitness peak") {
+          if (chrome_reset) {
+            p.target = 0.5;
+            p.variance = 0.05;
+            count = 10;
+            crossover = 0.25;
+            mutation = 0.01;
             reset = true;
-          ui.number(
-            "cross", crossover, 0, 1, label: "Crossover", width: 144,
-            step: 0.05, decimals: 2);
-          ui.number(
-            "mut", mutation, 0, 1, label: "Mutation", width: 144,
-            step: 0.01, decimals: 2);
+          }
+          if (chrome_scrub(ui, "Target", p.target, 0, 1, 0.05, 2)) reset = true;
+          if (chrome_scrub(ui, "Variance", p.variance, 0.01, 1, 0.01, 2)) reset = true;
+          if (chrome_scrub(ui, "Population", count, 2, LIMIT, 2, 0)) {
+            count = 2 * ceil(count / 2);
+            reset = true;
+          }
+          chrome_scrub(ui, "Crossover", crossover, 0, 1, 0.05, 2);
+          chrome_scrub(ui, "Mutation", mutation, 0, 1, 0.01, 2);
         }
+        chrome_more(ui, running, step, reset, "Dots are candidates. Gold marks the best. Reduce variance to make the peak harder to find.");
       }
-      if (reset) p.reset(count);
-      else if (step || (running && ui.time() >= due))
-        p.step(crossover, mutation);
-      if (reset || ui.time() >= due) due = ui.time() + 1.0 / 7;
-
-      // CUI copies each label. Reclaim the temporary strings every frame.
-      Pool.open();
-      defer Pool.close();
-      ui.textf("Generation %d     Target %.2f", p.generation, p.target);
-      ui.textf("Best x %.5f     Fitness %.5f",
-        coordinate(p.pool[p.best]), p.score[p.best]);
-      ui.textf("Mean %.5f     Range 0 to 1", p.average);
-      ui.canvas("population", fill, fill, paint, &display, sizeof display);
+      int steps = chrome_steps(ui, running, step);
+      if (reset || !p.size) p.reset(count);
+      else if (steps) p.step(crossover, mutation);
+      ui.column (width: fill, height: fill, pad: 6, gap: 3) {
+        ui.textf("Best x %.5f    Target %.2f", coordinate(p.pool[p.best]), p.target);
+        ui.textf("Fitness %.5f    Mean %.5f", p.score[p.best], p.average);
+        ui.canvas("population", fill, fill, paint, &display, sizeof display);
+      }
+      chrome_footer(ui, String.format("Generation %d", p.generation));
     }
-    if (running) ui.request_wakeup(due - ui.time());
   }
   return 0;
 }

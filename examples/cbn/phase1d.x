@@ -2,6 +2,7 @@
 // https://github.com/gwf/CBofN/blob/master/src/phase1d.c
 import "x2cui" with App, Ui, Vec2s;
 #include <math.h>
+module { "chrome.x" }
 
 // Try changing one recurrence, then run the same starting point again.
 typedef struct { int kind; double aux; } Map1D;
@@ -77,40 +78,32 @@ int main(void) {
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
   Orbit home = {{0, 1}, 1, 0.123456, 0, 10}, orbit = home;
-  bool options = false;
   while (app.frame()) {
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad: 4, gap: 2, align: center, wrap: true) {
-        if (ui.select(
-          "map", %("Logistic" "Tent" "Sine" "Gaussian"), orbit.map.kind,
-          width: 118)) orbit.map.aux = orbit.map.kind == 3 ? 30 : 1;
-        if (ui.button("Step", size: lg))
+    Pool.open();
+    defer Pool.close();
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        if (ui.select("map", %("Logistic" "Tent" "Sine" "Gaussian"),
+                      orbit.map.kind, width: 118)) {
+          orbit.map.aux = orbit.map.kind == 3 ? 30 : 1;
+        }
+        if (chrome_action(ui, CUI_ICON_SKIP_FORWARD, "Step"))
           orbit.count = orbit.count >= 60 ? 1 : orbit.count + 1;
-        if (ui.button("Reset", size: lg)) orbit = home;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) ui.row (width: fill, pad: 4, gap: 6, wrap: true) {
-        ui.number(
-          "r", orbit.r, 0, 1, step: 0.01, decimals: 3, label: "Rate",
-          width: 148);
-        ui.number(
-          "start", orbit.start, 0, 0.9, step: 0.01, decimals: 6,
-          label: "Start", width: 148);
-        ui.number(
-          "count", orbit.count, 1, 60, label: "Points", width: 148);
-        ui.number(
-          "skip", orbit.skip, 0, 2000, label: "Skip", width: 148);
-        if (orbit.map.kind >= 2) ui.number(
-          "aux", orbit.map.aux, 0.1, 50, step: 0.1, decimals: 1, label: "Aux",
-          width: 148);
-        ui.number(
-          "dx", orbit.dx, 0, 0.1, step: 0.001, decimals: 5,
-          label: "Orbit offset", width: 148);
+        chrome_panel(ui, "Map and orbit") {
+          if (chrome_reset) orbit = home;
+          chrome_scrub(ui, "Rate", orbit.r, 0, 1, 0.01, 3);
+          chrome_scrub(ui, "Start", orbit.start, 0, 0.9, 0.01, 6);
+          chrome_scrub(ui, "Points", orbit.count, 1, 60, 1, 0);
+          chrome_scrub(ui, "Skip", orbit.skip, 0, 2000, 1, 0);
+          chrome_scrub(ui, "Orbit offset", orbit.dx, 0, 0.1, 0.001, 5);
+          if (orbit.map.kind >= 2)
+            chrome_scrub(ui, orbit.map.kind == 2 ? "Frequency" : "Concentration",
+                         orbit.map.aux, 0.1, 50, 0.1, 1);
+        }
+        chrome_help(ui, "Step to the curve, then across to the diagonal. Increase Orbit offset to compare nearby starts.");
       }
       ui.canvas("plot", fill, fill, paint, &orbit, sizeof orbit);
-      ui.textf("Steps %d    Rate %.3f", (int)orbit.count, orbit.r);
+      chrome_footer(ui, String.format("Steps %d    Rate %.3f", (int)orbit.count, orbit.r));
     }
   }
   return 0;

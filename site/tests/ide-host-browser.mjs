@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
+import qrcode from "qrcode-generator";
 import {chromium} from "playwright";
 
 const browser = await chromium.launch();
@@ -14,23 +15,45 @@ try {
     await editor.mouse.click(x, y, {delay:100});
     await editor.waitForTimeout(250);
   }
-  async function host() {
-    await click(1180, 65);
+  async function host(draftDiffers = false) {
+    await editor.evaluate(() => {
+      window.offer = null;
+      document.addEventListener("host-app", event => {
+        window.offer = [event.detail === document.querySelector("iframe").program,
+          event.draftDiffers, event.buildFailed];
+      }, {once:true});
+    });
+    await click(1234, 18);
     await editor.locator("#qr svg").waitFor();
     const link = new URL(await editor.locator("#open-app").getAttribute("href"));
+    assert.deepEqual(await editor.evaluate(() => window.offer), [true, draftDiffers, false]);
+    assert.equal(await editor.textContent("#running strong"), "Hodgepodge");
     assert.equal(link.origin, new URL(editor.url()).origin);
+    const fileMode = link.hash === "#file";
+    assert.equal(await editor.locator("#actions a").first().getAttribute("id"),
+      fileMode ? "save-app" : "open-app");
+    if (fileMode) assert.match(await editor.textContent("#transfer"), /Files/);
+    else if (link.hash) assert.match(await editor.textContent("#transfer"), /trust/);
+    const qr = qrcode(0, "M");
+    qr.addData(link.href);
+    qr.make();
+    const expected = qr.createSvgTag({cellSize:6, scalable:true});
+    assert.equal(await editor.getAttribute("#qr path", "d"), expected.match(/<path [^>]*d="([^"]+)"/)[1]);
     const download = editor.waitForEvent("download");
     await editor.click("#save-app");
-    const bytes = await readFile(await (await download).path());
+    const saved = await download;
+    const bytes = await readFile(await saved.path());
     const hash = createHash("sha256").update(bytes).digest("base64url");
     assert.equal(link.searchParams.get("build"), hash);
+    assert.equal(await editor.textContent("#running code"), hash.slice(0, 8));
+    assert.equal(saved.suggestedFilename(), "hp-" + hash.slice(0, 8) + ".wasm");
     await editor.click("#host-app button");
     return {link, bytes};
   }
   const phone = async () => browser.newPage({
     viewport:{width:390, height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true
   });
-  async function install(link) {
+  async function install(link, setup) {
     const tab = await phone();
     // WebKit can retain the first manifest even if a script replaces it.
     await tab.addInitScript(() => {
@@ -64,10 +87,22 @@ try {
     }, icon), [180, 180]);
     assert.equal(manifest.start_url, link.href);
     assert.equal(manifest.display, "standalone");
+    assert.equal(await tab.textContent("#identity"), "Build " + link.searchParams.get("build").slice(0, 8));
+    if (!link.hash) {
+      await tab.locator("main").waitFor({state:"hidden"});
+      await tab.click("#install");
+      await tab.locator("dialog[open]").waitFor();
+      await tab.keyboard.press("Escape");
+      await tab.locator("dialog").waitFor({state:"hidden"});
+      assert.equal(await tab.evaluate(() => document.activeElement.id), "install");
+    }
     await tab.close();
     // Open the installed URL with a fresh storage partition.
     const app = await phone();
+    await app.addInitScript(() => Object.defineProperty(navigator, "standalone", {value:true}));
+    if (setup) await app.addInitScript(setup);
     await app.goto(manifest.start_url);
+    assert.equal(await app.locator("#install").isVisible(), false);
     return app;
   }
   async function running(page, bytes) {
@@ -81,36 +116,113 @@ try {
     assert.equal(hash, createHash("sha256").update(bytes).digest("base64"));
     await page.frameLocator("iframe").locator("canvas").waitFor();
   }
-  await click(1235, 26);
+  async function restartOffline(page, bytes) {
+    await page.waitForFunction(() => navigator.serviceWorker.controller);
+    await page.context().setOffline(true);
+    const response = await page.reload();
+    assert.ok(response.fromServiceWorker());
+    await running(page, bytes);
+  }
+  await click(690, 18);
   const canvas = editor.frameLocator("iframe").locator("canvas");
   await canvas.waitFor();
   const original = await host();
   assert.equal(original.link.hash, "");
-  const stock = await install(original.link);
+  // Exercise both retry paths while keeping the same simulation alive.
+  const stock = await install(original.link, () => {
+    const workers = navigator.serviceWorker;
+    const register = workers.register.bind(workers);
+    workers.register = async () => {
+      workers.register = register;
+      throw Error("Registration interrupted");
+    };
+    const put = Cache.prototype.put;
+    Cache.prototype.put = async function(key, response) {
+      if (!String(key).includes("/saved/")) return put.call(this, key, response);
+      Cache.prototype.put = put;
+      await new Promise(resolve => { window.releaseSave = resolve; });
+      throw Error("Save interrupted");
+    };
+  });
+  const offline = stock.locator("#offline");
+  await stock.locator("main").waitFor({state:"hidden"});
+  const guest = await stock.locator("iframe").elementHandle();
+  assert.match(await offline.textContent(), /Registration interrupted/);
+  await offline.getByRole("button", {name:"Retry"}).click();
+  await stock.waitForFunction(() => !!window.releaseSave);
+  assert.doesNotMatch(await offline.textContent(), /ready offline/i);
+  await stock.evaluate(() => window.releaseSave());
+  await offline.getByRole("button", {name:"Retry"}).waitFor();
+  assert.match(await offline.textContent(), /could not save/i);
+  await offline.getByRole("button", {name:"Retry"}).click();
+  await stock.getByText("Ready offline", {exact:true}).waitFor();
+  assert.ok(await guest.evaluate(frame => frame.isConnected));
   await running(stock, original.bytes);
+  await restartOffline(stock, original.bytes);
   await stock.close();
+
+  // Hold the replacement at startup so Cancel must keep the exact live
+  // frame and its Install target even after the new module has compiled.
+  const runningFrame = await editor.locator("iframe").elementHandle();
+  const gate = Promise.withResolvers();
+  await editor.route("**/ui/host.mjs", async route => {
+    await gate.promise;
+    await route.continue();
+  }, {times:1});
+  try {
+    await click(415, 130);
+    await editor.keyboard.press("Home");
+    await editor.keyboard.type("  ", {delay:70});
+    await click(690, 18);
+    await editor.waitForFunction(() => document.querySelectorAll("iframe").length === 2);
+    await click(690, 18); // Cancel, leaving the previous build available.
+    assert.equal(await editor.locator("iframe").count(), 1);
+    assert.ok(await runningFrame.evaluate(frame => frame.isConnected));
+  } finally {
+    gate.resolve();
+    await editor.unrouteAll({behavior:"wait"});
+  }
+  assert.deepEqual((await host(true)).bytes, original.bytes);
+  console.log("Cancelled replacement retained the running build");
 
   await click(415, 130);
   await editor.keyboard.press("Control+a", {delay:100});
   await editor.keyboard.type('import "x2cui" with App, Ui;\nint main(void) { App app = auto App.open(title: "Edited", width: 360, height: 240); while (app.frame()) { Ui ui = app.ui(); ui.heading("My exact build", 2); } return 0; }', {delay:40});
   const first = await editor.locator("iframe").elementHandle();
-  await click(1235, 26);
+  await click(690, 18);
   await first.waitForElementState("hidden");
   await canvas.waitFor();
   await click(415, 130);
   await editor.keyboard.type("unsaved", {delay:60});
-  const {link, bytes} = await host();
+  const {link, bytes} = await host(true);
   assert.ok(link.hash.startsWith("#H4s"));
   assert.notDeepEqual(original.bytes, bytes);
+  // Force file transfer with an edit that stays large after compression.
+  const second = await editor.locator("iframe").elementHandle();
+  await click(415, 130);
+  await editor.keyboard.press("Control+a", {delay:100});
+  await editor.evaluate(() => {
+    const clipboardData = new DataTransfer();
+    const source = document.querySelector("iframe").program.source.replace("My exact build", "File build");
+    const padding = crypto.getRandomValues(new Uint8Array(1600)).toBase64();
+    clipboardData.setData("text/plain", source + "\n// " + padding);
+    document.querySelector("#canvas").dispatchEvent(new ClipboardEvent("paste", {clipboardData, bubbles:true}));
+  });
+  await editor.waitForTimeout(250);
+  await click(690, 18);
+  await second.waitForElementState("hidden");
+  await canvas.waitFor();
+  const large = await host();
+  assert.equal(large.link.hash, "#file");
+  assert.notDeepEqual(large.bytes, bytes);
   await editor.close();
 
   const page = await install(link);
+  await page.waitForFunction(() => navigator.serviceWorker.controller);
+  assert.doesNotMatch(await page.textContent("#offline"), /ready offline/i);
   await page.click("#build");
   await running(page, bytes);
-  await page.waitForFunction(() => navigator.serviceWorker.controller);
-  await page.context().setOffline(true);
-  await page.reload();
-  await running(page, bytes);
+  await restartOffline(page, bytes);
   const output = page.frameLocator("iframe").locator("canvas");
   for (const [width, height] of [[390,844], [844,390]]) {
     await page.setViewportSize({width, height});
@@ -120,14 +232,14 @@ try {
   await page.close();
   console.log("Stock and edited builds, manifest, offline restart and rotation passed");
 
-  link.hash = "file";
-  const files = await install(link);
+  const files = await install(large.link);
   const pick = buffer => files.locator("input").setInputFiles({name:"test.wasm", mimeType:"application/wasm", buffer});
   await pick(original.bytes);
   await files.getByText(/differs from the running app/).waitFor();
   assert.equal(await files.locator("iframe").count(), 0);
-  await pick(bytes);
-  await running(files, bytes);
+  await pick(large.bytes);
+  await running(files, large.bytes);
+  await restartOffline(files, large.bytes);
   console.log("Wrong build rejected and matching file launched");
   await files.goto(new URL("./", link).href);
   await files.getByText(/scan the new code/).waitFor();

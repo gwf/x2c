@@ -2,6 +2,7 @@
 // https://github.com/gwf/CBofN/blob/master/src/henwarp.c
 import "x2cui" with App, Ui;
 #include <math.h>
+module { "chrome.x" }
 
 enum { SIDE = 1200, EDGE = 301 };
 typedef struct {
@@ -65,55 +66,50 @@ int main(void) {
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
   Henon home = {1.29, 0.3, 301, true}, map = home;
-  bool options = false;
   static Plot plot;
   static Square square;
   square.start(map.length);
   square.step(map);
   cui_texture image = 0;
   cui_image_view view = {0};
+  bool zoom_controls = false;
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool changed = false, restart = false;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad: 4, gap: 2, align: center, wrap: true) {
-        if (ui.button("Step", size: lg, variant: primary)) {
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        if (chrome_action(ui, CUI_ICON_SKIP_FORWARD, "Step")) {
           square.step(map);
           changed = true;
         }
-        if (ui.button("Swap", size: lg)) {
+        if (ui.button("Swap axes", variant: ghost, size: chrome_size, selected: map.swap)) {
           map.swap = !map.swap;
           changed = true;
         }
-        if (ui.button("Reset", size: lg)) {
-          map = home;
-          view = (cui_image_view){0};
-          restart = true;
+        chrome_panel(ui, "Lattice") {
+          if (chrome_reset) {
+            map = home;
+            zoom_controls = false;
+            view = (cui_image_view){0};
+            restart = true;
+          }
+          if (chrome_scrub(ui, "A", map.a, 1.1, 1.4, 0.01, 2)) restart = true;
+          if (chrome_scrub(ui, "B", map.b, 0.1, 0.3, 0.01, 2)) restart = true;
+          if (chrome_scrub(ui, "Edge", map.length, 21, EDGE, 2, 0)) restart = true;
+          ui.checkbox("Zoom controls", zoom_controls);
         }
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) ui.row (width: fill, pad: 4, gap: 6, wrap: true) {
-        if (ui.number(
-          "a", map.a, 1.1, 1.4, decimals: 2, step: 0.01,
-          label: "A", width: 148)) restart = true;
-        if (ui.number(
-          "b", map.b, 0.1, 0.3, decimals: 2, step: 0.01,
-          label: "B", width: 148)) restart = true;
-        if (ui.number(
-          "length", map.length, 21, EDGE, step: 2, label: "Edge",
-          width: 148)) restart = true;
+        chrome_help(ui, "Step folds the lattice. Color tracks the original position. Changing A, B or Edge restarts the square.");
       }
       if (restart) {
         square.start(map.length);
+        map.length = square.length;
         changed = true;
       }
-      ui.textf("Step %d    %d x %d lattice", square.count,
-               square.length, square.length);
 
       // Keep the square phase space at the same scale on both axes.
       cui_vec2 size = ui.viewport_size();
-      double side = fmin(size.x, size.y - 74) * ui.dpi_scale();
+      double side = fmin(size.x, size.y - 2 * chrome_bar_height) * ui.dpi_scale();
       int n = fmin(SIDE, fmax(480, side));
       if (plot.size != n) {
         plot.size = n;
@@ -130,7 +126,9 @@ int main(void) {
       }
       ui.image_viewer(
         "plot", image, n, n, view, width: fill, height: fill,
-        no_toolbar: !options);
+        no_toolbar: !zoom_controls);
+      chrome_footer(ui, String.format("Step %d    %d x %d lattice",
+        square.count, square.length, square.length));
     }
   }
   if (image) ui.image_destroy(image);

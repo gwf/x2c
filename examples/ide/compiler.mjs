@@ -1,18 +1,64 @@
 // The IDE owns the draft. Keep one successful executable and the browser
 // objects that cannot cross into its Wasm memory here.
+import {sizeButton} from "./expand.mjs";
+
 const STAGE = 1, OUTPUT = 2, LAUNCH = 3, EXITED = 4, FAILED = 5, LOCATION = 6,
-  READY = 7, CLOSED = 8, INPUT = 9;
+  READY = 7, CLOSED = 8, INPUT = 9, TOGGLE_SIZE = 10, FOOTER_READY = 11, PHASE = 12, TRANSLATED = 13;
 
 export function compiler() {
   const events = [];
   const host = new URL("./project.mjs", import.meta.url).href;
   let translator, runner, executable, helper, path;
   const stage = text => events.push([STAGE, text]);
+  const phase = text => events.push([PHASE, text]);
+
+  // The translator can collect the fixed SDK import without draft text.
+  // Run sends the actual source to this same worker, even mid-preparation.
+  let warmTimer;
+  const newTranslator = () => new Worker(new URL("./translate.mjs", import.meta.url), {type:"module"});
+  function prepare(input, edited) {
+    if (translator || submitted != null) return;
+    function warm() {
+      const connection = navigator.connection;
+      if (document.hidden || connection?.saveData ||
+          (connection?.effectiveType && connection.effectiveType !== "4g")) return;
+      try {
+        translator = newTranslator();
+        translator.onerror = discardTranslator;
+        translator.postMessage({warm:true, input, host, ui:true, packaged:true});
+      } catch {
+        discardTranslator();
+      }
+    }
+    if (edited) {
+      clearTimeout(warmTimer);
+      warm();
+    } else if (!navigator.maxTouchPoints && (!navigator.deviceMemory || navigator.deviceMemory > 4)) {
+      warmTimer = setTimeout(warm, 500);
+    }
+  }
+
+  function discardTranslator() {
+    translator?.terminate();
+    translator = null;
+  }
 
   // Keep the previous app visible until its replacement initializes.
-  let frame, pending;
-  function place(x, y, width, height) {
-    if (!frame || width <= 0 || height <= 0) return;
+  let frame, pending, submitted, terminalSource, generated;
+  function forget() { generated = null; }
+  function generatedText(header) { return header ? generated.h : generated.c; }
+  function current(source) { return generated?.source === source; }
+  function matches(source, attempt) {
+    return source === (attempt ? submitted : frame?.program.source ?? terminalSource);
+  }
+
+  function place(x, y, width, height, footer) {
+    if (!frame) return;
+    if (width <= 0 || height <= 0) {
+      frame.style.visibility = "hidden";
+      return;
+    }
+    if (footer >= 0) frame.size.show(!!footer);
     Object.assign(frame.style, {
       left:x * 100 + "%", top:y * 100 + "%",
       width:width * 100 + "%", height:height * 100 + "%", visibility:"visible"
@@ -20,6 +66,8 @@ export function compiler() {
   }
 
   function openApp(program) {
+    const start = performance.now();
+    phase("Starting app");
     const next = document.createElement("iframe");
     pending = next;
     next.title = "Program output";
@@ -31,12 +79,17 @@ export function compiler() {
       <script type="module" src="./ui/host.mjs"></script>`;
     function report(data) {
       if (!next.isConnected) return;
-      if (data.ready) {
+      if (data.embedKey) {
+        if (next === frame) frame.size?.key(data.embedKey);
+      } else if (data.ready) {
         frame?.remove();
         frame = next;
         frame.program = program;
         pending = null;
-        events.push([READY, "Application running"]);
+        if (program.embedded)
+          frame.size = sizeButton(frame.contentDocument.body, () => events.push([TOGGLE_SIZE, ""]));
+        const startup = Math.round(performance.now() - start);
+        events.push([frame.size ? FOOTER_READY : READY, "App ready in " + startup + " ms"]);
       } else if (data.stdout) {
         stage(data.stdout.trimEnd());
       } else {
@@ -62,10 +115,11 @@ export function compiler() {
     document.body.append(next);
   }
 
-  function stop() {
+  // An in-flight compiler or hidden guest never owns the live frame.
+  function cancel() {
+    clearTimeout(warmTimer);
     pending?.remove();
-    frame?.remove();
-    frame = pending = null;
+    pending = submitted = null;
     for (const worker of [translator, runner]) {
       if (!worker) continue;
       worker.onmessage = worker.onerror = null;
@@ -75,25 +129,47 @@ export function compiler() {
     events.length = 0;
   }
 
+  function stop() {
+    cancel();
+    frame?.remove();
+    frame = null;
+  }
+
   function run(input, source, ui) {
+    clearTimeout(warmTimer);
+    submitted = source;
     const start = performance.now();
-    const elapsed = () => Math.round(performance.now() - start) + " ms";
+    const elapsed = (since = start) => Math.round(performance.now() - since) + " ms";
+    let compiling, linking;
     if (path !== input) {
       path = input;
-      executable = helper = null;
+      executable = helper = terminalSource = null;
     }
     function fail(error) {
       events.push([FAILED, error]);
-      const line = error.split("\n").find(text => text.startsWith(input + ":"));
-      const match = line?.slice(input.length).match(/^:(\d+):(\d+)/);
-      if (match) events.push([LOCATION, match[1] + ":" + match[2]]);
+      for (const row of error.split("\n")) {
+        const match = /^(.+?):(\d+):(\d+):\s*(?:(fatal error|error|warning|note):\s*)?(.*)$/.exec(row);
+        if (!match) continue;
+        const [, file, line, column, kind, text] = match;
+        if (file !== input && !kind) continue;
+        // A diagnostic comes from one line, so each field is newline-free.
+        events.push([LOCATION, [file, line, column, kind || "error", text].join("\n")]);
+      }
     }
     function launch() {
-      if (ui) return openApp({...executable, interruptible:true});
+      if (ui) return openApp({...executable, interruptible:true, embedded:true});
+      terminalSource = source;
       events.push([LAUNCH, "Running"]);
       runner.postMessage({module:executable.module, interactive:true});
     }
-    runner ??= new Worker(new URL(ui ? "./execute.mjs?ui" : "./execute.mjs?console", import.meta.url), {type:"module"});
+    const reuse = executable?.source === source;
+    if (reuse) {
+      stage("Reused executable");
+      if (ui) return launch();
+    }
+    // An unchanged console program needs stdin and stdout but no C tools.
+    const preload = reuse ? "" : ui ? "?ui" : "?console";
+    runner ??= new Worker(new URL("./execute.mjs" + preload, import.meta.url), {type:"module"});
     runner.onerror = event => {
       runner.terminate();
       runner = null;
@@ -101,42 +177,49 @@ export function compiler() {
     };
     runner.onmessage = ({data}) => {
       if (data.error) return fail(data.error);
-      if (data.stage) return stage(data.stage);
+      if (data.stage) {
+        if (data.stage === "Compiling C") compiling = performance.now();
+        if (data.stage === "Linking") {
+          stage("Compiled C in " + elapsed(compiling));
+          linking = performance.now();
+        }
+        return phase(data.stage);
+      }
       if (data.input) return events.push([INPUT, ""]);
       if (data.stdout) return events.push([OUTPUT, data.stdout]);
       if (data.module) {
         executable = {input, source, binary:data.binary, module:data.module, offset:data.offset, asm:data.asm};
+        stage("Linked in " + elapsed(linking));
         stage("Built in " + elapsed());
         return launch();
       }
       events.push([data.code ? FAILED : EXITED, "Exit " + data.code + "  /  " + elapsed() + " total"]);
     };
-    if (executable?.source === source) {
-      stage("Reused executable");
-      return launch();
-    }
-    stage("Translating");
-    translator ??= new Worker(new URL("./translate.mjs", import.meta.url), {type:"module"});
+    if (reuse) return launch();
+    phase("Translating");
+    translator ??= newTranslator();
     translator.onerror = event => {
-      translator.terminate();
-      translator = null;
+      discardTranslator();
       fail(event.message || "Translation worker failed");
     };
     translator.onmessage = ({data}) => {
-      if (!data.reusable) {
-        translator.terminate();
-        translator = null;
-      }
+      if (!data.reusable) discardTranslator();
       if (data.error) return fail(data.error);
+      stage("Translated in " + elapsed());
+      phase("Preparing C compiler");
       helper = data.helper;
       const {name, c, h} = data;
+      generated = {source, c, h};
+      events.push([TRANSLATED, name]);
       runner.postMessage({name, c, h, ui, interactive:true});
     };
     translator.postMessage({input, source, host, helper, ui, packaged:true});
   }
-  function hostApp() {
-    // A failed build can leave an older program running.
-    if (frame) document.dispatchEvent(new CustomEvent("host-app", {detail:frame.program}));
+  function hostApp(draftDiffers, buildFailed) {
+    if (!frame) return;
+    // The editor state describes this request. The running program stays unchanged.
+    const event = new CustomEvent("host-app", {detail:frame.program});
+    document.dispatchEvent(Object.assign(event, {draftDiffers, buildFailed}));
   }
-  return {events, run, stop, place, hostApp, send:line => runner.postMessage({line})};
+  return {events, forget, generatedText, current, prepare, run, cancel, stop, matches, place, hostApp, send:line => runner.postMessage({line})};
 }

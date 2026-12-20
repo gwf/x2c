@@ -9,25 +9,30 @@ const graphics = [...cbnPrograms, ...uiPrograms];
   <canvas data-revision={destination.sourceRef} data-programs={JSON.stringify(graphics.flatMap(p => [p.path, p.source]))}
           id="canvas" tabindex="0" aria-label="x2c Playground"></canvas>
   <div id="notice" role="status">Opening x2c Playground...</div>
-  <a href="./classic/">Classic editor</a>
-  <dialog id="host-app">
-    <form method="dialog"><button>Close</button></form>
-    <h2>Install on iPhone</h2>
-    <div id="qr"></div>
-    <a id="open-app" target="_blank" rel="noopener noreferrer"></a>
-    <p id="transfer"></p>
-    <ol>
-      <li>Scan the code and open the link in Safari.</li>
-      <li>Tap Share, then Add to Home Screen.</li>
-      <li>Turn on Open as Web App and tap Add.</li>
-      <li>Open the icon online to finish setup.</li>
-    </ol>
-    <a id="save-app">Save running build</a>
+  <dialog id="host-app" aria-labelledby="install-title">
+    <form method="dialog"><button aria-label="Close">&times;</button></form>
+    <h2 id="install-title">Install on iPhone</h2>
+    <div id="running"><strong></strong> <code></code></div>
+    <p id="draft"></p>
+    <p id="transfer" role="status"></p>
+    <div id="actions">
+      <a id="open-app" target="_blank" rel="noopener noreferrer"></a>
+      <a id="save-app" hidden>Save build</a>
+    </div>
+    <figure>
+      <div id="qr"></div>
+      <figcaption></figcaption>
+    </figure>
     <p id="network"></p>
+    <p id="steps">In Safari, tap Share (in Page Menu if hidden), then <b>Add to Home Screen</b>.
+      Leave Open as Web App on and tap Add. Open the icon while online.</p>
   </dialog>
   <script>
     import { showHost } from "../../scripts/ide-host.mjs";
-    document.addEventListener("host-app", (event) => showHost((event as CustomEvent).detail));
+    document.addEventListener("host-app", (event) => {
+      const e = event as CustomEvent & {draftDiffers:boolean, buildFailed:boolean};
+      showHost(e.detail, e.draftDiffers, e.buildFailed);
+    });
   </script>
   <script is:inline type="module">
     // Existing links select from the complete catalog, including Lisp and x2cui.
@@ -45,7 +50,10 @@ const graphics = [...cbnPrograms, ...uiPrograms];
         const {default:start} = await import(asset("ide.js"));
         const {compiler} = await import(asset("compiler.mjs"));
         canvas.focus();
-        canvas.onpointerdown = () => canvas.focus();
+        canvas.onpointerdown = event => {
+          canvas.focus();
+          canvas.setPointerCapture(event.pointerId);
+        };
         await start({
           locateFile:asset,
           canvas, arguments:JSON.parse(canvas.dataset.programs), ide:compiler(),
@@ -62,15 +70,30 @@ const graphics = [...cbnPrograms, ...uiPrograms];
   :global(body) { margin: 0; background: #17181c; color: white; overflow: hidden }
   canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; outline: none }
   #notice { position: fixed; inset: 2rem; pointer-events: none }
-  a[href="./classic/"] { position: fixed; bottom: 13px; left: 42%; color: #b6cff2; font: 12px system-ui }
-  dialog { width:min(25rem,85vw); border:1px solid #43454c; border-radius:14px; padding:20px;
-    color:white; background:#202126; font:15px/1.45 system-ui; }
-  dialog::backdrop {background:#000a}
-  dialog button {float:right; padding:.4rem .8rem; border:0; border-radius:6px; cursor:pointer}
-  dialog h2 {margin:0 0 1rem; font-size:20px}
-  dialog a {color:#a7ceff}
-  dialog ol {padding-left:1.3rem}
-  #qr {max-width: min(36vh, 100%);margin:0 auto 1rem}
-  #qr :global(svg) {display:block; width:100%; height:auto; shape-rendering:crispEdges}
-  #network {color:#ffd899}
+  dialog {box-sizing:border-box;width:min(27rem,94vw);max-height:92dvh;padding:22px;
+    border:1px solid #41434a;border-radius:16px;color:#f6f7fa;background:#202126;
+    font:15px/1.45 system-ui;box-shadow:0 16px 64px #0006}
+  dialog::backdrop {background:#080910aa}
+  dialog button {float:right;width:36px;height:36px;border:0;border-radius:50%;
+    background:#34363d;color:inherit;font:24px/1 system-ui;cursor:pointer}
+  dialog h2 {margin:0 0 4px;font-size:21px;letter-spacing:-.02em}
+  dialog p {margin:14px 0 0}
+  dialog p:empty, figure:has(#qr:empty) {display:none}
+  #running, figcaption, #steps {color:#c1c6d0}
+  #running code {margin-left:5px;font-size:.88em;color:#d8deeb;background:none;border:0;padding:0}
+  #host-app :focus-visible {outline:2px solid #90c5ff;outline-offset:3px}
+  #draft, #network {color:#ffd899}
+  #actions {display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  #actions a[href]:not([hidden]) {flex:auto;text-align:center;border-radius:9px;padding:12px;
+    color:#deebff;background:#343842;text-decoration:none;font-weight:600}
+  #host-app:not(.file) #open-app[href], #host-app.file #save-app[href] {background:#9fcaff;color:#101b2b}
+  figure {margin:20px auto 0;text-align:center}
+  #qr {max-width:min(28dvh,100%);margin:0 auto 8px}
+  #qr :global(svg) {display:block;width:100%;height:auto;shape-rendering:crispEdges}
+  figcaption, #network, #steps {font-size:14px}
+  #steps {border-top:1px solid #41434a;padding-top:14px}
+  @media (pointer:coarse) and (max-width:1024px) {
+    figure, #network {display:none}
+    dialog {padding:18px}
+  }
 </style>

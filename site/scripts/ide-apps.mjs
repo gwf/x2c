@@ -19,7 +19,9 @@ const app = join(target, "app");
 const image = {src:"app-icon.png", sizes:"180x180", type:"image/png"};
 await writeApp(app, {
   "index.html":Buffer.from(finalizeDestination(read("examples/ide/app/index.html", "utf8"))),
-  "player.js":read("examples/ide/app/player.js"),
+  // The first manifest needs the same short labels as the IDE during parsing.
+  "player.js":Buffer.from('"use strict";\nconst labels = ' + read("examples/ide/app/labels.json") +
+                          ";\n" + read("examples/ide/app/player.js")),
   "host.mjs":read(join(target, "ui/host.mjs")),
   "bindings.json":Buffer.from(JSON.stringify({asm, offset})),
   "notices.txt":read(join(target, "ui/notices.txt")),

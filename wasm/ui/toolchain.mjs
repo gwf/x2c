@@ -3,7 +3,7 @@ import {archive, decode, sysroot, tools} from '../engine.mjs';
 // The translator reads x2c sources. Both C compilations use the package
 // headers, but only the final application links against SDL and WebGL.
 export async function headers(usePackaged = false) {
-  const {units, headers, cui, stamp} = await archive('ui/headers.gz');
+  const {units, headers, cui, stamp, chrome} = await archive('ui/headers.gz');
   return {
     stamp,
     packaged:usePackaged && packagedHelper,
@@ -20,6 +20,7 @@ export async function headers(usePackaged = false) {
       }
       add('/include/cui', cui);
       add('packages/x2cui/src', units);
+      add("examples/cbn", {"chrome.x":chrome});
       return ['--package-dir', 'packages', '--x-include-dir', 'packages/x2cui/src',
         '-I', '/include', '--x-include-dir', 'packages/x2cui/examples'];
     }
@@ -83,6 +84,7 @@ export async function prepareUI() {
       '--initial-memory=67108864', '--no-entry', '--stack-first', '--table-base=1',
       '--extra-features=extended-const', '-mllvm', '-enable-emscripten-sjlj',
       '--export-if-defined=main', '--export-if-defined=__main_argc_argv',
+      '--export-if-defined=x2c_embed_keys',
       ...exports.filter(name => name !== 'main').map(name => '--export=' + name),
       'app.o', 'libx2cui.a', '--whole-archive', 'libx2c.a', '--no-whole-archive',
       'libcui.a', ...libraries

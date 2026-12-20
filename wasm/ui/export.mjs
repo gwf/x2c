@@ -12,7 +12,7 @@ export async function application({binary, offset, asm}, bindings = text('host.m
   ]);
   const html = `<!doctype html>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1${name ? ', viewport-fit=cover' : ''}">
 <title>${name ? name.replaceAll('&','&amp;').replaceAll('<','&lt;') : 'x2cui application'}</title>
 ${name ? `<!-- home-screen -->
 <meta name="theme-color" content="#ffffff">` : ''}
@@ -24,10 +24,38 @@ ${name ? `<!-- home-screen -->
   pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   summary { cursor: pointer; color: #555; }
   #offline:not([hidden]), #saving:not([hidden]) { display: block; text-align: center; padding: 12px; color: #305d4e; }
+${name ? `
+  body { box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  canvas { width: 100vw; height: 100dvh;
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  body #offline[data-transient]:not([hidden]), #saving:not([hidden]) {
+    position: fixed; top: auto; bottom: calc(env(safe-area-inset-bottom) + 6px);
+    left: 50%; transform: translateX(-50%); border-radius: 10px; background: #202020f7; color: white;
+  }
+  #offline:not([data-transient]):has(button) { position: fixed; bottom: 68px; left: 0; right: 0; background: white; }
+  #offline button { padding: 12px; }
+  #status[role="alert"] { position: fixed; inset: 10% 0 auto; margin: auto; max-height: 65dvh;
+    overflow: auto; background: white; padding: 12px; }
+  [data-x2c-install] { display: block; margin: 10px auto; background: #103c35; color: white;
+    border: 0; border-radius: 24px; font: 600 1rem system-ui; padding: 12px 20px; cursor: pointer; }
+  [data-x2c-install][hidden] { display: none; }
+  body:has([data-x2c-install]:not([hidden])) canvas {
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 68px);
+  }` : ''}
 </style>
 <canvas id="canvas" tabindex="0"></canvas>
 <pre id="status" role="status">Starting application...</pre>
-${name ? '<output id="offline">Preparing offline access...</output><output id="saving" hidden>Saving files...</output>' : ''}
+${name ? `<button type="button" data-x2c-install hidden>Install on iPhone</button>
+<output id="offline">Preparing offline access...</output>
+<output id="saving" hidden>Saving files...</output>
+<script>
+if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) {
+  const offline = document.getElementById('offline');
+  offline.hidden = true;
+  offline.setAttribute('data-transient', '');
+}
+</script>` : ''}
 <details><summary>Licenses and notices</summary><pre>${notices.replaceAll('&','&amp;').replaceAll('<','&lt;')}</pre></details>
 <script id="program" type="application/gzip">${new Uint8Array(program).toBase64()}</script>
 <script type="module">
@@ -36,7 +64,10 @@ const status = document.getElementById('status');
 function report({ready, stdout, error, code}) {
   if (ready) status.textContent = '';
   if (stdout) status.textContent = (status.textContent + stdout).slice(-1048576);
-  if (error) status.textContent = error;
+  if (error) {
+    status.setAttribute('role', 'alert');
+    status.textContent = error;
+  }
   if (code !== undefined) status.textContent += 'Exit ' + code;
   status.hidden = !status.textContent;
 }

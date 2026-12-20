@@ -3,6 +3,7 @@
 import "x2cui" with App, Ui;
 #include "time.x"
 #include <math.h>
+module { "chrome.x" }
 
 enum { PIXELS = 1200000 };
 typedef struct {
@@ -56,47 +57,46 @@ int main(void) {
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
   Henon home = {false, 1.29, 0.3}, map = home;
-  bool detail = false, options = false;
+  bool detail = false;
   static Diagram d;
   cui_texture image = 0;
   cui_image_view view = {0};
+  bool zoom_controls = false;
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool changed = false;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad: 4, gap: 2, align: center, wrap: true) {
-        if (ui.button(
-          map.vary_b ? "Vary B" : "Vary A", size: lg, variant: primary)) {
-          map.vary_b = !map.vary_b;
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        int axis = map.vary_b;
+        if (ui.segmented("Vary", %("Vary A" "Vary B"), axis, size: chrome_size)) {
+          map.vary_b = axis;
           changed = true;
         }
-        if (ui.button("Detail", size: lg, selected: detail)) {
+        if (ui.button("Detail", size: chrome_size, variant: ghost, selected: detail)) {
           detail = !detail;
           changed = true;
         }
-        if (ui.button("Reset", size: lg)) {
-          map = home;
-          detail = false;
-          changed = true;
+        chrome_panel(ui, "Sweep") {
+          if (chrome_reset) {
+            map = home;
+            zoom_controls = false;
+            detail = false;
+            changed = true;
+          }
+          if (map.vary_b) {
+            if (chrome_scrub(ui, "Fixed A", map.a, 1, 1.4, 0.01, 2)) changed = true;
+          } else {
+            if (chrome_scrub(ui, "Fixed B", map.b, 0, 0.4, 0.01, 2)) changed = true;
+          }
+          ui.checkbox("Zoom controls", zoom_controls);
         }
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
+        chrome_help(ui, "Each column samples one A or B. Gold marks frequent returns. Choose Detail to inspect the right edge.");
       }
       double low = detail ? (map.vary_b ? 0.2 : 1.0) : 0;
       double high = map.vary_b ? 0.4 : 1.4;
-      if (options) ui.row (width: fill, pad: 4, align: center, gap: 8) {
-        ui.textf("Range %.1f to %.1f", low, high);
-        if (map.vary_b)
-          changed = ui.number(
-            "a", map.a, 1, 1.4, decimals: 2, step: 0.01,
-            label: "Fixed A", width: fill) || changed;
-        else
-          changed = ui.number(
-            "b", map.b, 0, 0.4, decimals: 2, step: 0.01,
-            label: "Fixed B", width: fill) || changed;
-      }
       cui_vec2 size = ui.viewport_size();
-      double w = size.x, h = fmax(1, size.y - 52);
+      double w = size.x, h = fmax(1, size.y - 2 * chrome_bar_height);
       double scale = fmin(ui.dpi_scale(), sqrt(PIXELS / (w * h)));
       int cols = w * scale, rows = h * scale;
       if (cols < 2 || rows < 2) continue;
@@ -131,8 +131,11 @@ int main(void) {
       }
       ui.image_viewer(
         "plot", image, cols, rows, view, width: fill, height: fill,
-        no_toolbar: !options);
+        no_toolbar: !zoom_controls);
       if (d.column < cols) ui.request_redraw();
+      chrome_footer(ui, String.format(map.vary_b ? "B %.1f to %.1f    A %.2f"
+                                                : "A %.1f to %.1f    B %.2f",
+                                      low, high, map.vary_b ? map.a : map.b));
     }
   }
   if (image) ui.image_destroy(image);

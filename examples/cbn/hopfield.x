@@ -2,6 +2,7 @@
 // https://github.com/gwf/CBofN/blob/master/src/hopfield.c
 import "x2cui" with App, Ui;
 #include <math.h>
+module { "chrome.x" }
 
 // One neuron per task-worker pairing, as in data/hop1.dat.
 enum { SIDE = 6, COUNT = SIDE * SIDE };
@@ -89,39 +90,37 @@ int main(void) {
   ui.set_theme(CUI_THEME_DARK);
   Network net;
   double gain = 0.5, scale = 0.5;
-  bool running = true, started = false, options = false;
+  bool running = true, started = false;
   int t = 0, limit = 1000;
 
+  double batch = 4;
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool step, reset;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad_y: 4, gap: 1, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg) || !started;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_transport(ui, running, step, reset);
+        chrome_panel(ui, "Assignment") {
+          if (chrome_reset) {
+            gain = scale = 0.5;
+            batch = 4;
+            reset = true;
+          }
+          chrome_scrub(ui, "Gain", gain, 0.1, 2, 0.1, 1);
+          if (chrome_scrub(ui, "Initial scale", scale, 0, 4, 0.1, 1)) reset = true;
+          chrome_scrub(ui, "Steps per frame", batch, 1, 4, 1, 0);
+        }
+        chrome_help(ui, "Choose one pairing per row and column. An activation above 0.5 "
+                         "selects a cell. Compare costs only for valid assignments.");
       }
-      if (options) ui.row (width: fill, pad: 4, gap: 5) {
-        ui.number(
-          "g", gain, 0.1, 2, label: "Gain", width: fill,
-          step: 0.1, decimals: 1);
-        if (ui.number(
-          "s", scale, 0, 4, label: "Scale", width: fill,
-          step: 0.1, decimals: 1))
-          reset = true;
-      }
-      if (reset || (t == limit && (running || step))) {
+      if (!started || reset || (t == limit && (running || step))) {
         net.seed(scale, gain);
         started = true;
         t = 0;
       }
       else if (running || step) {
-        for (int i = 0; i < (step ? 1 : 4) && t < limit; i++, t++)
+        for (int i = 0; i < (step ? 1 : batch) && t < limit; i++, t++)
           net.step(gain);
         if (t == limit) running = false;
       }
@@ -138,10 +137,8 @@ int main(void) {
       for (int i = 0; i < SIDE; i++)
         if (rows[i] != 1 || cols[i] != 1) valid = false;
       ui.canvas("matrix", fill, fill, paint, &net, sizeof net);
-      Pool.open();
-      defer Pool.close();
-      ui.textf("Step %d    Cost %d    %s", t, total,
-        valid ? "One per row and column" : "Unassigned or conflicting");
+      chrome_footer(ui, String.format("Step %d    Cost %d    %s", t, total,
+                                     valid ? "Valid" : "Conflict"));
     }
   }
   return 0;

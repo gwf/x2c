@@ -1,25 +1,80 @@
 # x2c Playground
 
-The [workspace](../ide.x) uses x2cui for the explorer, tabs, source editor,
-splitters, build log and output. Each file is a separate program.
+The [workspace](../ide.x) uses x2cui for the sidebar, source editor,
+build log and output. Each file is a separate program. Filter by filename.
+Enter selects the first match. Escape clears Filter. Back and Forward
+revisit files even with the sidebar hidden. Switching files stops execution.
+
+Use minus and plus beside Run to change the editor font size.
+Click the number or press Cmd+0 or Ctrl+0 to restore 15 px.
+The editor keeps the size across files until you reload the page.
+The line and column appear at the right end of the bar below the editor.
+
+Open the filename menu for Find, Replace, Go to line, line numbers, tab
+width, layout reset and keyboard shortcuts. Find starts with a single-line
+selection. Use Aa for case and ab for whole words. Enter and Shift+Enter
+move through matches and keep Find active. Type to replace the query.
+Go to line shows the valid range. Expand Find to replace one match at a time.
+Undo reverses each replacement. Escape returns to the editor.
+
+After Run translates the draft, the same menu lists the generated C and
+header. These files are read-only. Opening them keeps the application
+running. Run always uses the editable source. The IDE labels an older
+translation when you change that source. In Problems, select a diagnostic
+to jump to its matching source or generated file.
+
+Drag a divider or click it and use the arrow keys to resize the panes.
+Double-click the divider or press Home after selecting it to reset it.
+Select Build to collapse or reopen the log. Hiding Output keeps the app
+running. Run reveals Output again.
+
+On narrow screens the sidebar opens as a file drawer. Portrait tablets
+can stack Output below the editor. On phones, switch between Code, Output
+and Build at the bottom of the screen. Run opens Output on success.
+On phones an error in the current source returns to Code at the reported
+position. Build shows the full diagnostics and generated C errors.
+Short landscape windows start with Build collapsed.
+
 Select a file and press Run. Run again without editing to reuse its module.
-Stop cancels a build or terminates execution. Restore replaces the selected
-draft with its original source. Drafts survive switching files until reload.
+Cancel abandons the pending build or startup. Below 360 px, use the
+cross in the Run position to cancel. The running app stays open.
+Stop ends execution and any pending build. With the IDE focused, Cmd+Period
+or Ctrl+Period also stops execution. Restore replaces the draft with its
+original source. Drafts survive switching files until reload.
+
+Run is always explicit. On a visible desktop the IDE can prepare the
+translator for the initial graphical example after half a second. On
+touch devices and browsers reporting at most 4 GB of memory it waits for
+a graphical edit. Data saving and reported slow connections suppress
+background preparation. The warm request contains no draft text.
+Only Run starts the C toolchain. Restarting an unchanged executable
+skips compilation.
+
+Build shows the active phase. The log separates build time from guest
+startup. If loading fails, use Retry after the connection recovers.
 
 The browser [adapter](compiler.mjs) keeps the compiled module and compiler
 workers outside the IDE's memory. A new launch clears the output. A failed
-build leaves the previous output visible. Use the build panel to jump to
-an x2c source error. Generated C locations stay in the log.
+build leaves the previous output visible. Problems groups diagnostics by
+file. Filter them by severity or text when space permits. Select Log to
+read the compiler messages. Go to line jumps to the first diagnostic in
+the current source. Generated C locations appear in both views and do
+not move the source cursor.
 
 ## Graphical examples
 
 With the optional [x2cui SDK](../../wasm/ui/README.md), the explorer opens
-**Beauty of Nature**. The [guide to all 39 programs](../cbn/README.md)
+**The Computational Beauty of Nature** (CBN).
+The [guide to all 39 programs](../cbn/README.md)
 lists controls, model choices and the original C sources. Each example
 is one editable program. Try any of these five first.
 
 - [hp.x](../cbn/hp.x) shows the hodgepodge machine. Pause and step through
-  generations, switch palettes or adjust the infection rule in Settings.
+  generations, drag the speed slider or adjust the rule in Parameters.
+  Use the lower-right button to expand or restore the app.
+  With the canvas focused, press F6 to reach that button or Tab past
+  Next palette. Enter and Space activate it. Escape closes a panel
+  first. Press Escape again to restore the previous size.
 - [lorenz.x](../cbn/lorenz.x) plots the Lorenz attractor. Drag to rotate
   the trajectory or select a plane or a time-delay plot.
 - [mandel.x](../cbn/mandel.x) draws the Mandelbrot set. Tap or drag a box
@@ -32,11 +87,44 @@ is one editable program. Try any of these five first.
 The Graphics folder contains the x2cui samples. Without the SDK, the
 explorer opens the console examples.
 
-Use **Expand** to give the running program the workspace. **Split** restores
-the source pane without restarting the program. Editing and failed builds
-leave the current app running. **Run** launches a fresh instance after a
-successful build. **Stop** or selecting another file closes the app.
-Graphical programs write their text output to the build log.
+Use **Expand** to give the running program the workspace. **Restore size**
+returns to the previous layout without restarting the program. Editing and
+failed builds leave the app running. **Run changes** (Run on narrow screens)
+replaces it only after the new program starts. Changes typed during the
+build remain in the editor for the next run. Errors from an earlier draft
+remain in the log without moving the caret.
+
+When the source differs from the running app, Output offers **Stop** and
+**Install running build** (Install previous on narrow screens). The transfer
+always uses the displayed app. Undoing edits back to that version restores
+the ordinary **Install** button. Graphical programs write text to the build log.
+
+## Embed Hodgepodge
+
+Run the original Hodgepodge program. Use Install to copy its player URL
+including the app and build parameters. Copy [expand.mjs](expand.mjs)
+beside the embedding page. Give the slot at least 320 CSS pixels of
+width and 240 CSS pixels of height. Replace the placeholder with the copied URL.
+
+```html
+<div id="hp" style="height: 520px"></div>
+<script type="module">
+  import {embedHodgepodge} from "./expand.mjs";
+  embedHodgepodge(document.querySelector("#hp"), "PLAYER_URL");
+</script>
+```
+
+The page owns the corner button. Expand fills the viewport within the
+page. Restore returns the running frame to its original slot. The app
+requires the browser features listed below. The page needs popover
+support and permission to frame the player origin.
+
+To serve a local copy, take the built site's matching `try/app/` directory
+with its index, player, worker, bindings, host, icon, notices and
+`hp.wasm.gz`. Preserve relative paths and the original build parameter.
+Serve the gzip file as bytes without automatic decompression. Use HTTPS
+or localhost. Check the original app before trying any source edits.
+Edited links can require the full playground compiler.
 
 ## Build
 
@@ -78,13 +166,15 @@ Press **Install** in Output. The QR code describes the executable in the
 visible frame, including its last successful edits. The current editor
 draft, runtime memory and files do not travel with it.
 
-1. Scan the code and open the HTTPS link in Safari.
-2. Tap Share, then Add to Home Screen. Enable Open as Web App and tap Add.
+1. Tap **Open app** on iPhone or scan the code from another screen.
+   If the dialog asks for a file, use **Save build** first. Transfer the
+   file to Files on your iPhone. Its name includes the short build ID.
+2. In Safari, tap Share (through Page Menu if needed), then Add to
+   Home Screen. Leave Open as Web App on and tap Add.
 3. Open the new icon online. For an edited link, tap **Build and open**
    only if you trust the sender. The first build downloads the compiler.
    Safari and the installed app can have separate storage.
-4. For a file transfer, click **Save running build** in the IDE and send
-   the Wasm file to Files on the phone. Choose it in the installed app.
+4. For a file transfer, choose the matching build from the Home Screen app.
    This also works if the compiler cannot reproduce an older build.
 
 Look for the program's name, such as **Mandelbrot** or **L-systems**, on
@@ -102,7 +192,8 @@ build before launching. The digest does not authenticate the author.
 A catalog or SDK change can prevent an old link from rebuilding.
 
 The player uses an isolated frame and a temporary filesystem. It caches
-the verified program on this device. Wait for offline setup to finish.
+the verified program on this device. Wait for **Ready offline** on first
+launch from the icon. If saving fails, tap **Retry** in the running app.
 Clearing website data or browser eviction can remove the installation.
 The SDK requires Memory64, JSPI and WebGL 2. Its generated bindings set
 a Safari minimum of 27.3. Run the optional Chromium check with
@@ -120,5 +211,4 @@ work to tight loops. They do not interrupt a call blocked inside a
 prebuilt library or the browser. Long synchronous callbacks or startup
 code where JSPI cannot suspend can fail with a suspension error.
 
-Open the classic editor for the full original catalog, Lisp,
-generated C and exports. An existing `/try/?example=...` link opens that editor.
+Existing `/try/?example=...` URLs retain their original behavior.

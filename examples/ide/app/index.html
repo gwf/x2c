@@ -3,34 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17181c">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="">
 <title>x2c app</title>
 <!-- home-screen -->
 <style>
-  body {background:#17181c;color:#f5f6f8;font:17px/1.5 system-ui;margin:0}
-  main {max-width:32rem;margin:auto;padding:max(2rem,env(safe-area-inset-top)) 1.5rem}
+  body {color-scheme:dark;background:#17181c;color:#f5f6f8;font:17px/1.5 system-ui;margin:0}
+  main {max-width:26rem;margin:auto;padding:max(3rem,env(safe-area-inset-top)) 1.5rem 6rem}
+  h1 {margin:14px 0 0;font-size:1.6rem}
+  code {color:#b6bdca;font-size:.875rem}
+  main img {border-radius:16px}
+  #file {padding:16px 0;border-top:1px solid #43454c}
+  input {margin-top:10px}
+  #install {white-space:nowrap;position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;
+    transform:translateX(-50%);z-index:2;border-radius:24px;box-shadow:0 3px 18px #0005;
+    color:white;background:#235bc2;padding:11px 20px;font-size:16px}
+  body {--bar:0px}
+  body:has(#install:not([hidden])) {--bar:64px}
+  body:has(#offline[data-state="error"]) {--retry:76px}
+  body #offline[data-transient]:not([hidden]) {top:auto;bottom:calc(env(safe-area-inset-bottom) + var(--bar) + 6px)}
+  body #offline[data-state="error"] {width:max-content;max-width:calc(100% - 48px)}
   a {color:#9ecaff}
   input,button {font:inherit;max-width:100%}
   button {padding:.65rem 1rem;background:#8bbaff;color:#101820;font-weight:600;border:none;border-radius:.6rem}
   iframe {display:block;position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right)
     env(safe-area-inset-bottom) env(safe-area-inset-left);border:0;
     width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));
-    height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+    height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--bar) - var(--retry,0px))}
 </style>
 </head>
 <body>
 <main>
+  <img src="./app-icon.png" alt="" width="68" height="68">
   <h1>x2c</h1>
+  <code id="identity"></code>
   <p id="status" role="status">Opening app...</p>
   <button id="build" hidden>Build and open</button>
-  <p id="file" hidden>Or select the matching .wasm file saved from the IDE.<br><input type="file" aria-label="Choose build"></p>
-  <p id="install">In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add.
-  Open the icon once while online.</p>
+  <p id="file" hidden>Choose the matching .wasm file saved from the IDE.<br><input type="file" aria-label="Choose build"></p>
   <a href="./notices.txt">Licenses and notices</a>
 </main>
-<output id="offline" data-transient hidden></output>
+<button type="button" id="install" hidden>Install on iPhone</button>
+<output id="offline" data-transient data-await-build hidden></output>
 <!-- Publish the manifest during parsing, before WebKit records the launch URL. -->
 <script src="./player.js"></script>
 </body>

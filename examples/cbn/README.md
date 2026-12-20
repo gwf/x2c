@@ -1,10 +1,23 @@
 # The Computational Beauty of Nature
 
-Open **Beauty of Nature** in the [playground](../ide/README.md) at
-`/try/`. Select a file and press **Run**. Each file contains one complete
-x2cui program. Change an equation in the editor and run it again, or use
-the controls to explore the current build. **Restore** in the IDE undoes
-source edits. **Reset** in a program works on the current simulation or view.
+Open the CBN group in the [playground](../ide/README.md) at
+`/try/`. Select a file and press **Run**. Change an equation and run
+it again, or use the controls to explore the current build.
+
+- **Parameters** opens the model or view settings. Drag a numeric field
+  sideways. With the focus ring visible, use the arrow keys to adjust
+  it. Click or press Enter to type. While typing, the value appears
+  beside the label and the arrow keys move the caret. Press Enter to
+  apply the value. The reset arrow restores the panel defaults.
+- On short displays, use the up and down buttons to scroll through
+  settings. Hodgepodge uses tabs for its three parameters.
+- For continuous simulations, the speed slider sets a target rate.
+  **Step** pauses and advances one step. On narrow displays, look under
+  **More** for Step or Restart.
+- Where a color ramp appears, select it for another palette. Use the
+  left and right arrows to revisit colors without restarting the model.
+- **Expand app** and **Restore size** resize the live app. The IDE's
+  **Restore** command discards source edits.
 
 These ports follow Gary William Flake's
 [original C programs and data](https://github.com/gwf/CBofN/tree/126f6ba7b567ced9864a30c59262ba6db7c6f564).
@@ -19,7 +32,7 @@ directory. `maps1d.c`, the plot drivers and the utilities support those programs
 ## Computation
 
 - [stutter](stutter.x) evaluates a small Lisp with dynamic scope. Try
-  adding a third call to `f` in the definition of `twice`. **Run** keeps bindings.
+  adding a third call to `f` in the definition of `twice`. **Evaluate** keeps bindings.
   **Reset** clears the environment and reloads the selected source.
   **Sample** includes two deliberate errors. **Fibonacci** computes 610 in
   unary and converts it to a list of digits. **Fractions** takes a Newton
@@ -31,9 +44,9 @@ directory. `maps1d.c`, the plot drivers and the utilities support those programs
 ## Fractals
 
 - [diffuse](diffuse.x) grows a branching cluster. Show the walkers in
-  Settings to see how they reach the branches.
+  Parameters to see how they reach the branches.
 - [lsys](lsys.x) draws twelve presets from the Java applet. Edit the
-  axiom and replacement rules under **Rules**.
+  axiom and replacement rules under **Parameters**.
 - [mrcm](mrcm.x) applies every affine map to a square. The L shows its
   orientation. [ifs](ifs.x) samples one map per point instead. Each offers
   eight sets of coefficients from `ifscma.txt`.
@@ -66,7 +79,19 @@ directory. `maps1d.c`, the plot drivers and the utilities support those programs
   Choose 2 to 4 states and a radius of 1 to 3.
 - [life](life.x) includes five starting patterns and optional wrapping.
   [hp](hp.x) is the hodgepodge machine. Inspect one generation at a time
-  or change the palette as the waves spread.
+  or change the palette as the waves spread. Set the speed from 1 to
+  60 generations per second. Step pauses and advances one generation.
+  Restart repeats the initial grid with the current rule. Open Parameters
+  and lower Growth to 12. Compare the waves with the default of 13.
+  On a short display, select one of the three parameters at a time.
+  Drag a field sideways, use the arrow keys or click to type a number.
+  Press Enter to apply the edit or Escape to cancel. Growth uses whole
+  steps and the divisors use tenths. The reset arrow in Parameters
+  restores all three defaults.
+  In narrow views, look under More for Restart, Help and, when needed, Step.
+  Click the color ramp to advance. Use the arrows to revisit colors.
+  The ramp runs from healthy to ill. Color changes leave the cells alone.
+  See [embedding Hodgepodge](../ide/README.md#embed-hodgepodge).
 - [boids](boids.x) steers a flock. [termites](termites.x) collects chips
   into piles. In [vants](vants.x), change the sequence of turns.
 - [sipd](sipd.x) plays the prisoner's dilemma between neighbors.
@@ -96,7 +121,10 @@ directory. `maps1d.c`, the plot drivers and the utilities support those programs
 ## Porting choices
 
 The [examples manifest](../manifest.txt) sets the IDE order. Each
-`cbn/` entry is one editable file with its own data. No terminal setup,
+`cbn/` entry has one editable file with its own model and data.
+All 39 examples share [chrome.x](chrome.x). Keep that file beside
+the app source when building outside this checkout. The browser SDK
+supplies it automatically. No terminal setup,
 external input files or plotting drivers are required. The ports offer
 selected presets and parameter ranges. Other constants, rules and input
 tables are available in the source. Randomized models use repeatable

@@ -5,7 +5,6 @@ async function restore({FS, IDBFS}) {
   const path = '/x2c-' + encodeURIComponent(directory.pathname);
   FS.mkdir(path);
   IDBFS.onAutoPersistStateChanged = active => {
-    document.getElementById('offline').hidden = active;
     document.getElementById('saving').hidden = !active;
   };
   FS.mount(IDBFS, {autoPersist:true}, path);

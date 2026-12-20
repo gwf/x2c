@@ -72,10 +72,38 @@ A normal site build omits the editor. Selecting an example loads no compiler or 
   requires the native toolchain.
 - [display.mjs](display.mjs) runs each linked module in a fresh frame.
   Clang exports `main` or `__main_argc_argv` depending on the signature.
-  Both receive zero command-line arguments. SDL embeds JavaScript calls
+  Both receive zero command-line arguments. At startup the host sets
+  `X2C_TOUCH=1` if the browser reports touch support and leaves it unset
+  otherwise. A touchscreen laptop reports touch even with a mouse attached.
+  SDL embeds JavaScript calls
   at addresses that can move when a string changes. The host verifies
   the section bytes and adjusts those addresses by the difference
   between the two section bases. Different bindings require a new SDK.
+
+## Optional keyboard handoff for embedded apps
+
+The [CBN examples](../../examples/cbn/README.md) share toolbar, playback,
+palette and footer code in [chrome.x](../../examples/cbn/chrome.x).
+The SDK includes this source once in `ui/headers.gz`. The translator
+mounts it at `examples/cbn/chrome.x` and each CBN build compiles it with
+the selected model. Installed builds run without the source file.
+
+The linker exports
+`x2c_embed_keys` only when the program defines it. This unsigned byte
+records the keyboard state of the current frame. Bit 0 keeps Escape and
+Tab in an open panel. Bit 1 identifies the last control before the
+browser's size button. A zero value allows Escape to request restoration.
+The host reads the byte directly without calling suspended Wasm code.
+
+The IDE puts the size button in the CBN footer. For other graphical
+apps, the browser reserves space below the canvas. F6 focuses the
+button and the app retains control of Tab and Escape.
+The [page adapter](../../examples/ide/expand.mjs) requests the same
+behavior with `embed=1` and supplies a message port to the player origin.
+Only focus and restore requests travel back on that port. The browser
+sets `X2C_EMBED=1` in these contexts. A participating guest reserves a Tab stop
+behind the button so that keyboard focus can leave the canvas.
+A standalone launch needs no containing page or keyboard messages.
 
 ## Browser requirements
 
