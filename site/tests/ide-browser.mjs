@@ -21,6 +21,11 @@ try {
         if (data.source !== undefined) {
           builds.push(data.input);
           sources.push(data.source);
+          if (window.holdNextDraft) {
+            window.holdNextDraft = false;
+            window.releaseDraft = () => super.postMessage(data, ...args);
+            return;
+          }
         }
         if (data.module) runs.push({text:""});
         super.postMessage(data, ...args);
@@ -166,30 +171,55 @@ try {
     await page.waitForFunction(() => errors.length);
     assert.match(await page.evaluate(() => errors.pop()), /hp\.x:1:/);
     assert.ok(await first.evaluate(frame => frame.isConnected));
-    // Both a failed draft and its restoration must offer the same live build.
-    async function checkOffer() {
+    // Install follows the live frame, even while the source changes.
+    async function checkOffer(draftDiffers, buildFailed) {
       await first.evaluate(frame => {
-        window.offeredRunningBuild = false;
+        window.offer = null;
         document.addEventListener("host-app", e => {
-          window.offeredRunningBuild = e.detail === frame.program;
+          window.offer = [e.detail === frame.program, e.draftDiffers, e.buildFailed];
         }, {once:true});
       });
       await click(1234, 18);
-      assert.equal(await page.evaluate(() => window.offeredRunningBuild), true);
+      assert.deepEqual(await page.evaluate(() => window.offer), [true, draftDiffers, buildFailed]);
+      const notice = await page.textContent("#draft");
+      if (buildFailed) assert.match(notice, /failed/i);
+      else if (draftDiffers) assert.match(notice, /excludes your latest edits/i);
+      else assert.equal(notice, "");
       await page.click("#host-app button");
     }
-    await checkOffer();
+    await checkOffer(true, true);
+    await click(415, 130);
+    await page.keyboard.type("x", {delay:70});
+    await checkOffer(true, false);
+    await click(415, 130);
+    await key("Control+z");
+    await checkOffer(true, false);
+
+    // Hold translation until the submitted draft is already out of date.
+    await page.evaluate(() => window.holdNextDraft = true);
+    await play();
+    await page.waitForFunction(() => window.releaseDraft !== undefined);
+    await click(415, 130);
+    await page.keyboard.type("y", {delay:70});
+    await page.evaluate(() => window.releaseDraft());
+    await page.waitForFunction(() => errors.length);
+    assert.match(await page.evaluate(() => errors.pop()), /hp\.x:1:/);
+    await checkOffer(true, false);
     await click(487, 18); // Restore the original and reuse its executable.
-    await checkOffer();
+    await checkOffer(false, false);
+    const submissionCount = await page.evaluate(() => builds.length);
+    assert.equal(submissionCount, 3);
     await play(); // Stop the previous version before running it again.
     const workerCount = workers.length;
     await play();
     await first.waitForElementState("hidden");
     await canvas.waitFor();
-    assert.equal(await page.evaluate(() => builds.length), 2);
+    assert.equal(await page.evaluate(() => builds.length), submissionCount);
     assert.equal(workers.length, workerCount, "cached app restarted the toolchain");
     await click(690, 18); // Stop the running application.
     await app.waitFor({state:"detached"});
+    await click(1234, 18);
+    assert.equal(await page.locator("#host-app").isVisible(), false);
     // The app never calls App.frame(). Stop must still reach the IDE.
     await edit('import "x2cui" with App;\nint main(void) { App app = auto App.open(title: "Loop", width: 320, height: 200); for (;;) {} }');
     await play();

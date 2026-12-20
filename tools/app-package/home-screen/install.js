@@ -159,7 +159,8 @@ if (control && window.top === window) {
       <p>In Safari, tap <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 9H4v13h16V9h-4M12 15V2m-5 5 5-5 5 5"/></svg>
         <b>Share</b>. If hidden, open the Page Menu first.</p>
       <p>Choose <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 12h10m-5-5v10"/></svg>
-        <b>Add to Home Screen</b>. Leave Open as Web App on and tap <b>Add</b>.</p>
+        <b>Add to Home Screen</b>. If missing, use <b>Edit Actions</b> at the bottom of the list.</p>
+      <p>Turn on <b>Open as Web App</b> and tap <b>Add</b>.</p>
       <p>Open the new icon while online to finish setup.</p>
       <small>Inside another app? Open this page in Safari first.</small>
       <form method="dialog"><button>Done</button></form>`;
