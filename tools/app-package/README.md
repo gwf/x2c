@@ -130,6 +130,13 @@ The phone needs only a browser and the assets on a static HTTPS host.
    <output id="offline" data-transient hidden></output>
    ```
 
+   To add an optional installation button, choose its location in the
+   page. The button stays hidden in embedded and standalone windows.
+
+   ```html
+   <button type="button" data-x2c-install hidden>Install</button>
+   ```
+
 4. In your project, choose a new output directory.
 
    ```sh

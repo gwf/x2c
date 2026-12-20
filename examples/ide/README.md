@@ -166,13 +166,15 @@ Press **Install** in Output. The QR code describes the executable in the
 visible frame, including its last successful edits. The current editor
 draft, runtime memory and files do not travel with it.
 
-1. Scan the code and open the HTTPS link in Safari.
-2. Tap Share, then Add to Home Screen. Enable Open as Web App and tap Add.
+1. Tap **Open app** on iPhone or scan the code from another screen.
+   If the dialog asks for a file, use **Save build** first. Transfer the
+   file to Files on your iPhone. Its name includes the short build ID.
+2. In Safari, tap Share (through Page Menu if needed), then Add to
+   Home Screen. Leave Open as Web App on and tap Add.
 3. Open the new icon online. For an edited link, tap **Build and open**
    only if you trust the sender. The first build downloads the compiler.
    Safari and the installed app can have separate storage.
-4. For a file transfer, click **Save running build** in the IDE and send
-   the Wasm file to Files on the phone. Choose it in the installed app.
+4. For a file transfer, choose the matching build from the Home Screen app.
    This also works if the compiler cannot reproduce an older build.
 
 Look for the program's name, such as **Mandelbrot** or **L-systems**, on
@@ -190,7 +192,8 @@ build before launching. The digest does not authenticate the author.
 A catalog or SDK change can prevent an old link from rebuilding.
 
 The player uses an isolated frame and a temporary filesystem. It caches
-the verified program on this device. Wait for offline setup to finish.
+the verified program on this device. Wait for **Ready offline** on first
+launch from the icon. If saving fails, tap **Retry** in the running app.
 Clearing website data or browser eviction can remove the installation.
 The SDK requires Memory64, JSPI and WebGL 2. Its generated bindings set
 a Safari minimum of 27.3. Run the optional Chromium check with
