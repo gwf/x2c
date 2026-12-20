@@ -41,7 +41,8 @@ async function localBuild(input, value) {
 }
 
 const STAGE = 1, OUTPUT = 2, LAUNCH = 3, EXITED = 4, FAILED = 5, LOCATION = 6,
-  READY = 7, CLOSED = 8, INPUT = 9, TOGGLE_SIZE = 10, FOOTER_READY = 11, PHASE = 12, TRANSLATED = 13;
+  READY = 7, CLOSED = 8, INPUT = 9, TOGGLE_SIZE = 10, FOOTER_READY = 11, PHASE = 12, TRANSLATED = 13,
+  APP_NAME = 14;
 
 export function compiler() {
   const events = [];
@@ -49,6 +50,36 @@ export function compiler() {
   let translator, runner, executable, helper, path;
   const stage = text => events.push([STAGE, text]);
   const phase = text => events.push([PHASE, text]);
+
+  // Keep keyboard composition, text selection and paste in a real browser
+  // input. The IDE still owns filename checks and document creation.
+  const dialog = document.querySelector("#new-app");
+  const field = dialog.querySelector("input");
+  const error = dialog.querySelector("[role=alert]");
+  dialog.onsubmit = event => {
+    event.preventDefault();
+    events.push([APP_NAME, field.value]);
+  };
+  dialog.querySelector("button[type=button]").onclick = () => dialog.requestClose();
+  dialog.oncancel = () => events.push([APP_NAME, ""]);
+  field.oninput = () => { error.textContent = ""; };
+  // Keep SDL's global keyboard handlers out of native text editing.
+  for (const type of ["keydown", "keypress", "keyup", "paste", "copy", "cut"])
+    window.addEventListener(type, event => {
+      if (dialog.contains(event.target)) event.stopImmediatePropagation();
+    }, true);
+  function nameApp(open, problem) {
+    if (!open) {
+      dialog.close();
+      return;
+    }
+    if (!dialog.open) {
+      field.value = "";
+      dialog.showModal();
+    }
+    error.textContent = problem;
+    field.focus();
+  }
 
   // The translator can collect the fixed SDK import without draft text.
   // Run sends the actual source to this same worker, even mid-preparation.
@@ -109,7 +140,7 @@ export function compiler() {
     const next = document.createElement("iframe");
     pending = next;
     next.title = "Program output";
-    next.style.cssText = "position:fixed;border:0;visibility:hidden";
+    next.style.cssText = "position:absolute;border:0;visibility:hidden";
     next.srcdoc = `<!doctype html><style>
       body {margin:0; overflow:hidden}
       canvas {display:block; width:100vw; height:100vh; outline:none}
@@ -156,7 +187,7 @@ export function compiler() {
         report({error:String(error)});
       }
     };
-    document.body.append(next);
+    document.querySelector("#workspace").append(next);
   }
 
   // An in-flight compiler or hidden guest never owns the live frame.
@@ -280,6 +311,6 @@ export function compiler() {
     const event = new CustomEvent("host-app", {detail:frame.program});
     document.dispatchEvent(Object.assign(event, {draftDiffers, buildFailed}));
   }
-  return {events, forget, generatedText, current, prepare, run, cancel, stop, matches, place, hostApp, save,
+  return {events, forget, generatedText, current, prepare, run, cancel, stop, matches, place, hostApp, save, nameApp,
     offline:() => document.dispatchEvent(new Event("ide-offline")), send:line => runner.postMessage({line})};
 }

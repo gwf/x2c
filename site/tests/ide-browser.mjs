@@ -136,6 +136,10 @@ try {
     await page.waitForFunction(() => document.querySelector("iframe").clientWidth === 390);
     await click(36, 826);
     await app.waitFor({state:"hidden"});
+    await click(130, 18);
+    await click(165, 229); // Install via the filename menu with Output hidden.
+    await page.locator("#host-app").waitFor();
+    await page.click("#host-app button[aria-label=Close]");
     await click(100, 826);
     await app.waitFor({state:"visible"});
     await page.setViewportSize({width:844, height:390});
@@ -148,6 +152,15 @@ try {
       const r = document.querySelector("iframe").getBoundingClientRect();
       return r.width === 768 && r.top > 280 && r.height >= 240;
     });
+    // Simulate Safari chrome reducing the viewport below the layout height.
+    // The guest must stay below its toolbar when the two heights differ.
+    const style = await page.addStyleTag({content:"#workspace, #canvas {height:1024px !important}"});
+    await page.setViewportSize({width:768, height:900});
+    await page.waitForTimeout(350);
+    await click(727, 682);
+    await page.locator("#host-app").waitFor();
+    await page.click("#host-app button[aria-label=Close]");
+    await style.evaluate(el => el.remove());
     await page.setViewportSize({width:1280, height:800});
     await page.waitForFunction(w => document.querySelector("iframe").clientWidth === w, Math.round(width));
     assert.ok(await first.evaluate(frame => frame === document.querySelector("iframe")));

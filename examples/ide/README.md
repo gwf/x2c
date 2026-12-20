@@ -106,7 +106,8 @@ tools in the filename menu. Press Prepare offline and wait for Ready offline
 in that same window. Safari and a Home Screen installation can have different
 storage. Allow about 50 MB for the tools plus space for your programs.
 
-Select New app, enter a name such as `pocket`, then press Create. Use
+Select New app, tap the App name field and type or paste a name such as
+`pocket`. Press Create or use the keyboard's Done key. Use
 letters, digits and underscores starting with a letter. Run builds the
 editable counter. The IDE autosaves named drafts on this device. Open
 My apps in the sidebar to edit them. Run last build in the filename menu
@@ -192,7 +193,8 @@ operations such as termios and window-size queries.
 
 ## Install a running graphical app
 
-Press **Install** in Output. The QR code describes the executable in the
+Press **Install** in Output or open the filename menu in Code and choose
+**Install**. Both use the running app. The QR code describes the executable in the
 visible frame, including its last successful edits. The current editor
 draft, runtime memory and files do not travel with it.
 
