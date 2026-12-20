@@ -5,9 +5,15 @@ build log and output. Each file is a separate program. Filter by filename.
 Enter selects the first match. Escape clears Filter. Back and Forward
 revisit files even with the sidebar hidden. Switching files stops execution.
 
-Drag the dividers to resize the panes. Double-click a divider to reset it.
+Drag a divider or click it and use the arrow keys to resize the panes.
+Double-click the divider or press Home after selecting it to reset it.
 Select Build to collapse or reopen the log. Hiding Output keeps the app
 running. Run reveals Output again.
+
+On narrow screens the sidebar opens as a file drawer. Portrait tablets
+can stack Output below the editor. On phones, switch between Code, Output
+and Build at the bottom of the screen. Run opens Output on success and
+Build on failure. Short landscape windows start with Build collapsed.
 
 Select a file and press Run. Run again without editing to reuse its module.
 Stop cancels a build or terminates execution. Restore replaces the selected
