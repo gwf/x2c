@@ -10,6 +10,18 @@ Click the number or press Cmd+0 or Ctrl+0 to restore 15 px.
 The editor keeps the size across files until you reload the page.
 The line and column appear at the right end of the bar below the editor.
 
+Open the filename menu for Find, Replace, Go to line, line numbers, tab
+width, layout reset and keyboard shortcuts. Find starts with a single-line
+selection. Use Aa for case and ab for whole words. Enter and Shift+Enter
+move through matches. Expand the row to replace one match at a time.
+Undo reverses each replacement. Escape returns to the editor.
+
+After Run translates the draft, the same menu lists the generated C and
+header. These files are read-only. Opening them keeps the application
+running. Run always uses the editable source. The IDE labels an older
+translation when you change that source. In Problems, select a diagnostic
+to jump to its matching source or generated file.
+
 Drag a divider or click it and use the arrow keys to resize the panes.
 Double-click the divider or press Home after selecting it to reset it.
 Select Build to collapse or reopen the log. Hiding Output keeps the app

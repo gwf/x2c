@@ -1,5 +1,7 @@
 import "x2cui" with App, Offscreen, TextField, Ui;
 #include "ide/host.h"
+#include <ctype.h>
+#include <strings.h>
 
 // Each sample is an independent, single-source project.
 typedef struct Document {
@@ -28,11 +30,33 @@ static int selected, line, column;
 static Block problems;
 static int target_line, target_column;
 static cui_diagnostic *problem_at(int i) => &((cui_diagnostic *)problems.bytes)[i];
-static bool show_problems;
-static bool building, console_running, terminal_result, previous;
-static bool short_panel, explorer = true, drawer, panel = true, jump;
+static bool show_problems, jump;
+enum { SOURCE, GENERATED_C, HEADER };
+static int view_kind, loaded;
+static String generated_c, generated_h;
+static TextField generated;
+static bool outdated, hide_numbers, reset_layout;
+static int tab_width = 4;
+static cui_code_editor_result caret;
+static TextField query, replacement, line_number;
+enum { CLOSED_BAR, FIND, REPLACE, GO };
 enum { CODE_VIEW, OUTPUT_VIEW, BUILD_VIEW };
-static int page;
+static int bar, page;
+static bool editing, replace_pending;
+static int match_start, match_end;
+
+static void change_view(int kind) {
+  page = CODE_VIEW;
+  match_end = 0;
+  replace_pending = false;
+  view_kind = kind;
+  caret = (cui_code_editor_result){};
+  bar = CLOSED_BAR;
+  jump = false;
+}
+
+static bool building, console_running, terminal_result, previous;
+static bool short_panel, explorer = true, drawer, panel = true;
 static String status = "Ready";
 static cui_terminal_buffer output;
 static cui_log_buffer logbook;
@@ -56,6 +80,15 @@ static void choose(int index) {
   page = CODE_VIEW;
   if (selected == index) return;
   stop();
+  ide_forget();
+  generated_c = generated_h = NULL;
+  if (generated.capacity > 1) {
+    generated.buffer = xrealloc(generated.buffer, 1);
+    generated.capacity = 1;
+    generated.buffer[0] = 0;
+  }
+  loaded = SOURCE;
+  change_view(SOURCE);
   selected = index;
   if (!docs[index].shown) {
     filter.set("");
@@ -93,7 +126,7 @@ static void play(void) {
 }
 
 // Matches compiler.mjs. Only a new launch replaces the previous output.
-enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED, INPUT, TOGGLE_SIZE, FOOTER_READY, PHASE };
+enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED, INPUT, TOGGLE_SIZE, FOOTER_READY, PHASE, TRANSLATED };
 
 static void diagnostic(void) {
   (String file, String row, String col, String kind, String text) = String.new(message).split("\n");
@@ -112,6 +145,13 @@ static void receive(bool single) {
   bool stale = false;
   int event;
   while ((event = ide_poll(message, sizeof message))) {
+    if (event == TRANSLATED) {
+      generated_c = %"$(String.new(message)).c";
+      generated_h = %"$(String.new(message)).h";
+      loaded = SOURCE;
+      outdated = !ide_current(docs[selected].source.buffer);
+      continue;
+    }
     if (event == PHASE) {
       status = String.new(message);
       continue;
@@ -300,6 +340,7 @@ static void execution(Ui ui, bool compact) {
 static void draft_changed(void) {
   if (status == "Failed") status = "Earlier build failed";
   Document d = docs[selected];
+  if (generated_c) outdated = !ide_current(d.source.buffer);
   docs[selected].changed = strcmp(d.source.buffer, d.original) != 0;
   compare_output();
   problems.clear();
@@ -330,6 +371,172 @@ static void font_control(Ui ui) {
   }
 }
 
+static bool exact_case, whole_word, opening, shortcuts, run_key;
+static int repeat_search, search_session;
+
+static void open_bar(int mode) {
+  page = CODE_VIEW;
+  bar = mode;
+  opening = true;
+  search_session++;
+}
+
+// Route only editor shortcuts. Leave the guest, filter and terminal alone.
+static bool editor_key(Ui ui, const cui_input_event *event, void *user) {
+  if (!editing || shortcuts || event.kind != CUI_INPUT_KEY || !event.down) return false;
+  if (caret.focused && (bar == FIND || bar == REPLACE) && event.key == CUI_KEY_ENTER &&
+      (event.mods == 0 || event.mods == CUI_MOD_SHIFT) && caret.cursor != caret.anchor) {
+    repeat_search = event.mods ? -1 : 1;
+    return true;
+  }
+  if (event.mods == (CUI_MOD_SUPER | CUI_MOD_ALT) && event.key == CUI_KEY_F && !view_kind)
+    open_bar(REPLACE);
+  else if (event.mods != CUI_MOD_CTRL && event.mods != CUI_MOD_SUPER) return false;
+  else if (event.key == CUI_KEY_ENTER) run_key = true;
+  else if (event.key == CUI_KEY_F) open_bar(FIND);
+  else if (event.key == CUI_KEY_G) open_bar(GO);
+  else if (event.key == CUI_KEY_H && !view_kind && event.mods == CUI_MOD_CTRL) open_bar(REPLACE);
+  else return false;
+  return true;
+}
+
+static void editor_menu(Ui ui, float width) {
+  String name = view_kind == SOURCE ? docs[selected].name : view_kind == HEADER ? generated_h : generated_c;
+  ui.box (width: fill, clip: true) {
+    if (ui.button(name, variant: ghost, size: sm, icon: width < 360 ? NULL : view_kind ? CUI_ICON_LOCK : CUI_ICON_CODE,
+                  icon_right: chevron_down, tooltip: "Source, generated files and editor commands"))
+      ui.popover_toggle("editor-menu");
+    ui.popover ("editor-menu", placement: bottom_start, width: 232, pad: 5)
+    ui.scroll (id: "commands", width: fill, height: fminf(ui.viewport_size().y - 60, generated_c ? 338 : 302))
+    ui.column (width: fill, gap: 0) {
+      if (ui.menu_item(docs[selected].name, icon: code, checked: view_kind == SOURCE)) change_view(SOURCE);
+      if (generated_c) {
+        if (ui.menu_item(generated_c, icon: lock, checked: view_kind == GENERATED_C)) change_view(GENERATED_C);
+        if (ui.menu_item(generated_h, icon: lock, checked: view_kind == HEADER)) change_view(HEADER);
+      } else ui.menu_label("Run to generate C and header");
+      ui.menu_separator();
+      if (ui.menu_item("Find", icon: search, shortcut: "Ctrl+F")) open_bar(FIND);
+      if (ui.menu_item("Replace", icon: pencil, shortcut: "Ctrl+H", disabled: view_kind != SOURCE))
+        open_bar(REPLACE);
+      if (ui.menu_item("Go to line", icon: hash, shortcut: "Ctrl+G")) open_bar(GO);
+      ui.menu_separator();
+      if (ui.menu_item("Line numbers", checked: !hide_numbers)) hide_numbers = !hide_numbers;
+      if (ui.menu_item(%"Tab width: $tab_width", shortcut: tab_width == 4 ? "Use 2" : "Use 4"))
+        tab_width = tab_width == 4 ? 2 : 4;
+      if (ui.menu_item("Reset layout", icon: rotate_ccw)) reset_layout = true;
+      if (ui.menu_item("Keyboard shortcuts", icon: keyboard)) shortcuts = true;
+    }
+  }
+  if (width >= 470 && ui.toolbar_button(search, tooltip: "Find in file")) open_bar(FIND);
+}
+
+static void binding(Ui ui, String command, String keys) {
+  ui.row (width: fill, align: center) {
+    ui.text(command, size: 13);
+    ui.spacer();
+    ui.text(keys, size: 12, color: text_secondary);
+  }
+}
+
+static void keyboard_help(Ui ui) {
+  ui.dialog ("Keyboard shortcuts", shortcuts, width: 310) {
+    ui.scroll (id: "bindings", width: fill, height: fminf(190, ui.viewport_size().y - 144))
+    ui.column (width: fill, gap: 10) {
+      binding(ui, "Run / stop", "Ctrl+Enter / Ctrl+.");
+      binding(ui, "Find", "Ctrl+F or Cmd+F");
+      binding(ui, "Replace", "Ctrl+H or Cmd+Opt+F");
+      binding(ui, "Go to line", "Ctrl+G or Cmd+G");
+      binding(ui, "Next / previous", "Enter / Shift+Enter");
+      binding(ui, "Undo / redo", "Ctrl+Z / Ctrl+Shift+Z");
+      binding(ui, "Indent / outdent", "Tab / Shift+Tab");
+    }
+    ui.dialog_footer () {
+      if (ui.button("Done", size: sm)) shortcuts = false;
+    }
+  }
+}
+
+static bool word_byte(unsigned char c) => isalnum(c) || c == '_' || c >= 128;
+
+static void editor_tools(Ui ui, String id, TextField field) {
+  if (!bar) return;
+  int a = caret.anchor < caret.cursor ? caret.anchor : caret.cursor;
+  int b = caret.anchor > caret.cursor ? caret.anchor : caret.cursor;
+  if (opening && bar != GO && b > a && b - a < (int)query.capacity &&
+      b <= (int)strlen(field.buffer) && !memchr(field.buffer + a, '\n', b - a)) {
+    memcpy(query.buffer, field.buffer + a, b - a);
+    query.buffer[b - a] = 0;
+  }
+  bool close = ui.key_pressed(CUI_KEY_ESCAPE);
+  bool next = false, prev = false, apply = false;
+  int total = 0, index = 0, first = -1, last = -1, before = -1, after = -1;
+  ui.row (width: fill, height: 36, pad_x: 2, gap: 0, align: center, bg: surface_muted) {
+    if (bar == GO) {
+      if (opening) line_number.set("");
+      int flags = ui.input(%"line-$search_session", line_number, placeholder: "Line number", size: sm, autofocus: true, width: fill);
+      if (ui.button("Go", size: sm, variant: ghost) || (flags & CUI_SUBMITTED)) {
+        int n = atoi(line_number.buffer);
+        if (n > 0) {
+          target_line = n;
+          target_column = 1;
+          jump = true;
+          bar = CLOSED_BAR;
+        }
+      }
+    } else {
+      if (!view_kind && ui.icon_button(bar == REPLACE ? CUI_ICON_CHEVRON_DOWN : CUI_ICON_CHEVRON_RIGHT,
+                                      variant: ghost, size: sm, tooltip: "Toggle replace"))
+        bar = bar == REPLACE ? FIND : REPLACE;
+      int flags = ui.search(%"find-$search_session", query, placeholder: "Find", size: sm, autofocus: true, width: fill);
+      if (ui.button("Aa", size: sm, variant: ghost, selected: exact_case, tooltip: "Match case"))
+        exact_case = !exact_case;
+      if (ui.button("ab", size: sm, variant: ghost, selected: whole_word, tooltip: "Whole word"))
+        whole_word = !whole_word;
+      const char *text = field.buffer;
+      int n = strlen(text), m = strlen(query.buffer);
+      for (int i = 0; m && i <= n - m; i++) {
+        if (whole_word && ((i && word_byte(text[i - 1])) || word_byte(text[i + m]))) continue;
+        if (exact_case ? strncmp(text + i, query.buffer, m) : strncasecmp(text + i, query.buffer, m)) continue;
+        total++;
+        if (first < 0) first = i;
+        if (i < a) before = i;
+        if (i == a && b == a + m) index = total;
+        if (i >= b && after < 0) after = i;
+        last = i;
+        i += m - 1;
+      }
+      ui.text(%"$index/$total", size: 12, nowrap: true);
+      prev = ui.icon_button(chevron_up, size: sm, variant: ghost, disabled: !total, tooltip: "Previous");
+      next = ui.icon_button(chevron_down, size: sm, variant: ghost, disabled: !total, tooltip: "Next");
+      if (repeat_search) {
+        prev = repeat_search < 0;
+        next = repeat_search > 0;
+        repeat_search = 0;
+      } else if (flags & CUI_SUBMITTED) {
+        if (ui.key_mods() & CUI_MOD_SHIFT) prev = true;
+        else next = true;
+      }
+    }
+    if (ui.icon_button(CUI_ICON_X, size: sm, variant: ghost, tooltip: "Close")) close = true;
+  }
+  opening = false;
+  if (bar == REPLACE) ui.row (width: fill, height: 36, gap: 4, pad_x: 6, align: center, bg: surface_muted) {
+    int flags = ui.input("replacement", replacement, placeholder: "Replace with", size: sm, width: fill);
+    apply = ui.button("Replace", size: sm, variant: ghost, disabled: !total) || (flags & CUI_SUBMITTED);
+  }
+  if (close) {
+    bar = CLOSED_BAR;
+    ui.code_editor_select(id, caret.anchor, caret.cursor);
+  } else if (total && (next || prev || apply)) {
+    int pos = prev ? (before < 0 ? last : before) : (after < 0 ? first : after);
+    if (apply && index) pos = a;
+    match_start = pos;
+    match_end = pos + strlen(query.buffer);
+    replace_pending = apply;
+    ui.request_redraw();
+  }
+}
+
 static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
   bool compact = !sidebar_visible && width < 480;
   ui.column (width: fill, height: fill) {
@@ -338,9 +545,7 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
         navigate(ui, false, false);
         if (width >= 390) ui.toolbar_separator();
       }
-      if (!building || width >= 360) ui.icon(code, 16, text_secondary);
-      ui.box (width: fill, pad_x: width < 360 ? 2 : 4, clip: true)
-        ui.text(docs[selected].name, font: medium, nowrap: true);
+      editor_menu(ui, width);
       if (!single) restore(ui, false);
       font_control(ui);
       if (width >= 360) ui.toolbar_separator();
@@ -349,31 +554,81 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
       execution(ui, compact);
     }
     Document d = docs[selected];
+    String id = view_kind == SOURCE ? d.path : view_kind == HEADER ? generated_h : generated_c;
+    TextField field = d.source;
+    bool back = false;
+    if (view_kind != SOURCE) {
+      if (loaded != view_kind) {
+        int size = ide_generated(view_kind == HEADER, NULL, 0);
+        generated.buffer = xrealloc(generated.buffer, size);
+        generated.capacity = size;
+        ide_generated(view_kind == HEADER, generated.buffer, size);
+        loaded = view_kind;
+      }
+      field = generated;
+      ui.row (width: fill, height: 26, align: center, pad_x: 8, gap: 6, bg: surface_muted) {
+        ui.icon(lock, 14, text_secondary);
+        ui.text(outdated ? "Previous translation" : "Read-only", size: 12);
+        ui.spacer();
+        back = ui.button("Back to source", size: sm, variant: ghost);
+      }
+    }
     if (jump) {
-      ui.code_editor_goto(d.path, target_line, target_column);
+      ui.code_editor_goto(id, target_line, target_column);
       jump = false;
+    }
+    // Let CUI finish the input field's Enter before focusing the editor.
+    // Apply one ordinary editor edit so Undo restores the whole match.
+    int end = match_end, start = match_start;
+    bool apply = replace_pending;
+    match_end = 0;
+    replace_pending = false;
+    editor_tools(ui, id, field);
+    if (end) {
+      ui.code_editor_select(id, start, end);
+      if (apply && field == d.source) {
+        if (replacement.empty()) {
+          ui.input_key(CUI_KEY_DELETE, true, 0);
+          ui.input_key(CUI_KEY_DELETE, false, 0);
+        } else ui.input_text(replacement.buffer);
+      }
     }
     cui_theme *theme = ui.theme_get();
     float radius = theme.radius_control;
     defer theme.radius_control = radius;
     theme.radius_control = 0;
     cui_code_editor_result result = ui.code_editor(
-      d.path, d.source, lang: "c", height: -1, size: font_size);
+      id, field, lang: "c", height: -1, size: font_size, tab_size: tab_width,
+      read_only: field != d.source, no_line_numbers: hide_numbers);
+    editing = result.focused || (bar && (ui.focused_id() == ui.make_id(%"find-$search_session") ||
+              ui.focused_id() == ui.make_id(%"line-$search_session") || ui.focused_id() == ui.make_id("replacement")));
+    caret = result;
     line = result.line;
     column = result.column;
     if (result.changed) {
       if (!d.changed && selected >= CONSOLE_COUNT) ide_prepare(d.path, true);
       draft_changed();
     }
+    if (back) change_view(SOURCE);
     if (result.refused) status = "Edit exceeds file capacity";
   }
 }
 
+static int problem_view(int index) {
+  const char *file = problem_at(index).file;
+  if (!strcmp(file, docs[selected].path)) return SOURCE;
+  if (generated_c && !outdated) {
+    if (!strcmp(file, generated_c)) return GENERATED_C;
+    if (!strcmp(file, generated_h)) return HEADER;
+  }
+  return -1;
+}
+
 static void go_to_problem(int index) {
-  if (index < 0 || strcmp(problem_at(index).file, docs[selected].path)) return;
+  if (index < 0 || problem_view(index) < 0) return;
+  change_view(problem_view(index));
   target_line = problem_at(index).line;
   target_column = problem_at(index).column;
-  page = CODE_VIEW;
   jump = true;
 }
 
@@ -401,9 +656,9 @@ static void build_panel(Ui ui, bool single, bool compact, float height) {
       }
       if (issues) {
         int index = 0;
-        while (index < problem_count && strcmp(problem_at(index).file, docs[selected].path)) index++;
+        while (index < problem_count && problem_view(index) < 0) index++;
         if (index < problem_count && ui.status_bar_item(%"Go to line $(problem_at(index).line)###jump",
-                                                        icon: arrow_right, tooltip: "Go to source")) {
+                                                        icon: arrow_right, tooltip: "Go to diagnostic")) {
           go_to_problem(index);
         }
       }
@@ -466,7 +721,7 @@ static void result_pane(Ui ui, float width, bool single, bool stacked) {
         ui.box (id: "guest", width: fill, height: fill) {}
       cui_rect r = ui.get_rect(ui.make_id("guest"));
       cui_vec2 view = ui.viewport_size();
-      if (view.x > 0 && view.y > 0)
+      if (!shortcuts && view.x > 0 && view.y > 0)
         ide_place(r.x / view.x, r.y / view.y, r.w / view.x, r.h / view.y,
                   footer ? expanded : -1);
     } else {
@@ -586,7 +841,9 @@ static void workspace(Ui ui, float width, float height, bool visible, bool stack
 }
 
 static void draw(Ui ui) {
-  run = ide_available() && ui.shortcut(CUI_MOD_PRIMARY, CUI_KEY_ENTER);
+  editing = false;
+  run = !shortcuts && ide_available() && (run_key || ui.shortcut(CUI_MOD_PRIMARY, CUI_KEY_ENTER));
+  run_key = false;
   cui_vec2 view = ui.viewport_size();
   bool stacked = view.x >= 520 && view.y >= 600 &&
                  (view.x < SOURCE_MIN + OUTPUT_MIN + 1 || (view.x < 960 && view.y > view.x));
@@ -596,7 +853,8 @@ static void draw(Ui ui) {
   float max_left = fminf(view.x * .32f, view.x - SOURCE_MIN - OUTPUT_MIN - 2);
   bool overlay = max_left < SIDEBAR_MIN;
   if (!overlay) drawer = false;
-  if (ui.shortcut(CUI_MOD_PRIMARY | CUI_MOD_SHIFT, CUI_KEY_0)) {
+  if (reset_layout || ui.shortcut(CUI_MOD_PRIMARY | CUI_MOD_SHIFT, CUI_KEY_0)) {
+    reset_layout = false;
     sidebar_width = SIDEBAR;
     app_width = OUTPUT_WIDTH;
     app_height = OUTPUT_HEIGHT;
@@ -651,7 +909,8 @@ static void draw(Ui ui) {
       if (left != before * available) sidebar_width = left;
     } else workspace(ui, view.x, view.y, false, stacked);
   }
-  if (live && !expanded && (drawer || (single ? page != OUTPUT_VIEW : hide_output)))
+  keyboard_help(ui);
+  if (live && !expanded && (shortcuts || drawer || (single ? page != OUTPUT_VIEW : hide_output)))
     ide_place(0, 0, 0, 0, -1);
   if (toggle_sidebar) {
     if (overlay) drawer = !drawer;
@@ -691,6 +950,10 @@ int main(int argc, char **argv) {
   visits.push(selected);
   filter = TextField.of("", 128);
   for (int i = 0; i < count; i++) docs[i].shown = true;
+  generated = TextField.new(1);
+  query = TextField.new(240);
+  replacement = TextField.new(240);
+  line_number = TextField.new(12);
   input = TextField.of("", 4096);
   problems = Block.new(sizeof(cui_diagnostic));
   cui_log_init(&logbook, entries, 512, history, sizeof history);
@@ -714,6 +977,7 @@ int main(int argc, char **argv) {
   app.follow_system_theme(false);
   app.ui().set_theme(CUI_THEME_DARK);
   app.ui().set_accent(CUI_ACCENT_BLUE);
+  app.ui().set_input_hook(editor_key, NULL);
   bool first = true;
   while (app.frame()) {
     draw(app.ui());

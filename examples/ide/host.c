@@ -3,6 +3,16 @@
 
 int ide_available(void) { return 1; }
 
+EM_JS(void, ide_forget, (void), { Module.ide.forget(); });
+EM_JS(int, ide_current, (const char *source), {
+  return Module.ide.current(UTF8ToString(Number(source)));
+});
+EM_JS(int, ide_generated, (int header, char *dest, int capacity), {
+  const text = Module.ide.generatedText(header);
+  if (!capacity) return lengthBytesUTF8(text) + 1;
+  return stringToUTF8(text, Number(dest), capacity);
+});
+
 EM_JS(void, ide_prepare, (const char *path, int edited), {
   Module.ide.prepare(UTF8ToString(Number(path)), !!edited);
 });

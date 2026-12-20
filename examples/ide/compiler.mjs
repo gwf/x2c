@@ -3,7 +3,7 @@
 import {sizeButton} from "./expand.mjs";
 
 const STAGE = 1, OUTPUT = 2, LAUNCH = 3, EXITED = 4, FAILED = 5, LOCATION = 6,
-  READY = 7, CLOSED = 8, INPUT = 9, TOGGLE_SIZE = 10, FOOTER_READY = 11, PHASE = 12;
+  READY = 7, CLOSED = 8, INPUT = 9, TOGGLE_SIZE = 10, FOOTER_READY = 11, PHASE = 12, TRANSLATED = 13;
 
 export function compiler() {
   const events = [];
@@ -44,7 +44,10 @@ export function compiler() {
   }
 
   // Keep the previous app visible until its replacement initializes.
-  let frame, pending, submitted, terminalSource;
+  let frame, pending, submitted, terminalSource, generated;
+  function forget() { generated = null; }
+  function generatedText(header) { return header ? generated.h : generated.c; }
+  function current(source) { return generated?.source === source; }
   function matches(source, attempt) {
     return source === (attempt ? submitted : frame?.program.source ?? terminalSource);
   }
@@ -206,6 +209,8 @@ export function compiler() {
       phase("Preparing C compiler");
       helper = data.helper;
       const {name, c, h} = data;
+      generated = {source, c, h};
+      events.push([TRANSLATED, name]);
       runner.postMessage({name, c, h, ui, interactive:true});
     };
     translator.postMessage({input, source, host, helper, ui, packaged:true});
@@ -214,5 +219,5 @@ export function compiler() {
     // A failed build can leave an older program running.
     if (frame) document.dispatchEvent(new CustomEvent("host-app", {detail:frame.program}));
   }
-  return {events, prepare, run, cancel, stop, matches, place, hostApp, send:line => runner.postMessage({line})};
+  return {events, forget, generatedText, current, prepare, run, cancel, stop, matches, place, hostApp, send:line => runner.postMessage({line})};
 }

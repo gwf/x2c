@@ -13,11 +13,15 @@ try {
     window.runs = [];
     window.builds = [];
     window.errors = [];
+    window.sources = [];
     window.reads = 0;
     window.Worker = class extends Worker {
       postMessage(data, ...args) {
         if (data.warm) preparations.push(Object.keys(data).sort());
-        if (data.source !== undefined) builds.push(data.input);
+        if (data.source !== undefined) {
+          builds.push(data.input);
+          sources.push(data.source);
+        }
         if (data.module) runs.push({text:""});
         super.postMessage(data, ...args);
       }
@@ -66,9 +70,28 @@ try {
   if (graphics) {
     const app = page.locator('iframe[title="Program output"]');
     const canvas = page.frameLocator('iframe[title="Program output"]').locator("canvas");
-    await play();
+    // Selecting a search result must not also send Enter to the source.
+    const key = async k => {
+      await page.keyboard.press(k, {delay:100});
+      await page.waitForTimeout(150);
+    };
+    await click(540, 18);
+    await page.keyboard.type("ILL", {delay:60});
+    await key("Enter");
+    await key("Enter");
+    await key("Shift+Enter");
+    await click(219, 54);
+    await click(295, 91);
+    await page.keyboard.type("ILLabc", {delay:60});
+    await click(694, 91);
+    await key("Control+z");
+    await key("Escape");
+    assert.equal(await page.evaluate(() => builds.length), 0);
+    await key("Control+Enter");
     await canvas.waitFor();
     assert.equal(await page.evaluate(() => builds.at(-1)), "examples/cbn/hp.x");
+    assert.equal(await page.evaluate(() => sources[0] ===
+      JSON.parse(document.querySelector("#canvas").dataset.programs)[1]), true);
     assert.equal(workers.filter(url => url.endsWith("/translate.mjs")).length, 1);
     const first = await app.elementHandle();
     const width = (await app.boundingBox()).width;
@@ -95,6 +118,7 @@ try {
       }, [w,h]);
     }
     await page.setViewportSize({width:1280, height:800});
+    await page.waitForFunction(w => document.querySelector("iframe").clientWidth === w, Math.round(width));
     await expand.click();
     await restore.click();
     await page.waitForFunction(w => document.querySelector("iframe").clientWidth === w, Math.round(width));
@@ -118,6 +142,21 @@ try {
     await page.setViewportSize({width:1280, height:800});
     await page.waitForFunction(w => document.querySelector("iframe").clientWidth === w, Math.round(width));
     assert.ok(await first.evaluate(frame => frame === document.querySelector("iframe")));
+    // Inspect both generated files without replacing or rebuilding the guest.
+    await click(245, 18);
+    await click(250, 91);
+    await click(400, 144);
+    await key("Control+a");
+    await page.keyboard.type("immutable", {delay:45});
+    await click(245, 18);
+    await click(250, 124);
+    await page.setViewportSize({width:320, height:568});
+    await app.waitFor({state:"hidden"});
+    await page.setViewportSize({width:1280, height:800});
+    await app.waitFor({state:"visible"});
+    await click(672, 50);
+    assert.ok(await first.evaluate(frame => frame === document.querySelector("iframe")));
+    assert.equal(await page.evaluate(() => builds.length), 1);
     await edit("int main(");
     await play();
     await page.waitForFunction(() => errors.length);

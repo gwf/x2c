@@ -1,7 +1,7 @@
 # IDE for The Computational Beauty of Nature
 
 > Status: Private browser review on codex/try-workspace-pass1. The compact
-> workspace, execution changes and Pass 3 are ready for review. Physical
+> workspace, execution changes and Passes 3 and 4 are ready for review. Physical
 > device checks remain open. No publication or landing-page work here.
 > The review record below supersedes the original staging proposals.
 
@@ -10,7 +10,7 @@
 Choose an example, run it explicitly, experiment with the source and recover
 from mistakes without losing the running simulation. Install must identify
 the actual running build. Preserve the full workflow on phones and tablets.
-Generated C and header inspection follow in Pass 4.
+Inspect generated C and headers from the filename menu.
 
 Focus this work on the 39 Nature examples. Preserve existing Classic links,
 other examples, console input, native preview and builds without the optional
@@ -119,6 +119,27 @@ and output was about 410 pixels wide. At 390 x 844 the editor had about
   Undo to the running source clears the mismatch. Typing while building
   preserves the next draft. The source toolbar offers Cancel during work.
   Output provides Stop when the source command has another purpose.
+- **Pass 4.** The filename menu selects source, generated C or header.
+  Generated views use the standard read-only code editor. Run still submits
+  only the source. The last translation remains available after a C error.
+  A different draft shows Previous translation. Changing examples discards
+  the translation. Selecting a view keeps the same guest and file history.
+  The compact phone switcher remains in place. Checked 320 x 568, 390 x 844,
+  844 x 390 and desktop layouts. A deliberate undeclared identifier opened
+  hp.c at line 8. Keyboard help hides the live iframe until dismissal.
+- **Editing.** The IDE uses CUI search, input, ghost buttons, selection,
+  goto and normal editor undo. Enter advances without editing the source.
+  The replacement row edits one match per command. Each field accepts one
+  line up to 239 UTF-8 bytes. Case folding is ASCII. Non-ASCII bytes count
+  as word characters. Line numbers, tab width and layout reset are local.
+  Soft wrap, grouped Replace All, toggle comment and an x2c highlighter
+  remain U2 candidates. Keep C highlighting for now. No toolkit API added.
+- **Memory sample.** In touch-emulated Chromium at 390 x 844, hp.c was
+  39,497 bytes and hp.h was 2,228 bytes in UTF-8. After garbage collection,
+  the page's used JS heap measured 5,897,748 bytes with source selected,
+  5,918,364 with C and 6,063,260 with the header. These are three snapshots
+  with a live guest. They do not isolate the cost of the views or measure
+  device memory. The IDE allocates one generated text buffer on demand.
 - **Checks.** Used the optional IDE and host browser exercises and native
   offscreen build. Additional Chromium probes delayed translation and
   guest startup, simulated a launch error and old guest exit, checked
@@ -126,8 +147,7 @@ and output was about 410 pixels wide. At 390 x 844 the editor had about
   sample CBN programs. The app session owns the full collection sweep.
 - **Limits.** Touch emulation and smaller viewports cannot establish
   physical keyboard, software keyboard, Safari, iPadOS or Home Screen
-  behavior. Check those separately. Wider editor accessibility, generated
-  views and warm-up measurements remain in the later passes.
+  behavior. Check those separately. Wider editor accessibility remains open.
 
 ## Approved workspace decisions
 
