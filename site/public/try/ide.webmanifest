@@ -1,0 +1,10 @@
+{
+  "name": "x2c IDE",
+  "short_name": "x2c IDE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17181c",
+  "theme_color": "#17181c",
+  "icons": [{"src":"../apple-touch-icon.png", "sizes":"180x180", "type":"image/png"}]
+}

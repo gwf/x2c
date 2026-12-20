@@ -99,6 +99,18 @@ When the source differs from the running app, Output offers **Stop** and
 always uses the displayed app. Undoing edits back to that version restores
 the ordinary **Install** button. Graphical programs write text to the build log.
 
+## Install from the Home Screen IDE
+
+Add `/try/` to the Home Screen from Safari. Its manifest limits the IDE
+to that path. Install opens the sibling `/app/` player so iOS can present
+browser controls. If those controls are missing, use Copy link in the IDE
+and paste into Safari. Share sends the setup URL, including any encoded
+edits. For file transfers save the build separately before opening the URL.
+Open the new icon online once and wait for Ready offline.
+
+Existing `/try/app/` links and icons retain the original player scope.
+Both players load the same builds from `/try/app/` and tools from `/try/`.
+
 ## Embed Hodgepodge
 
 Run the original Hodgepodge program. Use Install to copy its player URL

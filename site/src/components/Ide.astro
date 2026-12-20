@@ -6,6 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 const graphics = [...cbnPrograms, ...uiPrograms];
 ---
 <BaseLayout title="Try x2c" description="Edit, compile and run x2c examples in your browser.">
+  <link slot="head" rel="manifest" href="./ide.webmanifest" />
   <canvas data-revision={destination.sourceRef} data-programs={JSON.stringify(graphics.flatMap(p => [p.path, p.source]))}
           id="canvas" tabindex="0" aria-label="x2c Playground"></canvas>
   <div id="notice" role="status">Opening x2c Playground...</div>
@@ -18,7 +19,10 @@ const graphics = [...cbnPrograms, ...uiPrograms];
     <div id="actions">
       <a id="open-app" target="_blank" rel="noopener noreferrer"></a>
       <a id="save-app" hidden>Save build</a>
+      <button id="share-app" hidden>Share</button>
+      <button id="copy-app" hidden>Copy link</button>
     </div>
+    <p id="handoff" role="status"></p>
     <figure>
       <div id="qr"></div>
       <figcaption></figcaption>
@@ -74,7 +78,7 @@ const graphics = [...cbnPrograms, ...uiPrograms];
     border:1px solid #41434a;border-radius:16px;color:#f6f7fa;background:#202126;
     font:15px/1.45 system-ui;box-shadow:0 16px 64px #0006}
   dialog::backdrop {background:#080910aa}
-  dialog button {float:right;width:36px;height:36px;border:0;border-radius:50%;
+  dialog form button {float:right;width:36px;height:36px;border:0;border-radius:50%;
     background:#34363d;color:inherit;font:24px/1 system-ui;cursor:pointer}
   dialog h2 {margin:0 0 4px;font-size:21px;letter-spacing:-.02em}
   dialog p {margin:14px 0 0}
@@ -84,7 +88,8 @@ const graphics = [...cbnPrograms, ...uiPrograms];
   #host-app :focus-visible {outline:2px solid #90c5ff;outline-offset:3px}
   #draft, #network {color:#ffd899}
   #actions {display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-  #actions a[href]:not([hidden]) {flex:auto;text-align:center;border-radius:9px;padding:12px;
+  #actions button {border:0;font:inherit;cursor:pointer}
+  #actions a[href]:not([hidden]), #actions button:not([hidden]) {flex:auto;text-align:center;border-radius:9px;padding:12px;
     color:#deebff;background:#343842;text-decoration:none;font-weight:600}
   #host-app:not(.file) #open-app[href], #host-app.file #save-app[href] {background:#9fcaff;color:#101b2b}
   figure {margin:20px auto 0;text-align:center}

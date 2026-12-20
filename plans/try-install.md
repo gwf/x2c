@@ -1,7 +1,54 @@
 # Install x2c web apps on iPhone
 
-> Status: Integrated privately on the Pass 5 base `602dbb627`.
-> Physical iPhone verification remains open.
+> Status: Initial flow staged at `928963a75`. Follow-up pass 1 targets
+> installation from the Home Screen IDE. Passes 2 and 3 remain planned.
+
+## Installed IDE on iPhone
+
+Gary opened the IDE from its Home Screen icon. Open app replaced the IDE
+without Safari controls even though the link already used a new window.
+The player then had no visible path to Add to Home Screen.
+
+### Pass 1. Hand the running build to Safari while online
+
+- Give the IDE its own manifest with start URL and scope at `/try/`.
+  Send new links and QR codes to the sibling `/app/` player. Keep the old
+  `/try/app/` player and its worker for existing icons. Share one set of
+  compiler assets and example binaries across both paths.
+- In the installed IDE, offer Share when supported and always offer Copy
+  link. Preserve the complete URL including edits or the file marker.
+  Keep Save build available. A file transfer still needs the matching file.
+- Exercise both scopes, original and edited builds, file transfer, QR,
+  cancellation and offline player restart. Check the native sheet and
+  browser controls on iPhone. Test the existing IDE icon and a freshly
+  added one because iOS may retain the original scope.
+- From the new icon, Run HP, select Install and open the app. Confirm the
+  IDE is recoverable. If Safari controls are absent, paste the copied URL
+  into Safari. Add the app to the Home Screen and open it online until
+  Ready offline appears. Relaunch in airplane mode. Repeat with an edit.
+
+### Pass 2. Develop offline
+
+- Inventory editor, compiler, linker, SDK, source and runtime requests.
+  Let users prepare the installed IDE online. Verify the full cache before
+  showing readiness. Handle incomplete downloads and storage loss.
+- Keep source and compiled builds locally. Support named programs and a
+  local launcher. Evaluate importing saved builds into a prepared player
+  through Files. Keep explicit Run and separate draft and running versions.
+- Cold-launch in airplane mode, create, edit, compile, correct an error,
+  run and reopen a new program without network access. Measure download
+  size and storage on iPhone. Agree on storage and update behavior first.
+
+### Pass 3. Test independent installation without connectivity
+
+- Use a minimal device experiment. Prepare the IDE online, disconnect,
+  then build a previously unseen app. Test Safari handoff, Add to Home
+  Screen, separate storage, worker availability and local file import.
+- Require a new, distinct icon that starts the exact build offline after
+  closing both IDE and Safari. Record the iOS version and each failed step.
+  Distinguish a preinstalled launcher from a new installation. If blocked,
+  keep offline launch available and defer independent installation until
+  connectivity returns. Review evidence before choosing any native work.
 
 ## Outcome
 

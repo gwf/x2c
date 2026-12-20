@@ -17,16 +17,22 @@ const {prepareUI} = await import(sdk("ui/toolchain.mjs"));
 const {asm, offset} = JSON.parse(gunzipSync(read(join(target, "ui/libraries.gz"))));
 const app = join(target, "app");
 const image = {src:"app-icon.png", sizes:"180x180", type:"image/png"};
-await writeApp(app, {
+const assets = {
   "index.html":Buffer.from(finalizeDestination(read("examples/ide/app/index.html", "utf8"))),
-  // The first manifest needs the same short labels as the IDE during parsing.
-  "player.js":Buffer.from('"use strict";\nconst labels = ' + read("examples/ide/app/labels.json") +
-                          ";\n" + read("examples/ide/app/player.js")),
   "host.mjs":read(join(target, "ui/host.mjs")),
   "bindings.json":Buffer.from(JSON.stringify({asm, offset})),
   "notices.txt":read(join(target, "ui/notices.txt")),
   [image.src]:await sharp("examples/ide/app/icon.svg").removeAlpha().png().toBuffer()
-}, {name:"x2c", icons:[image]}, {dynamicManifest:true});
+};
+// Keep the old player and its offline scope for existing links and icons.
+// Only the small player shell is repeated. Both use the same SDK and builds.
+const player = 'const labels = ' + read("examples/ide/app/labels.json") +
+               ";\n" + read("examples/ide/app/player.js");
+for (const [output, root] of [[app, "../"], [join(target, "../app"), "../try/"]]) {
+  const prefix = `"use strict";\nconst ide = new URL("${root}", location.href);\n`;
+  await writeApp(output, {...assets, "player.js":Buffer.from(prefix + player)},
+                 {name:"x2c", icons:[image]}, {dynamicManifest:true});
+}
 
 const fetch = globalThis.fetch;
 globalThis.fetch = (url, ...args) => url.protocol === "file:"

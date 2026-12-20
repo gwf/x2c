@@ -1,8 +1,8 @@
 # IDE for The Computational Beauty of Nature
 
-> Status: Private browser review on codex/try-workspace-pass1. The compact
-> workspace, editor and Install flow are ready for review. Physical
-> device checks remain open. No publication or landing-page work here.
+> Status: The five workspace passes and initial Install flow reached staging
+> at 928963a75. The installed IDE follow-up starts with the online handoff.
+> See [the three iPhone passes](try-install.md#installed-ide-on-iphone).
 > The review record below supersedes the original staging proposals.
 
 ## Outcome
@@ -16,7 +16,8 @@ Focus this work on the 39 Nature examples. Preserve existing Classic links,
 other examples, console input, native preview and builds without the optional
 UI SDK. Do not redesign those flows or remove their existing support.
 Keep session edits useful while exploring. Make no promise of durable work,
-offline availability, updates or compatibility across prototype revisions.
+offline availability, updates or compatibility across prototype revisions
+until the corresponding offline work has been verified.
 
 ## Original staging evidence and limits
 
