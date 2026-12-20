@@ -32,14 +32,14 @@ try {
   });
   await page.goto(new URL("try/", process.argv[2]).href);
   await page.locator("#notice").waitFor({state:"hidden"});
-  // Run is in the upper right. Wait for the first frame to lay out the controls.
+  // Run sits beside the source. Wait for the first frame to lay out the controls.
   await page.waitForTimeout(500);
   assert.deepEqual(workers, []);
   const click = async (x, y) => {
     await page.mouse.click(x, y, {delay:100});
     await page.waitForTimeout(250);
   };
-  const play = () => click(1235, 26);
+  const play = () => click(690, 26);
   const edit = async source => {
     await click(415, 130);
     await page.keyboard.press("Control+a", {delay:100});
@@ -52,7 +52,7 @@ try {
   }
   const graphics = await page.locator("#canvas").evaluate(c =>
     JSON.parse(c.dataset.programs).some(path => path.startsWith("examples/cbn/")));
-  const foreach = graphics ? 170 : 136;
+  const foreach = graphics ? 140 : 107;
   if (graphics) {
     const app = page.locator('iframe[title="Program output"]');
     const canvas = page.frameLocator('iframe[title="Program output"]').locator("canvas");
@@ -73,24 +73,25 @@ try {
     await page.waitForFunction(() => errors.length);
     assert.match(await page.evaluate(() => errors.pop()), /hp\.x:1:/);
     assert.ok(await first.evaluate(frame => frame.isConnected));
-    await click(1050, 26); // Restore the original and reuse its executable.
+    await click(550, 26); // Restore the original and reuse its executable.
+    await play(); // Stop the previous version before running it again.
     await play();
     await first.waitForElementState("hidden");
     await canvas.waitFor();
     assert.equal(await page.evaluate(() => builds.length), 2);
-    await click(1145, 26); // Stop the running application.
+    await click(690, 26); // Stop the running application.
     await app.waitFor({state:"detached"});
     // The app never calls App.frame(). Stop must still reach the IDE.
     await edit('import "x2cui" with App;\nint main(void) { App app = auto App.open(title: "Loop", width: 320, height: 200); for (;;) {} }');
     await play();
     await canvas.waitFor();
-    await click(1145, 26);
+    await click(690, 26);
     await app.waitFor({state:"detached"});
-    await click(130, 168); // lorenz.x
+    await click(130, 138); // lorenz.x
     await play();
     await canvas.waitFor();
     assert.equal(await page.evaluate(() => builds.at(-1)), "examples/cbn/lorenz.x");
-    await click(75, 99); // Fold Beauty of Nature before choosing console files.
+    await click(20, 74); // Fold Beauty of Nature before choosing console files.
     await click(130, foreach); // foreach.x
     await app.waitFor({state:"detached"});
     console.log("Graphical demos, expand, failed build, reuse, Stop and switch passed");
@@ -112,9 +113,9 @@ try {
   await play();
   await page.waitForFunction(() => runs.length === 5);
   await play();
-  await click(1140, 26);
+  await click(550, 26);
   await run(5, original);
-  await click(128, foreach + 244); // Terminal/hello.x
+  await click(128, foreach + 229); // Terminal/hello.x
   async function reading(n) {
     await page.waitForFunction(i => reads === i, n);
     await page.waitForTimeout(200);
@@ -122,12 +123,12 @@ try {
   await play();
   await reading(1);
   assert.match(await page.evaluate(() => runs[6].text), /Name\? $/);
-  await click(960, 739);
+  await click(960, 782);
   await page.keyboard.type("Ada", {delay:60});
   await page.keyboard.press("Enter", {delay:100});
   await reading(2);
   assert.match(await page.evaluate(() => runs[6].text), /Hello, Ada!\nName\? $/);
-  await click(1195, 739); // Send an empty line.
+  await click(1195, 782); // Send an empty line.
   await page.waitForFunction(() => runs[6].exit === 0);
   assert.match(await page.evaluate(() => runs[6].text), /Goodbye\.\n$/);
   await play();
@@ -135,22 +136,22 @@ try {
   await play(); // Stop while suspended in fd_read.
   await play();
   await reading(4);
-  await click(1249, 739); // EOF
+  await click(1249, 782); // EOF
   await page.waitForFunction(() => runs[8].exit === 0);
   assert.equal(await page.evaluate(() => runs[7].exit), undefined);
   // Force a short read across a UTF-8 code point and check sticky EOF.
   await edit('#include <unistd.h>\nint main(void) { char c; while (read(0, &c, 1) == 1) putchar(c); return read(0, &c, 1); }');
   await play();
   await reading(5);
-  await click(960, 739);
+  await click(960, 782);
   await page.keyboard.type("caf", {delay:60});
   // The canvas listens for keypress. insertText only edits DOM fields.
   await page.locator("#canvas").dispatchEvent("keypress", {
     key:"\u00e9", charCode:233, which:233, bubbles:true
   });
-  await click(1195, 739);
+  await click(1195, 782);
   await reading(6);
-  await click(1249, 739);
+  await click(1249, 782);
   await page.waitForFunction(() => runs[9].exit !== undefined);
   assert.deepEqual(await page.evaluate(() => runs[9]), {text:"caf\u00e9\n", exit:0});
   console.log("Interactive stdin, empty line, Stop, rerun, short reads and EOF passed");

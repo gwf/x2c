@@ -5,7 +5,7 @@ import "x2cui" with App, Offscreen, TextField, Ui;
 typedef struct Document {
   String path, name, original;
   TextField source;
-  bool opened, changed;
+  bool shown, changed;
 } Document;
 
 static Document samples[] = {
@@ -19,7 +19,11 @@ enum { CONSOLE_COUNT = sizeof samples / sizeof samples[0] };
 static Document *docs;
 static int count, graphics_start;
 static bool live, expanded, waiting;
-static TextField input;
+static TextField input, filter;
+static Array visits = [];
+static int visit;
+static bool reveal, toggle_sidebar, hide_output;
+static String timing = "";
 static int selected, line, column, problem, problem_column;
 static bool edited_since_run;
 static bool explorer = true, panel = true, busy, jump;
@@ -42,7 +46,11 @@ static void choose(int index) {
   if (selected == index) return;
   stop();
   selected = index;
-  docs[index].opened = true;
+  if (!docs[index].shown) {
+    filter.set("");
+    for (int i = 0; i < count; i++) docs[i].shown = true;
+  }
+  reveal = true;
   cui_terminal_clear(&output);
   cui_terminal_clear(&logbook);
   status = "Ready";
@@ -59,6 +67,8 @@ static void play(void) {
   busy = true;
   edited_since_run = false;
   problem = 0;
+  hide_output = false;
+  timing = "";
   status = "Building";
   cui_terminal_clear(&logbook);
   logbook.printf("Run %s\n", d.path);
@@ -90,6 +100,10 @@ static void receive(void) {
     }
     logbook.printf("%s\n", message);
     switch (event) {
+      case STAGE:
+        if (!strncmp(message, "Built in ", 9) || !strcmp(message, "Reused executable"))
+          timing = String.new(message);
+        break;
       case LAUNCH:
         cui_terminal_clear(&output);
         status = "Running";
@@ -117,39 +131,118 @@ static void receive(void) {
   }
 }
 
-static void files(Ui ui, int first, int end) {
-  for (int i = first; i < end; i++) {
+static void navigate(Ui ui) {
+  if (ui.icon_button(panel_left, size: sm, variant: ghost,
+                     tooltip: explorer ? "Hide sidebar" : "Show sidebar"))
+    toggle_sidebar = true;
+  bool back = visit > 0, forward = visit + 1 < visits.len();
+  if (ui.icon_button(arrow_left, size: sm, variant: ghost, disabled: !back,
+                     tooltip: back ? docs[(int)visits[visit - 1]].name : "Back"))
+    choose(visits[--visit]);
+  if (ui.icon_button(arrow_right, size: sm, variant: ghost, disabled: !forward,
+                     tooltip: forward ? docs[(int)visits[visit + 1]].name : "Forward"))
+    choose(visits[++visit]);
+}
+
+static void open_file(int index) {
+  if (index == selected) return;
+  visits.resize(++visit);
+  visits.push(index);
+  choose(index);
+}
+
+typedef struct Group {
+  String title;
+  int first, end;
+  bool open;
+} Group;
+
+static void files(Ui ui, Group group) {
+  for (int i = group.first; i < group.end; i++) {
+    if (!docs[i].shown) continue;
     ui.tree (docs[i].name, NULL, leaf: true, selected: selected == i, icon: code) {}
-    if (ui.tree_clicked()) choose(i);
+    if (ui.tree_clicked()) open_file(i);
   }
 }
 
-static void sidebar(Ui ui) {
-  static bool basics = true, power = true, magic = true;
-  static bool terminal = true, nature = true, graphics = true;
-  ui.column (width: 190, height: fill, bg: surface, pad: 12, gap: 6) {
-    ui.text("EXPLORER", size: 11, color: text_secondary);
-    ui.scroll (id: "projects", height: fill, width: fill, gap: 6) {
-      if (graphics_start > CONSOLE_COUNT)
-        ui.tree ("Beauty of Nature", nature) files(ui, CONSOLE_COUNT, graphics_start);
-      ui.tree ("Basics", basics) files(ui, 0, 1);
-      ui.tree ("Power", power) files(ui, 1, 3);
-      ui.tree ("Magic", magic) files(ui, 3, 4);
-      ui.tree ("Terminal", terminal) files(ui, 4, CONSOLE_COUNT);
-      if (count > graphics_start)
-        ui.tree ("Graphics", graphics) files(ui, graphics_start, count);
+static void sidebar(Ui ui, float width) {
+  ui.column (width: width, height: fill, bg: surface) {
+    int action;
+    bool clear = ui.focused_id() == ui.make_id("filter") && ui.key_pressed(CUI_KEY_ESCAPE);
+    ui.row (width: fill, height: 52, pad_x: 6, gap: 2, align: center, bg: surface_muted) {
+      navigate(ui);
+      action = ui.input("filter", filter, placeholder: "Filter", size: sm,
+                        icon: search, width: fill);
     }
+    if (clear) {
+      filter.set("");
+      action |= CUI_CHANGED;
+    }
+    if (action & CUI_CHANGED) {
+      String needle = filter.text().lower();
+      for (int i = 0; i < count; i++)
+        docs[i].shown = filter.empty() || docs[i].name.lower().contains(needle);
+      ui.scroll_to("projects", 0);
+    }
+    static bool folded[6];
+    Group groups[] = {
+      {"Beauty of Nature", CONSOLE_COUNT, graphics_start},
+      {"Basics", 0, 1}, {"Power", 1, 3}, {"Magic", 3, 4},
+      {"Terminal", 4, CONSOLE_COUNT}, {"Graphics", graphics_start, count}
+    };
+    ui.scroll (id: "projects", height: fill, width: fill, gap: 3, pad: 7) {
+      bool found = false;
+      for (int i = 0; i < 6; i++) {
+        Group group = groups[i];
+        int first = group.first;
+        while (first < group.end && !docs[first].shown) first++;
+        if (first == group.end) continue;
+        if (!found && (action & CUI_SUBMITTED)) open_file(first);
+        found = true;
+        if (reveal && selected >= group.first && selected < group.end)
+          folded[i] = false;
+        group.open = !folded[i] || !filter.empty();
+        ui.tree (group.title, group.open) files(ui, group);
+        if (filter.empty()) folded[i] = !group.open;
+      }
+      if (!found) ui.text("No matching files", size: 13, color: text_secondary);
+    }
+    reveal = false;
+    if (ide_available()) ui.box (height: 36) {}
   }
+}
+
+static bool run;
+static void execution(Ui ui) {
+  bool stop_app = busy || (live && !edited_since_run);
+  if (ui.button(stop_app ? "Stop" : edited_since_run ? "Run changes" : "Run",
+                variant: stop_app ? CUI_BUTTON_SECONDARY : CUI_BUTTON_PRIMARY,
+                disabled: !ide_available(), icon: stop_app ? CUI_ICON_SQUARE : CUI_ICON_PLAY))
+    run = true;
 }
 
 static void edit(Ui ui) {
-  ui.column (width: fill, height: fill, gap: 4) {
-    ui.row (gap: 2, wrap: true, align: center, width: fill) {
-      for (int i = 0; i < count; i++) if (docs[i].opened) ui.id (i) {
-        if (ui.button(docs[i].name, size: sm, variant: i == selected ?
-                      CUI_BUTTON_SECONDARY : CUI_BUTTON_GHOST)) choose(i);
-        if (docs[i].changed) ui.text("*", color: accent);
+  ui.column (width: fill, height: fill) {
+    ui.row (width: fill, height: 52, pad_x: 6, gap: 6, align: center, bg: surface_muted) {
+      if (!explorer) {
+        ui.row (gap: 2, align: center) navigate(ui);
+        ui.text("|", color: text_secondary);
       }
+      Document d = docs[selected];
+      ui.icon(code, 16, accent);
+      ui.box (width: fill) ui.text(d.name, font: medium, nowrap: true);
+      if (d.changed && ui.icon_button(rotate_ccw, size: sm, variant: ghost,
+                                     tooltip: "Restore original")) {
+        d.source.set(d.original);
+        docs[selected].changed = false;
+        edited_since_run = live && status != "Failed";
+        problem = 0;
+      }
+      if (ui.viewport_size().x > 700)
+        ui.text(%"Ln $line, Col $column", size: 13, color: text_secondary);
+      if (hide_output && ui.icon_button(chevron_left, size: sm, variant: ghost,
+                                       tooltip: "Show output")) hide_output = false;
+      execution(ui);
     }
     Document d = docs[selected];
     if (jump) {
@@ -162,7 +255,7 @@ static void edit(Ui ui) {
     column = result.column;
     if (result.changed) {
       edited_since_run = true;
-      docs[selected].changed = true;
+      docs[selected].changed = strcmp(d.source.buffer, d.original) != 0;
       problem = 0;
     }
     if (result.refused) status = "Edit exceeds file capacity";
@@ -170,23 +263,34 @@ static void edit(Ui ui) {
 }
 
 static void build_panel(Ui ui) {
-  ui.column (width: fill, height: fill, gap: 4) {
-    ui.row (align: center, gap: 12) {
-      ui.text("BUILD", size: 11, color: text_secondary);
-      if (problem && ui.button(%"Go to line $problem", size: sm))
-        jump = true;
-    }
-    ui.terminal("build", logbook, height: -1, size: 13, no_input: true);
+  ui.row (width: fill, height: 46, pad_x: 6, gap: 10, align: center, bg: surface_muted) {
+    if (ui.button("Build", size: sm, variant: ghost,
+                  icon: panel ? CUI_ICON_CHEVRON_DOWN : CUI_ICON_CHEVRON_RIGHT))
+      panel = !panel;
+    if ((status == "Running" || status == "Finished") && timing != "")
+      ui.text(timing, size: 13, color: text_secondary);
+    ui.text(status, size: 13, color: text_secondary);
+    if (problem && ui.button(%"Go to line $problem", size: sm)) jump = true;
   }
+  if (panel) ui.terminal("build", logbook, height: -1, size: 13, no_input: true);
+}
+
+static void output_toggle(Ui ui) {
+  if (!expanded && ui.icon_button(chevron_right, size: sm, variant: ghost,
+                                  tooltip: "Hide output")) hide_output = true;
 }
 
 static void result_pane(Ui ui) {
-  ui.column (width: fill, height: fill, gap: 8) {
+  ui.column (width: fill, height: fill) {
     if (live) {
       bool footer = docs[selected].path == "examples/cbn/hp.x";
-      ui.row (width: fill, align: center) {
-        ui.box (width: fill) ui.text("OUTPUT", size: 11, color: text_secondary);
-        if (ui.button("Install", size: sm)) ide_host();
+      ui.row (width: fill, align: center, height: 52, pad_x: 12, gap: 10, bg: surface_muted) {
+        output_toggle(ui);
+        ui.text(footer ? "Hodgepodge" : docs[selected].name, font: medium);
+        ui.box (width: fill) ui.text(edited_since_run || busy || status == "Failed" ?
+            "Previous build" : "Running", size: 13, color: text_secondary);
+        if (expanded) execution(ui);
+        if (ui.button("Install", icon: download, variant: primary)) ide_host();
         if (!footer && ui.button(expanded ? "Split" : "Expand", size: sm, variant: ghost))
           expanded = !expanded;
       }
@@ -197,7 +301,10 @@ static void result_pane(Ui ui) {
         ide_place(r.x / view.x, r.y / view.y, r.w / view.x, r.h / view.y,
                   footer ? expanded : -1);
     } else {
-      ui.text("OUTPUT", size: 11, color: text_secondary);
+      ui.row (width: fill, height: 52, align: center, pad_x: 12, gap: 10, bg: surface_muted) {
+        output_toggle(ui);
+        ui.text("Output", font: medium);
+      }
       ui.terminal("output", output, height: -1, size: 15, no_input: true);
       if (waiting) ui.row (width: fill, gap: 4) {
         int typed = ui.input("stdin", input, placeholder: "Enter a line", width: fill);
@@ -215,56 +322,147 @@ static void result_pane(Ui ui) {
   }
 }
 
+// A dedicated strip keeps the hit area outside both the editor and the live iframe.
+typedef struct Divider {
+  bool horizontal;
+  cui_id id;
+} Divider;
+
+static void paint_divider(Ui ui, cui_rect area, void *user) {
+  Divider *bar = user;
+  float x = area.x + area.w / 2, y = area.y + area.h / 2;
+  cui_rect line = bar.horizontal ? (cui_rect){area.x, y, area.w, 1}
+                                 : (cui_rect){x, area.y, 1, area.h};
+  cui_rect grip = bar.horizontal ? (cui_rect){x - 18, y - 2, 36, 4}
+                                 : (cui_rect){x - 2, y - 18, 4, 36};
+  ui.draw_rect(line, (cui_corners){0}, ui.color_of(border));
+  cui_vec2 mouse = ui.mouse_pos();
+  bool hot = ui.focused_id() == bar.id || (mouse.x >= area.x && mouse.x < area.x + area.w &&
+             mouse.y >= area.y && mouse.y < area.y + area.h);
+  ui.draw_rect(grip, (cui_corners){2,2,2,2},
+               ui.color_of(hot ? CUI_COLOR_ACCENT : CUI_COLOR_TEXT_MUTED));
+}
+
+static float divider(Ui ui, String name, bool horizontal, float reset) {
+  static cui_id dragging, clicked;
+  static double when;
+  static float last;
+  cui_id id = ui.make_id(name);
+  Divider bar = {horizontal, id};
+  cui_canvas_result hit = ui.canvas_input(name,
+    horizontal ? CUI_FILL : CUI_PX(8), horizontal ? CUI_PX(8) : CUI_FILL,
+    paint_divider, &bar, sizeof bar);
+  float pos = horizontal ? ui.mouse_pos().y : ui.mouse_pos().x;
+  if (hit.pressed && ui.mouse_clicked(CUI_MOUSE_LEFT)) {
+    dragging = id;
+    last = pos;
+  }
+
+  if (hit.clicked) {
+    if (clicked == id && ui.time() - when < .35) {
+      clicked = dragging = 0;
+      ui.request_redraw();
+      return reset;
+    }
+    clicked = id;
+    when = ui.time();
+  }
+  if (hit.hovered || dragging == id)
+    ui.set_cursor(horizontal ? CUI_CURSOR_RESIZE_NS : CUI_CURSOR_RESIZE_EW);
+  if (dragging == id) {
+    if (!ui.mouse_down(CUI_MOUSE_LEFT)) dragging = 0;
+    float delta = pos - last;
+    last = pos;
+    if (delta) ui.request_redraw();
+    return delta;
+  }
+  if (ui.component_has_input(id)) {
+    if (ui.key_pressed(CUI_KEY_HOME)) return reset;
+    if (ui.key_pressed(horizontal ? CUI_KEY_UP : CUI_KEY_LEFT)) return -10;
+    if (ui.key_pressed(horizontal ? CUI_KEY_DOWN : CUI_KEY_RIGHT)) return 10;
+  }
+  return 0;
+}
+
+enum { SIDEBAR = 202, OUTPUT_WIDTH = 538, OUTPUT_HEIGHT = 360, LOG_HEIGHT = 164 };
+static float sidebar_width = SIDEBAR, app_width = OUTPUT_WIDTH;
+static float app_height = OUTPUT_HEIGHT, log_height = LOG_HEIGHT;
+
+static void source_pane(Ui ui, float height) {
+  float size = panel ? fminf(log_height, height * .55f) : 46;
+  ui.column (width: fill, height: fill) {
+    edit(ui);
+    if (panel) {
+      float delta = divider(ui, "build-size", true, size - LOG_HEIGHT);
+      if (delta) log_height = fmaxf(96, fminf(size - delta, height * .55f));
+    }
+    ui.column (width: fill, height: size) build_panel(ui);
+  }
+}
+
 static void draw(Ui ui) {
-  static float horizontal = 0.63f, vertical = 0.74f;
+  static bool classic = true;
+  static bool first = true;
+  if (first) {
+    explorer = ui.viewport_size().x >= 680;
+    first = false;
+  }
   receive();
-  bool run = ide_available() && ui.shortcut(CUI_MOD_PRIMARY, CUI_KEY_ENTER);
-  bool narrow = ui.viewport_size().x < 940;
-  ui.column (width: fill, height: fill, bg: background, gap: 6, pad: 8) {
-    ui.row (width: fill, align: center, gap: 12) {
-      ui.text("x2c", size: 20, font: medium, color: accent);
-      ui.text("Playground", font: medium);
-      ui.box (width: fill) ui.text(docs[selected].path, color: text_muted);
-      if (ui.button("Restore", icon: rotate_ccw, variant: ghost, size: sm)) {
-        docs[selected].source.set(docs[selected].original);
-        docs[selected].changed = false;
-        edited_since_run = true;
-        problem = 0;
-      }
-      if (live && !busy && ui.button("Stop", icon: square, variant: ghost)) stop();
-      if (ui.button(busy ? "Stop" : "Run", variant: primary,
-                    disabled: !ide_available(),
-                    icon: busy ? CUI_ICON_SQUARE : CUI_ICON_PLAY)) run = true;
-    }
+  run = ide_available() && ui.shortcut(CUI_MOD_PRIMARY, CUI_KEY_ENTER);
+  cui_vec2 view = ui.viewport_size();
+  bool narrow = view.x < 940;
+  if (ui.shortcut(CUI_MOD_PRIMARY | CUI_MOD_SHIFT, CUI_KEY_0)) {
+    sidebar_width = SIDEBAR;
+    app_width = OUTPUT_WIDTH;
+    app_height = OUTPUT_HEIGHT;
+    log_height = LOG_HEIGHT;
+    explorer = panel = true;
+    hide_output = false;
+  }
+  bool show = explorer && !expanded;
+  if (classic != show) {
+    classic = show;
+    ide_sidebar(show);
+  }
+  float left = show ? fminf(sidebar_width, view.x * .32f) : 0;
+  ui.row (width: fill, height: fill, bg: background) {
     if (expanded) result_pane(ui);
-    else ui.row (width: fill, height: fill, gap: 6) {
-      ui.column (gap: 8, justify: start, height: fill) {
-        if (ui.icon_button(folder, tooltip: "Explorer")) explorer = !explorer;
-        if (ui.icon_button(terminal, tooltip: "Build log")) panel = !panel;
+    else {
+      if (show) {
+        sidebar(ui, left);
+        float delta = divider(ui, "sidebar-size", false, SIDEBAR - left);
+        if (delta) sidebar_width = fmaxf(196, fminf(left + delta, view.x * .32f));
       }
-      if (explorer) sidebar(ui);
-      ui.split ("output-split", horizontal, vertical: narrow, width: fill, height: fill,
-                min_first: 190, min_second: 110) {
-        if (panel) {
-          ui.split ("build-split", vertical, vertical: true, width: fill, height: fill) {
-            edit(ui);
-            ui.split_next();
-            build_panel(ui);
-          }
-        } else edit(ui);
-        ui.split_next();
-        result_pane(ui);
+      if (hide_output) {
+        source_pane(ui, view.y);
+        if (live) ide_place(0, 0, 0, 0, -1);
+      } else if (narrow) {
+        float size = fminf(app_height, view.y * .5f);
+        ui.column (width: fill, height: fill) {
+          source_pane(ui, view.y - size - 8);
+          float delta = divider(ui, "stack-size", true, size - OUTPUT_HEIGHT);
+          if (delta) app_height = fmaxf(110, fminf(size - delta, view.y * .5f));
+          ui.column (height: size, width: fill) result_pane(ui);
+        }
+      } else {
+        float maximum = view.x - left - 456;
+        float size = fminf(app_width, maximum);
+        source_pane(ui, view.y);
+        float delta = divider(ui, "output-size", false, size - OUTPUT_WIDTH);
+        if (delta) app_width = fmaxf(360, fminf(size - delta, maximum));
+        ui.column (width: size, height: fill) result_pane(ui);
       }
-    }
-    ui.row (width: fill, bg: accent_subtle, pad: 5, gap: 16) {
-      ui.box (width: fill)
-        ui.text(edited_since_run && (status == "Finished" || status == "Running") ?
-                "Edited since last run" : status, size: 12);
-      ui.textf("Ln %d, Col %d", line, column);
-      ui.text("x2c");
     }
   }
-  if (run) play();
+  if (toggle_sidebar) {
+    explorer = !explorer;
+    toggle_sidebar = false;
+    ui.request_redraw();
+  }
+  if (run) {
+    if (live && !edited_since_run) stop();
+    else play();
+  }
   if (busy || jump) ui.request_redraw();
   else if (live) ui.request_wakeup(0.1f);
 }
@@ -279,7 +477,7 @@ int main(int argc, char **argv) {
   }
   for (int i = CONSOLE_COUNT, arg = 1; i < count; i++) {
     docs[i].path = argv[arg++];
-    docs[i].name = strrchr(docs[i].path, '/') + 1;
+    docs[i].name = String.new(strrchr(docs[i].path, '/') + 1);
     docs[i].original = argv[arg++];
   }
   for (int i = 0; i < count; i++)
@@ -288,7 +486,9 @@ int main(int argc, char **argv) {
   while (graphics_start < count && docs[graphics_start].path.startswith("examples/cbn/"))
     graphics_start++;
   if (graphics_start > CONSOLE_COUNT) selected = CONSOLE_COUNT;
-  docs[selected].opened = true;
+  visits.push(selected);
+  filter = TextField.of("", 128);
+  for (int i = 0; i < count; i++) docs[i].shown = true;
   input = TextField.of("", 4096);
   cui_terminal_init(&logbook, history, sizeof history, entries, 512);
   cui_terminal_init(&output, transcript, sizeof transcript, rows, 8192);

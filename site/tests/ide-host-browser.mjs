@@ -15,7 +15,7 @@ try {
     await editor.waitForTimeout(250);
   }
   async function host() {
-    await click(1240, 65);
+    await click(1220, 26);
     await editor.locator("#qr svg").waitFor();
     const link = new URL(await editor.locator("#open-app").getAttribute("href"));
     assert.equal(link.origin, new URL(editor.url()).origin);
@@ -81,7 +81,7 @@ try {
     assert.equal(hash, createHash("sha256").update(bytes).digest("base64"));
     await page.frameLocator("iframe").locator("canvas").waitFor();
   }
-  await click(1235, 26);
+  await click(690, 26);
   const canvas = editor.frameLocator("iframe").locator("canvas");
   await canvas.waitFor();
   const original = await host();
@@ -94,7 +94,7 @@ try {
   await editor.keyboard.press("Control+a", {delay:100});
   await editor.keyboard.type('import "x2cui" with App, Ui;\nint main(void) { App app = auto App.open(title: "Edited", width: 360, height: 240); while (app.frame()) { Ui ui = app.ui(); ui.heading("My exact build", 2); } return 0; }', {delay:40});
   const first = await editor.locator("iframe").elementHandle();
-  await click(1235, 26);
+  await click(690, 26);
   await first.waitForElementState("hidden");
   await canvas.waitFor();
   await click(415, 130);

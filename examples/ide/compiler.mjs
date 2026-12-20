@@ -14,7 +14,11 @@ export function compiler() {
   // Keep the previous app visible until its replacement initializes.
   let frame, pending;
   function place(x, y, width, height, footer) {
-    if (!frame || width <= 0 || height <= 0) return;
+    if (!frame) return;
+    if (width <= 0 || height <= 0) {
+      frame.style.visibility = "hidden";
+      return;
+    }
     if (footer >= 0) {
       if (!frame.showSize) {
         const toggle = () => events.push([TOGGLE_SIZE, ""]);

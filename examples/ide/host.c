@@ -11,6 +11,10 @@ EM_JS(void, ide_place, (float x, float y, float w, float h, int footer), {
 });
 EM_JS(void, ide_host, (void), { Module.ide.hostApp(); });
 EM_JS(void, ide_stop, (void), { Module.ide.stop(); });
+EM_JS(void, ide_sidebar, (int visible), {
+  const classic = document.querySelector('a[href="./classic/"]');
+  if (classic) classic.hidden = !visible;
+});
 EM_JS(int, ide_poll, (char *text, int capacity), {
   const event = Module.ide.events.shift();
   if (!event) return 0;

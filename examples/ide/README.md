@@ -1,7 +1,14 @@
 # x2c Playground
 
-The [workspace](../ide.x) uses x2cui for the explorer, tabs, source editor,
-splitters, build log and output. Each file is a separate program.
+The [workspace](../ide.x) uses x2cui for the sidebar, source editor,
+build log and output. Each file is a separate program. Filter by filename.
+Enter selects the first match. Escape clears Filter. Back and Forward
+revisit files even with the sidebar hidden. Switching files stops execution.
+
+Drag the dividers to resize the panes. Double-click a divider to reset it.
+Select Build to collapse or reopen the log. Hiding Output keeps the app
+running. Run reveals Output again.
+
 Select a file and press Run. Run again without editing to reuse its module.
 Stop cancels a build or terminates execution. Restore replaces the selected
 draft with its original source. Drafts survive switching files until reload.
@@ -35,7 +42,7 @@ explorer opens the console examples.
 
 Use **Expand** to give the running program the workspace. **Split** restores
 the source pane without restarting the program. Editing and failed builds
-leave the current app running. **Run** launches a fresh instance after a
+leave the current app running. **Run changes** launches a fresh instance after a
 successful build. **Stop** or selecting another file closes the app.
 Graphical programs write their text output to the build log.
 

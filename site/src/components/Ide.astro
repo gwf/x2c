@@ -45,7 +45,10 @@ const graphics = [...cbnPrograms, ...uiPrograms];
         const {default:start} = await import(asset("ide.js"));
         const {compiler} = await import(asset("compiler.mjs"));
         canvas.focus();
-        canvas.onpointerdown = () => canvas.focus();
+        canvas.onpointerdown = event => {
+          canvas.focus();
+          canvas.setPointerCapture(event.pointerId);
+        };
         await start({
           locateFile:asset,
           canvas, arguments:JSON.parse(canvas.dataset.programs), ide:compiler(),
@@ -62,7 +65,7 @@ const graphics = [...cbnPrograms, ...uiPrograms];
   :global(body) { margin: 0; background: #17181c; color: white; overflow: hidden }
   canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; outline: none }
   #notice { position: fixed; inset: 2rem; pointer-events: none }
-  a[href="./classic/"] { position: fixed; bottom: 13px; left: 42%; color: #b6cff2; font: 12px system-ui }
+  a[href="./classic/"] { position: fixed; bottom: 13px; left: 16px; color: #b6cff2; font: 12px system-ui }
   dialog { width:min(25rem,85vw); border:1px solid #43454c; border-radius:14px; padding:20px;
     color:white; background:#202126; font:15px/1.45 system-ui; }
   dialog::backdrop {background:#000a}
