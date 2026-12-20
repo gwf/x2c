@@ -10,6 +10,15 @@ class AppCrash struct {
   struct crash_job *job;
 } *;
 
+/** Call on the main thread before any test or window setup. */
+void AppCrash.mark_test(bool fixture) {
+  const char *test = getenv("X2C_APP_TEST");
+  if (fixture || getenv("CUI_SCREENSHOT") || (test && !strcmp(test, "1"))) {
+    int status = app_crash_mark_test();
+    if (status) raise %(io-fail (operation "AppCrash.mark_test") (errno $(status)));
+  }
+}
+
 /** Looks for the most recent unacknowledged incident without reading OS reports
     on the window thread. An unavailable collector or store produces no notice. */
 AppCrash AppCrash.new(String id, String executable) {

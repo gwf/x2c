@@ -13,7 +13,7 @@
 #include <unistd.h>
 
 struct apport_report {
-    int crash, path_matches, wrong_package, signal;
+    int crash, path_matches, wrong_package, signal, test_run;
     unsigned pid;
     char version[128], architecture[32], date[32], stack[1024];
 };
@@ -81,7 +81,12 @@ static int read_fields(FILE *stream, const char *path, const char *slug, struct 
         line[length - 1] = '\0';
         if (line[0] == ' ') {
             if (section == FRAMES) read_frame(r, line + 1);
-            if (section == STATUS) sscanf(line + 1, "Pid: %u", &r->pid);
+            if (section == STATUS) {
+                sscanf(line + 1, "Pid: %u", &r->pid);
+                if (!strncmp(line + 1, "Name:", 5) &&
+                    !strcmp(line + 6 + strspn(line + 6, " \t"), X2C_TEST_THREAD))
+                    r->test_run = 1;
+            }
             continue;
         }
         section = NONE;
@@ -122,7 +127,7 @@ int app_crash_read(const char *id, const char *executable, const char *seen,
     struct apport_report report = {0};
     int ok = read_fields(stream, path, executable, &report);
     fclose(stream);
-    if (!ok || !report.crash || !report.path_matches || !*report.date ||
+    if (!ok || report.test_run || !report.crash || !report.path_matches || !*report.date ||
         report.wrong_package || report.signal <= 0 || report.signal >= NSIG) return 0;
     int n = snprintf(result->key, sizeof result->key, "%s/%010u", report.date, report.pid);
     if (n < 0 || (size_t)n >= sizeof result->key || strcmp(result->key, seen) <= 0) return 0;

@@ -71,3 +71,17 @@ Use [x2c-app-package symbols](../../tools/app-package/README.md#keep-private-deb
 to keep release binaries and symbols together. The macOS reader fixture is
 `python3 tests/test_report_macos.py`. With Playwright available, run
 `node tests/browser.cjs` for the Chrome trap, clipboard and support-link checks.
+
+## Automated runs
+
+Call `AppCrash.mark_test(fixture)` on the main thread before test setup or
+window creation. Pass true for a dedicated test mode. The method also
+recognizes CUI_SCREENSHOT and X2C_APP_TEST=1. Set the latter only on a test
+process when automating an ordinary launch.
+
+The OS still records failures. The reader skips reports containing the
+reserved main thread name `x2c-test-run` (macOS thread names or Apport
+ProcStatus). This works even when another thread faults. Skipping a report
+does not acknowledge any incident. Reports without a marker stay eligible
+under the usual identity checks. On macOS the reader also recognizes the
+older MDEdit window check by its executable's md_native_check frame.

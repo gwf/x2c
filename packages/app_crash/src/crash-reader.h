@@ -1,5 +1,8 @@
 #pragma once
 
+// Fits the Linux task name including its terminating NUL.
+#define X2C_TEST_THREAD "x2c-test-run"
+
 // A single OS incident. Only the opaque key is persisted. Date and version
 // identify the crashed build in the local banner, separate from the preview.
 struct crash_report {
