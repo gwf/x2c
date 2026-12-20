@@ -1,19 +1,16 @@
-# Live examples from The Computational Beauty of Nature
+# IDE for The Computational Beauty of Nature
 
-> Status: IDE proof of concept, planning only. Gary selected the tab-free
-> workspace, explicit Run, full mobile development and generated output.
-> This scope supersedes earlier proposals for durable project management.
-> The staging review used site revision 7432b4b44e70. Recheck the affected
-> paths against dev before implementing. The app session owns its separate
-> Hodgepodge reference work.
+> Status: Private browser review on codex/try-workspace-pass1. The compact
+> workspace is implemented. Pass 1 verification and Pass 2 execution work
+> are in progress. No publication or landing-page work is planned here.
+> The review record below supersedes the original staging proposals.
 
 ## Outcome
 
-A landing-page visitor can choose a Nature example, read its source, press
-Run, inspect generated C and change a value. In Hodgepodge, try changing
-ILL from 99 to 9. Run again, compare the animation, recover from an error
-and try the existing Install action. Support the full loop on phones,
-tablets and desktops.
+Choose an example, run it explicitly, experiment with the source and recover
+from mistakes without losing the running simulation. Install must identify
+the actual running build. Preserve the full workflow on phones and tablets.
+Generated C and header inspection follow in Pass 4.
 
 Focus this work on the 39 Nature examples. Preserve existing Classic links,
 other examples, console input, native preview and builds without the optional
@@ -61,27 +58,47 @@ and output was about 410 pixels wide. At 390 x 844 the editor had about
 | A. Applications and common app capabilities | Guest controls, simulation behavior, responsive guest layouts and authoring accurate experiments | No manipulation of IDE panes, draft storage or compiler workers |
 | C. Compiler | Reproduction and correction of an unlocated internal failure | Independent of UI recovery and diagnostic display |
 
-Coordinate with the Hodgepodge reference before editing the workspace.
-At review time, codex/hp-reference commit 242a4ed8d changes ide.x, host
-bindings, the compiler adapter and browser checks. It adds TOGGLE_SIZE
-and a footer control for hp.x only. Check its reviewed successor before
-integration. Preserve the host fallback for other apps until each supplies
-its own control. Exercise the combined workspace with Hodgepodge and a
-second example before extending the design.
+### Delivery sequence
 
-Implement in coherent slices after authorization. The IDs below describe
-dependencies and ownership, not a mandatory PR sequence.
+1. **Pass 1, workspace (I5, I7a, D10 and part of I4).** Keep the compact
+   design approved in browser review. One active file, sidebar history
+   and filter, three dividers, collapsible Build and Output, 36 px toolbar,
+   code icon and borderless minus/value/plus ghost buttons. Cursor position
+   belongs on the right of the 28 px Build status bar. Phones retain the
+   compact Code / Output / Build switcher. Check navigation, filter focus,
+   dividers, rotation, app focus and error recovery. Treat physical keyboard
+   and device checks separately from headless viewport tests.
+2. **Pass 2, execution (I1-I3 and the IDE side of I8).** Distinguish the
+   draft, submitted source and displayed program. Keep a live guest and
+   its Install target through failure or cancellation. Only Stop, switching
+   files or guest exit ends it without a successful replacement. Test
+   cancellation during translation and guest startup, retry, undo, edits in
+   flight, terminal input and the old frame closing. Keep the current
+   transfer mechanism. Diagnostics, the CUI log and Problems shipped early
+   on the private branch. Additional editor affordances belong to Pass 4.
+3. **Pass 3, latency (I4).** Measure cold, changed and unchanged runs.
+   Evaluate compiler preparation without translating or running implicitly.
+4. **Pass 4, editing (I7 and I10).** Inspect generated C and headers,
+   navigate diagnostics, improve Find and keyboard editing. Route only
+   reproduced shared issues to U1-U3. C1 remains independent.
+5. **Install experience last.** The separate install session owns the
+   dialog, transfer instructions, setup, player and standard wrapper UX
+   after the IDE and app work settle. Preserve the host-app event and
+   running program identity for that handoff. I6 and landing-page work
+   are outside this sequence.
 
-1. **Repair the workspace first.** Deliver I5 and I7a together with the
-   execution control in I4. Establish the pane proportions, three dividers,
-   sidebar toggle, history and filter. Apply D10 on every file switch.
-2. **Trust the result.** Implement D1 cancellation, I2 error recovery,
-   I3 session edits and the I8 mismatch warning. Isolate C1 independently.
-3. **First visit.** Connect the landing page to I6 and A1-A2. Compare
-   warm-up options in I4. Keep explicit Run in every case.
-4. **Editing everywhere.** Apply I5 to narrow windows and touch input.
-   Use I7 and I10 for source navigation and generated views. Add U1-U3
-   work only for reproduced gaps in the example workflow.
+### Integration record
+
+- The private workspace through 27906eee1 includes the toolbar, compact
+  phone switcher, editor, session drafts, history and Build panel.
+- Integrated the app session through 677cbc3, including 678c39f72. Its
+  shared chrome and SDK support cover all 39 CBN examples. The guest owns
+  its bottom-right Expand/Restore action. The IDE owns layout, zero-size
+  hiding and frame identity. Preserve the F6, Tab and Escape handoff.
+  The app session retains guest and SDK ownership.
+- The original staging observations below describe the starting point.
+  Review the combined IDE on its own local port with matching source,
+  compiler SDK and player assets. Do not replace the app session's preview.
 
 ## Approved workspace decisions
 
@@ -199,7 +216,7 @@ focus restoration and costs across applications. Keep Classic reachable.
 Do not promise accessibility from a canvas label or duplicate editable
 document state in the browser. Update the book for approved public changes.
 
-## I. IDE and site work
+## I. IDE work
 
 Primary sources are [ide.x](../examples/ide.x), [host.c](../examples/ide/host.c),
 [host.h](../examples/ide/host.h), [compiler.mjs](../examples/ide/compiler.mjs)
@@ -322,20 +339,20 @@ the x2c Explorer label, collapse chevron, activity rail, global toolbar,
 global footer and generic overflow button. Align each heading with its pane.
 
 ```text
-[Sidebar] <- -> [Filter] | <> hp.x        Ln 7 Col 33  Stop | Hodgepodge  Install
+[Sidebar] <- -> [Filter] | <> hp.x        - 15 +       Stop | Hodgepodge  Install
 -------------------------+----------------------------------+---------------------
  CBN                     |  1  // Hodgepodge machine        | [guest controls]
    hp.x                  |  2                               |
    lorenz.x              |  3  import "x2cui" with App, Ui;| [live application]
    mandel.x              |----------------------------------|
-                         | v Build    Built in 1.44 s       |
+                         | v Build    Built in 1.44 s   Ln 7, Col 33 |
                          |   Translating ...                | [palette]   [Expand]
 ```
 
 With the sidebar hidden, the first three controls stay in place.
 
 ```text
-[Sidebar] <- -> | <> hp.x                  Ln 7 Col 33  Stop | Hodgepodge  Install
+[Sidebar] <- -> | <> hp.x                  - 15 +       Stop | Hodgepodge  Install
 ------------------------------------------------------------+---------------------
   1  // Hodgepodge machine                                  | [guest controls]
 ```
@@ -370,18 +387,12 @@ With the sidebar hidden, the first three controls stay in place.
    Provide a visible way back and restore the last width on Run. Hiding
    a live preview must never be interpreted as Stop.
 
-**Proportions.** At 1366 x 768 use 202 pixels for the sidebar, 610 for
-code, 538 for output and two 8-pixel resize regions. With the sidebar
-collapsed, code and Build each span 820 pixels.
-A 52-pixel editor heading and 46-pixel collapsed Build heading leave
-670 pixels before padding. At the observed 24-pixel pitch aim for 27
-full lines compared with 19 today. A 164-pixel open Build panel and
-8-pixel divider leave 544 pixels before padding, enough for
-about 21 lines. Compare actual visible lines, readable columns and app
-controls with hp.x, mandel.x and a long Nature example.
-Do not shrink the font to reach the target. Use available space on wider
-displays. Keep user sizing ahead of defaults. Avoid auto-shifting the
-divider between idle, compiling and live states.
+**Reviewed proportions.** At 1366 x 768 the default sidebar is 202 px,
+the editor column is 620 px and Output is 542 px. Two 1 px dividers
+have wider hit regions. The guest has a 4 px inset beside its divider,
+leaving 538 px. Build defaults to 164 px. The editor font starts at
+15 px. Preserve the user's sizes across layout changes. Keep the
+controls compact without changing toolkit-wide theme defaults.
 
 **Divider evidence.** Explorer uses a fixed 190-pixel sidebar. The other
 two boundaries already use Ui.split. Dragging at x=243 did not resize
@@ -431,14 +442,14 @@ diagnostic on failure. Preserve focus, selection and app state on rotation.
 Check the complete edit, run, inspect, break, fix and rerun loop on hardware.
 
 Reposition the same iframe. Hide it explicitly when its pane is absent.
-Current place ignores zero-sized rectangles. A hidden guest must not
+The IDE hides zero-sized rectangles. A hidden guest must not
 cover Code or intercept keys. Return focus to the invoking control when
 closing a drawer or menu. Verify both directions with paused and moving
 apps in A2. Compare 1366 x 768, 1400 x 900, tablet, 390 x 844 and narrower
 widths. Evaluate a touch punctuation row only after keyboard testing.
 Defer extra presets and phone simulation until the three dividers work.
 
-### I6. Landing page and Nature examples
+### I6. Landing page and Nature examples (inactive)
 
 1. Use cbnPrograms from [example-catalog.ts](../site/src/lib/example-catalog.ts)
    and the existing [manifest](../examples/manifest.txt). Maintain the
@@ -536,9 +547,9 @@ Defer extra presets and phone simulation until the three dividers work.
   grammar. Offer a symbol outline only if existing compiler results can
   provide accurate locations without compiling on each edit.
 
-### I8. Installation, player and recovery
+### I8. Installation, player and recovery (separate install session, last)
 
-The IDE session owns both sides of the transfer, including
+The install session owns the transfer experience, including
 [ide-host.mjs](../site/scripts/ide-host.mjs), the [setup page](../examples/ide/app/index.html)
 and [player](../examples/ide/app/player.js). The app session owns the program
 inside the frame. Keep the player independent of the IDE after launch.

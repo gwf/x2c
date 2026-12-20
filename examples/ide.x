@@ -100,7 +100,9 @@ static void diagnostic(void) {
   show_problems = true;
 }
 
-static void receive(void) {
+static void go_to_problem(int index);
+
+static void receive(bool single) {
   int event;
   while ((event = ide_poll(message, sizeof message))) {
     if (event == TOGGLE_SIZE) {
@@ -118,6 +120,8 @@ static void receive(void) {
     }
     if (event == LOCATION) {
       diagnostic();
+      if (single && page == BUILD_VIEW && problems.length)
+        go_to_problem((int)problems.length - 1);
       continue;
     }
     foreach (String row in String.new(message).split("\n")) {
@@ -190,11 +194,12 @@ typedef struct Group {
   bool open;
 } Group;
 
-static void files(Ui ui, Group group) {
+static void files(Ui ui, Group group, cui_rect *row) {
   for (int i = group.first; i < group.end; i++) {
     if (!docs[i].shown) continue;
     ui.tree (docs[i].name, NULL, leaf: true, selected: selected == i, icon: code) {}
     if (ui.tree_clicked()) open_file(i);
+    if (i == selected) *row = ui.last_rect();
   }
 }
 
@@ -229,7 +234,10 @@ static void sidebar(Ui ui, float width) {
       {"Basics", 0, 1}, {"Power", 1, 3}, {"Magic", 3, 4},
       {"Terminal", 4, CONSOLE_COUNT}, {"Graphics", graphics_start, count}
     };
-    ui.scroll (id: "projects", height: fill, width: fill, gap: 3, pad: 7) {
+    static bool position;
+    cui_rect row = {};
+    ui.scroll (id: "projects", height: fill, width: fill, pad: 7)
+    ui.column (id: "file-list", width: fill, gap: 3) {
       bool found = false;
       for (int i = 0; i < 6; i++) {
         Group group = groups[i];
@@ -241,20 +249,30 @@ static void sidebar(Ui ui, float width) {
         if (reveal && selected >= group.first && selected < group.end)
           folded[i] = false;
         group.open = !folded[i] || !filter.empty();
-        ui.tree (group.title, group.open) files(ui, group);
+        ui.tree (group.title, group.open) files(ui, group, &row);
         if (filter.empty()) folded[i] = !group.open;
       }
       if (!found) ui.text("No matching files", size: 13, color: text_secondary);
     }
+    // CUI reports last frame's geometry. Wait for the group to unfold.
+    if (position && row.h > 0) {
+      cui_rect view = ui.get_rect(ui.make_id("projects"));
+      cui_rect list = ui.get_rect(ui.make_id("file-list"));
+      if (row.y < view.y || row.y + row.h > view.y + view.h)
+        ui.scroll_to("projects", row.y - list.y - (view.h - row.h) / 2);
+    }
+    position = reveal || ((action & CUI_CHANGED) && filter.empty());
+    if (position) ui.request_redraw();
     reveal = false;
   }
 }
 
 static bool run;
 static void execution(Ui ui, bool compact) {
+  bool narrow = ui.viewport_size().x < 360;
   if (busy || (live && !edited_since_run)) {
-    if (ui.toolbar_button(square, label: "Stop")) run = true;
-  } else if (ui.toolbar_primary(CUI_ICON_PLAY, label: edited_since_run && !compact ? "Run changes" : "Run",
+    if (ui.toolbar_button(narrow ? NULL : CUI_ICON_SQUARE, label: "Stop")) run = true;
+  } else if (ui.toolbar_primary(narrow ? NULL : CUI_ICON_PLAY, label: edited_since_run && !compact ? "Run changes" : "Run",
                                 disabled: !ide_available())) run = true;
 }
 
@@ -291,7 +309,7 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
     ui.toolbar ("source") {
       if (!sidebar_visible) {
         navigate(ui, false, false);
-        ui.toolbar_separator();
+        if (width >= 360) ui.toolbar_separator();
       }
       ui.icon(code, 16, text_secondary);
       ui.box (width: fill, pad_x: 4, clip: true)
@@ -536,12 +554,12 @@ static void workspace(Ui ui, float width, float height, bool visible, bool stack
 }
 
 static void draw(Ui ui) {
-  receive();
   run = ide_available() && ui.shortcut(CUI_MOD_PRIMARY, CUI_KEY_ENTER);
   cui_vec2 view = ui.viewport_size();
   bool stacked = view.x >= 520 && view.y >= 600 &&
                  (view.x < SOURCE_MIN + OUTPUT_MIN + 1 || (view.x < 960 && view.y > view.x));
   bool single = !stacked && view.x < SOURCE_MIN + OUTPUT_MIN + 1;
+  receive(single);
   float max_left = fminf(view.x * .32f, view.x - SOURCE_MIN - OUTPUT_MIN - 2);
   bool overlay = max_left < SIDEBAR_MIN;
   if (!overlay) drawer = false;
@@ -563,7 +581,15 @@ static void draw(Ui ui) {
         ui.column (width: fill, height: fill) {
           if (page == OUTPUT_VIEW) result_pane(ui, view.x, true, false);
           else if (page == BUILD_VIEW) build_panel(ui, true, false, view.y - 36);
-          else edit(ui, view.x, false, true);
+          else {
+            edit(ui, view.x, false, true);
+            if (problems.length) ui.row (width: fill, height: 28, pad_x: 8, gap: 6,
+                                         align: center, bg: surface_muted) {
+              ui.icon(circle_alert, 14, text_secondary);
+              ui.box (width: fill, clip: true)
+                ui.text(problem_at(0).message, size: 12, nowrap: true);
+            }
+          }
         }
         ui.row (width: fill, height: 36, pad_x: 6, align: center, gap: 4, bg: surface) {
           ui.segmented("page", %("Code" "Output" "Build"), page, size: sm);

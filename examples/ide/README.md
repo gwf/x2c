@@ -17,8 +17,10 @@ running. Run reveals Output again.
 
 On narrow screens the sidebar opens as a file drawer. Portrait tablets
 can stack Output below the editor. On phones, switch between Code, Output
-and Build at the bottom of the screen. Run opens Output on success and
-Build on failure. Short landscape windows start with Build collapsed.
+and Build at the bottom of the screen. Run opens Output on success.
+On phones an error in the current source returns to Code at the reported
+position. Build shows the full diagnostics and generated C errors.
+Short landscape windows start with Build collapsed.
 
 Select a file and press Run. Run again without editing to reuse its module.
 Stop cancels a build or terminates execution. Restore replaces the selected
