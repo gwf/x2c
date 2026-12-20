@@ -110,7 +110,7 @@ try {
     await play();
     await canvas.waitFor();
     assert.equal(await page.evaluate(() => builds.at(-1)), "examples/cbn/lorenz.x");
-    await click(20, 58); // Fold Beauty of Nature before choosing console files.
+    await click(20, 58); // Fold CBN before choosing console files.
     await click(130, foreach); // foreach.x
     await app.waitFor({state:"detached"});
     console.log("Graphical demos, expand, failed build, reuse, Stop and switch passed");

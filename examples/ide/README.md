@@ -32,7 +32,8 @@ an x2c source error. Generated C locations stay in the log.
 ## Graphical examples
 
 With the optional [x2cui SDK](../../wasm/ui/README.md), the explorer opens
-**Beauty of Nature**. The [guide to all 39 programs](../cbn/README.md)
+**The Computational Beauty of Nature** (CBN).
+The [guide to all 39 programs](../cbn/README.md)
 lists controls, model choices and the original C sources. Each example
 is one editable program. Try any of these five first.
 

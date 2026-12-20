@@ -324,7 +324,7 @@ global footer and generic overflow button. Align each heading with its pane.
 ```text
 [Sidebar] <- -> [Filter] | <> hp.x        Ln 7 Col 33  Stop | Hodgepodge  Install
 -------------------------+----------------------------------+---------------------
- Beauty of Nature        |  1  // Hodgepodge machine        | [guest controls]
+ CBN                     |  1  // Hodgepodge machine        | [guest controls]
    hp.x                  |  2                               |
    lorenz.x              |  3  import "x2cui" with App, Ui;| [live application]
    mandel.x              |----------------------------------|

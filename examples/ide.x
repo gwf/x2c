@@ -200,7 +200,8 @@ static void sidebar(Ui ui, float width) {
     }
     static bool folded[6];
     Group groups[] = {
-      {"Beauty of Nature", CONSOLE_COUNT, graphics_start},
+      {width >= 320 ? "The Computational Beauty of Nature###cbn" : "CBN###cbn",
+       CONSOLE_COUNT, graphics_start},
       {"Basics", 0, 1}, {"Power", 1, 3}, {"Magic", 3, 4},
       {"Terminal", 4, CONSOLE_COUNT}, {"Graphics", graphics_start, count}
     };
