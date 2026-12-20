@@ -9,6 +9,11 @@ const browser = await chromium.launch();
 try {
   const editor = await browser.newPage({viewport:{width:1280, height:800}});
   await editor.goto(new URL("try/", process.argv[2]).href);
+  const manifestURL = await editor.locator('link[rel="manifest"]').evaluate(link => link.href);
+  const ide = await (await editor.request.get(manifestURL)).json();
+  assert.equal(ide.display, "standalone");
+  assert.equal(new URL(ide.start_url, manifestURL).href, editor.url());
+  assert.equal(new URL(ide.scope, manifestURL).href, editor.url());
   await editor.locator("#notice").waitFor({state:"hidden"});
   await editor.waitForTimeout(500);
   async function click(x, y) {
@@ -29,6 +34,16 @@ try {
     assert.deepEqual(await editor.evaluate(() => window.offer), [true, draftDiffers, false]);
     assert.equal(await editor.textContent("#running strong"), "Hodgepodge");
     assert.equal(link.origin, new URL(editor.url()).origin);
+    assert.equal(link.pathname, new URL("../app/", editor.url()).pathname);
+    assert.ok(!link.href.startsWith(editor.url()));
+    if (await editor.evaluate(() => navigator.standalone)) {
+      await editor.click("#share-app");
+      assert.equal(await editor.evaluate(() => window.shared), link.href);
+      await editor.click("#copy-app");
+      assert.equal(await editor.evaluate(() => window.copied), link.href);
+    } else {
+      assert.ok(await editor.locator("#copy-app").isHidden());
+    }
     const fileMode = link.hash === "#file";
     assert.equal(await editor.locator("#actions a").first().getAttribute("id"),
       fileMode ? "save-app" : "open-app");
@@ -128,6 +143,16 @@ try {
   await canvas.waitFor();
   const original = await host();
   assert.equal(original.link.hash, "");
+  const legacy = await phone();
+  await legacy.goto(new URL("./app/" + original.link.search, editor.url()).href);
+  await running(legacy, original.bytes);
+  await legacy.close();
+  // Simulate an installed IDE. The native share sheet needs a real device.
+  await editor.evaluate(() => {
+    Object.defineProperty(navigator, "standalone", {value:true});
+    navigator.share = async ({url}) => { window.shared = url; };
+    navigator.clipboard.writeText = async text => { window.copied = text; };
+  });
   // Exercise both retry paths while keeping the same simulation alive.
   const stock = await install(original.link, () => {
     const workers = navigator.serviceWorker;

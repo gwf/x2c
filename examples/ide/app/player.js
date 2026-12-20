@@ -67,7 +67,7 @@ async function run(bytes, saved = false) {
 }
 
 async function worker(path, data) {
-  const w = new Worker(new URL(path, location.href), {type:"module"});
+  const w = new Worker(new URL(path, ide), {type:"module"});
   try {
     return await new Promise((resolve, reject) => {
       w.onerror = e => reject(Error(e.message));
@@ -84,16 +84,16 @@ async function worker(path, data) {
 async function rebuild() {
   button.hidden = true;
   status.textContent = "Downloading compiler and building...";
-  const {input, source} = await (await fetch(name + ".json")).json();
+  const {input, source} = await (await fetch(new URL("app/" + name + ".json", ide))).json();
   if (location.hash.length > 1201) throw Error("This link is too long. Use the saved file.");
   const packed = Uint8Array.fromBase64(location.hash.slice(1), {alphabet:"base64url"});
   const stream = new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"));
   const [start, end, edit] = JSON.parse(await new Response(stream).text());
-  const app = await worker("../translate.mjs", {
+  const app = await worker("translate.mjs", {
     input, source:source.slice(0, start) + edit + source.slice(end),
-    host:new URL("../project.mjs", location.href).href, ui:true, packaged:true
+    host:new URL("project.mjs", ide).href, ui:true, packaged:true
   });
-  const result = await worker("../execute.mjs", {name:app.name, c:app.c, h:app.h, ui:true, interactive:true});
+  const result = await worker("execute.mjs", {name:app.name, c:app.c, h:app.h, ui:true, interactive:true});
   await run(result.binary);
 }
 
@@ -123,7 +123,7 @@ async function openBuild() {
   const saved = await caches.match(key).catch(() => null);
   if (saved) return run(await saved.arrayBuffer(), true);
   if (!location.hash) {
-    const response = await fetch(name + ".wasm.gz");
+    const response = await fetch(new URL("app/" + name + ".wasm.gz", ide));
     if (!response.ok) throw Error("The original build is unavailable.");
     return run(await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
   }

@@ -18,6 +18,12 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
   const message = document.querySelector("#transfer");
   const link = document.querySelector("#open-app");
   const save = document.querySelector("#save-app");
+  const share = dialog.querySelector("#share-app");
+  const copy = dialog.querySelector("#copy-app");
+  const handoff = dialog.querySelector("#handoff");
+  const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+  share.hidden = copy.hidden = true;
+  handoff.textContent = "";
   const qr = document.querySelector("#qr");
   const name = input.split("/").pop().slice(0, -2);
   const file = URL.createObjectURL(new Blob([binary], {type:"application/wasm"}));
@@ -41,7 +47,7 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
     ? "To scan from another device, reopen the IDE at an HTTPS address your iPhone can reach." : "";
   dialog.showModal();
   try {
-    const url = new URL("./app/", location.href);
+    const url = new URL("../app/", location.href);
     const hash = await crypto.subtle.digest("SHA-256", binary);
     if (save.href !== file) return;
     const id = new Uint8Array(hash).toBase64({alphabet:"base64url", omitPadding:true});
@@ -50,7 +56,7 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
     save.hidden = false;
     url.searchParams.set("app", name);
     url.searchParams.set("build", id);
-    const {source:original} = await (await fetch(new URL(name + ".json", url))).json();
+    const {source:original} = await (await fetch("./app/" + name + ".json")).json();
     if (original !== source) url.hash = await transfer(original, source);
     if (save.href !== file) return;
     const code = qrcode(0, "M");
@@ -59,6 +65,27 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
     qr.innerHTML = code.createSvgTag({cellSize:6, scalable:true});
     link.href = url.href;
     link.textContent = "Open app";
+    if (standalone) {
+      handoff.textContent = "To install in Safari, copy the link and paste it into the address bar.";
+      share.hidden = !navigator.share;
+      copy.hidden = false;
+      share.onclick = async () => {
+        try {
+          await navigator.share({url:url.href});
+        } catch (error) {
+          if (save.href === file && error.name !== "AbortError")
+            handoff.textContent = "Could not share. Copy the link and paste it into Safari.";
+        }
+      };
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(url.href);
+          if (save.href === file) handoff.textContent = "Link copied. Paste it into Safari.";
+        } catch {
+          if (save.href === file) handoff.textContent = "Touch and hold Open app to copy the link.";
+        }
+      };
+    }
     const needsFile = url.hash === "#file";
     dialog.classList.toggle("file", needsFile);
     dialog.querySelector("#actions").prepend(needsFile ? save : link);

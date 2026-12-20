@@ -55,6 +55,7 @@ const analytics = analyticsSnippet(process.env, import.meta.env.DEV);
       rel="stylesheet"
     />
     <title>{title}</title>
+    <slot name="head" />
     <Fragment set:html={analytics} />
   </head>
   <body>
