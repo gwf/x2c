@@ -9,12 +9,14 @@ try {
   page.on("worker", worker => workers.push(worker.url()));
   // Observe the existing protocol without adding a test API to the application.
   await page.addInitScript(() => {
+    window.preparations = [];
     window.runs = [];
     window.builds = [];
     window.errors = [];
     window.reads = 0;
     window.Worker = class extends Worker {
       postMessage(data, ...args) {
+        if (data.warm) preparations.push(Object.keys(data).sort());
         if (data.source !== undefined) builds.push(data.input);
         if (data.module) runs.push({text:""});
         super.postMessage(data, ...args);
@@ -33,8 +35,9 @@ try {
   await page.goto(new URL("try/", process.argv[2]).href);
   await page.locator("#notice").waitFor({state:"hidden"});
   // Run sits beside the source. Wait for the first frame to lay out the controls.
-  await page.waitForTimeout(500);
-  assert.deepEqual(workers, []);
+  await page.waitForTimeout(1000);
+  assert.deepEqual(await page.evaluate(() => [builds.length, runs.length]), [0, 0]);
+  assert.equal(await page.locator("iframe").count(), 0);
   const click = async (x, y) => {
     await page.mouse.click(x, y, {delay:100});
     await page.waitForTimeout(250);
@@ -52,6 +55,13 @@ try {
   }
   const graphics = await page.locator("#canvas").evaluate(c =>
     JSON.parse(c.dataset.programs).some(path => path.startsWith("examples/cbn/")));
+  const prepared = await page.evaluate(() => preparations);
+  if (prepared.length) {
+    assert.ok(graphics);
+    assert.deepEqual(prepared, [["host", "input", "packaged", "ui", "warm"]]);
+    assert.equal(workers.length, 1);
+    assert.ok(workers[0].endsWith("/translate.mjs"));
+  } else assert.deepEqual(workers, []);
   const foreach = graphics ? 124 : 91;
   if (graphics) {
     const app = page.locator('iframe[title="Program output"]');
@@ -59,6 +69,7 @@ try {
     await play();
     await canvas.waitFor();
     assert.equal(await page.evaluate(() => builds.at(-1)), "examples/cbn/hp.x");
+    assert.equal(workers.filter(url => url.endsWith("/translate.mjs")).length, 1);
     const first = await app.elementHandle();
     const width = (await app.boundingBox()).width;
     await canvas.click({position:{x:24,y:22}, delay:100}); // Pause on both pointer layouts.
@@ -123,10 +134,12 @@ try {
     await page.click("#host-app button");
     await click(487, 18); // Restore the original and reuse its executable.
     await play(); // Stop the previous version before running it again.
+    const workerCount = workers.length;
     await play();
     await first.waitForElementState("hidden");
     await canvas.waitFor();
     assert.equal(await page.evaluate(() => builds.length), 2);
+    assert.equal(workers.length, workerCount, "cached app restarted the toolchain");
     await click(690, 18); // Stop the running application.
     await app.waitFor({state:"detached"});
     // The app never calls App.frame(). Stop must still reach the IDE.

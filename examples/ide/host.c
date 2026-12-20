@@ -3,6 +3,9 @@
 
 int ide_available(void) { return 1; }
 
+EM_JS(void, ide_prepare, (const char *path, int edited), {
+  Module.ide.prepare(UTF8ToString(Number(path)), !!edited);
+});
 EM_JS(void, ide_run, (const char *path, const char *source, int graphics), {
   Module.ide.run(UTF8ToString(Number(path)), UTF8ToString(Number(source)), !!graphics);
 });

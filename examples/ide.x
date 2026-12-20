@@ -93,7 +93,7 @@ static void play(void) {
 }
 
 // Matches compiler.mjs. Only a new launch replaces the previous output.
-enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED, INPUT, TOGGLE_SIZE, FOOTER_READY };
+enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED, INPUT, TOGGLE_SIZE, FOOTER_READY, PHASE };
 
 static void diagnostic(void) {
   (String file, String row, String col, String kind, String text) = String.new(message).split("\n");
@@ -112,6 +112,10 @@ static void receive(bool single) {
   bool stale = false;
   int event;
   while ((event = ide_poll(message, sizeof message))) {
+    if (event == PHASE) {
+      status = String.new(message);
+      continue;
+    }
     if (event == TOGGLE_SIZE) {
       expanded = !expanded;
       continue;
@@ -164,7 +168,7 @@ static void receive(bool single) {
       case FAILED:
         stale = !ide_matches(docs[selected].source.buffer, true);
         building = console_running = waiting = false;
-        status = "Failed";
+        status = stale ? "Earlier build failed" : "Failed";
         if (stale) {
           logbook.append(CUI_LOG_INFO, "Build failed for an earlier draft");
         } else {
@@ -288,11 +292,13 @@ static void execution(Ui ui, bool compact) {
   } else if (console_running || (live && !previous)) {
     if (ui.toolbar_button(narrow ? NULL : CUI_ICON_SQUARE, label: "Stop")) halt = true;
   } else if (ui.toolbar_primary(narrow ? NULL : CUI_ICON_PLAY,
-                                label: previous && !compact ? "Run changes" : "Run",
+                                label: status == "Failed" && !problems.length ? "Retry" :
+                                       previous && !compact ? "Run changes" : "Run",
                                 disabled: !ide_available())) run = true;
 }
 
 static void draft_changed(void) {
+  if (status == "Failed") status = "Earlier build failed";
   Document d = docs[selected];
   docs[selected].changed = strcmp(d.source.buffer, d.original) != 0;
   compare_output();
@@ -355,7 +361,10 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
       d.path, d.source, lang: "c", height: -1, size: font_size);
     line = result.line;
     column = result.column;
-    if (result.changed) draft_changed();
+    if (result.changed) {
+      if (!d.changed && selected >= CONSOLE_COUNT) ide_prepare(d.path, true);
+      draft_changed();
+    }
     if (result.refused) status = "Edit exceeds file capacity";
   }
 }
@@ -705,6 +714,11 @@ int main(int argc, char **argv) {
   app.follow_system_theme(false);
   app.ui().set_theme(CUI_THEME_DARK);
   app.ui().set_accent(CUI_ACCENT_BLUE);
-  while (app.frame()) draw(app.ui());
+  bool first = true;
+  while (app.frame()) {
+    draw(app.ui());
+    if (first && selected >= CONSOLE_COUNT) ide_prepare(docs[selected].path, false);
+    first = false;
+  }
   return 0;
 }

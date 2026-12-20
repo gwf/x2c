@@ -28,6 +28,17 @@ Stop ends execution and any pending build. With the IDE focused, Cmd+Period
 or Ctrl+Period also stops execution. Restore replaces the draft with its
 original source. Drafts survive switching files until reload.
 
+Run is always explicit. On a visible desktop the IDE can prepare the
+translator for the initial graphical example after half a second. On
+touch devices and browsers reporting at most 4 GB of memory it waits for
+a graphical edit. Data saving and reported slow connections suppress
+background preparation. The warm request contains no draft text.
+Only Run starts the C toolchain. Restarting an unchanged executable
+skips compilation.
+
+Build shows the active phase. The log separates build time from guest
+startup. If loading fails, use Retry after the connection recovers.
+
 The browser [adapter](compiler.mjs) keeps the compiled module and compiler
 workers outside the IDE's memory. A new launch clears the output. A failed
 build leaves the previous output visible. Problems groups diagnostics by

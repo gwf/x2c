@@ -1,6 +1,7 @@
 #pragma once
 #ifdef __EMSCRIPTEN__
 int ide_available(void);
+void ide_prepare(const char *path, int edited);
 void ide_run(const char *path, const char *source, int graphics);
 void ide_host(void);
 int ide_matches(const char *source, int attempt);
@@ -11,6 +12,7 @@ void ide_place(float x, float y, float w, float h, int footer);
 int ide_poll(char *text, int capacity);
 #else
 static inline int ide_available(void) { return 0; }
+static inline void ide_prepare(const char *path, int edited) {}
 static inline void ide_run(const char *path, const char *source, int graphics) {}
 static inline void ide_host(void) {}
 static inline int ide_matches(const char *source, int attempt) { return 0; }

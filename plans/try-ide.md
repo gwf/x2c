@@ -1,7 +1,7 @@
 # IDE for The Computational Beauty of Nature
 
 > Status: Private browser review on codex/try-workspace-pass1. The compact
-> workspace and Pass 2 execution changes are ready for review. Physical
+> workspace, execution changes and Pass 3 are ready for review. Physical
 > device checks remain open. No publication or landing-page work here.
 > The review record below supersedes the original staging proposals.
 
@@ -76,8 +76,9 @@ and output was about 410 pixels wide. At 390 x 844 the editor had about
    flight, terminal input and the old frame closing. Keep the current
    transfer mechanism. Diagnostics, the CUI log and Problems shipped early
    on the private branch. Additional editor affordances belong to Pass 4.
-3. **Pass 3, latency (I4).** Measure cold, changed and unchanged runs.
-   Evaluate compiler preparation without translating or running implicitly.
+3. **Pass 3, latency (I4).** The private preview prepares the graphical
+   translator, keeps Run explicit and skips C tools for executable reuse.
+   See I4 for the before and after measurements and resource cost.
 4. **Pass 4, editing (I7 and I10).** Inspect generated C and headers,
    navigate diagnostics, improve Find and keyboard editing. Route only
    reproduced shared issues to U1-U3. C1 remains independent.
@@ -313,42 +314,74 @@ diagnostic. Keep Restore original distinct from restarting the running app.
 
 ### I4. Toolbar, build feedback and timings
 
-Keep one execution control in place. Change its action per I5 and D1.
-Show Run changes when appropriate. Give controls focus, tooltips and
-platform shortcuts. Use a compact result like "Built in 1.44 s - Running"
-or "Reused executable - Finished in 2 ms". Retain stage detail in the log.
+**Private implementation.** The status bar reports the active phase.
+The log records elapsed time to translation, C compilation and linking
+durations, total build time and time from guest creation to its ready signal.
+Translation time includes any remaining translator setup. The C toolchain
+can load concurrently. A ready signal precedes visible output. Retry uses
+the same explicit action after failures without a located diagnostic.
 
-Report initial tool preparation, translation, C compilation, linking and
-guest startup as observed. Use measured elapsed time and known byte totals
-only. Offer Retry for recoverable failures. Measure first frame separately
-from the adapter's build time. Compare initial, edited and unchanged runs
-under matched cache and network conditions.
+**Preparation policy (D3).** [The IDE adapter](../examples/ide/compiler.mjs)
+uses the existing [translator](../wasm/editor/translate.mjs) warm request.
+It carries the example path and fixed SDK configuration. Only Run submits
+draft text. The worker can prepare the compiler, interfaces and fixed
+x2cui import. It cannot run an example from the warm message.
 
-**Background preparation without automatic execution (D3)**
+- Give the first graphical workspace 500 ms after its first draw. Prepare
+  if visible on a non-touch browser unless it reports 4 GB or less memory.
+  On touch and lower-memory devices, wait for the first graphical edit.
+  Skip preparation on reported Save-Data or effective 2G/3G connections.
+  These are browser hints. Unknown connection speed does not block loading.
+- Run cancels the timer or reuses the pending worker. Stop and file changes
+  discard pending work. A different file may need a fresh load. A failed
+  warm load leaves the ordinary Run path available. Never change the
+  visible result for background work. No landing-page or Classic change.
+- Keep [the C toolchain](../wasm/editor/execute.mjs) on demand. A cached
+  graphical restart opens the module directly. A cached terminal restart
+  needs an execution worker but does not request C toolchain preload.
 
-1. Use the current IDE as baseline. It starts workers in
-   [compiler.mjs](../examples/ide/compiler.mjs) on Run. Classic already
-   sends a warm request on the first graphical edit in
-   [editor.js](../wasm/editor/editor.js). Its [translator](../wasm/editor/translate.mjs)
-   loads the compiler and interfaces and primes a fixed import of x2cui
-   in prime.x. It does not need the visitor's source.
-2. Compare that first-edit trigger with idle preparation after a visible
-   IDE has painted. Keep a passive landing-page visit free of compiler
-   downloads. Try one translator for the active example. Reuse its pending
-   work on immediate Run. Do not prime every example or submit editable
-   source, run example helpers, launch an app or alter visible build state.
-3. Keep [execute.mjs](../wasm/editor/execute.mjs) on demand initially.
-   Its UI mode starts preparing the C toolchain. Measure that larger cost
-   separately before proposing speculative downloads on mobile.
-4. Test immediate Run, edit during warm-up, selection change, failure and
-   retry. Invalidate stale work via the existing worker lifecycle. Avoid
-   duplicate downloads. Compare time to editable source, Run to first
-   frame, bytes before Run, peak memory and responsiveness against cold
-   startup. Choose a trigger only after seeing the benefit and cost.
-5. The existing IDE browser check expects zero workers before Run.
-   If preparation is adopted, distinguish preparation from a real build
-   in that check. Assert no selected-source translation, execution or
-   app frame until explicit Run. Do not relax Classic's separate checks.
+**Local measurements.** Compared e42f0ee34 runtime with Pass 3 in the same
+private preview. The only intervening commit before Pass 3 was an app plan.
+Each cell is the median of three fresh Chromium processes at 1280 x 800
+on localhost with the same HP source, SDK and unthrottled server. Measured
+from Run mouse release to the first animation frame after a guest WebGL
+draw with the iframe visible. These small local samples do not establish
+network, phone or production performance.
+
+| Hodgepodge, elapsed ms | Before | Pass 3 |
+| --- | ---: | ---: |
+| Run as soon as the editor draws | 2524 | 2448 |
+| Run after 1.6 s reading | 2571 | 1720 |
+| First run 1.6 s after adding one space | 2502 | 1687 |
+| Rebuild after adding one space to the running source | 1267 | 1234 |
+| Stop and run unchanged | 122 | 76 |
+
+Separate trigger trials used a warm request on first edit or at the first
+idle callback. The edited-first case took 1722 ms with first-edit preparation.
+The reading case took 1787 ms with immediate idle preparation. The selected
+policy delays desktop preparation to let immediate Run take precedence.
+
+For the reading case, the translator returned at 1182 ms before and 349 ms
+after. The executable arrived at 2417 ms and 1566 ms. The editor's first
+draw followed by an animation frame took 252 and 280 ms from navigation.
+This is a proxy for availability. The longest pre-Run animation-frame gap
+was 82 and 79 ms. No material change in immediate Run or rebuild latency
+is established by these three samples.
+
+- Summed response Content-Length values, excluding protocol overhead.
+  Before Run, the page used 2.58 MB before and 14.48 MB after. Through
+  first output both used about 48.69 MB. The full sequence through a
+  restart used 83.35 MB and 49.58 MB, with a 950 ms observation window
+  after restart. The old restart requested C tools unnecessarily.
+- Sampled total Chromium renderer RSS every 180 ms. Median pre-Run samples
+  were 146 and 392 MiB. Median sampled peaks through first output were
+  1102 and 1052 MiB. Across the full sequence they were 1434 and 1113 MiB.
+  RSS includes other renderer allocations and can miss brief peaks.
+- The IDE and host browser suites and native offscreen build passed.
+  Separate probes held the compiler request across an edit and Run, switched
+  files during preparation, simulated an unavailable compiler, retried,
+  and checked touch and Save-Data. One warm translator handled overlapping
+  Run. No draft submission, executable launch or iframe occurred before Run.
 
 ### I5. Rebalance the workspace and remove stacked controls
 
@@ -669,7 +702,10 @@ the host keeps the same frame before diagnosing a guest state loss.
 ### A3. Installed appearance (deferred)
 
 Keep existing player naming and icons. The app session owns guest controls
-and standalone help. The IDE session owns the handoff under I8.
+and standalone help. Under I8 the IDE owns the button, draft and failure
+state, running target and dispatch of host-app. Its detail is the running
+program. The dialog currently receives no draft or failure status. The
+install session owns the dialog, transfer, setup, player and wrapper UX.
 
 ## C1. Independent compiler investigation
 
