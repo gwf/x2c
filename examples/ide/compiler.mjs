@@ -1,6 +1,44 @@
-// The IDE owns the draft. Keep one successful executable and the browser
-// objects that cannot cross into its Wasm memory here.
+// The IDE owns the active draft. This adapter keeps the browser objects
+// that cannot cross into Wasm memory and the local copies of named apps.
 import {sizeButton} from "./expand.mjs";
+
+// Only named local programs persist. Example edits stay in this session.
+const prefix = "x2c:ide:draft:";
+export function drafts() {
+  try {
+    return Object.keys(localStorage).filter(key => key.startsWith(prefix)).sort()
+      .flatMap(key => [key.slice(prefix.length), localStorage.getItem(key)]);
+  } catch { return []; }
+}
+
+function save(input, source) {
+  try {
+    localStorage.setItem(prefix + input, source);
+    return 1;
+  } catch { return 0; }
+}
+
+// One atomic record per program. Never persist the compiled JS module or
+// overwrite the last successful build with an untested replacement.
+async function localBuild(input, value) {
+  const db = await new Promise((resolve, reject) => {
+    const open = indexedDB.open("x2c-ide", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("builds");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => resolve(open.result);
+  });
+  try {
+    return await new Promise((resolve, reject) => {
+      const transaction = db.transaction("builds", value ? "readwrite" : "readonly");
+      const store = transaction.objectStore("builds");
+      const request = value ? store.put(value, input) : store.get(input);
+      transaction.oncomplete = () => resolve(request.result);
+      transaction.onabort = () => reject(transaction.error);
+    });
+  } finally {
+    db.close();
+  }
+}
 
 const STAGE = 1, OUTPUT = 2, LAUNCH = 3, EXITED = 4, FAILED = 5, LOCATION = 6,
   READY = 7, CLOSED = 8, INPUT = 9, TOGGLE_SIZE = 10, FOOTER_READY = 11, PHASE = 12, TRANSLATED = 13;
@@ -44,7 +82,7 @@ export function compiler() {
   }
 
   // Keep the previous app visible until its replacement initializes.
-  let frame, pending, submitted, terminalSource, generated;
+  let frame, pending, submitted, terminalSource, generated, loading;
   function forget() { generated = executable = null; }
   function generatedText(header) { return header ? generated.h : generated.c; }
   function current(source) { return generated?.source === source; }
@@ -90,6 +128,12 @@ export function compiler() {
           frame.size = sizeButton(frame.contentDocument.body, () => events.push([TOGGLE_SIZE, ""]));
         const startup = Math.round(performance.now() - start);
         events.push([frame.size ? FOOTER_READY : READY, "App ready in " + startup + " ms"]);
+        if (program.input.startsWith("local/") && !program.saved) {
+          const {input, source, binary, offset, asm} = program;
+          localBuild(input, {input, source, binary, offset, asm}).then(
+            () => { if (frame === next) stage("Saved last build on this device"); },
+            () => { if (frame === next) stage("Could not save build. Check device storage."); });
+        }
       } else if (data.stdout) {
         stage(data.stdout.trimEnd());
       } else {
@@ -119,7 +163,7 @@ export function compiler() {
   function cancel() {
     clearTimeout(warmTimer);
     pending?.remove();
-    pending = submitted = null;
+    pending = submitted = loading = null;
     for (const worker of [translator, runner]) {
       if (!worker) continue;
       worker.onmessage = worker.onerror = null;
@@ -135,7 +179,7 @@ export function compiler() {
     frame = null;
   }
 
-  function run(input, source, ui) {
+  function run(input, source, ui, saved) {
     clearTimeout(warmTimer);
     submitted = source;
     const start = performance.now();
@@ -161,6 +205,21 @@ export function compiler() {
       terminalSource = source;
       events.push([LAUNCH, "Running"]);
       runner.postMessage({module:executable.module, interactive:true});
+    }
+    if (saved) {
+      phase("Opening last build");
+      const read = loading = localBuild(input);
+      read.then(async program => {
+        if (loading !== read) return;
+        if (!program) return fail("No saved build yet. Run the app successfully first.");
+        const module = await WebAssembly.compile(program.binary);
+        if (loading !== read) return;
+        stage("Opened last successful build");
+        openApp({...program, module, saved:true, interruptible:true, embedded:true});
+      }).catch(() => {
+        if (loading === read) fail("Cannot open saved build. Run the source to rebuild.");
+      });
+      return;
     }
     const reuse = executable?.source === source;
     if (reuse) {
@@ -221,5 +280,6 @@ export function compiler() {
     const event = new CustomEvent("host-app", {detail:frame.program});
     document.dispatchEvent(Object.assign(event, {draftDiffers, buildFailed}));
   }
-  return {events, forget, generatedText, current, prepare, run, cancel, stop, matches, place, hostApp, send:line => runner.postMessage({line})};
+  return {events, forget, generatedText, current, prepare, run, cancel, stop, matches, place, hostApp, save,
+    offline:() => document.dispatchEvent(new Event("ide-offline")), send:line => runner.postMessage({line})};
 }

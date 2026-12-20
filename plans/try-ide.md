@@ -1,7 +1,8 @@
 # IDE for The Computational Beauty of Nature
 
 > Status: The five workspace passes and initial Install flow reached staging
-> at 928963a75. The installed IDE follow-up starts with the online handoff.
+> at 928963a75. The installed IDE handoff reached staging at cbbbb1358.
+> Pass 2 adds offline tools and locally saved programs.
 > See [the three iPhone passes](try-install.md#installed-ide-on-iphone).
 > The review record below supersedes the original staging proposals.
 

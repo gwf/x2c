@@ -46,12 +46,16 @@ export async function bundle(assets, manifest, {
 <script type="module">
 ${install}</script>` + parts[1]);
 
+  files['worker.js'] = await workerScript(files, worker, singleDocument);
+  return files;
+}
+
+export async function workerScript(files, worker, singleDocument = false) {
   // Sort paths so ZIP order and filesystem traversal do not trigger updates.
   const digests = [];
   for (const path of Object.keys(files).sort())
     digests.push([path, 'sha256-' + await hash(files[path])]);
   const script = 'const files = ' + JSON.stringify(digests) + ';\n' +
     'const singleDocument = ' + singleDocument + ';\n' + worker;
-  files['worker.js'] = encode('const revision = "' + await hash(encode(script)) + '";\n' + script);
-  return files;
+  return encode('const revision = "' + await hash(encode(script)) + '";\n' + script);
 }

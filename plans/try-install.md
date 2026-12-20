@@ -1,7 +1,8 @@
 # Install x2c web apps on iPhone
 
-> Status: Initial flow staged at `928963a75`. Follow-up pass 1 targets
-> installation from the Home Screen IDE. Passes 2 and 3 remain planned.
+> Status: Initial flow staged at `928963a75`, installed IDE handoff at
+> `cbbbb1358`. Pass 2 implemented for staging and physical iPhone review.
+> Independent offline installation remains a pass 3 experiment.
 
 ## Installed IDE on iPhone
 
@@ -37,7 +38,23 @@ The player then had no visible path to Add to Home Screen.
   through Files. Keep explicit Run and separate draft and running versions.
 - Cold-launch in airplane mode, create, edit, compile, correct an error,
   run and reopen a new program without network access. Measure download
-  size and storage on iPhone. Agree on storage and update behavior first.
+  size and storage on iPhone.
+
+Gary selected local autosave, a separate last working build for each app
+and verified replacement downloads. New app creates a single graphical
+program. The browser saves edits to local storage. Only a running app's
+ready event replaces the IndexedDB record. Run last build starts those
+bytes without submitting or replacing the draft. Examples remain temporary.
+
+The editor, SDK and dependencies used about 49 MB in the local Chromium
+test. The worker checks integrity when installing and detects missing
+entries when reopening Offline tools. An incomplete update leaves the
+active worker in place. Close all IDE windows to activate a prepared update.
+
+The existing player verifies a file against the build ID in its setup URL.
+It cannot load arbitrary new builds from Files in a previously installed
+icon. Keep that check. My apps provides offline launch inside the IDE.
+Install can save the binary offline for later online setup.
 
 ### Pass 3. Test independent installation without connectivity
 

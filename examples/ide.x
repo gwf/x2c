@@ -7,7 +7,7 @@ import "x2cui" with App, AppMenu, Offscreen, TextField, Ui;
 typedef struct Document {
   String path, name, original;
   TextField source;
-  bool shown, changed;
+  bool shown, changed, unsaved;
 } Document;
 
 static Document samples[] = {
@@ -19,7 +19,10 @@ static Document samples[] = {
 };
 enum { CONSOLE_COUNT = sizeof samples / sizeof samples[0] };
 static Document *docs;
-static int count, graphics_start;
+static int count, graphics_start, local_start;
+static bool creating, saved_run;
+static TextField app_name;
+static String name_error = "";
 static bool live, expanded, waiting, footer;
 static TextField input, filter;
 static Array visits = [];
@@ -113,16 +116,17 @@ static void cancel(void) {
   logbook.append(CUI_LOG_INFO, live ? "Cancelled. Running app kept." : "Cancelled");
 }
 
-static void play(void) {
+static void play(bool saved) {
   Document d = docs[selected];
   building = true;
   problems.clear();
   hide_output = false;
+  if (saved) page = OUTPUT_VIEW;
   timing = "";
   status = "Building";
   cui_log_clear(&logbook);
   logbook.append(CUI_LOG_INFO, "Run %s", d.path);
-  ide_run(d.path, d.source.buffer, selected >= CONSOLE_COUNT);
+  ide_run(d.path, d.source.buffer, selected >= CONSOLE_COUNT, saved);
 }
 
 // Matches compiler.mjs. Only a new launch replaces the previous output.
@@ -283,19 +287,25 @@ static void sidebar(Ui ui, float width) {
         docs[i].shown = filter.empty() || docs[i].name.lower().contains(needle);
       ui.scroll_to("projects", 0);
     }
-    static bool folded[6];
+    if (local_start > CONSOLE_COUNT) ui.toolbar ("local-tools") {
+      if (ui.toolbar_button(plus, label: "New app")) creating = true;
+      ui.spacer();
+      if (ui.toolbar_button(download, label: "Offline")) ide_offline();
+    }
+    static bool folded[7];
     Group groups[] = {
+      {"My apps", local_start, count},
       {width >= 320 ? "The Computational Beauty of Nature###cbn" : "CBN###cbn",
        CONSOLE_COUNT, graphics_start},
       {"Basics", 0, 1}, {"Power", 1, 3}, {"Magic", 3, 4},
-      {"Terminal", 4, CONSOLE_COUNT}, {"Graphics", graphics_start, count}
+      {"Terminal", 4, CONSOLE_COUNT}, {"Graphics", graphics_start, local_start}
     };
     static bool position;
     cui_rect row = {};
     ui.scroll (id: "projects", height: fill, width: fill, pad: 7)
     ui.column (id: "file-list", width: fill, gap: 3) {
       bool found = false;
-      for (int i = 0; i < 6; i++) {
+      for (int i = 0; i < 7; i++) {
         Group group = groups[i];
         int first = group.first;
         while (first < group.end && !docs[first].shown) first++;
@@ -343,7 +353,9 @@ static void draft_changed(void) {
   if (status == "Failed") status = "Earlier build failed";
   Document d = docs[selected];
   if (generated_c) outdated = !ide_current(d.source.buffer);
-  docs[selected].changed = strcmp(d.source.buffer, d.original) != 0;
+  if (selected >= local_start) {
+    docs[selected].unsaved = !ide_save(d.path, d.source.buffer);
+  } else docs[selected].changed = strcmp(d.source.buffer, d.original) != 0;
   compare_output();
   problems.clear();
 }
@@ -420,8 +432,15 @@ static void editor_menu(Ui ui, float width) {
                   icon_right: chevron_down, tooltip: ui.popover_is_open("editor-menu") ? NULL : "Files and editor commands"))
       ui.popover_toggle("editor-menu");
     ui.popover ("editor-menu", placement: bottom_start, width: 232, pad: 5)
-    ui.scroll (id: "commands", width: fill, height: fminf(ui.viewport_size().y - 60, generated_c ? 338 : 302))
+    ui.scroll (id: "commands", width: fill, height: fminf(ui.viewport_size().y - 60, (generated_c ? 338 : 302) + (local_start > CONSOLE_COUNT ? 90 : 0)))
     ui.column (width: fill, gap: 0) {
+      if (local_start > CONSOLE_COUNT) {
+        if (ui.menu_item("New app", icon: plus)) creating = true;
+        if (ui.menu_item("Offline tools", icon: download)) ide_offline();
+        if (selected >= local_start && ui.menu_item("Run last build", icon: CUI_ICON_PLAY, disabled: building))
+          saved_run = true;
+        ui.menu_separator();
+      }
       if (ui.menu_item(docs[selected].name, icon: code, checked: view_kind == SOURCE)) change_view(SOURCE);
       if (generated_c) {
         if (ui.menu_item(generated_c, icon: lock, checked: view_kind == GENERATED_C)) change_view(GENERATED_C);
@@ -448,6 +467,67 @@ static void binding(Ui ui, String command, String keys) {
     ui.text(command, size: 13);
     ui.spacer();
     ui.text(keys, size: 12, color: text_secondary);
+  }
+}
+
+static void create_app(void) {
+  String name = app_name.text().lower();
+  name_error = "Start with a letter.";
+  if (!name.len() || !isalpha(name[0])) return;
+  name_error = "Use letters, digits and underscores.";
+  for (int i = 1; i < name.len(); i++)
+    if (!isalnum(name[i]) && name[i] != '_') return;
+  String file = %"$(name).x";
+  for (int i = 0; i < count; i++) {
+    if (docs[i].name.lower() == file) {
+      name_error = "That filename is already in use.";
+      return;
+    }
+  }
+  String path = %"local/$file";
+  String source = %"import \"x2cui\" with App, Ui;
+
+int main(void) {
+  App app = auto App.open(title: \"$name\", width: 360, height: 480);
+  int count = 0;
+  while (app.frame()) {
+    Ui ui = app.ui();
+    ui.column (pad: 16, gap: 12) {
+      ui.heading(\"Hello, $name!\", 2);
+      if (ui.button(\"Add one\", variant: primary))
+        count++;
+      ui.text(%\"Count: $$count\");
+    }
+  }
+  return 0;
+}
+";
+  if (!ide_save(path, source)) {
+    name_error = "Could not save on this device.";
+    return;
+  }
+  docs = xrealloc(docs, (count + 1) * sizeof *docs);
+  docs[count] = (Document){path, file, source, TextField.of(source, 65536)};
+  count++;
+  open_file(count - 1);
+  creating = false;
+}
+
+static void new_app(Ui ui) {
+  ui.dialog ("New app", creating, width: 300) {
+    ui.text("App name", size: 13);
+    int action = ui.input("app-name", app_name, placeholder: "my_app", autofocus: true, width: fill);
+    if (action & CUI_CHANGED) name_error = "";
+    ui.text(name_error.len() ? name_error : "Autosaved on this device as a .x file", size: 13, color: text_secondary);
+    ui.dialog_footer () {
+      if (ui.button("Cancel", variant: ghost)) creating = false;
+      if (ui.button("Create", variant: primary, disabled: app_name.empty()) || (action & CUI_SUBMITTED))
+        create_app();
+    }
+  }
+  if (!creating && (!app_name.empty() || name_error.len())) {
+    app_name.set("");
+    name_error = "";
   }
 }
 
@@ -573,6 +653,12 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
       execution(ui, compact);
     }
     Document d = docs[selected];
+    if (d.unsaved) ui.row (width: fill, height: 32, align: center, pad_x: 8, gap: 6, bg: surface_muted) {
+      ui.icon(circle_alert, 14, text_secondary);
+      ui.text("Draft not saved on this device", size: 13);
+      if (ui.button("Retry", size: sm, variant: ghost))
+        docs[selected].unsaved = !ide_save(d.path, d.source.buffer);
+    }
     String id = view_kind == SOURCE ? d.path : view_kind == HEADER ? generated_h : generated_c;
     TextField field = d.source;
     bool back = false;
@@ -944,8 +1030,9 @@ static void draw(Ui ui) {
       if (left != before * available) sidebar_width = left;
     } else workspace(ui, view.x, view.y, false, stacked);
   }
+  new_app(ui);
   keyboard_help(ui);
-  if (live && !expanded && (shortcuts || drawer || (single ? page != OUTPUT_VIEW : hide_output)))
+  if (live && !expanded && (creating || shortcuts || drawer || (single ? page != OUTPUT_VIEW : hide_output)))
     ide_place(0, 0, 0, 0, -1);
   if (toggle_sidebar) {
     if (overlay) drawer = !drawer;
@@ -954,11 +1041,13 @@ static void draw(Ui ui) {
     ui.request_redraw();
   }
   if (halt) stop();
+  else if (saved_run) play(true);
   else if (run) {
     if (building) cancel();
     else if (console_running || (live && !previous)) stop();
-    else play();
+    else play(false);
   }
+  saved_run = false;
   if (building || console_running || jump) ui.request_redraw();
   else if (live) ui.request_wakeup(0.1f);
 }
@@ -978,6 +1067,9 @@ int main(int argc, char **argv) {
   }
   for (int i = 0; i < count; i++)
     docs[i].source = TextField.of(docs[i].original, 65536);
+  local_start = count;
+  while (local_start > CONSOLE_COUNT && docs[local_start - 1].path.startswith("local/")) local_start--;
+  app_name = TextField.new(33);
   graphics_start = CONSOLE_COUNT;
   while (graphics_start < count && docs[graphics_start].path.startswith("examples/cbn/"))
     graphics_start++;

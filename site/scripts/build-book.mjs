@@ -1,3 +1,4 @@
+import { packageIDE } from "./ide-offline.mjs";
 import { spawnSync } from "node:child_process";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -175,3 +176,4 @@ if (result.status !== 0) process.exit(result.status ?? 1);
 
 await finalizeBook();
 await writePublicationFiles();
+await packageIDE(siteOutput);
