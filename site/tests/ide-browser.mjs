@@ -92,7 +92,7 @@ try {
     await page.waitForFunction(() => errors.length);
     assert.match(await page.evaluate(() => errors.pop()), /hp\.x:1:/);
     assert.ok(await first.evaluate(frame => frame.isConnected));
-    await click(534, 18); // Restore the original and reuse its executable.
+    await click(600, 18); // Restore the original and reuse its executable.
     await play(); // Stop the previous version before running it again.
     await play();
     await first.waitForElementState("hidden");
@@ -132,7 +132,7 @@ try {
   await play();
   await page.waitForFunction(() => runs.length === 5);
   await play();
-  await click(534, 18);
+  await click(600, 18);
   await run(5, original);
   await click(128, foreach + 229); // Terminal/hello.x
   async function reading(n) {

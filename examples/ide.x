@@ -24,15 +24,21 @@ static Array visits = [];
 static int visit;
 static bool reveal, toggle_sidebar, hide_output;
 static String timing = "";
-static int selected, line, column, problem, problem_column;
+static int selected, line, column;
+static Block problems;
+static int target_line, target_column;
+static cui_diagnostic *problem_at(int i) => &((cui_diagnostic *)problems.bytes)[i];
+static bool show_problems;
 static bool edited_since_run;
 static bool short_panel, explorer = true, drawer, panel = true, busy, jump;
 enum { CODE_VIEW, OUTPUT_VIEW, BUILD_VIEW };
 static int page;
 static String status = "Ready";
-static cui_terminal_buffer logbook, output;
+static cui_terminal_buffer output;
+static cui_log_buffer logbook;
 static char history[65536], transcript[1048576], message[1048577];
-static cui_terminal_line entries[512], rows[8192];
+static cui_log_line entries[512];
+static cui_terminal_line rows[8192];
 
 static void stop(void) {
   ide_stop();
@@ -40,7 +46,7 @@ static void stop(void) {
   input.set("");
   live = expanded = false;
   busy = false;
-  logbook.printf("Stopped\n");
+  logbook.append(CUI_LOG_INFO, "Stopped");
   status = "Stopped";
 }
 
@@ -56,9 +62,9 @@ static void choose(int index) {
   }
   reveal = true;
   cui_terminal_clear(&output);
-  cui_terminal_clear(&logbook);
+  cui_log_clear(&logbook);
   status = "Ready";
-  problem = 0;
+  problems.clear();
   jump = edited_since_run = false;
 }
 
@@ -70,17 +76,29 @@ static void play(void) {
   Document d = docs[selected];
   busy = true;
   edited_since_run = false;
-  problem = 0;
+  problems.clear();
   hide_output = false;
   timing = "";
   status = "Building";
-  cui_terminal_clear(&logbook);
-  logbook.printf("Run %s\n", d.path);
+  cui_log_clear(&logbook);
+  logbook.append(CUI_LOG_INFO, "Run %s", d.path);
   ide_run(d.path, d.source.buffer, selected >= CONSOLE_COUNT);
 }
 
 // Matches compiler.mjs. Only a new launch replaces the previous output.
 enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED, INPUT, TOGGLE_SIZE };
+
+static void diagnostic(void) {
+  if (edited_since_run) return;
+  (String file, String row, String col, String kind, String text) = String.new(message).split("\n");
+  cui_diagnostic issue = {
+    .file = file, .line = atoi(row), .column = atoi(col),
+    .message = text, .severity = kind == "warning" ? CUI_SEVERITY_WARNING :
+      kind == "note" ? CUI_SEVERITY_INFO : CUI_SEVERITY_ERROR
+  };
+  problems.append(&issue, 1);
+  show_problems = true;
+}
 
 static void receive(void) {
   int event;
@@ -99,10 +117,13 @@ static void receive(void) {
       continue;
     }
     if (event == LOCATION) {
-      if (!edited_since_run) sscanf(message, "%d:%d", &problem, &problem_column);
+      diagnostic();
       continue;
     }
-    logbook.printf("%s\n", message);
+    foreach (String row in String.new(message).split("\n")) {
+      if (row.len())
+        cui_log_append_text(&logbook, event == FAILED ? CUI_LOG_ERROR : CUI_LOG_INFO, 0, row, -1);
+    }
     switch (event) {
       case STAGE:
         if (!strncmp(message, "Built in ", 9) || !strcmp(message, "Reused executable"))
@@ -133,6 +154,7 @@ static void receive(void) {
         busy = false;
         short_panel = panel = true;
         status = "Failed";
+        if (live) logbook.append(CUI_LOG_INFO, "Previous build still running");
         break;
     }
   }
@@ -228,61 +250,49 @@ static void sidebar(Ui ui, float width) {
 
 static bool run;
 static void execution(Ui ui) {
-  bool stop_app = busy || (live && !edited_since_run);
-  if (ui.button(stop_app ? "Stop" : edited_since_run ? "Run changes" : "Run",
-                size: sm, variant: stop_app ? CUI_BUTTON_SECONDARY : CUI_BUTTON_PRIMARY,
-                disabled: !ide_available(), icon: stop_app ? CUI_ICON_SQUARE : CUI_ICON_PLAY))
-    run = true;
+  if (busy || (live && !edited_since_run)) {
+    if (ui.toolbar_button(square, label: "Stop")) run = true;
+  } else if (ui.toolbar_primary(CUI_ICON_PLAY, label: edited_since_run ? "Run changes" : "Run",
+                                disabled: !ide_available())) run = true;
 }
 
-static void restore(Ui ui) {
+static void restore(Ui ui, bool single) {
   Document d = docs[selected];
-  if (d.changed && ui.toolbar_button(rotate_ccw, tooltip: "Restore original")) {
+  if (!d.changed) return;
+  if (single ? ui.icon_button(rotate_ccw, size: sm, variant: ghost, tooltip: "Restore original") :
+               ui.toolbar_button(rotate_ccw, tooltip: "Restore original")) {
     d.source.set(d.original);
     docs[selected].changed = false;
     edited_since_run = live && status != "Failed";
-    problem = 0;
+    problems.clear();
   }
 }
 
 enum { DEFAULT_FONT_SIZE = 15 };
-static int font_size = DEFAULT_FONT_SIZE;
+static float font_size = DEFAULT_FONT_SIZE;
 
 static void font_controls(Ui ui) {
-  if (ui.icon_button(minus, variant: ghost, size: sm, disabled: font_size <= 10,
-                     tooltip: "Decrease editor font size")) font_size--;
-  if (ui.button(%"$font_size", variant: ghost, size: sm, tooltip: "Reset editor font size"))
-    font_size = DEFAULT_FONT_SIZE;
-  if (ui.icon_button(plus, variant: ghost, size: sm, disabled: font_size >= 32,
-                     tooltip: "Increase editor font size")) font_size++;
+  if (ui.toolbar_button(CUI_ICON_TYPE, tooltip: "Editor font size"))
+    ui.popover_toggle("font-size");
+  ui.popover ("font-size", placement: bottom_end, width: 218, pad: 12) {
+    ui.row (align: center, width: fill, gap: 8) {
+      ui.scrub("Size", font_size, 10, 32, step: 1, suffix: "px", width: fill);
+      if (ui.icon_button(rotate_ccw, variant: ghost, size: sm, tooltip: "Reset to 15 px"))
+        font_size = DEFAULT_FONT_SIZE;
+    }
+  }
 }
 
-static void position_label(Ui ui) {
-  ui.text(%"Ln $line, Col $column", size: 13, color: text_secondary, nowrap: true);
-}
-
-static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
+static void edit(Ui ui, bool sidebar_visible, bool single) {
   ui.column (width: fill, height: fill) {
     ui.toolbar ("source") {
       if (!sidebar_visible) {
         navigate(ui, false, false);
         ui.toolbar_separator();
       }
-      if (width >= 410) {
-        ui.icon(code, 16, accent);
-        ui.box (width: 2) {}
-      }
       ui.box (width: fill) ui.text(docs[selected].name, font: medium, nowrap: true);
-      if (!single) restore(ui);
-      if (width >= (sidebar_visible ? 440 : 540)) {
-        font_controls(ui);
-      } else {
-        if (ui.toolbar_button(CUI_ICON_TYPE, tooltip: "Editor font size"))
-          ui.popover_toggle("font-size");
-        ui.popover ("font-size", placement: bottom_end, width: 140, pad: 8) {
-          ui.row (align: center, justify: center, width: fill, gap: 2) font_controls(ui);
-        }
-      }
+      if (!single) restore(ui, false);
+      font_controls(ui);
       ui.toolbar_separator();
       if (!single && hide_output && ui.toolbar_button(chevron_left, tooltip: "Show output"))
         hide_output = false;
@@ -290,7 +300,7 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
     }
     Document d = docs[selected];
     if (jump) {
-      ui.code_editor_goto(d.path, problem, problem_column);
+      ui.code_editor_goto(d.path, target_line, target_column);
       jump = false;
     }
     cui_theme *theme = ui.theme_get();
@@ -304,44 +314,73 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
     if (result.changed) {
       edited_since_run = true;
       docs[selected].changed = strcmp(d.source.buffer, d.original) != 0;
-      problem = 0;
+      problems.clear();
     }
     if (result.refused) status = "Edit exceeds file capacity";
   }
 }
 
-static void log_pane(Ui ui, String id, cui_terminal_buffer *buffer, float size) {
-  cui_theme *theme = ui.theme_get();
-  float radius = theme.radius_control;
-  defer theme.radius_control = radius;
-  theme.radius_control = 0;
-  ui.terminal(id, *buffer, height: -1, size: size, no_input: true);
+static void go_to_problem(int index) {
+  if (index < 0 || strcmp(problem_at(index).file, docs[selected].path)) return;
+  target_line = problem_at(index).line;
+  target_column = problem_at(index).column;
+  page = CODE_VIEW;
+  jump = true;
 }
 
-static void build_panel(Ui ui, bool single, bool compact) {
+// Allow for the status bar, two rows of filters and CUI's 80 px list minimum.
+enum { BUILD_MIN = 112, FILTERED_MIN = 188 };
+static void build_panel(Ui ui, bool single, bool compact, float height) {
   bool open = compact ? short_panel : panel;
-  ui.toolbar ("build-tools") {
-    if (single) ui.text("Build", font: medium);
-    else if (ui.toolbar_button(open ? CUI_ICON_CHEVRON_DOWN : CUI_ICON_CHEVRON_RIGHT,
-                               label: "Build")) {
+  int problem_count = (int)problems.length;
+  bool issues = problem_count && show_problems && (single || open);
+  ui.box (width: fill, bg: surface_muted)
+  ui.status_bar ("build-tools") {
+    if (single) ui.status_bar_text("Build");
+    else if (ui.status_bar_item("Build", icon: open ? CUI_ICON_CHEVRON_DOWN : CUI_ICON_CHEVRON_RIGHT,
+                                tooltip: open ? "Hide build details" : "Show build details")) {
       if (compact) short_panel = !open;
       else panel = !open;
     }
-    ui.toolbar_separator();
-    if ((status == "Running" || status == "Finished") && timing != "")
-      ui.text(timing, size: 13, color: text_secondary);
-    if (!live || status != "Running")
-      ui.text(status, size: 13, color: text_secondary);
-    if (problem && ui.button(%"Go to line $problem", size: sm)) {
-      page = CODE_VIEW;
-      jump = true;
+    if (problem_count) {
+      if (ui.status_bar_item(issues ? "Log" : %"Problems ($problem_count)",
+                             icon: issues ? CUI_ICON_LIST : CUI_ICON_CIRCLE_ALERT,
+                             tooltip: issues ? "Show build log" : "Show problems")) {
+        show_problems = !issues;
+        if (compact) short_panel = true;
+        else panel = true;
+      }
+      if (issues) {
+        int index = 0;
+        while (index < problem_count && strcmp(problem_at(index).file, docs[selected].path)) index++;
+        if (index < problem_count && ui.status_bar_item(%"Go to line $(problem_at(index).line)###jump",
+                                                        icon: arrow_right, tooltip: "Go to source")) {
+          go_to_problem(index);
+        }
+      }
     }
+    if (status == "Failed") ui.status_bar_text(status, icon: circle_x, tone: danger);
+    else if ((status == "Running" || status == "Finished") && timing != "")
+      ui.status_bar_text(timing, icon: check, tone: success);
+    else ui.status_bar_text(status);
     if (!single) {
-      ui.toolbar_spacer();
-      position_label(ui);
+      ui.status_bar_spacer();
+      ui.status_bar_text(%"Ln $line, Col $column");
     }
   }
-  if (single || open) log_pane(ui, "build", &logbook, 13);
+  if (!single && !open) return;
+  if (issues) {
+    bool brief = height < FILTERED_MIN - 1;
+    cui_problems_result result = ui.problems(brief ? "brief" : "problems", problems,
+                                             height: -1, no_toolbar: brief);
+    go_to_problem(result.activated);
+  } else {
+    cui_theme *theme = ui.theme_get();
+    float radius = theme.radius_control;
+    defer theme.radius_control = radius;
+    theme.radius_control = 0;
+    ui.log_view("build", logbook, height: -1, no_toolbar: true, size: 12);
+  }
 }
 
 static void result_pane(Ui ui, float width, bool single, bool stacked) {
@@ -358,8 +397,9 @@ static void result_pane(Ui ui, float width, bool single, bool stacked) {
         ui.text("Previous build", size: 13, color: text_secondary);
       if (expanded || (single && (live || busy))) execution(ui);
       if (live) {
-        if (ui.button("Install", icon: download, size: sm,
-                      variant: previous ? CUI_BUTTON_SECONDARY : CUI_BUTTON_PRIMARY)) ide_host();
+        if (expanded || single) ui.toolbar_separator();
+        if (previous ? ui.toolbar_button(download, label: "Install") :
+                       ui.toolbar_primary(download, label: "Install")) ide_host();
         if (!footer && ui.toolbar_button(expanded ? CUI_ICON_MINIMIZE_2 : CUI_ICON_MAXIMIZE_2,
                                          tooltip: expanded ? "Split" : "Expand"))
           expanded = !expanded;
@@ -376,7 +416,13 @@ static void result_pane(Ui ui, float width, bool single, bool stacked) {
         ide_place(r.x / view.x, r.y / view.y, r.w / view.x, r.h / view.y,
                   footer ? expanded : -1);
     } else {
-      log_pane(ui, "output", &output, 15);
+      {
+        cui_theme *theme = ui.theme_get();
+        float radius = theme.radius_control;
+        defer theme.radius_control = radius;
+        theme.radius_control = 0;
+        ui.terminal("output", output, height: -1, size: 15, no_input: true);
+      }
       if (waiting) ui.row (width: fill, gap: 4, align: center) {
         int typed = ui.input("stdin", input, placeholder: "Enter a line", size: sm, width: fill);
         bool send = ui.button("Send", size: sm, variant: primary);
@@ -432,33 +478,35 @@ static float divider_keys(Ui ui, String name, bool vertical, float first,
   return fmaxf(minimum, fminf(first, maximum));
 }
 
-static void source_pane(Ui ui, float width, float height, bool visible) {
+static void source_pane(Ui ui, float height, bool visible) {
   bool compact = height < 460;
   if (!(compact ? short_panel : panel)) {
     ui.column (width: fill, height: fill) {
-      edit(ui, width, visible, false);
-      build_panel(ui, false, compact);
+      edit(ui, visible, false);
+      build_panel(ui, false, compact, 0);
     }
     return;
   }
   float available = height - 1;
-  float size = fminf(log_height, available * .5f);
+  float minimum = problems.length && show_problems && available >= 2 * FILTERED_MIN
+                ? FILTERED_MIN : BUILD_MIN;
+  float size = fminf(fmaxf(log_height, minimum), available * .5f);
   float ratio = 1 - size / available;
   float before = ratio;
   ui.split ("build-size", ratio, vertical: true, width: fill, height: height,
-            min_first: available * .5f, min_second: 96) {
-    edit(ui, width, visible, false);
+            min_first: available * .5f, min_second: minimum) {
+    edit(ui, visible, false);
     ui.split_next();
-    build_panel(ui, false, compact);
+    build_panel(ui, false, compact, (1 - ratio) * available);
   }
   float first = divider_keys(ui, "build-size", true, ratio * available,
-                             available * .5f, available - 96, available - LOG_HEIGHT);
+                             available * .5f, available - minimum, available - LOG_HEIGHT);
   if (first != before * available) log_height = available - first;
 }
 
 static void workspace(Ui ui, float width, float height, bool visible, bool stacked) {
   if (hide_output) {
-    source_pane(ui, width, height, visible);
+    source_pane(ui, height, visible);
     return;
   }
   float available = (stacked ? height : width) - 1;
@@ -469,8 +517,7 @@ static void workspace(Ui ui, float width, float height, bool visible, bool stack
   ui.split ("output-size", ratio, vertical: stacked, width: width, height: height,
             min_first: minimum, min_second: stacked ? 276 : OUTPUT_MIN) {
     size = (1 - ratio) * available;
-    source_pane(ui, stacked ? width : available - size,
-                stacked ? available - size : height, visible);
+    source_pane(ui, stacked ? available - size : height, visible);
     ui.split_next();
     result_pane(ui, stacked ? width : size, false, stacked);
   }
@@ -511,17 +558,17 @@ static void draw(Ui ui) {
       ui.column (width: fill, height: fill) {
         ui.column (width: fill, height: fill) {
           if (page == OUTPUT_VIEW) result_pane(ui, view.x, true, false);
-          else if (page == BUILD_VIEW) build_panel(ui, true, false);
-          else edit(ui, view.x, false, true);
+          else if (page == BUILD_VIEW) build_panel(ui, true, false, view.y - 36);
+          else edit(ui, false, true);
         }
-        ui.toolbar ("views") {
+        ui.row (width: fill, height: 36, pad_x: 6, align: center, gap: 4, bg: surface) {
           ui.segmented("page", %("Code" "Output" "Build"), page, size: sm);
-          ui.toolbar_spacer();
+          ui.box (width: fill) {}
           if (page == CODE_VIEW) {
-            restore(ui);
-            position_label(ui);
+            restore(ui, true);
+            ui.text(%"Ln $line, Col $column", size: 12, color: text_secondary, nowrap: true);
           }
-          if (page == BUILD_VIEW && busy) execution(ui);
+          if (page == BUILD_VIEW && busy && ui.button("Stop", size: sm, variant: ghost, icon: square)) run = true;
         }
       }
     } else if (show) {
@@ -579,10 +626,11 @@ int main(int argc, char **argv) {
   filter = TextField.of("", 128);
   for (int i = 0; i < count; i++) docs[i].shown = true;
   input = TextField.of("", 4096);
-  cui_terminal_init(&logbook, history, sizeof history, entries, 512);
+  problems = Block.new(sizeof(cui_diagnostic));
+  cui_log_init(&logbook, entries, 512, history, sizeof history);
   cui_terminal_init(&output, transcript, sizeof transcript, rows, 8192);
-  logbook.printf(ide_available() ? "Press Run to build the selected example.\n" :
-                 "Open the browser version to compile and run.\n");
+  logbook.append(CUI_LOG_INFO, "%s", ide_available() ? "Press Run to build the selected example." :
+                 "Open the browser version to compile and run.");
   if (argc == 3 && !strcmp(argv[1], "--shot")) {
     Offscreen screen = auto Offscreen.open(1280, 800);
     screen.ui().set_theme(CUI_THEME_DARK);

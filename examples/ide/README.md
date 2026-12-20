@@ -5,9 +5,9 @@ build log and output. Each file is a separate program. Filter by filename.
 Enter selects the first match. Escape clears Filter. Back and Forward
 revisit files even with the sidebar hidden. Switching files stops execution.
 
-Use minus and plus beside Run to resize the editor text. Select the number
-to reset the size to 15. In narrow panes, open the T button for these
-controls. The editor keeps the size across files until you reload the page.
+Select T beside Run to change the editor font size. Drag the value or
+type a size in pixels. The reset arrow restores 15 px. The editor keeps
+the size across files until you reload the page.
 The line and column appear at the right end of the bar below the editor.
 
 Drag a divider or click it and use the arrow keys to resize the panes.
@@ -26,8 +26,11 @@ draft with its original source. Drafts survive switching files until reload.
 
 The browser [adapter](compiler.mjs) keeps the compiled module and compiler
 workers outside the IDE's memory. A new launch clears the output. A failed
-build leaves the previous output visible. Use the build panel to jump to
-an x2c source error. Generated C locations stay in the log.
+build leaves the previous output visible. Problems groups diagnostics by
+file. Filter them by severity or text when space permits. Select Log to
+read the compiler messages. Go to line jumps to the first diagnostic in
+the current source. Generated C locations appear in both views and do
+not move the source cursor.
 
 ## Graphical examples
 

@@ -102,9 +102,14 @@ export function compiler() {
     }
     function fail(error) {
       events.push([FAILED, error]);
-      const line = error.split("\n").find(text => text.startsWith(input + ":"));
-      const match = line?.slice(input.length).match(/^:(\d+):(\d+)/);
-      if (match) events.push([LOCATION, match[1] + ":" + match[2]]);
+      for (const row of error.split("\n")) {
+        const match = /^(.+?):(\d+):(\d+):\s*(?:(fatal error|error|warning|note):\s*)?(.*)$/.exec(row);
+        if (!match) continue;
+        const [, file, line, column, kind, text] = match;
+        if (file !== input && !kind) continue;
+        // A diagnostic comes from one line, so each field is newline-free.
+        events.push([LOCATION, [file, line, column, kind || "error", text].join("\n")]);
+      }
     }
     function launch() {
       if (ui) return openApp({...executable, interruptible:true});
