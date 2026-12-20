@@ -18,7 +18,7 @@ static Document samples[] = {
 enum { CONSOLE_COUNT = sizeof samples / sizeof samples[0] };
 static Document *docs;
 static int count, graphics_start;
-static bool live, expanded, waiting;
+static bool live, expanded, waiting, footer;
 static TextField input;
 static int selected, line, column, problem, problem_column;
 static bool edited_since_run;
@@ -66,7 +66,7 @@ static void play(void) {
 }
 
 // Matches compiler.mjs. Only a new launch replaces the previous output.
-enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED, INPUT, TOGGLE_SIZE };
+enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED, INPUT, TOGGLE_SIZE, FOOTER_READY };
 
 static void receive(void) {
   int event;
@@ -95,6 +95,8 @@ static void receive(void) {
         status = "Running";
         break;
       case READY:
+      case FOOTER_READY:
+        footer = event == FOOTER_READY;
         live = true;
         busy = false;
         status = "Running";
@@ -183,7 +185,6 @@ static void build_panel(Ui ui) {
 static void result_pane(Ui ui) {
   ui.column (width: fill, height: fill, gap: 8) {
     if (live) {
-      bool footer = docs[selected].path == "examples/cbn/hp.x";
       ui.row (width: fill, align: center) {
         ui.box (width: fill) ui.text("OUTPUT", size: 11, color: text_secondary);
         if (ui.button("Install", size: sm)) ide_host();
@@ -215,11 +216,34 @@ static void result_pane(Ui ui) {
   }
 }
 
+static void navigation(Ui ui) {
+  ui.column (gap: 8, justify: start, height: fill) {
+    if (ui.icon_button(folder, tooltip: "Explorer")) explorer = !explorer;
+    if (ui.icon_button(terminal, tooltip: "Build log")) panel = !panel;
+  }
+  if (explorer) sidebar(ui);
+}
+
+static void workspace(Ui ui, bool compact) {
+  static float vertical = 0.74f;
+  if (panel) {
+    ui.split ("build-split", vertical, vertical: true, width: fill, height: fill,
+              min_first: compact ? 68 : 120, min_second: compact ? 54 : 120) {
+      edit(ui);
+      ui.split_next();
+      build_panel(ui);
+    }
+  } else edit(ui);
+}
+
 static void draw(Ui ui) {
-  static float horizontal = 0.63f, vertical = 0.74f;
+  static float horizontal = 0.63f;
   receive();
   bool run = ide_available() && ui.shortcut(CUI_MOD_PRIMARY, CUI_KEY_ENTER);
-  bool narrow = ui.viewport_size().x < 940;
+  cui_vec2 view = ui.viewport_size();
+  bool simulation = live && footer;
+  bool landscape = simulation && view.y < 580 && view.x >= 580;
+  bool narrow = view.x < 940 && !landscape;
   ui.column (width: fill, height: fill, bg: background, gap: 6, pad: 8) {
     ui.row (width: fill, align: center, gap: 12) {
       ui.text("x2c", size: 20, font: medium, color: accent);
@@ -238,20 +262,18 @@ static void draw(Ui ui) {
     }
     if (expanded) result_pane(ui);
     else ui.row (width: fill, height: fill, gap: 6) {
-      ui.column (gap: 8, justify: start, height: fill) {
-        if (ui.icon_button(folder, tooltip: "Explorer")) explorer = !explorer;
-        if (ui.icon_button(terminal, tooltip: "Build log")) panel = !panel;
-      }
-      if (explorer) sidebar(ui);
+      // On small screens keep the explorer beside the editor.
+      // The simulation needs the full width below them.
+      bool stacked = narrow && simulation;
+      bool beside_editor = stacked || landscape;
+      if (!beside_editor) navigation(ui);
       ui.split ("output-split", horizontal, vertical: narrow, width: fill, height: fill,
-                min_first: 190, min_second: 110) {
-        if (panel) {
-          ui.split ("build-split", vertical, vertical: true, width: fill, height: fill) {
-            edit(ui);
-            ui.split_next();
-            build_panel(ui);
-          }
-        } else edit(ui);
+                min_first: stacked ? 100 : 190, min_second: stacked ? 278 : simulation ? 320 : 110) {
+        if (beside_editor) ui.row (width: fill, height: fill, gap: 6) {
+          navigation(ui);
+          workspace(ui, stacked);
+        }
+        else workspace(ui, false);
         ui.split_next();
         result_pane(ui);
       }

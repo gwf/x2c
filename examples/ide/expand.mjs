@@ -3,15 +3,37 @@
 export function sizeButton(container, toggle) {
   const button = container.ownerDocument.createElement("button");
   button.type = "button";
-  button.style.cssText = `position:absolute;right:0;bottom:0;width:44px;height:44px;
-    display:grid;place-items:center;padding:0;border:0;background:#191919;
-    color:#eee;cursor:pointer;border-radius:6px;outline-offset:-4px`;
-  button.onmouseenter = () => button.style.background = "#353535";
-  button.onmouseleave = () => button.style.background = "#191919";
+  const size = navigator.maxTouchPoints > 0 ? 44 : 36;
+  button.style.cssText = `position:absolute;right:6px;bottom:4px;width:${size}px;height:${size}px;
+    display:grid;place-items:center;padding:0;border:0;background:transparent;
+    color:#eee;cursor:pointer;border-radius:10px;outline-offset:1px;transition:background 100ms`;
+  function paint() {
+    button.style.background = button.matches(":active") ? "#353535"
+      : button.matches(":hover") ? "#272727" : "transparent";
+    button.style.outline = button.matches(":focus-visible") ? "2px solid #79b9ff" : "none";
+  }
+  for (const event of ["pointerenter", "pointerleave", "pointerdown", "pointerup", "focus", "blur"])
+    button.addEventListener(event, paint);
   button.onclick = toggle;
   container.append(button);
   let current;
-  return expanded => {
+  function key(command) {
+    if (command === "focus") {
+      button.focus({preventScroll:true});
+      button.style.outline = "2px solid #79b9ff";
+    }
+    if (command === "restore" && current) toggle();
+  }
+  // Keep SDL's window key handlers away from the native button.
+  for (const type of ["keydown", "keypress", "keyup"])
+    button.addEventListener(type, event => event.stopPropagation());
+  button.onkeydown = event => {
+    if (event.key === "Escape" && current) {
+      event.preventDefault();
+      toggle();
+    }
+  };
+  function show(expanded) {
     if (current === expanded) return;
     current = expanded;
     button.title = expanded ? "Restore size" : "Expand app";
@@ -19,10 +41,11 @@ export function sizeButton(container, toggle) {
     button.setAttribute("aria-expanded", String(expanded));
     const corners = expanded ? "M10 4v6H4m10-6v6h6M4 14h6v6m10-6h-6v6"
                              : "M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6";
-    button.innerHTML = `<svg width="19" height="19" viewBox="0 0 24 24"
+    button.innerHTML = `<svg width="${size / 2}" height="${size / 2}" viewBox="0 0 24 24"
       stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"
       stroke-linejoin="round" aria-hidden="true"><path d="${corners}"/></svg>`;
-  };
+  }
+  return {show, key};
 }
 
 // The slot keeps its place in the article. The browser promotes the live
@@ -32,13 +55,21 @@ export function embedHodgepodge(slot, url) {
   panel.style.cssText = "position:relative;width:100%;height:100%;border:0;padding:0;margin:0";
   const frame = document.createElement("iframe");
   frame.title = "Hodgepodge machine";
-  frame.src = url;
+  const player = new URL(url, document.baseURI);
+  player.searchParams.set("embed", "1");
+  frame.src = player.href;
   frame.style.cssText = "display:block;border:0;width:100%;height:100%";
+  frame.onload = () => {
+    const {port1, port2} = new MessageChannel();
+    port1.onmessage = event => size.key(event.data);
+    frame.contentWindow.postMessage("embed-keys", player.origin, [port2]);
+  };
   panel.append(frame);
-  slot.append(panel);
   const inline = panel.style.cssText;
-  const show = sizeButton(panel, () => {
+  let restoreFocus = false;
+  const size = sizeButton(panel, () => {
     if (panel.matches(":popover-open")) {
+      restoreFocus = true;
       panel.hidePopover();
     } else {
       panel.popover = "auto";
@@ -46,13 +77,18 @@ export function embedHodgepodge(slot, url) {
       panel.showPopover();
     }
   });
-  show(false);
+  size.show(false);
   panel.ontoggle = () => {
     const expanded = panel.matches(":popover-open");
     if (!expanded) {
       panel.removeAttribute("popover");
       panel.style.cssText = inline;
     }
-    show(expanded);
+    size.show(expanded);
+    if (!expanded && restoreFocus) {
+      restoreFocus = false;
+      size.key("focus");
+    }
   };
+  slot.append(panel);
 }

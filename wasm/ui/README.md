@@ -80,6 +80,23 @@ A normal site build omits the editor. Selecting an example loads no compiler or 
   the section bytes and adjusts those addresses by the difference
   between the two section bases. Different bindings require a new SDK.
 
+## Optional keyboard handoff for embedded apps
+
+[Hodgepodge](../../examples/cbn/hp.x) is the pilot. The linker exports
+`x2c_embed_keys` only when the program defines it. This unsigned byte
+records the keyboard state of the current frame. Bit 0 keeps Escape and
+Tab in an open panel. Bit 1 identifies the last control before the
+browser's size button. A zero value allows Escape to request restoration.
+The host reads the byte directly without calling suspended Wasm code.
+
+For a participating app the IDE puts the size button in the footer.
+The [page adapter](../../examples/ide/expand.mjs) requests the same
+behavior with `embed=1` and supplies a message port to the player origin.
+Only focus and restore requests travel back on that port. The browser
+sets `X2C_EMBED=1` in these contexts. The guest reserves a Tab stop
+behind the button so that keyboard focus can leave the canvas.
+A standalone launch needs no containing page or keyboard messages.
+
 ## Browser requirements
 
 Use trusted examples in a browser with Memory64, exception handling,

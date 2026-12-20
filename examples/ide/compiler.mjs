@@ -3,7 +3,7 @@
 import {sizeButton} from "./expand.mjs";
 
 const STAGE = 1, OUTPUT = 2, LAUNCH = 3, EXITED = 4, FAILED = 5, LOCATION = 6,
-  READY = 7, CLOSED = 8, INPUT = 9, TOGGLE_SIZE = 10;
+  READY = 7, CLOSED = 8, INPUT = 9, TOGGLE_SIZE = 10, FOOTER_READY = 11;
 
 export function compiler() {
   const events = [];
@@ -15,18 +15,7 @@ export function compiler() {
   let frame, pending;
   function place(x, y, width, height, footer) {
     if (!frame || width <= 0 || height <= 0) return;
-    if (footer >= 0) {
-      if (!frame.showSize) {
-        const toggle = () => events.push([TOGGLE_SIZE, ""]);
-        const body = frame.contentDocument.body;
-        frame.showSize = sizeButton(body, toggle);
-        body.addEventListener("keydown", event => {
-          if (event.key === "Escape" && event.target.matches('button[aria-expanded="true"]'))
-            toggle();
-        });
-      }
-      frame.showSize(!!footer);
-    }
+    if (footer >= 0) frame.size.show(!!footer);
     Object.assign(frame.style, {
       left:x * 100 + "%", top:y * 100 + "%",
       width:width * 100 + "%", height:height * 100 + "%", visibility:"visible"
@@ -45,12 +34,16 @@ export function compiler() {
       <script type="module" src="./ui/host.mjs"></script>`;
     function report(data) {
       if (!next.isConnected) return;
-      if (data.ready) {
+      if (data.embedKey) {
+        if (next === frame) frame.size?.key(data.embedKey);
+      } else if (data.ready) {
         frame?.remove();
         frame = next;
         frame.program = program;
         pending = null;
-        events.push([READY, "Application running"]);
+        if (program.embedded)
+          frame.size = sizeButton(frame.contentDocument.body, () => events.push([TOGGLE_SIZE, ""]));
+        events.push([frame.size ? FOOTER_READY : READY, "Application running"]);
       } else if (data.stdout) {
         stage(data.stdout.trimEnd());
       } else {
@@ -103,7 +96,11 @@ export function compiler() {
       if (match) events.push([LOCATION, match[1] + ":" + match[2]]);
     }
     function launch() {
-      if (ui) return openApp({...executable, interruptible:true});
+      if (ui) {
+        const embedded = WebAssembly.Module.exports(executable.module)
+          .some(e => e.kind === "global" && e.name === "x2c_embed_keys");
+        return openApp({...executable, interruptible:true, embedded});
+      }
       events.push([LAUNCH, "Running"]);
       runner.postMessage({module:executable.module, interactive:true});
     }

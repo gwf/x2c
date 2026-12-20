@@ -61,11 +61,31 @@ try {
     assert.equal(await page.evaluate(() => builds.at(-1)), "examples/cbn/hp.x");
     const first = await app.elementHandle();
     const width = (await app.boundingBox()).width;
-    await canvas.click({position:{x:40,y:28}, delay:100});
+    await canvas.click({position:{x:24,y:22}, delay:100}); // Pause on both pointer layouts.
     const guest = page.frameLocator('iframe[title="Program output"]');
-    await guest.getByRole("button", {name:"Expand app"}).click();
+    const expand = guest.getByRole("button", {name:"Expand app"});
+    const restore = guest.getByRole("button", {name:"Restore size"});
+    await page.keyboard.press("F6");
+    await expand.evaluate(button => {
+      if (button !== document.activeElement) throw Error("F6 did not focus Expand");
+    });
+    await page.keyboard.press("Enter");
     await page.waitForFunction(w => document.querySelector("iframe").clientWidth > w, width + 100);
-    await guest.getByRole("button", {name:"Restore size"}).click();
+    await restore.waitFor();
+    await canvas.click({position:{x:230, y:180}});
+    await page.keyboard.press("Escape");
+    await expand.waitFor();
+    await page.waitForFunction(w => document.querySelector("iframe").clientWidth === w, Math.round(width));
+    for (const [w, h] of [[390,844], [844,390], [960,720]]) {
+      await page.setViewportSize({width:w, height:h});
+      await page.waitForFunction(([w,h]) => {
+        const r = document.querySelector("iframe").getBoundingClientRect();
+        return r.width >= 319 && r.height >= 239 && r.right <= w && r.bottom <= h;
+      }, [w,h]);
+    }
+    await page.setViewportSize({width:1280, height:800});
+    await expand.click();
+    await restore.click();
     await page.waitForFunction(w => document.querySelector("iframe").clientWidth === w, Math.round(width));
     assert.ok(await first.evaluate(frame => frame === document.querySelector("iframe")));
     await edit("int main(");

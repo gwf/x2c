@@ -70,6 +70,11 @@ directory. `maps1d.c`, the plot drivers and the utilities support those programs
   60 generations per second. Step pauses and advances one generation.
   Restart repeats the initial grid with the current rule. Open Parameters
   and lower Growth to 12. Compare the waves with Growth at 34.
+  On a short display, select one of the three parameters at a time.
+  Reset restores all three defaults. The sliders and numeric fields
+  use whole steps for Growth and tenths for the two divisors.
+  On touchscreens, tap the minus or plus beside the slider for one step.
+  In narrow views, look under More for Restart, Help and, when needed, Step.
   Click the color ramp to advance. Use the arrows to revisit colors.
   The ramp runs from healthy to ill. Color changes leave the cells alone.
   See [embedding Hodgepodge](../ide/README.md#embed-hodgepodge).

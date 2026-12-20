@@ -1,6 +1,6 @@
 // package.mjs appends this to the Emscripten module for both the
 // editor frame and the standalone HTML application.
-window.launch = async ({module, offset, asm, interruptible}, report, restore) => {
+window.launch = async ({module, offset, asm, interruptible, embedded}, report, restore) => {
   const canvas = document.querySelector('canvas');
   if (!WebAssembly.Suspending) throw Error('x2cui requires WebAssembly JSPI.');
   if (!canvas.getContext('webgl2')) throw Error('x2cui requires WebGL 2.');
@@ -29,6 +29,22 @@ window.launch = async ({module, offset, asm, interruptible}, report, restore) =>
     }
     const instance = new WebAssembly.Instance(module, imports);
     const e = instance.exports;
+    // Opted-in apps publish one byte at the end of each frame. Read it
+    // before SDL handles the key, without re-entering suspended Wasm.
+    if (embedded && e.x2c_embed_keys instanceof WebAssembly.Global) {
+      const address = Number(e.x2c_embed_keys.value);
+      window.addEventListener('keydown', event => {
+        if (event.target !== canvas || event.ctrlKey || event.metaKey || event.altKey) return;
+        const flags = new Uint8Array(e.memory.buffer)[address];
+        if (flags & 1) return; // A guest panel owns Escape and Tab.
+        const focus = event.key === 'F6' || (event.key === 'Tab' && !event.shiftKey && (flags & 2));
+        if (!focus && event.key !== 'Escape') return;
+        event.preventDefault();
+        // Let SDL advance to the guest's matching final Tab stop.
+        if (event.key !== 'Tab') event.stopImmediatePropagation();
+        if (!event.repeat) report({embedKey:focus ? 'focus' : 'restore'});
+      }, true);
+    }
     const base = e.__start_em_asm.value;
     const actual = new Uint8Array(e.memory.buffer, Number(base), Number(e.__stop_em_asm.value - base));
     if (actual.length !== asm.length || !asm.every((v, i) => v === actual[i]))
@@ -44,6 +60,7 @@ window.launch = async ({module, offset, asm, interruptible}, report, restore) =>
     // Report touchscreen availability at startup, including on hybrid laptops.
     preRun: [({ENV}) => {
       if (navigator.maxTouchPoints > 0) ENV.X2C_TOUCH = '1';
+      if (embedded) ENV.X2C_EMBED = '1';
     }],
     print:line => report({stdout:line + '\n'}),
     onRuntimeInitialized:() => { if (!restore) report({ready:true}); },
