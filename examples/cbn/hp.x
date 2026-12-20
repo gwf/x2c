@@ -100,6 +100,18 @@ static void paint(
     }
 }
 
+static void parameter(
+  Ui ui, String label, String id, double &value, double low, double high, int scale) {
+  ui.row (width: fill, gap: 12, align: center) {
+    // Use whole slider ticks so both inputs produce the same tenths.
+    float tick = round(value * scale);
+    if (ui.slider(label, tick, low * scale, high * scale, step: 1))
+      value = tick / (double)scale;
+    ui.number(id, value, low, high, width: 104, step: 1.0 / scale,
+              decimals: scale == 1 ? 0 : 1);
+  }
+}
+
 static void explain(Ui ui) {
   ui.text("The ramp runs from healthy through infected to ill. "
           "Ill cells recover in one generation.");
@@ -154,17 +166,11 @@ int main(void) {
         if (ui.icon_button(sliders_horizontal, size: lg, variant: ghost,
                            tooltip: "Parameters"))
           ui.popover_toggle("parameters");
-        ui.popover ("parameters", width: 260, placement: bottom_end) {
+        ui.popover ("parameters", width: 296, placement: bottom_end) {
           ui.label("Infection rule");
-          ui.row (width: fill, gap: 8, align: center) {
-            float growth = rule.g;
-            if (ui.slider("Growth", growth, 0, 99, step: 1)) rule.g = growth;
-            ui.number("g", rule.g, 0, 99, width: 100);
-          }
-          ui.number("k1", rule.k1, 0.5, 10, label: "Infection divisor",
-                    width: fill, step: 0.1, decimals: 1);
-          ui.number("k2", rule.k2, 0.5, 10, label: "Illness divisor",
-                    width: fill, step: 0.1, decimals: 1);
+          parameter(ui, "Growth", "g", rule.g, 0, 99, 1);
+          parameter(ui, "Infection divisor", "k1", rule.k1, 0.5, 10, 10);
+          parameter(ui, "Illness divisor", "k2", rule.k2, 0.5, 10, 10);
           if (ui.button("Restore defaults")) rule = defaults;
           if (inline_help) explain(ui);
         }
