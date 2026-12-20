@@ -24,7 +24,7 @@ if (embedded) window.addEventListener("message", event => {
 });
 
 // Do not give a shared program the site's origin or access to stored builds.
-async function run(bytes) {
+async function run(bytes, saved = false) {
   if (await digest(bytes) !== id) throw Error("This build differs from the running app. Use the original file.");
   const {asm, offset} = await (await fetch("./bindings.json")).json();
   const host = await (await fetch("./host.mjs")).text();
@@ -51,11 +51,12 @@ async function run(bytes) {
       keys?.postMessage(data.embedKey);
     } else if (data.ready) {
       document.querySelector("main").hidden = true;
-      caches.open("ide-builds").then(cache => cache.put(key, new Response(bytes)))
-        .catch(() => {
-          document.querySelector("#offline").hidden = false;
-          document.querySelector("#offline").textContent = "Could not save this build.";
-        });
+      const offline = document.querySelector("#offline");
+      offline.saveBuild = saved ? null : async () => {
+        const cache = await caches.open("ide-builds");
+        await cache.put(key, new Response(bytes));
+      };
+      offline.dispatchEvent(new Event("build-ready"));
     } else if (data.error || data.code !== undefined) {
       frame.remove();
       document.querySelector("main").hidden = false;
@@ -104,7 +105,9 @@ async function openBuild() {
   }
   const label = Object.hasOwn(labels, name) ? labels[name] : name;
   const title = location.hash ? label + " " + id.slice(0, 4) : label;
-  document.title = document.querySelector("h1").textContent = title;
+  document.title = title;
+  document.querySelector("h1").textContent = label;
+  document.querySelector("#identity").textContent = "Build " + id.slice(0, 8);
   document.querySelector('meta[name="apple-mobile-web-app-title"]').content = title;
   // WebKit keeps the first manifest. Include the exact build and any edit.
   const icon = document.querySelector('link[rel="apple-touch-icon"]').href;
@@ -116,8 +119,9 @@ async function openBuild() {
   link.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
   document.head.append(link);
   if (!WebAssembly.Suspending) throw Error("This app requires WebAssembly JSPI. Update Safari and iOS.");
+  document.querySelector("#install").setAttribute("data-x2c-install", "");
   const saved = await caches.match(key).catch(() => null);
-  if (saved) return run(await saved.arrayBuffer());
+  if (saved) return run(await saved.arrayBuffer(), true);
   if (!location.hash) {
     const response = await fetch(name + ".wasm.gz");
     if (!response.ok) throw Error("The original build is unavailable.");

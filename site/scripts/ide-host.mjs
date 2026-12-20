@@ -35,9 +35,10 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
   link.removeAttribute("href");
   link.textContent = "";
   message.textContent = "Preparing the running build...";
-  document.querySelector("#network").textContent =
-    location.protocol !== "https:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
-      ? "For installation on another device, open the IDE at a reachable HTTPS address." : "";
+  const local = location.protocol !== "https:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  dialog.querySelector("figcaption").textContent = local ? "Local preview only" : "Scan with your iPhone camera";
+  document.querySelector("#network").textContent = local
+    ? "To scan from another device, reopen the IDE at an HTTPS address your iPhone can reach." : "";
   dialog.showModal();
   try {
     const url = new URL("./app/", location.href);
@@ -58,7 +59,9 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
     qr.innerHTML = code.createSvgTag({cellSize:6, scalable:true});
     link.href = url.href;
     link.textContent = "Open app";
-    dialog.classList.toggle("file", url.hash === "#file");
+    const needsFile = url.hash === "#file";
+    dialog.classList.toggle("file", needsFile);
+    dialog.querySelector("#actions").prepend(needsFile ? save : link);
     message.textContent = url.hash === "#file"
       ? "Save this build to Files on your iPhone first. Then open the setup link and choose the saved file from the Home Screen app."
       : url.hash ? "The link contains your edits. Share only with people you trust. Choose Build and open from the Home Screen while online."
