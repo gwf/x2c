@@ -181,7 +181,7 @@ int main(void) {
     title: "Hodgepodge machine", min_width: 320, min_height: 240);
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
-  Rule defaults = {17, 2.6, 3}, rule = defaults;
+  Rule defaults = {13, 2.6, 3}, rule = defaults;
   static unsigned char cells[CAPACITY], next[CAPACITY];
   World world = {.cells = cells, .next = next};
   static cui_color pixels[CAPACITY];
