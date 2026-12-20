@@ -20,15 +20,18 @@
   #install {white-space:nowrap;position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;
     transform:translateX(-50%);z-index:2;border-radius:24px;box-shadow:0 3px 18px #0005;
     color:white;background:#235bc2;padding:11px 20px;font-size:16px}
-  body:has(#install:not([hidden])) iframe {height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 64px);
-    bottom:auto}
+  body {--bar:0px}
+  body:has(#install:not([hidden])) {--bar:64px}
+  body:has(#offline[data-state="error"]) {--retry:76px}
+  body #offline[data-transient]:not([hidden]) {top:auto;bottom:calc(env(safe-area-inset-bottom) + var(--bar) + 6px)}
+  body #offline[data-state="error"] {width:max-content;max-width:calc(100% - 48px)}
   a {color:#9ecaff}
   input,button {font:inherit;max-width:100%}
   button {padding:.65rem 1rem;background:#8bbaff;color:#101820;font-weight:600;border:none;border-radius:.6rem}
   iframe {display:block;position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right)
     env(safe-area-inset-bottom) env(safe-area-inset-left);border:0;
     width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));
-    height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+    height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--bar) - var(--retry,0px))}
 </style>
 </head>
 <body>
