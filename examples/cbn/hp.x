@@ -181,7 +181,7 @@ int main(void) {
     title: "Hodgepodge machine", min_width: 320, min_height: 240);
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
-  Rule defaults = {34, 2, 3}, rule = defaults;
+  Rule defaults = {17, 2.6, 3}, rule = defaults;
   static unsigned char cells[CAPACITY], next[CAPACITY];
   World world = {.cells = cells, .next = next};
   static cui_color pixels[CAPACITY];
@@ -191,7 +191,7 @@ int main(void) {
   Palette palette = {0};
   Random.secure_fill(&palette.seed, sizeof palette.seed);
   palette.choose();
-  float speed = 60;
+  float speed = 10;
   int generation = 0;
   double due = 0;
 
