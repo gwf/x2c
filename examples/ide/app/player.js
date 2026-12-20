@@ -7,21 +7,6 @@ const status = document.querySelector("#status");
 const button = document.querySelector("#build");
 const file = document.querySelector("#file");
 const key = new URL("./saved/" + id, location.href);
-// Keep Home Screen labels short. The source stem still selects the build.
-const labels = {
-  assoc:"Recall", bifur1d:"Bifurcation", boids:"Boids", ca:"Automata",
-  counter:"Counter", diffuse:"DLA", eipd:"IPD Ecology", gabump:"Peak",
-  gaipd:"IPD Genes", gastring:"Evolve Text", gasurf:"Nine Peaks",
-  gatask:"GA Tasks", gen1d:"1D Map", gsw:"Sheep & Wolf", henbif:"Henon Bif.",
-  hencon:"Henon Ctrl", henon:"Henon", henwarp:"Henon Warp",
-  hopfield:"Hopfield", hp:"Hodgepodge", ifs:"IFS", julia:"Julia",
-  life:"Life", lorenz:"Lorenz", lotka:"Lotka", lsys:"L-systems",
-  mail:"Mail", mandel:"Mandelbrot", mg:"Mackey-Glass", mlp:"Backprop",
-  mrcm:"MRCM", orders:"Orders", phase1d:"Cobweb", predprey:"Predators",
-  rossler:"Rossler", sipd:"Spatial IPD", spider:"Spider", stutter:"Stutter",
-  termites:"Termites", todo:"To Do", vants:"Virtual Ants",
-  zcs:"ZCS Woods", zcscup:"ZCS Cups"
-};
 const digest = async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))
   .toBase64({alphabet:"base64url", omitPadding:true});
 
