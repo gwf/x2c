@@ -1,6 +1,7 @@
 // Virtual ants. Gary William Flake, The Computational Beauty of Nature.
 // https://github.com/gwf/CBofN/blob/master/src/vants.c
 import "x2cui" with App, Ui;
+module { "chrome.x" }
 #include <math.h>
 
 enum { CAPACITY = 40000, MAX_AGENTS = 50 };
@@ -92,63 +93,49 @@ int main(void) {
   static cui_color pixels[CAPACITY * SCALE * SCALE];
   cui_image_view view = {0};
   cui_texture image = 0;
-  bool running = true, rotated = false, options = false;
-  double due = 0;
-  double count = 1, density = 0, speed = 100;
+  bool running = true, rotated = false;
+  double count = 1, density = 0;
   int index = 0;
   List turns = %("10" "1100" "111010" "1011001" "110100101");
-
+  long long generation = 0;
+  chrome_rate(6000, 30000, 500);
+  bool zoom_controls = false;
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool step, reset;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad_y: 4, gap: 1, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg) || !image;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) ui.column (width: fill, pad: 4, gap: 4) {
-        ui.row (width: fill, gap: 4) {
-          if (ui.number(
-            "n", count, 1, MAX_AGENTS, label: "Ants", width: fill))
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_play(ui, running, step, reset);
+        chrome_panel(ui, "Virtual ants") {
+          if (chrome_reset) {
+            zoom_controls = false;
+            count = 1;
+            density = 0;
+            index = 0;
             reset = true;
-          if (ui.number(
-            "d", density, 0, 0.9, label: "Density", width: fill,
-            step: 0.05, decimals: 2))
-            reset = true;
+          }
+          if (chrome_scrub(ui, "Ants", count, 1, MAX_AGENTS, 1, 0)) reset = true;
+          if (chrome_scrub(ui, "Initial density", density, 0, 0.9, 0.05, 2)) reset = true;
+          if (ui.select("rule", turns, index, width: fill, label: "Turns")) reset = true;
+          ui.checkbox("Show zoom controls", zoom_controls);
         }
-        ui.row (width: fill, gap: 4, align: center) {
-          ui.number(
-            "steps", speed, 1, 500, label: "Steps / frame", width: fill,
-            step: 10);
-          if (ui.select(
-            "rule", turns, index, width: fill, label: "Turns"))
-            reset = true;
-        }
+        chrome_more(ui, running, step, reset, "Each red ant changes a cell and turns by its old color. Try a longer turn rule.");
       }
+      int steps = chrome_steps(ui, running, step);
       cui_vec2 screen = ui.viewport_size();
-      double w = fmax(1, screen.x), h = fmax(1, screen.y - 52);
-      bool advance = step || (running && ui.time() >= due);
-      if (reset) {
+      double w = fmax(1, screen.x), h = fmax(1, screen.y - 2 * chrome_bar_height);
+      if (reset || !image) {
         double aspect = fmin(3, fmax(1.0 / 3, w / h));
         int width = sqrt(CAPACITY * aspect);
+        generation = 0;
         world.seed(width, CAPACITY / width, count, density, turns[index]);
       }
-      else if (advance) {
-        int steps = step ? 1 : speed;
+      else if (steps) {
+        generation += steps;
         for (int i = 0; i < steps; i++)
           for (int j = 0; j < world.count; j++) world.move(world.agents[j]);
       }
-      if (running) {
-        if (reset || advance) due = fmax(due + 1.0 / 60, ui.time());
-        ui.request_redraw();
-      }
-
       // Rotate the image without changing the simulation.
       bool rotate = (w < h) != (world.width < world.height);
       if (reset || rotate != rotated) {
@@ -159,14 +146,15 @@ int main(void) {
       }
       int cols = SCALE * (rotate ? world.height : world.width);
       int rows = SCALE * (rotate ? world.width : world.height);
-      if (!image || advance) {
+      if (!image || steps) {
         paint(world, rotate, pixels);
         if (!image) image = ui.image_create(cols, rows, pixels);
         else cui_image_update(ui, image, 0, 0, cols, rows, pixels, 0);
       }
       ui.image_viewer(
         "world", image, cols, rows, view, width: fill, height: fill,
-        no_toolbar: !options);
+        no_toolbar: !zoom_controls);
+      chrome_footer(ui, String.format("Step %lld", generation));
     }
   }
   if (image) ui.image_destroy(image);

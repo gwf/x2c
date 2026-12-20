@@ -5,6 +5,7 @@
 // https://github.com/gwf/CBofN/blob/master/src/lotka.c
 import "x2cui" with App, Ui, Vec2s;
 #include <math.h>
+module { "chrome.x" }
 
 class Population { double fish, sharks; };
 typedef struct { double a, b, c, d; } Rates;
@@ -81,41 +82,31 @@ int main(void) {
   Rates home = {1.5, 1.5, 0.5, 1.5}, p = home;
   static Trace trace;
   Trace *display = &trace;
-  bool options = false;
   int span = 0;
   trace.count = 250;
   trace.sample(p);
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool changed = false;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad: 4, gap: 2, align: center, wrap: true) {
-        if (ui.select(
-          "span", %("First 250" "All 2500"), span, width: 114))
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        if (ui.select("span", %("First 250" "All 2500"), span, width: 114))
           changed = true;
-        if (ui.button("Step", size: lg))
+        if (chrome_action(ui, CUI_ICON_SKIP_FORWARD, "Next point"))
           trace.cursor = (trace.cursor + 1) % trace.count;
-        if (ui.button("Reset", size: lg)) {
-          p = home;
-          span = 0;
-          changed = true;
+        chrome_panel(ui, "Population rates") {
+          if (chrome_reset) {
+            p = home;
+            span = 0;
+            changed = true;
+          }
+          if (chrome_scrub(ui, "Growth", p.a, 1, 2, 0.05, 2)) changed = true;
+          if (chrome_scrub(ui, "Feeding", p.b, 1, 2, 0.05, 2)) changed = true;
+          if (chrome_scrub(ui, "Nutrition", p.c, 0.25, 1, 0.05, 2)) changed = true;
+          if (chrome_scrub(ui, "Death", p.d, 1, 2, 0.05, 2)) changed = true;
         }
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) ui.row (width: fill, pad: 4, gap: 6, wrap: true) {
-        if (ui.number(
-          "a", p.a, 1, 2, decimals: 2, step: 0.05,
-          label: "Growth", width: 148)) changed = true;
-        if (ui.number(
-          "b", p.b, 1, 2, decimals: 2, step: 0.05,
-          label: "Feeding", width: 148)) changed = true;
-        if (ui.number(
-          "c", p.c, 0.25, 1, decimals: 2, step: 0.05,
-          label: "Nutrition", width: 148)) changed = true;
-        if (ui.number(
-          "d", p.d, 1, 2, decimals: 2, step: 0.05,
-          label: "Death", width: 148)) changed = true;
+        chrome_help(ui, "Drag across time. Fish (blue) feed sharks (gold). Raise Feeding to compare their peaks.");
       }
       if (changed) {
         trace.count = span ? POINTS : 250;
@@ -130,13 +121,8 @@ int main(void) {
         ui.request_redraw();
       }
       Population v = trace.series[trace.cursor];
-      ui.row (width: fill, pad: 4, gap: 6, align: center, wrap: true) {
-        ui.textf("t %.1f", (trace.cursor + 1) * 0.1);
-        ui.text("Fish", color: 0x36caec);
-        ui.textf("%.4f", v.fish);
-        ui.text("Sharks", color: 0xffc855);
-        ui.textf("%.4f", v.sharks);
-      }
+      chrome_footer(ui, String.format("t %.1f   Fish %.4f   Sharks %.4f",
+        (trace.cursor + 1) * 0.1, v.fish, v.sharks));
     }
   }
   return 0;

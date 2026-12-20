@@ -2,6 +2,7 @@
 // https://github.com/gwf/CBofN/blob/master/src/lsys.c
 import "x2cui" with App, TextField, Ui;
 #include <math.h>
+module { "chrome.x" }
 
 // The original Java applet's presets. Each line replaces one letter.
 typedef struct {
@@ -112,6 +113,10 @@ static String draw(Figure &fig, System s) {
   return NULL;
 }
 
+static cui_color ink(double t) {
+  return chrome_color(t, (cui_color){44 + 190 * t * t, 151 + 88 * t, 218 - 115 * t, 255});
+}
+
 // Draw only when the rules or window change. Cache the result for pan
 // and zoom. Limit total brush work even if a rule retraces a long line.
 enum { PIXELS = 1600000 };
@@ -128,7 +133,7 @@ static String paint(const Figure &fig, int w, int h, cui_color *pixels) {
   for (int i = 0; i < fig.count; i++) {
     Stroke line = fig.lines[i];
     double t = (line.to.y - fig.bottom) / fmax(height, 1e-9);
-    cui_color color = {44 + 190 * t * t, 151 + 88 * t, 218 - 115 * t, 255};
+    cui_color color = ink(t);
     int steps = ceil(line.size * scale);
     double dx = (line.to.x - line.from.x) * scale / steps;
     double dy = (line.to.y - line.from.y) * scale / steps;
@@ -156,67 +161,61 @@ int main(void) {
   static cui_color pixels[PIXELS];
   cui_texture image = 0;
   cui_image_view view = {0};
+  bool zoom_controls = false;
   String error = NULL;
   int cols = 0, rows = 0;
-  bool edit = false, menu = false;
+  Array labels = [];
+  for (int i = 0; i < sizeof presets / sizeof presets[0]; i++)
+    labels.push(presets[i].name);
+  List names = labels.list_free();
+  chrome_colors();
+  for (int i = 0; i < 100; i++) chrome_palette.colors[i] = ink(i / 99.0);
 
   while (app.frame()) {
-    bool changed = false;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad: 4, gap: 2, align: center, wrap: true) {
-        if (ui.button(
-          menu ? "Presets" : s.name, icon: list, selected: menu,
-          size: lg, width: 156)) menu = !menu;
-        changed = ui.button("Reset", size: lg);
-        if (ui.button("Rules", size: lg, selected: edit)) {
-          edit = !edit;
-          menu = false;
-        }
-      }
-      if (menu) ui.id ("presets")
-      ui.row (width: fill, pad: 4, gap: 3, wrap: true) {
-        for (int i = 0; i < sizeof presets / sizeof presets[0]; i++) {
-          if (ui.button(
-            presets[i].name, size: lg, width: 148, selected: i == index)) {
-            index = i;
-            changed = true;
+    Pool.open();
+    defer Pool.close();
+    if (chrome_recolor && !chrome_index)
+      for (int i = 0; i < 100; i++) chrome_palette.colors[i] = ink(i / 99.0);
+    bool changed = false, restore = false;
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        restore = ui.select("preset", names, index, width: 138);
+        if (chrome_action(ui, CUI_ICON_HOUSE, "Fit")) view = (cui_image_view){0};
+        chrome_panel(ui, "Drawing rules") {
+          if (chrome_reset) {
+            zoom_controls = false;
+            restore = true;
           }
+          if (chrome_scrub(ui, "Depth", s.depth, 0, 12, 1, 0)) changed = true;
+          if (chrome_scrub(ui, "Turn", s.turn, 0, 180, 1, 0)) changed = true;
+          if (chrome_scrub(ui, "Heading", s.heading, -180, 180, 1, 0)) changed = true;
+          ui.checkbox("Show zoom controls", zoom_controls);
+          if (ui.input("axiom", axiom, prefix: "Axiom", width: fill) & CUI_CHANGED)
+            changed = true;
+          ui.text("One rule per line");
+          if (ui.textarea("rules", rules, height: 84, width: fill) & CUI_CHANGED)
+            changed = true;
         }
+        chrome_help(ui, "F draws, G moves, +/- turn, and [ ] branch. "
+                         "Open Parameters to edit the axiom and replacement rules.");
       }
-      if (changed) {
-        menu = false;
+      if (restore) {
         s = presets[index];
         axiom.set(s.axiom);
         rules.set(s.rules);
-      }
-      if (edit && !menu) ui.column (width: fill, pad: 4, gap: 4) {
-        ui.row (width: fill, gap: 4) {
-          if (ui.number("n", s.depth, 0, 12, label: "Depth", width: fill))
-            changed = true;
-          if (ui.number("a", s.turn, 0, 180, label: "Turn", width: fill))
-            changed = true;
-          if (ui.number(
-            "h", s.heading, -180, 180, label: "Heading", width: fill))
-            changed = true;
-        }
-        if (ui.input(
-          "axiom", axiom, prefix: "Axiom", width: fill) & CUI_CHANGED)
-          changed = true;
-        if (ui.textarea(
-          "rules", rules, height: 68, width: fill) & CUI_CHANGED)
-          changed = true;
-        if (!error) ui.text("F draws, G moves, +/- turn, [ ] branch.");
+        changed = true;
       }
       cui_vec2 screen = ui.viewport_size();
-      double w = screen.x, h = fmax(1, screen.y - 52);
+      double w = screen.x, h = fmax(1, screen.y - 2 * chrome_bar_height);
       double scale = fmin(fmax(2, ui.dpi_scale()), sqrt(PIXELS / (w * h)));
       int width = w * scale, height = h * scale;
       bool resized = width != cols || height != rows;
       // Leave the last valid picture in place during incomplete edits.
-      if ((changed || (resized && !error)) && width >= 64 && height >= 64) {
-        s.axiom = axiom.text();
-        s.rules = rules.text();
-        error = draw(figure, s);
+      if ((changed || ((resized || chrome_recolor) && !error)) && width >= 64 && height >= 64) {
+        System drawing = s;
+        drawing.axiom = axiom.text();
+        drawing.rules = rules.text();
+        error = draw(figure, drawing);
         if (!error) error = paint(figure, width, height, pixels);
         if (!error) {
           if (resized) {
@@ -229,10 +228,12 @@ int main(void) {
           view = (cui_image_view){0};
         }
       }
-      if (error) ui.text(error);
+      if (error) ui.text(error, size: 12);
       if (image) ui.image_viewer(
         "figure", image, cols, rows, view, width: fill, height: fill,
-        no_toolbar: !edit || menu);
+        no_toolbar: !zoom_controls);
+      chrome_footer(ui, chrome_width < 490 ? String.format("Depth %.0f", s.depth) :
+                    String.format("Depth %.0f    Turn %.0f    %d lines", s.depth, s.turn, figure.count));
     }
   }
   if (image) ui.image_destroy(image);

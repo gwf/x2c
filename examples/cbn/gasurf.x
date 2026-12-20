@@ -1,6 +1,7 @@
 // Search nine peaks. Gary William Flake, The Computational Beauty of Nature.
 // https://github.com/gwf/CBofN/blob/master/src/gasurf.c
 import "x2cui" with App, Ui;
+module { "chrome.x" }
 #include "random.x"
 #include <math.h>
 
@@ -130,52 +131,45 @@ int main(void) {
   ui.set_theme(CUI_THEME_DARK);
   static Population p = {0};
   Population *display = &p;
-  double count = 10, crossover = 0.75, mutation = 0.01, due = 0;
-  bool running = true, options = false;
+  double count = 10, crossover = 0.75, mutation = 0.01;
+  bool running = true;
   p.map = landscape(ui);
+  chrome_generations = true;
+  chrome_rate(7, 7, 1);
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool step, reset;
-    ui.column (width: fill, height: fill, pad_x: 6, gap: 3) {
-      ui.row (width: fill, pad_y: 4, gap: 2, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg) || !p.size;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) {
-        ui.row (width: fill, gap: 4, wrap: true) {
-          if (ui.number(
-            "n", count, 2, LIMIT, label: "Population", step: 2, width: 144))
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_play(ui, running, step, reset);
+        chrome_panel(ui, "Peak search") {
+          if (chrome_reset) {
+            count = 10;
+            crossover = 0.75;
+            mutation = 0.01;
             reset = true;
-          ui.number(
-            "cross", crossover, 0, 1, label: "Crossover", width: 144,
-            step: 0.05, decimals: 2);
-          ui.number(
-            "mut", mutation, 0, 1, label: "Mutation", width: 144,
-            step: 0.01, decimals: 2);
+          }
+          if (chrome_scrub(ui, "Population", count, 2, LIMIT, 2, 0)) {
+            count = 2 * ceil(count / 2);
+            reset = true;
+          }
+          chrome_scrub(ui, "Crossover", crossover, 0, 1, 0.05, 2);
+          chrome_scrub(ui, "Mutation", mutation, 0, 1, 0.01, 2);
         }
+        chrome_more(ui, running, step, reset, "Red marks the best candidate on a landscape with nine peaks. Increase mutation to explore.");
       }
-      if (reset) p.reset(count);
-      else if (step || (running && ui.time() >= due))
-        p.step(crossover, mutation);
-      if (reset || ui.time() >= due) due = ui.time() + 1.0 / 7;
-
-      // CUI copies each label. Reclaim the temporary strings every frame.
-      Pool.open();
-      defer Pool.close();
-      DNA best = p.pool[p.best];
-      ui.textf("Generation %d     Red marks the best", p.generation);
-      ui.textf("x %.4f     y %.4f",
-        coordinate(best, 0), coordinate(best, LENGTH / 2));
-      ui.textf("Best %.5f     Mean %.5f", p.score[p.best], p.average);
-      ui.canvas("population", fill, fill, paint, &display, sizeof display);
+      int steps = chrome_steps(ui, running, step);
+      if (reset || !p.size) p.reset(count);
+      else if (steps) p.step(crossover, mutation);
+      ui.column (width: fill, height: fill, pad: 6, gap: 3) {
+        DNA best = p.pool[p.best];
+        ui.textf("x %.4f    y %.4f", coordinate(best, 0), coordinate(best, LENGTH / 2));
+        ui.textf("Best %.5f    Mean %.5f", p.score[p.best], p.average);
+        ui.canvas("population", fill, fill, paint, &display, sizeof display);
+      }
+      chrome_footer(ui, String.format("Generation %d", p.generation));
     }
-    if (running) ui.request_wakeup(due - ui.time());
   }
   ui.image_destroy(p.map);
   return 0;

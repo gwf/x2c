@@ -3,6 +3,7 @@
 import "x2cui" with App, Ui;
 #include "time.x"
 #include <math.h>
+module { "chrome.x" }
 
 // Each pixel is a different starting point for the same constant c.
 typedef struct { double real, imag; } Constant;
@@ -62,14 +63,18 @@ static void Image.refine(Image &im) {
 }
 
 // Keep escape counts so palette changes need no new iterations.
-static void Image.colorize(Image &im, bool reverse, int first, int end) {
+static void Image.colorize(Image &im, int first, int end) {
   cui_color colors[MAXIT + 1] = {{6, 11, 24, 255}};
   for (int k = 1; k <= im.limit; k++) {
-    double t = (reverse ? -1 : 1) * (sqrt(k) - 1) * 1.8 + 1.4;
-    colors[k] = (cui_color){
+    double t = (chrome_index == 1 ? -1 : 1) * (sqrt(k) - 1) * 1.8 + 1.4;
+    cui_color base = {
       124 - 118 * cos(t), 128 - 113 * cos(t + 1), 142 - 100 * cos(t + 2), 255
     };
+    colors[k] = chrome_index < 2 ? base : chrome_color(sqrt((k - 1.0) / im.limit), base);
   }
+  if (!first && chrome_index < 2)
+    for (int i = 0; i < 100; i++)
+      chrome_palette.colors[i] = colors[1 + i * (im.limit - 1) / 99];
   for (int i = first * im.width; i < end * im.width; i++)
     im.pixels[i] = colors[im.counts[i]];
 }
@@ -135,45 +140,57 @@ int main(void) {
   image.c = presets[0];
   // The canvas paints after selection updates the box and texture.
   Plot plot = {0}, *display = &plot;
-  bool reverse = false, options = false;
+  chrome_colors();
   double limit = 160;
   while (app.frame()) {
-    bool restart = false, recolor = false;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad: 4, gap: 2, align: center, wrap: true) {
-        if (ui.button("Next", variant: primary, size: lg)) {
+    Pool.open();
+    defer Pool.close();
+    bool restart = false;
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        if (ui.icon_button(arrow_left, size: chrome_size, variant: ghost,
+                           disabled: !level, tooltip: "Back")) {
+          view = history[--level];
+          restart = true;
+        }
+        if (chrome_action(ui, CUI_ICON_HOUSE, "Home")) {
+          level = 0;
+          view = home;
+          restart = true;
+        }
+        bool wide = chrome_width >= 7 * (chrome_button + 3) + 12;
+        bool out = wide && chrome_action(ui, CUI_ICON_MINUS, "Zoom out");
+        bool inwards = wide && chrome_action(ui, CUI_ICON_PLUS, "Zoom in");
+        if (chrome_action(ui, CUI_ICON_SKIP_FORWARD, "Next preset")) {
           index = (index + 1) % 4;
           image.c = presets[index];
           view = home;
           level = 0;
           restart = true;
         }
-        if (ui.button("Back", size: lg, disabled: !level)) {
-          view = history[--level];
+        chrome_panel(ui, "Julia set") {
+          if (!wide) ui.row (width: fill, gap: 4, align: center) {
+            ui.text("Zoom");
+            ui.spacer();
+            out = chrome_action(ui, CUI_ICON_MINUS, "Zoom out");
+            inwards = chrome_action(ui, CUI_ICON_PLUS, "Zoom in");
+          }
+          if (chrome_reset) {
+            image.c = presets[index];
+            limit = 160;
+            restart = true;
+          }
+          if (chrome_scrub(ui, "Real", image.c.real, -2, 2, 0.01, 3)) restart = true;
+          if (chrome_scrub(ui, "Imaginary", image.c.imag, -2, 2, 0.01, 3)) restart = true;
+          if (chrome_scrub(ui, "Iterations", limit, 40, MAXIT, 40, 0)) restart = true;
+        }
+        if ((out && view.span < home.span * 4) || (inwards && view.span >= 2e-11)) {
+          if (level < 64) history[level++] = view;
+          view.span *= out ? 2 : 0.5;
           restart = true;
         }
-        if (ui.button("Reset", size: lg)) {
-          level = 0;
-          view = home;
-          restart = true;
-        }
-        recolor = ui.icon_button(palette, size: lg, tooltip: "Palette");
-        if (recolor) reverse = !reverse;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) ui.row (width: fill, pad: 4, gap: 4, wrap: true) {
-        if (ui.number(
-          "cr", image.c.real, -2, 2, width: 130, step: 0.01, decimals: 3,
-          label: "Real")) restart = true;
-        if (ui.number(
-          "ci", image.c.imag, -2, 2, width: 130, step: 0.01, decimals: 3,
-          label: "Imaginary")) restart = true;
-        if (ui.number(
-          "limit", limit, 40, MAXIT, width: 120, step: 40,
-          label: "Iterations"))
-          restart = true;
+        chrome_help(ui, "Tap or drag to zoom. Next preset changes the constant. "
+                         "Edit its real and imaginary parts to reshape the boundary.");
       }
       cui_canvas_result hit = ui.canvas(
         "set", fill, fill, paint, &display, sizeof display);
@@ -199,10 +216,10 @@ int main(void) {
       if (restart) image.start(view, cols, rows, limit);
       int first = image.row;
       if (image.row < rows) image.refine();
-      if (restart || recolor || image.row != first) {
-        if (restart || recolor) first = 0;
-        int end = restart || recolor ? rows : image.row;
-        image.colorize(reverse, first, end);
+      if (restart || chrome_recolor || image.row != first) {
+        if (restart || chrome_recolor) first = 0;
+        int end = restart || chrome_recolor ? rows : image.row;
+        image.colorize(first, end);
         if (!plot.texture)
           plot.texture = ui.image_create(cols, rows, image.pixels);
         else cui_image_update(
@@ -210,6 +227,10 @@ int main(void) {
           image.pixels + first * cols, 0);
       }
       if (image.row < rows) ui.request_redraw();
+      double zoom = home.span / view.span;
+      chrome_footer(ui, chrome_width < 680 ? String.format("%.3gx", zoom) :
+          String.format("%.3gx   %.3f %+.3fi   %.0f iterations",
+                        zoom, image.c.real, image.c.imag, limit));
     }
   }
   if (plot.texture) ui.image_destroy(plot.texture);

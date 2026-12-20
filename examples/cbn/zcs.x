@@ -3,6 +3,7 @@
 import "x2cui" with App, Ui;
 #include <math.h>
 #include <string.h>
+module { "chrome.x" }
 
 // A classifier predicts an action for a pattern of sensors. # matches
 // either bit. Strength measures how much credit the rule has earned.
@@ -295,51 +296,62 @@ int main(void) {
   bool large = false;
   reset();
   while (app.frame()) {
-    bool single = false, again;
-    ui.column (width: fill, height: fill, gap: 4) {
-      ui.row (width: fill, pad_y: 4, gap: 1, align: center) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 82))
-          running = !running;
-        single = ui.button("Step", size: lg);
-        if (single) running = false;
-        again = ui.button("Reset", size: lg);
-        if (running || single || again) inspect = false;
-        if (ui.button(inspect ? "Board" : "Rules", size: lg)) {
+    Pool.open();
+    defer Pool.close();
+    bool single, again;
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_transport(ui, running, single, again);
+        if (chrome_action(ui, inspect ? CUI_ICON_GRID_3X3 : CUI_ICON_LIST,
+                          inspect ? "Board" : "Rules")) {
           inspect = !inspect;
           running = false;
           if (inspect) rank();
         }
-      }
-      Pool.open();
-      defer Pool.close();
-      if (inspect) {
-        ui.text("Condition    /    Action    /    Strength");
-        ui.scroll (id: "rules", height: fill, width: fill, gap: 4) {
-          for (int i = 0; i < SIZE; i++) {
-            Rule *r = &rules[order[i]];
-            ui.textf("%s   %s   %.3f", r.condition, r.action, r.strength);
+        chrome_panel(ui, "Training") {
+          if (chrome_reset) {
+            fast = false;
+            if (large) {
+              large = false;
+              terrain = 0;
+              again = true;
+            }
+          }
+          ui.checkbox("Fast (32 moves per frame)", fast);
+          if (ui.checkbox("Woods 7", large)) {
+            terrain = large;
+            again = true;
           }
         }
-        continue;
+        chrome_help(ui, "The orange agent learns to reach green food. Bars show moves "
+                         "per trial. Inspect Rules to see which have earned the most credit.");
       }
-      ui.row (width: fill, pad: 4, gap: 12, align: center) {
-        ui.checkbox("Fast", fast);
-        if (ui.checkbox("Woods 7", large)) {
-          terrain = large;
-          again = true;
-        }
-      }
+      if (running || single || again) inspect = false;
       if (again || (trial == TRIALS && (single || running))) reset();
       else if (single || running) {
         int count = fast && !single ? 32 : 1;
         while (count-- && trial < TRIALS) step();
         if (trial == TRIALS) running = false;
       }
-      ui.textf("Trials %d/%d    Moves %d", trial, TRIALS, moves);
-      ui.canvas("world", fill, fill, paint, NULL, 0);
-      ui.textf("Mean moves    Last 50 %.1f    All %.1f",
-               average, trial ? (double)(total - moves) / trial : 0);
+      if (inspect) {
+        ui.box (width: fill, pad_x: 6, pad_y: 4)
+          ui.text("Condition    /    Action    /    Strength", size: 12, color: text_secondary);
+        ui.scroll (id: "rules", height: fill, width: fill, gap: 4, pad: 6) {
+          for (int i = 0; i < SIZE; i++) {
+            Rule *r = &rules[order[i]];
+            ui.text(String.format("%s   %s   %.3f", r.condition, r.action, r.strength),
+                    font: mono, size: 12);
+          }
+        }
+      }
+      else {
+        ui.box (width: fill, pad_x: 6, pad_y: 4)
+          ui.text(String.format("Trial %d/%d    Moves %d", trial, TRIALS, moves),
+                  size: 12, color: text_secondary);
+        ui.canvas("world", fill, fill, paint, NULL, 0);
+      }
+      chrome_footer(ui, String.format("Mean moves    Last 50 %.1f    All %.1f",
+                                     average, trial ? (double)(total - moves) / trial : 0));
     }
     if (running) ui.request_redraw();
   }

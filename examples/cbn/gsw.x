@@ -1,6 +1,7 @@
 // Gary William Flake, The Computational Beauty of Nature.
 // https://github.com/gwf/CBofN/blob/master/src/gsw.c
 import "x2cui" with App, Ui;
+module { "chrome.x" }
 #include <math.h>
 #include <string.h>
 
@@ -166,58 +167,55 @@ int main(void) {
   static cui_color pixels[CAPACITY * SCALE * SCALE];
   cui_image_view view = {0};
   cui_texture image = 0;
-  bool running = true, rotated = false, options = false;
-  double due = 0;
+  bool running = true, rotated = false;
   double grass = 5000, sheep = 500, wolves = 50, minimum = 3;
   bool rescue = true, chart = false;
-
+  int generation = 0;
+  chrome_rate(20, 20, 1);
+  bool zoom_controls = false;
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool step, reset;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad_y: 4, gap: 1, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg) || !image;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_play(ui, running, step, reset);
+        chrome_panel(ui, "Ecosystem") {
+          if (chrome_reset) {
+            zoom_controls = false;
+            grass = 5000;
+            sheep = 500;
+            wolves = 50;
+            minimum = 3;
+            rescue = true;
+            chart = false;
+            reset = true;
+          }
+          if (chrome_scrub(ui, "Grass", grass, 0, 7000, 500, 0)) reset = true;
+          if (chrome_scrub(ui, "Sheep", sheep, 0, 1500, 100, 0)) reset = true;
+          if (chrome_scrub(ui, "Wolves", wolves, 0, 500, 10, 0)) reset = true;
+          chrome_scrub(ui, "Neighbors to sprout", minimum, 1, 8, 1, 0);
+          ui.checkbox("Rescue missing animals", rescue);
+          ui.checkbox("Population chart", chart);
+          ui.checkbox("Show zoom controls", zoom_controls);
+        }
+        chrome_more(ui, running, step, reset, "Yellow sheep eat green grass. Red wolves eat sheep. Turn off rescue to see extinctions.");
       }
-      if (options) ui.row (width: fill, pad: 4, gap: 5, wrap: true) {
-        if (ui.number(
-          "g", grass, 0, 7000, label: "Grass", width: 132, step: 500))
-          reset = true;
-        if (ui.number(
-          "s", sheep, 0, 1500, label: "Sheep", width: 132, step: 100))
-          reset = true;
-        if (ui.number(
-          "w", wolves, 0, 500, label: "Wolves", width: 132, step: 10))
-          reset = true;
-        ui.number("m", minimum, 1, 8, label: "Sprout", width: 132);
-      }
-      if (options) ui.row (width: fill, pad: 4, gap: 8) {
-        ui.checkbox("Rescue", rescue);
-        ui.checkbox("Chart", chart);
-      }
+      int steps = chrome_steps(ui, running, step);
       cui_vec2 screen = ui.viewport_size();
-      double w = fmax(1, screen.x), h = fmax(1, screen.y - 52);
-      bool advance = step || (running && ui.time() >= due);
-      if (reset) {
+      double w = fmax(1, screen.x), h = fmax(1, screen.y - 2 * chrome_bar_height);
+      if (reset || !image) {
         double aspect = fmin(3, fmax(1.0 / 3, w / h));
         int width = sqrt(CAPACITY * aspect);
+        generation = 0;
         world.seed(width, CAPACITY / width, grass, sheep, wolves);
       }
-      else if (advance) {
+      else if (steps) {
+        generation += steps;
         world.census(rescue);
         world.grow(minimum);
         world.move(SHEEP);
         world.move(WOLF);
-      }
-      if (running) {
-        if (reset || advance) due = fmax(due + 1.0 / 20, ui.time());
-        ui.request_wakeup(due - ui.time());
       }
       if (chart) {
         cui_series series[] = {
@@ -238,14 +236,15 @@ int main(void) {
       }
       int cols = SCALE * (rotate ? world.height : world.width);
       int rows = SCALE * (rotate ? world.width : world.height);
-      if (!image || advance) {
+      if (!image || steps) {
         paint(world, rotate, pixels);
         if (!image) image = ui.image_create(cols, rows, pixels);
         else cui_image_update(ui, image, 0, 0, cols, rows, pixels, 0);
       }
       ui.image_viewer(
         "world", image, cols, rows, view, width: fill, height: fill,
-        no_toolbar: !options);
+        no_toolbar: !zoom_controls);
+      chrome_footer(ui, String.format("Step %d", generation));
     }
   }
   if (image) ui.image_destroy(image);

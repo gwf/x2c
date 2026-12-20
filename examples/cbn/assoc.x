@@ -3,6 +3,7 @@
 import "x2cui" with App, Ui;
 #include <math.h>
 #include <stdlib.h>
+module { "chrome.x" }
 
 enum { SIDE = 20, COUNT = SIDE * SIDE };
 typedef struct {
@@ -167,48 +168,44 @@ int main(void) {
   ui.set_theme(CUI_THEME_DARK);
   static Network net;
   Network *view = &net;
-  bool running = true, started = false, options = false, alphabet = true;
+  bool running = true, started = false, alphabet = true;
   int t = 0, limit = 3000, letter = 0;
   double noise = 0.16, radius = 0;
 
+  double batch = 10;
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool step, reset;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad_y: 4, gap: 1, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg) || !started;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) {
-        ui.row (width: fill, pad: 4, gap: 8, align: center) {
-          ui.text("Cue");
-          if (ui.select("letter", %("A" "B" "C" "D"), letter, width: 72))
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_transport(ui, running, step, reset);
+        chrome_panel(ui, "Recall") {
+          if (chrome_reset) {
+            alphabet = true;
+            letter = 0;
+            noise = 0.16;
+            radius = 0;
+            batch = 10;
+            reset = true;
+          }
+          if (ui.segmented("Cue", %("A" "B" "C" "D"), letter, size: chrome_size))
             reset = true;
           if (ui.checkbox("Store all four", alphabet)) reset = true;
+          if (chrome_scrub(ui, "Noise", noise, 0, 0.9, 0.04, 2)) reset = true;
+          if (chrome_scrub(ui, "Radius", radius, 0, 19, 1, 0)) reset = true;
+          chrome_scrub(ui, "Updates per frame", batch, 1, 10, 1, 0);
         }
-        ui.row (width: fill, pad: 4, gap: 8) {
-          if (ui.number(
-            "n", noise, 0, 0.9, label: "Noise", step: 0.04, decimals: 2,
-            width: fill))
-            reset = true;
-          if (ui.number(
-            "r", radius, 0, 19, label: "Radius (0 = all)", width: fill))
-            reset = true;
-        }
+        chrome_help(ui, "The network reconstructs a letter from a damaged cue. "
+                         "Increase Noise and compare the recall errors. Radius 0 connects every pixel.");
       }
-      if (reset || (t == limit && (running || step))) {
+      if (!started || reset || (t == limit && (running || step))) {
         net.train(letter, alphabet, noise, radius, 0, 0);
         started = true;
         t = 0;
       }
       else if (running || step) {
-        for (int i = 0; i < (step ? 1 : 10) && t < limit; i++, t++)
+        for (int i = 0; i < (step ? 1 : batch) && t < limit; i++, t++)
           net.step();
         if (t == limit) running = false;
       }
@@ -217,9 +214,7 @@ int main(void) {
       int errors = 0;
       for (int i = 0; i < COUNT; i++)
         if (net.recall[i] != 2 * pixel(letter, i) - 1) errors++;
-      Pool.open();
-      defer Pool.close();
-      ui.textf("Updates %d    Different pixels %d", t, errors);
+      chrome_footer(ui, String.format("Updates %d    Errors %d / %d", t, errors, COUNT));
     }
   }
   return 0;

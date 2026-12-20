@@ -136,6 +136,7 @@ async function packageSDK(site) {
 
   mkdirSync(dir, {recursive:true});
   const headers = {
+    chrome:read(join(root, "examples/cbn/chrome.x")).toString(),
     units:files(join(pkg, 'src'), /\.[xh]$/),
     headers:files(join(pkg, 'builds'), /\.h$/),
     cui:files(join(prefix, 'include/cui'), /\.h$/)

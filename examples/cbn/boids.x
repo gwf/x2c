@@ -1,12 +1,13 @@
 // Boids. Gary William Flake, The Computational Beauty of Nature.
 // https://github.com/gwf/CBofN/blob/master/src/boids.c
 import "x2cui" with App, Ui, Vec2s;
+module { "chrome.x" }
 #include <math.h>
 
 class Vec { double x, y; };
 
-static inline Vec Vec.add(Vec a, Vec b) => Vec.new(a.x + b.x, a.y + b.y);
-static inline Vec Vec.sub(Vec a, Vec b) => Vec.new(a.x - b.x, a.y - b.y);
+inline Vec Vec.add(Vec a, Vec b) => Vec.new(a.x + b.x, a.y + b.y);
+inline Vec Vec.sub(Vec a, Vec b) => Vec.new(a.x - b.x, a.y - b.y);
 static inline Vec Vec.scale(Vec a, double s) => Vec.new(a.x * s, a.y * s);
 static inline double Vec.dot(Vec a, Vec b) => a.x * b.x + a.y * b.y;
 static inline double Vec.length(Vec a) => sqrt(a.dot(a));
@@ -170,62 +171,44 @@ int main(void) {
   // The canvas copies its argument. Keep the flock and trails in one place.
   Scene *display = &scene;
   Weights weights = {0.4, 0.2, 1, 0.8};
-  double count = 128, due = 0;
-  bool running = true, options = false;
+  double count = 128;
+  bool running = true;
+  chrome_rate(60, 60, 1);
   while (app.frame()) {
-    bool reset, step;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad_y: 4, gap: 1, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg) || !scene.flock.count;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) {
-        ui.row (width: fill, pad: 4, gap: 8, align: center) {
-          if (ui.number(
-            "n", count, 4, MAX_BIRDS, step: 4, label: "Birds", width: 120))
+    Pool.open();
+    defer Pool.close();
+    bool step, reset;
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_play(ui, running, step, reset);
+        chrome_panel(ui, "Flock") {
+          if (chrome_reset) {
+            count = 128;
+            weights = (Weights){0.4, 0.2, 1, 0.8};
+            scene.trails = true;
             reset = true;
+          }
+          if (chrome_scrub(ui, "Birds", count, 4, MAX_BIRDS, 4, 0)) reset = true;
           ui.checkbox("Trails", scene.trails);
-          Pool.open();
-          defer Pool.close();
-          ui.text(%"Step $(scene.flock.step)");
+          chrome_scrub(ui, "Centering", weights.center, 0, 2, 0.1, 1);
+          chrome_scrub(ui, "Alignment", weights.copy, 0, 2, 0.1, 1);
+          chrome_scrub(ui, "Avoidance", weights.avoid, 0, 2, 0.1, 1);
+          chrome_scrub(ui, "Clear view", weights.clear, 0, 2, 0.1, 1);
         }
-        ui.row (width: fill, gap: 6, pad: 4) {
-          ui.number(
-            "center", weights.center, 0, 2, label: "Center", width: fill,
-            step: 0.1, decimals: 1);
-          ui.number(
-            "copy", weights.copy, 0, 2, label: "Copy", width: fill,
-            step: 0.1, decimals: 1);
-        }
-        ui.row (width: fill, gap: 6, pad: 4) {
-          ui.number(
-            "avoid", weights.avoid, 0, 2, label: "Avoid", width: fill,
-            step: 0.1, decimals: 1);
-          ui.number(
-            "clear", weights.clear, 0, 2, label: "Clear view", width: fill,
-            step: 0.1, decimals: 1);
-        }
+        chrome_more(ui, running, step, reset, "Birds match nearby headings and avoid collisions. Try lowering Alignment to zero.");
       }
-      bool advance = step || (running && ui.time() >= due);
-      if (reset) {
+      int steps = chrome_steps(ui, running, step);
+      if (reset || !scene.flock.count) {
         cui_vec2 size = ui.viewport_size();
-        scene.flock.seed(count, fmax(1, size.x) / fmax(1, size.y - 52));
+        scene.flock.seed(count, fmax(1, size.x) / fmax(1, size.y - 2 * chrome_bar_height));
       }
-      else if (advance) scene.flock.advance(weights);
-      if (reset || advance) due = fmax(due + 1.0 / 60, ui.time());
+      else if (steps) scene.flock.advance(weights);
       int slot = scene.flock.step % HISTORY;
       for (int i = 0; i < scene.flock.count; i++)
         scene.trail[i][slot] = scene.flock.birds[i].position;
       ui.canvas("flock", fill, fill, paint, &display, sizeof display);
+      chrome_footer(ui, String.format("Step %d   %d birds", scene.flock.step, scene.flock.count));
     }
-    if (running) ui.request_redraw();
   }
   return 0;
 }

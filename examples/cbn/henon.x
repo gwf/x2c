@@ -2,6 +2,7 @@
 // https://github.com/gwf/CBofN/blob/master/src/henon.c
 import "x2cui" with App, Ui;
 #include <math.h>
+module { "chrome.x" }
 
 enum { SIDE = 1200, HISTORY = 20 };
 typedef struct {
@@ -10,13 +11,16 @@ typedef struct {
 } Plot;
 typedef struct { double a, b, delay; bool swap, dense; } Henon;
 
+static cui_color point_color(double t) =>
+  (cui_color){54 + 200 * t, 165 + 70 * t, 250 - 155 * t, 255};
+
 static void Plot.mark(Plot &plot, double x, double y, double t) {
   if (fabs(x) >= 1.75 || fabs(y) >= 1.75) return;
   int n = plot.size;
   int col = (x + 1.75) * (n - 1) / 3.5 + 0.5;
   int row = (1.75 - y) * (n - 1) / 3.5 + 0.5;
   int radius = n / 400;
-  cui_color ink = {54 + 200 * t, 165 + 70 * t, 250 - 155 * t, 255};
+  cui_color ink = chrome_color(t, point_color(t));
   for (int i = row - radius; i <= row + radius; i++)
     for (int j = col - radius; j <= col + radius; j++)
       if (i >= 0 && j >= 0 && i < n && j < n) plot.pixels[i * n + j] = ink;
@@ -48,46 +52,42 @@ int main(void) {
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
   Henon home = {1.29, 0.3, 1, true, false}, map = home;
-  bool options = false;
   static Plot plot;
   cui_texture image = 0;
   cui_image_view view = {0};
+  bool zoom_controls = false;
+  chrome_colors();
   while (app.frame()) {
-    bool changed = false;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad: 4, gap: 2, align: center, wrap: true) {
-        if (ui.button("Dense", size: lg, selected: map.dense)) {
+    Pool.open();
+    defer Pool.close();
+    bool changed = chrome_recolor;
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        if (ui.button("Dense", variant: ghost, size: chrome_size, selected: map.dense)) {
           map.dense = !map.dense;
           changed = true;
         }
-        if (ui.button("Swap", size: lg)) {
+        if (ui.button("Swap axes", variant: ghost, size: chrome_size, selected: map.swap)) {
           map.swap = !map.swap;
           changed = true;
         }
-        if (ui.button("Reset", size: lg)) {
-          map = home;
-          view = (cui_image_view){0};
-          changed = true;
+        chrome_panel(ui, "Attractor") {
+          if (chrome_reset) {
+            map = home;
+            zoom_controls = false;
+            view = (cui_image_view){0};
+            changed = true;
+          }
+          if (chrome_scrub(ui, "A", map.a, 1.1, 1.4, 0.01, 2)) changed = true;
+          if (chrome_scrub(ui, "B", map.b, 0.1, 0.3, 0.01, 2)) changed = true;
+          if (chrome_scrub(ui, "Delay", map.delay, 1, HISTORY, 1, 0)) changed = true;
+          ui.checkbox("Zoom controls", zoom_controls);
         }
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
+        chrome_help(ui, "Each point pairs x with an earlier x. Set Delay to 2. Dense shows 20,000 points instead of 1,000.");
       }
-      if (options) ui.row (width: fill, pad: 4, gap: 6, wrap: true) {
-        if (ui.number(
-          "a", map.a, 1.1, 1.4, decimals: 2, step: 0.01,
-          label: "A", width: 148)) changed = true;
-        if (ui.number(
-          "b", map.b, 0.1, 0.3, decimals: 2, step: 0.01,
-          label: "B", width: 148)) changed = true;
-        if (ui.number(
-          "delay", map.delay, 1, HISTORY, label: "Delay", width: 148))
-          changed = true;
-      }
-
       // Keep the square phase space at the same scale on both axes.
       cui_vec2 size = ui.viewport_size();
-      double side = fmin(size.x, size.y - 52) * ui.dpi_scale();
+      double side = fmin(size.x, size.y - 2 * chrome_bar_height) * ui.dpi_scale();
       int n = fmin(SIDE, fmax(480, side));
       if (plot.size != n) {
         plot.size = n;
@@ -104,7 +104,10 @@ int main(void) {
       }
       ui.image_viewer(
         "plot", image, n, n, view, width: fill, height: fill,
-        no_toolbar: !options);
+        no_toolbar: !zoom_controls);
+      if (!chrome_index)
+        for (int i = 0; i < 100; i++) chrome_palette.colors[i] = point_color(i / 99.0);
+      chrome_footer(ui, String.format("Delay %.0f", map.delay));
     }
   }
   if (image) ui.image_destroy(image);

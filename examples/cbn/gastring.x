@@ -1,6 +1,7 @@
 // Breed a sentence. Gary William Flake, The Computational Beauty of Nature.
 // https://github.com/gwf/CBofN/blob/master/src/gastring.c
 import "x2cui" with App, Ui, TextField;
+module { "chrome.x" }
 #include "random.x"
 #include <math.h>
 
@@ -129,73 +130,69 @@ int main(void) {
   ui.set_theme(CUI_THEME_DARK);
   static Population p = {.base = 2};
   Population *display = &p;
-  double count = 500, crossover = 0.75, mutation = 0.01, due = 0;
-  bool running = true, options = false, solved = false;
-  p.target = "furious green ideas sweat profusely";
+  double count = 500, crossover = 0.75, mutation = 0.01;
+  bool running = true, solved = false;
+  String original = "furious green ideas sweat profusely";
+  p.target = original;
   TextField field = TextField.of(p.target, LENGTH + 1);
+  chrome_generations = true;
+  chrome_rate(6, 6, 1);
   while (app.frame()) {
+    Pool.open();
+    defer Pool.close();
     bool step, reset;
-    ui.column (width: fill, height: fill, pad_x: 6, gap: 3) {
-      ui.row (width: fill, pad_y: 4, gap: 2, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
-          running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg) || !p.size;
-        if (ui.icon_button(
-          settings, size: lg, selected: options, tooltip: "Settings"))
-          options = !options;
-      }
-      if (options) {
-        ui.row (align: center, gap: 4, width: fill) {
-          ui.input("target", field, width: fill);
-          String goal = field.text().lower();
-          if (ui.button("Apply", disabled: !valid(goal))) {
-            p.target = goal;
+    ui.column (width: fill, height: fill, gap: 0) {
+      chrome_bar(ui) {
+        chrome_play(ui, running, step, reset);
+        chrome_panel(ui, "Breed a sentence") {
+          if (chrome_reset) {
+            p.target = original;
+            field.set(original);
+            count = 500;
+            crossover = 0.75;
+            mutation = 0.01;
             reset = true;
           }
-        }
-        ui.text("Use 2-40 letters or spaces.", size: 12);
-        ui.row (width: fill, gap: 4, wrap: true) {
-          if (ui.number(
-            "n", count, 2, LIMIT, label: "Population", step: 2, width: 144))
+          ui.input("target", field, label: "Target", width: fill);
+          String goal = field.text().lower();
+          ui.text("Use 2-40 letters or spaces.", size: 12, color: text_secondary);
+          if (ui.button("Apply", disabled: !valid(goal))) {
+            p.target = goal.promote();
             reset = true;
-          ui.number(
-            "cross", crossover, 0, 1, label: "Crossover", width: 144,
-            step: 0.05, decimals: 2);
-          ui.number(
-            "mut", mutation, 0, 1, label: "Mutation", width: 144,
-            step: 0.01, decimals: 2);
+          }
+          if (chrome_scrub(ui, "Population", count, 2, LIMIT, 2, 0)) {
+            count = 2 * ceil(count / 2);
+            reset = true;
+          }
+          chrome_scrub(ui, "Crossover", crossover, 0, 1, 0.05, 2);
+          chrome_scrub(ui, "Mutation", mutation, 0, 1, 0.01, 2);
         }
+        chrome_more(ui, running, step, reset, "Gold means most strings match that letter. Change the target and watch the best string in green.");
       }
-      if (reset) {
+      int steps = chrome_steps(ui, running, step);
+      if (reset || !p.size) {
         p.reset(count);
         solved = false;
-      } else if (step || (running && ui.time() >= due)) {
+      } else if (steps) {
         p.step(crossover, mutation);
         if (!solved && p.score[p.best] == p.length) {
           solved = true;
           running = false;
         }
       }
-      if (reset || ui.time() >= due) due = ui.time() + 1.0 / 6;
-
-      // CUI copies each label. Reclaim the temporary strings every frame.
-      Pool.open();
-      defer Pool.close();
-      char best[LENGTH + 1] = {0};
-      for (int i = 0; i < p.length; i++) best[i] = p.pool[p.best].gene[i];
-      ui.textf("Gen %d    Best %.1f%%    Mean %.1f%%", p.generation,
-        100 * p.score[p.best] / p.length, 100 * p.average / p.length);
-      ui.text(p.target, font: mono, size: 12);
-      ui.text(String.new(best), font: mono, size: 12, color: success);
-      ui.text(solved && !running && p.score[p.best] == p.length
-        ? "Exact match! Play to keep evolving."
-        : "Gold means most strings match here.", size: 12);
-      ui.canvas("population", fill, fill, paint, &display, sizeof display);
+      ui.column (width: fill, height: fill, pad: 6, gap: 3) {
+        char best[LENGTH + 1] = {0};
+        for (int i = 0; i < p.length; i++) best[i] = p.pool[p.best].gene[i];
+        ui.textf("Best %.1f%%    Mean %.1f%%",
+          100 * p.score[p.best] / p.length, 100 * p.average / p.length);
+        ui.text(p.target, font: mono, size: 12);
+        ui.text(String.new(best), font: mono, size: 12, color: success);
+        if (solved && !running && p.score[p.best] == p.length)
+          ui.text("Exact match! Play to keep evolving.", size: 12);
+        ui.canvas("population", fill, fill, paint, &display, sizeof display);
+      }
+      chrome_footer(ui, String.format("Generation %d", p.generation));
     }
-    if (running) ui.request_wakeup(due - ui.time());
   }
   return 0;
 }

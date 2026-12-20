@@ -105,11 +105,7 @@ export function compiler() {
       }
     }
     function launch() {
-      if (ui) {
-        const embedded = WebAssembly.Module.exports(executable.module)
-          .some(e => e.kind === "global" && e.name === "x2c_embed_keys");
-        return openApp({...executable, interruptible:true, embedded});
-      }
+      if (ui) return openApp({...executable, interruptible:true, embedded:true});
       events.push([LAUNCH, "Running"]);
       runner.postMessage({module:executable.module, interactive:true});
     }
