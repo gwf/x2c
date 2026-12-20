@@ -42,6 +42,8 @@ try {
   assert.equal(manifest.display, 'standalone');
   writeFileSync(source + '/data/message.txt', 'two');
   assert.throws(() => pack('first'), /EEXIST/);
+  writeFileSync(source + '/index.html', readFileSync(source + '/index.html', 'utf8') +
+    '<button data-x2c-install hidden>Install</button>');
   pack('second');
   writeFileSync(source + '/worker.js', 'existing worker');
   assert.throws(() => pack('conflict'), /worker.js/);
@@ -102,6 +104,14 @@ try {
   assert.equal(await next.evaluate(async () => {
     try { await fetch('./missing.txt'); return true; } catch { return false; }
   }), false);
+  const help = next.locator('[data-x2c-install]');
+  await help.click();
+  await next.getByRole('heading', {name:/Home Screen/}).waitFor();
+  await next.keyboard.press('Escape');
+  assert.ok(await help.evaluate(b => document.activeElement === b));
+  await next.addInitScript(() => Object.defineProperty(navigator, 'standalone', {value:true}));
+  await next.reload();
+  assert.ok(await help.isHidden());
   console.log('Scope, nested files, rejected updates, deferred activation and offline state passed.');
 } finally {
   await browser?.close();

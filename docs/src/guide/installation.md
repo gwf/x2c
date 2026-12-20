@@ -328,6 +328,15 @@ the app, include this element in the body.
 <output id="offline" data-transient hidden></output>
 ```
 
+To offer installation guidance, place this optional button in your page.
+The packager shows it in a browser tab and hides it in a Home Screen
+window or embedded frame. Browsers with an installation prompt can open
+it directly. Otherwise the button shows the iPhone steps.
+
+```html
+<button type="button" data-x2c-install hidden>Install</button>
+```
+
 In your project, package the files into a new directory.
 
 ```sh
