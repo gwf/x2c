@@ -66,11 +66,15 @@ static void play(void) {
 }
 
 // Matches compiler.mjs. Only a new launch replaces the previous output.
-enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED, INPUT };
+enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED, INPUT, TOGGLE_SIZE };
 
 static void receive(void) {
   int event;
   while ((event = ide_poll(message, sizeof message))) {
+    if (event == TOGGLE_SIZE) {
+      expanded = !expanded;
+      continue;
+    }
     if (event == INPUT) {
       waiting = true;
       status = "Waiting for input";
@@ -179,17 +183,19 @@ static void build_panel(Ui ui) {
 static void result_pane(Ui ui) {
   ui.column (width: fill, height: fill, gap: 8) {
     if (live) {
+      bool footer = docs[selected].path == "examples/cbn/hp.x";
       ui.row (width: fill, align: center) {
         ui.box (width: fill) ui.text("OUTPUT", size: 11, color: text_secondary);
         if (ui.button("Install", size: sm)) ide_host();
-        if (ui.button(expanded ? "Split" : "Expand", size: sm, variant: ghost))
+        if (!footer && ui.button(expanded ? "Split" : "Expand", size: sm, variant: ghost))
           expanded = !expanded;
       }
       ui.box (id: "guest", width: fill, height: fill) {}
       cui_rect r = ui.get_rect(ui.make_id("guest"));
       cui_vec2 view = ui.viewport_size();
       if (view.x > 0 && view.y > 0)
-        ide_place(r.x / view.x, r.y / view.y, r.w / view.x, r.h / view.y);
+        ide_place(r.x / view.x, r.y / view.y, r.w / view.x, r.h / view.y,
+                  footer ? expanded : -1);
     } else {
       ui.text("OUTPUT", size: 11, color: text_secondary);
       ui.terminal("output", output, height: -1, size: 15, no_input: true);

@@ -66,7 +66,13 @@ directory. `maps1d.c`, the plot drivers and the utilities support those programs
   Choose 2 to 4 states and a radius of 1 to 3.
 - [life](life.x) includes five starting patterns and optional wrapping.
   [hp](hp.x) is the hodgepodge machine. Inspect one generation at a time
-  or change the palette as the waves spread.
+  or change the palette as the waves spread. Set the speed from 1 to
+  60 generations per second. Step pauses and advances one generation.
+  Restart repeats the initial grid with the current rule. Open Parameters
+  and lower Growth to 12. Compare the waves with Growth at 34.
+  Click the color ramp to advance. Use the arrows to revisit colors.
+  The ramp runs from healthy to ill. Color changes leave the cells alone.
+  See [embedding Hodgepodge](../ide/README.md#embed-hodgepodge).
 - [boids](boids.x) steers a flock. [termites](termites.x) collects chips
   into piles. In [vants](vants.x), change the sequence of turns.
 - [sipd](sipd.x) plays the prisoner's dilemma between neighbors.

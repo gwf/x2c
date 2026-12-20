@@ -19,7 +19,8 @@ lists controls, model choices and the original C sources. Each example
 is one editable program. Try any of these five first.
 
 - [hp.x](../cbn/hp.x) shows the hodgepodge machine. Pause and step through
-  generations, switch palettes or adjust the infection rule in Settings.
+  generations, drag the speed slider or adjust the rule in Parameters.
+  Use the lower-right corners button to expand or restore the app.
 - [lorenz.x](../cbn/lorenz.x) plots the Lorenz attractor. Drag to rotate
   the trajectory or select a plane or a time-delay plot.
 - [mandel.x](../cbn/mandel.x) draws the Mandelbrot set. Tap or drag a box
@@ -37,6 +38,33 @@ the source pane without restarting the program. Editing and failed builds
 leave the current app running. **Run** launches a fresh instance after a
 successful build. **Stop** or selecting another file closes the app.
 Graphical programs write their text output to the build log.
+
+## Embed Hodgepodge
+
+Run the original Hodgepodge program. Use Install to copy its player URL
+including the app and build parameters. Copy [expand.mjs](expand.mjs)
+beside the embedding page. Give the slot a height and at least 320 CSS
+pixels of width. Replace the placeholder with the copied URL.
+
+```html
+<div id="hp" style="height: 520px"></div>
+<script type="module">
+  import {embedHodgepodge} from "./expand.mjs";
+  embedHodgepodge(document.querySelector("#hp"), "PLAYER_URL");
+</script>
+```
+
+The page owns the corner button. Expand fills the viewport within the
+page. Restore returns the running frame to its original slot. The app
+requires the browser features listed below. The page needs popover
+support and permission to frame the player origin.
+
+To serve a local copy, take the built site's matching `try/app/` directory
+with its index, player, worker, bindings, host, icon, notices and
+`hp.wasm.gz`. Preserve relative paths and the original build parameter.
+Serve the gzip file as bytes without automatic decompression. Use HTTPS
+or localhost. Check the original app before trying any source edits.
+Edited links can require the full playground compiler.
 
 ## Build
 

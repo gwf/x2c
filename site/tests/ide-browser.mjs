@@ -62,9 +62,12 @@ try {
     const first = await app.elementHandle();
     const width = (await app.boundingBox()).width;
     await canvas.click({position:{x:40,y:28}, delay:100});
-    await click(1235, 64); // Expand, then return to the split view.
+    const guest = page.frameLocator('iframe[title="Program output"]');
+    await guest.getByRole("button", {name:"Expand app"}).click();
     await page.waitForFunction(w => document.querySelector("iframe").clientWidth > w, width + 100);
-    await click(1240, 64);
+    await guest.getByRole("button", {name:"Restore size"}).click();
+    await page.waitForFunction(w => document.querySelector("iframe").clientWidth === w, Math.round(width));
+    assert.ok(await first.evaluate(frame => frame === document.querySelector("iframe")));
     await edit("int main(");
     await play();
     await page.waitForFunction(() => errors.length);

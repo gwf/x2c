@@ -5,7 +5,7 @@ void ide_run(const char *path, const char *source, int graphics);
 void ide_host(void);
 void ide_stop(void);
 void ide_send(const char *line);
-void ide_place(float x, float y, float w, float h);
+void ide_place(float x, float y, float w, float h, int footer);
 int ide_poll(char *text, int capacity);
 #else
 static inline int ide_available(void) { return 0; }
@@ -14,5 +14,5 @@ static inline void ide_host(void) {}
 static inline void ide_stop(void) {}
 static inline void ide_send(const char *line) {}
 static inline int ide_poll(char *text, int capacity) { return 0; }
-static inline void ide_place(float x, float y, float w, float h) {}
+static inline void ide_place(float x, float y, float w, float h, int footer) {}
 #endif

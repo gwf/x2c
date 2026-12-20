@@ -15,7 +15,7 @@ try {
     await editor.waitForTimeout(250);
   }
   async function host() {
-    await click(1180, 65);
+    await click(1240, 65);
     await editor.locator("#qr svg").waitFor();
     const link = new URL(await editor.locator("#open-app").getAttribute("href"));
     assert.equal(link.origin, new URL(editor.url()).origin);

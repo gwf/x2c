@@ -3,6 +3,7 @@
 import "x2cui" with App, Ui;
 #include <stdbool.h>
 #include <math.h>
+#include "random.x"
 
 enum { CAPACITY = 240000, ILL = 99 };
 typedef struct { double g, k1, k2; } Rule;
@@ -49,9 +50,7 @@ static void World.step(World &world, Rule rule) {
 }
 
 // Use the same initial conditions to compare different rules.
-static void World.seed(World &world, int width, int height) {
-  world.width = width;
-  world.height = height;
+static void World.seed(World &world) {
   unsigned seed = 73;
   for (int i = 0; i < world.width * world.height; i++) {
     seed = 1664525 * seed + 1013904223;
@@ -59,23 +58,53 @@ static void World.seed(World &world, int width, int height) {
   }
 }
 
-static void paint(
-  const World &world, bool violet, bool rotate, cui_color *pixels) {
+// A position reproduces its colors without keeping the preceding palettes.
+typedef struct {
+  uint64_t seed, index;
   cui_color colors[ILL + 1];
+} Palette;
+
+static void Palette.choose(Palette &p) {
+  Random rng = Random.new(p.seed + p.index);
+  float hue = rng.below(360), turn = 80 + rng.below(160);
+  if (rng.below(2)) turn = -turn;
   for (int i = 0; i <= ILL; i++) {
     float t = i / (float)ILL;
-    colors[i] = violet
-      ? (cui_color){12 + 240 * t, 19 + 153 * t * t, 40 + 180 * t, 255}
-      : (cui_color){
-          10 + 237 * t * t * t, 24 + 201 * t, 38 + 632 * t * (1 - t), 255
-        };
+    if (!p.index)
+      p.colors[i] = (cui_color){
+        10 + 237 * t * t * t, 24 + 201 * t, 38 + 632 * t * (1 - t), 255};
+    else if (p.index == 1)
+      p.colors[i] = (cui_color){12 + 240 * t, 19 + 153 * t * t, 40 + 180 * t, 255};
+    else
+      p.colors[i] = cui_oklch(
+        0.2 + 0.75 * t, 0.07 + 0.5 * t * (1 - t), hue + turn * t, 1);
   }
+}
+
+static void ramp(cui_ctx *ctx, cui_rect area, void *data) {
+  Ui ui = ctx;
+  Palette *p = data;
+  float dx = area.w / (ILL + 1);
+  for (int i = 0; i <= ILL; i++)
+    ui.draw_rect((cui_rect){area.x + i * dx, area.y + area.h / 2 - 6, dx + 1, 12},
+                 (cui_corners){0}, p->colors[i]);
+}
+
+static void paint(
+  const World &world, const Palette &p, bool rotate, cui_color *pixels) {
   int w = world.width, h = world.height;
   for (int y = 0; y < h; y++)
     for (int x = 0; x < w; x++) {
       int i = y * w + x;
-      pixels[rotate ? x * h + h - 1 - y : i] = colors[world.cells[i]];
+      pixels[rotate ? x * h + h - 1 - y : i] = p.colors[world.cells[i]];
     }
+}
+
+static void explain(Ui ui) {
+  ui.text("The ramp runs from healthy through infected to ill. "
+          "Ill cells recover in one generation.");
+  ui.text("Lower Growth to 12 and watch the waves. "
+          "Step to see how Rule.next changes each cell.");
 }
 
 int main(void) {
@@ -83,61 +112,95 @@ int main(void) {
     title: "Hodgepodge machine", min_width: 320, min_height: 240);
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
-  Rule rule = {34, 2, 3};
+  Rule defaults = {34, 2, 3}, rule = defaults;
   static unsigned char cells[CAPACITY], next[CAPACITY];
   World world = {.cells = cells, .next = next};
   static cui_color pixels[CAPACITY];
   cui_image_view view = {0};
   cui_texture image = 0;
-  bool running = true, violet = false, show_options = false, rotated = false;
+  bool running = true, rotated = false, recolor = false;
+  Palette palette = {0};
+  Random.secure_fill(&palette.seed, sizeof palette.seed);
+  palette.choose();
+  float speed = 60;
   int generation = 0;
   double due = 0;
 
   while (app.frame()) {
-    bool step, reset, recolor;
-    ui.column (width: fill, height: fill) {
-      ui.row (width: fill, pad_y: 4, gap: 1, align: center, wrap: true) {
-        if (ui.button(
-          running ? "Pause" : "Play", variant: primary, size: lg, width: 84))
+    cui_vec2 screen = ui.viewport_size();
+    bool compact = screen.x < 390;
+    bool inline_help = screen.x < 370;
+    enum { BAR = 44 };
+    bool step, reset;
+    ui.column (width: fill, height: fill, gap: 0) {
+      ui.row (width: fill, height: BAR, gap: 0, align: center, bg: surface) {
+        if (ui.icon_button(running ? CUI_ICON_PAUSE : CUI_ICON_PLAY,
+                           size: lg, tooltip: running ? "Pause" : "Play",
+                           variant: ghost, selected: running)) {
           running = !running;
-        step = ui.button("Step", size: lg);
-        if (step) running = false;
-        reset = ui.button("Reset", size: lg) || !image;
-        recolor = ui.icon_button(palette, size: lg, tooltip: "Palette");
-        if (ui.icon_button(
-          settings, size: lg, selected: show_options, tooltip: "Settings"))
-          show_options = !show_options;
-      }
-      if (show_options) {
-        ui.row (width: fill, pad: 4, gap: 4, wrap: true) {
-          ui.number("g", rule.g, 0, 99, label: "Growth", width: 144);
-          ui.number(
-            "k1", rule.k1, 0.5, 10, label: "Infected", width: 144,
-            step: 0.1, decimals: 1);
-          ui.number(
-            "k2", rule.k2, 0.5, 10, label: "Ill", width: 144,
-            step: 0.1, decimals: 1);
+          due = ui.time();
         }
-        Pool.open();
-        defer Pool.close();
-        ui.text(%"Generation $generation");
+        step = ui.icon_button(skip_forward, size: lg, variant: ghost,
+                              tooltip: "Step one generation");
+        if (step) running = false;
+        reset = ui.icon_button(rotate_ccw, size: lg, variant: ghost,
+                               tooltip: "Restart") || !image;
+        ui.box (width: fill, max_width: 260)
+          if (ui.slider("##speed", speed, 1, 60, step: 1))
+            due = ui.time() + 1.0 / speed;
+        ui.tooltip("Generations per second");
+        ui.box (width: 66, align: center) ui.textf("%.0f gen/s", speed);
+        if (screen.x >= 600) ui.spacer();
+        if (ui.icon_button(sliders_horizontal, size: lg, variant: ghost,
+                           tooltip: "Parameters"))
+          ui.popover_toggle("parameters");
+        ui.popover ("parameters", width: 260, placement: bottom_end) {
+          ui.label("Infection rule");
+          ui.row (width: fill, gap: 8, align: center) {
+            float growth = rule.g;
+            if (ui.slider("Growth", growth, 0, 99, step: 1)) rule.g = growth;
+            ui.number("g", rule.g, 0, 99, width: 100);
+          }
+          ui.number("k1", rule.k1, 0.5, 10, label: "Infection divisor",
+                    width: fill, step: 0.1, decimals: 1);
+          ui.number("k2", rule.k2, 0.5, 10, label: "Illness divisor",
+                    width: fill, step: 0.1, decimals: 1);
+          if (ui.button("Restore defaults")) rule = defaults;
+          if (inline_help) explain(ui);
+        }
+        if (!inline_help) {
+          if (ui.icon_button(circle_help, size: lg, variant: ghost,
+                             tooltip: "About Hodgepodge"))
+            ui.popover_toggle("help");
+          ui.popover ("help", width: 280, placement: bottom_end) {
+            ui.label("Hodgepodge machine");
+            explain(ui);
+          }
+        }
       }
 
-      // Size the world once per run. Rotating a phone only turns the image.
-      cui_vec2 screen = ui.viewport_size();
-      double w = fmax(1, screen.x), h = fmax(1, screen.y - 52);
+      // A layout change rotates the image without restarting the world.
+      double w = fmax(1, screen.x), h = fmax(1, screen.y - 2 * BAR);
       bool advance = step || (running && ui.time() >= due);
-      if (reset) {
+      if (!image) {
         double scale = sqrt(CAPACITY / (w * h));
-        world.seed(w * scale, h * scale);
+        world.width = w * scale;
+        world.height = h * scale;
+      }
+      if (reset) {
+        world.seed();
         generation = 0;
       }
       else if (advance) {
         world.step(rule);
         generation++;
       }
-      if (reset || advance) due = fmax(due + 1.0 / 60, ui.time());
-      if (recolor) violet = !violet;
+      if (reset || advance) {
+        double interval = 1.0 / speed;
+        // Keep the cadence across small frame delays. Drop missed steps after a stall.
+        if (reset || step || ui.time() - due >= interval) due = ui.time();
+        due += interval;
+      }
       bool rotate = (w < h) != (world.width < world.height);
       if (reset || rotate != rotated) {
         rotated = rotate;
@@ -148,15 +211,37 @@ int main(void) {
       int cols = rotate ? world.height : world.width;
       int rows = rotate ? world.width : world.height;
       if (!image || advance || recolor) {
-        paint(world, violet, rotate, pixels);
+        paint(world, palette, rotate, pixels);
         if (!image) image = ui.image_create(cols, rows, pixels);
         else cui_image_update(ui, image, 0, 0, cols, rows, pixels, 0);
       }
       ui.image_viewer(
         "world", image, cols, rows, view, width: fill, height: fill,
-        no_toolbar: !show_options);
+        no_toolbar: true);
+      ui.row (width: fill, height: BAR, pad_x: 6, gap: 0, align: center, bg: surface) {
+        ui.textf(compact ? "Gen %d" : "Generation %d", generation);
+        ui.spacer();
+        bool back = ui.icon_button(chevron_left, size: lg, variant: ghost,
+                                   disabled: !palette.index, tooltip: "Previous palette");
+        cui_canvas_result strip = ui.canvas(
+          "palette", compact ? 76 : 128, BAR, ramp, &palette, sizeof palette);
+        ui.tooltip("Next palette");
+        bool forward = ui.icon_button(chevron_right, size: lg, variant: ghost,
+                                      tooltip: "Next palette");
+        recolor = back || forward || strip.clicked;
+        if (recolor) {
+          if (back) palette.index--;
+          else palette.index++;
+          palette.choose();
+          ui.request_redraw();
+        }
+        ui.spacer();
+        if (screen.x >= 480) ui.text(running ? "Running" : "Paused", size: 12);
+        // The embedding page places its size button here.
+        ui.box (width: BAR) {}
+      }
     }
-    if (running) ui.request_redraw();
+    if (running) ui.request_wakeup(fmax(0, due - ui.time()));
   }
   if (image) ui.image_destroy(image);
   return 0;

@@ -1,7 +1,9 @@
 // The IDE owns the draft. Keep one successful executable and the browser
 // objects that cannot cross into its Wasm memory here.
+import {sizeButton} from "./expand.mjs";
+
 const STAGE = 1, OUTPUT = 2, LAUNCH = 3, EXITED = 4, FAILED = 5, LOCATION = 6,
-  READY = 7, CLOSED = 8, INPUT = 9;
+  READY = 7, CLOSED = 8, INPUT = 9, TOGGLE_SIZE = 10;
 
 export function compiler() {
   const events = [];
@@ -11,8 +13,20 @@ export function compiler() {
 
   // Keep the previous app visible until its replacement initializes.
   let frame, pending;
-  function place(x, y, width, height) {
+  function place(x, y, width, height, footer) {
     if (!frame || width <= 0 || height <= 0) return;
+    if (footer >= 0) {
+      if (!frame.showSize) {
+        const toggle = () => events.push([TOGGLE_SIZE, ""]);
+        const body = frame.contentDocument.body;
+        frame.showSize = sizeButton(body, toggle);
+        body.addEventListener("keydown", event => {
+          if (event.key === "Escape" && event.target.matches('button[aria-expanded="true"]'))
+            toggle();
+        });
+      }
+      frame.showSize(!!footer);
+    }
     Object.assign(frame.style, {
       left:x * 100 + "%", top:y * 100 + "%",
       width:width * 100 + "%", height:height * 100 + "%", visibility:"visible"
