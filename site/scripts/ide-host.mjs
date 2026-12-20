@@ -1,3 +1,4 @@
+import labels from "../../examples/ide/app/labels.json" with {type:"json"};
 import qrcode from "qrcode-generator";
 
 // Encode a single replacement against the site's source. Large edits travel
@@ -12,7 +13,7 @@ async function transfer(original, source) {
   return bytes.length <= 900 ? bytes.toBase64({alphabet:"base64url", omitPadding:true}) : "file";
 }
 
-export async function showHost({input, source, binary}) {
+export async function showHost({input, source, binary}, draftDiffers, buildFailed) {
   const dialog = document.querySelector("#host-app");
   const message = document.querySelector("#transfer");
   const link = document.querySelector("#open-app");
@@ -21,32 +22,48 @@ export async function showHost({input, source, binary}) {
   const name = input.split("/").pop().slice(0, -2);
   const file = URL.createObjectURL(new Blob([binary], {type:"application/wasm"}));
   save.href = file;
-  save.download = name + ".wasm";
+  save.hidden = true;
+  dialog.classList.remove("file");
+  dialog.querySelector("#running strong").textContent = labels[name] ?? name;
+  const build = dialog.querySelector("#running code");
+  build.textContent = "";
+  dialog.querySelector("#draft").textContent = buildFailed
+    ? "The latest build failed. Install will use the running version."
+    : draftDiffers ? "The running version excludes your latest edits." : "";
   dialog.onclose = () => URL.revokeObjectURL(file);
   qr.replaceChildren();
   link.removeAttribute("href");
   link.textContent = "";
   message.textContent = "Preparing the running build...";
   document.querySelector("#network").textContent =
-    location.protocol !== "https:" || location.hostname === "localhost"
+    location.protocol !== "https:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
       ? "For installation on another device, open the IDE at a reachable HTTPS address." : "";
   dialog.showModal();
   try {
     const url = new URL("./app/", location.href);
     const hash = await crypto.subtle.digest("SHA-256", binary);
+    if (save.href !== file) return;
+    const id = new Uint8Array(hash).toBase64({alphabet:"base64url", omitPadding:true});
+    build.textContent = id.slice(0, 8);
+    save.download = name + "-" + build.textContent + ".wasm";
+    save.hidden = false;
     url.searchParams.set("app", name);
-    url.searchParams.set("build", new Uint8Array(hash).toBase64({alphabet:"base64url", omitPadding:true}));
+    url.searchParams.set("build", id);
     const {source:original} = await (await fetch(new URL(name + ".json", url))).json();
     if (original !== source) url.hash = await transfer(original, source);
+    if (save.href !== file) return;
     const code = qrcode(0, "M");
     code.addData(url.href);
     code.make();
     qr.innerHTML = code.createSvgTag({cellSize:6, scalable:true});
     link.href = url.href;
-    link.textContent = "Open " + name + " in a new tab";
+    link.textContent = "Open app";
+    dialog.classList.toggle("file", url.hash === "#file");
     message.textContent = url.hash === "#file"
-      ? "This edit needs a file. Save the running build, transfer it to Files on your iPhone, then choose it from the installed app."
-      : url.hash ? "The link contains source edits. Only share it with people you trust. Tap Build and open or choose the saved build in Files."
-      : "This links to the running catalog build.";
-  } catch (error) { message.textContent = String(error); }
+      ? "Save this build to Files on your iPhone first. Then open the setup link and choose the saved file from the Home Screen app."
+      : url.hash ? "The link contains your edits. Share only with people you trust. Choose Build and open from the Home Screen while online."
+      : "Open the running catalog build on your iPhone.";
+  } catch (error) {
+    if (save.href === file) message.textContent = "Could not prepare the link. " + error.message;
+  }
 }
