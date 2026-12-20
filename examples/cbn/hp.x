@@ -3,6 +3,7 @@
 import "x2cui" with App, Ui;
 #include <stdbool.h>
 #include <stdlib.h>
+#include <stdio.h>
 #include <math.h>
 #include "random.x"
 
@@ -115,51 +116,33 @@ static void paint(
     }
 }
 
-static void parameter(
-  Ui ui, String label, String id, double &value, double low, double high, int scale, bool touch) {
-  if (touch) {
-    // Keep the step buttons large enough to tap on either side of the slider.
-    ui.id (id) ui.row (width: fill, gap: 8, align: center) {
-      if (ui.icon_button(minus, size: lg, disabled: value <= low, tooltip: "Decrease"))
-        value = (round(value * scale) - 1) / scale;
-      float v = value;
-      if (ui.slider(label, v, low, high, step: 1.0 / scale, show_value: true,
-                    format: scale == 1 ? "%.0f" : "%.1f"))
-        value = round(v * scale) / scale;
-      if (ui.icon_button(plus, size: lg, disabled: value >= high, tooltip: "Increase"))
-        value = (round(value * scale) + 1) / scale;
-    }
-    return;
-  }
-  ui.row (width: fill, gap: 12, align: center) {
-    float tick = round(value * scale);
-    if (ui.slider(label, tick, low * scale, high * scale, step: 1))
-      value = tick / (double)scale;
-    // Typing can supply more digits than the field displays.
-    if (ui.number(id, value, low, high, width: 112, step: 1.0 / scale,
-                  decimals: scale == 1 ? 0 : 1))
-      value = round(value * scale) / scale;
-  }
+static void parameter(Ui ui, String label, double &value, bool growth) {
+  float v = value;
+  if (ui.scrub(label, v, growth ? 0 : 0.5, growth ? 99 : 10,
+               step: growth ? 1 : 0.1, format: growth ? "%.0f" : "%.1f", width: fill))
+    value = growth ? round(v) : roundf(v * 10) / 10.0;
 }
 
-static void parameters(Ui ui, Rule &rule, Rule defaults, bool short_view, bool touch) {
+static void parameters(Ui ui, Rule &rule, Rule defaults, bool compact, cui_control_size size) {
   static int page;
-  if (short_view) ui.row (gap: 4, align: center) {
-    ui.segmented("rule", %("Growth" "Infection" "Illness"), page, size: lg);
-    if (ui.button("Reset all", size: lg, width: 96)) rule = defaults;
-  }
-  else ui.label("Infection rule");
-  if (!short_view || page == 0) parameter(ui, "Growth", "g", rule.g, 0, 99, 1, touch);
-  if (!short_view || page == 1)
-    parameter(ui, "Infection divisor", "k1", rule.k1, 0.5, 10, 10, touch);
-  if (!short_view || page == 2)
-    parameter(ui, "Illness divisor", "k2", rule.k2, 0.5, 10, 10, touch);
-  if (!short_view) ui.row (gap: 10, align: center) {
-    if (ui.button("Reset all three", size: touch ? CUI_SIZE_LG : CUI_SIZE_MD))
+  ui.row (width: fill, gap: 4, align: center) {
+    if (compact) {
+      ui.box (width: fill)
+        ui.segmented("rule", %("Growth" "Infection" "Illness"), page, size: size);
+    } else {
+      ui.text("Infection rule", size: 15, font: medium);
+      ui.spacer();
+    }
+    if (ui.icon_button(rotate_ccw, size: size, variant: ghost, tooltip: "Reset all parameters"))
       rule = defaults;
-    ui.text(String.format("%.0f / %.1f / %.1f", defaults.g, defaults.k1, defaults.k2),
-            size: 12, color: text_secondary);
   }
+  if (!compact) ui.separator();
+  if (!compact || page == 0)
+    parameter(ui, compact ? "Growth per step" : "Growth", rule.g, true);
+  if (!compact || page == 1)
+    parameter(ui, "Infection divisor", rule.k1, false);
+  if (!compact || page == 2)
+    parameter(ui, "Illness divisor", rule.k2, false);
 }
 
 static void key(Ui ui, cui_color color, String state) {
@@ -176,7 +159,7 @@ static void explain(Ui ui, const Palette &palette, bool brief) {
     key(ui, palette.colors[ILL / 2], "Infected");
     key(ui, palette.colors[ILL], "Ill");
   }
-  ui.text("Ill cells recover in one step. Set Growth to 12 and watch the waves.");
+  ui.text("Ill cells recover in one step. Drag Growth sideways or click to type 12.");
   if (!brief) ui.text("Step through Rule.next to see each change.");
 }
 
@@ -260,8 +243,10 @@ int main(void) {
         if (action(ui, CUI_ICON_SLIDERS_HORIZONTAL, "Parameters", size, labels,
                    ui.popover_is_open("parameters")))
           ui.popover_toggle("parameters");
-        ui.popover ("parameters", width: 304, placement: bottom_end, gap: 5, pad: 6)
-          parameters(ui, rule, defaults, screen.y < 2 * bar + 268, touch);
+        bool short_view = screen.y < 2 * bar + 248;
+        ui.popover ("parameters", width: fmin(screen.x - 16, short_view ? 312 : 328),
+                    placement: bottom_end, gap: short_view ? 8 : 12, pad: short_view ? 8 : 16)
+          parameters(ui, rule, defaults, short_view, size);
         if (action(ui, compact ? CUI_ICON_ELLIPSIS : CUI_ICON_CIRCLE_HELP,
                    compact ? "More" : "Help", size, false, ui.popover_is_open("help")))
           ui.popover_toggle("help");
