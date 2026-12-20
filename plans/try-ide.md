@@ -1,8 +1,8 @@
 # IDE for The Computational Beauty of Nature
 
 > Status: Private browser review on codex/try-workspace-pass1. The compact
-> workspace is implemented. Pass 1 verification and Pass 2 execution work
-> are in progress. No publication or landing-page work is planned here.
+> workspace and Pass 2 execution changes are ready for review. Physical
+> device checks remain open. No publication or landing-page work here.
 > The review record below supersedes the original staging proposals.
 
 ## Outcome
@@ -18,9 +18,9 @@ UI SDK. Do not redesign those flows or remove their existing support.
 Keep session edits useful while exploring. Make no promise of durable work,
 offline availability, updates or compatibility across prototype revisions.
 
-## Evidence and limits
+## Original staging evidence and limits
 
-The staging review used isolated Chrome sessions. At 1366 x 768 the editor
+The staging review used isolated Chrome sessions at 7432b4b44e70. At 1366 x 768 the editor
 showed about 19 lines, the mostly empty build pane occupied about 175 pixels,
 and output was about 410 pixels wide. At 390 x 844 the editor had about
 136 pixels left beside the explorer and the Run button crossed the right edge.
@@ -96,9 +96,37 @@ and output was about 410 pixels wide. At 390 x 844 the editor had about
   its bottom-right Expand/Restore action. The IDE owns layout, zero-size
   hiding and frame identity. Preserve the F6, Tab and Escape handoff.
   The app session retains guest and SDK ownership.
-- The original staging observations below describe the starting point.
-  Review the combined IDE on its own local port with matching source,
-  compiler SDK and player assets. Do not replace the app session's preview.
+- The combined private preview uses matching SDK and player assets from
+  the app session. All 39 CBN source entries matched the integrated files.
+  The IDE shell, workspace build and compiler adapter are local to the
+  IDE review. This was a focused preview, not a full site rebuild.
+
+### Private acceptance record
+
+- **Pass 1.** Checked sidebar and collapsed history, branching, caret and
+  scroll restoration, case-insensitive Filter, Enter, Escape, and empty
+  results. Fixed reveal for offscreen selections. Exercised the three
+  dividers, including fast dragging across live output and keyboard reset.
+  Verified Hodgepodge and Lorenz expansion, F6 and Escape in Hodgepodge,
+  the phone switcher, portrait stacking and landscape split. A current
+  phone source error opens Code at its location with a one-line message.
+  The CUI Problems view remains available in Build.
+- **Pass 2.** Cancel stops workers and removes the pending frame. Stop
+  also closes the live frame and terminal input. The adapter compares
+  draft text with the source used for launch or diagnostics at edit,
+  restore, failure and launch boundaries. Install always takes frame.program.
+  Undo to the running source clears the mismatch. Typing while building
+  preserves the next draft. The source toolbar offers Cancel during work.
+  Output provides Stop when the source command has another purpose.
+- **Checks.** Used the optional IDE and host browser exercises and native
+  offscreen build. Additional Chromium probes delayed translation and
+  guest startup, simulated a launch error and old guest exit, checked
+  stale diagnostics and compared transferred bytes. The combined tests
+  sample CBN programs. The app session owns the full collection sweep.
+- **Limits.** Touch emulation and smaller viewports cannot establish
+  physical keyboard, software keyboard, Safari, iPadOS or Home Screen
+  behavior. Check those separately. Wider editor accessibility, generated
+  views and warm-up measurements remain in the later passes.
 
 ## Approved workspace decisions
 
@@ -125,8 +153,7 @@ and output was about 410 pixels wide. At 390 x 844 the editor had about
 - **D4. Full mobile development.** Preserve editing, compilation, error
   navigation, execution, generated views and the installation entry point.
   Adapt the layout to available space. Do not substitute a viewer on phones.
-- **D5. One collection.** The file list for the landing-page experience is
-  The Computational Beauty of Nature. Reuse current membership and order.
+- **D5. One collection.** The featured collection is The Computational Beauty of Nature. Reuse current membership and order.
   No general catalog system, collection picker or new publishing format.
 - **D9a. No original-program workflow.** New, Duplicate, Rename, project
   storage, export bundles and Continue locally are outside this prototype.
@@ -212,7 +239,7 @@ geometry belong in I5. Guest action choices belong in A2.
 Probe an actual screen reader, keyboard-only navigation, zoom, IME and
 touch text entry. If the platform cannot expose editable text or semantic
 controls, bring options to D6 with event ownership, selection synchronization,
-focus restoration and costs across applications. Keep Classic reachable.
+focus restoration and costs across applications. Preserve direct Classic URLs without adding a workspace link.
 Do not promise accessibility from a canvas label or duplicate editable
 document state in the browser. Update the book for approved public changes.
 
@@ -236,7 +263,7 @@ Avoid copying the draft across Wasm on each drawing frame.
 
 | Event | Expected behavior |
 | --- | --- |
-| Open untouched example | Show the introduction, Run and disabled Restore original. |
+| Open untouched example | Show Run. Offer Restore original only after an edit. |
 | Edit, undo or restore | Recompute modified and output indicators independently. Undo to original clears the marker. Restore may still leave an older app visible. |
 | Start build | Keep existing output. Show progress. Changes typed while building belong to the next attempt. |
 | Translation or compilation fails | Expand the first useful error. Label any retained output Previous build. Leave a live app interactive. |
@@ -250,8 +277,8 @@ Avoid copying the draft across Wasm on each drawing frame.
 Use frame.program as the sole install target. Keep the previous frame
 until the replacement reports ready. Check editing during build, cancellation
 while a frame initializes, a guest closing during replacement and returning
-to the previous source. The current stop operation removes both frames.
-Separate cancellation of pending work from full shutdown. Ignore late
+to the previous source. Cancel removes only the pending frame.
+Stop removes both frames. Ignore late
 worker and frame events from a cancelled attempt. Verify that a compiled
 but cancelled replacement cannot become the Install target. Preserve terminal Send,
 empty line, EOF, exit status and the distinction between UI logs and stdout.
@@ -345,7 +372,7 @@ global footer and generic overflow button. Align each heading with its pane.
    hp.x                  |  2                               |
    lorenz.x              |  3  import "x2cui" with App, Ui;| [live application]
    mandel.x              |----------------------------------|
-                         | v Build    Built in 1.44 s   Ln 7, Col 33 |
+                         | v Build  1.44 s      Ln 7, Col 33|
                          |   Translating ...                | [palette]   [Expand]
 ```
 
@@ -362,7 +389,7 @@ With the sidebar hidden, the first three controls stay in place.
    collapsed, hide Filter, the file tree and its divider. Move the filename
    beside Forward with a short separator. Extend code and Build to the left
    edge below the controls. Retain normal line-number padding only. Keep
-   the app edge fixed. Keep cursor position and Run/Stop beside the source.
+   the app edge fixed. Keep cursor position below the source and Run/Stop above it.
    Preserve the independent Classic startup fallback.
 2. Use one contextual execution button. Offer Run when idle, Cancel
    during a build and Stop while running unchanged code. For newer edits

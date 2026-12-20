@@ -12,7 +12,11 @@ export function compiler() {
   const stage = text => events.push([STAGE, text]);
 
   // Keep the previous app visible until its replacement initializes.
-  let frame, pending;
+  let frame, pending, submitted, terminalSource;
+  function matches(source, attempt) {
+    return source === (attempt ? submitted : frame?.program.source ?? terminalSource);
+  }
+
   function place(x, y, width, height, footer) {
     if (!frame) return;
     if (width <= 0 || height <= 0) {
@@ -73,10 +77,10 @@ export function compiler() {
     document.body.append(next);
   }
 
-  function stop() {
+  // An in-flight compiler or hidden guest never owns the live frame.
+  function cancel() {
     pending?.remove();
-    frame?.remove();
-    frame = pending = null;
+    pending = submitted = null;
     for (const worker of [translator, runner]) {
       if (!worker) continue;
       worker.onmessage = worker.onerror = null;
@@ -86,12 +90,19 @@ export function compiler() {
     events.length = 0;
   }
 
+  function stop() {
+    cancel();
+    frame?.remove();
+    frame = null;
+  }
+
   function run(input, source, ui) {
+    submitted = source;
     const start = performance.now();
     const elapsed = () => Math.round(performance.now() - start) + " ms";
     if (path !== input) {
       path = input;
-      executable = helper = null;
+      executable = helper = terminalSource = null;
     }
     function fail(error) {
       events.push([FAILED, error]);
@@ -106,6 +117,7 @@ export function compiler() {
     }
     function launch() {
       if (ui) return openApp({...executable, interruptible:true, embedded:true});
+      terminalSource = source;
       events.push([LAUNCH, "Running"]);
       runner.postMessage({module:executable.module, interactive:true});
     }
@@ -154,5 +166,5 @@ export function compiler() {
     // A failed build can leave an older program running.
     if (frame) document.dispatchEvent(new CustomEvent("host-app", {detail:frame.program}));
   }
-  return {events, run, stop, place, hostApp, send:line => runner.postMessage({line})};
+  return {events, run, cancel, stop, matches, place, hostApp, send:line => runner.postMessage({line})};
 }

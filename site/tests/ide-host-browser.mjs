@@ -15,9 +15,7 @@ try {
     await editor.waitForTimeout(250);
   }
   async function host() {
-    const output = editor.frameLocator("iframe");
-    const footer = await output.getByRole("button", {name:"Expand app"}).count();
-    await click(footer ? 1234 : 1204, 18);
+    await click(1234, 18);
     await editor.locator("#qr svg").waitFor();
     const link = new URL(await editor.locator("#open-app").getAttribute("href"));
     assert.equal(link.origin, new URL(editor.url()).origin);
@@ -91,6 +89,30 @@ try {
   const stock = await install(original.link);
   await running(stock, original.bytes);
   await stock.close();
+
+  // Hold the replacement at startup so Cancel must keep the exact live
+  // frame and its Install target even after the new module has compiled.
+  const runningFrame = await editor.locator("iframe").elementHandle();
+  const gate = Promise.withResolvers();
+  await editor.route("**/ui/host.mjs", async route => {
+    await gate.promise;
+    await route.continue();
+  }, {times:1});
+  try {
+    await click(415, 130);
+    await editor.keyboard.press("Home");
+    await editor.keyboard.type("  ", {delay:70});
+    await click(690, 18);
+    await editor.waitForFunction(() => document.querySelectorAll("iframe").length === 2);
+    await click(690, 18); // Cancel, leaving the previous build available.
+    assert.equal(await editor.locator("iframe").count(), 1);
+    assert.ok(await runningFrame.evaluate(frame => frame.isConnected));
+  } finally {
+    gate.resolve();
+    await editor.unrouteAll({behavior:"wait"});
+  }
+  assert.deepEqual((await host()).bytes, original.bytes);
+  console.log("Cancelled replacement retained the running build");
 
   await click(415, 130);
   await editor.keyboard.press("Control+a", {delay:100});

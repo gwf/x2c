@@ -3,6 +3,8 @@
 int ide_available(void);
 void ide_run(const char *path, const char *source, int graphics);
 void ide_host(void);
+int ide_matches(const char *source, int attempt);
+void ide_cancel(void);
 void ide_stop(void);
 void ide_send(const char *line);
 void ide_place(float x, float y, float w, float h, int footer);
@@ -11,6 +13,8 @@ int ide_poll(char *text, int capacity);
 static inline int ide_available(void) { return 0; }
 static inline void ide_run(const char *path, const char *source, int graphics) {}
 static inline void ide_host(void) {}
+static inline int ide_matches(const char *source, int attempt) { return 0; }
+static inline void ide_cancel(void) {}
 static inline void ide_stop(void) {}
 static inline void ide_send(const char *line) {}
 static inline int ide_poll(char *text, int capacity) { return 0; }

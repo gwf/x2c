@@ -10,6 +10,10 @@ EM_JS(void, ide_place, (float x, float y, float w, float h, int footer), {
   Module.ide.place(x, y, w, h, footer);
 });
 EM_JS(void, ide_host, (void), { Module.ide.hostApp(); });
+EM_JS(int, ide_matches, (const char *source, int attempt), {
+  return Module.ide.matches(UTF8ToString(Number(source)), attempt);
+});
+EM_JS(void, ide_cancel, (void), { Module.ide.cancel(); });
 EM_JS(void, ide_stop, (void), { Module.ide.stop(); });
 EM_JS(int, ide_poll, (char *text, int capacity), {
   const event = Module.ide.events.shift();

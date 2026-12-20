@@ -29,8 +29,8 @@ static Block problems;
 static int target_line, target_column;
 static cui_diagnostic *problem_at(int i) => &((cui_diagnostic *)problems.bytes)[i];
 static bool show_problems;
-static bool edited_since_run;
-static bool short_panel, explorer = true, drawer, panel = true, busy, jump;
+static bool building, console_running, terminal_result, previous;
+static bool short_panel, explorer = true, drawer, panel = true, jump;
 enum { CODE_VIEW, OUTPUT_VIEW, BUILD_VIEW };
 static int page;
 static String status = "Ready";
@@ -45,7 +45,8 @@ static void stop(void) {
   waiting = false;
   input.set("");
   live = expanded = false;
-  busy = false;
+  if (!terminal_result) previous = false;
+  building = console_running = false;
   logbook.append(CUI_LOG_INFO, "Stopped");
   status = "Stopped";
 }
@@ -65,17 +66,23 @@ static void choose(int index) {
   cui_log_clear(&logbook);
   status = "Ready";
   problems.clear();
-  jump = edited_since_run = false;
+  jump = terminal_result = previous = false;
+}
+
+static void compare_output(void) {
+  previous = (live || terminal_result) && !ide_matches(docs[selected].source.buffer, false);
+}
+
+static void cancel(void) {
+  ide_cancel();
+  building = false;
+  status = "Cancelled";
+  logbook.append(CUI_LOG_INFO, live ? "Cancelled. Running app kept." : "Cancelled");
 }
 
 static void play(void) {
-  if (busy) {
-    stop();
-    return;
-  }
   Document d = docs[selected];
-  busy = true;
-  edited_since_run = false;
+  building = true;
   problems.clear();
   hide_output = false;
   timing = "";
@@ -89,7 +96,6 @@ static void play(void) {
 enum { STAGE = 1, OUTPUT, LAUNCH, EXITED, FAILED, LOCATION, READY, CLOSED, INPUT, TOGGLE_SIZE, FOOTER_READY };
 
 static void diagnostic(void) {
-  if (edited_since_run) return;
   (String file, String row, String col, String kind, String text) = String.new(message).split("\n");
   cui_diagnostic issue = {
     .file = file, .line = atoi(row), .column = atoi(col),
@@ -103,6 +109,7 @@ static void diagnostic(void) {
 static void go_to_problem(int index);
 
 static void receive(bool single) {
+  bool stale = false;
   int event;
   while ((event = ide_poll(message, sizeof message))) {
     if (event == TOGGLE_SIZE) {
@@ -119,6 +126,7 @@ static void receive(bool single) {
       continue;
     }
     if (event == LOCATION) {
+      if (stale) continue;
       diagnostic();
       if (single && page == BUILD_VIEW && problems.length)
         go_to_problem((int)problems.length - 1);
@@ -134,32 +142,36 @@ static void receive(bool single) {
           timing = String.new(message);
         break;
       case LAUNCH:
-        page = OUTPUT_VIEW;
-        cui_terminal_clear(&output);
-        status = "Running";
-        break;
       case READY:
       case FOOTER_READY:
+        building = false;
         footer = event == FOOTER_READY;
-        page = OUTPUT_VIEW;
-        live = true;
-        busy = false;
+        live = event != LAUNCH;
+        console_running = terminal_result = !live;
+        if (console_running) cui_terminal_clear(&output);
+        compare_output();
+        if (!previous) page = OUTPUT_VIEW;
         status = "Running";
         break;
       case CLOSED:
-        live = expanded = false;
-        if (!busy) status = "Closed";
+        live = expanded = previous = false;
+        if (!building) status = "Closed";
         break;
       case EXITED:
-        busy = false;
+        console_running = false;
         status = "Finished";
         break;
       case FAILED:
-        page = BUILD_VIEW;
-        expanded = false;
-        busy = false;
-        short_panel = panel = true;
+        stale = !ide_matches(docs[selected].source.buffer, true);
+        building = console_running = waiting = false;
         status = "Failed";
+        if (stale) {
+          logbook.append(CUI_LOG_INFO, "Build failed for an earlier draft");
+        } else {
+          page = BUILD_VIEW;
+          expanded = false;
+          short_panel = panel = true;
+        }
         if (live) logbook.append(CUI_LOG_INFO, "Previous build still running");
         break;
     }
@@ -267,13 +279,24 @@ static void sidebar(Ui ui, float width) {
   }
 }
 
-static bool run;
+static bool run, halt;
 static void execution(Ui ui, bool compact) {
-  bool narrow = ui.viewport_size().x < 360;
-  if (busy || (live && !edited_since_run)) {
-    if (ui.toolbar_button(narrow ? NULL : CUI_ICON_SQUARE, label: "Stop")) run = true;
-  } else if (ui.toolbar_primary(narrow ? NULL : CUI_ICON_PLAY, label: edited_since_run && !compact ? "Run changes" : "Run",
+  bool narrow = ui.viewport_size().x < 390;
+  if (building) {
+    if (ui.toolbar_button(narrow ? NULL : CUI_ICON_X, label: "Cancel",
+                          tooltip: "Cancel this build")) run = true;
+  } else if (console_running || (live && !previous)) {
+    if (ui.toolbar_button(narrow ? NULL : CUI_ICON_SQUARE, label: "Stop")) halt = true;
+  } else if (ui.toolbar_primary(narrow ? NULL : CUI_ICON_PLAY,
+                                label: previous && !compact ? "Run changes" : "Run",
                                 disabled: !ide_available())) run = true;
+}
+
+static void draft_changed(void) {
+  Document d = docs[selected];
+  docs[selected].changed = strcmp(d.source.buffer, d.original) != 0;
+  compare_output();
+  problems.clear();
 }
 
 static void restore(Ui ui, bool single) {
@@ -282,9 +305,7 @@ static void restore(Ui ui, bool single) {
   if (single ? ui.icon_button(rotate_ccw, size: sm, variant: ghost, tooltip: "Restore original") :
                ui.toolbar_button(rotate_ccw, tooltip: "Restore original")) {
     d.source.set(d.original);
-    docs[selected].changed = false;
-    edited_since_run = live && status != "Failed";
-    problems.clear();
+    draft_changed();
   }
 }
 
@@ -309,14 +330,14 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
     ui.toolbar ("source") {
       if (!sidebar_visible) {
         navigate(ui, false, false);
-        if (width >= 360) ui.toolbar_separator();
+        if (width >= 390) ui.toolbar_separator();
       }
-      ui.icon(code, 16, text_secondary);
-      ui.box (width: fill, pad_x: 4, clip: true)
+      if (!building || width >= 360) ui.icon(code, 16, text_secondary);
+      ui.box (width: fill, pad_x: width < 360 ? 2 : 4, clip: true)
         ui.text(docs[selected].name, font: medium, nowrap: true);
       if (!single) restore(ui, false);
       font_control(ui);
-      ui.toolbar_separator();
+      if (width >= 360) ui.toolbar_separator();
       if (!single && hide_output && ui.toolbar_button(chevron_left, tooltip: "Show output"))
         hide_output = false;
       execution(ui, compact);
@@ -334,11 +355,7 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
       d.path, d.source, lang: "c", height: -1, size: font_size);
     line = result.line;
     column = result.column;
-    if (result.changed) {
-      edited_since_run = true;
-      docs[selected].changed = strcmp(d.source.buffer, d.original) != 0;
-      problems.clear();
-    }
+    if (result.changed) draft_changed();
     if (result.refused) status = "Edit exceeds file capacity";
   }
 }
@@ -408,19 +425,25 @@ static void build_panel(Ui ui, bool single, bool compact, float height) {
 
 static void result_pane(Ui ui, float width, bool single, bool stacked) {
   ui.column (width: fill, height: fill) {
-    bool previous = edited_since_run || busy || status == "Failed";
     ui.toolbar ("output-tools") {
       if (!expanded && !single && ui.toolbar_button(chevron_right, tooltip: "Hide output"))
         hide_output = true;
-      ui.box (width: fill) ui.text(!live ? "Output" :
-          previous && width < 480 ? "Previous build" :
-          docs[selected].path == "examples/cbn/hp.x" ? "Hodgepodge" : docs[selected].name, font: medium, nowrap: true);
-      if (live && previous && width >= 480)
-        ui.text("Previous build", size: 13, color: text_secondary);
-      if (expanded || (single && (live || busy))) execution(ui, false);
+      bool alone = expanded || single;
+      ui.box (width: fill, clip: true) ui.text(
+        !live ? (previous ? "Previous output" : "Output") :
+        alone && building && width < 480 ? "Output" :
+        docs[selected].path == "examples/cbn/hp.x" ? "Hodgepodge" : docs[selected].name,
+        font: medium, nowrap: true);
+      if (alone && (building || console_running)) execution(ui, true);
       if (live) {
-        if (expanded || single) ui.toolbar_separator();
-        if (previous ? ui.toolbar_button(download, label: "Install") :
+        if (alone || previous || building) {
+          if (ui.toolbar_button(square, label: width < 380 && building ? NULL : "Stop",
+                                tooltip: "Stop the running app and any build")) halt = true;
+          ui.toolbar_separator();
+        }
+        if (previous ? ui.toolbar_button(download,
+                                         label: width < 390 ? "Install previous" : "Install running build",
+                                         tooltip: "Install the running version without the latest edits") :
                        ui.toolbar_primary(download, label: "Install")) ide_host();
         if (!footer && ui.toolbar_button(expanded ? CUI_ICON_MINIMIZE_2 : CUI_ICON_MAXIMIZE_2,
                                          tooltip: expanded ? "Split" : "Expand"))
@@ -560,6 +583,7 @@ static void draw(Ui ui) {
                  (view.x < SOURCE_MIN + OUTPUT_MIN + 1 || (view.x < 960 && view.y > view.x));
   bool single = !stacked && view.x < SOURCE_MIN + OUTPUT_MIN + 1;
   receive(single);
+  halt = (live || building || console_running) && ui.shortcut(CUI_MOD_PRIMARY, CUI_KEY_PERIOD);
   float max_left = fminf(view.x * .32f, view.x - SOURCE_MIN - OUTPUT_MIN - 2);
   bool overlay = max_left < SIDEBAR_MIN;
   if (!overlay) drawer = false;
@@ -598,7 +622,8 @@ static void draw(Ui ui) {
             restore(ui, true);
             ui.text(%"Ln $line, Col $column", size: 12, color: text_secondary, nowrap: true);
           }
-          if (page == BUILD_VIEW && busy && ui.button("Stop", size: sm, variant: ghost, icon: square)) run = true;
+          if (page == BUILD_VIEW && (building || console_running) &&
+              ui.button(building ? "Cancel" : "Stop", size: sm, variant: ghost)) run = true;
         }
       }
     } else if (show) {
@@ -625,11 +650,13 @@ static void draw(Ui ui) {
     toggle_sidebar = false;
     ui.request_redraw();
   }
-  if (run) {
-    if (live && !edited_since_run) stop();
+  if (halt) stop();
+  else if (run) {
+    if (building) cancel();
+    else if (console_running || (live && !previous)) stop();
     else play();
   }
-  if (busy || jump) ui.request_redraw();
+  if (building || console_running || jump) ui.request_redraw();
   else if (live) ui.request_wakeup(0.1f);
 }
 
@@ -673,7 +700,8 @@ int main(int argc, char **argv) {
     screen.write_png(argv[2]);
     return 0;
   }
-  App app = auto App.open(title: "x2c Playground", width: 1280, height: 800);
+  App app = auto App.open(title: "x2c Playground", width: 1280, height: 800,
+                          min_width: 320, min_height: 240);
   app.follow_system_theme(false);
   app.ui().set_theme(CUI_THEME_DARK);
   app.ui().set_accent(CUI_ACCENT_BLUE);

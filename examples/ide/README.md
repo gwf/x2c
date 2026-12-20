@@ -23,8 +23,10 @@ position. Build shows the full diagnostics and generated C errors.
 Short landscape windows start with Build collapsed.
 
 Select a file and press Run. Run again without editing to reuse its module.
-Stop cancels a build or terminates execution. Restore replaces the selected
-draft with its original source. Drafts survive switching files until reload.
+Cancel abandons the pending build or startup. The running app stays open.
+Stop ends execution and any pending build. With the IDE focused, Cmd+Period
+or Ctrl+Period also stops execution. Restore replaces the draft with its
+original source. Drafts survive switching files until reload.
 
 The browser [adapter](compiler.mjs) keeps the compiled module and compiler
 workers outside the IDE's memory. A new launch clears the output. A failed
@@ -60,11 +62,17 @@ is one editable program. Try any of these five first.
 The Graphics folder contains the x2cui samples. Without the SDK, the
 explorer opens the console examples.
 
-Use **Expand** to give the running program the workspace. **Split** restores
-the source pane without restarting the program. Editing and failed builds
-leave the current app running. **Run changes** launches a fresh instance after a
-successful build. **Stop** or selecting another file closes the app.
-Graphical programs write their text output to the build log.
+Use **Expand** to give the running program the workspace. **Restore size**
+returns to the previous layout without restarting the program. Editing and
+failed builds leave the app running. **Run changes** (Run on narrow screens)
+replaces it only after the new program starts. Changes typed during the
+build remain in the editor for the next run. Errors from an earlier draft
+remain in the log without moving the caret.
+
+When the source differs from the running app, Output offers **Stop** and
+**Install running build** (Install previous on narrow screens). The transfer
+always uses the displayed app. Undoing edits back to that version restores
+the ordinary **Install** button. Graphical programs write text to the build log.
 
 ## Embed Hodgepodge
 

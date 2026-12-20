@@ -112,7 +112,16 @@ try {
     await page.waitForFunction(() => errors.length);
     assert.match(await page.evaluate(() => errors.pop()), /hp\.x:1:/);
     assert.ok(await first.evaluate(frame => frame.isConnected));
-    await click(534, 18); // Restore the original and reuse its executable.
+    // Check the actual handoff after the translator has reported failure.
+    await first.evaluate(frame => {
+      document.addEventListener("host-app", e => {
+        window.offeredRunningBuild = e.detail === frame.program;
+      }, {once:true});
+    });
+    await click(1234, 18);
+    assert.equal(await page.evaluate(() => window.offeredRunningBuild), true);
+    await page.click("#host-app button");
+    await click(487, 18); // Restore the original and reuse its executable.
     await play(); // Stop the previous version before running it again.
     await play();
     await first.waitForElementState("hidden");
@@ -130,6 +139,9 @@ try {
     await play();
     await canvas.waitFor();
     assert.equal(await page.evaluate(() => builds.at(-1)), "examples/cbn/lorenz.x");
+    await expand.click();
+    await restore.click();
+    await page.waitForFunction(w => document.querySelector("iframe").clientWidth === w, Math.round(width));
     await click(20, 58); // Fold CBN before choosing console files.
     await click(130, foreach); // foreach.x
     await app.waitFor({state:"detached"});
@@ -193,6 +205,11 @@ try {
   await click(1249, 785);
   await page.waitForFunction(() => runs[9].exit !== undefined);
   assert.deepEqual(await page.evaluate(() => runs[9]), {text:"caf\u00e9\n", exit:0});
+  await play();
+  await reading(7); // Switch files while the terminal awaits input.
+  await click(128, foreach);
+  await run(11, original);
+  assert.equal(await page.evaluate(() => runs[10].exit), undefined);
   console.log("Interactive stdin, empty line, Stop, rerun, short reads and EOF passed");
   assert.equal(await page.locator('a[href="./classic/"]').count(), 0);
   await page.goto(new URL("try/?example=foreach", process.argv[2]).href);
