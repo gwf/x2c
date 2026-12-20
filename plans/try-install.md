@@ -1,8 +1,7 @@
 # Install x2c web apps on iPhone
 
-> Status: Approved for private integration on the Pass 5 base `602dbb627`.
-> The IDE session owns combined builds and preview. Physical iPhone
-> verification is open.
+> Status: Integrated privately on the Pass 5 base `602dbb627`.
+> Physical iPhone verification remains open.
 
 ## Outcome
 
@@ -11,9 +10,24 @@ discover how to add it to the Home Screen, and reopen the selected build
 offline. Keep the same experience for independent web packages, x2cui web
 exports and the IDE player wherever the steps are the same.
 
-The IDE session confirmed the ownership split in `plans/try-ide.md` A3
-at private commit `c87f7ac2a`. Read A3 with Pass 2, D7 and I8. Reconcile
-these notes with the integrated revision before implementation.
+## Private review
+
+- The browser exercises verify the original, encoded edit and file routes.
+  A large edit forces file mode. Each route checks the QR against the link,
+  downloaded bytes against the full build ID, the displayed short ID and
+  filename, the first manifest and the offline restart. A different file
+  is rejected. The failure, subsequent edit, undo, stale failure, Cancel,
+  Restore and Stop cases check the running target and editor state.
+- The player keeps the simulation running while the user retries registration
+  or saving. The test delayed the save and then failed it before retrying.
+  The Home Screen window reported readiness only after both operations
+  succeeded. A browser tab cannot confirm another window's offline state.
+- The exported web app passed installability, offline restart, file
+  isolation and update checks for both incomplete and complete downloads.
+- Tested with Chromium and a simulated standalone window. A loopback QR
+  cannot transfer a build to another device. Physical iPhone timing,
+  Safari installation, actual offline launch, VoiceOver, system gestures
+  and keyboard checks require a reachable HTTPS preview and hardware.
 
 ## Ownership
 
@@ -95,11 +109,10 @@ focus return, readable text, dark appearance and reduced motion.
 
 ### When to say Ready offline
 
-At the inspected revision, `site/scripts/ide-apps.mjs` packages the player
+`site/scripts/ide-apps.mjs` packages the player
 before writing individual programs. Worker activation covers the packaged
 files. The player separately saves verified bytes in `ide-builds` after
-guest startup. The shared status can therefore announce success before
-the build save finishes. This is a source observation, pending a device test.
+guest startup. The previous status could report success before the build save finished.
 
 - For a self-contained package, keep the existing worker readiness check.
 - For the player, wait for both the active offline package and the exact

@@ -1,7 +1,7 @@
 # IDE for The Computational Beauty of Nature
 
 > Status: Private browser review on codex/try-workspace-pass1. The compact
-> workspace and editing passes through Pass 5 are ready for review. Physical
+> workspace, editor and Install flow are ready for review. Physical
 > device checks remain open. No publication or landing-page work here.
 > The review record below supersedes the original staging proposals.
 
@@ -156,9 +156,11 @@ and output was about 410 pixels wide. At 390 x 844 the editor had about
   In isolated Chromium, selecting, cutting and pasting the entire HP source
   preserved all 6,716 bytes. Verified undo, redo, indent and outdent.
 - **Install boundary.** Confirmed the event offers the same running program
-  after failure and restoration. The Install session owns the later wiring
-  of draftDiffers and buildFailed. Keep event.detail identical to the live
-  frame.program. No dialog, wrapper or transfer changes in Pass 5.
+  after failure and restoration. The IDE now sends `draftDiffers`
+  and `buildFailed` on the event while preserving `event.detail === frame.program`.
+  The dialog describes the live build and warns about excluded edits.
+  See [the Install integration record](try-install.md#private-review) for
+  browser coverage and device limits.
 - **Checks.** Used the optional IDE and host browser exercises and native
   offscreen build. Additional Chromium probes delayed translation and
   guest startup, simulated a launch error and old guest exit, checked
@@ -646,7 +648,7 @@ Defer extra presets and phone simulation until the three dividers work.
   grammar. Offer a symbol outline only if existing compiler results can
   provide accurate locations without compiling on each edit.
 
-### I8. Installation, player and recovery (separate install session, last)
+### I8. Installation, player and recovery (integrated privately)
 
 The install session owns the transfer experience, including
 [ide-host.mjs](../site/scripts/ide-host.mjs), the [setup page](../examples/ide/app/index.html)
@@ -738,12 +740,12 @@ reviewer observed a paused Hodgepodge at generation 222 retaining its
 violet palette on Expand. Verify the return direction as well. Check that
 the host keeps the same frame before diagnosing a guest state loss.
 
-### A3. Installed appearance (deferred)
+### A3. Installed appearance
 
 Keep existing player naming and icons. The app session owns guest controls
 and standalone help. Under I8 the IDE owns the button, draft and failure
 state, running target and dispatch of host-app. Its detail is the running
-program. The dialog currently receives no draft or failure status. The
+program. The event carries draft and failure status separately. The
 install session owns the dialog, transfer, setup, player and wrapper UX.
 
 ## C1. Independent compiler investigation
