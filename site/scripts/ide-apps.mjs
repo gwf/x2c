@@ -6,7 +6,7 @@ import {pathToFileURL} from "node:url";
 import {gunzipSync, gzipSync} from "node:zlib";
 import {unescape} from "html-escaper";
 import sharp from "sharp";
-import {finalizeDestination} from "../release-destination.mjs";
+import {destination, finalizeDestination} from "../release-destination.mjs";
 import {writeApp} from "../../tools/app-package/home-screen/package.mjs";
 
 const target = process.argv[2];
@@ -28,11 +28,15 @@ const assets = {
 // Only the small player shell is repeated. Both use the same SDK and builds.
 const player = 'const labels = ' + read("examples/ide/app/labels.json") +
                ";\n" + read("examples/ide/app/player.js");
-for (const [output, root] of [[app, "../"], [join(target, "../app"), "../try/"]]) {
+async function packagePlayer(output, root, entry = "openBuild().catch(fail);\n") {
   const prefix = `"use strict";\nconst ide = new URL("${root}", location.href);\n`;
-  await writeApp(output, {...assets, "player.js":Buffer.from(prefix + player)},
+  await writeApp(output, {...assets, "player.js":Buffer.from(prefix + player + entry)},
                  {name:"x2c", icons:[image]}, {dynamicManifest:true});
 }
+await packagePlayer(app, "../");
+await packagePlayer(join(target, "../app"), "../try/");
+if (destination.staging)
+  await packagePlayer(join(target, "../flight"), "../try/", read("examples/ide/app/flight.js", "utf8"));
 
 const fetch = globalThis.fetch;
 globalThis.fetch = (url, ...args) => url.protocol === "file:"

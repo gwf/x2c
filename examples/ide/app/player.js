@@ -97,14 +97,18 @@ async function rebuild() {
   await run(result.binary);
 }
 
-async function openBuild() {
-  if (!/^[a-z0-9_-]+$/.test(name || "") || !/^[\w-]{43}$/.test(id || "")) {
+function validBuild(app, build) {
+  return /^[a-z0-9_-]+$/.test(app || "") && /^[\w-]{43}$/.test(build || "");
+}
+
+async function openBuild(experiment = false) {
+  if (!validBuild(name, id)) {
     status.textContent = "This link is missing a valid app or build ID. Run the app in the IDE, select Install and scan the new code. Add it to your Home Screen again.";
     document.querySelector("#install").hidden = true;
     return;
   }
   const label = Object.hasOwn(labels, name) ? labels[name] : name;
-  const title = location.hash ? label + " " + id.slice(0, 4) : label;
+  const title = experiment || location.hash ? label + " " + id.slice(0, 4) : label;
   document.title = title;
   document.querySelector("h1").textContent = label;
   document.querySelector("#identity").textContent = "Build " + id.slice(0, 8);
@@ -114,22 +118,25 @@ async function openBuild() {
   const manifest = {name:title, short_name:title, display:"standalone", start_url:location.href,
     scope:new URL("./", location.href).href,
     icons:[{src:icon, sizes:"180x180", type:"image/png"}]};
+  if (experiment) manifest.id = location.href;
   const link = document.createElement("link");
   link.rel = "manifest";
   link.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
   document.head.append(link);
   if (!WebAssembly.Suspending) throw Error("This app requires WebAssembly JSPI. Update Safari and iOS.");
-  document.querySelector("#install").setAttribute("data-x2c-install", "");
+  if (!experiment) document.querySelector("#install").setAttribute("data-x2c-install", "");
   const saved = await caches.match(key).catch(() => null);
   if (saved) return run(await saved.arrayBuffer(), true);
-  if (!location.hash) {
+  if (!experiment && !location.hash) {
     const response = await fetch(new URL("app/" + name + ".wasm.gz", ide));
     if (!response.ok) throw Error("The original build is unavailable.");
     return run(await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
   }
   file.hidden = false;
-  if (location.hash === "#file") {
-    status.textContent = "Select the build from Files after opening the Home Screen icon.";
+  if (experiment || location.hash === "#file") {
+    status.textContent = experiment
+      ? "Stay in airplane mode. Use On My iPhone in Files."
+      : "Select the build from Files after opening the Home Screen icon.";
     return;
   }
   status.textContent = "Only build edits from someone you trust. The first build downloads the compiler and checks the result against the original.";
@@ -141,4 +148,3 @@ file.querySelector("input").onchange = async event => {
   const chosen = event.target.files[0];
   if (chosen) chosen.arrayBuffer().then(run).catch(fail);
 };
-openBuild().catch(fail);

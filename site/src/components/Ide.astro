@@ -20,6 +20,9 @@ const graphics = [...cbnPrograms, ...uiPrograms];
     <p>Choose New app from the filename menu. Find your drafts under My apps
       in the sidebar. Run last build opens the last working version.
       Clearing site data removes local apps.</p>
+    {destination.staging && <p>Testing a separate icon offline? Before disconnecting,
+      open <a href="../flight/" target="_blank" rel="noopener">Airplane mode test</a>
+      in Safari and keep that tab open.</p>}
   </dialog>
   <dialog id="host-app" aria-labelledby="install-title">
     <form method="dialog"><button aria-label="Close">&times;</button></form>
@@ -30,6 +33,7 @@ const graphics = [...cbnPrograms, ...uiPrograms];
     <div id="actions">
       <a id="open-app" target="_blank" rel="noopener noreferrer"></a>
       <a id="save-app" hidden>Save build</a>
+      {destination.staging && <button id="share-file" hidden>Share file</button>}
       <button id="share-app" hidden>Share</button>
       <button id="copy-app" hidden>Copy link</button>
     </div>
@@ -98,6 +102,7 @@ const graphics = [...cbnPrograms, ...uiPrograms];
     font-weight:600;padding:12px;width:100%;cursor:pointer;margin-top:14px}
   #prepare:disabled {opacity:.6;cursor:default}
   #tools-state {color:#b9d9ff}
+  #offline-tools a {color:#b9d9ff}
   dialog p:empty, figure:has(#qr:empty) {display:none}
   #running, figcaption, #steps {color:#c1c6d0}
   #running code {margin-left:5px;font-size:.88em;color:#d8deeb;background:none;border:0;padding:0}
