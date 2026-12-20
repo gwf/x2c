@@ -16,7 +16,7 @@ int main(void) {
     rewind(record);
     struct apport_report report = {0};
     assert(read_fields(record, "/usr/bin/demo", "demo", &report));
-    assert(report.crash && report.path_matches && report.signal == 6 && report.pid == 742);
+    assert(!report.test_run && report.crash && report.path_matches && report.signal == 6 && report.pid == 742);
     assert(!strcmp(report.version, "1.5.2") && !strcmp(report.architecture, "amd64"));
     assert(!strcmp(report.date, "2026-12-11T22:01:45"));
     assert(!strcmp(report.stack, "\ndraw\nrender"));
@@ -30,6 +30,12 @@ int main(void) {
     assert(read_fields(bare, "/usr/bin/demo", "demo", &missing));
     assert(!missing.wrong_package && !*missing.version);
     fclose(bare);
+    char marked[] = "ProcStatus:\n Name:\tx2c-test-run\n Pid:\t743\n";
+    FILE *test = fmemopen(marked, sizeof marked - 1, "r");
+    struct apport_report automated = {0};
+    assert(test && read_fields(test, "/usr/bin/demo", "demo", &automated));
+    assert(automated.test_run && automated.pid == 743);
+    fclose(test);
     fclose(record);
     return 0;
 }

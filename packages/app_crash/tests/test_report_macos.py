@@ -35,7 +35,7 @@ def check(root):
 #include "crash-reader.h"
 int main(int argc, char **argv) {
     struct crash_report report;
-    if (!app_crash_read("org.example.test", "test", argc == 2 ? argv[1] : "",
+    if (!app_crash_read(argv[1], argv[2], argc == 4 ? argv[3] : "",
                         &report)) return 1;
     puts(report.key);
     puts(report.date);
@@ -48,8 +48,8 @@ int main(int argc, char **argv) {
     subprocess.run(["cc", "-fobjc-arc", "-framework", "Foundation", "-I", SOURCE,
                     SOURCE / "report-macos.m", main, "-o", binary], check=True)
 
-    def read(*args):
-        return subprocess.run([binary, *args], capture_output=True, text=True,
+    def read(*args, bundle="org.example.test", exe="test"):
+        return subprocess.run([binary, bundle, exe, *args], capture_output=True, text=True,
                               env=dict(os.environ, CFFIXED_USER_HOME=str(root)))
 
     assert read().returncode == 1
@@ -76,6 +76,36 @@ int main(int argc, char **argv) {
     next_report = read(key)
     assert next_report.returncode == 0
     assert next_report.stdout.splitlines()[1:3] == ["2026-11-04", "1.2"]
+
+    for exe in ("mdedit", "mset"):
+        bundle = "org.flake." + exe
+
+        def incident(day, *, marked=False, symbol="draw", foreign=False):
+            file, image = put(directory, f"{exe}-{day}.ips", day, bundle=bundle,
+                              path=f"/Applications/Demo.app/Contents/MacOS/{exe}")
+            header, crash = map(json.loads, file.read_text().splitlines())
+            header["app_name"] = crash["procName"] = exe
+            crash["threads"][0]["frames"][0]["symbol"] = symbol
+            if foreign:
+                crash["usedImages"][0]["uuid"] = str(uuid.uuid4())
+            if marked:
+                # A worker faults while the main thread carries the test name.
+                crash["threads"].insert(0, {"name": "x2c-test-run"})
+                crash["faultingThread"] = 1
+            file.write_text(json.dumps(header) + "\n" + json.dumps(crash))
+            return image
+
+        incident(8, marked=True)
+        assert read(bundle=bundle, exe=exe).returncode == 1
+        real = incident(5)
+        if exe == "mdedit":
+            incident(7, symbol="md_native_check")
+        lines = read(bundle=bundle, exe=exe).stdout.splitlines()
+        assert lines[1] == "2026-11-05" and real in "\n".join(lines)
+        assert read(lines[0], bundle=bundle, exe=exe).returncode == 1
+        # A different image with the same symbol must remain eligible.
+        later = incident(9, symbol="md_native_check", foreign=True)
+        assert later in read(lines[0], bundle=bundle, exe=exe).stdout
 
 
 if __name__ == "__main__":

@@ -43,9 +43,27 @@ static BOOL temporary_install(id path) {
     return [path hasPrefix:@"/var/folders/"] && [path containsString:@"/T/"];
 }
 
+static BOOL test_run(NSDictionary *header, NSDictionary *crash) {
+    NSArray *threads = array(crash[@"threads"]);
+    for (id thread in threads)
+        if ([@X2C_TEST_THREAD isEqual:dictionary(thread)[@"name"]]) return YES;
+
+    // Older MDEdit window checks could abort in AppKit before opening a window.
+    if (![header[@"bundleID"] isEqual:@"org.flake.mdedit"]) return NO;
+    NSDictionary *fault = record_at(threads, crash[@"faultingThread"]);
+    for (id entry in array(fault[@"frames"])) {
+        NSDictionary *frame = dictionary(entry);
+        if (![@"md_native_check" isEqual:frame[@"symbol"]]) continue;
+        NSDictionary *image = record_at(array(crash[@"usedImages"]), frame[@"imageIndex"]);
+        if ([uuid(header[@"slice_uuid"]) isEqual:uuid(image[@"uuid"])]) return YES;
+    }
+    return NO;
+}
+
 static NSString *summary(NSDictionary *header, NSDictionary *crash, NSString *exe) {
     NSDictionary *reason = dictionary(crash[@"exception"]);
-    if (!reason || ![exe isEqual:crash[@"procName"]] || temporary_install(crash[@"procPath"]))
+    if (!reason || ![exe isEqual:crash[@"procName"]] || temporary_install(crash[@"procPath"])
+        || test_run(header, crash))
         return nil;
     NSString *imageID = uuid(header[@"slice_uuid"]);
     NSString *version = token(header[@"app_version"]);

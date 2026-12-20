@@ -1,8 +1,20 @@
+#ifdef __linux__
+#define _GNU_SOURCE
+#endif
 #include "crash-job.h"
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdlib.h>
 #include <string.h>
+
+// Mark the main thread before the window system starts. A worker may fault.
+int app_crash_mark_test(void) {
+#ifdef __APPLE__
+    return pthread_setname_np(X2C_TEST_THREAD);
+#else
+    return pthread_setname_np(pthread_self(), X2C_TEST_THREAD);
+#endif
+}
 
 struct crash_job {
     pthread_t thread;
