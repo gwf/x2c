@@ -92,7 +92,7 @@ try {
     await page.waitForFunction(() => errors.length);
     assert.match(await page.evaluate(() => errors.pop()), /hp\.x:1:/);
     assert.ok(await first.evaluate(frame => frame.isConnected));
-    await click(563, 18); // Restore the original and reuse its executable.
+    await click(534, 18); // Restore the original and reuse its executable.
     await play(); // Stop the previous version before running it again.
     await play();
     await first.waitForElementState("hidden");
@@ -132,7 +132,7 @@ try {
   await play();
   await page.waitForFunction(() => runs.length === 5);
   await play();
-  await click(563, 18);
+  await click(534, 18);
   await run(5, original);
   await click(128, foreach + 229); // Terminal/hello.x
   async function reading(n) {
@@ -174,7 +174,8 @@ try {
   await page.waitForFunction(() => runs[9].exit !== undefined);
   assert.deepEqual(await page.evaluate(() => runs[9]), {text:"caf\u00e9\n", exit:0});
   console.log("Interactive stdin, empty line, Stop, rerun, short reads and EOF passed");
-  await page.getByRole("link", {name:"Classic editor"}).click();
+  assert.equal(await page.locator('a[href="./classic/"]').count(), 0);
+  await page.goto(new URL("try/?example=foreach", process.argv[2]).href);
   await page.locator("#sample").waitFor();
   assert.ok(page.url().includes("/try/classic/"));
   console.log("IDE run, reuse, error recovery, edits, switch, Stop, restore and classic route passed");

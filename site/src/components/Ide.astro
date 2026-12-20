@@ -9,7 +9,6 @@ const graphics = [...cbnPrograms, ...uiPrograms];
   <canvas data-revision={destination.sourceRef} data-programs={JSON.stringify(graphics.flatMap(p => [p.path, p.source]))}
           id="canvas" tabindex="0" aria-label="x2c Playground"></canvas>
   <div id="notice" role="status">Opening x2c Playground...</div>
-  <a href="./classic/">Classic editor</a>
   <dialog id="host-app">
     <form method="dialog"><button>Close</button></form>
     <h2>Install on iPhone</h2>
@@ -65,7 +64,6 @@ const graphics = [...cbnPrograms, ...uiPrograms];
   :global(body) { margin: 0; background: #17181c; color: white; overflow: hidden }
   canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; outline: none }
   #notice { position: fixed; inset: 2rem; pointer-events: none }
-  a[href="./classic/"] { position: fixed; bottom: 13px; left: 16px; color: #b6cff2; font: 12px system-ui }
   dialog { width:min(25rem,85vw); border:1px solid #43454c; border-radius:14px; padding:20px;
     color:white; background:#202126; font:15px/1.45 system-ui; }
   dialog::backdrop {background:#000a}

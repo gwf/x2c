@@ -182,6 +182,10 @@ static void sidebar(Ui ui, float width) {
       bool focused = ui.focused_id() == ui.make_id("filter");
       clear = focused && ui.key_pressed(CUI_KEY_ESCAPE);
       navigate(ui, true, focused && width < 280);
+      cui_theme *theme = ui.theme_get();
+      cui_color edge = theme.colors[CUI_TOKEN_BORDER_STRONG];
+      defer theme.colors[CUI_TOKEN_BORDER_STRONG] = edge;
+      theme.colors[CUI_TOKEN_BORDER_STRONG] = theme.colors[CUI_TOKEN_BORDER];
       action = ui.search("filter", filter, placeholder: "Filter", size: sm, width: fill);
     }
     if (clear) {
@@ -218,7 +222,6 @@ static void sidebar(Ui ui, float width) {
       if (!found) ui.text("No matching files", size: 13, color: text_secondary);
     }
     reveal = false;
-    if (ide_available()) ui.box (height: 36) {}
   }
 }
 
@@ -241,6 +244,22 @@ static void restore(Ui ui) {
   }
 }
 
+enum { DEFAULT_FONT_SIZE = 15 };
+static int font_size = DEFAULT_FONT_SIZE;
+
+static void font_controls(Ui ui) {
+  if (ui.icon_button(minus, variant: ghost, size: sm, disabled: font_size <= 10,
+                     tooltip: "Decrease editor font size")) font_size--;
+  if (ui.button(%"$font_size", variant: ghost, size: sm, tooltip: "Reset editor font size"))
+    font_size = DEFAULT_FONT_SIZE;
+  if (ui.icon_button(plus, variant: ghost, size: sm, disabled: font_size >= 32,
+                     tooltip: "Increase editor font size")) font_size++;
+}
+
+static void position_label(Ui ui) {
+  ui.text(%"Ln $line, Col $column", size: 13, color: text_secondary, nowrap: true);
+}
+
 static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
   ui.column (width: fill, height: fill) {
     ui.toolbar ("source") {
@@ -254,10 +273,16 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
       }
       ui.box (width: fill) ui.text(docs[selected].name, font: medium, nowrap: true);
       if (!single) restore(ui);
-      if (!single && width >= (sidebar_visible ? 440 : 540)) {
-        ui.text(%"Ln $line, Col $column", size: 13, color: text_secondary);
-        ui.toolbar_separator();
+      if (width >= (sidebar_visible ? 440 : 540)) {
+        font_controls(ui);
+      } else {
+        if (ui.toolbar_button(CUI_ICON_TYPE, tooltip: "Editor font size"))
+          ui.popover_toggle("font-size");
+        ui.popover ("font-size", placement: bottom_end, width: 140, pad: 8) {
+          ui.row (align: center, justify: center, width: fill, gap: 2) font_controls(ui);
+        }
       }
+      ui.toolbar_separator();
       if (!single && hide_output && ui.toolbar_button(chevron_left, tooltip: "Show output"))
         hide_output = false;
       execution(ui);
@@ -267,8 +292,12 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
       ui.code_editor_goto(d.path, problem, problem_column);
       jump = false;
     }
+    cui_theme *theme = ui.theme_get();
+    float radius = theme.radius_control;
+    defer theme.radius_control = radius;
+    theme.radius_control = 0;
     cui_code_editor_result result = ui.code_editor(
-      d.path, d.source, lang: "c", height: -1, size: 15);
+      d.path, d.source, lang: "c", height: -1, size: font_size);
     line = result.line;
     column = result.column;
     if (result.changed) {
@@ -278,6 +307,14 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
     }
     if (result.refused) status = "Edit exceeds file capacity";
   }
+}
+
+static void log_pane(Ui ui, String id, cui_terminal_buffer *buffer, float size) {
+  cui_theme *theme = ui.theme_get();
+  float radius = theme.radius_control;
+  defer theme.radius_control = radius;
+  theme.radius_control = 0;
+  ui.terminal(id, *buffer, height: -1, size: size, no_input: true);
 }
 
 static void build_panel(Ui ui, bool single, bool compact) {
@@ -298,8 +335,12 @@ static void build_panel(Ui ui, bool single, bool compact) {
       page = CODE_VIEW;
       jump = true;
     }
+    if (!single) {
+      ui.toolbar_spacer();
+      position_label(ui);
+    }
   }
-  if (single || open) ui.terminal("build", logbook, height: -1, size: 13, no_input: true);
+  if (single || open) log_pane(ui, "build", &logbook, 13);
 }
 
 static void result_pane(Ui ui, float width, bool single, bool stacked) {
@@ -334,7 +375,7 @@ static void result_pane(Ui ui, float width, bool single, bool stacked) {
         ide_place(r.x / view.x, r.y / view.y, r.w / view.x, r.h / view.y,
                   footer ? expanded : -1);
     } else {
-      ui.terminal("output", output, height: -1, size: 15, no_input: true);
+      log_pane(ui, "output", &output, 15);
       if (waiting) ui.row (width: fill, gap: 4, align: center) {
         int typed = ui.input("stdin", input, placeholder: "Enter a line", size: sm, width: fill);
         bool send = ui.button("Send", size: sm, variant: primary);
@@ -443,7 +484,6 @@ static void workspace(Ui ui, float width, float height, bool visible, bool stack
 }
 
 static void draw(Ui ui) {
-  static bool classic = true;
   receive();
   run = ide_available() && ui.shortcut(CUI_MOD_PRIMARY, CUI_KEY_ENTER);
   cui_vec2 view = ui.viewport_size();
@@ -463,10 +503,6 @@ static void draw(Ui ui) {
     hide_output = false;
   }
   bool show = !expanded && (overlay ? drawer : explorer);
-  if (classic != show) {
-    classic = show;
-    ide_sidebar(show);
-  }
   ui.row (width: fill, height: fill, bg: background) {
     if (expanded) result_pane(ui, view.x, false, false);
     else if (drawer) sidebar(ui, view.x);
@@ -481,8 +517,8 @@ static void draw(Ui ui) {
           ui.segmented("page", %("Code" "Output" "Build"), page, size: sm);
           ui.toolbar_spacer();
           if (page == CODE_VIEW) {
-            if (view.x >= 360) ui.text(%"Ln $line, Col $column", size: 13, color: text_secondary);
             restore(ui);
+            position_label(ui);
           }
           if (page == BUILD_VIEW && busy) execution(ui);
         }

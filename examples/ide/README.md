@@ -5,6 +5,11 @@ build log and output. Each file is a separate program. Filter by filename.
 Enter selects the first match. Escape clears Filter. Back and Forward
 revisit files even with the sidebar hidden. Switching files stops execution.
 
+Use minus and plus beside Run to resize the editor text. Select the number
+to reset the size to 15. In narrow panes, open the T button for these
+controls. The editor keeps the size across files until you reload the page.
+The line and column appear at the right end of the bar below the editor.
+
 Drag a divider or click it and use the arrow keys to resize the panes.
 Double-click the divider or press Home after selecting it to reset it.
 Select Build to collapse or reopen the log. Hiding Output keeps the app
@@ -161,5 +166,4 @@ work to tight loops. They do not interrupt a call blocked inside a
 prebuilt library or the browser. Long synchronous callbacks or startup
 code where JSPI cannot suspend can fail with a suspension error.
 
-Open the classic editor for the full original catalog, Lisp,
-generated C and exports. An existing `/try/?example=...` link opens that editor.
+Existing `/try/?example=...` URLs retain their original behavior.
