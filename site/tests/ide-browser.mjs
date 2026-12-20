@@ -71,7 +71,7 @@ try {
     assert.equal(workers.length, 1);
     assert.ok(workers[0].endsWith("/translate.mjs"));
   } else assert.deepEqual(workers, []);
-  const foreach = graphics ? 124 : 91;
+  const foreach = graphics ? 160 : 91;
   if (graphics) {
     const app = page.locator('iframe[title="Program output"]');
     const canvas = page.frameLocator('iframe[title="Program output"]').locator("canvas");
@@ -153,12 +153,12 @@ try {
     assert.ok(await first.evaluate(frame => frame === document.querySelector("iframe")));
     // Inspect both generated files without replacing or rebuilding the guest.
     await click(245, 18);
-    await click(250, 91);
+    await click(250, 164);
     await click(400, 144);
     await key("Control+a");
     await page.keyboard.type("immutable", {delay:45});
     await click(245, 18);
-    await click(250, 124);
+    await click(250, 197);
     await page.setViewportSize({width:320, height:568});
     await app.waitFor({state:"hidden"});
     await page.setViewportSize({width:1280, height:800});
@@ -226,14 +226,14 @@ try {
     await canvas.waitFor();
     await click(690, 18);
     await app.waitFor({state:"detached"});
-    await click(130, 122); // lorenz.x
+    await click(130, 158); // lorenz.x
     await play();
     await canvas.waitFor();
     assert.equal(await page.evaluate(() => builds.at(-1)), "examples/cbn/lorenz.x");
     await expand.click();
     await restore.click();
     await page.waitForFunction(w => document.querySelector("iframe").clientWidth === w, Math.round(width));
-    await click(20, 58); // Fold CBN before choosing console files.
+    await click(20, 94); // Fold CBN before choosing console files.
     await click(130, foreach); // foreach.x
     await app.waitFor({state:"detached"});
     console.log("Graphical demos, expand, failed build, reuse, Stop and switch passed");

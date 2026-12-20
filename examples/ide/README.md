@@ -99,6 +99,24 @@ When the source differs from the running app, Output offers **Stop** and
 always uses the displayed app. Undoing edits back to that version restores
 the ordinary **Install** button. Graphical programs write text to the build log.
 
+## Develop offline
+
+Open the installed IDE online. Select Offline in the sidebar or Offline
+tools in the filename menu. Press Prepare offline and wait for Ready offline
+in that same window. Safari and a Home Screen installation can have different
+storage. Allow about 50 MB for the tools plus space for your programs.
+
+Select New app, enter a name such as `pocket`, then press Create. Use
+letters, digits and underscores starting with a letter. Run builds the
+editable counter. The IDE autosaves named drafts on this device. Open
+My apps in the sidebar to edit them. Run last build in the filename menu
+opens the last successful build even if the draft has an error.
+
+Reopen Offline tools to check for missing files or updates. Close all IDE
+windows to activate a verified update. Clearing or losing browser storage
+can remove the tools, drafts and builds. Save build exports Wasm, not source.
+Creating a separate Home Screen icon still requires an online setup.
+
 ## Install from the Home Screen IDE
 
 Add `/try/` to the Home Screen from Safari. Its manifest limits the IDE

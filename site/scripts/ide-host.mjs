@@ -56,8 +56,12 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
     save.hidden = false;
     url.searchParams.set("app", name);
     url.searchParams.set("build", id);
-    const {source:original} = await (await fetch("./app/" + name + ".json")).json();
-    if (original !== source) url.hash = await transfer(original, source);
+    // Named programs have no published source to patch. Save their actual
+    // binary even when the device cannot reach the installation page.
+    const programs = JSON.parse(document.querySelector("#canvas").dataset.programs);
+    const index = programs.indexOf(input);
+    if (index < 0) url.hash = "file";
+    else if (programs[index + 1] !== source) url.hash = await transfer(programs[index + 1], source);
     if (save.href !== file) return;
     const code = qrcode(0, "M");
     code.addData(url.href);
@@ -90,7 +94,7 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
     dialog.classList.toggle("file", needsFile);
     dialog.querySelector("#actions").prepend(needsFile ? save : link);
     message.textContent = url.hash === "#file"
-      ? "Save this build to Files on your iPhone first. Then open the setup link and choose the saved file from the Home Screen app."
+      ? "Save this build to Files on your iPhone first. While online, open the setup link and choose the saved file from the Home Screen app."
       : url.hash ? "The link contains your edits. Share only with people you trust. Choose Build and open from the Home Screen while online."
       : "Open the running catalog build on your iPhone.";
   } catch (error) {
