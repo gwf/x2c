@@ -377,8 +377,12 @@ static List _record_layout(
   return $(type, count, children.list());
 }
 
-static int _fills_char_array(Compiler c, Type type, List value) {
+/* A string literal fills a char array, and so does the native alternative
+   that conversion built from one. */
+module int _fills_char_array(Compiler c, Type type, List value) {
   match (value) {
+    case %(expr ? (call "__builtin_choose_expr" (args ? ?chosen ?))):
+      return _fills_char_array(c, type, chosen);
     case %(expr ? (literal ?literal_type ?)): {
       if (!Type.is_char_pointer_like(literal_type)) return 0;
       Type array = _resolve_shape(c, type);

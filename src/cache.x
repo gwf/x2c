@@ -411,14 +411,21 @@ static List _array_assignment(
     case %(!set ?body (composite *)): inner = body;
   }
   Type resolved = c.sym.resolve_key(type);
-  if (inner && resolved.is_array())
+  int array = resolved.is_array();
+  if (inner && array)
     return _array_block(c, slot, resolved, inner.cadr().cdr());
+  // A string fills a char array only as an initializer, so braces give it
+  // the array's whole object to copy.
+  if (array) inner = %(composite (commas $value));
   if (inner) rhs = _composite_value(type, inner);
   if (condition) {
     List zero = _composite_value(
       type, %(composite (commas (expr (int) (literal (int) "0")))));
     rhs = $!($type){ __builtin_choose_expr($condition, $rhs, $zero) };
   }
+  if (array)
+    return c.rebuild_statement(
+      $!{ memcpy($slot, $rhs, sizeof($slot)); }).cadr();
   return c.rebuild_statement($!{ $slot = $rhs; }).cadr();
 }
 

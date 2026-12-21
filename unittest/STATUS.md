@@ -1,5 +1,16 @@
 # Status
 
+## Resolved symbolic-bound string rows, 2026-12-21
+
+A file-scope array with a symbolic outer bound and char-array rows, such as
+`static char words[COUNT][8] = {"ab", "cd"};`, did not compile. Deferred
+initialization assigned each string to a whole row, and C rejected the
+assignment. It now copies a compound literal of the row. The alternative to
+a string under a false bound condition is `""`, so a string in a struct row
+also compiles when the initializer has excess rows. `initializer-symbolic`
+covers plain, braced and `unsigned char` rows at file scope and braced rows
+in a local array.
+
 ## Resolved symbolic-bound array rows, 2026-12-17
 
 A native bound condition turned a braced array row into an array expression.
