@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Device Lab | x2cui</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui;color:#152e3a;background:#f1f5f5}
+header{background:#10313d;color:white}header>div,main{max-width:1060px;margin:auto;padding:20px}
+header>div,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+strong{font-size:21px;letter-spacing:-.6px}header small{color:#9ee8d2;letter-spacing:.12em}
+.spacer{flex:1}main{display:grid;grid-template-columns:284px minmax(0,1fr);gap:28px;padding-top:32px}
+nav{grid-row:1;grid-column:1}article{min-width:0;grid-column:2}section{background:white;border:1px solid #dae2e4;border-radius:14px;overflow:hidden}
+button,select{background:white;border:1px solid #cad7d9;color:inherit;font:600 14px system-ui;cursor:pointer;padding:12px 14px;border-radius:9px;min-height:44px}
+button:hover,button:focus-visible{background:#e4f4f0}button:disabled{opacity:.55;cursor:default}#run,#save{background:#076957;color:white;border-color:#076957}
+header button{color:#133744;background:#a7ecd7;border:none}
+iframe{display:block;border:0;width:100%;height:297px}
+#actions{padding:16px 18px;background:#f5faf9;border-top:1px solid #dceae7}
+#stage>*{max-width:100%;display:block;margin-top:10px}#stage button{display:inline-block;margin-right:6px}
+#pad{padding:26px;touch-action:none;border:2px dashed #398573;text-align:center}
+meter{width:100%;height:32px}video{background:#102e38;width:100%;height:165px}
+h2,summary{font-size:15px;font-weight:650;margin:0 0 9px}summary{cursor:pointer;padding:12px 0;margin:0}
+nav button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:transparent;border:0;padding:11px 10px}
+nav button[aria-current=true]{color:#fff;background:#135669}nav small{font-weight:400}
+nav details,article details{border-top:1px solid #cfdbdd;margin-top:12px}
+p{margin:9px 0}#access,footer,.hint{font-size:13px;color:#49616b}#access{margin-left:auto}
+footer{margin:16px 0}dialog{width:min(680px,96vw);padding:22px;border:none;border-radius:16px;color:inherit}
+dialog::backdrop{background:#0c2539aa}pre{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea,input{display:block;width:100%;padding:10px;font:16px system-ui;border:1px solid #aabec2;border-radius:6px}
+#live{display:block;margin:8px 0 0}#live:empty{display:none}
+#jump{display:none}#summary{font-size:13px;margin:4px 0 12px;color:#46626b}
+@media(max-width:760px){main{display:flex;flex-direction:column;gap:10px;padding:12px}header>div{padding:12px}header small{display:none}#jump{display:block;width:100%;margin-bottom:10px}iframe{height:335px}#access{margin:0}#actions{padding:12px}nav{order:2}nav button{padding:9px}strong{font-size:19px}}
+@media(max-width:365px){iframe{height:375px}}
+#agentRun:not([hidden])~section #actions #audioOptions,#agentRun:not([hidden])~#jump,#agentRun:not([hidden])~section #actions #stop{display:none}
+#agentRun button{margin:6px 6px 0 0}#agentRun button:first-of-type{background:#076957;color:white}
+#agentRun button:last-child{color:#921e13}
+</style>
+<header><div><small>X2CUI</small><strong>Device Lab</strong><span class="spacer"></span><button id="review">Review &amp; export</button></div></header>
+<main>
+<article>
+<section hidden id="pairing" style="padding:14px;margin-bottom:12px">
+<h2>Share live diagnostics with this Mac</h2>
+<p>Local agents can read this session's results, permissions and timeline while the page is visible. No notes, recordings or coordinates. Controls are optional and turn off when hidden.</p>
+<div class="row"><button>Connect to Mac</button><output aria-live="polite"></output></div>
+</section>
+<select id="jump" aria-label="Choose an experiment"></select>
+<section>
+<iframe title="Experiment and result" src="panel.html"></iframe>
+<div id="actions">
+<div id="audioOptions" hidden>
+<p id="rawOption"><label><input style="width:auto;display:inline" type="checkbox" id="raw"> Check microphone access only, without the meter</label></p>
+<p><label><input style="width:auto;display:inline" id="explicit" type="checkbox"> Request a specific audio mode</label></p>
+<p class="hint" id="audioHint">Leave both off for normal use. Switching apps stops the check. Tap again when you return.</p>
+</div>
+<div class="row"><button id="run" disabled>Starting x2cui...</button><button id="stop" hidden>Stop</button><span id="access"></span></div>
+<div id="stage"></div><output id="live" aria-live="polite"></output>
+<div id="prompt" hidden><p>Did the browser ask for permission on this attempt?</p><button id="asked">Yes</button> <button id="silent">No</button></div>
+</div>
+</section>
+<footer>One check runs at a time. Stop or leave the page to release capture. No saved media or coordinates. The OS controls location services and file pickers.</footer>
+<details><summary>Permissions across launches</summary>
+<p id="mode"></p><p id="grants"></p>
+<p>On iPhone Safari, Page Menu &gt; Website Settings offers site choices for camera, microphone and location. Use a stable address. Home Screen apps may ask again after reopening.</p>
+<p>After each check, record whether you saw a prompt. The browser can report a permission state without saying whether it showed a dialog.</p>
+<label><input style="display:inline;width:auto" type="checkbox" id="remember"> Remember permission observations on this device</label>
+<p class="hint">Saves only the last reported permission states, launch mode, time and prompt answers for this site. Uncheck to erase. This cannot grant access.</p><p id="previous"></p></details>
+<details><summary>What would require another service?</summary>
+<p>Background audio recording and Bluetooth events require platform support and a suitable native app on iPhone. Ordinary background camera use is restricted. No companion is connected.</p>
+<p>Shortcut callbacks and network instruments need a configured counterpart. The optional Mac link starts read-only. A text match alone cannot verify an automation or scanner.</p></details>
+</article>
+<nav aria-label="Experiments"><h2>Main checks</h2><div id="summary"></div><div id="list"></div></nav>
+</main>
+<dialog id="report"><div class="row"><strong>Session report</strong><span class="spacer"></span><button id="close">Close</button></div>
+<p>The timeline lists the last 300 events, including app switches and audio interruptions. Review the exact text before saving or sharing. Opening this report stops any active check. For repeated access checks, compare the first and latest attempts.</p>
+<label>Optional feedback for the developer<textarea id="notes" maxlength="1500" placeholder="What happened? What did you expect? Leave out private details."></textarea></label>
+<pre id="preview"></pre><div class="row"><button id="save">Download .txt</button><button id="share">Share text</button></div><output id="notice"></output></dialog>
+<script type="module" src="host.js"></script>
+</html>

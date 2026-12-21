@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;overflow:hidden}canvas{width:100vw;height:100vh;outline:none}p{padding:18px;font:16px system-ui}</style>
+<canvas id="canvas" tabindex="0"></canvas>
+<script type="module">
+try {
+ new WebAssembly.Memory({initial:1n,maximum:1n,address:"i64"})
+ if(!WebAssembly.Suspending || !document.createElement("canvas").getContext("webgl2")) throw Error("JSPI or WebGL 2 unavailable")
+ const start=(await import('./device.js')).default
+ while(!parent.lab) await new Promise(r=>setTimeout(r,20))
+ await start({canvas:document.querySelector("canvas")})
+} catch(e) {
+ parent.lab?.abort()
+ document.body.replaceChildren(Object.assign(document.createElement("p"),{textContent:"Cannot start x2cui. Check Memory64, JSPI and WebGL 2. "+e}))
+ console.error(e)
+}
+</script>
