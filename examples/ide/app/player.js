@@ -11,7 +11,15 @@ const key = new URL("./saved/" + id, location.href);
 const digest = async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))
   .toBase64({alphabet:"base64url", omitPadding:true});
 
+const setup = document.querySelector("main");
+const opening = document.querySelector("#opening");
+function showSetup() {
+  opening.hidden = true;
+  setup.hidden = false;
+}
+
 function fail(error) {
+  showSetup();
   status.textContent = error.message || String(error);
   if (button.onclick) button.hidden = false;
 }
@@ -31,6 +39,7 @@ async function run(bytes, saved = false) {
   const host = await (await fetch("./host.mjs")).text();
   const frame = document.createElement("iframe");
   frame.title = document.title;
+  frame.style.visibility = "hidden";
   frame.sandbox = "allow-scripts";
   frame.srcdoc = `<!doctype html><style>body{margin:0;overflow:hidden}
     canvas{display:block;width:100vw;height:100dvh;touch-action:none;outline:none}</style>
@@ -51,7 +60,9 @@ async function run(bytes, saved = false) {
     if (data.embedKey === "focus" || data.embedKey === "restore") {
       keys?.postMessage(data.embedKey);
     } else if (data.ready) {
-      document.querySelector("main").hidden = true;
+      setup.hidden = true;
+      opening.hidden = true;
+      frame.style.visibility = "visible";
       const offline = document.querySelector("#offline");
       offline.saveBuild = saved ? null : async () => {
         const cache = await caches.open("ide-builds");
@@ -60,7 +71,6 @@ async function run(bytes, saved = false) {
       offline.dispatchEvent(new Event("build-ready"));
     } else if (data.error || data.code !== undefined) {
       frame.remove();
-      document.querySelector("main").hidden = false;
       fail(Error(data.error || "Exit " + data.code));
     }
   };
@@ -110,6 +120,7 @@ function validBuild(app, build) {
 
 async function openBuild(experiment = false) {
   if (!validBuild(name, id)) {
+    showSetup();
     status.textContent = "This link is missing a valid app or build ID. Run the app in the IDE and open a new Install link. Add it to your Home Screen again.";
     document.querySelector("#install").hidden = true;
     return;
@@ -123,7 +134,7 @@ async function openBuild(experiment = false) {
   // WebKit keeps the first manifest. Include the exact build and any edit.
   const icon = document.querySelector('link[rel="apple-touch-icon"]').href;
   const manifest = {name:title, short_name:title, display:"standalone", start_url:location.href,
-    scope:new URL("./", location.href).href,
+    scope:new URL("./", location.href).href, background_color:"#17181c", theme_color:"#17181c",
     icons:[{src:icon, sizes:"180x180", type:"image/png"}]};
   if (experiment) manifest.id = location.href;
   const link = document.createElement("link");
@@ -141,6 +152,7 @@ async function openBuild(experiment = false) {
     if (!response.ok) throw Error("The original build is unavailable.");
     return run(await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
   }
+  showSetup();
   if (experiment || location.hash === "#file") {
     file.hidden = false;
     status.textContent = experiment

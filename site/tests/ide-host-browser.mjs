@@ -103,9 +103,11 @@ try {
     }, icon), [180, 180]);
     assert.equal(manifest.start_url, link.href);
     assert.equal(manifest.display, "standalone");
+    assert.equal(manifest.background_color, "#17181c");
+    assert.equal(await tab.getAttribute('meta[name="apple-mobile-web-app-status-bar-style"]', "content"), "black-translucent");
     assert.equal(await tab.textContent("#identity"), "Build " + link.searchParams.get("build").slice(0, 8));
     if (!link.hash) {
-      await tab.locator("main").waitFor({state:"hidden"});
+      await tab.locator("iframe").waitFor();
       await tab.click("#install");
       await tab.locator("dialog[open]").waitFor();
       await tab.keyboard.press("Escape");
@@ -122,7 +124,8 @@ try {
     return app;
   }
   async function running(page, bytes) {
-    await page.locator("main").waitFor({state:"hidden"});
+    await page.locator("iframe").waitFor();
+    assert.ok(await page.locator("main").isHidden());
     const key = new URL("./saved/" + new URL(page.url()).searchParams.get("build"), page.url()).href;
     await page.waitForFunction(async url => !!(await caches.match(url)), key);
     const hash = await page.evaluate(async url => {
@@ -135,9 +138,19 @@ try {
   async function restartOffline(page, bytes) {
     await page.waitForFunction(() => navigator.serviceWorker.controller);
     await page.context().setOffline(true);
+    // Sample every paint opportunity, including the interval before Wasm starts.
+    await page.addInitScript(() => {
+      if (window !== top) return;
+      window.setupShown = false;
+      requestAnimationFrame(function sample() {
+        if (document.querySelector("main")?.offsetHeight) window.setupShown = true;
+        if (!document.querySelector("iframe")?.checkVisibility({visibilityProperty:true})) requestAnimationFrame(sample);
+      });
+    });
     const response = await page.reload();
     assert.ok(response.fromServiceWorker());
     await running(page, bytes);
+    assert.equal(await page.evaluate(() => window.setupShown), false);
   }
   await click(690, 18);
   const canvas = editor.frameLocator("iframe").locator("canvas");
@@ -170,7 +183,7 @@ try {
     };
   });
   const offline = stock.locator("#offline");
-  await stock.locator("main").waitFor({state:"hidden"});
+  await stock.locator("iframe").waitFor();
   const guest = await stock.locator("iframe").elementHandle();
   assert.match(await offline.textContent(), /Registration interrupted/);
   await offline.getByRole("button", {name:"Retry"}).click();

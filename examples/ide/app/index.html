@@ -6,11 +6,19 @@
 <meta name="theme-color" content="#17181c">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="">
 <title>x2c app</title>
 <!-- home-screen -->
 <style>
-  body {color-scheme:dark;background:#17181c;color:#f5f6f8;font:17px/1.5 system-ui;margin:0}
+  html,body {color-scheme:dark;background:#17181c}
+  body {color:#f5f6f8;font:17px/1.5 system-ui;margin:0}
+  #opening {position:fixed;inset:0;margin:auto;width:20px;height:20px;
+    border:2px solid #ffffff50;border-top-color:white;border-radius:50%;
+    animation:appear 0s .3s backwards,turn .85s .3s linear infinite}
+  @keyframes appear {from {opacity:0}}
+  @keyframes turn {to {transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce) {#opening {animation-name:appear}}
   main {max-width:26rem;margin:auto;padding:max(3rem,env(safe-area-inset-top)) 1.5rem 6rem}
   h1 {margin:14px 0 0;font-size:1.6rem;overflow-wrap:anywhere}
   #add {padding-left:1.4rem}
@@ -40,11 +48,12 @@
 </style>
 </head>
 <body>
-<main>
+<div id="opening" role="status" aria-label="Opening app"></div>
+<main hidden>
   <img src="./app-icon.png" alt="" width="68" height="68">
   <h1>x2c</h1>
   <code id="identity"></code>
-  <p id="status" role="status">Opening app...</p>
+  <p id="status" role="status">Could not load the player. Reconnect and reopen the app.</p>
   <ol id="add" hidden>
     <li>In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
     <li>Leave <b>Open as Web App</b> on and tap <b>Add</b>.</li>
@@ -57,6 +66,6 @@
 <button type="button" id="install" hidden>Install on iPhone</button>
 <output id="offline" data-transient data-await-build hidden></output>
 <!-- Publish the manifest during parsing, before WebKit records the launch URL. -->
-<script src="./player.js"></script>
+<script src="./player.js" onerror="document.getElementById('opening').hidden=true;document.querySelector('main').hidden=false"></script>
 </body>
 </html>
