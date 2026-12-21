@@ -49,10 +49,11 @@ try {
     await tap(90, 126);
   }
   await start(false);
+  await page.locator("#offline").filter({hasText:"Ready offline"}).waitFor({state:"attached",timeout:120000});
   await tap(130, 18);
   await tap(164, 92);
   await page.click("#prepare");
-  await page.locator("#offline-tools").getByText(/Ready offline/).waitFor({timeout:120000});
+  await page.locator("#tools-state").filter({hasText:"No update found"}).waitFor();
   const bytes = await page.evaluate(async () => {
     const name = (await caches.keys()).find(key => key.startsWith("x2c:"));
     const cache = await caches.open(name);

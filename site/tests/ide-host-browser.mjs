@@ -6,7 +6,8 @@ import {chromium} from "playwright";
 
 const browser = await chromium.launch();
 try {
-  const editor = await browser.newPage({viewport:{width:1280, height:800}});
+  // The cancellation test must hold the guest request before the cache handles it.
+  const editor = await browser.newPage({serviceWorkers:"block", viewport:{width:1280, height:800}});
   await editor.goto(new URL("try/", process.argv[2]).href);
   const manifestURL = await editor.locator('link[rel="manifest"]').evaluate(link => link.href);
   const ide = await (await editor.request.get(manifestURL)).json();

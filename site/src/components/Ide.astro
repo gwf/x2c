@@ -27,16 +27,12 @@ const graphics = [...cbnPrograms, ...uiPrograms];
       </footer>
     </form>
   </dialog>
+  <output id="offline" hidden></output>
   <dialog id="offline-tools" aria-labelledby="tools-title">
     <form method="dialog"><button aria-label="Close">&times;</button></form>
     <h2 id="tools-title">Offline tools</h2>
-    <p>Prepare the editor, examples and compiler in this window while online.
-      Allow about 50 MB. Keep this window open until the tools are ready.</p>
     <p id="tools-state" role="status"></p>
-    <button id="prepare" disabled>Prepare offline</button>
-    <p>Choose New app from the filename menu. Find your drafts under My apps
-      in the sidebar. Run last build opens the last working version.
-      Clearing site data removes local apps.</p>
+    <button id="prepare" hidden></button>
   </dialog>
   <dialog id="host-app" aria-labelledby="install-title">
     <form method="dialog"><button aria-label="Close">&times;</button></form>
@@ -93,6 +89,7 @@ const graphics = [...cbnPrograms, ...uiPrograms];
               if (w && h) this._ide_resize(w, h);
             }).observe(canvas.parentElement);
             notice.hidden = true;
+            document.dispatchEvent(new Event("ide-ready"));
           }
         });
       } catch (error) {
@@ -131,7 +128,16 @@ const graphics = [...cbnPrograms, ...uiPrograms];
   #new-app button[type=submit] {background:#9fcaff;color:#101b2b;font-weight:600}
   #prepare {border:0;border-radius:9px;background:#9fcaff;color:#101b2b;font:inherit;
     font-weight:600;padding:12px;width:100%;cursor:pointer;margin-top:14px}
-  #prepare:disabled {opacity:.6;cursor:default}
+  #offline {position:fixed;z-index:1;top:calc(env(safe-area-inset-top,0px) + 42px);
+    left:50%;transform:translateX(-50%);pointer-events:none;width:max-content;
+    max-width:calc(100% - 64px);padding:8px 12px;border-radius:12px;
+    background:#202020f7;color:white;box-shadow:0 4px 14px #0003;
+    font:500 clamp(12px,3.6vw,14px)/1.25 system-ui;text-align:center}
+  #offline[data-busy]::before {content:"";display:inline-block;width:12px;height:12px;
+    margin-right:8px;border:2px solid #ffffff50;border-top-color:white;
+    border-radius:50%;vertical-align:middle;animation:spin .85s linear infinite}
+  @keyframes spin {to {transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce) {#offline[data-busy]::before {animation:none}}
   #tools-state {color:#b9d9ff}
   dialog p:empty, figure:has(#qr:empty) {display:none}
   #running, figcaption, #steps {color:#c1c6d0}

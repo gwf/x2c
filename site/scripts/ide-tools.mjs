@@ -3,6 +3,8 @@ const status = dialog.querySelector("#tools-state");
 const prepare = dialog.querySelector("#prepare");
 const workers = navigator.serviceWorker;
 const scope = new URL("./", location.href).href;
+const notice = document.querySelector("#offline");
+let hide;
 let busy = false;
 
 function check(worker, repair) {
@@ -19,24 +21,37 @@ function check(worker, repair) {
   });
 }
 
+function show(message, action, duration = 5000) {
+  status.textContent = message;
+  prepare.hidden = !action;
+  if (action) prepare.textContent = action;
+  clearTimeout(hide);
+  notice.hidden = dialog.open;
+  notice.textContent = message;
+  notice.toggleAttribute("data-busy", !duration);
+  if (duration) hide = setTimeout(() => { notice.hidden = true; }, duration);
+}
+
 async function inspect(download) {
   if (busy) return;
   busy = true;
-  prepare.disabled = true;
-  status.textContent = download ? "Preparing tools..." : "Checking saved tools...";
+  let failure = "Could not check offline access.";
   try {
     if (!workers) throw Error();
     let registration = await workers.getRegistration(scope);
-    if (download && registration?.scope !== scope)
+    const first = registration?.scope !== scope;
+    if (first) {
+      show("Preparing offline access...", null, 0);
+      failure = "Download failed. Check your connection and available storage.";
       registration = await workers.register("./offline.js", {updateViaCache:"none"});
-    else if (download && !registration.installing && !registration.waiting)
+    } else if (download && !registration.installing && !registration.waiting) {
+      show("Checking for updates...", null, 0);
+      failure = "Could not check for updates. Try again when online.";
       await registration.update();
-    if (registration?.scope !== scope) {
-      status.textContent = "Tools have not been downloaded in this window.";
-      prepare.textContent = "Prepare offline";
-      return;
     }
     const next = registration.installing ?? registration.waiting ?? registration.active;
+    if (registration.installing && registration.active)
+      show("Downloading update...", null, 0);
     if (next && !registration.waiting && next.state !== "activated")
       await new Promise(resolve => {
         next.onstatechange = () => {
@@ -44,28 +59,39 @@ async function inspect(download) {
               (next.state === "installed" && registration.active)) resolve();
         };
       });
-    const active = registration.active;
-    if (!active || !await check(active, download)) throw Error();
-    if (next?.state === "redundant") {
-      status.textContent = "Update failed. Your previous tools are still ready offline.";
-      prepare.textContent = "Retry update";
+    if (registration.waiting) {
+      show("Update ready. Close all IDE windows and reopen.", null);
       return;
     }
-    status.textContent = registration.waiting
-      ? "Update downloaded. Close all IDE windows and reopen to use it."
-      : "Ready offline. You can close and reopen the IDE in airplane mode.";
-    prepare.textContent = "Check for updates";
+    const active = registration.active;
+    if (!active) throw Error();
+    if (!await check(active, false)) {
+      if (!download) {
+        show("Offline files are missing.", "Repair offline access");
+        return;
+      }
+      show("Restoring offline files...", null, 0);
+      failure = "Could not restore offline files. Check your connection and available storage.";
+      if (!await check(active, true)) throw Error();
+      show("Offline files restored. Ready offline.", "Check for updates");
+    } else if (next?.state === "redundant") {
+      show("Update failed. The previous version is ready offline.", "Retry update");
+    } else if (download && !first) {
+      show("No update found. Ready offline.", "Check for updates", 2500);
+    } else {
+      show("Ready offline", "Check for updates", 2000);
+    }
   } catch {
-    status.textContent = "Could not verify all tools. Check your connection and available storage, then retry.";
-    prepare.textContent = "Retry";
+    show(failure, "Retry");
   } finally {
     busy = false;
-    prepare.disabled = false;
   }
 }
 
 prepare.onclick = () => inspect(true);
+document.addEventListener("ide-ready", () => inspect(navigator.onLine), {once:true});
 document.addEventListener("ide-offline", () => {
+  notice.hidden = true;
   dialog.showModal();
   inspect(false);
 });
