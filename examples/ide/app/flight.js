@@ -17,7 +17,7 @@ function prepareFlight() {
   form.style.marginBottom = "1.5rem";
   form.innerHTML = `
     <ol style="padding-left:1.25em;line-height:1.45">
-      <li>Prepare Offline tools in the installed IDE. Keep this tab open.</li>
+      <li>Prepare Offline tools in the installed IDE. Keep this tab open for the offline preview. You will need internet for the first Home Screen launch.</li>
       <li>Turn on airplane mode and turn off Wi-Fi. In the IDE, create a new app and run it.</li>
       <li>Tap Install. Save the build to On My iPhone, then tap Copy link.</li>
     </ol>
@@ -88,11 +88,12 @@ function testFlight() {
       action.onclick = () => {
         const sheet = document.createElement("dialog");
         sheet.style.cssText = "max-width:min(80vw,24rem);border:0;border-radius:16px;line-height:1.45";
-        sheet.innerHTML = `<h2>Stay in airplane mode</h2>
-          <p>Safari loaded build <code></code> from storage. The new icon may have separate storage.</p>
-          <p>In Safari, tap Share, then Add to Home Screen. Leave Open as Web App on and tap Add.</p>
-          <p>Close Safari and the IDE. Open the new icon twice, closing it between launches.
-          Look for Home Screen and the same build number. If prompted, try the file again and note that step.</p>
+        sheet.innerHTML = `<h2>Connect for the first launch</h2>
+          <p>Build <code></code> works offline in Safari. The Home Screen app needs its own setup.</p>
+          <p>Reconnect to the internet. In Safari, tap Share, then Add to Home Screen. Leave Open as Web App on and tap Add.</p>
+          <p>Open the new icon online. If you already added it, reopen the same icon.
+          Choose the saved file if prompted, then tap Test offline reload.</p>
+          <p>When you see Home Screen and the same build number, close the app and reopen it in airplane mode.</p>
           <form method="dialog"><button>Done</button></form>`;
         sheet.querySelector("code").textContent = short;
         sheet.onclose = () => sheet.remove();

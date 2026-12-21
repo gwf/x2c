@@ -30,7 +30,7 @@ try {
   await tap(130,18);
   await tap(170,92);
   await editor.click("#prepare");
-  await editor.getByText(/Ready offline/).waitFor({timeout:120000});
+  await editor.locator("#offline-tools").getByText(/Ready offline/).waitFor({timeout:120000});
   await ide.setOffline(true);
   await safari.setOffline(true);
   await editor.reload();
@@ -49,6 +49,7 @@ try {
   await tap(350,18);
   await editor.frameLocator("iframe").locator("canvas").waitFor();
   await tap(350,18);
+  await editor.locator("#steps").getByText("Ready offline").waitFor();
   const download = editor.waitForEvent("download");
   await editor.click("#save-app");
   const saved = await download;
@@ -83,7 +84,8 @@ try {
   await file.setInputFiles(await saved.path());
   await setup.getByText(/Test offline reload/).click();
   await setup.getByText(/Add to Home Screen/).click();
-  await setup.getByText(/Stay in airplane mode/).waitFor();
+  await setup.getByRole("heading", {name:"Connect for the first launch"}).waitFor();
+  await setup.getByText(/Open the new icon online/).waitFor();
   await setup.close();
   console.log("Verified file rejection, exact build, offline player reload and installation guidance");
   const icon = await safari.newPage();
