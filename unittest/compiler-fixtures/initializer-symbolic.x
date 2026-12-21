@@ -14,11 +14,17 @@ enum { COUNT = 2 };
 static int grid[COUNT][2] = {{1, 2}, {3, 4}};
 typedef String Row[COUNT];
 static Row names[COUNT] = {{"a", "bb"}, {"ccc", "dddd"}};
+static char words[COUNT][8] = {"ab", "cd"};
+static char wrapped[COUNT][4] = {{"ef"}, {"gh"}};
+static unsigned char bytes[COUNT][2] = {"ij", "kl"};
 
 int main(void) {
   int local[COUNT][2] = {{5, 6}, {7}};
   printf("%d %d %d %d %d %d\n", grid[0][1], grid[1][0], grid[1][1],
     names[1][1].len(), local[1][0], local[1][1]);
+  char pairs[COUNT][4] = {{"mn"}, {"op"}};
+  printf("%s %s %s %s %c%c %s %s\n", words[0], words[1], wrapped[0],
+    wrapped[1], bytes[1][0], bytes[1][1], pairs[0], pairs[1]);
   Texts text = {.values[WIDTH - 1] = "first", "last"};
   Numbers numbers = {.values[WIDTH - 2] = 1, 7, "tail"};
   B source = 0;

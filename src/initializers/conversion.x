@@ -188,7 +188,9 @@ static List _convert_alternative(
       stored === type && when === condition)
     return value;
   List result = _speculate(c, value, type, condition, target, native_used);
-  List zero = _zero_value(type, target);
+  // Only a string literal initializes a char array without braces.
+  List zero = _fills_char_array(c, type, value)
+    ? %(expr (* char) (literal (* char) "\"\"")) : _zero_value(type, target);
   return !result ? _rejected_initializer(type, condition, zero)
     : _accepted_initializer(result, type, target, condition, zero);
 }
