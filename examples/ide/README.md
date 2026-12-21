@@ -119,8 +119,10 @@ can remove the tools, drafts and builds.
 
 ## Install from the Home Screen IDE
 
-Run the app and choose **Install**. Tap **Copy link** and paste it into
-Safari while online. If you started in Safari, tap **Open app** instead.
+Run the app and tap **Install** while online. The IDE opens the player
+directly. If your draft differs, check the warning and tap **Open app**.
+If the browser blocks the window, use **Open app** or copy the link into
+Safari. When offline, copy the link and open it in Safari once online.
 Anyone with a source link can read the app's source or your example edits.
 
 In Safari, tap **Share**, then **Add to Home Screen**. Leave **Open as
