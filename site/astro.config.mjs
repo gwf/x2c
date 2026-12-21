@@ -51,7 +51,8 @@ const translateExamples = () => {
   execFileSync(process.execPath, [script], { stdio: "inherit" });
 };
 
-// Only the local preview opts in to the experimental toolchain.
+// The local preview and the website-only staging build opt in to the
+// experimental toolchain.
 const tryDir = process.env.X2C_TRY_DIR;
 export default defineConfig({
   integrations: [{
