@@ -6,6 +6,7 @@ const offline = document.querySelector("#offline");
 const action = document.querySelector("#install");
 
 function prepareFlight() {
+  showSetup();
   document.title = heading.textContent = "Airplane mode test";
   if (standalone) {
     status.textContent = "Open this setup page in Safari. Only add the compiled app to your Home Screen.";
