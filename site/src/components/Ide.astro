@@ -37,31 +37,22 @@ const graphics = [...cbnPrograms, ...uiPrograms];
     <p>Choose New app from the filename menu. Find your drafts under My apps
       in the sidebar. Run last build opens the last working version.
       Clearing site data removes local apps.</p>
-    {destination.staging && <p>Want to preview a build offline in Safari? Before disconnecting,
-      open <a href="../flight/" target="_blank" rel="noopener">Airplane mode test</a>
-      in Safari and keep that tab open. Open any new Home Screen app online first.</p>}
   </dialog>
   <dialog id="host-app" aria-labelledby="install-title">
     <form method="dialog"><button aria-label="Close">&times;</button></form>
     <h2 id="install-title">Install on iPhone</h2>
-    <div id="running"><strong></strong> <code></code></div>
+    <strong id="running"></strong>
     <p id="draft"></p>
     <p id="transfer" role="status"></p>
     <div id="actions">
-      <a id="open-app" target="_blank" rel="noopener noreferrer"></a>
-      <a id="save-app" hidden>Save build</a>
-      {destination.staging && <button id="share-file" hidden>Share file</button>}
-      <button id="share-app" hidden>Share</button>
+      <a id="open-app" target="_blank" rel="noopener noreferrer" hidden>Open app</a>
       <button id="copy-app" hidden>Copy link</button>
     </div>
-    <p id="handoff" role="status"></p>
     <figure>
       <div id="qr"></div>
-      <figcaption></figcaption>
+      <figcaption>Scan with your iPhone camera</figcaption>
     </figure>
-    <p id="network"></p>
-    <p id="steps">In Safari, tap Share (in Page Menu if hidden), then <b>Add to Home Screen</b>.
-      Leave Open as Web App on and tap Add. Open the new icon online and wait for <b>Ready offline</b> before disconnecting.</p>
+    <p id="steps" role="status" hidden></p>
   </dialog>
   <script>
     import "../../scripts/ide-tools.mjs";
@@ -134,24 +125,22 @@ const graphics = [...cbnPrograms, ...uiPrograms];
     font-weight:600;padding:12px;width:100%;cursor:pointer;margin-top:14px}
   #prepare:disabled {opacity:.6;cursor:default}
   #tools-state {color:#b9d9ff}
-  #offline-tools a {color:#b9d9ff}
   dialog p:empty, figure:has(#qr:empty) {display:none}
   #running, figcaption, #steps {color:#c1c6d0}
-  #running code {margin-left:5px;font-size:.88em;color:#d8deeb;background:none;border:0;padding:0}
+  #running {display:block;overflow-wrap:anywhere}
   #host-app :focus-visible {outline:2px solid #90c5ff;outline-offset:3px}
-  #draft, #network {color:#ffd899}
-  #actions {display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  #draft {color:#ffd899}
+  #actions:has(> :not([hidden])) {display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  #open-app {-webkit-touch-callout:default;user-select:text;-webkit-user-select:text}
   #actions button {border:0;font:inherit;cursor:pointer}
   #actions a[href]:not([hidden]), #actions button:not([hidden]) {flex:auto;text-align:center;border-radius:9px;padding:12px;
-    color:#deebff;background:#343842;text-decoration:none;font-weight:600}
-  #host-app:not(.file) #open-app[href], #host-app.file #save-app[href] {background:#9fcaff;color:#101b2b}
+    background:#9fcaff;color:#101b2b;text-decoration:none;font-weight:600}
   figure {margin:20px auto 0;text-align:center}
   #qr {max-width:min(28dvh,100%);margin:0 auto 8px}
   #qr :global(svg) {display:block;width:100%;height:auto;shape-rendering:crispEdges}
-  figcaption, #network, #steps {font-size:14px}
+  figcaption, #steps {font-size:14px}
   #steps {border-top:1px solid #41434a;padding-top:14px}
   @media (pointer:coarse) and (max-width:1024px) {
-    figure, #network {display:none}
     dialog {padding:18px}
   }
 </style>

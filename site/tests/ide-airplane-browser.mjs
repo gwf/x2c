@@ -1,7 +1,7 @@
 // Optional staging experiment. Chromium can model separate stores but cannot
 // perform iOS Add to Home Screen or predict which data iOS will transfer.
 import assert from "node:assert/strict";
-import {readFile} from "node:fs/promises";
+import {gunzipSync} from "node:zlib";
 import {createHash} from "node:crypto";
 import {chromium} from "playwright";
 
@@ -49,11 +49,12 @@ try {
   await tap(350,18);
   await editor.frameLocator("iframe").locator("canvas").waitFor();
   await tap(350,18);
-  await editor.locator("#steps").getByText("Ready offline").waitFor();
-  const download = editor.waitForEvent("download");
-  await editor.click("#save-app");
-  const saved = await download;
-  const bytes = await readFile(await saved.path());
+  await editor.getByText(/Anyone with this link can read your source code/).waitFor();
+  assert.equal(await editor.locator("#actions :visible").count(), 1);
+  const {binary, source} = await editor.locator("iframe").evaluate(frame => ({
+    binary: new Uint8Array(frame.program.binary).toBase64(), source:frame.program.source
+  }));
+  const bytes = Buffer.from(binary, "base64");
   const id = createHash("sha256").update(bytes).digest("base64url");
   await editor.evaluate(() => {
     navigator.clipboard.writeText = async value => { window.link = value; };
@@ -61,13 +62,45 @@ try {
   await editor.click("#copy-app");
   const link = await editor.evaluate(() => window.link);
   assert.equal(new URL(link).searchParams.get("build"), id);
+  const urlCopy = new URL(link);
+  assert.ok(urlCopy.hash.startsWith("#src."));
+  assert.equal(gunzipSync(Buffer.from(urlCopy.hash.slice(5), "base64url")).toString(), source);
   await editor.close();
+
+  // The public route uses an unprepared browser and a separate installed app.
+  const tab = await browser.newPage(phone);
+  await tab.goto(link);
+  await tab.locator("#add").waitFor();
+  assert.equal(await tab.locator("#file, #build, #install").filter({visible:true}).count(), 0);
+  const launch = await tab.locator('link[rel="manifest"]').evaluate(async el => (await fetch(el.href)).json());
+  assert.equal(launch.start_url, link);
+  assert.equal(launch.name, "flighttest");
+  await tab.close();
+  const installed = await browser.newContext(phone);
+  await installed.addInitScript(standalone);
+  const app = await installed.newPage();
+  await app.goto(launch.start_url);
+  await app.click("#build");
+  await app.getByText("Ready offline", {exact:true}).waitFor({timeout:90000});
+  const cached = await app.evaluate(async key => (await (await caches.match(key)).bytes()).toBase64(),
+    new URL("./saved/" + id, link).href);
+  assert.equal(cached === binary, true);
+  await app.close();
+  await installed.setOffline(true);
+  const reopened = await installed.newPage();
+  assert.ok((await reopened.goto(link)).fromServiceWorker());
+  await reopened.frameLocator("iframe").locator("canvas").waitFor();
+  await installed.close();
+  console.log("Source link rebuilt the exact app in a fresh store and reopened offline");
+
+  // Internal compatibility fixture. No file transfer controls in the IDE.
+  urlCopy.hash = "file";
   console.log("New offline build transferred from the IDE", id.slice(0,8));
   const input = setup.getByLabel("Paste the link here");
   await input.fill("https://example.org/app/?app=test&build=" + id + "#file");
   await setup.getByText("Continue to file").click();
   await setup.getByRole("alert").waitFor();
-  await input.fill(link);
+  await input.fill(urlCopy.href);
   const navigation = setup.waitForNavigation();
   await setup.getByText("Continue to file").click();
   assert.ok((await navigation).fromServiceWorker());
@@ -81,11 +114,11 @@ try {
   const file = setup.getByLabel("Choose build");
   await file.setInputFiles({name:"other.wasm",mimeType:"application/wasm",buffer:Buffer.from("wrong")});
   await setup.getByText(/differs from the running app/).waitFor();
-  await file.setInputFiles(await saved.path());
+  await file.setInputFiles({name:"test.wasm",mimeType:"application/wasm",buffer:bytes});
   await setup.getByText(/Test offline reload/).click();
-  await setup.getByText(/Add to Home Screen/).click();
+  await setup.getByRole("button", {name:/Add to Home Screen/}).click();
   await setup.getByRole("heading", {name:"Connect for the first launch"}).waitFor();
-  await setup.getByText(/Open the new icon online/).waitFor();
+  await setup.getByRole("dialog").getByText(/Open the new icon online/).waitFor();
   await setup.close();
   console.log("Verified file rejection, exact build, offline player reload and installation guidance");
   const icon = await safari.newPage();

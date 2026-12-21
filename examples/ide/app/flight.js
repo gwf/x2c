@@ -16,11 +16,7 @@ function prepareFlight() {
   form.hidden = true;
   form.style.marginBottom = "1.5rem";
   form.innerHTML = `
-    <ol style="padding-left:1.25em;line-height:1.45">
-      <li>Prepare Offline tools in the installed IDE. Keep this tab open for the offline preview. You will need internet for the first Home Screen launch.</li>
-      <li>Turn on airplane mode and turn off Wi-Fi. In the IDE, create a new app and run it.</li>
-      <li>Tap Install. Save the build to On My iPhone, then tap Copy link.</li>
-    </ol>
+    <p>Internal test. Use a file link and the matching Wasm build from the test fixture.</p>
     <label>Paste the link here
       <input type="url" required autocomplete="off" autocapitalize="off" placeholder="https://..."
         style="box-sizing:border-box;width:100%;padding:.7em;border-radius:.6em;border:1px solid #646875">
@@ -34,7 +30,7 @@ function prepareFlight() {
     const app = link.searchParams.get("app"), build = link.searchParams.get("build");
     if (link.origin !== location.origin || link.pathname !== new URL("../app/", location.href).pathname ||
         link.hash !== "#file" || !validBuild(app, build)) {
-      form.querySelector("[role=alert]").textContent = "Copy the Install link from a new local app on this staging site.";
+      form.querySelector("[role=alert]").textContent = "Enter a file link from this staging site.";
       return;
     }
     const target = new URL("./", location.href);

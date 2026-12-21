@@ -110,10 +110,11 @@ try {
   await running();
   assert.equal(await page.evaluate(() => builds[0]), fixed);
   await tap(350, 18);
-  await page.locator("#save-app").waitFor();
-  await page.waitForFunction(() => document.querySelector("#open-app").hash === "#file");
-  assert.equal(new URL(await page.getAttribute("#open-app", "href")).searchParams.get("app"), "pocket");
-  console.log("Cold offline relaunch, last good build, corrected draft, recompile and file handoff passed.");
+  await page.locator("#copy-app").waitFor();
+  const link = new URL(await page.getAttribute("#open-app", "href"));
+  assert.equal(link.searchParams.get("app"), "pocket");
+  assert.ok(link.hash.startsWith("#src."));
+  console.log("Cold offline relaunch, last good build, corrected draft, recompile and source link passed.");
 } finally {
   await browser.close();
 }

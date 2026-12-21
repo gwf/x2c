@@ -4,9 +4,34 @@
 > `cbbbb1358`. Offline development reached staging at `76195b8db`.
 > Pass 3 tested on iPhone after the staging fixes at `c27c4b0f6`.
 > Decision: support offline development and an online first launch for each
-> new Home Screen app. Keep the Safari experiment staging-only.
+> new Home Screen app. Use source links for small apps. Keep file transfer
+> internal and the Safari experiment staging-only.
+
+## Current iPhone flow
+
+Gary verified the regular file-based route after the experiment. The
+sequence below replaces its manual transfer steps. The earlier passes
+record the evidence for the online first launch.
+
+1. In the installed IDE, run a named app and choose Install. Check that
+   the dialog names the running app and discloses source access before
+   copying. The saved draft may differ from the running source.
+2. Choose Copy link and paste into Safari while online. When starting in
+   Safari, use Open app instead. Desktop users can scan the QR code.
+3. In Safari use Share, Add to Home Screen and Add with Open as Web App
+   enabled. Do not compile during this step.
+4. Open the icon online, review the trust notice and tap Build and open.
+   Wait for Ready offline. Close the app, disconnect and reopen the icon.
+   Verify a distinctive greeting without the IDE or Safari open.
+
+On iPhone, confirm that the first launch preserves the entire source
+fragment. Test an edited example and a named app. Confirm no file picker
+or second copy is required. Check a failed draft still offers the previous
+running version with an explicit warning.
 
 ## Installed IDE on iPhone
+
+The three passes below describe the earlier file-based workflow.
 
 Gary opened the IDE from its Home Screen icon. Open app replaced the IDE
 without Safari controls even though the link already used a new window.
@@ -70,7 +95,7 @@ Safari's offline reload verifies Safari's copy only. In Chromium, a fresh
 offline browser context could not load the player. This matches the
 observed failure but does not establish its cause on iOS.
 
-#### Supported sequence and regression check
+#### Previous file-based test (internal only)
 
 1. Prepare Offline tools in the installed IDE while online. Disconnect
    and create a named app. Change the greeting, run it and note the build
@@ -90,9 +115,11 @@ Test offline reload checks the preview. Reconnect for the new icon's
 first launch. After importing the build there, tap Test offline reload
 and check the Home Screen label and build number.
 
-Next, repeat the supported sequence through the regular Install link
-without preparing Safari. Defer a preinstalled general-purpose player
-unless independent first launch without connectivity becomes necessary.
+For compatibility tests, read the running bytes from `frame.program.binary`
+and replace the fragment of its exact app/build URL with `#file`. The
+optional `site/tests/ide-airplane-browser.mjs` fixture exercises this path.
+Do not offer it in the IDE or as an error fallback for source links. Defer
+a preinstalled general-purpose player.
 
 ## Outcome
 
@@ -101,10 +128,10 @@ discover how to add it to the Home Screen, and reopen the selected build
 offline. Keep the same experience for independent web packages, x2cui web
 exports and the IDE player wherever the steps are the same.
 
-## Private review
+## Original private review
 
 - The browser exercises verify the original, encoded edit and file routes.
-  A large edit forces file mode. Each route checks the QR against the link,
+  The earlier UI offered files for large edits. Each route checks the QR against the link,
   downloaded bytes against the full build ID, the displayed short ID and
   filename, the first manifest and the offline restart. A different file
   is rejected. The failure, subsequent edit, undo, stale failure, Cancel,
@@ -161,17 +188,16 @@ build also leave it false. Undo to the running source clears
 
 ## 1. Shorten the path to installation
 
-Keep the existing Install action. In **Install on iPhone**, show the
-running title and short build ID. Explain when the draft differs or the
-current draft failed to build. Use the same running bytes for the QR target, direct
-link and download. On the phone put the direct link first. On desktop
-make the QR code easy to scan. Explain when the URL is unreachable.
+Install targets the running program. Show one primary action, the name
+and any draft or failure warning. Keep the digest in the link. Disclose
+readable source before showing or copying a source link. No upload service.
 
-| Running build | First action and recovery |
+| Running build | Link and first launch |
 | --- | --- |
-| Catalog HP | Open the build directly. |
-| Small edit | Preserve the encoded edit. Explain the trust decision and online rebuild before the user chooses Build and open. Keep file fallback. |
-| File transfer | Lead with Save build. Include the short ID in the filename and setup page. Explain transfer to Files and selection from the installed app. The link alone cannot supply the program. |
+| Unmodified example | Fetch the catalog build and verify it. |
+| Edited example | Encode the existing replacement in the fragment and rebuild from the catalog source. |
+| Named app | Put the gzip-compressed UTF-8 source in a base64url `#src.` fragment. Restore `local/<name>.x` for compilation. |
+| More than 900 compressed bytes | Explain the link limit. Keep running in the IDE. Never substitute the original. |
 
 Preserve the first dynamic manifest during parsing, including the exact
 launch URL, query and fragment. Keep the full digest for verification.
@@ -242,8 +268,8 @@ permanent storage guarantees, native hosts and App Store packaging.
 2. Extend the existing IDE and host browser exercises for all three
    transfers. Check event identity, both flags and dialog text after
    failure, further edits, undo, a stale failure and cancellation. Check
-   that Stop removes the target. Match the link, QR, downloaded bytes
-   and first manifest to the live build.
+   that Stop removes the target. Match the link, QR, rebuilt bytes
+   and first manifest to the live build. Exercise legacy files separately.
 3. Exercise the shared package and browser ZIP paths with HP. Check
    standalone and embedded suppression, retry, offline restart and existing
    update behavior. Preserve multi-file deferred activation and embedded
