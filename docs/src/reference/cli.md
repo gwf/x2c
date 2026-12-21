@@ -11,7 +11,7 @@ before it invokes `x2c-new`.
 
 The other [external commands](#commands) each run a program named
 `x2c-<command>`. An installation includes `bind`, `graph`, `lint`, `lsp`,
-`repl`, `test`, and `update`.
+`repl`, `test`, `update`, and `web`.
 
 This chapter has these sections:
 

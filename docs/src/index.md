@@ -61,11 +61,12 @@ Here are some of the names you'll encounter in the examples.
 - Use `Lisp` to evaluate a configuration file or a domain-specific language
   at run time. Write compile-time code in ordinary x2c.
 
-The [command-line toolchain](reference/cli.md#commands) includes ten
+The [command-line toolchain](reference/cli.md#commands) includes eleven
 commands. Start a project with `new`, then use `build` and `test`. Try
 expressions in `repl`, inspect code with `graph` and `lint`, or connect your
 editor to `lsp`. Use `bind` and `package` to work with C libraries and
-packages. To install a newer compiler release, run `x2c update`.
+packages. To install a newer compiler release, run `x2c update`. Use `web`
+to build, package, host, and preview web applications.
 
 ## Reading the book
 

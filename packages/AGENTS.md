@@ -7,9 +7,10 @@ tests, or a focused probe.
 
 ## Start from applications
 
-The [package Makefile](Makefile) checks eleven library packages: `pcre2/`,
+The [package Makefile](Makefile) checks fourteen packages: `pcre2/`,
 `yyjson/`, `sqlite/`, `libcurl/`, `termbox2/`, `blis/`, `libuv/`, `raylib/`,
-`torch/`, `autodiff/`, and `x2cui/`. Describe each package's capabilities
+`torch/`, `autodiff/`, `x2cui/`, `app_update/`, `app_crash/`, and
+`app_native/`. Describe each package's capabilities
 and limitations in its public documentation. Run `make -C packages/file_store check`
 for the checkout-only native and browser storage package. `gpu` and its
 `gpu/cui` presenter are also experimental and checkout-only. Include them

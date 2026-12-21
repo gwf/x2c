@@ -342,6 +342,7 @@ directory keep their distinct path-derived objects under `<dir>/obj/`.
 - `plans/` - active work and one compressed historical record.
 - `etc/` - shared build rules, the compiler prelude, and runtime Lisp assets.
 - `packages/` - optional third-party adapters, outside `make check`.
+- `wasm/` - browser compiler, editor, terminal, and UI sources for web builds.
 - `site/` - public website; it is not gated. Candidate assembly retains complete destination sites; promotion deploys
   their version file and package index together; see [Releasing](releasing.md).
 

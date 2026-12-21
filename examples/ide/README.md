@@ -79,10 +79,10 @@ is one editable program. Try any of these five first.
   the trajectory or select a plane or a time-delay plot.
 - [mandel.x](../cbn/mandel.x) draws the Mandelbrot set. Tap or drag a box
   to zoom, use Back to retrace your steps or try Spiral for a close-up.
-- [lsys.x](../cbn/lsys.x) draws twelve L-system presets. Open Rules to
-  edit the axiom and replacements. Reset restores the selected preset.
+- [lsys.x](../cbn/lsys.x) draws twelve L-system presets. Open Parameters
+  to edit the axiom and replacements. Reset restores the selected preset.
 - [boids.x](../cbn/boids.x) shows a flock. Color indicates heading.
-  Open Settings to change the four steering weights as the birds fly.
+  Open Parameters to change the four steering weights as the birds fly.
 
 The Graphics folder contains the x2cui samples. Without the SDK, the
 explorer opens the console examples.
@@ -118,6 +118,12 @@ the sidebar or **Offline tools** in the filename menu to check again or
 restore missing files. When you see **Update ready**, close all IDE
 windows and reopen the IDE. Clearing or losing browser storage
 can remove the tools, drafts and builds.
+
+Run the optional Chromium check with
+`node site/tests/ide-offline-browser.mjs http://127.0.0.1:8000/`. In a
+phone-sized Home Screen window, it waits for **Ready offline**. Offline, it
+creates and runs a new app, saves a broken edit and runs the last build.
+It then fixes the draft, rebuilds it and checks the app's source link.
 
 ## Install from the Home Screen IDE
 

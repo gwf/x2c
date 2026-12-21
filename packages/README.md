@@ -12,8 +12,11 @@ torch on macOS arm64 and Linux x86_64. Releases also include
 [greet](../examples/packages/greet/) example as source packages.
 SQLite and raylib have no release bundle. Build experimental `x2cui`,
 `file_store`, and `gpu` from this checkout. `gpu/cui` combines the GPU
-and x2cui presenters. Install the `file_store` bundle before building
-[app_crash](app_crash/README.md). Use `make python-wheel` to build
+and x2cui presenters. Also build `app_crash` and `app_native` from this
+checkout. Install the `file_store` bundle before building
+[app_crash](app_crash/README.md). Install the x2cui, app_update,
+file_store and app_crash bundles, in that order, before building
+[app_native](app_native/README.md). Use `make python-wheel` to build
 the [Python bridge](python/README.md).
 [The package index](https://x2c-lang.dev/packages/index.txt) lists
 each release's archives, and `x2c install <name>` installs one.
@@ -30,8 +33,8 @@ each release's archives, and `x2c install <name>` installs one.
 | [libuv](libuv/README.md) | Event loops, processes, files, and networking |
 | [raylib](raylib/README.md) | Images, charts, and optional desktop windows |
 | [torch](torch/README.md) | Tensors, autograd, modules, optimizers, checkpoints, and TorchScript over libtorch |
-| [app_crash](app_crash/README.md) | Local previews and dismissal of native OS crash reports, with an optional x2cui notice |
-| [app_native](app_native/README.md) | Single-window x2cui menus, About, native updates and crash notices |
+| [app_crash](app_crash/README.md) | Local previews and dismissal of native OS crash reports, with an optional x2cui notice; built from a checkout |
+| [app_native](app_native/README.md) | Single-window x2cui menus, About, native updates and crash notices; built from a checkout |
 | [file_store](file_store/README.md) | Named byte files with conditional native and IndexedDB saves; built from a checkout |
 | [x2cui](x2cui/README.md) | Windows and drawn UI components over CUI; built from a checkout on macOS and Linux |
 | [gpu](gpu/README.md) | Experimental native and WebGPU rendering; built from a checkout |

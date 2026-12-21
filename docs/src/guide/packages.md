@@ -687,7 +687,8 @@ bundles for PCRE2, yyjson, libcurl, termbox2, libuv, and BLIS on macOS
 Linux x86_64; [the package index](https://x2c-lang.dev/packages/index.txt)
 lists them. Build any other package's bundle, including raylib's,
 SQLite's, and x2cui's, from a checkout. Experimental `x2cui`, `file_store`,
-and `gpu` are checkout-only. Set `GPU=1` to include `gpu` in local package
+and `gpu` are checkout-only. `app_crash` and `app_native` are also
+checkout-only. Set `GPU=1` to include `gpu` in local package
 checks; `gpu/cui` presents a CUI interface on a WebGPU drawable. See the
 [gpu package](https://github.com/gwf/x2c/blob/dev/packages/gpu/README.md)
 and [presenter](https://github.com/gwf/x2c/blob/dev/packages/gpu/cui/README.md).

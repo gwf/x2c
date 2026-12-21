@@ -1,9 +1,17 @@
 # Common controls and experiments for /try applications
 
-> Status: Proposed, planning only. No implementation or publication.
+> Status: Section 2 is integrated on dev. 242a4ed8d and 61bcd9216 piloted
+> the controls and Expand app / Restore size in Hodgepodge with
+> `examples/ide/expand.mjs`. 678c39f72 moved the toolbar, rate slider,
+> Parameters, Help and palette strip into `examples/cbn/chrome.x` for all
+> 39 programs and reserved embedded sizing for every graphical example.
+> 677cbc30d documented them. Section 3 remains proposed. No catalog
+> experiment records exist, and Orders still shows Newest first and View
+> all. Section 1 lists optional toolkit probes. Whether any ran is not
+> recorded. The listed verification has no recorded result.
 > Scope: 39 Beauty of Nature programs and four Graphics examples at
-> 7432b4b44. Companion to the IDE session's plans/try-ide.md (separate
-> worktree). Decisions below apply before the affected work.
+> 7432b4b44. Companion to plans/try-ide.md. Decisions below apply before
+> the affected work.
 
 ## Outcome and ownership
 

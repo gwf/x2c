@@ -70,8 +70,9 @@ verification check against them. A release publishes these packages:
   `src/<name>.x` entry and no dependency manifest or `.checkout-only` marker.
 
 raylib and SQLite have no release bundles. Experimental `x2cui`,
-`file_store`, `gpu`, and `gpu/cui` are checkout-only. Build their bundles
-from a checkout with the package's Makefile. `PACKAGES` in
+`file_store`, `gpu`, and `gpu/cui` are checkout-only. `app_crash` and
+`app_native` are also checkout-only. Build their bundles from a checkout
+with the package's Makefile. `PACKAGES` in
 `packages/Makefile` is a different list: the packages that `make packages`,
 `make packages-check` check. The release-validation workflow excludes Torch
 and does not run the notes application.

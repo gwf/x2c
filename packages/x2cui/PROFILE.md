@@ -43,6 +43,10 @@ callbacks. The window and event loop remain owned by CUI.
 
 The browser profile applies `patches/web-opengl-es.patch`; see
 [Browser](#browser).
+The browser profile also applies `patches/web-zero-size.patch`. A frame
+with a zero-size surface skips presentation, so the patch yields to the
+browser at the frame boundary. Timers and resize events can then restore
+the surface.
 
 ## Build profile
 
