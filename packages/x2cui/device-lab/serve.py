@@ -49,4 +49,4 @@ elif sys.argv[1:] == ['run']:
         except KeyboardInterrupt:
             pass
 else:
-    sys.exit('Use the start or stop command in README.md')
+    sys.exit('Use the run or stop command in README.md')
