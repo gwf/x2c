@@ -136,7 +136,7 @@ try {
   const icon = await safari.newPage();
   await icon.addInitScript(standalone);
   assert.ok((await icon.goto(url)).fromServiceWorker());
-  await icon.getByText("Home Screen · " + id.slice(0,8) + " · Dismiss").waitFor();
+  await icon.getByText("Home Screen \u00b7 " + id.slice(0,8) + " \u00b7 Dismiss").waitFor();
   await icon.frameLocator("iframe").locator("canvas").waitFor();
   await icon.close();
   const fresh = await browser.newContext({...phone,offline:true});

@@ -73,15 +73,15 @@ function testFlight() {
       action.textContent = "Saving " + short + "...";
       offline.saveBuild = async () => {
         await save();
-        action.textContent = "Test offline reload · " + short;
+        action.textContent = "Test offline reload \u00b7 " + short;
         action.disabled = false;
         action.onclick = () => location.reload();
       };
     } else if (standalone) {
-      action.textContent = "Home Screen · " + short + " · Dismiss";
+      action.textContent = "Home Screen \u00b7 " + short + " \u00b7 Dismiss";
       action.onclick = () => { action.hidden = true; };
     } else {
-      action.textContent = "Add to Home Screen · " + short;
+      action.textContent = "Add to Home Screen \u00b7 " + short;
       action.onclick = () => {
         const sheet = document.createElement("dialog");
         sheet.style.cssText = "max-width:min(80vw,24rem);border:0;border-radius:16px;line-height:1.45";
