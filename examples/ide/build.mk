@@ -7,8 +7,8 @@ builds/web/ide.js: WEB_NATIVE := builds/web/ide-host.o
 builds/web/ide.js: WASM_LINK += --embed-file ../../wasm/terminal/hello.x@wasm/terminal/hello.x \
   $(foreach file,$(SAMPLES),--embed-file ../../examples/$(file)@examples/$(file))
 builds/web/ide.js: builds/web/ide-host.o ../../wasm/terminal/hello.x $(addprefix ../../examples/,$(SAMPLES))
-builds/web/ide-host.o: $(IDE)/host.c $(IDE)/host.h | builds/web
-	$(WASM_CC) -Os -c $< -o $@
+builds/web/ide-host.o: $(IDE)/host.c $(IDE)/host.h $(WASM_MANIFEST) | builds/web/ide.rsp
+	$(WASM_CC) -Os -I$(WASM_CUI)/include -c $< -o $@
 builds/ide: PACKAGE_C_FLAGS += --c-include-dir ../../examples
 builds/web/ide.rsp: export CPATH := $(abspath ../../examples)
 

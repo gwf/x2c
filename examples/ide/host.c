@@ -1,5 +1,12 @@
 #include "host.h"
 #include <emscripten.h>
+#include <cui/cui_app.h>
+
+// Resize the window directly so an idle editor wakes before the next tap.
+EMSCRIPTEN_KEEPALIVE void ide_resize(int width, int height) {
+  cui_vec2 size = cui_app_size(NULL);
+  if (size.x != width || size.y != height) cui_app_set_size(NULL, width, height);
+}
 
 int ide_available(void) { return 1; }
 EM_JS(int, ide_mac, (void), { return /Mac|iPhone|iPad/.test(navigator.platform); });

@@ -2,6 +2,66 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
+// Model a Home Screen launch where SDL misses CSS sizing during its 1px
+// probe. It then sets a fixed 1280x800 inline size, even after rotation.
+async function rotatedWorkspace(browser, url) {
+  const phone = await browser.newPage({viewport:{width:669,height:800},
+    isMobile:true, hasTouch:true, deviceScaleFactor:3});
+  await phone.addInitScript(() => {
+    if (window !== top) return;
+    Object.defineProperty(navigator, "standalone", {value:true});
+    const bounds = HTMLCanvasElement.prototype.getBoundingClientRect;
+    HTMLCanvasElement.prototype.getBoundingClientRect = function() {
+      if (this.id === "canvas" && this.width === 1 && this.height === 1)
+        return new DOMRect(0, 0, 1, 1);
+      return bounds.call(this);
+    };
+  });
+  await phone.goto(url);
+  await phone.locator("#notice").waitFor({state:"hidden"});
+  const tap = async (x, y) => {
+    await phone.touchscreen.tap(x, y);
+    await phone.waitForTimeout(350);
+  };
+  const frame = phone.locator('iframe[title="Program output"]');
+  async function fit(width, height) {
+    await phone.setViewportSize({width,height});
+    await phone.waitForFunction(([w,h]) => {
+      const canvas = document.querySelector("#canvas");
+      return canvas.clientWidth === w && canvas.clientHeight === h &&
+        canvas.width === w * devicePixelRatio && canvas.height === h * devicePixelRatio;
+    }, [width,height]);
+    await phone.waitForTimeout(400);
+  }
+  await fit(669,800);
+  await tap(630,18);
+  await frame.waitFor();
+  const first = await frame.elementHandle();
+  for (const [w,h] of [[669,800],[867,669],[669,800]]) {
+    await fit(w,h);
+    const r = await frame.boundingBox();
+    assert.ok(w === 669 ? r.x === 0 && r.y > 280 : r.x >= 400 && r.y === 36);
+    assert.ok(Math.abs(r.x + r.width - w) < 1 && Math.abs(r.y + r.height - h) < 1);
+    await tap(w - 40,r.y - 18);
+    await phone.locator("#copy-app").waitFor();
+    await phone.getByRole("button", {name:"Close", exact:true}).click();
+    await tap(20,18);
+    await frame.waitFor({state:"hidden"});
+    await tap(20,18);
+    await frame.waitFor();
+    assert.ok(await first.evaluate(f => f === document.querySelector("iframe")));
+  }
+  await tap(630,18);
+  await frame.waitFor({state:"detached"});
+  await fit(867,669);
+  await tap(370,18);
+  await frame.waitFor();
+  await tap(370,18);
+  await frame.waitFor({state:"detached"});
+  await phone.close();
+  console.log("Run, Install, sidebar, Stop and rotation passed after a missed canvas measurement");
+}
+
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({viewport:{width:1280, height:800}});
@@ -73,6 +133,7 @@ try {
   } else assert.deepEqual(workers, []);
   const foreach = graphics ? 160 : 91;
   if (graphics) {
+    await rotatedWorkspace(browser, page.url());
     const app = page.locator('iframe[title="Program output"]');
     const canvas = page.frameLocator('iframe[title="Program output"]').locator("canvas");
     // Selecting a search result must not also send Enter to the source.
