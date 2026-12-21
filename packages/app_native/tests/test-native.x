@@ -18,6 +18,13 @@ import "app_native" with NativeApp;
 static void exercise(App app, bool settings) {
   auto NativeApp host = $native_app(app, settings);
   Ui ui = app.ui();
+  assert(!host.restart_pending() && !host.restart(NULL) && !host.updates.automatic);
+  host.enable_restart();
+  assert(host.updates.automatic);
+  host.updates.pending = true;
+  assert(host.restart_pending());
+  host.defer_restart();
+  assert(!host.restart_pending() && !host.restart(NULL));
   assert(host.menu.offers_settings == settings && host.menu.offers_updates);
   assert(!strcmp(host.menu.name, APP_NAME) && !strcmp(host.menu.version, APP_VERSION));
   assert(!strcmp(host.menu.author, APP_AUTHOR) && !strcmp(host.menu.homepage, APP_HOMEPAGE));

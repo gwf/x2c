@@ -2,6 +2,8 @@
 #pragma once
 import "x2cui" with App, AppMenu, Ui;
 
+import "app_update" with AppUpdate;
+
 module {
   "../../app_update/include/app-update-dialog.x",
   "../../app_crash/include/app-crash-notice.x",
@@ -59,3 +61,21 @@ bool NativeApp.owns_input(NativeApp host, Ui ui, const cui_input_event *event) =
   host.updates.visible || host.crash.owns_input(ui, event);
 
 bool NativeApp.modal(NativeApp host) => host.updates.visible || host.crash.preview;
+
+/** Opt in only when the main loop handles restart_pending and calls relaunch after cleanup. */
+void NativeApp.enable_restart(NativeApp host) { host.updates.automatic = true; }
+
+bool NativeApp.restart_pending(NativeApp host) => host.updates.pending;
+
+/** An ordinary quit must not relaunch after the user cancels the update quit. */
+void NativeApp.defer_restart(NativeApp host) { host.updates.pending = false; }
+
+bool NativeApp.restart(NativeApp host, String argument) {
+  if (!host.restart_pending()) return false;
+  host.defer_restart();
+  if (host.updates.update.restart(argument)) return true;
+  host.updates.visible = true;
+  return false;
+}
+
+int NativeApp.relaunch(void) => AppUpdate.relaunch();

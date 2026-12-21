@@ -5,7 +5,7 @@ import "x2cui" with Ui, AppMenu;
 // Optional desktop UI for the user-initiated Pages updater.
 class AppUpdateDialog struct {
   AppUpdate update;
-  bool visible;
+  bool visible, automatic, pending, install_requested;
 } *;
 
 AppUpdateDialog AppUpdateDialog.new(String id, String slug, String homepage,
@@ -29,17 +29,39 @@ void AppUpdateDialog.check(AppUpdateDialog dialog) {
   dialog.visible = true;
 }
 
+void AppUpdateDialog.install(AppUpdateDialog dialog) {
+  dialog.update.install();
+  dialog.install_requested = dialog.automatic;
+}
+
 void AppUpdateDialog.draw(AppUpdateDialog dialog, AppMenu menu, Ui ui) {
   if (menu && menu.take_update_request()) dialog.check();
-  if (!dialog.visible) return;
+  if (dialog.pending || (!dialog.visible && !dialog.install_requested)) return;
   Symbol phase = dialog.update.phase();
   if (phase == <checking> || phase == <installing>) ui.request_wakeup(0.1);
+  if (phase == <failed> && dialog.install_requested) {
+    dialog.install_requested = false;
+    dialog.visible = true;
+  }
+  bool installed = phase == <installed> && dialog.automatic;
+  if (installed && dialog.install_requested) {
+    dialog.install_requested = false;
+    dialog.visible = false;
+    dialog.pending = true;
+    return;
+  }
   ui.dialog ("Software Update", dialog.visible, width: 400) {
-    ui.text(dialog.update.message());
+    ui.text(installed ? "Update installed. Restart to use the new version." : dialog.update.message());
     ui.dialog_footer () {
-      if (phase == <available> && ui.button("Install Update", variant: primary))
-        dialog.update.install();
-      if (ui.button("Close")) dialog.visible = false;
+      if (phase == <available> && ui.button(dialog.automatic ? "Update and Restart" : "Install Update", variant: primary)) {
+        dialog.install();
+        ui.request_wakeup(0.1);
+      }
+      if (installed && ui.button("Restart", variant: primary)) {
+        dialog.visible = false;
+        dialog.pending = true;
+      }
+      if (!dialog.install_requested && ui.button("Close")) dialog.visible = false;
     }
   }
 }

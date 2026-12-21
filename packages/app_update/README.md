@@ -3,8 +3,8 @@
 An app checks its own HTTPS release record after the user requests an update.
 It downloads and installs a package only after the user chooses Install.
 macOS replaces the app bundle. Ubuntu installs the Debian package through
-APT and asks for authorization through polkit. The running session continues
-until the user quits and opens the new build.
+APT and asks for authorization through polkit. Clients can keep the current session open or opt into **Update and Restart**
+through app_native. The installer never forces a quit.
 
 Install the source package with the compiler used for the app.
 
@@ -37,6 +37,14 @@ The phases are `<idle>`, `<checking>`, `<current>`, `<available>`,
 after the user confirms an available update. Disk and network operations run
 on a worker. The optional `include/app-update-dialog.x` provides these controls
 for x2cui consumers.
+
+After a successful installation, call `update.restart(argument)` only once
+the application accepts shutdown. The argument is copied and can be NULL.
+Close the client and application resources before returning
+`AppUpdate.relaunch()` from main. Without a pending restart it returns zero.
+macOS starts the installed executable in a new process. Linux replaces the
+current process. Neither platform passes the original command line through.
+Keep sensitive state in application storage and pass only a reference.
 
 The package trusts the configured HTTPS publisher. The release record must
 match the compiled application ID and homepage. Version and build each

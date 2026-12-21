@@ -12,4 +12,5 @@ const char *x2c_update_result(struct x2c_update_job *job);
 const char *x2c_update_error(struct x2c_update_job *job);
 void x2c_update_release(struct x2c_update_job *job);
 const char *x2c_update_asset_suffix(void);
+int x2c_update_launch(char *path, char *argument);
 #endif

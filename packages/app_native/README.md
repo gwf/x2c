@@ -12,9 +12,10 @@ import "x2cui" with App, Ui;
 import "app_native" with NativeApp;
 #include "app-identity.h"
 
-int main(void) {
+static int run(void) {
   App app = auto App.open(title: APP_NAME, app_id: APP_ID, width: 800, height: 600);
   auto NativeApp host = $native_app(app, false);
+  host.enable_restart();
   Ui ui = app.ui();
   while (host.menu.frame()) {
     host.menu.draw();
@@ -23,8 +24,14 @@ int main(void) {
       host.notice(ui);
     }
     host.dialogs(ui);
+    if (host.restart_pending() && host.restart(NULL)) break;
   }
   return 0;
+}
+
+int main(void) {
+  int status = run();
+  return status ? status : NativeApp.relaunch();
 }
 ```
 
@@ -34,6 +41,14 @@ The application owns the window, frame loop and exit policy. Release the
 host before the window. Draw the notice last in a full-size stack so the workspace keeps its size.
 Draw the update dialog after the stack on each UI submission. Only the update command starts
 a check.
+
+The example has no unsaved work. A document app should request a normal
+quit when `host.restart_pending()` becomes true. Wait for a successful
+checkpoint or save decision before calling `host.restart(argument)`.
+Pass a session ID or other non-sensitive resume argument. If shutdown is
+canceled, call `host.defer_restart()`. Check for Updates then offers Restart
+without another download. Without `host.enable_restart()`, installation
+leaves the session running until the user reopens the app.
 
 Custom input handlers should yield when `host.owns_input(ui, event)` is
 true. This includes pointer events over the crash banner. Native gestures

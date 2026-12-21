@@ -13,6 +13,9 @@ import threading
 
 
 def main(binary):
+    output = subprocess.check_output([binary, "https://example.org/", "restart"], text=True)
+    assert output.strip() == "resumed", output
+    print("restart after client cleanup passed")
     mac = sys.platform == 'darwin'
     arch = platform.machine()
     if not mac:
