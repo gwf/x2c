@@ -6,13 +6,14 @@ const id = params.get("build");
 const status = document.querySelector("#status");
 const button = document.querySelector("#build");
 const file = document.querySelector("#file");
+const localSource = location.hash.startsWith("#src.");
 const key = new URL("./saved/" + id, location.href);
 const digest = async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))
   .toBase64({alphabet:"base64url", omitPadding:true});
 
 function fail(error) {
   status.textContent = error.message || String(error);
-  file.hidden = false;
+  if (button.onclick) button.hidden = false;
 }
 
 // The embedding page supplies a private return path for keyboard requests.
@@ -25,7 +26,7 @@ if (embedded) window.addEventListener("message", event => {
 
 // Do not give a shared program the site's origin or access to stored builds.
 async function run(bytes, saved = false) {
-  if (await digest(bytes) !== id) throw Error("This build differs from the running app. Use the original file.");
+  if (await digest(bytes) !== id) throw Error("This build differs from the running app. Open Install in the IDE for a new link.");
   const {asm, offset} = await (await fetch("./bindings.json")).json();
   const host = await (await fetch("./host.mjs")).text();
   const frame = document.createElement("iframe");
@@ -84,14 +85,20 @@ async function worker(path, data) {
 async function rebuild() {
   button.hidden = true;
   status.textContent = "Downloading compiler and building...";
-  const {input, source} = await (await fetch(new URL("app/" + name + ".json", ide))).json();
-  if (location.hash.length > 1201) throw Error("This link is too long. Use the saved file.");
-  const packed = Uint8Array.fromBase64(location.hash.slice(1), {alphabet:"base64url"});
+  const encoded = location.hash.slice(localSource ? 5 : 1);
+  if (encoded.length > 1200) throw Error("This link is too long. Create a new link in the IDE.");
+  const packed = Uint8Array.fromBase64(encoded, {alphabet:"base64url"});
   const stream = new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"));
-  const [start, end, edit] = JSON.parse(await new Response(stream).text());
+  const payload = await new Response(stream).text();
+  let input = "local/" + name + ".x", source = payload;
+  if (!localSource) {
+    const base = await (await fetch(new URL("app/" + name + ".json", ide))).json();
+    const [start, end, edit] = JSON.parse(payload);
+    input = base.input;
+    source = base.source.slice(0, start) + edit + base.source.slice(end);
+  }
   const app = await worker("translate.mjs", {
-    input, source:source.slice(0, start) + edit + source.slice(end),
-    host:new URL("project.mjs", ide).href, ui:true, packaged:true
+    input, source, host:new URL("project.mjs", ide).href, ui:true, packaged:true
   });
   const result = await worker("execute.mjs", {name:app.name, c:app.c, h:app.h, ui:true, interactive:true});
   await run(result.binary);
@@ -103,12 +110,12 @@ function validBuild(app, build) {
 
 async function openBuild(experiment = false) {
   if (!validBuild(name, id)) {
-    status.textContent = "This link is missing a valid app or build ID. Run the app in the IDE, select Install and scan the new code. Add it to your Home Screen again.";
+    status.textContent = "This link is missing a valid app or build ID. Run the app in the IDE and open a new Install link. Add it to your Home Screen again.";
     document.querySelector("#install").hidden = true;
     return;
   }
-  const label = Object.hasOwn(labels, name) ? labels[name] : name;
-  const title = experiment || location.hash ? label + " " + id.slice(0, 4) : label;
+  const label = !localSource && Object.hasOwn(labels, name) ? labels[name] : name;
+  const title = !localSource && (experiment || location.hash) ? label + " " + id.slice(0, 4) : label;
   document.title = title;
   document.querySelector("h1").textContent = label;
   document.querySelector("#identity").textContent = "Build " + id.slice(0, 8);
@@ -124,7 +131,9 @@ async function openBuild(experiment = false) {
   link.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
   document.head.append(link);
   if (!WebAssembly.Suspending) throw Error("This app requires WebAssembly JSPI. Update Safari and iOS.");
-  if (!experiment) document.querySelector("#install").setAttribute("data-x2c-install", "");
+  const sourceLink = !experiment && location.hash && location.hash !== "#file";
+  const homeScreen = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+  if (!experiment && !sourceLink) document.querySelector("#install").setAttribute("data-x2c-install", "");
   const saved = await caches.match(key).catch(() => null);
   if (saved) return run(await saved.arrayBuffer(), true);
   if (!experiment && !location.hash) {
@@ -132,14 +141,20 @@ async function openBuild(experiment = false) {
     if (!response.ok) throw Error("The original build is unavailable.");
     return run(await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
   }
-  file.hidden = false;
   if (experiment || location.hash === "#file") {
+    file.hidden = false;
     status.textContent = experiment
       ? "Choose the saved build from On My iPhone in Files."
       : "Select the build from Files after opening the Home Screen icon.";
     return;
   }
-  status.textContent = "Only build edits from someone you trust. The first build downloads the compiler and checks the result against the original.";
+  document.querySelector("#identity").hidden = true;
+  if (!homeScreen && !embedded && matchMedia("(pointer:coarse)").matches) {
+    status.textContent = "This link contains source code. Only install apps you trust.";
+    document.querySelector("#add").hidden = false;
+    return;
+  }
+  status.textContent = "Only build source code you trust. Stay online until you see Ready offline.";
   button.hidden = false;
   button.onclick = () => rebuild().catch(fail);
 }

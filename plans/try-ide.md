@@ -208,7 +208,7 @@ and output was about 410 pixels wide. At 390 x 844 the editor had about
 
 - **D7. Keep and polish existing installation.** Identify the running
   build and explain the applicable iPhone transfer steps. Preserve the
-  existing player and transfer methods. Defer custom names and icons,
+  existing player and compatibility with earlier links. Defer custom names and icons,
   updates, version management and durable offline guarantees.
 
 ### Conditional design reviews
@@ -216,7 +216,7 @@ and output was about 410 pixels wide. At 390 x 844 the editor had about
 - **D6.** Use existing shared operations first. Discuss a public widget API,
   CUI patch or browser text integration only after a reproduced gap. Include
   native and Wasm users, accessibility effects, compatibility and costs.
-- **D8.** Keep existing QR encoding and file fallback. Revisit a versioned
+- **D8.** Keep QR encoding and internal file compatibility. Revisit a versioned
   format only if measurements show that common edits need file transfer.
   Preserve older links and assess scan reliability and source disclosure.
 
@@ -660,19 +660,11 @@ inside the frame. Keep the player independent of the IDE after launch.
 
 Keep the prominent Install action. Apply D7 to the existing handoff.
 
-1. Title the dialog Install on iPhone. Show the running title, short
-   build ID and whether the editor differs. After failure explicitly say
-   that the latest changes failed and identify the version being offered.
-   Bind the QR, preview and download to the same running program.
-2. Present the applicable method before the steps. Original catalog builds
-   open directly. Small edits carry source changes, require a trust notice
-   and rebuild online. File mode leads with Save build and explains transfer
-   to Files and selection from the installed app. A link alone is insufficient
-   in file mode. Include a short ID in the saved filename and setup page.
-3. Retain current player setup, isolated guest, exact-byte verification,
-   cached launch and file fallback. Check original, edited and file-based
-   transfers as applicable. Explain failure or a mismatched file without
-   promising permanent availability.
+Show the running name and any failed or differing draft in Install on
+iPhone. Use the [current iPhone flow](try-install.md#current-iphone-flow).
+Offer Copy link in the installed IDE and Open app in Safari. Disclose the
+source in named apps and the edits in modified examples. Preserve the
+exact digest, sandbox and offline cache. Keep file transfer internal.
 
 ### I9. Original programs (out of scope)
 

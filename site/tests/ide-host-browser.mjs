@@ -1,7 +1,6 @@
 // Optional check against the SDK-enabled site on localhost or HTTPS.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {readFile} from "node:fs/promises";
 import qrcode from "qrcode-generator";
 import {chromium} from "playwright";
 
@@ -20,7 +19,7 @@ try {
     await editor.mouse.click(x, y, {delay:100});
     await editor.waitForTimeout(250);
   }
-  async function host(draftDiffers = false) {
+  async function host(draftDiffers = false, oversized = false) {
     await editor.evaluate(() => {
       window.offer = null;
       document.addEventListener("host-app", event => {
@@ -29,39 +28,40 @@ try {
       }, {once:true});
     });
     await click(1234, 18);
-    await editor.locator("#qr svg").waitFor();
-    const link = new URL(await editor.locator("#open-app").getAttribute("href"));
+    await editor.waitForFunction(() => document.querySelector("#transfer").textContent !== "Preparing the running app...");
+    const bytes = Buffer.from(await editor.locator("iframe").evaluate(frame =>
+      new Uint8Array(frame.program.binary).toBase64()), "base64");
+    const hash = createHash("sha256").update(bytes).digest("base64url");
     assert.deepEqual(await editor.evaluate(() => window.offer), [true, draftDiffers, false]);
-    assert.equal(await editor.textContent("#running strong"), "Hodgepodge");
+    assert.equal(await editor.textContent("#running"), "Hodgepodge");
+    if (oversized) {
+      await editor.getByText(/too large for an install link/).waitFor();
+      assert.equal(await editor.getAttribute("#open-app", "href"), null);
+      assert.equal(await editor.locator("#actions :visible, #qr svg").count(), 0);
+      await editor.click("#host-app button");
+      // Exercise a previously issued file link independently of the IDE.
+      const link = new URL("../app/?app=hp&build=" + hash + "#file", editor.url());
+      return {link, bytes};
+    }
+    const link = new URL(await editor.getAttribute("#open-app", "href"));
     assert.equal(link.origin, new URL(editor.url()).origin);
     assert.equal(link.pathname, new URL("../app/", editor.url()).pathname);
-    assert.ok(!link.href.startsWith(editor.url()));
+    assert.equal(link.searchParams.get("build"), hash);
+    assert.equal(await editor.locator("#actions :visible").count(), 1);
     if (await editor.evaluate(() => navigator.standalone)) {
-      await editor.click("#share-app");
-      assert.equal(await editor.evaluate(() => window.shared), link.href);
       await editor.click("#copy-app");
       assert.equal(await editor.evaluate(() => window.copied), link.href);
     } else {
-      assert.ok(await editor.locator("#copy-app").isHidden());
+      assert.ok(await editor.locator("#open-app").isVisible());
+      if (link.protocol === "https:") {
+        const qr = qrcode(0, "M");
+        qr.addData(link.href);
+        qr.make();
+        const expected = qr.createSvgTag({cellSize:6, scalable:true});
+        assert.equal(await editor.getAttribute("#qr path", "d"), expected.match(/<path [^>]*d="([^"]+)"/)[1]);
+      }
     }
-    const fileMode = link.hash === "#file";
-    assert.equal(await editor.locator("#actions a").first().getAttribute("id"),
-      fileMode ? "save-app" : "open-app");
-    if (fileMode) assert.match(await editor.textContent("#transfer"), /Files/);
-    else if (link.hash) assert.match(await editor.textContent("#transfer"), /trust/);
-    const qr = qrcode(0, "M");
-    qr.addData(link.href);
-    qr.make();
-    const expected = qr.createSvgTag({cellSize:6, scalable:true});
-    assert.equal(await editor.getAttribute("#qr path", "d"), expected.match(/<path [^>]*d="([^"]+)"/)[1]);
-    const download = editor.waitForEvent("download");
-    await editor.click("#save-app");
-    const saved = await download;
-    const bytes = await readFile(await saved.path());
-    const hash = createHash("sha256").update(bytes).digest("base64url");
-    assert.equal(link.searchParams.get("build"), hash);
-    assert.equal(await editor.textContent("#running code"), hash.slice(0, 8));
-    assert.equal(saved.suggestedFilename(), "hp-" + hash.slice(0, 8) + ".wasm");
+    if (link.hash) assert.match(await editor.textContent("#transfer"), /source edits/);
     await editor.click("#host-app button");
     return {link, bytes};
   }
@@ -147,10 +147,9 @@ try {
   await legacy.goto(new URL("./app/" + original.link.search, editor.url()).href);
   await running(legacy, original.bytes);
   await legacy.close();
-  // Simulate an installed IDE. The native share sheet needs a real device.
+  // Simulate an installed IDE. Capture the one clipboard action.
   await editor.evaluate(() => {
     Object.defineProperty(navigator, "standalone", {value:true});
-    navigator.share = async ({url}) => { window.shared = url; };
     navigator.clipboard.writeText = async text => { window.copied = text; };
   });
   // Exercise both retry paths while keeping the same simulation alive.
@@ -222,7 +221,7 @@ try {
   const {link, bytes} = await host(true);
   assert.ok(link.hash.startsWith("#H4s"));
   assert.notDeepEqual(original.bytes, bytes);
-  // Force file transfer with an edit that stays large after compression.
+  // Exercise the link limit with an edit that stays large after compression.
   const second = await editor.locator("iframe").elementHandle();
   await click(415, 130);
   await editor.keyboard.press("Control+a", {delay:100});
@@ -237,7 +236,7 @@ try {
   await click(690, 18);
   await second.waitForElementState("hidden");
   await canvas.waitFor();
-  const large = await host();
+  const large = await host(false, true);
   assert.equal(large.link.hash, "#file");
   assert.notDeepEqual(large.bytes, bytes);
   await editor.close();
@@ -267,7 +266,7 @@ try {
   await restartOffline(files, large.bytes);
   console.log("Wrong build rejected and matching file launched");
   await files.goto(new URL("./", link).href);
-  await files.getByText(/scan the new code/).waitFor();
+  await files.getByText(/open a new Install link/).waitFor();
   assert.equal(await files.locator("#file").isVisible(), false);
   assert.equal(await files.locator('link[rel="manifest"]').count(), 0);
 } finally {

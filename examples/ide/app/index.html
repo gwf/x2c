@@ -12,7 +12,12 @@
 <style>
   body {color-scheme:dark;background:#17181c;color:#f5f6f8;font:17px/1.5 system-ui;margin:0}
   main {max-width:26rem;margin:auto;padding:max(3rem,env(safe-area-inset-top)) 1.5rem 6rem}
-  h1 {margin:14px 0 0;font-size:1.6rem}
+  h1 {margin:14px 0 0;font-size:1.6rem;overflow-wrap:anywhere}
+  #add {padding-left:1.4rem}
+  #add li {margin:1rem 0;padding-left:.25rem}
+  #add li::marker {color:#9ecaff;font-weight:600}
+  #build {width:100%}
+  main > a {display:block;margin-top:1.5rem;font-size:.875rem}
   code {color:#b6bdca;font-size:.875rem}
   main img {border-radius:16px}
   #file {padding:16px 0;border-top:1px solid #43454c}
@@ -40,6 +45,11 @@
   <h1>x2c</h1>
   <code id="identity"></code>
   <p id="status" role="status">Opening app...</p>
+  <ol id="add" hidden>
+    <li>In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
+    <li>Leave <b>Open as Web App</b> on and tap <b>Add</b>.</li>
+    <li>Open the new icon online and tap <b>Build and open</b>.</li>
+  </ol>
   <button id="build" hidden>Build and open</button>
   <p id="file" hidden>Choose the matching .wasm file saved from the IDE.<br><input type="file" aria-label="Choose build"></p>
   <a href="./notices.txt">Licenses and notices</a>

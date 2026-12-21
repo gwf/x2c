@@ -115,20 +115,18 @@ opens the last successful build even if the draft has an error.
 
 Reopen Offline tools to check for missing files or updates. Close all IDE
 windows to activate a verified update. Clearing or losing browser storage
-can remove the tools, drafts and builds. Save build exports Wasm, not source.
-You can save a build to Files while offline. Adding an icon does not
-prepare the app for offline use. Open the icon online once, select the
-saved build if prompted and wait for Ready offline. If the first launch
-failed offline, reconnect and open the same icon again.
+can remove the tools, drafts and builds.
 
 ## Install from the Home Screen IDE
 
-Add `/try/` to the Home Screen from Safari. Its manifest limits the IDE
-to that path. Install opens the sibling `/app/` player so iOS can present
-browser controls. If those controls are missing, use Copy link in the IDE
-and paste into Safari. Share sends the setup URL, including any encoded
-edits. For file transfers save the build separately before opening the URL.
-Open the new icon online once and wait for Ready offline.
+Run the app and choose **Install**. Tap **Copy link** and paste it into
+Safari while online. If you started in Safari, tap **Open app** instead.
+Anyone with a source link can read the app's source or your example edits.
+
+In Safari, tap **Share**, then **Add to Home Screen**. Leave **Open as
+Web App** on and tap **Add**. Open the new icon online. Tap **Build and
+open** only for source you trust. Wait for **Ready offline**. If you
+started offline, reconnect and reopen the same icon.
 
 Existing `/try/app/` links and icons retain the original player scope.
 Both players load the same builds from `/try/app/` and tools from `/try/`.
@@ -197,34 +195,19 @@ operations such as termios and window-size queries.
 ## Install a running graphical app
 
 Press **Install** in Output or open the filename menu in Code and choose
-**Install**. Both use the running app. The QR code describes the executable in the
-visible frame, including its last successful edits. The current editor
-draft, runtime memory and files do not travel with it.
+**Install**. Both use the running version. A failed or newer draft,
+runtime memory and files do not travel with the link. On desktop you
+can scan the QR code from a reachable HTTPS site. Follow the
+[Home Screen steps](#install-from-the-home-screen-ide).
 
-1. Tap **Open app** on iPhone or scan the code from another screen.
-   If the dialog asks for a file, use **Save build** first. Transfer the
-   file to Files on your iPhone. Its name includes the short build ID.
-2. In Safari, tap Share (through Page Menu if needed), then Add to
-   Home Screen. Leave Open as Web App on and tap Add.
-3. Open the new icon online. For an edited link, tap **Build and open**
-   only if you trust the sender. The first build downloads the compiler.
-   Safari and the installed app can have separate storage.
-4. For a file transfer, choose the matching build from the Home Screen app.
-   This also works if the compiler cannot reproduce an older build.
-
-Look for the program's name, such as **Mandelbrot** or **L-systems**, on
-the Home Screen. Edited builds append the first four characters of the
-build ID. The launch address includes the program name and full build ID.
-If an older icon opens the generic x2c player, scan the program's QR code
-again and add a new icon. The generic address cannot identify a saved build.
-
-The site serves the player and precompiled catalog apps. No upload
-service receives edits. An edited link carries a compressed source
-replacement in its fragment. Anyone with that link can read those edits.
-A replacement over 900 compressed bytes needs the file transfer.
-The player checks the SHA-256 of the linked Wasm against the running
-build before launching. The digest does not authenticate the author.
-A catalog or SDK change can prevent an old link from rebuilding.
+Unchanged examples use the published build. Named apps carry the full
+source in the URL fragment. Edited examples carry a single replacement.
+Neither sends source to an upload service. If the compressed payload
+exceeds 900 bytes, continue running the app in the IDE. The player checks
+the rebuilt Wasm against the running build's SHA-256 before launch.
+This does not authenticate the author. Catalog or SDK changes can prevent
+an old link from rebuilding. See the [internal file compatibility test](../../plans/try-install.md#previous-file-based-test-internal-only)
+for older installations.
 
 The player uses an isolated frame and a temporary filesystem. It caches
 the verified program on this device. Wait for **Ready offline** on first
