@@ -223,10 +223,12 @@ while IFS= read -r row || [[ -n "$row" ]]; do
   work+=("$name")
 done <"$manifest"
 
+# A failed dispatch still reports each example's result before failing.
+dispatch=0
 if ((${#work[@]})); then
   printf '%s\n' "${work[@]}" | \
     xargs -P "${BUILD_JOBS:-1}" -n 1 \
-      "$example_dir/check.sh" "$mode" --one
+      "$example_dir/check.sh" "$mode" --one || dispatch=$?
 fi
 
 for name in ${work[@]+"${work[@]}"}; do
@@ -246,6 +248,7 @@ for name in ${work[@]+"${work[@]}"}; do
   failures=$((failures + name_failures))
   cat "$build/${name//\//-}/log" >&2
 done
+((!dispatch)) || record_failure "example workers exited $dispatch"
 
 while IFS= read -r source; do
   name=${source#"$example_dir/"}
