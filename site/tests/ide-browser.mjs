@@ -42,9 +42,13 @@ async function rotatedWorkspace(browser, url) {
     const r = await frame.boundingBox();
     assert.ok(w === 669 ? r.x === 0 && r.y > 280 : r.x >= 400 && r.y === 36);
     assert.ok(Math.abs(r.x + r.width - w) < 1 && Math.abs(r.y + r.height - h) < 1);
+    const opened = phone.waitForEvent("popup");
     await tap(w - 40,r.y - 18);
-    await phone.locator("#copy-app").waitFor();
-    await phone.getByRole("button", {name:"Close", exact:true}).click();
+    const player = await opened;
+    await player.waitForURL("**/app/?app=hp&build=*");
+    assert.equal(await phone.locator("#host-app").isVisible(), false);
+    assert.equal(await player.evaluate(() => window.opener), null);
+    await player.close();
     await tap(20,18);
     await frame.waitFor({state:"hidden"});
     await tap(20,18);

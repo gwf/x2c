@@ -154,6 +154,7 @@ export function compiler() {
         frame?.remove();
         frame = next;
         frame.program = program;
+        document.dispatchEvent(new CustomEvent("ide-running", {detail:program}));
         pending = null;
         if (program.embedded)
           frame.size = sizeButton(frame.contentDocument.body, () => events.push([TOGGLE_SIZE, ""]));

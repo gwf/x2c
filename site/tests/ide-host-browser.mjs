@@ -47,12 +47,12 @@ try {
     assert.equal(link.origin, new URL(editor.url()).origin);
     assert.equal(link.pathname, new URL("../app/", editor.url()).pathname);
     assert.equal(link.searchParams.get("build"), hash);
-    assert.equal(await editor.locator("#actions :visible").count(), 1);
+    assert.ok(await editor.locator("#open-app").isVisible());
     if (await editor.evaluate(() => navigator.standalone)) {
       await editor.click("#copy-app");
       assert.equal(await editor.evaluate(() => window.copied), link.href);
     } else {
-      assert.ok(await editor.locator("#open-app").isVisible());
+      assert.ok(await editor.locator("#copy-app").isHidden());
       if (link.protocol === "https:") {
         const qr = qrcode(0, "M");
         qr.addData(link.href);

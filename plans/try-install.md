@@ -13,11 +13,11 @@ Gary verified the regular file-based route after the experiment. The
 sequence below replaces its manual transfer steps. The earlier passes
 record the evidence for the online first launch.
 
-1. In the installed IDE, run a named app and choose Install. Check that
-   the dialog names the running app and discloses source access before
-   copying. The saved draft may differ from the running source.
-2. Choose Copy link and paste into Safari while online. When starting in
-   Safari, use Open app instead. Desktop users can scan the QR code.
+1. In the installed IDE, run a named app while online and tap Install.
+   Open the player directly. Check the source disclosure on its setup
+   page. If the draft differs, show the running version warning first.
+2. If a window is blocked, offer Open app and Copy link. If offline,
+   offer Copy link for later. Desktop users can scan the QR code.
 3. In Safari use Share, Add to Home Screen and Add with Open as Web App
    enabled. Do not compile during this step.
 4. Open the icon online, review the trust notice and tap Build and open.

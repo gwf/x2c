@@ -13,13 +13,14 @@ function standalone() {
 }
 try {
   const ide = await browser.newContext(phone);
-  await ide.addInitScript(standalone);
   const safari = await browser.newContext(phone);
   const setup = await safari.newPage();
   await setup.goto(new URL("flight/", root).href);
   await setup.getByText(/Safari player ready/).waitFor();
   assert.equal(await setup.locator('link[rel="manifest"]').count(), 0);
   const editor = await ide.newPage();
+  // Model the installed IDE opening an ordinary browser tab.
+  await editor.addInitScript(standalone);
   const tap = async (x,y) => {
     await editor.touchscreen.tap(x,y);
     await editor.waitForTimeout(400);
@@ -65,6 +66,20 @@ try {
   const urlCopy = new URL(link);
   assert.ok(urlCopy.hash.startsWith("#src."));
   assert.equal(gunzipSync(Buffer.from(urlCopy.hash.slice(5), "base64url")).toString(), source);
+  await editor.click("#host-app button[aria-label=Close]");
+  await ide.setOffline(false);
+  const opened = editor.waitForEvent("popup");
+  await tap(350,18);
+  const direct = await opened;
+  await direct.waitForURL(link);
+  await direct.locator("#add").waitFor();
+  assert.equal(await editor.locator("#host-app").isVisible(), false);
+  await direct.close();
+  // A denied popup must still offer the identical compressed link.
+  await editor.evaluate(() => { window.open = () => null; });
+  await tap(350,18);
+  await editor.locator("#copy-app").waitFor();
+  assert.equal(await editor.getAttribute("#open-app", "href"), link);
   await editor.close();
 
   // The public route uses an unprepared browser and a separate installed app.
