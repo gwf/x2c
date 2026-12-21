@@ -66,7 +66,8 @@ as `./x2c`.
 
 `make build-safe` builds the compiler and `x2c-build` only; `build`, `run`,
 and `script` use that external command. `make commands` builds `new`,
-`bind`, `package`, `test`, `lsp`, `graph`, `lint`, `repl`, and `update`.
+`bind`, `package`, `test`, `lsp`, `graph`, `lint`, `repl`, `update`, and
+`web`.
 `make install` includes these commands in the installed prefix.
 
 ## Why a bootstrap exists

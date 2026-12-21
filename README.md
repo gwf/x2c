@@ -65,7 +65,7 @@ Run `x2c run -q hello.x` to see the greetings. To keep an executable, use
 
 ## Command-line tools
 
-The compiler ships ten commands alongside its built-in operations. Use
+The compiler ships eleven commands alongside its built-in operations. Use
 `x2c help <command>` for arguments and options.
 
 | Task | Commands |
@@ -75,6 +75,7 @@ The compiler ships ten commands alongside its built-in operations. Use
 | Connect an editor | `lsp` |
 | Wrap C headers and manage packages | `bind`, `package` |
 | Check for and install compiler releases | `update` |
+| Build, package, host, and preview web applications | `web` |
 
 ## Build from source
 
@@ -146,6 +147,7 @@ entry file and implementation members.
 | [commands/](commands/README.md) | External commands such as project creation, packages, and the REPL. |
 | [examples/](examples/README.md) | Executable language examples and applications. |
 | [packages/](packages/README.md) | Optional adapters for third-party C libraries. |
+| [wasm/](wasm/README.md) | Browser compiler, editor, terminal, and UI sources for web builds. |
 | [unittest/](unittest/) | Runtime tests, compiler fixtures, and focused probes. |
 | [bootstrap/](bootstrap/) | Generated C used to build the first compiler. |
 | [builds/](builds/) | Working compiler stages and generated build outputs. |
