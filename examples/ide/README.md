@@ -116,7 +116,10 @@ opens the last successful build even if the draft has an error.
 Reopen Offline tools to check for missing files or updates. Close all IDE
 windows to activate a verified update. Clearing or losing browser storage
 can remove the tools, drafts and builds. Save build exports Wasm, not source.
-Creating a separate Home Screen icon still requires an online setup.
+You can save a build to Files while offline. Adding an icon does not
+prepare the app for offline use. Open the icon online once, select the
+saved build if prompted and wait for Ready offline. If the first launch
+failed offline, reconnect and open the same icon again.
 
 ## Install from the Home Screen IDE
 

@@ -52,7 +52,7 @@ try {
   await tap(130, 18);
   await tap(164, 92);
   await page.click("#prepare");
-  await page.getByText(/Ready offline/).waitFor({timeout:120000});
+  await page.locator("#offline-tools").getByText(/Ready offline/).waitFor({timeout:120000});
   const bytes = await page.evaluate(async () => {
     const name = (await caches.keys()).find(key => key.startsWith("x2c:"));
     const cache = await caches.open(name);

@@ -37,9 +37,9 @@ const graphics = [...cbnPrograms, ...uiPrograms];
     <p>Choose New app from the filename menu. Find your drafts under My apps
       in the sidebar. Run last build opens the last working version.
       Clearing site data removes local apps.</p>
-    {destination.staging && <p>Testing a separate icon offline? Before disconnecting,
+    {destination.staging && <p>Want to preview a build offline in Safari? Before disconnecting,
       open <a href="../flight/" target="_blank" rel="noopener">Airplane mode test</a>
-      in Safari and keep that tab open.</p>}
+      in Safari and keep that tab open. Open any new Home Screen app online first.</p>}
   </dialog>
   <dialog id="host-app" aria-labelledby="install-title">
     <form method="dialog"><button aria-label="Close">&times;</button></form>
@@ -61,7 +61,7 @@ const graphics = [...cbnPrograms, ...uiPrograms];
     </figure>
     <p id="network"></p>
     <p id="steps">In Safari, tap Share (in Page Menu if hidden), then <b>Add to Home Screen</b>.
-      Leave Open as Web App on and tap Add. Open the icon while online.</p>
+      Leave Open as Web App on and tap Add. Open the new icon online and wait for <b>Ready offline</b> before disconnecting.</p>
   </dialog>
   <script>
     import "../../scripts/ide-tools.mjs";

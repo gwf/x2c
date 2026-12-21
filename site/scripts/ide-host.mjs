@@ -21,8 +21,6 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
   const share = dialog.querySelector("#share-app");
   const shareFile = dialog.querySelector("#share-file");
   if (shareFile) shareFile.hidden = true;
-  const steps = dialog.querySelector("#steps");
-  steps.hidden = false;
   const copy = dialog.querySelector("#copy-app");
   const handoff = dialog.querySelector("#handoff");
   const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
@@ -90,7 +88,7 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
         try {
           await navigator.clipboard.writeText(url.href);
           if (save.href === file) handoff.textContent = trial
-            ? "Link copied. Paste it into the prepared Safari tab."
+            ? "Link copied. Paste it into Safari online or use the prepared tab for an offline preview."
             : "Link copied. Paste it into Safari.";
         } catch {
           if (save.href === file) handoff.textContent = "Touch and hold Open app to copy the link.";
@@ -106,9 +104,8 @@ export async function showHost({input, source, binary}, draftDiffers, buildFaile
       : "Open the running catalog build on your iPhone.";
     if (trial) {
       const files = [new File([binary], save.download, {type:"application/wasm"})];
-      message.textContent = "Save the build to Files under On My iPhone.";
-      handoff.textContent = "For the airplane mode test, copy the link and paste it into the prepared Safari tab. For regular setup, open the app online.";
-      steps.hidden = true;
+      message.textContent = "Save the build to On My iPhone. Select the saved file if the Home Screen app asks for it.";
+      handoff.textContent = "For an offline preview, paste the copied link into the prepared Safari tab. For installation, open the link in Safari while online.";
       if (navigator.canShare?.({files})) {
         shareFile.hidden = false;
         shareFile.onclick = async () => {

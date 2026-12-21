@@ -2,7 +2,8 @@
 
 > Status: The five workspace passes and initial Install flow reached staging
 > at 928963a75. The installed IDE handoff reached staging at cbbbb1358.
-> Pass 2 adds offline tools and locally saved programs.
+> The prepared IDE can create, compile and run local apps offline.
+> Open each new Home Screen app online once before using it offline.
 > See [the three iPhone passes](try-install.md#installed-ide-on-iphone).
 > The review record below supersedes the original staging proposals.
 

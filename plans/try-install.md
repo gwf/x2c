@@ -2,7 +2,9 @@
 
 > Status: Initial flow staged at `928963a75`, installed IDE handoff at
 > `cbbbb1358`. Offline development reached staging at `76195b8db`.
-> Pass 3 adds a staging-only experiment. The physical iPhone result is open.
+> Pass 3 tested on iPhone after the staging fixes at `c27c4b0f6`.
+> Decision: support offline development and an online first launch for each
+> new Home Screen app. Keep the Safari experiment staging-only.
 
 ## Installed IDE on iPhone
 
@@ -56,44 +58,41 @@ It cannot load arbitrary new builds from Files in a previously installed
 icon. Keep that check. My apps provides offline launch inside the IDE.
 Install can save the binary offline for later online setup.
 
-### Pass 3. Test independent installation without connectivity
+### Pass 3. First launch on iPhone
 
-The staged `/flight/` scope contains the existing sandboxed player and a
-separate setup page state. Preparing that state in Safari registers the
-worker and checks the cached player files. It does not add an icon or
-select a build. The IDE and Safari can have separate storage.
+Gary created, compiled, ran and exported a new app in airplane mode. He
+added the icon from Safari. The first launch from that icon failed without
+internet access. Opening the same icon online completed setup. The app
+then reopened in airplane mode. The iOS version and build ID were not
+recorded. This result applies to the tested route and device.
 
-1. Online, open Offline tools in the installed IDE. Prepare or update it,
-   then close and reopen the IDE if prompted. In regular Safari, open
-   `/flight/` and wait for Safari player ready. Leave the tab open.
-2. Turn on airplane mode and turn off Wi-Fi. Create a uniquely named app,
-   change its greeting, run it and note its eight-character build number
-   under Install. Save the binary in Files under On My iPhone. Use Share
-   file if supported. Tap Copy link.
-3. Paste into the prepared tab. Continue to file creates a local launch
-   URL with the exact build ID. Select the matching binary. The player
-   checks all digest bytes before running it. Tap Test offline reload.
-4. Confirm the custom greeting. Use Safari Share, Add to Home Screen with
-   Open as Web App enabled. Close Safari and the IDE. Open the new icon
-   twice, closing it between launches. Keep both radios off throughout.
-5. Record iOS version, build number, whether the system offered Add, and
-   the first and second launch results. Look for the Home Screen label,
-   the matching number and the custom greeting. A Safari tab, a blank
-   icon launch or another file prompt is a distinct outcome. If prompted,
-   test a second file import as recovery and record it separately.
+Safari's offline reload verifies Safari's copy only. In Chromium, a fresh
+offline browser context could not load the player. This matches the
+observed failure but does not establish its cause on iOS.
 
-In Chromium a prepared store reopened the saved build. A fresh disconnected
-store could not fetch the shell. This control does not establish which
-storage iOS will expose. No remote telemetry or upload is required.
+#### Supported sequence and regression check
 
-- Use a minimal device experiment. Prepare the IDE online, disconnect,
-  then build a previously unseen app. Test Safari handoff, Add to Home
-  Screen, separate storage, worker availability and local file import.
-- Require a new, distinct icon that starts the exact build offline after
-  closing both IDE and Safari. Record the iOS version and each failed step.
-  Distinguish a preinstalled launcher from a new installation. If blocked,
-  keep offline launch available and defer independent installation until
-  connectivity returns. Review evidence before choosing any native work.
+1. Prepare Offline tools in the installed IDE while online. Disconnect
+   and create a named app. Change the greeting, run it and note the build
+   number in Install. Save the build to On My iPhone.
+2. Keep working offline in My apps, or reconnect and open the setup link
+   in Safari. Tap Share, Add to Home Screen, leave Open as Web App on
+   and tap Add. If the icon already exists, use it again.
+3. Open the new icon online. Select the matching file if prompted.
+   Wait for Ready offline in the Home Screen app.
+4. Close the app, turn on airplane mode with Wi-Fi off and reopen the
+   icon. Check the greeting and build number. Record the iOS version
+   and whether the app requested the file again.
+
+The optional staging route starts with `/flight/` prepared in Safari
+while online. Paste the copied link into that tab and select the file.
+Test offline reload checks the preview. Reconnect for the new icon's
+first launch. After importing the build there, tap Test offline reload
+and check the Home Screen label and build number.
+
+Next, repeat the supported sequence through the regular Install link
+without preparing Safari. Defer a preinstalled general-purpose player
+unless independent first launch without connectivity becomes necessary.
 
 ## Outcome
 
