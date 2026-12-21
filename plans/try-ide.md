@@ -162,7 +162,7 @@ and output was about 410 pixels wide. At 390 x 844 the editor had about
   after failure and restoration. The IDE now sends `draftDiffers`
   and `buildFailed` on the event while preserving `event.detail === frame.program`.
   The dialog describes the live build and warns about excluded edits.
-  See [the Install integration record](try-install.md#private-review) for
+  See [the Install integration record](try-install.md#original-private-review) for
   browser coverage and device limits.
 - **Checks.** Used the optional IDE and host browser exercises and native
   offscreen build. Additional Chromium probes delayed translation and
@@ -651,7 +651,7 @@ Defer extra presets and phone simulation until the three dividers work.
   grammar. Offer a symbol outline only if existing compiler results can
   provide accurate locations without compiling on each edit.
 
-### I8. Installation, player and recovery (integrated privately)
+### I8. Installation, player and recovery (reached staging)
 
 The install session owns the transfer experience, including
 [ide-host.mjs](../site/scripts/ide-host.mjs), the [setup page](../examples/ide/app/index.html)
