@@ -117,10 +117,13 @@ class PackageTest(unittest.TestCase):
         self.assertIn('#define APP_BUILT_WITH "x2c 2.1, x2cui abcdef012345, CUI 1.4.0-dev.c0ffee"', header)
 
     def test_update_identity_from_checkout_and_archive(self):
-        self.manifest["support"] = "https://example.org/issues"
         self.manifest["commit"] = "$Format:%H$"
+        self.check_revision("app-release.json")
+
+    def check_revision(self, marker):
+        self.manifest["support"] = "https://example.org/issues"
         self.save_manifest()
-        write(self.app / ".gitattributes", "app-release.json export-subst\n")
+        write(self.app / ".gitattributes", marker + " export-subst\n")
         self.invoke("git", "init", "-q")
         self.invoke("git", "add", ".")
         self.invoke("git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
@@ -140,9 +143,23 @@ class PackageTest(unittest.TestCase):
         source = self.root / "export"
         source.mkdir()
         with tarfile.open(self.app / "source.tar") as tree:
-            (source / "app-release.json").write_bytes(tree.extractfile("app-release.json").read())
+            for name in {"app-release.json", marker}:
+                (source / name).write_bytes(tree.extractfile(name).read())
         subprocess.run([TOOL, "identity", "export.h"], cwd=source, check=True)
         self.assertEqual(header, (source / "export.h").read_text())
+
+    def test_archive_marker(self):
+        del self.manifest["slug"], self.manifest["build"]
+        self.manifest["id"] = "org.example.Sample"
+        write(self.app / ".git-archive-id", "$Format:%H$\n")
+        self.check_revision(".git-archive-id")
+        self.assertIn('#define APP_BUILD "2.1"', (self.app / "checkout.h").read_text())
+        self.manifest["slug"] = "other"
+        self.save_manifest()
+        self.invoke(TOOL, "identity", "override.h")
+        self.assertIn('#define APP_SLUG "other"', (self.app / "override.h").read_text())
+        write(self.app / ".git-archive-id", "bad revision")
+        self.invoke(TOOL, "identity", "invalid.h", ok=False)
 
     def test_identity_rejects_non_string_values(self):
         for key in ("id", "name", "version", "build", "homepage"):
@@ -203,6 +220,24 @@ class PackageTest(unittest.TestCase):
         self.assertTrue((base / "doc/sample/licenses/example/LICENSE").is_file())
 
     @unittest.skipUnless(sys.platform == "linux" and shutil.which("dpkg-deb"), "requires Debian tools")
+    def test_native_app_deb(self):
+        self.manifest.update(summary="Sample application", description="A longer description.")
+        self.manifest["linux"]["dependencies"] = ["curl", "libextra"]
+        self.save_manifest()
+        self.invoke(TOOL, "deb", "--native-app", "/bin/true", "licenses", "out/sample.deb")
+        deps = self.invoke("dpkg-deb", "-f", "out/sample.deb", "Depends").strip()
+        self.assertEqual(deps, "curl, pkexec, libc6 (>= 2.39), libglib2.0-0t64, "
+                         "libgtk-3-0t64, libx11-6, libgl1, zenity, xdg-utils, libextra")
+        self.assertEqual(self.invoke("dpkg-deb", "-f", "out/sample.deb", "Description").strip(),
+                         "Sample application\n A longer description.")
+        for key, invalid in (("summary", "bad\n"), ("description", None), ("dependencies", "curl")):
+            fields = self.manifest["linux"] if key == "dependencies" else self.manifest
+            original, fields[key] = fields[key], invalid
+            self.save_manifest()
+            self.invoke(TOOL, "deb", "--native-app", "/bin/true", "licenses", "out/bad.deb", ok=False)
+            fields[key] = original
+
+    @unittest.skipUnless(sys.platform == "linux" and shutil.which("dpkg-deb"), "requires Debian tools")
     def test_deb_rejects_short_slug(self):
         self.manifest["slug"] = "a"
         self.save_manifest()
@@ -217,6 +252,7 @@ class PackageTest(unittest.TestCase):
         self.invoke("dpkg-deb", "-x", "out/cli.deb", "cli")
         root = self.app / "cli/usr"
         self.invoke(root / "bin/sample")
+        self.assertFalse(self.invoke("dpkg-deb", "-f", "out/cli.deb", "Depends").strip())
         self.assertTrue((root / "share/doc/sample/licenses/example/LICENSE").is_file())
         self.assertFalse((root / "share/applications").exists())
         self.assertFalse((root / "share/icons").exists())
@@ -248,6 +284,8 @@ class PackageTest(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("rsync"), "requires rsync")
     def test_tagged_site(self):
+        self.manifest["web_exclude"] = ["private.html"]
+        self.save_manifest()
         fake_sdk = self.root / "sdk"
         for name in ("LICENSE", "AUTHORS", "system/lib/compiler-rt/LICENSE.TXT",
                      "system/lib/libc/musl/COPYRIGHT", "system/lib/llvm-libc/LICENSE.TXT"):
@@ -317,6 +355,24 @@ class PackageTest(unittest.TestCase):
         rsync.chmod(0o755)
         self.invoke(TOOL, "stage", "v2.1", site)
         self.assertEqual((target / "index.html").read_text(), "index.html")
+
+        del self.manifest["slug"], self.manifest["downloads"]
+        self.save_manifest()
+        self.invoke("git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                    "-c", "commit.gpgsign=false", "commit", "-qm", "defaults", "app-release.json")
+        self.invoke("git", "tag", "defaults")
+        native = site / "downloads/sample"
+        write(native / "sample-macos-arm64.zip", "mac")
+        self.invoke(TOOL, "stage", "defaults", site, ok=False)
+        self.invoke(TOOL, "stage", "defaults", site, "--target", "macos-arm64")
+        record = json.loads((target / "release.json").read_text())
+        self.assertEqual(list(record["sha256"]), ["sample-macos-arm64.zip"])
+        write(native / "sample-linux-amd64.deb", "linux")
+        self.invoke(TOOL, "stage", "defaults", site)
+        record = json.loads((target / "release.json").read_text())
+        self.assertEqual(record["downloads"], ["https://example.org/downloads/sample/" + name
+                         for name in ("sample-macos-arm64.zip", "sample-linux-amd64.deb")])
+        self.assertFalse((target / "serve.py").exists())
 
         write(site / "CNAME", "other.example.org")
         self.invoke(TOOL, "stage", "v2.1", site, ok=False)

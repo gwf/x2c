@@ -29,12 +29,12 @@ def capture(*args):
 
 def metadata(directory, version=None):
     app = json.loads((directory / "app-release.json").read_text(encoding="utf-8"))
-    if "slug" in app and (not isinstance(app["slug"], str) or
-                          not re.fullmatch(r"[a-z0-9][a-z0-9.+-]*", app["slug"])):
-        raise ValueError("slug must be a Debian package name")
     if not isinstance(app["id"], str) or not re.fullmatch(
             r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", app["id"]):
         raise ValueError("id must be a reverse-domain application identifier")
+    app.setdefault("slug", app["id"].rsplit(".", 1)[1].lower())
+    if not isinstance(app["slug"], str) or not re.fullmatch(r"[a-z0-9][a-z0-9.+-]*", app["slug"]):
+        raise ValueError("slug must be a Debian package name")
     if "support" in app:
         if not isinstance(app["support"], str):
             raise ValueError("support must be an HTTPS support page")
@@ -49,6 +49,10 @@ def metadata(directory, version=None):
             raise ValueError(f"{key} must be a string")
     if "author" in app and not isinstance(app["author"], str):
         raise ValueError("author must be a string")
+    # Git expands the marker in exported trees, which have no repository.
+    marker = directory / ".git-archive-id"
+    if "commit" not in app and marker.is_file():
+        app["commit"] = marker.read_text(encoding="ascii").strip()
     if "commit" in app:
         if app["commit"] == "$Format:%H$":
             app["commit"] = capture("git", "-C", directory, "rev-parse", "--verify", "HEAD")
@@ -188,8 +192,28 @@ def desktop_launcher(app, root):
                        encoding="utf-8")
 
 
+# Ubuntu 24.04 desktop apps using x2cui and app_native, including the updater.
+NATIVE_DEPENDENCIES = ("curl", "pkexec", "libc6 (>= 2.39)", "libglib2.0-0t64",
+                       "libgtk-3-0t64", "libx11-6", "libgl1", "zenity", "xdg-utils")
+
+
 def deb(app, args, output):
     linux = app["linux"]
+    dependencies = list(NATIVE_DEPENDENCIES) if args.native_app else []
+    extra = linux.get("dependencies", [])
+    if not isinstance(extra, list) or not all(isinstance(item, str) for item in extra):
+        raise ValueError("linux.dependencies must be an array of strings")
+    dependencies.extend(extra)
+    description = app.get("description", "")
+    if not isinstance(description, str):
+        raise ValueError("description must be a string")
+    if "summary" in app:
+        summary = app["summary"]
+        if not isinstance(summary, str) or not summary.strip() or summary.splitlines() != [summary]:
+            raise ValueError("summary must be a single nonempty line")
+        description = summary + "\n" + description
+    if not description.strip():
+        raise ValueError("deb requires a summary or description")
     slug = app["slug"]
     if len(slug) < 2:
         raise ValueError("Debian package slug must have at least two characters")
@@ -207,9 +231,9 @@ def deb(app, args, output):
         fields = {
             "Package": slug, "Version": app["version"], "Section": linux["section"],
             "Priority": "optional", "Architecture": capture("dpkg", "--print-architecture"),
-            "Maintainer": linux["maintainer"], "Depends": ", ".join(linux.get("dependencies", [])),
+            "Maintainer": linux["maintainer"], "Depends": ", ".join(dict.fromkeys(dependencies)),
             "Homepage": app["homepage"],
-            "Description": "\n ".join(line.strip() or "." for line in app["description"].splitlines()),
+            "Description": "\n ".join(line.strip() or "." for line in description.splitlines()),
         }
         if "commit" in app:
             fields["X-X2C-Release-Commit"] = app["commit"]
@@ -298,12 +322,15 @@ def public_files(app, archive_path, public):
             name = relative(item.filename).relative_to(prefix)
             if name.parts[0] == "licenses":
                 notices.extend([name.as_posix(), archive.read(item).decode("utf-8"), ""])
-            elif name.name not in excluded:
+            elif name != Path("serve.py") and name.name not in excluded:
                 target = public / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 with archive.open(item) as source, target.open("wb") as dest:
                     shutil.copyfileobj(source, dest)
     (public / "notices.txt").write_text("\n".join(notices), encoding="utf-8")
+
+
+TARGETS = {"macos-arm64": "zip", "linux-amd64": "deb"}
 
 
 def stage(args):
@@ -337,7 +364,11 @@ def stage(args):
         target, download_dir = site / "apps" / slug, site / "downloads" / slug
         if target.resolve() != target or download_dir.resolve() != download_dir:
             raise ValueError("the site's application and download directories cannot be symlinks")
-        packages = app["downloads"]
+        if args.target or "downloads" not in app:
+            targets = dict.fromkeys(args.target) if args.target else TARGETS
+            packages = [f"{slug}-{target}.{TARGETS[target]}" for target in targets]
+        else:
+            packages = app["downloads"]
         for name in packages:
             if relative(name).name != name:
                 raise ValueError(f"expected a download filename: {name}")
@@ -392,6 +423,9 @@ def main():
         if command == "identity":
             sub.add_argument("--x2cui", type=Path, nargs=2, metavar=("COMPILER", "BUNDLE.json"),
                              help="include the versions of the compiler and GUI libraries used")
+        if command == "deb":
+            sub.add_argument("--native-app", action="store_true",
+                             help="include Ubuntu 24.04 dependencies for app_native")
         if command == "symbols":
             sub.add_argument("files", type=Path, nargs="+")
         if command == "web-zip":
@@ -400,6 +434,8 @@ def main():
     sub.add_argument("tag")
     sub.add_argument("site_root", type=Path)
     sub.add_argument("--downloads", type=Path)
+    sub.add_argument("--target", choices=TARGETS, action="append",
+                     help="stage a standard native download (repeat for multiple targets)")
     args = parser.parse_args()
     if args.command == "stage":
         if args.version is not None:

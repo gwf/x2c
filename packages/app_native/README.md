@@ -4,8 +4,10 @@ Build and install the native bundles for x2cui, app_update, file_store,
 app_crash and app_native in that order from the same x2c checkout.
 Generate the application's header with `x2c-app-package identity --x2cui`
 using its compiler and installed x2cui BUNDLE.json. The application supplies
-the name, id, slug, version, build, author, homepage, commit and HTTPS
-support page. The packager adds the compiler and toolkit versions.
+the name, id, version, author, homepage and HTTPS support page.
+The [packager](../../tools/app-package/README.md) derives the slug and build
+by default, reads the Git revision from the checkout or export marker,
+and adds the compiler and toolkit versions.
 
 ```x2c
 import "x2cui" with App, Ui;
