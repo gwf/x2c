@@ -85,7 +85,15 @@ const graphics = [...cbnPrograms, ...uiPrograms];
         await start({
           locateFile:asset,
           canvas, arguments:JSON.parse(canvas.dataset.programs).concat(drafts()), ide:compiler(),
-          onRuntimeInitialized() { notice.hidden = true; }
+          onRuntimeInitialized() {
+            // SDL can miss CSS sizing at startup. Observe the shared parent
+            // because the canvas itself can retain a fixed inline size.
+            new ResizeObserver(([{contentRect}]) => {
+              const w = Math.round(contentRect.width), h = Math.round(contentRect.height);
+              if (w && h) this._ide_resize(w, h);
+            }).observe(canvas.parentElement);
+            notice.hidden = true;
+          }
         });
       } catch (error) {
         notice.hidden = false;
