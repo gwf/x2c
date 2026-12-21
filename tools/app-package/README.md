@@ -8,7 +8,6 @@ release settings. The following example describes a GUI application.
 ```json
 {
   "id": "org.example.editor",
-  "slug": "editor",
   "name": "Editor",
   "version": "1.2.0",
   "build": "7",
@@ -16,22 +15,21 @@ release settings. The following example describes a GUI application.
   "support": "https://example.org/apps/editor/support/",
   "homepage": "https://example.org/apps/editor/",
   "icon": "art/icon.png",
-  "description": "Plain text editor\nEdit plain text documents.",
+  "summary": "Plain text editor",
+  "description": "Edit plain text documents.",
   "linux": {
     "section": "editors",
     "categories": ["Office", "TextEditor"],
-    "dependencies": ["libc6", "libgl1"],
     "maintainer": "Application maintainer <maintainer@example.org>",
     "comment": "Edit plain text",
     "mime_types": ["text/plain"]
-  },
-  "web_exclude": ["serve.py"],
-  "downloads": ["editor-macos-arm64.zip", "editor-linux-amd64.deb"]
+  }
 }
 ```
 
-Use a stable reverse-domain identifier. Packaging adds a lowercase slug
-for artifact names. Identity generation alone needs only `id`, `name`,
+Use a stable reverse-domain identifier. The artifact slug defaults to the last
+component of the ID in lowercase. Set `slug` to override it.
+Identity generation alone needs only `id`, `name`,
 `version`, and `homepage`.
 Write the version and optional build number as strings. The build number
 defaults to the version. The optional icon is a square PNG. Supply a
@@ -50,7 +48,7 @@ x2c-app-package identity-js builds/web/app-identity.js
 x2c-app-package info-plist builds/Info.plist
 x2c-app-package mac-bundle builds/editor builds/licenses builds/Editor.app
 x2c-app-package mac-zip builds/Editor.app builds/dist/editor-macos-arm64.zip
-x2c-app-package deb builds/editor builds/licenses builds/dist/editor-linux-amd64.deb
+x2c-app-package deb --native-app builds/editor builds/licenses builds/dist/editor-linux-amd64.deb
 x2c-app-package web-zip builds/web builds/licenses builds/dist/editor-web.zip
 ```
 
@@ -80,8 +78,13 @@ directory. For Debian packaging, run on the target architecture with GNU
 `strip`, `dpkg`, and `dpkg-deb`. Set Linux desktop categories to install a graphical launcher. A CLI or server
 can supply just the Debian section, maintainer and any runtime dependencies.
 Its package installs the executable and notices. Supplying MIME types enables the launcher's
-single-file argument. The first description line is the Debian summary.
-Subsequent lines form its extended description.
+single-file argument. Set `summary` to a single line and put the
+longer text in `description`. Without `summary`, the first line of
+`description` supplies the Debian summary as before.
+
+Use `deb --native-app` for the standard Ubuntu 24.04 x2cui desktop
+application with app_native and its updater. Add extra requirements in
+`linux.dependencies`. Without the flag, that list specifies all dependencies.
 
 The application supplies a directory of its dependency notices to all three
 packagers. For a web archive, the tool also collects the Emscripten notices
@@ -331,13 +334,19 @@ x2c-app-package stage v1.2.0 /path/to/site --downloads /path/to/tested-native-pa
 The tool extracts the tag into a temporary directory and runs the tagged
 Makefile with the tagged version. It mirrors the public archive contents
 into `apps/<slug>/`. This requires `rsync` on the host and removes stale files
-in that directory. The app's
-`web_exclude` list names basenames to omit. License files become one
+in that directory. The local launcher `serve.py` stays in the ZIP and is
+omitted from the public root. The app's `web_exclude` list names basenames to omit. License files become one
 `notices.txt`. The generated `release.json` records the identity, Git tag,
 full commit ID, and absolute native download URLs. These URLs refer to
 `/downloads/<slug>/<filename>` on the homepage host.
 
-The supplied directory must contain every file listed in `downloads`. If
+By default, stage requires `<slug>-macos-arm64.zip` and
+`<slug>-linux-amd64.deb`. Use a manifest `downloads` list for custom names
+or an empty list for a web-only release. Explicit `--target macos-arm64`
+and `--target linux-amd64` options select the standard filenames for just
+those targets and take precedence over the list.
+
+The supplied directory must contain every selected file. If
 you omit `--downloads`, the tool checks for those files in the site's existing
 `downloads/<slug>/` directory. Review the changes to both directories before
 publishing the site. If the tagged build produces
@@ -345,8 +354,11 @@ publishing the site. If the tagged build produces
 `builds/private/<commit>/` in the calling app checkout. Staging runs locally
 and performs no Git writes.
 
-For a native app with a user-initiated updater, add `"commit": "$Format:%H$"` to
-`app-release.json` and `app-release.json export-subst` to `.gitattributes`.
+For native updates, track a file named `.git-archive-id` containing
+`$Format:%H$` and add `.git-archive-id export-subst` to `.gitattributes`.
+In a checkout the packager reads HEAD. Git records the exact revision
+in the marker when exporting an archive. An explicit manifest `commit`
+still takes precedence, including the original Git substitution form.
 The identity header then supplies `APP_COMMIT` as well as `APP_SLUG`.
 Build native downloads from the release tag or its `git archive` export.
 The release record's `sha256` object maps each native filename to its SHA-256
