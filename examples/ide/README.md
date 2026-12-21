@@ -101,10 +101,10 @@ the ordinary **Install** button. Graphical programs write text to the build log.
 
 ## Develop offline
 
-Open the installed IDE online. Select Offline in the sidebar or Offline
-tools in the filename menu. Press Prepare offline and wait for Ready offline
-in that same window. Safari and a Home Screen installation can have different
-storage. Allow about 50 MB for the tools plus space for your programs.
+Open the installed IDE online. The editor, compiler and examples download
+automatically on first launch (about 50 MB). Wait for **Ready offline** in
+that window. Safari and a Home Screen installation can have different
+storage. The IDE only runs a program when you ask it to.
 
 Select New app, tap the App name field and type or paste a name such as
 `pocket`. Press Create or use the keyboard's Done key. Use
@@ -113,8 +113,10 @@ editable counter. The IDE autosaves named drafts on this device. Open
 My apps in the sidebar to edit them. Run last build in the filename menu
 opens the last successful build even if the draft has an error.
 
-Reopen Offline tools to check for missing files or updates. Close all IDE
-windows to activate a verified update. Clearing or losing browser storage
+The IDE checks for updates when you open it online. Use **Offline** in
+the sidebar or **Offline tools** in the filename menu to check again or
+restore missing files. When you see **Update ready**, close all IDE
+windows and reopen the IDE. Clearing or losing browser storage
 can remove the tools, drafts and builds.
 
 ## Install from the Home Screen IDE

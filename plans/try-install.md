@@ -58,7 +58,7 @@ The player then had no visible path to Add to Home Screen.
 ### Pass 2. Develop offline
 
 - Inventory editor, compiler, linker, SDK, source and runtime requests.
-  Let users prepare the installed IDE online. Verify the full cache before
+  Prepare offline access automatically on first launch. Verify the full cache before
   showing readiness. Handle incomplete downloads and storage loss.
 - Keep source and compiled builds locally. Support named programs and a
   local launcher. Evaluate importing saved builds into a prepared player
@@ -97,7 +97,7 @@ observed failure but does not establish its cause on iOS.
 
 #### Previous file-based test (internal only)
 
-1. Prepare Offline tools in the installed IDE while online. Disconnect
+1. Open the installed IDE online. Wait for Ready offline. Disconnect
    and create a named app. Change the greeting, run it and note the build
    number in Install. Save the build to On My iPhone.
 2. Keep working offline in My apps, or reconnect and open the setup link

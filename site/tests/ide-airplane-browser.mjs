@@ -28,10 +28,7 @@ try {
   await editor.goto(new URL("try/", root).href);
   await editor.locator("#notice").waitFor({state:"hidden"});
   await editor.waitForTimeout(900);
-  await tap(130,18);
-  await tap(170,92);
-  await editor.click("#prepare");
-  await editor.locator("#offline-tools").getByText(/Ready offline/).waitFor({timeout:120000});
+  await editor.locator("#offline").filter({hasText:"Ready offline"}).waitFor({state:"attached",timeout:120000});
   await ide.setOffline(true);
   await safari.setOffline(true);
   await editor.reload();
