@@ -22294,7 +22294,7 @@ __attribute__((noinline, cold)) static void __24672(void){
   __19330 = cons(__1021, __19329);
   __19331 = String_new("src/cache.x");
   __19332 = String_var(__19331);
-  __19333 = String_new("ecb6abbf");
+  __19333 = String_new("e9dd81ed");
   __19334 = String_var(__19333);
   __19335 = String_new("cwd:./logger.x");
   __19336 = String_var(__19335);
@@ -24302,7 +24302,7 @@ __attribute__((noinline, cold)) static void __24676(void){
   __21326 = List_var(__21325);
   __21327 = String_new("src/initializers/conversion.x");
   __21328 = String_var(__21327);
-  __21329 = String_new("1551e3ac");
+  __21329 = String_new("bd067fe8");
   __21330 = String_var(__21329);
   __21331 = cons(__21330, NULL);
   __21332 = cons(__21328, __21331);
@@ -24325,7 +24325,7 @@ __attribute__((noinline, cold)) static void __24676(void){
   __21349 = List_var(__21348);
   __21350 = String_new("src/initializers/subobjects.x");
   __21351 = String_var(__21350);
-  __21352 = String_new("d70943bf");
+  __21352 = String_new("9b2d4359");
   __21353 = String_var(__21352);
   __21354 = cons(__21353, NULL);
   __21355 = cons(__21351, __21354);
