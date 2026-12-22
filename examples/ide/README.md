@@ -307,6 +307,21 @@ the app. Stopping sharing leaves the running build in place. Use the
 ordinary IDE Run command for a build without instrumentation, for
 installation or to refresh the local last successful build.
 
+### Repeat the two-session trial
+
+Start with an empty dedicated profile and a closed browser. Give each
+agent only the setup instruction above and its own request. Keep the
+profile and IDE URL fixed. Do not pass the app name to the second agent.
+
+1. Ask a fresh agent to build a compound interest calculator with an
+   interactive savings chart. Grant **Allow and remember** once. Verify
+   the calculated balance and chart after changing the interest rate.
+2. Close the debugging browser and MCP client. Start a fresh agent.
+   Ask it to open the compound interest calculator and compare two
+   investment strategies. Check that it finds the saved source without
+   another IDE grant, preserves the original calculation and tests both
+   series. A second draft or a second grant fails the trial.
+
 ### Optional browser trial
 
 Use an existing Playwright, Chromium, MCP JavaScript SDK and Chrome
@@ -388,7 +403,7 @@ dispatch only. Check the resulting screen or text before claiming success.
 
 ### Inspect and change live parameters
 
-Choose **Collaborate** and call `build_and_run` on the current draft.
+With agent editing enabled, call `build_and_run` on the current draft.
 Pass the current file and revision to `inspect_parameters`. The result
 contains the build attempt, frame number and visible inspector rows from
 the last completed frame. Hidden controls are absent. Each row carries
