@@ -153,7 +153,7 @@ const topics = {
   text: 'ui.heading("Title", 2); ui.text(%"Total $n", size: 20); ui.text("Hint", size: 12, color: text_muted);',
   input: 'Import TextField too. Before loop: TextField field = TextField.new(96); Inside: int flags = ui.input("name", field, placeholder: "Name", width: fill); if (flags & CUI_SUBMITTED) name = field.take(); field.text() reads without clearing. Use field.empty() or field.text().len() == 0 before take().',
   selection: 'Keep bool done = false; int mode = 0; outside loop. ui.checkbox("Done", done); ui.segmented("mode", %("All" "Open"), mode); Pass writable variables directly.',
-  testing: 'Check outputCurrent before inspecting a run. inspect_ui lists live nodes. Filter with find_component, read_component by id, interact only via advertised actions. Verify by rereading state. Use inspect_parameters and set_parameter for inspector fields. Use app_screenshot for other visuals. drag_app takes screenshot pixel coordinates. Verify the effect separately. Output size depends on the pane.'
+  testing: 'Check outputCurrent before inspecting a run. inspect_ui lists live nodes. Filter with find_component, read_component by id, interact only via advertised actions. Verify by rereading state. Use inspect_parameters and set_parameter for inspector fields. Use app_screenshot for other visuals. Use set_value for money and text. Move focus off money drafts first. Use focus on a visible text field before press_key. submit sends CUI_SUBMITTED to an input. scroll_to moves a named scroll area to an absolute Y in points. drag_app takes screenshot pixel coordinates and focuses the canvas for press_key. Verify the effect separately. Output size depends on the pane.'
 };
 function lookup({query}) {
   const key=query.trim().toLowerCase().replace(/^ui[.]/,"").replace(/[(].*$/,"");
@@ -183,7 +183,7 @@ function lookup({query}) {
 const actions = {
   workspace_status:"Checking workspace", read_source:"Reading source", diagnostics:"Checking diagnostics",
   read_output:"Reading output", apply_edit:"Editing", build_and_run:"Building",
-  inspect_app:"Inspecting app", app_screenshot:"Taking screenshot", press_button:"Pressing button",
+  inspect_app:"Inspecting app", app_screenshot:"Taking screenshot", press_button:"Pressing button", press_key:"Sending key",
   drag_app:"Moving pointer", inspect_parameters:"Reading parameters", set_parameter:"Setting parameter",
   inspect_ui:"Inspecting controls", find_component:"Finding controls", read_component:"Reading control",
   interact:"Testing control", list_apps:"Listing apps", create_app:"Creating app", open_app:"Opening app",
@@ -299,20 +299,23 @@ export function offerTools(module, button) {
     ["build_and_run", "Start selected revision. Set wait:true to return status and problems after build and launch (not program exit). Default wait limit 30s. On timedOut poll workspace_status, do not rebuild.", {...target,wait:{type:"boolean"},timeoutMs:{type:"integer",minimum:1,maximum:45000}}],
     ["inspect_app", "List observed buttons and text in the running graphical example.", target],
     ["app_screenshot", "Capture the running app canvas as a base64 PNG.", target],
-    ["press_button", "Click one uniquely labelled, enabled button in the running app. Inspect again to verify.", {...target,label:text}],
-    ["drag_app", "Drag within the running canvas. Coordinates are app_screenshot pixels. Equal endpoints click. Inspect to verify.", {...target,...Object.fromEntries(["x","y","toX","toY"].map(k=>[k,{type:"number"}]))}],
+    ["press_button", "Activate one unique enabled button by label or icon tooltip, including offscreen buttons in the UI snapshot. Inspect again to verify.", {...target,label:text}],
+    ["drag_app", "Drag within the running canvas. Coordinates are app_screenshot pixels. Equal endpoints click. Focuses the app for press_key. Inspect to verify.", {...target,...Object.fromEntries(["x","y","toX","toY"].map(k=>[k,{type:"number"}]))}],
     ["inspect_parameters", "Read visible inspector IDs, field keys, display labels, values, types, bounds, choice labels and disabled state.", target],
     ["set_parameter", "Change one visible field by exact inspector ID and field from inspect_parameters. Use the struct member name, even if its label changes. Supply a number, boolean, zero-based choice index or #RRGGBBAA. Returns observed value.", {...target,inspector:text,field:text,value:{type:["number","boolean","string"]}}],
     ["inspect_ui", "Current rendered UI as flat nodes with parent IDs, roles and actions. Chart data previews contain up to 16 series and 64 samples per series or 64 items. Check data.truncated. Optional id limits to a subtree.", {...target,id:text}],
     ["find_component", "Filter current UI by optional role, query (label or ID substring), action or disabled status.", {...target,role:text,query:text,action:text,disabled:{type:"boolean"}}],
     ["read_component", "Read one live node and immediate children by exact ID.", {...target,id:text}],
-    ["interact", "Invoke an advertised action on a unique current ID. press needs no value. set_value accepts typed string, boolean, number, zero-based choice/page index or #RRGGBBAA. For selection use sorted unique zero-based indices, exclusive requires one. range [low,high], vector numeric array, time [hour,minute] on minuteStep, date YYYY-MM-DD, dates ordered pair. select takes [anchor,cursor] UTF-8 byte offsets. replace_selection takes text. Tree branch set_value expands (true) or collapses. press activates leaves or rows. tree_row set_selected takes boolean. Grid set_value moves cursor to row index, grid_column sorts (true descending), grid_row selects, grid_edit commits text. Reread after moving or sorting. Chart activate takes a zero-based mark index below markCount. Heatmap uses row-major order. Sankey links follow nodes. Waveform set_value seeks 0..1. Time histogram takes [start,end] Unix seconds. For editor records use zero-based indices. edit [index,x,y,mode?,inDx?,inDy?,outDx?,outDy?] for keys (smooth/free/linear/step, four handles together for free), [index,x,#RRGGBBAA] for stops, [index,time] for events. insert omits index. remove and set_selected take index. Timeline press requests playback, set_value seeks seconds, set_range [start,end]. Track flags take booleans. Timeline key/clip set_selected [index,1 or 0]. move_clip [index,start], trim_clip [index,start,end]. Node set_value [x,y], node_editor and canvas_controls set_value [panX,panY,zoom] within minZoom..maxZoom. On editor connect [outputPinId,inputPinId] to a free compatible input on another node, disconnect linkId, delete_node unlinked nodeId. Canvas click_at [x,y] in local points inside width and height. Menus use open, menu_item press selects and closes. Use app triggers to show popovers, dialogs and sheets. dismiss closes an advertised layer. confirm_popover has explicit confirm and cancel. confirm_button confirm sends ONE real click. The first arms, the second confirms before timeout. Check for effects after each click. Never retry blindly. These actions take no value. Read title, description and danger before confirming. Inspect effects afterward.", {...target,id:text,action:{type:"string",enum:["press","set_value","select","replace_selection","set_selected","activate","edit","insert","remove","set_range","set_muted","set_locked","set_collapsed","move_clip","trim_clip","connect","disconnect","delete_node","click_at","open","dismiss","confirm","cancel"]},value:{type:["number","boolean","string","array"],items:{type:["number","string"]}}}],
+    ["interact", "Invoke an advertised action on a unique current ID. press, focus and submit need no value. focus clicks the visible text field for press_key. For single-line input or search use set_value then submit to send CUI_SUBMITTED. money_input accepts nonnegative currency units at the indicated decimals. Move focus away first to finish any money draft. scroll_to takes absolute Y in points on named scroll areas, clamped by the app. set_value accepts typed string, boolean, number, zero-based choice/page index or #RRGGBBAA. For selection use sorted unique zero-based indices, exclusive requires one. range [low,high], vector numeric array, time [hour,minute] on minuteStep, date YYYY-MM-DD, dates ordered pair. select takes [anchor,cursor] UTF-8 byte offsets. replace_selection takes text. Tree branch set_value expands (true) or collapses. press activates leaves or rows. tree_row set_selected takes boolean. Grid set_value moves cursor to row index, grid_column sorts (true descending), grid_row selects, grid_edit commits text. Reread after moving or sorting. Chart activate takes a zero-based mark index below markCount. Heatmap uses row-major order. Sankey links follow nodes. Waveform set_value seeks 0..1. Time histogram takes [start,end] Unix seconds. For editor records use zero-based indices. edit [index,x,y,mode?,inDx?,inDy?,outDx?,outDy?] for keys (smooth/free/linear/step, four handles together for free), [index,x,#RRGGBBAA] for stops, [index,time] for events. insert omits index. remove and set_selected take index. Timeline press requests playback, set_value seeks seconds, set_range [start,end]. Track flags take booleans. Timeline key/clip set_selected [index,1 or 0]. move_clip [index,start], trim_clip [index,start,end]. Node set_value [x,y], node_editor and canvas_controls set_value [panX,panY,zoom] within minZoom..maxZoom. On editor connect [outputPinId,inputPinId] to a free compatible input on another node, disconnect linkId, delete_node unlinked nodeId. Canvas click_at [x,y] in local points inside width and height. Menus use open, menu_item press selects and closes. Use app triggers to show popovers, dialogs and sheets. dismiss closes an advertised layer. confirm_popover has explicit confirm and cancel. confirm_button confirm sends ONE real click. The first arms, the second confirms before timeout. Check for effects after each click. Never retry blindly. These actions take no value. Read title, description and danger before confirming. Inspect effects afterward.", {...target,id:text,action:{type:"string",enum:["press","focus","submit","scroll_to","set_value","select","replace_selection","set_selected","activate","edit","insert","remove","set_range","set_muted","set_locked","set_collapsed","move_clip","trim_clip","connect","disconnect","delete_node","click_at","open","dismiss","confirm","cancel"]},value:{type:["number","boolean","string","array"],items:{type:["number","string"]}}}],
     ["list_apps", "List local My apps in this tab. Pass the name without local/ or .x to open_app."],
     ["create_app", "Create and select a new graphical My apps draft. Name: letter then letters, digits or underscores, up to 32 characters. Never replaces an app. Supply current file and revision from workspace_status.", {...target,name:text}],
     ["open_app", "Select a My apps draft by name without extension. Supply current file and revision from workspace_status. Switching stops the running app.", {...target,name:text}]
   ];
   tools.push(["report_activity", "Tell the user what you are doing between calls. Send a short plain-text update before extended work, when waiting and when finished. No secrets or source.",
     {text:{type:"string",minLength:1,maxLength:120},state:{type:"string",enum:["working","waiting","done","failed"]}}]);
+  const keys={Enter:13,Tab:9,Escape:27,Backspace:8,ArrowLeft:37,ArrowUp:38,ArrowRight:39,ArrowDown:40};
+  tools.push(["press_key","Send a navigation or editing key to the focused app canvas after interact focus or drag_app. Verify effects with inspect_ui. For direct input submission use interact submit.",
+    {...target,key:{type:"string",enum:Object.keys(keys)}}]);
   const preference = "x2c:ide:collaboration";
   function remembered() {
     try { return localStorage.getItem(preference)==="allow"; }
@@ -458,20 +461,27 @@ export function offerTools(module, button) {
         const win = guest.contentWindow;
         const canvas = win.document.querySelector("canvas");
         if (!win.inspectApp) return {error:"Use build_and_run to enable inspection."};
-        if (!canvas?.clientWidth || guest.style.visibility === "hidden")
-          return {error:"App not visible or not ready"};
-        if (index>=12) {
+        if (guest.style.visibility==="hidden") return {error:"Show the app pane first"};
+        if (!canvas?.clientWidth || !canvas.clientHeight) return {error:"App canvas has no layout yet"};
+        const active = () => !signal.aborted && guest.isConnected && module.ide.activeGuest() === guest;
+        if (index===8 || (index>=12 && index<=15)) {
           const ui = win.inspectUI?.();
           if (!ui) return {error:"No current UI snapshot. Build and run first."};
           const {nodes,frame}=ui;
           const info={attempt:state.attempt,frame};
+          if (index===8) {
+            const buttons=nodes.filter(n=>["button","icon_button"].includes(n.role) && n.label && n.label===args.label);
+            if (buttons.length!==1) return {error:"Expected one button by label or tooltip. Use find_component."};
+            args={id:buttons[0].id,action:"press"};
+          }
           const {id,role,action,query,disabled}=args;
           if (index===13) return {...info,nodes:nodes.filter(n=>
             (!role || n.role===role) && (!query || (n.label+' '+n.id).toLowerCase().includes(query.toLowerCase())) &&
             (!action || n.actions.includes(action)) && (disabled===undefined || !!n.disabled===disabled))};
           if (index===12 && !id) return {...info,nodes};
           const matches=nodes.filter(n=>n.id===id);
-          if (matches.length!==1) return {error:"Expected one current component"};
+          if (!matches.length) return {error:"Component missing. Inspect again."};
+          if (matches.length>1) return {error:"Component ID is ambiguous"};
           if (index===12) {
             const ids=new Set([id]);
             return {...info,nodes:nodes.filter(n=>{
@@ -480,83 +490,71 @@ export function offerTools(module, button) {
             })};
           }
           if (index===14) return {...info,node:matches[0],children:nodes.filter(n=>n.parent===id)};
-          const active = () => !signal.aborted && guest.isConnected && module.ide.activeGuest() === guest;
           const result=await win.interactUI(args,active);
           if (!active()) throw Error("App or session changed during action");
-          return {attempt:state.attempt,...result};
+          return {attempt:state.attempt,...result,...(index===8 && result.delivered && {dispatched:matches[0].label})};
         }
         if (index === 10 || index === 11) {
           const fields = win.inspectParameters?.();
           if (!fields) return {error:"No parameter snapshot. Rebuild the app."};
           if (index === 10) return {attempt:state.attempt,...fields};
-          const active = () => !signal.aborted && guest.isConnected && module.ide.activeGuest() === guest;
           const result = await win.setParameter(args,active);
           if (!active()) throw Error("App or session changed during edit");
           return {attempt:state.attempt,...result};
         }
-        const snapshot = win.inspectApp();
-        if (index === 6) return {attempt:state.attempt,...snapshot};
+        if (index === 6) return {attempt:state.attempt,...win.inspectApp()};
         if (index === 7) return {attempt:state.attempt,width:canvas.width,height:canvas.height,
           png:canvas.toDataURL("image/png").split(",")[1]};
-        if (index === 9) {
-          const {x,y,toX,toY} = args;
-          const inside = (v,max) => Number.isFinite(v) && v >= 0 && v < max;
-          if (![x,toX].every(v => inside(v,canvas.width)) || ![y,toY].every(v => inside(v,canvas.height)))
-            return {error:"Point outside app"};
-          const send = (type,t,buttons) => canvas.dispatchEvent(new win.MouseEvent(type,{
+        // Wait for a completed guest frame even if the pointer did not
+        // move. Idle apps can be blocked in SDL_WaitEvent.
+        const deadline=performance.now()+3000;
+        async function advance(frame) {
+          win.wakeUI();
+          do {
+            await new Promise(resolve=>setTimeout(resolve,8));
+            if (!active()) throw Error("App or session changed during input");
+            if (performance.now()>deadline) throw Error("Input unconfirmed. Inspect before retrying.");
+          } while (win.inspectUI()?.frame===frame);
+        }
+        const frame=()=>win.inspectUI()?.frame;
+        if (frame()===undefined) return {error:"Wait for the first app frame"};
+        if (index===20) {
+          const {key}=args;
+          if (!Object.hasOwn(keys,key)) return {error:"Unsupported key"};
+          if (document.activeElement!==guest || win.document.activeElement!==canvas)
+            return {error:"Focus the app with interact focus or drag_app first"};
+          const start=frame();
+          for (const type of ["keydown","keyup"])
+            canvas.dispatchEvent(new win.KeyboardEvent(type,{view:win,bubbles:true,cancelable:true,
+              key,code:key,keyCode:keys[key],which:keys[key]}));
+          await advance(start);
+          return {dispatched:key,attempt:state.attempt,frame:frame()};
+        }
+        const {x,y,toX,toY} = args;
+        const inside = (v,max) => Number.isFinite(v) && v >= 0 && v < max;
+        if (![x,toX].every(v => inside(v,canvas.width)) || ![y,toY].every(v => inside(v,canvas.height)))
+          return {error:"Point outside app"};
+        const send = (type,t,buttons) => {
+          const start=frame(), rect=canvas.getBoundingClientRect();
+          canvas.dispatchEvent(new win.MouseEvent(type,{
             view:win,bubbles:true,cancelable:true,buttons,button:0,
-            clientX:(x+(toX-x)*t)*canvas.clientWidth/canvas.width,
-            clientY:(y+(toY-y)*t)*canvas.clientHeight/canvas.height
+            clientX:rect.left+(x+(toX-x)*t)*rect.width/canvas.width,
+            clientY:rect.top+(y+(toY-y)*t)*rect.height/canvas.height
           }));
-          const deadline = performance.now()+3000;
-          async function advance() {
-            const frame = win.inspectApp().frame;
-            do {
-              await new Promise(resolve => setTimeout(resolve,8));
-              if (signal.aborted || module.ide.activeGuest() !== guest || !guest.isConnected)
-                throw Error("App or session changed during drag");
-              if (performance.now() > deadline) throw Error("Drag unconfirmed");
-            } while (win.inspectApp().frame === frame);
+          return start;
+        };
+        canvas.focus({preventScroll:true});
+        await advance(send("mousemove",0,0));
+        let t=0, released;
+        try {
+          await advance(send("mousedown",0,1));
+          if (x!==toX || y!==toY) for (let i=1;i<=5;i++) {
+            t=i/5;
+            await advance(send("mousemove",t,1));
           }
-          send("mousemove",0,0);
-          await advance();
-          send("mousedown",0,1);
-          let t = 0;
-          try {
-            await advance();
-            for (let i=1;i<=5;i++) {
-              t = i/5;
-              send("mousemove",t,1);
-              await advance();
-            }
-          } finally { send("mouseup",t,0); }
-          await advance();
-          return {dispatched:true,attempt:state.attempt};
-        }
-        const matches = snapshot.items.filter(item => item.role === "button" && item.label === args.label);
-        if (matches.length !== 1 || matches[0].disabled) return {error:"Expected one enabled button"};
-        const {x,y,width,height} = matches[0];
-        const clientX = x + width/2, clientY = y + height/2;
-        if (!(width > 0 && height > 0 && clientX >= 0 && clientX < canvas.clientWidth &&
-              clientY >= 0 && clientY < canvas.clientHeight)) return {error:"Button out of view"};
-        const send = (type, buttons) => canvas.dispatchEvent(new win.MouseEvent(type,
-          {view:win, bubbles:true, cancelable:true, clientX, clientY, buttons, button:0}));
-        send("mousemove",0);
-        send("mousedown",1);
-        send("mouseup",0);
-        const deadline = performance.now() + 2000;
-        while (performance.now() < deadline) {
-          await new Promise(resolve => setTimeout(resolve, 8));
-          if (signal.aborted || module.ide.activeGuest() !== guest || !guest.isConnected)
-            return {error:"App or session changed during press"};
-          const current = win.inspectApp();
-          if (current.pressedFrame > snapshot.frame && current.frame > current.pressedFrame) {
-            if (current.pressedLabel !== args.label) return {error:"Different button activated"};
-            return {dispatched:args.label,attempt:state.attempt,pressedFrame:current.pressedFrame,
-              frame:current.frame};
-          }
-        }
-        return {error:"Press unconfirmed. Inspect the app before retrying."};
+        } finally { released=send("mouseup",t,0); }
+        await advance(released);
+        return {dispatched:true,attempt:state.attempt,frame:frame()};
       }
       if (index === 5) {
         const timeout=args.timeoutMs ?? 30000;

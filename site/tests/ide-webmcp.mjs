@@ -1,6 +1,6 @@
 // Optional end-to-end test. Use a disposable browser profile on loopback.
-// Replace only the fixture catalog in the response. All test operations
-// after granting access use the IDE's registered WebMCP tools.
+// Replace only the fixture catalog in the response. Use WebMCP for app
+// operations. The input test also verifies browser focus and human typing.
 import assert from 'node:assert/strict';
 import {readFileSync, mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -10,6 +10,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {escape, unescape} from 'html-escaper';
 import {checkComponents} from './ide-components.mjs';
 import {checkParameterFields} from './ide-parameter-fields.mjs';
+import {checkInput} from './ide-input.mjs';
 import {sceneSource,checkScenes} from './ide-scenes.mjs';
 
 const require=createRequire(import.meta.url);
@@ -82,7 +83,7 @@ try {
   assert(!(await list()).includes('read_source'));
   const ro=await grant('read-only');
   assert.equal(ro.match(/readOnly":true/g)?.length,10);
-  assert(!/apply_edit|build_and_run|inspect_app|list_apps|create_app|open_app|report_activity/.test(ro));
+  assert(!/apply_edit|build_and_run|inspect_app|press_key|list_apps|create_app|open_app|report_activity/.test(ro));
   assert((await use('language_guide')).guide);
   const describe=name=>use('describe_component',{name});
   const lookup=query=>use('lookup',{query});
@@ -110,7 +111,7 @@ try {
   assert.match(await line.innerText(),/Read only: Reading language guide/);
   await page.click('#agent');
   assert(!(await list()).includes('read_source'));
-  assert.equal((await grant('collaborate')).match(/^name=/gm)?.length,26);
+  assert.equal((await grant('collaborate')).match(/^name=/gm)?.length,27);
   if (process.argv[4]==='activity') {
     const bar=page.locator('#agent-activity');
     const time=page.locator('#agent-time');
@@ -189,7 +190,7 @@ try {
   }
   const cases=offline?['local']:process.argv.slice(4);
   for(sample of cases.length?cases:['counter','todo','mail','orders','particle-studio',
-      'scenes','adapters','grid','charts','motion','graph','overlay']){
+      'scenes','input','adapters','grid','charts','motion','graph','overlay']){
     if(sample==='local' || sample==='activity') continue;
     await page.goto(url.href);
     await grant('collaborate');
@@ -219,7 +220,8 @@ try {
       const shot=await use('app_screenshot',active);
       assert(shot.png?.startsWith('iVBOR') && shot.width>0 && shot.height>0);
     }
-    if(sample==='scenes') await checkScenes(use,active,snapshot);
+    if(sample==='input') await checkInput(use,active,snapshot,page);
+    else if(sample==='scenes') await checkScenes(use,active,snapshot);
     else if(['counter','todo','mail','orders','particle-studio'].includes(sample)){
       await checkComponents(use,active);
       if(sample==='particle-studio')await checkParameterFields(use);

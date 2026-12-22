@@ -312,13 +312,25 @@ ${result} __wrap_${fn}(${params}) {
       }`);
       continue;
     }
+    if (role==='scroll_begin') {
+      // Resolve the target before CUI pushes the scroll area's ID scope.
+      emit(fn,scope,'scope',ret,types,'',`if (!ide_depth) {
+        const char *id = a1 ? a1->id : 0;
+        float y=0;
+        if (__ide_widget("scroll:offset",id && *id ? cui_make_id(u,id) : 0,id,1,cui_is_disabled(u),
+                         &y,0,0,0,0,0,0)) {
+          cui_scroll_to(u,id,y);
+          cui_request_redraw(u);
+        }
+      }`);
+      continue;
+    }
     if (scope !== role) {
       if (!scopes.has(scope) && !openings.has(scope)) continue;
       const end = role.endsWith('_end');
       const guard = !end && openings.has(scope) ? 'if (r) ' : '';
-      const id = !end && scope==='scroll' ? 'a1 ? a1->id : 0' : label;
       emit(fn,scope,end?'end':'scope',ret==='bool'?'_Bool':ret,types,
-        guard+`ide_node(u,"${scope}",${id},${end?-1:1});`);
+        guard+`ide_node(u,"${scope}",${label},${end?-1:1});`);
       continue;
     }
     const shape = types.slice(2,opts?-1:undefined).join(',');
@@ -354,6 +366,13 @@ ${result} __wrap_${fn}(${params}) {
     let kind, info = '0,0,0,0,0,0', value = 'a2', guard = '', title = label;
     let changed = 'r=1;';
     if (label !== '0' && ret==='bool') {
+      // A focused money field owns a private draft until blur. Do not
+      // overwrite the backing double while that draft can replace it.
+      if (role==='money_input' && shape==='double *') {
+        kind='double';
+        title='a3 && a3->label ? a3->label : a1';
+        info='0,0,a3 ? a3->decimals : 0,0,cui_focused_id(u)==cui_make_id(u,a1),0';
+      }
       if (shape==='bool *' && !['banner','inspector_group'].includes(role)) kind='bool';
       if (shape==='const char * const *,int,int *') {
         kind='enum'; value='a4'; info='0,0,0,a2,a3,0'; guard='a2 && a3>0';
@@ -377,9 +396,16 @@ ${result} __wrap_${fn}(${params}) {
       }
     }
     if (ret==='int' && label !== '0' && shape==='char *,size_t' && opts==='cui_input_opts') {
-      kind='string'; info='0,0,0,0,0,a3'; changed='r |= CUI_CHANGED;';
+      kind='string';
       guard=`a3 && !(${o} && ${o}->password)`;
       title=`${o} && ${o}->label ? ${o}->label : a1`;
+      bind(kind,`if (a2 && ${guard}) {
+        cui_rect rect=cui_last_rect(u);
+        int edit=ide_action(u,"${role}:string",a1,${title},${o} && (${o}->disabled || ${o}->read_only),
+          a2,cui_focused_id(u)==cui_make_id(u,a1),0,0,&rect,cui_last_hovered(u),a3);
+        if (edit) r |= edit==2 ? CUI_SUBMITTED : CUI_CHANGED;
+      }`);
+      continue;
     }
     // Collection bindings own one bool per item. Never treat this as an int index.
     if (ret==='bool' && shape==='const char * const *,int,bool *') {

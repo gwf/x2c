@@ -268,7 +268,7 @@ the source, output or screenshots you share.
    > Inspect and test the result. Leave the app open.
 
 3. Ask for an app. In the Chrome window the agent opens, select **Agent
-   access** then **Allow and remember**. This enables all 26 tools for
+   access** then **Allow and remember**. This enables all 27 tools for
    connected agents on subsequent visits in this profile at this origin.
    Keep using the same scheme, host and port. Clearing site data can
    remove both the preference and local apps.
@@ -423,6 +423,7 @@ Pass its file and revision to the following tools.
 | `find_component` | Match an optional exact role, label or ID substring (`query`), action, or disabled state. |
 | `read_component` | One unique ID and its immediate children. |
 | `interact` | Send an advertised action with its typed value, if required. |
+| `press_key` | Send one editing or navigation key to the focused guest canvas. |
 
 Find the control again after a change in layout. Action IDs use CUI's scoped
 identity or a parameter's inspector and member name. Structural nodes use
@@ -447,10 +448,32 @@ They do not expose the contents of arbitrary painted canvases. The optional
 [example checks](../../site/tests/ide-components.mjs) cover five existing
 apps through an injected WebMCP client in disposable sessions.
 
-For older clients use `inspect_app` for text and buttons. Use
-`press_button` by label or `drag_app` with the start and end coordinates
-in `app_screenshot` pixels. Equal endpoints click. A completed drag reports
-dispatch only. Check the resulting screen or text before claiming success.
+### Edit, submit and scroll
+
+- For `money_input`, pass a nonnegative number in currency units, such as
+  `12.34`. Check `decimals`. While `focused` is true, CUI owns a separate
+  draft. Move focus to another field and reread the amount before editing.
+- For `input` and `search`, use `set_value` followed by `submit` without a
+  value. The app receives `CUI_SUBMITTED` once. Check the app's response.
+  Multiline text fields support editing without this submission action.
+- To test keyboard handling, call `interact` with `focus` on a visible text
+  field. The IDE checks the hover target, clicks and verifies focus.
+  Use `press_key` for Enter, Tab, Escape, Backspace or an arrow key.
+  The tool refuses to send keys when the IDE owns focus.
+- Use `scroll_to` with a nonnegative vertical offset in logical points
+  on a scroll area with an explicit ID. Zero returns to the top.
+  CUI animates and clamps the movement. Check `app_screenshot` or a
+  button's position in `inspect_app`. Delivery does not report the final
+  offset. Offscreen rows can still appear in `inspect_ui`.
+- `press_button` activates a unique enabled button by label or icon
+  tooltip, even offscreen. To test pointer behavior, use `drag_app`
+  with start and end coordinates in `app_screenshot` pixels.
+  Equal endpoints click. Key and pointer dispatch only confirm that a
+  frame advanced. Check the app before retrying.
+
+The optional [input test](../../site/tests/ide-input.mjs) checks app
+counters and submitted text, browser keyboard focus, rejected edits and
+scroll movement. Run the WebMCP test with the case name `input`.
 
 ### Inspect and change live parameters
 

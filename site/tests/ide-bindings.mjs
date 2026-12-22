@@ -14,7 +14,7 @@ assert.deepEqual(adapters,generate(bindings));
 assert.equal(new Set(adapters.map(a=>a.fn)).size,adapters.length);
 const lookup = fn => adapters.find(a=>a.fn==='cui_'+fn);
 for (const [fn,mode] of Object.entries({
-  checkbox_ex:'bool',number_ex:'double',gradient_slider_ex:'float',step_slider_ex:'int',
+  money_input_ex:'double',scroll_begin:'scope',checkbox_ex:'bool',number_ex:'double',gradient_slider_ex:'float',step_slider_ex:'int',
   wheel_picker_ex:'enum',input_ex:'string',button_ex:'press',prop_enum_ex:'property',
   banner_ex:'observe',code_editor_ex:'editor',line_chart_ex:'plot',heatmap_ex:'mark',waveform_ex:'seek',time_histogram_ex:'interval',prop_text_ex:'editor',
   menu_begin:'overlay',context_menu_begin:'overlay',user_menu_begin:'overlay',
@@ -33,6 +33,7 @@ for (const [fn,mode] of Object.entries({
 for (const fn of ['inspector_group','password_strength','otp_input','set_clipboard_text'])
   assert.equal(lookup(fn),undefined,fn);
 for (const flag of ['password','read_only','disabled']) assert(lookup('input_ex').code.includes('->'+flag));
+assert.match(lookup('input_ex').code,/CUI_SUBMITTED/);
 assert.match(lookup('dialog_begin').code,/if \(r\)/);
 assert.doesNotMatch(lookup('card_begin').code,/if \(r\)/);
 for (const a of adapters.filter(a=>a.mode==='scope')) {

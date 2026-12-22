@@ -317,7 +317,8 @@ export function inspectUI(env, memory, wake) {
     if (node.minZoom!==undefined && !(Array.isArray(value) && Number.isFinite(value[2]) &&
         Math.fround(value[2])>=node.minZoom && Math.fround(value[2])<=node.maxZoom)) return false;
     if (node.sequence) return !!plan(node,action,value);
-    if (['open','dismiss','confirm','cancel'].includes(action)) return value===undefined;
+    if (action==='scroll_to') return Number.isFinite(value) && value>=0 && Number.isFinite(Math.fround(value));
+    if (['open','dismiss','confirm','cancel','submit','focus'].includes(action)) return value===undefined;
     if (action === 'press') return true;
     if (action==='activate') return Number.isInteger(value) && value>=0 && value<node.markCount;
     if (node.type==='interval') return Array.isArray(value) && value.length===2 && value.every(Number.isFinite) &&
@@ -336,6 +337,14 @@ export function inspectUI(env, memory, wake) {
     if (action==='replace_selection') {
       if (typeof value!=='string' || !validSelection(node,node.selection)) return false;
       value=replacement(node,value);
+    }
+    if (node.role==='money_input') {
+      if (node.focused || !Number.isFinite(value) || value<0) return false;
+      // Match CUI's 64-byte grouped display buffer and decimal precision.
+      const fixed=value.toFixed(node.decimals);
+      const digits=BigInt(Math.trunc(value)).toString().length;
+      const suffix=node.decimals ? node.decimals+1 : 0;
+      return Number(fixed)===value && digits+Math.floor((digits-1)/3)+suffix<64;
     }
     if (node.type === 'string')
       return typeof value === 'string' && !value.includes('\0') && value.isWellFormed() &&
@@ -503,7 +512,7 @@ export function inspectUI(env, memory, wake) {
   function clickTarget(node,address,hovered) {
     const [x,y,w,h]=new Float32Array(memory(),Number(address),4);
     if (w>0 && h>0) clickTargets.set(node,{x:x+w/2,y:y+h/2,w,h,hovered:!!hovered});
-    else node.actions=[];
+    else if (node.type!=='string') node.actions=[];
   }
   function overlay(node,kind,key,scope,address,a,b,c,items,count) {
     const {role}=node;
@@ -583,6 +592,7 @@ export function inspectUI(env, memory, wake) {
         Math.abs(hit.x-clientX)>=hit.w/2 || Math.abs(hit.y-clientY)>=hit.h/2)
       return {error:'Trigger not reachable'};
     const pressed=snapshot.frame;
+    canvas.focus({preventScroll:true});
     send('mousedown',1);
     send('mouseup',0);
     while (active() && performance.now()<until) {
@@ -590,6 +600,8 @@ export function inspectUI(env, memory, wake) {
       const observed=snapshot.nodes.find(n=>n.id===node.id);
       if (node.role==='confirm_button' && snapshot.frame>pressed)
         return {dispatched:true,frame:snapshot.frame,observed};
+      if (observed?.focused && snapshot.frame>pressed && document.activeElement===canvas)
+        return {delivered:true,frame:snapshot.frame,observed};
       if (observed?.open) return {delivered:true,retained:true,frame:snapshot.frame,observed};
     }
     return {error:'Click unconfirmed. Inspect again.'};
@@ -625,7 +637,8 @@ export function inspectUI(env, memory, wake) {
     const list = role === 'item' || role === 'table_row';
     const data = new DataView(memory()), p = Number(address);
     if (list) node.selected = !!data.getUint8(p);
-    if (['plot','mark','seek','interval'].includes(kind)) {
+    if (kind==='offset') node.actions=['scroll_to'];
+    else if (['plot','mark','seek','interval'].includes(kind)) {
       node.data=plot??{};
       plot=undefined;
       chartNode(node,kind,address,min,max,step,count);
@@ -637,6 +650,12 @@ export function inspectUI(env, memory, wake) {
       node.actions = ['set_value'];
       if (cap) {
         Object.assign(node,{type:'string',value:string(address),maxBytes:Number(cap)-1});
+        if (kind==='string' && items) {
+          node.focused=!!min;
+          clickTarget(node,items,count);
+          if (clickTargets.has(node)) node.actions.push('focus');
+          if (role==='input' || role==='search') node.actions.push('submit');
+        }
         if (kind==='editor' && items) {
           node.selection=Array.from(new Int32Array(memory(),Number(items),2));
           node.actions.push('select','replace_selection');
@@ -657,19 +676,25 @@ export function inspectUI(env, memory, wake) {
           (v,i)=>String(v).padStart(i?2:4,'0')).join('-');
         Object.assign(node,{type:kind,value:kind==='date'?readDate(0):[readDate(0),readDate(12)]});
       } else if (kind==='color') Object.assign(node,{type:kind,value:'#'+data.getUint32(p).toString(16).padStart(8,'0')});
-      else if (kind === 'double') Object.assign(node,{type:'double',value:data.getFloat64(p,true),min,max,step});
+      else if (role==='money_input') {
+        Object.assign(node,{type:'double',value:data.getFloat64(p,true),focused:!!count,
+          decimals:step<0?0:Math.min(step || 2,61)});
+        if (node.focused) node.actions=[];
+      } else if (kind === 'double') Object.assign(node,{type:'double',value:data.getFloat64(p,true),min,max,step});
       else if (kind === 'float') Object.assign(node,{type:'float',value:data.getFloat32(p,true),min,max,step});
       else if (kind === 'int') Object.assign(node,{type:'int',value:data.getInt32(p,true),min,max,step});
       else Object.assign(node,{type:'bool',value:!!data.getUint8(p)});
     }
     if (role==='histogram_slider') { node.data=plot; plot=undefined; }
-    add(node,list);
+    add(node,list || kind==='offset');
     if (!command || command.frame || command.done || node.id !== command.id ||
         !command.active() || !allowed(node,command.action,command.value)) return 0;
     let value = command.value;
     if (command.action==='replace_selection' &&
         (node.value!==command.before.value || !equal(node.selection,command.before.selection))) return 0;
     command.done = true;
+    if (command.action==='submit') return 2;
+    if (command.action==='scroll_to') { data.setFloat32(p,value,true); return 1; }
     if (command.action==='activate') return value+1;
     if (role==='radio') data.setInt32(p,min,true);
     if (command.action === 'press') return 1;
@@ -700,11 +725,17 @@ export function inspectUI(env, memory, wake) {
     else data.setInt32(p,value,true);
     return 1;
   };
+  window.wakeUI = wake;
   window.inspectUI = () => snapshot && {frame:snapshot.frame,nodes:snapshot.nodes};
   window.interactUI = async ({id,action,value}, active) => {
     const matches = () => snapshot.nodes.filter(n=>n.id===id);
     const found = matches(), node = found[0];
-    if (found.length!==1 || !allowed(node,action,value)) return {error:'Missing, ambiguous, disabled or invalid action/value'};
+    if (!node) return {error:'Component missing. Inspect again.'};
+    if (found.length!==1) return {error:'Component ID is ambiguous'};
+    if (node.disabled) return {error:'Component disabled'};
+    if (node.role==='money_input' && node.focused) return {error:'Money draft active. Move focus first, then reread.'};
+    if (!node.actions.includes(action)) return {error:'Unsupported action',actions:node.actions};
+    if (!allowed(node,action,value)) return {error:'Invalid value for '+action,node};
     if (graphEvents.includes(action)) {
       const error=graphError(node,action,value,snapshot.nodes);
       if (error) return {error};
@@ -716,7 +747,7 @@ export function inspectUI(env, memory, wake) {
       return {frame:result.frame, delivered:true, retained:true, observed:matches()[0]};
     }
     if (command) return {error:'Another interaction is pending'};
-    if (clickTargets.has(node)) return clickTrigger(node,active);
+    if (clickTargets.has(node) && ['focus','open','confirm'].includes(action)) return clickTrigger(node,active);
     const stored=action==='set_value'?storedValue(node,value):value;
     if ((action==='set_selected' && node.selected===value) ||
         (action==='set_value' && (equal(node.value,value) || equal(node.value,stored))))
@@ -755,7 +786,8 @@ export function inspectUI(env, memory, wake) {
             node.type==='float'?Math.fround(value):['range','vector'].includes(node.type)?value.map(Math.fround):
             node.type==='color'?value.toLowerCase():value;
           return {delivered:true,frame:snapshot.frame,observed,
-            ...(action!=='press' && action!=='activate' && action!=='click_at' && {retained:equal(action==='select'?observed?.selection:action==='set_selected'?observed?.selected:observed?.value,expected)})};
+            ...(action==='press' && {pressedFrame:command.frame}),
+            ...(!['press','submit','scroll_to','activate','click_at'].includes(action) && {retained:equal(action==='select'?observed?.selection:action==='set_selected'?observed?.selected:observed?.value,expected)})};
         }
       }
       return {error:'Unconfirmed interaction. Inspect again.'};

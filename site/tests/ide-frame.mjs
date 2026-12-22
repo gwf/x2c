@@ -38,3 +38,11 @@ assert(row.disabled);
 assert.deepEqual(row,window.inspectUI().nodes.find(n=>n.role==='parameter'));
 assert.match((await window.setParameter({...row,value:2},()=>true)).error,/disabled/);
 console.log('PASS changing identities and modal parameter state');
+
+// Before layout, a field still accepts edits and submission. Its hit
+// rectangle only determines whether we can send a focus click.
+const input=put(128,'input:string');
+env.__ide_widget(input,9,label,0,0,160,0,0,0,200,0,24);
+done(5);
+assert.deepEqual(window.inspectUI().nodes[0].actions,['set_value','submit']);
+console.log('PASS first-frame input actions before layout');
