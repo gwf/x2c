@@ -5,6 +5,7 @@ import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirS
 import {resolve, dirname, join} from 'node:path';
 import {gunzipSync, gzipSync} from 'node:zlib';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {generateWebMCP} from '../../packages/x2cui/tools/gen-webmcp.mjs';
 import {application} from './export.mjs';
 import {writeApp} from '../../tools/app-package/home-screen/package.mjs';
 import {packageInterfaces} from '../compiler/interfaces.mjs';
@@ -141,18 +142,21 @@ async function packageSDK(site) {
     headers:files(join(pkg, 'builds'), /\.h$/),
     cui:files(join(prefix, 'include/cui'), /\.h$/)
   };
+  const adapters = generateWebMCP(read(join(pkg, 'builds/x2cui.c')).toString(),
+    headers.cui['cui.h'],
+    headers.units['x2cui-generate.x']);
   headers.stamp = createHash('sha256').update(read(join(here, 'toolchain.mjs')))
-    .update(JSON.stringify(headers)).digest('hex');
+    .update(JSON.stringify(adapters)).update(JSON.stringify(headers)).digest('hex');
   pack('headers.gz', headers);
   pack('libraries.gz', {
     imports:imports.map(i => i.name),
     exports:exports.filter(e => e.kind === 'function' || /^__(start|stop)_/.test(e.name)).map(e => e.name),
-    archives, libraries, offset, asm:asm.toString('base64')
+    adapters, archives, libraries, offset, asm:asm.toString('base64')
   });
   writeFileSync(join(dir, 'host.mjs'), host);
   writeFileSync(join(dir, 'web-host.mjs'), bindings(true).host);
   writeFileSync(join(dir, 'notices.txt'), notices());
-  for (const name of ['toolchain.mjs', 'export.mjs', 'web-app.mjs'])
+  for (const name of ['toolchain.mjs', 'inspect.mjs', 'export.mjs', 'web-app.mjs'])
     copyFileSync(join(here, name), join(dir, name));
   for (const name of ['bundle.mjs', 'install.js', 'worker.js'])
     copyFileSync(join(root, 'tools/app-package/home-screen', name), join(dir, name));
