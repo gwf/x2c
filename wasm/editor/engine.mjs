@@ -166,7 +166,13 @@ export function instantiate(module, env = {}, write, read) {
   for (const name of unsupported) {
     env[name] = () => { throw Error('Unsupported in the playground: ' + name); };
   }
-  instance = new WebAssembly.Instance(module, {env, wasi_snapshot_preview1: wasi});
+  // A program may call only the functions provided here. An ordinary
+  // lookup would also find names that these objects inherit.
+  const imports = {env, wasi_snapshot_preview1: wasi};
+  for (const {module:from, name} of WebAssembly.Module.imports(module))
+    if (!Object.hasOwn(imports, from) || !Object.hasOwn(imports[from], name))
+      throw Error('Unavailable import: ' + from + '.' + name);
+  instance = new WebAssembly.Instance(module, imports);
   const text = () => output ? new TextDecoder().decode(output.subarray(0, size)) : '';
   if (instance.exports._initialize) {
     instance.exports._initialize();

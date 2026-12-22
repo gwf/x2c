@@ -156,7 +156,9 @@ builds/web/stress.js: WEB_NATIVE := builds/web/stress-platform.o
 builds/web/stress-platform.o: web/stress-platform.c | builds/web
 	$(WASM_CC) -Os -c $< -o $@
 
-builds/web/%.rsp: examples/%.x \
+# APP_DIR names another directory for a program outside this package.
+APP_DIR ?= examples
+builds/web/%.rsp: $(APP_DIR)/%.x \
 		$(PACKAGE_CONSUMER_DEPS) $(WASM_MANIFEST) tools/wasm-cc \
 		| builds/web
 	$(WASM_DEPS) prepare $(WASM_MANIFEST)

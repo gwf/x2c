@@ -1,4 +1,4 @@
-import labels from "../../examples/ide/app/labels.json" with {type:"json"};
+import labels from "../../examples/cbn/labels.json" with {type:"json"};
 import qrcode from "qrcode-generator";
 
 // Named programs have no catalog base. Keep their source in the fragment,

@@ -26,7 +26,7 @@ DIFF_TARGETS = stage-diff-0 stage-diff-1 stage-diff-2 stage-diff-3 \
 DOC_TARGETS = doc-generate doc-check doc-examples doc-outputs doc-build doc-pdf \
 	doc-serve \
 	examples-update
-SITE_TARGETS = site site-build site-check site-serve
+SITE_TARGETS = site site-build site-check site-serve browser-sdk
 BENCHMARK_TARGETS = bm-all bm-scan bm-string bm-list bm-block-buffer \
 	bm-scope bm-file bm-logger bm-iter bm-exception bm-var bm-varops \
 	bm-map bm-map-standard-smoke bm-map-standard-campaign \
@@ -461,6 +461,11 @@ site-check: site-build					## Check the rendered public site
 
 site-serve: site-build					## Serve the complete public site
 	npm --prefix site run preview -- --host 127.0.0.1
+
+browser-sdk:						## Write the browser compiler and UI SDK to SDK=DIR
+	@test -n "$(SDK)" || { echo "Set SDK to an output directory." >&2; exit 1; }
+	python3 -B wasm/compiler/build.py --site "$(abspath $(SDK))"
+	node wasm/ui/package.mjs "$(abspath $(SDK))"
 
 examples-update: build					## Rewrite expected example output
 	$(MAKE) -C examples update
