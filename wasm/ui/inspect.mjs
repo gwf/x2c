@@ -2,7 +2,7 @@
 export function inspectUI(env, memory, wake) {
   const decoder = new TextDecoder();
   const groups = [];
-  let rows = [], snapshot, pending;
+  let snapshot, pending;
   function string(address) {
     const bytes = new Uint8Array(memory(), Number(address));
     return decoder.decode(bytes.subarray(0, bytes.indexOf(0)));
@@ -41,6 +41,10 @@ export function inspectUI(env, memory, wake) {
   const equal = (a,b) => Array.isArray(a) ? Array.isArray(b) && a.length===b.length && a.every((v,i)=>v===b[i]) : a===b;
   function storedValue(node,value) {
     const f=Math.fround;
+    if (node.role==='gradient_slider' && node.step>0) {
+      const steps=Math.round((value-node.min)/node.step);
+      return f(Math.min(node.max,node.min+steps*node.step));
+    }
     if (node.type==='float') return f(value);
     if (node.role!=='histogram_slider') return value;
     // CUI stores each thumb through a normalized float position. Write the
@@ -495,7 +499,12 @@ export function inspectUI(env, memory, wake) {
   // A closing CUI layer can still submit its children for animation.
   // Keep them out of the interactive tree until the next real opening.
   let layers=[], openOrder=[];
-  const barTargets=new WeakMap();
+  const clickTargets=new WeakMap();
+  function clickTarget(node,address,hovered) {
+    const [x,y,w,h]=new Float32Array(memory(),Number(address),4);
+    if (w>0 && h>0) clickTargets.set(node,{x:x+w/2,y:y+h/2,w,h,hovered:!!hovered});
+    else node.actions=[];
+  }
   function overlay(node,kind,key,scope,address,a,b,c,items,count) {
     const {role}=node;
     node.id=role+':'+(key>>>0).toString(16);
@@ -521,11 +530,7 @@ export function inspectUI(env, memory, wake) {
       } else if (node.open) node.actions=['dismiss'];
       else if (!['popover','dialog','sheet'].includes(role)) {
         node.actions=['open'];
-        if (role==='menu_bar_menu') {
-          const [x,y,w,h]=new Float32Array(memory(),Number(address),4);
-          if (w>0 && h>0) barTargets.set(node,{x:x+w/2,y:y+h/2,hovered:!!count});
-          else node.actions=[];
-        }
+        if (role==='menu_bar_menu') clickTarget(node,address,count);
       }
     }
     if (node.open || scope) layers.push({node,start:nodes.length});
@@ -555,11 +560,11 @@ export function inspectUI(env, memory, wake) {
       (i!==l.start || !n.actions.includes('open'))));
     layers=[];
   }
-  async function openBar(node,active) {
+  async function clickTrigger(node,active) {
     const canvas=document.querySelector('canvas');
-    const {x:clientX,y:clientY}=barTargets.get(node);
+    const {x:clientX,y:clientY}=clickTargets.get(node);
     if (!(clientX>=0 && clientY>=0 && clientX<canvas.clientWidth && clientY<canvas.clientHeight))
-      return {error:'Menu trigger outside view'};
+      return {error:'Trigger outside view'};
     const send=(type,buttons)=>canvas.dispatchEvent(new MouseEvent(type,
       {view:window,bubbles:true,cancelable:true,clientX,clientY,buttons,button:0}));
     // CUI's bar switches menus on hover. Verify the live hit before
@@ -570,17 +575,24 @@ export function inspectUI(env, memory, wake) {
     while (active() && snapshot.frame===frame && performance.now()<until)
       await new Promise(resolve=>setTimeout(resolve,10));
     const current=snapshot.nodes.find(n=>n.id===node.id);
-    const hit=barTargets.get(current);
-    if (!active() || !hit?.hovered || current.disabled || hit.x!==clientX || hit.y!==clientY)
-      return {error:'Menu trigger not reachable'};
+    const hit=clickTargets.get(current);
+    // Arming a confirmation animates its width. Require a fresh hover
+    // on the same ID with the original point still inside its bounds.
+    if (!active() || snapshot.frame===frame || !hit?.hovered || current.disabled ||
+        current.label!==node.label || current.confirmLabel!==node.confirmLabel ||
+        Math.abs(hit.x-clientX)>=hit.w/2 || Math.abs(hit.y-clientY)>=hit.h/2)
+      return {error:'Trigger not reachable'};
+    const pressed=snapshot.frame;
     send('mousedown',1);
     send('mouseup',0);
     while (active() && performance.now()<until) {
       await new Promise(resolve=>setTimeout(resolve,10));
       const observed=snapshot.nodes.find(n=>n.id===node.id);
+      if (node.role==='confirm_button' && snapshot.frame>pressed)
+        return {dispatched:true,frame:snapshot.frame,observed};
       if (observed?.open) return {delivered:true,retained:true,frame:snapshot.frame,observed};
     }
-    return {error:'Menu opening unconfirmed. Inspect again.'};
+    return {error:'Click unconfirmed. Inspect again.'};
   }
   env.__ide_widget = (rolePtr,key,labelPtr,scope,disabled,address,min,max,step,items,count,cap) => {
     const [role,kind] = string(rolePtr).split(':');
@@ -599,6 +611,12 @@ export function inspectUI(env, memory, wake) {
     const node = {role:kind==='vector'?role+count:role,label,disabled:!!disabled};
     if (['overlay','confirm','choice'].includes(kind))
       return overlay(node,kind,key,scope,address,min,max,step,items,count);
+    if (kind==='trigger') {
+      Object.assign(node,{id:role+':'+(key>>>0).toString(16),danger:true,confirmLabel:string(items),actions:['confirm']});
+      clickTarget(node,address,count);
+      add(node);
+      return 0;
+    }
     if (kind==='graph') return graph(node,key,address,min,max,step,count);
     if (['grid','row','header','branch','cell','custom','inside'].includes(kind))
       return hierarchy(node,kind,key,scope,address,min,max,step,count,cap);
@@ -698,7 +716,7 @@ export function inspectUI(env, memory, wake) {
       return {frame:result.frame, delivered:true, retained:true, observed:matches()[0]};
     }
     if (command) return {error:'Another interaction is pending'};
-    if (node.role==='menu_bar_menu' && action==='open') return openBar(node,active);
+    if (clickTargets.has(node)) return clickTrigger(node,active);
     const stored=action==='set_value'?storedValue(node,value):value;
     if ((action==='set_selected' && node.selected===value) ||
         (action==='set_value' && (equal(node.value,value) || equal(node.value,stored))))
@@ -710,6 +728,8 @@ export function inspectUI(env, memory, wake) {
       while(command.active()) {
         await new Promise(resolve=>setTimeout(resolve,10));
         if (command.frame && snapshot.frame>command.frame) {
+          if (command.ambiguous)
+            return {error:"Target became ambiguous during delivery. Inspect the app before retrying.",delivered:true};
           const current=matches();
           const observed=current.length===1 ? current[0] : null;
           if (['open','dismiss','confirm','cancel'].includes(action)) {
@@ -767,7 +787,6 @@ export function inspectUI(env, memory, wake) {
       : type === 'bool' ? !!data.getUint8(p) : type === 'float' ? data.getFloat32(p,true)
       : data.getInt32(p,true);
     row.value = read();
-    rows.push(row);
     add({...row,role:'parameter',id:'parameter:'+JSON.stringify([row.inspector,row.field]),actions:['set_value']});
     if (!pending || pending.applied || !same(row,pending.row) || row.disabled ||
         type !== pending.row.type || !valid(row,pending.value) || !pending.active()) return 0;
@@ -793,23 +812,26 @@ export function inspectUI(env, memory, wake) {
       if (duplicate.has(node.id)) node.disabled=true;
       if (node.disabled) node.actions=[];
     }
-    snapshot = {frame,parameters:rows,nodes};
+    snapshot = {frame,nodes};
     plot=undefined;
     grids.length=0;
     parents=[];
     nodes=[];
-    if (command?.done && !command.frame) command.frame=frame;
-    rows = [];
+    if (command?.done && !command.frame) {
+      command.frame=frame;
+      command.ambiguous=duplicate.has(command.id);
+    }
     groups.length = 0;
     if (pending?.applied && !pending.frame) pending.frame = frame;
   };
-  window.inspectParameters = () => snapshot;
+  const parameters = () => snapshot.nodes.filter(n=>n.role==='parameter');
+  window.inspectParameters = () => snapshot && {frame:snapshot.frame,parameters:parameters()};
   window.setParameter = async (args, active) => {
-    const matches = () => snapshot.parameters.filter(row => same(row,args));
+    const matches = () => parameters().filter(row => same(row,args));
     const found = matches();
     if (found.length !== 1) return {error:"Expected one visible parameter"};
     const row = found[0];
-    if (row.disabled || snapshot.nodes.some(n=>n.role==='parameter' && same(n,row) && n.disabled))
+    if (row.disabled)
       return {error:"Parameter disabled"};
     if (!valid(row,args.value)) return {error:"Invalid parameter type or range",parameter:row};
     if (pending) return {error:"Parameter edit in progress"};

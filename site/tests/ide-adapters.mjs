@@ -22,6 +22,20 @@ export async function checkAdapters(use, target, snapshot) {
     console.log('CHECK',node.role,action,reject?'rejected':'applied');
     return after;
   }
+  const button=one('confirm_button');
+  assert.deepEqual(button.actions,['confirm']);
+  assert.equal(button.confirmLabel,'Really accept?');
+  for (const expected of [0,1]) {
+    const result=await use('interact',{...target,id:button.id,action:'confirm'});
+    assert(result.dispatched,JSON.stringify({expected,result}));
+    const current=await use('inspect_ui',target);
+    assert(current.nodes.some(n=>n.label==='Confirmed '+expected),'confirmation '+expected);
+  }
+  console.log('PASS two distinct confirmation clicks');
+  const hue=one('gradient_slider');
+  const snapped=await use('interact',{...target,id:hue.id,action:'set_value',value:113});
+  assert.equal(snapped.observed.value,120);
+  assert((await use('inspect_ui',target)).nodes.some(n=>n.label==='Green on change'),'stale slider color');
   const cases = {
     multi_select:[[1,3],[1,1]], toggle_group:[[2],[0,1]],
     range_slider:[[25,75],[70,20]], histogram_slider:[[25,75],[-1,55]],

@@ -2,8 +2,8 @@
 typedef void (*ide_handler)(int tool);
 #ifdef __EMSCRIPTEN__
 void ide_bind_tools(ide_handler reader);
-void ide_workspace(const char *path, const char *status, int modified, int building, int running, int attempt_matches);
-int ide_replace(char *dest, int capacity);
+void ide_workspace(const char *path, const char *status, int modified, int building, int running, int attempt_matches, int graphics, int unsaved, int waiting);
+int ide_replace(char *dest, int capacity, const char *local);
 void ide_row(int terminal, const char *text, int size);
 void ide_result(int revision, int attempt, int launched, int previous);
 void ide_source(const char *path, const char *text);
@@ -27,8 +27,8 @@ void ide_place(float x, float y, float w, float h, int footer);
 int ide_poll(char *text, int capacity);
 #else
 static inline void ide_bind_tools(ide_handler reader) {}
-static inline void ide_workspace(const char *path, const char *status, int modified, int building, int running, int attempt_matches) {}
-static inline int ide_replace(char *dest, int capacity) { return 0; }
+static inline void ide_workspace(const char *path, const char *status, int modified, int building, int running, int attempt_matches, int graphics, int unsaved, int waiting) {}
+static inline int ide_replace(char *dest, int capacity, const char *local) { return 0; }
 static inline void ide_row(int terminal, const char *text, int size) {}
 static inline void ide_result(int revision, int attempt, int launched, int previous) {}
 static inline void ide_source(const char *path, const char *text) {}

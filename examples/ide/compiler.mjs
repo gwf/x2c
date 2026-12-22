@@ -22,9 +22,11 @@ function recovery(input) {
   return sessionStorage.getItem(recoveryPrefix + input);
 }
 function backup(input, source) {
-  if (localStorage.getItem(prefix + input) !== source) return false;
-  if (recovery(input) === null) sessionStorage.setItem(recoveryPrefix + input, source);
-  return true;
+  try {
+    if (localStorage.getItem(prefix + input) !== source) return false;
+    if (recovery(input) === null) sessionStorage.setItem(recoveryPrefix + input, source);
+    return true;
+  } catch { return false; }
 }
 
 function save(input, source) {

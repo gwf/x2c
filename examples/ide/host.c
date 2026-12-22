@@ -70,8 +70,9 @@ EMSCRIPTEN_KEEPALIVE int ide_tool(int tool) {
   return 1;
 }
 
-EM_JS(void, ide_workspace, (const char *path, const char *status, int modified, int building, int running, int attempt_matches), {
+EM_JS(void, ide_workspace, (const char *path, const char *status, int modified, int building, int running, int attempt_matches, int graphics, int unsaved, int waiting), {
   Module.ide.answer = {file:UTF8ToString(Number(path)), status:UTF8ToString(Number(status)),
+    mode:graphics ? "graphics" : "console", unsaved:!!unsaved, waitingForInput:!!waiting,
     modified:!!modified, building:!!building, running:!!running, matchesLastAttempt:!!attempt_matches};
 });
 EM_JS(void, ide_source, (const char *path, const char *text), {
@@ -82,9 +83,11 @@ EM_JS(void, ide_issue, (const char *file, int line, int column, const char *seve
     severity:UTF8ToString(Number(severity)), message:UTF8ToString(Number(message))});
 });
 
-EM_JS(int, ide_replace, (char *dest, int capacity), {
+EM_JS(int, ide_replace, (char *dest, int capacity, const char *local), {
   const text = Module.ide.replacement;
   if (typeof text !== 'string' || lengthBytesUTF8(text) >= capacity) return 0;
+  // Capture only after the editor has accepted this write and checked capacity.
+  if (local && !Module.ide.backup(UTF8ToString(Number(local)), UTF8ToString(Number(dest)))) return 0;
   stringToUTF8(text, Number(dest), capacity);
   return 1;
 });

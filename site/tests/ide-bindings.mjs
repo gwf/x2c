@@ -19,7 +19,7 @@ for (const [fn,mode] of Object.entries({
   banner_ex:'observe',code_editor_ex:'editor',line_chart_ex:'plot',heatmap_ex:'mark',waveform_ex:'seek',time_histogram_ex:'interval',prop_text_ex:'editor',
   menu_begin:'overlay',context_menu_begin:'overlay',user_menu_begin:'overlay',
   menu_bar_menu_begin:'overlay',popover_begin:'overlay',dialog_begin:'overlay',
-  sheet_begin:'overlay',menu_item_ex:'press',confirm_popover_ex:'confirm',
+  sheet_begin:'overlay',menu_item_ex:'press',confirm_popover_ex:'confirm',confirm_button_ex:'trigger',
   node_editor_begin_ex:'graph',node_begin_ex:'graph',node_link:'link',node_input_ex:'pin',
   node_link_created:'event',node_link_removed:'event',node_deleted:'event',
   canvas:'surface',canvas_ex:'surface',canvas_controls_ex:'graph',

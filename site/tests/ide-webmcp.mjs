@@ -19,9 +19,10 @@ const {StdioClientTransport}=require('@modelcontextprotocol/sdk/client/stdio.js'
 const url=new URL('try/',process.argv[2]);
 assert(['127.0.0.1','localhost'].includes(url.hostname));
 assert(process.env.DEVTOOLS_MCP,'Set DEVTOOLS_MCP to the Chrome DevTools MCP CLI entry point');
+const offline=process.argv[4]==='offline';
 const profile=mkdtempSync(join(tmpdir(),'x2c-ide-'));
 const browser=await chromium.launchPersistentContext(profile,{
-  headless:true, executablePath:process.env.LAB_CHROMIUM, serviceWorkers:'block',
+  headless:true, executablePath:process.env.LAB_CHROMIUM, serviceWorkers:offline?'allow':'block',
   viewport:{width:1720,height:960},args:['--enable-blink-features=WebMCP',
     '--enable-unsafe-swiftshader','--remote-debugging-port=0','--remote-debugging-address=127.0.0.1']
 });
@@ -32,7 +33,9 @@ try {
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   let sample;
-  await page.route('**/*',async route=>{
+  const scenes=offline?null:await import(process.argv[3]).then(m=>m.default);
+  if(offline) await page.addInitScript(()=>Object.defineProperty(navigator,'standalone',{value:true}));
+  else await page.route('**/*',async route=>{
     const address=new URL(route.request().url());
     if(address.origin!==url.origin)return route.abort();
     if(address.href!==url.href)return route.continue();
@@ -48,6 +51,11 @@ try {
     await route.fulfill({response,body});
   });
   await page.goto(url.href);
+  if(offline) {
+    await page.locator('#offline').filter({hasText:'Ready offline'}).waitFor({state:'attached',timeout:120000});
+    await browser.setOffline(true);
+    assert((await page.reload()).fromServiceWorker());
+  }
   await page.waitForSelector('#agent');
   await client.connect(new StdioClientTransport({command:process.execPath,args:[
     process.env.DEVTOOLS_MCP,'--browserUrl=http://127.0.0.1:'+port,
@@ -91,17 +99,26 @@ try {
     }
     throw Error('Build timed out for '+draft.file);
   }
-  const original=await use('read_source');
-  const broken=await use('apply_edit',{...target(original),find:'return 0;',replacement:'return 0'});
-  assert.match((await use('build_and_run',target(original))).error,/Stale/);
-  assert.equal((await build(broken)).status,'Failed');
-  assert((await use('diagnostics')).problems.length);
-  const fixed=await use('apply_edit',{...target(broken),find:'return 0',replacement:'return 0;'});
-  assert.equal((await build(fixed)).status,'Finished');
-  assert.match((await use('read_output')).terminal,/v = 3/);
-  console.log('PASS permissions, revocation, stale edit, diagnosis, correction and output');
-  const scenes=await import(process.argv[3]).then(m=>m.default);
-  const cases=process.argv.slice(4);
+  if(offline) {
+    const selected=await use('workspace_status');
+    assert.equal(selected.mode,'graphics');
+    const result=await build(selected);
+    assert(result.running && result.outputCurrent,JSON.stringify(await use('read_output')));
+    console.log('PASS offline full catalog',selected.file);
+  } else {
+    assert.equal((await use('workspace_status')).mode,'console');
+    assert.match((await use('lookup',{query:'List.append'})).matches[0].example,/labels.append/);
+    const original=await use('read_source');
+    const broken=await use('apply_edit',{...target(original),find:'return 0;',replacement:'return 0'});
+    assert.match((await use('build_and_run',target(original))).error,/Stale/);
+    assert.equal((await build(broken)).status,'Failed');
+    assert((await use('diagnostics')).problems.length);
+    const fixed=await use('apply_edit',{...target(broken),find:'return 0',replacement:'return 0;'});
+    assert.equal((await build(fixed)).status,'Finished');
+    assert.match((await use('read_output')).terminal,/v = 3/);
+    console.log('PASS permissions, revocation, stale edit, diagnosis, correction and output');
+  }
+  const cases=offline?['local']:process.argv.slice(4);
   for(sample of cases.length?cases:['counter','todo','mail','orders','particle-studio',
       'scenes','adapters','grid','charts','motion','graph','overlay']){
     if(sample==='local') continue;
@@ -153,17 +170,39 @@ try {
     assert.match((await use('apply_edit',replace)).error,/another tab/);
     assert.equal(await saved(),'other tab');
     await page.evaluate(([k,s])=>localStorage.setItem(k,s),[key,draft.source]);
+    const tooLarge=await use('apply_edit',{...replace,replacement:'x'.repeat(66000)});
+    assert.match(tooLarge.error,/oversized/);
+    assert.equal(await page.evaluate(f=>sessionStorage.getItem('x2c:ide:before-agent:'+f),draft.file),null);
     const edited=await use('apply_edit',replace);
+    assert(edited.applied && !edited.unsaved && edited.mode==='graphics');
     assert(edited.modified,JSON.stringify(edited));
     assert.equal(await saved(),draft.source.replace('count++;','count += 2;'));
     assert((await build(edited)).running);
     await delay(500);
     assert((await use('inspect_ui',target(edited))).nodes.length);
+    const failed=await use('apply_edit',{...target(edited),find:'count += 2;',replacement:'count += ;'});
+    const stale=await build(failed);
+    assert(stale.running && !stale.outputCurrent && stale.status==='Failed', JSON.stringify(stale));
+    assert((await use('inspect_ui',target(failed))).error);
     await page.click('#agent');
     assert(!(await list()).includes('apply_edit'));
     page.once('dialog',dialog=>dialog.accept());
     await page.click('#recover');
     assert.equal(await saved(),draft.source);
+    await grant('collaborate');
+    await page.evaluate(k=>{
+      const set=Storage.prototype.setItem;
+      Storage.prototype.setItem=function(name,value) {
+        if (name===k) throw new DOMException('Storage full','QuotaExceededError');
+        return set.call(this,name,value);
+      };
+    },key);
+    const memory=await use('apply_edit',{...replace,...target(await use('read_source'))});
+    assert(memory.applied && memory.unsaved && memory.warning, JSON.stringify(memory));
+    assert((await use('workspace_status')).unsaved);
+    assert.equal(await saved(),draft.source);
+    assert.match((await use('read_source')).source,/count \+= 2;/);
+    console.log('PASS rejected edit, stale output and autosave failure');
     console.log('PASS local edit, autosave, build, inspection, revocation and recovery');
   }
   assert.deepEqual(errors,[]);

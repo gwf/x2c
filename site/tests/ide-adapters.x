@@ -18,6 +18,16 @@ int main(void) {
   while (app.frame()) {
     Ui ui = app.ui();
     ui.scroll (id: "controls", width: fill, height: fill) {
+      static int confirmations;
+      if (ui.confirm_button("Accept sample", confirm_label: "Really accept?", timeout: 8))
+        confirmations++;
+      ui.label(%"Confirmed $confirmations");
+      static float hue;
+      static bool green;
+      cui_color swatch = {0};
+      if (ui.gradient_slider("Sample hue", hue, 0, 360, step: 30, color_out: &swatch) & CUI_WELL_CHANGED)
+        green = swatch.g > swatch.r && swatch.g > swatch.b;
+      if (green) ui.label("Green on change");
       ui.multi_select("Languages", %("C" "Rust" "Go" "Swift"), languages);
       ui.toggle_group("Align", %("Left" "Center" "Right"), align, exclusive: true);
       ui.range_slider("Bounds", lo, hi, 0, 100);

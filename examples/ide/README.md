@@ -261,8 +261,13 @@ revisions. Reloading discards example edits. **My apps** autosaves local
 drafts. The IDE checks the saved source before an agent edit and refuses
 to proceed if the copy differs or recovery storage is unavailable.
 **Restore draft** replaces the selected local source with its copy from
-before the first agent edit in this tab. That copy survives reloads in
+before the first applied agent edit in this tab. Rejected edits create
+no recovery point. That copy survives reloads in
 the tab and can predate subsequent manual edits. Review before restoring.
+
+For a local draft, check both `applied` and `unsaved` in the edit result.
+If both are true, the new source is in memory only. Ask the developer
+to use **Retry** before reloading. Repeating the edit can apply it twice.
 
 Only graphical builds requested through `build_and_run` include the
 inspection bindings. Use that tool even if the developer already ran
@@ -280,6 +285,7 @@ run the following commands. Set `TRY` to the absolute path of the built
 site's `try` directory.
 
 ```sh
+node site/tests/ide-frame.mjs
 node site/tests/ide-bindings.mjs "$TRY"
 node site/tests/ide-webmcp.mjs http://127.0.0.1:8000/ "$TRY/components.mjs"
 ```
@@ -289,8 +295,10 @@ catalogs in the browser response. It checks permissions, builds a broken
 console program, fixes it, and verifies output. It runs the component
 tests and creates a temporary local app to exercise recovery. Append
 one or more names such as `counter overlay local` for a focused run.
-The initial console and permission checks always run. No fixtures are
-added to the published example catalog.
+Use `offline` as the sole case to cache the full catalog, disconnect the
+browser, reload through the service worker, build the initial graphical
+example and test a local draft. This replaces the console and fixture
+checks. Neither mode adds fixtures to the published catalog.
 
 ### Discover language and UI operations
 
@@ -302,8 +310,14 @@ or `component_example`. The IDE build extracts registered scenes from
 or data defined elsewhere in the scene file. The guides for `parameters`
 and `canvas` include the declarations needed to get started.
 
-After `build_and_run`, poll `workspace_status`. Check that the latest
-attempt is running. Pass its file and revision to the following tools.
+Check `workspace_status.mode` before editing. The selected file determines
+whether the IDE compiles a console or graphics program. If `waitingForInput`
+is true, ask the developer to send a line, choose EOF or stop the program.
+
+After `build_and_run`, poll `workspace_status` until `building` is false.
+An older app can keep running after a failed build. Require `outputCurrent`
+before using output and also check `running` before interacting with an app.
+Pass its file and revision to the following tools.
 
 | Tool | Result |
 | --- | --- |
@@ -316,7 +330,10 @@ Find the control again after a change in layout. Action IDs use CUI's scoped
 identity or a parameter's inspector and member name. Structural nodes use
 frame positions. A label change can change the ID of a label-based control.
 Do not store these handles across rebuilds. Use distinct CUI identities
-for repeated controls. Ambiguous targets are rejected.
+for repeated controls. The IDE rejects IDs that are ambiguous in the last
+frame. If another control acquires the same ID during delivery, the first
+control can already have acted. A delivered ambiguity error requires
+inspection before any retry.
 
 Use zero-based indexes for choices and pagination. Text replacement reports
 a change to the app without submitting or emulating keystrokes. Password
@@ -571,6 +588,14 @@ The Patch bay app accepts wires 10 to 20 and 21 to 30. It counts but
 declines a compatible clock connection from 11 to 31. The pad reports
 accepted clicks in a label. The test checks that readback independently
 of WebMCP delivery.
+
+### Confirmation buttons
+
+For `confirm_button`, inspect the label, confirmLabel and intended effect
+before invoking `confirm`. Each request sends one pointer click on the
+visible control. CUI still handles arming, expiration and cancellation.
+A click can confirm an already armed button. Check the application after
+each click. The dispatch result alone cannot establish confirmation.
 
 ### Menus, popovers, dialogs and sheets
 

@@ -249,7 +249,7 @@ export function generateWebMCP(bindings, cui, generator) {
     /typedef struct (cui_\w+_opts)\s*\{([^}]*)\}/g))
     fields.set(name, new Set(Array.from(body.matchAll(/\b(\w+)\s*;/g), m => m[1])));
 
-  function emit(fn, role, mode, result, types, body) {
+  function emit(fn, role, mode, result, types, body, before = "") {
     const args = types.map((_,i) => i ? 'a'+i : 'u');
     const params = types.map((t,i) => t+' '+args[i]).join(', ').replace(/\bbool\b/g,'_Bool');
     // Suppress implementation details when one widget draws another.
@@ -259,6 +259,7 @@ ${result} __wrap_${fn}(${params}) {
   ${mode==='overlay'?'unsigned trigger=cui_make_id(u,a1); int trigger_disabled=cui_is_disabled(u);':''}
   ${fn==='cui_tree_begin'?'unsigned tree_key=cui_make_id(u,a1);':''}
   ${mode==='property'?'const char *field = ide_field; ide_field = 0;':''}
+  ${before}
   ide_depth++;
   ${result === 'void' ? '' : result+' r = '}__real_${fn}(${args.join(',')});
   if (!--ide_depth) { ${body} }
@@ -270,7 +271,7 @@ ${result} __wrap_${fn}(${params}) {
     /^(\w+|const char \*) (cui_(\w+))\((cui_ctx \*[^()]*)\);$/gm)) {
     const types = params.split(', ');
     const role = name.replace(/_ex$/, '').replace(/^table_cell_text$/, 'cell_text');
-    const bind = (mode,body) => emit(fn,role,mode,ret==='bool'?'_Bool':ret,types,body);
+    const bind = (mode,body,before) => emit(fn,role,mode,ret==='bool'?'_Bool':ret,types,body,before);
     if (role==='inspector_begin' || role==='inspector_end') continue;
     const opts = types.at(-1).match(/^const (cui_\w+_opts) \*$/)?.[1];
     const o = 'a'+(types.length-1);
@@ -284,6 +285,13 @@ ${result} __wrap_${fn}(${params}) {
     const scope = role.replace(/_(begin|end)$/, '');
     if (role.endsWith('_begin') && Object.hasOwn(overlays,scope)) {
       emit(fn,scope,'overlay','_Bool',types,overlay(scope));
+      continue;
+    }
+    if (role==='confirm_button') {
+      // Let CUI handle both clicks, timeout, cancellation and the return value.
+      bind('trigger',`cui_rect rect=cui_last_rect(u);
+        __ide_widget("confirm_button:trigger",cui_make_id(u,a1),a1,0,cui_is_disabled(u),
+          &rect,0,0,0,a2 && a2->confirm_label?a2->confirm_label:"Click to confirm",cui_last_hovered(u),0);`);
       continue;
     }
     if (role==='confirm_popover') {
@@ -423,7 +431,11 @@ ${result} __wrap_${fn}(${params}) {
       const disabled = flags.length ? o+' && ('+flags.join(' || ')+')' : '0';
       const checks = [guard,value==='0'?'':value].filter(Boolean);
       const hook = role==='button' ? `ide_button(u,a1,${disabled},r);` : '';
-      bind(kind,`if (${checks.map(c=>c+' && ').join('')}ide_action(u,"${role}:${kind}",a1,${title},${disabled},${value},${info})) ${changed} ${hook}`);
+      const action = `${checks.map(c=>c+' && ').join('')}ide_action(u,"${role}:${kind}",a1,${title},${disabled},${value},${info})`;
+      // CUI computes color_out while drawing. Supply the edited value first.
+      if (role==='gradient_slider')
+        bind(kind,`if (edited) ${changed}`,`int edited = !ide_depth && ${action};`);
+      else bind(kind,`if (${action}) ${changed} ${hook}`);
     } else if (name.endsWith('_ex') || ['heading','label','secondary','muted','code','kbd','icon',
       'cell_text','data_grid_cell_text','nav_section','menu_label','gauge','meter','progress_ring',
       'range_slider','calendar','color_picker','time_dial','range_calendar','stepper','breadcrumb'].includes(role)) {

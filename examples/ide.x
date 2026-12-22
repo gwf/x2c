@@ -1044,7 +1044,8 @@ static void draw(Ui ui) {
 static void workspace_tool(int tool) {
   Document d = docs[selected];
   if (tool >= 4 && !creating && !building && !console_running) {
-    if (tool == 4 && !d.unsaved && ide_replace(d.source.buffer, d.source.capacity)) {
+    if (tool == 4 && !d.unsaved && ide_replace(d.source.buffer, d.source.capacity,
+                                                selected >= local_start ? d.path : NULL)) {
       change_view(SOURCE);
       draft_changed();
     }
@@ -1052,7 +1053,8 @@ static void workspace_tool(int tool) {
   }
   if (tool == 1) ide_source(d.path, d.source.buffer);
   else ide_workspace(d.path, status, strcmp(d.source.buffer, d.original) != 0, building,
-                     live || console_running, attempt && ide_matches(d.source.buffer, true));
+                     live || console_running, attempt && ide_matches(d.source.buffer, true),
+                     selected >= CONSOLE_COUNT, docs[selected].unsaved, waiting);
   ide_result(revision, attempt, launched, previous);
   if (tool == 3) {
     for (int i = 0; i < logbook.count; i++) {
