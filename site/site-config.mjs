@@ -50,5 +50,6 @@ export function isIndexedHtmlFile(relativeFile) {
   const portableFile = relativeFile.replaceAll("\\", "/");
   return portableFile.endsWith(".html") &&
     !portableFile.startsWith("secret/") &&
+    !portableFile.startsWith("examples/run/") &&
     !unindexedHtmlFiles.has(portableFile);
 }

@@ -20,8 +20,8 @@
   <p id="status" role="status">Loading demo...</p>
   <div id="fallback" hidden>
     <img id="preview" hidden alt="">
-    <p>Run this demo from an x2c checkout</p>
-    <pre><code id="command"></code></pre>
+    <div id="native"><p>Run this demo from an x2c checkout</p>
+    <pre><code id="command"></code></pre></div>
   </div>
 </section>
 <noscript>This demo needs JavaScript and WebAssembly.</noscript>
@@ -37,7 +37,9 @@
     (location.search === "?stress" ? "stress" : "gallery");
   function stop(text) {
     document.getElementById("status").textContent = text;
-    document.getElementById("command").textContent = "make -C packages/x2cui run-" + program;
+    const command = document.body.dataset.command ?? "make -C packages/x2cui run-" + program;
+    document.getElementById("command").textContent = command;
+    document.getElementById("native").hidden = !command;
     const preview = document.getElementById("preview");
     if (document.body.dataset.preview) {
       preview.src = document.body.dataset.preview;

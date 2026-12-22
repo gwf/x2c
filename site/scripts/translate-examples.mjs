@@ -1,4 +1,5 @@
 // Generate the C and header shown alongside each complete gallery program.
+import { apps } from "./apps.mjs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
@@ -61,7 +62,7 @@ const checkedPackages = new Set();
 const prefixVariables = { x2cui: "CUI_PREFIX", raylib: "RAYLIB_PREFIX" };
 
 function packageIncludes(source) {
-  const [area, pkg] = source.split("/");
+  const [area, pkg] = source.startsWith("examples/cbn/") ? ["packages", "x2cui"] : source.split("/");
   if (area !== "packages" || !Object.hasOwn(prefixVariables, pkg)) return [];
   const dir = path.join("packages", pkg);
   if (!checkedPackages.has(pkg)) {
@@ -70,13 +71,19 @@ function packageIncludes(source) {
   }
   // package.mk verifies an explicit prefix, or prepares deps from its manifest.
   const prefix = process.env[prefixVariables[pkg]] || "deps";
-  return ["-I", path.resolve(root, dir, prefix, "include")];
+  const flags = ["-I", path.resolve(root, dir, prefix, "include")];
+  if (pkg === "x2cui")
+    flags.push("--x-include-dir", path.join(dir, "src"), "--x-include-dir", path.join(dir, "examples"));
+  return flags;
 }
 
+const sources = new Set(gallery.filter(entry => !entry.language)
+  .map(entry => entry.source ?? `examples/${entry.example}.x`));
+for (const { name, source } of apps)
+  if (name !== "gallery" && name !== "stress") sources.add(source);
+
 let rebuilt = 0;
-for (const entry of gallery) {
-  if (entry.language) continue;
-  const source = entry.source ?? `examples/${entry.example}.x`;
+for (const source of sources) {
   const out = path.join(cache, source.slice(0, -2));
   const flags = path.join(root, source.slice(0, -2) + ".flags");
   const extra = existsSync(flags)

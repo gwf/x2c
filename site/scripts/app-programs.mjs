@@ -1,4 +1,5 @@
 // Build the same standalone programs used by the package's web preview.
+import { apps } from "./apps.mjs";
 import { spawnSync } from "node:child_process";
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -20,9 +21,23 @@ function make(args) {
 
 if (process.argv[2] === "compile") {
   make(["wasm-runtime"]);
-  make(["-C", "packages/x2cui", "web"]);
+  make(["-C", "packages/x2cui", "-f", "Makefile", "-f", "../../examples/cbn/web.mk",
+    "builds/web/index.html", ...apps.filter(app => app.program === app.name)
+      .map(app => `builds/web/${app.name}.js`), "cbn-web"]);
 } else if (process.argv[2] === "install") {
   const shell = await readFile(new URL("index.html", web), "utf8");
+  for (const { name, program, title } of apps) {
+    const directory = new URL(`../examples/run/${name}/`, output);
+    const command = program !== name ? "" : ["gallery", "stress"].includes(name)
+      ? `make -C packages/x2cui run-${name}`
+      : `make -C packages/x2cui builds/${name} &amp;&amp; packages/x2cui/builds/${name}`;
+    await mkdir(directory, { recursive: true });
+    await writeFile(new URL("index.html", directory), shell
+      .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
+      .replace("<body>", `<body data-program="${name}" data-command="${command}" data-preview="../../posters/${name}.png">`));
+    for (const suffix of ["js", "wasm"])
+      await copyFile(new URL(`${program}.${suffix}`, web), new URL(`${name}.${suffix}`, directory));
+  }
   // The gallery app sits under the gallery's pages, which embed it with
   // `?page=NAME`; the stress test has the route to itself.
   for (const [program, route, title, description] of [
@@ -43,5 +58,5 @@ if (process.argv[2] === "compile") {
         new URL(`${program}.${suffix}`, directory));
   }
 } else {
-  throw new Error("Usage: node scripts/cui-demos.mjs compile|install");
+  throw new Error("Usage: node scripts/app-programs.mjs compile|install");
 }
