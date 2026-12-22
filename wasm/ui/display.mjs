@@ -14,6 +14,10 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
       if (name.startsWith('emscripten_asm_const_'))
         imports.env[name] = (address, ...rest) => fn(address - shift, ...rest);
     }
+    // SDL asks for this when it creates the window. Emscripten applies it to
+    // a main loop, which x2cui programs do not have, and logs an error.
+    // Return the success that Emscripten's own version would.
+    imports.env.eglSwapInterval = () => 1;
     if (interruptible) {
       // Only suspend after a long uninterrupted task. Normal frame yields
       // let the timer clear the deadline. Synchronous constructors cannot
