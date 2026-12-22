@@ -58,7 +58,7 @@ int main(void) {
   ui.set_theme(CUI_THEME_DARK);
   Map1D home = {0, 1}, map = home;
   bool detail = false;
-  static Diagram d;
+  Diagram *d = xcalloc(1, sizeof *d);
   cui_texture image = 0;
   cui_image_view view = {0};
   bool zoom_controls = false;
@@ -115,7 +115,7 @@ int main(void) {
         double until = Time.monotonic().total_seconds() + 0.005;
         int first = d.column;
         do {
-          sample(d, map);
+          sample(*d, map);
           d.r += d.increment;
           d.column++;
         } while (d.column < cols && Time.monotonic().total_seconds() < until);

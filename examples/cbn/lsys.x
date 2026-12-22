@@ -157,8 +157,8 @@ int main(void) {
   System s = presets[index];
   TextField axiom = TextField.of(s.axiom, 256);
   TextField rules = TextField.of(s.rules, 2048);
-  static Figure figure;
-  static cui_color pixels[PIXELS];
+  Figure *figure = xcalloc(1, sizeof *figure);
+  cui_color *pixels = xcalloc(PIXELS, sizeof *pixels);
   cui_texture image = 0;
   cui_image_view view = {0};
   bool zoom_controls = false;
@@ -215,8 +215,8 @@ int main(void) {
         System drawing = s;
         drawing.axiom = axiom.text();
         drawing.rules = rules.text();
-        error = draw(figure, drawing);
-        if (!error) error = paint(figure, width, height, pixels);
+        error = draw(*figure, drawing);
+        if (!error) error = paint(*figure, width, height, pixels);
         if (!error) {
           if (resized) {
             if (image) ui.image_destroy(image);

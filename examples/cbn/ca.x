@@ -118,7 +118,7 @@ int main(void) {
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
   static World world;
-  static cui_color pixels[CAPACITY];
+  cui_color *pixels = xcalloc(CAPACITY, sizeof *pixels);
   cui_color colors[] = {
     {9, 23, 40, 255}, {70, 231, 203, 255},
     {246, 188, 78, 255}, {218, 97, 215, 255}

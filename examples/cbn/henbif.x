@@ -58,7 +58,7 @@ int main(void) {
   ui.set_theme(CUI_THEME_DARK);
   Henon home = {false, 1.29, 0.3}, map = home;
   bool detail = false;
-  static Diagram d;
+  Diagram *d = xcalloc(1, sizeof *d);
   cui_texture image = 0;
   cui_image_view view = {0};
   bool zoom_controls = false;
@@ -118,7 +118,7 @@ int main(void) {
         double until = Time.monotonic().total_seconds() + 0.005;
         int first = d.column;
         do {
-          if (!sample(d, map)) {
+          if (!sample(*d, map)) {
             d.column = cols;
             break;
           }

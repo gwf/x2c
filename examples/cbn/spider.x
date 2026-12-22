@@ -29,8 +29,8 @@ typedef struct {
   int width, height, row, limit;
   double memory;
   double left, y, step;
-  unsigned short counts[PIXELS];
-  cui_color pixels[PIXELS];
+  unsigned short *counts;
+  cui_color *pixels;
 } Image;
 
 // Preview the entire view before refining it. Use square samples.
@@ -139,7 +139,9 @@ int main(void) {
   ui.set_theme(CUI_THEME_DARK);
   View home = {-0.75, 0, 2.5}, view = home, history[64];
   int level = 0;
-  static Image image;
+  Image image = {0};
+  image.counts = xcalloc(PIXELS, sizeof *image.counts);
+  image.pixels = xcalloc(PIXELS, sizeof *image.pixels);
   image.memory = 0.5;
   // The canvas paints after selection updates the box and texture.
   Plot plot = {0}, *display = &plot;

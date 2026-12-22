@@ -127,7 +127,7 @@ int main(void) {
   int index = 0;
   double depth = 3;
   enum { MAX_SIDE = 1280 };
-  static cui_color pixels[MAX_SIDE * MAX_SIDE];
+  cui_color *pixels = xcalloc(MAX_SIDE * MAX_SIDE, sizeof *pixels);
   Paper paper = {.mark = true, .pixels = pixels};
   cui_texture image = 0;
   cui_image_view view = {0};
