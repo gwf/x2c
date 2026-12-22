@@ -109,7 +109,8 @@ counting example actions twice. It does
 not enable localhost tracking or hash-based pageviews.
 
 Example selections carry `example`, `section`, and `method`; example actions
-carry `example`, `action`, and `surface`. Only authored example identities and
+carry `example`, `action`, and `surface`. Run sends `play`. Edit will send `edit`.
+Only authored example identities and
 action names are supplied. A successful copy is an action, not evidence of
 installation or a successful local run. Real event receipt requires a separate
 production verification after activation; local handler checks cannot prove it.

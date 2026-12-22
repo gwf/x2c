@@ -1,0 +1,55 @@
+---
+import GeneratedSource from "./GeneratedSource.astro";
+const { entry, app, surface, showSource = true } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const programs = import.meta.env.DEV
+  ? `/@fs${import.meta.env.X2C_REPOSITORY_ROOT}builds/wasm/playground/`
+  : `${import.meta.env.BASE_URL}playground/programs/`;
+const threadPrograms = import.meta.env.DEV
+  ? `/@fs${import.meta.env.X2C_REPOSITORY_ROOT}builds/wasm/playground/threaded/`
+  : `${import.meta.env.BASE_URL}workers/threaded/`;
+const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
+---
+<div class="run-panel" data-example={entry?.id ?? app} data-surface={surface} data-app={app} data-playground={app || entry?.nativeReason ? undefined : ""} data-programs={app || entry?.nativeReason ? undefined : entry?.profile === "threads" ? threadPrograms : programs} data-profile={entry?.profile}>
+  {showSource && entry && <GeneratedSource path={entry.path} source={entry.source} />}
+  {app ? <div class="app-player">
+    <div class="reading-run">
+      <button type="button" data-run>Run</button>
+      <button type="button" data-stop hidden>Stop</button>
+      <a href={`${base}examples/run/${app}/`} target="_blank" rel="noopener">Open in a new tab</a>
+    </div>
+    <div class="app-screen">
+      <img src={`${base}examples/posters/${app}.png`} alt={entry?.label ?? app} width="960" height="600" loading="lazy" />
+    </div>
+  </div> : entry.nativeReason ? <>
+    <p class="reading-run">{entry.nativeReason}</p>
+    {entry.output && <section class="reading-output reading-output-expected" aria-label="Program results">
+      <div><h3>Expected output</h3><pre aria-label="Expected output">{entry.output}</pre></div>
+    </section>}
+  </> : <>
+    <div class="reading-run"><button type="button" data-run hidden>Run</button><button type="button" data-stop hidden>Stop</button>{["love/files", "power/counting"].includes(entry.id) && <label>Input file <input type="file" data-input-file multiple /></label>}<span data-status role="status"></span></div>
+    <div data-downloads></div>
+    <section class="reading-output" data-output-comparison aria-label="Program results">
+      <div><h3 data-output-title>Actual output</h3><pre data-output role="log" aria-label="Actual output"></pre></div>
+      <div><h3>Expected output</h3><pre data-expected-output aria-label="Expected output">{entry.output || "No console output."}</pre></div>
+    </section>
+    <script type="application/json" data-examples set:html={json([entry].map(({id,path,source,program,output})=>({id,path,source,program,output})))} />
+  </>}
+</div>
+<script>
+  import { setupExampleRunner } from "../lib/example-runner";
+  import { setupAppPanel } from "../lib/app-panel";
+  import { trackExampleAction } from "../lib/analytics";
+  for (const panel of document.querySelectorAll<HTMLElement>(".run-panel")) {
+    if (panel.dataset.app) setupAppPanel(panel);
+    else if (panel.hasAttribute("data-playground")) setupExampleRunner(panel);
+    panel.querySelector("[data-run]")?.addEventListener("click", () => trackExampleAction(panel, "play"));
+  }
+</script>
+<style>
+  .run-panel, .app-player { min-width: 0; }
+  .app-screen { width: 100%; aspect-ratio: 8 / 5; min-height: 300px; background: var(--code); }
+  .app-screen img, .app-screen :global(iframe) { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; }
+  .app-screen [hidden] { display: none; }
+  .reading-run a { margin-left: auto; }
+</style>
