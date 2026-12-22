@@ -8,7 +8,7 @@ const programs = import.meta.env.DEV
 const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
 ---
 <div class="run-panel" data-example={entry?.id ?? app} data-surface={surface} data-app={app} data-playground={app || entry?.nativeReason ? undefined : ""} data-programs={app || entry?.nativeReason ? undefined : programs}>
-  {showSource && entry && <GeneratedSource path={entry.path} source={entry.source} />}
+  {!app && showSource && <GeneratedSource path={entry.path} source={entry.source} />}
   {app ? <div class="app-player">
     <div class="reading-run">
       <button type="button" data-run>Run</button>
@@ -32,6 +32,7 @@ const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
     </section>
     <script type="application/json" data-examples set:html={json([entry].map(({id,path,source,program,output})=>({id,path,source,program,output})))} />
   </>}
+  {app && showSource && entry && <GeneratedSource path={entry.path} source={entry.source} />}
 </div>
 <script>
   import { setupExampleRunner } from "../lib/example-runner";
@@ -45,6 +46,7 @@ const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
 </script>
 <style>
   .run-panel, .app-player { min-width: 0; }
+  .app-player { margin-bottom: 24px; }
   .app-screen { width: 100%; aspect-ratio: 8 / 5; min-height: 300px; background: var(--code); }
   .app-screen img, .app-screen :global(iframe) { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; }
   .app-screen [hidden] { display: none; }

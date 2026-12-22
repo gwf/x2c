@@ -1,0 +1,13 @@
+---
+import ExampleShelf from "../../../components/ExampleShelf.astro";
+import { articles } from "../../../lib/examples";
+const cards = [
+  ...articles.map(article => article.frontmatter),
+  { slug: "from-c", title: "From C to x2c", description: "Rewrite a word-frequency program in eight steps, from 183 lines of C to a reusable parallel API." },
+  { slug: "shootout", title: "Programming language shootout", description: "What ten benchmark programs reveal about data representation, runtime, and source size in x2c." },
+];
+---
+<ExampleShelf title="In depth" description="Follow a program from source code to results.">
+  <ul>{cards.map(({ slug, title, description }) =>
+    <li><a href={`../${slug}/`}><strong>{title}</strong>{description}</a></li>)}</ul>
+</ExampleShelf>

@@ -79,16 +79,12 @@ export const exampleEntries: {
   article?: ExampleMarkdown; recipe?: string; description?: string;
 }[] = [...galleryEntries, ...programEntries];
 export const tourSections = { love: "Love", power: "Power", magic: "Magic" };
-export const exampleSections = ["packages", "programs"];
+export const exampleSections = ["packages"];
 
 // All entry points use the same complete-example destination.
 export const exampleRoute = (entry: typeof exampleEntries[number]) => entry.article
   ? `${entry.article.frontmatter.slug}/`
   : `${entry.section in tourSections ? "../tour/" : ""}${entry.section}/#${entry.id.replaceAll("/", "-")}`;
-export const exampleRoutes = {
-  ...Object.fromEntries(exampleEntries.map(entry => [entry.id, exampleRoute(entry)])),
-};
-
 // Only the optional web SDK supplies the package and its runtime.
 const uiNames = process.env.X2C_TRY_DIR && existsSync(join(process.env.X2C_TRY_DIR, "ui", "host.mjs"))
   ? ["counter", "orders", "mail", "todo"] : [];

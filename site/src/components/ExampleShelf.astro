@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+const { title, description } = Astro.props;
+---
+<BaseLayout title={`${title} | x2c`} description={description}>
+  <SiteHeader slot="header" />
+  <div class="shelf">
+    {title !== "Examples" && <a href={`${import.meta.env.BASE_URL}examples/`}>examples</a>}
+    <h1>{title}</h1>
+    <p>{description}</p>
+    <slot />
+  </div>
+  <SiteFooter slot="footer" />
+</BaseLayout>
+<style>
+  .shelf { max-width: 72rem; margin: auto; padding: clamp(2rem, 6vw, 5rem) 1.5rem; }
+  h1, .shelf :global(h2) { font: 400 clamp(3rem, 7vw, 5.5rem)/1.1 "Instrument Serif", Georgia, serif; margin: 0; }
+  .shelf :global(h2) { font-size: 2.25rem; margin-top: 2rem; }
+  .shelf :global(ul) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem; }
+  .shelf :global(li a) { display: block; color: inherit; border-top: 1px solid var(--line); padding-top: 1rem; text-decoration: none; }
+  .shelf :global(li a:hover) { color: var(--red-text); }
+  .shelf :global(strong) { display: block; font: 400 2rem/1.2 "Instrument Serif", Georgia, serif; margin-bottom: .5rem; }
+  .shelf :global(img) { width: 100%; height: auto; border: 1px solid var(--line); }
+  @media (max-width: 700px) { .shelf :global(ul) { grid-template-columns: 1fr; } }
+</style>

@@ -24,8 +24,8 @@ for attempt in range(12):
         actual = json.loads(read("website-deployment.json"))
         if actual != expected:
             raise ValueError("live website deployment differs")
-        for path in ("index.html", "demos/", "demos/gallery/", "demos/stress/",
-                     "demos/gallery.png", "demos/stress.png"):
+        for path in ("index.html", "tour/", "examples/", "examples/apps/gallery/",
+                     "examples/apps/stress/"):
             local = args.site / path
             if path.endswith("/"):
                 local /= "index.html"

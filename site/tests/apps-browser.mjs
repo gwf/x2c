@@ -5,8 +5,8 @@ import { chromium } from "playwright";
 const site = new URL(process.argv[2]);
 const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
 try {
-  for (const [program, route] of [["gallery", "gallery/app"], ["stress", "stress"]]) {
-    const url = new URL(`demos/${route}/`, site).href;
+  for (const program of ["gallery", "stress"]) {
+    const url = new URL(`examples/run/${program}/`, site).href;
     const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
     const wasm = page.waitForResponse(response => response.url().endsWith(`/${program}.wasm`));
     await page.goto(url);
@@ -56,7 +56,7 @@ try {
   }
   // A component page embeds one gallery page and shows its source.
   const component = await browser.newPage({ viewport: { width: 1400, height: 900 } });
-  await component.goto(new URL("demos/gallery/buttons/", site).href);
+  await component.goto(new URL("examples/apps/gallery/buttons/", site).href);
   assert.ok(await component.locator(".source").getByText("page_buttons").count());
   const frame = component.frameLocator("iframe");
   await frame.locator("#notice").waitFor({ state: "hidden" });
@@ -70,7 +70,7 @@ try {
   const page = await browser.newPage();
   for (const suffix of ["", "gallery/", "stress/"]) {
     await page.goto(new URL(`secret/${suffix}`, site).href);
-    await page.waitForURL(new URL(`demos/${suffix}`, site).href);
+    await page.waitForURL(new URL(`examples/apps/${suffix}`, site).href);
   }
   await page.goto(new URL("tour/love/", site).href);
   assert.ok(await page.getByText("Generated C", { exact: true }).count());

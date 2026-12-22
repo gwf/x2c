@@ -403,9 +403,9 @@ to-do list, the mail list, the orders table, and every scene off screen:
   CUI's header has no scene.
 
 Run the gallery and stress test in your browser at the
-[public showcase](https://x2c-lang.dev/demos/). Both use the same x2c source
+[public showcase](https://x2c-lang.dev/examples/apps/). Both use the same x2c source
 as the native examples. The
-[component gallery](https://x2c-lang.dev/demos/gallery/) shows each page
+[component gallery](https://x2c-lang.dev/examples/apps/gallery/) shows each page
 beside its source. The browser build needs Emscripten and x2c's browser runtime:
 
 ```sh

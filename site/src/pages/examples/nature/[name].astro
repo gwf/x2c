@@ -1,0 +1,9 @@
+---
+import AppExample from "../../../components/AppExample.astro";
+import { nature } from "../../../lib/nature";
+
+export function getStaticPaths() {
+  return nature.map(app => ({ params: { name: app.name }, props: app }));
+}
+---
+<AppExample {...Astro.props} />

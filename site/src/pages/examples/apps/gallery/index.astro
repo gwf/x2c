@@ -1,22 +1,22 @@
 ---
-import BaseLayout from "../../../layouts/BaseLayout.astro";
-import SiteHeader from "../../../components/SiteHeader.astro";
-import SiteFooter from "../../../components/SiteFooter.astro";
-import { sitePath } from "../../../../site-config.mjs";
-import { galleryGroups, galleryPages } from "../../../lib/x2cui-gallery";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import SiteHeader from "../../../../components/SiteHeader.astro";
+import SiteFooter from "../../../../components/SiteFooter.astro";
+import { sitePath } from "../../../../../site-config.mjs";
+import { galleryGroups, galleryPages } from "../../../../lib/x2cui-gallery";
 ---
 
 <BaseLayout title="Component gallery | x2c"
   description="Every x2cui component page running live in the browser, beside the x2c that draws it.">
   <SiteHeader slot="header" />
   <section class="landing">
-    <p class="trail"><a href={sitePath("/demos/")}>Demos</a></p>
+    <p class="trail"><a href={sitePath("/examples/apps/")}>Apps</a></p>
     <h1>Component gallery</h1>
     <p class="lede">{`Try the controls on any of the ${galleryPages.length} pages and read
       the x2c code beside them. Each page uses x2cui to draw CUI components.
       We compile the same source to WebAssembly for the browser and to
       native code for the desktop.`}</p>
-    <p class="app"><a href={sitePath("/demos/gallery/app/")}>Open the whole
+    <p class="app"><a href={sitePath("/examples/run/gallery/")}>Open the whole
       gallery as one app <span aria-hidden="true">&rarr;</span></a></p>
     {galleryGroups.map(group => (
       <section class="group">
@@ -24,7 +24,7 @@ import { galleryGroups, galleryPages } from "../../../lib/x2cui-gallery";
         <ul>
           {group.pages.map(page => (
             <li>
-              <a href={sitePath(`/demos/gallery/${page.slug}/`)}>
+              <a href={sitePath(`/examples/apps/gallery/${page.slug}/`)}>
                 <h3>{page.title}</h3>
                 <p>{page.description}</p>
               </a>

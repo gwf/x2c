@@ -16,7 +16,7 @@ export const unindexedHtmlFiles = new Set([
   "app/index.html",
   "flight/index.html",
   "try/app/index.html",
-  "playground/index.html",
+  "examples/programs/index.html",
   "examples/love/index.html",
   "examples/power/index.html",
   "examples/magic/index.html",
@@ -54,6 +54,7 @@ export function htmlFileRoute(relativeFile) {
 export function isIndexedHtmlFile(relativeFile) {
   const portableFile = relativeFile.replaceAll("\\", "/");
   return portableFile.endsWith(".html") &&
+    !portableFile.startsWith("demos/") &&
     !portableFile.startsWith("secret/") &&
     !portableFile.startsWith("examples/run/") &&
     !unindexedHtmlFiles.has(portableFile);

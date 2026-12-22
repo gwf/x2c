@@ -36,7 +36,7 @@ added features where they help and keep ordinary C elsewhere.
 
 Try the [browser examples](https://x2c-lang.dev/examples/) to run WebAssembly
 and compare x2c with the generated C source and header side by side. Open the
-[live x2cui demos](https://x2c-lang.dev/demos/) to interact with the WebGL 2
+[live x2cui demos](https://x2c-lang.dev/examples/apps/) to interact with the WebGL 2
 gallery and stress test.
 
 ## A small example

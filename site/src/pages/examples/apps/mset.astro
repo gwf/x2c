@@ -1,8 +1,8 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import SiteHeader from "../../components/SiteHeader.astro";
-import SiteFooter from "../../components/SiteFooter.astro";
-import { sitePath } from "../../../site-config.mjs";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import { sitePath } from "../../../../site-config.mjs";
 
 // flake.org hosts the viewer; this page embeds it at one chosen view.
 const view = "view=-0.5140530095408733,0.6867114358692332,633341.4768328925" +
@@ -14,7 +14,7 @@ const viewer = `https://flake.org/apps/mset/still.html#${view}`;
   description="An interactive Mandelbrot set explorer written in x2c, running in your browser.">
   <SiteHeader slot="header" />
   <section class="mset">
-    <p class="trail"><a href={sitePath("/demos/")}>Demos</a></p>
+    <p class="trail"><a href={sitePath("/examples/apps/")}>Apps</a></p>
     <h1>MSet</h1>
     <p class="lede">An interactive Mandelbrot set explorer written in x2c.
       This WebAssembly viewer and the native apps for macOS and Linux use

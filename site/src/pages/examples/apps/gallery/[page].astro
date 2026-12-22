@@ -1,14 +1,14 @@
 ---
 import { codeToHtml } from "shiki";
-import grammar from "../../../../../etc/vsc-extension/syntaxes/x2c.tmLanguage.json";
-import { x2cDarkTheme } from "../../../../shiki-x2c-theme.mjs";
-import BaseLayout from "../../../layouts/BaseLayout.astro";
-import SiteHeader from "../../../components/SiteHeader.astro";
-import SiteFooter from "../../../components/SiteFooter.astro";
-import { sitePath } from "../../../../site-config.mjs";
+import grammar from "../../../../../../etc/vsc-extension/syntaxes/x2c.tmLanguage.json";
+import { x2cDarkTheme } from "../../../../../shiki-x2c-theme.mjs";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import SiteHeader from "../../../../components/SiteHeader.astro";
+import SiteFooter from "../../../../components/SiteFooter.astro";
+import { sitePath } from "../../../../../site-config.mjs";
 import {
   galleryGroups, galleryPages, type GalleryPage
-} from "../../../lib/x2cui-gallery";
+} from "../../../../lib/x2cui-gallery";
 
 export function getStaticPaths() {
   return galleryPages.map(page => ({ params: { page: page.slug }, props: { page } }));
@@ -16,7 +16,7 @@ export function getStaticPaths() {
 
 const { page } = Astro.props as { page: GalleryPage };
 const sources = import.meta.glob(
-  "../../../../../packages/x2cui/examples/gallery/*.x",
+  "../../../../../../packages/x2cui/examples/gallery/*.x",
   { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const source = Object.entries(sources)
   .find(([path]) => path.endsWith(`/${page.file}`))![1];
@@ -33,7 +33,7 @@ const html = await codeToHtml(shown, {
 const index = galleryPages.indexOf(page);
 const previous = galleryPages[(index + galleryPages.length - 1) % galleryPages.length];
 const next = galleryPages[(index + 1) % galleryPages.length];
-const app = sitePath(`/demos/gallery/app/?page=${page.slug}`);
+const app = sitePath(`/examples/run/gallery/?page=${page.slug}`);
 const sourceRoot = "https://github.com/gwf/x2c/blob/main/packages/x2cui/examples/gallery";
 const sourceUrl = `${sourceRoot}/${page.file}`;
 ---
@@ -47,7 +47,7 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
           <h2>{group.name}</h2>
           <ul>
             {group.pages.map(entry => (
-              <li><a href={sitePath(`/demos/gallery/${entry.slug}/`)}
+              <li><a href={sitePath(`/examples/apps/gallery/${entry.slug}/`)}
                 aria-current={entry === page ? "page" : undefined}>{entry.title}</a></li>
             ))}
           </ul>
@@ -56,8 +56,8 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
     </nav>
     <article>
       <p class="trail">
-        <a href={sitePath("/demos/")}>Demos</a>{" / "}
-        <a href={sitePath("/demos/gallery/")}>Component gallery</a>
+        <a href={sitePath("/examples/apps/")}>Apps</a>{" / "}
+        <a href={sitePath("/examples/apps/gallery/")}>Component gallery</a>
       </p>
       <h1>{page.title}</h1>
       <p class="lede">{page.description}</p>
@@ -98,9 +98,9 @@ const sourceUrl = `${sourceRoot}/${page.file}`;
         title, description)</code>, a short helper in{" "}
         <a href={`${sourceRoot}/state.x`}>state.x</a>.</p>
       <nav class="turn" aria-label="Previous and next pages">
-        <a href={sitePath(`/demos/gallery/${previous.slug}/`)} rel="prev">
+        <a href={sitePath(`/examples/apps/gallery/${previous.slug}/`)} rel="prev">
           <small>Previous</small>{previous.title}</a>
-        <a href={sitePath(`/demos/gallery/${next.slug}/`)} rel="next">
+        <a href={sitePath(`/examples/apps/gallery/${next.slug}/`)} rel="next">
           <small>Next</small>{next.title}</a>
       </nav>
     </article>

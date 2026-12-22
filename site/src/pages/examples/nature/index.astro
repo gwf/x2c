@@ -1,0 +1,14 @@
+---
+import ExampleShelf from "../../../components/ExampleShelf.astro";
+import { groups, nature } from "../../../lib/nature";
+---
+<ExampleShelf title="Nature" description="Change the rules of a simulation and watch the patterns that emerge.">
+  {Object.keys(groups).map(group => <section>
+    <h2>{group}</h2>
+    <ul>{nature.filter(app => app.group === group).map(({ name, title, note }) =>
+      <li><a href={`${name}/`}>
+        <img src={`../posters/${name}.png`} width="960" height="600" loading="lazy" alt="" />
+        <strong>{title}</strong>{note}
+      </a></li>)}</ul>
+  </section>)}
+</ExampleShelf>

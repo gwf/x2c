@@ -1,8 +1,8 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import SiteHeader from "../../components/SiteHeader.astro";
-import SiteFooter from "../../components/SiteFooter.astro";
-import { sitePath } from "../../../site-config.mjs";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import { sitePath } from "../../../../site-config.mjs";
 
 // flake.org hosts the editor; this page embeds its app page.
 // ?welcome opens Welcome.md on every visit.
@@ -13,7 +13,7 @@ const editor = "https://flake.org/apps/mdedit/app.html?welcome";
   description="A Markdown editor written in x2c that formats as you type, running in your browser.">
   <SiteHeader slot="header" />
   <section class="mdedit">
-    <p class="trail"><a href={sitePath("/demos/")}>Demos</a></p>
+    <p class="trail"><a href={sitePath("/examples/apps/")}>Apps</a></p>
     <h1>MDEdit</h1>
     <p class="lede">MDEdit formats text as you type and saves it as plain Markdown.
       We use the same x2c source for this WebAssembly app, the native macOS

@@ -71,14 +71,13 @@ is built.
 
 ## Public interface demos
 
-`/demos/` links to the component gallery, frame timing stress test, MDEdit,
-and MSet.
+`/examples/apps/` lists eight apps. The former `/demos/` URLs forward
+to their new locations.
 Each public demo has a canonical URL and a sitemap entry. The former
 `/secret/` URLs redirect to their public equivalents and retain `noindex`.
 
 The normal `npm run build` builds x2c's WebAssembly runtime and the x2cui
 web targets, then installs 45 programs under `dist/examples/run/`.
-The gallery and stress test also run under `dist/demos/`.
 Run `node site/scripts/capture-posters.mjs URL` against a local preview
 to refresh the images in `site/public/examples/posters/`.
 Emscripten 6.0.13, a native compiler, and Python 3 are required; Linux also

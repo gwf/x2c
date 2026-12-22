@@ -1,0 +1,12 @@
+---
+import Forward from "../../components/Forward.astro";
+import { galleryPages } from "../../lib/x2cui-gallery";
+
+export function getStaticPaths() {
+  return [undefined, "gallery", "gallery/app", "stress", "mdedit", "mset",
+    ...galleryPages.map(page => `gallery/${page.slug}`)]
+    .map(route => ({ params: { route } }));
+}
+const { route } = Astro.params;
+---
+<Forward to={route === "gallery/app" ? "examples/run/gallery/" : `examples/apps/${route ? route + "/" : ""}`} />

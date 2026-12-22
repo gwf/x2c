@@ -1,14 +1,13 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import SiteHeader from "../../components/SiteHeader.astro";
-import SiteFooter from "../../components/SiteFooter.astro";
-import ExamplesShell from "../../components/ExamplesShell.astro";
+import ExampleShelf from "../../components/ExampleShelf.astro";
+const shelves = [
+  ["nature", "Nature", "Change the rules of a simulation and watch the patterns that emerge."],
+  ["apps", "Apps", "Run a small interface or explore a complete application."],
+  ["packages", "Packages", "Use C libraries from x2c."],
+  ["in-depth", "In depth", "Follow a program from source code to results."],
+];
 ---
-<BaseLayout title="Examples | x2c" description="Browse x2c examples, from everyday values to complete programs.">
-  <SiteHeader slot="header" examples />
-  <ExamplesShell current="examples">
-    <h1>Learn x2c by example.</h1>
-    <a href={`${import.meta.env.BASE_URL}tour/`}>Tour</a>
-  </ExamplesShell>
-  <SiteFooter slot="footer" />
-</BaseLayout>
+<ExampleShelf title="Examples" description="Browse x2c examples, from everyday values to complete programs.">
+  <ul>{shelves.map(([path, title, description]) =>
+    <li><a href={`${path}/`}><strong>{title} &rarr;</strong>{description}</a></li>)}</ul>
+</ExampleShelf>

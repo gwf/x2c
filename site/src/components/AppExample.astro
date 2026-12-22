@@ -1,0 +1,26 @@
+---
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import ExamplesShell from "./ExamplesShell.astro";
+import RunPanel from "./RunPanel.astro";
+const { name, title, source: path, group, note } = Astro.props;
+const shelf = group ? "nature" : "apps";
+const entry = path && { path, label: title, id: `${shelf}/${name}`,
+  source: readFileSync(join(import.meta.env.X2C_REPOSITORY_ROOT, path), "utf8") };
+---
+<BaseLayout title={`${title} | x2c`} description={note ?? title}>
+  <SiteHeader slot="header" examples />
+  <ExamplesShell current={shelf}>
+    <article class="reading-example">
+      <p class="about-eyebrow"><a href="../">{shelf}</a>{group && ` / ${group}`}</p>
+      <h1>{title}</h1>
+      {note && <p>{note}</p>}
+      <RunPanel app={name} surface={shelf} entry={entry} />
+      {group && <p><a href={`https://github.com/gwf/x2c/blob/main/examples/cbn/README.md#${group.toLowerCase().replaceAll(" ", "-")}`}>Read about {title}</a></p>}
+    </article>
+  </ExamplesShell>
+  <SiteFooter slot="footer" />
+</BaseLayout>

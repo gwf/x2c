@@ -18,7 +18,7 @@ const saved = existsSync(manifest) ? readFileSync(manifest) : undefined;
 after(() => { if (saved) writeFileSync(manifest, saved); });
 
 // Prepares the precompiled programs, builds the site, and returns the
-// redirect, complete examples, and homepage.
+// Tour redirects, complete examples, and homepage.
 function render(env) {
   const prepared = spawnSync(process.execPath, [
     "scripts/playground-programs.mjs", "compile",
@@ -35,7 +35,6 @@ function render(env) {
     });
     assert.equal(result.status, 0, result.stdout + result.stderr);
     return {
-      page: readFileSync(join(destination, "playground/index.html"), "utf8"),
       love: readFileSync(join(destination, "tour/love/index.html"), "utf8"),
       magic: readFileSync(join(destination, "tour/magic/index.html"), "utf8"),
       power: readFileSync(join(destination, "tour/power/index.html"), "utf8"),
@@ -48,10 +47,7 @@ function render(env) {
 }
 
 test("without WebAssembly, galleries still link to complete examples", () => {
-  const { page, home, love, magic } = render({ WASM_CC: "x2c-missing-emcc" });
-  assert.doesNotMatch(page, /textarea|data-run|<select/);
-  assert.match(page, /location.replace/);
-  assert.match(page, /"love\/values":"\.\.\/tour\/love\/#love-values"/);
+  const { home, love, magic } = render({ WASM_CC: "x2c-missing-emcc" });
   assert.doesNotMatch(home, /Run in playground|playground\//);
   assert.match(home, /tour\/love\/#love-values/);
   assert.match(home, /tour\/magic\/#magic-autodiff/);
@@ -61,10 +57,9 @@ test("without WebAssembly, galleries still link to complete examples", () => {
 
 test("complete examples retain precompiled programs and expected output",
   { skip: !emcc && "emcc is not on PATH" }, () => {
-    const { page, home, love, power, magic, oldLove } = render({
+    const { home, love, power, magic, oldLove } = render({
       PLAYGROUND_REQUIRED: "1"
     });
-    assert.doesNotMatch(page, /data-playground/);
     assert.match(love, /data-programs="[^"]*playground\/programs\/"/);
     const examples = [...love.matchAll(
       /<script type="application\/json" data-examples>([\s\S]*?)<\//g)]

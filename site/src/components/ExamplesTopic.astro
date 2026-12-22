@@ -4,23 +4,20 @@ import RunPanel from "./RunPanel.astro";
 import { inSection } from "../lib/examples";
 import { exampleEntries, tourSections } from "../lib/example-catalog";
 const { topic = "love" } = Astro.props;
-const cards = import.meta.glob<string>("../../assets/social/*.svg", { query: "?url", import: "default", eager: true });
 const entries = topic in tourSections
   ? inSection(topic).map(slide => exampleEntries.find(entry => entry.slide === slide)!)
-  : exampleEntries.filter(entry => entry.section === topic && topic !== "programs" && !entry.article);
+  : exampleEntries.filter(entry => entry.section === topic && !entry.article);
 const titles = {
   love: "Everyday values and operations.",
   packages: "Package examples.",
   power: "Compose larger programs.",
   magic: "Extend the language.",
-  programs: "Complete programs.",
 };
 const descriptions = {
   love: "Values, text, and collections. Read down the page or choose an example from the index.",
   packages: "Use C libraries from x2c.",
   power: "Types, protocols, control flow, and concurrency, working together.",
   magic: "Operators, macros, and compile-time code that shape the language.",
-  programs: "Longer examples bring the pieces together.",
 };
 const notes = await Promise.all(entries.map(async entry => {
   if (!entry.slide) return entry.description ?? "";
@@ -43,13 +40,6 @@ const notes = await Promise.all(entries.map(async entry => {
     </details>
   </>}
 </header>
-{topic === "programs" && <ul class="program-cards">{exampleEntries.filter(entry => entry.section === "programs").map(entry => {
-  const slug = entry.article?.frontmatter.slug ?? entry.id.split("/").pop();
-  return <li><a href={`${import.meta.env.BASE_URL}examples/${slug}/`} aria-label={entry.label}>
-    <img src={cards[`../../assets/social/${slug}.svg`]} alt={entry.article?.frontmatter.title ?? entry.label}
-      width="1200" height="630" loading="lazy" />
-  </a></li>;
-})}</ul>}
 {entries.map((entry, i) => <article class="reading-example">
   <header id={entry.id.replaceAll("/", "-")}>{entry.slide?.frontmatter.title && <p class="about-eyebrow">{entry.label}</p>}<h2>{entry.slide?.frontmatter.title ?? entry.label}</h2></header>
   <div class="reading-example-prose" data-about-body set:html={notes[i]} />
@@ -59,25 +49,3 @@ const notes = await Promise.all(entries.map(async entry => {
     ? <div class="reading-local">Run locally:<pre><code>{entry.recipe}</code></pre></div>
     : <p class="reading-local">Run locally: <code>{entry.recipe ?? `x2c run ${entry.path}`}</code></p>}
 </article>)}
-<style>
-  .program-cards {
-    list-style: none;
-    padding: 0;
-    margin-block: 0;
-    margin-left: max(0px, calc((100% - var(--reading-width)) / 2));
-    margin-right: 0;
-    width: var(--reading-frame-width);
-    max-width: none;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-  }
-  @media (max-width: 700px) {
-    .program-cards { width: 100%; grid-template-columns: 1fr; }
-  }
-  .program-cards li { min-width: 0; }
-  .program-cards a { display: block; }
-  .program-cards img { display: block; width: 100%; height: auto; }
-  .program-cards a:hover { opacity: .9; }
-  .program-cards a:focus-visible { outline: 2px solid var(--red-text); outline-offset: 5px; }
-</style>
