@@ -3,7 +3,9 @@
 window.launch = async ({module, offset, asm, interruptible, embedded}, report, restore) => {
   const canvas = document.querySelector('canvas');
   if (!WebAssembly.Suspending) throw Error('x2cui requires WebAssembly JSPI.');
-  if (!canvas.getContext('webgl2')) throw Error('x2cui requires WebGL 2.');
+  const inspect = embedded && interruptible && WebAssembly.Module.exports(module).some(e=>e.name==='ide_snapshot');
+  const inspector = inspect ? await import('./inspect.mjs') : null;
+  if (!canvas.getContext('webgl2', {preserveDrawingBuffer:!!inspect})) throw Error('x2cui requires WebGL 2.');
   function instantiateWasm(imports, ready) {
     // User data changes the address of SDL's embedded JavaScript. The
     // host indexes those functions by address in the original link.
@@ -27,6 +29,7 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
       imports.env.__ide_yield = new WebAssembly.Suspending(() =>
         new Promise(resolve => setTimeout(resolve, 0)));
     }
+    if (inspector) inspector.inspectUI(imports.env, () => e.memory.buffer, () => e.ide_wake());
     // A program may call only the functions provided here. An ordinary
     // lookup would also find names that these objects inherit.
     for (const {module:from, name} of WebAssembly.Module.imports(module))
@@ -34,6 +37,26 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
         throw Error('Unavailable import: ' + from + '.' + name);
     const instance = new WebAssembly.Instance(module, imports);
     const e = instance.exports;
+    if (embedded && e.ide_snapshot) window.inspectApp = () => {
+      const memory = e.memory.buffer;
+      const data = new DataView(memory, Number(e.ide_snapshot.value));
+      const items = [];
+      const decoder = new TextDecoder();
+      for (let i = 0; i < Math.min(64, data.getUint32(4,true)); i++) {
+        const pos = 268 + i * 276;
+        const kind = data.getUint32(pos,true);
+        const bytes = new Uint8Array(memory, data.byteOffset + pos + 20, 256);
+        const label = decoder.decode(bytes.subarray(0, bytes.indexOf(0)));
+        if (!kind) items.push({role:"text",label});
+        else {
+          const [x,y,width,height] = [4,8,12,16].map(n => data.getFloat32(pos+n,true));
+          items.push({role:"button",label,disabled:kind!==1,x,y,width,height});
+        }
+      }
+      const pressed = new Uint8Array(memory, data.byteOffset + 12, 256);
+      return {frame:data.getUint32(0,true),items,pressedFrame:data.getUint32(8,true),
+        pressedLabel:decoder.decode(pressed.subarray(0,pressed.indexOf(0)))};
+    };
     // Opted-in apps publish one byte at the end of each frame. Read it
     // before SDL handles the key, without re-entering suspended Wasm.
     if (embedded && !(e.x2c_embed_keys instanceof WebAssembly.Global)) {

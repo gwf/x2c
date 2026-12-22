@@ -575,3 +575,53 @@ meta static String _prefix(List members) {
   while (n > 0 && first[n - 1] != '_') n--;
   return first[:n];
 }
+
+// Emit ordinary inspector rows. Options belong to the call site so two
+// views can edit the same record with different labels and bounds.
+meta List x2cui_parameters(List ui, List record, List changed, TypeInfo info, List options) {
+  List fields = info.assoc(<fields>);
+  if (!fields) x2c_diagnostic_fail("parameters: expected a writable struct");
+  foreach (List opt in options) {
+    String key = _key(opt);
+    if (fields.find(%!(List f) => f.car() == key) is void)
+      x2c_diagnostic_fail(%"parameters: unknown field $key");
+  }
+  Array rows = [];
+  foreach (List field in fields) {
+    String name = field.car();
+    Type t = field.cadr();
+    List settings = _option(options, name);
+    List opts = %();
+    if (settings) match (settings) {
+      case %(expr ? (map *entries)): opts = entries;
+      default: x2c_diagnostic_fail(%"parameters: expected options for $name");
+    }
+    List label = _option(opts, "label");
+    if (!label) label = $!String{ $name };
+    List choices = _option(opts, "items");
+    List visible = _option(opts, "visible");
+    List props = opts.filter(%!(List row) => !(_key(row) in %("label" "items" "visible")));
+    List member = x2c_ident(name);
+    List value = $!( $record.$member );
+    String kind = Type.spelling(t);
+    if (choices && kind != "int")
+      x2c_diagnostic_fail(%"parameters: items require an int index for $name");
+    List call;
+    if (choices) call = $!( $ui.prop_enum($label, $choices, $value, @props) );
+    else {
+      if (kind == "cui_color") kind = "color";
+      if (kind == "_Bool") kind = "bool";
+      if (!(kind in %("float" "int" "bool" "color")))
+        x2c_diagnostic_fail(%"parameters: unsupported field $name ($kind)");
+      List method = x2c_ident(%"prop_$kind");
+      call = $!( $ui.$method($label, $value, @props) );
+    }
+    List key = $!String{ $name };
+    List row = $!Stmt{ {
+      x2cui_parameter_field($key);
+      if ($call) $changed = true;
+    } };
+    rows.push(visible ? $!Stmt{ if ($visible) { $row } } : row);
+  }
+  return rows.list_free();
+}

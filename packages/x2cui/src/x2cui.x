@@ -1568,3 +1568,15 @@ macro Unit(Name $method, Literal @pairs) {
 
 #include "x2cui-exit.x"
 #include "x2cui-menu.x"
+
+/** Edit a writable struct in declaration order. Return true for a changed row. */
+macro Expression $Ui.parameters(Expr $ui, Expr $id, Expr $value, Entry @options)
+    using $record, $changed, $context => ({
+  typeof($ui) $context = $ui;
+  typeof($value) *$record = &($value);
+  bool $changed = false;
+  $context.inspector ($id) {
+    @x2cui_parameters($context, $record, $changed, $value, $options)
+  }
+  $changed;
+});
