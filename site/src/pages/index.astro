@@ -79,7 +79,7 @@ const kickerHtml = await inlineMarkdown(home.kicker);
     </section>
   </div>
 
-  <section id="programs" class="section-shell hero-programs" data-section="home">
+  <section id="programs" class="landing-section hero-programs" data-section="home">
     <header class="section-heading">
       <h2>From x2c to your browser</h2>
       <p class="section-overview">
@@ -317,7 +317,11 @@ const kickerHtml = await inlineMarkdown(home.kicker);
   });
 </script>
 <style>
-  .hero-programs { padding-block: clamp(28px, 4vw, 48px); border-block: 1px solid var(--line); }
+  .hero-programs {
+    padding-block: clamp(28px, 4vw, 48px);
+    padding-inline: calc((100% - min(100%, 1180px)) / 2 + clamp(20px, 3.2vw, 44px));
+  }
+  .hero-programs :global(a), .program-note strong { color: var(--coral); }
   #programs .section-heading {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -326,17 +330,17 @@ const kickerHtml = await inlineMarkdown(home.kicker);
   }
   #programs h2 { font-size: clamp(40px, 5vw, 64px); line-height: 1; text-wrap: balance; }
   #programs .section-overview { margin: 0; }
-  [role="tablist"] { display: flex; margin-top: 26px; border-bottom: 1px solid var(--line); }
+  [role="tablist"] { display: flex; margin-top: 26px; border-bottom: 1px solid var(--hairline-on-dark); }
   [role="tab"] {
     padding: 14px 16px;
     border: 0;
     border-bottom: 3px solid transparent;
     background: none;
-    color: var(--muted-dark);
+    color: var(--muted-light);
     font: 500 14px/1 "JetBrains Mono", monospace;
     cursor: pointer;
   }
-  [role="tab"][aria-selected="true"], [role="tab"]:hover { border-color: var(--red); color: var(--red-text); }
+  [role="tab"][aria-selected="true"], [role="tab"]:hover { border-color: var(--coral); color: var(--coral); }
   [role="tabpanel"]:not([hidden]) {
     display: grid;
     grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
@@ -365,12 +369,11 @@ const kickerHtml = await inlineMarkdown(home.kicker);
   .hero-programs :global(.run-panel) { display: flex; flex-direction: column; }
   .program-note, .program-stats { grid-column: 1/-1; margin: 0; }
   .program-note { padding: 18px 0 10px; font-size: 16px; line-height: 1.5; }
-  .program-note strong { color: var(--red-text); }
   .program-stats {
     display: flex;
     flex-wrap: wrap;
     gap: .5rem 1.5rem;
-    color: var(--muted-dark);
+    color: var(--muted-light);
     font: 12px/1.5 "JetBrains Mono", monospace;
   }
   @media (max-width: 1120px) {
