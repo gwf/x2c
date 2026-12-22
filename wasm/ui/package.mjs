@@ -42,6 +42,13 @@ function notices() {
   return Object.entries(entries).map(([name, text]) => name + '\n' + text).join('\n\n');
 }
 
+// The site also serves the C toolchain. An exported application does not.
+function siteNotices() {
+  const compiler = files(join(root, 'wasm/compiler/LICENSES'), /\.txt$/);
+  return Object.entries(compiler).map(([name, text]) => name + '\n' + text).join('\n\n') +
+    '\n\n' + notices();
+}
+
 // Use the packaged compiler and the browser's virtual paths. This also
 // gives the helper the same compiler identity and dependency manifest.
 async function buildHelper(site, pack) {
@@ -151,7 +158,7 @@ async function packageSDK(site) {
   });
   writeFileSync(join(dir, 'host.mjs'), host);
   writeFileSync(join(dir, 'web-host.mjs'), bindings(true).host);
-  writeFileSync(join(dir, 'notices.txt'), notices());
+  writeFileSync(join(dir, 'notices.txt'), siteNotices());
   for (const name of ['toolchain.mjs', 'export.mjs', 'web-app.mjs'])
     copyFileSync(join(here, name), join(dir, name));
   for (const name of ['bundle.mjs', 'install.js', 'worker.js'])

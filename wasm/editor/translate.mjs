@@ -116,8 +116,8 @@ if (typeof self !== 'undefined') {
   let session;
   self.onmessage = async ({data}) => {
     if (data.packaged && data.host && !data.bytes && (data.ui || !data.helper)) {
-      if (session?.input !== data.input)
-        session = {input:data.input, log:[], uses:0};
+      if (session?.input !== data.input || session.ui !== data.ui)
+        session = {input:data.input, ui:data.ui, log:[], uses:0};
     } else session = null;
     if (data.warm && session) {
       // A failed speculative load leaves the normal request to retry.

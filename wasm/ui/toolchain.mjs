@@ -20,7 +20,8 @@ export async function headers(usePackaged = false) {
       }
       add('/include/cui', cui);
       add('packages/x2cui/src', units);
-      add("examples/cbn", {"chrome.x":chrome});
+      // Nature programs name this file relative to their own directory.
+      for (const dir of ["examples/cbn", "local"]) add(dir, {"chrome.x":chrome});
       return ['--package-dir', 'packages', '--x-include-dir', 'packages/x2cui/src',
         '-I', '/include', '--x-include-dir', 'packages/x2cui/examples'];
     }

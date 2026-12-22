@@ -27,6 +27,11 @@ window.launch = async ({module, offset, asm, interruptible, embedded}, report, r
       imports.env.__ide_yield = new WebAssembly.Suspending(() =>
         new Promise(resolve => setTimeout(resolve, 0)));
     }
+    // A program may call only the functions provided here. An ordinary
+    // lookup would also find names that these objects inherit.
+    for (const {module:from, name} of WebAssembly.Module.imports(module))
+      if (!Object.hasOwn(imports, from) || !Object.hasOwn(imports[from], name))
+        throw Error('Unavailable import: ' + from + '.' + name);
     const instance = new WebAssembly.Instance(module, imports);
     const e = instance.exports;
     // Opted-in apps publish one byte at the end of each frame. Read it

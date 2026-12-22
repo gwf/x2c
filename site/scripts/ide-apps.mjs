@@ -26,7 +26,7 @@ const assets = {
 };
 // Keep the old player and its offline scope for existing links and icons.
 // Only the small player shell is repeated. Both use the same SDK and builds.
-const player = 'const labels = ' + read("examples/ide/app/labels.json") +
+const player = 'const labels = ' + read("examples/cbn/labels.json") +
                ";\n" + read("examples/ide/app/player.js");
 async function packagePlayer(output, root, entry = "openBuild().catch(fail);\n") {
   const prefix = `"use strict";\nconst ide = new URL("${root}", location.href);\n`;
