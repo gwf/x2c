@@ -128,7 +128,7 @@ int main(void) {
   ui.set_theme(CUI_THEME_DARK);
   List names = %("Fern" "Tree" "Twig" "Weed" "Pine" "Dragon" "Pascal"
                  "Snowflake");
-  static cui_color pixels[PIXELS];
+  cui_color *pixels = xcalloc(PIXELS, sizeof *pixels);
   cui_texture image = 0;
   cui_image_view view = {0};
   int index = 0, w = 0, h = 0, count = 0;

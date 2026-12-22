@@ -26,8 +26,8 @@ typedef struct {
   int width, height, row, limit;
   Constant c;
   double left, y, step;
-  unsigned short counts[PIXELS];
-  cui_color pixels[PIXELS];
+  unsigned short *counts;
+  cui_color *pixels;
 } Image;
 
 // Preview the entire view before refining it. Use square samples.
@@ -136,7 +136,9 @@ int main(void) {
   int level = 0;
   Constant presets[] = {{0.3, 0.6}, {-0.8, 0.156}, {-0.4, 0.6}, {0, -1}};
   int index = 0;
-  static Image image;
+  Image image = {0};
+  image.counts = xcalloc(PIXELS, sizeof *image.counts);
+  image.pixels = xcalloc(PIXELS, sizeof *image.pixels);
   image.c = presets[0];
   // The canvas paints after selection updates the box and texture.
   Plot plot = {0}, *display = &plot;

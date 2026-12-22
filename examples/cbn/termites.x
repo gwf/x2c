@@ -98,7 +98,7 @@ int main(void) {
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
   static World world;
-  static cui_color pixels[CAPACITY * SCALE * SCALE];
+  cui_color *pixels = xcalloc(CAPACITY * SCALE * SCALE, sizeof *pixels);
   cui_image_view view = {0};
   cui_texture image = 0;
   bool running = true, rotated = false;
