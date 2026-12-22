@@ -1,13 +1,15 @@
 # x2c.build: the static IDE site
 
-> Status: Proposed 2026-12-21. Nothing is implemented or published.
-> Facts below were checked at dev `9901f4403` and against the live sites
-> on 2026-12-21. Gary decided on 2026-12-21: share links only, no user
-> catalog, and agents draft new copy for his edit. Section 3 lists five
-> decisions that still need his answer. Each has a default that applies
-> if he gives none. Companion: [site-revision.md](site-revision.md).
-> This plan owns the IDE, the browser toolchain, the player and their
-> site. It supersedes the hosting parts of [try-ide.md](try-ide.md),
+> Status: Proposed 2026-12-21. Revised the same day to split the work
+> across two repositories. Nothing is implemented or published. Facts
+> below were checked at dev `903c21bc5` and against the live sites on
+> 2026-12-21. Gary decided on 2026-12-21: share links only, no user
+> catalog, agents draft new copy for his edit, and the site wrapper
+> lives outside `gwf/x2c`. Section 3 lists six decisions that still
+> need his answer. Each has a default that applies if he gives none.
+> Companion: [site-revision.md](site-revision.md). This plan owns the
+> IDE, the browser toolchain, the player and their site. It supersedes
+> the hosting parts of [try-ide.md](try-ide.md),
 > [try-apps.md](try-apps.md) and [try-install.md](try-install.md).
 
 ## 1. Outcome
@@ -22,6 +24,17 @@ The recipient's browser builds and runs it. No server stores anything.
 
 Other sites can open a program in the IDE through one URL form. The
 language site uses that form for its Edit button.
+
+Two repositories share the work.
+
+| Repository | Owns |
+| --- | --- |
+| `gwf/x2c` | The IDE program, the browser toolchain, the player, the catalog programs, and one Make target that builds them into the IDE bundle |
+| `gwf/x2c-build-pages` | The site wrapper (root page, documentation page), the publish workflow and its verifier |
+
+The IDE stays in `gwf/x2c` because it builds against the compiler at
+the same commit. The wrapper leaves because it is a product with its
+own release timing.
 
 This site is the prototype for a later service. Accounts, a catalog of
 user programs, network access, authentication and storage are out of
@@ -43,6 +56,14 @@ scope. So are x2c.app and the reserve domains.
 - **The toolchain directory.** `python3 -B wasm/compiler/build.py --site
   DIR` and `node wasm/ui/package.mjs DIR` produce it
   (`staging-website.yml:92-93`). No Makefile target does.
+- **Node dependencies.** The page script bundles `qrcode-generator`
+  (`site/scripts/ide-host.mjs:2`). Packaging uses `html-escaper` and
+  `sharp` (`site/scripts/ide-apps.mjs:7-8`). The tests use Playwright.
+  All four come from `site/node_modules`. The page uses the language
+  site's layout, with its fonts and analytics (`Ide.astro:4,8`).
+- **Users of the catalog exports.** Only `Ide.astro` and `Try.astro`
+  import `uiPrograms`, `cbnPrograms` and `editable` from
+  `site/src/lib/example-catalog.ts`.
 - **Live state.** `https://staging.x2c-lang.dev/try/` and `/app/` return
   200. `https://x2c-lang.dev/try/` returns 404.
 - **Layouts.** The IDE already has three layouts: side by side, stacked
@@ -66,6 +87,10 @@ scope. So are x2c.app and the reserve domains.
   its whole source as `#src.` plus gzip and base64url. The limit is 900
   compressed bytes (line 18). The player refuses fragments over 1,200
   characters (`player.js:99`).
+- **Cache key.** The page loads `ide.js` and `compiler.mjs` with
+  `?v=` plus the build's source revision (`Ide.astro:11,73`). The
+  revision comes from `SITE_SOURCE_REF` and defaults to `main`
+  (`site/release-destination.mjs:6`).
 
 ### Sizes (bytes on staging, 2026-12-21)
 
@@ -84,11 +109,12 @@ The whole `try/` tree on staging is 81.7 MB.
 
 | Item | State |
 | --- | --- |
-| Domain | `x2c.build` resolves through Cloudflare. HTTPS is enforced. |
-| Pages repository | `gwf/x2c-build-pages`, public. Holds `CNAME`, `README.md`, `index.html`. |
-| Pages source | Legacy: branch `main` at `/`. |
+| Domain | `x2c.build` resolves through Cloudflare, which proxies it. HTTPS is enforced. |
+| `gwf/x2c-build-pages` | Public. Its `main` branch holds `CNAME`, `README.md` and `index.html`. |
+| Pages source | Legacy: branch `main` at `/`. Every push to `main` is published at once. |
 | Live page | "Coming soon", with a link to x2c-lang.dev. |
-| Private repository | `gwf/x2c-build`. Its workflow builds an artifact and publishes nothing. |
+| `gwf/x2c-build` | Private. It holds `site/index.html` and a workflow that builds an artifact and publishes nothing. This plan does not change it. |
+| Local clones | None under `/Users/gary/Git/`. |
 | Recorded direction | `gwf/x2c-app` `docs/operations.md`: publish only reviewed output; keep the service independent of compiler publication credentials; record source revision and public commit. |
 
 ### Constraints from earlier plans and tests
@@ -110,6 +136,10 @@ The whole `try/` tree on staging is 81.7 MB.
   `run_script`, `localStorage`, `indexedDB` or `window.open`. It found
   two `fetch(` calls and a fixed `ASM_CONSTS` table. This is evidence,
   not proof.
+- **Nature programs and their module.** All 39 programs in
+  `examples/cbn/` contain `module { "chrome.x" }`. The browser
+  toolchain writes that file only to `examples/cbn/`
+  (`wasm/ui/toolchain.mjs:23`).
 - **Notices.** `wasm/ui/package.mjs:28-45` writes `notices.txt`. It
   names no Clang or YoWASP entry. The served Clang comes from
   `@yowasp/clang` (`wasm/compiler/toolchain.py:16`).
@@ -125,28 +155,37 @@ before the named change starts.
 | ID | Default | Consequence and alternative |
 | --- | --- | --- |
 | B-1 | The IDE lives at `/ide/`. The player lives at `/app/`. `/` forwards to `/ide/` and keeps the query and fragment. | Visitors see an IDE at once, and the address bar shows `/ide/`. Sibling scopes keep the tested iPhone handoff. The root stays free for a later catalog without breaking links. Alternative: the IDE document at `/`. The player must then move to another origin, such as x2c.app. |
-| B-2 | A workflow in `gwf/x2c-build-pages` builds the site from a named `gwf/x2c` commit and deploys it as a Pages artifact. | No secret and no cross-repository credential. No binary history in Git. A rollback redeploys an older commit. It needs the Pages source switched from branch to GitHub Actions. Alternative: build in private `gwf/x2c-build` and push files with a deploy key. Each publication then adds its changed binaries to the public repository's history. |
+| B-2 | The wrapper and the publish workflow live in public `gwf/x2c-build-pages`. The workflow builds the bundle from a named `gwf/x2c` commit and deploys a Pages artifact. | No secret and no cross-repository credential. No binary history in Git. A rollback redeploys an older commit. It needs the Pages source switched from branch to GitHub Actions. Alternative: keep source in private `gwf/x2c-build` and transfer output to the public repository. That needs a deploy key, and each publication adds its binaries to the public repository's history. |
 | B-3 | The language site stops building `/try/`, `/try/classic/`, `/app/`, `/try/app/` and `/flight/`. | Staging links and Home Screen icons made on `staging.x2c-lang.dev` stop working. Storage does not move between origins. The classic editor's Lisp REPL, Export Application and Export Web App leave the web. Their modules under `wasm/` stay. Alternative: keep staging `/try/` for a time. That needs two layouts in the packaging scripts. |
-| B-4 | A shared link names no build digest. The player builds the source with the site's current toolchain. Install links keep their digest and their check. | A shared link survives toolchain updates. Today "Catalog or SDK changes can prevent an old link from rebuilding" (`examples/ide/README.md`). The recipient no longer gets a proof that the bytes equal the author's build. Alternative: keep the digest on shared links and accept that updates break them. |
-| B-5 | The product name in the page title, window title and manifest is "x2c Build". | Replaces "x2c Playground" (`examples/ide.x:1083,1092`, `Ide.astro:12,14`) and "Try x2c" (`Ide.astro:8`). Alternative: any name Gary gives. |
+| B-4 | A shared link names no build digest. The player builds the source with the site's current toolchain. Install links keep their digest and their check. | A shared link survives toolchain updates. Today "Catalog or SDK changes can prevent an old link from rebuilding" (`examples/ide/README.md:218`). The recipient no longer gets a proof that the bytes equal the author's build. Alternative: keep the digest on shared links and accept that updates break them. |
+| B-5 | The product name in the page title, window title and manifest is "x2c Build". | Replaces "x2c Playground" (`examples/ide.x:1083,1092`, `Ide.astro:12,14`), "Try x2c" (`Ide.astro:8`) and "x2c IDE" (`site/public/try/ide.webmanifest`). Alternative: any name Gary gives. |
+| B-6 | No scheduled build of the IDE. The bundle is built and its browser suites run before each publication. | The staging build is the only automatic build of the IDE today, and B1 removes it. A compiler change that breaks the IDE is found at the next publication. Alternative: a scheduled or per-batch bundle build. That is a new recurring check and needs Gary's approval under the process ceiling. |
 
 ## 4. Site layout
 
 ```text
-/                    forwards to /ide/ with the same query and fragment
-/ide/                the IDE document, its manifest and offline worker
+From gwf/x2c (the IDE bundle):
+/ide/                the IDE document, manifest, icons, offline worker
 /ide/*.mjs *.wasm    editor, translator, C toolchain, UI SDK
 /ide/app/            prebuilt catalog builds: NAME.wasm.gz, NAME.json
 /app/                the player, its worker and bindings
+
+From gwf/x2c-build-pages (the wrapper):
+/                    forwards to /ide/ with the same query and fragment
 /docs/               one documentation page
-/notices.txt         third-party notices
-/404.html  /robots.txt
+/404.html  /robots.txt  /publication.json
 ```
 
-This is today's staging layout with `try` renamed to `ide`. The
+The bundle is today's staging layout with `try` renamed to `ide`. The
 old-scope player at `try/app/index.html`, `/try/classic/` and `/flight/`
 are not built. The player keeps reading builds from `../ide/app/` and
 tools from `../ide/`.
+
+**Bundle contract.** `make ide-bundle` writes exactly two directories,
+`ide/` and `app/`, into `site/ide/dist/`. A host serves them as
+siblings at the root of one origin. The bundle links to `../docs/` for
+Help; the host supplies that page. The bundle carries no analytics and
+no language site layout.
 
 ## 5. URL contract
 
@@ -172,59 +211,64 @@ Both plans rely on these forms. Other sites may use them.
 
 ## 6. Changes
 
-Each change is one reviewable unit. Do them in order. B1 must land
-before any language site change that edits the files listed under
-"Shared files" in section 8.
+Each change is one reviewable unit. Do them in order. B1, B2, B3 and B5
+change `gwf/x2c`. B4 changes `gwf/x2c-build-pages`. B1 must land before
+any language site change that edits the files listed under "Shared
+files" in section 8.
 
-### B1. Build the site on its own
+### B1. Build the IDE bundle on its own
 
-**Result.** One command builds the complete x2c.build tree locally. The
-language site no longer builds any part of the IDE.
+**Result.** One command builds the IDE bundle locally. The language
+site no longer builds any part of the IDE.
 
-1. Create `site/x2c-build/` as a second Astro project that uses
+1. Create `site/ide/` as a second Astro project that uses
    `site/node_modules`. It has its own `astro.config.mjs`, `src/` and
-   `public/`. Its `site` is `https://x2c.build`.
+   `public/`. Set `site: "https://x2c.build"`, `base: "/ide/"` and
+   `outDir: "dist/ide"`, so that every file Astro emits lands inside
+   `ide/`. It stays an Astro project because of the Node dependencies
+   in section 2.
 2. Move these files with `git mv`, then adjust paths:
 
    | From | To |
    | --- | --- |
-   | `site/src/components/Ide.astro` | `site/x2c-build/src/pages/ide/index.astro` |
-   | `site/scripts/ide-apps.mjs`, `ide-host.mjs`, `ide-offline.mjs`, `ide-tools.mjs` | `site/x2c-build/scripts/` |
-   | `site/public/try/ide.webmanifest` | `site/x2c-build/public/ide/ide.webmanifest` |
-   | `site/tests/ide-browser.mjs`, `ide-host-browser.mjs`, `ide-offline-browser.mjs`, `home-screen-browser.mjs`, `paired-home-screen.mjs` | `site/x2c-build/tests/` |
+   | `site/src/components/Ide.astro` | `site/ide/src/pages/index.astro` |
+   | `site/scripts/ide-apps.mjs`, `ide-host.mjs`, `ide-offline.mjs`, `ide-tools.mjs` | `site/ide/scripts/` |
+   | `site/public/try/ide.webmanifest` | `site/ide/public/ide.webmanifest` |
+   | `site/tests/ide-browser.mjs`, `ide-host-browser.mjs`, `ide-offline-browser.mjs`, `home-screen-browser.mjs`, `paired-home-screen.mjs` | `site/ide/tests/` |
 
 3. Move the `x2c-try` integration (`site/astro.config.mjs:61-96`) into
    the new config. Move the `packageIDE` call
    (`site/scripts/build-book.mjs:180`) to the end of the new build.
 4. Rename the directory `try` to `ide` in `examples/ide/build.mk:17-20`,
-   `ide-offline.mjs:8`, `ide-apps.mjs:36-37` and the tests.
+   `ide-offline.mjs:8`, `ide-apps.mjs:37` and the tests.
 5. Replace `uiPrograms` and `cbnPrograms`
    (`site/src/lib/example-catalog.ts:98-114`) with a small catalog
    module in the new project. It lists the manifest's `cbn/` rows in
    manifest order, then `packages/x2cui/examples/` `counter`, `orders`,
    `mail` and `todo`.
-6. Give the IDE page its own minimal layout. It needs the title, the
-   manifest link, the Apple touch icon and no language site header.
-7. Add `src/pages/index.astro`. It runs
-   `location.replace("./ide/" + location.search + location.hash)` and
-   shows a plain link for browsers without scripts.
-8. Add `src/pages/docs.md`. Draft it from the user-facing sections of
-   [examples/ide/README.md](../examples/ide/README.md): requirements,
-   Run and Stop, terminal input, sharing, install on iPhone, offline
-   use, and limits. Link to x2c-lang.dev for the language.
-9. Add two IDE menu items after "Keyboard shortcuts"
+6. Give the IDE page its own minimal layout: title, description,
+   viewport, theme color, manifest link and icons. It has no fonts, no
+   analytics and no language site header.
+7. Keep the bundle inside its two directories. The build copies
+   `site/public/apple-touch-icon.png` and `site/public/x2c-naked.svg`
+   into `ide/`. Point the manifest and the file list at
+   `ide-offline.mjs:14-20` to the new places, including Astro's
+   emitted scripts and styles.
+8. Add two IDE menu items after "Keyboard shortcuts"
    (`examples/ide.x:470`): "Help" opens `../docs/` and "x2c language"
    opens `https://x2c-lang.dev/`. Use one new host function,
    `ide_link(int which)`, declared in `examples/ide/host.h` with a
    native stub.
-10. Apply the name from B-5.
-11. Publish one `notices.txt` at the site root and keep the player's
-    copy. Confirm it names Clang, LLVM and YoWASP with their licenses.
-    Add the missing texts in `wasm/ui/package.mjs` if it does not.
-12. Add `npm --prefix site run build:x2c-build` and the Make target
-    `x2c-build-site`. The target runs `wasm/compiler/build.py --site`,
-    `wasm/ui/package.mjs`, then the Astro build, into
-    `site/x2c-build/dist/`.
+9. Apply the name from B-5.
+10. Confirm that `ide/ui/notices.txt` names Clang, LLVM and YoWASP with
+    their licenses. Add the missing texts in `wasm/ui/package.mjs` if
+    it does not.
+11. Add `npm --prefix site run build:ide` and the Make target
+    `ide-bundle`. The target runs `wasm/compiler/build.py --site`,
+    `wasm/ui/package.mjs`, then the Astro build and the packaging
+    scripts, into `site/ide/dist/`. It sets `SITE_SOURCE_REF` to the
+    current commit when the variable is unset, so the cache key
+    changes with each build.
 
 **Delete from the language site.**
 
@@ -233,8 +277,9 @@ language site no longer builds any part of the IDE.
 - `examples/ide/app/flight.js`, `site/tests/ide-airplane-browser.mjs`
   and the `destination.staging` branch at `ide-apps.mjs:38-39`.
 - The old-scope player call at `ide-apps.mjs:36`.
-- The `?example=` redirect at `Ide.astro:62-65`.
-- `editable` (`example-catalog.ts:116-119`) and its users.
+- The `?example=` redirect at `Ide.astro:62-65` and the test for it at
+  `ide-browser.mjs:384-386`.
+- `editable` (`example-catalog.ts:116-119`).
 - `app/index.html`, `flight/index.html` and `try/app/index.html` in
   `site/site-config.mjs:16-18`.
 - The two toolchain lines and `X2C_TRY_DIR` at
@@ -242,8 +287,7 @@ language site no longer builds any part of the IDE.
   build at line 91 and `npm --prefix site run build`.
 
 After B1, `grep -rn "X2C_TRY_DIR\|/try/\|try/app\|flight" site
-.github examples/ide` returns only lines in `site/x2c-build/` that
-name the new paths, or nothing.
+.github examples/ide` returns only README lines that B5 updates.
 
 **Leave alone.** `wasm/editor/editor.html`, `wasm/editor/editor.js`,
 `wasm/ui/export.mjs` and `wasm/ui/web-app.mjs` keep their own READMEs
@@ -254,18 +298,19 @@ and are not site code. Update their README lines that point at
 
 ```sh
 make build-safe && make wasm-runtime
-make x2c-build-site
-python3 -m http.server 8100 --bind 127.0.0.1 --directory site/x2c-build/dist
-node site/x2c-build/tests/ide-browser.mjs http://127.0.0.1:8100/
-node site/x2c-build/tests/ide-host-browser.mjs http://127.0.0.1:8100/
-node site/x2c-build/tests/ide-offline-browser.mjs http://127.0.0.1:8100/
+make ide-bundle
+ls site/ide/dist          # prints: app ide
+python3 -m http.server 8100 --bind 127.0.0.1 --directory site/ide/dist
+node site/ide/tests/ide-browser.mjs http://127.0.0.1:8100/
+node site/ide/tests/ide-host-browser.mjs http://127.0.0.1:8100/
+node site/ide/tests/ide-offline-browser.mjs http://127.0.0.1:8100/
 make site-check
 ```
 
-- `http://127.0.0.1:8100/` lands on `/ide/` and keeps `?a=1#b`.
-- Run on `hp.x` shows a running app. Install produces a link under
-  `/app/` that opens it.
+- Run on `hp.x` at `http://127.0.0.1:8100/ide/` shows a running app.
+  Install produces a link under `/app/` that opens it.
 - `make site-check` passes with no `try/` directory in `site/dist`.
+- The page requests nothing from another host: no fonts, no analytics.
 - The "Download failed" notice: load `/ide/` in Playwright Chromium.
   If the notice appears, diagnose it with `fix-x2c-bug` before B4. If
   it does not, record that the built-in browser was the cause.
@@ -294,7 +339,7 @@ the forms in section 5.
    `../ide/?name=NAME` with the same fragment.
 7. Leave every path that has a `build` parameter unchanged.
 
-**IDE page** (`site/x2c-build/src/pages/ide/index.astro`).
+**IDE page** (`site/ide/src/pages/index.astro`).
 
 1. Before `start`, read `name` and a `#src.` fragment. Decode it with
    the limits from section 5. On failure, show the notice "This link
@@ -333,11 +378,9 @@ the forms in section 5.
    draft. The page opens the dialog. NAME is the file name without
    `.x`, lowercased.
 
-**Toolchain** (`wasm/ui/toolchain.mjs:23`). All 39 Nature programs
-contain `module { "chrome.x" }`. The browser toolchain writes that file
-only to `examples/cbn/`. Write it to `shared/` and `local/` as well, so
-that a shared copy of a Nature program builds in the IDE and in the
-player.
+**Toolchain** (`wasm/ui/toolchain.mjs:23`). Write `chrome.x` to
+`shared/` and `local/` as well as `examples/cbn/`, so that a shared
+copy of a Nature program builds in the IDE and in the player.
 
 **Trust boundary.** A shared program opened in the IDE runs inside the
 IDE's origin when the visitor presses Run. Before B4, do this review
@@ -404,78 +447,133 @@ and record the result in this plan's status block.
   The first cross-site test is change A7 of the site revision on
   staging.
 
-### B4. Publish
+### B4. The wrapper and publication (in `gwf/x2c-build-pages`)
 
-**Result.** x2c.build serves the tree built in B1 to B3.
+**Result.** x2c.build serves the bundle from B1 to B3 inside a small
+wrapper.
 
-Gary's prerequisites:
+**Where to work.** Clone `gwf/x2c-build-pages` beside the `gwf/x2c`
+checkout. Work on a branch named `wrapper`. Never push its `main`: the
+Pages source is the `main` branch, so a push there is published at
+once. Only Gary merges the branch.
+
+**Wrapper files** (plain HTML, no build tool).
+
+1. `site/index.html`. It runs
+   `location.replace("./ide/" + location.search + location.hash)` and
+   shows a plain link for browsers without scripts.
+2. `site/docs/index.html`. Draft it from the user-facing sections of
+   `examples/ide/README.md` in `gwf/x2c`: requirements, Run and Stop,
+   terminal input, sharing, install on iPhone, offline use, and
+   limits. Link to x2c-lang.dev for the language and to
+   `../ide/ui/notices.txt` for notices. It must read well at 390 px.
+3. `site/404.html` and `site/robots.txt`.
+4. Delete the root `index.html` ("Coming soon") on the branch. Leave
+   `CNAME` in place.
+
+**Assembly.**
+
+5. `tools/assemble.py BUNDLE OUT`, standard library only. It copies
+   `BUNDLE/ide`, `BUNDLE/app` and `site/` into `OUT`. It fails if
+   `site/` contains a path named `ide` or `app`. It writes
+   `OUT/publication.json` with the `gwf/x2c` commit, the wrapper
+   commit and the SHA-256 of every file.
+
+**Publication.**
+
+6. `.github/workflows/publish.yml`, modeled on
+   `etc/release/staging-pages.yml` in `gwf/x2c`. It runs only on
+   `workflow_dispatch` with one input, `source_sha`.
+   - Check out the wrapper. Check out `gwf/x2c` at `source_sha` into
+     `source/`. No token is needed for a public repository.
+   - Refuse a `source_sha` that is not an ancestor of `dev`:
+     `gh api repos/gwf/x2c/compare/SHA...dev --jq .status` must print
+     `ahead` or `identical`.
+   - Set up Node 24, clang, `libx11-dev` and emsdk 6.0.13, as
+     `.github/workflows/staging-website.yml:59-80` does. Use
+     `./source/.github/actions/select-clang`. Leave out mdBook, cloc
+     and Playwright.
+   - Run `npm ci --prefix source/site`, `make -C source build-safe`,
+     `make -C source wasm-runtime` and
+     `make -C source ide-bundle SITE_SOURCE_REF=SHA`.
+   - Run `tools/assemble.py source/site/ide/dist out`, then
+     `actions/upload-pages-artifact` and `actions/deploy-pages`.
+   - Run the verifier.
+7. `tools/verify-live.py URL OUT`. It fetches `publication.json` and
+   compares the live bytes of `index.html`, `ide/index.html`,
+   `ide/ide.wasm`, `ide/compiler.wasm`, `app/index.html` and every
+   `ide/app/*.wasm.gz` with `OUT`. Cloudflare proxies the domain and
+   may serve a cached copy, so each request carries a unique query
+   string, and the script retries for up to ten minutes.
+8. Rewrite `README.md`: what the repository is, how to publish, verify
+   and roll back, and the rule that `main` is deployed only by the
+   workflow.
+
+**Checks before Gary merges.** These use a local bundle from the
+`gwf/x2c` checkout.
+
+```sh
+BUNDLE=/path/to/x2c-checkout/site/ide/dist
+python3 tools/assemble.py "$BUNDLE" /tmp/x2c-build-out
+python3 -m http.server 8100 --bind 127.0.0.1 --directory /tmp/x2c-build-out
+python3 tools/verify-live.py http://127.0.0.1:8100 /tmp/x2c-build-out
+```
+
+- `http://127.0.0.1:8100/?a=1#b` lands on `/ide/?a=1#b`.
+- The three browser suites from B1 pass against this server.
+- The IDE's Help item opens `/docs/`. The page reads well at 1280, 820
+  and 390 px.
+- Evidence limit: the workflow cannot run before it is on `main`. Its
+  first dispatch is its first test.
+
+**Gary's steps, in this order.**
 
 1. Switch the Pages source of `gwf/x2c-build-pages` to GitHub Actions.
-2. Approve the workflow file below for that repository.
-3. Ask for each publication in words. Approval of this plan is not a
-   request to publish.
+   Not verified: whether "Coming soon" stays up between this step and
+   the first deployment.
+2. Merge the `wrapper` branch into `main`.
+3. Ask for each publication in words, naming the `gwf/x2c` commit.
+   Approval of this plan is not a request to publish.
 
-Steps:
-
-1. Add the canonical workflow as `etc/release/x2c-build-pages.yml`,
-   marked inactive in the same way as `etc/release/staging-pages.yml`.
-   It runs only on `workflow_dispatch` with one input, `source_sha`.
-2. The workflow checks out `gwf/x2c` at `source_sha` and confirms that
-   it is an ancestor of `origin/dev`. It installs Node 24, clang,
-   `libx11-dev` and emsdk 6.0.13, as
-   `.github/workflows/staging-website.yml:59-80` does. It needs no
-   mdBook, cloc or Playwright. It runs `make build-safe`,
-   `make wasm-runtime` and `make x2c-build-site`, then
-   `actions/upload-pages-artifact` and `actions/deploy-pages`.
-3. The build writes `publication.json` at the site root with the
-   source SHA and the SHA-256 of every file.
-4. Add `etc/release/verify-x2c-build.py`. It fetches
-   `publication.json` from the live site and compares the digests of
-   `ide/index.html`, `ide/ide.wasm`, `ide/compiler.wasm`,
-   `app/index.html` and every `ide/app/*.wasm.gz` with the live bytes.
-   The workflow runs it after deployment.
-5. Add a section to [etc/release/README.md](../etc/release/README.md)
-   and [agents/releasing.md](../agents/releasing.md): how to publish,
-   verify and roll back x2c.build.
-6. After Gary asks, install the workflow in `gwf/x2c-build-pages`,
-   dispatch it at the chosen commit, and report the run, the commit and
-   the verification result.
-
-**Checks after the first publication.**
+**After the first publication.**
 
 - `https://x2c.build/` opens the IDE. Run on `hp.x` works.
-- The three browser suites from B1 pass against `https://x2c.build/`.
+- The three browser suites pass against `https://x2c.build/`.
 - Gary checks one iPhone and one iPad: open, Run, Share, Install, and
   relaunch offline. Record the device and OS version.
 
-### B5. Records
+### B5. Records (in `gwf/x2c`)
 
 1. Rewrite [examples/ide/README.md](../examples/ide/README.md) for the
-   new paths, the name and Share. Remove the classic and `/flight/`
-   text.
+   new paths, the name, Share and the bundle contract. Remove the
+   classic and `/flight/` text.
 2. Update [site/README.md](../site/README.md) (lines 63-70),
    [wasm/ui/README.md](../wasm/ui/README.md),
    [wasm/editor/README.md](../wasm/editor/README.md),
    [examples/cbn/README.md](../examples/cbn/README.md) (line 4) and
    `wasm/bootstrap/index.html:17`.
-3. Update the status blocks of `try-ide.md`, `try-apps.md` and
-   `try-install.md`. Name what this plan replaces: the "no new publishing
-   format" clause of D5 in `try-ide.md`, and the old-scope player in
-   `try-install.md`.
-4. When all changes are published, fold this plan into
+3. Add one paragraph to [etc/release/README.md](../etc/release/README.md)
+   and [agents/releasing.md](../agents/releasing.md): x2c.build is
+   published from `gwf/x2c-build-pages`, and this repository only
+   builds the bundle with `make ide-bundle`.
+4. Update the status blocks of `try-ide.md`, `try-apps.md` and
+   `try-install.md`. Name what this plan replaces: the "no new
+   publishing format" clause of D5 in `try-ide.md`, and the old-scope
+   player in `try-install.md`.
+5. When all changes are published, fold this plan into
    [HISTORY.md](HISTORY.md).
 
 ## 7. Copy
 
 Agents draft and Gary edits. All new sentences live in these files.
 
-| File | New copy |
-| --- | --- |
-| `site/x2c-build/src/pages/docs.md` | The documentation page |
-| `site/x2c-build/src/pages/index.astro` | One sentence and one link |
-| `site/x2c-build/src/pages/ide/index.astro` | Share dialog, notices, page title and description |
-| `examples/ide/app/index.html` | "Edit a copy" |
-| `examples/ide.x` | Menu items "Share link", "Help", "x2c language"; group "Shared" |
+| Repository | File | New copy |
+| --- | --- | --- |
+| `gwf/x2c-build-pages` | `site/docs/index.html` | The documentation page |
+| `gwf/x2c-build-pages` | `site/index.html` | One sentence and one link |
+| `gwf/x2c` | `site/ide/src/pages/index.astro` | Share dialog, notices, page title and description |
+| `gwf/x2c` | `examples/ide/app/index.html` | "Edit a copy" |
+| `gwf/x2c` | `examples/ide.x` | Menu items "Share link", "Help", "x2c language"; group "Shared" |
 
 Each pull request lists its new sentences in one table in its body.
 
@@ -484,32 +582,34 @@ Each pull request lists its new sentences in one table in its body.
 - **Skills.** Load `execute-x2c-plan`. Load `orchestrate-x2c-work`
   before using implementation workers. Use `fix-x2c-bug` for the
   "Download failed" observation.
-- **Delivery.** One ready pull request per change, targeting `dev`,
-  enrolled with `tools/integrate-dev.py submit`. Do not merge `dev`,
-  run the gate or push `dev`.
+- **Delivery in `gwf/x2c`.** One ready pull request per change (B1, B2,
+  B3, B5), targeting `dev`, enrolled with `tools/integrate-dev.py
+  submit`. Do not merge `dev`, run the gate or push `dev`.
+- **Delivery in `gwf/x2c-build-pages`.** One pull request from the
+  `wrapper` branch to `main`. Do not merge it. Do not push `main`. Do
+  not change the repository's settings. Do not touch `gwf/x2c-build`.
 - **Evidence.** Each pull request reports the commands under "Checks"
   and their results. `site/` is not gated, so these checks are the
   proof.
 - **Preview.** Before submitting a change that alters what a visitor
   sees, give Gary screenshots at 1280, 820 and 390 px wide.
-- **Other repositories.** Changing `gwf/x2c-build-pages` or its
-  settings needs Gary's request each time.
 - **Shared files.** B1 edits `site/astro.config.mjs`,
   `site/src/lib/example-catalog.ts`, `site/site-config.mjs`,
-  `site/scripts/build-book.mjs`, `site/README.md` and
-  `.github/workflows/staging-website.yml`. The site revision plan edits
-  the same files. B1 lands first. If the site revision is in flight,
-  tell its session when B1 is enrolled.
+  `site/scripts/build-book.mjs`, `site/package.json`, `site/README.md`
+  and `.github/workflows/staging-website.yml`. The site revision plan
+  edits the same files. B1 lands first. If the site revision is in
+  flight, tell its session when B1 is enrolled.
 - **Stop conditions.** Stop and report if a browser suite that passed
   before B1 fails after it for a reason other than a renamed path; if
-  the trust boundary review fails; or if a publication step would
-  change a repository setting Gary has not approved.
+  the trust boundary review fails; or if a step would change a
+  repository setting or publish a site.
 
 ## 9. Not in this plan
 
 - A catalog of user programs, submissions, moderation and accounts.
 - Network access, authentication, blob or key-value storage for apps.
 - x2c.app, x2c.site and per-app hostnames.
+- The private repository `gwf/x2c-build`.
 - A separate staging copy of x2c.build.
 - Analytics on x2c.build.
 - Removing the classic editor's modules under `wasm/`.
@@ -528,17 +628,19 @@ Each pull request lists its new sentences in one table in its body.
   five tests, and reuses the Astro build, the packaging scripts, the
   player and the three existing layouts. It deletes the classic page,
   the old-scope player, `/flight/`, `editable`, and the staging-only
-  toolchain steps. New lasting pieces are: the second Astro project
-  (the IDE needs a site of its own), the `shared/` document range (a
-  link needs a place in the IDE that is neither catalog nor draft), four
-  host functions (`ide_link`, `ide_share`, `ide_embedded` and
-  `ide_request`), and one workflow with its verifier (publication has
-  no path today).
+  toolchain steps. New lasting pieces in `gwf/x2c` are: the second
+  Astro project (the IDE needs a build of its own), the `shared/`
+  document range (a link needs a place in the IDE that is neither
+  catalog nor draft) and four host functions (`ide_link`, `ide_share`,
+  `ide_embedded` and `ide_request`). New lasting pieces in
+  `gwf/x2c-build-pages` are four static files, one assembly script,
+  one workflow and its verifier (publication has no path today).
 - **Idiomatic x2c.** The IDE changes are index ranges, one string test
   and two statics set at startup, in the style of the existing file.
   No catalog framework, document kind enum or plugin layer is added.
 - **Validators and diagnostics.** One: a link payload that is malformed
   or too large shows a notice and is ignored. It protects against
-  corrupted state from untrusted input. `verify-x2c-build.py` checks
-  that the live bytes equal the reviewed build, which the hosting
-  record requires. There are no negative fixtures and no new gate.
+  corrupted state from untrusted input. `verify-live.py` checks that
+  the live bytes equal the reviewed build, which the hosting record
+  requires. `assemble.py` fails on a wrapper path that would overwrite
+  the bundle. There are no negative fixtures and no new gate.

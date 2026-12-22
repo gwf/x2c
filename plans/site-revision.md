@@ -8,7 +8,9 @@
 > decided that agents draft new copy for his edit. Section 3 lists five
 > decisions that still need his answer. Each has a default that applies
 > if he gives none. Companion: [x2c-build.md](x2c-build.md), which owns
-> the IDE and its site.
+> the IDE and its site. That plan was revised on 2026-12-21: the IDE
+> builds with `make ide-bundle` into `site/ide/dist`, and the x2c.build
+> wrapper lives in another repository. Changes A1 to A6 are unaffected.
 
 ## 1. Outcome
 
@@ -529,8 +531,8 @@ curl -s "https://x2c.build/ide/?embed=1" | grep -c 'id="canvas"'
 4. Send `Example action` with `edit`.
 5. Update `site/README.md`.
 
-**Checks.** Build x2c.build locally (`make x2c-build-site`), serve it on
-port 8100, and build the language site with
+**Checks.** Build the IDE bundle locally (`make ide-bundle`), serve
+`site/ide/dist` on port 8100, and build the language site with
 `SITE_IDE_URL=http://127.0.0.1:8100/ide/`.
 
 - Edit on `love/values` opens the IDE with the lesson's complete
@@ -587,7 +589,9 @@ design system: lowercase navigation, no "we", no exclamation marks, and
 - **Shared files.** The x2c.build plan's change B1 edits
   `site/astro.config.mjs`, `site/src/lib/example-catalog.ts`,
   `site/site-config.mjs`, `site/scripts/build-book.mjs`,
-  `site/README.md` and `.github/workflows/staging-website.yml`. If B1
+  `site/package.json`, `site/README.md` and
+  `.github/workflows/staging-website.yml`. B1 also creates `site/ide/`;
+  create nothing there. If B1
   is not on `dev` yet, leave the `/try` code in those files untouched
   and rebase when it lands.
 - **Stop conditions.** Stop and report if a console lesson that runs
