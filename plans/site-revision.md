@@ -324,7 +324,7 @@ graphical programs under `/examples/run/NAME/`.
      `builds/web/NAME.js` for each of the six, and `cbn-web`.
    - `install` writes `dist/examples/run/NAME/index.html` with
      `NAME.js` and `NAME.wasm`, as `cui-demos.mjs:28-44` does today.
-     Titles come from `examples/ide/app/labels.json`.
+     Titles come from `examples/cbn/labels.json`.
 4. In `packages/x2cui/web/index.html:40`, read the native command from
    `data-command` when the page sets it. Find how `examples/README.md`
    or `examples/cbn/README.md` tells a reader to run a Nature program
