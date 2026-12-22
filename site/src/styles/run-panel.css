@@ -1,0 +1,17 @@
+.reading-source { min-width: 0; background: var(--code); }
+.reading-source pre { margin: 0; padding: 20px; overflow-x: auto; font-size: 13px; line-height: 1.7; }
+.reading-run { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 0; font-size: 12px; color: var(--muted-dark); }
+.reading-run button { border: 0; padding: 8px 18px; background: var(--red-text); color: var(--paper); font: inherit; cursor: pointer; }
+.reading-run button:disabled { opacity: .5; }
+.reading-run input[type="file"] { max-width: 240px; margin-left: 8px; }
+[data-downloads] { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; }
+.reading-output h3 { font: 500 12px/1.5 "JetBrains Mono", monospace; margin: 8px 0; }
+.reading-output pre { margin: 0; padding: 16px; background: rgba(128,128,128,.06); font: 12px/1.7 "JetBrains Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 360px; overflow-y: auto; }
+.reading-output { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); background: rgba(128,128,128,.06); }
+.reading-output > div { min-width: 0; }
+.reading-output > div + div { border-left: 1px solid var(--line); }
+.reading-output h3 { margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.reading-output pre { background: none; min-height: 4.5em; }
+.reading-output [data-output]:empty::before { content: "Run to see actual output."; color: var(--muted-dark); }
+.reading-run { min-height: 64px; }
+.reading-output-expected { grid-template-columns: minmax(0, 1fr); }

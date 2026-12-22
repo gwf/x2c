@@ -24,3 +24,13 @@ const entry = path && { path, label: title, id: `${shelf}/${name}`,
   </ExamplesShell>
   <SiteFooter slot="footer" />
 </BaseLayout>
+<script>
+  const openGenerated = () => {
+    if (location.hash !== "#generated-c") return;
+    const source = document.getElementById("generated-c");
+    source?.querySelector<HTMLInputElement>('input[value="c"]')?.click();
+    source?.scrollIntoView({ behavior: "instant" });
+  };
+  openGenerated();
+  addEventListener("hashchange", openGenerated);
+</script>

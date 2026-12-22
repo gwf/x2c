@@ -5,7 +5,7 @@ import { basename, join } from "node:path";
 import grammar from "../../../etc/vsc-extension/syntaxes/x2c.tmLanguage.json";
 import { x2cDarkTheme } from "../../shiki-x2c-theme.mjs";
 
-interface Props { path: string; source: string }
+interface Props { path: string; source: string; id?: string }
 const { path, source } = Astro.props;
 const name = basename(path, ".x");
 const stem = join(import.meta.env.X2C_REPOSITORY_ROOT, "builds/site/translated",
@@ -20,7 +20,7 @@ const highlighted = await Promise.all(views.map(view => codeToHtml(view.code, {
   theme: x2cDarkTheme,
 })));
 ---
-<div class="source-preview" data-source-preview={path}>
+<div id={Astro.props.id} class="source-preview" data-source-preview={path}>
   <fieldset aria-label={`Source view for ${path}`}>
     {views.map(view => <label>
       <input type="radio" name={path} value={view.extension} checked={view.extension === "x"} />

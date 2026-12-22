@@ -5,7 +5,13 @@ import { x2cDarkTheme } from "../../shiki-x2c-theme.mjs";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import FeatureCarousel from "../components/FeatureCarousel.astro";
+import { readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { codeToHtml } from "shiki";
+import grammar from "../../../etc/vsc-extension/syntaxes/x2c.tmLanguage.json";
+import RunPanel from "../components/RunPanel.astro";
+import { exampleEntries, exampleRoute } from "../lib/example-catalog";
+import { apps } from "../../scripts/apps.mjs";
 import HeroTitle from "../components/HeroTitle.astro";
 import CopyButton from "../components/CopyButton.astro";
 import { inSection } from "../lib/examples";
@@ -44,6 +50,20 @@ const sourceLines = (name: string) =>
   `${number(statistics.source[name].code)} / ` +
   number(statistics.source[name].comments);
 
+const root = import.meta.env.X2C_REPOSITORY_ROOT;
+const homeApps = await Promise.all(["hp", "counter", "lorenz"].map(async name => {
+  const { source, title } = apps.find(app => app.name === name)!;
+  const text = readFileSync(join(root, source), "utf8");
+  const dare = text.match(/^\s*\/\/ (Try .+)$/m)?.[1];
+  const html = await codeToHtml(text, { lang: { ...grammar, name: "x2c" }, theme: x2cDarkTheme });
+  const shelf = name === "counter" ? "apps" : "nature";
+  return { name, label: title.toLowerCase(), path: local(`examples/${shelf}/${name}/`),
+    text, html, dare };
+}));
+const lines = (text: string) => number(text.replace(/\n$/, "").split("\n").length);
+const generated = readFileSync(join(root, "builds/site/translated/examples/cbn/hp/hp.c"), "utf8");
+const bytes = statSync(join(root, "packages/x2cui/builds/web/cbn/hp.wasm"), { throwIfNoEntry: false })?.size;
+const first = (section: string) => exampleEntries.find(entry => entry.slide === inSection(section)[0]);
 const kickerHtml = await inlineMarkdown(home.kicker);
 ---
 
@@ -60,6 +80,28 @@ const kickerHtml = await inlineMarkdown(home.kicker);
         <HeroTitle subject={home.titleSubject} opening={home.titleOpening} ending={home.titleEnding} />
         <p set:html={kickerHtml} />
       </header>
+      <div class="hero-programs" data-section="home">
+        <div role="tablist" aria-label="Programs">
+          {homeApps.map(({ name, label }, i) => <button type="button" role="tab"
+            id={`tab-${name}`} aria-selected={String(!i)} tabindex={i ? -1 : 0}
+            aria-controls={`panel-${name}`}>{label}</button>)}
+        </div>
+        {homeApps.map(({ name, path, html, dare }, i) =>
+          <div role="tabpanel" id={`panel-${name}`} aria-labelledby={`tab-${name}`} hidden={i !== 0}>
+            <div class="hero-source" set:html={html} />
+            <RunPanel app={name} surface="home" />
+            <div class="hero-caption">
+              {dare && <span>{dare}</span>}
+              <a href={path}>Edit this program &rarr;</a>
+            </div>
+          </div>)}
+      </div>
+      {bytes && <div class="program-stats">
+        <strong>Hodgepodge</strong>
+        <span>{lines(homeApps[0].text)} lines of x2c</span>
+        <a href={`${homeApps[0].path}#generated-c`}>{lines(generated)} lines of generated C</a>
+        <span>{number(bytes)} bytes of WebAssembly</span>
+      </div>}
       <HomeIntroduction />
     </section>
   </div>
@@ -71,11 +113,8 @@ const kickerHtml = await inlineMarkdown(home.kicker);
           <h2>{love.title}</h2>
           <div class="section-overview"><LoveCopy /></div>
         </header>
-        <FeatureCarousel
-          name="love"
-          label="Love examples"
-          slides={inSection("love")}
-        />
+        <RunPanel entry={first("love")} surface="home" />
+        <a class="tour-link" href={local("tour/love/")}>Tour love &rarr;</a>
         <p class="section-exit">
           More in the docs:{" "}
           <a href={local("docs/guide/values.html")}>values</a>,{" "}
@@ -96,11 +135,8 @@ const kickerHtml = await inlineMarkdown(home.kicker);
           <h2>{power.title}</h2>
           <div class="section-overview"><PowerCopy /></div>
         </header>
-        <FeatureCarousel
-          name="power"
-          label="Power examples"
-          slides={inSection("power")}
-        />
+        <RunPanel entry={first("power")} surface="home" />
+        <a class="tour-link" href={local("tour/power/")}>Tour power &rarr;</a>
         <p class="section-exit">
           More in the docs:{" "}
           <a href={local("docs/guide/collections.html")}>collections</a>,{" "}
@@ -123,11 +159,8 @@ const kickerHtml = await inlineMarkdown(home.kicker);
           <h2>{magic.title}</h2>
           <div class="section-overview"><MagicCopy /></div>
         </header>
-        <FeatureCarousel
-          name="magic"
-          label="Magic examples"
-          slides={inSection("magic")}
-        />
+        <RunPanel entry={first("magic")} surface="home" />
+        <a class="tour-link" href={local("tour/magic/")}>Tour magic &rarr;</a>
         <p class="section-exit">
           More in the docs:{" "}
           <a href={local("docs/guide/protocols.html")}>protocols</a>,{" "}
@@ -225,12 +258,14 @@ const kickerHtml = await inlineMarkdown(home.kicker);
           </p>
         </div>
       </div>
-      <FeatureCarousel
-        name="packages"
-        label="Package examples"
-        codeLabel="Source excerpt"
-        slides={inSection("packages")}
-      />
+      <ul class="package-links">
+        {inSection("packages").map(slide => {
+          const entry = exampleEntries.find(item => item.slide === slide)!;
+          return <li><a href={local(`examples/${exampleRoute(entry)}`)}>
+            <strong>{entry.label}</strong> {slide.frontmatter.title}
+          </a></li>;
+        })}
+      </ul>
     </div>
   </section>
 
@@ -308,5 +343,116 @@ const kickerHtml = await inlineMarkdown(home.kicker);
 </BaseLayout>
 
 <script>
-  import "../lib/carousel";
+  import { trackExampleSelect } from "../lib/analytics";
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.hero-programs [role="tab"]'));
+  function selectTab(index: number) {
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.tabIndex = active ? 0 : -1;
+      tab.setAttribute("aria-selected", String(active));
+      const panel = document.getElementById(tab.getAttribute("aria-controls")!)!;
+      panel.hidden = !active;
+      if (!active) panel.querySelector<HTMLButtonElement>("[data-stop]:not([hidden])")?.click();
+    });
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => {
+      selectTab(index);
+      const panel = document.getElementById(tab.getAttribute("aria-controls")!)!;
+      trackExampleSelect(panel.querySelector("[data-example]")!, "tab");
+    });
+    tab.addEventListener("keydown", event => {
+      const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      const target = tabs[(next + tabs.length) % tabs.length];
+      target.focus();
+      target.click();
+    });
+  });
+  for (const pre of document.querySelectorAll<HTMLElement>(".hero-source pre")) {
+    const dare = Array.from(pre.querySelectorAll<HTMLElement>(".line"))
+      .find(line => line.textContent?.trimStart().startsWith("// Try "));
+    if (dare) pre.scrollTop = dare.offsetTop - pre.offsetTop - 17;
+  }
 </script>
+<style>
+  .hero-programs {
+    margin-top: 2rem;
+    background: var(--code);
+    color: var(--paper);
+    border-top: 3px solid var(--red);
+  }
+  [role="tablist"] { display: flex; border-bottom: 1px solid var(--hairline-on-dark); }
+  [role="tab"] {
+    padding: 15px 18px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--muted-light);
+    font: 500 13px/1 "JetBrains Mono", monospace;
+    cursor: pointer;
+  }
+  [role="tab"][aria-selected="true"], [role="tab"]:hover { border-color: var(--coral); color: var(--paper); }
+  [role="tabpanel"]:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: stretch;
+  }
+  .hero-source { min-width: 0; position: relative; }
+  .hero-source :global(pre) {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 20px;
+    overflow: auto;
+    font: 12px/1.65 "JetBrains Mono", monospace;
+  }
+  .hero-programs :global(.app-player) { margin: 0; }
+  .hero-programs :global(.reading-run) { padding: 12px 16px; }
+  .hero-programs :global(.reading-run a), .hero-caption a { color: var(--coral); }
+  .hero-caption, .program-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    justify-content: space-between;
+    font-size: 14px;
+    padding: 16px 20px;
+  }
+  .hero-caption { grid-column: 1/-1; border-top: 1px solid var(--hairline-on-dark); }
+  .hero-caption a { margin-left: auto; }
+  .program-stats {
+    border: 1px solid var(--line);
+    font: 12px/1.5 "JetBrains Mono", monospace;
+  }
+  .landing-hero :global(.hero-prose) { margin-top: 2.5rem; columns: 2 22rem; column-gap: 3rem; }
+  .idea-gallery :global(.run-panel) {
+    background: var(--paper);
+    color: var(--dark);
+    padding: 18px;
+    border: 1px solid var(--line);
+  }
+  .idea-gallery :global(.reading-source pre) { max-height: 22rem; }
+  .idea-gallery :global(.source-preview .compare) { display: none; }
+  .tour-link { display: inline-block; margin-top: 1rem; font-weight: 600; }
+  .landing-section:nth-of-type(odd) .tour-link { color: var(--coral); }
+  .package-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+    padding: 0;
+    list-style: none;
+  }
+  .package-links a { display: block; border-top: 1px solid var(--hairline-on-dark); padding: 1rem 0; color: var(--paper); text-decoration: none; }
+  .package-links a:hover { text-decoration: underline; }
+  .package-links strong { display: inline-block; min-width: 8rem; font: 500 14px "JetBrains Mono", monospace; color: var(--coral); }
+  @media (max-width: 764px) {
+    [role="tab"] { padding: 14px 10px; font-size: 12px; }
+    [role="tabpanel"]:not([hidden]), .package-links { grid-template-columns: minmax(0, 1fr); }
+    .hero-source { height: 240px; grid-row: 2; }
+    .hero-caption a { margin-left: 0; }
+    .program-stats { flex-direction: column; }
+    .idea-gallery :global(.run-panel) { padding: 8px; }
+    .idea-gallery :global(.reading-output) { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -49,7 +49,7 @@ const galleryEntries = gallery.flatMap((entry) => {
       ?? `x2c run ${flags ? flags + " " : ""}${path}`,
     output: outputFor(path), slide,
   }];
-// Home slides keep their carousel order; the others follow in gallery order.
+// Tour lessons keep their curated order; the others follow in gallery order.
 }).sort((a, b) => (a.slide.frontmatter.order ?? Number.MAX_SAFE_INTEGER)
   - (b.slide.frontmatter.order ?? Number.MAX_SAFE_INTEGER));
 

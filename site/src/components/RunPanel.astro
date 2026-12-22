@@ -1,6 +1,7 @@
 ---
+import "../styles/run-panel.css";
 import GeneratedSource from "./GeneratedSource.astro";
-const { entry, app, surface, showSource = true } = Astro.props;
+const { entry, app, surface } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const programs = import.meta.env.DEV
   ? `/@fs${import.meta.env.X2C_REPOSITORY_ROOT}builds/wasm/playground/`
@@ -8,7 +9,7 @@ const programs = import.meta.env.DEV
 const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
 ---
 <div class="run-panel" data-example={entry?.id ?? app} data-surface={surface} data-app={app} data-playground={app || entry?.nativeReason ? undefined : ""} data-programs={app || entry?.nativeReason ? undefined : programs}>
-  {!app && showSource && <GeneratedSource path={entry.path} source={entry.source} />}
+  {!app && <GeneratedSource path={entry.path} source={entry.source} />}
   {app ? <div class="app-player">
     <div class="reading-run">
       <button type="button" data-run>Run</button>
@@ -32,7 +33,7 @@ const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
     </section>
     <script type="application/json" data-examples set:html={json([entry].map(({id,path,source,program,output})=>({id,path,source,program,output})))} />
   </>}
-  {app && showSource && entry && <GeneratedSource path={entry.path} source={entry.source} />}
+  {app && entry && <GeneratedSource id={surface === "nature" || surface === "apps" ? "generated-c" : undefined} path={entry.path} source={entry.source} />}
 </div>
 <script>
   import { setupExampleRunner } from "../lib/example-runner";

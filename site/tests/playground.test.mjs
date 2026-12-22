@@ -46,11 +46,11 @@ function render(env) {
   }
 }
 
-test("without WebAssembly, galleries still link to complete examples", () => {
+test("without console binaries, the home page still links to each Tour part", () => {
   const { home, love, magic } = render({ WASM_CC: "x2c-missing-emcc" });
-  assert.doesNotMatch(home, /Run in playground|playground\//);
-  assert.match(home, /tour\/love\/#love-values/);
-  assert.match(home, /tour\/magic\/#magic-autodiff/);
+  for (const part of ["love", "power", "magic"])
+    assert.ok(home.includes(`href="/tour/${part}/"`));
+  assert.doesNotMatch(home, /data-carousel/);
   assert.match(love, /id="love-values"/);
   assert.match(magic, /packages\/autodiff\/examples\/energy-gradient.x/);
 });
@@ -69,7 +69,13 @@ test("complete examples retain precompiled programs and expected output",
     assert.equal(values.source, readFileSync(join(site, "../examples/love/values.x"), "utf8"));
     assert.match(values.source, /int main\(void\)/);
     assert.match(love, /data-expected-output/);
-    assert.match(home, /tour\/love\/#love-collections/);
+    const valuesOnHome = [...home.matchAll(
+      /<script type="application\/json" data-examples>([\s\S]*?)<\//g)]
+      .flatMap(match => JSON.parse(match[1]));
+    assert.deepEqual(valuesOnHome.map(entry => entry.id), ["love/values", "power/classes", "magic/runtime"]);
+    assert.ok(valuesOnHome.every(entry => entry.program));
+    for (const app of ["hp", "counter", "lorenz"])
+      assert.ok(home.includes(`data-app="${app}"`));
     assert.match(oldLove, /location.replace/);
     assert.match(oldLove, /tour\/love\//);
     for (const [html, count] of [[love, 9], [power, 7], [magic, 7]]) {

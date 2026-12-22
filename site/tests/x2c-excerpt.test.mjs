@@ -15,7 +15,7 @@ test("visible main and already unindented excerpts keep their indentation", () =
 });
 
 // Enforce the presentation contract across the corpus, not selected slides.
-test("every home gallery shows an excerpt without program scaffolding", () => {
+test("Tour and package excerpts omit program scaffolding", () => {
   const entries = JSON.parse(readFileSync(new URL("../../examples/gallery.json", import.meta.url)));
   let count = 0;
   for (const entry of entries) {
@@ -28,5 +28,5 @@ test("every home gallery shows an excerpt without program scaffolding", () => {
     assert.ok(excerpt.trim(), entry.slide);
     count++;
   }
-  assert.ok(count > 0, "home galleries must not be empty");
+  assert.equal(count, 37);
 });

@@ -126,28 +126,22 @@ Astro pages and components:
 
 - `home.md` is the hero copy; `titleSubject`, `titleOpening`, `titleEnding`,
   and `kicker` are its frontmatter.
+  The home page shows Hodgepodge, Counter and Lorenz before the essay.
+  A `// Try ` comment supplies the caption and the initial source position.
+  The strip counts lines of x2c and generated C and bytes of WebAssembly
+  for Hodgepodge. The three example blocks in `home.md` stay unpublished.
 - `about.md` is the About page copy.
 - `love.md`, `power.md`, and `magic.md` hold the three section introductions;
   each title is frontmatter and its overview is ordinary Markdown.
 - `install.md` is the installation code window. `run` holds the release
   install commands; `source` holds the commands that follow the source build
   from `core-setup.ts`.
-- `packages.md` introduces the package example gallery. Its slides contain
-  excerpts from `packages/*/examples/`, links to the complete programs, and
-  captured output. Refresh the excerpt and result together when its example
-  changes; package-dependent excerpts use the documented `x2c,ignore` fence.
-  Slide frontmatter may supply `status` and an `image` path relative to
-  `public/`, with `imageAlt`, `imageWidth`, and `imageHeight`. Animated GIFs
-  also supply `imagePoster` for the pause control and reduced-motion fallback.
+- `packages.md` introduces the ten package links.
 - `packages-build.md` supplies the shell commands beside the package
   introduction, using the same code-window styling as installation.
-- `slides/*.md` are the Love, Power, Magic, and Packages slides, one file per
-  slide, ordered by filename. Frontmatter names the `section`, the `tab`
-  label, and the `title` shown below the code.
-
-A slide is split into its two panels at the end of its first code block: the
-code appears first, and the prose after it appears below. A slide without
-code may use a `---` rule as the separator instead.
+- `slides/*.md` supplies titles and notes for the Tour and package examples.
+  The Tour groups lessons by `section` and sorts by `order`.
+  The first lesson in each part also runs on the home page.
 
 Fence a sample with ```` ```x2c ```` and it is highlighted by the same grammar
 the VS Code extension uses (`etc/vsc-extension/syntaxes/`), colored by the
@@ -156,22 +150,16 @@ site palette in `shiki-x2c.mjs`. Do not hand-write `<span>` markup for code.
 Every ```` ```x2c ```` block on the site is compiled by
 `tools/check-doc-examples`, which runs in `make doc-examples`. A line
 starting with `~` is compiled but not shown, which is how a nine-line sample
-can still be a complete program. Home galleries show labeled source excerpts;
-Examples shows the complete source. Hide the `main` wrapper and test-only
-setup with `~`, retaining the feature declarations and operations. The excerpt
-renderer removes the hidden wrapper's indentation while preserving nested
-indentation. Keep `main` last in the complete example.
+can still be a complete program.
 
 `examples/gallery.json` maps each slide to its complete program. After editing
 a generated example's slide, run
 `builds/0/x2c script tools/check-gallery-examples --update`; do not edit the
 generated example separately. Source-owned package excerpts must stay faithful
-to their linked program. Gallery links use the same routes as the Examples
-index. The former `/playground/?example=...` interface redirects to those
-routes; `/playground/programs/` still holds the default WebAssembly programs.
-Threaded program files are installed under `/workers/threaded/`.
+to their linked program. The console binaries
+are under `/playground/programs/`.
 
-The gallery and tour pages also show the C source and header emitted by
+The example and Tour pages also show the C source and header emitted by
 `builds/0/x2c`. Build the compiler before starting Astro. Astro translates
 the examples on startup and at build time. The first build prepares the
 pinned CUI and raylib dependencies through their package Makefiles.
@@ -182,18 +170,7 @@ inputs match. Run `node site/scripts/translate-examples.mjs` after editing
 an example during a development session.
 
 Complete programs use `src/content/examples/*.md` metadata and the shared
-article layout. The two Start here tours use the same topic layout as Love,
-Power, and Magic. Each lesson is a source-owned gallery entry with
-`home: false`. The gallery supplies the lesson title and order, and the
-manifest supplies its expected output. The browser runs each supported lesson
-independently. The thread lessons use a separate pthread build and need COOP
-and COEP response headers on the page and its Worker. The built Worker entry
-scripts and pthread program files are under `/workers/`. The entry filenames
-are hashed and can change. Build the thread runtime with
-`make wasm-runtime-threads`, then build the site with
-`PLAYGROUND_THREADS=1 npm --prefix site run build`.
-`/examples/` opens Essentials.
-
+article layout.
 
 A sample that genuinely cannot compile must
 be tagged ```` ```x2c,ignore ```` with an `<!-- ignore: reason -->` comment
