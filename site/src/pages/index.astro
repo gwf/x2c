@@ -1,16 +1,15 @@
 ---
 import { Code } from "astro:components";
 import { execFileSync } from "node:child_process";
-import { x2cDarkTheme } from "../../shiki-x2c-theme.mjs";
+import { x2cDarkTheme, x2cLightTheme } from "../../shiki-x2c-theme.mjs";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { codeToHtml } from "shiki";
-import grammar from "../../../etc/vsc-extension/syntaxes/x2c.tmLanguage.json";
 import RunPanel from "../components/RunPanel.astro";
-import { exampleEntries, exampleRoute } from "../lib/example-catalog";
+import FeatureCarousel from "../components/FeatureCarousel.astro";
+import grammar from "../../../etc/vsc-extension/syntaxes/x2c.tmLanguage.json";
 import { apps } from "../../scripts/apps.mjs";
 import HeroTitle from "../components/HeroTitle.astro";
 import CopyButton from "../components/CopyButton.astro";
@@ -18,22 +17,10 @@ import { inSection } from "../lib/examples";
 import { inlineMarkdown } from "../lib/inline-markdown";
 import HomeIntroduction from "../components/HomeIntroduction.astro";
 import { frontmatter as home } from "../content/home.md";
-import { Content as LoveCopy, frontmatter as love } from "../content/love.md";
 import {
   Content as PackagesCopy,
   frontmatter as packages,
 } from "../content/packages.md";
-import {
-  compiledContent as packageBuildCode,
-} from "../content/packages-build.md";
-import {
-  Content as PowerCopy,
-  frontmatter as power,
-} from "../content/power.md";
-import {
-  Content as MagicCopy,
-  frontmatter as magic,
-} from "../content/magic.md";
 import {
   frontmatter as install,
 } from "../content/install.md";
@@ -51,19 +38,27 @@ const sourceLines = (name: string) =>
   number(statistics.source[name].comments);
 
 const root = import.meta.env.X2C_REPOSITORY_ROOT;
-const homeApps = await Promise.all(["hp", "counter", "lorenz"].map(async name => {
-  const { source, title } = apps.find(app => app.name === name)!;
+const lines = (text: string) => number(text.trimEnd().split("\n").length);
+const homeApps = [
+  { name: "hp", start: "static int Rule.next", end: "// All eight neighbors",
+    value: "Love", description: "Read Rule.next to see how a cell responds to its eight neighbors. When a cell reaches ILL, it recovers in one step." },
+  { name: "lorenz", start: "static Vec3 Lorenz.slope", end: "enum { SKIP",
+    value: "Power", description: "Lorenz.step combines two slopes with ordinary arithmetic. Here, + adds two vectors." },
+  { name: "counter", start: 'import "x2cui"', end: "",
+    value: "Magic", description: "Write the controls in the order they appear. The ui.column macro generates the calls that open and close the column." },
+].map(({ name, start, end, value, description }) => {
+  const { source, title, program } = apps.find(app => app.name === name)!;
   const text = readFileSync(join(root, source), "utf8");
-  const dare = text.match(/^\s*\/\/ (Try .+)$/m)?.[1];
-  const html = await codeToHtml(text, { lang: { ...grammar, name: "x2c" }, theme: x2cDarkTheme });
+  const from = text.indexOf(start);
+  const to = end ? text.indexOf(end, from) : text.length;
+  if (from < 0 || to <= from) throw new Error(`Missing home page excerpt in ${source}`);
+  const excerpt = text.slice(from, to).trimEnd();
+  const generated = readFileSync(join(root, "builds/site/translated", source.slice(0, -2), name + ".c"), "utf8");
+  const bytes = statSync(join(root, "packages/x2cui/builds/web", program + ".wasm"), { throwIfNoEntry: false })?.size;
   const shelf = name === "counter" ? "apps" : "nature";
-  return { name, label: title.toLowerCase(), path: local(`examples/${shelf}/${name}/`),
-    text, html, dare };
-}));
-const lines = (text: string) => number(text.replace(/\n$/, "").split("\n").length);
-const generated = readFileSync(join(root, "builds/site/translated/examples/cbn/hp/hp.c"), "utf8");
-const bytes = statSync(join(root, "packages/x2cui/builds/web/cbn/hp.wasm"), { throwIfNoEntry: false })?.size;
-const first = (section: string) => exampleEntries.find(entry => entry.slide === inSection(section)[0]);
+  return { name, title, value, description, excerpt, path: local(`examples/${shelf}/${name}/`),
+    sourceLines: lines(text), generatedLines: lines(generated), bytes };
+});
 const kickerHtml = await inlineMarkdown(home.kicker);
 ---
 
@@ -80,99 +75,41 @@ const kickerHtml = await inlineMarkdown(home.kicker);
         <HeroTitle subject={home.titleSubject} opening={home.titleOpening} ending={home.titleEnding} />
         <p set:html={kickerHtml} />
       </header>
-      <div class="hero-programs" data-section="home">
-        <div role="tablist" aria-label="Programs">
-          {homeApps.map(({ name, label }, i) => <button type="button" role="tab"
-            id={`tab-${name}`} aria-selected={String(!i)} tabindex={i ? -1 : 0}
-            aria-controls={`panel-${name}`}>{label}</button>)}
-        </div>
-        {homeApps.map(({ name, path, html, dare }, i) =>
-          <div role="tabpanel" id={`panel-${name}`} aria-labelledby={`tab-${name}`} hidden={i !== 0}>
-            <div class="hero-source" set:html={html} />
-            <RunPanel app={name} surface="home" />
-            <div class="hero-caption">
-              {dare && <span>{dare}</span>}
-              <a href={path}>Edit this program &rarr;</a>
-            </div>
-          </div>)}
-      </div>
-      {bytes && <div class="program-stats">
-        <strong>Hodgepodge</strong>
-        <span>{lines(homeApps[0].text)} lines of x2c</span>
-        <a href={`${homeApps[0].path}#generated-c`}>{lines(generated)} lines of generated C</a>
-        <span>{number(bytes)} bytes of WebAssembly</span>
-      </div>}
       <HomeIntroduction />
     </section>
   </div>
 
-  <section id="love" class="landing-section idea-section">
-    <div class="section-shell">
-      <div class="idea-gallery">
-        <header class="section-heading idea-heading">
-          <h2>{love.title}</h2>
-          <div class="section-overview"><LoveCopy /></div>
-        </header>
-        <RunPanel entry={first("love")} surface="home" />
-        <a class="tour-link" href={local("tour/love/")}>Tour love &rarr;</a>
-        <p class="section-exit">
-          More in the docs:{" "}
-          <a href={local("docs/guide/values.html")}>values</a>,{" "}
-          <a href={local("docs/guide/symbols.html")}>symbols</a>,{" "}
-          <a href={local("docs/guide/collections.html")}>collections and literals</a>,{" "}
-          <a href={local("docs/library/overview.html#read-or-write-a-file")}>files</a>,{" "}
-          and{" "}
-          <a href={local("docs/guide/from-c.html#types-methods-and-references")}>methods</a>.
-        </p>
-      </div>
+  <section id="programs" class="section-shell hero-programs" data-section="home">
+    <header class="section-heading">
+      <h2>From x2c to your browser</h2>
+      <p class="section-overview">
+        The x2c compiler expands macros and translates each program into C.
+        We compile that C together with the x2c runtime and the graphics library
+        to WebAssembly. Press Run to start the program in your browser.
+      </p>
+    </header>
+    <div role="tablist" aria-label="Programs">
+      {homeApps.map(({ name, title }, i) => <button type="button" role="tab"
+        id={`tab-${name}`} aria-selected={String(!i)} tabindex={i ? -1 : 0}
+        aria-controls={`panel-${name}`}>{title}</button>)}
     </div>
-  </section>
-
-  <section id="power" class="landing-section idea-section">
-    <div class="section-shell">
-      <div class="idea-gallery">
-        <header class="section-heading idea-heading">
-          <h2>{power.title}</h2>
-          <div class="section-overview"><PowerCopy /></div>
-        </header>
-        <RunPanel entry={first("power")} surface="home" />
-        <a class="tour-link" href={local("tour/power/")}>Tour power &rarr;</a>
-        <p class="section-exit">
-          More in the docs:{" "}
-          <a href={local("docs/guide/collections.html")}>collections</a>,{" "}
-          <a href={local("docs/guide/iteration.html")}>iteration</a>,{" "}
-          <a href={local("docs/guide/memory.html")}>scopes</a>,{" "}
-          <a href={local("docs/guide/match.html")}>match</a>,{" "}
-          <a href={local("docs/guide/contexts-and-threads.html")}>threads</a>,{" "}
-          <a href={local("docs/guide/exceptions.html")}>exceptions</a>,{" "}
-          and{" "}
-          <a href={local("docs/guide/packages.html")}>packages</a>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="magic" class="landing-section idea-section">
-    <div class="section-shell">
-      <div class="idea-gallery">
-        <header class="section-heading idea-heading">
-          <h2>{magic.title}</h2>
-          <div class="section-overview"><MagicCopy /></div>
-        </header>
-        <RunPanel entry={first("magic")} surface="home" />
-        <a class="tour-link" href={local("tour/magic/")}>Tour magic &rarr;</a>
-        <p class="section-exit">
-          More in the docs:{" "}
-          <a href={local("docs/guide/protocols.html")}>protocols</a>,{" "}
-          <a href={local("docs/guide/macros.html")}>macros and meta functions</a>,{" "}
-          <a href={local("docs/library/overview.html#embed-lisp")}>runtime Lisp</a>,{" "}
-          <a href={local("docs/internals/building.html")}>self-hosting</a>,{" "}
-          <a href={local("docs/reference/cli.html")}>compiler inspection</a>,{" "}
-          and{" "}
-          <a href={local("docs/internals/architecture.html")}>architecture</a>.
-        </p>
-      </div>
-    </div>
+    {homeApps.map(({ name, path, excerpt, value, description, sourceLines, generatedLines, bytes }, i) =>
+      <div role="tabpanel" id={`panel-${name}`} aria-labelledby={`tab-${name}`} hidden={i !== 0}>
+        <div class="hero-source">
+          <div class="source-label">
+            <span>{name}.x</span>
+            <a href={path}>View full source &rarr;</a>
+          </div>
+          <Code code={excerpt} lang={{ ...grammar, name: "x2c" }} theme={x2cLightTheme} />
+        </div>
+        <RunPanel app={name} surface="home" />
+        <p class="program-note"><strong>{value}.</strong>{" "}{description}</p>
+        <div class="program-stats">
+          <span>{sourceLines} lines of x2c</span>
+          <a href={`${path}#generated-c`}>{generatedLines} lines of generated C</a>
+          {bytes && <span>{number(bytes)} bytes of WebAssembly</span>}
+        </div>
+      </div>)}
   </section>
 
   <section id="install" class="landing-section landing-action">
@@ -248,9 +185,18 @@ const kickerHtml = await inlineMarkdown(home.kicker);
         </div>
         <div class="package-setup">
           <figure class="install-window package-build">
-            <figcaption>Use packages with an installed compiler</figcaption>
-            <div class="install-code" set:html={await packageBuildCode()} />
+            <figcaption class="install-label">
+              <span>Run the greet example</span>
+              <CopyButton text={packages.run.trim()} label="Copy commands" action="copy-run" />
+            </figcaption>
+            <div class="install-code">
+              <Code code={packages.run.trim()} lang="sh" theme={x2cDarkTheme} />
+            </div>
           </figure>
+          <p class="package-note">
+            The client imports <code>greet</code> and prints three greetings.{" "}
+            <a href="https://github.com/gwf/x2c/blob/main/examples/power/greet-client.x">Read the client source</a>.
+          </p>
           <p class="package-note">
             Use <code>x2c bind</code> to <a href={local("docs/guide/packages.html#generating-a-package-from-an-installed-c-header")}>generate a package from a C header</a>.
             You can keep <code>.c</code> and <code>.x</code> files together
@@ -258,14 +204,12 @@ const kickerHtml = await inlineMarkdown(home.kicker);
           </p>
         </div>
       </div>
-      <ul class="package-links">
-        {inSection("packages").map(slide => {
-          const entry = exampleEntries.find(item => item.slide === slide)!;
-          return <li><a href={local(`examples/${exampleRoute(entry)}`)}>
-            <strong>{entry.label}</strong> {slide.frontmatter.title}
-          </a></li>;
-        })}
-      </ul>
+      <FeatureCarousel
+        name="packages"
+        label="Package examples"
+        codeLabel="Source excerpt"
+        slides={inSection("packages")}
+      />
     </div>
   </section>
 
@@ -343,6 +287,7 @@ const kickerHtml = await inlineMarkdown(home.kicker);
 </BaseLayout>
 
 <script>
+  import "../lib/carousel";
   import { trackExampleSelect } from "../lib/analytics";
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.hero-programs [role="tab"]'));
   function selectTab(index: number) {
@@ -370,89 +315,71 @@ const kickerHtml = await inlineMarkdown(home.kicker);
       target.click();
     });
   });
-  for (const pre of document.querySelectorAll<HTMLElement>(".hero-source pre")) {
-    const dare = Array.from(pre.querySelectorAll<HTMLElement>(".line"))
-      .find(line => line.textContent?.trimStart().startsWith("// Try "));
-    if (dare) pre.scrollTop = dare.offsetTop - pre.offsetTop - 17;
-  }
 </script>
 <style>
-  .hero-programs {
-    margin-top: 2rem;
-    background: var(--code);
-    color: var(--paper);
-    border-top: 3px solid var(--red);
+  .hero-programs { padding-block: clamp(28px, 4vw, 48px); border-block: 1px solid var(--line); }
+  #programs .section-heading {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 1rem 3rem;
   }
-  [role="tablist"] { display: flex; border-bottom: 1px solid var(--hairline-on-dark); }
+  #programs h2 { font-size: clamp(40px, 5vw, 64px); line-height: 1; text-wrap: balance; }
+  #programs .section-overview { margin: 0; }
+  [role="tablist"] { display: flex; margin-top: 26px; border-bottom: 1px solid var(--line); }
   [role="tab"] {
-    padding: 15px 18px;
+    padding: 14px 16px;
     border: 0;
-    border-bottom: 2px solid transparent;
+    border-bottom: 3px solid transparent;
     background: none;
-    color: var(--muted-light);
-    font: 500 13px/1 "JetBrains Mono", monospace;
+    color: var(--muted-dark);
+    font: 500 14px/1 "JetBrains Mono", monospace;
     cursor: pointer;
   }
-  [role="tab"][aria-selected="true"], [role="tab"]:hover { border-color: var(--coral); color: var(--paper); }
+  [role="tab"][aria-selected="true"], [role="tab"]:hover { border-color: var(--red); color: var(--red-text); }
   [role="tabpanel"]:not([hidden]) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-    align-items: stretch;
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+    column-gap: clamp(16px, 2vw, 28px);
   }
-  .hero-source { min-width: 0; position: relative; }
+  .hero-source { min-width: 0; display: flex; flex-direction: column; }
   .hero-source :global(pre) {
-    position: absolute;
-    inset: 0;
+    flex: 1;
     margin: 0;
-    padding: 20px;
-    overflow: auto;
-    font: 12px/1.65 "JetBrains Mono", monospace;
+    padding: 14px 16px;
+    background: white !important;
+    font: 13px/1.55 "JetBrains Mono", monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
-  .hero-programs :global(.app-player) { margin: 0; }
-  .hero-programs :global(.reading-run) { padding: 12px 16px; }
-  .hero-programs :global(.reading-run a), .hero-caption a { color: var(--coral); }
-  .hero-caption, .program-stats {
+  .hero-programs :global(.reading-run), .source-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    padding: 10px 0;
+    font-size: 13px;
+  }
+  .hero-programs :global(.app-screen) { flex: 1; aspect-ratio: auto; position: relative; }
+  .hero-programs :global(.app-screen > *) { position: absolute; inset: 0; }
+  .hero-programs :global(.run-panel) { display: flex; flex-direction: column; }
+  .program-note, .program-stats { grid-column: 1/-1; margin: 0; }
+  .program-note { padding: 18px 0 10px; font-size: 16px; line-height: 1.5; }
+  .program-note strong { color: var(--red-text); }
+  .program-stats {
     display: flex;
     flex-wrap: wrap;
     gap: .5rem 1.5rem;
-    justify-content: space-between;
-    font-size: 14px;
-    padding: 16px 20px;
-  }
-  .hero-caption { grid-column: 1/-1; border-top: 1px solid var(--hairline-on-dark); }
-  .hero-caption a { margin-left: auto; }
-  .program-stats {
-    border: 1px solid var(--line);
+    color: var(--muted-dark);
     font: 12px/1.5 "JetBrains Mono", monospace;
   }
-  .landing-hero :global(.hero-prose) { margin-top: 2.5rem; columns: 2 22rem; column-gap: 3rem; }
-  .idea-gallery :global(.run-panel) {
-    background: var(--paper);
-    color: var(--dark);
-    padding: 18px;
-    border: 1px solid var(--line);
+  @media (max-width: 1120px) {
+    .hero-source :global(pre) { font-size: 12px; padding: 12px; }
   }
-  .idea-gallery :global(.reading-source pre) { max-height: 22rem; }
-  .idea-gallery :global(.source-preview .compare) { display: none; }
-  .tour-link { display: inline-block; margin-top: 1rem; font-weight: 600; }
-  .landing-section:nth-of-type(odd) .tour-link { color: var(--coral); }
-  .package-links {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 3rem;
-    padding: 0;
-    list-style: none;
-  }
-  .package-links a { display: block; border-top: 1px solid var(--hairline-on-dark); padding: 1rem 0; color: var(--paper); text-decoration: none; }
-  .package-links a:hover { text-decoration: underline; }
-  .package-links strong { display: inline-block; min-width: 8rem; font: 500 14px "JetBrains Mono", monospace; color: var(--coral); }
-  @media (max-width: 764px) {
+  @media (max-width: 760px) {
+    #programs .section-heading, [role="tabpanel"]:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
     [role="tab"] { padding: 14px 10px; font-size: 12px; }
-    [role="tabpanel"]:not([hidden]), .package-links { grid-template-columns: minmax(0, 1fr); }
-    .hero-source { height: 240px; grid-row: 2; }
-    .hero-caption a { margin-left: 0; }
-    .program-stats { flex-direction: column; }
-    .idea-gallery :global(.run-panel) { padding: 8px; }
-    .idea-gallery :global(.reading-output) { grid-template-columns: minmax(0, 1fr); }
+    .hero-source { grid-row: 3; }
+    .program-stats { margin-top: 14px; }
   }
 </style>

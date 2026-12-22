@@ -10,7 +10,7 @@ const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
 ---
 <div class="run-panel" data-example={entry?.id ?? app} data-surface={surface} data-app={app} data-playground={app || entry?.nativeReason ? undefined : ""} data-programs={app || entry?.nativeReason ? undefined : programs}>
   {!app && <GeneratedSource path={entry.path} source={entry.source} />}
-  {app ? <div class="app-player">
+  {app ? <>
     <div class="reading-run">
       <button type="button" data-run>Run</button>
       <button type="button" data-stop hidden>Stop</button>
@@ -19,9 +19,9 @@ const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
     <div class="app-screen">
       <img src={`${base}examples/posters/${app}.png`} alt={entry?.label ?? app} width="960" height="600" loading="lazy" />
     </div>
-  </div> : entry.nativeReason ? <>
+  </> : entry.nativeReason ? <>
     <p class="reading-run">{entry.nativeReason}</p>
-    {entry.output && <section class="reading-output reading-output-expected" aria-label="Program results">
+    {entry.output && <section class="reading-output" aria-label="Program results">
       <div><h3>Expected output</h3><pre aria-label="Expected output">{entry.output}</pre></div>
     </section>}
   </> : <>
@@ -33,7 +33,7 @@ const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
     </section>
     <script type="application/json" data-examples set:html={json([entry].map(({id,path,source,program,output})=>({id,path,source,program,output})))} />
   </>}
-  {app && entry && <GeneratedSource id={surface === "nature" || surface === "apps" ? "generated-c" : undefined} path={entry.path} source={entry.source} />}
+  {app && entry && <GeneratedSource light id={surface === "nature" || surface === "apps" ? "generated-c" : undefined} path={entry.path} source={entry.source} />}
 </div>
 <script>
   import { setupExampleRunner } from "../lib/example-runner";
@@ -46,9 +46,9 @@ const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
   }
 </script>
 <style>
-  .run-panel, .app-player { min-width: 0; }
-  .app-player { margin-bottom: 24px; }
-  .app-screen { width: 100%; aspect-ratio: 8 / 5; min-height: 300px; background: var(--code); }
+  .run-panel { min-width: 0; }
+  .app-screen + :global(.source-preview) { margin-top: 24px; }
+  .app-screen { width: 100%; aspect-ratio: 8 / 5; min-height: 300px; background: var(--panel); }
   .app-screen img, .app-screen :global(iframe) { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; }
   .app-screen [hidden] { display: none; }
   .reading-run a { margin-left: auto; }

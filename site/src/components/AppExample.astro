@@ -15,7 +15,7 @@ const entry = path && { path, label: title, id: `${shelf}/${name}`,
   <SiteHeader slot="header" examples />
   <ExamplesShell current={shelf}>
     <article class="reading-example">
-      <p class="about-eyebrow"><a href="../">{shelf}</a>{group && ` / ${group}`}</p>
+      <p class="about-eyebrow"><a href="../">{group ? "CBN" : shelf}</a>{group && ` / ${group}`}</p>
       <h1>{title}</h1>
       {note && <p>{note}</p>}
       <RunPanel app={name} surface={shelf} entry={entry} />

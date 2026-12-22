@@ -3,7 +3,7 @@ export function setupAppPanel(panel: HTMLElement) {
   const stop = panel.querySelector<HTMLButtonElement>("[data-stop]")!;
   const screen = panel.querySelector<HTMLElement>(".app-screen")!;
   const poster = screen.querySelector("img")!;
-  const link = panel.querySelector<HTMLAnchorElement>(".app-player a")!;
+  const link = panel.querySelector<HTMLAnchorElement>(".reading-run a")!;
   run.addEventListener("click", () => {
     const frame = document.createElement("iframe");
     frame.title = poster.alt;

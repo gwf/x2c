@@ -126,22 +126,21 @@ Astro pages and components:
 
 - `home.md` is the hero copy; `titleSubject`, `titleOpening`, `titleEnding`,
   and `kicker` are its frontmatter.
-  The home page shows Hodgepodge, Counter and Lorenz before the essay.
-  A `// Try ` comment supplies the caption and the initial source position.
-  The strip counts lines of x2c and generated C and bytes of WebAssembly
-  for Hodgepodge. The three example blocks in `home.md` stay unpublished.
+  The opening pairs the essay with the three code examples in `home.md`.
+  The live programs below it show excerpts from Hodgepodge, Lorenz and
+  Counter. Each tab reports the size of that program and links to its
+  full source and generated C.
 - `about.md` is the About page copy.
 - `love.md`, `power.md`, and `magic.md` hold the three section introductions;
   each title is frontmatter and its overview is ordinary Markdown.
 - `install.md` is the installation code window. `run` holds the release
   install commands; `source` holds the commands that follow the source build
   from `core-setup.ts`.
-- `packages.md` introduces the ten package links.
-- `packages-build.md` supplies the shell commands beside the package
-  introduction, using the same code-window styling as installation.
+- `packages.md` introduces the ten package slides. Its `run` field holds
+  the commands to install greet and run its client.
 - `slides/*.md` supplies titles and notes for the Tour and package examples.
   The Tour groups lessons by `section` and sorts by `order`.
-  The first lesson in each part also runs on the home page.
+  The home page displays the package examples in a carousel.
 
 Fence a sample with ```` ```x2c ```` and it is highlighted by the same grammar
 the VS Code extension uses (`etc/vsc-extension/syntaxes/`), colored by the

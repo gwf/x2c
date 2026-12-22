@@ -2,7 +2,7 @@
 import ExampleShelf from "../../../components/ExampleShelf.astro";
 import { groups, nature } from "../../../lib/nature";
 ---
-<ExampleShelf title="Nature" description="Change the rules of a simulation and watch the patterns that emerge.">
+<ExampleShelf title="The Computational Beauty of Nature" description="Run 39 programs from the book and explore their source code.">
   {Object.keys(groups).map(group => <section>
     <h2>{group}</h2>
     <ul>{nature.filter(app => app.group === group).map(({ name, title, note }) =>

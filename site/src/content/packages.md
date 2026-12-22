@@ -1,5 +1,9 @@
 ---
 title: Put packages to work
+run: |
+  x2c install greet
+  examples="$(x2c env home)/examples"
+  x2c run "$examples/power/greet-client.x"
 ---
 
 Draw a chart, query a database, or train a model. Each of the ten examples includes the code, the result, and instructions for running the complete program.

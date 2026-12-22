@@ -3,9 +3,9 @@ import { codeToHtml } from "shiki";
 import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import grammar from "../../../etc/vsc-extension/syntaxes/x2c.tmLanguage.json";
-import { x2cDarkTheme } from "../../shiki-x2c-theme.mjs";
+import { x2cDarkTheme, x2cLightTheme } from "../../shiki-x2c-theme.mjs";
 
-interface Props { path: string; source: string; id?: string }
+interface Props { path: string; source: string; id?: string; light?: boolean }
 const { path, source } = Astro.props;
 const name = basename(path, ".x");
 const stem = join(import.meta.env.X2C_REPOSITORY_ROOT, "builds/site/translated",
@@ -17,10 +17,10 @@ const views = [
 ];
 const highlighted = await Promise.all(views.map(view => codeToHtml(view.code, {
   lang: view.extension === "x" ? { ...grammar, name: "x2c" } : "c",
-  theme: x2cDarkTheme,
+  theme: Astro.props.light ? x2cLightTheme : x2cDarkTheme,
 })));
 ---
-<div id={Astro.props.id} class="source-preview" data-source-preview={path}>
+<div id={Astro.props.id} class:list={["source-preview", { light: Astro.props.light }]} data-source-preview={path}>
   <fieldset aria-label={`Source view for ${path}`}>
     {views.map(view => <label>
       <input type="radio" name={path} value={view.extension} checked={view.extension === "x"} />
@@ -44,6 +44,8 @@ const highlighted = await Promise.all(views.map(view => codeToHtml(view.code, {
   input:focus-visible + span { outline: 2px solid var(--red-text); outline-offset: 1px; }
   .compare { display: none; margin-left: auto; }
   figure { display: none; min-width: 0; margin: 0; }
+  .light figure, .light :global(pre) { background: white !important; }
+  .light figcaption { color: var(--muted-dark); }
   .pane-c :global(pre), .pane-h :global(pre) { max-height: 70vh; overflow: auto; }
   figcaption { padding: 7px 14px; color: var(--paper); font: 12px/1.5 "JetBrains Mono", monospace; }
   .source-preview:has([value=x]:checked) .pane-x,
@@ -55,7 +57,7 @@ const highlighted = await Promise.all(views.map(view => codeToHtml(view.code, {
     }
     .compare { display: inline-block; }
     .source-preview:has(.compare input:checked) .pane-x :global(pre) { max-height: 70vh; overflow: auto; }
-    .source-preview:has(.compare input:checked) .panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+    .source-preview:has(.compare input:checked) .panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .source-preview:has(.compare input:checked) .pane-x,
     .source-preview:has(.compare input:checked):has([value=x]:checked) .pane-c { display: block; }
   }
