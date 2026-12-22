@@ -10,6 +10,13 @@
 #error "the x2c CUI client requires CUI 1.4"
 #endif
 
+/* The IDE consumes the field name with the following property call. */
+#ifdef X2C_IDE_PARAMETERS
+void x2cui_parameter_field(const char *name);
+#else
+static inline void x2cui_parameter_field(const char *name) { (void)name; }
+#endif
+
 /* Defined in x2cui-window.c; `App.frame` calls it. */
 void x2cui_title_bar(void *window, bool dark, unsigned rgb);
 bool x2cui_set_title_visible(void *window, bool visible);

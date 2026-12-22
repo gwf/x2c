@@ -243,6 +243,36 @@ Its result reports additions, removals, selection, and dragging. The
 `hours` axis unit displays times of day, including values beyond 24.
 See the package README for calls and ownership details.
 
+## Live parameter editor
+
+Call `ui.parameters` with an ID and a writable struct. The compiler generates
+an inspector row for each field in declaration order. An edit updates the
+struct in place. The call returns true if any visible row changed this frame.
+
+<!-- ignore: an import needs the built x2cui package archive. -->
+```x2c,ignore
+typedef struct Controls { float speed; int shape; bool glow; cui_color tint; } Controls;
+
+// Initialize once before the frame loop.
+Controls p = {2, 0, true, {12, 180, 225, 255}};
+
+// Inside the loop, after obtaining ui.
+bool changed = ui.parameters("controls", p,
+  speed: {label: "Speed", min: 0, max: 10, step: 0.1f, suffix: "px"},
+  shape: {items: %("Ring" "Disk")}, tint: {visible: p.glow});
+```
+
+A plain `ui.parameters("controls", p)` uses the field names as labels.
+Use distinct labels within an inspector. Drag a number or its label to
+adjust it. Click a number to type. Use `items` on an `int` for a zero-based
+choice. Other fields can be `int`, `float`, `bool` or `cui_color`.
+The remaining options go to the corresponding property control.
+
+Pass nested records separately with different IDs. Surround a call with a
+conditional to hide a group. Keep a copy of the struct to restore a preset.
+The application owns history and decides which changes restart a simulation.
+For a narrow inspector, allow space or scrolling for labels above controls.
+
 ## Data the UI changes
 
 Some components read an array of CUI's own records, such as a tab bar's

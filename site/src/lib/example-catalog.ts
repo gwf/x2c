@@ -97,7 +97,7 @@ export const exampleRoutes = {
 
 // Only the optional web SDK supplies the package and its runtime.
 const uiNames = process.env.X2C_TRY_DIR && existsSync(join(process.env.X2C_TRY_DIR, "ui", "host.mjs"))
-  ? ["counter", "orders", "mail", "todo"] : [];
+  ? ["counter", "orders", "mail", "todo", "particle-studio"] : [];
 export const uiPrograms = uiNames.map(name => {
   const path = `packages/x2cui/examples/${name}.x`;
   const article = exampleEntries.find(entry => entry.path === path);
