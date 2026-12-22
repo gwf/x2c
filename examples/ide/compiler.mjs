@@ -67,6 +67,11 @@ export function compiler() {
   const events = [];
   const host = new URL("./project.mjs", import.meta.url).href;
   let translator, runner, executable, helper, path;
+  let failure;
+  function failed(stage,message) {
+    failure={stage,message};
+    events.push([FAILED,message]);
+  }
   const stage = text => events.push([STAGE, text]);
   const phase = text => events.push([PHASE, text]);
 
@@ -192,7 +197,7 @@ export function compiler() {
         const detail = data.error || "Exit " + data.code;
         if (pending === next) {
           pending = null;
-          events.push([FAILED, detail]);
+          failed("launch",detail);
         } else {
           frame = null;
           events.push([CLOSED, detail]);
@@ -233,6 +238,7 @@ export function compiler() {
   function run(input, source, ui, saved) {
     const inspect = ui && !!this.inspect;
     clearTimeout(warmTimer);
+    failure = undefined;
     submitted = source;
     const start = performance.now();
     const elapsed = (since = start) => Math.round(performance.now() - since) + " ms";
@@ -241,8 +247,9 @@ export function compiler() {
       path = input;
       executable = helper = terminalSource = null;
     }
+    let step=saved?"load":"translate";
     function fail(error) {
-      events.push([FAILED, error]);
+      failed(step,error);
       for (const row of error.split("\n")) {
         const match = /^(.+?):(\d+):(\d+):\s*(?:(fatal error|error|warning|note):\s*)?(.*)$/.exec(row);
         if (!match) continue;
@@ -253,6 +260,7 @@ export function compiler() {
       }
     }
     function launch() {
+      step="execute";
       if (ui) return openApp({...executable, interruptible:true, embedded:true});
       terminalSource = source;
       events.push([LAUNCH, "Running"]);
@@ -289,8 +297,12 @@ export function compiler() {
     runner.onmessage = ({data}) => {
       if (data.error) return fail(data.error);
       if (data.stage) {
-        if (data.stage === "Compiling C") compiling = performance.now();
+        if (data.stage === "Compiling C") {
+          step="compile";
+          compiling = performance.now();
+        }
         if (data.stage === "Linking") {
+          step="link";
           stage("Compiled C in " + elapsed(compiling));
           linking = performance.now();
         }
@@ -304,7 +316,9 @@ export function compiler() {
         stage("Built in " + elapsed());
         return launch();
       }
-      events.push([data.code ? FAILED : EXITED, "Exit " + data.code + "  /  " + elapsed() + " total"]);
+      const exit="Exit " + data.code + "  /  " + elapsed() + " total";
+      if (data.code) failed("execute",exit);
+      else events.push([EXITED,exit]);
     };
     if (reuse) return launch();
     phase("Translating");
@@ -317,6 +331,7 @@ export function compiler() {
       if (!data.reusable) discardTranslator();
       if (data.error) return fail(data.error);
       stage("Translated in " + elapsed());
+      step="compile";
       phase("Preparing C compiler");
       helper = data.helper;
       const {name, c, h} = data;
@@ -332,7 +347,7 @@ export function compiler() {
     const event = new CustomEvent("host-app", {detail:frame.program});
     document.dispatchEvent(Object.assign(event, {draftDiffers, buildFailed}));
   }
-  return {activeGuest:() => frame, backup, recovery, hasRecovery,
+  return {get failure() { return failure; }, activeGuest:() => frame, backup, recovery, hasRecovery,
     events, forget, generatedText, current, prepare, run, cancel, stop, matches, place, hostApp, save, nameApp,
     offline:() => document.dispatchEvent(new Event("ide-offline")), send:line => runner.postMessage({line})};
 }

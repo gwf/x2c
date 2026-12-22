@@ -264,7 +264,8 @@ the source, output or screenshots you share.
    > Never grant yourself access. Use the embedded language and UI guides.
    > Create a named app for new work or list and open an existing app to resume.
    > Use report_activity before extended work and when waiting or finished.
-   > Build, run, inspect and test the result. Leave the app open.
+   > Use build_and_run with wait set to true. Check problems and outputCurrent.
+   > Inspect and test the result. Leave the app open.
 
 3. Ask for an app. In the Chrome window the agent opens, select **Agent
    access** then **Allow and remember**. This enables all 26 tools for
@@ -373,12 +374,46 @@ or `component_example`. The IDE build extracts registered scenes from
 or data defined elsewhere in the scene file. The guides for `parameters`
 and `canvas` include the declarations needed to get started.
 
+For a compact API reference, call `describe_component` with a component
+name such as `slider` or `Ui.line_chart`. Read `signature` for positional
+arguments, `returns` for the result and `options` for the named fields.
+Pass a writable variable directly for a reference (`&`). Append options
+inside the parentheses, for example `ui.slider("Volume", volume, 0, 100,
+step: 1)`. For supported collections the short signature infers the
+element count. `explicitSignature` shows the pointer and count form.
+
+The IDE packages the public method types and parameter names from its
+Wasm compiler interfaces. Option fields, enum constants and documented
+defaults come from the matching headers. This covers ordinary Ui, App
+and TextField methods, common block forms and record collections. A
+nested callback type or custom macro can lack a generated signature.
+The reference describes available declarations, not platform support.
+
+Use `lookup` with a type, method, record or topic. Try `Series`,
+`TextField.empty`, `cui_series`, `cui_button_variant`, `struct`,
+`lifetimes` or `save file persistence`. An empty query lists topics.
+For an empty field, use `field.empty()` or `field.text().len() == 0`.
+
+### Build and diagnose
+
 Check `workspace_status.mode` before editing. The selected file determines
 whether the IDE compiles a console or graphics program. If `waitingForInput`
 is true, ask the developer to send a line, choose EOF or stop the program.
 
-After `build_and_run`, poll `workspace_status` until `building` is false.
-An older app can keep running after a failed build. Require `outputCurrent`
+Pass `file` and `revision` to `build_and_run`. Add `wait: true` to receive
+the status and problems when the build fails or the IDE launches the
+program. The call does not wait for a running program to exit. The
+default timeout is 30 seconds. Set `timeoutMs` from 1 through 45000 to
+override it. A timeout leaves the build running. If `timedOut` is true
+or you omit `wait`, poll `workspace_status` for the same attempt until
+`building` is false. If the draft or attempt changes, read it again.
+
+Use `diagnostics` for the current problems. A failed attempt reports
+its stage. Errors without source locations can omit file, line and
+column. Link errors can include `symbol`. For example, this Wasm SDK
+cannot link a call to `mktime` requiring `_mktime_js`. Use `read_output`
+for the full build log. An older app can keep running after a failed
+build. Require `outputCurrent`
 before using output and also check `running` before interacting with an app.
 Pass its file and revision to the following tools.
 

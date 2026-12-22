@@ -84,6 +84,28 @@ try {
   assert.equal(ro.match(/readOnly":true/g)?.length,10);
   assert(!/apply_edit|build_and_run|inspect_app|list_apps|create_app|open_app|report_activity/.test(ro));
   assert((await use('language_guide')).guide);
+  const describe=name=>use('describe_component',{name});
+  const lookup=query=>use('lookup',{query});
+  const slider=await describe('Ui.slider');
+  assert.match(slider.signature,/float & value/);
+  assert.equal(slider.returns,'bool');
+  assert(slider.options.some(row=>row.includes('float step')));
+  assert((await describe('button')).choices.cui_button_variant.includes('CUI_BUTTON_PRIMARY'));
+  assert((await describe('column')).block);
+  assert.match((await describe('money_input')).signature,/double & value/);
+  assert.match((await describe('input')).usage,/TextField.new/);
+  const chart=await describe('line_chart');
+  assert.match(chart.signature,/Series series, List labels/);
+  assert.match(chart.explicitSignature,/int count/);
+  assert(chart.options.includes('float height // default 220'));
+  assert.equal((await lookup('Series')).element,'cui_series');
+  assert.equal((await lookup('TextField.empty')).returns,'bool');
+  assert.equal((await lookup('struct')).matches[0].topic,'struct');
+  assert.equal((await lookup('save file persistence')).matches[0].topic,'persistence');
+  assert.match((await lookup('color')).matches[0].example,/cui_color/);
+  assert((await use('component_example',{name:'card'})).example.includes('Quarterly report'));
+  console.log('PASS read-only signatures, options, records, lookup and full scenes');
+  await use('language_guide');
   const line=page.locator('#agent-status');
   assert.match(await line.innerText(),/Read only: Reading language guide/);
   await page.click('#agent');
@@ -130,7 +152,9 @@ try {
   }
   const target=({file,revision})=>({file,revision});
   async function build(draft) {
-    const started=await use('build_and_run',target(draft));
+    const bounded=draft.file.endsWith('/counter.x');
+    const started=await use('build_and_run',{...target(draft),...(bounded && {wait:true,timeoutMs:1})});
+    if (bounded) assert(started.timedOut);
     assert(started.building,JSON.stringify(started));
     for(let i=0;i<150;i++){
       await delay(250);
@@ -143,7 +167,7 @@ try {
   if(offline) {
     const selected=await use('workspace_status');
     assert.equal(selected.mode,'graphics');
-    const result=await build(selected);
+    const result=await use('build_and_run',{...target(selected),wait:true});
     assert(result.running && result.outputCurrent,JSON.stringify(await use('read_output')));
     console.log('PASS offline full catalog',selected.file);
   } else {
@@ -152,9 +176,12 @@ try {
     const original=await use('read_source');
     const broken=await use('apply_edit',{...target(original),find:'return 0;',replacement:'return 0'});
     assert.match((await use('build_and_run',target(original))).error,/Stale/);
-    assert.equal((await build(broken)).status,'Failed');
+    const failed=await use('build_and_run',{...target(broken),wait:true});
+    assert.equal(failed.status,'Failed');
+    assert(['translate','compile'].includes(failed.stage),JSON.stringify(failed));
     assert.equal(await page.locator('#agent-activity').getAttribute('data-state'),'failed');
-    assert((await use('diagnostics')).problems.length);
+    assert(failed.problems.length);
+    assert.deepEqual(failed.problems,(await use('diagnostics')).problems);
     const fixed=await use('apply_edit',{...target(broken),find:'return 0',replacement:'return 0;'});
     assert.equal((await build(fixed)).status,'Finished');
     assert.match((await use('read_output')).terminal,/v = 3/);
@@ -168,6 +195,21 @@ try {
     await grant('collaborate');
     const active=target(await use('workspace_status'));
     assert(active.file.endsWith('/'+sample+'.x'),active.file);
+    if (sample==='counter') {
+      const old=await use('read_source');
+      const source=old.source.replace('int main(void) {',
+        'extern int ide_missing_symbol(void);\nint main(void) { printf("%d",ide_missing_symbol());');
+      const edited=await use('apply_edit',{...active,find:old.source,replacement:source});
+      const failure=await use('build_and_run',{...target(edited),wait:true});
+      assert.equal(failure.stage,'link',JSON.stringify(failure));
+      assert.equal(failure.problems[0].symbol,'ide_missing_symbol');
+      assert.equal(failure.outputCurrent,false);
+      assert.deepEqual(failure.problems,(await use('diagnostics')).problems);
+      const fixed=await use('apply_edit',{...target(edited),find:source,replacement:old.source});
+      Object.assign(active,target(fixed));
+      assert.deepEqual((await use('diagnostics')).problems,[]);
+      console.log('PASS unlocated linker failure, symbol and diagnostics invalidation');
+    }
     const state=await build(active);
     assert(state.running && state.matchesLastAttempt,JSON.stringify(await use('read_output')));
     await delay(400);
