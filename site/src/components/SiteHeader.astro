@@ -59,16 +59,13 @@ const taglines = [
     </div>
     <nav class="landing-nav" aria-label="Primary navigation">
       <div class="landing-site-nav">
-        <a href={section("install")} data-header-section="install">install</a>
-        <a href={section("packages")} data-header-section="packages">packages</a>
-        <a href={local("cheatsheet/")} aria-current={currentPage === "cheatsheet" ? "page" : undefined}>cheatsheet</a>
-      </div>
-      <div class="landing-reference-nav">
+        <a href={local("tour/")} aria-current={currentPage === "tour" ? "page" : undefined}>tour</a>
         <a href={local("examples/")} aria-current={currentPage === "examples" ? "page" : undefined}>examples</a>
-        <a href={local("demos/")} aria-current={currentPage === "demos" ? "page" : undefined}>demos</a>
         <a href={local("docs/")} aria-current={currentPage === "docs" ? "page" : undefined}>docs</a>
         <a href={local("about/")} aria-current={currentPage === "about" ? "page" : undefined}>about</a>
-        <a href="https://github.com/gwf/x2c">source</a>
+      </div>
+      <div class="landing-reference-nav">
+        <a href={section("install")} data-header-section="install">install</a>
       </div>
     </nav>
   </div>

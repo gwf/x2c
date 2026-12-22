@@ -111,9 +111,7 @@
 
 /* The centered 12.5px text sits 0.75px above the wordmark baseline. */
 .landing-tagline { transform: translateY(0.75px); }
-@media (min-width: 1101px) {
-  .landing-nav { transform: translateY(0.75px); }
-}
+.landing-nav { transform: translateY(0.75px); }
 
 .landing-tagline[data-matrix] {
   color: var(--red-text, var(--links));
@@ -134,8 +132,7 @@
   --landing-nav-gap: clamp(12px, 1.5vw, 18px);
   --landing-divider-space: clamp(10px, 1.2vw, 14px);
   max-width: 100%;
-  flex-wrap: wrap;
-  row-gap: 8px;
+  flex-wrap: nowrap;
   font:
     500 12.5px/1 "JetBrains Mono",
     monospace;
@@ -185,40 +182,32 @@ a:is([href^="https://" i], [href^="http://" i], [href^="//"]):not(
 }
 
 @media (max-width: 700px) {
+  .landing-header-inner { padding-right: 14px; column-gap: 10px; }
   .landing-nav {
-    --landing-nav-gap: 12px;
-    --landing-divider-space: 10px;
-    font-size: 11.5px !important;
+    --landing-nav-gap: 9px;
+    --landing-divider-space: 8px;
+    font-size: 11.5px;
   }
+  .landing-tagline { display: none; }
 }
 
-@media (max-width: 480px) {
-  .landing-tagline {
-    display: none;
-  }
-
-  .landing-nav {
-    --landing-nav-gap: 10px;
-    font-size: 10.5px !important;
-  }
-
-  .landing-nav>.landing-site-nav {
-    margin-left: 0;
-    padding-left: 0;
-    border-left: 0;
-  }
+@media (max-width: 540px) {
+  .landing-nav { --landing-nav-gap: 7px; font-size: 10.5px; }
+  .landing-branding { gap: 0; }
+  .landing-header .landing-brand { padding-left: 28px; }
+  .x2c-header .landing-wordmark { display: none; }
+  .x2c-header .landing-brand { height: 24px; }
+  .x2c-header .landing-branding #mdbook-searchbar-outer { width: 32px; margin: 0; }
+  .x2c-header .landing-branding #mdbook-searchbar { width: 100%; padding-right: 0; }
+  .x2c-header:has(#mdbook-searchbar:focus) .landing-nav { display: none; }
+  .x2c-header .landing-branding #mdbook-searchbar-outer:focus-within { width: 100%; }
 }
 
-/* Use the same rows on every page, independent of tagline or search width. */
-@media (max-width: 1100px) {
-  .landing-header-inner {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 44px 24px;
-  }
-  .landing-nav { align-self: center; }
-}
-@media (max-width: 480px) {
-  .landing-header-inner { grid-template-rows: 44px 40px; }
+@media (max-width: 365px) {
+  .landing-header-inner { padding-right: 6px; column-gap: 4px; }
+  .landing-wordmark { display: none; }
+  .landing-header .landing-brand { height: 24px; }
+  .landing-nav { --landing-nav-gap: 5px; --landing-divider-space: 5px; font-size: 10px; }
 }
 
 .landing-header .landing-nav a[aria-current] {

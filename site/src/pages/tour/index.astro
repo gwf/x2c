@@ -12,6 +12,7 @@ const base = import.meta.env.BASE_URL;
     <header class="examples-topic-heading">
       <h1>Learn x2c by example.</h1>
       <p>Start with everyday values, build larger programs, then extend the language.</p>
+      <a href={`${base}cheatsheet/`}>cheatsheet</a>
     </header>
     {Object.entries(tourSections).map(([part, title]) => <section class="reading-example">
       <h2><a href={`${base}tour/${part}/`}>{title}</a></h2>

@@ -12,7 +12,7 @@ This book is a guide to writing x2c programs and a specification of the
 language and library. To get started, [install a native
 compiler](guide/installation.md).
 
-Keep the [cheatsheet (PDF)](../x2c-cheatsheet.pdf) nearby, or
+Keep the [cheatsheet](../cheatsheet/) ([PDF](../x2c-cheatsheet.pdf)) nearby, or
 [download the complete book (PDF)](../x2c-book.pdf) for offline reading.
 
 ## What x2c adds
