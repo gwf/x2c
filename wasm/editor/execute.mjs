@@ -59,7 +59,7 @@ function evaluate(source) {
   return {value};
 }
 
-self.onmessage = async ({data:{name, c, h, module, lisp, ui, expression, interactive, line}}) => {
+self.onmessage = async ({data:{name, c, h, module, lisp, ui, expression, interactive, inspect, line}}) => {
   if (line !== undefined) return;
   let stage = 'Execution';
   size = sent = 0;
@@ -84,7 +84,7 @@ self.onmessage = async ({data:{name, c, h, module, lisp, ui, expression, interac
     postMessage(compile(files, [name + '.c'], lisp && 'lisp', name => {
       stage = name;
       postMessage({stage});
-    }, interactive));
+    }, interactive, inspect));
   } catch (e) {
     session = null;
     pending += decoder.decode();
