@@ -29,8 +29,12 @@ EM_JS(void, ide_name, (int open, const char *error), {
   Module.ide.nameApp(!!open, UTF8ToString(Number(error)));
 });
 EM_JS(void, ide_offline, (void), { Module.ide.offline(); });
-EM_JS(int, ide_save, (const char *path, const char *source), {
-  return Module.ide.save(UTF8ToString(Number(path)), UTF8ToString(Number(source)));
+EM_JS(void, ide_app, (const char *path, const char *error), {
+  if (path) Module.ide.apps.push(UTF8ToString(Number(path)));
+  if (error) Module.ide.appError = UTF8ToString(Number(error));
+});
+EM_JS(int, ide_save, (const char *path, const char *source, int creating), {
+  return Module.ide.save(UTF8ToString(Number(path)), UTF8ToString(Number(source)), creating);
 });
 EM_JS(void, ide_run, (const char *path, const char *source, int graphics, int saved), {
   Module.ide.run(UTF8ToString(Number(path)), UTF8ToString(Number(source)), !!graphics, !!saved);
@@ -60,10 +64,10 @@ EM_JS(void, ide_send, (const char *line), {
 static ide_handler handle_tool;
 void ide_bind_tools(ide_handler reader) { handle_tool = reader; }
 EMSCRIPTEN_KEEPALIVE int ide_tool(int tool) {
-  if (!handle_tool || tool < 0 || tool > 5) return 0;
+  if (!handle_tool || tool < 0 || tool > 8) return 0;
   handle_tool(tool);
   // An idle frame is already inside SDL_WaitEvent. Wake it to process compiler events.
-  if (tool >= 4) {
+  if (tool >= 4 && tool != 6) {
     SDL_Event event = { .type = SDL_USEREVENT };
     SDL_PushEvent(&event);
   }

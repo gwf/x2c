@@ -248,12 +248,44 @@ that support WebMCP. On loopback, use the IDE's `/try/` URL. No x2c
 agent server or credentials are required. The agent provider may receive
 the source, output or screenshots you share.
 
-Select **Agent access**. Choose **Read only** for ten tools that expose
-the selected source, diagnostics, output, status and help. Choose
-**Collaborate** for all 22 tools, including editing, building, screenshots
-and control. Sharing follows the selected file. **Stop sharing** revokes
-the tools. Reloading starts with access off. Unsupported browsers retain
-the ordinary IDE without the sharing control.
+### Set up once
+
+1. For an MCP client that accepts `mcpServers`, merge the [x2c entry](mcp.json)
+   into its configuration. Use Node with npx and Chrome 150 or later with
+   WebMCP support. Restart the client if necessary. DevTools MCP can control
+   the entire debugging browser. Use its dedicated persistent profile.
+   Do not use `--isolated` for work you want to resume.
+2. Give the agent this standing instruction. Replace `IDE_URL` with the
+   full URL of your IDE build, including `/try/`.
+
+   > For x2c apps, reuse the tab at IDE_URL or open it with Chrome DevTools MCP.
+   > Discover the page tools with list_webmcp_tools and invoke them with
+   > execute_webmcp_tool. If access is off, ask me to enable Agent access.
+   > Never grant yourself access. Use the embedded language and UI guides.
+   > Create a named app for new work or list and open an existing app to resume.
+   > Build, run, inspect and test the result. Leave the app open.
+
+3. Ask for an app. In the Chrome window the agent opens, select **Agent
+   access** then **Allow and remember**. This enables all 25 tools for
+   connected agents on subsequent visits in this profile at this origin.
+   Keep using the same scheme, host and port. Clearing site data can
+   remove both the preference and local apps.
+
+**Allow once** lasts for this visit. **Read only** exposes ten tools for
+the selected source, diagnostics, output, status and help. **Stop sharing**
+revokes the page tools and forgets saved access, including in other tabs
+using the saved grant. Browser debugging access remains separate.
+Unsupported browsers retain the ordinary IDE without the sharing control.
+
+### Start or resume an application
+
+Use `list_apps` to get the loaded local names and current file and revision.
+Pass that file and revision to `create_app` or `open_app` with a bare
+`name`, for example `savings`. A new name starts with a letter and contains
+up to 32 letters, digits or underscores. Names are stored in lowercase.
+Creating a duplicate fails. Switching apps stops the previous run.
+Reload to see apps created elsewhere after saving any pending work.
+Always rediscover the tools and read the current revision after reopening.
 
 Use `read_source` for a file and revision before `apply_edit`. Supply a
 unique nonempty find string and its replacement. The IDE rejects stale

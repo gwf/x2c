@@ -29,8 +29,9 @@ function backup(input, source) {
   } catch { return false; }
 }
 
-function save(input, source) {
+function save(input, source, creating) {
   try {
+    if (creating && localStorage.getItem(prefix + input) !== null) return 0;
     localStorage.setItem(prefix + input, source);
     return 1;
   } catch { return 0; }

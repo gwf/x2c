@@ -369,7 +369,7 @@ static void draft_changed(void) {
   Document d = docs[selected];
   if (generated_c) outdated = !ide_current(d.source.buffer);
   if (selected >= local_start) {
-    docs[selected].unsaved = !ide_save(d.path, d.source.buffer);
+    docs[selected].unsaved = !ide_save(d.path, d.source.buffer, false);
   } else docs[selected].changed = strcmp(d.source.buffer, d.original) != 0;
   compare_output();
   problems.clear();
@@ -512,7 +512,7 @@ int main(void) {
   return 0;
 }
 ";
-  if (!ide_save(path, source)) return "Could not save on this device.";
+  if (!ide_save(path, source, true)) return "Name already saved or storage unavailable.";
   docs = xrealloc(docs, (count + 1) * sizeof *docs);
   docs[count] = (Document){path, file, source, TextField.of(source, 65536)};
   count++;
@@ -646,7 +646,7 @@ static void edit(Ui ui, float width, bool sidebar_visible, bool single) {
       ui.icon(circle_alert, 14, text_secondary);
       ui.text("Draft not saved on this device", size: 13);
       if (ui.button("Retry", size: sm, variant: ghost))
-        docs[selected].unsaved = !ide_save(d.path, d.source.buffer);
+        docs[selected].unsaved = !ide_save(d.path, d.source.buffer, false);
     }
     String id = view_kind == SOURCE ? d.path : view_kind == HEADER ? generated_h : generated_c;
     TextField field = d.source;
@@ -1041,7 +1041,30 @@ static void draw(Ui ui) {
 }
 
 // WebMCP calls run synchronously between frames. The browser checks the selected file and revision.
+static String select_app(bool create) {
+  if (creating || building || console_running || docs[selected].unsaved)
+    return "Busy or unsaved draft. Finish the current operation first.";
+  if (local_start <= CONSOLE_COUNT) return "My apps unavailable.";
+  char name[33];
+  if (!ide_replace(name, sizeof name, NULL) || !name[0]) return "Expected an app name of 1-32 characters.";
+  String stem = String.new(name).lower();
+  if (create) return create_app(stem);
+  String path = %"local/$(stem).x";
+  for (int i = local_start; i < count; i++)
+    if (docs[i].path == path) {
+      open_file(i);
+      return "";
+    }
+  return "App not found. Use list_apps.";
+}
+
 static void workspace_tool(int tool) {
+  if (tool == 6) {
+    for (int i = local_start; i < count; i++) ide_app(docs[i].path, NULL);
+  } else if (tool == 7 || tool == 8) {
+    String error = select_app(tool == 7);
+    if (error.len()) ide_app(NULL, error);
+  }
   Document d = docs[selected];
   if (tool >= 4 && !creating && !building && !console_running) {
     if (tool == 4 && !d.unsaved && ide_replace(d.source.buffer, d.source.capacity,

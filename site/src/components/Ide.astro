@@ -18,16 +18,16 @@ const graphics = [...cbnPrograms, ...uiPrograms];
   </div>
   <dialog id="sharing" aria-labelledby="sharing-title">
     <h2 id="sharing-title">Agent access</h2>
-    <p>Share the selected file, diagnostics and output with connected browser agents.
-       Access follows you when you change files.</p>
-    <p>Collaboration also allows edits, runs, screenshots and app control.
-       My apps autosaves edits. Restore draft recovers the copy from before the first
-       agent edit in this tab.</p>
-    <p>Use Stop sharing to revoke access. Reloading also ends the session.</p>
+    <p>Allow connected agents to read, edit, build and run apps, take screenshots
+       and operate controls? Agents can list, create and open local apps. Only My apps autosaves edits.</p>
+    <p>Remembering allows access on future visits to this site in this browser profile.
+       Use Stop sharing to forget access. Read only shares the selected file, diagnostics
+       and output for this visit.</p>
     <footer>
       <button id="cancel-sharing">Cancel</button>
       <button id="read-only">Read only</button>
-      <button id="collaborate">Collaborate</button>
+      <button id="collaborate">Allow once</button>
+      <button id="remember">Allow and remember</button>
     </footer>
   </dialog>
   <div id="notice" role="status">Opening x2c Playground...</div>
@@ -136,7 +136,7 @@ const graphics = [...cbnPrograms, ...uiPrograms];
     color:#e2efff;border-radius:7px;padding:7px 10px;cursor:pointer;font:inherit}
   #agent[aria-pressed=true] {background:#126550}
   #sharing footer {display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-  #sharing #collaborate {background:#9fcaff;color:#101b2b}
+  #sharing #remember {background:#9fcaff;color:#101b2b}
   #notice { position: fixed; inset: 2rem; pointer-events: none }
   dialog {box-sizing:border-box;width:min(27rem,94vw);max-height:92dvh;padding:22px;
     border:1px solid #41434a;border-radius:16px;color:#f6f7fa;background:#202126;

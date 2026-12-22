@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "x2c": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@1.17.0",
+        "--categoryExperimentalWebmcp",
+        "--chromeArg=--enable-features=WebMCP",
+        "--no-usage-statistics",
+        "--no-performance-crux"
+      ]
+    }
+  }
+}

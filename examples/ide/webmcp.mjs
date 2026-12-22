@@ -105,7 +105,7 @@ int main(void) {
   }
   return 0;
 }
-Check workspace_status.mode first. For graphics ask the user to select Graphics or My apps.
+Check workspace_status.mode first. Use create_app for new graphical apps. To resume use list_apps then open_app.
 Keep state outside the loop. Draw each frame from state. A button returns true when activated.
 Use unique button labels. Use inspect_ui for live components, then interact by ID.
 Use list_components, describe_component and component_example for the full scene index, live parameters and custom canvas.
@@ -174,9 +174,17 @@ export function offerTools(module, button) {
     ["inspect_ui", "Current rendered UI as flat nodes with parent IDs, roles and actions. Chart data previews contain up to 16 series and 64 samples per series or 64 items. Check data.truncated. Optional id limits to a subtree.", {...target,id:text}],
     ["find_component", "Filter current UI by optional role, query (label or ID substring), action or disabled status.", {...target,role:text,query:text,action:text,disabled:{type:"boolean"}}],
     ["read_component", "Read one live node and immediate children by exact ID.", {...target,id:text}],
-    ["interact", "Invoke an advertised action on a unique current ID. press needs no value. set_value accepts typed string, boolean, number, zero-based choice/page index or #RRGGBBAA. For selection use sorted unique zero-based indices, exclusive requires one. range [low,high], vector numeric array, time [hour,minute] on minuteStep, date YYYY-MM-DD, dates ordered pair. select takes [anchor,cursor] UTF-8 byte offsets. replace_selection takes text. Tree branch set_value expands (true) or collapses. press activates leaves or rows. tree_row set_selected takes boolean. Grid set_value moves cursor to row index, grid_column sorts (true descending), grid_row selects, grid_edit commits text. Reread after moving or sorting. Chart activate takes a zero-based mark index below markCount. Heatmap uses row-major order. Sankey links follow nodes. Waveform set_value seeks 0..1. Time histogram takes [start,end] Unix seconds. For editor records use zero-based indices. edit [index,x,y,mode?,inDx?,inDy?,outDx?,outDy?] for keys (smooth/free/linear/step, four handles together for free), [index,x,#RRGGBBAA] for stops, [index,time] for events. insert omits index. remove and set_selected take index. Timeline press requests playback, set_value seeks seconds, set_range [start,end]. Track flags take booleans. Timeline key/clip set_selected [index,1 or 0]. move_clip [index,start], trim_clip [index,start,end]. Node set_value [x,y], node_editor and canvas_controls set_value [panX,panY,zoom] within minZoom..maxZoom. On editor connect [outputPinId,inputPinId] to a free compatible input on another node, disconnect linkId, delete_node unlinked nodeId. Canvas click_at [x,y] in local points inside width and height. Menus use open, menu_item press selects and closes. Use app triggers to show popovers, dialogs and sheets. dismiss closes an advertised layer. confirm_popover has explicit confirm and cancel. confirm_button confirm sends ONE real click. The first arms, the second confirms before timeout. Check for effects after each click. Never retry blindly. These actions take no value. Read title, description and danger before confirming. Inspect effects afterward.", {...target,id:text,action:{type:"string",enum:["press","set_value","select","replace_selection","set_selected","activate","edit","insert","remove","set_range","set_muted","set_locked","set_collapsed","move_clip","trim_clip","connect","disconnect","delete_node","click_at","open","dismiss","confirm","cancel"]},value:{type:["number","boolean","string","array"],items:{type:["number","string"]}}}]
+    ["interact", "Invoke an advertised action on a unique current ID. press needs no value. set_value accepts typed string, boolean, number, zero-based choice/page index or #RRGGBBAA. For selection use sorted unique zero-based indices, exclusive requires one. range [low,high], vector numeric array, time [hour,minute] on minuteStep, date YYYY-MM-DD, dates ordered pair. select takes [anchor,cursor] UTF-8 byte offsets. replace_selection takes text. Tree branch set_value expands (true) or collapses. press activates leaves or rows. tree_row set_selected takes boolean. Grid set_value moves cursor to row index, grid_column sorts (true descending), grid_row selects, grid_edit commits text. Reread after moving or sorting. Chart activate takes a zero-based mark index below markCount. Heatmap uses row-major order. Sankey links follow nodes. Waveform set_value seeks 0..1. Time histogram takes [start,end] Unix seconds. For editor records use zero-based indices. edit [index,x,y,mode?,inDx?,inDy?,outDx?,outDy?] for keys (smooth/free/linear/step, four handles together for free), [index,x,#RRGGBBAA] for stops, [index,time] for events. insert omits index. remove and set_selected take index. Timeline press requests playback, set_value seeks seconds, set_range [start,end]. Track flags take booleans. Timeline key/clip set_selected [index,1 or 0]. move_clip [index,start], trim_clip [index,start,end]. Node set_value [x,y], node_editor and canvas_controls set_value [panX,panY,zoom] within minZoom..maxZoom. On editor connect [outputPinId,inputPinId] to a free compatible input on another node, disconnect linkId, delete_node unlinked nodeId. Canvas click_at [x,y] in local points inside width and height. Menus use open, menu_item press selects and closes. Use app triggers to show popovers, dialogs and sheets. dismiss closes an advertised layer. confirm_popover has explicit confirm and cancel. confirm_button confirm sends ONE real click. The first arms, the second confirms before timeout. Check for effects after each click. Never retry blindly. These actions take no value. Read title, description and danger before confirming. Inspect effects afterward.", {...target,id:text,action:{type:"string",enum:["press","set_value","select","replace_selection","set_selected","activate","edit","insert","remove","set_range","set_muted","set_locked","set_collapsed","move_clip","trim_clip","connect","disconnect","delete_node","click_at","open","dismiss","confirm","cancel"]},value:{type:["number","boolean","string","array"],items:{type:["number","string"]}}}],
+    ["list_apps", "List local My apps in this tab. Pass the name without local/ or .x to open_app."],
+    ["create_app", "Create and select a new graphical My apps draft. Name: letter then letters, digits or underscores, up to 32 characters. Never replaces an app. Supply current file and revision from workspace_status.", {...target,name:text}],
+    ["open_app", "Select a My apps draft by name without extension. Supply current file and revision from workspace_status. Switching stops the running app.", {...target,name:text}]
   ];
-  let session;
+  const preference = "x2c:ide:collaboration";
+  function remembered() {
+    try { return localStorage.getItem(preference)==="allow"; }
+    catch { return false; }
+  }
+  let session, persistent;
   function stop() {
     session?.abort();
     session = undefined;
@@ -187,10 +195,30 @@ export function offerTools(module, button) {
   document.querySelector("#collaboration").hidden = false;
   stop();
   addEventListener("pagehide", stop);
-  button.onclick = () => session ? stop() : panel.showModal();
+  addEventListener("storage", event => {
+    if (persistent && (!event.key || event.key===preference) && !remembered()) stop();
+  });
+  addEventListener("pageshow", event => {
+    if (event.persisted && remembered()) start(true,true);
+  });
+  button.onclick = () => {
+    if (!session) return panel.showModal();
+    stop();
+    try { localStorage.removeItem(preference); }
+    catch { status.textContent = "Off here. Could not clear saved access."; }
+  };
   document.querySelector("#cancel-sharing").onclick = () => panel.close();
   document.querySelector("#read-only").onclick = () => start(false);
   document.querySelector("#collaborate").onclick = () => start(true);
+  document.querySelector("#remember").onclick = () => {
+    try { localStorage.setItem(preference,"allow"); }
+    catch {
+      panel.close();
+      status.textContent = "Cannot save access. Choose Allow once.";
+      return;
+    }
+    start(true,true);
+  };
   restore.hidden = !hasRecovery();
   restore.onclick = () => {
     const {file,source} = invoke(1);
@@ -206,14 +234,16 @@ export function offerTools(module, button) {
   };
 
   let prefix = "";
-  async function start(writable) {
+  if (remembered()) start(true,true);
+  async function start(writable, remember=false) {
+    persistent = remember;
     panel.close();
     session = new AbortController();
     const {signal} = session;
     prefix = crypto.randomUUID() + "/";
     button.textContent = "Stop sharing";
     button.setAttribute("aria-pressed","true");
-    status.textContent = writable ? "Collaborating" : "Read only";
+    status.textContent = remember ? "Collaborating (remembered)" : writable ? "Collaborating" : "Read only";
     await register(writable,signal);
   }
 
@@ -222,10 +252,13 @@ export function offerTools(module, button) {
     host.issues = [];
     host.rows = [[], []];
     host.replacement = replacement;
+    if (index===6) host.apps=[];
     try {
       host.inspect = index===5;
       if (!module._ide_tool(index)) throw Error("Editor not ready");
       const answer = host.answer;
+      if (host.appError) return {error:host.appError};
+      if (index===6) answer.apps=host.apps.map(file=>({file,name:file.slice(6,-2)}));
       answer.revision = prefix + answer.revision;
       if (index !== 1) answer.outputCurrent = !!answer.outputAttempt &&
         answer.attempt === answer.outputAttempt && answer.matchesLastAttempt && !answer.previous;
@@ -236,6 +269,8 @@ export function offerTools(module, button) {
       }
       return answer;
     } finally {
+      delete host.apps;
+      delete host.appError;
       delete host.answer;
       delete host.issues;
       delete host.rows;
@@ -259,10 +294,16 @@ export function offerTools(module, button) {
       if (signal.aborted) throw Error("Sharing stopped");
       if (index < 4) return invoke(index);
       if (!writable) throw Error("Read-only session");
+      if (index===16) return invoke(6);
       // No await between checking the revision and updating the editor.
       const before = invoke(1);
       if (args.file !== before.file || args.revision !== before.revision)
         return {error:"Stale draft. Read source again."};
+      if (index===17 || index===18) {
+        if (typeof args.name!=="string" || !/^[a-zA-Z][a-zA-Z0-9_]{0,31}$/.test(args.name))
+          return {error:"Use 1-32 letters, digits or underscores starting with a letter."};
+        return invoke(index===17?7:8,args.name);
+      }
       if (index >= 6) {
         const guest = module.ide.activeGuest();
         const state = invoke(0);
@@ -400,7 +441,7 @@ export function offerTools(module, button) {
         await manager.registerTool({
           name, description,
           inputSchema:{type:"object", properties, required, additionalProperties:false},
-          annotations:{readOnlyHint:!!guide || index < 4 || index === 6 || index === 7 || index === 10 || (index>=12 && index<=14), untrustedContentHint:true},
+          annotations:{readOnlyHint:!!guide || index < 4 || index === 6 || index === 7 || index === 10 || index === 16 || (index>=12 && index<=14), untrustedContentHint:true},
           execute(args) {
             if (signal.aborted) throw Error("Sharing stopped");
             return guide ? guide(args) : dispatch(index, args);
