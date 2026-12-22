@@ -118,9 +118,10 @@ int main(void) {
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
   Rule defaults = {13, 2.6, 3}, rule = defaults;
-  static unsigned char cells[CAPACITY], next[CAPACITY];
+  unsigned char *cells = xcalloc(CAPACITY, sizeof *cells);
+  unsigned char *next = xcalloc(CAPACITY, sizeof *next);
   World world = {.cells = cells, .next = next};
-  static cui_color pixels[CAPACITY];
+  cui_color *pixels = xcalloc(CAPACITY, sizeof *pixels);
   cui_image_view view = {0};
   cui_texture image = 0;
   bool running = true, rotated = false;

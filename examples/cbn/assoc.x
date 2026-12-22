@@ -166,8 +166,7 @@ int main(void) {
     title: "Associative memory", min_width: 320, min_height: 240);
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
-  static Network net;
-  Network *view = &net;
+  Network *net = xcalloc(1, sizeof *net);
   bool running = true, started = false, alphabet = true;
   int t = 0, limit = 3000, letter = 0;
   double noise = 0.16, radius = 0;
@@ -200,17 +199,17 @@ int main(void) {
                          "Increase Noise and compare the recall errors. Radius 0 connects every pixel.");
       }
       if (!started || reset || (t == limit && (running || step))) {
-        net.train(letter, alphabet, noise, radius, 0, 0);
+        (*net).train(letter, alphabet, noise, radius, 0, 0);
         started = true;
         t = 0;
       }
       else if (running || step) {
         for (int i = 0; i < (step ? 1 : batch) && t < limit; i++, t++)
-          net.step();
+          (*net).step();
         if (t == limit) running = false;
       }
       if (running) ui.request_redraw();
-      ui.canvas("patterns", fill, fill, paint, &view, sizeof view);
+      ui.canvas("patterns", fill, fill, paint, &net, sizeof net);
       int errors = 0;
       for (int i = 0; i < COUNT; i++)
         if (net.recall[i] != 2 * pixel(letter, i) - 1) errors++;

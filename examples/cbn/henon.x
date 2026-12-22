@@ -52,7 +52,7 @@ int main(void) {
   Ui ui = app.ui();
   ui.set_theme(CUI_THEME_DARK);
   Henon home = {1.29, 0.3, 1, true, false}, map = home;
-  static Plot plot;
+  Plot *plot = xcalloc(1, sizeof *plot);
   cui_texture image = 0;
   cui_image_view view = {0};
   bool zoom_controls = false;
@@ -98,7 +98,7 @@ int main(void) {
       if (!image || changed) {
         for (int i = 0; i < n * n; i++)
           plot.pixels[i] = (cui_color){8, 20, 35, 255};
-        draw(plot, map);
+        draw(*plot, map);
         if (!image) image = ui.image_create(n, n, plot.pixels);
         else cui_image_update(ui, image, 0, 0, n, n, plot.pixels, 0);
       }
