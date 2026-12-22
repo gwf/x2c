@@ -5,9 +5,9 @@ import { fromCNavigation } from "../lib/from-c-examples";
 import { shootoutNavigation } from "../lib/shootout-examples";
 import { mdbookSidebarAssets } from "../../mdbook-sidebar.mjs";
 const sidebar = mdbookSidebarAssets();
-const { current = "essentials" } = Astro.props;
-const sidebarGroups = [
-  { title: "Start here", sections: Object.keys(tourSections) },
+const { current = "love" } = Astro.props;
+const tour = current === "tour" || current in tourSections;
+const sidebarGroups = tour ? [{ title: "Tour", sections: Object.keys(tourSections) }] : [
   { title: "Site Examples", sections: exampleSections.filter(section => section !== "programs") },
   { title: "Complete programs", sections: ["programs"] },
   { title: "Progressions and comparisons", sections: ["from-c", "shootout"] },
@@ -43,7 +43,7 @@ const sectionLinks = (section: string) => {
         {sidebarGroups.map(group => <>
         <li class="part-title">{group.title}</li>
         {group.sections.map(section => <li class:list={["chapter-item", {expanded: startsExpanded(section)}]} data-example-section={section} data-track-example-sections={current === section ? "" : undefined}>
-          <span class="chapter-link-wrapper"><a href={`${base}examples/${section}/`} class:list={{active: current === section}}><strong>{sectionNumbers.get(section)}.</strong> {sectionLabel(section)}</a>{sectionLinks(section).length > 0 && <button class="chapter-fold-toggle" aria-label={`Toggle ${sectionLabel(section)}`} aria-expanded={String(startsExpanded(section))} type="button"><div aria-hidden="true">&#10097;</div></button>}</span>
+          <span class="chapter-link-wrapper"><a href={`${base}${tour ? "tour" : "examples"}/${section}/`} class:list={{active: current === section}}><strong>{sectionNumbers.get(section)}.</strong> {sectionLabel(section)}</a>{sectionLinks(section).length > 0 && <button class="chapter-fold-toggle" aria-label={`Toggle ${sectionLabel(section)}`} aria-expanded={String(startsExpanded(section))} type="button"><div aria-hidden="true">&#10097;</div></button>}</span>
           <ol class="section">{sectionLinks(section).map((entry, index) =>
             <li class="chapter-item"><a href={entry.href} data-index-link class:list={{active: entry.active}}><strong>{sectionNumbers.get(section)}.{index + 1}.</strong> {entry.label}</a></li>)}</ol>
         </li>)}

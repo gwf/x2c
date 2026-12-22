@@ -42,8 +42,7 @@ const galleryEntries = gallery.flatMap((entry) => {
     id, section: slide.frontmatter.section, path, source,
     label: slide.frontmatter.tab
       ?? id.split("/").pop()!.replaceAll("-", " "),
-    nativeReason: published.get(id)?.profile === "threads"
-      ? undefined : nativeReason(entry, source),
+    nativeReason: nativeReason(entry, source),
     program: published.get(id)?.program ?? false,
     profile: published.get(id)?.profile,
     recipe: slide.frontmatter.run?.trim()
@@ -79,20 +78,15 @@ export const exampleEntries: {
   slide?: ExampleMarkdown;
   article?: ExampleMarkdown; recipe?: string; description?: string;
 }[] = [...galleryEntries, ...programEntries];
-export const tourSections = {
-  essentials: "x2c essentials",
-  language: "Language walkthrough",
-};
-export const exampleSections = ["love", "power", "magic", "packages", "programs"];
+export const tourSections = { love: "Love", power: "Power", magic: "Magic" };
+export const exampleSections = ["packages", "programs"];
 
 // All entry points use the same complete-example destination.
 export const exampleRoute = (entry: typeof exampleEntries[number]) => entry.article
   ? `${entry.article.frontmatter.slug}/`
-  : `${entry.section}/#${entry.id.replaceAll("/", "-")}`;
+  : `${entry.section in tourSections ? "../tour/" : ""}${entry.section}/#${entry.id.replaceAll("/", "-")}`;
 export const exampleRoutes = {
   ...Object.fromEntries(exampleEntries.map(entry => [entry.id, exampleRoute(entry)])),
-  "tours/essentials": "essentials/",
-  "tours/language": "language/",
 };
 
 // Only the optional web SDK supplies the package and its runtime.

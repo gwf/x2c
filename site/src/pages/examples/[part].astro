@@ -1,0 +1,12 @@
+---
+import Forward from "../../components/Forward.astro";
+import { exampleEntries, tourSections } from "../../lib/example-catalog";
+
+export function getStaticPaths() {
+  return Object.keys(tourSections).map(part => ({ params: { part } }));
+}
+const { part } = Astro.params;
+const anchors = exampleEntries.filter(entry => entry.section === part)
+  .map(entry => entry.id.replaceAll("/", "-"));
+---
+<Forward to={`tour/${part}/`} anchors={anchors} />

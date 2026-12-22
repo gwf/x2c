@@ -72,7 +72,7 @@ try {
     await page.goto(new URL(`secret/${suffix}`, site).href);
     await page.waitForURL(new URL(`demos/${suffix}`, site).href);
   }
-  await page.goto(new URL("examples/essentials/", site).href);
+  await page.goto(new URL("tour/love/", site).href);
   assert.ok(await page.getByText("Generated C", { exact: true }).count());
   console.log("Three former URLs reach the public demos. Generated C preview present.");
 } finally {

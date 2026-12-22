@@ -198,9 +198,7 @@ browser page and its workers need `Cross-Origin-Opener-Policy: same-origin`
 and `Cross-Origin-Embedder-Policy: require-corp`. The build prewarms four
 pthread workers by default; `WASM_PTHREAD_POOL_SIZE` changes that capacity.
 An exhausted browser pool reports a thread-start failure. Emscripten can
-grow the pool beyond its initial size under Node. The site includes threaded
-examples only when built with `PLAYGROUND_THREADS=1` and served with these
-headers. Its opt-in development server sets them.
+grow the pool beyond its initial size under Node.
 
 `make wasm-runtime-tasks` writes a separate Asyncify archive.
 `WASM_PROFILE=tasks tools/wasm-build input.x output-stem` links against it.

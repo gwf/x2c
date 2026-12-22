@@ -12,18 +12,6 @@
     "example": "love/symbols"
   },
   {
-    "slide": "love-04-lists.md",
-    "example": "love/lists"
-  },
-  {
-    "slide": "love-05-arrays.md",
-    "example": "love/arrays"
-  },
-  {
-    "slide": "love-06-maps.md",
-    "example": "love/maps"
-  },
-  {
     "slide": "love-06a-literals.md",
     "example": "love/literals"
   },
@@ -32,20 +20,8 @@
     "example": "love/files"
   },
   {
-    "slide": "love-11-methods.md",
-    "example": "love/methods"
-  },
-  {
-    "slide": "magic-00-operators.md",
-    "example": "magic/operators"
-  },
-  {
     "slide": "magic-01-macros.md",
     "example": "magic/templates"
-  },
-  {
-    "slide": "magic-01-json-macros.md",
-    "example": "magic/macros"
   },
   {
     "slide": "magic-02-decorators.md",
@@ -68,17 +44,9 @@
     "example": "magic/runtime"
   },
   {
-    "slide": "magic-06a-ways-to-agree.md",
-    "example": "magic/ways-to-agree"
-  },
-  {
     "slide": "magic-07-selfhost.md",
     "example": "magic/selfhost.md",
     "language": "sh"
-  },
-  {
-    "slide": "power-01-counting.md",
-    "example": "power/counting"
   },
   {
     "slide": "power-04-indexing.md",
@@ -91,10 +59,6 @@
   {
     "slide": "power-04-match.md",
     "example": "power/match"
-  },
-  {
-    "slide": "power-05-contexts-threads.md",
-    "example": "power/threads"
   },
   {
     "slide": "power-06-exceptions.md",
@@ -182,10 +146,6 @@
     "optional": false
   },
   {
-    "slide": "power-refresh-thread-channels.md",
-    "example": "power/channels"
-  },
-  {
     "slide": "magic-refresh-fields.md",
     "example": "magic/fields",
     "optional": false
@@ -201,89 +161,5 @@
   {
     "slide": "packages-08-x2cui.md",
     "source": "packages/x2cui/examples/orders.x"
-  },
-  {
-    "slide": "tour-essentials-01-values.md",
-    "source": "examples/tours/essentials/values.x"
-  },
-  {
-    "slide": "tour-essentials-02-sharing.md",
-    "source": "examples/tours/essentials/sharing.x"
-  },
-  {
-    "slide": "tour-essentials-03-quoting.md",
-    "source": "examples/tours/essentials/quoting.x"
-  },
-  {
-    "slide": "tour-essentials-04-classes.md",
-    "source": "examples/tours/essentials/classes.x"
-  },
-  {
-    "slide": "tour-essentials-05-operators.md",
-    "source": "examples/tours/essentials/operators.x"
-  },
-  {
-    "slide": "tour-essentials-06-patterns.md",
-    "source": "examples/tours/essentials/patterns.x"
-  },
-  {
-    "slide": "tour-essentials-07-lifetime.md",
-    "source": "examples/tours/essentials/lifetime.x"
-  },
-  {
-    "slide": "tour-essentials-08-compile-time.md",
-    "source": "examples/tours/essentials/compile-time.x"
-  },
-  {
-    "slide": "tour-essentials-09-threads.md",
-    "source": "examples/tours/essentials/threads.x"
-  },
-  {
-    "slide": "tour-language-01-values.md",
-    "source": "examples/tours/language/values.x"
-  },
-  {
-    "slide": "tour-language-02-text.md",
-    "source": "examples/tours/language/text.x"
-  },
-  {
-    "slide": "tour-language-03-collections.md",
-    "source": "examples/tours/language/collections.x"
-  },
-  {
-    "slide": "tour-language-04-iteration.md",
-    "source": "examples/tours/language/iteration.x"
-  },
-  {
-    "slide": "tour-language-05-functions.md",
-    "source": "examples/tours/language/functions.x"
-  },
-  {
-    "slide": "tour-language-06-methods.md",
-    "source": "examples/tours/language/methods.x"
-  },
-  {
-    "slide": "tour-language-07-classes.md",
-    "source": "examples/tours/language/classes.x"
-  },
-  {
-    "slide": "tour-language-08-operators.md",
-    "source": "examples/tours/language/operators.x"
-  },
-  {
-    "slide": "tour-language-09-patterns.md",
-    "source": "examples/tours/language/patterns.x"
-  },
-  {
-    "slide": "tour-language-10-lifetime.md",
-    "source": "examples/tours/language/lifetime.x"
-  },
-  {
-    "slide": "tour-language-11-compile-time.md",
-    "source": "examples/tours/language/compile-time.x"
-  },
-  {
-    "slide": "tour-language-12-threads.md",
-    "source": "examples/tours/language/threads.x"
   }
 ]

@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import ExamplesShell from "../../components/ExamplesShell.astro";
+import { exampleEntries, exampleRoute, tourSections } from "../../lib/example-catalog";
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title="Tour | x2c" description="Learn x2c by example.">
+  <SiteHeader slot="header" examples />
+  <ExamplesShell current="tour">
+    <header class="examples-topic-heading">
+      <h1>Learn x2c by example.</h1>
+      <p>Start with everyday values, build larger programs, then extend the language.</p>
+    </header>
+    {Object.entries(tourSections).map(([part, title]) => <section class="reading-example">
+      <h2><a href={`${base}tour/${part}/`}>{title}</a></h2>
+      <ol>{exampleEntries.filter(entry => entry.section === part).map(entry =>
+        <li><a href={`${base}examples/${exampleRoute(entry)}`}>{entry.slide.frontmatter.title}</a></li>)}</ol>
+    </section>)}
+  </ExamplesShell>
+  <SiteFooter slot="footer" />
+</BaseLayout>

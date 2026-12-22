@@ -4,11 +4,6 @@
 // The default wasm profile cannot start threads or native processes.
 const needsHostRuntime =
   /\b(Thread|Channel|Dispatch|Job)\b|Pool\.start|File\.popen/;
-const threadedIds = new Set([
-  "power/threads", "power/channels",
-  "tours/essentials/threads", "tours/language/threads",
-]);
-
 // Source-backed examples inside examples/ use the same IDs as generated ones.
 export function galleryExampleId(entry) {
   return entry.example ?? entry.source?.match(/^examples\/(.+)\.x$/)?.[1];
@@ -24,13 +19,13 @@ export function nativeReason(entry, source) {
   return undefined;
 }
 
-export function selectPlaygroundExamples(gallery, sourceFor, profile = "default") {
+export function selectPlaygroundExamples(gallery, sourceFor) {
   return gallery.flatMap((entry) => {
     if (entry.language) return [];
     const id = galleryExampleId(entry);
     const source = id && sourceFor(id);
     if (!source) return [];
-    if (profile === "threads" ? !threadedIds.has(id) : nativeReason(entry, source))
+    if (nativeReason(entry, source))
       return [];
     return [{ id, slide: entry.slide, source }];
   });

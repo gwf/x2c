@@ -84,14 +84,13 @@ jobs:
         run: |
           make -C source build-safe
           make -C source wasm-runtime
-          make -C source wasm-runtime-threads
       - name: Build complete runnable website
         working-directory: source
         run: |
           make -C packages/autodiff build
           python3 -B wasm/compiler/build.py --site "$RUNNER_TEMP/try-assets"
           node wasm/ui/package.mjs "$RUNNER_TEMP/try-assets"
-          X2C_TRY_DIR="$RUNNER_TEMP/try-assets" PLAYGROUND_THREADS=1 npm --prefix site run build
+          X2C_TRY_DIR="$RUNNER_TEMP/try-assets" npm --prefix site run build
       - name: Install pinned PDF tools
         if: inputs.update_book
         env:
@@ -174,7 +173,6 @@ jobs:
           SITE_STAGED_SOURCE_REF: ${{ env.PRODUCTION_SOURCE_REF }}
           SITE_CANDIDATE_ID: ""
           SOURCE_SHA: ${{ inputs.source_sha }}
-          PLAYGROUND_THREADS: "1"
         run: |
           npm --prefix source/site run build
           python3 trusted/etc/release/prepare-website.py \

@@ -5,12 +5,9 @@ const base = import.meta.env.BASE_URL;
 const programs = import.meta.env.DEV
   ? `/@fs${import.meta.env.X2C_REPOSITORY_ROOT}builds/wasm/playground/`
   : `${import.meta.env.BASE_URL}playground/programs/`;
-const threadPrograms = import.meta.env.DEV
-  ? `/@fs${import.meta.env.X2C_REPOSITORY_ROOT}builds/wasm/playground/threaded/`
-  : `${import.meta.env.BASE_URL}workers/threaded/`;
 const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
 ---
-<div class="run-panel" data-example={entry?.id ?? app} data-surface={surface} data-app={app} data-playground={app || entry?.nativeReason ? undefined : ""} data-programs={app || entry?.nativeReason ? undefined : entry?.profile === "threads" ? threadPrograms : programs} data-profile={entry?.profile}>
+<div class="run-panel" data-example={entry?.id ?? app} data-surface={surface} data-app={app} data-playground={app || entry?.nativeReason ? undefined : ""} data-programs={app || entry?.nativeReason ? undefined : programs}>
   {showSource && entry && <GeneratedSource path={entry.path} source={entry.source} />}
   {app ? <div class="app-player">
     <div class="reading-run">
@@ -27,7 +24,7 @@ const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
       <div><h3>Expected output</h3><pre aria-label="Expected output">{entry.output}</pre></div>
     </section>}
   </> : <>
-    <div class="reading-run"><button type="button" data-run hidden>Run</button><button type="button" data-stop hidden>Stop</button>{["love/files", "power/counting"].includes(entry.id) && <label>Input file <input type="file" data-input-file multiple /></label>}<span data-status role="status"></span></div>
+    <div class="reading-run"><button type="button" data-run hidden>Run</button><button type="button" data-stop hidden>Stop</button>{entry.id === "love/files" && <label>Input file <input type="file" data-input-file multiple /></label>}<span data-status role="status"></span></div>
     <div data-downloads></div>
     <section class="reading-output" data-output-comparison aria-label="Program results">
       <div><h3 data-output-title>Actual output</h3><pre data-output role="log" aria-label="Actual output"></pre></div>

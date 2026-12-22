@@ -54,7 +54,7 @@ for working with native libraries. Compile-time macros and meta-functions
 let you generate and transform code using x2c itself.
 
 You can use these features where they help and keep ordinary C elsewhere.
-The [language walkthrough](../../examples/language/) shows how the pieces
+The [Tour](../../tour/) shows how the pieces
 fit together.
 
 ## How does Lisp influence x2c?
@@ -140,10 +140,9 @@ isn't the same thing as twenty years of production use.
 
 ## What is the quickest way to try x2c and learn the language?
 
-Start with the runnable [examples](../../examples/essentials/), then
-[install the compiler](../../#install) and change a small program. The
-[language walkthrough](../../examples/language/) gives you a broader tour,
-and the [book](../../docs/) fills in the details.
+Start with the runnable [examples](../../tour/love/), then
+[install the compiler](../../#install) and change a small program.
+The [book](../../docs/) fills in the details.
 
 You can leave macros, meta functions, and the fancy stuff for later. Use as
 little or as much of the language as you like.

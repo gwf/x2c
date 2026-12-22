@@ -9,7 +9,6 @@ export function setupExampleRunner(root: HTMLElement) {
   const downloads = root.querySelector<HTMLElement>("[data-downloads]")!;
   const [example] = JSON.parse(root.querySelector("[data-examples]")!.textContent!);
   const programs = root.dataset.programs;
-  const profile = root.dataset.profile;
   const persistence = root.dataset.persistence;
   let outputSize = 0;
   let worker: Worker | undefined;
@@ -28,11 +27,9 @@ export function setupExampleRunner(root: HTMLElement) {
       status.textContent = "Running programs is unavailable in this build. Use the local recipe to run this example.";
       return;
     }
-    run.disabled = !memory64 || (profile === "threads" && !crossOriginIsolated);
+    run.disabled = !memory64;
     status.textContent = !memory64
       ? "This browser does not support WebAssembly Memory64. Use a current Chrome or Firefox."
-      : profile === "threads" && !crossOriginIsolated
-      ? "Threads require a cross-origin-isolated page (COOP and COEP headers)."
       : message;
   };
   const finish = (message: string) => {
@@ -85,7 +82,6 @@ export function setupExampleRunner(root: HTMLElement) {
   // A precompiled program runs the example as published.
   const fetchProgram = async (signal: AbortSignal) => {
     const url = `${programs}${example.id}`;
-    if (profile === "threads") return { url: new URL(`${url}.js`, location.href).href };
     const [loader, wasm] = await Promise.all([
       fetchOk(`${url}.js`, signal).then((response) => response.text()),
       fetchOk(`${url}.wasm`, signal).then((response) => response.arrayBuffer()),
@@ -112,11 +108,8 @@ export function setupExampleRunner(root: HTMLElement) {
       if (current !== request) return;
       clearTimeout(timer);
       status.textContent = "Running...";
-      worker = profile === "threads"
-        ? new Worker(new URL("./threaded-playground-worker.ts", import.meta.url),
-            { type: "module" })
-        : new Worker(new URL("./playground-worker.ts", import.meta.url),
-            { type: "module" });
+      worker = new Worker(new URL("./playground-worker.ts", import.meta.url),
+        { type: "module" });
       worker.onmessage = ({ data }) => {
         if (data.kind === "exit") {
           showFiles(data.files ?? []);
@@ -127,8 +120,7 @@ export function setupExampleRunner(root: HTMLElement) {
       };
       worker.onerror = (event) => finish(`Program failed: ${event.message}`);
       timer = setTimeout(() => finish("Stopped after 10 seconds."), 10000);
-      if ("url" in program) worker.postMessage(program);
-      else worker.postMessage({ ...program, files, persistence },
+      worker.postMessage({ ...program, files, persistence },
         [program.wasm, ...files.map((file) => file.bytes)]);
     } catch (error) {
       if (current === request)

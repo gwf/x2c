@@ -31,9 +31,7 @@ $set.of(Sensors, int);
 ~}
 ```
 
-A template can generate declarations for a type you supply. The
-[collections example](/examples/language/#tours-language-collections)
-uses `$array.of` for packed readings, `$set.of` to count each sensor once,
-and `$map.of` to total its readings. The
-[JSON example](/examples/magic/#magic-macros) uses a template to generate
-methods for a record.
+A template can generate declarations for a type you supply. Here
+`$array.of` packs readings, `$set.of` counts each sensor once, and
+`$map.of` totals its readings. Compare these types with the List, Array
+and Map in the [collections example](/tour/love/#love-collections).

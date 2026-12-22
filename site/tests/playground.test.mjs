@@ -36,10 +36,10 @@ function render(env) {
     assert.equal(result.status, 0, result.stdout + result.stderr);
     return {
       page: readFileSync(join(destination, "playground/index.html"), "utf8"),
-      love: readFileSync(join(destination, "examples/love/index.html"), "utf8"),
-      magic: readFileSync(join(destination, "examples/magic/index.html"), "utf8"),
-      essentials: readFileSync(join(destination, "examples/essentials/index.html"), "utf8"),
-      language: readFileSync(join(destination, "examples/language/index.html"), "utf8"),
+      love: readFileSync(join(destination, "tour/love/index.html"), "utf8"),
+      magic: readFileSync(join(destination, "tour/magic/index.html"), "utf8"),
+      power: readFileSync(join(destination, "tour/power/index.html"), "utf8"),
+      oldLove: readFileSync(join(destination, "examples/love/index.html"), "utf8"),
       home: readFileSync(join(destination, "index.html"), "utf8"),
     };
   } finally {
@@ -51,18 +51,17 @@ test("without WebAssembly, galleries still link to complete examples", () => {
   const { page, home, love, magic } = render({ WASM_CC: "x2c-missing-emcc" });
   assert.doesNotMatch(page, /textarea|data-run|<select/);
   assert.match(page, /location.replace/);
-  assert.match(page, /"love\/values":"love\/#love-values"/);
+  assert.match(page, /"love\/values":"\.\.\/tour\/love\/#love-values"/);
   assert.doesNotMatch(home, /Run in playground|playground\//);
-  assert.match(home, /examples\/love\/#love-values/);
-  assert.match(home, /examples\/magic\/#magic-autodiff/);
+  assert.match(home, /tour\/love\/#love-values/);
+  assert.match(home, /tour\/magic\/#magic-autodiff/);
   assert.match(love, /id="love-values"/);
   assert.match(magic, /packages\/autodiff\/examples\/energy-gradient.x/);
 });
 
 test("complete examples retain precompiled programs and expected output",
   { skip: !emcc && "emcc is not on PATH" }, () => {
-    const threads = process.env.PLAYGROUND_THREADS === "1";
-    const { page, home, love, essentials, language } = render({
+    const { page, home, love, power, magic, oldLove } = render({
       PLAYGROUND_REQUIRED: "1"
     });
     assert.doesNotMatch(page, /data-playground/);
@@ -70,32 +69,20 @@ test("complete examples retain precompiled programs and expected output",
     const examples = [...love.matchAll(
       /<script type="application\/json" data-examples>([\s\S]*?)<\//g)]
       .flatMap(match => JSON.parse(match[1]));
-    const maps = examples.find(example => example.id === "love/maps");
-    assert.equal(maps.program, true);
-    assert.equal(maps.source, readFileSync(join(site, "../examples/love/maps.x"), "utf8"));
-    assert.match(maps.source, /int main\(void\)/);
+    const values = examples.find(example => example.id === "love/values");
+    assert.equal(values.program, true);
+    assert.equal(values.source, readFileSync(join(site, "../examples/love/values.x"), "utf8"));
+    assert.match(values.source, /int main\(void\)/);
     assert.match(love, /data-expected-output/);
-    assert.match(home, /examples\/love\/#love-collections/);
-    for (const [tour, html, count] of [
-      ["essentials", essentials, threads ? 9 : 8],
-      ["language", language, threads ? 12 : 11],
-    ]) {
-      const lessons = [...html.matchAll(
-        /<script type="application\/json" data-examples>([\s\S]*?)<\//g)]
-        .flatMap(match => JSON.parse(match[1]));
-      assert.equal(lessons.length, count);
-      assert.ok(lessons.every(lesson => lesson.program && lesson.output));
-      assert.ok(lessons.every(lesson => lesson.id.startsWith(`tours/${tour}/`)));
-      assert.match(html, /Site Examples/);
-      assert.match(html, new RegExp(`id="tours-${tour}-threads"`));
-      assert.ok(html.includes(`x2c run examples/tours/${tour}/threads.x`));
-      assert.equal(lessons.some(lesson =>
-        lesson.id.endsWith("/threads") && lesson.program), threads);
-      if (threads)
-        assert.match(html, /data-programs="[^"]*workers\/threaded\/" data-profile="threads"/);
+    assert.match(home, /tour\/love\/#love-collections/);
+    assert.match(oldLove, /location.replace/);
+    assert.match(oldLove, /tour\/love\//);
+    for (const [html, count] of [[love, 9], [power, 7], [magic, 7]]) {
+      assert.equal((html.match(/class="reading-example"/g) ?? []).length, 9);
+      assert.equal((html.match(/data-examples>/g) ?? []).length, count);
     }
+    assert.match(magic, /data-app="counter"/);
   });
-
 
 test("deployment builds reject missing WebAssembly prerequisites", () => {
   const result = spawnSync(process.execPath, [
