@@ -263,10 +263,11 @@ the source, output or screenshots you share.
    > execute_webmcp_tool. If access is off, ask me to enable Agent access.
    > Never grant yourself access. Use the embedded language and UI guides.
    > Create a named app for new work or list and open an existing app to resume.
+   > Use report_activity before extended work and when waiting or finished.
    > Build, run, inspect and test the result. Leave the app open.
 
 3. Ask for an app. In the Chrome window the agent opens, select **Agent
-   access** then **Allow and remember**. This enables all 25 tools for
+   access** then **Allow and remember**. This enables all 26 tools for
    connected agents on subsequent visits in this profile at this origin.
    Keep using the same scheme, host and port. Clearing site data can
    remove both the preference and local apps.
@@ -276,6 +277,20 @@ the selected source, diagnostics, output, status and help. **Stop sharing**
 revokes the page tools and forgets saved access, including in other tabs
 using the saved grant. Browser debugging access remains separate.
 Unsupported browsers retain the ordinary IDE without the sharing control.
+
+### Follow agent activity
+
+The bottom bar shows the latest WebMCP action in both access modes.
+The timer measures that action. Hover for the total sharing time.
+Only active work pulses. The IDE tracks builds beyond the initial tool
+call. Polling workspace_status keeps the existing message visible.
+
+In collaboration mode an agent can send a short public update between
+calls, for example `report_activity({text:"Checking savings totals", state:"working"})`.
+Use `working`, `waiting`, `done` or `failed`. Keep text to 120 characters
+and omit sensitive data. A report describes the agent's stated progress.
+It does not establish that a test passed. After a minute without activity
+the indicator becomes idle. Stop sharing clears the line.
 
 ### Start or resume an application
 
@@ -342,6 +357,7 @@ catalogs in the browser response. It checks permissions, builds a broken
 console program, fixes it, and verifies output. It runs the component
 tests and creates a temporary local app to exercise recovery. Append
 one or more names such as `counter overlay local` for a focused run.
+Use `activity` to check the live line, including a real minute of inactivity.
 Use `offline` as the sole case to cache the full catalog, disconnect the
 browser, reload through the service worker, build the initial graphical
 example and test a local draft. This replaces the console and fixture

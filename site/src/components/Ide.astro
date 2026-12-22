@@ -14,7 +14,10 @@ const graphics = [...cbnPrograms, ...uiPrograms];
   <div id="collaboration" hidden>
     <button id="agent" type="button">Agent access</button>
     <button id="recover" type="button" hidden>Restore draft</button>
-    <span id="agent-status" role="status"></span>
+    <div id="agent-activity">
+      <span id="agent-status" role="status"></span>
+      <span id="agent-time" aria-hidden="true"></span>
+    </div>
   </div>
   <dialog id="sharing" aria-labelledby="sharing-title">
     <h2 id="sharing-title">Agent access</h2>
@@ -135,6 +138,24 @@ const graphics = [...cbnPrograms, ...uiPrograms];
   #collaboration button,#sharing button {border:1px solid #6084a0;background:#152335;
     color:#e2efff;border-radius:7px;padding:7px 10px;cursor:pointer;font:inherit}
   #agent[aria-pressed=true] {background:#126550}
+  #agent-activity {display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+  #agent-status {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #agent-time {color:#a8b8cb;font-variant-numeric:tabular-nums}
+  #agent-activity[data-state]::before {content:"";flex:none;width:7px;height:7px;
+    border-radius:50%;background:#91a1b5}
+  #agent-activity[data-state=working]::before {background:#65dfb2}
+  #agent-activity[data-state=done]::before {background:#65dfb2}
+  #agent-activity[data-state=failed]::before {background:#ff998c}
+  #agent-activity[data-state=waiting]::before {background:#f3c477}
+  @media (prefers-reduced-motion:no-preference) {
+    #agent-activity[data-state=working]::before {animation:agent-pulse 1s ease-in-out infinite alternate}
+  }
+  @keyframes agent-pulse {to {opacity:0.35}}
+  @media (max-width:600px) {
+    :global(body):has(#collaboration:not([hidden])) #workspace {height:calc(100dvh - 68px)}
+    #collaboration:not([hidden]) {height:67px;flex-wrap:wrap;align-content:center;gap:6px}
+    #agent-activity {flex:1 0 100%}
+  }
   #sharing footer {display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
   #sharing #remember {background:#9fcaff;color:#101b2b}
   #notice { position: fixed; inset: 2rem; pointer-events: none }

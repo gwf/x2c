@@ -82,11 +82,52 @@ try {
   assert(!(await list()).includes('read_source'));
   const ro=await grant('read-only');
   assert.equal(ro.match(/readOnly":true/g)?.length,10);
-  assert(!/apply_edit|build_and_run|inspect_app|list_apps|create_app|open_app/.test(ro));
+  assert(!/apply_edit|build_and_run|inspect_app|list_apps|create_app|open_app|report_activity/.test(ro));
   assert((await use('language_guide')).guide);
+  const line=page.locator('#agent-status');
+  assert.match(await line.innerText(),/Read only: Reading language guide/);
   await page.click('#agent');
   assert(!(await list()).includes('read_source'));
-  assert.equal((await grant('collaborate')).match(/^name=/gm)?.length,25);
+  assert.equal((await grant('collaborate')).match(/^name=/gm)?.length,26);
+  if (process.argv[4]==='activity') {
+    const bar=page.locator('#agent-activity');
+    const time=page.locator('#agent-time');
+    const motion=()=>bar.evaluate(el=>getComputedStyle(el,'::before').animationName);
+    const report=(text,state)=>use('report_activity',{text,state});
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    assert((await report('Checking\n <b>input</b>', 'working')).reported);
+    assert.equal(await line.textContent(),'Collaborating: Checking <b>input</b>');
+    assert.equal(await line.locator('b').count(),0);
+    assert.notEqual(await motion(),'none');
+    await use('workspace_status');
+    await delay(2200);
+    assert.match(await time.innerText(),/^[12]s$/);
+    assert.equal(await line.textContent(),'Collaborating: Checking <b>input</b>');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    assert.equal(await motion(),'none');
+    for (const state of ['waiting','done','failed']) {
+      await report('Example',state);
+      assert.equal(await bar.getAttribute('data-state'),state);
+    }
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await report('Preparing tests','working');
+    console.log('PASS read only, reporting, polling, plain text, timing and reduced motion');
+    await page.waitForSelector('#agent-activity[data-state=idle]',{timeout:65000});
+    assert.match(await time.innerText(),/Last active 1m ago/);
+    assert.equal(await motion(),'none');
+    const {file,revision}=await use('read_source');
+    await use('build_and_run',{file,revision});
+    assert.match(await line.innerText(),/Building/);
+    await page.waitForSelector('#agent-activity[data-state=done]',{timeout:30000});
+    await report('Finishing checks','working');
+    await page.click('#agent');
+    assert.equal(await line.innerText(),'Off');
+    assert.equal(await time.textContent(),'');
+    assert.equal(await bar.getAttribute('title'),null);
+    console.log('PASS inactivity, live build, completion and Stop sharing');
+    await page.reload();
+    await grant('collaborate');
+  }
   const target=({file,revision})=>({file,revision});
   async function build(draft) {
     const started=await use('build_and_run',target(draft));
@@ -112,6 +153,7 @@ try {
     const broken=await use('apply_edit',{...target(original),find:'return 0;',replacement:'return 0'});
     assert.match((await use('build_and_run',target(original))).error,/Stale/);
     assert.equal((await build(broken)).status,'Failed');
+    assert.equal(await page.locator('#agent-activity').getAttribute('data-state'),'failed');
     assert((await use('diagnostics')).problems.length);
     const fixed=await use('apply_edit',{...target(broken),find:'return 0',replacement:'return 0;'});
     assert.equal((await build(fixed)).status,'Finished');
@@ -121,7 +163,7 @@ try {
   const cases=offline?['local']:process.argv.slice(4);
   for(sample of cases.length?cases:['counter','todo','mail','orders','particle-studio',
       'scenes','adapters','grid','charts','motion','graph','overlay']){
-    if(sample==='local') continue;
+    if(sample==='local' || sample==='activity') continue;
     await page.goto(url.href);
     await grant('collaborate');
     const active=target(await use('workspace_status'));

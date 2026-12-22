@@ -140,7 +140,100 @@ function lookup({query}) {
   return matches.length ? {matches} : {topics:Object.keys(topics)};
 }
 
-// Copy a snapshot from the live Wasm editor only when a tool runs.
+// Keep agent-supplied text separate from the IDE's access and build state.
+const actions = {
+  workspace_status:"Checking workspace", read_source:"Reading source", diagnostics:"Checking diagnostics",
+  read_output:"Reading output", apply_edit:"Editing", build_and_run:"Building",
+  inspect_app:"Inspecting app", app_screenshot:"Taking screenshot", press_button:"Pressing button",
+  drag_app:"Moving pointer", inspect_parameters:"Reading parameters", set_parameter:"Setting parameter",
+  inspect_ui:"Inspecting controls", find_component:"Finding controls", read_component:"Reading control",
+  interact:"Testing control", list_apps:"Listing apps", create_app:"Creating app", open_app:"Opening app",
+  list_components:"Browsing components", describe_component:"Checking component usage",
+  component_example:"Reading example", language_guide:"Reading language guide",
+  ui_guide:"Reading UI guide", lookup:"Looking up syntax"
+};
+
+function activityLine(signal, mode, workspace) {
+  const bar = document.querySelector("#agent-activity");
+  const status = document.querySelector("#agent-status");
+  const time = document.querySelector("#agent-time");
+  const sessionStart = performance.now();
+  let current;
+  const elapsed = ms => ms < 1000 ? "<1s" : Math.floor(ms/1000)+"s";
+
+  function render() {
+    if (!current || signal.aborted) return;
+    const now = performance.now();
+    const idle = now-current.last;
+    if (current.build && !current.end) {
+      const state = workspace();
+      if (!state.building || state.attempt !== current.build) {
+        current.end = now;
+        const same = state.attempt===current.build && state.file===current.file;
+        current.state = !same ? "recent" : /failed/i.test(state.status) ? "failed"
+          : state.waitingForInput ? "waiting" : state.outputCurrent ? "done" : "recent";
+        current.text = !same ? "Build changed" : current.state==="failed" ? current.text
+          : state.waitingForInput ? "Console input" : state.status;
+      }
+    }
+    const state = idle>=60000 ? "idle" : current.state;
+    const prefix = {waiting:"Waiting: ", done:"Done: ", failed:"Failed: ", idle:"Last action: "};
+    const line = mode+": "+(prefix[state] || "")+current.text;
+    if (status.textContent!==line) status.textContent=line;
+    if (bar.dataset.state!==state) bar.dataset.state=state;
+    time.textContent = state==="idle" ? "Last active "+Math.floor(idle/60000)+"m ago"
+      : elapsed((current.end ?? now)-current.start);
+    bar.title = line+" | Sharing for "+elapsed(now-sessionStart);
+  }
+  const timer = setInterval(render,1000);
+  signal.addEventListener("abort", () => {
+    clearInterval(timer);
+    delete bar.dataset.state;
+    bar.removeAttribute("title");
+    time.textContent="";
+  }, {once:true});
+
+  return async (name,args,run) => {
+    const now = performance.now();
+    if (name==="report_activity") {
+      const {text,state} = args;
+      const clean = typeof text==="string" && text.replace(/[\p{Cc}\p{Cf}\s]+/gu," ").trim();
+      if (!clean || clean.length>120 || !["working","waiting","done","failed"].includes(state))
+        return {error:"Use one short activity (1-120 characters) and a valid state."};
+      const start = current?.report && current.state==="working" &&
+        (current.text===clean || state==="done" || state==="failed") ? current.start : now;
+      current = {report:true,text:clean,state,start,last:now,
+        end:state==="done" || state==="failed" ? now : undefined};
+      render();
+      return {reported:true};
+    }
+    // Polls should neither replace a useful description nor restart its clock.
+    if (current && name==="workspace_status") {
+      const result = await run();
+      if (current.build && !current.end) current.last=now;
+      render();
+      return result;
+    }
+    const file = name==="build_and_run" || name==="apply_edit" ? workspace().file.split("/").pop() : "";
+    const action = current = {text:actions[name]+(file?" "+file:""),state:"working",start:now,last:now};
+    render();
+    try {
+      const result = await run();
+      if (name==="build_and_run" && result.building) {
+        action.build=result.attempt;
+        action.file=result.file;
+      } else action.state = result.error ? "failed" : "recent";
+      return result;
+    } catch (error) {
+      action.state="failed";
+      throw error;
+    } finally {
+      if (!action.build) action.end=performance.now();
+      if (action===current) render();
+    }
+  };
+}
+
 export function offerTools(module, button) {
   const manager = window.toolManager?.registerTool ? window.toolManager : document.modelContext;
   if (!manager?.registerTool || self !== top || !isSecureContext) return;
@@ -179,6 +272,8 @@ export function offerTools(module, button) {
     ["create_app", "Create and select a new graphical My apps draft. Name: letter then letters, digits or underscores, up to 32 characters. Never replaces an app. Supply current file and revision from workspace_status.", {...target,name:text}],
     ["open_app", "Select a My apps draft by name without extension. Supply current file and revision from workspace_status. Switching stops the running app.", {...target,name:text}]
   ];
+  tools.push(["report_activity", "Tell the user what you are doing between calls. Send a short plain-text update before extended work, when waiting and when finished. No secrets or source.",
+    {text:{type:"string",minLength:1,maxLength:120},state:{type:"string",enum:["working","waiting","done","failed"]}}]);
   const preference = "x2c:ide:collaboration";
   function remembered() {
     try { return localStorage.getItem(preference)==="allow"; }
@@ -244,7 +339,7 @@ export function offerTools(module, button) {
     button.textContent = "Stop sharing";
     button.setAttribute("aria-pressed","true");
     status.textContent = remember ? "Collaborating (remembered)" : writable ? "Collaborating" : "Read only";
-    await register(writable,signal);
+    await register(writable,signal,activityLine(signal,writable?"Collaborating":"Read only",()=>invoke(0)));
   }
 
   function invoke(index, replacement) {
@@ -279,7 +374,7 @@ export function offerTools(module, button) {
     }
   }
 
-  async function register(writable,signal) {
+  async function register(writable,signal,activity) {
     // SDL drains input in batches. CUI stores one pressed/released bit per
     // mouse button per frame. Serialize clicks until the guest consumes each.
     let presses = Promise.resolve();
@@ -444,7 +539,7 @@ export function offerTools(module, button) {
           annotations:{readOnlyHint:!!guide || index < 4 || index === 6 || index === 7 || index === 10 || index === 16 || (index>=12 && index<=14), untrustedContentHint:true},
           execute(args) {
             if (signal.aborted) throw Error("Sharing stopped");
-            return guide ? guide(args) : dispatch(index, args);
+            return activity(name,args,()=>guide ? guide(args) : dispatch(index, args));
           }
         }, {signal});
       }
