@@ -43,7 +43,7 @@ async function installLink({input, source, binary}) {
 // user activation, and opening a blank window first stays inside the IDE.
 const links = new WeakMap();
 document.addEventListener("ide-running", ({detail:program}) => {
-  if (mobile()) installLink(program).then(url => links.set(program, url), () => {});
+  if (!program.inspect && mobile()) installLink(program).then(url => links.set(program, url), () => {});
 });
 
 export async function showHost(program, draftDiffers, buildFailed) {
@@ -72,6 +72,10 @@ export async function showHost(program, draftDiffers, buildFailed) {
   link.hidden = copy.hidden = steps.hidden = true;
   message.textContent = "Preparing the running app...";
   dialog.showModal();
+  if (program.inspect) {
+    message.textContent = "Run this app from the IDE toolbar before installing. Agent builds include inspection tools.";
+    return;
+  }
   // A later Install can replace this offer while compression is in progress.
   let closed = false;
   dialog.onclose = () => { closed = true; };

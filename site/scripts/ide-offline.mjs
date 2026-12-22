@@ -8,9 +8,9 @@ export async function packageIDE(site) {
   const root = join(site, "try");
   if (!existsSync(join(root, "ui/host.mjs"))) return;
   const names = [
-    "index.html", "ide.webmanifest", "ide.js", "ide.wasm", "compiler.mjs", "expand.mjs",
+    "index.html", "ide.webmanifest", "ide.js", "ide.wasm", "compiler.mjs", "webmcp.mjs", "components.mjs", "expand.mjs",
     "compiler.wasm", "translate.mjs", "execute.mjs", "project.mjs", "engine.mjs",
-    "interfaces.gz", "sysroot.gz", "ui/host.mjs", "ui/toolchain.mjs", "ui/headers.gz",
+    "interfaces.gz", "sysroot.gz", "ui/host.mjs", "ui/inspect.mjs", "ui/toolchain.mjs", "ui/headers.gz",
     "ui/interfaces.gz", "ui/libraries.gz", "ui/helper.gz", "../apple-touch-icon.png",
     "../x2c-naked.svg"
   ];

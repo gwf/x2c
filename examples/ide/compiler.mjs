@@ -11,6 +11,22 @@ export function drafts() {
   } catch { return []; }
 }
 
+// Compare the live draft with storage before an agent writes a local file.
+// Preserve one recovery point per tab across tool sessions and reloads.
+const recoveryPrefix = "x2c:ide:before-agent:";
+function hasRecovery() {
+  try { return Object.keys(sessionStorage).some(key=>key.startsWith(recoveryPrefix)); }
+  catch { return false; }
+}
+function recovery(input) {
+  return sessionStorage.getItem(recoveryPrefix + input);
+}
+function backup(input, source) {
+  if (localStorage.getItem(prefix + input) !== source) return false;
+  if (recovery(input) === null) sessionStorage.setItem(recoveryPrefix + input, source);
+  return true;
+}
+
 function save(input, source) {
   try {
     localStorage.setItem(prefix + input, source);
@@ -160,7 +176,7 @@ export function compiler() {
           frame.size = sizeButton(frame.contentDocument.body, () => events.push([TOGGLE_SIZE, ""]));
         const startup = Math.round(performance.now() - start);
         events.push([frame.size ? FOOTER_READY : READY, "App ready in " + startup + " ms"]);
-        if (program.input.startsWith("local/") && !program.saved) {
+        if (program.input.startsWith("local/") && !program.saved && !program.inspect) {
           const {input, source, binary, offset, asm} = program;
           localBuild(input, {input, source, binary, offset, asm}).then(
             () => { if (frame === next) stage("Saved last build on this device"); },
@@ -212,6 +228,7 @@ export function compiler() {
   }
 
   function run(input, source, ui, saved) {
+    const inspect = ui && !!this.inspect;
     clearTimeout(warmTimer);
     submitted = source;
     const start = performance.now();
@@ -253,7 +270,7 @@ export function compiler() {
       });
       return;
     }
-    const reuse = executable?.source === source;
+    const reuse = executable?.source === source && executable.inspect === inspect;
     if (reuse) {
       stage("Reused executable");
       if (ui) return launch();
@@ -279,7 +296,7 @@ export function compiler() {
       if (data.input) return events.push([INPUT, ""]);
       if (data.stdout) return events.push([OUTPUT, data.stdout]);
       if (data.module) {
-        executable = {input, source, binary:data.binary, module:data.module, offset:data.offset, asm:data.asm};
+        executable = {input, source, inspect, binary:data.binary, module:data.module, offset:data.offset, asm:data.asm};
         stage("Linked in " + elapsed(linking));
         stage("Built in " + elapsed());
         return launch();
@@ -302,7 +319,7 @@ export function compiler() {
       const {name, c, h} = data;
       generated = {source, c, h};
       events.push([TRANSLATED, name]);
-      runner.postMessage({name, c, h, ui, interactive:true});
+      runner.postMessage({name, c, h, ui, inspect, interactive:true});
     };
     translator.postMessage({input, source, host, helper, ui, packaged:true});
   }
@@ -312,6 +329,7 @@ export function compiler() {
     const event = new CustomEvent("host-app", {detail:frame.program});
     document.dispatchEvent(Object.assign(event, {draftDiffers, buildFailed}));
   }
-  return {events, forget, generatedText, current, prepare, run, cancel, stop, matches, place, hostApp, save, nameApp,
+  return {activeGuest:() => frame, backup, recovery, hasRecovery,
+    events, forget, generatedText, current, prepare, run, cancel, stop, matches, place, hostApp, save, nameApp,
     offline:() => document.dispatchEvent(new Event("ide-offline")), send:line => runner.postMessage({line})};
 }

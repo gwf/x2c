@@ -61,6 +61,7 @@ static void change_view(int kind) {
   jump = false;
 }
 
+static int revision, attempt, launched;
 static bool building, console_running, terminal_result, previous;
 static bool short_panel, explorer = true, drawer, panel = true;
 static String status = "Ready";
@@ -95,6 +96,8 @@ static void choose(int index) {
   }
   loaded = SOURCE;
   change_view(SOURCE);
+  revision++;
+  attempt = launched = 0;
   selected = index;
   if (!docs[index].shown) {
     filter.set("");
@@ -121,6 +124,7 @@ static void cancel(void) {
 
 static void play(bool saved) {
   Document d = docs[selected];
+  attempt++;
   building = true;
   problems.clear();
   hide_output = false;
@@ -205,6 +209,7 @@ static void receive(bool single) {
         footer = event == FOOTER_READY;
         live = event != LAUNCH;
         console_running = terminal_result = !live;
+        launched = attempt;
         if (console_running) cui_terminal_clear(&output);
         compare_output();
         if (!previous) page = OUTPUT_VIEW;
@@ -359,6 +364,7 @@ static void execution(Ui ui, bool compact) {
 }
 
 static void draft_changed(void) {
+  revision++;
   if (status == "Failed") status = "Earlier build failed";
   Document d = docs[selected];
   if (generated_c) outdated = !ide_current(d.source.buffer);
@@ -1034,6 +1040,40 @@ static void draw(Ui ui) {
   else if (live || creating) ui.request_wakeup(0.1f);
 }
 
+// WebMCP calls run synchronously between frames. The browser checks the selected file and revision.
+static void workspace_tool(int tool) {
+  Document d = docs[selected];
+  if (tool >= 4 && !creating && !building && !console_running) {
+    if (tool == 4 && !d.unsaved && ide_replace(d.source.buffer, d.source.capacity)) {
+      change_view(SOURCE);
+      draft_changed();
+    }
+    if (tool == 5) play(false);
+  }
+  if (tool == 1) ide_source(d.path, d.source.buffer);
+  else ide_workspace(d.path, status, strcmp(d.source.buffer, d.original) != 0, building,
+                     live || console_running, attempt && ide_matches(d.source.buffer, true));
+  ide_result(revision, attempt, launched, previous);
+  if (tool == 3) {
+    for (int i = 0; i < logbook.count; i++) {
+      const char *text;
+      const cui_log_line *entry = cui_log_get(&logbook, i, &text);
+      ide_row(0, text, entry.len);
+    }
+    for (int i = 0; i < output.count; i++) {
+      cui_terminal_line row = rows[(output.first + i) % output.line_cap];
+      ide_row(1, transcript + row.offset, row.len);
+    }
+  }
+  if (tool != 2) return;
+  for (int i = 0; i < problems.length; i++) {
+    cui_diagnostic *issue = problem_at(i);
+    ide_issue(issue.file, issue.line, issue.column,
+              issue.severity == CUI_SEVERITY_WARNING ? "warning" :
+              issue.severity == CUI_SEVERITY_INFO ? "note" : "error", issue.message);
+  }
+}
+
 int main(int argc, char **argv) {
   // The web host supplies path/source pairs from the site's graphical catalog.
   count = CONSOLE_COUNT + (ide_available() ? (argc - 1) / 2 : 0);
@@ -1054,7 +1094,7 @@ int main(int argc, char **argv) {
   graphics_start = CONSOLE_COUNT;
   while (graphics_start < count && docs[graphics_start].path.startswith("examples/cbn/"))
     graphics_start++;
-  if (graphics_start > CONSOLE_COUNT) selected = CONSOLE_COUNT;
+  if (local_start > CONSOLE_COUNT) selected = CONSOLE_COUNT;
   visits.push(selected);
   filter = TextField.of("", 128);
   for (int i = 0; i < count; i++) docs[i].shown = true;
@@ -1087,6 +1127,7 @@ int main(int argc, char **argv) {
   app.ui().set_accent(CUI_ACCENT_BLUE);
   app.ui().set_input_hook(editor_key, NULL);
   mac = ide_mac();
+  ide_bind_tools(workspace_tool);
   bool first = true;
   // Use the standard browser Edit commands without adding a second menubar.
   auto AppMenu commands = ide_available() ? AppMenu.open(app, "x2c Playground", "", false) : NULL;

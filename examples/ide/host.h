@@ -1,5 +1,13 @@
 #pragma once
+typedef void (*ide_handler)(int tool);
 #ifdef __EMSCRIPTEN__
+void ide_bind_tools(ide_handler reader);
+void ide_workspace(const char *path, const char *status, int modified, int building, int running, int attempt_matches);
+int ide_replace(char *dest, int capacity);
+void ide_row(int terminal, const char *text, int size);
+void ide_result(int revision, int attempt, int launched, int previous);
+void ide_source(const char *path, const char *text);
+void ide_issue(const char *file, int line, int column, const char *severity, const char *message);
 void ide_forget(void);
 int ide_current(const char *source);
 int ide_generated(int header, char *dest, int capacity);
@@ -18,6 +26,13 @@ void ide_send(const char *line);
 void ide_place(float x, float y, float w, float h, int footer);
 int ide_poll(char *text, int capacity);
 #else
+static inline void ide_bind_tools(ide_handler reader) {}
+static inline void ide_workspace(const char *path, const char *status, int modified, int building, int running, int attempt_matches) {}
+static inline int ide_replace(char *dest, int capacity) { return 0; }
+static inline void ide_row(int terminal, const char *text, int size) {}
+static inline void ide_result(int revision, int attempt, int launched, int previous) {}
+static inline void ide_source(const char *path, const char *text) {}
+static inline void ide_issue(const char *file, int line, int column, const char *severity, const char *message) {}
 static inline void ide_forget(void) {}
 static inline int ide_current(const char *source) { return 0; }
 static inline int ide_generated(int header, char *dest, int capacity) { return 0; }

@@ -1,5 +1,6 @@
 #include "host.h"
 #include <emscripten.h>
+#include <SDL.h>
 #include <cui/cui_app.h>
 
 // Resize the window directly so an idle editor wakes before the next tap.
@@ -54,4 +55,42 @@ EM_JS(int, ide_poll, (char *text, int capacity), {
 
 EM_JS(void, ide_send, (const char *line), {
   Module.ide.send(line ? UTF8ToString(Number(line)) : null);
+});
+
+static ide_handler handle_tool;
+void ide_bind_tools(ide_handler reader) { handle_tool = reader; }
+EMSCRIPTEN_KEEPALIVE int ide_tool(int tool) {
+  if (!handle_tool || tool < 0 || tool > 5) return 0;
+  handle_tool(tool);
+  // An idle frame is already inside SDL_WaitEvent. Wake it to process compiler events.
+  if (tool >= 4) {
+    SDL_Event event = { .type = SDL_USEREVENT };
+    SDL_PushEvent(&event);
+  }
+  return 1;
+}
+
+EM_JS(void, ide_workspace, (const char *path, const char *status, int modified, int building, int running, int attempt_matches), {
+  Module.ide.answer = {file:UTF8ToString(Number(path)), status:UTF8ToString(Number(status)),
+    modified:!!modified, building:!!building, running:!!running, matchesLastAttempt:!!attempt_matches};
+});
+EM_JS(void, ide_source, (const char *path, const char *text), {
+  Module.ide.answer = {file:UTF8ToString(Number(path)), source:UTF8ToString(Number(text))};
+});
+EM_JS(void, ide_issue, (const char *file, int line, int column, const char *severity, const char *message), {
+  Module.ide.issues.push({file:UTF8ToString(Number(file)), line, column,
+    severity:UTF8ToString(Number(severity)), message:UTF8ToString(Number(message))});
+});
+
+EM_JS(int, ide_replace, (char *dest, int capacity), {
+  const text = Module.ide.replacement;
+  if (typeof text !== 'string' || lengthBytesUTF8(text) >= capacity) return 0;
+  stringToUTF8(text, Number(dest), capacity);
+  return 1;
+});
+EM_JS(void, ide_row, (int terminal, const char *text, int size), {
+  Module.ide.rows[terminal].push(UTF8ToString(Number(text), size));
+});
+EM_JS(void, ide_result, (int revision, int attempt, int launched, int previous), {
+  Object.assign(Module.ide.answer, {revision, attempt, outputAttempt:launched, previous:!!previous});
 });

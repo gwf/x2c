@@ -240,3 +240,367 @@ prebuilt library or the browser. Long synchronous callbacks or startup
 code where JSPI cannot suspend can fail with a suspension error.
 
 Existing `/try/?example=...` URLs retain their original behavior.
+
+## Agent collaboration with WebMCP
+
+Open the IDE in a top-level secure context with a browser and client
+that support WebMCP. On loopback, use the IDE's `/try/` URL. No x2c
+agent server or credentials are required. The agent provider may receive
+the source, output or screenshots you share.
+
+Select **Agent access**. Choose **Read only** for ten tools that expose
+the selected source, diagnostics, output, status and help. Choose
+**Collaborate** for all 22 tools, including editing, building, screenshots
+and control. Sharing follows the selected file. **Stop sharing** revokes
+the tools. Reloading starts with access off. Unsupported browsers retain
+the ordinary IDE without the sharing control.
+
+Use `read_source` for a file and revision before `apply_edit`. Supply a
+unique nonempty find string and its replacement. The IDE rejects stale
+revisions. Reloading discards example edits. **My apps** autosaves local
+drafts. The IDE checks the saved source before an agent edit and refuses
+to proceed if the copy differs or recovery storage is unavailable.
+**Restore draft** replaces the selected local source with its copy from
+before the first agent edit in this tab. That copy survives reloads in
+the tab and can predate subsequent manual edits. Review before restoring.
+
+Only graphical builds requested through `build_and_run` include the
+inspection bindings. Use that tool even if the developer already ran
+the app. Stopping sharing leaves the running build in place. Use the
+ordinary IDE Run command for a build without instrumentation, for
+installation or to refresh the local last successful build.
+
+### Optional browser trial
+
+Use an existing Playwright, Chromium, MCP JavaScript SDK and Chrome
+DevTools MCP CLI with WebMCP support. Point `DEVTOOLS_MCP` at the CLI's
+JavaScript entry point. Set `LAB_CHROMIUM` to override the Playwright
+browser. From the repository root, with the built site served on loopback,
+run the following commands. Set `TRY` to the absolute path of the built
+site's `try` directory.
+
+```sh
+node site/tests/ide-bindings.mjs "$TRY"
+node site/tests/ide-webmcp.mjs http://127.0.0.1:8000/ "$TRY/components.mjs"
+```
+
+The test uses a new headless profile and substitutes individual source
+catalogs in the browser response. It checks permissions, builds a broken
+console program, fixes it, and verifies output. It runs the component
+tests and creates a temporary local app to exercise recovery. Append
+one or more names such as `counter overlay local` for a focused run.
+The initial console and permission checks always run. No fixtures are
+added to the published example catalog.
+
+### Discover language and UI operations
+
+Use `language_guide` and `ui_guide` first. Use `lookup` for short examples.
+Call `list_components` with an empty query to browse the scene index or a
+term such as `inspector` to narrow it. Pass a name to `describe_component`
+or `component_example`. The IDE build extracts registered scenes from
+`packages/x2cui/examples/scenes`. These are excerpts. Some use helpers
+or data defined elsewhere in the scene file. The guides for `parameters`
+and `canvas` include the declarations needed to get started.
+
+After `build_and_run`, poll `workspace_status`. Check that the latest
+attempt is running. Pass its file and revision to the following tools.
+
+| Tool | Result |
+| --- | --- |
+| `inspect_ui` | Nodes from the last completed frame, with parent IDs. Pass an optional `id` for a subtree. |
+| `find_component` | Match an optional exact role, label or ID substring (`query`), action, or disabled state. |
+| `read_component` | One unique ID and its immediate children. |
+| `interact` | Send an advertised action with its typed value, if required. |
+
+Find the control again after a change in layout. Action IDs use CUI's scoped
+identity or a parameter's inspector and member name. Structural nodes use
+frame positions. A label change can change the ID of a label-based control.
+Do not store these handles across rebuilds. Use distinct CUI identities
+for repeated controls. Ambiguous targets are rejected.
+
+Use zero-based indexes for choices and pagination. Text replacement reports
+a change to the app without submitting or emulating keystrokes. Password
+inputs are omitted. A delivered press only confirms that the widget returned
+activation. Check the next frame for the desired effect. A set reports the
+observed node and whether the exact value survived. Numeric controls may
+round it. A node can disappear after it is activated.
+
+This experiment instruments selected component families in IDE builds.
+Catalog discovery includes many components without a live adapter. Nodes
+describe submitted controls, including rows outside scroll viewports.
+They do not expose the contents of arbitrary painted canvases. The optional
+[example checks](../../site/tests/ide-components.mjs) cover five existing
+apps through an injected WebMCP client in disposable sessions.
+
+For older clients use `inspect_app` for text and buttons. Use
+`press_button` by label or `drag_app` with the start and end coordinates
+in `app_screenshot` pixels. Equal endpoints click. A completed drag reports
+dispatch only. Check the resulting screen or text before claiming success.
+
+### Inspect and change live parameters
+
+Choose **Collaborate** and call `build_and_run` on the current draft.
+Pass the current file and revision to `inspect_parameters`. The result
+contains the build attempt, frame number and visible inspector rows from
+the last completed frame. Hidden controls are absent. Each row carries
+its inspector ID, field key, display label, type, value and disabled state. Numeric rows
+also report explicit limits, step and unit suffix when provided.
+
+Use `set_parameter` with the same file and revision, the exact inspector
+ID and field key, and a typed value. For example, to change Particle Studio's
+particle count, pass `inspector: "settings"`, `field: "stars"` and
+`value: 870`. Use numbers for floats and integers, a Boolean for a switch,
+a zero-based integer index into `items` for choices and a `#RRGGBBAA`
+string for color. Step describes the drag increment. Floats round to
+the app's 32-bit representation.
+
+Only a unique, enabled row can accept an edit. The IDE applies it during
+the next matching property call. The editor reports a change to the app
+when the value differs. For a changed value the tool waits for another
+completed frame and returns the observed row and previous value. If the
+app removes the row, overrides the edit or stops rendering, inspect the
+state again before retrying. No guest address leaves the running app.
+
+These tools cover the five property kinds emitted by `ui.parameters`.
+For these rows, `field` is the exact struct member name and `keySource`
+is `"struct"`. Changing a display label preserves the address. Renaming
+a member or changing the inspector ID changes the address. After rebuilding,
+use the new draft revision even when the address stays the same.
+
+Hand-written inspector rows have no struct member metadata. Their `field`
+defaults to the label and `keySource` is `"label"`.
+They do not inspect arbitrary variables or emulate typing and dragging.
+
+### Generated WebMCP component bindings
+
+When packaging the IDE SDK, `packages/x2cui/tools/gen-webmcp.mjs` runs
+a second pass over the normalized declarations in `builds/x2cui.c` of
+the x2cui package. The file includes calls made inside non-inline methods.
+The generator reads the block lists in `x2cui-generate.x` and option
+fields from CUI. The SDK stamp includes the resulting wrappers. Only a
+graphical agent build links them.
+
+The signature determines how to read and write a value. The generated
+wrapper passes the type with the role, so a new ordinary float slider
+requires no role entry in the browser. Explicit rules distinguish clicks,
+open blocks, change flags, page bounds and special rows. The host still
+owns frame snapshots, permission checks, inspector state and field keys.
+Review the generated modes when changing compiler output or CUI contracts.
+
+An observed role may report only its presence. Use the returned actions
+to decide what the agent can do. A custom canvas needs application
+semantics to expose shapes. Editors, charts and multi-value controls
+need adapters for selections, commands, constraints and event results.
+A delivered press alone does not establish its effect.
+
+Run `node site/tests/ide-bindings.mjs PATH_TO_TRY` after packaging.
+For browser checks, use `site/tests/ide-components.mjs` with the five
+examples. In a separate disposable example build the source returned by
+`sceneSource(components)` in `site/tests/ide-scenes.mjs`. Pass the WebMCP
+executor, current file and revision object, and initial `inspect_ui`
+result to `checkScenes`.
+
+### Shared component actions
+
+Use the actions advertised by each live node. The shared adapters use
+the same revision, authorization and frame checks as scalar controls.
+Read the component again after a change. A widget can normalize a value
+before the next frame, so delivery and exact retention are separate.
+
+- Collections use `set_value` with a sorted array of unique zero-based
+  indices into `items`. An exclusive toggle group requires one index.
+- Structured values use one `set_value` for the entire value. Ranges take
+  ordered endpoints. Vectors take the displayed number of components.
+  Times take a 24-hour pair of hours and minutes aligned to `minuteStep`.
+  Use YYYY-MM-DD for a date, an ordered pair of dates for a date range
+  and #RRGGBBAA for a color. A zero date denotes an unset value on read.
+- Text editors accept a complete UTF-8 string within `maxBytes`.
+  The code editor also accepts `select` with [anchor, cursor] byte offsets
+  and `replace_selection` with a string. Both offsets must be character
+  boundaries. A composer edit changes only the draft.
+
+Run `checkAdapters` in `site/tests/ide-adapters.mjs` against a fresh build
+of `site/tests/ide-adapters.x` with the same arguments as `checkScenes`.
+The fixture uses ordinary x2cui calls. It checks rendered control state,
+including rejected edits and read-only text. It does not exercise
+application-specific side effects or editor undo history.
+
+### Trees and grids
+
+Use `inspect_ui` to discover branches and the current grid window.
+Use `read_component` to inspect immediate children. Only use the actions
+on the current node. The app does not need to register WebMCP tools.
+
+- Set a branch to true or false with `set_value`. Press a leaf to report
+  a click through `tree_clicked`. The app owns the selected appearance.
+- A `tree_row` has its model index and parent index. Loaded branches can
+  expand and collapse. `set_selected` changes one selection flag. A press
+  returns activation through the tree table's end event. When a parent
+  is outside the emitted range, use `parentRow` for the model link.
+- A `data_grid` reports column titles, row count and the submitted interval
+  from `first` through `lastExclusive - 1`. Set the cursor index when the
+  app supplies one. A sortable `grid_column` accepts true for descending
+  and false for ascending. The app must apply the requested order.
+- Press a `grid_row` to report a click. Set its Boolean value when a
+  selection array exists. Row selection follows array positions.
+- A `grid_edit` accepts a UTF-8 string up to `maxBytes`. Both direct
+  editable cells and editors inside custom cells report a commit to the
+  app. Plain text cells remain read-only.
+
+Grid IDs identify locations in a view. A sort direction or column change
+invalidates data row and cell IDs. Reinspect after any sort, filter,
+scroll or data change. An app can replace a record at the same position
+without exposing a unique record key. The bridge cannot detect all such
+replacements. Only submitted rows can be inspected. Expansion of unloaded
+tree-table branches and synthetic drag gestures are outside this adapter.
+The IDE tracks up to 16 simultaneously nested grid scopes.
+
+For a disposable test, run `checkGrid` in `site/tests/ide-grid.mjs`
+against a fresh build of `site/tests/ide-grid.x`. Pass the WebMCP executor
+and the current file and revision object. The fixture reports clicks,
+activation, selection changes and edit commits through ordinary labels.
+
+### Chart data and chart events
+
+Open a disposable build of `site/tests/ide-charts.x`. Use `find_component`
+with a chart role, then `read_component` with its ID. The node's `data`
+contains input data for the current frame. It can include axis labels,
+series, items, OHLC candles, scatter points, or Sankey nodes and links.
+The bridge copies up to 16 series and 64 samples per series, or 64
+individual items. Check `data.truncated` and the reported counts. There
+is no paging. A preview describes input data, including values that the
+chart can clip, combine or sort. It does not verify pixel placement.
+
+- Use `interact` with `action: "activate"` only where advertised. The
+  value is the zero-based input mark index below `markCount`. Heatmaps
+  use row-major order. Calendar indices count days from the start date.
+  Sankey links follow the nodes, so the first link has index `nodeCount`.
+  An activation returns the index to application code. Treemaps with
+  an app-owned selection also toggle that index. Reread application
+  state to verify the effect.
+- Use `set_value` with a fraction from 0 through 1 to seek a waveform.
+  Histogram sliders take two ordered bounds. Time histograms take a
+  pair of Unix times in seconds inside the displayed extent.
+  A histogram thumb can round through a normalized float position.
+  Read the returned value. An identical request can return unchanged
+  even when the original request did not round-trip exactly.
+- Other plots expose data only. Hover, crosshairs, native tooltips,
+  zoom and arbitrary canvas content are outside the chart adapter.
+
+Run `checkCharts` from `site/tests/ide-charts.mjs` with the WebMCP
+executor, current target and first snapshot. It checks input values,
+app event labels, invalid actions, read-only roles and repeated edits.
+
+### Curves, gradients and timelines
+
+Use `inspect_ui` or `find_component`, then `read_component` with the
+current ID. Read `records` and the advertised actions before editing.
+Indexes start at zero. Reread after edits because insertion, deletion
+and sorting can change indexes. Lists above 128 records expose only a
+preview. The timeline reports at most 128 tracks.
+
+Use `interact` with the following values for `edit`. Omit the index for
+`insert`. Pass only the index for `remove`. Standalone curves and
+gradients must keep at least two records.
+
+- Curves and timeline keys take `[index,x,y,mode?,inDx?,inDy?,outDx?,outDy?]`.
+  Modes are smooth, free, linear and step. Supply all four relative
+  handle coordinates together for free mode. Keys cannot cross neighbors.
+- Gradient stops take `[index,x,"#RRGGBBAA"]` with x from 0 to 1.
+  Events take `[index,time]` on the reported time step. Stops and events
+  can change order. Choose an unoccupied position.
+- Where the app stores selection, use `set_selected` with the index
+  for standalone editors or `[index,1]` and `[index,0]` for timeline
+  keys and clips.
+
+On the timeline, `set_value` seeks in seconds. Use `set_range` with
+`[start,end]` when the app supplies range storage. A `press` reports a
+play toggle request. Check app feedback separately for actual playback.
+
+Track actions take booleans. Use `set_muted` and `set_locked` where
+enabled. Locks apply to the individual track. Locking a group leaves
+child tracks editable. Use `set_collapsed` on groups. Collapsing a group
+hides its children and invalidates their action targets.
+
+Use `move_clip` with `[index,start]` to preserve duration. Use `trim_clip`
+with `[index,start,end]` to adjust the interval and media offset. Clips
+cannot overlap. The API supports removal but exposes no insertion
+capacity for clips. A separate `timeline_item` exposes read-only
+`data.time` and `data.description`.
+
+Run `checkMotion` from `site/tests/ide-motion.mjs` against a fresh build
+of `site/tests/ide-motion.x` with the WebMCP executor, current target and
+first snapshot. The test checks semantic edits and app event labels.
+Pointer gestures, zoom and rendering need separate checks.
+
+### Node editors and custom canvases
+
+Use `inspect_ui` for the full graph. A `node_editor` groups nodes and
+links. Each node contains its pins and any ordinary controls under
+`node_content`. Use the exact WebMCP ID as the interaction target.
+Use the application's numeric IDs in event values. A node keeps its
+WebMCP ID when its title or position changes.
+
+- Set a node's `value` with `set_value [x,y]` in canvas points.
+  Selection on cards and wires is read-only.
+- Set the editor or `canvas_controls` view with
+  `set_value [panX,panY,zoom]`. Each component reports its own zoom
+  bounds. If they share storage, the editor can clamp a value that
+  the controls accepted. Check `retained` and reread both views.
+- Read each pin's `pinId`, `pinType` and `connected`. The snapshot
+  derives connectivity from this frame's links, each with a `linkId`,
+  `from` output and `to` input. CUI's pin return values inside app
+  code use the previous frame.
+- On the editor, use `connect [outputPinId,inputPinId]` across different
+  nodes. Positive types must match. Use `disconnect linkId` to free an
+  occupied input. Disconnect all attached wires before `delete_node nodeId`.
+  These actions require the app to poll the corresponding CUI events
+  inside the editor after submitting the graph. Delivery means the poll
+  returned an event. The next graph shows whether the app accepted it.
+  There is no general node creation event.
+- A custom `canvas` exposes its width and height in points. Send
+  `click_at [x,y]` relative to the upper left. Zero is valid on both axes.
+  The right and bottom edges are excluded. This sets the local mouse,
+  hovered and clicked fields for one call. It does not simulate a drag,
+  change focus, inspect paint data or identify painted objects. Verify
+  the effect through app feedback. A canvas may ignore clicks.
+
+Run `checkGraph` in `site/tests/ide-graph.mjs` with a WebMCP executor,
+target and first snapshot from a fresh build of `site/tests/ide-graph.x`.
+The Patch bay app accepts wires 10 to 20 and 21 to 30. It counts but
+declines a compatible clock connection from 11 to 31. The pad reports
+accepted clicks in a label. The test checks that readback independently
+of WebMCP delivery.
+
+### Menus, popovers, dialogs and sheets
+
+Use `open` on an enabled `menu`, `user_menu`, `context_menu` or
+`menu_bar_menu`. Read the open subtree. A `menu_item` reports checked,
+danger, disabled and shortcut information. Use `press` to choose it.
+Selection closes popups as CUI does. Reread the app's state to check the
+effect. Use `dismiss` to close without choosing.
+
+Use the application's trigger to show a popover, dialog or sheet. A
+`confirm_popover` reports its title, description, labels and danger flag.
+Only `confirm` returns approval. Use `cancel` to decline. Neither action
+takes a value. For other layers use `dismiss` where advertised. A
+persistent dialog without a close button needs an in-dialog action.
+
+Only the last opened layer in the semantic tree accepts interactions.
+Opening a nested popover disables the containing dialog's other actions
+until the popover closes. Closing animation frames omit departing content.
+For layer actions, `retained` describes the observed open or closed state.
+It cannot establish that a business operation succeeded.
+
+The IDE wrappers use the pinned CUI popup operations and trigger ID salts
+from cui_overlay.c, cui_actions.c and cui_chrome.c. Recheck these when
+updating CUI. Menu bars track their own current menu. For those triggers
+the host checks the current hover at the trigger center before dispatching
+a pointer press and verifying the requested menu opened. The trigger must
+be visible. Context menus open at their anchor without a right-click.
+
+Run `checkOverlay` in `site/tests/ide-overlay.mjs` with the WebMCP
+executor, target and first snapshot of `site/tests/ide-overlay.x`.
+Review desk uses local counters for all decisions. Its Apply button
+closes Details after leaving the popover block so the close call resolves
+the original ID.

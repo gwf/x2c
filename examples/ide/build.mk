@@ -17,4 +17,5 @@ ide: builds/web/ide.js
 	@test -n "$(PUBLIC)" && test -f "$(PUBLIC)/try/translate.mjs" || \
 	  { echo "Set PUBLIC to a local site with the /try compiler assets."; exit 1; }
 	mkdir -p "$(PUBLIC)/try"
-	cp $(IDE)/compiler.mjs $(IDE)/expand.mjs builds/web/ide.js builds/web/ide.wasm "$(PUBLIC)/try/"
+	cp $(IDE)/webmcp.mjs $(IDE)/compiler.mjs $(IDE)/expand.mjs builds/web/ide.js builds/web/ide.wasm "$(PUBLIC)/try/"
+	node $(IDE)/build-components.mjs "$(PUBLIC)/try/components.mjs"

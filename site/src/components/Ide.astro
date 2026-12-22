@@ -11,6 +11,25 @@ const graphics = [...cbnPrograms, ...uiPrograms];
     <canvas data-revision={destination.sourceRef} data-programs={JSON.stringify(graphics.flatMap(p => [p.path, p.source]))}
             id="canvas" tabindex="0" aria-label="x2c Playground"></canvas>
   </div>
+  <div id="collaboration" hidden>
+    <button id="agent" type="button">Agent access</button>
+    <button id="recover" type="button" hidden>Restore draft</button>
+    <span id="agent-status" role="status"></span>
+  </div>
+  <dialog id="sharing" aria-labelledby="sharing-title">
+    <h2 id="sharing-title">Agent access</h2>
+    <p>Share the selected file, diagnostics and output with connected browser agents.
+       Access follows you when you change files.</p>
+    <p>Collaboration also allows edits, runs, screenshots and app control.
+       My apps autosaves edits. Restore draft recovers the copy from before the first
+       agent edit in this tab.</p>
+    <p>Use Stop sharing to revoke access. Reloading also ends the session.</p>
+    <footer>
+      <button id="cancel-sharing">Cancel</button>
+      <button id="read-only">Read only</button>
+      <button id="collaborate">Collaborate</button>
+    </footer>
+  </dialog>
   <div id="notice" role="status">Opening x2c Playground...</div>
   <dialog id="new-app" aria-labelledby="new-title">
     <form>
@@ -90,6 +109,10 @@ const graphics = [...cbnPrograms, ...uiPrograms];
             }).observe(canvas.parentElement);
             notice.hidden = true;
             document.dispatchEvent(new Event("ide-ready"));
+            if (isSecureContext && self === top &&
+                (window.toolManager?.registerTool || document.modelContext?.registerTool))
+              import(asset("webmcp.mjs")).then(({offerTools}) => offerTools(this, document.querySelector("#agent")))
+                .catch(error => console.error("Agent access unavailable", error));
           }
         });
       } catch (error) {
@@ -105,6 +128,15 @@ const graphics = [...cbnPrograms, ...uiPrograms];
      box, including while Safari's bars resize the visible area. */
   #workspace {position:fixed;inset:0;height:100dvh;overflow:hidden}
   canvas {position:absolute;inset:0;width:100%;height:100%;outline:none}
+  :global(body):has(#collaboration:not([hidden])) #workspace {height:calc(100dvh - 44px)}
+  #collaboration:not([hidden]) {display:flex;align-items:center;gap:8px;position:fixed;
+    bottom:0;left:0;right:0;height:43px;padding:0 10px;border-top:1px solid #41434a;
+    background:#202126;font:13px system-ui;white-space:nowrap;overflow:auto}
+  #collaboration button,#sharing button {border:1px solid #6084a0;background:#152335;
+    color:#e2efff;border-radius:7px;padding:7px 10px;cursor:pointer;font:inherit}
+  #agent[aria-pressed=true] {background:#126550}
+  #sharing footer {display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  #sharing #collaborate {background:#9fcaff;color:#101b2b}
   #notice { position: fixed; inset: 2rem; pointer-events: none }
   dialog {box-sizing:border-box;width:min(27rem,94vw);max-height:92dvh;padding:22px;
     border:1px solid #41434a;border-radius:16px;color:#f6f7fa;background:#202126;

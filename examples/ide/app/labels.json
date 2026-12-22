@@ -7,7 +7,7 @@
   "hopfield": "Hopfield", "hp": "Hodgepodge", "ifs": "IFS", "julia": "Julia",
   "life": "Life", "lorenz": "Lorenz", "lotka": "Lotka", "lsys": "L-systems",
   "mail": "Mail", "mandel": "Mandelbrot", "mg": "Mackey-Glass", "mlp": "Backprop",
-  "mrcm": "MRCM", "orders": "Orders", "phase1d": "Cobweb", "predprey": "Predators",
+  "mrcm": "MRCM", "orders": "Orders", "particle-studio": "Particle Studio", "phase1d": "Cobweb", "predprey": "Predators",
   "rossler": "Rossler", "sipd": "Spatial IPD", "spider": "Spider", "stutter": "Stutter",
   "termites": "Termites", "todo": "To Do", "vants": "Virtual Ants",
   "zcs": "ZCS Woods", "zcscup": "ZCS Cups"

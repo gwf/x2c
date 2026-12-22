@@ -1,0 +1,174 @@
+// Optional end-to-end test. Use a disposable browser profile on loopback.
+// Replace only the fixture catalog in the response. All test operations
+// after granting access use the IDE's registered WebMCP tools.
+import assert from 'node:assert/strict';
+import {readFileSync, mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createRequire} from 'node:module';
+import {setTimeout as delay} from 'node:timers/promises';
+import {escape, unescape} from 'html-escaper';
+import {checkComponents} from './ide-components.mjs';
+import {checkParameterFields} from './ide-parameter-fields.mjs';
+import {sceneSource,checkScenes} from './ide-scenes.mjs';
+
+const require=createRequire(import.meta.url);
+const {chromium}=require('playwright');
+const {Client}=require('@modelcontextprotocol/sdk/client/index.js');
+const {StdioClientTransport}=require('@modelcontextprotocol/sdk/client/stdio.js');
+const url=new URL('try/',process.argv[2]);
+assert(['127.0.0.1','localhost'].includes(url.hostname));
+assert(process.env.DEVTOOLS_MCP,'Set DEVTOOLS_MCP to the Chrome DevTools MCP CLI entry point');
+const profile=mkdtempSync(join(tmpdir(),'x2c-ide-'));
+const browser=await chromium.launchPersistentContext(profile,{
+  headless:true, executablePath:process.env.LAB_CHROMIUM, serviceWorkers:'block',
+  viewport:{width:1720,height:960},args:['--enable-blink-features=WebMCP',
+    '--enable-unsafe-swiftshader','--remote-debugging-port=0','--remote-debugging-address=127.0.0.1']
+});
+const client=new Client({name:'x2c-ide-test',version:'1'});
+try {
+  const port=Number(readFileSync(join(profile,'DevToolsActivePort'),'utf8').split('\n')[0]);
+  const page=browser.pages()[0];
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  let sample;
+  await page.route('**/*',async route=>{
+    const address=new URL(route.request().url());
+    if(address.origin!==url.origin)return route.abort();
+    if(address.href!==url.href)return route.continue();
+    const response=await route.fetch();
+    const body=(await response.text()).replace(/data-programs="([^"]+)"/,(_,raw)=>{
+      const programs=JSON.parse(unescape(raw));
+      const path='packages/x2cui/examples/'+sample+'.x';
+      const index=programs.indexOf(path);
+      const source=index>=0?programs[index+1]:sample==='scenes'?sceneSource(scenes):
+        sample?readFileSync(new URL('./ide-'+sample+'.x',import.meta.url),'utf8'):null;
+      return 'data-programs="'+escape(JSON.stringify(source?[path,source]:[]))+'"';
+    });
+    await route.fulfill({response,body});
+  });
+  await page.goto(url.href);
+  await page.waitForSelector('#agent');
+  await client.connect(new StdioClientTransport({command:process.execPath,args:[
+    process.env.DEVTOOLS_MCP,'--browserUrl=http://127.0.0.1:'+port,
+    '--categoryExperimentalWebmcp=true','--no-usage-statistics','--no-performance-crux']}));
+  async function call(name,args={}) {
+    const result=await client.callTool({name,arguments:args});
+    const text=result.content.map(t=>t.text).join('\n');
+    assert(!result.isError,text);
+    return text.split('\n## Console errors during this call')[0];
+  }
+  const pageId=Number((await call('list_pages')).match(/([0-9]+): x2c Playground/)[1]);
+  const list=()=>call('list_webmcp_tools',{pageId});
+  async function use(toolName,args={}) {
+    const r=JSON.parse(await call('execute_webmcp_tool',{pageId,toolName,input:JSON.stringify(args)}));
+    assert.equal(r.status,'Completed');
+    return r.output;
+  }
+  async function grant(id) {
+    await page.click('#agent');
+    await page.click('#'+id);
+    await delay(350);
+    return list();
+  }
+  assert(!(await list()).includes('read_source'));
+  const ro=await grant('read-only');
+  assert.equal(ro.match(/readOnly":true/g)?.length,10);
+  assert(!/apply_edit|build_and_run|inspect_app/.test(ro));
+  assert((await use('language_guide')).guide);
+  await page.click('#agent');
+  assert(!(await list()).includes('read_source'));
+  assert.equal((await grant('collaborate')).match(/^name=/gm)?.length,22);
+  const target=({file,revision})=>({file,revision});
+  async function build(draft) {
+    const started=await use('build_and_run',target(draft));
+    assert(started.building,JSON.stringify(started));
+    for(let i=0;i<150;i++){
+      await delay(250);
+      const s=await use('workspace_status');
+      assert.equal(s.attempt,started.attempt);
+      if(!s.building && (s.status!=='Running' || s.running))return s;
+    }
+    throw Error('Build timed out for '+draft.file);
+  }
+  const original=await use('read_source');
+  const broken=await use('apply_edit',{...target(original),find:'return 0;',replacement:'return 0'});
+  assert.match((await use('build_and_run',target(original))).error,/Stale/);
+  assert.equal((await build(broken)).status,'Failed');
+  assert((await use('diagnostics')).problems.length);
+  const fixed=await use('apply_edit',{...target(broken),find:'return 0',replacement:'return 0;'});
+  assert.equal((await build(fixed)).status,'Finished');
+  assert.match((await use('read_output')).terminal,/v = 3/);
+  console.log('PASS permissions, revocation, stale edit, diagnosis, correction and output');
+  const scenes=await import(process.argv[3]).then(m=>m.default);
+  const cases=process.argv.slice(4);
+  for(sample of cases.length?cases:['counter','todo','mail','orders','particle-studio',
+      'scenes','adapters','grid','charts','motion','graph','overlay']){
+    if(sample==='local') continue;
+    await page.goto(url.href);
+    await grant('collaborate');
+    const active=target(await use('workspace_status'));
+    assert(active.file.endsWith('/'+sample+'.x'),active.file);
+    const state=await build(active);
+    assert(state.running && state.matchesLastAttempt,JSON.stringify(await use('read_output')));
+    await delay(400);
+    const snapshot=await use('inspect_ui',active);
+    assert(snapshot.nodes?.length,JSON.stringify(snapshot.error));
+    if(sample==='counter'){
+      const shot=await use('app_screenshot',active);
+      assert(shot.png?.startsWith('iVBOR') && shot.width>0 && shot.height>0);
+    }
+    if(sample==='scenes') await checkScenes(use,active,snapshot);
+    else if(['counter','todo','mail','orders','particle-studio'].includes(sample)){
+      await checkComponents(use,active);
+      if(sample==='particle-studio')await checkParameterFields(use);
+    } else {
+      const suite=await import('./ide-'+sample+'.mjs');
+      await suite['check'+sample[0].toUpperCase()+sample.slice(1)](use,active,snapshot);
+    }
+    console.log('PASS',sample);
+  }
+  // Exercise the IDE's real New app path and local persistence in this
+  // disposable profile. The browser alone controls recovery.
+  if(!cases.length || cases.includes('local')){
+    sample='counter';
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(url.href);
+    await page.waitForSelector('#agent');
+    await delay(650);
+    for (const [x,y] of [[130,18],[165,60]]) {
+      await page.mouse.click(x,y,{delay:80});
+      await delay(350);
+    }
+    await page.fill('#app-name','pocket',{timeout:4000});
+    await page.press('#app-name','Enter');
+    await page.waitForSelector('#app-name',{state:'hidden'});
+    await grant('collaborate');
+    const draft=await use('read_source');
+    assert.equal(draft.file,'local/pocket.x');
+    const key='x2c:ide:draft:'+draft.file;
+    const saved=()=>page.evaluate(k=>localStorage.getItem(k),key);
+    const replace={...target(draft),find:'count++;',replacement:'count += 2;'};
+    await page.evaluate(k=>localStorage.setItem(k,'other tab'),key);
+    assert.match((await use('apply_edit',replace)).error,/another tab/);
+    assert.equal(await saved(),'other tab');
+    await page.evaluate(([k,s])=>localStorage.setItem(k,s),[key,draft.source]);
+    const edited=await use('apply_edit',replace);
+    assert(edited.modified,JSON.stringify(edited));
+    assert.equal(await saved(),draft.source.replace('count++;','count += 2;'));
+    assert((await build(edited)).running);
+    await delay(500);
+    assert((await use('inspect_ui',target(edited))).nodes.length);
+    await page.click('#agent');
+    assert(!(await list()).includes('apply_edit'));
+    page.once('dialog',dialog=>dialog.accept());
+    await page.click('#recover');
+    assert.equal(await saved(),draft.source);
+    console.log('PASS local edit, autosave, build, inspection, revocation and recovery');
+  }
+  assert.deepEqual(errors,[]);
+} finally {
+  await client.close();
+  await browser.close();
+  rmSync(profile,{recursive:true,force:true});
+}
