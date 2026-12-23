@@ -91,7 +91,6 @@ directory. `maps1d.c`, the plot drivers and the utilities support those programs
   In narrow views, look under More for Restart, Help and, when needed, Step.
   Click the color ramp to advance. Use the arrows to revisit colors.
   The ramp runs from healthy to ill. Color changes leave the cells alone.
-  See [embedding Hodgepodge](../ide/README.md#embed-hodgepodge).
 - [boids](boids.x) steers a flock. [termites](termites.x) collects chips
   into piles. In [vants](vants.x), change the sequence of turns.
 - [sipd](sipd.x) plays the prisoner's dilemma between neighbors.

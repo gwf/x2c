@@ -196,9 +196,7 @@ creating, editing, searching, tagging, and deleting notes. SQLite preserves
 notes across restarts.
 
 [cbn](cbn/README.md) holds the 39 Computational Beauty of Nature programs.
-[ide.x](ide.x) is the playground IDE; its [guide](ide/README.md) explains
-how to build and use it. Both need x2cui, an optional source-only package
-built from a checkout.
+These programs need x2cui, an optional source-only package built from a checkout.
 
 The [package examples](packages/README.md) cover creating and using
 packages, with links to every maintained adapter's build and run
