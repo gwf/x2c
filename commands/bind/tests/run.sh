@@ -114,6 +114,14 @@ status=0
 "$TOOL" --package feed --header "$WORK/missing.h" 2>/dev/null || status=$?
 [ "$status" = 2 ]
 
+# An output directory that cannot be written is a driver error.
+status=0
+"$TOOL" --package feed --header "$TESTS/feed.h" -I "$TESTS" \
+  -o "$WORK/refused" >/dev/null 2>"$WORK/unwritable" || status=$?
+[ "$status" = 2 ]
+grep -q "^x2c: error: cannot create directory .*/refused': Not a directory" \
+  "$WORK/unwritable"
+
 # The driver runs the same executable and its help.
 rm -rf "$PACKAGE"
 bind_feed "$X2C" bind >/dev/null

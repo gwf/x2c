@@ -44,7 +44,13 @@ int main(int argc, char **argv) {
   BindRequest request = _request(options);
   Path work = Path.temp_dir();
   defer work.remove_tree();
-  return _bind(request, work, options.getdefault("prefix", NULL));
+  try return _bind(request, work, options.getdefault("prefix", NULL));
+  catch %((!or not-found io-fail) *detail): {
+    // The report exits without running the defer.
+    work.remove_tree();
+    Diagnostics.host_error(detail);
+  }
+  return 2;
 }
 
 /* Validates the options and fills in their defaults. */
