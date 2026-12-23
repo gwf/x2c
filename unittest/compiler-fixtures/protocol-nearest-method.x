@@ -7,7 +7,7 @@ class Resource { int id; } *;
 void Resource.init(Resource r, int id) { r.id = id; }
 
 class Stream Resource;
-void Stream.cleanup(Stream s) { printf("close%d ", s.id); s.free(); }
+void Stream.cleanup(Stream s) { printf("close%d\n", s.id); s.free(); }
 int Stream.equal(Stream a, Stream b) => a.id == b.id;
 String Stream.str(Stream s) => %"stream$(s.id)";
 
@@ -48,7 +48,6 @@ int main(void) {
     auto Handle h = Stream.new(3);
     printf("%s %s %s %s\n", l.str(), %"$l", h.str(), %"$h");
   }
-  printf("\n");
   Log a = Log.new(4), b = Log.new(4);
   printf("%d %d\n", a == b, a.equal(b));
 
