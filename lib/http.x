@@ -628,9 +628,11 @@ static Var _worker(Var value) {
   HttpServer s = value.pointer();
   foreach (int fd in s.channel) {
     Context connection = auto Context.open_isolated_named("connection");
-    Socket peer = auto Socket.adopt(fd);
-    peer.set_timeout(s.idle_ms);
-    try _connection(s, peer);
+    try {
+      Socket peer = auto Socket.adopt(fd);
+      peer.set_timeout(s.idle_ms);
+      _connection(s, peer);
+    }
     catch %(io-fail *): { }
   }
   return void;

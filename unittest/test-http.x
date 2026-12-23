@@ -3,7 +3,10 @@
 #include "test-support.x"
 #include "test.x"
 #include "test-macros.x"
+#include <poll.h>
+#include <sys/socket.h>
 #include <time.h>
+#include <unistd.h>
 
 static File _input(String text) {
   File file = tmpfile();
@@ -400,6 +403,44 @@ static void http_task_keep_alive_clients(void) {
   EXPECT_TRUE(same_thread);
 }
 
+/* A stream that is not a TCP socket fails adoption as a connection reset
+   before a worker takes it does. One more than the worker count reaches a
+   worker that has already failed once. */
+static void _survives_failed_adoption(Symbol mode) {
+  Router routes = Router.new();
+  routes.get("/", %!(HttpRequest req, HttpResponse res) => res.text("ok"));
+  Logger logger = Logger.new(<error>);
+  defer logger.free();
+  HttpServer server = HttpServer.new(
+    routes, mode: mode, workers: 2, host: "127.0.0.1", port: 0,
+    logger: logger);
+  defer server.close();
+  server.start();
+  for (int i = 0; i < 3; i++) {
+    int pair[2];
+    EXPECT_INT_EQ(socketpair(AF_UNIX, SOCK_STREAM, 0, pair), 0);
+    defer close(pair[0]);
+    server.channel.send(pair[1]);
+    struct pollfd wait = { .fd = pair[0], .events = POLLIN };
+    EXPECT_INT_EQ(poll(&wait, 1, 2000), 1);
+    char byte;
+    EXPECT_INT_EQ(read(pair[0], &byte, 1), 0);
+  }
+  Socket client = auto Socket.connect("127.0.0.1", server.port(), 1000);
+  client.set_timeout(2000);
+  client.output.puts("GET / HTTP/1.1\r\nHost: x\r\n\r\n");
+  client.output.flush();
+  int code = 0;
+  EXPECT_STR_EQ(_response(client, code), "ok");
+  EXPECT_INT_EQ(code, 200);
+}
+
+static void http_workers_survive_failed_adoption(void) {
+  $test.scoped();
+  _survives_failed_adoption(<threads>);
+  _survives_failed_adoption(<tasks>);
+}
+
 void http_suite(void) {
   $test.run(http_task_keep_alive_clients);
 
@@ -409,6 +450,7 @@ void http_suite(void) {
   $test.run(http_router_and_response);
   $test.run(http_route_captures_and_json_failure);
   $test.run(http_loopback);
+  $test.run(http_workers_survive_failed_adoption);
   $test.run(http_server_rejects_null_logger);
   $test.run(http_null_server_contract);
   $test.run(http_close_twice_is_harmless);
