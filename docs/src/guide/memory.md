@@ -368,8 +368,11 @@ destruction of the root scope at shutdown. A detached `Scope` left alive at
 shutdown appears in the leak report, and its finalizers do not run.
 
 `Scope.move` keeps the finalizer with the record. After a resize, the
-finalizer receives the resized pointer. The allocator reclaims the newest
-record first, so a finalizer can still read older records in the same scope.
+finalizer receives the resized pointer. A scope that closes destroys its child
+scopes first and then reclaims its own records, newest first. A finalizer can
+therefore still read older records allocated directly in the same scope. It
+cannot read storage in a child scope. A `Map` with 65,536 or more buckets keeps
+its hashes in a child scope, so do not use a large `Map` from a finalizer.
 
 Observe three rules inside a finalizer.
 
