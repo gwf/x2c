@@ -13,8 +13,11 @@
 
     Each conversion is proved: the compiler's AST for the output must equal
     the original's, apart from statement numbers and the blocks an indented
-    body adds around one statement or after a `case` label. A file that
-    fails is reported and left unchanged. `--check` reports without writing.
+    body adds around one statement or after a `case` label. The AST names a
+    macro definition without its body, so a macro's conversion is proved only
+    where the file uses it. A file that fails is reported and left unchanged,
+    and the remaining files still convert; the exit status is then 1.
+    `--check` reports without writing.
 */
 #include "datum-reader.x"
 #include <stdlib.h>
@@ -336,12 +339,14 @@ static String _convert(String path, String source, String *why) {
 
   /* The proof translates a copy beside the original, so its includes
      resolve the same way. */
+  List expected = _ast(path), actual = NULL;
   Path copy = Path.new(path).dirname().join(
     %".indent-convert-$(Path.new(path).basename())");
-  copy.write_text(output);
-  List expected = _ast(path), actual = NULL;
-  try actual = _ast(copy);
-  finally copy.remove_file();
+  try {
+    copy.write_text(output);
+    actual = _ast(copy);
+  }
+  finally if (copy.exists()) copy.remove_file();
   if (!expected || !actual || expected != actual) {
     *why = !expected ? "the original does not translate" :
            !actual ? "the output does not translate" :
@@ -349,6 +354,24 @@ static String _convert(String path, String source, String *why) {
     return NULL;
   }
   return output;
+}
+
+/* Converts or checks one file and returns whether it converts. */
+static int _convert_file(String arg, int check) {
+  Path path = Path.new(arg);
+  String source = path.read_text(), why = NULL;
+  if (source.contains("#pragma indent")) {
+    printf("%s: already indented\n", arg);
+    return 1;
+  }
+  String output = _convert(arg, source, &why);
+  if (!output) {
+    Stderr.printf("%s: %s\n", arg, why);
+    return 0;
+  }
+  if (!check) path.write_text(output);
+  printf("%s: %s\n", arg, check ? "converts" : "converted");
+  return 1;
 }
 
 x2c = Env.get("X2C");
@@ -364,19 +387,12 @@ foreach (String arg, args) {
     check = 1;
     continue;
   }
-  Path path = Path.new(arg);
-  String source = path.read_text(), why = NULL;
-  if (source.contains("#pragma indent")) {
-    printf("%s: already indented\n", arg);
-    continue;
+  try {
+    if (!_convert_file(arg, check)) failed = 1;
   }
-  String output = _convert(arg, source, &why);
-  if (!output) {
-    Stderr.printf("%s: %s\n", arg, why);
+  catch %(?cause *detail): {
+    Stderr.printf("%s: %s %s\n", arg, cause, detail.str());
     failed = 1;
-    continue;
   }
-  if (!check) path.write_text(output);
-  printf("%s: %s\n", arg, check ? "converts" : "converted");
 }
 return failed;
