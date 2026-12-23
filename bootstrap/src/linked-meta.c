@@ -22744,7 +22744,7 @@ __attribute__((noinline, cold)) static void __24673(void){
   __19777 = cons(__1021, __19776);
   __19778 = String_new("src/cli/cli.x");
   __19779 = String_var(__19778);
-  __19780 = String_new("d3ce6912");
+  __19780 = String_new("cc6d19da");
   __19781 = String_var(__19780);
   __19782 = String_new("cwd:./encoding.x");
   __19783 = String_var(__19782);
@@ -23928,7 +23928,7 @@ __attribute__((noinline, cold)) static void __24675(void){
   __20955 = List_var(__20954);
   __20956 = String_new("src/expressions/access.x");
   __20957 = String_var(__20956);
-  __20958 = String_new("3544de3e");
+  __20958 = String_new("4ba24bc2");
   __20959 = String_var(__20958);
   __20960 = cons(__20959, NULL);
   __20961 = cons(__20957, __20960);
@@ -25806,7 +25806,7 @@ __attribute__((noinline, cold)) static void __24679(void){
   __22821 = List_var(__22820);
   __22822 = String_new("src/protocol/lookup.x");
   __22823 = String_var(__22822);
-  __22824 = String_new("4f135063");
+  __22824 = String_new("0eb5ee09");
   __22825 = String_var(__22824);
   __22826 = cons(__22825, NULL);
   __22827 = cons(__22823, __22826);
@@ -25828,7 +25828,7 @@ __attribute__((noinline, cold)) static void __24679(void){
   __22843 = List_var(__22842);
   __22844 = String_new("src/protocol/resolution.x");
   __22845 = String_var(__22844);
-  __22846 = String_new("32759c01");
+  __22846 = String_new("54b6ef15");
   __22847 = String_var(__22846);
   __22848 = cons(__22847, NULL);
   __22849 = cons(__22845, __22848);

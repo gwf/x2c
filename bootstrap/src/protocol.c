@@ -232,6 +232,8 @@ static List f10_resolution____select(f10_resolution___MemberResolution * r, List
 
 static Type f10_resolution____find_member(f10_resolution___MemberResolution * r, String member, String * selected);
 
+static List _conforming_method(Compiler c, Type base, Type owner, String member);
+
 static Type f10_resolution____method_signature(Compiler c, Type owner, Type participant, String member, String * selected);
 
 static Type f10_resolution____relative_signature(Compiler c, List binding, Type signature, Type receiver);
@@ -301,7 +303,11 @@ static List f6_lookup____member_row(Compiler c, List protocols, Type participant
 
 static void f6_lookup____dump_row(const char * kind, int owned, Type base, Type participant, List rows);
 
-static List f6_lookup____resolve_member(Compiler c, Type participant, String member_name);
+static List f6_lookup____resolve_member(Compiler c, List ancestry, String member_name);
+
+static List f6_lookup____member_reference(Compiler c, List resolved);
+
+static List f6_lookup____nearer_method(Compiler c, List ancestry, String member, String selected);
 
 static List f6_lookup____generated_member(Compiler c, List ancestry, String member);
 
@@ -387,12 +393,12 @@ static int f8_adapters____starts_private_region(List node);
 static void f8_adapters____install_generated(Compiler c, Type participant, String member, Type signature);
 
 typedef struct __0{
-  const void * _682;
-  const void * _683;
+  const void * _695;
+  const void * _696;
 }
 __0;
 
-static void __1(void * _685);
+static void __1(void * _698);
 
 typedef struct __4{
   Var _0;
@@ -402,7 +408,7 @@ __4;
 
 static Var __2(Var parameter, Type owner, Type participant);
 
-static Var __3(Func _764, const FuncArg * _765);
+static Var __3(Func _787, const FuncArg * _788);
 
 typedef struct __7{
   Var _0;
@@ -412,15 +418,15 @@ __7;
 
 static Var __5(Var parameter, Map variables, Map bindings);
 
-static Var __6(Func _787, const FuncArg * _788);
+static Var __6(Func _810, const FuncArg * _811);
 
 typedef struct __8{
-  const void * _997;
-  const void * _998;
+  const void * _1020;
+  const void * _1021;
 }
 __8;
 
-static void __9(void * _1000);
+static void __9(void * _1023);
 
 typedef struct __12{
   Var _0;
@@ -429,9 +435,9 @@ __12;
 
 static Var __10(Type param, String binder);
 
-static Var __11(Func _1134, const FuncArg * _1135);
+static Var __11(Func _1157, const FuncArg * _1158);
 
-static String __13(volatile String * _1159, Symbol _1160, String _1158);
+static String __13(volatile String * _1182, Symbol _1183, String _1181);
 
 #include "exception.h"
 
@@ -804,7 +810,7 @@ __attribute__((noinline, cold)) static void __646(void){
   __368 = String_var(__367);
   __369 = List_var(NULL);
   __370 = Symbol_var(106239471489226);
-  __371 = int_var(2284);
+  __371 = int_var(2334);
   __372 = String_new("");
   __373 = String_var(__372);
   __374 = String_new("x2c.hole");
@@ -905,7 +911,7 @@ __attribute__((noinline, cold)) static void __646(void){
   __469 = cons(__461, __468);
   __470 = cons(__455, __469);
   __471 = List_var(__470);
-  __472 = int_var(2347);
+  __472 = int_var(2397);
   __473 = Symbol_var(1544849476362);
   __474 = List_var(__44);
   __475 = cons(__474, NULL);
@@ -999,7 +1005,7 @@ __attribute__((noinline, cold)) static void __647(void){
   __560 = cons(__461, NULL);
   __561 = cons(__455, __560);
   __562 = List_var(__561);
-  __563 = int_var(2354);
+  __563 = int_var(2404);
   __564 = Symbol_var(405758822009820);
   __565 = cons(__416, __409);
   __566 = cons(__376, __565);
@@ -1014,7 +1020,7 @@ __attribute__((noinline, cold)) static void __647(void){
   __575 = cons(__551, NULL);
   __576 = List_var(__575);
   __577 = cons(__576, NULL);
-  __578 = int_var(2433);
+  __578 = int_var(2483);
   __579 = String_new("discard-helper ");
   __580 = String_new("x2c_initialize_protocols");
   __581 = cons(__287, __38);
@@ -1089,11 +1095,11 @@ static Type List_type(List);
 List Compiler_publish_protocol_node(Compiler c, List node, Token participant_token, Token representation_token){
   if(! __648) __649();
   {
-    List _548 = node;
+    List _561 = node;
     switch(0){
-      default:{List _549, _550; Var _551; if(_548 && Var_equal(_548 -> car, __25 -> car) &&(_549 = _548 ->cdr) &&(_551 = _549 ->car, 1) && Var_is(_549 -> car, 806120) && !(_550 = _549 ->cdr)){{
+      default:{List _562, _563; Var _564; if(_561 && Var_equal(_561 -> car, __25 -> car) &&(_562 = _561 ->cdr) &&(_564 = _562 ->car, 1) && Var_is(_562 -> car, 806120) && !(_563 = _562 ->cdr)){{
         Var adoption;
-        adoption = _551;
+        adoption = _564;
         {
           Var _0 = adoption;
           {
@@ -1109,8 +1115,8 @@ List Compiler_publish_protocol_node(Compiler c, List node, Token participant_tok
         }
 
       }
-      break;}}{List _549, _550, _552, _553, _554, _555, _556, _557, _558, _559, _560, _561; Var _551, _562, _563; if(_548 && _548 ->car.u64 == 9224499075977518040ULL &&(_549 = _548 ->cdr) &&(_551 = _549 ->car, 1) &&((Var_is(_549 -> car, 806120) &&(_550 = Var_list_payload(_549 -> car), 1)) && _550 && Var_equal(_550 -> car, Var_list_payload(Var_list_payload(__68 -> cdr -> car) -> cdr -> cdr -> car) -> car) &&(_552 = _550 ->cdr) &&(_562 = _552 ->car, 1) && Var_is(_552 -> car, 806120) &&(_553 = _552 ->cdr) && Var_is(_553 -> car, 1318210446) &&(_554 = _553 ->cdr) &&(Var_is(_554 -> car, 806120) &&(_555 = Var_list_payload(_554 -> car), 1)) && _555 && _555 ->car.u64 == 9224611425050272072ULL &&(_556 = _554 ->cdr) &&(Var_is(_556 -> car, 806120) &&(_557 = Var_list_payload(_556 -> car), 1)) && _557 && _557 ->car.u64 == 9224497965041855654ULL && !(_558 = _556 ->cdr)) &&(_559 = _549 ->cdr) && _559 ->car.u64 == 9224498333252481112ULL &&(_560 = _559 ->cdr) &&(_563 = _560 ->car, 1) && Var_is(_560 -> car, 806120) && !(_561 = _560 ->cdr)){{
-        Var record;  record = _551;  Var base;  base = _562;  Var location;  location = _563; {
+      break;}}{List _562, _563, _565, _566, _567, _568, _569, _570, _571, _572, _573, _574; Var _564, _575, _576; if(_561 && _561 ->car.u64 == 9224499075977518040ULL &&(_562 = _561 ->cdr) &&(_564 = _562 ->car, 1) &&((Var_is(_562 -> car, 806120) &&(_563 = Var_list_payload(_562 -> car), 1)) && _563 && Var_equal(_563 -> car, Var_list_payload(Var_list_payload(__68 -> cdr -> car) -> cdr -> cdr -> car) -> car) &&(_565 = _563 ->cdr) &&(_575 = _565 ->car, 1) && Var_is(_565 -> car, 806120) &&(_566 = _565 ->cdr) && Var_is(_566 -> car, 1318210446) &&(_567 = _566 ->cdr) &&(Var_is(_567 -> car, 806120) &&(_568 = Var_list_payload(_567 -> car), 1)) && _568 && _568 ->car.u64 == 9224611425050272072ULL &&(_569 = _567 ->cdr) &&(Var_is(_569 -> car, 806120) &&(_570 = Var_list_payload(_569 -> car), 1)) && _570 && _570 ->car.u64 == 9224497965041855654ULL && !(_571 = _569 ->cdr)) &&(_572 = _562 ->cdr) && _572 ->car.u64 == 9224498333252481112ULL &&(_573 = _572 ->cdr) &&(_576 = _573 ->car, 1) && Var_is(_573 -> car, 806120) && !(_574 = _573 ->cdr)){{
+        Var record;  record = _564;  Var base;  base = _575;  Var location;  location = _576; {
           Var _1 = base;  Var _2 = location; {
             List base = Var_list_payload(_1);  List location = Var_list_payload(_2);  return _publish_record(c, Var_list_payload(record), List_type(base), location);
           }
@@ -1129,7 +1135,7 @@ String Compiler_package_source_name(Compiler, String);
 String Compiler_reverse_converter_spelling(Compiler c, String base_name, String infix, String participant){
   if(! __648) __649();  String bare = Compiler_package_source_name(c, participant);  String prefix = String_getslice(participant, (-2147483647 - 1), x2c_slice_bound(String_len(participant) - String_len(bare)), 1);
   return({
-    Var _564 = String_var(prefix);  Var _565 = String_var(base_name);  Var _566 = String_var(infix);  Var _567 = String_var(String_lower(bare));  String_join(NULL, cons(_564, cons(_565, cons(String_var(__69), cons(_566, cons(_567, NULL))))));
+    Var _577 = String_var(prefix);  Var _578 = String_var(base_name);  Var _579 = String_var(infix);  Var _580 = String_var(String_lower(bare));  String_join(NULL, cons(_577, cons(_578, cons(String_var(__69), cons(_579, cons(_580, NULL))))));
   }
   );
 }
@@ -1154,18 +1160,18 @@ void Compiler_rebuild_protocols(Compiler c, Map symbols){
       {
         if(! Var_is_row(value, 9, 7, 4)) continue;
         {
-          Var _577 = value;
-          int _569 = ! Var_is(_577, 806120);
-          List _568 = Var_list_payload(_577);
-          switch(_568 ? _568 -> car.u64 : 0){
-            case 9224499075977518040ULL : if(! _569){List _570, _571, _572, _573, _574, _575; Var _551, _562, _563, _576; if(_568 && _568 ->car.u64 == 9224499075977518040ULL &&(_570 = _568 ->cdr) &&(_551 = _570 ->car, 1) &&((Var_is(_570 -> car, 806120) &&(_571 = Var_list_payload(_570 -> car), 1)) && _571 && Var_equal(_571 -> car, Var_list_payload(Var_list_payload(__81 -> cdr -> car) -> cdr -> cdr -> car) -> car) &&(_572 = _571 ->cdr) &&(_562 = _572 ->car, 1)) &&(_573 = _570 ->cdr) &&(_563 = _573 ->car, 1) &&(_574 = _573 ->cdr) &&(_576 = _574 ->car, 1) && !(_575 = _574 ->cdr)){{
-              Var record;  record = _551;  Var base;  base = _562;  Var storage;  storage = _563;  Var location;  location = _576; {
+          Var _590 = value;
+          int _582 = ! Var_is(_590, 806120);
+          List _581 = Var_list_payload(_590);
+          switch(_581 ? _581 -> car.u64 : 0){
+            case 9224499075977518040ULL : if(! _582){List _583, _584, _585, _586, _587, _588; Var _564, _575, _576, _589; if(_581 && _581 ->car.u64 == 9224499075977518040ULL &&(_583 = _581 ->cdr) &&(_564 = _583 ->car, 1) &&((Var_is(_583 -> car, 806120) &&(_584 = Var_list_payload(_583 -> car), 1)) && _584 && Var_equal(_584 -> car, Var_list_payload(Var_list_payload(__81 -> cdr -> car) -> cdr -> cdr -> car) -> car) &&(_585 = _584 ->cdr) &&(_575 = _585 ->car, 1)) &&(_586 = _583 ->cdr) &&(_576 = _586 ->car, 1) &&(_587 = _586 ->cdr) &&(_589 = _587 ->car, 1) && !(_588 = _587 ->cdr)){{
+              Var record;  record = _564;  Var base;  base = _575;  Var storage;  storage = _576;  Var location;  location = _589; {
                 f8_registry____install_occurrence(c, Var_type(base), Var_list_payload(record), Var_symbol(storage), Var_list_payload(location));
               }
 
             }
-            break;}} case 9224497936764009512ULL : if(! _569){if(_568 && _568 ->car.u64 == 9224497936764009512ULL){f8_registry____install_stored(c, Var_list_payload(value));  break;}} default: if(! _569){List _570, _571; Var _551, _562; if(_568 && Var_equal(_568 -> car, __86 -> car) &&(_570 = _568 ->cdr) &&(_551 = _570 ->car, 1) &&(_571 = _570 ->cdr) &&(_562 = _571 ->car, 1)){{
-              Var base;  base = _551;  Var participant;  participant = _562;  Map_setindex(c -> protocol_helpers, List_var(cons(String_var(__87), cons(base, cons(participant, NULL)))), value);
+            break;}} case 9224497936764009512ULL : if(! _582){if(_581 && _581 ->car.u64 == 9224497936764009512ULL){f8_registry____install_stored(c, Var_list_payload(value));  break;}} default: if(! _582){List _583, _584; Var _564, _575; if(_581 && Var_equal(_581 -> car, __86 -> car) &&(_583 = _581 ->cdr) &&(_564 = _583 ->car, 1) &&(_584 = _583 ->cdr) &&(_575 = _584 ->car, 1)){{
+              Var base;  base = _564;  Var participant;  participant = _575;  Map_setindex(c -> protocol_helpers, List_var(cons(String_var(__87), cons(base, cons(participant, NULL)))), value);
             }
             break;}}
           }
@@ -1183,12 +1189,12 @@ void Compiler_rebuild_protocols(Compiler c, Map symbols){
 void Compiler_report_error(Compiler, Symbol, String, Token, List);
 static List f8_registry____publish_adoption(Compiler c, List node, Token participant_token, Token modifier_token){
   {
-    List _578 = node;  Var _581[4];  MatchCaptureBuffer _580 ={
-      .values = _581, .capacity = 4
+    List _591 = node;  Var _594[4];  MatchCaptureBuffer _593 ={
+      .values = _594, .capacity = 4
     }
-    ;  switch(_578 ? _578 -> car.u64 : 0){
-      case 9224497936764009512ULL :{static MatchCaptureSite _582; if(x2c_match_site_try_capture(& _582, _578, List_var(__103), & _580)){Var _551 =(_581[0]); Var _562 =(_581[1]); List _563 =(Var_list_payload(_581[2])); Var _576 =(_581[3]); {
-        Var base;  base = _551;  Var participant;  participant = _562;  List modifier;  modifier = _563;  Var location;  location = _576; {
+    ;  switch(_591 ? _591 -> car.u64 : 0){
+      case 9224497936764009512ULL :{static MatchCaptureSite _595; if(x2c_match_site_try_capture(& _595, _591, List_var(__103), & _593)){Var _564 =(_594[0]); Var _575 =(_594[1]); List _576 =(Var_list_payload(_594[2])); Var _589 =(_594[3]); {
+        Var base;  base = _564;  Var participant;  participant = _575;  List modifier;  modifier = _576;  Var location;  location = _589; {
           Var _10 = base;  Var _11 = participant;  Var _12 = location; {
             List base = Var_list_payload(_10);  List participant = Var_list_payload(_11);  List location = Var_list_payload(_12);  if(! List_truth(modifier) ||(base == __106 && ! List_truth(List_cdr(modifier)) && Var_is_row(List_car(modifier), 9, 7, 4))){
               {
@@ -1217,7 +1223,7 @@ static List _publish_record(Compiler c, List record, Type base, List location){
 }
 
 static void f8_registry____retain_meta_protocol(Compiler c, List adoption){
-  Type base, participant;  List _583 = List_cdr(adoption);  base = Var_type(List_getindex(_583, 0));  participant = Var_type(List_getindex(_583, 1));  f8_registry____retain_source_node(c, cons(__14, cons(List_var(base), cons(List_var(participant), NULL))), _adoption_storage(adoption), cons(__14, _adoption_location(adoption)));
+  Type base, participant;  List _596 = List_cdr(adoption);  base = Var_type(List_getindex(_596, 0));  participant = Var_type(List_getindex(_596, 1));  f8_registry____retain_source_node(c, cons(__14, cons(List_var(base), cons(List_var(participant), NULL))), _adoption_storage(adoption), cons(__14, _adoption_location(adoption)));
 }
 
 static Symbol _adoption_storage(List adoption){
@@ -1253,10 +1259,10 @@ List Sym_get(Sym, List);
 int Type_is_typedef(Type);
 static List f8_registry____publish(f8_registry___AdoptionDraft * a){
   Compiler c =(* a).c;  if(List_truth((* a).tag_expression))(* a).tag_expression = f8_registry____tag_syntax((* a).tag_expression);  String spelling = Var_str(List_car(Type_list((* a).participant)));  List declared = Sym_get(c -> sym, cons(String_var(spelling), NULL));  if((! List_truth(declared) || ! Type_is_typedef(List_type(declared))) && ! c -> shallow) Compiler_report_error(c, 1139215899608, String_join(NULL, cons(String_var(__111), cons(String_var(spelling), cons(String_var(__112), NULL)))), (* a).participant_token, NULL); (* a).tag = f8_registry____check_modifiers(&((* a))); (* a).storage = f8_registry____published_storage(&((* a)), spelling);  f8_registry____check_previous(&((* a)));  f8_registry____install(&((* a)));  List pair =({
-    Var _584 = List_var((* a).base);  Var _585 = List_var((* a).participant);  cons(_584, cons(_585, NULL));
+    Var _597 = List_var((* a).base);  Var _598 = List_var((* a).participant);  cons(_597, cons(_598, NULL));
   }
   );  int resolved = Map_contains(c -> conforms, List_var(pair));  Map_del(c -> conforms, List_var(pair));  c -> proto_cache = Map_new();  if(! c -> shallow) _resolve_adoption(c, (* a).base, (* a).participant, resolved ? NULL :(* a).location);  List published = f8_registry____node(&((* a)));  f8_registry____retain_source_node(c, published, (* a).storage, ({
-    Var _586 = List_var((* a).base);  List _587 =(* a).location;  cons(__88, cons(_586, _587));
+    Var _599 = List_var((* a).base);  List _600 =(* a).location;  cons(__88, cons(_599, _600));
   }
   ));  return published;
 }
@@ -1270,9 +1276,9 @@ static void f8_registry____retain_source_node(Compiler c, List node, Symbol stor
 
 static List f8_registry____tag_syntax(List expression){
   {
-    List _588 = expression;  switch(_588 ? _588 -> car.u64 : 0){
-      case 9224497936761658502ULL :{List _589, _590, _591; Var _551; if(_588 && _588 ->car.u64 == 9224497936761658502ULL &&(_589 = _588 ->cdr) &&(_590 = _589 ->cdr) &&(_551 = _590 ->car, 1) && Var_is(_590 -> car, 806120) && !(_591 = _590 ->cdr)){{
-        Var syntax;  syntax = _551; {
+    List _601 = expression;  switch(_601 ? _601 -> car.u64 : 0){
+      case 9224497936761658502ULL :{List _602, _603, _604; Var _564; if(_601 && _601 ->car.u64 == 9224497936761658502ULL &&(_602 = _601 ->cdr) &&(_603 = _602 ->cdr) &&(_564 = _603 ->car, 1) && Var_is(_603 -> car, 806120) && !(_604 = _603 ->cdr)){{
+        Var syntax;  syntax = _564; {
           Var _15 = syntax; {
             List syntax = Var_list_payload(_15);  return f8_registry____tag_syntax(syntax);
           }
@@ -1280,8 +1286,8 @@ static List f8_registry____tag_syntax(List expression){
         }
 
       }
-      break;}} case 9224497936761996324ULL :{List _589, _590, _591, _592, _593; Var _551; if(_588 && _588 ->car.u64 == 9224497936761996324ULL &&(_589 = _588 ->cdr) &&(Var_is(_589 -> car, 806120) &&(_590 = Var_list_payload(_589 -> car), 1)) && _590 && _590 ->car.u64 == 9225415175344342052ULL && !(_591 = _590 ->cdr) &&(_592 = _589 ->cdr) &&(_551 = _592 ->car, 1) && Var_is(_592 -> car, 806120) && !(_593 = _592 ->cdr)){{
-        Var syntax;  syntax = _551; {
+      break;}} case 9224497936761996324ULL :{List _602, _603, _604, _605, _606; Var _564; if(_601 && _601 ->car.u64 == 9224497936761996324ULL &&(_602 = _601 ->cdr) &&(Var_is(_602 -> car, 806120) &&(_603 = Var_list_payload(_602 -> car), 1)) && _603 && _603 ->car.u64 == 9225415175344342052ULL && !(_604 = _603 ->cdr) &&(_605 = _602 ->cdr) &&(_564 = _605 ->car, 1) && Var_is(_605 -> car, 806120) && !(_606 = _605 ->cdr)){{
+        Var syntax;  syntax = _564; {
           Var _16 = syntax; {
             List syntax = Var_list_payload(_16);  return f8_registry____tag_syntax(syntax);
           }
@@ -1312,9 +1318,9 @@ static void f8_registry____report_modifier(f8_registry___AdoptionDraft * a, Stri
 
 static Symbol _tag_value(List expression){
   {
-    List _594 = expression;  switch(_594 ? _594 -> car.u64 : 0){
-      case 9224497936761996324ULL :{List _595, _596, _597, _598, _599, _600, _601, _602, _603, _604, _605, _606; Var _551; if(_594 && _594 ->car.u64 == 9224497936761996324ULL &&(_595 = _594 ->cdr) &&(Var_is(_595 -> car, 806120) &&(_596 = Var_list_payload(_595 -> car), 1)) && _596 && Var_equal(_596 -> car, Var_list_payload(__131 -> cdr -> car) -> car) && !(_597 = _596 ->cdr) &&(_598 = _595 ->cdr) &&(Var_is(_598 -> car, 806120) &&(_599 = Var_list_payload(_598 -> car), 1)) && _599 && _599 ->car.u64 == 9224497963177709656ULL &&(_600 = _599 ->cdr) &&(Var_is(_600 -> car, 806120) &&(_601 = Var_list_payload(_600 -> car), 1)) && _601 && Var_equal(_601 -> car, Var_list_payload(Var_list_payload(__131 -> cdr -> cdr -> car) -> cdr -> car) -> car) && !(_602 = _601 ->cdr) &&(_603 = _600 ->cdr) &&(_604 = _603 ->cdr) &&(_551 = _604 ->car, 1) && !(_605 = _604 ->cdr) && !(_606 = _598 ->cdr)){{
-        Var tag;  tag = _551;  if(Var_is(tag, 1328354264)) return Var_symbol(tag);
+    List _607 = expression;  switch(_607 ? _607 -> car.u64 : 0){
+      case 9224497936761996324ULL :{List _608, _609, _610, _611, _612, _613, _614, _615, _616, _617, _618, _619; Var _564; if(_607 && _607 ->car.u64 == 9224497936761996324ULL &&(_608 = _607 ->cdr) &&(Var_is(_608 -> car, 806120) &&(_609 = Var_list_payload(_608 -> car), 1)) && _609 && Var_equal(_609 -> car, Var_list_payload(__131 -> cdr -> car) -> car) && !(_610 = _609 ->cdr) &&(_611 = _608 ->cdr) &&(Var_is(_611 -> car, 806120) &&(_612 = Var_list_payload(_611 -> car), 1)) && _612 && _612 ->car.u64 == 9224497963177709656ULL &&(_613 = _612 ->cdr) &&(Var_is(_613 -> car, 806120) &&(_614 = Var_list_payload(_613 -> car), 1)) && _614 && Var_equal(_614 -> car, Var_list_payload(Var_list_payload(__131 -> cdr -> cdr -> car) -> cdr -> car) -> car) && !(_615 = _614 ->cdr) &&(_616 = _613 ->cdr) &&(_617 = _616 ->cdr) &&(_564 = _617 ->car, 1) && !(_618 = _617 ->cdr) && !(_619 = _611 ->cdr)){{
+        Var tag;  tag = _564;  if(Var_is(tag, 1328354264)) return Var_symbol(tag);
       }
       break;}} default: break;
     }
@@ -1338,7 +1344,7 @@ static String _base_name(Type base){
 
 static String _member_spelling(Type participant, String member){
   return({
-    Var _607 = String_var(Var_str(List_car(Type_list(participant))));  String_join(NULL, cons(_607, cons(String_var(__69), cons(String_var(member), NULL))));
+    Var _620 = String_var(Var_str(List_car(Type_list(participant))));  String_join(NULL, cons(_620, cons(String_var(__69), cons(String_var(member), NULL))));
   }
   );
 }
@@ -1363,7 +1369,7 @@ static int _is_private(Compiler c, String name){
 
 static void f8_registry____check_previous(f8_registry___AdoptionDraft * a){
   Compiler c =(* a).c;  if(c -> shallow) return;  String path = _canonical_file(c, (* a).location);  List key =({
-    Var _608 = List_var((* a).base);  Var _609 = List_var((* a).participant);  cons(String_var(__134), cons(_608, cons(_609, cons(String_var(path), NULL))));
+    Var _621 = List_var((* a).base);  Var _622 = List_var((* a).participant);  cons(String_var(__134), cons(_621, cons(_622, cons(String_var(path), NULL))));
   }
   );  Var previous;  if(! Map_try_get(c -> protocol_helpers, List_var(key), &(previous))){
     Map_setindex(c -> protocol_helpers, List_var(key), List_var(f8_registry____node(&((* a)))));  return;
@@ -1376,9 +1382,9 @@ static void f8_registry____check_previous(f8_registry___AdoptionDraft * a){
 
 static Type _adoption_representation(List adoption){
   {
-    List _610 = adoption;  switch(_610 ? _610 -> car.u64 : 0){
-      case 9224497936764009512ULL :{List _611, _612, _613, _614, _615, _616, _617, _618, _619; if(_610 && _610 ->car.u64 == 9224497936764009512ULL &&(_611 = _610 ->cdr) &&(_612 = _611 ->cdr) &&(_613 = _612 ->cdr) &&(_614 = _613 ->cdr) &&(Var_is(_614 -> car, 806120) &&(_615 = Var_list_payload(_614 -> car), 1)) && _615 && _615 ->car.u64 == 9224497936761659470ULL &&(_616 = _615 ->cdr) && Var_is(_616 -> car, 806120) && !(_617 = _616 ->cdr) &&(_618 = _614 ->cdr) && !(_619 = _618 ->cdr)){return NULL;  break;}}{List _611, _612, _613, _614, _615, _616; Var _551; if(_610 && _610 ->car.u64 == 9224497936764009512ULL &&(_611 = _610 ->cdr) &&(_612 = _611 ->cdr) &&(_613 = _612 ->cdr) &&(_614 = _613 ->cdr) &&(_551 = _614 ->car, 1) &&(_615 = _614 ->cdr) && !(_616 = _615 ->cdr)){{
-        Var representation;  representation = _551;  return Var_type(representation);
+    List _623 = adoption;  switch(_623 ? _623 -> car.u64 : 0){
+      case 9224497936764009512ULL :{List _624, _625, _626, _627, _628, _629, _630, _631, _632; if(_623 && _623 ->car.u64 == 9224497936764009512ULL &&(_624 = _623 ->cdr) &&(_625 = _624 ->cdr) &&(_626 = _625 ->cdr) &&(_627 = _626 ->cdr) &&(Var_is(_627 -> car, 806120) &&(_628 = Var_list_payload(_627 -> car), 1)) && _628 && _628 ->car.u64 == 9224497936761659470ULL &&(_629 = _628 ->cdr) && Var_is(_629 -> car, 806120) && !(_630 = _629 ->cdr) &&(_631 = _627 ->cdr) && !(_632 = _631 ->cdr)){return NULL;  break;}}{List _624, _625, _626, _627, _628, _629; Var _564; if(_623 && _623 ->car.u64 == 9224497936764009512ULL &&(_624 = _623 ->cdr) &&(_625 = _624 ->cdr) &&(_626 = _625 ->cdr) &&(_627 = _626 ->cdr) &&(_564 = _627 ->car, 1) &&(_628 = _627 ->cdr) && !(_629 = _628 ->cdr)){{
+        Var representation;  representation = _564;  return Var_type(representation);
       }
       break;}} default: break;
     }
@@ -1389,9 +1395,9 @@ static Type _adoption_representation(List adoption){
 
 static List _adoption_tag(List adoption){
   {
-    List _620 = adoption;  switch(_620 ? _620 -> car.u64 : 0){
-      case 9224497936764009512ULL :{List _621, _622, _623, _624, _625, _626, _627, _628, _629; Var _551; if(_620 && _620 ->car.u64 == 9224497936764009512ULL &&(_621 = _620 ->cdr) &&(_622 = _621 ->cdr) &&(_623 = _622 ->cdr) &&(_624 = _623 ->cdr) &&(Var_is(_624 -> car, 806120) &&(_625 = Var_list_payload(_624 -> car), 1)) && _625 && _625 ->car.u64 == 9224497936761659470ULL &&(_626 = _625 ->cdr) &&(_551 = _626 ->car, 1) && Var_is(_626 -> car, 806120) && !(_627 = _626 ->cdr) &&(_628 = _624 ->cdr) && !(_629 = _628 ->cdr)){{
-        Var tag;  tag = _551; {
+    List _633 = adoption;  switch(_633 ? _633 -> car.u64 : 0){
+      case 9224497936764009512ULL :{List _634, _635, _636, _637, _638, _639, _640, _641, _642; Var _564; if(_633 && _633 ->car.u64 == 9224497936764009512ULL &&(_634 = _633 ->cdr) &&(_635 = _634 ->cdr) &&(_636 = _635 ->cdr) &&(_637 = _636 ->cdr) &&(Var_is(_637 -> car, 806120) &&(_638 = Var_list_payload(_637 -> car), 1)) && _638 && _638 ->car.u64 == 9224497936761659470ULL &&(_639 = _638 ->cdr) &&(_564 = _639 ->car, 1) && Var_is(_639 -> car, 806120) && !(_640 = _639 ->cdr) &&(_641 = _637 ->cdr) && !(_642 = _641 ->cdr)){{
+        Var tag;  tag = _564; {
           Var _26 = tag; {
             List tag = Var_list_payload(_26);  return tag;
           }
@@ -1409,10 +1415,10 @@ static List _adoption_tag(List adoption){
 void Type_register_var_adoption(Type, Type, Symbol);
 static void f8_registry____install(f8_registry___AdoptionDraft * a){
   Compiler c =(* a).c;  String path = _canonical_file(c, (* a).location);  if((* a).storage == 1317118534 && ! String_equal(path, _path(c))) return;  Type_register_var_adoption((* a).participant, (* a).representation, (* a).tag);  List key =(* a).storage == 1317118534 ?({
-    Var _630 = List_var((* a).base);  Var _631 = List_var((* a).participant);  cons(_630, cons(_631, cons(String_var(path), NULL)));
+    Var _643 = List_var((* a).base);  Var _644 = List_var((* a).participant);  cons(_643, cons(_644, cons(String_var(path), NULL)));
   }
   ) :({
-    Var _632 = List_var((* a).base);  Var _633 = List_var((* a).participant);  cons(_632, cons(_633, NULL));
+    Var _645 = List_var((* a).base);  Var _646 = List_var((* a).participant);  cons(_645, cons(_646, NULL));
   }
   );  List row = f8_registry____node(&((* a)));  Var stored;  if(! Map_try_get(c -> adoptions, List_var(key), &(stored))){
     Map_setindex(c -> adoptions, List_var(key), List_var(row));  return;
@@ -1451,8 +1457,8 @@ static int f8_registry____module_member(Compiler c, String file){
   if(Array_truth(c -> line_markers)){
     List row;  Array _36 = c -> line_markers;  int _37 = 0;  Var _38;  while(Array_try_next(_36, &(_37), &(_38))){
       row = Var_list_payload(_38); {
-        List _634 = row; {List _635, _636, _637, _638, _639, _640, _641; Var _551; if(_634 &&(_635 = _634 ->cdr) &&(_636 = _635 ->cdr) &&(_551 = _636 ->car, 1) && Var_is(_636 -> car, 1318210446) &&(_637 = _636 ->cdr) &&(_638 = _637 ->cdr) &&(_639 = _638 ->cdr) &&(_640 = _639 ->cdr) && !(_641 = _640 ->cdr)){
-          Var member;  member = _551;  Var _32 = member; {
+        List _647 = row; {List _648, _649, _650, _651, _652, _653, _654; Var _564; if(_647 &&(_648 = _647 ->cdr) &&(_649 = _648 ->cdr) &&(_564 = _649 ->car, 1) && Var_is(_649 -> car, 1318210446) &&(_650 = _649 ->cdr) &&(_651 = _650 ->cdr) &&(_652 = _651 ->cdr) &&(_653 = _652 ->cdr) && !(_654 = _653 ->cdr)){
+          Var member;  member = _564;  Var _32 = member; {
             String member = Var_as_string(_32);  if(String_equal(f8_registry____normalize_file(c, member), file)) return 1;
           }
 
@@ -1475,7 +1481,7 @@ static String f8_registry____normalize_file(Compiler c, String file){
 
 static String _location_string(List location){
   String file = f8_registry____location_file(location);  Var line = List_truth(location) ? List_assoc(location, Symbol_var(805770)) :((void) 0, Void);  Var column = List_truth(location) ? List_assoc(location, Symbol_var(233614172)) :((void) 0, Void);  return({
-    Var _642 = String_var(file);  Var _643 = String_var(long_str(Var_is_integer(line) ? Var_integer(line) : 1));  Var _644 = String_var(long_str(Var_is_integer(column) ? Var_integer(column) : 1));  String_join(NULL, cons(_642, cons(String_var(__139), cons(_643, cons(String_var(__139), cons(_644, NULL))))));
+    Var _655 = String_var(file);  Var _656 = String_var(long_str(Var_is_integer(line) ? Var_integer(line) : 1));  Var _657 = String_var(long_str(Var_is_integer(column) ? Var_integer(column) : 1));  String_join(NULL, cons(_655, cons(String_var(__139), cons(_656, cons(String_var(__139), cons(_657, NULL))))));
   }
   );
 }
@@ -1487,7 +1493,7 @@ static String f8_registry____location_file(List location){
 
 static String _adoption_spelling(Type base, Type participant){
   return({
-    Var _645 = String_var(_type_spelling(base));  Var _646 = String_var(_type_spelling(participant));  String_join(NULL, cons(_645, cons(String_var(__141), cons(_646, cons(String_var(__142), NULL)))));
+    Var _658 = String_var(_type_spelling(base));  Var _659 = String_var(_type_spelling(participant));  String_join(NULL, cons(_658, cons(String_var(__141), cons(_659, cons(String_var(__142), NULL)))));
   }
   );
 }
@@ -1503,7 +1509,7 @@ static List f8_registry____node(f8_registry___AdoptionDraft * a){
 static List _adoption_node(Type base, Type participant, Symbol storage, Type representation, List tag, List location){
   if(List_truth(Type_list(representation))) return cons(__88, cons(List_var(base), cons(List_var(participant), cons(Symbol_var(storage), cons(List_var(representation), cons(List_var(location), NULL))))));
   if(List_truth(tag)) return({
-    Var _647 = List_var(base);  Var _648 = List_var(participant);  Var _649 = Symbol_var(storage);  Var _650 = List_var(cons(__143, cons(List_var(tag), NULL)));  cons(__88, cons(_647, cons(_648, cons(_649, cons(_650, cons(List_var(location), NULL))))));
+    Var _660 = List_var(base);  Var _661 = List_var(participant);  Var _662 = Symbol_var(storage);  Var _663 = List_var(cons(__143, cons(List_var(tag), NULL)));  cons(__88, cons(_660, cons(_661, cons(_662, cons(_663, cons(List_var(location), NULL))))));
   }
   );
   return cons(__88, cons(List_var(base), cons(List_var(participant), cons(Symbol_var(storage), cons(List_var(location), NULL)))));
@@ -1511,17 +1517,17 @@ static List _adoption_node(Type base, Type participant, Symbol storage, Type rep
 
 static void f8_registry____install_stored(Compiler c, List value){
   {
-    List _651 = value;
-    switch(_651 ? _651 -> car.u64 : 0){
-      case 9224497936764009512ULL :{List _652, _653, _654, _655, _656; Var _551, _562, _563, _576; if(_651 && _651 ->car.u64 == 9224497936764009512ULL &&(_652 = _651 ->cdr) &&(_551 = _652 ->car, 1) &&(_653 = _652 ->cdr) &&(_562 = _653 ->car, 1) &&(_654 = _653 ->cdr) &&(_563 = _654 ->car, 1) &&(_655 = _654 ->cdr) &&(_576 = _655 ->car, 1) && !(_656 = _655 ->cdr)){{
+    List _664 = value;
+    switch(_664 ? _664 -> car.u64 : 0){
+      case 9224497936764009512ULL :{List _665, _666, _667, _668, _669; Var _564, _575, _576, _589; if(_664 && _664 ->car.u64 == 9224497936764009512ULL &&(_665 = _664 ->cdr) &&(_564 = _665 ->car, 1) &&(_666 = _665 ->cdr) &&(_575 = _666 ->car, 1) &&(_667 = _666 ->cdr) &&(_576 = _667 ->car, 1) &&(_668 = _667 ->cdr) &&(_589 = _668 ->car, 1) && !(_669 = _668 ->cdr)){{
         Var base;
-        base = _551;
+        base = _564;
         Var participant;
-        participant = _562;
+        participant = _575;
         Var storage;
-        storage = _563;
+        storage = _576;
         Var location;
-        location = _576;
+        location = _589;
         {
           f8_registry___AdoptionDraft draft ={
             .c = c, .base = Var_type(base), .participant = Var_type(participant), .storage = Var_symbol(storage), .location = Var_list_payload(location)
@@ -1532,8 +1538,8 @@ static void f8_registry____install_stored(Compiler c, List value){
 
       }
       break;
-      }}{List _652, _653, _654, _655, _656, _657, _658, _659, _660, _661, _662, _663, _664, _665, _666, _667, _668, _669, _670, _671, _672, _673; Var _551, _562, _563, _576, _674, _675; if(_651 && _651 ->car.u64 == 9224497936764009512ULL &&(_652 = _651 ->cdr) &&(_551 = _652 ->car, 1) &&(_653 = _652 ->cdr) &&(_562 = _653 ->car, 1) &&(_654 = _653 ->cdr) &&(_563 = _654 ->car, 1) &&(_655 = _654 ->cdr) &&(Var_is(_655 -> car, 806120) &&(_656 = Var_list_payload(_655 -> car), 1)) && _656 && _656 ->car.u64 == 9224497936761659470ULL &&(_657 = _656 ->cdr) &&(_576 = _657 ->car, 1) &&((Var_is(_657 -> car, 806120) &&(_658 = Var_list_payload(_657 -> car), 1)) && _658 && _658 ->car.u64 == 9224497936761996324ULL &&(_659 = _658 ->cdr) &&(Var_is(_659 -> car, 806120) &&(_660 = Var_list_payload(_659 -> car), 1)) && _660 && Var_equal(_660 -> car, Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(__166 -> cdr -> cdr -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> car) && !(_661 = _660 ->cdr) &&(_662 = _659 ->cdr) &&(Var_is(_662 -> car, 806120) &&(_663 = Var_list_payload(_662 -> car), 1)) && _663 && _663 ->car.u64 == 9224497963177709656ULL &&(_664 = _663 ->cdr) &&(Var_is(_664 -> car, 806120) &&(_665 = Var_list_payload(_664 -> car), 1)) && _665 && Var_equal(_665 -> car, Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(__166 -> cdr -> cdr -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> car) && !(_666 = _665 ->cdr) &&(_667 = _664 ->cdr) &&(_668 = _667 ->cdr) &&(_674 = _668 ->car, 1) && !(_669 = _668 ->cdr) && !(_670 = _662 ->cdr)) && !(_671 = _657 ->cdr) &&(_672 = _655 ->cdr) &&(_675 = _672 ->car, 1) && !(_673 = _672 ->cdr)){
-        Var base;  base = _551;  Var participant;  participant = _562;  Var storage;  storage = _563;  Var tag_expression;  tag_expression = _576;  Var candidate;  candidate = _674;  Var location;  location = _675;  if(Var_is(candidate, 1328354264)){
+      }}{List _665, _666, _667, _668, _669, _670, _671, _672, _673, _674, _675, _676, _677, _678, _679, _680, _681, _682, _683, _684, _685, _686; Var _564, _575, _576, _589, _687, _688; if(_664 && _664 ->car.u64 == 9224497936764009512ULL &&(_665 = _664 ->cdr) &&(_564 = _665 ->car, 1) &&(_666 = _665 ->cdr) &&(_575 = _666 ->car, 1) &&(_667 = _666 ->cdr) &&(_576 = _667 ->car, 1) &&(_668 = _667 ->cdr) &&(Var_is(_668 -> car, 806120) &&(_669 = Var_list_payload(_668 -> car), 1)) && _669 && _669 ->car.u64 == 9224497936761659470ULL &&(_670 = _669 ->cdr) &&(_589 = _670 ->car, 1) &&((Var_is(_670 -> car, 806120) &&(_671 = Var_list_payload(_670 -> car), 1)) && _671 && _671 ->car.u64 == 9224497936761996324ULL &&(_672 = _671 ->cdr) &&(Var_is(_672 -> car, 806120) &&(_673 = Var_list_payload(_672 -> car), 1)) && _673 && Var_equal(_673 -> car, Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(__166 -> cdr -> cdr -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> car) && !(_674 = _673 ->cdr) &&(_675 = _672 ->cdr) &&(Var_is(_675 -> car, 806120) &&(_676 = Var_list_payload(_675 -> car), 1)) && _676 && _676 ->car.u64 == 9224497963177709656ULL &&(_677 = _676 ->cdr) &&(Var_is(_677 -> car, 806120) &&(_678 = Var_list_payload(_677 -> car), 1)) && _678 && Var_equal(_678 -> car, Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(Var_list_payload(__166 -> cdr -> cdr -> cdr -> cdr -> car) -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> cdr -> car) -> cdr -> car) -> car) && !(_679 = _678 ->cdr) &&(_680 = _677 ->cdr) &&(_681 = _680 ->cdr) &&(_687 = _681 ->car, 1) && !(_682 = _681 ->cdr) && !(_683 = _675 ->cdr)) && !(_684 = _670 ->cdr) &&(_685 = _668 ->cdr) &&(_688 = _685 ->car, 1) && !(_686 = _685 ->cdr)){
+        Var base;  base = _564;  Var participant;  participant = _575;  Var storage;  storage = _576;  Var tag_expression;  tag_expression = _589;  Var candidate;  candidate = _687;  Var location;  location = _688;  if(Var_is(candidate, 1328354264)){
           {
             Symbol tag = Var_symbol(candidate);  f8_registry___AdoptionDraft draft ={
               .c = c, .base = Var_type(base), .participant = Var_type(participant), .storage = Var_symbol(storage), .tag = tag, .tag_expression = Var_list_payload(tag_expression), .location = Var_list_payload(location)
@@ -1544,8 +1550,8 @@ static void f8_registry____install_stored(Compiler c, List value){
         }
 
       }
-      }{List _652, _653, _654, _655, _656, _657; Var _551, _562, _563, _576, _674; if(_651 && _651 ->car.u64 == 9224497936764009512ULL &&(_652 = _651 ->cdr) &&(_551 = _652 ->car, 1) &&(_653 = _652 ->cdr) &&(_562 = _653 ->car, 1) &&(_654 = _653 ->cdr) &&(_563 = _654 ->car, 1) &&(_655 = _654 ->cdr) &&(_576 = _655 ->car, 1) &&(_656 = _655 ->cdr) &&(_674 = _656 ->car, 1) && !(_657 = _656 ->cdr)){{
-        Var base;  base = _551;  Var participant;  participant = _562;  Var storage;  storage = _563;  Var representation;  representation = _576;  Var location;  location = _674; {
+      }{List _665, _666, _667, _668, _669, _670; Var _564, _575, _576, _589, _687; if(_664 && _664 ->car.u64 == 9224497936764009512ULL &&(_665 = _664 ->cdr) &&(_564 = _665 ->car, 1) &&(_666 = _665 ->cdr) &&(_575 = _666 ->car, 1) &&(_667 = _666 ->cdr) &&(_576 = _667 ->car, 1) &&(_668 = _667 ->cdr) &&(_589 = _668 ->car, 1) &&(_669 = _668 ->cdr) &&(_687 = _669 ->car, 1) && !(_670 = _669 ->cdr)){{
+        Var base;  base = _564;  Var participant;  participant = _575;  Var storage;  storage = _576;  Var representation;  representation = _589;  Var location;  location = _687; {
           f8_registry___AdoptionDraft draft ={
             .c = c, .base = Var_type(base), .participant = Var_type(participant), .storage = Var_symbol(storage), .representation = Var_type(representation), .location = Var_list_payload(location)
           }
@@ -1642,10 +1648,10 @@ static List f12_declarations____body(f12_declarations___ProtocolSyntax * p){
     saw_member = 1;  Array_push(members, List_var(f12_declarations____parse_member(c, participant, member_names)));
   }
   Compiler_expect(c, 251);  Sym_pop_scope(c -> sym);  List record =({
-    Var _676 = List_var((* p).base);  Var _677 = String_var(participant);  Var _678 = List_var(cons(__42, Array_list_free(associations)));  Var _679 = List_var(cons(__47, Array_list_free(members)));  cons(__30, cons(_676, cons(_677, cons(_678, cons(_679, NULL)))));
+    Var _689 = List_var((* p).base);  Var _690 = String_var(participant);  Var _691 = List_var(cons(__42, Array_list_free(associations)));  Var _692 = List_var(cons(__47, Array_list_free(members)));  cons(__30, cons(_689, cons(_690, cons(_691, cons(_692, NULL)))));
   }
   );  List location = Compiler_token_location(c, (* p).start);  if(Map_truth(c -> macro_holes) ||(c -> shallow && ! c -> collect_protocols)) return({
-    Var _680 = List_var(record);  Var _681 = Symbol_var((* p).storage);  cons(__26, cons(_680, cons(_681, cons(List_var(location), NULL))));
+    Var _693 = List_var(record);  Var _694 = Symbol_var((* p).storage);  cons(__26, cons(_693, cons(_694, cons(List_var(location), NULL))));
   }
   );  return _publish_record(c, record, (* p).base, location);
 }
@@ -1659,26 +1665,26 @@ int Type_is_function(Type);
 static List f12_declarations____parse_member(Compiler c, String participant, Map members){
   List declaration = NULL; {
     int * _40 = & c -> in_proto;  int _41 = * _40; {
-      __0 _698 ={
+      __0 _711 ={
         0
       }
-      ;  _698._682 =(const void *) & _40;  _698._683 =(const void *) & _41;  X2CCleanup _697 ={
-        .fn = __1, .env = & _698
+      ;  _711._695 =(const void *) & _40;  _711._696 =(const void *) & _41;  X2CCleanup _710 ={
+        .fn = __1, .env = & _711
       }
-      ;  x2c_cleanup_push(& _697); {
+      ;  x2c_cleanup_push(& _710); {
         * _40 = 1; {
           declaration = Compiler_parse_simple_declaration(c);
         }
 
       }
-      x2c_cleanup_leave(& _697);
+      x2c_cleanup_leave(& _710);
     }
 
   }
   List binding = NULL, identity = NULL; {
-    List _686 = declaration;  switch(_686 ? _686 -> car.u64 : 0){
-      case 9224497945694178442ULL :{List _687, _688, _689, _690, _691, _692, _693, _694, _695, _696; Var _551, _562; if(_686 && _686 ->car.u64 == 9224497945694178442ULL &&(_687 = _686 ->cdr) &&(_688 = _687 ->cdr) &&(Var_is(_688 -> car, 806120) &&(_689 = Var_list_payload(_688 -> car), 1)) && _689 && _689 ->car.u64 == 9224498094476456422ULL &&(_690 = _689 ->cdr) &&(_551 = _690 ->car, 1) &&((Var_is(_690 -> car, 806120) &&(_691 = Var_list_payload(_690 -> car), 1)) && _691 && _691 ->car.u64 == 9224497936761768840ULL &&(_692 = _691 ->cdr) &&(_562 = _692 ->car, 1) &&(_693 = _692 ->cdr) && !(_694 = _693 ->cdr)) && !(_695 = _690 ->cdr) && !(_696 = _688 ->cdr)){{
-        Var captured;  captured = _551;  Var name;  name = _562; {
+    List _699 = declaration;  switch(_699 ? _699 -> car.u64 : 0){
+      case 9224497945694178442ULL :{List _700, _701, _702, _703, _704, _705, _706, _707, _708, _709; Var _564, _575; if(_699 && _699 ->car.u64 == 9224497945694178442ULL &&(_700 = _699 ->cdr) &&(_701 = _700 ->cdr) &&(Var_is(_701 -> car, 806120) &&(_702 = Var_list_payload(_701 -> car), 1)) && _702 && _702 ->car.u64 == 9224498094476456422ULL &&(_703 = _702 ->cdr) &&(_564 = _703 ->car, 1) &&((Var_is(_703 -> car, 806120) &&(_704 = Var_list_payload(_703 -> car), 1)) && _704 && _704 ->car.u64 == 9224497936761768840ULL &&(_705 = _704 ->cdr) &&(_575 = _705 ->car, 1) &&(_706 = _705 ->cdr) && !(_707 = _706 ->cdr)) && !(_708 = _703 ->cdr) && !(_709 = _701 ->cdr)){{
+        Var captured;  captured = _564;  Var name;  name = _575; {
           binding = Var_list_payload(captured);  identity = Var_list_payload(name);
         }
 
@@ -1693,9 +1699,9 @@ static List f12_declarations____parse_member(Compiler c, String participant, Map
 String Ast_binding_spelling(List);
 static String f12_declarations____member_name(List identity, String participant){
   String name = NULL; {
-    List _699 = identity;  switch(0){
-      default:{List _700, _701, _702, _703; Var _551, _562; if(_699 &&((_551 = _699 ->car, 1) && Var_is(_699 -> car, 1318210446) ||(Var_is(_699 -> car, 806120) &&(_700 = Var_list_payload(_699 -> car), 1)) && _700 &&(_551 = _700 ->car, 1) && Var_is(_700 -> car, 1318210446) && !(_701 = _700 ->cdr)) &&(_702 = _699 ->cdr) &&(_562 = _702 ->car, 1) && Var_is(_702 -> car, 1318210446) && !(_703 = _702 ->cdr)){{
-        Var owner;  owner = _551;  Var member;  member = _562;  if(x2c_var_equal_lane(owner, String_var(participant))) name = Var_as_string(member);
+    List _712 = identity;  switch(0){
+      default:{List _713, _714, _715, _716; Var _564, _575; if(_712 &&((_564 = _712 ->car, 1) && Var_is(_712 -> car, 1318210446) ||(Var_is(_712 -> car, 806120) &&(_713 = Var_list_payload(_712 -> car), 1)) && _713 &&(_564 = _713 ->car, 1) && Var_is(_713 -> car, 1318210446) && !(_714 = _713 ->cdr)) &&(_715 = _712 ->cdr) &&(_575 = _715 ->car, 1) && Var_is(_715 -> car, 1318210446) && !(_716 = _715 ->cdr)){{
+        Var owner;  owner = _564;  Var member;  member = _575;  if(x2c_var_equal_lane(owner, String_var(participant))) name = Var_as_string(member);
       }
       break;}}
     }
@@ -1729,9 +1735,9 @@ Map Compiler_conformance_rows(Compiler c, List adoptions){
       adoption = Var_list_payload(_47);
       {
         Type base, participant;
-        List _704 = List_cdr(adoption);
-        base = Var_type(List_getindex(_704, 0));
-        participant = Var_type(List_getindex(_704, 1));
+        List _717 = List_cdr(adoption);
+        base = Var_type(List_getindex(_717, 0));
+        participant = Var_type(List_getindex(_717, 1));
         List recorded = f10_resolution____recorded_conformance(c, base, participant);
         if(List_truth(recorded)) Map_setindex(rows, List_var(cons(__199, cons(List_var(cons(__82, cons(List_var(base), cons(List_var(participant), NULL)))), NULL))), List_var(recorded));
       }
@@ -1799,9 +1805,9 @@ static void f10_resolution____resolve_visible(Compiler c, int report){
       adoption = Var_list_payload(_65);
       {
         Type base, participant;
-        List _705 = List_cdr(adoption);
-        base = Var_type(List_getindex(_705, 0));
-        participant = Var_type(List_getindex(_705, 1));
+        List _718 = List_cdr(adoption);
+        base = Var_type(List_getindex(_718, 0));
+        participant = Var_type(List_getindex(_718, 1));
         Symbol storage = _adoption_storage(adoption);
         List location = _adoption_location(adoption);
         String path = _canonical_file(c, location);
@@ -1830,14 +1836,14 @@ static void _resolve_adoption(Compiler c, Type base, Type participant, List loca
     return;
   }
   {
-    List _706 = record;
-    {List _707, _708, _709, _710, _711, _712, _713, _714, _715; Var _551; List _562, _563; if(_706 &&(_707 = _706 ->cdr) &&(_708 = _707 ->cdr) &&(_551 = _708 ->car, 1) && Var_is(_708 -> car, 1318210446) &&(_709 = _708 ->cdr) &&(Var_is(_709 -> car, 806120) &&(_710 = Var_list_payload(_709 -> car), 1)) && _710 && _710 ->car.u64 == 9224611425050272072ULL &&(_711 = _710 ->cdr, 1) &&(_562 = _711, 1) &&(_712 = _709 ->cdr) &&(Var_is(_712 -> car, 806120) &&(_713 = Var_list_payload(_712 -> car), 1)) && _713 && _713 ->car.u64 == 9224497965041855654ULL &&(_714 = _713 ->cdr, 1) &&(_563 = _714, 1) && !(_715 = _712 ->cdr)){
+    List _719 = record;
+    {List _720, _721, _722, _723, _724, _725, _726, _727, _728; Var _564; List _575, _576; if(_719 &&(_720 = _719 ->cdr) &&(_721 = _720 ->cdr) &&(_564 = _721 ->car, 1) && Var_is(_721 -> car, 1318210446) &&(_722 = _721 ->cdr) &&(Var_is(_722 -> car, 806120) &&(_723 = Var_list_payload(_722 -> car), 1)) && _723 && _723 ->car.u64 == 9224611425050272072ULL &&(_724 = _723 ->cdr, 1) &&(_575 = _724, 1) &&(_725 = _722 ->cdr) &&(Var_is(_725 -> car, 806120) &&(_726 = Var_list_payload(_725 -> car), 1)) && _726 && _726 ->car.u64 == 9224497965041855654ULL &&(_727 = _726 ->cdr, 1) &&(_576 = _727, 1) && !(_728 = _725 ->cdr)){
       Var binder;
-      binder = _551;
+      binder = _564;
       List associations;
-      associations = _562;
+      associations = _575;
       List members;
-      members = _563;
+      members = _576;
       Var _66 = binder;
       {
         String binder = Var_as_string(_66);
@@ -1884,7 +1890,7 @@ static String f10_resolution____missing_detail(Compiler c, Type base, Type parti
   String base_repr = _type_spelling(base);
   String participant_repr = _type_spelling(participant);
   String prefix =({
-    Var _716 = String_var(participant_repr);  Var _717 = String_var(_adoption_spelling(base, participant));  String_join(NULL, cons(_716, cons(String_var(__202), cons(_717, cons(String_var(__203), NULL)))));
+    Var _729 = String_var(participant_repr);  Var _730 = String_var(_adoption_spelling(base, participant));  String_join(NULL, cons(_729, cons(String_var(__202), cons(_730, cons(String_var(__203), NULL)))));
   }
   );
   if(List_truth(failure)) return _requirement_detail(base, participant, failure);
@@ -1892,10 +1898,10 @@ static String f10_resolution____missing_detail(Compiler c, Type base, Type parti
   String base_name = _base_name(base);
   Type forward = String_truth(base_name) ? f10_resolution____declared(c, _member_spelling(participant, String_lower(base_name))) : NULL;
   if(String_truth(base_name) && ! f10_resolution____exact_conversion(forward, participant, base)) return({
-    Var _720 = String_var(prefix);  Var _721 = String_var(({
-      Var _718 = String_var(participant_repr);  Var _719 = String_var(String_lower(base_name));  String_join(NULL, cons(_718, cons(String_var(__205), cons(_719, NULL))));
+    Var _733 = String_var(prefix);  Var _734 = String_var(({
+      Var _731 = String_var(participant_repr);  Var _732 = String_var(String_lower(base_name));  String_join(NULL, cons(_731, cons(String_var(__205), cons(_732, NULL))));
     }
-    ));  String_join(NULL, cons(_720, cons(String_var(__206), cons(_721, cons(String_var(__190), NULL)))));
+    ));  String_join(NULL, cons(_733, cons(String_var(__206), cons(_734, cons(String_var(__190), NULL)))));
   }
   );
   String lowered = Type_is_bare_typedef_name(participant) ? String_lower(Var_str(List_car(Type_list(participant)))) : participant_repr;
@@ -1905,11 +1911,11 @@ static String f10_resolution____missing_detail(Compiler c, Type base, Type parti
 static String _requirement_detail(Type base, Type participant, List failure){
   String base_repr = _type_spelling(base);
   String participant_repr = _type_spelling(participant);
-  List _722 = failure;
-  String member = Var_as_string(List_getindex(_722, 0));
-  Symbol adapter = Var_symbol(List_getindex(_722, 1));
-  Symbol direction = Var_symbol(List_getindex(_722, 2));
-  Symbol position = Var_symbol(List_getindex(_722, 3));
+  List _735 = failure;
+  String member = Var_as_string(List_getindex(_735, 0));
+  Symbol adapter = Var_symbol(List_getindex(_735, 1));
+  Symbol direction = Var_symbol(List_getindex(_735, 2));
+  Symbol position = Var_symbol(List_getindex(_735, 3));
   String lowered = Type_is_bare_typedef_name(participant) ? String_lower(Var_str(List_car(Type_list(participant)))) : participant_repr;
   String owner = _adoption_spelling(base, participant);
   String prefix = String_join(NULL, cons(String_var(participant_repr), cons(String_var(__202), cons(String_var(owner), cons(String_var(__203), NULL)))));
@@ -1917,13 +1923,13 @@ static String _requirement_detail(Type base, Type participant, List failure){
   if(adapter == 415294949590 && direction == 39036753098 && position == 35291841012068) return String_add(String_join(NULL, cons(String_var(prefix), cons(String_var(__211), cons(String_var(member), cons(String_var(__215), NULL))))), String_join(NULL, cons(String_var(__216), cons(String_var(owner), cons(String_var(__217), cons(String_var(base_repr), cons(String_var(__205), cons(String_var(lowered), cons(String_var(__218), cons(String_var(base_repr), cons(String_var(__210), cons(String_var(lowered), cons(String_var(__190), NULL)))))))))))));
   if(adapter == 415294949590 && direction == 39036753098) return String_add(String_join(NULL, cons(String_var(prefix), cons(String_var(__211), cons(String_var(member), cons(String_var(__219), cons(String_var(owner), cons(String_var(__220), NULL))))))), String_join(NULL, cons(String_var(__190), cons(String_var(base_repr), cons(String_var(__205), cons(String_var(lowered), cons(String_var(__218), cons(String_var(base_repr), cons(String_var(__210), cons(String_var(lowered), cons(String_var(__190), NULL)))))))))));
   if(adapter == 415294949590) return String_add(String_join(NULL, cons(String_var(prefix), cons(String_var(__211), cons(String_var(member), cons(String_var(__221), NULL))))), ({
-    Var _723 = String_var(participant_repr);  Var _724 = String_var(String_lower(base_repr));  String_join(NULL, cons(String_var(__222), cons(_723, cons(String_var(__205), cons(_724, cons(String_var(__190), NULL))))));
+    Var _736 = String_var(participant_repr);  Var _737 = String_var(String_lower(base_repr));  String_join(NULL, cons(String_var(__222), cons(_736, cons(String_var(__205), cons(_737, cons(String_var(__190), NULL))))));
   }
   ));
   if(adapter == 42511254 && direction == 951296328) return String_add(String_add(String_join(NULL, cons(String_var(prefix), cons(String_var(__211), cons(String_var(member), cons(String_var(__212), NULL))))), String_join(NULL, cons(String_var(Symbol_str(position)), cons(String_var(__223), NULL)))), __214);
   if(adapter == 42511254 && position == 35291841012068) return String_add(String_join(NULL, cons(String_var(prefix), cons(String_var(__211), cons(String_var(member), cons(String_var(__224), NULL))))), String_join(NULL, cons(String_var(owner), cons(String_var(__217), cons(String_var(base_repr), cons(String_var(__205), cons(String_var(lowered), cons(String_var(__218), cons(String_var(base_repr), cons(String_var(__210), cons(String_var(lowered), cons(String_var(__190), NULL))))))))))));
   if(adapter == 42511254) return String_add(String_join(NULL, cons(String_var(prefix), cons(String_var(__211), cons(String_var(member), cons(String_var(__219), cons(String_var(owner), cons(String_var(__220), NULL))))))), ({
-    Var _725 = String_var(participant_repr);  Var _726 = String_var(String_lower(base_repr));  String_join(NULL, cons(String_var(__190), cons(_725, cons(String_var(__205), cons(_726, cons(String_var(__190), NULL))))));
+    Var _738 = String_var(participant_repr);  Var _739 = String_var(String_lower(base_repr));  String_join(NULL, cons(String_var(__190), cons(_738, cons(String_var(__205), cons(_739, cons(String_var(__190), NULL))))));
   }
   ));
   if(position == 35291841012068) return String_add(String_join(NULL, cons(String_var(prefix), cons(String_var(__225), cons(String_var(member), cons(String_var(__226), NULL))))), String_join(NULL, cons(String_var(__227), cons(String_var(base_repr), NULL))));
@@ -1940,14 +1946,14 @@ static void f10_resolution____report_sig_conflicts(Compiler c, Type base, Type p
     while(List_try_next(_73, &(_74), &(_75))){
       row = Var_list_payload(_75);
       {
-        List _727 = row;
-        {List _728, _729, _730, _731, _732, _733; Var _551, _562, _563; if(_727 &&(_551 = _727 ->car, 1) && Var_is(_727 -> car, 1318210446) &&(_728 = _727 ->cdr) && _728 ->car.u64 == 9225855281949729000ULL &&(_729 = _728 ->cdr) &&(_562 = _729 ->car, 1) && Var_is(_729 -> car, 1318210446) &&(_730 = _729 ->cdr) &&(_563 = _730 ->car, 1) && Var_is(_730 -> car, 806120) &&(_731 = _730 ->cdr) &&(_732 = _731 ->cdr) && !(_733 = _732 ->cdr)){
+        List _740 = row;
+        {List _741, _742, _743, _744, _745, _746; Var _564, _575, _576; if(_740 &&(_564 = _740 ->car, 1) && Var_is(_740 -> car, 1318210446) &&(_741 = _740 ->cdr) && _741 ->car.u64 == 9225855281949729000ULL &&(_742 = _741 ->cdr) &&(_575 = _742 ->car, 1) && Var_is(_742 -> car, 1318210446) &&(_743 = _742 ->cdr) &&(_576 = _743 ->car, 1) && Var_is(_743 -> car, 806120) &&(_744 = _743 ->cdr) &&(_745 = _744 ->cdr) && !(_746 = _745 ->cdr)){
           Var member;
-          member = _551;
+          member = _564;
           Var binding;
-          binding = _562;
+          binding = _575;
           Var expected;
-          expected = _563;
+          expected = _576;
           Var _67 = member;
           Var _68 = binding;
           Var _69 = expected;
@@ -2019,9 +2025,9 @@ static List f10_resolution____resolve_native(Compiler c, Type base, Type partici
     while(List_try_next(_83, &(_84), &(_85))){
       association = Var_list_payload(_85);
       {
-        List _734 = association;
-        String association_name = Var_as_string(List_getindex(_734, 0));
-        Type binding = Var_type(List_getindex(_734, 1));
+        List _747 = association;
+        String association_name = Var_as_string(List_getindex(_747, 0));
+        Type binding = Var_type(List_getindex(_747, 1));
         Map_setindex(resolution.variables, String_var(association_name), int_var(1));
         Map_setindex(resolution.bindings, String_var(association_name), List_var(binding));
       }
@@ -2035,7 +2041,7 @@ static List f10_resolution____resolve_native(Compiler c, Type base, Type partici
     return NULL;
   }
   List conformance =({
-    Var _735 = List_var(base);  Var _736 = List_var(participant);  Var _737 = Map_var(resolution.variables);  Var _738 = Map_var(resolution.bindings);  Var _739 = List_var(cons(__47, rows));  cons(__241, cons(_735, cons(_736, cons(__242, cons(__242, cons(_737, cons(_738, cons(_739, NULL))))))));
+    Var _748 = List_var(base);  Var _749 = List_var(participant);  Var _750 = Map_var(resolution.variables);  Var _751 = Map_var(resolution.bindings);  Var _752 = List_var(cons(__47, rows));  cons(__241, cons(_748, cons(_749, cons(__242, cons(__242, cons(_750, cons(_751, cons(_752, NULL))))))));
   }
   );
   Map_setindex(c -> conforms, List_var(key), List_var(conformance));
@@ -2053,10 +2059,10 @@ static List f10_resolution____rows(f10_resolution___NativeResolution * r, List t
     while(List_try_next(_89, &(_90), &(_91))){
       template = Var_list_payload(_91);
       {
-        List _740 = template;
-        String member = Var_as_string(List_getindex(_740, 0));
-        Type type = Var_type(List_getindex(_740, 1));
-        String native = Var_as_string(List_getindex(_740, 2));
+        List _753 = template;
+        String member = Var_as_string(List_getindex(_753, 0));
+        Type type = Var_type(List_getindex(_753, 1));
+        String native = Var_as_string(List_getindex(_753, 2));
         List requirement = f10_resolution____native_requirement(member, native, type, (* r).binder, (* r).definition, (* r).base);
         if(List_truth(requirement)){
           (* failure) = requirement;
@@ -2115,12 +2121,12 @@ static void _install_native_bindings(Compiler c, Type participant, List rows){
     while(List_try_next(_97, &(_98), &(_99))){
       row = Var_list_payload(_99);
       {
-        List _741 = row;
-        {List _742, _743, _744, _745, _746, _747; Var _551, _562; if(_741 &&(_551 = _741 ->car, 1) && Var_is(_741 -> car, 1318210446) &&(_742 = _741 ->cdr) &&(_743 = _742 ->cdr) &&(_744 = _743 ->cdr) &&(_745 = _744 ->cdr) &&(_746 = _745 ->cdr) &&(_562 = _746 ->car, 1) && Var_is(_746 -> car, 806120) && !(_747 = _746 ->cdr)){
+        List _754 = row;
+        {List _755, _756, _757, _758, _759, _760; Var _564, _575; if(_754 &&(_564 = _754 ->car, 1) && Var_is(_754 -> car, 1318210446) &&(_755 = _754 ->cdr) &&(_756 = _755 ->cdr) &&(_757 = _756 ->cdr) &&(_758 = _757 ->cdr) &&(_759 = _758 ->cdr) &&(_575 = _759 ->car, 1) && Var_is(_759 -> car, 806120) && !(_760 = _759 ->cdr)){
           Var member;
-          member = _551;
+          member = _564;
           Var signature;
-          signature = _562;
+          signature = _575;
           Var _92 = member;
           Var _93 = signature;
           {
@@ -2161,15 +2167,15 @@ static int f10_resolution____is_native(List templates){
 
 static int _native_rows(List rows){
   return({
-    int _748 = 0; {
-      List _749 = rows; {List _750, _751; if(_749 &&(Var_is(_749 -> car, 806120) &&(_750 = Var_list_payload(_749 -> car), 1)) && _750 &&(_751 = _750 ->cdr) && _751 ->car.u64 == 9224497937704570250ULL){
-        _748 = 1;
+    int _761 = 0; {
+      List _762 = rows; {List _763, _764; if(_762 &&(Var_is(_762 -> car, 806120) &&(_763 = Var_list_payload(_762 -> car), 1)) && _763 &&(_764 = _763 ->cdr) && _764 ->car.u64 == 9224497937704570250ULL){
+        _761 = 1;
       }
 
     }
 
   }
-  _748;
+  _761;
 }
 );
 }
@@ -2198,7 +2204,7 @@ static List f10_resolution____resolve_ordinary(Compiler c, Type base, Type parti
     goto does_not_conform;
   }
   List conformance =({
-    Var _752 = List_var(base);  Var _753 = List_var(participant);  Var _754 = String_var(forward);  Var _755 = String_var(reverse);  Var _756 = Map_var(resolution.variables);  Var _757 = Map_var(resolution.bindings);  Var _758 = List_var(cons(__47, rows));  cons(__241, cons(_752, cons(_753, cons(_754, cons(_755, cons(_756, cons(_757, cons(_758, NULL))))))));
+    Var _765 = List_var(base);  Var _766 = List_var(participant);  Var _767 = String_var(forward);  Var _768 = String_var(reverse);  Var _769 = Map_var(resolution.variables);  Var _770 = Map_var(resolution.bindings);  Var _771 = List_var(cons(__47, rows));  cons(__241, cons(_765, cons(_766, cons(_767, cons(_768, cons(_769, cons(_770, cons(_771, NULL))))))));
   }
   );
   Map_setindex(c -> conforms, List_var(key), List_var(conformance));
@@ -2240,9 +2246,9 @@ static List f10_resolution____resolve(f10_resolution___MemberResolution * r, Lis
     while(List_try_next(_109, &(_110), &(_111))){
       association = Var_list_payload(_111);
       {
-        List _759 = association;
-        String name = Var_as_string(List_getindex(_759, 0));
-        Type value = Var_type(List_getindex(_759, 1));
+        List _772 = association;
+        String name = Var_as_string(List_getindex(_772, 0));
+        Type value = Var_type(List_getindex(_772, 1));
         Map_setindex((* r).variables, String_var(name), int_var(1));
         Map_setindex((* r).defaults, String_var(name), List_var(value));
       }
@@ -2302,12 +2308,12 @@ static List f10_resolution____resolve(f10_resolution___MemberResolution * r, Lis
 
 static List f10_resolution____select(f10_resolution___MemberResolution * r, List row){
   {
-    List _760 = row;
-    {List _761, _762, _763; Var _551, _562; if(_760 &&(_551 = _760 ->car, 1) && Var_is(_760 -> car, 1318210446) &&(_761 = _760 ->cdr) &&(_562 = _761 ->car, 1) && Var_is(_761 -> car, 806120) &&(_762 = _761 ->cdr) && !(_763 = _762 ->cdr)){
+    List _773 = row;
+    {List _774, _775, _776; Var _564, _575; if(_773 &&(_564 = _773 ->car, 1) && Var_is(_773 -> car, 1318210446) &&(_774 = _773 ->cdr) &&(_575 = _774 ->car, 1) && Var_is(_774 -> car, 806120) &&(_775 = _774 ->cdr) && !(_776 = _775 ->cdr)){
       Var member;
-      member = _551;
+      member = _564;
       Var template;
-      template = _562;
+      template = _575;
       Var _131 = member;
       Var _132 = template;
       {
@@ -2373,6 +2379,52 @@ static Type f10_resolution____find_member(f10_resolution___MemberResolution * r,
   return actual;
 }
 
+static List _conforming_method(Compiler c, Type base, Type owner, String member){
+  {
+    List _777 = _record(c, base);
+    {List _778, _779, _780, _781, _782, _783, _784, _785, _786; Var _564; List _575, _576; if(_777 &&(_778 = _777 ->cdr) &&(_779 = _778 ->cdr) &&(_564 = _779 ->car, 1) && Var_is(_779 -> car, 1318210446) &&(_780 = _779 ->cdr) &&(Var_is(_780 -> car, 806120) &&(_781 = Var_list_payload(_780 -> car), 1)) && _781 && _781 ->car.u64 == 9224611425050272072ULL &&(_782 = _781 ->cdr, 1) &&(_575 = _782, 1) &&(_783 = _780 ->cdr) &&(Var_is(_783 -> car, 806120) &&(_784 = Var_list_payload(_783 -> car), 1)) && _784 && _784 ->car.u64 == 9224497965041855654ULL &&(_785 = _784 ->cdr, 1) &&(_576 = _785, 1) && !(_786 = _783 ->cdr)){
+      Var binder;
+      binder = _564;
+      List associations;
+      associations = _575;
+      List templates;
+      templates = _576;
+      Var _139 = binder;
+      {
+        String binder = Var_as_string(_139);
+        {
+          Type template = Var_type(List_assoc(templates, String_var(member)));
+          if(! List_truth(Type_list(template))) return NULL;
+          String source = NULL;
+          Type actual = f10_resolution____method_signature(c, owner, owner, member, &(source));
+          if(! List_truth(Type_list(actual))) return NULL;
+          Map variables = Map_new(), bindings = Map_new();
+          Map_setindex(variables, String_var(binder), int_var(1));
+          Map_setindex(bindings, String_var(binder), List_var(owner));
+          {
+            List association;
+            List _143 = associations;
+            List _144 = _143;
+            Var _145;
+            while(List_try_next(_143, &(_144), &(_145))){
+              association = Var_list_payload(_145);
+              Map_setindex(variables, List_car(association), int_var(1));
+            }
+
+          }
+          if(_unify_signature(template, actual, variables, bindings)) return cons(String_var(source), cons(List_var(actual), NULL));
+        }
+
+      }
+
+    }
+
+  }
+
+}
+return NULL;
+}
+
 List Sym_reference(Sym, List, Type *);
 
 static Type f10_resolution____method_signature(Compiler c, Type owner, Type participant, String member, String * selected){
@@ -2394,14 +2446,14 @@ static Type f10_resolution____method_signature(Compiler c, Type owner, Type part
   Type result = NULL;
   if(f10_resolution____function_parts(signature, &(parameters), &(result)) && List_truth(parameters) && x2c_var_equal_lane(List_car(parameters), List_var(owner))){
     parameters = List_map(parameters, ({
-      Var _768 = List_var(owner);  Var _769 = List_var(participant);  struct __4 _770 ={
-        _768, _769
+      Var _791 = List_var(owner);  Var _792 = List_var(participant);  struct __4 _793 ={
+        _791, _792
       }
-      ;  Func_new_context(__3, __269, & _770, sizeof _770);
+      ;  Func_new_context(__3, __269, & _793, sizeof _793);
     }
     ));
     signature = List_type(({
-      Var _771 = List_var(cons(__262, cons(List_var(parameters), NULL)));  List _772 = Type_list(result);  cons(_771, _772);
+      Var _794 = List_var(cons(__262, cons(List_var(parameters), NULL)));  List _795 = Type_list(result);  cons(_794, _795);
     }
     ));
   }
@@ -2417,7 +2469,7 @@ static Type f10_resolution____relative_signature(Compiler c, List binding, Type 
   Var stored;
   if(! Map_try_get(Compiler_semantic_binding_facts(c), List_var(cons(__270, cons(List_var(binding), NULL))), &(stored))) return signature;
   Type relative = Var_type(stored), base = Type_base_type(Type_canonicalize(receiver));
-  return List_type(({ static MatchCaptureSite _1197;  x2c_match_site_search_replace(& _1197, Type_list(relative), Symbol_var(1256204), List_car(Type_list(base))); }));
+  return List_type(({ static MatchCaptureSite _1220;  x2c_match_site_search_replace(& _1220, Type_list(relative), Symbol_var(1256204), List_car(Type_list(base))); }));
 }
 
 static int f10_resolution____default_completes(Compiler c, String name, Type declared, String forward){
@@ -2426,25 +2478,25 @@ static int f10_resolution____default_completes(Compiler c, String name, Type dec
 
 static List f10_resolution____complete(f10_resolution___MemberResolution * r, List row){
   {
-    List _773 = row;
-    {List _774, _775, _776, _777, _778, _779; Var _551, _562, _563, _576; if(_773 &&(_551 = _773 ->car, 1) && Var_is(_773 -> car, 1318210446) &&(_774 = _773 ->cdr) &&(_562 = _774 ->car, 1) && Var_is(_774 -> car, 1328354264) &&(_775 = _774 ->cdr) &&(_563 = _775 ->car, 1) && Var_is(_775 -> car, 1318210446) &&(_776 = _775 ->cdr) &&(_777 = _776 ->cdr) &&(_778 = _777 ->cdr) &&(_576 = _778 ->car, 1) && Var_is(_778 -> car, 806120) && !(_779 = _778 ->cdr)){
+    List _796 = row;
+    {List _797, _798, _799, _800, _801, _802; Var _564, _575, _576, _589; if(_796 &&(_564 = _796 ->car, 1) && Var_is(_796 -> car, 1318210446) &&(_797 = _796 ->cdr) &&(_575 = _797 ->car, 1) && Var_is(_797 -> car, 1328354264) &&(_798 = _797 ->cdr) &&(_576 = _798 ->car, 1) && Var_is(_798 -> car, 1318210446) &&(_799 = _798 ->cdr) &&(_800 = _799 ->cdr) &&(_801 = _800 ->cdr) &&(_589 = _801 ->car, 1) && Var_is(_801 -> car, 806120) && !(_802 = _801 ->cdr)){
       Var member;
-      member = _551;
+      member = _564;
       Var status;
-      status = _562;
+      status = _575;
       Var source;
-      source = _563;
+      source = _576;
       Var template;
-      template = _576;
-      Var _139 = member;
-      Var _140 = status;
-      Var _141 = source;
-      Var _142 = template;
+      template = _589;
+      Var _146 = member;
+      Var _147 = status;
+      Var _148 = source;
+      Var _149 = template;
       {
-        String member = Var_as_string(_139);
-        Symbol status = Var_symbol(_140);
-        String source = Var_as_string(_141);
-        Type template = Var_type(_142);
+        String member = Var_as_string(_146);
+        Symbol status = Var_symbol(_147);
+        String source = Var_as_string(_148);
+        Type template = Var_type(_149);
         {
           Type expected = _substitute_signature(template, (* r).variables, (* r).bindings);
           Symbol default_kind = 949130;
@@ -2486,31 +2538,31 @@ static Type f10_resolution____declared(Compiler c, String name){
 static List f10_resolution____requirement(ProtocolAdapters * a, List rows){
   {
     List row;
-    List _150 = rows;
-    List _151 = _150;
-    Var _152;
-    while(List_try_next(_150, &(_151), &(_152))){
-      row = Var_list_payload(_152);
+    List _157 = rows;
+    List _158 = _157;
+    Var _159;
+    while(List_try_next(_157, &(_158), &(_159))){
+      row = Var_list_payload(_159);
       {
-        List _780 = row;
-        {List _781, _782, _783, _784, _785, _786; Var _551, _562, _563, _576; if(_780 &&(_551 = _780 ->car, 1) && Var_is(_780 -> car, 1318210446) &&(_781 = _780 ->cdr) &&(_562 = _781 ->car, 1) && Var_is(_781 -> car, 1328354264) &&(_782 = _781 ->cdr) &&(_783 = _782 ->cdr) &&(_784 = _783 ->cdr) &&(_563 = _784 ->car, 1) && Var_is(_784 -> car, 1328354264) &&(_785 = _784 ->cdr) &&(_576 = _785 ->car, 1) && Var_is(_785 -> car, 806120) && !(_786 = _785 ->cdr)){
+        List _803 = row;
+        {List _804, _805, _806, _807, _808, _809; Var _564, _575, _576, _589; if(_803 &&(_564 = _803 ->car, 1) && Var_is(_803 -> car, 1318210446) &&(_804 = _803 ->cdr) &&(_575 = _804 ->car, 1) && Var_is(_804 -> car, 1328354264) &&(_805 = _804 ->cdr) &&(_806 = _805 ->cdr) &&(_807 = _806 ->cdr) &&(_576 = _807 ->car, 1) && Var_is(_807 -> car, 1328354264) &&(_808 = _807 ->cdr) &&(_589 = _808 ->car, 1) && Var_is(_808 -> car, 806120) && !(_809 = _808 ->cdr)){
           Var member;
-          member = _551;
+          member = _564;
           Var status;
-          status = _562;
+          status = _575;
           Var default_kind;
-          default_kind = _563;
+          default_kind = _576;
           Var template;
-          template = _576;
-          Var _143 = member;
-          Var _144 = status;
-          Var _145 = default_kind;
-          Var _146 = template;
+          template = _589;
+          Var _150 = member;
+          Var _151 = status;
+          Var _152 = default_kind;
+          Var _153 = template;
           {
-            String member = Var_as_string(_143);
-            Symbol status = Var_symbol(_144);
-            Symbol default_kind = Var_symbol(_145);
-            Type template = Var_type(_146);
+            String member = Var_as_string(_150);
+            Symbol status = Var_symbol(_151);
+            Symbol default_kind = Var_symbol(_152);
+            Type template = Var_type(_153);
             {
               if(status == 4507969008424 && default_kind == 1069735087282){
                 List requirement = f10_resolution____conversion_requirement(&((* a)), member, template, 415294949590);
@@ -2551,11 +2603,11 @@ static List f10_resolution____conversion_requirement(ProtocolAdapters * a, Strin
   Symbol direction = fallback ? 13930794120 : 39036753098;
   {
     Var parameter;
-    List _156 = parameters;
-    List _157 = _156;
-    Var _158;
-    while(List_try_next(_156, &(_157), &(_158))){
-      parameter = _158;
+    List _163 = parameters;
+    List _164 = _163;
+    Var _165;
+    while(List_try_next(_163, &(_164), &(_165))){
+      parameter = _165;
       {
         Symbol shape = _parameter_t_shape(Var_type(parameter), (* a).binder);
         if(shape == 949130) continue;
@@ -2597,11 +2649,11 @@ static int f10_resolution____contents(Var value, String variable){
   int contents = 0;
   {
     Var item;
-    List _162 = Var_list(value);
-    List _163 = _162;
-    Var _164;
-    while(List_try_next(_162, &(_163), &(_164))){
-      item = _164;
+    List _169 = Var_list(value);
+    List _170 = _169;
+    Var _171;
+    while(List_try_next(_169, &(_170), &(_171))){
+      item = _171;
       contents |= f10_resolution____contents(item, variable);
     }
 
@@ -2637,15 +2689,15 @@ static Type _substitute_signature(Type signature, Map variables, Map bindings){
   List parameters = Var_list_payload(List_cadr(Var_list(List_car(Type_list(signature)))));
   Type result = List_cdr(signature);
   List parameter_types = List_map(parameters, ({
-    Var _791 = Map_var(variables);  Var _792 = Map_var(bindings);  struct __7 _793 ={
-      _791, _792
+    Var _814 = Map_var(variables);  Var _815 = Map_var(bindings);  struct __7 _816 ={
+      _814, _815
     }
-    ;  Func_new_context(__6, __269, & _793, sizeof _793);
+    ;  Func_new_context(__6, __269, & _816, sizeof _816);
   }
   ));
   Type result_type = Var_type(f10_resolution____substitute(List_var(result), variables, bindings));
   return List_type(({
-    Var _794 = List_var(cons(__262, cons(List_var(parameter_types), NULL)));  List _795 = Type_list(result_type);  cons(_794, _795);
+    Var _817 = List_var(cons(__262, cons(List_var(parameter_types), NULL)));  List _818 = Type_list(result_type);  cons(_817, _818);
   }
   ));
 }
@@ -2660,15 +2712,15 @@ static Var f10_resolution____substitute(Var value, Map variables, Map bindings){
 
 static String f10_resolution____type_variable(Var value, Map variables){
   {
-    Var _799 = value;
-    int _797 = ! Var_is(_799, 806120);
-    List _796 = Var_list_payload(_799);
-    if(! _797){List _798; Var _551; if(_796 &&(_551 = _796 ->car, 1) && Var_is(_796 -> car, 1318210446) && !(_798 = _796 ->cdr)){
+    Var _822 = value;
+    int _820 = ! Var_is(_822, 806120);
+    List _819 = Var_list_payload(_822);
+    if(! _820){List _821; Var _564; if(_819 &&(_564 = _819 ->car, 1) && Var_is(_819 -> car, 1318210446) && !(_821 = _819 ->cdr)){
       Var name;
-      name = _551;
-      Var _165 = name;
+      name = _564;
+      Var _172 = name;
       {
-        String name = Var_as_string(_165);
+        String name = Var_as_string(_172);
         if(Map_contains(variables, String_var(name))) return name;
       }
 
@@ -2689,12 +2741,12 @@ static int f10_resolution____exact_conversion(Type signature, Type parameter, Ty
 
 static int f10_resolution____function_parts(Type signature, List * parameters, Type * result){
   {
-    List _800 = Type_list(signature);
-    {List _801, _802, _803, _804; Var _551; List _562; if(_800 &&(Var_is(_800 -> car, 806120) &&(_801 = Var_list_payload(_800 -> car), 1)) && _801 && _801 ->car.u64 == 9224497936762055558ULL &&(_802 = _801 ->cdr) &&(_551 = _802 ->car, 1) && !(_803 = _802 ->cdr) &&(_804 = _800 ->cdr, 1) &&(_562 = _804, 1)){
+    List _823 = Type_list(signature);
+    {List _824, _825, _826, _827; Var _564; List _575; if(_823 &&(Var_is(_823 -> car, 806120) &&(_824 = Var_list_payload(_823 -> car), 1)) && _824 && _824 ->car.u64 == 9224497936762055558ULL &&(_825 = _824 ->cdr) &&(_564 = _825 ->car, 1) && !(_826 = _825 ->cdr) &&(_827 = _823 ->cdr, 1) &&(_575 = _827, 1)){
       Var arguments;
-      arguments = _551;
+      arguments = _564;
       List return_type;
-      return_type = _562;
+      return_type = _575;
       {
         (* parameters) = Var_list_payload(arguments);
         (* result) = List_type(return_type);
@@ -2712,34 +2764,34 @@ return 0;
 static List f10_resolution____recorded_conformance(Compiler c, Type base, Type participant){
   if(_visibility(c, base, participant) != 396490862680) return NULL;
   {
-    Var _817 = Map_getindex(c -> conforms, List_var(cons(List_var(base), cons(List_var(participant), NULL))));
-    int _806 = ! Var_is(_817, 806120);
-    List _805 = Var_list_payload(_817);
-    if(! _806){List _807, _808, _809, _810, _811, _812, _813, _814, _815, _816; Var _551, _562, _563; List _576; if(_805 && Var_equal(_805 -> car, __306 -> car) &&(_807 = _805 ->cdr) &&(_808 = _807 ->cdr) &&(_809 = _808 ->cdr) &&(_551 = _809 ->car, 1) &&(_810 = _809 ->cdr) &&(_562 = _810 ->car, 1) &&(_811 = _810 ->cdr) &&(_812 = _811 ->cdr) &&(_563 = _812 ->car, 1) && Var_is(_812 -> car, 26720) &&(_813 = _812 ->cdr) &&(Var_is(_813 -> car, 806120) &&(_814 = Var_list_payload(_813 -> car), 1)) && _814 && _814 ->car.u64 == 9224497965041855654ULL &&(_815 = _814 ->cdr, 1) &&(_576 = _815, 1) && !(_816 = _813 ->cdr)){
+    Var _840 = Map_getindex(c -> conforms, List_var(cons(List_var(base), cons(List_var(participant), NULL))));
+    int _829 = ! Var_is(_840, 806120);
+    List _828 = Var_list_payload(_840);
+    if(! _829){List _830, _831, _832, _833, _834, _835, _836, _837, _838, _839; Var _564, _575, _576; List _589; if(_828 && Var_equal(_828 -> car, __306 -> car) &&(_830 = _828 ->cdr) &&(_831 = _830 ->cdr) &&(_832 = _831 ->cdr) &&(_564 = _832 ->car, 1) &&(_833 = _832 ->cdr) &&(_575 = _833 ->car, 1) &&(_834 = _833 ->cdr) &&(_835 = _834 ->cdr) &&(_576 = _835 ->car, 1) && Var_is(_835 -> car, 26720) &&(_836 = _835 ->cdr) &&(Var_is(_836 -> car, 806120) &&(_837 = Var_list_payload(_836 -> car), 1)) && _837 && _837 ->car.u64 == 9224497965041855654ULL &&(_838 = _837 ->cdr, 1) &&(_589 = _838, 1) && !(_839 = _836 ->cdr)){
       Var forward;
-      forward = _551;
+      forward = _564;
       Var reverse;
-      reverse = _562;
+      reverse = _575;
       Var bindings;
-      bindings = _563;
+      bindings = _576;
       List rows;
-      rows = _576;
-      Var _166 = bindings;
+      rows = _589;
+      Var _173 = bindings;
       {
-        Map bindings = Var_map_payload(_166);
+        Map bindings = Var_map_payload(_173);
         {
           if(_native_rows(rows)) return NULL;
           Array bound = Array_new(), resolved = Array_new();
           {
             String name;
             Type type;
-            Map _170 = bindings;
-            unsigned _171 = 0;
-            Var _172;
-            Var _173;
-            while(Map_try_next(_170, &(_171), &(_172), &(_173))){
-              name = Var_as_string(_172);
-              type = Var_type(_173);
+            Map _177 = bindings;
+            unsigned _178 = 0;
+            Var _179;
+            Var _180;
+            while(Map_try_next(_177, &(_178), &(_179), &(_180))){
+              name = Var_as_string(_179);
+              type = Var_type(_180);
               Array_push(bound, List_var(cons(String_var(name), cons(List_var(type), NULL))));
             }
 
@@ -2747,25 +2799,25 @@ static List f10_resolution____recorded_conformance(Compiler c, Type base, Type p
           Array_sort(bound);
           {
             List row;
-            List _179 = rows;
-            List _180 = _179;
-            Var _181;
-            while(List_try_next(_179, &(_180), &(_181))){
-              row = Var_list_payload(_181);
+            List _186 = rows;
+            List _187 = _186;
+            Var _188;
+            while(List_try_next(_186, &(_187), &(_188))){
+              row = Var_list_payload(_188);
               {
-                List _818 = row;
-                {List _819, _820; Var _551, _562, _563; if(_818 &&(_551 = _818 ->car, 1) &&(_819 = _818 ->cdr) &&(_562 = _819 ->car, 1) && Var_is(_819 -> car, 1328354264) &&(_820 = _819 ->cdr) &&(_563 = _820 ->car, 1) && Var_is(_820 -> car, 1318210446)){
+                List _841 = row;
+                {List _842, _843; Var _564, _575, _576; if(_841 &&(_564 = _841 ->car, 1) &&(_842 = _841 ->cdr) &&(_575 = _842 ->car, 1) && Var_is(_842 -> car, 1328354264) &&(_843 = _842 ->cdr) &&(_576 = _843 ->car, 1) && Var_is(_843 -> car, 1318210446)){
                   Var member;
-                  member = _551;
+                  member = _564;
                   Var status;
-                  status = _562;
+                  status = _575;
                   Var source;
-                  source = _563;
-                  Var _174 = status;
-                  Var _175 = source;
+                  source = _576;
+                  Var _181 = status;
+                  Var _182 = source;
                   {
-                    Symbol status = Var_symbol(_174);
-                    String source = Var_as_string(_175);
+                    Symbol status = Var_symbol(_181);
+                    String source = Var_as_string(_182);
                     {
                       source = f10_resolution____recorded_spelling(c, source);
                       if(status != 31884573479268 && ! _is_private(c, source)) Array_push(resolved, List_var(cons(member, cons(Symbol_var(status), cons(String_var(source), NULL)))));
@@ -2785,7 +2837,7 @@ static List f10_resolution____recorded_conformance(Compiler c, Type base, Type p
         forward = String_var(f10_resolution____recorded_spelling(c, Var_as_string(forward)));
         reverse = String_var(f10_resolution____recorded_spelling(c, Var_as_string(reverse)));
         return({
-          Var _821 = List_var(base);  Var _822 = List_var(participant);  Var _823 = forward;  Var _824 = reverse;  Var _825 = List_var(cons(__307, Array_list_free(bound)));  List _826 = Array_list_free(resolved);  cons(__82, cons(_821, cons(_822, cons(_823, cons(_824, cons(_825, _826))))));
+          Var _844 = List_var(base);  Var _845 = List_var(participant);  Var _846 = forward;  Var _847 = reverse;  Var _848 = List_var(cons(__307, Array_list_free(bound)));  List _849 = Array_list_free(resolved);  cons(__82, cons(_844, cons(_845, cons(_846, cons(_847, cons(_848, _849))))));
         }
         );
       }
@@ -2814,29 +2866,29 @@ static void _record_conformances(Compiler c){
 static void _reuse_defaults(Compiler c){
   {
     List entry;
-    List _188 = _unused_recorded(c);
-    List _189 = _188;
-    Var _190;
-    while(List_try_next(_188, &(_189), &(_190))){
-      entry = Var_list_payload(_190);
+    List _195 = _unused_recorded(c);
+    List _196 = _195;
+    Var _197;
+    while(List_try_next(_195, &(_196), &(_197))){
+      entry = Var_list_payload(_197);
       {
-        List _827 = entry;
-        {List _828, _829, _830, _831, _832, _833, _834, _835, _836, _837, _838, _839; Var _551, _562, _563; List _576; if(_827 &&(Var_is(_827 -> car, 806120) &&(_828 = Var_list_payload(_827 -> car), 1)) && _828 &&(_551 = _828 ->car, 1) && Var_is(_828 -> car, 806120) &&(_829 = _828 ->cdr) &&(_562 = _829 ->car, 1) && Var_is(_829 -> car, 806120) && !(_830 = _829 ->cdr) &&(_831 = _827 ->cdr) &&(Var_is(_831 -> car, 806120) &&(_832 = Var_list_payload(_831 -> car), 1)) && _832 && Var_equal(_832 -> car, Var_list_payload(__324 -> cdr -> car) -> car) &&(_833 = _832 ->cdr) &&(_834 = _833 ->cdr) &&(_835 = _834 ->cdr) &&(_563 = _835 ->car, 1) && Var_is(_835 -> car, 1318210446) &&(_836 = _835 ->cdr) &&(_837 = _836 ->cdr) &&(_838 = _837 ->cdr, 1) &&(_576 = _838, 1) && !(_839 = _831 ->cdr)){
+        List _850 = entry;
+        {List _851, _852, _853, _854, _855, _856, _857, _858, _859, _860, _861, _862; Var _564, _575, _576; List _589; if(_850 &&(Var_is(_850 -> car, 806120) &&(_851 = Var_list_payload(_850 -> car), 1)) && _851 &&(_564 = _851 ->car, 1) && Var_is(_851 -> car, 806120) &&(_852 = _851 ->cdr) &&(_575 = _852 ->car, 1) && Var_is(_852 -> car, 806120) && !(_853 = _852 ->cdr) &&(_854 = _850 ->cdr) &&(Var_is(_854 -> car, 806120) &&(_855 = Var_list_payload(_854 -> car), 1)) && _855 && Var_equal(_855 -> car, Var_list_payload(__324 -> cdr -> car) -> car) &&(_856 = _855 ->cdr) &&(_857 = _856 ->cdr) &&(_858 = _857 ->cdr) &&(_576 = _858 ->car, 1) && Var_is(_858 -> car, 1318210446) &&(_859 = _858 ->cdr) &&(_860 = _859 ->cdr) &&(_861 = _860 ->cdr, 1) &&(_589 = _861, 1) && !(_862 = _854 ->cdr)){
           Var base;
-          base = _551;
+          base = _564;
           Var participant;
-          participant = _562;
+          participant = _575;
           Var forward;
-          forward = _563;
+          forward = _576;
           List members;
-          members = _576;
-          Var _182 = base;
-          Var _183 = participant;
-          Var _184 = forward;
+          members = _589;
+          Var _189 = base;
+          Var _190 = participant;
+          Var _191 = forward;
           {
-            Type base = Var_type(_182);
-            Type participant = Var_type(_183);
-            String forward = Var_as_string(_184);
+            Type base = Var_type(_189);
+            Type participant = Var_type(_190);
+            String forward = Var_as_string(_191);
             if(Map_contains(c -> fn_defs, String_var(forward))) if(f10_resolution____has_default(members)) _reuse_conformance(c, base, participant);
           }
 
@@ -2853,34 +2905,34 @@ static void _reuse_defaults(Compiler c){
 
 static int _reuse_conformance(Compiler c, Type base, Type participant){
   {
-    List _840 =({
-      Var _860 = List_var(_record(c, base));  Var _861 = List_var(f10_resolution____recorded(c, base, participant));  cons(_860, cons(_861, NULL));
+    List _863 =({
+      Var _883 = List_var(_record(c, base));  Var _884 = List_var(f10_resolution____recorded(c, base, participant));  cons(_883, cons(_884, NULL));
     }
     );
-    {List _841, _842, _843, _844, _845, _846, _847, _848, _849, _850, _851, _852, _853, _854, _855, _856, _857, _858, _859; Var _562, _563; List _551, _576, _674; if(_840 &&(Var_is(_840 -> car, 806120) &&(_841 = Var_list_payload(_840 -> car), 1)) && _841 &&(_842 = _841 ->cdr) &&(_843 = _842 ->cdr) &&(_844 = _843 ->cdr) &&(_845 = _844 ->cdr) &&(Var_is(_845 -> car, 806120) &&(_846 = Var_list_payload(_845 -> car), 1)) && _846 && _846 ->car.u64 == 9224497965041855654ULL &&(_847 = _846 ->cdr, 1) &&(_551 = _847, 1) && !(_848 = _845 ->cdr) &&(_849 = _840 ->cdr) &&(Var_is(_849 -> car, 806120) &&(_850 = Var_list_payload(_849 -> car), 1)) && _850 && Var_equal(_850 -> car, Var_list_payload(__347 -> cdr -> car) -> car) &&(_851 = _850 ->cdr) &&(_852 = _851 ->cdr) &&(_853 = _852 ->cdr) &&(_562 = _853 ->car, 1) &&(_854 = _853 ->cdr) &&(_563 = _854 ->car, 1) &&(_855 = _854 ->cdr) &&(Var_is(_855 -> car, 806120) &&(_856 = Var_list_payload(_855 -> car), 1)) && _856 && _856 ->car.u64 == 9224498094476456422ULL &&(_857 = _856 ->cdr, 1) &&(_576 = _857, 1) &&(_858 = _855 ->cdr, 1) &&(_674 = _858, 1) && !(_859 = _849 ->cdr)){
+    {List _864, _865, _866, _867, _868, _869, _870, _871, _872, _873, _874, _875, _876, _877, _878, _879, _880, _881, _882; Var _575, _576; List _564, _589, _687; if(_863 &&(Var_is(_863 -> car, 806120) &&(_864 = Var_list_payload(_863 -> car), 1)) && _864 &&(_865 = _864 ->cdr) &&(_866 = _865 ->cdr) &&(_867 = _866 ->cdr) &&(_868 = _867 ->cdr) &&(Var_is(_868 -> car, 806120) &&(_869 = Var_list_payload(_868 -> car), 1)) && _869 && _869 ->car.u64 == 9224497965041855654ULL &&(_870 = _869 ->cdr, 1) &&(_564 = _870, 1) && !(_871 = _868 ->cdr) &&(_872 = _863 ->cdr) &&(Var_is(_872 -> car, 806120) &&(_873 = Var_list_payload(_872 -> car), 1)) && _873 && Var_equal(_873 -> car, Var_list_payload(__347 -> cdr -> car) -> car) &&(_874 = _873 ->cdr) &&(_875 = _874 ->cdr) &&(_876 = _875 ->cdr) &&(_575 = _876 ->car, 1) &&(_877 = _876 ->cdr) &&(_576 = _877 ->car, 1) &&(_878 = _877 ->cdr) &&(Var_is(_878 -> car, 806120) &&(_879 = Var_list_payload(_878 -> car), 1)) && _879 && _879 ->car.u64 == 9224498094476456422ULL &&(_880 = _879 ->cdr, 1) &&(_589 = _880, 1) &&(_881 = _878 ->cdr, 1) &&(_687 = _881, 1) && !(_882 = _872 ->cdr)){
       List templates;
-      templates = _551;
+      templates = _564;
       Var forward;
-      forward = _562;
+      forward = _575;
       Var reverse;
-      reverse = _563;
+      reverse = _576;
       List bound;
-      bound = _576;
+      bound = _589;
       List members;
-      members = _674;
+      members = _687;
       {
         Map variables = Map_new(), bindings = Map_new(), resolved = Map_new();
         {
           List pair;
-          List _194 = bound;
-          List _195 = _194;
-          Var _196;
-          while(List_try_next(_194, &(_195), &(_196))){
-            pair = Var_list_payload(_196);
+          List _201 = bound;
+          List _202 = _201;
+          Var _203;
+          while(List_try_next(_201, &(_202), &(_203))){
+            pair = Var_list_payload(_203);
             {
-              List _862 = pair;
-              String name = Var_as_string(List_getindex(_862, 0));
-              Type type = Var_type(List_getindex(_862, 1));
+              List _885 = pair;
+              String name = Var_as_string(List_getindex(_885, 0));
+              Type type = Var_type(List_getindex(_885, 1));
               Map_setindex(variables, String_var(name), int_var(1));
               Map_setindex(bindings, String_var(name), List_var(type));
             }
@@ -2890,11 +2942,11 @@ static int _reuse_conformance(Compiler c, Type base, Type participant){
         }
         {
           List member;
-          List _200 = members;
-          List _201 = _200;
-          Var _202;
-          while(List_try_next(_200, &(_201), &(_202))){
-            member = Var_list_payload(_202);
+          List _207 = members;
+          List _208 = _207;
+          Var _209;
+          while(List_try_next(_207, &(_208), &(_209))){
+            member = Var_list_payload(_209);
             Map_setindex(resolved, List_car(member), List_var(member));
           }
 
@@ -2902,15 +2954,15 @@ static int _reuse_conformance(Compiler c, Type base, Type participant){
         Array rows = Array_new();
         {
           List template;
-          List _206 = templates;
-          List _207 = _206;
-          Var _208;
-          while(List_try_next(_206, &(_207), &(_208))){
-            template = Var_list_payload(_208);
+          List _213 = templates;
+          List _214 = _213;
+          Var _215;
+          while(List_try_next(_213, &(_214), &(_215))){
+            template = Var_list_payload(_215);
             {
-              List _863 = template;
-              String member = Var_as_string(List_getindex(_863, 0));
-              Type type = Var_type(List_getindex(_863, 1));
+              List _886 = template;
+              String member = Var_as_string(List_getindex(_886, 0));
+              Type type = Var_type(List_getindex(_886, 1));
               Type expected = _substitute_signature(type, variables, bindings);
               Array_push(rows, List_var(f10_resolution____recorded_row(Map_getindex(resolved, String_var(member)), member, expected, type)));
             }
@@ -2919,7 +2971,7 @@ static int _reuse_conformance(Compiler c, Type base, Type participant){
 
         }
         Map_setindex(c -> conforms, List_var(cons(List_var(base), cons(List_var(participant), NULL))), List_var(({
-          Var _864 = List_var(base);  Var _865 = List_var(participant);  Var _866 = forward;  Var _867 = reverse;  Var _868 = Map_var(variables);  Var _869 = Map_var(bindings);  Var _870 = List_var(cons(__47, Array_list_free(rows)));  cons(__241, cons(_864, cons(_865, cons(_866, cons(_867, cons(_868, cons(_869, cons(_870, NULL))))))));
+          Var _887 = List_var(base);  Var _888 = List_var(participant);  Var _889 = forward;  Var _890 = reverse;  Var _891 = Map_var(variables);  Var _892 = Map_var(bindings);  Var _893 = List_var(cons(__47, Array_list_free(rows)));  cons(__241, cons(_887, cons(_888, cons(_889, cons(_890, cons(_891, cons(_892, cons(_893, NULL))))))));
         }
         )));
         return 1;
@@ -2937,27 +2989,27 @@ static List _unused_recorded(Compiler c){
   Array candidates = Array_new(), unused = Array_new();
   {
     Var key;
-    Iter _211 = Map_keys(c -> protocol_helpers, &(struct Iter){
+    Iter _218 = Map_keys(c -> protocol_helpers, &(struct Iter){
       int_var(0)
     }
     );
-    Var _212;
-    while(Iter_try_next(_211, &(_212))){
-      key = _212;
+    Var _219;
+    while(Iter_try_next(_218, &(_219))){
+      key = _219;
       {
-        Var _876 = key;
-        int _872 = ! Var_is(_876, 806120);
-        List _871 = Var_list_payload(_876);
-        if(! _872){List _873, _874, _875; Var _551, _562; if(_871 && Var_equal(_871 -> car, __350 -> car) &&(_873 = _871 ->cdr) &&(_551 = _873 ->car, 1) && Var_is(_873 -> car, 806120) &&(_874 = _873 ->cdr) &&(_562 = _874 ->car, 1) && Var_is(_874 -> car, 806120) && !(_875 = _874 ->cdr)){
+        Var _899 = key;
+        int _895 = ! Var_is(_899, 806120);
+        List _894 = Var_list_payload(_899);
+        if(! _895){List _896, _897, _898; Var _564, _575; if(_894 && Var_equal(_894 -> car, __350 -> car) &&(_896 = _894 ->cdr) &&(_564 = _896 ->car, 1) && Var_is(_896 -> car, 806120) &&(_897 = _896 ->cdr) &&(_575 = _897 ->car, 1) && Var_is(_897 -> car, 806120) && !(_898 = _897 ->cdr)){
           Var base;
-          base = _551;
+          base = _564;
           Var participant;
-          participant = _562;
-          Var _209 = base;
-          Var _210 = participant;
+          participant = _575;
+          Var _216 = base;
+          Var _217 = participant;
           {
-            Type base = Var_type(_209);
-            Type participant = Var_type(_210);
+            Type base = Var_type(_216);
+            Type participant = Var_type(_217);
             Array_push(candidates, List_var(cons(List_var(base), cons(List_var(participant), NULL))));
           }
 
@@ -2972,11 +3024,11 @@ static List _unused_recorded(Compiler c){
 }
 {
   List pair;
-  Array _219 = candidates;
-  int _220 = 0;
-  Var _221;
-  while(Array_try_next(_219, &(_220), &(_221))){
-    pair = Var_list_payload(_221);
+  Array _226 = candidates;
+  int _227 = 0;
+  Var _228;
+  while(Array_try_next(_226, &(_227), &(_228))){
+    pair = Var_list_payload(_228);
     {
       List row = f10_resolution____recorded(c, Var_type(List_car(pair)), Var_type(List_cadr(pair)));
       if(List_truth(row) && !(Map_contains(c -> conforms, List_var(pair)))) Array_push(unused, List_var(cons(List_var(pair), cons(List_var(row), NULL))));
@@ -2992,11 +3044,11 @@ return Array_list_free(unused);
 static int f10_resolution____has_default(List members){
   {
     List member;
-    List _225 = members;
-    List _226 = _225;
-    Var _227;
-    while(List_try_next(_225, &(_226), &(_227))){
-      member = Var_list_payload(_227);
+    List _232 = members;
+    List _233 = _232;
+    Var _234;
+    while(List_try_next(_232, &(_233), &(_234))){
+      member = Var_list_payload(_234);
       if(x2c_var_equal_lane(List_cadr(member), Symbol_var(4507969008424))) return 1;
     }
 
@@ -3006,19 +3058,19 @@ static int f10_resolution____has_default(List members){
 
 static List f10_resolution____recorded_row(Var recorded, String member, Type expected, Type template){
   {
-    Var _882 = recorded;
-    int _878 = ! Var_is(_882, 806120);
-    List _877 = Var_list_payload(_882);
-    if(! _878){List _879, _880, _881; Var _551, _562; if(_877 &&(_879 = _877 ->cdr) &&(_551 = _879 ->car, 1) && Var_is(_879 -> car, 1328354264) &&(_880 = _879 ->cdr) &&(_562 = _880 ->car, 1) && Var_is(_880 -> car, 1318210446) && !(_881 = _880 ->cdr)){
+    Var _905 = recorded;
+    int _901 = ! Var_is(_905, 806120);
+    List _900 = Var_list_payload(_905);
+    if(! _901){List _902, _903, _904; Var _564, _575; if(_900 &&(_902 = _900 ->cdr) &&(_564 = _902 ->car, 1) && Var_is(_902 -> car, 1328354264) &&(_903 = _902 ->cdr) &&(_575 = _903 ->car, 1) && Var_is(_903 -> car, 1318210446) && !(_904 = _903 ->cdr)){
       Var status;
-      status = _551;
+      status = _564;
       Var source;
-      source = _562;
-      Var _228 = status;
-      Var _229 = source;
+      source = _575;
+      Var _235 = status;
+      Var _236 = source;
       {
-        Symbol status = Var_symbol(_228);
-        String source = Var_as_string(_229);
+        Symbol status = Var_symbol(_235);
+        String source = Var_as_string(_236);
         {
           Symbol kind = status == 4507969008424 ? 1069735087282 : 949130;
           return cons(String_var(member), cons(Symbol_var(status), cons(String_var(source), cons(List_var(expected), cons(Symbol_var(kind), cons(List_var(template), NULL))))));
@@ -3045,32 +3097,32 @@ List Compiler_protocol_member_names(Compiler c, Type participant){
   Type base = NULL;
   {
     Type current;
-    List _247 = _ancestry(c, Type_canonicalize(participant));
-    List _248 = _247;
-    Var _249;
-    while(List_try_next(_247, &(_248), &(_249))){
-      current = Var_type(_249);
+    List _254 = _ancestry(c, Type_canonicalize(participant));
+    List _255 = _254;
+    Var _256;
+    while(List_try_next(_254, &(_255), &(_256))){
+      current = Var_type(_256);
       {
-        List _236;
-        List _241 = protocols;
-        List _242 = _241;
-        Var _243;
-        while(List_try_next(_241, &(_242), &(_243))){
-          _236 = Var_list_payload(_243);
+        List _243;
+        List _248 = protocols;
+        List _249 = _248;
+        Var _250;
+        while(List_try_next(_248, &(_249), &(_250))){
+          _243 = Var_list_payload(_250);
           {
-            base = Var_type(List_car(_236));
+            base = Var_type(List_car(_243));
             if(! _is_adopted(c, base, current)) continue;
-            List _237 = Compiler_protocol_members_for(c, current, base);
-            if(! List_truth(_237)) continue;
-            rows = List_cdr(Var_list(List_last(_237)));
+            List _244 = Compiler_protocol_members_for(c, current, base);
+            if(! List_truth(_244)) continue;
+            rows = List_cdr(Var_list(List_last(_244)));
             {
               {
                 List row;
-                List _233 = rows;
-                List _234 = _233;
-                Var _235;
-                while(List_try_next(_233, &(_234), &(_235))){
-                  row = Var_list_payload(_235);
+                List _240 = rows;
+                List _241 = _240;
+                Var _242;
+                while(List_try_next(_240, &(_241), &(_242))){
+                  row = Var_list_payload(_242);
                   {
                     String name = Var_as_string(List_car(row));
                     if(String_truth(name) && !(Map_contains(seen, String_var(name)))){
@@ -3103,32 +3155,12 @@ int Compiler_protocol_rejects_direct_member(Compiler c, Type participant, String
   if(! __648) __649();
   Type owner = Type_canonicalize(participant);
   int rejects = 0;
-  Var _256;
-  if(Map_try_get(c -> proto_cache, List_var(cons(String_var(__352), cons(List_var(owner), cons(String_var(member), NULL)))), &(_256))) rejects = Var_int(Var_convert_at(_256, 3453797, ({ static const X2CErrorSite _1198 = {.file = "../../src/protocol/lookup.x",.function = "Compiler_protocol_rejects_direct_member",.line = 64}; & _1198; })));
+  Var _257;
+  if(Map_try_get(c -> proto_cache, List_var(cons(String_var(__352), cons(List_var(owner), cons(String_var(member), NULL)))), &(_257))) rejects = Var_int(Var_convert_at(_257, 3453797, ({ static const X2CErrorSite _1221 = {.file = "../../src/protocol/lookup.x",.function = "Compiler_protocol_rejects_direct_member",.line = 62}; & _1221; })));
   else{
     {
-      List protocols = f6_lookup____ordered_occurrences(c);
-      {
-        Type ancestor;
-        List _253 = _ancestry(c, owner);
-        List _254 = _253;
-        Var _255;
-        while(List_try_next(_253, &(_254), &(_255))){
-          ancestor = Var_type(_255);
-          {
-            List row = f6_lookup____member_row(c, protocols, ancestor, member);
-            if(List_truth(row)){
-              Symbol status = Var_symbol(List_cadr(row));
-              if(status != 647492367624) rejects = List_equal(Type_list(ancestor), Type_list(owner)) ? 1 : 2;
-              break;
-            }
-
-          }
-
-        }
-
-      }
-
+      List row = f6_lookup____member_row(c, f6_lookup____ordered_occurrences(c), owner, member);
+      rejects = List_truth(row) && ! x2c_var_equal_lane(List_cadr(row), Symbol_var(647492367624));
     }
     ;
     Map_setindex(c -> proto_cache, List_var(cons(String_var(__352), cons(List_var(owner), cons(String_var(member), NULL)))), int_var(rejects));
@@ -3141,21 +3173,21 @@ void Compiler_dump_conformance(Compiler c, Map globs){
   Array names = Array_new();
   {
     Var key, value;
-    Map _261 = globs;
-    unsigned _262 = 0;
-    Var _263;
+    Map _262 = globs;
+    unsigned _263 = 0;
     Var _264;
-    while(Map_try_next(_261, &(_262), &(_263), &(_264))){
-      key = _263;
-      value = _264;
+    Var _265;
+    while(Map_try_next(_262, &(_263), &(_264), &(_265))){
+      key = _264;
+      value = _265;
       {
-        List _883 = cons(key, cons(value, NULL));
-        {List _884, _885, _886, _887, _888; Var _551; if(_883 &&(Var_is(_883 -> car, 806120) &&(_884 = Var_list_payload(_883 -> car), 1)) && _884 &&(_551 = _884 ->car, 1) && Var_is(_884 -> car, 1318210446) && !(_885 = _884 ->cdr) &&(_886 = _883 ->cdr) &&(Var_is(_886 -> car, 806120) &&(_887 = Var_list_payload(_886 -> car), 1)) && _887 && _887 ->car.u64 == 9224497981422903628ULL && !(_888 = _886 ->cdr)){
+        List _906 = cons(key, cons(value, NULL));
+        {List _907, _908, _909, _910, _911; Var _564; if(_906 &&(Var_is(_906 -> car, 806120) &&(_907 = Var_list_payload(_906 -> car), 1)) && _907 &&(_564 = _907 ->car, 1) && Var_is(_907 -> car, 1318210446) && !(_908 = _907 ->cdr) &&(_909 = _906 ->cdr) &&(Var_is(_909 -> car, 806120) &&(_910 = Var_list_payload(_909 -> car), 1)) && _910 && _910 ->car.u64 == 9224497981422903628ULL && !(_911 = _909 ->cdr)){
           Var name;
-          name = _551;
-          Var _257 = name;
+          name = _564;
+          Var _258 = name;
           {
-            String name = Var_as_string(_257);
+            String name = Var_as_string(_258);
             Array_push(names, String_var(name));
           }
 
@@ -3173,26 +3205,26 @@ List protocols = f6_lookup____ordered_occurrences(c), rows = NULL;
 Type base = NULL;
 {
   String candidate;
-  Array _276 = names;
-  int _277 = 0;
-  Var _278;
-  while(Array_try_next(_276, &(_277), &(_278))){
-    candidate = Var_as_string(_278);
+  Array _277 = names;
+  int _278 = 0;
+  Var _279;
+  while(Array_try_next(_277, &(_278), &(_279))){
+    candidate = Var_as_string(_279);
     {
       Type participant = List_type(cons(String_var(candidate), NULL));
       {
-        List _265;
-        List _270 = protocols;
-        List _271 = _270;
-        Var _272;
-        while(List_try_next(_270, &(_271), &(_272))){
-          _265 = Var_list_payload(_272);
+        List _266;
+        List _271 = protocols;
+        List _272 = _271;
+        Var _273;
+        while(List_try_next(_271, &(_272), &(_273))){
+          _266 = Var_list_payload(_273);
           {
-            base = Var_type(List_car(_265));
+            base = Var_type(List_car(_266));
             if(! _is_adopted(c, base, participant)) continue;
-            List _266 = Compiler_protocol_members_for(c, participant, base);
-            if(! List_truth(_266)) continue;
-            rows = List_cdr(Var_list(List_last(_266)));
+            List _267 = Compiler_protocol_members_for(c, participant, base);
+            if(! List_truth(_267)) continue;
+            rows = List_cdr(Var_list(List_last(_267)));
             {
               f6_lookup____dump_row("conformance", _owns_adoption(c, base, participant), base, participant, rows);
             }
@@ -3213,16 +3245,17 @@ Array_free(names);
 
 List Compiler_resolve_protocol_member(Compiler c, Type participant, String member_name){
   if(! __648) __649();
-  List resolved = f6_lookup____resolve_member(c, Type_canonicalize(participant), member_name);
+  List ancestry = _ancestry(c, Type_canonicalize(participant));
+  List resolved = f6_lookup____resolve_member(c, ancestry, member_name);
   if(! List_truth(resolved)) return NULL;
-  List _889 = resolved;
-  String spelling = Var_as_string(List_getindex(_889, 0));
-  Type signature = Var_type(List_getindex(_889, 1));
-  if(String_equal(spelling, c -> fn_name)) return NULL;
-  return({
-    Var _890 = List_var(Sym_reference(c -> sym, cons(String_var(spelling), NULL), NULL));  cons(_890, cons(List_var(signature), NULL));
-  }
-  );
+  List nearer = f6_lookup____nearer_method(c, ancestry, member_name, Var_as_string(List_car(resolved)));
+  return f6_lookup____member_reference(c, List_truth(nearer) ? nearer : resolved);
+}
+
+List Compiler_exact_protocol_member(Compiler c, Type participant, String member_name){
+  if(! __648) __649();
+  List resolved = f6_lookup____resolve_member(c, cons(List_var(Type_canonicalize(participant)), NULL), member_name);
+  return List_truth(resolved) ? f6_lookup____member_reference(c, resolved) : NULL;
 }
 
 List Compiler_protocol_members_for(Compiler c, Type participant, Type base){
@@ -3254,8 +3287,8 @@ int Type_is_typedef_name(Type);
 
 static List _ancestry(Compiler c, Type participant){
   List result = NULL;
-  Var _279;
-  if(Map_try_get(c -> proto_cache, List_var(cons(String_var(__353), cons(List_var(participant), NULL))), &(_279))) result = Var_list_payload(_279);
+  Var _280;
+  if(Map_try_get(c -> proto_cache, List_var(cons(String_var(__353), cons(List_var(participant), NULL))), &(_280))) result = Var_list_payload(_280);
   else{
     {
       Array ancestry = Array_new();
@@ -3276,21 +3309,21 @@ static List _ancestry(Compiler c, Type participant){
 static List f6_lookup____ordered_occurrences(Compiler c){
   if(c -> import_protocols) f6_lookup____install_imports(c);
   List result = NULL;
-  Var _287;
-  if(Map_try_get(c -> proto_cache, Symbol_var(1166557139931428), &(_287))) result = Var_list_payload(_287);
+  Var _288;
+  if(Map_try_get(c -> proto_cache, Symbol_var(1166557139931428), &(_288))) result = Var_list_payload(_288);
   else{
     {
       Array ordered = Array_new();
       {
         Type base;
         List occurrence;
-        Map _283 = c -> protocols;
-        unsigned _284 = 0;
-        Var _285;
+        Map _284 = c -> protocols;
+        unsigned _285 = 0;
         Var _286;
-        while(Map_try_next(_283, &(_284), &(_285), &(_286))){
-          base = Var_type(_285);
-          occurrence = Var_list_payload(_286);
+        Var _287;
+        while(Map_try_next(_284, &(_285), &(_286), &(_287))){
+          base = Var_type(_286);
+          occurrence = Var_list_payload(_287);
           Array_push(ordered, List_var(cons(List_var(base), cons(List_var(occurrence), NULL))));
         }
 
@@ -3315,26 +3348,26 @@ static List f6_lookup____member_row(Compiler c, List protocols, Type participant
   Type base = NULL;
   List rows = NULL;
   {
-    List _294;
-    List _299 = protocols;
-    List _300 = _299;
-    Var _301;
-    while(List_try_next(_299, &(_300), &(_301))){
-      _294 = Var_list_payload(_301);
+    List _295;
+    List _300 = protocols;
+    List _301 = _300;
+    Var _302;
+    while(List_try_next(_300, &(_301), &(_302))){
+      _295 = Var_list_payload(_302);
       {
-        base = Var_type(List_car(_294));
+        base = Var_type(List_car(_295));
         if(! _is_adopted(c, base, participant)) continue;
-        List _295 = Compiler_protocol_members_for(c, participant, base);
-        if(! List_truth(_295)) continue;
-        rows = List_cdr(Var_list(List_last(_295)));
+        List _296 = Compiler_protocol_members_for(c, participant, base);
+        if(! List_truth(_296)) continue;
+        rows = List_cdr(Var_list(List_last(_296)));
         {
           {
             List row;
-            List _291 = rows;
-            List _292 = _291;
-            Var _293;
-            while(List_try_next(_291, &(_292), &(_293))){
-              row = Var_list_payload(_293);
+            List _292 = rows;
+            List _293 = _292;
+            Var _294;
+            while(List_try_next(_292, &(_293), &(_294))){
+              row = Var_list_payload(_294);
               if(x2c_var_equal_lane(List_car(row), String_var(member))) return row;
             }
 
@@ -3354,27 +3387,27 @@ static void f6_lookup____dump_row(const char * kind, int owned, Type base, Type 
   printf("(%s %s %s %s", kind, owned ? "owned" : "visible", x2c_string_text(List_repr(Type_list(base))), x2c_string_text(List_repr(Type_list(participant))));
   {
     List row;
-    List _308 = rows;
-    List _309 = _308;
-    Var _310;
-    while(List_try_next(_308, &(_309), &(_310))){
-      row = Var_list_payload(_310);
+    List _309 = rows;
+    List _310 = _309;
+    Var _311;
+    while(List_try_next(_309, &(_310), &(_311))){
+      row = Var_list_payload(_311);
       {
-        List _891 = row;
-        {List _892, _893, _894, _895, _896, _897; Var _551, _562, _563; if(_891 &&(_551 = _891 ->car, 1) && Var_is(_891 -> car, 1318210446) &&(_892 = _891 ->cdr) &&(_562 = _892 ->car, 1) && Var_is(_892 -> car, 1328354264) &&(_893 = _892 ->cdr) &&(_563 = _893 ->car, 1) && Var_is(_893 -> car, 1318210446) &&(_894 = _893 ->cdr) &&(_895 = _894 ->cdr) &&(_896 = _895 ->cdr) && !(_897 = _896 ->cdr)){
+        List _912 = row;
+        {List _913, _914, _915, _916, _917, _918; Var _564, _575, _576; if(_912 &&(_564 = _912 ->car, 1) && Var_is(_912 -> car, 1318210446) &&(_913 = _912 ->cdr) &&(_575 = _913 ->car, 1) && Var_is(_913 -> car, 1328354264) &&(_914 = _913 ->cdr) &&(_576 = _914 ->car, 1) && Var_is(_914 -> car, 1318210446) &&(_915 = _914 ->cdr) &&(_916 = _915 ->cdr) &&(_917 = _916 ->cdr) && !(_918 = _917 ->cdr)){
           Var member;
-          member = _551;
+          member = _564;
           Var status;
-          status = _562;
+          status = _575;
           Var source;
-          source = _563;
-          Var _302 = member;
-          Var _303 = status;
-          Var _304 = source;
+          source = _576;
+          Var _303 = member;
+          Var _304 = status;
+          Var _305 = source;
           {
-            String member = Var_as_string(_302);
-            Symbol status = Var_symbol(_303);
-            String source = Var_as_string(_304);
+            String member = Var_as_string(_303);
+            Symbol status = Var_symbol(_304);
+            String source = Var_as_string(_305);
             {
               const char * name = NULL, * punctuation = "none";
               switch(status){
@@ -3407,14 +3440,13 @@ static void f6_lookup____dump_row(const char * kind, int owned, Type base, Type 
 printf(")\n");
 }
 
-static List f6_lookup____resolve_member(Compiler c, Type participant, String member_name){
-  List key = cons(String_var(__354), cons(List_var(participant), cons(String_var(member_name), NULL))), selected = NULL;
-  Var _311;
-  if(Map_try_get(c -> proto_cache, List_var(key), &(_311))) selected = Var_list_payload(_311);
+static List f6_lookup____resolve_member(Compiler c, List ancestry, String member_name){
+  List key = cons(String_var(__354), cons(List_var(ancestry), cons(String_var(member_name), NULL))), selected = NULL;
+  Var _312;
+  if(Map_try_get(c -> proto_cache, List_var(key), &(_312))) selected = Var_list_payload(_312);
   else{
     {
       List protocols = f6_lookup____ordered_occurrences(c);
-      List ancestry = _ancestry(c, participant);
       selected = f6_lookup____generated_member(c, ancestry, member_name);
       if(! List_truth(selected)) selected = f6_lookup____base_alias(c, protocols, ancestry, member_name);
       if(! List_truth(selected)) selected = f6_lookup____adopted_member(c, protocols, ancestry, member_name);
@@ -3425,26 +3457,75 @@ static List f6_lookup____resolve_member(Compiler c, Type participant, String mem
   return selected;
 }
 
+static List f6_lookup____member_reference(Compiler c, List resolved){
+  List _919 = resolved;
+  String spelling = Var_as_string(List_getindex(_919, 0));
+  Type signature = Var_type(List_getindex(_919, 1));
+  if(String_equal(spelling, c -> fn_name)) return NULL;
+  return({
+    Var _920 = List_var(Sym_reference(c -> sym, cons(String_var(spelling), NULL), NULL));  cons(_920, cons(List_var(signature), NULL));
+  }
+  );
+}
+
+static List f6_lookup____nearer_method(Compiler c, List ancestry, String member, String selected){
+  {
+    Type owner;
+    List _322 = ancestry;
+    List _323 = _322;
+    Var _324;
+    while(List_try_next(_322, &(_323), &(_324))){
+      owner = Var_type(_324);
+      {
+        String spelling = _member_spelling(owner, member);
+        if(String_equal(spelling, selected)) return NULL;
+        if(String_equal(spelling, c -> fn_name)) continue;
+        {
+          List entry;
+          List _316 = f6_lookup____ordered_occurrences(c);
+          List _317 = _316;
+          Var _318;
+          while(List_try_next(_316, &(_317), &(_318))){
+            entry = Var_list_payload(_318);
+            {
+              Type base = Var_type(List_car(entry));
+              if(!(List_contains(ancestry, List_var(base))) && ! List_truth(Compiler_protocol_members_for(c, Var_type(List_car(ancestry)), base))) continue;
+              List method = _conforming_method(c, base, owner, member);
+              if(List_truth(method)) return method;
+            }
+
+          }
+
+        }
+
+      }
+
+    }
+
+  }
+  return NULL;
+}
+
 static List f6_lookup____generated_member(Compiler c, List ancestry, String member){
   {
     Type current;
-    List _315 = ancestry;
-    List _316 = _315;
-    Var _317;
-    while(List_try_next(_315, &(_316), &(_317))){
-      current = Var_type(_317);
+    List _328 = ancestry;
+    List _329 = _328;
+    Var _330;
+    while(List_try_next(_328, &(_329), &(_330))){
+      current = Var_type(_330);
       {
         List decision = _generated_owner(c, current, member);
         {
-          List _898 = decision;
+          List _921 = decision;
           switch(0){
-            default:{List _899, _900; Var _551, _562, _563; if(_898 &&(_551 = _898 ->car, 1) &&(_898 ->car.u64 == 9224497963165485514ULL || _898 ->car.u64 == 9224498176085215464ULL) &&(_899 = _898 ->cdr) &&(_562 = _899 ->car, 1) &&(_900 = _899 ->cdr) &&(_563 = _900 ->car, 1)){{
+            default:{List _922, _923; Var _564, _575, _576; if(_921 &&(_564 = _921 ->car, 1) &&(_921 ->car.u64 == 9224497963165485514ULL || _921 ->car.u64 == 9224498176085215464ULL) &&(_922 = _921 ->cdr) &&(_575 = _922 ->car, 1) &&(_923 = _922 ->cdr) &&(_576 = _923 ->car, 1)){{
               Var kind;
-              kind = _551;
+              kind = _564;
               Var first;
-              first = _562;
+              first = _575;
               Var second;
-              second = _563;
+              second = _576;
               _report_collision(c, current, member, Var_symbol(kind), Var_list_payload(first), Var_list_payload(second));
             }
             break;}}
@@ -3452,10 +3533,10 @@ static List f6_lookup____generated_member(Compiler c, List ancestry, String memb
 
         }
         {
-          List _901 = decision;
-          {List _902, _903, _904, _905, _906; Var _551; if(_901 && _901 ->car.u64 == 9224497936794612068ULL &&(_902 = _901 ->cdr) &&(_903 = _902 ->cdr) &&(_904 = _903 ->cdr) &&(_551 = _904 ->car, 1) &&(_905 = _904 ->cdr) && !(_906 = _905 ->cdr)){
+          List _924 = decision;
+          {List _925, _926, _927, _928, _929; Var _564; if(_924 && _924 ->car.u64 == 9224497936794612068ULL &&(_925 = _924 ->cdr) &&(_926 = _925 ->cdr) &&(_927 = _926 ->cdr) &&(_564 = _927 ->car, 1) &&(_928 = _927 ->cdr) && !(_929 = _928 ->cdr)){
             Var signature;
-            signature = _551;
+            signature = _564;
             {
               String source = _member_spelling(current, member);
               return cons(String_var(source), cons(signature, NULL));
@@ -3478,15 +3559,15 @@ return NULL;
 static List f6_lookup____base_alias(Compiler c, List protocols, List ancestry, String member){
   {
     List entry;
-    List _321 = protocols;
-    List _322 = _321;
-    Var _323;
-    while(List_try_next(_321, &(_322), &(_323))){
-      entry = Var_list_payload(_323);
+    List _334 = protocols;
+    List _335 = _334;
+    Var _336;
+    while(List_try_next(_334, &(_335), &(_336))){
+      entry = Var_list_payload(_336);
       {
-        List _907 = entry;
-        Type base = Var_type(List_getindex(_907, 0));
-        List occurrence = Var_list_payload(List_getindex(_907, 1));
+        List _930 = entry;
+        Type base = Var_type(List_getindex(_930, 0));
+        List occurrence = Var_list_payload(List_getindex(_930, 1));
         if(!(List_contains(ancestry, List_var(base)))) continue;
         String base_name = _base_name(base);
         if(! String_truth(base_name)) continue;
@@ -3508,11 +3589,11 @@ static List f6_lookup____base_alias(Compiler c, List protocols, List ancestry, S
 static int f6_lookup____declares_member(List rows, String member){
   {
     List row;
-    List _327 = rows;
-    List _328 = _327;
-    Var _329;
-    while(List_try_next(_327, &(_328), &(_329))){
-      row = Var_list_payload(_329);
+    List _340 = rows;
+    List _341 = _340;
+    Var _342;
+    while(List_try_next(_340, &(_341), &(_342))){
+      row = Var_list_payload(_342);
       if(x2c_var_equal_lane(List_car(row), String_var(member))) return 1;
     }
 
@@ -3523,34 +3604,34 @@ static int f6_lookup____declares_member(List rows, String member){
 static List f6_lookup____adopted_member(Compiler c, List protocols, List ancestry, String member){
   {
     Type current;
-    List _336 = ancestry;
-    List _337 = _336;
-    Var _338;
-    while(List_try_next(_336, &(_337), &(_338))){
-      current = Var_type(_338);
+    List _349 = ancestry;
+    List _350 = _349;
+    Var _351;
+    while(List_try_next(_349, &(_350), &(_351))){
+      current = Var_type(_351);
       {
         List row = f6_lookup____member_row(c, protocols, current, member);
         if(! List_truth(row)) continue;
         {
-          List _908 = row;
-          {List _909, _910, _911, _912, _913, _914; Var _551, _562, _563; if(_908 &&(_909 = _908 ->cdr) &&(_551 = _909 ->car, 1) && Var_is(_909 -> car, 1328354264) &&(_910 = _909 ->cdr) &&(_562 = _910 ->car, 1) && Var_is(_910 -> car, 1318210446) &&(_911 = _910 ->cdr) &&(_563 = _911 ->car, 1) && Var_is(_911 -> car, 806120) &&(_912 = _911 ->cdr) &&(_913 = _912 ->cdr) && !(_914 = _913 ->cdr)){
+          List _931 = row;
+          {List _932, _933, _934, _935, _936, _937; Var _564, _575, _576; if(_931 &&(_932 = _931 ->cdr) &&(_564 = _932 ->car, 1) && Var_is(_932 -> car, 1328354264) &&(_933 = _932 ->cdr) &&(_575 = _933 ->car, 1) && Var_is(_933 -> car, 1318210446) &&(_934 = _933 ->cdr) &&(_576 = _934 ->car, 1) && Var_is(_934 -> car, 806120) &&(_935 = _934 ->cdr) &&(_936 = _935 ->cdr) && !(_937 = _936 ->cdr)){
             Var status;
-            status = _551;
+            status = _564;
             Var source;
-            source = _562;
+            source = _575;
             Var signature;
-            signature = _563;
-            Var _330 = status;
-            Var _331 = source;
-            Var _332 = signature;
+            signature = _576;
+            Var _343 = status;
+            Var _344 = source;
+            Var _345 = signature;
             {
-              Symbol status = Var_symbol(_330);
-              String source = Var_as_string(_331);
-              Type signature = Var_type(_332);
+              Symbol status = Var_symbol(_343);
+              String source = Var_as_string(_344);
+              Type signature = Var_type(_345);
               {
                 if(status == 647492367624) return cons(String_var(source), cons(List_var(signature), NULL));
                 if(status == 942951818) return({
-                  Var _915 = String_var(_member_spelling(current, member));  cons(_915, cons(List_var(signature), NULL));
+                  Var _938 = String_var(_member_spelling(current, member));  cons(_938, cons(List_var(signature), NULL));
                 }
                 );
               }
@@ -3573,8 +3654,8 @@ return NULL;
 
 static List _generated_owner(Compiler c, Type participant, String member){
   List key = cons(String_var(__355), cons(List_var(participant), cons(String_var(member), NULL))), owner = NULL;
-  Var _339;
-  if(Map_try_get(c -> proto_cache, List_var(key), &(_339))) owner = Var_list_payload(_339);
+  Var _352;
+  if(Map_try_get(c -> proto_cache, List_var(key), &(_352))) owner = Var_list_payload(_352);
   else{
     {
       owner = f6_lookup____generated_decision(c, participant, member);
@@ -3593,26 +3674,26 @@ static List f6_lookup____generated_decision(Compiler c, Type participant, String
   Type base = NULL;
   List rows = NULL;
   {
-    List _346;
-    List _351 = f6_lookup____ordered_occurrences(c);
-    List _352 = _351;
-    Var _353;
-    while(List_try_next(_351, &(_352), &(_353))){
-      _346 = Var_list_payload(_353);
+    List _359;
+    List _364 = f6_lookup____ordered_occurrences(c);
+    List _365 = _364;
+    Var _366;
+    while(List_try_next(_364, &(_365), &(_366))){
+      _359 = Var_list_payload(_366);
       {
-        base = Var_type(List_car(_346));
+        base = Var_type(List_car(_359));
         if(! _is_adopted(c, base, participant)) continue;
-        List _347 = Compiler_protocol_members_for(c, participant, base);
-        if(! List_truth(_347)) continue;
-        rows = List_cdr(Var_list(List_last(_347)));
+        List _360 = Compiler_protocol_members_for(c, participant, base);
+        if(! List_truth(_360)) continue;
+        rows = List_cdr(Var_list(List_last(_360)));
         {
           {
             List row;
-            List _343 = rows;
-            List _344 = _343;
-            Var _345;
-            while(List_try_next(_343, &(_344), &(_345))){
-              row = Var_list_payload(_345);
+            List _356 = rows;
+            List _357 = _356;
+            Var _358;
+            while(List_try_next(_356, &(_357), &(_358))){
+              row = Var_list_payload(_358);
               if(f6_lookup____consider(&(owners), c, base, row)) return f6_lookup____decision(&(owners));
             }
 
@@ -3630,21 +3711,21 @@ static List f6_lookup____generated_decision(Compiler c, Type participant, String
 
 static int f6_lookup____consider(f6_lookup___GeneratedOwners * g, Compiler c, Type base, List row){
   {
-    List _916 = row;
-    {List _917, _918, _919, _920, _921, _922; Var _551, _562, _563; if(_916 &&(_551 = _916 ->car, 1) && Var_is(_916 -> car, 1318210446) &&(_917 = _916 ->cdr) && _917 ->car.u64 == 9224502444730626856ULL &&(_918 = _917 ->cdr) &&(_562 = _918 ->car, 1) && Var_is(_918 -> car, 1318210446) &&(_919 = _918 ->cdr) &&(_563 = _919 ->car, 1) && Var_is(_919 -> car, 806120) &&(_920 = _919 ->cdr) && _920 ->car.u64 == 9224499006496705714ULL &&(_921 = _920 ->cdr) && !(_922 = _921 ->cdr)){
+    List _939 = row;
+    {List _940, _941, _942, _943, _944, _945; Var _564, _575, _576; if(_939 &&(_564 = _939 ->car, 1) && Var_is(_939 -> car, 1318210446) &&(_940 = _939 ->cdr) && _940 ->car.u64 == 9224502444730626856ULL &&(_941 = _940 ->cdr) &&(_575 = _941 ->car, 1) && Var_is(_941 -> car, 1318210446) &&(_942 = _941 ->cdr) &&(_576 = _942 ->car, 1) && Var_is(_942 -> car, 806120) &&(_943 = _942 ->cdr) && _943 ->car.u64 == 9224499006496705714ULL &&(_944 = _943 ->cdr) && !(_945 = _944 ->cdr)){
       Var member;
-      member = _551;
+      member = _564;
       Var source;
-      source = _562;
+      source = _575;
       Var expected;
-      expected = _563;
-      Var _354 = member;
-      Var _355 = source;
-      Var _356 = expected;
+      expected = _576;
+      Var _367 = member;
+      Var _368 = source;
+      Var _369 = expected;
       {
-        String member = Var_as_string(_354);
-        String source = Var_as_string(_355);
-        Type expected = Var_type(_356);
+        String member = Var_as_string(_367);
+        String source = Var_as_string(_368);
+        Type expected = Var_type(_369);
         if(String_equal(member, (* g).member)){
           Symbol storage = _visibility(c, base, (* g).participant);
           List owner = cons(__356, cons(List_var(base), cons(String_var(source), cons(List_var(expected), cons(Symbol_var(storage), NULL)))));
@@ -3659,7 +3740,7 @@ static int f6_lookup____consider(f6_lookup___GeneratedOwners * g, Compiler c, Ty
           }
           else if((* g).first_storage != storage){
             (* g).result =({
-              Var _923 = List_var((* g).first_linkage);  cons(__357, cons(_923, cons(List_var(owner), NULL)));
+              Var _946 = List_var((* g).first_linkage);  cons(__357, cons(_946, cons(List_var(owner), NULL)));
             }
             );
             return 1;
@@ -3681,20 +3762,20 @@ static List f6_lookup____decision(f6_lookup___GeneratedOwners * owners){
   List rows = Array_list_free((* owners).candidates);
   if(List_truth((* owners).result)) return(* owners).result;
   {
-    List _924 = rows;
+    List _947 = rows;
     switch(0){
-      default:{List _925; Var _551; if(_924 &&(_551 = _924 ->car, 1) && !(_925 = _924 ->cdr)){{
+      default:{List _948; Var _564; if(_947 &&(_564 = _947 ->car, 1) && !(_948 = _947 ->cdr)){{
         Var only;
-        only = _551;
+        only = _564;
         return Var_list_payload(only);
       }
-      break;}}{List _925, _926; Var _551, _562; List _563; if(_924 &&(_551 = _924 ->car, 1) &&(_925 = _924 ->cdr) &&(_562 = _925 ->car, 1) &&(_926 = _925 ->cdr, 1) &&(_563 = _926, 1)){{
+      break;}}{List _948, _949; Var _564, _575; List _576; if(_947 &&(_564 = _947 ->car, 1) &&(_948 = _947 ->cdr) &&(_575 = _948 ->car, 1) &&(_949 = _948 ->cdr, 1) &&(_576 = _949, 1)){{
         Var first;
-        first = _551;
+        first = _564;
         Var second;
-        second = _562;
+        second = _575;
         List rest;
-        rest = _563;
+        rest = _576;
         return cons(__358, cons(first, cons(second, rest)));
       }
       break;}}
@@ -3727,10 +3808,10 @@ List Compiler_protocol_helper_call(Compiler c, String name, List call){
   Type type = NULL;
   List binding = Sym_resolve_global(c -> sym, cons(String_var(name), NULL), &(type));
   return cons(__360, cons(List_var(({
-    Var _928 = List_var(Type_declaration_ast(type, binding));  Var _929 = List_var(cons(__361, cons(List_var(({
-      Var _927 = List_var(Type_apply(type));  cons(__117, cons(_927, cons(List_var(call), NULL)));
+    Var _951 = List_var(Type_declaration_ast(type, binding));  Var _952 = List_var(cons(__361, cons(List_var(({
+      Var _950 = List_var(Type_apply(type));  cons(__117, cons(_950, cons(List_var(call), NULL)));
     }
-    )), NULL)));  cons(__362, cons(_928, cons(_929, NULL)));
+    )), NULL)));  cons(__362, cons(_951, cons(_952, NULL)));
   }
   )), NULL));
 }
@@ -3742,11 +3823,11 @@ List Compiler_protocol_discard_helper(Compiler c, Type participant, String membe
   List resolved = Compiler_resolve_protocol_member(c, participant, member);
   if(! List_truth(resolved)) return NULL;
   List binding, signature;
-  List _930 = resolved;
-  binding = Var_list_payload(List_getindex(_930, 0));
-  signature = Var_list_payload(List_getindex(_930, 1));
+  List _953 = resolved;
+  binding = Var_list_payload(List_getindex(_953, 0));
+  signature = Var_list_payload(List_getindex(_953, 1));
   String stem =({
-    Var _931 = String_var(String_lower(Var_str(List_car(Type_list(participant)))));  String_join(NULL, cons(_931, cons(String_var(__69), cons(String_var(member), NULL))));
+    Var _954 = String_var(String_lower(Var_str(List_car(Type_list(participant)))));  String_join(NULL, cons(_954, cons(String_var(__69), cons(String_var(member), NULL))));
   }
   );
   return Compiler_discard_helper(c, binding, List_type(signature), stem, which);
@@ -3771,9 +3852,9 @@ List Compiler_discard_helper(Compiler c, List binding, Type signature, String st
   long callee_identity =(long) binding;
   int fresh = Map_contains(c -> protocol_helpers, String_var(String_join(NULL, cons(String_var(__364), cons(String_var(long_str(callee_identity)), NULL)))));
   if(! fresh &&(Type_is_pointer(resolved_result) || Type_is_aggregate(resolved_result))) return NULL;
-  List _932 = Compiler_forward_parameters(c, Var_list_payload(List_cadr(Var_list(List_car(Type_list(signature))))));
-  List declarations = Var_list_payload(List_getindex(_932, 0));
-  List arguments = Var_list_payload(List_getindex(_932, 1));
+  List _955 = Compiler_forward_parameters(c, Var_list_payload(List_cadr(Var_list(List_car(Type_list(signature))))));
+  List declarations = Var_list_payload(List_getindex(_955, 0));
+  List arguments = Var_list_payload(List_getindex(_955, 1));
   f12_call_helpers___DiscardCall call ={
     .c = c, .binding = binding, .key = key, .signature = signature, .result = result, .stem = stem, .which = which, .fresh = fresh, .exported = exported, .declarations = declarations, .arguments = arguments, .discards = Array_new()
   }
@@ -3786,16 +3867,16 @@ List Compiler_wrapper_function(Compiler c, Type result, List binding, List param
   if(! __648) __649();
   List lowered = Code_lowered(cons(__365, body), NULL);
   return f12_call_helpers____generated_function(c, binding, String_truth(type_name_error(Type_list(result))) || Var_equal(car(Var_list_payload(List_var(binding))), __366) ? cons(__368, cons(__369, cons(List_var(cons(__365, cons(List_var(cons(__370, cons(__371, cons(__373, cons(List_var(({
-    Var _935 = List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(result), NULL))))), NULL));  Var _936 = List_var(({
-      Var _933 = List_var(cons(__375, cons(__397, cons(__398, cons(List_var(binding), NULL)))));  Var _934 = List_var(cons(List_var(cons(__399, cons(List_var(cons(__400, cons(List_var(cons(__375, cons(__412, cons(__390, cons(List_var(params), NULL))))), NULL))), NULL))), NULL));  cons(__413, cons(_933, cons(_934, NULL)));
+    Var _958 = List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(result), NULL))))), NULL));  Var _959 = List_var(({
+      Var _956 = List_var(cons(__375, cons(__397, cons(__398, cons(List_var(binding), NULL)))));  Var _957 = List_var(cons(List_var(cons(__399, cons(List_var(cons(__400, cons(List_var(cons(__375, cons(__412, cons(__390, cons(List_var(params), NULL))))), NULL))), NULL))), NULL));  cons(__413, cons(_956, cons(_957, NULL)));
     }
-    ));  Var _937 = List_var(cons(__362, cons(List_var(cons(__375, cons(__419, cons(__398, cons(List_var(lowered), NULL))))), NULL)));  cons(__271, cons(_935, cons(_936, cons(_937, NULL))));
+    ));  Var _960 = List_var(cons(__362, cons(List_var(cons(__375, cons(__419, cons(__398, cons(List_var(lowered), NULL))))), NULL)));  cons(__271, cons(_958, cons(_959, cons(_960, NULL))));
   }
   )), NULL))))), NULL))), NULL))) : cons(__368, cons(__365, cons(List_var(cons(__370, cons(__371, cons(__373, cons(List_var(({
-    Var _940 = List_var(Type_list(result));  Var _941 = List_var(({
-      Var _938 = Macro_declared(List_var(binding));  Var _939 = List_var(cons(List_var(cons(__399, cons(List_var(cons(__400, params)), NULL))), NULL));  cons(__413, cons(_938, cons(_939, NULL)));
+    Var _963 = List_var(Type_list(result));  Var _964 = List_var(({
+      Var _961 = Macro_declared(List_var(binding));  Var _962 = List_var(cons(List_var(cons(__399, cons(List_var(cons(__400, params)), NULL))), NULL));  cons(__413, cons(_961, cons(_962, NULL)));
     }
-    ));  Var _942 = List_var(cons(__362, cons(List_var(lowered), NULL)));  cons(__271, cons(_940, cons(_941, cons(_942, NULL))));
+    ));  Var _965 = List_var(cons(__362, cons(List_var(lowered), NULL)));  cons(__271, cons(_963, cons(_964, cons(_965, NULL))));
   }
   )), NULL))))), NULL))));
 }
@@ -3811,11 +3892,11 @@ List Compiler_forward_parameters(Compiler c, List types){
   Array declarations = Array_new(), arguments = Array_new();
   {
     Type type;
-    List _360 = types;
-    List _361 = _360;
-    Var _362;
-    while(List_try_next(_360, &(_361), &(_362))){
-      type = Var_type(_362);
+    List _373 = types;
+    List _374 = _373;
+    Var _375;
+    while(List_try_next(_373, &(_374), &(_375))){
+      type = Var_type(_375);
       {
         List binding = Sym_introduce(c -> sym, Compiler_fresh_local(c));
         Array_push(declarations, List_var(Type_parameter_ast(type, binding)));
@@ -3823,7 +3904,7 @@ List Compiler_forward_parameters(Compiler c, List types){
         if(List_truth(Type_list(container))){
           List value = Macro_typed(Type_list(container), List_var(binding));
           Array_push(arguments, List_var(({
-            Var _943 = List_var(container);  Var _944 = List_var(cons(__390, cons(List_var(value), NULL)));  cons(__117, cons(_943, cons(_944, NULL)));
+            Var _966 = List_var(container);  Var _967 = List_var(cons(__390, cons(List_var(value), NULL)));  cons(__117, cons(_966, cons(_967, NULL)));
           }
           )));
         }
@@ -3836,7 +3917,7 @@ List Compiler_forward_parameters(Compiler c, List types){
   List params = Array_list_free(declarations);
   if(! List_truth(params)) params = __432;
   return({
-    Var _945 = List_var(params);  Var _946 = List_var(Array_list_free(arguments));  cons(_945, cons(_946, NULL));
+    Var _968 = List_var(params);  Var _969 = List_var(Array_list_free(arguments));  cons(_968, cons(_969, NULL));
   }
   );
 }
@@ -3847,13 +3928,13 @@ int Type_is_static(Type);
 
 static int f12_call_helpers____exported(Compiler c){
   {
-    List _947 = Compiler_enclosing(c, 458361162716);
-    {List _948; Var _551; if(_947 && _947 ->car.u64 == 9224498395122781148ULL &&(_948 = _947 ->cdr) &&(_551 = _948 ->car, 1) && Var_is(_948 -> car, 806120)){
+    List _970 = Compiler_enclosing(c, 458361162716);
+    {List _971; Var _564; if(_970 && _970 ->car.u64 == 9224498395122781148ULL &&(_971 = _970 ->cdr) &&(_564 = _971 ->car, 1) && Var_is(_971 -> car, 806120)){
       Var type;
-      type = _551;
-      Var _363 = type;
+      type = _564;
+      Var _376 = type;
       {
-        Type type = Var_type(_363);
+        Type type = Var_type(_376);
         return Type_is_inline(type) && ! Type_is_static(type);
       }
 
@@ -3869,15 +3950,15 @@ static String f12_call_helpers____update_helper(Compiler c, Type participant, St
   List resolved = Compiler_resolve_protocol_member(c, participant, member);
   if(! List_truth(resolved)) return NULL;
   List source_binding, source_type;
-  List _949 = resolved;
-  source_binding = Var_list_payload(List_getindex(_949, 0));
-  source_type = Var_list_payload(List_getindex(_949, 1));
+  List _972 = resolved;
+  source_binding = Var_list_payload(List_getindex(_972, 0));
+  source_type = Var_list_payload(List_getindex(_972, 1));
   Type rhs_type = f12_call_helpers____update_rhs(c, participant, List_type(source_type));
   if(! List_truth(Type_list(rhs_type))) return NULL;
   List discard = discard_rhs ? Compiler_resolve_protocol_member(c, rhs_type, __433) : NULL;
   String suffix = postfix ? __434 : List_truth(discard) ? __435 : __436;
   String name = f12_call_helpers____helper_name(c, ({
-    Var _950 = String_var(String_lower(Var_str(List_car(Type_list(participant)))));  String_join(NULL, cons(String_var(__437), cons(_950, cons(String_var(__69), cons(String_var(member), cons(String_var(__69), cons(String_var(suffix), NULL)))))));
+    Var _973 = String_var(String_lower(Var_str(List_car(Type_list(participant)))));  String_join(NULL, cons(String_var(__437), cons(_973, cons(String_var(__69), cons(String_var(member), cons(String_var(__69), cons(String_var(suffix), NULL)))))));
   }
   ), exported);
   List helper = Sym_introduce(c -> sym, name);
@@ -3885,41 +3966,41 @@ static String f12_call_helpers____update_helper(Compiler c, Type participant, St
   Type result = exported ? participant : List_type(cons(__93, Type_list(participant)));
   List rhs = Sym_introduce(c -> sym, Compiler_fresh_local(c));
   List drops = List_truth(discard) ? cons(List_var(({
-    Var _364 = List_car(discard);  Macro_needs_shell(_364) || Macro_needs_shell(List_var(rhs)) ? cons(__368, cons(__369, cons(List_var(cons(__365, cons(List_var(cons(__361, cons(List_var(cons(__117, cons(__440, cons(List_var(({
-      Var _951 = List_var(cons(__375, cons(__446, cons(__447, cons(_364, NULL)))));  Var _952 = List_var(cons(__448, cons(List_var(cons(__375, cons(__446, cons(__447, cons(List_var(rhs), NULL))))), NULL)));  cons(__449, cons(_951, cons(_952, NULL)));
+    Var _377 = List_car(discard);  Macro_needs_shell(_377) || Macro_needs_shell(List_var(rhs)) ? cons(__368, cons(__369, cons(List_var(cons(__365, cons(List_var(cons(__361, cons(List_var(cons(__117, cons(__440, cons(List_var(({
+      Var _974 = List_var(cons(__375, cons(__446, cons(__447, cons(_377, NULL)))));  Var _975 = List_var(cons(__448, cons(List_var(cons(__375, cons(__446, cons(__447, cons(List_var(rhs), NULL))))), NULL)));  cons(__449, cons(_974, cons(_975, NULL)));
     }
     )), NULL)))), NULL))), NULL))), NULL))) : cons(__368, cons(__365, cons(List_var(cons(__361, cons(List_var(cons(__117, cons(__440, cons(List_var(({
-      Var _953 = Macro_inserted(_364, 1, 1);  Var _954 = List_var(cons(__448, cons(Macro_inserted(List_var(rhs), 1, 1), NULL)));  cons(__449, cons(_953, cons(_954, NULL)));
+      Var _976 = Macro_inserted(_377, 1, 1);  Var _977 = List_var(cons(__448, cons(Macro_inserted(List_var(rhs), 1, 1), NULL)));  cons(__449, cons(_976, cons(_977, NULL)));
     }
     )), NULL)))), NULL))), NULL)));
   }
   )), NULL) : NULL;
   List update = postfix ? cons(__368, cons(__471, cons(List_var(cons(__365, cons(List_var(cons(__370, cons(__472, cons(__373, cons(List_var(({
-    Var _960 = List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(result), NULL))))), NULL));  Var _961 = List_var(({
-      Var _955 = List_var(cons(__375, cons(__397, cons(__398, cons(List_var(helper), NULL)))));  Var _956 = List_var(cons(List_var(cons(__399, cons(List_var(cons(__400, cons(List_var(cons(__401, cons(List_var(cons(__473, cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(participant), NULL))))), NULL))), __479))), __488))), NULL))), NULL));  cons(__413, cons(_955, cons(_956, NULL)));
+    Var _983 = List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(result), NULL))))), NULL));  Var _984 = List_var(({
+      Var _978 = List_var(cons(__375, cons(__397, cons(__398, cons(List_var(helper), NULL)))));  Var _979 = List_var(cons(List_var(cons(__399, cons(List_var(cons(__400, cons(List_var(cons(__401, cons(List_var(cons(__473, cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(participant), NULL))))), NULL))), __479))), __488))), NULL))), NULL));  cons(__413, cons(_978, cons(_979, NULL)));
     }
-    ));  Var _962 = List_var(({
-      Var _957 = List_var(cons(__490, cons(List_var(cons(__491, cons(List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(participant), NULL))))), NULL)), __535))), NULL)));  Var _958 = List_var(cons(__490, cons(List_var(cons(__361, cons(List_var(cons(__117, cons(__440, cons(List_var(cons(__492, cons(__493, cons(__526, cons(List_var(cons(__117, cons(__440, cons(List_var(cons(__449, cons(List_var(cons(__375, cons(__446, cons(__447, cons(List_var(callee), NULL))))), __550))), NULL)))), NULL))))), NULL)))), NULL))), NULL)));  Var _959 = List_var(cons(__490, cons(List_var(cons(__551, cons(List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(result), NULL))))), NULL)), __559))), NULL)));  cons(__362, cons(_957, cons(_958, cons(_959, NULL))));
+    ));  Var _985 = List_var(({
+      Var _980 = List_var(cons(__490, cons(List_var(cons(__491, cons(List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(participant), NULL))))), NULL)), __535))), NULL)));  Var _981 = List_var(cons(__490, cons(List_var(cons(__361, cons(List_var(cons(__117, cons(__440, cons(List_var(cons(__492, cons(__493, cons(__526, cons(List_var(cons(__117, cons(__440, cons(List_var(cons(__449, cons(List_var(cons(__375, cons(__446, cons(__447, cons(List_var(callee), NULL))))), __550))), NULL)))), NULL))))), NULL)))), NULL))), NULL)));  Var _982 = List_var(cons(__490, cons(List_var(cons(__551, cons(List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(result), NULL))))), NULL)), __559))), NULL)));  cons(__362, cons(_980, cons(_981, cons(_982, NULL))));
     }
-    ));  cons(__271, cons(_960, cons(_961, cons(_962, NULL))));
+    ));  cons(__271, cons(_983, cons(_984, cons(_985, NULL))));
   }
   )), NULL))))), NULL))), NULL))) : cons(__368, cons(__562, cons(List_var(cons(__365, cons(List_var(cons(__370, cons(__563, cons(__373, cons(List_var(({
-    Var _974 = List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(result), NULL))))), NULL));  Var _975 = List_var(({
-      Var _967 = List_var(cons(__375, cons(__397, cons(__398, cons(List_var(helper), NULL)))));  Var _968 = List_var(cons(List_var(cons(__399, cons(List_var(({
-        Var _965 = List_var(cons(__401, cons(List_var(cons(__473, cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(participant), NULL))))), NULL))), __479)));  Var _966 = List_var(({
-          Var _963 = List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(rhs_type), NULL))))), NULL));  Var _964 = List_var(cons(__413, cons(List_var(cons(__375, cons(__397, cons(__398, cons(List_var(rhs), NULL))))), __480)));  cons(__401, cons(_963, cons(_964, NULL)));
+    Var _997 = List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(result), NULL))))), NULL));  Var _998 = List_var(({
+      Var _990 = List_var(cons(__375, cons(__397, cons(__398, cons(List_var(helper), NULL)))));  Var _991 = List_var(cons(List_var(cons(__399, cons(List_var(({
+        Var _988 = List_var(cons(__401, cons(List_var(cons(__473, cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(participant), NULL))))), NULL))), __479)));  Var _989 = List_var(({
+          Var _986 = List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(rhs_type), NULL))))), NULL));  Var _987 = List_var(cons(__413, cons(List_var(cons(__375, cons(__397, cons(__398, cons(List_var(rhs), NULL))))), __480)));  cons(__401, cons(_986, cons(_987, NULL)));
         }
-        ));  cons(__400, cons(_965, cons(__487, cons(_966, NULL))));
+        ));  cons(__400, cons(_988, cons(__487, cons(_989, NULL))));
       }
-      )), NULL))), NULL));  cons(__413, cons(_967, cons(_968, NULL)));
+      )), NULL))), NULL));  cons(__413, cons(_990, cons(_991, NULL)));
     }
-    ));  Var _976 = List_var(({
-      Var _971 = List_var(cons(__490, cons(List_var(cons(__361, cons(List_var(cons(__117, cons(__440, cons(List_var(cons(__492, cons(__493, cons(__526, cons(List_var(cons(__117, cons(__440, cons(List_var(({
-        Var _969 = List_var(cons(__375, cons(__446, cons(__447, cons(List_var(callee), NULL)))));  Var _970 = List_var(cons(__448, cons(__526, cons(List_var(cons(__117, cons(__440, cons(List_var(cons(__375, cons(__397, cons(__564, cons(List_var(rhs), NULL))))), NULL)))), NULL))));  cons(__449, cons(_969, cons(_970, NULL)));
+    ));  Var _999 = List_var(({
+      Var _994 = List_var(cons(__490, cons(List_var(cons(__361, cons(List_var(cons(__117, cons(__440, cons(List_var(cons(__492, cons(__493, cons(__526, cons(List_var(cons(__117, cons(__440, cons(List_var(({
+        Var _992 = List_var(cons(__375, cons(__446, cons(__447, cons(List_var(callee), NULL)))));  Var _993 = List_var(cons(__448, cons(__526, cons(List_var(cons(__117, cons(__440, cons(List_var(cons(__375, cons(__397, cons(__564, cons(List_var(rhs), NULL))))), NULL)))), NULL))));  cons(__449, cons(_992, cons(_993, NULL)));
       }
-      )), NULL)))), NULL))))), NULL)))), NULL))), NULL)));  Var _972 = List_var(cons(__375, cons(__567, cons(__390, cons(List_var(drops), NULL)))));  Var _973 = List_var(cons(__490, cons(List_var(cons(__551, cons(List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(result), NULL))))), NULL)), __527))), NULL)));  cons(__362, cons(_971, cons(_972, cons(_973, NULL))));
+      )), NULL)))), NULL))))), NULL)))), NULL))), NULL)));  Var _995 = List_var(cons(__375, cons(__567, cons(__390, cons(List_var(drops), NULL)))));  Var _996 = List_var(cons(__490, cons(List_var(cons(__551, cons(List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(result), NULL))))), NULL)), __527))), NULL)));  cons(__362, cons(_994, cons(_995, cons(_996, NULL))));
     }
-    ));  cons(__271, cons(_974, cons(_975, cons(_976, NULL))));
+    ));  cons(__271, cons(_997, cons(_998, cons(_999, NULL))));
   }
   )), NULL))))), NULL))), NULL)));
   f12_call_helpers____publish_update(c, helper, update);
@@ -3930,15 +4011,15 @@ static Type f12_call_helpers____update_rhs(Compiler c, Type participant, Type si
   List parameters = Var_list_payload(List_cadr(Var_list(List_car(Type_list(signature)))));
   Type self = Sym_resolve_key(c -> sym, participant);
   {
-    List _977 = parameters;
-    {List _978, _979; Var _551, _562; if(_977 &&(_551 = _977 ->car, 1) && Var_is(_977 -> car, 806120) &&(_978 = _977 ->cdr) &&(_562 = _978 ->car, 1) && !(_979 = _978 ->cdr)){
+    List _1000 = parameters;
+    {List _1001, _1002; Var _564, _575; if(_1000 &&(_564 = _1000 ->car, 1) && Var_is(_1000 -> car, 806120) &&(_1001 = _1000 ->cdr) &&(_575 = _1001 ->car, 1) && !(_1002 = _1001 ->cdr)){
       Var receiver;
-      receiver = _551;
+      receiver = _564;
       Var rhs;
-      rhs = _562;
-      Var _365 = receiver;
+      rhs = _575;
+      Var _378 = receiver;
       {
-        Type receiver = Var_type(_365);
+        Type receiver = Var_type(_378);
         if(List_equal(Type_list(Sym_resolve_key(c -> sym, receiver)), Type_list(self))) if(List_equal(Type_list(Sym_resolve_key(c -> sym, List_cdr(signature))), Type_list(self))) return Var_type(rhs);
       }
 
@@ -3954,7 +4035,7 @@ String Path_identifier_hash(String);
 
 static String f12_call_helpers____helper_name(Compiler c, String stem, int exported){
   return exported ? Compiler_stable_global(c, ({
-    Var _980 = String_var(Path_identifier_hash(c -> filename));  String_join(NULL, cons(String_var(__568), cons(_980, cons(String_var(__139), cons(String_var(stem), NULL)))));
+    Var _1003 = String_var(Path_identifier_hash(c -> filename));  String_join(NULL, cons(String_var(__568), cons(_1003, cons(String_var(__139), cons(String_var(stem), NULL)))));
   }
   )) : Compiler_fresh_global(c);
 }
@@ -3962,19 +4043,19 @@ static String f12_call_helpers____helper_name(Compiler c, String stem, int expor
 static void f12_call_helpers____publish_update(Compiler c, List helper, List syntax){
   List function = f12_call_helpers____generated_function(c, helper, syntax);
   {
-    List _981 = function;
-    {List _982, _983, _984, _985, _986, _987; Var _551, _562; List _563; if(_981 && _981 ->car.u64 == 9224498395122781148ULL &&(_982 = _981 ->cdr) &&(_551 = _982 ->car, 1) &&(_983 = _982 ->cdr) &&(_562 = _983 ->car, 1) &&(_984 = _983 ->cdr) &&(Var_is(_984 -> car, 806120) &&(_985 = Var_list_payload(_984 -> car), 1)) && _985 && _985 ->car.u64 == 9224497936766630102ULL &&(_986 = _985 ->cdr, 1) &&(_563 = _986, 1) && !(_987 = _984 ->cdr)){
+    List _1004 = function;
+    {List _1005, _1006, _1007, _1008, _1009, _1010; Var _564, _575; List _576; if(_1004 && _1004 ->car.u64 == 9224498395122781148ULL &&(_1005 = _1004 ->cdr) &&(_564 = _1005 ->car, 1) &&(_1006 = _1005 ->cdr) &&(_575 = _1006 ->car, 1) &&(_1007 = _1006 ->cdr) &&(Var_is(_1007 -> car, 806120) &&(_1008 = Var_list_payload(_1007 -> car), 1)) && _1008 && _1008 ->car.u64 == 9224497936766630102ULL &&(_1009 = _1008 ->cdr, 1) &&(_576 = _1009, 1) && !(_1010 = _1007 ->cdr)){
       Var result;
-      result = _551;
+      result = _564;
       Var declarator;
-      declarator = _562;
+      declarator = _575;
       List body;
-      body = _563;
+      body = _576;
       function =({
-        Var _990 = result;  Var _991 = declarator;  Var _992 = List_var(cons(__362, cons(List_var(({
-          Var _988 = int_var(c -> origin);  Var _989 = List_var(cons(__365, body));  cons(__569, cons(_988, cons(_989, NULL)));
+        Var _1013 = result;  Var _1014 = declarator;  Var _1015 = List_var(cons(__362, cons(List_var(({
+          Var _1011 = int_var(c -> origin);  Var _1012 = List_var(cons(__365, body));  cons(__569, cons(_1011, cons(_1012, NULL)));
         }
-        )), NULL)));  cons(__271, cons(_990, cons(_991, cons(_992, NULL))));
+        )), NULL)));  cons(__271, cons(_1013, cons(_1014, cons(_1015, NULL))));
       }
       );
     }
@@ -4003,20 +4084,20 @@ static void f12_call_helpers____collect(f12_call_helpers___DiscardCall * d){
   int index = 0;
   {
     List argument;
-    List _370 =(* d).arguments;
-    List _371 = _370;
-    Var _372;
-    while(List_try_next(_370, &(_371), &(_372))){
-      argument = Var_list_payload(_372);
+    List _383 =(* d).arguments;
+    List _384 = _383;
+    Var _385;
+    while(List_try_next(_383, &(_384), &(_385))){
+      argument = Var_list_payload(_385);
       {
         if((* d).which &(1 << index ++)){
           List drop = Compiler_resolve_protocol_member((* d).c, Var_type(List_cadr(argument)), __433);
           if(List_truth(drop)) Array_push((* d).discards, List_var(({
-            Var _366 = List_car(drop);  Macro_needs_shell(_366) || Macro_needs_shell(List_var(argument)) ? cons(__368, cons(__369, cons(List_var(cons(__365, cons(List_var(cons(__361, cons(List_var(cons(__117, cons(__440, cons(List_var(({
-              Var _993 = List_var(cons(__375, cons(__446, cons(__447, cons(_366, NULL)))));  Var _994 = List_var(cons(__448, cons(List_var(cons(__375, cons(__446, cons(__447, cons(List_var(argument), NULL))))), NULL)));  cons(__449, cons(_993, cons(_994, NULL)));
+            Var _379 = List_car(drop);  Macro_needs_shell(_379) || Macro_needs_shell(List_var(argument)) ? cons(__368, cons(__369, cons(List_var(cons(__365, cons(List_var(cons(__361, cons(List_var(cons(__117, cons(__440, cons(List_var(({
+              Var _1016 = List_var(cons(__375, cons(__446, cons(__447, cons(_379, NULL)))));  Var _1017 = List_var(cons(__448, cons(List_var(cons(__375, cons(__446, cons(__447, cons(List_var(argument), NULL))))), NULL)));  cons(__449, cons(_1016, cons(_1017, NULL)));
             }
             )), NULL)))), NULL))), NULL))), NULL))) : cons(__368, cons(__365, cons(List_var(cons(__361, cons(List_var(cons(__117, cons(__440, cons(List_var(({
-              Var _995 = Macro_inserted(_366, 1, 1);  Var _996 = List_var(cons(__448, cons(Macro_inserted(List_var(argument), 1, 1), NULL)));  cons(__449, cons(_995, cons(_996, NULL)));
+              Var _1018 = Macro_inserted(_379, 1, 1);  Var _1019 = List_var(cons(__448, cons(Macro_inserted(List_var(argument), 1, 1), NULL)));  cons(__449, cons(_1018, cons(_1019, NULL)));
             }
             )), NULL)))), NULL))), NULL)));
           }
@@ -4036,80 +4117,80 @@ Block Sym_close_local_scopes(Sym);
 static List f12_call_helpers____emit(f12_call_helpers___DiscardCall * d){
   Block local = Sym_close_local_scopes((* d).c -> sym);
   {
-    __8 _1036 ={
+    __8 _1059 ={
       0
     }
     ;
-    _1036._997 =(const void *) & d;
-    _1036._998 =(const void *) & local;
-    X2CCleanup _1034 ={
-      .fn = __9, .env = & _1036
+    _1059._1020 =(const void *) & d;
+    _1059._1021 =(const void *) & local;
+    X2CCleanup _1057 ={
+      .fn = __9, .env = & _1059
     }
     ;
-    x2c_cleanup_push(& _1034);
+    x2c_cleanup_push(& _1057);
     {
       String name = f12_call_helpers____helper_name((* d).c, ({
-        Var _1001 = String_var((* d).stem);  Var _1002 = String_var(int_str((* d).which));  String_join(NULL, cons(String_var(__571), cons(_1001, cons(String_var(__69), cons(_1002, NULL)))));
+        Var _1024 = String_var((* d).stem);  Var _1025 = String_var(int_str((* d).which));  String_join(NULL, cons(String_var(__571), cons(_1024, cons(String_var(__69), cons(_1025, NULL)))));
       }
       ), (* d).exported);
       List helper_binding = Sym_introduce((* d).c -> sym, name);
       List value = Sym_introduce((* d).c -> sym, Compiler_fresh_local((* d).c));
       List call =({
-        List _373 =(* d).binding;  List _374 =(* d).arguments;  Macro_needs_shell(List_var(_373)) ? cons(__368, cons(__369, cons(List_var(cons(__117, cons(__440, cons(List_var(({
-          Var _1003 = List_var(cons(__375, cons(__446, cons(__447, cons(List_var(_373), NULL)))));  Var _1004 = List_var(cons(__448, cons(List_var(cons(__375, cons(__574, cons(__390, cons(List_var(_374), NULL))))), NULL)));  cons(__449, cons(_1003, cons(_1004, NULL)));
+        List _386 =(* d).binding;  List _387 =(* d).arguments;  Macro_needs_shell(List_var(_386)) ? cons(__368, cons(__369, cons(List_var(cons(__117, cons(__440, cons(List_var(({
+          Var _1026 = List_var(cons(__375, cons(__446, cons(__447, cons(List_var(_386), NULL)))));  Var _1027 = List_var(cons(__448, cons(List_var(cons(__375, cons(__574, cons(__390, cons(List_var(_387), NULL))))), NULL)));  cons(__449, cons(_1026, cons(_1027, NULL)));
         }
         )), NULL)))), NULL))) : cons(__368, cons(__117, cons(__440, cons(List_var(({
-          Var _1005 = Macro_inserted(List_var(_373), 1, 1);  Var _1006 = List_var(cons(__448, Macro_inserted_items(_374)));  cons(__449, cons(_1005, cons(_1006, NULL)));
+          Var _1028 = Macro_inserted(List_var(_386), 1, 1);  Var _1029 = List_var(cons(__448, Macro_inserted_items(_387)));  cons(__449, cons(_1028, cons(_1029, NULL)));
         }
         )), NULL))));
       }
       );
       List drops = Array_list_free((* d).discards);
       List body = List_equal(Type_list((* d).result), __421) ? Macro_needs_shell(List_var(call)) ? cons(__368, cons(__369, cons(List_var(({
-        Var _1007 = List_var(cons(__361, cons(List_var(cons(__375, cons(__446, cons(__447, cons(List_var(call), NULL))))), NULL)));  Var _1008 = List_var(cons(__375, cons(__567, cons(__390, cons(List_var(drops), NULL)))));  cons(__365, cons(_1007, cons(_1008, __577)));
+        Var _1030 = List_var(cons(__361, cons(List_var(cons(__375, cons(__446, cons(__447, cons(List_var(call), NULL))))), NULL)));  Var _1031 = List_var(cons(__375, cons(__567, cons(__390, cons(List_var(drops), NULL)))));  cons(__365, cons(_1030, cons(_1031, __577)));
       }
       )), NULL))) :({
-        Var _1009 = List_var(cons(__361, cons(Macro_inserted(List_var(call), 1, 1), NULL)));  cons(__368, cons(__365, cons(_1009, List_append(drops, __577))));
+        Var _1032 = List_var(cons(__361, cons(Macro_inserted(List_var(call), 1, 1), NULL)));  cons(__368, cons(__365, cons(_1032, List_append(drops, __577))));
       }
       ) :({
-        Type _375 =(* d).result;  String_truth(type_name_error(Type_list(_375))) || Var_equal(car(Var_list_payload(List_var(value))), __366) || Macro_needs_shell(List_var(call)) ? cons(__368, cons(__369, cons(List_var(({
-          Var _1014 = List_var(({
-            Var _1012 = List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(_375), NULL))))), NULL));  Var _1013 = List_var(cons(__307, cons(List_var(({
-              Var _1010 = List_var(cons(__413, cons(List_var(cons(__375, cons(__397, cons(__398, cons(List_var(value), NULL))))), __480)));  Var _1011 = List_var(cons(__375, cons(__446, cons(__447, cons(List_var(call), NULL)))));  cons(__492, cons(__493, cons(_1010, cons(_1011, NULL))));
+        Type _388 =(* d).result;  String_truth(type_name_error(Type_list(_388))) || Var_equal(car(Var_list_payload(List_var(value))), __366) || Macro_needs_shell(List_var(call)) ? cons(__368, cons(__369, cons(List_var(({
+          Var _1037 = List_var(({
+            Var _1035 = List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(_388), NULL))))), NULL));  Var _1036 = List_var(cons(__307, cons(List_var(({
+              Var _1033 = List_var(cons(__413, cons(List_var(cons(__375, cons(__397, cons(__398, cons(List_var(value), NULL))))), __480)));  Var _1034 = List_var(cons(__375, cons(__446, cons(__447, cons(List_var(call), NULL)))));  cons(__492, cons(__493, cons(_1033, cons(_1034, NULL))));
             }
-            )), NULL)));  cons(__491, cons(_1012, cons(_1013, NULL)));
+            )), NULL)));  cons(__491, cons(_1035, cons(_1036, NULL)));
           }
-          ));  Var _1015 = List_var(cons(__375, cons(__567, cons(__390, cons(List_var(drops), NULL)))));  Var _1016 = List_var(cons(__551, cons(__369, cons(List_var(cons(__117, cons(__440, cons(List_var(cons(__375, cons(__397, cons(__564, cons(List_var(value), NULL))))), NULL)))), NULL))));  cons(__365, cons(_1014, cons(_1015, cons(_1016, NULL))));
+          ));  Var _1038 = List_var(cons(__375, cons(__567, cons(__390, cons(List_var(drops), NULL)))));  Var _1039 = List_var(cons(__551, cons(__369, cons(List_var(cons(__117, cons(__440, cons(List_var(cons(__375, cons(__397, cons(__564, cons(List_var(value), NULL))))), NULL)))), NULL))));  cons(__365, cons(_1037, cons(_1038, cons(_1039, NULL))));
         }
         )), NULL))) :({
-          Var _1019 = List_var(Macro_declaration(List_type(Type_list(_375)), cons(List_var(({
-            Var _1017 = List_var(cons(__413, cons(Macro_declared(List_var(value)), __480)));  Var _1018 = Macro_inserted(List_var(call), 1, 1);  cons(__492, cons(__493, cons(_1017, cons(_1018, NULL))));
+          Var _1042 = List_var(Macro_declaration(List_type(Type_list(_388)), cons(List_var(({
+            Var _1040 = List_var(cons(__413, cons(Macro_declared(List_var(value)), __480)));  Var _1041 = Macro_inserted(List_var(call), 1, 1);  cons(__492, cons(__493, cons(_1040, cons(_1041, NULL))));
           }
-          )), NULL)));  List _1020 = drops;  Var _1021 = List_var(cons(__551, cons(__369, cons(List_var(cons(__117, cons(__440, cons(Macro_inserted(List_var(value), 0, 1), NULL)))), NULL))));  cons(__368, cons(__365, cons(_1019, List_append(_1020, cons(_1021, NULL)))));
+          )), NULL)));  List _1043 = drops;  Var _1044 = List_var(cons(__551, cons(__369, cons(List_var(cons(__117, cons(__440, cons(Macro_inserted(List_var(value), 0, 1), NULL)))), NULL))));  cons(__368, cons(__365, cons(_1042, List_append(_1043, cons(_1044, NULL)))));
         }
         );
       }
       );
       Type storage =(* d).exported ?(* d).result : List_type(cons(__93, Type_list((* d).result)));
       List helper = f12_call_helpers____generated_function((* d).c, helper_binding, ({
-        List _376 =(* d).declarations;  String_truth(type_name_error(Type_list(storage))) || Var_equal(car(Var_list_payload(List_var(helper_binding))), __366) ? cons(__368, cons(__369, cons(List_var(cons(__365, cons(List_var(cons(__370, cons(__578, cons(__373, cons(List_var(({
-          Var _1024 = List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(storage), NULL))))), NULL));  Var _1025 = List_var(({
-            Var _1022 = List_var(cons(__375, cons(__397, cons(__398, cons(List_var(helper_binding), NULL)))));  Var _1023 = List_var(cons(List_var(cons(__399, cons(List_var(cons(__400, cons(List_var(cons(__375, cons(__412, cons(__390, cons(List_var(_376), NULL))))), NULL))), NULL))), NULL));  cons(__413, cons(_1022, cons(_1023, NULL)));
+        List _389 =(* d).declarations;  String_truth(type_name_error(Type_list(storage))) || Var_equal(car(Var_list_payload(List_var(helper_binding))), __366) ? cons(__368, cons(__369, cons(List_var(cons(__365, cons(List_var(cons(__370, cons(__578, cons(__373, cons(List_var(({
+          Var _1047 = List_var(cons(List_var(cons(__375, cons(__389, cons(__390, cons(List_var(storage), NULL))))), NULL));  Var _1048 = List_var(({
+            Var _1045 = List_var(cons(__375, cons(__397, cons(__398, cons(List_var(helper_binding), NULL)))));  Var _1046 = List_var(cons(List_var(cons(__399, cons(List_var(cons(__400, cons(List_var(cons(__375, cons(__412, cons(__390, cons(List_var(_389), NULL))))), NULL))), NULL))), NULL));  cons(__413, cons(_1045, cons(_1046, NULL)));
           }
-          ));  Var _1026 = List_var(cons(__362, cons(List_var(cons(__375, cons(__419, cons(__398, cons(List_var(body), NULL))))), NULL)));  cons(__271, cons(_1024, cons(_1025, cons(_1026, NULL))));
+          ));  Var _1049 = List_var(cons(__362, cons(List_var(cons(__375, cons(__419, cons(__398, cons(List_var(body), NULL))))), NULL)));  cons(__271, cons(_1047, cons(_1048, cons(_1049, NULL))));
         }
         )), NULL))))), NULL))), NULL))) : cons(__368, cons(__365, cons(List_var(cons(__370, cons(__578, cons(__373, cons(List_var(({
-          Var _1029 = List_var(Type_list(storage));  Var _1030 = List_var(({
-            Var _1027 = Macro_declared(List_var(helper_binding));  Var _1028 = List_var(cons(List_var(cons(__399, cons(List_var(cons(__400, _376)), NULL))), NULL));  cons(__413, cons(_1027, cons(_1028, NULL)));
+          Var _1052 = List_var(Type_list(storage));  Var _1053 = List_var(({
+            Var _1050 = Macro_declared(List_var(helper_binding));  Var _1051 = List_var(cons(List_var(cons(__399, cons(List_var(cons(__400, _389)), NULL))), NULL));  cons(__413, cons(_1050, cons(_1051, NULL)));
           }
-          ));  Var _1031 = List_var(cons(__362, cons(List_var(body), NULL)));  cons(__271, cons(_1029, cons(_1030, cons(_1031, NULL))));
+          ));  Var _1054 = List_var(cons(__362, cons(List_var(body), NULL)));  cons(__271, cons(_1052, cons(_1053, cons(_1054, NULL))));
         }
         )), NULL))))), NULL)));
       }
       ));
       Compiler_add_early((* d).c, helper);
       List entry =({
-        Var _1032 = List_var(helper_binding);  Var _1033 = List_var((* d).signature);  cons(_1032, cons(_1033, NULL));
+        Var _1055 = List_var(helper_binding);  Var _1056 = List_var((* d).signature);  cons(_1055, cons(_1056, NULL));
       }
       );
       Map_setindex((* d).c -> protocol_helpers, List_var((* d).key), List_var(entry));
@@ -4117,16 +4198,16 @@ static List f12_call_helpers____emit(f12_call_helpers___DiscardCall * d){
       Map_setindex((* d).c -> protocol_helpers, String_var(String_join(NULL, cons(String_var(__579), cons(String_var(long_str(identity)), NULL)))), int_var(1));
       if((* d).fresh) Map_setindex((* d).c -> protocol_helpers, String_var(String_join(NULL, cons(String_var(__364), cons(String_var(long_str(identity)), NULL)))), int_var(1));
       {
-        List _1035 = entry;
+        List _1058 = entry;
         {
-          x2c_cleanup_leave(& _1034);
-          return _1035;
+          x2c_cleanup_leave(& _1057);
+          return _1058;
         }
 
       }
 
     }
-    x2c_cleanup_leave(& _1034);
+    x2c_cleanup_leave(& _1057);
   }
 
 }
@@ -4139,24 +4220,24 @@ List Compiler_generate_protocol_adapters(Compiler c, List ast){
   {
     List key;
     Var value;
-    Map _380 = c -> conforms;
-    unsigned _381 = 0;
-    Var _382;
-    Var _383;
-    while(Map_try_next(_380, &(_381), &(_382), &(_383))){
-      key = Var_list_payload(_382);
-      value = _383;
+    Map _393 = c -> conforms;
+    unsigned _394 = 0;
+    Var _395;
+    Var _396;
+    while(Map_try_next(_393, &(_394), &(_395), &(_396))){
+      key = Var_list_payload(_395);
+      value = _396;
       if(Var_is_row(value, 9, 7, 4)) Array_push(ordered, List_var(cons(List_var(key), cons(value, NULL))));
     }
 
   }
   {
     List entry;
-    List _387 = _unused_recorded(c);
-    List _388 = _387;
-    Var _389;
-    while(List_try_next(_387, &(_388), &(_389))){
-      entry = Var_list_payload(_389);
+    List _400 = _unused_recorded(c);
+    List _401 = _400;
+    Var _402;
+    while(List_try_next(_400, &(_401), &(_402))){
+      entry = Var_list_payload(_402);
       Array_push(ordered, List_var(entry));
     }
 
@@ -4164,18 +4245,18 @@ List Compiler_generate_protocol_adapters(Compiler c, List ast){
   Array_sort(ordered);
   {
     List ordered_row;
-    Array _402 = ordered;
-    int _403 = 0;
-    Var _404;
-    while(Array_try_next(_402, &(_403), &(_404))){
-      ordered_row = Var_list_payload(_404);
+    Array _415 = ordered;
+    int _416 = 0;
+    Var _417;
+    while(Array_try_next(_415, &(_416), &(_417))){
+      ordered_row = Var_list_payload(_417);
       {
-        List _1037 = ordered_row;
+        List _1060 = ordered_row;
         switch(0){
-          default:{List _1038, _1039, _1040, _1041, _1042, _1043, _1044, _1045, _1046, _1047, _1048, _1049, _1050; Var _551, _562, _563, _576, _674, _675; List _1051; if(_1037 &&(_1038 = _1037 ->cdr) &&(Var_is(_1038 -> car, 806120) &&(_1039 = Var_list_payload(_1038 -> car), 1)) && _1039 && Var_equal(_1039 -> car, Var_list_payload(__596 -> cdr -> car) -> car) &&(_1040 = _1039 ->cdr) &&(_551 = _1040 ->car, 1) && Var_is(_1040 -> car, 806120) &&(_1041 = _1040 ->cdr) &&(_562 = _1041 ->car, 1) && Var_is(_1041 -> car, 806120) &&(_1042 = _1041 ->cdr) &&(_563 = _1042 ->car, 1) && Var_is(_1042 -> car, 1318210446) &&(_1043 = _1042 ->cdr) &&(_576 = _1043 ->car, 1) && Var_is(_1043 -> car, 1318210446) &&(_1044 = _1043 ->cdr) &&(_674 = _1044 ->car, 1) && Var_is(_1044 -> car, 26720) &&(_1045 = _1044 ->cdr) &&(_675 = _1045 ->car, 1) && Var_is(_1045 -> car, 26720) &&(_1046 = _1045 ->cdr) &&(Var_is(_1046 -> car, 806120) &&(_1047 = Var_list_payload(_1046 -> car), 1)) && _1047 && _1047 ->car.u64 == 9224497965041855654ULL &&(_1048 = _1047 ->cdr, 1) &&(_1051 = _1048, 1) && !(_1049 = _1046 ->cdr) && !(_1050 = _1038 ->cdr)){{
-            Var base;  base = _551;  Var participant;  participant = _562;  Var forward;  forward = _563;  Var reverse;  reverse = _576;  Var variables;  variables = _674;  Var bindings;  bindings = _675;  List rows;  rows = _1051; {
-              Var _390 = base;  Var _391 = participant;  Var _392 = forward;  Var _393 = reverse;  Var _394 = variables;  Var _395 = bindings; {
-                Type base = Var_type(_390);  Type participant = Var_type(_391);  String forward = Var_as_string(_392);  String reverse = Var_as_string(_393);  Map variables = Var_map_payload(_394);  Map bindings = Var_map_payload(_395); {
+          default:{List _1061, _1062, _1063, _1064, _1065, _1066, _1067, _1068, _1069, _1070, _1071, _1072, _1073; Var _564, _575, _576, _589, _687, _688; List _1074; if(_1060 &&(_1061 = _1060 ->cdr) &&(Var_is(_1061 -> car, 806120) &&(_1062 = Var_list_payload(_1061 -> car), 1)) && _1062 && Var_equal(_1062 -> car, Var_list_payload(__596 -> cdr -> car) -> car) &&(_1063 = _1062 ->cdr) &&(_564 = _1063 ->car, 1) && Var_is(_1063 -> car, 806120) &&(_1064 = _1063 ->cdr) &&(_575 = _1064 ->car, 1) && Var_is(_1064 -> car, 806120) &&(_1065 = _1064 ->cdr) &&(_576 = _1065 ->car, 1) && Var_is(_1065 -> car, 1318210446) &&(_1066 = _1065 ->cdr) &&(_589 = _1066 ->car, 1) && Var_is(_1066 -> car, 1318210446) &&(_1067 = _1066 ->cdr) &&(_687 = _1067 ->car, 1) && Var_is(_1067 -> car, 26720) &&(_1068 = _1067 ->cdr) &&(_688 = _1068 ->car, 1) && Var_is(_1068 -> car, 26720) &&(_1069 = _1068 ->cdr) &&(Var_is(_1069 -> car, 806120) &&(_1070 = Var_list_payload(_1069 -> car), 1)) && _1070 && _1070 ->car.u64 == 9224497965041855654ULL &&(_1071 = _1070 ->cdr, 1) &&(_1074 = _1071, 1) && !(_1072 = _1069 ->cdr) && !(_1073 = _1061 ->cdr)){{
+            Var base;  base = _564;  Var participant;  participant = _575;  Var forward;  forward = _576;  Var reverse;  reverse = _589;  Var variables;  variables = _687;  Var bindings;  bindings = _688;  List rows;  rows = _1074; {
+              Var _403 = base;  Var _404 = participant;  Var _405 = forward;  Var _406 = reverse;  Var _407 = variables;  Var _408 = bindings; {
+                Type base = Var_type(_403);  Type participant = Var_type(_404);  String forward = Var_as_string(_405);  String reverse = Var_as_string(_406);  Map variables = Var_map_payload(_407);  Map bindings = Var_map_payload(_408); {
                   if(_native_rows(rows)){
                     ast = f8_adapters____native_aliases(c, ast, base, participant, rows);  continue;
                   }
@@ -4187,10 +4268,10 @@ List Compiler_generate_protocol_adapters(Compiler c, List ast){
             }
 
           }
-          break;}}{List _1038, _1039, _1040, _1041, _1042, _1043, _1044, _1045, _1046; Var _551, _562, _563; if(_1037 &&(Var_is(_1037 -> car, 806120) &&(_1038 = Var_list_payload(_1037 -> car), 1)) && _1038 &&(_551 = _1038 ->car, 1) && Var_is(_1038 -> car, 806120) &&(_1039 = _1038 ->cdr) &&(_562 = _1039 ->car, 1) && Var_is(_1039 -> car, 806120) && !(_1040 = _1039 ->cdr) &&(_1041 = _1037 ->cdr) &&(Var_is(_1041 -> car, 806120) &&(_1042 = Var_list_payload(_1041 -> car), 1)) && _1042 && Var_equal(_1042 -> car, Var_list_payload(__603 -> cdr -> car) -> car) &&(_1043 = _1042 ->cdr) &&(_1044 = _1043 ->cdr) &&(_1045 = _1044 ->cdr) &&(_563 = _1045 ->car, 1) && Var_is(_1045 -> car, 1318210446) && !(_1046 = _1041 ->cdr)){{
-            Var base;  base = _551;  Var participant;  participant = _562;  Var forward;  forward = _563; {
-              Var _396 = base;  Var _397 = participant;  Var _398 = forward; {
-                Type base = Var_type(_396);  Type participant = Var_type(_397);  String forward = Var_as_string(_398); {
+          break;}}{List _1061, _1062, _1063, _1064, _1065, _1066, _1067, _1068, _1069; Var _564, _575, _576; if(_1060 &&(Var_is(_1060 -> car, 806120) &&(_1061 = Var_list_payload(_1060 -> car), 1)) && _1061 &&(_564 = _1061 ->car, 1) && Var_is(_1061 -> car, 806120) &&(_1062 = _1061 ->cdr) &&(_575 = _1062 ->car, 1) && Var_is(_1062 -> car, 806120) && !(_1063 = _1062 ->cdr) &&(_1064 = _1060 ->cdr) &&(Var_is(_1064 -> car, 806120) &&(_1065 = Var_list_payload(_1064 -> car), 1)) && _1065 && Var_equal(_1065 -> car, Var_list_payload(__603 -> cdr -> car) -> car) &&(_1066 = _1065 ->cdr) &&(_1067 = _1066 ->cdr) &&(_1068 = _1067 ->cdr) &&(_576 = _1068 ->car, 1) && Var_is(_1068 -> car, 1318210446) && !(_1069 = _1064 ->cdr)){{
+            Var base;  base = _564;  Var participant;  participant = _575;  Var forward;  forward = _576; {
+              Var _409 = base;  Var _410 = participant;  Var _411 = forward; {
+                Type base = Var_type(_409);  Type participant = Var_type(_410);  String forward = Var_as_string(_411); {
                   if(! f8_adapters____defines_function(c, forward)) continue;  if(f8_adapters____numeric_participant(c, participant)) continue;  _reuse_conformance(c, base, participant);  f8_adapters____present_conformance(c, Var_list_payload(Map_getindex(c -> conforms, List_var(cons(List_var(base), cons(List_var(participant), NULL))))), central_initializer);
                 }
 
@@ -4212,31 +4293,31 @@ List Compiler_generate_protocol_adapters(Compiler c, List ast){
 
 void Compiler_install_generated_protocol_symbols(Compiler c){
   if(! __648) __649();  _reuse_defaults(c);  Array conformances = Array_new(); {
-    Var value;  Map _408 = c -> conforms;  unsigned _409 = 0;  Var _410;  Var _411;  while(Map_try_next(_408, &(_409), &(_410), &(_411))){
-      value = _411;  Array_push(conformances, value);
+    Var value;  Map _421 = c -> conforms;  unsigned _422 = 0;  Var _423;  Var _424;  while(Map_try_next(_421, &(_422), &(_423), &(_424))){
+      value = _424;  Array_push(conformances, value);
     }
 
   }
   {
-    Var value;  Array _433 = conformances;  int _434 = 0;  Var _435;  while(Array_try_next(_433, &(_434), &(_435))){
-      value = _435; {
-        Var _1064 = value;  int _1053 = ! Var_is(_1064, 806120);  List _1052 = Var_list_payload(_1064);  if(! _1053){List _1054, _1055, _1056, _1057, _1058, _1059, _1060, _1061, _1062, _1063; Var _551, _562, _563; List _576; if(_1052 && Var_equal(_1052 -> car, __610 -> car) &&(_1054 = _1052 ->cdr) &&(_551 = _1054 ->car, 1) && Var_is(_1054 -> car, 806120) &&(_1055 = _1054 ->cdr) &&(_562 = _1055 ->car, 1) && Var_is(_1055 -> car, 806120) &&(_1056 = _1055 ->cdr) &&(_563 = _1056 ->car, 1) && Var_is(_1056 -> car, 1318210446) &&(_1057 = _1056 ->cdr) &&(_1058 = _1057 ->cdr) &&(_1059 = _1058 ->cdr) &&(_1060 = _1059 ->cdr) &&(Var_is(_1060 -> car, 806120) &&(_1061 = Var_list_payload(_1060 -> car), 1)) && _1061 && _1061 ->car.u64 == 9224497965041855654ULL &&(_1062 = _1061 ->cdr, 1) &&(_576 = _1062, 1) && !(_1063 = _1060 ->cdr)){
-          Var base;  base = _551;  Var participant;  participant = _562;  Var forward;  forward = _563;  List rows;  rows = _576;  Var _412 = base;  Var _413 = participant;  Var _414 = forward; {
-            Type base = Var_type(_412);  Type participant = Var_type(_413);  String forward = Var_as_string(_414); {
+    Var value;  Array _446 = conformances;  int _447 = 0;  Var _448;  while(Array_try_next(_446, &(_447), &(_448))){
+      value = _448; {
+        Var _1087 = value;  int _1076 = ! Var_is(_1087, 806120);  List _1075 = Var_list_payload(_1087);  if(! _1076){List _1077, _1078, _1079, _1080, _1081, _1082, _1083, _1084, _1085, _1086; Var _564, _575, _576; List _589; if(_1075 && Var_equal(_1075 -> car, __610 -> car) &&(_1077 = _1075 ->cdr) &&(_564 = _1077 ->car, 1) && Var_is(_1077 -> car, 806120) &&(_1078 = _1077 ->cdr) &&(_575 = _1078 ->car, 1) && Var_is(_1078 -> car, 806120) &&(_1079 = _1078 ->cdr) &&(_576 = _1079 ->car, 1) && Var_is(_1079 -> car, 1318210446) &&(_1080 = _1079 ->cdr) &&(_1081 = _1080 ->cdr) &&(_1082 = _1081 ->cdr) &&(_1083 = _1082 ->cdr) &&(Var_is(_1083 -> car, 806120) &&(_1084 = Var_list_payload(_1083 -> car), 1)) && _1084 && _1084 ->car.u64 == 9224497965041855654ULL &&(_1085 = _1084 ->cdr, 1) &&(_589 = _1085, 1) && !(_1086 = _1083 ->cdr)){
+          Var base;  base = _564;  Var participant;  participant = _575;  Var forward;  forward = _576;  List rows;  rows = _589;  Var _425 = base;  Var _426 = participant;  Var _427 = forward; {
+            Type base = Var_type(_425);  Type participant = Var_type(_426);  String forward = Var_as_string(_427); {
               if(_native_rows(rows)){
                 if(_visibility(c, base, participant) != 396490862680) continue; {
-                  List row;  List _420 = rows;  List _421 = _420;  Var _422;  while(List_try_next(_420, &(_421), &(_422))){
-                    row = Var_list_payload(_422); {
-                      List _1065 = row; {List _1066, _1067, _1068, _1069, _1070, _1071; Var _551, _562; if(_1065 &&(_551 = _1065 ->car, 1) && Var_is(_1065 -> car, 1318210446) &&(_1066 = _1065 ->cdr) &&(_1067 = _1066 ->cdr) &&(_1068 = _1067 ->cdr) &&(_1069 = _1068 ->cdr) &&(_1070 = _1069 ->cdr) &&(_562 = _1070 ->car, 1) && Var_is(_1070 -> car, 806120) && !(_1071 = _1070 ->cdr)){
+                  List row;  List _433 = rows;  List _434 = _433;  Var _435;  while(List_try_next(_433, &(_434), &(_435))){
+                    row = Var_list_payload(_435); {
+                      List _1088 = row; {List _1089, _1090, _1091, _1092, _1093, _1094; Var _564, _575; if(_1088 &&(_564 = _1088 ->car, 1) && Var_is(_1088 -> car, 1318210446) &&(_1089 = _1088 ->cdr) &&(_1090 = _1089 ->cdr) &&(_1091 = _1090 ->cdr) &&(_1092 = _1091 ->cdr) &&(_1093 = _1092 ->cdr) &&(_575 = _1093 ->car, 1) && Var_is(_1093 -> car, 806120) && !(_1094 = _1093 ->cdr)){
                         Var member;
-                        member = _551;
+                        member = _564;
                         Var signature;
-                        signature = _562;
-                        Var _415 = member;
-                        Var _416 = signature;
+                        signature = _575;
+                        Var _428 = member;
+                        Var _429 = signature;
                         {
-                          String member = Var_as_string(_415);
-                          Type signature = Var_type(_416);
+                          String member = Var_as_string(_428);
+                          Type signature = Var_type(_429);
                           f8_adapters____install_generated(c, participant, member, signature);
                         }
 
@@ -4255,26 +4336,26 @@ void Compiler_install_generated_protocol_symbols(Compiler c){
             if(f8_adapters____numeric_participant(c, participant)) continue;
             {
               List row;
-              List _427 = rows;
-              List _428 = _427;
-              Var _429;
-              while(List_try_next(_427, &(_428), &(_429))){
-                row = Var_list_payload(_429);
+              List _440 = rows;
+              List _441 = _440;
+              Var _442;
+              while(List_try_next(_440, &(_441), &(_442))){
+                row = Var_list_payload(_442);
                 {
-                  List _1072 = row;
-                  {List _1073, _1074, _1075, _1076, _1077, _1078; Var _551; if(_1072 &&(_551 = _1072 ->car, 1) && Var_is(_1072 -> car, 1318210446) &&(_1073 = _1072 ->cdr) && _1073 ->car.u64 == 9224502444730626856ULL &&(_1074 = _1073 ->cdr) &&(_1075 = _1074 ->cdr) &&(_1076 = _1075 ->cdr) && _1076 ->car.u64 == 9224499006496705714ULL &&(_1077 = _1076 ->cdr) && !(_1078 = _1077 ->cdr)){
+                  List _1095 = row;
+                  {List _1096, _1097, _1098, _1099, _1100, _1101; Var _564; if(_1095 &&(_564 = _1095 ->car, 1) && Var_is(_1095 -> car, 1318210446) &&(_1096 = _1095 ->cdr) && _1096 ->car.u64 == 9224502444730626856ULL &&(_1097 = _1096 ->cdr) &&(_1098 = _1097 ->cdr) &&(_1099 = _1098 ->cdr) && _1099 ->car.u64 == 9224499006496705714ULL &&(_1100 = _1099 ->cdr) && !(_1101 = _1100 ->cdr)){
                     Var member;
-                    member = _551;
-                    Var _423 = member;
+                    member = _564;
+                    Var _436 = member;
                     {
-                      String member = Var_as_string(_423);
+                      String member = Var_as_string(_436);
                       {
                         List decision = _generated_owner(c, participant, member);
                         {
-                          List _1079 = decision;
-                          {List _1080, _1081, _1082, _1083, _1084; Var _551; if(_1079 && _1079 ->car.u64 == 9224497936794612068ULL &&(_1080 = _1079 ->cdr) &&(_1081 = _1080 ->cdr) &&(_1082 = _1081 ->cdr) &&(_551 = _1082 ->car, 1) &&(_1083 = _1082 ->cdr) && _1083 ->car.u64 == 9224498333252481112ULL && !(_1084 = _1083 ->cdr)){
+                          List _1102 = decision;
+                          {List _1103, _1104, _1105, _1106, _1107; Var _564; if(_1102 && _1102 ->car.u64 == 9224497936794612068ULL &&(_1103 = _1102 ->cdr) &&(_1104 = _1103 ->cdr) &&(_1105 = _1104 ->cdr) &&(_564 = _1105 ->car, 1) &&(_1106 = _1105 ->cdr) && _1106 ->car.u64 == 9224498333252481112ULL && !(_1107 = _1106 ->cdr)){
                             Var signature;
-                            signature = _551;
+                            signature = _564;
                             f8_adapters____install_generated(c, participant, member, Var_type(signature));
                           }
 
@@ -4313,31 +4394,31 @@ int Compiler_native_protocol_alias(Compiler c, String name){
   if(! __648) __649();
   {
     Var conformance;
-    Map _446 = c -> conforms;
-    unsigned _447 = 0;
-    Var _448;
-    Var _449;
-    while(Map_try_next(_446, &(_447), &(_448), &(_449))){
-      conformance = _449;
+    Map _459 = c -> conforms;
+    unsigned _460 = 0;
+    Var _461;
+    Var _462;
+    while(Map_try_next(_459, &(_460), &(_461), &(_462))){
+      conformance = _462;
       {
-        Var _1097 = conformance;
-        int _1086 = ! Var_is(_1097, 806120);
-        List _1085 = Var_list_payload(_1097);
-        if(! _1086){List _1087, _1088, _1089, _1090, _1091, _1092, _1093, _1094, _1095, _1096; Var _551; List _562; if(_1085 && Var_equal(_1085 -> car, __614 -> car) &&(_1087 = _1085 ->cdr) &&(_1088 = _1087 ->cdr) &&(_551 = _1088 ->car, 1) && Var_is(_1088 -> car, 806120) &&(_1089 = _1088 ->cdr) &&(_1090 = _1089 ->cdr) &&(_1091 = _1090 ->cdr) &&(_1092 = _1091 ->cdr) &&(_1093 = _1092 ->cdr) &&(Var_is(_1093 -> car, 806120) &&(_1094 = Var_list_payload(_1093 -> car), 1)) && _1094 && _1094 ->car.u64 == 9224497965041855654ULL &&(_1095 = _1094 ->cdr, 1) &&(_562 = _1095, 1) && !(_1096 = _1093 ->cdr)){
+        Var _1120 = conformance;
+        int _1109 = ! Var_is(_1120, 806120);
+        List _1108 = Var_list_payload(_1120);
+        if(! _1109){List _1110, _1111, _1112, _1113, _1114, _1115, _1116, _1117, _1118, _1119; Var _564; List _575; if(_1108 && Var_equal(_1108 -> car, __614 -> car) &&(_1110 = _1108 ->cdr) &&(_1111 = _1110 ->cdr) &&(_564 = _1111 ->car, 1) && Var_is(_1111 -> car, 806120) &&(_1112 = _1111 ->cdr) &&(_1113 = _1112 ->cdr) &&(_1114 = _1113 ->cdr) &&(_1115 = _1114 ->cdr) &&(_1116 = _1115 ->cdr) &&(Var_is(_1116 -> car, 806120) &&(_1117 = Var_list_payload(_1116 -> car), 1)) && _1117 && _1117 ->car.u64 == 9224497965041855654ULL &&(_1118 = _1117 ->cdr, 1) &&(_575 = _1118, 1) && !(_1119 = _1116 ->cdr)){
           Var participant;
-          participant = _551;
+          participant = _564;
           List rows;
-          rows = _562;
-          Var _436 = participant;
+          rows = _575;
+          Var _449 = participant;
           {
-            Type participant = Var_type(_436);
+            Type participant = Var_type(_449);
             if(_native_rows(rows)){
               List row;
-              List _440 = rows;
-              List _441 = _440;
-              Var _442;
-              while(List_try_next(_440, &(_441), &(_442))){
-                row = Var_list_payload(_442);
+              List _453 = rows;
+              List _454 = _453;
+              Var _455;
+              while(List_try_next(_453, &(_454), &(_455))){
+                row = Var_list_payload(_455);
                 if(String_equal(_member_spelling(participant, Var_as_string(List_car(row))), name)) return 1;
               }
 
@@ -4378,43 +4459,43 @@ static int f8_adapters____defines_function(Compiler c, String name){
 
 static void f8_adapters____present_conformance(Compiler c, List conformance, int central_initializer){
   {
-    List _1098 = conformance;
-    {List _1099, _1100, _1101, _1102, _1103, _1104, _1105, _1106, _1107, _1108; Var _551, _562, _563, _576, _674, _675; List _1051; if(_1098 && Var_equal(_1098 -> car, __593 -> car) &&(_1099 = _1098 ->cdr) &&(_551 = _1099 ->car, 1) && Var_is(_1099 -> car, 806120) &&(_1100 = _1099 ->cdr) &&(_562 = _1100 ->car, 1) && Var_is(_1100 -> car, 806120) &&(_1101 = _1100 ->cdr) &&(_563 = _1101 ->car, 1) && Var_is(_1101 -> car, 1318210446) &&(_1102 = _1101 ->cdr) &&(_576 = _1102 ->car, 1) && Var_is(_1102 -> car, 1318210446) &&(_1103 = _1102 ->cdr) &&(_674 = _1103 ->car, 1) && Var_is(_1103 -> car, 26720) &&(_1104 = _1103 ->cdr) &&(_675 = _1104 ->car, 1) && Var_is(_1104 -> car, 26720) &&(_1105 = _1104 ->cdr) &&(Var_is(_1105 -> car, 806120) &&(_1106 = Var_list_payload(_1105 -> car), 1)) && _1106 && _1106 ->car.u64 == 9224497965041855654ULL &&(_1107 = _1106 ->cdr, 1) &&(_1051 = _1107, 1) && !(_1108 = _1105 ->cdr)){
+    List _1121 = conformance;
+    {List _1122, _1123, _1124, _1125, _1126, _1127, _1128, _1129, _1130, _1131; Var _564, _575, _576, _589, _687, _688; List _1074; if(_1121 && Var_equal(_1121 -> car, __593 -> car) &&(_1122 = _1121 ->cdr) &&(_564 = _1122 ->car, 1) && Var_is(_1122 -> car, 806120) &&(_1123 = _1122 ->cdr) &&(_575 = _1123 ->car, 1) && Var_is(_1123 -> car, 806120) &&(_1124 = _1123 ->cdr) &&(_576 = _1124 ->car, 1) && Var_is(_1124 -> car, 1318210446) &&(_1125 = _1124 ->cdr) &&(_589 = _1125 ->car, 1) && Var_is(_1125 -> car, 1318210446) &&(_1126 = _1125 ->cdr) &&(_687 = _1126 ->car, 1) && Var_is(_1126 -> car, 26720) &&(_1127 = _1126 ->cdr) &&(_688 = _1127 ->car, 1) && Var_is(_1127 -> car, 26720) &&(_1128 = _1127 ->cdr) &&(Var_is(_1128 -> car, 806120) &&(_1129 = Var_list_payload(_1128 -> car), 1)) && _1129 && _1129 ->car.u64 == 9224497965041855654ULL &&(_1130 = _1129 ->cdr, 1) &&(_1074 = _1130, 1) && !(_1131 = _1128 ->cdr)){
       Var base;
-      base = _551;
+      base = _564;
       Var participant;
-      participant = _562;
+      participant = _575;
       Var forward;
-      forward = _563;
+      forward = _576;
       Var reverse;
-      reverse = _576;
+      reverse = _589;
       Var variables;
-      variables = _674;
+      variables = _687;
       Var bindings;
-      bindings = _675;
+      bindings = _688;
       List rows;
-      rows = _1051;
-      Var _450 = base;
-      Var _451 = participant;
-      Var _452 = forward;
-      Var _453 = reverse;
-      Var _454 = variables;
-      Var _455 = bindings;
+      rows = _1074;
+      Var _463 = base;
+      Var _464 = participant;
+      Var _465 = forward;
+      Var _466 = reverse;
+      Var _467 = variables;
+      Var _468 = bindings;
       {
-        Type base = Var_type(_450);
-        Type participant = Var_type(_451);
-        String forward = Var_as_string(_452);
-        String reverse = Var_as_string(_453);
-        Map variables = Var_map_payload(_454);
-        Map bindings = Var_map_payload(_455);
+        Type base = Var_type(_463);
+        Type participant = Var_type(_464);
+        String forward = Var_as_string(_465);
+        String reverse = Var_as_string(_466);
+        Map variables = Var_map_payload(_467);
+        Map bindings = Var_map_payload(_468);
         {
-          List _1109 = _record(c, base);
-          {List _1110, _1111, _1112, _1113, _1114; Var _551; if(_1109 &&(_1110 = _1109 ->cdr) &&(_1111 = _1110 ->cdr) &&(_551 = _1111 ->car, 1) && Var_is(_1111 -> car, 1318210446) &&(_1112 = _1111 ->cdr) &&(_1113 = _1112 ->cdr) && !(_1114 = _1113 ->cdr)){
+          List _1132 = _record(c, base);
+          {List _1133, _1134, _1135, _1136, _1137; Var _564; if(_1132 &&(_1133 = _1132 ->cdr) &&(_1134 = _1133 ->cdr) &&(_564 = _1134 ->car, 1) && Var_is(_1134 -> car, 1318210446) &&(_1135 = _1134 ->cdr) &&(_1136 = _1135 ->cdr) && !(_1137 = _1136 ->cdr)){
             Var binder;
-            binder = _551;
-            Var _456 = binder;
+            binder = _564;
+            Var _469 = binder;
             {
-              String binder = Var_as_string(_456);
+              String binder = Var_as_string(_469);
               {
                 List adoption = _visible_adoption(c, base, participant);
                 ProtocolAdapters adapters ={
@@ -4424,18 +4505,18 @@ static void f8_adapters____present_conformance(Compiler c, List conformance, int
                 Array presented = Array_new();
                 {
                   List row;
-                  List _460 = rows;
-                  List _461 = _460;
-                  Var _462;
-                  while(List_try_next(_460, &(_461), &(_462))){
-                    row = Var_list_payload(_462);
+                  List _473 = rows;
+                  List _474 = _473;
+                  Var _475;
+                  while(List_try_next(_473, &(_474), &(_475))){
+                    row = Var_list_payload(_475);
                     Array_push(presented, List_var(f8_adapters____present(&(adapters), row)));
                   }
 
                 }
                 List members = Array_list_free(presented);
                 List form =({
-                  Var _1115 = List_var(base);  Var _1116 = List_var(participant);  Var _1117 = String_var(forward);  Var _1118 = String_var(reverse);  Var _1119 = String_var(binder);  Var _1120 = List_var(f8_adapters____descriptor(&(adapters)));  cons(__617, cons(_1115, cons(_1116, cons(_1117, cons(_1118, cons(_1119, cons(_1120, cons(List_var(members), NULL))))))));
+                  Var _1138 = List_var(base);  Var _1139 = List_var(participant);  Var _1140 = String_var(forward);  Var _1141 = String_var(reverse);  Var _1142 = String_var(binder);  Var _1143 = List_var(f8_adapters____descriptor(&(adapters)));  cons(__617, cons(_1138, cons(_1139, cons(_1140, cons(_1141, cons(_1142, cons(_1143, cons(List_var(members), NULL))))))));
                 }
                 );
                 f8_adapters____generated_support(c, members, form);
@@ -4464,23 +4545,23 @@ static void f8_adapters____generated_support(Compiler c, List members, List form
   Array keys = Array_new();
   {
     List row;
-    List _472 = members;
-    List _473 = _472;
-    Var _474;
-    while(List_try_next(_472, &(_473), &(_474))){
-      row = Var_list_payload(_474);
+    List _485 = members;
+    List _486 = _485;
+    Var _487;
+    while(List_try_next(_485, &(_486), &(_487))){
+      row = Var_list_payload(_487);
       {
-        List _1121 = row;
-        {List _1122, _1123, _1124, _1125, _1126; List _551; if(_1121 &&(_1122 = _1121 ->cdr) &&(_1123 = _1122 ->cdr) &&(_1124 = _1123 ->cdr) &&(_1125 = _1124 ->cdr) &&(_1126 = _1125 ->cdr, 1) &&(_551 = _1126, 1)){
+        List _1144 = row;
+        {List _1145, _1146, _1147, _1148, _1149; List _564; if(_1144 &&(_1145 = _1144 ->cdr) &&(_1146 = _1145 ->cdr) &&(_1147 = _1146 ->cdr) &&(_1148 = _1147 ->cdr) &&(_1149 = _1148 ->cdr, 1) &&(_564 = _1149, 1)){
           List parts;
-          parts = _551;
+          parts = _564;
           {
             List part;
-            List _466 = parts;
-            List _467 = _466;
-            Var _468;
-            while(List_try_next(_466, &(_467), &(_468))){
-              part = Var_list_payload(_468);
+            List _479 = parts;
+            List _480 = _479;
+            Var _481;
+            while(List_try_next(_479, &(_480), &(_481))){
+              part = Var_list_payload(_481);
               Array_push(keys, List_var(cons(__570, cons(List_cadr(part), NULL))));
             }
 
@@ -4497,11 +4578,11 @@ static void f8_adapters____generated_support(Compiler c, List members, List form
 }
 {
   List key;
-  Array _478 = keys;
-  int _479 = 0;
-  Var _480;
-  while(Array_try_next(_478, &(_479), &(_480))){
-    key = Var_list_payload(_480);
+  Array _491 = keys;
+  int _492 = 0;
+  Var _493;
+  while(Array_try_next(_491, &(_492), &(_493))){
+    key = Var_list_payload(_493);
     {
       Var fact;
       if(Map_try_get(facts, List_var(key), &(fact))) Map_setindex(authored, List_var(key), fact);
@@ -4513,11 +4594,11 @@ static void f8_adapters____generated_support(Compiler c, List members, List form
 Compiler_shipped_support(c, 7478869146, form, __618);
 {
   List key;
-  Array _484 = keys;
-  int _485 = 0;
-  Var _486;
-  while(Array_try_next(_484, &(_485), &(_486))){
-    key = Var_list_payload(_486);
+  Array _497 = keys;
+  int _498 = 0;
+  Var _499;
+  while(Array_try_next(_497, &(_498), &(_499))){
+    key = Var_list_payload(_499);
     {
       Var fact;
       if(Map_try_get(authored, List_var(key), &(fact))) Compiler_set_fact(c, List_var(key), fact);
@@ -4531,29 +4612,29 @@ Compiler_shipped_support(c, 7478869146, form, __618);
 
 static List f8_adapters____present(ProtocolAdapters * a, List row){
   {
-    List _1127 = row;
-    {List _1128, _1129, _1130, _1131, _1132, _1133; Var _551, _562, _563, _576, _674; if(_1127 &&(_551 = _1127 ->car, 1) && Var_is(_1127 -> car, 1318210446) &&(_1128 = _1127 ->cdr) &&(_562 = _1128 ->car, 1) && Var_is(_1128 -> car, 1328354264) &&(_1129 = _1128 ->cdr) &&(_563 = _1129 ->car, 1) && Var_is(_1129 -> car, 1318210446) &&(_1130 = _1129 ->cdr) &&(_576 = _1130 ->car, 1) && Var_is(_1130 -> car, 806120) &&(_1131 = _1130 ->cdr) &&(_1132 = _1131 ->cdr) &&(_674 = _1132 ->car, 1) && Var_is(_1132 -> car, 806120) && !(_1133 = _1132 ->cdr)){
+    List _1150 = row;
+    {List _1151, _1152, _1153, _1154, _1155, _1156; Var _564, _575, _576, _589, _687; if(_1150 &&(_564 = _1150 ->car, 1) && Var_is(_1150 -> car, 1318210446) &&(_1151 = _1150 ->cdr) &&(_575 = _1151 ->car, 1) && Var_is(_1151 -> car, 1328354264) &&(_1152 = _1151 ->cdr) &&(_576 = _1152 ->car, 1) && Var_is(_1152 -> car, 1318210446) &&(_1153 = _1152 ->cdr) &&(_589 = _1153 ->car, 1) && Var_is(_1153 -> car, 806120) &&(_1154 = _1153 ->cdr) &&(_1155 = _1154 ->cdr) &&(_687 = _1155 ->car, 1) && Var_is(_1155 -> car, 806120) && !(_1156 = _1155 ->cdr)){
       Var member;
-      member = _551;
+      member = _564;
       Var status;
-      status = _562;
+      status = _575;
       Var source;
-      source = _563;
+      source = _576;
       Var expected;
-      expected = _576;
+      expected = _589;
       Var template;
-      template = _674;
-      Var _487 = member;
-      Var _488 = status;
-      Var _489 = source;
-      Var _490 = expected;
-      Var _491 = template;
+      template = _687;
+      Var _500 = member;
+      Var _501 = status;
+      Var _502 = source;
+      Var _503 = expected;
+      Var _504 = template;
       {
-        String member = Var_as_string(_487);
-        Symbol status = Var_symbol(_488);
-        String source = Var_as_string(_489);
-        Type expected = Var_type(_490);
-        Type template = Var_type(_491);
+        String member = Var_as_string(_500);
+        Symbol status = Var_symbol(_501);
+        String source = Var_as_string(_502);
+        Type expected = Var_type(_503);
+        Type template = Var_type(_504);
         {
           List parts = NULL;
           if(status == 4507969008424){
@@ -4585,18 +4666,18 @@ static List f8_adapters____compound_parameters(Type template, String binder){
   List params = Var_list_payload(List_cadr(Var_list(List_car(Type_list(template)))));
   {
     Type type;
-    List _495 = params;
-    List _496 = _495;
-    Var _497;
-    while(List_try_next(_495, &(_496), &(_497))){
-      type = Var_type(_497);
+    List _508 = params;
+    List _509 = _508;
+    Var _510;
+    while(List_try_next(_508, &(_509), &(_510))){
+      type = Var_type(_510);
       {
         if(! List_truth(Type_list(List_cdr(type))) || _parameter_t_shape(type, binder) == 949130) continue;
         return List_map(params, ({
-          Var _1138 = String_var(binder);  struct __12 _1139 ={
-            _1138
+          Var _1161 = String_var(binder);  struct __12 _1162 ={
+            _1161
           }
-          ;  Func_new_context(__11, __628, & _1139, sizeof _1139);
+          ;  Func_new_context(__11, __628, & _1162, sizeof _1162);
         }
         ));
       }
@@ -4610,15 +4691,15 @@ static List f8_adapters____compound_parameters(Type template, String binder){
 static List f8_adapters____default_part(ProtocolAdapters * a, String member, Type expected){
   List decision = _generated_owner((* a).c, (* a).participant, member);
   {
-    List _1140 = decision;
-    switch(_1140 ? _1140 -> car.u64 : 0){
-      case 9224497936794612068ULL :{List _1141, _1142, _1143, _1144, _1145; Var _551; if(_1140 && _1140 ->car.u64 == 9224497936794612068ULL &&(_1141 = _1140 ->cdr) &&(_1142 = _1141 ->cdr) &&(_1143 = _1142 ->cdr) &&(_1144 = _1143 ->cdr) &&(_551 = _1144 ->car, 1) && !(_1145 = _1144 ->cdr)){{
+    List _1163 = decision;
+    switch(_1163 ? _1163 -> car.u64 : 0){
+      case 9224497936794612068ULL :{List _1164, _1165, _1166, _1167, _1168; Var _564; if(_1163 && _1163 ->car.u64 == 9224497936794612068ULL &&(_1164 = _1163 ->cdr) &&(_1165 = _1164 ->cdr) &&(_1166 = _1165 ->cdr) &&(_1167 = _1166 ->cdr) &&(_564 = _1167 ->car, 1) && !(_1168 = _1167 ->cdr)){{
         Var storage;
-        storage = _551;
+        storage = _564;
         {
           String spelling = _member_spelling((* a).participant, member);
           if(x2c_var_equal_lane(storage, Symbol_var(1317118534))) return cons(List_var(({
-            Var _1146 = List_var(Sym_introduce((* a).c -> sym, spelling));  cons(__629, cons(_1146, cons(storage, NULL)));
+            Var _1169 = List_var(Sym_introduce((* a).c -> sym, spelling));  cons(__629, cons(_1169, cons(storage, NULL)));
           }
           )), NULL);
           List name = Sym_reference((* a).c -> sym, cons(String_var(spelling), NULL), NULL);
@@ -4627,13 +4708,13 @@ static List f8_adapters____default_part(ProtocolAdapters * a, String member, Typ
         }
 
       }
-      break;}} default:{List _1141, _1142; Var _551, _562, _563; if(_1140 &&(_551 = _1140 ->car, 1) &&(_1140 ->car.u64 == 9224497963165485514ULL || _1140 ->car.u64 == 9224498176085215464ULL) &&(_1141 = _1140 ->cdr) &&(_562 = _1141 ->car, 1) &&(_1142 = _1141 ->cdr) &&(_563 = _1142 ->car, 1)){{
+      break;}} default:{List _1164, _1165; Var _564, _575, _576; if(_1163 &&(_564 = _1163 ->car, 1) &&(_1163 ->car.u64 == 9224497963165485514ULL || _1163 ->car.u64 == 9224498176085215464ULL) &&(_1164 = _1163 ->cdr) &&(_575 = _1164 ->car, 1) &&(_1165 = _1164 ->cdr) &&(_576 = _1165 ->car, 1)){{
         Var kind;
-        kind = _551;
+        kind = _564;
         Var first;
-        first = _562;
+        first = _575;
         Var second;
-        second = _563;
+        second = _576;
         _report_collision((* a).c, (* a).participant, member, Var_symbol(kind), Var_list_payload(first), Var_list_payload(second));
       }
       break;}}
@@ -4646,11 +4727,11 @@ static List f8_adapters____default_part(ProtocolAdapters * a, String member, Typ
 static List f8_adapters____inherited_part(ProtocolAdapters * a, String member, Type template){
   List decision = _generated_owner((* a).c, (* a).participant, member);
   {
-    List _1147 = decision;
-    switch(_1147 ? _1147 -> car.u64 : 0){
-      case 9224497936794612068ULL :{List _1148, _1149, _1150, _1151, _1152; Var _551; if(_1147 && _1147 ->car.u64 == 9224497936794612068ULL &&(_1148 = _1147 ->cdr) &&(_1149 = _1148 ->cdr) &&(_1150 = _1149 ->cdr) &&(_551 = _1150 ->car, 1) &&(_1151 = _1150 ->cdr) && !(_1152 = _1151 ->cdr)){{
+    List _1170 = decision;
+    switch(_1170 ? _1170 -> car.u64 : 0){
+      case 9224497936794612068ULL :{List _1171, _1172, _1173, _1174, _1175; Var _564; if(_1170 && _1170 ->car.u64 == 9224497936794612068ULL &&(_1171 = _1170 ->cdr) &&(_1172 = _1171 ->cdr) &&(_1173 = _1172 ->cdr) &&(_564 = _1173 ->car, 1) &&(_1174 = _1173 ->cdr) && !(_1175 = _1174 ->cdr)){{
         Var owner_expected;
-        owner_expected = _551;
+        owner_expected = _564;
         {
           if(! _unify_signature(template, Var_type(owner_expected), (* a).variables, Map_copy((* a).bindings))){
             Type expected = _substitute_signature(template, (* a).variables, (* a).bindings);
@@ -4668,13 +4749,13 @@ static List f8_adapters____inherited_part(ProtocolAdapters * a, String member, T
         }
 
       }
-      break;}} default:{List _1148, _1149; Var _551, _562, _563; if(_1147 &&(_551 = _1147 ->car, 1) &&(_1147 ->car.u64 == 9224497963165485514ULL || _1147 ->car.u64 == 9224498176085215464ULL) &&(_1148 = _1147 ->cdr) &&(_562 = _1148 ->car, 1) &&(_1149 = _1148 ->cdr) &&(_563 = _1149 ->car, 1)){{
+      break;}} default:{List _1171, _1172; Var _564, _575, _576; if(_1170 &&(_564 = _1170 ->car, 1) &&(_1170 ->car.u64 == 9224497963165485514ULL || _1170 ->car.u64 == 9224498176085215464ULL) &&(_1171 = _1170 ->cdr) &&(_575 = _1171 ->car, 1) &&(_1172 = _1171 ->cdr) &&(_576 = _1172 ->car, 1)){{
         Var kind;
-        kind = _551;
+        kind = _564;
         Var first;
-        first = _562;
+        first = _575;
         Var second;
-        second = _563;
+        second = _576;
         _report_collision((* a).c, (* a).participant, member, Var_symbol(kind), Var_list_payload(first), Var_list_payload(second));
       }
       break;}}
@@ -4687,7 +4768,7 @@ static List f8_adapters____inherited_part(ProtocolAdapters * a, String member, T
 static void f8_adapters____report_requirement(ProtocolAdapters * a, List failure){
   Type base =(* a).base, participant =(* a).participant;
   List dedupe =({
-    Var _1153 = List_var(base);  Var _1154 = List_var(participant);  Var _1155 = List_car(failure);  cons(String_var(__631), cons(_1153, cons(_1154, cons(_1155, NULL))));
+    Var _1176 = List_var(base);  Var _1177 = List_var(participant);  Var _1178 = List_car(failure);  cons(String_var(__631), cons(_1176, cons(_1177, cons(_1178, NULL))));
   }
   );
   if(Map_contains((* a).c -> protocol_helpers, List_var(dedupe))) return;
@@ -4697,14 +4778,14 @@ static void f8_adapters____report_requirement(ProtocolAdapters * a, List failure
 }
 
 static void _report_collision(Compiler c, Type participant, String member, Symbol kind, List first, List second){
-  List _1156 = List_cdr(first);
-  Type first_base = Var_type(List_getindex(_1156, 0));
-  String first_source = Var_as_string(List_getindex(_1156, 1));
-  Type first_expected = Var_type(List_getindex(_1156, 2));
-  List _1157 = List_cdr(second);
-  Type second_base = Var_type(List_getindex(_1157, 0));
-  String second_source = Var_as_string(List_getindex(_1157, 1));
-  Type second_expected = Var_type(List_getindex(_1157, 2));
+  List _1179 = List_cdr(first);
+  Type first_base = Var_type(List_getindex(_1179, 0));
+  String first_source = Var_as_string(List_getindex(_1179, 1));
+  Type first_expected = Var_type(List_getindex(_1179, 2));
+  List _1180 = List_cdr(second);
+  Type second_base = Var_type(List_getindex(_1180, 0));
+  String second_source = Var_as_string(List_getindex(_1180, 1));
+  Type second_expected = Var_type(List_getindex(_1180, 2));
   List dedupe = cons(String_var(__632), cons(List_var(participant), cons(String_var(member), NULL)));
   if(Map_contains(c -> protocol_helpers, List_var(dedupe))) return;
   Map_setindex(c -> protocol_helpers, List_var(dedupe), int_var(1));
@@ -4722,40 +4803,40 @@ static void _report_collision(Compiler c, Type participant, String member, Symbo
 }
 
 static List f8_adapters____collision_notes(Symbol kind, List first, List second){
-  List _1161 = List_cdr(first);
-  Type first_base = Var_type(List_getindex(_1161, 0));
-  String first_source = Var_as_string(List_getindex(_1161, 1));
-  Type first_expected = Var_type(List_getindex(_1161, 2));
-  Symbol first_storage = Var_symbol(List_getindex(_1161, 3));
-  List _1162 = List_cdr(second);
-  Type second_base = Var_type(List_getindex(_1162, 0));
-  String second_source = Var_as_string(List_getindex(_1162, 1));
-  Type second_expected = Var_type(List_getindex(_1162, 2));
-  Symbol second_storage = Var_symbol(List_getindex(_1162, 3));
+  List _1184 = List_cdr(first);
+  Type first_base = Var_type(List_getindex(_1184, 0));
+  String first_source = Var_as_string(List_getindex(_1184, 1));
+  Type first_expected = Var_type(List_getindex(_1184, 2));
+  Symbol first_storage = Var_symbol(List_getindex(_1184, 3));
+  List _1185 = List_cdr(second);
+  Type second_base = Var_type(List_getindex(_1185, 0));
+  String second_source = Var_as_string(List_getindex(_1185, 1));
+  Type second_expected = Var_type(List_getindex(_1185, 2));
+  Symbol second_storage = Var_symbol(List_getindex(_1185, 3));
   String first_repr = _type_spelling(first_base);
   String second_repr = _type_spelling(second_base);
   if(kind == 26403867082) return({
-    Var _1167 = String_var(({
-      Var _1163 = String_var(first_repr);  Var _1164 = String_var(Symbol_str(first_storage));  String_join(NULL, cons(_1163, cons(String_var(__640), cons(_1164, NULL))));
+    Var _1190 = String_var(({
+      Var _1186 = String_var(first_repr);  Var _1187 = String_var(Symbol_str(first_storage));  String_join(NULL, cons(_1186, cons(String_var(__640), cons(_1187, NULL))));
     }
-    ));  Var _1168 = String_var(({
-      Var _1165 = String_var(second_repr);  Var _1166 = String_var(Symbol_str(second_storage));  String_join(NULL, cons(_1165, cons(String_var(__640), cons(_1166, NULL))));
+    ));  Var _1191 = String_var(({
+      Var _1188 = String_var(second_repr);  Var _1189 = String_var(Symbol_str(second_storage));  String_join(NULL, cons(_1188, cons(String_var(__640), cons(_1189, NULL))));
     }
-    ));  cons(_1167, cons(_1168, NULL));
+    ));  cons(_1190, cons(_1191, NULL));
   }
   );
   if(! List_equal(Type_list(first_expected), Type_list(second_expected))) return({
-    Var _1173 = String_var(({
-      Var _1169 = String_var(first_repr);  Var _1170 = String_var(Type_spelling(first_expected));  String_join(NULL, cons(_1169, cons(String_var(__641), cons(_1170, NULL))));
+    Var _1196 = String_var(({
+      Var _1192 = String_var(first_repr);  Var _1193 = String_var(Type_spelling(first_expected));  String_join(NULL, cons(_1192, cons(String_var(__641), cons(_1193, NULL))));
     }
-    ));  Var _1174 = String_var(({
-      Var _1171 = String_var(second_repr);  Var _1172 = String_var(Type_spelling(second_expected));  String_join(NULL, cons(_1171, cons(String_var(__641), cons(_1172, NULL))));
+    ));  Var _1197 = String_var(({
+      Var _1194 = String_var(second_repr);  Var _1195 = String_var(Type_spelling(second_expected));  String_join(NULL, cons(_1194, cons(String_var(__641), cons(_1195, NULL))));
     }
-    ));  cons(_1173, cons(_1174, NULL));
+    ));  cons(_1196, cons(_1197, NULL));
   }
   );
   return({
-    Var _1175 = String_var(String_join(NULL, cons(String_var(first_repr), cons(String_var(__642), cons(String_var(first_source), NULL)))));  Var _1176 = String_var(String_join(NULL, cons(String_var(second_repr), cons(String_var(__642), cons(String_var(second_source), NULL)))));  cons(_1175, cons(_1176, NULL));
+    Var _1198 = String_var(String_join(NULL, cons(String_var(first_repr), cons(String_var(__642), cons(String_var(first_source), NULL)))));  Var _1199 = String_var(String_join(NULL, cons(String_var(second_repr), cons(String_var(__642), cons(String_var(second_source), NULL)))));  cons(_1198, cons(_1199, NULL));
   }
   );
 }
@@ -4764,13 +4845,13 @@ static List f8_adapters____thunk(ProtocolAdapters * a, String member, Type templ
   Map erased = Map_copy((* a).bindings);
   {
     String variable;
-    Iter _498 = Map_keys((* a).variables, &(struct Iter){
+    Iter _511 = Map_keys((* a).variables, &(struct Iter){
       int_var(0)
     }
     );
-    Var _499;
-    while(Iter_try_next(_498, &(_499))){
-      variable = Var_as_string(_499);
+    Var _512;
+    while(Iter_try_next(_511, &(_512))){
+      variable = Var_as_string(_512);
       Map_setindex(erased, String_var(variable), List_var(__106));
     }
 
@@ -4778,7 +4859,7 @@ static List f8_adapters____thunk(ProtocolAdapters * a, String member, Type templ
   Type target = _substitute_signature(template, (* a).variables, erased);
   String name = Compiler_fresh_global((* a).c);
   return({
-    Var _1177 = List_var(Sym_introduce((* a).c -> sym, name));  cons(__643, cons(_1177, cons(List_var(target), NULL)));
+    Var _1200 = List_var(Sym_introduce((* a).c -> sym, name));  cons(__643, cons(_1200, cons(List_var(target), NULL)));
   }
   );
 }
@@ -4795,7 +4876,7 @@ static List f8_adapters____descriptor(ProtocolAdapters * a){
   List methods = Sym_introduce((* a).c -> sym, Compiler_fresh_global((* a).c));
   Symbol area =(* a).central_initializer ? 1139215899608 : 35579235466;
   return({
-    Var _1178 = List_var(methods);  Var _1179 = String_var(name);  Var _1180 = Symbol_var(Type_var_tag((* a).participant));  Var _1181 = Symbol_var(area);  List _1182 = tag ? cons(Symbol_var(tag), NULL) : NULL;  cons(_1178, cons(_1179, cons(_1180, cons(_1181, _1182))));
+    Var _1201 = List_var(methods);  Var _1202 = String_var(name);  Var _1203 = Symbol_var(Type_var_tag((* a).participant));  Var _1204 = Symbol_var(area);  List _1205 = tag ? cons(Symbol_var(tag), NULL) : NULL;  cons(_1201, cons(_1202, cons(_1203, cons(_1204, _1205))));
   }
   );
 }
@@ -4807,34 +4888,34 @@ static int f8_adapters____has_descriptor(ProtocolAdapters * a){
 static List f8_adapters____native_aliases(Compiler c, List ast, Type base, Type participant, List rows){
   Var stored;
   if(! Map_try_get(c -> protocol_helpers, List_var(cons(String_var(__615), cons(List_car(Type_list(participant)), NULL))), &(stored))) return ast;
-  List _1183 = Var_list_payload(stored);
-  List source = Var_list_payload(List_getindex(_1183, 0));
-  int private = Var_int(Var_convert_at(List_getindex(_1183, 1), 3453797, ({ static const X2CErrorSite _1199 = {.file = "../../src/protocol/adapters.x",.function = "f8_adapters____native_aliases",.line = 381}; & _1199; })));
+  List _1206 = Var_list_payload(stored);
+  List source = Var_list_payload(List_getindex(_1206, 0));
+  int private = Var_int(Var_convert_at(List_getindex(_1206, 1), 3453797, ({ static const X2CErrorSite _1222 = {.file = "../../src/protocol/adapters.x",.function = "f8_adapters____native_aliases",.line = 381}; & _1222; })));
   int make_static = _visibility(c, base, participant) == 1317118534;
   Array aliases = Array_new();
   {
     List row;
-    List _509 = rows;
-    List _510 = _509;
-    Var _511;
-    while(List_try_next(_509, &(_510), &(_511))){
-      row = Var_list_payload(_511);
+    List _522 = rows;
+    List _523 = _522;
+    Var _524;
+    while(List_try_next(_522, &(_523), &(_524))){
+      row = Var_list_payload(_524);
       {
-        List _1184 = row;
-        {List _1185, _1186, _1187, _1188, _1189, _1190; Var _551, _562, _563; if(_1184 &&(_551 = _1184 ->car, 1) && Var_is(_1184 -> car, 1318210446) &&(_1185 = _1184 ->cdr) &&(_1186 = _1185 ->cdr) &&(_562 = _1186 ->car, 1) && Var_is(_1186 -> car, 1318210446) &&(_1187 = _1186 ->cdr) &&(_1188 = _1187 ->cdr) &&(_1189 = _1188 ->cdr) &&(_563 = _1189 ->car, 1) && Var_is(_1189 -> car, 806120) && !(_1190 = _1189 ->cdr)){
+        List _1207 = row;
+        {List _1208, _1209, _1210, _1211, _1212, _1213; Var _564, _575, _576; if(_1207 &&(_564 = _1207 ->car, 1) && Var_is(_1207 -> car, 1318210446) &&(_1208 = _1207 ->cdr) &&(_1209 = _1208 ->cdr) &&(_575 = _1209 ->car, 1) && Var_is(_1209 -> car, 1318210446) &&(_1210 = _1209 ->cdr) &&(_1211 = _1210 ->cdr) &&(_1212 = _1211 ->cdr) &&(_576 = _1212 ->car, 1) && Var_is(_1212 -> car, 806120) && !(_1213 = _1212 ->cdr)){
           Var member;
-          member = _551;
+          member = _564;
           Var binding;
-          binding = _562;
+          binding = _575;
           Var signature;
-          signature = _563;
-          Var _503 = member;
-          Var _504 = binding;
-          Var _505 = signature;
+          signature = _576;
+          Var _516 = member;
+          Var _517 = binding;
+          Var _518 = signature;
           {
-            String member = Var_as_string(_503);
-            String binding = Var_as_string(_504);
-            Type signature = Var_type(_505);
+            String member = Var_as_string(_516);
+            String binding = Var_as_string(_517);
+            Type signature = Var_type(_518);
             {
               List alias = f8_adapters____native_alias(c, participant, member, binding, signature, make_static);
               Array_push(aliases, List_var(alias));
@@ -4868,11 +4949,11 @@ static List f8_adapters____signature_declaration(Compiler c, String name, Type s
   Array declarations = Array_new();
   {
     Type type;
-    List _515 = parameters;
-    List _516 = _515;
-    Var _517;
-    while(List_try_next(_515, &(_516), &(_517))){
-      type = Var_type(_517);
+    List _528 = parameters;
+    List _529 = _528;
+    Var _530;
+    while(List_try_next(_528, &(_529), &(_530))){
+      type = Var_type(_530);
       Array_push(declarations, List_var(Type_parameter_ast(type, NULL)));
     }
 
@@ -4880,10 +4961,10 @@ static List f8_adapters____signature_declaration(Compiler c, String name, Type s
   List binding = Sym_reference(c -> sym, cons(String_var(name), NULL), NULL);
   List storage = make_static ? cons(__93, Type_list(result)) : Type_list(result);
   return({
-    Var _1193 = List_var(storage);  Var _1194 = List_var(cons(__307, cons(List_var(({
-      Var _1191 = List_var(binding);  Var _1192 = List_var(cons(List_var(cons(__399, cons(List_var(cons(__400, Array_list_free(declarations))), NULL))), NULL));  cons(__413, cons(_1191, cons(_1192, NULL)));
+    Var _1216 = List_var(storage);  Var _1217 = List_var(cons(__307, cons(List_var(({
+      Var _1214 = List_var(binding);  Var _1215 = List_var(cons(List_var(cons(__399, cons(List_var(cons(__400, Array_list_free(declarations))), NULL))), NULL));  cons(__413, cons(_1214, cons(_1215, NULL)));
     }
-    )), NULL)));  cons(__491, cons(_1193, cons(_1194, NULL)));
+    )), NULL)));  cons(__491, cons(_1216, cons(_1217, NULL)));
   }
   );
 }
@@ -4893,21 +4974,21 @@ static List f8_adapters____insert_at_boundary(List ast, List declaration, int de
   int eligible = 0, inserted = 0;
   {
     List node;
-    List _539 = ast;
-    List _540 = _539;
-    Var _541;
-    while(List_try_next(_539, &(_540), &(_541))){
-      node = Var_list_payload(_541);
+    List _552 = ast;
+    List _553 = _552;
+    Var _554;
+    while(List_try_next(_552, &(_553), &(_554))){
+      node = Var_list_payload(_554);
       {
         int boundary = eligible && f8_adapters____starts_private_region(node);
         if(! inserted && boundary && ! make_static){
           {
             List added;
-            List _521 = additions;
-            List _522 = _521;
-            Var _523;
-            while(List_try_next(_521, &(_522), &(_523))){
-              added = Var_list_payload(_523);
+            List _534 = additions;
+            List _535 = _534;
+            Var _536;
+            while(List_try_next(_534, &(_535), &(_536))){
+              added = Var_list_payload(_536);
               Array_push(output, List_var(added));
             }
 
@@ -4918,11 +4999,11 @@ static List f8_adapters____insert_at_boundary(List ast, List declaration, int de
         if(! inserted && boundary && make_static){
           {
             List added;
-            List _527 = additions;
-            List _528 = _527;
-            Var _529;
-            while(List_try_next(_527, &(_528), &(_529))){
-              added = Var_list_payload(_529);
+            List _540 = additions;
+            List _541 = _540;
+            Var _542;
+            while(List_try_next(_540, &(_541), &(_542))){
+              added = Var_list_payload(_542);
               Array_push(output, List_var(added));
             }
 
@@ -4934,11 +5015,11 @@ static List f8_adapters____insert_at_boundary(List ast, List declaration, int de
         if(! make_static || ! declaration_private) continue;
         {
           List added;
-          List _533 = additions;
-          List _534 = _533;
-          Var _535;
-          while(List_try_next(_533, &(_534), &(_535))){
-            added = Var_list_payload(_535);
+          List _546 = additions;
+          List _547 = _546;
+          Var _548;
+          while(List_try_next(_546, &(_547), &(_548))){
+            added = Var_list_payload(_548);
             Array_push(output, List_var(added));
           }
 
@@ -4951,11 +5032,11 @@ static List f8_adapters____insert_at_boundary(List ast, List declaration, int de
   }
   if(! inserted){
     List added;
-    List _545 = additions;
-    List _546 = _545;
-    Var _547;
-    while(List_try_next(_545, &(_546), &(_547))){
-      added = Var_list_payload(_547);
+    List _558 = additions;
+    List _559 = _558;
+    Var _560;
+    while(List_try_next(_558, &(_559), &(_560))){
+      added = Var_list_payload(_560);
       Array_push(output, List_var(added));
     }
 
@@ -4965,12 +5046,12 @@ static List f8_adapters____insert_at_boundary(List ast, List declaration, int de
 
 static int f8_adapters____starts_private_region(List node){
   {
-    List _1195 = node;
-    switch(_1195 ? _1195 -> car.u64 : 0){
-      case 9224498395122781148ULL : case 9224497937167173734ULL :{if(_1195 &&(_1195 ->car.u64 == 9224498395122781148ULL || _1195 ->car.u64 == 9224497937167173734ULL)){return 1;
-      break;}} case 9224497945694178442ULL :{List _1196; Var _551; if(_1195 && _1195 ->car.u64 == 9224497945694178442ULL &&(_1196 = _1195 ->cdr) &&(_551 = _1196 ->car, 1)){{
+    List _1218 = node;
+    switch(_1218 ? _1218 -> car.u64 : 0){
+      case 9224498395122781148ULL : case 9224497937167173734ULL :{if(_1218 &&(_1218 ->car.u64 == 9224498395122781148ULL || _1218 ->car.u64 == 9224497937167173734ULL)){return 1;
+      break;}} case 9224497945694178442ULL :{List _1219; Var _564; if(_1218 && _1218 ->car.u64 == 9224497945694178442ULL &&(_1219 = _1218 ->cdr) &&(_564 = _1219 ->car, 1)){{
         Var type;
-        type = _551;
+        type = _564;
         return Type_is_static(Var_type(type));
       }
       break;}} default: break;
@@ -4986,9 +5067,9 @@ static void f8_adapters____install_generated(Compiler c, Type participant, Strin
   Sym_define_global(c -> sym, cons(String_var(generated), NULL), Type_list(signature));
 }
 
-static void __1(void * _685){
-  __0 * _684 =(__0 *) _685;
-  *(*(int * *) _684->_682) =(*(int *) _684->_683);
+static void __1(void * _698){
+  __0 * _697 =(__0 *) _698;
+  *(*(int * *) _697->_695) =(*(int *) _697->_696);
 }
 
 static Var __2(Var parameter, Type owner, Type participant){
@@ -4996,10 +5077,10 @@ static Var __2(Var parameter, Type owner, Type participant){
   ;
 }
 
-static Var __3(Func _764, const FuncArg * _765){
-  Var _767 = x2c_func_value_argument(_764, _765, 0, 45156);
-  const struct __4 * _766 =(const struct __4 *) Func_context(_764);
-  return __2(_767, Var_type(_766 -> _0), Var_type(_766 -> _1));
+static Var __3(Func _787, const FuncArg * _788){
+  Var _790 = x2c_func_value_argument(_787, _788, 0, 45156);
+  const struct __4 * _789 =(const struct __4 *) Func_context(_787);
+  return __2(_790, Var_type(_789 -> _0), Var_type(_789 -> _1));
 }
 
 static Var __5(Var parameter, Map variables, Map bindings){
@@ -5007,17 +5088,17 @@ static Var __5(Var parameter, Map variables, Map bindings){
   ;
 }
 
-static Var __6(Func _787, const FuncArg * _788){
-  Var _790 = x2c_func_value_argument(_787, _788, 0, 45156);
-  const struct __7 * _789 =(const struct __7 *) Func_context(_787);
-  return __5(_790, Var_map_payload(_789 -> _0), Var_map_payload(_789 -> _1));
+static Var __6(Func _810, const FuncArg * _811){
+  Var _813 = x2c_func_value_argument(_810, _811, 0, 45156);
+  const struct __7 * _812 =(const struct __7 *) Func_context(_810);
+  return __5(_813, Var_map_payload(_812 -> _0), Var_map_payload(_812 -> _1));
 }
 
 void Sym_reopen_scopes(Sym, Block);
 
-static void __9(void * _1000){
-  __8 * _999 =(__8 *) _1000;
-  Sym_reopen_scopes((*(*(f12_call_helpers___DiscardCall * *) _999->_997)).c -> sym, (*(Block *) _999->_998));
+static void __9(void * _1023){
+  __8 * _1022 =(__8 *) _1023;
+  Sym_reopen_scopes((*(*(f12_call_helpers___DiscardCall * *) _1022->_1020)).c -> sym, (*(Block *) _1022->_1021));
 }
 
 static Var __10(Type param, String binder){
@@ -5025,14 +5106,14 @@ static Var __10(Type param, String binder){
   ;
 }
 
-static Var __11(Func _1134, const FuncArg * _1135){
-  Type _1137 = Var_type(x2c_func_value_argument(_1134, _1135, 0, 806120));
-  const struct __12 * _1136 =(const struct __12 *) Func_context(_1134);
-  return __10(_1137, Var_as_string(_1136 -> _0));
+static Var __11(Func _1157, const FuncArg * _1158){
+  Type _1160 = Var_type(x2c_func_value_argument(_1157, _1158, 0, 806120));
+  const struct __12 * _1159 =(const struct __12 *) Func_context(_1157);
+  return __10(_1160, Var_as_string(_1159 -> _0));
 }
 
-static String __13(volatile String * _1159, Symbol _1160, String _1158){
-  _1159[0] = String_add(_1159[0], _1158);
-  return _1159[0];
+static String __13(volatile String * _1182, Symbol _1183, String _1181){
+  _1182[0] = String_add(_1182[0], _1181);
+  return _1182[0];
 }
 
