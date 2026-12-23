@@ -3119,7 +3119,8 @@ static List _string_case_index(
     if (value.format()) key = value.value().repr();
     else key = value;
   }
-  if (!(key in indices)) {
+  if (key in indices) $report.string_switch_duplicate(site);
+  else {
     labels.push(value);
     indices[key] = labels.len();
   }
