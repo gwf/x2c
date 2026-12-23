@@ -44,6 +44,16 @@ Type List.type_from_ast(List ast) {
   return type;
 }
 
+/** Returns whether the enum definition `definition` declares `name`. */
+int Type.has_enumerator(Type definition, String name) {
+  foreach (List member in definition.last().list())
+    match (member) {
+      case %(op = (?item) ?): if (item == name) return 1;
+      case %(?item): if (item == name) return 1;
+    }
+  return 0;
+}
+
 /* declarations from types
 
    Synthesized compiler declarations go through here so pointer, array,

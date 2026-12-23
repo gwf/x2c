@@ -79,13 +79,15 @@ List _x2c_func_call_arguments(List function, List storage, List arguments) {
           c.convert_expression(value, map ? %("Map") : %("List"))));
       continue;
     }
-    Type type = argument.cadr();
+    Type type = argument.cadr(), resolved = NULL;
     int forwarded = type.is_optional_reference();
     List source = c.cache_literal_list(
       c.sym.normalize_declared_type(forwarded ? type.cdr() : type));
-    /* C text boxes as a String, as it does for any Var destination. */
+    /* C text boxes as a String and an enum as an int, as each does for any
+       Var destination. */
     List value = c.bind_syntax(
-      _null_literal(argument) || c.sym.var_tag_for_type(type, NULL) ||
+      _null_literal(argument) || c.sym.var_tag_for_type(type, resolved) ||
+      (resolved && resolved.is_enum()) ||
       type.canonicalize().is_char_pointer_like()
         ? boxed(c.convert_expression(argument, %("Var")))
         : opaque(function, index, source),
@@ -496,7 +498,8 @@ static int _receiver_points_to(Type source, Type declared) {
 }
 
 /* A dynamic call passes each Map rest entry as its key and then its value;
-   Func.apply pairs them into the Map. */
+   Func.apply pairs them into the Map. An argument without a type, such as a
+   C macro, has neither a Var form nor a reference to pass. */
 static List _resolve_func_call(
   Compiler c, List callee, List supplied, Token origin) {
   Array flat = [];
@@ -516,6 +519,9 @@ static List _resolve_func_call(
     Macro apply = $func_apply;
     return c.bind_syntax(apply(callee), <expression>, NULL);
   }
+  foreach (List argument in arguments)
+    if (argument ~= %(expr () ?) && !_null_literal(argument))
+      $fail.expressions_var_unresolved(c, origin, argument);
   Macro call = $func_call;
   return c.bind_syntax(
     call(callee, arguments.len(), arguments), <expression>, NULL);

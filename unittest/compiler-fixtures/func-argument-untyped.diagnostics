@@ -1,0 +1,5 @@
+unittest/compiler-fixtures/func-argument-untyped.x:7:7: type: cannot convert an unresolved expression to Var
+    same(LIMIT);
+        ^
+  note: give 'LIMIT' a declared x2c type before boxing it
+
