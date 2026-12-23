@@ -244,8 +244,11 @@ static int _module_stamp(String path) {
     $fail.meta_native_compiler_read(path);
   int flags = 0, result = -1;
   try result = x2c_image_stamp(path, expected, flags);
-  catch %(io-fail *):
-    $fail.meta_native_module_read(path, String.new(strerror(errno)));
+  catch %((!or not-found io-fail) *detail): {
+    // Quoted, the key survives a host preprocessor that expands `errno`.
+    long error = detail.assoc(<"errno">);
+    $fail.meta_native_module_read(path, String.new(strerror(error)));
+  }
   return result;
 }
 

@@ -56,6 +56,10 @@ static macro Stmt $fail.build_archive_nested(Expr $input) =>
   Diagnostics.driver_error(
     %"cannot nest an archive in a static library: $($input)");
 
+static macro Stmt $fail.build_extension_empty(Expr $package) =>
+  Diagnostics.driver_error(
+    %"extension directory '$($package)' has no src/*.x files");
+
 static macro Stmt $fail.build_runtime_missing(Expr $runtime) =>
   Diagnostics.driver_error(%"matching x2c runtime is unavailable: $($runtime)");
 
@@ -195,8 +199,10 @@ Build CliRequest.prepare(CliRequest request) {
 static void _add_extensions(CliRequest request) {
   foreach (String package, request.extensions) {
     String root = Path.absolute(package), parent = Path.dirname(root);
+    List sources = Path.glob(%"$root/src/*.x");
+    if (!sources) $fail.build_extension_empty(package);
     request.package_dirs = request.package_dirs.append($(parent));
-    request.inputs = request.inputs.append(Path.glob(%"$root/src/*.x"))
+    request.inputs = request.inputs.append(sources)
       .append(Path.glob(%"$root/src/*.c"));
   }
 }
@@ -648,7 +654,7 @@ static List _runtime_rows(Build b, int &descriptors, String &wrappers) {
     String lines = "";
     foreach (List row in listed) lines += row.repr() + "\n";
     try Path.write_text(report, lines);
-    catch %(io-fail *detail): Diagnostics.host_error(detail);
+    catch %((!or not-found io-fail) *detail): Diagnostics.host_error(detail);
   }
   foreach (String definition in defined) wrappers += definition;
   defined.free();

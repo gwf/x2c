@@ -73,6 +73,9 @@ case $(uname -s) in
     ;;
 esac
 
+expect_error "x2c: error: cannot read native module 'nope.so': No such file" \
+  "$X2C" translate -q --native-module nope.so --out-dir out src/main.x
+
 "$X2C" build -q --kind meta-module src/helpers.x --output helpers.so
 "$X2C" translate -q --native-module helpers.so --out-dir out -I src \
   src/main.x
@@ -508,6 +511,9 @@ cat >packages/sibling/src/sibling.x <<'EOF'
 meta int increment(int);
 int increment(int n) => n + 1;
 EOF
+mkdir -p packages/empty/src
+expect_error "extension directory 'packages/empty' has no src/*.x files" \
+  "$X2C" build -q --extension packages/empty --output linked/x2c src/main.x
 compiler_sources=()
 while IFS= read -r source; do compiler_sources+=("$source"); done < <(
   "$ROOT/tools/sources.sh" --root "$ROOT")
