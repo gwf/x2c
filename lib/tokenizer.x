@@ -64,12 +64,13 @@ static typedef struct _LayoutHeader {
   int aggregate, enumeration, labeled;
 } _LayoutHeader;
 
-/* The layout pass over one token stream. `sig` holds the significant tokens
-   of `all`, `depths` their bracket depths, and `ternary` marks the colons
-   that close a `?`. `edits` holds the rewrite of each token of `all`.
-   `indents`, `closers`, and `enums` describe the blocks open up to `top`,
-   and `error_at` is the first inconsistently indented token. */
+/* The layout pass over the token stream of `scanned`. `sig` holds the
+   significant tokens of `all`, `depths` their bracket depths, and `ternary`
+   marks the colons that close a `?`. `edits` holds the rewrite of each token
+   of `all`. `indents`, `closers`, and `enums` describe the blocks open up to
+   `top`, and `error_at` is the first inconsistently indented token. */
 static typedef struct _Layout {
+  Tokenizer scanned;
   struct Token *all, Token *sig, Token error_at;
   int *depths, *indents, char *ternary, *enums;
   _LayoutLine *lines, _LayoutEdit *edits, String *closers;
@@ -576,21 +577,30 @@ static int _closes_control_condition(Tokenizer tokenizer, Token token) =>
 /* True when `token` is the `}` of a compound statement or declaration body,
    which binary `%` cannot follow. The token before its `{` decides: a
    statement boundary, an operand as in `alias name to value {`, or a `)`
-   after a control keyword, `match`, or an identifier as in a function header,
-   `foreach (...)`, or `with (...)`. A compound literal or initializer brace
-   follows an operator or a cast's `)` and does not qualify. */
+   after a control keyword, `match`, a member name that may be any word, or
+   an identifier as in a function header, `foreach (...)`, or `with (...)`. A
+   compound literal or initializer brace follows an operator or a cast's `)`,
+   and a `$!Kind{` quotation's follows its kind; neither qualifies. */
 static int _closes_statement_block(Tokenizer tokenizer, Token token) {
   if (!token || token.type != <"}">) return 0;
   Token before = _before_group(tokenizer, token, <"{">);
   if (!before) return 0;
   switch (before.type) {
-    case <;>: case <:>: case <"{">: case <"}">: case <"]">: case <ident>:
+    case <ident>: {
+      Token mark = _significant_before(tokenizer, before);
+      return !mark || mark.type != <!>;
+    }
+    case <;>: case <:>: case <"{">: case <"}">: case <"]">:
     case <else>: case <do>: case <try>: case <finally>: case <defer>:
       return 1;
     case <")">: {
       Token head = _before_group(tokenizer, before, 0);
-      return head && (head.type == <ident> || head.type == <match> ||
-                      _is_control_keyword(head));
+      if (!head) return 0;
+      if (head.type == <ident> || head.type == <match> ||
+          _is_control_keyword(head))
+        return 1;
+      Token dot = _significant_before(tokenizer, head);
+      return dot && dot.type == <.>;
     }
   }
   return _token_ends_operand(before);
@@ -678,7 +688,7 @@ static void _layout(Tokenizer t) {
 static _Layout _layout_open(Tokenizer t) {
   int count = t.tokens.len() - 1;
   _Layout l = {
-    .all = (struct Token *) t.tokens, .count = count,
+    .scanned = t, .all = (struct Token *) t.tokens, .count = count,
     .sig = _layout_alloc(count + 1, sizeof(Token)),
     .depths = _layout_alloc(count + 1, sizeof(int)),
     .lines = _layout_alloc(count + 1, sizeof(_LayoutLine)),
@@ -833,7 +843,7 @@ static int _bare_do(_Layout &l, _LayoutLine line, int j) {
 }
 
 /* A statement line ends with `;` unless it already does or it is an enum
-   member or a bare macro hole. The leading `@$` marks
+   member, a bare macro hole, or an explicit block. The leading `@$` marks
    a decorator line, which takes none. */
 static String _end_statement(_Layout &l, _LayoutLine line) {
   _one_line_body(l, line);
@@ -842,9 +852,22 @@ static String _end_statement(_Layout &l, _LayoutLine line) {
     _edit(l, line.first).type = <space>;
     return NULL;
   }
-  if (l.sig[line.last].type == <;> || l.enums[l.top] || _hole(l, line))
+  if (l.sig[line.last].type == <;> || l.enums[l.top] || _hole(l, line) ||
+      _explicit_block(l, line))
     return NULL;
   return ";";
+}
+
+/* A line that ends at the `}` of a statement or definition body is
+   complete. An aggregate definition still needs its `;`, and a brace after
+   the colon of a `?:` makes a value. */
+static int _explicit_block(_Layout &l, _LayoutLine line) {
+  if (!_closes_statement_block(l.scanned, l.sig[line.last])) return 0;
+  int open = line.last - 1;
+  while (l.depths[open]) open--;
+  if (l.ternary[open - 1]) return 0;
+  line.last = open;
+  return l.sig[open - 1].type == <")"> || !_header(l, line).aggregate;
 }
 
 /* A one-line body follows the first colon at depth zero that closes no

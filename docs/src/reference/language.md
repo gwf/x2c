@@ -455,8 +455,9 @@ int main(void):
   wraps. Without the `@`, the line would end with `;` as a statement macro
   call does.
 - **Explicit forms.** Braces and semicolons written explicitly keep their
-  meaning, and braces that make values, such as initializers and Map
-  literals, never open blocks.
+  meaning. A line that ends at the closing brace of a block, such as a
+  function, macro, or control body, takes no `;`. Braces that make values,
+  such as initializers and Map literals, never open blocks.
 
 The tokenizer rewrites each indented form into these brace-form tokens.
 A block is the deeper lines that follow its header, and it closes where the
