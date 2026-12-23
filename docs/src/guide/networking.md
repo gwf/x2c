@@ -163,6 +163,11 @@ connections; the kernel backlog holds
 additional arrivals. A keep-alive connection occupies one worker while it
 waits for another request. Size the pool for the expected persistent clients.
 
+If the host runs out of descriptors or memory, the acceptor logs one warning
+in category `<http>` and retries every 100 milliseconds. Connections that
+arrive meanwhile may wait in the kernel backlog or be closed, depending on the
+host.
+
 Each request runs inside an isolated `Context`, which reclaims its temporary
 collections and text. Store persistent mutable application data in an owner
 that outlives the request. Follow [storage ownership](storage-ownership.md)
