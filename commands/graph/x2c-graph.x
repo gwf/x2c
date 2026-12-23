@@ -2891,7 +2891,8 @@ int main(int argc, char **argv) {
   frontend.preprocessor_errors = _preprocessor_errors;
   frontend.prepare_meta(inputs);
   Context command = Context.open_isolated_named("x2c graph command");
-  int status = 0;
+  // Status 1 from `certify` means a violation.
+  int status = 0, failed = verb == "certify" ? 2 : 1;
   try {
     List result = NULL;
     switch (verb) {
@@ -2943,28 +2944,28 @@ int main(int argc, char **argv) {
         break;
       }
     }
-    if (!result) status = 1;
+    if (!result) status = failed;
     else if (!datasets)
       Stdout.printf("%s\n", result.repr());
   }
   catch %(not-found *): {
     Stderr.printf("x2c: error: graph: cannot find a compiler input\n");
-    status = 1;
+    status = failed;
   }
   catch %(io-fail *): {
     Stderr.printf(
       datasets ? "x2c: error: graph: cannot read input or write datasets\n"
                : "x2c: error: graph: cannot read compiler support files\n"
     );
-    status = 1;
+    status = failed;
   }
   catch %(incomplete *): {
     Stderr.printf("x2c: error: graph: incomplete compiler input\n");
-    status = 1;
+    status = failed;
   }
   catch %(malformed *): {
     Stderr.printf("x2c: error: graph: malformed compiler input\n");
-    status = 1;
+    status = failed;
   }
   command.close();
   return status;

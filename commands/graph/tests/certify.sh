@@ -137,39 +137,41 @@ check_target_order() {
   grep -q "$tie_path" "$tmp/certify-certify_tie_root-line"
 }
 
+# Invalid input and failed parsing exit 2, apart from a violation's 1.
+certify_rejects() {
+  status=0
+  $tool certify --root "$@" >"$tmp/certify-invalid.out" \
+    2>"$tmp/certify-invalid.err" || status=$?
+  if [ "$status" -ne 2 ]; then
+    echo "certify $1 exited $status, expected 2" >&2
+    exit 1
+  fi
+}
+
 check_contracts() {
   cat >"$tmp/certify-invalid.effects" <<'EOF'
 (native "xmalloc" (summary 0 ()))
 EOF
-  if $tool certify --root certify_safe \
-       --contracts "$tmp/certify-invalid.effects" "$fixtures/certify.x" \
-       >"$tmp/certify-invalid.out" 2>"$tmp/certify-invalid.err"; then
-    echo "built-in lifetime effect was overridden" >&2
-    exit 1
-  fi
+  certify_rejects certify_safe --contracts "$tmp/certify-invalid.effects" \
+    "$fixtures/certify.x"
   test ! -s "$tmp/certify-invalid.out"
   grep -q 'invalid or duplicate native contract' "$tmp/certify-invalid.err"
   cat >"$tmp/certify-invalid.effects" <<'EOF'
 (native "certify_native" (summary 0 ()))
 (native "certify_native" (summary 0 ()))
 EOF
-  if $tool certify --root certify_native_call \
-       --contracts "$tmp/certify-invalid.effects" "$fixtures/certify.x" \
-       >"$tmp/certify-invalid.out" 2>"$tmp/certify-invalid.err"; then
-    echo "duplicate native lifetime contract was accepted" >&2
-    exit 1
-  fi
+  certify_rejects certify_native_call \
+    --contracts "$tmp/certify-invalid.effects" "$fixtures/certify.x"
   grep -q 'invalid or duplicate native contract' "$tmp/certify-invalid.err"
   cat >"$tmp/certify-invalid.effects" <<'EOF'
 (native "certify_safe" (summary 0 ()))
 EOF
-  if $tool certify --root certify_safe \
-       --contracts "$tmp/certify-invalid.effects" "$fixtures/certify.x" \
-       >"$tmp/certify-invalid.out" 2>"$tmp/certify-invalid.err"; then
-    echo "source function was overridden by a native contract" >&2
-    exit 1
-  fi
+  certify_rejects certify_safe --contracts "$tmp/certify-invalid.effects" \
+    "$fixtures/certify.x"
   grep -q 'contract shadows source function' "$tmp/certify-invalid.err"
+  certify_rejects certify_safe --contracts "$tmp/missing.effects" \
+    "$fixtures/certify.x"
+  certify_rejects certify_safe "$fixtures/malformed.x"
 }
 
 . commands/parallel.sh
