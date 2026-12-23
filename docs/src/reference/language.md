@@ -4657,7 +4657,7 @@ Lambdas guarantee:
 - assignment, updates, taking a captured binding's address, and passing it by
   reference require `using &name`. Explicit readers and writers share the
   original binding; adding another lambda cannot change a snapshot;
-- globals remain directly accessible.
+- globals and the enumerators of a local `enum` remain directly accessible.
 
 ```x2c
 int value = 1;

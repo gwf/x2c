@@ -90,15 +90,14 @@ List Compiler.lift_lambda_types(Compiler c, List function) {
   Map replaced = {};
   $ast.walk(function.cadddr(), node) {
     match (node) {
-      case %((!or struct union enum) ? ?): {
-        List tag = $(node.car(), node.cadr());
-        if (tag in needed) replaced[(void *) node] = tag;
+      case %(*words (!set ?kind (!or struct union enum)) ?name (*)): {
+        List tag = $(kind, name);
+        if (tag in needed) replaced[(void *) node] = %(@words @tag);
       }
       case %(declare ?(Type base) (bindings *bindings)): {
         Type type = base.base_type();
-        if (!type.is_aggregate() && !type.is_enum()) continue;
-        List tag = $(type.car(), type.cadr());
-        if (tag in needed &&
+        if ((type.is_aggregate() || type.is_enum()) &&
+            $(type.car(), type.cadr()) in needed &&
             (!bindings || bindings === %((bind () ()))))
           replaced[(void *) node] = %(seq);
       }
@@ -283,13 +282,14 @@ void Compiler.respell_captures(Compiler c, List binding) {
 
 // lambda parsing and capture resolution
 
-/* Finds referenced definitions and their dependencies. Emission retains
+/* Finds referenced definitions and their dependencies. Declarators,
+   storage, and qualifiers may precede a type's tag. Emission retains
    declaration order, which already satisfies complete-type requirements. */
 static void _lambda_needed_types(List syntax, Map definitions, Map needed) {
   List node;
   $ast.walk(syntax, node)
-    if (node ~= %((!or struct union enum) ?name *)) {
-      List tag = $(node.car(), name);
+    if (node ~= %(* (!set ?kind (!or struct union enum)) ?name *)) {
+      List tag = $(kind, name);
       Var definition;
       if (!(tag in needed) && definitions.try_get(tag, definition)) {
         needed[tag] = 1;
@@ -584,10 +584,12 @@ static List _prescribed_row(Var supplied, List binding, List original) {
 
 /* A captured copy is outside every lambda deeper than the one that made
    it; another automatic binding is outside when a scope below `depth`
-   declares it. */
+   declares it. An enumerator is a constant of its type, which moves with
+   the lambda. */
 static int _declared_outside(Compiler c, List binding, int depth) {
   Var captured_depth;
   Map facts = c.semantic_binding_facts();
+  if (%(enum-value $binding) in facts) return 0;
   if (facts.try_get(%(lambda-depth $binding), captured_depth))
     return captured_depth.integer() < depth;
   return %(automatic $binding) in facts &&

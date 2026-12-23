@@ -796,21 +796,10 @@ static Type _declare_named_type(
 
 // constructed types
 
+/* A type's modifiers, qualifiers, and storage finish one at a time; the
+   aggregate or enum they precede finishes whole, so its tag keeps its
+   binding. */
 module List _finish_type(Compiler c, List type) {
-  List base = type;
-  Array storage = [];
-  while (base.car() is <symbol> &&
-         (base.car().symbol().is_type_qualifier() ||
-          base.car().symbol().is_storage_class())) {
-    storage.push(base.car());
-    base = base.cdr();
-  }
-  if (base != type &&
-      (base.car() == <struct> || base.car() == <union> ||
-       base.car() == <enum>))
-    return c.sym.local_type(
-      %(@(storage.list_free()) @(_finish_type(c, base))));
-  storage.free();
   Var whole = _finish_type_spec(c, type);
   // Binding an already constructed aggregate can preserve its whole form.
   if (whole != type || type.car() == <struct> ||
@@ -821,7 +810,13 @@ module List _finish_type(Compiler c, List type) {
     return c.sym.local_type(finished);
   }
   Array bound = [];
-  foreach (Var spec in type) {
+  for (List rest = type; rest; rest = rest.cdr()) {
+    Var spec = rest.car();
+    if (spec == <struct> || spec == <union> || spec == <enum>) {
+      foreach (Var item in _finish_type_spec(c, rest).list())
+        bound.push(item);
+      break;
+    }
     Var finished = _finish_type_spec(c, spec);
     if (finished is <list> && !finished.is_nil() &&
         finished.car() == <seq>)
