@@ -449,7 +449,9 @@ static List _wrapped_forms(Compiler c, int skip_body) {
    earlier file-scope declaration of its name, which collection, reading
    declarations in source order, reports; a later one reports itself, and
    a later include reports at its line. An included file's walk also sees
-   its includer's names, which its include line checks instead. A public
+   its includer's names, which its include line checks instead. A pass over
+   preprocessed text collects no protocols and starts from the names that
+   source collection already checked, so it reports no conflict. A public
    alias records its compile-time effect for including files. */
 static void _declare(Compiler c, AliasHead &head, int collecting) {
   if (_same_scope(c, _entry(c, head.name, NULL)))
@@ -457,7 +459,7 @@ static void _declare(Compiler c, AliasHead &head, int collecting) {
   int depth = c.sym.scope_count(), level = c.alias_level;
   int file_scope = !level && c.sym.at_file_scope();
   if (collecting && file_scope && !c.interface_provider &&
-      c.sym.get($(head.name)))
+      c.collect_protocols && c.sym.get($(head.name)))
     $fail.parse_decl_bound(c, head.start, head.name);
   Var key = head.storage ? _private_key(c, head.name) : head.name;
   _install(c, key, %(declared $depth $level $(head.expression)));
