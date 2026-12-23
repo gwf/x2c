@@ -35,6 +35,7 @@ each release's archives, and `x2c install <name>` installs one.
 | [torch](torch/README.md) | Tensors, autograd, modules, optimizers, checkpoints, and TorchScript over libtorch |
 | [app_crash](app_crash/README.md) | Local previews and dismissal of native OS crash reports, with an optional x2cui notice; built from a checkout |
 | [app_native](app_native/README.md) | Single-window x2cui menus, About, native updates and crash notices; built from a checkout |
+| [app_update](app_update/README.md) | Native app updates from GitHub Pages |
 | [file_store](file_store/README.md) | Named byte files with conditional native and IndexedDB saves; built from a checkout |
 | [x2cui](x2cui/README.md) | Windows and drawn UI components over CUI; built from a checkout on macOS and Linux |
 | [gpu](gpu/README.md) | Experimental native and WebGPU rendering; built from a checkout |

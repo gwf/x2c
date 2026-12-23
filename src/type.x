@@ -186,6 +186,8 @@ static List _from_ast(List node, List context) {
     case %(expr *): return _from_items(node, context);
     case %(struct *): return _from_aggregate(node, <struct>);
     case %(union *): return _from_aggregate(node, <union>);
+    // A block-scope enum keeps its tag's identity and drops its body.
+    case %(enum (!set ?tag (binding ? ?)) *): return %(enum $tag);
   }
   return _from_modifiers(node, context);
 }

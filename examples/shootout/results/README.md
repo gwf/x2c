@@ -58,7 +58,8 @@ cohorts and calibration identities. The provenance records the measured revision
 - [Summary PDF](charts/runtime-source-size.pdf)
 - [Measurements CSV](charts/measurements.csv) and [summary CSV](charts/summaries.csv)
 - [Chart provenance](charts/provenance.json), including the report SHA-256
-- [Original run archive, profiles, raw samples and source audits](https://github.com/gwf/x2c/tree/a9aeff5b843878fd102b31402a522d2f0a1d2d6c/examples/shootout/results/runs/20261101T204543Z)
+- [Archive of the earlier 2026-11-01 run, with its profiles, raw samples and
+  source audits](https://github.com/gwf/x2c/tree/a9aeff5b843878fd102b31402a522d2f0a1d2d6c/examples/shootout/results/runs/20261101T204543Z)
 
 
 ## Refresh the promoted snapshot

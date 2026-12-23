@@ -72,12 +72,10 @@ inspect what enters and leaves each `Var`
 field, not reject the field because the pointed-to storage is native or
 caller-owned.
 
-Transparent C pointer aliases have one compiler complication. On an implicit
-`Var`-to-pointer assignment, the generic pointer decoder can win before the
-alias's named reverse converter. Call the reverse converter explicitly at that
-boundary, as `iter.obj.mapstateref()`, and keep its implementation inline. A
-public parameter that retains the underlying pointer spelling likewise needs
-an inline cast to the private alias before a `Var` parameter can select the
+A transparent C pointer alias with a `Var` protocol row converts on plain
+assignment. `UnzipSharedRef shared = iter.obj;` calls the alias's own inline
+reverse converter. A public parameter that retains the underlying pointer
+spelling needs an inline cast to the private alias before a `Var` parameter can select the
 forward converter. Put that cast directly in the call; do not introduce an
 alias-typed temporary solely to trigger conversion. For a hot callback,
 inspect generated C and run the existing benchmark to confirm that the

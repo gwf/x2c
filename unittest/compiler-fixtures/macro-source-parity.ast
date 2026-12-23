@@ -66,11 +66,11 @@
           (op + (expr (int) (ident (binding 16 "value"))) 
            (expr (enum "DirectKind") (ident (binding 5 "DIRECT_KIND")))))))))
 
-(macrodef <macro generated_protocol>)
+(macrodef (name generated_protocol))
 
-(macrodef <macro generated_units>)
+(macrodef (name generated_units))
 
-(macrodef <macro generated_macro_definition>)
+(macrodef (name generated_macro_definition))
 
 (protocol 
  ("protocol-record" ("GeneratedProtocol") 
@@ -130,7 +130,7 @@
           (op + (expr (int) (ident (binding 30 "_2"))) 
            (expr (int) (literal (int) "3"))))))))
 
-(macrodef <macro generated_read>)
+(macrodef (name generated_read))
 
 (function (int) 
  (bind (binding 31 "main") ((fnmod (params (param (void) (bind () ())))))) 

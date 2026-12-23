@@ -308,7 +308,8 @@ static void _collect_walk_calls(
        cursor loop, so the copy's initializer is the walked value. */
     case %(op = (bind (!set ?binding (binding ? ?)) ?) ?collection): {
       List root = _walk_argument_root(collection);
-      if (root && %(foreach-object $binding) in compiler.semantic_binding_facts())
+      if (root &&
+          %(foreach-object $binding) in compiler.semantic_binding_facts())
         calls.push(
           %(foreach $(project_location(compiler, path, origin)) $root));
     }
@@ -1249,7 +1250,8 @@ static List _resolve_graph(List units, Map attributes) {
 
 $set.of(StringSet, String);
 
-static int _reachable(String from, String target, Map adjacency, StringSet seen) {
+static int _reachable(
+  String from, String target, Map adjacency, StringSet seen) {
   if (from == target) return 1;
   if (!seen.insert(from)) return 0;
   List next = adjacency.getdefault(from, NULL);
@@ -1271,7 +1273,8 @@ static List _dependency_cycles(Array paths, Map adjacency) {
       seen.clear();
       if (!_reachable(path, candidate, adjacency, seen)) continue;
       seen.clear();
-      if (_reachable(candidate, path, adjacency, seen)) component.push(candidate);
+      if (_reachable(candidate, path, adjacency, seen))
+        component.push(candidate);
     }
     if (component.len() > 1) {
       component.sort();
@@ -2891,7 +2894,8 @@ int main(int argc, char **argv) {
   frontend.preprocessor_errors = _preprocessor_errors;
   frontend.prepare_meta(inputs);
   Context command = Context.open_isolated_named("x2c graph command");
-  int status = 0;
+  // Status 1 from `certify` means a violation.
+  int status = 0, failed = verb == "certify" ? 2 : 1;
   try {
     List result = NULL;
     switch (verb) {
@@ -2943,28 +2947,28 @@ int main(int argc, char **argv) {
         break;
       }
     }
-    if (!result) status = 1;
+    if (!result) status = failed;
     else if (!datasets)
       Stdout.printf("%s\n", result.repr());
   }
   catch %(not-found *): {
     Stderr.printf("x2c: error: graph: cannot find a compiler input\n");
-    status = 1;
+    status = failed;
   }
   catch %(io-fail *): {
     Stderr.printf(
       datasets ? "x2c: error: graph: cannot read input or write datasets\n"
                : "x2c: error: graph: cannot read compiler support files\n"
     );
-    status = 1;
+    status = failed;
   }
   catch %(incomplete *): {
     Stderr.printf("x2c: error: graph: incomplete compiler input\n");
-    status = 1;
+    status = failed;
   }
   catch %(malformed *): {
     Stderr.printf("x2c: error: graph: malformed compiler input\n");
-    status = 1;
+    status = failed;
   }
   command.close();
   return status;

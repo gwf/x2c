@@ -88,7 +88,7 @@ The edited source stays in the page until a build is requested. A request
 during compiler loading skips the extra collection. A request during
 collection waits for it. Clang preparation still starts on Compile or Run.
 
-The [site editor](editor.js) keeps the translator across edits to a
+The [editor](editor.js) keeps the translator across edits to a
 single console example without a project helper. For x2cui it keeps
 the translator when x2c reuses the helper. The private browser compiler
 drops the edited file's collection entry and source hash after emission.

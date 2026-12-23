@@ -145,6 +145,16 @@ exclusions["$ROOT/unittest/compiler-fixtures/meta-import-included.x"]=$(
     "resolves from the includer's directory"
 )
 
+exclusions["$ROOT/unittest/compiler-fixtures/macro-expand-interface.x"]=$(
+  printf '%s' "includes a file-scope expand: CPP symbol modes do not read" \
+    " an inline macro after one"
+)
+
+exclusions["$ROOT/unittest/compiler-fixtures/parse-c11-specifiers.x"]=$(
+  printf '%s' "uses I from <complex.h>: the host preprocessor expands it to" \
+    " an imaginary literal, which x2c does not read"
+)
+
 compiler_sources=()
 while IFS= read -r source; do compiler_sources+=("$source"); done < <(
   "$ROOT/tools/sources.sh" --root "$ROOT")
@@ -173,6 +183,13 @@ for src in "${compiler_sources[@]}" \
       printf '%s' "module unit: only default symbol collection is supported"
     )
   fi
+  if grep -q '^expand ' "$src" &&
+     [[ -z ${exclusions[$src]+classified} ]]; then
+    exclusions["$src"]=$(
+      printf '%s' "file-scope expand: CPP symbol modes do not read an inline" \
+        " macro after one"
+    )
+  fi
   if [[ -n ${exclusions[$src]+classified} ]]; then
     echo "raw symbol exclusion: $relative -- ${exclusions[$src]}"
     excluded=$((excluded + 1))
@@ -182,6 +199,12 @@ for src in "${compiler_sources[@]}" \
   if [[ " ${flags[*]} " == *" --live-symbols "* ]]; then
     echo "raw symbol exclusion: $relative -- live-symbol fixture: " \
       "raw and CPP symbol modes conflict with its required flag"
+    excluded=$((excluded + 1))
+    continue
+  fi
+  if [[ " ${flags[*]} " == *" --source-map "* ]]; then
+    echo "raw symbol exclusion: $relative -- source-map fixture: its output" \
+      "names the output directory, which differs between the two modes"
     excluded=$((excluded + 1))
     continue
   fi

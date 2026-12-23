@@ -5,8 +5,9 @@
 > `examples/ide/expand.mjs`. 678c39f72 moved the toolbar, rate slider,
 > Parameters, Help and palette strip into `examples/cbn/chrome.x` for all
 > 39 programs and reserved embedded sizing for every graphical example.
-> 677cbc30d documented them. Section 3 remains proposed. No catalog
-> experiment records exist, and Orders still shows Newest first and View
+> 677cbc30d documented them. Section 3 was still a
+> proposal when the IDE left this repository. No catalog experiment
+> records exist, and Orders still shows Newest first and View
 > all. Section 1 lists optional toolkit probes. Whether any ran is not
 > recorded. The listed verification has no recorded result.
 > Scope: 39 Beauty of Nature programs and four Graphics examples at

@@ -180,8 +180,8 @@ static Map _snapshot_build(Array arguments) {
   Buffer contents = auto Buffer.new();
   snapshot_write(contents, snapshot);
   snapshot["identity"] = "%016llx".printf(
-    (unsigned long long)fnv_bytes(FNV_OFFSET_BASIS, contents.content.bytes,
-                                  contents.len()));
+    (unsigned long long)fnv_bytes(
+      FNV_OFFSET_BASIS, contents.content.bytes, contents.len()));
   return snapshot;
 }
 
@@ -326,7 +326,8 @@ int graph_snapshot_command(int argc, char **argv) {
         result = graph_snapshot_query(snapshot, query);
       }
       else if (verb == "export-network" && argc == 4) {
-        Path destination = _snapshot_export_network(String.new(argv[3]), snapshot);
+        Path destination =
+          _snapshot_export_network(String.new(argv[3]), snapshot);
         result = {"snapshot": snapshot["identity"], "path": destination,
           "coverage": snapshot["coverage"]};
       }

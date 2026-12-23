@@ -429,7 +429,7 @@ to-do list, the mail list, the orders table, and every scene off screen:
   it. `builds/stress --frames N` times N frames off screen and prints the
   means.
 - `scenes.x` is a check, not an application. It draws one small scene for
-  each of CUI's 232 component entries, and `--check` fails when a component in
+  each of CUI's 233 component entries, and `--check` fails when a component in
   CUI's header has no scene.
 
 Run the gallery and stress test in your browser at the

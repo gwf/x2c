@@ -267,6 +267,15 @@ static void process_changes_after_start_raise(void) {
   EXPECT_INT_EQ(caught, 5);
 }
 
+static void process_live_names_itself(void) {
+  $test.scoped();
+  Job job = %(true);
+  job.run();
+  String raised = NULL;
+  $record_raise(raised, job.live());
+  EXPECT_STR_EQ(raised, "bad-arg Job.live; ");
+}
+
 /* The result accessors report the Job.start they reach first, and run
    reports Job.live. */
 static void process_null_job_contract(void) {
@@ -586,5 +595,6 @@ void process_suite(void) {
   $test.run(process_child_stdio_without_parent_stdio);
   $test.run(process_cleanup_kills_a_job_ignoring_term);
   $test.run(process_scope_end_reaps_an_abandoned_job);
+  $test.run(process_live_names_itself);
   $test.run(process_null_job_contract);
 }

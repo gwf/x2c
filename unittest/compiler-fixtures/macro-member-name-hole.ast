@@ -8,9 +8,9 @@
   (fields (declare (int) (bindings (bind (binding 1 "value") ()))))) 
  (bindings (bind (binding 2 "MacroMemberName") ())))
 
-(macrodef <macro read_member>)
+(macrodef (name read_member))
 
-(macrodef <macro read_pointer_member>)
+(macrodef (name read_pointer_member))
 
 (function (int) 
  (bind (binding 3 "main") ((fnmod (params (param (void) (bind () ())))))) 

@@ -16,11 +16,11 @@
  (bind (binding 4 "type_rows") ((fnmod (params (param (void) (bind () ())))))) 
  (block (at 2 (return ("List") (expr ("List") (expr ("List") (cache 131)))))))
 
-(macrodef <macro constructed_types>)
+(macrodef (name constructed_types))
 
-(macrodef <macro constructed_capture>)
+(macrodef (name constructed_capture))
 
-(macrodef <macro constructed_reference>)
+(macrodef (name constructed_reference))
 
 (function (static int) 
  (bind (binding 8 "constructed_types") 

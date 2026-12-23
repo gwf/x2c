@@ -38,6 +38,8 @@ instructions.
 | [sqlite](../../packages/sqlite/examples/) | Databases, bound parameters, and row Lists | [SQLite](../../packages/sqlite/README.md) |
 | [torch](../../packages/torch/examples/) | Tensors, training, MNIST, and TorchScript over libtorch | [torch](../../packages/torch/README.md) |
 | [autodiff](../../packages/autodiff/examples/) | Generated derivatives and gradient fitting | [autodiff](../../packages/autodiff/README.md) |
+| [x2cui](../../packages/x2cui/examples/) | Windows and drawn UI components | [x2cui](../../packages/x2cui/README.md) |
+| [gpu](../../packages/gpu/examples/) | Experimental native and WebGPU rendering | [gpu](../../packages/gpu/README.md) |
 
 ## Build and run
 

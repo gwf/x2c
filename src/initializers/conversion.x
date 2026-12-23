@@ -76,28 +76,16 @@ static List _convert_initializer(
 
 static List _convert_composite(
   Compiler c, List items, Type target, List native_target,
-  List parent_condition, int &?native_used) {
+  List condition, int &?native_used) {
   if (!items) {
     List fresh = _empty_collection(c, target);
     if (fresh) return fresh;
   }
   if (!native_target) native_target = _zero_pointer_target(target, target);
   Array elements = [];
-  int discarded = 0;
-  List rows = _composite_rows(
-    c, target, items, native_target, parent_condition, discarded);
-  /* Preserve C's excess warning only when this synthetic alternative applies.
-     The always-true ICE stays on a retained value, so braces remain braces. */
-  List excess_check = discarded
-    ? _composite_excess_check(parent_condition) : NULL;
-  foreach (List row in rows) {
-    List row_condition = excess_check
-      ? _condition_and(parent_condition, excess_check) : parent_condition;
-    excess_check = NULL;
+  foreach (List row in c.initializer_rows(target, items, native_target))
     elements.push(
-      _convert_composite_row(
-        c, row, native_target, row_condition, parent_condition, native_used));
-  }
+      _convert_composite_row(c, row, native_target, condition, native_used));
   List converted = elements.list_free();
   return $!($target){ { @converted } };
 }
@@ -105,42 +93,19 @@ static List _convert_composite(
 /* Every case of a row carries the value under its designators. */
 static List _convert_composite_row(
   Compiler c, List row, List native_target, List row_condition,
-  List parent_condition, int &?native_used) {
+  int &?native_used) {
   (List original, List cases) = row;
   List value = original;
   while (value.car() == <dotinit> || value.car() == <indexinit>)
     value = value.caddr();
-  if (value ~= %(expr ? (initval *)))
-    return row_condition === parent_condition ? original
-      : _convert_initval_row(
-        c, row, value, native_target, row_condition, native_used);
+  if (value ~= %(expr ? (initval *))) return original;
   RowSelection selected = _select_row(cases);
   if (selected.homogeneous)
     return _convert_homogeneous_row(
       c, original, value, selected, native_target, row_condition,
       native_used);
   return _convert_mixed_row(
-    c, row, value, native_target, row_condition, parent_condition,
-    native_used);
-}
-
-static List _convert_initval_row(
-  Compiler c, List row, List terminal, List native_target,
-  List row_condition, int &?native_used) {
-  (List original, List cases) = row;
-  Array checked = [];
-  foreach (List choice in cases) {
-    (List condition, List path, Type destination, List input) = choice;
-    List value = _convert_case(
-      c, choice, input, native_target, row_condition, native_used);
-    checked.push($(condition, path, destination, value));
-  }
-  List header = NULL;
-  Ast.initializer_cases(terminal.caddr(), header);
-  List choices = checked.list_free();
-  if (header) choices = cons(header, choices);
-  List value = %(expr () (initval @choices));
-  return _replace_value(original, value);
+    c, row, value, native_target, row_condition, native_used);
 }
 
 /* A case's value converted for its destination under the row's condition;
@@ -162,18 +127,30 @@ static List _convert_homogeneous_row(
   List condition = _condition_and(
     row_condition, selected.excess ? selected.applicable : NULL);
   if (!selected.type) return original;
-  // C needs braces for an array row. Guard the elements inside it so
-  // deferred initialization can walk the same subobjects.
-  List converted;
-  if (condition && value ~= %(expr ? (composite ?payload)) &&
-      c.sym.resolve_key(selected.type).is_array())
-    converted = _convert_composite(
-      c, payload.cdr(), selected.type.canonicalize(), slot, condition,
-      native_used);
-  else
-    converted = _convert_alternative(
-      c, value, selected.type, condition, slot, native_used);
-  return _replace_value(original, converted);
+  List converted = _convert_alternative(
+    c, value, selected.type, condition, slot, native_used);
+  // A string that fills a char array keeps the array's type.
+  if (_fills_char_array(c, selected.type, converted))
+    converted = %(expr $(selected.type) $(converted.caddr()));
+  // Outside other alternatives, a scalar needs no brace to select it.
+  if (!row_condition) converted = _unbrace_scalars(converted);
+  return Ast.designated_value(original, converted);
+}
+
+static List _unbrace_scalars(List value) {
+  match (value) {
+    case %((!or ?kind dotinit indexinit) ?key ?inner):
+      return $(kind, key, _unbrace_scalars(inner));
+    case %(expr ?type (composite (commas
+        (!set ?scalar (expr ?type (call "__builtin_choose_expr" *)))))):
+      return scalar;
+    case %(expr ?type (composite (commas *items))): {
+      Array elements = [];
+      foreach (List item in items) elements.push(_unbrace_scalars(item));
+      return %(expr $type (composite (commas @(elements.list_free()))));
+    }
+  }
+  return value;
 }
 
 /* Only native-dependent alternatives speculate. */
@@ -188,11 +165,32 @@ static List _convert_alternative(
       stored === type && when === condition)
     return value;
   List result = _speculate(c, value, type, condition, target, native_used);
+  if (value ~= %(expr ? (composite *)))
+    return _braced_alternative(c, result, type, condition);
   // Only a string literal initializes a char array without braces.
   List zero = _fills_char_array(c, type, value)
     ? %(expr (* char) (literal (* char) "\"\"")) : _zero_value(type, target);
-  return !result ? _rejected_initializer(type, condition, zero)
-    : _accepted_initializer(result, type, target, condition, zero);
+  if (!result) return _rejected_initializer(type, condition, zero);
+  return %(expr $type
+    (call "__builtin_choose_expr" (args $condition $result $zero)));
+}
+
+/* C gives a brace to the subobject it selects, so a brace stays a brace and
+   the condition guards its elements. A value converted from a whole brace
+   takes the brace's place inside another. */
+static List _braced_alternative(
+  Compiler c, List result, Type type, List condition) {
+  if (result ~= %(expr ? (composite *))) return result;
+  List zero = $!int{ 0 };
+  if (!result) result = _rejected_initializer(%(int), condition, zero);
+  else {
+    // A brace around a Var initializes its first member.
+    if (c.sym.is_var_type(type))
+      result = %(expr (unsigned long) (op . $result u64));
+    result = %(expr $(result.cadr())
+      (call "__builtin_choose_expr" (args $condition $result $zero)));
+  }
+  return $!($type){ { $result } };
 }
 
 /** Returns the conversion of `value` to `type`, or NULL when the conversion
@@ -249,13 +247,13 @@ static List _speculate(
 
 static List _convert_mixed_row(
   Compiler c, List row, List source, List native_target,
-  List row_condition, List parent_condition, int &?native_used) {
+  List row_condition, int &?native_used) {
   (List original, List cases) = row;
   Array converted = [], captured = [];
   List prepared = source;
   if (source ~= %(expr ? (composite *)))
     prepared = _capture_leaves(c, source, captured);
-  int native_identity = !parent_condition;
+  int native_identity = !row_condition;
   foreach (List choice in cases) {
     (List condition, List path, Type destination, List input) = choice;
     List result = _convert_case(
@@ -264,7 +262,9 @@ static List _convert_mixed_row(
     if (result ~= %(expr ? (call "__builtin_choose_expr" (args ? ?yes ?))) &&
         yes === prepared)
       identity = 1;
-    if (!identity) native_identity = 0;
+    // A deferred string needs to know whether it fills a char array.
+    if (!identity || _fills_char_array(c, destination, result))
+      native_identity = 0;
     converted.push($(condition, path, destination, result));
   }
   if (native_identity) {
@@ -301,38 +301,6 @@ static List _zero_pointer_target(Type viewed, Type native) {
     (op * (expr $pointer (parens (expr $pointer (cast $pointer $zero))))))));
 }
 
-static List _composite_rows(
-  Compiler c, Type target, List items, List native_target,
-  List parent_condition, int &discarded) {
-  Array rows = [];
-  int initialized = 0;
-  foreach (List row in c.initializer_rows(target, items, native_target)) {
-    List cases = row.cadr();
-    int available = 0;
-    foreach (List choice in cases)
-      if (choice.caddr()) { available = 1; break; }
-    if (parent_condition && initialized && !available) {
-      discarded = 1;
-      continue;
-    }
-    if (available) initialized = 1;
-    rows.push(row);
-  }
-  return rows.list_free();
-}
-
-/* Keep C's excess warning on one retained value of this alternative. */
-static List _composite_excess_check(List parent_condition) {
-  List zero = $!int{ 0 };
-  List one = $!int{ 1 };
-  List size = $!int{ $parent_condition ? $zero : $one };
-  Type array = %((dim $size) char);
-  List probe = %(expr $array (cast $array
-    (expr $array (composite (commas $zero)))));
-  List count = %(expr (unsigned) (sizeof (parens $probe)));
-  return %(expr (int) (op + $one (expr (int) (op * $zero $count))));
-}
-
 static RowSelection _select_row(List cases) {
   RowSelection selected = { .homogeneous = 1 };
   int applicable_seen = 0;
@@ -367,20 +335,16 @@ static List _rejected_initializer(Type type, List condition, List zero) {
   return %(expr $type (parens (expr $type (op $comma $check $zero))));
 }
 
-static List _accepted_initializer(
-  List result, Type type, List target, List condition, List zero) {
-  if (result ~= %(expr ? (composite *))) {
-    Type native = target ? %("__typeof__" (parens $target)) : type;
-    return %(expr $type (cast $native $result));
-  }
-  return %(expr $type
-    (call "__builtin_choose_expr" (args $condition $result $zero)));
-}
-
 static List _capture_leaves(Compiler c, List value, Array inputs) {
   match (value) {
-    case %((!or ?kind dotinit indexinit) ?key ?inner):
-      return $(kind, key, _capture_leaves(c, inner, inputs));
+    case %(dotinit ?key ?inner):
+      return %(dotinit $key $(_capture_leaves(c, inner, inputs)));
+    // Alternatives share the enumerator that holds a native index.
+    case %(indexinit ?index ?inner): {
+      List reference = NULL;
+      List key = _capture_index(c, index, reference);
+      return %(indexinit $key $(_capture_leaves(c, inner, inputs)));
+    }
     case %(expr ?type (composite (commas *items))): {
       Array captured = [];
       foreach (List item in items)
@@ -443,13 +407,7 @@ static List _materialize_mixed_row(
   if (uses_input) inputs = cons($(formal, source), inputs);
   if (inputs) choices = cons(%(input @inputs), choices);
   List result = %(expr () (initval @choices));
-  return _replace_value(original, result);
-}
-
-static List _replace_value(List original, List value) {
-  if (original ~= %((!or ?tag dotinit indexinit) ?key ?inner))
-    return $(tag, key, _replace_value(inner, value));
-  return value;
+  return Ast.designated_value(original, result);
 }
 
 static List _adapt_choices(

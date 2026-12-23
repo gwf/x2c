@@ -4,6 +4,14 @@ import {mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {bundle} from './bundle.mjs';
 
+// The command reports any failure as one driver error line.
+export function reportErrors() {
+  process.on('uncaughtException', error => {
+    console.error('x2c: error: web: ' + error.message);
+    process.exit(1);
+  });
+}
+
 export async function writeApp(output, assets, manifest, options) {
   const files = await prepare(assets, manifest, options);
   mkdirSync(output);
@@ -51,6 +59,7 @@ export function packFiles(files, output) {
 }
 
 if (import.meta.main) {
+  reportErrors();
   const [input, output, extra] = process.argv.slice(2);
   if (!output || extra) throw Error('Usage: node package.mjs PUBLIC_DIR NEW_DIR');
   await pack(input, output);

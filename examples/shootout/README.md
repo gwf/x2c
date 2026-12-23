@@ -224,7 +224,8 @@ Run calibration in a quiet window.
 
 An ordinary run rebuilds and measures the two x2c programs against the
 pinned C, Python, Rust, C++, Go, and Java statistics. Update explicitly promotes its report.
-Raw samples and receipts stay under ignored `examples/build/shootout/`.
+Reference samples and receipts stay under ignored `examples/build/shootout/`.
+The promoted `results/current.json` includes the raw x2c samples.
 The tracked calibration keeps reference statistics, identities, provenance,
 and correctness hashes. It omits raw sample arrays and exact-output copies;
 numeric tolerance checks retain their small expected values.
@@ -276,7 +277,7 @@ existing restrictions on comparisons between hosts.
 ## Saved reports and charts
 
 The [current snapshot](results/README.md) holds the latest promoted report
-and all three chart forms in PNG/SVG/PDF, with CSV and provenance.
+and all four chart views in PNG/SVG/PDF, with CSV and provenance.
 
 `make shoot-run` keeps scratch output under ignored `examples/build/shootout/`.
 `make shoot-update` promotes its report to tracked `results/current.json` and

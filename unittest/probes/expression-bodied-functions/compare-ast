@@ -18,13 +18,9 @@ static Var _plain(Var value):
     return _plain(inner)
   return node.map(%!(Var item) => _plain(item))
 
-/* The forms of the dump at `path`, read as one list. The dump summarizes a
-   macro definition as `(macrodef <macro NAME>)`, which is not Lisp, so the
-   name alone stands for it. */
+/* The forms of the dump at `path`, read as one list. */
 static List _forms(String path):
-  Regex macrodef = Regex.compile("\\(macrodef <macro ([^>]*)>\\)")
-  String dump = macrodef.replace_fn(Path.new(path).read_text(),
-    %!(RegexMatch found) => %"(macrodef \"$(found[1])\")")
+  String dump = Path.new(path).read_text()
   unsigned cursor = 0
   Var forms = void
   Lisp.read(NULL, %"($dump)", cursor, forms)

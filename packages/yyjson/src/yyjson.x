@@ -1014,7 +1014,7 @@ static List _lisp_json_list(Var value) {
     Symbol tag = value.tag();
     raise %(bad-types (library "yyjson") (operation "json-list") (tag $tag));
   }
-  return value.array().list();
+  return value.array();
 }
 
 /*  Installs json-parse, json-stringify, json-pretty, json-read-file,

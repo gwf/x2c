@@ -23,7 +23,7 @@
          (expr (int) (postfix ++ (expr (int) (ident (binding 1 "calls"))))))) 
   (at 53 (return (expr (int) (ident (binding 6 "value")))))))
 
-(macrodef <macro fixture.identity>)
+(macrodef (name fixture.identity))
 
 (function (int) 
  (bind (binding 7 "main") ((fnmod (params (param (void) (bind () ())))))) 

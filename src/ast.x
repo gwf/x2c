@@ -52,8 +52,7 @@ static List _renumbered_bindings(List ast) {
 }
 
 static String _node_repr(List node) {
-  if (node ~= %(macrodef (name ?name) *))
-    return %"(macrodef <macro $name>)";
+  if (node ~= %(macrodef ?name *)) return %(macrodef $name).repr();
   return node.repr();
 }
 
@@ -405,6 +404,65 @@ List Ast.initializer_cases(Ast ast, List &input) {
       return cases;
     }
   return ast.cdr();
+}
+
+/** Returns the one brace initializer that stands for `cases` when each holds
+    a brace, or NULL. C gives a brace to the subobject it selects, so the
+    alternatives share it and each element selects among their values. Cases
+    without a destination type hold excess values and add nothing.
+*/
+List Ast.initializer_braces(List cases) {
+  Array braces = [];
+  foreach (List choice in cases) {
+    (List condition, List path, Type type, List value) = choice;
+    match (value) {
+      case %(expr ? (composite (commas *items))):
+        if (type) braces.push($(condition, items));
+      default: return NULL;
+    }
+  }
+  List rest = braces.list_free();
+  Array elements = [], List element;
+  while ((element = _brace_element(rest))) elements.push(element);
+  return %(expr () (composite (commas @(elements.list_free()))));
+}
+
+/* Take the next element of every brace, under the designators they share. A
+   brace with no more elements initializes the subobject with zero. */
+static List _brace_element(List &braces) {
+  Array choices = [], rest = [];
+  List original = NULL;
+  foreach (List brace in braces) {
+    (List condition, List items) = brace;
+    List value = items ? items.car() : $!int{ 0 };
+    if (items) original = value;
+    while (value ~= %((!or dotinit indexinit) *)) value = value.caddr();
+    match (value) {
+      case %(expr ? (initval (!set ?first (!not (input *))) *others)):
+        foreach (List choice in cons(first, others))
+          choices.push(
+            cons(_both_conditions(condition, choice.car()), choice.cdr()));
+      default: choices.push($(condition, NULL, value.cadr(), value));
+    }
+    rest.push($(condition, items.cdr()));
+  }
+  braces = rest.list_free();
+  if (!original) return NULL;
+  return Ast.designated_value(
+    original, %(expr () (initval @(choices.list_free()))));
+}
+
+/** Returns `value` under the designators of the initializer `original`. */
+List Ast.designated_value(List original, List value) {
+  if (original ~= %((!or ?tag dotinit indexinit) ?key ?inner))
+    return $(tag, key, Ast.designated_value(inner, value));
+  return value;
+}
+
+static List _both_conditions(List first, List second) {
+  if (!first || !second) return first ? first : second;
+  return %(expr (int) (op && (expr (int) (parens $first))
+                             (expr (int) (parens $second))));
 }
 
 // binding and traversal helpers

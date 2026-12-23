@@ -55,7 +55,7 @@ with zero queries because x2c passes the type description as an argument.
    memories. The [client](../helpers/bridge.x) handles queries and relays
    compiler errors. Returning from a meta function lets x2c continue
    translation. Each translation gets a fresh helper instance, even when
-   the site keeps the translator worker across edits.
+   the editor keeps the translator worker across edits.
 
 The Translate time includes preparation, helper compilation and calls.
 Compile and Link in the footer refer to the final program.
@@ -64,7 +64,7 @@ Compile and Link in the footer refer to the final program.
 
 Use trusted single-file examples. The page runs serial translation and
 one helper per translation. The standalone playground loads x2c in a fresh
-worker. The [site editor](README.md#build-and-run) can retain x2c across
+worker. The [full editor](README.md#build-and-run) can retain x2c across
 edits to a console example without a helper or to an x2cui example
 with a reusable helper. The program worker retains its own compiler resources.
 Stop terminates workers.

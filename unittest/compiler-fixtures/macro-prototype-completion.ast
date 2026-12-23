@@ -1,7 +1,7 @@
 
 (preproc "#include \"x2c.x\"")
 
-(macrodef <macro define_increment>)
+(macrodef (name define_increment))
 
 (declare (int) 
  (bindings 

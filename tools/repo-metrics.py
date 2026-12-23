@@ -65,7 +65,7 @@ SOURCE_GROUPS = [
     ("lisp", LISP_PATTERNS, "Lisp file"),
     ("tests", "unittest/test-*.x", "suite"),
     ("examples", "examples/**/*.x", "example"),
-    ("probes", "unittest/probes/*.sh", "probe"),
+    ("probes", "unittest/probes/run-*", "probe"),
     ("benchmarks", "unittest/benchmarks/*.x", "benchmark"),
     ("tools", "tools/*.py", "tool"),
 ]

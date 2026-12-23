@@ -220,7 +220,7 @@ void Job.run(Job job) {
 */
 Job Job.live(Job job) {
   if (!job) raise %(bad-arg (operation "Job.live"));
-  _route_output(_unstarted(job, "Job.options").launch, <inherit>);
+  _route_output(_unstarted(job, "Job.live").launch, <inherit>);
   return job;
 }
 

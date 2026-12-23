@@ -276,8 +276,10 @@ static void derived_boxes_follow_export_destination(void) {
 
 static void derived_json_counts_the_enclosing_record(void) {
   $test.scoped();
-  DerivedEnvelope value = {{"mm", 1.0}, [1]};
-  for (int i = 1; i < 512; i++) value.data = [value.data];
+  DerivedEnvelope value = {{"mm", 1.0}, []};
+  for (int i = 1; i < 511; i++) value.data = [value.data];
+  EXPECT_TRUE("[]" in value.json());
+  value.data = [value.data];
   int caught = 0;
   try value.json();
   catch %(size-limit *): caught++;

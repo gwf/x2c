@@ -23,11 +23,12 @@
 /* One scan of a unit's tokens. `open` holds the conditional
    groups open at the scan, as `(id arm state)` rows. `layout` maps each
    macro whose body can change a struct's layout to 1, or to 2 when the
-   body packs. `strings` holds native string definitions, newest first,
-   and marks the offsets of literal definitions affected by an #undef. */
+   body packs. `definitions` maps each macro to its definitions, newest
+   first, and marks their offsets. `literals` tells whether a body begins
+   with a string literal. */
 static typedef struct ArmScan {
-  Compiler c, List open, Map layout, strings, Array stack;
-  int hidden, serial;
+  Compiler c, List open, Map layout, definitions, Array stack;
+  int hidden, serial, literals;
 } ArmScan;
 
 /* directive lines
@@ -97,7 +98,8 @@ String Compiler.preproc_marker_file(String text, int &line) {
 void Compiler.scan_conditionals(Compiler c) {
   Map layout = auto {};
   Array stack = auto (c.arm_stacks == NULL ? Array.new() : NULL);
-  ArmScan scan = {.c = c, .layout = layout, .stack = stack};
+  ArmScan scan = {
+    .c = c, .layout = layout, .definitions = {}, .stack = stack};
   if (stack != NULL) c.arm_stacks = {};
   c.string_definitions = NULL;
   c.layout_marks = [];
@@ -108,7 +110,8 @@ void Compiler.scan_conditionals(Compiler c) {
     if (token.type == <preproc>) _directive(scan, token, i);
     else i = _code(scan, token, i);
   }
-  c.string_definitions = scan.strings;
+  // Without a string macro, no promotion reads a definition.
+  if (scan.literals) c.string_definitions = scan.definitions;
 }
 
 /** Returns the name token of the `#define` or `#undef` directive
@@ -361,37 +364,32 @@ static void _mark_layout(ArmScan &s, size_t index, int packed) {
   c.packed_marks.push((long) index + 1);
 }
 
-/* Keep the spelling of a literal definition for promotions moved to the
-   unit initializer. A conditional definition still needs C to select it.
-   Other macro uses, including printf formats, keep their source spelling. */
-static void _note_string_definition(
+/* Keep every definition for promotions moved to the unit initializer:
+   its position, its spelling, whether a conditional arm holds it, whether
+   an `#undef` precedes it, and its words. Only a body of string literals
+   and names has a spelling, and an `#undef` has no words. C still selects a
+   conditional definition. Other macro uses, including printf formats, keep
+   their source spelling. */
+static void _note_definition(
   ArmScan &s, Token directive, Token name, int undefined) {
-  Token body = Token.skip_trivia(name + 1);
-  Var previous;
-  List rows = s.strings && s.strings.try_get(name.text, previous)
-              ? previous : NULL;
-  if (!rows && (undefined || body.type != <lit-char*>)) return;
-  String spelling = NULL;
-  if (!undefined && body.type == <lit-char*>) {
-    Array words = [];
-    while (body.type == <lit-char*>) {
-      words.push(body.text);
-      body = Token.skip_trivia(body + 1);
-    }
-    if (body.type == <eof>) spelling = " ".join(words.list_free());
+  Token body = name + 1;
+  int spelled = !undefined && body.type != <(>;
+  Array words = [];
+  body = body.skip_trivia();
+  if (body.type == <lit-char*>) s.literals = 1;
+  for (; body.type != <eof>; body = Token.skip_trivia(body + 1)) {
+    words.push(body.text);
+    // A name that touches a literal is its encoding prefix.
+    Token next = body + 1;
+    if (body.type == <ident> ? next.type == <lit-char*>
+                             : body.type != <lit-char*>) spelled = 0;
   }
-  if (!s.strings) s.strings = {};
+  List parts = words.list_free(), rows = s.definitions[name.text];
+  String spelling = spelled ? (parts ? " ".join(parts) : "\"\"") : NULL;
   int changed = undefined || (rows && rows.car().cadddr().int());
-  // An adjacent literal can use this word before or after its #undef.
-  // Mark earlier definitions at the first #undef, then each later one.
-  if (undefined)
-    foreach (List row in rows) {
-      if (row.cadddr().int()) break;
-      if (row.cadr()) s.strings[row.car()] = 1;
-    }
-  if (changed && spelling) s.strings[directive.pos] = 1;
-  s.strings[name.text] =
-    cons($(directive.pos, spelling, s.open != NULL, changed), rows);
+  s.definitions[directive.pos] = 1;
+  s.definitions[name.text] =
+    cons($(directive.pos, spelling, s.open != NULL, changed, parts), rows);
 }
 
 /* Tracks in `layout` the macros whose body holds an attribute that can
@@ -404,7 +402,7 @@ static void _note_macro(ArmScan &s, Token directive) {
   int undefined;
   Token name = Compiler.macro_directive(directive.text, undefined);
   if (!name || name.type != <ident>) return;
-  _note_string_definition(s, directive, name, undefined);
+  _note_definition(s, directive, name, undefined);
   Map layout = s.layout;
   if (!s.open) layout.del(name.text);
   if (undefined) return;

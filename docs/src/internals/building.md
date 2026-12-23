@@ -254,11 +254,11 @@ artifacts](../reference/cli.md#build-native-artifacts) for the option.
 
 Start in a checkout with a working compiler. The build uses the compiler's
 own source files, so list every compiler unit and both header search roots.
-This example uses the package in `packages/tally`.
+This example uses the small package in `unittest/probes/packages/tally`.
 
 ```sh
 tools/sources.sh |
-  xargs ./x2c build --extension packages/tally \
+  xargs ./x2c build --extension unittest/probes/packages/tally \
     --x-include-dir src --c-include-dir builds/0/src --output /tmp/x2c
 ```
 

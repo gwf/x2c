@@ -475,39 +475,89 @@ static List _convert_known_value(
   return NULL;
 }
 
-/* A native macro may have several spellings in one unit. Read the one
-   at the use, before a cached literal or a switch helper moves it. */
-static String _literal_word(Compiler c, String word, List &native) {
+/* A native macro, or one its body names, may have several definitions in
+   one unit. Read those at the use, before a cached literal or a switch
+   helper moves it. Returns NULL when only C can expand the word there.
+   `expanding` holds the macros whose bodies enclose the word. */
+static String _literal_word(
+  Compiler c, String word, List expanding, List &native) {
   Var stored;
-  if (!c.string_definitions.try_get(word, stored)) return word;
-  List rows = stored;
+  if (word in expanding || !c.string_definitions.try_get(word, stored))
+    return word;
   List location = c.origin_location(c.origin);
   int position = location ? location.assoc(<position>) : c.token.pos;
-  for (; rows; rows = rows.cdr()) {
+  List rows = stored;
+  while (rows && rows.car().car().int() > position) rows = rows.cdr();
+  expanding = cons(word, expanding);
+  if (rows) {
     (int offset, String spelling, int conditional) = rows.car();
-    if (offset > position) continue;
-    if (!conditional) return spelling ? spelling : word;
-    if (c.runtime_literals || c.shallow || !(offset in c.string_definitions))
-      return word;
-    String path = Compiler.portable_path(c.canonical_path(c.filename));
-    String name = c.stable_global(%(literal $path $offset $word).repr());
-    if (native.assoc(name) is void) native = cons($(name, rows), native);
-    return name;
+    if (conditional && (c.runtime_literals || c.shallow)) return word;
+    if (!conditional && spelling)
+      return _literal_words(c, spelling, expanding, native);
+    if (conditional && _word_changes(c, word, {}))
+      return _conditional_word(c, rows, expanding, native);
   }
-  return word;
+  return _word_changes(c, word, {}) ? NULL : word;
+}
+
+/* C selects among conditional definitions through a private macro that
+   mirrors them with the words their bodies have at the use. */
+static String _conditional_word(
+  Compiler c, List rows, List expanding, List &native) {
+  Array arms = [], List nested = NULL;
+  foreach (List row in rows) {
+    (int offset, String spelling, int conditional, int changed,
+     List words) = row;
+    if (spelling)
+      spelling = _literal_words(c, spelling, expanding, nested);
+    if (!spelling && words) return NULL;
+    arms.push($(offset, spelling, conditional));
+    if (!conditional) break;
+  }
+  List selected = arms.list_free();
+  String path = Compiler.portable_path(c.canonical_path(c.filename));
+  String name = c.stable_global(%(literal $path $selected).repr());
+  // Only the selected arm needs the macros its spelling names.
+  foreach (List part in nested)
+    if (native.assoc(part.car()) is void)
+      native = cons($(part.car(), part.cadr(), 0), native);
+  if (native.assoc(name) is void)
+    native = cons($(name, selected, 1), native);
+  return name;
+}
+
+/* Whether the definition of `word`, or of a macro its bodies reach, differs
+   between two places in the unit. */
+static int _word_changes(Compiler c, String word, Map seen) {
+  Var stored;
+  if (word in seen || !c.string_definitions.try_get(word, stored)) return 0;
+  seen[word] = 1;
+  List rows = stored;
+  if (rows.car().cadddr().int()) return 1;
+  foreach (List row in rows)
+    foreach (String part in row[4])
+      if (_word_changes(c, part, seen)) return 1;
+  return 0;
+}
+
+static String _literal_words(
+  Compiler c, String text, List expanding, List &native) {
+  // Preserve every escape boundary in an adjacent string literal.
+  Array words = [];
+  for (Token token = Compiler.scan_directive(text); token.type != <eof>;
+       token = Token.skip_trivia(token + 1)) {
+    String word = token.text;
+    if (token.type == <ident>)
+      word = _literal_word(c, word, expanding, native);
+    if (!word) return NULL;
+    words.push(word);
+  }
+  return " ".join(words.list_free());
 }
 
 static String _literal_at_use(Compiler c, String text, List &native) {
   if (text[0] == '"' && scan_c_string(text) == text.len()) return text;
-  if (text.is_identifier()) return _literal_word(c, text, native);
-  // Preserve every escape boundary in an adjacent string literal.
-  Array words = [];
-  for (Token token = Compiler.scan_directive(text); token.type != <eof>;
-       token = Token.skip_trivia(token + 1))
-    words.push(
-      token.type == <ident> ? _literal_word(c, token.text, native)
-                            : token.text);
-  return " ".join(words.list_free());
+  return _literal_words(c, text, NULL, native);
 }
 
 /* The cache reads a private constant. Its definition follows the native
@@ -542,6 +592,8 @@ static List _raw_string_to_string(Compiler c, List expr) {
       if (c.string_definitions) {
         List native = NULL;
         String spelling = _literal_at_use(c, text, native);
+        if (!spelling)
+          return %(expr ("String") (call "String_new" (args $expr)));
         if (spelling != text)
           expr = %(expr (* char) (literal (* char) $spelling));
         if (native) return _native_string_input(c, expr, native);

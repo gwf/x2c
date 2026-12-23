@@ -104,11 +104,9 @@ List Compiler.zero_initializer(Compiler c, List value) {
       Array zeroed = [];
       foreach (List choice in cases) {
         (List condition, List path, Type destination, List input) = choice;
-        List zero = c.zero_initializer(input);
-        match (zero)
-          case %(expr ?type (!set ?body (composite *))):
-            zero = _composite_value(type, body);
-        zeroed.push($(condition, path, destination, zero));
+        if (destination) input = %(expr $destination @(input.cddr()));
+        zeroed.push(
+          $(condition, path, destination, c.zero_initializer(input)));
       }
       return %(expr $type (initval @(zeroed.list_free())));
     }
@@ -116,7 +114,12 @@ List Compiler.zero_initializer(Compiler c, List value) {
       return %(expr $type $(c.zero_initializer(inner)));
     case %(expr ?type ?): {
       Type resolved = c.sym.resolve_key(type);
-      return resolved.is_aggregate() ? $!($type){ { $zero } } : zero;
+      // A string can fill a whole char array, where a zero fills one char.
+      if (resolved.is_array())
+        return %(expr (* char) (literal (* char) "\"\""));
+      // A bare brace could take an enclosing array whose braces are elided.
+      return resolved.is_aggregate()
+        ? _composite_value(type, %(composite (commas $zero)), value) : zero;
     }
     case %(composite (commas *items)): {
       Array zeroed = [];
@@ -319,7 +322,7 @@ static List _defer_binding(
         match (value)
           case %(composite (commas *items)): {
             List target = $!($declared){ $name };
-            List assign = _array_block(c, target, resolved, items);
+            List assign = _array_block(c, target, resolved, items, 0);
             List binding = _record(q, name, mods, assign);
             List zero = c.zero_initializer(value);
             return %(op = $binding (expr $type $zero));
@@ -350,16 +353,20 @@ List Compiler.without_const(List specifiers) =>
 
 // static array blocks
 
-static List _array_block(Compiler c, List target, Type array, List items) {
+/* C checks an alternative it does not select, so a `guarded` brace assigns
+   each value it reaches instead of a compound literal. */
+static List _array_block(
+  Compiler c, List target, Type owner, List items, int guarded) {
   Array statements = [];
-  foreach (List row in c.initializer_rows(array, items, target)) {
+  foreach (List row in c.initializer_rows(owner, items, target)) {
     (List original, List cases) = row;
-    statements.push(_array_row(c, target, original, cases));
+    statements.push(_array_row(c, target, original, cases, guarded));
   }
   return %(block @(statements.list_free()));
 }
 
-static List _array_row(Compiler c, List target, List original, List cases) {
+static List _array_row(
+  Compiler c, List target, List original, List cases, int guarded) {
   List terminal = original, header = NULL, source = NULL;
   while (terminal.car() == <dotinit> || terminal.car() == <indexinit>)
     terminal = terminal.caddr();
@@ -374,7 +381,7 @@ static List _array_row(Compiler c, List target, List original, List cases) {
   int unconditional = 0;
   foreach (List choice in cases) {
     List assignment =
-      _array_choice(c, target, choice, applicable, unconditional);
+      _array_choice(c, target, choice, guarded, applicable, unconditional);
     if (assignment) assigned.push(assignment);
   }
   List code = assigned.list_free();
@@ -385,12 +392,14 @@ static List _array_row(Compiler c, List target, List original, List cases) {
 }
 
 static List _array_choice(
-  Compiler c, List target, List choice, List &applicable, int &unconditional) {
+  Compiler c, List target, List choice, int guarded,
+  List &applicable, int &unconditional) {
   (List condition, List path, Type type, List value) = choice;
   if (!type) return NULL;
   List tests = NULL;
   List slot = _array_slot(c, target, path, tests);
-  List assignment = _array_assignment(c, slot, type, value, condition);
+  List assignment = _array_assignment(
+    c, slot, type, value, condition, guarded);
   if (condition) tests = cons(condition, tests);
   List active = NULL;
   foreach (List test in tests) {
@@ -404,7 +413,8 @@ static List _array_choice(
 }
 
 static List _array_assignment(
-  Compiler c, List slot, Type type, List value, List condition) {
+  Compiler c, List slot, Type type, List value, List condition,
+  int guarded) {
   List inner = NULL, rhs = value;
   match (value) {
     case %(expr ? (!set ?body (composite *))): inner = body;
@@ -412,20 +422,22 @@ static List _array_assignment(
   }
   Type resolved = c.sym.resolve_key(type);
   int array = resolved.is_array();
-  if (inner && array)
-    return _array_block(c, slot, resolved, inner.cadr().cdr());
+  guarded = guarded || condition;
+  if (inner && (array || guarded))
+    return _array_block(c, slot, type, inner.cadr().cdr(), guarded);
   // A string fills a char array only as an initializer, so braces give it
   // the array's whole object to copy.
   if (array) inner = %(composite (commas $value));
-  if (inner) rhs = _composite_value(type, inner);
+  if (inner) rhs = _composite_value(type, inner, slot);
   if (condition) {
     List zero = _composite_value(
-      type, %(composite (commas (expr (int) (literal (int) "0")))));
+      type, %(composite (commas (expr (int) (literal (int) "0")))), slot);
     rhs = $!($type){ __builtin_choose_expr($condition, $rhs, $zero) };
   }
+  // The checked memcpy macro makes C warn about a slot it never reaches.
   if (array)
     return c.rebuild_statement(
-      $!{ memcpy($slot, $rhs, sizeof($slot)); }).cadr();
+      $!{ __builtin_memcpy($slot, $rhs, sizeof($slot)); }).cadr();
   return c.rebuild_statement($!{ $slot = $rhs; }).cadr();
 }
 
@@ -461,7 +473,7 @@ static List _array_input(
   List initial = source;
   if (!unconditional) {
     List zero = _composite_value(
-      type, %(composite (commas (expr (int) (literal (int) "0")))));
+      type, %(composite (commas (expr (int) (literal (int) "0")))), source);
     initial = %(expr $type (op ? $applicable $source $zero));
   }
   List declaration =
@@ -474,13 +486,18 @@ static List _initializer_rhs(
   if (!(value ~= %(composite *))) return %(expr $type $value);
   List bound = %(bind $binding $mods);
   List decl_ast = %(declare $decltype (bindings $bound));
-  return _composite_value(decl_ast.type_from_ast(), value);
+  Type declared = decl_ast.type_from_ast();
+  return _composite_value(
+    declared, value, %(expr $declared (ident $binding)));
 }
 
-// A compound literal of `type`, spelled through its declarator.
-static List _composite_value(Type type, List value) {
+/* A compound literal of `type`, spelled through its declarator. An
+   anonymous struct or union has no spelling, so C takes it from `object`. */
+static List _composite_value(Type type, List value, List object) {
   if (type) type = type.canonicalize();
-  return %(expr $type (cast $type (expr () $value)));
+  Type native = Type.tag(type) ~= %((gensym *))
+    ? %("__typeof__" (parens $object)) : type;
+  return %(expr $type (cast $native (expr () $value)));
 }
 
 // initializer batches
@@ -708,8 +725,8 @@ static void _native_input(Compiler c, List row, int header) {
   List names = %(native-inputs $header);
   List inputs = $(declaration);
   foreach (List part in words) {
-    (String name, List rows) = part;
-    inputs = %((preproc "#ifdef $name") @inputs (preproc "#endif"));
+    (String name, List rows, int used) = part;
+    if (used) inputs = %((preproc "#ifdef $name") @inputs (preproc "#endif"));
     if (name in c.fact(names)) continue;
     c.set_fact(names, cons(name, c.fact(names)));
     foreach (List definition in rows) {

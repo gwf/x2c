@@ -98,7 +98,8 @@ int _x2c_net_accept_fd(Listener listener) {
     if (ready < 0) x2c_io_fail("Listener.accept", errno);
     if (!ready || _stopped(listener)) continue;
     int fd = accept(listener.fd, NULL, NULL);
-    if (fd < 0 && (errno == EINTR || errno == EAGAIN)) continue;
+    if (fd < 0 &&
+        (errno == EINTR || errno == EAGAIN || errno == ECONNABORTED)) continue;
     if (fd < 0) x2c_io_fail("Listener.accept", errno);
     int flags = fcntl(fd, F_GETFL, 0);
     if (flags < 0 || fcntl(fd, F_SETFL, flags & ~O_NONBLOCK)) {

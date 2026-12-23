@@ -56,6 +56,10 @@ static macro Stmt $fail.build_archive_nested(Expr $input) =>
   Diagnostics.driver_error(
     %"cannot nest an archive in a static library: $($input)");
 
+static macro Stmt $fail.build_extension_empty(Expr $package) =>
+  Diagnostics.driver_error(
+    %"extension directory '$($package)' has no src/*.x files");
+
 static macro Stmt $fail.build_runtime_missing(Expr $runtime) =>
   Diagnostics.driver_error(%"matching x2c runtime is unavailable: $($runtime)");
 
@@ -195,8 +199,10 @@ Build CliRequest.prepare(CliRequest request) {
 static void _add_extensions(CliRequest request) {
   foreach (String package, request.extensions) {
     String root = Path.absolute(package), parent = Path.dirname(root);
+    List sources = Path.glob(%"$root/src/*.x");
+    if (!sources) $fail.build_extension_empty(package);
     request.package_dirs = request.package_dirs.append($(parent));
-    request.inputs = request.inputs.append(Path.glob(%"$root/src/*.x"))
+    request.inputs = request.inputs.append(sources)
       .append(Path.glob(%"$root/src/*.c"));
   }
 }
@@ -446,7 +452,8 @@ static void _collect_packages(
         dependency == input)
       continue;
     String package = Compiler.package_directory(roots, dependency);
-    if (!package || package in packages || _package_built_here(request, roots, package))
+    if (!package || package in packages ||
+        _package_built_here(request, roots, package))
       continue;
     packages.push(package);
   }
@@ -456,7 +463,8 @@ static void _collect_packages(
    own sources, and a module built from them, link no archive of their own;
    a test or example inside the package directory imports the package like
    any consumer. */
-static int _package_built_here(CliRequest request, List roots, String package) {
+static int _package_built_here(
+  CliRequest request, List roots, String package) {
   /* A nonnull target package makes an absent lookup a mismatch. */
   foreach (String input, request.inputs)
     if (Compiler.package_directory(roots, input) == package &&
@@ -628,7 +636,8 @@ static List _runtime_rows(Build b, int &descriptors, String &wrappers) {
           List crossings = c.func_crossings(type, refusal);
           String wrapper_name = NULL;
           String wrapper = refusal
-            ? _wrapper(c, occupied, name, type, wrapper_name, crossings, refusal)
+            ? _wrapper(
+              c, occupied, name, type, wrapper_name, crossings, refusal)
             : NULL;
           if (wrapper) {
             defined.push(unit.context.export(wrapper));
@@ -648,7 +657,7 @@ static List _runtime_rows(Build b, int &descriptors, String &wrappers) {
     String lines = "";
     foreach (List row in listed) lines += row.repr() + "\n";
     try Path.write_text(report, lines);
-    catch %(io-fail *detail): Diagnostics.host_error(detail);
+    catch %((!or not-found io-fail) *detail): Diagnostics.host_error(detail);
   }
   foreach (String definition in defined) wrappers += definition;
   defined.free();
@@ -1656,7 +1665,8 @@ static int _state_matches(String path, uint64_t hash) {
   try {
     File file = auto File.open(path, "r");
     struct stat info;
-    if (file.stat(&info) || !S_ISREG(info.st_mode) || info.st_size > INT_MAX - 1)
+    if (file.stat(&info) || !S_ISREG(info.st_mode) ||
+        info.st_size > INT_MAX - 1)
       return 0;
     Buffer line = auto Buffer.new();
     if (file.readline_buffer(line) != <data>) return 0;

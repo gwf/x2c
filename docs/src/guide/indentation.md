@@ -135,6 +135,9 @@ The converter compares the compiler's ASTs before and after conversion. If
 they differ, it leaves the file alone. This can happen when the indentation
 would attach an `else` or a body to a different statement.
 
+The AST names a macro definition without its body. A change inside a macro
+body is found only where the same file uses the macro.
+
 A `.xp` file writes macros the same way. The
 [language reference](../reference/language.md#indentation-syntax) lists
 every layout rule. The complete programs above show the notation in use.

@@ -1,0 +1,12 @@
+1 2 3 0
+a b c 1
+1 "two" 3 4.5 0
+3 "e" 5 m 6
+ab cd 1 s1 t1 "v1"
+ef gh 2 s2 xy 2.5
+b c d
+ab cd 1 s1 t1 "v1"
+ef gh 2 s2 xy 2.5
+3 0 4 0 6
+0 3 3
+"x" 1 1 0
