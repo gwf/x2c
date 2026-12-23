@@ -118,6 +118,44 @@ check_obstacles() {
     "$tmp/certify-certify_top_root-line"
 }
 
+# A header the host cannot find may declare anything, wherever an active
+# include names it. Text that only looks like a directive names nothing.
+check_includes() {
+  dir=$tmp/includes
+  mkdir -p "$dir/part"
+  body='int include_root(int x) { return x + 1; }'
+  printf '#include "gone.h"\n%s\n' "$body" >"$dir/direct.x"
+  printf '#include "gone.h"\n' >"$dir/nested.h"
+  printf '#include "nested.h"\n%s\n' "$body" >"$dir/header.x"
+  printf '#include "gone.h"\n%s\n' "$body" >"$dir/part/lost.x"
+  printf 'module {\n  "part/lost.x"\n}\n' >"$dir/module.x"
+  for unit in direct header module; do
+    certify_check 3 include_root "$dir/$unit.x" 2>"$tmp/includes.err"
+    grep -q 'preprocessing failed, so included code is unknown' \
+      "$tmp/certify-include_root-line"
+    grep -q 'gone\.h' "$tmp/includes.err"
+  done
+  printf 'typedef int Beside;\n' >"$dir/part/beside.h"
+  cat >"$dir/part/text.x" <<'EOF'
+#include "beside.h"
+static String include_text(void) => %"
+#include nothing
+";
+EOF
+  cat >"$dir/found.x" <<'EOF'
+#!/usr/bin/env x2c
+#if 0
+#include "gone.h"
+#endif
+#if __has_include("gone.h")
+#include "gone.h"
+#endif
+#include "part/text.x"
+int include_root(int x) { return x + 1; }
+EOF
+  certify_check 0 include_root "$dir/found.x"
+}
+
 check_target_order() {
   certify_check 1 certify_from_a "$fixtures/certify-static-a.x" \
     "$fixtures/certify-static-b.x"
@@ -175,7 +213,7 @@ EOF
 }
 
 . commands/parallel.sh
-for check in regions printf escapes obstacles target_order contracts
+for check in regions printf escapes obstacles includes target_order contracts
 do
   parallel_start "certify_$check" "check_$check"
 done

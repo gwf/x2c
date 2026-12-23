@@ -2612,6 +2612,64 @@ static void _certify_scan(
     _certify_scan(scan, child, origin, conditional, deferred);
 }
 
+/* Whether the host preprocessor accepts the unit's directives. The compiler
+   leaves an include it cannot find to the C compiler, so the parse above
+   says nothing about what that header declares. */
+static int _certify_directives(Frontend frontend, Compiler compiler) {
+  Path scratch = Path.temp_dir();
+  defer scratch.remove_tree();
+  String source = _certify_spool(compiler, compiler.filename, scratch, {});
+  // A `__has_include` in the unit still searches beside the unit.
+  struct Toolchain toolchain = *frontend.toolchain;
+  toolchain.cpp_args =
+    %("-iquote" $(Path.dirname(compiler.filename)) @(toolchain.cpp_args));
+  String output = NULL, errors = NULL, dependencies = NULL;
+  int status = Toolchain.preprocess(
+    &toolchain, source, compiler.include_dirs,
+    %"$(x2c_get_root())/lib/x2c.x", output, errors, dependencies);
+  if (status && errors) Stderr.printf("%s", errors);
+  return !status;
+}
+
+/* Writes the directives of the x2c source `path`, and of each x2c source it
+   includes, to files under `scratch`, and returns the file for `path`. The
+   host cannot read x2c text itself: a string that spans lines can hold a
+   line that looks like a directive. */
+static String _certify_spool(
+  Compiler compiler, String path, Path scratch, Map spooled) {
+  String key = compiler.canonical_path(path);
+  if (key in spooled) return spooled[key];
+  String result = %"$scratch/$(spooled.len()).c";
+  spooled[key] = result;
+  String text = compiler.sources.read_text(path);
+  ModuleSource module = compiler.module_source(path, text);
+  Tokenizer tokenizer = Tokenizer.new(module ? module.text : text, <x2c>);
+  tokenizer.layout = Path.is_layout_source(path);
+  tokenizer.scan();
+  Array lines = %["#pragma once\n"];
+  with (compiler.filename = path,
+        compiler.line_markers = module ? module.markers : NULL) {
+    for (Token token = tokenizer.tokens; token.type != <eof>; token++) {
+      if (token.type != <preproc> || token.text.startswith("#!")) continue;
+      int line = token.line, angle = 0;
+      String file = compiler.token_source(token, line);
+      String directive = token.text;
+      String target = Compiler.preproc_include_target(directive, angle);
+      String found = target ? compiler.sources.resolve_include(
+        compiler.include_dirs, Path.dirname(path), target, angle) : NULL;
+      if (found) {
+        found = Path.is_x2c_source(found)
+              ? _certify_spool(compiler, found, scratch, spooled)
+              : Path.absolute(found);
+        directive = %"#include \"$found\"";
+      }
+      lines.push(%"#line $line $(file.repr())\n$directive\n");
+    }
+  }
+  Path.write_text(result, "".join(lines.list_free()));
+  return result;
+}
+
 static int _certify_coverage(
   Frontend frontend, Array inputs, List graph, Map reached, Map contracts,
   Map assumptions, Array obligations, Array obstacles) {
@@ -2624,6 +2682,10 @@ static int _certify_coverage(
     List ast = parsed.ast;
     String path = compiler.display_path(input);
     int first_obstacle = obstacles.len(), first_obligation = obligations.len();
+    if (!_certify_directives(frontend, compiler))
+      obstacles.push(
+        %(obstacle (target $path "<top-level>") (location $path 0 0)
+          "preprocessing failed, so included code is unknown"));
     CertifyScan scan = {
       .compiler = compiler,
       .definitions = project_function_targets(compiler, ast, path),
